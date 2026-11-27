@@ -1,0 +1,3 @@
+'GeometricQuantumPUC.simple_cycle_length_ge_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeometricQuantumPUC.geometric_quantum_attains_minimum' depends on axioms: [propext]
+'GeometricQuantumPUC.puc_iff_short_paths_singleton' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -205,3 +205,7 @@ theorem extract_syndrome_homomorphism {n : Nat} (code : StabilizerCode n) (e1 e2
           cases (symplectic_inner_aux g e2 js) <;> rfl
       exact h_aux_right (List.finRange n)
     rw [h_bilin, ih]
+
+#print axioms stabilizer_group_closure
+#print axioms stabilizer_generator_zero_syndrome
+#print axioms extract_syndrome_homomorphism

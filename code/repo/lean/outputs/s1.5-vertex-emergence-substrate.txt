@@ -1,0 +1,5 @@
+'VertexEmergenceSubstrate.support_product_bound' depends on axioms: [propext, Quot.sound]
+'VertexEmergenceSubstrate.graph_trial_exponent_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VertexEmergenceSubstrate.substrate_horizon_bound' depends on axioms: [propext, Quot.sound]
+'VertexEmergenceSubstrate.ambient_vertex_set_invariant' depends on axioms: [propext, Quot.sound]
+'VertexEmergenceSubstrate.vacuum_trace_preserves_causality' depends on axioms: [propext]

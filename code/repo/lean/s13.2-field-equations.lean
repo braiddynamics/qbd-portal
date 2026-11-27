@@ -201,3 +201,8 @@ theorem cyclic_orbit_zero_variation (delta_action : α)
     (h_equilibrium : delta_action = G_alg.zero) :
     G_alg.sub delta_action delta_action = G_alg.zero := by
   exact G_alg.sub_self delta_action
+
+#print axioms general_adjoint_kernel_is_one_dimensional
+#print axioms detailed_balance_implies_zero_divergence
+#print axioms stationary_multi_tick_invariant
+#print axioms cyclic_orbit_zero_variation

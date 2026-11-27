@@ -139,3 +139,8 @@ theorem perturbation_restoration_velocity
     D.lt (D.mul delta_rho (jacobian_eigenvalue D C_prime D_prime)) D.zero := by
   have h_J_neg : D.lt (jacobian_eigenvalue D C_prime D_prime) D.zero := h_stable
   exact D.mul_pos_neg_of_pos_and_neg delta_rho (jacobian_eigenvalue D C_prime D_prime) h_delta_pos h_J_neg
+
+#print axioms drift_poly_factorization
+#print axioms extinction_basin_negative
+#print axioms gradient_dominance_implies_stability
+#print axioms perturbation_restoration_velocity

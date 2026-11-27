@@ -571,7 +571,7 @@ Section 11.2.6 formalizes the properties of the QBD lemma regarding metric neces
 
 **I. Directed ground cost**
 
-Let $d_{\rm dir}$ assign to an ordered pair the length of its shortest directed path, with value $\infty$ if there is no such path. A finite-cost coupling $\pi$ can have $\pi(x,y)>0$ only if $d_{\rm dir}(x,y)<\infty$ (**Causal Ollivier-Ricci Curvature** <Ref id="11.2.2" label="§11.2.2" />).
+Let $d_{\text{dir}}$ assign to an ordered pair the length of its shortest directed path, with value $\infty$ if there is no such path. A finite-cost coupling $\pi$ can have $\pi(x,y)>0$ only if $d_{\text{dir}}(x,y)<\infty$ (**Causal Ollivier-Ricci Curvature** <Ref id="11.2.2" label="§11.2.2" />).
 
 **II. Marginal obstruction on a directed fork**
 

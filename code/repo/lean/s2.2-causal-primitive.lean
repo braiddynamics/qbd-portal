@@ -73,3 +73,7 @@ theorem asymmetry_equiv_irreflexive_and_antisymmetric (R : CausalRelation V) :
     rw [h_eq] at h_fwd
     -- Irreflexivity annihilates the resulting self-loop
     exact h_irref v h_fwd
+
+#print axioms antisymmetry_insufficient
+#print axioms asymmetry_implies_irreflexivity
+#print axioms asymmetry_equiv_irreflexive_and_antisymmetric

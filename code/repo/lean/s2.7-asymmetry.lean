@@ -107,3 +107,7 @@ theorem edge_monotone_no_causal_cycle {V : Type}
   have h_contra := Nat.lt_trans h_trans h_close
   exact Nat.lt_irrefl (H e1) h_contra
 
+#print axioms asymmetry_implies_irreflexivity
+#print axioms asymmetry_equiv
+#print axioms edge_path_monotonicity_transitive
+#print axioms edge_monotone_no_causal_cycle

@@ -2419,16 +2419,16 @@ Section 5.4.5 formalizes the properties of the QBD proof regarding vacuum stabil
 
 ---
 
-### 5.4.6 Type-Theoretic Validation via Lean 4 Core {#5.4.6}
+### 5.4.5.1 Type-Theoretic Validation via Lean 4 Core {#5.4.5.1}
 
 :::note[**Lean 4 Encoding of Vacuum Stability and Master Equation Factoring**]
 :::
 
-Type-theoretic certification of the stability criterion and Master Equation polynomial drift dynamics established in **Vacuum Stability** <Ref id="5.4.5" label="§5.4.5" /> proceeds via the following verification strategy:
+Type-theoretic certification of the algebraic stability criterion and polynomial drift factoring in **Vacuum Stability** <Ref id="5.4.5" label="§5.4.5" /> proceeds via the following verification strategy:
 
-1.  **Algebraic Domain:** The `Domain α` structure defines a generic linearly ordered commutative ring with standard multiplication-subtraction distributivity, cancellation, and order monotonicity, certified constructively by the concrete integer domain instance `intDomain`.
-2.  **Polynomial Drift Dynamics:** The Lean propositions `drift_poly_factorization` and `extinction_basin_negative` prove that the unpumped polynomial drift rate factors identically into $f(\lambda, \rho) = \rho \cdot ((9 - 3\lambda)\rho - 1/2)$ and that sub-critical perturbations exhibit strictly negative drift ($f(\lambda, \rho) < 0$).
-3.  **Attractor Stability:** The Lean proposition `gradient_dominance_implies_stability` proves from pure ordered ring subtraction that deletion gradient dominance ($C' < D'$) guarantees a strictly negative Jacobian ($C' - D' < 0$) without relying on unproven axioms.
+1.  **Model:** An abstract linearly ordered commutative ring with a concrete integer witness models the unpumped Master Equation polynomial drift functional and linear Jacobian eigenvalue.
+2.  **Certified Claims:** The module certifies the exact polynomial drift factorization, strict negativity of sub-critical extinction-basin drift, and negativity of the fixed-point Jacobian eigenvalue under deletion gradient dominance ($C' < D'$) for **Vacuum Stability** <Ref id="5.4.5" label="§5.4.5" />.
+3.  **Scope Boundary:** The ordered-ring axioms and the restoring gradient-dominance inequality $C' < D'$ are supplied as explicit algebraic premises. Deriving the mean-field Master Equation from microscopic graph transitions and proving global nonlinear stability remain outside this ordered-ring check.
 
 ```lean
 -- A Continuous Domain over Carrier Type α specifies an algebraic ordered domain
@@ -2512,13 +2512,18 @@ theorem gradient_dominance_implies_stability (C_prime D_prime : α) :
   intro h_lt
   dsimp [IsStableAttractor, jacobian_eigenvalue]
   exact D.sub_neg_of_lt C_prime D_prime h_lt
+
+#print axioms drift_poly_factorization
+#print axioms extinction_basin_negative
+#print axioms gradient_dominance_implies_stability
 ```
 
 **Verification Summary:**
-The formalization models the continuum Master Equation algebraic structure over the parameterized `Domain α` typeclass with zero postulated axioms and zero unverified assumptions. The `intDomain` witness proves constructive non-emptiness of the algebraic signature. The Lean proposition `drift_poly_factorization` verifies the analytical factoring of the rate equation, `extinction_basin_negative` certifies the guaranteed decay of sub-critical perturbations, and `gradient_dominance_implies_stability` proves that localized restoring gradient dominance ($C' < D'$) algebraically enforces the negative Jacobian eigenvalue characterizing the fixed point under **Vacuum Stability** <Ref id="5.4.5" label="§5.4.5" />.
+
+The machine-checked proofs confirm the exact polynomial factorization of the unpumped drift rate, strict negativity of sub-critical perturbations, and the strictly negative Jacobian eigenvalue forced by deletion gradient dominance over an inhabited ordered ring. Microscopic derivation of the mean-field rate equation and global nonlinear attractor bounds remain outside this algebraic check. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the stability algebra of **Vacuum Stability** <Ref id="5.4.5" label="§5.4.5" />.
 
 **In Plain English:**  
-Section 5.4.6 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
+Section 5.4.5.1 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -3512,16 +3517,16 @@ Section 5.5.11 formalizes the properties of the QBD proof regarding geometric we
 
 ---
 
-### 5.5.12 Type-Theoretic Validation via Lean 4 Core {#5.5.12}
+### 5.5.11.1 Type-Theoretic Validation via Lean 4 Core {#5.5.11.1}
 
 :::note[**Lean 4 Encoding of Conditional Scar Preservation via Deletion Support**]
 :::
 
-Type-theoretic certification of the single-tick deletion support established in **Bounded Degree** <Ref id="5.5.3" label="§5.5.3" /> proceeds via the following verification strategy:
+Type-theoretic certification of the single-tick deletion support and scar persistence in **Bounded Degree** <Ref id="5.5.3" label="§5.5.3" /> proceeds via the following verification strategy:
 
-1.  **Move Grammar Formulation:** Cycle membership `InAny3Cycle E e` identifies directed edges participating in closed 3-cycles. A scar edge satisfies `IsScarEdge E e` if it is present in $E$ but absent from any 3-cycle. The deletion grammar `LegalDeletionGrammar E D` strictly requires every candidate deletion to reside in an active 3-cycle ($D(e) \implies \text{InAny3Cycle}(E, e)$).
-2.  **Scar Deletion Immunity:** The Lean theorem `scar_edges_immune_to_deletion` proves constructively that any scar edge is excluded from the deletion proposal set ($\neg D(e)$). Theorem `acyclic_dag_deletion_empty` proves that on any acyclic DAG with zero 3-cycles, the legal deletion set is strictly empty ($D = \emptyset$).
-3.  **Inductive Multi-Tick Permanence:** Theorem `scar_multi_tick_induction` proves by natural induction that any edge never participating in a 3-cycle persists indefinitely across arbitrary tick sequences under the scheduler transition $E_{t+1} = (E_t \cup A_t) \setminus D_t$, while theorem `absorbing_state_stationary` confirms that when proposal sets vanish, the scheduler collapses to the identity map ($E_{t+1} = E_t$).
+1.  **Model:** Directed edge predicates on an arbitrary vertex set, 3-cycle membership predicates, non-cyclic scar edge predicates, and the legal deletion grammar restricting deletions to active 3-cycles model discrete substrate transitions.
+2.  **Certified Claims:** The module certifies immunity of scar edges from legal deletion proposals, emptiness of legal deletion sets on acyclic graphs, indefinite multi-tick persistence of edges that never enter a 3-cycle, and stationarity when proposal sets vanish, supporting **Bounded Degree** <Ref id="5.5.3" label="§5.5.3" />.
+3.  **Scope Boundary:** Multi-tick permanence takes the hypothesis that an edge never participates in a 3-cycle at any tick as an explicit input. Proving dynamically that specific background scars never close into 3-cycles and deriving Myrheim-Meyer dimension bounds remain outside this discrete grammar check.
 
 ```lean
 def Edge (V : Type) := V × V
@@ -3613,12 +3618,18 @@ theorem scar_multi_tick_induction {V : Type}
   | succ n ih =>
     rw [h_step n e]; refine ⟨Or.inl ih, ?_⟩
     intro hD; have h_in := (h_del_rule n) e hD; exact (h_never_in_cycle n) h_in
+
+#print axioms absorbing_state_stationary
+#print axioms scar_edges_immune_to_deletion
+#print axioms acyclic_scheduler_monotonic_expansion
+#print axioms scar_multi_tick_induction
 ```
 
 **Verification Summary:**
-The formalization models topological scar permanence and stationarity under empty move sets over arbitrary graph types with zero postulated axioms and zero unverified dependencies. The constructive Lean theorem `scar_edges_immune_to_deletion` certifies that non-cyclic background edges are identically excluded from legal deletion proposals, while `acyclic_dag_deletion_empty` confirms that deletion sets vanish completely on acyclic substrates. Theorem `scar_multi_tick_induction` validates by natural induction that scar edges persist indefinitely across arbitrary tick sequences, and `absorbing_state_stationary` verifies that the scheduler transition collapses to the stationary identity map when proposals vanish. The Lean type-checker's acceptance of these machine-checked proofs certifies the pre-compact topological stability of the discrete causal substrate under **Bounded Degree** <Ref id="5.5.3" label="§5.5.3" />.
+
+The machine-checked proofs confirm that non-cyclic scar edges are excluded from legal deletion sets, that deletion proposals vanish on acyclic graphs, that edges never entering a 3-cycle persist across arbitrary tick sequences, and that empty proposal sets leave the graph stationary. Dynamical exclusion of future 3-cycle formation and geometric dimension estimation remain outside this conditional deletion-grammar module. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the conditional scar-preservation claims of **Bounded Degree** <Ref id="5.5.3" label="§5.5.3" />.
 
 **In Plain English:**  
-Section 5.5.12 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
+Section 5.5.11.1 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---

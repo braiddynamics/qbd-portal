@@ -105,3 +105,8 @@ theorem scar_multi_tick_induction {V : Type}
     intro hD
     have h_in := (h_del_rule n) e hD
     exact (h_never_in_cycle n) h_in
+
+#print axioms absorbing_state_stationary
+#print axioms scar_edges_immune_to_deletion
+#print axioms acyclic_scheduler_monotonic_expansion
+#print axioms scar_multi_tick_induction

@@ -51,3 +51,7 @@ theorem puc_precludes_alternative_intermediate :
     ∀ z : V, R u z → R z v → z = w := by
   intro R u w v h_puc z h_uz h_zv
   exact h_puc.2.2.2 z ⟨h_uz, h_zv⟩
+
+#print axioms lexicographic_relation_wf
+#print axioms lexicographic_descent_admissible
+#print axioms puc_precludes_alternative_intermediate

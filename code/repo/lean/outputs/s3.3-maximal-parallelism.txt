@@ -1,0 +1,3 @@
+'equivariant_preserves_symmetry' does not depend on any axioms
+'orbit_complete_addition_preserves_automorphism' does not depend on any axioms
+'orbit_splitting_breaks_automorphism' does not depend on any axioms

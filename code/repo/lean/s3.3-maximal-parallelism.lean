@@ -109,3 +109,7 @@ theorem orbit_splitting_breaks_automorphism {V : Type}
   cases h_pair with
   | inl hE_phi => exact h_not_E_phi hE_phi
   | inr hA_phi => exact h_not_in_A hA_phi
+
+#print axioms equivariant_preserves_symmetry
+#print axioms orbit_complete_addition_preserves_automorphism
+#print axioms orbit_splitting_breaks_automorphism

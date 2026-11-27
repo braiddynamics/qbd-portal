@@ -1,0 +1,4 @@
+'absorbing_state_stationary' does not depend on any axioms
+'scar_edges_immune_to_deletion' does not depend on any axioms
+'acyclic_scheduler_monotonic_expansion' does not depend on any axioms
+'scar_multi_tick_induction' depends on axioms: [propext]

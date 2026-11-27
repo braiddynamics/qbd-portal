@@ -1703,11 +1703,11 @@ Section 9.2.11.2 formalizes the properties of the QBD calculation regarding exac
 :::note[**Lean 4 Encoding of Closed Lie Algebra via Explicit Coordinate Proofs**]
 :::
 
-Type-theoretic validation of the relation established in the **Closed Lie Algebra** <Ref id="9.2.11.1" label="§9.2.11.1" /> proceeds via the following verification strategy: The formal conclusion concerns the matrix closure, not physical control admission (**Closed Lie Algebra** <Ref id="9.2.11" label="§9.2.11" />).
+Type-theoretic validation of the matrix Lie algebra closure established in **Closed Lie Algebra** <Ref id="9.2.11.1" label="§9.2.11.1" /> proceeds via the following verification strategy:
 
-1.  **Encoding:** The self-contained proof block specifies the mathematical objects independently of the target conclusion in the pinned Lean and Mathlib v4.33.1 environment.
-2.  **Theorem Statement:** The displayed theorem specializes the proved relation to the stated hypotheses without assuming its conclusion.
-3.  **Proof Closure:** The closed proof uses the mirrored dependency module and the displayed theorem to certify exactly the specified relation.
+1.  **Model:** Explicit complex $5 \times 5$ skew-Hermitian traceless matrices and real antisymmetric $5 \times 5$ matrices with commutator brackets model the target $\mathfrak{so}(5)$ and $\mathfrak{su}(5)$ algebras of **Closed Lie Algebra** <Ref id="9.2.11" label="§9.2.11" />.
+2.  **Certified Claims:** The module certifies the full Lie-algebra equalities for the bracket-generated spans together with explicit real coordinate equivalences establishing dimensions $10$ and $24$.
+3.  **Scope Boundary:** The formalization specializes to $n = 5$ matrix algebras and certifies algebraic commutator closure rather than physical Hamiltonian realizability or control admission on the discrete graph substrate.
 
 ```lean
 import Mathlib.Tactic
@@ -2872,7 +2872,8 @@ end QBD.Monograph.PentaClosure
 ```
 
 **Verification Summary:**
-The self-contained block defines both target algebras independently, exhibits bracket-generated bases and constructs real coordinate equivalences of dimensions ten and twenty-four. It proves the full algebra equalities as well as the counts. The specialization concerns matrices, not physical Hamiltonian availability. The full block and this specialization are mirrored together in the Lean repository, and compilation is checked separately from structural validation. The kernel's acceptance of the closed proof term certifies the logical claim in the corresponding proof.
+
+The machine-checked proof independently defines the $n = 5$ target matrix algebras, exhibits bracket-generated bases, establishes the full Lie-algebra equalities, and constructs real coordinate equivalences of dimensions ten and twenty-four. This formal certificate concerns matrix commutator closure at $n = 5$ rather than physical Hamiltonian availability or dynamical control admission. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the algebraic closure claim of **Closed Lie Algebra** <Ref id="9.2.11.1" label="§9.2.11.1" />.
 
 **In Plain English:**  
 Section 9.2.11.3 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.

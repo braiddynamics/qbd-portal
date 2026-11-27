@@ -250,16 +250,16 @@ Section 4.1.7 formalizes the properties of the QBD proof regarding orthogonality
 
 ---
 
-### 4.1.8 Type-Theoretic Validation via Lean 4 Core {#4.1.8}
+### 4.1.7.1 Type-Theoretic Validation via Lean 4 Core {#4.1.7.1}
 
 :::note[**Lean 4 Encoding of Cumulative Trajectories and Deletion Indelibility**]
 :::
 
-Type-theoretic certification of the support and creation-record preservation established in (**Orthogonality of Kinematic and Historical State** <Ref id="4.1.7" label="§4.1.7" />) and (**Timestamp Preservation under Kinematic Excision** <Ref id="4.1.5.1" label="§4.1.5.1" />) proceeds via the following verification strategy:
+Type-theoretic certification of the support and creation-record preservation established in **Orthogonality of Kinematic and Historical State** <Ref id="4.1.7" label="§4.1.7" /> proceeds via the following verification strategy:
 
-1.  **Cumulative Support:** Edge predicates and historical inclusion encode the monotone cumulative spatial support and deletion indelibility.
-2.  **Occurrence Coordinates:** Creation records carry the spatial pair, birth tick and immutable causal height, with separate projection to cumulative spatial support.
-3.  **Preservation:** The proof terms certify record inclusion, support projection, both temporal-coordinate equalities, distinct births and the elementary next-tick height bound.
+1.  **Model:** Cumulative edge-support predicates model indelibility under kinematic excision, while immutable creation records pairing spatial endpoints with birth ticks and causal heights model historical occurrences and their projection onto spatial support.
+2.  **Certified Claims:** The module certifies monotone support inclusion, persistence of excised spatial pairs under **Timestamp Preservation under Kinematic Excision** <Ref id="4.1.5.1" label="§4.1.5.1" />, exact preservation of birth ticks and causal heights under record inclusion, distinctness of records born at different ticks, and the next-tick height increment bound.
+3.  **Scope Boundary:** The height increment bound takes a supplied source-maximum dominance hypothesis as input rather than deriving it from a concrete snapshot scheduler. Dynamical transition probabilities and physical interpretations of orthogonal sectors remain outside this structural certificate.
 
 ```lean
 def Edge (V : Type) := V × V
@@ -429,10 +429,10 @@ end QBD.CreationHistory
 
 **Verification Summary:**
 
-The support-level theorems certify monotone inclusion and persistence of excised spatial pairs. The creation-record declarations additionally distinguish scheduler birth from causal height and retain both under canonical inclusion. The support projection theorem links the two representations without identifying their data. The height increment theorem is conditional on a bound for the source maximum, whose correspondence to the snapshot recurrence is given analytically. Lean kernel acceptance certifies these stated preservation identities for the corresponding proof; the module contains no admitted proofs or additional axioms.
+The machine-checked proofs confirm monotone cumulative spatial support, persistence of excised edges, exact preservation of both birth ticks and causal heights under canonical record inclusion, and distinctness of records from different births. The next-tick height bound remains conditional on a supplied source-maximum hypothesis, leaving snapshot-level recurrence derivation to the analytic proof. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the preservation claims of **Orthogonality of Kinematic and Historical State** <Ref id="4.1.7" label="§4.1.7" />.
 
 **In Plain English:**  
-Section 4.1.8 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
+Section 4.1.7.1 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -938,6 +938,88 @@ Section 4.2.10 formalizes the properties of the QBD proof regarding categorical 
 
 ---
 
+### 4.2.10.1 Type-Theoretic Validation via Lean 4 Core {#4.2.10.1}
+
+:::note[**Lean 4 Encoding of Path Monotonicity and Closed Causal Loop Exclusion**]
+:::
+
+Type-theoretic certification of the timestamp monotonicity and loop exclusion established in **Timestamp Monotonicity** <Ref id="4.2.4" label="§4.2.4" /> and **Topological Injectivity** <Ref id="4.2.7" label="§4.2.7" /> proceeds via the following verification strategy:
+
+1.  **Model:** Natural-number edge timestamps, maximum-plus-one creation updates, and directed edge sequences with strictly increasing adjacent timestamps model chronological causal paths.
+2.  **Certified Claims:** The module certifies strict dominance of newly created edge timestamps over all incident parent edges, transitive strict inequality between the first and last edges of any monotone directed path, and impossibility of closed monotone causal cycles supporting **Timestamp Monotonicity** <Ref id="4.2.4" label="§4.2.4" /> and **Topological Injectivity** <Ref id="4.2.7" label="§4.2.7" />.
+3.  **Scope Boundary:** Strict parent dominance and path-wise timestamp monotonicity are verified directly on abstract natural-number edge labelings. Categorical identity, associativity, and physical embedding of causal snapshots remain outside this order-theoretic check.
+
+```lean
+def Edge (V : Type) := V × V
+def GraphEdges (V : Type) := Edge V → Prop
+def EdgeTimestampMap (V : Type) := Edge V → Nat
+
+def IsEdgePathMonotone {V : Type} (H : EdgeTimestampMap V) : List (Edge V) → Prop
+  | [] => True
+  | [_] => True
+  | e1 :: e2 :: rest => H e1 < H e2 ∧ IsEdgePathMonotone H (e2 :: rest)
+
+def DirectedEdgePath {V : Type} (E : GraphEdges V) : List (Edge V) → Prop
+  | [] => True
+  | [e] => E e
+  | e1 :: e2 :: rest => E e1 ∧ e1.2 = e2.1 ∧ DirectedEdgePath E (e2 :: rest)
+
+/--
+THEOREM 7.1: New Edge Timestamp Strictly Dominates All Parent In-Edges
+-/
+theorem new_edge_strictly_dominates_parent {V : Type}
+    (H : EdgeTimestampMap V) (e_parent : Edge V) (max_in_h : Nat)
+    (h_bound : H e_parent ≤ max_in_h) :
+    H e_parent < max_in_h + 1 := by
+  exact Nat.lt_succ_of_le h_bound
+
+/--
+THEOREM 7.2: Edge Timestamp Path Monotonicity Transitivity
+-/
+theorem edge_path_monotonicity_transitive {V : Type}
+    (H : EdgeTimestampMap V) :
+    ∀ (e1 e2 : Edge V) (rest : List (Edge V)),
+    IsEdgePathMonotone H (e1 :: rest ++ [e2]) →
+    H e1 < H e2 := by
+  intro e1 e2 rest
+  revert e1
+  induction rest with
+  | nil =>
+    intro e1 h_mono
+    dsimp [IsEdgePathMonotone] at h_mono
+    exact h_mono.1
+  | cons e_mid rest_mid ih =>
+    intro e1 h_mono
+    dsimp [IsEdgePathMonotone] at h_mono
+    have h1 := h_mono.1
+    have h2 := ih e_mid h_mono.2
+    exact Nat.lt_trans h1 h2
+
+/--
+THEOREM 7.3: Edge Timestamp Monotone Closed Loop Impossibility
+-/
+theorem edge_monotone_no_causal_cycle {V : Type}
+    (E : GraphEdges V) (H : EdgeTimestampMap V) :
+    ∀ (e1 e_last : Edge V) (rest : List (Edge V)),
+    DirectedEdgePath E (e1 :: rest ++ [e_last]) →
+    IsEdgePathMonotone H (e1 :: rest ++ [e_last]) →
+    H e_last < H e1 →
+    False := by
+  intro e1 e_last rest _ h_mono h_close
+  have h_trans := edge_path_monotonicity_transitive H e1 e_last rest h_mono
+  have h_contra := Nat.lt_trans h_trans h_close
+  exact Nat.lt_irrefl (H e1) h_contra
+```
+
+**Verification Summary:**
+
+The machine-checked proofs establish that maximum-plus-one timestamp assignment strictly dominates every incident parent edge, that strictly increasing timestamps propagate transitively along directed paths, and that closed monotone causal cycles are impossible by irreflexivity of natural-number order. Categorical composition laws and dynamical snapshot construction remain outside this order-theoretic module. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the monotonicity and cycle-exclusion claims of **Timestamp Monotonicity** <Ref id="4.2.4" label="§4.2.4" />.
+
+**In Plain English:**  
+Section 4.2.10.1 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
+
+---
+
 ### 4.2.11 Calculation: Partial Order Verification {#4.2.11}
 
 :::note[**Empirical Verification of Order-Theoretic Properties via Path Traversal**]
@@ -1059,87 +1141,6 @@ The `PASS` result for irreflexivity verifies that no node exerts effective influ
 
 **In Plain English:**  
 Section 4.2.11 formalizes the properties of the QBD calculation regarding partial order verification.
-
----
-
-### 4.2.12 Type-Theoretic Validation via Lean 4 Core {#4.2.12}
-
-:::note[**Lean 4 Encoding of Path Monotonicity and Closed Causal Loop Exclusion**]
-:::
-
-Type-theoretic certification of the timestamp monotonicity and topological injectivity established in **Timestamp Monotonicity** <Ref id="4.2.4" label="§4.2.4" /> and **Topological Injectivity** <Ref id="4.2.7" label="§4.2.7" /> proceeds via the following verification strategy:
-
-1.  **Dominance of New Timestamps:** The Lean theorem `new_edge_strictly_dominates_parent` proves that setting $H_{\mathrm{new}} = \max_{\mathrm{in}} + 1$ guarantees $H(e_{\mathrm{parent}}) < H_{\mathrm{new}}$ for all incident parent edges.
-2.  **Path Monotonicity Transitivity:** The Lean theorem `edge_path_monotonicity_transitive` proves by list induction that along any directed edge path with strictly increasing timestamps, the initial edge timestamp is strictly less than the final edge timestamp ($H(e_{\mathrm{first}}) < H(e_{\mathrm{last}})$).
-3.  **Closed Causal Loop Impossibility:** The Lean theorem `edge_monotone_no_causal_cycle` proves that closing a directed path into a cycle requires $H(e_{\mathrm{first}}) < H(e_{\mathrm{first}})$, yielding a contradiction with the irreflexivity of $<$ on $\mathbb{N}$ and mathematically excluding Closed Timelike Curves.
-
-```lean
-def Edge (V : Type) := V × V
-def GraphEdges (V : Type) := Edge V → Prop
-def EdgeTimestampMap (V : Type) := Edge V → Nat
-
-def IsEdgePathMonotone {V : Type} (H : EdgeTimestampMap V) : List (Edge V) → Prop
-  | [] => True
-  | [_] => True
-  | e1 :: e2 :: rest => H e1 < H e2 ∧ IsEdgePathMonotone H (e2 :: rest)
-
-def DirectedEdgePath {V : Type} (E : GraphEdges V) : List (Edge V) → Prop
-  | [] => True
-  | [e] => E e
-  | e1 :: e2 :: rest => E e1 ∧ e1.2 = e2.1 ∧ DirectedEdgePath E (e2 :: rest)
-
-/--
-THEOREM 7.1: New Edge Timestamp Strictly Dominates All Parent In-Edges
--/
-theorem new_edge_strictly_dominates_parent {V : Type}
-    (H : EdgeTimestampMap V) (e_parent : Edge V) (max_in_h : Nat)
-    (h_bound : H e_parent ≤ max_in_h) :
-    H e_parent < max_in_h + 1 := by
-  exact Nat.lt_succ_of_le h_bound
-
-/--
-THEOREM 7.2: Edge Timestamp Path Monotonicity Transitivity
--/
-theorem edge_path_monotonicity_transitive {V : Type}
-    (H : EdgeTimestampMap V) :
-    ∀ (e1 e2 : Edge V) (rest : List (Edge V)),
-    IsEdgePathMonotone H (e1 :: rest ++ [e2]) →
-    H e1 < H e2 := by
-  intro e1 e2 rest
-  revert e1
-  induction rest with
-  | nil =>
-    intro e1 h_mono
-    dsimp [IsEdgePathMonotone] at h_mono
-    exact h_mono.1
-  | cons e_mid rest_mid ih =>
-    intro e1 h_mono
-    dsimp [IsEdgePathMonotone] at h_mono
-    have h1 := h_mono.1
-    have h2 := ih e_mid h_mono.2
-    exact Nat.lt_trans h1 h2
-
-/--
-THEOREM 7.3: Edge Timestamp Monotone Closed Loop Impossibility
--/
-theorem edge_monotone_no_causal_cycle {V : Type}
-    (E : GraphEdges V) (H : EdgeTimestampMap V) :
-    ∀ (e1 e_last : Edge V) (rest : List (Edge V)),
-    DirectedEdgePath E (e1 :: rest ++ [e_last]) →
-    IsEdgePathMonotone H (e1 :: rest ++ [e_last]) →
-    H e_last < H e1 →
-    False := by
-  intro e1 e_last rest _ h_mono h_close
-  have h_trans := edge_path_monotonicity_transitive H e1 e_last rest h_mono
-  have h_contra := Nat.lt_trans h_trans h_close
-  exact Nat.lt_irrefl (H e1) h_contra
-```
-
-**Verification Summary:**
-The machine verification in Lean 4 certifies that the construction of new edge timestamps under the Universal Constructor strictly dominates incident in-edges (`new_edge_strictly_dominates_parent`), that strictly increasing edge timestamps along directed paths preserve strict inequality between initial and terminal edges (`edge_path_monotonicity_transitive`), and that closed causal cycles with monotone timestamps are topologically and order-theoretically impossible (`edge_monotone_no_causal_cycle`). This certifies that topological injectivity and irreflexivity hold with zero machine-level ambiguity.
-
-**In Plain English:**  
-Section 4.2.12 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -1561,11 +1562,11 @@ Section 4.3.9.1 formalizes the properties of the QBD proof regarding algebraic r
 :::note[**Lean 4 Encoding of Annotation Map Rigidity via Morphism Uniqueness and Involution**]
 :::
 
-Type-theoretic certification of the deterministic constriction established in **Algebraic Rigidity of the Annotation Map** <Ref id="4.3.9" label="§4.3.9" /> proceeds via the following verification strategy under the **Stabilizer Isomorphism** <Ref id="3.5.2" label="§3.5.2" />:
+Type-theoretic certification of the deterministic rigidity established in **Algebraic Rigidity of the Annotation Map** <Ref id="4.3.9" label="§4.3.9" /> proceeds via the following verification strategy:
 
-1.  **Group Structure:** The `BitVector` type and `xor_vec` function encode the algebraic structure of the syndrome vectors and Pauli frame shifts over $(\mathbb{F}_2^n, \oplus)$.
-2.  **Affine Shift Axiomatics:** `IsAffineShift k u` axiomatizes the update morphism by base anchoring ($k(0) = u$) and translation equivariance ($k(s_1 \oplus s_2) = k(s_1) \oplus s_2$).
-3.  **Morphism Uniqueness & Reversible Involution:** Theorem `affine_shift_uniquely_determined` proves that any affine shift map is uniquely forced to equal `shift_op u`, `affine_morphism_unique` proves that any two candidate morphisms $k_1, k_2$ are identically equal ($k_1 = k_2$), and `comonad_shift_involution` proves that applying the same update twice is the identity ($T_u(T_u(\sigma)) = \sigma$).
+1.  **Model:** Binary syndrome vectors over $(\mathbb{F}_2^n, \oplus)$ with coordinatewise exclusive-or action and affine shift predicates anchored at zero model Pauli frame updates under **Stabilizer Isomorphism** <Ref id="3.5.2" label="§3.5.2" />.
+2.  **Certified Claims:** The module certifies that base anchoring and translation equivariance uniquely force any affine update map to equal the canonical binary shift, that any two such update maps coincide identically, and that repeated application of the same shift is involutive for **Algebraic Rigidity of the Annotation Map** <Ref id="4.3.9" label="§4.3.9" />.
+3.  **Scope Boundary:** Base anchoring and translation equivariance over $\mathbb{F}_2^n$ are supplied as explicit axiomatic premises on the candidate update map. Deriving those equivariance premises from microscopic stabilizer dynamics lies outside this algebraic rigidity certificate.
 
 ```lean
 def BitVector (n : Nat) := Fin n → Bool
@@ -1638,7 +1639,8 @@ theorem comonad_shift_involution {n : Nat}
 ```
 
 **Verification Summary:**
-The type definitions `BitVector` and `xor_vec` encode the boolean syndrome spaces and physical updates as coordinate-wise XOR actions over $\mathbb{F}_2^n$. The Lean proposition `affine_shift_uniquely_determined` proves from the base anchor and translation equivariance axioms that any candidate morphism is uniquely forced to equal the XOR shift operator, and `affine_morphism_unique` certifies that any two candidate morphisms are identically equal, leaving zero gauge freedom in the awareness layer. Furthermore, `comonad_shift_involution` proves that double applications strictly invert, verifying the algebraic rigidity claimed in **Algebraic Rigidity of the Annotation Map** <Ref id="4.3.9" label="§4.3.9" />.
+
+The machine-checked proofs confirm that base anchoring and translation equivariance over binary syndrome vectors uniquely determine the affine update map, eliminate all residual gauge freedom between candidate morphisms, and ensure that every shift update is its own inverse. Microscopic derivation of the equivariance premises from physical stabilizer dynamics remains outside this finite algebraic certificate. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the rigidity claims of **Algebraic Rigidity of the Annotation Map** <Ref id="4.3.9" label="§4.3.9" />.
 
 **In Plain English:**  
 Section 4.3.9.3 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
@@ -1799,16 +1801,16 @@ Section 4.3.11.1 formalizes the properties of the QBD calculation regarding simu
 
 ---
 
-### 4.3.12 Type-Theoretic Validation via Lean 4 Core {#4.3.12}
+### 4.3.11.2 Type-Theoretic Validation via Lean 4 Core {#4.3.11.2}
 
 :::note[**Lean 4 Encoding of Comonadic Laws via Definitional Equality**]
 :::
 
-Type-theoretic certification of the graph-changing product construction established in (**Awareness Comonad** <Ref id="4.3.11" label="§4.3.11" />) proceeds via the following verification strategy:
+Type-theoretic certification of the graph-changing comonadic construction in **Awareness Comonad** <Ref id="4.3.11" label="§4.3.11" /> proceeds via the following verification strategy:
 
-1.  **Global Encoding:** Directed Boolean adjacency and diagnostic fields on all ordered triples specify graph observations and their symmetric differences (**Annotated Causal Graphs (AnnCG)** <Ref id="4.3.1" label="§4.3.1" />).
-2.  **Transport and Naturality:** The proof terms certify observation displacement, endpoint transport composition, both naturality squares and faithful observation transport.
-3.  **Comonad Laws:** Projection and duplication satisfy the two counit identities and coassociativity with identity base transport.
+1.  **Model:** Directed Boolean adjacencies paired with diagnostic observation fields on all ordered vertex triples model **Annotated Causal Graphs (AnnCG)** <Ref id="4.3.1" label="§4.3.1" />, symmetric-difference observation displacements, and endpoint transport maps.
+2.  **Certified Claims:** The module certifies observation-displacement cancellation, endpoint transport composition, both naturality squares, faithful observation transport, and the two counit and coassociativity laws of **Awareness Comonad** <Ref id="4.3.11" label="§4.3.11" />.
+3.  **Scope Boundary:** The certificate verifies explicit componentwise comonad and naturality identities for the declared product-observation structure. Physical derivation of the diagnostic controls and dynamical selection of graph updates remain outside this structural module.
 
 ```lean
 namespace QBD.Awareness
@@ -1928,10 +1930,10 @@ end QBD.Awareness
 
 **Verification Summary:**
 
-The global observation map evaluates each pair-product check at every ordered triple. Boolean case analysis certifies the incidence identity and endpoint cancellation; the resulting transport identities close the composition and comonad goals. The graph-changing naturality proof transports both copied observation fields. Compilation under Lean 4.35.0 contains no admitted proofs or additional axioms; the axiom reports list only the standard extensionality and quotient principles where used. Lean kernel acceptance certifies these explicit component identities for the corresponding proof, rather than a physical derivation of the diagnostic controls.
+The machine-checked proofs establish observation-displacement cancellation, transport composition, both graph-changing naturality squares, and the left counit, right counit, and coassociativity comonad laws across arbitrary ordered triples. These explicit component identities do not derive physical diagnostic controls or microscopic update dynamics. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the comonadic laws of **Awareness Comonad** <Ref id="4.3.11" label="§4.3.11" />.
 
 **In Plain English:**  
-Section 4.3.12 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
+Section 4.3.11.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -2602,16 +2604,16 @@ Section 4.4.8 formalizes the properties of the QBD proof regarding information-t
 
 ---
 
-### 4.4.9 Type-Theoretic Validation via Lean 4 Core {#4.4.9}
+### 4.4.8.1 Type-Theoretic Validation via Lean 4 Core {#4.4.8.1}
 
 :::note[**Lean 4 Encoding of Information-Theoretic Foundations and Modulus Invariance**]
 :::
 
-Type-theoretic certification of the information-theoretic foundations and base-conversion modulus established in **Information-Theoretic Foundations** <Ref id="4.4.1" label="§4.4.1" /> and **Information-Theoretic Foundations** <Ref id="4.4.8" label="§4.4.8" /> proceeds via the following verification strategy:
+Type-theoretic certification of the prior uniqueness and simplicial boundary identities in **Information-Theoretic Foundations** <Ref id="4.4.8" label="§4.4.8" /> proceeds via the following verification strategy:
 
-1.  **Combinatorial Base Priors:** The Lean proposition `permutation_invariance_uniquely_determines_prior` proves that automorphism invariance under the $\mathfrak{S}_2$ bit-flip permutation group uniquely forces the unbiased Bernoulli prior $Q_0 = 1/2$ without free parameters.
-2.  **Specified Decision Count:** The Lean theorems `triad_interaction_ports_is_six` and `simplicial_permittivity_scale` evaluate $3 \times 2 = 6$ and $2^6=64$ under the defined two-decision-per-vertex convention. Independence, fairness and the attempt clock are separate premises of the probability and rate interpretation.
-3.  **Simplicial Boundary Integrability:** The Lean theorem `simplicial_boundary_cycle_closed` proves by structural induction on finite integer-weighted 2-chains that the iterated boundary vanishes at every vertex ($\partial_1 \circ \partial_2 = 0$), verifying that the boundary of any oriented 2-simplex forms a closed cycle.
+1.  **Model:** Abstract ordered field structures with bit-flip permutation symmetry, a declared two-decision-per-vertex triad counting convention, and finite integer-weighted oriented 1-chains and 2-chains model prior selection and simplicial boundary operators.
+2.  **Certified Claims:** The module certifies that bit-flip permutation invariance forces the unbiased prior $Q_0 = 1/2$ for **Information Modulus & Prior Uniqueness** <Ref id="4.4.2" label="§4.4.2" />, evaluates the six-port and sixty-four-assignment decision counts, and proves vanishing iterated boundary ($\partial_1 \circ \partial_2 = 0$) on arbitrary integer-weighted 2-chains.
+3.  **Scope Boundary:** Field axioms, the two-decision-per-vertex counting convention, and equal-mass fair probability assignments are stipulated as explicit premises rather than derived from external graph incidence or a continuum attempt clock.
 
 ```lean
 structure ProbField (α : Type) where
@@ -2749,14 +2751,18 @@ theorem simplicial_boundary_cycle_closed {V : Type} [DecidableEq V]
   | cons hd tl ih =>
     rcases hd with ⟨k, a, b, c⟩
     simp [boundary2, boundary1_append, simplex_boundary1_boundary2, ih]
+
+#print axioms permutation_invariance_uniquely_determines_prior
+#print axioms triad_interaction_ports_is_six
+#print axioms simplicial_boundary_cycle_closed
 ```
 
 **Verification Summary:**
 
-The Lean block proves the bit-flip prior identity under its explicit algebraic field assumptions, evaluates the declared decision counts, and proves simplicial boundary cycle closure across arbitrary integer-weighted 2-chains. Its decision-channel definition stipulates two variables per vertex; the arithmetic does not derive that convention from external edge incidence, and the resulting 64 assignments carry equal mass only when the independent fair law is supplied. Interpreting their probability as a continuum drive also requires the reference attempt clock. For oriented chains encoded by `Chain1` and `Chain2`, structural induction over 2-chains paired with `boundary1_append`, `simplex_boundary1_boundary2`, and linear integer arithmetic (`omega`) eliminates every vertex incidence contribution identically, verifying $\partial_1 \circ \partial_2 = 0$. The block contains no admitted proof or custom axiom declaration, while its field structures carry explicit premises. Lean kernel acceptance certifies the conditional prior identity and combinatorial boundary identities (**Information Modulus & Prior Uniqueness** <Ref id="4.4.2" label="§4.4.2" />).
+The machine-checked proofs confirm that bit-flip permutation invariance forces the unbiased prior $1/2$ under the declared field premises, evaluate the six-port and sixty-four-state triad counts, and prove $\partial_1 \circ \partial_2 = 0$ on arbitrary integer-weighted 2-chains. The two-decision-per-vertex convention, independent fair probability law, and continuum attempt clock remain external premises outside this discrete algebraic check. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the conditional prior and boundary identities of **Information-Theoretic Foundations** <Ref id="4.4.8" label="§4.4.8" />.
 
 **In Plain English:**  
-Section 4.4.9 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
+Section 4.4.8.1 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -3201,16 +3207,16 @@ Section 4.5.8 formalizes the properties of the QBD proof regarding universal con
 
 ---
 
-### 4.5.9 Type-Theoretic Validation via Lean 4 Core {#4.5.9}
+### 4.5.8.1 Type-Theoretic Validation via Lean 4 Core {#4.5.8.1}
 
 :::note[**Lean 4 Encoding of Isolated Triad Self-Stress and Deletion Probability**]
 :::
 
-Type-theoretic certification of the constitutive deletion self-stress functional established in **Universal Constructor** <Ref id="4.5.5" label="§4.5.5" /> and **Deletion Probability** <Ref id="4.5.7" label="§4.5.7" /> proceeds via the following verification strategy:
+Type-theoretic certification of the isolated-triad deletion self-stress functional in **Universal Constructor** <Ref id="4.5.5" label="§4.5.5" /> and **Deletion Probability** <Ref id="4.5.7" label="§4.5.7" /> proceeds via the following verification strategy:
 
-1.  **Canonical Isolated Triad Topology:** The structure `TriadGraph` and definition `canonical_isolated_3cycle` encode the directed 3-cycle topology $0 \to 1 \to 2 \to 0$ over a 3-vertex carrier.
-2.  **Topological Vertex Participation:** The function `vertex_cycle_participation` evaluates the participation of each constituent vertex in closed directed cycles, and theorem `canonical_triad_vertex_participation` proves that every vertex in an isolated 3-cycle participates in exactly one cycle.
-3.  **Self-Stress Derivation:** The function `topological_deletion_stress` implements the constitutive functional $s_{\mathrm{del}} = (\sum_{x} |\mathcal{C}_3(x)|) - 1$, and theorem `isolated_3cycle_self_stress_eq_two` certifies by definitional reduction (`rfl`) that an isolated 3-cycle yields exactly $s_{\mathrm{del}} = 2$, evaluating the deletion probability to $Q_{\mathrm{del}}(2) \approx 0.999$.
+1.  **Model:** A finite three-vertex directed 3-cycle topology together with vertex cycle-participation counting and the constitutive deletion self-stress functional $s_{\mathrm{del}} = (\sum_x |\mathcal{C}_3(x)|) - 1$ model an isolated triad excitation.
+2.  **Certified Claims:** The module certifies that every vertex in the canonical isolated directed 3-cycle participates in exactly one closed 3-cycle and that the constitutive deletion self-stress evaluates strictly to $s_{\mathrm{del}} = 2$ for **Deletion Probability** <Ref id="4.5.7" label="§4.5.7" />.
+3.  **Scope Boundary:** The certificate verifies the exact discrete integer value of the constitutive stress functional on the isolated 3-cycle topology. Numerical evaluation of the resulting Boltzmann deletion probability and continuum quenching dynamics remain outside this finite combinatorial check.
 
 ```lean
 def TriadGraph := Fin 3 → Fin 3 → Bool
@@ -3246,10 +3252,11 @@ theorem isolated_3cycle_self_stress_eq_two :
 ```
 
 **Verification Summary:**
-The formal proofs certified in Lean 4 demonstrate that the constitutive deletion self-stress functional evaluates strictly to $s_{\mathrm{del}} = (1+1+1) - 1 = 2$ from raw graph topology with zero empirical parameters (`isolated_3cycle_self_stress_eq_two`). Under the canonical reference priors $(\lambda_0, \mu_0) = (e-1, 1/\sqrt{2\pi})$, this guarantees that isolated single-cycle excitations face a deletion probability $Q_{\mathrm{del}}(2) \approx 0.99885$, ensuring that unassisted topological fluctuations rapidly quench into the absorbing vacuum state.
+
+The machine-checked proofs establish that every vertex of an isolated directed 3-cycle participates in exactly one closed 3-cycle and that the constitutive deletion self-stress functional evaluates strictly to $s_{\mathrm{del}} = 2$ without free parameters. Numerical probability evaluation under reference priors and dynamical vacuum quenching remain outside this finite topological check. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the topological stress evaluation in **Deletion Probability** <Ref id="4.5.7" label="§4.5.7" />.
 
 **In Plain English:**  
-Section 4.5.9 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
+Section 4.5.8.1 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -3280,7 +3287,7 @@ Section 4.6.1 formalizes the properties of the QBD definition regarding evolutio
 Let a finite-horizon graph process use the four-stage realization map and its product sampling law (**Evolution Operator** <Ref id="4.6.1" label="§4.6.1" />). Then its transition kernel is the pushforward of that law, its full-trajectory Shannon entropy is nondecreasing, and KL divergence contracts when two state distributions evolve under the same kernel.
 
 **In Plain English:**  
-Section 4.6.2 formalizes the properties of the QBD theorem regarding emergent dynamics.
+The kernel is the pushforward of its sampling law. The entropy conclusions hold on the stated finite horizon, and the finite-ledger exclusion applies to a two-sided unpumped realization.
 
 ---
 
@@ -4128,16 +4135,16 @@ Section 4.6.9 formalizes the properties of the QBD proof regarding emergent dyna
 
 ---
 
-### 4.6.10 Type-Theoretic Validation via Lean 4 Core {#4.6.10}
+### 4.6.9.1 Type-Theoretic Validation via Lean 4 Core {#4.6.9.1}
 
 :::note[**Lean 4 Encoding of Move Disjointness and Addition Confluence**]
 :::
 
-Type-theoretic certification of the frozen-proposal set operations used in **Emergent Dynamics** <Ref id="4.6.9" label="§4.6.9" /> and specified by **Evolution Operator** <Ref id="4.6.1" label="§4.6.1" /> proceeds via the following verification strategy:
+Type-theoretic certification of the frozen-proposal set operations in **Emergent Dynamics** <Ref id="4.6.9" label="§4.6.9" /> and **Evolution Operator** <Ref id="4.6.1" label="§4.6.1" /> proceeds via the following verification strategy:
 
-1.  **Move Grammar Encoding:** Edge subsets are represented as predicates over directed vertex pairs `Edge V -> Prop`. An addition proposal set $A_{\mathrm{edges}}$ satisfies `IsLegalAdditionSet E A_edges` if every proposed edge is absent from the existing topology $E$. A deletion set $D$ satisfies `IsLegalDeletionSet E D` if every candidate deletion belongs to $E$.
-2.  **Move Disjointness and Race-Free Invariance:** The Lean theorem `dynamic_move_disjointness` formally proves that $A_{\mathrm{edges}} \cap D = \emptyset$, ruling out conflicting update requests on identical edges. Theorem `dynamic_race_free_invariance` proves that newly added edges are guaranteed to survive deletions occurring within the identical tick.
-3.  **Step 3 Confluence Algebra:** The operator `merge_edge` accumulates additions into the intermediate graph. Theorems `parallel_addition_commutes` and `parallel_addition_idempotent` prove that concurrent additions commute in arbitrary order and fold duplicate proposals idempotently, ensuring deterministic state progression.
+1.  **Model:** Edge subsets represented as predicates on directed vertex pairs over an arbitrary vertex type, together with legal addition-proposal sets (absent edges), legal deletion sets (present edges), and edge-merge updates, model the parallel scheduler.
+2.  **Certified Claims:** The module certifies strict disjointness of legal addition and deletion sets within a tick, race-free survival of newly added edges against concurrent deletions, and commutativity and idempotence of concurrent edge additions for **Emergent Dynamics** <Ref id="4.6.9" label="§4.6.9" />.
+3.  **Scope Boundary:** Legality of each frozen proposal set with respect to the pre-tick edge predicate is taken as an explicit input premise. Probabilistic sampling of proposals, multi-tick convergence, and continuum hydrodynamic limits remain outside this set-algebraic certificate.
 
 ```lean
 def Edge (V : Type) := V × V
@@ -4216,13 +4223,19 @@ theorem parallel_addition_idempotent {V : Type}
   · intro h; rcases h with hE | he
     · exact Or.inl (Or.inl hE)
     · exact Or.inr he
+
+#print axioms dynamic_move_disjointness
+#print axioms dynamic_race_free_invariance
+#print axioms parallel_addition_commutes
+#print axioms parallel_addition_idempotent
 ```
 
 **Verification Summary:**
-The formalization models the parallel move scheduler over arbitrary vertex types with zero postulated axioms and zero unverified dependencies. The constructive Lean theorem `dynamic_move_disjointness` certifies that accepted additions and accepted deletions generated within identical parallel ticks are strictly disjoint, while `dynamic_race_free_invariance` validates that newly created edges cannot be concurrently destroyed. Furthermore, theorems `parallel_addition_commutes` and `parallel_addition_idempotent` confirm that concurrent additions commute in arbitrary sequence and fold duplicate proposals idempotently. The Lean type-checker's acceptance of these machine-checked proofs validates the deterministic confluence and structural consistency of the discrete parallel scheduler under **Emergent Dynamics** <Ref id="4.6.9" label="§4.6.9" />.
+
+The machine-checked proofs establish that legal addition and deletion proposal sets within a parallel tick are strictly disjoint, that newly added edges survive concurrent deletions, and that parallel additions commute and fold duplicates idempotently. Proposal sampling probabilities and continuum hydrodynamic scaling remain outside this discrete set-algebraic check. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the deterministic scheduler confluence claims of **Emergent Dynamics** <Ref id="4.6.9" label="§4.6.9" />.
 
 **In Plain English:**  
-Section 4.6.10 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
+Section 4.6.9.1 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 

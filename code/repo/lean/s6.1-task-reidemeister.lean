@@ -150,3 +150,8 @@ theorem del_decreases_complexity
         have ih' : (applyDel tl e).length < tl.length := by
           simpa [complexity] using ih htl
         simp [heq, Nat.succ_lt_succ ih']
+
+#print axioms artin_braid_relation
+#print axioms typeI_is_trivial_braid
+#print axioms typeIII_realizes_braid_relation
+#print axioms del_decreases_complexity

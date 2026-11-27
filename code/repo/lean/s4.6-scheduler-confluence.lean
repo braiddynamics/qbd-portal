@@ -94,3 +94,8 @@ theorem parallel_addition_idempotent {V : Type}
     rcases h with hE | he
     · exact Or.inl (Or.inl hE)
     · exact Or.inr he
+
+#print axioms dynamic_move_disjointness
+#print axioms dynamic_race_free_invariance
+#print axioms parallel_addition_commutes
+#print axioms parallel_addition_idempotent

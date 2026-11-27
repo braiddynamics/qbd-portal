@@ -304,3 +304,8 @@ theorem simplicial_boundary_cycle_closed {V : Type} [DecidableEq V]
   | cons hd tl ih =>
     rcases hd with ⟨k, a, b, c⟩
     simp [boundary2, boundary1_append, simplex_boundary1_boundary2, ih]
+
+#print axioms permutation_invariance_uniquely_determines_prior
+#print axioms vacuum_odds_ratio_temperature_invariant
+#print axioms triad_interaction_ports_is_six
+#print axioms simplicial_boundary_cycle_closed

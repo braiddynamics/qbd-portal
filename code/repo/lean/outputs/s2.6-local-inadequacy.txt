@@ -1,0 +1,4 @@
+'LocalInadequacy.least_constructive_countermodel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalInadequacy.least_static_countermodel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalInadequacy.perimeter_mutual_mediation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalInadequacy.spatial_triangle_event_acyclic' depends on axioms: [propext, Classical.choice, Quot.sound]

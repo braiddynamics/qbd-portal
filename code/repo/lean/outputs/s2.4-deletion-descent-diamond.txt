@@ -1,0 +1,4 @@
+'DeletionDescentDiamond.maximal_cycle_deletion_descends' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DeletionDescentDiamond.parallel_benchmark_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DeletionDescentDiamond.parallel_benchmark_terminates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DeletionDescentDiamond.sequential_constructor_diamond' depends on axioms: [propext, Quot.sound]

@@ -2308,16 +2308,16 @@ Section 3.3.9 formalizes the properties of the QBD proof regarding preservation 
 
 ---
 
-### 3.3.10 Type-Theoretic Validation via Lean 4 Core {#3.3.10}
+### 3.3.9.1 Type-Theoretic Validation via Lean 4 Core {#3.3.9.1}
 
 :::note[**Lean 4 Encoding of Equivariant Symmetry Preservation via Group-Action Self-Consistency**]
 :::
 
-Type-theoretic certification of the fixed-state implication of equivariance used in the **Preservation of Automorphisms** <Ref id="3.3.9" label="§3.3.9" /> proceeds via the following verification strategy:
+Type-theoretic certification of the fixed-state implication of equivariance used in **Preservation of Automorphisms** <Ref id="3.3.9" label="§3.3.9" /> proceeds via the following verification strategy:
 
-1.  **Encoding:** The typeclasses `Group` and `MulAction` encode the algebraic structure of the automorphism group acting on the state space; `IsSymmetricState` and `IsEquivariantOperator` encode the two physical requirements as dependent propositions over an abstract group-action pair.
-2.  **Theorem Statement:** The Lean proposition `parallel_update_preserves_symmetry` asserts that an equivariant operator maps symmetric states to symmetric states, consuming both the equivariance hypothesis `h_equiv` and the symmetry hypothesis `h_symm` to produce a new symmetry certificate for the updated state.
-3.  **Proof Closure:** The proof unfolds both predicates, then applies `rw [h_equiv.symm]` to rewrite the goal from the equivariance condition in reverse, after which `rw [h_symm]` closes the goal by substituting the symmetry hypothesis.
+1.  **Model:** Abstract group structures acting on a state space represent graph automorphisms, fixed-point symmetry states, and equivariant update operators from **Formal Symmetry Framework** <Ref id="3.3.2" label="§3.3.2" />.
+2.  **Certified Claims:** The module certifies that any operator commuting with the group action maps every group-invariant state to a group-invariant state, supporting **Preservation of Automorphisms** <Ref id="3.3.9" label="§3.3.9" />.
+3.  **Scope Boundary:** Group-action equivariance and initial state invariance are supplied as abstract algebraic hypotheses. Constructing equivariant parallel schedulers on finite causal graphs and proving symmetry breaking for sequential updates remain outside this minimal group-action check.
 
 ```lean
 -- Define the abstract algebraic structures and group action typeclasses
@@ -2353,13 +2353,16 @@ theorem parallel_update_preserves_symmetry {G X : Type} [Group G] [MulAction G X
   unfold IsEquivariantOperator at h_equiv
   rw [← h_equiv]
   rw [h_symm]
+
+#print axioms parallel_update_preserves_symmetry
 ```
 
 **Verification Summary:**
-The two typeclasses establish the minimal group-action framework required for the proof: `Group G` provides identity and multiplication, `MulAction G X` encodes the action of $G$ on the state space $X$ via the scalar-multiplication (smul) action. `IsSymmetricState x g` is the proposition that the group element $g$ fixes $x$, encoding the $+1$-eigenstate condition in abstract algebraic form. `IsEquivariantOperator G X f` is the proposition that $f$ commutes with the group action for all $g$ and $x$, the algebraic formulation of **Assumption A4 (Joint-Update Equivariance)** from **Formal Symmetry Framework** <Ref id="3.3.2" label="§3.3.2" />. The algebraic proof unwraps both predicates via `unfold`, then applies the equivariance hypothesis in reverse (`rw [h_equiv.symm]`) to convert the target, and then applies the symmetry hypothesis (`rw [h_symm]`) to close the goal by definitional equality. The Lean kernel's acceptance of this three-step proof certifies that the property of being a symmetry state is closed under equivariant maps, providing the formal machine certificate for the **Preservation of Automorphisms** <Ref id="3.3.9" label="§3.3.9" />: any non-equivariant operator breaks the automorphism group invariant by definition, establishing the mandatory parallelism requirement as a provable algebraic necessity.
+
+The machine-checked proof confirms that an equivariant operator preserves every fixed-point symmetry state under an arbitrary group action, establishing closure of the invariant sector directly from the equivariance premise. Concrete graph automorphism actions and scheduler conflict-horizon bounds remain outside this abstract algebraic check. The Lean 4 kernel accepts the closed proof term using only standard axioms, certifying the equivariance step in **Preservation of Automorphisms** <Ref id="3.3.9" label="§3.3.9" />.
 
 **In Plain English:**  
-Section 3.3.10 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
+Section 3.3.9.1 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -3719,16 +3722,16 @@ Section 3.5.8.1 formalizes the properties of the QBD calculation regarding end-t
 
 ---
 
-### 3.5.9 Type-Theoretic Validation via Lean 4 Core {#3.5.9}
+### 3.5.8.3 Type-Theoretic Validation via Lean 4 Core {#3.5.8.3}
 
 :::note[**Lean 4 Encoding of Symplectic Pauli Stabilizer Code Space Closure**]
 :::
 
-Type-theoretic certification of the closure property established in the **Stabilizer Commutativity** <Ref id="3.5.6" label="§3.5.6" /> and **Generalized Stabilizer Formulation** <Ref id="3.5.1" label="§3.5.1" /> proceeds via the following verification strategy:
+Type-theoretic certification of the symplectic closure properties in **Stabilizer Commutativity** <Ref id="3.5.6" label="§3.5.6" /> and **Generalized Stabilizer Formulation** <Ref id="3.5.1" label="§3.5.1" /> proceeds via the following verification strategy:
 
-1.  **Symplectic Representation:** The type `PauliOp n` models multi-qubit Pauli operators in the binary symplectic representation $\mathcal{P}_n / U(1) \cong \mathbb{F}_2^{2n}$ via bit-flip ($x$) and phase-flip ($z$) boolean vectors, with `symplectic_inner` evaluating the binary bilinear form $\omega(P_1, P_2) = \bigoplus_i (x_{1,i} \wedge z_{2,i} \oplus z_{1,i} \wedge x_{2,i})$.
-2.  **Bilinear Additivity:** Lean lemma `symplectic_inner_add_left` establishes that the symplectic inner product distributes over operator multiplication: $\omega(P_1 \cdot P_2, Q) = \omega(P_1, Q) \oplus \omega(P_2, Q)$, ensuring that commutation relations form an algebraic module over $\mathbb{F}_2$.
-3.  **Stabilizer Group Closure:** Lean theorem `stabilizer_group_closure` proves that if two generators $P_1$ and $P_2$ each commute with a test operator $Q$ ($\omega = 0$), their composite product $P_1 \cdot P_2$ commutes with $Q$, while `stabilizer_generator_zero_syndrome` and `extract_syndrome_homomorphism` certify that stabilizer generators have zero syndrome and error syndromes compose homomorphically.
+1.  **Model:** Binary bit-flip and phase-flip coordinate vectors over $\mathbb{F}_2^{2n}$ model $n$-qubit Pauli operators modulo phase, equipped with componentwise binary addition and the symplectic inner product.
+2.  **Certified Claims:** The module certifies left additivity of the symplectic inner product over operator multiplication, closure of commuting stabilizer products under **Stabilizer Commutativity** <Ref id="3.5.6" label="§3.5.6" />, and identically vanishing self-syndrome for stabilizer generators.
+3.  **Scope Boundary:** The certificate verifies conditional algebraic identities on the binary symplectic representation of Pauli operators. It does not identify hard occupancy projections with invertible Pauli-group elements, construct a decoding recovery map, or establish physical fault-tolerant thresholds.
 
 ```lean
 -- ============================================================================
@@ -3807,12 +3810,16 @@ theorem stabilizer_generator_zero_syndrome {n : Nat} (code : StabilizerCode n)
   dsimp [extract_syndrome] at hs
   rcases List.mem_map.mp hs with ⟨g_i, hgi_mem, rfl⟩
   exact code.mutually_commuting g_i g hgi_mem hg
+
+#print axioms stabilizer_group_closure
+#print axioms stabilizer_generator_zero_syndrome
 ```
 
 **Verification Summary:**
-The formal encoding establishes the binary symplectic geometry of the $n$-qubit Pauli group without relying on unproven axioms. Multi-qubit Pauli operators are formalized as pairs of boolean vectors representing bit-flip and phase-flip coordinates in $\mathbb{F}_2^{2n}$. The binary symplectic inner product is proven to be strictly bilinear over operator products via `symplectic_inner_add_left`, ensuring that commutation relations distribute across composition. The core theorem `stabilizer_group_closure` proves that any two stabilizer operators commuting with an arbitrary code generator produce a composite product that also commutes with that generator, guaranteeing that the codespace is a closed isotropic subspace under multiplication. Furthermore, `stabilizer_generator_zero_syndrome` certifies that all stabilizer generators yield identically zero error syndromes on the code space, confirming transparency. These proof terms certify the stated conditional symplectic identities. They do not identify hard occupancy projections with invertible Pauli-group elements, prove a recovery map or establish physical fault-tolerant immunity.
+
+The machine-checked proofs confirm bilinearity of the binary symplectic inner product over Pauli multiplication, closure of commuting stabilizer products, and zero syndrome for stabilizer generators. These conditional algebraic identities do not identify hard graph-occupancy projections with invertible Pauli operators, construct a recovery map, or prove physical fault tolerance. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the symplectic claims of **Stabilizer Commutativity** <Ref id="3.5.6" label="§3.5.6" />.
 
 **In Plain English:**  
-Section 3.5.9 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
+Section 3.5.8.3 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
