@@ -1,0 +1,2 @@
+'QBDMathlib.Ch07.topological_statistics' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch07.concrete_topological_statistics' depends on axioms: [propext, Classical.choice, Quot.sound]

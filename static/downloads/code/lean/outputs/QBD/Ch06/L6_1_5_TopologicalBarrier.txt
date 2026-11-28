@@ -1,0 +1,4 @@
+'QBD.Ch06.protected_word_preserves' depends on axioms: [propext]
+'QBD.Ch06.invariant_change_requires_unprotected_task' depends on axioms: [propext]
+'QBD.Ch06.tripartite_vacuum_obstruction' depends on axioms: [propext, Quot.sound]
+'QBD.Ch06.zero_writhe_commutator_vacuum_obstruction' depends on axioms: [propext, Quot.sound]

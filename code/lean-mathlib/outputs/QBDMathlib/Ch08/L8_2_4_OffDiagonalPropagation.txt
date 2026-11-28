@@ -1,0 +1,5 @@
+'QBDMathlib.Ch08.bracket_FF' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch08.bracket_FS' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch08.bracket_SS' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch08.bracket_SF' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch08.off_diagonal_propagation' depends on axioms: [propext, Classical.choice, Quot.sound]

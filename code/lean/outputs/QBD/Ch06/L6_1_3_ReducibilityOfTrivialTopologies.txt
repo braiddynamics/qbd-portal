@@ -1,0 +1,5 @@
+'QBD.Ch06.edge_only_locally_reducible' depends on axioms: [propext, Quot.sound]
+'QBD.Ch06.del_decreases_complexity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBD.Ch06.certified_edge_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBD.Ch06.locally_reducible_by_deletion' depends on axioms: [propext, Quot.sound]
+'QBD.Ch06.cancelling_pair_reduces' does not depend on any axioms

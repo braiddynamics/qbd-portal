@@ -1,0 +1,5 @@
+'QBDMathlib.Ch08.charged_mass_linear_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch08.boson_mass_prediction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch08.neutral_mass_diagonalization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch08.photon_massless_eigenvector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch08.z_boson_eigenvector' depends on axioms: [propext, Classical.choice, Quot.sound]

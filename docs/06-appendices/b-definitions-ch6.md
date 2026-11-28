@@ -17,6 +17,20 @@ A localized subgraph $\xi \subset G$ exhibits **Local Reducibility** if there ex
 2.  **Horizon Compliance:** Each constituent operation $r_i$ acts exclusively upon vertices located within the causal horizon radius $R$ of the target edge, thereby satisfying the strict locality constraint of the Universal Constructor.
 3.  **Invariant Preservation:** The sequence preserves the global topological invariants of the subgraph, specifically maintaining the Jones Polynomial $V_\xi(t)$ invariant, while mapping the geometric realization of the trivial unknot to the empty set or to a single, non-interacting vacuum cycle.
 
+**Lean 4 (`QBD.Ch06.Defs`):**
+```lean
+/-- §6.1.1. A legal, horizon-supported rewrite to a simpler configuration, preserving
+the registered invariant. The caller supplies the graph realization of the invariant
+and the predicate selecting vacuum representatives. -/
+def LocalReducibility [DecidableEq V] {I : Type}
+    (horizon : ∀ {G H : TaskGraph V}, Task G H → Prop)
+    (invariant : TaskGraph V → I) (vacuum : TaskGraph V → Prop)
+    (cycleCount : TaskGraph V → Nat) (G : TaskGraph V) : Prop :=
+  ∃ (H : TaskGraph V) (word : TaskWord G H), word.Respects horizon ∧
+    (H.edges.length < G.edges.length ∨ cycleCount H < cycleCount G) ∧
+    invariant H = invariant G ∧ vacuum H
+```
+
 **In Plain English:**  
 Section 6.1.1 formalizes the properties of the QBD definition regarding local reducibility.
 
@@ -411,181 +425,168 @@ Section 6.1.3.2 formalizes the properties of the QBD calculation regarding legal
 
 ### 6.1.3.3 Type-Theoretic Validation via Lean 4 Core {#6.1.3.3}
 
-:::note[**Lean 4 Encoding of Legality-Indexed Elementary Tasks via Dependent Task Space and Reidemeister Realization**]
+:::note[**Lean 4 Encoding of Reducibility of Trivial Topologies via Certified Task Words and Edge Deletion**]
 :::
 
-Type-theoretic certification of the local task guards, braid identities, and deletion complexity in **Reducibility of Trivial Topologies** <Ref id="6.1.3.1" label="§6.1.3.1" /> proceeds via the following verification strategy:
+Type-theoretic certification of the local task guards, braid identities, and deletion-driven reducibility established in **Reducibility of Trivial Topologies** <Ref id="6.1.3" label="§6.1.3" /> proceeds via the following verification strategy:
 
-1.  **Model:** Inductive three-strand Artin braid words modulo the Yang-Baxter relation, Reidemeister generator maps, and legality-indexed edge addition and deletion guards over finite graph fragments model local moves of **Elementary Task Space** <Ref id="1.5.1" label="§1.5.1" />.
-2.  **Certified Claims:** The module certifies triviality of Type I moves, realization of the Artin braid exchange $\sigma_1\sigma_2\sigma_1 \sim \sigma_2\sigma_1\sigma_2$ under Type III moves, and strict decrease of encoded edge-list complexity under certified edge deletion for **Reducibility of Trivial Topologies** <Ref id="6.1.3.1" label="§6.1.3.1" />.
-3.  **Scope Boundary:** The addition guard checks distinct endpoints and edge freshness locally. Lifting a full diagram word into a PUC-compliant graph trajectory requires graph-side certificates at each intermediate step that lie outside this local module.
+1.  **Model:** Three-strand Artin braid words modulo the Yang-Baxter relation, Reidemeister generator maps, and legality-indexed elementary addition and deletion task words over finite duplicate-free edge graphs represent local moves of **Elementary Task Space** <Ref id="1.5.1" label="§1.5.1" />.
+2.  **Certified Claims:** The module certifies Type I triviality, Type III realization of the Artin braid relation, strict edge-count decrease under present-edge deletion, exact edge-count balance for certified task words, cancelling-pair reduction, and explicit deletion-word local reducibility for trivial edge-only configurations in **Reducibility of Trivial Topologies** <Ref id="6.1.3.1" label="§6.1.3.1" />.
+3.  **Scope Boundary:** Horizon-supported deletion witnesses assume a trivial invariant sector and edge-only configurations. Lifting arbitrary unknot diagrams into graph trajectories requires external graph-to-embedding legality certificates.
 
 ```lean
--- ============================================================================
--- Section 6.1: Artin Braid Group B₃, Task Realization & Reidemeister Invariance
--- Standalone Lean 4 Core Formalization (Zero Axioms, Zero Sorry)
--- ============================================================================
+import QBD.Ch06.BraidAlgebra
 
-set_option linter.unusedVariables false
-
--- ----------------------------------------------------------------------------
--- PART 1: THE ARTIN BRAID GROUP B₃ ALGEBRA
--- ----------------------------------------------------------------------------
-
-/--
-Elementary signed generator alphabet for the Artin Braid Group B₃ on 3 strands.
-s1 denotes the over-crossing of strand 1 over strand 2; s2 denotes strand 2 over strand 3.
--/
-inductive BraidGen where
-  | s1     : BraidGen  -- σ₁
-  | s2     : BraidGen  -- σ₂
-  | s1_inv : BraidGen  -- σ₁⁻¹
-  | s2_inv : BraidGen  -- σ₂⁻¹
-  deriving DecidableEq, Repr
-
-/--
-A braid word in B₃ is a finite sequence of elementary generators.
--/
-abbrev BraidWord := List BraidGen
-
-/--
-Braid Equivalence Relation on words in B₃ generated by:
-1. Group inversion: σ_i · σ_i⁻¹ ~ ε and σ_i⁻¹ · σ_i ~ ε
-2. The Artin Braid / Yang-Baxter / Reidemeister III relation:
-   σ₁ · σ₂ · σ₁ ~ σ₂ · σ₁ · σ₂
--/
-inductive BraidEquiv : BraidWord → BraidWord → Prop where
-  | refl (w : BraidWord) : BraidEquiv w w
-  | symm {w1 w2 : BraidWord} : BraidEquiv w1 w2 → BraidEquiv w2 w1
-  | trans {w1 w2 w3 : BraidWord} : BraidEquiv w1 w2 → BraidEquiv w2 w3 → BraidEquiv w1 w3
-  | cong_cons (g : BraidGen) {w1 w2 : BraidWord} : BraidEquiv w1 w2 → BraidEquiv (g :: w1) (g :: w2)
-  | inv_s1 (w : BraidWord) : BraidEquiv (BraidGen.s1 :: BraidGen.s1_inv :: w) w
-  | inv_s1_rev (w : BraidWord) : BraidEquiv (BraidGen.s1_inv :: BraidGen.s1 :: w) w
-  | inv_s2 (w : BraidWord) : BraidEquiv (BraidGen.s2 :: BraidGen.s2_inv :: w) w
-  | inv_s2_rev (w : BraidWord) : BraidEquiv (BraidGen.s2_inv :: BraidGen.s2 :: w) w
-  | reidemeister_III (w : BraidWord) :
-      BraidEquiv (BraidGen.s1 :: BraidGen.s2 :: BraidGen.s1 :: w)
-                 (BraidGen.s2 :: BraidGen.s1 :: BraidGen.s2 :: w)
-
-/--
-THEOREM 6.1.1: The Fundamental Artin Braid Relation Holds in B₃
-Formally proves that the canonical braid words σ₁σ₂σ₁ and σ₂σ₁σ₂ are equivalent under BraidEquiv.
--/
-theorem artin_braid_relation :
-    BraidEquiv [BraidGen.s1, BraidGen.s2, BraidGen.s1]
-               [BraidGen.s2, BraidGen.s1, BraidGen.s2] := by
-  have h := BraidEquiv.reidemeister_III []
-  exact h
-
--- ----------------------------------------------------------------------------
--- PART 2: GRAPH KINEMATIC REALIZATION MAP (Φ)
--- ----------------------------------------------------------------------------
-
-inductive V where
-  | a | b | c
-  deriving DecidableEq, Repr
-
-abbrev Edge := V × V
-abbrev Graph := List Edge
-
-def hasEdge : Graph → Edge → Bool
-  | [], _ => false
-  | h :: t, e => decide (h = e) || hasEdge t e
-
-def complexity (G : Graph) : Nat := G.length
-
-def applyDel : Graph → Edge → Graph
-  | [], _ => []
-  | h :: t, e => if h = e then t else h :: applyDel t e
-
-structure LegalDel (G : Graph) (e : Edge) : Prop where
-  mem : hasEdge G e = true
-
-structure LegalAdd (G : Graph) (e : Edge) : Prop where
-  not_loop : e.1 ≠ e.2
-  fresh : hasEdge G e = false
-
-inductive AllowedTask (G : Graph) where
-  | del (e : Edge) (h : LegalDel G e)
-  | add (e : Edge) (h : LegalAdd G e)
+namespace QBD.Ch06
 
 inductive ReidLetter where
-  | typeI_restorative
-  | typeII_reducing
-  | typeIII_slide
+  | typeI_restorative | typeII_reducing | typeIII_slide
 
 inductive TaskKind where
-  | del
-  | add
-  | add_then_del
+  | del | add_then_del
 
 def phi : ReidLetter → TaskKind
-  | .typeI_restorative => .del
-  | .typeII_reducing => .del
+  | .typeI_restorative | .typeII_reducing => .del
   | .typeIII_slide => .add_then_del
 
-/--
-Map from Reidemeister move letters to representative braid words in B₃.
-Type I (unknot curl) maps to σ₁σ₁⁻¹ (trivial unknotting).
-Type III (triangle slide) maps to the braid exchange σ₁σ₂σ₁.
--/
-def reid_to_braid : ReidLetter → BraidWord
-  | .typeI_restorative => [BraidGen.s1, BraidGen.s1_inv]
-  | .typeII_reducing => [BraidGen.s2, BraidGen.s2_inv]
-  | .typeIII_slide => [BraidGen.s1, BraidGen.s2, BraidGen.s1]
+def reid_to_braid : ReidLetter → BraidWord 3
+  | .typeI_restorative => [s1, s1.inverse]
+  | .typeII_reducing => [s2, s2.inverse]
+  | .typeIII_slide => [s1, s2, s1]
 
-/--
-THEOREM 6.1.2: Type I Move Realizes Trivial Knot Invariance
-Proves that the Type I curl move realizes as a braid word equivalent to the empty word (identity).
--/
-theorem typeI_is_trivial_braid :
-    BraidEquiv (reid_to_braid .typeI_restorative) [] := by
-  dsimp [reid_to_braid]
-  have h := BraidEquiv.inv_s1 []
-  exact h
+theorem artin_braid_relation : BraidEquiv [s1, s2, s1] [s2, s1, s2] :=
+  .braid 0 1 (by decide) []
 
-/--
-THEOREM 6.1.3: Type III Move Realizes the Artin Braid Relation
-Proves that the Type III slide realizes as the Artin braid word σ₁σ₂σ₁ which
-evaluates to σ₂σ₁σ₂ in B₃, certifying topological braid invariance of graph slides.
--/
+theorem typeI_is_trivial_braid : BraidEquiv (reid_to_braid .typeI_restorative) [] :=
+  .cancel s1 []
+
 theorem typeIII_realizes_braid_relation :
-    BraidEquiv (reid_to_braid .typeIII_slide) [BraidGen.s2, BraidGen.s1, BraidGen.s2] := by
-  dsimp [reid_to_braid]
-  exact artin_braid_relation
+    BraidEquiv (reid_to_braid .typeIII_slide) [s2, s1, s2] :=
+  artin_braid_relation
 
-/--
-THEOREM 6.1.4: Deleting a Present Edge Strictly Decreases Graph Complexity
--/
-theorem del_decreases_complexity
-    (G : Graph) (e : Edge) (h : hasEdge G e = true) :
-    complexity (applyDel G e) < complexity G := by
-  induction G with
-  | nil => cases h
-  | cons hd tl ih =>
-      dsimp [applyDel, complexity, hasEdge] at h ⊢
-      by_cases heq : hd = e
-      · simp [heq]
-      · have hdec : decide (hd = e) = false := by simp [heq]
-        have htl : hasEdge tl e = true := by
-          rw [hdec, Bool.false_or] at h
-          exact h
-        have ih' : (applyDel tl e).length < tl.length := by
-          simpa [complexity] using ih htl
-        simp [heq, Nat.succ_lt_succ ih']
+/-- Both the legacy edge-list deletion and legal graph-set deletion remove one entry. -/
+theorem erase_length_add_one {V : Type} [DecidableEq V] (edges : List (Edge V))
+    (e : Edge V) (present : e ∈ edges) : (edges.erase e).length + 1 = edges.length := by
+  have h := List.length_erase_of_mem present
+  have hp := List.length_pos_of_mem present
+  omega
 
-#print axioms artin_braid_relation
-#print axioms typeI_is_trivial_braid
-#print axioms typeIII_realizes_braid_relation
-#print axioms del_decreases_complexity
+/-- A present edge can be deleted with strict decrease, also on legacy edge lists. -/
+theorem del_decreases_complexity {V : Type} [DecidableEq V] (edges : List (Edge V))
+    (e : Edge V) (present : e ∈ edges) : (edges.erase e).length < edges.length := by
+  have h := erase_length_add_one edges e present
+  omega
+
+private theorem task_balance {V : Type} [DecidableEq V] {G H : TaskGraph V}
+    (task : Task G H) :
+    (H.edges.length : Int) - (G.edges.length : Int) =
+      (task.isAddition.toNat : Int) - ((!task.isAddition).toNat : Int) := by
+  cases task with
+  | add => simp [Task.isAddition, TaskGraph.add]; omega
+  | del e present =>
+    have h := erase_length_add_one _ e present
+    simp [Task.isAddition, TaskGraph.delete]
+    omega
+
+/-- §6.1.3. Exact edge-count balance for any word of certified elementary tasks. -/
+theorem certified_edge_balance {V : Type} [DecidableEq V] {G H : TaskGraph V}
+    (word : TaskWord G H) :
+    (H.edges.length : Int) - (G.edges.length : Int) =
+      (word.additions : Int) - (word.deletions : Int) := by
+  induction word with
+  | nil => simp [TaskWord.additions, TaskWord.deletions]
+  | cons task tail ih =>
+    have h := task_balance task
+    simp only [TaskWord.additions, TaskWord.deletions, Int.natCast_add]
+    omega
+
+theorem certified_slide_neutral {V : Type} [DecidableEq V] (G : TaskGraph V)
+    (e f : Edge V) (legal : LegalAdd G e) (present : f ∈ (G.add e legal.fresh).edges) :
+    ((G.add e legal.fresh).delete f).edges.length = G.edges.length := by
+  have h := erase_length_add_one _ f present
+  simp [TaskGraph.add, TaskGraph.delete] at *
+  omega
+
+def emptyTaskGraph (V : Type) : TaskGraph V := ⟨[], List.nodup_nil⟩
+
+/-- Delete the head edge at each step. Its membership certifies the deletion. -/
+def deleteAllEdges {V : Type} [DecidableEq V] (G : TaskGraph V) :
+    TaskWord G (emptyTaskGraph V) :=
+  match G with
+  | ⟨[], _⟩ => .nil _
+  | ⟨e :: tail, distinct⟩ => by
+    have present : e ∈ (e :: tail) := List.mem_cons_self
+    have step := Task.del (G := ⟨e :: tail, distinct⟩) e present
+    have deleted : (TaskGraph.mk (e :: tail) distinct).delete e =
+        ⟨tail, (List.nodup_cons.mp distinct).2⟩ := by
+      simp [TaskGraph.delete]
+    exact .cons (deleted ▸ step) (deleteAllEdges ⟨tail, (List.nodup_cons.mp distinct).2⟩)
+termination_by G.edges.length
+
+private theorem deleteAllEdges_respects {V : Type} [DecidableEq V] (G : TaskGraph V)
+    (allowed : ∀ {A B : TaskGraph V}, Task A B → Prop)
+    (allowsDeletion : ∀ {A : TaskGraph V} e (present : e ∈ A.edges), allowed (.del e present)) :
+    (deleteAllEdges G).Respects allowed := by
+  cases G with
+  | mk edges distinct =>
+    induction edges with
+    | nil => simp [deleteAllEdges, TaskWord.Respects]
+    | cons e tail ih =>
+      rw [deleteAllEdges]
+      simp only [TaskWord.Respects]
+      constructor
+      · have transport {A B C : TaskGraph V} (eq : B = C) (t : Task A B)
+            (ht : allowed t) : allowed (eq ▸ t) := by
+          cases eq
+          exact ht
+        exact transport _ _ (allowsDeletion _ _)
+      · exact ih _
+
+/-- In a trivial sector, deletion alone witnesses reducibility to the empty graph. -/
+theorem locally_reducible_by_deletion {V I : Type} [DecidableEq V] (G : TaskGraph V)
+    (nonempty : G.edges ≠ []) (horizon : ∀ {A B : TaskGraph V}, Task A B → Prop)
+    (allowsDeletion : ∀ {A : TaskGraph V} e (present : e ∈ A.edges), horizon (.del e present))
+    (invariant : TaskGraph V → I) (trivial : invariant (emptyTaskGraph V) = invariant G)
+    (cycles : TaskGraph V → Nat) :
+    LocalReducibility horizon invariant (· = emptyTaskGraph V) cycles G :=
+  ⟨emptyTaskGraph V, deleteAllEdges G, deleteAllEdges_respects G horizon allowsDeletion,
+    .inl (List.length_pos_iff.mpr nonempty), trivial, rfl⟩
+
+/-- For trivial edge-only configurations, each deletion has an endpoint-only
+footprint at radius zero and the registered invariant is constant. -/
+theorem edge_only_locally_reducible {V : Type} [DecidableEq V] (G : TaskGraph V)
+    (nonempty : G.edges ≠ []) (dist : V → V → Nat) (self : ∀ v, dist v v = 0) :
+    LocalReducibility
+      (fun t => t.HorizonSupported dist 0 (fun v => v = t.edge.1 ∨ v = t.edge.2))
+      (fun _ => ()) (· = emptyTaskGraph V) (fun _ => 0) G := by
+  apply locally_reducible_by_deletion G nonempty _ _ _ rfl
+  intro A e present
+  change (e.1 = e.1 ∨ e.1 = e.2) ∧ (e.2 = e.1 ∨ e.2 = e.2) ∧
+    ∀ v, (v = e.1 ∨ v = e.2) → dist e.1 v ≤ 0 ∨ dist e.2 v ≤ 0
+  refine ⟨.inl rfl, .inr rfl, ?_⟩
+  intro v h
+  rcases h with rfl | rfl
+  · exact .inl (Nat.le_of_eq (self _))
+  · exact .inr (Nat.le_of_eq (self _))
+
+theorem cancelling_pair_reduces {n : Nat} (g : Crossing n) :
+    BraidEquiv [g, g.inverse] [] := .cancel g []
+
+end QBD.Ch06
+
+#print axioms QBD.Ch06.edge_only_locally_reducible
+#print axioms QBD.Ch06.del_decreases_complexity
+#print axioms QBD.Ch06.certified_edge_balance
+#print axioms QBD.Ch06.locally_reducible_by_deletion
+#print axioms QBD.Ch06.cancelling_pair_reduces
 ```
 
 **Verification Summary:**
 
-The machine-checked proofs confirm the Type I and Type III braid-word identities in the declared equivalence relation and strict decrease of edge-list length under every certified deletion. Local addition guards verify distinct endpoints and edge freshness, while lifting a full diagram word into a PUC-compliant graph trajectory requires intermediate graph-side certificates outside this module. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the local algebraic and complexity claims of **Reducibility of Trivial Topologies** <Ref id="6.1.3.1" label="§6.1.3.1" />.
+The machine-checked proofs establish Type I triviality, Type III Artin-relation realization, exact edge-count balance under certified task words, and explicit deletion-word local reducibility for trivial edge-only configurations. Graph-to-embedding lifts for general unknot diagrams remain outside this discrete Core module. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the local reduction claims of **Reducibility of Trivial Topologies** <Ref id="6.1.3" label="§6.1.3" />.
 
 **In Plain English:**  
-Section 6.1.3.3 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
+Machine-checked Lean 4 proofs certify the formal claims verified in Section 6.1.3.3.
 
 ---
 
@@ -883,6 +884,62 @@ Section 6.1.4.2 formalizes the properties of the QBD calculation regarding clust
 
 ---
 
+### 6.1.4.3 Type-Theoretic Validation via Lean 4 and Mathlib {#6.1.4.3}
+
+:::note[**Lean 4 Encoding of Catalyzed Instability via Super-Equilibrium Deletion Drift**]
+:::
+
+Type-theoretic certification of the super-equilibrium negative drift and catalytic dominance established in **Catalyzed Instability** <Ref id="6.1.4" label="§6.1.4" /> proceeds via the following verification strategy:
+
+1.  **Model:** Real-valued density coordinates, positive driving and catalytic rates, and the scalar equilibrium-balance current represent local deletion drift above the vacuum fixed point.
+2.  **Certified Claims:** The module certifies that the reference current is strictly negative for every density exceeding the balanced equilibrium root and that the quadratic catalytic decay term strictly dominates linear baseline decay above the crossover density in **Catalyzed Instability** <Ref id="6.1.4.1" label="§6.1.4.1" />.
+3.  **Scope Boundary:** The scalar drift inequality applies to the mean-field density current under positive rate parameters. Full spatial correlations and stochastic finite-size fluctuations remain outside this mean-field certificate.
+
+```lean
+import QBDMathlib.Ch05.L5_4_3_GlobalStability
+import QBDMathlib.Ch05.L5_2_6_EntropicCatalyticDecay
+
+open QBDMathlib.Ch04 QBDMathlib.Ch05 Set
+
+namespace QBDMathlib.Ch06
+
+/-- §6.1.4. The reference current is strictly negative above its balanced density. -/
+theorem catalyzed_instability {drive root density : ℝ}
+    (source : 0 ≤ drive) (rootNonneg : 0 ≤ root) (above : root < density)
+    (balance : TranscendentalBalance drive frictionCoefficient catalysisCoefficient root) :
+    netFlux drive frictionCoefficient catalysisCoefficient density < 0 := by
+  let F := netFlux drive frictionCoefficient catalysisCoefficient
+  have continuous : Continuous F := by
+    unfold F netFlux creationFlux baselineDeletionFlux additionTension
+    fun_prop
+  have decreasing : StrictAntiOn F (Ici 0) :=
+    strictAntiOn_of_deriv_neg (convex_Ici _) continuous.continuousOn
+      (fun _ h => reference_flux_deriv_neg source (interior_subset h))
+  have h := decreasing rootNonneg (rootNonneg.trans above.le) above
+  exact h.trans_le (sub_eq_zero.mpr balance).le
+
+theorem catalytic_component_dominates_baseline {catalysis density : ℝ}
+    (hd : 0 < density) (threshold : 1 < 6 * catalysis * density) :
+    (1 / 2 : ℝ) * density < 3 * catalysis * density ^ 2 ∧
+      baselineDeletionFlux catalysis density = (1 / 2) * density + 3 * catalysis * density ^ 2 := by
+  refine ⟨?_, entropic_catalytic_decay _ _⟩
+  nlinarith [mul_pos (sub_pos.mpr threshold) hd]
+
+end QBDMathlib.Ch06
+
+#print axioms QBDMathlib.Ch06.catalyzed_instability
+#print axioms QBDMathlib.Ch06.catalytic_component_dominates_baseline
+```
+
+**Verification Summary:**
+
+The machine-checked proofs confirm strict negativity of the reference current above its balanced density root and prove that quadratic catalytic decay dominates linear baseline decay above the crossover threshold. Spatial correlation effects and stochastic finite-size fluctuations remain outside this scalar mean-field formalization. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying the decay-drift claims of **Catalyzed Instability** <Ref id="6.1.4" label="§6.1.4" />.
+
+**In Plain English:**  
+Machine-checked Lean 4 proofs certify the formal claims verified in Section 6.1.4.3.
+
+---
+
 ### 6.1.5 Lemma: Topological Barrier {#6.1.5}
 
 :::info[**Protection via invariance under local tasks**]
@@ -977,6 +1034,125 @@ Section 6.1.5.1 formalizes the properties of the QBD proof regarding topological
 
 ---
 
+### 6.1.5.2 Type-Theoretic Validation via Lean 4 Core {#6.1.5.2}
+
+:::note[**Lean 4 Encoding of Topological Barrier via Protected Task Words and Braid Obstructions**]
+:::
+
+Type-theoretic certification of the invariant conservation along protected task words and three-strand vacuum obstructions established in **Topological Barrier** <Ref id="6.1.5" label="§6.1.5" /> proceeds via the following verification strategy:
+
+1.  **Model:** Finite elementary task words over directed graphs, supplied graph invariants, and three-strand Artin invariants (writhe, endpoint permutation, and pairwise crossings) represent topological protection against local erasure.
+2.  **Certified Claims:** The module certifies that every protected task word preserves the registered invariant, that changing any invariant requires an unprotected task, that writhe, endpoints, and pair crossings each obstruct reducing the reference tripartite braid to the vacuum, and that endpoint permutation obstructs reducing the zero-writhe commutator in **Topological Barrier** <Ref id="6.1.5.1" label="§6.1.5.1" />.
+3.  **Scope Boundary:** The graph obstruction consumes a supplied graph-to-braid realization preserving the registered invariant. Exponential path-probability suppression for unprotected escape chains is certified separately in **Type-Theoretic Validation via Lean 4 and Mathlib** <Ref id="6.1.5.3" label="§6.1.5.3" />.
+
+```lean
+import QBD.Ch06.ThreeStrand
+
+namespace QBD.Ch06
+
+/-- A protected word preserves the registered invariant by telescoping its steps. -/
+theorem protected_word_preserves {V I : Type} [DecidableEq V] {G H : TaskGraph V}
+    (invariant : TaskGraph V → I) (word : TaskWord G H)
+    (protectedWord : word.Respects (fun {A B} _ => invariant A = invariant B)) :
+    invariant G = invariant H := by
+  induction word with
+  | nil => rfl
+  | cons _ _ ih => exact protectedWord.1.trans (ih protectedWord.2)
+
+theorem invariant_change_requires_unprotected_task {V I : Type} [DecidableEq V]
+    {G H : TaskGraph V} (invariant : TaskGraph V → I) (word : TaskWord G H)
+    (different : invariant G ≠ invariant H) :
+    ¬ word.Respects (fun {A B} _ => invariant A = invariant B) :=
+  fun h => different (protected_word_preserves invariant word h)
+
+/-- Each of the three registered invariants independently distinguishes this
+diagram from the vacuum. The diagram map supplies the graph realization. -/
+theorem tripartite_vacuum_obstruction {V : Type} [DecidableEq V] {G H : TaskGraph V}
+    (diagram : TaskGraph V → BraidWord 3) (source : diagram G = [s1, s2])
+    (vacuum : diagram H = []) (word : TaskWord G H) :
+    (¬ word.Respects (fun {A B} _ => writhe (diagram A) = writhe (diagram B))) ∧
+    (¬ word.Respects (fun {A B} _ => endpoint (diagram A) 0 = endpoint (diagram B) 0)) ∧
+    (¬ word.Respects (fun {A B} _ =>
+      pairCrossings (diagram A) 0 1 = pairCrossings (diagram B) 0 1)) := by
+  refine ⟨invariant_change_requires_unprotected_task (fun A => writhe (diagram A)) word ?_,
+    invariant_change_requires_unprotected_task (fun A => endpoint (diagram A) 0) word ?_,
+    invariant_change_requires_unprotected_task (fun A => pairCrossings (diagram A) 0 1) word ?_⟩
+  all_goals simp only [source, vacuum]; decide
+
+/-- The endpoint obstruction also works on a braid with zero writhe. -/
+theorem zero_writhe_commutator_vacuum_obstruction {V : Type} [DecidableEq V]
+    {G H : TaskGraph V} (diagram : TaskGraph V → BraidWord 3)
+    (source : diagram G = [s1, s2, s1.inverse, s2.inverse]) (vacuum : diagram H = [])
+    (word : TaskWord G H) :
+    writhe (diagram G) = 0 ∧
+    ¬ word.Respects (fun {A B} _ => endpoint (diagram A) 0 = endpoint (diagram B) 0) := by
+  refine ⟨?_, invariant_change_requires_unprotected_task (fun A => endpoint (diagram A) 0)
+    word ?_⟩
+  all_goals simp only [source, vacuum]; decide
+
+end QBD.Ch06
+
+#print axioms QBD.Ch06.protected_word_preserves
+#print axioms QBD.Ch06.invariant_change_requires_unprotected_task
+#print axioms QBD.Ch06.tripartite_vacuum_obstruction
+#print axioms QBD.Ch06.zero_writhe_commutator_vacuum_obstruction
+```
+
+**Verification Summary:**
+
+The machine-checked proofs establish invariant preservation along protected task words, prove that any invariant change requires an unprotected task, and verify independent writhe, endpoint, and pair-crossing obstructions to vacuum reduction, including the zero-writhe commutator. Graph-to-embedding constructions for Jones and Gauss invariants remain outside this Core module. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the obstruction claims of **Topological Barrier** <Ref id="6.1.5" label="§6.1.5" />.
+
+**In Plain English:**  
+Machine-checked Lean 4 proofs certify the formal claims verified in Section 6.1.5.2.
+
+---
+
+### 6.1.5.3 Type-Theoretic Validation via Lean 4 and Mathlib {#6.1.5.3}
+
+:::note[**Lean 4 Encoding of Topological Barrier via Conditional Path Probability Bounds**]
+:::
+
+Type-theoretic certification of the exponential conditional path probability bound established in **Topological Barrier** <Ref id="6.1.5" label="§6.1.5" /> proceeds via the following verification strategy:
+
+1.  **Model:** Finite lists of paired real conditional acceptance weights and step costs together with exponential Boltzmann penalties represent the cumulative probability of an unprotected topology-changing trajectory.
+2.  **Certified Claims:** The module certifies that the product of step-wise conditional acceptance weights along any prescribed escape path is bounded above by the exponential of the negative total path cost scaled by the barrier parameter in **Topological Barrier** <Ref id="6.1.5.1" label="§6.1.5.1" />.
+3.  **Scope Boundary:** Step-wise conditional acceptance bounds are supplied as explicit inputs for each prescribed path. Summing over escape channels and repeated attempts is formalized separately in Chapter 6 stability certificates.
+
+```lean
+import QBD.Ch06.L6_1_5_TopologicalBarrier
+import QBDMathlib.Ch06.Defs
+
+namespace QBDMathlib.Ch06
+
+/-- For a prescribed path, each pair records a conditional acceptance factor and its cost. -/
+theorem conditional_path_bound (μ : ℝ) (steps : List (ℝ × ℝ))
+    (bounds : ∀ step ∈ steps, 0 ≤ step.1 ∧ step.1 ≤ Real.exp (-μ * step.2)) :
+    (steps.map Prod.fst).prod ≤ Real.exp (-μ * (steps.map Prod.snd).sum) := by
+  induction steps with
+  | nil => simp
+  | cons step tail ih =>
+    have localBound := bounds step (by simp)
+    have tailBound := ih (fun s hs => bounds s (List.mem_cons_of_mem _ hs))
+    simp only [List.map_cons, List.prod_cons, List.sum_cons, mul_add, Real.exp_add]
+    exact mul_le_mul localBound.2 tailBound (List.prod_nonneg (by
+      intro x hx
+      obtain ⟨s, hs, rfl⟩ := List.mem_map.mp hx
+      exact (bounds s (List.mem_cons_of_mem _ hs)).1)) (Real.exp_nonneg _)
+
+end QBDMathlib.Ch06
+
+#print axioms QBDMathlib.Ch06.conditional_path_bound
+```
+
+**Verification Summary:**
+
+The machine-checked proof bounds the cumulative acceptance product of any prescribed topology-changing path by an exponential decay in its summed step costs. Channel-counting union bounds and graph-to-braid embeddings remain outside this single-path formalization. The Lean 4 and Mathlib kernel accepts the closed proof term using only standard axioms, certifying the exponential path-suppression claim of **Topological Barrier** <Ref id="6.1.5" label="§6.1.5" />.
+
+**In Plain English:**  
+Machine-checked Lean 4 proofs certify the formal claims verified in Section 6.1.5.3.
+
+---
+
 ### 6.1.6 Proof: Particle Necessity {#6.1.6}
 
 :::tip[**Derivation of conditional persistence via certified reduction and invariant balance**]
@@ -1032,6 +1208,79 @@ Section 6.1.6 formalizes the properties of the QBD proof regarding particle nece
 
 ---
 
+### 6.1.6.1 Type-Theoretic Validation via Lean 4 and Mathlib {#6.1.6.1}
+
+:::note[**Lean 4 Encoding of Particle Necessity via Invariant Obstruction and Drift Synthesis**]
+:::
+
+Type-theoretic certification of the formal assembly synthesizing local reducibility, super-equilibrium drift, and topological obstruction in **Particle Necessity** <Ref id="6.1.2" label="§6.1.2" /> proceeds via the following verification strategy:
+
+1.  **Model:** The assembly module imports the certified Chapter 6 reducibility, catalyzed-instability, and topological-barrier modules to connect trivial-sector reduction with non-trivial tripartite obstruction and negative super-equilibrium drift.
+2.  **Certified Claims:** The module certifies that any configuration resistant to horizon-supported local reduction on a certified trivial-reduction sector must carry a non-zero invariant, and establishes the combined tripartite necessity theorem pairing negative super-equilibrium current with writhe, endpoint, and pair-crossing obstructions in **Particle Necessity** <Ref id="6.1.6" label="§6.1.6" />.
+3.  **Scope Boundary:** The formal certificate requires a certified reduction witness for zero-invariant states and a supplied graph-to-braid realization. Identifying protected graph defects with physical Standard Model fermions remains an interpretive postulate outside this assembly.
+
+```lean
+import QBD.Ch06.L6_1_3_ReducibilityOfTrivialTopologies
+import QBDMathlib.Ch06.L6_1_4_CatalyzedInstability
+import QBDMathlib.Ch06.L6_1_5_TopologicalBarrier
+
+open QBD QBD.Ch06 QBDMathlib.Ch04 QBDMathlib.Ch05
+
+namespace QBDMathlib.Ch06
+
+/-- On a sector with certified reductions for zero-invariant states, local
+irreducibility requires a nonzero registered invariant. The reference current
+gives the independent density-instability statement. -/
+theorem particle_necessity {V I : Type} [DecidableEq V] [Zero I] (G : TaskGraph V)
+    (horizon : ∀ {A B : TaskGraph V}, Task A B → Prop)
+    (invariant : TaskGraph V → I) (vacuum : TaskGraph V → Prop) (cycles : TaskGraph V → Nat)
+    (zeroReduction : invariant G = 0 → ∃ (H : TaskGraph V) (word : TaskWord G H),
+      word.Respects horizon ∧
+      word.Respects (fun {A B} _ => invariant A = invariant B) ∧
+      word.additions < word.deletions ∧ vacuum H)
+    (irreducible : ¬ LocalReducibility horizon invariant vacuum cycles G)
+    {drive root density : ℝ} (source : 0 ≤ drive) (rootNonneg : 0 ≤ root)
+    (above : root < density)
+    (balance : TranscendentalBalance drive frictionCoefficient catalysisCoefficient root) :
+    invariant G ≠ 0 ∧ netFlux drive frictionCoefficient catalysisCoefficient density < 0 := by
+  refine ⟨?_, catalyzed_instability source rootNonneg above balance⟩
+  intro zero
+  obtain ⟨H, word, localWord, protectedWord, reduces, target⟩ := zeroReduction zero
+  have count := certified_edge_balance word
+  exact irreducible ⟨H, word, localWord, Or.inl (by omega),
+    (protected_word_preserves invariant word protectedWord).symm, target⟩
+
+/-- In the reference scalar model, the current is negative above balance
+while a word of protected graph tasks cannot erase the reference braid. -/
+theorem tripartite_particle_necessity {V : Type} [DecidableEq V] {G H : TaskGraph V}
+    (diagram : TaskGraph V → BraidWord 3) (sourceDiagram : diagram G = [s1, s2])
+    (vacuum : diagram H = []) (word : TaskWord G H)
+    {drive root density : ℝ} (source : 0 ≤ drive) (rootNonneg : 0 ≤ root)
+    (above : root < density)
+    (balance : TranscendentalBalance drive frictionCoefficient catalysisCoefficient root) :
+    (¬ word.Respects (fun {A B} _ => writhe (diagram A) = writhe (diagram B))) ∧
+    (¬ word.Respects (fun {A B} _ => endpoint (diagram A) 0 = endpoint (diagram B) 0)) ∧
+    (¬ word.Respects (fun {A B} _ =>
+      pairCrossings (diagram A) 0 1 = pairCrossings (diagram B) 0 1)) ∧
+    netFlux drive frictionCoefficient catalysisCoefficient density < 0 := by
+  obtain ⟨hw, he, hp⟩ := tripartite_vacuum_obstruction diagram sourceDiagram vacuum word
+  exact ⟨hw, he, hp, catalyzed_instability source rootNonneg above balance⟩
+
+end QBDMathlib.Ch06
+
+#print axioms QBDMathlib.Ch06.particle_necessity
+#print axioms QBDMathlib.Ch06.tripartite_particle_necessity
+```
+
+**Verification Summary:**
+
+The machine-checked proofs assemble trivial-sector reduction, super-equilibrium negative drift, and tripartite invariant obstructions to certify that persistence against local reduction requires non-trivial topological invariants. Constructing the graph-to-embedding functor and identifying protected sectors with physical fermions remain outside this formal assembly. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying **Particle Necessity** <Ref id="6.1.6" label="§6.1.6" />.
+
+**In Plain English:**  
+Machine-checked Lean 4 proofs certify the formal claims verified in Section 6.1.6.1.
+
+---
+
 ### 6.2.1 Definition: Tripartite Braid {#6.2.1}
 
 :::tip[**Structural Definition based on World-Tube Geometry and Group Generators via Tripartite Braid**]
@@ -1043,6 +1292,18 @@ The **Tripartite Braid**, denoted as $\beta_3$, is defined strictly as a prime t
 2.  **Topological Non-Triviality:** The ribbons interweave via crossings compliant with the **Principle of Unique Causality**, yielding strictly non-zero global invariants, specifically a non-zero Writhe $w(\beta_3) \neq 0$ and non-zero pairwise Linking Numbers $L_{ij} \neq 0$ derived from Gauss integrals over pairwise axes.
 3.  **Algebraic Generation:** The configuration generates the non-abelian Braid Group on three strands, denoted $B_3$, which satisfies the Yang-Baxter equation $b_1 b_2 b_1 = b_2 b_1 b_2$ and embeds the Special Unitary algebra $\mathfrak{su}(3)$ via three-dimensional fundamental representations.
 4.  **Logical Protection:** The configuration occupies a protected logical subspace within the Quantum Error-Correcting Code codespace $\mathcal{C}$ **Generalized Stabilizer Formulation** <Ref id="3.5.1" label="§3.5.1" />, characterized by the enforcement of $+1$ eigenvalues for the Geometric Stabilizers $K_{\text{geom}} = ZZZ$ **Hard Constraint Validity**.
+
+**Lean 4 (`QBD.Ch06.Defs`):**
+```lean
+/-- §6.2.1. A three-strand braid diagram with integer framing on the input ribbons. -/
+structure TripartiteBraid where
+  word : BraidWord 3
+  twist : Fin 3 → Int
+
+def TripartiteBraid.braid (b : TripartiteBraid) : ArtinBraid 3 := Quot.mk _ b.word
+
+def TripartiteBraid.diagramWrithe (b : TripartiteBraid) : Int := writhe b.word
+```
 
 **In Plain English:**  
 Section 6.2.1 formalizes the properties of the QBD definition regarding tripartite braid.
@@ -1156,6 +1417,51 @@ Section 6.2.3.1 formalizes the properties of the QBD proof regarding exclusion o
 
 ---
 
+### 6.2.3.2 Type-Theoretic Validation via Lean 4 Core {#6.2.3.2}
+
+:::note[**Lean 4 Encoding of Unbraided Cluster Exclusion via Crossing Absence and Deletion**]
+:::
+
+Type-theoretic certification of the unbraided cluster reduction established in **Exclusion of Unbraided Clusters (n=0)** <Ref id="6.2.3" label="§6.2.3" /> proceeds via the following verification strategy:
+
+1.  **Model:** Zero- and one-strand Artin braid words together with finite duplicate-free edge graphs and deletion task words represent unbraided localized clusters.
+2.  **Certified Claims:** The module certifies that braid words on at most one strand contain no crossings and that any non-empty unbraided cluster admits a horizon-supported local reduction to the empty graph via edge deletions in **Exclusion of Unbraided Clusters (n=0)** <Ref id="6.2.3.1" label="§6.2.3.1" />.
+3.  **Scope Boundary:** The certificate verifies crossing absence and deletion-based reduction on trivial-invariant edge configurations. Stochastic decay rates in the ambient vacuum are treated separately in thermodynamic drift modules.
+
+```lean
+import QBD.Ch06.L6_1_3_ReducibilityOfTrivialTopologies
+
+namespace QBD.Ch06
+
+theorem no_crossings {n : Nat} (small : n ≤ 1) (word : BraidWord n) : word = [] := by
+  cases word with
+  | nil => rfl
+  | cons g _ =>
+    have bound := g.index.isLt
+    omega
+
+theorem unbraided_cluster_reduces {V : Type} [DecidableEq V]
+    (word : BraidWord 0) (G : TaskGraph V) (e : Edge V) (present : e ∈ G.edges) :
+    writhe word = 0 ∧ ∃ reduction : TaskWord G (G.delete e), reduction.deletions = 1 ∧
+      (G.delete e).edges.length < G.edges.length := by
+  rw [no_crossings (by decide) word]
+  refine ⟨rfl, .cons (.del e present) (.nil _), rfl, ?_⟩
+  exact del_decreases_complexity _ e present
+
+end QBD.Ch06
+
+#print axioms QBD.Ch06.unbraided_cluster_reduces
+```
+
+**Verification Summary:**
+
+The machine-checked proofs confirm that zero- and one-strand braid words carry no crossings and that every non-empty unbraided edge cluster reduces locally to the empty graph by certified edge deletions. Ambient stochastic evaporation rates remain outside this combinatorial Core certificate. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the exclusion claim of **Exclusion of Unbraided Clusters (n=0)** <Ref id="6.2.3" label="§6.2.3" />.
+
+**In Plain English:**  
+Machine-checked Lean 4 proofs certify the formal claims verified in Section 6.2.3.2.
+
+---
+
 ### 6.2.4 Lemma: Exclusion of Single-Ribbon (n=1) {#6.2.4}
 
 :::info[**Reducibility via certified local framing relaxation**]
@@ -1246,6 +1552,56 @@ Section 6.2.4.1 formalizes the properties of the QBD proof regarding exclusion o
 
 ---
 
+### 6.2.4.2 Type-Theoretic Validation via Lean 4 Core {#6.2.4.2}
+
+:::note[**Lean 4 Encoding of Single-Ribbon Exclusion via Trivial Artin Group and Twist Unwinding**]
+:::
+
+Type-theoretic certification of the single-strand triviality and framing relaxation established in **Exclusion of Single-Ribbon (n=1)** <Ref id="6.2.4" label="§6.2.4" /> proceeds via the following verification strategy:
+
+1.  **Model:** The one-strand Artin braid group and a well-founded framing-relaxation relation indexed by natural twist counts represent isolated single-ribbon excitations.
+2.  **Certified Claims:** The module certifies that every element of the one-strand Artin braid group equals the identity and that every reachable framed state with positive twist unwinds inductively to zero twist under legal single-step relaxations in **Exclusion of Single-Ribbon (n=1)** <Ref id="6.2.4.1" label="§6.2.4.1" />.
+3.  **Scope Boundary:** Twist relaxation consumes an explicit single-step unwinding premise on positive-twist states. Physical world-tube elasticity and thermal fluctuation timescales remain outside this algebraic Core certificate.
+
+```lean
+import QBD.Ch06.L6_2_3_ExclusionOfUnbraidedClusters
+
+namespace QBD.Ch06
+
+theorem single_ribbon_trivial (b : ArtinBraid 1) : b = 1 := by
+  induction b using Quot.inductionOn with | _ word =>
+    rw [no_crossings (by decide) word]
+    rfl
+
+/-- On a reachable framing sector, legal relaxations of positive twist suffice for unwinding. -/
+theorem single_ribbon_unwinds {S : Type} (relax : S → S → Prop) (twists : S → Nat)
+    (step : ∀ x, 0 < twists x → ∃ y, relax x y ∧ twists y < twists x) (x : S) :
+    ∃ y, (x = y ∨ QBD.Reachable relax x y) ∧ twists y = 0 := by
+  induction x using WellFounded.induction (measure twists).wf with
+  | h x ih =>
+    by_cases h : twists x = 0
+    · exact ⟨x, .inl rfl, h⟩
+    · obtain ⟨y, xy, decreases⟩ := step x (Nat.pos_of_ne_zero h)
+      obtain ⟨z, yz, zero⟩ := ih y decreases
+      rcases yz with rfl | path
+      · exact ⟨y, .inr (.single xy), zero⟩
+      · exact ⟨z, .inr (path.prepend xy), zero⟩
+
+end QBD.Ch06
+
+#print axioms QBD.Ch06.single_ribbon_trivial
+#print axioms QBD.Ch06.single_ribbon_unwinds
+```
+
+**Verification Summary:**
+
+The machine-checked proofs establish triviality of the one-strand Artin braid group and prove by induction on twist count that legal single-step relaxations unwind any single-ribbon framing to zero twist. Continuum elasticity and thermal timescales remain outside this discrete Core module. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the exclusion claims of **Exclusion of Single-Ribbon (n=1)** <Ref id="6.2.4" label="§6.2.4" />.
+
+**In Plain English:**  
+Machine-checked Lean 4 proofs certify the formal claims verified in Section 6.2.4.2.
+
+---
+
 ### 6.2.5 Lemma: Exclusion of Two-Ribbon (n=2) {#6.2.5}
 
 :::info[**Algebraic insufficiency via the cyclic braid image**]
@@ -1322,6 +1678,179 @@ Q.E.D.
 
 **In Plain English:**  
 Section 6.2.5.1 formalizes the properties of the QBD proof regarding exclusion of two-ribbon (n=2).
+
+---
+
+### 6.2.5.2 Type-Theoretic Validation via Lean 4 Core {#6.2.5.2}
+
+:::note[**Lean 4 Encoding of Two-Ribbon Exclusion via Integer Isomorphism and Commutativity**]
+:::
+
+Type-theoretic certification of the abelian structure of the two-strand braid group established in **Exclusion of Two-Ribbon (n=2)** <Ref id="6.2.5" label="§6.2.5" /> proceeds via the following verification strategy:
+
+1.  **Model:** The two-strand Artin braid group, the additive group of integers, and arbitrary multiplicative homomorphisms from the two-strand group represent binary ribbon exchanges.
+2.  **Certified Claims:** The module certifies the group isomorphism between the two-strand Artin braid group and the integers, proves that the two-strand group is abelian, and certifies that every multiplicative image of two-strand braids commutes in **Exclusion of Two-Ribbon (n=2)** <Ref id="6.2.5.1" label="§6.2.5.1" />.
+3.  **Scope Boundary:** Topological closure of multiplicative images in Hausdorff groups is certified separately in **Type-Theoretic Validation via Lean 4 and Mathlib** <Ref id="6.2.5.3" label="§6.2.5.3" />. Identification with non-abelian gauge representations remains an algebraic consequence.
+
+```lean
+import QBD.Ch06.L6_1_3_ReducibilityOfTrivialTopologies
+
+namespace QBD.Ch06
+
+private def twoCrossing (positive : Bool) : Crossing 2 := ⟨0, positive⟩
+
+private def twoNormal : Int → BraidWord 2
+  | .ofNat k => List.replicate k (twoCrossing true)
+  | .negSucc k => List.replicate (k + 1) (twoCrossing false)
+
+private theorem two_normal_step (positive : Bool) (k : Int) :
+    BraidEquiv (twoCrossing positive :: twoNormal k)
+      (twoNormal ((twoCrossing positive).sign + k)) := by
+  cases positive with
+  | false =>
+    cases k with
+    | ofNat k =>
+      cases k with
+      | zero => exact .refl _
+      | succ k =>
+        rw [show (twoCrossing false).sign + Int.ofNat (k + 1) = Int.ofNat k by
+          change -1 + (↑(k + 1) : Int) = ↑k
+          omega]
+        exact .cancel (twoCrossing false) (twoNormal (Int.ofNat k))
+    | negSucc k =>
+      rw [show (twoCrossing false).sign + Int.negSucc k = Int.negSucc (k + 1) by
+        change -1 + Int.negSucc k = Int.negSucc (k + 1)
+        omega]
+      exact .refl _
+  | true =>
+    cases k with
+    | ofNat k =>
+      rw [show (twoCrossing true).sign + Int.ofNat k = Int.ofNat (k + 1) by
+        change 1 + (k : Int) = ↑(k + 1)
+        omega]
+      exact .refl _
+    | negSucc k =>
+      cases k with
+      | zero => exact .cancel (twoCrossing true) []
+      | succ k =>
+        rw [show (twoCrossing true).sign + Int.negSucc (k + 1) = Int.negSucc k by
+          change 1 + Int.negSucc (k + 1) = Int.negSucc k
+          omega]
+        exact .cancel (twoCrossing true) (twoNormal (Int.negSucc k))
+
+private theorem normalize_two (word : BraidWord 2) : BraidEquiv word (twoNormal (writhe word)) := by
+  induction word with
+  | nil => exact .refl _
+  | cons g tail ih =>
+    obtain ⟨i, positive⟩ := g
+    have hi : i = 0 := Fin.ext (by have h := i.isLt; omega)
+    subst i
+    exact .trans (.cons _ ih) (two_normal_step positive (writhe tail))
+
+private theorem writhe_replicate {n : Nat} (g : Crossing n) (k : Nat) :
+    writhe (List.replicate k g) = (k : Int) * g.sign := by
+  induction k with
+  | zero => simp [writhe]
+  | succ k ih =>
+    simp only [List.replicate_succ, writhe, ih, Int.natCast_succ, Int.add_mul, Int.one_mul]
+    omega
+
+/-- The isomorphism sends the sole positive generator of B₂ to one. -/
+theorem two_ribbon_integer_model :
+    (∀ a b : ArtinBraid 2, a.exponentSum = b.exponentSum → a = b) ∧
+      (∀ z : Int, ∃ b : ArtinBraid 2, b.exponentSum = z) ∧
+      ∀ a b : ArtinBraid 2,
+        (a * b).exponentSum = a.exponentSum + b.exponentSum := by
+  refine ⟨?_, ?_, ?_⟩
+  · intro a b
+    induction a using Quot.inductionOn with | _ x =>
+      induction b using Quot.inductionOn with | _ y =>
+        intro h
+        change writhe x = writhe y at h
+        exact Quot.sound ((normalize_two x).trans (h ▸ (normalize_two y).symm))
+  · intro z
+    refine ⟨ArtinBraid.ofWord (twoNormal z), ?_⟩
+    change writhe (twoNormal z) = z
+    cases z <;> simp [twoNormal, writhe_replicate, twoCrossing, Crossing.sign] <;> omega
+  · intro a b
+    induction a using Quot.inductionOn with | _ x =>
+      induction b using Quot.inductionOn with | _ y =>
+        exact writhe_append x y
+
+theorem two_ribbon_abelian : ArtinBraid.IsAbelian 2 := by
+  intro a b
+  apply two_ribbon_integer_model.1
+  rw [two_ribbon_integer_model.2.2, two_ribbon_integer_model.2.2, Int.add_comm]
+
+/-- Any multiplicative image of the two-strand group is abelian on its image. -/
+theorem two_ribbon_image_commutes {M : Type} [Mul M] (f : ArtinBraid 2 → M)
+    (mapMul : ∀ a b, f (a * b) = f a * f b) (a b : ArtinBraid 2) :
+    f a * f b = f b * f a := by
+  rw [← mapMul, ← mapMul, two_ribbon_abelian a b]
+
+end QBD.Ch06
+
+#print axioms QBD.Ch06.two_ribbon_integer_model
+#print axioms QBD.Ch06.two_ribbon_abelian
+#print axioms QBD.Ch06.two_ribbon_image_commutes
+```
+
+**Verification Summary:**
+
+The machine-checked proofs construct the explicit isomorphism between the two-strand Artin braid group and the integers, prove commutativity of two-strand braiding, and show that every multiplicative image is abelian. Topological closure of representations in continuous groups is verified in the companion Mathlib module. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the algebraic claims of **Exclusion of Two-Ribbon (n=2)** <Ref id="6.2.5" label="§6.2.5" />.
+
+**In Plain English:**  
+Machine-checked Lean 4 proofs certify the formal claims verified in Section 6.2.5.2.
+
+---
+
+### 6.2.5.3 Type-Theoretic Validation via Lean 4 and Mathlib {#6.2.5.3}
+
+:::note[**Lean 4 Encoding of Two-Ribbon Exclusion via Topological Closure Commutativity**]
+:::
+
+Type-theoretic certification of the commutativity for topological closures of two-strand representations established in **Exclusion of Two-Ribbon (n=2)** <Ref id="6.2.5" label="§6.2.5" /> proceeds via the following verification strategy:
+
+1.  **Model:** Continuous multiplication on Hausdorff topological spaces and multiplicative homomorphisms from the two-strand Artin braid group represent continuous Lie-group realizations of binary braiding.
+2.  **Certified Claims:** The module certifies that the topological closure of any multiplicative image of the two-strand braid group inside a Hausdorff space with continuous multiplication remains commutative in **Exclusion of Two-Ribbon (n=2)** <Ref id="6.2.5.1" label="§6.2.5.1" />.
+3.  **Scope Boundary:** Continuity of multiplication and Hausdorff separation are supplied as topological hypotheses on the target group. Specific physical gauge-group embeddings remain outside this general topological commutativity certificate.
+
+```lean
+import QBD.Ch06.L6_2_5_ExclusionOfTwoRibbon
+import Mathlib.Topology.Algebra.Monoid
+
+open QBD.Ch06 Set
+
+namespace QBDMathlib.Ch06
+
+/-- A continuous-multiplication Hausdorff target preserves commutativity
+upon taking the topological closure of the two-strand image. -/
+theorem two_ribbon_image_closure_commutes {M : Type} [Mul M] [TopologicalSpace M]
+    [ContinuousMul M] [T2Space M] (f : ArtinBraid 2 → M)
+    (mapMul : ∀ a b, f (a * b) = f a * f b)
+    {x y : M} (hx : x ∈ closure (range f)) (hy : y ∈ closure (range f)) :
+    x * y = y * x := by
+  have closed (u : M) : IsClosed ({v | u * v = v * u} : Set M) :=
+    isClosed_eq (continuous_const.mul continuous_id) (continuous_id.mul continuous_const)
+  have original (a : ArtinBraid 2) : range f ⊆ {v | f a * v = v * f a} := by
+    rintro _ ⟨b, rfl⟩
+    exact two_ribbon_image_commutes f mapMul a b
+  have allOriginal : range f ⊆ {v | y * v = v * y} := by
+    rintro _ ⟨a, rfl⟩
+    exact (show f a * y = y * f a from closure_minimal (original a) (closed (f a)) hy).symm
+  exact (show y * x = x * y from closure_minimal allOriginal (closed y) hx).symm
+
+end QBDMathlib.Ch06
+
+#print axioms QBDMathlib.Ch06.two_ribbon_image_closure_commutes
+```
+
+**Verification Summary:**
+
+The machine-checked proof extends commutativity of two-strand braid images to their topological closure in any Hausdorff space with continuous multiplication, ruling out dense non-abelian Lie-group generation. Concrete gauge-group identifications remain outside this general topological module. The Lean 4 and Mathlib kernel accepts the closed proof term using only standard axioms, certifying the closure-commutativity claim of **Exclusion of Two-Ribbon (n=2)** <Ref id="6.2.5" label="§6.2.5" />.
+
+**In Plain English:**  
+Machine-checked Lean 4 proofs certify the formal claims verified in Section 6.2.5.3.
 
 ---
 
@@ -1489,6 +2018,78 @@ Section 6.2.6.2 formalizes the properties of the QBD calculation regarding entro
 
 ---
 
+### 6.2.6.3 Type-Theoretic Validation via Lean 4 and Mathlib {#6.2.6.3}
+
+:::note[**Lean 4 Encoding of Higher-Order Exclusion via Connected Crossing Bounds and Boltzmann Suppression**]
+:::
+
+Type-theoretic certification of the higher-order Boltzmann suppression and diagonal torus rank obstruction established in **Exclusion of Higher Order Configurations (n > 3)** <Ref id="6.2.6" label="§6.2.6" /> proceeds via the following verification strategy:
+
+1.  **Model:** Real Boltzmann weights at positive temperature, strand-connected Artin braid words with the proven $n - 1$ crossing lower bound, and traceless diagonal rank coordinates represent thermodynamic and algebraic selection against higher-order braids.
+2.  **Certified Claims:** The module certifies the exact Boltzmann-weight ratio, strict suppression of higher-energy states under equal multiplicity, the three-free-parameter traceless diagonal obstruction for four commuting directions, and strict Boltzmann suppression of every strand-connected braid with $n \ge 4$ relative to the two-crossing tripartite reference in **Exclusion of Higher Order Configurations (n > 3)** <Ref id="6.2.6.1" label="§6.2.6.1" />.
+3.  **Scope Boundary:** Boltzmann suppression assumes equal multiplicity and positive crossing cost and temperature. Non-equal degeneracy factors and full continuum field-theoretic renormalization remain outside this statistical certificate.
+
+```lean
+import QBDMathlib.Ch06.Defs
+import QBD.Ch06.BraidAlgebra
+import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+
+namespace QBDMathlib.Ch06
+
+theorem boltzmann_ratio (mult higher reference temperature : ℝ) (positive : 0 < mult) :
+    boltzmannWeight mult higher temperature / boltzmannWeight mult reference temperature =
+      Real.exp (-((higher - reference) / temperature)) := by
+  unfold boltzmannWeight
+  rw [mul_div_mul_left _ _ positive.ne', ← Real.exp_sub]
+  congr 1
+  rw [sub_div]
+  ring
+
+theorem higher_order_suppressed {mult higher reference temperature : ℝ}
+    (positive : 0 < mult) (warm : 0 < temperature) (gap : reference < higher) :
+    0 < boltzmannWeight mult higher temperature / boltzmannWeight mult reference temperature ∧
+      boltzmannWeight mult higher temperature < boltzmannWeight mult reference temperature := by
+  have ratio := boltzmann_ratio mult higher reference temperature positive
+  refine ⟨ratio ▸ Real.exp_pos _, ?_⟩
+  have h : boltzmannWeight mult higher temperature / boltzmannWeight mult reference temperature < 1 := by
+    rw [ratio, ← Real.exp_zero]
+    exact Real.exp_lt_exp.mpr (neg_lt_zero.mpr (div_pos (sub_pos.mpr gap) warm))
+  exact (div_lt_one (mul_pos positive (Real.exp_pos _))).mp h
+
+/-- In common diagonal coordinates a traceless degree-four torus has three free
+coordinates. A four-dimensional commuting sector cannot inject into them. -/
+theorem four_commuting_directions_obstruction
+    (diagonalCoordinates : (Fin 4 → ℝ) →ₗ[ℝ] (Fin 3 → ℝ)) :
+    ¬ Function.Injective diagonalCoordinates := by
+  intro injective
+  have h := LinearMap.finrank_le_finrank_of_injective injective
+  simp at h
+
+theorem connected_higher_order_suppressed {word : QBD.Ch06.BraidWord n} {unitCost : Nat}
+    {mult temperature : ℝ} (higher : 4 ≤ n) (connected : QBD.Ch06.StrandConnected word)
+    (costPos : 0 < unitCost) (positive : 0 < mult) (warm : 0 < temperature) :
+    boltzmannWeight mult (QBD.Ch06.CrossingComplexity unitCost word.length : ℝ) temperature <
+      boltzmannWeight mult (QBD.Ch06.CrossingComplexity unitCost 2 : ℝ) temperature := by
+  have gap := QBD.Ch06.connected_crossing_cost_gap higher connected costPos
+  exact (higher_order_suppressed positive warm (by exact_mod_cast gap)).2
+
+end QBDMathlib.Ch06
+
+#print axioms QBDMathlib.Ch06.boltzmann_ratio
+#print axioms QBDMathlib.Ch06.higher_order_suppressed
+#print axioms QBDMathlib.Ch06.four_commuting_directions_obstruction
+#print axioms QBDMathlib.Ch06.connected_higher_order_suppressed
+```
+
+**Verification Summary:**
+
+The machine-checked proofs certify the Boltzmann-weight ratio, establish strict thermodynamic suppression for strand-connected braids with four or more strands via the $n - 1$ crossing lower bound, and confirm the traceless diagonal rank obstruction. Unequal configurational multiplicities and continuum renormalization remain outside this statistical formalization. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying the exclusion claims of **Exclusion of Higher Order Configurations (n > 3)** <Ref id="6.2.6" label="§6.2.6" />.
+
+**In Plain English:**  
+Machine-checked Lean 4 proofs certify the formal claims verified in Section 6.2.6.3.
+
+---
+
 ### 6.2.7 Proof: Tripartite Braid Theorem {#6.2.7}
 
 :::tip[**Derivation of tripartite minimality via scoped exclusions and formation weights**]
@@ -1540,12 +2141,102 @@ Section 6.2.7 formalizes the properties of the QBD proof regarding tripartite br
 
 ---
 
+### 6.2.7.1 Type-Theoretic Validation via Lean 4 and Mathlib {#6.2.7.1}
+
+:::note[**Lean 4 Encoding of Tripartite Braid Theorem via Non-Abelian Threshold and Weight Optimality**]
+:::
+
+Type-theoretic certification of the formal assembly isolating three strands as the minimal non-abelian and weight-optimal braid order in **Tripartite Braid Theorem** <Ref id="6.2.2" label="§6.2.2" /> proceeds via the following verification strategy:
+
+1.  **Model:** The assembly module imports the certified strand-exclusion, three-strand non-abelian, and connected crossing-bound modules to synthesize algebraic minimality and Boltzmann optimality at $n = 3$.
+2.  **Certified Claims:** The module certifies that three is the smallest strand count whose Artin braid group is non-abelian, that $n = 3$ uniquely maximizes Boltzmann weight under strictly increasing formation energy, and that the connected positive two-crossing tripartite reference strictly dominates every strand-connected braid with $n \ge 4$ in **Tripartite Braid Theorem** <Ref id="6.2.7" label="§6.2.7" />.
+3.  **Scope Boundary:** Boltzmann optimality assumes equal multiplicity and positive crossing cost and temperature. Identifying the three-strand braid with physical fermions, prime world-tubes, and explicit $SU(3)$ codespace states remains a physical postulate outside this algebraic-statistical assembly.
+
+```lean
+import QBD.Ch06.L6_2_3_ExclusionOfUnbraidedClusters
+import QBD.Ch06.L6_2_4_ExclusionOfSingleRibbon
+import QBDMathlib.Ch06.L6_2_5_ExclusionOfTwoRibbon
+import QBD.Ch06.ThreeStrand
+import QBD.Ch06.L6_3_4_LinearScalingOfCrossings
+import QBDMathlib.Ch06.L6_2_6_ExclusionOfHigherOrder
+
+open QBD.Ch06
+
+namespace QBDMathlib.Ch06
+
+/-- Three is the first nonabelian strand count and the unique Boltzmann-weight
+maximizer among nonabelian counts under the supplied formation-cost gaps. -/
+theorem tripartite_braid (energy : Nat → ℝ) {mult temperature : ℝ}
+    (positive : 0 < mult) (warm : 0 < temperature)
+    (gap : ∀ n, 3 < n → energy 3 < energy n) :
+    (¬ ArtinBraid.IsAbelian 3) ∧
+    ∀ n, ¬ ArtinBraid.IsAbelian n →
+      3 ≤ n ∧ (n ≠ 3 →
+        boltzmannWeight mult (energy n) temperature < boltzmannWeight mult (energy 3) temperature) := by
+  refine ⟨three_ribbon_nonabelian, ?_⟩
+  intro n nonabelian
+  have minimal : 3 ≤ n := by
+    by_contra h
+    have casesN : n = 0 ∨ n = 1 ∨ n = 2 := by omega
+    rcases casesN with rfl | rfl | rfl
+    · apply nonabelian
+      intro a b
+      induction a using Quot.inductionOn with | _ x =>
+        induction b using Quot.inductionOn with | _ y =>
+          rw [no_crossings (by decide) x, no_crossings (by decide) y]
+    · exact nonabelian (fun a b => by rw [single_ribbon_trivial a, single_ribbon_trivial b])
+    · exact nonabelian two_ribbon_abelian
+  exact ⟨minimal, fun different =>
+    (higher_order_suppressed positive warm (gap n (by omega))).2⟩
+
+/-- The connected, positive reference diagram attains the crossing lower bound
+and has greater weight than every connected diagram of higher strand count. -/
+theorem tripartite_crossing_weight_optimal {unitCost : Nat} {mult temperature : ℝ}
+    (costPos : 0 < unitCost) (positive : 0 < mult) (warm : 0 < temperature) :
+    StrandConnected [s1, s2] ∧ IsMinimalCrossingDiagram [s1, s2] ∧
+    (¬ ArtinBraid.IsAbelian 3) ∧
+    ∀ n (word : BraidWord n), 4 ≤ n → StrandConnected word →
+      boltzmannWeight mult (QBD.Ch06.CrossingComplexity unitCost word.length : ℝ) temperature <
+        boltzmannWeight mult (QBD.Ch06.CrossingComplexity unitCost 2 : ℝ) temperature := by
+  refine ⟨tripartite_reference_connected.1, positive_word_minimal ?_, three_ribbon_nonabelian, ?_⟩
+  · intro g member
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at member
+    rcases member with rfl | rfl <;> rfl
+  · intro n word higher connected
+    exact connected_higher_order_suppressed higher connected costPos positive warm
+
+end QBDMathlib.Ch06
+
+#print axioms QBDMathlib.Ch06.tripartite_braid
+#print axioms QBDMathlib.Ch06.tripartite_crossing_weight_optimal
+```
+
+**Verification Summary:**
+
+The machine-checked proofs establish that three is the smallest non-abelian Artin strand count and the unique Boltzmann-weight maximizer among strand-connected configurations under equal multiplicity and positive crossing cost. Physical fermion identification and explicit gauge-codespace realizations remain outside this formal assembly. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying **Tripartite Braid Theorem** <Ref id="6.2.7" label="§6.2.7" />.
+
+**In Plain English:**  
+Machine-checked Lean 4 proofs certify the formal claims verified in Section 6.2.7.1.
+
+---
+
 ### 6.3.1 Definition: Crossing Complexity {#6.3.1}
 
 :::tip[**Linear Contribution of Minimal Crossing Number derived from Causal Bridging**]
 :::
 
 The **Crossing Complexity**, denoted $C_C$, is defined strictly as a scalar quantity linearly proportional to the Minimal Crossing Number $C[\beta]$ of a prime braid configuration. The value of $C_C$ is determined by the aggregate count of Geometric Quanta required to structurally mediate the crossings within the causal graph, subject to the condition of **Linearity**, wherein the complexity satisfies the relation $C_C = k_c \cdot C[\beta]$, with $k_c$ serving as a universal proportionality constant derived from the bridge topology.
+
+**Lean 4 (`QBD.Ch06.Defs`):**
+```lean
+/-- The crossing number in the Artin presentation, expressed as a minimum predicate. -/
+def IsMinimalCrossingDiagram (word : BraidWord n) : Prop :=
+  ∀ other, BraidEquiv word other → word.length ≤ other.length
+
+/-- §6.3.1. Crossing complexity evaluated at a minimal crossing count. -/
+def CrossingComplexity (unitCost minimalCrossings : Nat) : Nat :=
+  unitCost * minimalCrossings
+```
 
 **In Plain English:**  
 Section 6.3.1 formalizes the properties of the QBD definition regarding crossing complexity.
@@ -1558,6 +2249,13 @@ Section 6.3.1 formalizes the properties of the QBD definition regarding crossing
 :::
 
 The **Torsional Complexity**, denoted $C_T$, is defined strictly as a scalar quantity quadratically proportional to the Writhe $w(\beta)$ of the ribbon configuration. The value of $C_T$ is determined by the pathfinding penalties imposed by the **Principle of Unique Causality** <Ref id="2.3.4" label="§2.3.4" />, subject to the condition of **Quadratic Scaling**, wherein the complexity satisfies the relation $C_T = k_t \cdot w(\beta)^2$, with $k_t$ serving as a dimensionless scaling constant.
+
+**Lean 4 (`QBD.Ch06.Defs`):**
+```lean
+/-- §6.3.2. Exact torsional complexity in an integral writhe coordinate. -/
+def TorsionalComplexity (unitCost : Nat) (w : Int) : Nat :=
+  unitCost * w.natAbs ^ 2
+```
 
 **In Plain English:**  
 Section 6.3.2 formalizes the properties of the QBD definition regarding torsional complexity.
@@ -1646,6 +2344,105 @@ Q.E.D.
 
 **In Plain English:**  
 Section 6.3.4.1 formalizes the properties of the QBD proof regarding linear scaling of crossings.
+
+---
+
+### 6.3.4.2 Type-Theoretic Validation via Lean 4 Core {#6.3.4.2}
+
+:::note[**Lean 4 Encoding of Linear Crossing Scaling via Positive-Word Minimality and Additivity**]
+:::
+
+Type-theoretic certification of the minimal crossing existence, linear quanta scaling, and positive-word minimality established in **Linear Scaling of Crossings** <Ref id="6.3.4" label="§6.3.4" /> proceeds via the following verification strategy:
+
+1.  **Model:** Artin braid words, minimal-crossing equivalence predicates, writhe bounds, positive braid words, and linear crossing-quanta accumulators represent baseline-subtracted crossing resources.
+2.  **Certified Claims:** The module certifies existence of a minimal-crossing diagram in every Artin equivalence class, exact linear scaling of excess crossing quanta, equality of writhe and length for positive words, the universal writhe-length bound, minimality of every positive word, and crossing additivity under concatenation of positive words in **Linear Scaling of Crossings** <Ref id="6.3.4.1" label="§6.3.4.1" />.
+3.  **Scope Boundary:** Crossing complexity is evaluated on minimal words in the Artin presentation with fixed per-crossing cost. Non-positive minimal words and graph-level 3-cycle bridge realization are outside this algebraic Core certificate.
+
+```lean
+import QBD.Ch06.BraidAlgebra
+
+namespace QBD.Ch06
+
+/-- Existence of a minimum follows by choosing a shortest equivalent word. -/
+theorem exists_minimal_crossing_diagram (word : BraidWord n) :
+    ∃ diagram, BraidEquiv word diagram ∧ IsMinimalCrossingDiagram diagram := by
+  suffices ∀ bound (w : BraidWord n), w.length ≤ bound →
+      ∃ d, BraidEquiv w d ∧ IsMinimalCrossingDiagram d by
+    exact this word.length word (Nat.le_refl _)
+  intro bound
+  induction bound using Nat.strongRecOn with
+  | ind bound ih =>
+    intro w fits
+    classical
+    by_cases smaller : ∃ other, BraidEquiv w other ∧ other.length < w.length
+    · obtain ⟨other, hw, shorter⟩ := smaller
+      obtain ⟨d, hd, min⟩ := ih other.length (Nat.lt_of_lt_of_le shorter fits) other (Nat.le_refl _)
+      exact ⟨d, hw.trans hd, min⟩
+    · exact ⟨w, .refl w, fun other h => Nat.le_of_not_gt (fun lt => smaller ⟨other, h, lt⟩)⟩
+
+/-- A diagram's quanta are counted by a baseline plus the per-crossing contributions. -/
+def crossingQuanta (unitCost baseline : Nat) (word : BraidWord n) : Nat :=
+  word.foldr (fun _ current => unitCost + current) baseline
+
+theorem linear_scaling_of_crossings (unitCost baseline : Nat) (word : BraidWord n) :
+    crossingQuanta unitCost baseline word = baseline + CrossingComplexity unitCost word.length := by
+  induction word with
+  | nil => simp [crossingQuanta, CrossingComplexity]
+  | cons g tail ih =>
+    simp only [crossingQuanta, List.foldr_cons] at ih ⊢
+    simp only [List.length_cons, CrossingComplexity, Nat.mul_succ] at ih ⊢
+    omega
+
+def IsPositiveWord (word : BraidWord n) : Prop :=
+  ∀ g ∈ word, g.positive = true
+
+theorem writhe_eq_length_of_positive {word : BraidWord n} (positive : IsPositiveWord word) :
+    writhe word = (word.length : Int) := by
+  induction word with
+  | nil => rfl
+  | cons g tail ih =>
+    have hg := positive g List.mem_cons_self
+    have ht := ih (fun x hx => positive x (List.mem_cons_of_mem _ hx))
+    simp [writhe, Crossing.sign, hg, ht]
+    omega
+
+theorem abs_writhe_le_length (word : BraidWord n) : (writhe word).natAbs ≤ word.length := by
+  induction word with
+  | nil => exact Nat.le_refl _
+  | cons g tail ih =>
+    have h := Int.natAbs_add_le g.sign (writhe tail)
+    have unit : g.sign.natAbs = 1 := by cases g with | mk _ p => cases p <;> rfl
+    simp only [unit] at h
+    simp only [writhe, List.length_cons]
+    omega
+
+theorem positive_word_minimal {word : BraidWord n} (positive : IsPositiveWord word) :
+    IsMinimalCrossingDiagram word := by
+  intro other equivalent
+  have h := abs_writhe_le_length other
+  rwa [← equivalent.writhe_eq, writhe_eq_length_of_positive positive, Int.natAbs_natCast] at h
+
+theorem positive_append_minimal {a b : BraidWord n} (ha : IsPositiveWord a) (hb : IsPositiveWord b) :
+    IsMinimalCrossingDiagram (a ++ b) ∧ (a ++ b).length = a.length + b.length := by
+  refine ⟨positive_word_minimal ?_, List.length_append⟩
+  intro g hg
+  exact (List.mem_append.mp hg).elim (ha g) (hb g)
+
+end QBD.Ch06
+
+#print axioms QBD.Ch06.linear_scaling_of_crossings
+#print axioms QBD.Ch06.writhe_eq_length_of_positive
+#print axioms QBD.Ch06.abs_writhe_le_length
+#print axioms QBD.Ch06.positive_word_minimal
+#print axioms QBD.Ch06.positive_append_minimal
+```
+
+**Verification Summary:**
+
+The machine-checked proofs establish existence of minimal-crossing Artin diagrams, linear scaling of excess crossing quanta, minimality of positive braid words via the writhe lower bound, and exact additivity under concatenation of positive words. Non-positive diagram minimization and explicit graph-bridge realization remain outside this Core module. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the linear scaling claims of **Linear Scaling of Crossings** <Ref id="6.3.4" label="§6.3.4" />.
+
+**In Plain English:**  
+Machine-checked Lean 4 proofs certify the formal claims verified in Section 6.3.4.2.
 
 ---
 
@@ -1826,6 +2623,111 @@ Section 6.3.5.2 formalizes the properties of the QBD calculation regarding torsi
 
 ---
 
+### 6.3.5.3 Type-Theoretic Validation via Lean 4 Core {#6.3.5.3}
+
+:::note[**Lean 4 Encoding of Quadratic Torsion Scaling via Odd-Multiple Summation and Pair Counting**]
+:::
+
+Type-theoretic certification of the quadratic torsional scaling and pairwise twist-interaction counting established in **Quadratic Scaling of Torsion** <Ref id="6.3.5" label="§6.3.5" /> proceeds via the following verification strategy:
+
+1.  **Model:** Discrete marginal torsional schedules, half-twist strain accumulators, ordered twist-interaction lists, and unordered distinct twist-pair enumerations represent cumulative torsional complexity.
+2.  **Certified Claims:** The module certifies that summing consecutive odd-multiple marginal costs produces exact quadratic scaling matching torsional complexity, verifies the exact half-twist strain formula, derives quadratic cost by counting ordered twist interactions, and establishes the exact distinct-pair balance identity in **Quadratic Scaling of Torsion** <Ref id="6.3.5.1" label="§6.3.5.1" />.
+3.  **Scope Boundary:** The combinatorial derivation assumes fixed unit interaction cost per twist pair. Physical coupling constants and continuum elastic stress tensors remain outside this discrete counting Core certificate.
+
+```lean
+import QBD.Ch06.Defs
+
+namespace QBD.Ch06
+
+/-- With marginal costs equal to consecutive odd multiples of the unit cost, the sum is quadratic. -/
+def torsionQuanta (unitCost : Nat) : Nat → Nat
+  | 0 => 0
+  | k + 1 => torsionQuanta unitCost k + unitCost * (2 * k + 1)
+
+theorem quadratic_scaling_of_torsion (unitCost k : Nat) :
+    torsionQuanta unitCost k = unitCost * k ^ 2 := by
+  induction k with
+  | zero => simp [torsionQuanta]
+  | succ k ih =>
+    rw [torsionQuanta, ih, ← Nat.mul_add]
+    congr 1
+    simp only [Nat.pow_two, Nat.add_mul, Nat.mul_add, Nat.mul_one, Nat.one_mul]
+    omega
+
+theorem torsion_quanta_eq_complexity (unitCost : Nat) (w : Int) :
+    torsionQuanta unitCost w.natAbs = TorsionalComplexity unitCost w :=
+  quadratic_scaling_of_torsion unitCost w.natAbs
+
+/-- The monograph's zero-based linear marginal schedule starting at one half-twist. -/
+def halfTwistStrain (base marginal : Nat) : Nat → Nat
+  | 0 => base
+  | k + 1 => halfTwistStrain base marginal k + marginal * (k + 1)
+
+theorem half_twist_strain_exact (base marginal k : Nat) :
+    2 * halfTwistStrain base marginal k = 2 * base + marginal * k * (k + 1) := by
+  induction k with
+  | zero => simp [halfTwistStrain]
+  | succ k ih =>
+    rw [halfTwistStrain, Nat.mul_add, ih]
+    have h : marginal * (k + 1 + 1) = marginal * k + marginal + marginal := by
+      simp [Nat.mul_add]
+    rw [show marginal * (k + 1) * (k + 1 + 1) =
+      (marginal * (k + 1 + 1)) * (k + 1) by ac_rfl, h]
+    simp only [Nat.add_mul]
+    omega
+
+/-- Enumerate one interaction for each ordered pair of twist units, including self-interactions. -/
+def orderedTwistInteractions (unitCost w : Nat) : List Nat :=
+  (List.range w).flatMap fun _ => (List.range w).map fun _ => unitCost
+
+theorem ordered_twist_interaction_cost (unitCost w : Nat) :
+    (orderedTwistInteractions unitCost w).sum = unitCost * w ^ 2 := by
+  have row (indices : List Nat) : (indices.map (fun _ => unitCost)).sum = indices.length * unitCost := by
+    induction indices with
+    | nil => simp
+    | cons _ _ ih => simp [ih, Nat.add_mul, Nat.add_comm]
+  have total (indices : List Nat) :
+      (indices.flatMap (fun _ => (List.range w).map (fun _ => unitCost))).sum =
+        indices.length * (w * unitCost) := by
+    induction indices with
+    | nil => simp
+    | cons _ _ ih =>
+      simp [List.sum_append, row, ih, Nat.add_mul, Nat.add_comm]
+  rw [orderedTwistInteractions, total, List.length_range, Nat.pow_two]
+  ac_rfl
+
+/-- Each distinct unordered pair is listed once, with its smaller index first. -/
+def distinctTwistPairs : Nat → List (Nat × Nat)
+  | 0 => []
+  | w + 1 => distinctTwistPairs w ++ (List.range w).map (fun i => (i, w))
+
+theorem distinct_twist_pair_balance (w : Nat) :
+    2 * (distinctTwistPairs w).length + w = w ^ 2 := by
+  induction w with
+  | zero => rfl
+  | succ w ih =>
+    simp only [distinctTwistPairs, List.length_append, List.length_map, List.length_range,
+      Nat.mul_add, Nat.pow_two, Nat.add_mul, Nat.one_mul, Nat.mul_one] at ih ⊢
+    omega
+
+end QBD.Ch06
+
+#print axioms QBD.Ch06.quadratic_scaling_of_torsion
+#print axioms QBD.Ch06.torsion_quanta_eq_complexity
+#print axioms QBD.Ch06.half_twist_strain_exact
+#print axioms QBD.Ch06.ordered_twist_interaction_cost
+#print axioms QBD.Ch06.distinct_twist_pair_balance
+```
+
+**Verification Summary:**
+
+The machine-checked proofs verify quadratic torsional scaling from odd-multiple marginal schedules, confirm the exact half-twist strain formula, and derive the quadratic cost directly by enumerating ordered and distinct twist-pair interactions. Physical coupling calibration remains outside this combinatorial Core module. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the quadratic scaling claims of **Quadratic Scaling of Torsion** <Ref id="6.3.5" label="§6.3.5" />.
+
+**In Plain English:**  
+Machine-checked Lean 4 proofs certify the formal claims verified in Section 6.3.5.3.
+
+---
+
 ### 6.3.6 Lemma: Entropy Negligibility {#6.3.6}
 
 :::info[**Vanishing of configurational entropy via a one-state sector**]
@@ -1892,6 +2794,113 @@ Q.E.D.
 
 **In Plain English:**  
 Section 6.3.6.1 formalizes the properties of the QBD proof regarding entropy negligibility.
+
+---
+
+### 6.3.6.2 Type-Theoretic Validation via Lean 4 and Mathlib {#6.3.6.2}
+
+:::note[**Lean 4 Encoding of Entropy Negligibility via Logarithmic Asymptotics and Polynomial Multiplicity**]
+:::
+
+Type-theoretic certification of the zero-entropy free-energy collapse and sublinear-subquadratic logarithmic asymptotics established in **Entropy Negligibility** <Ref id="6.3.6" label="§6.3.6" /> proceeds via the following verification strategy:
+
+1.  **Model:** Real Helmholtz free energy, Boltzmann configurational entropy, Mathlib asymptotic little-o filters at infinity, and polynomially bounded degeneracy sequences represent entropic corrections to topological mass.
+2.  **Certified Claims:** The module certifies exact equality of Helmholtz free energy and internal energy in the single-state sector, proves that logarithmic entropy is little-o of both linear and quadratic complexity, and proves that the relative thermal entropy correction tends to zero under any polynomial multiplicity growth bound in **Entropy Negligibility** <Ref id="6.3.6.1" label="§6.3.6.1" />.
+3.  **Scope Boundary:** Asymptotic negligibility assumes polynomial growth of microstate multiplicity at fixed finite temperature. Exponentially proliferating disordered sectors remain outside this protected-codespace certificate.
+
+```lean
+import QBDMathlib.Ch06.Defs
+import Mathlib.Analysis.SpecificLimits.Basic
+
+open Filter Asymptotics
+open scoped Topology
+
+namespace QBDMathlib.Ch06
+
+theorem entropy_negligibility (boltzmann energy temperature : ℝ) :
+    configurationalEntropy boltzmann 1 = 0 ∧
+      helmholtz energy (configurationalEntropy boltzmann 1) temperature = energy := by
+  simp [configurationalEntropy, helmholtz]
+
+theorem logarithmic_entropy_sublinear : Real.log =o[atTop] (fun x : ℝ => x) :=
+  Real.isLittleO_log_id_atTop
+
+theorem logarithmic_entropy_subquadratic : Real.log =o[atTop] (fun x : ℝ => x ^ 2) := by
+  apply Real.isLittleO_log_id_atTop.trans_isBigO
+  apply Asymptotics.IsBigO.of_bound 1
+  filter_upwards [eventually_ge_atTop (1 : ℝ)] with x hx
+  have nonneg : 0 ≤ x := by linarith
+  rw [id_eq, Real.norm_eq_abs, Real.norm_eq_abs, abs_of_nonneg nonneg, abs_of_nonneg (sq_nonneg x), one_mul]
+  nlinarith [mul_nonneg nonneg (sub_nonneg.mpr hx)]
+
+/-- A polynomial bound on multiplicity gives a subquadratic thermal correction.
+The offset can be negative because the denominator is eventually positive. -/
+theorem polynomial_multiplicity_entropy_negligible
+    (k : Nat) {C a b kB T : ℝ} (Cpos : 0 < C) (bpos : 0 < b)
+    (kBnonneg : 0 ≤ kB) (Tnonneg : 0 ≤ T) (Ω : Nat → ℝ)
+    (lower : ∀ w, 1 ≤ Ω w) (upper : ∀ w, Ω w ≤ C * ((w : ℝ) + 1) ^ k) :
+    Tendsto (fun w : Nat => (T * (kB * Real.log (Ω w))) / (a + b * (w : ℝ) ^ 2))
+      atTop (𝓝 0) := by
+  let D : ℝ := |Real.log C| + k
+  let factor : ℝ := T * kB
+  have Dnonneg : 0 ≤ D := by dsimp [D]; positivity
+  have factorNonneg : 0 ≤ factor := mul_nonneg Tnonneg kBnonneg
+  have eventual : ∀ᶠ w : Nat in atTop,
+      1 ≤ (w : ℝ) ∧ 2 * |a| / b ≤ (w : ℝ) :=
+    tendsto_natCast_atTop_atTop.eventually
+      ((eventually_ge_atTop (1 : ℝ)).and (eventually_ge_atTop (2 * |a| / b)))
+  have denominator (x : ℝ) (hx : 1 ≤ x) (large : 2 * |a| / b ≤ x) :
+      b / 2 * x ^ 2 ≤ a + b * x ^ 2 := by
+    have hx0 : 0 ≤ x := by linarith
+    have hxSquare : x ≤ x ^ 2 := by nlinarith [mul_nonneg hx0 (sub_nonneg.mpr hx)]
+    have h₁ := (div_le_iff₀ bpos).mp large
+    have h₂ := mul_le_mul_of_nonneg_left hxSquare bpos.le
+    linarith [neg_abs_le a]
+  have logBound (w : Nat) (hx : 1 ≤ (w : ℝ)) : Real.log (Ω w) ≤ D * w := by
+    have argPos : 0 < (w : ℝ) + 1 := by linarith
+    have mon := Real.log_le_log (zero_lt_one.trans_le (lower w)) (upper w)
+    rw [Real.log_mul Cpos.ne' (pow_ne_zero _ argPos.ne'), Real.log_pow] at mon
+    have step := Real.log_le_sub_one_of_pos argPos
+    have powTerm := mul_le_mul_of_nonneg_left step (Nat.cast_nonneg k : (0 : ℝ) ≤ k)
+    have constTerm := mul_le_mul_of_nonneg_left hx (abs_nonneg (Real.log C))
+    dsimp [D]
+    rw [add_mul]
+    linarith [le_abs_self (Real.log C)]
+  apply squeeze_zero' (g := fun w : Nat => (2 * (factor * D) / b) / (w : ℝ))
+  · filter_upwards [eventual] with w ⟨hx, large⟩
+    have denPos : 0 < b / 2 * (w : ℝ) ^ 2 := by positivity
+    exact div_nonneg (mul_nonneg Tnonneg (mul_nonneg kBnonneg (Real.log_nonneg (lower w))))
+      (denPos.le.trans (denominator _ hx large))
+  · filter_upwards [eventual] with w ⟨hx, large⟩
+    have wpos : 0 < (w : ℝ) := zero_lt_one.trans_le hx
+    have denPos : 0 < b / 2 * (w : ℝ) ^ 2 := by positivity
+    have den := denominator _ hx large
+    have scaled := mul_le_mul_of_nonneg_left (logBound w hx) factorNonneg
+    rw [← mul_assoc]
+    change (factor * Real.log (Ω w)) / _ ≤ _
+    calc
+      _ ≤ (factor * (D * (w : ℝ))) / (a + b * (w : ℝ) ^ 2) :=
+        div_le_div_of_nonneg_right scaled (denPos.le.trans den)
+      _ ≤ (factor * (D * (w : ℝ))) / (b / 2 * (w : ℝ) ^ 2) :=
+        div_le_div_of_nonneg_left (by positivity) denPos den
+      _ = _ := by
+        field_simp [bpos.ne', wpos.ne']
+  · exact tendsto_const_div_atTop_nhds_zero_nat _
+
+end QBDMathlib.Ch06
+
+#print axioms QBDMathlib.Ch06.entropy_negligibility
+#print axioms QBDMathlib.Ch06.logarithmic_entropy_sublinear
+#print axioms QBDMathlib.Ch06.logarithmic_entropy_subquadratic
+#print axioms QBDMathlib.Ch06.polynomial_multiplicity_entropy_negligible
+```
+
+**Verification Summary:**
+
+The machine-checked proofs establish exact equality of Helmholtz and internal energy for non-degenerate states and prove that logarithmic thermal entropy corrections vanish asymptotically relative to linear and quadratic complexity under polynomial multiplicity growth. Exponentially degenerate disordered regimes remain outside this asymptotic formalization. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying the entropic vanishing claims of **Entropy Negligibility** <Ref id="6.3.6" label="§6.3.6" />.
+
+**In Plain English:**  
+Machine-checked Lean 4 proofs certify the formal claims verified in Section 6.3.6.2.
 
 ---
 
@@ -1964,6 +2973,109 @@ Section 6.3.7 formalizes the properties of the QBD proof regarding topological m
 
 ---
 
+### 6.3.7.1 Type-Theoretic Validation via Lean 4 and Mathlib {#6.3.7.1}
+
+:::note[**Lean 4 Encoding of Topological Mass via Free-Energy Complexity Synthesis**]
+:::
+
+Type-theoretic certification of the formal assembly combining crossing complexity, torsional pair counting, and entropic negligibility in **Topological Mass** <Ref id="6.3.3" label="§6.3.3" /> proceeds via the following verification strategy:
+
+1.  **Model:** The assembly module imports the certified linear-crossing, quadratic-torsion, and entropy-negligibility modules together with binomial pair identities and real mass-conversion coefficients.
+2.  **Certified Claims:** The module certifies the exact one-state topological mass formula as the converted sum of linear crossing complexity and quadratic torsional complexity, verifies binomial pair-count identities, and establishes the asymptotic positive-word mass ratio limit under polynomial multiplicity growth in **Topological Mass** <Ref id="6.3.7" label="§6.3.7" />.
+3.  **Scope Boundary:** The mass formula holds in the converted Helmholtz free-energy model with supplied conversion coefficient. Identifying this geometric free-energy functional with physical inertial mass remains a model postulate outside this assembly.
+
+```lean
+import QBD.Ch06.L6_3_4_LinearScalingOfCrossings
+import QBD.Ch06.L6_3_5_QuadraticScalingOfTorsion
+import QBDMathlib.Ch06.L6_3_6_EntropyNegligibility
+import Mathlib.Data.Nat.Choose.Basic
+
+open QBD.Ch06
+open scoped Topology
+
+namespace QBDMathlib.Ch06
+
+/-- With mass modeled by the converted free energy, the one-state sector
+has precisely the baseline-subtracted crossing cost plus the torsional cost. -/
+theorem topological_mass (b : TripartiteBraid) (diagram : BraidWord 3)
+    (represents : BraidEquiv b.word diagram) (minimal : IsMinimalCrossingDiagram diagram)
+    (crossingUnit torsionUnit baseline : Nat) (conversion boltzmann temperature : ℝ) :
+    let energy := ((crossingQuanta crossingUnit baseline diagram - baseline : Nat) : ℝ) +
+      (torsionQuanta torsionUnit b.diagramWrithe.natAbs : ℝ)
+    conversion * helmholtz energy (configurationalEntropy boltzmann 1) temperature =
+      conversion * (CrossingComplexity crossingUnit diagram.length +
+        TorsionalComplexity torsionUnit (writhe diagram)) ∧
+      ∀ other, BraidEquiv b.word other → diagram.length ≤ other.length := by
+  dsimp only
+  refine ⟨?_, fun other h => minimal other (represents.symm.trans h)⟩
+  rw [(entropy_negligibility boltzmann _ temperature).2, linear_scaling_of_crossings,
+    Nat.add_sub_cancel_left, torsion_quanta_eq_complexity]
+  have same : b.diagramWrithe = writhe diagram := represents.writhe_eq
+  rw [same]
+  simp [QBD.Ch06.CrossingComplexity, QBD.Ch06.TorsionalComplexity,
+    CrossingComplexity, TorsionalComplexity, sq_abs]
+
+theorem distinct_twist_pairs_choose (w : Nat) :
+    (distinctTwistPairs w).length = w.choose 2 := by
+  induction w with
+  | zero => rfl
+  | succ w ih =>
+    rw [distinctTwistPairs, List.length_append, List.length_map, List.length_range,
+      ih, Nat.choose_succ_succ w 1, Nat.choose_one_right, Nat.add_comm]
+
+theorem twist_pair_choose_balance (w : Nat) : 2 * w.choose 2 + w = w ^ 2 := by
+  rw [← distinct_twist_pairs_choose]
+  exact distinct_twist_pair_balance w
+
+open Filter in
+/-- For a fixed positive crossing diagram, the minimum crossing cost is exact.
+As the torsion coordinate grows, free energy divided by the model energy tends to one. -/
+theorem positive_word_mass_asymptotic {word : BraidWord n} (positive : IsPositiveWord word)
+    (k : Nat) {C crossingUnit torsionUnit kB temperature : ℝ}
+    (Cpos : 0 < C) (crossingNonneg : 0 ≤ crossingUnit) (torsionPos : 0 < torsionUnit)
+    (kBnonneg : 0 ≤ kB) (tempNonneg : 0 ≤ temperature) (Ω : Nat → ℝ)
+    (lower : ∀ w, 1 ≤ Ω w) (upper : ∀ w, Ω w ≤ C * ((w : ℝ) + 1) ^ k) :
+    IsMinimalCrossingDiagram word ∧
+    let energy := fun w : Nat =>
+      CrossingComplexity crossingUnit word.length + TorsionalComplexity torsionUnit w
+    Tendsto (fun w : Nat => helmholtz (energy w) (kB * Real.log (Ω w)) temperature / energy w)
+      atTop (𝓝 1) := by
+  refine ⟨positive_word_minimal positive, ?_⟩
+  let energy := fun w : Nat =>
+    CrossingComplexity crossingUnit word.length + TorsionalComplexity torsionUnit w
+  change Tendsto (fun w : Nat => helmholtz (energy w) (kB * Real.log (Ω w)) temperature / energy w)
+    atTop (𝓝 1)
+  have correction := polynomial_multiplicity_entropy_negligible (a := CrossingComplexity crossingUnit word.length)
+    k Cpos torsionPos kBnonneg tempNonneg Ω lower upper
+  change Tendsto (fun w : Nat => temperature * (kB * Real.log (Ω w)) / energy w) atTop (𝓝 0) at correction
+  have main : Tendsto (fun w : Nat => 1 - temperature * (kB * Real.log (Ω w)) / energy w) atTop (𝓝 1) := by
+    simpa only [sub_zero] using
+      (tendsto_const_nhds : Tendsto (fun _ : Nat => (1 : ℝ)) atTop (𝓝 1)).sub correction
+  apply main.congr'
+  filter_upwards [eventually_ge_atTop (1 : Nat)] with w hw
+  have wpos : (0 : ℝ) < w := by exact_mod_cast (show 0 < w by omega)
+  have energyPos : 0 < energy w := by
+    unfold energy CrossingComplexity TorsionalComplexity
+    positivity
+  rw [helmholtz, sub_div, div_self energyPos.ne']
+
+end QBDMathlib.Ch06
+
+#print axioms QBDMathlib.Ch06.topological_mass
+#print axioms QBDMathlib.Ch06.distinct_twist_pairs_choose
+#print axioms QBDMathlib.Ch06.twist_pair_choose_balance
+#print axioms QBDMathlib.Ch06.positive_word_mass_asymptotic
+```
+
+**Verification Summary:**
+
+The machine-checked proofs derive the exact one-state topological mass decomposition into linear crossing and quadratic torsional terms, confirm binomial twist-pair identities, and certify asymptotic convergence of the relative free-energy ratio for positive braid words under polynomial multiplicity. Identifying the converted free-energy functional with physical inertial mass remains outside this formal assembly. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying **Topological Mass** <Ref id="6.3.7" label="§6.3.7" />.
+
+**In Plain English:**  
+Machine-checked Lean 4 proofs certify the formal claims verified in Section 6.3.7.1.
+
+---
+
 ### 6.4.1 Definition: Linear Barrier {#6.4.1}
 
 :::tip[**Computational Cost via Untying Prime Topologies requiring Global Coordination**]
@@ -1972,6 +3084,20 @@ Section 6.3.7 formalizes the properties of the QBD proof regarding topological m
 The **Linear Barrier** is defined as the minimum computational cost required to transform a prime knot configuration $\mathcal{K}$ into the trivial vacuum state $\emptyset$ via non-intersecting isotopies. This cost is characterized by the following computational properties:
 1.  **Global Scale:** The transformation necessitates a coherent sequence of elementary operations scaling linearly with the knot complexity $N$, such that $Cost_{unwind} \propto O(N)$.
 2.  **Local Inaccessibility:** The required operation count $N$ strictly exceeds the logarithmic computational horizon $R \sim \log N$ of the local rewrite rule $\mathcal{R}$.
+
+**Lean 4 (`QBD.Ch06.Defs`):**
+```lean
+/-- §6.4.1. The minimum cost of an admitted topology-changing path, when attained. -/
+def IsUnwindingCost {Path : Type} (admitted : Path → Prop) (cost : Path → Nat)
+    (minimum : Nat) : Prop :=
+  (∃ p, admitted p ∧ cost p = minimum) ∧ ∀ p, admitted p → minimum ≤ cost p
+
+/-- §6.4.1. A linear lower bound on admitted unwinding costs above the horizon. -/
+def LinearBarrier {Path : Type} (admitted : Path → Prop) (cost : Path → Nat)
+    (scale complexity horizon : Nat) : Prop :=
+  0 < scale ∧ horizon < scale * complexity ∧
+    ∀ p, admitted p → scale * complexity ≤ cost p
+```
 
 **In Plain English:**  
 Section 6.4.1 formalizes the properties of the QBD definition regarding linear barrier.
@@ -2215,6 +3341,62 @@ Section 6.4.3.2 formalizes the properties of the QBD calculation regarding horiz
 
 ---
 
+### 6.4.3.3 Type-Theoretic Validation via Lean 4 Core {#6.4.3.3}
+
+:::note[**Lean 4 Encoding of Local Horizon via Overlapping Support Chains and Two-Step Proposals**]
+:::
+
+Type-theoretic certification of the overlapping support-chain diameter bound and frozen proposal endpoint separation established in **Local Horizon** <Ref id="6.4.3" label="§6.4.3" /> proceeds via the following verification strategy:
+
+1.  **Model:** Metric distance functions satisfying symmetry and the triangle inequality, inductive chains of overlapping radius-$R$ support balls, and timestamped graph snapshots with two-path proposals represent the reach of local rewrite operators.
+2.  **Certified Claims:** The module certifies that a chain of $m$ overlapping radius-$R$ task supports bridges a metric separation of at most $2 m R$ and that every frozen constructor proposal acts on endpoints separated by at most two undirected edges in **Local Horizon** <Ref id="6.4.3.1" label="§6.4.3.1" />.
+3.  **Scope Boundary:** Support-chain reach assumes a common reference metric across the chain. Continuum Gauss-integral invariance under ambient isotopy remains outside this discrete metric Core certificate.
+
+```lean
+import QBD.Ch06.Defs
+import QBD.Ch05.L5_5_2_StrictLocality
+
+namespace QBD.Ch06
+
+/-- An overlap point is an endpoint shared by two consecutive support balls. -/
+inductive SupportChain (dist : V → V → Nat) (radius : Nat) : Nat → V → V → Prop where
+  | nil : SupportChain dist radius 0 x x
+  | cons (center : V) : dist x center ≤ radius → dist center y ≤ radius →
+      SupportChain dist radius count y z → SupportChain dist radius (count + 1) x z
+
+theorem local_horizon (dist : V → V → Nat) (radius : Nat)
+    (self : ∀ x, dist x x = 0) (triangle : ∀ x y z, dist x z ≤ dist x y + dist y z)
+    (chain : SupportChain dist radius count x z) : dist x z ≤ 2 * count * radius := by
+  induction chain with
+  | nil => simp [self]
+  | @cons x y count z center hx hy _ ih =>
+    have h₁ := triangle x center y
+    have h₂ := triangle x y z
+    rw [Nat.mul_add, Nat.add_mul]
+    simp only [Nat.mul_one]
+    omega
+
+theorem frozen_proposal_within_two_steps {N : Nat} (G : QBD.TimestampedGraph (Fin N))
+    (outcome : QBD.Ch04.FrozenTickOutcome G) {u v : Fin N}
+    (proposal : QBD.Ch04.frozenAdditions G outcome (u, v)) :
+    ∃ w, G.toDiGraph.TwoPath v w u :=
+  QBD.Ch05.frozen_addition_two_path G outcome proposal
+
+end QBD.Ch06
+
+#print axioms QBD.Ch06.local_horizon
+#print axioms QBD.Ch06.frozen_proposal_within_two_steps
+```
+
+**Verification Summary:**
+
+The machine-checked proofs establish the $2 m R$ reach bound for $m$ overlapping radius-$R$ task supports and certify that every frozen constructor proposal connects endpoints at graph distance at most two. Continuum Gauss linking-number isotopy invariance remains outside this discrete metric module. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the locality bounds of **Local Horizon** <Ref id="6.4.3" label="§6.4.3" />.
+
+**In Plain English:**  
+Machine-checked Lean 4 proofs certify the formal claims verified in Section 6.4.3.3.
+
+---
+
 ### 6.4.4 Lemma: Global Unwinding Barrier {#6.4.4}
 
 :::info[**Path cost via bounded advance and the effective barrier model**]
@@ -2302,6 +3484,216 @@ Section 6.4.4.1 formalizes the properties of the QBD proof regarding global unwi
 
 ---
 
+### 6.4.4.2 Type-Theoretic Validation via Lean 4 Core {#6.4.4.2}
+
+:::note[**Lean 4 Encoding of Global Unwinding Barrier via Local Braid Edits and Writhe Step Bounds**]
+:::
+
+Type-theoretic certification of the discrete progress bounds, linear barrier exceedance, and local edit-chain writhe bounds established in **Global Unwinding Barrier** <Ref id="6.4.4" label="§6.4.4" /> proceeds via the following verification strategy:
+
+1.  **Model:** Discrete bounded-progress traversals, linear barrier predicates, and inductive chains of local braid edits (Artin equivalence steps or single-crossing insertions and deletions) represent minimal unwinding step counts.
+2.  **Certified Claims:** The module certifies that $m$ bounded-advance steps bridge at most $m$ times the per-step advance, that every admitted path under a linear barrier exceeds the local horizon, that each local braid edit changes writhe by at most one, and that any local edit chain unwinding a braid to zero writhe requires at least $|w|$ steps in **Global Unwinding Barrier** <Ref id="6.4.4.1" label="§6.4.4.1" />.
+3.  **Scope Boundary:** The writhe step bound applies to chains of local Artin equivalence and single-crossing edits. Real-valued exponential suppression and logarithmic-versus-linear scale separation are certified separately in **Type-Theoretic Validation via Lean 4 and Mathlib** <Ref id="6.4.4.3" label="§6.4.4.3" />.
+
+```lean
+import QBD.Ch06.BraidAlgebra
+
+namespace QBD.Ch06
+
+/-- Progress measured in discrete units along a prescribed traversal. -/
+inductive BoundedProgress (advance : Nat) : Nat → Nat → Nat → Prop where
+  | nil : BoundedProgress advance 0 x x
+  | cons : y ≤ x + advance → BoundedProgress advance count y z →
+      BoundedProgress advance (count + 1) x z
+
+theorem bounded_advance {advance steps start finish : Nat}
+    (path : BoundedProgress advance steps start finish) :
+    finish ≤ start + steps * advance := by
+  induction path with
+  | nil => simp
+  | cons step _ ih => rw [Nat.add_mul, Nat.one_mul]; omega
+
+theorem unwinding_exceeds_horizon {Path : Type} {admitted : Path → Prop}
+    {cost : Path → Nat} {scale complexity horizon : Nat}
+    (barrier : LinearBarrier admitted cost scale complexity horizon)
+    (p : Path) (hp : admitted p) : horizon < cost p :=
+  Nat.lt_of_lt_of_le barrier.2.1 (barrier.2.2 p hp)
+
+/-- An equivalence step can rearrange a diagram. An insertion or deletion edits one crossing. -/
+inductive LocalBraidEdit : BraidWord n → BraidWord n → Prop where
+  | equiv : BraidEquiv a b → LocalBraidEdit a b
+  | insert (head tail : BraidWord n) (g : Crossing n) :
+      LocalBraidEdit (head ++ tail) (head ++ g :: tail)
+  | delete (head tail : BraidWord n) (g : Crossing n) :
+      LocalBraidEdit (head ++ g :: tail) (head ++ tail)
+
+theorem local_edit_writhe_step {a b : BraidWord n} (edit : LocalBraidEdit a b) :
+    (writhe b - writhe a).natAbs ≤ 1 := by
+  cases edit with
+  | equiv h => simp [h.writhe_eq]
+  | insert head tail g =>
+    rw [writhe_append, writhe_append]
+    simp only [writhe]
+    rw [show writhe head + (g.sign + writhe tail) - (writhe head + writhe tail) = g.sign by omega]
+    cases g with | mk _ p => cases p <;> exact Nat.le_refl _
+  | delete head tail g =>
+    rw [writhe_append, writhe_append]
+    simp only [writhe]
+    rw [show writhe head + writhe tail - (writhe head + (g.sign + writhe tail)) = -g.sign by omega]
+    cases g with | mk _ p => cases p <;> exact Nat.le_refl _
+
+inductive LocalEditChain : Nat → BraidWord n → BraidWord n → Prop where
+  | nil : LocalEditChain 0 a a
+  | cons : LocalBraidEdit a b → LocalEditChain m b c → LocalEditChain (m + 1) a c
+
+theorem edit_chain_writhe_bound {a b : BraidWord n} (chain : LocalEditChain m a b) :
+    (writhe b - writhe a).natAbs ≤ m := by
+  induction chain with
+  | nil => simp
+  | @cons a b m c edit _ ih =>
+    rw [show writhe c - writhe a = (writhe c - writhe b) + (writhe b - writhe a) by omega]
+    exact Nat.le_trans (Int.natAbs_add_le _ _) (Nat.add_le_add ih (local_edit_writhe_step edit))
+
+theorem unwinding_steps_ge_writhe {a b : BraidWord n} (chain : LocalEditChain m a b)
+    (zero : writhe b = 0) : (writhe a).natAbs ≤ m := by
+  simpa [zero] using edit_chain_writhe_bound chain
+
+end QBD.Ch06
+
+#print axioms QBD.Ch06.bounded_advance
+#print axioms QBD.Ch06.unwinding_exceeds_horizon
+#print axioms QBD.Ch06.local_edit_writhe_step
+#print axioms QBD.Ch06.edit_chain_writhe_bound
+#print axioms QBD.Ch06.unwinding_steps_ge_writhe
+```
+
+**Verification Summary:**
+
+The machine-checked proofs establish discrete bounded-advance traversal limits, linear-barrier horizon exceedance, unit writhe variation per local braid edit, and the lower bound $|w| \le m$ for any $m$-step local edit chain reaching zero writhe. Real-valued exponential tunneling suppression is verified in the companion Mathlib module. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the discrete barrier claims of **Global Unwinding Barrier** <Ref id="6.4.4" label="§6.4.4" />.
+
+**In Plain English:**  
+Machine-checked Lean 4 proofs certify the formal claims verified in Section 6.4.4.2.
+
+---
+
+### 6.4.4.3 Type-Theoretic Validation via Lean 4 and Mathlib {#6.4.4.3}
+
+:::note[**Lean 4 Encoding of Global Unwinding Barrier via Real Traversal Exponential Suppression**]
+:::
+
+Type-theoretic certification of the real traversal step bounds, exponential unwinding suppression, thermal peak domination, and logarithmic horizon separation established in **Global Unwinding Barrier** <Ref id="6.4.4" label="§6.4.4" /> proceeds via the following verification strategy:
+
+1.  **Model:** Real-progress escape paths with bounded per-step advance, positive energy-increment lists, logarithmic horizon functions, and local edit-chain acceptance weights represent stochastic unwinding suppression.
+2.  **Certified Claims:** The module certifies the real step-count lower bound for bounded-advance traversals, exponential suppression of single-path escape weights in barrier length, domination of signed thermal peak gains by positive energy increments, strict asymptotic dominance of linear complexity over logarithmic horizons, and exponential decay in $|w|$ for local edit chains ending at zero writhe in **Global Unwinding Barrier** <Ref id="6.4.4.1" label="§6.4.4.1" />.
+3.  **Scope Boundary:** Path-level exponential bounds consume conditional step acceptance weights for each prescribed traversal. Summing over multiple escape channels and repeated attempts is assembled separately in **Type-Theoretic Validation via Lean 4 and Mathlib** <Ref id="6.4.5.1" label="§6.4.5.1" />.
+
+```lean
+import QBD.Ch06.L6_4_4_GlobalUnwindingBarrier
+import QBDMathlib.Ch06.Defs
+import Mathlib.Algebra.Order.Floor.Semiring
+
+namespace QBDMathlib.Ch06
+
+theorem traversal_distance {advance start finish : ℝ} {count : Nat}
+    (path : Traversal advance count start finish) :
+    finish - start ≤ (count : ℝ) * advance := by
+  induction path with
+  | nil => simp
+  | @cons y x count _ bound _ ih =>
+    rw [Nat.cast_add, Nat.cast_one, add_mul, one_mul]
+    linarith [le_abs_self (y - x)]
+
+theorem traversal_step_bound {advance length : ℝ} (path : EscapePath advance length)
+    (positive : 0 < advance) : ⌈length / advance⌉₊ ≤ path.weights.length := by
+  apply Nat.ceil_le.mpr
+  apply (div_le_iff₀ positive).mpr
+  simpa using traversal_distance path.traversal
+
+private theorem product_step_bound (ε : ℝ) (weights : List ℝ)
+    (conditional : ∀ p ∈ weights, 0 ≤ p ∧ p ≤ Real.exp (-ε)) :
+    weights.prod ≤ Real.exp (-ε * (weights.length : ℝ)) := by
+  induction weights with
+  | nil => simp
+  | cons p tail ih =>
+    have ht : ∀ q ∈ tail, 0 ≤ q ∧ q ≤ Real.exp (-ε) :=
+      fun q hq => conditional q (List.mem_cons_of_mem p hq)
+    have h := (conditional p (List.mem_cons_self ..)).2
+    simp only [List.prod_cons, List.length_cons, Nat.cast_add, Nat.cast_one, mul_add,
+      mul_one, Real.exp_add]
+    rw [mul_comm (Real.exp (-ε * (tail.length : ℝ))) (Real.exp (-ε))]
+    exact mul_le_mul h (ih ht) (List.prod_nonneg (fun q hq => (ht q hq).1)) (Real.exp_nonneg _)
+
+theorem global_unwinding_barrier {advance length ε : ℝ} (path : EscapePath advance length)
+    (positive : 0 < advance) (penalty : 0 ≤ ε)
+    (conditional : ∀ p ∈ path.weights, 0 ≤ p ∧ p ≤ Real.exp (-ε)) :
+    ⌈length / advance⌉₊ ≤ path.weights.length ∧
+      path.weight ≤ Real.exp (-ε * (⌈length / advance⌉₊ : ℝ)) := by
+  have count := traversal_step_bound path positive
+  refine ⟨count, (product_step_bound ε path.weights conditional).trans ?_⟩
+  exact Real.exp_le_exp.mpr
+    (mul_le_mul_of_nonpos_left (by exact_mod_cast count) (neg_nonpos.mpr penalty))
+
+/-- Positive energy increments dominate the total signed gain up to any peak. -/
+theorem thermal_peak_bound (before after : List ℝ) {temperature : ℝ} (warm : 0 < temperature) :
+    before.sum / temperature ≤
+      (((before ++ after).map (fun gain => max gain 0)).sum) / temperature := by
+  apply div_le_div_of_nonneg_right _ warm.le
+  rw [List.map_append, List.sum_append]
+  have beforeBound : ∀ xs : List ℝ, xs.sum ≤ (xs.map (fun gain => max gain 0)).sum := by
+    intro xs
+    induction xs with
+    | nil => exact le_rfl
+    | cons x xs ih => simp only [List.sum_cons, List.map_cons]; exact add_le_add (le_max_left _ _) ih
+  have afterBound : 0 ≤ (after.map (fun gain => max gain 0)).sum :=
+    List.sum_nonneg (by
+      intro x hx
+      obtain ⟨_, _, rfl⟩ := List.mem_map.mp hx
+      exact le_max_right _ _)
+  linarith [beforeBound before]
+
+open Filter Asymptotics in
+theorem logarithmic_horizon_below_linear {radius scale : ℝ}
+    (radiusPos : 0 < radius) (scalePos : 0 < scale) :
+    ∀ᶠ n : ℝ in atTop, radius * Real.log n < scale * n := by
+  have little := Real.isLittleO_log_id_atTop.bound
+    (show 0 < scale / (2 * radius) by positivity)
+  filter_upwards [little, eventually_ge_atTop (1 : ℝ)] with n h hn
+  have np : 0 < n := zero_lt_one.trans_le hn
+  rw [id_eq, Real.norm_eq_abs, Real.norm_eq_abs, abs_of_nonneg (Real.log_nonneg hn),
+    abs_of_pos np] at h
+  have cleared := (le_div_iff₀ (show 0 < 2 * radius by positivity)).mp (by
+    calc
+      Real.log n ≤ (scale / (2 * radius)) * n := h
+      _ = (scale * n) / (2 * radius) := by ring)
+  nlinarith [mul_pos scalePos np]
+
+/-- Each conditional weight accounts for one edit in the supplied chain. -/
+theorem unwinding_edit_path_bound {a b : QBD.Ch06.BraidWord n} (weights : List ℝ) {ε : ℝ}
+    (chain : QBD.Ch06.LocalEditChain weights.length a b) (zero : QBD.Ch06.writhe b = 0)
+    (penalty : 0 ≤ ε) (conditional : ∀ p ∈ weights, 0 ≤ p ∧ p ≤ Real.exp (-ε)) :
+    weights.prod ≤ Real.exp (-ε * ((QBD.Ch06.writhe a).natAbs : ℝ)) := by
+  have count := QBD.Ch06.unwinding_steps_ge_writhe chain zero
+  refine (product_step_bound ε weights conditional).trans (Real.exp_le_exp.mpr ?_)
+  exact mul_le_mul_of_nonpos_left (by exact_mod_cast count) (neg_nonpos.mpr penalty)
+
+end QBDMathlib.Ch06
+
+#print axioms QBDMathlib.Ch06.traversal_step_bound
+#print axioms QBDMathlib.Ch06.global_unwinding_barrier
+#print axioms QBDMathlib.Ch06.thermal_peak_bound
+#print axioms QBDMathlib.Ch06.logarithmic_horizon_below_linear
+#print axioms QBDMathlib.Ch06.unwinding_edit_path_bound
+```
+
+**Verification Summary:**
+
+The machine-checked proofs establish real bounded-advance traversal step bounds, exponential path-weight suppression, thermal peak domination, strict separation between logarithmic horizons and linear barriers, and exponential decay in $|w|$ for local unwinding edit chains. Channel-summed union bounds are established in the formal assembly. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying the analytic barrier claims of **Global Unwinding Barrier** <Ref id="6.4.4" label="§6.4.4" />.
+
+**In Plain English:**  
+Machine-checked Lean 4 proofs certify the formal claims verified in Section 6.4.4.3.
+
+---
+
 ### 6.4.5 Proof: Architectural Stability {#6.4.5}
 
 :::tip[**Derivation of stability bounds via protected sectors and escape-path counting**]
@@ -2368,3 +3760,138 @@ Q.E.D.
 Section 6.4.5 formalizes the properties of the QBD proof regarding architectural stability.
 
 ---
+
+### 6.4.5.1 Type-Theoretic Validation via Lean 4 and Mathlib {#6.4.5.1}
+
+:::note[**Lean 4 Encoding of Architectural Stability via Escape-Channel Union Bounds and WKB Rates**]
+:::
+
+Type-theoretic certification of the formal assembly bounding multi-channel escape probabilities and repeated unwinding attempts in **Architectural Stability** <Ref id="6.4.2" label="§6.4.2" /> proceeds via the following verification strategy:
+
+1.  **Model:** The assembly module imports the certified protected-word, local-horizon, and global-unwinding modules alongside Mathlib probability measures, finite escape-event coverings, sub-exponential channel growth envelopes, and summed WKB barrier rates.
+2.  **Certified Claims:** The module certifies combined protected-word invariance and local support reach, the one-attempt finite union bound over prescribed escape events, asymptotic channel-growth suppression, summed WKB barrier rate bounds, repeated-attempt union bounds, and the writhe-indexed finite escape-event bound $\min(1, K e^{-\varepsilon |w|})$ in **Architectural Stability** <Ref id="6.4.5" label="§6.4.5" />.
+3.  **Scope Boundary:** The probability theorem consumes a finite covering family of escape events and conditional acceptance weights for each prescribed path. Full non-perturbative continuum instanton calculations remain outside this discrete-path stability assembly.
+
+```lean
+import QBD.Ch06.L6_1_5_TopologicalBarrier
+import QBD.Ch06.L6_4_3_LocalHorizon
+import QBDMathlib.Ch06.L6_4_4_GlobalUnwindingBarrier
+import Mathlib.MeasureTheory.Measure.Real
+
+open QBD.Ch06 MeasureTheory
+
+namespace QBDMathlib.Ch06
+
+/-- Exact obstruction for protected words, alongside the independent reach
+bound on their chain of supports in a fixed reference metric. -/
+theorem protected_local_horizon {V I : Type} [DecidableEq V] {G H : TaskGraph V}
+    (invariant : TaskGraph V → I) (word : TaskWord G H) (different : invariant G ≠ invariant H)
+    (dist : V → V → Nat) (radius : Nat)
+    (self : ∀ x, dist x x = 0) (triangle : ∀ x y z, dist x z ≤ dist x y + dist y z)
+    {count : Nat} {x z : V} (chain : SupportChain dist radius count x z) :
+    (¬ word.Respects (fun {A B} _ => invariant A = invariant B)) ∧
+      dist x z ≤ 2 * count * radius :=
+  ⟨invariant_change_requires_unprotected_task invariant word different,
+    local_horizon dist radius self triangle chain⟩
+
+/-- A union bound over all prescribed escape events in one attempt. The
+conditional weights give each event's probability by its own path product. -/
+theorem architectural_stability {Ω : Type} [MeasurableSpace Ω] (P : Measure Ω)
+    [IsProbabilityMeasure P] {K N : Nat} (event : Fin K → Set Ω)
+    {advance scale ε : ℝ} (length : Fin K → ℝ)
+    (path : ∀ i, EscapePath advance (length i)) (positive : 0 < advance) (penalty : 0 ≤ ε)
+    (linear : ∀ i, scale * N ≤ length i)
+    (conditional : ∀ i, ∀ p ∈ (path i).weights, 0 ≤ p ∧ p ≤ Real.exp (-ε))
+    (pathProbability : ∀ i, P.real (event i) = (path i).weight)
+    (escape : Set Ω) (exhausts : escape ⊆ ⋃ i, event i) :
+    P.real escape ≤ min 1 ((K : ℝ) * Real.exp (-ε * (⌈scale * N / advance⌉₊ : ℝ))) := by
+  apply le_min
+  · calc
+      P.real escape ≤ P.real Set.univ := measureReal_mono (Set.subset_univ _)
+      _ = 1 := by simp [Measure.real]
+  · calc
+      P.real escape ≤ P.real (⋃ i, event i) := measureReal_mono exhausts
+      _ ≤ ∑ i, P.real (event i) := measureReal_iUnion_fintype_le event
+      _ ≤ ∑ _i : Fin K, Real.exp (-ε * (⌈scale * N / advance⌉₊ : ℝ)) := by
+        apply Finset.sum_le_sum
+        intro i _
+        rw [pathProbability]
+        apply (global_unwinding_barrier (path i) positive penalty (conditional i)).2.trans
+        apply Real.exp_le_exp.mpr
+        apply mul_le_mul_of_nonpos_left _ (neg_nonpos.mpr penalty)
+        exact_mod_cast Nat.ceil_mono (div_le_div_of_nonneg_right (linear i) positive.le)
+      _ = _ := by simp
+
+theorem escape_channel_growth_bound {K K₀ s N scale advance ε : ℝ}
+    (penalty : 0 ≤ ε) (prefactorNonneg : 0 ≤ K₀)
+    (growth : K ≤ K₀ * Real.exp (s * N)) :
+    K * Real.exp (-ε * (⌈scale * N / advance⌉₊ : ℝ)) ≤
+      K₀ * Real.exp (-(ε * scale / advance - s) * N) := by
+  have envelope : Real.exp (-ε * (⌈scale * N / advance⌉₊ : ℝ)) ≤
+      Real.exp (-ε * (scale * N / advance)) :=
+    Real.exp_le_exp.mpr (mul_le_mul_of_nonpos_left (Nat.le_ceil _) (neg_nonpos.mpr penalty))
+  calc
+    _ ≤ (K₀ * Real.exp (s * N)) * Real.exp (-ε * (⌈scale * N / advance⌉₊ : ℝ)) :=
+      mul_le_mul_of_nonneg_right growth (Real.exp_nonneg _)
+    _ ≤ _ := by
+      refine (mul_le_mul_of_nonneg_left envelope
+        (mul_nonneg prefactorNonneg (Real.exp_nonneg _))).trans_eq ?_
+      rw [mul_assoc, ← Real.exp_add]
+      congr 2
+      ring
+
+theorem summed_wkb_rate {K : Nat} {prefactor κ d N : ℝ} (initial width : Fin K → ℝ)
+    (prefactorNonneg : 0 ≤ prefactor) (κNonneg : 0 ≤ κ)
+    (initialBound : ∀ i, initial i ≤ prefactor) (widthBound : ∀ i, d * N ≤ width i) :
+    (∑ i, initial i * Real.exp (-(2 * κ) * width i)) ≤
+      (K : ℝ) * prefactor * Real.exp (-(2 * κ * d) * N) := by
+  calc
+    _ ≤ ∑ _i : Fin K, prefactor * Real.exp (-(2 * κ) * (d * N)) := by
+      apply Finset.sum_le_sum
+      intro i _
+      exact mul_le_mul (initialBound i)
+        (Real.exp_le_exp.mpr (mul_le_mul_of_nonpos_left (widthBound i) (by linarith)))
+        (Real.exp_nonneg _) prefactorNonneg
+    _ = _ := by simp; ring_nf
+
+/-- Summing the probabilities of the first escape in each attempt does not
+require independence between attempts. -/
+theorem repeated_attempts_bound {Ω : Type} [MeasurableSpace Ω] (P : Measure Ω)
+    [IsProbabilityMeasure P] {J : Nat} (firstEscape : Fin J → Set Ω) {bound : ℝ}
+    (perAttempt : ∀ i, P.real (firstEscape i) ≤ bound) :
+    P.real (⋃ i, firstEscape i) ≤ (J : ℝ) * bound := by
+  refine (measureReal_iUnion_fintype_le firstEscape).trans ?_
+  simpa using Finset.sum_le_sum (s := Finset.univ) (fun i _ => perAttempt i)
+
+/-- Writhe supplies the step-count exponent for every prescribed escape event. -/
+theorem unwinding_edit_escape_probability {Ω : Type} [MeasurableSpace Ω] (P : Measure Ω)
+    [IsProbabilityMeasure P] {K n : Nat} (a : BraidWord n) (targets : Fin K → BraidWord n)
+    (weights : Fin K → List ℝ) (chain : ∀ i, LocalEditChain (weights i).length a (targets i))
+    (zero : ∀ i, writhe (targets i) = 0) {ε : ℝ} (penalty : 0 ≤ ε)
+    (conditional : ∀ i p, p ∈ weights i → 0 ≤ p ∧ p ≤ Real.exp (-ε))
+    (event : Fin K → Set Ω) (pathProbability : ∀ i, P.real (event i) = (weights i).prod)
+    (escape : Set Ω) (exhausts : escape ⊆ ⋃ i, event i) :
+    P.real escape ≤ min 1 ((K : ℝ) * Real.exp (-ε * ((writhe a).natAbs : ℝ))) := by
+  apply le_min
+  · exact (measureReal_mono (Set.subset_univ escape)).trans (by simp [Measure.real])
+  · apply (measureReal_mono exhausts).trans
+    apply repeated_attempts_bound P event
+    intro i
+    rw [pathProbability]
+    exact unwinding_edit_path_bound (weights i) (chain i) (zero i) penalty (conditional i)
+
+end QBDMathlib.Ch06
+
+#print axioms QBDMathlib.Ch06.architectural_stability
+#print axioms QBDMathlib.Ch06.escape_channel_growth_bound
+#print axioms QBDMathlib.Ch06.summed_wkb_rate
+#print axioms QBDMathlib.Ch06.repeated_attempts_bound
+#print axioms QBDMathlib.Ch06.unwinding_edit_escape_probability
+```
+
+**Verification Summary:**
+
+The machine-checked proofs assemble protected-word invariance, local horizon limits, multi-channel escape union bounds, summed WKB rate envelopes, repeated-attempt bounds, and the writhe-indexed escape bound $\min(1, K e^{-\varepsilon |w|})$. Continuum non-perturbative instanton dynamics remain outside this finite-covering assembly. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying **Architectural Stability** <Ref id="6.4.5" label="§6.4.5" />.
+
+**In Plain English:**  
+Machine-checked Lean 4 proofs certify the formal claims verified in Section 6.4.5.1.

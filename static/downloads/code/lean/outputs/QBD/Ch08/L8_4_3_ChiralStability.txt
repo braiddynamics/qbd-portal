@@ -1,0 +1,3 @@
+'QBD.Ch08.chiral_stability' depends on axioms: [propext]
+'QBD.Ch08.monotone_precursor_left' depends on axioms: [propext]
+'QBD.Ch08.protected_writhe_handedness' depends on axioms: [propext, Quot.sound]

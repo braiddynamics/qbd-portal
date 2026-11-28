@@ -1,0 +1,2 @@
+'QBD.Ch07.reciprocal_slot_capacity' depends on axioms: [propext, Quot.sound]
+'QBD.Ch07.double_slot_projected_out' depends on axioms: [propext, Classical.choice, Quot.sound]

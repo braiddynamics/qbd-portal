@@ -1,0 +1,4 @@
+'QBD.Ch07.belt_half_turn' does not depend on any axioms
+'QBD.Ch07.belt_full_turn' depends on axioms: [propext]
+'QBD.Ch07.framed_exchange_transports_twist' depends on axioms: [propext, Quot.sound]
+'QBD.Ch07.double_exchange_distinct_from_pure_twist' depends on axioms: [propext, Quot.sound]

@@ -1,0 +1,5 @@
+'QBDMathlib.Ch07.global_unit_writhe_min_complexity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch07.global_unit_writhe_min_quad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch07.global_two_writhe_min_quad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch07.unit_orbit_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch07.two_unit_orbit_card' depends on axioms: [propext, Classical.choice, Quot.sound]

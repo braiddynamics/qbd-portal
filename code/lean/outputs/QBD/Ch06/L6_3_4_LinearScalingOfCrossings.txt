@@ -1,0 +1,5 @@
+'QBD.Ch06.linear_scaling_of_crossings' depends on axioms: [propext, Quot.sound]
+'QBD.Ch06.writhe_eq_length_of_positive' depends on axioms: [propext, Quot.sound]
+'QBD.Ch06.abs_writhe_le_length' depends on axioms: [propext, Quot.sound]
+'QBD.Ch06.positive_word_minimal' depends on axioms: [propext, Quot.sound]
+'QBD.Ch06.positive_append_minimal' depends on axioms: [propext, Quot.sound]

@@ -1,0 +1,3 @@
+'QBDMathlib.Ch08.weak_pauli_seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch08.weak_pauli_brackets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch08.weak_algebra_emergence' depends on axioms: [propext, Classical.choice, Quot.sound]

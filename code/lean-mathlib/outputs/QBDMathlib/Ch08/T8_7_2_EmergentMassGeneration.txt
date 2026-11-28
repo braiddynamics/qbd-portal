@@ -1,0 +1,3 @@
+'QBDMathlib.Ch08.emergent_mass_generation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch08.emergent_neutral_mass_response' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch08.emergent_electroweak_scale' depends on axioms: [propext, Classical.choice, Quot.sound]

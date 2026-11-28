@@ -1,0 +1,5 @@
+'QBDMathlib.Ch08.basis_mem_su' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch08.basis_completeness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch08.upper_card_twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch08.basis_index_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch08.su_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]

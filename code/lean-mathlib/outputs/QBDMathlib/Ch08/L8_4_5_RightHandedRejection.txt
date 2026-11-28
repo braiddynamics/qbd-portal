@@ -1,0 +1,5 @@
+'QBDMathlib.Ch08.chiral_block_projectors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch08.embedLeft_right_annihilation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch08.embeddedWeakGroup_right_singlet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch08.right_survival_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch08.right_survival_full_decay' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,5 @@
+'QBDMathlib.Ch08.lie_algebra_generator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch08.matrix_exponential_flow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch08.generator_skew_adjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch08.one_param_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch08.stone_finite_dimensional' depends on axioms: [propext, Classical.choice, Quot.sound]

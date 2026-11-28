@@ -1,0 +1,2 @@
+'QBDMathlib.Ch08.coupling_probability_correspondence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch08.matched_probability_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]

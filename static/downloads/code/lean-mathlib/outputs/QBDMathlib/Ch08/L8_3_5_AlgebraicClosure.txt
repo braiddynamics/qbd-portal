@@ -1,0 +1,1 @@
+'QBDMathlib.Ch08.tripartite_algebraic_closure' depends on axioms: [propext, Classical.choice, Quot.sound]

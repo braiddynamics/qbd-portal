@@ -1,0 +1,5 @@
+'QBDMathlib.Ch07.one_state_thermodynamic_equivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch07.thermal_mass_unique_microstate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch07.thermal_mass_temperature_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch07.asymptotic_thermodynamic_equivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch07.asymptotic_thermal_mass_equivalence' depends on axioms: [propext, Classical.choice, Quot.sound]

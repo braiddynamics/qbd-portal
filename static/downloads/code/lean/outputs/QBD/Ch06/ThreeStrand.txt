@@ -1,0 +1,5 @@
+'QBD.Ch06.three_ribbon_nonabelian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBD.Ch06.endpoint_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBD.Ch06.TripartiteBraid.stack_assoc' depends on axioms: [propext, Quot.sound]
+'QBD.Ch06.pair_crossings_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBD.Ch06.zero_writhe_nontrivial' depends on axioms: [propext, Classical.choice, Quot.sound]

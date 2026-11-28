@@ -1,0 +1,4 @@
+'QBDMathlib.Ch08.scalar_hypercharge_commutes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch08.electroweak_control_algebras' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch08.u2_center_inf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch08.u2_direct_sum_decomposition' depends on axioms: [propext, Classical.choice, Quot.sound]

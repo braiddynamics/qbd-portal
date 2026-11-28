@@ -1,0 +1,2 @@
+'QBDMathlib.Ch08.tripartite_off_diagonal_directions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch08.tripartite_commutator_generation' depends on axioms: [propext, Classical.choice, Quot.sound]

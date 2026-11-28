@@ -1,0 +1,4 @@
+'QBD.Ch07.transfer_twist_conserves' depends on axioms: [propext, Quot.sound]
+'QBD.Ch07.protected_diagram_writhe_conserved' depends on axioms: [propext, Quot.sound]
+'QBD.Ch07.ribbon_parity_add_two' depends on axioms: [propext, Quot.sound]
+'QBD.Ch07.writhe_sign_pair_conserves' depends on axioms: [propext, Quot.sound]

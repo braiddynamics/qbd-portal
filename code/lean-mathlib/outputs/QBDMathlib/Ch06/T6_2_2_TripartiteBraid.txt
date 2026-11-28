@@ -1,0 +1,2 @@
+'QBDMathlib.Ch06.tripartite_braid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch06.tripartite_crossing_weight_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]

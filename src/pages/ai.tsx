@@ -82,7 +82,7 @@ const PARTS: Part[] = [
     number: 2,
     title: 'Topological Nature of Matter (The Players)',
     chapters: '6-10',
-    tokens: '~397K',
+    tokens: '~525K',
     md: 'https://braiddynamics.com/downloads/parts/qbd_part_2_topological_nature_of_matter_the_players.md',
     summary: 'Tripartite braid fermions, quantum numbers from topology, gauge symmetries as braid automorphisms, particle generations and decay, quantum universality as computation.',
   },
@@ -126,9 +126,9 @@ const CHAPTERS = [
   { n: 3,  title: 'Object Model (Architecture)',                                 tokens: '~173K', md: '/downloads/chapters/chapter_3.md' },
   { n: 4,  title: 'Operations (Dynamics)',                                       tokens: '~158K', md: '/downloads/chapters/chapter_4.md' },
   { n: 5,  title: 'Geometrogenesis (Equilibrium)',                               tokens: '~142K',  md: '/downloads/chapters/chapter_5.md' },
-  { n: 6,  title: 'Tripartite Braid (Fermions)',                                 tokens: '~60K',  md: '/downloads/chapters/chapter_6.md' },
-  { n: 7,  title: 'Quantum Numbers (Topology)',                                  tokens: '~51K',  md: '/downloads/chapters/chapter_7.md' },
-  { n: 8,  title: 'Gauge Symmetries (Braids)',                                   tokens: '~87K',  md: '/downloads/chapters/chapter_8.md' },
+  { n: 6,  title: 'Tripartite Braid (Fermions)',                                 tokens: '~91K',  md: '/downloads/chapters/chapter_6.md' },
+  { n: 7,  title: 'Quantum Numbers (Topology)',                                  tokens: '~83K',  md: '/downloads/chapters/chapter_7.md' },
+  { n: 8,  title: 'Gauge Symmetries (Braids)',                                   tokens: '~152K',  md: '/downloads/chapters/chapter_8.md' },
   { n: 9,  title: 'Generations and Decay (Unification)',                         tokens: '~103K',  md: '/downloads/chapters/chapter_9.md' },
   { n: 10, title: 'Quantum Universality (Computation)',                          tokens: '~100K',  md: '/downloads/chapters/chapter_10.md' },
   { n: 11, title: 'Differential Geometry (Discrete)',                            tokens: '~50K',  md: '/downloads/chapters/chapter_11.md' },
@@ -155,8 +155,8 @@ const APPENDICES = [
 ];
 
 const LEAN_BUNDLES = [
-  { name: 'qbd_lean_core.zip',       url: '/downloads/code/qbd_lean_core.zip',       desc: 'Complete QBD Core Lake project (Lean 4.36.0 Core, zero external dependencies): shared graph/walk/timestamp primitives plus modular definitions, per-lemma proofs, and theorem assemblies for Chapters 1–5.' },
-  { name: 'qbd_lean_mathlib.zip',    url: '/downloads/code/qbd_lean_mathlib.zip',    desc: 'Complete QBDMathlib Lake project (Lean 4.36.0 + Mathlib v4.36.0): measure-theoretic probability, Shannon & multivariate Gaussian entropy, complex Hilbert-space stabilizers, Perron-Frobenius QSDs, transcendental stability, and measured Gromov–Hausdorff convergence for Chapters 1–5.' },
+  { name: 'qbd_lean_core.zip',       url: '/downloads/code/qbd_lean_core.zip',       desc: 'Complete QBD Core Lake project (Lean 4.36.0 Core, zero external dependencies): shared graph/walk/timestamp primitives plus modular definitions, per-lemma proofs, and theorem assemblies for Chapters 1–8.' },
+  { name: 'qbd_lean_mathlib.zip',    url: '/downloads/code/qbd_lean_mathlib.zip',    desc: 'Complete QBDMathlib Lake project (Lean 4.36.0 + Mathlib v4.36.0): measure-theoretic probability, Shannon & multivariate Gaussian entropy, complex Hilbert-space stabilizers, Perron-Frobenius QSDs, transcendental stability, and measured Gromov–Hausdorff convergence for Chapters 1–8.' },
 ];
 
 const LEAN_PROOFS = [
@@ -429,7 +429,7 @@ export default function AiPage() {
 
         <pre style={{ ...s.pre, borderLeft: '4px solid var(--ifm-color-warning)', background: 'var(--ifm-color-warning-contrast-background)' }}>{`IMPORTANT — HOW TO REVIEW THIS WORK ACCURATELY:
 
-The monograph is ~2.14M tokens total across 25 chapters. Standalone papers are 2.5K–45K tokens each.
+The monograph is ~2.27M tokens total across 25 chapters. Standalone papers are 2.5K–45K tokens each.
 Large context windows (1M–2M) are available and useful for cross-referencing and maintaining coherence,
 but context size is NOT the limiting factor for accurate analysis.
 
@@ -705,7 +705,7 @@ Machine-readable download catalogue:
         </table>
 
         <p style={{ fontSize: '0.85rem' }}>
-          Complete definitions for all 1,590 terms used in the monograph:{' '}
+          Complete definitions for all 1,667 terms used in the monograph:{' '}
           <a href="https://braiddynamics.com/data/definitions.json" style={s.a}>
             https://braiddynamics.com/data/definitions.json
           </a>
@@ -714,8 +714,8 @@ Machine-readable download catalogue:
         {/* ── Formal Proofs ── */}
         <h2 style={s.h2}>MONOGRAPH FORMAL LEAN 4 PROOFS</h2>
         <p style={{ fontSize: '0.85rem', marginBottom: '0.5rem' }}>
-          All 5 chapters of Part 1 (Chapters 1–5) are formally verified in a modular Lean 4.36.0 library split into{' '}
-          <strong>QBD Core</strong> (135 zero-dependency modules) and <strong>QBDMathlib</strong> (61 Mathlib v4.36.0 modules),
+          Chapters 1–8 are formally verified in a modular Lean 4.36.0 library split into{' '}
+          <strong>QBD Core</strong> (166 zero-dependency modules) and <strong>QBDMathlib</strong> (126 Mathlib v4.36.0 modules),
           plus 6 standalone verification suites in Chapters 6, 7, 9, and 13 — zero <code>sorry</code>, zero <code>admit</code>, standard axioms only.
           Individual module URLs and archived <code>#print axioms</code> reports are listed in{' '}
           <a href="https://braiddynamics.com/data/ai-downloads-info.json" style={s.a}>ai-downloads-info.json</a> and on{' '}
@@ -776,8 +776,8 @@ Machine-readable download catalogue:
 
         {/* ── Context window guidance ── */}
         <h2 style={s.h2}>CONTEXT WINDOW GUIDANCE</h2>
-        <pre style={s.pre}>{`Total monograph:  ~2.14M tokens  (full book Markdown)
-                  ~2.30M tokens  (full book JSON, includes structure overhead)
+        <pre style={s.pre}>{`Total monograph:  ~2.27M tokens  (full book Markdown)
+                  ~2.43M tokens  (full book JSON, includes structure overhead)
 
 Analysis unit recommendation: ONE CHAPTER PER REVIEW PASS
   The bottleneck is reasoning depth, not context size. Reviewing one chapter
@@ -792,7 +792,7 @@ Chapter sizes (for planning):
   Smallest chapter:  ~24K tokens (Ch. 25)
   Largest chapter:   ~187K tokens (Ch. 1)
   Typical chapter:   ~45–85K tokens
-  All 25 chapters:   ~2.14M tokens total
+  All 25 chapters:   ~2.27M tokens total
 
 File format guidance:
   Markdown  → best for prose reading and analysis (no overhead)

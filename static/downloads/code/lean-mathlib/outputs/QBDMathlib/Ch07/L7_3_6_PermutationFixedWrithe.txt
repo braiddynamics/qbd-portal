@@ -1,0 +1,3 @@
+'QBDMathlib.Ch07.fixed_configurations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch07.total_writhe_eq_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch07.charge_permutation_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]

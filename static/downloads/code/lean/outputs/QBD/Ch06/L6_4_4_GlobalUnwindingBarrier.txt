@@ -1,0 +1,5 @@
+'QBD.Ch06.bounded_advance' depends on axioms: [propext, Quot.sound]
+'QBD.Ch06.unwinding_exceeds_horizon' does not depend on any axioms
+'QBD.Ch06.local_edit_writhe_step' depends on axioms: [propext, Quot.sound]
+'QBD.Ch06.edit_chain_writhe_bound' depends on axioms: [propext, Quot.sound]
+'QBD.Ch06.unwinding_steps_ge_writhe' depends on axioms: [propext, Quot.sound]

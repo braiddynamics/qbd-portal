@@ -1,0 +1,3 @@
+'QBDMathlib.Ch08.AtDepth.mem_generated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch08.off_diagonal_depth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch08.bounded_commutator_depth' depends on axioms: [propext, Classical.choice, Quot.sound]

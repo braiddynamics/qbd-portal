@@ -1,0 +1,2 @@
+'QBD.Ch06.single_ribbon_trivial' depends on axioms: [propext, Quot.sound]
+'QBD.Ch06.single_ribbon_unwinds' does not depend on any axioms

@@ -1,0 +1,3 @@
+'QBD.Ch06.two_ribbon_integer_model' depends on axioms: [propext, Quot.sound]
+'QBD.Ch06.two_ribbon_abelian' depends on axioms: [propext, Quot.sound]
+'QBD.Ch06.two_ribbon_image_commutes' depends on axioms: [propext, Quot.sound]

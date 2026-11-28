@@ -1,0 +1,3 @@
+'QBD.Ch07.crossing_resource_additivity' depends on axioms: [propext, Quot.sound]
+'QBD.Ch07.minimal_positive_crossing_resources' depends on axioms: [propext, Quot.sound]
+'QBD.Ch07.isolated_ribbon_quanta' depends on axioms: [propext, Quot.sound]

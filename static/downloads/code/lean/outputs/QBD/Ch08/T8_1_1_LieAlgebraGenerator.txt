@@ -1,0 +1,1 @@
+'QBD.Ch08.represented_artin_relations' depends on axioms: [propext, Quot.sound]

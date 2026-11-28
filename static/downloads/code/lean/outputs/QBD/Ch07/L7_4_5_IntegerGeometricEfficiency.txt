@@ -1,0 +1,3 @@
+'QBD.Ch07.registered_sharing_balance' depends on axioms: [propext, Quot.sound]
+'QBD.Ch07.integer_geometric_efficiency' depends on axioms: [propext, Quot.sound]
+'QBD.Ch07.unit_shared_saving' depends on axioms: [propext]

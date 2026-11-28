@@ -1,0 +1,4 @@
+'QBDMathlib.Ch08.flux_tube_confinement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch08.flux_transport_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch08.walk_flux_potential_geodesic_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch08.flux_potential_unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]

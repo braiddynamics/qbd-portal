@@ -1,0 +1,5 @@
+'QBD.Ch06.quadratic_scaling_of_torsion' depends on axioms: [propext, Quot.sound]
+'QBD.Ch06.torsion_quanta_eq_complexity' depends on axioms: [propext, Quot.sound]
+'QBD.Ch06.half_twist_strain_exact' depends on axioms: [propext, Quot.sound]
+'QBD.Ch06.ordered_twist_interaction_cost' depends on axioms: [propext]
+'QBD.Ch06.distinct_twist_pair_balance' depends on axioms: [propext, Quot.sound]

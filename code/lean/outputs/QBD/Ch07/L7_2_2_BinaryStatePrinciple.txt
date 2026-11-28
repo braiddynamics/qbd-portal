@@ -1,0 +1,3 @@
+'QBD.Ch07.edge_occupancy_binary' depends on axioms: [propext]
+'QBD.Ch07.edge_presence_idempotent' depends on axioms: [propext]
+'QBD.Ch07.flip_edge_twice' depends on axioms: [propext, Quot.sound]

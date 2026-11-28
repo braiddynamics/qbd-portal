@@ -1,0 +1,2 @@
+'QBDMathlib.Ch08.parity_swaps_projectors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch08.left_only_violates_parity' depends on axioms: [propext, Classical.choice, Quot.sound]

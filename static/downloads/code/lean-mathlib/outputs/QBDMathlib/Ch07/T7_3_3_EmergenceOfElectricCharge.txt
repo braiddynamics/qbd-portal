@@ -1,0 +1,5 @@
+'QBDMathlib.Ch07.emergence_of_electric_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch07.selected_quark_sectors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch07.unbounded_quark_sector_minima' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch07.first_generation_quantum_numbers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch07.generation_orbit_weighted_neutrality' depends on axioms: [propext, Classical.choice, Quot.sound]

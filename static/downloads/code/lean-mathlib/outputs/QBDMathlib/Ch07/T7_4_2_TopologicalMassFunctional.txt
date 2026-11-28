@@ -1,0 +1,4 @@
+'QBDMathlib.Ch07.base_mass_linear_scaling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch07.topological_mass_functional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch07.registered_mass_quantized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch07.mass_ratio_calibration_independent' depends on axioms: [propext, Classical.choice, Quot.sound]

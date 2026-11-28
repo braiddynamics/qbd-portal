@@ -1,0 +1,5 @@
+'QBDMathlib.Ch08.realSkew_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch08.swap_only_closure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch08.swap_only_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch08.swap_only_zero_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch08.swap_only_strict' depends on axioms: [propext, Classical.choice, Quot.sound]

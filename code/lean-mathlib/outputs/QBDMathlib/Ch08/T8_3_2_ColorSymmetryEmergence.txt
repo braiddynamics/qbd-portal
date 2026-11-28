@@ -1,0 +1,2 @@
+'QBDMathlib.Ch08.color_symmetry_emergence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch08.color_symmetry_geodesic_confinement' depends on axioms: [propext, Classical.choice, Quot.sound]

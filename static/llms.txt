@@ -33,8 +33,8 @@ Independent academic manuscripts, formal critiques, and computational replicatio
 The comprehensive theoretical physics treatise *Quantum Braid Dynamics: A Computational Process*:
 
 - [Monograph Web Reader](https://braiddynamics.com/monograph): Full book table of contents and online chapters.
-- [Complete Monograph (Markdown, ~2.14M tokens)](https://braiddynamics.com/downloads/qbd_monograph_complete.md)
-- [Complete Monograph (Structured JSON, ~2.30M tokens)](https://braiddynamics.com/downloads/qbd_monograph_complete.json)
+- [Complete Monograph (Markdown, ~2.27M tokens)](https://braiddynamics.com/downloads/qbd_monograph_complete.md)
+- [Complete Monograph (Structured JSON, ~2.43M tokens)](https://braiddynamics.com/downloads/qbd_monograph_complete.json)
 - [Individual Chapter Pattern (Markdown)](https://braiddynamics.com/downloads/chapters/chapter_N.md): Replace `N` with chapter number (1 to 25).
 - [Individual Chapter Pattern (JSON)](https://braiddynamics.com/downloads/chapters/chapter_N.json): Replace `N` with chapter number (1 to 25).
 
@@ -49,11 +49,11 @@ The comprehensive theoretical physics treatise *Quantum Braid Dynamics: A Comput
 ---
 
 ## 3. Mathematical Validation & Code
-- [QBD Core Lean 4 Library (ZIP)](https://braiddynamics.com/downloads/code/qbd_lean_core.zip): 135 zero-dependency Lean 4.36.0 Core modules formally verifying Chapters 1–5.
-- [QBDMathlib Analytic Library (ZIP)](https://braiddynamics.com/downloads/code/qbd_lean_mathlib.zip): 61 Mathlib v4.36.0 modules for Chapters 1–5.
+- [QBD Core Lean 4 Library (ZIP)](https://braiddynamics.com/downloads/code/qbd_lean_core.zip): 166 zero-dependency Lean 4.36.0 Core modules formally verifying Chapters 1–8.
+- [QBDMathlib Analytic Library (ZIP)](https://braiddynamics.com/downloads/code/qbd_lean_mathlib.zip): 126 Mathlib v4.36.0 modules for Chapters 1–8.
 - [Lean 4 Monograph Proofs Directory](https://braiddynamics.com/downloads/code/repo/lean/): 6 standalone machine-checked theorem suites (Chapters 6, 7, 9, and 13).
 - [Python Simulation Model](https://braiddynamics.com/downloads/code/model/): NumPy & NetworkX implementation of QBD graph dynamics.
-- [Terminology Glossary (JSON)](https://braiddynamics.com/data/definitions.json): 1,590 definitions across all 25 chapters covering physical, mathematical, and algorithmic terms.
+- [Terminology Glossary (JSON)](https://braiddynamics.com/data/definitions.json): 1,667 definitions across all 25 chapters covering physical, mathematical, and algorithmic terms.
 
 ---
 

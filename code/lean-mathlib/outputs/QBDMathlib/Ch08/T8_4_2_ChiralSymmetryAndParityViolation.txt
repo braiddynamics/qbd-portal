@@ -1,0 +1,1 @@
+'QBDMathlib.Ch08.chiral_symmetry_and_parity_violation' depends on axioms: [propext, Classical.choice, Quot.sound]

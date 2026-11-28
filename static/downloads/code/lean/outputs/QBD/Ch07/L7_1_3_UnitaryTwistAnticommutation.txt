@@ -1,0 +1,4 @@
+'QBD.Ch07.spin_sign_spectrum' depends on axioms: [propext]
+'QBD.Ch07.spin_sign_hamming_weight' depends on axioms: [propext]
+'QBD.Ch07.rung_flip_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBD.Ch07.odd_rung_flip_reverses_spin' depends on axioms: [propext, Classical.choice, Quot.sound]

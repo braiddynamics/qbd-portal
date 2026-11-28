@@ -1,0 +1,3 @@
+'QBDMathlib.Ch08.adjacent_generator_closure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch08.adjacent_closure_dimensions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch08.adjacent_closure_with_basis' depends on axioms: [propext, Classical.choice, Quot.sound]

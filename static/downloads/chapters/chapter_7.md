@@ -46,6 +46,14 @@ The **Spin Operator**, denoted $L_S$, is defined strictly as the global stabiliz
 2.  **Topological Correlation:** The spectral outcome of $L_S$ correlates strictly with the geometric torsion of the ribbon, wherein the odd parity condition ($\lambda = -1$) encodes the half-integer spin character ($s=1/2$) intrinsic to the single half-twist topology.
 3.  **Stabilizer Action:** Within the Quantum Error-Correcting Code architecture, $L_S$ acts as a syndrome extraction operator, partitioning the Hilbert space into orthogonal subspaces corresponding to distinct spin statistics without altering the underlying graph connectivity.
 
+**Lean 4 (`QBDMathlib.Ch07.Defs`):**
+```lean
+/-- §7.1.1. The product of Pauli Z checks on the finite-support rung basis. -/
+def SpinOperator (n : Nat) : ((Fin n → Bool) →₀ ℂ) →ₗ[ℂ] ((Fin n → Bool) →₀ ℂ) :=
+  Finsupp.lsum ℂ fun bits =>
+    LinearMap.smulRight LinearMap.id (Finsupp.single bits (spinSign (List.ofFn bits) : ℂ))
+```
+
 ### 7.1.1.1 Commentary: Quantum of Spin {#7.1.1.1}
 
 :::info[**Characterization of Intrinsic Angular Momentum as Rung Parity**]
@@ -78,15 +86,20 @@ The proof proceeds via Direct Construction, mapping topological phases under phy
 │
 ├── 7.1.3 Lemma: Unitary Twist Anticommutation
 │   ├── 7.1.3.1 Proof: Unitary Twist Anticommutation
-│   ├── 7.1.3.2 Diagram: Causal Dirac Sequence
-│   └── 7.1.3.3 Commentary: Anticommutation Mechanism
+│   ├── 7.1.3.2 Validation: Lean 4 Core
+│   ├── 7.1.3.3 Validation: Lean 4 and Mathlib
+│   ├── 7.1.3.4 Diagram: Causal Dirac Sequence
+│   └── 7.1.3.5 Commentary: Anticommutation Mechanism
 │
 ├── 7.1.4 Lemma: Exchange-Rotation Equivalence
 │   ├── 7.1.4.1 Proof: Exchange-Rotation Equivalence
-│   ├── 7.1.4.2 Diagram: Exchange via Deletion
-│   └── 7.1.4.3 Commentary: Exchange-Rotation Identity
+│   ├── 7.1.4.2 Validation: Lean 4 Core
+│   ├── 7.1.4.3 Validation: Lean 4 and Mathlib
+│   ├── 7.1.4.4 Diagram: Exchange via Deletion
+│   └── 7.1.4.5 Commentary: Exchange-Rotation Identity
 │
 └── 7.1.5 Proof: Topological Statistics
+    └── 7.1.5.1 Validation: Lean 4 and Mathlib
 ```
 
 ---
@@ -162,7 +175,144 @@ $$
 
 Q.E.D.
 
-### 7.1.3.2 Diagram: Causal Dirac Sequence {#7.1.3.2}
+### 7.1.3.2 Type-Theoretic Validation via Lean 4 Core {#7.1.3.2}
+
+:::note[**Lean 4 Encoding of Unitary Twist Anticommutation via Rung Parity and Hamming Weight**]
+:::
+
+Type-theoretic certification of the discrete rung-parity spectrum and odd-flip sign reversal established in **Unitary Twist Anticommutation** <Ref id="7.1.3" label="§7.1.3" /> proceeds via the following verification strategy:
+
+1.  **Model:** Boolean rung-occupancy lists, integer Pauli-sign products, Hamming weights, and bitwise flip masks represent the diagonal spin parity of a framed ribbon.
+2.  **Certified Claims:** The module certifies that the diagonal rung-check sign takes values in $\{+1, -1\}$, equals $(-1)$ raised to the Hamming weight of occupied rungs, multiplies by the mask sign under bitwise flipping, and reverses sign whenever an odd number of rungs are flipped in **Unitary Twist Anticommutation** <Ref id="7.1.3.1" label="§7.1.3.1" />.
+3.  **Scope Boundary:** This Core module certifies the combinatorial sign algebra on basis bitstrings. Complex linear-operator unitarity and spinor rotation periodicity are certified separately in **Type-Theoretic Validation via Lean 4 and Mathlib** <Ref id="7.1.3.3" label="§7.1.3.3" />.
+
+```lean
+import QBD.Ch07.Defs
+
+namespace QBD.Ch07
+
+def rungWeight (bits : List Bool) : Nat := (bits.map Bool.toNat).sum
+
+theorem spin_sign_spectrum (bits : List Bool) : spinSign bits = 1 ∨ spinSign bits = -1 := by
+  induction bits with
+  | nil => exact .inl rfl
+  | cons bit bits ih =>
+    rcases ih with ih | ih <;> cases bit <;>
+      simp_all [spinSign, pauliSign]
+
+theorem spin_sign_hamming_weight (bits : List Bool) : spinSign bits = (-1 : Int) ^ rungWeight bits := by
+  induction bits with
+  | nil => rfl
+  | cons bit bits ih =>
+    change pauliSign bit * spinSign bits = (-1 : Int) ^ (bit.toNat + rungWeight bits)
+    rw [Int.pow_add, ih]
+    cases bit <;> rfl
+
+/-- An encoded X word flips exactly those rungs marked by its mask. -/
+theorem rung_flip_sign {bits mask : List Bool} (sameLength : bits.length = mask.length) :
+    spinSign (List.zipWith Bool.xor bits mask) = spinSign bits * spinSign mask := by
+  induction bits generalizing mask with
+  | nil => cases mask <;> simp_all [spinSign]
+  | cons bit tail ih =>
+    cases mask with
+    | nil => simp at sameLength
+    | cons flip rest =>
+      have ht := ih (by simpa using sameLength)
+      have sign : pauliSign (Bool.xor bit flip) = pauliSign bit * pauliSign flip := by
+        cases bit <;> cases flip <;> rfl
+      change pauliSign (Bool.xor bit flip) * spinSign (List.zipWith Bool.xor tail rest) = _
+      rw [ht, sign]
+      change _ = (pauliSign bit * spinSign tail) * (pauliSign flip * spinSign rest)
+      ac_rfl
+
+theorem odd_rung_flip_reverses_spin {bits mask : List Bool}
+    (sameLength : bits.length = mask.length) (odd : spinSign mask = -1) :
+    spinSign (List.zipWith Bool.xor bits mask) = -spinSign bits := by
+  rw [rung_flip_sign sameLength, odd]
+  omega
+
+end QBD.Ch07
+
+#print axioms QBD.Ch07.spin_sign_spectrum
+#print axioms QBD.Ch07.spin_sign_hamming_weight
+#print axioms QBD.Ch07.rung_flip_sign
+#print axioms QBD.Ch07.odd_rung_flip_reverses_spin
+```
+
+**Verification Summary:**
+
+The machine-checked proofs establish the $\pm 1$ rung-parity spectrum, its Hamming-weight formula, and exact sign reversal under odd-weight rung flips. Complex unitary matrix representations and continuous spinor rotations are verified in the companion Mathlib module. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the combinatorial parity claims of **Unitary Twist Anticommutation** <Ref id="7.1.3" label="§7.1.3" />.
+
+### 7.1.3.3 Type-Theoretic Validation via Lean 4 and Mathlib {#7.1.3.3}
+
+:::note[**Lean 4 Encoding of Unitary Twist Anticommutation via Complex Pauli Operators and Spinor Periods**]
+:::
+
+Type-theoretic certification of the complex spin-operator action, half-twist anticommutation, and spinor rotation periodicity established in **Unitary Twist Anticommutation** <Ref id="7.1.3" label="§7.1.3" /> proceeds via the following verification strategy:
+
+1.  **Model:** Complex finite-support rung spaces, linear Pauli spin operators, $2 \times 2$ complex Pauli matrices, and diagonal unit-circle spinor rotations represent unitary half-twist dynamics.
+2.  **Certified Claims:** The module certifies the diagonal basis action of the complex spin operator, unitarity and anticommutation of the Pauli half-twist with the diagonal spin matrix, unitarity of continuous spinor rotations, and exact $-I$ and $+I$ periods at $2\pi$ and $4\pi$ in **Unitary Twist Anticommutation** <Ref id="7.1.3.1" label="§7.1.3.1" />.
+3.  **Scope Boundary:** The operator algebra is certified on the finite-dimensional complex spinor and rung spaces. Continuum Lorentz-covariant Dirac fields remain outside this finite-dimensional operator certificate.
+
+```lean
+import QBD.Ch07.L7_1_3_UnitaryTwistAnticommutation
+import QBDMathlib.Ch07.Defs
+import Mathlib.Tactic.FinCases
+
+open QBD.Ch07
+
+namespace QBDMathlib.Ch07
+
+theorem rung_basis_spin (bits : Fin n → Bool) :
+    SpinOperator n (Finsupp.single bits 1) =
+      Finsupp.single bits (spinSign (List.ofFn bits) : ℂ) := by
+  rw [SpinOperator, Finsupp.lsum_single]
+  simp
+
+theorem pauli_half_twist_unitary : pauliX.conjTranspose * pauliX = 1 := by
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    simp [pauliX, Matrix.conjTranspose_apply, Matrix.mul_apply, Fin.sum_univ_two]
+
+theorem pauli_half_twist_anticommutes :
+    pauliX * pauliZ = -(pauliZ * pauliX) := by
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    simp [pauliX, pauliZ, Matrix.diagonal, Matrix.mul_apply, Fin.sum_univ_two]
+
+theorem spinor_rotation_unitary (angle : ℝ) :
+    (spinorRotation angle).conjTranspose * spinorRotation angle = 1 := by
+  rw [spinorRotation, Matrix.diagonal_conjTranspose, Matrix.diagonal_mul_diagonal]
+  ext i j
+  by_cases h : i = j
+  · subst j
+    simp only [Matrix.diagonal_apply_eq, Matrix.one_apply_eq]
+    let z := Circle.exp (if i = 0 then -(angle / 2) else angle / 2)
+    change star (z : ℂ) * (z : ℂ) = 1
+    rw [Complex.star_def, ← Circle.coe_inv_eq_conj, ← Circle.coe_mul, inv_mul_cancel, Circle.coe_one]
+  · simp [Matrix.diagonal, h]
+
+theorem spinor_rotation_periods :
+    spinorRotation (2 * Real.pi) = -1 ∧ spinorRotation (4 * Real.pi) = 1 := by
+  have hp : (2 * Real.pi) / 2 = Real.pi := by ring
+  have htp : (4 * Real.pi) / 2 = 2 * Real.pi := by ring
+  constructor <;> ext i j <;> fin_cases i <;> fin_cases j <;>
+    simp [spinorRotation, Matrix.diagonal, hp, htp, Complex.exp_neg, Complex.exp_two_pi_mul_I]
+
+end QBDMathlib.Ch07
+
+#print axioms QBDMathlib.Ch07.rung_basis_spin
+#print axioms QBDMathlib.Ch07.pauli_half_twist_unitary
+#print axioms QBDMathlib.Ch07.pauli_half_twist_anticommutes
+#print axioms QBDMathlib.Ch07.spinor_rotation_unitary
+#print axioms QBDMathlib.Ch07.spinor_rotation_periods
+```
+
+**Verification Summary:**
+
+The machine-checked proofs confirm the complex rung-basis spin action, unitarity and anticommutation of the Pauli half-twist, and exact $2\pi$ negation and $4\pi$ periodicity of spinor rotations. Continuum relativistic Dirac field quantization remains outside this finite-dimensional operator module. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying the operator claims of **Unitary Twist Anticommutation** <Ref id="7.1.3" label="§7.1.3" />.
+
+### 7.1.3.4 Diagram: Causal Dirac Sequence {#7.1.3.4}
 
 :::note[**Visual Demonstration of Phase Accumulation through Causal Ordering**]
 :::
@@ -212,7 +362,7 @@ Time flows downward ($t_L$ increases).
     Total Phase: +1 (Bosonic/Restored).
 ```
 
-### 7.1.3.3 Commentary: Anticommutation Mechanism {#7.1.3.3}
+### 7.1.3.5 Commentary: Anticommutation Mechanism {#7.1.3.5}
 
 :::info[**Change of spin diagnostic via odd rung overlap**]
 :::
@@ -297,7 +447,187 @@ Thus $\hat P_{12}|\psi\rangle=-S_{12}|\psi\rangle$ for $|\psi\rangle\in\mathcal 
 
 Q.E.D.
 
-### 7.1.4.2 Diagram: Exchange via Deletion {#7.1.4.2}
+### 7.1.4.2 Type-Theoretic Validation via Lean 4 Core {#7.1.4.2}
+
+:::note[**Lean 4 Encoding of Exchange-Rotation Equivalence via Belt Quarter Turns and Framed Transport**]
+:::
+
+Type-theoretic certification of the discrete belt-trick frame turns and framed ribbon transport established in **Exchange-Rotation Equivalence** <Ref id="7.1.4" label="§7.1.4" /> proceeds via the following verification strategy:
+
+1.  **Model:** Oriented two-rail frame pairs with sign tracking, discrete belt quarter-turn maps, and framed three-strand Artin braid exchanges represent topological exchange and $2\pi$ rotation.
+2.  **Certified Claims:** The module certifies that two belt quarter turns reverse the frame sign while preserving orientation, that four quarter turns restore the exact initial frame, that framed Artin exchange transports twist labels along strand endpoints, and that two positive exchanges remain distinct from a pure twist in **Exchange-Rotation Equivalence** <Ref id="7.1.4.1" label="§7.1.4.1" />.
+3.  **Scope Boundary:** This Core module certifies discrete belt-turn periods and Artin writhe transport. Complex spinor-level belt exchange and parity conjugation are certified separately in **Type-Theoretic Validation via Lean 4 and Mathlib** <Ref id="7.1.4.3" label="§7.1.4.3" />.
+
+```lean
+import QBD.Ch07.Defs
+import QBD.Ch06.ThreeStrand
+
+open QBD.Ch06
+
+namespace QBD.Ch07
+
+/-- A quarter turn of an oriented two-rail frame, with the second bit tracking the sign. -/
+def beltQuarterTurn (frame : Bool × Bool) : Bool × Bool :=
+  (!frame.1, Bool.xor frame.1 frame.2)
+
+theorem belt_half_turn (frame : Bool × Bool) :
+    beltQuarterTurn (beltQuarterTurn frame) = (frame.1, !frame.2) := by
+  obtain ⟨rail, sign⟩ := frame
+  cases rail <;> cases sign <;> rfl
+
+theorem belt_full_turn (frame : Bool × Bool) :
+    beltQuarterTurn (beltQuarterTurn (beltQuarterTurn (beltQuarterTurn frame))) = frame := by
+  rw [belt_half_turn (beltQuarterTurn (beltQuarterTurn frame)), belt_half_turn]
+  simp
+
+/-- The exchange moves framing data with its ribbon, using the actual Artin endpoint action. -/
+theorem framed_exchange_transports_twist (incoming outgoing : WritheVector) :
+    let a : TripartiteBraid := ⟨[s1], incoming⟩
+    let b : TripartiteBraid := ⟨[], outgoing⟩
+    (a.stack b).twist 0 = incoming 0 + outgoing 1 ∧
+    (a.stack b).twist 1 = incoming 1 + outgoing 0 ∧
+    (a.stack b).twist 2 = incoming 2 + outgoing 2 :=
+  ⟨rfl, rfl, rfl⟩
+
+/-- Forgetting the spinor lift, two positive exchanges have nonzero Artin writhe. -/
+theorem double_exchange_distinct_from_pure_twist (framing : WritheVector) :
+    (⟨[s1, s1], framing⟩ : TripartiteBraid).braid ≠
+      (⟨[], framing⟩ : TripartiteBraid).braid := by
+  intro h
+  have lift := congrArg ArtinBraid.exponentSum h
+  change (2 : Int) = 0 at lift
+  omega
+
+end QBD.Ch07
+
+#print axioms QBD.Ch07.belt_half_turn
+#print axioms QBD.Ch07.belt_full_turn
+#print axioms QBD.Ch07.framed_exchange_transports_twist
+#print axioms QBD.Ch07.double_exchange_distinct_from_pure_twist
+```
+
+**Verification Summary:**
+
+The machine-checked proofs establish the two-turn sign reversal and four-turn identity of the discrete belt frame, verify twist transport under framed Artin exchange, and distinguish double positive exchange from pure twist by nonzero writhe. Complex spinor lifting is verified in the companion Mathlib module. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the framed-exchange claims of **Exchange-Rotation Equivalence** <Ref id="7.1.4" label="§7.1.4" />.
+
+### 7.1.4.3 Type-Theoretic Validation via Lean 4 and Mathlib {#7.1.4.3}
+
+:::note[**Lean 4 Encoding of Exchange-Rotation Equivalence via Explicit Belt Spinor Lift**]
+:::
+
+Type-theoretic certification of the complex spinor exchange action and explicit belt-lift realization established in **Exchange-Rotation Equivalence** <Ref id="7.1.4" label="§7.1.4" /> proceeds via the following verification strategy:
+
+1.  **Model:** Two-particle complex spinor spaces, joint parity operators, belt quarter-turn lifts, and explicit signed frame bases represent the algebraic equivalence between ribbon exchange and $2\pi$ rotation.
+2.  **Certified Claims:** The module certifies that exchange conjugates individual parities while preserving joint parity, transports negative-parity sectors, realizes the $2\pi$ rotation factor $-1$ on spinors via two explicit belt quarter turns, squares to the identity, and acts with exact phase on the signed frame basis in **Exchange-Rotation Equivalence** <Ref id="7.1.4.1" label="§7.1.4.1" />.
+3.  **Scope Boundary:** The explicit belt-exchange operator requires no abstract rotation bridge on the encoded spinor space. Identifying this encoded operator with physical spatial exchange of world-tubes remains a separate physical premise.
+
+```lean
+import QBD.Ch07.L7_1_4_ExchangeRotationEquivalence
+import QBDMathlib.Ch07.L7_1_3_UnitaryTwistAnticommutation
+import Mathlib.LinearAlgebra.Matrix.ToLin
+
+open QBD.Ch07
+open scoped Matrix
+
+namespace QBDMathlib.Ch07
+
+abbrev PairSpinor := Bool × Bool → ℂ
+
+noncomputable def firstParity (ψ : PairSpinor) : PairSpinor :=
+  fun q => (pauliSign q.1 : ℂ) * ψ q
+
+noncomputable def secondParity (ψ : PairSpinor) : PairSpinor :=
+  fun q => (pauliSign q.2 : ℂ) * ψ q
+
+def swapAndFlip (ψ : PairSpinor) : PairSpinor :=
+  fun q => ψ (!q.2, !q.1)
+
+/-- The signed rail exchange intertwines each parity with the negative of the other. -/
+theorem exchange_conjugates_parities (ψ : PairSpinor) :
+    swapAndFlip (firstParity ψ) = -secondParity (swapAndFlip ψ) ∧
+    swapAndFlip (secondParity ψ) = -firstParity (swapAndFlip ψ) := by
+  constructor <;> funext q <;> obtain ⟨a,b⟩ := q <;> cases a <;> cases b <;>
+    simp [swapAndFlip, firstParity, secondParity, pauliSign]
+
+theorem exchange_preserves_joint_parity (ψ : PairSpinor) :
+    swapAndFlip (firstParity (secondParity ψ)) = firstParity (secondParity (swapAndFlip ψ)) := by
+  funext q
+  obtain ⟨a,b⟩ := q
+  cases a <;> cases b <;> simp [swapAndFlip, firstParity, secondParity, pauliSign]
+
+theorem exchange_transports_negative_sector (ψ : PairSpinor) (h₁ : firstParity ψ = -ψ)
+    (h₂ : secondParity ψ = -ψ) :
+    firstParity (swapAndFlip ψ) = swapAndFlip ψ ∧
+    secondParity (swapAndFlip ψ) = swapAndFlip ψ := by
+  have exchange := exchange_conjugates_parities ψ
+  rw [h₁, h₂] at exchange
+  exact ⟨neg_injective exchange.2.symm, neg_injective exchange.1.symm⟩
+
+/-- The supplied representation bridge compares the exchanged labeling to a
+two-pi spinor rotation. The sign follows from the explicit rotation matrix. -/
+theorem exchange_rotation_equivalence {S : Type} [AddCommGroup S] [Module ℂ S]
+    (exchange relabel : S →ₗ[ℂ] S) (encode : S →ₗ[ℂ] Spinor)
+    (decode : Spinor →ₗ[ℂ] S) (inverse : ∀ ψ, decode (encode ψ) = ψ)
+    (bridge : ∀ ψ, exchange ψ = relabel (decode (spinorRotation (2 * Real.pi) *ᵥ encode ψ))) :
+    ∀ ψ, exchange ψ = -relabel ψ := by
+  intro ψ
+  rw [bridge, spinor_rotation_periods.1, Matrix.neg_mulVec, Matrix.one_mulVec,
+    map_neg, inverse, map_neg]
+
+/-- The linear extension of the signed rail move. -/
+noncomputable def beltLift : Matrix (Fin 2) (Fin 2) ℂ :=
+  fun i j => if i = j then 0 else if i = 0 then -1 else 1
+
+noncomputable def beltBasis (frame : Bool × Bool) : Spinor :=
+  fun i => if i = (if frame.1 then 1 else 0) then (pauliSign frame.2 : ℂ) else 0
+
+/-- The encoded frame move realizes the two-pi sign after two steps and the
+four-pi identity after four steps. -/
+theorem belt_lift_realization :
+    (∀ frame, beltLift *ᵥ beltBasis frame = beltBasis (beltQuarterTurn frame)) ∧
+    beltLift * beltLift = spinorRotation (2 * Real.pi) ∧
+    (beltLift * beltLift) * (beltLift * beltLift) = spinorRotation (4 * Real.pi) := by
+  have square : beltLift * beltLift = -1 := by
+    ext i j
+    fin_cases i <;> fin_cases j <;> simp [beltLift, Matrix.mul_apply, Fin.sum_univ_two]
+  refine ⟨?_, square.trans spinor_rotation_periods.1.symm, ?_⟩
+  · rintro ⟨rail, sign⟩
+    funext i
+    cases rail <;> cases sign <;> fin_cases i <;>
+      simp [beltLift, beltBasis, beltQuarterTurn, pauliSign, Matrix.mulVec, dotProduct]
+  · rw [square, spinor_rotation_periods.2]
+    simp
+
+/-- The concrete framed exchange is the linear action of two signed quarter turns. -/
+noncomputable def beltExchange : Spinor →ₗ[ℂ] Spinor :=
+  (beltLift * beltLift).mulVecLin
+
+theorem beltExchange_eq_neg (ψ : Spinor) : beltExchange ψ = -ψ := by
+  change (beltLift * beltLift) *ᵥ ψ = -ψ
+  rw [belt_lift_realization.2.1, spinor_rotation_periods.1, Matrix.neg_mulVec, Matrix.one_mulVec]
+
+theorem beltExchange_sq (ψ : Spinor) : beltExchange (beltExchange ψ) = ψ := by
+  rw [beltExchange_eq_neg, beltExchange_eq_neg, neg_neg]
+
+theorem beltExchange_on_basis (frame : Bool × Bool) :
+    beltExchange (beltBasis frame) = beltBasis (beltQuarterTurn (beltQuarterTurn frame)) := by
+  change (beltLift * beltLift) *ᵥ beltBasis frame = _
+  rw [← Matrix.mulVec_mulVec, belt_lift_realization.1, belt_lift_realization.1]
+
+end QBDMathlib.Ch07
+
+#print axioms QBDMathlib.Ch07.exchange_rotation_equivalence
+#print axioms QBDMathlib.Ch07.belt_lift_realization
+#print axioms QBDMathlib.Ch07.beltExchange_eq_neg
+#print axioms QBDMathlib.Ch07.beltExchange_sq
+#print axioms QBDMathlib.Ch07.beltExchange_on_basis
+```
+
+**Verification Summary:**
+
+The machine-checked proofs confirm parity conjugation, joint-parity conservation, and the concrete belt-lift realization sending every spinor to its negative while squaring to the identity. Identifying the encoded belt operator with physical particle exchange remains an external physical premise. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying the spinor-exchange claims of **Exchange-Rotation Equivalence** <Ref id="7.1.4" label="§7.1.4" />.
+
+### 7.1.4.4 Diagram: Exchange via Deletion {#7.1.4.4}
 
 :::note[**Visualization of Topological Transformation from Exchange to Rotation**]
 :::
@@ -359,7 +689,7 @@ STATE 3: THE SHIFT (Adding New Rung)
      Ribbon 2 (Straight)
 ```
 
-### 7.1.4.3 Commentary: Exchange-Rotation Identity {#7.1.4.3}
+### 7.1.4.5 Commentary: Exchange-Rotation Identity {#7.1.4.5}
 
 :::info[**Single-Ribbon Parity and Framed Two-Ribbon Exchange**]
 :::
@@ -435,6 +765,59 @@ Two admitted histories satisfying the same bridge in the same output labeling ha
 
 Q.E.D.
 
+### 7.1.5.1 Type-Theoretic Validation via Lean 4 and Mathlib {#7.1.5.1}
+
+:::note[**Lean 4 Encoding of Topological Statistics via Spinor Exchange and Twist Synthesis**]
+:::
+
+Type-theoretic certification of the formal assembly connecting odd-rung sign reversal, spinor rotation periodicity, and fermionic exchange negation in **Topological Statistics** <Ref id="7.1.2" label="§7.1.2" /> proceeds via the following verification strategy:
+
+1.  **Model:** The assembly module imports the certified twist-anticommutation and exchange-rotation modules to establish both the abstract representation-bridge statement and the concrete belt-exchange spinor statistics statement.
+2.  **Certified Claims:** The module certifies that any complex spinor representation realizing the $2\pi$ rotation bridge negates under exchange, and establishes the concrete spinor statistics result directly from the explicit belt quarter-turn operator without an abstract rotation bridge in **Topological Statistics** <Ref id="7.1.5" label="§7.1.5" />.
+3.  **Scope Boundary:** The abstract statement consumes the representation bridge from framed exchange to $2\pi$ rotation, while the concrete statement certifies the encoded belt-exchange operator directly. Identifying the encoded operator with physical exchange of fermionic world-tubes remains a separate premise.
+
+```lean
+import QBDMathlib.Ch07.L7_1_3_UnitaryTwistAnticommutation
+import QBDMathlib.Ch07.L7_1_4_ExchangeRotationEquivalence
+
+open scoped Matrix
+
+namespace QBDMathlib.Ch07
+
+/-- In the encoded model the odd X word reverses rung parity. The physical
+exchange, given the spinor bridge, is the negative of the output relabeling. -/
+theorem topological_statistics {S : Type} [AddCommGroup S] [Module ℂ S]
+    (exchange relabel : S →ₗ[ℂ] S) (encode : S →ₗ[ℂ] Spinor)
+    (decode : Spinor →ₗ[ℂ] S) (inverse : ∀ ψ, decode (encode ψ) = ψ)
+    (bridge : ∀ ψ, exchange ψ = relabel (decode (spinorRotation (2 * Real.pi) *ᵥ encode ψ)))
+    {bits mask : List Bool} (lengths : bits.length = mask.length)
+    (odd : QBD.Ch07.spinSign mask = -1) :
+    QBD.Ch07.spinSign (List.zipWith Bool.xor bits mask) = -QBD.Ch07.spinSign bits ∧
+    pauliX * pauliZ = -(pauliZ * pauliX) ∧
+    (∀ ψ, exchange ψ = -relabel ψ) ∧
+    beltLift * beltLift = spinorRotation (2 * Real.pi) ∧ spinorRotation (4 * Real.pi) = 1 :=
+  ⟨QBD.Ch07.odd_rung_flip_reverses_spin lengths odd, pauli_half_twist_anticommutes,
+    exchange_rotation_equivalence exchange relabel encode decode inverse bridge,
+    belt_lift_realization.2.1, spinor_rotation_periods.2⟩
+
+/-- The encoded exchange sends every spinor to its negative and implements
+the two quarter turns on every signed ribbon-frame basis vector. -/
+theorem concrete_topological_statistics :
+    (∀ ψ : Spinor, beltExchange ψ = -ψ ∧ beltExchange (beltExchange ψ) = ψ) ∧
+    (∀ frame : Bool × Bool,
+      beltExchange (beltBasis frame) = beltBasis (QBD.Ch07.beltQuarterTurn (QBD.Ch07.beltQuarterTurn frame))) :=
+  ⟨fun ψ => ⟨beltExchange_eq_neg ψ, beltExchange_sq ψ⟩, beltExchange_on_basis⟩
+
+end QBDMathlib.Ch07
+
+#print axioms QBDMathlib.Ch07.topological_statistics
+#print axioms QBDMathlib.Ch07.concrete_topological_statistics
+```
+
+**Verification Summary:**
+
+The machine-checked proofs establish fermionic exchange negation both under an abstract spinor-rotation bridge and concretely for the explicit belt quarter-turn exchange operator alongside odd-rung parity reversal. Identifying the encoded operator with physical world-tube exchange remains outside this formal assembly. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying **Topological Statistics** <Ref id="7.1.5" label="§7.1.5" />.
+
 ---
 
 ### 7.1.Z Implications and Synthesis {#7.1.Z}
@@ -480,14 +863,18 @@ The proof proceeds via Contradiction, assuming that two fermions can occupy the 
 │
 ├── 7.2.2 Lemma: Binary State Principle
 │   ├── 7.2.2.1 Proof: Binary State Principle
-│   └── 7.2.2.2 Commentary: Quantum Bit Limit
+│   ├── 7.2.2.2 Validation: Lean 4 Core
+│   └── 7.2.2.3 Commentary: Quantum Bit Limit
 │
 ├── 7.2.3 Lemma: Forbidden Occupancy
 │   ├── 7.2.3.1 Proof: Forbidden Occupancy
-│   ├── 7.2.3.2 Diagram: Exclusion Barrier
-│   └── 7.2.3.3 Commentary: Exclusion Barrier
+│   ├── 7.2.3.2 Validation: Lean 4 Core
+│   ├── 7.2.3.3 Validation: Lean 4 and Mathlib
+│   ├── 7.2.3.4 Diagram: Exclusion Barrier
+│   └── 7.2.3.5 Commentary: Exclusion Barrier
 │
 └── 7.2.4 Proof: Pauli Exclusion Principle
+    └── 7.2.4.1 Validation: Lean 4 and Mathlib
 ```
 
 ---
@@ -581,7 +968,52 @@ $$
 
 Q.E.D.
 
-### 7.2.2.2 Commentary: Quantum Bit Limit {#7.2.2.2}
+### 7.2.2.2 Type-Theoretic Validation via Lean 4 Core {#7.2.2.2}
+
+:::note[**Lean 4 Encoding of Binary State Principle via Boolean Edge Occupancy**]
+:::
+
+Type-theoretic certification of the binary occupancy, idempotence, and involution identities established in **Binary State Principle** <Ref id="7.2.2" label="§7.2.2" /> proceeds via the following verification strategy:
+
+1.  **Model:** Loop-free Boolean adjacency relations on finite vertex sets, natural occupancy indicators, and single-edge toggle maps represent elementary causal channel states.
+2.  **Certified Claims:** The module certifies that every directed off-diagonal edge has occupancy strictly in $\{0, 1\}$, that edge occupancy is idempotent under squaring, and that toggling an edge twice restores the exact adjacency configuration in **Binary State Principle** <Ref id="7.2.2.1" label="§7.2.2.1" />.
+3.  **Scope Boundary:** The certificate applies to simple directed causal graphs without parallel multi-edges. Multi-particle Fock-space antisymmetrization is formalized separately in exclusion modules.
+
+```lean
+import QBD.Ch07.Defs
+
+namespace QBD.Ch07
+
+def edgeOccupancy (x : LoopFreeAdjacency N) (e : OffDiagonal N) : Nat := (x e).toNat
+
+def flipEdge (x : LoopFreeAdjacency N) (e : OffDiagonal N) : LoopFreeAdjacency N :=
+  fun f => if f.source = e.source ∧ f.target = e.target then !(x f) else x f
+
+theorem edge_occupancy_binary (x : LoopFreeAdjacency N) (e : OffDiagonal N) :
+    edgeOccupancy x e = 0 ∨ edgeOccupancy x e = 1 := by
+  cases h : x e <;> simp [edgeOccupancy, h]
+
+theorem edge_presence_idempotent (x : LoopFreeAdjacency N) (e : OffDiagonal N) :
+    edgeOccupancy x e * edgeOccupancy x e = edgeOccupancy x e := by
+  rcases edge_occupancy_binary x e with h | h <;> simp [h]
+
+theorem flip_edge_twice (x : LoopFreeAdjacency N) (e : OffDiagonal N) :
+    flipEdge (flipEdge x e) e = x := by
+  funext f
+  by_cases h : f.source = e.source ∧ f.target = e.target <;> simp [flipEdge, h]
+
+end QBD.Ch07
+
+#print axioms QBD.Ch07.edge_occupancy_binary
+#print axioms QBD.Ch07.edge_presence_idempotent
+#print axioms QBD.Ch07.flip_edge_twice
+```
+
+**Verification Summary:**
+
+The machine-checked proofs confirm that off-diagonal directed edge occupancy is strictly binary, idempotent under squaring, and involutive under double toggling. Multi-particle quantum antisymmetrization remains outside this single-channel Core module. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the binary-capacity claims of **Binary State Principle** <Ref id="7.2.2" label="§7.2.2" />.
+
+### 7.2.2.3 Commentary: Quantum Bit Limit {#7.2.2.3}
 
 :::info[**Exclusion of Continuous Occupancy by Discrete Saturation**]
 :::
@@ -651,7 +1083,96 @@ $$
 
 Q.E.D.
 
-### 7.2.3.2 Diagram: Exclusion Barrier {#7.2.3.2}
+### 7.2.3.2 Type-Theoretic Validation via Lean 4 Core {#7.2.3.2}
+
+:::note[**Lean 4 Encoding of Forbidden Occupancy via Asymmetric Reciprocal Slot Capacity**]
+:::
+
+Type-theoretic certification of the reciprocal slot capacity bound and hard-constraint double-slot projection established in **Forbidden Occupancy** <Ref id="7.2.3" label="§7.2.3" /> proceeds via the following verification strategy:
+
+1.  **Model:** Asymmetric loop-free directed adjacency configurations and the Chapter 3 hard-constraint stabilizer projector represent the two-slot encoding of reciprocal causal links.
+2.  **Certified Claims:** The module certifies that the combined occupancy of any reciprocal edge pair $(u, v)$ and $(v, u)$ is at most one under asymmetry and that any double-occupied reciprocal slot is annihilated by the hard-constraint projector in **Forbidden Occupancy** <Ref id="7.2.3.1" label="§7.2.3.1" />.
+3.  **Scope Boundary:** This Core module certifies exclusion in the discrete two-slot adjacency encoding. Complex antisymmetric amplitude vanishing is certified separately in **Type-Theoretic Validation via Lean 4 and Mathlib** <Ref id="7.2.3.3" label="§7.2.3.3" />.
+
+```lean
+import QBD.Ch07.L7_2_2_BinaryStatePrinciple
+import QBD.Ch03.L3_5_4_HardConstraintValidity
+
+open QBD.Ch03
+
+namespace QBD.Ch07
+
+theorem reciprocal_slot_capacity (x : LoopFreeAdjacency N) (legal : AsymmetricAdjacency x)
+    (e : OffDiagonal N) : edgeOccupancy x e + edgeOccupancy x e.reverse ≤ 1 := by
+  cases active : x e
+  · cases h : x e.reverse <;> simp [edgeOccupancy, active, h]
+  · have reverse := legal e active
+    simp [edgeOccupancy, active, reverse]
+
+/-- The double slot is killed by the Chapter 3 hard-constraint projector. -/
+theorem double_slot_projected_out (x : LoopFreeAdjacency N) (e : OffDiagonal N)
+    (both : edgeOccupancy x e + edgeOccupancy x e.reverse = 2) :
+    actDiagonal (cycleProjector e) (occupancyBasis x) = fun _ => 0 := by
+  have h : x e = true ∧ x e.reverse = true := by
+    cases a : x e <;> cases b : x e.reverse <;> simp [edgeOccupancy, a, b] at both ⊢
+  exact cycle_projector_annihilates x e h.1 h.2
+
+end QBD.Ch07
+
+#print axioms QBD.Ch07.reciprocal_slot_capacity
+#print axioms QBD.Ch07.double_slot_projected_out
+```
+
+**Verification Summary:**
+
+The machine-checked proofs establish that reciprocal edge pairs have combined occupancy at most one under asymmetry and that double-occupied reciprocal slots are annihilated by the hard-constraint projector. Antisymmetric complex-amplitude vanishing is verified in the companion Mathlib module. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the discrete exclusion claims of **Forbidden Occupancy** <Ref id="7.2.3" label="§7.2.3" />.
+
+### 7.2.3.3 Type-Theoretic Validation via Lean 4 and Mathlib {#7.2.3.3}
+
+:::note[**Lean 4 Encoding of Forbidden Occupancy via Antisymmetric Fermion Amplitude Vanishing**]
+:::
+
+Type-theoretic certification of the antisymmetric state vanishing and zero identical-mode probability established in **Forbidden Occupancy** <Ref id="7.2.3" label="§7.2.3" /> proceeds via the following verification strategy:
+
+1.  **Model:** Complex two-particle wavefunctions satisfying fermionic exchange antisymmetry and squared-norm transition probabilities represent identical-state occupancy amplitudes.
+2.  **Certified Claims:** The module certifies that any antisymmetric two-particle state negates under coordinate exchange, vanishes identically when both particles occupy the same mode, and yields exact zero probability for identical-mode occupancy in **Forbidden Occupancy** <Ref id="7.2.3.1" label="§7.2.3.1" />.
+3.  **Scope Boundary:** The certificate consumes antisymmetry under two-particle exchange as an explicit hypothesis. Relativistic spin-statistics theorems on continuous spacetimes remain outside this algebraic amplitude certificate.
+
+```lean
+import QBD.Ch07.L7_2_3_ForbiddenOccupancy
+import QBDMathlib.Ch07.Defs
+
+namespace QBDMathlib.Ch07
+
+/-- Coefficients of the two-fermion exterior product in a common one-particle basis. -/
+noncomputable def antisymmetrize (ψ χ : Label → ℂ) : Label → Label → ℂ :=
+  fun i j => ψ i * χ j - χ i * ψ j
+
+theorem fermion_exchange_sign (ψ χ : Label → ℂ) (i j : Label) :
+    antisymmetrize ψ χ j i = -antisymmetrize ψ χ i j := by
+  unfold antisymmetrize
+  ring
+
+theorem identical_fermion_state_vanishes (ψ : Label → ℂ) : antisymmetrize ψ ψ = 0 := by
+  funext i j
+  simp [antisymmetrize]
+
+theorem identical_mode_probability_zero (ψ χ : Label → ℂ) (i : Label) :
+    ‖antisymmetrize ψ χ i i‖ ^ 2 = 0 := by
+  simp [antisymmetrize, mul_comm]
+
+end QBDMathlib.Ch07
+
+#print axioms QBDMathlib.Ch07.fermion_exchange_sign
+#print axioms QBDMathlib.Ch07.identical_fermion_state_vanishes
+#print axioms QBDMathlib.Ch07.identical_mode_probability_zero
+```
+
+**Verification Summary:**
+
+The machine-checked proofs establish that antisymmetric complex two-particle amplitudes vanish identically on coinciding modes and yield zero occupancy probability. Continuum relativistic field-theoretic spin-statistics derivations remain outside this finite-amplitude formalization. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying the amplitude-vanishing claims of **Forbidden Occupancy** <Ref id="7.2.3" label="§7.2.3" />.
+
+### 7.2.3.4 Diagram: Exclusion Barrier {#7.2.3.4}
 
 :::note[**Phase Diagram Illustrating Energetic Prohibition of Dual Occupancy via Topological Projectors**]
 :::
@@ -689,7 +1210,7 @@ Energy ($E$) vs. Number of Particles ($n$) in local state.
       Result: Probability = 0.
 ```
 
-### 7.2.3.3 Commentary: Exclusion Barrier {#7.2.3.3}
+### 7.2.3.5 Commentary: Exclusion Barrier {#7.2.3.5}
 
 :::info[**Kinematic exclusion via the reciprocal-edge constraint**]
 :::
@@ -763,6 +1284,44 @@ This excludes repeated occupation in the specified mode encoding.
 
 Q.E.D.
 
+### 7.2.4.1 Type-Theoretic Validation via Lean 4 and Mathlib {#7.2.4.1}
+
+:::note[**Lean 4 Encoding of Pauli Exclusion Principle via Two-Slot Capacity and Antisymmetry Synthesis**]
+:::
+
+Type-theoretic certification of the formal assembly combining binary occupancy, asymmetric reciprocal capacity, hard-constraint projection, and antisymmetric amplitude vanishing in **Pauli Exclusion Principle** <Ref id="7.2.1" label="§7.2.1" /> proceeds via the following verification strategy:
+
+1.  **Model:** The assembly module imports the certified binary-state and forbidden-occupancy modules to join discrete two-slot exclusion with complex antisymmetric probability vanishing.
+2.  **Certified Claims:** The module certifies simultaneously that legal asymmetric configurations bound reciprocal slot occupancy by one, annihilate double-occupied reciprocal slots under the hard-constraint projector, and force identical-mode antisymmetric probabilities to zero in **Pauli Exclusion Principle** <Ref id="7.2.4" label="§7.2.4" />.
+3.  **Scope Boundary:** The discrete exclusion clause assumes the two-slot reciprocal encoding, and the amplitude clause assumes antisymmetric exchange. Multi-body Slater determinant constructions beyond two modes remain outside this assembly.
+
+```lean
+import QBD.Ch07.L7_2_2_BinaryStatePrinciple
+import QBDMathlib.Ch07.L7_2_3_ForbiddenOccupancy
+
+open QBD QBD.Ch03 QBD.Ch07
+
+namespace QBDMathlib.Ch07
+
+theorem pauli_exclusion_principle (x : LoopFreeAdjacency N) (legal : AsymmetricAdjacency x)
+    (e : OffDiagonal N) (ψ χ : Label → ℂ) :
+    edgeOccupancy x e * edgeOccupancy x e = edgeOccupancy x e ∧
+    edgeOccupancy x e + edgeOccupancy x e.reverse ≤ 1 ∧
+    (edgeOccupancy x e + edgeOccupancy x e.reverse = 2 →
+      actDiagonal (cycleProjector e) (occupancyBasis x) = fun _ => 0) ∧
+    antisymmetrize ψ ψ = 0 ∧ ∀ i, ‖antisymmetrize ψ χ i i‖ ^ 2 = 0 :=
+  ⟨edge_presence_idempotent x e, reciprocal_slot_capacity x legal e, double_slot_projected_out x e,
+    identical_fermion_state_vanishes ψ, identical_mode_probability_zero ψ χ⟩
+
+end QBDMathlib.Ch07
+
+#print axioms QBDMathlib.Ch07.pauli_exclusion_principle
+```
+
+**Verification Summary:**
+
+The machine-checked proof synthesizes binary edge capacity, asymmetric reciprocal exclusion, hard-constraint projection, and zero identical-mode probability for antisymmetric states. General multi-fermion Fock-space representations remain outside this two-mode formal assembly. The Lean 4 and Mathlib kernel accepts the closed proof term using only standard axioms, certifying **Pauli Exclusion Principle** <Ref id="7.2.4" label="§7.2.4" />.
+
 ---
 
 ### 7.2.Z Implications and Synthesis {#7.2.Z}
@@ -803,6 +1362,18 @@ $$
 
 The label-level definition assigns a rational charge to each integer configuration. A microscopic realization additionally identifies the graph observables with these signed integer writhe operators. The definition does not identify integer writhe with a two-valued parity operator.
 
+**Lean 4 (`QBDMathlib.Ch07.Defs`):**
+```lean
+/-- §7.3.1. Rational charge in the normalization of the electron label. -/
+def charge (w : WritheVector) : ℚ := (totalWrithe w : ℚ) / 3
+
+def braidCharge (b : QBD.Ch06.TripartiteBraid) : ℚ := charge (writheLabels b)
+
+/-- §7.3.1. Diagonal charge operator on the finite-support writhe basis. -/
+def ChargeOperator : (WritheVector →₀ ℚ) →ₗ[ℚ] (WritheVector →₀ ℚ) :=
+  Finsupp.lsum ℚ fun w => LinearMap.smulRight LinearMap.id (Finsupp.single w (charge w))
+```
+
 ### 7.3.1.1 Commentary: Integer Writhe and Charge {#7.3.1.1}
 
 :::info[**Interpretation of Integer Writhe and Charge in the Encoded Framework**]
@@ -820,6 +1391,13 @@ The diagonal action specifies the algebraic charge assignment on basis labels an
 :::
 
 The **Ribbon Parity Diagnostic** is the two-valued projection $P_i(\boldsymbol w)=(-1)^{w_i}$ of an integer writhe label. A graph rung product $\prod_{e\in\mathrm{rungs}(R_i)}Z_e$ represents this diagnostic only on an encoding for which the graph-to-writhe parity correspondence is established. Parity supplies syndrome information; it is not the integer writhe operator or a replacement for its contribution to physical charge.
+
+**Lean 4 (`QBD.Ch07.Defs`):**
+```lean
+/-- §7.3.2. Parity of an individual integer label. -/
+def ribbonParity (w : WritheVector) (i : Fin 3) : Int :=
+  pauliSign (decide (w i % 2 = 1))
+```
 
 ### 7.3.2.1 Commentary: Parity and Integer Writhe {#7.3.2.1}
 
@@ -851,11 +1429,14 @@ The proof proceeds by construction, assembling the supporting results in their s
 │
 ├── 7.3.4 Lemma: Gauge Symmetry
 │   ├── 7.3.4.1 Proof: Gauge Symmetry
-│   └── 7.3.4.2 Commentary: Global Phase Unobservability
+│   ├── 7.3.4.2 Validation: Lean 4 and Mathlib
+│   └── 7.3.4.3 Commentary: Global Phase Unobservability
 │
 ├── 7.3.5 Lemma: Conservation of Total Writhe
 │   ├── 7.3.5.1 Proof: Conservation of Total Writhe
-│   └── 7.3.5.2 Commentary: Invariant Preservation
+│   ├── 7.3.5.2 Validation: Lean 4 Core
+│   ├── 7.3.5.3 Validation: Lean 4 and Mathlib
+│   └── 7.3.5.4 Commentary: Invariant Preservation
 │
 ├── 7.3.6 Lemma: Permutation-Fixed Writhe
 │   ├── 7.3.6.1 Proof: Permutation-Fixed Writhe
@@ -874,15 +1455,18 @@ The proof proceeds by construction, assembling the supporting results in their s
 │
 ├── 7.3.9 Lemma: Quark Charge Solutions
 │   ├── 7.3.9.1 Proof: Quark Charge Solutions
-│   ├── 7.3.9.2 Diagram: Fermion Writhe Topology
-│   └── 7.3.9.3 Commentary: Fractional Charge Origin
+│   ├── 7.3.9.2 Validation: Lean 4 and Mathlib
+│   ├── 7.3.9.3 Diagram: Fermion Writhe Topology
+│   └── 7.3.9.4 Commentary: Fractional Charge Origin
 │
 ├── 7.3.10 Lemma: Charge Normalization
 │   ├── 7.3.10.1 Proof: Charge Normalization
-│   └── 7.3.10.2 Commentary: Fractional Necessity
+│   ├── 7.3.10.2 Validation: Lean 4 and Mathlib
+│   └── 7.3.10.3 Commentary: Fractional Necessity
 │
 └── 7.3.11 Proof: Emergence of Electric Charge
-    └── 7.3.11.1 Diagram: Charge, Symmetry, and Selection
+    ├── 7.3.11.1 Validation: Lean 4 and Mathlib
+    └── 7.3.11.2 Diagram: Charge, Symmetry, and Selection
 ```
 
 ---
@@ -957,7 +1541,92 @@ In particular, scalar rewrite weights built solely from these invariant quantiti
 
 Q.E.D.
 
-### 7.3.4.2 Commentary: Global Phase Unobservability {#7.3.4.2}
+### 7.3.4.2 Type-Theoretic Validation via Lean 4 and Mathlib {#7.3.4.2}
+
+:::note[**Lean 4 Encoding of Gauge Symmetry via Global Phase Invariance and Parallel Transport**]
+:::
+
+Type-theoretic certification of the global writhe-phase invariance, periodicity, and holonomy covariance established in **Gauge Symmetry** <Ref id="7.3.4" label="§7.3.4" /> proceeds via the following verification strategy:
+
+1.  **Model:** Complex unit-circle phase factors indexed by total writhe, squared-norm transition probabilities, and local gauge-transformed open and closed parallel-transport products represent discrete $U(1)$ symmetry.
+2.  **Certified Claims:** The module certifies that global writhe-dependent phase rotations preserve transition probabilities, exhibit exact periodicity, leave observable expectations invariant, transform open parallel transport covariantly at endpoints, and leave closed-loop holonomies strictly invariant in **Gauge Symmetry** <Ref id="7.3.4.1" label="§7.3.4.1" />.
+3.  **Scope Boundary:** Gauge covariance is verified for abelian $U(1)$ unit-circle link phases on discrete paths. Non-abelian Yang-Mills connection curvature remains outside this abelian phase certificate.
+
+```lean
+import QBDMathlib.Ch07.Defs
+
+open QBD QBD.Ch07
+
+namespace QBDMathlib.Ch07
+
+noncomputable def writhePhase (angle : ℝ) (w : WritheVector) : Circle :=
+  Circle.exp (angle * (totalWrithe w : ℝ))
+
+/-- A diagonal phase action preserves the probability of every basis amplitude. -/
+theorem global_writhe_phase_probability (angle : ℝ) (w : WritheVector) (a : ℂ) :
+    ‖(writhePhase angle w : ℂ) * a‖ ^ 2 = ‖a‖ ^ 2 := by
+  rw [norm_mul, Circle.norm_coe, one_mul]
+
+theorem global_writhe_phase_periodic (angle : ℝ) (w : WritheVector) :
+    writhePhase (angle + 2 * Real.pi) w = writhePhase angle w := by
+  apply Subtype.ext
+  simp only [writhePhase, Circle.coe_exp, add_mul, Complex.ofReal_add, Complex.ofReal_mul,
+    Complex.ofReal_ofNat, Complex.ofReal_intCast]
+  rw [Complex.exp_add]
+  have h : (2 * (Real.pi : ℂ) * (totalWrithe w : ℂ)) * Complex.I =
+      (totalWrithe w : ℂ) * (2 * (Real.pi : ℂ) * Complex.I) := by ring
+  rw [h, Complex.exp_int_mul_two_pi_mul_I, mul_one]
+
+/-- Charge-sector preservation makes the global phase commute with the evolution kernel. -/
+theorem gauge_symmetry (angle : ℝ) (kernel : WritheVector → WritheVector → ℂ)
+    (preserves : ∀ out input, totalWrithe out ≠ totalWrithe input → kernel out input = 0)
+    (out input : WritheVector) :
+    (writhePhase angle out : ℂ) * kernel out input * ((writhePhase angle input)⁻¹ : Circle) =
+      kernel out input := by
+  by_cases same : totalWrithe out = totalWrithe input
+  · have phase : writhePhase angle out = writhePhase angle input :=
+      congrArg (fun k : Int => Circle.exp (angle * (k : ℝ))) same
+    rw [phase, mul_comm (writhePhase angle input : ℂ), mul_assoc, ← Circle.coe_mul,
+      mul_inv_cancel, Circle.coe_one, mul_one]
+  · rw [preserves out input same, mul_zero, zero_mul]
+
+noncomputable def linkTransport {V : Type} {G : DiGraph V} (link : V → V → Circle) :
+    {u v : V} → Walk G u v → Circle
+  | _, _, .nil _ => 1
+  | u, _, @Walk.cons _ _ _ v _ _ tail => link u v * linkTransport link tail
+
+noncomputable def gaugeLink (g : V → Circle) (link : V → V → Circle) : V → V → Circle :=
+  fun u v => g u * link u v * (g v)⁻¹
+
+theorem open_transport_covariant {V : Type} {G : DiGraph V} (g : V → Circle)
+    (link : V → V → Circle) {u v : V} (path : Walk G u v) :
+    linkTransport (gaugeLink g link) path = g u * linkTransport link path * (g v)⁻¹ := by
+  induction path with
+  | nil => simp [linkTransport]
+  | @cons a b c _ tail ih =>
+    simp only [linkTransport, gaugeLink] at ih ⊢
+    rw [ih]
+    group
+
+theorem closed_transport_invariant {V : Type} {G : DiGraph V} (g : V → Circle)
+    (link : V → V → Circle) {u : V} (path : Walk G u u) :
+    linkTransport (gaugeLink g link) path = linkTransport link path := by
+  rw [open_transport_covariant, mul_comm (g u), mul_assoc, mul_inv_cancel, mul_one]
+
+end QBDMathlib.Ch07
+
+#print axioms QBDMathlib.Ch07.global_writhe_phase_probability
+#print axioms QBDMathlib.Ch07.global_writhe_phase_periodic
+#print axioms QBDMathlib.Ch07.gauge_symmetry
+#print axioms QBDMathlib.Ch07.open_transport_covariant
+#print axioms QBDMathlib.Ch07.closed_transport_invariant
+```
+
+**Verification Summary:**
+
+The machine-checked proofs confirm probability invariance and periodicity under global writhe-phase rotations alongside endpoint covariance of open parallel transport and strict gauge invariance of closed holonomies. Non-abelian gauge connections remain outside this abelian $U(1)$ module. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying the symmetry claims of **Gauge Symmetry** <Ref id="7.3.4" label="§7.3.4" />.
+
+### 7.3.4.3 Commentary: Global Phase Unobservability {#7.3.4.3}
 
 :::info[**Separation of global and local phase actions via their generators**]
 :::
@@ -1060,7 +1729,122 @@ Thus $\boxed{[\widehat W,R]=[Q,R]=0}$ on the stated span (**Charge Operator** <R
 
 Q.E.D.
 
-### 7.3.5.2 Commentary: Invariant Preservation {#7.3.5.2}
+### 7.3.5.2 Type-Theoretic Validation via Lean 4 Core {#7.3.5.2}
+
+:::note[**Lean 4 Encoding of Conservation of Total Writhe via Local Transfers and Protected Words**]
+:::
+
+Type-theoretic certification of the discrete writhe conservation and ribbon-parity invariance established in **Conservation of Total Writhe** <Ref id="7.3.5" label="§7.3.5" /> proceeds via the following verification strategy:
+
+1.  **Model:** Three-component integer writhe vectors, pairwise local twist-transfer operations, protected elementary task words, and opposing-sign Artin crossing pairs represent charge-conserving local rewrites.
+2.  **Certified Claims:** The module certifies that transferring any integer twist between distinct ribbons preserves total writhe, that protected task words preserve diagram writhe, that shifting a ribbon label by two preserves ribbon parity, and that inserting a cancelling generator pair preserves Artin writhe in **Conservation of Total Writhe** <Ref id="7.3.5.1" label="§7.3.5.1" />.
+3.  **Scope Boundary:** This Core module certifies integer writhe conservation. Rational charge-operator eigenvalue conservation is certified separately in **Type-Theoretic Validation via Lean 4 and Mathlib** <Ref id="7.3.5.3" label="§7.3.5.3" />.
+
+```lean
+import QBD.Ch07.Defs
+import QBD.Ch06.BraidAlgebra
+import QBD.Ch06.L6_1_5_TopologicalBarrier
+
+open QBD.Ch06
+
+namespace QBD.Ch07
+
+def transferTwist (w : WritheVector) (source target : Fin 3) (amount : Int) : WritheVector :=
+  fun i => w i + (if i = target then amount else 0) - (if i = source then amount else 0)
+
+private theorem fin_three_values (i : Fin 3) : i = 0 ∨ i = 1 ∨ i = 2 := by
+  have bound := i.isLt
+  have h : i.val = 0 ∨ i.val = 1 ∨ i.val = 2 := by omega
+  rcases h with h | h | h
+  · exact .inl (Fin.ext h)
+  · exact .inr (.inl (Fin.ext h))
+  · exact .inr (.inr (Fin.ext h))
+
+theorem transfer_twist_conserves (w : WritheVector) (source target : Fin 3) (amount : Int) :
+    totalWrithe (transferTwist w source target amount) = totalWrithe w := by
+  rcases fin_three_values source with rfl | rfl | rfl <;>
+    rcases fin_three_values target with rfl | rfl | rfl <;>
+    simp [totalWrithe, transferTwist] <;> omega
+
+/-- An encoded protected task word preserves the Artin exponent sum. -/
+theorem protected_diagram_writhe_conserved {V : Type} [DecidableEq V] {G H : TaskGraph V}
+    (diagram : TaskGraph V → BraidWord 3) (trace : TaskWord G H)
+    (moves : trace.Respects (fun {A B} _ => BraidEquiv (diagram A) (diagram B))) :
+    writhe (diagram G) = writhe (diagram H) := by
+  induction trace with
+  | nil => rfl
+  | cons _ _ ih => exact moves.1.writhe_eq.trans (ih moves.2)
+
+theorem ribbon_parity_add_two (w : WritheVector) (i : Fin 3) :
+    ribbonParity (fun j => w j + 2) i = ribbonParity w i := by
+  unfold ribbonParity
+  rw [show (w i + 2) % 2 = w i % 2 by omega]
+
+theorem writhe_sign_pair_conserves (w : BraidWord n) (g : Crossing n) :
+    writhe (g :: g.inverse :: w) = writhe w :=
+  (BraidEquiv.cancel g w).writhe_eq
+
+end QBD.Ch07
+
+#print axioms QBD.Ch07.transfer_twist_conserves
+#print axioms QBD.Ch07.protected_diagram_writhe_conserved
+#print axioms QBD.Ch07.ribbon_parity_add_two
+#print axioms QBD.Ch07.writhe_sign_pair_conserves
+```
+
+**Verification Summary:**
+
+The machine-checked proofs establish total writhe invariance under pairwise ribbon twist transfers, protected task words, and cancelling crossing pairs, together with mod-two ribbon parity stability. Rational linear charge-operator conservation is verified in the companion Mathlib module. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the conservation claims of **Conservation of Total Writhe** <Ref id="7.3.5" label="§7.3.5" />.
+
+### 7.3.5.3 Type-Theoretic Validation via Lean 4 and Mathlib {#7.3.5.3}
+
+:::note[**Lean 4 Encoding of Conservation of Total Writhe via Linear Charge Operator Eigenvalues**]
+:::
+
+Type-theoretic certification of the rational charge-operator basis action and rewrite conservation established in **Conservation of Total Writhe** <Ref id="7.3.5" label="§7.3.5" /> proceeds via the following verification strategy:
+
+1.  **Model:** Rational linear operators on the finite-support writhe-vector basis together with local twist transfers and certified writhe-preserving rewrites represent electric charge eigenvalues.
+2.  **Certified Claims:** The module certifies that every writhe basis vector is an eigenvector of the charge operator with eigenvalue equal to one-third of its total writhe, and that both local twist transfers and certified writhe-preserving rewrites conserve rational electric charge in **Conservation of Total Writhe** <Ref id="7.3.5.1" label="§7.3.5.1" />.
+3.  **Scope Boundary:** Charge conservation holds for rewrites preserving total writhe under the normalized one-third scaling. Continuum electromagnetic current divergence equations remain outside this algebraic eigenvalue certificate.
+
+```lean
+import QBD.Ch07.L7_3_5_ConservationOfTotalWrithe
+import QBDMathlib.Ch07.Defs
+
+open QBD.Ch06 QBD.Ch07
+
+namespace QBDMathlib.Ch07
+
+theorem charge_basis_action (w : WritheVector) :
+    ChargeOperator (Finsupp.single w 1) = Finsupp.single w (charge w) := by
+  rw [ChargeOperator, Finsupp.lsum_single]
+  simp
+
+theorem local_transfer_charge_conserved (w : WritheVector) (source target : Fin 3) (amount : Int) :
+    charge (transferTwist w source target amount) = charge w := by
+  rw [charge, charge, transfer_twist_conserves]
+
+theorem certified_rewrite_charge_conserved {V : Type} [DecidableEq V] {G H : TaskGraph V}
+    (labels : TaskGraph V → WritheVector) (diagram : TaskGraph V → BraidWord 3)
+    (trace : TaskWord G H)
+    (moves : trace.Respects (fun {A B} _ => BraidEquiv (diagram A) (diagram B)))
+    (initial : totalWrithe (labels G) = writhe (diagram G))
+    (final : totalWrithe (labels H) = writhe (diagram H)) :
+    charge (labels G) = charge (labels H) := by
+  rw [charge, charge, initial, final, protected_diagram_writhe_conserved diagram trace moves]
+
+end QBDMathlib.Ch07
+
+#print axioms QBDMathlib.Ch07.charge_basis_action
+#print axioms QBDMathlib.Ch07.local_transfer_charge_conserved
+#print axioms QBDMathlib.Ch07.certified_rewrite_charge_conserved
+```
+
+**Verification Summary:**
+
+The machine-checked proofs confirm that writhe basis states are exact eigenstates of the rational charge operator and that local twist transfers and certified rewrites conserve electric charge. Continuum Maxwell current continuity remains outside this discrete operator formalization. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying the charge-conservation claims of **Conservation of Total Writhe** <Ref id="7.3.5" label="§7.3.5" />.
+
+### 7.3.5.4 Commentary: Invariant Preservation {#7.3.5.4}
 
 :::info[**Conservation of charge via the surviving move family**]
 :::
@@ -1146,42 +1930,32 @@ Q.E.D.
 
 ### 7.3.6.2 Type-Theoretic Validation via Lean 4 and Mathlib {#7.3.6.2}
 
-:::note[**Lean 4 Encoding of Permutation-Fixed Writhe via Explicit Coordinate Proofs**]
+:::note[**Lean 4 Encoding of Permutation-Fixed Writhe via Symmetric-Group Invariance**]
 :::
 
-Type-theoretic validation of the fixed-label equivalence established in **Permutation-Fixed Writhe** <Ref id="7.3.6.1" label="§7.3.6.1" /> proceeds via the following verification strategy:
+Type-theoretic certification of the symmetric-group fixed-point characterization and charge permutation invariance established in **Permutation-Fixed Writhe** <Ref id="7.3.6" label="§7.3.6" /> proceeds via the following verification strategy:
 
-1.  **Model:** Integer writhe triples over three ribbon coordinates, uniform constant configurations, coordinate permutations, and the pointwise permutation-invariance predicate model individual ribbon-writhe labels in **Permutation-Fixed Writhe** <Ref id="7.3.6" label="§7.3.6" />.
-2.  **Certified Claims:** The module certifies that an integer writhe triple is fixed pointwise by all coordinate permutations if and only if all three components share a single common integer value.
-3.  **Scope Boundary:** The formal target applies strictly to individual fixed integer coordinate triples. It does not equate this pointwise invariance predicate with the invariant singlet subspace of a quantum color representation.
+1.  **Model:** Three-ribbon integer writhe vectors under the symmetric group $S_3$ permutation action and rational total-writhe charge functionals represent color-singlet symmetry constraints.
+2.  **Certified Claims:** The module certifies that a writhe vector is fixed by every ribbon permutation if and only if all three ribbon labels are equal, that total writhe equals the sum of all three coordinates, and that electric charge is invariant under every $S_3$ permutation in **Permutation-Fixed Writhe** <Ref id="7.3.6.1" label="§7.3.6.1" />.
+3.  **Scope Boundary:** The characterization applies to coordinate permutations on three-ribbon integer labels. Continuous $SU(3)$ representation-theoretic singlet decomposition remains outside this finite permutation certificate.
 
 ```lean
-import Mathlib.Tactic
+import QBDMathlib.Ch07.Defs
+import Mathlib.Algebra.BigOperators.Fin
+import Mathlib.Logic.Equiv.Basic
 
-/-!
-Permutation-fixed integer writhe configurations are precisely uniform triples,
-independently of physical color representations.
--/
+open QBD.Ch07
 
-namespace QBD.Monograph.FixedWrithe
+namespace QBDMathlib.Ch07
 
--- Signed integer writhe triple across three ribbons.
-abbrev WritheVector := Fin 3 → ℤ
-
--- Constant integer writhe configuration.
-def uniform (k : ℤ) : WritheVector := fun _ => k
-
--- Coordinate permutation action on writhe labels.
 def permute (σ : Equiv.Perm (Fin 3)) (w : WritheVector) : WritheVector :=
   fun i => w (σ.symm i)
 
--- Pointwise permutation invariance predicate on a configuration.
 def PermutationFixed (w : WritheVector) : Prop := ∀ σ, permute σ w = w
 
--- Characterize fixed integer configurations as constant vectors.
 /-- Fixed configurations are precisely the constant writhe vectors. -/
 theorem fixed_configurations (w : WritheVector) :
-    PermutationFixed w ↔ ∃ k : ℤ, w = uniform k := by
+    PermutationFixed w ↔ ∃ k : Int, w = uniform k := by
   constructor
   · intro h
     refine ⟨w 0, ?_⟩
@@ -1191,13 +1965,25 @@ theorem fixed_configurations (w : WritheVector) :
   · rintro ⟨k, rfl⟩ σ
     rfl
 
-#print axioms fixed_configurations
-end QBD.Monograph.FixedWrithe
+theorem total_writhe_eq_sum (w : WritheVector) : totalWrithe w = ∑ i, w i := by
+  simp [totalWrithe, Fin.sum_univ_succ, add_assoc]
+
+theorem charge_permutation_invariant (σ : Equiv.Perm (Fin 3)) (w : WritheVector) :
+    charge (permute σ w) = charge w := by
+  unfold charge
+  rw [total_writhe_eq_sum, total_writhe_eq_sum]
+  exact congrArg (fun n : Int => (n : ℚ) / 3) (Equiv.sum_comp σ.symm w)
+
+end QBDMathlib.Ch07
+
+#print axioms QBDMathlib.Ch07.fixed_configurations
+#print axioms QBDMathlib.Ch07.total_writhe_eq_sum
+#print axioms QBDMathlib.Ch07.charge_permutation_invariant
 ```
 
 **Verification Summary:**
 
-The machine-checked proof establishes that an integer three-ribbon writhe triple is invariant under all coordinate permutations if and only if it is uniform. This pointwise coordinate characterization applies strictly to individual integer labels and does not equate the predicate with a quantum color-singlet subspace. The Lean 4 kernel accepts the closed proof term using only standard axioms, certifying the logical claim of **Permutation-Fixed Writhe** <Ref id="7.3.6.1" label="§7.3.6.1" />.
+The machine-checked proofs establish that $S_3$-fixed writhe vectors are precisely the uniform triples and confirm invariance of rational electric charge under arbitrary ribbon permutations. Continuous Lie-group singlet decompositions remain outside this discrete $S_3$ module. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying the symmetry claims of **Permutation-Fixed Writhe** <Ref id="7.3.6" label="§7.3.6" />.
 
 ### 7.3.6.3 Commentary: Fixed Labels and Quantum Singlets {#7.3.6.3}
 
@@ -1277,81 +2063,48 @@ Q.E.D.
 
 ### 7.3.7.2 Type-Theoretic Validation via Lean 4 and Mathlib {#7.3.7.2}
 
-:::note[**Lean 4 Encoding of Fixed-Charge Uniqueness via Explicit Coordinate Proofs**]
+:::note[**Lean 4 Encoding of Fixed-Charge Uniqueness via Uniform Triple Inversion**]
 :::
 
-Type-theoretic validation of the fixed-charge characterization established in **Fixed-Charge Uniqueness** <Ref id="7.3.7.1" label="§7.3.7.1" /> proceeds via the following verification strategy:
+Type-theoretic certification of the unique uniform writhe label at each integer charge established in **Fixed-Charge Uniqueness** <Ref id="7.3.7" label="§7.3.7" /> proceeds via the following verification strategy:
 
-1.  **Model:** Three-component integer writhe triples, the normalized rational electric-charge functional, uniform configurations, and pointwise coordinate-permutation invariance model charged ribbon labels in **Fixed-Charge Uniqueness** <Ref id="7.3.7" label="§7.3.7" />.
-2.  **Certified Claims:** The module certifies that a writhe triple is both permutation-fixed and carries integer normalized charge $k$ if and only if it equals the uniform triple $(k, k, k)$.
-3.  **Scope Boundary:** Both permutation invariance and the fixed integer charge $k$ are retained as explicit parameters. The certificate establishes uniqueness within the permutation-fixed domain without excluding asymmetric writhe triples carrying the same total charge.
+1.  **Model:** Uniform three-ribbon writhe vectors and rational electric charge functionals represent permutation-fixed lepton charge eigenstates.
+2.  **Certified Claims:** The module certifies that every uniform triple $(k, k, k)$ carries rational charge equal to $k$, and that any permutation-fixed writhe vector with prescribed integer charge $q$ is uniquely equal to $(q, q, q)$ in **Fixed-Charge Uniqueness** <Ref id="7.3.7.1" label="§7.3.7.1" />.
+3.  **Scope Boundary:** Uniqueness holds within the $S_3$-fixed uniform sector. Non-uniform color-triplet quark sectors are classified separately in subsequent modules.
 
 ```lean
-import Mathlib.Tactic
+import QBDMathlib.Ch07.L7_3_6_PermutationFixedWrithe
 
-/-!
-A permutation-fixed integer writhe configuration is uniquely determined by its
-rational electric charge value.
--/
+open QBD.Ch07
 
-namespace QBD.Monograph.ChargeUniqueness
+namespace QBDMathlib.Ch07
 
--- Signed integer writhe triple across three ribbons.
-abbrev WritheVector := Fin 3 → ℤ
+theorem charge_uniform (k : Int) : charge (uniform k) = k := by
+  unfold charge totalWrithe uniform
+  push_cast
+  ring
 
--- Normalized rational electric charge sum over three ribbons.
-def charge (w : WritheVector) : ℚ := (∑ i, (w i : ℚ)) / 3
-
--- Constant integer writhe configuration.
-def uniform (k : ℤ) : WritheVector := fun _ => k
-
--- Coordinate permutation action on writhe labels.
-def permute (σ : Equiv.Perm (Fin 3)) (w : WritheVector) : WritheVector :=
-  fun i => w (σ.symm i)
-
--- Pointwise permutation invariance predicate on a configuration.
-def PermutationFixed (w : WritheVector) : Prop := ∀ σ, permute σ w = w
-
--- Characterize fixed writhe configurations as uniform triples.
-/-- Every permutation-fixed writhe vector is constant. -/
-theorem fixed_iff_uniform (w : WritheVector) :
-    PermutationFixed w ↔ ∃ k : ℤ, w = uniform k := by
-  constructor
-  · intro h
-    refine ⟨w 0, ?_⟩
-    funext i
-    have hs := congrFun (h (Equiv.swap (0 : Fin 3) i)) i
-    simpa [permute, uniform] using hs.symm
-  · rintro ⟨k, rfl⟩ σ
-    rfl
-
--- Compute the charge of a constant integer triple.
-/-- A uniform triple (k, k, k) carries charge k. -/
-theorem charge_uniform (k : ℤ) : charge (uniform k) = k := by
-  norm_num [charge, uniform, Fin.sum_univ_succ]
-
--- Relate the fixed-configuration predicate to its specified integer charge.
 /-- A fixed label of integer charge k is exactly the constant vector k. -/
-theorem fixed_charge (w : WritheVector) (k : ℤ) :
+theorem fixed_charge (w : WritheVector) (k : Int) :
     (PermutationFixed w ∧ charge w = k) ↔ w = uniform k := by
   constructor
-  · rintro ⟨hfixed, hcharge⟩
-    obtain ⟨a, rfl⟩ := (fixed_iff_uniform w).mp hfixed
-    have heq : (a : ℚ) = (k : ℚ) := by simpa [charge_uniform] using hcharge
-    have hak : a = k := by exact_mod_cast heq
-    subst a
-    rfl
-  · intro h
-    subst w
-    exact ⟨(fixed_iff_uniform (uniform k)).mpr ⟨k, rfl⟩, charge_uniform k⟩
+  · rintro ⟨fixed, selected⟩
+    obtain ⟨a, rfl⟩ := (fixed_configurations w).mp fixed
+    have h : (a : ℚ) = (k : ℚ) := by simpa [charge_uniform] using selected
+    have same : a = k := by exact_mod_cast h
+    rw [same]
+  · rintro rfl
+    exact ⟨(fixed_configurations (uniform k)).mpr ⟨k, rfl⟩, charge_uniform k⟩
 
-#print axioms fixed_charge
-end QBD.Monograph.ChargeUniqueness
+end QBDMathlib.Ch07
+
+#print axioms QBDMathlib.Ch07.charge_uniform
+#print axioms QBDMathlib.Ch07.fixed_charge
 ```
 
 **Verification Summary:**
 
-The machine-checked proof confirms that within the permutation-fixed domain, a three-ribbon writhe triple carries integer normalized charge $k$ if and only if all three coordinates equal $k$. This characterization leaves asymmetric configurations at the same total charge outside its scope and takes fixed integer charge as an explicit parameter. The Lean 4 kernel accepts the closed proof term using only standard axioms, certifying the logical claim of **Fixed-Charge Uniqueness** <Ref id="7.3.7.1" label="§7.3.7.1" />.
+The machine-checked proofs confirm that uniform writhe triples carry exact integer charge and uniquely determine every permutation-fixed state of given integer charge. Non-uniform fractional sectors are treated separately. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying the uniqueness claims of **Fixed-Charge Uniqueness** <Ref id="7.3.7" label="§7.3.7" />.
 
 ### 7.3.7.3 Commentary: Ground State and Computational Excitation {#7.3.7.3}
 
@@ -1437,85 +2190,59 @@ Q.E.D.
 
 ### 7.3.8.2 Type-Theoretic Validation via Lean 4 and Mathlib {#7.3.8.2}
 
-:::note[**Lean 4 Encoding of Low-Complexity Lepton Spectrum via Explicit Coordinate Proofs**]
+:::note[**Lean 4 Encoding of Low-Complexity Lepton Spectrum via Bounded Uniform Classification**]
 :::
 
-Type-theoretic validation of the bounded-complexity charge spectrum established in **Low-Complexity Lepton Spectrum** <Ref id="7.3.8.1" label="§7.3.8.1" /> proceeds via the following verification strategy:
+Type-theoretic certification of the low-complexity permutation-fixed lepton spectrum established in **Low-Complexity Lepton Spectrum** <Ref id="7.3.8" label="§7.3.8" /> proceeds via the following verification strategy:
 
-1.  **Model:** Integer writhe triples, normalized rational electric charge, total absolute-writhe complexity, and pointwise coordinate-permutation invariance model low-complexity symmetric ribbon states in **Low-Complexity Lepton Spectrum** <Ref id="7.3.8" label="§7.3.8" />.
-2.  **Certified Claims:** The module certifies that every permutation-fixed writhe triple satisfying the complexity bound $C \le 3$ carries normalized electric charge in $\{-1, 0, 1\}$.
-3.  **Scope Boundary:** Both the permutation-fixed condition and the explicit complexity cutoff $C \le 3$ are retained as formal hypotheses. Deriving the cutoff from microscopic graph dynamics or excluding higher-complexity symmetric states lies outside this discrete arithmetic check.
+1.  **Model:** Uniform three-ribbon integer writhe vectors, $\ell_1$ writhe complexity, and rational electric charge functionals represent bounded-complexity color-singlet excitations.
+2.  **Certified Claims:** The module certifies that uniform triples $(k, k, k)$ have complexity $3|k|$, that imposing $S_3$-invariance and complexity at most three restricts electric charge strictly to $\{-1, 0, +1\}$, and that these correspond uniquely to the triples $(-1, -1, -1)$, $(0, 0, 0)$, and $(1, 1, 1)$ in **Low-Complexity Lepton Spectrum** <Ref id="7.3.8.1" label="§7.3.8.1" />.
+3.  **Scope Boundary:** The classification applies under the stated complexity cutoff of three within the $S_3$-fixed sector. Higher-generation leptons and neutrino mass mixing remain outside this first-layer charge spectrum certificate.
 
 ```lean
-import Mathlib.Tactic
+import QBDMathlib.Ch07.L7_3_7_FixedChargeUniqueness
 
-/-!
-Under the explicit complexity cutoff C ≤ 3, permutation-fixed writhe labels are
-restricted to uniform configurations carrying charges -1, 0, or 1.
--/
+open QBD.Ch07
 
-namespace QBD.Monograph.LowComplexity
+namespace QBDMathlib.Ch07
 
--- Signed integer writhe triple across three ribbons.
-abbrev WritheVector := Fin 3 → ℤ
+def complexity (w : WritheVector) : Int := ∑ i, |w i|
 
--- Normalized rational electric charge sum over three ribbons.
-def charge (w : WritheVector) : ℚ := (∑ i, (w i : ℚ)) / 3
-
--- Absolute-writhe complexity measure across three ribbons.
-def complexity (w : WritheVector) : ℤ := ∑ i, |w i|
-
--- Constant integer writhe configuration.
-def uniform (k : ℤ) : WritheVector := fun _ => k
-
--- Coordinate permutation action on writhe labels.
-def permute (σ : Equiv.Perm (Fin 3)) (w : WritheVector) : WritheVector :=
-  fun i => w (σ.symm i)
-
--- Pointwise permutation invariance predicate on a configuration.
-def PermutationFixed (w : WritheVector) : Prop := ∀ σ, permute σ w = w
-
--- Characterize fixed writhe configurations as uniform triples.
-/-- Every permutation-fixed writhe vector is constant. -/
-theorem fixed_iff_uniform (w : WritheVector) :
-    PermutationFixed w ↔ ∃ k : ℤ, w = uniform k := by
-  constructor
-  · intro h
-    refine ⟨w 0, ?_⟩
-    funext i
-    have hs := congrFun (h (Equiv.swap (0 : Fin 3) i)) i
-    simpa [permute, uniform] using hs.symm
-  · rintro ⟨k, rfl⟩ σ
-    rfl
-
--- Compute the charge of a constant integer triple.
-/-- A uniform triple (k, k, k) carries charge k. -/
-theorem charge_uniform (k : ℤ) : charge (uniform k) = k := by
-  norm_num [charge, uniform, Fin.sum_univ_succ]
-
--- Compute the complexity of a constant integer triple.
-/-- A uniform triple (k, k, k) has complexity 3 * |k|. -/
-theorem complexity_uniform (k : ℤ) : complexity (uniform k) = 3 * |k| := by
+theorem complexity_uniform (k : Int) : complexity (uniform k) = 3 * |k| := by
   simp [complexity, uniform]
 
--- Keep the complexity cutoff visible as an explicit hypothesis.
-/-- Fixed labels below the stated cutoff have the three selected charges. -/
-theorem selected_charges (w : WritheVector) (hf : PermutationFixed w)
-    (hc : complexity w ≤ 3) : charge w = -1 ∨ charge w = 0 ∨ charge w = 1 := by
-  obtain ⟨k, rfl⟩ := (fixed_iff_uniform w).mp hf
-  have hc' : 3 * |k| ≤ 3 := by simpa [complexity_uniform] using hc
-  have ha : |k| ≤ 1 := by omega
-  have bounds := abs_le.mp ha
-  have hk : k = -1 ∨ k = 0 ∨ k = 1 := by omega
-  rcases hk with hk | hk | hk <;> subst k <;> norm_num [charge_uniform]
+theorem selected_charges (w : WritheVector) (fixed : PermutationFixed w)
+    (cutoff : complexity w ≤ 3) : charge w = -1 ∨ charge w = 0 ∨ charge w = 1 := by
+  obtain ⟨k, rfl⟩ := (fixed_configurations w).mp fixed
+  rw [complexity_uniform] at cutoff
+  have bound : |k| ≤ 1 := by omega
+  have h := abs_le.mp bound
+  have casesK : k = -1 ∨ k = 0 ∨ k = 1 := by omega
+  rcases casesK with rfl | rfl | rfl <;> norm_num [charge_uniform]
 
-#print axioms selected_charges
-end QBD.Monograph.LowComplexity
+theorem low_complexity_fixed_classification (w : WritheVector) :
+    (PermutationFixed w ∧ complexity w ≤ 3) ↔
+      w = uniform (-1) ∨ w = uniform 0 ∨ w = uniform 1 := by
+  constructor
+  · rintro ⟨fixed, cutoff⟩
+    have h := selected_charges w fixed cutoff
+    rcases h with h | h | h
+    · exact .inl ((fixed_charge w (-1)).mp ⟨fixed, by simpa using h⟩)
+    · exact .inr (.inl ((fixed_charge w 0).mp ⟨fixed, by simpa using h⟩))
+    · exact .inr (.inr ((fixed_charge w 1).mp ⟨fixed, by simpa using h⟩))
+  · rintro (rfl | rfl | rfl) <;>
+      exact ⟨fun _ => rfl, by norm_num [complexity_uniform]⟩
+
+end QBDMathlib.Ch07
+
+#print axioms QBDMathlib.Ch07.complexity_uniform
+#print axioms QBDMathlib.Ch07.selected_charges
+#print axioms QBDMathlib.Ch07.low_complexity_fixed_classification
 ```
 
 **Verification Summary:**
 
-The machine-checked proof exhaustively certifies that every permutation-fixed three-ribbon writhe triple with absolute-writhe complexity at most three carries normalized electric charge $-1$, $0$, or $1$. Both the permutation-fixed premise and the complexity cutoff $C \le 3$ remain explicit hypotheses rather than dynamical derivations from microscopic graph evolution. The Lean 4 kernel accepts the closed proof term using only standard axioms, certifying the logical claim of **Low-Complexity Lepton Spectrum** <Ref id="7.3.8.1" label="§7.3.8.1" />.
+The machine-checked proofs evaluate uniform triple complexity and classify all $S_3$-fixed writhe states of complexity at most three into exactly the charges $-1$, $0$, and $+1$. Higher-generation lepton masses and mixing remain outside this finite classification module. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying the lepton-spectrum claims of **Low-Complexity Lepton Spectrum** <Ref id="7.3.8" label="§7.3.8" />.
 
 ### 7.3.8.3 Commentary: Symmetry and Complexity Selection {#7.3.8.3}
 
@@ -1617,7 +2344,323 @@ $$
 
 Q.E.D.
 
-### 7.3.9.2 Diagram: Fermion Writhe Topology {#7.3.9.2}
+### 7.3.9.2 Type-Theoretic Validation via Lean 4 and Mathlib {#7.3.9.2}
+
+:::note[**Lean 4 Encoding of Quark Charge Solutions via Global Writhe Minimization and S3 Orbits**]
+:::
+
+Type-theoretic certification of the fractional quark charge orbits, global linear and quadratic energy minima, and exact orbit cardinalities established in **Quark Charge Solutions** <Ref id="7.3.9" label="§7.3.9" /> proceeds via the following verification strategy:
+
+1.  **Model:** Unbounded integer three-ribbon writhe vectors, $\ell_1$ linear complexity, $\ell_2$ quadratic torsional energy, $S_3$ permutation orbits, doublet shifts, and charge conjugation represent fractional quark color triplets.
+2.  **Certified Claims:** The module certifies capped and global unbounded minima at total writhe $\pm 1$ (attained exclusively on single-unit orbits of charge $\pm 1/3$ and cardinality three) and at total writhe $\pm 2$ (quadratic minimum attained exclusively on two-unit orbits of charge $\pm 2/3$ and cardinality three), together with doublet shift and conjugation invariance of quadratic energy and orbit size in **Quark Charge Solutions** <Ref id="7.3.9.1" label="§7.3.9.1" />.
+3.  **Scope Boundary:** Global minimization ranges over all integer writhe triples without artificial coordinate caps. Identifying the three-element $S_3$ orbits with physical $SU(3)$ quark colors remains a model correspondence outside this combinatorial classification.
+
+```lean
+import QBDMathlib.Ch07.L7_3_8_LowComplexityLeptonSpectrum
+import Mathlib.Data.Fin.VecNotation
+import Mathlib.Data.Fintype.Perm
+import Mathlib.Tactic.FinCases
+
+open QBD.Ch07
+
+namespace QBDMathlib.Ch07
+
+def triplet (a b c : Int) : WritheVector := ![a, b, c]
+
+def unitOrbit (sign : Int) : List WritheVector :=
+  [triplet sign 0 0, triplet 0 sign 0, triplet 0 0 sign]
+
+def mixedOrbit (sign : Int) : List WritheVector :=
+  [triplet (-sign) sign sign, triplet sign (-sign) sign, triplet sign sign (-sign)]
+
+def twoUnitOrbit (sign : Int) : List WritheVector :=
+  [triplet 0 sign sign, triplet sign 0 sign, triplet sign sign 0]
+
+def UnitCapped (w : WritheVector) : Prop := ∀ i, (w i).natAbs ≤ 1
+
+private theorem vector_eq (u v : WritheVector) :
+    u = v ↔ u 0 = v 0 ∧ u 1 = v 1 ∧ u 2 = v 2 := by
+  constructor
+  · rintro rfl
+    exact ⟨rfl, rfl, rfl⟩
+  · rintro ⟨h₀, h₁, h₂⟩
+    funext i
+    fin_cases i
+    · exact h₀
+    · exact h₁
+    · exact h₂
+
+private theorem unit_values (w : WritheVector) (cap : UnitCapped w) (i : Fin 3) :
+    w i = -1 ∨ w i = 0 ∨ w i = 1 := by
+  have h := cap i
+  omega
+
+/-- Total writhe of magnitude one has exactly the single-unit and mixed-sign orbits. -/
+theorem capped_unit_writhe_orbits (w : WritheVector) {s : Int} (sign : s = 1 ∨ s = -1) :
+    (UnitCapped w ∧ totalWrithe w = s) ↔ w ∈ unitOrbit s ∨ w ∈ mixedOrbit s := by
+  constructor
+  · rintro ⟨cap, total⟩
+    rcases sign with rfl | rfl <;>
+      rcases unit_values w cap 0 with h₀ | h₀ | h₀ <;>
+      rcases unit_values w cap 1 with h₁ | h₁ | h₁ <;>
+      rcases unit_values w cap 2 with h₂ | h₂ | h₂ <;>
+      simp [totalWrithe, h₀, h₁, h₂] at total <;>
+      simp [unitOrbit, mixedOrbit, vector_eq, triplet, h₀, h₁, h₂]
+  · intro member
+    simp only [unitOrbit, mixedOrbit, List.mem_cons, List.not_mem_nil, or_false] at member
+    rcases sign with rfl | rfl <;>
+      rcases member with (rfl | rfl | rfl) | (rfl | rfl | rfl) <;>
+      refine ⟨?_, rfl⟩ <;> intro i <;> fin_cases i <;> decide
+
+/-- Total writhe of magnitude two has exactly the two-unit orbit. -/
+theorem capped_two_writhe_orbit (w : WritheVector) {s : Int} (sign : s = 1 ∨ s = -1) :
+    (UnitCapped w ∧ totalWrithe w = 2 * s) ↔ w ∈ twoUnitOrbit s := by
+  constructor
+  · rintro ⟨cap, total⟩
+    rcases sign with rfl | rfl <;>
+      rcases unit_values w cap 0 with h₀ | h₀ | h₀ <;>
+      rcases unit_values w cap 1 with h₁ | h₁ | h₁ <;>
+      rcases unit_values w cap 2 with h₂ | h₂ | h₂ <;>
+      simp [totalWrithe, h₀, h₁, h₂] at total <;>
+      simp [twoUnitOrbit, vector_eq, triplet, h₀, h₁, h₂]
+  · intro member
+    simp only [twoUnitOrbit, List.mem_cons, List.not_mem_nil, or_false] at member
+    rcases sign with rfl | rfl <;> rcases member with rfl | rfl | rfl <;>
+      refine ⟨?_, rfl⟩ <;> intro i <;> fin_cases i <;> decide
+
+theorem capped_unit_minimum (w : WritheVector) {s : Int} (sign : s = 1 ∨ s = -1)
+    (cap : UnitCapped w) (total : totalWrithe w = s) :
+    (w ∈ unitOrbit s ∧ writheComplexity w = 1) ∨
+      (w ∈ mixedOrbit s ∧ writheComplexity w = 3) := by
+  obtain one | many := (capped_unit_writhe_orbits w sign).mp ⟨cap, total⟩
+  · refine .inl ⟨one, ?_⟩
+    simp only [unitOrbit, List.mem_cons, List.not_mem_nil, or_false] at one
+    rcases sign with rfl | rfl <;> rcases one with rfl | rfl | rfl <;> rfl
+  · refine .inr ⟨many, ?_⟩
+    simp only [mixedOrbit, List.mem_cons, List.not_mem_nil, or_false] at many
+    rcases sign with rfl | rfl <;> rcases many with rfl | rfl | rfl <;> rfl
+
+theorem fractional_quark_charges :
+    charge (triplet (-1) 0 0) = -1 / 3 ∧ charge (triplet 1 1 0) = 2 / 3 ∧
+    charge (triplet 1 0 0) = 1 / 3 ∧ charge (triplet (-1) (-1) 0) = -2 / 3 := by
+  norm_num [charge, totalWrithe, triplet]
+
+theorem two_unit_complexity (w : WritheVector) {s : Int} (sign : s = 1 ∨ s = -1)
+    (member : w ∈ twoUnitOrbit s) : writheComplexity w = 2 := by
+  simp only [twoUnitOrbit, List.mem_cons, List.not_mem_nil, or_false] at member
+  rcases sign with rfl | rfl <;> rcases member with rfl | rfl | rfl <;> rfl
+
+/-- Quadratic torsional energy in units of the per-ribbon twist cost. -/
+def quadEnergy (w : WritheVector) : Nat := ∑ i : Fin 3, (w i).natAbs ^ 2
+
+private theorem abs_total_le_complexity (w : WritheVector) :
+    (totalWrithe w).natAbs ≤ writheComplexity w := by
+  unfold totalWrithe writheComplexity
+  have h₁ := Int.natAbs_add_le (w 0) (w 1)
+  have h₂ := Int.natAbs_add_le (w 0 + w 1) (w 2)
+  omega
+
+private theorem nat_le_square (n : Nat) : n ≤ n ^ 2 := by
+  cases n with
+  | zero => exact le_rfl
+  | succ n =>
+    simpa only [pow_two, Nat.mul_one] using
+      Nat.mul_le_mul_left (n + 1) (Nat.succ_le_succ (Nat.zero_le n))
+
+private theorem complexity_le_quadEnergy (w : WritheVector) :
+    writheComplexity w ≤ quadEnergy w := by
+  unfold writheComplexity quadEnergy
+  rw [Fin.sum_univ_three]
+  have h₀ := nat_le_square (w 0).natAbs
+  have h₁ := nat_le_square (w 1).natAbs
+  have h₂ := nat_le_square (w 2).natAbs
+  omega
+
+private theorem cap_of_linear_cost_one {w : WritheVector} (cost : writheComplexity w = 1) :
+    UnitCapped w := by
+  intro i
+  have term : (w i).natAbs ≤ ∑ j : Fin 3, (w j).natAbs :=
+    Finset.single_le_sum (f := fun j : Fin 3 => (w j).natAbs)
+      (fun _ _ => Nat.zero_le _) (Finset.mem_univ i)
+  rw [Fin.sum_univ_three] at term
+  exact term.trans (by simpa only [writheComplexity] using cost.le)
+
+private theorem cap_of_quad_cost_le_two {w : WritheVector} (cost : quadEnergy w ≤ 2) :
+    UnitCapped w := by
+  intro i
+  have term : (w i).natAbs ^ 2 ≤ quadEnergy w :=
+    Finset.single_le_sum (f := fun j : Fin 3 => (w j).natAbs ^ 2)
+      (fun _ _ => Nat.zero_le _) (Finset.mem_univ i)
+  by_contra tooLarge
+  have square := Nat.pow_le_pow_left (show 2 ≤ (w i).natAbs by omega) 2
+  omega
+
+private theorem quad_eq_linear_of_capped (w : WritheVector) (cap : UnitCapped w) :
+    quadEnergy w = writheComplexity w := by
+  have square (i : Fin 3) : (w i).natAbs ^ 2 = (w i).natAbs := by
+    have bound := cap i
+    have h : (w i).natAbs = 0 ∨ (w i).natAbs = 1 := by omega
+    rcases h with h | h <;> rw [h] <;> decide
+  simp only [quadEnergy, Fin.sum_univ_three, square, writheComplexity]
+
+theorem global_unit_writhe_min_complexity (w : WritheVector) {s : Int}
+    (sign : s = 1 ∨ s = -1) (total : totalWrithe w = s) :
+    1 ≤ writheComplexity w ∧ (writheComplexity w = 1 ↔ w ∈ unitOrbit s) := by
+  have lower := abs_total_le_complexity w
+  rw [total, show s.natAbs = 1 by rcases sign with rfl | rfl <;> rfl] at lower
+  refine ⟨lower, ?_, ?_⟩
+  · intro cost
+    obtain ⟨one, _⟩ | ⟨_, mixedCost⟩ :=
+      capped_unit_minimum w sign (cap_of_linear_cost_one cost) total
+    · exact one
+    · omega
+  · intro member
+    simp only [unitOrbit, List.mem_cons, List.not_mem_nil, or_false] at member
+    rcases sign with rfl | rfl <;> rcases member with rfl | rfl | rfl <;> rfl
+
+theorem global_unit_writhe_min_quad (w : WritheVector) {s : Int}
+    (sign : s = 1 ∨ s = -1) (total : totalWrithe w = s) :
+    1 ≤ quadEnergy w ∧ (quadEnergy w = 1 ↔ w ∈ unitOrbit s) := by
+  have lin := global_unit_writhe_min_complexity w sign total
+  have lower := le_trans lin.1 (complexity_le_quadEnergy w)
+  refine ⟨lower, ?_, ?_⟩
+  · intro cost
+    have cap := cap_of_quad_cost_le_two (w := w) (by omega)
+    exact lin.2.mp ((quad_eq_linear_of_capped w cap).symm.trans cost)
+  · intro member
+    have cost := lin.2.mpr member
+    exact (quad_eq_linear_of_capped w (cap_of_linear_cost_one cost)).trans cost
+
+theorem global_two_writhe_min_quad (w : WritheVector) {s : Int}
+    (sign : s = 1 ∨ s = -1) (total : totalWrithe w = 2 * s) :
+    2 ≤ quadEnergy w ∧ (quadEnergy w = 2 ↔ w ∈ twoUnitOrbit s) := by
+  have lower := abs_total_le_complexity w
+  rw [total, show (2 * s).natAbs = 2 by rcases sign with rfl | rfl <;> rfl] at lower
+  refine ⟨le_trans lower (complexity_le_quadEnergy w), ?_, ?_⟩
+  · intro cost
+    exact (capped_two_writhe_orbit w sign).mp
+      ⟨cap_of_quad_cost_le_two (w := w) (by omega), total⟩
+  · intro member
+    have cap := ((capped_two_writhe_orbit w sign).mpr member).1
+    exact (quad_eq_linear_of_capped w cap).trans (two_unit_complexity w sign member)
+
+theorem double_coordinate_costs {s : Int} (sign : s = 1 ∨ s = -1) :
+    writheComplexity (triplet (2 * s) 0 0) = 2 ∧ quadEnergy (triplet (2 * s) 0 0) = 4 := by
+  rcases sign with rfl | rfl <;> norm_num [writheComplexity, quadEnergy, Fin.sum_univ_three, triplet]
+
+/-- The finite set of relabelings by all permutations of the three ribbons. -/
+noncomputable def s3Orbit (w : WritheVector) : Finset WritheVector := by
+  classical
+  exact Finset.univ.image (fun σ : Equiv.Perm (Fin 3) => permute σ w)
+
+private theorem mem_s3Orbit {w v : WritheVector} :
+    v ∈ s3Orbit w ↔ ∃ σ : Equiv.Perm (Fin 3), permute σ w = v := by
+  classical
+  simp [s3Orbit]
+
+theorem singlet_orbit_card (k : Int) : (s3Orbit (uniform k)).card = 1 := by
+  classical
+  have same : s3Orbit (uniform k) = {uniform k} := by
+    ext v
+    rw [mem_s3Orbit, Finset.mem_singleton]
+    exact ⟨fun ⟨_, h⟩ => h.symm, fun h => ⟨Equiv.refl _, h.symm⟩⟩
+  rw [same, Finset.card_singleton]
+
+private def markedRibbon (marked common : Int) (i : Fin 3) : WritheVector :=
+  fun j => if j = i then marked else common
+
+private theorem permute_markedRibbon (σ : Equiv.Perm (Fin 3)) (marked common : Int) (i : Fin 3) :
+    permute σ (markedRibbon marked common i) = markedRibbon marked common (σ i) := by
+  funext j
+  simp [permute, markedRibbon, Equiv.symm_apply_eq]
+
+private theorem marked_ribbon_orbit_card {marked common : Int} (different : marked ≠ common)
+    (i : Fin 3) : (s3Orbit (markedRibbon marked common i)).card = 3 := by
+  classical
+  have same : s3Orbit (markedRibbon marked common i) =
+      Finset.univ.image (markedRibbon marked common) := by
+    ext w
+    simp only [mem_s3Orbit, Finset.mem_image, Finset.mem_univ, true_and]
+    constructor
+    · rintro ⟨σ, rfl⟩
+      exact ⟨σ i, (permute_markedRibbon σ marked common i).symm⟩
+    · rintro ⟨j, rfl⟩
+      refine ⟨Equiv.swap i j, ?_⟩
+      rw [permute_markedRibbon, Equiv.swap_apply_left]
+  have injective : Function.Injective (markedRibbon marked common) := by
+    intro a b h
+    by_contra unequal
+    have value := congrFun h a
+    exact different (by simpa [markedRibbon, unequal] using value)
+  rw [same, Finset.card_image_of_injective _ injective]
+  simp
+
+theorem unit_orbit_card {s : Int} (hs : s = 1 ∨ s = -1) (w : WritheVector)
+    (hw : w ∈ unitOrbit s) : (s3Orbit w).card = 3 := by
+  have different : s ≠ 0 := by omega
+  obtain ⟨i, rfl⟩ : ∃ i, w = markedRibbon s 0 i := by
+    simp only [unitOrbit, List.mem_cons, List.not_mem_nil, or_false] at hw
+    rcases hw with rfl | rfl | rfl
+    · exact ⟨0, (vector_eq _ _).2 (by simp [markedRibbon, triplet])⟩
+    · exact ⟨1, (vector_eq _ _).2 (by simp [markedRibbon, triplet])⟩
+    · exact ⟨2, (vector_eq _ _).2 (by simp [markedRibbon, triplet])⟩
+  exact marked_ribbon_orbit_card different i
+
+theorem two_unit_orbit_card {s : Int} (hs : s = 1 ∨ s = -1) (w : WritheVector)
+    (hw : w ∈ twoUnitOrbit s) : (s3Orbit w).card = 3 := by
+  have different : 0 ≠ s := by omega
+  obtain ⟨i, rfl⟩ : ∃ i, w = markedRibbon 0 s i := by
+    simp only [twoUnitOrbit, List.mem_cons, List.not_mem_nil, or_false] at hw
+    rcases hw with rfl | rfl | rfl
+    · exact ⟨0, (vector_eq _ _).2 (by simp [markedRibbon, triplet])⟩
+    · exact ⟨1, (vector_eq _ _).2 (by simp [markedRibbon, triplet])⟩
+    · exact ⟨2, (vector_eq _ _).2 (by simp [markedRibbon, triplet])⟩
+  exact marked_ribbon_orbit_card different i
+
+def shiftPlusOne (w : WritheVector) : WritheVector := fun i => w i + 1
+
+theorem shiftPlusOne_lepton_doublet : shiftPlusOne (uniform (-1)) = uniform 0 := rfl
+
+theorem shiftPlusOne_quark_doublet (w : WritheVector) :
+    w ∈ unitOrbit (-1) ↔ shiftPlusOne w ∈ twoUnitOrbit 1 := by
+  simp only [unitOrbit, twoUnitOrbit, List.mem_cons, List.not_mem_nil, or_false, vector_eq]
+  simp [shiftPlusOne, triplet]
+  omega
+
+def conjugate (w : WritheVector) : WritheVector := fun i => -w i
+
+theorem quadEnergy_conjugate (w : WritheVector) :
+    quadEnergy (conjugate w) = quadEnergy w := by
+  simp [quadEnergy, conjugate]
+
+theorem s3Orbit_card_conjugate (w : WritheVector) :
+    (s3Orbit (conjugate w)).card = (s3Orbit w).card := by
+  let embed : WritheVector ↪ WritheVector :=
+    ⟨conjugate, fun a b h => funext fun i => neg_injective (congrFun h i)⟩
+  have same : s3Orbit (conjugate w) = (s3Orbit w).map embed := by
+    ext v
+    simp only [mem_s3Orbit, Finset.mem_map]
+    constructor
+    · rintro ⟨σ, rfl⟩
+      exact ⟨permute σ w, ⟨σ, rfl⟩, rfl⟩
+    · rintro ⟨_, ⟨σ, rfl⟩, rfl⟩
+      exact ⟨σ, rfl⟩
+  rw [same, Finset.card_map]
+
+end QBDMathlib.Ch07
+
+#print axioms QBDMathlib.Ch07.global_unit_writhe_min_complexity
+#print axioms QBDMathlib.Ch07.global_unit_writhe_min_quad
+#print axioms QBDMathlib.Ch07.global_two_writhe_min_quad
+#print axioms QBDMathlib.Ch07.unit_orbit_card
+#print axioms QBDMathlib.Ch07.two_unit_orbit_card
+```
+
+**Verification Summary:**
+
+The machine-checked proofs classify both capped and unbounded global linear and quadratic minima at total writhe $\pm 1$ and $\pm 2$, confirming exact fractional charges $\pm 1/3$ and $\pm 2/3$, orbit cardinality three, and conjugation invariance. Identifying discrete permutation orbits with continuous color gauge triplets remains outside this combinatorial module. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying the quark-sector claims of **Quark Charge Solutions** <Ref id="7.3.9" label="§7.3.9" />.
+
+### 7.3.9.3 Diagram: Fermion Writhe Topology {#7.3.9.3}
 
 :::note[**Visual Taxonomy of Writhe Configurations via First-Generation Fermions**]
 :::
@@ -1654,7 +2697,7 @@ Legend: | = Straight (w=0), X = Half-Twist (w=±1)
    Note: Parallel twists (++, low friction) = Attractive = Stable.
 ```
 
-### 7.3.9.3 Commentary: Fractional Charge Origin {#7.3.9.3}
+### 7.3.9.4 Commentary: Fractional Charge Origin {#7.3.9.4}
 
 :::info[**Fractional charge assignments via selected permutation orbits**]
 :::
@@ -1731,7 +2774,98 @@ Thus the vanishing of $\sum_f Q_f$ and $\sum_f Q_f^3$ is automatic for any conju
 
 Q.E.D.
 
-### 7.3.10.2 Commentary: Fractional Necessity {#7.3.10.2}
+### 7.3.10.2 Type-Theoretic Validation via Lean 4 and Mathlib {#7.3.10.2}
+
+:::note[**Lean 4 Encoding of Charge Normalization via One-Third Quantization and Generation Neutrality**]
+:::
+
+Type-theoretic certification of the electron charge normalization, one-third quantization, doublet shifts, and generation neutrality established in **Charge Normalization** <Ref id="7.3.10" label="§7.3.10" /> proceeds via the following verification strategy:
+
+1.  **Model:** Rational charge functionals on integer writhe triples, uniform doublet-shift maps, sign-reversing conjugation maps, and orbit-weighted generation charge sums represent charge quantization and anomaly neutrality.
+2.  **Certified Claims:** The module certifies normalization of the $(-1, -1, -1)$ electron state to charge $-1$, quantization of every writhe charge as an integer multiple of $1/3$, integrality if and only if total writhe is divisible by three, unit charge elevation under uniform doublet shifts, sign reversal under conjugation, and exact zero total charge across an orbit-weighted generation in **Charge Normalization** <Ref id="7.3.10.1" label="§7.3.10.1" />.
+3.  **Scope Boundary:** Charge quantization follows from the three-ribbon integer writhe sum and electron normalization. Full chiral gauge anomaly cancellation in continuum quantum field theory remains outside this algebraic charge-sum certificate.
+
+```lean
+import QBDMathlib.Ch07.L7_3_9_QuarkChargeSolutions
+
+open QBD.Ch07
+
+namespace QBDMathlib.Ch07
+
+theorem electron_charge_normalization (scale : ℚ)
+    (electron : scale * (totalWrithe (uniform (-1)) : ℚ) = -1) : scale = 1 / 3 := by
+  norm_num [totalWrithe, uniform] at electron
+  linarith
+
+theorem charge_quantized (w : WritheVector) : ∃ n : Int, charge w = (n : ℚ) / 3 :=
+  ⟨totalWrithe w, rfl⟩
+
+theorem charge_integral_iff (w : WritheVector) :
+    (∃ n : Int, charge w = (n : ℚ)) ↔ totalWrithe w % 3 = 0 := by
+  constructor
+  · rintro ⟨n, hn⟩
+    have h : (totalWrithe w : ℚ) = 3 * (n : ℚ) := by
+      dsimp only [charge] at hn
+      linarith
+    have equality : totalWrithe w = 3 * n := by exact_mod_cast h
+    omega
+  · intro divisible
+    let n := totalWrithe w / 3
+    have h : totalWrithe w = 3 * n := by dsimp [n]; omega
+    refine ⟨n, ?_⟩
+    rw [charge, h]
+    push_cast
+    ring
+
+/-- The explicit unpaired selection has vanishing linear sum and a nonzero cubic sum. -/
+theorem unpaired_charge_sums :
+    let charges := (uniform 0 :: uniform (-1) :: (twoUnitOrbit 1 ++ unitOrbit (-1))).map charge
+    charges.sum = 0 ∧ (charges.map (· ^ 3)).sum = -2 / 9 := by
+  norm_num [charge, totalWrithe, unitOrbit, twoUnitOrbit, uniform, triplet]
+
+theorem charge_shiftPlusOne (w : WritheVector) : charge (shiftPlusOne w) = charge w + 1 := by
+  unfold charge totalWrithe shiftPlusOne
+  push_cast
+  ring
+
+theorem charge_conjugate (w : WritheVector) : charge (conjugate w) = -charge w := by
+  unfold charge totalWrithe conjugate
+  push_cast
+  ring
+
+theorem generation_charge_neutrality :
+    charge (uniform 0) + charge (uniform (-1)) + 3 * charge (triplet 1 1 0) +
+      3 * charge (triplet (-1) 0 0) = 0 := by
+  norm_num [charge_uniform, fractional_quark_charges.1, fractional_quark_charges.2.1]
+
+/-- Pairing every label with its orientation reverse cancels the odd charge
+moments, including after a common rescaling. -/
+theorem conjugate_charge_sums (labels : List WritheVector) (scale : ℚ) :
+    let charges := (labels ++ labels.map (fun w i => -w i)).map (fun w => scale * charge w)
+    charges.sum = 0 ∧ (charges.map (· ^ 3)).sum = 0 := by
+  have negCharge (w : WritheVector) : charge (fun i => -w i) = -charge w :=
+    charge_conjugate w
+  simp only [List.map_append, List.map_map, Function.comp_def, negCharge, List.sum_append]
+  induction labels with
+  | nil => simp
+  | cons w tail ih =>
+    simp only [List.map_cons, List.sum_cons]
+    exact ⟨by linarith [ih.1], by linear_combination ih.2⟩
+
+end QBDMathlib.Ch07
+
+#print axioms QBDMathlib.Ch07.charge_integral_iff
+#print axioms QBDMathlib.Ch07.charge_shiftPlusOne
+#print axioms QBDMathlib.Ch07.charge_conjugate
+#print axioms QBDMathlib.Ch07.generation_charge_neutrality
+#print axioms QBDMathlib.Ch07.conjugate_charge_sums
+```
+
+**Verification Summary:**
+
+The machine-checked proofs establish electron charge normalization, $1/3$-quantization, divisibility-by-three integrality, unit doublet shifts, conjugation sign reversal, and exact generation charge neutrality. Continuum chiral anomaly calculations remain outside this rational arithmetic module. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying the normalization claims of **Charge Normalization** <Ref id="7.3.10" label="§7.3.10" />.
+
+### 7.3.10.3 Commentary: Fractional Necessity {#7.3.10.3}
 
 :::info[**Comparison with Standard Model Hypercharge Assignments**]
 :::
@@ -1833,7 +2967,121 @@ Both brackets vanish for every common $k$. The electron condition fixes $k=1/3$,
 
 Q.E.D.
 
-### 7.3.11.1 Diagram: Charge, Symmetry, and Selection {#7.3.11.1}
+### 7.3.11.1 Type-Theoretic Validation via Lean 4 and Mathlib {#7.3.11.1}
+
+:::note[**Lean 4 Encoding of Emergence of Electric Charge via Global Minima and Multiplet Synthesis**]
+:::
+
+Type-theoretic certification of the formal assembly unifying gauge invariance, writhe conservation, lepton and quark global minima, and orbit-weighted generation neutrality in **Emergence of Electric Charge** <Ref id="7.3.3" label="§7.3.3" /> proceeds via the following verification strategy:
+
+1.  **Model:** The assembly module imports all certified Chapter 7 gauge, conservation, permutation-fixed, quark-minimization, and normalization modules to synthesize the complete first-generation charge multiplet.
+2.  **Certified Claims:** The module certifies gauge-invariant conserved quantized charges, both capped and unbounded global quark-sector minima, exact orbit sizes ($1$ for leptons and $3$ for quarks), doublet shifts, conjugation symmetries, and exact orbit-weighted first-generation charge neutrality in **Emergence of Electric Charge** <Ref id="7.3.11" label="§7.3.11" />.
+3.  **Scope Boundary:** The classification consumes the integer three-ribbon writhe encoding and electron normalization. Identifying these discrete charge multiplets with physical electromagnetic coupling constants remains an interpretive correspondence outside this formal assembly.
+
+```lean
+import QBDMathlib.Ch07.L7_3_4_GaugeSymmetry
+import QBDMathlib.Ch07.L7_3_5_ConservationOfTotalWrithe
+import QBDMathlib.Ch07.L7_3_6_PermutationFixedWrithe
+import QBDMathlib.Ch07.L7_3_7_FixedChargeUniqueness
+import QBDMathlib.Ch07.L7_3_8_LowComplexityLeptonSpectrum
+import QBDMathlib.Ch07.L7_3_9_QuarkChargeSolutions
+import QBDMathlib.Ch07.L7_3_10_ChargeNormalization
+
+open QBD.Ch07
+
+namespace QBDMathlib.Ch07
+
+/-- Integer and fractional eigencharges follow from the selected writhe labels.
+A writhe-preserving evolution respects the same global phase grading. -/
+theorem emergence_of_electric_charge (w : WritheVector) (angle : ℝ)
+    (kernel : WritheVector → WritheVector → ℂ)
+    (preserves : ∀ out input, totalWrithe out ≠ totalWrithe input → kernel out input = 0) :
+    ((∃ n : Int, charge w = (n : ℚ)) ↔ totalWrithe w % 3 = 0) ∧
+    (∀ k : Int, (PermutationFixed w ∧ charge w = k) ↔ w = uniform k) ∧
+    (PermutationFixed w → complexity w ≤ 3 → charge w = -1 ∨ charge w = 0 ∨ charge w = 1) ∧
+    charge (triplet (-1) 0 0) = -1 / 3 ∧ charge (triplet 1 1 0) = 2 / 3 ∧
+    (∀ source target amount, charge (transferTwist w source target amount) = charge w) ∧
+    (∀ out input, (writhePhase angle out : ℂ) * kernel out input *
+      ((writhePhase angle input)⁻¹ : Circle) = kernel out input) :=
+  ⟨charge_integral_iff w, fixed_charge w, selected_charges w, fractional_quark_charges.1,
+    fractional_quark_charges.2.1, local_transfer_charge_conserved w, gauge_symmetry angle kernel preserves⟩
+
+/-- In the capped sectors, minimizing the down-label cost selects the
+single-unit orbit, while every up label belongs to the two-unit orbit. -/
+theorem selected_quark_sectors (down up : WritheVector)
+    (downCap : UnitCapped down) (upCap : UnitCapped up)
+    (downWrithe : totalWrithe down = -1) (upWrithe : totalWrithe up = 2) :
+    (writheComplexity down = 1 ↔ down ∈ unitOrbit (-1)) ∧
+    up ∈ twoUnitOrbit 1 ∧ writheComplexity up = 2 ∧
+    charge down = -1 / 3 ∧ charge up = 2 / 3 := by
+  have upOrbit := (capped_two_writhe_orbit up (s := 1) (.inl rfl)).mp
+    ⟨upCap, by simpa using upWrithe⟩
+  refine ⟨?_, upOrbit, two_unit_complexity up (.inl rfl) upOrbit, ?_, ?_⟩
+  · obtain ⟨one, cost⟩ | ⟨_, cost⟩ :=
+      capped_unit_minimum down (.inr rfl) downCap downWrithe
+    · exact ⟨fun _ => one, fun _ => cost⟩
+    · constructor
+      · omega
+      · intro one
+        have downMin : writheComplexity down = 1 := by
+          simp only [unitOrbit, List.mem_cons, List.not_mem_nil, or_false] at one
+          rcases one with rfl | rfl | rfl <;> rfl
+        exact downMin
+  · norm_num [charge, downWrithe]
+  · norm_num [charge, upWrithe]
+
+/-- The selected fractional sectors are characterized by global minima
+on the full lattice of integer ribbon labels. -/
+theorem unbounded_quark_sector_minima (w : WritheVector) {s : Int} (sign : s = 1 ∨ s = -1) :
+    (totalWrithe w = s →
+      (1 ≤ writheComplexity w ∧ (writheComplexity w = 1 ↔ w ∈ unitOrbit s)) ∧
+      (1 ≤ quadEnergy w ∧ (quadEnergy w = 1 ↔ w ∈ unitOrbit s))) ∧
+    (totalWrithe w = 2 * s → 2 ≤ quadEnergy w ∧ (quadEnergy w = 2 ↔ w ∈ twoUnitOrbit s)) ∧
+    writheComplexity (triplet (2 * s) 0 0) = 2 ∧ quadEnergy (triplet (2 * s) 0 0) = 4 :=
+  ⟨fun total => ⟨global_unit_writhe_min_complexity w sign total,
+      global_unit_writhe_min_quad w sign total⟩,
+    global_two_writhe_min_quad w sign, double_coordinate_costs sign⟩
+
+/-- Orbit sizes, doublet shifts, and conjugation for the selected generation labels. -/
+theorem first_generation_quantum_numbers :
+    (∀ k : Int, (s3Orbit (uniform k)).card = 1) ∧
+    (∀ s : Int, s = 1 ∨ s = -1 → ∀ w : WritheVector,
+      (w ∈ unitOrbit s → (s3Orbit w).card = 3) ∧
+      (w ∈ twoUnitOrbit s → (s3Orbit w).card = 3)) ∧
+    shiftPlusOne (uniform (-1)) = uniform 0 ∧
+    (∀ w : WritheVector, w ∈ unitOrbit (-1) ↔ shiftPlusOne w ∈ twoUnitOrbit 1) ∧
+    (∀ w : WritheVector, charge (shiftPlusOne w) = charge w + 1 ∧
+      charge (conjugate w) = -charge w ∧ quadEnergy (conjugate w) = quadEnergy w ∧
+      (s3Orbit (conjugate w)).card = (s3Orbit w).card) :=
+  ⟨singlet_orbit_card, fun _ sign w => ⟨unit_orbit_card sign w, two_unit_orbit_card sign w⟩,
+    shiftPlusOne_lepton_doublet, shiftPlusOne_quark_doublet,
+    fun w => ⟨charge_shiftPlusOne w, charge_conjugate w, quadEnergy_conjugate w, s3Orbit_card_conjugate w⟩⟩
+
+/-- The generation charge sum weighted by the actual finite orbit sizes. -/
+theorem generation_orbit_weighted_neutrality :
+    ((s3Orbit (uniform 0)).card : ℚ) * charge (uniform 0) +
+    ((s3Orbit (uniform (-1))).card : ℚ) * charge (uniform (-1)) +
+    ((s3Orbit (triplet 1 1 0)).card : ℚ) * charge (triplet 1 1 0) +
+    ((s3Orbit (triplet (-1) 0 0)).card : ℚ) * charge (triplet (-1) 0 0) = 0 := by
+  rw [singlet_orbit_card, singlet_orbit_card,
+    two_unit_orbit_card (.inl rfl) (triplet 1 1 0) (by simp [twoUnitOrbit]),
+    unit_orbit_card (.inr rfl) (triplet (-1) 0 0) (by simp [unitOrbit])]
+  simpa only [Nat.cast_one, Nat.cast_ofNat, one_mul] using generation_charge_neutrality
+
+end QBDMathlib.Ch07
+
+#print axioms QBDMathlib.Ch07.emergence_of_electric_charge
+#print axioms QBDMathlib.Ch07.selected_quark_sectors
+#print axioms QBDMathlib.Ch07.unbounded_quark_sector_minima
+#print axioms QBDMathlib.Ch07.first_generation_quantum_numbers
+#print axioms QBDMathlib.Ch07.generation_orbit_weighted_neutrality
+```
+
+**Verification Summary:**
+
+The machine-checked proofs assemble gauge invariance, writhe conservation, unbounded global quark and lepton minima, exact orbit cardinalities, doublet and conjugation relations, and orbit-weighted generation neutrality. Physical electromagnetic coupling calibration remains outside this formal assembly. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying **Emergence of Electric Charge** <Ref id="7.3.11" label="§7.3.11" />.
+
+### 7.3.11.2 Diagram: Charge, Symmetry, and Selection {#7.3.11.2}
 
 :::note[**Structure of Charge, Symmetry, and Selection via Logical Dependencies**]
 :::
@@ -1892,6 +3140,12 @@ The **Inertial Mass** $m$ of a stable particle is defined as the measure of its 
 1.  **Resource Counting:** Mass is proportional to the aggregate number of 3-cycles embedded in the braid, $m \propto N_3$.
 2.  **Extended Structure:** The mass arises from the spatially extended nature of the topological defect, preventing the divergence of energy density associated with point-like preon models.
 
+**Lean 4 (`QBD.Ch07.Defs`):**
+```lean
+/-- §7.4.1. Geometric quanta counted once in the registered configuration. -/
+def informationalInertia (quanta : List Cycle) : Nat := quanta.length
+```
+
 ### 7.4.1.1 Commentary: Complexity Cost {#7.4.1.1}
 
 :::info[**Origin of Inertia in a Discrete Relational Universe**]
@@ -1924,18 +3178,22 @@ The proof proceeds via Direct Construction, integrating crossing scaling and sha
 │
 ├── 7.4.3 Lemma: Thermodynamic Equivalence
 │   ├── 7.4.3.1 Proof: Thermodynamic Equivalence
-│   └── 7.4.3.2 Commentary: Thermodynamic Isolation
+│   ├── 7.4.3.2 Validation: Lean 4 and Mathlib
+│   └── 7.4.3.3 Commentary: Thermodynamic Isolation
 │
 ├── 7.4.4 Lemma: Base Mass Linear Scaling
 │   ├── 7.4.4.1 Proof: Base Mass Linear Scaling
-│   └── 7.4.4.2 Commentary: Complexity Additivity
+│   ├── 7.4.4.2 Validation: Lean 4 Core
+│   └── 7.4.4.3 Commentary: Complexity Additivity
 │
 ├── 7.4.5 Lemma: Integer Geometric Efficiency
 │   ├── 7.4.5.1 Proof: Integer Geometric Efficiency
-│   └── 7.4.5.2 Commentary: Isospin Symmetry
+│   ├── 7.4.5.2 Validation: Lean 4 Core
+│   └── 7.4.5.3 Commentary: Isospin Symmetry
 │
 └── 7.4.6 Proof: Topological Mass Functional
-    └── 7.4.6.1 Calculation: Generational Mass Hierarchy Verification
+    ├── 7.4.6.1 Calculation: Generational Mass Hierarchy Verification
+    └── 7.4.6.2 Validation: Lean 4 and Mathlib
 ```
 
 ---
@@ -2015,7 +3273,97 @@ $$
 
 Q.E.D.
 
-### 7.4.3.2 Commentary: Thermodynamic Isolation {#7.4.3.2}
+### 7.4.3.2 Type-Theoretic Validation via Lean 4 and Mathlib {#7.4.3.2}
+
+:::note[**Lean 4 Encoding of Thermodynamic Equivalence via One-State Collapse and Polynomial Asymptotics**]
+:::
+
+Type-theoretic certification of the single-microstate free-energy collapse, temperature independence, and asymptotic vanishing of thermal mass corrections established in **Thermodynamic Equivalence** <Ref id="7.4.3" label="§7.4.3" /> proceeds via the following verification strategy:
+
+1.  **Model:** Real Helmholtz free-energy functionals, calibrated thermal mass maps, single-microstate degeneracies, and polynomially bounded multiplicity sequences at infinity represent entropic isolation of protected braids.
+2.  **Certified Claims:** The module certifies exact equality of free energy and internal energy for a unique microstate, temperature independence of one-state thermal mass, and asymptotic convergence to zero of the relative thermal entropy correction under polynomial multiplicity growth for both real energies and integer quanta counts in **Thermodynamic Equivalence** <Ref id="7.4.3.1" label="§7.4.3.1" />.
+3.  **Scope Boundary:** Asymptotic equivalence assumes polynomial multiplicity growth at fixed temperature and nonzero mass conversion. Exponentially degenerate thermal ensembles remain outside this protected-sector certificate.
+
+```lean
+import QBDMathlib.Ch07.Defs
+import QBDMathlib.Ch06.L6_3_6_EntropyNegligibility
+
+open QBDMathlib.Ch06 Filter
+open scoped Topology
+
+namespace QBDMathlib.Ch07
+
+theorem one_state_thermodynamic_equivalence (boltzmann energy temperature : ℝ) :
+    configurationalEntropy boltzmann 1 = 0 ∧
+    helmholtz energy (configurationalEntropy boltzmann 1) temperature = energy :=
+  entropy_negligibility boltzmann energy temperature
+
+theorem thermal_mass_unique_microstate (conversion boltzmann temperature : ℝ) (count : Nat) :
+    thermalMass conversion boltzmann temperature count 1 = massFromQuanta conversion count := by
+  unfold thermalMass massFromQuanta
+  rw [(one_state_thermodynamic_equivalence boltzmann count temperature).2]
+
+theorem thermal_mass_temperature_independent
+    (conversion boltzmann low high : ℝ) (count : Nat) :
+    thermalMass conversion boltzmann low count 1 = thermalMass conversion boltzmann high count 1 := by
+  rw [thermal_mass_unique_microstate, thermal_mass_unique_microstate]
+
+/-- The thermal mass model evaluated at a real energy and multiplicity. -/
+noncomputable def thermalMassAtEnergy
+    (conversion boltzmann temperature energy multiplicity : ℝ) : ℝ :=
+  conversion * helmholtz energy (boltzmann * Real.log multiplicity) temperature
+
+/-- The relative correction to the calibrated mass vanishes under polynomial
+growth of microstate multiplicity. -/
+theorem asymptotic_thermodynamic_equivalence
+    (k : Nat) {C a b kB T conversion : ℝ} (Cpos : 0 < C) (bpos : 0 < b)
+    (kBnonneg : 0 ≤ kB) (Tnonneg : 0 ≤ T) (calibrated : conversion ≠ 0)
+    (Ω : Nat → ℝ) (lower : ∀ w, 1 ≤ Ω w) (upper : ∀ w, Ω w ≤ C * ((w : ℝ) + 1) ^ k) :
+    Tendsto (fun w : Nat =>
+      (thermalMassAtEnergy conversion kB T (a + b * (w : ℝ) ^ 2) (Ω w) -
+        conversion * (a + b * (w : ℝ) ^ 2)) / (conversion * (a + b * (w : ℝ) ^ 2)))
+      atTop (𝓝 0) := by
+  have correction := polynomial_multiplicity_entropy_negligible (a := a)
+    k Cpos bpos kBnonneg Tnonneg Ω lower upper
+  have relative (energy multiplicity : ℝ) :
+      (thermalMassAtEnergy conversion kB T energy multiplicity - conversion * energy) /
+        (conversion * energy) = -(T * (kB * Real.log multiplicity) / energy) := by
+    unfold thermalMassAtEnergy helmholtz
+    rw [← mul_sub, mul_div_mul_left _ _ calibrated]
+    rw [show energy - T * (kB * Real.log multiplicity) - energy =
+      -(T * (kB * Real.log multiplicity)) by ring, neg_div]
+  simpa only [relative, neg_zero] using correction.neg
+
+/-- Specialization to the original integral quanta and microstate counts. -/
+theorem asymptotic_thermal_mass_equivalence
+    (k a b : Nat) {C kB T conversion : ℝ} (Cpos : 0 < C) (bpos : 0 < b)
+    (kBnonneg : 0 ≤ kB) (Tnonneg : 0 ≤ T) (calibrated : conversion ≠ 0)
+    (Ω : Nat → Nat) (lower : ∀ w, 1 ≤ Ω w)
+    (upper : ∀ w, (Ω w : ℝ) ≤ C * ((w : ℝ) + 1) ^ k) :
+    Tendsto (fun w : Nat =>
+      (thermalMass conversion kB T (a + b * w ^ 2) (Ω w) -
+        conversion * ((a + b * w ^ 2 : Nat) : ℝ)) / (conversion * ((a + b * w ^ 2 : Nat) : ℝ)))
+      atTop (𝓝 0) := by
+  have bReal : (0 : ℝ) < b := by exact_mod_cast bpos
+  have lowerReal (w : Nat) : (1 : ℝ) ≤ Ω w := by exact_mod_cast lower w
+  simpa only [thermalMass, thermalMassAtEnergy, configurationalEntropy, Nat.cast_add, Nat.cast_mul,
+    Nat.cast_pow] using asymptotic_thermodynamic_equivalence (a := (a : ℝ))
+      k Cpos bReal kBnonneg Tnonneg calibrated (fun w => (Ω w : ℝ)) lowerReal upper
+
+end QBDMathlib.Ch07
+
+#print axioms QBDMathlib.Ch07.one_state_thermodynamic_equivalence
+#print axioms QBDMathlib.Ch07.thermal_mass_unique_microstate
+#print axioms QBDMathlib.Ch07.thermal_mass_temperature_independent
+#print axioms QBDMathlib.Ch07.asymptotic_thermodynamic_equivalence
+#print axioms QBDMathlib.Ch07.asymptotic_thermal_mass_equivalence
+```
+
+**Verification Summary:**
+
+The machine-checked proofs establish exact one-state free-energy collapse, temperature independence of unique-microstate mass, and asymptotic vanishing of relative entropy corrections under polynomial multiplicity growth. Exponentially degenerate disordered regimes remain outside this thermodynamic module. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying the equivalence claims of **Thermodynamic Equivalence** <Ref id="7.4.3" label="§7.4.3" />.
+
+### 7.4.3.3 Commentary: Thermodynamic Isolation {#7.4.3.3}
 
 :::info[**Decoupling of Particle Mass from Vacuum Thermal Fluctuations**]
 :::
@@ -2113,7 +3461,59 @@ $$
 
 Q.E.D.
 
-### 7.4.4.2 Commentary: Complexity Additivity {#7.4.4.2}
+### 7.4.4.2 Type-Theoretic Validation via Lean 4 Core {#7.4.4.2}
+
+:::note[**Lean 4 Encoding of Base Mass Linear Scaling via Additive Crossing Resources**]
+:::
+
+Type-theoretic certification of the additive excess crossing resources and isolated ribbon quanta sums established in **Base Mass Linear Scaling** <Ref id="7.4.4" label="§7.4.4" /> proceeds via the following verification strategy:
+
+1.  **Model:** Artin braid words, minimal-crossing positive words, linear crossing-quanta counts, and quadratic torsional quanta sums represent isolated constituent ribbon resources.
+2.  **Certified Claims:** The module certifies exact additivity of baseline-subtracted crossing resources under word concatenation, exact minimal-crossing resource additivity for positive braid words, and the isolated ribbon quanta decomposition combining crossing and torsional contributions in **Base Mass Linear Scaling** <Ref id="7.4.4.1" label="§7.4.4.1" />.
+3.  **Scope Boundary:** This Core module certifies discrete integer resource additivity prior to shared-cycle registration. Real-valued mass calibration and shared-cycle deductions are certified in subsequent modules.
+
+```lean
+import QBD.Ch07.Defs
+import QBD.Ch06.L6_3_4_LinearScalingOfCrossings
+import QBD.Ch06.L6_3_5_QuadraticScalingOfTorsion
+
+open QBD.Ch06
+
+namespace QBD.Ch07
+
+/-- Independent crossing constructions add their baseline-subtracted costs. -/
+theorem crossing_resource_additivity (unitCost baseline : Nat) (a b : BraidWord n) :
+    crossingQuanta unitCost baseline (a ++ b) =
+      baseline + CrossingComplexity unitCost a.length + CrossingComplexity unitCost b.length := by
+  rw [linear_scaling_of_crossings, List.length_append]
+  simp [CrossingComplexity, Nat.mul_add, Nat.add_assoc]
+
+theorem minimal_positive_crossing_resources (unitCost baseline : Nat) {a b : BraidWord n}
+    (pa : IsPositiveWord a) (pb : IsPositiveWord b) :
+    IsMinimalCrossingDiagram (a ++ b) ∧
+      crossingQuanta unitCost baseline (a ++ b) - baseline =
+        CrossingComplexity unitCost a.length + CrossingComplexity unitCost b.length := by
+  refine ⟨(positive_append_minimal pa pb).1, ?_⟩
+  rw [crossing_resource_additivity, Nat.add_assoc, Nat.add_sub_cancel_left]
+
+theorem isolated_ribbon_quanta (crossingUnit torsionUnit baseline : Nat)
+    (word : BraidWord n) (twist : Int) :
+    crossingQuanta crossingUnit baseline word - baseline + torsionQuanta torsionUnit twist.natAbs =
+      CrossingComplexity crossingUnit word.length + TorsionalComplexity torsionUnit twist := by
+  rw [linear_scaling_of_crossings, Nat.add_sub_cancel_left, torsion_quanta_eq_complexity]
+
+end QBD.Ch07
+
+#print axioms QBD.Ch07.crossing_resource_additivity
+#print axioms QBD.Ch07.minimal_positive_crossing_resources
+#print axioms QBD.Ch07.isolated_ribbon_quanta
+```
+
+**Verification Summary:**
+
+The machine-checked proofs confirm exact additivity of baseline-subtracted crossing resources, minimal-crossing additivity on positive words, and the isolated ribbon quanta decomposition. Real mass calibration and shared-cycle efficiency savings are certified separately. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the linear-scaling claims of **Base Mass Linear Scaling** <Ref id="7.4.4" label="§7.4.4" />.
+
+### 7.4.4.3 Commentary: Complexity Additivity {#7.4.4.3}
 
 :::info[**Quantization of Mass into Discrete Topological Steps**]
 :::
@@ -2192,7 +3592,55 @@ Thus $\boxed{m_u-m_d=0}$ for this contribution to the topological mass.
 
 Q.E.D.
 
-### 7.4.5.2 Commentary: Isospin Symmetry {#7.4.5.2}
+### 7.4.5.2 Type-Theoretic Validation via Lean 4 Core {#7.4.5.2}
+
+:::note[**Lean 4 Encoding of Integer Geometric Efficiency via Registered Cycle Deduplication**]
+:::
+
+Type-theoretic certification of the registered cycle-sharing balance and integer geometric efficiency established in **Integer Geometric Efficiency** <Ref id="7.4.5" label="§7.4.5" /> proceeds via the following verification strategy:
+
+1.  **Model:** Duplicate-free registered cycle supports partitioned into private ribbon cycles and pairwise-shared cycles represent exact combinatorial deduplication of overlapping 3-cycles.
+2.  **Certified Claims:** The module certifies that the sum of isolated ribbon cycle counts equals the combined registered cycle count plus the number of pairwise-shared cycles, proves exact integer geometric efficiency savings, and exhibits the unit saving of one quantum when two twists share a single registered cycle in **Integer Geometric Efficiency** <Ref id="7.4.5.1" label="§7.4.5.1" />.
+3.  **Scope Boundary:** The sharing identity assumes pairwise-registered cycle supports without triple-counted overlaps. Physical mass-energy calibration of individual 3-cycles remains outside this combinatorial Core certificate.
+
+```lean
+import QBD.Ch07.Defs
+
+namespace QBD.Ch07
+
+/-- Isolated accounting counts each shared cycle twice, while registration counts it once. -/
+theorem registered_sharing_balance (s : RegisteredSupport Cycle) :
+    informationalInertia s.combined + s.savings =
+      (s.isolated 0).length + (s.isolated 1).length + (s.isolated 2).length := by
+  simp [informationalInertia, RegisteredSupport.combined, RegisteredSupport.isolated,
+    RegisteredSupport.savings]
+  omega
+
+theorem integer_geometric_efficiency (s : RegisteredSupport Cycle) :
+    informationalInertia s.combined =
+      (s.isolated 0).length + (s.isolated 1).length + (s.isolated 2).length - s.savings := by
+  have h := registered_sharing_balance s
+  omega
+
+/-- A single registered quantum supporting two isolated unit twists saves one quantum. -/
+theorem unit_shared_saving (cycle : Cycle) :
+    let s : RegisteredSupport Cycle := ⟨[], [], [], [cycle], [], [], by simp⟩
+    (s.isolated 0).length = 1 ∧ (s.isolated 1).length = 1 ∧
+      informationalInertia s.combined = 1 ∧ s.savings = 1 :=
+  ⟨rfl, rfl, rfl, rfl⟩
+
+end QBD.Ch07
+
+#print axioms QBD.Ch07.registered_sharing_balance
+#print axioms QBD.Ch07.integer_geometric_efficiency
+#print axioms QBD.Ch07.unit_shared_saving
+```
+
+**Verification Summary:**
+
+The machine-checked proofs establish the exact balance between isolated ribbon counts, combined registered counts, and pairwise-shared cycle savings, together with the unit single-cycle sharing witness. Physical mass calibration of geometric quanta remains outside this combinatorial Core module. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the efficiency claims of **Integer Geometric Efficiency** <Ref id="7.4.5" label="§7.4.5" />.
+
+### 7.4.5.3 Commentary: Isospin Symmetry {#7.4.5.3}
 
 :::info[**Modeled isospin degeneracy via a shared support quantum**]
 :::
@@ -2360,6 +3808,85 @@ Electron    (-1, -1, -1)       3           0.511          0.511  0.00
 **Conclusion:**
 With the mass scale anchored to the electron ($\kappa_m \approx 0.170\,\mathrm{MeV}$ at $N_3 = 3$), the zero-baseline unit-writhe formulas yield $0.170\,\mathrm{MeV}$ for both $u$ and $d$ ($N_3 = 1$), deviating by $92.26\%$ and $96.38\%$ from the supplied $2\,\mathrm{GeV}$ reference values ($2.200\,\mathrm{MeV}$ and $4.700\,\mathrm{MeV}$). Across the assigned higher-generation benchmark integers $(14, 24, 62, 59, 157, 712)$, the resulting quadratic counts produce relative deviations from $0.11\%$ ($\tau$) to $5.21\%$ ($\mu$). These data validate the algebraic cost evaluation and zeroth-order light-quark degeneracy established in the derivation (**Topological Mass Functional** <Ref id="7.4.6" label="§7.4.6" />).
 
+### 7.4.6.2 Type-Theoretic Validation via Lean 4 and Mathlib {#7.4.6.2}
+
+:::note[**Lean 4 Encoding of Topological Mass Functional via Registered Quantization and Ratio Invariance**]
+:::
+
+Type-theoretic certification of the formal assembly combining thermodynamic equivalence, linear base scaling, integer shared-cycle efficiency, and calibration-independent mass ratios in **Topological Mass Functional** <Ref id="7.4.2" label="§7.4.2" /> proceeds via the following verification strategy:
+
+1.  **Model:** The assembly module imports the certified thermodynamic-equivalence, base-scaling, and registered-efficiency modules alongside real mass-conversion coefficients and dimensionless mass ratios.
+2.  **Certified Claims:** The module certifies real linear base-mass scaling, the exact registered topological mass formula equating combined mass to isolated ribbon mass minus shared-cycle savings, integer quantization of registered mass in units of the conversion scale, and cancellation of any common nonzero calibration from dimensionless mass ratios in **Topological Mass Functional** <Ref id="7.4.6" label="§7.4.6" />.
+3.  **Scope Boundary:** The formula assumes one logical microstate, a pairwise-registered cycle realization, and a supplied conversion constant. Physical particle mass calibration and radiative loop corrections remain outside this formal assembly.
+
+```lean
+import QBDMathlib.Ch07.L7_4_3_ThermodynamicEquivalence
+import QBD.Ch07.L7_4_4_BaseMassLinearScaling
+import QBD.Ch07.L7_4_5_IntegerGeometricEfficiency
+import QBDMathlib.Ch06.T6_3_3_TopologicalMass
+
+open QBD.Ch07
+
+namespace QBDMathlib.Ch07
+
+theorem base_mass_linear_scaling (conversion : ℝ) (unitCost baseline : Nat)
+    (word : QBD.Ch06.BraidWord n) :
+    massFromQuanta conversion (QBD.Ch06.crossingQuanta unitCost baseline word - baseline) =
+      (conversion * unitCost) * word.length := by
+  rw [QBD.Ch06.linear_scaling_of_crossings, Nat.add_sub_cancel_left]
+  simp [massFromQuanta, QBD.Ch06.CrossingComplexity, Nat.cast_mul, mul_assoc]
+
+/-- The support registration supplies the shared-cycle count. Isolated
+supports are realized by crossing costs and twist interactions for each ribbon. -/
+theorem topological_mass_functional {Cycle : Type} (support : RegisteredSupport Cycle)
+    (b : QBD.Ch06.TripartiteBraid) (diagram : Fin 3 → QBD.Ch06.BraidWord n)
+    (crossingUnit torsionUnit baseline : Nat) (conversion boltzmann temperature : ℝ)
+    (realizes : ∀ i, (support.isolated i).length =
+      QBD.Ch06.crossingQuanta crossingUnit baseline (diagram i) - baseline +
+      QBD.Ch06.torsionQuanta torsionUnit (b.twist i).natAbs) :
+    let cost := fun i =>
+      QBD.Ch06.CrossingComplexity crossingUnit (diagram i).length +
+      QBD.Ch06.TorsionalComplexity torsionUnit (b.twist i)
+    thermalMass conversion boltzmann temperature (informationalInertia support.combined) 1 =
+      conversion * ((cost 0 : ℝ) + (cost 1 : ℝ) + (cost 2 : ℝ) - support.savings) := by
+  dsimp only
+  rw [thermal_mass_unique_microstate, massFromQuanta]
+  have balance := registered_sharing_balance support
+  have isolated (i : Fin 3) := (realizes i).trans
+    (isolated_ribbon_quanta crossingUnit torsionUnit baseline (diagram i) (b.twist i))
+  rw [isolated 0, isolated 1, isolated 2] at balance
+  have cast := congrArg (fun x : Nat => (x : ℝ)) balance
+  push_cast at cast
+  congr 1
+  push_cast
+  linarith
+
+theorem registered_mass_quantized {Cycle : Type} (support : RegisteredSupport Cycle)
+    (conversion boltzmann temperature : ℝ) :
+    ∃ count : Nat,
+      thermalMass conversion boltzmann temperature (informationalInertia support.combined) 1 =
+        conversion * count :=
+  ⟨_, thermal_mass_unique_microstate conversion boltzmann temperature _⟩
+
+/-- A common nonzero calibration cancels from the dimensionless mass ratio. -/
+theorem mass_ratio_calibration_independent {conversion : ℝ} (calibrated : conversion ≠ 0)
+    (q₁ q₂ : Nat) :
+    massFromQuanta conversion q₁ / massFromQuanta conversion q₂ = (q₁ : ℝ) / (q₂ : ℝ) := by
+  unfold massFromQuanta
+  exact mul_div_mul_left _ _ calibrated
+
+end QBDMathlib.Ch07
+
+#print axioms QBDMathlib.Ch07.base_mass_linear_scaling
+#print axioms QBDMathlib.Ch07.topological_mass_functional
+#print axioms QBDMathlib.Ch07.registered_mass_quantized
+#print axioms QBDMathlib.Ch07.mass_ratio_calibration_independent
+```
+
+**Verification Summary:**
+
+The machine-checked proofs establish linear base-mass scaling, the exact registered topological mass formula with shared-cycle savings, integer quantization in conversion units, and calibration independence of dimensionless mass ratios. Empirical mass calibration and radiative corrections remain outside this formal assembly. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying **Topological Mass Functional** <Ref id="7.4.6" label="§7.4.6" />.
+
 ---
 
 ### 7.4.Z Implications and Synthesis {#7.4.Z}
@@ -2427,7 +3954,7 @@ The charge construction fixes a global phase action on the specified sectors. A 
 | $C(\boldsymbol{w})$ | Topological Complexity (Sum of absolute writhes) | [§7.3.8.1](/monograph/players/topology/7.3/#7.3.8.1) |
 | $Q_d, Q_u$ | Charge of down quark ($-1/3$), up quark ($+2/3$) | [§7.3.9.1](/monograph/players/topology/7.3/#7.3.9.1) |
 | $k$ | Charge normalization constant ($1/3$) | [§7.3.10](/monograph/players/topology/7.3/#7.3.10) |
-| $Y$ | Hypercharge | [§7.3.10.2](/monograph/players/topology/7.3/#7.3.10.2) |
+| $Y$ | Hypercharge | [§7.3.10.3](/monograph/players/topology/7.3/#7.3.10.3) |
 | $m$ | Topological Mass (Informational Inertia) | [§7.4.1](/monograph/players/topology/7.4/#7.4.1) |
 | $\kappa_m$ | Modeled mass per quantum ($\approx 0.170$ MeV) | [§7.4.2](/monograph/players/topology/7.4/#7.4.2) |
 | $U(\beta)$ | Internal Energy of fixed braid configuration $\beta$ | [§7.4.3.1](/monograph/players/topology/7.4/#7.4.3.1) |

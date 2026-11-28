@@ -1,0 +1,5 @@
+'QBDMathlib.Ch06.architectural_stability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch06.escape_channel_growth_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch06.summed_wkb_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch06.repeated_attempts_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch06.unwinding_edit_escape_probability' depends on axioms: [propext, Classical.choice, Quot.sound]

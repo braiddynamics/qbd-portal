@@ -1,0 +1,3 @@
+'QBDMathlib.Ch08.quadrature_generation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch08.diagonal_generation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch08.adjacent_quadrature_mem' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,3 @@
+'QBDMathlib.Ch08.coordinate_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch08.coordinate_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch08.basis_independence' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,4 @@
+'QBDMathlib.Ch08.topological_yukawa_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch08.calibrated_yukawa_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch08.yukawa_strictMono_quanta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch08.yukawa_ratio_double_scale_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -10,3 +10,6 @@ import QBDMathlib.Ch03.L3_3_8_MeasureUnionAndTail
 import QBDMathlib.Ch03.L3_5_HilbertExtension
 import QBDMathlib.Ch04
 import QBDMathlib.Ch05
+import QBDMathlib.Ch06
+import QBDMathlib.Ch07
+import QBDMathlib.Ch08

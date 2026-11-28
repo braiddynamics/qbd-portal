@@ -1,0 +1,4 @@
+'QBDMathlib.Ch06.topological_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch06.distinct_twist_pairs_choose' depends on axioms: [propext]
+'QBDMathlib.Ch06.twist_pair_choose_balance' depends on axioms: [propext, Quot.sound]
+'QBDMathlib.Ch06.positive_word_mass_asymptotic' depends on axioms: [propext, Classical.choice, Quot.sound]

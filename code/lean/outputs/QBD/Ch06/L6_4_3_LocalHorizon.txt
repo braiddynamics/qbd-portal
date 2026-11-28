@@ -1,0 +1,2 @@
+'QBD.Ch06.local_horizon' depends on axioms: [propext, Quot.sound]
+'QBD.Ch06.frozen_proposal_within_two_steps' depends on axioms: [propext]

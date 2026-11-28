@@ -1,0 +1,4 @@
+'QBD.Ch08.ArtinAssignment.eval_equiv' depends on axioms: [propext]
+'QBD.Ch08.ArtinAssignment.represent_mul' depends on axioms: [propext, Quot.sound]
+'QBD.Ch08.ArtinAssignment.represent_generator' depends on axioms: [propext]
+'QBD.Ch08.braid_group_isomorphism_onto_image' depends on axioms: [propext]

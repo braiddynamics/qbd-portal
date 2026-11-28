@@ -1,0 +1,2 @@
+'QBD.Ch08.yang_baxter' depends on axioms: [Quot.sound]
+'QBD.Ch08.yang_baxter_on_image' depends on axioms: [propext]

@@ -1,0 +1,4 @@
+'QBDMathlib.Ch08.dimensionful_vev_scaling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch08.geometricReservoir_strictMono_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch08.geometricReservoir_hasDerivAt_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch08.geometricReservoir_density_elasticity' depends on axioms: [propext, Classical.choice, Quot.sound]

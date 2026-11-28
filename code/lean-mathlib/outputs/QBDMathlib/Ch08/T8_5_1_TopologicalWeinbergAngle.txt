@@ -1,0 +1,5 @@
+'QBDMathlib.Ch08.topological_weinberg_angle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch08.closure_weinberg_angle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch08.matched_electroweak_mixing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch08.electroweak_mixing_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch08.electroweak_mixing_from_matched_channels' depends on axioms: [propext, Classical.choice, Quot.sound]

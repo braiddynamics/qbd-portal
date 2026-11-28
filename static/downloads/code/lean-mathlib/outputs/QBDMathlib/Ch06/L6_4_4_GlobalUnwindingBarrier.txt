@@ -1,0 +1,5 @@
+'QBDMathlib.Ch06.traversal_step_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch06.global_unwinding_barrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch06.thermal_peak_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch06.logarithmic_horizon_below_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch06.unwinding_edit_path_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,4 @@
+'QBDMathlib.Ch08.local_state_space_multiplier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch08.local_channel_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch08.local_state_space_multiplier_from_su2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch08.weak_channel_count_from_su2' depends on axioms: [propext, Classical.choice, Quot.sound]

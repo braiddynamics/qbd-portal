@@ -1,0 +1,2 @@
+'QBD.Ch08.mirror_reverses_chirality' depends on axioms: [propext, Quot.sound]
+'QBD.Ch08.mirror_negates_writhe' depends on axioms: [propext, Quot.sound]

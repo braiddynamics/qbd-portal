@@ -1,0 +1,2 @@
+'QBD.Ch08.mirror_puc_violation' does not depend on any axioms
+'QBD.Ch08.full_orientation_reversal_preserves_puc' does not depend on any axioms

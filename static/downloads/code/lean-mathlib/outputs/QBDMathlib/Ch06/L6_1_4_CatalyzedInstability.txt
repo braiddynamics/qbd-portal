@@ -1,0 +1,2 @@
+'QBDMathlib.Ch06.catalyzed_instability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch06.catalytic_component_dominates_baseline' depends on axioms: [propext, Classical.choice, Quot.sound]

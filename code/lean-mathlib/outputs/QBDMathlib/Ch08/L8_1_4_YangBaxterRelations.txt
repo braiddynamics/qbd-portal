@@ -1,0 +1,2 @@
+'QBDMathlib.Ch08.yang_baxter_matrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch08.exchange_matrices_unitary' depends on axioms: [propext, Classical.choice, Quot.sound]

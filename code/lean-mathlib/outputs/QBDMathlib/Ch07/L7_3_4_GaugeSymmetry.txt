@@ -1,0 +1,5 @@
+'QBDMathlib.Ch07.global_writhe_phase_probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch07.global_writhe_phase_periodic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch07.gauge_symmetry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch07.open_transport_covariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch07.closed_transport_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,5 @@
+'QBDMathlib.Ch08.implicit_density_sensitivity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch08.equilibrium_jacobian_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch08.relative_quadrature_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch08.relative_quadrature_w_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch08.relative_quadrature_vev_density' depends on axioms: [propext, Classical.choice, Quot.sound]

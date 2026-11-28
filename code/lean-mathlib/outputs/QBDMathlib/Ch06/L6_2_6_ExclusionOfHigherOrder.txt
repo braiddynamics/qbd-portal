@@ -1,0 +1,4 @@
+'QBDMathlib.Ch06.boltzmann_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch06.higher_order_suppressed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch06.four_commuting_directions_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch06.connected_higher_order_suppressed' depends on axioms: [propext, Classical.choice, Quot.sound]

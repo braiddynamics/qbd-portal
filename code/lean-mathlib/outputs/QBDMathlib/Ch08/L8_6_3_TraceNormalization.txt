@@ -1,0 +1,3 @@
+'QBDMathlib.Ch08.weak_trace_normalization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch08.raw_color_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch08.color_trace_normalization' depends on axioms: [propext, Classical.choice, Quot.sound]

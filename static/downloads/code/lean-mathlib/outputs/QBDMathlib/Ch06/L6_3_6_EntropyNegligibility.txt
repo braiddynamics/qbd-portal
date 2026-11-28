@@ -1,0 +1,4 @@
+'QBDMathlib.Ch06.entropy_negligibility' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch06.logarithmic_entropy_sublinear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch06.logarithmic_entropy_subquadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch06.polynomial_multiplicity_entropy_negligible' depends on axioms: [propext, Classical.choice, Quot.sound]
