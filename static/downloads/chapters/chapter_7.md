@@ -78,13 +78,13 @@ The proof proceeds via Direct Construction, mapping topological phases under phy
 │
 ├── 7.1.3 Lemma: Unitary Twist Anticommutation
 │   ├── 7.1.3.1 Proof: Unitary Twist Anticommutation
-│   ├── 7.1.3.2 Commentary: Anticommutation Mechanism
-│   └── 7.1.3.3 Diagram: Causal Dirac Sequence
+│   ├── 7.1.3.2 Diagram: Causal Dirac Sequence
+│   └── 7.1.3.3 Commentary: Anticommutation Mechanism
 │
 ├── 7.1.4 Lemma: Exchange-Rotation Equivalence
 │   ├── 7.1.4.1 Proof: Exchange-Rotation Equivalence
-│   ├── 7.1.4.2 Commentary: Exchange-Rotation Identity
-│   └── 7.1.4.3 Diagram: Exchange via Deletion
+│   ├── 7.1.4.2 Diagram: Exchange via Deletion
+│   └── 7.1.4.3 Commentary: Exchange-Rotation Identity
 │
 └── 7.1.5 Proof: Topological Statistics
 ```
@@ -162,16 +162,7 @@ $$
 
 Q.E.D.
 
-### 7.1.3.2 Commentary: Anticommutation Mechanism {#7.1.3.2}
-
-:::info[**Change of spin diagnostic via odd rung overlap**]
-:::
-
-The sign in **Unitary Twist Anticommutation** <Ref id="7.1.3" label="§7.1.3" /> belongs to the rung observable. Within the stated encoding, a half-twist swaps the rail label and crosses the two eigenvalue sectors of that observable. Repeated flips must be counted modulo two because two Pauli flips on the same edge cancel. The edge-word calculation is valid for any two words implementing the same rail exchange through the specified correspondence.
-
-Applying the half-twist twice restores the rung eigenvalue. Multiplying the twist unitary by any scalar phase leaves its conjugation of the rung observable unchanged, so that conjugation cannot fix the phase of the squared unitary. The physical rotation phase and the action on a pair of defects use the separate representation bridge described in **Exchange-Rotation Equivalence** <Ref id="7.1.4" label="§7.1.4" />. Establishing the encoded rail and rung correspondence for microscopic graph rewrites remains part of realizing this argument on a physical ribbon.
-
-### 7.1.3.3 Diagram: Causal Dirac Sequence {#7.1.3.3}
+### 7.1.3.2 Diagram: Causal Dirac Sequence {#7.1.3.2}
 
 :::note[**Visual Demonstration of Phase Accumulation through Causal Ordering**]
 :::
@@ -220,6 +211,15 @@ Time flows downward ($t_L$ increases).
     Result: Second 2π rotation applies second -1 phase.
     Total Phase: +1 (Bosonic/Restored).
 ```
+
+### 7.1.3.3 Commentary: Anticommutation Mechanism {#7.1.3.3}
+
+:::info[**Change of spin diagnostic via odd rung overlap**]
+:::
+
+The sign in **Unitary Twist Anticommutation** <Ref id="7.1.3" label="§7.1.3" /> belongs to the rung observable. Within the stated encoding, a half-twist swaps the rail label and crosses the two eigenvalue sectors of that observable. Repeated flips must be counted modulo two because two Pauli flips on the same edge cancel. The edge-word calculation is valid for any two words implementing the same rail exchange through the specified correspondence.
+
+Applying the half-twist twice restores the rung eigenvalue. Multiplying the twist unitary by any scalar phase leaves its conjugation of the rung observable unchanged, so that conjugation cannot fix the phase of the squared unitary. The physical rotation phase and the action on a pair of defects use the separate representation bridge described in **Exchange-Rotation Equivalence** <Ref id="7.1.4" label="§7.1.4" />. Establishing the encoded rail and rung correspondence for microscopic graph rewrites remains part of realizing this argument on a physical ribbon.
 
 ---
 
@@ -297,16 +297,7 @@ Thus $\hat P_{12}|\psi\rangle=-S_{12}|\psi\rangle$ for $|\psi\rangle\in\mathcal 
 
 Q.E.D.
 
-### 7.1.4.2 Commentary: Exchange-Rotation Identity {#7.1.4.2}
-
-:::info[**Single-Ribbon Parity and Framed Two-Ribbon Exchange**]
-:::
-
-A single half-twist reverses the stabilizer of its ribbon (**Unitary Twist Anticommutation** <Ref id="7.1.3.1" label="§7.1.3.1" />). The two conjugations in the proof interchange and invert the individual parity labels, sending the joint negative sector to the joint positive sector. The product parity survives both sign changes. Its invariance describes the product eigenspace, which contains both joint sectors.
-
-The exchange phase is measured relative to the comparison of the initial and exchanged labels. The Dirac belt-trick interpretation supplies the representation premise that the framed exchange, compared in those labels, acts as a full spinor rotation. The spinor calculation gives its sign. A microscopic realization of that premise requires identifying the framed graph rewrite path and its action on the encoded sector. The parity-conjugating operator and the represented exchange consequently play separate roles in this argument.
-
-### 7.1.4.3 Diagram: Exchange via Deletion {#7.1.4.3}
+### 7.1.4.2 Diagram: Exchange via Deletion {#7.1.4.2}
 
 :::note[**Visualization of Topological Transformation from Exchange to Rotation**]
 :::
@@ -367,6 +358,15 @@ STATE 3: THE SHIFT (Adding New Rung)
          |
      Ribbon 2 (Straight)
 ```
+
+### 7.1.4.3 Commentary: Exchange-Rotation Identity {#7.1.4.3}
+
+:::info[**Single-Ribbon Parity and Framed Two-Ribbon Exchange**]
+:::
+
+A single half-twist reverses the stabilizer of its ribbon (**Unitary Twist Anticommutation** <Ref id="7.1.3.1" label="§7.1.3.1" />). The two conjugations in the proof interchange and invert the individual parity labels, sending the joint negative sector to the joint positive sector. The product parity survives both sign changes. Its invariance describes the product eigenspace, which contains both joint sectors.
+
+The exchange phase is measured relative to the comparison of the initial and exchanged labels. The Dirac belt-trick interpretation supplies the representation premise that the framed exchange, compared in those labels, acts as a full spinor rotation. The spinor calculation gives its sign. A microscopic realization of that premise requires identifying the framed graph rewrite path and its action on the encoded sector. The parity-conjugating operator and the represented exchange consequently play separate roles in this argument.
 
 ---
 
@@ -484,8 +484,8 @@ The proof proceeds via Contradiction, assuming that two fermions can occupy the 
 │
 ├── 7.2.3 Lemma: Forbidden Occupancy
 │   ├── 7.2.3.1 Proof: Forbidden Occupancy
-│   ├── 7.2.3.2 Commentary: Exclusion Barrier
-│   └── 7.2.3.3 Diagram: Exclusion Barrier
+│   ├── 7.2.3.2 Diagram: Exclusion Barrier
+│   └── 7.2.3.3 Commentary: Exclusion Barrier
 │
 └── 7.2.4 Proof: Pauli Exclusion Principle
 ```
@@ -651,16 +651,7 @@ $$
 
 Q.E.D.
 
-### 7.2.3.2 Commentary: Exclusion Barrier {#7.2.3.2}
-
-:::info[**Kinematic exclusion via the reciprocal-edge constraint**]
-:::
-
-In the mode encoding used by **Forbidden Occupancy** <Ref id="7.2.3" label="§7.2.3" />, occupation is counted on two specified directed edge slots. The binary state principle already prevents placing two occupation units in a single slot. The two-slot projector then removes the sole remaining basis pattern with local occupation number two. The vanishing projected norm describes an exact constraint in that encoding and gives a graph-level instance of an exclusion mechanism.
-
-A physical Pauli statement also needs an encoding of the complete one-particle mode, including its internal labels, that maps a repeated occupation to this forbidden sector. Alternative ribbon supports or paths through extra vertices are outside the specified two-slot model. The half-twist operation of **Unitary Twist Anticommutation** <Ref id="7.1.3" label="§7.1.3" /> is a framing operation, so applying it twice alone supplies no double-occupation encoding.
-
-### 7.2.3.3 Diagram: Exclusion Barrier {#7.2.3.3}
+### 7.2.3.2 Diagram: Exclusion Barrier {#7.2.3.2}
 
 :::note[**Phase Diagram Illustrating Energetic Prohibition of Dual Occupancy via Topological Projectors**]
 :::
@@ -697,6 +688,15 @@ Energy ($E$) vs. Number of Particles ($n$) in local state.
       Projector P_cycle annihilates state ($\sigma=0$).
       Result: Probability = 0.
 ```
+
+### 7.2.3.3 Commentary: Exclusion Barrier {#7.2.3.3}
+
+:::info[**Kinematic exclusion via the reciprocal-edge constraint**]
+:::
+
+In the mode encoding used by **Forbidden Occupancy** <Ref id="7.2.3" label="§7.2.3" />, occupation is counted on two specified directed edge slots. The binary state principle already prevents placing two occupation units in a single slot. The two-slot projector then removes the sole remaining basis pattern with local occupation number two. The vanishing projected norm describes an exact constraint in that encoding and gives a graph-level instance of an exclusion mechanism.
+
+A physical Pauli statement also needs an encoding of the complete one-particle mode, including its internal labels, that maps a repeated occupation to this forbidden sector. Alternative ribbon supports or paths through extra vertices are outside the specified two-slot model. The half-twist operation of **Unitary Twist Anticommutation** <Ref id="7.1.3" label="§7.1.3" /> is a framing operation, so applying it twice alone supplies no double-occupation encoding.
 
 ---
 
@@ -874,8 +874,8 @@ The proof proceeds by construction, assembling the supporting results in their s
 │
 ├── 7.3.9 Lemma: Quark Charge Solutions
 │   ├── 7.3.9.1 Proof: Quark Charge Solutions
-│   ├── 7.3.9.2 Commentary: Fractional Charge Origin
-│   └── 7.3.9.3 Diagram: Fermion Writhe Topology
+│   ├── 7.3.9.2 Diagram: Fermion Writhe Topology
+│   └── 7.3.9.3 Commentary: Fractional Charge Origin
 │
 ├── 7.3.10 Lemma: Charge Normalization
 │   ├── 7.3.10.1 Proof: Charge Normalization
@@ -1617,16 +1617,7 @@ $$
 
 Q.E.D.
 
-### 7.3.9.2 Commentary: Fractional Charge Origin {#7.3.9.2}
-
-:::info[**Fractional charge assignments via selected permutation orbits**]
-:::
-
-The two selections in **Quark Charge Solutions** <Ref id="7.3.9" label="§7.3.9" /> keep the total writhe fixed before minimizing complexity. The cap selects the distributed up pattern among tied minima of the unrestricted linear count. Within the mass model, a separate sharing mechanism can distinguish the distributed and concentrated configurations if the shared cycle is admitted (**Integer Geometric Efficiency** <Ref id="7.4.5" label="§7.4.5" />).
-
-Permutation asymmetry alone allows other orbit sizes and charges. The three distinct coordinates of $(1,-1,0)$ give an orbit of six elements and an integer total charge of zero. The selected orbits have three elements and the stated fractional charges. Their identification with physical color triplets requires the separate representation on the ribbon states. The enumeration fixes the charges of the selected labels and leaves the microscopic sector and stability selection to that physical model.
-
-### 7.3.9.3 Diagram: Fermion Writhe Topology {#7.3.9.3}
+### 7.3.9.2 Diagram: Fermion Writhe Topology {#7.3.9.2}
 
 :::note[**Visual Taxonomy of Writhe Configurations via First-Generation Fermions**]
 :::
@@ -1662,6 +1653,15 @@ Legend: | = Straight (w=0), X = Half-Twist (w=±1)
    Writhe: (+1, +1, 0) -> Total w=+2 -> Q=+2/3
    Note: Parallel twists (++, low friction) = Attractive = Stable.
 ```
+
+### 7.3.9.3 Commentary: Fractional Charge Origin {#7.3.9.3}
+
+:::info[**Fractional charge assignments via selected permutation orbits**]
+:::
+
+The two selections in **Quark Charge Solutions** <Ref id="7.3.9" label="§7.3.9" /> keep the total writhe fixed before minimizing complexity. The cap selects the distributed up pattern among tied minima of the unrestricted linear count. Within the mass model, a separate sharing mechanism can distinguish the distributed and concentrated configurations if the shared cycle is admitted (**Integer Geometric Efficiency** <Ref id="7.4.5" label="§7.4.5" />).
+
+Permutation asymmetry alone allows other orbit sizes and charges. The three distinct coordinates of $(1,-1,0)$ give an orbit of six elements and an integer total charge of zero. The selected orbits have three elements and the stated fractional charges. Their identification with physical color triplets requires the separate representation on the ribbon states. The enumeration fixes the charges of the selected labels and leaves the microscopic sector and stability selection to that physical model.
 
 ---
 

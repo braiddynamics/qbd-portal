@@ -1155,16 +1155,7 @@ The **Tripartite Braid**, denoted as $\beta_3$, is defined strictly as a prime t
 3.  **Algebraic Generation:** The configuration generates the non-abelian Braid Group on three strands, denoted $B_3$, which satisfies the Yang-Baxter equation $b_1 b_2 b_1 = b_2 b_1 b_2$ and embeds the Special Unitary algebra $\mathfrak{su}(3)$ via three-dimensional fundamental representations.
 4.  **Logical Protection:** The configuration occupies a protected logical subspace within the Quantum Error-Correcting Code codespace $\mathcal{C}$ **Generalized Stabilizer Formulation** <Ref id="3.5.1" label="§3.5.1" />, characterized by the enforcement of $+1$ eigenvalues for the Geometric Stabilizers $K_{\text{geom}} = ZZZ$ **Hard Constraint Validity**.
 
-### 6.2.1.1 Commentary: Tripartite Necessity {#6.2.1.1}
-
-:::info[**Selection of the Three-Ribbon Braid through Stability Optimization**]
-:::
-
-The **Tripartite Braid** <Ref id="6.2.1" label="§6.2.1" /> identifies the tripartite braid as the unique solution to the optimization problem posed by the vacuum's constraints: it maximizes stability while minimizing complexity. The derivation rests on excluding all simpler forms. A single ribbon, while capable of twisting, lacks the mutual support required for permanence; local moves can convert its twist into a loop and excise it. A system of two ribbons forms a link, yet its algebraic structure remains Abelian; the generators of the braid group $B_2$ commute, rendering it incapable of supporting the non-linear, self-interacting gauge fields characteristic of the strong nuclear force.
-
-The three-ribbon braid represents the first threshold of true complexity. It forms a structure where the stability of each strand depends on the presence of the others, creating a collective lock analogous to the Borromean rings. Furthermore, the braid group $B_3$ generates a non-Abelian algebra, mapping directly to the $SU(3)$ symmetry required for color charge. This form emerges as the "atom" of topology, the simplest possible knot that exhibits both the physical robustness to survive vacuum fluctuations and the algebraic richness to support non-trivial interactions. Nature selects the tripartite form not through arbitrary design, but because it constitutes the lowest-energy configuration that satisfies the dual requirements of existence (stability) and interaction (non-Abelian charge).
-
-### 6.2.1.2 Diagram: Prime Braid Diagram {#6.2.1.2}
+### 6.2.1.1 Diagram: Prime Braid Diagram {#6.2.1.1}
 
 :::note[**Visual Representation of the Tripartite Knot Structure as Algebraic Generators**]
 :::
@@ -1206,6 +1197,15 @@ The three-ribbon braid represents the first threshold of true complexity. It for
       Minimal Crossing Number C[β]: 3 (for full period)
 ```
 
+### 6.2.1.2 Commentary: Tripartite Necessity {#6.2.1.2}
+
+:::info[**Selection of the Three-Ribbon Braid through Stability Optimization**]
+:::
+
+The **Tripartite Braid** <Ref id="6.2.1" label="§6.2.1" /> identifies the tripartite braid as the unique solution to the optimization problem posed by the vacuum's constraints: it maximizes stability while minimizing complexity. The derivation rests on excluding all simpler forms. A single ribbon, while capable of twisting, lacks the mutual support required for permanence; local moves can convert its twist into a loop and excise it. A system of two ribbons forms a link, yet its algebraic structure remains Abelian; the generators of the braid group $B_2$ commute, rendering it incapable of supporting the non-linear, self-interacting gauge fields characteristic of the strong nuclear force.
+
+The three-ribbon braid represents the first threshold of true complexity. It forms a structure where the stability of each strand depends on the presence of the others, creating a collective lock analogous to the Borromean rings. Furthermore, the braid group $B_3$ generates a non-Abelian algebra, mapping directly to the $SU(3)$ symmetry required for color charge. This form emerges as the "atom" of topology, the simplest possible knot that exhibits both the physical robustness to survive vacuum fluctuations and the algebraic richness to support non-trivial interactions. Nature selects the tripartite form not through arbitrary design, but because it constitutes the lowest-energy configuration that satisfies the dual requirements of existence (stability) and interaction (non-Abelian charge).
+
 ---
 
 ### 6.2.2 Theorem: Tripartite Braid Theorem {#6.2.2}
@@ -1235,13 +1235,13 @@ The proof proceeds by induction, systematically disqualifying alternative geomet
 │
 ├── 6.2.4 Lemma: Exclusion of Single-Ribbon (n=1)
 │   ├── 6.2.4.1 Proof: Exclusion of Single-Ribbon (n=1)
-│   ├── 6.2.4.2 Commentary: Torsional Instability
-│   └── 6.2.4.3 Diagram: Decay of Single Ribbon
+│   ├── 6.2.4.2 Diagram: Decay of Single Ribbon
+│   └── 6.2.4.3 Commentary: Torsional Instability
 │
 ├── 6.2.5 Lemma: Exclusion of Two-Ribbon (n=2)
 │   ├── 6.2.5.1 Proof: Exclusion of Two-Ribbon (n=2)
-│   ├── 6.2.5.2 Commentary: Binary Insufficiency
-│   └── 6.2.5.3 Diagram: Abelian Limit
+│   ├── 6.2.5.2 Diagram: Abelian Limit
+│   └── 6.2.5.3 Commentary: Binary Insufficiency
 │
 ├── 6.2.6 Lemma: Exclusion of Higher Order Configurations (n > 3)
 │   ├── 6.2.6.1 Proof: Exclusion of Higher Order Configurations (n > 3)
@@ -1425,16 +1425,7 @@ $$
 
 Q.E.D.
 
-### 6.2.4.2 Commentary: Torsional Instability {#6.2.4.2}
-
-:::info[**Decomposition of isolated twists via legal local relaxation**]
-:::
-
-The **Exclusion of Single-Ribbon (n=1)** <Ref id="6.2.4" label="§6.2.4" /> separates the absence of inter-strand braiding from the dynamics of framing. The worked cost model assigns two supporting cycles to the first twist and then charges a linear marginal cost for each further twist. The cost therefore decreases when the count decreases. A Type II move lowers the number of marked crossings by cancelling a pair of opposite signs while leaving their net signed contribution unchanged.
-
-For a single ribbon with residual signed twist, the relaxation channel must include an admitted boundary release or another explicitly registered change of framing. In the graph model, such a path must also pass the elementary task legality checks at every step. The contrast with an inter-strand braid is the absence of a mutual braid obstruction, while fixed-boundary framing can still obstruct the proposed release. The same distinction between local errors and protected braid data motivates the comparison with <Cite id="A.56" label="(Kitaev, 2003)" />.
-
-### 6.2.4.3 Diagram: Decay of Single Ribbon {#6.2.4.3}
+### 6.2.4.2 Diagram: Decay of Single Ribbon {#6.2.4.2}
 
 :::note[**Visualization of Twist Decomposition by Local Bubble Removal**]
 :::
@@ -1476,6 +1467,15 @@ THE DECAY OF A SINGLE RIBBON (Type II Move)
            |       |      (Mass = 0)
            |       |
 ```
+
+### 6.2.4.3 Commentary: Torsional Instability {#6.2.4.3}
+
+:::info[**Decomposition of isolated twists via legal local relaxation**]
+:::
+
+The **Exclusion of Single-Ribbon (n=1)** <Ref id="6.2.4" label="§6.2.4" /> separates the absence of inter-strand braiding from the dynamics of framing. The worked cost model assigns two supporting cycles to the first twist and then charges a linear marginal cost for each further twist. The cost therefore decreases when the count decreases. A Type II move lowers the number of marked crossings by cancelling a pair of opposite signs while leaving their net signed contribution unchanged.
+
+For a single ribbon with residual signed twist, the relaxation channel must include an admitted boundary release or another explicitly registered change of framing. In the graph model, such a path must also pass the elementary task legality checks at every step. The contrast with an inter-strand braid is the absence of a mutual braid obstruction, while fixed-boundary framing can still obstruct the proposed release. The same distinction between local errors and protected braid data motivates the comparison with <Cite id="A.56" label="(Kitaev, 2003)" />.
 
 ---
 
@@ -1548,16 +1548,7 @@ Thus the cyclic braid image cannot supply the color Lie algebra.
 
 Q.E.D.
 
-### 6.2.5.2 Commentary: Binary Insufficiency {#6.2.5.2}
-
-:::info[**Color obstruction via the two-strand braid image**]
-:::
-
-The **Exclusion of Two-Ribbon (n=2)** <Ref id="6.2.5" label="§6.2.5" /> applies to a gauge action built solely from a unitary braid image. Every finite-dimensional unitary representation of the cyclic group splits into one-dimensional eigenspaces of the generator. Its image closure can have several commuting phase directions. The obstruction to color is commutativity of the entire closure, independent of the number of these directions.
-
-The nonzero braid powers remain distinct in the abstract group. Their possible relaxation depends on boundary conditions and admitted graph tasks, separately from the color argument. In particular, the adjacent-control construction in **Adjacent Generator Closure** <Ref id="8.2" label="§8.2" /> includes a diagonal control in addition to the swap and yields a non-Abelian algebra at degree two. That construction uses more control data than the cyclic group image addressed here.
-
-### 6.2.5.3 Diagram: Abelian Limit {#6.2.5.3}
+### 6.2.5.2 Diagram: Abelian Limit {#6.2.5.2}
 
 :::note[**Visual Demonstration of Commutativity through Two-Strand Braids**]
 :::
@@ -1587,6 +1578,15 @@ The nonzero braid powers remain distinct in the abstract group. Their possible r
       charges required for the Strong Force (Color).
       Therefore, n=2 is excluded as a fundamental particle candidate.
 ```
+
+### 6.2.5.3 Commentary: Binary Insufficiency {#6.2.5.3}
+
+:::info[**Color obstruction via the two-strand braid image**]
+:::
+
+The **Exclusion of Two-Ribbon (n=2)** <Ref id="6.2.5" label="§6.2.5" /> applies to a gauge action built solely from a unitary braid image. Every finite-dimensional unitary representation of the cyclic group splits into one-dimensional eigenspaces of the generator. Its image closure can have several commuting phase directions. The obstruction to color is commutativity of the entire closure, independent of the number of these directions.
+
+The nonzero braid powers remain distinct in the abstract group. Their possible relaxation depends on boundary conditions and admitted graph tasks, separately from the color argument. In particular, the adjacent-control construction in **Adjacent Generator Closure** <Ref id="8.2" label="§8.2" /> includes a diagonal control in addition to the swap and yields a non-Abelian algebra at degree two. That construction uses more control data than the cyclic group image addressed here.
 
 ---
 
@@ -1881,8 +1881,8 @@ The proof proceeds via Direct Construction, decomposing the topological mass fun
 ├── 6.3.5 Lemma: Quadratic Scaling of Torsion
 │   ├── 6.3.5.1 Proof: Quadratic Scaling of Torsion
 │   ├── 6.3.5.2 Calculation: Torsional Strain Simulation
-│   ├── 6.3.5.3 Commentary: Mass Hierarchy Origin
-│   └── 6.3.5.4 Diagram: Torsional Strain
+│   ├── 6.3.5.3 Diagram: Torsional Strain
+│   └── 6.3.5.4 Commentary: Mass Hierarchy Origin
 │
 ├── 6.3.6 Lemma: Entropy Negligibility
 │   ├── 6.3.6.1 Proof: Entropy Negligibility
@@ -2129,16 +2129,7 @@ Final state (k = 30, w = 15.0):
 **Conclusion:**
 With base cost $N(1)=c=2$ and marginal half-twist increment $N(j+1)-N(j)=\alpha j$ ($\alpha=1$), the cumulative quantum count increases from $N(1)=2$ at $w=0.5$ to $N(20)=192$ at $w=10.0$ and $N(30)=437$ at $w=15.0$, matching the exact closed form $N(2w) = 2w^2 - w + 2$ with maximum discrepancy $0$ across all $30$ steps. At $w=15.0$, the normalized ratio reaches $N/w^2 \approx 1.942222$ and approaches its asymptotic limit $2\alpha = 2.000000$ from below. These results validate the telescoping half-twist recurrence and quadratic leading scaling derived in **Quadratic Scaling of Torsion** <Ref id="6.3.5.1" label="§6.3.5.1" />.
 
-### 6.3.5.3 Commentary: Mass Hierarchy Origin {#6.3.5.3}
-
-:::info[**Torsional Growth via Cumulative Pathfinding Cost**]
-:::
-
-The exact finite count contains a linear correction and the initial cost, matching the two-cycle baseline $N_{\mathrm{strain}}(1)=2$ established earlier (**Exclusion of Single-Ribbon (n=1)** <Ref id="6.2.4.1" label="§6.2.4.1" />). Its quadratic term comes from summing the modeled marginal path cost over the previous twists. The geometrical input is the linear increase of the length penalty with the number already present. The energy conclusion also uses a fixed cost per counted quantum.
-
-The benchmark evaluates this half-twist recurrence directly with baseline $c=2$ and unit marginal factor $\alpha=1$, verifying exact agreement with $N(2w)=2w^2-w+2$ across $k\in\{1,\dots,30\}$ (**Torsional Strain Simulation** <Ref id="6.3.5.2" label="§6.3.5.2" />). Consistent with the torsional term $C_T = 2\alpha w^2 - \alpha w + c_0$ derived subsequently (**Topological Mass** <Ref id="6.3.7" label="§6.3.7" />), the normalized count $N(2w)/w^2$ approaches $2\alpha=2$ asymptotically as the subleading terms decay. Establishing those marginal costs for an evolving ribbon would require control of the available supporting paths at each half-twist.
-
-### 6.3.5.4 Diagram: Torsional Strain {#6.3.5.4}
+### 6.3.5.3 Diagram: Torsional Strain {#6.3.5.3}
 
 :::note[**Visualization of Writhe Energy States resulting from Geometric Deformation**]
 :::
@@ -2174,6 +2165,15 @@ The benchmark evaluates this half-twist recurrence directly with baseline $c=2$ 
       Energy Functional:
       E_total = k_c * (Crossings) + k_t * (Twist_Density)^2
 ```
+
+### 6.3.5.4 Commentary: Mass Hierarchy Origin {#6.3.5.4}
+
+:::info[**Torsional Growth via Cumulative Pathfinding Cost**]
+:::
+
+The exact finite count contains a linear correction and the initial cost, matching the two-cycle baseline $N_{\mathrm{strain}}(1)=2$ established earlier (**Exclusion of Single-Ribbon (n=1)** <Ref id="6.2.4.1" label="§6.2.4.1" />). Its quadratic term comes from summing the modeled marginal path cost over the previous twists. The geometrical input is the linear increase of the length penalty with the number already present. The energy conclusion also uses a fixed cost per counted quantum.
+
+The benchmark evaluates this half-twist recurrence directly with baseline $c=2$ and unit marginal factor $\alpha=1$, verifying exact agreement with $N(2w)=2w^2-w+2$ across $k\in\{1,\dots,30\}$ (**Torsional Strain Simulation** <Ref id="6.3.5.2" label="§6.3.5.2" />). Consistent with the torsional term $C_T = 2\alpha w^2 - \alpha w + c_0$ derived subsequently (**Topological Mass** <Ref id="6.3.7" label="§6.3.7" />), the normalized count $N(2w)/w^2$ approaches $2\alpha=2$ asymptotically as the subleading terms decay. Establishing those marginal costs for an evolving ribbon would require control of the available supporting paths at each half-twist.
 
 ---
 
@@ -2376,8 +2376,8 @@ The proof proceeds via Contradiction, assuming that local operations can untie a
 ├── 6.4.3 Lemma: Local Horizon
 │   ├── 6.4.3.1 Proof: Local Horizon
 │   ├── 6.4.3.2 Calculation: Horizon Simulation
-│   ├── 6.4.3.3 Commentary: Horizon Limit
-│   └── 6.4.3.4 Diagram: Horizon Limit
+│   ├── 6.4.3.3 Diagram: Horizon Limit
+│   └── 6.4.3.4 Commentary: Horizon Limit
 │
 ├── 6.4.4 Lemma: Global Unwinding Barrier
 │   ├── 6.4.4.1 Proof: Global Unwinding Barrier
@@ -2598,16 +2598,7 @@ Final Progress:             2/50
 **Conclusion:**
 The directed comparison reaches the target in 50 steps. With the reported seed, the local walker ends at $2/50$ after 20,000 steps without reaching the exit. Outside visibility and away from the reflecting boundary, its mean step is $(1/3)(+1)+(2/3)(-1)=-1/3$. This finite-run example illustrates the assigned bias. The model still permits escape, since 45 consecutive advances from zero would bring the exit into view and the remaining five steps would be directed. A bound on escape through the modeled paths would require their probabilities and a separate path-count estimate (**Global Unwinding Barrier** <Ref id="6.4.4" label="§6.4.4" />).
 
-### 6.4.3.3 Commentary: Horizon Limit {#6.4.3.3}
-
-:::info[**Separation of support and topology via the reference metric**]
-:::
-
-The **Local Horizon** <Ref id="6.4.3" label="§6.4.3" /> bounds the reach of overlapping supports in a common metric. A graph edit can alter later distances, so a chain estimate needs either a fixed reference metric or separate bounds on support diameters in that reference. The distinction between endpoints changed by a rewrite and sites read by its legality checks is discussed in **Strict Locality** <Ref id="5.5.2" label="§5.5.2" />. A logarithmic horizon, when adopted by the update model, is an input for the radius.
-
-The linking calculation applies to a rewrite with a disjoint deformation of its embedded closed curves. A separate graph-to-embedding check is needed to identify which legal graph edits supply such a deformation. The **Horizon Simulation** <Ref id="6.4.3.2" label="§6.4.3.2" /> illustrates a fixed visibility radius and a prescribed stochastic bias. Its seeded stall is a finite-run result in that model. The metric inequality and linking invariance follow independently from the support and deformation premises.
-
-### 6.4.3.4 Diagram: Horizon Limit {#6.4.3.4}
+### 6.4.3.3 Diagram: Horizon Limit {#6.4.3.3}
 
 :::note[**Visualization via Global Stability illustrating Local Operator Blindness**]
 :::
@@ -2645,6 +2636,15 @@ The linking calculation applies to a rewrite with a disjoint deformation of its 
               It cannot coordinate the O(N) moves to untie it.
               The particle is topologically locked.
 ```
+
+### 6.4.3.4 Commentary: Horizon Limit {#6.4.3.4}
+
+:::info[**Separation of support and topology via the reference metric**]
+:::
+
+The **Local Horizon** <Ref id="6.4.3" label="§6.4.3" /> bounds the reach of overlapping supports in a common metric. A graph edit can alter later distances, so a chain estimate needs either a fixed reference metric or separate bounds on support diameters in that reference. The distinction between endpoints changed by a rewrite and sites read by its legality checks is discussed in **Strict Locality** <Ref id="5.5.2" label="§5.5.2" />. A logarithmic horizon, when adopted by the update model, is an input for the radius.
+
+The linking calculation applies to a rewrite with a disjoint deformation of its embedded closed curves. A separate graph-to-embedding check is needed to identify which legal graph edits supply such a deformation. The **Horizon Simulation** <Ref id="6.4.3.2" label="§6.4.3.2" /> illustrates a fixed visibility radius and a prescribed stochastic bias. Its seeded stall is a finite-run result in that model. The metric inequality and linking invariance follow independently from the support and deformation premises.
 
 ---
 
@@ -2931,13 +2931,13 @@ The proof proceeds via Direct Construction, mapping topological phases under phy
 │
 ├── 7.1.3 Lemma: Unitary Twist Anticommutation
 │   ├── 7.1.3.1 Proof: Unitary Twist Anticommutation
-│   ├── 7.1.3.2 Commentary: Anticommutation Mechanism
-│   └── 7.1.3.3 Diagram: Causal Dirac Sequence
+│   ├── 7.1.3.2 Diagram: Causal Dirac Sequence
+│   └── 7.1.3.3 Commentary: Anticommutation Mechanism
 │
 ├── 7.1.4 Lemma: Exchange-Rotation Equivalence
 │   ├── 7.1.4.1 Proof: Exchange-Rotation Equivalence
-│   ├── 7.1.4.2 Commentary: Exchange-Rotation Identity
-│   └── 7.1.4.3 Diagram: Exchange via Deletion
+│   ├── 7.1.4.2 Diagram: Exchange via Deletion
+│   └── 7.1.4.3 Commentary: Exchange-Rotation Identity
 │
 └── 7.1.5 Proof: Topological Statistics
 ```
@@ -3015,16 +3015,7 @@ $$
 
 Q.E.D.
 
-### 7.1.3.2 Commentary: Anticommutation Mechanism {#7.1.3.2}
-
-:::info[**Change of spin diagnostic via odd rung overlap**]
-:::
-
-The sign in **Unitary Twist Anticommutation** <Ref id="7.1.3" label="§7.1.3" /> belongs to the rung observable. Within the stated encoding, a half-twist swaps the rail label and crosses the two eigenvalue sectors of that observable. Repeated flips must be counted modulo two because two Pauli flips on the same edge cancel. The edge-word calculation is valid for any two words implementing the same rail exchange through the specified correspondence.
-
-Applying the half-twist twice restores the rung eigenvalue. Multiplying the twist unitary by any scalar phase leaves its conjugation of the rung observable unchanged, so that conjugation cannot fix the phase of the squared unitary. The physical rotation phase and the action on a pair of defects use the separate representation bridge described in **Exchange-Rotation Equivalence** <Ref id="7.1.4" label="§7.1.4" />. Establishing the encoded rail and rung correspondence for microscopic graph rewrites remains part of realizing this argument on a physical ribbon.
-
-### 7.1.3.3 Diagram: Causal Dirac Sequence {#7.1.3.3}
+### 7.1.3.2 Diagram: Causal Dirac Sequence {#7.1.3.2}
 
 :::note[**Visual Demonstration of Phase Accumulation through Causal Ordering**]
 :::
@@ -3073,6 +3064,15 @@ Time flows downward ($t_L$ increases).
     Result: Second 2π rotation applies second -1 phase.
     Total Phase: +1 (Bosonic/Restored).
 ```
+
+### 7.1.3.3 Commentary: Anticommutation Mechanism {#7.1.3.3}
+
+:::info[**Change of spin diagnostic via odd rung overlap**]
+:::
+
+The sign in **Unitary Twist Anticommutation** <Ref id="7.1.3" label="§7.1.3" /> belongs to the rung observable. Within the stated encoding, a half-twist swaps the rail label and crosses the two eigenvalue sectors of that observable. Repeated flips must be counted modulo two because two Pauli flips on the same edge cancel. The edge-word calculation is valid for any two words implementing the same rail exchange through the specified correspondence.
+
+Applying the half-twist twice restores the rung eigenvalue. Multiplying the twist unitary by any scalar phase leaves its conjugation of the rung observable unchanged, so that conjugation cannot fix the phase of the squared unitary. The physical rotation phase and the action on a pair of defects use the separate representation bridge described in **Exchange-Rotation Equivalence** <Ref id="7.1.4" label="§7.1.4" />. Establishing the encoded rail and rung correspondence for microscopic graph rewrites remains part of realizing this argument on a physical ribbon.
 
 ---
 
@@ -3150,16 +3150,7 @@ Thus $\hat P_{12}|\psi\rangle=-S_{12}|\psi\rangle$ for $|\psi\rangle\in\mathcal 
 
 Q.E.D.
 
-### 7.1.4.2 Commentary: Exchange-Rotation Identity {#7.1.4.2}
-
-:::info[**Single-Ribbon Parity and Framed Two-Ribbon Exchange**]
-:::
-
-A single half-twist reverses the stabilizer of its ribbon (**Unitary Twist Anticommutation** <Ref id="7.1.3.1" label="§7.1.3.1" />). The two conjugations in the proof interchange and invert the individual parity labels, sending the joint negative sector to the joint positive sector. The product parity survives both sign changes. Its invariance describes the product eigenspace, which contains both joint sectors.
-
-The exchange phase is measured relative to the comparison of the initial and exchanged labels. The Dirac belt-trick interpretation supplies the representation premise that the framed exchange, compared in those labels, acts as a full spinor rotation. The spinor calculation gives its sign. A microscopic realization of that premise requires identifying the framed graph rewrite path and its action on the encoded sector. The parity-conjugating operator and the represented exchange consequently play separate roles in this argument.
-
-### 7.1.4.3 Diagram: Exchange via Deletion {#7.1.4.3}
+### 7.1.4.2 Diagram: Exchange via Deletion {#7.1.4.2}
 
 :::note[**Visualization of Topological Transformation from Exchange to Rotation**]
 :::
@@ -3220,6 +3211,15 @@ STATE 3: THE SHIFT (Adding New Rung)
          |
      Ribbon 2 (Straight)
 ```
+
+### 7.1.4.3 Commentary: Exchange-Rotation Identity {#7.1.4.3}
+
+:::info[**Single-Ribbon Parity and Framed Two-Ribbon Exchange**]
+:::
+
+A single half-twist reverses the stabilizer of its ribbon (**Unitary Twist Anticommutation** <Ref id="7.1.3.1" label="§7.1.3.1" />). The two conjugations in the proof interchange and invert the individual parity labels, sending the joint negative sector to the joint positive sector. The product parity survives both sign changes. Its invariance describes the product eigenspace, which contains both joint sectors.
+
+The exchange phase is measured relative to the comparison of the initial and exchanged labels. The Dirac belt-trick interpretation supplies the representation premise that the framed exchange, compared in those labels, acts as a full spinor rotation. The spinor calculation gives its sign. A microscopic realization of that premise requires identifying the framed graph rewrite path and its action on the encoded sector. The parity-conjugating operator and the represented exchange consequently play separate roles in this argument.
 
 ---
 
@@ -3337,8 +3337,8 @@ The proof proceeds via Contradiction, assuming that two fermions can occupy the 
 │
 ├── 7.2.3 Lemma: Forbidden Occupancy
 │   ├── 7.2.3.1 Proof: Forbidden Occupancy
-│   ├── 7.2.3.2 Commentary: Exclusion Barrier
-│   └── 7.2.3.3 Diagram: Exclusion Barrier
+│   ├── 7.2.3.2 Diagram: Exclusion Barrier
+│   └── 7.2.3.3 Commentary: Exclusion Barrier
 │
 └── 7.2.4 Proof: Pauli Exclusion Principle
 ```
@@ -3504,16 +3504,7 @@ $$
 
 Q.E.D.
 
-### 7.2.3.2 Commentary: Exclusion Barrier {#7.2.3.2}
-
-:::info[**Kinematic exclusion via the reciprocal-edge constraint**]
-:::
-
-In the mode encoding used by **Forbidden Occupancy** <Ref id="7.2.3" label="§7.2.3" />, occupation is counted on two specified directed edge slots. The binary state principle already prevents placing two occupation units in a single slot. The two-slot projector then removes the sole remaining basis pattern with local occupation number two. The vanishing projected norm describes an exact constraint in that encoding and gives a graph-level instance of an exclusion mechanism.
-
-A physical Pauli statement also needs an encoding of the complete one-particle mode, including its internal labels, that maps a repeated occupation to this forbidden sector. Alternative ribbon supports or paths through extra vertices are outside the specified two-slot model. The half-twist operation of **Unitary Twist Anticommutation** <Ref id="7.1.3" label="§7.1.3" /> is a framing operation, so applying it twice alone supplies no double-occupation encoding.
-
-### 7.2.3.3 Diagram: Exclusion Barrier {#7.2.3.3}
+### 7.2.3.2 Diagram: Exclusion Barrier {#7.2.3.2}
 
 :::note[**Phase Diagram Illustrating Energetic Prohibition of Dual Occupancy via Topological Projectors**]
 :::
@@ -3550,6 +3541,15 @@ Energy ($E$) vs. Number of Particles ($n$) in local state.
       Projector P_cycle annihilates state ($\sigma=0$).
       Result: Probability = 0.
 ```
+
+### 7.2.3.3 Commentary: Exclusion Barrier {#7.2.3.3}
+
+:::info[**Kinematic exclusion via the reciprocal-edge constraint**]
+:::
+
+In the mode encoding used by **Forbidden Occupancy** <Ref id="7.2.3" label="§7.2.3" />, occupation is counted on two specified directed edge slots. The binary state principle already prevents placing two occupation units in a single slot. The two-slot projector then removes the sole remaining basis pattern with local occupation number two. The vanishing projected norm describes an exact constraint in that encoding and gives a graph-level instance of an exclusion mechanism.
+
+A physical Pauli statement also needs an encoding of the complete one-particle mode, including its internal labels, that maps a repeated occupation to this forbidden sector. Alternative ribbon supports or paths through extra vertices are outside the specified two-slot model. The half-twist operation of **Unitary Twist Anticommutation** <Ref id="7.1.3" label="§7.1.3" /> is a framing operation, so applying it twice alone supplies no double-occupation encoding.
 
 ---
 
@@ -3727,8 +3727,8 @@ The proof proceeds by construction, assembling the supporting results in their s
 │
 ├── 7.3.9 Lemma: Quark Charge Solutions
 │   ├── 7.3.9.1 Proof: Quark Charge Solutions
-│   ├── 7.3.9.2 Commentary: Fractional Charge Origin
-│   └── 7.3.9.3 Diagram: Fermion Writhe Topology
+│   ├── 7.3.9.2 Diagram: Fermion Writhe Topology
+│   └── 7.3.9.3 Commentary: Fractional Charge Origin
 │
 ├── 7.3.10 Lemma: Charge Normalization
 │   ├── 7.3.10.1 Proof: Charge Normalization
@@ -4470,16 +4470,7 @@ $$
 
 Q.E.D.
 
-### 7.3.9.2 Commentary: Fractional Charge Origin {#7.3.9.2}
-
-:::info[**Fractional charge assignments via selected permutation orbits**]
-:::
-
-The two selections in **Quark Charge Solutions** <Ref id="7.3.9" label="§7.3.9" /> keep the total writhe fixed before minimizing complexity. The cap selects the distributed up pattern among tied minima of the unrestricted linear count. Within the mass model, a separate sharing mechanism can distinguish the distributed and concentrated configurations if the shared cycle is admitted (**Integer Geometric Efficiency** <Ref id="7.4.5" label="§7.4.5" />).
-
-Permutation asymmetry alone allows other orbit sizes and charges. The three distinct coordinates of $(1,-1,0)$ give an orbit of six elements and an integer total charge of zero. The selected orbits have three elements and the stated fractional charges. Their identification with physical color triplets requires the separate representation on the ribbon states. The enumeration fixes the charges of the selected labels and leaves the microscopic sector and stability selection to that physical model.
-
-### 7.3.9.3 Diagram: Fermion Writhe Topology {#7.3.9.3}
+### 7.3.9.2 Diagram: Fermion Writhe Topology {#7.3.9.2}
 
 :::note[**Visual Taxonomy of Writhe Configurations via First-Generation Fermions**]
 :::
@@ -4515,6 +4506,15 @@ Legend: | = Straight (w=0), X = Half-Twist (w=±1)
    Writhe: (+1, +1, 0) -> Total w=+2 -> Q=+2/3
    Note: Parallel twists (++, low friction) = Attractive = Stable.
 ```
+
+### 7.3.9.3 Commentary: Fractional Charge Origin {#7.3.9.3}
+
+:::info[**Fractional charge assignments via selected permutation orbits**]
+:::
+
+The two selections in **Quark Charge Solutions** <Ref id="7.3.9" label="§7.3.9" /> keep the total writhe fixed before minimizing complexity. The cap selects the distributed up pattern among tied minima of the unrestricted linear count. Within the mass model, a separate sharing mechanism can distinguish the distributed and concentrated configurations if the shared cycle is admitted (**Integer Geometric Efficiency** <Ref id="7.4.5" label="§7.4.5" />).
+
+Permutation asymmetry alone allows other orbit sizes and charges. The three distinct coordinates of $(1,-1,0)$ give an orbit of six elements and an integer total charge of zero. The selected orbits have three elements and the stated fractional charges. Their identification with physical color triplets requires the separate representation on the ribbon states. The enumeration fixes the charges of the selected labels and leaves the microscopic sector and stability selection to that physical model.
 
 ---
 
@@ -6001,8 +6001,8 @@ The proof proceeds by construction, assembling the supporting results in their s
 │
 └── 8.2.9 Proof: Adjacent Generator Closure
     ├── 8.2.9.1 Calculation: Exact Closure for n = 2, 3, 5
-    ├── 8.2.9.2 Commentary: Scope of Lean Specialization
-    └── 8.2.9.3 Diagram: Generator Closure Path
+    ├── 8.2.9.2 Diagram: Generator Closure Path
+    └── 8.2.9.3 Commentary: Scope of Lean Specialization
 ```
 
 ---
@@ -6965,16 +6965,7 @@ n | exchanges | diagonals | su(n)_dim | max_depth
 **Conclusion:**
 The exact enlarged-set closure dimensions are $3$, $8$, and $24$ for $n = 2, 3, 5$, reached at maximum nested bracket depths $1$, $2$, and $3$ within the bound $n - 1$. The recorded exact values validate the finite derivation in the proof.
 
-### 8.2.9.2 Commentary: Scope of Lean Specialization {#8.2.9.2}
-
-:::info[**Interpretation of Scope of Lean Specialization in the Encoded Framework**]
-:::
-
-The general theorem in this section is an analytic matrix argument for every integer coordinate count at least two. The exact calculations illustrate three applications but do not replace the general proof. The completed Lean module checks the five-coordinate specialization: it identifies the four-generator closure with the conjugated real skew-symmetric algebra and the enlarged closure with the independently defined traceless skew-Hermitian algebra, using explicit real coordinate equivalences.
-
-The Lean specialization is presented with the five-state application and its full repository mirror. Its conclusions concern the real matrix Lie spans and their dimensions. It does not assert that a generic theorem for every coordinate count has been formalized, nor that a microscopic ribbon sector or coherent control law follows from the matrix proof. This separation makes the certificate useful without expanding its scope: the analytic theorem supplies the general statement, and the machine-checked specialization verifies the exact finite algebra used in unification.
-
-### 8.2.9.3 Diagram: Generator Closure Path {#8.2.9.3}
+### 8.2.9.2 Diagram: Generator Closure Path {#8.2.9.2}
 
 :::note[**Structure of Generator Closure Path via Logical Dependencies**]
 :::
@@ -6996,6 +6987,15 @@ Adjacent exchanges X_k + diagonal imbalances Z_k
 
 Exchanges alone --> conjugated so(n), dimension n(n-1)/2
 ```
+
+### 8.2.9.3 Commentary: Scope of Lean Specialization {#8.2.9.3}
+
+:::info[**Interpretation of Scope of Lean Specialization in the Encoded Framework**]
+:::
+
+The general theorem in this section is an analytic matrix argument for every integer coordinate count at least two. The exact calculations illustrate three applications but do not replace the general proof. The completed Lean module checks the five-coordinate specialization: it identifies the four-generator closure with the conjugated real skew-symmetric algebra and the enlarged closure with the independently defined traceless skew-Hermitian algebra, using explicit real coordinate equivalences.
+
+The Lean specialization is presented with the five-state application and its full repository mirror. Its conclusions concern the real matrix Lie spans and their dimensions. It does not assert that a generic theorem for every coordinate count has been formalized, nor that a microscopic ribbon sector or coherent control law follows from the matrix proof. This separation makes the certificate useful without expanding its scope: the analytic theorem supplies the general statement, and the machine-checked specialization verifies the exact finite algebra used in unification.
 
 ---
 
@@ -7029,16 +7029,7 @@ We specialize the adjacent exchange-and-diagonal construction to three represent
 
 The **Tripartite Basis** is an ordered orthonormal basis $\{|r_1\rangle,|r_2\rangle,|r_3\rangle\}$ of the represented three-state sector. Its adjacent generator seed contains $X_1=E_{12}+E_{21}$, $X_2=E_{23}+E_{32}$, $Z_1=E_{11}-E_{22}$ and $Z_2=E_{22}-E_{33}$. The real Lie convention uses their skew-Hermitian multiples by $i$. Physical interpretation assumes admitted coherent controls with these actions on an invariant sector.
 
-### 8.3.1.1 Commentary: Color Anatomy {#8.3.1.1}
-
-:::info[**Interpretation of the Four Specified Tripartite Controls**]
-:::
-
-The ordered tripartite basis fixes three represented coordinates, and the initial family contains four Hermitian directions: two symmetric adjacent exchanges and two diagonal differences (**Tripartite Basis** <Ref id="8.3.1" label="§8.3.1" />). The exchange directions connect neighboring coordinates, while the diagonal directions distinguish their relative phases. Multiplication by $i$ places all four in the real skew-Hermitian Lie convention. These are explicit matrix inputs, whose physical availability is part of the application hypothesis.
-
-There are two adjacency labels, corresponding to the two simple-root positions, but this does not mean that two symmetric exchange Hamiltonians generate the entire compact algebra. Their Lie closure has dimension three. Adding the specified diagonal controls permits the missing adjacent quadratures and ultimately the full eight-dimensional algebra. A color interpretation therefore depends on establishing the admitted represented family; labeling three coordinates as colors alone does not establish that physical correspondence.
-
-### 8.3.1.2 Diagram: Topological Generator {#8.3.1.2}
+### 8.3.1.1 Diagram: Topological Generator {#8.3.1.1}
 
 :::note[**Visual Representation of a Braid Swap as a Graph Rewrite and Matrix Operation**]
 :::
@@ -7073,6 +7064,15 @@ THE TOPOLOGICAL GENERATOR (Swap 1 <-> 2)
           [ 1  0  0 ]  <-- Swaps components 1 and 2
           [ 0  0  0 ]
 ```
+
+### 8.3.1.2 Commentary: Color Anatomy {#8.3.1.2}
+
+:::info[**Interpretation of the Four Specified Tripartite Controls**]
+:::
+
+The ordered tripartite basis fixes three represented coordinates, and the initial family contains four Hermitian directions: two symmetric adjacent exchanges and two diagonal differences (**Tripartite Basis** <Ref id="8.3.1" label="§8.3.1" />). The exchange directions connect neighboring coordinates, while the diagonal directions distinguish their relative phases. Multiplication by $i$ places all four in the real skew-Hermitian Lie convention. These are explicit matrix inputs, whose physical availability is part of the application hypothesis.
+
+There are two adjacency labels, corresponding to the two simple-root positions, but this does not mean that two symmetric exchange Hamiltonians generate the entire compact algebra. Their Lie closure has dimension three. Adding the specified diagonal controls permits the missing adjacent quadratures and ultimately the full eight-dimensional algebra. A color interpretation therefore depends on establishing the admitted represented family; labeling three coordinates as colors alone does not establish that physical correspondence.
 
 ---
 
@@ -7808,8 +7808,8 @@ The proof proceeds by construction, assembling the supporting results in their s
 │
 ├── 8.4.6 Lemma: Topological Parity Violation
 │   ├── 8.4.6.1 Proof: Topological Parity Violation
-│   ├── 8.4.6.2 Commentary: Chiral Lock
-│   └── 8.4.6.3 Diagram: Chiral Lock
+│   ├── 8.4.6.2 Diagram: Chiral Lock
+│   └── 8.4.6.3 Commentary: Chiral Lock
 │
 ├── 8.4.7 Lemma: Mirror PUC Violation
 │   ├── 8.4.7.1 Proof: Mirror PUC Violation
@@ -8156,16 +8156,7 @@ $$
 
 Q.E.D.
 
-### 8.4.6.2 Commentary: Chiral Lock {#8.4.6.2}
-
-:::info[**Interpretation of the chiral current via left-sector admission**]
-:::
-
-The vector-minus-axial form in **Topological Parity Violation** <Ref id="8.4.6" label="§8.4.6" /> is the algebraic result of admitting just the left vertex in a Dirac representation. Spatial inversion reverses the spatial frame without reversing time. Identifying that frame orientation with the chirality of a physical weak mode requires a representation of the underlying graph processes on the Dirac fields. The determinant sign tracks a frame, whereas the projector acts on the field components.
-
-Exact exclusion of the right vertex would require an exact constraint that removes its entire encoded sector. A finite search can instead give a detection probability conditional on an offending path, as in **Right-Handed Rejection** <Ref id="8.4.5" label="§8.4.5" />. This distinction determines whether the effective model has an exactly left-handed interaction or a suppressed right-handed channel.
-
-### 8.4.6.3 Diagram: Chiral Lock {#8.4.6.3}
+### 8.4.6.2 Diagram: Chiral Lock {#8.4.6.2}
 
 :::note[**Visual Depiction of the Causal Mechanism Forbidding Right-Handed Interactions as Chiral Lock**]
 :::
@@ -8199,6 +8190,15 @@ Exact exclusion of the right vertex would require an exact constraint that remov
       to close the knot. The Universal Constructor (U) rejects this
       proposal immediately (Probability = 0).
 ```
+
+### 8.4.6.3 Commentary: Chiral Lock {#8.4.6.3}
+
+:::info[**Interpretation of the chiral current via left-sector admission**]
+:::
+
+The vector-minus-axial form in **Topological Parity Violation** <Ref id="8.4.6" label="§8.4.6" /> is the algebraic result of admitting just the left vertex in a Dirac representation. Spatial inversion reverses the spatial frame without reversing time. Identifying that frame orientation with the chirality of a physical weak mode requires a representation of the underlying graph processes on the Dirac fields. The determinant sign tracks a frame, whereas the projector acts on the field components.
+
+Exact exclusion of the right vertex would require an exact constraint that removes its entire encoded sector. A finite search can instead give a detection probability conditional on an offending path, as in **Right-Handed Rejection** <Ref id="8.4.5" label="§8.4.5" />. This distinction determines whether the effective model has an exactly left-handed interaction or a suppressed right-handed channel.
 
 ---
 
@@ -10618,16 +10618,7 @@ We introduce the **Penta-Ribbon Braid** and explicit candidate five-state encodi
 
 The **Penta-Ribbon Braid** is herein defined as the composite topological structure comprising exactly five interacting, framed world-tubes, denoted $\{R_1, R_2, R_3, R_4, R_5\}$, embedded within the four-dimensional causal graph $G_t$. The adjacent crossing structure is indexed by four local rewrite rules $\{\mathcal{R}_1, \mathcal{R}_2, \mathcal{R}_3, \mathcal{R}_4\}$, which correspond to the elementary crossing operations between adjacent ribbons. These operations are subject to the **Principle of Unique Causality (PUC)** <Ref id="2.3.4" label="§2.3.4" />, maintaining the global topological invariants of the Braid Group $B_5$ while the candidate five-state encoding and its physical control hypotheses are specified separately below.
 
-### 9.2.1.1 Commentary: Penta-Ribbon Anatomy {#9.2.1.1}
-
-:::info[**Derivation of Matter Multiplets from Five-Strand Braid Topology**]
-:::
-
-The five-strand braid supplies the topological setting for the candidate represented sector (**Penta-Ribbon** <Ref id="9.2.1" label="§9.2.1" />). The model proposes a common ribbon structure for the matter multiplets, but the five-coordinate representation and its physical interpretation require explicit encoding data. The four adjacency labels index neighboring exchange directions. The enlarged compact Lie algebra additionally requires the admitted diagonal imbalance controls; four symmetric exchanges alone have the smaller ten-dimensional closure.
-
-This approach resonates with the seminal work of <Cite id="A.114" label="(Witten, 1989)" />, who demonstrated how Chern-Simons theory on 3-manifolds (specifically the knot complement) generates the quantum invariants of knots. Witten effectively linked the topology of braids to the Hilbert spaces of quantum field theories. In QBD, this relationship is inverted: the "quantum field" is simply the local state of the graph, and the "knot invariants" (like crossing number and writhe) become the conserved quantum numbers of the particle (mass, charge, spin). By defining matter this way, the theory moves away from point particles to extended, relational structures. A "particle" is no longer a dimensionless dot; it is a specific, stable braiding pattern of this 5-strand cable. Through the **Principle of Unique Causality (PUC)** <Ref id="2.3.4" label="§2.3.4" />, this cable is prevented from tangling into acausal knots (closed timelike curves), preserving the logical consistency of the particle's history.
-
-### 9.2.1.2 Diagram: Penta-Ribbon Unification {#9.2.1.2}
+### 9.2.1.1 Diagram: Penta-Ribbon Unification {#9.2.1.1}
 
 :::note[**Visualizing how the 5 ribbons of the GUT braid map to the Color (3) via Weak (2) sectors.**]
 :::
@@ -10662,6 +10653,15 @@ THE PENTA-RIBBON BRAID (SU(5) Topology)
       Represented closure: exchanges + diagonal imbalances
       Dimension 24 requires the admitted-control hypotheses.
 ```
+
+### 9.2.1.2 Commentary: Penta-Ribbon Anatomy {#9.2.1.2}
+
+:::info[**Derivation of Matter Multiplets from Five-Strand Braid Topology**]
+:::
+
+The five-strand braid supplies the topological setting for the candidate represented sector (**Penta-Ribbon** <Ref id="9.2.1" label="§9.2.1" />). The model proposes a common ribbon structure for the matter multiplets, but the five-coordinate representation and its physical interpretation require explicit encoding data. The four adjacency labels index neighboring exchange directions. The enlarged compact Lie algebra additionally requires the admitted diagonal imbalance controls; four symmetric exchanges alone have the smaller ten-dimensional closure.
+
+This approach resonates with the seminal work of <Cite id="A.114" label="(Witten, 1989)" />, who demonstrated how Chern-Simons theory on 3-manifolds (specifically the knot complement) generates the quantum invariants of knots. Witten effectively linked the topology of braids to the Hilbert spaces of quantum field theories. In QBD, this relationship is inverted: the "quantum field" is simply the local state of the graph, and the "knot invariants" (like crossing number and writhe) become the conserved quantum numbers of the particle (mass, charge, spin). By defining matter this way, the theory moves away from point particles to extended, relational structures. A "particle" is no longer a dimensionless dot; it is a specific, stable braiding pattern of this 5-strand cable. Through the **Principle of Unique Causality (PUC)** <Ref id="2.3.4" label="§2.3.4" />, this cable is prevented from tangling into acausal knots (closed timelike curves), preserving the logical consistency of the particle's history.
 
 ---
 
@@ -10786,8 +10786,8 @@ The proof proceeds by construction, assembling the supporting results in their s
 │
 ├── 9.2.10 Lemma: Encoded Control Correspondence
 │   ├── 9.2.10.1 Proof: Encoded Control Correspondence
-│   ├── 9.2.10.2 Commentary: Conditional Physical Representation
-│   └── 9.2.10.3 Diagram: Encoding and Control Premises
+│   ├── 9.2.10.2 Diagram: Encoding and Control Premises
+│   └── 9.2.10.3 Commentary: Conditional Physical Representation
 │
 ├── 9.2.11 Lemma: Closed Lie Algebra
 │   ├── 9.2.11.1 Proof: Closed Lie Algebra
@@ -10797,8 +10797,8 @@ The proof proceeds by construction, assembling the supporting results in their s
 │
 ├── 9.2.12 Lemma: Anti-Fundamental Multiplet
 │   ├── 9.2.12.1 Proof: Anti-Fundamental Multiplet
-│   ├── 9.2.12.2 Commentary: Anti-Matter Topology
-│   └── 9.2.12.3 Diagram: Unlinked Configuration
+│   ├── 9.2.12.2 Diagram: Unlinked Configuration
+│   └── 9.2.12.3 Commentary: Anti-Matter Topology
 │
 ├── 9.2.13 Lemma: Antisymmetric Multiplet
 │   ├── 9.2.13.1 Proof: Antisymmetric Multiplet
@@ -11711,18 +11711,7 @@ $$
 
 Q.E.D.
 
-### 9.2.10.2 Commentary: Conditional Physical Representation {#9.2.10.2}
-
-:::info[**Interpretation of Conditional Physical Representation in the Encoded Framework**]
-:::
-
-The correspondence separates three established diagonal properties from the physical control hypothesis. An encoding gives coordinate labels, the diagonal lemmas establish action and compatibility, and physical admission specifies the coherent operations whose algebra is being represented. The exchange action is not inferred from the diagonal calculation. This division permits the matrix theorem to be used without representing a finite graph certificate as a complete microscopic derivation of physical particle dynamics.
-
-The represented Lie bracket follows once both admitted operations preserve the same physical sector. The missing quadrature is then a consequence of the direct internal algebra rather than a transferred gate from another braid. This formulation fits the Chapter 8 architecture and identifies exactly which physical facts could strengthen the conditional statement. It leaves anomaly cancellation, continuum gauge dynamics and multi-particle equivariance outside the coordinate correspondence, since those require additional objects and cannot be supplied by a five-dimensional matrix identification.
-
-Restriction need not be faithful on the full ambient physical operator algebra. Two physical operators can act identically on the five-state sector while differing elsewhere; their difference is then in the restriction kernel. The equality proved here concerns the represented image on the code. Identifying the full ambient algebra with that image requires a separate faithfulness result, and none is inferred from the twenty-four coordinate directions.
-
-### 9.2.10.3 Diagram: Encoding and Control Premises {#9.2.10.3}
+### 9.2.10.2 Diagram: Encoding and Control Premises {#9.2.10.2}
 
 :::note[**Structure of Encoding and Control Premises via Logical Dependencies**]
 :::
@@ -11747,6 +11736,17 @@ Physical admission of exchange and imbalance controls
 
 Admission is a hypothesis; the finite certificates do not derive it.
 ```
+
+### 9.2.10.3 Commentary: Conditional Physical Representation {#9.2.10.3}
+
+:::info[**Interpretation of Conditional Physical Representation in the Encoded Framework**]
+:::
+
+The correspondence separates three established diagonal properties from the physical control hypothesis. An encoding gives coordinate labels, the diagonal lemmas establish action and compatibility, and physical admission specifies the coherent operations whose algebra is being represented. The exchange action is not inferred from the diagonal calculation. This division permits the matrix theorem to be used without representing a finite graph certificate as a complete microscopic derivation of physical particle dynamics.
+
+The represented Lie bracket follows once both admitted operations preserve the same physical sector. The missing quadrature is then a consequence of the direct internal algebra rather than a transferred gate from another braid. This formulation fits the Chapter 8 architecture and identifies exactly which physical facts could strengthen the conditional statement. It leaves anomaly cancellation, continuum gauge dynamics and multi-particle equivariance outside the coordinate correspondence, since those require additional objects and cannot be supplied by a five-dimensional matrix identification.
+
+Restriction need not be faithful on the full ambient physical operator algebra. Two physical operators can act identically on the five-state sector while differing elsewhere; their difference is then in the restriction kernel. The equality proved here concerns the represented image on the code. Identifying the full ambient algebra with that image requires a separate faithfulness result, and none is inferred from the twenty-four coordinate directions.
 
 ---
 
@@ -13246,16 +13246,7 @@ Thus the two blocks have the anti-down and lepton-doublet quantum numbers in tha
 
 Q.E.D.
 
-### 9.2.12.2 Commentary: Anti-Matter Topology {#9.2.12.2}
-
-:::info[**Interpretation of unlinked candidate states via the dual representation**]
-:::
-
-The three color and two weak coordinates of **Anti-Fundamental Multiplet** <Ref id="9.2.12" label="§9.2.12" /> reproduce the usual branching with the standard hypercharge assignment. The proof uses linear functionals on a fundamental space. To realize them by unlinked graph states, the proposed five states must carry the dual action under a specified graph-to-representation map. A spatial reversal would require its own intertwining check. [Georgi and Glashow's original SU(5) model](https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.32.438)
-
-The candidate parallel unlinked diagram has no inter-ribbon crossings and zero pairwise linking numbers. Its crossing contribution to a nonnegative linear crossing cost is therefore zero. This cost comparison concerns the assigned diagram. The dual action, stability, and intrinsic writhe contributions to mass are separate inputs in the physical identification.
-
-### 9.2.12.3 Diagram: Unlinked Configuration {#9.2.12.3}
+### 9.2.12.2 Diagram: Unlinked Configuration {#9.2.12.2}
 
 :::note[**Visual Representation of the $\mathbf{\bar{5}}$ Multiplet as Parallel Ribbons**]
 :::
@@ -13284,6 +13275,15 @@ The candidate parallel unlinked diagram has no inter-ribbon crossings and zero p
       - Linking L_ij   = 0
       - Mass m ~ 0 (Before Symmetry Breaking)
 ```
+
+### 9.2.12.3 Commentary: Anti-Matter Topology {#9.2.12.3}
+
+:::info[**Interpretation of unlinked candidate states via the dual representation**]
+:::
+
+The three color and two weak coordinates of **Anti-Fundamental Multiplet** <Ref id="9.2.12" label="§9.2.12" /> reproduce the usual branching with the standard hypercharge assignment. The proof uses linear functionals on a fundamental space. To realize them by unlinked graph states, the proposed five states must carry the dual action under a specified graph-to-representation map. A spatial reversal would require its own intertwining check. [Georgi and Glashow's original SU(5) model](https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.32.438)
+
+The candidate parallel unlinked diagram has no inter-ribbon crossings and zero pairwise linking numbers. Its crossing contribution to a nonnegative linear crossing cost is therefore zero. This cost comparison concerns the assigned diagram. The dual action, stability, and intrinsic writhe contributions to mass are separate inputs in the physical identification.
 
 ---
 
@@ -13556,8 +13556,8 @@ The proof proceeds via Direct Construction, demonstrating that generational fami
 │
 ├── 9.3.3 Lemma: Topological Protection
 │   ├── 9.3.3.1 Proof: Topological Protection
-│   ├── 9.3.3.2 Commentary: Topological Persistence
-│   └── 9.3.3.3 Diagram: Complexity Potential
+│   ├── 9.3.3.2 Diagram: Complexity Potential
+│   └── 9.3.3.3 Commentary: Topological Persistence
 │
 ├── 9.3.4 Lemma: Decay Tunneling
 │   ├── 9.3.4.1 Proof: Decay Tunneling
@@ -13679,16 +13679,7 @@ The inequality applies to each escape in the specified family and therefore to t
 
 Q.E.D.
 
-### 9.3.3.2 Commentary: Topological Persistence {#9.3.3.2}
-
-:::info[**Interpretation of generational protection via the admitted rewrite family**]
-:::
-
-The exact obstruction in **Topological Protection** <Ref id="9.3.3" label="§9.3.3" /> follows from preservation of closed-knot type by each protected step. A change in the visible diagram need not change that type. Primality gives the separate connected-sum obstruction. Both conclusions concern the stated embeddings and rewrite family, so applying them to particle generations requires identifying the physical labels with the corresponding knot sectors.
-
-An actual decay channel must leave the protected family. A microscopic estimate of its path and its energy would be needed to establish a positive barrier or to identify an emitted mediator. The effective estimate in **Decay Tunneling** <Ref id="9.3.4" label="§9.3.4" /> then applies with its own width and momentum assumptions. Neutral-current selection rules also require the action of the physical current on the generation sectors.
-
-### 9.3.3.3 Diagram: Complexity Potential {#9.3.3.3}
+### 9.3.3.2 Diagram: Complexity Potential {#9.3.3.2}
 
 :::note[**Visual Representation of the Generational Potential Energy Landscape as Complexity Potential**]
 :::
@@ -13730,6 +13721,15 @@ An actual decay channel must leave the protected family. A microscopic estimate 
       - Gen 2 -> Gen 1: Slow decay (Muon lifetime).
       - Gen 1: Stable Ground State (Protected by O(N) topology).
 ```
+
+### 9.3.3.3 Commentary: Topological Persistence {#9.3.3.3}
+
+:::info[**Interpretation of generational protection via the admitted rewrite family**]
+:::
+
+The exact obstruction in **Topological Protection** <Ref id="9.3.3" label="§9.3.3" /> follows from preservation of closed-knot type by each protected step. A change in the visible diagram need not change that type. Primality gives the separate connected-sum obstruction. Both conclusions concern the stated embeddings and rewrite family, so applying them to particle generations requires identifying the physical labels with the corresponding knot sectors.
+
+An actual decay channel must leave the protected family. A microscopic estimate of its path and its energy would be needed to establish a positive barrier or to identify an emitted mediator. The effective estimate in **Decay Tunneling** <Ref id="9.3.4" label="§9.3.4" /> then applies with its own width and momentum assumptions. Neutral-current selection rules also require the action of the physical current on the generation sectors.
 
 ---
 
@@ -13922,8 +13922,8 @@ The proof proceeds via Direct Construction, mapping off-diagonal grand unified g
 │
 ├── 9.4.3 Lemma: Interaction Vertex
 │   ├── 9.4.3.1 Proof: Interaction Vertex
-│   ├── 9.4.3.2 Commentary: Transmutation Geometry
-│   └── 9.4.3.3 Diagram: Leptoquark Vertex
+│   ├── 9.4.3.2 Diagram: Leptoquark Vertex
+│   └── 9.4.3.3 Commentary: Transmutation Geometry
 │
 ├── 9.4.4 Lemma: Fragmentation Tunneling
 │   ├── 9.4.4.1 Proof: Fragmentation Tunneling
@@ -13997,16 +13997,7 @@ For that two-body channel the baryon numbers are $B_{\mathrm{in}}=2/3$ and $B_{\
 
 Q.E.D.
 
-### 9.4.3.2 Commentary: Transmutation Geometry {#9.4.3.2}
-
-:::info[**Interpretation of particle transmutation via the effective vertex**]
-:::
-
-The off-diagonal block in **Interaction Vertex** <Ref id="9.4.3" label="§9.4.3" /> specifies a transfer between the three color coordinates and the two weak coordinates. The tensor-product expression evaluates the amplitude once the emission action and coupling have been matched. To obtain it from a junction in the graph, the encoding must supply the represented block, the mediator output, and the legal rewrite realizing the junction.
-
-Writhe conservation applies to the sum over the vertex channels. It includes the mediator, whose contribution can balance a change in the matter label. The worked two-body charges and baryon numbers describe an allowed balance for those assigned external labels. Showing that this scattering amplitude is present in the physical theory requires its two matched vertices and propagator, as well as the relevant physical state identifications.
-
-### 9.4.3.3 Diagram: Leptoquark Vertex {#9.4.3.3}
+### 9.4.3.2 Diagram: Leptoquark Vertex {#9.4.3.2}
 
 :::note[**Visual Representation of the Leptoquark Interaction Node as Leptoquark Vertex**]
 :::
@@ -14046,6 +14037,15 @@ Writhe conservation applies to the sum over the vertex channels. It includes the
       Topologically, this is a "Bridge" allowing writhe to flow
       between the Color and Weak ribbons, decaying the proton.
 ```
+
+### 9.4.3.3 Commentary: Transmutation Geometry {#9.4.3.3}
+
+:::info[**Interpretation of particle transmutation via the effective vertex**]
+:::
+
+The off-diagonal block in **Interaction Vertex** <Ref id="9.4.3" label="§9.4.3" /> specifies a transfer between the three color coordinates and the two weak coordinates. The tensor-product expression evaluates the amplitude once the emission action and coupling have been matched. To obtain it from a junction in the graph, the encoding must supply the represented block, the mediator output, and the legal rewrite realizing the junction.
+
+Writhe conservation applies to the sum over the vertex channels. It includes the mediator, whose contribution can balance a change in the matter label. The worked two-body charges and baryon numbers describe an allowed balance for those assigned external labels. Showing that this scattering amplitude is present in the physical theory requires its two matched vertices and propagator, as well as the relevant physical state identifications.
 
 ---
 
@@ -14762,16 +14762,7 @@ The **Folded Topology** representing the neutrino is topologically defined as a 
 2.  **Color Singlet:** Invariance under color permutations.
 3.  **Non-Triviality:** Existence of non-zero local complexity at the fold vertex, enabling non-zero mass generation.
 
-### 9.6.1.1 Commentary: Neutrino Geometry {#9.6.1.1}
-
-:::info[**Minimality of the Folded Braid Topology for Neutral Leptons**]
-:::
-
-The **Folded Topology** <Ref id="9.6.1" label="§9.6.1" /> introduces the topological structure of the neutrino: the "Folded Braid." Unlike charged leptons, which are open braids connecting infinity to infinity, the neutrino is defined as a loop structure where a braid segment ($\beta_+$) is joined to its anti-braid ($\beta_-$). This folding creates a "neutral" object, the twists cancel out globally ($Q=0$).
-
-Topologically, it is the simplest possible closed loop one can form in the graph. The left segment $\beta_+$ (exhibiting positive writhe from overcrossings) and right segment $\beta_-$ (exhibiting negative writhe from undercrossings) meet at a central fold vertex, ensuring that opposing writhes cancel globally ($w_{\text{total}} = 0$) to yield electric neutrality ($Q=0$), while local symmetries among the three-ribbon segments guarantee color singlet invariance. The strain at the fold vortex introduces minimal non-zero complexity for stability, enforcing a Majorana-like pairing. This minimality explains why neutrinos are so light and ghostly; lacking open ends to hook into the electromagnetic field, they slip through the causal web as self-contained topological bubbles, resonating with the foundational structures explored by <Cite id="A.95" label="(Sati & Schreiber, 2025)" /> in their "quantum monadology," where fundamental units are self-contained, indivisible entities.
-
-### 9.6.1.2 Diagram: Folded Braid {#9.6.1.2}
+### 9.6.1.1 Diagram: Folded Braid {#9.6.1.1}
 
 :::note[**Visual Representation of the Folded Braid Topology as Folded Braid**]
 :::
@@ -14805,6 +14796,15 @@ THE NEUTRINO: FOLDED BRAID TOPOLOGY
       2. Mass m ~ Complexity of Vortex != 0.
       3. Result: Neutral, Massive Lepton.
 ```
+
+### 9.6.1.2 Commentary: Neutrino Geometry {#9.6.1.2}
+
+:::info[**Minimality of the Folded Braid Topology for Neutral Leptons**]
+:::
+
+The **Folded Topology** <Ref id="9.6.1" label="§9.6.1" /> introduces the topological structure of the neutrino: the "Folded Braid." Unlike charged leptons, which are open braids connecting infinity to infinity, the neutrino is defined as a loop structure where a braid segment ($\beta_+$) is joined to its anti-braid ($\beta_-$). This folding creates a "neutral" object, the twists cancel out globally ($Q=0$).
+
+Topologically, it is the simplest possible closed loop one can form in the graph. The left segment $\beta_+$ (exhibiting positive writhe from overcrossings) and right segment $\beta_-$ (exhibiting negative writhe from undercrossings) meet at a central fold vertex, ensuring that opposing writhes cancel globally ($w_{\text{total}} = 0$) to yield electric neutrality ($Q=0$), while local symmetries among the three-ribbon segments guarantee color singlet invariance. The strain at the fold vortex introduces minimal non-zero complexity for stability, enforcing a Majorana-like pairing. This minimality explains why neutrinos are so light and ghostly; lacking open ends to hook into the electromagnetic field, they slip through the causal web as self-contained topological bubbles, resonating with the foundational structures explored by <Cite id="A.95" label="(Sati & Schreiber, 2025)" /> in their "quantum monadology," where fundamental units are self-contained, indivisible entities.
 
 ---
 
@@ -15665,16 +15665,7 @@ The **Logical Basis** of the topological qubit, denoted $\mathcal{B}_L = \{|0_L\
 
 The fixed-label uniqueness result applies to the symmetric charge sector **Fixed-Charge Uniqueness** <Ref id="7.3.7" label="§7.3.7" />. The asymmetric logical excitation remains an allowed computational candidate at the same charge; its coherent control and transient color interpretation retain their stated physical assumptions.
 
-### 10.1.1.1 Commentary: Logical Reality Basis {#10.1.1.1}
-
-:::info[**Encoding of Information within Topological Invariants**]
-:::
-
-The **Logical Basis** <Ref id="10.1.1" label="§10.1.1" /> formalizes the concept of a "Topological Qubit." In conventional quantum computing, qubits are often defined by transient energy levels, such as the excited state of an atom, or fragile spin directions vulnerable to magnetic noise. In Quantum Braid Dynamics, the qubit is defined by the *topology* of the electron braid itself, making the information as robust as the particle's existence.
-
-The logical $|0_L\rangle$ corresponds to the "standard" electron: a symmetric, color-neutral braid. It is the vacuum's preferred, low-energy state, effectively "dark" to the strong force because its symmetry cancels out color charge. The logical $|1_L\rangle$ corresponds to an "excited" electron: a topologically distinct configuration where the internal twisting is asymmetric. This geometric asymmetry gives the $|1_L\rangle$ state a net "color charge," causing it to interact with the strong force. This distinction is crucial because it allows us to control the qubit using gauge fields; we are not just storing data in the electron's spin, we are storing it in the electron's *shape*. By toggling between these shapes, we perform logic on the very fabric of matter.
-
-### 10.1.1.2 Diagram: Qubit Topology {#10.1.1.2}
+### 10.1.1.1 Diagram: Qubit Topology {#10.1.1.1}
 
 :::note[**Visual Comparison of Symmetric via Asymmetric Braid States**]
 :::
@@ -15705,6 +15696,15 @@ THE TOPOLOGICAL QUBIT BASIS
          
       Property: "Bright" to Color Forces (Interacts).
 ```
+
+### 10.1.1.2 Commentary: Logical Reality Basis {#10.1.1.2}
+
+:::info[**Encoding of Information within Topological Invariants**]
+:::
+
+The **Logical Basis** <Ref id="10.1.1" label="§10.1.1" /> formalizes the concept of a "Topological Qubit." In conventional quantum computing, qubits are often defined by transient energy levels, such as the excited state of an atom, or fragile spin directions vulnerable to magnetic noise. In Quantum Braid Dynamics, the qubit is defined by the *topology* of the electron braid itself, making the information as robust as the particle's existence.
+
+The logical $|0_L\rangle$ corresponds to the "standard" electron: a symmetric, color-neutral braid. It is the vacuum's preferred, low-energy state, effectively "dark" to the strong force because its symmetry cancels out color charge. The logical $|1_L\rangle$ corresponds to an "excited" electron: a topologically distinct configuration where the internal twisting is asymmetric. This geometric asymmetry gives the $|1_L\rangle$ state a net "color charge," causing it to interact with the strong force. This distinction is crucial because it allows us to control the qubit using gauge fields; we are not just storing data in the electron's spin, we are storing it in the electron's *shape*. By toggling between these shapes, we perform logic on the very fabric of matter.
 
 ---
 
@@ -16303,20 +16303,7 @@ The **Braid Code Stabilizer Group**, denoted $\mathcal{S}$, is defined as the ab
 2.  **Ribbon Stabilizers:** For every plaquette $p$ defining a segment of a ribbon $k$, the operator $S_{\text{ribbon}}^{(k,p)} = \prod_{e \in p} Z_e$ enforces the structural connectivity of the strand, possessing the eigenvalue $+1$ for intact ribbons and $-1$ for frayed or disconnected segments.
 3.  **Vertex Stabilizers:** For every vertex $v$ in the braid subgraph, the operator $S_{\text{vert}}^{(v)} = \prod_{e \in \text{star}(v)} X_e$ enforces the conservation of flux at the node, possessing the eigenvalue $+1$ for valid flow and $-1$ for phase defects.
 
-### 10.2.1.1 Commentary: Vacuum Code {#10.2.1.1}
-
-:::info[**Definition of Topological Integrity Rules**]
-:::
-
-The **Stabilizer Group** <Ref id="10.2.1" label="§10.2.1" /> introduces the "Stabilizer Group" for the braid code. In quantum error correction, stabilizers are operators that check for errors without destroying the quantum state. Here, these operators are not arbitrary matrices; they are geometric checks on the graph. This framework directly applies the stabilizer formalism pioneered by <Cite id="A.42" label="(Gottesman, 1997)" />, which generalizes the idea of parity checks to the quantum domain. Just as Gottesman's stabilizers define a codespace as the +1 eigenspace of a group of Pauli operators, the geometric stabilizers define the physical vacuum as the subspace satisfying all topological consistency conditions.
-
-* **Geometric Checks:** These verify that every 3-cycle is closed. A broken cycle signals a "bit-flip" error.
-* **Ribbon Integrity:** These ensure the ribbons are not frayed or cut.
-* **Vertex Checks:** These ensure flux conservation at each node, detecting "phase-flip" errors.
-
-Together, these operators define the "rules of the road" for a valid particle. If the graph violates any of these checks (e.g., a cycle breaks), the system flags an error (syndrome = -1). This formalizes the idea that a particle is a *protected pattern* in the vacuum. The vacuum itself is constantly "measuring" these stabilizers, enforcing the laws of topology.
-
-### 10.2.1.2 Diagram: Stabilizer Schematics {#10.2.1.2}
+### 10.2.1.1 Diagram: Stabilizer Schematics {#10.2.1.1}
 
 :::note[**Visual Representation of Geometric as Vertex Check Operators**]
 :::
@@ -16344,6 +16331,19 @@ Together, these operators define the "rules of the road" for a valid particle. I
              X (e4)
              |
 ```
+
+### 10.2.1.2 Commentary: Vacuum Code {#10.2.1.2}
+
+:::info[**Definition of Topological Integrity Rules**]
+:::
+
+The **Stabilizer Group** <Ref id="10.2.1" label="§10.2.1" /> introduces the "Stabilizer Group" for the braid code. In quantum error correction, stabilizers are operators that check for errors without destroying the quantum state. Here, these operators are not arbitrary matrices; they are geometric checks on the graph. This framework directly applies the stabilizer formalism pioneered by <Cite id="A.42" label="(Gottesman, 1997)" />, which generalizes the idea of parity checks to the quantum domain. Just as Gottesman's stabilizers define a codespace as the +1 eigenspace of a group of Pauli operators, the geometric stabilizers define the physical vacuum as the subspace satisfying all topological consistency conditions.
+
+* **Geometric Checks:** These verify that every 3-cycle is closed. A broken cycle signals a "bit-flip" error.
+* **Ribbon Integrity:** These ensure the ribbons are not frayed or cut.
+* **Vertex Checks:** These ensure flux conservation at each node, detecting "phase-flip" errors.
+
+Together, these operators define the "rules of the road" for a valid particle. If the graph violates any of these checks (e.g., a cycle breaks), the system flags an error (syndrome = -1). This formalizes the idea that a particle is a *protected pattern* in the vacuum. The vacuum itself is constantly "measuring" these stabilizers, enforcing the laws of topology.
 
 ---
 
@@ -17075,8 +17075,8 @@ The proof proceeds via Direct Construction, utilizing topological distance and t
 │
 ├── 10.3.5 Lemma: Thermodynamic Correction
 │   ├── 10.3.5.1 Proof: Thermodynamic Correction
-│   ├── 10.3.5.2 Commentary: Thermodynamic Correction
-│   └── 10.3.5.3 Calculation: Code Distance Verification
+│   ├── 10.3.5.2 Calculation: Code Distance Verification
+│   └── 10.3.5.3 Commentary: Thermodynamic Correction
 │
 ├── 10.3.6 Lemma: Vertex Fock Space Formalization
 │   ├── 10.3.6.1 Proof: Vertex Fock Space Formalization
@@ -17194,7 +17194,7 @@ If both check matrices have nonzero, pairwise distinct columns, each kernel excl
 
 **III. Single-check diagnostic example**
 
-For the three-edge fixture of **Code Distance Verification** <Ref id="10.3.5.3" label="§10.3.5.3" />, the valid geometric sign is $-1$ for $Z_1Z_2Z_3$. With that check alone,
+For the three-edge fixture of **Code Distance Verification** <Ref id="10.3.5.2" label="§10.3.5.2" />, the valid geometric sign is $-1$ for $Z_1Z_2Z_3$. With that check alone,
 
 $$
 (Z_1Z_2Z_3)X_1X_2=X_1X_2(Z_1Z_2Z_3),\qquad
@@ -17274,16 +17274,7 @@ All other branches return $\rho$. For a pure input $|\psi\rangle$, their contrib
 
 Q.E.D.
 
-### 10.3.5.2 Commentary: Thermodynamic Correction {#10.3.5.2}
-
-:::info[**Interpretation of vacuum repair via a specified recovery channel**]
-:::
-
-The channel in **Thermodynamic Correction** <Ref id="10.3.5" label="§10.3.5" /> preserves a logical superposition because each successful inverse acts as the identity on that logical input up to an overall phase. Restoring the stabilizer signs after a deletion is a weaker condition. A thermodynamic mechanism must implement the correct inverse class and control what the environment learns about the encoded state. [Knill and Laflamme's exact recovery conditions](https://arxiv.org/abs/quant-ph/9604034)
-
-The quadratic bound applies to one ideal recovery round under independent edge errors. The original half-rate deletion benchmark describes one possible acceptance probability. Connecting that probability to the recovery channel requires a model of repeated attempts, competing updates, and the effect of a failed attempt. Faults in syndrome extraction and repeated rounds would need additional analysis before a threshold or a self-correction lifetime could be inferred.
-
-### 10.3.5.3 Calculation: Code Distance Verification {#10.3.5.3}
+### 10.3.5.2 Calculation: Code Distance Verification {#10.3.5.2}
 
 :::note[**Evaluation of Syndrome Collisions via a Single Geometric Check**]
 :::
@@ -17331,6 +17322,15 @@ X0 X1 check sign: -1
 
 **Conclusion:**
 Both $X_0$ and $X_1$ flip the check to $+1$, so the check detects them but cannot distinguish them. The identity, $Z_0$, and $X_0X_1$ all give the baseline sign $-1$. This tests one check. The distance of a specified physical code depends on its full check family and the action of its low-weight zero-syndrome errors.
+
+### 10.3.5.3 Commentary: Thermodynamic Correction {#10.3.5.3}
+
+:::info[**Interpretation of vacuum repair via a specified recovery channel**]
+:::
+
+The channel in **Thermodynamic Correction** <Ref id="10.3.5" label="§10.3.5" /> preserves a logical superposition because each successful inverse acts as the identity on that logical input up to an overall phase. Restoring the stabilizer signs after a deletion is a weaker condition. A thermodynamic mechanism must implement the correct inverse class and control what the environment learns about the encoded state. [Knill and Laflamme's exact recovery conditions](https://arxiv.org/abs/quant-ph/9604034)
+
+The quadratic bound applies to one ideal recovery round under independent edge errors. The original half-rate deletion benchmark describes one possible acceptance probability. Connecting that probability to the recovery channel requires a model of repeated attempts, competing updates, and the effect of a failed attempt. Faults in syndrome extraction and repeated rounds would need additional analysis before a threshold or a self-correction lifetime could be inferred.
 
 ---
 
@@ -17487,18 +17487,7 @@ We define the Logical X gate as a conservative redistribution of local twist amo
 
 The **Writhe Shuffling** process (implementing the Logical X Gate, denoted $\mathcal{R}_X$) is defined as the specific sequence of PUC-compliant graph rewrites that transforms the internal writhe configuration from the symmetric vector $(-1, -1, -1)$ to the asymmetric vector $(-2, -1, 0)$ and vice versa. This process constitutes a conservative redistribution of local twist among the ribbons, constrained by the strict invariance of the total writhe $W$ and the linking number $L$.
 
-### 10.4.1.1 Commentary: NOT Gate Mechanics {#10.4.1.1}
-
-:::info[**Realization of Topological Bit Flips via Writhe Redistribution**]
-:::
-
-The execution of a logical Pauli-$X$ operation in Quantum Braid Dynamics is realized as a fundamental topological reconfiguration rather than a simple spin-rotation. In conventional quantum hardware, bit flips are driven by external resonant pulses that rotate state vectors continuously through Hilbert space. Within QBD, the logical $X$ gate ($\mathcal{R}_X$) operates as a writhe shuffling process that redistributes local twist quanta across constituent braid ribbons.
-
-The writhe shuffling operation transforms the symmetric ground state $|0_L\rangle$, defined by the writhe vector $\boldsymbol{w}_0 = (-1, -1, -1)$, into the asymmetric excited state $|1_L\rangle$, defined by $\boldsymbol{w}_1 = (-2, -1, 0)$. This structural surgery unties one unit of twist from the third ribbon and reties it onto the first ribbon. Although this redistribution alters the local geometric profile of individual strands, the total scalar sum of the writhe remains strictly invariant at $W = -3$.
-
-This topological redistribution mechanism preserves fundamental conservation laws while enabling logical computation. Because the total writhe encodes the physical electric charge ($Q = W/3 = -1$), shuffling local twist alters the internal logical state without changing the particle's macroscopic charge. Logical bit flips proceed as internal graph surgeries that decouple computational state transitions from external gauge invariants, ensuring particle stability throughout computation.
-
-### 10.4.1.2 Diagram: X-Gate Topology {#10.4.1.2}
+### 10.4.1.1 Diagram: X-Gate Topology {#10.4.1.1}
 
 :::note[**Visual Representation via Writhe Redistribution**]
 :::
@@ -17515,6 +17504,17 @@ State: |0_L>                  Process: R_X                   State: |1_L>
     [Neutral  ]             2. Straighten R3                    [Charged   ]
                             3. Conserve Tot Writhe (-3)
 ```
+
+### 10.4.1.2 Commentary: NOT Gate Mechanics {#10.4.1.2}
+
+:::info[**Realization of Topological Bit Flips via Writhe Redistribution**]
+:::
+
+The execution of a logical Pauli-$X$ operation in Quantum Braid Dynamics is realized as a fundamental topological reconfiguration rather than a simple spin-rotation. In conventional quantum hardware, bit flips are driven by external resonant pulses that rotate state vectors continuously through Hilbert space. Within QBD, the logical $X$ gate ($\mathcal{R}_X$) operates as a writhe shuffling process that redistributes local twist quanta across constituent braid ribbons.
+
+The writhe shuffling operation transforms the symmetric ground state $|0_L\rangle$, defined by the writhe vector $\boldsymbol{w}_0 = (-1, -1, -1)$, into the asymmetric excited state $|1_L\rangle$, defined by $\boldsymbol{w}_1 = (-2, -1, 0)$. This structural surgery unties one unit of twist from the third ribbon and reties it onto the first ribbon. Although this redistribution alters the local geometric profile of individual strands, the total scalar sum of the writhe remains strictly invariant at $W = -3$.
+
+This topological redistribution mechanism preserves fundamental conservation laws while enabling logical computation. Because the total writhe encodes the physical electric charge ($Q = W/3 = -1$), shuffling local twist alters the internal logical state without changing the particle's macroscopic charge. Logical bit flips proceed as internal graph surgeries that decouple computational state transitions from external gauge invariants, ensuring particle stability throughout computation.
 
 ---
 
@@ -18595,18 +18595,7 @@ The **T-Gate Process**, denoted $\mathcal{R}_T$, is defined as a composite seque
 2.  **Self-Braiding:** A topological transport phase where the loop encircles a single strand of the target ribbon and passes through the framing, realizing a geometric half-Dehn twist.
 3.  **Loop Annihilation:** An inverse rewrite process that de-allocates the temporary loop, returning the graph to vacuum while retaining the accumulated geometric phase on the target qubit.
 
-### 10.8.1.1 Commentary: Geometric Twist {#10.8.1.1}
-
-:::info[**Self-Braiding via Fractional Dehn Twists**]
-:::
-
-Implementing non-Clifford gates (such as the $\pi/4$ phase $T$-gate) is essential for achieving universal quantum computation. While Clifford gates can be efficiently simulated on classical computers, non-Clifford gates inject the non-stabilizer resources needed to unlock full quantum computational power. In Quantum Braid Dynamics, the $T$-gate is realized geometrically through a composite self-braiding process $\mathcal{R}_T$ that executes a fractional Dehn twist on the framing of a ribbon braid.
-
-The self-braiding process proceeds through three distinct topological phases: loop nucleation, topological transport, and loop annihilation. First, an auxiliary closed 3-cycle loop is nucleated adjacent to the target braid. Second, the auxiliary loop is transported through the ribbon framing, encircling a single strand before returning. Finally, the loop undergoes annihilation back into the vacuum, leaving the physical graph structure intact while imparting a topological Aharonov-Bohm phase to the target state.
-
-This topological self-interaction enforces exact phase quantization. Because the accumulated phase factor $e^{i\pi/4}$ is determined by the discrete winding number of the auxiliary loop around the ribbon strand, the rotation angle is protected against analog drift or control amplitude noise. Non-Clifford phase induction is thus grounded in spacetime knot topology, providing a fault-tolerant physical mechanism for universal quantum logic.
-
-### 10.8.1.2 Diagram: T-Gate Transformation {#10.8.1.2}
+### 10.8.1.1 Diagram: T-Gate Transformation {#10.8.1.1}
 
 :::note[**Visual Representation of Self-Braiding as Phase Induction**]
 :::
@@ -18628,6 +18617,17 @@ PHASE 1: Nucleation        PHASE 2: Self-Braiding         PHASE 3: Annihilation
             If Ribbon is Asymmetric (|1_L>), phase accumulates.
             If Ribbon is Symmetric (|0_L>), phase cancels to 0.
 ```
+
+### 10.8.1.2 Commentary: Geometric Twist {#10.8.1.2}
+
+:::info[**Self-Braiding via Fractional Dehn Twists**]
+:::
+
+Implementing non-Clifford gates (such as the $\pi/4$ phase $T$-gate) is essential for achieving universal quantum computation. While Clifford gates can be efficiently simulated on classical computers, non-Clifford gates inject the non-stabilizer resources needed to unlock full quantum computational power. In Quantum Braid Dynamics, the $T$-gate is realized geometrically through a composite self-braiding process $\mathcal{R}_T$ that executes a fractional Dehn twist on the framing of a ribbon braid.
+
+The self-braiding process proceeds through three distinct topological phases: loop nucleation, topological transport, and loop annihilation. First, an auxiliary closed 3-cycle loop is nucleated adjacent to the target braid. Second, the auxiliary loop is transported through the ribbon framing, encircling a single strand before returning. Finally, the loop undergoes annihilation back into the vacuum, leaving the physical graph structure intact while imparting a topological Aharonov-Bohm phase to the target state.
+
+This topological self-interaction enforces exact phase quantization. Because the accumulated phase factor $e^{i\pi/4}$ is determined by the discrete winding number of the auxiliary loop around the ribbon strand, the rotation angle is protected against analog drift or control amplitude noise. Non-Clifford phase induction is thus grounded in spacetime knot topology, providing a fault-tolerant physical mechanism for universal quantum logic.
 
 ---
 
@@ -19330,9 +19330,9 @@ The proof proceeds via Direct Construction, utilizing Solovay-Kitaev approximati
 │
 └── 10.9.5 Example: Shor's Algorithm Implementation
     ├── 10.9.5.1 Calculation: Shor's Algorithm
-    ├── 10.9.5.2 Commentary: Simulation Implications
-    ├── 10.9.5.3 Diagram: Circuit Schematic
-    └── 10.9.5.4 Diagram: Braid Circuit
+    ├── 10.9.5.2 Diagram: Circuit Schematic
+    ├── 10.9.5.3 Diagram: Braid Circuit
+    └── 10.9.5.4 Commentary: Simulation Implications
 ```
 
 ---
@@ -20391,20 +20391,7 @@ p_gate   | shots | peak_lock | single_P | lcm2_P
 **Conclusion:**
 Executing the gate-compiled Beauregard architecture strictly with one- and two-qubit operations recovers the true periods and factors across all three benchmarks ($15 = 3 \times 5$ with $r = 4$ over $10{,}321$ gates; $21 = 3 \times 7$ with non-dyadic $r = 6$ over $18{,}287$ gates; and $35 = 5 \times 7$ with $r = 12$ over $32{,}881$ gates), with two-shot LCM pairing lifting noiseless recovery on $N = 21$ from $0.57$ to $0.85$ and reaching $1.00$ on the $N = 35$ pairs. Under per-gate depolarizing trajectories on $N = 21$, harmonic peak lock drops from $0.90$ at $p = 0$ to $0.67$ at $p = 3 \times 10^{-5}$, $0.39$ at $p = 10^{-4}$, and $0.06$ at $p = 10^{-3}$, demonstrating quantitatively why unencoded gate sequences of depth $\sim 1.8 \times 10^4$ require sub-$10^{-4}$ logical error rates supplied by fault-tolerant encoding.
 
-### 10.9.5.2 Commentary: Simulation Implications {#10.9.5.2}
-
-:::info[**Analysis of Computational Capabilities and Security via Shor Algorithm Emulation**]
-:::
-
-Shor's factoring $N=15$, $21$, and $35$ under gate-level simulation poses a question: Does this mean online banking is vulnerable tomorrow? The answer is no; these $11$-to-$15$-qubit emulations crack 4-to-6-bit numbers in seconds on a classical laptop, a far cry from RSA-2048's 617-digit keys. Real Shor's demands $\sim 20$ million fault-tolerant qubits for a week's runtime on such scales, a milestone experts project for 2035-2040 (IBM/Rigetti roadmaps), with current machines (e.g., Google's 2025 Sycamore at $\sim 100$ noisy qubits) topping out at toy factors like 21.
-
-Yet the simulation spotlights QBD's stakes, where the background causal graph network serves as the physical computer substrate. In this relational graph model, structured tripartite braid elements act as logical qubits, while local graph rewrites implement quantum logic gates. This physical architecture implies scalable hardware capable of compressing deployment timelines through thermodynamic self-correction and vacuum packing efficiency.
-
-The unencoded noise threshold seen in $N = 21$ (where harmonic lock drops from $0.90$ to $0.06$ once physical per-gate noise reaches $p = 10^{-3}$ across $\sim 1.8 \times 10^4$ gates) directly motivates the distance-$3$ error suppression bound ($p_{\mathrm{eff}} \propto p^2$) derived in **Topological Fault Tolerance** <Ref id="10.3.2" label="§10.3.2" />. Driven by the thermodynamic arrow of time, entropic relaxation heals local graph defects, providing a direct mechanism to suppress logical gate errors into the sub-$10^{-4}$ regime needed for non-cryptographic applications like molecular simulation, materials discovery, and protein folding optimization.
-
-For cryptography, the horizon is actionable: NIST's post-quantum standards (Kyber for encryption, Dilithium for signatures, finalized August 2024) harden protocols against Shor, mandating migration by 2030 (deprecation) and 2035 (sunset). Banks and governments are shifting (Chrome flags PQC-ready sites now) but legacy exposure lingers, risking a "harvest now, decrypt later" surge.
-
-### 10.9.5.3 Diagram: Circuit Schematic {#10.9.5.3}
+### 10.9.5.2 Diagram: Circuit Schematic {#10.9.5.2}
 
 :::note[**Schematic Representation of the Shor Algorithm Circuit as Circuit Schematic**]
 :::
@@ -20426,7 +20413,7 @@ Input Register (3 Qubits):
         (Superposition)     (Catalytic Control)         (Interference)
 ```
 
-### 10.9.5.4 Diagram: Braid Circuit {#10.9.5.4}
+### 10.9.5.3 Diagram: Braid Circuit {#10.9.5.3}
 
 :::note[**Visual Representation of the Algorithm as a Braid Process**]
 :::
@@ -20453,6 +20440,19 @@ LAYER 1: LOGICAL VIEW
     
     Substrate: [   Vacuum Graph G_0 (Temp = ln 2, d=3 Protection)   ]
 ```
+
+### 10.9.5.4 Commentary: Simulation Implications {#10.9.5.4}
+
+:::info[**Analysis of Computational Capabilities and Security via Shor Algorithm Emulation**]
+:::
+
+Shor's factoring $N=15$, $21$, and $35$ under gate-level simulation poses a question: Does this mean online banking is vulnerable tomorrow? The answer is no; these $11$-to-$15$-qubit emulations crack 4-to-6-bit numbers in seconds on a classical laptop, a far cry from RSA-2048's 617-digit keys. Real Shor's demands $\sim 20$ million fault-tolerant qubits for a week's runtime on such scales, a milestone experts project for 2035-2040 (IBM/Rigetti roadmaps), with current machines (e.g., Google's 2025 Sycamore at $\sim 100$ noisy qubits) topping out at toy factors like 21.
+
+Yet the simulation spotlights QBD's stakes, where the background causal graph network serves as the physical computer substrate. In this relational graph model, structured tripartite braid elements act as logical qubits, while local graph rewrites implement quantum logic gates. This physical architecture implies scalable hardware capable of compressing deployment timelines through thermodynamic self-correction and vacuum packing efficiency.
+
+The unencoded noise threshold seen in $N = 21$ (where harmonic lock drops from $0.90$ to $0.06$ once physical per-gate noise reaches $p = 10^{-3}$ across $\sim 1.8 \times 10^4$ gates) directly motivates the distance-$3$ error suppression bound ($p_{\mathrm{eff}} \propto p^2$) derived in **Topological Fault Tolerance** <Ref id="10.3.2" label="§10.3.2" />. Driven by the thermodynamic arrow of time, entropic relaxation heals local graph defects, providing a direct mechanism to suppress logical gate errors into the sub-$10^{-4}$ regime needed for non-cryptographic applications like molecular simulation, materials discovery, and protein folding optimization.
+
+For cryptography, the horizon is actionable: NIST's post-quantum standards (Kyber for encryption, Dilithium for signatures, finalized August 2024) harden protocols against Shor, mandating migration by 2030 (deprecation) and 2035 (sunset). Banks and governments are shifting (Chrome flags PQC-ready sites now) but legacy exposure lingers, risking a "harvest now, decrypt later" surge.
 
 ---
 

@@ -45,18 +45,7 @@ $$
 
 The logical sequencer label $t_L$ orders graph updates, and $H(e)$ records an edge history label. A comparison assigns a coordinate-time increment $\Delta T$ to a logical interval and a proper duration $\Delta\tau$ to the registered transitions of a represented clock. In that comparison $\Delta\tau/\Delta T$ is the discrete lapse estimate. A ratio of changes in $H(e)$ and $t_L$ represents it when the corresponding clock calibrations have been established.
 
-### 14.1.1.1 Commentary: Speed of Processing {#14.1.1.1}
-
-:::info[**Physical Interpretation of the Lapse via Local Information Throughput**]
-:::
-
-The lapse function $N(x)$ acquires a concrete information-theoretic interpretation within Quantum Braid Dynamics, acting as the local frame rate or processing throughput of the universe. In classical general relativity, the lapse function is introduced as a kinematic gauge choice governing the interval of proper time between adjacent spacelike hypersurfaces. In QBD, $N(x)$ emerges from the discrete density of local graph rewrite updates relative to the global logical clock depth.
-
-Relational graph networks process computational updates at rates determined by local topological complexity. In low-density vacuum regions where topological entanglements are minimal, graph rewrites execute rapidly, establishing a high local frame rate ($N \approx 1$) where proper time advances in step with global logical clock ticks. Conversely, in high-density matter configurations or intense gravitational wells, the high concentration of 3-cycles and ribbon crossings requires significantly more rewrite steps to process state transitions, causing the local frame rate to drop ($N < 1$).
-
-For a calibrated observer normal to the spatial slices, suppose each physical clock tick represents proper duration $q$. If the clock registers $\nu_{\mathrm{tick}}$ ticks per unit coordinate time, it accumulates proper duration $q\nu_{\mathrm{tick}}\,\mathrm dt$ in a coordinate interval $\mathrm dt$. Its lapse is $N=q\nu_{\mathrm{tick}}$. In terms of the coordinate waiting time $w=1/\nu_{\mathrm{tick}}$ per local tick, the same lapse is $N=q/w$. Comparing this physical clock with the timestamp ratio requires a calibration of the duration assigned to the increments along the observer path.
-
-### 14.1.1.2 Diagram: Spacetime Foliation {#14.1.1.2}
+### 14.1.1.1 Diagram: Spacetime Foliation {#14.1.1.1}
 
 :::note[**Visualization of Spacetime Foliation illustrating the Contrast between Discrete Sequencer Ticks as Continuous Manifold Slices**]
 :::
@@ -80,6 +69,17 @@ For a calibrated observer normal to the spatial slices, suppose each physical cl
        the normal clock at x2 registers less proper duration.*
 
 ```
+
+### 14.1.1.2 Commentary: Speed of Processing {#14.1.1.2}
+
+:::info[**Physical Interpretation of the Lapse via Local Information Throughput**]
+:::
+
+The lapse function $N(x)$ acquires a concrete information-theoretic interpretation within Quantum Braid Dynamics, acting as the local frame rate or processing throughput of the universe. In classical general relativity, the lapse function is introduced as a kinematic gauge choice governing the interval of proper time between adjacent spacelike hypersurfaces. In QBD, $N(x)$ emerges from the discrete density of local graph rewrite updates relative to the global logical clock depth.
+
+Relational graph networks process computational updates at rates determined by local topological complexity. In low-density vacuum regions where topological entanglements are minimal, graph rewrites execute rapidly, establishing a high local frame rate ($N \approx 1$) where proper time advances in step with global logical clock ticks. Conversely, in high-density matter configurations or intense gravitational wells, the high concentration of 3-cycles and ribbon crossings requires significantly more rewrite steps to process state transitions, causing the local frame rate to drop ($N < 1$).
+
+For a calibrated observer normal to the spatial slices, suppose each physical clock tick represents proper duration $q$. If the clock registers $\nu_{\mathrm{tick}}$ ticks per unit coordinate time, it accumulates proper duration $q\nu_{\mathrm{tick}}\,\mathrm dt$ in a coordinate interval $\mathrm dt$. Its lapse is $N=q\nu_{\mathrm{tick}}$. In terms of the coordinate waiting time $w=1/\nu_{\mathrm{tick}}$ per local tick, the same lapse is $N=q/w$. Comparing this physical clock with the timestamp ratio requires a calibration of the duration assigned to the increments along the observer path.
 
 ---
 
@@ -2314,7 +2314,7 @@ The proof proceeds by sequential deduction through the complete five-stage deriv
 ### Phase I: Substrate Foundation & Microstate Equilibrium (Chapter 5)
 - **Equilibrium Fixed Point**: The microscopic phase-space volume fixes the equilibrium 3-cycle area density to $\rho_3^* \approx 0.037061$ per Planck area unit $\ell_0^2$ (**Transcendental Balance** <Ref id="5.4.1" label="§5.4.1" />).
 - **Non-Perturbative RG Stability**: Dynamic Renormalization Group (RG) analysis proves that the equilibrium density $\rho_3^*$ is a stable attractor fixed point ($\beta(\bar{\lambda}^*) = 0$) protected against parameter drift (**Vacuum Stability** <Ref id="5.4.2" label="§5.4.2" />).
-- **Statistical Self-Averaging**: Exponential correlation decay ensures that global density fluctuations vanish as $\text{Var}(\langle \rho_3 \rangle) \le C_2 / N_t$, yielding a deterministic macrostate (**Controlled Fluctuations** <Ref id="5.5.7.2" label="§5.5.7.2" />).
+- **Statistical Self-Averaging**: Exponential correlation decay ensures that global density fluctuations vanish as $\text{Var}(\langle \rho_3 \rangle) \le C_2 / N_t$, yielding a deterministic macrostate (**Controlled Fluctuations** <Ref id="5.5.7.3" label="§5.5.7.3" />).
 - **Non-Local Cycle Suppression**: Long non-manifold cycles are exponentially suppressed $\mathbb{E}[C_k] \le N_t (D_{\max} p_{\max})^k$, guaranteeing a manifold-like topology (**Long-Cycle Tail** <Ref id="5.5.8" label="§5.5.8" />).
 - **Conditional Dimension**: Two-sided fourth-power ball growth gives dimension four for a measured limit under the compactness hypotheses (**Conditional Ball Growth** <Ref id="5.5.9" label="§5.5.9" />).
 - **Causal Diamond Volume Scaling**: The iid count law controls normalized volume estimates in a prescribed geometry. Establishing the corresponding law and a Lorentzian limit for QBD remains a reconstruction question (**Iid Diamond Count Concentration** <Ref id="5.5.10" label="§5.5.10" />).

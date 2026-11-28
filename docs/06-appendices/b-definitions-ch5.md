@@ -93,7 +93,7 @@ Section 5.1.2.1 formalizes the properties of the QBD proof regarding spatial clu
 
 ---
 
-### 5.1.2.3 Type-Theoretic Validation via Lean 4 and Mathlib {#5.1.2.3}
+### 5.1.2.2 Type-Theoretic Validation via Lean 4 and Mathlib {#5.1.2.2}
 
 :::note[**Lean 4 Encoding of Spatial Cluster Decomposition via Finite Pinsker Inequality**]
 :::
@@ -327,7 +327,7 @@ Section 5.1.3.1 formalizes the properties of the QBD proof regarding correlation
 
 ---
 
-### 5.1.3.3 Type-Theoretic Validation via Lean 4 and Mathlib {#5.1.3.3}
+### 5.1.3.2 Type-Theoretic Validation via Lean 4 and Mathlib {#5.1.3.2}
 
 :::note[**Lean 4 Encoding of Correlation Decay via Geometric Path-Weight Envelopes**]
 :::
@@ -502,7 +502,7 @@ Section 5.1.4.1 formalizes the properties of the QBD proof regarding gaussian mu
 
 ---
 
-### 5.1.4.3 Type-Theoretic Validation via Lean 4 and Mathlib {#5.1.4.3}
+### 5.1.4.2 Type-Theoretic Validation via Lean 4 and Mathlib {#5.1.4.2}
 
 :::note[**Lean 4 Encoding of Gaussian Mutual Information via Multivariate Gaussian Entropy and Gram Diagonalization**]
 :::
@@ -1015,7 +1015,7 @@ Section 5.2.3.1 formalizes the properties of the QBD proof regarding vacuum perm
 
 ---
 
-### 5.2.3.3 Type-Theoretic Validation via Lean 4 and Mathlib {#5.2.3.3}
+### 5.2.3.2 Type-Theoretic Validation via Lean 4 and Mathlib {#5.2.3.2}
 
 :::note[**Lean 4 Encoding of Vacuum Permittivity via Zero-Density Flux Evaluation**]
 :::
@@ -1223,7 +1223,7 @@ Section 5.2.4.2 formalizes the properties of the QBD calculation regarding precu
 
 ---
 
-### 5.2.4.4 Type-Theoretic Validation via Lean 4 and Mathlib {#5.2.4.4}
+### 5.2.4.3 Type-Theoretic Validation via Lean 4 and Mathlib {#5.2.4.3}
 
 :::note[**Lean 4 Encoding of Geometric Autocatalysis via Quadratic Precursor Scaling**]
 :::
@@ -1501,7 +1501,7 @@ Section 5.2.5.2 formalizes the properties of the QBD calculation regarding frict
 
 ---
 
-### 5.2.5.4 Type-Theoretic Validation via Lean 4 and Mathlib {#5.2.5.4}
+### 5.2.5.3 Type-Theoretic Validation via Lean 4 and Mathlib {#5.2.5.3}
 
 :::note[**Lean 4 Encoding of Frictional Suppression via Exponential Stress Factor**]
 :::
@@ -1663,7 +1663,7 @@ Section 5.2.6.2 formalizes the properties of the QBD calculation regarding stres
 
 ---
 
-### 5.2.6.4 Type-Theoretic Validation via Lean 4 and Mathlib {#5.2.6.4}
+### 5.2.6.3 Type-Theoretic Validation via Lean 4 and Mathlib {#5.2.6.3}
 
 :::note[**Lean 4 Encoding of Entropic and Catalytic Decay via Deletion Flux Expansion and Remainder**]
 :::
@@ -2081,7 +2081,7 @@ Section 5.2.7.2 formalizes the properties of the QBD calculation regarding jump 
 
 ---
 
-### 5.2.7.4 Type-Theoretic Validation via Lean 4 and Mathlib {#5.2.7.4}
+### 5.2.7.3 Type-Theoretic Validation via Lean 4 and Mathlib {#5.2.7.3}
 
 :::note[**Lean 4 Encoding of Kramers-Moyal Continuum Expansion via Jump-Moment Scaling**]
 :::
@@ -2395,7 +2395,7 @@ Section 5.2.8.2 formalizes the properties of the QBD calculation regarding finit
 
 ---
 
-### 5.2.8.4 Type-Theoretic Validation via Lean 4 Core {#5.2.8.4}
+### 5.2.8.3 Type-Theoretic Validation via Lean 4 Core {#5.2.8.3}
 
 :::note[**Lean 4 Encoding of Initial-Depth Chord Bound via Rooted-Tree Depth Parity**]
 :::
@@ -2948,7 +2948,7 @@ Section 5.3.4 formalizes the properties of the QBD definition regarding viabilit
 
 ---
 
-### 5.3.4.2 Calculation: Constitutive Analytical Priors Verification {#5.3.4.2}
+### 5.3.4.1 Calculation: Constitutive Analytical Priors Verification {#5.3.4.1}
 
 :::note[**Verification of Constitutive Scales via Non-Perturbative Phase Boundaries**]
 :::
@@ -3106,7 +3106,7 @@ Regime check: scalar drive stable (J < 0); tree branching in weak survival windo
 The numerical evaluation establishes the quantitative separation between the driven continuum attractor ($\rho^* = 0.037061$, $J = -0.332922$), the symmetric-damping nucleation barrier ($\rho_c = 0.130034$, splitting under $\Lambda_0 = 2^{-6}$ into conjugate fixed points $0.052225$ and $0.077809$), and the unpumped undamped mean-field extinction ($\Delta = -28.300553 < 0$), showing that the clustering-adjusted effective branching rate ($\hat{\lambda}_{\mathrm{eff}} = \hat{\lambda}(1 + 0.55) = 0.443889 \in [0.353553, 0.750000)$ with $\kappa_{\mathrm{clust}} = 0.55$) falls directly inside the Bethe-tree weak-survival interval as an effective-rate correspondence capturing core clustering on the non-Markovian timestamped rewrite chain.
 
 **In Plain English:**  
-Section 5.3.4.2 formalizes the properties of the QBD calculation regarding constitutive analytical priors verification.
+Section 5.3.4.1 formalizes the properties of the QBD calculation regarding constitutive analytical priors verification.
 
 ---
 
@@ -3276,7 +3276,7 @@ Section 5.4.3.1 formalizes the properties of the QBD proof regarding global stab
 
 ---
 
-### 5.4.3.3 Type-Theoretic Validation via Lean 4 and Mathlib {#5.4.3.3}
+### 5.4.3.2 Type-Theoretic Validation via Lean 4 and Mathlib {#5.4.3.2}
 
 :::note[**Lean 4 Encoding of Global Stability via Drift Factorization and Restoration Velocity**]
 :::
@@ -3573,7 +3573,7 @@ Section 5.4.4.1 formalizes the properties of the QBD proof regarding catalysis b
 
 ---
 
-### 5.4.4.3 Calculation: Catalytic Reference Interval {#5.4.4.3}
+### 5.4.4.2 Calculation: Catalytic Reference Interval {#5.4.4.2}
 
 :::note[**Evaluation of the Catalytic Interval via Reference Endpoints**]
 :::
@@ -3614,11 +3614,11 @@ All coefficients lie in [0, e-1] and below 3.
 The sampled coefficients increase from zero to the reference value at unit activation entropy. Every value lies within the analytically derived interval and remains below three. These evaluations validate the conditional coefficient bound, without inferring a universal phase or stability restriction from the sampled interval.
 
 **In Plain English:**  
-Section 5.4.4.3 formalizes the properties of the QBD calculation regarding catalytic reference interval.
+Section 5.4.4.2 formalizes the properties of the QBD calculation regarding catalytic reference interval.
 
 ---
 
-### 5.4.4.4 Type-Theoretic Validation via Lean 4 and Mathlib {#5.4.4.4}
+### 5.4.4.3 Type-Theoretic Validation via Lean 4 and Mathlib {#5.4.4.3}
 
 :::note[**Lean 4 Encoding of Catalysis Bounds via Equilibrium Sign Brackets**]
 :::
@@ -3913,7 +3913,7 @@ Section 5.5.2.1 formalizes the properties of the QBD proof regarding strict loca
 
 ---
 
-### 5.5.2.4 Calculation: Proposal Locality Metric Verification {#5.5.2.4}
+### 5.5.2.2 Calculation: Proposal Locality Metric Verification {#5.5.2.2}
 
 :::note[**Verification of Proposal Locality via Horizon Confinement**]
 :::
@@ -3998,11 +3998,11 @@ Verification Successful: 100% of addition proposals satisfy d_bar <= 2.
 ```
 
 **In Plain English:**  
-Section 5.5.2.4 formalizes the properties of the QBD calculation regarding proposal locality metric verification.
+Section 5.5.2.2 formalizes the properties of the QBD calculation regarding proposal locality metric verification.
 
 ---
 
-### 5.5.2.5 Type-Theoretic Validation via Lean 4 Core {#5.5.2.5}
+### 5.5.2.3 Type-Theoretic Validation via Lean 4 Core {#5.5.2.3}
 
 :::note[**Lean 4 Encoding of Strict Locality via Frozen Two-Path Support**]
 :::
@@ -4103,7 +4103,7 @@ Section 5.5.3.1 formalizes the properties of the QBD proof regarding bounded deg
 
 ---
 
-### 5.5.3.3 Calculation: Degree Distribution and Scar Immunity {#5.5.3.3}
+### 5.5.3.2 Calculation: Degree Distribution and Scar Immunity {#5.5.3.2}
 
 :::note[**Finite Increment Tails via Exact Bernoulli Counting**]
 :::
@@ -4160,11 +4160,11 @@ sampled final: mean degree 2.0040
 The sample degree means are arithmetic summaries. The exact rational trial outcomes confirm the binomial tail inequality in the tested fixture.
 
 **In Plain English:**  
-Section 5.5.3.3 formalizes the properties of the QBD calculation regarding degree distribution and scar immunity.
+Section 5.5.3.2 formalizes the properties of the QBD calculation regarding degree distribution and scar immunity.
 
 ---
 
-### 5.5.3.4 Type-Theoretic Validation via Lean 4 Core {#5.5.3.4}
+### 5.5.3.3 Type-Theoretic Validation via Lean 4 Core {#5.5.3.3}
 
 :::note[**Lean 4 Encoding of Scar Permanence and Immunity via Acyclic Deletion Grammar**]
 :::
@@ -4245,7 +4245,7 @@ Machine-checked Lean 4 proofs certify the formal claims verified in Section 5.5.
 
 ---
 
-### 5.5.3.5 Type-Theoretic Validation via Lean 4 and Mathlib {#5.5.3.5}
+### 5.5.3.4 Type-Theoretic Validation via Lean 4 and Mathlib {#5.5.3.4}
 
 :::note[**Lean 4 Encoding of Bounded Degree via Stochastic Coupling and Tail Comparison**]
 :::
@@ -4422,7 +4422,7 @@ Section 5.5.4.2 formalizes the properties of the QBD calculation regarding delet
 
 ---
 
-### 5.5.4.4 Type-Theoretic Validation via Lean 4 Core {#5.5.4.4}
+### 5.5.4.3 Type-Theoretic Validation via Lean 4 Core {#5.5.4.3}
 
 :::note[**Lean 4 Encoding of Distinct Incident Deletion Bound via Combinatorial Multiplicity and Neighbor Bounds**]
 :::
@@ -4431,7 +4431,7 @@ Type-theoretic certification of the deterministic incident deletion and neighbor
 
 1.  **Model:** Finite directed graphs with bounded total vertex degree, canonical incident triangle lists, and distinct deleted incident edges represent combinatorial collision counting.
 2.  **Certified Claims:** The module certifies the exact combinatorial upper bound on distinct incident edge deletions in terms of active triangle trials together with the directed neighbor-count bounds of at most $\Delta - 1$ for triangles sharing an incident edge in **Distinct Incident Deletion Bound** <Ref id="5.5.4.1" label="§5.5.4.1" />.
-3.  **Scope Boundary:** This Core module certifies the deterministic per-realization multiplicity and neighbor-count bounds; the expected-value deletion inequality is certified separately in **Type-Theoretic Validation via Lean 4 and Mathlib** <Ref id="5.5.4.5" label="§5.5.4.5" />.
+3.  **Scope Boundary:** This Core module certifies the deterministic per-realization multiplicity and neighbor-count bounds; the expected-value deletion inequality is certified separately in **Type-Theoretic Validation via Lean 4 and Mathlib** <Ref id="5.5.4.4" label="§5.5.4.4" />.
 
 ```lean
 import QBD.Ch05.Defs
@@ -4485,7 +4485,7 @@ Machine-checked Lean 4 proofs certify the formal claims verified in Section 5.5.
 
 ---
 
-### 5.5.4.5 Type-Theoretic Validation via Lean 4 and Mathlib {#5.5.4.5}
+### 5.5.4.4 Type-Theoretic Validation via Lean 4 and Mathlib {#5.5.4.4}
 
 :::note[**Lean 4 Encoding of Distinct Incident Deletion Bound via Graph-Derived Multiplicity Expectations**]
 :::
@@ -4727,7 +4727,7 @@ Section 5.5.5.1 formalizes the properties of the QBD proof regarding conditional
 
 ---
 
-### 5.5.5.3 Type-Theoretic Validation via Lean 4 and Mathlib {#5.5.5.3}
+### 5.5.5.2 Type-Theoretic Validation via Lean 4 and Mathlib {#5.5.5.2}
 
 :::note[**Lean 4 Encoding of Conditional Scar Saturation Law via Scalar Closure Contraction**]
 :::
@@ -4878,7 +4878,7 @@ Section 5.5.6.1 formalizes the properties of the QBD proof regarding uniform cur
 
 ---
 
-### 5.5.6.3 Type-Theoretic Validation via Lean 4 and Mathlib {#5.5.6.3}
+### 5.5.6.2 Type-Theoretic Validation via Lean 4 and Mathlib {#5.5.6.2}
 
 :::note[**Lean 4 Encoding of Uniform Curvature Bound via Degree-Bounded Ollivier-Ricci Estimates**]
 :::
@@ -5085,7 +5085,7 @@ Section 5.5.7.3 formalizes the properties of the QBD proof regarding correlation
 
 ---
 
-### 5.5.7.5 Type-Theoretic Validation via Lean 4 and Mathlib {#5.5.7.5}
+### 5.5.7.4 Type-Theoretic Validation via Lean 4 and Mathlib {#5.5.7.4}
 
 :::note[**Lean 4 Encoding of Correlation Decay and Controlled Fluctuations via Chebyshev Concentration**]
 :::
@@ -5224,7 +5224,7 @@ Section 5.5.8.1 formalizes the properties of the QBD proof regarding long-cycle 
 
 ---
 
-### 5.5.8.3 Type-Theoretic Validation via Lean 4 and Mathlib {#5.5.8.3}
+### 5.5.8.2 Type-Theoretic Validation via Lean 4 and Mathlib {#5.5.8.2}
 
 :::note[**Lean 4 Encoding of Long-Cycle Tail via Outdegree Walk Counting and Exponential Suppression**]
 :::
@@ -5405,7 +5405,7 @@ Section 5.5.9.1 formalizes the properties of the QBD proof regarding conditional
 
 ---
 
-### 5.5.9.3 Type-Theoretic Validation via Lean 4 and Mathlib {#5.5.9.3}
+### 5.5.9.2 Type-Theoretic Validation via Lean 4 and Mathlib {#5.5.9.2}
 
 :::note[**Lean 4 Encoding of Conditional Ball Growth via Rescaled Power-Law Envelopes**]
 :::
@@ -5629,7 +5629,7 @@ Section 5.5.10.1 formalizes the properties of the QBD proof regarding iid diamon
 
 ---
 
-### 5.5.10.3 Calculation: Myrheim-Meyer Dimension Estimator {#5.5.10.3}
+### 5.5.10.2 Calculation: Myrheim-Meyer Dimension Estimator {#5.5.10.2}
 
 :::note[**Numerical Inversion via a Prescribed Dimension Calibration**]
 :::
@@ -5685,11 +5685,11 @@ Synthetic statistic 0.0501: estimated dimension 3.9976
 The inversion confirms the prescribed calibration at dimension four, while the nearby synthetic input illustrates sensitivity to the statistic.
 
 **In Plain English:**  
-Section 5.5.10.3 formalizes the properties of the QBD calculation regarding myrheim-meyer dimension estimator.
+Section 5.5.10.2 formalizes the properties of the QBD calculation regarding myrheim-meyer dimension estimator.
 
 ---
 
-### 5.5.10.4 Type-Theoretic Validation via Lean 4 and Mathlib {#5.5.10.4}
+### 5.5.10.3 Type-Theoretic Validation via Lean 4 and Mathlib {#5.5.10.3}
 
 :::note[**Lean 4 Encoding of Iid Diamond Count Concentration via Binomial and Bernstein Inequalities**]
 :::

@@ -1731,39 +1731,39 @@ The proof proceeds by partition into the comb and continuing-prefix cases of an 
 │
 ├── 1.3.5 Lemma: Finite Information Substrate
 │   ├── 1.3.5.1 Proof: Finite Information Substrate
-│   ├── 1.3.5.2 Commentary: Information Density
-│   ├── 1.3.5.3 Validation: Lean 4 Core
-│   └── 1.3.5.4 Validation: Lean 4 and Mathlib
+│   ├── 1.3.5.2 Validation: Lean 4 Core
+│   ├── 1.3.5.3 Validation: Lean 4 and Mathlib
+│   └── 1.3.5.4 Commentary: Information Density
 │
 ├── 1.3.6 Lemma: Backward Accumulation
 │   ├── 1.3.6.1 Proof: Backward Accumulation
-│   ├── 1.3.6.2 Commentary: History Accumulation
-│   └── 1.3.6.3 Validation: Lean 4 Core
+│   ├── 1.3.6.2 Validation: Lean 4 Core
+│   └── 1.3.6.3 Commentary: History Accumulation
 │
 ├── 1.3.7 Lemma: Finite State Recurrence
 │   ├── 1.3.7.1 Proof: Finite State Recurrence
-│   ├── 1.3.7.2 Commentary: State Recurrence
-│   └── 1.3.7.3 Validation: Lean 4 Core
+│   ├── 1.3.7.2 Validation: Lean 4 Core
+│   └── 1.3.7.3 Commentary: State Recurrence
 │
 ├── 1.3.8 Lemma: Supertask Impossibility
 │   ├── 1.3.8.1 Proof: Supertask Impossibility
-│   ├── 1.3.8.2 Commentary: Physical Duration and Logical Indexing
-│   └── 1.3.8.3 Validation: Lean 4 Core
+│   ├── 1.3.8.2 Validation: Lean 4 Core
+│   └── 1.3.8.3 Commentary: Physical Duration and Logical Indexing
 │
 ├── 1.3.9 Lemma: Finite Capacity of History Encodings
 │   ├── 1.3.9.1 Proof: Finite Capacity of History Encodings
-│   ├── 1.3.9.2 Commentary: History Trees and Recoverability
-│   └── 1.3.9.3 Validation: Lean 4 Core
+│   ├── 1.3.9.2 Validation: Lean 4 Core
+│   └── 1.3.9.3 Commentary: History Trees and Recoverability
 │
 ├── 1.3.10 Lemma: Departure After an Infinite Hold
 │   ├── 1.3.10.1 Proof: Departure After an Infinite Hold
-│   ├── 1.3.10.2 Commentary: Autonomous Activity and Idle Time
-│   └── 1.3.10.3 Validation: Lean 4 and Mathlib
+│   ├── 1.3.10.2 Validation: Lean 4 and Mathlib
+│   └── 1.3.10.3 Commentary: Autonomous Activity and Idle Time
 │
 └── 1.3.11 Proof: Temporal Finitude
     ├── 1.3.11.1 Example: Grim Reaper Paradox
-    ├── 1.3.11.2 Diagram: Grim Reaper Paradox
-    └── 1.3.11.3 Validation: Lean 4 Core
+    ├── 1.3.11.2 Validation: Lean 4 Core
+    └── 1.3.11.3 Diagram: Grim Reaper Paradox
 ```
 
 ---
@@ -1854,16 +1854,7 @@ Thus both entropies satisfy the displayed quadratic bound (**Finite Information 
 
 Q.E.D.
 
-### 1.3.5.2 Commentary: Information Density {#1.3.5.2}
-
-:::info[**Realizations and Graph Trajectories**]
-:::
-
-A tick can involve several elementary choices even though its visible output is a single graph. The choice list distinguishes events such as a proposal being rejected before merge and a selected proposal being suppressed by a reciprocal partner. Those events can have the same visible output. Counting the possible lists gives an upper bound for the entropy of the realized choices and, by deterministic mapping, for the entropy of the trajectory they produce. For a fixed past, the same count bounds the number of distinct one-tick extensions because each list determines a successor.
-
-The growth estimate uses the number of candidate paths and triangles in each snapshot. Its quadratic dependence on the horizon comes from summing a linear bound on those counts. A state observed at the end of the run can carry less information than the trajectory leading to it. Recoverability from that state is a separate requirement that depends on which histories are meant to remain distinguishable.
-
-### 1.3.5.3 Type-Theoretic Validation via Lean 4 Core {#1.3.5.3}
+### 1.3.5.2 Type-Theoretic Validation via Lean 4 Core {#1.3.5.2}
 
 :::note[**Lean 4 Encoding of Finite Information Substrate via Support Products and Horizon Summation**]
 :::
@@ -1872,7 +1863,7 @@ Type-theoretic certification of the discrete counting and quadratic horizon boun
 
 1.  **Model:** Finite directed Boolean graphs with bounded incoming and outgoing degrees, per-tick trial counts for binary additions and at-most-four-outcome triangle deletions, and cumulative horizon sums represent the discrete update support across ticks.
 2.  **Certified Claims:** The module certifies the frozen-snapshot support product bound, the per-tick linear-growth trial exponent bound, and the quadratic horizon sum bound both for abstract bounded trial counts and for concrete candidate-chord and directed-triangle counts in **Finite Information Substrate** <Ref id="1.3.5.1" label="§1.3.5.1" />.
-3.  **Scope Boundary:** Uniform degree bounds and at-most-linear vertex growth are supplied as discrete hypotheses. Real-valued Shannon entropy bounds and the entropy chain rule are certified separately in **Type-Theoretic Validation via Lean 4 and Mathlib** <Ref id="1.3.5.4" label="§1.3.5.4" />.
+3.  **Scope Boundary:** Uniform degree bounds and at-most-linear vertex growth are supplied as discrete hypotheses. Real-valued Shannon entropy bounds and the entropy chain rule are certified separately in **Type-Theoretic Validation via Lean 4 and Mathlib** <Ref id="1.3.5.3" label="§1.3.5.3" />.
 
 ```lean
 import QBD.Ch01.L1_5_5_RelationalVertexEmergence
@@ -2017,8 +2008,7 @@ end QBD.Ch01
 
 The machine-checked proofs establish the frozen-snapshot support product bound and the quadratic horizon bound on accumulated trial exponents under uniform degree limits and linear vertex growth, including the concrete bound derived directly from candidate chords and directed triangles. Real-valued Shannon entropy inequalities and the entropy chain rule are established in the companion Mathlib validation. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the finitary counting claims of **Finite Information Substrate** <Ref id="1.3.5" label="§1.3.5" />.
 
-
-### 1.3.5.4 Type-Theoretic Validation via Lean 4 and Mathlib {#1.3.5.4}
+### 1.3.5.3 Type-Theoretic Validation via Lean 4 and Mathlib {#1.3.5.3}
 
 :::note[**Lean 4 Encoding of Finite Information Substrate via Real Shannon Entropy and Chain Rule**]
 :::
@@ -2248,6 +2238,15 @@ end QBDMathlib.Ch01
 
 The machine-checked proofs establish nonnegativity, the binary-logarithm support bound, bijection invariance, self-loop simple-path invariance, the exact chain rule, and subadditivity for finite-support real Shannon entropy in bits. Continuous differential entropy and infinite-alphabet coding limits remain outside this finite-distribution formalization. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying the information-theoretic claims of **Finite Information Substrate** <Ref id="1.3.5" label="§1.3.5" />.
 
+### 1.3.5.4 Commentary: Information Density {#1.3.5.4}
+
+:::info[**Realizations and Graph Trajectories**]
+:::
+
+A tick can involve several elementary choices even though its visible output is a single graph. The choice list distinguishes events such as a proposal being rejected before merge and a selected proposal being suppressed by a reciprocal partner. Those events can have the same visible output. Counting the possible lists gives an upper bound for the entropy of the realized choices and, by deterministic mapping, for the entropy of the trajectory they produce. For a fixed past, the same count bounds the number of distinct one-tick extensions because each list determines a successor.
+
+The growth estimate uses the number of candidate paths and triangles in each snapshot. Its quadratic dependence on the horizon comes from summing a linear bound on those counts. A state observed at the end of the run can carry less information than the trajectory leading to it. Recoverability from that state is a separate requirement that depends on which histories are meant to remain distinguishable.
+
 ---
 
 ### 1.3.6 Lemma: Backward Accumulation {#1.3.6}
@@ -2312,16 +2311,7 @@ $$
 
 Q.E.D.
 
-### 1.3.6.2 Commentary: History Accumulation {#1.3.6.2}
-
-:::info[**Records and Shannon Entropy**]
-:::
-
-One permanent entry in the occurrence record can be added by a deterministic step. In that case the record gets larger, while the conditional Shannon entropy of the step is zero because its outcome is known from the trajectory prefix. This example separates a combinatorial fact about the record from a probabilistic property of the law on trajectories.
-
-For stochastic updates, the lower bound concerns the conditional entropy given the full preceding trajectory. The premise requires a positive bound on the specified steps even after conditioning on that information. A local count of alternative rewrites may help identify where such uncertainty could arise, but the probabilities of the alternatives determine the actual entropy contribution. An occurrence ledger and an entropy estimate therefore answer different questions about history.
-
-### 1.3.6.3 Type-Theoretic Validation via Lean 4 Core {#1.3.6.3}
+### 1.3.6.2 Type-Theoretic Validation via Lean 4 Core {#1.3.6.2}
 
 :::note[**Lean 4 Encoding of Backward Accumulation via Append-Only Ledgers and Edge Balance**]
 :::
@@ -2530,6 +2520,15 @@ end QBD.Ch01
 
 The machine-checked proofs establish that append-only ledger increments at distinct ticks are disjoint, that counted active increments yield linear ledger growth, and that edge-count balance bounds active ticks across any preceding window by the asymmetric edge cap plus twice the observation ledger size. Conditional Shannon entropy lower bounds on stochastic trajectories remain outside this combinatorial formalization. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the ledger and edit-balance claims of **Backward Accumulation** <Ref id="1.3.6" label="§1.3.6" />.
 
+### 1.3.6.3 Commentary: History Accumulation {#1.3.6.3}
+
+:::info[**Records and Shannon Entropy**]
+:::
+
+One permanent entry in the occurrence record can be added by a deterministic step. In that case the record gets larger, while the conditional Shannon entropy of the step is zero because its outcome is known from the trajectory prefix. This example separates a combinatorial fact about the record from a probabilistic property of the law on trajectories.
+
+For stochastic updates, the lower bound concerns the conditional entropy given the full preceding trajectory. The premise requires a positive bound on the specified steps even after conditioning on that information. A local count of alternative rewrites may help identify where such uncertainty could arise, but the probabilities of the alternatives determine the actual entropy contribution. An occurrence ledger and an entropy estimate therefore answer different questions about history.
+
 ---
 
 ### 1.3.7 Lemma: Finite State Recurrence {#1.3.7}
@@ -2607,16 +2606,7 @@ The example separates recurrence of the adjacency projection from recurrence of 
 
 Q.E.D.
 
-### 1.3.7.2 Commentary: State Recurrence {#1.3.7.2}
-
-:::info[**Spatial Recurrence and Occurrence Identity**]
-:::
-
-Two snapshots can carry the same directed edges while referring to different creation occurrences. An edge may be deleted and then restored at the same directed pair by a fresh constructor action. Both snapshots display the same adjacency entry, but the ledger distinguishes the two occurrences and records which edges supported the later creation.
-
-The finite count applies to the projection that retains only adjacency on the fixed vertex set. Treating the recurrence as a relation between occurrences would identify two different objects that have the same projection. The time labels of observations preserve their order even when the projection repeats. An argument about recurrence of the full state needs a state space and transition law that include the relevant active data.
-
-### 1.3.7.3 Type-Theoretic Validation via Lean 4 Core {#1.3.7.3}
+### 1.3.7.2 Type-Theoretic Validation via Lean 4 Core {#1.3.7.2}
 
 :::note[**Lean 4 Encoding of Finite State Recurrence via Pigeonhole Counting and Ledger Separation**]
 :::
@@ -2720,6 +2710,15 @@ end QBD.Ch01
 
 The machine-checked proofs establish that more than $2^{N(N-1)}$ observations on a fixed finite vertex set force a repeated loop-free directed adjacency, while any intervening appended record distinguishes the corresponding snapshot-ledger pairs, as demonstrated explicitly by the three-tick deletion-and-reinsertion example. Recurrence applies solely to the fixed-vertex adjacency projection and does not constrain dynamical transition laws. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the logical claims of **Finite State Recurrence** <Ref id="1.3.7" label="§1.3.7" />.
 
+### 1.3.7.3 Commentary: State Recurrence {#1.3.7.3}
+
+:::info[**Spatial Recurrence and Occurrence Identity**]
+:::
+
+Two snapshots can carry the same directed edges while referring to different creation occurrences. An edge may be deleted and then restored at the same directed pair by a fresh constructor action. Both snapshots display the same adjacency entry, but the ledger distinguishes the two occurrences and records which edges supported the later creation.
+
+The finite count applies to the projection that retains only adjacency on the fixed vertex set. Treating the recurrence as a relation between occurrences would identify two different objects that have the same projection. The time labels of observations preserve their order even when the projection repeats. An argument about recurrence of the full state needs a state space and transition law that include the relevant active data.
+
 ---
 
 ### 1.3.8 Lemma: Supertask Impossibility {#1.3.8}
@@ -2782,18 +2781,7 @@ The strict inequality follows from the floor bound and $\tau_0>0$. The contradic
 
 Q.E.D.
 
-### 1.3.8.2 Commentary: Physical Duration and Logical Indexing {#1.3.8.2}
-
-:::info[**Physical Duration and Logical Indexing**]
-:::
-
-The duration bound describes a sequence of nonoverlapping physical operations inside a specified interval. The bound becomes weaker as the minimum duration decreases, and the argument uses a positive lower bound common to all the steps being counted. Geometrically decreasing waiting times illustrate why a statement about elapsed duration depends on that premise.
-
-Logical time enumerates the updates and does not assign an elapsed duration to them by itself. When a given trajectory has a first step, choosing zero for its index fixes a convention for describing that trajectory. A finite physical execution and a finite distinguishable history are separate consequences of their respective premises. Relating either quantity to all possible logical predecessors requires a statement about the dynamics. The counted steps must lie completely inside the physical observation interval.
-
-By construction, a logical tick in which neither a retained addition nor an actual deletion occurs advances the sequencer index $t_L$ while registering no active transition and contributing zero physical duration. Because the physical interval bound counts only those active ticks separated by a strictly positive minimum step duration $\tau_0$, idle ticks can accumulate arbitrarily in logical indexing without inflating elapsed physical time. The active-step bound in **Supertask Impossibility** <Ref id="1.3.8" label="§1.3.8" /> holds conditioned on each specified finite trajectory and any chosen common initial configuration.
-
-### 1.3.8.3 Type-Theoretic Validation via Lean 4 Core {#1.3.8.3}
+### 1.3.8.2 Type-Theoretic Validation via Lean 4 Core {#1.3.8.2}
 
 :::note[**Lean 4 Encoding of Supertask Impossibility via Ordered Step-Interval Induction**]
 :::
@@ -2873,6 +2861,17 @@ end QBD.Ch01
 
 The machine-checked proofs confirm that sequential nonoverlapping intervals with a positive minimum duration fit at most the integer floor of the observation window divided by that minimum, excluding any family exceeding that bound. The formalization uses natural-number duration units and treats the positive duration floor as an explicit premise. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the discrete execution bounds of **Supertask Impossibility** <Ref id="1.3.8" label="§1.3.8" />.
 
+### 1.3.8.3 Commentary: Physical Duration and Logical Indexing {#1.3.8.3}
+
+:::info[**Physical Duration and Logical Indexing**]
+:::
+
+The duration bound describes a sequence of nonoverlapping physical operations inside a specified interval. The bound becomes weaker as the minimum duration decreases, and the argument uses a positive lower bound common to all the steps being counted. Geometrically decreasing waiting times illustrate why a statement about elapsed duration depends on that premise.
+
+Logical time enumerates the updates and does not assign an elapsed duration to them by itself. When a given trajectory has a first step, choosing zero for its index fixes a convention for describing that trajectory. A finite physical execution and a finite distinguishable history are separate consequences of their respective premises. Relating either quantity to all possible logical predecessors requires a statement about the dynamics. The counted steps must lie completely inside the physical observation interval.
+
+By construction, a logical tick in which neither a retained addition nor an actual deletion occurs advances the sequencer index $t_L$ while registering no active transition and contributing zero physical duration. Because the physical interval bound counts only those active ticks separated by a strictly positive minimum step duration $\tau_0$, idle ticks can accumulate arbitrarily in logical indexing without inflating elapsed physical time. The active-step bound in **Supertask Impossibility** <Ref id="1.3.8" label="§1.3.8" /> holds conditioned on each specified finite trajectory and any chosen common initial configuration.
+
 ---
 
 ### 1.3.9 Lemma: Finite Capacity of History Encodings {#1.3.9}
@@ -2913,16 +2912,7 @@ The induction hypothesis $n_j\ge2^j$ gives $n_{j+1}\ge2\cdot2^j=2^{j+1}$. In par
 
 Q.E.D.
 
-### 1.3.9.2 Commentary: History Trees and Recoverability {#1.3.9.2}
-
-:::info[**History Trees and Recoverability**]
-:::
-
-A comb branches at each counted point but keeps only one continuing branch. Its terminal alternatives distinguish where the history stopped, if the observation retains those alternatives as different records. A continuing binary tree has a stronger property. Every counted prefix supplies two continuing alternatives, and the set of histories at the final depth contains all those alternatives.
-
-Injectivity expresses the requirement that different histories in the selected family be recoverable from distinct present states. The counting bound uses that requirement together with the size of the codomain. It measures branch depth in the specified family. Applying it to logical elapsed time requires a relation between branch depth and the ticks of the histories under consideration. Distinct termination records must survive until the specified observation for the comb estimate to apply.
-
-### 1.3.9.3 Type-Theoretic Validation via Lean 4 Core {#1.3.9.3}
+### 1.3.9.2 Type-Theoretic Validation via Lean 4 Core {#1.3.9.2}
 
 :::note[**Lean 4 Encoding of Finite History Capacity via Comb Traces and Binary Prefix Trees**]
 :::
@@ -3026,6 +3016,15 @@ end QBD.Ch01
 **Verification Summary:**
 
 The machine-checked proofs establish that encoding all retained comb traces requires at least $K + 1$ states and that encoding all depth-$K$ prefixes of a continuing binary tree requires at least $2^K$ states, yielding the corresponding linear and logarithmic depth bounds. Relating branch depth to logical time and verifying retention of termination records remain outside this finite counting module. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the branching capacity claims of **Finite Capacity of History Encodings** <Ref id="1.3.9" label="§1.3.9" />.
+
+### 1.3.9.3 Commentary: History Trees and Recoverability {#1.3.9.3}
+
+:::info[**History Trees and Recoverability**]
+:::
+
+A comb branches at each counted point but keeps only one continuing branch. Its terminal alternatives distinguish where the history stopped, if the observation retains those alternatives as different records. A continuing binary tree has a stronger property. Every counted prefix supplies two continuing alternatives, and the set of histories at the final depth contains all those alternatives.
+
+Injectivity expresses the requirement that different histories in the selected family be recoverable from distinct present states. The counting bound uses that requirement together with the size of the codomain. It measures branch depth in the specified family. Applying it to logical elapsed time requires a relation between branch depth and the ticks of the histories under consideration. Distinct termination records must survive until the specified observation for the comb estimate to apply.
 
 ---
 
@@ -3161,16 +3160,7 @@ $$
 
 Q.E.D.
 
-### 1.3.10.2 Commentary: Autonomous Activity and Idle Time {#1.3.10.2}
-
-:::info[**Constraints on the Onset of Activity from Time-Homogeneous Evolution**]
-:::
-
-An idle tick can advance the logical index while leaving the state that supplies the next transition law unchanged. Under a time-homogeneous transition law, a state that admits departure carries the same departure probability at each successive visit. Even a very small departure probability gives a geometrically decaying weight to a long idle stretch. The opposite case is an absorbing state, which can persist indefinitely and supplies no departure mechanism under that transition law (**Departure After an Infinite Hold** <Ref id="1.3.10" label="§1.3.10" />).
-
-The finite creation ledger is an independent premise in the application to temporal finitude. A finite snapshot provides a bound on the edges present at one tick, while repeated recreation of an edge can enlarge the ledger indefinitely. The ledger premise limits the total activity in the past, and time homogeneity then excludes a departure from the resulting indefinitely idle stretch. An externally scheduled change of the transition law would alter the holding probabilities used in that argument.
-
-### 1.3.10.3 Type-Theoretic Validation via Lean 4 and Mathlib {#1.3.10.3}
+### 1.3.10.2 Type-Theoretic Validation via Lean 4 and Mathlib {#1.3.10.2}
 
 :::note[**Lean 4 Encoding of Departure After an Infinite Hold via Measure-Theoretic Geometric Decay**]
 :::
@@ -3308,6 +3298,15 @@ end QBDMathlib.Ch01
 
 The machine-checked proofs establish the geometric holding recurrence, prove that finite-hold departure probabilities vanish asymptotically for every state and tick, and apply countable subadditivity to certify measure zero for departure after any infinite hold. Time-inhomogeneous transition laws remain outside this formalization. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying the measure-theoretic claims of **Departure After an Infinite Hold** <Ref id="1.3.10" label="§1.3.10" />.
 
+### 1.3.10.3 Commentary: Autonomous Activity and Idle Time {#1.3.10.3}
+
+:::info[**Constraints on the Onset of Activity from Time-Homogeneous Evolution**]
+:::
+
+An idle tick can advance the logical index while leaving the state that supplies the next transition law unchanged. Under a time-homogeneous transition law, a state that admits departure carries the same departure probability at each successive visit. Even a very small departure probability gives a geometrically decaying weight to a long idle stretch. The opposite case is an absorbing state, which can persist indefinitely and supplies no departure mechanism under that transition law (**Departure After an Infinite Hold** <Ref id="1.3.10" label="§1.3.10" />).
+
+The finite creation ledger is an independent premise in the application to temporal finitude. A finite snapshot provides a bound on the edges present at one tick, while repeated recreation of an edge can enlarge the ledger indefinitely. The ledger premise limits the total activity in the past, and time homogeneity then excludes a departure from the resulting indefinitely idle stretch. An externally scheduled change of the transition law would alter the holding probabilities used in that argument.
+
 ---
 
 ### 1.3.11 Proof: Temporal Finitude {#1.3.11}
@@ -3413,38 +3412,7 @@ $$
 
 This contradicts $K_{n+1}=0$. The two cases exhaust the possible histories. The diagnosis concerns the incompatibility of this accumulation schedule with the specified causal action rule. The intervals $t_n-t_{n+1}=2^{-n}$ tend to zero, illustrating the role of a positive minimum duration in **Supertask Impossibility** <Ref id="1.3.8" label="§1.3.8" />.
 
-### 1.3.11.2 Diagram: Grim Reaper Paradox {#1.3.11.2}
-
-:::note[**Visualization of Asymptotic Convergence through the Grim Reaper Paradox**]
-:::
-
-```text
-┌───────────────────────────────────────────────────────────────────────┐
-│                    THE GRIM REAPER PARADOX                            │
-└───────────────────────────────────────────────────────────────────────┘
-
-   The Scenario: An infinite line of Reapers.
-   Each reaper acts exactly when Fred is alive immediately before its time.
-
-   Time:   12:00                                                   1:00
-   Range:    [-------------------------------------------------------]
-
-   Reaper    R(∞)... R(4)    R(3)        R(2)                    R(1)
-   Location: |.......|.......|...........|.......................|
-             ^       ^       ^           ^                       ^
-             |       |       |           |                       |
-   Trigger:  (...)  12:07   12:15       12:30                   1:00
-
-   THE LOGICAL CRASH:
-   1. If no reaper acts, Fred is alive when R(1) is due, so R(1) acts.
-   2. If R(n) acts, no reaper has acted earlier, so Fred is alive
-      when R(n+1) is due. The rule requires R(n+1) to act earlier.
-
-   CONCLUSION:
-   The specified schedule and action rule admit no consistent history.
-```
-
-### 1.3.11.3 Type-Theoretic Validation via Lean 4 Core {#1.3.11.3}
+### 1.3.11.2 Type-Theoretic Validation via Lean 4 Core {#1.3.11.2}
 
 :::note[**Lean 4 Encoding of Temporal Finitude via Modular Capacity Assembly and Schedule Contradiction**]
 :::
@@ -3512,6 +3480,37 @@ end QBD.Ch01
 **Verification Summary:**
 
 The machine-checked proofs assemble the finite capacity inequalities for general, comb, and continuing binary history encodings directly from the per-lemma modules and establish that no zero-indexed action sequence satisfies the Grim Reaper consistency rules. Real-analytic entropy claims remain outside this discrete Core formalization, while the two-sided Markov departure result of **Departure After an Infinite Hold** <Ref id="1.3.10" label="§1.3.10" /> is certified separately via Lean 4 and Mathlib in its companion validation. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the assembled finitary claims of **Temporal Finitude** <Ref id="1.3.11" label="§1.3.11" />.
+
+### 1.3.11.3 Diagram: Grim Reaper Paradox {#1.3.11.3}
+
+:::note[**Visualization of Asymptotic Convergence through the Grim Reaper Paradox**]
+:::
+
+```text
+┌───────────────────────────────────────────────────────────────────────┐
+│                    THE GRIM REAPER PARADOX                            │
+└───────────────────────────────────────────────────────────────────────┘
+
+   The Scenario: An infinite line of Reapers.
+   Each reaper acts exactly when Fred is alive immediately before its time.
+
+   Time:   12:00                                                   1:00
+   Range:    [-------------------------------------------------------]
+
+   Reaper    R(∞)... R(4)    R(3)        R(2)                    R(1)
+   Location: |.......|.......|...........|.......................|
+             ^       ^       ^           ^                       ^
+             |       |       |           |                       |
+   Trigger:  (...)  12:07   12:15       12:30                   1:00
+
+   THE LOGICAL CRASH:
+   1. If no reaper acts, Fred is alive when R(1) is due, so R(1) acts.
+   2. If R(n) acts, no reaper has acted earlier, so Fred is alive
+      when R(n+1) is due. The rule requires R(n+1) to act earlier.
+
+   CONCLUSION:
+   The specified schedule and action rule admit no consistent history.
+```
 
 ---
 
@@ -3658,16 +3657,7 @@ def newCreationHeight {N : Nat} (G : TimestampedGraph (AbstractEvent N))
   1 + G.incomingMaximum source
 ```
 
-### 1.4.4.1 Commentary: Temporal Discreteness {#1.4.4.1}
-
-:::info[**Thermodynamic and Topological Role of Discretized Creation Markers**]
-:::
-
-A creation occurrence carries two temporal coordinates with different roles. Its scheduler birth tick identifies when the parallel update installed the edge. Its causal height records the source-side incoming maximum plus one. Independent regions can acquire equal heights at different ticks, and independent additions can share a tick. Equality of either coordinate alone therefore does not identify events. The ordered pair together with the birth tick identifies a creation in the stated scheduler, while the height provides the strict inequality used on actual predecessor dependencies.
-
-The initialized spatial tree has height zero on every edge. Those simultaneous spatial relations are not chronological successor chains. Subsequent records retain their assigned heights even when the active neighborhood changes. If an edge is deleted and later recreated, its current adjacency value can agree with an earlier snapshot while its occurrence record differs. This separation gives the historical inclusion a precise object to preserve and avoids requiring a spatial vertex to maintain one mutable clock for every past and future use.
-
-### 1.4.4.2 Diagram: Timestamp Evolution {#1.4.4.2}
+### 1.4.4.1 Diagram: Timestamp Evolution {#1.4.4.1}
 
 :::note[**Illustration via Immutable Timestamp Assignment during Graph Evolution**]
 :::
@@ -3691,6 +3681,15 @@ The initialized spatial tree has height zero on every edge. Those simultaneous s
    CONSTRAINT: H(e) is immutable once assigned.
 ```
 
+### 1.4.4.2 Commentary: Temporal Discreteness {#1.4.4.2}
+
+:::info[**Thermodynamic and Topological Role of Discretized Creation Markers**]
+:::
+
+A creation occurrence carries two temporal coordinates with different roles. Its scheduler birth tick identifies when the parallel update installed the edge. Its causal height records the source-side incoming maximum plus one. Independent regions can acquire equal heights at different ticks, and independent additions can share a tick. Equality of either coordinate alone therefore does not identify events. The ordered pair together with the birth tick identifies a creation in the stated scheduler, while the height provides the strict inequality used on actual predecessor dependencies.
+
+The initialized spatial tree has height zero on every edge. Those simultaneous spatial relations are not chronological successor chains. Subsequent records retain their assigned heights even when the active neighborhood changes. If an edge is deleted and later recreated, its current adjacency value can agree with an earlier snapshot while its occurrence record differs. This separation gives the historical inclusion a precise object to preserve and avoids requiring a spatial vertex to maintain one mutable clock for every past and future use.
+
 ---
 
 ### 1.4.5 Theorem: Monotonicity of History {#1.4.5}
@@ -3713,18 +3712,18 @@ The proof proceeds by induction, demonstrating that self-loops admit no stable t
 │
 ├── 1.4.6 Lemma: Irreflexivity of Timestamps
 │   ├── 1.4.6.1 Proof: Irreflexivity of Timestamps
-│   ├── 1.4.6.2 Commentary: Loop Exclusion
-│   └── 1.4.6.3 Validation: Lean 4 Core
+│   ├── 1.4.6.2 Validation: Lean 4 Core
+│   └── 1.4.6.3 Commentary: Loop Exclusion
 │
 ├── 1.4.7 Lemma: Transitive Causal Monotonicity
 │   ├── 1.4.7.1 Proof: Transitive Causal Monotonicity
-│   ├── 1.4.7.2 Commentary: Lamport Ordering
-│   └── 1.4.7.3 Validation: Lean 4 Core
+│   ├── 1.4.7.2 Validation: Lean 4 Core
+│   └── 1.4.7.3 Commentary: Lamport Ordering
 │
 ├── 1.4.8 Lemma: Least Admissible Causal Height
 │   ├── 1.4.8.1 Proof: Least Admissible Causal Height
-│   ├── 1.4.8.2 Commentary: Causal Height and Scheduler Delay
-│   └── 1.4.8.3 Validation: Lean 4 Core
+│   ├── 1.4.8.2 Validation: Lean 4 Core
+│   └── 1.4.8.3 Commentary: Causal Height and Scheduler Delay
 │
 └── 1.4.9 Proof: Monotonicity of History
     └── 1.4.9.1 Validation: Lean 4 Core
@@ -3838,18 +3837,7 @@ $$
 
 Q.E.D.
 
-### 1.4.6.2 Commentary: Loop Exclusion {#1.4.6.2}
-
-:::info[**Logical and Topological Prevention of Grandfather Paradoxes**]
-:::
-
-The logical exclusion of self-loops represents the atomic prevention of closed timelike curves. In general relativity, closed timelike curves permit retroactive causal influence, leading to logical inconsistencies. In QBD's pre-geometric framework, the stability contradiction ensures that no event can serve as its own cause, enforcing strict irreflexivity.
-
-This structure maintains a distinction between the dependency graph of creation occurrences and the active spatial graph $G_t$. Each dependency step strictly increases causal height, so a nonempty chain returning to its starting occurrence would require that occurrence's height to exceed itself (**Monotonicity of History** <Ref id="1.4.9" label="§1.4.9" />). A directed triangle closes a circuit among spatial vertices. Its three active edges do not impose a closed chain of dependencies among their creation occurrences.
-
-The contradiction concerns a stable assignment satisfying the recurrence on the graph containing the proposed self-loop. A provisional value computed from the pre-insertion graph is not itself such a stable assignment. Using this algebraic obstruction as a constructor rejection rule therefore requires the constructor to enforce the stated consistency condition, or to reject self-loops directly under the irreflexive causal-link constraint. The calculation does not equate an unchecked provisional timestamp with a successful validation.
-
-### 1.4.6.3 Type-Theoretic Validation via Lean 4 Core {#1.4.6.3}
+### 1.4.6.2 Type-Theoretic Validation via Lean 4 Core {#1.4.6.2}
 
 :::note[**Lean 4 Encoding of Timestamp Irreflexivity via Fixed-Point Obstruction and Re-Evaluation Divergence**]
 :::
@@ -3946,6 +3934,17 @@ end QBD.Ch01
 
 The machine-checked proofs establish that a self-loop cannot satisfy the recursive incoming-maximum timestamp equation, that post-insertion re-evaluation diverges linearly without a finite fixed point, and that strict causal monotonicity enforces irreflexivity of dependency reachability. Concrete constructor rejection mechanics remain outside this algebraic certificate. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the logical claims of **Irreflexivity of Timestamps** <Ref id="1.4.6" label="§1.4.6" />.
 
+### 1.4.6.3 Commentary: Loop Exclusion {#1.4.6.3}
+
+:::info[**Logical and Topological Prevention of Grandfather Paradoxes**]
+:::
+
+The logical exclusion of self-loops represents the atomic prevention of closed timelike curves. In general relativity, closed timelike curves permit retroactive causal influence, leading to logical inconsistencies. In QBD's pre-geometric framework, the stability contradiction ensures that no event can serve as its own cause, enforcing strict irreflexivity.
+
+This structure maintains a distinction between the dependency graph of creation occurrences and the active spatial graph $G_t$. Each dependency step strictly increases causal height, so a nonempty chain returning to its starting occurrence would require that occurrence's height to exceed itself (**Monotonicity of History** <Ref id="1.4.9" label="§1.4.9" />). A directed triangle closes a circuit among spatial vertices. Its three active edges do not impose a closed chain of dependencies among their creation occurrences.
+
+The contradiction concerns a stable assignment satisfying the recurrence on the graph containing the proposed self-loop. A provisional value computed from the pre-insertion graph is not itself such a stable assignment. Using this algebraic obstruction as a constructor rejection rule therefore requires the constructor to enforce the stated consistency condition, or to reject self-loops directly under the irreflexive causal-link constraint. The calculation does not equate an unchecked provisional timestamp with a successful validation.
+
 ---
 
 ### 1.4.7 Lemma: Transitive Causal Monotonicity {#1.4.7}
@@ -4006,16 +4005,7 @@ $$
 
 Q.E.D.
 
-### 1.4.7.2 Commentary: Lamport Ordering {#1.4.7.2}
-
-:::info[**Clock Synchronization and Topological Arrow of Time**]
-:::
-
-Sequential causality and spatial adjacency carry different information. A later incoming edge can meet an older outgoing edge at the same spatial vertex without making the latter a causal successor. Its immutable height is not recomputed. In a closed spatial triangle this timestamp drop blocks continuation around the perimeter as a strictly increasing chronological chain. The spatial cycle and the acyclic dependency order can consequently coexist without identifying their vertex domains or requiring the active graph to be a directed acyclic graph.
-
-The chain hypothesis records both succession and predecessor presence at the instant of creation. It is this snapshot membership that justifies the maximum inequality in the proof. A spatial walk assembled from edges created in another order has no such implication. Heights increase along recorded dependencies, following the ordering condition for Lamport's logical clocks <Cite id="A.60" label="(Lamport, 1978)" />. Scheduler birth ticks distinguish repeated creations and identify the parallel update index. These two coordinates together permit a precise account of causal ancestry without changing old outgoing heights whenever the spatial incidence pattern is modified.
-
-### 1.4.7.3 Type-Theoretic Validation via Lean 4 Core {#1.4.7.3}
+### 1.4.7.2 Type-Theoretic Validation via Lean 4 Core {#1.4.7.2}
 
 :::note[**Lean 4 Encoding of Transitive Causal Monotonicity via Chain Height Induction**]
 :::
@@ -4140,6 +4130,15 @@ end QBD.Ch01
 
 The machine-checked proofs confirm that heights along any sequentially instantiated dependency chain increase by at least one unit per step, yielding both strict monotonicity and the end-to-end length bound, and that every admissible labeling strictly increases along the nonempty transitive closure of dependencies. Non-chronological spatial walks remain outside this dependency-chain module. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the logical claims of **Transitive Causal Monotonicity** <Ref id="1.4.7" label="§1.4.7" />.
 
+### 1.4.7.3 Commentary: Lamport Ordering {#1.4.7.3}
+
+:::info[**Clock Synchronization and Topological Arrow of Time**]
+:::
+
+Sequential causality and spatial adjacency carry different information. A later incoming edge can meet an older outgoing edge at the same spatial vertex without making the latter a causal successor. Its immutable height is not recomputed. In a closed spatial triangle this timestamp drop blocks continuation around the perimeter as a strictly increasing chronological chain. The spatial cycle and the acyclic dependency order can consequently coexist without identifying their vertex domains or requiring the active graph to be a directed acyclic graph.
+
+The chain hypothesis records both succession and predecessor presence at the instant of creation. It is this snapshot membership that justifies the maximum inequality in the proof. A spatial walk assembled from edges created in another order has no such implication. Heights increase along recorded dependencies, following the ordering condition for Lamport's logical clocks <Cite id="A.60" label="(Lamport, 1978)" />. Scheduler birth ticks distinguish repeated creations and identify the parallel update index. These two coordinates together permit a precise account of causal ancestry without changing old outgoing heights whenever the spatial incidence pattern is modified.
+
 ---
 
 ### 1.4.8 Lemma: Least Admissible Causal Height {#1.4.8}
@@ -4248,16 +4247,7 @@ These are the membership and comparison conditions for $h$ to be the pointwise l
 
 Q.E.D.
 
-### 1.4.8.2 Commentary: Causal Height and Scheduler Delay {#1.4.8.2}
-
-:::info[**Invariance of Least Causal Heights under Dependency-Preserving Rescheduling**]
-:::
-
-The birth tick places an occurrence in a particular execution. Its causal height records the integer constraints imposed by the occurrences on which it depends. A global delay can move an occurrence to a later tick while preserving both its predecessors and its initial or later status. When those data are preserved throughout the history, the admissibility conditions are identical, so the pointwise least heights coincide (**Least Admissible Causal Height** <Ref id="1.4.8" label="§1.4.8" />).
-
-The preservation condition matters when updates are rescheduled. Moving a creation across a deletion can change which incoming occurrences are present in its pre-tick snapshot. A later insertion of the same edge can also replace a predecessor by a distinct occurrence, even if the active adjacency looks the same. The fixed dependency relation and birth floors therefore determine what the height records. Changes to those inputs require a new evaluation of the recurrence.
-
-### 1.4.8.3 Type-Theoretic Validation via Lean 4 Core {#1.4.8.3}
+### 1.4.8.2 Type-Theoretic Validation via Lean 4 Core {#1.4.8.2}
 
 :::note[**Lean 4 Encoding of Least Admissible Causal Height via Strong Birth-Tick Induction**]
 :::
@@ -4344,6 +4334,15 @@ end QBD.Ch01
 **Verification Summary:**
 
 The machine-checked proofs establish by strong induction on birth tick that the zero-initialized source-maximum height is the unique pointwise least admissible labeling, and that the concrete insertion rule selects the least positive height strictly above all incoming heights at the source vertex. Scheduler policies that change predecessor availability remain outside this formalization. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the logical claims of **Least Admissible Causal Height** <Ref id="1.4.8" label="§1.4.8" />.
+
+### 1.4.8.3 Commentary: Causal Height and Scheduler Delay {#1.4.8.3}
+
+:::info[**Invariance of Least Causal Heights under Dependency-Preserving Rescheduling**]
+:::
+
+The birth tick places an occurrence in a particular execution. Its causal height records the integer constraints imposed by the occurrences on which it depends. A global delay can move an occurrence to a later tick while preserving both its predecessors and its initial or later status. When those data are preserved throughout the history, the admissibility conditions are identical, so the pointwise least heights coincide (**Least Admissible Causal Height** <Ref id="1.4.8" label="§1.4.8" />).
+
+The preservation condition matters when updates are rescheduled. Moving a creation across a deletion can change which incoming occurrences are present in its pre-tick snapshot. A later insertion of the same edge can also replace a predecessor by a distinct occurrence, even if the active adjacency looks the same. The fixed dependency relation and birth floors therefore determine what the height records. Changes to those inputs require a new evaluation of the recurrence.
 
 ---
 
@@ -4602,13 +4601,13 @@ The proof proceeds by construction, decomposing any valid transformation in the 
 │
 ├── 1.5.5 Lemma: Relational Vertex Emergence
 │   ├── 1.5.5.1 Proof: Relational Vertex Emergence
-│   ├── 1.5.5.2 Commentary: Ontological Minimality
-│   └── 1.5.5.3 Validation: Lean 4 Core
+│   ├── 1.5.5.2 Validation: Lean 4 Core
+│   └── 1.5.5.3 Commentary: Ontological Minimality
 │
 ├── 1.5.6 Lemma: Reversibility of Primitives
 │   ├── 1.5.6.1 Proof: Reversibility of Primitives
-│   ├── 1.5.6.2 Commentary: Constructor Reversibility
-│   └── 1.5.6.3 Validation: Lean 4 Core
+│   ├── 1.5.6.2 Validation: Lean 4 Core
+│   └── 1.5.6.3 Commentary: Constructor Reversibility
 │
 └── 1.5.7 Proof: Vacuum Repertoire
     └── 1.5.7.1 Validation: Lean 4 Core
@@ -4726,18 +4725,7 @@ $$
 
 Q.E.D.
 
-### 1.5.5.2 Commentary: Ontological Minimality {#1.5.5.2}
-
-:::info[**Ontological Significance of Vertex Subordination**]
-:::
-
-By subordinating the existence of vertices strictly to the incidence of directed edges, the theory enforces a radical ontological minimality. Vertices are not independent, pre-existing physical objects that float freely in a background space; they exist exclusively as the endpoints of active causal relations. This formulation eliminates the need for an independent vertex-creation mechanism, ensuring that space, matter, and event loci emerge purely from the accretion and pruning of relational connections.
-
-This relational subordination guarantees that empty space cannot exist as an autonomous substance. A vertex deprived of all incident edges ceases to participate in the active state graph, carrying zero structural weight in the task space. Consequently, spatial volume and physical entity identity are constructed from the bottom up out of network topology, preventing non-relational substantivalism from polluting the substrate.
-
-The result distinguishes the fixed ambient vertex set of this primitive repertoire from the vertices currently supported by at least one edge. Activation and isolation alter incidence status within that ambient set. Neither operation creates a new vertex label or proves an extension of the ambient set to arbitrary graph sizes. A variable-vertex model therefore needs a separately specified state-space construction; it cannot be inferred solely from an endpoint becoming active.
-
-### 1.5.5.3 Type-Theoretic Validation via Lean 4 Core {#1.5.5.3}
+### 1.5.5.2 Type-Theoretic Validation via Lean 4 Core {#1.5.5.2}
 
 :::note[**Lean 4 Encoding of Relational Vertex Emergence via Degree Updates and Motif Counting**]
 :::
@@ -5195,6 +5183,17 @@ end QBD.Ch01
 
 The machine-checked proofs confirm that elementary edge additions and deletions preserve the ambient vertex enumeration, update incoming, outgoing, and total degrees by exact unit increments, govern active-vertex membership solely through edge incidence, preserve irreflexive asymmetric adjacency across legal traces, and bound candidate chords and canonical triangles by the simple two-path count. Variable-vertex extensions and dynamical weighting remain outside this fixed-ambient kinematic module. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the logical claims of **Relational Vertex Emergence** <Ref id="1.5.5" label="§1.5.5" />.
 
+### 1.5.5.3 Commentary: Ontological Minimality {#1.5.5.3}
+
+:::info[**Ontological Significance of Vertex Subordination**]
+:::
+
+By subordinating the existence of vertices strictly to the incidence of directed edges, the theory enforces a radical ontological minimality. Vertices are not independent, pre-existing physical objects that float freely in a background space; they exist exclusively as the endpoints of active causal relations. This formulation eliminates the need for an independent vertex-creation mechanism, ensuring that space, matter, and event loci emerge purely from the accretion and pruning of relational connections.
+
+This relational subordination guarantees that empty space cannot exist as an autonomous substance. A vertex deprived of all incident edges ceases to participate in the active state graph, carrying zero structural weight in the task space. Consequently, spatial volume and physical entity identity are constructed from the bottom up out of network topology, preventing non-relational substantivalism from polluting the substrate.
+
+The result distinguishes the fixed ambient vertex set of this primitive repertoire from the vertices currently supported by at least one edge. Activation and isolation alter incidence status within that ambient set. Neither operation creates a new vertex label or proves an extension of the ambient set to arbitrary graph sizes. A variable-vertex model therefore needs a separately specified state-space construction; it cannot be inferred solely from an endpoint becoming active.
+
 ---
 
 ### 1.5.6 Lemma: Reversibility of Primitives {#1.5.6}
@@ -5256,16 +5255,7 @@ $$
 
 Q.E.D.
 
-### 1.5.6.2 Commentary: Constructor Reversibility {#1.5.6.2}
-
-:::info[**Recorded Restoration and Chronological Evolution**]
-:::
-
-An active deletion keeps enough information for the pointwise inverse when the old edge and its height are saved. The restoration writes the recorded height directly. A fresh addition at the same ordered pair instead computes its height from the present input graph. The two operations can therefore agree on adjacency and differ in their height fields.
-
-The historical record distinguishes occurrences even when the active fields are restored. An implementation that needs reversible bookkeeping can retain the edited pair and its old height as part of its record. The chronology of fresh constructor actions remains governed by the creation rule. Reading the inverse as an identity on active fields makes its scope explicit and keeps the interpretation of the occurrence ledger separate.
-
-### 1.5.6.3 Type-Theoretic Validation via Lean 4 Core {#1.5.6.3}
+### 1.5.6.2 Type-Theoretic Validation via Lean 4 Core {#1.5.6.2}
 
 :::note[**Lean 4 Encoding of Primitive Reversibility via Pointwise Active-Field Restoration**]
 :::
@@ -5356,6 +5346,15 @@ end QBD.Ch01
 **Verification Summary:**
 
 The machine-checked proofs establish that recorded edge addition restores both active adjacency and causal height after deleting a present edge, that deletion restores both fields after adding an absent zero-height edge, and that the saved rollback record extensionally recovers the prior snapshot for every legal elementary task. Archival ledger growth and dynamical weighting remain outside this pointwise kinematic certificate. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the rollback identities of **Reversibility of Primitives** <Ref id="1.5.6" label="§1.5.6" />.
+
+### 1.5.6.3 Commentary: Constructor Reversibility {#1.5.6.3}
+
+:::info[**Recorded Restoration and Chronological Evolution**]
+:::
+
+An active deletion keeps enough information for the pointwise inverse when the old edge and its height are saved. The restoration writes the recorded height directly. A fresh addition at the same ordered pair instead computes its height from the present input graph. The two operations can therefore agree on adjacency and differ in their height fields.
+
+The historical record distinguishes occurrences even when the active fields are restored. An implementation that needs reversible bookkeeping can retain the edited pair and its old height as part of its record. The chronology of fresh constructor actions remains governed by the creation rule. Reading the inverse as an identity on active fields makes its scope explicit and keeps the interpretation of the occurrence ledger separate.
 
 ---
 

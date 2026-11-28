@@ -1225,7 +1225,7 @@ If both check matrices have nonzero, pairwise distinct columns, each kernel excl
 
 **III. Single-check diagnostic example**
 
-For the three-edge fixture of **Code Distance Verification** <Ref id="10.3.5.3" label="§10.3.5.3" />, the valid geometric sign is $-1$ for $Z_1Z_2Z_3$. With that check alone,
+For the three-edge fixture of **Code Distance Verification** <Ref id="10.3.5.2" label="§10.3.5.2" />, the valid geometric sign is $-1$ for $Z_1Z_2Z_3$. With that check alone,
 
 $$
 (Z_1Z_2Z_3)X_1X_2=X_1X_2(Z_1Z_2Z_3),\qquad
@@ -1309,7 +1309,7 @@ Section 10.3.5.1 formalizes the properties of the QBD proof regarding thermodyna
 
 ---
 
-### 10.3.5.3 Calculation: Code Distance Verification {#10.3.5.3}
+### 10.3.5.2 Calculation: Code Distance Verification {#10.3.5.2}
 
 :::note[**Evaluation of Syndrome Collisions via a Single Geometric Check**]
 :::
@@ -1359,7 +1359,7 @@ X0 X1 check sign: -1
 Both $X_0$ and $X_1$ flip the check to $+1$, so the check detects them but cannot distinguish them. The identity, $Z_0$, and $X_0X_1$ all give the baseline sign $-1$. This tests one check. The distance of a specified physical code depends on its full check family and the action of its low-weight zero-syndrome errors.
 
 **In Plain English:**  
-Section 10.3.5.3 formalizes the properties of the QBD calculation regarding code distance verification.
+Section 10.3.5.2 formalizes the properties of the QBD calculation regarding code distance verification.
 
 ---
 
@@ -4048,3 +4048,4 @@ Executing the gate-compiled Beauregard architecture strictly with one- and two-q
 Section 10.9.5.1 formalizes the properties of the QBD calculation regarding shor's algorithm.
 
 ---
+

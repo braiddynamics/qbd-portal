@@ -1503,7 +1503,7 @@ Section 11.3.6.1 formalizes the properties of the QBD proof regarding action-com
 
 ---
 
-### 11.3.6.3 Calculation: Monotonicity Verification {#11.3.6.3}
+### 11.3.6.2 Calculation: Monotonicity Verification {#11.3.6.2}
 
 :::note[**Verification of Curvature Monotonicity via Graph Augmentation and Linear Programming**]
 :::
@@ -1674,7 +1674,7 @@ The fixture closes the existing chain $0\to1\to2$ with $2\to0$. The two post-upd
 The separate sparse estimate uses the assigned dilution and transport factors, giving $1.2(1/3)/(1+0.087)\simeq0.3680$. The action comparison would additionally require the contributions of the other affected edges (**Action-Complexity Proportionality** <Ref id="11.3.6" label="§11.3.6" />).
 
 **In Plain English:**  
-Section 11.3.6.3 formalizes the properties of the QBD calculation regarding monotonicity verification.
+Section 11.3.6.2 formalizes the properties of the QBD calculation regarding monotonicity verification.
 
 ---
 

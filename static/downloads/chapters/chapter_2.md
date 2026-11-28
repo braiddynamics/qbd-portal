@@ -115,14 +115,14 @@ The proof proceeds via Direct Construction, identifying a topological loop-defec
 │
 ├── 2.2.2 Lemma: Pathology of Self-Loops
 │   ├── 2.2.2.1 Proof: Pathology of Self-Loops
-│   ├── 2.2.2.2 Commentary: Atomic Violation
+│   ├── 2.2.2.2 Validation: Lean 4 Core
 │   ├── 2.2.2.3 Diagram: Inertia of Self-Loops
-│   └── 2.2.2.4 Validation: Lean 4 Core
+│   └── 2.2.2.4 Commentary: Atomic Violation
 │
 ├── 2.2.3 Lemma: Thermodynamic Nullity
 │   ├── 2.2.3.1 Proof: Thermodynamic Nullity
-│   ├── 2.2.3.2 Commentary: Entropic Barrenness
-│   └── 2.2.3.3 Validation: Lean 4 Core
+│   ├── 2.2.3.2 Validation: Lean 4 Core
+│   └── 2.2.3.3 Commentary: Entropic Barrenness
 │
 └── 2.2.4 Proof: Insufficiency of Antisymmetry
     └── 2.2.4.1 Validation: Lean 4 Core
@@ -217,42 +217,7 @@ $$
 
 Q.E.D.
 
-### 2.2.2.2 Commentary: Atomic Violation {#2.2.2.2}
-
-:::info[**Identification of Self-Loops as the Primordial Violation of Causal Acyclicity**]
-:::
-
-While a macroscopic cycle represents a complex paradox involving the history of multiple events (a grandfather paradox distributed across time), the self-loop represents the atomic unit of causal paradox. It constitutes the minimal possible violation of the Directed Acyclic Graph structure, a singularity where the causal horizon collapses onto a single point.
-
-Permission of self-loops equates to the permission of closed timelike curves of zero radius ($r=0$). In general relativity, a closed timelike curve allows an observer to influence their own past. In the discrete causal graph, the edge $u \to u$ asserts that the event $u$ is its own cause. This violation destroys the global partial ordering of the graph, which is the mathematical backbone of causality. Consider the implications for the depth function $d(u)$, which assigns a value to every event based on its distance from the root. In a valid causal history, every step must increase this depth ($d(v) > d(u)$). If a self-loop exists at $u$, we are forced into the contradiction $d(u) > d(u)$. Physically, this creates a trap: the system can traverse the loop indefinitely without advancing in logical time. This creates a singularity in the causal history, strictly preventing the rigorous definition of a "before" and "after" for that locality.
-
-### 2.2.2.3 Diagram: Inertia of Self-Loops {#2.2.2.3}
-
-:::note[**Visualization of Information Stasis due to the Absence of Relational Transfer**]
-:::
-
-```text
-THE INERTIA OF SELF-LOOPS
-      -------------------------
-
-      1. The Causal Link (Axiom 1)        2. The Self-Loop (Pathology)
-         (Information Transfer)              (Information Stasis)
-
-         [ State A ]----->[ State B ]        [ State A ]--+
-              ^                                  ^        |
-              |                                  |        |
-           Effective                          Ineffective |
-           Entropy > 0                        Entropy = 0 |
-                                                 ^        |
-                                                 |________|
-
-      PHYSICAL VERDICT:
-      State 1 drives the Sequencer forward.
-      State 2 consumes a logical tick but produces no change.
-      Therefore, u -> u must be explicitly forbidden.
-```
-
-### 2.2.2.4 Type-Theoretic Validation via Lean 4 Core {#2.2.2.4}
+### 2.2.2.2 Type-Theoretic Validation via Lean 4 Core {#2.2.2.2}
 
 :::note[**Lean 4 Encoding of Self-Loop Pathology via Asymmetry Equivalence and Cycle Exclusion**]
 :::
@@ -346,6 +311,41 @@ end QBD.Ch02
 
 The machine-checked proofs confirm that any self-loop forms a one-edge directed cycle incompatible with acyclicity, and that strict asymmetry is equivalent to irreflexivity combined with antisymmetry. Dynamical stability and physical inertia interpretations remain outside this relational module. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the logical claims of **Pathology of Self-Loops** <Ref id="2.2.2" label="§2.2.2" />.
 
+### 2.2.2.3 Diagram: Inertia of Self-Loops {#2.2.2.3}
+
+:::note[**Visualization of Information Stasis due to the Absence of Relational Transfer**]
+:::
+
+```text
+THE INERTIA OF SELF-LOOPS
+      -------------------------
+
+      1. The Causal Link (Axiom 1)        2. The Self-Loop (Pathology)
+         (Information Transfer)              (Information Stasis)
+
+         [ State A ]----->[ State B ]        [ State A ]--+
+              ^                                  ^        |
+              |                                  |        |
+           Effective                          Ineffective |
+           Entropy > 0                        Entropy = 0 |
+                                                 ^        |
+                                                 |________|
+
+      PHYSICAL VERDICT:
+      State 1 drives the Sequencer forward.
+      State 2 consumes a logical tick but produces no change.
+      Therefore, u -> u must be explicitly forbidden.
+```
+
+### 2.2.2.4 Commentary: Atomic Violation {#2.2.2.4}
+
+:::info[**Identification of Self-Loops as the Primordial Violation of Causal Acyclicity**]
+:::
+
+While a macroscopic cycle represents a complex paradox involving the history of multiple events (a grandfather paradox distributed across time), the self-loop represents the atomic unit of causal paradox. It constitutes the minimal possible violation of the Directed Acyclic Graph structure, a singularity where the causal horizon collapses onto a single point.
+
+Permission of self-loops equates to the permission of closed timelike curves of zero radius ($r=0$). In general relativity, a closed timelike curve allows an observer to influence their own past. In the discrete causal graph, the edge $u \to u$ asserts that the event $u$ is its own cause. This violation destroys the global partial ordering of the graph, which is the mathematical backbone of causality. Consider the implications for the depth function $d(u)$, which assigns a value to every event based on its distance from the root. In a valid causal history, every step must increase this depth ($d(v) > d(u)$). If a self-loop exists at $u$, we are forced into the contradiction $d(u) > d(u)$. Physically, this creates a trap: the system can traverse the loop indefinitely without advancing in logical time. This creates a singularity in the causal history, strictly preventing the rigorous definition of a "before" and "after" for that locality.
+
 ---
 
 ### 2.2.3 Lemma: Thermodynamic Nullity {#2.2.3}
@@ -405,16 +405,7 @@ For $\Omega(G)=0$, the equal families are both empty (**Thermodynamic Nullity** 
 
 Q.E.D.
 
-### 2.2.3.2 Commentary: Entropic Barrenness {#2.2.3.2}
-
-:::info[**Simple Paths and Path Entropy**]
-:::
-
-A self-loop makes one new edge available to a walk, yet using it requires a repeated vertex in consecutive positions. A simple path is specified by distinct vertex positions, so the loop never enters the counted family. The set equality applies directly to empty path families and also to families that allow trivial paths.
-
-The entropy expression adds a domain requirement to the path count. A nonempty family has a positive count and a defined logarithm, so its unchanged count yields an unchanged logarithmic entropy. In an empty family the equality of sets remains valid. This distinction lets the counting argument apply uniformly while keeping ratios and logarithms on the domain where they are defined. A trivial path contributes exactly the same record to both graphs.
-
-### 2.2.3.3 Type-Theoretic Validation via Lean 4 Core {#2.2.3.3}
+### 2.2.3.2 Type-Theoretic Validation via Lean 4 Core {#2.2.3.2}
 
 :::note[**Lean 4 Encoding of Thermodynamic Nullity via Simple-Path Equivalence**]
 :::
@@ -423,7 +414,7 @@ Type-theoretic certification of the simple-path invariance under self-loop remov
 
 1.  **Model:** Directed graphs on a fixed vertex type, loop-pruned adjacency relations, simple directed paths, and finite families of selected simple paths represent path-counting invariance under self-loop excision.
 2.  **Certified Claims:** The module certifies that removing all self-loops preserves the exact set of simple directed paths and leaves the finite count of selected simple paths unchanged in **Thermodynamic Nullity** <Ref id="2.2.3.1" label="§2.2.3.1" />.
-3.  **Scope Boundary:** The certificate verifies bijection and cardinality equality of simple-path families. Bijection invariance of real-valued Shannon entropy under self-loop excision is certified in **Type-Theoretic Validation via Lean 4 and Mathlib** <Ref id="1.3.5.4" label="§1.3.5.4" />, while thermodynamic interpretations remain outside this combinatorial Core module.
+3.  **Scope Boundary:** The certificate verifies bijection and cardinality equality of simple-path families. Bijection invariance of real-valued Shannon entropy under self-loop excision is certified in **Type-Theoretic Validation via Lean 4 and Mathlib** <Ref id="1.3.5.3" label="§1.3.5.3" />, while thermodynamic interpretations remain outside this combinatorial Core module.
 
 ```lean
 import QBD.Ch02.Defs
@@ -475,6 +466,15 @@ end QBD.Ch02
 **Verification Summary:**
 
 The machine-checked proofs establish that every simple directed path avoids self-loops, so pruning all diagonal loops preserves both simple-path membership and finite selected path counts exactly. Real-valued Shannon entropy invariance for self-loop excision is established separately in the Chapter 1 Mathlib certificate. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the counting claims of **Thermodynamic Nullity** <Ref id="2.2.3" label="§2.2.3" />.
+
+### 2.2.3.3 Commentary: Entropic Barrenness {#2.2.3.3}
+
+:::info[**Simple Paths and Path Entropy**]
+:::
+
+A self-loop makes one new edge available to a walk, yet using it requires a repeated vertex in consecutive positions. A simple path is specified by distinct vertex positions, so the loop never enters the counted family. The set equality applies directly to empty path families and also to families that allow trivial paths.
+
+The entropy expression adds a domain requirement to the path count. A nonempty family has a positive count and a defined logarithm, so its unchanged count yields an unchanged logarithmic entropy. In an empty family the equality of sets remains valid. This distinction lets the counting argument apply uniformly while keeping ratios and logarithms on the domain where they are defined. A trivial path contributes exactly the same record to both graphs.
 
 ---
 
@@ -650,25 +650,25 @@ The proof proceeds via Direct Construction, separating the generative capacity o
 │
 ├── 2.3.3 Lemma: Geometric Quantum
 │   ├── 2.3.3.1 Proof: Geometric Quantum
-│   ├── 2.3.3.2 Commentary: Necessity of Three
+│   ├── 2.3.3.2 Validation: Lean 4 Core
 │   ├── 2.3.3.3 Diagram: Loop Hierarchy
-│   └── 2.3.3.4 Validation: Lean 4 Core
+│   └── 2.3.3.4 Commentary: Necessity of Three
 │
 ├── 2.3.4 Lemma: Principle of Unique Causality (PUC)
 │   ├── 2.3.4.1 Proof: Principle of Unique Causality (PUC)
-│   ├── 2.3.4.2 Commentary: Operational Implementation and No-Cloning
+│   ├── 2.3.4.2 Validation: Lean 4 Core
 │   ├── 2.3.4.3 Diagram: Principle of Unique Causality
-│   └── 2.3.4.4 Validation: Lean 4 Core
+│   └── 2.3.4.4 Commentary: Operational Implementation and No-Cloning
 │
 ├── 2.3.5 Lemma: Lexicographic Potential
 │   ├── 2.3.5.1 Proof: Lexicographic Potential
-│   ├── 2.3.5.2 Commentary: Descent to Simplicity
-│   └── 2.3.5.3 Validation: Lean 4 Core
+│   ├── 2.3.5.2 Validation: Lean 4 Core
+│   └── 2.3.5.3 Commentary: Descent to Simplicity
 │
 ├── 2.3.6 Lemma: Well-Foundedness
 │   ├── 2.3.6.1 Proof: Well-Foundedness
-│   ├── 2.3.6.2 Commentary: Causal Well-Foundedness
-│   └── 2.3.6.3 Validation: Lean 4 Core
+│   ├── 2.3.6.2 Validation: Lean 4 Core
+│   └── 2.3.6.3 Commentary: Causal Well-Foundedness
 │
 └── 2.3.7 Proof: Geometric Constructibility
     └── 2.3.7.1 Validation: Lean 4 Core
@@ -757,42 +757,7 @@ The geometric designation of this minimal cycle as an elementary area unit is su
 
 Q.E.D.
 
-### 2.3.3.2 Commentary: Necessity of Three {#2.3.3.2}
-
-:::info[**Identification of the 3-Cycle as the First Stable Closure permitting Feedback without Simultaneity**]
-:::
-
-The integer $3$ represents the fundamental topological limit for causal closure. It constitutes the first structure capable of closing a causal loop without violating the logical constraints of time and causality. This mirrors the findings of <Cite id="A.6" label="(Ambjørn, Jurkiewicz, & Loll, 2005)" /> in Causal Dynamical Triangulations (CDT), where spacetime is constructed from simplicial building blocks (triangles in 2D, tetrahedra in 3D) that respect a strict causal foliation. In both QBD and CDT, the triangle is not just a shape but the atom of geometry, the minimal unit required to define an "interior" and thus generate manifold-like properties from discrete data.
-
-Structures of length $1$ and $2$ imply logical contradictions within a directed causal framework. As established, the self-loop (length $1$) implies self-creation: a violation of the causal demand for antecedence. The feedback loop (length $2$) implies simultaneity: if $A$ causes $B$ and $B$ causes $A$, the temporal interval between them vanishes, collapsing them into a single event. The $3$-cycle, however, permits feedback (a return to the origin) while preserving local directionality. In the sequence $A \to B \to C \to A$, event $A$ precedes $B$, $B$ precedes $C$, and $C$ precedes $A$. Locally, every link maintains a strict forward orientation in logical time. The paradox of the loop is distributed across three events, creating a structure possessing an "interior" or area rather than a singularity. The triangle functions as the unique topological solution to the problem of creating a closed structure (a persistent object) from directed arrows of influence. Importantly, this spatial directed 3-cycle ($A \to B \to C \to A$) is a structural motif within the Spatial State Graph $G_t$ representing spatial adjacency and area. Because the timeline of global physical updates is governed by a strict Causal Poset of Events, the spatial loop does not constitute a chronological loop of events (**Monotonicity of History** <Ref id="1.4.5" label="§1.4.5" />). Consequently, spatial triangles form while the history remains a strict Directed Acyclic Graph (DAG) under **Acyclic Effective Causality** <Ref id="2.7.1" label="§2.7.1" />.
-
-Minimality here is relative to irreflexivity and asymmetry of the directed causal primitive. It does not make the triangle a directed acyclic graph, nor does it certify a particular insertion against every additional legality check. Assigning an area to the three-edge support is the geometric axiom's designation. The combinatorial proof establishes the smallest cycle length admitted by the two local link conditions, leaving the consistency of the complete rewrite grammar to its separate checks.
-
-### 2.3.3.3 Diagram: Loop Hierarchy {#2.3.3.3}
-
-:::note[**Hierarchy of Causal Closures illustrating the Transition from Forbidden to Permitted Structures**]
-:::
-
-```text
-      1. THE SELF-LOOP (Length 1)
-         [ u ]--<--+       STATUS: FORBIDDEN (Axiom 1)
-         |_________|       Reason: Violation of Irreflexivity.
-
-      2. THE FEEDBACK (Length 2)
-         [ u ] ------> [ v ]
-         [ u ] <------ [ v ]
-                           STATUS: FORBIDDEN (Axiom 1 / Asymmetry)
-                           Reason: Instantaneous Mutual Causality.
-
-      3. THE CLOSURE (Length 3)
-            [ v ]
-            /   \          STATUS: PERMITTED (Axiom 2)
-           /     \         Reason: Smallest structure permitting
-        [ u ]-----[ w ]    feedback without simultaneity.
-                           "The Geometric Quantum"
-```
-
-### 2.3.3.4 Type-Theoretic Validation via Lean 4 Core {#2.3.3.4}
+### 2.3.3.2 Type-Theoretic Validation via Lean 4 Core {#2.3.3.2}
 
 :::note[**Lean 4 Encoding of Geometric Quantum via Minimum Simple-Cycle Length**]
 :::
@@ -883,6 +848,41 @@ end QBD.Ch02
 
 The machine-checked proofs establish that irreflexivity excludes length-one cycles, asymmetry excludes length-two cycles, every simple directed cycle has length at least three, and a concrete three-vertex triangle attains this lower bound. Continuum area interpretations remain outside this combinatorial formalization. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the minimal-cycle claims of **Geometric Quantum** <Ref id="2.3.3" label="§2.3.3" />.
 
+### 2.3.3.3 Diagram: Loop Hierarchy {#2.3.3.3}
+
+:::note[**Hierarchy of Causal Closures illustrating the Transition from Forbidden to Permitted Structures**]
+:::
+
+```text
+      1. THE SELF-LOOP (Length 1)
+         [ u ]--<--+       STATUS: FORBIDDEN (Axiom 1)
+         |_________|       Reason: Violation of Irreflexivity.
+
+      2. THE FEEDBACK (Length 2)
+         [ u ] ------> [ v ]
+         [ u ] <------ [ v ]
+                           STATUS: FORBIDDEN (Axiom 1 / Asymmetry)
+                           Reason: Instantaneous Mutual Causality.
+
+      3. THE CLOSURE (Length 3)
+            [ v ]
+            /   \          STATUS: PERMITTED (Axiom 2)
+           /     \         Reason: Smallest structure permitting
+        [ u ]-----[ w ]    feedback without simultaneity.
+                           "The Geometric Quantum"
+```
+
+### 2.3.3.4 Commentary: Necessity of Three {#2.3.3.4}
+
+:::info[**Identification of the 3-Cycle as the First Stable Closure permitting Feedback without Simultaneity**]
+:::
+
+The integer $3$ represents the fundamental topological limit for causal closure. It constitutes the first structure capable of closing a causal loop without violating the logical constraints of time and causality. This mirrors the findings of <Cite id="A.6" label="(Ambjørn, Jurkiewicz, & Loll, 2005)" /> in Causal Dynamical Triangulations (CDT), where spacetime is constructed from simplicial building blocks (triangles in 2D, tetrahedra in 3D) that respect a strict causal foliation. In both QBD and CDT, the triangle is not just a shape but the atom of geometry, the minimal unit required to define an "interior" and thus generate manifold-like properties from discrete data.
+
+Structures of length $1$ and $2$ imply logical contradictions within a directed causal framework. As established, the self-loop (length $1$) implies self-creation: a violation of the causal demand for antecedence. The feedback loop (length $2$) implies simultaneity: if $A$ causes $B$ and $B$ causes $A$, the temporal interval between them vanishes, collapsing them into a single event. The $3$-cycle, however, permits feedback (a return to the origin) while preserving local directionality. In the sequence $A \to B \to C \to A$, event $A$ precedes $B$, $B$ precedes $C$, and $C$ precedes $A$. Locally, every link maintains a strict forward orientation in logical time. The paradox of the loop is distributed across three events, creating a structure possessing an "interior" or area rather than a singularity. The triangle functions as the unique topological solution to the problem of creating a closed structure (a persistent object) from directed arrows of influence. Importantly, this spatial directed 3-cycle ($A \to B \to C \to A$) is a structural motif within the Spatial State Graph $G_t$ representing spatial adjacency and area. Because the timeline of global physical updates is governed by a strict Causal Poset of Events, the spatial loop does not constitute a chronological loop of events (**Monotonicity of History** <Ref id="1.4.5" label="§1.4.5" />). Consequently, spatial triangles form while the history remains a strict Directed Acyclic Graph (DAG) under **Acyclic Effective Causality** <Ref id="2.7.1" label="§2.7.1" />.
+
+Minimality here is relative to irreflexivity and asymmetry of the directed causal primitive. It does not make the triangle a directed acyclic graph, nor does it certify a particular insertion against every additional legality check. Assigning an area to the three-edge support is the geometric axiom's designation. The combinatorial proof establishes the smallest cycle length admitted by the two local link conditions, leaving the consistency of the complete rewrite grammar to its separate checks.
+
 ---
 
 ### 2.3.4 Lemma: Principle of Unique Causality (PUC) {#2.3.4}
@@ -948,79 +948,7 @@ $$
 
 Q.E.D.
 
-### 2.3.4.2 Commentary: Operational Implementation and No-Cloning {#2.3.4.2}
-
-:::info[**Operational Query of PUC via Supporting Path Uniqueness**]
-:::
-
-The Principle of Unique Causality (PUC) restricts edge addition to prevent local causal redundancy across the relational network. The operationalization of this check queries the forward star of vertex $v$ to verify that the proposed closure $(u, v)$ does not duplicate an existing path of length $\ell \le 2$ in $O(\text{deg}(v))$ time, ensuring strict computational scalability across large graph volumes:
-
-```python
-def is_permissible(G: nx.DiGraph, v: int, w: int, u: int) -> bool:
-    """
-    Checks if adding edge (u, v) to close candidate 2-path v -> w -> u satisfies PUC.
-    Constraint: No direct edge (v, u) and no alternative 2-path v -> x -> u (x != w).
-    """
-    # 1. Check for Direct Path (Length 1)
-    if G.has_edge(v, u):
-        # Forbidden: Cloning a direct link
-        return False
-
-    # 2. Check for Alternative 2-Paths (Length 2)
-    # Scan neighbors of v to see if any connect to u (other than w)
-    for x in G.successors(v):
-        if x != w and G.has_edge(x, u):
-            # Forbidden: Cloning an existing 2-path
-            return False
-
-    # 3. Path is Unique
-    return True
-```
-
-From a physical standpoint, the PUC acts as a topological analog of the quantum no-cloning theorem within the discrete substrate. Quantum no-cloning excludes a universal copying operation for arbitrary unknown quantum states by linear quantum evolution <Cite id="A.118" label="(Wootters & Zurek, 1982)" />. The PUC applies to directed paths on a frozen graph. In Quantum Braid Dynamics, a directed path represents an irreducible trajectory of causal information transmission. The existence of the mediated **2-path** $v \to w \to u$ indicates that the state of $v$ influences $u$ specifically through the intermediate event $w$. Instantiating a secondary concurrent channel between the same endpoint pair would duplicate this causal dependency, introducing routing ambiguity at the candidate site.
-
-Crucially, this uniqueness constraint operates under a strictly local path-length cutoff ($\ell \le 2$). Longer paths are outside the candidate's uniqueness test. While the PUC ensures a unique supporting route at the candidate site, global consistency must be policed by the stronger transitive constraint of **Acyclic Effective Causality** <Ref id="2.7.1" label="§2.7.1" />.
-
-### 2.3.4.3 Diagram: Principle of Unique Causality {#2.3.4.3}
-
-:::note[**Visualization of Return-Chord Admission via a Unique Supporting Two-Path**]
-:::
-
-```text
-+-----------------------------------------------------------------------+
-|              PRINCIPLE OF UNIQUE CAUSALITY (PUC) FILTER               |
-|          "Nature does not build two roads to the same house"          |
-+-----------------------------------------------------------------------+
-
-   EXISTING STATE:
-   Information flows from U to V via W.
-   Length(Path) = 2.
-
-          (W)
-         ^   \
-        /     \
-       /       v
-     (U)       (V)
-
-   PROPOSED UPDATE:
-   Add return chord e_new = (V, U).
-
-          (W)
-         ^   \
-        /     \
-       /       v
-     (U)<------(V)
-         e_new
-
-   ALGORITHMIC CHECK:
-   1. Count frozen paths from U to V of length 1 or 2.
-   2. Result: one path, U->W->V.
-   3. Action: PASS the PUC check.
-
-   STATUS: UNIQUE SUPPORT.
-```
-
-### 2.3.4.4 Type-Theoretic Validation via Lean 4 Core {#2.3.4.4}
+### 2.3.4.2 Type-Theoretic Validation via Lean 4 Core {#2.3.4.2}
 
 :::note[**Lean 4 Encoding of Principle of Unique Causality via Short-Path Cardinality**]
 :::
@@ -1206,6 +1134,78 @@ end QBD.Ch02
 
 The machine-checked proofs establish that candidate-relative unique two-path support is equivalent to a singleton short-path set of length at most two, uniquely identifies the mediating vertex, and yields a closed directed three-cycle upon chord insertion. Global topology and dynamical selection probabilities remain outside this local formalization. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the logical claims of **Principle of Unique Causality (PUC)** <Ref id="2.3.4" label="§2.3.4" />.
 
+### 2.3.4.3 Diagram: Principle of Unique Causality {#2.3.4.3}
+
+:::note[**Visualization of Return-Chord Admission via a Unique Supporting Two-Path**]
+:::
+
+```text
++-----------------------------------------------------------------------+
+|              PRINCIPLE OF UNIQUE CAUSALITY (PUC) FILTER               |
+|          "Nature does not build two roads to the same house"          |
++-----------------------------------------------------------------------+
+
+   EXISTING STATE:
+   Information flows from U to V via W.
+   Length(Path) = 2.
+
+          (W)
+         ^   \
+        /     \
+       /       v
+     (U)       (V)
+
+   PROPOSED UPDATE:
+   Add return chord e_new = (V, U).
+
+          (W)
+         ^   \
+        /     \
+       /       v
+     (U)<------(V)
+         e_new
+
+   ALGORITHMIC CHECK:
+   1. Count frozen paths from U to V of length 1 or 2.
+   2. Result: one path, U->W->V.
+   3. Action: PASS the PUC check.
+
+   STATUS: UNIQUE SUPPORT.
+```
+
+### 2.3.4.4 Commentary: Operational Implementation and No-Cloning {#2.3.4.4}
+
+:::info[**Operational Query of PUC via Supporting Path Uniqueness**]
+:::
+
+The Principle of Unique Causality (PUC) restricts edge addition to prevent local causal redundancy across the relational network. The operationalization of this check queries the forward star of vertex $v$ to verify that the proposed closure $(u, v)$ does not duplicate an existing path of length $\ell \le 2$ in $O(\text{deg}(v))$ time, ensuring strict computational scalability across large graph volumes:
+
+```python
+def is_permissible(G: nx.DiGraph, v: int, w: int, u: int) -> bool:
+    """
+    Checks if adding edge (u, v) to close candidate 2-path v -> w -> u satisfies PUC.
+    Constraint: No direct edge (v, u) and no alternative 2-path v -> x -> u (x != w).
+    """
+    # 1. Check for Direct Path (Length 1)
+    if G.has_edge(v, u):
+        # Forbidden: Cloning a direct link
+        return False
+
+    # 2. Check for Alternative 2-Paths (Length 2)
+    # Scan neighbors of v to see if any connect to u (other than w)
+    for x in G.successors(v):
+        if x != w and G.has_edge(x, u):
+            # Forbidden: Cloning an existing 2-path
+            return False
+
+    # 3. Path is Unique
+    return True
+```
+
+From a physical standpoint, the PUC acts as a topological analog of the quantum no-cloning theorem within the discrete substrate. Quantum no-cloning excludes a universal copying operation for arbitrary unknown quantum states by linear quantum evolution <Cite id="A.118" label="(Wootters & Zurek, 1982)" />. The PUC applies to directed paths on a frozen graph. In Quantum Braid Dynamics, a directed path represents an irreducible trajectory of causal information transmission. The existence of the mediated **2-path** $v \to w \to u$ indicates that the state of $v$ influences $u$ specifically through the intermediate event $w$. Instantiating a secondary concurrent channel between the same endpoint pair would duplicate this causal dependency, introducing routing ambiguity at the candidate site.
+
+Crucially, this uniqueness constraint operates under a strictly local path-length cutoff ($\ell \le 2$). Longer paths are outside the candidate's uniqueness test. While the PUC ensures a unique supporting route at the candidate site, global consistency must be policed by the stronger transitive constraint of **Acyclic Effective Causality** <Ref id="2.7.1" label="§2.7.1" />.
+
 ---
 
 ### 2.3.5 Lemma: Lexicographic Potential {#2.3.5}
@@ -1280,16 +1280,7 @@ $$
 
 Q.E.D.
 
-### 2.3.5.2 Commentary: Descent to Simplicity {#2.3.5.2}
-
-:::info[**Directionality of Topological Evolution driven by the Thermodynamics of Geometric Ground States**]
-:::
-
-Physical systems inevitably seek ground states. For the causal graph, the geometry defined by Axiom $2$ (a network composed entirely of $3$-cycles) constitutes this topological ground state. Stochastic edge addition (driven by the Universal Constructor) naturally creates larger and unstable structures: cycles of length $4$, $5$, or greater. These structures represent "excited states" of the topology: they are geometric defects that possess higher potential energy (or lower entropy) than the simplicial vacuum.
-
-The Lexicographic Potential provides a measure of the distance between a given graph and this simplicial ground state. It prioritizes the magnitude of the anomaly ($L_{\max}$) over the multiplicity of anomalies ($N_L$). A graph containing a single $5$-cycle possesses a higher potential than a graph containing multiple $4$-cycles; reflecting the greater deviation from the ideal geometry. This hierarchy dictates the direction of time evolution. Dynamical rules must strictly decrease this potential; guaranteeing an inexorable evolution toward the simplicial limit. This mechanism ensures that complex and non-local tangles of causality are transient; naturally decaying into the stable and triangulated fabric of spacetime.
-
-### 2.3.5.3 Type-Theoretic Validation via Lean 4 Core {#2.3.5.3}
+### 2.3.5.2 Type-Theoretic Validation via Lean 4 Core {#2.3.5.2}
 
 :::note[**Lean 4 Encoding of Lexicographic Potential via Order Admissibility**]
 :::
@@ -1377,6 +1368,15 @@ end QBD.Ch02
 
 The machine-checked proof confirms that reducing maximal cycle length or holding it constant while reducing maximal-cycle multiplicity strictly lowers the lexicographic potential pair. Concrete graph rewrite mechanics remain outside this abstract order module. The Lean 4 kernel accepts the closed proof term using only standard axioms, certifying the descent criterion of **Lexicographic Potential** <Ref id="2.3.5" label="§2.3.5" />.
 
+### 2.3.5.3 Commentary: Descent to Simplicity {#2.3.5.3}
+
+:::info[**Directionality of Topological Evolution driven by the Thermodynamics of Geometric Ground States**]
+:::
+
+Physical systems inevitably seek ground states. For the causal graph, the geometry defined by Axiom $2$ (a network composed entirely of $3$-cycles) constitutes this topological ground state. Stochastic edge addition (driven by the Universal Constructor) naturally creates larger and unstable structures: cycles of length $4$, $5$, or greater. These structures represent "excited states" of the topology: they are geometric defects that possess higher potential energy (or lower entropy) than the simplicial vacuum.
+
+The Lexicographic Potential provides a measure of the distance between a given graph and this simplicial ground state. It prioritizes the magnitude of the anomaly ($L_{\max}$) over the multiplicity of anomalies ($N_L$). A graph containing a single $5$-cycle possesses a higher potential than a graph containing multiple $4$-cycles; reflecting the greater deviation from the ideal geometry. This hierarchy dictates the direction of time evolution. Dynamical rules must strictly decrease this potential; guaranteeing an inexorable evolution toward the simplicial limit. This mechanism ensures that complex and non-local tangles of causality are transient; naturally decaying into the stable and triangulated fabric of spacetime.
+
 ---
 
 ### 2.3.6 Lemma: Well-Foundedness {#2.3.6}
@@ -1434,18 +1434,7 @@ $$
 
 Q.E.D.
 
-### 2.3.6.2 Commentary: Causal Well-Foundedness {#2.3.6.2}
-
-:::info[**Minimal Elements and the Boundary of Time**]
-:::
-
-Causal well-foundedness functions as the primary mathematical guarantor that every chain of physical transformations terminates at an absolute, irreducible boundary in the past. By precluding the existence of infinite descending causal sequences, this property eliminates infinite regress from the pre-geometric network. Every valid causal trajectory possesses a minimal element, securing a definitive structural floor above which all subsequent physical updates must accumulate.
-
-In contrast to continuous continuum models that often suffer from ill-defined initial boundary conditions or singular origins, well-founded relational structures guarantee that transition histories remain algorithmically computable. The existence of guaranteed minimal elements ensures that every local patch of space builds up from a stable origin state. This well-ordered foundation enables the reliable evaluation of lexicographic potential metrics across the evolving universe.
-
-Lexicographic well-foundedness does not require all graph states to lie in a single finite state space or to share a fixed vertex count. It requires each potential to have natural-number coordinates and every counted transition to decrease that potential strictly. The second coordinate can rise when the first decreases, so this argument does not supply a uniform numerical bound on the total number of steps. Neutral moves, additions and scheduler choices require their own descent analysis before this termination result applies.
-
-### 2.3.6.3 Type-Theoretic Validation via Lean 4 Core {#2.3.6.3}
+### 2.3.6.2 Type-Theoretic Validation via Lean 4 Core {#2.3.6.2}
 
 :::note[**Lean 4 Encoding of Well-Foundedness via Lexicographic Order Instantiation**]
 :::
@@ -1490,6 +1479,17 @@ end QBD.Ch02
 **Verification Summary:**
 
 The machine-checked proofs establish that the strict lexicographic order on natural-number pairs is well-founded and cannot support any infinite strictly descending sequence. Concrete graph-level descent verification remains outside this order-theoretic module. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the termination foundation of **Well-Foundedness** <Ref id="2.3.6" label="§2.3.6" />.
+
+### 2.3.6.3 Commentary: Causal Well-Foundedness {#2.3.6.3}
+
+:::info[**Minimal Elements and the Boundary of Time**]
+:::
+
+Causal well-foundedness functions as the primary mathematical guarantor that every chain of physical transformations terminates at an absolute, irreducible boundary in the past. By precluding the existence of infinite descending causal sequences, this property eliminates infinite regress from the pre-geometric network. Every valid causal trajectory possesses a minimal element, securing a definitive structural floor above which all subsequent physical updates must accumulate.
+
+In contrast to continuous continuum models that often suffer from ill-defined initial boundary conditions or singular origins, well-founded relational structures guarantee that transition histories remain algorithmically computable. The existence of guaranteed minimal elements ensures that every local patch of space builds up from a stable origin state. This well-ordered foundation enables the reliable evaluation of lexicographic potential metrics across the evolving universe.
+
+Lexicographic well-foundedness does not require all graph states to lie in a single finite state space or to share a fixed vertex count. It requires each potential to have natural-number coordinates and every counted transition to decrease that potential strictly. The second coordinate can rise when the first decreases, so this argument does not supply a uniform numerical bound on the total number of steps. Neutral moves, additions and scheduler choices require their own descent analysis before this termination result applies.
 
 ---
 
@@ -1600,28 +1600,28 @@ The proof proceeds by Direct Construction, defining a finite sequence of constru
 │
 ├── 2.4.2 Lemma: Confluence of the Constructor
 │   ├── 2.4.2.1 Proof: Confluence of the Constructor
-│   ├── 2.4.2.2 Commentary: Confluence Properties
-│   └── 2.4.2.3 Validation: Lean 4 Core
+│   ├── 2.4.2.2 Validation: Lean 4 Core
+│   └── 2.4.2.3 Commentary: Confluence Properties
 │
 ├── 2.4.3 Lemma: Chordlessness of Maximal Cycles
 │   ├── 2.4.3.1 Proof: Chordlessness of Maximal Cycles
-│   ├── 2.4.3.2 Commentary: Chordless Cycles
-│   └── 2.4.3.3 Validation: Lean 4 Core
+│   ├── 2.4.3.2 Validation: Lean 4 Core
+│   └── 2.4.3.3 Commentary: Chordless Cycles
 │
 ├── 2.4.4 Lemma: Reduction via Deletion
 │   ├── 2.4.4.1 Proof: Reduction via Deletion
-│   ├── 2.4.4.2 Commentary: Reduction Properties
-│   └── 2.4.4.3 Validation: Lean 4 Core
+│   ├── 2.4.4.2 Validation: Lean 4 Core
+│   └── 2.4.4.3 Commentary: Reduction Properties
 │
 ├── 2.4.5 Lemma: Decrease in Parallel Updates
 │   ├── 2.4.5.1 Proof: Decrease in Parallel Updates
-│   ├── 2.4.5.2 Commentary: Potential Increase after a Merge
-│   └── 2.4.5.3 Validation: Lean 4 Core
+│   ├── 2.4.5.2 Validation: Lean 4 Core
+│   └── 2.4.5.3 Commentary: Potential Increase after a Merge
 │
 ├── 2.4.6 Lemma: Sequential Constructor Diamond
 │   ├── 2.4.6.1 Proof: Sequential Constructor Diamond
-│   ├── 2.4.6.2 Commentary: Sequential and Frozen Evaluation
-│   └── 2.4.6.3 Validation: Lean 4 Core
+│   ├── 2.4.6.2 Validation: Lean 4 Core
+│   └── 2.4.6.3 Commentary: Sequential and Frozen Evaluation
 │
 ├── 2.4.7 Proof: General Cycle Decomposition
 │   └── 2.4.7.1 Validation: Lean 4 Core
@@ -1781,16 +1781,7 @@ Thus reevaluating PUC at the second path rejects it. For a frozen batch consisti
 
 Q.E.D.
 
-### 2.4.2.2 Commentary: Confluence Properties {#2.4.2.2}
-
-:::info[**Convergence of Alternative Path Branches in the Macro-Timeline**]
-:::
-
-Confluence properties guarantee that spatially independent rewrite paths eventually converge, ensuring that the macroscopic timeline remains unique regardless of the local update schedule. In a distributed pre-geometric substrate, updates execute concurrently across disparate regions, mirroring the Church-Rosser and critical-pair confluence theorems of algebraic graph transformation (<Cite id="A.31" label="(Ehrig et al., 2006)" />). Local confluence ensures that the final topological configuration depends exclusively on the set of applied rules rather than the arbitrary sequential ordering of intermediate operations.
-
-In the absence of confluence, disparate sequences of local graph rewrites would branch into incompatible parallel geometries, destroying macroscopic coherence. By guaranteeing that local path choices reconcile into a unified global state, the confluent constructor prevents history splitting at the Planck scale. This mathematical property secures the uniqueness of classical spacetime histories, providing the structural foundation for determinism and macroscopic timeline stability.
-
-### 2.4.2.3 Type-Theoretic Validation via Lean 4 Core {#2.4.2.3}
+### 2.4.2.2 Type-Theoretic Validation via Lean 4 Core {#2.4.2.2}
 
 :::note[**Lean 4 Encoding of Constructor Confluence via Frozen-Snapshot Merge and Reciprocal Cancellation**]
 :::
@@ -1966,6 +1957,15 @@ end QBD.Ch02
 
 The machine-checked proofs confirm that frozen-snapshot candidate evaluation produces a unique merged graph independent of processing order, that reciprocal cancellation enforces asymmetry across concurrent proposals, and that sequential evaluation can depend on order at a shared vertex. Dynamical selection probabilities remain outside this kinematic formalization. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the confluence claims of **Confluence of the Constructor** <Ref id="2.4.2" label="§2.4.2" />.
 
+### 2.4.2.3 Commentary: Confluence Properties {#2.4.2.3}
+
+:::info[**Convergence of Alternative Path Branches in the Macro-Timeline**]
+:::
+
+Confluence properties guarantee that spatially independent rewrite paths eventually converge, ensuring that the macroscopic timeline remains unique regardless of the local update schedule. In a distributed pre-geometric substrate, updates execute concurrently across disparate regions, mirroring the Church-Rosser and critical-pair confluence theorems of algebraic graph transformation (<Cite id="A.31" label="(Ehrig et al., 2006)" />). Local confluence ensures that the final topological configuration depends exclusively on the set of applied rules rather than the arbitrary sequential ordering of intermediate operations.
+
+In the absence of confluence, disparate sequences of local graph rewrites would branch into incompatible parallel geometries, destroying macroscopic coherence. By guaranteeing that local path choices reconcile into a unified global state, the confluent constructor prevents history splitting at the Planck scale. This mathematical property secures the uniqueness of classical spacetime histories, providing the structural foundation for determinism and macroscopic timeline stability.
+
 ---
 
 ### 2.4.3 Lemma: Chordlessness of Maximal Cycles {#2.4.3}
@@ -2012,16 +2012,7 @@ by equality of target coordinates. Therefore the full frozen list contains exact
 
 Q.E.D.
 
-### 2.4.3.2 Commentary: Chordless Cycles {#2.4.3.2}
-
-:::info[**Isolation of the Initial Cycle in the Chord Enumeration**]
-:::
-
-Chordlessness here is a property of the isolated initial cycle $C_k$. Each vertex has only its perimeter successor, so the only supporting two-path from that vertex follows the next two perimeter edges. The enumeration of return-chord candidates uses this isolation. An additional outgoing edge within the perimeter could supply another two-path and change the candidate list.
-
-The closed perimeter is reminiscent of a Wilson loop, where the trace of gauge transport around a closed lattice path defines a gauge-invariant observable <Cite id="A.112" label="(Wilson, 1974)" />. The stabilizer analogy concerns the idea of specifying constraints on elementary structures. In a quantum stabilizer code, commuting operators define the codespace through their common $+1$ eigenspace <Cite id="A.42" label="(Gottesman, 1997)" />. The graph lemma establishes a claim about perimeter edges and candidate chords. Gauge transport and stabilizer operators would require additional structure.
-
-### 2.4.3.3 Type-Theoretic Validation via Lean 4 Core {#2.4.3.3}
+### 2.4.3.2 Type-Theoretic Validation via Lean 4 Core {#2.4.3.2}
 
 :::note[**Lean 4 Encoding of Chordlessness of Maximal Cycles via Isolated-Cycle Analysis**]
 :::
@@ -2186,6 +2177,15 @@ end QBD.Ch02
 
 The machine-checked proofs establish that isolated directed cycles of length at least four are chordless, that every perimeter two-path satisfies candidate-relative unique support, and that reciprocal chord pairs arise exclusively at length four while cycles of length five or more yield asymmetric chord sets. Ambient external edges remain outside this isolated-cycle module. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the structural claims of **Chordlessness of Maximal Cycles** <Ref id="2.4.3" label="§2.4.3" />.
 
+### 2.4.3.3 Commentary: Chordless Cycles {#2.4.3.3}
+
+:::info[**Isolation of the Initial Cycle in the Chord Enumeration**]
+:::
+
+Chordlessness here is a property of the isolated initial cycle $C_k$. Each vertex has only its perimeter successor, so the only supporting two-path from that vertex follows the next two perimeter edges. The enumeration of return-chord candidates uses this isolation. An additional outgoing edge within the perimeter could supply another two-path and change the candidate list.
+
+The closed perimeter is reminiscent of a Wilson loop, where the trace of gauge transport around a closed lattice path defines a gauge-invariant observable <Cite id="A.112" label="(Wilson, 1974)" />. The stabilizer analogy concerns the idea of specifying constraints on elementary structures. In a quantum stabilizer code, commuting operators define the codespace through their common $+1$ eigenspace <Cite id="A.42" label="(Gottesman, 1997)" />. The graph lemma establishes a claim about perimeter edges and candidate chords. Gauge transport and stabilizer operators would require additional structure.
+
 ---
 
 ### 2.4.4 Lemma: Reduction via Deletion {#2.4.4}
@@ -2247,18 +2247,7 @@ $$
 
 Q.E.D.
 
-### 2.4.4.2 Commentary: Reduction Properties {#2.4.4.2}
-
-:::info[**Thermodynamic Regulation of Graph Density via Cycle Dissolution**]
-:::
-
-Reduction via deletion describes the physical mechanism by which edge removal systematically decreases local cycle density across the network. In the absence of an active pruning operation, the unconstrained generative drive of edge addition would relentlessly increase relational connectivity. This structural runaway would quickly collapse the causal graph into a hyper-dense, all-to-all connected network that completely lacks spatial locality and meaningful metric distance.
-
-Edge deletion operates as the thermodynamic cooling agent of the pre-geometric vacuum, selectively dissolving redundant relational connections to regulate graph dimensionality. By counteracting generative expansion, deletion preserves sparse connectivity patterns and maintains low-dimensional manifold structures near critical point equilibria. This essential balancing mechanism ensures that the emergent spacetime fabric retains well-defined spatial locality, finite informational capacity, and stable physical coordinates across all macroscopic scales.
-
-Deletion destroys precisely the cycles that use the deleted edge; it cannot create new ones. This monotonicity is why the descent proof does not require the maximal cycle to be chordless or to be the only maximal cycle. The argument concerns deletion by itself. An atomic operation that also adds edges needs a separate bound on the cycles created by those additions before the same potential conclusion can be applied to the combined update.
-
-### 2.4.4.3 Type-Theoretic Validation via Lean 4 Core {#2.4.4.3}
+### 2.4.4.2 Type-Theoretic Validation via Lean 4 Core {#2.4.4.2}
 
 :::note[**Lean 4 Encoding of Reduction via Deletion via Finite Cycle Catalogs and Strict Descent**]
 :::
@@ -2537,6 +2526,17 @@ end QBD.Ch02
 
 The machine-checked proofs confirm that deleting an edge belonging to a maximal simple cycle strictly decreases the lexicographic cycle potential, ensuring finite termination and prefix completion to a state free of cycles above the target length. Concurrent chord accretion is treated separately from pure deletion. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the reduction claims of **Reduction via Deletion** <Ref id="2.4.4" label="§2.4.4" />.
 
+### 2.4.4.3 Commentary: Reduction Properties {#2.4.4.3}
+
+:::info[**Thermodynamic Regulation of Graph Density via Cycle Dissolution**]
+:::
+
+Reduction via deletion describes the physical mechanism by which edge removal systematically decreases local cycle density across the network. In the absence of an active pruning operation, the unconstrained generative drive of edge addition would relentlessly increase relational connectivity. This structural runaway would quickly collapse the causal graph into a hyper-dense, all-to-all connected network that completely lacks spatial locality and meaningful metric distance.
+
+Edge deletion operates as the thermodynamic cooling agent of the pre-geometric vacuum, selectively dissolving redundant relational connections to regulate graph dimensionality. By counteracting generative expansion, deletion preserves sparse connectivity patterns and maintains low-dimensional manifold structures near critical point equilibria. This essential balancing mechanism ensures that the emergent spacetime fabric retains well-defined spatial locality, finite informational capacity, and stable physical coordinates across all macroscopic scales.
+
+Deletion destroys precisely the cycles that use the deleted edge; it cannot create new ones. This monotonicity is why the descent proof does not require the maximal cycle to be chordless or to be the only maximal cycle. The argument concerns deletion by itself. An atomic operation that also adds edges needs a separate bound on the cycles created by those additions before the same potential conclusion can be applied to the combined update.
+
 ---
 
 ### 2.4.5 Lemma: Decrease in Parallel Updates {#2.4.5}
@@ -2581,27 +2581,7 @@ These are the claimed mutation and final-potential bounds (**Decrease in Paralle
 
 Q.E.D.
 
-### 2.4.5.2 Commentary: Potential Increase after a Merge {#2.4.5.2}
-
-:::info[**Potential Increase in a Merge Followed by a Perimeter Deletion**]
-:::
-
-The atomic cycle reduction $\mathcal{R}_{\text{atom}}$ functions as the thermodynamic engine driving discrete spacetime toward geometric equilibrium. Rather than executing a two-phase pipeline where intermediate unpruned chord networks could temporarily introduce dense cross-chords (such as the inscribed chord pentagram of an unpruned 5-cycle), the physical QBD substrate couples chord instantiation with perimeter edge pruning in a single atomic tick.
-
-On an isolated directed six-cycle with vertices $0,\ldots,5$, every vertex has just its perimeter successor. The original perimeter is therefore the only simple cycle in the input. The unguarded frozen batch inserts the return chords $i\to i-2\pmod 6$. After deleting $0\to1$, label a surviving perimeter edge by $P$ and a new chord by $C$. Two distinct simple six-cycles survive.
-
-$$
-\begin{aligned}
-0&\xrightarrow{C}4\xrightarrow{C}2\xrightarrow{P}3\xrightarrow{C}1\xrightarrow{C}5\xrightarrow{P}0,\\
-0&\xrightarrow{C}4\xrightarrow{P}5\xrightarrow{C}3\xrightarrow{C}1\xrightarrow{P}2\xrightarrow{C}0.
-\end{aligned}
-$$
-
-Each $P$ step adds one modulo six and avoids the deleted edge. Each $C$ step subtracts two modulo six. Each sequence visits all six vertices before returning to $0$, and their successors at $4$ differ, so the cycles are distinct even up to rotation. The six-vertex bound therefore gives $L_{\max}=6$ and $N_6\ge2$ after this merge and deletion. The output potential is at least $(6,2)$, above the initial $(6,1)$ (**Lexicographic Potential** <Ref id="2.3.5" label="§2.3.5" />).
-
-The finite edge budget establishes descent between the initial and terminal benchmark states (**Decrease in Parallel Updates** <Ref id="2.4.5" label="§2.4.5" />). At a deletion-only step, removing an edge of a current longest cycle gives strict descent (**Reduction via Deletion** <Ref id="2.4.4" label="§2.4.4" />). A descent claim for the combined step therefore requires a separate estimate on the cycles introduced by the merge.
-
-### 2.4.5.3 Type-Theoretic Validation via Lean 4 Core {#2.4.5.3}
+### 2.4.5.2 Type-Theoretic Validation via Lean 4 Core {#2.4.5.2}
 
 :::note[**Lean 4 Encoding of Decrease in Parallel Updates via Benchmark Bounds and Termination**]
 :::
@@ -2729,6 +2709,26 @@ end QBD.Ch02
 
 The machine-checked proofs establish the finite chord addition budget and verify exact potential bounds and finite termination for the isolated-cycle parallel update benchmark. Unrestricted concurrent merges on general ambient graphs remain outside this benchmark certificate. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the update claims of **Decrease in Parallel Updates** <Ref id="2.4.5" label="§2.4.5" />.
 
+### 2.4.5.3 Commentary: Potential Increase after a Merge {#2.4.5.3}
+
+:::info[**Potential Increase in a Merge Followed by a Perimeter Deletion**]
+:::
+
+The atomic cycle reduction $\mathcal{R}_{\text{atom}}$ functions as the thermodynamic engine driving discrete spacetime toward geometric equilibrium. Rather than executing a two-phase pipeline where intermediate unpruned chord networks could temporarily introduce dense cross-chords (such as the inscribed chord pentagram of an unpruned 5-cycle), the physical QBD substrate couples chord instantiation with perimeter edge pruning in a single atomic tick.
+
+On an isolated directed six-cycle with vertices $0,\ldots,5$, every vertex has just its perimeter successor. The original perimeter is therefore the only simple cycle in the input. The unguarded frozen batch inserts the return chords $i\to i-2\pmod 6$. After deleting $0\to1$, label a surviving perimeter edge by $P$ and a new chord by $C$. Two distinct simple six-cycles survive.
+
+$$
+\begin{aligned}
+0&\xrightarrow{C}4\xrightarrow{C}2\xrightarrow{P}3\xrightarrow{C}1\xrightarrow{C}5\xrightarrow{P}0,\\
+0&\xrightarrow{C}4\xrightarrow{P}5\xrightarrow{C}3\xrightarrow{C}1\xrightarrow{P}2\xrightarrow{C}0.
+\end{aligned}
+$$
+
+Each $P$ step adds one modulo six and avoids the deleted edge. Each $C$ step subtracts two modulo six. Each sequence visits all six vertices before returning to $0$, and their successors at $4$ differ, so the cycles are distinct even up to rotation. The six-vertex bound therefore gives $L_{\max}=6$ and $N_6\ge2$ after this merge and deletion. The output potential is at least $(6,2)$, above the initial $(6,1)$ (**Lexicographic Potential** <Ref id="2.3.5" label="§2.3.5" />).
+
+The finite edge budget establishes descent between the initial and terminal benchmark states (**Decrease in Parallel Updates** <Ref id="2.4.5" label="§2.4.5" />). At a deletion-only step, removing an edge of a current longest cycle gives strict descent (**Reduction via Deletion** <Ref id="2.4.4" label="§2.4.4" />). A descent claim for the combined step therefore requires a separate estimate on the cycles introduced by the merge.
+
 ---
 
 ### 2.4.6 Lemma: Sequential Constructor Diamond {#2.4.6}
@@ -2791,16 +2791,7 @@ This proves equality as active timestamped graphs (**Sequential Constructor Diam
 
 Q.E.D.
 
-### 2.4.6.2 Commentary: Sequential and Frozen Evaluation {#2.4.6.2}
-
-:::info[**Sequential and Frozen Evaluation**]
-:::
-
-The frozen merge fixes every proposal and height before updating adjacency. In the sequential diamond, each order evaluates its second proposal on a modified snapshot. The second candidate could in principle acquire a competing path, a changed source maximum, or a newly increasing reverse witness. The four endpoints and dominance premise let these questions be checked separately.
-
-The equality concerns the active graph and its height assignment at the end of the two branches. The ledger can distinguish the order of creation events. A simultaneous pair also has a separate global causal question because two locally legal chords can generate new mediated pairs together. The dominance criterion for the full batch uses the transitive closure of those pairs. The result treats just these two overlapping chords at their constructor heights.
-
-### 2.4.6.3 Type-Theoretic Validation via Lean 4 Core {#2.4.6.3}
+### 2.4.6.2 Type-Theoretic Validation via Lean 4 Core {#2.4.6.2}
 
 :::note[**Lean 4 Encoding of Sequential Constructor Diamond via Increasing-Path Preservation**]
 :::
@@ -2994,6 +2985,15 @@ end QBD.Ch02
 **Verification Summary:**
 
 The machine-checked proofs confirm that non-interfering sequential chord insertions commute on both active adjacency and assigned creation heights while preserving strictly increasing edge paths. Interfering proposals that share incidence endpoints remain outside the diamond hypothesis. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the commutation claims of **Sequential Constructor Diamond** <Ref id="2.4.6" label="§2.4.6" />.
+
+### 2.4.6.3 Commentary: Sequential and Frozen Evaluation {#2.4.6.3}
+
+:::info[**Sequential and Frozen Evaluation**]
+:::
+
+The frozen merge fixes every proposal and height before updating adjacency. In the sequential diamond, each order evaluates its second proposal on a modified snapshot. The second candidate could in principle acquire a competing path, a changed source maximum, or a newly increasing reverse witness. The four endpoints and dominance premise let these questions be checked separately.
+
+The equality concerns the active graph and its height assignment at the end of the two branches. The ledger can distinguish the order of creation events. A simultaneous pair also has a separate global causal question because two locally legal chords can generate new mediated pairs together. The dominance criterion for the full batch uses the transitive closure of those pairs. The result treats just these two overlapping chords at their constructor heights.
 
 ---
 
@@ -3508,19 +3508,19 @@ The proof proceeds by Direct Construction, establishing logical orthogonality be
 │
 ├── 2.5.2 Lemma: Independence Case A
 │   ├── 2.5.2.1 Proof: Independence Case A
-│   ├── 2.5.2.2 Commentary: Local Independence A
-│   └── 2.5.2.3 Validation: Lean 4 Core
+│   ├── 2.5.2.2 Validation: Lean 4 Core
+│   └── 2.5.2.3 Commentary: Local Independence A
 │
 ├── 2.5.3 Lemma: Independence Case B
 │   ├── 2.5.3.1 Proof: Independence Case B
-│   ├── 2.5.3.2 Commentary: Local Independence B
-│   └── 2.5.3.3 Validation: Lean 4 Core
+│   ├── 2.5.3.2 Validation: Lean 4 Core
+│   └── 2.5.3.3 Commentary: Local Independence B
 │
 ├── 2.5.4 Lemma: Raw Proposal Independence
 │   ├── 2.5.4.1 Proof: Raw Proposal Independence
 │   ├── 2.5.4.2 Calculation: Raw Proposal Predicate Table
-│   ├── 2.5.4.3 Commentary: Domain of the Transition Witnesses
-│   └── 2.5.4.4 Validation: Lean 4 Core
+│   ├── 2.5.4.3 Validation: Lean 4 Core
+│   └── 2.5.4.4 Commentary: Domain of the Transition Witnesses
 │
 └── 2.5.5 Proof: Independence of Axioms 1 and 2
     └── 2.5.5.1 Validation: Lean 4 Core
@@ -3597,16 +3597,7 @@ Induction gives $\mathcal C_4(G_A)=\varnothing$, contradicting the exhibited per
 
 Q.E.D.
 
-### 2.5.2.2 Commentary: Local Independence A {#2.5.2.2}
-
-:::info[**An Acyclic Mediated Relation on a Spatial Cycle**]
-:::
-
-The directed four-cycle isolates the effect of the geometric cycle condition. Its perimeter has no reciprocal edges and therefore satisfies the local directed-link requirement. Assigning equal active heights also prevents the perimeter from furnishing a strictly increasing path of two or more edges, so the mediated relation has no arrows at all.
-
-The static diagnostic rejects the cycle because of its length. The constructive diagnostic rejects it for a different reason. The permitted accretion starts without a long simple cycle and keeps that property at each step. Their agreement on this graph is useful for the truth table. It leaves room for the diagnostics to give different answers on other graphs, such as a pair of closed triangles sharing a stem.
-
-### 2.5.2.3 Type-Theoretic Validation via Lean 4 Core {#2.5.2.3}
+### 2.5.2.2 Type-Theoretic Validation via Lean 4 Core {#2.5.2.2}
 
 :::note[**Lean 4 Encoding of Independence Case A via Explicit Non-Constructible Witness**]
 :::
@@ -3659,6 +3650,15 @@ end QBD.Ch02
 
 The machine-checked proofs construct an explicit finite graph satisfying directed-link irreflexivity, asymmetry, and acyclic effective causality while violating geometric constructibility, proving that the first axiom does not entail the second. Dynamical reachability from arbitrary initial seeds remains outside this independence witness. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the logical separation of **Independence Case A** <Ref id="2.5.2" label="§2.5.2" />.
 
+### 2.5.2.3 Commentary: Local Independence A {#2.5.2.3}
+
+:::info[**An Acyclic Mediated Relation on a Spatial Cycle**]
+:::
+
+The directed four-cycle isolates the effect of the geometric cycle condition. Its perimeter has no reciprocal edges and therefore satisfies the local directed-link requirement. Assigning equal active heights also prevents the perimeter from furnishing a strictly increasing path of two or more edges, so the mediated relation has no arrows at all.
+
+The static diagnostic rejects the cycle because of its length. The constructive diagnostic rejects it for a different reason. The permitted accretion starts without a long simple cycle and keeps that property at each step. Their agreement on this graph is useful for the truth table. It leaves room for the diagnostics to give different answers on other graphs, such as a pair of closed triangles sharing a stem.
+
 ---
 
 ### 2.5.3 Lemma: Independence Case B {#2.5.3}
@@ -3709,16 +3709,7 @@ Hence $R=\{(b,a)\}$ and $R^2=\varnothing$, since no mediated edge leaves $a$. Th
 
 Q.E.D.
 
-### 2.5.3.2 Commentary: Local Independence B {#2.5.3.2}
-
-:::info[**Scope of the Raw Graph Universe**]
-:::
-
-The isolated loop tests the irreflexivity requirement independently of the triangle. It belongs to the raw input universe and persists in the proposed output, which makes the first axiom false there. The simple two-paths and the directed triangles of interest all lie in the other connected component, so their tests are unaffected by the added loop.
-
-The accretion witness starts with a two-path and the isolated loop. Closing the two-path is legal for the chosen geometric diagnostic, whose base restriction concerns cycles on at least two vertices. This arrangement makes the geometric and directed-link truth values independently visible. For the live evolution, admissible inputs already respect the directed-link restriction, so the raw witness is a logical independence test on an enlarged domain.
-
-### 2.5.3.3 Type-Theoretic Validation via Lean 4 Core {#2.5.3.3}
+### 2.5.3.2 Type-Theoretic Validation via Lean 4 Core {#2.5.3.2}
 
 :::note[**Lean 4 Encoding of Independence Case B via Accretion Witness and Consistent Initial Tree**]
 :::
@@ -3802,6 +3793,15 @@ end QBD.Ch02
 **Verification Summary:**
 
 The machine-checked proofs exhibit a concrete finite witness that satisfies geometric constructibility while violating directed-link constraints, together with a consistent initial tree satisfying all axioms simultaneously. Infinite-graph dynamics remain outside this finite model-theoretic certificate. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the logical separation of **Independence Case B** <Ref id="2.5.3" label="§2.5.3" />.
+
+### 2.5.3.3 Commentary: Local Independence B {#2.5.3.3}
+
+:::info[**Scope of the Raw Graph Universe**]
+:::
+
+The isolated loop tests the irreflexivity requirement independently of the triangle. It belongs to the raw input universe and persists in the proposed output, which makes the first axiom false there. The simple two-paths and the directed triangles of interest all lie in the other connected component, so their tests are unaffected by the added loop.
+
+The accretion witness starts with a two-path and the isolated loop. Closing the two-path is legal for the chosen geometric diagnostic, whose base restriction concerns cycles on at least two vertices. This arrangement makes the geometric and directed-link truth values independently visible. For the live evolution, admissible inputs already respect the directed-link restriction, so the raw witness is a logical independence test on an enlarged domain.
 
 ---
 
@@ -3909,16 +3909,7 @@ Proposal 3: (True, True, False, False)
 
 The three explicit proposals yield the stated truth table and confirm the predicate evaluations on the raw domain.
 
-### 2.5.4.3 Commentary: Domain of the Transition Witnesses {#2.5.4.3}
-
-:::info[**Domain of the Transition Witnesses**]
-:::
-
-A raw proposal specifies a proposed chord before testing the geometric and causal predicates. This enlarged domain is useful because one can ask which particular predicate rejects a candidate. The malformed support in the first example tests the geometric condition. The isolated loop in the second example lets the directed-link test fail while the proposed triangle remains locally well formed.
-
-The two causal tests act on different objects. The bounded guard looks for a single reverse witness in the old graph. The full test computes the closure of all mediated pairs in the graph containing the chord. The third proposal fails each test by an explicit witness. Their agreement on this small table leaves the distinction between the predicates intact.
-
-### 2.5.4.4 Type-Theoretic Validation via Lean 4 Core {#2.5.4.4}
+### 2.5.4.3 Type-Theoretic Validation via Lean 4 Core {#2.5.4.3}
 
 :::note[**Lean 4 Encoding of Raw Proposal Independence via Predicate Equivalence and Transition Witnesses**]
 :::
@@ -4080,6 +4071,15 @@ end QBD.Ch02
 
 The machine-checked proofs verify three finite raw proposal witnesses demonstrating mutual independence of the local transition predicates and establish exact equivalence between geometric admission and the second axiom. Global causal filtering and dynamical selection weights remain outside this transition-level module. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the independence claims of **Raw Proposal Independence** <Ref id="2.5.4" label="§2.5.4" />.
 
+### 2.5.4.4 Commentary: Domain of the Transition Witnesses {#2.5.4.4}
+
+:::info[**Domain of the Transition Witnesses**]
+:::
+
+A raw proposal specifies a proposed chord before testing the geometric and causal predicates. This enlarged domain is useful because one can ask which particular predicate rejects a candidate. The malformed support in the first example tests the geometric condition. The isolated loop in the second example lets the directed-link test fail while the proposed triangle remains locally well formed.
+
+The two causal tests act on different objects. The bounded guard looks for a single reverse witness in the old graph. The full test computes the closure of all mediated pairs in the graph containing the chord. The third proposal fails each test by an explicit witness. Their agreement on this small table leaves the distinction between the predicates intact.
+
 ---
 
 ### 2.5.5 Proof: Independence of Axioms 1 and 2 {#2.5.5}
@@ -4194,44 +4194,44 @@ The proof proceeds via Contradiction, assuming that local constraints alone suff
 │
 ├── 2.6.2 Lemma: Effective Influence
 │   ├── 2.6.2.1 Proof: Effective Influence
-│   ├── 2.6.2.2 Commentary: Causal Mediation and Simultaneity Evasion
-│   └── 2.6.2.3 Validation: Lean 4 Core
+│   ├── 2.6.2.2 Validation: Lean 4 Core
+│   └── 2.6.2.3 Commentary: Causal Mediation and Simultaneity Evasion
 │
 ├── 2.6.3 Lemma: Strict Timestamps
 │   ├── 2.6.3.1 Proof: Strict Timestamps
-│   ├── 2.6.3.2 Commentary: Timestamp Strictness
-│   └── 2.6.3.3 Validation: Lean 4 Core
+│   ├── 2.6.3.2 Validation: Lean 4 Core
+│   └── 2.6.3.3 Commentary: Timestamp Strictness
 │
 ├── 2.6.4 Lemma: Failure of Reflexivity
 │   ├── 2.6.4.1 Proof: Failure of Reflexivity
-│   ├── 2.6.4.2 Commentary: Non-Reflexive Causality
-│   └── 2.6.4.3 Validation: Lean 4 Core
+│   ├── 2.6.4.2 Validation: Lean 4 Core
+│   └── 2.6.4.3 Commentary: Non-Reflexive Causality
 │
 ├── 2.6.5 Lemma: Failure of Asymmetry
 │   ├── 2.6.5.1 Proof: Failure of Asymmetry
-│   ├── 2.6.5.2 Commentary: Asymmetry Constraints
+│   ├── 2.6.5.2 Validation: Lean 4 Core
 │   ├── 2.6.5.3 Diagram: Bowtie Paradox
-│   └── 2.6.5.4 Validation: Lean 4 Core
+│   └── 2.6.5.4 Commentary: Asymmetry Constraints
 │
 ├── 2.6.6 Lemma: Causal Acyclicity vs. Spatial Triangulation
 │   ├── 2.6.6.1 Proof: Causal Acyclicity vs. Spatial Triangulation
-│   ├── 2.6.6.2 Commentary: Causal and Spatial Interactions
-│   └── 2.6.6.3 Validation: Lean 4 Core
+│   ├── 2.6.6.2 Validation: Lean 4 Core
+│   └── 2.6.6.3 Commentary: Causal and Spatial Interactions
 │
 ├── 2.6.7 Lemma: Least Constructive Countermodel
 │   ├── 2.6.7.1 Proof: Least Constructive Countermodel
-│   ├── 2.6.7.2 Commentary: Candidate and Snapshot Uniqueness
-│   └── 2.6.7.3 Validation: Lean 4 Core
+│   ├── 2.6.7.2 Validation: Lean 4 Core
+│   └── 2.6.7.3 Commentary: Candidate and Snapshot Uniqueness
 │
 ├── 2.6.8 Lemma: Least Static Countermodel
 │   ├── 2.6.8.1 Proof: Least Static Countermodel
-│   ├── 2.6.8.2 Commentary: Butterfly Accretion
-│   └── 2.6.8.3 Validation: Lean 4 Core
+│   ├── 2.6.8.2 Validation: Lean 4 Core
+│   └── 2.6.8.3 Commentary: Butterfly Accretion
 │
 └── 2.6.9 Proof: Inadequacy of Local Axioms
     ├── 2.6.9.1 Corollary: Global Constraint
-    ├── 2.6.9.2 Diagram: Mediated Closure Loop
-    └── 2.6.9.3 Validation: Lean 4 Core
+    ├── 2.6.9.2 Validation: Lean 4 Core
+    └── 2.6.9.3 Diagram: Mediated Closure Loop
 ```
 
 ---
@@ -4281,16 +4281,7 @@ These give one increasing list of length at least two, so the concatenation witn
 
 Q.E.D.
 
-### 2.6.2.2 Commentary: Causal Mediation and Simultaneity Evasion {#2.6.2.2}
-
-:::info[**Single Witnesses and Transitive Closure**]
-:::
-
-The two descriptions of mediated influence use different composition operations. A single witness is a spatial path with pairwise distinct vertices and increasing heights. Its split into two subpaths preserves the comparisons because both pieces come from the same witness. Either piece can be a direct edge if the split lies one step from an endpoint.
-
-Taking the transitive closure composes pairs of the mediated relation. The relation composition only identifies the common endpoint. It can combine witnesses whose heights reset at that endpoint, or whose vertex lists would repeat a position when concatenated. This is how a diagonal of the closure can arise even though every individual witness has distinct endpoints and the relation itself has no diagonal. The closure is built from nonempty chains of mediated pairs.
-
-### 2.6.2.3 Type-Theoretic Validation via Lean 4 Core {#2.6.2.3}
+### 2.6.2.2 Type-Theoretic Validation via Lean 4 Core {#2.6.2.2}
 
 :::note[**Lean 4 Encoding of Effective Influence via Mediated Path Decomposition and Strict Joins**]
 :::
@@ -4448,6 +4439,15 @@ end QBD.Ch02
 
 The machine-checked proofs establish that mediated effective influence is irreflexive, decomposes cleanly at interior vertices and indices, and supports strict height-monotone joins. Global acyclicity of the transitive closure requires further constraints outside this path-structure module. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the path properties of **Effective Influence** <Ref id="2.6.2" label="§2.6.2" />.
 
+### 2.6.2.3 Commentary: Causal Mediation and Simultaneity Evasion {#2.6.2.3}
+
+:::info[**Single Witnesses and Transitive Closure**]
+:::
+
+The two descriptions of mediated influence use different composition operations. A single witness is a spatial path with pairwise distinct vertices and increasing heights. Its split into two subpaths preserves the comparisons because both pieces come from the same witness. Either piece can be a direct edge if the split lies one step from an endpoint.
+
+Taking the transitive closure composes pairs of the mediated relation. The relation composition only identifies the common endpoint. It can combine witnesses whose heights reset at that endpoint, or whose vertex lists would repeat a position when concatenated. This is how a diagonal of the closure can arise even though every individual witness has distinct endpoints and the relation itself has no diagonal. The closure is built from nonempty chains of mediated pairs.
+
 ---
 
 ### 2.6.3 Lemma: Strict Timestamps {#2.6.3}
@@ -4482,16 +4482,7 @@ No pair in $R_{\le}$ starts at $c$, so $R_{\le}^2=\varnothing$ and $R_{\le}^+=\{
 
 Q.E.D.
 
-### 2.6.3.2 Commentary: Timestamp Strictness {#2.6.3.2}
-
-:::info[**Active Heights and Occurrence Order**]
-:::
-
-Replacing a strict comparison with a weak one introduces spatial paths along edges of equal height. This change matters even on an outward two-path, where no directed cycle is possible. The example isolates the effect of the height predicate because the graph and the underlying family of simple paths are fixed.
-
-The occurrence order uses the supporting inputs of a creation event, whereas the spatial witness test compares the active heights along a path in one snapshot. Strict increase for occurrence dependencies comes from the source maximum at creation. The absence of a cycle in a relation constructed with weak comparisons supplies no numerical inequality for the heights of its individual edges. An increasing numerical sequence is a sufficient witness condition under the stated path test.
-
-### 2.6.3.3 Type-Theoretic Validation via Lean 4 Core {#2.6.3.3}
+### 2.6.3.2 Type-Theoretic Validation via Lean 4 Core {#2.6.3.2}
 
 :::note[**Lean 4 Encoding of Strict Timestamps via Weak Mediation and Equal-Height Separation**]
 :::
@@ -4577,6 +4568,15 @@ end QBD.Ch02
 
 The machine-checked proofs confirm that strictly increasing edge heights along a mediated path imply weak monotonicity, while an explicit equal-height finite graph witnesses that weak monotonicity does not entail strict causal mediation. Historical ledger ordering remains outside this snapshot-level check. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the separation claims of **Strict Timestamps** <Ref id="2.6.3" label="§2.6.3" />.
 
+### 2.6.3.3 Commentary: Timestamp Strictness {#2.6.3.3}
+
+:::info[**Active Heights and Occurrence Order**]
+:::
+
+Replacing a strict comparison with a weak one introduces spatial paths along edges of equal height. This change matters even on an outward two-path, where no directed cycle is possible. The example isolates the effect of the height predicate because the graph and the underlying family of simple paths are fixed.
+
+The occurrence order uses the supporting inputs of a creation event, whereas the spatial witness test compares the active heights along a path in one snapshot. Strict increase for occurrence dependencies comes from the source maximum at creation. The absence of a cycle in a relation constructed with weak comparisons supplies no numerical inequality for the heights of its individual edges. An increasing numerical sequence is a sufficient witness condition under the stated path test.
+
 ---
 
 ### 2.6.4 Lemma: Failure of Reflexivity {#2.6.4}
@@ -4623,15 +4623,7 @@ The closure violates the required causal irreflexivity (**Failure of Reflexivity
 
 Q.E.D.
 
-### 2.6.4.2 Commentary: Non-Reflexive Causality {#2.6.4.2}
-:::tip[**Elimination of Self-Causation at the Micro-Scale**]
-:::
-
-The simple-path definition already excludes a self-pair in the original mediated influence relation. The independent causal requirement concerns cycles formed by chains of those influence steps. A chain can return to its starting vertex even though every individual witness has distinct vertices and increasing internal heights. The four-vertex example isolates that distinction: it supplies two valid mediated witnesses, while their composition belongs to a transitive closure rather than to the original class of simple chronological paths.
-
-This separation also explains why a closed spatial walk is insufficient as a simple-path witness. Repeating the starting vertex changes the mathematical object being used. The temporal filter and the nonempty transitive closure must therefore remain visible in both statements and proofs. Acyclicity of the closure gives an actual strict order; its preservation by a particular bounded scheduler check is a further dynamical obligation. The countermodel motivates that obligation without claiming that a chronology-violating spatial assignment is an admissible physical trajectory.
-
-### 2.6.4.3 Type-Theoretic Validation via Lean 4 Core {#2.6.4.3}
+### 2.6.4.2 Type-Theoretic Validation via Lean 4 Core {#2.6.4.2}
 
 :::note[**Lean 4 Encoding of Failure of Reflexivity via Square Closure Witness**]
 :::
@@ -4668,6 +4660,14 @@ end QBD.Ch02
 
 The machine-checked proof exhibits a four-vertex timestamped square whose mediated effective-influence relation produces a reflexive pair in its nonempty transitive closure, proving that irreflexive mediation alone does not prevent causal loops. Global loop prevention remains outside this counterexample module. The Lean 4 kernel accepts the closed proof term using only standard axioms, certifying the counterexample of **Failure of Reflexivity** <Ref id="2.6.4" label="§2.6.4" />.
 
+### 2.6.4.3 Commentary: Non-Reflexive Causality {#2.6.4.3}
+:::tip[**Elimination of Self-Causation at the Micro-Scale**]
+:::
+
+The simple-path definition already excludes a self-pair in the original mediated influence relation. The independent causal requirement concerns cycles formed by chains of those influence steps. A chain can return to its starting vertex even though every individual witness has distinct vertices and increasing internal heights. The four-vertex example isolates that distinction: it supplies two valid mediated witnesses, while their composition belongs to a transitive closure rather than to the original class of simple chronological paths.
+
+This separation also explains why a closed spatial walk is insufficient as a simple-path witness. Repeating the starting vertex changes the mathematical object being used. The temporal filter and the nonempty transitive closure must therefore remain visible in both statements and proofs. Acyclicity of the closure gives an actual strict order; its preservation by a particular bounded scheduler check is a further dynamical obligation. The countermodel motivates that obligation without claiming that a chronology-violating spatial assignment is an admissible physical trajectory.
+
 ---
 
 ### 2.6.5 Lemma: Failure of Asymmetry {#2.6.5}
@@ -4700,50 +4700,7 @@ $$
 
 Q.E.D.
 
-### 2.6.5.2 Commentary: Asymmetry Constraints {#2.6.5.2}
-
-:::tip[**Arc Endpoints and Mediated Closure**]
-:::
-
-The perimeter splits at two chosen vertices into arcs that share their endpoints and have disjoint interiors. Each witness is a simple path on its own. The heights along the second arc can begin again at a low value, because its comparison test is independent of the first arc's terminal height.
-
-The two opposite mediated arrows produce a diagonal after taking transitive closure. The joined spatial traversal repeats its starting vertex, so it cannot be a simple witness for a diagonal of the original relation. Keeping these two operations separate explains how local checks of individual increasing paths can coexist with a failure of acyclicity in their full relational closure. The construction assigns heights to the perimeter separately on the two arcs with no shared edges.
-
-### 2.6.5.3 Diagram: Bowtie Paradox {#2.6.5.3}
-
-:::note[**Visualization of the Five-Vertex Butterfly Counter-Model via Local Constraints Violating Strict Partial Order**]
-:::
-
-```text
-┌───────────────────────────────────────────────────────────────────────┐
-│        THE BOWTIE PARADOX (5-Vertex Butterfly Counter-Model, §2.7.6)  │
-│      Satisfies Axioms 1 & 2 (Local) -> Violates Axiom 3 (Global R+)   │
-└───────────────────────────────────────────────────────────────────────┘
-
-      B <---(5)-----\     /-----(2)---> D
-      |              \   /              |
-   (6)|               \ /               |(3)
-      |                Z                |
-      |               ^ ^               |
-      |              /   \              |
-      v             /     \             v
-      A ----(1)----/       \----(4)---- C
-
-   TWO AXIOM-1 TRIANGLES SHARING HUB Z (Axiom 2 Edge Heights 1..6):
-   - Left  triangle: Z -(5)-> B -(6)-> A -(1)-> Z   (L = 3)
-   - Right triangle: Z -(2)-> D -(3)-> C -(4)-> Z   (L = 3)
-
-   ANALYSIS UNDER EFFECTIVE INFLUENCE (§2.6.2, §2.7.1):
-   1. Chain A -(1)-> Z -(2)-> D:                  1 < 2          => A R D
-   2. Chain D -(3)-> C -(4)-> Z -(5)-> B -(6)-> A: 3 < 4 < 5 < 6 => D R A
-
-   STRICT PARTIAL ORDER CONTRADICTION:
-   A R D and D R A yield (A, A) in R+ (violating Irreflexivity),
-   while A R+ D and D R+ A jointly violate Asymmetry (with A != D).
-   Therefore: R+ under Axioms 1 & 2 alone is NOT a Strict Partial Order.
-```
-
-### 2.6.5.4 Type-Theoretic Validation via Lean 4 Core {#2.6.5.4}
+### 2.6.5.2 Type-Theoretic Validation via Lean 4 Core {#2.6.5.2}
 
 :::note[**Lean 4 Encoding of Failure of Asymmetry via Increasing Perimeter Arcs**]
 :::
@@ -4931,6 +4888,49 @@ end QBD.Ch02
 
 The machine-checked proofs construct strictly increasing perimeter arcs yielding mutual mediated influence between distinct vertices, proving that local link asymmetry fails to enforce asymmetry of mediated influence. Global enforcement mechanisms remain outside this counterexample module. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the counterexample of **Failure of Asymmetry** <Ref id="2.6.5" label="§2.6.5" />.
 
+### 2.6.5.3 Diagram: Bowtie Paradox {#2.6.5.3}
+
+:::note[**Visualization of the Five-Vertex Butterfly Counter-Model via Local Constraints Violating Strict Partial Order**]
+:::
+
+```text
+┌───────────────────────────────────────────────────────────────────────┐
+│        THE BOWTIE PARADOX (5-Vertex Butterfly Counter-Model, §2.7.6)  │
+│      Satisfies Axioms 1 & 2 (Local) -> Violates Axiom 3 (Global R+)   │
+└───────────────────────────────────────────────────────────────────────┘
+
+      B <---(5)-----\     /-----(2)---> D
+      |              \   /              |
+   (6)|               \ /               |(3)
+      |                Z                |
+      |               ^ ^               |
+      |              /   \              |
+      v             /     \             v
+      A ----(1)----/       \----(4)---- C
+
+   TWO AXIOM-1 TRIANGLES SHARING HUB Z (Axiom 2 Edge Heights 1..6):
+   - Left  triangle: Z -(5)-> B -(6)-> A -(1)-> Z   (L = 3)
+   - Right triangle: Z -(2)-> D -(3)-> C -(4)-> Z   (L = 3)
+
+   ANALYSIS UNDER EFFECTIVE INFLUENCE (§2.6.2, §2.7.1):
+   1. Chain A -(1)-> Z -(2)-> D:                  1 < 2          => A R D
+   2. Chain D -(3)-> C -(4)-> Z -(5)-> B -(6)-> A: 3 < 4 < 5 < 6 => D R A
+
+   STRICT PARTIAL ORDER CONTRADICTION:
+   A R D and D R A yield (A, A) in R+ (violating Irreflexivity),
+   while A R+ D and D R+ A jointly violate Asymmetry (with A != D).
+   Therefore: R+ under Axioms 1 & 2 alone is NOT a Strict Partial Order.
+```
+
+### 2.6.5.4 Commentary: Asymmetry Constraints {#2.6.5.4}
+
+:::tip[**Arc Endpoints and Mediated Closure**]
+:::
+
+The perimeter splits at two chosen vertices into arcs that share their endpoints and have disjoint interiors. Each witness is a simple path on its own. The heights along the second arc can begin again at a low value, because its comparison test is independent of the first arc's terminal height.
+
+The two opposite mediated arrows produce a diagonal after taking transitive closure. The joined spatial traversal repeats its starting vertex, so it cannot be a simple witness for a diagonal of the original relation. Keeping these two operations separate explains how local checks of individual increasing paths can coexist with a failure of acyclicity in their full relational closure. The construction assigns heights to the perimeter separately on the two arcs with no shared edges.
+
 ---
 
 ### 2.6.6 Lemma: Causal Acyclicity vs. Spatial Triangulation {#2.6.6}
@@ -5008,20 +5008,7 @@ under the stated separate strict event-order structure.
 
 Q.E.D.
 
-### 2.6.6.2 Commentary: Causal and Spatial Interactions {#2.6.6.2}
-
-:::info[**Prevention of Closed Timelike Loops in Curvature Fields**]
-:::
-
-The structural decoupling between spatial triangulation and causal history resolves a fundamental tension in discrete quantum gravity. In Quantum Braid Dynamics, space is constructed from oriented **3-cycles** that tile the graph into simplicial 2-complexes, endowing the substrate with metric area and discrete curvature. However, because edge creation events are assigned discrete, monotonically advancing timestamps $H(e) \in \mathbb{N}_0$, spatial closed loops remain purely relational boundaries that do not circulate causal influence through historical time.
-
-At the cosmological origin ($t=0$), the pre-geometric Bethe tree represents an instantaneous spatial leaf where all constituent edges share the ground-state timestamp $H=0$ (**Topological Tunneling** <Ref id="3.4.2" label="§3.4.2" />). This timestamp degeneracy ensures that tree 2-paths are not strictly monotone under historical accumulation ($0 \not< 0$). Consequently, the Acyclic Pre-Check `pre_check_aec` finds no strictly increasing reverse witness for a supplied return edge. The first triangle closes through the same-parity tunneling return. The next-tick probability of a surviving descendant is evaluated in that seeded snapshot (**Ignition Probability** <Ref id="3.4.5" label="§3.4.5" />).
-
-If spatial loops were permitted to circulate influence across monotonically increasing historical timestamps, the causal substrate would degenerate into closed timelike curves, destroying the well-founded partial order of history. Enforcing strict chronological monotonicity on causal paths ensures that the emergent spacetime satisfies discrete global hyperbolicity. While local constructibility rules (Axioms 1 and 2) govern the formation of spatial simplices, the global transitivity of **Acyclic Effective Causality** <Ref id="2.7.1" label="§2.7.1" /> protects the timeline against large-scale acausal reconvergence, securing a consistent Lorentzian background for matter and gauge interactions.
-
-The separation result consumes a distinct strict event-order structure as specified in the statement. It does not derive that structure merely from assigning birth numbers to the edges of a spatial graph. A concrete constructor must identify its event objects and dependency edges, and establish that updates preserve their order. Once that structure is supplied, a spatial triangle is not a closed causal history simply because its spatial endpoints close.
-
-### 2.6.6.3 Type-Theoretic Validation via Lean 4 Core {#2.6.6.3}
+### 2.6.6.2 Type-Theoretic Validation via Lean 4 Core {#2.6.6.2}
 
 :::note[**Lean 4 Encoding of Causal Acyclicity vs. Spatial Triangulation via Event Dependency Separation**]
 :::
@@ -5099,6 +5086,19 @@ end QBD.Ch02
 **Verification Summary:**
 
 The machine-checked proofs establish that strictly increasing event dependencies remain acyclic while an explicit spatial three-cycle satisfies directed-link rules, geometric constructibility, and acyclic effective causality simultaneously. Continuum manifold assembly remains outside this finite witness module. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the coexistence claims of **Causal Acyclicity vs. Spatial Triangulation** <Ref id="2.6.6" label="§2.6.6" />.
+
+### 2.6.6.3 Commentary: Causal and Spatial Interactions {#2.6.6.3}
+
+:::info[**Prevention of Closed Timelike Loops in Curvature Fields**]
+:::
+
+The structural decoupling between spatial triangulation and causal history resolves a fundamental tension in discrete quantum gravity. In Quantum Braid Dynamics, space is constructed from oriented **3-cycles** that tile the graph into simplicial 2-complexes, endowing the substrate with metric area and discrete curvature. However, because edge creation events are assigned discrete, monotonically advancing timestamps $H(e) \in \mathbb{N}_0$, spatial closed loops remain purely relational boundaries that do not circulate causal influence through historical time.
+
+At the cosmological origin ($t=0$), the pre-geometric Bethe tree represents an instantaneous spatial leaf where all constituent edges share the ground-state timestamp $H=0$ (**Topological Tunneling** <Ref id="3.4.2" label="§3.4.2" />). This timestamp degeneracy ensures that tree 2-paths are not strictly monotone under historical accumulation ($0 \not< 0$). Consequently, the Acyclic Pre-Check `pre_check_aec` finds no strictly increasing reverse witness for a supplied return edge. The first triangle closes through the same-parity tunneling return. The next-tick probability of a surviving descendant is evaluated in that seeded snapshot (**Ignition Probability** <Ref id="3.4.5" label="§3.4.5" />).
+
+If spatial loops were permitted to circulate influence across monotonically increasing historical timestamps, the causal substrate would degenerate into closed timelike curves, destroying the well-founded partial order of history. Enforcing strict chronological monotonicity on causal paths ensures that the emergent spacetime satisfies discrete global hyperbolicity. While local constructibility rules (Axioms 1 and 2) govern the formation of spatial simplices, the global transitivity of **Acyclic Effective Causality** <Ref id="2.7.1" label="§2.7.1" /> protects the timeline against large-scale acausal reconvergence, securing a consistent Lorentzian background for matter and gauge interactions.
+
+The separation result consumes a distinct strict event-order structure as specified in the statement. It does not derive that structure merely from assigning birth numbers to the edges of a spatial graph. A concrete constructor must identify its event objects and dependency edges, and establish that updates preserve their order. Once that structure is supplied, a spatial triangle is not a closed causal history simply because its spatial endpoints close.
 
 ---
 
@@ -5299,16 +5299,7 @@ The four-vertex construction and the exclusion for at most three vertices establ
 
 Q.E.D.
 
-### 2.6.7.2 Commentary: Candidate and Snapshot Uniqueness {#2.6.7.2}
-
-:::info[**Difference between Proposal Support and Final-Graph Path Multiplicity**]
-:::
-
-In the four-vertex example the support of the second proposal starts at $A$, whose only successor is $B$. The resulting snapshot contains the separate paths $B\to C\to A$ and $B\to D\to A$. They share endpoints and have different intermediates, so the static diagnostic fails at $(B,A)$. The proposal checked the path from $A$ to $D$ in the input snapshot. The static diagnostic checks every pair of endpoints in the output snapshot.
-
-The example starts from a timestamped base, as permitted in the constructive predicate. Its argument recomputes the heights of the two new edges from the corresponding input snapshots. Those computations fix the heights needed for the three mediated pairs in the final graph. The base heights are specified data for an independence witness. Establishing the same witness from a particular initialized evolution requires proving that such a base is reachable under its update rules.
-
-### 2.6.7.3 Type-Theoretic Validation via Lean 4 Core {#2.6.7.3}
+### 2.6.7.2 Type-Theoretic Validation via Lean 4 Core {#2.6.7.2}
 
 :::note[**Lean 4 Encoding of Least Constructive Countermodel via Exhaustive Small-Vertex Lower Bounds**]
 :::
@@ -5730,6 +5721,15 @@ end QBD.Ch02
 
 The machine-checked proofs establish that no three-vertex Axiom-1 graph or four-vertex static graph violates acyclic effective causality, and exhibit a four-vertex constructive accretion sequence attaining the exact minimal countermodel size. Larger multi-step trajectories remain outside this minimality certificate. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the minimality claims of **Least Constructive Countermodel** <Ref id="2.6.7" label="§2.6.7" />.
 
+### 2.6.7.3 Commentary: Candidate and Snapshot Uniqueness {#2.6.7.3}
+
+:::info[**Difference between Proposal Support and Final-Graph Path Multiplicity**]
+:::
+
+In the four-vertex example the support of the second proposal starts at $A$, whose only successor is $B$. The resulting snapshot contains the separate paths $B\to C\to A$ and $B\to D\to A$. They share endpoints and have different intermediates, so the static diagnostic fails at $(B,A)$. The proposal checked the path from $A$ to $D$ in the input snapshot. The static diagnostic checks every pair of endpoints in the output snapshot.
+
+The example starts from a timestamped base, as permitted in the constructive predicate. Its argument recomputes the heights of the two new edges from the corresponding input snapshots. Those computations fix the heights needed for the three mediated pairs in the final graph. The base heights are specified data for an independence witness. Establishing the same witness from a particular initialized evolution requires proving that such a base is reachable under its update rules.
+
 ---
 
 ### 2.6.8 Lemma: Least Static Countermodel {#2.6.8}
@@ -5882,16 +5882,7 @@ The five-vertex example and the exclusion for graphs on at most four vertices es
 
 Q.E.D.
 
-### 2.6.8.2 Commentary: Butterfly Accretion {#2.6.8.2}
-
-:::info[**Butterfly Construction via Two Return-Chord Insertions**]
-:::
-
-The butterfly can also be built from the acyclic base $\{AZ,ZD,DC,ZB\}$ with respective heights $1,2,3,5$. Insert $CZ$ across $ZDC$ and then $BA$ across $AZB$. Each supporting path is already present in its input and remains unique among paths of length at most two with the same endpoints in the final graph. Since the construction only inserts edges, a competing route in either input would also occur in the final graph. Each candidate edge is absent in its own input.
-
-Before each insertion, the unique incoming edge at the source has height $3$ or $5$, giving the new heights $4$ and $6$. Each intermediate snapshot is a subgraph of the final butterfly, whose simple cycles are triangles. The final graph therefore meets both geometric tests. In the four-vertex construction the triangles share an edge, creating two return routes across that edge in the final snapshot. In the butterfly the triangles share a vertex, and the enumerated two-paths retain distinct endpoint pairs.
-
-### 2.6.8.3 Type-Theoretic Validation via Lean 4 Core {#2.6.8.3}
+### 2.6.8.2 Type-Theoretic Validation via Lean 4 Core {#2.6.8.2}
 
 :::note[**Lean 4 Encoding of Least Static Countermodel via Butterfly Accretion**]
 :::
@@ -5972,6 +5963,15 @@ end QBD.Ch02
 
 The machine-checked proofs establish that the five-vertex butterfly graph is reachable by local geometric accretion, satisfies the local axioms while exhibiting a mediated causal loop, and attains the exact minimum vertex count of five for a static countermodel. General multi-butterfly dynamics remain outside this finite minimality module. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the minimality claims of **Least Static Countermodel** <Ref id="2.6.8" label="§2.6.8" />.
 
+### 2.6.8.3 Commentary: Butterfly Accretion {#2.6.8.3}
+
+:::info[**Butterfly Construction via Two Return-Chord Insertions**]
+:::
+
+The butterfly can also be built from the acyclic base $\{AZ,ZD,DC,ZB\}$ with respective heights $1,2,3,5$. Insert $CZ$ across $ZDC$ and then $BA$ across $AZB$. Each supporting path is already present in its input and remains unique among paths of length at most two with the same endpoints in the final graph. Since the construction only inserts edges, a competing route in either input would also occur in the final graph. Each candidate edge is absent in its own input.
+
+Before each insertion, the unique incoming edge at the source has height $3$ or $5$, giving the new heights $4$ and $6$. Each intermediate snapshot is a subgraph of the final butterfly, whose simple cycles are triangles. The final graph therefore meets both geometric tests. In the four-vertex construction the triangles share an edge, creating two return routes across that edge in the final snapshot. In the butterfly the triangles share a vertex, and the enumerated two-paths retain distinct endpoint pairs.
+
 ---
 
 ### 2.6.9 Proof: Inadequacy of Local Axioms {#2.6.9}
@@ -6004,27 +6004,7 @@ A physical theory requires a well-defined causal ordering (a "direction of time"
 
 Q.E.D.
 
-### 2.6.9.2 Diagram: Mediated Closure Loop {#2.6.9.2}
-
-:::note[**Visualization of a Closure Diagonal via Two Increasing Spatial Witnesses**]
-:::
-
-```text
-1. TIMESTAMPED EDGES      2. TWO PAIRS IN R       3. COMPOSE IN R+
-
-  A -----1------> B         +------ R -----+             +-----+
-  ^               |         |              v             |     |
-  |               |         A              C             |     v
-  4               2         ^              |             +---- A
-  |               |         +------ R -----+
-  |               v                                 A R C R A
-  D <-----3------ C         A-B-C: 1 < 2            yields A R+ A.
-                            C-D-A: 3 < 4
-
-Each spatial witness increases. The return in R+ joins the two witnesses.
-```
-
-### 2.6.9.3 Type-Theoretic Validation via Lean 4 Core {#2.6.9.3}
+### 2.6.9.2 Type-Theoretic Validation via Lean 4 Core {#2.6.9.2}
 
 :::note[**Lean 4 Encoding of Inadequacy of Local Axioms via Modular Countermodel Assembly**]
 :::
@@ -6065,6 +6045,26 @@ end QBD.Ch02
 **Verification Summary:**
 
 The machine-checked proof unifies all seven per-lemma certificates into a single closed theorem confirming that local directed-link and geometric-constructibility constraints cannot prevent mediated causal loops, with exact four-vertex constructive and five-vertex static minima. Global enforcement algorithms remain outside this inadequacy assembly. The Lean 4 kernel accepts the closed proof term using only standard axioms, certifying the logical synthesis of **Inadequacy of Local Axioms** <Ref id="2.6.9" label="§2.6.9" />.
+
+### 2.6.9.3 Diagram: Mediated Closure Loop {#2.6.9.3}
+
+:::note[**Visualization of a Closure Diagonal via Two Increasing Spatial Witnesses**]
+:::
+
+```text
+1. TIMESTAMPED EDGES      2. TWO PAIRS IN R       3. COMPOSE IN R+
+
+  A -----1------> B         +------ R -----+             +-----+
+  ^               |         |              v             |     |
+  |               |         A              C             |     v
+  4               2         ^              |             +---- A
+  |               |         +------ R -----+
+  |               v                                 A R C R A
+  D <-----3------ C         A-B-C: 1 < 2            yields A R+ A.
+                            C-D-A: 3 < 4
+
+Each spatial witness increases. The return in R+ joins the two witnesses.
+```
 
 ---
 
@@ -6162,40 +6162,40 @@ The proof proceeds by construction of finite countermodels, localization of clos
 │
 ├── 2.7.3 Lemma: Finite-Radius Indistinguishability
 │   ├── 2.7.3.1 Proof: Finite-Radius Indistinguishability
-│   ├── 2.7.3.2 Commentary: Blindness of Locality
+│   ├── 2.7.3.2 Validation: Lean 4 Core
 │   ├── 2.7.3.3 Diagram: Horizon Problem
-│   └── 2.7.3.4 Validation: Lean 4 Core
+│   └── 2.7.3.4 Commentary: Blindness of Locality
 │
 ├── 2.7.4 Lemma: Bounded Reverse-Witness Misses
 │   ├── 2.7.4.1 Proof: Bounded Reverse-Witness Misses
-│   ├── 2.7.4.2 Commentary: Cost of Certainty
-│   ├── 2.7.4.3 Validation: Lean 4 Core
-│   └── 2.7.4.4 Validation: Lean 4 and Mathlib
+│   ├── 2.7.4.2 Validation: Lean 4 Core
+│   ├── 2.7.4.3 Validation: Lean 4 and Mathlib
+│   └── 2.7.4.4 Commentary: Cost of Certainty
 │
 ├── 2.7.5 Lemma: Exact Poset Invariance
 │   ├── 2.7.5.1 Proof: Exact Poset Invariance
-│   ├── 2.7.5.2 Commentary: Two-Tier Causal Hierarchy
-│   └── 2.7.5.3 Validation: Lean 4 Core
+│   ├── 2.7.5.2 Validation: Lean 4 Core
+│   └── 2.7.5.3 Commentary: Two-Tier Causal Hierarchy
 │
 ├── 2.7.6 Lemma: Independence of Axiom 3
 │   ├── 2.7.6.1 Proof: Independence of Axiom 3
-│   ├── 2.7.6.2 Commentary: Tripartite Foundation
-│   └── 2.7.6.3 Validation: Lean 4 Core
+│   ├── 2.7.6.2 Validation: Lean 4 Core
+│   └── 2.7.6.3 Commentary: Tripartite Foundation
 │
 ├── 2.7.7 Lemma: Loop Erasure of Reverse Witnesses
 │   ├── 2.7.7.1 Proof: Loop Erasure of Reverse Witnesses
-│   ├── 2.7.7.2 Commentary: Paths, Walks, and Search Horizons
-│   └── 2.7.7.3 Validation: Lean 4 Core
+│   ├── 2.7.7.2 Validation: Lean 4 Core
+│   └── 2.7.7.3 Commentary: Paths, Walks, and Search Horizons
 │
 ├── 2.7.8 Lemma: Batch Causal Preservation under Dominance
 │   ├── 2.7.8.1 Proof: Batch Causal Preservation under Dominance
-│   ├── 2.7.8.2 Commentary: Final Closure and Batch Admission
-│   └── 2.7.8.3 Validation: Lean 4 Core
+│   ├── 2.7.8.2 Validation: Lean 4 Core
+│   └── 2.7.8.3 Commentary: Final Closure and Batch Admission
 │
 ├── 2.7.9 Lemma: First-Tick Causality on Graded Graphs
 │   ├── 2.7.9.1 Proof: First-Tick Causality on Graded Graphs
-│   ├── 2.7.9.2 Commentary: Scope of the Grading Hypothesis
-│   └── 2.7.9.3 Validation: Lean 4 Core
+│   ├── 2.7.9.2 Validation: Lean 4 Core
+│   └── 2.7.9.3 Commentary: Scope of the Grading Hypothesis
 │
 ├── 2.7.10 Proof: Causal Admission of Chord Batches
 │   └── 2.7.10.1 Validation: Lean 4 Core
@@ -6284,56 +6284,7 @@ This proves $(v,v)\notin R_P^+$ for all $v$.
 
 Q.E.D.
 
-### 2.7.3.2 Commentary: Blindness of Locality {#2.7.3.2}
-
-:::info[**Local Information and Ambient Distance**]
-:::
-
-A bounded observation can see the same induced neighborhood in an open directed path and in a distant closed perimeter. The indistinguishability argument depends on placing the differing edge outside the observation radius. It identifies a limitation of the information delivered by that local observation, independent of any probability assigned to the two input graphs. This use of rooted neighborhoods follows the locality perspective of distributed graph algorithms <Cite id="A.66" label="(Linial, 1992)" />.
-
-For a repair algorithm, the distance that matters is measured in the ambient graph. A perimeter can have no chords among its own vertices and still have short routes through vertices outside it. Establishing a coordination cost from the perimeter length therefore requires a premise about the routes available to the algorithm. The conditional repair example uses the ambient distance directly. The two finite examples separate the local view from the global closure.
-
-### 2.7.3.3 Diagram: Horizon Problem {#2.7.3.3}
-
-:::note[**Opposite Global Decisions via Identical Root Views**]
-:::
-
-```text
-+-----------------------------------------------------------------------+
-|                     THE HORIZON PROBLEM (Blindness)                   |
-+-----------------------------------------------------------------------+
-
-                      Global Cycle (Length L = 100)
-             ...............................................
-            .'                                               '.
-          .'                                                   '.
-         .                                                       .
-        .                                                         .
-       .                                                           .
-      .                         [ r_obs ]                           .
-      .                       (Local Scope)                         .
-      .                          .-----.                            .
-      |                         /       \                           |
-      |          Edge U->V     |   (O)   |      Edge X->Y           |
-      |          (Input)       | Observer|      (Output)            ?
-      |                         \       /                           |
-      |                          '-----'                            .
-      .                                                             .
-      .     The radius-r_obs view is the same in both cases.        .
-      .     The far edge marked ? lies outside that view.           .
-      .     The closed case has that edge. The open case omits it.  .
-       .                                                           .
-        .                                                         .
-         '.                                                     .'
-           '.                                                 .'
-             '...............................................'
-
-   CONCLUSION:
-   The same finite view can belong to a path or a closed perimeter.
-   The local view alone cannot decide global mediated acyclicity.
-```
-
-### 2.7.3.4 Type-Theoretic Validation via Lean 4 Core {#2.7.3.4}
+### 2.7.3.2 Type-Theoretic Validation via Lean 4 Core {#2.7.3.2}
 
 :::note[**Lean 4 Encoding of Finite-Radius Indistinguishability via Local Ball Isomorphism**]
 :::
@@ -6539,6 +6490,55 @@ end QBD.Ch02
 
 The machine-checked proof constructs, for every finite inspection radius, two timestamped graphs sharing identical local neighborhoods around the candidate site while differing in global mediated acyclicity, confirming that no fixed-radius local rule can decide the third axiom. Probabilistic and depth-scaled guards remain outside this deterministic impossibility module. The Lean 4 kernel accepts the closed proof term using only standard axioms, certifying the horizon limitation of **Finite-Radius Indistinguishability** <Ref id="2.7.3" label="§2.7.3" />.
 
+### 2.7.3.3 Diagram: Horizon Problem {#2.7.3.3}
+
+:::note[**Opposite Global Decisions via Identical Root Views**]
+:::
+
+```text
++-----------------------------------------------------------------------+
+|                     THE HORIZON PROBLEM (Blindness)                   |
++-----------------------------------------------------------------------+
+
+                      Global Cycle (Length L = 100)
+             ...............................................
+            .'                                               '.
+          .'                                                   '.
+         .                                                       .
+        .                                                         .
+       .                                                           .
+      .                         [ r_obs ]                           .
+      .                       (Local Scope)                         .
+      .                          .-----.                            .
+      |                         /       \                           |
+      |          Edge U->V     |   (O)   |      Edge X->Y           |
+      |          (Input)       | Observer|      (Output)            ?
+      |                         \       /                           |
+      |                          '-----'                            .
+      .                                                             .
+      .     The radius-r_obs view is the same in both cases.        .
+      .     The far edge marked ? lies outside that view.           .
+      .     The closed case has that edge. The open case omits it.  .
+       .                                                           .
+        .                                                         .
+         '.                                                     .'
+           '.                                                 .'
+             '...............................................'
+
+   CONCLUSION:
+   The same finite view can belong to a path or a closed perimeter.
+   The local view alone cannot decide global mediated acyclicity.
+```
+
+### 2.7.3.4 Commentary: Blindness of Locality {#2.7.3.4}
+
+:::info[**Local Information and Ambient Distance**]
+:::
+
+A bounded observation can see the same induced neighborhood in an open directed path and in a distant closed perimeter. The indistinguishability argument depends on placing the differing edge outside the observation radius. It identifies a limitation of the information delivered by that local observation, independent of any probability assigned to the two input graphs. This use of rooted neighborhoods follows the locality perspective of distributed graph algorithms <Cite id="A.66" label="(Linial, 1992)" />.
+
+For a repair algorithm, the distance that matters is measured in the ambient graph. A perimeter can have no chords among its own vertices and still have short routes through vertices outside it. Establishing a coordination cost from the perimeter length therefore requires a premise about the routes available to the algorithm. The conditional repair example uses the ambient distance directly. The two finite examples separate the local view from the global closure.
+
 ---
 
 ### 2.7.4 Lemma: Bounded Reverse-Witness Misses {#2.7.4}
@@ -6601,16 +6601,7 @@ $$
 
 Q.E.D.
 
-### 2.7.4.2 Commentary: Cost of Certainty {#2.7.4.2}
-
-:::info[**Scope of the Reverse-Witness Estimate**]
-:::
-
-The cutoff estimate uses a bound on the probability of another successful timestamp comparison after the earlier comparisons have been exposed. A cycle density or a marginal edge frequency gives a different kind of information. The conditional form allows a product estimate along the path without assuming that the comparisons themselves are independent.
-
-A union bound over candidate sites converts the path estimate into a one-tick reverse-witness bound. Extending that estimate through multiple ticks requires uniform control over the relevant histories and candidate supports. A cycle in the full mediated closure can instead use newly created witnesses from different candidates, even if every individual reverse check finds no witness. The probability estimate addresses the finite search cutoff. A finite horizon and an estimate uniform over histories are both explicit inputs.
-
-### 2.7.4.3 Type-Theoretic Validation via Lean 4 Core {#2.7.4.3}
+### 2.7.4.2 Type-Theoretic Validation via Lean 4 Core {#2.7.4.2}
 
 :::note[**Lean 4 Encoding of Bounded Reverse-Witness Misses via Degree-Three Catalogs and Prefix Tails**]
 :::
@@ -6619,7 +6610,7 @@ Type-theoretic certification of the finite rational reverse-witness miss bounds 
 
 1.  **Model:** Degree-three support catalogs, finite simple-route enumerations, rational prefix weights, finite geometric tails, and multi-tick union bounds represent bounded-depth reverse-path screening.
 2.  **Certified Claims:** The module certifies degree-three catalog size bounds, prefix probability bounds, finite geometric tail inequalities, one-tick miss bounds from abstract and cataloged counts, and the multi-tick reverse-witness miss bound at logarithmic depth plus three in **Bounded Reverse-Witness Misses** <Ref id="2.7.4.1" label="§2.7.4.1" />.
-3.  **Scope Boundary:** The probabilistic interface accepts finite rational event weights and a union-bound premise. Measure-theoretic finite union bounds and real-valued asymptotic convergence at the logarithmic cutoff are certified separately in **Type-Theoretic Validation via Lean 4 and Mathlib** <Ref id="2.7.4.4" label="§2.7.4.4" />.
+3.  **Scope Boundary:** The probabilistic interface accepts finite rational event weights and a union-bound premise. Measure-theoretic finite union bounds and real-valued asymptotic convergence at the logarithmic cutoff are certified separately in **Type-Theoretic Validation via Lean 4 and Mathlib** <Ref id="2.7.4.3" label="§2.7.4.3" />.
 
 ```lean
 import QBD.Ch02.Defs
@@ -6926,8 +6917,7 @@ end QBD.Ch02
 
 The machine-checked proofs establish the degree-three catalog counts, prefix probability bounds, and finite rational one-tick and multi-tick miss bounds for reverse-witness screening at depth $\lfloor\log_2 N\rfloor + 3$. Measure-theoretic union bounds and real asymptotic convergence are established in the companion Mathlib validation. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the screening bounds of **Bounded Reverse-Witness Misses** <Ref id="2.7.4" label="§2.7.4" />.
 
-
-### 2.7.4.4 Type-Theoretic Validation via Lean 4 and Mathlib {#2.7.4.4}
+### 2.7.4.3 Type-Theoretic Validation via Lean 4 and Mathlib {#2.7.4.3}
 
 :::note[**Lean 4 Encoding of Bounded Reverse-Witness Misses via Measure Union Bounds and Asymptotics**]
 :::
@@ -7047,6 +7037,15 @@ end QBDMathlib.Ch02
 
 The machine-checked proofs establish the finite measure-theoretic union bound, the one-tick reverse-witness miss probability bound from explicit catalog-coverage and per-path probability hypotheses, and asymptotic convergence to zero at cutoff $\lfloor \log_2 N \rfloor + 3$ for $0 < p < 1/4$. Multi-tick history-filtration measurability remains outside this one-tick asymptotic formalization. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying the measure-theoretic and asymptotic claims of **Bounded Reverse-Witness Misses** <Ref id="2.7.4" label="§2.7.4" />.
 
+### 2.7.4.4 Commentary: Cost of Certainty {#2.7.4.4}
+
+:::info[**Scope of the Reverse-Witness Estimate**]
+:::
+
+The cutoff estimate uses a bound on the probability of another successful timestamp comparison after the earlier comparisons have been exposed. A cycle density or a marginal edge frequency gives a different kind of information. The conditional form allows a product estimate along the path without assuming that the comparisons themselves are independent.
+
+A union bound over candidate sites converts the path estimate into a one-tick reverse-witness bound. Extending that estimate through multiple ticks requires uniform control over the relevant histories and candidate supports. A cycle in the full mediated closure can instead use newly created witnesses from different candidates, even if every individual reverse check finds no witness. The probability estimate addresses the finite search cutoff. A finite horizon and an estimate uniform over histories are both explicit inputs.
+
 ---
 
 ### 2.7.5 Lemma: Exact Poset Invariance {#2.7.5}
@@ -7098,16 +7097,7 @@ When a new occurrence is appended, each of its recorded predecessors satisfies t
 
 Q.E.D.
 
-### 2.7.5.2 Commentary: Two-Tier Causal Hierarchy {#2.7.5.2}
-
-:::info[**Architectural Decoupling of Physical Acyclicity from Computational Search Optimization**]
-:::
-
-The occurrence-order theorem uses immutable creation records as its vertices. A dependency points from an incoming occurrence in the creation snapshot to the new occurrence it helps determine. The height inequality is consequently justified at the moment of creation and survives later spatial deletion or recreation. Two occurrences of the same ordered pair can have different birth ticks and remain distinct members of the record set.
-
-The spatial mediated influence relation has a different domain and a separate acyclicity requirement. An arbitrary walk assembled from spatial edges is not automatically a dependency chain, even when individual pieces are time-respecting. A finite search horizon may affect which spatial configurations the scheduler admits, but it cannot invalidate the displayed inequality on actual recorded predecessors. Conversely, the occurrence inequality does not prove a bound on search-horizon errors or establish that every spatial influence closure remains acyclic.
-
-### 2.7.5.3 Type-Theoretic Validation via Lean 4 Core {#2.7.5.3}
+### 2.7.5.2 Type-Theoretic Validation via Lean 4 Core {#2.7.5.2}
 
 :::note[**Lean 4 Encoding of Exact Poset Invariance via Source-Maximum Dependency Strictness**]
 :::
@@ -7182,6 +7172,15 @@ end QBD.Ch02
 
 The machine-checked proofs confirm that direct source-maximum dependencies strictly increase causal height, preserving an exact irreflexive transitive partial order on creation occurrences across all legal transitions. Active-snapshot mediated closure remains a distinct tier governed by the third axiom. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the invariance claims of **Exact Poset Invariance** <Ref id="2.7.5" label="§2.7.5" />.
 
+### 2.7.5.3 Commentary: Two-Tier Causal Hierarchy {#2.7.5.3}
+
+:::info[**Architectural Decoupling of Physical Acyclicity from Computational Search Optimization**]
+:::
+
+The occurrence-order theorem uses immutable creation records as its vertices. A dependency points from an incoming occurrence in the creation snapshot to the new occurrence it helps determine. The height inequality is consequently justified at the moment of creation and survives later spatial deletion or recreation. Two occurrences of the same ordered pair can have different birth ticks and remain distinct members of the record set.
+
+The spatial mediated influence relation has a different domain and a separate acyclicity requirement. An arbitrary walk assembled from spatial edges is not automatically a dependency chain, even when individual pieces are time-respecting. A finite search horizon may affect which spatial configurations the scheduler admits, but it cannot invalidate the displayed inequality on actual recorded predecessors. Conversely, the occurrence inequality does not prove a bound on search-horizon errors or establish that every spatial influence closure remains acyclic.
+
 ---
 
 ### 2.7.6 Lemma: Independence of Axiom 3 {#2.7.6}
@@ -7248,16 +7247,7 @@ give $A R D$ and $D R A$. Their composition gives $(A,A)\in R^+$.
 
 Q.E.D.
 
-### 2.7.6.2 Commentary: Tripartite Foundation {#2.7.6.2}
-
-:::info[**Separate Geometric and Mediated Tests**]
-:::
-
-The butterfly shares a central vertex between two directed triangles. A simple cycle cannot cross from one triangle into the other and return without repeating that vertex. The static test can therefore accept the geometry even though the heights permit opposite mediated witnesses that use different parts of the two triangles.
-
-The constructive witness orders the two chord additions and computes each height from its source snapshot. It evaluates the accretion predicate with the causal guard omitted, because the purpose is to check whether geometric admissibility entails mediated acyclicity. The witness also clarifies how a walk through the butterfly can repeat the shared vertex while the two constituent simple paths each retain distinct vertices. The raw base and each added chord meet the prescribed geometric conditions.
-
-### 2.7.6.3 Type-Theoretic Validation via Lean 4 Core {#2.7.6.3}
+### 2.7.6.2 Type-Theoretic Validation via Lean 4 Core {#2.7.6.2}
 
 :::note[**Lean 4 Encoding of Independence of Axiom 3 via Shared Butterfly Witness**]
 :::
@@ -7288,6 +7278,15 @@ end QBD.Ch02
 **Verification Summary:**
 
 The machine-checked proof reuses the five-vertex butterfly witness to certify that the local directed-link and geometric-constructibility axioms do not entail acyclic effective causality. Ensemble frequencies of causal loops remain outside this model-theoretic separation. The Lean 4 kernel accepts the closed proof term using only standard axioms, certifying the independence claim of **Independence of Axiom 3** <Ref id="2.7.6" label="§2.7.6" />.
+
+### 2.7.6.3 Commentary: Tripartite Foundation {#2.7.6.3}
+
+:::info[**Separate Geometric and Mediated Tests**]
+:::
+
+The butterfly shares a central vertex between two directed triangles. A simple cycle cannot cross from one triangle into the other and return without repeating that vertex. The static test can therefore accept the geometry even though the heights permit opposite mediated witnesses that use different parts of the two triangles.
+
+The constructive witness orders the two chord additions and computes each height from its source snapshot. It evaluates the accretion predicate with the causal guard omitted, because the purpose is to check whether geometric admissibility entails mediated acyclicity. The witness also clarifies how a walk through the butterfly can repeat the shared vertex while the two constituent simple paths each retain distinct vertices. The raw base and each added chord meet the prescribed geometric conditions.
 
 ---
 
@@ -7330,16 +7329,7 @@ The candidate has no direct forward bypass $(v,u)$ (**Geometric Constructibility
 
 Q.E.D.
 
-### 2.7.7.2 Commentary: Paths, Walks, and Search Horizons {#2.7.7.2}
-
-:::info[**Paths, Walks, and Search Horizons**]
-:::
-
-The path representation assigns a distinct vertex to every position. The walk representation permits a vertex to occur more than once, even with strictly increasing heights. Erasing the portion between two occurrences keeps the endpoints and removes a contiguous portion of the edge list. The remaining height list inherits its strict ordering as a subsequence.
-
-The common horizon matters because erasure supplies a path no longer than the given walk. An unbounded witness can still have a shortest simple representative beyond a chosen finite cutoff. The direct-bypass condition matters at the other end of the range. It prevents erasure from leaving a single edge when the causal guard requires a mediated reverse witness. Erasure preserves the candidate's endpoint pair at every stage. The equivalence preserves the test for one increasing reverse witness at the common horizon. It leaves the test for compositions of multiple witnesses to the full target-diagonal criterion under its stated hypotheses (**Batch Causal Preservation under Dominance** <Ref id="2.7.8" label="§2.7.8" />).
-
-### 2.7.7.3 Type-Theoretic Validation via Lean 4 Core {#2.7.7.3}
+### 2.7.7.2 Type-Theoretic Validation via Lean 4 Core {#2.7.7.2}
 
 :::note[**Lean 4 Encoding of Loop Erasure of Reverse Witnesses via Monotone Walk Reduction**]
 :::
@@ -7510,6 +7500,15 @@ end QBD.Ch02
 
 The machine-checked proofs confirm that erasing repeated-vertex loops from any strictly height-increasing directed walk yields a simple strictly increasing path with the same endpoints, establishing exact equivalence between walk-based and simple-path reverse-witness misses. Non-monotone walks remain outside this reduction certificate. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the loop-erasure claims of **Loop Erasure of Reverse Witnesses** <Ref id="2.7.7" label="§2.7.7" />.
 
+### 2.7.7.3 Commentary: Paths, Walks, and Search Horizons {#2.7.7.3}
+
+:::info[**Paths, Walks, and Search Horizons**]
+:::
+
+The path representation assigns a distinct vertex to every position. The walk representation permits a vertex to occur more than once, even with strictly increasing heights. Erasing the portion between two occurrences keeps the endpoints and removes a contiguous portion of the edge list. The remaining height list inherits its strict ordering as a subsequence.
+
+The common horizon matters because erasure supplies a path no longer than the given walk. An unbounded witness can still have a shortest simple representative beyond a chosen finite cutoff. The direct-bypass condition matters at the other end of the range. It prevents erasure from leaving a single edge when the causal guard requires a mediated reverse witness. Erasure preserves the candidate's endpoint pair at every stage. The equivalence preserves the test for one increasing reverse witness at the common horizon. It leaves the test for compositions of multiple witnesses to the full target-diagonal criterion under its stated hypotheses (**Batch Causal Preservation under Dominance** <Ref id="2.7.8" label="§2.7.8" />).
+
 ---
 
 ### 2.7.8 Lemma: Batch Causal Preservation under Dominance {#2.7.8}
@@ -7566,16 +7565,7 @@ A witness of $(v,w)$ would end with $(x,w)$. Its prefix from $v$ to $x$ uses old
 
 Q.E.D.
 
-### 2.7.8.2 Commentary: Final Closure and Batch Admission {#2.7.8.2}
-
-:::info[**Final Closure and Batch Admission**]
-:::
-
-Dominance constrains where a newly created witness can end. Every such witness enters the target set at its last edge, so any new directed cycle of mediated pairs passes through that set. The diagonal test still uses the full relation closure. It includes walks that move between the targets through vertices outside the target set.
-
-The pre-deletion test is sufficient because deleting edges can only remove witnesses. The final test also permits cases where a deletion removes the sole witness for one of the cycle's mediated pairs. The five-vertex example exhibits this difference. The batch criterion applies under its dominance premises. The reference bounded guard evaluates proposals individually on the frozen graph. For two old sinks the extra overlap conditions provide an analytic sufficient case.
-
-### 2.7.8.3 Type-Theoretic Validation via Lean 4 Core {#2.7.8.3}
+### 2.7.8.2 Type-Theoretic Validation via Lean 4 Core {#2.7.8.2}
 
 :::note[**Lean 4 Encoding of Batch Causal Preservation via Target-Diagonal Closure and Dominance**]
 :::
@@ -7961,6 +7951,15 @@ end QBD.Ch02
 
 The machine-checked proofs establish that under prior acyclicity and target-height dominance, mediated acyclicity of a synchronous chord batch is equivalent to the target-diagonal test on the merged or pre-deletion graph, and holds automatically for two old sinks and sequential diamonds. Batches violating target-height dominance remain outside this certificate. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the batch-admission claims of **Batch Causal Preservation under Dominance** <Ref id="2.7.8" label="§2.7.8" />.
 
+### 2.7.8.3 Commentary: Final Closure and Batch Admission {#2.7.8.3}
+
+:::info[**Final Closure and Batch Admission**]
+:::
+
+Dominance constrains where a newly created witness can end. Every such witness enters the target set at its last edge, so any new directed cycle of mediated pairs passes through that set. The diagonal test still uses the full relation closure. It includes walks that move between the targets through vertices outside the target set.
+
+The pre-deletion test is sufficient because deleting edges can only remove witnesses. The final test also permits cases where a deletion removes the sole witness for one of the cycle's mediated pairs. The five-vertex example exhibits this difference. The batch criterion applies under its dominance premises. The reference bounded guard evaluates proposals individually on the frozen graph. For two old sinks the extra overlap conditions provide an analytic sufficient case.
+
 ---
 
 ### 2.7.9 Lemma: First-Tick Causality on Graded Graphs {#2.7.9}
@@ -7995,16 +7994,7 @@ A chain of $m\ge1$ mediated pairs from $a$ to $b$ has $d(b)=d(a)-m$. It cannot r
 
 Q.E.D.
 
-### 2.7.9.2 Commentary: Scope of the Grading Hypothesis {#2.7.9.2}
-
-:::info[**Scope of the Grading Hypothesis**]
-:::
-
-An outward tree carries a grading given by root depth. Its old edges increase depth by one, so a return chord across two such edges decreases depth by two. Uniform old heights and the constructor height rule force any mediated witness after the merge to consist of exactly one old edge followed by one new chord.
-
-Uniform height without a grading can give a different result. The directed six-cycle has no grading that increases by one around the whole perimeter. Its six admitted return chords create mediated arrows around a cycle. This fixture distinguishes the first-tick theorem for graded inputs from the general batch criterion and from later ticks with nonuniform active heights. Edge deletion preserves the grading decrease of every surviving witness.
-
-### 2.7.9.3 Type-Theoretic Validation via Lean 4 Core {#2.7.9.3}
+### 2.7.9.2 Type-Theoretic Validation via Lean 4 Core {#2.7.9.2}
 
 :::note[**Lean 4 Encoding of First-Tick Causality on Graded Graphs via Vertex-Potential Drop**]
 :::
@@ -8116,6 +8106,15 @@ end QBD.Ch02
 **Verification Summary:**
 
 The machine-checked proofs confirm that on a uniform-height graded graph, every first-tick mediated pair strictly decreases the vertex grading, forcing global acyclicity of mediated effective influence across the entire first-tick chord batch. Subsequent ticks with non-uniform heights remain outside this graded first-tick module. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the graded-causality claims of **First-Tick Causality on Graded Graphs** <Ref id="2.7.9" label="§2.7.9" />.
+
+### 2.7.9.3 Commentary: Scope of the Grading Hypothesis {#2.7.9.3}
+
+:::info[**Scope of the Grading Hypothesis**]
+:::
+
+An outward tree carries a grading given by root depth. Its old edges increase depth by one, so a return chord across two such edges decreases depth by two. Uniform old heights and the constructor height rule force any mediated witness after the merge to consist of exactly one old edge followed by one new chord.
+
+Uniform height without a grading can give a different result. The directed six-cycle has no grading that increases by one around the whole perimeter. Its six admitted return chords create mediated arrows around a cycle. This fixture distinguishes the first-tick theorem for graded inputs from the general batch criterion and from later ticks with nonuniform active heights. Edge deletion preserves the grading decrease of every surviving witness.
 
 ---
 

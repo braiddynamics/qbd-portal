@@ -1,16 +1,20 @@
-STEP                                          | SURVIVORS  | ELIMINATED
-----------------------------------------------------------------------
-1. Enumerate Undirected Topologies            | 106        | -
-2. Lemma 3.2.13: Simplicial Closure Constraint (k<=3) | 37         | 69 (Stars/Hubs)
-3. Lemma 3.2.7: Site Maximality               | 36         | 1 (Linear Chains)
-4. Lemma 3.2.8: Strict Regularity             | 2          | 34 (Irregular)
-----------------------------------------------------------------------
-
-          --- FINAL SCORECARD (Lambda Sweep [0.4 - 0.6]) ---          
-                     Name  |Aut|  Entropy  Score (0.4)  Score (0.5)  Score (0.6)  Mean Score
-  Balanced Bethe Fragment     48   1.2955       3.0113       3.4402       3.8692      3.4402
-Caterpillar (Linear Core)      8   1.9219       2.3532       2.4610       2.5688      2.4610
-
-WINNER: Balanced Bethe Fragment
-Status: ROBUST across lambda [0.4, 0.6]
-Reason: Maximizes Optimality Score regardless of specific weighting.
+Bethe Fragment Regularity Scaling
+==================================================
+|   Depth |   Coordination (b) |   Nodes | b-Regular Fraction   | Theoretical Limit   |
+|---------|--------------------|---------|----------------------|---------------------|
+|       3 |                  3 |      22 | 45.4545%             | 50.0000%            |
+|       4 |                  3 |      46 | 47.8261%             | 50.0000%            |
+|       5 |                  3 |      94 | 48.9362%             | 50.0000%            |
+|       6 |                  3 |     190 | 49.4737%             | 50.0000%            |
+|       7 |                  3 |     382 | 49.7382%             | 50.0000%            |
+|       8 |                  3 |     766 | 49.8695%             | 50.0000%            |
+|       9 |                  3 |    1534 | 49.9348%             | 50.0000%            |
+|      10 |                  3 |    3070 | 49.9674%             | 50.0000%            |
+|      11 |                  3 |    6142 | 49.9837%             | 50.0000%            |
+|      12 |                  3 |   12286 | 49.9919%             | 50.0000%            |
+|      13 |                  3 |   24574 | 49.9959%             | 50.0000%            |
+|      14 |                  3 |   49150 | 49.9980%             | 50.0000%            |
+|      15 |                  3 |   98302 | 49.9990%             | 50.0000%            |
+|       5 |                  4 |     485 | 33.1959%             | 33.3333%            |
+|       5 |                  5 |    1706 | 24.9707%             | 25.0000%            |
+|       5 |                  6 |    4687 | 19.9915%             | 20.0000%            |

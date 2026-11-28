@@ -502,16 +502,7 @@ We introduce the **Penta-Ribbon Braid** and explicit candidate five-state encodi
 
 The **Penta-Ribbon Braid** is herein defined as the composite topological structure comprising exactly five interacting, framed world-tubes, denoted $\{R_1, R_2, R_3, R_4, R_5\}$, embedded within the four-dimensional causal graph $G_t$. The adjacent crossing structure is indexed by four local rewrite rules $\{\mathcal{R}_1, \mathcal{R}_2, \mathcal{R}_3, \mathcal{R}_4\}$, which correspond to the elementary crossing operations between adjacent ribbons. These operations are subject to the **Principle of Unique Causality (PUC)** <Ref id="2.3.4" label="§2.3.4" />, maintaining the global topological invariants of the Braid Group $B_5$ while the candidate five-state encoding and its physical control hypotheses are specified separately below.
 
-### 9.2.1.1 Commentary: Penta-Ribbon Anatomy {#9.2.1.1}
-
-:::info[**Derivation of Matter Multiplets from Five-Strand Braid Topology**]
-:::
-
-The five-strand braid supplies the topological setting for the candidate represented sector (**Penta-Ribbon** <Ref id="9.2.1" label="§9.2.1" />). The model proposes a common ribbon structure for the matter multiplets, but the five-coordinate representation and its physical interpretation require explicit encoding data. The four adjacency labels index neighboring exchange directions. The enlarged compact Lie algebra additionally requires the admitted diagonal imbalance controls; four symmetric exchanges alone have the smaller ten-dimensional closure.
-
-This approach resonates with the seminal work of <Cite id="A.114" label="(Witten, 1989)" />, who demonstrated how Chern-Simons theory on 3-manifolds (specifically the knot complement) generates the quantum invariants of knots. Witten effectively linked the topology of braids to the Hilbert spaces of quantum field theories. In QBD, this relationship is inverted: the "quantum field" is simply the local state of the graph, and the "knot invariants" (like crossing number and writhe) become the conserved quantum numbers of the particle (mass, charge, spin). By defining matter this way, the theory moves away from point particles to extended, relational structures. A "particle" is no longer a dimensionless dot; it is a specific, stable braiding pattern of this 5-strand cable. Through the **Principle of Unique Causality (PUC)** <Ref id="2.3.4" label="§2.3.4" />, this cable is prevented from tangling into acausal knots (closed timelike curves), preserving the logical consistency of the particle's history.
-
-### 9.2.1.2 Diagram: Penta-Ribbon Unification {#9.2.1.2}
+### 9.2.1.1 Diagram: Penta-Ribbon Unification {#9.2.1.1}
 
 :::note[**Visualizing how the 5 ribbons of the GUT braid map to the Color (3) via Weak (2) sectors.**]
 :::
@@ -546,6 +537,15 @@ THE PENTA-RIBBON BRAID (SU(5) Topology)
       Represented closure: exchanges + diagonal imbalances
       Dimension 24 requires the admitted-control hypotheses.
 ```
+
+### 9.2.1.2 Commentary: Penta-Ribbon Anatomy {#9.2.1.2}
+
+:::info[**Derivation of Matter Multiplets from Five-Strand Braid Topology**]
+:::
+
+The five-strand braid supplies the topological setting for the candidate represented sector (**Penta-Ribbon** <Ref id="9.2.1" label="§9.2.1" />). The model proposes a common ribbon structure for the matter multiplets, but the five-coordinate representation and its physical interpretation require explicit encoding data. The four adjacency labels index neighboring exchange directions. The enlarged compact Lie algebra additionally requires the admitted diagonal imbalance controls; four symmetric exchanges alone have the smaller ten-dimensional closure.
+
+This approach resonates with the seminal work of <Cite id="A.114" label="(Witten, 1989)" />, who demonstrated how Chern-Simons theory on 3-manifolds (specifically the knot complement) generates the quantum invariants of knots. Witten effectively linked the topology of braids to the Hilbert spaces of quantum field theories. In QBD, this relationship is inverted: the "quantum field" is simply the local state of the graph, and the "knot invariants" (like crossing number and writhe) become the conserved quantum numbers of the particle (mass, charge, spin). By defining matter this way, the theory moves away from point particles to extended, relational structures. A "particle" is no longer a dimensionless dot; it is a specific, stable braiding pattern of this 5-strand cable. Through the **Principle of Unique Causality (PUC)** <Ref id="2.3.4" label="§2.3.4" />, this cable is prevented from tangling into acausal knots (closed timelike curves), preserving the logical consistency of the particle's history.
 
 ---
 
@@ -670,8 +670,8 @@ The proof proceeds by construction, assembling the supporting results in their s
 │
 ├── 9.2.10 Lemma: Encoded Control Correspondence
 │   ├── 9.2.10.1 Proof: Encoded Control Correspondence
-│   ├── 9.2.10.2 Commentary: Conditional Physical Representation
-│   └── 9.2.10.3 Diagram: Encoding and Control Premises
+│   ├── 9.2.10.2 Diagram: Encoding and Control Premises
+│   └── 9.2.10.3 Commentary: Conditional Physical Representation
 │
 ├── 9.2.11 Lemma: Closed Lie Algebra
 │   ├── 9.2.11.1 Proof: Closed Lie Algebra
@@ -681,8 +681,8 @@ The proof proceeds by construction, assembling the supporting results in their s
 │
 ├── 9.2.12 Lemma: Anti-Fundamental Multiplet
 │   ├── 9.2.12.1 Proof: Anti-Fundamental Multiplet
-│   ├── 9.2.12.2 Commentary: Anti-Matter Topology
-│   └── 9.2.12.3 Diagram: Unlinked Configuration
+│   ├── 9.2.12.2 Diagram: Unlinked Configuration
+│   └── 9.2.12.3 Commentary: Anti-Matter Topology
 │
 ├── 9.2.13 Lemma: Antisymmetric Multiplet
 │   ├── 9.2.13.1 Proof: Antisymmetric Multiplet
@@ -1595,18 +1595,7 @@ $$
 
 Q.E.D.
 
-### 9.2.10.2 Commentary: Conditional Physical Representation {#9.2.10.2}
-
-:::info[**Interpretation of Conditional Physical Representation in the Encoded Framework**]
-:::
-
-The correspondence separates three established diagonal properties from the physical control hypothesis. An encoding gives coordinate labels, the diagonal lemmas establish action and compatibility, and physical admission specifies the coherent operations whose algebra is being represented. The exchange action is not inferred from the diagonal calculation. This division permits the matrix theorem to be used without representing a finite graph certificate as a complete microscopic derivation of physical particle dynamics.
-
-The represented Lie bracket follows once both admitted operations preserve the same physical sector. The missing quadrature is then a consequence of the direct internal algebra rather than a transferred gate from another braid. This formulation fits the Chapter 8 architecture and identifies exactly which physical facts could strengthen the conditional statement. It leaves anomaly cancellation, continuum gauge dynamics and multi-particle equivariance outside the coordinate correspondence, since those require additional objects and cannot be supplied by a five-dimensional matrix identification.
-
-Restriction need not be faithful on the full ambient physical operator algebra. Two physical operators can act identically on the five-state sector while differing elsewhere; their difference is then in the restriction kernel. The equality proved here concerns the represented image on the code. Identifying the full ambient algebra with that image requires a separate faithfulness result, and none is inferred from the twenty-four coordinate directions.
-
-### 9.2.10.3 Diagram: Encoding and Control Premises {#9.2.10.3}
+### 9.2.10.2 Diagram: Encoding and Control Premises {#9.2.10.2}
 
 :::note[**Structure of Encoding and Control Premises via Logical Dependencies**]
 :::
@@ -1631,6 +1620,17 @@ Physical admission of exchange and imbalance controls
 
 Admission is a hypothesis; the finite certificates do not derive it.
 ```
+
+### 9.2.10.3 Commentary: Conditional Physical Representation {#9.2.10.3}
+
+:::info[**Interpretation of Conditional Physical Representation in the Encoded Framework**]
+:::
+
+The correspondence separates three established diagonal properties from the physical control hypothesis. An encoding gives coordinate labels, the diagonal lemmas establish action and compatibility, and physical admission specifies the coherent operations whose algebra is being represented. The exchange action is not inferred from the diagonal calculation. This division permits the matrix theorem to be used without representing a finite graph certificate as a complete microscopic derivation of physical particle dynamics.
+
+The represented Lie bracket follows once both admitted operations preserve the same physical sector. The missing quadrature is then a consequence of the direct internal algebra rather than a transferred gate from another braid. This formulation fits the Chapter 8 architecture and identifies exactly which physical facts could strengthen the conditional statement. It leaves anomaly cancellation, continuum gauge dynamics and multi-particle equivariance outside the coordinate correspondence, since those require additional objects and cannot be supplied by a five-dimensional matrix identification.
+
+Restriction need not be faithful on the full ambient physical operator algebra. Two physical operators can act identically on the five-state sector while differing elsewhere; their difference is then in the restriction kernel. The equality proved here concerns the represented image on the code. Identifying the full ambient algebra with that image requires a separate faithfulness result, and none is inferred from the twenty-four coordinate directions.
 
 ---
 
@@ -3130,16 +3130,7 @@ Thus the two blocks have the anti-down and lepton-doublet quantum numbers in tha
 
 Q.E.D.
 
-### 9.2.12.2 Commentary: Anti-Matter Topology {#9.2.12.2}
-
-:::info[**Interpretation of unlinked candidate states via the dual representation**]
-:::
-
-The three color and two weak coordinates of **Anti-Fundamental Multiplet** <Ref id="9.2.12" label="§9.2.12" /> reproduce the usual branching with the standard hypercharge assignment. The proof uses linear functionals on a fundamental space. To realize them by unlinked graph states, the proposed five states must carry the dual action under a specified graph-to-representation map. A spatial reversal would require its own intertwining check. [Georgi and Glashow's original SU(5) model](https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.32.438)
-
-The candidate parallel unlinked diagram has no inter-ribbon crossings and zero pairwise linking numbers. Its crossing contribution to a nonnegative linear crossing cost is therefore zero. This cost comparison concerns the assigned diagram. The dual action, stability, and intrinsic writhe contributions to mass are separate inputs in the physical identification.
-
-### 9.2.12.3 Diagram: Unlinked Configuration {#9.2.12.3}
+### 9.2.12.2 Diagram: Unlinked Configuration {#9.2.12.2}
 
 :::note[**Visual Representation of the $\mathbf{\bar{5}}$ Multiplet as Parallel Ribbons**]
 :::
@@ -3168,6 +3159,15 @@ The candidate parallel unlinked diagram has no inter-ribbon crossings and zero p
       - Linking L_ij   = 0
       - Mass m ~ 0 (Before Symmetry Breaking)
 ```
+
+### 9.2.12.3 Commentary: Anti-Matter Topology {#9.2.12.3}
+
+:::info[**Interpretation of unlinked candidate states via the dual representation**]
+:::
+
+The three color and two weak coordinates of **Anti-Fundamental Multiplet** <Ref id="9.2.12" label="§9.2.12" /> reproduce the usual branching with the standard hypercharge assignment. The proof uses linear functionals on a fundamental space. To realize them by unlinked graph states, the proposed five states must carry the dual action under a specified graph-to-representation map. A spatial reversal would require its own intertwining check. [Georgi and Glashow's original SU(5) model](https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.32.438)
+
+The candidate parallel unlinked diagram has no inter-ribbon crossings and zero pairwise linking numbers. Its crossing contribution to a nonnegative linear crossing cost is therefore zero. This cost comparison concerns the assigned diagram. The dual action, stability, and intrinsic writhe contributions to mass are separate inputs in the physical identification.
 
 ---
 
@@ -3440,8 +3440,8 @@ The proof proceeds via Direct Construction, demonstrating that generational fami
 │
 ├── 9.3.3 Lemma: Topological Protection
 │   ├── 9.3.3.1 Proof: Topological Protection
-│   ├── 9.3.3.2 Commentary: Topological Persistence
-│   └── 9.3.3.3 Diagram: Complexity Potential
+│   ├── 9.3.3.2 Diagram: Complexity Potential
+│   └── 9.3.3.3 Commentary: Topological Persistence
 │
 ├── 9.3.4 Lemma: Decay Tunneling
 │   ├── 9.3.4.1 Proof: Decay Tunneling
@@ -3563,16 +3563,7 @@ The inequality applies to each escape in the specified family and therefore to t
 
 Q.E.D.
 
-### 9.3.3.2 Commentary: Topological Persistence {#9.3.3.2}
-
-:::info[**Interpretation of generational protection via the admitted rewrite family**]
-:::
-
-The exact obstruction in **Topological Protection** <Ref id="9.3.3" label="§9.3.3" /> follows from preservation of closed-knot type by each protected step. A change in the visible diagram need not change that type. Primality gives the separate connected-sum obstruction. Both conclusions concern the stated embeddings and rewrite family, so applying them to particle generations requires identifying the physical labels with the corresponding knot sectors.
-
-An actual decay channel must leave the protected family. A microscopic estimate of its path and its energy would be needed to establish a positive barrier or to identify an emitted mediator. The effective estimate in **Decay Tunneling** <Ref id="9.3.4" label="§9.3.4" /> then applies with its own width and momentum assumptions. Neutral-current selection rules also require the action of the physical current on the generation sectors.
-
-### 9.3.3.3 Diagram: Complexity Potential {#9.3.3.3}
+### 9.3.3.2 Diagram: Complexity Potential {#9.3.3.2}
 
 :::note[**Visual Representation of the Generational Potential Energy Landscape as Complexity Potential**]
 :::
@@ -3614,6 +3605,15 @@ An actual decay channel must leave the protected family. A microscopic estimate 
       - Gen 2 -> Gen 1: Slow decay (Muon lifetime).
       - Gen 1: Stable Ground State (Protected by O(N) topology).
 ```
+
+### 9.3.3.3 Commentary: Topological Persistence {#9.3.3.3}
+
+:::info[**Interpretation of generational protection via the admitted rewrite family**]
+:::
+
+The exact obstruction in **Topological Protection** <Ref id="9.3.3" label="§9.3.3" /> follows from preservation of closed-knot type by each protected step. A change in the visible diagram need not change that type. Primality gives the separate connected-sum obstruction. Both conclusions concern the stated embeddings and rewrite family, so applying them to particle generations requires identifying the physical labels with the corresponding knot sectors.
+
+An actual decay channel must leave the protected family. A microscopic estimate of its path and its energy would be needed to establish a positive barrier or to identify an emitted mediator. The effective estimate in **Decay Tunneling** <Ref id="9.3.4" label="§9.3.4" /> then applies with its own width and momentum assumptions. Neutral-current selection rules also require the action of the physical current on the generation sectors.
 
 ---
 
@@ -3806,8 +3806,8 @@ The proof proceeds via Direct Construction, mapping off-diagonal grand unified g
 │
 ├── 9.4.3 Lemma: Interaction Vertex
 │   ├── 9.4.3.1 Proof: Interaction Vertex
-│   ├── 9.4.3.2 Commentary: Transmutation Geometry
-│   └── 9.4.3.3 Diagram: Leptoquark Vertex
+│   ├── 9.4.3.2 Diagram: Leptoquark Vertex
+│   └── 9.4.3.3 Commentary: Transmutation Geometry
 │
 ├── 9.4.4 Lemma: Fragmentation Tunneling
 │   ├── 9.4.4.1 Proof: Fragmentation Tunneling
@@ -3881,16 +3881,7 @@ For that two-body channel the baryon numbers are $B_{\mathrm{in}}=2/3$ and $B_{\
 
 Q.E.D.
 
-### 9.4.3.2 Commentary: Transmutation Geometry {#9.4.3.2}
-
-:::info[**Interpretation of particle transmutation via the effective vertex**]
-:::
-
-The off-diagonal block in **Interaction Vertex** <Ref id="9.4.3" label="§9.4.3" /> specifies a transfer between the three color coordinates and the two weak coordinates. The tensor-product expression evaluates the amplitude once the emission action and coupling have been matched. To obtain it from a junction in the graph, the encoding must supply the represented block, the mediator output, and the legal rewrite realizing the junction.
-
-Writhe conservation applies to the sum over the vertex channels. It includes the mediator, whose contribution can balance a change in the matter label. The worked two-body charges and baryon numbers describe an allowed balance for those assigned external labels. Showing that this scattering amplitude is present in the physical theory requires its two matched vertices and propagator, as well as the relevant physical state identifications.
-
-### 9.4.3.3 Diagram: Leptoquark Vertex {#9.4.3.3}
+### 9.4.3.2 Diagram: Leptoquark Vertex {#9.4.3.2}
 
 :::note[**Visual Representation of the Leptoquark Interaction Node as Leptoquark Vertex**]
 :::
@@ -3930,6 +3921,15 @@ Writhe conservation applies to the sum over the vertex channels. It includes the
       Topologically, this is a "Bridge" allowing writhe to flow
       between the Color and Weak ribbons, decaying the proton.
 ```
+
+### 9.4.3.3 Commentary: Transmutation Geometry {#9.4.3.3}
+
+:::info[**Interpretation of particle transmutation via the effective vertex**]
+:::
+
+The off-diagonal block in **Interaction Vertex** <Ref id="9.4.3" label="§9.4.3" /> specifies a transfer between the three color coordinates and the two weak coordinates. The tensor-product expression evaluates the amplitude once the emission action and coupling have been matched. To obtain it from a junction in the graph, the encoding must supply the represented block, the mediator output, and the legal rewrite realizing the junction.
+
+Writhe conservation applies to the sum over the vertex channels. It includes the mediator, whose contribution can balance a change in the matter label. The worked two-body charges and baryon numbers describe an allowed balance for those assigned external labels. Showing that this scattering amplitude is present in the physical theory requires its two matched vertices and propagator, as well as the relevant physical state identifications.
 
 ---
 
@@ -4646,16 +4646,7 @@ The **Folded Topology** representing the neutrino is topologically defined as a 
 2.  **Color Singlet:** Invariance under color permutations.
 3.  **Non-Triviality:** Existence of non-zero local complexity at the fold vertex, enabling non-zero mass generation.
 
-### 9.6.1.1 Commentary: Neutrino Geometry {#9.6.1.1}
-
-:::info[**Minimality of the Folded Braid Topology for Neutral Leptons**]
-:::
-
-The **Folded Topology** <Ref id="9.6.1" label="§9.6.1" /> introduces the topological structure of the neutrino: the "Folded Braid." Unlike charged leptons, which are open braids connecting infinity to infinity, the neutrino is defined as a loop structure where a braid segment ($\beta_+$) is joined to its anti-braid ($\beta_-$). This folding creates a "neutral" object, the twists cancel out globally ($Q=0$).
-
-Topologically, it is the simplest possible closed loop one can form in the graph. The left segment $\beta_+$ (exhibiting positive writhe from overcrossings) and right segment $\beta_-$ (exhibiting negative writhe from undercrossings) meet at a central fold vertex, ensuring that opposing writhes cancel globally ($w_{\text{total}} = 0$) to yield electric neutrality ($Q=0$), while local symmetries among the three-ribbon segments guarantee color singlet invariance. The strain at the fold vortex introduces minimal non-zero complexity for stability, enforcing a Majorana-like pairing. This minimality explains why neutrinos are so light and ghostly; lacking open ends to hook into the electromagnetic field, they slip through the causal web as self-contained topological bubbles, resonating with the foundational structures explored by <Cite id="A.95" label="(Sati & Schreiber, 2025)" /> in their "quantum monadology," where fundamental units are self-contained, indivisible entities.
-
-### 9.6.1.2 Diagram: Folded Braid {#9.6.1.2}
+### 9.6.1.1 Diagram: Folded Braid {#9.6.1.1}
 
 :::note[**Visual Representation of the Folded Braid Topology as Folded Braid**]
 :::
@@ -4689,6 +4680,15 @@ THE NEUTRINO: FOLDED BRAID TOPOLOGY
       2. Mass m ~ Complexity of Vortex != 0.
       3. Result: Neutral, Massive Lepton.
 ```
+
+### 9.6.1.2 Commentary: Neutrino Geometry {#9.6.1.2}
+
+:::info[**Minimality of the Folded Braid Topology for Neutral Leptons**]
+:::
+
+The **Folded Topology** <Ref id="9.6.1" label="§9.6.1" /> introduces the topological structure of the neutrino: the "Folded Braid." Unlike charged leptons, which are open braids connecting infinity to infinity, the neutrino is defined as a loop structure where a braid segment ($\beta_+$) is joined to its anti-braid ($\beta_-$). This folding creates a "neutral" object, the twists cancel out globally ($Q=0$).
+
+Topologically, it is the simplest possible closed loop one can form in the graph. The left segment $\beta_+$ (exhibiting positive writhe from overcrossings) and right segment $\beta_-$ (exhibiting negative writhe from undercrossings) meet at a central fold vertex, ensuring that opposing writhes cancel globally ($w_{\text{total}} = 0$) to yield electric neutrality ($Q=0$), while local symmetries among the three-ribbon segments guarantee color singlet invariance. The strain at the fold vortex introduces minimal non-zero complexity for stability, enforcing a Majorana-like pairing. This minimality explains why neutrinos are so light and ghostly; lacking open ends to hook into the electromagnetic field, they slip through the causal web as self-contained topological bubbles, resonating with the foundational structures explored by <Cite id="A.95" label="(Sati & Schreiber, 2025)" /> in their "quantum monadology," where fundamental units are self-contained, indivisible entities.
 
 ---
 

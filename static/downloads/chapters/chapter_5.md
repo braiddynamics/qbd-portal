@@ -54,18 +54,18 @@ The proof proceeds by partition into encoded blocks and tracks their dependence 
 │
 ├── 5.1.2 Lemma: Spatial Cluster Decomposition
 │   ├── 5.1.2.1 Proof: Spatial Cluster Decomposition
-│   ├── 5.1.2.2 Commentary: Defining "Volume" via Correlation
-│   └── 5.1.2.3 Validation: Lean 4 and Mathlib
+│   ├── 5.1.2.2 Validation: Lean 4 and Mathlib
+│   └── 5.1.2.3 Commentary: Defining "Volume" via Correlation
 │
 ├── 5.1.3 Lemma: Correlation Decay
 │   ├── 5.1.3.1 Proof: Correlation Decay
-│   ├── 5.1.3.2 Commentary: Role of Acyclicity and Sparsity
-│   └── 5.1.3.3 Validation: Lean 4 and Mathlib
+│   ├── 5.1.3.2 Validation: Lean 4 and Mathlib
+│   └── 5.1.3.3 Commentary: Role of Acyclicity and Sparsity
 │
 ├── 5.1.4 Lemma: Gaussian Mutual Information
 │   ├── 5.1.4.1 Proof: Gaussian Mutual Information
-│   ├── 5.1.4.2 Commentary: Gaussian Premises and Block Dependence
-│   └── 5.1.4.3 Validation: Lean 4 and Mathlib
+│   ├── 5.1.4.2 Validation: Lean 4 and Mathlib
+│   └── 5.1.4.3 Commentary: Gaussian Premises and Block Dependence
 │
 └── 5.1.5 Proof: Extensive Entropy
     ├── 5.1.5.1 Calculation: Boundary Correction
@@ -138,18 +138,7 @@ $$
 
 Q.E.D.
 
-### 5.1.2.2 Commentary: Defining "Volume" via Correlation {#5.1.2.2}
-
-:::info[**Total Correlation and the Conditioned Graph Law**]
-:::
-
-Total correlation <Cite id="A.110" label="(Watanabe, 1960)" /> compares the full block law with the product of all its marginals, and Pinsker's inequality <Cite id="A.88" label="(Pinsker, 1964)" /> bounds the total-variation error in using that product law for events on the entire encoded configuration. A set of pairwise estimates can describe dependence between individual blocks while leaving higher-order dependence in the joint distribution.
-
-The extensive entropy calculation asks for a weaker scale-specific estimate. Total correlation may grow with the number of blocks and still be subextensive relative to the number of vertices. This suffices for the entropy per vertex even when the total variation distance from a product fails to vanish. Applying either estimate to the conditioned graph law requires a justified block representation and control of its joint dependence. The relative entropy identity uses the joint law and each of its marginal laws.
-
-For the triangle-active killed chain, survival through tick $t$ means $\{\tau>t\}$, with $\tau$ the first zero-triangle tick. For initial active law $\eta$, the mass at active snapshot $g$ before normalization is $(\eta Q^t)(g)=\Pr_\eta(G_t=g,\tau>t)$. The conditioned law is therefore $(\eta Q^t)(g)/(\eta Q^t\mathbf1)$ whenever the denominator is positive. Initialization in the normalized left Perron law recovers the same conditional distribution at each tick (**Perron Characterization of the QSD** <Ref id="4.7.2" label="§4.7.2" />). The associated survival mass is computed in **Geometric Lifetime from the QSD** <Ref id="4.7.3" label="§4.7.3" />.
-
-### 5.1.2.3 Type-Theoretic Validation via Lean 4 and Mathlib {#5.1.2.3}
+### 5.1.2.2 Type-Theoretic Validation via Lean 4 and Mathlib {#5.1.2.2}
 
 :::note[**Lean 4 Encoding of Spatial Cluster Decomposition via Finite Pinsker Inequality**]
 :::
@@ -310,6 +299,17 @@ end QBDMathlib.Ch05
 
 The machine-checked proof establishes the finite Pinsker inequality linking regional mutual information to total-variation clustering between joint and product distributions. Infinite-volume continuum Gibbs fields remain outside this finite-distribution module. The Lean 4 and Mathlib kernel accepts the closed proof term using only standard axioms, certifying the clustering bound of **Spatial Cluster Decomposition** <Ref id="5.1.2" label="§5.1.2" />.
 
+### 5.1.2.3 Commentary: Defining "Volume" via Correlation {#5.1.2.3}
+
+:::info[**Total Correlation and the Conditioned Graph Law**]
+:::
+
+Total correlation <Cite id="A.110" label="(Watanabe, 1960)" /> compares the full block law with the product of all its marginals, and Pinsker's inequality <Cite id="A.88" label="(Pinsker, 1964)" /> bounds the total-variation error in using that product law for events on the entire encoded configuration. A set of pairwise estimates can describe dependence between individual blocks while leaving higher-order dependence in the joint distribution.
+
+The extensive entropy calculation asks for a weaker scale-specific estimate. Total correlation may grow with the number of blocks and still be subextensive relative to the number of vertices. This suffices for the entropy per vertex even when the total variation distance from a product fails to vanish. Applying either estimate to the conditioned graph law requires a justified block representation and control of its joint dependence. The relative entropy identity uses the joint law and each of its marginal laws.
+
+For the triangle-active killed chain, survival through tick $t$ means $\{\tau>t\}$, with $\tau$ the first zero-triangle tick. For initial active law $\eta$, the mass at active snapshot $g$ before normalization is $(\eta Q^t)(g)=\Pr_\eta(G_t=g,\tau>t)$. The conditioned law is therefore $(\eta Q^t)(g)/(\eta Q^t\mathbf1)$ whenever the denominator is positive. Initialization in the normalized left Perron law recovers the same conditional distribution at each tick (**Perron Characterization of the QSD** <Ref id="4.7.2" label="§4.7.2" />). The associated survival mass is computed in **Geometric Lifetime from the QSD** <Ref id="4.7.3" label="§4.7.3" />.
+
 ---
 
 ### 5.1.3 Lemma: Correlation Decay {#5.1.3}
@@ -370,16 +370,7 @@ under the domination premise (**Correlation Decay** <Ref id="5.1.3" label="§5.1
 
 Q.E.D.
 
-### 5.1.3.2 Commentary: Role of Acyclicity and Sparsity {#5.1.3.2}
-
-:::info[**Walk Domination as an Ensemble Premise**]
-:::
-
-The path sum starts with a representation or domination for a chosen two-point quantity. The graph degree constrains the count of eligible walks, and the conditional weight premise bounds their contributions. Multiplying these two controls gives an upper bound whose exponential rate depends on the strict subcritical margin.
-
-A spectral estimate for the finite killed kernel concerns mixing in evolution time and has a different domain. It follows from the spectral gap of a specified primitive matrix and the normalization by survival mass. An identification between spatial graph correlations and time-dependent mixing would require information about the ensemble. The two estimates can be applied separately when their stated hypotheses are available. The first-edge degree factor remains explicit in the path bound.
-
-### 5.1.3.3 Type-Theoretic Validation via Lean 4 and Mathlib {#5.1.3.3}
+### 5.1.3.2 Type-Theoretic Validation via Lean 4 and Mathlib {#5.1.3.2}
 
 :::note[**Lean 4 Encoding of Correlation Decay via Geometric Path-Weight Envelopes**]
 :::
@@ -433,6 +424,15 @@ end QBDMathlib.Ch05
 **Verification Summary:**
 
 The machine-checked proofs establish the geometric path-weight envelope and prove exponential decay of spatial correlations with separation distance under sub-unit contraction. Graph-specific percolation estimates remain outside this analytic envelope certificate. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying the decay claims of **Correlation Decay** <Ref id="5.1.3" label="§5.1.3" />.
+
+### 5.1.3.3 Commentary: Role of Acyclicity and Sparsity {#5.1.3.3}
+
+:::info[**Walk Domination as an Ensemble Premise**]
+:::
+
+The path sum starts with a representation or domination for a chosen two-point quantity. The graph degree constrains the count of eligible walks, and the conditional weight premise bounds their contributions. Multiplying these two controls gives an upper bound whose exponential rate depends on the strict subcritical margin.
+
+A spectral estimate for the finite killed kernel concerns mixing in evolution time and has a different domain. It follows from the spectral gap of a specified primitive matrix and the normalization by survival mass. An identification between spatial graph correlations and time-dependent mixing would require information about the ensemble. The two estimates can be applied separately when their stated hypotheses are available. The first-edge degree factor remains explicit in the path bound.
 
 ---
 
@@ -541,16 +541,7 @@ $$
 
 Q.E.D.
 
-### 5.1.4.2 Commentary: Gaussian Premises and Block Dependence {#5.1.4.2}
-
-:::info[**Gaussian Premises and Block Dependence**]
-:::
-
-For a Gaussian law, covariance determines the distribution. The normalized cross-covariance captures the dependence remaining after both marginal covariances have been whitened. Positive definiteness of the joint covariance keeps its singular values below one, which makes the log-determinant expression for mutual information finite.
-
-The bound depends on a uniform separation of the singular values from one. If a normalized correlation approaches one, the logarithm can grow even when the corresponding covariance entry stays bounded. For a graph ensemble, using this calculation requires a Gaussian law or a justified reduction to one. Pairwise covariance estimates on a general finite graph law need separate control to imply block factorization. The matrix formula counts normalized cross-covariance singular values with multiplicity, including any zero values.
-
-### 5.1.4.3 Type-Theoretic Validation via Lean 4 and Mathlib {#5.1.4.3}
+### 5.1.4.2 Type-Theoretic Validation via Lean 4 and Mathlib {#5.1.4.2}
 
 :::note[**Lean 4 Encoding of Gaussian Mutual Information via Multivariate Gaussian Entropy and Gram Diagonalization**]
 :::
@@ -747,6 +738,15 @@ end QBDMathlib.Ch05
 **Verification Summary:**
 
 The machine-checked proofs derive multivariate Gaussian differential entropy from Mathlib's centered Gaussian measure, establish the block covariance determinant ratio, and certify the singular-value upper bound on Gaussian mutual information via Gram diagonalization. Non-Gaussian higher cumulants remain outside this Gaussian information module. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying the mutual-information claims of **Gaussian Mutual Information** <Ref id="5.1.4" label="§5.1.4" />.
+
+### 5.1.4.3 Commentary: Gaussian Premises and Block Dependence {#5.1.4.3}
+
+:::info[**Gaussian Premises and Block Dependence**]
+:::
+
+For a Gaussian law, covariance determines the distribution. The normalized cross-covariance captures the dependence remaining after both marginal covariances have been whitened. Positive definiteness of the joint covariance keeps its singular values below one, which makes the log-determinant expression for mutual information finite.
+
+The bound depends on a uniform separation of the singular values from one. If a normalized correlation approaches one, the logarithm can grow even when the corresponding covariance entry stays bounded. For a graph ensemble, using this calculation requires a Gaussian law or a justified reduction to one. Pairwise covariance estimates on a general finite graph law need separate control to imply block factorization. The matrix formula counts normalized cross-covariance singular values with multiplicity, including any zero values.
 
 ---
 
@@ -1027,38 +1027,38 @@ The proof proceeds via Direct Construction, aggregating microscopic transition r
 │
 ├── 5.2.3 Lemma: Vacuum Permittivity
 │   ├── 5.2.3.1 Proof: Vacuum Permittivity
-│   ├── 5.2.3.2 Commentary: Spark of Existence
-│   └── 5.2.3.3 Validation: Lean 4 and Mathlib
+│   ├── 5.2.3.2 Validation: Lean 4 and Mathlib
+│   └── 5.2.3.3 Commentary: Spark of Existence
 │
 ├── 5.2.4 Lemma: Geometric Autocatalysis
 │   ├── 5.2.4.1 Proof: Geometric Autocatalysis
 │   ├── 5.2.4.2 Calculation: Precursor Scaling Verification
-│   ├── 5.2.4.3 Commentary: Nonlinear Dynamics
-│   └── 5.2.4.4 Validation: Lean 4 and Mathlib
+│   ├── 5.2.4.3 Validation: Lean 4 and Mathlib
+│   └── 5.2.4.4 Commentary: Nonlinear Dynamics
 │
 ├── 5.2.5 Lemma: Frictional Suppression
 │   ├── 5.2.5.1 Proof: Frictional Suppression
 │   ├── 5.2.5.2 Calculation: Friction Verification
-│   ├── 5.2.5.3 Commentary: Saturation Mechanism
-│   └── 5.2.5.4 Validation: Lean 4 and Mathlib
+│   ├── 5.2.5.3 Validation: Lean 4 and Mathlib
+│   └── 5.2.5.4 Commentary: Saturation Mechanism
 │
 ├── 5.2.6 Lemma: Entropic & Catalytic Decay
 │   ├── 5.2.6.1 Proof: Entropic & Catalytic Decay
 │   ├── 5.2.6.2 Calculation: Stress-Decay Verification
-│   ├── 5.2.6.3 Commentary: Stress-Deletion Coupling
-│   └── 5.2.6.4 Validation: Lean 4 and Mathlib
+│   ├── 5.2.6.3 Validation: Lean 4 and Mathlib
+│   └── 5.2.6.4 Commentary: Stress-Deletion Coupling
 │
 ├── 5.2.7 Lemma: Kramers-Moyal Continuum Expansion
 │   ├── 5.2.7.1 Proof: Kramers-Moyal Continuum Expansion
 │   ├── 5.2.7.2 Calculation: Jump Moment Scaling Verification
-│   ├── 5.2.7.3 Commentary: Systematic van Kampen Expansion
-│   └── 5.2.7.4 Validation: Lean 4 and Mathlib
+│   ├── 5.2.7.3 Validation: Lean 4 and Mathlib
+│   └── 5.2.7.4 Commentary: Systematic van Kampen Expansion
 │
 ├── 5.2.8 Lemma: Initial-Depth Chord Bound
 │   ├── 5.2.8.1 Proof: Initial-Depth Chord Bound
 │   ├── 5.2.8.2 Calculation: Finite Seeded Depth Profile
-│   ├── 5.2.8.3 Commentary: Contact Processes and Geometric Solitons
-│   └── 5.2.8.4 Validation: Lean 4 Core
+│   ├── 5.2.8.3 Validation: Lean 4 Core
+│   └── 5.2.8.4 Commentary: Contact Processes and Geometric Solitons
 │
 └── 5.2.9 Proof: Macroscopic Evolution
     ├── 5.2.9.1 Calculation: Equation Verification
@@ -1113,16 +1113,7 @@ This is the prescribed continuum source (**Vacuum Permittivity ($\Lambda$)** <Re
 
 Q.E.D.
 
-### 5.2.3.2 Commentary: Spark of Existence {#5.2.3.2}
-
-:::info[**Necessity of the Vacuum Drive**]
-:::
-
-Six independent fair decisions assign probability one over sixty-four to one prescribed joint alignment. Using that probability as a source requires an attempt process and a time normalization. The auxiliary Poisson model makes both explicit: its successful-event intensity is the attempt intensity multiplied by the alignment probability. The chosen reference clock then supplies the stated continuum source coefficient.
-
-This source is not generated by the unpumped reference scheduler merely because a trivalent graph has binary branches. The six decision variables are additional constitutive data, and their independence is a premise. The zero-source simulations and the driven scalar model answer different questions about absorbing behavior. Keeping the probability law, attempt clock and source identification separate prevents a conditional binary counting result from being mistaken for a proof of inevitable spontaneous geometric creation.
-
-### 5.2.3.3 Type-Theoretic Validation via Lean 4 and Mathlib {#5.2.3.3}
+### 5.2.3.2 Type-Theoretic Validation via Lean 4 and Mathlib {#5.2.3.2}
 
 :::note[**Lean 4 Encoding of Vacuum Permittivity via Zero-Density Flux Evaluation**]
 :::
@@ -1156,6 +1147,15 @@ end QBDMathlib.Ch05
 **Verification Summary:**
 
 The machine-checked proof confirms that the constitutive creation flux evaluated at zero triangle density equals the vacuum permittivity source exactly. Microscopic tunneling derivations remain outside this macroscopic constitutive identity. The Lean 4 and Mathlib kernel accepts the closed proof term using only standard axioms, certifying the source claim of **Vacuum Permittivity ($\Lambda$)** <Ref id="5.2.3" label="§5.2.3" />.
+
+### 5.2.3.3 Commentary: Spark of Existence {#5.2.3.3}
+
+:::info[**Necessity of the Vacuum Drive**]
+:::
+
+Six independent fair decisions assign probability one over sixty-four to one prescribed joint alignment. Using that probability as a source requires an attempt process and a time normalization. The auxiliary Poisson model makes both explicit: its successful-event intensity is the attempt intensity multiplied by the alignment probability. The chosen reference clock then supplies the stated continuum source coefficient.
+
+This source is not generated by the unpumped reference scheduler merely because a trivalent graph has binary branches. The six decision variables are additional constitutive data, and their independence is a premise. The zero-source simulations and the driven scalar model answer different questions about absorbing behavior. Keeping the probability law, attempt clock and source identification separate prevents a conditional binary counting result from being mistaken for a proof of inevitable spontaneous geometric creation.
 
 ---
 
@@ -1328,16 +1328,7 @@ Undirected Exponent (b):   2.0008 ± 0.0022 (Theoretical:  2.0000)
 **Conclusion:**
 Sampling directed 3-cycles confirms both the quadratic exponent ($b = 2.0016 \pm 0.0021$) and the directed amplitude ($a = 8.8131 \pm 0.0395$, approaching the dilute asymptotic value $9.0000$ up to finite-density edge collisions), while the undirected control reproduces the expected factor-of-two convention ($a = 17.5701 \pm 0.0802$ vs. $18.0000$, $b = 2.0008 \pm 0.0022$), directly testing the scaling of **Geometric Autocatalysis ($J_{auto}$)** <Ref id="5.2.4" label="§5.2.4" />.
 
-### 5.2.4.3 Commentary: Nonlinear Dynamics {#5.2.4.3}
-
-:::info[**Resolution of the Mean-Field Paradox via Pair Approximation**]
-:::
-
-The precursor product factorizes under the stated independence assumption. Its coefficient follows from the selected channel means, while the actual graph precursor count can depend on correlations and shared incidences. A graph-sampling fit can probe a scaling trend in a chosen ensemble but cannot establish independence of physical channels or determine an exact coefficient for every microscopic graph.
-
-Pair corrections are additional models for those correlations. Their parameters and predictions should be compared with simulation data on their own terms, rather than presented as consequences of the elementary expectation identity. The finite positive-source stability proof uses the explicitly declared baseline flux. It neither requires a fitted pair correction nor proves a quasi-stationary distribution for the original graph chain. This separation keeps the analytic closure, numerical diagnostic and physical comparison individually assessable.
-
-### 5.2.4.4 Type-Theoretic Validation via Lean 4 and Mathlib {#5.2.4.4}
+### 5.2.4.3 Type-Theoretic Validation via Lean 4 and Mathlib {#5.2.4.3}
 
 :::note[**Lean 4 Encoding of Geometric Autocatalysis via Quadratic Precursor Scaling**]
 :::
@@ -1376,6 +1367,15 @@ end QBDMathlib.Ch05
 **Verification Summary:**
 
 The machine-checked proof confirms the exact quadratic precursor scaling $9\rho^2$ entering the autocatalytic creation flux. Spatial correlation corrections beyond mean-field closure remain outside this intensive identity. The Lean 4 and Mathlib kernel accepts the closed proof term using only standard axioms, certifying the scaling claim of **Geometric Autocatalysis ($J_{auto}$)** <Ref id="5.2.4" label="§5.2.4" />.
+
+### 5.2.4.4 Commentary: Nonlinear Dynamics {#5.2.4.4}
+
+:::info[**Resolution of the Mean-Field Paradox via Pair Approximation**]
+:::
+
+The precursor product factorizes under the stated independence assumption. Its coefficient follows from the selected channel means, while the actual graph precursor count can depend on correlations and shared incidences. A graph-sampling fit can probe a scaling trend in a chosen ensemble but cannot establish independence of physical channels or determine an exact coefficient for every microscopic graph.
+
+Pair corrections are additional models for those correlations. Their parameters and predictions should be compared with simulation data on their own terms, rather than presented as consequences of the elementary expectation identity. The finite positive-source stability proof uses the explicitly declared baseline flux. It neither requires a fitted pair correction nor proves a quasi-stationary distribution for the original graph chain. This separation keeps the analytic closure, numerical diagnostic and physical comparison individually assessable.
 
 ---
 
@@ -1597,16 +1597,7 @@ Strict Jensen Inequality   : PASS (E[e^(-mu*s)] > e^(-mu*E[s)] for all rho)
 **Conclusion:**
 Directly measuring the 3-vertex triad stress $s_a(v, w, u) = s_G(v) + s_G(w) + s_G(u)$ on directed $k_{\mathrm{in}}, k_{\mathrm{out}} \le 3$ causal substrates reproduces the closed unbiased triad exponent $B \approx 3.589191$ (analytic $9\mu_0 \approx 3.590481$) and the exact Poisson cumulant ensemble decay $B_{\mathrm{ens}} \approx 2.931525$ (analytic $9(1 - e^{-\mu_0}) \approx 2.960735$). Over PUC-legal open 2-paths $v \to w \to u$, port-capacity blocking flattens the effective exponent ($B \approx 2.934083$, ensemble $2.190604$, straddling the constitutive scalar closure $6\mu_0 \approx 2.393654$) while preserving $\mathbb{E}[e^{-\mu_0 s_a}] > e^{-\mu_0 \mathbb{E}[s_a]}$ across every density, directly confirming both **Frictional Suppression ($P_{acc}$)** <Ref id="5.2.5" label="§5.2.5" /> and the fluctuation gap of the exponential moment analysis.
 
-### 5.2.5.3 Commentary: Saturation Mechanism {#5.2.5.3}
-
-:::info[**Prevention of the Small-World Singular Collapse**]
-:::
-
-The exponential factor decreases with increasing prescribed stress when the friction coefficient is positive. Substituting a deterministic stress proportional to density gives the displayed scalar suppression. Averaging an exponential of fluctuating stress is a different operation; it generally retains information about the stress distribution and is not equal to the exponential evaluated at the mean.
-
-The scalar factor therefore records a closure assumption rather than a universal bound on graph degree or diameter. To establish such graph-level bounds, one must control candidate multiplicities, correlations and the combined deletion process as well as the acceptance of an individual proposal. The separate global drift question remains outside this calculation. The closure can still be used in a well-defined scalar model whose stationary points and stability are then proved directly from its stated function.
-
-### 5.2.5.4 Type-Theoretic Validation via Lean 4 and Mathlib {#5.2.5.4}
+### 5.2.5.3 Type-Theoretic Validation via Lean 4 and Mathlib {#5.2.5.3}
 
 :::note[**Lean 4 Encoding of Frictional Suppression via Exponential Stress Factor**]
 :::
@@ -1638,6 +1629,15 @@ end QBDMathlib.Ch05
 **Verification Summary:**
 
 The machine-checked proof verifies the exact exponential frictional suppression factor at mean local stress $6\rho$ and confirms its positivity and monotone damping with density. Spatial stress variance remains outside this scalar closure. The Lean 4 and Mathlib kernel accepts the closed proof term using only standard axioms, certifying the suppression claim of **Frictional Suppression ($P_{acc}$)** <Ref id="5.2.5" label="§5.2.5" />.
+
+### 5.2.5.4 Commentary: Saturation Mechanism {#5.2.5.4}
+
+:::info[**Prevention of the Small-World Singular Collapse**]
+:::
+
+The exponential factor decreases with increasing prescribed stress when the friction coefficient is positive. Substituting a deterministic stress proportional to density gives the displayed scalar suppression. Averaging an exponential of fluctuating stress is a different operation; it generally retains information about the stress distribution and is not equal to the exponential evaluated at the mean.
+
+The scalar factor therefore records a closure assumption rather than a universal bound on graph degree or diameter. To establish such graph-level bounds, one must control candidate multiplicities, correlations and the combined deletion process as well as the acceptance of an individual proposal. The separate global drift question remains outside this calculation. The closure can still be used in a well-defined scalar model whose stationary points and stability are then proved directly from its stated function.
 
 ---
 
@@ -1750,16 +1750,7 @@ rho       exact flux       cubic flux       abs error / rho^4
 **Conclusion:**
 The cubic approximation has a bounded fourth-order scaled remainder over the sampled small-density interval. Its quadratic coefficient includes the negative friction contribution and differs from the undamped baseline coefficient. These numerical comparisons validate the displayed local Taylor expansion and preserve the distinction between the two scalar closures.
 
-### 5.2.6.3 Commentary: Stress-Deletion Coupling {#5.2.6.3}
-
-:::info[**Physical Origin of the Nucleation Barrier**]
-:::
-
-The deletion approximation combines a catalytic factor and a stress-dependent damping factor. Expanding their product changes the quadratic and cubic coefficients, because damping contributes at the same orders as catalysis. Dropping damping while retaining catalytic growth defines the separate baseline deletion law; it is not the Taylor expansion of the fully damped expression at zero density.
-
-The expansion also depends on the stress reference point. A self-stress offset changes its constant prefactor and derivative coefficients, so the zero-offset calculation must be identified as such. Neither expansion alone establishes a nucleation threshold or persistent active phase in the graph process. Those conclusions require an appropriate population estimate or comparison theorem. The calculation supplies the local scalar coefficients and remainder bound that such a subsequent model analysis would use.
-
-### 5.2.6.4 Type-Theoretic Validation via Lean 4 and Mathlib {#5.2.6.4}
+### 5.2.6.3 Type-Theoretic Validation via Lean 4 and Mathlib {#5.2.6.3}
 
 :::note[**Lean 4 Encoding of Entropic and Catalytic Decay via Deletion Flux Expansion and Remainder**]
 :::
@@ -1851,6 +1842,15 @@ end QBDMathlib.Ch05
 **Verification Summary:**
 
 The machine-checked proofs confirm the baseline catalytic deletion flux, the polynomial expansion of the damped deletion closure, and the exact remainder bound separating the two forms. Multi-triangle edge collisions remain outside this scalar flux certificate. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying the decay claims of **Entropic & Catalytic Decay ($J_{out}$)** <Ref id="5.2.6" label="§5.2.6" />.
+
+### 5.2.6.4 Commentary: Stress-Deletion Coupling {#5.2.6.4}
+
+:::info[**Physical Origin of the Nucleation Barrier**]
+:::
+
+The deletion approximation combines a catalytic factor and a stress-dependent damping factor. Expanding their product changes the quadratic and cubic coefficients, because damping contributes at the same orders as catalysis. Dropping damping while retaining catalytic growth defines the separate baseline deletion law; it is not the Taylor expansion of the fully damped expression at zero density.
+
+The expansion also depends on the stress reference point. A self-stress offset changes its constant prefactor and derivative coefficients, so the zero-offset calculation must be identified as such. Neither expansion alone establishes a nucleation threshold or persistent active phase in the graph process. Those conclusions require an appropriate population estimate or comparison theorem. The calculation supplies the local scalar coefficients and remainder bound that such a subsequent model analysis would use.
 
 ---
 
@@ -2160,16 +2160,7 @@ Measured Scaling Exponents (kappa_k ~ Omega^b_k):
 **Conclusion:**
 Fitting all four finite-volume jump cumulants across $\Omega \in \{50, 100, 200, 400\}$ under the canonical four-step scheduler yields $\kappa_1 \sim \Omega^{+0.1755}$, $\kappa_2 \sim \Omega^{-1.4948}$, $\kappa_3 \sim \Omega^{-2.1235}$, and $\kappa_4 \sim \Omega^{-1.9935}$. While variance and higher-order jump moments diminish rapidly with increasing volume, the visible finite-size deviations from the ideal extensive exponents $(0, -1, -2, -3)$ reflect root-localized seeding and finite-shell boundary effects on small Bethe fragments, confirming that these finite-volume fits do not by themselves establish an asymptotic continuum limit or prove second-order Pawula truncation (**Kramers-Moyal Continuum Expansion** <Ref id="5.2.7" label="§5.2.7" />).
 
-### 5.2.7.3 Commentary: Systematic van Kampen Expansion {#5.2.7.3}
-
-:::info[**Continuum Limit of Discrete Markov Jump Dynamics as Asymptotic Approximation**]
-:::
-
-The system-size identity concerns the auxiliary continuous-time jump process whose jump sizes and rates are prescribed explicitly, following the standard Kramers-Moyal and van Kampen system-size expansion <Cite id="A.106" label="(van Kampen, 1992)" /> and Pawula's truncation theorem <Cite id="A.85" label="(Pawula, 1967)" />. Its first jump moment is the drift, its second moment determines the leading fluctuation scale, and higher moments carry the stated powers of inverse system size. Both the jump normalization and the rate clock enter these powers, so a change of clock must be accompanied by a change of rates.
-
-Identifying this auxiliary process with the parallel graph scheduler would require additional control of simultaneous changes, conditional moments and correlation errors. The moment calculation does not supply that convergence theorem. Likewise, a cubic term from expanding the chosen creation flux is an analytic property of that closure, rather than an independent proof of macroscopic sparseness. The exact identities remain valid for their specified process while the physical continuum limit remains a distinct obligation.
-
-### 5.2.7.4 Type-Theoretic Validation via Lean 4 and Mathlib {#5.2.7.4}
+### 5.2.7.3 Type-Theoretic Validation via Lean 4 and Mathlib {#5.2.7.3}
 
 :::note[**Lean 4 Encoding of Kramers-Moyal Continuum Expansion via Jump-Moment Scaling**]
 :::
@@ -2205,6 +2196,15 @@ end QBDMathlib.Ch05
 **Verification Summary:**
 
 The machine-checked proof confirms the exact system-size scaling of the first and second Kramers-Moyal jump moments and the $1/N$ suppression of diffusion relative to deterministic drift. Functional path-measure convergence to a continuum PDE remains outside this algebraic scaling check. The Lean 4 and Mathlib kernel accepts the closed proof term using only standard axioms, certifying the expansion claims of **Kramers-Moyal Continuum Expansion** <Ref id="5.2.7" label="§5.2.7" />.
+
+### 5.2.7.4 Commentary: Systematic van Kampen Expansion {#5.2.7.4}
+
+:::info[**Continuum Limit of Discrete Markov Jump Dynamics as Asymptotic Approximation**]
+:::
+
+The system-size identity concerns the auxiliary continuous-time jump process whose jump sizes and rates are prescribed explicitly, following the standard Kramers-Moyal and van Kampen system-size expansion <Cite id="A.106" label="(van Kampen, 1992)" /> and Pawula's truncation theorem <Cite id="A.85" label="(Pawula, 1967)" />. Its first jump moment is the drift, its second moment determines the leading fluctuation scale, and higher moments carry the stated powers of inverse system size. Both the jump normalization and the rate clock enter these powers, so a change of clock must be accompanied by a change of rates.
+
+Identifying this auxiliary process with the parallel graph scheduler would require additional control of simultaneous changes, conditional moments and correlation errors. The moment calculation does not supply that convergence theorem. Likewise, a cubic term from expanding the chosen creation flux is an analytic property of that closure, rather than an independent proof of macroscopic sparseness. The exact identities remain valid for their specified process while the physical continuum limit remains a distinct obligation.
 
 ---
 
@@ -2465,16 +2465,7 @@ Depth 6: 0 final sampled triangles
 
 The original paths confirm the depth decrement in the finite fragment. Under the repaired directed-cycle deletion rule with PUC, bounded AEC, and symmetric reciprocal filtering, the 30-step sampled horizon captures transient active cores totaling $1,410$ triangles across 100 runs, confined to original depths $0$ to $4$ with zero triangles at depth $\ge 5$ (without early homeostatic stopping, longer unstopped runs extinguish to zero triangles by tick $200$).
 
-### 5.2.8.3 Commentary: Contact Processes and Geometric Solitons {#5.2.8.3}
-
-:::info[**Structural Comparison with Contact Processes**]
-:::
-
-The depth relation concerns a return across two original outward edges, so it supplies a kinematic statement relative to the initial tree. Later paths can use additional chords, and their changes in the original depth labels depend on their actual edge sequences. The local calculation leaves the long-time radial distribution to the transition law.
-
-An offspring estimate in a comparison model requires attribution of possible descendant defects to their parents and a specified seeding law. A conditional mean can then be bounded by summing production probabilities for the assigned opportunities. Transferring survival thresholds or confinement to QBD requires a coupling or stochastic domination argument. The finite seeded trajectories record the measured depth profile on the sampled fragment. The original depth labels stay available for comparing positions across finite trajectories.
-
-### 5.2.8.4 Type-Theoretic Validation via Lean 4 Core {#5.2.8.4}
+### 5.2.8.3 Type-Theoretic Validation via Lean 4 Core {#5.2.8.3}
 
 :::note[**Lean 4 Encoding of Initial-Depth Chord Bound via Rooted-Tree Depth Parity**]
 :::
@@ -2507,6 +2498,15 @@ end QBD.Ch05
 **Verification Summary:**
 
 The machine-checked proof confirms that every admissible candidate chord on a rooted vacuum tree bridges a directed two-path of exact depth span two from the root. Post-ignition multi-tick chord geometries remain outside this initial-tree bound. The Lean 4 kernel accepts the closed proof term using only standard axioms, certifying the depth-bound claim of **Initial-Depth Chord Bound** <Ref id="5.2.8" label="§5.2.8" />.
+
+### 5.2.8.4 Commentary: Contact Processes and Geometric Solitons {#5.2.8.4}
+
+:::info[**Structural Comparison with Contact Processes**]
+:::
+
+The depth relation concerns a return across two original outward edges, so it supplies a kinematic statement relative to the initial tree. Later paths can use additional chords, and their changes in the original depth labels depend on their actual edge sequences. The local calculation leaves the long-time radial distribution to the transition law.
+
+An offspring estimate in a comparison model requires attribution of possible descendant defects to their parents and a specified seeding law. A conditional mean can then be bounded by summing production probabilities for the assigned opportunities. Transferring survival thresholds or confinement to QBD requires a coupling or stochastic domination argument. The finite seeded trajectories record the measured depth profile on the sampled fragment. The original depth labels stay available for comparing positions across finite trajectories.
 
 ---
 
@@ -3027,16 +3027,7 @@ Friction mu           | Trials | p_surv | <rho>_all | <rho>_QSD | <N3>_QSD | <ta
 **Conclusion:**
 Executing the complete four-step parallel scheduler under homeostatic stopping $\tau_{\mathrm{homeo}}$ ($K=1$) reproduces the extinction-to-viable-to-jammed transition across the friction corridor at canonical $\lambda_0 = e - 1$: under-damped trials at $\mu = 0.2000$ collapse completely ($p_{\mathrm{surv}} = 0.0000$), over-damped trials at $\mu = 0.6500$ freeze into a dense jammed configuration ($\langle\rho\rangle_{\mathrm{QSD}} = 0.762833$, $\langle\tau\rangle = 12.4$), and the canonical point $\mu_0 = 0.398942$ sustains a mesoscopic soliton QSD ($p_{\mathrm{surv}} = 0.3200$, $\langle\rho\rangle_{\mathrm{all}} = 0.028300$, $\langle\rho\rangle_{\mathrm{QSD}} = 0.088438$, $\langle N_3\rangle_{\mathrm{QSD}} = 8.84$, $\langle\tau\rangle = 65.6$), confirming both the single-cell density matrix benchmark below and the multi-scale QSD regime.
 
-### 5.3.3.1 Commentary: Results of the Sweep {#5.3.3.1}
-
-:::info[**Statistical Validation of Derived Constants via Simulation Data**]
-:::
-
-Statistical analysis across both the canonical $\lambda_0 = e - 1$ corridor sweep (Calculation 5.3.3, terminated at $\tau_{\mathrm{homeo}}$ with $K=1$) and the fixed-horizon two-parameter ensemble matrix (**Table 5.3.3.2**) confirms distinct dynamical regimes bounded by strict friction thresholds. Below $\mu=0.35$, insufficient local friction fails to temper autocatalytic creation bursts: in Calculation 5.3.3, trials at $\mu = 0.2000$ collapse completely ($p_{\mathrm{surv}} = 0.0000$, $\langle\rho\rangle_{\mathrm{all}} = 0.000000$) and $\mu = 0.3000$ retains only $p_{\mathrm{surv}} = 0.0333$ survival ($\langle\rho\rangle_{\mathrm{all}} = 0.004167$), while at $(\mu=0.30,\lambda=1.7)$ in **Table 5.3.3.2** the unconditioned mean drops to $\rho \approx 0.0018$ (`0.002` rounded) with extreme distributional skew. Conversely, above $\mu=0.55$, excessive friction over-suppresses edge deletion and drives the network into dense jammed or boundary-saturated configurations, jumping from $\langle\rho\rangle_{\mathrm{QSD}} = 0.267627$ at $\mu = 0.5500$ to $\langle\rho\rangle_{\mathrm{QSD}} = 0.762833$ at $\mu = 0.6500$ alongside a sign inversion of the 2D-sweep skewness to $\gamma = -2.02$ at $\mu=0.65$.
-
-In contrast, the canonical homeostatic corridor around $\mu_0 = 0.398942$ ($\mu=0.40$ in the 2D grid) demonstrates optimal statistical behavior: Calculation 5.3.3 yields $p_{\mathrm{surv}} = 0.3200$, $\langle\rho\rangle_{\mathrm{all}} = 0.028300$, and $\langle\rho\rangle_{\mathrm{QSD}} = 0.088438$, while the 2D sweep exhibits a positive skewness of $\gamma=1.87$, confirming a probability distribution with pronounced right-tail excursions that provide the necessary stochastic fluctuations to seed localized structural heterogeneity. Furthermore, the measured density standard deviation of $\sigma_{\rho} \approx 0.05$ aligns precisely with Poisson expectations, validating the thermodynamic stability of the fixed point and enabling rigorous scale-free extrapolation to cosmic dimensions.
-
-### 5.3.3.2 Table: Mean 3-Cycle Density
+### 5.3.3.1 Table: Mean 3-Cycle Density
 
 :::note[**$\rho_3$ Matrix $N \approx 100$, 100 Runs/Point**]
 :::
@@ -3057,7 +3048,7 @@ To provide strict empirical grounding, the exact density values $\langle \rho_3 
 | **0.60** | .835 | .765 | .680 | .602 | .394 | .393 | .267 | .246 | .196 | .143 | .150 | .152 |
 | **0.65** | .876 | .856 | .828 | .787 | .724 | .709 | .585 | .463 | .422 | .368 | .331 | .218 |
 
-### 5.3.3.3 Diagram: Vacuum Viability Heat Map {#5.3.3.3}
+### 5.3.3.2 Diagram: Vacuum Viability Heat Map {#5.3.3.2}
 
 :::note[**Visualization of Vacuum Viability through Phase Plane Heat Map**]
 :::
@@ -3085,6 +3076,15 @@ Key:
 *[V]* = Theoretical Nominal (μ=0.40, λ=1.72)
 ```
 
+### 5.3.3.3 Commentary: Results of the Sweep {#5.3.3.3}
+
+:::info[**Statistical Validation of Derived Constants via Simulation Data**]
+:::
+
+Statistical analysis across both the canonical $\lambda_0 = e - 1$ corridor sweep (Calculation 5.3.3, terminated at $\tau_{\mathrm{homeo}}$ with $K=1$) and the fixed-horizon two-parameter ensemble matrix (**Table 5.3.3.2**) confirms distinct dynamical regimes bounded by strict friction thresholds. Below $\mu=0.35$, insufficient local friction fails to temper autocatalytic creation bursts: in Calculation 5.3.3, trials at $\mu = 0.2000$ collapse completely ($p_{\mathrm{surv}} = 0.0000$, $\langle\rho\rangle_{\mathrm{all}} = 0.000000$) and $\mu = 0.3000$ retains only $p_{\mathrm{surv}} = 0.0333$ survival ($\langle\rho\rangle_{\mathrm{all}} = 0.004167$), while at $(\mu=0.30,\lambda=1.7)$ in **Table 5.3.3.2** the unconditioned mean drops to $\rho \approx 0.0018$ (`0.002` rounded) with extreme distributional skew. Conversely, above $\mu=0.55$, excessive friction over-suppresses edge deletion and drives the network into dense jammed or boundary-saturated configurations, jumping from $\langle\rho\rangle_{\mathrm{QSD}} = 0.267627$ at $\mu = 0.5500$ to $\langle\rho\rangle_{\mathrm{QSD}} = 0.762833$ at $\mu = 0.6500$ alongside a sign inversion of the 2D-sweep skewness to $\gamma = -2.02$ at $\mu=0.65$.
+
+In contrast, the canonical homeostatic corridor around $\mu_0 = 0.398942$ ($\mu=0.40$ in the 2D grid) demonstrates optimal statistical behavior: Calculation 5.3.3 yields $p_{\mathrm{surv}} = 0.3200$, $\langle\rho\rangle_{\mathrm{all}} = 0.028300$, and $\langle\rho\rangle_{\mathrm{QSD}} = 0.088438$, while the 2D sweep exhibits a positive skewness of $\gamma=1.87$, confirming a probability distribution with pronounced right-tail excursions that provide the necessary stochastic fluctuations to seed localized structural heterogeneity. Furthermore, the measured density standard deviation of $\sigma_{\rho} \approx 0.05$ aligns precisely with Poisson expectations, validating the thermodynamic stability of the fixed point and enabling rigorous scale-free extrapolation to cosmic dimensions.
+
 ---
 
 ### 5.3.4 Definition: Viability Channel {#5.3.4}
@@ -3107,16 +3107,7 @@ def ViabilityChannel (observe : ℝ × ℝ → ViabilityStatistics) (fanoToleran
   {p ∈ RegionOfPhysicalViability observe fanoTolerance | p.1 ∈ Set.Icc 0.35 0.50}
 ```
 
-### 5.3.4.1 Commentary: Robustness and Fine-Tuning {#5.3.4.1}
-
-:::info[**Validation of the Axioms via Parameter Robustness**]
-:::
-
-Both the driven continuum **Master Equation** <Ref id="5.2" label="§5.2" /> ($\rho^* \approx 0.037061$) and the unpumped discrete parameter sweep ($\langle \rho \rangle_{\mathrm{QSD}} \approx 0.0919$) select the same self-consistent kinetic regime in the $(\mu, \lambda)$ plane. The simulation demonstrates that arbitrary parameter choices outside the Viability Channel produce either an inert, frozen vacuum or an over-connected singular foam, while the theoretical coordinate $(\mu_0, \lambda_0) \approx (0.398942, 1.718282)$ occupies the optimal center of the viable corridor.
-
-Finite-size scaling diagnostics across $N \in [100, 1000]$ illuminate the physical nature of point-source ignition. On a single rooted tree fragment, an isolated seed nucleates a localized topological soliton that remains bounded in cycle count ($\langle N_3 \rangle_{\mathrm{QSD}} \approx 9.2$ cycles at $N = 100$, observed range $2\text{--}22$) while the unperturbed background tree relaxes into an immune scarred DAG. To ignite space-filling bulk geometrogenesis spanning the entire infinite volume, distributed multi-seed injection above the unpumped nucleation barrier $\rho_c = \frac{1}{24-6e} \approx 0.130$ is required, establishing a rigorous connection between local soliton dynamics and cosmic cosmological inflation.
-
-### 5.3.4.2 Calculation: Constitutive Analytical Priors Verification {#5.3.4.2}
+### 5.3.4.1 Calculation: Constitutive Analytical Priors Verification {#5.3.4.1}
 
 :::note[**Verification of Constitutive Scales via Non-Perturbative Phase Boundaries**]
 :::
@@ -3275,6 +3266,15 @@ Regime check: scalar drive stable (J < 0); empirically clustered tree rate in we
 **Conclusion:**
 The numerical evaluation establishes the quantitative separation between the driven continuum attractor ($\rho^* = 0.037061$, $J = -0.332922$), the symmetric-damping nucleation barrier ($\rho_c = 0.130034$, splitting under $\Lambda_0 = 2^{-6}$ into conjugate fixed points $0.052225$ and $0.077809$), and the unpumped undamped mean-field extinction ($\Delta = -28.300553 < 0$). Relative to the two-threshold contact process on binary trees <Cite id="A.86" label="(Pemantle, 1992)" /> <Cite id="A.64" label="(Liggett, 1996)" />, the bare tree branching parameter $\hat{\lambda} = 0.286380$ lies below $\lambda_{c1} = 0.353553$ and enters the weak-survival interval $[\lambda_{c1}, \lambda_{c2}) = [0.353553, 0.750000)$ only when multiplied by the empirical clustering factor $1 + \kappa_{\mathrm{clust}} = 1.55$ ($\hat{\lambda}_{\mathrm{eff}} = 0.443889$), framing this placement as an empirical correspondence rather than a first-principles derivation.
 
+### 5.3.4.2 Commentary: Robustness and Fine-Tuning {#5.3.4.2}
+
+:::info[**Validation of the Axioms via Parameter Robustness**]
+:::
+
+Both the driven continuum **Master Equation** <Ref id="5.2" label="§5.2" /> ($\rho^* \approx 0.037061$) and the unpumped discrete parameter sweep ($\langle \rho \rangle_{\mathrm{QSD}} \approx 0.0919$) select the same self-consistent kinetic regime in the $(\mu, \lambda)$ plane. The simulation demonstrates that arbitrary parameter choices outside the Viability Channel produce either an inert, frozen vacuum or an over-connected singular foam, while the theoretical coordinate $(\mu_0, \lambda_0) \approx (0.398942, 1.718282)$ occupies the optimal center of the viable corridor.
+
+Finite-size scaling diagnostics across $N \in [100, 1000]$ illuminate the physical nature of point-source ignition. On a single rooted tree fragment, an isolated seed nucleates a localized topological soliton that remains bounded in cycle count ($\langle N_3 \rangle_{\mathrm{QSD}} \approx 9.2$ cycles at $N = 100$, observed range $2\text{--}22$) while the unperturbed background tree relaxes into an immune scarred DAG. To ignite space-filling bulk geometrogenesis spanning the entire infinite volume, distributed multi-seed injection above the unpumped nucleation barrier $\rho_c = \frac{1}{24-6e} \approx 0.130$ is required, establishing a rigorous connection between local soliton dynamics and cosmic cosmological inflation.
+
 ### 5.3.4.3 Commentary: Analytical and Multi-Scale Simulation Synthesis {#5.3.4.3}
 
 :::info[**Theoretical Derivation of the Viability Coordinates**]
@@ -3401,14 +3401,14 @@ The proof proceeds by construction, constructing a linearized dynamic for the ne
 │
 ├── 5.4.3 Lemma: Global Stability
 │   ├── 5.4.3.1 Proof: Global Stability
-│   ├── 5.4.3.2 Commentary: Inevitability of Structure
-│   └── 5.4.3.3 Validation: Lean 4 and Mathlib
+│   ├── 5.4.3.2 Validation: Lean 4 and Mathlib
+│   └── 5.4.3.3 Commentary: Inevitability of Structure
 │
 ├── 5.4.4 Lemma: Catalysis Bounds
 │   ├── 5.4.4.1 Proof: Catalysis Bounds
-│   ├── 5.4.4.2 Commentary: Stability Buffer
-│   ├── 5.4.4.3 Calculation: Catalytic Reference Interval
-│   └── 5.4.4.4 Validation: Lean 4 and Mathlib
+│   ├── 5.4.4.2 Calculation: Catalytic Reference Interval
+│   ├── 5.4.4.3 Validation: Lean 4 and Mathlib
+│   └── 5.4.4.4 Commentary: Stability Buffer
 │
 └── 5.4.5 Proof: Vacuum Stability
     └── 5.4.5.1 Validation: Lean 4 and Mathlib
@@ -3534,18 +3534,7 @@ For $\rho\ge0$, the smooth vector field points inward at the origin and toward t
 
 Q.E.D.
 
-### 5.4.3.2 Commentary: Inevitability of Structure {#5.4.3.2}
-
-:::info[**Vacuum as a Self-Tuning System**]
-:::
-
-This entropic balance establishes that the cosmic vacuum is an intrinsically self-regulating system that bypasses the traditional fine-tuning dilemmas associated with initial cosmological parameters. The linear instability of the empty configuration ($\rho = 0$), driven by **Vacuum Permittivity ($\Lambda$)** <Ref id="5.2.3" label="§5.2.3" />, forces the pre-geometric graph to spontaneously break its sterile stasis and nucleate structure.
-
-Conversely, the high-density regime is strictly suppressed by steric hindrance and topological crowding, formalized via **Frictional Suppression ($P_{acc}$)** <Ref id="5.2.5" label="§5.2.5" />. Furthermore, stress-induced cycle collapse, analyzed via **Entropic & Catalytic Decay ($J_{out}$)** <Ref id="5.2.6" label="§5.2.6" />, provides an active, non-linear regulatory force that limits runaway edge accumulation and prevents small-world density divergence.
-
-The dynamical system is thus trapped between dual asymmetric instabilities, forcing the network to converge onto the unique, non-vanishing fixed point $\rho^*$. This stable attractor acts as a thermodynamic well that anchors the emergent spacetime geometry. The persistence of a stable, macroscopic physical universe is therefore revealed to be an inevitable consequence of the system's global phase-space architecture, where the local pressure to create new relations is continuously tempered by the entropic cost of historical erasure.
-
-### 5.4.3.3 Type-Theoretic Validation via Lean 4 and Mathlib {#5.4.3.3}
+### 5.4.3.2 Type-Theoretic Validation via Lean 4 and Mathlib {#5.4.3.2}
 
 :::note[**Lean 4 Encoding of Global Stability via Drift Factorization and Restoration Velocity**]
 :::
@@ -3789,6 +3778,17 @@ end QBDMathlib.Ch05
 
 The machine-checked proofs certify drift factorization, negative Jacobian gradient dominance, perturbation restoration velocity, and existence and uniqueness of a globally attracting equilibrium for the scalar flux equation. Finite-size stochastic fluctuations remain outside this deterministic ODE stability certificate. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying the stability claims of **Global Stability** <Ref id="5.4.3" label="§5.4.3" />.
 
+### 5.4.3.3 Commentary: Inevitability of Structure {#5.4.3.3}
+
+:::info[**Vacuum as a Self-Tuning System**]
+:::
+
+This entropic balance establishes that the cosmic vacuum is an intrinsically self-regulating system that bypasses the traditional fine-tuning dilemmas associated with initial cosmological parameters. The linear instability of the empty configuration ($\rho = 0$), driven by **Vacuum Permittivity ($\Lambda$)** <Ref id="5.2.3" label="§5.2.3" />, forces the pre-geometric graph to spontaneously break its sterile stasis and nucleate structure.
+
+Conversely, the high-density regime is strictly suppressed by steric hindrance and topological crowding, formalized via **Frictional Suppression ($P_{acc}$)** <Ref id="5.2.5" label="§5.2.5" />. Furthermore, stress-induced cycle collapse, analyzed via **Entropic & Catalytic Decay ($J_{out}$)** <Ref id="5.2.6" label="§5.2.6" />, provides an active, non-linear regulatory force that limits runaway edge accumulation and prevents small-world density divergence.
+
+The dynamical system is thus trapped between dual asymmetric instabilities, forcing the network to converge onto the unique, non-vanishing fixed point $\rho^*$. This stable attractor acts as a thermodynamic well that anchors the emergent spacetime geometry. The persistence of a stable, macroscopic physical universe is therefore revealed to be an inevitable consequence of the system's global phase-space architecture, where the local pressure to create new relations is continuously tempered by the entropic cost of historical erasure.
+
 ---
 
 ### 5.4.4 Lemma: Catalysis Bounds {#5.4.4}
@@ -3829,15 +3829,7 @@ Combining the bounds gives $0\le\lambda\le e-1<2<3$. This proves the stated inte
 
 Q.E.D.
 
-### 5.4.4.2 Commentary: Stability Buffer {#5.4.4.2}
-:::info[**Resilience of the Vacuum State**]
-:::
-
-The coefficient interval is conditional on the prescribed activation-entropy interval. Monotonicity of the exponential transfers its two endpoints into the stated catalytic range, and the elementary exponential-series estimate gives a strict upper bound. No graph-level failure threshold is identified by this arithmetic. The endpoint three is a bound in the statement, not a derived boundary between physically viable and nonviable geometry.
-
-Stability of the canonical driven closure is established separately by the derivative estimate for its specified friction and catalytic coordinates. A coefficient lying below three by itself does not supply that estimate for arbitrary parameters, and it does not ensure survival of a microscopic defect. The interpretation of this interval is therefore a constitutive reference range that can be carried into explicit dynamical calculations with their own assumptions and conclusions.
-
-### 5.4.4.3 Calculation: Catalytic Reference Interval {#5.4.4.3}
+### 5.4.4.2 Calculation: Catalytic Reference Interval {#5.4.4.2}
 
 :::note[**Evaluation of the Catalytic Interval via Reference Endpoints**]
 :::
@@ -3877,7 +3869,7 @@ All coefficients lie in [0, e-1] and below 3.
 **Conclusion:**
 The sampled coefficients increase from zero to the reference value at unit activation entropy. Every value lies within the analytically derived interval and remains below three. These evaluations validate the conditional coefficient bound, without inferring a universal phase or stability restriction from the sampled interval.
 
-### 5.4.4.4 Type-Theoretic Validation via Lean 4 and Mathlib {#5.4.4.4}
+### 5.4.4.3 Type-Theoretic Validation via Lean 4 and Mathlib {#5.4.4.3}
 
 :::note[**Lean 4 Encoding of Catalysis Bounds via Equilibrium Sign Brackets**]
 :::
@@ -3913,6 +3905,14 @@ end QBDMathlib.Ch05
 **Verification Summary:**
 
 The machine-checked proof confirms the explicit catalytic parameter bounds within which the constitutive net flux maintains a strictly positive stable equilibrium. Finite-graph stochastic sweeps remain outside this deterministic interval certificate. The Lean 4 and Mathlib kernel accepts the closed proof term using only standard axioms, certifying the interval claims of **Catalysis Bounds** <Ref id="5.4.4" label="§5.4.4" />.
+
+### 5.4.4.4 Commentary: Stability Buffer {#5.4.4.4}
+:::info[**Resilience of the Vacuum State**]
+:::
+
+The coefficient interval is conditional on the prescribed activation-entropy interval. Monotonicity of the exponential transfers its two endpoints into the stated catalytic range, and the elementary exponential-series estimate gives a strict upper bound. No graph-level failure threshold is identified by this arithmetic. The endpoint three is a bound in the statement, not a derived boundary between physically viable and nonviable geometry.
+
+Stability of the canonical driven closure is established separately by the derivative estimate for its specified friction and catalytic coordinates. A coefficient lying below three by itself does not supply that estimate for arbitrary parameters, and it does not ensure survival of a microscopic defect. The interpretation of this interval is therefore a constitutive reference range that can be carried into explicit dynamical calculations with their own assumptions and conclusions.
 
 ---
 
@@ -4109,57 +4109,57 @@ The proof proceeds by limits, establishing measured precompactness and small-sca
 │
 ├── 5.5.2 Lemma: Strict Locality
 │   ├── 5.5.2.1 Proof: Strict Locality
-│   ├── 5.5.2.2 Commentary: Causal Horizon
-│   ├── 5.5.2.3 Diagram: Causal Horizon Restriction
-│   ├── 5.5.2.4 Calculation: Proposal Locality Metric Verification
-│   └── 5.5.2.5 Validation: Lean 4 Core
+│   ├── 5.5.2.2 Calculation: Proposal Locality Metric Verification
+│   ├── 5.5.2.3 Validation: Lean 4 Core
+│   ├── 5.5.2.4 Diagram: Causal Horizon Restriction
+│   └── 5.5.2.5 Commentary: Causal Horizon
 │
 ├── 5.5.3 Lemma: Bounded Degree
 │   ├── 5.5.3.1 Proof: Bounded Degree
-│   ├── 5.5.3.2 Commentary: Limits of Connectivity
-│   ├── 5.5.3.3 Calculation: Degree Distribution and Scar Immunity
-│   ├── 5.5.3.4 Validation: Lean 4 Core
-│   └── 5.5.3.5 Validation: Lean 4 and Mathlib
+│   ├── 5.5.3.2 Calculation: Degree Distribution and Scar Immunity
+│   ├── 5.5.3.3 Validation: Lean 4 Core
+│   ├── 5.5.3.4 Validation: Lean 4 and Mathlib
+│   └── 5.5.3.5 Commentary: Limits of Connectivity
 │
 ├── 5.5.4 Lemma: Distinct Incident Deletion Bound
 │   ├── 5.5.4.1 Proof: Distinct Incident Deletion Bound
 │   ├── 5.5.4.2 Calculation: Deletion Collision Enumeration
-│   ├── 5.5.4.3 Commentary: Multiplicity of Local Deletion Trials
-│   ├── 5.5.4.4 Validation: Lean 4 Core
-│   └── 5.5.4.5 Validation: Lean 4 and Mathlib
+│   ├── 5.5.4.3 Validation: Lean 4 Core
+│   ├── 5.5.4.4 Validation: Lean 4 and Mathlib
+│   └── 5.5.4.5 Commentary: Multiplicity of Local Deletion Trials
 │
 ├── 5.5.5 Lemma: Conditional Scar Saturation Law
 │   ├── 5.5.5.1 Proof: Conditional Scar Saturation Law
-│   ├── 5.5.5.2 Commentary: Scalar Closure and Sampled Saturation
-│   └── 5.5.5.3 Validation: Lean 4 and Mathlib
+│   ├── 5.5.5.2 Validation: Lean 4 and Mathlib
+│   └── 5.5.5.3 Commentary: Scalar Closure and Sampled Saturation
 │
 ├── 5.5.6 Lemma: Uniform Curvature Bound
 │   ├── 5.5.6.1 Proof: Uniform Curvature Bound
-│   ├── 5.5.6.2 Commentary: Preventing Singularities
-│   └── 5.5.6.3 Validation: Lean 4 and Mathlib
+│   ├── 5.5.6.2 Validation: Lean 4 and Mathlib
+│   └── 5.5.6.3 Commentary: Preventing Singularities
 │
 ├── 5.5.7 Lemma: Correlation Decay
 │   ├── 5.5.7.1 Proof: Correlation Decay
 │   ├── 5.5.7.2 Corollary: Controlled Fluctuations
 │   ├── 5.5.7.3 Proof: Correlation Decay
-│   ├── 5.5.7.4 Commentary: Self-Averaging Homogeneity
-│   └── 5.5.7.5 Validation: Lean 4 and Mathlib
+│   ├── 5.5.7.4 Validation: Lean 4 and Mathlib
+│   └── 5.5.7.5 Commentary: Self-Averaging Homogeneity
 │
 ├── 5.5.8 Lemma: Long-Cycle Tail
 │   ├── 5.5.8.1 Proof: Long-Cycle Tail
-│   ├── 5.5.8.2 Commentary: Vanishing of Non-Locality
-│   └── 5.5.8.3 Validation: Lean 4 and Mathlib
+│   ├── 5.5.8.2 Validation: Lean 4 and Mathlib
+│   └── 5.5.8.3 Commentary: Vanishing of Non-Locality
 │
 ├── 5.5.9 Lemma: Conditional Ball Growth
 │   ├── 5.5.9.1 Proof: Conditional Ball Growth
-│   ├── 5.5.9.2 Commentary: Dimensionality of Spacetime
-│   └── 5.5.9.3 Validation: Lean 4 and Mathlib
+│   ├── 5.5.9.2 Validation: Lean 4 and Mathlib
+│   └── 5.5.9.3 Commentary: Dimensionality of Spacetime
 │
 ├── 5.5.10 Lemma: Iid Diamond Count Concentration
 │   ├── 5.5.10.1 Proof: Iid Diamond Count Concentration
-│   ├── 5.5.10.2 Commentary: Causal Diamond Metric
-│   ├── 5.5.10.3 Calculation: Myrheim-Meyer Dimension Estimator
-│   └── 5.5.10.4 Validation: Lean 4 and Mathlib
+│   ├── 5.5.10.2 Calculation: Myrheim-Meyer Dimension Estimator
+│   ├── 5.5.10.3 Validation: Lean 4 and Mathlib
+│   └── 5.5.10.4 Commentary: Causal Diamond Metric
 │
 └── 5.5.11 Proof: Geometric Well-Posedness
     └── 5.5.11.1 Validation: Lean 4 and Mathlib
@@ -4239,40 +4239,7 @@ $$
 
 Q.E.D.
 
-### 5.5.2.2 Commentary: Causal Horizon {#5.5.2.2}
-
-:::info[**Impossibility of Non-Local Connections**]
-:::
-
-**Strict Locality** <Ref id="5.5.2" label="§5.5.2" /> constitutes the discrete graph-theoretic derivation of the speed of light limit. In standard physics, $c$ is often introduced as a postulated constant or a property of the continuous electromagnetic field. Within Quantum Braid Dynamics, however, the limit arises as a strict topological constraint on the generative mechanism of the universe.
-
-The Universal Constructor is restricted to acting upon compliant $2$-paths ($u \to w \to v$). This mechanism enforces a "Causal Horizon" of radius $2$. An agent at vertex $u$ can only influence vertex $v$ if there already exists a mediator $w$ that connects them. It is topologically impossible for the rewrite rule to generate an edge bridging a gap of distance $\bar{d} > 2$, because such a pair of vertices does not form the requisite pre-geometric structure to trigger the rule.
-
-This constraint ensures that the graph remains "local" in the emergent metric sense. It strictly prevents the formation of "wormholes" or "action-at-a-distance" where influence propagates instantaneously across vast regions of the graph. Without this restriction, the graph could develop "small world" properties where the diameter of the universe shrinks to a logarithm of its size, effectively destroying the concept of spatial separation. By enforcing that new connections must respect the existing neighborhood structure, the theory guarantees that the topology behaves like a locally connected manifold. This is a necessary prerequisite for defining coordinate charts: one cannot map a space to $\mathbb{R}^n$ if arbitrarily distant points are adjacent. Locality is not an accident; it is a law of construction.
-
-The zero probability follows from the support of this closure proposal kernel, without an independence approximation or a density estimate. It applies to the pre-transition undirected distance even though the supporting path and proposed closing edge are directed. A separately introduced tunneling or external injection mechanism must have its own locality specification. This argument also does not imply that PUC alone rejects every externally supplied long-range edge; that is a different legality question.
-
-### 5.5.2.3 Diagram: Causal Horizon Restriction {#5.5.2.3}
-
-:::note[**Illustration via Direct Edge Impossibility**]
-:::
-
-```
-      (Radius = 2)
-      -------------------------------
-      Source Event: [u]
-
-      Distance 1:   [v1]       [v2]       <-- Direct Neighbors
-                      \       /
-      Distance 2:     [w1]--[w2]        <-- Mediated Neighbors
-                        \    /              (Valid Targets for Closure)
-      -------------------\--/-----------------
-      Distance 3:         [z]           <-- THE FORBIDDEN ZONE
-                                            (Cannot form 2-path u->?->z)
-                                            (Probability of Edge = 0)
-```
-
-### 5.5.2.4 Calculation: Proposal Locality Metric Verification {#5.5.2.4}
+### 5.5.2.2 Calculation: Proposal Locality Metric Verification {#5.5.2.2}
 
 :::note[**Verification of Proposal Locality via Horizon Confinement**]
 :::
@@ -4356,7 +4323,7 @@ Fraction within Horizon (<= 2)  : 100.0%
 Verification Successful: 100% of addition proposals satisfy d_bar <= 2.
 ```
 
-### 5.5.2.5 Type-Theoretic Validation via Lean 4 Core {#5.5.2.5}
+### 5.5.2.3 Type-Theoretic Validation via Lean 4 Core {#5.5.2.3}
 
 :::note[**Lean 4 Encoding of Strict Locality via Frozen Two-Path Support**]
 :::
@@ -4403,6 +4370,39 @@ end QBD.Ch05
 
 The machine-checked proofs confirm that every legal frozen-snapshot chord addition is mediated by an existing directed two-path, enforcing strict two-hop graph locality for all constructive proposals. Global causal admission screening belongs to Chapter 2. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the locality claims of **Strict Locality** <Ref id="5.5.2" label="§5.5.2" />.
 
+### 5.5.2.4 Diagram: Causal Horizon Restriction {#5.5.2.4}
+
+:::note[**Illustration via Direct Edge Impossibility**]
+:::
+
+```
+      (Radius = 2)
+      -------------------------------
+      Source Event: [u]
+
+      Distance 1:   [v1]       [v2]       <-- Direct Neighbors
+                      \       /
+      Distance 2:     [w1]--[w2]        <-- Mediated Neighbors
+                        \    /              (Valid Targets for Closure)
+      -------------------\--/-----------------
+      Distance 3:         [z]           <-- THE FORBIDDEN ZONE
+                                            (Cannot form 2-path u->?->z)
+                                            (Probability of Edge = 0)
+```
+
+### 5.5.2.5 Commentary: Causal Horizon {#5.5.2.5}
+
+:::info[**Impossibility of Non-Local Connections**]
+:::
+
+**Strict Locality** <Ref id="5.5.2" label="§5.5.2" /> constitutes the discrete graph-theoretic derivation of the speed of light limit. In standard physics, $c$ is often introduced as a postulated constant or a property of the continuous electromagnetic field. Within Quantum Braid Dynamics, however, the limit arises as a strict topological constraint on the generative mechanism of the universe.
+
+The Universal Constructor is restricted to acting upon compliant $2$-paths ($u \to w \to v$). This mechanism enforces a "Causal Horizon" of radius $2$. An agent at vertex $u$ can only influence vertex $v$ if there already exists a mediator $w$ that connects them. It is topologically impossible for the rewrite rule to generate an edge bridging a gap of distance $\bar{d} > 2$, because such a pair of vertices does not form the requisite pre-geometric structure to trigger the rule.
+
+This constraint ensures that the graph remains "local" in the emergent metric sense. It strictly prevents the formation of "wormholes" or "action-at-a-distance" where influence propagates instantaneously across vast regions of the graph. Without this restriction, the graph could develop "small world" properties where the diameter of the universe shrinks to a logarithm of its size, effectively destroying the concept of spatial separation. By enforcing that new connections must respect the existing neighborhood structure, the theory guarantees that the topology behaves like a locally connected manifold. This is a necessary prerequisite for defining coordinate charts: one cannot map a space to $\mathbb{R}^n$ if arbitrarily distant points are adjacent. Locality is not an accident; it is a law of construction.
+
+The zero probability follows from the support of this closure proposal kernel, without an independence approximation or a density estimate. It applies to the pre-transition undirected distance even though the supporting path and proposed closing edge are directed. A separately introduced tunneling or external injection mechanism must have its own locality specification. This argument also does not imply that PUC alone rejects every externally supplied long-range edge; that is a different legality question.
+
 ---
 
 ### 5.5.3 Lemma: Bounded Degree {#5.5.3}
@@ -4444,16 +4444,7 @@ Every deletion trial selects an edge of its own old triangle. Therefore if $e\in
 
 Q.E.D.
 
-### 5.5.3.2 Commentary: Limits of Connectivity {#5.5.3.2}
-
-:::info[**Increment Tails and Finite Degree Observations**]
-:::
-
-The increment estimate concerns the number of retained additions incident to one vertex in a frozen snapshot. Local triangle incidence bounds the corresponding acceptance probabilities under the stated stress premise. Filtering can discard selected proposals, so the dominating binomial law follows from coupling before the filter and does not need independence of the retained edges.
-
-The current deletion support also depends on the snapshot. An edge outside every old triangle cannot be selected for deletion in that tick, but a later addition can put it in a triangle and change that status. The finite degree summaries describe the sampled graph ensembles. A stationary degree tail or a preserved hard cap requires control across successive updates. The result allows unequal site probabilities under their common conditional bound.
-
-### 5.5.3.3 Calculation: Degree Distribution and Scar Immunity {#5.5.3.3}
+### 5.5.3.2 Calculation: Degree Distribution and Scar Immunity {#5.5.3.2}
 
 :::note[**Finite Increment Tails via Exact Bernoulli Counting**]
 :::
@@ -4509,7 +4500,7 @@ sampled final: mean degree 2.0040
 
 The sample degree means are arithmetic summaries. The exact rational trial outcomes confirm the binomial tail inequality in the tested fixture.
 
-### 5.5.3.4 Type-Theoretic Validation via Lean 4 Core {#5.5.3.4}
+### 5.5.3.3 Type-Theoretic Validation via Lean 4 Core {#5.5.3.3}
 
 :::note[**Lean 4 Encoding of Scar Permanence and Immunity via Acyclic Deletion Grammar**]
 :::
@@ -4585,7 +4576,7 @@ end QBD.Ch05
 
 The machine-checked proofs confirm that scar edges lacking triangle support are strictly immune to legal deletion, that acyclic snapshots undergo no deletions and expand monotonically, and that scars persist across arbitrary finite tick sequences. Probabilistic degree-tail bounds are certified separately via Mathlib. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the scar-immunity claims of **Bounded Degree** <Ref id="5.5.3" label="§5.5.3" />.
 
-### 5.5.3.5 Type-Theoretic Validation via Lean 4 and Mathlib {#5.5.3.5}
+### 5.5.3.4 Type-Theoretic Validation via Lean 4 and Mathlib {#5.5.3.4}
 
 :::note[**Lean 4 Encoding of Bounded Degree via Stochastic Coupling and Tail Comparison**]
 :::
@@ -4640,6 +4631,15 @@ end QBDMathlib.Ch05
 **Verification Summary:**
 
 The machine-checked proofs establish stochastic degree domination under monotone coupling and derive the resulting upper tail bound on vertex degree growth. Deterministic scar permanence is certified separately in the companion Core module. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying the probabilistic degree bounds of **Bounded Degree** <Ref id="5.5.3" label="§5.5.3" />.
+
+### 5.5.3.5 Commentary: Limits of Connectivity {#5.5.3.5}
+
+:::info[**Increment Tails and Finite Degree Observations**]
+:::
+
+The increment estimate concerns the number of retained additions incident to one vertex in a frozen snapshot. Local triangle incidence bounds the corresponding acceptance probabilities under the stated stress premise. Filtering can discard selected proposals, so the dominating binomial law follows from coupling before the filter and does not need independence of the retained edges.
+
+The current deletion support also depends on the snapshot. An edge outside every old triangle cannot be selected for deletion in that tick, but a later addition can put it in a triangle and change that status. The finite degree summaries describe the sampled graph ensembles. A stationary degree tail or a preserved hard cap requires control across successive updates. The result allows unequal site probabilities under their common conditional bound.
 
 ---
 
@@ -4744,16 +4744,7 @@ Multiplicity-corrected lower bound: 2/5
 
 The common edge can be selected twice. The enumeration confirms the multiplicity-corrected lower bound on the distinct deletion expectation for this fixture.
 
-### 5.5.4.3 Commentary: Multiplicity of Local Deletion Trials {#5.5.4.3}
-
-:::info[**Multiplicity of Local Deletion Trials**]
-:::
-
-Two old triangles can trigger deletion of the same edge. Counting successful trials as distinct deleted edges would count that outcome twice. The corrected estimate divides by the largest possible multiplicity of an edge, which is bounded by the number of possible third vertices in its incident directed triangles.
-
-The lower bound uses only the individual trigger probabilities and uniform choice within each triangle. Independence between different triangles is needed for the particular enumerated product law, while the expectation bound follows from linearity and the pointwise multiplicity inequality. It controls one part of the local degree update. A stationary degree estimate also requires a bound on additions and control of the transition law over time. The shared-edge fixture exhibits an actual collision between two selections.
-
-### 5.5.4.4 Type-Theoretic Validation via Lean 4 Core {#5.5.4.4}
+### 5.5.4.3 Type-Theoretic Validation via Lean 4 Core {#5.5.4.3}
 
 :::note[**Lean 4 Encoding of Distinct Incident Deletion Bound via Combinatorial Multiplicity and Neighbor Bounds**]
 :::
@@ -4762,7 +4753,7 @@ Type-theoretic certification of the deterministic incident deletion and neighbor
 
 1.  **Model:** Finite directed graphs with bounded total vertex degree, canonical incident triangle lists, and distinct deleted incident edges represent combinatorial collision counting.
 2.  **Certified Claims:** The module certifies the exact combinatorial upper bound on distinct incident edge deletions in terms of active triangle trials together with the directed neighbor-count bounds of at most $\Delta - 1$ for triangles sharing an incident edge in **Distinct Incident Deletion Bound** <Ref id="5.5.4.1" label="§5.5.4.1" />.
-3.  **Scope Boundary:** This Core module certifies the deterministic per-realization multiplicity and neighbor-count bounds; the expected-value deletion inequality is certified separately in **Type-Theoretic Validation via Lean 4 and Mathlib** <Ref id="5.5.4.5" label="§5.5.4.5" />.
+3.  **Scope Boundary:** This Core module certifies the deterministic per-realization multiplicity and neighbor-count bounds; the expected-value deletion inequality is certified separately in **Type-Theoretic Validation via Lean 4 and Mathlib** <Ref id="5.5.4.4" label="§5.5.4.4" />.
 
 ```lean
 import QBD.Ch05.Defs
@@ -4811,8 +4802,7 @@ end QBD.Ch05
 
 The machine-checked proofs establish the deterministic combinatorial upper bound on distinct incident edge deletions and certify the directed neighbor-count bounds of at most $\Delta - 1$ for triangles sharing an incident edge under bounded total vertex degree. Expected-value bounds over random deletion trials are established separately in the companion Mathlib validation. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the combinatorial claims of **Distinct Incident Deletion Bound** <Ref id="5.5.4" label="§5.5.4" />.
 
-
-### 5.5.4.5 Type-Theoretic Validation via Lean 4 and Mathlib {#5.5.4.5}
+### 5.5.4.4 Type-Theoretic Validation via Lean 4 and Mathlib {#5.5.4.4}
 
 :::note[**Lean 4 Encoding of Distinct Incident Deletion Bound via Graph-Derived Multiplicity Expectations**]
 :::
@@ -4993,6 +4983,15 @@ end QBDMathlib.Ch05
 
 The machine-checked proofs derive collision multiplicity directly from the pre-update graph and bound the expected number of distinct incident edge deletions at a vertex from the two incident-edge trial probabilities. Infinite-volume thermodynamic limits remain outside this finite-snapshot expectation certificate. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying the expected-deletion claims of **Distinct Incident Deletion Bound** <Ref id="5.5.4" label="§5.5.4" />.
 
+### 5.5.4.5 Commentary: Multiplicity of Local Deletion Trials {#5.5.4.5}
+
+:::info[**Multiplicity of Local Deletion Trials**]
+:::
+
+Two old triangles can trigger deletion of the same edge. Counting successful trials as distinct deleted edges would count that outcome twice. The corrected estimate divides by the largest possible multiplicity of an edge, which is bounded by the number of possible third vertices in its incident directed triangles.
+
+The lower bound uses only the individual trigger probabilities and uniform choice within each triangle. Independence between different triangles is needed for the particular enumerated product law, while the expectation bound follows from linearity and the pointwise multiplicity inequality. It controls one part of the local degree update. A stationary degree estimate also requires a bound on additions and control of the transition law over time. The shared-edge fixture exhibits an actual collision between two selections.
+
 ---
 
 ### 5.5.5 Lemma: Conditional Scar Saturation Law {#5.5.5}
@@ -5041,16 +5040,7 @@ $$
 
 Q.E.D.
 
-### 5.5.5.2 Commentary: Scalar Closure and Sampled Saturation {#5.5.5.2}
-
-:::info[**Scalar Closure and Sampled Saturation**]
-:::
-
-The stipulated differential equation has a constant relaxation rate and a fixed limiting count. Shifting by the limiting count gives exponential decay of the residual, with its initial value retained in the solution. The result applies to the scalar model for every initial count in its stated domain.
-
-The empirical degree and scar summaries concern finite sampled trajectories. Their apparent relaxation can motivate an effective scalar closure. Deriving its rate or its limiting count from the graph process requires an equation for the change of the scar population and control of the resulting approximation. The exact scalar solution and the empirical time scale describe different aspects of that analysis. In this closure the fitted rate has units of inverse time in the scalar model.
-
-### 5.5.5.3 Type-Theoretic Validation via Lean 4 and Mathlib {#5.5.5.3}
+### 5.5.5.2 Type-Theoretic Validation via Lean 4 and Mathlib {#5.5.5.2}
 
 :::note[**Lean 4 Encoding of Conditional Scar Saturation Law via Scalar Closure Contraction**]
 :::
@@ -5098,6 +5088,15 @@ end QBDMathlib.Ch05
 **Verification Summary:**
 
 The machine-checked proof confirms that the conditional scar density recurrence converges below its closed-form saturation ceiling for every tick under bounded injection and sub-unit retention. Fluctuations beyond the scalar closure remain outside this deterministic bound. The Lean 4 and Mathlib kernel accepts the closed proof term using only standard axioms, certifying the saturation law of **Conditional Scar Saturation Law** <Ref id="5.5.5" label="§5.5.5" />.
+
+### 5.5.5.3 Commentary: Scalar Closure and Sampled Saturation {#5.5.5.3}
+
+:::info[**Scalar Closure and Sampled Saturation**]
+:::
+
+The stipulated differential equation has a constant relaxation rate and a fixed limiting count. Shifting by the limiting count gives exponential decay of the residual, with its initial value retained in the solution. The result applies to the scalar model for every initial count in its stated domain.
+
+The empirical degree and scar summaries concern finite sampled trajectories. Their apparent relaxation can motivate an effective scalar closure. Deriving its rate or its limiting count from the graph process requires an equation for the change of the scar population and control of the resulting approximation. The exact scalar solution and the empirical time scale describe different aspects of that analysis. In this closure the fitted rate has units of inverse time in the scalar model.
 
 ---
 
@@ -5188,18 +5187,7 @@ The constant is independent of the graph size and of the particular one-hop prob
 
 Q.E.D.
 
-### 5.5.6.2 Commentary: Preventing Singularities {#5.5.6.2}
-
-:::info[**Prevention of Geometric Singularities through Bounded Neighborhood Overlap**]
-:::
-
-This bound is the safeguard against geometric pathology. It ensures that the graph does not contain "curvature singularities" where the local geometry becomes infinitely crumpled or torn. In the discrete context, curvature is defined by the overlap of neighborhoods via the Wasserstein distance, a definition that aligns with the Ollivier-Ricci curvature, a discrete analog of Ricci curvature for metric spaces and graphs developed by <Cite id="A.77" label="(Ollivier, 2009)" />. Ollivier demonstrated that this curvature measure captures the essential geometric properties of the space, such as volume growth and spectral gap, and is robust for discrete structures.
-
-The discrete bound $|\kappa(u, v)| \le 2$ holds on every unweighted graph equipped with one-hop transport measures, including exponentially expanding trees that fail metric precompactness. Accordingly, **Uniform Curvature Bound** <Ref id="5.5.6" label="§5.5.6" /> does not by itself guarantee a synthetic continuum lower Ricci curvature bound $\mathrm{CD}(K, N)$ in the optimal-transport sense <Cite id="A.67" label="(Lott & Villani, 2009)" /> <Cite id="A.101" label="(Sturm, 2006)" />, nor does it directly invoke smooth Riemannian precompactness <Cite id="A.23" label="(Cheeger, Colding, & Tian, 1997)" />. Recovering a finite continuum lower Ricci curvature bound $K$ under metric mesh rescaling $a \to 0$ requires the discrete one-hop curvature to satisfy $\kappa(u, v) \ge K a^2 = O(a^2)$, which is a separate dynamical scaling requirement beyond the unweighted $O(1)$ transport diameter bound proved here.
-
-The bound follows from unit edge length, probability normalization and one-hop support. It does not require a hard maximum degree or a claim about the stochastic ensemble's correlation length. Different weighted, directed or nonlocal transport definitions need their own version of the estimate. A uniform curvature bound is one geometric control, but it does not by itself establish metric compactness, Ahlfors regularity, a manifold limit or a Lorentzian signature.
-
-### 5.5.6.3 Type-Theoretic Validation via Lean 4 and Mathlib {#5.5.6.3}
+### 5.5.6.2 Type-Theoretic Validation via Lean 4 and Mathlib {#5.5.6.2}
 
 :::note[**Lean 4 Encoding of Uniform Curvature Bound via Degree-Bounded Ollivier-Ricci Estimates**]
 :::
@@ -5271,6 +5259,17 @@ end QBDMathlib.Ch05
 **Verification Summary:**
 
 The machine-checked proof confirms that uniform vertex-degree bounds enforce uniform two-sided bounds on discrete curvature, ruling out local curvature singularities. Continuum tensor convergence remains outside this discrete curvature module. The Lean 4 and Mathlib kernel accepts the closed proof term using only standard axioms, certifying the curvature bound of **Uniform Curvature Bound** <Ref id="5.5.6" label="§5.5.6" />.
+
+### 5.5.6.3 Commentary: Preventing Singularities {#5.5.6.3}
+
+:::info[**Prevention of Geometric Singularities through Bounded Neighborhood Overlap**]
+:::
+
+This bound is the safeguard against geometric pathology. It ensures that the graph does not contain "curvature singularities" where the local geometry becomes infinitely crumpled or torn. In the discrete context, curvature is defined by the overlap of neighborhoods via the Wasserstein distance, a definition that aligns with the Ollivier-Ricci curvature, a discrete analog of Ricci curvature for metric spaces and graphs developed by <Cite id="A.77" label="(Ollivier, 2009)" />. Ollivier demonstrated that this curvature measure captures the essential geometric properties of the space, such as volume growth and spectral gap, and is robust for discrete structures.
+
+The discrete bound $|\kappa(u, v)| \le 2$ holds on every unweighted graph equipped with one-hop transport measures, including exponentially expanding trees that fail metric precompactness. Accordingly, **Uniform Curvature Bound** <Ref id="5.5.6" label="§5.5.6" /> does not by itself guarantee a synthetic continuum lower Ricci curvature bound $\mathrm{CD}(K, N)$ in the optimal-transport sense <Cite id="A.67" label="(Lott & Villani, 2009)" /> <Cite id="A.101" label="(Sturm, 2006)" />, nor does it directly invoke smooth Riemannian precompactness <Cite id="A.23" label="(Cheeger, Colding, & Tian, 1997)" />. Recovering a finite continuum lower Ricci curvature bound $K$ under metric mesh rescaling $a \to 0$ requires the discrete one-hop curvature to satisfy $\kappa(u, v) \ge K a^2 = O(a^2)$, which is a separate dynamical scaling requirement beyond the unweighted $O(1)$ transport diameter bound proved here.
+
+The bound follows from unit edge length, probability normalization and one-hop support. It does not require a hard maximum degree or a claim about the stochastic ensemble's correlation length. Different weighted, directed or nonlocal transport definitions need their own version of the estimate. A uniform curvature bound is one geometric control, but it does not by itself establish metric compactness, Ahlfors regularity, a manifold limit or a Lorentzian signature.
 
 ---
 
@@ -5383,16 +5382,7 @@ $$
 
 Q.E.D.
 
-### 5.5.7.4 Commentary: Self-Averaging Homogeneity {#5.5.7.4}
-
-:::info[**Covariance Summability and Ensemble Hypotheses**]
-:::
-
-Pointwise covariance decay can yield a summable covariance row when its rate dominates the number of vertices at each distance. This involves both the pairwise covariance estimate and the shell growth of the support. The variance bound uses the resulting row sum directly, so it applies whenever a uniform bound on that sum is established.
-
-Chebyshev concentration controls the random average relative to its own mean. The proof therefore gives convergence in probability of a centered quantity. A deterministic limiting average also requires convergence of the means. Deriving a spatial continuum field from the graph ensemble involves an additional choice of observables, rescaling, and a mode of convergence for their joint fluctuations. The covariance sum includes the diagonal terms, which are the individual variances.
-
-### 5.5.7.5 Type-Theoretic Validation via Lean 4 and Mathlib {#5.5.7.5}
+### 5.5.7.4 Type-Theoretic Validation via Lean 4 and Mathlib {#5.5.7.4}
 
 :::note[**Lean 4 Encoding of Correlation Decay and Controlled Fluctuations via Chebyshev Concentration**]
 :::
@@ -5482,6 +5472,15 @@ end QBDMathlib.Ch05
 
 The machine-checked proofs establish covariance decay, bound the variance of spatial averages, and certify Chebyshev tail suppression and convergence in probability to the spatial mean. Almost-sure convergence remains outside this second-moment certificate. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying the fluctuation bounds of **Correlation Decay** <Ref id="5.5.7" label="§5.5.7" />.
 
+### 5.5.7.5 Commentary: Self-Averaging Homogeneity {#5.5.7.5}
+
+:::info[**Covariance Summability and Ensemble Hypotheses**]
+:::
+
+Pointwise covariance decay can yield a summable covariance row when its rate dominates the number of vertices at each distance. This involves both the pairwise covariance estimate and the shell growth of the support. The variance bound uses the resulting row sum directly, so it applies whenever a uniform bound on that sum is established.
+
+Chebyshev concentration controls the random average relative to its own mean. The proof therefore gives convergence in probability of a centered quantity. A deterministic limiting average also requires convergence of the means. Deriving a spatial continuum field from the graph ensemble involves an additional choice of observables, rescaling, and a mode of convergence for their joint fluctuations. The covariance sum includes the diagonal terms, which are the individual variances.
+
 ---
 
 ### 5.5.8 Lemma: Long-Cycle Tail {#5.5.8}
@@ -5518,16 +5517,7 @@ For $L\ge(1+\epsilon)\log N/(-\log(Dp))$, this is at most $N^{-\epsilon}/(1-Dp)$
 
 Q.E.D.
 
-### 5.5.8.2 Commentary: Vanishing of Non-Locality {#5.5.8.2}
-
-:::info[**Joint Cycle Probabilities and Candidate Supports**]
-:::
-
-The long-cycle estimate starts from a fixed candidate support that includes all possible edges. Counting cycles in a single realized graph would mix the combinatorial enumeration with the random event whose probability is being bounded. The support count allows a union bound over a predetermined finite family of candidate perimeters.
-
-The other input is a bound on the joint event that every edge of a particular cycle is present. Its strength depends on the distribution of the graph. Edge frequencies measured separately can leave correlations along cycles uncontrolled. An ensemble derivation must therefore establish a suitable conditional product bound or some other joint estimate before the support count yields a probabilistic conclusion. Rotating the starting point of a directed cycle does not create a new candidate in the count.
-
-### 5.5.8.3 Type-Theoretic Validation via Lean 4 and Mathlib {#5.5.8.3}
+### 5.5.8.2 Type-Theoretic Validation via Lean 4 and Mathlib {#5.5.8.2}
 
 :::note[**Lean 4 Encoding of Long-Cycle Tail via Outdegree Walk Counting and Exponential Suppression**]
 :::
@@ -5648,6 +5638,15 @@ end QBDMathlib.Ch05
 
 The machine-checked proofs derive rooted directed walk and simple-cycle count bounds directly from maximum outdegree $D$ and bound the expected number of long non-local cycles by an exponentially decaying geometric tail under per-cycle probability hypotheses. Critical percolation exponents remain outside this subcritical tail module. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying the tail bounds of **Long-Cycle Tail** <Ref id="5.5.8" label="§5.5.8" />.
 
+### 5.5.8.3 Commentary: Vanishing of Non-Locality {#5.5.8.3}
+
+:::info[**Joint Cycle Probabilities and Candidate Supports**]
+:::
+
+The long-cycle estimate starts from a fixed candidate support that includes all possible edges. Counting cycles in a single realized graph would mix the combinatorial enumeration with the random event whose probability is being bounded. The support count allows a union bound over a predetermined finite family of candidate perimeters.
+
+The other input is a bound on the joint event that every edge of a particular cycle is present. Its strength depends on the distribution of the graph. Edge frequencies measured separately can leave correlations along cycles uncontrolled. An ensemble derivation must therefore establish a suitable conditional product bound or some other joint estimate before the support count yields a probabilistic conclusion. Rotating the starting point of a directed cycle does not create a new candidate in the count.
+
 ---
 
 ### 5.5.9 Lemma: Conditional Ball Growth {#5.5.9}
@@ -5695,81 +5694,7 @@ $$
 
 Q.E.D.
 
-### 5.5.9.2 Commentary: Dimensionality of Spacetime {#5.5.9.2}
-
-:::info[**Infrared Quartic Marginality and Discrete Ball Growth**]
-:::
-
-The renormalization-group argument motivates the four-dimensional specialization through the canonical scaling of a scalar effective action. The homogeneous cycle-density drift gives the local reaction term of a proposed continuum description (**Macroscopic Evolution** <Ref id="5.2.2" label="§5.2.2" />). A reaction-diffusion model would also specify spatial transport and noise. The following power counting concerns the static scalar action under the hypothesis that it describes the relevant infrared sector <Cite id="A.113" label="(Wilson, 1975)" />.
-
-The power counting isolates the gradient and quartic terms of a scalar field in $d$ effective dimensions. The gradient term gives the Gaussian normalization that fixes how the field amplitude changes with length. The quartic term measures the interaction strength relative to that normalization.
-
-$$
-S_\nabla[\phi]=\frac12\int |\nabla\phi|^2\,\mathrm d^d x,\qquad
-S_4[\phi]=\frac{\lambda_4}{4!}\int \phi^4\,\mathrm d^d x.
-$$
-
-Let $b>1$, put $x=bx'$, and write $\phi(bx')=b^{-\Delta_\phi}\phi'(x')$. The volume element gains a factor $b^d$. The gradient gains one inverse power of $b$ from differentiation and a factor $b^{-\Delta_\phi}$ from the field. Squaring the gradient doubles the combined exponent. The field dimension follows by fixing the gradient coefficient.
-
-$$
-\begin{aligned}
-S_\nabla[\phi]
-&=\frac12\int b^d b^{-2-2\Delta_\phi}|\nabla'\phi'|^2\,\mathrm d^d x'\\
-&=\frac12 b^{d-2-2\Delta_\phi}\int|\nabla'\phi'|^2\,\mathrm d^d x',\\
-d-2-2\Delta_\phi&=0,\qquad
-\Delta_\phi=\frac{d-2}{2}.
-\end{aligned}
-$$
-
-The quartic term contains four powers of the rescaled field and receives the same volume factor as the gradient term. It carries no derivatives. Combining the field and volume factors gives the canonical coupling at scale $b$, and differentiation with respect to the logarithm of that scale gives its linear flow.
-
-$$
-\begin{aligned}
-S_4[\phi]
-&=\frac{\lambda_4}{4!}\int b^d b^{-4\Delta_\phi}(\phi')^4\,\mathrm d^d x'
-=\frac{\lambda_4(b)}{4!}\int(\phi')^4\,\mathrm d^d x',\\
-\lambda_4(b)&=b^{d-4\Delta_\phi}\lambda_4(1)
-=b^{d-2(d-2)}\lambda_4(1)
-=b^{4-d}\lambda_4(1),\\
-\frac{\mathrm d\lambda_4(b)}{\mathrm d\log b}\bigg|_{\text{canonical}}
-&=(4-d)\lambda_4(b).
-\end{aligned}
-$$
-
-The canonical quartic perturbation grows under length rescaling for $d<4$, decays for $d>4$, and is marginal at $d_c=4$. The nonlinear flow determines the behavior of the marginal coupling for a specified effective theory. To use this calculation for QBD, the continuum description must identify the infrared action, establish which scaling the ensemble realizes, and relate that scaling to graph-ball volumes. The resulting four-dimensional interpretation is the infrared scaling hypothesis.
-
-The finite-scale spectral picture concerns diffusion on the discrete substrate. Its tree-like values near $d_s=1$ and the reported active-foam range $d_s\approx 2.1\text{--}2.6$ concern a different observable and scale from the proposed infrared quartic growth. Such a separation of scales motivates testing a dimension flow <Cite id="A.22" label="(Carlip, 2009)" />. The return-probability criterion is developed separately (**Spectral Dimension Convergence** <Ref id="18.3.5" label="§18.3.5" />).
-
-Two-sided growth bounds compare rescaled counting mass with a power of the metric radius. The exponent in the statement is supplied by the discrete growth premise. Passing from integer radii to rescaled radii only changes the constants, because a radius at least one lattice step can be rounded down by at most a factor of two.
-
-Uniform bounds on total mass and diameter allow the small-ball estimates to be used for compactness. The lower estimate bounds the number of disjoint balls at a fixed radius, while the upper estimate later constrains the Hausdorff dimension of a measured limit. Whether the active graph ensemble satisfies these growth premises requires estimates on the ensemble itself. The rescaled metric and counting mass use the same mesh scale. For the four-dimensional specialization, the discrete premise is $c m^4\le |B_m(x)|\le C m^4$. At $j=\lfloor r/a\rfloor$, the radius calculation gives $r/2\le aj\le r$, so the rescaled mass satisfies
-
-$$
-c(r/2)^4
-\le c(aj)^4
-\le \mu(\overline B_r^{\,\mathrm{scaled}}(x))
-\le C(aj)^4
-\le C r^4,
-\qquad c(r/2)^4=2^{-4}c r^4 .
-$$
-
-This specialization supplies the rescaling step for the growth premise used in **Combinatorial Reifenberg Flatness** <Ref id="11.2.8" label="§11.2.8" />. The proposed shell mechanism is developed in **Ahlfors Regularity Bounds** <Ref id="18.3.4" label="§18.3.4" />. If the discrete shells $S_j=B_j(x)\setminus B_{j-1}(x)$ obey uniform bounds $c_s j^3\le |S_j|\le C_s j^3$, summing their counts supplies the fourth-power input. The sum follows by telescoping the squared triangular numbers.
-
-$$
-\begin{aligned}
-\left(\frac{j(j+1)}2\right)^2-\left(\frac{(j-1)j}2\right)^2
-&=\frac{j^2}{4}\bigl((j+1)^2-(j-1)^2\bigr)=j^3,\\
-\sum_{j=1}^m j^3&=\frac{m^2(m+1)^2}{4},\\
-\frac{c_s}{4}m^4
-&\le 1+c_s\frac{m^2(m+1)^2}{4}
-\le 1+\sum_{j=1}^m|S_j|\\
-&=|B_m(x)|
-\le 1+C_s\frac{m^2(m+1)^2}{4}
-\le (1+C_s)m^4\qquad(m\ge1).
-\end{aligned}
-$$
-
-### 5.5.9.3 Type-Theoretic Validation via Lean 4 and Mathlib {#5.5.9.3}
+### 5.5.9.2 Type-Theoretic Validation via Lean 4 and Mathlib {#5.5.9.2}
 
 :::note[**Lean 4 Encoding of Conditional Ball Growth via Rescaled Power-Law Envelopes**]
 :::
@@ -5910,6 +5835,80 @@ end QBDMathlib.Ch05
 
 The machine-checked proofs confirm that two-sided power-law ball-growth bounds survive spatial rescaling and pass cleanly to the continuum limit envelope. Microscopic derivation of the discrete ball counts remains outside this scaling-limit module. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying the ball-growth claims of **Conditional Ball Growth** <Ref id="5.5.9" label="§5.5.9" />.
 
+### 5.5.9.3 Commentary: Dimensionality of Spacetime {#5.5.9.3}
+
+:::info[**Infrared Quartic Marginality and Discrete Ball Growth**]
+:::
+
+The renormalization-group argument motivates the four-dimensional specialization through the canonical scaling of a scalar effective action. The homogeneous cycle-density drift gives the local reaction term of a proposed continuum description (**Macroscopic Evolution** <Ref id="5.2.2" label="§5.2.2" />). A reaction-diffusion model would also specify spatial transport and noise. The following power counting concerns the static scalar action under the hypothesis that it describes the relevant infrared sector <Cite id="A.113" label="(Wilson, 1975)" />.
+
+The power counting isolates the gradient and quartic terms of a scalar field in $d$ effective dimensions. The gradient term gives the Gaussian normalization that fixes how the field amplitude changes with length. The quartic term measures the interaction strength relative to that normalization.
+
+$$
+S_\nabla[\phi]=\frac12\int |\nabla\phi|^2\,\mathrm d^d x,\qquad
+S_4[\phi]=\frac{\lambda_4}{4!}\int \phi^4\,\mathrm d^d x.
+$$
+
+Let $b>1$, put $x=bx'$, and write $\phi(bx')=b^{-\Delta_\phi}\phi'(x')$. The volume element gains a factor $b^d$. The gradient gains one inverse power of $b$ from differentiation and a factor $b^{-\Delta_\phi}$ from the field. Squaring the gradient doubles the combined exponent. The field dimension follows by fixing the gradient coefficient.
+
+$$
+\begin{aligned}
+S_\nabla[\phi]
+&=\frac12\int b^d b^{-2-2\Delta_\phi}|\nabla'\phi'|^2\,\mathrm d^d x'\\
+&=\frac12 b^{d-2-2\Delta_\phi}\int|\nabla'\phi'|^2\,\mathrm d^d x',\\
+d-2-2\Delta_\phi&=0,\qquad
+\Delta_\phi=\frac{d-2}{2}.
+\end{aligned}
+$$
+
+The quartic term contains four powers of the rescaled field and receives the same volume factor as the gradient term. It carries no derivatives. Combining the field and volume factors gives the canonical coupling at scale $b$, and differentiation with respect to the logarithm of that scale gives its linear flow.
+
+$$
+\begin{aligned}
+S_4[\phi]
+&=\frac{\lambda_4}{4!}\int b^d b^{-4\Delta_\phi}(\phi')^4\,\mathrm d^d x'
+=\frac{\lambda_4(b)}{4!}\int(\phi')^4\,\mathrm d^d x',\\
+\lambda_4(b)&=b^{d-4\Delta_\phi}\lambda_4(1)
+=b^{d-2(d-2)}\lambda_4(1)
+=b^{4-d}\lambda_4(1),\\
+\frac{\mathrm d\lambda_4(b)}{\mathrm d\log b}\bigg|_{\text{canonical}}
+&=(4-d)\lambda_4(b).
+\end{aligned}
+$$
+
+The canonical quartic perturbation grows under length rescaling for $d<4$, decays for $d>4$, and is marginal at $d_c=4$. The nonlinear flow determines the behavior of the marginal coupling for a specified effective theory. To use this calculation for QBD, the continuum description must identify the infrared action, establish which scaling the ensemble realizes, and relate that scaling to graph-ball volumes. The resulting four-dimensional interpretation is the infrared scaling hypothesis.
+
+The finite-scale spectral picture concerns diffusion on the discrete substrate. Its tree-like values near $d_s=1$ and the reported active-foam range $d_s\approx 2.1\text{--}2.6$ concern a different observable and scale from the proposed infrared quartic growth. Such a separation of scales motivates testing a dimension flow <Cite id="A.22" label="(Carlip, 2009)" />. The return-probability criterion is developed separately (**Spectral Dimension Convergence** <Ref id="18.3.5" label="§18.3.5" />).
+
+Two-sided growth bounds compare rescaled counting mass with a power of the metric radius. The exponent in the statement is supplied by the discrete growth premise. Passing from integer radii to rescaled radii only changes the constants, because a radius at least one lattice step can be rounded down by at most a factor of two.
+
+Uniform bounds on total mass and diameter allow the small-ball estimates to be used for compactness. The lower estimate bounds the number of disjoint balls at a fixed radius, while the upper estimate later constrains the Hausdorff dimension of a measured limit. Whether the active graph ensemble satisfies these growth premises requires estimates on the ensemble itself. The rescaled metric and counting mass use the same mesh scale. For the four-dimensional specialization, the discrete premise is $c m^4\le |B_m(x)|\le C m^4$. At $j=\lfloor r/a\rfloor$, the radius calculation gives $r/2\le aj\le r$, so the rescaled mass satisfies
+
+$$
+c(r/2)^4
+\le c(aj)^4
+\le \mu(\overline B_r^{\,\mathrm{scaled}}(x))
+\le C(aj)^4
+\le C r^4,
+\qquad c(r/2)^4=2^{-4}c r^4 .
+$$
+
+This specialization supplies the rescaling step for the growth premise used in **Combinatorial Reifenberg Flatness** <Ref id="11.2.8" label="§11.2.8" />. The proposed shell mechanism is developed in **Ahlfors Regularity Bounds** <Ref id="18.3.4" label="§18.3.4" />. If the discrete shells $S_j=B_j(x)\setminus B_{j-1}(x)$ obey uniform bounds $c_s j^3\le |S_j|\le C_s j^3$, summing their counts supplies the fourth-power input. The sum follows by telescoping the squared triangular numbers.
+
+$$
+\begin{aligned}
+\left(\frac{j(j+1)}2\right)^2-\left(\frac{(j-1)j}2\right)^2
+&=\frac{j^2}{4}\bigl((j+1)^2-(j-1)^2\bigr)=j^3,\\
+\sum_{j=1}^m j^3&=\frac{m^2(m+1)^2}{4},\\
+\frac{c_s}{4}m^4
+&\le 1+c_s\frac{m^2(m+1)^2}{4}
+\le 1+\sum_{j=1}^m|S_j|\\
+&=|B_m(x)|
+\le 1+C_s\frac{m^2(m+1)^2}{4}
+\le (1+C_s)m^4\qquad(m\ge1).
+\end{aligned}
+$$
+
 ---
 
 ### 5.5.10 Lemma: Iid Diamond Count Concentration {#5.5.10}
@@ -5980,16 +5979,7 @@ $$
 
 Q.E.D.
 
-### 5.5.10.2 Commentary: Causal Diamond Metric {#5.5.10.2}
-
-:::info[**Iid Volume Estimation and Lorentzian Reconstruction**]
-:::
-
-A fixed diamond has a deterministic volume and uses every sampled point as a trial. A diamond whose endpoints are sampled uses a conditional law. Once the two endpoint locations are fixed, the remaining points still have the original independent law, and the endpoints are excluded from the open interval count.
-
-The two normalizations follow from these trial counts, with exponential relative-error control supplied by the two-sided binomial Bernstein bound <Cite id="A.16" label="(Bernstein, 1924)" />. They describe a sprinkling experiment on a space where a volume measure is already given. A QBD reconstruction must supply a relationship between its graph order intervals and the proposed continuum volumes, along with a convergence regime. The Myrheim-Meyer dimension estimator <Cite id="A.76" label="(Myrheim, 1978)" /> <Cite id="A.73" label="(Meyer, 1988)" /> in the calculation illustrates a separate statistic for interval data. The volume threshold excludes intervals whose expected count is too small for relative concentration. The downstream order and volume question is developed in **Causal Isomorphism** <Ref id="14.2.4" label="§14.2.4" />. The corresponding null boundary is treated in **Coincidence of Null Cones** <Ref id="14.2.5" label="§14.2.5" />.
-
-### 5.5.10.3 Calculation: Myrheim-Meyer Dimension Estimator {#5.5.10.3}
+### 5.5.10.2 Calculation: Myrheim-Meyer Dimension Estimator {#5.5.10.2}
 
 :::note[**Numerical Inversion via a Prescribed Dimension Calibration**]
 :::
@@ -6044,7 +6034,7 @@ Synthetic statistic 0.0501: estimated dimension 3.9976
 
 The inversion confirms the prescribed calibration at dimension four, while the nearby synthetic input illustrates sensitivity to the statistic.
 
-### 5.5.10.4 Type-Theoretic Validation via Lean 4 and Mathlib {#5.5.10.4}
+### 5.5.10.3 Type-Theoretic Validation via Lean 4 and Mathlib {#5.5.10.3}
 
 :::note[**Lean 4 Encoding of Iid Diamond Count Concentration via Binomial and Bernstein Inequalities**]
 :::
@@ -6250,6 +6240,15 @@ end QBDMathlib.Ch05
 **Verification Summary:**
 
 The machine-checked proofs certify exact iid binomial statistics and derive exponential Bernstein concentration bounds for empirical causal-diamond counts. Conditional reduction from sampled endpoints to iid hits remains an explicit input premise. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying the concentration bounds of **Iid Diamond Count Concentration** <Ref id="5.5.10" label="§5.5.10" />.
+
+### 5.5.10.4 Commentary: Causal Diamond Metric {#5.5.10.4}
+
+:::info[**Iid Volume Estimation and Lorentzian Reconstruction**]
+:::
+
+A fixed diamond has a deterministic volume and uses every sampled point as a trial. A diamond whose endpoints are sampled uses a conditional law. Once the two endpoint locations are fixed, the remaining points still have the original independent law, and the endpoints are excluded from the open interval count.
+
+The two normalizations follow from these trial counts, with exponential relative-error control supplied by the two-sided binomial Bernstein bound <Cite id="A.16" label="(Bernstein, 1924)" />. They describe a sprinkling experiment on a space where a volume measure is already given. A QBD reconstruction must supply a relationship between its graph order intervals and the proposed continuum volumes, along with a convergence regime. The Myrheim-Meyer dimension estimator <Cite id="A.76" label="(Myrheim, 1978)" /> <Cite id="A.73" label="(Meyer, 1988)" /> in the calculation illustrates a separate statistic for interval data. The volume threshold excludes intervals whose expected count is too small for relative concentration. The downstream order and volume question is developed in **Causal Isomorphism** <Ref id="14.2.4" label="§14.2.4" />. The corresponding null boundary is treated in **Coincidence of Null Cones** <Ref id="14.2.5" label="§14.2.5" />.
 
 ---
 
@@ -6660,7 +6659,7 @@ With the equilibrium closures, phase-space diagnostics, and conditional geometri
 | $A$ | Exponential covariance decay prefactor | [§5.5.7](/monograph/rules/equilibrium/5.5/#5.5.7) |
 | $L$ | Minimum simple cycle length scale | [§5.5.8](/monograph/rules/equilibrium/5.5/#5.5.8) |
 | $B_m(x)$ | Volume of geodesic ball of radius $m$ centered at $x$ | [§5.5.9](/monograph/rules/equilibrium/5.5/#5.5.9) |
-| $d_c$ | Upper critical dimension ($d_c=4$) | [§5.5.9.2](/monograph/rules/equilibrium/5.5/#5.5.9.2) |
+| $d_c$ | Upper critical dimension ($d_c=4$) | [§5.5.9.3](/monograph/rules/equilibrium/5.5/#5.5.9.3) |
 
 \newpage
 # References
@@ -6812,7 +6811,7 @@ Chapter 5 contrasts the unrescaled one-hop discrete Ollivier-Ricci bound with sy
 Meyer derives the exact gamma-function relation between the expected fraction of causally related pairs in an Alexandrov interval of d-dimensional Minkowski space and the spacetime dimension d, establishing the Myrheim-Meyer dimension estimator for causal sets.
 
 **Relevance to QBD:**
-Chapter 5 numerically inverts the Myrheim-Meyer gamma calibration in Section 5.5.10.3 to illustrate causal-diamond dimension estimation alongside its iid binomial concentration proof.
+Chapter 5 numerically inverts the Myrheim-Meyer gamma calibration in Section 5.5.10.2 to illustrate causal-diamond dimension estimation alongside its iid binomial concentration proof.
 
 ---
 
@@ -6826,7 +6825,7 @@ Chapter 5 numerically inverts the Myrheim-Meyer gamma calibration in Section 5.5
 Myrheim proposes modeling spacetime as a discrete partially ordered set and introduces a statistical dimension estimator based on the ordering fraction inside causal intervals.
 
 **Relevance to QBD:**
-Chapter 5 cites Myrheim's causal-interval dimension calibration in Section 5.5.10.3 to contextualize causal-diamond statistics and separate synthetic calibration checks from microscopic reconstruction.
+Chapter 5 cites Myrheim's causal-interval dimension calibration in Section 5.5.10.2 to contextualize causal-diamond statistics and separate synthetic calibration checks from microscopic reconstruction.
 
 ---
 
@@ -6908,7 +6907,7 @@ Chapter 5 proves and machine-checks the finite Pinsker inequality in Section 5.1
 Sturm independently formulates the curvature-dimension condition CD(K, infinity) for metric measure spaces using optimal transport and L2-Wasserstein geometry, establishing stability under measured convergence.
 
 **Relevance to QBD:**
-Chapter 5 cites Sturm alongside Lott and Villani in Section 5.5.6.2 to distinguish unrescaled O(1) discrete graph curvature bounds from synthetic continuum Ricci curvature lower bounds.
+Chapter 5 cites Sturm alongside Lott and Villani in Section 5.5.6.3 to distinguish unrescaled O(1) discrete graph curvature bounds from synthetic continuum Ricci curvature lower bounds.
 
 ---
 

@@ -138,22 +138,7 @@ The **Undirected Shortest-Path Metric** $\bar{d}: V \times V \to \mathbb{N} \cup
 
 These axioms ensure that $\bar{d}$ defines a valid metric structure on the vertex set $V$, enabling its use as the cost function in optimal transport computations.
 
-### 11.1.2.1 Commentary: Metric Symmetry for Transport Well-Posedness {#11.1.2.1}
-
-:::info[**Justification of Undirected Distance for Transport Costs via Avoidance of Infinite Penalties**]
-:::
-
-The selection of the undirected shortest-path metric $\bar{d}$ as the cost function for curvature transport is not a simplification but a mathematical necessity. In a strictly causal graph, directed paths often do not exist between spacelike separated events, nor do they exist from future to past. If the transport cost were defined by the directed distance $d_{\text{dir}}(u, v)$, the distance between causally disconnected points would be infinite.
-
-> **Postulate of Metric-Measure Separation**: The geometry of a causal graph is specified by a metric-measure space tuple $(V, \bar{d}, \{\mu_u\})$, where metric geodesic distance is governed by the symmetrized metric $\bar{d}$ (guaranteeing $W_1 < \infty$), while causal directionality is encoded exclusively in the asymmetric probability measures $\mu_u$.
-
-This infinite distance would render the Wasserstein transport problem ill-posed. Specifically, any attempt to transport probability mass "backwards" in time (which is necessary to compare the neighborhoods of two adjacent points $u$ and $v$) would incur an infinite cost, causing the transport distance $W_1$ to diverge and the curvature $K = 1 - W_1$ to become undefined. By adopting the undirected metric $\bar{d}$, we ensure that the distance between any two connected nodes in the underlying structure is finite. As derived in **Strict Locality** <Ref id="5.5.2" label="§5.5.2" />, the rewrite rule restricts direct links to 2-paths, ensuring that local transport costs remain strictly bounded. This symmetrization treats the graph as a metric space first, allowing for a well-defined geometry, while relegating the causal information to the *measure* $\mu$ rather than the *metric* $d$.
-
-Crucially, this choice does not erase causality. As established in the subsequent sections, the "Lazy Causal Measure" reintroduces the arrow of time by weighting the transport problem asymmetrically. The undirected metric provides the "road network" (which allows two-way traffic for the sake of measuring distance), while the probability measure provides the "traffic flow" (which is strictly one-way). This separation of concerns allows us to utilize the robust machinery of Riemannian geometry (which assumes a symmetric metric) while modeling a Lorentzian spacetime (which possesses a directed causal structure). The undirected metric satisfies the triangle inequality and symmetry axioms required for the Wasserstein distance to function as a true metric on the space of probability distributions, providing a stable foundation for the derivation of the field equations.
-
-**Note on Uniformity:** The spatial reference law assigns equal mass to each vertex. This choice fixes the reference counting law without a uniformity conclusion about the dynamical ensemble. Two-sided ball growth is an additional premise controlling the mass of rescaled balls (**Conditional Ball Growth** <Ref id="5.5.9" label="§5.5.9" />).
-
-### 11.1.2.2 Diagram: GHW Metric Components {#11.1.2.2}
+### 11.1.2.1 Diagram: GHW Metric Components {#11.1.2.1}
 
 :::note[**Visualization of Metric Convergence Components as a Composition of Geometric Alignment and Mass Transport**]
 :::
@@ -181,6 +166,21 @@ THE GHW METRIC COMPONENTS
          
       TOTAL METRIC: d_GHW = d_GH + W_1
 ```
+
+### 11.1.2.2 Commentary: Metric Symmetry for Transport Well-Posedness {#11.1.2.2}
+
+:::info[**Justification of Undirected Distance for Transport Costs via Avoidance of Infinite Penalties**]
+:::
+
+The selection of the undirected shortest-path metric $\bar{d}$ as the cost function for curvature transport is not a simplification but a mathematical necessity. In a strictly causal graph, directed paths often do not exist between spacelike separated events, nor do they exist from future to past. If the transport cost were defined by the directed distance $d_{\text{dir}}(u, v)$, the distance between causally disconnected points would be infinite.
+
+> **Postulate of Metric-Measure Separation**: The geometry of a causal graph is specified by a metric-measure space tuple $(V, \bar{d}, \{\mu_u\})$, where metric geodesic distance is governed by the symmetrized metric $\bar{d}$ (guaranteeing $W_1 < \infty$), while causal directionality is encoded exclusively in the asymmetric probability measures $\mu_u$.
+
+This infinite distance would render the Wasserstein transport problem ill-posed. Specifically, any attempt to transport probability mass "backwards" in time (which is necessary to compare the neighborhoods of two adjacent points $u$ and $v$) would incur an infinite cost, causing the transport distance $W_1$ to diverge and the curvature $K = 1 - W_1$ to become undefined. By adopting the undirected metric $\bar{d}$, we ensure that the distance between any two connected nodes in the underlying structure is finite. As derived in **Strict Locality** <Ref id="5.5.2" label="§5.5.2" />, the rewrite rule restricts direct links to 2-paths, ensuring that local transport costs remain strictly bounded. This symmetrization treats the graph as a metric space first, allowing for a well-defined geometry, while relegating the causal information to the *measure* $\mu$ rather than the *metric* $d$.
+
+Crucially, this choice does not erase causality. As established in the subsequent sections, the "Lazy Causal Measure" reintroduces the arrow of time by weighting the transport problem asymmetrically. The undirected metric provides the "road network" (which allows two-way traffic for the sake of measuring distance), while the probability measure provides the "traffic flow" (which is strictly one-way). This separation of concerns allows us to utilize the robust machinery of Riemannian geometry (which assumes a symmetric metric) while modeling a Lorentzian spacetime (which possesses a directed causal structure). The undirected metric satisfies the triangle inequality and symmetry axioms required for the Wasserstein distance to function as a true metric on the space of probability distributions, providing a stable foundation for the derivation of the field equations.
+
+**Note on Uniformity:** The spatial reference law assigns equal mass to each vertex. This choice fixes the reference counting law without a uniformity conclusion about the dynamical ensemble. Two-sided ball growth is an additional premise controlling the mass of rescaled balls (**Conditional Ball Growth** <Ref id="5.5.9" label="§5.5.9" />).
 
 ---
 
@@ -238,20 +238,7 @@ If a neighborhood is empty, its allocated mass $\beta$ is reassigned to the vert
 * If $N^-(u) = \emptyset$, $\mu_u(u) \leftarrow \alpha + \beta$.
 * If both are empty, $\mu_u(u) = 1$.
 
-### 11.2.1.1 Commentary: "Tilt" of Time {#11.2.1.1}
-
-:::info[**Justification of the Measure Parameters via Causal Symmetry**]
-:::
-
-Standard Ollivier-Ricci curvature is typically defined on undirected graphs using a measure distributed uniformly over immediate neighbors. In a directed causal graph, however, such a definition fails to capture the arrow of time. A measure that only looks "forward" (at children) or "backward" (at parents) would result in infinite transport distances when calculating curvature between causally connected nodes, as the supports of $\mu_u$ and $\mu_v$ might become disjoint.
-
-The **Lazy Causal Measure** solves this by enforcing a "Causal Triality": the geometry at $u$ is the superposition of where it came from ($N^-$), where it is ($u$), and where it is going ($N^+$).
-* **$\alpha = 1/3$ (The Present):** Concentrates mass $\alpha$ at the central vertex $u$, ensuring that the measures of adjacent nodes always overlap at least partially (via the lazy component), guaranteeing finite transport cost.
-* **$\beta = 1/3$ (Past/Future):** Distributes the remaining mass equally among past neighbors ($x, y \in N^-(u)$, each receiving $\beta / |N^-(u)|$) and future neighbors ($z, w \in N^+(u)$, each receiving $\beta / |N^+(u)|$). This balances past causal influences, the present state, and future potential, maintaining probabilistic normalization ($\sum \mu_u = \alpha + 2\beta = 1$) while ensuring the geometry reflects the directed flow of information.
-
-The resulting measure acts as a "probe" that is "tilted" along the time orientation of the edges. When we compute the transport from $\mu_u$ to $\mu_v$, we are measuring how easily the entire causal history and future potential of $u$ can be mapped onto that of $v$.
-
-### 11.2.1.2 Diagram: Measure Distribution {#11.2.1.2}
+### 11.2.1.1 Diagram: Measure Distribution {#11.2.1.1}
 
 :::note[**Depiction via Mass Distribution across Temporal Neighborhoods**]
 :::
@@ -290,6 +277,19 @@ TIME FLOW (t)
 ---------------------------------------------------------
 ```
 
+### 11.2.1.2 Commentary: "Tilt" of Time {#11.2.1.2}
+
+:::info[**Justification of the Measure Parameters via Causal Symmetry**]
+:::
+
+Standard Ollivier-Ricci curvature is typically defined on undirected graphs using a measure distributed uniformly over immediate neighbors. In a directed causal graph, however, such a definition fails to capture the arrow of time. A measure that only looks "forward" (at children) or "backward" (at parents) would result in infinite transport distances when calculating curvature between causally connected nodes, as the supports of $\mu_u$ and $\mu_v$ might become disjoint.
+
+The **Lazy Causal Measure** solves this by enforcing a "Causal Triality": the geometry at $u$ is the superposition of where it came from ($N^-$), where it is ($u$), and where it is going ($N^+$).
+* **$\alpha = 1/3$ (The Present):** Concentrates mass $\alpha$ at the central vertex $u$, ensuring that the measures of adjacent nodes always overlap at least partially (via the lazy component), guaranteeing finite transport cost.
+* **$\beta = 1/3$ (Past/Future):** Distributes the remaining mass equally among past neighbors ($x, y \in N^-(u)$, each receiving $\beta / |N^-(u)|$) and future neighbors ($z, w \in N^+(u)$, each receiving $\beta / |N^+(u)|$). This balances past causal influences, the present state, and future potential, maintaining probabilistic normalization ($\sum \mu_u = \alpha + 2\beta = 1$) while ensuring the geometry reflects the directed flow of information.
+
+The resulting measure acts as a "probe" that is "tilted" along the time orientation of the edges. When we compute the transport from $\mu_u$ to $\mu_v$, we are measuring how easily the entire causal history and future potential of $u$ can be mapped onto that of $v$.
+
 ---
 
 ### 11.2.2 Definition: Causal Ollivier-Ricci Curvature {#11.2.2}
@@ -317,19 +317,7 @@ $$
 
 where $\Pi(\mu_u, \mu_v)$ is the set of all transport couplings $\pi: V \times V \to [0,1]$ satisfying the marginal constraints $\sum_y \pi(x,y) = \mu_u(x)$ and $\sum_x \pi(x,y) = \mu_v(y)$.
 
-### 11.2.2.1 Commentary: Geometry from Transport Cost {#11.2.2.1}
-
-:::info[**Interpretation of Curvature as Transport Efficiency**]
-:::
-
-The **Causal Ollivier-Ricci Curvature** <Ref id="11.2.2" label="§11.2.2" /> of $K(u,v)$ provides a direct operational interpretation of curvature:
-* **$W_1 = 1$ (Flatness):** If the transport cost exactly equals the metric distance, the "average" neighbor of $u$ is exactly distance 1 from the "average" neighbor of $v$. The geometry is Euclidean-like (locally flat).
-* **$W_1 < 1$ (Positive Curvature):** As shown in high-connectivity configurations with shared neighbors $w$, a channel for zero-cost transport between $\mu_u$ and $\mu_v$ is established. The neighborhoods of $u$ and $v$ are "closer" than the nodes themselves, lowering $W_1$ and yielding $K > 0$ (spherical-like geometry).
-* **$W_1 > 1$ (Negative Curvature):** In tree-like or linear configurations with disjoint supports (e.g. mass at past neighbor $x$ having to travel to future neighbor $y$), mass must relocate over longer paths, yielding $W_1 > 1$ and non-positive $K \le 0$ (hyperbolic-like dispersion).
-
-As established in **Uniform Curvature Bound** <Ref id="5.5.6" label="§5.5.6" />, the uniform curvature bound $-2 \le K(u,v) \le 1$ ensures that the transport distance $W_1$ remains bounded across all local configurations, protecting the discrete action from singularities. The emergence of positive curvature (gravity) is driven by the nucleation of 3-cycles, which creates these shared neighbors and lowers $W_1$ below 1.
-
-### 11.2.2.2 Diagram: Transport Cost {#11.2.2.2}
+### 11.2.2.1 Diagram: Transport Cost {#11.2.2.1}
 
 :::note[**Illustration of Transport Costs for Positive as Negative Curvature Configurations**]
 :::
@@ -376,6 +364,18 @@ As established in **Uniform Curvature Bound** <Ref id="5.5.6" label="§5.5.6" />
     Result: High W_1 cost => Low/Negative K.
 ```
 
+### 11.2.2.2 Commentary: Geometry from Transport Cost {#11.2.2.2}
+
+:::info[**Interpretation of Curvature as Transport Efficiency**]
+:::
+
+The **Causal Ollivier-Ricci Curvature** <Ref id="11.2.2" label="§11.2.2" /> of $K(u,v)$ provides a direct operational interpretation of curvature:
+* **$W_1 = 1$ (Flatness):** If the transport cost exactly equals the metric distance, the "average" neighbor of $u$ is exactly distance 1 from the "average" neighbor of $v$. The geometry is Euclidean-like (locally flat).
+* **$W_1 < 1$ (Positive Curvature):** As shown in high-connectivity configurations with shared neighbors $w$, a channel for zero-cost transport between $\mu_u$ and $\mu_v$ is established. The neighborhoods of $u$ and $v$ are "closer" than the nodes themselves, lowering $W_1$ and yielding $K > 0$ (spherical-like geometry).
+* **$W_1 > 1$ (Negative Curvature):** In tree-like or linear configurations with disjoint supports (e.g. mass at past neighbor $x$ having to travel to future neighbor $y$), mass must relocate over longer paths, yielding $W_1 > 1$ and non-positive $K \le 0$ (hyperbolic-like dispersion).
+
+As established in **Uniform Curvature Bound** <Ref id="5.5.6" label="§5.5.6" />, the uniform curvature bound $-2 \le K(u,v) \le 1$ ensures that the transport distance $W_1$ remains bounded across all local configurations, protecting the discrete action from singularities. The emergence of positive curvature (gravity) is driven by the nucleation of 3-cycles, which creates these shared neighbors and lowers $W_1$ below 1.
+
 ---
 
 ### 11.2.3 Theorem: Causal Geometry Construction {#11.2.3}
@@ -403,8 +403,8 @@ The proof proceeds via Direct Construction, establishing the normalization and w
 ├── 11.2.5 Lemma: Entropy Maximization
 │   ├── 11.2.5.1 Proof: Entropy Maximization
 │   ├── 11.2.5.2 Calculation: Entropy Maximization
-│   ├── 11.2.5.3 Commentary: Universal Constant Alpha
-│   └── 11.2.5.4 Diagram: Entropic Triality
+│   ├── 11.2.5.3 Diagram: Entropic Triality
+│   └── 11.2.5.4 Commentary: Universal Constant Alpha
 │
 ├── 11.2.6 Lemma: Metric Necessity
 │   ├── 11.2.6.1 Proof: Metric Necessity
@@ -414,8 +414,8 @@ The proof proceeds via Direct Construction, establishing the normalization and w
 ├── 11.2.7 Lemma: Compensation by Causal Measures
 │   ├── 11.2.7.1 Proof: Compensation by Causal Measures
 │   ├── 11.2.7.2 Calculation: Compensation Verification
-│   ├── 11.2.7.3 Commentary: Arrow of Time in Static Geometry
-│   └── 11.2.7.4 Diagram: Compensation Mechanism
+│   ├── 11.2.7.3 Diagram: Compensation Mechanism
+│   └── 11.2.7.4 Commentary: Arrow of Time in Static Geometry
 │
 ├── 11.2.8 Lemma: Combinatorial Reifenberg Flatness
 │   ├── 11.2.8.1 Proof: Combinatorial Reifenberg Flatness
@@ -815,18 +815,7 @@ The first derivative check returns a residual of $2.2204 \times 10^{-16}$. This 
 
 The sensitivity analysis further reveals that in the sparse regime ($d_- \approx 0.087$), the entropic pressure shifts the optimal laziness to $\alpha \approx 0.63$. This occurs because a nearly-empty past neighborhood offers less "space" to store information (lower configurational entropy), forcing the system to store more information in the present (increasing $\alpha$) to compensate. However, the vacuum re-absorption mechanism defined in **Measure Validity** <Ref id="11.2.4" label="§11.2.4" /> effectively renormalizes these degrees back toward unity in the measure's definition, preserving the $\alpha=1/3$ equilibrium as the robust structural baseline.
 
-### 11.2.5.3 Commentary: Universal Constant Alpha {#11.2.5.3}
-
-:::info[**Necessity of Entropic Equilibrium for Geometric Stability via Tripartite Weights**]
-:::
-
-The mathematical derivation of the weighting parameter $\alpha = 1/3$ elevates this value from a heuristic tuning choice to a fundamental structural constant of discrete quantum geometry. In defining causal Ollivier-Ricci curvature across discrete relational networks, probability measures must be distributed across three temporal modes: the past lightcone, the present node, and the future lightcone. In the absence of maximal entropic balance across these three modes, discrete curvature definitions suffer from severe temporal bias.
-
-If the weighting parameter exceeds the entropic equilibrium value ($\alpha > 1/3$), the probability measure over-weights the central vertex, causing the optimal transport cost to be dominated by static mass. This artificial weighting suppresses the Wasserstein distance $W_1$, rendering the emergent geometry stiff, unresponsive to local topological modifications, and infinitely viscous. Conversely, if the parameter falls below equilibrium ($\alpha < 1/3$), the measure over-weights local neighborhoods, making transport costs hyper-sensitive to microscopic degree fluctuations and causing curvature values to oscillate erratically under ambient thermal noise.
-
-Fixing $\alpha = 1/3$ uniquely maximizes the Shannon entropy of the probability measure across the tripartite temporal modes, ensuring equal statistical weight between past, present, and future causal boundaries. This entropic equilibrium guarantees that the causal Ollivier-Ricci curvature serves as a pure, unbiased measurement of network topology. By eliminating temporal measure distortions, the universal constant $\alpha = 1/3$ anchors discrete curvature calculations to the true informational geometry of the causal graph.
-
-### 11.2.5.4 Diagram: Entropic Triality {#11.2.5.4}
+### 11.2.5.3 Diagram: Entropic Triality {#11.2.5.3}
 
 :::note[**Representation via Entropic Balance among the Tripartite Temporal Modes**]
 :::
@@ -855,6 +844,17 @@ MAXIMUM ENTROPY STATE (α = 1/3)
       At α = 1/3:  Past = Present = Future.
                    Information spreads optimally.
 ```
+
+### 11.2.5.4 Commentary: Universal Constant Alpha {#11.2.5.4}
+
+:::info[**Necessity of Entropic Equilibrium for Geometric Stability via Tripartite Weights**]
+:::
+
+The mathematical derivation of the weighting parameter $\alpha = 1/3$ elevates this value from a heuristic tuning choice to a fundamental structural constant of discrete quantum geometry. In defining causal Ollivier-Ricci curvature across discrete relational networks, probability measures must be distributed across three temporal modes: the past lightcone, the present node, and the future lightcone. In the absence of maximal entropic balance across these three modes, discrete curvature definitions suffer from severe temporal bias.
+
+If the weighting parameter exceeds the entropic equilibrium value ($\alpha > 1/3$), the probability measure over-weights the central vertex, causing the optimal transport cost to be dominated by static mass. This artificial weighting suppresses the Wasserstein distance $W_1$, rendering the emergent geometry stiff, unresponsive to local topological modifications, and infinitely viscous. Conversely, if the parameter falls below equilibrium ($\alpha < 1/3$), the measure over-weights local neighborhoods, making transport costs hyper-sensitive to microscopic degree fluctuations and causing curvature values to oscillate erratically under ambient thermal noise.
+
+Fixing $\alpha = 1/3$ uniquely maximizes the Shannon entropy of the probability measure across the tripartite temporal modes, ensuring equal statistical weight between past, present, and future causal boundaries. This entropic equilibrium guarantees that the causal Ollivier-Ricci curvature serves as a pure, unbiased measurement of network topology. By eliminating temporal measure distortions, the universal constant $\alpha = 1/3$ anchors discrete curvature calculations to the true informational geometry of the causal graph.
 
 ---
 
@@ -1274,16 +1274,7 @@ Verification Pass:  True
 The simulation provides exact confirmation of the analytical proof.
 Measures: `Measure A` shows the predicted heavy self-bias ($0.6667$) due to the empty past. `Measure B` is perfectly balanced.; Excess Mass: The explicit calculation of Excess Mass confirms Proof Step IV: there is a surplus of $+0.3333$ at Node 0 (A) and a deficit of $-0.3333$ at Node 2 (C). Node 1 (B) is balanced ($0.0$).; Cost: The solver confirms that moving this specific surplus to this specific deficit over a distance of 2 yields a total cost of $0.6667$.This checks the effect of different boundary and interior masses on the symmetric ground transport cost.
 
-### 11.2.7.3 Commentary: Arrow of Time in Static Geometry {#11.2.7.3}
-
-:::info[**Emergence of Directed Physics from Undirected Metrics**]
-:::
-
-The source in the chain fixture places the fallback mass of its empty past sector at its center. The interior vertex has both sectors occupied and distributes the same total probability over three sites. This boundary difference survives in the aggregate laws. The transport comparison measures the mismatch between those laws and gives a positive curvature for the edge in the fixture.
-
-The ordered past and future sectors, together with the directed edges and timestamps, retain orientation data. Reversing the chain interchanges its occupied and empty sectors at each endpoint. The weights of the two sectors are equal and their empty-sector rules agree, so the aggregate law at each labeled vertex survives the reversal. The same symmetry applies to the scalar transport cost.
-
-### 11.2.7.4 Diagram: Compensation Mechanism {#11.2.7.4}
+### 11.2.7.3 Diagram: Compensation Mechanism {#11.2.7.3}
 
 :::note[**Illustration of the Directional Compensation Mechanism between Metric Symmetry as Measure Asymmetry**]
 :::
@@ -1318,6 +1309,15 @@ Even though the road is flat (symmetric distance),
 the traffic is forced one way by the population (measures).
 This encodes the Arrow of Time.
 ```
+
+### 11.2.7.4 Commentary: Arrow of Time in Static Geometry {#11.2.7.4}
+
+:::info[**Emergence of Directed Physics from Undirected Metrics**]
+:::
+
+The source in the chain fixture places the fallback mass of its empty past sector at its center. The interior vertex has both sectors occupied and distributes the same total probability over three sites. This boundary difference survives in the aggregate laws. The transport comparison measures the mismatch between those laws and gives a positive curvature for the edge in the fixture.
+
+The ordered past and future sectors, together with the directed edges and timestamps, retain orientation data. Reversing the chain interchanges its occupied and empty sectors at each endpoint. The weights of the two sectors are equal and their empty-sector rules agree, so the aggregate law at each labeled vertex survives the reversal. The same symmetry applies to the scalar transport cost.
 
 ---
 
@@ -1543,8 +1543,8 @@ The proof proceeds by construction on the double-star ground metric on the full 
 │
 ├── 11.3.6 Lemma: Action-Complexity Proportionality
 │   ├── 11.3.6.1 Proof: Action-Complexity Proportionality
-│   ├── 11.3.6.2 Commentary: Geometric Quantum
-│   └── 11.3.6.3 Calculation: Monotonicity Verification
+│   ├── 11.3.6.2 Calculation: Monotonicity Verification
+│   └── 11.3.6.3 Commentary: Geometric Quantum
 │
 └── 11.3.7 Proof: Curvature Monotonicity
 ```
@@ -1955,20 +1955,7 @@ The formula is bounded above by $7/3$ since $a,b\le1/3$ and $pa=1/3-a$, $qb=1/3-
 
 Q.E.D.
 
-### 11.3.6.2 Commentary: Geometric Quantum {#11.3.6.2}
-
-:::info[**Identification of the 3-Cycle via Action-Complexity Proportionality**]
-:::
-
-The action sums the edge curvatures (**Causal Ollivier-Ricci Curvature** <Ref id="11.2.2" label="§11.2.2" />). Each edge calculation uses the full past, center, and future weights (**Lazy Causal Measure** <Ref id="11.2.1" label="§11.2.1" />). Conditioning the sector choice on the center and future would instead use weights $\alpha/(\alpha+\beta)$ and $\beta/(\alpha+\beta)$, with the empty future sector returned to the center. That choice defines a separate comparison on the same undirected ground metric.
-
-Both worked updates adjoin a fresh $w$ and add $v\to w$ and $w\to u$ around the retained edge $u\to v$. The scheduler example instead begins with the two-path $v\to w\to u$ and adds the single return edge $u\to v$ (**Monotonicity Verification** <Ref id="11.3.6.3" label="§11.3.6.3" />). The fresh-vertex update changes the vertex set and two edge slots. The scheduler closure changes a single edge slot on the existing vertex set.
-
-Each of the two worked fresh-vertex updates creates one directed triangle. The single-edge example changes the action by $7/3$, and the chain example changes it by $5/3$. Both begin with action $2/3$. The distinction comes from the endpoint laws and the contributions of old incident edges, which enter the total action along with the two new edges.
-
-The mean coefficient $c_\pi$ describes a specified distribution of insertion events with integrable action increments. Its value can depend on the distribution of local environments. A response law for a physical ensemble would require identifying that law and controlling its mean and variation, including the effects of the old incident edges. The exact decomposition specifies the contributions that an ensemble calculation would have to retain for each update.
-
-### 11.3.6.3 Calculation: Monotonicity Verification {#11.3.6.3}
+### 11.3.6.2 Calculation: Monotonicity Verification {#11.3.6.2}
 
 :::note[**Verification of Curvature Monotonicity via Graph Augmentation and Linear Programming**]
 :::
@@ -2137,6 +2124,19 @@ K_post:  1.0000
 The fixture closes the existing chain $0\to1\to2$ with $2\to0$. The two post-update laws are equal, so the Wasserstein cost on the tracked edge drops from $2/3$ to zero and its curvature increases by $2/3$.
 
 The separate sparse estimate uses the assigned dilution and transport factors, giving $1.2(1/3)/(1+0.087)\simeq0.3680$. The action comparison would additionally require the contributions of the other affected edges (**Action-Complexity Proportionality** <Ref id="11.3.6" label="§11.3.6" />).
+
+### 11.3.6.3 Commentary: Geometric Quantum {#11.3.6.3}
+
+:::info[**Identification of the 3-Cycle via Action-Complexity Proportionality**]
+:::
+
+The action sums the edge curvatures (**Causal Ollivier-Ricci Curvature** <Ref id="11.2.2" label="§11.2.2" />). Each edge calculation uses the full past, center, and future weights (**Lazy Causal Measure** <Ref id="11.2.1" label="§11.2.1" />). Conditioning the sector choice on the center and future would instead use weights $\alpha/(\alpha+\beta)$ and $\beta/(\alpha+\beta)$, with the empty future sector returned to the center. That choice defines a separate comparison on the same undirected ground metric.
+
+Both worked updates adjoin a fresh $w$ and add $v\to w$ and $w\to u$ around the retained edge $u\to v$. The scheduler example instead begins with the two-path $v\to w\to u$ and adds the single return edge $u\to v$ (**Monotonicity Verification** <Ref id="11.3.6.2" label="§11.3.6.2" />). The fresh-vertex update changes the vertex set and two edge slots. The scheduler closure changes a single edge slot on the existing vertex set.
+
+Each of the two worked fresh-vertex updates creates one directed triangle. The single-edge example changes the action by $7/3$, and the chain example changes it by $5/3$. Both begin with action $2/3$. The distinction comes from the endpoint laws and the contributions of old incident edges, which enter the total action along with the two new edges.
+
+The mean coefficient $c_\pi$ describes a specified distribution of insertion events with integrable action increments. Its value can depend on the distribution of local environments. A response law for a physical ensemble would require identifying that law and controlling its mean and variation, including the effects of the old incident edges. The exact decomposition specifies the contributions that an ensemble calculation would have to retain for each update.
 
 ---
 
@@ -3417,18 +3417,7 @@ where:
 3.  **Dimensional Distribution:** The projection distributes the scalar magnitude across the $d=4$ orthogonal axes of the tangent space. In an isotropic distribution, the trace of the output tensor evaluates exactly to the scalar average of the input ($\text{Tr}(\widetilde{S}) = \langle \mathcal{S} \rangle$), with each diagonal component carrying $1/d$ of the total magnitude.
 4.  **Uniform Weighting:** The weights $w_e = 1$ reflect the uniform measure of the Ahlfors-regular graph.
 
-### 12.2.1.1 Commentary: From Scalars to Tensors {#12.2.1.1}
-
-:::info[**Physical Interpretation of the Averaging Procedure and the 1D Adjoint Kernel Obstruction**]
-:::
-
-How do we turn a number (scalar) into a shape (tensor)? In the discrete graph, gravity and flux are just numbers on edges. But in General Relativity, they are geometric objects that tell spacetime how to curve in different directions.
-
-A foundational mathematical obstacle (formalized by Jonathan Gorard 2020 and proved in Lean 4 as `general_adjoint_kernel_is_one_dimensional`) is that on any weakly connected discrete graph rewriting system, the adjoint generator's collision invariant subspace is strictly one-dimensional: $\operatorname{ker}(\mathcal{L}^\dagger) = \operatorname{span}\{\mathbf{1}\}$. Discrete graph rewrite transitions admit no non-trivial vector or tensor collision invariants. Consequently, any attempt to close a hydrodynamic tensor hierarchy at the discrete level fails. The continuum tensors $G_{\mu\nu}$ and $T_{\mu\nu}$ cannot exist at the graph edge scale; they emerge exclusively via coarse-grained mesoscopic spatial averaging $\mathcal{A}_R$ over geodesic balls.
-
-The Tensorial Averaging Map performs this transition by exploiting **Directional Statistics**. Imagine the edge scalar $\mathcal{S}_e$ as the "intensity" of a signal traveling along the edge. The term $(\hat{n}_e)_i (\hat{n}_e)_j$ acts as a geometric filter: it measures how much of that edge lies along the $i$-th and $j$-th coordinate axes. By summing these contributions over a mesoscopic ball containing billions of edges pointing in all directions, we reconstruct the *ellipsoid* that best describes the local intensity distribution. This ellipsoid is the tensor. If the edge scalars are isotropic (equal in all directions), the ellipsoid is a sphere, and we recover a tensor proportional to the metric $g_{ij}$. If they are biased, we recover the stress-energy tensor's anisotropic components.
-
-### 12.2.1.2 Diagram: Coarse Graining {#12.2.1.2}
+### 12.2.1.1 Diagram: Coarse Graining {#12.2.1.1}
 
 :::note[**Visualization of the Thermodynamic Limit depicting the Transformation of Discrete Graph Patches into Smooth Manifold Patches as Coarse Graining**]
 :::
@@ -3453,6 +3442,17 @@ The Tensorial Averaging Map performs this transition by exploiting **Directional
       ----------------------------------------------------------->
                      Mesoscopic Averaging (Limit N → ∞)
 ```
+
+### 12.2.1.2 Commentary: From Scalars to Tensors {#12.2.1.2}
+
+:::info[**Physical Interpretation of the Averaging Procedure and the 1D Adjoint Kernel Obstruction**]
+:::
+
+How do we turn a number (scalar) into a shape (tensor)? In the discrete graph, gravity and flux are just numbers on edges. But in General Relativity, they are geometric objects that tell spacetime how to curve in different directions.
+
+A foundational mathematical obstacle (formalized by Jonathan Gorard 2020 and proved in Lean 4 as `general_adjoint_kernel_is_one_dimensional`) is that on any weakly connected discrete graph rewriting system, the adjoint generator's collision invariant subspace is strictly one-dimensional: $\operatorname{ker}(\mathcal{L}^\dagger) = \operatorname{span}\{\mathbf{1}\}$. Discrete graph rewrite transitions admit no non-trivial vector or tensor collision invariants. Consequently, any attempt to close a hydrodynamic tensor hierarchy at the discrete level fails. The continuum tensors $G_{\mu\nu}$ and $T_{\mu\nu}$ cannot exist at the graph edge scale; they emerge exclusively via coarse-grained mesoscopic spatial averaging $\mathcal{A}_R$ over geodesic balls.
+
+The Tensorial Averaging Map performs this transition by exploiting **Directional Statistics**. Imagine the edge scalar $\mathcal{S}_e$ as the "intensity" of a signal traveling along the edge. The term $(\hat{n}_e)_i (\hat{n}_e)_j$ acts as a geometric filter: it measures how much of that edge lies along the $i$-th and $j$-th coordinate axes. By summing these contributions over a mesoscopic ball containing billions of edges pointing in all directions, we reconstruct the *ellipsoid* that best describes the local intensity distribution. This ellipsoid is the tensor. If the edge scalars are isotropic (equal in all directions), the ellipsoid is a sphere, and we recover a tensor proportional to the metric $g_{ij}$. If they are biased, we recover the stress-energy tensor's anisotropic components.
 
 ---
 
@@ -4338,16 +4338,7 @@ $$
 
 The candidate selection and deletion probabilities enter the complete tick law together with the merge and purge steps. The net slot probabilities are marginals of that law (**Evolution Operator** <Ref id="4.6.1" label="§4.6.1" />). Extend $T$ by zero on unused slots. The optional skew current is $J_{ab}=T_{ab}-T_{ba}$, with $J_{ba}=-J_{ab}$. The reverse-slot probability difference $T_{ba}$ has its own occupation indicators.
 
-### 13.1.1.1 Commentary: Flux Interpretation {#13.1.1.1}
-
-:::info[**Physical Interpretation of Stress-Energy Components via Directed Microscopic Flow**]
-:::
-
-Positive directed flux is a positive mean change of the occupation of one potential directed slot. Negative directed flux is a negative mean change. The expectation includes the complete accepted update. The same candidate can have a different probability of becoming a net occupation change once all simultaneous selections and the subsequent tick stages have been taken into account.
-
-The two orientations each contribute with the same sign to total degree when an edge is added. A skew current assigns opposite signs when the ordered pair is reversed. The distinction determines which sum is appropriate for a degree identity and which sum describes the skew current. A separately represented continuum stress tensor requires a matching between the directed data and its physical observables.
-
-### 13.1.1.2 Diagram: Flux Balance {#13.1.1.2}
+### 13.1.1.1 Diagram: Flux Balance {#13.1.1.1}
 
 :::note[**Visualization of the Stress-Energy Tensor as the Net Flow of Computational Updates**]
 :::
@@ -4374,6 +4365,15 @@ THE DISCRETE STRESS-ENERGY TENSOR (Flux T_ab)
       T < 0: Net decay of Geometry (Sink).
       T = 0: Vacuum Equilibrium (Flat Space).
 ```
+
+### 13.1.1.2 Commentary: Flux Interpretation {#13.1.1.2}
+
+:::info[**Physical Interpretation of Stress-Energy Components via Directed Microscopic Flow**]
+:::
+
+Positive directed flux is a positive mean change of the occupation of one potential directed slot. Negative directed flux is a negative mean change. The expectation includes the complete accepted update. The same candidate can have a different probability of becoming a net occupation change once all simultaneous selections and the subsequent tick stages have been taken into account.
+
+The two orientations each contribute with the same sign to total degree when an edge is added. A skew current assigns opposite signs when the ordered pair is reversed. The distinction determines which sum is appropriate for a degree identity and which sum describes the skew current. A separately represented continuum stress tensor requires a matching between the directed data and its physical observables.
 
 ---
 
@@ -5026,13 +5026,13 @@ The proof proceeds via Direct Construction, showing that the homeostatic state c
 │
 ├── 13.2.3 Lemma: Variational Action Principle
 │   ├── 13.2.3.1 Proof: Variational Action Principle
-│   ├── 13.2.3.2 Commentary: Response Function & Hossenfelder Conservatism
-│   └── 13.2.3.3 Diagram: Gravitational Coupling
+│   ├── 13.2.3.2 Diagram: Gravitational Coupling
+│   └── 13.2.3.3 Commentary: Response Function & Hossenfelder Conservatism
 │
 ├── 13.2.4 Lemma: Curvature-Flux Coupling
 │   ├── 13.2.4.1 Proof: Curvature-Flux Coupling
-│   ├── 13.2.4.2 Commentary: Geometry Doing Work & Kobakhidze Coherence
-│   └── 13.2.4.3 Diagram: Curvature Response
+│   ├── 13.2.4.2 Diagram: Curvature Response
+│   └── 13.2.4.3 Commentary: Geometry Doing Work & Kobakhidze Coherence
 │
 ├── 13.2.5 Lemma: Gravitational Coupling Scale
 │   ├── 13.2.5.1 Proof: Gravitational Coupling Scale
@@ -5099,25 +5099,7 @@ In the macroscopic master equation the homeostatic condition is a zero net densi
 
 Q.E.D.
 
-### 13.2.3.2 Commentary: Response Function & Hossenfelder Conservatism {#13.2.3.2}
-
-:::info[**Interpretation of Geometry as the Repository of Action History and Conservative Dynamics**]
-:::
-
-The equilibrium calculation gives zero mean action increment under an invariant graph law. The response to a change of ensemble uses a family of graph laws and an observable defined across that family. A quadratic penalty for deviations from equilibrium has a different origin from the concavity of entropy as a function of a state parameter.
-
-For a single Bernoulli variable, set $H(p)=-p\log p-(1-p)\log(1-p)$ and fix $0<p_*<1$. Then $H'(p)=\log((1-p)/p)$ and $H''(p)=-1/[p(1-p)]$. For the relative entropy $D(p\|p_*)=p\log(p/p_*)+(1-p)\log((1-p)/(1-p_*))$, the derivative is $\log(p(1-p_*)/[p_*(1-p)])$. Both $D$ and this derivative vanish at $p_*$. Differentiating again gives $D''(p_*\|p_*)=1/[p_*(1-p_*)]$, so the leading penalty for a change $\delta$ is $\delta^2/[2p_*(1-p_*)]$ with remainder $O(\delta^3)$. Thus the quadratic cost comes from comparing a perturbed law to a fixed reference law, while the entropy curvature describes changes of the entropy of the perturbed law itself.
-
-For a regular family of probability laws, the Fisher quadratic is a covariance of score directions and is nonnegative. A smooth parameter map $p=p(g)$ pulls the Bernoulli quadratic back to $(D p(g_*)[\delta g])^2/[2p_*(1-p_*)]$. Directions in the kernel of the derivative have zero quadratic penalty. An explicit Euclidean comparison family shifts the log odds by $-H(n,n)/2$ for a symmetric strain $H$. Differentiation of the logistic function at the reference law gives $\delta p=-p_*(1-p_*)H(n,n)/2$. Substitution into the relative-entropy quadratic gives $p_*(1-p_*)H(n,n)^2/8$ per direction. For edge density $\rho_E>0$ and the spherical fourth moment, the averaged quadratic is
-
-$$
-Q(H)=b\bigl(2\|H\|_F^2+(\operatorname{tr}H)^2\bigr),\qquad
-b=\frac{\rho_Ep_*(1-p_*)}{8d(d+2)}.
-$$
-
-The contraction follows from pairing the four direction indices in the spherical fourth moment (**Riemann Sum Approximation** <Ref id="12.2.4.1" label="§12.2.4.1" />). Thus $Q(H)\ge2b\|H\|_F^2$, which is positive for nonzero $H$. In the convention $Q=\mu\|H\|_F^2+\lambda(\operatorname{tr}H)^2/2$ both coefficients equal twice $b$. The strain map defines the comparison model. A physical constitutive response also needs the graph law and the relation of its source observable to the strain.
-
-### 13.2.3.3 Diagram: Gravitational Coupling {#13.2.3.3}
+### 13.2.3.2 Diagram: Gravitational Coupling {#13.2.3.2}
 
 :::note[**Visualization of the Gravitational Coupling Scaling due to Macroscopic Dilution**]
 :::
@@ -5152,6 +5134,24 @@ THE GRAVITATIONAL COUPLING (Scaling Mechanism)
       Effective Coupling G ~ (Source Strength) / (Screening Length)
       kappa ~ l_0^2 / xi
 ```
+
+### 13.2.3.3 Commentary: Response Function & Hossenfelder Conservatism {#13.2.3.3}
+
+:::info[**Interpretation of Geometry as the Repository of Action History and Conservative Dynamics**]
+:::
+
+The equilibrium calculation gives zero mean action increment under an invariant graph law. The response to a change of ensemble uses a family of graph laws and an observable defined across that family. A quadratic penalty for deviations from equilibrium has a different origin from the concavity of entropy as a function of a state parameter.
+
+For a single Bernoulli variable, set $H(p)=-p\log p-(1-p)\log(1-p)$ and fix $0<p_*<1$. Then $H'(p)=\log((1-p)/p)$ and $H''(p)=-1/[p(1-p)]$. For the relative entropy $D(p\|p_*)=p\log(p/p_*)+(1-p)\log((1-p)/(1-p_*))$, the derivative is $\log(p(1-p_*)/[p_*(1-p)])$. Both $D$ and this derivative vanish at $p_*$. Differentiating again gives $D''(p_*\|p_*)=1/[p_*(1-p_*)]$, so the leading penalty for a change $\delta$ is $\delta^2/[2p_*(1-p_*)]$ with remainder $O(\delta^3)$. Thus the quadratic cost comes from comparing a perturbed law to a fixed reference law, while the entropy curvature describes changes of the entropy of the perturbed law itself.
+
+For a regular family of probability laws, the Fisher quadratic is a covariance of score directions and is nonnegative. A smooth parameter map $p=p(g)$ pulls the Bernoulli quadratic back to $(D p(g_*)[\delta g])^2/[2p_*(1-p_*)]$. Directions in the kernel of the derivative have zero quadratic penalty. An explicit Euclidean comparison family shifts the log odds by $-H(n,n)/2$ for a symmetric strain $H$. Differentiation of the logistic function at the reference law gives $\delta p=-p_*(1-p_*)H(n,n)/2$. Substitution into the relative-entropy quadratic gives $p_*(1-p_*)H(n,n)^2/8$ per direction. For edge density $\rho_E>0$ and the spherical fourth moment, the averaged quadratic is
+
+$$
+Q(H)=b\bigl(2\|H\|_F^2+(\operatorname{tr}H)^2\bigr),\qquad
+b=\frac{\rho_Ep_*(1-p_*)}{8d(d+2)}.
+$$
+
+The contraction follows from pairing the four direction indices in the spherical fourth moment (**Riemann Sum Approximation** <Ref id="12.2.4.1" label="§12.2.4.1" />). Thus $Q(H)\ge2b\|H\|_F^2$, which is positive for nonzero $H$. In the convention $Q=\mu\|H\|_F^2+\lambda(\operatorname{tr}H)^2/2$ both coefficients equal twice $b$. The strain map defines the comparison model. A physical constitutive response also needs the graph law and the relation of its source observable to the strain.
 
 ---
 
@@ -5205,25 +5205,7 @@ In varying environments the exact formula retains $D_\eta$ inside the expectatio
 
 Q.E.D.
 
-### 13.2.4.2 Commentary: Geometry Doing Work & Kobakhidze Coherence {#13.2.4.2}
-
-:::info[**Physical Interpretation of the Einstein Equation as a Work-Energy Relation and Quantum Coherence**]
-:::
-
-The **Curvature-Flux Coupling** <Ref id="13.2.4" label="§13.2.4" /> derives the mechanical mechanism of the field equation. In classical physics, force is the negative gradient of a potential, $F = -\nabla V$. Here, the potential is the geometric action $\mathcal{S}$, and the coordinate is the edge state of the graph.
-
-As proved in **Curvature-Flux Coupling** <Ref id="13.2.4" label="§13.2.4" />, the force exerted by the geometry to resist change ($\delta \mathcal{S}$) is strictly proportional to the flux of information trying to change it ($T_{ab}$). This constitutes a statement of Newton's Third Law applied to spacetime: **Action = Reaction**. The geometry curves (reacts) exactly as much as the matter flux pushes it. The discrete Einstein equation $\mathcal{G} = \kappa T$ is simply the statement that the geometry deforms until the elastic force of the curvature balances the pressure of the information flux. Gravity is the vacuum's elastic response to processing information.
-
-This structural foundation resolves two profound theoretical challenges:
-
-1.  **Resolution of the Kobakhidze (2011) Critique (Quantum Coherence Persistence):**
-    Kobakhidze argued that if gravity were an emergent entropic force originating from a thermal heat bath at the Unruh temperature $T_U = \hbar g / (2\pi c k_B) \approx 3.98 \times 10^{-20}\text{ K}$, any quantum system (such as the ultracold neutrons in Earth's gravitational field observed by Nesvizhevsky et al. 2002) would experience catastrophic environmental decoherence within microseconds ($\tau_{\text{dec}} \ll 1\text{ s}$), in direct conflict with observed macroscopic quantum bouncer states.
-    In Quantum Braid Dynamics, spacetime is **not a thermal gas** or stochastic heat bath. The vacuum is a coherent quantum ground state ($\Delta U = 0$). Particle states are topologically protected braided ribbon structures whose unitary evolution is decoupled from the background rewrite kinetics. Stochastic discreteness noise is suppressed by the square of the Planck-to-wavepacket ratio $(\ell_0 / z_1)^2 \approx 1.39 \times 10^{-60}$, yielding an effective quantum decoherence lifetime $\tau_{\text{QBD}} > 10^{59}\text{ s}$ (far exceeding the observed coherence $\ge 1.0\text{ s}$). Thus, QBD gravity produces zero dissipative quantum decoherence.
-
-2.  **Resolution of the Gorard (2020) Adjoint Kernel Obstruction:**
-    As proved in the Lean 4 formalization (`general_adjoint_kernel_is_one_dimensional`), any weakly connected discrete graph satisfies $\ker(\mathcal{L}^\dagger) = \operatorname{span}\{\mathbf{1}\}$. This proves that discrete rewrite graphs admit no non-trivial vector or tensor collision invariants at the discrete level, rendering any attempt to close a discrete tensor hydrodynamic hierarchy mathematically ill-posed. In QBD, the field equations do not attempt to construct a discrete stress-energy tensor collision invariant. Instead, the tensorial field equations emerge via the variational scalar action on the category of histories, where the metric elasticity arises hydrodynamically in accordance with Sakharov's induced gravity and Jacobson's modular Hamiltonian equilibrium.
-
-### 13.2.4.3 Diagram: Curvature Response {#13.2.4.3}
+### 13.2.4.2 Diagram: Curvature Response {#13.2.4.2}
 
 :::note[**Visualization of the Geometric Response to a Topological Perturbation as Curvature Response**]
 :::
@@ -5263,6 +5245,24 @@ THE EINSTEIN RESPONSE (Geometry follows Flux)
          Delta Geom (G) = +0.33
          Relationship:    Delta G = kappa * Delta T
 ```
+
+### 13.2.4.3 Commentary: Geometry Doing Work & Kobakhidze Coherence {#13.2.4.3}
+
+:::info[**Physical Interpretation of the Einstein Equation as a Work-Energy Relation and Quantum Coherence**]
+:::
+
+The **Curvature-Flux Coupling** <Ref id="13.2.4" label="§13.2.4" /> derives the mechanical mechanism of the field equation. In classical physics, force is the negative gradient of a potential, $F = -\nabla V$. Here, the potential is the geometric action $\mathcal{S}$, and the coordinate is the edge state of the graph.
+
+As proved in **Curvature-Flux Coupling** <Ref id="13.2.4" label="§13.2.4" />, the force exerted by the geometry to resist change ($\delta \mathcal{S}$) is strictly proportional to the flux of information trying to change it ($T_{ab}$). This constitutes a statement of Newton's Third Law applied to spacetime: **Action = Reaction**. The geometry curves (reacts) exactly as much as the matter flux pushes it. The discrete Einstein equation $\mathcal{G} = \kappa T$ is simply the statement that the geometry deforms until the elastic force of the curvature balances the pressure of the information flux. Gravity is the vacuum's elastic response to processing information.
+
+This structural foundation resolves two profound theoretical challenges:
+
+1.  **Resolution of the Kobakhidze (2011) Critique (Quantum Coherence Persistence):**
+    Kobakhidze argued that if gravity were an emergent entropic force originating from a thermal heat bath at the Unruh temperature $T_U = \hbar g / (2\pi c k_B) \approx 3.98 \times 10^{-20}\text{ K}$, any quantum system (such as the ultracold neutrons in Earth's gravitational field observed by Nesvizhevsky et al. 2002) would experience catastrophic environmental decoherence within microseconds ($\tau_{\text{dec}} \ll 1\text{ s}$), in direct conflict with observed macroscopic quantum bouncer states.
+    In Quantum Braid Dynamics, spacetime is **not a thermal gas** or stochastic heat bath. The vacuum is a coherent quantum ground state ($\Delta U = 0$). Particle states are topologically protected braided ribbon structures whose unitary evolution is decoupled from the background rewrite kinetics. Stochastic discreteness noise is suppressed by the square of the Planck-to-wavepacket ratio $(\ell_0 / z_1)^2 \approx 1.39 \times 10^{-60}$, yielding an effective quantum decoherence lifetime $\tau_{\text{QBD}} > 10^{59}\text{ s}$ (far exceeding the observed coherence $\ge 1.0\text{ s}$). Thus, QBD gravity produces zero dissipative quantum decoherence.
+
+2.  **Resolution of the Gorard (2020) Adjoint Kernel Obstruction:**
+    As proved in the Lean 4 formalization (`general_adjoint_kernel_is_one_dimensional`), any weakly connected discrete graph satisfies $\ker(\mathcal{L}^\dagger) = \operatorname{span}\{\mathbf{1}\}$. This proves that discrete rewrite graphs admit no non-trivial vector or tensor collision invariants at the discrete level, rendering any attempt to close a discrete tensor hydrodynamic hierarchy mathematically ill-posed. In QBD, the field equations do not attempt to construct a discrete stress-energy tensor collision invariant. Instead, the tensorial field equations emerge via the variational scalar action on the category of histories, where the metric elasticity arises hydrodynamically in accordance with Sakharov's induced gravity and Jacobson's modular Hamiltonian equilibrium.
 
 ---
 
@@ -6568,18 +6568,7 @@ $$
 
 The logical sequencer label $t_L$ orders graph updates, and $H(e)$ records an edge history label. A comparison assigns a coordinate-time increment $\Delta T$ to a logical interval and a proper duration $\Delta\tau$ to the registered transitions of a represented clock. In that comparison $\Delta\tau/\Delta T$ is the discrete lapse estimate. A ratio of changes in $H(e)$ and $t_L$ represents it when the corresponding clock calibrations have been established.
 
-### 14.1.1.1 Commentary: Speed of Processing {#14.1.1.1}
-
-:::info[**Physical Interpretation of the Lapse via Local Information Throughput**]
-:::
-
-The lapse function $N(x)$ acquires a concrete information-theoretic interpretation within Quantum Braid Dynamics, acting as the local frame rate or processing throughput of the universe. In classical general relativity, the lapse function is introduced as a kinematic gauge choice governing the interval of proper time between adjacent spacelike hypersurfaces. In QBD, $N(x)$ emerges from the discrete density of local graph rewrite updates relative to the global logical clock depth.
-
-Relational graph networks process computational updates at rates determined by local topological complexity. In low-density vacuum regions where topological entanglements are minimal, graph rewrites execute rapidly, establishing a high local frame rate ($N \approx 1$) where proper time advances in step with global logical clock ticks. Conversely, in high-density matter configurations or intense gravitational wells, the high concentration of 3-cycles and ribbon crossings requires significantly more rewrite steps to process state transitions, causing the local frame rate to drop ($N < 1$).
-
-For a calibrated observer normal to the spatial slices, suppose each physical clock tick represents proper duration $q$. If the clock registers $\nu_{\mathrm{tick}}$ ticks per unit coordinate time, it accumulates proper duration $q\nu_{\mathrm{tick}}\,\mathrm dt$ in a coordinate interval $\mathrm dt$. Its lapse is $N=q\nu_{\mathrm{tick}}$. In terms of the coordinate waiting time $w=1/\nu_{\mathrm{tick}}$ per local tick, the same lapse is $N=q/w$. Comparing this physical clock with the timestamp ratio requires a calibration of the duration assigned to the increments along the observer path.
-
-### 14.1.1.2 Diagram: Spacetime Foliation {#14.1.1.2}
+### 14.1.1.1 Diagram: Spacetime Foliation {#14.1.1.1}
 
 :::note[**Visualization of Spacetime Foliation illustrating the Contrast between Discrete Sequencer Ticks as Continuous Manifold Slices**]
 :::
@@ -6603,6 +6592,17 @@ For a calibrated observer normal to the spatial slices, suppose each physical cl
        the normal clock at x2 registers less proper duration.*
 
 ```
+
+### 14.1.1.2 Commentary: Speed of Processing {#14.1.1.2}
+
+:::info[**Physical Interpretation of the Lapse via Local Information Throughput**]
+:::
+
+The lapse function $N(x)$ acquires a concrete information-theoretic interpretation within Quantum Braid Dynamics, acting as the local frame rate or processing throughput of the universe. In classical general relativity, the lapse function is introduced as a kinematic gauge choice governing the interval of proper time between adjacent spacelike hypersurfaces. In QBD, $N(x)$ emerges from the discrete density of local graph rewrite updates relative to the global logical clock depth.
+
+Relational graph networks process computational updates at rates determined by local topological complexity. In low-density vacuum regions where topological entanglements are minimal, graph rewrites execute rapidly, establishing a high local frame rate ($N \approx 1$) where proper time advances in step with global logical clock ticks. Conversely, in high-density matter configurations or intense gravitational wells, the high concentration of 3-cycles and ribbon crossings requires significantly more rewrite steps to process state transitions, causing the local frame rate to drop ($N < 1$).
+
+For a calibrated observer normal to the spatial slices, suppose each physical clock tick represents proper duration $q$. If the clock registers $\nu_{\mathrm{tick}}$ ticks per unit coordinate time, it accumulates proper duration $q\nu_{\mathrm{tick}}\,\mathrm dt$ in a coordinate interval $\mathrm dt$. Its lapse is $N=q\nu_{\mathrm{tick}}$. In terms of the coordinate waiting time $w=1/\nu_{\mathrm{tick}}$ per local tick, the same lapse is $N=q/w$. Comparing this physical clock with the timestamp ratio requires a calibration of the duration assigned to the increments along the observer path.
 
 ---
 
@@ -8837,7 +8837,7 @@ The proof proceeds by sequential deduction through the complete five-stage deriv
 ### Phase I: Substrate Foundation & Microstate Equilibrium (Chapter 5)
 - **Equilibrium Fixed Point**: The microscopic phase-space volume fixes the equilibrium 3-cycle area density to $\rho_3^* \approx 0.037061$ per Planck area unit $\ell_0^2$ (**Transcendental Balance** <Ref id="5.4.1" label="§5.4.1" />).
 - **Non-Perturbative RG Stability**: Dynamic Renormalization Group (RG) analysis proves that the equilibrium density $\rho_3^*$ is a stable attractor fixed point ($\beta(\bar{\lambda}^*) = 0$) protected against parameter drift (**Vacuum Stability** <Ref id="5.4.2" label="§5.4.2" />).
-- **Statistical Self-Averaging**: Exponential correlation decay ensures that global density fluctuations vanish as $\text{Var}(\langle \rho_3 \rangle) \le C_2 / N_t$, yielding a deterministic macrostate (**Controlled Fluctuations** <Ref id="5.5.7.2" label="§5.5.7.2" />).
+- **Statistical Self-Averaging**: Exponential correlation decay ensures that global density fluctuations vanish as $\text{Var}(\langle \rho_3 \rangle) \le C_2 / N_t$, yielding a deterministic macrostate (**Controlled Fluctuations** <Ref id="5.5.7.3" label="§5.5.7.3" />).
 - **Non-Local Cycle Suppression**: Long non-manifold cycles are exponentially suppressed $\mathbb{E}[C_k] \le N_t (D_{\max} p_{\max})^k$, guaranteeing a manifold-like topology (**Long-Cycle Tail** <Ref id="5.5.8" label="§5.5.8" />).
 - **Conditional Dimension**: Two-sided fourth-power ball growth gives dimension four for a measured limit under the compactness hypotheses (**Conditional Ball Growth** <Ref id="5.5.9" label="§5.5.9" />).
 - **Causal Diamond Volume Scaling**: The iid count law controls normalized volume estimates in a prescribed geometry. Establishing the corresponding law and a Lorentzian limit for QBD remains a reconstruction question (**Iid Diamond Count Concentration** <Ref id="5.5.10" label="§5.5.10" />).
@@ -8977,18 +8977,7 @@ The concept of **Topological Entanglement** is formalized as the existence of a 
 
     For a direct interaction edge, $d_{topo}(A, B) = 1$, regardless of the geometric separation in the bulk.
 
-### 15.1.1.1 Commentary: Shared Link vs Bulk Separation {#15.1.1.1}
-
-:::info[**Physical Interpretation of the Metric Divergence**]
-:::
-
-We must radically reorient our conception of "distance." In the manifold view, the view of General Relativity and our daily experience, distance is defined by the accumulation of metric tensor contributions along a path through the vacuum. If Region A and Region B are separated by a million units of empty space, we say they are "far apart." Standard manifold reconstruction algorithms, such as Ricci flow or spectral embedding, enforce this view by embedding the graph based on the *average* connectivity of the local neighborhoods. They treat the bulk, the "Void", as the primary reality.
-
-However, **Topological Entanglement** <Ref id="15.1.1" label="§15.1.1" /> asserts that the graph topology ignores this embedding. If a single edge connects a node in A to a node in B, they are adjacent ($d_{topo}=1$). The "Void" separating them is irrelevant to the information traveling along that specific edge. The paradox of entanglement arises only because we insist on measuring the separation using the bulk metric ($d_{geo}$), which is forced to traverse the long path around the void.
-
-This structure creates a "Screening Effect." The single topological bridge is too sparse to affect the macroscopic curvature of the manifold, so the geometry remains flat and disconnected in the bulk. The entanglement is "screened" from the gravity of the emergent spacetime. The particles are not signaling faster than light through the bulk; they are signaling at the speed of causality along a private shortcut that the bulk geometry fails to encode.
-
-### 15.1.1.2 Visual: Bridge Topology {#15.1.1.2}
+### 15.1.1.1 Visual: Bridge Topology {#15.1.1.1}
 
 ```text
        [ MANIFOLD VIEW (The Bulk Geometry) ]                [ GRAPH VIEW (The Quantum Reality) ]
@@ -9006,6 +8995,17 @@ This structure creates a "Screening Effect." The single topological bridge is to
            * d_geo(A,B) >> 1 (Massive Separation)
            * Connectivity via intermediate bulk nodes.
 ```
+
+### 15.1.1.2 Commentary: Shared Link vs Bulk Separation {#15.1.1.2}
+
+:::info[**Physical Interpretation of the Metric Divergence**]
+:::
+
+We must radically reorient our conception of "distance." In the manifold view, the view of General Relativity and our daily experience, distance is defined by the accumulation of metric tensor contributions along a path through the vacuum. If Region A and Region B are separated by a million units of empty space, we say they are "far apart." Standard manifold reconstruction algorithms, such as Ricci flow or spectral embedding, enforce this view by embedding the graph based on the *average* connectivity of the local neighborhoods. They treat the bulk, the "Void", as the primary reality.
+
+However, **Topological Entanglement** <Ref id="15.1.1" label="§15.1.1" /> asserts that the graph topology ignores this embedding. If a single edge connects a node in A to a node in B, they are adjacent ($d_{topo}=1$). The "Void" separating them is irrelevant to the information traveling along that specific edge. The paradox of entanglement arises only because we insist on measuring the separation using the bulk metric ($d_{geo}$), which is forced to traverse the long path around the void.
+
+This structure creates a "Screening Effect." The single topological bridge is too sparse to affect the macroscopic curvature of the manifold, so the geometry remains flat and disconnected in the bulk. The entanglement is "screened" from the gravity of the emergent spacetime. The particles are not signaling faster than light through the bulk; they are signaling at the speed of causality along a private shortcut that the bulk geometry fails to encode.
 
 ---
 
@@ -9083,8 +9083,8 @@ where $\mathcal{N}_{bulk}$ is the number of nodes in the bulk separating $A$ and
 │
 ├── 15.1.5 Lemma: Manifold Screening Condition
 │   ├── 15.1.5.1 Proof: Manifold Screening Condition
-│   ├── 15.1.5.2 Commentary: The Invisibility of High-Frequency Topology
-│   └── 15.1.5.3 Diagram: The Embedding Failure
+│   ├── 15.1.5.2 Diagram: The Embedding Failure
+│   └── 15.1.5.3 Commentary: The Invisibility of High-Frequency Topology
 │
 └── 15.1.6 Proof: Distance Gap
     └── 15.1.6.1 Calculation: Bi-Metric Verification
@@ -9261,16 +9261,7 @@ Consequently, the renormalization group flow suppresses the bridge contribution 
 
 Q.E.D.
 
-### 15.1.5.2 Commentary: Invisibility of High-Frequency Topology {#15.1.5.2}
-
-:::info[**Physical Interpretation of Screening as a Low-Pass Geometric Filter**]
-:::
-
-The proof of the Screening Condition reveals that the emergent spacetime manifold acts as a low-pass filter on the underlying causal graph. The "geometry" of General Relativity is constructed from the statistical averages of billions of causal interactions. It represents the collective, macroscopic behavior of the vacuum, the "mean field."
-
-Topological bridges (entanglement) represent singular, high-frequency connections, single threads of causality that defy the local average. Because they lack the volume scaling required to define a 3D neighborhood, the manifold reconstruction process treats them as noise rather than signal. They are mathematically "screened" out of the metric tensor much like a single wire is invisible to a map of a mountain range. The wire exists (the graph is connected), but the map (the geometry) cannot resolve it. This creates the physical reality of the Bi-Metric system: particles communicate via the wire ($d_{topo}$), while gravity propagates through the mountain ($d_{geo}$).
-
-### 15.1.5.3 Diagram: Embedding Failure {#15.1.5.3}
+### 15.1.5.2 Diagram: Embedding Failure {#15.1.5.2}
 
 :::note[**Visualization of the Embedding Failure of Entanglement Bridges due to the Continuum Limit**]
 :::
@@ -9290,6 +9281,15 @@ Topological bridges (entanglement) represent singular, high-frequency connection
                                           * The "Shortcut" is topologically 
                                             present but geometrically absent.
 ```
+
+### 15.1.5.3 Commentary: Invisibility of High-Frequency Topology {#15.1.5.3}
+
+:::info[**Physical Interpretation of Screening as a Low-Pass Geometric Filter**]
+:::
+
+The proof of the Screening Condition reveals that the emergent spacetime manifold acts as a low-pass filter on the underlying causal graph. The "geometry" of General Relativity is constructed from the statistical averages of billions of causal interactions. It represents the collective, macroscopic behavior of the vacuum, the "mean field."
+
+Topological bridges (entanglement) represent singular, high-frequency connections, single threads of causality that defy the local average. Because they lack the volume scaling required to define a 3D neighborhood, the manifold reconstruction process treats them as noise rather than signal. They are mathematically "screened" out of the metric tensor much like a single wire is invisible to a map of a mountain range. The wire exists (the graph is connected), but the map (the geometry) cannot resolve it. This creates the physical reality of the Bi-Metric system: particles communicate via the wire ($d_{topo}$), while gravity propagates through the mountain ($d_{geo}$).
 
 ---
 
@@ -9495,11 +9495,11 @@ The proof proceeds via Direct Construction, showing that topological shortcuts b
 │
 ├── 15.2.2 Lemma: Path Integral Dominance
 │   ├── 15.2.2.1 Proof: Path Integral Dominance
-│   └── 15.2.2.2 Commentary: The Signal Takes the Bridge
+│   └── 15.2.2.3 Commentary: The Signal Takes the Bridge
 │
 ├── 15.2.3 Lemma: Correlation Bridge
 │   ├── 15.2.3.1 Proof: Correlation Bridge
-│   └── 15.2.3.2 Commentary: Tunneling Through the Bulk
+│   └── 15.2.3.3 Commentary: Tunneling Through the Bulk
 │
 ├── 15.2.4 Lemma: Tsirelson Bound
 │   ├── 15.2.4.1 Proof: Tsirelson Bound
@@ -9590,20 +9590,7 @@ Squaring $|\mathcal{A}_{\text{total}}| = |\mathcal{A}_{bridge}|(1 + \mathcal{A}_
 
 Q.E.D.
 
-### 15.2.2.2 Commentary: Signal Takes the Bridge {#15.2.2.2}
-
-:::info[**Physical Interpretation: The Principle of Least Action in Network Topology**]
-:::
-
-We are witnessing the "Principle of Least Action" in its rawest, most discrete form. In classical mechanics, a particle takes the path that minimizes the action integral. In Quantum Braid Dynamics, the "particle" (the correlation) explores *every* path, but the "action" is simply the number of rewrite steps required to transport the information.
-
-Consider the choice facing the quantum state:
-1.  **Path A (The Bulk):** Transmit the qubit state by swapping it neighbor-to-neighbor through a billion intermediate nodes ($d_{geo}$). Each swap introduces a chance for decoherence and costs thermodynamic action. The probability amplitude for this path is $e^{-\text{huge number}}$.
-2.  **Path B (The Bridge):** Transmit the state across the single stabilizer link ($d_{topo}$). One swap. Done. The probability amplitude is $e^{-\text{small number}}$.
-
-The mathematical derivation (**Path Integral Dominance** <Ref id="15.2.2.1" label="§15.2.2.1" />) is simply formalizing the obvious: the universe is efficient. It doesn't "know" that the bulk path corresponds to a straight line in our emergent 3D space. It only knows that the bridge path is cheaper. The signal "tunnels" through the bulk not because it violates the speed limit, but because it found a wormhole where the speed limit ($c=1$ hop/tick) gets you there in one tick. To the graph, $A$ and $B$ are not far apart; they are touching. The mystery of Bell non-locality is resolved by realizing that "distance" is an emergent statistical cost function, and entanglement is a subsidy that sets that cost to zero.
-
-### 15.2.2.3 Visual: Bell Shortcut
+### 15.2.2.2 Visual: Bell Shortcut
 
 This visualizes **Path Integral Dominance** <Ref id="15.2.2" label="§15.2.2" />. In the Bell experiment, a "signal" (correlation) seems to travel instantaneously. QBD resolves this by showing that the "signal" travels at speed $c = 1$ (1 hop per tick) along the shortcut. It does not traverse the bulk. The violation of Bell's Inequality is simply the observation that the Graph Metric ($d_{topo}$) creates shorter loops than the Riemannian Metric ($d_{geo}$) allows, bypassing the light cone defined by the bulk.
 
@@ -9638,6 +9625,19 @@ This visualizes **Path Integral Dominance** <Ref id="15.2.2" label="§15.2.2" />
         not Euclidean distance. The path was just short.
 
 ```
+
+### 15.2.2.3 Commentary: Signal Takes the Bridge {#15.2.2.3}
+
+:::info[**Physical Interpretation: The Principle of Least Action in Network Topology**]
+:::
+
+We are witnessing the "Principle of Least Action" in its rawest, most discrete form. In classical mechanics, a particle takes the path that minimizes the action integral. In Quantum Braid Dynamics, the "particle" (the correlation) explores *every* path, but the "action" is simply the number of rewrite steps required to transport the information.
+
+Consider the choice facing the quantum state:
+1.  **Path A (The Bulk):** Transmit the qubit state by swapping it neighbor-to-neighbor through a billion intermediate nodes ($d_{geo}$). Each swap introduces a chance for decoherence and costs thermodynamic action. The probability amplitude for this path is $e^{-\text{huge number}}$.
+2.  **Path B (The Bridge):** Transmit the state across the single stabilizer link ($d_{topo}$). One swap. Done. The probability amplitude is $e^{-\text{small number}}$.
+
+The mathematical derivation (**Path Integral Dominance** <Ref id="15.2.2.1" label="§15.2.2.1" />) is simply formalizing the obvious: the universe is efficient. It doesn't "know" that the bulk path corresponds to a straight line in our emergent 3D space. It only knows that the bridge path is cheaper. The signal "tunnels" through the bulk not because it violates the speed limit, but because it found a wormhole where the speed limit ($c=1$ hop/tick) gets you there in one tick. To the graph, $A$ and $B$ are not far apart; they are touching. The mystery of Bell non-locality is resolved by realizing that "distance" is an emergent statistical cost function, and entanglement is a subsidy that sets that cost to zero.
 
 ---
 
@@ -9712,18 +9712,7 @@ This confirms that the topological bridge effectively "short-circuits" the expon
 
 Q.E.D.
 
-### 15.2.3.2 Commentary: Tunneling Through the Bulk {#15.2.3.2}
-
-:::info[**Physical Interpretation: The Bulk as an Information Insulator**]
-:::
-
-To understand why Bell correlations persist across vast distances, we must view the bulk geometry not as "empty space," but as a physical medium, a "dielectric" of causality. In the QBD framework, the bulk is composed of a dense network of local interactions (the vacuum foam). Transmitting a signal through this medium is expensive; the signal must hop from node to node, and at each step, the noise of the vacuum (the mass gap) eats away at the correlation amplitude. This is why standard correlations decay exponentially with distance ($e^{-r/\xi}$). The bulk is an **Information Insulator**.
-
-An entanglement bridge, however, acts as a **Superconducting Wire** that punctures this insulator. Because the bridge edge is a direct topological link, the signal bypasses the dissipative medium of the bulk entirely. It does not travel *through* the intervening space; it travels *around* it, utilizing a higher-dimensional connection that the 3D manifold cannot represent.
-
-The "Tunneling" metaphor here is topological, not potential-based. The signal doesn't overcome a barrier; it ignores the existence of the barrier. To the entangled particles, the light-years of spacetime separating them are a fiction created by the path-integral statistics of the bulk. They remain in direct contact, shaking hands through the tunnel while the universe expands around them.
-
-### 15.2.3.3 Visual: Hub-and-Spoke vs Distributed Mesh
+### 15.2.3.2 Visual: Hub-and-Spoke vs Distributed Mesh
 
 This illustrates **Teleportation Protocol** <Ref id="15.3.4" label="§15.3.4" /> (Multipartite Topology). It compares two extreme forms of entanglement: the GHZ state (Star Graph) and the W-state or Cluster State (Mesh). This topological distinction determines how "robust" the geometry is. A Hub-and-Spoke geometry is fragile (cut the hub, space collapses), while a Mesh geometry (spacetime) is resilient.
 
@@ -9747,6 +9736,17 @@ This illustrates **Teleportation Protocol** <Ref id="15.3.4" label="§15.3.4" />
     => Gravity requires Mesh Topology (Redundancy).
 
 ```
+
+### 15.2.3.3 Commentary: Tunneling Through the Bulk {#15.2.3.3}
+
+:::info[**Physical Interpretation: The Bulk as an Information Insulator**]
+:::
+
+To understand why Bell correlations persist across vast distances, we must view the bulk geometry not as "empty space," but as a physical medium, a "dielectric" of causality. In the QBD framework, the bulk is composed of a dense network of local interactions (the vacuum foam). Transmitting a signal through this medium is expensive; the signal must hop from node to node, and at each step, the noise of the vacuum (the mass gap) eats away at the correlation amplitude. This is why standard correlations decay exponentially with distance ($e^{-r/\xi}$). The bulk is an **Information Insulator**.
+
+An entanglement bridge, however, acts as a **Superconducting Wire** that punctures this insulator. Because the bridge edge is a direct topological link, the signal bypasses the dissipative medium of the bulk entirely. It does not travel *through* the intervening space; it travels *around* it, utilizing a higher-dimensional connection that the 3D manifold cannot represent.
+
+The "Tunneling" metaphor here is topological, not potential-based. The signal doesn't overcome a barrier; it ignores the existence of the barrier. To the entangled particles, the light-years of spacetime separating them are a fiction created by the path-integral statistics of the bulk. They remain in direct contact, shaking hands through the tunnel while the universe expands around them.
 
 ---
 
@@ -10012,7 +10012,7 @@ The proof proceeds via Direct Construction, establishing that the information-th
 │
 ├── 15.3.2 Lemma: Isoperimetric Deficit
 │   ├── 15.3.2.1 Proof: Isoperimetric Deficit
-│   └── 15.3.2.2 Commentary: High Connectivity Pinches Geometry
+│   └── 15.3.2.3 Commentary: High Connectivity Pinches Geometry
 │
 ├── 15.3.3 Lemma: Emergent Throat
 │   ├── 15.3.3.1 Proof: Emergent Throat
@@ -10094,18 +10094,7 @@ The boundary $\ell_{AB}$ is "too small" to contain the volume $\Omega_B$ under t
 
 Q.E.D.
 
-### 15.3.2.2 Commentary: High Connectivity Pinches Geometry {#15.3.2.2}
-
-:::info[**Physical Interpretation: The Bag of Gold Geometry**]
-:::
-
-In standard geometry, if you want to enclose a large volume, you need a large surface. You cannot fit a football inside a thimble unless you cheat the geometry. The "Isoperimetric Deficit" is the mathematical proof that entanglement is exactly this kind of cheat.
-
-Imagine region $B$ is a massive galaxy. In the bulk manifold, the boundary of a galaxy is a sphere light-years across. But because $B$ is entangled with $A$ via a single Bell pair, there exists a slice through the graph where the *entire* boundary of that galaxy is just one edge, one bit of information.
-
-To an observer constrained to the manifold, this is a paradox. How can so much information ($N$ nodes) be "behind" such a tiny window? The only geometric shape that allows this is a "Bag of Gold" or a wormhole: a narrow throat (the bridge) that opens up into a vast interior capability. The bridge effectively "pinches" the spacetime manifold, sewing two distant points together. The graph is not just a lattice; it is a fabric that has been folded and stitched. The "defect" in the area-to-volume ratio is the fingerprint of this stitch.
-
-### 15.3.2.3 Visual: Wasserstein Throat {#15.3.2.3}
+### 15.3.2.2 Visual: Wasserstein Throat {#15.3.2.2}
 
 This diagram corresponds to **Transport Cost Reduction (ER=EPR)** <Ref id="15.3.1" label="§15.3.1" />. It visualizes the **Einstein-Rosen Bridge** as an "Isoperimetric Deficit." The area of the boundary (Entanglement Entropy) is large, but the volume connecting them is "pinched" into a narrow throat. The width of the throat represents the number of active Bell pairs (Capacity).
 
@@ -10135,6 +10124,17 @@ This diagram corresponds to **Transport Cost Reduction (ER=EPR)** <Ref id="15.3.
       closer in the Bulk metric (ER = EPR).
 
 ```
+
+### 15.3.2.3 Commentary: High Connectivity Pinches Geometry {#15.3.2.3}
+
+:::info[**Physical Interpretation: The Bag of Gold Geometry**]
+:::
+
+In standard geometry, if you want to enclose a large volume, you need a large surface. You cannot fit a football inside a thimble unless you cheat the geometry. The "Isoperimetric Deficit" is the mathematical proof that entanglement is exactly this kind of cheat.
+
+Imagine region $B$ is a massive galaxy. In the bulk manifold, the boundary of a galaxy is a sphere light-years across. But because $B$ is entangled with $A$ via a single Bell pair, there exists a slice through the graph where the *entire* boundary of that galaxy is just one edge, one bit of information.
+
+To an observer constrained to the manifold, this is a paradox. How can so much information ($N$ nodes) be "behind" such a tiny window? The only geometric shape that allows this is a "Bag of Gold" or a wormhole: a narrow throat (the bridge) that opens up into a vast interior capability. The bridge effectively "pinches" the spacetime manifold, sewing two distant points together. The graph is not just a lattice; it is a fabric that has been folded and stitched. The "defect" in the area-to-volume ratio is the fingerprint of this stitch.
 
 ---
 
@@ -10485,7 +10485,7 @@ The argument proceeds via Direct Construction, re-framing the evolution of the g
 │
 ├── 15.4.3 Lemma: Ensemble Indeterminacy
 │   ├── 15.4.3.1 Proof: Ensemble Indeterminacy
-│   └── 15.4.3.2 Commentary: The Past is Not Fixed
+│   └── 15.4.3.3 Commentary: The Past is Not Fixed
 │
 ├── 15.4.4 Lemma: Block Universe as Fixed Point
 │   ├── 15.4.4.1 Proof: Block Universe as Fixed Point
@@ -10563,18 +10563,7 @@ Since $P(m) \neq P_{classical}(m)$ whenever the interference term is non-zero (w
 
 Q.E.D.
 
-### 15.4.3.2 Commentary: Past is Not Fixed {#15.4.3.2}
-
-:::info[**Physical Interpretation: History as a Wavefunction**]
-:::
-
-The **Ensemble Indeterminacy** <Ref id="15.4.3" label="§15.4.3" /> confronts the most counterintuitive aspect of quantum mechanics: the malleability of the past. Our intuition tells us that the past is a closed book, even if we did not read it, the words were written. The "Ensemble Indeterminacy" lemma proves this intuition wrong.
-
-In the Quantum Eraser experiment, a photon travels through a double slit. At time $t$ (passing the slits), common sense says it must be at either Slit A or Slit B. But the mathematics shows that if we choose to measure the interference pattern at time $t_f$ (the future), the photon *must* have passed through both. If we choose to measure "which-path" information at $t_f$, the photon *must* have passed through only one.
-
-The "History" of the particle is not a rigid line traced through spacetime; it is a braid of possibilities that remains loose until the final knot is tied. Until the measurement is made, the question "Where was the particle at time $t$?" has no answer. It was not at A. It was not at B. It was in the superposition $A+B$. The "past" is not a fixed record; it is a vector in Hilbert space, evolving and interfering with itself until the boundary conditions of the future force it to crystallize into a specific shape.
-
-### 15.4.3.3 Visual: Eraser Filter Logic
+### 15.4.3.2 Visual: Eraser Filter Logic
 
 This visualizes the **Quantum Eraser** mechanism in QBD (**Block Universe as Fixed Point** <Ref id="15.4.4" label="§15.4.4" />). Instead of "retrocausality" (changing the past), QBD treats the eraser as a **Post-Selection Filter** on the History Ensemble. The "Past" is a bundle of cached histories. The measurement at the end simply sorts these histories into "Interference" or "Which-Path" bins.
 
@@ -10609,6 +10598,17 @@ This visualizes the **Quantum Eraser** mechanism in QBD (**Block Universe as Fix
       graph histories to analyze.
 
 ```
+
+### 15.4.3.3 Commentary: Past is Not Fixed {#15.4.3.3}
+
+:::info[**Physical Interpretation: History as a Wavefunction**]
+:::
+
+The **Ensemble Indeterminacy** <Ref id="15.4.3" label="§15.4.3" /> confronts the most counterintuitive aspect of quantum mechanics: the malleability of the past. Our intuition tells us that the past is a closed book, even if we did not read it, the words were written. The "Ensemble Indeterminacy" lemma proves this intuition wrong.
+
+In the Quantum Eraser experiment, a photon travels through a double slit. At time $t$ (passing the slits), common sense says it must be at either Slit A or Slit B. But the mathematics shows that if we choose to measure the interference pattern at time $t_f$ (the future), the photon *must* have passed through both. If we choose to measure "which-path" information at $t_f$, the photon *must* have passed through only one.
+
+The "History" of the particle is not a rigid line traced through spacetime; it is a braid of possibilities that remains loose until the final knot is tied. Until the measurement is made, the question "Where was the particle at time $t$?" has no answer. It was not at A. It was not at B. It was in the superposition $A+B$. The "past" is not a fixed record; it is a vector in Hilbert space, evolving and interfering with itself until the boundary conditions of the future force it to crystallize into a specific shape.
 
 ---
 
@@ -11099,18 +11099,7 @@ The **Causal Tensor Network** is defined as the hierarchical mapping $\mathcal{T
     where $D$ represents the depth of the renormalization flow.
 4.  **Emergent Dimension:** The depth coordinate $z = k \cdot \ell_0$ constitutes an emergent spatial dimension orthogonal to the boundary, identifying the renormalization scale with the radial coordinate of an Anti-de Sitter (AdS) geometry.
 
-### 16.1.1.1 Commentary: Renormalization as Geometry {#16.1.1.1}
-
-:::info[**Physical Interpretation of Scale via Radial Holographic Geometry**]
-:::
-
-Establishing the equivalence between scale renormalization and radial metric depth provides the foundational microscopic dictionary for holographic spacetime emergence. In classical general relativity, three spatial dimensions are postulated a priori as smooth background primitives. Within Quantum Braid Dynamics, the radial bulk dimension $z$ emerges dynamically from the coarse-graining of boundary graph degrees of freedom under scale renormalization flow.
-
-The UV boundary at radial cutoff $z=0$ contains the microscopic, un-coarse-grained quantum state of the boundary causal graph. As the Multi-scale Entanglement Renormalization Ansatz (MERA) network progresses into the bulk ($z > 0$), successive layers of unitary disentanglers and isometric coarse-grainers contract short-range entanglement while preserving long-range topological correlations. The network nodes function as physical building blocks of an emergent Anti-de Sitter (AdS) geometry.
-
-This scale-geometry duality demonstrates that Anti-de Sitter bulk physics is the geometric manifestation of boundary entanglement thermodynamics. Radial distance into the bulk measures the degree of scale coarse-graining applied to boundary states. Holographic spacetime emergence is thus established as an architectural consequence of quantum information renormalization across relational graph networks.
-
-### 16.1.1.2 Diagram: Hyperbolic Discretization {#16.1.1.2}
+### 16.1.1.1 Diagram: Hyperbolic Discretization {#16.1.1.1}
 
 :::note[**Visualization via Hyperbolic Discretization**]
 :::
@@ -11146,6 +11135,17 @@ This scale-geometry duality demonstrates that Anti-de Sitter bulk physics is the
   This lattice discretizes a hyperbolic space with negative curvature (AdS).
   Path length through the network = Geodesic distance in the Bulk.
 ```
+
+### 16.1.1.2 Commentary: Renormalization as Geometry {#16.1.1.2}
+
+:::info[**Physical Interpretation of Scale via Radial Holographic Geometry**]
+:::
+
+Establishing the equivalence between scale renormalization and radial metric depth provides the foundational microscopic dictionary for holographic spacetime emergence. In classical general relativity, three spatial dimensions are postulated a priori as smooth background primitives. Within Quantum Braid Dynamics, the radial bulk dimension $z$ emerges dynamically from the coarse-graining of boundary graph degrees of freedom under scale renormalization flow.
+
+The UV boundary at radial cutoff $z=0$ contains the microscopic, un-coarse-grained quantum state of the boundary causal graph. As the Multi-scale Entanglement Renormalization Ansatz (MERA) network progresses into the bulk ($z > 0$), successive layers of unitary disentanglers and isometric coarse-grainers contract short-range entanglement while preserving long-range topological correlations. The network nodes function as physical building blocks of an emergent Anti-de Sitter (AdS) geometry.
+
+This scale-geometry duality demonstrates that Anti-de Sitter bulk physics is the geometric manifestation of boundary entanglement thermodynamics. Radial distance into the bulk measures the degree of scale coarse-graining applied to boundary states. Holographic spacetime emergence is thus established as an architectural consequence of quantum information renormalization across relational graph networks.
 
 ---
 
@@ -11640,8 +11640,8 @@ The argument proceeds via Direct Construction, analyzing the topological and the
 │
 ├── 16.2.4 Lemma: Holographic Screen Mechanism
 │   ├── 16.2.4.1 Proof: Holographic Screen Mechanism
-│   ├── 16.2.4.2 Commentary: The Saturated Horizon
-│   └── 16.2.4.3 Diagram: Saturated Horizon
+│   ├── 16.2.4.2 Diagram: Saturated Horizon
+│   └── 16.2.4.3 Commentary: The Saturated Horizon
 │
 ├── 16.2.5 Lemma: Geometric Tiling Factor of Trapped Surfaces
 │   ├── 16.2.5.1 Proof: Geometric Tiling Factor of Trapped Surfaces
@@ -11742,18 +11742,7 @@ Re-arranging establishes that the entropy capacity increase is strictly proporti
 
 Q.E.D.
 
-### 16.2.4.2 Commentary: Saturated Horizon {#16.2.4.2}
-
-:::info[**Physical Interpretation of Information Sedimentation via Boundary Accretion**]
-:::
-
-The holographic screen mechanism provides a mechanical derivation for why black holes exhibit area-proportional Bekenstein-Hawking entropy. When a spatial region reaches critical topological density $\rho_{\text{max}}$, the interior graph volume loses the capacity to store additional entanglement entropy. Any net incoming information flux $\Phi_S > 0$ is rejected by the incompressible interior and forced to accrete onto the surrounding boundary surface.
-
-Information deposition at the boundary causes the outer horizon shell to expand by a thickness equal to the lattice cutoff scale $\ell_0$. Incoming quantum bits accumulate on the two-dimensional boundary surface like physical sediment on a rigid substrate. The total entropy capacity of the expanding horizon scales directly with its surface area ($\Delta S = \rho_{\text{max}} \ell_0 \cdot \text{Area}(\partial\Omega)$), converting three-dimensional volumetric information into two-dimensional boundary area scaling.
-
-This sedimentation mechanism resolves the long-standing mystery of holographic scaling in black hole physics. Event horizons expand not because interior space expands, but because incoming information is compelled to coat the outer boundary shell. Holographic screens act as physical thermodynamic membranes storing the total entanglement entropy of the enclosed bulk.
-
-### 16.2.4.3 Diagram: Saturated Horizon {#16.2.4.3}
+### 16.2.4.2 Diagram: Saturated Horizon {#16.2.4.2}
 
 :::note[**Visualization via Saturated Horizon**]
 :::
@@ -11784,6 +11773,17 @@ PHASE I: SPARSE VACUUM               PHASE II: SATURATED HORIZON
                                                     |       |       |
                                                 [ Incoming Information ]
 ```
+
+### 16.2.4.3 Commentary: Saturated Horizon {#16.2.4.3}
+
+:::info[**Physical Interpretation of Information Sedimentation via Boundary Accretion**]
+:::
+
+The holographic screen mechanism provides a mechanical derivation for why black holes exhibit area-proportional Bekenstein-Hawking entropy. When a spatial region reaches critical topological density $\rho_{\text{max}}$, the interior graph volume loses the capacity to store additional entanglement entropy. Any net incoming information flux $\Phi_S > 0$ is rejected by the incompressible interior and forced to accrete onto the surrounding boundary surface.
+
+Information deposition at the boundary causes the outer horizon shell to expand by a thickness equal to the lattice cutoff scale $\ell_0$. Incoming quantum bits accumulate on the two-dimensional boundary surface like physical sediment on a rigid substrate. The total entropy capacity of the expanding horizon scales directly with its surface area ($\Delta S = \rho_{\text{max}} \ell_0 \cdot \text{Area}(\partial\Omega)$), converting three-dimensional volumetric information into two-dimensional boundary area scaling.
+
+This sedimentation mechanism resolves the long-standing mystery of holographic scaling in black hole physics. Event horizons expand not because interior space expands, but because incoming information is compelled to coat the outer boundary shell. Holographic screens act as physical thermodynamic membranes storing the total entanglement entropy of the enclosed bulk.
 
 ---
 
@@ -12889,18 +12889,7 @@ The **Causal Tube** $\mathcal{T}$ is herein defined as the history subgraph gene
 
 4.  **Worldsheet Mapping:** In the continuum limit, the discrete set of plaquettes comprising $\mathcal{T}$ maps to a continuous 2D surface $\Sigma$ embedded in the emergent spacetime manifold $M$. The "Area" of $\Sigma$ corresponds to the number of active update events required to propagate the braid.
 
-### 17.1.1.1 Commentary: Anatomy of a Discrete String {#17.1.1.1}
-
-:::info[**Physical Interpretation of Causal Tubes via Algorithmic Graph Evolution**]
-:::
-
-Understanding the Causal Tube requires viewing physical motion as a sequence of discrete algorithmic updates across relational graph states. In cellular automata, persistent excitation patterns move across background lattices by sequentially toggling state memory at adjacent sites. When all time slices of the computational history are stacked sequentially, the trajectory of the excitation traces out a continuous bounding cylinder embedded within the spacetime volume.
-
-Within Quantum Braid Dynamics, physical particles are localized topological twists spanning graph edge configurations. Translating a topological twist from an initial node cluster to a target destination requires the relational graph to perform an exact sequence of discrete Alexander rewrites. The Causal Tube records the full spatiotemporal history of these local topological rewrites, establishing a physical worldsheet connecting initial and final state boundaries.
-
-Translating graph topological defects carries a finite, irreducible action cost computed by the number of active graph updates. Variational minimization of the total update cost forces propagating topological loops to follow paths of minimal swept area through Lorentzian graph histories. Particles behave as 1D relativistic strings because spatial transport is computationally constrained by the minimal surface geometry of discrete causal update tubes.
-
-### 17.1.1.2 Diagram: Braid Sweeping a Surface {#17.1.1.2}
+### 17.1.1.1 Diagram: Braid Sweeping a Surface {#17.1.1.1}
 
 :::note[**Schematic Representation of Braid Sweeping via Causal Tube Worldsheet in Spacetime**]
 :::
@@ -12931,6 +12920,17 @@ Translating graph topological defects carries a finite, irreducible action cost 
     3. The locus of all active updates forms a 2D cylinder in 3D spacetime.
     4. Minimizing the update count (Action) = Minimizing Surface Area.
 ```
+
+### 17.1.1.2 Commentary: Anatomy of a Discrete String {#17.1.1.2}
+
+:::info[**Physical Interpretation of Causal Tubes via Algorithmic Graph Evolution**]
+:::
+
+Understanding the Causal Tube requires viewing physical motion as a sequence of discrete algorithmic updates across relational graph states. In cellular automata, persistent excitation patterns move across background lattices by sequentially toggling state memory at adjacent sites. When all time slices of the computational history are stacked sequentially, the trajectory of the excitation traces out a continuous bounding cylinder embedded within the spacetime volume.
+
+Within Quantum Braid Dynamics, physical particles are localized topological twists spanning graph edge configurations. Translating a topological twist from an initial node cluster to a target destination requires the relational graph to perform an exact sequence of discrete Alexander rewrites. The Causal Tube records the full spatiotemporal history of these local topological rewrites, establishing a physical worldsheet connecting initial and final state boundaries.
+
+Translating graph topological defects carries a finite, irreducible action cost computed by the number of active graph updates. Variational minimization of the total update cost forces propagating topological loops to follow paths of minimal swept area through Lorentzian graph histories. Particles behave as 1D relativistic strings because spatial transport is computationally constrained by the minimal surface geometry of discrete causal update tubes.
 
 ---
 
@@ -13390,18 +13390,7 @@ The energy spectrum $E$ of a closed topological defect $\gamma$ on a compactifie
 
     This spectrum exhibits the symmetry $M(R, n, w) = M(\alpha'/R, w, n)$, establishing T-Duality.
 
-### 17.2.1.1 Commentary: Big Circle and the Little Circle {#17.2.1.1}
-
-:::info[**Physical Interpretation of Scale Inversion via Winding-Momentum Reciprocity**]
-:::
-
-Comparing point-particle geometry with string worldsheet topology highlights the fundamental difference between continuum point-like dynamics and relational graph physics. Point particles probe target spaces exclusively through translational momentum excitations, where the energy cost scales inversely with compactification radius ($E_n \sim n/R$). Probing ultra-short distances $R \to 0$ in point field theories requires arbitrarily high momentum energies, leading to ultraviolet divergences and mathematical breakdown.
-
-Extended 1D strings wrap around compact spatial dimensions, introducing topological winding modes whose energy scales linearly with radius ($E_m \sim m R / \ell_P^2$). In large spatial geometries ($R \gg \ell_P$), translational momentum modes represent low-energy excitations while winding modes remain mass-suppressed. In sub-Planckian geometries ($R \ll \ell_P$), momentum modes become heavily mass-suppressed, whereas topological winding modes become cheap, low-energy physical excitations.
-
-Reciprocity between momentum and winding modes establishes T-duality ($R \leftrightarrow \ell_P^2 / R$, $n \leftrightarrow m$) as an exact physical symmetry. Probing a spatial compactification of radius $R < \ell_P$ is physically indistinguishable from probing a dual large geometry $R' > \ell_P$. The Planck length does not act as a sharp physical wall; it functions as a smooth, self-dual reflective boundary, preventing the existence of sub-Planckian spatial singularities.
-
-### 17.2.1.2 Diagram: Winding/Momentum Duality {#17.2.1.2}
+### 17.2.1.1 Diagram: Winding/Momentum Duality {#17.2.1.1}
 
 :::note[**Visualization via Winding/Momentum Duality**]
 :::
@@ -13433,6 +13422,17 @@ COMPACT DIMENSION (Circle of Radius R)
       Conclusion: The physics of a graph with radius R is identical
       to a graph with radius 1/R if we swap n <-> w.
 ```
+
+### 17.2.1.2 Commentary: Big Circle and the Little Circle {#17.2.1.2}
+
+:::info[**Physical Interpretation of Scale Inversion via Winding-Momentum Reciprocity**]
+:::
+
+Comparing point-particle geometry with string worldsheet topology highlights the fundamental difference between continuum point-like dynamics and relational graph physics. Point particles probe target spaces exclusively through translational momentum excitations, where the energy cost scales inversely with compactification radius ($E_n \sim n/R$). Probing ultra-short distances $R \to 0$ in point field theories requires arbitrarily high momentum energies, leading to ultraviolet divergences and mathematical breakdown.
+
+Extended 1D strings wrap around compact spatial dimensions, introducing topological winding modes whose energy scales linearly with radius ($E_m \sim m R / \ell_P^2$). In large spatial geometries ($R \gg \ell_P$), translational momentum modes represent low-energy excitations while winding modes remain mass-suppressed. In sub-Planckian geometries ($R \ll \ell_P$), momentum modes become heavily mass-suppressed, whereas topological winding modes become cheap, low-energy physical excitations.
+
+Reciprocity between momentum and winding modes establishes T-duality ($R \leftrightarrow \ell_P^2 / R$, $n \leftrightarrow m$) as an exact physical symmetry. Probing a spatial compactification of radius $R < \ell_P$ is physically indistinguishable from probing a dual large geometry $R' > \ell_P$. The Planck length does not act as a sharp physical wall; it functions as a smooth, self-dual reflective boundary, preventing the existence of sub-Planckian spatial singularities.
 
 ---
 
@@ -14251,18 +14251,7 @@ The **Chiral Fusion** forming the **Heterotic State Space** $\mathcal{H}_{Het}$ 
 
     The discrete graph topology favors the $E_8 \times E_8$ splitting due to the disconnected nature of the shadow sector (Gravity) vs. the visible sector (Matter).
 
-### 17.4.1.1 Commentary: Internal Phase Dial {#17.4.1.1}
-
-:::info[**Physical Interpretation of Gauge Charges via Internal Lattice Momentum**]
-:::
-
-Translating internal geometric dimensions into discrete gauge charges reveals the nature of fundamental interactions. In classical electrodynamics, gauge charges are treated as fixed scalar constants assigned to point particles. Within Quantum Braid Dynamics, gauge charges represent quantized momentum vectors executing internal rotations across compactified dimensions of the relational vacuum network.
-
-Left-moving worldsheet modes inhabit 16 internal compactified dimensions whose geometry is frozen into a discrete lattice structure. Because internal spatial coordinates are periodic ($x^I \sim x^I + 2\pi R$), internal momentum components are strictly quantized into integer multiples of inverse radii. Macroscopic observers embedded within the emergent 4D spacetime cannot observe the 16 hidden compact dimensions directly, perceiving internal momentum excitations as discrete gauge charges.
-
-Compactifying the internal 16-dimensional space onto the even self-dual root lattice $\Gamma_{E_8 \times E_8}$ maximizes vacuum information packing efficiency. The $E_8 \times E_8$ root lattice provides the densest sphere packing possible in 8 dimensions (applied to dual chiral sectors), optimizing discrete update propagation. Fundamental forces are revealed as spatial geometry occurring within internal dimensions, where gauge couplings correspond to quantized momentum transfers across the vacuum lattice.
-
-### 17.4.1.2 Diagram: Heterotic Construction {#17.4.1.2}
+### 17.4.1.1 Diagram: Heterotic Construction {#17.4.1.1}
 
 :::note[**Visualization via Heterotic Construction**]
 :::
@@ -14304,6 +14293,17 @@ THE HETEROTIC GRAPH CONSTRUCTION
       rank of the internal gauge group (E8 x E8), encoded in the
       topological phases of the graph lattice.
 ```
+
+### 17.4.1.2 Commentary: Internal Phase Dial {#17.4.1.2}
+
+:::info[**Physical Interpretation of Gauge Charges via Internal Lattice Momentum**]
+:::
+
+Translating internal geometric dimensions into discrete gauge charges reveals the nature of fundamental interactions. In classical electrodynamics, gauge charges are treated as fixed scalar constants assigned to point particles. Within Quantum Braid Dynamics, gauge charges represent quantized momentum vectors executing internal rotations across compactified dimensions of the relational vacuum network.
+
+Left-moving worldsheet modes inhabit 16 internal compactified dimensions whose geometry is frozen into a discrete lattice structure. Because internal spatial coordinates are periodic ($x^I \sim x^I + 2\pi R$), internal momentum components are strictly quantized into integer multiples of inverse radii. Macroscopic observers embedded within the emergent 4D spacetime cannot observe the 16 hidden compact dimensions directly, perceiving internal momentum excitations as discrete gauge charges.
+
+Compactifying the internal 16-dimensional space onto the even self-dual root lattice $\Gamma_{E_8 \times E_8}$ maximizes vacuum information packing efficiency. The $E_8 \times E_8$ root lattice provides the densest sphere packing possible in 8 dimensions (applied to dual chiral sectors), optimizing discrete update propagation. Fundamental forces are revealed as spatial geometry occurring within internal dimensions, where gauge couplings correspond to quantized momentum transfers across the vacuum lattice.
 
 ---
 

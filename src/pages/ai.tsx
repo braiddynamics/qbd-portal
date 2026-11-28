@@ -14,7 +14,7 @@ const SITE_INFO = {
   github: 'https://github.com/braiddynamics/qbd-portal',
   contact: 'https://x.com/BraidDynamics',
   license: 'https://braiddynamics.com/legal',
-  lastUpdated: '2026-11-17',
+  lastUpdated: '2026-11-27',
 };
 
 const DESCRIPTION = `Quantum Braid Dynamics (QBD) is an independent theoretical physics research project
@@ -705,7 +705,7 @@ Machine-readable download catalogue:
         </table>
 
         <p style={{ fontSize: '0.85rem' }}>
-          Complete definitions for all 1,568 terms used in the monograph:{' '}
+          Complete definitions for all 1,590 terms used in the monograph:{' '}
           <a href="https://braiddynamics.com/data/definitions.json" style={s.a}>
             https://braiddynamics.com/data/definitions.json
           </a>

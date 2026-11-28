@@ -1149,16 +1149,7 @@ The **Tripartite Braid**, denoted as $\beta_3$, is defined strictly as a prime t
 3.  **Algebraic Generation:** The configuration generates the non-abelian Braid Group on three strands, denoted $B_3$, which satisfies the Yang-Baxter equation $b_1 b_2 b_1 = b_2 b_1 b_2$ and embeds the Special Unitary algebra $\mathfrak{su}(3)$ via three-dimensional fundamental representations.
 4.  **Logical Protection:** The configuration occupies a protected logical subspace within the Quantum Error-Correcting Code codespace $\mathcal{C}$ **Generalized Stabilizer Formulation** <Ref id="3.5.1" label="§3.5.1" />, characterized by the enforcement of $+1$ eigenvalues for the Geometric Stabilizers $K_{\text{geom}} = ZZZ$ **Hard Constraint Validity**.
 
-### 6.2.1.1 Commentary: Tripartite Necessity {#6.2.1.1}
-
-:::info[**Selection of the Three-Ribbon Braid through Stability Optimization**]
-:::
-
-The **Tripartite Braid** <Ref id="6.2.1" label="§6.2.1" /> identifies the tripartite braid as the unique solution to the optimization problem posed by the vacuum's constraints: it maximizes stability while minimizing complexity. The derivation rests on excluding all simpler forms. A single ribbon, while capable of twisting, lacks the mutual support required for permanence; local moves can convert its twist into a loop and excise it. A system of two ribbons forms a link, yet its algebraic structure remains Abelian; the generators of the braid group $B_2$ commute, rendering it incapable of supporting the non-linear, self-interacting gauge fields characteristic of the strong nuclear force.
-
-The three-ribbon braid represents the first threshold of true complexity. It forms a structure where the stability of each strand depends on the presence of the others, creating a collective lock analogous to the Borromean rings. Furthermore, the braid group $B_3$ generates a non-Abelian algebra, mapping directly to the $SU(3)$ symmetry required for color charge. This form emerges as the "atom" of topology, the simplest possible knot that exhibits both the physical robustness to survive vacuum fluctuations and the algebraic richness to support non-trivial interactions. Nature selects the tripartite form not through arbitrary design, but because it constitutes the lowest-energy configuration that satisfies the dual requirements of existence (stability) and interaction (non-Abelian charge).
-
-### 6.2.1.2 Diagram: Prime Braid Diagram {#6.2.1.2}
+### 6.2.1.1 Diagram: Prime Braid Diagram {#6.2.1.1}
 
 :::note[**Visual Representation of the Tripartite Knot Structure as Algebraic Generators**]
 :::
@@ -1200,6 +1191,15 @@ The three-ribbon braid represents the first threshold of true complexity. It for
       Minimal Crossing Number C[β]: 3 (for full period)
 ```
 
+### 6.2.1.2 Commentary: Tripartite Necessity {#6.2.1.2}
+
+:::info[**Selection of the Three-Ribbon Braid through Stability Optimization**]
+:::
+
+The **Tripartite Braid** <Ref id="6.2.1" label="§6.2.1" /> identifies the tripartite braid as the unique solution to the optimization problem posed by the vacuum's constraints: it maximizes stability while minimizing complexity. The derivation rests on excluding all simpler forms. A single ribbon, while capable of twisting, lacks the mutual support required for permanence; local moves can convert its twist into a loop and excise it. A system of two ribbons forms a link, yet its algebraic structure remains Abelian; the generators of the braid group $B_2$ commute, rendering it incapable of supporting the non-linear, self-interacting gauge fields characteristic of the strong nuclear force.
+
+The three-ribbon braid represents the first threshold of true complexity. It forms a structure where the stability of each strand depends on the presence of the others, creating a collective lock analogous to the Borromean rings. Furthermore, the braid group $B_3$ generates a non-Abelian algebra, mapping directly to the $SU(3)$ symmetry required for color charge. This form emerges as the "atom" of topology, the simplest possible knot that exhibits both the physical robustness to survive vacuum fluctuations and the algebraic richness to support non-trivial interactions. Nature selects the tripartite form not through arbitrary design, but because it constitutes the lowest-energy configuration that satisfies the dual requirements of existence (stability) and interaction (non-Abelian charge).
+
 ---
 
 ### 6.2.2 Theorem: Tripartite Braid Theorem {#6.2.2}
@@ -1229,13 +1229,13 @@ The proof proceeds by induction, systematically disqualifying alternative geomet
 │
 ├── 6.2.4 Lemma: Exclusion of Single-Ribbon (n=1)
 │   ├── 6.2.4.1 Proof: Exclusion of Single-Ribbon (n=1)
-│   ├── 6.2.4.2 Commentary: Torsional Instability
-│   └── 6.2.4.3 Diagram: Decay of Single Ribbon
+│   ├── 6.2.4.2 Diagram: Decay of Single Ribbon
+│   └── 6.2.4.3 Commentary: Torsional Instability
 │
 ├── 6.2.5 Lemma: Exclusion of Two-Ribbon (n=2)
 │   ├── 6.2.5.1 Proof: Exclusion of Two-Ribbon (n=2)
-│   ├── 6.2.5.2 Commentary: Binary Insufficiency
-│   └── 6.2.5.3 Diagram: Abelian Limit
+│   ├── 6.2.5.2 Diagram: Abelian Limit
+│   └── 6.2.5.3 Commentary: Binary Insufficiency
 │
 ├── 6.2.6 Lemma: Exclusion of Higher Order Configurations (n > 3)
 │   ├── 6.2.6.1 Proof: Exclusion of Higher Order Configurations (n > 3)
@@ -1419,16 +1419,7 @@ $$
 
 Q.E.D.
 
-### 6.2.4.2 Commentary: Torsional Instability {#6.2.4.2}
-
-:::info[**Decomposition of isolated twists via legal local relaxation**]
-:::
-
-The **Exclusion of Single-Ribbon (n=1)** <Ref id="6.2.4" label="§6.2.4" /> separates the absence of inter-strand braiding from the dynamics of framing. The worked cost model assigns two supporting cycles to the first twist and then charges a linear marginal cost for each further twist. The cost therefore decreases when the count decreases. A Type II move lowers the number of marked crossings by cancelling a pair of opposite signs while leaving their net signed contribution unchanged.
-
-For a single ribbon with residual signed twist, the relaxation channel must include an admitted boundary release or another explicitly registered change of framing. In the graph model, such a path must also pass the elementary task legality checks at every step. The contrast with an inter-strand braid is the absence of a mutual braid obstruction, while fixed-boundary framing can still obstruct the proposed release. The same distinction between local errors and protected braid data motivates the comparison with <Cite id="A.56" label="(Kitaev, 2003)" />.
-
-### 6.2.4.3 Diagram: Decay of Single Ribbon {#6.2.4.3}
+### 6.2.4.2 Diagram: Decay of Single Ribbon {#6.2.4.2}
 
 :::note[**Visualization of Twist Decomposition by Local Bubble Removal**]
 :::
@@ -1470,6 +1461,15 @@ THE DECAY OF A SINGLE RIBBON (Type II Move)
            |       |      (Mass = 0)
            |       |
 ```
+
+### 6.2.4.3 Commentary: Torsional Instability {#6.2.4.3}
+
+:::info[**Decomposition of isolated twists via legal local relaxation**]
+:::
+
+The **Exclusion of Single-Ribbon (n=1)** <Ref id="6.2.4" label="§6.2.4" /> separates the absence of inter-strand braiding from the dynamics of framing. The worked cost model assigns two supporting cycles to the first twist and then charges a linear marginal cost for each further twist. The cost therefore decreases when the count decreases. A Type II move lowers the number of marked crossings by cancelling a pair of opposite signs while leaving their net signed contribution unchanged.
+
+For a single ribbon with residual signed twist, the relaxation channel must include an admitted boundary release or another explicitly registered change of framing. In the graph model, such a path must also pass the elementary task legality checks at every step. The contrast with an inter-strand braid is the absence of a mutual braid obstruction, while fixed-boundary framing can still obstruct the proposed release. The same distinction between local errors and protected braid data motivates the comparison with <Cite id="A.56" label="(Kitaev, 2003)" />.
 
 ---
 
@@ -1542,16 +1542,7 @@ Thus the cyclic braid image cannot supply the color Lie algebra.
 
 Q.E.D.
 
-### 6.2.5.2 Commentary: Binary Insufficiency {#6.2.5.2}
-
-:::info[**Color obstruction via the two-strand braid image**]
-:::
-
-The **Exclusion of Two-Ribbon (n=2)** <Ref id="6.2.5" label="§6.2.5" /> applies to a gauge action built solely from a unitary braid image. Every finite-dimensional unitary representation of the cyclic group splits into one-dimensional eigenspaces of the generator. Its image closure can have several commuting phase directions. The obstruction to color is commutativity of the entire closure, independent of the number of these directions.
-
-The nonzero braid powers remain distinct in the abstract group. Their possible relaxation depends on boundary conditions and admitted graph tasks, separately from the color argument. In particular, the adjacent-control construction in **Adjacent Generator Closure** <Ref id="8.2" label="§8.2" /> includes a diagonal control in addition to the swap and yields a non-Abelian algebra at degree two. That construction uses more control data than the cyclic group image addressed here.
-
-### 6.2.5.3 Diagram: Abelian Limit {#6.2.5.3}
+### 6.2.5.2 Diagram: Abelian Limit {#6.2.5.2}
 
 :::note[**Visual Demonstration of Commutativity through Two-Strand Braids**]
 :::
@@ -1581,6 +1572,15 @@ The nonzero braid powers remain distinct in the abstract group. Their possible r
       charges required for the Strong Force (Color).
       Therefore, n=2 is excluded as a fundamental particle candidate.
 ```
+
+### 6.2.5.3 Commentary: Binary Insufficiency {#6.2.5.3}
+
+:::info[**Color obstruction via the two-strand braid image**]
+:::
+
+The **Exclusion of Two-Ribbon (n=2)** <Ref id="6.2.5" label="§6.2.5" /> applies to a gauge action built solely from a unitary braid image. Every finite-dimensional unitary representation of the cyclic group splits into one-dimensional eigenspaces of the generator. Its image closure can have several commuting phase directions. The obstruction to color is commutativity of the entire closure, independent of the number of these directions.
+
+The nonzero braid powers remain distinct in the abstract group. Their possible relaxation depends on boundary conditions and admitted graph tasks, separately from the color argument. In particular, the adjacent-control construction in **Adjacent Generator Closure** <Ref id="8.2" label="§8.2" /> includes a diagonal control in addition to the swap and yields a non-Abelian algebra at degree two. That construction uses more control data than the cyclic group image addressed here.
 
 ---
 
@@ -1875,8 +1875,8 @@ The proof proceeds via Direct Construction, decomposing the topological mass fun
 ├── 6.3.5 Lemma: Quadratic Scaling of Torsion
 │   ├── 6.3.5.1 Proof: Quadratic Scaling of Torsion
 │   ├── 6.3.5.2 Calculation: Torsional Strain Simulation
-│   ├── 6.3.5.3 Commentary: Mass Hierarchy Origin
-│   └── 6.3.5.4 Diagram: Torsional Strain
+│   ├── 6.3.5.3 Diagram: Torsional Strain
+│   └── 6.3.5.4 Commentary: Mass Hierarchy Origin
 │
 ├── 6.3.6 Lemma: Entropy Negligibility
 │   ├── 6.3.6.1 Proof: Entropy Negligibility
@@ -2123,16 +2123,7 @@ Final state (k = 30, w = 15.0):
 **Conclusion:**
 With base cost $N(1)=c=2$ and marginal half-twist increment $N(j+1)-N(j)=\alpha j$ ($\alpha=1$), the cumulative quantum count increases from $N(1)=2$ at $w=0.5$ to $N(20)=192$ at $w=10.0$ and $N(30)=437$ at $w=15.0$, matching the exact closed form $N(2w) = 2w^2 - w + 2$ with maximum discrepancy $0$ across all $30$ steps. At $w=15.0$, the normalized ratio reaches $N/w^2 \approx 1.942222$ and approaches its asymptotic limit $2\alpha = 2.000000$ from below. These results validate the telescoping half-twist recurrence and quadratic leading scaling derived in **Quadratic Scaling of Torsion** <Ref id="6.3.5.1" label="§6.3.5.1" />.
 
-### 6.3.5.3 Commentary: Mass Hierarchy Origin {#6.3.5.3}
-
-:::info[**Torsional Growth via Cumulative Pathfinding Cost**]
-:::
-
-The exact finite count contains a linear correction and the initial cost, matching the two-cycle baseline $N_{\mathrm{strain}}(1)=2$ established earlier (**Exclusion of Single-Ribbon (n=1)** <Ref id="6.2.4.1" label="§6.2.4.1" />). Its quadratic term comes from summing the modeled marginal path cost over the previous twists. The geometrical input is the linear increase of the length penalty with the number already present. The energy conclusion also uses a fixed cost per counted quantum.
-
-The benchmark evaluates this half-twist recurrence directly with baseline $c=2$ and unit marginal factor $\alpha=1$, verifying exact agreement with $N(2w)=2w^2-w+2$ across $k\in\{1,\dots,30\}$ (**Torsional Strain Simulation** <Ref id="6.3.5.2" label="§6.3.5.2" />). Consistent with the torsional term $C_T = 2\alpha w^2 - \alpha w + c_0$ derived subsequently (**Topological Mass** <Ref id="6.3.7" label="§6.3.7" />), the normalized count $N(2w)/w^2$ approaches $2\alpha=2$ asymptotically as the subleading terms decay. Establishing those marginal costs for an evolving ribbon would require control of the available supporting paths at each half-twist.
-
-### 6.3.5.4 Diagram: Torsional Strain {#6.3.5.4}
+### 6.3.5.3 Diagram: Torsional Strain {#6.3.5.3}
 
 :::note[**Visualization of Writhe Energy States resulting from Geometric Deformation**]
 :::
@@ -2168,6 +2159,15 @@ The benchmark evaluates this half-twist recurrence directly with baseline $c=2$ 
       Energy Functional:
       E_total = k_c * (Crossings) + k_t * (Twist_Density)^2
 ```
+
+### 6.3.5.4 Commentary: Mass Hierarchy Origin {#6.3.5.4}
+
+:::info[**Torsional Growth via Cumulative Pathfinding Cost**]
+:::
+
+The exact finite count contains a linear correction and the initial cost, matching the two-cycle baseline $N_{\mathrm{strain}}(1)=2$ established earlier (**Exclusion of Single-Ribbon (n=1)** <Ref id="6.2.4.1" label="§6.2.4.1" />). Its quadratic term comes from summing the modeled marginal path cost over the previous twists. The geometrical input is the linear increase of the length penalty with the number already present. The energy conclusion also uses a fixed cost per counted quantum.
+
+The benchmark evaluates this half-twist recurrence directly with baseline $c=2$ and unit marginal factor $\alpha=1$, verifying exact agreement with $N(2w)=2w^2-w+2$ across $k\in\{1,\dots,30\}$ (**Torsional Strain Simulation** <Ref id="6.3.5.2" label="§6.3.5.2" />). Consistent with the torsional term $C_T = 2\alpha w^2 - \alpha w + c_0$ derived subsequently (**Topological Mass** <Ref id="6.3.7" label="§6.3.7" />), the normalized count $N(2w)/w^2$ approaches $2\alpha=2$ asymptotically as the subleading terms decay. Establishing those marginal costs for an evolving ribbon would require control of the available supporting paths at each half-twist.
 
 ---
 
@@ -2370,8 +2370,8 @@ The proof proceeds via Contradiction, assuming that local operations can untie a
 ├── 6.4.3 Lemma: Local Horizon
 │   ├── 6.4.3.1 Proof: Local Horizon
 │   ├── 6.4.3.2 Calculation: Horizon Simulation
-│   ├── 6.4.3.3 Commentary: Horizon Limit
-│   └── 6.4.3.4 Diagram: Horizon Limit
+│   ├── 6.4.3.3 Diagram: Horizon Limit
+│   └── 6.4.3.4 Commentary: Horizon Limit
 │
 ├── 6.4.4 Lemma: Global Unwinding Barrier
 │   ├── 6.4.4.1 Proof: Global Unwinding Barrier
@@ -2592,16 +2592,7 @@ Final Progress:             2/50
 **Conclusion:**
 The directed comparison reaches the target in 50 steps. With the reported seed, the local walker ends at $2/50$ after 20,000 steps without reaching the exit. Outside visibility and away from the reflecting boundary, its mean step is $(1/3)(+1)+(2/3)(-1)=-1/3$. This finite-run example illustrates the assigned bias. The model still permits escape, since 45 consecutive advances from zero would bring the exit into view and the remaining five steps would be directed. A bound on escape through the modeled paths would require their probabilities and a separate path-count estimate (**Global Unwinding Barrier** <Ref id="6.4.4" label="§6.4.4" />).
 
-### 6.4.3.3 Commentary: Horizon Limit {#6.4.3.3}
-
-:::info[**Separation of support and topology via the reference metric**]
-:::
-
-The **Local Horizon** <Ref id="6.4.3" label="§6.4.3" /> bounds the reach of overlapping supports in a common metric. A graph edit can alter later distances, so a chain estimate needs either a fixed reference metric or separate bounds on support diameters in that reference. The distinction between endpoints changed by a rewrite and sites read by its legality checks is discussed in **Strict Locality** <Ref id="5.5.2" label="§5.5.2" />. A logarithmic horizon, when adopted by the update model, is an input for the radius.
-
-The linking calculation applies to a rewrite with a disjoint deformation of its embedded closed curves. A separate graph-to-embedding check is needed to identify which legal graph edits supply such a deformation. The **Horizon Simulation** <Ref id="6.4.3.2" label="§6.4.3.2" /> illustrates a fixed visibility radius and a prescribed stochastic bias. Its seeded stall is a finite-run result in that model. The metric inequality and linking invariance follow independently from the support and deformation premises.
-
-### 6.4.3.4 Diagram: Horizon Limit {#6.4.3.4}
+### 6.4.3.3 Diagram: Horizon Limit {#6.4.3.3}
 
 :::note[**Visualization via Global Stability illustrating Local Operator Blindness**]
 :::
@@ -2639,6 +2630,15 @@ The linking calculation applies to a rewrite with a disjoint deformation of its 
               It cannot coordinate the O(N) moves to untie it.
               The particle is topologically locked.
 ```
+
+### 6.4.3.4 Commentary: Horizon Limit {#6.4.3.4}
+
+:::info[**Separation of support and topology via the reference metric**]
+:::
+
+The **Local Horizon** <Ref id="6.4.3" label="§6.4.3" /> bounds the reach of overlapping supports in a common metric. A graph edit can alter later distances, so a chain estimate needs either a fixed reference metric or separate bounds on support diameters in that reference. The distinction between endpoints changed by a rewrite and sites read by its legality checks is discussed in **Strict Locality** <Ref id="5.5.2" label="§5.5.2" />. A logarithmic horizon, when adopted by the update model, is an input for the radius.
+
+The linking calculation applies to a rewrite with a disjoint deformation of its embedded closed curves. A separate graph-to-embedding check is needed to identify which legal graph edits supply such a deformation. The **Horizon Simulation** <Ref id="6.4.3.2" label="§6.4.3.2" /> illustrates a fixed visibility radius and a prescribed stochastic bias. Its seeded stall is a finite-run result in that model. The metric inequality and linking invariance follow independently from the support and deformation premises.
 
 ---
 

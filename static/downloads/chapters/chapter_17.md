@@ -48,18 +48,7 @@ The **Causal Tube** $\mathcal{T}$ is herein defined as the history subgraph gene
 
 4.  **Worldsheet Mapping:** In the continuum limit, the discrete set of plaquettes comprising $\mathcal{T}$ maps to a continuous 2D surface $\Sigma$ embedded in the emergent spacetime manifold $M$. The "Area" of $\Sigma$ corresponds to the number of active update events required to propagate the braid.
 
-### 17.1.1.1 Commentary: Anatomy of a Discrete String {#17.1.1.1}
-
-:::info[**Physical Interpretation of Causal Tubes via Algorithmic Graph Evolution**]
-:::
-
-Understanding the Causal Tube requires viewing physical motion as a sequence of discrete algorithmic updates across relational graph states. In cellular automata, persistent excitation patterns move across background lattices by sequentially toggling state memory at adjacent sites. When all time slices of the computational history are stacked sequentially, the trajectory of the excitation traces out a continuous bounding cylinder embedded within the spacetime volume.
-
-Within Quantum Braid Dynamics, physical particles are localized topological twists spanning graph edge configurations. Translating a topological twist from an initial node cluster to a target destination requires the relational graph to perform an exact sequence of discrete Alexander rewrites. The Causal Tube records the full spatiotemporal history of these local topological rewrites, establishing a physical worldsheet connecting initial and final state boundaries.
-
-Translating graph topological defects carries a finite, irreducible action cost computed by the number of active graph updates. Variational minimization of the total update cost forces propagating topological loops to follow paths of minimal swept area through Lorentzian graph histories. Particles behave as 1D relativistic strings because spatial transport is computationally constrained by the minimal surface geometry of discrete causal update tubes.
-
-### 17.1.1.2 Diagram: Braid Sweeping a Surface {#17.1.1.2}
+### 17.1.1.1 Diagram: Braid Sweeping a Surface {#17.1.1.1}
 
 :::note[**Schematic Representation of Braid Sweeping via Causal Tube Worldsheet in Spacetime**]
 :::
@@ -90,6 +79,17 @@ Translating graph topological defects carries a finite, irreducible action cost 
     3. The locus of all active updates forms a 2D cylinder in 3D spacetime.
     4. Minimizing the update count (Action) = Minimizing Surface Area.
 ```
+
+### 17.1.1.2 Commentary: Anatomy of a Discrete String {#17.1.1.2}
+
+:::info[**Physical Interpretation of Causal Tubes via Algorithmic Graph Evolution**]
+:::
+
+Understanding the Causal Tube requires viewing physical motion as a sequence of discrete algorithmic updates across relational graph states. In cellular automata, persistent excitation patterns move across background lattices by sequentially toggling state memory at adjacent sites. When all time slices of the computational history are stacked sequentially, the trajectory of the excitation traces out a continuous bounding cylinder embedded within the spacetime volume.
+
+Within Quantum Braid Dynamics, physical particles are localized topological twists spanning graph edge configurations. Translating a topological twist from an initial node cluster to a target destination requires the relational graph to perform an exact sequence of discrete Alexander rewrites. The Causal Tube records the full spatiotemporal history of these local topological rewrites, establishing a physical worldsheet connecting initial and final state boundaries.
+
+Translating graph topological defects carries a finite, irreducible action cost computed by the number of active graph updates. Variational minimization of the total update cost forces propagating topological loops to follow paths of minimal swept area through Lorentzian graph histories. Particles behave as 1D relativistic strings because spatial transport is computationally constrained by the minimal surface geometry of discrete causal update tubes.
 
 ---
 
@@ -549,18 +549,7 @@ The energy spectrum $E$ of a closed topological defect $\gamma$ on a compactifie
 
     This spectrum exhibits the symmetry $M(R, n, w) = M(\alpha'/R, w, n)$, establishing T-Duality.
 
-### 17.2.1.1 Commentary: Big Circle and the Little Circle {#17.2.1.1}
-
-:::info[**Physical Interpretation of Scale Inversion via Winding-Momentum Reciprocity**]
-:::
-
-Comparing point-particle geometry with string worldsheet topology highlights the fundamental difference between continuum point-like dynamics and relational graph physics. Point particles probe target spaces exclusively through translational momentum excitations, where the energy cost scales inversely with compactification radius ($E_n \sim n/R$). Probing ultra-short distances $R \to 0$ in point field theories requires arbitrarily high momentum energies, leading to ultraviolet divergences and mathematical breakdown.
-
-Extended 1D strings wrap around compact spatial dimensions, introducing topological winding modes whose energy scales linearly with radius ($E_m \sim m R / \ell_P^2$). In large spatial geometries ($R \gg \ell_P$), translational momentum modes represent low-energy excitations while winding modes remain mass-suppressed. In sub-Planckian geometries ($R \ll \ell_P$), momentum modes become heavily mass-suppressed, whereas topological winding modes become cheap, low-energy physical excitations.
-
-Reciprocity between momentum and winding modes establishes T-duality ($R \leftrightarrow \ell_P^2 / R$, $n \leftrightarrow m$) as an exact physical symmetry. Probing a spatial compactification of radius $R < \ell_P$ is physically indistinguishable from probing a dual large geometry $R' > \ell_P$. The Planck length does not act as a sharp physical wall; it functions as a smooth, self-dual reflective boundary, preventing the existence of sub-Planckian spatial singularities.
-
-### 17.2.1.2 Diagram: Winding/Momentum Duality {#17.2.1.2}
+### 17.2.1.1 Diagram: Winding/Momentum Duality {#17.2.1.1}
 
 :::note[**Visualization via Winding/Momentum Duality**]
 :::
@@ -592,6 +581,17 @@ COMPACT DIMENSION (Circle of Radius R)
       Conclusion: The physics of a graph with radius R is identical
       to a graph with radius 1/R if we swap n <-> w.
 ```
+
+### 17.2.1.2 Commentary: Big Circle and the Little Circle {#17.2.1.2}
+
+:::info[**Physical Interpretation of Scale Inversion via Winding-Momentum Reciprocity**]
+:::
+
+Comparing point-particle geometry with string worldsheet topology highlights the fundamental difference between continuum point-like dynamics and relational graph physics. Point particles probe target spaces exclusively through translational momentum excitations, where the energy cost scales inversely with compactification radius ($E_n \sim n/R$). Probing ultra-short distances $R \to 0$ in point field theories requires arbitrarily high momentum energies, leading to ultraviolet divergences and mathematical breakdown.
+
+Extended 1D strings wrap around compact spatial dimensions, introducing topological winding modes whose energy scales linearly with radius ($E_m \sim m R / \ell_P^2$). In large spatial geometries ($R \gg \ell_P$), translational momentum modes represent low-energy excitations while winding modes remain mass-suppressed. In sub-Planckian geometries ($R \ll \ell_P$), momentum modes become heavily mass-suppressed, whereas topological winding modes become cheap, low-energy physical excitations.
+
+Reciprocity between momentum and winding modes establishes T-duality ($R \leftrightarrow \ell_P^2 / R$, $n \leftrightarrow m$) as an exact physical symmetry. Probing a spatial compactification of radius $R < \ell_P$ is physically indistinguishable from probing a dual large geometry $R' > \ell_P$. The Planck length does not act as a sharp physical wall; it functions as a smooth, self-dual reflective boundary, preventing the existence of sub-Planckian spatial singularities.
 
 ---
 
@@ -1410,18 +1410,7 @@ The **Chiral Fusion** forming the **Heterotic State Space** $\mathcal{H}_{Het}$ 
 
     The discrete graph topology favors the $E_8 \times E_8$ splitting due to the disconnected nature of the shadow sector (Gravity) vs. the visible sector (Matter).
 
-### 17.4.1.1 Commentary: Internal Phase Dial {#17.4.1.1}
-
-:::info[**Physical Interpretation of Gauge Charges via Internal Lattice Momentum**]
-:::
-
-Translating internal geometric dimensions into discrete gauge charges reveals the nature of fundamental interactions. In classical electrodynamics, gauge charges are treated as fixed scalar constants assigned to point particles. Within Quantum Braid Dynamics, gauge charges represent quantized momentum vectors executing internal rotations across compactified dimensions of the relational vacuum network.
-
-Left-moving worldsheet modes inhabit 16 internal compactified dimensions whose geometry is frozen into a discrete lattice structure. Because internal spatial coordinates are periodic ($x^I \sim x^I + 2\pi R$), internal momentum components are strictly quantized into integer multiples of inverse radii. Macroscopic observers embedded within the emergent 4D spacetime cannot observe the 16 hidden compact dimensions directly, perceiving internal momentum excitations as discrete gauge charges.
-
-Compactifying the internal 16-dimensional space onto the even self-dual root lattice $\Gamma_{E_8 \times E_8}$ maximizes vacuum information packing efficiency. The $E_8 \times E_8$ root lattice provides the densest sphere packing possible in 8 dimensions (applied to dual chiral sectors), optimizing discrete update propagation. Fundamental forces are revealed as spatial geometry occurring within internal dimensions, where gauge couplings correspond to quantized momentum transfers across the vacuum lattice.
-
-### 17.4.1.2 Diagram: Heterotic Construction {#17.4.1.2}
+### 17.4.1.1 Diagram: Heterotic Construction {#17.4.1.1}
 
 :::note[**Visualization via Heterotic Construction**]
 :::
@@ -1463,6 +1452,17 @@ THE HETEROTIC GRAPH CONSTRUCTION
       rank of the internal gauge group (E8 x E8), encoded in the
       topological phases of the graph lattice.
 ```
+
+### 17.4.1.2 Commentary: Internal Phase Dial {#17.4.1.2}
+
+:::info[**Physical Interpretation of Gauge Charges via Internal Lattice Momentum**]
+:::
+
+Translating internal geometric dimensions into discrete gauge charges reveals the nature of fundamental interactions. In classical electrodynamics, gauge charges are treated as fixed scalar constants assigned to point particles. Within Quantum Braid Dynamics, gauge charges represent quantized momentum vectors executing internal rotations across compactified dimensions of the relational vacuum network.
+
+Left-moving worldsheet modes inhabit 16 internal compactified dimensions whose geometry is frozen into a discrete lattice structure. Because internal spatial coordinates are periodic ($x^I \sim x^I + 2\pi R$), internal momentum components are strictly quantized into integer multiples of inverse radii. Macroscopic observers embedded within the emergent 4D spacetime cannot observe the 16 hidden compact dimensions directly, perceiving internal momentum excitations as discrete gauge charges.
+
+Compactifying the internal 16-dimensional space onto the even self-dual root lattice $\Gamma_{E_8 \times E_8}$ maximizes vacuum information packing efficiency. The $E_8 \times E_8$ root lattice provides the densest sphere packing possible in 8 dimensions (applied to dual chiral sectors), optimizing discrete update propagation. Fundamental forces are revealed as spatial geometry occurring within internal dimensions, where gauge couplings correspond to quantized momentum transfers across the vacuum lattice.
 
 ---
 

@@ -717,8 +717,8 @@ The proof proceeds by construction, assembling the supporting results in their s
 │
 └── 8.2.9 Proof: Adjacent Generator Closure
     ├── 8.2.9.1 Calculation: Exact Closure for n = 2, 3, 5
-    ├── 8.2.9.2 Commentary: Scope of Lean Specialization
-    └── 8.2.9.3 Diagram: Generator Closure Path
+    ├── 8.2.9.2 Diagram: Generator Closure Path
+    └── 8.2.9.3 Commentary: Scope of Lean Specialization
 ```
 
 ---
@@ -1681,16 +1681,7 @@ n | exchanges | diagonals | su(n)_dim | max_depth
 **Conclusion:**
 The exact enlarged-set closure dimensions are $3$, $8$, and $24$ for $n = 2, 3, 5$, reached at maximum nested bracket depths $1$, $2$, and $3$ within the bound $n - 1$. The recorded exact values validate the finite derivation in the proof.
 
-### 8.2.9.2 Commentary: Scope of Lean Specialization {#8.2.9.2}
-
-:::info[**Interpretation of Scope of Lean Specialization in the Encoded Framework**]
-:::
-
-The general theorem in this section is an analytic matrix argument for every integer coordinate count at least two. The exact calculations illustrate three applications but do not replace the general proof. The completed Lean module checks the five-coordinate specialization: it identifies the four-generator closure with the conjugated real skew-symmetric algebra and the enlarged closure with the independently defined traceless skew-Hermitian algebra, using explicit real coordinate equivalences.
-
-The Lean specialization is presented with the five-state application and its full repository mirror. Its conclusions concern the real matrix Lie spans and their dimensions. It does not assert that a generic theorem for every coordinate count has been formalized, nor that a microscopic ribbon sector or coherent control law follows from the matrix proof. This separation makes the certificate useful without expanding its scope: the analytic theorem supplies the general statement, and the machine-checked specialization verifies the exact finite algebra used in unification.
-
-### 8.2.9.3 Diagram: Generator Closure Path {#8.2.9.3}
+### 8.2.9.2 Diagram: Generator Closure Path {#8.2.9.2}
 
 :::note[**Structure of Generator Closure Path via Logical Dependencies**]
 :::
@@ -1712,6 +1703,15 @@ Adjacent exchanges X_k + diagonal imbalances Z_k
 
 Exchanges alone --> conjugated so(n), dimension n(n-1)/2
 ```
+
+### 8.2.9.3 Commentary: Scope of Lean Specialization {#8.2.9.3}
+
+:::info[**Interpretation of Scope of Lean Specialization in the Encoded Framework**]
+:::
+
+The general theorem in this section is an analytic matrix argument for every integer coordinate count at least two. The exact calculations illustrate three applications but do not replace the general proof. The completed Lean module checks the five-coordinate specialization: it identifies the four-generator closure with the conjugated real skew-symmetric algebra and the enlarged closure with the independently defined traceless skew-Hermitian algebra, using explicit real coordinate equivalences.
+
+The Lean specialization is presented with the five-state application and its full repository mirror. Its conclusions concern the real matrix Lie spans and their dimensions. It does not assert that a generic theorem for every coordinate count has been formalized, nor that a microscopic ribbon sector or coherent control law follows from the matrix proof. This separation makes the certificate useful without expanding its scope: the analytic theorem supplies the general statement, and the machine-checked specialization verifies the exact finite algebra used in unification.
 
 ---
 
@@ -1745,16 +1745,7 @@ We specialize the adjacent exchange-and-diagonal construction to three represent
 
 The **Tripartite Basis** is an ordered orthonormal basis $\{|r_1\rangle,|r_2\rangle,|r_3\rangle\}$ of the represented three-state sector. Its adjacent generator seed contains $X_1=E_{12}+E_{21}$, $X_2=E_{23}+E_{32}$, $Z_1=E_{11}-E_{22}$ and $Z_2=E_{22}-E_{33}$. The real Lie convention uses their skew-Hermitian multiples by $i$. Physical interpretation assumes admitted coherent controls with these actions on an invariant sector.
 
-### 8.3.1.1 Commentary: Color Anatomy {#8.3.1.1}
-
-:::info[**Interpretation of the Four Specified Tripartite Controls**]
-:::
-
-The ordered tripartite basis fixes three represented coordinates, and the initial family contains four Hermitian directions: two symmetric adjacent exchanges and two diagonal differences (**Tripartite Basis** <Ref id="8.3.1" label="§8.3.1" />). The exchange directions connect neighboring coordinates, while the diagonal directions distinguish their relative phases. Multiplication by $i$ places all four in the real skew-Hermitian Lie convention. These are explicit matrix inputs, whose physical availability is part of the application hypothesis.
-
-There are two adjacency labels, corresponding to the two simple-root positions, but this does not mean that two symmetric exchange Hamiltonians generate the entire compact algebra. Their Lie closure has dimension three. Adding the specified diagonal controls permits the missing adjacent quadratures and ultimately the full eight-dimensional algebra. A color interpretation therefore depends on establishing the admitted represented family; labeling three coordinates as colors alone does not establish that physical correspondence.
-
-### 8.3.1.2 Diagram: Topological Generator {#8.3.1.2}
+### 8.3.1.1 Diagram: Topological Generator {#8.3.1.1}
 
 :::note[**Visual Representation of a Braid Swap as a Graph Rewrite and Matrix Operation**]
 :::
@@ -1789,6 +1780,15 @@ THE TOPOLOGICAL GENERATOR (Swap 1 <-> 2)
           [ 1  0  0 ]  <-- Swaps components 1 and 2
           [ 0  0  0 ]
 ```
+
+### 8.3.1.2 Commentary: Color Anatomy {#8.3.1.2}
+
+:::info[**Interpretation of the Four Specified Tripartite Controls**]
+:::
+
+The ordered tripartite basis fixes three represented coordinates, and the initial family contains four Hermitian directions: two symmetric adjacent exchanges and two diagonal differences (**Tripartite Basis** <Ref id="8.3.1" label="§8.3.1" />). The exchange directions connect neighboring coordinates, while the diagonal directions distinguish their relative phases. Multiplication by $i$ places all four in the real skew-Hermitian Lie convention. These are explicit matrix inputs, whose physical availability is part of the application hypothesis.
+
+There are two adjacency labels, corresponding to the two simple-root positions, but this does not mean that two symmetric exchange Hamiltonians generate the entire compact algebra. Their Lie closure has dimension three. Adding the specified diagonal controls permits the missing adjacent quadratures and ultimately the full eight-dimensional algebra. A color interpretation therefore depends on establishing the admitted represented family; labeling three coordinates as colors alone does not establish that physical correspondence.
 
 ---
 
@@ -2524,8 +2524,8 @@ The proof proceeds by construction, assembling the supporting results in their s
 │
 ├── 8.4.6 Lemma: Topological Parity Violation
 │   ├── 8.4.6.1 Proof: Topological Parity Violation
-│   ├── 8.4.6.2 Commentary: Chiral Lock
-│   └── 8.4.6.3 Diagram: Chiral Lock
+│   ├── 8.4.6.2 Diagram: Chiral Lock
+│   └── 8.4.6.3 Commentary: Chiral Lock
 │
 ├── 8.4.7 Lemma: Mirror PUC Violation
 │   ├── 8.4.7.1 Proof: Mirror PUC Violation
@@ -2872,16 +2872,7 @@ $$
 
 Q.E.D.
 
-### 8.4.6.2 Commentary: Chiral Lock {#8.4.6.2}
-
-:::info[**Interpretation of the chiral current via left-sector admission**]
-:::
-
-The vector-minus-axial form in **Topological Parity Violation** <Ref id="8.4.6" label="§8.4.6" /> is the algebraic result of admitting just the left vertex in a Dirac representation. Spatial inversion reverses the spatial frame without reversing time. Identifying that frame orientation with the chirality of a physical weak mode requires a representation of the underlying graph processes on the Dirac fields. The determinant sign tracks a frame, whereas the projector acts on the field components.
-
-Exact exclusion of the right vertex would require an exact constraint that removes its entire encoded sector. A finite search can instead give a detection probability conditional on an offending path, as in **Right-Handed Rejection** <Ref id="8.4.5" label="§8.4.5" />. This distinction determines whether the effective model has an exactly left-handed interaction or a suppressed right-handed channel.
-
-### 8.4.6.3 Diagram: Chiral Lock {#8.4.6.3}
+### 8.4.6.2 Diagram: Chiral Lock {#8.4.6.2}
 
 :::note[**Visual Depiction of the Causal Mechanism Forbidding Right-Handed Interactions as Chiral Lock**]
 :::
@@ -2915,6 +2906,15 @@ Exact exclusion of the right vertex would require an exact constraint that remov
       to close the knot. The Universal Constructor (U) rejects this
       proposal immediately (Probability = 0).
 ```
+
+### 8.4.6.3 Commentary: Chiral Lock {#8.4.6.3}
+
+:::info[**Interpretation of the chiral current via left-sector admission**]
+:::
+
+The vector-minus-axial form in **Topological Parity Violation** <Ref id="8.4.6" label="§8.4.6" /> is the algebraic result of admitting just the left vertex in a Dirac representation. Spatial inversion reverses the spatial frame without reversing time. Identifying that frame orientation with the chirality of a physical weak mode requires a representation of the underlying graph processes on the Dirac fields. The determinant sign tracks a frame, whereas the projector acts on the field components.
+
+Exact exclusion of the right vertex would require an exact constraint that removes its entire encoded sector. A finite search can instead give a detection probability conditional on an offending path, as in **Right-Handed Rejection** <Ref id="8.4.5" label="§8.4.5" />. This distinction determines whether the effective model has an exactly left-handed interaction or a suppressed right-handed channel.
 
 ---
 

@@ -1,145 +1,55 @@
 import networkx as nx
-import numpy as np
 import pandas as pd
 
-# --- Metrics & Helpers ---
-
-def compute_metrics(G):
-    """Computes Symmetry (|Aut|) and Orbit Entropy (H_S) for UNDIRECTED graphs."""
-    matcher = nx.isomorphism.GraphMatcher(G, G)
-    try:
-        autos = list(matcher.isomorphisms_iter())
-        num_autos = len(autos)
-    except:
-        return 0, 0
+def bethe_fragment_metrics(depth: int, b: int) -> dict:
+    """Generate finite regular Bethe fragment and compute key metrics."""
+    if depth < 1 or b < 3:
+        raise ValueError("Depth ≥ 1 and coordination b ≥ 3 required.")
     
-    # Orbit Entropy
-    nodes = list(G.nodes())
-    orbit_map = {v: frozenset(m[v] for m in autos) for v in nodes}
-    unique_orbits = set(orbit_map.values())
-    orbit_sizes = [len(o) for o in unique_orbits]
+    G = nx.Graph()
+    node_id = 0
+    root = node_id
+    node_id += 1
+    G.add_node(root)
     
-    N = G.number_of_nodes()
-    probs = np.array(orbit_sizes) / N
-    h_s = -np.sum(probs * np.log2(probs + 1e-10))
+    current_level = [root]
     
-    return num_autos, h_s
-
-def classify_structure(G):
-    """Classifies the undirected topology."""
-    degrees = dict(G.degree())
-    max_k = max(degrees.values())
-    internal_nodes = [n for n, d in degrees.items() if d > 1]
+    for _ in range(depth):
+        next_level = []
+        for parent in current_level:
+            children = b if parent == root else (b - 1)
+            for _ in range(children):
+                child = node_id
+                node_id += 1
+                G.add_node(child)
+                G.add_edge(parent, child)
+                next_level.append(child)
+        if not next_level:
+            break
+        current_level = next_level
     
-    if not internal_nodes: return "Point"
+    total_nodes = G.number_of_nodes()
+    regular_nodes = sum(1 for v in G if G.degree(v) == b)
+    regularity_frac = regular_nodes / total_nodes if total_nodes > 0 else 0.0
+    theoretical_frac = 1.0 / (b - 1)
     
-    # Check for Regular Trees (Uniform Internal Degree)
-    if max_k == 3 and all(degrees[n] == 3 for n in internal_nodes) and len(internal_nodes) == 4:
-        skeleton = G.subgraph(internal_nodes)
-        skeleton_max_k = max(dict(skeleton.degree()).values())
-        if skeleton_max_k == 3:
-            return "Balanced Bethe Fragment"
-        elif skeleton_max_k == 2:
-            return "Caterpillar (Linear Core)"
-        
-    if max_k == 1: return "Linear Chain"
-    if max_k == G.number_of_nodes() - 1: return f"Star Graph (k={max_k})"
+    return {
+        'Depth': depth,
+        'Coordination (b)': b,
+        'Nodes': total_nodes,
+        'b-Regular Fraction': f'{regularity_frac:.4%}',
+        'Theoretical Limit': f'{theoretical_frac:.4%}'
+    }
 
-    return f"Irregular (k_max={max_k})"
+# Test configurations
+configs = (
+    [{'depth': d, 'b': 3} for d in range(3, 16)] +   # b=3, depth 3–15
+    [{'depth': 5, 'b': b} for b in [4, 5, 6]]       # depth=5, b=4,5,6
+)
 
-# --- The Axiomatic Sieve ---
+results = [bethe_fragment_metrics(**cfg) for cfg in configs]
+df = pd.DataFrame(results)
 
-def filter_lemma_3_2_13_simplicial_closure(G):
-    """
-    Lemma 3.2.13: The Simplicial Closure Constraint.
-    Constraint: Max degree <= 3.
-    Physical Logic: A coordination number k_deg >= 4 is rejected because it
-    forces non-manifold combinatorial singularities upon parallel rewrite ignition.
-    """
-    degrees = [d for n, d in G.degree()]
-    return max(degrees) <= 3
-
-def filter_lemma_3_2_7_site_maximality(G):
-    """
-    Lemma 3.2.7: Site Maximality.
-    Constraint: Max degree >= 3 (Branching).
-    Physical Logic: Linear chains possess minimal compliant sites, stalling 
-    geometric ignition. The vacuum must be branched.
-    """
-    degrees = [d for n, d in G.degree()]
-    return max(degrees) >= 3
-
-def filter_lemma_3_2_8_regularity(G):
-    """
-    Lemma 3.2.8: Degree Regularity.
-    Constraint: Uniform internal degree (Variance = 0).
-    Physical Logic: Any variation in internal degree introduces distinguishability 
-    between locations, violating the isotropy of the vacuum.
-    """
-    degrees = [d for n, d in G.degree()]
-    internal = [d for d in degrees if d > 1]
-    if not internal: return False
-    return len(set(internal)) == 1
-
-# --- Main Census ---
-
-print(f"{'STEP':<45} | {'SURVIVORS':<10} | {'ELIMINATED'}")
-print("-" * 70)
-
-# 1. Enumerate
-candidates = list(nx.nonisomorphic_trees(10))
-print(f"{'1. Enumerate Undirected Topologies':<45} | {len(candidates):<10} | -")
-
-# 2. Apply Lemma 3.2.13
-survivors = [g for g in candidates if filter_lemma_3_2_13_simplicial_closure(g)]
-dropped = len(candidates) - len(survivors)
-print(f"{'2. Lemma 3.2.13: Simplicial Closure Constraint (k<=3)':<45} | {len(survivors):<10} | {dropped} (Stars/Hubs)")
-
-# 3. Apply Lemma 3.2.7
-prev_len = len(survivors)
-survivors = [g for g in survivors if filter_lemma_3_2_7_site_maximality(g)]
-dropped = prev_len - len(survivors)
-print(f"{'3. Lemma 3.2.7: Site Maximality':<45} | {len(survivors):<10} | {dropped} (Linear Chains)")
-
-# 4. Apply Lemma 3.2.8
-prev_len = len(survivors)
-survivors = [g for g in survivors if filter_lemma_3_2_8_regularity(g)]
-dropped = prev_len - len(survivors)
-print(f"{'4. Lemma 3.2.8: Strict Regularity':<45} | {len(survivors):<10} | {dropped} (Irregular)")
-
-print("-" * 70)
-print(f"\n{'--- FINAL SCORECARD (Lambda Sweep [0.4 - 0.6]) ---':^70}")
-
-results = []
-lambda_range = [0.4, 0.5, 0.6]
-
-for G in survivors:
-    aut, hs = compute_metrics(G)
-    name = classify_structure(G)
-    
-    scores = []
-    for lam in lambda_range:
-        s = lam * np.log2(aut) + (1 - lam) * hs
-        scores.append(s)
-        
-    results.append({
-        "Name": name,
-        "|Aut|": aut,
-        "Entropy": hs,
-        "Score (0.4)": scores[0],
-        "Score (0.5)": scores[1],
-        "Score (0.6)": scores[2],
-        "Mean Score": np.mean(scores)
-    })
-
-df = pd.DataFrame(results).sort_values(by="Mean Score", ascending=False)
-print(df.to_string(index=False, float_format="%.4f"))
-
-if not df.empty:
-    winner = df.iloc[0]
-    is_robust = all(winner[f"Score ({lam})"] > df.iloc[1][f"Score ({lam})"] for lam in lambda_range)
-    status = "ROBUST" if is_robust else "FRAGILE"
-    
-    print(f"\nWINNER: {winner['Name']}")
-    print(f"Status: {status} across lambda [0.4, 0.6]")
-    print("Reason: Maximizes Optimality Score regardless of specific weighting.")
+print("Bethe Fragment Regularity Scaling")
+print("=" * 50)
+print(df.to_markdown(index=False, tablefmt="github"))

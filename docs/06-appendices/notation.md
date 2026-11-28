@@ -132,8 +132,8 @@ This table defines the standard notation used throughout the Quantum Braid Dynam
 | $S_1, S_2, S_3$ | Triplet pair-product diagnostic checks | [§3.5.1](/monograph/rules/architecture/3.5/#3.5.1) |
 | $V = Z_{uv}Z_{vw}Z_{wu}$ | Three-qubit triplet volume readout resolving pair-check degeneracy | [§3.5.1](/monograph/rules/architecture/3.5/#3.5.1) |
 | $\Omega_F$ | Set of labeled adjacency configurations satisfying hard projections | [§3.5.2](/monograph/rules/architecture/3.5/#3.5.2) |
-| $X_{uv}$ | Pauli-X operator on edge qubit (Action) | [§3.5.3.2](/monograph/rules/architecture/3.5/#3.5.3.2) |
-| $\Pi_{\mathrm{order}}$ | Non-linear triad order projector annihilating closed 3-cycles | [§3.5.5.4](/monograph/rules/architecture/3.5/#3.5.5.4) |
+| $X_{uv}$ | Pauli-X operator on edge qubit (Action) | [§3.5.3.4](/monograph/rules/architecture/3.5/#3.5.3.4) |
+| $\Pi_{\mathrm{order}}$ | Non-linear triad order projector annihilating closed 3-cycles | [§3.5.5.3](/monograph/rules/architecture/3.5/#3.5.5.3) |
 | $\mathbf{Caus}_t$ | Internal Causal Category (Path Category) | [§4.1.1](/monograph/rules/dynamics/4.1/#4.1.1) |
 | $\mathbf{Hist}$ | Global Historical Category (Embeddings) | [§4.1.2](/monograph/rules/dynamics/4.1/#4.1.2) |
 | $\mathbf{AnnCG}$ | Category of Annotated Causal Graphs | [§4.3.1](/monograph/rules/dynamics/4.3/#4.3.1) |
@@ -188,7 +188,7 @@ This table defines the standard notation used throughout the Quantum Braid Dynam
 | $A$ | Exponential covariance decay prefactor | [§5.5.7](/monograph/rules/equilibrium/5.5/#5.5.7) |
 | $L$ | Minimum simple cycle length scale | [§5.5.8](/monograph/rules/equilibrium/5.5/#5.5.8) |
 | $B_m(x)$ | Volume of geodesic ball of radius $m$ centered at $x$ | [§5.5.9](/monograph/rules/equilibrium/5.5/#5.5.9) |
-| $d_c$ | Upper critical dimension ($d_c=4$) | [§5.5.9.2](/monograph/rules/equilibrium/5.5/#5.5.9.2) |
+| $d_c$ | Upper critical dimension ($d_c=4$) | [§5.5.9.3](/monograph/rules/equilibrium/5.5/#5.5.9.3) |
 | $\xi$ | Localized excitation (subgraph of $G_t^*$) | [§6.1.1](/monograph/players/fermions/6.1/#6.1.1) |
 | $\mathcal{S}_{\mathrm{rew}}$ | Sequence of rewrite operations | [§6.1.1](/monograph/players/fermions/6.1/#6.1.1) |
 | $V_\xi(t)$ | Jones Polynomial of subgraph $\xi$ | [§6.1.1](/monograph/players/fermions/6.1/#6.1.1) |

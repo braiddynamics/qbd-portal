@@ -134,22 +134,7 @@ The **Undirected Shortest-Path Metric** $\bar{d}: V \times V \to \mathbb{N} \cup
 
 These axioms ensure that $\bar{d}$ defines a valid metric structure on the vertex set $V$, enabling its use as the cost function in optimal transport computations.
 
-### 11.1.2.1 Commentary: Metric Symmetry for Transport Well-Posedness {#11.1.2.1}
-
-:::info[**Justification of Undirected Distance for Transport Costs via Avoidance of Infinite Penalties**]
-:::
-
-The selection of the undirected shortest-path metric $\bar{d}$ as the cost function for curvature transport is not a simplification but a mathematical necessity. In a strictly causal graph, directed paths often do not exist between spacelike separated events, nor do they exist from future to past. If the transport cost were defined by the directed distance $d_{\text{dir}}(u, v)$, the distance between causally disconnected points would be infinite.
-
-> **Postulate of Metric-Measure Separation**: The geometry of a causal graph is specified by a metric-measure space tuple $(V, \bar{d}, \{\mu_u\})$, where metric geodesic distance is governed by the symmetrized metric $\bar{d}$ (guaranteeing $W_1 < \infty$), while causal directionality is encoded exclusively in the asymmetric probability measures $\mu_u$.
-
-This infinite distance would render the Wasserstein transport problem ill-posed. Specifically, any attempt to transport probability mass "backwards" in time (which is necessary to compare the neighborhoods of two adjacent points $u$ and $v$) would incur an infinite cost, causing the transport distance $W_1$ to diverge and the curvature $K = 1 - W_1$ to become undefined. By adopting the undirected metric $\bar{d}$, we ensure that the distance between any two connected nodes in the underlying structure is finite. As derived in **Strict Locality** <Ref id="5.5.2" label="§5.5.2" />, the rewrite rule restricts direct links to 2-paths, ensuring that local transport costs remain strictly bounded. This symmetrization treats the graph as a metric space first, allowing for a well-defined geometry, while relegating the causal information to the *measure* $\mu$ rather than the *metric* $d$.
-
-Crucially, this choice does not erase causality. As established in the subsequent sections, the "Lazy Causal Measure" reintroduces the arrow of time by weighting the transport problem asymmetrically. The undirected metric provides the "road network" (which allows two-way traffic for the sake of measuring distance), while the probability measure provides the "traffic flow" (which is strictly one-way). This separation of concerns allows us to utilize the robust machinery of Riemannian geometry (which assumes a symmetric metric) while modeling a Lorentzian spacetime (which possesses a directed causal structure). The undirected metric satisfies the triangle inequality and symmetry axioms required for the Wasserstein distance to function as a true metric on the space of probability distributions, providing a stable foundation for the derivation of the field equations.
-
-**Note on Uniformity:** The spatial reference law assigns equal mass to each vertex. This choice fixes the reference counting law without a uniformity conclusion about the dynamical ensemble. Two-sided ball growth is an additional premise controlling the mass of rescaled balls (**Conditional Ball Growth** <Ref id="5.5.9" label="§5.5.9" />).
-
-### 11.1.2.2 Diagram: GHW Metric Components {#11.1.2.2}
+### 11.1.2.1 Diagram: GHW Metric Components {#11.1.2.1}
 
 :::note[**Visualization of Metric Convergence Components as a Composition of Geometric Alignment and Mass Transport**]
 :::
@@ -177,6 +162,21 @@ THE GHW METRIC COMPONENTS
          
       TOTAL METRIC: d_GHW = d_GH + W_1
 ```
+
+### 11.1.2.2 Commentary: Metric Symmetry for Transport Well-Posedness {#11.1.2.2}
+
+:::info[**Justification of Undirected Distance for Transport Costs via Avoidance of Infinite Penalties**]
+:::
+
+The selection of the undirected shortest-path metric $\bar{d}$ as the cost function for curvature transport is not a simplification but a mathematical necessity. In a strictly causal graph, directed paths often do not exist between spacelike separated events, nor do they exist from future to past. If the transport cost were defined by the directed distance $d_{\text{dir}}(u, v)$, the distance between causally disconnected points would be infinite.
+
+> **Postulate of Metric-Measure Separation**: The geometry of a causal graph is specified by a metric-measure space tuple $(V, \bar{d}, \{\mu_u\})$, where metric geodesic distance is governed by the symmetrized metric $\bar{d}$ (guaranteeing $W_1 < \infty$), while causal directionality is encoded exclusively in the asymmetric probability measures $\mu_u$.
+
+This infinite distance would render the Wasserstein transport problem ill-posed. Specifically, any attempt to transport probability mass "backwards" in time (which is necessary to compare the neighborhoods of two adjacent points $u$ and $v$) would incur an infinite cost, causing the transport distance $W_1$ to diverge and the curvature $K = 1 - W_1$ to become undefined. By adopting the undirected metric $\bar{d}$, we ensure that the distance between any two connected nodes in the underlying structure is finite. As derived in **Strict Locality** <Ref id="5.5.2" label="§5.5.2" />, the rewrite rule restricts direct links to 2-paths, ensuring that local transport costs remain strictly bounded. This symmetrization treats the graph as a metric space first, allowing for a well-defined geometry, while relegating the causal information to the *measure* $\mu$ rather than the *metric* $d$.
+
+Crucially, this choice does not erase causality. As established in the subsequent sections, the "Lazy Causal Measure" reintroduces the arrow of time by weighting the transport problem asymmetrically. The undirected metric provides the "road network" (which allows two-way traffic for the sake of measuring distance), while the probability measure provides the "traffic flow" (which is strictly one-way). This separation of concerns allows us to utilize the robust machinery of Riemannian geometry (which assumes a symmetric metric) while modeling a Lorentzian spacetime (which possesses a directed causal structure). The undirected metric satisfies the triangle inequality and symmetry axioms required for the Wasserstein distance to function as a true metric on the space of probability distributions, providing a stable foundation for the derivation of the field equations.
+
+**Note on Uniformity:** The spatial reference law assigns equal mass to each vertex. This choice fixes the reference counting law without a uniformity conclusion about the dynamical ensemble. Two-sided ball growth is an additional premise controlling the mass of rescaled balls (**Conditional Ball Growth** <Ref id="5.5.9" label="§5.5.9" />).
 
 ---
 
@@ -234,20 +234,7 @@ If a neighborhood is empty, its allocated mass $\beta$ is reassigned to the vert
 * If $N^-(u) = \emptyset$, $\mu_u(u) \leftarrow \alpha + \beta$.
 * If both are empty, $\mu_u(u) = 1$.
 
-### 11.2.1.1 Commentary: "Tilt" of Time {#11.2.1.1}
-
-:::info[**Justification of the Measure Parameters via Causal Symmetry**]
-:::
-
-Standard Ollivier-Ricci curvature is typically defined on undirected graphs using a measure distributed uniformly over immediate neighbors. In a directed causal graph, however, such a definition fails to capture the arrow of time. A measure that only looks "forward" (at children) or "backward" (at parents) would result in infinite transport distances when calculating curvature between causally connected nodes, as the supports of $\mu_u$ and $\mu_v$ might become disjoint.
-
-The **Lazy Causal Measure** solves this by enforcing a "Causal Triality": the geometry at $u$ is the superposition of where it came from ($N^-$), where it is ($u$), and where it is going ($N^+$).
-* **$\alpha = 1/3$ (The Present):** Concentrates mass $\alpha$ at the central vertex $u$, ensuring that the measures of adjacent nodes always overlap at least partially (via the lazy component), guaranteeing finite transport cost.
-* **$\beta = 1/3$ (Past/Future):** Distributes the remaining mass equally among past neighbors ($x, y \in N^-(u)$, each receiving $\beta / |N^-(u)|$) and future neighbors ($z, w \in N^+(u)$, each receiving $\beta / |N^+(u)|$). This balances past causal influences, the present state, and future potential, maintaining probabilistic normalization ($\sum \mu_u = \alpha + 2\beta = 1$) while ensuring the geometry reflects the directed flow of information.
-
-The resulting measure acts as a "probe" that is "tilted" along the time orientation of the edges. When we compute the transport from $\mu_u$ to $\mu_v$, we are measuring how easily the entire causal history and future potential of $u$ can be mapped onto that of $v$.
-
-### 11.2.1.2 Diagram: Measure Distribution {#11.2.1.2}
+### 11.2.1.1 Diagram: Measure Distribution {#11.2.1.1}
 
 :::note[**Depiction via Mass Distribution across Temporal Neighborhoods**]
 :::
@@ -286,6 +273,19 @@ TIME FLOW (t)
 ---------------------------------------------------------
 ```
 
+### 11.2.1.2 Commentary: "Tilt" of Time {#11.2.1.2}
+
+:::info[**Justification of the Measure Parameters via Causal Symmetry**]
+:::
+
+Standard Ollivier-Ricci curvature is typically defined on undirected graphs using a measure distributed uniformly over immediate neighbors. In a directed causal graph, however, such a definition fails to capture the arrow of time. A measure that only looks "forward" (at children) or "backward" (at parents) would result in infinite transport distances when calculating curvature between causally connected nodes, as the supports of $\mu_u$ and $\mu_v$ might become disjoint.
+
+The **Lazy Causal Measure** solves this by enforcing a "Causal Triality": the geometry at $u$ is the superposition of where it came from ($N^-$), where it is ($u$), and where it is going ($N^+$).
+* **$\alpha = 1/3$ (The Present):** Concentrates mass $\alpha$ at the central vertex $u$, ensuring that the measures of adjacent nodes always overlap at least partially (via the lazy component), guaranteeing finite transport cost.
+* **$\beta = 1/3$ (Past/Future):** Distributes the remaining mass equally among past neighbors ($x, y \in N^-(u)$, each receiving $\beta / |N^-(u)|$) and future neighbors ($z, w \in N^+(u)$, each receiving $\beta / |N^+(u)|$). This balances past causal influences, the present state, and future potential, maintaining probabilistic normalization ($\sum \mu_u = \alpha + 2\beta = 1$) while ensuring the geometry reflects the directed flow of information.
+
+The resulting measure acts as a "probe" that is "tilted" along the time orientation of the edges. When we compute the transport from $\mu_u$ to $\mu_v$, we are measuring how easily the entire causal history and future potential of $u$ can be mapped onto that of $v$.
+
 ---
 
 ### 11.2.2 Definition: Causal Ollivier-Ricci Curvature {#11.2.2}
@@ -313,19 +313,7 @@ $$
 
 where $\Pi(\mu_u, \mu_v)$ is the set of all transport couplings $\pi: V \times V \to [0,1]$ satisfying the marginal constraints $\sum_y \pi(x,y) = \mu_u(x)$ and $\sum_x \pi(x,y) = \mu_v(y)$.
 
-### 11.2.2.1 Commentary: Geometry from Transport Cost {#11.2.2.1}
-
-:::info[**Interpretation of Curvature as Transport Efficiency**]
-:::
-
-The **Causal Ollivier-Ricci Curvature** <Ref id="11.2.2" label="§11.2.2" /> of $K(u,v)$ provides a direct operational interpretation of curvature:
-* **$W_1 = 1$ (Flatness):** If the transport cost exactly equals the metric distance, the "average" neighbor of $u$ is exactly distance 1 from the "average" neighbor of $v$. The geometry is Euclidean-like (locally flat).
-* **$W_1 < 1$ (Positive Curvature):** As shown in high-connectivity configurations with shared neighbors $w$, a channel for zero-cost transport between $\mu_u$ and $\mu_v$ is established. The neighborhoods of $u$ and $v$ are "closer" than the nodes themselves, lowering $W_1$ and yielding $K > 0$ (spherical-like geometry).
-* **$W_1 > 1$ (Negative Curvature):** In tree-like or linear configurations with disjoint supports (e.g. mass at past neighbor $x$ having to travel to future neighbor $y$), mass must relocate over longer paths, yielding $W_1 > 1$ and non-positive $K \le 0$ (hyperbolic-like dispersion).
-
-As established in **Uniform Curvature Bound** <Ref id="5.5.6" label="§5.5.6" />, the uniform curvature bound $-2 \le K(u,v) \le 1$ ensures that the transport distance $W_1$ remains bounded across all local configurations, protecting the discrete action from singularities. The emergence of positive curvature (gravity) is driven by the nucleation of 3-cycles, which creates these shared neighbors and lowers $W_1$ below 1.
-
-### 11.2.2.2 Diagram: Transport Cost {#11.2.2.2}
+### 11.2.2.1 Diagram: Transport Cost {#11.2.2.1}
 
 :::note[**Illustration of Transport Costs for Positive as Negative Curvature Configurations**]
 :::
@@ -372,6 +360,18 @@ As established in **Uniform Curvature Bound** <Ref id="5.5.6" label="§5.5.6" />
     Result: High W_1 cost => Low/Negative K.
 ```
 
+### 11.2.2.2 Commentary: Geometry from Transport Cost {#11.2.2.2}
+
+:::info[**Interpretation of Curvature as Transport Efficiency**]
+:::
+
+The **Causal Ollivier-Ricci Curvature** <Ref id="11.2.2" label="§11.2.2" /> of $K(u,v)$ provides a direct operational interpretation of curvature:
+* **$W_1 = 1$ (Flatness):** If the transport cost exactly equals the metric distance, the "average" neighbor of $u$ is exactly distance 1 from the "average" neighbor of $v$. The geometry is Euclidean-like (locally flat).
+* **$W_1 < 1$ (Positive Curvature):** As shown in high-connectivity configurations with shared neighbors $w$, a channel for zero-cost transport between $\mu_u$ and $\mu_v$ is established. The neighborhoods of $u$ and $v$ are "closer" than the nodes themselves, lowering $W_1$ and yielding $K > 0$ (spherical-like geometry).
+* **$W_1 > 1$ (Negative Curvature):** In tree-like or linear configurations with disjoint supports (e.g. mass at past neighbor $x$ having to travel to future neighbor $y$), mass must relocate over longer paths, yielding $W_1 > 1$ and non-positive $K \le 0$ (hyperbolic-like dispersion).
+
+As established in **Uniform Curvature Bound** <Ref id="5.5.6" label="§5.5.6" />, the uniform curvature bound $-2 \le K(u,v) \le 1$ ensures that the transport distance $W_1$ remains bounded across all local configurations, protecting the discrete action from singularities. The emergence of positive curvature (gravity) is driven by the nucleation of 3-cycles, which creates these shared neighbors and lowers $W_1$ below 1.
+
 ---
 
 ### 11.2.3 Theorem: Causal Geometry Construction {#11.2.3}
@@ -399,8 +399,8 @@ The proof proceeds via Direct Construction, establishing the normalization and w
 ├── 11.2.5 Lemma: Entropy Maximization
 │   ├── 11.2.5.1 Proof: Entropy Maximization
 │   ├── 11.2.5.2 Calculation: Entropy Maximization
-│   ├── 11.2.5.3 Commentary: Universal Constant Alpha
-│   └── 11.2.5.4 Diagram: Entropic Triality
+│   ├── 11.2.5.3 Diagram: Entropic Triality
+│   └── 11.2.5.4 Commentary: Universal Constant Alpha
 │
 ├── 11.2.6 Lemma: Metric Necessity
 │   ├── 11.2.6.1 Proof: Metric Necessity
@@ -410,8 +410,8 @@ The proof proceeds via Direct Construction, establishing the normalization and w
 ├── 11.2.7 Lemma: Compensation by Causal Measures
 │   ├── 11.2.7.1 Proof: Compensation by Causal Measures
 │   ├── 11.2.7.2 Calculation: Compensation Verification
-│   ├── 11.2.7.3 Commentary: Arrow of Time in Static Geometry
-│   └── 11.2.7.4 Diagram: Compensation Mechanism
+│   ├── 11.2.7.3 Diagram: Compensation Mechanism
+│   └── 11.2.7.4 Commentary: Arrow of Time in Static Geometry
 │
 ├── 11.2.8 Lemma: Combinatorial Reifenberg Flatness
 │   ├── 11.2.8.1 Proof: Combinatorial Reifenberg Flatness
@@ -811,18 +811,7 @@ The first derivative check returns a residual of $2.2204 \times 10^{-16}$. This 
 
 The sensitivity analysis further reveals that in the sparse regime ($d_- \approx 0.087$), the entropic pressure shifts the optimal laziness to $\alpha \approx 0.63$. This occurs because a nearly-empty past neighborhood offers less "space" to store information (lower configurational entropy), forcing the system to store more information in the present (increasing $\alpha$) to compensate. However, the vacuum re-absorption mechanism defined in **Measure Validity** <Ref id="11.2.4" label="§11.2.4" /> effectively renormalizes these degrees back toward unity in the measure's definition, preserving the $\alpha=1/3$ equilibrium as the robust structural baseline.
 
-### 11.2.5.3 Commentary: Universal Constant Alpha {#11.2.5.3}
-
-:::info[**Necessity of Entropic Equilibrium for Geometric Stability via Tripartite Weights**]
-:::
-
-The mathematical derivation of the weighting parameter $\alpha = 1/3$ elevates this value from a heuristic tuning choice to a fundamental structural constant of discrete quantum geometry. In defining causal Ollivier-Ricci curvature across discrete relational networks, probability measures must be distributed across three temporal modes: the past lightcone, the present node, and the future lightcone. In the absence of maximal entropic balance across these three modes, discrete curvature definitions suffer from severe temporal bias.
-
-If the weighting parameter exceeds the entropic equilibrium value ($\alpha > 1/3$), the probability measure over-weights the central vertex, causing the optimal transport cost to be dominated by static mass. This artificial weighting suppresses the Wasserstein distance $W_1$, rendering the emergent geometry stiff, unresponsive to local topological modifications, and infinitely viscous. Conversely, if the parameter falls below equilibrium ($\alpha < 1/3$), the measure over-weights local neighborhoods, making transport costs hyper-sensitive to microscopic degree fluctuations and causing curvature values to oscillate erratically under ambient thermal noise.
-
-Fixing $\alpha = 1/3$ uniquely maximizes the Shannon entropy of the probability measure across the tripartite temporal modes, ensuring equal statistical weight between past, present, and future causal boundaries. This entropic equilibrium guarantees that the causal Ollivier-Ricci curvature serves as a pure, unbiased measurement of network topology. By eliminating temporal measure distortions, the universal constant $\alpha = 1/3$ anchors discrete curvature calculations to the true informational geometry of the causal graph.
-
-### 11.2.5.4 Diagram: Entropic Triality {#11.2.5.4}
+### 11.2.5.3 Diagram: Entropic Triality {#11.2.5.3}
 
 :::note[**Representation via Entropic Balance among the Tripartite Temporal Modes**]
 :::
@@ -851,6 +840,17 @@ MAXIMUM ENTROPY STATE (α = 1/3)
       At α = 1/3:  Past = Present = Future.
                    Information spreads optimally.
 ```
+
+### 11.2.5.4 Commentary: Universal Constant Alpha {#11.2.5.4}
+
+:::info[**Necessity of Entropic Equilibrium for Geometric Stability via Tripartite Weights**]
+:::
+
+The mathematical derivation of the weighting parameter $\alpha = 1/3$ elevates this value from a heuristic tuning choice to a fundamental structural constant of discrete quantum geometry. In defining causal Ollivier-Ricci curvature across discrete relational networks, probability measures must be distributed across three temporal modes: the past lightcone, the present node, and the future lightcone. In the absence of maximal entropic balance across these three modes, discrete curvature definitions suffer from severe temporal bias.
+
+If the weighting parameter exceeds the entropic equilibrium value ($\alpha > 1/3$), the probability measure over-weights the central vertex, causing the optimal transport cost to be dominated by static mass. This artificial weighting suppresses the Wasserstein distance $W_1$, rendering the emergent geometry stiff, unresponsive to local topological modifications, and infinitely viscous. Conversely, if the parameter falls below equilibrium ($\alpha < 1/3$), the measure over-weights local neighborhoods, making transport costs hyper-sensitive to microscopic degree fluctuations and causing curvature values to oscillate erratically under ambient thermal noise.
+
+Fixing $\alpha = 1/3$ uniquely maximizes the Shannon entropy of the probability measure across the tripartite temporal modes, ensuring equal statistical weight between past, present, and future causal boundaries. This entropic equilibrium guarantees that the causal Ollivier-Ricci curvature serves as a pure, unbiased measurement of network topology. By eliminating temporal measure distortions, the universal constant $\alpha = 1/3$ anchors discrete curvature calculations to the true informational geometry of the causal graph.
 
 ---
 
@@ -1270,16 +1270,7 @@ Verification Pass:  True
 The simulation provides exact confirmation of the analytical proof.
 Measures: `Measure A` shows the predicted heavy self-bias ($0.6667$) due to the empty past. `Measure B` is perfectly balanced.; Excess Mass: The explicit calculation of Excess Mass confirms Proof Step IV: there is a surplus of $+0.3333$ at Node 0 (A) and a deficit of $-0.3333$ at Node 2 (C). Node 1 (B) is balanced ($0.0$).; Cost: The solver confirms that moving this specific surplus to this specific deficit over a distance of 2 yields a total cost of $0.6667$.This checks the effect of different boundary and interior masses on the symmetric ground transport cost.
 
-### 11.2.7.3 Commentary: Arrow of Time in Static Geometry {#11.2.7.3}
-
-:::info[**Emergence of Directed Physics from Undirected Metrics**]
-:::
-
-The source in the chain fixture places the fallback mass of its empty past sector at its center. The interior vertex has both sectors occupied and distributes the same total probability over three sites. This boundary difference survives in the aggregate laws. The transport comparison measures the mismatch between those laws and gives a positive curvature for the edge in the fixture.
-
-The ordered past and future sectors, together with the directed edges and timestamps, retain orientation data. Reversing the chain interchanges its occupied and empty sectors at each endpoint. The weights of the two sectors are equal and their empty-sector rules agree, so the aggregate law at each labeled vertex survives the reversal. The same symmetry applies to the scalar transport cost.
-
-### 11.2.7.4 Diagram: Compensation Mechanism {#11.2.7.4}
+### 11.2.7.3 Diagram: Compensation Mechanism {#11.2.7.3}
 
 :::note[**Illustration of the Directional Compensation Mechanism between Metric Symmetry as Measure Asymmetry**]
 :::
@@ -1314,6 +1305,15 @@ Even though the road is flat (symmetric distance),
 the traffic is forced one way by the population (measures).
 This encodes the Arrow of Time.
 ```
+
+### 11.2.7.4 Commentary: Arrow of Time in Static Geometry {#11.2.7.4}
+
+:::info[**Emergence of Directed Physics from Undirected Metrics**]
+:::
+
+The source in the chain fixture places the fallback mass of its empty past sector at its center. The interior vertex has both sectors occupied and distributes the same total probability over three sites. This boundary difference survives in the aggregate laws. The transport comparison measures the mismatch between those laws and gives a positive curvature for the edge in the fixture.
+
+The ordered past and future sectors, together with the directed edges and timestamps, retain orientation data. Reversing the chain interchanges its occupied and empty sectors at each endpoint. The weights of the two sectors are equal and their empty-sector rules agree, so the aggregate law at each labeled vertex survives the reversal. The same symmetry applies to the scalar transport cost.
 
 ---
 
@@ -1539,8 +1539,8 @@ The proof proceeds by construction on the double-star ground metric on the full 
 │
 ├── 11.3.6 Lemma: Action-Complexity Proportionality
 │   ├── 11.3.6.1 Proof: Action-Complexity Proportionality
-│   ├── 11.3.6.2 Commentary: Geometric Quantum
-│   └── 11.3.6.3 Calculation: Monotonicity Verification
+│   ├── 11.3.6.2 Calculation: Monotonicity Verification
+│   └── 11.3.6.3 Commentary: Geometric Quantum
 │
 └── 11.3.7 Proof: Curvature Monotonicity
 ```
@@ -1951,20 +1951,7 @@ The formula is bounded above by $7/3$ since $a,b\le1/3$ and $pa=1/3-a$, $qb=1/3-
 
 Q.E.D.
 
-### 11.3.6.2 Commentary: Geometric Quantum {#11.3.6.2}
-
-:::info[**Identification of the 3-Cycle via Action-Complexity Proportionality**]
-:::
-
-The action sums the edge curvatures (**Causal Ollivier-Ricci Curvature** <Ref id="11.2.2" label="§11.2.2" />). Each edge calculation uses the full past, center, and future weights (**Lazy Causal Measure** <Ref id="11.2.1" label="§11.2.1" />). Conditioning the sector choice on the center and future would instead use weights $\alpha/(\alpha+\beta)$ and $\beta/(\alpha+\beta)$, with the empty future sector returned to the center. That choice defines a separate comparison on the same undirected ground metric.
-
-Both worked updates adjoin a fresh $w$ and add $v\to w$ and $w\to u$ around the retained edge $u\to v$. The scheduler example instead begins with the two-path $v\to w\to u$ and adds the single return edge $u\to v$ (**Monotonicity Verification** <Ref id="11.3.6.3" label="§11.3.6.3" />). The fresh-vertex update changes the vertex set and two edge slots. The scheduler closure changes a single edge slot on the existing vertex set.
-
-Each of the two worked fresh-vertex updates creates one directed triangle. The single-edge example changes the action by $7/3$, and the chain example changes it by $5/3$. Both begin with action $2/3$. The distinction comes from the endpoint laws and the contributions of old incident edges, which enter the total action along with the two new edges.
-
-The mean coefficient $c_\pi$ describes a specified distribution of insertion events with integrable action increments. Its value can depend on the distribution of local environments. A response law for a physical ensemble would require identifying that law and controlling its mean and variation, including the effects of the old incident edges. The exact decomposition specifies the contributions that an ensemble calculation would have to retain for each update.
-
-### 11.3.6.3 Calculation: Monotonicity Verification {#11.3.6.3}
+### 11.3.6.2 Calculation: Monotonicity Verification {#11.3.6.2}
 
 :::note[**Verification of Curvature Monotonicity via Graph Augmentation and Linear Programming**]
 :::
@@ -2133,6 +2120,19 @@ K_post:  1.0000
 The fixture closes the existing chain $0\to1\to2$ with $2\to0$. The two post-update laws are equal, so the Wasserstein cost on the tracked edge drops from $2/3$ to zero and its curvature increases by $2/3$.
 
 The separate sparse estimate uses the assigned dilution and transport factors, giving $1.2(1/3)/(1+0.087)\simeq0.3680$. The action comparison would additionally require the contributions of the other affected edges (**Action-Complexity Proportionality** <Ref id="11.3.6" label="§11.3.6" />).
+
+### 11.3.6.3 Commentary: Geometric Quantum {#11.3.6.3}
+
+:::info[**Identification of the 3-Cycle via Action-Complexity Proportionality**]
+:::
+
+The action sums the edge curvatures (**Causal Ollivier-Ricci Curvature** <Ref id="11.2.2" label="§11.2.2" />). Each edge calculation uses the full past, center, and future weights (**Lazy Causal Measure** <Ref id="11.2.1" label="§11.2.1" />). Conditioning the sector choice on the center and future would instead use weights $\alpha/(\alpha+\beta)$ and $\beta/(\alpha+\beta)$, with the empty future sector returned to the center. That choice defines a separate comparison on the same undirected ground metric.
+
+Both worked updates adjoin a fresh $w$ and add $v\to w$ and $w\to u$ around the retained edge $u\to v$. The scheduler example instead begins with the two-path $v\to w\to u$ and adds the single return edge $u\to v$ (**Monotonicity Verification** <Ref id="11.3.6.2" label="§11.3.6.2" />). The fresh-vertex update changes the vertex set and two edge slots. The scheduler closure changes a single edge slot on the existing vertex set.
+
+Each of the two worked fresh-vertex updates creates one directed triangle. The single-edge example changes the action by $7/3$, and the chain example changes it by $5/3$. Both begin with action $2/3$. The distinction comes from the endpoint laws and the contributions of old incident edges, which enter the total action along with the two new edges.
+
+The mean coefficient $c_\pi$ describes a specified distribution of insertion events with integrable action increments. Its value can depend on the distribution of local environments. A response law for a physical ensemble would require identifying that law and controlling its mean and variation, including the effects of the old incident edges. The exact decomposition specifies the contributions that an ensemble calculation would have to retain for each update.
 
 ---
 

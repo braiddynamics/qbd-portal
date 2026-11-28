@@ -50,18 +50,7 @@ The **Causal Tensor Network** is defined as the hierarchical mapping $\mathcal{T
     where $D$ represents the depth of the renormalization flow.
 4.  **Emergent Dimension:** The depth coordinate $z = k \cdot \ell_0$ constitutes an emergent spatial dimension orthogonal to the boundary, identifying the renormalization scale with the radial coordinate of an Anti-de Sitter (AdS) geometry.
 
-### 16.1.1.1 Commentary: Renormalization as Geometry {#16.1.1.1}
-
-:::info[**Physical Interpretation of Scale via Radial Holographic Geometry**]
-:::
-
-Establishing the equivalence between scale renormalization and radial metric depth provides the foundational microscopic dictionary for holographic spacetime emergence. In classical general relativity, three spatial dimensions are postulated a priori as smooth background primitives. Within Quantum Braid Dynamics, the radial bulk dimension $z$ emerges dynamically from the coarse-graining of boundary graph degrees of freedom under scale renormalization flow.
-
-The UV boundary at radial cutoff $z=0$ contains the microscopic, un-coarse-grained quantum state of the boundary causal graph. As the Multi-scale Entanglement Renormalization Ansatz (MERA) network progresses into the bulk ($z > 0$), successive layers of unitary disentanglers and isometric coarse-grainers contract short-range entanglement while preserving long-range topological correlations. The network nodes function as physical building blocks of an emergent Anti-de Sitter (AdS) geometry.
-
-This scale-geometry duality demonstrates that Anti-de Sitter bulk physics is the geometric manifestation of boundary entanglement thermodynamics. Radial distance into the bulk measures the degree of scale coarse-graining applied to boundary states. Holographic spacetime emergence is thus established as an architectural consequence of quantum information renormalization across relational graph networks.
-
-### 16.1.1.2 Diagram: Hyperbolic Discretization {#16.1.1.2}
+### 16.1.1.1 Diagram: Hyperbolic Discretization {#16.1.1.1}
 
 :::note[**Visualization via Hyperbolic Discretization**]
 :::
@@ -97,6 +86,17 @@ This scale-geometry duality demonstrates that Anti-de Sitter bulk physics is the
   This lattice discretizes a hyperbolic space with negative curvature (AdS).
   Path length through the network = Geodesic distance in the Bulk.
 ```
+
+### 16.1.1.2 Commentary: Renormalization as Geometry {#16.1.1.2}
+
+:::info[**Physical Interpretation of Scale via Radial Holographic Geometry**]
+:::
+
+Establishing the equivalence between scale renormalization and radial metric depth provides the foundational microscopic dictionary for holographic spacetime emergence. In classical general relativity, three spatial dimensions are postulated a priori as smooth background primitives. Within Quantum Braid Dynamics, the radial bulk dimension $z$ emerges dynamically from the coarse-graining of boundary graph degrees of freedom under scale renormalization flow.
+
+The UV boundary at radial cutoff $z=0$ contains the microscopic, un-coarse-grained quantum state of the boundary causal graph. As the Multi-scale Entanglement Renormalization Ansatz (MERA) network progresses into the bulk ($z > 0$), successive layers of unitary disentanglers and isometric coarse-grainers contract short-range entanglement while preserving long-range topological correlations. The network nodes function as physical building blocks of an emergent Anti-de Sitter (AdS) geometry.
+
+This scale-geometry duality demonstrates that Anti-de Sitter bulk physics is the geometric manifestation of boundary entanglement thermodynamics. Radial distance into the bulk measures the degree of scale coarse-graining applied to boundary states. Holographic spacetime emergence is thus established as an architectural consequence of quantum information renormalization across relational graph networks.
 
 ---
 
@@ -591,8 +591,8 @@ The argument proceeds via Direct Construction, analyzing the topological and the
 │
 ├── 16.2.4 Lemma: Holographic Screen Mechanism
 │   ├── 16.2.4.1 Proof: Holographic Screen Mechanism
-│   ├── 16.2.4.2 Commentary: The Saturated Horizon
-│   └── 16.2.4.3 Diagram: Saturated Horizon
+│   ├── 16.2.4.2 Diagram: Saturated Horizon
+│   └── 16.2.4.3 Commentary: The Saturated Horizon
 │
 ├── 16.2.5 Lemma: Geometric Tiling Factor of Trapped Surfaces
 │   ├── 16.2.5.1 Proof: Geometric Tiling Factor of Trapped Surfaces
@@ -693,18 +693,7 @@ Re-arranging establishes that the entropy capacity increase is strictly proporti
 
 Q.E.D.
 
-### 16.2.4.2 Commentary: Saturated Horizon {#16.2.4.2}
-
-:::info[**Physical Interpretation of Information Sedimentation via Boundary Accretion**]
-:::
-
-The holographic screen mechanism provides a mechanical derivation for why black holes exhibit area-proportional Bekenstein-Hawking entropy. When a spatial region reaches critical topological density $\rho_{\text{max}}$, the interior graph volume loses the capacity to store additional entanglement entropy. Any net incoming information flux $\Phi_S > 0$ is rejected by the incompressible interior and forced to accrete onto the surrounding boundary surface.
-
-Information deposition at the boundary causes the outer horizon shell to expand by a thickness equal to the lattice cutoff scale $\ell_0$. Incoming quantum bits accumulate on the two-dimensional boundary surface like physical sediment on a rigid substrate. The total entropy capacity of the expanding horizon scales directly with its surface area ($\Delta S = \rho_{\text{max}} \ell_0 \cdot \text{Area}(\partial\Omega)$), converting three-dimensional volumetric information into two-dimensional boundary area scaling.
-
-This sedimentation mechanism resolves the long-standing mystery of holographic scaling in black hole physics. Event horizons expand not because interior space expands, but because incoming information is compelled to coat the outer boundary shell. Holographic screens act as physical thermodynamic membranes storing the total entanglement entropy of the enclosed bulk.
-
-### 16.2.4.3 Diagram: Saturated Horizon {#16.2.4.3}
+### 16.2.4.2 Diagram: Saturated Horizon {#16.2.4.2}
 
 :::note[**Visualization via Saturated Horizon**]
 :::
@@ -735,6 +724,17 @@ PHASE I: SPARSE VACUUM               PHASE II: SATURATED HORIZON
                                                     |       |       |
                                                 [ Incoming Information ]
 ```
+
+### 16.2.4.3 Commentary: Saturated Horizon {#16.2.4.3}
+
+:::info[**Physical Interpretation of Information Sedimentation via Boundary Accretion**]
+:::
+
+The holographic screen mechanism provides a mechanical derivation for why black holes exhibit area-proportional Bekenstein-Hawking entropy. When a spatial region reaches critical topological density $\rho_{\text{max}}$, the interior graph volume loses the capacity to store additional entanglement entropy. Any net incoming information flux $\Phi_S > 0$ is rejected by the incompressible interior and forced to accrete onto the surrounding boundary surface.
+
+Information deposition at the boundary causes the outer horizon shell to expand by a thickness equal to the lattice cutoff scale $\ell_0$. Incoming quantum bits accumulate on the two-dimensional boundary surface like physical sediment on a rigid substrate. The total entropy capacity of the expanding horizon scales directly with its surface area ($\Delta S = \rho_{\text{max}} \ell_0 \cdot \text{Area}(\partial\Omega)$), converting three-dimensional volumetric information into two-dimensional boundary area scaling.
+
+This sedimentation mechanism resolves the long-standing mystery of holographic scaling in black hole physics. Event horizons expand not because interior space expands, but because incoming information is compelled to coat the outer boundary shell. Holographic screens act as physical thermodynamic membranes storing the total entanglement entropy of the enclosed bulk.
 
 ---
 

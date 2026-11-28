@@ -113,7 +113,7 @@ Section 2.2.2.1 formalizes the properties of the QBD proof regarding pathology o
 
 ---
 
-### 2.2.2.4 Type-Theoretic Validation via Lean 4 Core {#2.2.2.4}
+### 2.2.2.2 Type-Theoretic Validation via Lean 4 Core {#2.2.2.2}
 
 :::note[**Lean 4 Encoding of Self-Loop Pathology via Asymmetry Equivalence and Cycle Exclusion**]
 :::
@@ -279,7 +279,7 @@ Section 2.2.3.1 formalizes the properties of the QBD proof regarding thermodynam
 
 ---
 
-### 2.2.3.3 Type-Theoretic Validation via Lean 4 Core {#2.2.3.3}
+### 2.2.3.2 Type-Theoretic Validation via Lean 4 Core {#2.2.3.2}
 
 :::note[**Lean 4 Encoding of Thermodynamic Nullity via Simple-Path Equivalence**]
 :::
@@ -288,7 +288,7 @@ Type-theoretic certification of the simple-path invariance under self-loop remov
 
 1.  **Model:** Directed graphs on a fixed vertex type, loop-pruned adjacency relations, simple directed paths, and finite families of selected simple paths represent path-counting invariance under self-loop excision.
 2.  **Certified Claims:** The module certifies that removing all self-loops preserves the exact set of simple directed paths and leaves the finite count of selected simple paths unchanged in **Thermodynamic Nullity** <Ref id="2.2.3.1" label="§2.2.3.1" />.
-3.  **Scope Boundary:** The certificate verifies bijection and cardinality equality of simple-path families. Bijection invariance of real-valued Shannon entropy under self-loop excision is certified in **Type-Theoretic Validation via Lean 4 and Mathlib** <Ref id="1.3.5.4" label="§1.3.5.4" />, while thermodynamic interpretations remain outside this combinatorial Core module.
+3.  **Scope Boundary:** The certificate verifies bijection and cardinality equality of simple-path families. Bijection invariance of real-valued Shannon entropy under self-loop excision is certified in **Type-Theoretic Validation via Lean 4 and Mathlib** <Ref id="1.3.5.3" label="§1.3.5.3" />, while thermodynamic interpretations remain outside this combinatorial Core module.
 
 ```lean
 import QBD.Ch02.Defs
@@ -575,7 +575,7 @@ Section 2.3.3.1 formalizes the properties of the QBD proof regarding geometric q
 
 ---
 
-### 2.3.3.4 Type-Theoretic Validation via Lean 4 Core {#2.3.3.4}
+### 2.3.3.2 Type-Theoretic Validation via Lean 4 Core {#2.3.3.2}
 
 :::note[**Lean 4 Encoding of Geometric Quantum via Minimum Simple-Cycle Length**]
 :::
@@ -744,7 +744,7 @@ Section 2.3.4.1 formalizes the properties of the QBD proof regarding principle o
 
 ---
 
-### 2.3.4.4 Type-Theoretic Validation via Lean 4 Core {#2.3.4.4}
+### 2.3.4.2 Type-Theoretic Validation via Lean 4 Core {#2.3.4.2}
 
 :::note[**Lean 4 Encoding of Principle of Unique Causality via Short-Path Cardinality**]
 :::
@@ -1017,7 +1017,7 @@ Section 2.3.5.1 formalizes the properties of the QBD proof regarding lexicograph
 
 ---
 
-### 2.3.5.3 Type-Theoretic Validation via Lean 4 Core {#2.3.5.3}
+### 2.3.5.2 Type-Theoretic Validation via Lean 4 Core {#2.3.5.2}
 
 :::note[**Lean 4 Encoding of Lexicographic Potential via Order Admissibility**]
 :::
@@ -1175,7 +1175,7 @@ Section 2.3.6.1 formalizes the properties of the QBD proof regarding well-founde
 
 ---
 
-### 2.3.6.3 Type-Theoretic Validation via Lean 4 Core {#2.3.6.3}
+### 2.3.6.2 Type-Theoretic Validation via Lean 4 Core {#2.3.6.2}
 
 :::note[**Lean 4 Encoding of Well-Foundedness via Lexicographic Order Instantiation**]
 :::
@@ -1416,7 +1416,7 @@ Section 2.4.2.1 formalizes the properties of the QBD proof regarding confluence 
 
 ---
 
-### 2.4.2.3 Type-Theoretic Validation via Lean 4 Core {#2.4.2.3}
+### 2.4.2.2 Type-Theoretic Validation via Lean 4 Core {#2.4.2.2}
 
 :::note[**Lean 4 Encoding of Constructor Confluence via Frozen-Snapshot Merge and Reciprocal Cancellation**]
 :::
@@ -1651,7 +1651,7 @@ Section 2.4.3.1 formalizes the properties of the QBD proof regarding chordlessne
 
 ---
 
-### 2.4.3.3 Type-Theoretic Validation via Lean 4 Core {#2.4.3.3}
+### 2.4.3.2 Type-Theoretic Validation via Lean 4 Core {#2.4.3.2}
 
 :::note[**Lean 4 Encoding of Chordlessness of Maximal Cycles via Isolated-Cycle Analysis**]
 :::
@@ -1890,7 +1890,7 @@ Section 2.4.4.1 formalizes the properties of the QBD proof regarding reduction v
 
 ---
 
-### 2.4.4.3 Type-Theoretic Validation via Lean 4 Core {#2.4.4.3}
+### 2.4.4.2 Type-Theoretic Validation via Lean 4 Core {#2.4.4.2}
 
 :::note[**Lean 4 Encoding of Reduction via Deletion via Finite Cycle Catalogs and Strict Descent**]
 :::
@@ -2226,7 +2226,7 @@ Section 2.4.5.1 formalizes the properties of the QBD proof regarding decrease in
 
 ---
 
-### 2.4.5.3 Type-Theoretic Validation via Lean 4 Core {#2.4.5.3}
+### 2.4.5.2 Type-Theoretic Validation via Lean 4 Core {#2.4.5.2}
 
 :::note[**Lean 4 Encoding of Decrease in Parallel Updates via Benchmark Bounds and Termination**]
 :::
@@ -2429,7 +2429,7 @@ Section 2.4.6.1 formalizes the properties of the QBD proof regarding sequential 
 
 ---
 
-### 2.4.6.3 Type-Theoretic Validation via Lean 4 Core {#2.4.6.3}
+### 2.4.6.2 Type-Theoretic Validation via Lean 4 Core {#2.4.6.2}
 
 :::note[**Lean 4 Encoding of Sequential Constructor Diamond via Increasing-Path Preservation**]
 :::
@@ -3020,7 +3020,7 @@ Section 2.5.2.1 formalizes the properties of the QBD proof regarding independenc
 
 ---
 
-### 2.5.2.3 Type-Theoretic Validation via Lean 4 Core {#2.5.2.3}
+### 2.5.2.2 Type-Theoretic Validation via Lean 4 Core {#2.5.2.2}
 
 :::note[**Lean 4 Encoding of Independence Case A via Explicit Non-Constructible Witness**]
 :::
@@ -3136,7 +3136,7 @@ Section 2.5.3.1 formalizes the properties of the QBD proof regarding independenc
 
 ---
 
-### 2.5.3.3 Type-Theoretic Validation via Lean 4 Core {#2.5.3.3}
+### 2.5.3.2 Type-Theoretic Validation via Lean 4 Core {#2.5.3.2}
 
 :::note[**Lean 4 Encoding of Independence Case B via Accretion Witness and Consistent Initial Tree**]
 :::
@@ -3345,7 +3345,7 @@ Section 2.5.4.2 formalizes the properties of the QBD calculation regarding raw p
 
 ---
 
-### 2.5.4.4 Type-Theoretic Validation via Lean 4 Core {#2.5.4.4}
+### 2.5.4.3 Type-Theoretic Validation via Lean 4 Core {#2.5.4.3}
 
 :::note[**Lean 4 Encoding of Raw Proposal Independence via Predicate Equivalence and Transition Witnesses**]
 :::
@@ -3657,7 +3657,7 @@ Section 2.6.2.1 formalizes the properties of the QBD proof regarding effective i
 
 ---
 
-### 2.6.2.3 Type-Theoretic Validation via Lean 4 Core {#2.6.2.3}
+### 2.6.2.2 Type-Theoretic Validation via Lean 4 Core {#2.6.2.2}
 
 :::note[**Lean 4 Encoding of Effective Influence via Mediated Path Decomposition and Strict Joins**]
 :::
@@ -3862,7 +3862,7 @@ Section 2.6.3.1 formalizes the properties of the QBD proof regarding strict time
 
 ---
 
-### 2.6.3.3 Type-Theoretic Validation via Lean 4 Core {#2.6.3.3}
+### 2.6.3.2 Type-Theoretic Validation via Lean 4 Core {#2.6.3.2}
 
 :::note[**Lean 4 Encoding of Strict Timestamps via Weak Mediation and Equal-Height Separation**]
 :::
@@ -4007,7 +4007,7 @@ Section 2.6.4.1 formalizes the properties of the QBD proof regarding failure of 
 
 ---
 
-### 2.6.4.3 Type-Theoretic Validation via Lean 4 Core {#2.6.4.3}
+### 2.6.4.2 Type-Theoretic Validation via Lean 4 Core {#2.6.4.2}
 
 :::note[**Lean 4 Encoding of Failure of Reflexivity via Square Closure Witness**]
 :::
@@ -4089,7 +4089,7 @@ Section 2.6.5.1 formalizes the properties of the QBD proof regarding failure of 
 
 ---
 
-### 2.6.5.4 Type-Theoretic Validation via Lean 4 Core {#2.6.5.4}
+### 2.6.5.2 Type-Theoretic Validation via Lean 4 Core {#2.6.5.2}
 
 :::note[**Lean 4 Encoding of Failure of Asymmetry via Increasing Perimeter Arcs**]
 :::
@@ -4367,7 +4367,7 @@ Section 2.6.6.1 formalizes the properties of the QBD proof regarding causal acyc
 
 ---
 
-### 2.6.6.3 Type-Theoretic Validation via Lean 4 Core {#2.6.6.3}
+### 2.6.6.2 Type-Theoretic Validation via Lean 4 Core {#2.6.6.2}
 
 :::note[**Lean 4 Encoding of Causal Acyclicity vs. Spatial Triangulation via Event Dependency Separation**]
 :::
@@ -4658,7 +4658,7 @@ Section 2.6.7.1 formalizes the properties of the QBD proof regarding least const
 
 ---
 
-### 2.6.7.3 Type-Theoretic Validation via Lean 4 Core {#2.6.7.3}
+### 2.6.7.2 Type-Theoretic Validation via Lean 4 Core {#2.6.7.2}
 
 :::note[**Lean 4 Encoding of Least Constructive Countermodel via Exhaustive Small-Vertex Lower Bounds**]
 :::
@@ -5245,7 +5245,7 @@ Section 2.6.8.1 formalizes the properties of the QBD proof regarding least stati
 
 ---
 
-### 2.6.8.3 Type-Theoretic Validation via Lean 4 Core {#2.6.8.3}
+### 2.6.8.2 Type-Theoretic Validation via Lean 4 Core {#2.6.8.2}
 
 :::note[**Lean 4 Encoding of Least Static Countermodel via Butterfly Accretion**]
 :::
@@ -5371,7 +5371,7 @@ Section 2.6.9.1 formalizes the properties of the QBD corollary regarding global 
 
 ---
 
-### 2.6.9.3 Type-Theoretic Validation via Lean 4 Core {#2.6.9.3}
+### 2.6.9.2 Type-Theoretic Validation via Lean 4 Core {#2.6.9.2}
 
 :::note[**Lean 4 Encoding of Inadequacy of Local Axioms via Modular Countermodel Assembly**]
 :::
@@ -5414,7 +5414,7 @@ end QBD.Ch02
 The machine-checked proof unifies all seven per-lemma certificates into a single closed theorem confirming that local directed-link and geometric-constructibility constraints cannot prevent mediated causal loops, with exact four-vertex constructive and five-vertex static minima. Global enforcement algorithms remain outside this inadequacy assembly. The Lean 4 kernel accepts the closed proof term using only standard axioms, certifying the logical synthesis of **Inadequacy of Local Axioms** <Ref id="2.6.9" label="§2.6.9" />.
 
 **In Plain English:**  
-Section 2.6.9.3 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
+Section 2.6.9.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -5549,7 +5549,7 @@ Section 2.7.3.1 formalizes the properties of the QBD proof regarding finite-radi
 
 ---
 
-### 2.7.3.4 Type-Theoretic Validation via Lean 4 Core {#2.7.3.4}
+### 2.7.3.2 Type-Theoretic Validation via Lean 4 Core {#2.7.3.2}
 
 :::note[**Lean 4 Encoding of Finite-Radius Indistinguishability via Local Ball Isomorphism**]
 :::
@@ -5830,7 +5830,7 @@ Section 2.7.4.1 formalizes the properties of the QBD proof regarding bounded rev
 
 ---
 
-### 2.7.4.3 Type-Theoretic Validation via Lean 4 Core {#2.7.4.3}
+### 2.7.4.2 Type-Theoretic Validation via Lean 4 Core {#2.7.4.2}
 
 :::note[**Lean 4 Encoding of Bounded Reverse-Witness Misses via Degree-Three Catalogs and Prefix Tails**]
 :::
@@ -5839,7 +5839,7 @@ Type-theoretic certification of the finite rational reverse-witness miss bounds 
 
 1.  **Model:** Degree-three support catalogs, finite simple-route enumerations, rational prefix weights, finite geometric tails, and multi-tick union bounds represent bounded-depth reverse-path screening.
 2.  **Certified Claims:** The module certifies degree-three catalog size bounds, prefix probability bounds, finite geometric tail inequalities, one-tick miss bounds from abstract and cataloged counts, and the multi-tick reverse-witness miss bound at logarithmic depth plus three in **Bounded Reverse-Witness Misses** <Ref id="2.7.4.1" label="§2.7.4.1" />.
-3.  **Scope Boundary:** The probabilistic interface accepts finite rational event weights and a union-bound premise. Measure-theoretic finite union bounds and real-valued asymptotic convergence at the logarithmic cutoff are certified separately in **Type-Theoretic Validation via Lean 4 and Mathlib** <Ref id="2.7.4.4" label="§2.7.4.4" />.
+3.  **Scope Boundary:** The probabilistic interface accepts finite rational event weights and a union-bound premise. Measure-theoretic finite union bounds and real-valued asymptotic convergence at the logarithmic cutoff are certified separately in **Type-Theoretic Validation via Lean 4 and Mathlib** <Ref id="2.7.4.3" label="§2.7.4.3" />.
 
 ```lean
 import QBD.Ch02.Defs
@@ -6151,7 +6151,7 @@ Machine-checked Lean 4 proofs certify the formal claims verified in Section 2.7.
 
 ---
 
-### 2.7.4.4 Type-Theoretic Validation via Lean 4 and Mathlib {#2.7.4.4}
+### 2.7.4.3 Type-Theoretic Validation via Lean 4 and Mathlib {#2.7.4.3}
 
 :::note[**Lean 4 Encoding of Bounded Reverse-Witness Misses via Measure Union Bounds and Asymptotics**]
 :::
@@ -6335,7 +6335,7 @@ Section 2.7.5.1 formalizes the properties of the QBD proof regarding exact poset
 
 ---
 
-### 2.7.5.3 Type-Theoretic Validation via Lean 4 Core {#2.7.5.3}
+### 2.7.5.2 Type-Theoretic Validation via Lean 4 Core {#2.7.5.2}
 
 :::note[**Lean 4 Encoding of Exact Poset Invariance via Source-Maximum Dependency Strictness**]
 :::
@@ -6489,7 +6489,7 @@ Section 2.7.6.1 formalizes the properties of the QBD proof regarding independenc
 
 ---
 
-### 2.7.6.3 Type-Theoretic Validation via Lean 4 Core {#2.7.6.3}
+### 2.7.6.2 Type-Theoretic Validation via Lean 4 Core {#2.7.6.2}
 
 :::note[**Lean 4 Encoding of Independence of Axiom 3 via Shared Butterfly Witness**]
 :::
@@ -6575,7 +6575,7 @@ Section 2.7.7.1 formalizes the properties of the QBD proof regarding loop erasur
 
 ---
 
-### 2.7.7.3 Type-Theoretic Validation via Lean 4 Core {#2.7.7.3}
+### 2.7.7.2 Type-Theoretic Validation via Lean 4 Core {#2.7.7.2}
 
 :::note[**Lean 4 Encoding of Loop Erasure of Reverse Witnesses via Monotone Walk Reduction**]
 :::
@@ -6815,7 +6815,7 @@ Section 2.7.8.1 formalizes the properties of the QBD proof regarding batch causa
 
 ---
 
-### 2.7.8.3 Type-Theoretic Validation via Lean 4 Core {#2.7.8.3}
+### 2.7.8.2 Type-Theoretic Validation via Lean 4 Core {#2.7.8.2}
 
 :::note[**Lean 4 Encoding of Batch Causal Preservation via Target-Diagonal Closure and Dominance**]
 :::
@@ -7248,7 +7248,7 @@ Section 2.7.9.1 formalizes the properties of the QBD proof regarding first-tick 
 
 ---
 
-### 2.7.9.3 Type-Theoretic Validation via Lean 4 Core {#2.7.9.3}
+### 2.7.9.2 Type-Theoretic Validation via Lean 4 Core {#2.7.9.2}
 
 :::note[**Lean 4 Encoding of First-Tick Causality on Graded Graphs via Vertex-Potential Drop**]
 :::

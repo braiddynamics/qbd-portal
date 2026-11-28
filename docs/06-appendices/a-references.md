@@ -986,7 +986,7 @@ Chapter 4 uses the Metropolis acceptance form to establish the purely entropic b
 Meyer derives the exact gamma-function relation between the expected fraction of causally related pairs in an Alexandrov interval of d-dimensional Minkowski space and the spacetime dimension d, establishing the Myrheim-Meyer dimension estimator for causal sets.
 
 **Relevance to QBD:**
-Chapter 5 numerically inverts the Myrheim-Meyer gamma calibration in Section 5.5.10.3 to illustrate causal-diamond dimension estimation alongside its iid binomial concentration proof.
+Chapter 5 numerically inverts the Myrheim-Meyer gamma calibration in Section 5.5.10.2 to illustrate causal-diamond dimension estimation alongside its iid binomial concentration proof.
 
 ---
 
@@ -1027,7 +1027,7 @@ This recent stabilizer model is vital for the boundary protection theories devel
 Myrheim proposes modeling spacetime as a discrete partially ordered set and introduces a statistical dimension estimator based on the ordering fraction inside causal intervals.
 
 **Relevance to QBD:**
-Chapter 5 cites Myrheim's causal-interval dimension calibration in Section 5.5.10.3 to contextualize causal-diamond statistics and separate synthetic calibration checks from microscopic reconstruction.
+Chapter 5 cites Myrheim's causal-interval dimension calibration in Section 5.5.10.2 to contextualize causal-diamond statistics and separate synthetic calibration checks from microscopic reconstruction.
 
 ---
 
@@ -1362,7 +1362,7 @@ This holographic code model is indispensable for the logical gate simulations co
 Sturm independently formulates the curvature-dimension condition CD(K, infinity) for metric measure spaces using optimal transport and L2-Wasserstein geometry, establishing stability under measured convergence.
 
 **Relevance to QBD:**
-Chapter 5 cites Sturm alongside Lott and Villani in Section 5.5.6.2 to distinguish unrescaled O(1) discrete graph curvature bounds from synthetic continuum Ricci curvature lower bounds.
+Chapter 5 cites Sturm alongside Lott and Villani in Section 5.5.6.3 to distinguish unrescaled O(1) discrete graph curvature bounds from synthetic continuum Ricci curvature lower bounds.
 
 ---
 

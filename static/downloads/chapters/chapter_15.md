@@ -56,18 +56,7 @@ The concept of **Topological Entanglement** is formalized as the existence of a 
 
     For a direct interaction edge, $d_{topo}(A, B) = 1$, regardless of the geometric separation in the bulk.
 
-### 15.1.1.1 Commentary: Shared Link vs Bulk Separation {#15.1.1.1}
-
-:::info[**Physical Interpretation of the Metric Divergence**]
-:::
-
-We must radically reorient our conception of "distance." In the manifold view, the view of General Relativity and our daily experience, distance is defined by the accumulation of metric tensor contributions along a path through the vacuum. If Region A and Region B are separated by a million units of empty space, we say they are "far apart." Standard manifold reconstruction algorithms, such as Ricci flow or spectral embedding, enforce this view by embedding the graph based on the *average* connectivity of the local neighborhoods. They treat the bulk, the "Void", as the primary reality.
-
-However, **Topological Entanglement** <Ref id="15.1.1" label="§15.1.1" /> asserts that the graph topology ignores this embedding. If a single edge connects a node in A to a node in B, they are adjacent ($d_{topo}=1$). The "Void" separating them is irrelevant to the information traveling along that specific edge. The paradox of entanglement arises only because we insist on measuring the separation using the bulk metric ($d_{geo}$), which is forced to traverse the long path around the void.
-
-This structure creates a "Screening Effect." The single topological bridge is too sparse to affect the macroscopic curvature of the manifold, so the geometry remains flat and disconnected in the bulk. The entanglement is "screened" from the gravity of the emergent spacetime. The particles are not signaling faster than light through the bulk; they are signaling at the speed of causality along a private shortcut that the bulk geometry fails to encode.
-
-### 15.1.1.2 Visual: Bridge Topology {#15.1.1.2}
+### 15.1.1.1 Visual: Bridge Topology {#15.1.1.1}
 
 ```text
        [ MANIFOLD VIEW (The Bulk Geometry) ]                [ GRAPH VIEW (The Quantum Reality) ]
@@ -85,6 +74,17 @@ This structure creates a "Screening Effect." The single topological bridge is to
            * d_geo(A,B) >> 1 (Massive Separation)
            * Connectivity via intermediate bulk nodes.
 ```
+
+### 15.1.1.2 Commentary: Shared Link vs Bulk Separation {#15.1.1.2}
+
+:::info[**Physical Interpretation of the Metric Divergence**]
+:::
+
+We must radically reorient our conception of "distance." In the manifold view, the view of General Relativity and our daily experience, distance is defined by the accumulation of metric tensor contributions along a path through the vacuum. If Region A and Region B are separated by a million units of empty space, we say they are "far apart." Standard manifold reconstruction algorithms, such as Ricci flow or spectral embedding, enforce this view by embedding the graph based on the *average* connectivity of the local neighborhoods. They treat the bulk, the "Void", as the primary reality.
+
+However, **Topological Entanglement** <Ref id="15.1.1" label="§15.1.1" /> asserts that the graph topology ignores this embedding. If a single edge connects a node in A to a node in B, they are adjacent ($d_{topo}=1$). The "Void" separating them is irrelevant to the information traveling along that specific edge. The paradox of entanglement arises only because we insist on measuring the separation using the bulk metric ($d_{geo}$), which is forced to traverse the long path around the void.
+
+This structure creates a "Screening Effect." The single topological bridge is too sparse to affect the macroscopic curvature of the manifold, so the geometry remains flat and disconnected in the bulk. The entanglement is "screened" from the gravity of the emergent spacetime. The particles are not signaling faster than light through the bulk; they are signaling at the speed of causality along a private shortcut that the bulk geometry fails to encode.
 
 ---
 
@@ -162,8 +162,8 @@ where $\mathcal{N}_{bulk}$ is the number of nodes in the bulk separating $A$ and
 │
 ├── 15.1.5 Lemma: Manifold Screening Condition
 │   ├── 15.1.5.1 Proof: Manifold Screening Condition
-│   ├── 15.1.5.2 Commentary: The Invisibility of High-Frequency Topology
-│   └── 15.1.5.3 Diagram: The Embedding Failure
+│   ├── 15.1.5.2 Diagram: The Embedding Failure
+│   └── 15.1.5.3 Commentary: The Invisibility of High-Frequency Topology
 │
 └── 15.1.6 Proof: Distance Gap
     └── 15.1.6.1 Calculation: Bi-Metric Verification
@@ -340,16 +340,7 @@ Consequently, the renormalization group flow suppresses the bridge contribution 
 
 Q.E.D.
 
-### 15.1.5.2 Commentary: Invisibility of High-Frequency Topology {#15.1.5.2}
-
-:::info[**Physical Interpretation of Screening as a Low-Pass Geometric Filter**]
-:::
-
-The proof of the Screening Condition reveals that the emergent spacetime manifold acts as a low-pass filter on the underlying causal graph. The "geometry" of General Relativity is constructed from the statistical averages of billions of causal interactions. It represents the collective, macroscopic behavior of the vacuum, the "mean field."
-
-Topological bridges (entanglement) represent singular, high-frequency connections, single threads of causality that defy the local average. Because they lack the volume scaling required to define a 3D neighborhood, the manifold reconstruction process treats them as noise rather than signal. They are mathematically "screened" out of the metric tensor much like a single wire is invisible to a map of a mountain range. The wire exists (the graph is connected), but the map (the geometry) cannot resolve it. This creates the physical reality of the Bi-Metric system: particles communicate via the wire ($d_{topo}$), while gravity propagates through the mountain ($d_{geo}$).
-
-### 15.1.5.3 Diagram: Embedding Failure {#15.1.5.3}
+### 15.1.5.2 Diagram: Embedding Failure {#15.1.5.2}
 
 :::note[**Visualization of the Embedding Failure of Entanglement Bridges due to the Continuum Limit**]
 :::
@@ -369,6 +360,15 @@ Topological bridges (entanglement) represent singular, high-frequency connection
                                           * The "Shortcut" is topologically 
                                             present but geometrically absent.
 ```
+
+### 15.1.5.3 Commentary: Invisibility of High-Frequency Topology {#15.1.5.3}
+
+:::info[**Physical Interpretation of Screening as a Low-Pass Geometric Filter**]
+:::
+
+The proof of the Screening Condition reveals that the emergent spacetime manifold acts as a low-pass filter on the underlying causal graph. The "geometry" of General Relativity is constructed from the statistical averages of billions of causal interactions. It represents the collective, macroscopic behavior of the vacuum, the "mean field."
+
+Topological bridges (entanglement) represent singular, high-frequency connections, single threads of causality that defy the local average. Because they lack the volume scaling required to define a 3D neighborhood, the manifold reconstruction process treats them as noise rather than signal. They are mathematically "screened" out of the metric tensor much like a single wire is invisible to a map of a mountain range. The wire exists (the graph is connected), but the map (the geometry) cannot resolve it. This creates the physical reality of the Bi-Metric system: particles communicate via the wire ($d_{topo}$), while gravity propagates through the mountain ($d_{geo}$).
 
 ---
 
@@ -574,11 +574,11 @@ The proof proceeds via Direct Construction, showing that topological shortcuts b
 │
 ├── 15.2.2 Lemma: Path Integral Dominance
 │   ├── 15.2.2.1 Proof: Path Integral Dominance
-│   └── 15.2.2.2 Commentary: The Signal Takes the Bridge
+│   └── 15.2.2.3 Commentary: The Signal Takes the Bridge
 │
 ├── 15.2.3 Lemma: Correlation Bridge
 │   ├── 15.2.3.1 Proof: Correlation Bridge
-│   └── 15.2.3.2 Commentary: Tunneling Through the Bulk
+│   └── 15.2.3.3 Commentary: Tunneling Through the Bulk
 │
 ├── 15.2.4 Lemma: Tsirelson Bound
 │   ├── 15.2.4.1 Proof: Tsirelson Bound
@@ -669,20 +669,7 @@ Squaring $|\mathcal{A}_{\text{total}}| = |\mathcal{A}_{bridge}|(1 + \mathcal{A}_
 
 Q.E.D.
 
-### 15.2.2.2 Commentary: Signal Takes the Bridge {#15.2.2.2}
-
-:::info[**Physical Interpretation: The Principle of Least Action in Network Topology**]
-:::
-
-We are witnessing the "Principle of Least Action" in its rawest, most discrete form. In classical mechanics, a particle takes the path that minimizes the action integral. In Quantum Braid Dynamics, the "particle" (the correlation) explores *every* path, but the "action" is simply the number of rewrite steps required to transport the information.
-
-Consider the choice facing the quantum state:
-1.  **Path A (The Bulk):** Transmit the qubit state by swapping it neighbor-to-neighbor through a billion intermediate nodes ($d_{geo}$). Each swap introduces a chance for decoherence and costs thermodynamic action. The probability amplitude for this path is $e^{-\text{huge number}}$.
-2.  **Path B (The Bridge):** Transmit the state across the single stabilizer link ($d_{topo}$). One swap. Done. The probability amplitude is $e^{-\text{small number}}$.
-
-The mathematical derivation (**Path Integral Dominance** <Ref id="15.2.2.1" label="§15.2.2.1" />) is simply formalizing the obvious: the universe is efficient. It doesn't "know" that the bulk path corresponds to a straight line in our emergent 3D space. It only knows that the bridge path is cheaper. The signal "tunnels" through the bulk not because it violates the speed limit, but because it found a wormhole where the speed limit ($c=1$ hop/tick) gets you there in one tick. To the graph, $A$ and $B$ are not far apart; they are touching. The mystery of Bell non-locality is resolved by realizing that "distance" is an emergent statistical cost function, and entanglement is a subsidy that sets that cost to zero.
-
-### 15.2.2.3 Visual: Bell Shortcut
+### 15.2.2.2 Visual: Bell Shortcut
 
 This visualizes **Path Integral Dominance** <Ref id="15.2.2" label="§15.2.2" />. In the Bell experiment, a "signal" (correlation) seems to travel instantaneously. QBD resolves this by showing that the "signal" travels at speed $c = 1$ (1 hop per tick) along the shortcut. It does not traverse the bulk. The violation of Bell's Inequality is simply the observation that the Graph Metric ($d_{topo}$) creates shorter loops than the Riemannian Metric ($d_{geo}$) allows, bypassing the light cone defined by the bulk.
 
@@ -717,6 +704,19 @@ This visualizes **Path Integral Dominance** <Ref id="15.2.2" label="§15.2.2" />
         not Euclidean distance. The path was just short.
 
 ```
+
+### 15.2.2.3 Commentary: Signal Takes the Bridge {#15.2.2.3}
+
+:::info[**Physical Interpretation: The Principle of Least Action in Network Topology**]
+:::
+
+We are witnessing the "Principle of Least Action" in its rawest, most discrete form. In classical mechanics, a particle takes the path that minimizes the action integral. In Quantum Braid Dynamics, the "particle" (the correlation) explores *every* path, but the "action" is simply the number of rewrite steps required to transport the information.
+
+Consider the choice facing the quantum state:
+1.  **Path A (The Bulk):** Transmit the qubit state by swapping it neighbor-to-neighbor through a billion intermediate nodes ($d_{geo}$). Each swap introduces a chance for decoherence and costs thermodynamic action. The probability amplitude for this path is $e^{-\text{huge number}}$.
+2.  **Path B (The Bridge):** Transmit the state across the single stabilizer link ($d_{topo}$). One swap. Done. The probability amplitude is $e^{-\text{small number}}$.
+
+The mathematical derivation (**Path Integral Dominance** <Ref id="15.2.2.1" label="§15.2.2.1" />) is simply formalizing the obvious: the universe is efficient. It doesn't "know" that the bulk path corresponds to a straight line in our emergent 3D space. It only knows that the bridge path is cheaper. The signal "tunnels" through the bulk not because it violates the speed limit, but because it found a wormhole where the speed limit ($c=1$ hop/tick) gets you there in one tick. To the graph, $A$ and $B$ are not far apart; they are touching. The mystery of Bell non-locality is resolved by realizing that "distance" is an emergent statistical cost function, and entanglement is a subsidy that sets that cost to zero.
 
 ---
 
@@ -791,18 +791,7 @@ This confirms that the topological bridge effectively "short-circuits" the expon
 
 Q.E.D.
 
-### 15.2.3.2 Commentary: Tunneling Through the Bulk {#15.2.3.2}
-
-:::info[**Physical Interpretation: The Bulk as an Information Insulator**]
-:::
-
-To understand why Bell correlations persist across vast distances, we must view the bulk geometry not as "empty space," but as a physical medium, a "dielectric" of causality. In the QBD framework, the bulk is composed of a dense network of local interactions (the vacuum foam). Transmitting a signal through this medium is expensive; the signal must hop from node to node, and at each step, the noise of the vacuum (the mass gap) eats away at the correlation amplitude. This is why standard correlations decay exponentially with distance ($e^{-r/\xi}$). The bulk is an **Information Insulator**.
-
-An entanglement bridge, however, acts as a **Superconducting Wire** that punctures this insulator. Because the bridge edge is a direct topological link, the signal bypasses the dissipative medium of the bulk entirely. It does not travel *through* the intervening space; it travels *around* it, utilizing a higher-dimensional connection that the 3D manifold cannot represent.
-
-The "Tunneling" metaphor here is topological, not potential-based. The signal doesn't overcome a barrier; it ignores the existence of the barrier. To the entangled particles, the light-years of spacetime separating them are a fiction created by the path-integral statistics of the bulk. They remain in direct contact, shaking hands through the tunnel while the universe expands around them.
-
-### 15.2.3.3 Visual: Hub-and-Spoke vs Distributed Mesh
+### 15.2.3.2 Visual: Hub-and-Spoke vs Distributed Mesh
 
 This illustrates **Teleportation Protocol** <Ref id="15.3.4" label="§15.3.4" /> (Multipartite Topology). It compares two extreme forms of entanglement: the GHZ state (Star Graph) and the W-state or Cluster State (Mesh). This topological distinction determines how "robust" the geometry is. A Hub-and-Spoke geometry is fragile (cut the hub, space collapses), while a Mesh geometry (spacetime) is resilient.
 
@@ -826,6 +815,17 @@ This illustrates **Teleportation Protocol** <Ref id="15.3.4" label="§15.3.4" />
     => Gravity requires Mesh Topology (Redundancy).
 
 ```
+
+### 15.2.3.3 Commentary: Tunneling Through the Bulk {#15.2.3.3}
+
+:::info[**Physical Interpretation: The Bulk as an Information Insulator**]
+:::
+
+To understand why Bell correlations persist across vast distances, we must view the bulk geometry not as "empty space," but as a physical medium, a "dielectric" of causality. In the QBD framework, the bulk is composed of a dense network of local interactions (the vacuum foam). Transmitting a signal through this medium is expensive; the signal must hop from node to node, and at each step, the noise of the vacuum (the mass gap) eats away at the correlation amplitude. This is why standard correlations decay exponentially with distance ($e^{-r/\xi}$). The bulk is an **Information Insulator**.
+
+An entanglement bridge, however, acts as a **Superconducting Wire** that punctures this insulator. Because the bridge edge is a direct topological link, the signal bypasses the dissipative medium of the bulk entirely. It does not travel *through* the intervening space; it travels *around* it, utilizing a higher-dimensional connection that the 3D manifold cannot represent.
+
+The "Tunneling" metaphor here is topological, not potential-based. The signal doesn't overcome a barrier; it ignores the existence of the barrier. To the entangled particles, the light-years of spacetime separating them are a fiction created by the path-integral statistics of the bulk. They remain in direct contact, shaking hands through the tunnel while the universe expands around them.
 
 ---
 
@@ -1091,7 +1091,7 @@ The proof proceeds via Direct Construction, establishing that the information-th
 │
 ├── 15.3.2 Lemma: Isoperimetric Deficit
 │   ├── 15.3.2.1 Proof: Isoperimetric Deficit
-│   └── 15.3.2.2 Commentary: High Connectivity Pinches Geometry
+│   └── 15.3.2.3 Commentary: High Connectivity Pinches Geometry
 │
 ├── 15.3.3 Lemma: Emergent Throat
 │   ├── 15.3.3.1 Proof: Emergent Throat
@@ -1173,18 +1173,7 @@ The boundary $\ell_{AB}$ is "too small" to contain the volume $\Omega_B$ under t
 
 Q.E.D.
 
-### 15.3.2.2 Commentary: High Connectivity Pinches Geometry {#15.3.2.2}
-
-:::info[**Physical Interpretation: The Bag of Gold Geometry**]
-:::
-
-In standard geometry, if you want to enclose a large volume, you need a large surface. You cannot fit a football inside a thimble unless you cheat the geometry. The "Isoperimetric Deficit" is the mathematical proof that entanglement is exactly this kind of cheat.
-
-Imagine region $B$ is a massive galaxy. In the bulk manifold, the boundary of a galaxy is a sphere light-years across. But because $B$ is entangled with $A$ via a single Bell pair, there exists a slice through the graph where the *entire* boundary of that galaxy is just one edge, one bit of information.
-
-To an observer constrained to the manifold, this is a paradox. How can so much information ($N$ nodes) be "behind" such a tiny window? The only geometric shape that allows this is a "Bag of Gold" or a wormhole: a narrow throat (the bridge) that opens up into a vast interior capability. The bridge effectively "pinches" the spacetime manifold, sewing two distant points together. The graph is not just a lattice; it is a fabric that has been folded and stitched. The "defect" in the area-to-volume ratio is the fingerprint of this stitch.
-
-### 15.3.2.3 Visual: Wasserstein Throat {#15.3.2.3}
+### 15.3.2.2 Visual: Wasserstein Throat {#15.3.2.2}
 
 This diagram corresponds to **Transport Cost Reduction (ER=EPR)** <Ref id="15.3.1" label="§15.3.1" />. It visualizes the **Einstein-Rosen Bridge** as an "Isoperimetric Deficit." The area of the boundary (Entanglement Entropy) is large, but the volume connecting them is "pinched" into a narrow throat. The width of the throat represents the number of active Bell pairs (Capacity).
 
@@ -1214,6 +1203,17 @@ This diagram corresponds to **Transport Cost Reduction (ER=EPR)** <Ref id="15.3.
       closer in the Bulk metric (ER = EPR).
 
 ```
+
+### 15.3.2.3 Commentary: High Connectivity Pinches Geometry {#15.3.2.3}
+
+:::info[**Physical Interpretation: The Bag of Gold Geometry**]
+:::
+
+In standard geometry, if you want to enclose a large volume, you need a large surface. You cannot fit a football inside a thimble unless you cheat the geometry. The "Isoperimetric Deficit" is the mathematical proof that entanglement is exactly this kind of cheat.
+
+Imagine region $B$ is a massive galaxy. In the bulk manifold, the boundary of a galaxy is a sphere light-years across. But because $B$ is entangled with $A$ via a single Bell pair, there exists a slice through the graph where the *entire* boundary of that galaxy is just one edge, one bit of information.
+
+To an observer constrained to the manifold, this is a paradox. How can so much information ($N$ nodes) be "behind" such a tiny window? The only geometric shape that allows this is a "Bag of Gold" or a wormhole: a narrow throat (the bridge) that opens up into a vast interior capability. The bridge effectively "pinches" the spacetime manifold, sewing two distant points together. The graph is not just a lattice; it is a fabric that has been folded and stitched. The "defect" in the area-to-volume ratio is the fingerprint of this stitch.
 
 ---
 
@@ -1564,7 +1564,7 @@ The argument proceeds via Direct Construction, re-framing the evolution of the g
 │
 ├── 15.4.3 Lemma: Ensemble Indeterminacy
 │   ├── 15.4.3.1 Proof: Ensemble Indeterminacy
-│   └── 15.4.3.2 Commentary: The Past is Not Fixed
+│   └── 15.4.3.3 Commentary: The Past is Not Fixed
 │
 ├── 15.4.4 Lemma: Block Universe as Fixed Point
 │   ├── 15.4.4.1 Proof: Block Universe as Fixed Point
@@ -1642,18 +1642,7 @@ Since $P(m) \neq P_{classical}(m)$ whenever the interference term is non-zero (w
 
 Q.E.D.
 
-### 15.4.3.2 Commentary: Past is Not Fixed {#15.4.3.2}
-
-:::info[**Physical Interpretation: History as a Wavefunction**]
-:::
-
-The **Ensemble Indeterminacy** <Ref id="15.4.3" label="§15.4.3" /> confronts the most counterintuitive aspect of quantum mechanics: the malleability of the past. Our intuition tells us that the past is a closed book, even if we did not read it, the words were written. The "Ensemble Indeterminacy" lemma proves this intuition wrong.
-
-In the Quantum Eraser experiment, a photon travels through a double slit. At time $t$ (passing the slits), common sense says it must be at either Slit A or Slit B. But the mathematics shows that if we choose to measure the interference pattern at time $t_f$ (the future), the photon *must* have passed through both. If we choose to measure "which-path" information at $t_f$, the photon *must* have passed through only one.
-
-The "History" of the particle is not a rigid line traced through spacetime; it is a braid of possibilities that remains loose until the final knot is tied. Until the measurement is made, the question "Where was the particle at time $t$?" has no answer. It was not at A. It was not at B. It was in the superposition $A+B$. The "past" is not a fixed record; it is a vector in Hilbert space, evolving and interfering with itself until the boundary conditions of the future force it to crystallize into a specific shape.
-
-### 15.4.3.3 Visual: Eraser Filter Logic
+### 15.4.3.2 Visual: Eraser Filter Logic
 
 This visualizes the **Quantum Eraser** mechanism in QBD (**Block Universe as Fixed Point** <Ref id="15.4.4" label="§15.4.4" />). Instead of "retrocausality" (changing the past), QBD treats the eraser as a **Post-Selection Filter** on the History Ensemble. The "Past" is a bundle of cached histories. The measurement at the end simply sorts these histories into "Interference" or "Which-Path" bins.
 
@@ -1688,6 +1677,17 @@ This visualizes the **Quantum Eraser** mechanism in QBD (**Block Universe as Fix
       graph histories to analyze.
 
 ```
+
+### 15.4.3.3 Commentary: Past is Not Fixed {#15.4.3.3}
+
+:::info[**Physical Interpretation: History as a Wavefunction**]
+:::
+
+The **Ensemble Indeterminacy** <Ref id="15.4.3" label="§15.4.3" /> confronts the most counterintuitive aspect of quantum mechanics: the malleability of the past. Our intuition tells us that the past is a closed book, even if we did not read it, the words were written. The "Ensemble Indeterminacy" lemma proves this intuition wrong.
+
+In the Quantum Eraser experiment, a photon travels through a double slit. At time $t$ (passing the slits), common sense says it must be at either Slit A or Slit B. But the mathematics shows that if we choose to measure the interference pattern at time $t_f$ (the future), the photon *must* have passed through both. If we choose to measure "which-path" information at $t_f$, the photon *must* have passed through only one.
+
+The "History" of the particle is not a rigid line traced through spacetime; it is a braid of possibilities that remains loose until the final knot is tied. Until the measurement is made, the question "Where was the particle at time $t$?" has no answer. It was not at A. It was not at B. It was in the superposition $A+B$. The "past" is not a fixed record; it is a vector in Hilbert space, evolving and interfering with itself until the boundary conditions of the future force it to crystallize into a specific shape.
 
 ---
 

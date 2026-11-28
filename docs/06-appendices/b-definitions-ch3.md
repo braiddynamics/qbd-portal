@@ -102,7 +102,7 @@ Section 3.1.4.1 formalizes the properties of the QBD proof regarding existence a
 
 ---
 
-### 3.1.4.3 Type-Theoretic Validation via Lean 4 Core {#3.1.4.3}
+### 3.1.4.2 Type-Theoretic Validation via Lean 4 Core {#3.1.4.2}
 
 :::note[**Lean 4 Encoding of Existence and Finiteness via Bounded Branching and Reachability**]
 :::
@@ -267,7 +267,7 @@ Section 3.1.5.1 formalizes the properties of the QBD proof regarding exclusion o
 
 ---
 
-### 3.1.5.3 Type-Theoretic Validation via Lean 4 Core {#3.1.5.3}
+### 3.1.5.2 Type-Theoretic Validation via Lean 4 Core {#3.1.5.2}
 
 :::note[**Lean 4 Encoding of Exclusion of Reflexivity and Reciprocity via Non-Reconvergence**]
 :::
@@ -363,7 +363,7 @@ Section 3.1.6.1 formalizes the properties of the QBD proof regarding exclusion o
 
 ---
 
-### 3.1.6.3 Type-Theoretic Validation via Lean 4 Core {#3.1.6.3}
+### 3.1.6.2 Type-Theoretic Validation via Lean 4 Core {#3.1.6.2}
 
 :::note[**Lean 4 Encoding of Exclusion of Cyclic Paths via Unique-Parent Descent**]
 :::
@@ -573,7 +573,7 @@ Section 3.1.7.2 formalizes the properties of the QBD calculation regarding dag v
 
 ---
 
-### 3.1.7.4 Type-Theoretic Validation via Lean 4 Core {#3.1.7.4}
+### 3.1.7.3 Type-Theoretic Validation via Lean 4 Core {#3.1.7.3}
 
 :::note[**Lean 4 Encoding of Global Acyclicity via Root-Path Depth Increments**]
 :::
@@ -751,7 +751,7 @@ Section 3.1.8.2 formalizes the properties of the QBD calculation regarding conne
 
 ---
 
-### 3.1.8.4 Type-Theoretic Validation via Lean 4 Core {#3.1.8.4}
+### 3.1.8.3 Type-Theoretic Validation via Lean 4 Core {#3.1.8.3}
 
 :::note[**Lean 4 Encoding of Global Connectivity via Rooted Undirected Walks**]
 :::
@@ -844,7 +844,7 @@ Section 3.1.9.1 formalizes the properties of the QBD proof regarding path unique
 
 ---
 
-### 3.1.9.3 Type-Theoretic Validation via Lean 4 Core {#3.1.9.3}
+### 3.1.9.2 Type-Theoretic Validation via Lean 4 Core {#3.1.9.2}
 
 :::note[**Lean 4 Encoding of Path Uniqueness and Sparsity via Unique Root Paths and Edge Counting**]
 :::
@@ -1072,7 +1072,7 @@ Section 3.1.10.1 formalizes the properties of the QBD proof regarding depth-pari
 
 ---
 
-### 3.1.10.3 Type-Theoretic Validation via Lean 4 Core {#3.1.10.3}
+### 3.1.10.2 Type-Theoretic Validation via Lean 4 Core {#3.1.10.2}
 
 :::note[**Lean 4 Encoding of Depth-Parity Bipartition via Modular Depth Stratification**]
 :::
@@ -1208,7 +1208,7 @@ Section 3.1.11.1 formalizes the properties of the QBD proof regarding exclusion 
 
 ---
 
-### 3.1.11.3 Type-Theoretic Validation via Lean 4 Core {#3.1.11.3}
+### 3.1.11.2 Type-Theoretic Validation via Lean 4 Core {#3.1.11.2}
 
 :::note[**Lean 4 Encoding of Exclusion of Odd Cycles via Bipartite Walk Parity**]
 :::
@@ -1323,7 +1323,7 @@ Section 3.1.12 formalizes the properties of the QBD proof regarding vacuum struc
 
 ---
 
-### 3.1.12.2 Type-Theoretic Validation via Lean 4 Core {#3.1.12.2}
+### 3.1.12.1 Type-Theoretic Validation via Lean 4 Core {#3.1.12.1}
 
 :::note[**Lean 4 Encoding of Vacuum Structure via Modular Rooted-Tree Assembly**]
 :::
@@ -1498,7 +1498,7 @@ Section 3.2.3.1 formalizes the properties of the QBD proof regarding exclusion o
 
 ---
 
-### 3.2.3.3 Type-Theoretic Validation via Lean 4 Core {#3.2.3.3}
+### 3.2.3.2 Type-Theoretic Validation via Lean 4 Core {#3.2.3.2}
 
 :::note[**Lean 4 Encoding of Exclusion of Cyclic Topologies via Undirected Cycle Elimination**]
 :::
@@ -1647,7 +1647,7 @@ Section 3.2.4.1 formalizes the properties of the QBD proof regarding exclusion o
 
 ---
 
-### 3.2.4.3 Type-Theoretic Validation via Lean 4 Core {#3.2.4.3}
+### 3.2.4.2 Type-Theoretic Validation via Lean 4 Core {#3.2.4.2}
 
 :::note[**Lean 4 Encoding of Exclusion of Short-Range Loops via Directed-Link Constraints**]
 :::
@@ -1725,7 +1725,7 @@ Section 3.2.5.1 formalizes the properties of the QBD proof regarding exclusion o
 
 ---
 
-### 3.2.5.3 Type-Theoretic Validation via Lean 4 Core {#3.2.5.3}
+### 3.2.5.2 Type-Theoretic Validation via Lean 4 Core {#3.2.5.2}
 
 :::note[**Lean 4 Encoding of Exclusion of Disconnected States via Root Reachability**]
 :::
@@ -1807,7 +1807,7 @@ Section 3.2.6.1 formalizes the properties of the QBD proof regarding exclusion o
 
 ---
 
-### 3.2.6.3 Type-Theoretic Validation via Lean 4 Core {#3.2.6.3}
+### 3.2.6.2 Type-Theoretic Validation via Lean 4 Core {#3.2.6.2}
 
 :::note[**Lean 4 Encoding of Exclusion of Redundant DAGs via Exact Tree Edge Count**]
 :::
@@ -1898,7 +1898,7 @@ Section 3.2.7.1 formalizes the properties of the QBD proof regarding site maxima
 
 ---
 
-### 3.2.7.3 Type-Theoretic Validation via Lean 4 Core {#3.2.7.3}
+### 3.2.7.2 Type-Theoretic Validation via Lean 4 Core {#3.2.7.2}
 
 :::note[**Lean 4 Encoding of Site Maximality via Tree Two-Path Uniqueness**]
 :::
@@ -2168,7 +2168,7 @@ Section 3.2.8.2 formalizes the properties of the QBD calculation regarding entro
 
 ---
 
-### 3.2.8.4 Type-Theoretic Validation via Lean 4 Core {#3.2.8.4}
+### 3.2.8.3 Type-Theoretic Validation via Lean 4 Core {#3.2.8.3}
 
 :::note[**Lean 4 Encoding of Degree Regularity via Zero-Variance Constantness**]
 :::
@@ -2309,7 +2309,7 @@ Section 3.2.9.1 formalizes the properties of the QBD proof regarding orbit trans
 
 ---
 
-### 3.2.9.3 Type-Theoretic Validation via Lean 4 Core {#3.2.9.3}
+### 3.2.9.2 Type-Theoretic Validation via Lean 4 Core {#3.2.9.2}
 
 :::note[**Lean 4 Encoding of Orbit Transitivity via Bethe Coordinate Transport**]
 :::
@@ -2872,7 +2872,7 @@ Section 3.2.10.1 formalizes the properties of the QBD proof regarding structural
 
 ---
 
-### 3.2.10.3 Type-Theoretic Validation via Lean 4 and Mathlib {#3.2.10.3}
+### 3.2.10.2 Type-Theoretic Validation via Lean 4 and Mathlib {#3.2.10.2}
 
 :::note[**Lean 4 Encoding of Structural Optimality Metric via Real Shannon Entropy and Monotonicity**]
 :::
@@ -3067,7 +3067,7 @@ Section 3.2.11.1 formalizes the properties of the QBD proof regarding quantitati
 
 ---
 
-### 3.2.11.3 Calculation: Small N Census {#3.2.11.3}
+### 3.2.11.2 Calculation: Small N Census {#3.2.11.2}
 
 :::note[**Algorithmic Census via Optimal Tree Topology**]
 :::
@@ -3254,11 +3254,11 @@ Reason: Maximizes Optimality Score regardless of specific weighting.
 The census reveals that while 37 topologies satisfy the basic geometric constraints, only two satisfy the strict requirement for internal regularity: the **Balanced Bethe Fragment** (Isotropic, $|Aut|=48$) and the **Caterpillar** (Anisotropic, $|Aut|=8$). Given the bound from the **Simplicial Closure Constraint** <Ref id="3.2.13" label="§3.2.13" />, the census confirms that the regular Bethe Fragment ($k_{deg}=3$) also dominates other non-regular alternatives. The Bethe Fragment consistently dominates the optimality score across the entire parameter sweep, confirming that the preference for isotropy is a robust feature of the vacuum axioms and not a result of fine-tuning. The data verifies that the vacuum optimizes for a "bushy" crystalline structure ($|Aut|=48$) rather than a "long" linear core ($|Aut|=8$).
 
 **In Plain English:**  
-Section 3.2.11.3 formalizes the properties of the QBD calculation regarding small n census.
+Section 3.2.11.2 formalizes the properties of the QBD calculation regarding small n census.
 
 ---
 
-### 3.2.11.4 Calculation: Large Depth Scaling {#3.2.11.4}
+### 3.2.11.3 Calculation: Large Depth Scaling {#3.2.11.3}
 
 :::note[**Computational Analysis of Regularity Convergence through Large Bethe Fragments using Asymptotic Scaling**]
 :::
@@ -3354,11 +3354,11 @@ Bethe Fragment Regularity Scaling
 The tabulated regularity fraction is the bulk share $I/N$. The exact law $I/N=(1-2/N)/(b-1)$ gives its finite-size correction $2/((b-1)N)$ and its limit $1/(b-1)$ (**Extensive Leaf Boundary of Bethe Fragments** <Ref id="3.2.14" label="§3.2.14" />). For $b=3$, the fraction converges to 50% ($1/2$), while for $b=6$, it converges to 20% ($1/5$). The corresponding bulk-to-boundary ratio is $I/L$, which tends to $1/(b-2)$. This convergence highlights the Bethe fragment's efficient approximation of uniform local structure at lower coordination numbers, which contributes to its high $H_S$ and overall optimality, confirming the fragment's suitability as an optimal vacuum structure.
 
 **In Plain English:**  
-Section 3.2.11.4 formalizes the properties of the QBD calculation regarding large depth scaling.
+Section 3.2.11.3 formalizes the properties of the QBD calculation regarding large depth scaling.
 
 ---
 
-### 3.2.11.5 Type-Theoretic Validation via Lean 4 Core {#3.2.11.5}
+### 3.2.11.4 Type-Theoretic Validation via Lean 4 Core {#3.2.11.4}
 
 :::note[**Lean 4 Encoding of Quantitative Supremacy via Finite Skeleton Census and Symmetry Factors**]
 :::
@@ -3540,7 +3540,7 @@ Section 3.2.13.1 formalizes the properties of the QBD proof regarding simplicial
 
 ---
 
-### 3.2.13.3 Type-Theoretic Validation via Lean 4 Core {#3.2.13.3}
+### 3.2.13.2 Type-Theoretic Validation via Lean 4 Core {#3.2.13.2}
 
 :::note[**Lean 4 Encoding of Simplicial Closure Constraint via Fan Counting and Degree-Three Bound**]
 :::
@@ -3682,7 +3682,7 @@ Section 3.2.14.1 formalizes the properties of the QBD proof regarding extensive 
 
 ---
 
-### 3.2.14.3 Type-Theoretic Validation via Lean 4 Core {#3.2.14.3}
+### 3.2.14.2 Type-Theoretic Validation via Lean 4 Core {#3.2.14.2}
 
 :::note[**Lean 4 Encoding of Extensive Leaf Boundary via Handshaking and Trivalent Shell Counts**]
 :::
@@ -3977,7 +3977,7 @@ Section 3.2.15.2 formalizes the properties of the QBD calculation regarding inte
 
 ---
 
-### 3.2.15.4 Type-Theoretic Validation via Lean 4 Core {#3.2.15.4}
+### 3.2.15.3 Type-Theoretic Validation via Lean 4 Core {#3.2.15.3}
 
 :::note[**Lean 4 Encoding of Full Triangle Incidence Check via Canonical Rotation and Deletion Monotonicity**]
 :::
@@ -4555,7 +4555,7 @@ Section 3.3.4.1 formalizes the properties of the QBD proof regarding equivarianc
 
 ---
 
-### 3.3.4.3 Type-Theoretic Validation via Lean 4 Core {#3.3.4.3}
+### 3.3.4.2 Type-Theoretic Validation via Lean 4 Core {#3.3.4.2}
 
 :::note[**Lean 4 Encoding of Equivariance of Site Definition via Relabeling Transport**]
 :::
@@ -4691,7 +4691,7 @@ Section 3.3.5.1 formalizes the properties of the QBD proof regarding conflict re
 
 ---
 
-### 3.3.5.4 Calculation: Symmetry Metrics Pre/Post-Update {#3.3.5.4}
+### 3.3.5.3 Calculation: Symmetry Metrics Pre/Post-Update {#3.3.5.3}
 
 :::note[**Finite Conflict Selection via Strict Priority Comparisons**]
 :::
@@ -4742,11 +4742,11 @@ Equal-priority pair: 0 retained
 The selected sets confirm independence, relabeling covariance, and the loss of maximality at the symmetric tie.
 
 **In Plain English:**  
-Section 3.3.5.4 formalizes the properties of the QBD calculation regarding symmetry metrics pre/post-update.
+Section 3.3.5.3 formalizes the properties of the QBD calculation regarding symmetry metrics pre/post-update.
 
 ---
 
-### 3.3.5.5 Type-Theoretic Validation via Lean 4 Core {#3.3.5.5}
+### 3.3.5.4 Type-Theoretic Validation via Lean 4 Core {#3.3.5.4}
 
 :::note[**Lean 4 Encoding of Conflict Resolution via Retained-Set Independence and Weighted Equivariance**]
 :::
@@ -4846,7 +4846,7 @@ Section 3.3.6.1 formalizes the properties of the QBD proof regarding covariant c
 
 ---
 
-### 3.3.6.3 Type-Theoretic Validation via Lean 4 Core {#3.3.6.3}
+### 3.3.6.2 Type-Theoretic Validation via Lean 4 Core {#3.3.6.2}
 
 :::note[**Lean 4 Encoding of Covariant Conflict Resolution via Timestamp-Ordered Selection**]
 :::
@@ -4993,7 +4993,7 @@ Section 3.3.7.1 formalizes the properties of the QBD proof regarding scalability
 
 ---
 
-### 3.3.7.3 Type-Theoretic Validation via Lean 4 Core {#3.3.7.3}
+### 3.3.7.2 Type-Theoretic Validation via Lean 4 Core {#3.3.7.2}
 
 :::note[**Lean 4 Encoding of Scalability of Scheduler via Unit-Operation and Prefix Work Budgets**]
 :::
@@ -5085,7 +5085,7 @@ Section 3.3.8.1 formalizes the properties of the QBD proof regarding conditional
 
 ---
 
-### 3.3.8.3 Type-Theoretic Validation via Lean 4 Core {#3.3.8.3}
+### 3.3.8.2 Type-Theoretic Validation via Lean 4 Core {#3.3.8.2}
 
 :::note[**Lean 4 Encoding of Conditional Conflict Diameter Tail via Half-Radius Reduction and Finite Union Bound**]
 :::
@@ -5094,7 +5094,7 @@ Type-theoretic certification of the conflict-diameter tail estimate established 
 
 1.  **Model:** Finite conflict-component radii, simple conflict-path counts, and conditional finite union-bound weights represent tail suppression of large conflict clusters.
 2.  **Certified Claims:** The module certifies the half-radius implication for component diameter and the conditional finite union estimate bounding large-diameter conflict components in **Conditional Conflict Diameter Tail** <Ref id="3.3.8.1" label="§3.3.8.1" />.
-3.  **Scope Boundary:** The diameter tail estimate consumes explicit finite path-count and conditional union-bound premises. The measure-theoretic conditional union bound and exponential tail decay to zero are certified separately in **Type-Theoretic Validation via Lean 4 and Mathlib** <Ref id="3.3.8.4" label="§3.3.8.4" />.
+3.  **Scope Boundary:** The diameter tail estimate consumes explicit finite path-count and conditional union-bound premises. The measure-theoretic conditional union bound and exponential tail decay to zero are certified separately in **Type-Theoretic Validation via Lean 4 and Mathlib** <Ref id="3.3.8.3" label="§3.3.8.3" />.
 
 ```lean
 import QBD.Ch02.L2_7_4_BoundedReverseWitnessMisses
@@ -5137,7 +5137,7 @@ Machine-checked Lean 4 proofs certify the formal claims verified in Section 3.3.
 
 ---
 
-### 3.3.8.4 Type-Theoretic Validation via Lean 4 and Mathlib {#3.3.8.4}
+### 3.3.8.3 Type-Theoretic Validation via Lean 4 and Mathlib {#3.3.8.3}
 
 :::note[**Lean 4 Encoding of Conditional Conflict Diameter Tail via Measure Union Bounds and Exponential Decay**]
 :::
@@ -5417,7 +5417,7 @@ Section 3.4.2.1 formalizes the properties of the QBD proof regarding topological
 
 ---
 
-### 3.4.2.3 Type-Theoretic Validation via Lean 4 Core {#3.4.2.3}
+### 3.4.2.2 Type-Theoretic Validation via Lean 4 Core {#3.4.2.2}
 
 :::note[**Lean 4 Encoding of Topological Tunneling via Parity Obstruction and Odd-Cycle Creation**]
 :::
@@ -5577,7 +5577,7 @@ Section 3.4.3.1 formalizes the properties of the QBD proof regarding nucleation 
 
 ---
 
-### 3.4.3.3 Type-Theoretic Validation via Lean 4 Core {#3.4.3.3}
+### 3.4.3.2 Type-Theoretic Validation via Lean 4 Core {#3.4.3.2}
 
 :::note[**Lean 4 Encoding of Nucleation of Compliant Sites via Cross-Branch Two-Path Verification**]
 :::
@@ -5728,7 +5728,7 @@ Section 3.4.4.1 formalizes the properties of the QBD proof regarding first geome
 
 ---
 
-### 3.4.4.3 Type-Theoretic Validation via Lean 4 Core {#3.4.4.3}
+### 3.4.4.2 Type-Theoretic Validation via Lean 4 Core {#3.4.4.2}
 
 :::note[**Lean 4 Encoding of First Geometric Quantum via Seed Height and Triangle Formation**]
 :::
@@ -5859,7 +5859,7 @@ Section 3.4.5.1 formalizes the properties of the QBD proof regarding ignition pr
 
 ---
 
-### 3.4.5.3 Type-Theoretic Validation via Lean 4 Core {#3.4.5.3}
+### 3.4.5.2 Type-Theoretic Validation via Lean 4 Core {#3.4.5.2}
 
 :::note[**Lean 4 Encoding of Ignition Probability via Exhaustive Outcome Enumeration**]
 :::
@@ -6062,7 +6062,7 @@ Section 3.4.6.2 formalizes the properties of the QBD calculation regarding exact
 
 ---
 
-### 3.4.6.4 Type-Theoretic Validation via Lean 4 Core {#3.4.6.4}
+### 3.4.6.3 Type-Theoretic Validation via Lean 4 Core {#3.4.6.3}
 
 :::note[**Lean 4 Encoding of One-Tick Seed-Sector Survival via Named Triangle Enumeration**]
 :::
@@ -6444,7 +6444,7 @@ Section 3.5.3.1 formalizes the properties of the QBD proof regarding configurati
 
 ---
 
-### 3.5.3.4 Type-Theoretic Validation via Lean 4 Core {#3.5.3.4}
+### 3.5.3.2 Type-Theoretic Validation via Lean 4 Core {#3.5.3.2}
 
 :::note[**Lean 4 Encoding of Configuration Space Validity via Occupancy Basis Encoding**]
 :::
@@ -6712,7 +6712,7 @@ Section 3.5.4.2 formalizes the properties of the QBD calculation regarding eigen
 
 ---
 
-### 3.5.4.4 Type-Theoretic Validation via Lean 4 Core {#3.5.4.4}
+### 3.5.4.3 Type-Theoretic Validation via Lean 4 Core {#3.5.4.3}
 
 :::note[**Lean 4 Encoding of Hard Constraint Validity via Annihilation of Forbidden Configurations**]
 :::
@@ -6983,7 +6983,7 @@ Section 3.5.5.2 formalizes the properties of the QBD calculation regarding qubit
 
 ---
 
-### 3.5.5.4 Calculation: Triad Quantum Occupancy and Projectors {#3.5.5.4}
+### 3.5.5.3 Calculation: Triad Quantum Occupancy and Projectors {#3.5.5.3}
 
 :::note[**Numerical Evaluation of Triad Occupancies via Qubit Projectors**]
 :::
@@ -7048,11 +7048,11 @@ Volume Operator V lifts the (+1, +1, +1) degeneracy between |000> and |111>.
 ```
 
 **In Plain English:**  
-Section 3.5.5.4 formalizes the properties of the QBD calculation regarding triad quantum occupancy and projectors.
+Section 3.5.5.3 formalizes the properties of the QBD calculation regarding triad quantum occupancy and projectors.
 
 ---
 
-### 3.5.5.5 Type-Theoretic Validation via Lean 4 Core {#3.5.5.5}
+### 3.5.5.4 Type-Theoretic Validation via Lean 4 Core {#3.5.5.4}
 
 :::note[**Lean 4 Encoding of Syndrome Classification for Triplets via Parity and Volume Resolution**]
 :::
@@ -7175,7 +7175,7 @@ Section 3.5.6.1 formalizes the properties of the QBD proof regarding stabilizer 
 
 ---
 
-### 3.5.6.3 Type-Theoretic Validation via Lean 4 Core {#3.5.6.3}
+### 3.5.6.2 Type-Theoretic Validation via Lean 4 Core {#3.5.6.2}
 
 :::note[**Lean 4 Encoding of Stabilizer Commutativity via Diagonal Projectors and Binary Pauli Closure**]
 :::
@@ -7324,7 +7324,7 @@ Section 3.5.7.1 formalizes the properties of the QBD proof regarding codespace n
 
 ---
 
-### 3.5.7.3 Type-Theoretic Validation via Lean 4 Core {#3.5.7.3}
+### 3.5.7.2 Type-Theoretic Validation via Lean 4 Core {#3.5.7.2}
 
 :::note[**Lean 4 Encoding of Codespace Non-Triviality via Empty-Vacuum Witness**]
 :::
@@ -7536,7 +7536,7 @@ Section 3.5.8.1 formalizes the properties of the QBD calculation regarding end-t
 
 ---
 
-### 3.5.8.3 Type-Theoretic Validation via Lean 4 Core {#3.5.8.3}
+### 3.5.8.2 Type-Theoretic Validation via Lean 4 Core {#3.5.8.2}
 
 :::note[**Lean 4 Encoding of Stabilizer Isomorphism via Modular Occupancy and Fixed-Space Assembly**]
 :::
@@ -7658,11 +7658,11 @@ end QBD.Ch03
 The machine-checked proofs assemble the occupancy basis bijection, hard-constraint annihilation, commutativity, and codespace non-triviality into a linear inner-product-preserving isomorphism onto the common fixed space over rational amplitudes. Complex Hilbert-space properties are certified in the companion Mathlib validation. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the discrete isomorphism of **Stabilizer Isomorphism** <Ref id="3.5.8" label="§3.5.8" />.
 
 **In Plain English:**  
-Section 3.5.8.3 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
+Section 3.5.8.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
-### 3.5.8.4 Type-Theoretic Validation via Lean 4 and Mathlib {#3.5.8.4}
+### 3.5.8.3 Type-Theoretic Validation via Lean 4 and Mathlib {#3.5.8.3}
 
 :::note[**Lean 4 Encoding of Complex Hilbert-Space Extension via Linear Isometry and Hermitian Projectors**]
 :::

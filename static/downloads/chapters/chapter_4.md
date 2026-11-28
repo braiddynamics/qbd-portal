@@ -62,18 +62,7 @@ def causComp {V : Type u} {G : RelTimestampedGraph V} {a b c : V}
   ⟨p.val ++ q.val, p.property.append q.property⟩
 ```
 
-### 4.1.1.1 Commentary: Physical Interpretation of $\mathbf{Caus}_t$ {#4.1.1.1}
-
-:::info[**Modeling of Instantaneous Causal Pathways as Potential Influence Channels**]
-:::
-
-To understand the internal structure of a single moment in time, we must first rigorize the concept of "reachability" within a discrete snapshot. The category $\mathbf{Caus}_t$ serves as the formal apparatus for this task, transforming the raw graph data into an algebraic structure governed by composition <Cite id="A.32" label="(Eilenberg & Mac Lane, 1945)" />. This formalization leverages the standard framework of path categories described by <Cite id="A.9" label="(Awodey, 2010)" /> and <Cite id="A.69" label="(Mac Lane, 1971)" />, allowing us to treat causal reachability as a composable morphism that obeys rigorous associative laws. Each object in this category corresponds to a vertex in the graph $G_t$, which physically represents a discrete event or a relational nexus within the vacuum fabric.
-
-The morphisms of this category are the directed paths. A morphism $f: u \to v$ does not merely assert that $u$ and $v$ are connected, it represents a specific **causal lineage** or trajectory of influence. This includes the trivial path of length $\ell = 0$ (the identity morphism $\text{id}_u$), which physically encodes the persistence of an event's self-identity or its causal potential before interaction. The composition operation $g \circ f$ corresponds to the transitivity of causality, if $u$ influences $v$ via path $f$, and $v$ influences $w$ via path $g$, then $u$ necessarily exerts a mediated influence on $w$. This algebraic closure ensures that causal influence is not just a local phenomenon between neighbors, but a global property that propagates through the network.
-
-Crucially, this category acts as the "kinematic phase space" for the universe at a frozen instant $t$. It maps the web of *potential* causality before the dynamical constraints of Axiom $3$ filter them into *effective* influence. For example, in the vacuum state derived in Chapter $3$, the tree-like structure implies that $\mathbf{Caus}_t$ is populated exclusively by unique morphisms between connected nodes, devoid of the loops or redundant parallel paths that would characterize a dense manifold. The transition from this sparse categorical skeleton to a rich geometry occurs when the rewrite rule inserts new morphisms (edges) that create cycles, fundamentally altering the algebraic structure of the category from a poset-like hierarchy to a complex relational web.
-
-### 4.1.1.2 Diagram: Path Composition {#4.1.1.2}
+### 4.1.1.1 Diagram: Path Composition {#4.1.1.1}
 
 :::note[**Illustrative Example of Path Concatenation via Morphism Composition**]
 :::
@@ -90,6 +79,17 @@ CATEGORY Caus_t: PATH COMPOSITION
        Composite Morphism (q ∘ p): u -> w
        Path: [u -> v -> w]
 ```
+
+### 4.1.1.2 Commentary: Physical Interpretation of $\mathbf{Caus}_t$ {#4.1.1.2}
+
+:::info[**Modeling of Instantaneous Causal Pathways as Potential Influence Channels**]
+:::
+
+To understand the internal structure of a single moment in time, we must first rigorize the concept of "reachability" within a discrete snapshot. The category $\mathbf{Caus}_t$ serves as the formal apparatus for this task, transforming the raw graph data into an algebraic structure governed by composition <Cite id="A.32" label="(Eilenberg & Mac Lane, 1945)" />. This formalization leverages the standard framework of path categories described by <Cite id="A.9" label="(Awodey, 2010)" /> and <Cite id="A.69" label="(Mac Lane, 1971)" />, allowing us to treat causal reachability as a composable morphism that obeys rigorous associative laws. Each object in this category corresponds to a vertex in the graph $G_t$, which physically represents a discrete event or a relational nexus within the vacuum fabric.
+
+The morphisms of this category are the directed paths. A morphism $f: u \to v$ does not merely assert that $u$ and $v$ are connected, it represents a specific **causal lineage** or trajectory of influence. This includes the trivial path of length $\ell = 0$ (the identity morphism $\text{id}_u$), which physically encodes the persistence of an event's self-identity or its causal potential before interaction. The composition operation $g \circ f$ corresponds to the transitivity of causality, if $u$ influences $v$ via path $f$, and $v$ influences $w$ via path $g$, then $u$ necessarily exerts a mediated influence on $w$. This algebraic closure ensures that causal influence is not just a local phenomenon between neighbors, but a global property that propagates through the network.
+
+Crucially, this category acts as the "kinematic phase space" for the universe at a frozen instant $t$. It maps the web of *potential* causality before the dynamical constraints of Axiom $3$ filter them into *effective* influence. For example, in the vacuum state derived in Chapter $3$, the tree-like structure implies that $\mathbf{Caus}_t$ is populated exclusively by unique morphisms between connected nodes, devoid of the loops or redundant parallel paths that would characterize a dense manifold. The transition from this sparse categorical skeleton to a rich geometry occurs when the rewrite rule inserts new morphisms (edges) that create cycles, fundamentally altering the algebraic structure of the category from a poset-like hierarchy to a complex relational web.
 
 ---
 
@@ -131,18 +131,7 @@ def historySupport {N : Nat} (A : History N) (e : Edge (Fin N)) : Prop :=
   ∃ w, A w ∧ w.edge = e
 ```
 
-### 4.1.2.1 Commentary: Physical Interpretation of $\mathbf{Hist}$ {#4.1.2.1}
-
-:::info[**Accumulation of Irreversible History via Meta-Theoretical Trajectories**]
-:::
-
-While $\mathbf{Caus}_t$ describes the internal structure of the "Now", the category $\mathbf{Hist}$ describes the "Timeline." This is the global, meta-theoretical container for cosmic evolution. Crucially, the objects in this category are not the fluctuating, Markovian instantaneous states $G_t$ (which the Universal Constructor actively prunes to regulate spatial density), but the cumulative trajectories $\mathcal{H}_t$. The active spatial state $G_t$ acts as a dynamical routing subgraph embedded inside $\mathcal{H}_t$.
-
-The morphisms in $\mathbf{Hist}$ are canonical inclusion maps. The structure of the **Historical Category** <Ref id="4.1.2" label="§4.1.2" /> is physically profound; it asserts that time evolution is strictly cumulative. A morphism $\mathcal{H}_t \hookrightarrow \mathcal{H}_{t+k}$ maps the history of the universe at time $t$ into the history at time $t+k$ in a manner that strictly preserves the past. It forbids the erasure of historical events (injectivity) and the scrambling of causal order (strict equality of $H$). If an edge existed at time $t$ with timestamp $H(e)$, its image exists in the trajectory $\mathcal{H}_{t+k}$ with the identical immutable timestamp $H_{t+k}(\iota(e)) = H_t(e)$. This constraint creates a "Block Universe" that is built dynamically layer by layer.
-
-This formulation acts as a rigorous safeguard against retrocausality. Because every valid evolution must be a morphism in $\mathbf{Hist}$, it is mathematically impossible for the system to "rewrite" an antecedent timestamp or alter the connectivity of a prior epoch. The arrow of time is thus encoded structurally into the **Historical Category** <Ref id="4.1.2" label="§4.1.2" /> itself. The physical universe discards edges in the active spatial manifold $G_t$ to prevent the Small-World Catastrophe, but the mathematical trajectory $\mathcal{H}_t$ retains the permanent "scar" of every interaction, ensuring the causal pedigree of the cosmos remains invariant.
-
-### 4.1.2.2 Diagram: Morphism Preservation {#4.1.2.2}
+### 4.1.2.1 Diagram: Morphism Preservation {#4.1.2.1}
 
 :::note[**Visual Representation of Structure as History Preservation Constraints in Graph Morphisms**]
 :::
@@ -163,6 +152,17 @@ HISTORICAL CATEGORY: CANONICAL INCLUSION MORPHISM
     Morphism Constraint: H_{t+1}(ι(e)) = H_t(e)  [Strict Timestamp Invariance]
     Active Routing Subgraph: G_t is pruned by deletions without altering H_t
 ```
+
+### 4.1.2.2 Commentary: Physical Interpretation of $\mathbf{Hist}$ {#4.1.2.2}
+
+:::info[**Accumulation of Irreversible History via Meta-Theoretical Trajectories**]
+:::
+
+While $\mathbf{Caus}_t$ describes the internal structure of the "Now", the category $\mathbf{Hist}$ describes the "Timeline." This is the global, meta-theoretical container for cosmic evolution. Crucially, the objects in this category are not the fluctuating, Markovian instantaneous states $G_t$ (which the Universal Constructor actively prunes to regulate spatial density), but the cumulative trajectories $\mathcal{H}_t$. The active spatial state $G_t$ acts as a dynamical routing subgraph embedded inside $\mathcal{H}_t$.
+
+The morphisms in $\mathbf{Hist}$ are canonical inclusion maps. The structure of the **Historical Category** <Ref id="4.1.2" label="§4.1.2" /> is physically profound; it asserts that time evolution is strictly cumulative. A morphism $\mathcal{H}_t \hookrightarrow \mathcal{H}_{t+k}$ maps the history of the universe at time $t$ into the history at time $t+k$ in a manner that strictly preserves the past. It forbids the erasure of historical events (injectivity) and the scrambling of causal order (strict equality of $H$). If an edge existed at time $t$ with timestamp $H(e)$, its image exists in the trajectory $\mathcal{H}_{t+k}$ with the identical immutable timestamp $H_{t+k}(\iota(e)) = H_t(e)$. This constraint creates a "Block Universe" that is built dynamically layer by layer.
+
+This formulation acts as a rigorous safeguard against retrocausality. Because every valid evolution must be a morphism in $\mathbf{Hist}$, it is mathematically impossible for the system to "rewrite" an antecedent timestamp or alter the connectivity of a prior epoch. The arrow of time is thus encoded structurally into the **Historical Category** <Ref id="4.1.2" label="§4.1.2" /> itself. The physical universe discards edges in the active spatial manifold $G_t$ to prevent the Small-World Catastrophe, but the mathematical trajectory $\mathcal{H}_t$ retains the permanent "scar" of every interaction, ensuring the causal pedigree of the cosmos remains invariant.
 
 ---
 
@@ -185,18 +185,18 @@ The proof proceeds via direct construction, verifying that topological modificat
 │
 ├── 4.1.4 Lemma: Trajectory Monotonicity under Edge Excision
 │   ├── 4.1.4.1 Proof: Trajectory Monotonicity under Edge Excision
-│   ├── 4.1.4.2 Commentary: Scar of Deletion
-│   └── 4.1.4.3 Validation: Lean 4 Core
+│   ├── 4.1.4.2 Validation: Lean 4 Core
+│   └── 4.1.4.3 Commentary: Scar of Deletion
 │
 ├── 4.1.5 Lemma: Timestamp Preservation under Kinematic Excision
 │   ├── 4.1.5.1 Proof: Timestamp Preservation under Kinematic Excision
-│   ├── 4.1.5.2 Commentary: Monotonic Directionality of Time
-│   └── 4.1.5.3 Validation: Lean 4 Core
+│   ├── 4.1.5.2 Validation: Lean 4 Core
+│   └── 4.1.5.3 Commentary: Monotonic Directionality of Time
 │
 ├── 4.1.6 Lemma: Categorical Domain Decoupling
 │   ├── 4.1.6.1 Proof: Categorical Domain Decoupling
-│   ├── 4.1.6.2 Commentary: Categorical Ties to Prior Foundations
-│   └── 4.1.6.3 Validation: Lean 4 Core
+│   ├── 4.1.6.2 Validation: Lean 4 Core
+│   └── 4.1.6.3 Commentary: Categorical Ties to Prior Foundations
 │
 └── 4.1.7 Proof: Orthogonality of Kinematic and Historical State
     └── 4.1.7.1 Validation: Lean 4 Core
@@ -262,16 +262,7 @@ If the edge is also assigned a new occurrence at a later tick $s>t$, then $A_s^{
 
 Q.E.D.
 
-### 4.1.4.2 Commentary: Scar of Deletion {#4.1.4.2}
-
-:::info[**Ontological Decoupling of Causal History from Kinematic Geometry in Quantum Braid Dynamics**]
-:::
-
-The conceptual boundary between the active spatial manifold and the historical category resolves the apparent paradox of a universe that must simultaneously remember its past to preserve causality and prune its edges to regulate geometric density. If the rules of physics forced the active runtime state to physically carry every spatial edge it ever created, the vacuum would rapidly collapse into a maximally connected singularity.
-
-By defining $\mathbf{Hist}$ over the cumulative trajectory $\mathcal{H}_t$ rather than the instantaneous state $G_t$, we allow the active spatial manifold to "breathe": edges can be added to build structure and deleted to relieve stress. The "scar" of a deleted edge is not a bloated data structure that the universe drags along in its active memory; it is a permanent, indelible feature of the mathematical trajectory $\mathcal{H}_t$. In physical terms, if particle A interacted with particle B, that interaction is permanently etched into the global block universe, even if the spatial distance between them subsequently expands and the direct geometric link in the "Now" is severed.
-
-### 4.1.4.3 Type-Theoretic Validation via Lean 4 Core {#4.1.4.3}
+### 4.1.4.2 Type-Theoretic Validation via Lean 4 Core {#4.1.4.2}
 
 :::note[**Lean 4 Encoding of Trajectory Monotonicity via Append-Only History Inclusions**]
 :::
@@ -338,6 +329,15 @@ end QBD.Ch04
 
 The machine-checked proofs confirm that cumulative histories grow monotonically across single steps, edge additions, and multi-step trajectories, preserving both occurrence membership and historical support under edge excision. Active spatial edge counts remain outside this cumulative-ledger invariant. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the monotonicity claims of **Trajectory Monotonicity under Edge Excision** <Ref id="4.1.4" label="§4.1.4" />.
 
+### 4.1.4.3 Commentary: Scar of Deletion {#4.1.4.3}
+
+:::info[**Ontological Decoupling of Causal History from Kinematic Geometry in Quantum Braid Dynamics**]
+:::
+
+The conceptual boundary between the active spatial manifold and the historical category resolves the apparent paradox of a universe that must simultaneously remember its past to preserve causality and prune its edges to regulate geometric density. If the rules of physics forced the active runtime state to physically carry every spatial edge it ever created, the vacuum would rapidly collapse into a maximally connected singularity.
+
+By defining $\mathbf{Hist}$ over the cumulative trajectory $\mathcal{H}_t$ rather than the instantaneous state $G_t$, we allow the active spatial manifold to "breathe": edges can be added to build structure and deleted to relieve stress. The "scar" of a deleted edge is not a bloated data structure that the universe drags along in its active memory; it is a permanent, indelible feature of the mathematical trajectory $\mathcal{H}_t$. In physical terms, if particle A interacted with particle B, that interaction is permanently etched into the global block universe, even if the spatial distance between them subsequently expands and the direct geometric link in the "Now" is severed.
+
 ---
 
 ### 4.1.5 Lemma: Timestamp Preservation under Kinematic Excision {#4.1.5}
@@ -379,16 +379,7 @@ For records $(u,v,b_1,h_1)$ and $(u,v,b_2,h_2)$ with $b_1\ne b_2$, equality of r
 
 Q.E.D.
 
-### 4.1.5.2 Commentary: Monotonic Directionality of Time {#4.1.5.2}
-
-:::info[**Structural Prevention of Retrocausal Modifications**]
-:::
-
-The preservation of timestamp monotonicity under canonical inclusion guarantees that physical history cannot be overwritten, compressed, or run in reverse. While the active kinematic graph $G_t$ exhibits non-monotonic cardinality fluctuations by expanding through topological edge creation and contracting through edge deletion, the categorical container $\mathbf{Hist}$ accumulates timestamps monotonically. This mathematical decoupling prevents retroactive distortions of prior causal records, establishing an invariant temporal orientation across the evolving relational network.
-
-This structural separation provides the concrete physical foundation for the arrow of time in quantum graph dynamics. An observer embedded inside the graph perceives the dissolution of an edge as a local alteration in spatial connectivity, but cannot erase the physical event of prior interaction. Because every valid trajectory update constitutes a morphism in $\mathbf{Hist}$, the architecture strictly forbids retrocausal loops: once an interaction acquires an invariant logical timestamp $t$, no operator can assign that interaction an antecedent timestamp $t' < t$.
-
-### 4.1.5.3 Type-Theoretic Validation via Lean 4 Core {#4.1.5.3}
+### 4.1.5.2 Type-Theoretic Validation via Lean 4 Core {#4.1.5.2}
 
 :::note[**Lean 4 Encoding of Timestamp Preservation via Immutable Occurrence Records**]
 :::
@@ -440,6 +431,15 @@ end QBD.Ch04
 
 The machine-checked proofs confirm that birth ticks and causal heights of recorded creation occurrences remain immutable under kinematic excision and full substrate evolution, and that distinct birth ticks separate recreated occurrences. Active-snapshot deletion zeroes only the live edge field. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the preservation claims of **Timestamp Preservation under Kinematic Excision** <Ref id="4.1.5" label="§4.1.5" />.
 
+### 4.1.5.3 Commentary: Monotonic Directionality of Time {#4.1.5.3}
+
+:::info[**Structural Prevention of Retrocausal Modifications**]
+:::
+
+The preservation of timestamp monotonicity under canonical inclusion guarantees that physical history cannot be overwritten, compressed, or run in reverse. While the active kinematic graph $G_t$ exhibits non-monotonic cardinality fluctuations by expanding through topological edge creation and contracting through edge deletion, the categorical container $\mathbf{Hist}$ accumulates timestamps monotonically. This mathematical decoupling prevents retroactive distortions of prior causal records, establishing an invariant temporal orientation across the evolving relational network.
+
+This structural separation provides the concrete physical foundation for the arrow of time in quantum graph dynamics. An observer embedded inside the graph perceives the dissolution of an edge as a local alteration in spatial connectivity, but cannot erase the physical event of prior interaction. Because every valid trajectory update constitutes a morphism in $\mathbf{Hist}$, the architecture strictly forbids retrocausal loops: once an interaction acquires an invariant logical timestamp $t$, no operator can assign that interaction an antecedent timestamp $t' < t$.
+
 ---
 
 ### 4.1.6 Lemma: Categorical Domain Decoupling {#4.1.6}
@@ -472,18 +472,7 @@ A witness for $\omega D^+\eta$ consists of retained records and recorded depende
 
 Q.E.D.
 
-### 4.1.6.2 Commentary: Categorical Ties to Prior Foundations {#4.1.6.2}
-
-:::info[**Integration of Ontological and Axiomatic Constraints via Categorical Syntax**]
-:::
-
-These two categories, $\mathbf{Caus}_t$ and $\mathbf{Hist}$, function as the syntactic glue that binds the ontological substrate of Chapter 1 to the architectural realizations of Chapter 3. They operationalize the abstract constraints of the theory into calculable algebraic structures, bridging discrete topological events with global temporal evolution across the network.
-
-Consider the **Regular Bethe Fragment** derived as the initial vacuum state $G_0$. In the language of $\mathbf{Caus}_t$, this object is a category where the morphism sets $\text{Hom}(u, v)$ contain at most one element (due to tree sparsity), and there are no morphisms $f: u \to u$ other than identity (due to acyclicity). This algebraic simplicity is precisely what defines the "cold" vacuum. The **Ignition** event (tunneling) described in Section $3.4$ can now be defined as a functorial transition that introduces the first non-trivial morphisms (cycles) into $\mathbf{Caus}_t$, breaking the algebraic rigidity of the tree.
-
-Furthermore, the axioms of Chapter 2 act as filters on these categories. **Axiom 1** (Causal Primitive) ensures that the atomic morphisms in $\mathbf{Caus}_t$ are directed. **Axiom 3** (Acyclic Effective Causality) ensures that the composition of these morphisms never yields an identity morphism other than the trivial one (i.e., no $f \circ g = \text{id}$ for non-trivial $f, g$), thereby preventing closed causal loops. In $\mathbf{Hist}$, the preservation of timestamps enforces the monotonicity required by the thermodynamic arguments of Chapter 5. Thus, these categorical definitions are not merely descriptive, they are the enforcement mechanisms that prevent the dynamical engine from producing physical nonsense. They provide the "rails" upon which the Universal Constructor must run, ensuring that however violent the geometric phase transition becomes, the logical consistency of the universe remains inviolate.
-
-### 4.1.6.3 Type-Theoretic Validation via Lean 4 Core {#4.1.6.3}
+### 4.1.6.2 Type-Theoretic Validation via Lean 4 Core {#4.1.6.2}
 
 :::note[**Lean 4 Encoding of Categorical Domain Decoupling via Active-to-History Lifting**]
 :::
@@ -551,6 +540,17 @@ end QBD.Ch04
 **Verification Summary:**
 
 The machine-checked proofs confirm that active spatial connectivity embeds into cumulative historical support, that edge excision leaves the cumulative history untouched, and that active edges lift unambiguously into recorded occurrences. Dynamical transition rates remain outside this categorical-domain module. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the decoupling claims of **Categorical Domain Decoupling** <Ref id="4.1.6" label="§4.1.6" />.
+
+### 4.1.6.3 Commentary: Categorical Ties to Prior Foundations {#4.1.6.3}
+
+:::info[**Integration of Ontological and Axiomatic Constraints via Categorical Syntax**]
+:::
+
+These two categories, $\mathbf{Caus}_t$ and $\mathbf{Hist}$, function as the syntactic glue that binds the ontological substrate of Chapter 1 to the architectural realizations of Chapter 3. They operationalize the abstract constraints of the theory into calculable algebraic structures, bridging discrete topological events with global temporal evolution across the network.
+
+Consider the **Regular Bethe Fragment** derived as the initial vacuum state $G_0$. In the language of $\mathbf{Caus}_t$, this object is a category where the morphism sets $\text{Hom}(u, v)$ contain at most one element (due to tree sparsity), and there are no morphisms $f: u \to u$ other than identity (due to acyclicity). This algebraic simplicity is precisely what defines the "cold" vacuum. The **Ignition** event (tunneling) described in Section $3.4$ can now be defined as a functorial transition that introduces the first non-trivial morphisms (cycles) into $\mathbf{Caus}_t$, breaking the algebraic rigidity of the tree.
+
+Furthermore, the axioms of Chapter 2 act as filters on these categories. **Axiom 1** (Causal Primitive) ensures that the atomic morphisms in $\mathbf{Caus}_t$ are directed. **Axiom 3** (Acyclic Effective Causality) ensures that the composition of these morphisms never yields an identity morphism other than the trivial one (i.e., no $f \circ g = \text{id}$ for non-trivial $f, g$), thereby preventing closed causal loops. In $\mathbf{Hist}$, the preservation of timestamps enforces the monotonicity required by the thermodynamic arguments of Chapter 5. Thus, these categorical definitions are not merely descriptive, they are the enforcement mechanisms that prevent the dynamical engine from producing physical nonsense. They provide the "rails" upon which the Universal Constructor must run, ensuring that however violent the geometric phase transition becomes, the logical consistency of the universe remains inviolate.
 
 ---
 
@@ -661,43 +661,43 @@ The proof proceeds via Direct Construction, verifying the algebraic requirements
 │
 ├── 4.2.2 Lemma: Causal Category Identity
 │   ├── 4.2.2.1 Proof: Causal Category Identity
-│   ├── 4.2.2.2 Commentary: Causal Neutrality
-│   └── 4.2.2.3 Validation: Lean 4 Core
+│   ├── 4.2.2.2 Validation: Lean 4 Core
+│   └── 4.2.2.3 Commentary: Causal Neutrality
 │
 ├── 4.2.3 Lemma: Causal Category Associativity
 │   ├── 4.2.3.1 Proof: Causal Category Associativity
-│   ├── 4.2.3.2 Commentary: Associative Flow
-│   └── 4.2.3.3 Validation: Lean 4 Core
+│   ├── 4.2.3.2 Validation: Lean 4 Core
+│   └── 4.2.3.3 Commentary: Associative Flow
 │
 ├── 4.2.4 Lemma: Timestamp Monotonicity
 │   ├── 4.2.4.1 Proof: Timestamp Monotonicity
-│   ├── 4.2.4.2 Commentary: Causal Directionality
-│   └── 4.2.4.3 Validation: Lean 4 Core
+│   ├── 4.2.4.2 Validation: Lean 4 Core
+│   └── 4.2.4.3 Commentary: Causal Directionality
 │
 ├── 4.2.5 Lemma: History Category Identity
 │   ├── 4.2.5.1 Proof: History Category Identity
-│   ├── 4.2.5.2 Commentary: Historical Neutrality
-│   └── 4.2.5.3 Validation: Lean 4 Core
+│   ├── 4.2.5.2 Validation: Lean 4 Core
+│   └── 4.2.5.3 Commentary: Historical Neutrality
 │
 ├── 4.2.6 Lemma: History Category Associativity
 │   ├── 4.2.6.1 Proof: History Category Associativity
-│   ├── 4.2.6.2 Commentary: Historical Consistency
-│   └── 4.2.6.3 Validation: Lean 4 Core
+│   ├── 4.2.6.2 Validation: Lean 4 Core
+│   └── 4.2.6.3 Commentary: Historical Consistency
 │
 ├── 4.2.7 Lemma: Topological Injectivity
 │   ├── 4.2.7.1 Proof: Topological Injectivity
-│   ├── 4.2.7.2 Commentary: Topological Injectivity
-│   └── 4.2.7.3 Validation: Lean 4 Core
+│   ├── 4.2.7.2 Validation: Lean 4 Core
+│   └── 4.2.7.3 Commentary: Topological Injectivity
 │
 ├── 4.2.8 Lemma: Effective Influence Encoding
 │   ├── 4.2.8.1 Proof: Effective Influence Encoding
-│   ├── 4.2.8.2 Commentary: Information Preservation
-│   └── 4.2.8.3 Validation: Lean 4 Core
+│   ├── 4.2.8.2 Validation: Lean 4 Core
+│   └── 4.2.8.3 Commentary: Information Preservation
 │
 ├── 4.2.9 Lemma: Partial Order Property
 │   ├── 4.2.9.1 Proof: Partial Order Property
-│   ├── 4.2.9.2 Commentary: Causal Ordering
-│   └── 4.2.9.3 Validation: Lean 4 Core
+│   ├── 4.2.9.2 Validation: Lean 4 Core
+│   └── 4.2.9.3 Commentary: Causal Ordering
 │
 ├── 4.2.10 Proof: Categorical Validity
 │   └── 4.2.10.1 Validation: Lean 4 Core
@@ -771,16 +771,7 @@ $$
 
 Q.E.D.
 
-### 4.2.2.2 Commentary: Causal Neutrality {#4.2.2.2}
-
-:::info[**Role of Causal Identity in Path Concatenation**]
-:::
-
-Causal identity paths serve as the fundamental neutral elements under composition within the internal causal category. A trivial path of length zero represents an event's self-identity or an instantaneous state of rest prior to interaction. By establishing that concatenating a causal trajectory with a zero-length identity path leaves the trajectory strictly invariant, the algebraic structure guarantees that the simple passage of empty duration does not introduce spurious causal connections or artificial topological features into the network.
-
-This formal neutrality is physically essential for maintaining background independence and relational purity. If the absence of physical action or local state transitions generated non-trivial causal morphisms, the underlying graph would accumulate phantom connections, distorting the causal poset. Neutral identity morphisms ensure that physical influence propagates strictly as a consequence of explicit structural interactions, preserving the fidelity of path concatenation across all logical time steps.
-
-### 4.2.2.3 Type-Theoretic Validation via Lean 4 Core {#4.2.2.3}
+### 4.2.2.2 Type-Theoretic Validation via Lean 4 Core {#4.2.2.2}
 
 :::note[**Lean 4 Encoding of Identity for the Internal Causal Category via Trivial Path Composition**]
 :::
@@ -810,6 +801,15 @@ end QBD.Ch04
 **Verification Summary:**
 
 The machine-checked proof confirms that composing any directed path morphism on the left or right with the trivial zero-length path leaves the morphism unchanged. Mediated path restrictions belong to separate eligibility checks. The Lean 4 kernel accepts the closed proof term using only standard axioms, certifying the identity laws of **Identity for $\mathbf{Caus}_t$** <Ref id="4.2.2" label="§4.2.2" />.
+
+### 4.2.2.3 Commentary: Causal Neutrality {#4.2.2.3}
+
+:::info[**Role of Causal Identity in Path Concatenation**]
+:::
+
+Causal identity paths serve as the fundamental neutral elements under composition within the internal causal category. A trivial path of length zero represents an event's self-identity or an instantaneous state of rest prior to interaction. By establishing that concatenating a causal trajectory with a zero-length identity path leaves the trajectory strictly invariant, the algebraic structure guarantees that the simple passage of empty duration does not introduce spurious causal connections or artificial topological features into the network.
+
+This formal neutrality is physically essential for maintaining background independence and relational purity. If the absence of physical action or local state transitions generated non-trivial causal morphisms, the underlying graph would accumulate phantom connections, distorting the causal poset. Neutral identity morphisms ensure that physical influence propagates strictly as a consequence of explicit structural interactions, preserving the fidelity of path concatenation across all logical time steps.
 
 ---
 
@@ -875,16 +875,7 @@ $$
 
 Q.E.D.
 
-### 4.2.3.2 Commentary: Associative Flow {#4.2.3.2}
-
-:::info[**Invariance of Path Composition Sequence**]
-:::
-
-Associativity of morphism composition in the internal causal category guarantees that the grouping of sequential events does not alter the global topological connectivity of a causal trajectory. Whether we concatenate the path from event A to B first and then compose the result with the trajectory from B to C, or alternatively compose B to C before prepending A to B, the resulting compound path remains identical in its edge sequence and relational structure.
-
-This path-independent associativity ensures that microscopic time evolution remains structurally consistent across all observers and reference frames. In the absence of associative composition, the physical outcome of a sequence of interactions would depend on arbitrary computational grouping choices, breaking structural covariance. Associative flow establishes a unified, unambiguous causal poset where compound influence streams combine deterministically without generating spurious path-dependent artifacts.
-
-### 4.2.3.3 Type-Theoretic Validation via Lean 4 Core {#4.2.3.3}
+### 4.2.3.2 Type-Theoretic Validation via Lean 4 Core {#4.2.3.2}
 
 :::note[**Lean 4 Encoding of Associativity for the Internal Causal Category via Path Concatenation**]
 :::
@@ -915,6 +906,15 @@ end QBD.Ch04
 **Verification Summary:**
 
 The machine-checked proof establishes that concatenating three composable directed path morphisms is strictly associative, completing the core composition law for the internal causal category. Cross-snapshot dynamics remain outside this static category check. The Lean 4 kernel accepts the closed proof term using only standard axioms, certifying the associativity law of **Associativity for $\mathbf{Caus}_t$** <Ref id="4.2.3" label="§4.2.3" />.
+
+### 4.2.3.3 Commentary: Associative Flow {#4.2.3.3}
+
+:::info[**Invariance of Path Composition Sequence**]
+:::
+
+Associativity of morphism composition in the internal causal category guarantees that the grouping of sequential events does not alter the global topological connectivity of a causal trajectory. Whether we concatenate the path from event A to B first and then compose the result with the trajectory from B to C, or alternatively compose B to C before prepending A to B, the resulting compound path remains identical in its edge sequence and relational structure.
+
+This path-independent associativity ensures that microscopic time evolution remains structurally consistent across all observers and reference frames. In the absence of associative composition, the physical outcome of a sequence of interactions would depend on arbitrary computational grouping choices, breaking structural covariance. Associative flow establishes a unified, unambiguous causal poset where compound influence streams combine deterministically without generating spurious path-dependent artifacts.
 
 ---
 
@@ -951,16 +951,7 @@ Both coordinate equalities hold for every source occurrence, so the composite pr
 
 Q.E.D.
 
-### 4.2.4.2 Commentary: Causal Directionality {#4.2.4.2}
-
-:::info[**Role of Monotonic Timestamps in Time Arrow Encoding**]
-:::
-
-Historical inclusion preserves both coordinates of an occurrence: its scheduler birth tick and its causal height. Neither coordinate is recomputed when the same record is viewed inside a larger history. Composition therefore preserves them by substitution through the intermediate history. This is a preservation statement about immutable data, not a new strict inequality between records that were previously unrelated.
-
-Strict height increase applies to the recorded predecessor dependencies used at creation. An arbitrary spatial path can join edges created in another order and need not satisfy that condition. The distinction is essential when a spatial triangle is present: its adjacency cycle does not become a chronological dependency cycle merely because its edges have labels. Historical inclusion keeps those labels and dependencies intact without imposing a false global monotonicity condition on every active spatial path.
-
-### 4.2.4.3 Type-Theoretic Validation via Lean 4 Core {#4.2.4.3}
+### 4.2.4.2 Type-Theoretic Validation via Lean 4 Core {#4.2.4.2}
 
 :::note[**Lean 4 Encoding of Timestamp Monotonicity via Parent Height Dominance and Transitivity**]
 :::
@@ -1000,6 +991,15 @@ end QBD.Ch04
 **Verification Summary:**
 
 The machine-checked proofs establish that every newly created edge strictly exceeds the causal height of its active incoming parents and that strict height monotonicity propagates transitively along directed paths. Non-monotone spatial walks remain outside this chronological check. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the monotonicity claims of **Timestamp Monotonicity** <Ref id="4.2.4" label="§4.2.4" />.
+
+### 4.2.4.3 Commentary: Causal Directionality {#4.2.4.3}
+
+:::info[**Role of Monotonic Timestamps in Time Arrow Encoding**]
+:::
+
+Historical inclusion preserves both coordinates of an occurrence: its scheduler birth tick and its causal height. Neither coordinate is recomputed when the same record is viewed inside a larger history. Composition therefore preserves them by substitution through the intermediate history. This is a preservation statement about immutable data, not a new strict inequality between records that were previously unrelated.
+
+Strict height increase applies to the recorded predecessor dependencies used at creation. An arbitrary spatial path can join edges created in another order and need not satisfy that condition. The distinction is essential when a spatial triangle is present: its adjacency cycle does not become a chronological dependency cycle merely because its edges have labels. Historical inclusion keeps those labels and dependencies intact without imposing a false global monotonicity condition on every active spatial path.
 
 ---
 
@@ -1049,16 +1049,7 @@ Therefore $\boxed{1_{\mathcal F}\circ f=f=f\circ1_{\mathcal E}.}$ These are the 
 
 Q.E.D.
 
-### 4.2.5.2 Commentary: Historical Neutrality {#4.2.5.2}
-
-:::info[**Neutrality of Identity Maps in Historical Morphisms**]
-:::
-
-The identity morphism leaves every creation record unchanged. Its source and target coordinates, scheduler birth tick and causal height retain the same values. This gives a concrete neutral map on the historical object rather than an operation that replays or re-creates an edge. The two identity equations compare functions with the same record domain and codomain, so their pointwise evaluations establish morphism equality directly.
-
-The result is a category law, independent of which random rewrite outcomes occurred before that history was formed. It does not identify passive inspection with a physical measurement or assert that all future evolution is deterministic. A stochastic transition can append one of several possible record sets; once a particular history is fixed, its canonical identity and inclusion maps obey the same elementary function laws.
-
-### 4.2.5.3 Type-Theoretic Validation via Lean 4 Core {#4.2.5.3}
+### 4.2.5.2 Type-Theoretic Validation via Lean 4 Core {#4.2.5.2}
 
 :::note[**Lean 4 Encoding of Identity for the Historical Category via Reflexive Inclusion**]
 :::
@@ -1093,6 +1084,15 @@ end QBD.Ch04
 **Verification Summary:**
 
 The machine-checked proofs confirm that reflexive historical inclusion acts as both left and right identity for composition of inclusion maps in the historical category. Dynamical ledger generation remains outside this categorical axiom check. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the identity laws of **Identity for $\mathbf{Hist}$** <Ref id="4.2.5" label="§4.2.5" />.
+
+### 4.2.5.3 Commentary: Historical Neutrality {#4.2.5.3}
+
+:::info[**Neutrality of Identity Maps in Historical Morphisms**]
+:::
+
+The identity morphism leaves every creation record unchanged. Its source and target coordinates, scheduler birth tick and causal height retain the same values. This gives a concrete neutral map on the historical object rather than an operation that replays or re-creates an edge. The two identity equations compare functions with the same record domain and codomain, so their pointwise evaluations establish morphism equality directly.
+
+The result is a category law, independent of which random rewrite outcomes occurred before that history was formed. It does not identify passive inspection with a physical measurement or assert that all future evolution is deterministic. A stochastic transition can append one of several possible record sets; once a particular history is fixed, its canonical identity and inclusion maps obey the same elementary function laws.
 
 ---
 
@@ -1137,16 +1137,7 @@ This is the associative law (**Associativity for $\mathbf{Hist}$** <Ref id="4.2.
 
 Q.E.D.
 
-### 4.2.6.2 Commentary: Historical Consistency {#4.2.6.2}
-
-:::info[**Associative Mapping of Historical Paths**]
-:::
-
-Associativity concerns the grouping of a fixed sequence of inclusion maps. Whether the first two maps are composed first or the last two are composed first, a source occurrence is sent to the same retained record in the final history. Its coordinates are carried unchanged through each intermediate object. The computation is independent of the notation used to parenthesize the three functions.
-
-This statement does not imply that different rewrite sequences produce the same graph or historical object. Such an assertion would be confluence or an equivalence between different trajectories, and requires additional premises. The category law also does not remove the randomness of the scheduler. It provides consistent composition for a selected sequence of historical inclusions while keeping the actual outcomes and order of the physical rewrites explicit.
-
-### 4.2.6.3 Type-Theoretic Validation via Lean 4 Core {#4.2.6.3}
+### 4.2.6.2 Type-Theoretic Validation via Lean 4 Core {#4.2.6.2}
 
 :::note[**Lean 4 Encoding of Associativity for the Historical Category via Transitive Inclusion**]
 :::
@@ -1183,6 +1174,15 @@ end QBD.Ch04
 **Verification Summary:**
 
 The machine-checked proofs establish transitivity of historical inclusion and strict associativity of composed inclusion morphisms across historical stages. Active spatial deletions remain outside this archival category check. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the associativity laws of **Associativity for $\mathbf{Hist}$** <Ref id="4.2.6" label="§4.2.6" />.
+
+### 4.2.6.3 Commentary: Historical Consistency {#4.2.6.3}
+
+:::info[**Associative Mapping of Historical Paths**]
+:::
+
+Associativity concerns the grouping of a fixed sequence of inclusion maps. Whether the first two maps are composed first or the last two are composed first, a source occurrence is sent to the same retained record in the final history. Its coordinates are carried unchanged through each intermediate object. The computation is independent of the notation used to parenthesize the three functions.
+
+This statement does not imply that different rewrite sequences produce the same graph or historical object. Such an assertion would be confluence or an equivalence between different trajectories, and requires additional premises. The category law also does not remove the randomness of the scheduler. It provides consistent composition for a selected sequence of historical inclusions while keeping the actual outcomes and order of the physical rewrites explicit.
 
 ---
 
@@ -1246,16 +1246,7 @@ $$
 
 Q.E.D.
 
-### 4.2.7.2 Commentary: Topological Injectivity {#4.2.7.2}
-
-:::info[**Injectivity of Causal-to-Historical Mappings**]
-:::
-
-The historical morphism class is defined by canonical inclusions of creation records on the fixed spatial vertex universe. Its injectivity follows from the inclusion formula. The projected support graph inherits the identity on spatial vertices, while distinct occurrences of the same ordered pair remain distinct records if their birth ticks differ. This is the object-level distinction that prevents deletion and recreation from overwriting an earlier event.
-
-Irreflexivity supplies a different, weaker obstruction for arbitrary graph maps: the endpoints of an edge cannot be identified into an irreflexive target. It does not force injectivity throughout a connected component. Two children of one parent can share an image without creating a self-loop. The inclusion-based argument therefore proves the historical result using the specified morphism class, rather than deriving global injectivity from the local self-loop prohibition alone.
-
-### 4.2.7.3 Type-Theoretic Validation via Lean 4 Core {#4.2.7.3}
+### 4.2.7.2 Type-Theoretic Validation via Lean 4 Core {#4.2.7.2}
 
 :::note[**Lean 4 Encoding of Topological Injectivity via Subtype Inclusion and Cycle Exclusion**]
 :::
@@ -1299,6 +1290,15 @@ end QBD.Ch04
 **Verification Summary:**
 
 The machine-checked proofs confirm that historical inclusion maps are injective, preserve distinctness of adjacent occurrences, and exclude chronological cycles under strict causal heights. Non-injective spatial coarse-grainings remain outside this archival module. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the injectivity claims of **Topological Injectivity** <Ref id="4.2.7" label="§4.2.7" />.
+
+### 4.2.7.3 Commentary: Topological Injectivity {#4.2.7.3}
+
+:::info[**Injectivity of Causal-to-Historical Mappings**]
+:::
+
+The historical morphism class is defined by canonical inclusions of creation records on the fixed spatial vertex universe. Its injectivity follows from the inclusion formula. The projected support graph inherits the identity on spatial vertices, while distinct occurrences of the same ordered pair remain distinct records if their birth ticks differ. This is the object-level distinction that prevents deletion and recreation from overwriting an earlier event.
+
+Irreflexivity supplies a different, weaker obstruction for arbitrary graph maps: the endpoints of an edge cannot be identified into an irreflexive target. It does not force injectivity throughout a connected component. Two children of one parent can share an image without creating a self-loop. The inclusion-based argument therefore proves the historical result using the specified morphism class, rather than deriving global injectivity from the local self-loop prohibition alone.
 
 ---
 
@@ -1344,16 +1344,7 @@ $$
 
 Q.E.D.
 
-### 4.2.8.2 Commentary: Information Preservation {#4.2.8.2}
-
-:::info[**Encoding of Influence Chains in Historical Sequences**]
-:::
-
-The effective morphism family retains the complete simple-path and height tests from the definition of mediated influence. A witnessing path has at least two edges, distinct vertices and increasing consecutive heights. The equivalence proof uses the same witness in both directions, so it establishes exact agreement of the two descriptions without an additional graph-theoretic inference or a change of path convention.
-
-These filtered paths need not be closed under concatenation: two individually valid paths can repeat a vertex when joined or fail the height comparison at their junction. They are therefore distinguished from the unrestricted active path category. Chains of mediated influence are represented by the nonempty transitive closure, whose acyclicity is supplied separately. This separation prevents a path-encoding identity from being used as an unsupported preservation theorem for every physical scheduler update.
-
-### 4.2.8.3 Type-Theoretic Validation via Lean 4 Core {#4.2.8.3}
+### 4.2.8.2 Type-Theoretic Validation via Lean 4 Core {#4.2.8.2}
 
 :::note[**Lean 4 Encoding of Effective Influence Encoding via Mediated Morphism Equivalence**]
 :::
@@ -1383,6 +1374,15 @@ end QBD.Ch04
 **Verification Summary:**
 
 The machine-checked proof establishes that an eligible morphism exists between two vertices precisely when mediated effective influence holds between them, faithfully encoding causal influence inside the internal category. Global closure acyclicity is verified in the subsequent partial-order module. The Lean 4 kernel accepts the closed proof term using only standard axioms, certifying the encoding claim of **Effective Influence Encoding** <Ref id="4.2.8" label="§4.2.8" />.
+
+### 4.2.8.3 Commentary: Information Preservation {#4.2.8.3}
+
+:::info[**Encoding of Influence Chains in Historical Sequences**]
+:::
+
+The effective morphism family retains the complete simple-path and height tests from the definition of mediated influence. A witnessing path has at least two edges, distinct vertices and increasing consecutive heights. The equivalence proof uses the same witness in both directions, so it establishes exact agreement of the two descriptions without an additional graph-theoretic inference or a change of path convention.
+
+These filtered paths need not be closed under concatenation: two individually valid paths can repeat a vertex when joined or fail the height comparison at their junction. They are therefore distinguished from the unrestricted active path category. Chains of mediated influence are represented by the nonempty transitive closure, whose acyclicity is supplied separately. This separation prevents a path-encoding identity from being used as an unsupported preservation theorem for every physical scheduler update.
 
 ---
 
@@ -1420,16 +1420,7 @@ Transitivity and irreflexivity establish the strict partial order (**Partial Ord
 
 Q.E.D.
 
-### 4.2.9.2 Commentary: Causal Ordering {#4.2.9.2}
-
-:::info[**Partial Order Structure of the Spacetime Manifold**]
-:::
-
-The nonempty transitive closure collects finite chains of mediated influence steps. Concatenating two such chains proves transitivity, regardless of whether their internal spatial path witnesses concatenate into one simple chronological path. Irreflexivity of this closure is an independent causal-admission hypothesis. Together the two properties yield asymmetry and the strict partial-order conclusion by a direct contradiction.
-
-The domain is the filtered influence order on the stated vertices. Constructing a Lorentzian manifold, proving global hyperbolicity or identifying physical light cones would require additional geometric data and a continuum argument. None of those conclusions follows from a strict order alone. The present result provides the precise order-theoretic input and leaves preservation by a proposed physical transition subject to its explicit causal-admission test.
-
-### 4.2.9.3 Type-Theoretic Validation via Lean 4 Core {#4.2.9.3}
+### 4.2.9.2 Type-Theoretic Validation via Lean 4 Core {#4.2.9.2}
 
 :::note[**Lean 4 Encoding of Partial Order Property via Mediated Closure Strictness**]
 :::
@@ -1463,6 +1454,15 @@ end QBD.Ch04
 **Verification Summary:**
 
 The machine-checked proof confirms that acyclic effective causality renders the nonempty transitive closure of mediated morphisms irreflexive, asymmetric, and transitive, establishing a strict partial order on events. Dynamical enforcement of acyclicity across updates belongs to Chapter 2. The Lean 4 kernel accepts the closed proof term using only standard axioms, certifying the partial-order claim of **Partial Order Property** <Ref id="4.2.9" label="§4.2.9" />.
+
+### 4.2.9.3 Commentary: Causal Ordering {#4.2.9.3}
+
+:::info[**Partial Order Structure of the Spacetime Manifold**]
+:::
+
+The nonempty transitive closure collects finite chains of mediated influence steps. Concatenating two such chains proves transitivity, regardless of whether their internal spatial path witnesses concatenate into one simple chronological path. Irreflexivity of this closure is an independent causal-admission hypothesis. Together the two properties yield asymmetry and the strict partial-order conclusion by a direct contradiction.
+
+The domain is the filtered influence order on the stated vertices. Constructing a Lorentzian manifold, proving global hyperbolicity or identifying physical light cones would require additional geometric data and a continuum argument. None of those conclusions follows from a strict order alone. The present result provides the precise order-theoretic input and leaves preservation by a proposed physical transition subject to its explicit causal-admission test.
 
 ---
 
@@ -1816,16 +1816,7 @@ This map is defined on the full product fiber, including historical annotations 
 def extract {A S : Type} (x : A × S) : A := x.1
 ```
 
-### 4.3.3.1 Commentary: Mechanism of Context Extraction {#4.3.3.1}
-
-:::info[**Operational Semantics of the Counit Transformation**]
-:::
-
-The counit $\epsilon$ formalizes the retrieval of stored context from the augmented observational state, discarding the freshly computed syndrome to isolate the prior annotation. This operation is crucial for enabling differential analysis between historical expectations and current realities, without interference from transient diagnostic overlays. Physically, it mirrors accessing baseline measurements in a self-monitoring system, where memory recall facilitates the identification of anomalies or evolutionary drifts.
-
-By projecting out the observational overlay, $\epsilon$ ensures efficient consistency checks while guarding against false positives in error detection. This extraction mechanism aligns with the closed-system principle, allowing the universe to leverage its internal history for robust fault tolerance. It guarantees that the system always retains access to its unperturbed ground truth before the latest update wave perturbed the underlying graph substrate.
-
-### 4.3.3.2 Diagram: Context Extraction {#4.3.3.2}
+### 4.3.3.1 Diagram: Context Extraction {#4.3.3.1}
 
 :::note[**Visualization of the Extraction of Historical Context from Annotated States**]
 :::
@@ -1852,6 +1843,15 @@ Annotated: R_T(G,\sigma) = (G, (\sigma, \sigma_G))
     +-----------------------+
 ```
 
+### 4.3.3.2 Commentary: Mechanism of Context Extraction {#4.3.3.2}
+
+:::info[**Operational Semantics of the Counit Transformation**]
+:::
+
+The counit $\epsilon$ formalizes the retrieval of stored context from the augmented observational state, discarding the freshly computed syndrome to isolate the prior annotation. This operation is crucial for enabling differential analysis between historical expectations and current realities, without interference from transient diagnostic overlays. Physically, it mirrors accessing baseline measurements in a self-monitoring system, where memory recall facilitates the identification of anomalies or evolutionary drifts.
+
+By projecting out the observational overlay, $\epsilon$ ensures efficient consistency checks while guarding against false positives in error detection. This extraction mechanism aligns with the closed-system principle, allowing the universe to leverage its internal history for robust fault tolerance. It guarantees that the system always retains access to its unperturbed ground truth before the latest update wave perturbed the underlying graph substrate.
+
 ---
 
 ### 4.3.4 Definition: Meta-Check (Comultiplication $\delta$) {#4.3.4}
@@ -1875,18 +1875,7 @@ Both copies are transported by the same base displacement when a graph-changing 
 def duplicate {A S : Type} (x : A × S) : (A × S) × S := (x, x.2)
 ```
 
-### 4.3.4.1 Commentary: Mechanism of Higher-Order Verification {#4.3.4.1}
-
-:::info[**Role of Comultiplication in Fault Tolerance**]
-:::
-
-The comultiplication $\delta$ provides the structural capacity for higher-order meta-verification across the pre-geometric substrate. By duplicating the freshly computed syndrome $\sigma_G$, the operator constructs a nested configuration $((\sigma, \sigma_G), \sigma_G)$ where observation itself becomes the explicit subject of scrutiny. The resulting hierarchical structure allows the system to treat the output of the first diagnostic pass as the input context for a second, higher-level layer of checks, thereby enhancing fault tolerance by detecting potential corruptions in the observational process itself. Physically, this corresponds to the operational principle of "checking the checker," aligning with the **Stabilizer Isomorphism** <Ref id="3.5.2" label="§3.5.2" /> where meta-syndromes flag errors occurring within primary syndrome computations.
-
-In a fault-tolerant physical system, it is insufficient to compute a single, isolated syndrome layer. The $\delta$ operator resolves this limitation by generating redundant, nested copies of diagnostic data within the categorical framework. If a discrepancy arises between duplicated layers during state processing, it signals a structural fault in the awareness mechanism itself rather than an excitation in the underlying graph. This capability is essential for distinguishing between physical excitations, which demand dynamical resolution by update operators, and measurement errors, which require no physical modification.
-
-This meta-checking capability establishes the foundation for physical robustness in concurrent and parallel environments, preventing the unchecked propagation of diagnostic errors across the spatial network. By structuring diagnostic data into a comonadic hierarchy, $\delta$ previews phase-transition-like responses in the global evolution operator $\mathcal{U}$. It guarantees that as self-observation scales to arbitrary depth, the system maintains multi-layered operational stability, allowing high-level checks to audit low-level dynamics without violating background independence.
-
-### 4.3.4.2 Diagram: Meta-Check {#4.3.4.2}
+### 4.3.4.1 Diagram: Meta-Check {#4.3.4.1}
 
 :::note[**Visualization of the Duplication of Diagnostic Data via Recursive Verification**]
 :::
@@ -1909,6 +1898,17 @@ This meta-checking capability establishes the foundation for physical robustness
                  Context Check the Check
 ```
 
+### 4.3.4.2 Commentary: Mechanism of Higher-Order Verification {#4.3.4.2}
+
+:::info[**Role of Comultiplication in Fault Tolerance**]
+:::
+
+The comultiplication $\delta$ provides the structural capacity for higher-order meta-verification across the pre-geometric substrate. By duplicating the freshly computed syndrome $\sigma_G$, the operator constructs a nested configuration $((\sigma, \sigma_G), \sigma_G)$ where observation itself becomes the explicit subject of scrutiny. The resulting hierarchical structure allows the system to treat the output of the first diagnostic pass as the input context for a second, higher-level layer of checks, thereby enhancing fault tolerance by detecting potential corruptions in the observational process itself. Physically, this corresponds to the operational principle of "checking the checker," aligning with the **Stabilizer Isomorphism** <Ref id="3.5.2" label="§3.5.2" /> where meta-syndromes flag errors occurring within primary syndrome computations.
+
+In a fault-tolerant physical system, it is insufficient to compute a single, isolated syndrome layer. The $\delta$ operator resolves this limitation by generating redundant, nested copies of diagnostic data within the categorical framework. If a discrepancy arises between duplicated layers during state processing, it signals a structural fault in the awareness mechanism itself rather than an excitation in the underlying graph. This capability is essential for distinguishing between physical excitations, which demand dynamical resolution by update operators, and measurement errors, which require no physical modification.
+
+This meta-checking capability establishes the foundation for physical robustness in concurrent and parallel environments, preventing the unchecked propagation of diagnostic errors across the spatial network. By structuring diagnostic data into a comonadic hierarchy, $\delta$ previews phase-transition-like responses in the global evolution operator $\mathcal{U}$. It guarantees that as self-observation scales to arbitrary depth, the system maintains multi-layered operational stability, allowing high-level checks to audit low-level dynamics without violating background independence.
+
 ---
 
 ### 4.3.5 Theorem: Awareness Comonad {#4.3.5}
@@ -1930,29 +1930,29 @@ The proof proceeds via Direct Construction, proving that the self-observation an
 │
 ├── 4.3.6 Lemma: Functoriality of Awareness
 │   ├── 4.3.6.1 Proof: Functoriality of Awareness
-│   ├── 4.3.6.2 Commentary: Structural Integrity
-│   └── 4.3.6.3 Validation: Lean 4 Core
+│   ├── 4.3.6.2 Validation: Lean 4 Core
+│   └── 4.3.6.3 Commentary: Structural Integrity
 │
 ├── 4.3.7 Lemma: Naturality of Transformations
 │   ├── 4.3.7.1 Proof: Naturality of Transformations
-│   ├── 4.3.7.2 Commentary: Diagnostic Consistency
-│   └── 4.3.7.3 Validation: Lean 4 Core
+│   ├── 4.3.7.2 Validation: Lean 4 Core
+│   └── 4.3.7.3 Commentary: Diagnostic Consistency
 │
 ├── 4.3.8 Lemma: Axiom Satisfaction
 │   ├── 4.3.8.1 Proof: Axiom Satisfaction
-│   ├── 4.3.8.2 Commentary: Axiomatic Implications
+│   ├── 4.3.8.2 Validation: Lean 4 Core
 │   ├── 4.3.8.3 Diagram: Associativity of Awareness
-│   └── 4.3.8.4 Validation: Lean 4 Core
+│   └── 4.3.8.4 Commentary: Axiomatic Implications
 │
 ├── 4.3.9 Lemma: Algebraic Rigidity of the Annotation Map
 │   ├── 4.3.9.1 Proof: Algebraic Rigidity of the Annotation Map
-│   ├── 4.3.9.2 Commentary: Eliminating Diagnostic Hallucinations
-│   └── 4.3.9.3 Validation: Lean 4 Core
+│   ├── 4.3.9.2 Validation: Lean 4 Core
+│   └── 4.3.9.3 Commentary: Eliminating Diagnostic Hallucinations
 │
 ├── 4.3.10 Lemma: Comonadic Pauli Frame Tracking
 │   ├── 4.3.10.1 Proof: Comonadic Pauli Frame Tracking
-│   ├── 4.3.10.2 Commentary: Phase Alignment
-│   └── 4.3.10.3 Validation: Lean 4 Core
+│   ├── 4.3.10.2 Validation: Lean 4 Core
+│   └── 4.3.10.3 Commentary: Phase Alignment
 │
 └── 4.3.11 Proof: Awareness Comonad
     ├── 4.3.11.1 Calculation: Simulation Verification
@@ -2013,16 +2013,7 @@ Equality holds for every element of the source fiber and the base transitions ag
 
 Q.E.D.
 
-### 4.3.6.2 Commentary: Structural Integrity {#4.3.6.2}
-
-:::info[**Implications of Functoriality for Self-Diagnosis**]
-:::
-
-The verification of functoriality ensures that the adjunction of observational data does not disrupt the underlying categorical structure. Identity preservation guarantees that a "null operation" on the physical state corresponds to a null operation on the diagnostic state: the system does not hallucinate changes when nothing has happened. Composition preservation (proven via induction for nested structures) ensures that sequential transformations can be diagnosed either step-by-step or as a single composite action without contradiction.
-
-This coherence is essential for the stability of the self-diagnostic mechanism over time, particularly when recursive checks ($\delta$) create deeply nested annotation structures. Physically, this property is analogous to the universe's state transformations carrying forward diagnostic histories unaltered, enabling the observational enrichment to propagate consistently without distortion. The exhaustive check, including generalization to nested annotations by induction on depth, positions the functor as a seamless integrator with the morphisms of $\mathbf{AnnCG}$, paving the way for the comonad's fault-tolerant properties. It ensures that the act of observing the universe does not break the logic of how the universe evolves.
-
-### 4.3.6.3 Type-Theoretic Validation via Lean 4 Core {#4.3.6.3}
+### 4.3.6.2 Type-Theoretic Validation via Lean 4 Core {#4.3.6.2}
 
 :::note[**Lean 4 Encoding of Functoriality of Awareness via Diagnostic Transport Laws**]
 :::
@@ -2087,6 +2078,15 @@ end QBD.Ch04
 
 The machine-checked proofs confirm that diagnostic transport respects identity and composition via binary XOR cancellation, ensuring that the awareness lift satisfies both functorial laws identically. Physical decoding algorithms remain outside this algebraic endofunctor module. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the functoriality claims of **Functoriality of Awareness** <Ref id="4.3.6" label="§4.3.6" />.
 
+### 4.3.6.3 Commentary: Structural Integrity {#4.3.6.3}
+
+:::info[**Implications of Functoriality for Self-Diagnosis**]
+:::
+
+The verification of functoriality ensures that the adjunction of observational data does not disrupt the underlying categorical structure. Identity preservation guarantees that a "null operation" on the physical state corresponds to a null operation on the diagnostic state: the system does not hallucinate changes when nothing has happened. Composition preservation (proven via induction for nested structures) ensures that sequential transformations can be diagnosed either step-by-step or as a single composite action without contradiction.
+
+This coherence is essential for the stability of the self-diagnostic mechanism over time, particularly when recursive checks ($\delta$) create deeply nested annotation structures. Physically, this property is analogous to the universe's state transformations carrying forward diagnostic histories unaltered, enabling the observational enrichment to propagate consistently without distortion. The exhaustive check, including generalization to nested annotations by induction on depth, positions the functor as a seamless integrator with the morphisms of $\mathbf{AnnCG}$, paving the way for the comonad's fault-tolerant properties. It ensures that the act of observing the universe does not break the logic of how the universe evolves.
+
 ---
 
 ### 4.3.7 Lemma: Naturality of Transformations {#4.3.7}
@@ -2144,16 +2144,7 @@ The base transitions again agree. Thus both naturality squares commute (**Natura
 
 Q.E.D.
 
-### 4.3.7.2 Commentary: Diagnostic Consistency {#4.3.7.2}
-
-:::info[**Physical Meaning of Commutative Squares**]
-:::
-
-Naturality compares two routes through the same graph-changing square. Projecting before transport must agree with transporting the projected field, and duplicating before transport must agree with transporting each copy after duplication. The second equality requires the same endpoint displacement to act on both annotation fields. Transporting only one copy would leave the other copy tied to the old graph and would fail the displayed equality.
-
-The proof checks component values rather than relying on a diagram alone. Each component carries a specified graph label and annotation field, so equality has an explicit coordinate meaning. The comparison is an algebraic law of the chosen diagnostic lift. It supplies no probability of an observed syndrome and no statement about coherent control or physical error recovery; those require additional state and dynamics definitions.
-
-### 4.3.7.3 Type-Theoretic Validation via Lean 4 Core {#4.3.7.3}
+### 4.3.7.2 Type-Theoretic Validation via Lean 4 Core {#4.3.7.2}
 
 :::note[**Lean 4 Encoding of Naturality of Transformations via Projection and Duplication Commutation**]
 :::
@@ -2189,6 +2180,15 @@ end QBD.Ch04
 **Verification Summary:**
 
 The machine-checked proofs confirm that both context extraction and meta-check duplication commute strictly with the awareness lift on all morphisms, establishing naturality of the counit and comultiplication. Dynamical selection rules remain outside this categorical module. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the naturality claims of **Naturality of Transformations** <Ref id="4.3.7" label="§4.3.7" />.
+
+### 4.3.7.3 Commentary: Diagnostic Consistency {#4.3.7.3}
+
+:::info[**Physical Meaning of Commutative Squares**]
+:::
+
+Naturality compares two routes through the same graph-changing square. Projecting before transport must agree with transporting the projected field, and duplicating before transport must agree with transporting each copy after duplication. The second equality requires the same endpoint displacement to act on both annotation fields. Transporting only one copy would leave the other copy tied to the old graph and would fail the displayed equality.
+
+The proof checks component values rather than relying on a diagram alone. Each component carries a specified graph label and annotation field, so equality has an explicit coordinate meaning. The comparison is an algebraic law of the chosen diagnostic lift. It supplies no probability of an observed syndrome and no statement about coherent control or physical error recovery; those require additional state and dynamics definitions.
 
 ---
 
@@ -2240,39 +2240,7 @@ Each base transition is identity. The equalities establish all three laws (**Axi
 
 Q.E.D.
 
-### 4.3.8.2 Commentary: Axiomatic Implications {#4.3.8.2}
-
-:::info[**Physical Interpretation of the Comonad Laws**]
-:::
-
-The two counit identities remove different copies of the duplicated context, matching the dual comonad coherence laws of standard category theory <Cite id="A.69" label="(Mac Lane, 1971)" /> and comonadic context-dependent computation <Cite id="A.103" label="(Uustalu & Vene, 2008)" />. Both routes return the original annotated object because duplication places the same field in the required positions. Coassociativity compares two orders of duplicating again; the resulting nested tuples have the same entries in the same positions after the prescribed association of the product structure.
-
-These laws describe bookkeeping of stored diagnostic context. Their validity depends on the explicit projection and duplication maps, while naturality additionally checks graph-changing transport. A fixed-snapshot tuple calculation would establish only the former component laws. Presenting both checks makes clear what has been certified and prevents a categorical identity from being interpreted as a proof that a microscopic particle sector has already acquired a physical quantum representation.
-
-### 4.3.8.3 Diagram: Associativity of Awareness {#4.3.8.3}
-
-:::note[**Visual Representation of the Commutative Diagram via Comonadic Associativity**]
-:::
-
-```text
-      ------------------------------
-      (Checking the check vs. Checking the state first)
-
-      Start: R(G) -------- \delta -------> R^2(G)
-      (Annotation)                       (Meta-Check)
-           |                                  |
-           | \delta                           | 
-           |                                  | 
-           v                                  v
-        R^2(G) ------- \delta ---------> R^3(G)
-      (Meta-Check)                       (Meta-Meta-Check)
-
-      PATH 1 (Down-Right): Duplicate, then Duplicate Inner.
-      PATH 2 (Right-Down): Duplicate, then Duplicate Outer.
-      RESULT: The square commutes. Diagnosis is consistent depth-wise.
-```
-
-### 4.3.8.4 Type-Theoretic Validation via Lean 4 Core {#4.3.8.4}
+### 4.3.8.2 Type-Theoretic Validation via Lean 4 Core {#4.3.8.2}
 
 :::note[**Lean 4 Encoding of Comonad Axiom Satisfaction via Counit and Coassociativity Identities**]
 :::
@@ -2312,6 +2280,38 @@ end QBD.Ch04
 **Verification Summary:**
 
 The machine-checked proofs confirm that context extraction and meta-check duplication satisfy both counit identities and coassociativity across all annotated states. Uniqueness of the diagnostic shift map is verified separately in the rigidity module. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the comonad laws of **Axiom Satisfaction** <Ref id="4.3.8" label="§4.3.8" />.
+
+### 4.3.8.3 Diagram: Associativity of Awareness {#4.3.8.3}
+
+:::note[**Visual Representation of the Commutative Diagram via Comonadic Associativity**]
+:::
+
+```text
+      ------------------------------
+      (Checking the check vs. Checking the state first)
+
+      Start: R(G) -------- \delta -------> R^2(G)
+      (Annotation)                       (Meta-Check)
+           |                                  |
+           | \delta                           | 
+           |                                  | 
+           v                                  v
+        R^2(G) ------- \delta ---------> R^3(G)
+      (Meta-Check)                       (Meta-Meta-Check)
+
+      PATH 1 (Down-Right): Duplicate, then Duplicate Inner.
+      PATH 2 (Right-Down): Duplicate, then Duplicate Outer.
+      RESULT: The square commutes. Diagnosis is consistent depth-wise.
+```
+
+### 4.3.8.4 Commentary: Axiomatic Implications {#4.3.8.4}
+
+:::info[**Physical Interpretation of the Comonad Laws**]
+:::
+
+The two counit identities remove different copies of the duplicated context, matching the dual comonad coherence laws of standard category theory <Cite id="A.69" label="(Mac Lane, 1971)" /> and comonadic context-dependent computation <Cite id="A.103" label="(Uustalu & Vene, 2008)" />. Both routes return the original annotated object because duplication places the same field in the required positions. Coassociativity compares two orders of duplicating again; the resulting nested tuples have the same entries in the same positions after the prescribed association of the product structure.
+
+These laws describe bookkeeping of stored diagnostic context. Their validity depends on the explicit projection and duplication maps, while naturality additionally checks graph-changing transport. A fixed-snapshot tuple calculation would establish only the former component laws. Presenting both checks makes clear what has been certified and prevents a categorical identity from being interpreted as a proof that a microscopic particle sector has already acquired a physical quantum representation.
 
 ---
 
@@ -2441,16 +2441,7 @@ $$
 
 Q.E.D.
 
-### 4.3.9.2 Commentary: Eliminating Diagnostic Hallucinations {#4.3.9.2}
-
-:::info[**Deterministic Restriction of Diagnostic Metadata via Pauli Frame Rigidity in the Awareness Layer**]
-:::
-
-Affine uniqueness is conditional on the specified family of annotation maps and on preserving the observation relation. Once a map has the stipulated affine dependence on the stored field, substituting a faithful field into that relation determines its displacement. The endpoint observation difference then supplies the required coefficient. Uniqueness is established inside that family, with its domain and preservation equation held fixed.
-
-Other maps in a larger annotated category need not preserve faithfulness or be affine. The result does not exclude them merely because the chosen physical diagnostic states satisfy an incidence relation. Separating ambient maps from the selected admissible transport is necessary for a valid rigidity statement. It permits the concrete transport to be used in the awareness construction while keeping the assumptions behind its conditional uniqueness visible.
-
-### 4.3.9.3 Type-Theoretic Validation via Lean 4 Core {#4.3.9.3}
+### 4.3.9.2 Type-Theoretic Validation via Lean 4 Core {#4.3.9.2}
 
 :::note[**Lean 4 Encoding of Algebraic Rigidity via Binary Affine Shift Uniqueness**]
 :::
@@ -2502,6 +2493,15 @@ end QBD.Ch04
 **Verification Summary:**
 
 The machine-checked proofs establish that every binary-XOR affine diagnostic map is uniquely fixed by its zero-vector offset and acts as an involution under repeated transport, ruling out ambiguous frame shifts. Stochastic annotation noise remains outside this deterministic algebraic check. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the rigidity claims of **Algebraic Rigidity of the Annotation Map** <Ref id="4.3.9" label="§4.3.9" />.
+
+### 4.3.9.3 Commentary: Eliminating Diagnostic Hallucinations {#4.3.9.3}
+
+:::info[**Deterministic Restriction of Diagnostic Metadata via Pauli Frame Rigidity in the Awareness Layer**]
+:::
+
+Affine uniqueness is conditional on the specified family of annotation maps and on preserving the observation relation. Once a map has the stipulated affine dependence on the stored field, substituting a faithful field into that relation determines its displacement. The endpoint observation difference then supplies the required coefficient. Uniqueness is established inside that family, with its domain and preservation equation held fixed.
+
+Other maps in a larger annotated category need not preserve faithfulness or be affine. The result does not exclude them merely because the chosen physical diagnostic states satisfy an incidence relation. Separating ambient maps from the selected admissible transport is necessary for a valid rigidity statement. It permits the concrete transport to be used in the awareness construction while keeping the assumptions behind its conditional uniqueness visible.
 
 ---
 
@@ -2556,16 +2556,7 @@ Therefore $R_T(f,k)(a,s_X)=(k(a),s_Y)$, the freshly observed target state (**Com
 
 Q.E.D.
 
-### 4.3.10.2 Commentary: Phase Alignment {#4.3.10.2}
-
-:::info[**Coherence Preservation of the Protected Codespace under Active Geometric Updates**]
-:::
-
-Faithfulness means that the stored field agrees with the occupancy observation of its current graph. After a transition, adding the old-to-new observation difference turns the old faithful field into the new observation. The old observation occurs twice and cancels in the binary field. This calculation is local to each ordered triple and component, so the global equality follows without selecting only currently active proposal sites.
-
-The argument proves preservation of the stated diagnostic relation by the chosen lift. It does not say that every stored field is faithful or that a graph-changing transition can be implemented by a physical quantum measurement. Unfaithful annotations remain legitimate ambient mathematical objects. The distinction allows naturality and the comonad laws to be checked on the full product category while identifying the faithful diagnostic subfamily explicitly.
-
-### 4.3.10.3 Type-Theoretic Validation via Lean 4 Core {#4.3.10.3}
+### 4.3.10.2 Type-Theoretic Validation via Lean 4 Core {#4.3.10.2}
 
 :::note[**Lean 4 Encoding of Comonadic Pauli Frame Tracking via Exact Observation Transport**]
 :::
@@ -2597,6 +2588,15 @@ end QBD.Ch04
 **Verification Summary:**
 
 The machine-checked proof confirms that transporting the faithful initial parity observation across any graph transition reproduces the updated graph observation identically, certifying exact Pauli-frame tracking. Physical noise channels remain outside this deterministic tracking module. The Lean 4 kernel accepts the closed proof term using only standard axioms, certifying the tracking claim of **Comonadic Pauli Frame Tracking** <Ref id="4.3.10" label="§4.3.10" />.
+
+### 4.3.10.3 Commentary: Phase Alignment {#4.3.10.3}
+
+:::info[**Coherence Preservation of the Protected Codespace under Active Geometric Updates**]
+:::
+
+Faithfulness means that the stored field agrees with the occupancy observation of its current graph. After a transition, adding the old-to-new observation difference turns the old faithful field into the new observation. The old observation occurs twice and cancels in the binary field. This calculation is local to each ordered triple and component, so the global equality follows without selecting only currently active proposal sites.
+
+The argument proves preservation of the stated diagnostic relation by the chosen lift. It does not say that every stored field is faithful or that a graph-changing transition can be implemented by a physical quantum measurement. Unfaithful annotations remain legitimate ambient mathematical objects. The distinction allows naturality and the comonad laws to be checked on the full product category while identifying the faithful diagnostic subfamily explicitly.
 
 ---
 
@@ -2777,35 +2777,35 @@ The proof proceeds by direct construction, establishing the five constitutive sc
 │
 ├── 4.4.2 Lemma: Information Modulus & Prior Uniqueness
 │   ├── 4.4.2.1 Proof: Information Modulus & Prior Uniqueness
-│   ├── 4.4.2.2 Commentary: Probability is Fundamental
-│   └── 4.4.2.3 Validation: Lean 4 and Mathlib
+│   ├── 4.4.2.2 Validation: Lean 4 and Mathlib
+│   └── 4.4.2.3 Commentary: Probability is Fundamental
 │
 ├── 4.4.3 Lemma: Entropy of Closure
 │   ├── 4.4.3.1 Proof: Entropy of Closure
-│   ├── 4.4.3.2 Commentary: Relational Entropy
-│   ├── 4.4.3.3 Calculation: Information Foundations & Cancellation
-│   └── 4.4.3.4 Validation: Lean 4 and Mathlib
+│   ├── 4.4.3.2 Calculation: Information Foundations & Cancellation
+│   ├── 4.4.3.3 Validation: Lean 4 and Mathlib
+│   └── 4.4.3.4 Commentary: Relational Entropy
 │
 ├── 4.4.4 Lemma: Dimensional Equipartition
 │   ├── 4.4.4.1 Proof: Dimensional Equipartition
-│   ├── 4.4.4.2 Commentary: Dimensional Degrees
-│   └── 4.4.4.3 Validation: Lean 4 and Mathlib
+│   ├── 4.4.4.2 Validation: Lean 4 and Mathlib
+│   └── 4.4.4.3 Commentary: Dimensional Degrees
 │
 ├── 4.4.5 Lemma: Geometric Self-Energy
 │   ├── 4.4.5.1 Proof: Geometric Self-Energy
-│   ├── 4.4.5.2 Commentary: Tax on Structure
-│   └── 4.4.5.3 Validation: Lean 4 and Mathlib
+│   ├── 4.4.5.2 Validation: Lean 4 and Mathlib
+│   └── 4.4.5.3 Commentary: Tax on Structure
 │
 ├── 4.4.6 Lemma: Catalysis Coefficient
 │   ├── 4.4.6.1 Proof: Catalysis Coefficient
-│   ├── 4.4.6.2 Commentary: Entropic Pressure
-│   └── 4.4.6.3 Validation: Lean 4 and Mathlib
+│   ├── 4.4.6.2 Validation: Lean 4 and Mathlib
+│   └── 4.4.6.3 Commentary: Entropic Pressure
 │
 ├── 4.4.7 Lemma: Friction Coefficient
 │   ├── 4.4.7.1 Proof: Friction Coefficient
 │   ├── 4.4.7.2 Calculation: Friction Damping
-│   ├── 4.4.7.3 Commentary: Viscosity of Space
-│   └── 4.4.7.4 Validation: Lean 4 and Mathlib
+│   ├── 4.4.7.3 Validation: Lean 4 and Mathlib
+│   └── 4.4.7.4 Commentary: Viscosity of Space
 │
 └── 4.4.8 Proof: Information-Theoretic Foundations
     └── 4.4.8.1 Validation: Lean 4 and Mathlib
@@ -2916,20 +2916,7 @@ $$
 
 Q.E.D.
 
-### 4.4.2.2 Commentary: Probability is Fundamental {#4.4.2.2}
-
-:::info[**Physical Interpretation: Probability is Fundamental, Temperature is Not**]
-:::
-
-In traditional statistical mechanics, temperature is conceptualized as the kinetic energy of particles moving within a continuous spatial background. In quantum braid dynamics, this continuous intuition is replaced by an information-theoretic foundation grounded in maximum-entropy inference <Cite id="A.53" label="(Jaynes, 1957)" />. The relational substrate contains no pre-existing continuous space, no material particles in the vacuum, and no thermal reservoir. 
-
-Temperature functions exclusively as a base-conversion modulus $\beta_c = \ln 2$ relating bits to nats. In any ground-state relational rewrite where internal energy changes vanish ($\Delta U = 0$), temperature cancels identically from the transition probabilities. The universe operates on discrete combinatorial probabilities: unconstrained cycle closure occurs with certainty ($P_{\mathrm{base}} = 1.0$), while candidate cycle preservation follows an unbiased Bernoulli prior ($Q_{\mathrm{base}} = 0.5$). 
-
-This removes any dependence on a fictitious "vacuum heat bath" and directly addresses macroscopic thermal-decoherence critiques of entropic gravity <Cite id="A.57" label="(Kobakhidze, 2011)" />. Because the purely entropic baseline operates strictly through discrete combinatorial probabilities without coupling to an ambient thermal reservoir at an Unruh or Gibbons-Hawking temperature, no bath-induced thermal decoherence enters the baseline transition ratios.
-
-The cancellation concerns the auxiliary temperature in the specified purely entropic baseline. A nonzero bare energy change would leave an additional ratio of energy to temperature, so this calculation should not be extended to arbitrary physical energy costs or driven thermal protocols. Likewise, retaining an abstract record of deleted edges is not by itself a calculation of heat production: a thermodynamic claim about dissipation requires a physical memory model and an accounting of the relevant system and environment.
-
-### 4.4.2.3 Type-Theoretic Validation via Lean 4 and Mathlib {#4.4.2.3}
+### 4.4.2.2 Type-Theoretic Validation via Lean 4 and Mathlib {#4.4.2.2}
 
 :::note[**Lean 4 Encoding of Information Modulus and Prior Uniqueness via Real Entropy Maximization**]
 :::
@@ -3002,6 +2989,19 @@ end QBDMathlib.Ch04
 **Verification Summary:**
 
 The machine-checked proofs confirm the bit-to-nat information modulus, establish uniqueness of the uniform binary maximum-entropy prior under permutation invariance, and verify exact temperature cancellation in degenerate Gibbs weights. Non-extensive entropy models remain outside this real-analysis module. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying the foundational claims of **Information Modulus & Prior Uniqueness** <Ref id="4.4.2" label="§4.4.2" />.
+
+### 4.4.2.3 Commentary: Probability is Fundamental {#4.4.2.3}
+
+:::info[**Physical Interpretation: Probability is Fundamental, Temperature is Not**]
+:::
+
+In traditional statistical mechanics, temperature is conceptualized as the kinetic energy of particles moving within a continuous spatial background. In quantum braid dynamics, this continuous intuition is replaced by an information-theoretic foundation grounded in maximum-entropy inference <Cite id="A.53" label="(Jaynes, 1957)" />. The relational substrate contains no pre-existing continuous space, no material particles in the vacuum, and no thermal reservoir. 
+
+Temperature functions exclusively as a base-conversion modulus $\beta_c = \ln 2$ relating bits to nats. In any ground-state relational rewrite where internal energy changes vanish ($\Delta U = 0$), temperature cancels identically from the transition probabilities. The universe operates on discrete combinatorial probabilities: unconstrained cycle closure occurs with certainty ($P_{\mathrm{base}} = 1.0$), while candidate cycle preservation follows an unbiased Bernoulli prior ($Q_{\mathrm{base}} = 0.5$). 
+
+This removes any dependence on a fictitious "vacuum heat bath" and directly addresses macroscopic thermal-decoherence critiques of entropic gravity <Cite id="A.57" label="(Kobakhidze, 2011)" />. Because the purely entropic baseline operates strictly through discrete combinatorial probabilities without coupling to an ambient thermal reservoir at an Unruh or Gibbons-Hawking temperature, no bath-induced thermal decoherence enters the baseline transition ratios.
+
+The cancellation concerns the auxiliary temperature in the specified purely entropic baseline. A nonzero bare energy change would leave an additional ratio of energy to temperature, so this calculation should not be extended to arbitrary physical energy costs or driven thermal protocols. Likewise, retaining an abstract record of deleted edges is not by itself a calculation of heat production: a thermodynamic claim about dissipation requires a physical memory model and an accounting of the relevant system and environment.
 
 ---
 
@@ -3078,18 +3078,7 @@ $$
 
 Q.E.D.
 
-### 4.4.3.2 Commentary: Relational Entropy {#4.4.3.2}
-
-:::info[**Thermodynamic Driving Force of Relational Loop Closure in Causal Dynamics**]
-:::
-
-Relational entropy quantifies the thermodynamic information gain associated with cycle closure across the pre-geometric causal graph. Closing a directed **3-cycle** transforms open, unconstrained path sequences into a localized, bound state of causal flux. This topological transition releases a discrete quantity of entropic pressure, precisely evaluated as $\Delta S_{\mathrm{close}} = \ln 2$ nats, establishing the microscopic information floor for spatial area creation across the network.
-
-This entropy of closure provides the thermodynamic driving force for spatial geometry emergence, structural stability, and curvature localization. By favoring configurations that maximize local relational entropy, the system naturally drives graph rewrites toward cycle formation. Relational loop closure acts as an entropic engine that binds discrete topological vertices into stable, low-dimensional spatial patches, establishing the pre-geometric origin of metric connectivity.
-
-The doubling is an exact count of simple paths with distinct endpoints in the isolated induced triad: three before closure and six afterward. It is not a count of every path in the surrounding graph, whose external connections can change additional routes. Identifying this local relational path-count entropy with a thermodynamic entropy or a physical transition-state degeneracy is a separate modeling step. The count itself requires neither a bath temperature nor a claim that the two graph configurations are equally likely microstates.
-
-### 4.4.3.3 Calculation: Information Foundations & Cancellation {#4.4.3.3}
+### 4.4.3.2 Calculation: Information Foundations & Cancellation {#4.4.3.2}
 
 :::note[**Computational Verification of Maximum Entropy, Temperature Cancellation, and Relational Loop Closure via Numerical Sweep**]
 :::
@@ -3251,7 +3240,7 @@ Protocol 3: Local Entropy Gain from Relational Loop Closure
 **Conclusion:**
 The computational output formally confirms all three foundational pillars: (1) maximum entropy on $\{0, 1\}$ evaluates identically to $1\text{ bit} = \ln 2\text{ nats}$; (2) ground-state acceptance rates evaluate identically to $P_{\mathrm{add}} = 1.0$ and $Q_{\mathrm{del}} = 0.5$ across all temperatures $10^{-4} \le T \le 10^4$, confirming temperature cancellation; and (3) distinct-endpoint simple directed path counting on the isolated triad doubles from $3$ to $6$ paths ($S_{\mathrm{pre}} = \ln 3$, $S_{\mathrm{post}} = \ln 6$), yielding an exact relational entropy gain of $\Delta S_{\mathrm{close}} = \ln 2\text{ nats}$.
 
-### 4.4.3.4 Type-Theoretic Validation via Lean 4 and Mathlib {#4.4.3.4}
+### 4.4.3.3 Type-Theoretic Validation via Lean 4 and Mathlib {#4.4.3.3}
 
 :::note[**Lean 4 Encoding of Entropy of Closure via Real Logarithmic Path-Count Evaluation**]
 :::
@@ -3284,6 +3273,17 @@ end QBDMathlib.Ch04
 **Verification Summary:**
 
 The machine-checked proof combines the Core closure path counts with real logarithmic identities to certify the exact entropy of elementary triangle closure. Continuum entropy densities remain outside this local calculation. The Lean 4 and Mathlib kernel accepts the closed proof term using only standard axioms, certifying the entropy claim of **Entropy of Closure** <Ref id="4.4.3" label="§4.4.3" />.
+
+### 4.4.3.4 Commentary: Relational Entropy {#4.4.3.4}
+
+:::info[**Thermodynamic Driving Force of Relational Loop Closure in Causal Dynamics**]
+:::
+
+Relational entropy quantifies the thermodynamic information gain associated with cycle closure across the pre-geometric causal graph. Closing a directed **3-cycle** transforms open, unconstrained path sequences into a localized, bound state of causal flux. This topological transition releases a discrete quantity of entropic pressure, precisely evaluated as $\Delta S_{\mathrm{close}} = \ln 2$ nats, establishing the microscopic information floor for spatial area creation across the network.
+
+This entropy of closure provides the thermodynamic driving force for spatial geometry emergence, structural stability, and curvature localization. By favoring configurations that maximize local relational entropy, the system naturally drives graph rewrites toward cycle formation. Relational loop closure acts as an entropic engine that binds discrete topological vertices into stable, low-dimensional spatial patches, establishing the pre-geometric origin of metric connectivity.
+
+The doubling is an exact count of simple paths with distinct endpoints in the isolated induced triad: three before closure and six afterward. It is not a count of every path in the surrounding graph, whose external connections can change additional routes. Identifying this local relational path-count entropy with a thermodynamic entropy or a physical transition-state degeneracy is a separate modeling step. The count itself requires neither a bath temperature nor a claim that the two graph configurations are equally likely microstates.
 
 ---
 
@@ -3333,16 +3333,7 @@ This is the conditional channel scale (**Dimensional Equipartition** <Ref id="4.
 
 Q.E.D.
 
-### 4.4.4.2 Commentary: Dimensional Degrees {#4.4.4.2}
-
-:::info[**Role of Discrete Incident Port Equipartition in Regulating Topological Energy Scales**]
-:::
-
-Equal allocation specifies how a chosen total loop energy is divided among the three channels. Once the total is measured as one binary closure bit, the stated convention gives the channel scale by division. The calculation does not derive equal allocation from the mere existence of three channels, nor does it establish a physical energy unit from graph adjacency without an additional identification.
-
-This distinction allows the constitutive reference to remain useful without treating it as a theorem of topology alone. In applications, an energy scale can multiply the dimensionless value, and a different allocation law would give different channel values. The present proof establishes exactly what follows from the declared symmetric allocation. Claims about suppression of nucleation or concentration of physical energy require the dynamics that couple that channel coordinate to transition rates and observables.
-
-### 4.4.4.3 Type-Theoretic Validation via Lean 4 and Mathlib {#4.4.4.3}
+### 4.4.4.2 Type-Theoretic Validation via Lean 4 and Mathlib {#4.4.4.2}
 
 :::note[**Lean 4 Encoding of Dimensional Equipartition via Real Channel Energy Division**]
 :::
@@ -3376,6 +3367,15 @@ end QBDMathlib.Ch04
 **Verification Summary:**
 
 The machine-checked proof confirms that symmetric equipartition across the three edges of a geometric quantum assigns each channel exactly one third of the information modulus. Higher-dimensional simplex generalizations remain outside this identity. The Lean 4 and Mathlib kernel accepts the closed proof term using only standard axioms, certifying the equipartition claim of **Dimensional Equipartition** <Ref id="4.4.4" label="§4.4.4" />.
+
+### 4.4.4.3 Commentary: Dimensional Degrees {#4.4.4.3}
+
+:::info[**Role of Discrete Incident Port Equipartition in Regulating Topological Energy Scales**]
+:::
+
+Equal allocation specifies how a chosen total loop energy is divided among the three channels. Once the total is measured as one binary closure bit, the stated convention gives the channel scale by division. The calculation does not derive equal allocation from the mere existence of three channels, nor does it establish a physical energy unit from graph adjacency without an additional identification.
+
+This distinction allows the constitutive reference to remain useful without treating it as a theorem of topology alone. In applications, an energy scale can multiply the dimensionless value, and a different allocation law would give different channel values. The present proof establishes exactly what follows from the declared symmetric allocation. Claims about suppression of nucleation or concentration of physical energy require the dynamics that couple that channel coordinate to transition rates and observables.
 
 ---
 
@@ -3413,16 +3413,7 @@ The 64 assignments are disjoint and exhaustive. Their equal masses sum to $64\cd
 
 Q.E.D.
 
-### 4.4.5.2 Commentary: Tax on Structure {#4.4.5.2}
-
-:::info[**Physical Interpretation of Simplicial Permittivity in Driven Graph Regimes**]
-:::
-
-Routing-decision channels and remaining substrate edges count different resources, and the resulting simplicial permittivity $\Lambda_0 = 2^{-6}$ is distinct from the per-channel geometric self-energy $\varepsilon_0 = \ln 2 / 3$ allocated in **Dimensional Equipartition** <Ref id="4.4.4" label="§4.4.4" />. A trivalent vertex using two incident edges in a cycle has one remaining substrate edge, since three minus two is one. The six-decision model instead stipulates two binary decisions at each of three vertices. Its independent fair law supplies the joint alignment probability. Neither the number of external edges nor the dimension of a boundary chain by itself establishes the independence of those decisions.
-
-The distinction is also important when the probability is used in dynamics. A theoretical alignment prior is a specified probability of one event under a chosen sampling model. A continuum drive assigns that event a contribution in a chosen rate equation. The unpumped reference simulations instead set the background injection to zero. Keeping those roles separate permits the exact binary counting result to be used without claiming that every physical graph has a nonzero spontaneous drive or that the six-decision law has already been derived from microscopic graph incidence alone.
-
-### 4.4.5.3 Type-Theoretic Validation via Lean 4 and Mathlib {#4.4.5.3}
+### 4.4.5.2 Type-Theoretic Validation via Lean 4 and Mathlib {#4.4.5.2}
 
 :::note[**Lean 4 Encoding of Geometric Self-Energy via Six-Port Permittivity Scale**]
 :::
@@ -3455,6 +3446,15 @@ end QBDMathlib.Ch04
 **Verification Summary:**
 
 The machine-checked proof links the Core six-port triad count and boundary closure to the exact real self-energy value $(1/2)^6$. Empirical unit conversions remain outside this dimensionless certificate. The Lean 4 and Mathlib kernel accepts the closed proof term using only standard axioms, certifying the self-energy claim of **Geometric Self-Energy** <Ref id="4.4.5" label="§4.4.5" />.
+
+### 4.4.5.3 Commentary: Tax on Structure {#4.4.5.3}
+
+:::info[**Physical Interpretation of Simplicial Permittivity in Driven Graph Regimes**]
+:::
+
+Routing-decision channels and remaining substrate edges count different resources, and the resulting simplicial permittivity $\Lambda_0 = 2^{-6}$ is distinct from the per-channel geometric self-energy $\varepsilon_0 = \ln 2 / 3$ allocated in **Dimensional Equipartition** <Ref id="4.4.4" label="§4.4.4" />. A trivalent vertex using two incident edges in a cycle has one remaining substrate edge, since three minus two is one. The six-decision model instead stipulates two binary decisions at each of three vertices. Its independent fair law supplies the joint alignment probability. Neither the number of external edges nor the dimension of a boundary chain by itself establishes the independence of those decisions.
+
+The distinction is also important when the probability is used in dynamics. A theoretical alignment prior is a specified probability of one event under a chosen sampling model. A continuum drive assigns that event a contribution in a chosen rate equation. The unpumped reference simulations instead set the background injection to zero. Keeping those roles separate permits the exact binary counting result to be used without claiming that every physical graph has a nonzero spontaneous drive or that the six-decision law has already been derived from microscopic graph incidence alone.
 
 ---
 
@@ -3510,16 +3510,7 @@ This coefficient is unique in the stipulated family (**Catalysis Coefficient** <
 
 Q.E.D.
 
-### 4.4.6.2 Commentary: Entropic Pressure {#4.4.6.2}
-
-:::info[**Role of Markov Generator Linearity and Arrhenius Defect Relaxation in Vacuum Self-Healing**]
-:::
-
-The reference coefficient is fixed by interpolation within the selected affine catalytic family. The zero-stress factor is one and the unit-stress factor is the chosen exponential reference. These two values determine the slope because an affine function has only two coefficients. The coefficient calculation is therefore exact once the family and endpoint convention have been supplied.
-
-Linearity of a Markov generator in its test function does not force rates to be affine in stress. A stochastic rate can depend nonlinearly on a graph observable while the generator remains linear as an operator on observables. The affine stress response is consequently a constitutive choice in this construction. Its influence on cycle deletion is evaluated through the scheduler law, including damping and the conversion from a selected cycle to its uniformly selected edge, rather than through generator linearity alone.
-
-### 4.4.6.3 Type-Theoretic Validation via Lean 4 and Mathlib {#4.4.6.3}
+### 4.4.6.2 Type-Theoretic Validation via Lean 4 and Mathlib {#4.4.6.2}
 
 :::note[**Lean 4 Encoding of Catalysis Coefficient via Real Exponential Uniqueness and Positivity**]
 :::
@@ -3558,6 +3549,15 @@ end QBDMathlib.Ch04
 **Verification Summary:**
 
 The machine-checked proofs confirm that $\mathrm{e} - 1$ is the unique strictly positive real solution matching the unit-step exponential catalysis condition. Off-reference parameter regimes remain outside this constitutive identity. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying the catalysis claims of **Catalysis Coefficient** <Ref id="4.4.6" label="§4.4.6" />.
+
+### 4.4.6.3 Commentary: Entropic Pressure {#4.4.6.3}
+
+:::info[**Role of Markov Generator Linearity and Arrhenius Defect Relaxation in Vacuum Self-Healing**]
+:::
+
+The reference coefficient is fixed by interpolation within the selected affine catalytic family. The zero-stress factor is one and the unit-stress factor is the chosen exponential reference. These two values determine the slope because an affine function has only two coefficients. The coefficient calculation is therefore exact once the family and endpoint convention have been supplied.
+
+Linearity of a Markov generator in its test function does not force rates to be affine in stress. A stochastic rate can depend nonlinearly on a graph observable while the generator remains linear as an operator on observables. The affine stress response is consequently a constitutive choice in this construction. Its influence on cycle deletion is evaluated through the scheduler law, including damping and the conversion from a selected cycle to its uniformly selected edge, rather than through generator linearity alone.
 
 ---
 
@@ -3667,16 +3667,7 @@ Strict correction bound holds at 80-digit precision.
 **Conclusion:**
 The two partition sums agree at the checked precision. The strictly positive relative correction is smaller than the analytic theta-tail bound. High precision resolves that strict comparison; it validates the normalization and controlled approximation without treating the discrete peak as exactly equal to the continuum reference.
 
-### 4.4.7.3 Commentary: Viscosity of Space {#4.4.7.3}
-
-:::info[**Role of Modular S-Duality and Discrete Fiber MaxEnt in Steric Rate Damping**]
-:::
-
-The chosen friction coordinate is the continuum Gaussian reference at the specified width. The integer-lattice normalization is close to that reference but includes a strictly positive theta correction. Poisson summation evaluates the same discrete partition function in a rapidly convergent dual representation, permitting an explicit positive-tail bound. It does not erase the correction or identify a continuum density with a discrete point probability exactly.
-
-This matters whenever the coefficient is used as an exact canonical value. The continuum reference can be stipulated consistently, and the small difference from the discrete peak can be quantified independently. Either convention must then be carried through the rate equation with its stated meaning. The bound concerns the selected signed Gaussian law; a nonnegative stress distribution or another width would have a different normalization and requires its own calculation.
-
-### 4.4.7.4 Type-Theoretic Validation via Lean 4 and Mathlib {#4.4.7.4}
+### 4.4.7.3 Type-Theoretic Validation via Lean 4 and Mathlib {#4.4.7.3}
 
 :::note[**Lean 4 Encoding of Friction Coefficient via Gaussian Lattice Poisson Summation**]
 :::
@@ -3826,6 +3817,15 @@ end QBDMathlib.Ch04
 **Verification Summary:**
 
 The machine-checked proofs establish strict positivity of $1 / \sqrt{2\pi}$, certify the Gaussian lattice Poisson summation and normalization identities, and bound the discrete lattice correction explicitly. Higher-dimensional curved-lattice extensions remain outside this real-analysis module. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying the friction claims of **Friction Coefficient** <Ref id="4.4.7" label="§4.4.7" />.
+
+### 4.4.7.4 Commentary: Viscosity of Space {#4.4.7.4}
+
+:::info[**Role of Modular S-Duality and Discrete Fiber MaxEnt in Steric Rate Damping**]
+:::
+
+The chosen friction coordinate is the continuum Gaussian reference at the specified width. The integer-lattice normalization is close to that reference but includes a strictly positive theta correction. Poisson summation evaluates the same discrete partition function in a rapidly convergent dual representation, permitting an explicit positive-tail bound. It does not erase the correction or identify a continuum density with a discrete point probability exactly.
+
+This matters whenever the coefficient is used as an exact canonical value. The continuum reference can be stipulated consistently, and the small difference from the discrete peak can be quantified independently. Either convention must then be carried through the rate equation with its stated meaning. The bound concerns the selected signed Gaussian law; a nonnegative stress distribution or another width would have a different normalization and requires its own calculation.
 
 ---
 
@@ -4127,13 +4127,13 @@ The proof proceeds via Direct Construction, demonstrating that the base transiti
 │
 ├── 4.5.6 Lemma: Addition Probability
 │   ├── 4.5.6.1 Proof: Addition Probability
-│   ├── 4.5.6.2 Commentary: Generative Drive
-│   └── 4.5.6.3 Validation: Lean 4 and Mathlib
+│   ├── 4.5.6.2 Validation: Lean 4 and Mathlib
+│   └── 4.5.6.3 Commentary: Generative Drive
 │
 ├── 4.5.7 Lemma: Deletion Probability
 │   ├── 4.5.7.1 Proof: Deletion Probability
-│   ├── 4.5.7.2 Commentary: Detailed Balance
-│   └── 4.5.7.3 Validation: Lean 4 and Mathlib
+│   ├── 4.5.7.2 Validation: Lean 4 and Mathlib
+│   └── 4.5.7.3 Commentary: Detailed Balance
 │
 └── 4.5.8 Proof: Universal Constructor
     └── 4.5.8.1 Validation: Lean 4 and Mathlib
@@ -4234,18 +4234,7 @@ $$
 
 Q.E.D.
 
-### 4.5.6.2 Commentary: Generative Drive {#4.5.6.2}
-
-:::info[**Interpretation of Unitary Creation Probability in Graph Expansion**]
-:::
-
-We show that the base probability for edge creation is unity at the critical temperature. This generative drive represents the fundamental bias of the vacuum toward establishing new relations, establishing an arrow of structural growth. The cost of instantiating a new relation is exactly balanced by the entropic gain of the new configuration.
-
-Crucially, this drive is audited by the Acyclic Effective Causality (AEC) pre-check, which serves as the absolute guardian of the timeline. The pre-check rejects any proposed edge that would close a causal loop, elevating the arrow of time to a hard, logical constraint rather than a statistical average. This gatekeeping mechanism introduces a fundamental physical asymmetry: while edge additions must undergo verification to prevent retroactive paradoxes, edge deletions require no such check, creating a non-trivial directionality in the evolution of spacetime.
-
-Unity here is the saturated thermodynamic factor under the stated barrierless condition. It is not a statement that every candidate is legal, that every site is sampled or that the stress-modulated probability is one. The comparison with the channel-energy examples consumes their proposed normalizations; it does not derive the energy scales or extend saturation to arbitrary energy barriers. This distinction keeps the arithmetic acceptance result separate from the physical arguments determining the available proposals.
-
-### 4.5.6.3 Type-Theoretic Validation via Lean 4 and Mathlib {#4.5.6.3}
+### 4.5.6.2 Type-Theoretic Validation via Lean 4 and Mathlib {#4.5.6.2}
 
 :::note[**Lean 4 Encoding of Addition Probability via Exponential Stress Damping**]
 :::
@@ -4291,6 +4280,17 @@ end QBDMathlib.Ch04
 **Verification Summary:**
 
 The machine-checked proofs confirm that zero-stress addition is barrierless with probability one, verify the exponential damping baseline, and establish that addition probability lies strictly in $(0, 1]$ for all nonnegative parameters. Concurrent multi-site interference remains outside this single-candidate weight check. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying the probability bounds of **Addition Probability** <Ref id="4.5.6" label="§4.5.6" />.
+
+### 4.5.6.3 Commentary: Generative Drive {#4.5.6.3}
+
+:::info[**Interpretation of Unitary Creation Probability in Graph Expansion**]
+:::
+
+We show that the base probability for edge creation is unity at the critical temperature. This generative drive represents the fundamental bias of the vacuum toward establishing new relations, establishing an arrow of structural growth. The cost of instantiating a new relation is exactly balanced by the entropic gain of the new configuration.
+
+Crucially, this drive is audited by the Acyclic Effective Causality (AEC) pre-check, which serves as the absolute guardian of the timeline. The pre-check rejects any proposed edge that would close a causal loop, elevating the arrow of time to a hard, logical constraint rather than a statistical average. This gatekeeping mechanism introduces a fundamental physical asymmetry: while edge additions must undergo verification to prevent retroactive paradoxes, edge deletions require no such check, creating a non-trivial directionality in the evolution of spacetime.
+
+Unity here is the saturated thermodynamic factor under the stated barrierless condition. It is not a statement that every candidate is legal, that every site is sampled or that the stress-modulated probability is one. The comparison with the channel-energy examples consumes their proposed normalizations; it does not derive the energy scales or extend saturation to arbitrary energy barriers. This distinction keeps the arithmetic acceptance result separate from the physical arguments determining the available proposals.
 
 ---
 
@@ -4386,18 +4386,7 @@ $$
 
 Q.E.D.
 
-### 4.5.7.2 Commentary: Detailed Balance {#4.5.7.2}
-
-:::info[**Engine of Growth**]
-:::
-
-The fundamental asymmetry between Addition ($1.0$) and Deletion ($0.5$) constitutes the thermodynamic engine of the universe. It creates a net flow towards structure, a "pressure" to evolve. The universe builds twice as fast as it decays provided the local stress is low.
-
-Equilibrium is only reached when the friction from rising density ($\mu$) suppresses the addition rate enough to match the deletions or when catalysis ($\lambda_{cat}$) boosts the deletion rate to match the additions. This dynamic balance defines the emergent geometry. The "shape" of space is effectively the surface where these two opposing forces, the drive to connect and the drive to simplify, reach a standoff. This is why the universe is not a static crystal but a dynamic foam, constantly seething with creation and destruction even at equilibrium.
-
-The factor one half is the declared purely entropic baseline. A nonzero released energy changes the thermodynamic acceptance even at fixed critical temperature, as the explicit expression shows. Increasing graph size does not by itself send that local energy to zero; a system-size limit needs a specified energy normalization. Finally, a ratio of two acceptance factors alone is not detailed balance for a full graph transition kernel unless the forward and reverse proposal probabilities and state weights have also been accounted for.
-
-### 4.5.7.3 Type-Theoretic Validation via Lean 4 and Mathlib {#4.5.7.3}
+### 4.5.7.2 Type-Theoretic Validation via Lean 4 and Mathlib {#4.5.7.2}
 
 :::note[**Lean 4 Encoding of Deletion Probability via Catalytic Tension and Detailed Balance Ratio**]
 :::
@@ -4461,6 +4450,17 @@ end QBDMathlib.Ch04
 **Verification Summary:**
 
 The machine-checked proofs establish the baseline deletion probability, unit-interval bounds, exact catalytic deletion-to-addition ratio, and normalization of the four-outcome triangle deletion law. Shared-edge overlap between distinct triangles is resolved separately in the synchronous tick kernel. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying the deletion-law claims of **Deletion Probability** <Ref id="4.5.7" label="§4.5.7" />.
+
+### 4.5.7.3 Commentary: Detailed Balance {#4.5.7.3}
+
+:::info[**Engine of Growth**]
+:::
+
+The fundamental asymmetry between Addition ($1.0$) and Deletion ($0.5$) constitutes the thermodynamic engine of the universe. It creates a net flow towards structure, a "pressure" to evolve. The universe builds twice as fast as it decays provided the local stress is low.
+
+Equilibrium is only reached when the friction from rising density ($\mu$) suppresses the addition rate enough to match the deletions or when catalysis ($\lambda_{cat}$) boosts the deletion rate to match the additions. This dynamic balance defines the emergent geometry. The "shape" of space is effectively the surface where these two opposing forces, the drive to connect and the drive to simplify, reach a standoff. This is why the universe is not a static crystal but a dynamic foam, constantly seething with creation and destruction even at equilibrium.
+
+The factor one half is the declared purely entropic baseline. A nonzero released energy changes the thermodynamic acceptance even at fixed critical temperature, as the explicit expression shows. Increasing graph size does not by itself send that local energy to zero; a system-size limit needs a specified energy normalization. Finally, a ratio of two acceptance factors alone is not detailed balance for a full graph transition kernel unless the forward and reverse proposal probabilities and state weights have also been accounted for.
 
 ---
 
@@ -4692,37 +4692,37 @@ The proof proceeds via Direct Construction, synthesizing the local independence 
 ├── 4.6.3 Lemma: Euclidean Transition Measure
 │   ├── 4.6.3.1 Proof: Euclidean Transition Measure
 │   ├── 4.6.3.2 Calculation: Euclidean Action Integration
-│   ├── 4.6.3.3 Commentary: Thermodynamic Origin of the Modulus
-│   └── 4.6.3.4 Validation: Lean 4 and Mathlib
+│   ├── 4.6.3.3 Validation: Lean 4 and Mathlib
+│   └── 4.6.3.4 Commentary: Thermodynamic Origin of the Modulus
 │
 ├── 4.6.4 Lemma: Thermodynamic Arrow
 │   ├── 4.6.4.1 Proof: Thermodynamic Arrow
-│   ├── 4.6.4.2 Commentary: Macroscopic Irreversibility
-│   ├── 4.6.4.3 Calculation: Irreversibility Check
+│   ├── 4.6.4.2 Calculation: Irreversibility Check
+│   ├── 4.6.4.3 Validation: Lean 4 and Mathlib
 │   ├── 4.6.4.4 Diagram: Thermodynamic Arrow
-│   └── 4.6.4.5 Validation: Lean 4 and Mathlib
+│   └── 4.6.4.5 Commentary: Macroscopic Irreversibility
 │
 ├── 4.6.5 Lemma: Conditional Triangle Drift
 │   ├── 4.6.5.1 Proof: Conditional Triangle Drift
 │   ├── 4.6.5.2 Calculation: Degree-Three Drift Calculation
-│   ├── 4.6.5.3 Commentary: Foundation for the Continuum Limit
-│   └── 4.6.5.4 Validation: Lean 4 and Mathlib
+│   ├── 4.6.5.3 Validation: Lean 4 and Mathlib
+│   └── 4.6.5.4 Commentary: Foundation for the Continuum Limit
 │
 ├── 4.6.6 Lemma: Exact Unpumped Quiescence
 │   ├── 4.6.6.1 Proof: Exact Unpumped Quiescence
 │   ├── 4.6.6.2 Calculation: Reciprocal-Aware Quiescence Fixtures
-│   ├── 4.6.6.3 Commentary: Quiescence and Candidate Cancellation
-│   └── 4.6.6.4 Validation: Lean 4 Core
+│   ├── 4.6.6.3 Validation: Lean 4 Core
+│   └── 4.6.6.4 Commentary: Quiescence and Candidate Cancellation
 │
 ├── 4.6.7 Lemma: Finite-Horizon Height Bound
 │   ├── 4.6.7.1 Proof: Finite-Horizon Height Bound
-│   ├── 4.6.7.2 Commentary: State Variables on a Finite Horizon
-│   └── 4.6.7.3 Validation: Lean 4 Core
+│   ├── 4.6.7.2 Validation: Lean 4 Core
+│   └── 4.6.7.3 Commentary: State Variables on a Finite Horizon
 │
 ├── 4.6.8 Lemma: Common-Height Shift Equivariance
 │   ├── 4.6.8.1 Proof: Common-Height Shift Equivariance
-│   ├── 4.6.8.2 Commentary: Relative Heights and Finite Reduction
-│   └── 4.6.8.3 Validation: Lean 4 Core
+│   ├── 4.6.8.2 Validation: Lean 4 Core
+│   └── 4.6.8.3 Commentary: Relative Heights and Finite Reduction
 │
 └── 4.6.9 Proof: Emergent Dynamics
     ├── 4.6.9.1 Validation: Lean 4 and Mathlib
@@ -4869,16 +4869,7 @@ Reciprocal merge fixture: total mass = 1; unchanged-state preimages = 2
 **Conclusion:**
 All three exact finite laws have total probability one. The isolated triangle gives probability one fifth for a specified deletion edge, including the uniform choice factor. Shared-edge and reciprocal fixtures expose three and two realization preimages respectively. These values validate the normalization and pushforward identities; proposal admission is outside the abstract reciprocal fixture.
 
-### 4.6.3.3 Commentary: Thermodynamic Origin of the Modulus {#4.6.3.3}
-
-:::info[**Distinguishing Classical Transition Measures from Quantum Interference**]
-:::
-
-The action here is the negative logarithm of a complete classical realization probability. Rejected trials and the uniform edge choice are part of that probability. A successor graph can have multiple realization preimages, so its effective negative-log weight is a logarithm of a sum rather than the action of one arbitrarily selected update set. This positive Markov measure is distinct from a unitary amplitude or a Born-rule derivation.
-
-Candidate-relative PUC implies that distinct legal addition sites have distinct directed target chords: equal targets fix the two endpoints, and the uniqueness clause forces equality of the intermediate vertices. This eliminates duplicate directed-addition preimages at the candidate stage. It does not eliminate reciprocal-filter or shared-deletion preimages at the full scheduler stage. The full kernel remains normalized even when these collision preimages are numerous, because they partition the already normalized realization space.
-
-### 4.6.3.4 Type-Theoretic Validation via Lean 4 and Mathlib {#4.6.3.4}
+### 4.6.3.3 Type-Theoretic Validation via Lean 4 and Mathlib {#4.6.3.3}
 
 :::note[**Lean 4 Encoding of Euclidean Transition Measure via Product Laws and Action Additivity**]
 :::
@@ -4990,6 +4981,15 @@ end QBDMathlib.Ch04
 
 The machine-checked proofs confirm that independent frozen-snapshot trials induce a nonnegative normalized pushforward kernel whose Euclidean action adds linearly across trials and characterizes deterministic transitions exactly. Continuum path-integral limits remain outside this finite-tick formalization. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying the transition-measure claims of **Euclidean Transition Measure** <Ref id="4.6.3" label="§4.6.3" />.
 
+### 4.6.3.4 Commentary: Thermodynamic Origin of the Modulus {#4.6.3.4}
+
+:::info[**Distinguishing Classical Transition Measures from Quantum Interference**]
+:::
+
+The action here is the negative logarithm of a complete classical realization probability. Rejected trials and the uniform edge choice are part of that probability. A successor graph can have multiple realization preimages, so its effective negative-log weight is a logarithm of a sum rather than the action of one arbitrarily selected update set. This positive Markov measure is distinct from a unitary amplitude or a Born-rule derivation.
+
+Candidate-relative PUC implies that distinct legal addition sites have distinct directed target chords: equal targets fix the two endpoints, and the uniqueness clause forces equality of the intermediate vertices. This eliminates duplicate directed-addition preimages at the candidate stage. It does not eliminate reciprocal-filter or shared-deletion preimages at the full scheduler stage. The full kernel remains normalized even when these collision preimages are numerous, because they partition the already normalized realization space.
+
 ---
 
 ### 4.6.4 Lemma: Thermodynamic Arrow {#4.6.4}
@@ -5054,16 +5054,7 @@ Zero-probability terms have their usual limiting values. If the input divergence
 
 Q.E.D.
 
-### 4.6.4.2 Commentary: Macroscopic Irreversibility {#4.6.4.2}
-
-:::info[**Thermodynamic Arrow as the Result of Stochastic Selection and Historical Accumulation**]
-:::
-
-Trajectory entropy measures uncertainty in a sequence of graph states rather than uncertainty in its final member alone, following the Shannon entropy chain rule and Kullback-Leibler data-processing contraction under a common Markov kernel <Cite id="A.25" label="(Cover & Thomas, 2006)" />. Appending the next state adds a nonnegative conditional entropy, while concentration toward an absorbing class can reduce the instantaneous snapshot entropy. The two statements are compatible. Common-kernel KL contraction likewise compares two propagated ensembles and can hold with equality. Its physical interpretation depends on what the comparison ensemble represents, not just on the existence of a stochastic update.
-
-The creation record and full trajectory have distinct information content unless a reconstruction map is supplied. A trajectory can encode rejected trials only through their visible effects, and different realizations can have the same successor graph. Discarding those random details does not by itself identify two predecessor graphs or establish thermodynamic dissipation. A physical entropy-production law needs its forward and reverse processes and its environment accounting. The proved path and relative-entropy identities provide exact information-theoretic statements while keeping that additional thermodynamic identification explicit.
-
-### 4.6.4.3 Calculation: Irreversibility Check {#4.6.4.3}
+### 4.6.4.2 Calculation: Irreversibility Check {#4.6.4.2}
 
 :::note[**Computational Verification of Shannon Entropy Loss via Stochastic Selection**]
 :::
@@ -5114,37 +5105,7 @@ KL input / output: 0.223143551 / -0.000000000
 **Conclusion:**
 The concentration example decreases snapshot entropy by approximately 0.368 nats while increasing full trajectory entropy by approximately 0.325 nats. The latter equals the conditional entropy to numerical precision. KL divergence contracts from approximately 0.223 nats to zero. These values validate the separated information identities rather than an inequality for snapshot entropy production.
 
-### 4.6.4.4 Diagram: Thermodynamic Arrow {#4.6.4.4}
-
-:::note[**Visualization of Irreversibility via Information Loss in Stochastic Selection and History Accumulation**]
-:::
-
-```text
-      Why the evolution cycle cannot be inverted
-      ------------------------------------------
-
-      FORWARD (t -> t+1):
-      Stochastic Bernoulli sampling and idempotent chord merging
-      map many candidate branch trajectories to the same successor graph.
-      
-         Branch_A (2^M proposals) --\
-                                     \
-         Branch_B -------------------> Realized State G_{t+1}
-                                     /
-         Branch_C ------------------/
-
-      REVERSE (t+1 -> t):
-      Given only active routing G_{t+1}, which predecessor state and unselected
-      alternative branches produced it?
-      
-         G_{t+1}  ---->  ??? (Cannot reconstruct G_t without external record)
-         
-      RESULT: Unselected alternatives are permanently discarded;
-              cumulative history Hist grows monotonically.
-              Entropy increases (ΔS_tick ≥ 0). Time is directed.
-```
-
-### 4.6.4.5 Type-Theoretic Validation via Lean 4 and Mathlib {#4.6.4.5}
+### 4.6.4.3 Type-Theoretic Validation via Lean 4 and Mathlib {#4.6.4.3}
 
 :::note[**Lean 4 Encoding of Thermodynamic Arrow via Trajectory Entropy Chain Rule and Data Processing**]
 :::
@@ -5305,6 +5266,45 @@ end QBDMathlib.Ch04
 **Verification Summary:**
 
 The machine-checked proofs establish the finite trajectory entropy chain rule, monotone growth of trajectory entropy, the finite log-sum inequality, and contraction of Kullback-Leibler divergence under Markov kernels. Infinite-state continuous limits remain outside this finite-kernel module. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying the irreversibility claims of **Thermodynamic Arrow** <Ref id="4.6.4" label="§4.6.4" />.
+
+### 4.6.4.4 Diagram: Thermodynamic Arrow {#4.6.4.4}
+
+:::note[**Visualization of Irreversibility via Information Loss in Stochastic Selection and History Accumulation**]
+:::
+
+```text
+      Why the evolution cycle cannot be inverted
+      ------------------------------------------
+
+      FORWARD (t -> t+1):
+      Stochastic Bernoulli sampling and idempotent chord merging
+      map many candidate branch trajectories to the same successor graph.
+      
+         Branch_A (2^M proposals) --\
+                                     \
+         Branch_B -------------------> Realized State G_{t+1}
+                                     /
+         Branch_C ------------------/
+
+      REVERSE (t+1 -> t):
+      Given only active routing G_{t+1}, which predecessor state and unselected
+      alternative branches produced it?
+      
+         G_{t+1}  ---->  ??? (Cannot reconstruct G_t without external record)
+         
+      RESULT: Unselected alternatives are permanently discarded;
+              cumulative history Hist grows monotonically.
+              Entropy increases (ΔS_tick ≥ 0). Time is directed.
+```
+
+### 4.6.4.5 Commentary: Macroscopic Irreversibility {#4.6.4.5}
+
+:::info[**Thermodynamic Arrow as the Result of Stochastic Selection and Historical Accumulation**]
+:::
+
+Trajectory entropy measures uncertainty in a sequence of graph states rather than uncertainty in its final member alone, following the Shannon entropy chain rule and Kullback-Leibler data-processing contraction under a common Markov kernel <Cite id="A.25" label="(Cover & Thomas, 2006)" />. Appending the next state adds a nonnegative conditional entropy, while concentration toward an absorbing class can reduce the instantaneous snapshot entropy. The two statements are compatible. Common-kernel KL contraction likewise compares two propagated ensembles and can hold with equality. Its physical interpretation depends on what the comparison ensemble represents, not just on the existence of a stochastic update.
+
+The creation record and full trajectory have distinct information content unless a reconstruction map is supplied. A trajectory can encode rejected trials only through their visible effects, and different realizations can have the same successor graph. Discarding those random details does not by itself identify two predecessor graphs or establish thermodynamic dissipation. A physical entropy-production law needs its forward and reverse processes and its environment accounting. The proved path and relative-entropy identities provide exact information-theoretic statements while keeping that additional thermodynamic identification explicit.
 
 ---
 
@@ -5582,16 +5582,7 @@ Site-summed upper bound: -0.54856855
 
 The enumerated drift is negative and lies below the site-summed bound. The fixture confirms the analytic one-tick value and inequality on this snapshot.
 
-### 4.6.5.3 Commentary: Foundation for the Continuum Limit {#4.6.5.3}
-
-:::info[**One-Tick Drift and Long-Time State Laws**]
-:::
-
-The exact product separates candidate supply from survival of the supports. An eligible chord with no stress or reciprocal competitor contributes a certain birth when its supporting edges are protected. When several deletion trials target the same edge, the categorical product gives its combined effect on each triangle. The site sum still provides a useful upper bound because it counts every possible new triangle containing an eligible chord.
-
-The ignition tree supplies a positive-drift example with protected supports. The degree-three fixture gives the opposite sign when an old triangle contributes a larger loss than the available birth. Extending either sign to a region of reachable states in the Foster-Lyapunov drift framework <Cite id="A.74" label="(Meyn & Tweedie, 2009)" /> requires uniform control of those opportunities and losses. A driven scalar equilibrium describes the stipulated mean-field closure, and identifying it with a microscopic stationary law requires an estimate for the driven kernel.
-
-### 4.6.5.4 Type-Theoretic Validation via Lean 4 and Mathlib {#4.6.5.4}
+### 4.6.5.3 Type-Theoretic Validation via Lean 4 and Mathlib {#4.6.5.3}
 
 :::note[**Lean 4 Encoding of Conditional Triangle Drift via Frozen-Tick Pushforward Marginals and Incidence Bounds**]
 :::
@@ -6028,6 +6019,15 @@ end QBDMathlib.Ch04
 
 The machine-checked proofs derive both birth and retention marginals directly from the normalized frozen-tick pushforward sampler, establish the exact expected change in the directed triangle count, and certify explicit upper and lower incidence bounds on one-tick drift. Continuum partial-differential-equation limits remain outside this finite-tick drift certificate. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying the drift claims of **Conditional Triangle Drift** <Ref id="4.6.5" label="§4.6.5" />.
 
+### 4.6.5.4 Commentary: Foundation for the Continuum Limit {#4.6.5.4}
+
+:::info[**One-Tick Drift and Long-Time State Laws**]
+:::
+
+The exact product separates candidate supply from survival of the supports. An eligible chord with no stress or reciprocal competitor contributes a certain birth when its supporting edges are protected. When several deletion trials target the same edge, the categorical product gives its combined effect on each triangle. The site sum still provides a useful upper bound because it counts every possible new triangle containing an eligible chord.
+
+The ignition tree supplies a positive-drift example with protected supports. The degree-three fixture gives the opposite sign when an old triangle contributes a larger loss than the available birth. Extending either sign to a region of reachable states in the Foster-Lyapunov drift framework <Cite id="A.74" label="(Meyn & Tweedie, 2009)" /> requires uniform control of those opportunities and losses. A driven scalar equilibrium describes the stipulated mean-field closure, and identifying it with a microscopic stationary law requires an estimate for the driven kernel.
+
 ---
 
 ### 4.6.6 Lemma: Exact Unpumped Quiescence {#4.6.6}
@@ -6151,16 +6151,7 @@ triangle: 0 eligible, quiescent=False
 
 The four-cycle is quiescent, the path has a surviving addition, and the triangle has a positive deletion event. These outputs confirm the quiescence classification for all three fixtures.
 
-### 4.6.6.3 Commentary: Quiescence and Candidate Cancellation {#4.6.6.3}
-
-:::info[**Quiescence and Candidate Cancellation**]
-:::
-
-A cycle-free snapshot can still have eligible closing proposals, because its open two-paths can support chords. Zero stress makes those candidates certain to be selected in the unpumped rule. Whether their selection changes the graph depends on the reciprocal filter. In the four-cycle fixture every selected chord is canceled by its reciprocal partner.
-
-An old triangle gives a separate way to leave a state. Its positive deletion chance can remove an edge that was already present, whereas the addition channel targets pairs absent from the frozen input. The criterion concerns the one-step transition kernel at a specified active snapshot. Reaching the set of quiescent states from an initial ensemble remains a question about the global dynamics.
-
-### 4.6.6.4 Type-Theoretic Validation via Lean 4 Core {#4.6.6.4}
+### 4.6.6.3 Type-Theoretic Validation via Lean 4 Core {#4.6.6.3}
 
 :::note[**Lean 4 Encoding of Exact Unpumped Quiescence via Fixed-Point Support Characterization**]
 :::
@@ -6232,6 +6223,15 @@ end QBD.Ch04
 
 The machine-checked proofs establish the exact fixed-point condition for evolved edges and confirm that unpumped snapshots lacking deletion triggers and surviving additions remain strictly quiescent. Driven open-boundary dynamics remain outside this unpumped fixed-point module. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the quiescence claims of **Exact Unpumped Quiescence** <Ref id="4.6.6" label="§4.6.6" />.
 
+### 4.6.6.4 Commentary: Quiescence and Candidate Cancellation {#4.6.6.4}
+
+:::info[**Quiescence and Candidate Cancellation**]
+:::
+
+A cycle-free snapshot can still have eligible closing proposals, because its open two-paths can support chords. Zero stress makes those candidates certain to be selected in the unpumped rule. Whether their selection changes the graph depends on the reciprocal filter. In the four-cycle fixture every selected chord is canceled by its reciprocal partner.
+
+An old triangle gives a separate way to leave a state. Its positive deletion chance can remove an edge that was already present, whereas the addition channel targets pairs absent from the frozen input. The criterion concerns the one-step transition kernel at a specified active snapshot. Reaching the set of quiescent states from an initial ensemble remains a question about the global dynamics.
+
 ---
 
 ### 4.6.7 Lemma: Finite-Horizon Height Bound {#4.6.7}
@@ -6273,16 +6273,7 @@ active snapshots in that horizon.
 
 Q.E.D.
 
-### 4.6.7.2 Commentary: State Variables on a Finite Horizon {#4.6.7.2}
-
-:::info[**State Variables on a Finite Horizon**]
-:::
-
-Equal adjacency can conceal different incoming height comparisons. For a fixed two-path, assigning equal heights to its edges prevents it from serving as a strict reverse witness, whereas assigning increasing heights can make it one. The active state therefore carries the heights as well as the present directed edges.
-
-A bound on the highest active height bounds the number of assignments for each adjacency through a chosen horizon. The counting argument applies even when the same pair is deleted and recreated many times, since every new assignment grows at most one beyond the old maximum. The cumulative ledger is a different object. The bound concerns the active snapshot used by the transition kernel. The observation horizon can be fixed independently of the spatial vertex count.
-
-### 4.6.7.3 Type-Theoretic Validation via Lean 4 Core {#4.6.7.3}
+### 4.6.7.2 Type-Theoretic Validation via Lean 4 Core {#4.6.7.2}
 
 :::note[**Lean 4 Encoding of Finite-Horizon Height Bound via Tick Induction and Injective Encoding**]
 :::
@@ -6381,6 +6372,15 @@ end QBD.Ch04
 
 The machine-checked proofs confirm that causal heights grow by at most one per logical tick, yielding an injective finite-state encoding of all active snapshots reachable within any finite horizon. Unbounded-horizon reduction is handled separately by shift equivariance. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the height-bound claims of **Finite-Horizon Height Bound** <Ref id="4.6.7" label="§4.6.7" />.
 
+### 4.6.7.3 Commentary: State Variables on a Finite Horizon {#4.6.7.3}
+
+:::info[**State Variables on a Finite Horizon**]
+:::
+
+Equal adjacency can conceal different incoming height comparisons. For a fixed two-path, assigning equal heights to its edges prevents it from serving as a strict reverse witness, whereas assigning increasing heights can make it one. The active state therefore carries the heights as well as the present directed edges.
+
+A bound on the highest active height bounds the number of assignments for each adjacency through a chosen horizon. The counting argument applies even when the same pair is deleted and recreated many times, since every new assignment grows at most one beyond the old maximum. The cumulative ledger is a different object. The bound concerns the active snapshot used by the transition kernel. The observation horizon can be fixed independently of the spatial vertex count.
+
 ---
 
 ### 4.6.8 Lemma: Common-Height Shift Equivariance {#4.6.8}
@@ -6436,16 +6436,7 @@ The term one counts the empty adjacency. Hence the invariant quotient is finite.
 
 Q.E.D.
 
-### 4.6.8.2 Commentary: Relative Heights and Finite Reduction {#4.6.8.2}
-
-:::info[**Relative Heights and Finite Reduction**]
-:::
-
-A common shift preserves comparisons among active heights and the comparison with the height assigned to a new supported chord. The candidate source has an old incoming edge, so adding the same constant shifts the maximum used for the assignment. Using the same trial outcomes therefore couples the two updated snapshots modulo that shift.
-
-Normalizing a representative by subtracting its smallest active height removes the absolute offset. Relative gaps still remain and can range over arbitrarily many integers without a preserved span bound. A proposed compression of those gaps must preserve transition probabilities on the proposed reduced states. The common-shift proof only identifies the equivalence classes for which the given coupling applies. An invariant bound would have to control the span after every possible retained batch.
-
-### 4.6.8.3 Type-Theoretic Validation via Lean 4 Core {#4.6.8.3}
+### 4.6.8.2 Type-Theoretic Validation via Lean 4 Core {#4.6.8.2}
 
 :::note[**Lean 4 Encoding of Common-Height Shift Equivariance via Uniform Offset Translation**]
 :::
@@ -6552,6 +6543,15 @@ end QBD.Ch04
 **Verification Summary:**
 
 The machine-checked proofs establish that translating all active edge heights by a common offset preserves pairwise comparisons, commutes identically with source-side creation and one-tick evolution, and admits bounded shift representatives. Historical birth ticks remain unshifted in the archival ledger. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the shift-equivariance claims of **Common-Height Shift Equivariance** <Ref id="4.6.8" label="§4.6.8" />.
+
+### 4.6.8.3 Commentary: Relative Heights and Finite Reduction {#4.6.8.3}
+
+:::info[**Relative Heights and Finite Reduction**]
+:::
+
+A common shift preserves comparisons among active heights and the comparison with the height assigned to a new supported chord. The candidate source has an old incoming edge, so adding the same constant shifts the maximum used for the assignment. Using the same trial outcomes therefore couples the two updated snapshots modulo that shift.
+
+Normalizing a representative by subtracting its smallest active height removes the absolute offset. Relative gaps still remain and can range over arbitrarily many integers without a preserved span bound. A proposed compression of those gaps must preserve transition probabilities on the proposed reduced states. The common-shift proof only identifies the equivalence classes for which the given coupling applies. An invariant bound would have to control the span after every possible retained batch.
 
 ---
 
@@ -6759,18 +6759,18 @@ The proof proceeds by construction of the normalized Perron vector, then derives
 │
 ├── 4.7.2 Lemma: Perron Characterization of the QSD
 │   ├── 4.7.2.1 Proof: Perron Characterization of the QSD
-│   ├── 4.7.2.2 Commentary: Stationarity and Active Communication
-│   └── 4.7.2.3 Validation: Lean 4 and Mathlib
+│   ├── 4.7.2.2 Validation: Lean 4 and Mathlib
+│   └── 4.7.2.3 Commentary: Stationarity and Active Communication
 │
 ├── 4.7.3 Lemma: Geometric Lifetime from the QSD
 │   ├── 4.7.3.1 Proof: Geometric Lifetime from the QSD
-│   ├── 4.7.3.2 Commentary: Lifetime from the Conditioned Law
-│   └── 4.7.3.3 Validation: Lean 4 and Mathlib
+│   ├── 4.7.3.2 Validation: Lean 4 and Mathlib
+│   └── 4.7.3.3 Commentary: Lifetime from the Conditioned Law
 │
 ├── 4.7.4 Lemma: Conditional Spectral Convergence
 │   ├── 4.7.4.1 Proof: Conditional Spectral Convergence
-│   ├── 4.7.4.2 Commentary: Spectral Remainders under Conditioning
-│   └── 4.7.4.3 Validation: Lean 4 and Mathlib
+│   ├── 4.7.4.2 Validation: Lean 4 and Mathlib
+│   └── 4.7.4.3 Commentary: Spectral Remainders under Conditioning
 │
 └── 4.7.5 Proof: Finite-Kernel Quasi-Stationarity
     └── 4.7.5.1 Validation: Lean 4 and Mathlib
@@ -6814,16 +6814,7 @@ In components, $\pi r=\sum_i\pi_i r_i\ge(\min_i r_i)\sum_i\pi_i=\min_i r_i>0$. D
 
 Q.E.D.
 
-### 4.7.2.2 Commentary: Stationarity and Active Communication {#4.7.2.2}
-
-:::info[**Stationarity and Active Communication**]
-:::
-
-A quasi-stationary law is fixed after one transition conditioned on survival, following the finite-state Perron-Frobenius characterization of absorbing discrete-time Markov chains <Cite id="A.26" label="(Darroch & Seneta, 1965)" />. Before normalization the update loses mass and preserves the direction of the probability vector. The Perron eigenvalue records the retained fraction of mass from that law. Irreducibility gives a strictly positive eigenvector and makes that normalized choice unique in the finite active class.
-
-The active set specifies what counts as killing. Its matrix records only transitions that stay inside the set, so the choice of set matters for both the eigenvector and the retained mass. In an application to timestamped graph dynamics, the matrix must be justified for the actual state variables. Establishing communication on that class is a separate premise of the application. Positivity of the right eigenvector also excludes a distinct eigenvalue for a conditioned probability.
-
-### 4.7.2.3 Type-Theoretic Validation via Lean 4 and Mathlib {#4.7.2.3}
+### 4.7.2.2 Type-Theoretic Validation via Lean 4 and Mathlib {#4.7.2.2}
 
 :::note[**Lean 4 Encoding of Perron Characterization of the QSD via Left Eigenvector Equivalence**]
 :::
@@ -6933,6 +6924,15 @@ end QBDMathlib.Ch04
 
 The machine-checked proofs establish exact equivalence between quasi-stationary distributions and positive left Perron eigenvectors of finite substochastic matrices and construct irreducible Perron data directly. Infinite-state Markov chains remain outside this finite-matrix module. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying the Perron claims of **Perron Characterization of the QSD** <Ref id="4.7.2" label="§4.7.2" />.
 
+### 4.7.2.3 Commentary: Stationarity and Active Communication {#4.7.2.3}
+
+:::info[**Stationarity and Active Communication**]
+:::
+
+A quasi-stationary law is fixed after one transition conditioned on survival, following the finite-state Perron-Frobenius characterization of absorbing discrete-time Markov chains <Cite id="A.26" label="(Darroch & Seneta, 1965)" />. Before normalization the update loses mass and preserves the direction of the probability vector. The Perron eigenvalue records the retained fraction of mass from that law. Irreducibility gives a strictly positive eigenvector and makes that normalized choice unique in the finite active class.
+
+The active set specifies what counts as killing. Its matrix records only transitions that stay inside the set, so the choice of set matters for both the eigenvector and the retained mass. In an application to timestamped graph dynamics, the matrix must be justified for the actual state variables. Establishing communication on that class is a separate premise of the application. Positivity of the right eigenvector also excludes a distinct eigenvalue for a conditioned probability.
+
 ---
 
 ### 4.7.3 Lemma: Geometric Lifetime from the QSD {#4.7.3}
@@ -6977,16 +6977,7 @@ As $m\to\infty$, the left side tends to $\mathbb E_\nu[\tau]$ by monotone conver
 
 Q.E.D.
 
-### 4.7.3.2 Commentary: Lifetime from the Conditioned Law {#4.7.3.2}
-
-:::info[**Lifetime from the Conditioned Law**]
-:::
-
-The geometric tail follows because the same law is recovered after every surviving step. Its surviving mass is multiplied by the Perron root each time. Summing this tail counts the expected number of ticks before the first exit, including the first attempted transition from the active set.
-
-An arbitrary initial law can have a different short-time survival probability and a different lifetime expectation. The formula uses initialization in the quasi-stationary law and the specified killed matrix. If the conditioned law converges from another initial distribution, the same spectral data can describe its later survival behavior, with a prefactor determined by the initial law. That convergence uses the additional primitive-matrix hypothesis. For integer exit times the mean follows by summing the survival probabilities over all nonnegative ticks. For the triangle-active choice of the killed class, the initial graph is active and $\tau=\inf\{s\ge1:N_3(G_s)=0\}$. Thus $\{\tau>t\}=\bigcap_{s=0}^{t}\{N_3(G_s)>0\}$. This is the survival event used for the conditioned graph law in Chapter 5.
-
-### 4.7.3.3 Type-Theoretic Validation via Lean 4 and Mathlib {#4.7.3.3}
+### 4.7.3.2 Type-Theoretic Validation via Lean 4 and Mathlib {#4.7.3.2}
 
 :::note[**Lean 4 Encoding of Geometric Lifetime from the QSD via Exact Power Scaling**]
 :::
@@ -7036,6 +7027,15 @@ end QBDMathlib.Ch04
 
 The machine-checked proofs confirm that evolving a quasi-stationary distribution under powers of a finite killed kernel scales the vector by exact powers of the Perron eigenvalue, yielding a strictly geometric absorption lifetime. Convergence from non-stationary initial laws is verified in the subsequent spectral module. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying the lifetime claims of **Geometric Lifetime from the QSD** <Ref id="4.7.3" label="§4.7.3" />.
 
+### 4.7.3.3 Commentary: Lifetime from the Conditioned Law {#4.7.3.3}
+
+:::info[**Lifetime from the Conditioned Law**]
+:::
+
+The geometric tail follows because the same law is recovered after every surviving step. Its surviving mass is multiplied by the Perron root each time. Summing this tail counts the expected number of ticks before the first exit, including the first attempted transition from the active set.
+
+An arbitrary initial law can have a different short-time survival probability and a different lifetime expectation. The formula uses initialization in the quasi-stationary law and the specified killed matrix. If the conditioned law converges from another initial distribution, the same spectral data can describe its later survival behavior, with a prefactor determined by the initial law. That convergence uses the additional primitive-matrix hypothesis. For integer exit times the mean follows by summing the survival probabilities over all nonnegative ticks. For the triangle-active choice of the killed class, the initial graph is active and $\tau=\inf\{s\ge1:N_3(G_s)=0\}$. Thus $\{\tau>t\}=\bigcap_{s=0}^{t}\{N_3(G_s)>0\}$. This is the survival event used for the conditioned graph law in Chapter 5.
+
 ---
 
 ### 4.7.4 Lemma: Conditional Spectral Convergence {#4.7.4}
@@ -7076,16 +7076,7 @@ The numerator has $\ell^1$ norm at most $2\|e_t\|_1$. Total variation is half th
 
 Q.E.D.
 
-### 4.7.4.2 Commentary: Spectral Remainders under Conditioning {#4.7.4.2}
-
-:::info[**Spectral Remainders under Conditioning**]
-:::
-
-The unnormalized active mass tends to zero when the Perron root is below one. Comparing it directly to a normalized probability obscures the rate of convergence. Factoring out the common leading power exposes a positive limiting denominator and a remainder controlled by the smaller spectral modes of the normalized matrix.
-
-A defective subdominant eigenvalue can multiply its decay by a polynomial in the tick count. Choosing a decay ratio strictly above the subdominant ratio absorbs that factor. A nilpotent block instead vanishes after finitely many powers. This is a temporal mixing estimate for the finite primitive killed class, with the constants and decay rate tied to its actual spectrum. The normalization estimate uses the positive overlap between the initial probability and the right Perron eigenvector.
-
-### 4.7.4.3 Type-Theoretic Validation via Lean 4 and Mathlib {#4.7.4.3}
+### 4.7.4.2 Type-Theoretic Validation via Lean 4 and Mathlib {#4.7.4.2}
 
 :::note[**Lean 4 Encoding of Conditional Spectral Convergence via Perron Projection Remainders**]
 :::
@@ -7250,6 +7241,15 @@ end QBDMathlib.Ch04
 **Verification Summary:**
 
 The machine-checked proofs decompose powers of a primitive killed kernel into the rank-one Perron projection plus a contracting spectral remainder, certifying uniform all-time exponential total-variation convergence of conditioned distributions. Periodic chains remain outside the primitive spectral-gap hypothesis. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying the convergence claims of **Conditional Spectral Convergence** <Ref id="4.7.4" label="§4.7.4" />.
+
+### 4.7.4.3 Commentary: Spectral Remainders under Conditioning {#4.7.4.3}
+
+:::info[**Spectral Remainders under Conditioning**]
+:::
+
+The unnormalized active mass tends to zero when the Perron root is below one. Comparing it directly to a normalized probability obscures the rate of convergence. Factoring out the common leading power exposes a positive limiting denominator and a remainder controlled by the smaller spectral modes of the normalized matrix.
+
+A defective subdominant eigenvalue can multiply its decay by a polynomial in the tick count. Choosing a decay ratio strictly above the subdominant ratio absorbs that factor. A nilpotent block instead vanishes after finitely many powers. This is a temporal mixing estimate for the finite primitive killed class, with the constants and decay rate tied to its actual spectrum. The normalization estimate uses the positive overlap between the initial probability and the right Perron eigenvector.
 
 ---
 

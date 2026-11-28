@@ -49,16 +49,7 @@ $$
 
 The candidate selection and deletion probabilities enter the complete tick law together with the merge and purge steps. The net slot probabilities are marginals of that law (**Evolution Operator** <Ref id="4.6.1" label="§4.6.1" />). Extend $T$ by zero on unused slots. The optional skew current is $J_{ab}=T_{ab}-T_{ba}$, with $J_{ba}=-J_{ab}$. The reverse-slot probability difference $T_{ba}$ has its own occupation indicators.
 
-### 13.1.1.1 Commentary: Flux Interpretation {#13.1.1.1}
-
-:::info[**Physical Interpretation of Stress-Energy Components via Directed Microscopic Flow**]
-:::
-
-Positive directed flux is a positive mean change of the occupation of one potential directed slot. Negative directed flux is a negative mean change. The expectation includes the complete accepted update. The same candidate can have a different probability of becoming a net occupation change once all simultaneous selections and the subsequent tick stages have been taken into account.
-
-The two orientations each contribute with the same sign to total degree when an edge is added. A skew current assigns opposite signs when the ordered pair is reversed. The distinction determines which sum is appropriate for a degree identity and which sum describes the skew current. A separately represented continuum stress tensor requires a matching between the directed data and its physical observables.
-
-### 13.1.1.2 Diagram: Flux Balance {#13.1.1.2}
+### 13.1.1.1 Diagram: Flux Balance {#13.1.1.1}
 
 :::note[**Visualization of the Stress-Energy Tensor as the Net Flow of Computational Updates**]
 :::
@@ -85,6 +76,15 @@ THE DISCRETE STRESS-ENERGY TENSOR (Flux T_ab)
       T < 0: Net decay of Geometry (Sink).
       T = 0: Vacuum Equilibrium (Flat Space).
 ```
+
+### 13.1.1.2 Commentary: Flux Interpretation {#13.1.1.2}
+
+:::info[**Physical Interpretation of Stress-Energy Components via Directed Microscopic Flow**]
+:::
+
+Positive directed flux is a positive mean change of the occupation of one potential directed slot. Negative directed flux is a negative mean change. The expectation includes the complete accepted update. The same candidate can have a different probability of becoming a net occupation change once all simultaneous selections and the subsequent tick stages have been taken into account.
+
+The two orientations each contribute with the same sign to total degree when an edge is added. A skew current assigns opposite signs when the ordered pair is reversed. The distinction determines which sum is appropriate for a degree identity and which sum describes the skew current. A separately represented continuum stress tensor requires a matching between the directed data and its physical observables.
 
 ---
 
@@ -737,13 +737,13 @@ The proof proceeds via Direct Construction, showing that the homeostatic state c
 │
 ├── 13.2.3 Lemma: Variational Action Principle
 │   ├── 13.2.3.1 Proof: Variational Action Principle
-│   ├── 13.2.3.2 Commentary: Response Function & Hossenfelder Conservatism
-│   └── 13.2.3.3 Diagram: Gravitational Coupling
+│   ├── 13.2.3.2 Diagram: Gravitational Coupling
+│   └── 13.2.3.3 Commentary: Response Function & Hossenfelder Conservatism
 │
 ├── 13.2.4 Lemma: Curvature-Flux Coupling
 │   ├── 13.2.4.1 Proof: Curvature-Flux Coupling
-│   ├── 13.2.4.2 Commentary: Geometry Doing Work & Kobakhidze Coherence
-│   └── 13.2.4.3 Diagram: Curvature Response
+│   ├── 13.2.4.2 Diagram: Curvature Response
+│   └── 13.2.4.3 Commentary: Geometry Doing Work & Kobakhidze Coherence
 │
 ├── 13.2.5 Lemma: Gravitational Coupling Scale
 │   ├── 13.2.5.1 Proof: Gravitational Coupling Scale
@@ -810,25 +810,7 @@ In the macroscopic master equation the homeostatic condition is a zero net densi
 
 Q.E.D.
 
-### 13.2.3.2 Commentary: Response Function & Hossenfelder Conservatism {#13.2.3.2}
-
-:::info[**Interpretation of Geometry as the Repository of Action History and Conservative Dynamics**]
-:::
-
-The equilibrium calculation gives zero mean action increment under an invariant graph law. The response to a change of ensemble uses a family of graph laws and an observable defined across that family. A quadratic penalty for deviations from equilibrium has a different origin from the concavity of entropy as a function of a state parameter.
-
-For a single Bernoulli variable, set $H(p)=-p\log p-(1-p)\log(1-p)$ and fix $0<p_*<1$. Then $H'(p)=\log((1-p)/p)$ and $H''(p)=-1/[p(1-p)]$. For the relative entropy $D(p\|p_*)=p\log(p/p_*)+(1-p)\log((1-p)/(1-p_*))$, the derivative is $\log(p(1-p_*)/[p_*(1-p)])$. Both $D$ and this derivative vanish at $p_*$. Differentiating again gives $D''(p_*\|p_*)=1/[p_*(1-p_*)]$, so the leading penalty for a change $\delta$ is $\delta^2/[2p_*(1-p_*)]$ with remainder $O(\delta^3)$. Thus the quadratic cost comes from comparing a perturbed law to a fixed reference law, while the entropy curvature describes changes of the entropy of the perturbed law itself.
-
-For a regular family of probability laws, the Fisher quadratic is a covariance of score directions and is nonnegative. A smooth parameter map $p=p(g)$ pulls the Bernoulli quadratic back to $(D p(g_*)[\delta g])^2/[2p_*(1-p_*)]$. Directions in the kernel of the derivative have zero quadratic penalty. An explicit Euclidean comparison family shifts the log odds by $-H(n,n)/2$ for a symmetric strain $H$. Differentiation of the logistic function at the reference law gives $\delta p=-p_*(1-p_*)H(n,n)/2$. Substitution into the relative-entropy quadratic gives $p_*(1-p_*)H(n,n)^2/8$ per direction. For edge density $\rho_E>0$ and the spherical fourth moment, the averaged quadratic is
-
-$$
-Q(H)=b\bigl(2\|H\|_F^2+(\operatorname{tr}H)^2\bigr),\qquad
-b=\frac{\rho_Ep_*(1-p_*)}{8d(d+2)}.
-$$
-
-The contraction follows from pairing the four direction indices in the spherical fourth moment (**Riemann Sum Approximation** <Ref id="12.2.4.1" label="§12.2.4.1" />). Thus $Q(H)\ge2b\|H\|_F^2$, which is positive for nonzero $H$. In the convention $Q=\mu\|H\|_F^2+\lambda(\operatorname{tr}H)^2/2$ both coefficients equal twice $b$. The strain map defines the comparison model. A physical constitutive response also needs the graph law and the relation of its source observable to the strain.
-
-### 13.2.3.3 Diagram: Gravitational Coupling {#13.2.3.3}
+### 13.2.3.2 Diagram: Gravitational Coupling {#13.2.3.2}
 
 :::note[**Visualization of the Gravitational Coupling Scaling due to Macroscopic Dilution**]
 :::
@@ -863,6 +845,24 @@ THE GRAVITATIONAL COUPLING (Scaling Mechanism)
       Effective Coupling G ~ (Source Strength) / (Screening Length)
       kappa ~ l_0^2 / xi
 ```
+
+### 13.2.3.3 Commentary: Response Function & Hossenfelder Conservatism {#13.2.3.3}
+
+:::info[**Interpretation of Geometry as the Repository of Action History and Conservative Dynamics**]
+:::
+
+The equilibrium calculation gives zero mean action increment under an invariant graph law. The response to a change of ensemble uses a family of graph laws and an observable defined across that family. A quadratic penalty for deviations from equilibrium has a different origin from the concavity of entropy as a function of a state parameter.
+
+For a single Bernoulli variable, set $H(p)=-p\log p-(1-p)\log(1-p)$ and fix $0<p_*<1$. Then $H'(p)=\log((1-p)/p)$ and $H''(p)=-1/[p(1-p)]$. For the relative entropy $D(p\|p_*)=p\log(p/p_*)+(1-p)\log((1-p)/(1-p_*))$, the derivative is $\log(p(1-p_*)/[p_*(1-p)])$. Both $D$ and this derivative vanish at $p_*$. Differentiating again gives $D''(p_*\|p_*)=1/[p_*(1-p_*)]$, so the leading penalty for a change $\delta$ is $\delta^2/[2p_*(1-p_*)]$ with remainder $O(\delta^3)$. Thus the quadratic cost comes from comparing a perturbed law to a fixed reference law, while the entropy curvature describes changes of the entropy of the perturbed law itself.
+
+For a regular family of probability laws, the Fisher quadratic is a covariance of score directions and is nonnegative. A smooth parameter map $p=p(g)$ pulls the Bernoulli quadratic back to $(D p(g_*)[\delta g])^2/[2p_*(1-p_*)]$. Directions in the kernel of the derivative have zero quadratic penalty. An explicit Euclidean comparison family shifts the log odds by $-H(n,n)/2$ for a symmetric strain $H$. Differentiation of the logistic function at the reference law gives $\delta p=-p_*(1-p_*)H(n,n)/2$. Substitution into the relative-entropy quadratic gives $p_*(1-p_*)H(n,n)^2/8$ per direction. For edge density $\rho_E>0$ and the spherical fourth moment, the averaged quadratic is
+
+$$
+Q(H)=b\bigl(2\|H\|_F^2+(\operatorname{tr}H)^2\bigr),\qquad
+b=\frac{\rho_Ep_*(1-p_*)}{8d(d+2)}.
+$$
+
+The contraction follows from pairing the four direction indices in the spherical fourth moment (**Riemann Sum Approximation** <Ref id="12.2.4.1" label="§12.2.4.1" />). Thus $Q(H)\ge2b\|H\|_F^2$, which is positive for nonzero $H$. In the convention $Q=\mu\|H\|_F^2+\lambda(\operatorname{tr}H)^2/2$ both coefficients equal twice $b$. The strain map defines the comparison model. A physical constitutive response also needs the graph law and the relation of its source observable to the strain.
 
 ---
 
@@ -916,25 +916,7 @@ In varying environments the exact formula retains $D_\eta$ inside the expectatio
 
 Q.E.D.
 
-### 13.2.4.2 Commentary: Geometry Doing Work & Kobakhidze Coherence {#13.2.4.2}
-
-:::info[**Physical Interpretation of the Einstein Equation as a Work-Energy Relation and Quantum Coherence**]
-:::
-
-The **Curvature-Flux Coupling** <Ref id="13.2.4" label="§13.2.4" /> derives the mechanical mechanism of the field equation. In classical physics, force is the negative gradient of a potential, $F = -\nabla V$. Here, the potential is the geometric action $\mathcal{S}$, and the coordinate is the edge state of the graph.
-
-As proved in **Curvature-Flux Coupling** <Ref id="13.2.4" label="§13.2.4" />, the force exerted by the geometry to resist change ($\delta \mathcal{S}$) is strictly proportional to the flux of information trying to change it ($T_{ab}$). This constitutes a statement of Newton's Third Law applied to spacetime: **Action = Reaction**. The geometry curves (reacts) exactly as much as the matter flux pushes it. The discrete Einstein equation $\mathcal{G} = \kappa T$ is simply the statement that the geometry deforms until the elastic force of the curvature balances the pressure of the information flux. Gravity is the vacuum's elastic response to processing information.
-
-This structural foundation resolves two profound theoretical challenges:
-
-1.  **Resolution of the Kobakhidze (2011) Critique (Quantum Coherence Persistence):**
-    Kobakhidze argued that if gravity were an emergent entropic force originating from a thermal heat bath at the Unruh temperature $T_U = \hbar g / (2\pi c k_B) \approx 3.98 \times 10^{-20}\text{ K}$, any quantum system (such as the ultracold neutrons in Earth's gravitational field observed by Nesvizhevsky et al. 2002) would experience catastrophic environmental decoherence within microseconds ($\tau_{\text{dec}} \ll 1\text{ s}$), in direct conflict with observed macroscopic quantum bouncer states.
-    In Quantum Braid Dynamics, spacetime is **not a thermal gas** or stochastic heat bath. The vacuum is a coherent quantum ground state ($\Delta U = 0$). Particle states are topologically protected braided ribbon structures whose unitary evolution is decoupled from the background rewrite kinetics. Stochastic discreteness noise is suppressed by the square of the Planck-to-wavepacket ratio $(\ell_0 / z_1)^2 \approx 1.39 \times 10^{-60}$, yielding an effective quantum decoherence lifetime $\tau_{\text{QBD}} > 10^{59}\text{ s}$ (far exceeding the observed coherence $\ge 1.0\text{ s}$). Thus, QBD gravity produces zero dissipative quantum decoherence.
-
-2.  **Resolution of the Gorard (2020) Adjoint Kernel Obstruction:**
-    As proved in the Lean 4 formalization (`general_adjoint_kernel_is_one_dimensional`), any weakly connected discrete graph satisfies $\ker(\mathcal{L}^\dagger) = \operatorname{span}\{\mathbf{1}\}$. This proves that discrete rewrite graphs admit no non-trivial vector or tensor collision invariants at the discrete level, rendering any attempt to close a discrete tensor hydrodynamic hierarchy mathematically ill-posed. In QBD, the field equations do not attempt to construct a discrete stress-energy tensor collision invariant. Instead, the tensorial field equations emerge via the variational scalar action on the category of histories, where the metric elasticity arises hydrodynamically in accordance with Sakharov's induced gravity and Jacobson's modular Hamiltonian equilibrium.
-
-### 13.2.4.3 Diagram: Curvature Response {#13.2.4.3}
+### 13.2.4.2 Diagram: Curvature Response {#13.2.4.2}
 
 :::note[**Visualization of the Geometric Response to a Topological Perturbation as Curvature Response**]
 :::
@@ -974,6 +956,24 @@ THE EINSTEIN RESPONSE (Geometry follows Flux)
          Delta Geom (G) = +0.33
          Relationship:    Delta G = kappa * Delta T
 ```
+
+### 13.2.4.3 Commentary: Geometry Doing Work & Kobakhidze Coherence {#13.2.4.3}
+
+:::info[**Physical Interpretation of the Einstein Equation as a Work-Energy Relation and Quantum Coherence**]
+:::
+
+The **Curvature-Flux Coupling** <Ref id="13.2.4" label="§13.2.4" /> derives the mechanical mechanism of the field equation. In classical physics, force is the negative gradient of a potential, $F = -\nabla V$. Here, the potential is the geometric action $\mathcal{S}$, and the coordinate is the edge state of the graph.
+
+As proved in **Curvature-Flux Coupling** <Ref id="13.2.4" label="§13.2.4" />, the force exerted by the geometry to resist change ($\delta \mathcal{S}$) is strictly proportional to the flux of information trying to change it ($T_{ab}$). This constitutes a statement of Newton's Third Law applied to spacetime: **Action = Reaction**. The geometry curves (reacts) exactly as much as the matter flux pushes it. The discrete Einstein equation $\mathcal{G} = \kappa T$ is simply the statement that the geometry deforms until the elastic force of the curvature balances the pressure of the information flux. Gravity is the vacuum's elastic response to processing information.
+
+This structural foundation resolves two profound theoretical challenges:
+
+1.  **Resolution of the Kobakhidze (2011) Critique (Quantum Coherence Persistence):**
+    Kobakhidze argued that if gravity were an emergent entropic force originating from a thermal heat bath at the Unruh temperature $T_U = \hbar g / (2\pi c k_B) \approx 3.98 \times 10^{-20}\text{ K}$, any quantum system (such as the ultracold neutrons in Earth's gravitational field observed by Nesvizhevsky et al. 2002) would experience catastrophic environmental decoherence within microseconds ($\tau_{\text{dec}} \ll 1\text{ s}$), in direct conflict with observed macroscopic quantum bouncer states.
+    In Quantum Braid Dynamics, spacetime is **not a thermal gas** or stochastic heat bath. The vacuum is a coherent quantum ground state ($\Delta U = 0$). Particle states are topologically protected braided ribbon structures whose unitary evolution is decoupled from the background rewrite kinetics. Stochastic discreteness noise is suppressed by the square of the Planck-to-wavepacket ratio $(\ell_0 / z_1)^2 \approx 1.39 \times 10^{-60}$, yielding an effective quantum decoherence lifetime $\tau_{\text{QBD}} > 10^{59}\text{ s}$ (far exceeding the observed coherence $\ge 1.0\text{ s}$). Thus, QBD gravity produces zero dissipative quantum decoherence.
+
+2.  **Resolution of the Gorard (2020) Adjoint Kernel Obstruction:**
+    As proved in the Lean 4 formalization (`general_adjoint_kernel_is_one_dimensional`), any weakly connected discrete graph satisfies $\ker(\mathcal{L}^\dagger) = \operatorname{span}\{\mathbf{1}\}$. This proves that discrete rewrite graphs admit no non-trivial vector or tensor collision invariants at the discrete level, rendering any attempt to close a discrete tensor hydrodynamic hierarchy mathematically ill-posed. In QBD, the field equations do not attempt to construct a discrete stress-energy tensor collision invariant. Instead, the tensorial field equations emerge via the variational scalar action on the category of histories, where the metric elasticity arises hydrodynamically in accordance with Sakharov's induced gravity and Jacobson's modular Hamiltonian equilibrium.
 
 ---
 

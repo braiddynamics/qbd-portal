@@ -160,7 +160,7 @@ Section 4.1.4.1 formalizes the properties of the QBD proof regarding trajectory 
 
 ---
 
-### 4.1.4.3 Type-Theoretic Validation via Lean 4 Core {#4.1.4.3}
+### 4.1.4.2 Type-Theoretic Validation via Lean 4 Core {#4.1.4.2}
 
 :::note[**Lean 4 Encoding of Trajectory Monotonicity via Append-Only History Inclusions**]
 :::
@@ -281,7 +281,7 @@ Section 4.1.5.1 formalizes the properties of the QBD proof regarding timestamp p
 
 ---
 
-### 4.1.5.3 Type-Theoretic Validation via Lean 4 Core {#4.1.5.3}
+### 4.1.5.2 Type-Theoretic Validation via Lean 4 Core {#4.1.5.2}
 
 :::note[**Lean 4 Encoding of Timestamp Preservation via Immutable Occurrence Records**]
 :::
@@ -378,7 +378,7 @@ Section 4.1.6.1 formalizes the properties of the QBD proof regarding categorical
 
 ---
 
-### 4.1.6.3 Type-Theoretic Validation via Lean 4 Core {#4.1.6.3}
+### 4.1.6.2 Type-Theoretic Validation via Lean 4 Core {#4.1.6.2}
 
 :::note[**Lean 4 Encoding of Categorical Domain Decoupling via Active-to-History Lifting**]
 :::
@@ -611,7 +611,7 @@ Section 4.2.2.1 formalizes the properties of the QBD proof regarding identity fo
 
 ---
 
-### 4.2.2.3 Type-Theoretic Validation via Lean 4 Core {#4.2.2.3}
+### 4.2.2.2 Type-Theoretic Validation via Lean 4 Core {#4.2.2.2}
 
 :::note[**Lean 4 Encoding of Identity for the Internal Causal Category via Trivial Path Composition**]
 :::
@@ -719,7 +719,7 @@ Section 4.2.3.1 formalizes the properties of the QBD proof regarding associativi
 
 ---
 
-### 4.2.3.3 Type-Theoretic Validation via Lean 4 Core {#4.2.3.3}
+### 4.2.3.2 Type-Theoretic Validation via Lean 4 Core {#4.2.3.2}
 
 :::note[**Lean 4 Encoding of Associativity for the Internal Causal Category via Path Concatenation**]
 :::
@@ -799,7 +799,7 @@ Section 4.2.4.1 formalizes the properties of the QBD proof regarding timestamp m
 
 ---
 
-### 4.2.4.3 Type-Theoretic Validation via Lean 4 Core {#4.2.4.3}
+### 4.2.4.2 Type-Theoretic Validation via Lean 4 Core {#4.2.4.2}
 
 :::note[**Lean 4 Encoding of Timestamp Monotonicity via Parent Height Dominance and Transitivity**]
 :::
@@ -901,7 +901,7 @@ Section 4.2.5.1 formalizes the properties of the QBD proof regarding identity fo
 
 ---
 
-### 4.2.5.3 Type-Theoretic Validation via Lean 4 Core {#4.2.5.3}
+### 4.2.5.2 Type-Theoretic Validation via Lean 4 Core {#4.2.5.2}
 
 :::note[**Lean 4 Encoding of Identity for the Historical Category via Reflexive Inclusion**]
 :::
@@ -993,7 +993,7 @@ Section 4.2.6.1 formalizes the properties of the QBD proof regarding associativi
 
 ---
 
-### 4.2.6.3 Type-Theoretic Validation via Lean 4 Core {#4.2.6.3}
+### 4.2.6.2 Type-Theoretic Validation via Lean 4 Core {#4.2.6.2}
 
 :::note[**Lean 4 Encoding of Associativity for the Historical Category via Transitive Inclusion**]
 :::
@@ -1106,7 +1106,7 @@ Section 4.2.7.1 formalizes the properties of the QBD proof regarding topological
 
 ---
 
-### 4.2.7.3 Type-Theoretic Validation via Lean 4 Core {#4.2.7.3}
+### 4.2.7.2 Type-Theoretic Validation via Lean 4 Core {#4.2.7.2}
 
 :::note[**Lean 4 Encoding of Topological Injectivity via Subtype Inclusion and Cycle Exclusion**]
 :::
@@ -1208,7 +1208,7 @@ Section 4.2.8.1 formalizes the properties of the QBD proof regarding effective i
 
 ---
 
-### 4.2.8.3 Type-Theoretic Validation via Lean 4 Core {#4.2.8.3}
+### 4.2.8.2 Type-Theoretic Validation via Lean 4 Core {#4.2.8.2}
 
 :::note[**Lean 4 Encoding of Effective Influence Encoding via Mediated Morphism Equivalence**]
 :::
@@ -1288,7 +1288,7 @@ Section 4.2.9.1 formalizes the properties of the QBD proof regarding partial ord
 
 ---
 
-### 4.2.9.3 Type-Theoretic Validation via Lean 4 Core {#4.2.9.3}
+### 4.2.9.2 Type-Theoretic Validation via Lean 4 Core {#4.2.9.2}
 
 :::note[**Lean 4 Encoding of Partial Order Property via Mediated Closure Strictness**]
 :::
@@ -1726,7 +1726,7 @@ Section 4.3.6.1 formalizes the properties of the QBD proof regarding functoriali
 
 ---
 
-### 4.3.6.3 Type-Theoretic Validation via Lean 4 Core {#4.3.6.3}
+### 4.3.6.2 Type-Theoretic Validation via Lean 4 Core {#4.3.6.2}
 
 :::note[**Lean 4 Encoding of Functoriality of Awareness via Diagnostic Transport Laws**]
 :::
@@ -1861,7 +1861,7 @@ Section 4.3.7.1 formalizes the properties of the QBD proof regarding naturality 
 
 ---
 
-### 4.3.7.3 Type-Theoretic Validation via Lean 4 Core {#4.3.7.3}
+### 4.3.7.2 Type-Theoretic Validation via Lean 4 Core {#4.3.7.2}
 
 :::note[**Lean 4 Encoding of Naturality of Transformations via Projection and Duplication Commutation**]
 :::
@@ -1961,7 +1961,7 @@ Section 4.3.8.1 formalizes the properties of the QBD proof regarding axiom satis
 
 ---
 
-### 4.3.8.4 Type-Theoretic Validation via Lean 4 Core {#4.3.8.4}
+### 4.3.8.2 Type-Theoretic Validation via Lean 4 Core {#4.3.8.2}
 
 :::note[**Lean 4 Encoding of Comonad Axiom Satisfaction via Counit and Coassociativity Identities**]
 :::
@@ -2143,7 +2143,7 @@ Section 4.3.9.1 formalizes the properties of the QBD proof regarding algebraic r
 
 ---
 
-### 4.3.9.3 Type-Theoretic Validation via Lean 4 Core {#4.3.9.3}
+### 4.3.9.2 Type-Theoretic Validation via Lean 4 Core {#4.3.9.2}
 
 :::note[**Lean 4 Encoding of Algebraic Rigidity via Binary Affine Shift Uniqueness**]
 :::
@@ -2197,7 +2197,7 @@ end QBD.Ch04
 The machine-checked proofs establish that every binary-XOR affine diagnostic map is uniquely fixed by its zero-vector offset and acts as an involution under repeated transport, ruling out ambiguous frame shifts. Stochastic annotation noise remains outside this deterministic algebraic check. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the rigidity claims of **Algebraic Rigidity of the Annotation Map** <Ref id="4.3.9" label="§4.3.9" />.
 
 **In Plain English:**  
-Section 4.3.9.3 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
+Section 4.3.9.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -2262,7 +2262,7 @@ Section 4.3.10.1 formalizes the properties of the QBD proof regarding comonadic 
 
 ---
 
-### 4.3.10.3 Type-Theoretic Validation via Lean 4 Core {#4.3.10.3}
+### 4.3.10.2 Type-Theoretic Validation via Lean 4 Core {#4.3.10.2}
 
 :::note[**Lean 4 Encoding of Comonadic Pauli Frame Tracking via Exact Observation Transport**]
 :::
@@ -2573,7 +2573,7 @@ Section 4.4.2.1 formalizes the properties of the QBD proof regarding information
 
 ---
 
-### 4.4.2.3 Type-Theoretic Validation via Lean 4 and Mathlib {#4.4.2.3}
+### 4.4.2.2 Type-Theoretic Validation via Lean 4 and Mathlib {#4.4.2.2}
 
 :::note[**Lean 4 Encoding of Information Modulus and Prior Uniqueness via Real Entropy Maximization**]
 :::
@@ -2735,7 +2735,7 @@ Section 4.4.3.1 formalizes the properties of the QBD proof regarding entropy of 
 
 ---
 
-### 4.4.3.3 Calculation: Information Foundations & Cancellation {#4.4.3.3}
+### 4.4.3.2 Calculation: Information Foundations & Cancellation {#4.4.3.2}
 
 :::note[**Computational Verification of Maximum Entropy, Temperature Cancellation, and Relational Loop Closure via Numerical Sweep**]
 :::
@@ -2883,11 +2883,11 @@ Protocol 3: Local Entropy Gain from Relational Loop Closure
 The computational output formally confirms all three foundational pillars: (1) Jaynes maximum entropy on $\{0, 1\}$ evaluates identically to $1\text{ bit} = \ln 2\text{ nats}$; (2) ground-state acceptance rates evaluate identically to $P_{\mathrm{add}} = 1.0$ and $Q_{\mathrm{del}} = 0.5$ across all temperatures $10^{-4} \le T \le 10^4$, proving temperature cancellation; and (3) directed cycle closure yields an exact relational entropy gain of $\Delta S = \ln 2\text{ nats}$.
 
 **In Plain English:**  
-Section 4.4.3.3 formalizes the properties of the QBD calculation regarding information foundations & cancellation.
+Section 4.4.3.2 formalizes the properties of the QBD calculation regarding information foundations & cancellation.
 
 ---
 
-### 4.4.3.4 Type-Theoretic Validation via Lean 4 and Mathlib {#4.4.3.4}
+### 4.4.3.3 Type-Theoretic Validation via Lean 4 and Mathlib {#4.4.3.3}
 
 :::note[**Lean 4 Encoding of Entropy of Closure via Real Logarithmic Path-Count Evaluation**]
 :::
@@ -2982,7 +2982,7 @@ Section 4.4.4.1 formalizes the properties of the QBD proof regarding dimensional
 
 ---
 
-### 4.4.4.3 Type-Theoretic Validation via Lean 4 and Mathlib {#4.4.4.3}
+### 4.4.4.2 Type-Theoretic Validation via Lean 4 and Mathlib {#4.4.4.2}
 
 :::note[**Lean 4 Encoding of Dimensional Equipartition via Real Channel Energy Division**]
 :::
@@ -3066,7 +3066,7 @@ Section 4.4.5.1 formalizes the properties of the QBD proof regarding geometric s
 
 ---
 
-### 4.4.5.3 Type-Theoretic Validation via Lean 4 and Mathlib {#4.4.5.3}
+### 4.4.5.2 Type-Theoretic Validation via Lean 4 and Mathlib {#4.4.5.2}
 
 :::note[**Lean 4 Encoding of Geometric Self-Energy via Six-Port Permittivity Scale**]
 :::
@@ -3167,7 +3167,7 @@ Section 4.4.6.1 formalizes the properties of the QBD proof regarding catalysis c
 
 ---
 
-### 4.4.6.3 Type-Theoretic Validation via Lean 4 and Mathlib {#4.4.6.3}
+### 4.4.6.2 Type-Theoretic Validation via Lean 4 and Mathlib {#4.4.6.2}
 
 :::note[**Lean 4 Encoding of Catalysis Coefficient via Real Exponential Uniqueness and Positivity**]
 :::
@@ -3333,7 +3333,7 @@ Section 4.4.7.2 formalizes the properties of the QBD calculation regarding frict
 
 ---
 
-### 4.4.7.4 Type-Theoretic Validation via Lean 4 and Mathlib {#4.4.7.4}
+### 4.4.7.3 Type-Theoretic Validation via Lean 4 and Mathlib {#4.4.7.3}
 
 :::note[**Lean 4 Encoding of Friction Coefficient via Gaussian Lattice Poisson Summation**]
 :::
@@ -3840,7 +3840,7 @@ Section 4.5.6.1 formalizes the properties of the QBD proof regarding addition pr
 
 ---
 
-### 4.5.6.3 Type-Theoretic Validation via Lean 4 and Mathlib {#4.5.6.3}
+### 4.5.6.2 Type-Theoretic Validation via Lean 4 and Mathlib {#4.5.6.2}
 
 :::note[**Lean 4 Encoding of Addition Probability via Exponential Stress Damping**]
 :::
@@ -3994,7 +3994,7 @@ Section 4.5.7.1 formalizes the properties of the QBD proof regarding deletion pr
 
 ---
 
-### 4.5.7.3 Type-Theoretic Validation via Lean 4 and Mathlib {#4.5.7.3}
+### 4.5.7.2 Type-Theoretic Validation via Lean 4 and Mathlib {#4.5.7.2}
 
 :::note[**Lean 4 Encoding of Deletion Probability via Catalytic Tension and Detailed Balance Ratio**]
 :::
@@ -4413,7 +4413,7 @@ Section 4.6.3.2 formalizes the properties of the QBD calculation regarding eucli
 
 ---
 
-### 4.6.3.4 Type-Theoretic Validation via Lean 4 and Mathlib {#4.6.3.4}
+### 4.6.3.3 Type-Theoretic Validation via Lean 4 and Mathlib {#4.6.3.3}
 
 :::note[**Lean 4 Encoding of Euclidean Transition Measure via Product Laws and Action Additivity**]
 :::
@@ -4602,7 +4602,7 @@ Section 4.6.4.1 formalizes the properties of the QBD proof regarding thermodynam
 
 ---
 
-### 4.6.4.3 Calculation: Irreversibility Check {#4.6.4.3}
+### 4.6.4.2 Calculation: Irreversibility Check {#4.6.4.2}
 
 :::note[**Computational Verification of Shannon Entropy Loss via Stochastic Selection**]
 :::
@@ -4654,11 +4654,11 @@ KL input / output: 0.223143551 / -0.000000000
 The concentration example decreases snapshot entropy by approximately 0.368 nats while increasing full trajectory entropy by approximately 0.325 nats. The latter equals the conditional entropy to numerical precision. KL divergence contracts from approximately 0.223 nats to zero. These values validate the separated information identities rather than an inequality for snapshot entropy production.
 
 **In Plain English:**  
-Section 4.6.4.3 formalizes the properties of the QBD calculation regarding irreversibility check.
+Section 4.6.4.2 formalizes the properties of the QBD calculation regarding irreversibility check.
 
 ---
 
-### 4.6.4.5 Type-Theoretic Validation via Lean 4 and Mathlib {#4.6.4.5}
+### 4.6.4.3 Type-Theoretic Validation via Lean 4 and Mathlib {#4.6.4.3}
 
 :::note[**Lean 4 Encoding of Thermodynamic Arrow via Trajectory Entropy Chain Rule and Data Processing**]
 :::
@@ -5114,7 +5114,7 @@ Section 4.6.5.2 formalizes the properties of the QBD calculation regarding degre
 
 ---
 
-### 4.6.5.4 Type-Theoretic Validation via Lean 4 and Mathlib {#4.6.5.4}
+### 4.6.5.3 Type-Theoretic Validation via Lean 4 and Mathlib {#4.6.5.3}
 
 :::note[**Lean 4 Encoding of Conditional Triangle Drift via Frozen-Tick Pushforward Marginals and Incidence Bounds**]
 :::
@@ -5692,7 +5692,7 @@ Section 4.6.6.2 formalizes the properties of the QBD calculation regarding recip
 
 ---
 
-### 4.6.6.4 Type-Theoretic Validation via Lean 4 Core {#4.6.6.4}
+### 4.6.6.3 Type-Theoretic Validation via Lean 4 Core {#4.6.6.3}
 
 :::note[**Lean 4 Encoding of Exact Unpumped Quiescence via Fixed-Point Support Characterization**]
 :::
@@ -5818,7 +5818,7 @@ Section 4.6.7.1 formalizes the properties of the QBD proof regarding finite-hori
 
 ---
 
-### 4.6.7.3 Type-Theoretic Validation via Lean 4 Core {#4.6.7.3}
+### 4.6.7.2 Type-Theoretic Validation via Lean 4 Core {#4.6.7.2}
 
 :::note[**Lean 4 Encoding of Finite-Horizon Height Bound via Tick Induction and Injective Encoding**]
 :::
@@ -5985,7 +5985,7 @@ Section 4.6.8.1 formalizes the properties of the QBD proof regarding common-heig
 
 ---
 
-### 4.6.8.3 Type-Theoretic Validation via Lean 4 Core {#4.6.8.3}
+### 4.6.8.2 Type-Theoretic Validation via Lean 4 Core {#4.6.8.2}
 
 :::note[**Lean 4 Encoding of Common-Height Shift Equivariance via Uniform Offset Translation**]
 :::
@@ -6331,7 +6331,7 @@ Section 4.7.2.1 formalizes the properties of the QBD proof regarding perron char
 
 ---
 
-### 4.7.2.3 Type-Theoretic Validation via Lean 4 and Mathlib {#4.7.2.3}
+### 4.7.2.2 Type-Theoretic Validation via Lean 4 and Mathlib {#4.7.2.2}
 
 :::note[**Lean 4 Encoding of Perron Characterization of the QSD via Left Eigenvector Equivalence**]
 :::
@@ -6498,7 +6498,7 @@ Section 4.7.3.1 formalizes the properties of the QBD proof regarding geometric l
 
 ---
 
-### 4.7.3.3 Type-Theoretic Validation via Lean 4 and Mathlib {#4.7.3.3}
+### 4.7.3.2 Type-Theoretic Validation via Lean 4 and Mathlib {#4.7.3.2}
 
 :::note[**Lean 4 Encoding of Geometric Lifetime from the QSD via Exact Power Scaling**]
 :::
@@ -6601,7 +6601,7 @@ Section 4.7.4.1 formalizes the properties of the QBD proof regarding conditional
 
 ---
 
-### 4.7.4.3 Type-Theoretic Validation via Lean 4 and Mathlib {#4.7.4.3}
+### 4.7.4.2 Type-Theoretic Validation via Lean 4 and Mathlib {#4.7.4.2}
 
 :::note[**Lean 4 Encoding of Conditional Spectral Convergence via Perron Projection Remainders**]
 :::

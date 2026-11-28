@@ -416,7 +416,7 @@ Section 1.3.5.1 formalizes the properties of the QBD proof regarding finite info
 
 ---
 
-### 1.3.5.3 Type-Theoretic Validation via Lean 4 Core {#1.3.5.3}
+### 1.3.5.2 Type-Theoretic Validation via Lean 4 Core {#1.3.5.2}
 
 :::note[**Lean 4 Encoding of Finite Information Substrate via Support Products and Horizon Summation**]
 :::
@@ -425,7 +425,7 @@ Type-theoretic certification of the discrete counting and quadratic horizon boun
 
 1.  **Model:** Finite directed Boolean graphs with bounded incoming and outgoing degrees, per-tick trial counts for binary additions and at-most-four-outcome triangle deletions, and cumulative horizon sums represent the discrete update support across ticks.
 2.  **Certified Claims:** The module certifies the frozen-snapshot support product bound, the per-tick linear-growth trial exponent bound, and the quadratic horizon sum bound both for abstract bounded trial counts and for concrete candidate-chord and directed-triangle counts in **Finite Information Substrate** <Ref id="1.3.5.1" label="§1.3.5.1" />.
-3.  **Scope Boundary:** Uniform degree bounds and at-most-linear vertex growth are supplied as discrete hypotheses. Real-valued Shannon entropy bounds and the entropy chain rule are certified separately in **Type-Theoretic Validation via Lean 4 and Mathlib** <Ref id="1.3.5.4" label="§1.3.5.4" />.
+3.  **Scope Boundary:** Uniform degree bounds and at-most-linear vertex growth are supplied as discrete hypotheses. Real-valued Shannon entropy bounds and the entropy chain rule are certified separately in **Type-Theoretic Validation via Lean 4 and Mathlib** <Ref id="1.3.5.3" label="§1.3.5.3" />.
 
 ```lean
 import QBD.Ch01.L1_5_5_RelationalVertexEmergence
@@ -575,7 +575,7 @@ Machine-checked Lean 4 proofs certify the formal claims verified in Section 1.3.
 
 ---
 
-### 1.3.5.4 Type-Theoretic Validation via Lean 4 and Mathlib {#1.3.5.4}
+### 1.3.5.3 Type-Theoretic Validation via Lean 4 and Mathlib {#1.3.5.3}
 
 :::note[**Lean 4 Encoding of Finite Information Substrate via Real Shannon Entropy and Chain Rule**]
 :::
@@ -882,7 +882,7 @@ Section 1.3.6.1 formalizes the properties of the QBD proof regarding backward ac
 
 ---
 
-### 1.3.6.3 Type-Theoretic Validation via Lean 4 Core {#1.3.6.3}
+### 1.3.6.2 Type-Theoretic Validation via Lean 4 Core {#1.3.6.2}
 
 :::note[**Lean 4 Encoding of Backward Accumulation via Append-Only Ledgers and Edge Balance**]
 :::
@@ -1181,7 +1181,7 @@ Section 1.3.7.1 formalizes the properties of the QBD proof regarding finite stat
 
 ---
 
-### 1.3.7.3 Type-Theoretic Validation via Lean 4 Core {#1.3.7.3}
+### 1.3.7.2 Type-Theoretic Validation via Lean 4 Core {#1.3.7.2}
 
 :::note[**Lean 4 Encoding of Finite State Recurrence via Pigeonhole Counting and Ledger Separation**]
 :::
@@ -1360,7 +1360,7 @@ Section 1.3.8.1 formalizes the properties of the QBD proof regarding supertask i
 
 ---
 
-### 1.3.8.3 Type-Theoretic Validation via Lean 4 Core {#1.3.8.3}
+### 1.3.8.2 Type-Theoretic Validation via Lean 4 Core {#1.3.8.2}
 
 :::note[**Lean 4 Encoding of Supertask Impossibility via Ordered Step-Interval Induction**]
 :::
@@ -1493,7 +1493,7 @@ Section 1.3.9.1 formalizes the properties of the QBD proof regarding finite capa
 
 ---
 
-### 1.3.9.3 Type-Theoretic Validation via Lean 4 Core {#1.3.9.3}
+### 1.3.9.2 Type-Theoretic Validation via Lean 4 Core {#1.3.9.2}
 
 :::note[**Lean 4 Encoding of Finite History Capacity via Comb Traces and Binary Prefix Trees**]
 :::
@@ -1745,7 +1745,7 @@ Section 1.3.10.1 formalizes the properties of the QBD proof regarding departure 
 
 ---
 
-### 1.3.10.3 Type-Theoretic Validation via Lean 4 and Mathlib {#1.3.10.3}
+### 1.3.10.2 Type-Theoretic Validation via Lean 4 and Mathlib {#1.3.10.2}
 
 :::note[**Lean 4 Encoding of Departure After an Infinite Hold via Measure-Theoretic Geometric Decay**]
 :::
@@ -1884,7 +1884,7 @@ end QBDMathlib.Ch01
 The machine-checked proofs establish the geometric holding recurrence, prove that finite-hold departure probabilities vanish asymptotically for every state and tick, and apply countable subadditivity to certify measure zero for departure after any infinite hold. Time-inhomogeneous transition laws remain outside this formalization. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying the measure-theoretic claims of **Departure After an Infinite Hold** <Ref id="1.3.10" label="§1.3.10" />.
 
 **In Plain English:**  
-Section 1.3.10.3 formalizes the corresponding Chapter 1 statement.
+Section 1.3.10.2 formalizes the corresponding Chapter 1 statement.
 
 ---
 
@@ -1962,7 +1962,7 @@ Section 1.3.11 formalizes the properties of the QBD proof regarding temporal fin
 
 ---
 
-### 1.3.11.3 Type-Theoretic Validation via Lean 4 Core {#1.3.11.3}
+### 1.3.11.2 Type-Theoretic Validation via Lean 4 Core {#1.3.11.2}
 
 :::note[**Lean 4 Encoding of Temporal Finitude via Modular Capacity Assembly and Schedule Contradiction**]
 :::
@@ -2247,7 +2247,7 @@ Section 1.4.6.1 formalizes the properties of the QBD proof regarding irreflexivi
 
 ---
 
-### 1.4.6.3 Type-Theoretic Validation via Lean 4 Core {#1.4.6.3}
+### 1.4.6.2 Type-Theoretic Validation via Lean 4 Core {#1.4.6.2}
 
 :::note[**Lean 4 Encoding of Timestamp Irreflexivity via Fixed-Point Obstruction and Re-Evaluation Divergence**]
 :::
@@ -2417,7 +2417,7 @@ Section 1.4.7.1 formalizes the properties of the QBD proof regarding transitive 
 
 ---
 
-### 1.4.7.3 Type-Theoretic Validation via Lean 4 Core {#1.4.7.3}
+### 1.4.7.2 Type-Theoretic Validation via Lean 4 Core {#1.4.7.2}
 
 :::note[**Lean 4 Encoding of Transitive Causal Monotonicity via Chain Height Induction**]
 :::
@@ -2663,7 +2663,7 @@ Section 1.4.8.1 formalizes the properties of the QBD proof regarding least admis
 
 ---
 
-### 1.4.8.3 Type-Theoretic Validation via Lean 4 Core {#1.4.8.3}
+### 1.4.8.2 Type-Theoretic Validation via Lean 4 Core {#1.4.8.2}
 
 :::note[**Lean 4 Encoding of Least Admissible Causal Height via Strong Birth-Tick Induction**]
 :::
@@ -3061,7 +3061,7 @@ Section 1.5.5.1 formalizes the properties of the QBD proof regarding relational 
 
 ---
 
-### 1.5.5.3 Type-Theoretic Validation via Lean 4 Core {#1.5.5.3}
+### 1.5.5.2 Type-Theoretic Validation via Lean 4 Core {#1.5.5.2}
 
 :::note[**Lean 4 Encoding of Relational Vertex Emergence via Degree Updates and Motif Counting**]
 :::
@@ -3593,7 +3593,7 @@ Section 1.5.6.1 formalizes the properties of the QBD proof regarding reversibili
 
 ---
 
-### 1.5.6.3 Type-Theoretic Validation via Lean 4 Core {#1.5.6.3}
+### 1.5.6.2 Type-Theoretic Validation via Lean 4 Core {#1.5.6.2}
 
 :::note[**Lean 4 Encoding of Primitive Reversibility via Pointwise Active-Field Restoration**]
 :::

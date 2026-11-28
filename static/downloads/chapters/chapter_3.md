@@ -112,49 +112,49 @@ The argument proceeds by exclusion, sequentially eliminating alternative graph c
 │
 ├── 3.1.4 Lemma: Existence and Finiteness
 │   ├── 3.1.4.1 Proof: Existence and Finiteness
-│   ├── 3.1.4.2 Commentary: Problem of Infinity
-│   └── 3.1.4.3 Validation: Lean 4 Core
+│   ├── 3.1.4.2 Validation: Lean 4 Core
+│   └── 3.1.4.3 Commentary: Problem of Infinity
 │
 ├── 3.1.5 Lemma: Exclusion of Reflexivity and Reciprocity
 │   ├── 3.1.5.1 Proof: Exclusion of Reflexivity and Reciprocity
-│   ├── 3.1.5.2 Commentary: Mirror and the Echo
-│   └── 3.1.5.3 Validation: Lean 4 Core
+│   ├── 3.1.5.2 Validation: Lean 4 Core
+│   └── 3.1.5.3 Commentary: Mirror and the Echo
 │
 ├── 3.1.6 Lemma: Exclusion of Cyclic Paths
 │   ├── 3.1.6.1 Proof: Exclusion of Cyclic Paths
-│   ├── 3.1.6.2 Commentary: Infinite Staircase
-│   └── 3.1.6.3 Validation: Lean 4 Core
+│   ├── 3.1.6.2 Validation: Lean 4 Core
+│   └── 3.1.6.3 Commentary: Infinite Staircase
 │
 ├── 3.1.7 Lemma: Global Acyclicity
 │   ├── 3.1.7.1 Proof: Global Acyclicity
 │   ├── 3.1.7.2 Calculation: DAG Verification
-│   ├── 3.1.7.3 Commentary: River of Time
-│   └── 3.1.7.4 Validation: Lean 4 Core
+│   ├── 3.1.7.3 Validation: Lean 4 Core
+│   └── 3.1.7.4 Commentary: River of Time
 │
 ├── 3.1.8 Lemma: Global Connectivity
 │   ├── 3.1.8.1 Proof: Global Connectivity
 │   ├── 3.1.8.2 Calculation: Connectivity Counterexample
-│   ├── 3.1.8.3 Commentary: Unity of the Vacuum
-│   └── 3.1.8.4 Validation: Lean 4 Core
+│   ├── 3.1.8.3 Validation: Lean 4 Core
+│   └── 3.1.8.4 Commentary: Unity of the Vacuum
 │
 ├── 3.1.9 Lemma: Path Uniqueness and Sparsity
 │   ├── 3.1.9.1 Proof: Path Uniqueness and Sparsity
-│   ├── 3.1.9.2 Commentary: Efficiency of the Tree
-│   └── 3.1.9.3 Validation: Lean 4 Core
+│   ├── 3.1.9.2 Validation: Lean 4 Core
+│   └── 3.1.9.3 Commentary: Efficiency of the Tree
 │
 ├── 3.1.10 Lemma: Depth-Parity Bipartition
 │   ├── 3.1.10.1 Proof: Depth-Parity Bipartition
-│   ├── 3.1.10.2 Commentary: Stratification of Spacetime
-│   └── 3.1.10.3 Validation: Lean 4 Core
+│   ├── 3.1.10.2 Validation: Lean 4 Core
+│   └── 3.1.10.3 Commentary: Stratification of Spacetime
 │
 ├── 3.1.11 Lemma: Exclusion of Odd Cycles
 │   ├── 3.1.11.1 Proof: Exclusion of Odd Cycles
-│   ├── 3.1.11.2 Commentary: Impossibility of Accidental Geometry
-│   └── 3.1.11.3 Validation: Lean 4 Core
+│   ├── 3.1.11.2 Validation: Lean 4 Core
+│   └── 3.1.11.3 Commentary: Impossibility of Accidental Geometry
 │
 └── 3.1.12 Proof: Vacuum Structure
-    ├── 3.1.12.1 Diagram: Bipartite Vacuum Structure
-    └── 3.1.12.2 Validation: Lean 4 Core
+    ├── 3.1.12.1 Validation: Lean 4 Core
+    └── 3.1.12.2 Diagram: Bipartite Vacuum Structure
 ```
 
 ### 3.1.3.2 Diagram: Topology of Genesis {#3.1.3.2}
@@ -234,16 +234,7 @@ For $B=1$ the bound is $D+1$; for $B>1$ it is $(B^{D+1}-1)/(B-1)$. If $B=0$, roo
 
 Q.E.D.
 
-### 3.1.4.2 Commentary: Problem of Infinity {#3.1.4.2}
-
-:::info[**Prohibition of Infinite Past Trajectories due to Causal Well-Foundedness**]
-:::
-
-Finiteness uses two independent bounds. A finite horizon limits how many levels can occur, while bounded branching limits the population at each level. Neither premise can replace the other: a single infinite ray has bounded branching, and a root with infinitely many children has depth one. The geometric-series estimate records both inputs and counts the root separately, so the estimate remains meaningful for the degenerate branching values zero and one.
-
-This estimate concerns the initialized substrate. It does not impose a fixed upper bound on the duration of a later trajectory or establish that an unbounded cosmological limit exists. A family of larger finite fragments can be studied by varying the horizon, but convergence of observables along that family is a separate question. The finite bound provides a precise domain for the subsequent tree, parity and counting arguments.
-
-### 3.1.4.3 Type-Theoretic Validation via Lean 4 Core {#3.1.4.3}
+### 3.1.4.2 Type-Theoretic Validation via Lean 4 Core {#3.1.4.2}
 
 :::note[**Lean 4 Encoding of Existence and Finiteness via Bounded Branching and Reachability**]
 :::
@@ -343,6 +334,15 @@ end QBD.Ch03.VacuumTopology
 
 The machine-checked proofs establish that every vacuum topology has positive finite vertex count, respects its uniform branching ceiling, and admits a finite branching budget across its horizon. Continuum scaling limits remain outside this finite combinatorial module. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the finiteness claims of **Existence and Finiteness** <Ref id="3.1.4" label="§3.1.4" />.
 
+### 3.1.4.3 Commentary: Problem of Infinity {#3.1.4.3}
+
+:::info[**Prohibition of Infinite Past Trajectories due to Causal Well-Foundedness**]
+:::
+
+Finiteness uses two independent bounds. A finite horizon limits how many levels can occur, while bounded branching limits the population at each level. Neither premise can replace the other: a single infinite ray has bounded branching, and a root with infinitely many children has depth one. The geometric-series estimate records both inputs and counts the root separately, so the estimate remains meaningful for the degenerate branching values zero and one.
+
+This estimate concerns the initialized substrate. It does not impose a fixed upper bound on the duration of a later trajectory or establish that an unbounded cosmological limit exists. A family of larger finite fragments can be studied by varying the horizon, but convergence of observables along that family is a separate question. The finite bound provides a precise domain for the subsequent tree, parity and counting arguments.
+
 ---
 
 ### 3.1.5 Lemma: Exclusion of Reflexivity and Reciprocity {#3.1.5}
@@ -395,19 +395,7 @@ This is exactly the stated exclusion of cycles of lengths one and two (**Exclusi
 
 Q.E.D.
 
-### 3.1.5.2 Commentary: Mirror and the Echo {#3.1.5.2}
-
-:::info[**Rejection of Instantaneous Causality dictated by the Thermodynamic Arrow**]
-:::
-
-The **Exclusion of Reflexivity and Reciprocity** <Ref id="3.1.5" label="§3.1.5" /> systematically eliminates the two most trivial forms of causal paradox: the "Mirror" (Self-Loop) and the "Echo" (Reciprocity). These illegal structures represent fundamental failures of the underlying causal mechanism to propagate physical information forward in logical time. Unlike a valid causal event which acts as a bridge between distinct states, these pathologies attempt to create information *ex nihilo* or maintain it in a static loop, which contradicts the core principle that causality must be productive and directional.
-
-* A **Self-Loop** ($v \to v$) represents an event that acts as its own cause. In a computational context, this creates a catastrophic deadlock: the event waits for its own output before it can begin. It is a process that consumes logical computational resources without generating any net change in the state of the system, effectively stalling the expansion of the causal manifold.
-* A **Reciprocal Pair** ($u \leftrightarrow v$) represents two events that simultaneously cause each other. If $u$ triggers $v$ and $v$ triggers $u$, there is no distinct temporal ordering between them. This creates a "Simultaneity Singularity" where $t(u) = t(v)$, collapsing the distinction between cause and effect and rendering the logical depth function ill-defined.
-
-By strictly forbidding these structures, we enforce the **Thermodynamic Arrow** even at the microscopic scale. Information must always flow from a distinct *sender* to a distinct *receiver*, traversing a non-zero distance in the causal graph. It can never flow back to the source instantly, ensuring that every interaction drives the system forward and prevents the emergence of stagnant, non-computable configurations.
-
-### 3.1.5.3 Type-Theoretic Validation via Lean 4 Core {#3.1.5.3}
+### 3.1.5.2 Type-Theoretic Validation via Lean 4 Core {#3.1.5.2}
 
 :::note[**Lean 4 Encoding of Exclusion of Reflexivity and Reciprocity via Non-Reconvergence**]
 :::
@@ -448,6 +436,18 @@ end QBD.Ch03.VacuumTopology
 **Verification Summary:**
 
 The machine-checked proofs establish that the rooted non-reconvergent vacuum topology admits neither self-loops nor reciprocal directed pairs, thereby satisfying directed-link constraints automatically. Post-initial dynamical edits remain outside this static topology check. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the exclusion claims of **Exclusion of Reflexivity and Reciprocity** <Ref id="3.1.5" label="§3.1.5" />.
+
+### 3.1.5.3 Commentary: Mirror and the Echo {#3.1.5.3}
+
+:::info[**Rejection of Instantaneous Causality dictated by the Thermodynamic Arrow**]
+:::
+
+The **Exclusion of Reflexivity and Reciprocity** <Ref id="3.1.5" label="§3.1.5" /> systematically eliminates the two most trivial forms of causal paradox: the "Mirror" (Self-Loop) and the "Echo" (Reciprocity). These illegal structures represent fundamental failures of the underlying causal mechanism to propagate physical information forward in logical time. Unlike a valid causal event which acts as a bridge between distinct states, these pathologies attempt to create information *ex nihilo* or maintain it in a static loop, which contradicts the core principle that causality must be productive and directional.
+
+* A **Self-Loop** ($v \to v$) represents an event that acts as its own cause. In a computational context, this creates a catastrophic deadlock: the event waits for its own output before it can begin. It is a process that consumes logical computational resources without generating any net change in the state of the system, effectively stalling the expansion of the causal manifold.
+* A **Reciprocal Pair** ($u \leftrightarrow v$) represents two events that simultaneously cause each other. If $u$ triggers $v$ and $v$ triggers $u$, there is no distinct temporal ordering between them. This creates a "Simultaneity Singularity" where $t(u) = t(v)$, collapsing the distinction between cause and effect and rendering the logical depth function ill-defined.
+
+By strictly forbidding these structures, we enforce the **Thermodynamic Arrow** even at the microscopic scale. Information must always flow from a distinct *sender* to a distinct *receiver*, traversing a non-zero distance in the causal graph. It can never flow back to the source instantly, ensuring that every interaction drives the system forward and prevents the emergence of stagnant, non-computable configurations.
 
 ---
 
@@ -490,16 +490,7 @@ a contradiction. No directed cycle exists (**Exclusion of Cyclic Paths** <Ref id
 
 Q.E.D.
 
-### 3.1.6.2 Commentary: Infinite Staircase {#3.1.6.2}
-
-:::info[**Visual Representation of the Timestamp Paradox within Closed Loops**]
-:::
-
-Root reachability supplies the entry point used in the cycle contradiction. A directed root path entering a proposed cycle has an incoming edge at its first cycle vertex that differs from the cycle predecessor edge. This violates non-reconvergence. The root cannot itself be the entry vertex of a directed cycle because its indegree is zero. These are the specific reasons that the initial graph is acyclic under the stated premises.
-
-The argument does not infer spatial acyclicity from equal initial height labels. Equal labels prevent chronological mediation along those edges but do not prohibit a spatial cycle as a matter of graph theory. Later geometric triangles belong to the active spatial graph, whereas the strict dependency order belongs to creation occurrences. Keeping those domains separate allows the initial tree theorem to coexist with subsequent geometric cycle creation.
-
-### 3.1.6.3 Type-Theoretic Validation via Lean 4 Core {#3.1.6.3}
+### 3.1.6.2 Type-Theoretic Validation via Lean 4 Core {#3.1.6.2}
 
 :::note[**Lean 4 Encoding of Exclusion of Cyclic Paths via Unique-Parent Descent**]
 :::
@@ -554,6 +545,15 @@ end QBD.Ch03.VacuumTopology
 **Verification Summary:**
 
 The machine-checked proof confirms that unique-parent non-reconvergence and root reachability rule out every positive-length directed cycle in the initial vacuum topology. Dynamical spatial cycles created after initialization remain outside this static check. The Lean 4 kernel accepts the closed proof term using only standard axioms, certifying the acyclicity claim of **Exclusion of Cyclic Paths** <Ref id="3.1.6" label="§3.1.6" />.
+
+### 3.1.6.3 Commentary: Infinite Staircase {#3.1.6.3}
+
+:::info[**Visual Representation of the Timestamp Paradox within Closed Loops**]
+:::
+
+Root reachability supplies the entry point used in the cycle contradiction. A directed root path entering a proposed cycle has an incoming edge at its first cycle vertex that differs from the cycle predecessor edge. This violates non-reconvergence. The root cannot itself be the entry vertex of a directed cycle because its indegree is zero. These are the specific reasons that the initial graph is acyclic under the stated premises.
+
+The argument does not infer spatial acyclicity from equal initial height labels. Equal labels prevent chronological mediation along those edges but do not prohibit a spatial cycle as a matter of graph theory. Later geometric triangles belong to the active spatial graph, whereas the strict dependency order belongs to creation occurrences. Keeping those domains separate allows the initial tree theorem to coexist with subsequent geometric cycle creation.
 
 ---
 
@@ -691,18 +691,7 @@ Sparsity Check (E=V-1): True
 **Conclusion:**
 The boolean output `True` confirms that the Bethe Fragment construction produces a valid Directed Acyclic Graph (DAG). The absence of cycles verifies that the **Logical Depth** function acts as a monotonic clock, ensuring that causal influence propagates strictly from the root to the leaves without closed timelike curves. Furthermore, the edge count corresponds exactly to $|V| - 1$ (9 edges for 10 nodes), satisfying the sparsity condition. These results verify that the recursive construction method yields a structure compliant with the global acyclicity constraint.
 
-### 3.1.7.3 Commentary: River of Time {#3.1.7.3}
-
-:::info[**Enforcement of Absolute Temporal Flow arising from Global Acyclicity**]
-:::
-
-Synthesizing the systematic exclusions of self-loops, reciprocal pairs, and macro-cycles establishes the global topological property of acyclicity across the pre-geometric substrate. This constraint guarantees that the causal graph functions strictly as a Directed Acyclic Graph (DAG). Within a DAG structure, information flow is absolute and irreversible: any signal propagating downstream along directed edges can never return to its originating vertex, ensuring that local updates advance relentlessly toward the current temporal frontier.
-
-This global acyclicity provides the structural mechanism for the absolute directionality of time. In the absence of a DAG topology, temporal progress could swirl into local recirculating eddies, trapping physical processes within infinite recurrence loops. The vacuum architecture guarantees from its inception that the universe behaves as a directed river flowing continuously from its pre-geometric source, rather than a closed whirlpool that traps causal information in static equilibrium.
-
-The depth certificate uses acyclicity supplied by the preceding exclusions and then constructs a bounded rank on the finite initial graph. It does not assume that a longest-path depth in an arbitrary cyclic graph automatically has the edge-increment property. The earlier finiteness and timestamp-to-acyclicity arguments remain dependencies of the physical initial-state conclusion; a correct conditional depth calculation does not independently establish those premises.
-
-### 3.1.7.4 Type-Theoretic Validation via Lean 4 Core {#3.1.7.4}
+### 3.1.7.3 Type-Theoretic Validation via Lean 4 Core {#3.1.7.3}
 
 :::note[**Lean 4 Encoding of Global Acyclicity via Root-Path Depth Increments**]
 :::
@@ -769,6 +758,17 @@ end QBD.Ch03.VacuumTopology
 **Verification Summary:**
 
 The machine-checked proofs confirm that root-path depth vanishes at the root, increases by exactly one across every directed edge, and renders the initial vacuum topology a globally acyclic directed graph. Subsequent dynamical updates remain outside this static topology certificate. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the global acyclicity claims of **Global Acyclicity** <Ref id="3.1.7" label="§3.1.7" />.
+
+### 3.1.7.4 Commentary: River of Time {#3.1.7.4}
+
+:::info[**Enforcement of Absolute Temporal Flow arising from Global Acyclicity**]
+:::
+
+Synthesizing the systematic exclusions of self-loops, reciprocal pairs, and macro-cycles establishes the global topological property of acyclicity across the pre-geometric substrate. This constraint guarantees that the causal graph functions strictly as a Directed Acyclic Graph (DAG). Within a DAG structure, information flow is absolute and irreversible: any signal propagating downstream along directed edges can never return to its originating vertex, ensuring that local updates advance relentlessly toward the current temporal frontier.
+
+This global acyclicity provides the structural mechanism for the absolute directionality of time. In the absence of a DAG topology, temporal progress could swirl into local recirculating eddies, trapping physical processes within infinite recurrence loops. The vacuum architecture guarantees from its inception that the universe behaves as a directed river flowing continuously from its pre-geometric source, rather than a closed whirlpool that traps causal information in static equilibrium.
+
+The depth certificate uses acyclicity supplied by the preceding exclusions and then constructs a bounded rank on the finite initial graph. It does not assume that a longest-path depth in an arbitrary cyclic graph automatically has the edge-increment property. The earlier finiteness and timestamp-to-acyclicity arguments remain dependencies of the physical initial-state conclusion; a correct conditional depth calculation does not independently establish those premises.
 
 ---
 
@@ -862,16 +862,7 @@ Symmetry Reduction Factor: 6.0x
 **Conclusion:**
 The disconnected graph exhibits $3! \times 3! \times 2 = 72$ automorphisms, arising from permuting leaves within each star together with swapping the two isomorphic components. Introducing the asymmetric bridge $(3, 4)$ fixes leaf $3$, distinguishes centers $0$ and $4$ by their indegree and outdegree roles, and leaves only $2! \times 3! = 12$ automorphisms ($2!$ permutations on $\{1, 2\}$ and $3!$ on $\{5, 6, 7\}$), a $6.0\times$ reduction. Crucially, this coupling splits the vertex automorphism orbits from two orbits of sizes $[2, 6]$ (orbit-partition Shannon entropy $H_S \approx 0.8113$ bits) into five orbits of sizes $[1, 1, 1, 2, 3]$ ($H_S \approx 2.1556$ bits): coupling increases orbit-partition diversity while lowering $|\operatorname{Aut}(G)|$. Larger $|\operatorname{Aut}(G)|$ therefore cannot by itself enforce connectedness; connectivity in **Global Connectivity** <Ref id="3.1.8" label="§3.1.8" /> follows directly from the root-reachability premise of **Vacuum Topology** <Ref id="3.1.2" label="§3.1.2" />. By contrast, positive $\log_2|\operatorname{Aut}(G)|$ weighting in **Structural Optimality Metric** <Ref id="3.2.10" label="§3.2.10" /> evaluates candidates only after connectedness and coordination filters restrict the tree class.
 
-### 3.1.8.3 Commentary: Unity of the Vacuum {#3.1.8.3}
-
-:::info[**Rejection of Disconnected Initial States due to Thermodynamic Principles**]
-:::
-
-Connectivity follows from a designated common origin rather than from a generic partial order. Each root path supplies an undirected route when orientations are forgotten. To join two vertices, one can traverse the first root path backwards and the second forwards, then erase repetitions if a simple path is wanted. The resulting weak connectivity is exactly the property needed in the finite tree characterization.
-
-It would be stronger to require a directed path between every ordered pair of vertices. An outward rooted tree generally fails that condition: distinct leaves have no outgoing route to one another. The proof therefore establishes weak connectivity and directed reachability from the root, with neither substituted for the other. It also leaves disconnected alternative initial-state models outside the stipulated class rather than claiming that local short-path admission alone excludes them.
-
-### 3.1.8.4 Type-Theoretic Validation via Lean 4 Core {#3.1.8.4}
+### 3.1.8.3 Type-Theoretic Validation via Lean 4 Core {#3.1.8.3}
 
 :::note[**Lean 4 Encoding of Global Connectivity via Rooted Undirected Walks**]
 :::
@@ -910,6 +901,15 @@ end QBD.Ch03.VacuumTopology
 **Verification Summary:**
 
 The machine-checked proof establishes that every pair of vertices in the initial vacuum topology is connected by an undirected walk passing through the root, certifying global weak connectivity. Multi-component initial states remain outside the vacuum topology assumptions. The Lean 4 kernel accepts the closed proof term using only standard axioms, certifying the connectivity claim of **Global Connectivity** <Ref id="3.1.8" label="§3.1.8" />.
+
+### 3.1.8.4 Commentary: Unity of the Vacuum {#3.1.8.4}
+
+:::info[**Rejection of Disconnected Initial States due to Thermodynamic Principles**]
+:::
+
+Connectivity follows from a designated common origin rather than from a generic partial order. Each root path supplies an undirected route when orientations are forgotten. To join two vertices, one can traverse the first root path backwards and the second forwards, then erase repetitions if a simple path is wanted. The resulting weak connectivity is exactly the property needed in the finite tree characterization.
+
+It would be stronger to require a directed path between every ordered pair of vertices. An outward rooted tree generally fails that condition: distinct leaves have no outgoing route to one another. The proof therefore establishes weak connectivity and directed reachability from the root, with neither substituted for the other. It also leaves disconnected alternative initial-state models outside the stipulated class rather than claiming that local short-path admission alone excludes them.
 
 ---
 
@@ -951,16 +951,7 @@ The underlying graph is connected (**Global Connectivity** <Ref id="3.1.8" label
 
 Q.E.D.
 
-### 3.1.9.2 Commentary: Efficiency of the Tree {#3.1.9.2}
-
-:::info[**Maximization of Rewrite Potential achieved by the Elimination of Transitive Redundancy**]
-:::
-
-The edge count is obtained by summing incoming degrees. Root reachability ensures that every non-root vertex has at least one incoming edge, and non-reconvergence limits that number to one. The root contributes zero. Every edge contributes exactly once to this sum at its target, giving the exact finite identity rather than an asymptotic sparsity estimate or a heuristic preference for minimal wiring.
-
-This identity describes the initial tree class. It does not assert that the active graph keeps the same edge count after a geometric chord is added. A chord can create an additional incoming incidence and a spatial cycle without deleting an earlier historical occurrence. The distinction permits later calculations to use the initial count as a reference while separately accounting for added and removed active edges under the stochastic scheduler.
-
-### 3.1.9.3 Type-Theoretic Validation via Lean 4 Core {#3.1.9.3}
+### 3.1.9.2 Type-Theoretic Validation via Lean 4 Core {#3.1.9.2}
 
 :::note[**Lean 4 Encoding of Path Uniqueness and Sparsity via Unique Root Paths and Edge Counting**]
 :::
@@ -1120,6 +1111,15 @@ end QBD.Ch03.VacuumTopology
 
 The machine-checked proofs establish that every vertex admits a unique directed path from the root, that non-root indegrees equal one while root indegree is zero, and that total edge cardinality equals vertex count minus one. Dynamical edge accretion remains outside this initial-tree certificate. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the uniqueness and sparsity claims of **Path Uniqueness and Sparsity** <Ref id="3.1.9" label="§3.1.9" />.
 
+### 3.1.9.3 Commentary: Efficiency of the Tree {#3.1.9.3}
+
+:::info[**Maximization of Rewrite Potential achieved by the Elimination of Transitive Redundancy**]
+:::
+
+The edge count is obtained by summing incoming degrees. Root reachability ensures that every non-root vertex has at least one incoming edge, and non-reconvergence limits that number to one. The root contributes zero. Every edge contributes exactly once to this sum at its target, giving the exact finite identity rather than an asymptotic sparsity estimate or a heuristic preference for minimal wiring.
+
+This identity describes the initial tree class. It does not assert that the active graph keeps the same edge count after a geometric chord is added. A chord can create an additional incoming incidence and a spatial cycle without deleting an earlier historical occurrence. The distinction permits later calculations to use the initial count as a reference while separately accounting for added and removed active edges under the stochastic scheduler.
+
 ---
 
 ### 3.1.10 Lemma: Depth-Parity Bipartition {#3.1.10}
@@ -1175,16 +1175,7 @@ $$
 
 Q.E.D.
 
-### 3.1.10.2 Commentary: Stratification of Spacetime {#3.1.10.2}
-
-:::info[**Emergent Layering in the Vacuum resulting from Strictly Directed Flow**]
-:::
-
-The **Depth-Parity Bipartition** <Ref id="3.1.10" label="§3.1.10" /> reveals a hidden structural symmetry in the vacuum: it is strictly stratified. Because causal flow moves unidirectionally away from the root, every discrete step advances the system exactly one level deeper into its history. This creates a rigid "checkerboard" structure that effectively segments the causal graph into distinct, non-interacting generations.
-
-You are either on an Even layer ($0, 2, 4, \dots$) or an Odd layer ($1, 3, 5, \dots$). You can never jump from Even to Even, or Odd to Odd, because that would require a path of length zero or two, both of which are forbidden in a tree. This is physically profound because it forbids "horizontal" causal influence in the vacuum. Influence can only propagate *down* the generations. This strict layering is what prevents the vacuum from accidentally forming geometry: it lacks the "horizontal" connections required to close a triangle. The vacuum is a stack of causal generations: perfectly ordered but spatially disconnected within each moment of time, requiring higher-order constructive rules to link these strata into the cohesive fabric of modern spacetime.
-
-### 3.1.10.3 Type-Theoretic Validation via Lean 4 Core {#3.1.10.3}
+### 3.1.10.2 Type-Theoretic Validation via Lean 4 Core {#3.1.10.2}
 
 :::note[**Lean 4 Encoding of Depth-Parity Bipartition via Modular Depth Stratification**]
 :::
@@ -1249,6 +1240,15 @@ end QBD.Ch03.VacuumTopology
 
 The machine-checked proof confirms that coloring vertices by root-path depth modulo two produces a valid bipartition of the initial vacuum topology. Parity-breaking chord insertions belong to the subsequent ignition analysis. The Lean 4 kernel accepts the closed proof term using only standard axioms, certifying the bipartition claim of **Depth-Parity Bipartition** <Ref id="3.1.10" label="§3.1.10" />.
 
+### 3.1.10.3 Commentary: Stratification of Spacetime {#3.1.10.3}
+
+:::info[**Emergent Layering in the Vacuum resulting from Strictly Directed Flow**]
+:::
+
+The **Depth-Parity Bipartition** <Ref id="3.1.10" label="§3.1.10" /> reveals a hidden structural symmetry in the vacuum: it is strictly stratified. Because causal flow moves unidirectionally away from the root, every discrete step advances the system exactly one level deeper into its history. This creates a rigid "checkerboard" structure that effectively segments the causal graph into distinct, non-interacting generations.
+
+You are either on an Even layer ($0, 2, 4, \dots$) or an Odd layer ($1, 3, 5, \dots$). You can never jump from Even to Even, or Odd to Odd, because that would require a path of length zero or two, both of which are forbidden in a tree. This is physically profound because it forbids "horizontal" causal influence in the vacuum. Influence can only propagate *down* the generations. This strict layering is what prevents the vacuum from accidentally forming geometry: it lacks the "horizontal" connections required to close a triangle. The vacuum is a stack of causal generations: perfectly ordered but spatially disconnected within each moment of time, requiring higher-order constructive rules to link these strata into the cohesive fabric of modern spacetime.
+
 ---
 
 ### 3.1.11 Lemma: Exclusion of Odd Cycles {#3.1.11}
@@ -1307,16 +1307,7 @@ $$
 
 Q.E.D.
 
-### 3.1.11.2 Commentary: Impossibility of Accidental Geometry {#3.1.11.2}
-
-:::info[**Demonstration of the Pre-Geometric Nature of the Vacuum caused by Topological Constraints**]
-:::
-
-As established by the **Exclusion of Odd Cycles** <Ref id="3.1.11" label="§3.1.11" />, a pre-existing continuous geometry cannot exist within the primitive vacuum state. Because the vacuum graph remains strictly bipartite under the Depth-Parity Bipartition, it is mathematically incapable of supporting any odd-length directed loops, including the minimal $3$-cycle required for spatial quanta.
-
-This fundamental topological restriction confirms that spatial geometry does not serve as an eternal background arena for physical processes. Instead, space emerges dynamically as a secondary phenomenon when rewriting operations break the bipartite symmetry of the vacuum tree. By bypassing the inherent stratification of the vacuum, these operations transition the uncurved pre-geometric substrate into a non-trivial spatial manifold, effectively knitting the disparate temporal layers together to synthesize the three-dimensional structures we observe in the emergent macroscopic world.
-
-### 3.1.11.3 Type-Theoretic Validation via Lean 4 Core {#3.1.11.3}
+### 3.1.11.2 Type-Theoretic Validation via Lean 4 Core {#3.1.11.2}
 
 :::note[**Lean 4 Encoding of Exclusion of Odd Cycles via Bipartite Walk Parity**]
 :::
@@ -1400,6 +1391,15 @@ end QBD.Ch03.VacuumTopology
 
 The machine-checked proofs establish that bipartiteness forces every closed undirected walk to have even length, categorically excluding odd cycles and directed three-cycles from the initial vacuum topology. Post-tunneling triangle formation remains outside this static vacuum certificate. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the odd-cycle exclusion of **Exclusion of Odd Cycles** <Ref id="3.1.11" label="§3.1.11" />.
 
+### 3.1.11.3 Commentary: Impossibility of Accidental Geometry {#3.1.11.3}
+
+:::info[**Demonstration of the Pre-Geometric Nature of the Vacuum caused by Topological Constraints**]
+:::
+
+As established by the **Exclusion of Odd Cycles** <Ref id="3.1.11" label="§3.1.11" />, a pre-existing continuous geometry cannot exist within the primitive vacuum state. Because the vacuum graph remains strictly bipartite under the Depth-Parity Bipartition, it is mathematically incapable of supporting any odd-length directed loops, including the minimal $3$-cycle required for spatial quanta.
+
+This fundamental topological restriction confirms that spatial geometry does not serve as an eternal background arena for physical processes. Instead, space emerges dynamically as a secondary phenomenon when rewriting operations break the bipartite symmetry of the vacuum tree. By bypassing the inherent stratification of the vacuum, these operations transition the uncurved pre-geometric substrate into a non-trivial spatial manifold, effectively knitting the disparate temporal layers together to synthesize the three-dimensional structures we observe in the emergent macroscopic world.
+
 ---
 
 ### 3.1.12 Proof: Vacuum Structure {#3.1.12}
@@ -1423,33 +1423,7 @@ Each edge increases the unique root-path depth by one, so its endpoints have opp
 
 Q.E.D.
 
-### 3.1.12.1 Diagram: Bipartite Vacuum Structure {#3.1.12.1}
-
-:::note[**Visualization of the Depth-Parity Stratification through the Vacuum**]
-:::
-
-```text
-                           [ ROOT ] (d=0)
-                              │
-    LEVEL 0 (EVEN)            │
-  ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ┼ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─
-    LEVEL 1 (ODD)       ┌─────┴─────┐
-                        ▼           ▼
-                      [ A ]       [ B ] < - - - FORBIDDEN
-                        │           │           (Same Parity)
-  ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ┼ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─
-    LEVEL 2 (EVEN)      │           │
-                  ┌─────▼─────┐   ┌─▼─┐
-                  ▼           ▼   ▼   ▼
-                [ C ]       [ D ] [ E ] [ F ]
-
-    RESULT:
-    1. Even-length paths end at the same parity. Odd-length paths flip it.
-    2. Cycles (returning to self) must be Even length.
-    3. Therefore, no Odd Cycles can exist.
-```
-
-### 3.1.12.2 Type-Theoretic Validation via Lean 4 Core {#3.1.12.2}
+### 3.1.12.1 Type-Theoretic Validation via Lean 4 Core {#3.1.12.1}
 
 :::note[**Lean 4 Encoding of Vacuum Structure via Modular Rooted-Tree Assembly**]
 :::
@@ -1530,6 +1504,32 @@ end QBD.Ch03.VacuumTopology
 
 The machine-checked proof unifies all eight per-lemma certificates into a single closed theorem confirming that every initial vacuum topology is a finite, acyclic, weakly connected, sparse, bipartite rooted tree free of odd cycles. Dynamical evolution from this vacuum remains outside this static assembly. The Lean 4 kernel accepts the closed proof term using only standard axioms, certifying the logical synthesis of **Vacuum Structure** <Ref id="3.1.12" label="§3.1.12" />.
 
+### 3.1.12.2 Diagram: Bipartite Vacuum Structure {#3.1.12.2}
+
+:::note[**Visualization of the Depth-Parity Stratification through the Vacuum**]
+:::
+
+```text
+                           [ ROOT ] (d=0)
+                              │
+    LEVEL 0 (EVEN)            │
+  ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ┼ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─
+    LEVEL 1 (ODD)       ┌─────┴─────┐
+                        ▼           ▼
+                      [ A ]       [ B ] < - - - FORBIDDEN
+                        │           │           (Same Parity)
+  ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ┼ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─
+    LEVEL 2 (EVEN)      │           │
+                  ┌─────▼─────┐   ┌─▼─┐
+                  ▼           ▼   ▼   ▼
+                [ C ]       [ D ] [ E ] [ F ]
+
+    RESULT:
+    1. Even-length paths end at the same parity. Odd-length paths flip it.
+    2. Cycles (returning to self) must be Even length.
+    3. Therefore, no Odd Cycles can exist.
+```
+
 ---
 
 ### 3.1.Z Implications and Synthesis {#3.1.Z}
@@ -1579,16 +1579,7 @@ structure RegularBetheFragment {N : Nat} (G : VacuumTopology N) (d : Nat) : Prop
   leaves_at_depth : ∀ v, G.outdegree v = 0 ↔ G.depth v = d
 ```
 
-### 3.2.1.1 Commentary: Regular Bethe Fragment {#3.2.1.1}
-
-:::info[**Epistemological Significance of Bethe Regularity in Vacuum Initialization via Relational Uniformity**]
-:::
-
-The selection of the Regular Bethe Fragment as the vacuum state $G_0$ resolves the initial condition problem by establishing a pre-geometric substrate of maximal relational indistinguishability. By enforcing a uniform coordination number $k_{deg}$ across all internal vertices, the structure remains completely uniform away from the finite boundary layer, thereby maximizing global automorphism symmetry and relational uniformity <Cite id="A.115" label="(Woess, 2000)" />. This uniform architecture ensures that the vacuum strictly avoids localized anomalies or preferred regions that would otherwise violate background independence.
-
-Furthermore, we maximize the geometric potential of this pre-geometric state by providing the highest possible density of compliant 2-path rewrite sites per vertex. By balancing this maximal branching density with the demand for structural indistinguishability among internal vertices, the Regular Bethe Fragment serves as the unique, optimal substrate permitted by the axioms for the subsequent dynamical evolution of geometry and physics.
-
-### 3.2.1.2 Diagram: Fragment Topology {#3.2.1.2}
+### 3.2.1.1 Diagram: Fragment Topology {#3.2.1.1}
 
 :::note[**Visual Representation of Bethe Fragments by Varying Coordination Numbers**]
 :::
@@ -1614,6 +1605,15 @@ Furthermore, we maximize the geometric potential of this pre-geometric state by 
    3. Entropy:    Positions are indistinguishable (Maximal Relational Entropy).
 ```
 
+### 3.2.1.2 Commentary: Regular Bethe Fragment {#3.2.1.2}
+
+:::info[**Epistemological Significance of Bethe Regularity in Vacuum Initialization via Relational Uniformity**]
+:::
+
+The selection of the Regular Bethe Fragment as the vacuum state $G_0$ resolves the initial condition problem by establishing a pre-geometric substrate of maximal relational indistinguishability. By enforcing a uniform coordination number $k_{deg}$ across all internal vertices, the structure remains completely uniform away from the finite boundary layer, thereby maximizing global automorphism symmetry and relational uniformity <Cite id="A.115" label="(Woess, 2000)" />. This uniform architecture ensures that the vacuum strictly avoids localized anomalies or preferred regions that would otherwise violate background independence.
+
+Furthermore, we maximize the geometric potential of this pre-geometric state by providing the highest possible density of compliant 2-path rewrite sites per vertex. By balancing this maximal branching density with the demand for structural indistinguishability among internal vertices, the Regular Bethe Fragment serves as the unique, optimal substrate permitted by the axioms for the subsequent dynamical evolution of geometry and physics.
+
 ---
 
 ### 3.2.2 Theorem: Optimal Vacuum {#3.2.2}
@@ -1635,69 +1635,69 @@ The proof proceeds by exclusion, sequentially eliminating suboptimal topologies 
 │
 ├── 3.2.3 Lemma: Exclusion of Cyclic Topologies
 │   ├── 3.2.3.1 Proof: Exclusion of Cyclic Topologies
-│   ├── 3.2.3.2 Commentary: Cycle Exclusion
-│   └── 3.2.3.3 Validation: Lean 4 Core
+│   ├── 3.2.3.2 Validation: Lean 4 Core
+│   └── 3.2.3.3 Commentary: Cycle Exclusion
 │
 ├── 3.2.4 Lemma: Exclusion of Short-Range Loops
 │   ├── 3.2.4.1 Proof: Exclusion of Short-Range Loops
-│   ├── 3.2.4.2 Commentary: Short Loop Exclusion
-│   └── 3.2.4.3 Validation: Lean 4 Core
+│   ├── 3.2.4.2 Validation: Lean 4 Core
+│   └── 3.2.4.3 Commentary: Short Loop Exclusion
 │
 ├── 3.2.5 Lemma: Exclusion of Disconnected States
 │   ├── 3.2.5.1 Proof: Exclusion of Disconnected States
-│   ├── 3.2.5.2 Commentary: One Universe
-│   └── 3.2.5.3 Validation: Lean 4 Core
+│   ├── 3.2.5.2 Validation: Lean 4 Core
+│   └── 3.2.5.3 Commentary: One Universe
 │
 ├── 3.2.6 Lemma: Exclusion of Redundant DAGs
 │   ├── 3.2.6.1 Proof: Exclusion of Redundant DAGs
-│   ├── 3.2.6.2 Commentary: Efficiency of Sparsity
-│   └── 3.2.6.3 Validation: Lean 4 Core
+│   ├── 3.2.6.2 Validation: Lean 4 Core
+│   └── 3.2.6.3 Commentary: Efficiency of Sparsity
 │
 ├── 3.2.7 Lemma: Site Maximality
 │   ├── 3.2.7.1 Proof: Site Maximality
-│   ├── 3.2.7.2 Commentary: Parallel Processing
-│   └── 3.2.7.3 Validation: Lean 4 Core
+│   ├── 3.2.7.2 Validation: Lean 4 Core
+│   └── 3.2.7.3 Commentary: Parallel Processing
 │
 ├── 3.2.8 Lemma: Degree Regularity
 │   ├── 3.2.8.1 Proof: Degree Regularity
 │   ├── 3.2.8.2 Calculation: Entropy Comparison
-│   ├── 3.2.8.3 Commentary: Democracy of the Vacuum
-│   └── 3.2.8.4 Validation: Lean 4 Core
+│   ├── 3.2.8.3 Validation: Lean 4 Core
+│   └── 3.2.8.4 Commentary: Democracy of the Vacuum
 │
 ├── 3.2.9 Lemma: Orbit Transitivity
 │   ├── 3.2.9.1 Proof: Orbit Transitivity
-│   ├── 3.2.9.2 Commentary: Symmetry Breaking
-│   └── 3.2.9.3 Validation: Lean 4 Core
+│   ├── 3.2.9.2 Validation: Lean 4 Core
+│   └── 3.2.9.3 Commentary: Symmetry Breaking
 │
 ├── 3.2.10 Lemma: Structural Optimality Metric
 │   ├── 3.2.10.1 Proof: Structural Optimality Metric
-│   ├── 3.2.10.2 Commentary: Structural Optimality
-│   └── 3.2.10.3 Validation: Lean 4 and Mathlib
+│   ├── 3.2.10.2 Validation: Lean 4 and Mathlib
+│   └── 3.2.10.3 Commentary: Structural Optimality
 │
 ├── 3.2.11 Lemma: Quantitative Supremacy
 │   ├── 3.2.11.1 Proof: Quantitative Supremacy
-│   ├── 3.2.11.2 Commentary: Quantitative Bounds
-│   ├── 3.2.11.3 Calculation: Small N Census
-│   ├── 3.2.11.4 Calculation: Large Depth Scaling
-│   └── 3.2.11.5 Validation: Lean 4 Core
+│   ├── 3.2.11.2 Calculation: Small N Census
+│   ├── 3.2.11.3 Calculation: Large Depth Scaling
+│   ├── 3.2.11.4 Validation: Lean 4 Core
+│   └── 3.2.11.5 Commentary: Quantitative Bounds
 │
 ├── 3.2.12 Corollary: The Simplicial Manifold Condition
 │
 ├── 3.2.13 Lemma: The Simplicial Closure Constraint
 │   ├── 3.2.13.1 Proof: The Simplicial Closure Constraint
-│   ├── 3.2.13.2 Commentary: Simplicial Closure Constraint
-│   └── 3.2.13.3 Validation: Lean 4 Core
+│   ├── 3.2.13.2 Validation: Lean 4 Core
+│   └── 3.2.13.3 Commentary: Simplicial Closure Constraint
 │
 ├── 3.2.14 Lemma: Extensive Leaf Boundary of Bethe Fragments
 │   ├── 3.2.14.1 Proof: Extensive Leaf Boundary of Bethe Fragments
-│   ├── 3.2.14.2 Commentary: Wavefront Absorption
-│   └── 3.2.14.3 Validation: Lean 4 Core
+│   ├── 3.2.14.2 Validation: Lean 4 Core
+│   └── 3.2.14.3 Commentary: Wavefront Absorption
 │
 ├── 3.2.15 Lemma: Full Triangle Incidence Check
 │   ├── 3.2.15.1 Proof: Full Triangle Incidence Check
 │   ├── 3.2.15.2 Calculation: Interacting Chord Face Counts
-│   ├── 3.2.15.3 Commentary: Choice of Face Set and Check Stage
-│   └── 3.2.15.4 Validation: Lean 4 Core
+│   ├── 3.2.15.3 Validation: Lean 4 Core
+│   └── 3.2.15.4 Commentary: Choice of Face Set and Check Stage
 │
 └── 3.2.16 Proof: Optimal Vacuum
     ├── 3.2.16.1 Validation: Lean 4 Core
@@ -1744,16 +1744,7 @@ An undirected cycle is excluded by $U_0=E(T)$. A directed simple cycle of length
 
 Q.E.D.
 
-### 3.2.3.2 Commentary: Cycle Exclusion {#3.2.3.2}
-
-:::info[**Topological Protection of Manifold Integrity and Homology via Planarity Constraints**]
-:::
-
-The exclusion of an initial directed cycle uses the initial-state ancestry conditions. It is not a prohibition on every spatial cycle that can occur after nucleation. The indegree count exhausts the edge budget of a spanning tree. It also excludes reciprocal pairs, which would project to a single undirected edge. This places the exclusion within the chosen vacuum class and prevents it from contradicting the triangle-producing rewrite rule.
-
-The same distinction matters for optimization. A graph excluded by these initial-state premises is outside the score comparison domain before any entropy is calculated. A favorable score cannot readmit it, and an unfavorable score is not the reason it was excluded. The construction consequently separates the admissible topology, the regularity filter and the finite weighted-score comparison into distinct mathematical questions with explicit assumptions.
-
-### 3.2.3.3 Type-Theoretic Validation via Lean 4 Core {#3.2.3.3}
+### 3.2.3.2 Type-Theoretic Validation via Lean 4 Core {#3.2.3.2}
 
 :::note[**Lean 4 Encoding of Exclusion of Cyclic Topologies via Undirected Cycle Elimination**]
 :::
@@ -1837,6 +1828,15 @@ end QBD.Ch03.VacuumTopology
 
 The machine-checked proof confirms that the underlying undirected graph of every rooted vacuum topology admits no simple cycle, confirming its tree structure. Post-initialization cyclic deformations remain outside this static exclusion module. The Lean 4 kernel accepts the closed proof term using only standard axioms, certifying the cycle exclusion of **Exclusion of Cyclic Topologies** <Ref id="3.2.3" label="§3.2.3" />.
 
+### 3.2.3.3 Commentary: Cycle Exclusion {#3.2.3.3}
+
+:::info[**Topological Protection of Manifold Integrity and Homology via Planarity Constraints**]
+:::
+
+The exclusion of an initial directed cycle uses the initial-state ancestry conditions. It is not a prohibition on every spatial cycle that can occur after nucleation. The indegree count exhausts the edge budget of a spanning tree. It also excludes reciprocal pairs, which would project to a single undirected edge. This places the exclusion within the chosen vacuum class and prevents it from contradicting the triangle-producing rewrite rule.
+
+The same distinction matters for optimization. A graph excluded by these initial-state premises is outside the score comparison domain before any entropy is calculated. A favorable score cannot readmit it, and an unfavorable score is not the reason it was excluded. The construction consequently separates the admissible topology, the regularity filter and the finite weighted-score comparison into distinct mathematical questions with explicit assumptions.
+
 ---
 
 ### 3.2.4 Lemma: Exclusion of Short-Range Loops {#3.2.4}
@@ -1889,16 +1889,7 @@ $$
 
 Q.E.D.
 
-### 3.2.4.2 Commentary: Short Loop Exclusion {#3.2.4.2}
-
-:::info[**Ultraviolet Cutoff of Self-Energy in Causal Curvature Fields via Short-Range Loop Exclusion**]
-:::
-
-Excluding short-range loops of length **1** and **2** prevents infinite self-energy divergences across the pre-geometric graph. If the vacuum permitted self-loops or reciprocal edge pairs, local vertex self-energies would diverge immediately, creating isolated metric singularities. Barring these short-range structures acts as a physical mechanism that stabilizes local graph connectivity prior to edge addition.
-
-Requiring all elementary cycles to possess a length of at least **3** introduces an intrinsic Planck-scale ultraviolet cutoff into the theory. This topological floor regularizes physical field quantities and ensures that the pre-geometric substrate remains well-behaved under local fluctuations. Short loop exclusion guarantees that the vacuum state remains thermodynamically stable, preventing singular density spikes near critical point transitions.
-
-### 3.2.4.3 Type-Theoretic Validation via Lean 4 Core {#3.2.4.3}
+### 3.2.4.2 Type-Theoretic Validation via Lean 4 Core {#3.2.4.2}
 
 :::note[**Lean 4 Encoding of Exclusion of Short-Range Loops via Directed-Link Constraints**]
 :::
@@ -1935,6 +1926,15 @@ end QBD.Ch03
 
 The machine-checked proof confirms that irreflexivity and asymmetry exclude all length-one self-loops and length-two reciprocal cycles. Longer cycle families are governed by separate global constraints. The Lean 4 kernel accepts the closed proof term using only standard axioms, certifying the short-loop exclusion of **Exclusion of Short-Range Loops** <Ref id="3.2.4" label="§3.2.4" />.
 
+### 3.2.4.3 Commentary: Short Loop Exclusion {#3.2.4.3}
+
+:::info[**Ultraviolet Cutoff of Self-Energy in Causal Curvature Fields via Short-Range Loop Exclusion**]
+:::
+
+Excluding short-range loops of length **1** and **2** prevents infinite self-energy divergences across the pre-geometric graph. If the vacuum permitted self-loops or reciprocal edge pairs, local vertex self-energies would diverge immediately, creating isolated metric singularities. Barring these short-range structures acts as a physical mechanism that stabilizes local graph connectivity prior to edge addition.
+
+Requiring all elementary cycles to possess a length of at least **3** introduces an intrinsic Planck-scale ultraviolet cutoff into the theory. This topological floor regularizes physical field quantities and ensures that the pre-geometric substrate remains well-behaved under local fluctuations. Short loop exclusion guarantees that the vacuum state remains thermodynamically stable, preventing singular density spikes near critical point transitions.
+
 ---
 
 ### 3.2.5 Lemma: Exclusion of Disconnected States {#3.2.5}
@@ -1963,16 +1963,7 @@ Every vertex belongs to the root's component, so the candidate is connected (**E
 
 Q.E.D.
 
-### 3.2.5.2 Commentary: One Universe {#3.2.5.2}
-
-:::info[**Rejection of Multiverse Configurations at t=0 due to Causal Inaccessibility**]
-:::
-
-Causal unity is expressed by reachability from the designated root. Every vertex therefore lies in the root's weakly connected component, and a purported second component cannot satisfy that premise. This is an exact consequence of the initialized state specification. It does not follow from the local rule that a candidate closing chord have a unique short routing witness.
-
-Local rules can be applied component by component in a disconnected graph unless an additional global condition forbids that graph. Recording causal unity explicitly makes this choice visible. It also clarifies the role of the score: the finite comparison is performed on connected trees because connectedness has already been imposed, rather than because an entropy functional was proved to penalize every possible disconnected configuration at every size.
-
-### 3.2.5.3 Type-Theoretic Validation via Lean 4 Core {#3.2.5.3}
+### 3.2.5.2 Type-Theoretic Validation via Lean 4 Core {#3.2.5.2}
 
 :::note[**Lean 4 Encoding of Exclusion of Disconnected States via Root Reachability**]
 :::
@@ -2006,6 +1997,15 @@ end QBD.Ch03.VacuumTopology
 **Verification Summary:**
 
 The machine-checked proof confirms that universal reachability from the root prevents partitioning the vacuum topology into disconnected components. Physical interpretations of isolated sectors remain outside this graph-theoretic module. The Lean 4 kernel accepts the closed proof term using only standard axioms, certifying the connectivity exclusion of **Exclusion of Disconnected States** <Ref id="3.2.5" label="§3.2.5" />.
+
+### 3.2.5.3 Commentary: One Universe {#3.2.5.3}
+
+:::info[**Rejection of Multiverse Configurations at t=0 due to Causal Inaccessibility**]
+:::
+
+Causal unity is expressed by reachability from the designated root. Every vertex therefore lies in the root's weakly connected component, and a purported second component cannot satisfy that premise. This is an exact consequence of the initialized state specification. It does not follow from the local rule that a candidate closing chord have a unique short routing witness.
+
+Local rules can be applied component by component in a disconnected graph unless an additional global condition forbids that graph. Recording causal unity explicitly makes this choice visible. It also clarifies the role of the score: the finite comparison is performed on connected trees because connectedness has already been imposed, rather than because an entropy functional was proved to penalize every possible disconnected configuration at every size.
 
 ---
 
@@ -2041,16 +2041,7 @@ If $|E_0|>|V_0|-1$, equality from the same premises would give $|V_0|-1>|V_0|-1$
 
 Q.E.D.
 
-### 3.2.6.2 Commentary: Efficiency of Sparsity {#3.2.6.2}
-
-:::info[**Justification of Vacuum Sparsity achieved by the Elimination of Historical Ambiguity**]
-:::
-
-A redundant incoming branch conflicts with non-reconvergence when its target already has an incoming ancestor edge. The contradiction uses the target's indegree and therefore distinguishes an extra edge from a mere relabeling of the same ordered pair. Root reachability ensures that non-root vertices already have their required incoming edge, so adding another distinct incoming edge leaves the initial class.
-
-This restriction is stronger than uniqueness of paths of length two. Longer reconvergent routes can avoid every local two-path collision, which is why the global ancestry premise is retained. The regular vacuum construction uses that premise only at initialization. Later physical additions have their own guarded admission tests and are not rejected simply because the active spatial graph has ceased to be a rooted tree.
-
-### 3.2.6.3 Type-Theoretic Validation via Lean 4 Core {#3.2.6.3}
+### 3.2.6.2 Type-Theoretic Validation via Lean 4 Core {#3.2.6.2}
 
 :::note[**Lean 4 Encoding of Exclusion of Redundant DAGs via Exact Tree Edge Count**]
 :::
@@ -2082,6 +2073,15 @@ end QBD.Ch03.VacuumTopology
 **Verification Summary:**
 
 The machine-checked proofs confirm that a rooted vacuum topology has exactly $|V_0| - 1$ directed edges, ruling out redundant reconvergent DAG edges. Dynamic chord insertions after initialization remain outside this static sparsity module. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the sparsity claims of **Exclusion of Redundant DAGs** <Ref id="3.2.6" label="§3.2.6" />.
+
+### 3.2.6.3 Commentary: Efficiency of Sparsity {#3.2.6.3}
+
+:::info[**Justification of Vacuum Sparsity achieved by the Elimination of Historical Ambiguity**]
+:::
+
+A redundant incoming branch conflicts with non-reconvergence when its target already has an incoming ancestor edge. The contradiction uses the target's indegree and therefore distinguishes an extra edge from a mere relabeling of the same ordered pair. Root reachability ensures that non-root vertices already have their required incoming edge, so adding another distinct incoming edge leaves the initial class.
+
+This restriction is stronger than uniqueness of paths of length two. Longer reconvergent routes can avoid every local two-path collision, which is why the global ancestry premise is retained. The regular vacuum construction uses that premise only at initialization. Later physical additions have their own guarded admission tests and are not rejected simply because the active spatial graph has ceased to be a rooted tree.
 
 ---
 
@@ -2128,16 +2128,7 @@ All tree paths have unique short routing before seeding, so this is also the PUC
 
 Q.E.D.
 
-### 3.2.7.2 Commentary: Parallel Processing {#3.2.7.2}
-
-:::info[**Characterization of the Universe as a Massively Parallel Computer arising from Topological Branching**]
-:::
-
-Counting by the middle vertex prevents double counting of directed two-paths. In the full trivalent fragment, each non-root internal vertex has one incoming edge and two outgoing edges, giving two paths through that vertex. The root contributes none because it has no incoming edge, and leaves contribute none because they have no outgoing edge. The exceptional roles must be retained even in a symmetric fragment.
-
-The resulting exact count describes precursor paths in the specified tree. It does not by itself establish that every such path is an admitted physical closure under all later filters, or that the count is maximal among unrestricted graphs. The initial geometry and the directed routing convention determine what is counted. The later scheduler evaluates the closing-edge direction, uniqueness, height and stress conditions in its actual snapshot.
-
-### 3.2.7.3 Type-Theoretic Validation via Lean 4 Core {#3.2.7.3}
+### 3.2.7.2 Type-Theoretic Validation via Lean 4 Core {#3.2.7.2}
 
 :::note[**Lean 4 Encoding of Site Maximality via Tree Two-Path Uniqueness**]
 :::
@@ -2274,6 +2265,15 @@ end QBD.Ch03.VacuumTopology
 
 The machine-checked proofs confirm that every simple directed two-path in a rooted vacuum tree satisfies unique support with no competing bypass or alternative mediator, maximizing admissible geometric sites. Concurrent conflict resolution remains outside this static site-counting module. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the maximality claims of **Site Maximality** <Ref id="3.2.7" label="§3.2.7" />.
 
+### 3.2.7.3 Commentary: Parallel Processing {#3.2.7.3}
+
+:::info[**Characterization of the Universe as a Massively Parallel Computer arising from Topological Branching**]
+:::
+
+Counting by the middle vertex prevents double counting of directed two-paths. In the full trivalent fragment, each non-root internal vertex has one incoming edge and two outgoing edges, giving two paths through that vertex. The root contributes none because it has no incoming edge, and leaves contribute none because they have no outgoing edge. The exceptional roles must be retained even in a symmetric fragment.
+
+The resulting exact count describes precursor paths in the specified tree. It does not by itself establish that every such path is an admitted physical closure under all later filters, or that the count is maximal among unrestricted graphs. The initial geometry and the directed routing convention determine what is counted. The later scheduler evaluates the closing-edge direction, uniqueness, height and stress conditions in its actual snapshot.
+
 ---
 
 ### 3.2.8 Lemma: Degree Regularity {#3.2.8}
@@ -2389,16 +2389,7 @@ Bethe (Reg)     | 48         | 1.2955
 **Conclusion:**
 The Star graph exhibits an automorphism group size of $362,880$ with an orbit entropy of $0.4690$. The Bethe fragment exhibits a group size of $48$ with an orbit entropy of $1.2955$. The data demonstrates that the Regular Bethe Fragment possesses a higher orbit entropy. The star has orbit sizes $1,9$, and the Bethe fragment has orbit sizes $1,3,6$. Splitting the mass $9/10$ into $3/10$ and $6/10$ adds $-\tfrac3{10}\log_2(1/3)-\tfrac6{10}\log_2(2/3)>0$ to the entropy of the orbit label. This metric quantifies the "relational uniformity" of the orbit-size distribution. The higher entropy indicates a more even distribution of vertices across orbit classes in the regular structure.
 
-### 3.2.8.3 Commentary: Democracy of the Vacuum {#3.2.8.3}
-
-:::info[**Requirement of Isotropic Physical Laws based on Structural Regularity in the Causal Substrate**]
-:::
-
-Internal uniformity is an explicit kinematic filter for the comparison class. The exceptional root is excluded when outgoing branching is the measured variable; internal total coordination and internal outgoing branching are different conventions. Once the averaging set is fixed, zero variance forces every listed degree to equal the common mean. The proof is a statement about that specified domain, rather than an inference from the absence of a preferred coordinate system.
-
-Orbit-partition entropy measures a different feature. Splitting an orbit into positive pieces increases that Shannon entropy, whereas automorphism-group order measures the number of adjacency symmetries. Their weighted score can prefer one allowed topology over another without either component independently deriving the allowed degree class. The ten-vertex calculation makes this competition explicit: the balanced fragment has more automorphisms and the caterpillar has higher orbit entropy. The positive weighted-score inequality is a separate finite comparison after the kinematic filters have been imposed.
-
-### 3.2.8.4 Type-Theoretic Validation via Lean 4 Core {#3.2.8.4}
+### 3.2.8.3 Type-Theoretic Validation via Lean 4 Core {#3.2.8.3}
 
 :::note[**Lean 4 Encoding of Degree Regularity via Zero-Variance Constantness**]
 :::
@@ -2479,6 +2470,15 @@ end QBD.Ch03
 
 The machine-checked proof confirms that a finite degree sequence has zero squared deviation from its mean precisely when every vertex shares the same constant degree. Continuous entropy-maximization derivations remain outside this discrete algebraic check. The Lean 4 kernel accepts the closed proof term using only standard axioms, certifying the regularity claim of **Degree Regularity** <Ref id="3.2.8" label="§3.2.8" />.
 
+### 3.2.8.4 Commentary: Democracy of the Vacuum {#3.2.8.4}
+
+:::info[**Requirement of Isotropic Physical Laws based on Structural Regularity in the Causal Substrate**]
+:::
+
+Internal uniformity is an explicit kinematic filter for the comparison class. The exceptional root is excluded when outgoing branching is the measured variable; internal total coordination and internal outgoing branching are different conventions. Once the averaging set is fixed, zero variance forces every listed degree to equal the common mean. The proof is a statement about that specified domain, rather than an inference from the absence of a preferred coordinate system.
+
+Orbit-partition entropy measures a different feature. Splitting an orbit into positive pieces increases that Shannon entropy, whereas automorphism-group order measures the number of adjacency symmetries. Their weighted score can prefer one allowed topology over another without either component independently deriving the allowed degree class. The ten-vertex calculation makes this competition explicit: the balanced fragment has more automorphisms and the caterpillar has higher orbit entropy. The positive weighted-score inequality is a separate finite comparison after the kinematic filters have been imposed.
+
 ---
 
 ### 3.2.9 Lemma: Orbit Transitivity {#3.2.9}
@@ -2526,16 +2526,7 @@ The resulting automorphism maps either selected vertex to the other, proving lev
 
 Q.E.D.
 
-### 3.2.9.2 Commentary: Symmetry Breaking {#3.2.9.2}
-
-:::info[**Prohibition of Positional Privilege within the Vacuum State via Orbit Transitivity**]
-:::
-
-Level transitivity is proved for complete fragments with isomorphic child subtrees. Labeling a vertex by the finite word of branch choices on its root path makes the required automorphism explicit: branch permutations can be chosen successively to map one word to another of equal length. The construction preserves adjacency because a parent word and its child still differ by one final letter.
-
-Equal coordination alone does not guarantee this symmetry for an arbitrarily truncated finite tree. Unequal leaf depths can distinguish vertices that have identical local degrees. The complete-fragment hypothesis is therefore essential to the stated orbit conclusion. The ten-vertex score comparison uses its own unrooted automorphism convention; its orbit counts are not inferred from the rooted word construction when the hypotheses or graph domain differ.
-
-### 3.2.9.3 Type-Theoretic Validation via Lean 4 Core {#3.2.9.3}
+### 3.2.9.2 Type-Theoretic Validation via Lean 4 Core {#3.2.9.2}
 
 :::note[**Lean 4 Encoding of Orbit Transitivity via Bethe Coordinate Transport**]
 :::
@@ -2985,6 +2976,15 @@ end QBD.Ch03
 
 The machine-checked proofs establish that coordinate permutations induce automorphisms acting transitively on every fixed-depth shell of a regular Bethe fragment. Symmetry breaking on irregular trees remains outside this regular-fragment module. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the transitivity claims of **Orbit Transitivity** <Ref id="3.2.9" label="§3.2.9" />.
 
+### 3.2.9.3 Commentary: Symmetry Breaking {#3.2.9.3}
+
+:::info[**Prohibition of Positional Privilege within the Vacuum State via Orbit Transitivity**]
+:::
+
+Level transitivity is proved for complete fragments with isomorphic child subtrees. Labeling a vertex by the finite word of branch choices on its root path makes the required automorphism explicit: branch permutations can be chosen successively to map one word to another of equal length. The construction preserves adjacency because a parent word and its child still differ by one final letter.
+
+Equal coordination alone does not guarantee this symmetry for an arbitrarily truncated finite tree. Unequal leaf depths can distinguish vertices that have identical local degrees. The complete-fragment hypothesis is therefore essential to the stated orbit conclusion. The ten-vertex score comparison uses its own unrooted automorphism convention; its orbit counts are not inferred from the rooted word construction when the hypotheses or graph domain differ.
+
 ---
 
 ### 3.2.10 Lemma: Structural Optimality Metric {#3.2.10}
@@ -3085,18 +3085,7 @@ $$
 
 Q.E.D.
 
-### 3.2.10.2 Commentary: Structural Optimality {#3.2.10.2}
-
-:::info[**Maximization of Structural Optimality Metrics under Variational Search**]
-:::
-
-The structural optimality metric defines the explicit comparison criterion of the pre-geometric variational search across candidate vacuum configurations. Candidate architectures are evaluated by maximizing this global weighted score $\mathcal{O}(G; \lambda)$ to balance global automorphism symmetry against local orbit-partition entropy while resisting structural anisotropy across spatial and temporal scales.
-
-Maximizing $\mathcal{O}(G; \lambda)$ favors the regular Bethe fragment topology over irregular alternatives such as linear caterpillars within the trivalent comparison class. This scoring criterion selects a highly symmetric, isotropic background from which continuous metric space subsequently emerges, providing a uniform, coordinate-free foundation for the propagation of physical quantum fields, gauge interactions, and fundamental particles.
-
-The weighting formula defines a comparison score; it does not establish its optimizer over a graph class. The orbit entropy measures the distribution of orbit sizes, and its interpretation as a proxy for local homogeneity needs care: splitting an orbit of probability mass p into two nonempty parts increases the Shannon entropy of the partition. Claims that a particular regular tree uniquely maximizes this score therefore require separate candidate inequalities and cannot follow merely from having fewer orbits.
-
-### 3.2.10.3 Type-Theoretic Validation via Lean 4 and Mathlib {#3.2.10.3}
+### 3.2.10.2 Type-Theoretic Validation via Lean 4 and Mathlib {#3.2.10.2}
 
 :::note[**Lean 4 Encoding of Structural Optimality Metric via Real Shannon Entropy and Monotonicity**]
 :::
@@ -3170,6 +3159,17 @@ end QBDMathlib.Ch03
 **Verification Summary:**
 
 The machine-checked proofs confirm nonnegativity of the real Shannon orbit entropy and optimality score, exact endpoint identities, interpolation bounds, and strict monotonicity with respect to orbit refinement. Concrete finite tree enumeration is handled separately in the quantitative supremacy certificate. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying the metric properties of **Structural Optimality Metric** <Ref id="3.2.10" label="§3.2.10" />.
+
+### 3.2.10.3 Commentary: Structural Optimality {#3.2.10.3}
+
+:::info[**Maximization of Structural Optimality Metrics under Variational Search**]
+:::
+
+The structural optimality metric defines the explicit comparison criterion of the pre-geometric variational search across candidate vacuum configurations. Candidate architectures are evaluated by maximizing this global weighted score $\mathcal{O}(G; \lambda)$ to balance global automorphism symmetry against local orbit-partition entropy while resisting structural anisotropy across spatial and temporal scales.
+
+Maximizing $\mathcal{O}(G; \lambda)$ favors the regular Bethe fragment topology over irregular alternatives such as linear caterpillars within the trivalent comparison class. This scoring criterion selects a highly symmetric, isotropic background from which continuous metric space subsequently emerges, providing a uniform, coordinate-free foundation for the propagation of physical quantum fields, gauge interactions, and fundamental particles.
+
+The weighting formula defines a comparison score; it does not establish its optimizer over a graph class. The orbit entropy measures the distribution of orbit sizes, and its interpretation as a proxy for local homogeneity needs care: splitting an orbit of probability mass p into two nonempty parts increases the Shannon entropy of the partition. Claims that a particular regular tree uniquely maximizes this score therefore require separate candidate inequalities and cannot follow merely from having fewer orbits.
 
 ---
 
@@ -3278,16 +3278,7 @@ The two candidate isomorphism classes exhaust the stated domain, and the score d
 
 Q.E.D.
 
-### 3.2.11.2 Commentary: Quantitative Bounds {#3.2.11.2}
-
-:::info[**Complexity Scaling Limits of Classical Simulation in Variational Searches**]
-:::
-
-In the comparison above, the crossover $\lambda_*$ gives the symmetry weight at which the balanced fragment and the caterpillar tie (**Quantitative Supremacy** <Ref id="3.2.11.1" label="§3.2.11.1" />). Quantitative supremacy bounds represent the physical and computational limits of classical graph simulation. Beyond these threshold bounds, the exponential growth of relational graph complexity demands a full quantum mechanical description. As the vertex count increases across the network, the combinatorial space of admissible graph configurations grows exponentially, rendering deterministic classical search algorithms fundamentally intractable.
-
-This computational boundary signals the emergence of non-trivial quantum behavior within the pre-geometric vacuum state. When classical graph enumeration breaks down under exponential complexity, the state of the universe must be described by a quantum superposition over structural states rather than a single classical graph. Quantitative supremacy marks the critical transition from classical topological search to genuine quantum vacuum dynamics across the relational network.
-
-### 3.2.11.3 Calculation: Small N Census {#3.2.11.3}
+### 3.2.11.2 Calculation: Small N Census {#3.2.11.2}
 
 :::note[**Algorithmic Census via Optimal Tree Topology**]
 :::
@@ -3473,7 +3464,7 @@ Reason: Maximizes Optimality Score regardless of specific weighting.
 **Conclusion:**
 The census reveals that while 37 topologies satisfy the basic geometric constraints, only two satisfy the strict requirement for internal regularity: the **Balanced Bethe Fragment** (Isotropic, $|Aut|=48$) and the **Caterpillar** (Anisotropic, $|Aut|=8$). Given the bound from the **Simplicial Closure Constraint** <Ref id="3.2.13" label="§3.2.13" />, the census confirms that the regular Bethe Fragment ($k_{deg}=3$) also dominates other non-regular alternatives. The Bethe Fragment consistently dominates the optimality score across the entire parameter sweep, confirming that the preference for isotropy is a robust feature of the vacuum axioms and not a result of fine-tuning. The data verifies that the vacuum optimizes for a "bushy" crystalline structure ($|Aut|=48$) rather than a "long" linear core ($|Aut|=8$).
 
-### 3.2.11.4 Calculation: Large Depth Scaling {#3.2.11.4}
+### 3.2.11.3 Calculation: Large Depth Scaling {#3.2.11.3}
 
 :::note[**Computational Analysis of Regularity Convergence through Large Bethe Fragments using Asymptotic Scaling**]
 :::
@@ -3568,7 +3559,7 @@ Bethe Fragment Regularity Scaling
 **Conclusion:**
 The tabulated regularity fraction is the bulk share $I/N$. The exact law $I/N=(1-2/N)/(b-1)$ gives its finite-size correction $2/((b-1)N)$ and its limit $1/(b-1)$ (**Extensive Leaf Boundary of Bethe Fragments** <Ref id="3.2.14" label="§3.2.14" />). For $b=3$, the fraction converges to 50% ($1/2$), while for $b=6$, it converges to 20% ($1/5$). The corresponding bulk-to-boundary ratio is $I/L$, which tends to $1/(b-2)$. This convergence highlights the Bethe fragment's efficient approximation of uniform local structure at lower coordination numbers, which contributes to its high $H_S$ and overall optimality, confirming the fragment's suitability as an optimal vacuum structure.
 
-### 3.2.11.5 Type-Theoretic Validation via Lean 4 Core {#3.2.11.5}
+### 3.2.11.4 Type-Theoretic Validation via Lean 4 Core {#3.2.11.4}
 
 :::note[**Lean 4 Encoding of Quantitative Supremacy via Finite Skeleton Census and Symmetry Factors**]
 :::
@@ -3693,6 +3684,15 @@ end QBD.Ch03
 
 The machine-checked proofs verify the finite tree skeleton census, exact automorphism symmetry factors of 48 and 8, orbit partitions, and the parameterized rational score gap favoring the regular Bethe fragment. Real-valued logarithmic evaluation and asymptotic depth limits are certified separately via Mathlib. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the discrete census claims of **Quantitative Supremacy** <Ref id="3.2.11" label="§3.2.11" />.
 
+### 3.2.11.5 Commentary: Quantitative Bounds {#3.2.11.5}
+
+:::info[**Complexity Scaling Limits of Classical Simulation in Variational Searches**]
+:::
+
+In the comparison above, the crossover $\lambda_*$ gives the symmetry weight at which the balanced fragment and the caterpillar tie (**Quantitative Supremacy** <Ref id="3.2.11.1" label="§3.2.11.1" />). Quantitative supremacy bounds represent the physical and computational limits of classical graph simulation. Beyond these threshold bounds, the exponential growth of relational graph complexity demands a full quantum mechanical description. As the vertex count increases across the network, the combinatorial space of admissible graph configurations grows exponentially, rendering deterministic classical search algorithms fundamentally intractable.
+
+This computational boundary signals the emergence of non-trivial quantum behavior within the pre-geometric vacuum state. When classical graph enumeration breaks down under exponential complexity, the state of the universe must be described by a quantum superposition over structural states rather than a single classical graph. Quantitative supremacy marks the critical transition from classical topological search to genuine quantum vacuum dynamics across the relational network.
+
 ---
 
 ### 3.2.12 Corollary: Simplicial Manifold Condition {#3.2.12}
@@ -3734,16 +3734,7 @@ The two premises give $2\le m=N_{\mathrm{fan}}(v,w)\le2$. Consequently $m=2$. Fo
 
 Q.E.D.
 
-### 3.2.13.2 Commentary: Simplicial Closure Constraint {#3.2.13.2}
-
-:::info[**Local Fans and Full Batch Incidence**]
-:::
-
-The single-bridge fan counts exactly one face for each child of the bridge vertex. Full closure can also contribute a face on the parent side from a two-path ending at that bridge. An interior stem with two child-side faces and one parent-side face then has three incident triangles in the same merged graph.
-
-The root-seeded local fixture exhibits the same distinction under the stochastic tick. If both cross-branch additions are selected and the old triangle is retained, the seed return chord belongs to all three named faces. The probability of this outcome is the product of the two independent addition probabilities and the probability of no old-triangle deletion. A two-face requirement applies to the chosen face set and requires a separate check. The same return chord is counted separately in each incident triangle of the seeded local fixture.
-
-### 3.2.13.3 Type-Theoretic Validation via Lean 4 Core {#3.2.13.3}
+### 3.2.13.2 Type-Theoretic Validation via Lean 4 Core {#3.2.13.2}
 
 :::note[**Lean 4 Encoding of Simplicial Closure Constraint via Fan Counting and Degree-Three Bound**]
 :::
@@ -3819,6 +3810,15 @@ end QBD.Ch03.VacuumTopology
 
 The machine-checked proofs establish the local fan-counting identity and confirm that simplicial closure singles out coordination degree three. Global manifold reconstruction remains outside this local combinatorial module. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the closure constraints of **The Simplicial Closure Constraint** <Ref id="3.2.13" label="§3.2.13" />.
 
+### 3.2.13.3 Commentary: Simplicial Closure Constraint {#3.2.13.3}
+
+:::info[**Local Fans and Full Batch Incidence**]
+:::
+
+The single-bridge fan counts exactly one face for each child of the bridge vertex. Full closure can also contribute a face on the parent side from a two-path ending at that bridge. An interior stem with two child-side faces and one parent-side face then has three incident triangles in the same merged graph.
+
+The root-seeded local fixture exhibits the same distinction under the stochastic tick. If both cross-branch additions are selected and the old triangle is retained, the seed return chord belongs to all three named faces. The probability of this outcome is the product of the two independent addition probabilities and the probability of no old-triangle deletion. A two-face requirement applies to the chosen face set and requires a separate check. The same return chord is counted separately in each incident triangle of the seeded local fixture.
+
 ---
 
 ### 3.2.14 Lemma: Extensive Leaf Boundary of Bethe Fragments {#3.2.14}
@@ -3872,16 +3872,7 @@ For an initial leaf $u$, $O_{G_0}(u)=\varnothing$. If $u$ were the first or midd
 
 Q.E.D.
 
-### 3.2.14.2 Commentary: Wavefront Absorption {#3.2.14.2}
-
-:::info[**Initial Depth and Later Updates**]
-:::
-
-The leaf count describes the initial outward fragment, whose nonroot interior vertices contribute exactly $b-1$ outgoing edges each. A finite regular tree retains an extensive leaf boundary as depth increases <Cite id="A.78" label="(Ostilli, 2012)" />. A leaf cannot begin a two-path or serve as its middle vertex at that snapshot. It can still be the terminal vertex of a path from a parent and a grandparent.
-
-If that path closes, its return chord starts at the original leaf, so the same vertex can gain an outgoing edge under the update. Initial depth remains a useful label for organizing the finite substrate. A dynamical boundary condition would describe what happens to activity under later transitions and needs its own rule or estimate. The size of the initial boundary gives the combinatorial input for such an analysis, with boundary membership fixed by the initial depth labels.
-
-### 3.2.14.3 Type-Theoretic Validation via Lean 4 Core {#3.2.14.3}
+### 3.2.14.2 Type-Theoretic Validation via Lean 4 Core {#3.2.14.2}
 
 :::note[**Lean 4 Encoding of Extensive Leaf Boundary via Handshaking and Trivalent Shell Counts**]
 :::
@@ -4082,6 +4073,15 @@ end QBD.Ch03.VacuumTopology
 
 The machine-checked proofs establish exact finite handshaking, outdegree sums, leaf routing exclusion, and closed-form internal and leaf counts for every positive-depth regular Bethe fragment. The asymptotic real-valued limit as depth diverges is certified separately via Mathlib. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the finite boundary identities of **Extensive Leaf Boundary of Bethe Fragments** <Ref id="3.2.14" label="§3.2.14" />.
 
+### 3.2.14.3 Commentary: Wavefront Absorption {#3.2.14.3}
+
+:::info[**Initial Depth and Later Updates**]
+:::
+
+The leaf count describes the initial outward fragment, whose nonroot interior vertices contribute exactly $b-1$ outgoing edges each. A finite regular tree retains an extensive leaf boundary as depth increases <Cite id="A.78" label="(Ostilli, 2012)" />. A leaf cannot begin a two-path or serve as its middle vertex at that snapshot. It can still be the terminal vertex of a path from a parent and a grandparent.
+
+If that path closes, its return chord starts at the original leaf, so the same vertex can gain an outgoing edge under the update. Initial depth remains a useful label for organizing the finite substrate. A dynamical boundary condition would describe what happens to activity under later transitions and needs its own rule or estimate. The size of the initial boundary gives the combinatorial input for such an analysis, with boundary membership fixed by the initial depth labels.
+
 ---
 
 ### 3.2.15 Lemma: Full Triangle Incidence Check {#3.2.15}
@@ -4158,16 +4158,7 @@ Edge (3, 5): 1 supporting, 3 full
 
 The supporting-triangle test passes the batch, while complete incidence finds three faces at the indicated edge. The finite fixture checks the need to count interacting chords.
 
-### 3.2.15.3 Commentary: Choice of Face Set and Check Stage {#3.2.15.3}
-
-:::info[**Choice of Face Set and Check Stage**]
-:::
-
-The merged graph can contain triangles whose edges belong to several independently selected proposals. A budget based only on the supporting triangle of each proposal omits these interacting faces. Counting the full triangle set checks the edge ceiling for the convention in which every directed triangle is a face. The finite example exposes the difference explicitly.
-
-The stage of the check determines which batches are accepted. A final-state check allows deletion to remove excess incident faces that were present immediately after merge. A requirement for a simplicial manifold additionally depends on the chosen pure complex and the topology of the vertex links. The edge count addresses one component of that geometric requirement. The optional check therefore applies to the chosen stage and the selected face convention.
-
-### 3.2.15.4 Type-Theoretic Validation via Lean 4 Core {#3.2.15.4}
+### 3.2.15.3 Type-Theoretic Validation via Lean 4 Core {#3.2.15.3}
 
 :::note[**Lean 4 Encoding of Full Triangle Incidence Check via Canonical Rotation and Deletion Monotonicity**]
 :::
@@ -4333,6 +4324,15 @@ end QBD.Ch03
 **Verification Summary:**
 
 The machine-checked proofs establish unique canonical rotation and duplicate-free enumeration of directed triangles, certify deletion monotonicity of face incidence, and verify exact face counts on the interacting-chord fixture. Dynamical selection weights remain outside this combinatorial certificate. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the incidence claims of **Full Triangle Incidence Check** <Ref id="3.2.15" label="§3.2.15" />.
+
+### 3.2.15.4 Commentary: Choice of Face Set and Check Stage {#3.2.15.4}
+
+:::info[**Choice of Face Set and Check Stage**]
+:::
+
+The merged graph can contain triangles whose edges belong to several independently selected proposals. A budget based only on the supporting triangle of each proposal omits these interacting faces. Counting the full triangle set checks the edge ceiling for the convention in which every directed triangle is a face. The finite example exposes the difference explicitly.
+
+The stage of the check determines which batches are accepted. A final-state check allows deletion to remove excess incident faces that were present immediately after merge. A requirement for a simplicial manifold additionally depends on the chosen pure complex and the topology of the vertex links. The edge count addresses one component of that geometric requirement. The optional check therefore applies to the chosen stage and the selected face convention.
 
 ---
 
@@ -4701,31 +4701,31 @@ The proof proceeds by partition into candidate orbits, then checks conflict sele
 │
 ├── 3.3.4 Lemma: Equivariance of Site Definition
 │   ├── 3.3.4.1 Proof: Equivariance of Site Definition
-│   ├── 3.3.4.2 Commentary: Physical Justification
-│   └── 3.3.4.3 Validation: Lean 4 Core
+│   ├── 3.3.4.2 Validation: Lean 4 Core
+│   └── 3.3.4.3 Commentary: Physical Justification
 │
 ├── 3.3.5 Lemma: Conflict Resolution
 │   ├── 3.3.5.1 Proof: Conflict Resolution
-│   ├── 3.3.5.2 Commentary: Conflict Resolution Rules
-│   ├── 3.3.5.3 Example: Cycle Resolution
-│   ├── 3.3.5.4 Calculation: Symmetry Metrics Pre/Post-Update
-│   └── 3.3.5.5 Validation: Lean 4 Core
+│   ├── 3.3.5.2 Example: Cycle Resolution
+│   ├── 3.3.5.3 Calculation: Symmetry Metrics Pre/Post-Update
+│   ├── 3.3.5.4 Validation: Lean 4 Core
+│   └── 3.3.5.5 Commentary: Conflict Resolution Rules
 │
 ├── 3.3.6 Lemma: Covariant Conflict Resolution
 │   ├── 3.3.6.1 Proof: Covariant Conflict Resolution
-│   ├── 3.3.6.2 Commentary: Timestamp-Based Selection
-│   └── 3.3.6.3 Validation: Lean 4 Core
+│   ├── 3.3.6.2 Validation: Lean 4 Core
+│   └── 3.3.6.3 Commentary: Timestamp-Based Selection
 │
 ├── 3.3.7 Lemma: Scalability of the Scheduler
 │   ├── 3.3.7.1 Proof: Scalability of the Scheduler
-│   ├── 3.3.7.2 Commentary: Sub-Critical Conflict Horizons
-│   └── 3.3.7.3 Validation: Lean 4 Core
+│   ├── 3.3.7.2 Validation: Lean 4 Core
+│   └── 3.3.7.3 Commentary: Sub-Critical Conflict Horizons
 │
 ├── 3.3.8 Lemma: Conditional Conflict Diameter Tail
 │   ├── 3.3.8.1 Proof: Conditional Conflict Diameter Tail
-│   ├── 3.3.8.2 Commentary: Component Radius and Occupancy
-│   ├── 3.3.8.3 Validation: Lean 4 Core
-│   └── 3.3.8.4 Validation: Lean 4 and Mathlib
+│   ├── 3.3.8.2 Validation: Lean 4 Core
+│   ├── 3.3.8.3 Validation: Lean 4 and Mathlib
+│   └── 3.3.8.4 Commentary: Component Radius and Occupancy
 │
 └── 3.3.9 Proof: Preservation of Automorphisms
     └── 3.3.9.1 Validation: Lean 4 Core
@@ -4812,24 +4812,7 @@ $$
 
 Q.E.D.
 
-### 3.3.4.2 Commentary: Physical Justification {#3.3.4.2}
-
-:::info[**Derivation of Formal Assumptions from Principles of Background Independence**]
-:::
-
-The four formal assumptions, designated Assumption A1 through Assumption A4, represent the direct, explicit encoding of the fundamental physical principles required to establish true background independence, relational uniformity, and the complete absence of privileged reference frames within the quantum vacuum.
-
-Assumption A1 (Locality and Equivariance) embodies the principle that physical laws remain local and identical everywhere in the universe. It asserts that no hidden global coordinates, external clocks, or absolute labels may influence where or how the rewrite rule applies. The dynamics must depend exclusively on the intrinsic relational structure that automorphisms preserve, ensuring that if two regions of the graph are topologically identical, the laws of physics act upon them identically.
-
-Assumption A2 (Universality of Eligibility) enforces the Generalized Copernican Principle: the criteria for where geometry can emerge must remain the same at every structurally identical location. Any deviation would introduce preferred directions or privileged positions in the vacuum, violating the cosmological principle of homogeneity at the foundational level. The vacuum must be a perfect isotrope, offering equal potential for creation at every valid site.
-
-Assumption A3 (Deterministic Acceptance) implements strict determinism at the level of the selection mechanism itself. While the outcome of the universe may be probabilistic due to thermodynamic weighting, the procedure for accepting a valid candidate must be purely a function of the state. No additional randomness or hidden variables may influence acceptance beyond the explicit state configuration and the thermodynamic selection criteria.
-
-Assumption A4 (Joint-Update Equivariance) guarantees that the physical outcome of simultaneous local modifications remains consistent under symmetry transformations. This requirement is critical to avoid the updating artifacts identified by <Cite id="A.116" label="(Wolfram, 2002)" /> in his analysis of cellular automata and network systems. Wolfram demonstrated that sequential or partial updates inevitably introduce arbitrary, history-dependent asymmetries, whereas maximally parallel updates preserve the underlying rule invariance. By enforcing joint-update equivariance, we ensure the scheduler does not imprint a spurious preferred frame onto the vacuum, maintaining the discrete precursor to General Covariance.
-
-The automorphism must preserve the annotations actually read by the eligibility test. A permutation preserving only the unannotated edge set need not preserve a timestamp-dependent predicate. This result establishes covariance of the site set itself. Choosing an invariant subset of those sites, resolving collisions and proving validity of a joint update are additional scheduler requirements; none follows merely from the existence of a bijection on eligible sites.
-
-### 3.3.4.3 Type-Theoretic Validation via Lean 4 Core {#3.3.4.3}
+### 3.3.4.2 Type-Theoretic Validation via Lean 4 Core {#3.3.4.2}
 
 :::note[**Lean 4 Encoding of Equivariance of Site Definition via Relabeling Transport**]
 :::
@@ -4884,6 +4867,23 @@ end QBD.Ch03
 **Verification Summary:**
 
 The machine-checked proofs confirm that geometric site eligibility and annotated rewrite footprints are strictly equivariant under graph automorphisms. Extrinsic coordinate-dependent selection rules remain outside this equivariant framework. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the equivariance claims of **Equivariance of Site Definition** <Ref id="3.3.4" label="§3.3.4" />.
+
+### 3.3.4.3 Commentary: Physical Justification {#3.3.4.3}
+
+:::info[**Derivation of Formal Assumptions from Principles of Background Independence**]
+:::
+
+The four formal assumptions, designated Assumption A1 through Assumption A4, represent the direct, explicit encoding of the fundamental physical principles required to establish true background independence, relational uniformity, and the complete absence of privileged reference frames within the quantum vacuum.
+
+Assumption A1 (Locality and Equivariance) embodies the principle that physical laws remain local and identical everywhere in the universe. It asserts that no hidden global coordinates, external clocks, or absolute labels may influence where or how the rewrite rule applies. The dynamics must depend exclusively on the intrinsic relational structure that automorphisms preserve, ensuring that if two regions of the graph are topologically identical, the laws of physics act upon them identically.
+
+Assumption A2 (Universality of Eligibility) enforces the Generalized Copernican Principle: the criteria for where geometry can emerge must remain the same at every structurally identical location. Any deviation would introduce preferred directions or privileged positions in the vacuum, violating the cosmological principle of homogeneity at the foundational level. The vacuum must be a perfect isotrope, offering equal potential for creation at every valid site.
+
+Assumption A3 (Deterministic Acceptance) implements strict determinism at the level of the selection mechanism itself. While the outcome of the universe may be probabilistic due to thermodynamic weighting, the procedure for accepting a valid candidate must be purely a function of the state. No additional randomness or hidden variables may influence acceptance beyond the explicit state configuration and the thermodynamic selection criteria.
+
+Assumption A4 (Joint-Update Equivariance) guarantees that the physical outcome of simultaneous local modifications remains consistent under symmetry transformations. This requirement is critical to avoid the updating artifacts identified by <Cite id="A.116" label="(Wolfram, 2002)" /> in his analysis of cellular automata and network systems. Wolfram demonstrated that sequential or partial updates inevitably introduce arbitrary, history-dependent asymmetries, whereas maximally parallel updates preserve the underlying rule invariance. By enforcing joint-update equivariance, we ensure the scheduler does not imprint a spurious preferred frame onto the vacuum, maintaining the discrete precursor to General Covariance.
+
+The automorphism must preserve the annotations actually read by the eligibility test. A permutation preserving only the unannotated edge set need not preserve a timestamp-dependent predicate. This result establishes covariance of the site set itself. Choosing an invariant subset of those sites, resolving collisions and proving validity of a joint update are additional scheduler requirements; none follows merely from the existence of a bijection on eligible sites.
 
 ---
 
@@ -4952,16 +4952,7 @@ Both singletons are independent, so the output can be nonmaximal.
 
 Q.E.D.
 
-### 3.3.5.2 Commentary: Conflict Resolution Rules {#3.3.5.2}
-
-:::info[**Strict Dominance and Symmetric Ties**]
-:::
-
-A strict local priority comparison has a well-defined outcome under a relabeling because all the inequalities are transported with the conflict graph. The local comparison is the priority-selection step used in parallel independent-set algorithms <Cite id="A.68" label="(Luby, 1986)" />. On an equal-priority pair of adjacent candidates the rule rejects both, so the selected set can be extended by either one. This example separates equivariance and independence from the additional demand for maximality.
-
-The priority resolver describes a rule on a weighted conflict graph. The reference tick uses reciprocal filtering for simultaneous stochastic proposals. At a symmetric conflict the choice of a deterministic maximal set can require extra distinguishing information, since a relabeling can exchange the two possible selections. The strict comparison avoids this choice at ties and thereby preserves the stated covariance. Isolated candidates pass the priority test because they have no neighbors.
-
-### 3.3.5.3 Example: Cycle Resolution {#3.3.5.3}
+### 3.3.5.2 Example: Cycle Resolution {#3.3.5.2}
 
 :::tip[**Worked Cycle Resolution via Chord Insertion and Alternating Deletion**]
 :::
@@ -5015,7 +5006,7 @@ Index the vertices $A,\ldots,H$ modulo eight. The merge adds $v_i\to v_{i-2}$ at
 
 On the unannotated directed perimeter, the image of $A$ fixes the images of all its successive neighbors, so the initial automorphisms are exactly the rotations $C_8$. After deletion, even vertices have outdegree two and odd vertices have outdegree one. Choosing the image of $A$ among the four even vertices fixes the rest of its chord cycle and then all odd images through the surviving perimeter edges. Each of the four even rotations does preserve the graph, so the final unannotated group is $C_4$. The six-cycle's distinct input heights fix each edge individually, giving the identity as its only annotation-preserving automorphism.
 
-### 3.3.5.4 Calculation: Symmetry Metrics Pre/Post-Update {#3.3.5.4}
+### 3.3.5.3 Calculation: Symmetry Metrics Pre/Post-Update {#3.3.5.3}
 
 :::note[**Finite Conflict Selection via Strict Priority Comparisons**]
 :::
@@ -5065,7 +5056,7 @@ Equal-priority pair: 0 retained
 
 The selected sets confirm independence, relabeling covariance, and the loss of maximality at the symmetric tie.
 
-### 3.3.5.5 Type-Theoretic Validation via Lean 4 Core {#3.3.5.5}
+### 3.3.5.4 Type-Theoretic Validation via Lean 4 Core {#3.3.5.4}
 
 :::note[**Lean 4 Encoding of Conflict Resolution via Retained-Set Independence and Weighted Equivariance**]
 :::
@@ -5113,6 +5104,15 @@ end QBD.Ch03
 
 The machine-checked proofs establish that retained candidate sets are pairwise conflict-free and that weighted conflict resolution commutes with graph relabeling whenever weights are automorphism-invariant. Index-dependent tie-breakers remain outside this covariant certificate. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the resolution claims of **Conflict Resolution** <Ref id="3.3.5" label="§3.3.5" />.
 
+### 3.3.5.5 Commentary: Conflict Resolution Rules {#3.3.5.5}
+
+:::info[**Strict Dominance and Symmetric Ties**]
+:::
+
+A strict local priority comparison has a well-defined outcome under a relabeling because all the inequalities are transported with the conflict graph. The local comparison is the priority-selection step used in parallel independent-set algorithms <Cite id="A.68" label="(Luby, 1986)" />. On an equal-priority pair of adjacent candidates the rule rejects both, so the selected set can be extended by either one. This example separates equivariance and independence from the additional demand for maximality.
+
+The priority resolver describes a rule on a weighted conflict graph. The reference tick uses reciprocal filtering for simultaneous stochastic proposals. At a symmetric conflict the choice of a deterministic maximal set can require extra distinguishing information, since a relabeling can exchange the two possible selections. The strict comparison avoids this choice at ties and thereby preserves the stated covariance. Isolated candidates pass the priority test because they have no neighbors.
+
 ---
 
 ### 3.3.6 Lemma: Covariant Conflict Resolution {#3.3.6}
@@ -5152,16 +5152,7 @@ $$
 
 Q.E.D.
 
-### 3.3.6.2 Commentary: Timestamp-Based Selection {#3.3.6.2}
-
-:::info[**Covariance of Laws and Symmetry of Realizations**]
-:::
-
-A relabeling acts on the adjacency, heights, and the labels of candidate outcomes together. If the outcome probability and the realization map transport with that action, the sum over outcomes giving an output is unchanged. This is a statement about the transition probabilities for all relabeled input and output pairs.
-
-For a symmetric input, covariance makes the law of successor snapshots invariant under its automorphism group. An individual realization can select only part of a candidate orbit and give an asymmetric successor. Other outcomes can retain a full orbit or select none of it. The distributional property and the realized successor property therefore require different tests, even when they arise from the same scheduler. The relabeling proof uses the full outcome law, including weights of rejected proposals.
-
-### 3.3.6.3 Type-Theoretic Validation via Lean 4 Core {#3.3.6.3}
+### 3.3.6.2 Type-Theoretic Validation via Lean 4 Core {#3.3.6.2}
 
 :::note[**Lean 4 Encoding of Covariant Conflict Resolution via Timestamp-Ordered Selection**]
 :::
@@ -5215,6 +5206,15 @@ end QBD.Ch03
 **Verification Summary:**
 
 The machine-checked proof confirms that conflict resolution driven by automorphism-invariant causal timestamps commutes with every annotated graph automorphism. Non-covariant tie-breaking rules remain outside this formalization. The Lean 4 kernel accepts the closed proof term using only standard axioms, certifying the covariance claim of **Covariant Conflict Resolution** <Ref id="3.3.6" label="§3.3.6" />.
+
+### 3.3.6.3 Commentary: Timestamp-Based Selection {#3.3.6.3}
+
+:::info[**Covariance of Laws and Symmetry of Realizations**]
+:::
+
+A relabeling acts on the adjacency, heights, and the labels of candidate outcomes together. If the outcome probability and the realization map transport with that action, the sum over outcomes giving an output is unchanged. This is a statement about the transition probabilities for all relabeled input and output pairs.
+
+For a symmetric input, covariance makes the law of successor snapshots invariant under its automorphism group. An individual realization can select only part of a candidate orbit and give an asymmetric successor. Other outcomes can retain a full orbit or select none of it. The distributional property and the realized successor property therefore require different tests, even when they arise from the same scheduler. The relabeling proof uses the full outcome law, including weights of rejected proposals.
 
 ---
 
@@ -5295,16 +5295,7 @@ The bound is uniform in the cutoff (**Scalability of the Scheduler** <Ref id="3.
 
 Q.E.D.
 
-### 3.3.7.2 Commentary: Sub-Critical Conflict Horizons {#3.3.7.2}
-
-:::info[**Search Implementation and Model Premises**]
-:::
-
-The search radius bounds the length of a witness and does not by itself count how many prefixes a search evaluates. The conditional extension estimate applies to a search that prunes a prefix once a comparison fails. The reference implementation enumerates simple paths within the cutoff and evaluates monotonicity on those paths.
-
-Parallel elapsed time also depends on how the work is distributed across the dependency graph of the computation. A logarithmic span and linear expected work can imply logarithmic expected time with a linear number of processors in the stated unit-operation model. Establishing those hypotheses for a physical scheduler requires an account of candidate enumeration, conflict resolution and scheduling overhead. The count of attempted extensions is bounded by the degree times the retained prefix count.
-
-### 3.3.7.3 Type-Theoretic Validation via Lean 4 Core {#3.3.7.3}
+### 3.3.7.2 Type-Theoretic Validation via Lean 4 Core {#3.3.7.2}
 
 :::note[**Lean 4 Encoding of Scalability of Scheduler via Unit-Operation and Prefix Work Budgets**]
 :::
@@ -5349,6 +5340,15 @@ end QBD.Ch03
 
 The machine-checked proofs establish the per-site unit-operation bound and finite prefix work budget for parallel conflict-free scheduling. Physical hardware latencies and asynchronous network delays remain outside this discrete complexity module. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the scalability bounds of **Scalability of the Scheduler** <Ref id="3.3.7" label="§3.3.7" />.
 
+### 3.3.7.3 Commentary: Sub-Critical Conflict Horizons {#3.3.7.3}
+
+:::info[**Search Implementation and Model Premises**]
+:::
+
+The search radius bounds the length of a witness and does not by itself count how many prefixes a search evaluates. The conditional extension estimate applies to a search that prunes a prefix once a comparison fails. The reference implementation enumerates simple paths within the cutoff and evaluates monotonicity on those paths.
+
+Parallel elapsed time also depends on how the work is distributed across the dependency graph of the computation. A logarithmic span and linear expected work can imply logarithmic expected time with a linear number of processors in the stated unit-operation model. Establishing those hypotheses for a physical scheduler requires an account of candidate enumeration, conflict resolution and scheduling overhead. The count of attempted extensions is bounded by the degree times the retained prefix count.
+
 ---
 
 ### 3.3.8 Lemma: Conditional Conflict Diameter Tail {#3.3.8}
@@ -5383,16 +5383,7 @@ At most $d$ first edges and $d-1$ subsequent choices give at most $d(d-1)^{r-1}$
 
 Q.E.D.
 
-### 3.3.8.2 Commentary: Component Radius and Occupancy {#3.3.8.2}
-
-:::info[**Component Radius and Occupancy**]
-:::
-
-The diameter measures the largest distance between any two vertices of the active component. The rooted radius measures distances from the selected candidate. The diameter event only forces the root to be at least half that far from some member, which explains the shorter path length used in the union bound.
-
-The occupancy premise bounds the event that all members or links of a specified path are active in the sense used to define the conflict graph. It does not follow from degree alone, because the same proposals can participate in several conflicts and induce dependent occupancies. The radius reduction supplies the deterministic part of a tail estimate for any conflict law with the required joint control. The support path count is taken before activating the component.
-
-### 3.3.8.3 Type-Theoretic Validation via Lean 4 Core {#3.3.8.3}
+### 3.3.8.2 Type-Theoretic Validation via Lean 4 Core {#3.3.8.2}
 
 :::note[**Lean 4 Encoding of Conditional Conflict Diameter Tail via Half-Radius Reduction and Finite Union Bound**]
 :::
@@ -5401,7 +5392,7 @@ Type-theoretic certification of the conflict-diameter tail estimate established 
 
 1.  **Model:** Finite conflict-component radii, simple conflict-path counts, and conditional finite union-bound weights represent tail suppression of large conflict clusters.
 2.  **Certified Claims:** The module certifies the half-radius implication for component diameter and the conditional finite union estimate bounding large-diameter conflict components in **Conditional Conflict Diameter Tail** <Ref id="3.3.8.1" label="§3.3.8.1" />.
-3.  **Scope Boundary:** The diameter tail estimate consumes explicit finite path-count and conditional union-bound premises. The measure-theoretic conditional union bound and exponential tail decay to zero are certified separately in **Type-Theoretic Validation via Lean 4 and Mathlib** <Ref id="3.3.8.4" label="§3.3.8.4" />.
+3.  **Scope Boundary:** The diameter tail estimate consumes explicit finite path-count and conditional union-bound premises. The measure-theoretic conditional union bound and exponential tail decay to zero are certified separately in **Type-Theoretic Validation via Lean 4 and Mathlib** <Ref id="3.3.8.3" label="§3.3.8.3" />.
 
 ```lean
 import QBD.Ch02.L2_7_4_BoundedReverseWitnessMisses
@@ -5439,8 +5430,7 @@ end QBD.Ch03
 
 The machine-checked proofs confirm that a large conflict-component diameter implies a half-radius witness path and establish the conditional finite union-bound tail estimate under explicit occupancy weights. Measure-theoretic union bounds and exponential tail decay are established in the companion Mathlib validation. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the tail bounds of **Conditional Conflict Diameter Tail** <Ref id="3.3.8" label="§3.3.8" />.
 
-
-### 3.3.8.4 Type-Theoretic Validation via Lean 4 and Mathlib {#3.3.8.4}
+### 3.3.8.3 Type-Theoretic Validation via Lean 4 and Mathlib {#3.3.8.3}
 
 :::note[**Lean 4 Encoding of Conditional Conflict Diameter Tail via Measure Union Bounds and Exponential Decay**]
 :::
@@ -5517,6 +5507,15 @@ end QBDMathlib.Ch03
 **Verification Summary:**
 
 The machine-checked proofs establish the measure-theoretic conditional union bound on conflict-component diameters and prove exponential convergence of the resulting tail bound to zero whenever $(D - 1) p < 1$. Infinite-volume percolation critical exponents remain outside this subcritical tail formalization. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying the probabilistic tail claims of **Conditional Conflict Diameter Tail** <Ref id="3.3.8" label="§3.3.8" />.
+
+### 3.3.8.4 Commentary: Component Radius and Occupancy {#3.3.8.4}
+
+:::info[**Component Radius and Occupancy**]
+:::
+
+The diameter measures the largest distance between any two vertices of the active component. The rooted radius measures distances from the selected candidate. The diameter event only forces the root to be at least half that far from some member, which explains the shorter path length used in the union bound.
+
+The occupancy premise bounds the event that all members or links of a specified path are active in the sense used to define the conflict graph. It does not follow from degree alone, because the same proposals can participate in several conflicts and induce dependent occupancies. The radius reduction supplies the deterministic part of a tail estimate for any conflict law with the required joint control. The support path count is taken before activating the component.
 
 ---
 
@@ -5659,29 +5658,29 @@ The proof proceeds via the parity lower bound, a one-edge construction, and enum
 │
 ├── 3.4.2 Lemma: Topological Tunneling
 │   ├── 3.4.2.1 Proof: Topological Tunneling
-│   ├── 3.4.2.2 Commentary: Minimal Fluctuation
-│   └── 3.4.2.3 Validation: Lean 4 Core
+│   ├── 3.4.2.2 Validation: Lean 4 Core
+│   └── 3.4.2.3 Commentary: Minimal Fluctuation
 │
 ├── 3.4.3 Lemma: Nucleation of Compliant Sites
 │   ├── 3.4.3.1 Proof: Nucleation of Compliant Sites
-│   ├── 3.4.3.2 Commentary: Site Nucleation
-│   └── 3.4.3.3 Validation: Lean 4 Core
+│   ├── 3.4.3.2 Validation: Lean 4 Core
+│   └── 3.4.3.3 Commentary: Site Nucleation
 │
 ├── 3.4.4 Lemma: First Geometric Quantum
 │   ├── 3.4.4.1 Proof: First Geometric Quantum
-│   ├── 3.4.4.2 Commentary: Spark of Geometry
-│   └── 3.4.4.3 Validation: Lean 4 Core
+│   ├── 3.4.4.2 Validation: Lean 4 Core
+│   └── 3.4.4.3 Commentary: Spark of Geometry
 │
 ├── 3.4.5 Lemma: Ignition Probability
 │   ├── 3.4.5.1 Proof: Ignition Probability
-│   ├── 3.4.5.2 Commentary: Ignition Mechanics
-│   └── 3.4.5.3 Validation: Lean 4 Core
+│   ├── 3.4.5.2 Validation: Lean 4 Core
+│   └── 3.4.5.3 Commentary: Ignition Mechanics
 │
 ├── 3.4.6 Lemma: One-Tick Seed-Sector Survival
 │   ├── 3.4.6.1 Proof: One-Tick Seed-Sector Survival
 │   ├── 3.4.6.2 Calculation: Exact Local Survival Enumeration
-│   ├── 3.4.6.3 Commentary: Named Triangle Events and Local Survival
-│   └── 3.4.6.4 Validation: Lean 4 Core
+│   ├── 3.4.6.3 Validation: Lean 4 Core
+│   └── 3.4.6.4 Commentary: Named Triangle Events and Local Survival
 │
 └── 3.4.7 Proof: Seeded Geometrogenesis
     ├── 3.4.7.1 Calculation: Simulated Ignition Trajectories
@@ -5760,16 +5759,7 @@ for every such snapshot (**Topological Tunneling** <Ref id="3.4.2" label="§3.4.
 
 Q.E.D.
 
-### 3.4.2.2 Commentary: Minimal Fluctuation {#3.4.2.2}
-
-:::info[**Fixed Initial Parity and Active Seed Survival**]
-:::
-
-The depth labels give a fixed parity coloring of the initial tree. A return chord between same-parity vertices violates that particular coloring as long as it remains active. The intact seed triangle makes the underlying undirected graph nonbipartite immediately after the seed is placed.
-
-Deleting one old leg can remove the odd cycle while leaving the chord. A different coloring can then be possible, and the undirected distance between the surviving chord's endpoints is still one. A directed path from root to grandchild depends on the available edge orientations and must be checked separately. The immutable occurrence record identifies the original seed even when the active chord is later removed. The old tree path has even length because it changes parity on every edge.
-
-### 3.4.2.3 Type-Theoretic Validation via Lean 4 Core {#3.4.2.3}
+### 3.4.2.2 Type-Theoretic Validation via Lean 4 Core {#3.4.2.2}
 
 :::note[**Lean 4 Encoding of Topological Tunneling via Parity Obstruction and Odd-Cycle Creation**]
 :::
@@ -5870,6 +5860,15 @@ end QBD.Ch03
 
 The machine-checked proofs confirm that inserting an opposite-parity edge preserves bipartiteness while inserting a same-parity chord breaks bipartition and constructs an explicit odd cycle. Physical tunneling rates remain outside this combinatorial module. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the tunneling claims of **Topological Tunneling** <Ref id="3.4.2" label="§3.4.2" />.
 
+### 3.4.2.3 Commentary: Minimal Fluctuation {#3.4.2.3}
+
+:::info[**Fixed Initial Parity and Active Seed Survival**]
+:::
+
+The depth labels give a fixed parity coloring of the initial tree. A return chord between same-parity vertices violates that particular coloring as long as it remains active. The intact seed triangle makes the underlying undirected graph nonbipartite immediately after the seed is placed.
+
+Deleting one old leg can remove the odd cycle while leaving the chord. A different coloring can then be possible, and the undirected distance between the surviving chord's endpoints is still one. A directed path from root to grandchild depends on the available edge orientations and must be checked separately. The immutable occurrence record identifies the original seed even when the active chord is later removed. The old tree path has even length because it changes parity on every edge.
+
 ---
 
 ### 3.4.3 Lemma: Nucleation of Compliant Sites {#3.4.3}
@@ -5916,16 +5915,7 @@ The first has return edge $(w_1,u)\in E_0$ and is excluded. The other two give d
 
 Q.E.D.
 
-### 3.4.3.2 Commentary: Site Nucleation {#3.4.3.2}
-
-:::info[**Birth of Geometric Compliant Regions**]
-:::
-
-The root's distinct branches provide the relevant routing separation for the specified seed. Returning from a grandchild to the root creates new two-paths into the other branches, whose return chords are absent from the original tree. The branch containing the seed has a different status: one apparently exposed route proposes an edge that already exists. Distinguishing those cases is necessary before applying either PUC or the probability kernel. Parity alone establishes distinct endpoints, not the complete eligibility of an addition.
-
-The cross-branch proof therefore specifies the root, the seed branch and the two other children explicitly. Its height check uses the actual seed and zero-height tree labels, and its candidate set is evaluated before the next parallel tick. This construction establishes positive local opportunities rather than a universal statement about all tunneling endpoints or all neighboring routes. The stresses of the valid opportunities include the seeded vertices, so their probabilities must be evaluated in the seeded graph. Subsequent survival is determined only after the separate deletion stage has been included.
-
-### 3.4.3.3 Type-Theoretic Validation via Lean 4 Core {#3.4.3.3}
+### 3.4.3.2 Type-Theoretic Validation via Lean 4 Core {#3.4.3.2}
 
 :::note[**Lean 4 Encoding of Nucleation of Compliant Sites via Cross-Branch Two-Path Verification**]
 :::
@@ -6035,6 +6025,15 @@ end QBD.Ch03
 
 The machine-checked proofs establish that a minimal cross-branch tunneling edge nucleates two distinct candidate sites satisfying unique two-path support and the reverse-witness guard. Distant multi-seed interactions remain outside this local nucleation module. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the nucleation claims of **Nucleation of Compliant Sites** <Ref id="3.4.3" label="§3.4.3" />.
 
+### 3.4.3.3 Commentary: Site Nucleation {#3.4.3.3}
+
+:::info[**Birth of Geometric Compliant Regions**]
+:::
+
+The root's distinct branches provide the relevant routing separation for the specified seed. Returning from a grandchild to the root creates new two-paths into the other branches, whose return chords are absent from the original tree. The branch containing the seed has a different status: one apparently exposed route proposes an edge that already exists. Distinguishing those cases is necessary before applying either PUC or the probability kernel. Parity alone establishes distinct endpoints, not the complete eligibility of an addition.
+
+The cross-branch proof therefore specifies the root, the seed branch and the two other children explicitly. Its height check uses the actual seed and zero-height tree labels, and its candidate set is evaluated before the next parallel tick. This construction establishes positive local opportunities rather than a universal statement about all tunneling endpoints or all neighboring routes. The stresses of the valid opportunities include the seeded vertices, so their probabilities must be evaluated in the seeded graph. Subsequent survival is determined only after the separate deletion stage has been included.
+
 ---
 
 ### 3.4.4 Lemma: First Geometric Quantum {#3.4.4}
@@ -6063,16 +6062,7 @@ The triangle exists in the immediate post-seed graph. A later candidate closure 
 
 Q.E.D.
 
-### 3.4.4.2 Commentary: Spark of Geometry {#3.4.4.2}
-
-:::info[**Characterization of the Topological Phase Transition**]
-:::
-
-The specified return seed already closes the root-to-grandchild path into a directed triangle. It is therefore the first geometric quantum in this construction, before the scheduler attempts any descendant closure. The seed and a later descendant are different events with different candidate contexts. Calling a descendant the first triangle would obscure both the initial cycle incidence and the deletion candidates that are present at the next snapshot.
-
-That initial incidence enters the probability calculation directly. The seed's root and grandchild each contribute to the stress of the cross-branch sites, while the other branch endpoint contributes zero. A descendant triangle uses the seed return edge, an old root edge and a new return chord. These supports explain which deletion outcomes can destroy it. Local area production with positive probability is consequently a well-defined finite event. Long-time active survival, an extensive burst and continuum geometric reconstruction require additional estimates beyond the existence of this first seeded triangle.
-
-### 3.4.4.3 Type-Theoretic Validation via Lean 4 Core {#3.4.4.3}
+### 3.4.4.2 Type-Theoretic Validation via Lean 4 Core {#3.4.4.2}
 
 :::note[**Lean 4 Encoding of First Geometric Quantum via Seed Height and Triangle Formation**]
 :::
@@ -6141,6 +6131,15 @@ end QBD.Ch03
 
 The machine-checked proofs confirm the exact source-side creation height and prove that closing a nucleated cross-branch two-path produces the first directed three-cycle geometric quantum. Macroscopic bulk percolation remains outside this single-step module. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the triangle-formation claims of **First Geometric Quantum** <Ref id="3.4.4" label="§3.4.4" />.
 
+### 3.4.4.3 Commentary: Spark of Geometry {#3.4.4.3}
+
+:::info[**Characterization of the Topological Phase Transition**]
+:::
+
+The specified return seed already closes the root-to-grandchild path into a directed triangle. It is therefore the first geometric quantum in this construction, before the scheduler attempts any descendant closure. The seed and a later descendant are different events with different candidate contexts. Calling a descendant the first triangle would obscure both the initial cycle incidence and the deletion candidates that are present at the next snapshot.
+
+That initial incidence enters the probability calculation directly. The seed's root and grandchild each contribute to the stress of the cross-branch sites, while the other branch endpoint contributes zero. A descendant triangle uses the seed return edge, an old root edge and a new return chord. These supports explain which deletion outcomes can destroy it. Local area production with positive probability is consequently a well-defined finite event. Long-time active survival, an extensive burst and continuum geometric reconstruction require additional estimates beyond the existence of this first seeded triangle.
+
 ---
 
 ### 3.4.5 Lemma: Ignition Probability {#3.4.5}
@@ -6190,16 +6189,7 @@ The bounds $1-(1-p)^2=p(2-p)\ge p>0$ and $1-q/3\ge2/3$ establish strict positivi
 
 Q.E.D.
 
-### 3.4.5.2 Commentary: Ignition Mechanics {#3.4.5.2}
-
-:::info[**One-Tick Survival of Cross-Branch Descendants**]
-:::
-
-The local event probability includes two stages that must remain separate. The addition stage can select either cross-branch chord, both or neither. The deletion stage acts on the old seed triangle and can remove their common return edge. Newly added chords are not old deletion candidates, and the other root-branch edges do not belong to the seed triangle. The product expression follows from these supports and the independent snapshot sampling law.
-
-The resulting probability is positive but not one at the stated constitutive values. Its meaning is limited to a surviving descendant at the next tick, rather than eventual survival of an active core. Other simultaneous proposals can create additional triangles, but their contributions need their own incidence and eligibility calculations. A macroscopic nucleation-barrier argument must control the resulting population and its later evolution. This finite calculation supplies a precise local input to that problem without replacing such a population estimate by an assertion of inevitable ignition.
-
-### 3.4.5.3 Type-Theoretic Validation via Lean 4 Core {#3.4.5.3}
+### 3.4.5.2 Type-Theoretic Validation via Lean 4 Core {#3.4.5.2}
 
 :::note[**Lean 4 Encoding of Ignition Probability via Exhaustive Outcome Enumeration**]
 :::
@@ -6284,6 +6274,15 @@ end QBD.Ch03
 **Verification Summary:**
 
 The machine-checked proofs enumerate all 16 local outcomes of the seeded fixture, verify nonnegative normalized rational weights, derive the exact ignition mass formula, and prove strict positivity of ignition probability. Multi-tick global growth remains outside this one-tick fixture module. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the probability claims of **Ignition Probability** <Ref id="3.4.5" label="§3.4.5" />.
+
+### 3.4.5.3 Commentary: Ignition Mechanics {#3.4.5.3}
+
+:::info[**One-Tick Survival of Cross-Branch Descendants**]
+:::
+
+The local event probability includes two stages that must remain separate. The addition stage can select either cross-branch chord, both or neither. The deletion stage acts on the old seed triangle and can remove their common return edge. Newly added chords are not old deletion candidates, and the other root-branch edges do not belong to the seed triangle. The product expression follows from these supports and the independent snapshot sampling law.
+
+The resulting probability is positive but not one at the stated constitutive values. Its meaning is limited to a surviving descendant at the next tick, rather than eventual survival of an active core. Other simultaneous proposals can create additional triangles, but their contributions need their own incidence and eligibility calculations. A macroscopic nucleation-barrier argument must control the resulting population and its later evolution. This finite calculation supplies a precise local input to that problem without replacing such a population estimate by an assertion of inevitable ignition.
 
 ---
 
@@ -6384,16 +6383,7 @@ Exact seed-sector survival: 57/100
 
 The enumeration confirms the exact union probability for the old seed and two named descendant events at the rational fixture.
 
-### 3.4.6.3 Commentary: Named Triangle Events and Local Survival {#3.4.6.3}
-
-:::info[**Named Triangle Events and Local Survival**]
-:::
-
-The local seed triangle and its two possible descendants share the return chord. Deletion of that common edge removes all three triangles regardless of the addition outcomes. Deletion of an old leg instead removes the old triangle while allowing any selected descendant to survive. With no deletion, the old triangle already witnesses the union event.
-
-The probability therefore concerns at least one member of a specified local family. The probability of a surviving descendant by itself is a different event. The finite enumeration keeps both the selected edges and the deletion outcome explicit, so the common chord and the two old legs receive their proper weights. A long-time survival probability would require control of the later family of defects.
-
-### 3.4.6.4 Type-Theoretic Validation via Lean 4 Core {#3.4.6.4}
+### 3.4.6.3 Type-Theoretic Validation via Lean 4 Core {#3.4.6.3}
 
 :::note[**Lean 4 Encoding of One-Tick Seed-Sector Survival via Named Triangle Enumeration**]
 :::
@@ -6457,6 +6447,15 @@ end QBD.Ch03
 **Verification Summary:**
 
 The machine-checked proofs classify all 16 one-tick descendants of the seeded fixture across deletion outcomes and certify the exact rational probability mass of named-triangle survival. Multi-tick asymptotic persistence remains outside this one-tick local check. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the survival claims of **One-Tick Seed-Sector Survival** <Ref id="3.4.6" label="§3.4.6" />.
+
+### 3.4.6.4 Commentary: Named Triangle Events and Local Survival {#3.4.6.4}
+
+:::info[**Named Triangle Events and Local Survival**]
+:::
+
+The local seed triangle and its two possible descendants share the return chord. Deletion of that common edge removes all three triangles regardless of the addition outcomes. Deletion of an old leg instead removes the old triangle while allowing any selected descendant to survive. With no deletion, the old triangle already witnesses the union event.
+
+The probability therefore concerns at least one member of a specified local family. The probability of a surviving descendant by itself is a different event. The finite enumeration keeps both the selected edges and the deletion outcome explicit, so the common chord and the two old legs receive their proper weights. A long-time survival probability would require control of the later family of defects.
 
 ---
 
@@ -6696,38 +6695,38 @@ The proof proceeds via Direct Construction, establishing a rigorous algebraic ma
 │
 ├── 3.5.3 Lemma: Configuration Space Validity
 │   ├── 3.5.3.1 Proof: Configuration Space Validity
-│   ├── 3.5.3.2 Commentary: Operator Interpretation
+│   ├── 3.5.3.2 Validation: Lean 4 Core
 │   ├── 3.5.3.3 Diagram: Z/X Duality
-│   └── 3.5.3.4 Validation: Lean 4 Core
+│   └── 3.5.3.4 Commentary: Operator Interpretation
 │
 ├── 3.5.4 Lemma: Hard Constraint Validity
 │   ├── 3.5.4.1 Proof: Hard Constraint Validity
 │   ├── 3.5.4.2 Calculation: Eigenvalue Verification
-│   ├── 3.5.4.3 Commentary: Justification of the Undirected Metric
-│   └── 3.5.4.4 Validation: Lean 4 Core
+│   ├── 3.5.4.3 Validation: Lean 4 Core
+│   └── 3.5.4.4 Commentary: Justification of the Undirected Metric
 │
 ├── 3.5.5 Lemma: Syndrome Classification for Triplets
 │   ├── 3.5.5.1 Proof: Syndrome Classification for Triplets
 │   ├── 3.5.5.2 Calculation: Qubit Syndrome Table
-│   ├── 3.5.5.3 Commentary: Physical Interpretation of Syndromes
-│   ├── 3.5.5.4 Calculation: Triad Quantum Occupancy and Projectors
-│   └── 3.5.5.5 Validation: Lean 4 Core
+│   ├── 3.5.5.3 Calculation: Triad Quantum Occupancy and Projectors
+│   ├── 3.5.5.4 Validation: Lean 4 Core
+│   └── 3.5.5.5 Commentary: Physical Interpretation of Syndromes
 │
 ├── 3.5.6 Lemma: Stabilizer Commutativity
 │   ├── 3.5.6.1 Proof: Stabilizer Commutativity
-│   ├── 3.5.6.2 Commentary: Commutativity Properties
-│   └── 3.5.6.3 Validation: Lean 4 Core
+│   ├── 3.5.6.2 Validation: Lean 4 Core
+│   └── 3.5.6.3 Commentary: Commutativity Properties
 │
 ├── 3.5.7 Lemma: Codespace Non-Triviality
 │   ├── 3.5.7.1 Proof: Codespace Non-Triviality
-│   ├── 3.5.7.2 Commentary: Physical Reality of the Ground State
-│   └── 3.5.7.3 Validation: Lean 4 Core
+│   ├── 3.5.7.2 Validation: Lean 4 Core
+│   └── 3.5.7.3 Commentary: Physical Reality of the Ground State
 │
 └── 3.5.8 Proof: Stabilizer Isomorphism
     ├── 3.5.8.1 Calculation: End-to-End Codespace Verification
-    ├── 3.5.8.2 Diagram: Stabilizer Isomorphism
-    ├── 3.5.8.3 Validation: Lean 4 Core
-    └── 3.5.8.4 Validation: Lean 4 and Mathlib
+    ├── 3.5.8.2 Validation: Lean 4 Core
+    ├── 3.5.8.3 Validation: Lean 4 and Mathlib
+    └── 3.5.8.4 Diagram: Stabilizer Isomorphism
 ```
 
 ---
@@ -6821,41 +6820,7 @@ $$
 
 Q.E.D.
 
-### 3.5.3.2 Commentary: Operator Interpretation {#3.5.3.2}
-
-:::info[**Physical Interpretation of Pauli Operators in the Causal Graph as Observation and Action**]
-:::
-
-While the Hilbert space dimension is exponentially large, the physical state occupies exactly one basis state $|G\rangle$ at any time, analogous to a point in a classical phase space. The Pauli operators on this space exhibit a natural physical interpretation that justifies the application of the stabilizer formalism:
-
-* **Pauli-$Z$ ($Z_{uv}$):** The operator $Z_{uv}|x\rangle = (-1)^x |x\rangle$. This corresponds to the act of **observing** the edge state without modification. Products of $Z$ operators implement syndrome measurements that detect properties of the graph state (such as cycle parity or local curvature) without altering the connectivity. These represent the static laws of physics: the constraints that must be satisfied.
-* **Pauli-$X$ ($X_{uv}$):** The operator $X_{uv}|x\rangle = |x \oplus 1\rangle$. This corresponds to the **action** of adding or removing an edge. The dynamical rewrite rule that evolves the graph corresponds precisely to controlled applications of $X$-type operators. These represent the dynamics: the evolution of the state over time.
-
-This clean separation between $Z$-type observation operators (static checks) and $X$-type action operators (dynamical changes) mirrors the fundamental physical distinction between the unchanging laws of nature (invariance principles) and the discrete time evolution of the emergent state space (dynamics) across the graph.
-
-The embedding encodes labeled adjacency data on a fixed vertex set. It maps discrete graphs to computational basis vectors; only its linear extension maps the corresponding graph superposition space to a Hilbert-space span. Additional timestamp or syndrome data require their own encoding if they are to be distinguished quantum mechanically. Quotienting graphs by relabeling also changes the indexing space and is not part of this fixed-label adjacency construction.
-
-### 3.5.3.3 Diagram: Z/X Duality {#3.5.3.3}
-
-:::note[**Visual Representation of the Duality between Observation and Action via Matrix Operators**]
-:::
-
-```text
-THE Z/X DUALITY IN QBD
-----------------------
-Z-OPERATOR (Diagonal)      X-OPERATOR (Off-Diagonal)
-"The Observer/Check"       "The Actor/Rewrite"
-   [ 1  0 ]                   [ 0  1 ]
-   [ 0 -1 ]                   [ 1  0 ]
-   * Action:                  * Action:
-     Z|0> = +|0>                X|0> = |1> (Create Edge)
-     Z|1> = -|1>                X|1> = |0> (Destroy Edge)
-   * Role:                    * Role:
-     Stabilizer / Syndrome      Dynamics / Evolution
-     (Static Laws)              (Time Evolution)
-```
-
-### 3.5.3.4 Type-Theoretic Validation via Lean 4 Core {#3.5.3.4}
+### 3.5.3.2 Type-Theoretic Validation via Lean 4 Core {#3.5.3.2}
 
 :::note[**Lean 4 Encoding of Configuration Space Validity via Occupancy Basis Encoding**]
 :::
@@ -6917,6 +6882,40 @@ end QBD.Ch03
 **Verification Summary:**
 
 The machine-checked proofs confirm that off-diagonal adjacency configurations correspond bijectively to binary occupancy bit-vectors with pairwise disjoint basis supports. Complex linear superpositions over this basis are certified separately via Mathlib. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the configuration-space claims of **Configuration Space Validity** <Ref id="3.5.3" label="§3.5.3" />.
+
+### 3.5.3.3 Diagram: Z/X Duality {#3.5.3.3}
+
+:::note[**Visual Representation of the Duality between Observation and Action via Matrix Operators**]
+:::
+
+```text
+THE Z/X DUALITY IN QBD
+----------------------
+Z-OPERATOR (Diagonal)      X-OPERATOR (Off-Diagonal)
+"The Observer/Check"       "The Actor/Rewrite"
+   [ 1  0 ]                   [ 0  1 ]
+   [ 0 -1 ]                   [ 1  0 ]
+   * Action:                  * Action:
+     Z|0> = +|0>                X|0> = |1> (Create Edge)
+     Z|1> = -|1>                X|1> = |0> (Destroy Edge)
+   * Role:                    * Role:
+     Stabilizer / Syndrome      Dynamics / Evolution
+     (Static Laws)              (Time Evolution)
+```
+
+### 3.5.3.4 Commentary: Operator Interpretation {#3.5.3.4}
+
+:::info[**Physical Interpretation of Pauli Operators in the Causal Graph as Observation and Action**]
+:::
+
+While the Hilbert space dimension is exponentially large, the physical state occupies exactly one basis state $|G\rangle$ at any time, analogous to a point in a classical phase space. The Pauli operators on this space exhibit a natural physical interpretation that justifies the application of the stabilizer formalism:
+
+* **Pauli-$Z$ ($Z_{uv}$):** The operator $Z_{uv}|x\rangle = (-1)^x |x\rangle$. This corresponds to the act of **observing** the edge state without modification. Products of $Z$ operators implement syndrome measurements that detect properties of the graph state (such as cycle parity or local curvature) without altering the connectivity. These represent the static laws of physics: the constraints that must be satisfied.
+* **Pauli-$X$ ($X_{uv}$):** The operator $X_{uv}|x\rangle = |x \oplus 1\rangle$. This corresponds to the **action** of adding or removing an edge. The dynamical rewrite rule that evolves the graph corresponds precisely to controlled applications of $X$-type operators. These represent the dynamics: the evolution of the state over time.
+
+This clean separation between $Z$-type observation operators (static checks) and $X$-type action operators (dynamical changes) mirrors the fundamental physical distinction between the unchanging laws of nature (invariance principles) and the discrete time evolution of the emergent state space (dynamics) across the graph.
+
+The embedding encodes labeled adjacency data on a fixed vertex set. It maps discrete graphs to computational basis vectors; only its linear extension maps the corresponding graph superposition space to a Hilbert-space span. Additional timestamp or syndrome data require their own encoding if they are to be distinguished quantum mechanically. Quotienting graphs by relabeling also changes the indexing space and is not part of this fixed-label adjacency construction.
 
 ---
 
@@ -7105,18 +7104,7 @@ The simulation output confirms the fundamental operation of the stabilizer code.
 
 This parity check provides the mechanism for **Error Detection**. A local rewrite operation corresponds to a Pauli-X bit flip. A single bit flip (e.g., `|0000>` $\to$ `|1000>`) transitions the system from a $+1$ eigenstate to a $-1$ eigenstate. This spectral gap allows the vacuum to detect topological violations (such as open strings or forbidden 2-cycles) purely through the measurement of local operators, without requiring global knowledge of the graph state. The set of valid states forms the kernel of the error syndrome, ensuring that the physical vacuum is a protected topological phase.
 
-### 3.5.4.3 Commentary: Justification of the Undirected Metric {#3.5.4.3}
-
-:::info[**Requirement of the Undirected Metric for Spatial Locality Definition**]
-:::
-
-The locality projector $\Pi_{\text{local}}$ enforces a fundamental property of physical space: strict locality. It ensures that direct causal links can form only between events that remain "nearby" in the emergent spatial geometry. To achieve this, the projector must utilize the Undirected Metric $\bar{d}$, rather than the directed causal distance.
-
-We must distinguish between two concepts of distance. **Causal Distance** is asymmetric: if $u$ causes $v$, then $u$ is in the past of $v$, but $v$ is causally disconnected from $u$ (infinite directed distance). **Metric Distance** (structural proximity) is symmetric: it measures how many links separate two nodes regardless of direction. If we relied on directed distance, a pair $(v, u)$ might be "far" causally (infinite separation) but "close" spatially (neighbors). The locality constraint must permit connections between spatial neighbors regardless of the arrow of time to allow the geometry to evolve coherently as a manifold. Thus, $\bar{d}$ is the unique correct measure for defining the spatial locality required for the emergence of a coordinate chart.
-
-The projector algebra consumes the declared forbidden-pair mask. To use these as fixed linear operators, the reference metric or background determining that mask must be specified for the check being performed; recomputing a metric after inserting the checked edge is a different operation. A mixed state or superposition with both valid and invalid support is projected onto its valid component, rather than wholly annihilated. These hard projections also do not become invertible Pauli-group elements merely because they commute.
-
-### 3.5.4.4 Type-Theoretic Validation via Lean 4 Core {#3.5.4.4}
+### 3.5.4.3 Type-Theoretic Validation via Lean 4 Core {#3.5.4.3}
 
 :::note[**Lean 4 Encoding of Hard Constraint Validity via Annihilation of Forbidden Configurations**]
 :::
@@ -7189,6 +7177,17 @@ end QBD.Ch03
 **Verification Summary:**
 
 The machine-checked proofs establish that passing the reciprocal-pair and locality hard tests is equivalent to configuration validity and that both diagonal projectors annihilate every invalid configuration. Temporal causal admission remains outside this static constraint module. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the hard-constraint claims of **Hard Constraint Validity** <Ref id="3.5.4" label="§3.5.4" />.
+
+### 3.5.4.4 Commentary: Justification of the Undirected Metric {#3.5.4.4}
+
+:::info[**Requirement of the Undirected Metric for Spatial Locality Definition**]
+:::
+
+The locality projector $\Pi_{\text{local}}$ enforces a fundamental property of physical space: strict locality. It ensures that direct causal links can form only between events that remain "nearby" in the emergent spatial geometry. To achieve this, the projector must utilize the Undirected Metric $\bar{d}$, rather than the directed causal distance.
+
+We must distinguish between two concepts of distance. **Causal Distance** is asymmetric: if $u$ causes $v$, then $u$ is in the past of $v$, but $v$ is causally disconnected from $u$ (infinite directed distance). **Metric Distance** (structural proximity) is symmetric: it measures how many links separate two nodes regardless of direction. If we relied on directed distance, a pair $(v, u)$ might be "far" causally (infinite separation) but "close" spatially (neighbors). The locality constraint must permit connections between spatial neighbors regardless of the arrow of time to allow the geometry to evolve coherently as a manifold. Thus, $\bar{d}$ is the unique correct measure for defining the spatial locality required for the emergence of a coordinate chart.
+
+The projector algebra consumes the declared forbidden-pair mask. To use these as fixed linear operators, the reference metric or background determining that mask must be specified for the check being performed; recomputing a metric after inserting the checked edge is a different operation. A mixed state or superposition with both valid and invalid support is projected onto its valid component, rather than wholly annihilated. These hard projections also do not become invertible Pauli-group elements merely because they commute.
 
 ---
 
@@ -7369,20 +7368,7 @@ generate_syndrome_table(7, stabilizers_7, "7-Qubit Steane Code")
 **Conclusion:**
 The tables confirm that each single-qubit error generates a unique syndrome signature. No two single-qubit errors map to the same syndrome string (e.g., in 5-qubit code, X on Q0 is `0001`, Z on Q0 is `1010`). This injectivity verifies the capability of the stabilizer formalism to identify and distinguish local errors, supporting the physical interpretation of syndromes as diagnostic data. This capability allows the system to localize faults precisely without collapsing the global wavefunction.
 
-### 3.5.5.3 Commentary: Physical Interpretation of Syndromes {#3.5.5.3}
-
-:::info[**Interpretation of Syndrome Tuples as Topological Configurations within the Thermodynamic Context**]
-:::
-
-The syndrome tuples produced by the triplet check operators provide a complete and physically meaningful classification of local topological configurations. This classification directly determines the thermodynamic and dynamical response of the system at every site. The framework builds upon the extension of the stabilizer formalism to operator algebras developed by <Cite id="A.27" label="(Dauphinais, Kribs, & Vasmer, 2024)" />, which permits a rigorous mapping of syndrome sectors to distinct topological states. Within Quantum Braid Dynamics, these syndromes distinguish stable configurations from unstable defects, where the latter serve as the active drivers of structural evolution.
-
-The trivial syndrome $(+1, +1, +1)$ characterizes the degenerate class that encompasses both the **Vacuum State** ($|000\rangle$, empty triplet) and the **Geometric State** ($|111\rangle$, closed 3-cycle). The Vacuum State constitutes the absolute ground configuration: a region devoid of edges, exhibiting zero local curvature and zero information density. Thermodynamically, this state is inert, possessing no internal potential to initiate rewrites and remaining transparent to the update engine absent external tunneling fluctuations. The Geometric State, while topologically closed and carrying the minimal quantum of spatial area, shares the trivial syndrome but incurs an energy penalty $\epsilon_{geo}$ relative to the Vacuum, derived from the non-zero expectation of the number operator $\hat{N}$. Alternatively, the Volume Operator $V = Z_{12}Z_{23}Z_{31}$ distinguishes the Geometric State ($\lambda_V = -1$) from the Vacuum ($\lambda_V = +1$). Thermodynamically, the Geometric State is preserved as a robust, history-storing knot in the causal fabric, resistant to spontaneous decay.
-
-Non-trivial syndromes, which necessarily contain exactly two negative eigenvalues due to the even-parity constraint $\lambda_1 \lambda_2 \lambda_3 = +1$, characterize the **Tension States** and **Precursor States**. These configurations correspond to unstable topological defects that generate localized stress gradients. Tension States represent isolated directed edges ("dangling bonds"), while Precursor States represent open $2$-paths. The specific pattern of negative eigenvalues encodes the directionality and orientation of the defect, providing precise structural data for potential resolution. From the stabilizer perspective, these states produce detectable non-trivial syndromes: physically, they manifest topological frustration that elevates local potential energy. The thermodynamic response is strongly dissipative: elevated stress catalyzes deletion of the defect (return to Vacuum via $\mathfrak{T}_{del}$) or extension toward closure (formation of the third edge). Tension configurations exert a biphasic pressure, favoring either dissolution or neighbor attraction to form a Precursor. Precursor configurations act as catalytic active sites for geometrogenesis, lowering the activation barrier for edge addition and biasing the dynamics toward completion of the $3$-cycle.
-
-This syndrome-based classification endows the system with self-diagnostic capability. Local physical laws interpret the syndrome to select the appropriate response: preservation of stable geometric structure, annihilation of transient defects, or catalytic promotion of new spatial quanta. The syndromes thus transform abstract stabilizer eigenvalues into the thermodynamic directives that govern the emergence and persistence of geometry from the vacuum.
-
-### 3.5.5.4 Calculation: Triad Quantum Occupancy and Projectors {#3.5.5.4}
+### 3.5.5.3 Calculation: Triad Quantum Occupancy and Projectors {#3.5.5.3}
 
 :::note[**Numerical Evaluation of Triad Occupancies via Qubit Projectors**]
 :::
@@ -7446,7 +7432,7 @@ Verification Successful: Pi_order strictly discriminates closed cycles.
 Volume Operator V lifts the (+1, +1, +1) degeneracy between |000> and |111>.
 ```
 
-### 3.5.5.5 Type-Theoretic Validation via Lean 4 Core {#3.5.5.5}
+### 3.5.5.4 Type-Theoretic Validation via Lean 4 Core {#3.5.5.4}
 
 :::note[**Lean 4 Encoding of Syndrome Classification for Triplets via Parity and Volume Resolution**]
 :::
@@ -7499,6 +7485,19 @@ end QBD.Ch03
 **Verification Summary:**
 
 The machine-checked proofs confirm that pairwise triplet syndromes have even weight, exhibit exact complement degeneracy, and uniquely recover the triplet occupancy state once combined with total volume parity. Full quantum error-correction threshold theorems remain outside this local diagnostic module. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the syndrome claims of **Syndrome Classification for Triplets** <Ref id="3.5.5" label="§3.5.5" />.
+
+### 3.5.5.5 Commentary: Physical Interpretation of Syndromes {#3.5.5.5}
+
+:::info[**Interpretation of Syndrome Tuples as Topological Configurations within the Thermodynamic Context**]
+:::
+
+The syndrome tuples produced by the triplet check operators provide a complete and physically meaningful classification of local topological configurations. This classification directly determines the thermodynamic and dynamical response of the system at every site. The framework builds upon the extension of the stabilizer formalism to operator algebras developed by <Cite id="A.27" label="(Dauphinais, Kribs, & Vasmer, 2024)" />, which permits a rigorous mapping of syndrome sectors to distinct topological states. Within Quantum Braid Dynamics, these syndromes distinguish stable configurations from unstable defects, where the latter serve as the active drivers of structural evolution.
+
+The trivial syndrome $(+1, +1, +1)$ characterizes the degenerate class that encompasses both the **Vacuum State** ($|000\rangle$, empty triplet) and the **Geometric State** ($|111\rangle$, closed 3-cycle). The Vacuum State constitutes the absolute ground configuration: a region devoid of edges, exhibiting zero local curvature and zero information density. Thermodynamically, this state is inert, possessing no internal potential to initiate rewrites and remaining transparent to the update engine absent external tunneling fluctuations. The Geometric State, while topologically closed and carrying the minimal quantum of spatial area, shares the trivial syndrome but incurs an energy penalty $\epsilon_{geo}$ relative to the Vacuum, derived from the non-zero expectation of the number operator $\hat{N}$. Alternatively, the Volume Operator $V = Z_{12}Z_{23}Z_{31}$ distinguishes the Geometric State ($\lambda_V = -1$) from the Vacuum ($\lambda_V = +1$). Thermodynamically, the Geometric State is preserved as a robust, history-storing knot in the causal fabric, resistant to spontaneous decay.
+
+Non-trivial syndromes, which necessarily contain exactly two negative eigenvalues due to the even-parity constraint $\lambda_1 \lambda_2 \lambda_3 = +1$, characterize the **Tension States** and **Precursor States**. These configurations correspond to unstable topological defects that generate localized stress gradients. Tension States represent isolated directed edges ("dangling bonds"), while Precursor States represent open $2$-paths. The specific pattern of negative eigenvalues encodes the directionality and orientation of the defect, providing precise structural data for potential resolution. From the stabilizer perspective, these states produce detectable non-trivial syndromes: physically, they manifest topological frustration that elevates local potential energy. The thermodynamic response is strongly dissipative: elevated stress catalyzes deletion of the defect (return to Vacuum via $\mathfrak{T}_{del}$) or extension toward closure (formation of the third edge). Tension configurations exert a biphasic pressure, favoring either dissolution or neighbor attraction to form a Precursor. Precursor configurations act as catalytic active sites for geometrogenesis, lowering the activation barrier for edge addition and biasing the dynamics toward completion of the $3$-cycle.
+
+This syndrome-based classification endows the system with self-diagnostic capability. Local physical laws interpret the syndrome to select the appropriate response: preservation of stable geometric structure, annihilation of transient defects, or catalytic promotion of new spatial quanta. The syndromes thus transform abstract stabilizer eigenvalues into the thermodynamic directives that govern the emergence and persistence of geometry from the vacuum.
 
 ---
 
@@ -7556,16 +7555,7 @@ Every computational basis vector is therefore an eigenvector of every operator i
 
 Q.E.D.
 
-### 3.5.6.2 Commentary: Commutativity Properties {#3.5.6.2}
-
-:::info[**Stabilizer Codespace Error-Correction Role**]
-:::
-
-The distinction between a commuting algebra and a group of invertible operators is essential here. Diagonal Pauli monomials are invertible and have eigenvalues of unit magnitude. A hard occupancy projection instead has eigenvalue zero on a forbidden configuration and one on an allowed configuration. Its nontrivial kernel prevents an inverse. Both kinds of operator can belong to the same commutative diagonal algebra and share the computational eigenbasis without belonging to the same multiplicative group.
-
-A common eigenbasis also differs from a common positive eigenspace. The eigenbasis follows from the diagonal form, whereas the permitted-state subspace requires coefficients to vanish on every forbidden configuration. A valid tree basis vector gives a nonzero member for the stated locality mask. This algebraic occupancy description does not establish correction of arbitrary quantum errors, a code distance or a protected logical action. Such matter-code claims require their own operators and physical premises beyond the elementary adjacency embedding.
-
-### 3.5.6.3 Type-Theoretic Validation via Lean 4 Core {#3.5.6.3}
+### 3.5.6.2 Type-Theoretic Validation via Lean 4 Core {#3.5.6.2}
 
 :::note[**Lean 4 Encoding of Stabilizer Commutativity via Diagonal Projectors and Binary Pauli Closure**]
 :::
@@ -7625,6 +7615,15 @@ end QBD.Ch03
 **Verification Summary:**
 
 The machine-checked proofs establish pairwise commutativity and idempotence of all diagonal constraint projectors, basis eigenstate relations, binary Pauli product closure, and the syndrome homomorphism property. Complex Hilbert-space Hermiticity is certified separately via Mathlib. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the commutativity claims of **Stabilizer Commutativity** <Ref id="3.5.6" label="§3.5.6" />.
+
+### 3.5.6.3 Commentary: Commutativity Properties {#3.5.6.3}
+
+:::info[**Stabilizer Codespace Error-Correction Role**]
+:::
+
+The distinction between a commuting algebra and a group of invertible operators is essential here. Diagonal Pauli monomials are invertible and have eigenvalues of unit magnitude. A hard occupancy projection instead has eigenvalue zero on a forbidden configuration and one on an allowed configuration. Its nontrivial kernel prevents an inverse. Both kinds of operator can belong to the same commutative diagonal algebra and share the computational eigenbasis without belonging to the same multiplicative group.
+
+A common eigenbasis also differs from a common positive eigenspace. The eigenbasis follows from the diagonal form, whereas the permitted-state subspace requires coefficients to vanish on every forbidden configuration. A valid tree basis vector gives a nonzero member for the stated locality mask. This algebraic occupancy description does not establish correction of arbitrary quantum errors, a code distance or a protected logical action. Such matter-code claims require their own operators and physical premises beyond the elementary adjacency embedding.
 
 ---
 
@@ -7701,18 +7700,7 @@ $$
 
 Q.E.D.
 
-### 3.5.7.2 Commentary: Physical Reality of the Ground State {#3.5.7.2}
-
-:::info[**Non-Empty Physical Hilbert Space via Explicit Ground State Realization**]
-:::
-
-The non-triviality of the codespace guarantees that the algebraic constraints defining the pre-geometric substrate do not over-determine the physical state space into a barren vacuum. An abstract error-correcting code can easily become trivial if its generator projectors are mutually contradictory, reducing the simultaneous $+1$-eigenspace $\mathcal{C}$ to the zero vector. By explicitly embedding the Regular Bethe Fragment state $|G_0\rangle$ into the code manifold, the construction confirms that the combined geometric and causal axioms admit at least one physically realizable quantum ground state.
-
-In quantum field theory, establishing the non-perturbative existence of the vacuum state requires resolving ultraviolet divergences and ensuring that the vacuum vector is invariant under Poincaré transformations. In our discrete graph formulation, the proof demonstrates that the vacuum state $|G_0\rangle$ simultaneously satisfies all local cycle prohibitions and metric locality projectors without topological frustration. This confirms that the causal codespace forms a stable Hilbert subspace of dimension $\dim(\mathcal{C}) \ge 1$, providing the physical substrate upon which excited states, particles, and curved geometric configurations are dynamically constructed.
-
-This witness establishes nonemptiness of the hard-constraint space defined in this section, for the supplied tree and its declared locality checks. It does not prove uniqueness of that tree as a physical vacuum, a one-dimensional codespace, a nonzero code distance or autonomous error correction. Those conclusions require additional arguments about the candidate class, the remaining checks and the dynamics. The norm calculation ensures that the witness is an actual nonzero vector rather than the zero vector shared by all eigenspaces.
-
-### 3.5.7.3 Type-Theoretic Validation via Lean 4 Core {#3.5.7.3}
+### 3.5.7.2 Type-Theoretic Validation via Lean 4 Core {#3.5.7.2}
 
 :::note[**Lean 4 Encoding of Codespace Non-Triviality via Empty-Vacuum Witness**]
 :::
@@ -7772,6 +7760,17 @@ end QBD.Ch03
 **Verification Summary:**
 
 The machine-checked proofs confirm that every valid occupancy basis state lies in the common fixed space, that the empty vacuum witnesses non-triviality of the codespace, and that stabilizer generators yield zero syndrome. Physical Hamiltonian spectra remain outside this algebraic module. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the non-triviality claims of **Codespace Non-Triviality** <Ref id="3.5.7" label="§3.5.7" />.
+
+### 3.5.7.3 Commentary: Physical Reality of the Ground State {#3.5.7.3}
+
+:::info[**Non-Empty Physical Hilbert Space via Explicit Ground State Realization**]
+:::
+
+The non-triviality of the codespace guarantees that the algebraic constraints defining the pre-geometric substrate do not over-determine the physical state space into a barren vacuum. An abstract error-correcting code can easily become trivial if its generator projectors are mutually contradictory, reducing the simultaneous $+1$-eigenspace $\mathcal{C}$ to the zero vector. By explicitly embedding the Regular Bethe Fragment state $|G_0\rangle$ into the code manifold, the construction confirms that the combined geometric and causal axioms admit at least one physically realizable quantum ground state.
+
+In quantum field theory, establishing the non-perturbative existence of the vacuum state requires resolving ultraviolet divergences and ensuring that the vacuum vector is invariant under Poincaré transformations. In our discrete graph formulation, the proof demonstrates that the vacuum state $|G_0\rangle$ simultaneously satisfies all local cycle prohibitions and metric locality projectors without topological frustration. This confirms that the causal codespace forms a stable Hilbert subspace of dimension $\dim(\mathcal{C}) \ge 1$, providing the physical substrate upon which excited states, particles, and curved geometric configurations are dynamically constructed.
+
+This witness establishes nonemptiness of the hard-constraint space defined in this section, for the supplied tree and its declared locality checks. It does not prove uniqueness of that tree as a physical vacuum, a one-dimensional codespace, a nonzero code distance or autonomous error correction. Those conclusions require additional arguments about the candidate class, the remaining checks and the dynamics. The norm calculation ensures that the witness is an actual nonzero vector rather than the zero vector shared by all eigenspaces.
 
 ---
 
@@ -7911,42 +7910,7 @@ The simulation confirms that valid states reside in the code subspace $\mathcal{
 **Vacuum** (`|000000>`) and **Tension** (`|000010>`) states yield a $+1$ projector eigenvalue, confirming they are physically permissible geometries.; **Invalid 2-Cycle** state (`|110000>`), representing a reciprocal edge pair $u \leftrightarrow v$, yields a $0$ eigenvalue, confirming its annihilation by the hard constraints.
 This verifies that the quantum code subspace correctly mirrors the physical constraints of the graph model, effectively filtering out paradoxes and ensuring valid states form the kernel of the error syndrome.
 
-### 3.5.8.2 Diagram: Stabilizer Isomorphism {#3.5.8.2}
-
-:::note[**Visual Representation of the Mapping between Graph Topology as Quantum Codes**]
-:::
-
-```text
-┌───────────────────────────────────────────────────────────────────────┐
-│              THE PHYSICS AS CODE: STABILIZER ISOMORPHISM              │
-└───────────────────────────────────────────────────────────────────────┘
-
-      PHYSICAL OBJECT                     QUANTUM CODE REPRESENTATION
-      (The 3-Cycle)                       (The Stabilizer State)
-
-          (u)                                     (u)
-          / \                                     / \
-         /   \                                  Z1   Z2  (Edge Qubits)
-       e1     e3                                /     \
-       /       \                              (v)-----(w)
-     (v)-------(w)                                Z3
-          e2
-
-   THE MAPPING:
-   1. EDGES are Qubits. State |1> = Edge Exists.
-   2. AXIOMS are Operators (Z-Checks).
-      - Volume Readout: Z1 ⊗ Z2 ⊗ Z3 (Occupancy Parity)
-   3. REWRITES are Operations (X-Flips).
-      - Add Edge: X |0> -> |1>
-
-   THE VOLUME READOUT:
-   Measure Operator V = Z1 * Z2 * Z3.
-   If result = +1 : Even occupancy (0 or 2 occupied edges).
-   If result = -1 : Odd occupancy (1 or 3 occupied edges).
-
-```
-
-### 3.5.8.3 Type-Theoretic Validation via Lean 4 Core {#3.5.8.3}
+### 3.5.8.2 Type-Theoretic Validation via Lean 4 Core {#3.5.8.2}
 
 :::note[**Lean 4 Encoding of Stabilizer Isomorphism via Modular Occupancy and Fixed-Space Assembly**]
 :::
@@ -8067,7 +8031,7 @@ end QBD.Ch03
 
 The machine-checked proofs assemble the occupancy basis bijection, hard-constraint annihilation, commutativity, and codespace non-triviality into a linear inner-product-preserving isomorphism onto the common fixed space over rational amplitudes. Complex Hilbert-space properties are certified in the companion Mathlib validation. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the discrete isomorphism of **Stabilizer Isomorphism** <Ref id="3.5.8" label="§3.5.8" />.
 
-### 3.5.8.4 Type-Theoretic Validation via Lean 4 and Mathlib {#3.5.8.4}
+### 3.5.8.3 Type-Theoretic Validation via Lean 4 and Mathlib {#3.5.8.3}
 
 :::note[**Lean 4 Encoding of Complex Hilbert-Space Extension via Linear Isometry and Hermitian Projectors**]
 :::
@@ -8254,6 +8218,41 @@ end QBDMathlib.Ch03
 
 The machine-checked proofs extend the discrete stabilizer isomorphism to finite-dimensional complex Hilbert space, certifying the complex linear isometry, Hermitian idempotent commuting projector laws, and exact equality with the common $+1$ eigenspace over $\mathbb{C}$. Dynamical error-correction thresholds remain outside this kinematic codespace module. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying the complex Hilbert-space claims of **Stabilizer Isomorphism** <Ref id="3.5.8" label="§3.5.8" />.
 
+### 3.5.8.4 Diagram: Stabilizer Isomorphism {#3.5.8.4}
+
+:::note[**Visual Representation of the Mapping between Graph Topology as Quantum Codes**]
+:::
+
+```text
+┌───────────────────────────────────────────────────────────────────────┐
+│              THE PHYSICS AS CODE: STABILIZER ISOMORPHISM              │
+└───────────────────────────────────────────────────────────────────────┘
+
+      PHYSICAL OBJECT                     QUANTUM CODE REPRESENTATION
+      (The 3-Cycle)                       (The Stabilizer State)
+
+          (u)                                     (u)
+          / \                                     / \
+         /   \                                  Z1   Z2  (Edge Qubits)
+       e1     e3                                /     \
+       /       \                              (v)-----(w)
+     (v)-------(w)                                Z3
+          e2
+
+   THE MAPPING:
+   1. EDGES are Qubits. State |1> = Edge Exists.
+   2. AXIOMS are Operators (Z-Checks).
+      - Volume Readout: Z1 ⊗ Z2 ⊗ Z3 (Occupancy Parity)
+   3. REWRITES are Operations (X-Flips).
+      - Add Edge: X |0> -> |1>
+
+   THE VOLUME READOUT:
+   Measure Operator V = Z1 * Z2 * Z3.
+   If result = +1 : Even occupancy (0 or 2 occupied edges).
+   If result = -1 : Odd occupancy (1 or 3 occupied edges).
+
+```
+
 ---
 
 ### 3.5.Z Implications and Synthesis {#3.5.Z}
@@ -8312,8 +8311,8 @@ This synthesis yields a "Universe Object" at $t_L = 0$ that is complete and prim
 | $S_1, S_2, S_3$ | Triplet pair-product diagnostic checks | [§3.5.1](/monograph/rules/architecture/3.5/#3.5.1) |
 | $V = Z_{uv}Z_{vw}Z_{wu}$ | Three-qubit triplet volume readout resolving pair-check degeneracy | [§3.5.1](/monograph/rules/architecture/3.5/#3.5.1) |
 | $\Omega_F$ | Set of labeled adjacency configurations satisfying hard projections | [§3.5.2](/monograph/rules/architecture/3.5/#3.5.2) |
-| $X_{uv}$ | Pauli-X operator on edge qubit (Action) | [§3.5.3.2](/monograph/rules/architecture/3.5/#3.5.3.2) |
-| $\Pi_{\mathrm{order}}$ | Non-linear triad order projector annihilating closed 3-cycles | [§3.5.5.4](/monograph/rules/architecture/3.5/#3.5.5.4) |
+| $X_{uv}$ | Pauli-X operator on edge qubit (Action) | [§3.5.3.4](/monograph/rules/architecture/3.5/#3.5.3.4) |
+| $\Pi_{\mathrm{order}}$ | Non-linear triad order projector annihilating closed 3-cycles | [§3.5.5.3](/monograph/rules/architecture/3.5/#3.5.5.3) |
 
 \newpage
 # References
