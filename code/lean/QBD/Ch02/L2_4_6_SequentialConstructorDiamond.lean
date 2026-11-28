@@ -130,7 +130,7 @@ private theorem admission_after_insert [DecidableEq V] (G : RelTimestampedGraph 
 /-- Inserting either candidate preserves the other's PUC, both endpoint exclusions,
 incoming heights, and bounded guard. The two completed orders have the same union and heights. -/
 theorem sequential_constructor_diamond [DecidableEq V] (G : RelTimestampedGraph V)
-    (v w u x : V) (distinct : FourDistinct v w u x) (_noCross : ¬ G.edges (v, x))
+    (v w u x : V) (distinct : FourDistinct v w u x)
     (cutoff h₁ h₂ : Nat)
     (first : AdmissibleChord G cutoff v w u h₁)
     (second : AdmissibleChord G cutoff w u x h₂)

@@ -14,7 +14,7 @@ const SITE_INFO = {
   github: 'https://github.com/braiddynamics/qbd-portal',
   contact: 'https://x.com/BraidDynamics',
   license: 'https://braiddynamics.com/legal',
-  lastUpdated: '2026-11-27',
+  lastUpdated: '2026-11-28',
 };
 
 const DESCRIPTION = `Quantum Braid Dynamics (QBD) is an independent theoretical physics research project
@@ -114,7 +114,7 @@ const PARTS: Part[] = [
     number: 6,
     title: 'Appendices',
     chapters: 'A-C',
-    tokens: '~67K',
+    tokens: '~68K',
     md: 'https://braiddynamics.com/downloads/parts/qbd_part_6_appendices.md',
     summary: 'External references cited, Python simulation models, and comprehensive notation & symbol table.',
   },
@@ -124,7 +124,7 @@ const CHAPTERS = [
   { n: 1,  title: 'Substrate (Ontology)',                                        tokens: '~187K', md: '/downloads/chapters/chapter_1.md' },
   { n: 2,  title: 'Constraints (Axioms)',                                        tokens: '~184K',  md: '/downloads/chapters/chapter_2.md' },
   { n: 3,  title: 'Object Model (Architecture)',                                 tokens: '~173K', md: '/downloads/chapters/chapter_3.md' },
-  { n: 4,  title: 'Operations (Dynamics)',                                       tokens: '~159K', md: '/downloads/chapters/chapter_4.md' },
+  { n: 4,  title: 'Operations (Dynamics)',                                       tokens: '~158K', md: '/downloads/chapters/chapter_4.md' },
   { n: 5,  title: 'Geometrogenesis (Equilibrium)',                               tokens: '~142K',  md: '/downloads/chapters/chapter_5.md' },
   { n: 6,  title: 'Tripartite Braid (Fermions)',                                 tokens: '~60K',  md: '/downloads/chapters/chapter_6.md' },
   { n: 7,  title: 'Quantum Numbers (Topology)',                                  tokens: '~51K',  md: '/downloads/chapters/chapter_7.md' },
@@ -715,7 +715,7 @@ Machine-readable download catalogue:
         <h2 style={s.h2}>MONOGRAPH FORMAL LEAN 4 PROOFS</h2>
         <p style={{ fontSize: '0.85rem', marginBottom: '0.5rem' }}>
           All 5 chapters of Part 1 (Chapters 1–5) are formally verified in a modular Lean 4.36.0 library split into{' '}
-          <strong>QBD Core</strong> (135 zero-dependency modules) and <strong>QBDMathlib</strong> (59 Mathlib v4.36.0 modules),
+          <strong>QBD Core</strong> (135 zero-dependency modules) and <strong>QBDMathlib</strong> (61 Mathlib v4.36.0 modules),
           plus 6 standalone verification suites in Chapters 6, 7, 9, and 13 — zero <code>sorry</code>, zero <code>admit</code>, standard axioms only.
           Individual module URLs and archived <code>#print axioms</code> reports are listed in{' '}
           <a href="https://braiddynamics.com/data/ai-downloads-info.json" style={s.a}>ai-downloads-info.json</a> and on{' '}

@@ -1,5 +1,5 @@
 import QBD.Ch04.Defs
-import Mathlib.Analysis.SpecialFunctions.Log.Base
+import QBDMathlib.Core.Entropy
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.LinearAlgebra.Matrix.Notation
 
@@ -41,27 +41,13 @@ def triangleDeletionWeight (q : ℝ) : Option (Fin 3) → ℝ
   | none => 1 - q
   | some _ => q / 3
 
-/-- §4.6. A finite outcome law with real probabilities. -/
-structure FiniteLaw (Ω : Type*) [Fintype Ω] where
-  weight : Ω → ℝ
-  nonneg : ∀ x, 0 ≤ weight x
-  total : ∑ x, weight x = 1
-
 def pushWeight {Ω X : Type*} [Fintype Ω] [DecidableEq X] (realize : Ω → X) (w : Ω → ℝ)
     (x : X) : ℝ := ∑ ω, if realize ω = x then w ω else 0
-
-def shannonEntropy {X : Type*} [Fintype X] (p : X → ℝ) : ℝ :=
-  ∑ x, -(p x * Real.log (p x))
-
-def finiteKL {X : Type*} [Fintype X] (p q : X → ℝ) : ℝ :=
-  ∑ x, p x * Real.log (p x / q x)
 
 def rowStep {X Y : Type*} [Fintype X] (p : X → ℝ) (K : X → Y → ℝ) (y : Y) : ℝ :=
   ∑ x, p x * K x y
 
 /-- §4.7. Survival and conditioning for a finite killed transition. -/
-def mass {X : Type*} [Fintype X] (p : X → ℝ) : ℝ := ∑ x, p x
-
 def conditioned {X : Type*} [Fintype X] (p : X → ℝ) (x : X) : ℝ := p x / mass p
 
 def QuasiStationary {X : Type*} [Fintype X] (Q : Matrix X X ℝ) (p : FiniteLaw X) : Prop :=

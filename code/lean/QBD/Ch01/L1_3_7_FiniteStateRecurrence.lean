@@ -4,12 +4,20 @@ namespace QBD.Ch01
 
 universe u
 
-/-- More observations than loop-free Boolean adjacencies force a recurrent adjacency. -/
+/-- More observations than asymmetric loop-free adjacencies force a recurrent adjacency. -/
 theorem finite_state_recurrence (N : Nat)
-    (observations : Fin (2 ^ (N * (N - 1)) + 1) → LoopFreeAdjacency N) :
-    ∃ i j, i < j ∧ observations i = observations j :=
-  finite_trajectory_recurrence _ (loopFreeAdjacencyCode N)
-    (@loopFreeAdjacencyCode_injective N) observations
+    (observations : Fin (3 ^ (N * (N - 1) / 2) + 1) → LoopFreeAdjacency N)
+    (asymmetric : ∀ k, AsymmetricAdjacency (observations k)) :
+    ∃ i j, i < j ∧ observations i = observations j := by
+  let encode : {adj : LoopFreeAdjacency N // AsymmetricAdjacency adj} → Fin (3 ^ (N * (N - 1) / 2)) :=
+    fun adj => asymmetricAdjacencyCode N adj.1
+  have encode_inj : ∀ ⦃a b : {adj : LoopFreeAdjacency N // AsymmetricAdjacency adj}⦄,
+      encode a = encode b → a = b := by
+    intro a b h
+    exact Subtype.ext (asymmetricAdjacencyCode_injective a.2 b.2 h)
+  obtain ⟨i, j, hij, hEq⟩ := finite_trajectory_recurrence _ encode encode_inj
+    (fun k => ⟨observations k, asymmetric k⟩)
+  exact ⟨i, j, hij, congrArg Subtype.val hEq⟩
 
 -- A newly recorded occurrence distinguishes even snapshots with equal adjacency.
 /-- Equality of the snapshot-ledger pairs would preserve membership in their second components. -/

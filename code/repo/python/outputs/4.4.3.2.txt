@@ -1,5 +1,5 @@
 ==============================================================================
-Section 4.4.3.3 Information-Theoretic Foundations & Temperature Cancellation
+Section 4.4.3.2 Information-Theoretic Foundations & Temperature Cancellation
 ==============================================================================
 Protocol 1: Jaynes Maximum Entropy on Boolean Edge Space
   Unbiased Bernoulli Prior:         P(edge=0) = 0.5, P(edge=1) = 0.5

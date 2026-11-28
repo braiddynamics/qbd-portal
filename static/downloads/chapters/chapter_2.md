@@ -465,7 +465,7 @@ end QBD.Ch02
 
 **Verification Summary:**
 
-The machine-checked proofs establish that every simple directed path avoids self-loops, so pruning all diagonal loops preserves both simple-path membership and finite selected path counts exactly. Real-valued Shannon entropy invariance for self-loop excision is established separately in the Chapter 1 Mathlib certificate. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the counting claims of **Thermodynamic Nullity** <Ref id="2.2.3" label="§2.2.3" />.
+The machine-checked proofs establish that every simple directed path avoids self-loops, so pruning all diagonal loops preserves both simple-path membership and finite selected path counts exactly. Real-valued Shannon entropy invariance for self-loop excision is certified separately in the companion Mathlib module (`QBDMathlib.Ch02.L2_2_3_ThermodynamicNullity`). The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the counting claims of **Thermodynamic Nullity** <Ref id="2.2.3" label="§2.2.3" />.
 
 ### 2.2.3.3 Commentary: Entropic Barrenness {#2.2.3.3}
 
@@ -2736,7 +2736,7 @@ The finite edge budget establishes descent between the initial and terminal benc
 :::info[**Sequential Constructor Diamond via Order Independence of Two Overlapping Sequential Additions**]
 :::
 
-Let the four endpoints $v,w,u,x$ be distinct with $(v,x)\notin E$, both paths $v\to w\to u$ and $w\to u\to x$ pass PUC and the bounded reverse-witness guard, and the chord heights dominate old outgoing heights at their respective targets. Then both candidate admissions are preserved in either sequential order and the final active timestamped graph is the same.
+Let the four endpoints $v,w,u,x$ be distinct, both paths $v\to w\to u$ and $w\to u\to x$ pass PUC and the bounded reverse-witness guard, and the chord heights dominate old outgoing heights at their respective targets. Then both candidate admissions are preserved in either sequential order and the final active timestamped graph is the same.
 
 ### 2.4.6.1 Proof: Sequential Constructor Diamond {#2.4.6.1}
 
@@ -2935,7 +2935,7 @@ private theorem admission_after_insert [DecidableEq V] (G : RelTimestampedGraph 
 /-- Inserting either candidate preserves the other's PUC, both endpoint exclusions,
 incoming heights, and bounded guard. The two completed orders have the same union and heights. -/
 theorem sequential_constructor_diamond [DecidableEq V] (G : RelTimestampedGraph V)
-    (v w u x : V) (distinct : FourDistinct v w u x) (_noCross : ¬ G.edges (v, x))
+    (v w u x : V) (distinct : FourDistinct v w u x)
     (cutoff h₁ h₂ : Nat)
     (first : AdmissibleChord G cutoff v w u h₁)
     (second : AdmissibleChord G cutoff w u x h₂)
@@ -3461,7 +3461,7 @@ print(df.to_markdown(index=False))
 |                 12 |        12 |         3 |            15 |
 
 **Conclusion:**
-The tabulated data establishes a linear correlation between the initial cycle length $k$ and the addition count ($Ops_{add} = k$). The deletion count stabilizes at a constant value ($Ops_{del} = 3$) for all topologies with $k \ge 7$. This finite scaling confirms that the algorithmic reduction complexity is proportional to the defect size $O(k)$, validating the termination logic of the proof.
+The tabulated data establishes an exact linear addition count ($Ops_{add} = k$) across $k \in [4, 12]$. Under this deterministic NetworkX cycle-enumeration schedule, the deletion count plateaus at $Ops_{del} = 3$ for $k \in [7, 12]$, well within the schedule-independent $2\cdot k$ upper bound of **General Cycle Decomposition** <Ref id="2.4.1" label="§2.4.1" /> and confirming linear $O(k)$ benchmark scaling.
 
 ---
 
@@ -6085,7 +6085,7 @@ This proven insufficiency imposes a double mandate that drives the final section
 
 The enforcement of global acyclicity presents a computational paradox because a local agent within the graph cannot instantaneously perceive the topology of the entire universe to prevent the formation of a large loop. We require a mechanism to enforce acyclicity across the entire graph without resorting to exhaustive global scans that would require infinite computational energy at every step. It is physically impossible for a local agent to perceive the global topology instantly yet the consistency of the timeline depends upon preventing circular paths that may span the entire universe. We are faced with the challenge of imposing a global law using only local resources.
 
-Relying on post-hoc correction proves thermodynamically untenable because it requires the system to wait for a paradox to form before expending infinite energy to resolve it. This wait-and-fix approach violates the finiteness of resources and leaves the universe constantly on the brink of logical collapse and energetic divergence. A reality that must constantly rewind time to fix its own errors is not a stable physical system but a failed simulation so we must find a way to prevent these errors from occurring in the first place without requiring omniscience. The cost of fixing a broken timeline exceeds the energy available in the universe.
+Relying on post-hoc correction proves thermodynamically untenable because it forces the system to wait for a macroscopic paradox to form before paying a steep, global energetic bill to unwind it. This wait-and-fix approach violates the finiteness of resources and leaves the universe constantly on the brink of logical collapse and energetic divergence. A reality that must constantly rewind time to fix its own errors is not a stable physical system but a failed simulation so we must find a way to prevent these errors from occurring in the first place without requiring omniscience. The cost of fixing a broken timeline exceeds the energy available in the universe.
 
 We solve this by implementing a preemptive local enforcement mechanism that approximates global consistency through logarithmic-depth probes to filter out potential violations before they manifest. Bounding the error probability exponentially allows us to design a system that is robust by default and utilizes the thermodynamics of the rewrite rule to ensure that the present advances as a coherent wavefront. This statistical enforcement aligns the computational limits of the graph with the physical requirements of causality and ensures that the arrow of time is protected by the laws of probability rather than an impossible requirement for global knowledge.
 
@@ -7915,7 +7915,7 @@ theorem sequential_diamond_acyclic [DecidableEq V] {G : RelTimestampedGraph V} {
   let forward := insertChord (insertChord G (u, v) h₁) (x, w) h₂
   let backward := insertChord (insertChord G (x, w) h₂) (u, v) h₁
   obtain ⟨_, _, _, _, _, _, edges, sameEdges, sameHeight⟩ :=
-    sequential_constructor_diamond G v w u x distinct noBypass cutoff h₁ h₂ first second dominates₁ dominates₂
+    sequential_constructor_diamond G v w u x distinct cutoff h₁ h₂ first second dominates₁ dominates₂
   have chordNe : (u, v) ≠ (x, w) := fun same => distinct.ux (congrArg Prod.fst same)
   have merge : BatchMerge G forward (TwoChords v w u x) := by
     refine ⟨fun e => Iff.of_eq (congrFun edges e), ?_, ?_⟩

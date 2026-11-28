@@ -336,7 +336,7 @@ theorem sequential_diamond_acyclic [DecidableEq V] {G : RelTimestampedGraph V} {
   let forward := insertChord (insertChord G (u, v) h₁) (x, w) h₂
   let backward := insertChord (insertChord G (x, w) h₂) (u, v) h₁
   obtain ⟨_, _, _, _, _, _, edges, sameEdges, sameHeight⟩ :=
-    sequential_constructor_diamond G v w u x distinct noBypass cutoff h₁ h₂ first second dominates₁ dominates₂
+    sequential_constructor_diamond G v w u x distinct cutoff h₁ h₂ first second dominates₁ dominates₂
   have chordNe : (u, v) ≠ (x, w) := fun same => distinct.ux (congrArg Prod.fst same)
   have merge : BatchMerge G forward (TwoChords v w u x) := by
     refine ⟨fun e => Iff.of_eq (congrFun edges e), ?_, ?_⟩

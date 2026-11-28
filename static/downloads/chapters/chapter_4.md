@@ -158,11 +158,11 @@ HISTORICAL CATEGORY: CANONICAL INCLUSION MORPHISM
 :::info[**Accumulation of Irreversible History via Meta-Theoretical Trajectories**]
 :::
 
-While $\mathbf{Caus}_t$ describes the internal structure of the "Now", the category $\mathbf{Hist}$ describes the "Timeline." This is the global, meta-theoretical container for cosmic evolution. Crucially, the objects in this category are not the fluctuating, Markovian instantaneous states $G_t$ (which the Universal Constructor actively prunes to regulate spatial density), but the cumulative trajectories $\mathcal{H}_t$. The active spatial state $G_t$ acts as a dynamical routing subgraph embedded inside $\mathcal{H}_t$.
+While $\mathbf{Caus}_t$ describes the internal structure of the "Now", the category $\mathbf{Hist}$ describes the "Timeline." This is the global, meta-theoretical container for cosmic evolution. Crucially, the objects in this category are not the fluctuating, Markovian instantaneous states $G_t$ (which the Universal Constructor actively prunes to regulate spatial density), but the cumulative trajectories $\mathcal{E}_t$. The active spatial state $G_t$ acts as a dynamical routing subgraph embedded inside $\mathcal{E}_t$.
 
-The morphisms in $\mathbf{Hist}$ are canonical inclusion maps. The structure of the **Historical Category** <Ref id="4.1.2" label="§4.1.2" /> is physically profound; it asserts that time evolution is strictly cumulative. A morphism $\mathcal{H}_t \hookrightarrow \mathcal{H}_{t+k}$ maps the history of the universe at time $t$ into the history at time $t+k$ in a manner that strictly preserves the past. It forbids the erasure of historical events (injectivity) and the scrambling of causal order (strict equality of $H$). If an edge existed at time $t$ with timestamp $H(e)$, its image exists in the trajectory $\mathcal{H}_{t+k}$ with the identical immutable timestamp $H_{t+k}(\iota(e)) = H_t(e)$. This constraint creates a "Block Universe" that is built dynamically layer by layer.
+The morphisms in $\mathbf{Hist}$ are canonical inclusion maps. The structure of the **Historical Category** <Ref id="4.1.2" label="§4.1.2" /> is physically profound; it asserts that time evolution is strictly cumulative. A morphism $\mathcal{E}_t \hookrightarrow \mathcal{E}_{t+k}$ maps the history of the universe at time $t$ into the history at time $t+k$ in a manner that strictly preserves the past. It forbids the erasure of historical events (injectivity) and the scrambling of causal order (strict equality of $H$). If an edge existed at time $t$ with timestamp $H(e)$, its image exists in the trajectory $\mathcal{E}_{t+k}$ with the identical immutable timestamp $H_{t+k}(\iota(e)) = H_t(e)$. This constraint creates a "Block Universe" that is built dynamically layer by layer.
 
-This formulation acts as a rigorous safeguard against retrocausality. Because every valid evolution must be a morphism in $\mathbf{Hist}$, it is mathematically impossible for the system to "rewrite" an antecedent timestamp or alter the connectivity of a prior epoch. The arrow of time is thus encoded structurally into the **Historical Category** <Ref id="4.1.2" label="§4.1.2" /> itself. The physical universe discards edges in the active spatial manifold $G_t$ to prevent the Small-World Catastrophe, but the mathematical trajectory $\mathcal{H}_t$ retains the permanent "scar" of every interaction, ensuring the causal pedigree of the cosmos remains invariant.
+This formulation acts as a rigorous safeguard against retrocausality. Because every valid evolution must be a morphism in $\mathbf{Hist}$, it is mathematically impossible for the system to "rewrite" an antecedent timestamp or alter the connectivity of a prior epoch. The arrow of time is thus encoded structurally into the **Historical Category** <Ref id="4.1.2" label="§4.1.2" /> itself. The physical universe discards edges in the active spatial manifold $G_t$ to prevent the Small-World Catastrophe, but the mathematical trajectory $\mathcal{E}_t$ retains the permanent "scar" of every interaction, ensuring the causal pedigree of the cosmos remains invariant.
 
 ---
 
@@ -336,7 +336,7 @@ The machine-checked proofs confirm that cumulative histories grow monotonically 
 
 The conceptual boundary between the active spatial manifold and the historical category resolves the apparent paradox of a universe that must simultaneously remember its past to preserve causality and prune its edges to regulate geometric density. If the rules of physics forced the active runtime state to physically carry every spatial edge it ever created, the vacuum would rapidly collapse into a maximally connected singularity.
 
-By defining $\mathbf{Hist}$ over the cumulative trajectory $\mathcal{H}_t$ rather than the instantaneous state $G_t$, we allow the active spatial manifold to "breathe": edges can be added to build structure and deleted to relieve stress. The "scar" of a deleted edge is not a bloated data structure that the universe drags along in its active memory; it is a permanent, indelible feature of the mathematical trajectory $\mathcal{H}_t$. In physical terms, if particle A interacted with particle B, that interaction is permanently etched into the global block universe, even if the spatial distance between them subsequently expands and the direct geometric link in the "Now" is severed.
+By defining $\mathbf{Hist}$ over the cumulative trajectory $\mathcal{E}_t$ rather than the instantaneous state $G_t$, we allow the active spatial manifold to "breathe": edges can be added to build structure and deleted to relieve stress. The "scar" of a deleted edge is not a bloated data structure that the universe drags along in its active memory; it is a permanent, indelible feature of the mathematical trajectory $\mathcal{E}_t$. In physical terms, if particle A interacted with particle B, that interaction is permanently etched into the global block universe, even if the spatial distance between them subsequently expands and the direct geometric link in the "Now" is severed.
 
 ---
 
@@ -1191,7 +1191,7 @@ This statement does not imply that different rewrite sequences produce the same 
 :::info[**Necessity of Injectivity via Irreflexivity**]
 :::
 
-Let $f: \mathcal{H}_t \to \mathcal{H}_{t+1}$ be a structure-preserving map valid in $\mathbf{Hist}$. Then $f$ is injective on connected vertices, the identification of adjacent vertices yields a Self-Loop, which the **Directed Causal Link** <Ref id="2.1.1" label="§2.1.1" /> excludes.
+Let $f: \mathcal{E}_t \to \mathcal{E}_{t+1}$ be a structure-preserving map valid in $\mathbf{Hist}$. Then $f$ is injective on connected vertices, the identification of adjacent vertices yields a Self-Loop, which the **Directed Causal Link** <Ref id="2.1.1" label="§2.1.1" /> excludes.
 
 ### 4.2.7.1 Proof: Topological Injectivity {#4.2.7.1}
 
@@ -2332,8 +2332,8 @@ Let $h = (f, k): (G_t, \sigma) \to (G_{t+1}, \sigma')$ be a morphism in the cate
 Fix the local triad $p=(v,w,u)$ and label its slots $e_1=(v,w)$, $e_2=(w,u)$, $e_3=(u,v)$. Write $x_j=\mathbf1_E(e_j)\in\mathbb F_2$. The three check operators specified in the statement are (**Algebraic Rigidity of the Annotation Map** <Ref id="4.3.9" label="§4.3.9" />)
 
 $$
-K_1=Z_{e_1}Z_{e_2},\qquad K_2=Z_{e_2}Z_{e_3},\qquad
-K_3=Z_{e_3}Z_{e_1}.
+S_1=Z_{e_1}Z_{e_2},\qquad S_2=Z_{e_2}Z_{e_3},\qquad
+S_3=Z_{e_3}Z_{e_1}.
 $$
 
 On an occupancy ket, the single-edge action is $Z_e|x_e\rangle=(-1)^{x_e}|x_e\rangle$ (**Configuration Space Validity** <Ref id="3.5.3" label="§3.5.3" />). Thus the binary syndrome and its eigenvalue encoding are
@@ -2383,17 +2383,17 @@ Let $X(\Delta E)=\prod_{e\in\Delta E}X_e$ on the edge tensor factors. On one fac
 
 $$
 \begin{aligned}
-K_1X(\Delta E)&=(-1)^{d_1+d_2}X(\Delta E)K_1,\\
-K_2X(\Delta E)&=(-1)^{d_2+d_3}X(\Delta E)K_2,\\
-K_3X(\Delta E)&=(-1)^{d_3+d_1}X(\Delta E)K_3.
+S_1X(\Delta E)&=(-1)^{d_1+d_2}X(\Delta E)S_1,\\
+S_2X(\Delta E)&=(-1)^{d_2+d_3}X(\Delta E)S_2,\\
+S_3X(\Delta E)&=(-1)^{d_3+d_1}X(\Delta E)S_3.
 \end{aligned}
 $$
 
-Thus if $K_j|\psi\rangle=(-1)^{s_j}|\psi\rangle$,
+Thus if $S_j|\psi\rangle=(-1)^{s_j}|\psi\rangle$,
 
 $$
-K_jX(\Delta E)|\psi\rangle
-=(-1)^{u_j}X(\Delta E)K_j|\psi\rangle
+S_jX(\Delta E)|\psi\rangle
+=(-1)^{u_j}X(\Delta E)S_j|\psi\rangle
 =(-1)^{s_j+u_j}X(\Delta E)|\psi\rangle.
 $$
 
@@ -3091,7 +3091,7 @@ Computational verification of the information-theoretic foundations established 
 
 ```python
 """
-Validation for Monograph Section 4.4.3.3: Information-Theoretic Foundations
+Validation for Monograph Section 4.4.3.2: Information-Theoretic Foundations
 Verifies:
 1. Jaynes (1957) Maximum Entropy on the boolean edge state space.
 2. Exact temperature cancellation across 8 orders of magnitude of beta / T.
@@ -3105,7 +3105,7 @@ import networkx as nx
 
 def run_information_foundations_validation():
     print("=" * 78)
-    print("Section 4.4.3.3 Information-Theoretic Foundations & Temperature Cancellation")
+    print("Section 4.4.3.2 Information-Theoretic Foundations & Temperature Cancellation")
     print("=" * 78)
 
     # 1. Jaynes Maximum Entropy on Boolean Edge Simplex {0, 1}
@@ -3200,7 +3200,7 @@ if __name__ == "__main__":
 
 ```text
 ==============================================================================
-Section 4.4.3.3 Information-Theoretic Foundations & Temperature Cancellation
+Section 4.4.3.2 Information-Theoretic Foundations & Temperature Cancellation
 ==============================================================================
 Protocol 1: Jaynes Maximum Entropy on Boolean Edge Space
   Unbiased Bernoulli Prior:         P(edge=0) = 0.5, P(edge=1) = 0.5
@@ -3460,14 +3460,14 @@ The distinction is also important when the probability is used in dynamics. A th
 
 ### 4.4.6 Lemma: Catalysis Coefficient {#4.4.6}
 
-:::info[**Unique Linear Markov Jump Generator via Arrhenius Defect Relaxation and Move Additivity**]
+:::info[**Unique Affine Catalytic Slope ($\lambda_0 = e - 1$) via Unit-Nat Reference Pinning**]
 :::
 
 Let the catalytic factor be restricted to the affine family $f(s)=1+\lambda s$ and impose the unit-nat reference value $f(1)=e$. Then $\lambda=e-1$ is the unique coefficient in that family (**Information-Theoretic Foundations** <Ref id="4.4.1" label="§4.4.1" />).
 
 ### 4.4.6.1 Proof: Catalysis Coefficient {#4.4.6.1}
 
-:::tip[**Derivation of the Catalytic Relaxation Constant via Arrhenius Rates and Markov Generator Linearity**]
+:::tip[**Derivation of the Catalytic Slope from the Affine Family and Unit-Nat Reference**]
 :::
 
 **I. Endpoint Conditions as a Linear System**
@@ -4076,7 +4076,7 @@ def AdditionMode {N : Nat} (G : TimestampedGraph (Fin N)) (v w u : Fin N) : Prop
 :::info[**Bias Toward Complexity**]
 :::
 
-Addition is the default drive of the system: the "inertial" tendency of the vacuum. Because the base probability is unity ($\mathbb{P} \to 1$) at the critical temperature, the vacuum naturally and aggressively seeks to close open paths. This "generative drive" is an intrinsic consequence of the bit-nat equivalence ($T=\ln 2$).
+Addition is the default drive of the system: the "inertial" tendency of the vacuum. Because the base acceptance probability is unity ($\mathbb{P} = 1$) under the $T_c = \ln 2$ normalization (and for every $T > 0$ in the purely entropic $\Delta U = 0$ baseline of **Information Modulus & Prior Uniqueness** <Ref id="4.4.2" label="§4.4.2" />), the vacuum naturally seeks to close open paths.
 
 Crucially, the generative drive of edge additions is strictly audited by the Acyclic Effective Causality (AEC) pre-check, which acts as the absolute guardian of the timeline. The pre-check deterministically rejects any proposed edge that would close a causal loop, elevating the arrow of time to a hard, logical constraint rather than a statistical average. This gatekeeping mechanism introduces a fundamental physical asymmetry: while edge additions must undergo verification to prevent retroactive paradoxes, edge deletions require no such check. Removing connections can never introduce cycles or closed loops. The asymmetry between constructing and dismantling structure establishes a non-trivial directionality in the evolution of spacetime, demonstrating that thermodynamic irreversibility is deeply intertwined with logical consistency.
 
@@ -4475,7 +4475,7 @@ Let the annotated graph $(G, \sigma)$ evolve stochastically under the constructo
 
 **II. Base Probability Calibration**
 
-The base thermodynamic probabilities are calibrated at the critical vacuum temperature. Edge additions occur barrierless with unitary probability $\mathbb{P}_{\text{acc,thermo}} = 1$ according to **Addition Probability** <Ref id="4.5.6" label="§4.5.6" />. Edge deletions face an entropic barrier, yielding a half-unit probability $\mathbb{P}_{\text{del,thermo}} = 1/2$ according to **Deletion Probability** <Ref id="4.5.7" label="§4.5.7" />.
+The base thermodynamic probabilities are evaluated under the $T_c = \ln 2$ energy-scale normalization. Edge additions occur barrierless with unitary probability $\mathbb{P}_{\text{acc,thermo}} = 1$ according to **Addition Probability** <Ref id="4.5.6" label="§4.5.6" />. Edge deletions face an entropic barrier, yielding a half-unit probability $\mathbb{P}_{\text{del,thermo}} = 1/2$ according to **Deletion Probability** <Ref id="4.5.7" label="§4.5.7" />.
 
 Writing $p_{\mathrm{bare}}$ and $q_{\mathrm{bare}}$ for the two thermodynamic baselines, the zero addition barrier and one-bit deletion cost give
 
@@ -5127,97 +5127,21 @@ noncomputable section
 
 variable {X Y : Type*} [Fintype X] [Fintype Y]
 
-private theorem neg_mul_log_mul (a b : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b) :
-    -(a * b * Real.log (a * b)) =
-      b * (-(a * Real.log a)) + a * (-(b * Real.log b)) := by
-  rcases ha.eq_or_lt with zero | pos
-  · simp [← zero]
-  rcases hb.eq_or_lt with zero | positive
-  · simp [← zero]
-  rw [Real.log_mul pos.ne' positive.ne']
-  ring
-
 theorem trajectory_entropy_chain_rule (p : FiniteLaw X) (K : X → FiniteLaw Y) :
     shannonEntropy (fun xy : X × Y => p.weight xy.1 * (K xy.1).weight xy.2) =
-      shannonEntropy p.weight + ∑ x, p.weight x * shannonEntropy (K x).weight := by
-  unfold shannonEntropy
-  rw [Fintype.sum_prod_type]
-  calc
-    _ = ∑ x, (-(p.weight x * Real.log (p.weight x)) +
-        p.weight x * ∑ y, -((K x).weight y * Real.log ((K x).weight y))) := by
-      apply Finset.sum_congr rfl
-      intro x _
-      simp_rw [neg_mul_log_mul _ _ (p.nonneg x) ((K x).nonneg _), Finset.sum_add_distrib,
-        ← Finset.mul_sum, ← Finset.sum_mul, (K x).total, one_mul]
-    _ = _ := Finset.sum_add_distrib
+      shannonEntropy p.weight + ∑ x, p.weight x * shannonEntropy (K x).weight :=
+  QBDMathlib.trajectory_entropy_chain_rule p K
 
 theorem trajectory_entropy_monotone (p : FiniteLaw X) (K : X → FiniteLaw Y) :
     shannonEntropy p.weight ≤
-      shannonEntropy (fun xy : X × Y => p.weight xy.1 * (K xy.1).weight xy.2) := by
-  rw [trajectory_entropy_chain_rule]
-  apply le_add_of_nonneg_right
-  apply Finset.sum_nonneg
-  intro x _
-  apply mul_nonneg (p.nonneg x)
-  apply Finset.sum_nonneg
-  intro y _
-  have leOne : (K x).weight y ≤ 1 := by
-    rw [← (K x).total]
-    exact Finset.single_le_sum (fun z _ => (K x).nonneg z) (Finset.mem_univ y)
-  exact neg_nonneg.mpr (mul_nonpos_of_nonneg_of_nonpos ((K x).nonneg y)
-    (Real.log_nonpos ((K x).nonneg y) leOne))
-
-private theorem relative_term_lower {a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b)
-    (support : 0 < a → 0 < b) : a - b ≤ a * Real.log (a / b) := by
-  rcases ha.eq_or_lt with zero | pos
-  · simpa [← zero] using (neg_nonpos.mpr hb)
-  have bp := support pos
-  have logBound := mul_le_mul_of_nonneg_left
-    (Real.log_le_sub_one_of_pos (div_pos bp pos)) ha
-  rw [Real.log_div bp.ne' pos.ne'] at logBound
-  rw [Real.log_div pos.ne' bp.ne']
-  have clear : a * (b / a - 1) = b - a := by field_simp
-  rw [clear] at logBound
-  linarith
+      shannonEntropy (fun xy : X × Y => p.weight xy.1 * (K xy.1).weight xy.2) :=
+  QBDMathlib.trajectory_entropy_monotone p K
 
 /-- Log-sum inequality with the support condition for finite real KL. -/
 theorem finite_log_sum (a b : X → ℝ) (ha : ∀ x, 0 ≤ a x) (hb : ∀ x, 0 ≤ b x)
     (support : ∀ x, 0 < a x → 0 < b x) :
-    mass a * Real.log (mass a / mass b) ≤ finiteKL a b := by
-  classical
-  by_cases zero : mass a = 0
-  · have zeroAt (x : X) : a x = 0 := by
-      have bound : a x ≤ mass a := Finset.single_le_sum (fun y _ => ha y) (Finset.mem_univ x)
-      linarith [ha x]
-    simp [zero, finiteKL, zeroAt]
-  have ap : 0 < mass a := lt_of_le_of_ne (Finset.sum_nonneg (fun x _ => ha x)) (Ne.symm zero)
-  have bp : 0 < mass b := by
-    by_contra! notPos
-    have allZero : ∀ x, a x = 0 := by
-      intro x
-      have bound : b x ≤ mass b := Finset.single_le_sum (fun y _ => hb y) (Finset.mem_univ x)
-      by_contra ne
-      have := support x (lt_of_le_of_ne (ha x) (Ne.symm ne))
-      linarith
-    exact zero (by simp [mass, allZero])
-  let ratio := mass a / mass b
-  have ratioPos : 0 < ratio := div_pos ap bp
-  have expand (x : X) :
-      a x * Real.log (a x / (b x * ratio)) =
-        a x * Real.log (a x / b x) - a x * Real.log ratio := by
-    rcases (ha x).eq_or_lt with h | h
-    · simp [← h]
-    rw [show a x / (b x * ratio) = (a x / b x) / ratio by ring,
-      Real.log_div (div_pos h (support x h)).ne' ratioPos.ne']
-    ring
-  have sumBound := Finset.sum_le_sum (s := (Finset.univ : Finset X)) (fun x _ =>
-    relative_term_lower (ha x) (mul_nonneg (hb x) ratioPos.le)
-      (fun positive => mul_pos (support x positive) ratioPos))
-  simp_rw [expand, Finset.sum_sub_distrib, ← Finset.sum_mul] at sumBound
-  change mass a - mass b * ratio ≤ finiteKL a b - mass a * Real.log ratio at sumBound
-  have cancel : mass b * ratio = mass a := by dsimp [ratio]; field_simp
-  rw [cancel, sub_self] at sumBound
-  exact sub_nonneg.mp sumBound
+    mass a * Real.log (mass a / mass b) ≤ finiteKL a b :=
+  QBDMathlib.finite_log_sum a b ha hb support
 
 theorem finite_kl_data_processing (p q : FiniteLaw X) (K : X → FiniteLaw Y)
     (support : ∀ x, 0 < p.weight x → 0 < q.weight x) :
@@ -7514,7 +7438,7 @@ This runtime transforms the static tree into a living, breathing process. Howeve
 | $P_{\mathrm{acc}}$ | Addition Proposal Probability | [§4.5.3](/monograph/rules/dynamics/4.5/#4.5.3) |
 | $P_{\mathrm{del}}$ | Deletion Proposal Probability | [§4.5.4](/monograph/rules/dynamics/4.5/#4.5.4) |
 | $\mathbb{P}_{\text{acc,thermo}}$ | Base Thermodynamic Acceptance Probability (Addition) | [§4.5.6](/monograph/rules/dynamics/4.5/#4.5.6) |
-| $T_c$ | Critical vacuum temperature normalization ($\ln 2$) | [§4.5.6.1](/monograph/rules/dynamics/4.5/#4.5.6.1) |
+| $T_c$ | Auxiliary energy-scale normalization ($\ln 2$) | [§4.5.6.1](/monograph/rules/dynamics/4.5/#4.5.6.1) |
 | $\mathbb{P}_{\text{del,thermo}}$ | Base Thermodynamic Deletion Probability | [§4.5.7](/monograph/rules/dynamics/4.5/#4.5.7) |
 | $\mathcal{U}(G, \xi)$ | Four-stage Evolution Operator on snapshot $G$ and realization $\xi$ | [§4.6.1](/monograph/rules/dynamics/4.6/#4.6.1) |
 | $\mathcal{A}(G)$ | Enumerated legal 2-path addition sites | [§4.6.1](/monograph/rules/dynamics/4.6/#4.6.1) |
@@ -7523,6 +7447,9 @@ This runtime transforms the static tree into a living, breathing process. Howeve
 | $B_{\mathrm{filt}}$ | Reciprocal-filtered accepted addition edge set | [§4.6.1](/monograph/rules/dynamics/4.6/#4.6.1) |
 | $D$ | Aggregated deleted edge set excised after merge | [§4.6.1](/monograph/rules/dynamics/4.6/#4.6.1) |
 | $\Pr(\xi \mid G), K(G, G')$ | Realization probability law and Markov graph transition kernel | [§4.6.3](/monograph/rules/dynamics/4.6/#4.6.3) |
+| $D_{\mathrm{KL}}(p \parallel q)$ | Finite Kullback-Leibler relative entropy | [§4.6.4](/monograph/rules/dynamics/4.6/#4.6.4) |
+| $H_{\max}(t)$ | Maximum active edge causal height at logical tick $t$ | [§4.6.7.1](/monograph/rules/dynamics/4.6/#4.6.7.1) |
+| $\nu$ | Unique quasi-stationary distribution (normalized left Perron eigenvector) | [§4.7.2](/monograph/rules/dynamics/4.7/#4.7.2) |
 
 \newpage
 # References

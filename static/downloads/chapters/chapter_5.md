@@ -12,7 +12,7 @@ We turn our attention from the mechanism of the individual tick to the aggregate
 
 To quantify this probabilistic drive, we must define the entropy of the causal graph as the logarithm of the count of valid configurations. A critical requirement for a physical vacuum is that this entropy must be extensive: it must scale linearly with the system size $N$, allowing distinct regions of the universe to be treated as thermodynamically independent. We establish this property by demonstrating that correlations between distant parts of the graph decay exponentially, effectively partitioning the universe into weakly coupled volumes. With this measure of capacity in hand, we derive the master equation that governs the time evolution of cycle densities. This differential equation tracks the net flux of geometry, balancing the creation terms driven by the exploration of new paths against the deletion terms driven by the relaxation of tensions.
 
-Our inquiry culminates in the mapping of the system's phase space and the identification of stable equilibria. By sweeping through the parameters of friction and catalysis, we identify a bounded region of physical viability where the graph maintains a steady, sparse density without collapsing into an inert tree or diverging into a dense complete graph. Within this regime, we solve for the unique fixed point of the density, a stable attractor that anchors the vacuum state. Finally, we bridge the gap between discrete graph theory and continuous geometry. We prove that this stable, entropic equilibrium satisfies the geometric conditions for manifold convergence, ensuring that the randomness of the connections averages out to produce a structure that is locally flat and topologically smooth.
+Our inquiry culminates in the mapping of the system's phase space and the identification of stable equilibria. By sweeping through the parameters of friction and catalysis, we identify a bounded region of physical viability where the graph maintains a steady, sparse density without collapsing into an inert tree or diverging into a dense complete graph. Within this regime, we solve for the unique fixed point of the density, a stable attractor that anchors the vacuum state. Finally, we bridge the gap between discrete graph theory and continuous geometry. We establish the conditional metric-measure conditions for measured Gromov-Hausdorff precompactness, isolating the exact regularity bridge needed for a discrete causal ensemble to converge toward a continuum geometric stage.
 
 :::tip[Preconditions and Goals]
 
@@ -2779,7 +2779,7 @@ The **Parameter Sweep Protocol** is defined as the algorithmic procedure for the
 1.  **Grid Discretization:** The phase space is discretized into a 132-point grid. The friction coefficient $\mu$ is sampled from $[0.15, 0.65]$ with step size $\delta_\mu = 0.05$. The catalysis coefficient $\lambda_{\text{cat}}$ is sampled from $[0.8, 4.1]$ with step size $\delta_\lambda = 0.3$, with refined sampling ($\delta_\lambda = 0.1$) in the vicinity of the theoretical nominal value derived via **Catalysis Coefficient** <Ref id="4.4.6" label="§4.4.6" />.
 2.  **Ensemble Initialization:** For each grid point, an ensemble of **100** independent trajectories is instantiated. Each trajectory is initialized from a **Zero-Point Information (ZPI) Vacuum**, defined as a finite, rooted, outward-directed Bethe fragment ($N \approx 100$) exhibiting trivalent coordination at the root and bivalent coordination at internal nodes.
 3.  **Ignition Injection:** A symmetry-breaking edge $(u, v)$ is added to the ZPI vacuum such that $\pi(u) = \pi(v)$ by **Seeded Geometrogenesis** <Ref id="3.4.1" label="§3.4.1" />, creating the first **3-cycle** ($H=1$) and transforming the inert vacuum into an active initial state.
-4.  **Evolution and Aggregation:** The system is advanced via iterative applications of the **Evolution Operator** <Ref id="4.6.1" label="§4.6.1" />, denoted $\mathcal{U}$, up to a ceiling of $T_{\max} = 1500$ ticks, using fixed-horizon sampling for the 132-point 2D grid matrix (**Table 5.3.3.2**) and the operational $K = 1$ homeostatic stopping protocol $\tau_{\mathrm{homeo}}$ for the canonical multi-scale C++20 and design-point ensembles. The main 2D parameter sweep uses $T_{\max} = 100$ (**Phase Space Sweep** <Ref id="5.3.3" label="§5.3.3" />), while multi-tick persistence thresholds $\tau_K$ ($K \in \{1, 2, 5, 10\}$) and unstopped fixed-horizon checks ($K = \infty$) are analyzed separately alongside the $K = 1$ baseline. Observables (specifically $N_3$ and $\rho_3$) and statistical moments (mean, median, skew) are aggregated across each ensemble.
+4.  **Evolution and Aggregation:** The system is advanced via iterative applications of the **Evolution Operator** <Ref id="4.6.1" label="§4.6.1" />, denoted $\mathcal{U}$, up to a ceiling of $T_{\max} = 1500$ ticks, using fixed-horizon sampling for the 132-point 2D grid matrix (**Table 5.3.3.1**) and the operational $K = 1$ homeostatic stopping protocol $\tau_{\mathrm{homeo}}$ for the canonical multi-scale C++20 and design-point ensembles. The main 2D parameter sweep uses $T_{\max} = 100$ (**Phase Space Sweep** <Ref id="5.3.3" label="§5.3.3" />), while multi-tick persistence thresholds $\tau_K$ ($K \in \{1, 2, 5, 10\}$) and unstopped fixed-horizon checks ($K = \infty$) are analyzed separately alongside the $K = 1$ baseline. Observables (specifically $N_3$ and $\rho_3$) and statistical moments (mean, median, skew) are aggregated across each ensemble.
 
 ### 5.3.2.1 Commentary: Discrete Simulation Model and Stress Metrics {#5.3.2.1}
 
@@ -3081,7 +3081,7 @@ Key:
 :::info[**Statistical Validation of Derived Constants via Simulation Data**]
 :::
 
-Statistical analysis across both the canonical $\lambda_0 = e - 1$ corridor sweep (Calculation 5.3.3, terminated at $\tau_{\mathrm{homeo}}$ with $K=1$) and the fixed-horizon two-parameter ensemble matrix (**Table 5.3.3.2**) confirms distinct dynamical regimes bounded by strict friction thresholds. Below $\mu=0.35$, insufficient local friction fails to temper autocatalytic creation bursts: in Calculation 5.3.3, trials at $\mu = 0.2000$ collapse completely ($p_{\mathrm{surv}} = 0.0000$, $\langle\rho\rangle_{\mathrm{all}} = 0.000000$) and $\mu = 0.3000$ retains only $p_{\mathrm{surv}} = 0.0333$ survival ($\langle\rho\rangle_{\mathrm{all}} = 0.004167$), while at $(\mu=0.30,\lambda=1.7)$ in **Table 5.3.3.2** the unconditioned mean drops to $\rho \approx 0.0018$ (`0.002` rounded) with extreme distributional skew. Conversely, above $\mu=0.55$, excessive friction over-suppresses edge deletion and drives the network into dense jammed or boundary-saturated configurations, jumping from $\langle\rho\rangle_{\mathrm{QSD}} = 0.267627$ at $\mu = 0.5500$ to $\langle\rho\rangle_{\mathrm{QSD}} = 0.762833$ at $\mu = 0.6500$ alongside a sign inversion of the 2D-sweep skewness to $\gamma = -2.02$ at $\mu=0.65$.
+Statistical analysis across both the canonical $\lambda_0 = e - 1$ corridor sweep (Calculation 5.3.3, terminated at $\tau_{\mathrm{homeo}}$ with $K=1$) and the fixed-horizon two-parameter ensemble matrix (**Table 5.3.3.1**) confirms distinct dynamical regimes bounded by strict friction thresholds. Below $\mu=0.35$, insufficient local friction fails to temper autocatalytic creation bursts: in Calculation 5.3.3, trials at $\mu = 0.2000$ collapse completely ($p_{\mathrm{surv}} = 0.0000$, $\langle\rho\rangle_{\mathrm{all}} = 0.000000$) and $\mu = 0.3000$ retains only $p_{\mathrm{surv}} = 0.0333$ survival ($\langle\rho\rangle_{\mathrm{all}} = 0.004167$), while at $(\mu=0.30,\lambda=1.7)$ in **Table 5.3.3.1** the unconditioned mean drops to $\rho \approx 0.0018$ (`0.002` rounded) with extreme distributional skew. Conversely, above $\mu=0.55$, excessive friction over-suppresses edge deletion and drives the network into dense jammed or boundary-saturated configurations, jumping from $\langle\rho\rangle_{\mathrm{QSD}} = 0.267627$ at $\mu = 0.5500$ to $\langle\rho\rangle_{\mathrm{QSD}} = 0.762833$ at $\mu = 0.6500$ alongside a sign inversion of the 2D-sweep skewness to $\gamma = -2.02$ at $\mu=0.65$.
 
 In contrast, the canonical homeostatic corridor around $\mu_0 = 0.398942$ ($\mu=0.40$ in the 2D grid) demonstrates optimal statistical behavior: Calculation 5.3.3 yields $p_{\mathrm{surv}} = 0.3200$, $\langle\rho\rangle_{\mathrm{all}} = 0.028300$, and $\langle\rho\rangle_{\mathrm{QSD}} = 0.088438$, while the 2D sweep exhibits a positive skewness of $\gamma=1.87$, confirming a probability distribution with pronounced right-tail excursions that provide the necessary stochastic fluctuations to seed localized structural heterogeneity. Furthermore, the measured density standard deviation of $\sigma_{\rho} \approx 0.05$ aligns precisely with Poisson expectations, validating the thermodynamic stability of the fixed point and enabling rigorous scale-free extrapolation to cosmic dimensions.
 
@@ -3871,14 +3871,14 @@ The sampled coefficients increase from zero to the reference value at unit activ
 
 ### 5.4.4.3 Type-Theoretic Validation via Lean 4 and Mathlib {#5.4.4.3}
 
-:::note[**Lean 4 Encoding of Catalysis Bounds via Equilibrium Sign Brackets**]
+:::note[**Lean 4 Encoding of Catalysis Bounds via Activation-Entropy Exponential Interval**]
 :::
 
 Type-theoretic certification of the catalytic stability interval established in **Catalysis Bounds** <Ref id="5.4.4" label="§5.4.4" /> proceeds via the following verification strategy:
 
-1.  **Model:** Real-valued constitutive net fluxes evaluated across catalytic parameter intervals and strictly positive equilibrium density thresholds represent the catalytic stability buffer.
-2.  **Certified Claims:** The module certifies the explicit catalysis bounds preserving a strictly positive stable equilibrium in **Catalysis Bounds** <Ref id="5.4.4.1" label="§5.4.4.1" />.
-3.  **Scope Boundary:** The bounds certify the deterministic constitutive balance interval. Empirical finite-graph phase-space sweeps remain complementary simulation checks.
+1.  **Model:** Real-valued exponential activation-entropy maps $e^{\Delta S} - 1$ over the stipulated interval $0 \le \Delta S \le 1$ represent the constitutive catalytic range.
+2.  **Certified Claims:** The module certifies the explicit interval bounds $0 \le e^{\Delta S} - 1 \le e - 1 < 3$ in **Catalysis Bounds** <Ref id="5.4.4.1" label="§5.4.4.1" />.
+3.  **Scope Boundary:** The bounds certify the constitutive exponential interval on $0 \le \Delta S \le 1$. Equilibrium stability of the driven closure is certified separately in **Global Stability** <Ref id="5.4.3" label="§5.4.3" />.
 
 ```lean
 import QBDMathlib.Ch05.Defs
@@ -3904,7 +3904,7 @@ end QBDMathlib.Ch05
 
 **Verification Summary:**
 
-The machine-checked proof confirms the explicit catalytic parameter bounds within which the constitutive net flux maintains a strictly positive stable equilibrium. Finite-graph stochastic sweeps remain outside this deterministic interval certificate. The Lean 4 and Mathlib kernel accepts the closed proof term using only standard axioms, certifying the interval claims of **Catalysis Bounds** <Ref id="5.4.4" label="§5.4.4" />.
+The machine-checked proof confirms the explicit activation-entropy interval $0 \le e^{\Delta S} - 1 \le e - 1 < 3$ on $0 \le \Delta S \le 1$. Driven-equilibrium stability and finite-graph stochastic sweeps remain outside this arithmetic interval certificate. The Lean 4 and Mathlib kernel accepts the closed proof term using only standard axioms, certifying the interval claims of **Catalysis Bounds** <Ref id="5.4.4" label="§5.4.4" />.
 
 ### 5.4.4.4 Commentary: Stability Buffer {#5.4.4.4}
 :::info[**Resilience of the Vacuum State**]
@@ -5047,9 +5047,9 @@ Q.E.D.
 
 Type-theoretic certification of the conditional scar saturation bound established in **Conditional Scar Saturation Law** <Ref id="5.5.5" label="§5.5.5" /> proceeds via the following verification strategy:
 
-1.  **Model:** Real-valued scalar scar-density recurrences with sub-unit retention factors and bounded injection rates represent conditional scar saturation.
-2.  **Certified Claims:** The module certifies the exact closed-form geometric saturation ceiling for conditional scar density across all ticks in **Conditional Scar Saturation Law** <Ref id="5.5.5.1" label="§5.5.5.1" />.
-3.  **Scope Boundary:** Saturation is certified under the stated scalar closure and bounded injection premises. Full stochastic correlation corrections around the scalar closure remain outside this deterministic recurrence check.
+1.  **Model:** The continuous-time linear scalar relaxation ODE $\dot{s}(t) = r(C - s(t))$ with constant relaxation rate $r$ and limiting capacity $C$ represents conditional scar saturation.
+2.  **Certified Claims:** The module certifies the exact closed-form exponential saturation solution $s(t) = C + (s(0) - C)e^{-rt}$ for all real $t$ via integrating-factor differentiation in **Conditional Scar Saturation Law** <Ref id="5.5.5.1" label="§5.5.5.1" />.
+3.  **Scope Boundary:** Saturation is certified under the stated continuous-time scalar ODE closure. Full stochastic correlation corrections around the scalar closure remain outside this deterministic differential-equation check.
 
 ```lean
 import QBDMathlib.Ch05.Defs
@@ -5087,7 +5087,7 @@ end QBDMathlib.Ch05
 
 **Verification Summary:**
 
-The machine-checked proof confirms that the conditional scar density recurrence converges below its closed-form saturation ceiling for every tick under bounded injection and sub-unit retention. Fluctuations beyond the scalar closure remain outside this deterministic bound. The Lean 4 and Mathlib kernel accepts the closed proof term using only standard axioms, certifying the saturation law of **Conditional Scar Saturation Law** <Ref id="5.5.5" label="§5.5.5" />.
+The machine-checked proof confirms that every solution to the continuous-time scalar relaxation ODE $\dot{s}(t) = r(C - s(t))$ satisfies the closed-form saturation law $s(t) = C + (s(0) - C)e^{-rt}$ for all $t \in \mathbb{R}$. Stochastic fluctuations beyond this scalar ODE closure remain outside this deterministic certificate. The Lean 4 and Mathlib kernel accepts the closed proof term using only standard axioms, certifying the saturation law of **Conditional Scar Saturation Law** <Ref id="5.5.5" label="§5.5.5" />.
 
 ### 5.5.5.3 Commentary: Scalar Closure and Sampled Saturation {#5.5.5.3}
 
@@ -5189,14 +5189,14 @@ Q.E.D.
 
 ### 5.5.6.2 Type-Theoretic Validation via Lean 4 and Mathlib {#5.5.6.2}
 
-:::note[**Lean 4 Encoding of Uniform Curvature Bound via Degree-Bounded Ollivier-Ricci Estimates**]
+:::note[**Lean 4 Encoding of Uniform Curvature Bound via One-Hop Wasserstein Transport Diameter**]
 :::
 
 Type-theoretic certification of the uniform discrete curvature bound established in **Uniform Curvature Bound** <Ref id="5.5.6" label="§5.5.6" /> proceeds via the following verification strategy:
 
-1.  **Model:** Uniformly degree-bounded graphs, discrete Ollivier-Ricci curvature bounds, and Wasserstein transport comparisons represent singularity-free discrete geometry.
-2.  **Certified Claims:** The module certifies the uniform lower and upper curvature bounds derived from bounded vertex degree in **Uniform Curvature Bound** <Ref id="5.5.6.1" label="§5.5.6.1" />.
-3.  **Scope Boundary:** The bound consumes explicit uniform degree bounds and discrete transport estimates. Continuum Riemann curvature convergence remains outside this discrete metric-curvature check.
+1.  **Model:** Finite pseudo-metric spaces with unit adjacent edge length (`dist u v = 1`), one-hop supported probability marginals, and finite product couplings represent discrete Ollivier-Ricci transport bounds.
+2.  **Certified Claims:** The module certifies the uniform two-sided curvature bound $\lvert\kappa(u,v)\rvert \le 2$ derived purely from unit edge length, probability normalization, and the triangle inequality (without requiring a vertex-degree bound) in **Uniform Curvature Bound** <Ref id="5.5.6.1" label="§5.5.6.1" />.
+3.  **Scope Boundary:** The bound consumes only unit edge length and one-hop marginal support. Continuum Ricci curvature convergence remains outside this discrete metric-curvature check.
 
 ```lean
 import QBDMathlib.Ch05.Defs
@@ -5258,7 +5258,7 @@ end QBDMathlib.Ch05
 
 **Verification Summary:**
 
-The machine-checked proof confirms that uniform vertex-degree bounds enforce uniform two-sided bounds on discrete curvature, ruling out local curvature singularities. Continuum tensor convergence remains outside this discrete curvature module. The Lean 4 and Mathlib kernel accepts the closed proof term using only standard axioms, certifying the curvature bound of **Uniform Curvature Bound** <Ref id="5.5.6" label="§5.5.6" />.
+The machine-checked proof confirms that unit edge length, probability normalization, and one-hop marginal support enforce the uniform two-sided Ollivier-Ricci bound $\lvert\kappa(u,v)\rvert \le 2$ without any vertex-degree hypothesis. Continuum Ricci tensor convergence remains outside this discrete curvature module. The Lean 4 and Mathlib kernel accepts the closed proof term using only standard axioms, certifying the curvature bound of **Uniform Curvature Bound** <Ref id="5.5.6" label="§5.5.6" />.
 
 ### 5.5.6.3 Commentary: Preventing Singularities {#5.5.6.3}
 

@@ -1,8 +1,4 @@
-import QBD.Ch01.L1_3_5_FiniteInformationSubstrate
-import QBD.Ch02.L2_2_3_ThermodynamicNullity
-import QBDMathlib.Ch04.L4_6_4_ThermodynamicArrow
-
-open QBDMathlib.Ch04
+import QBDMathlib.Core.Entropy
 
 namespace QBDMathlib.Ch01
 
@@ -71,31 +67,6 @@ theorem shannon_bits_bijection (e : X ≃ Y) (p : Y → ℝ) :
   unfold shannonBits shannonEntropy
   congr 1
   exact Equiv.sum_comp e (fun y => -(p y * Real.log (p y)))
-
-/-- A self-loop gives a bijection on the selected simple paths and leaves every
-transported path distribution's entropy unchanged. -/
-theorem self_loop_shannon_entropy {V : Type*} (E : QBD.Edge V → Prop) (x a b : V)
-    (select : List (QBD.Edge V) → Prop)
-    (catalog : Finset (List (QBD.Edge V)))
-    [DecidablePred (fun path => select path ∧ QBD.IsSimple a path ∧ QBD.DirectedEdgePath E a b path)]
-    [DecidablePred (fun path => select path ∧ QBD.IsSimple a path ∧
-      QBD.DirectedEdgePath (fun e => E e ∨ e = (x, x)) a b path)]
-    (weights : List (QBD.Edge V) → ℝ) :
-    (∑ path ∈ catalog.filter (fun path => select path ∧ QBD.IsSimple a path ∧
-      QBD.DirectedEdgePath (fun e => E e ∨ e = (x, x)) a b path),
-        -(weights path * Real.logb 2 (weights path))) =
-    (∑ path ∈ catalog.filter (fun path => select path ∧ QBD.IsSimple a path ∧
-      QBD.DirectedEdgePath E a b path), -(weights path * Real.logb 2 (weights path))) := by
-  congr 1
-  ext path
-  simp only [Finset.mem_filter]
-  constructor
-  · rintro ⟨listed, selected, simple, directed⟩
-    exact ⟨listed, selected, simple,
-      (QBD.Ch02.self_loop_simple_path_equivalence E x a b path simple).mp directed⟩
-  · rintro ⟨listed, selected, simple, directed⟩
-    exact ⟨listed, selected, simple,
-      (QBD.Ch02.self_loop_simple_path_equivalence E x a b path simple).mpr directed⟩
 
 def marginalLeft (p : FiniteLaw (X × Y)) : FiniteLaw X :=
   ⟨fun x => ∑ y, p.weight (x, y), fun x => Finset.sum_nonneg fun y _ => p.nonneg (x, y),
@@ -207,6 +178,5 @@ end QBDMathlib.Ch01
 
 #print axioms QBDMathlib.Ch01.shannon_bits_nonnegative
 #print axioms QBDMathlib.Ch01.shannon_bits_support_bound
-#print axioms QBDMathlib.Ch01.self_loop_shannon_entropy
 #print axioms QBDMathlib.Ch01.shannon_bits_chain_rule
 #print axioms QBDMathlib.Ch01.shannon_bits_subadditive

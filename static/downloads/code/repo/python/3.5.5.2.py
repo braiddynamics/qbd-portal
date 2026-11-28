@@ -1,47 +1,48 @@
 import pandas as pd
 
+# 1. F2 Syndrome Classification & Explicit Inverse across all 8 triad states
+rows = []
+for i in range(8):
+    x1, x2, x3 = (i >> 2) & 1, (i >> 1) & 1, i & 1
+    s1, s2, s3 = x1 ^ x2, x2 ^ x3, x3 ^ x1
+    t = x1 ^ x2 ^ x3
+    assert (s1 ^ s2 ^ s3) == 0, "Even parity violated"
+    inv = (t ^ s2, t ^ s3, t ^ s1)
+    assert inv == (x1, x2, x3), "Inverse failed"
+    rows.append({
+        "State |x1x2x3>": f"|{x1}{x2}{x3}>",
+        "Pair (s1,s2,s3)": f"{s1}{s2}{s3}",
+        "Vol t": t,
+        "Inverse (t^s2,t^s3,t^s1)": f"{inv[0]}{inv[1]}{inv[2]}",
+        "Complement": f"|{x1^1}{x2^1}{x3^1}>",
+    })
+
+print("Triplet F2 Syndrome & Inversion Table")
+print(pd.DataFrame(rows).to_markdown(index=False, tablefmt="github"))
+print()
+
+# 2. Single-edge Pauli channel detection against diagonal checks (S1, S2, S3, V)
+checks = ["ZZI", "IZZ", "ZIZ", "ZZZ"]
+
 def commutes(p1: str, p2: str) -> bool:
-    """Return True if two Pauli strings commute (even number of anti-commuting sites)."""
-    anti_count = 0
-    for a, b in zip(p1, p2):
-        if a in 'XYZ' and b in 'XYZ' and a != b:
-            anti_count += 1
-    return anti_count % 2 == 0
+    return sum(a in "XYZ" and b in "XYZ" and a != b for a, b in zip(p1, p2)) % 2 == 0
 
-def syndrome(error: str, stabilizers: list[str]) -> str:
-    """Compute syndrome bitstring for a given error under the stabilizer set."""
-    return ''.join('0' if commutes(error, stab) else '1' for stab in stabilizers)
+def syndrome_delta(op: str) -> str:
+    return "".join("0" if commutes(op, c) else "1" for c in checks)
 
-def generate_syndrome_table(n_qubits: int, stabilizers: list[str], code_name: str):
-    """Generate and print syndrome table for a stabilizer code."""
-    results = []
-    
-    # No error
-    identity = 'I' * n_qubits
-    results.append({'Error Type': 'None', 'Qubit': '-', 'Syndrome': syndrome(identity, stabilizers)})
-    
-    # Single-qubit errors
-    for q in range(n_qubits):
-        for pauli in ['X', 'Y', 'Z']:
-            error_str = list(identity)
-            error_str[q] = pauli
-            error_str = ''.join(error_str)
-            results.append({
-                'Error Type': pauli,
-                'Qubit': q,
-                'Syndrome': syndrome(error_str, stabilizers)
-            })
-    
-    df = pd.DataFrame(results)
-    print(f"{code_name} Syndrome Table")
-    print("=" * (len(code_name) + 14))
-    print(df.to_markdown(index=False, tablefmt="github"))
-    print()
+chan_rows = [{"Operator": "III (None)", "Edge": "-", "Delta (S1,S2,S3,V)": syndrome_delta("III"), "Detected": "No"}]
+for q in range(3):
+    for p in ["X", "Y", "Z"]:
+        op = ["I", "I", "I"]
+        op[q] = p
+        op_s = "".join(op)
+        d = syndrome_delta(op_s)
+        chan_rows.append({
+            "Operator": op_s,
+            "Edge": f"e{q+1}",
+            "Delta (S1,S2,S3,V)": d,
+            "Detected": "Yes" if "1" in d else "No (commutes)",
+        })
 
-# 5-qubit perfect code
-stabilizers_5 = ['XZZXI', 'IXZZX', 'XIXZZ', 'ZXIXZ']
-generate_syndrome_table(5, stabilizers_5, "5-Qubit Perfect Code")
-
-# 7-qubit Steane code
-stabilizers_7 = ['IIIXXXX', 'IXXIIXX', 'XIXIXIX', 'IIIZZZZ', 'IZZIIZZ', 'ZIZIZIZ']
-generate_syndrome_table(7, stabilizers_7, "7-Qubit Steane Code")
+print("Diagonal Triad Channel Detection Table")
+print(pd.DataFrame(chan_rows).to_markdown(index=False, tablefmt="github"))

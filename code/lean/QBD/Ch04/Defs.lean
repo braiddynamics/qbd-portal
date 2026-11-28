@@ -1,3 +1,4 @@
+import QBD.Ch01.L1_3_5_FiniteInformationSubstrate
 import QBD.Ch01.L1_5_5_RelationalVertexEmergence
 import QBD.Ch02.Defs
 import QBD.Ch03.Defs

@@ -939,7 +939,7 @@ The task at hand involves understanding how independent, dimensionless events ca
 * Establish unprovability of axioms to justify a coherentist epistemological approach.
 * Define dual-time architecture separating logical iteration ($t_L$) from emergent physical time ($t_{phys}$).
 * Construct the causal graph $G=(V, E, H)$ as the fundamental substrate of existence.
-* Derive necessity of a finite temporal origin to prevent infinite regress paradoxes.
+* Establish conditional temporal finitude bounds under finite-state history encodings, finite creation ledgers, and discrete minimum-step hypotheses.
 * Formalize the symmetry of the Elementary Task Space to ensure kinematic neutrality.
 :::
 
@@ -1065,13 +1065,13 @@ The unprovability of axioms, while definitionally true, was elevated from a stru
 
 In 1931, Gödel published his two incompleteness theorems, which irrevocably altered the philosophy of mathematics. <Cite id="A.40" label="(Gödel, 1931)" />
 
-  * **The First Incompleteness Theorem** states that for any consistent, effectively axiomatized formal system $F$ that is powerful enough to express the basic arithmetic of natural numbers, there will always be statements in the language of $F$ that are true but cannot be proven within $F$. Gödel's proof was constructive: he showed how to create such a statement, often called the Gödel sentence $\mathcal{G}_{\mathrm{G\ddot{o}del}}$, which can be informally interpreted as, "This statement is not provable in system $F$. If $F$ is consistent, then $\mathcal{G}_{\mathrm{G\ddot{o}del}}$ must be true, yet unprovable within $F$."
+  * **The First Incompleteness Theorem** states that for any consistent, effectively axiomatized formal system $F$ that is powerful enough to express the basic arithmetic of natural numbers, there will always be statements in the language of $F$ that are true in the standard model of arithmetic yet unprovable within $F$ (and, by Rosser's strengthening, syntactically undecidable assuming consistency alone). Gödel's proof was constructive: he showed how to create such a statement, often called the Gödel sentence $\mathcal{G}_{\mathrm{G\ddot{o}del}}$, which can be informally interpreted as, "This statement is not provable in system $F$. If $F$ is consistent, then $\mathcal{G}_{\mathrm{G\ddot{o}del}}$ must be true, yet unprovable within $F$."
 
-  * **The Second Incompleteness Theorem** is a corollary of the first. It states that such a system $F$ cannot prove its own consistency. The statement of consistency, $Con(F)$, is another example of a true but unprovable proposition within $F$.
+  * **The Second Incompleteness Theorem** is a corollary of the first. It states that such a system $F$ cannot prove its own consistency. When $F$ is consistent, the arithmetized statement of consistency, $Con(F)$, is another example of a statement that is true in the standard model yet unprovable within $F$.
 
 **Implications for Axioms**
 
-Gödel's incompleteness results have profound implications for the nature of axioms. They show that the set of "true" arithmetical statements is larger than the set of "provable" statements for any given axiomatic system. This means that no single, finite set of axioms can ever be complete; there will always be mathematical truths that lie beyond its deductive reach. The selection of an axiom set is therefore not a matter of discovering the "one true" foundation, but rather a choice to explore the consequences of a particular set of assumptions, with the full knowledge that these assumptions will be inherently incomplete.
+Gödel's incompleteness results have profound implications for the nature of axioms. They show that the set of "true" arithmetical statements is larger than the set of "provable" statements for any given axiomatic system. This means that no consistent, effectively axiomatized set of axioms extending basic arithmetic can ever be complete; there will always be arithmetical truths that lie beyond its deductive reach. The selection of an axiom set is therefore not a matter of discovering the "one true" foundation, but rather a choice to explore the consequences of a particular set of assumptions, with the full knowledge that these assumptions will be inherently incomplete.
 
 Furthermore, the Second Incompleteness Theorem shows that our confidence in the consistency of a foundational system like Zermelo-Fraenkel set theory (ZFC) cannot come from a proof within ZFC itself. This belief must be grounded in meta-systemic reasoning (such as the fact that no contradictions have been found after decades of intense scrutiny, or the construction of models in other theoretical frameworks). This is a form of justification, not a formal proof.
 
@@ -1528,7 +1528,7 @@ Status: Transitive Flow               Status: Self-Reference / Closure
 
 The closed 3-cycle constitutes the minimal topological motif capable of enclosing an elementary spatial area, functioning as the fundamental Geometric Quantum of the theory. In close conceptual analogy to the triangular 2-simplices that form the building blocks of spatial geometry in Causal Dynamical Triangulations <Cite id="A.6" label="(Ambjørn et al., 2005)" />, the 3-cycle provides the discrete quantum of area. While an open 2-path represents unclosed transitive flow without spatial extent, the formation of a 3-cycle establishes a localized topological boundary, converting pure relational connectivity into an irreducible spatial unit.
 
-Within the spatial state graph, these 3-cycles act as the elementary tiles that assemble emergent spatial hypersurfaces. By joining along shared edges, 3-cycles construct a discrete quantum mesh capable of supporting spatial curvature, flux retention, and topological features. This transformation from open causal flow to closed 3-cycle loops marks the precise transition where pre-geometric relational algebra gives rise to the physical geometry of space.
+Within the spatial state graph, these 3-cycles act as the elementary tiles that assemble emergent spatial hypersurfaces. By joining along shared edges, 3-cycles construct a discrete quantum mesh capable of supporting spatial curvature, flux retention, and topological features. This transformation from open causal flow to closed 3-cycle loops marks the precise transition where pre-geometric relational algebra gives rise to the physical geometry of space. As formalized in **Causal Graph Substrate** <Ref id="1.4.1" label="§1.4.1" />, these spatial 3-cycles coexist with causal acyclicity without contradiction because directed cycles are permitted in the active spatial edge set $E_t$, while strict acyclicity governs the append-only creation-occurrence ledger $\mathcal{E}_t$.
 
 ---
 
@@ -1567,7 +1567,7 @@ The temporal structure of the physical theory constitutes a **Dual Time Architec
 :::info[**Ontological Separation of Fundamental Iterators from Emergent Metric Coordinates**]
 :::
 
-The foundational definition of this theory asserts that physical reality emerges as a secondary phenomenon rather than serving as a primary, self-subsistent entity; this assertion compels an immediate and total rupture with standard temporal formulations, thereby necessitating the complete rejection of all such formulations without any form of compromise or partial retention. In their place, the theory introduces a strict dual-time structure, wherein two distinct temporal parameters operate at orthogonal levels of ontological priority, each fulfilling precisely defined roles that preclude overlap or interchangeability.
+The foundational definition of this theory treats physical geometry as an emergent structure rather than a primary, self-subsistent arena, motivating a clean departure from single-parameter temporal formulations. In their place, the theory introduces a strict dual-time structure, wherein two distinct temporal parameters operate at orthogonal levels of ontological priority, each fulfilling precisely defined roles that preclude overlap or interchangeability.
 
 This distinction between $t_{phys}$ and $t_L$ constitutes an indispensable structural necessity. It represents the sole known resolution capable of simultaneously accommodating the following five critical requirements of a viable physical theory:
 
@@ -1586,13 +1586,13 @@ Any attempt to merge or conflate these two temporal parameters into a single hyb
 :::tip[**Mathematical Characterization as Relational Physical Duration**]
 :::
 
-Let $G = (V, E, H)$ be a causal graph. For any directed causal path $\pi_{\mathrm{path}} = (v_0, v_1, \dots, v_k)$ in $G$ representing an observer's trajectory, the **Emergent Physical Time** interval $\Delta t_{phys}$ along the path is defined as:
+Let $G = (V, E, H)$ be a causal graph. For any directed causal path $\pi_{\mathrm{path}} = (v_0, v_1, \dots, v_k)$ in $G$ with ordered edges $e_i = (v_{i-1}, v_i)$ ($1 \le i \le k$) representing an observer's trajectory, the **Emergent Physical Time** interval $\Delta t_{phys}$ along the path is defined as:
 
 $$
-\Delta t_{phys} = \tau(\pi_{\mathrm{path}}) = f\left(k, \{H(e) \mid e \in \pi_{\mathrm{path}}\}\right)
+\Delta t_{phys} = \tau(\pi_{\mathrm{path}}) = f\bigl(k, (H(e_1), \dots, H(e_k))\bigr)
 $$
 
-where $k$ is the topological path length and $f$ is a scaling function mapping discrete edge creation timestamps to proper time, emerging as continuous physical time in the macroscopic limit.
+where $k$ is the topological path length and $f$ is a scaling function mapping the path length and ordered sequence of edge creation timestamps to proper time, emerging as continuous physical time in the macroscopic limit.
 
 **Lean 4 (`QBD.Ch01.Defs`):**
 
@@ -1674,13 +1674,13 @@ Although computational models delineate the precise mechanism underlying the Glo
 
 In the canonical formulation of standard General Relativity, the cosmological constant $\Lambda$ enters the action as an immutable, fixed parameter woven into the fabric of the Einstein field equations, dictating the global curvature scale without dynamical variability. In the Henneaux-Teitelboim formulation, $\Lambda$ can take different values in different solutions and remains constant on shell, $\partial_\mu\Lambda=0$. It is canonically conjugate to the global variable $\mathcal{T}$ associated with accumulated spacetime four-volume. This promotion establishes a canonical conjugate pair, $[\hat{\Lambda}, \hat{\mathcal{T}}] = i\hbar$, wherein the commutator encodes the quantum uncertainty inherent to non-commuting observables. Here, the Unimodular Time variable $\mathcal{T}$ assumes the role of the "position-like" coordinate, while $\Lambda$ functions as its "momentum-like" counterpart; given that $\Lambda$ governs the vacuum energy density permeating empty spacetime, its conjugate $\mathcal{T}$ correspondingly tracks the cumulative accumulation of 4-volume across the expanse of the cosmos, thereby furnishing a global, objective metric for the universe's elapsed "run-time" that transcends local gauge choices.
 
-This canonical structure achieves the restoration of unitarity to the formalism of quantum cosmology, which otherwise succumbs to the atemporal constraints of general covariance. In the conventional approach to quantum gravity, $\hat{H}$ imposes a primary constraint demanding $\hat{H}\Psi = 0$ on the physical state space, thereby projecting the dynamics onto a subspace where time evolution vanishes identically and yielding the infamous frozen 'Block Universe,' in which all configurations coexist in a static, changeless totality devoid of intrinsic becoming <Cite id="A.91" label="(Rovelli & Smolin, 1990)" />. By contrast, the incorporation of the dynamical time variable $\mathcal{T}$ within Unimodular Gravity perturbs the underlying constraint algebra, elevating the temporal progression to a first-class dynamical principle. The resultant equation of motion assumes the canonical form of a genuine Schrödinger equation parametrized by $\mathcal{T}$:
+This canonical structure achieves the restoration of unitarity to the formalism of quantum cosmology, which otherwise succumbs to the atemporal constraints of general covariance. In the conventional approach to quantum gravity, $\hat{H}$ imposes a primary constraint demanding $\hat{H}\Psi = 0$ on the physical state space, thereby projecting the dynamics onto a subspace where time evolution vanishes identically and yielding the infamous frozen 'Block Universe,' in which all configurations coexist in a static, changeless totality devoid of intrinsic becoming <Cite id="A.91" label="(Rovelli & Smolin, 1990)" />. By contrast, isolating the cosmological constant $\Lambda$ as the momentum conjugate to unimodular four-volume time $\mathcal{T}$ converts the global Hamiltonian constraint into a Schrödinger-like evolution equation parametrized by $\mathcal{T}$:
 
 $$
-i \hbar \frac{\partial \Psi}{\partial \mathcal{T}} = \hat{H} \Psi
+i \hbar \frac{\partial \Psi}{\partial \mathcal{T}} = \hat{H}_{\mathrm{UMG}} \Psi
 $$
 
-This evolution equation governs a state vector $|\Psi(\mathcal{T})\rangle$ that advances unitarily with respect to the affine parameter $\mathcal{T}$, preserving probabilities and inner products across increments in $\mathcal{T}$ while permitting the coherent accumulation of phases and amplitudes. The parameter $\mathcal{T}$ organizes evolution in this de-parameterized gravitational description and provides an analogy for the sequencing role of $t_L$. Internal observers still use the relational time $t_{phys}$ obtained through light signals and rod-and-clock measurements.
+where $\hat{H}_{\mathrm{UMG}}$ denotes the effective unimodular Hamiltonian generator (corresponding on shell to the conjugate $\Lambda$ sector), distinct from the vanishing local Wheeler-DeWitt constraint $\hat{H}\Psi = 0$. This evolution equation governs a state vector $|\Psi(\mathcal{T})\rangle$ that advances unitarily with respect to the affine parameter $\mathcal{T}$, preserving probabilities and inner products across increments in $\mathcal{T}$ while permitting the coherent accumulation of phases and amplitudes. The parameter $\mathcal{T}$ organizes evolution in this de-parameterized gravitational description and provides an analogy for the sequencing role of $t_L$. Internal observers still use the relational time $t_{phys}$ obtained through light signals and rod-and-clock measurements.
 
 This separation of temporal scales aligns seamlessly with the principles of Lee Smolin’s Temporal Naturalism <Cite id="A.97" label="(Smolin, 2013)" />, which systematically critiques the Block Universe ontology (characterized by the eternal, simultaneous existence of past, present, and future) as profoundly incompatible with the empirical reality of quantum evolution, wherein unitary transformations manifest genuine change and contingency. Smolin contends that time must occupy a fundamental ontological status, irreducible to an emergent illusion, and that the laws of physics themselves may undergo evolution across cosmological epochs, thereby demanding a dynamical framework capable of accommodating such variability. The Global Sequencer ($t_L$) gives the succession of states an explicit order. Identifying that order with unimodular time requires a correspondence between graph histories and spacetime regions, together with a calibration relating tick counts to their four-volume.
 
@@ -1695,16 +1695,16 @@ The Sequencer thus qualifies as pre-geometric in its essence: it inaugurates the
 
 ### 1.3.3.5 Commentary: Page-Wootters Comparison {#1.3.3.5}
 
-:::info[**Superiority of the Sequencer Mechanism due to the Elimination of Clock Decoherence**]
+:::info[**Comparison with the Canonical Page-Wootters Mechanism**]
 :::
 
-The canonical Page-Wootters mechanism, which posits the total wavefunction of the universe as an entangled superposition of clock and system degrees of freedom wherein subsystem evolution emerges conditionally from the global constraint, harbors three fatal defects that undermine its foundational viability as a complete resolution to the problem of time:
+The canonical Page-Wootters mechanism, which posits the total wavefunction of the universe as an entangled superposition of clock and system degrees of freedom wherein subsystem evolution emerges conditionally from the global constraint, faces three well-known structural challenges in its standard formulation:
 
 1.  **Ideal-clock assumption:** In realistic physical implementations, any candidate clock subsystem inevitably undergoes decoherence due to environmental interactions, thereby entangling with the observed system and inducing non-unitary evolution that dissipates coherence and violates the preservation of inner products and probabilities required for faithful timekeeping.
 2.  **Multiple-choice problem:** The partitioning of the total Hilbert space into a "clock" subsystem and a "system" subsystem admits a proliferation of inequivalent choices, each yielding distinct conditional evolution operators; these operators fail to commute or align, generating observer-dependent descriptions that lack universality and invite inconsistencies across different experimental contexts.
 3.  **Absence of genuine becoming:** The total state persists as an eternal, unchanging block configuration encompassing the entire history in superposition; what masquerades as "evolution" reduces to the computation of conditional probabilities within this preordained totality, precluding any ontological transition from potentiality to actuality and rendering change illusory.
 
-$t_L$ obviates all three defects in a unified stroke, restoring a robust ontology of temporal becoming:
+$t_L$ obviates all three challenges in a unified stroke, restoring a robust ontology of temporal becoming:
 
   * The operative "clock" resides at the meta-theoretical level and thus achieves perfection by constructive fiat, immune to decoherence, entanglement, or operational failure.
   * Uniqueness inheres in the Sequencer by design; no multiplicity of alternatives exists, as it constitutes the singular, canonical iterator governing the universal state sequence.
@@ -1872,9 +1872,202 @@ Type-theoretic certification of the discrete counting and quadratic horizon boun
 3.  **Scope Boundary:** Uniform degree bounds and at-most-linear vertex growth are supplied as discrete hypotheses. Real-valued Shannon entropy bounds and the entropy chain rule are certified separately in **Type-Theoretic Validation via Lean 4 and Mathlib** <Ref id="1.3.5.3" label="§1.3.5.3" />.
 
 ```lean
-import QBD.Ch01.L1_5_5_RelationalVertexEmergence
+import QBD.Ch01.Defs
 
 namespace QBD.Ch01
+
+-- Ordered endpoint pairs of simple two-paths through a given middle vertex.
+def simpleTwoPathsThrough {N : Nat} (G : FinDiGraph N) (w : Fin N) : List (Fin N × Fin N) :=
+  ((inNeighbors G w).flatMap (fun v => (outNeighbors G w).map (fun u => (v, u)))).filter
+    (fun (v, u) => decide (v ≠ w ∧ w ≠ u ∧ v ≠ u))
+
+-- Count simple directed two-paths by their unique middle vertex.
+def simpleTwoPathCount {N : Nat} (G : FinDiGraph N) : Nat :=
+  finSum (fun w => (simpleTwoPathsThrough G w).length)
+
+-- Project every simple two-path to its ordered return chord and deduplicate the result.
+def candidateChords {N : Nat} (G : FinDiGraph N) : List (Fin N × Fin N) :=
+  ((List.finRange N).flatMap (fun w => (simpleTwoPathsThrough G w).map Prod.swap)).eraseDups
+
+-- Count the distinct ordered return chords supported by the graph's simple two-paths.
+def candidateChordCount {N : Nat} (G : FinDiGraph N) : Nat := (candidateChords G).length
+
+-- Keep exactly the simple two-paths that start at the least vertex and close into a directed cycle.
+def canonicalTrianglesThrough {N : Nat} (G : FinDiGraph N) (w : Fin N) : List (Fin N × Fin N) :=
+  (simpleTwoPathsThrough G w).filter (fun (v, u) => decide (v < w ∧ v < u) && G (u, v))
+
+-- Count each directed triangle by the middle vertex of its least-start rotation.
+def directedTriangleCount {N : Nat} (G : FinDiGraph N) : Nat :=
+  finSum (fun w => (canonicalTrianglesThrough G w).length)
+
+-- Pointwise bounds survive summation over a finite list.
+/-- Adding the pointwise inequality at each list element bounds the sum. -/
+private theorem sum_map_le {α : Type} {f g : α → Nat} (bound : ∀ x, f x ≤ g x) (xs : List α) :
+    (xs.map f).sum ≤ (xs.map g).sum := by
+  induction xs with
+  | nil => exact Nat.le_refl _
+  | cons x xs ih => exact Nat.add_le_add (bound x) ih
+
+-- Summing a constant once per list element multiplies it by the length.
+/-- Induction adds one copy of the constant for each element. -/
+private theorem sum_map_const {α : Type} (xs : List α) (c : Nat) :
+    (xs.map (fun _ => c)).sum = xs.length * c := by
+  induction xs with
+  | nil => simp
+  | cons x xs ih => simp [ih, Nat.succ_mul, Nat.add_comm]
+
+-- The endpoint list contains exactly the simple two-paths through its middle vertex.
+/-- Membership requires the two directed edges and all three pairwise distinctness conditions. -/
+theorem simple_two_path_membership {N : Nat} (G : FinDiGraph N) (v w u : Fin N) :
+    (v, u) ∈ simpleTwoPathsThrough G w ↔
+      G (v, w) = true ∧ G (w, u) = true ∧ v ≠ w ∧ w ≠ u ∧ v ≠ u := by
+  simp only [simpleTwoPathsThrough, List.mem_filter, List.mem_flatMap, List.mem_map,
+    inNeighbors, outNeighbors, List.mem_finRange, true_and, Prod.mk.injEq, decide_eq_true_eq]
+  constructor
+  · rintro ⟨⟨source, incoming, target, outgoing, rfl, rfl⟩, distinct⟩
+    exact ⟨incoming, outgoing, distinct⟩
+  · rintro ⟨incoming, outgoing, distinct⟩
+    exact ⟨⟨v, incoming, u, outgoing, rfl, rfl⟩, distinct⟩
+
+-- Pairing distinct entries from two lists enumerates each ordered pair once.
+/-- Each row is duplicate-free by distinct right entries, and different rows have different left entries. -/
+private theorem paired_neighbors_nodup {α : Type} {xs ys : List α}
+    (left : xs.Nodup) (right : ys.Nodup) :
+    (xs.flatMap (fun x => ys.map (fun y => (x, y)))).Nodup := by
+  induction xs with
+  | nil => exact List.nodup_nil
+  | cons x xs ih =>
+    obtain ⟨fresh, rest⟩ := List.nodup_cons.1 left
+    rw [List.flatMap_cons, List.nodup_append]
+    refine ⟨?_, ih rest, ?_⟩
+    · exact List.Pairwise.map (fun y => (x, y)) (fun _ _ different eq => different (congrArg Prod.snd eq)) right
+    · intro first inRow second inRest equal
+      subst second
+      obtain ⟨y, _, firstPair⟩ := List.mem_map.1 inRow
+      obtain ⟨z, inOtherRow, inOtherMap⟩ := List.mem_flatMap.1 inRest
+      obtain ⟨q, _, otherPair⟩ := List.mem_map.1 inOtherMap
+      have same : x = z := congrArg Prod.fst (firstPair.trans otherPair.symm)
+      exact fresh (same.symm ▸ inOtherRow)
+
+-- Each simple two-path is counted once in its middle-vertex list.
+/-- Filtering the duplicate-free list of incoming and outgoing neighbor pairs preserves distinctness. -/
+theorem simple_two_path_nodup {N : Nat} (G : FinDiGraph N) (w : Fin N) :
+    (simpleTwoPathsThrough G w).Nodup := by
+  unfold simpleTwoPathsThrough
+  exact (paired_neighbors_nodup ((List.nodup_finRange N).filter _) ((List.nodup_finRange N).filter _)).filter _
+
+-- Deduplication preserves distinct entries and never increases length.
+/-- Retain the head and remove all its copies from the tail before continuing. -/
+private theorem eraseDups_distinct_and_shorter {α : Type} [BEq α] [LawfulBEq α] (xs : List α) :
+    xs.eraseDups.Nodup ∧ xs.eraseDups.length ≤ xs.length := by
+  induction size : xs.length using Nat.strongRecOn generalizing xs with
+  | ind n ih =>
+    rw [← size]
+    cases xs with
+    | nil => exact ⟨List.nodup_nil, Nat.le_refl _⟩
+    | cons x tail =>
+      let remaining := tail.filter (fun y => !y == x)
+      have lengthBound : remaining.length ≤ tail.length := List.length_filter_le _ _
+      have decreases : remaining.length < n := size ▸ Nat.lt_succ_of_le lengthBound
+      obtain ⟨distinct, shorter⟩ := ih remaining.length decreases remaining rfl
+      rw [List.eraseDups_cons, List.nodup_cons]
+      refine ⟨⟨?_, distinct⟩, Nat.succ_le_succ (Nat.le_trans shorter lengthBound)⟩
+      intro member
+      have kept := (List.mem_filter.1 (List.mem_eraseDups.1 member)).2
+      simp at kept
+
+-- The candidate list contains every supported ordered return chord exactly once.
+/-- Projection sends `(v, w, u)` to `(u, v)` and deduplication retains its membership. -/
+theorem candidate_chords_spec {N : Nat} (G : FinDiGraph N) :
+    (candidateChords G).Nodup ∧ ∀ u v, (u, v) ∈ candidateChords G ↔
+      ∃ w, (v, u) ∈ simpleTwoPathsThrough G w := by
+  refine ⟨(eraseDups_distinct_and_shorter _).1, ?_⟩
+  intro u v
+  simp only [candidateChords, List.mem_eraseDups, List.mem_flatMap, List.mem_finRange,
+    true_and, List.mem_map]
+  constructor
+  · rintro ⟨w, ⟨v', u'⟩, path, equal⟩
+    obtain ⟨rfl, rfl⟩ := Prod.mk.injEq .. |>.mp equal
+    exact ⟨w, path⟩
+  · rintro ⟨w, path⟩
+    exact ⟨w, (v, u), path, rfl⟩
+
+-- The number of distinct supported chords is bounded by the simple two-path count.
+/-- The projection produces one list entry per path, and deduplication can only reduce its length. -/
+theorem candidate_chord_count_le_two_paths {N : Nat} (G : FinDiGraph N) :
+    candidateChordCount G ≤ simpleTwoPathCount G := by
+  unfold candidateChordCount candidateChords simpleTwoPathCount finSum
+  refine Nat.le_trans (eraseDups_distinct_and_shorter _).2 ?_
+  rw [List.length_flatMap]
+  simp only [List.length_map]
+  exact Nat.le_refl _
+
+-- The triangle list at a middle vertex contains exactly the canonical directed cycles through it.
+/-- Closing the path supplies the third edge. The strictly least start selects one rotation
+    per cycle, and each selected path occurs once in its middle-vertex list. -/
+theorem canonical_triangles_spec {N : Nat} (G : FinDiGraph N) (w : Fin N) :
+    (canonicalTrianglesThrough G w).Nodup ∧ ∀ v u, (v, u) ∈ canonicalTrianglesThrough G w ↔
+      G (v, w) = true ∧ G (w, u) = true ∧ G (u, v) = true ∧ v < w ∧ v < u ∧ w ≠ u := by
+  refine ⟨(simple_two_path_nodup G w).filter _, ?_⟩
+  intro v u
+  simp only [canonicalTrianglesThrough, List.mem_filter, simple_two_path_membership,
+    Bool.and_eq_true, decide_eq_true_eq]
+  constructor
+  · rintro ⟨⟨first, second, _, middleNe, _⟩, ⟨least, closes⟩⟩
+    exact ⟨first, second, closes, least.1, least.2, middleNe⟩
+  · rintro ⟨first, second, closes, beforeMiddle, beforeLast, middleNe⟩
+    exact ⟨⟨first, second, fun eq => (Nat.ne_of_lt beforeMiddle) (congrArg Fin.val eq),
+      middleNe, fun eq => (Nat.ne_of_lt beforeLast) (congrArg Fin.val eq)⟩,
+      ⟨⟨beforeMiddle, beforeLast⟩, closes⟩⟩
+
+-- The number of canonical directed triangles is bounded by the simple two-path count.
+/-- At each middle vertex, the triangle list is a filter of the simple two-path list. -/
+theorem directed_triangle_count_le_two_paths {N : Nat} (G : FinDiGraph N) :
+    directedTriangleCount G ≤ simpleTwoPathCount G :=
+  sum_map_le (fun _ => List.length_filter_le _ _) _
+
+-- Count the full neighbor-pair list for one middle vertex.
+/-- Each incoming neighbor gives a row with exactly one pair per outgoing neighbor. -/
+private theorem two_path_count_at_le_degree_product {N : Nat} (G : FinDiGraph N) (w : Fin N) :
+    (simpleTwoPathsThrough G w).length ≤ d_in G w * d_out G w := by
+  unfold simpleTwoPathsThrough
+  refine Nat.le_trans (List.length_filter_le _ _) ?_
+  rw [List.length_flatMap]
+  simpa only [List.length_map, d_in, d_out, sum_map_const] using
+    (Nat.le_refl ((inNeighbors G w).length * (outNeighbors G w).length))
+
+-- Count simple two-paths by the degree product and the uniform degree bound.
+/-- Each middle vertex contributes at most its incoming times outgoing degree, which is at most `Δ²`. -/
+theorem two_path_count_bound {N : Nat} (G : FinDiGraph N) (Δ : Nat)
+    (degreeBound : ∀ w, d_in G w ≤ Δ ∧ d_out G w ≤ Δ) :
+    simpleTwoPathCount G ≤ finSum (fun w => d_in G w * d_out G w) ∧
+      finSum (fun w => d_in G w * d_out G w) ≤ N * Δ ^ 2 := by
+  refine ⟨sum_map_le (two_path_count_at_le_degree_product G) _, ?_⟩
+  have pointwise (w : Fin N) : d_in G w * d_out G w ≤ Δ ^ 2 := by
+    rw [Nat.pow_succ, Nat.pow_one]
+    exact Nat.mul_le_mul (degreeBound w).1 (degreeBound w).2
+  have total := sum_map_le pointwise (List.finRange N)
+  simpa only [finSum, sum_map_const, List.length_finRange] using total
+
+-- The snapshot exponent is bounded by three times the uniform path-count bound.
+/-- At most one return chord and at most one triangle per supporting path yield `A + 2C ≤ 3NΔ²`. -/
+theorem trial_exponent_bound {N : Nat} (G : FinDiGraph N) (Δ A C : Nat)
+    (degreeBound : ∀ w, d_in G w ≤ Δ ∧ d_out G w ≤ Δ)
+    (additions : A ≤ simpleTwoPathCount G) (deletions : C ≤ simpleTwoPathCount G) :
+    A + 2 * C ≤ 3 * Δ ^ 2 * N := by
+  obtain ⟨paths, products⟩ := two_path_count_bound G Δ degreeBound
+  have count := Nat.le_trans paths products
+  rw [Nat.mul_assoc, Nat.mul_comm (Δ ^ 2) N]
+  omega
+
+-- The concrete graph-derived trial exponent requires only the uniform degree bound.
+/-- Distinct supported return chords and canonical directed triangles are both bounded by
+    the same simple two-path count, so the snapshot exponent bound applies directly. -/
+theorem graph_trial_exponent_bound {N : Nat} (G : FinDiGraph N) (Δ : Nat)
+    (degreeBound : ∀ w, d_in G w ≤ Δ ∧ d_out G w ≤ Δ) :
+    candidateChordCount G + 2 * directedTriangleCount G ≤ 3 * Δ ^ 2 * N :=
+  trial_exponent_bound G Δ (candidateChordCount G) (directedTriangleCount G) degreeBound
+    (candidate_chord_count_le_two_paths G) (directed_triangle_count_le_two_paths G)
 
 -- Sum the quantities at ticks `0` through `T - 1`.
 def tickSum (f : Nat → Nat) : Nat → Nat
@@ -2021,16 +2214,12 @@ The machine-checked proofs establish the frozen-snapshot support product bound a
 
 Type-theoretic certification of the real-valued Shannon entropy bounds and chain rule established in **Finite Information Substrate** <Ref id="1.3.5" label="§1.3.5" /> proceeds via the following verification strategy:
 
-1.  **Model:** Finite real probability distributions, binary-logarithm Shannon entropy functionals, conditional fiber entropies, and bijection-preserving simple-path ensembles represent finite-support information content.
-2.  **Certified Claims:** The module certifies nonnegativity and the support-size upper bound for real Shannon entropy in bits, bijection invariance, self-loop simple-path entropy invariance, the exact chain rule with zero-mass fiber vanishing, and subadditivity in **Finite Information Substrate** <Ref id="1.3.5.1" label="§1.3.5.1" />.
+1.  **Model:** Finite real probability distributions, binary-logarithm Shannon entropy functionals, and conditional fiber entropies represent finite-support information content.
+2.  **Certified Claims:** The module certifies nonnegativity and the support-size upper bound for real Shannon entropy in bits, bijection invariance, the exact chain rule with zero-mass fiber vanishing, and subadditivity in **Finite Information Substrate** <Ref id="1.3.5.1" label="§1.3.5.1" />.
 3.  **Scope Boundary:** Finite probability weights and conditional fiber distributions are supplied as discrete real inputs. Differential entropy on continuous state spaces remains outside this finite-support certificate.
 
 ```lean
-import QBD.Ch01.L1_3_5_FiniteInformationSubstrate
-import QBD.Ch02.L2_2_3_ThermodynamicNullity
-import QBDMathlib.Ch04.L4_6_4_ThermodynamicArrow
-
-open QBDMathlib.Ch04
+import QBDMathlib.Core.Entropy
 
 namespace QBDMathlib.Ch01
 
@@ -2099,31 +2288,6 @@ theorem shannon_bits_bijection (e : X ≃ Y) (p : Y → ℝ) :
   unfold shannonBits shannonEntropy
   congr 1
   exact Equiv.sum_comp e (fun y => -(p y * Real.log (p y)))
-
-/-- A self-loop gives a bijection on the selected simple paths and leaves every
-transported path distribution's entropy unchanged. -/
-theorem self_loop_shannon_entropy {V : Type*} (E : QBD.Edge V → Prop) (x a b : V)
-    (select : List (QBD.Edge V) → Prop)
-    (catalog : Finset (List (QBD.Edge V)))
-    [DecidablePred (fun path => select path ∧ QBD.IsSimple a path ∧ QBD.DirectedEdgePath E a b path)]
-    [DecidablePred (fun path => select path ∧ QBD.IsSimple a path ∧
-      QBD.DirectedEdgePath (fun e => E e ∨ e = (x, x)) a b path)]
-    (weights : List (QBD.Edge V) → ℝ) :
-    (∑ path ∈ catalog.filter (fun path => select path ∧ QBD.IsSimple a path ∧
-      QBD.DirectedEdgePath (fun e => E e ∨ e = (x, x)) a b path),
-        -(weights path * Real.logb 2 (weights path))) =
-    (∑ path ∈ catalog.filter (fun path => select path ∧ QBD.IsSimple a path ∧
-      QBD.DirectedEdgePath E a b path), -(weights path * Real.logb 2 (weights path))) := by
-  congr 1
-  ext path
-  simp only [Finset.mem_filter]
-  constructor
-  · rintro ⟨listed, selected, simple, directed⟩
-    exact ⟨listed, selected, simple,
-      (QBD.Ch02.self_loop_simple_path_equivalence E x a b path simple).mp directed⟩
-  · rintro ⟨listed, selected, simple, directed⟩
-    exact ⟨listed, selected, simple,
-      (QBD.Ch02.self_loop_simple_path_equivalence E x a b path simple).mpr directed⟩
 
 def marginalLeft (p : FiniteLaw (X × Y)) : FiniteLaw X :=
   ⟨fun x => ∑ y, p.weight (x, y), fun x => Finset.sum_nonneg fun y _ => p.nonneg (x, y),
@@ -2235,14 +2399,13 @@ end QBDMathlib.Ch01
 
 #print axioms QBDMathlib.Ch01.shannon_bits_nonnegative
 #print axioms QBDMathlib.Ch01.shannon_bits_support_bound
-#print axioms QBDMathlib.Ch01.self_loop_shannon_entropy
 #print axioms QBDMathlib.Ch01.shannon_bits_chain_rule
 #print axioms QBDMathlib.Ch01.shannon_bits_subadditive
 ```
 
 **Verification Summary:**
 
-The machine-checked proofs establish nonnegativity, the binary-logarithm support bound, bijection invariance, self-loop simple-path invariance, the exact chain rule, and subadditivity for finite-support real Shannon entropy in bits. Continuous differential entropy and infinite-alphabet coding limits remain outside this finite-distribution formalization. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying the information-theoretic claims of **Finite Information Substrate** <Ref id="1.3.5" label="§1.3.5" />.
+The machine-checked proofs establish nonnegativity, the binary-logarithm support bound, bijection invariance, the exact chain rule, and subadditivity for finite-support real Shannon entropy in bits. Continuous differential entropy and infinite-alphabet coding limits remain outside this finite-distribution formalization. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying the information-theoretic claims of **Finite Information Substrate** <Ref id="1.3.5" label="§1.3.5" />.
 
 ### 1.3.5.4 Commentary: Information Density {#1.3.5.4}
 
@@ -2539,40 +2702,40 @@ For stochastic updates, the lower bound concerns the conditional entropy given t
 
 ### 1.3.7 Lemma: Finite State Recurrence {#1.3.7}
 
-:::info[**Finite State Recurrence via Recurrence of Directed Adjacency**]
+:::info[**Finite State Recurrence via Recurrence of Asymmetric Directed Adjacency**]
 :::
 
-Let $V$ be a fixed finite vertex set of size $N$ and $E_t$ the loop-free directed adjacency. Among $2^{N(N-1)}+1$ observations there are two with equal adjacency, and their cumulative occurrence sets differ if a record is added between the two snapshots.
+Let $V$ be a fixed finite vertex set of size $N$ and $E_t$ an irreflexive, asymmetric directed adjacency. Among $3^{\binom{N}{2}}+1$ observations there are two with equal adjacency, and their cumulative occurrence sets differ if a record is added between the two snapshots.
 
 ### 1.3.7.1 Proof: Finite State Recurrence {#1.3.7.1}
 
-:::tip[**Finite State Recurrence via Pigeonhole Counting on the Adjacency Projection**]
+:::tip[**Finite State Recurrence via Pigeonhole Counting on the Asymmetric Adjacency Projection**]
 :::
 
-**I. Coordinates of the Adjacency Projection**
+**I. Coordinates of the Asymmetric Adjacency Projection**
 
-Fix a vertex set $V$ of size $N$. For the directed pair domain $P=\{(u,v)\in V^2:u\ne v\}$, each of the $N$ source vertices admits $N-1$ target vertices. An active adjacency is determined by the vector of edge indicators (**Causal Graph Substrate** <Ref id="1.4.1" label="§1.4.1" />)
-
-$$
-|P|=\sum_{u\in V}(N-1)=N(N-1),\qquad
-E_t\longmapsto (\mathbf 1_{\{e\in E_t\}})_{e\in P}\in\{0,1\}^{P}.
-$$
-
-Two different edge sets differ on at least one pair, so this map is injective. The cardinality of the target is
+Fix a vertex set $V$ of size $N$ with a total ordering on its elements, and let $P_{\mathrm{un}}=\{(u,v)\in V^2:u<v\}$ denote the set of unordered distinct vertex pairs in canonical increasing order, so that $|P_{\mathrm{un}}|=\binom{N}{2}=N(N-1)/2$. Because an active adjacency is irreflexive and asymmetric (**Causal Graph Substrate** <Ref id="1.4.1" label="§1.4.1" />), each pair $(u,v)\in P_{\mathrm{un}}$ realizes exactly one of three mutually exclusive states in $E_t$: absent ($0$), forward $(u,v)\in E_t$ ($1$), or reverse $(v,u)\in E_t$ ($2$). Writing $\sigma_t(u,v)\in\{0,1,2\}$ for this ternary state gives
 
 $$
-|\{0,1\}^{P}|=\prod_{e\in P}2=2^{|P|}=2^{N(N-1)}.
+|P_{\mathrm{un}}|=\binom{N}{2}=\frac{N(N-1)}{2},\qquad
+E_t\longmapsto (\sigma_t(p))_{p\in P_{\mathrm{un}}}\in\{0,1,2\}^{P_{\mathrm{un}}}.
+$$
+
+Two different asymmetric edge sets differ on at least one unordered pair, so this map is injective. The cardinality of the target is
+
+$$
+|\{0,1,2\}^{P_{\mathrm{un}}}|=\prod_{p\in P_{\mathrm{un}}}3=3^{|P_{\mathrm{un}}|}=3^{\binom{N}{2}}.
 $$
 
 **II. Repeated Projection**
 
-For $m=2^{N(N-1)}+1$ observation ticks $t_1<\cdots<t_m$, suppose all adjacencies were distinct. Injectivity would give
+For $m=3^{\binom{N}{2}}+1$ observation ticks $t_1<\cdots<t_m$, suppose all adjacencies were distinct. Injectivity would give
 
 $$
-2^{N(N-1)}+1
+3^{\binom{N}{2}}+1
 =m
 =|\{E_{t_1},\ldots,E_{t_m}\}|
-\le |\{0,1\}^{P}|=2^{N(N-1)},
+\le |\{0,1,2\}^{P_{\mathrm{un}}}|=3^{\binom{N}{2}},
 $$
 
 a contradiction. Hence $E_s=E_t$ for two distinct observation ticks $s<t$.
@@ -2619,9 +2782,9 @@ Q.E.D.
 
 Type-theoretic certification of the adjacency recurrence and ledger separation claims established in **Finite State Recurrence** <Ref id="1.3.7" label="§1.3.7" /> proceeds via the following verification strategy:
 
-1.  **Model:** Loop-free Boolean adjacencies on a fixed finite vertex set, injective binary encodings of off-diagonal pairs, snapshot-ledger pairs, and a concrete three-tick deletion-and-reinsertion sequence represent adjacency recurrence and occurrence identity.
-2.  **Certified Claims:** The module certifies guaranteed adjacency repetition among $2^{N(N-1)}+1$ observations, separation of full snapshot-ledger pairs whenever an intervening record is appended, and the explicit three-tick example separating recurrent adjacency from ledger identity in **Finite State Recurrence** <Ref id="1.3.7.1" label="§1.3.7.1" />.
-3.  **Scope Boundary:** The vertex set cardinality is held fixed and recurrence applies strictly to the loop-free adjacency projection. Dynamical transition probabilities and variable-vertex state spaces remain outside this finite combinatorial certificate.
+1.  **Model:** Irreflexive, asymmetric Boolean adjacencies on a fixed finite vertex set, injective ternary encodings of unordered distinct pairs, snapshot-ledger pairs, and a concrete three-tick deletion-and-reinsertion sequence represent adjacency recurrence and occurrence identity.
+2.  **Certified Claims:** The module certifies guaranteed adjacency repetition among $3^{\binom{N}{2}}+1$ asymmetric observations, separation of full snapshot-ledger pairs whenever an intervening record is appended, and the explicit three-tick example separating recurrent adjacency from ledger identity in **Finite State Recurrence** <Ref id="1.3.7.1" label="§1.3.7.1" />.
+3.  **Scope Boundary:** The vertex set cardinality is held fixed and recurrence applies strictly to the asymmetric loop-free adjacency projection. Dynamical transition probabilities and variable-vertex state spaces remain outside this finite combinatorial certificate.
 
 ```lean
 import QBD.Ch01.L1_3_6_BackwardAccumulation
@@ -2630,12 +2793,20 @@ namespace QBD.Ch01
 
 universe u
 
-/-- More observations than loop-free Boolean adjacencies force a recurrent adjacency. -/
+/-- More observations than asymmetric loop-free adjacencies force a recurrent adjacency. -/
 theorem finite_state_recurrence (N : Nat)
-    (observations : Fin (2 ^ (N * (N - 1)) + 1) → LoopFreeAdjacency N) :
-    ∃ i j, i < j ∧ observations i = observations j :=
-  finite_trajectory_recurrence _ (loopFreeAdjacencyCode N)
-    (@loopFreeAdjacencyCode_injective N) observations
+    (observations : Fin (3 ^ (N * (N - 1) / 2) + 1) → LoopFreeAdjacency N)
+    (asymmetric : ∀ k, AsymmetricAdjacency (observations k)) :
+    ∃ i j, i < j ∧ observations i = observations j := by
+  let encode : {adj : LoopFreeAdjacency N // AsymmetricAdjacency adj} → Fin (3 ^ (N * (N - 1) / 2)) :=
+    fun adj => asymmetricAdjacencyCode N adj.1
+  have encode_inj : ∀ ⦃a b : {adj : LoopFreeAdjacency N // AsymmetricAdjacency adj}⦄,
+      encode a = encode b → a = b := by
+    intro a b h
+    exact Subtype.ext (asymmetricAdjacencyCode_injective a.2 b.2 h)
+  obtain ⟨i, j, hij, hEq⟩ := finite_trajectory_recurrence _ encode encode_inj
+    (fun k => ⟨observations k, asymmetric k⟩)
+  exact ⟨i, j, hij, congrArg Subtype.val hEq⟩
 
 -- A newly recorded occurrence distinguishes even snapshots with equal adjacency.
 /-- Equality of the snapshot-ledger pairs would preserve membership in their second components. -/
@@ -2714,7 +2885,7 @@ end QBD.Ch01
 
 **Verification Summary:**
 
-The machine-checked proofs establish that more than $2^{N(N-1)}$ observations on a fixed finite vertex set force a repeated loop-free directed adjacency, while any intervening appended record distinguishes the corresponding snapshot-ledger pairs, as demonstrated explicitly by the three-tick deletion-and-reinsertion example. Recurrence applies solely to the fixed-vertex adjacency projection and does not constrain dynamical transition laws. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the logical claims of **Finite State Recurrence** <Ref id="1.3.7" label="§1.3.7" />.
+The machine-checked proofs establish that more than $3^{\binom{N}{2}}$ asymmetric observations on a fixed finite vertex set force a repeated directed adjacency, while any intervening appended record distinguishes the corresponding snapshot-ledger pairs, as demonstrated explicitly by the three-tick deletion-and-reinsertion example. Recurrence applies solely to the fixed-vertex adjacency projection and does not constrain dynamical transition laws. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the logical claims of **Finite State Recurrence** <Ref id="1.3.7" label="§1.3.7" />.
 
 ### 1.3.7.3 Commentary: State Recurrence {#1.3.7.3}
 
@@ -4733,212 +4904,19 @@ Q.E.D.
 
 ### 1.5.5.2 Type-Theoretic Validation via Lean 4 Core {#1.5.5.2}
 
-:::note[**Lean 4 Encoding of Relational Vertex Emergence via Degree Updates and Motif Counting**]
+:::note[**Lean 4 Encoding of Relational Vertex Emergence via Degree Updates and Trace Invariance**]
 :::
 
-Type-theoretic certification of the incidence dynamics and motif bounds established in **Relational Vertex Emergence** <Ref id="1.5.5" label="§1.5.5" /> proceeds via the following verification strategy:
+Type-theoretic certification of the incidence dynamics established in **Relational Vertex Emergence** <Ref id="1.5.5" label="§1.5.5" /> proceeds via the following verification strategy:
 
-1.  **Model:** Finite directed Boolean graphs on a fixed ambient vertex type, incoming and outgoing neighbor lists, total incidence degrees, active-vertex predicates, simple two-paths, deduplicated candidate chords, canonical directed triangles, and legal primitive task traces represent vertex subordination and local motif support.
-2.  **Certified Claims:** The module certifies exact degree update identities, active-vertex add and delete membership formulas, ambient vertex invariance, and preservation of causal adjacency across legal primitive traces in **Relational Vertex Emergence** <Ref id="1.5.5.1" label="§1.5.5.1" />, alongside the candidate-chord, canonical-triangle, and snapshot trial-exponent bounds used by **Finite Information Substrate** <Ref id="1.3.5" label="§1.3.5" />.
+1.  **Model:** Finite directed Boolean graphs on a fixed ambient vertex type, incoming and outgoing neighbor lists, total incidence degrees, active-vertex predicates, and legal primitive task traces represent vertex subordination and local incidence updates.
+2.  **Certified Claims:** The module certifies exact degree update identities, active-vertex add and delete membership formulas, ambient vertex invariance, and preservation of causal adjacency across legal primitive traces in **Relational Vertex Emergence** <Ref id="1.5.5.1" label="§1.5.5.1" />.
 3.  **Scope Boundary:** The ambient vertex cardinality is fixed and per-step legality is supplied as an explicit discrete premise. Variable-vertex state spaces and dynamical selection weights remain outside this kinematic Core certificate.
 
 ```lean
 import QBD.Ch01.Defs
 
 namespace QBD.Ch01
-
--- Ordered endpoint pairs of simple two-paths through a given middle vertex.
-def simpleTwoPathsThrough {N : Nat} (G : FinDiGraph N) (w : Fin N) : List (Fin N × Fin N) :=
-  ((inNeighbors G w).flatMap (fun v => (outNeighbors G w).map (fun u => (v, u)))).filter
-    (fun (v, u) => decide (v ≠ w ∧ w ≠ u ∧ v ≠ u))
-
--- Count simple directed two-paths by their unique middle vertex.
-def simpleTwoPathCount {N : Nat} (G : FinDiGraph N) : Nat :=
-  finSum (fun w => (simpleTwoPathsThrough G w).length)
-
--- Project every simple two-path to its ordered return chord and deduplicate the result.
-def candidateChords {N : Nat} (G : FinDiGraph N) : List (Fin N × Fin N) :=
-  ((List.finRange N).flatMap (fun w => (simpleTwoPathsThrough G w).map Prod.swap)).eraseDups
-
--- Count the distinct ordered return chords supported by the graph's simple two-paths.
-def candidateChordCount {N : Nat} (G : FinDiGraph N) : Nat := (candidateChords G).length
-
--- Keep exactly the simple two-paths that start at the least vertex and close into a directed cycle.
-def canonicalTrianglesThrough {N : Nat} (G : FinDiGraph N) (w : Fin N) : List (Fin N × Fin N) :=
-  (simpleTwoPathsThrough G w).filter (fun (v, u) => decide (v < w ∧ v < u) && G (u, v))
-
--- Count each directed triangle by the middle vertex of its least-start rotation.
-def directedTriangleCount {N : Nat} (G : FinDiGraph N) : Nat :=
-  finSum (fun w => (canonicalTrianglesThrough G w).length)
-
--- Pointwise bounds survive summation over a finite list.
-/-- Adding the pointwise inequality at each list element bounds the sum. -/
-private theorem sum_map_le {α : Type} {f g : α → Nat} (bound : ∀ x, f x ≤ g x) (xs : List α) :
-    (xs.map f).sum ≤ (xs.map g).sum := by
-  induction xs with
-  | nil => exact Nat.le_refl _
-  | cons x xs ih => exact Nat.add_le_add (bound x) ih
-
--- Summing a constant once per list element multiplies it by the length.
-/-- Induction adds one copy of the constant for each element. -/
-private theorem sum_map_const {α : Type} (xs : List α) (c : Nat) :
-    (xs.map (fun _ => c)).sum = xs.length * c := by
-  induction xs with
-  | nil => simp
-  | cons x xs ih => simp [ih, Nat.succ_mul, Nat.add_comm]
-
--- The endpoint list contains exactly the simple two-paths through its middle vertex.
-/-- Membership requires the two directed edges and all three pairwise distinctness conditions. -/
-theorem simple_two_path_membership {N : Nat} (G : FinDiGraph N) (v w u : Fin N) :
-    (v, u) ∈ simpleTwoPathsThrough G w ↔
-      G (v, w) = true ∧ G (w, u) = true ∧ v ≠ w ∧ w ≠ u ∧ v ≠ u := by
-  simp only [simpleTwoPathsThrough, List.mem_filter, List.mem_flatMap, List.mem_map,
-    inNeighbors, outNeighbors, List.mem_finRange, true_and, Prod.mk.injEq, decide_eq_true_eq]
-  constructor
-  · rintro ⟨⟨source, incoming, target, outgoing, rfl, rfl⟩, distinct⟩
-    exact ⟨incoming, outgoing, distinct⟩
-  · rintro ⟨incoming, outgoing, distinct⟩
-    exact ⟨⟨v, incoming, u, outgoing, rfl, rfl⟩, distinct⟩
-
--- Pairing distinct entries from two lists enumerates each ordered pair once.
-/-- Each row is duplicate-free by distinct right entries, and different rows have different left entries. -/
-private theorem paired_neighbors_nodup {α : Type} {xs ys : List α}
-    (left : xs.Nodup) (right : ys.Nodup) :
-    (xs.flatMap (fun x => ys.map (fun y => (x, y)))).Nodup := by
-  induction xs with
-  | nil => exact List.nodup_nil
-  | cons x xs ih =>
-    obtain ⟨fresh, rest⟩ := List.nodup_cons.1 left
-    rw [List.flatMap_cons, List.nodup_append]
-    refine ⟨?_, ih rest, ?_⟩
-    · exact List.Pairwise.map (fun y => (x, y)) (fun _ _ different eq => different (congrArg Prod.snd eq)) right
-    · intro first inRow second inRest equal
-      subst second
-      obtain ⟨y, _, firstPair⟩ := List.mem_map.1 inRow
-      obtain ⟨z, inOtherRow, inOtherMap⟩ := List.mem_flatMap.1 inRest
-      obtain ⟨q, _, otherPair⟩ := List.mem_map.1 inOtherMap
-      have same : x = z := congrArg Prod.fst (firstPair.trans otherPair.symm)
-      exact fresh (same.symm ▸ inOtherRow)
-
--- Each simple two-path is counted once in its middle-vertex list.
-/-- Filtering the duplicate-free list of incoming and outgoing neighbor pairs preserves distinctness. -/
-theorem simple_two_path_nodup {N : Nat} (G : FinDiGraph N) (w : Fin N) :
-    (simpleTwoPathsThrough G w).Nodup := by
-  unfold simpleTwoPathsThrough
-  exact (paired_neighbors_nodup ((List.nodup_finRange N).filter _) ((List.nodup_finRange N).filter _)).filter _
-
--- Deduplication preserves distinct entries and never increases length.
-/-- Retain the head and remove all its copies from the tail before continuing. -/
-private theorem eraseDups_distinct_and_shorter {α : Type} [BEq α] [LawfulBEq α] (xs : List α) :
-    xs.eraseDups.Nodup ∧ xs.eraseDups.length ≤ xs.length := by
-  induction size : xs.length using Nat.strongRecOn generalizing xs with
-  | ind n ih =>
-    rw [← size]
-    cases xs with
-    | nil => exact ⟨List.nodup_nil, Nat.le_refl _⟩
-    | cons x tail =>
-      let remaining := tail.filter (fun y => !y == x)
-      have lengthBound : remaining.length ≤ tail.length := List.length_filter_le _ _
-      have decreases : remaining.length < n := size ▸ Nat.lt_succ_of_le lengthBound
-      obtain ⟨distinct, shorter⟩ := ih remaining.length decreases remaining rfl
-      rw [List.eraseDups_cons, List.nodup_cons]
-      refine ⟨⟨?_, distinct⟩, Nat.succ_le_succ (Nat.le_trans shorter lengthBound)⟩
-      intro member
-      have kept := (List.mem_filter.1 (List.mem_eraseDups.1 member)).2
-      simp at kept
-
--- The candidate list contains every supported ordered return chord exactly once.
-/-- Projection sends `(v, w, u)` to `(u, v)` and deduplication retains its membership. -/
-theorem candidate_chords_spec {N : Nat} (G : FinDiGraph N) :
-    (candidateChords G).Nodup ∧ ∀ u v, (u, v) ∈ candidateChords G ↔
-      ∃ w, (v, u) ∈ simpleTwoPathsThrough G w := by
-  refine ⟨(eraseDups_distinct_and_shorter _).1, ?_⟩
-  intro u v
-  simp only [candidateChords, List.mem_eraseDups, List.mem_flatMap, List.mem_finRange,
-    true_and, List.mem_map]
-  constructor
-  · rintro ⟨w, ⟨v', u'⟩, path, equal⟩
-    obtain ⟨rfl, rfl⟩ := Prod.mk.injEq .. |>.mp equal
-    exact ⟨w, path⟩
-  · rintro ⟨w, path⟩
-    exact ⟨w, (v, u), path, rfl⟩
-
--- The number of distinct supported chords is bounded by the simple two-path count.
-/-- The projection produces one list entry per path, and deduplication can only reduce its length. -/
-theorem candidate_chord_count_le_two_paths {N : Nat} (G : FinDiGraph N) :
-    candidateChordCount G ≤ simpleTwoPathCount G := by
-  unfold candidateChordCount candidateChords simpleTwoPathCount finSum
-  refine Nat.le_trans (eraseDups_distinct_and_shorter _).2 ?_
-  rw [List.length_flatMap]
-  simp only [List.length_map]
-  exact Nat.le_refl _
-
--- The triangle list at a middle vertex contains exactly the canonical directed cycles through it.
-/-- Closing the path supplies the third edge. The strictly least start selects one rotation
-    per cycle, and each selected path occurs once in its middle-vertex list. -/
-theorem canonical_triangles_spec {N : Nat} (G : FinDiGraph N) (w : Fin N) :
-    (canonicalTrianglesThrough G w).Nodup ∧ ∀ v u, (v, u) ∈ canonicalTrianglesThrough G w ↔
-      G (v, w) = true ∧ G (w, u) = true ∧ G (u, v) = true ∧ v < w ∧ v < u ∧ w ≠ u := by
-  refine ⟨(simple_two_path_nodup G w).filter _, ?_⟩
-  intro v u
-  simp only [canonicalTrianglesThrough, List.mem_filter, simple_two_path_membership,
-    Bool.and_eq_true, decide_eq_true_eq]
-  constructor
-  · rintro ⟨⟨first, second, _, middleNe, _⟩, ⟨least, closes⟩⟩
-    exact ⟨first, second, closes, least.1, least.2, middleNe⟩
-  · rintro ⟨first, second, closes, beforeMiddle, beforeLast, middleNe⟩
-    exact ⟨⟨first, second, fun eq => (Nat.ne_of_lt beforeMiddle) (congrArg Fin.val eq),
-      middleNe, fun eq => (Nat.ne_of_lt beforeLast) (congrArg Fin.val eq)⟩,
-      ⟨⟨beforeMiddle, beforeLast⟩, closes⟩⟩
-
--- The number of canonical directed triangles is bounded by the simple two-path count.
-/-- At each middle vertex, the triangle list is a filter of the simple two-path list. -/
-theorem directed_triangle_count_le_two_paths {N : Nat} (G : FinDiGraph N) :
-    directedTriangleCount G ≤ simpleTwoPathCount G :=
-  sum_map_le (fun _ => List.length_filter_le _ _) _
-
--- Count the full neighbor-pair list for one middle vertex.
-/-- Each incoming neighbor gives a row with exactly one pair per outgoing neighbor. -/
-private theorem two_path_count_at_le_degree_product {N : Nat} (G : FinDiGraph N) (w : Fin N) :
-    (simpleTwoPathsThrough G w).length ≤ d_in G w * d_out G w := by
-  unfold simpleTwoPathsThrough
-  refine Nat.le_trans (List.length_filter_le _ _) ?_
-  rw [List.length_flatMap]
-  simpa only [List.length_map, d_in, d_out, sum_map_const] using
-    (Nat.le_refl ((inNeighbors G w).length * (outNeighbors G w).length))
-
--- Count simple two-paths by the degree product and the uniform degree bound.
-/-- Each middle vertex contributes at most its incoming times outgoing degree, which is at most `Δ²`. -/
-theorem two_path_count_bound {N : Nat} (G : FinDiGraph N) (Δ : Nat)
-    (degreeBound : ∀ w, d_in G w ≤ Δ ∧ d_out G w ≤ Δ) :
-    simpleTwoPathCount G ≤ finSum (fun w => d_in G w * d_out G w) ∧
-      finSum (fun w => d_in G w * d_out G w) ≤ N * Δ ^ 2 := by
-  refine ⟨sum_map_le (two_path_count_at_le_degree_product G) _, ?_⟩
-  have pointwise (w : Fin N) : d_in G w * d_out G w ≤ Δ ^ 2 := by
-    rw [Nat.pow_succ, Nat.pow_one]
-    exact Nat.mul_le_mul (degreeBound w).1 (degreeBound w).2
-  have total := sum_map_le pointwise (List.finRange N)
-  simpa only [finSum, sum_map_const, List.length_finRange] using total
-
--- The snapshot exponent is bounded by three times the uniform path-count bound.
-/-- At most one return chord and at most one triangle per supporting path yield `A + 2C ≤ 3NΔ²`. -/
-theorem trial_exponent_bound {N : Nat} (G : FinDiGraph N) (Δ A C : Nat)
-    (degreeBound : ∀ w, d_in G w ≤ Δ ∧ d_out G w ≤ Δ)
-    (additions : A ≤ simpleTwoPathCount G) (deletions : C ≤ simpleTwoPathCount G) :
-    A + 2 * C ≤ 3 * Δ ^ 2 * N := by
-  obtain ⟨paths, products⟩ := two_path_count_bound G Δ degreeBound
-  have count := Nat.le_trans paths products
-  rw [Nat.mul_assoc, Nat.mul_comm (Δ ^ 2) N]
-  omega
-
--- The concrete graph-derived trial exponent requires only the uniform degree bound.
-/-- Distinct supported return chords and canonical directed triangles are both bounded by
-    the same simple two-path count, so the snapshot exponent bound applies directly. -/
-theorem graph_trial_exponent_bound {N : Nat} (G : FinDiGraph N) (Δ : Nat)
-    (degreeBound : ∀ w, d_in G w ≤ Δ ∧ d_out G w ≤ Δ) :
-    candidateChordCount G + 2 * directedTriangleCount G ≤ 3 * Δ ^ 2 * N :=
-  trial_exponent_bound G Δ (candidateChordCount G) (directedTriangleCount G) degreeBound
-    (candidate_chord_count_le_two_paths G) (directed_triangle_count_le_two_paths G)
 
 -- The ambient vertex set in its canonical order, including isolated vertices.
 def ambientVertices {N : Nat} (_G : FinDiGraph N) : List (Fin N) := List.finRange N
@@ -5178,16 +5156,13 @@ theorem vacuum_trace_preserves_causality {N : Nat} (G : FinDiGraph N) (tasks : L
 
 end QBD.Ch01
 
-#print axioms QBD.Ch01.graph_trial_exponent_bound
-#print axioms QBD.Ch01.candidate_chords_spec
-#print axioms QBD.Ch01.canonical_triangles_spec
 #print axioms QBD.Ch01.ambient_vertex_set_invariant
 #print axioms QBD.Ch01.vacuum_trace_preserves_causality
 ```
 
 **Verification Summary:**
 
-The machine-checked proofs confirm that elementary edge additions and deletions preserve the ambient vertex enumeration, update incoming, outgoing, and total degrees by exact unit increments, govern active-vertex membership solely through edge incidence, preserve irreflexive asymmetric adjacency across legal traces, and bound candidate chords and canonical triangles by the simple two-path count. Variable-vertex extensions and dynamical weighting remain outside this fixed-ambient kinematic module. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the logical claims of **Relational Vertex Emergence** <Ref id="1.5.5" label="§1.5.5" />.
+The machine-checked proofs confirm that elementary edge additions and deletions preserve the ambient vertex enumeration, update incoming, outgoing, and total degrees by exact unit increments, govern active-vertex membership solely through edge incidence, and preserve irreflexive asymmetric adjacency across legal traces. Variable-vertex extensions and dynamical weighting remain outside this fixed-ambient kinematic module. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the logical claims of **Relational Vertex Emergence** <Ref id="1.5.5" label="§1.5.5" />.
 
 ### 1.5.5.3 Commentary: Ontological Minimality {#1.5.5.3}
 
@@ -5578,7 +5553,7 @@ The *substance* of reality is now established, but its *laws* remain unwritten. 
 | $\Gamma$ | A set of premises | [§1.1.2](/monograph/rules/ontology/1.1/#1.1.2) |
 | $\theta$ | A derived theorem | [§1.1.2](/monograph/rules/ontology/1.1/#1.1.2) |
 | $\mathfrak{F}$ | A consistent, effectively axiomatized first-order theory extending Robinson arithmetic | [§1.1.3](/monograph/rules/ontology/1.1/#1.1.3) |
-| $\mathcal{G}_{\mathrm{G\ddot{o}del}}$ | The Gödel sentence (true but unprovable in $\mathfrak{F}$) | [§1.1.3](/monograph/rules/ontology/1.1/#1.1.3) |
+| $\mathcal{G}_{\mathrm{G\ddot{o}del}}$ | The Gödel sentence (true in the standard model of arithmetic, yet unprovable in $\mathfrak{F}$) | [§1.1.3](/monograph/rules/ontology/1.1/#1.1.3) |
 | $Con(\mathfrak{F})$ | The consistency statement of system $\mathfrak{F}$ | [§1.1.3](/monograph/rules/ontology/1.1/#1.1.3) |
 | $\perp$ | Logical contradiction | [§1.1.6](/monograph/rules/ontology/1.1/#1.1.6) |
 | $\text{DAG}$ | Directed Acyclic Graph (relational foundation of causal order) | [§1.2.1](/monograph/rules/ontology/1.2/#1.2.1) |
@@ -5589,7 +5564,7 @@ The *substance* of reality is now established, but its *laws* remain unwritten. 
 | $v_0 = v_k$ | Cycle boundary closure condition for sequence length $k \ge 1$ | [§1.2.6](/monograph/rules/ontology/1.2/#1.2.6) |
 | $(u,v),(v,u)$ | 2-Cycle (minimal unit of reciprocal causality and feedback) | [§1.2.7](/monograph/rules/ontology/1.2/#1.2.7) |
 | $(A,B,C)$ | 3-Cycle (minimal closed loop enclosing elementary spatial area) | [§1.2.8](/monograph/rules/ontology/1.2/#1.2.8) |
-| $(t_L, t_{\text{phys}})$ | Dual Time Architecture (logical clock and emergent duration) | [§1.3.1](/monograph/rules/ontology/1.3/#1.3.1) |
+| $(t_{phys}, t_L)$ | Dual Time Architecture (emergent duration and logical clock) | [§1.3.1](/monograph/rules/ontology/1.3/#1.3.1) |
 | $t_{phys}$ | Physical Time (emergent metric time) | [§1.3.2](/monograph/rules/ontology/1.3/#1.3.2) |
 | $\pi_{\mathrm{path}}$ | Directed causal path $(v_0, v_1, \dots, v_k)$ | [§1.3.2](/monograph/rules/ontology/1.3/#1.3.2) |
 | $\tau(\pi_{\mathrm{path}})$ | Emergent physical proper duration functional along path $\pi_{\mathrm{path}}$ | [§1.3.2](/monograph/rules/ontology/1.3/#1.3.2) |
@@ -5602,7 +5577,7 @@ The *substance* of reality is now established, but its *laws* remain unwritten. 
 | $A_t$ | Number of binary addition trials at tick $t$ | [§1.3.5](/monograph/rules/ontology/1.3/#1.3.5) |
 | $C_t$ | Number of old triangles with deletion trials at tick $t$ | [§1.3.5](/monograph/rules/ontology/1.3/#1.3.5) |
 | $T$ | Discrete tick horizon in asymptotic entropy bounds | [§1.3.5](/monograph/rules/ontology/1.3/#1.3.5) |
-| $\mathcal{O}(\cdot)$ | Big O notation (asymptotic growth) | [§1.3.5](/monograph/rules/ontology/1.3/#1.3.5) |
+| $O(\cdot)$ | Big O notation (asymptotic growth) | [§1.3.5](/monograph/rules/ontology/1.3/#1.3.5) |
 | $\Xi_t$ | Realized list of local update choices at tick $t$ | [§1.3.5.1](/monograph/rules/ontology/1.3/#1.3.5.1) |
 | $H_S$ | Shannon entropy in bits | [§1.3.5.1](/monograph/rules/ontology/1.3/#1.3.5.1) |
 | $P_2(G_t)$ | Count of supporting directed 2-paths in snapshot $G_t$ | [§1.3.5.1](/monograph/rules/ontology/1.3/#1.3.5.1) |
@@ -6096,7 +6071,7 @@ end QBD.Ch02
 
 **Verification Summary:**
 
-The machine-checked proofs establish that every simple directed path avoids self-loops, so pruning all diagonal loops preserves both simple-path membership and finite selected path counts exactly. Real-valued Shannon entropy invariance for self-loop excision is established separately in the Chapter 1 Mathlib certificate. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the counting claims of **Thermodynamic Nullity** <Ref id="2.2.3" label="§2.2.3" />.
+The machine-checked proofs establish that every simple directed path avoids self-loops, so pruning all diagonal loops preserves both simple-path membership and finite selected path counts exactly. Real-valued Shannon entropy invariance for self-loop excision is certified separately in the companion Mathlib module (`QBDMathlib.Ch02.L2_2_3_ThermodynamicNullity`). The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the counting claims of **Thermodynamic Nullity** <Ref id="2.2.3" label="§2.2.3" />.
 
 ### 2.2.3.3 Commentary: Entropic Barrenness {#2.2.3.3}
 
@@ -8367,7 +8342,7 @@ The finite edge budget establishes descent between the initial and terminal benc
 :::info[**Sequential Constructor Diamond via Order Independence of Two Overlapping Sequential Additions**]
 :::
 
-Let the four endpoints $v,w,u,x$ be distinct with $(v,x)\notin E$, both paths $v\to w\to u$ and $w\to u\to x$ pass PUC and the bounded reverse-witness guard, and the chord heights dominate old outgoing heights at their respective targets. Then both candidate admissions are preserved in either sequential order and the final active timestamped graph is the same.
+Let the four endpoints $v,w,u,x$ be distinct, both paths $v\to w\to u$ and $w\to u\to x$ pass PUC and the bounded reverse-witness guard, and the chord heights dominate old outgoing heights at their respective targets. Then both candidate admissions are preserved in either sequential order and the final active timestamped graph is the same.
 
 ### 2.4.6.1 Proof: Sequential Constructor Diamond {#2.4.6.1}
 
@@ -8566,7 +8541,7 @@ private theorem admission_after_insert [DecidableEq V] (G : RelTimestampedGraph 
 /-- Inserting either candidate preserves the other's PUC, both endpoint exclusions,
 incoming heights, and bounded guard. The two completed orders have the same union and heights. -/
 theorem sequential_constructor_diamond [DecidableEq V] (G : RelTimestampedGraph V)
-    (v w u x : V) (distinct : FourDistinct v w u x) (_noCross : ¬ G.edges (v, x))
+    (v w u x : V) (distinct : FourDistinct v w u x)
     (cutoff h₁ h₂ : Nat)
     (first : AdmissibleChord G cutoff v w u h₁)
     (second : AdmissibleChord G cutoff w u x h₂)
@@ -9092,7 +9067,7 @@ print(df.to_markdown(index=False))
 |                 12 |        12 |         3 |            15 |
 
 **Conclusion:**
-The tabulated data establishes a linear correlation between the initial cycle length $k$ and the addition count ($Ops_{add} = k$). The deletion count stabilizes at a constant value ($Ops_{del} = 3$) for all topologies with $k \ge 7$. This finite scaling confirms that the algorithmic reduction complexity is proportional to the defect size $O(k)$, validating the termination logic of the proof.
+The tabulated data establishes an exact linear addition count ($Ops_{add} = k$) across $k \in [4, 12]$. Under this deterministic NetworkX cycle-enumeration schedule, the deletion count plateaus at $Ops_{del} = 3$ for $k \in [7, 12]$, well within the schedule-independent $2\cdot k$ upper bound of **General Cycle Decomposition** <Ref id="2.4.1" label="§2.4.1" /> and confirming linear $O(k)$ benchmark scaling.
 
 ---
 
@@ -11716,7 +11691,7 @@ This proven insufficiency imposes a double mandate that drives the final section
 
 The enforcement of global acyclicity presents a computational paradox because a local agent within the graph cannot instantaneously perceive the topology of the entire universe to prevent the formation of a large loop. We require a mechanism to enforce acyclicity across the entire graph without resorting to exhaustive global scans that would require infinite computational energy at every step. It is physically impossible for a local agent to perceive the global topology instantly yet the consistency of the timeline depends upon preventing circular paths that may span the entire universe. We are faced with the challenge of imposing a global law using only local resources.
 
-Relying on post-hoc correction proves thermodynamically untenable because it requires the system to wait for a paradox to form before expending infinite energy to resolve it. This wait-and-fix approach violates the finiteness of resources and leaves the universe constantly on the brink of logical collapse and energetic divergence. A reality that must constantly rewind time to fix its own errors is not a stable physical system but a failed simulation so we must find a way to prevent these errors from occurring in the first place without requiring omniscience. The cost of fixing a broken timeline exceeds the energy available in the universe.
+Relying on post-hoc correction proves thermodynamically untenable because it forces the system to wait for a macroscopic paradox to form before paying a steep, global energetic bill to unwind it. This wait-and-fix approach violates the finiteness of resources and leaves the universe constantly on the brink of logical collapse and energetic divergence. A reality that must constantly rewind time to fix its own errors is not a stable physical system but a failed simulation so we must find a way to prevent these errors from occurring in the first place without requiring omniscience. The cost of fixing a broken timeline exceeds the energy available in the universe.
 
 We solve this by implementing a preemptive local enforcement mechanism that approximates global consistency through logarithmic-depth probes to filter out potential violations before they manifest. Bounding the error probability exponentially allows us to design a system that is robust by default and utilizes the thermodynamics of the rewrite rule to ensure that the present advances as a coherent wavefront. This statistical enforcement aligns the computational limits of the graph with the physical requirements of causality and ensures that the arrow of time is protected by the laws of probability rather than an impossible requirement for global knowledge.
 
@@ -13546,7 +13521,7 @@ theorem sequential_diamond_acyclic [DecidableEq V] {G : RelTimestampedGraph V} {
   let forward := insertChord (insertChord G (u, v) h₁) (x, w) h₂
   let backward := insertChord (insertChord G (x, w) h₂) (u, v) h₁
   obtain ⟨_, _, _, _, _, _, edges, sameEdges, sameHeight⟩ :=
-    sequential_constructor_diamond G v w u x distinct noBypass cutoff h₁ h₂ first second dominates₁ dominates₂
+    sequential_constructor_diamond G v w u x distinct cutoff h₁ h₂ first second dominates₁ dominates₂
   have chordNe : (u, v) ≠ (x, w) := fun same => distinct.ux (congrArg Prod.fst same)
   have merge : BatchMerge G forward (TwoChords v w u x) := by
     refine ⟨fun e => Iff.of_eq (congrFun edges e), ?_, ?_⟩
@@ -17855,12 +17830,12 @@ The machine-checked proofs verify the finite tree skeleton census, exact automor
 
 ### 3.2.11.5 Commentary: Quantitative Bounds {#3.2.11.5}
 
-:::info[**Complexity Scaling Limits of Classical Simulation in Variational Searches**]
+:::info[**Weight Sensitivity and Finite-Size Scope of the Trivalent Score Gap**]
 :::
 
-In the comparison above, the crossover $\lambda_*$ gives the symmetry weight at which the balanced fragment and the caterpillar tie (**Quantitative Supremacy** <Ref id="3.2.11.1" label="§3.2.11.1" />). Quantitative supremacy bounds represent the physical and computational limits of classical graph simulation. Beyond these threshold bounds, the exponential growth of relational graph complexity demands a full quantum mechanical description. As the vertex count increases across the network, the combinatorial space of admissible graph configurations grows exponentially, rendering deterministic classical search algorithms fundamentally intractable.
+In the comparison above, the crossover $\lambda_* \approx 0.1951$ marks the exact symmetry weight at which the balanced Bethe fragment and the linear caterpillar tie (**Quantitative Supremacy** <Ref id="3.2.11.1" label="§3.2.11.1" />). Although the caterpillar carries higher orbit-partition entropy ($H_S \approx 1.9219$ versus $1.2955$) because its four distinct vertex orbits spread weight more broadly than the balanced fragment's three orbits, the balanced fragment's sixfold larger automorphism group ($\lvert\operatorname{Aut}\rvert = 48$ versus $8$) dominates the affine score difference, creating a strictly positive margin $\Delta\mathcal{O}(\lambda) > 3/5$ across the entire balanced weighting band $\lambda \in [0.4, 0.6]$.
 
-This computational boundary signals the emergence of non-trivial quantum behavior within the pre-geometric vacuum state. When classical graph enumeration breaks down under exponential complexity, the state of the universe must be described by a quantum superposition over structural states rather than a single classical graph. Quantitative supremacy marks the critical transition from classical topological search to genuine quantum vacuum dynamics across the relational network.
+Because this census exhaustively classifies the two non-isomorphic trivalent trees at $N = 10$, the score gap establishes finite-size variational dominance inside that explicitly restricted class rather than an asymptotic proof for arbitrary vertex counts or unconstrained graphs. Extending the comparison to deeper fragments relies on the regular branching and leaf-fraction scaling established in **Extensive Leaf Boundary of Bethe Fragments** <Ref id="3.2.14" label="§3.2.14" />, which governs how interior and boundary vertices grow with depth.
 
 ---
 
@@ -19499,10 +19474,24 @@ theorem scheduler_prefix_budget (p : Rat) (positive : 0 ≤ p) (subcritical : 2 
   rw [Ch02.rational_sum_mul] at counted
   exact Rat.add_le_add_left.mpr (Rat.le_trans counted weighted)
 
+/-- Matching the §3.3.7.1 indexing from length 1 (`j = 0`): summing `3 * (2*p)^j` is bounded by `3 / (1 - 2*p)`. -/
+theorem scheduler_prefix_sum_bound (p : Rat) (positive : 0 ≤ p) (subcritical : 2 * p < 1)
+    (terms : Nat) (mass : Nat → Rat)
+    (perLength : ∀ j, j < terms → mass j ≤ 3 * (2 * p) ^ j) :
+    Ch02.rationalPrefixSum mass terms ≤ 3 * (1 / (1 - 2 * p)) := by
+  have qNonnegative : 0 ≤ 2 * p := Rat.mul_nonneg (by decide) positive
+  have tail := Ch02.finite_geometric_tail (2 * p) qNonnegative subcritical 0 terms
+  simp only [Nat.zero_add, Rat.pow_zero] at tail
+  have weighted := Rat.mul_le_mul_of_nonneg_left tail (by decide : (0 : Rat) ≤ 3)
+  have counted := Ch02.rational_sum_mono perLength
+  rw [Ch02.rational_sum_mul] at counted
+  exact Rat.le_trans counted weighted
+
 end QBD.Ch03
 
 #print axioms QBD.Ch03.greedy_unit_operation_bound
 #print axioms QBD.Ch03.scheduler_prefix_budget
+#print axioms QBD.Ch03.scheduler_prefix_sum_bound
 ```
 
 **Verification Summary:**
@@ -20673,9 +20662,9 @@ Verification of the finite local descendant survival estimate (**Seeded Geometro
 The old triangle contributes incidence one at $u$, $r$, and $w_1$ and zero at $w_2,w_3$. Thus each addition stress is $s_{\mathrm{add}}=1+1+0=2$, and the deletion stress is $1+1+1-1=2$. Substituting these stresses into the snapshot weights (**Evolution Operator** <Ref id="4.6.1" label="§4.6.1" />) gives
 
 $$
-p=e^{-\mu(1+1+0)}=e^{-2\mu},\qquad
-q=\min\left(1,\tfrac12\bigl(1+\lambda(1+1+1-1)\bigr)e^{-\mu(1+1+1-1)}\right)
-=\min\left(1,\tfrac12(1+2\lambda)e^{-2\mu}\right).
+p=e^{-\mu_0(1+1+0)}=e^{-2\mu_0},\qquad
+q=\min\left(1,\tfrac12\bigl(1+\lambda_0(1+1+1-1)\bigr)e^{-\mu_0(1+1+1-1)}\right)
+=\min\left(1,\tfrac12(1+2\lambda_0)e^{-2\mu_0}\right).
 $$
 
 ```python
@@ -20847,7 +20836,7 @@ The term generalized stabilizer formulation names this diagonal constraint descr
 
 ### 3.5.2 Theorem: Stabilizer Isomorphism {#3.5.2}
 
-:::info[**Isomorphism between Quantum Braid Dynamics and Stabilizer Quantum Error Correction established by Operator Mapping**]
+:::info[**Isometric Embedding of Admissible Graph Configurations into the Diagonal Codespace via Operator Mapping**]
 :::
 
 Let $F$ be a fixed locality mask and let $\Omega_F$ be the labeled adjacency configurations satisfying the hard occupancy projections. Then the adjacency map is a bijection from $\Omega_F$ onto the valid computational basis states and extends to a linear isometric isomorphism $\ell^2(\Omega_F)\cong\mathcal C_F$ (**Generalized Stabilizer Formulation** <Ref id="3.5.1" label="§3.5.1" />).
@@ -20857,7 +20846,7 @@ Let $F$ be a fixed locality mask and let $\Omega_F$ be the labeled adjacency con
 :::tip[**Structure of the Stabilizer Isomorphism Argument via Hilbert Embedding, Projector Filtering, Syndrome Extraction, and Codeword Synthesis**]
 :::
 
-The proof proceeds via Direct Construction, establishing a rigorous algebraic mapping that binds the configurations of Quantum Braid Dynamics to a stabilizer quantum error-correcting code.
+The proof proceeds via Direct Construction, establishing an explicit algebraic bijection and linear isometry embedding the admissible adjacency configurations of Quantum Braid Dynamics into the diagonal constraint subspace.
 
 ```text
 • 3.5.2 Theorem Stabilizer Isomorphism  [by construction]
@@ -21239,7 +21228,7 @@ for i in range(16):
         "State ψ⟩": f"{binary}⟩",
         "Excitations": excitations,
         "Parity": parity,
-        "Eigenvalue λ": int(eigenvalue),
+        "Eigenvalue": int(eigenvalue),
     })
 
 # Render as aligned Markdown table
@@ -21249,7 +21238,7 @@ print(df.to_markdown(index=False, tablefmt="github"))
 
 **Simulation Results:**
 
-| State ψ⟩   |   Excitations | Parity   |   Eigenvalue λ |
+| State ψ⟩   |   Excitations | Parity   |   Eigenvalue |
 |------------|---------------|----------|----------------|
 | 0000⟩      |             0 | Even     |              1 |
 | 0001⟩      |             1 | Odd      |             -1 |
@@ -21271,7 +21260,7 @@ print(df.to_markdown(index=False, tablefmt="github"))
 **Conclusion:**
 The simulation output confirms the fundamental operation of the stabilizer code. States with an even number of occupied edges (e.g., `|0000>`, `|0011>`, `|1111>`) consistently yield the $+1$ eigenvalue, identifying them as members of the valid code subspace $\mathcal{C}$. Conversely, states with an odd number of occupied edges (e.g., `|0001>`, `|0111>`) yield the $-1$ eigenvalue, flagging them as error states.
 
-This parity check provides the mechanism for **Error Detection**. A local rewrite operation corresponds to a Pauli-X bit flip. A single bit flip (e.g., `|0000>` $\to$ `|1000>`) transitions the system from a $+1$ eigenstate to a $-1$ eigenstate. This spectral gap allows the vacuum to detect topological violations (such as open strings or forbidden 2-cycles) purely through the measurement of local operators, without requiring global knowledge of the graph state. The set of valid states forms the kernel of the error syndrome, ensuring that the physical vacuum is a protected topological phase.
+This parity check provides the mechanism for **Error Detection**. A local rewrite operation corresponds to a Pauli-X bit flip. A single bit flip (e.g., `|0000>` $\to$ `|1000>`) transitions the system from a $+1$ eigenstate to a $-1$ eigenstate. This eigenvalue separation allows local parity operators to flag odd-occupancy configurations directly on the computational basis without global graph inspection. Within this diagonal occupancy model, valid configurations form the $+1$ eigenspace of the check operator; full quantum error correction or a gapped topological phase requires additional non-commuting structure beyond Chapter 3's kinematic embedding.
 
 ### 3.5.4.3 Type-Theoretic Validation via Lean 4 Core {#3.5.4.3}
 
@@ -21425,117 +21414,98 @@ Q.E.D.
 
 ### 3.5.5.2 Calculation: Qubit Syndrome Table {#3.5.5.2}
 
-:::note[**Computational Generation of the Syndrome Table for 5 and 7-Qubit Code via Algebraic Simulation**]
+:::note[**Computational Verification of Triplet $\mathbb{F}_2$ Syndrome Inversion and Diagonal Channel Detection via Algebraic Simulation**]
 :::
 
-Algorithmic generation of the diagnostic lookup tables established by **Syndrome Classification for Triplets** <Ref id="3.5.5.1" label="§3.5.5.1" /> is based on the following protocols:
+Algorithmic verification of the diagnostic lookup tables established by **Syndrome Classification for Triplets** <Ref id="3.5.5.1" label="§3.5.5.1" /> is based on the following protocols:
 
-1.  **Commutation Logic:** A procedure is defined to test the commutation relations between Pauli error operators ($X, Y, Z$) and the stabilizer generators, conforming to the **Generalized Stabilizer Formulation** <Ref id="3.5.1" label="§3.5.1" />. Anti-commutation indicates error detection <Cite id="A.42" label="(Gottesman, 1997)" />.
-2.  **Syndrome Mapping:** The simulation iterates through all single-qubit error channels for both the 5-qubit perfect code and the 7-qubit Steane code <Cite id="A.59" label="(Laflamme et al., 1996)" /> <Cite id="A.99" label="(Steane, 1996)" />. For each error, it generates a syndrome bitstring based on the anti-commutation pattern.
-3.  **Injectivity Check:** The resulting table is aggregated to verify that every distinct single-qubit error maps to a unique syndrome signature, confirming the code's ability to uniquely identify local faults.
+1.  **$\mathbb{F}_2$ Syndrome & Inversion Check:** Across all 8 triad occupancy states $|x_1 x_2 x_3\rangle \in (\mathbb{C}^2)^{\otimes 3}$, the script computes the pair-check bits $(s_1, s_2, s_3)$ and volume bit $t$, asserting even parity ($s_1 \oplus s_2 \oplus s_3 = 0$), complement degeneracy ($x$ vs. $x \oplus 111$), and exact recovery via $(t \oplus s_2, t \oplus s_3, t \oplus s_1) = (x_1, x_2, x_3)$.
+2.  **Diagonal Channel Commutation:** For QBD's commuting $Z$-diagonal check set $(S_1, S_2, S_3, V) = (\mathrm{ZZI}, \mathrm{IZZ}, \mathrm{ZIZ}, \mathrm{ZZZ})$, the script computes the anti-commutation syndrome delta for all single-edge Pauli operators ($X, Y, Z$) on edges $e_1, e_2, e_3$.
+3.  **Localization vs. Phase-Insensitivity:** The channel table confirms that every single-edge occupancy flip ($X_i$) produces a unique non-zero syndrome delta, whereas diagonal phase operators ($Z_i$) commute with every check (`0000`), matching the diagonal diagnostic scope of **Generalized Stabilizer Formulation** <Ref id="3.5.1" label="§3.5.1" />.
 
 ```python
 import pandas as pd
 
+# 1. F2 Syndrome Classification & Explicit Inverse across all 8 triad states
+rows = []
+for i in range(8):
+    x1, x2, x3 = (i >> 2) & 1, (i >> 1) & 1, i & 1
+    s1, s2, s3 = x1 ^ x2, x2 ^ x3, x3 ^ x1
+    t = x1 ^ x2 ^ x3
+    assert (s1 ^ s2 ^ s3) == 0, "Even parity violated"
+    inv = (t ^ s2, t ^ s3, t ^ s1)
+    assert inv == (x1, x2, x3), "Inverse failed"
+    rows.append({
+        "State |x1x2x3>": f"|{x1}{x2}{x3}>",
+        "Pair (s1,s2,s3)": f"{s1}{s2}{s3}",
+        "Vol t": t,
+        "Inverse (t^s2,t^s3,t^s1)": f"{inv[0]}{inv[1]}{inv[2]}",
+        "Complement": f"|{x1^1}{x2^1}{x3^1}>",
+    })
+
+print("Triplet F2 Syndrome & Inversion Table")
+print(pd.DataFrame(rows).to_markdown(index=False, tablefmt="github"))
+print()
+
+# 2. Single-edge Pauli channel detection against diagonal checks (S1, S2, S3, V)
+checks = ["ZZI", "IZZ", "ZIZ", "ZZZ"]
+
 def commutes(p1: str, p2: str) -> bool:
-    """Return True if two Pauli strings commute (even number of anti-commuting sites)."""
-    anti_count = 0
-    for a, b in zip(p1, p2):
-        if a in 'XYZ' and b in 'XYZ' and a != b:
-            anti_count += 1
-    return anti_count % 2 == 0
+    return sum(a in "XYZ" and b in "XYZ" and a != b for a, b in zip(p1, p2)) % 2 == 0
 
-def syndrome(error: str, stabilizers: list[str]) -> str:
-    """Compute syndrome bitstring for a given error under the stabilizer set."""
-    return ''.join('0' if commutes(error, stab) else '1' for stab in stabilizers)
+def syndrome_delta(op: str) -> str:
+    return "".join("0" if commutes(op, c) else "1" for c in checks)
 
-def generate_syndrome_table(n_qubits: int, stabilizers: list[str], code_name: str):
-    """Generate and print syndrome table for a stabilizer code."""
-    results = []
-    
-    # No error
-    identity = 'I' * n_qubits
-    results.append({'Error Type': 'None', 'Qubit': '-', 'Syndrome': syndrome(identity, stabilizers)})
-    
-    # Single-qubit errors
-    for q in range(n_qubits):
-        for pauli in ['X', 'Y', 'Z']:
-            error_str = list(identity)
-            error_str[q] = pauli
-            error_str = ''.join(error_str)
-            results.append({
-                'Error Type': pauli,
-                'Qubit': q,
-                'Syndrome': syndrome(error_str, stabilizers)
-            })
-    
-    df = pd.DataFrame(results)
-    print(f"{code_name} Syndrome Table")
-    print("=" * (len(code_name) + 14))
-    print(df.to_markdown(index=False, tablefmt="github"))
-    print()
+chan_rows = [{"Operator": "III (None)", "Edge": "-", "Delta (S1,S2,S3,V)": syndrome_delta("III"), "Detected": "No"}]
+for q in range(3):
+    for p in ["X", "Y", "Z"]:
+        op = ["I", "I", "I"]
+        op[q] = p
+        op_s = "".join(op)
+        d = syndrome_delta(op_s)
+        chan_rows.append({
+            "Operator": op_s,
+            "Edge": f"e{q+1}",
+            "Delta (S1,S2,S3,V)": d,
+            "Detected": "Yes" if "1" in d else "No (commutes)",
+        })
 
-# 5-qubit perfect code
-stabilizers_5 = ['XZZXI', 'IXZZX', 'XIXZZ', 'ZXIXZ']
-generate_syndrome_table(5, stabilizers_5, "5-Qubit Perfect Code")
-
-# 7-qubit Steane code
-stabilizers_7 = ['IIIXXXX', 'IXXIIXX', 'XIXIXIX', 'IIIZZZZ', 'IZZIIZZ', 'ZIZIZIZ']
-generate_syndrome_table(7, stabilizers_7, "7-Qubit Steane Code")
+print("Diagonal Triad Channel Detection Table")
+print(pd.DataFrame(chan_rows).to_markdown(index=False, tablefmt="github"))
 ```
 
 **Simulation Results:**
 
-5-Qubit Perfect Code Syndrome Table
-==================================
-| Error Type   | Qubit   |   Syndrome |
-|--------------|---------|------------|
-| None         | -       |       0000 |
-| X            | 0       |       0001 |
-| Y            | 0       |       1011 |
-| Z            | 0       |       1010 |
-| X            | 1       |       1000 |
-| Y            | 1       |       1101 |
-| Z            | 1       |       0101 |
-| X            | 2       |       1100 |
-| Y            | 2       |       1110 |
-| Z            | 2       |       0010 |
-| X            | 3       |       0110 |
-| Y            | 3       |       1111 |
-| Z            | 3       |       1001 |
-| X            | 4       |       0011 |
-| Y            | 4       |       0111 |
-| Z            | 4       |       0100 |
+Triplet F2 Syndrome & Inversion Table
 
-7-Qubit Steane Code Syndrome Table
-=================================
-| Error Type   | Qubit   |   Syndrome |
-|--------------|---------|------------|
-| None         | -       |     000000 |
-| X            | 0       |     000001 |
-| Y            | 0       |     001001 |
-| Z            | 0       |     001000 |
-| X            | 1       |     000010 |
-| Y            | 1       |     010010 |
-| Z            | 1       |     010000 |
-| X            | 2       |     000011 |
-| Y            | 2       |     011011 |
-| Z            | 2       |     011000 |
-| X            | 3       |     000100 |
-| Y            | 3       |     100100 |
-| Z            | 3       |     100000 |
-| X            | 4       |     000101 |
-| Y            | 4       |     101101 |
-| Z            | 4       |     101000 |
-| X            | 5       |     000110 |
-| Y            | 5       |     110110 |
-| Z            | 5       |     110000 |
-| X            | 6       |     000111 |
-| Y            | 6       |     111111 |
-| Z            | 6       |     111000 |
+| State \|x1x2x3\> | Pair (s1,s2,s3) | Vol t | Inverse (t^s2,t^s3,t^s1) | Complement |
+| :--- | :---: | :---: | :---: | :--- |
+| \|000\> | 000 | 0 | 000 | \|111\> |
+| \|001\> | 011 | 1 | 001 | \|110\> |
+| \|010\> | 110 | 1 | 010 | \|101\> |
+| \|011\> | 101 | 0 | 011 | \|100\> |
+| \|100\> | 101 | 1 | 100 | \|011\> |
+| \|101\> | 110 | 0 | 101 | \|010\> |
+| \|110\> | 011 | 0 | 110 | \|001\> |
+| \|111\> | 000 | 1 | 111 | \|000\> |
+
+Diagonal Triad Channel Detection Table
+
+| Operator | Edge | Delta (S1,S2,S3,V) | Detected |
+| :--- | :---: | :---: | :--- |
+| III (None) | - | 0000 | No |
+| XII | e1 | 1011 | Yes |
+| YII | e1 | 1011 | Yes |
+| ZII | e1 | 0000 | No (commutes) |
+| IXI | e2 | 1101 | Yes |
+| IYI | e2 | 1101 | Yes |
+| IZI | e2 | 0000 | No (commutes) |
+| IIX | e3 | 0111 | Yes |
+| IIY | e3 | 0111 | Yes |
+| IIZ | e3 | 0000 | No (commutes) |
 
 **Conclusion:**
-The tables confirm that each single-qubit error generates a unique syndrome signature. No two single-qubit errors map to the same syndrome string (e.g., in 5-qubit code, X on Q0 is `0001`, Z on Q0 is `1010`). This injectivity verifies the capability of the stabilizer formalism to identify and distinguish local errors, supporting the physical interpretation of syndromes as diagnostic data. This capability allows the system to localize faults precisely without collapsing the global wavefunction.
+The first table verifies all claims of **Syndrome Classification for Triplets** <Ref id="3.5.5.1" label="§3.5.5.1" /> exhaustively: every pair syndrome satisfies even binary parity, complementary occupancy strings share identical pair syndromes, and adjoining the volume bit $t$ yields an exact $\mathbb{F}_2$ bijection onto all 8 triad states. The second table confirms that single-edge occupancy flips ($X_1, X_2, X_3$) map to three distinct non-zero syndrome deltas (`1011`, `1101`, `0111`), uniquely localizing edge insertions and deletions, while diagonal phase operators ($Z_1, Z_2, Z_3$) commute with all checks (`0000`), reflecting the purely diagonal occupancy scope of Chapter 3's readout algebra.
 
 ### 3.5.5.3 Calculation: Triad Quantum Occupancy and Projectors {#3.5.5.3}
 
@@ -21871,14 +21841,14 @@ Q.E.D.
 
 ### 3.5.7.2 Type-Theoretic Validation via Lean 4 Core {#3.5.7.2}
 
-:::note[**Lean 4 Encoding of Codespace Non-Triviality via Empty-Vacuum Witness**]
+:::note[**Lean 4 Encoding of Codespace Non-Triviality via Locality-Compliant Vacuum Topology Witness**]
 :::
 
 Type-theoretic certification of the codespace non-triviality established in **Codespace Non-Triviality** <Ref id="3.5.7" label="§3.5.7" /> proceeds via the following verification strategy:
 
-1.  **Model:** Valid off-diagonal configurations, the empty-edge vacuum witness, diagonal constraint projectors, and binary Pauli syndrome generators represent codespace existence.
-2.  **Certified Claims:** The module certifies that every valid basis state is fixed by all hard projectors, that the empty vacuum configuration witnesses a nonempty valid codespace, and that generator states carry zero syndrome in **Codespace Non-Triviality** <Ref id="3.5.7.1" label="§3.5.7.1" />.
-3.  **Scope Boundary:** Non-triviality is witnessed combinatorially by the empty vacuum configuration. Physical energy spectra and ground-state gaps remain outside this algebraic check.
+1.  **Model:** Valid off-diagonal configurations, an arbitrary locality-compliant `VacuumTopology N` witness, diagonal constraint projectors, and binary Pauli syndrome generators represent codespace existence.
+2.  **Certified Claims:** The module certifies that every valid basis state is fixed by all hard projectors, that any locality-compliant `G : VacuumTopology N` witnesses a nonempty valid codespace, and that generator states carry zero syndrome in **Codespace Non-Triviality** <Ref id="3.5.7.1" label="§3.5.7.1" />.
+3.  **Scope Boundary:** Non-triviality is witnessed combinatorially by any locality-compliant `VacuumTopology N`. Physical energy spectra and ground-state gaps remain outside this algebraic check.
 
 ```lean
 import QBD.Ch03.L3_5_6_StabilizerCommutativity
@@ -21928,7 +21898,7 @@ end QBD.Ch03
 
 **Verification Summary:**
 
-The machine-checked proofs confirm that every valid occupancy basis state lies in the common fixed space, that the empty vacuum witnesses non-triviality of the codespace, and that stabilizer generators yield zero syndrome. Physical Hamiltonian spectra remain outside this algebraic module. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the non-triviality claims of **Codespace Non-Triviality** <Ref id="3.5.7" label="§3.5.7" />.
+The machine-checked proofs confirm that every valid occupancy basis state lies in the common fixed space, that any locality-compliant `VacuumTopology N` witnesses non-triviality of the codespace, and that stabilizer generators yield zero syndrome. Physical Hamiltonian spectra remain outside this algebraic module. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the non-triviality claims of **Codespace Non-Triviality** <Ref id="3.5.7" label="§3.5.7" />.
 
 ### 3.5.7.3 Commentary: Physical Reality of the Ground State {#3.5.7.3}
 
@@ -22465,7 +22435,7 @@ This synthesis yields a "Universe Object" at $t_L = 0$ that is complete and prim
 | $\mathcal{O}(G; \lambda)$ | Structural Optimality Score | [§3.2.10](/monograph/rules/architecture/3.2/#3.2.10) |
 | $\lambda$ | Weighting parameter for optimality score | [§3.2.10](/monograph/rules/architecture/3.2/#3.2.10) |
 | $H_S(G)$ | Shannon entropy of the orbit size distribution | [§3.2.10](/monograph/rules/architecture/3.2/#3.2.10) |
-| $\mathbf{A}$ | Annotation structure $(a_V, a_E)$ | [§3.3.1](/monograph/rules/architecture/3.3/#3.3.1) |
+| $\mathcal{A}$ | Annotation structure $(a_V, a_E)$ | [§3.3.1](/monograph/rules/architecture/3.3/#3.3.1) |
 | $\varphi$ | An automorphism mapping | [§3.3.1](/monograph/rules/architecture/3.3/#3.3.1) |
 | $\mathcal{S}(G)$ | Set of eligible candidate rewrite sites | [§3.3.2](/monograph/rules/architecture/3.3/#3.3.2) |
 | $\mathcal{S}_{\text{sites}}(G)$ | Equivariant candidate rewrite site set | [§3.3.4](/monograph/rules/architecture/3.3/#3.3.4) |
@@ -22637,11 +22607,11 @@ HISTORICAL CATEGORY: CANONICAL INCLUSION MORPHISM
 :::info[**Accumulation of Irreversible History via Meta-Theoretical Trajectories**]
 :::
 
-While $\mathbf{Caus}_t$ describes the internal structure of the "Now", the category $\mathbf{Hist}$ describes the "Timeline." This is the global, meta-theoretical container for cosmic evolution. Crucially, the objects in this category are not the fluctuating, Markovian instantaneous states $G_t$ (which the Universal Constructor actively prunes to regulate spatial density), but the cumulative trajectories $\mathcal{H}_t$. The active spatial state $G_t$ acts as a dynamical routing subgraph embedded inside $\mathcal{H}_t$.
+While $\mathbf{Caus}_t$ describes the internal structure of the "Now", the category $\mathbf{Hist}$ describes the "Timeline." This is the global, meta-theoretical container for cosmic evolution. Crucially, the objects in this category are not the fluctuating, Markovian instantaneous states $G_t$ (which the Universal Constructor actively prunes to regulate spatial density), but the cumulative trajectories $\mathcal{E}_t$. The active spatial state $G_t$ acts as a dynamical routing subgraph embedded inside $\mathcal{E}_t$.
 
-The morphisms in $\mathbf{Hist}$ are canonical inclusion maps. The structure of the **Historical Category** <Ref id="4.1.2" label="§4.1.2" /> is physically profound; it asserts that time evolution is strictly cumulative. A morphism $\mathcal{H}_t \hookrightarrow \mathcal{H}_{t+k}$ maps the history of the universe at time $t$ into the history at time $t+k$ in a manner that strictly preserves the past. It forbids the erasure of historical events (injectivity) and the scrambling of causal order (strict equality of $H$). If an edge existed at time $t$ with timestamp $H(e)$, its image exists in the trajectory $\mathcal{H}_{t+k}$ with the identical immutable timestamp $H_{t+k}(\iota(e)) = H_t(e)$. This constraint creates a "Block Universe" that is built dynamically layer by layer.
+The morphisms in $\mathbf{Hist}$ are canonical inclusion maps. The structure of the **Historical Category** <Ref id="4.1.2" label="§4.1.2" /> is physically profound; it asserts that time evolution is strictly cumulative. A morphism $\mathcal{E}_t \hookrightarrow \mathcal{E}_{t+k}$ maps the history of the universe at time $t$ into the history at time $t+k$ in a manner that strictly preserves the past. It forbids the erasure of historical events (injectivity) and the scrambling of causal order (strict equality of $H$). If an edge existed at time $t$ with timestamp $H(e)$, its image exists in the trajectory $\mathcal{E}_{t+k}$ with the identical immutable timestamp $H_{t+k}(\iota(e)) = H_t(e)$. This constraint creates a "Block Universe" that is built dynamically layer by layer.
 
-This formulation acts as a rigorous safeguard against retrocausality. Because every valid evolution must be a morphism in $\mathbf{Hist}$, it is mathematically impossible for the system to "rewrite" an antecedent timestamp or alter the connectivity of a prior epoch. The arrow of time is thus encoded structurally into the **Historical Category** <Ref id="4.1.2" label="§4.1.2" /> itself. The physical universe discards edges in the active spatial manifold $G_t$ to prevent the Small-World Catastrophe, but the mathematical trajectory $\mathcal{H}_t$ retains the permanent "scar" of every interaction, ensuring the causal pedigree of the cosmos remains invariant.
+This formulation acts as a rigorous safeguard against retrocausality. Because every valid evolution must be a morphism in $\mathbf{Hist}$, it is mathematically impossible for the system to "rewrite" an antecedent timestamp or alter the connectivity of a prior epoch. The arrow of time is thus encoded structurally into the **Historical Category** <Ref id="4.1.2" label="§4.1.2" /> itself. The physical universe discards edges in the active spatial manifold $G_t$ to prevent the Small-World Catastrophe, but the mathematical trajectory $\mathcal{E}_t$ retains the permanent "scar" of every interaction, ensuring the causal pedigree of the cosmos remains invariant.
 
 ---
 
@@ -22815,7 +22785,7 @@ The machine-checked proofs confirm that cumulative histories grow monotonically 
 
 The conceptual boundary between the active spatial manifold and the historical category resolves the apparent paradox of a universe that must simultaneously remember its past to preserve causality and prune its edges to regulate geometric density. If the rules of physics forced the active runtime state to physically carry every spatial edge it ever created, the vacuum would rapidly collapse into a maximally connected singularity.
 
-By defining $\mathbf{Hist}$ over the cumulative trajectory $\mathcal{H}_t$ rather than the instantaneous state $G_t$, we allow the active spatial manifold to "breathe": edges can be added to build structure and deleted to relieve stress. The "scar" of a deleted edge is not a bloated data structure that the universe drags along in its active memory; it is a permanent, indelible feature of the mathematical trajectory $\mathcal{H}_t$. In physical terms, if particle A interacted with particle B, that interaction is permanently etched into the global block universe, even if the spatial distance between them subsequently expands and the direct geometric link in the "Now" is severed.
+By defining $\mathbf{Hist}$ over the cumulative trajectory $\mathcal{E}_t$ rather than the instantaneous state $G_t$, we allow the active spatial manifold to "breathe": edges can be added to build structure and deleted to relieve stress. The "scar" of a deleted edge is not a bloated data structure that the universe drags along in its active memory; it is a permanent, indelible feature of the mathematical trajectory $\mathcal{E}_t$. In physical terms, if particle A interacted with particle B, that interaction is permanently etched into the global block universe, even if the spatial distance between them subsequently expands and the direct geometric link in the "Now" is severed.
 
 ---
 
@@ -23670,7 +23640,7 @@ This statement does not imply that different rewrite sequences produce the same 
 :::info[**Necessity of Injectivity via Irreflexivity**]
 :::
 
-Let $f: \mathcal{H}_t \to \mathcal{H}_{t+1}$ be a structure-preserving map valid in $\mathbf{Hist}$. Then $f$ is injective on connected vertices, the identification of adjacent vertices yields a Self-Loop, which the **Directed Causal Link** <Ref id="2.1.1" label="§2.1.1" /> excludes.
+Let $f: \mathcal{E}_t \to \mathcal{E}_{t+1}$ be a structure-preserving map valid in $\mathbf{Hist}$. Then $f$ is injective on connected vertices, the identification of adjacent vertices yields a Self-Loop, which the **Directed Causal Link** <Ref id="2.1.1" label="§2.1.1" /> excludes.
 
 ### 4.2.7.1 Proof: Topological Injectivity {#4.2.7.1}
 
@@ -24811,8 +24781,8 @@ Let $h = (f, k): (G_t, \sigma) \to (G_{t+1}, \sigma')$ be a morphism in the cate
 Fix the local triad $p=(v,w,u)$ and label its slots $e_1=(v,w)$, $e_2=(w,u)$, $e_3=(u,v)$. Write $x_j=\mathbf1_E(e_j)\in\mathbb F_2$. The three check operators specified in the statement are (**Algebraic Rigidity of the Annotation Map** <Ref id="4.3.9" label="§4.3.9" />)
 
 $$
-K_1=Z_{e_1}Z_{e_2},\qquad K_2=Z_{e_2}Z_{e_3},\qquad
-K_3=Z_{e_3}Z_{e_1}.
+S_1=Z_{e_1}Z_{e_2},\qquad S_2=Z_{e_2}Z_{e_3},\qquad
+S_3=Z_{e_3}Z_{e_1}.
 $$
 
 On an occupancy ket, the single-edge action is $Z_e|x_e\rangle=(-1)^{x_e}|x_e\rangle$ (**Configuration Space Validity** <Ref id="3.5.3" label="§3.5.3" />). Thus the binary syndrome and its eigenvalue encoding are
@@ -24862,17 +24832,17 @@ Let $X(\Delta E)=\prod_{e\in\Delta E}X_e$ on the edge tensor factors. On one fac
 
 $$
 \begin{aligned}
-K_1X(\Delta E)&=(-1)^{d_1+d_2}X(\Delta E)K_1,\\
-K_2X(\Delta E)&=(-1)^{d_2+d_3}X(\Delta E)K_2,\\
-K_3X(\Delta E)&=(-1)^{d_3+d_1}X(\Delta E)K_3.
+S_1X(\Delta E)&=(-1)^{d_1+d_2}X(\Delta E)S_1,\\
+S_2X(\Delta E)&=(-1)^{d_2+d_3}X(\Delta E)S_2,\\
+S_3X(\Delta E)&=(-1)^{d_3+d_1}X(\Delta E)S_3.
 \end{aligned}
 $$
 
-Thus if $K_j|\psi\rangle=(-1)^{s_j}|\psi\rangle$,
+Thus if $S_j|\psi\rangle=(-1)^{s_j}|\psi\rangle$,
 
 $$
-K_jX(\Delta E)|\psi\rangle
-=(-1)^{u_j}X(\Delta E)K_j|\psi\rangle
+S_jX(\Delta E)|\psi\rangle
+=(-1)^{u_j}X(\Delta E)S_j|\psi\rangle
 =(-1)^{s_j+u_j}X(\Delta E)|\psi\rangle.
 $$
 
@@ -25570,7 +25540,7 @@ Computational verification of the information-theoretic foundations established 
 
 ```python
 """
-Validation for Monograph Section 4.4.3.3: Information-Theoretic Foundations
+Validation for Monograph Section 4.4.3.2: Information-Theoretic Foundations
 Verifies:
 1. Jaynes (1957) Maximum Entropy on the boolean edge state space.
 2. Exact temperature cancellation across 8 orders of magnitude of beta / T.
@@ -25584,7 +25554,7 @@ import networkx as nx
 
 def run_information_foundations_validation():
     print("=" * 78)
-    print("Section 4.4.3.3 Information-Theoretic Foundations & Temperature Cancellation")
+    print("Section 4.4.3.2 Information-Theoretic Foundations & Temperature Cancellation")
     print("=" * 78)
 
     # 1. Jaynes Maximum Entropy on Boolean Edge Simplex {0, 1}
@@ -25679,7 +25649,7 @@ if __name__ == "__main__":
 
 ```text
 ==============================================================================
-Section 4.4.3.3 Information-Theoretic Foundations & Temperature Cancellation
+Section 4.4.3.2 Information-Theoretic Foundations & Temperature Cancellation
 ==============================================================================
 Protocol 1: Jaynes Maximum Entropy on Boolean Edge Space
   Unbiased Bernoulli Prior:         P(edge=0) = 0.5, P(edge=1) = 0.5
@@ -25939,14 +25909,14 @@ The distinction is also important when the probability is used in dynamics. A th
 
 ### 4.4.6 Lemma: Catalysis Coefficient {#4.4.6}
 
-:::info[**Unique Linear Markov Jump Generator via Arrhenius Defect Relaxation and Move Additivity**]
+:::info[**Unique Affine Catalytic Slope ($\lambda_0 = e - 1$) via Unit-Nat Reference Pinning**]
 :::
 
 Let the catalytic factor be restricted to the affine family $f(s)=1+\lambda s$ and impose the unit-nat reference value $f(1)=e$. Then $\lambda=e-1$ is the unique coefficient in that family (**Information-Theoretic Foundations** <Ref id="4.4.1" label="§4.4.1" />).
 
 ### 4.4.6.1 Proof: Catalysis Coefficient {#4.4.6.1}
 
-:::tip[**Derivation of the Catalytic Relaxation Constant via Arrhenius Rates and Markov Generator Linearity**]
+:::tip[**Derivation of the Catalytic Slope from the Affine Family and Unit-Nat Reference**]
 :::
 
 **I. Endpoint Conditions as a Linear System**
@@ -26555,7 +26525,7 @@ def AdditionMode {N : Nat} (G : TimestampedGraph (Fin N)) (v w u : Fin N) : Prop
 :::info[**Bias Toward Complexity**]
 :::
 
-Addition is the default drive of the system: the "inertial" tendency of the vacuum. Because the base probability is unity ($\mathbb{P} \to 1$) at the critical temperature, the vacuum naturally and aggressively seeks to close open paths. This "generative drive" is an intrinsic consequence of the bit-nat equivalence ($T=\ln 2$).
+Addition is the default drive of the system: the "inertial" tendency of the vacuum. Because the base acceptance probability is unity ($\mathbb{P} = 1$) under the $T_c = \ln 2$ normalization (and for every $T > 0$ in the purely entropic $\Delta U = 0$ baseline of **Information Modulus & Prior Uniqueness** <Ref id="4.4.2" label="§4.4.2" />), the vacuum naturally seeks to close open paths.
 
 Crucially, the generative drive of edge additions is strictly audited by the Acyclic Effective Causality (AEC) pre-check, which acts as the absolute guardian of the timeline. The pre-check deterministically rejects any proposed edge that would close a causal loop, elevating the arrow of time to a hard, logical constraint rather than a statistical average. This gatekeeping mechanism introduces a fundamental physical asymmetry: while edge additions must undergo verification to prevent retroactive paradoxes, edge deletions require no such check. Removing connections can never introduce cycles or closed loops. The asymmetry between constructing and dismantling structure establishes a non-trivial directionality in the evolution of spacetime, demonstrating that thermodynamic irreversibility is deeply intertwined with logical consistency.
 
@@ -26954,7 +26924,7 @@ Let the annotated graph $(G, \sigma)$ evolve stochastically under the constructo
 
 **II. Base Probability Calibration**
 
-The base thermodynamic probabilities are calibrated at the critical vacuum temperature. Edge additions occur barrierless with unitary probability $\mathbb{P}_{\text{acc,thermo}} = 1$ according to **Addition Probability** <Ref id="4.5.6" label="§4.5.6" />. Edge deletions face an entropic barrier, yielding a half-unit probability $\mathbb{P}_{\text{del,thermo}} = 1/2$ according to **Deletion Probability** <Ref id="4.5.7" label="§4.5.7" />.
+The base thermodynamic probabilities are evaluated under the $T_c = \ln 2$ energy-scale normalization. Edge additions occur barrierless with unitary probability $\mathbb{P}_{\text{acc,thermo}} = 1$ according to **Addition Probability** <Ref id="4.5.6" label="§4.5.6" />. Edge deletions face an entropic barrier, yielding a half-unit probability $\mathbb{P}_{\text{del,thermo}} = 1/2$ according to **Deletion Probability** <Ref id="4.5.7" label="§4.5.7" />.
 
 Writing $p_{\mathrm{bare}}$ and $q_{\mathrm{bare}}$ for the two thermodynamic baselines, the zero addition barrier and one-bit deletion cost give
 
@@ -27606,97 +27576,21 @@ noncomputable section
 
 variable {X Y : Type*} [Fintype X] [Fintype Y]
 
-private theorem neg_mul_log_mul (a b : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b) :
-    -(a * b * Real.log (a * b)) =
-      b * (-(a * Real.log a)) + a * (-(b * Real.log b)) := by
-  rcases ha.eq_or_lt with zero | pos
-  · simp [← zero]
-  rcases hb.eq_or_lt with zero | positive
-  · simp [← zero]
-  rw [Real.log_mul pos.ne' positive.ne']
-  ring
-
 theorem trajectory_entropy_chain_rule (p : FiniteLaw X) (K : X → FiniteLaw Y) :
     shannonEntropy (fun xy : X × Y => p.weight xy.1 * (K xy.1).weight xy.2) =
-      shannonEntropy p.weight + ∑ x, p.weight x * shannonEntropy (K x).weight := by
-  unfold shannonEntropy
-  rw [Fintype.sum_prod_type]
-  calc
-    _ = ∑ x, (-(p.weight x * Real.log (p.weight x)) +
-        p.weight x * ∑ y, -((K x).weight y * Real.log ((K x).weight y))) := by
-      apply Finset.sum_congr rfl
-      intro x _
-      simp_rw [neg_mul_log_mul _ _ (p.nonneg x) ((K x).nonneg _), Finset.sum_add_distrib,
-        ← Finset.mul_sum, ← Finset.sum_mul, (K x).total, one_mul]
-    _ = _ := Finset.sum_add_distrib
+      shannonEntropy p.weight + ∑ x, p.weight x * shannonEntropy (K x).weight :=
+  QBDMathlib.trajectory_entropy_chain_rule p K
 
 theorem trajectory_entropy_monotone (p : FiniteLaw X) (K : X → FiniteLaw Y) :
     shannonEntropy p.weight ≤
-      shannonEntropy (fun xy : X × Y => p.weight xy.1 * (K xy.1).weight xy.2) := by
-  rw [trajectory_entropy_chain_rule]
-  apply le_add_of_nonneg_right
-  apply Finset.sum_nonneg
-  intro x _
-  apply mul_nonneg (p.nonneg x)
-  apply Finset.sum_nonneg
-  intro y _
-  have leOne : (K x).weight y ≤ 1 := by
-    rw [← (K x).total]
-    exact Finset.single_le_sum (fun z _ => (K x).nonneg z) (Finset.mem_univ y)
-  exact neg_nonneg.mpr (mul_nonpos_of_nonneg_of_nonpos ((K x).nonneg y)
-    (Real.log_nonpos ((K x).nonneg y) leOne))
-
-private theorem relative_term_lower {a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b)
-    (support : 0 < a → 0 < b) : a - b ≤ a * Real.log (a / b) := by
-  rcases ha.eq_or_lt with zero | pos
-  · simpa [← zero] using (neg_nonpos.mpr hb)
-  have bp := support pos
-  have logBound := mul_le_mul_of_nonneg_left
-    (Real.log_le_sub_one_of_pos (div_pos bp pos)) ha
-  rw [Real.log_div bp.ne' pos.ne'] at logBound
-  rw [Real.log_div pos.ne' bp.ne']
-  have clear : a * (b / a - 1) = b - a := by field_simp
-  rw [clear] at logBound
-  linarith
+      shannonEntropy (fun xy : X × Y => p.weight xy.1 * (K xy.1).weight xy.2) :=
+  QBDMathlib.trajectory_entropy_monotone p K
 
 /-- Log-sum inequality with the support condition for finite real KL. -/
 theorem finite_log_sum (a b : X → ℝ) (ha : ∀ x, 0 ≤ a x) (hb : ∀ x, 0 ≤ b x)
     (support : ∀ x, 0 < a x → 0 < b x) :
-    mass a * Real.log (mass a / mass b) ≤ finiteKL a b := by
-  classical
-  by_cases zero : mass a = 0
-  · have zeroAt (x : X) : a x = 0 := by
-      have bound : a x ≤ mass a := Finset.single_le_sum (fun y _ => ha y) (Finset.mem_univ x)
-      linarith [ha x]
-    simp [zero, finiteKL, zeroAt]
-  have ap : 0 < mass a := lt_of_le_of_ne (Finset.sum_nonneg (fun x _ => ha x)) (Ne.symm zero)
-  have bp : 0 < mass b := by
-    by_contra! notPos
-    have allZero : ∀ x, a x = 0 := by
-      intro x
-      have bound : b x ≤ mass b := Finset.single_le_sum (fun y _ => hb y) (Finset.mem_univ x)
-      by_contra ne
-      have := support x (lt_of_le_of_ne (ha x) (Ne.symm ne))
-      linarith
-    exact zero (by simp [mass, allZero])
-  let ratio := mass a / mass b
-  have ratioPos : 0 < ratio := div_pos ap bp
-  have expand (x : X) :
-      a x * Real.log (a x / (b x * ratio)) =
-        a x * Real.log (a x / b x) - a x * Real.log ratio := by
-    rcases (ha x).eq_or_lt with h | h
-    · simp [← h]
-    rw [show a x / (b x * ratio) = (a x / b x) / ratio by ring,
-      Real.log_div (div_pos h (support x h)).ne' ratioPos.ne']
-    ring
-  have sumBound := Finset.sum_le_sum (s := (Finset.univ : Finset X)) (fun x _ =>
-    relative_term_lower (ha x) (mul_nonneg (hb x) ratioPos.le)
-      (fun positive => mul_pos (support x positive) ratioPos))
-  simp_rw [expand, Finset.sum_sub_distrib, ← Finset.sum_mul] at sumBound
-  change mass a - mass b * ratio ≤ finiteKL a b - mass a * Real.log ratio at sumBound
-  have cancel : mass b * ratio = mass a := by dsimp [ratio]; field_simp
-  rw [cancel, sub_self] at sumBound
-  exact sub_nonneg.mp sumBound
+    mass a * Real.log (mass a / mass b) ≤ finiteKL a b :=
+  QBDMathlib.finite_log_sum a b ha hb support
 
 theorem finite_kl_data_processing (p q : FiniteLaw X) (K : X → FiniteLaw Y)
     (support : ∀ x, 0 < p.weight x → 0 < q.weight x) :
@@ -29993,7 +29887,7 @@ This runtime transforms the static tree into a living, breathing process. Howeve
 | $P_{\mathrm{acc}}$ | Addition Proposal Probability | [§4.5.3](/monograph/rules/dynamics/4.5/#4.5.3) |
 | $P_{\mathrm{del}}$ | Deletion Proposal Probability | [§4.5.4](/monograph/rules/dynamics/4.5/#4.5.4) |
 | $\mathbb{P}_{\text{acc,thermo}}$ | Base Thermodynamic Acceptance Probability (Addition) | [§4.5.6](/monograph/rules/dynamics/4.5/#4.5.6) |
-| $T_c$ | Critical vacuum temperature normalization ($\ln 2$) | [§4.5.6.1](/monograph/rules/dynamics/4.5/#4.5.6.1) |
+| $T_c$ | Auxiliary energy-scale normalization ($\ln 2$) | [§4.5.6.1](/monograph/rules/dynamics/4.5/#4.5.6.1) |
 | $\mathbb{P}_{\text{del,thermo}}$ | Base Thermodynamic Deletion Probability | [§4.5.7](/monograph/rules/dynamics/4.5/#4.5.7) |
 | $\mathcal{U}(G, \xi)$ | Four-stage Evolution Operator on snapshot $G$ and realization $\xi$ | [§4.6.1](/monograph/rules/dynamics/4.6/#4.6.1) |
 | $\mathcal{A}(G)$ | Enumerated legal 2-path addition sites | [§4.6.1](/monograph/rules/dynamics/4.6/#4.6.1) |
@@ -30002,6 +29896,9 @@ This runtime transforms the static tree into a living, breathing process. Howeve
 | $B_{\mathrm{filt}}$ | Reciprocal-filtered accepted addition edge set | [§4.6.1](/monograph/rules/dynamics/4.6/#4.6.1) |
 | $D$ | Aggregated deleted edge set excised after merge | [§4.6.1](/monograph/rules/dynamics/4.6/#4.6.1) |
 | $\Pr(\xi \mid G), K(G, G')$ | Realization probability law and Markov graph transition kernel | [§4.6.3](/monograph/rules/dynamics/4.6/#4.6.3) |
+| $D_{\mathrm{KL}}(p \parallel q)$ | Finite Kullback-Leibler relative entropy | [§4.6.4](/monograph/rules/dynamics/4.6/#4.6.4) |
+| $H_{\max}(t)$ | Maximum active edge causal height at logical tick $t$ | [§4.6.7.1](/monograph/rules/dynamics/4.6/#4.6.7.1) |
+| $\nu$ | Unique quasi-stationary distribution (normalized left Perron eigenvector) | [§4.7.2](/monograph/rules/dynamics/4.7/#4.7.2) |
 
 ---
 
@@ -30011,7 +29908,7 @@ We turn our attention from the mechanism of the individual tick to the aggregate
 
 To quantify this probabilistic drive, we must define the entropy of the causal graph as the logarithm of the count of valid configurations. A critical requirement for a physical vacuum is that this entropy must be extensive: it must scale linearly with the system size $N$, allowing distinct regions of the universe to be treated as thermodynamically independent. We establish this property by demonstrating that correlations between distant parts of the graph decay exponentially, effectively partitioning the universe into weakly coupled volumes. With this measure of capacity in hand, we derive the master equation that governs the time evolution of cycle densities. This differential equation tracks the net flux of geometry, balancing the creation terms driven by the exploration of new paths against the deletion terms driven by the relaxation of tensions.
 
-Our inquiry culminates in the mapping of the system's phase space and the identification of stable equilibria. By sweeping through the parameters of friction and catalysis, we identify a bounded region of physical viability where the graph maintains a steady, sparse density without collapsing into an inert tree or diverging into a dense complete graph. Within this regime, we solve for the unique fixed point of the density, a stable attractor that anchors the vacuum state. Finally, we bridge the gap between discrete graph theory and continuous geometry. We prove that this stable, entropic equilibrium satisfies the geometric conditions for manifold convergence, ensuring that the randomness of the connections averages out to produce a structure that is locally flat and topologically smooth.
+Our inquiry culminates in the mapping of the system's phase space and the identification of stable equilibria. By sweeping through the parameters of friction and catalysis, we identify a bounded region of physical viability where the graph maintains a steady, sparse density without collapsing into an inert tree or diverging into a dense complete graph. Within this regime, we solve for the unique fixed point of the density, a stable attractor that anchors the vacuum state. Finally, we bridge the gap between discrete graph theory and continuous geometry. We establish the conditional metric-measure conditions for measured Gromov-Hausdorff precompactness, isolating the exact regularity bridge needed for a discrete causal ensemble to converge toward a continuum geometric stage.
 
 :::tip[Preconditions and Goals]
 
@@ -32778,7 +32675,7 @@ The **Parameter Sweep Protocol** is defined as the algorithmic procedure for the
 1.  **Grid Discretization:** The phase space is discretized into a 132-point grid. The friction coefficient $\mu$ is sampled from $[0.15, 0.65]$ with step size $\delta_\mu = 0.05$. The catalysis coefficient $\lambda_{\text{cat}}$ is sampled from $[0.8, 4.1]$ with step size $\delta_\lambda = 0.3$, with refined sampling ($\delta_\lambda = 0.1$) in the vicinity of the theoretical nominal value derived via **Catalysis Coefficient** <Ref id="4.4.6" label="§4.4.6" />.
 2.  **Ensemble Initialization:** For each grid point, an ensemble of **100** independent trajectories is instantiated. Each trajectory is initialized from a **Zero-Point Information (ZPI) Vacuum**, defined as a finite, rooted, outward-directed Bethe fragment ($N \approx 100$) exhibiting trivalent coordination at the root and bivalent coordination at internal nodes.
 3.  **Ignition Injection:** A symmetry-breaking edge $(u, v)$ is added to the ZPI vacuum such that $\pi(u) = \pi(v)$ by **Seeded Geometrogenesis** <Ref id="3.4.1" label="§3.4.1" />, creating the first **3-cycle** ($H=1$) and transforming the inert vacuum into an active initial state.
-4.  **Evolution and Aggregation:** The system is advanced via iterative applications of the **Evolution Operator** <Ref id="4.6.1" label="§4.6.1" />, denoted $\mathcal{U}$, up to a ceiling of $T_{\max} = 1500$ ticks, using fixed-horizon sampling for the 132-point 2D grid matrix (**Table 5.3.3.2**) and the operational $K = 1$ homeostatic stopping protocol $\tau_{\mathrm{homeo}}$ for the canonical multi-scale C++20 and design-point ensembles. The main 2D parameter sweep uses $T_{\max} = 100$ (**Phase Space Sweep** <Ref id="5.3.3" label="§5.3.3" />), while multi-tick persistence thresholds $\tau_K$ ($K \in \{1, 2, 5, 10\}$) and unstopped fixed-horizon checks ($K = \infty$) are analyzed separately alongside the $K = 1$ baseline. Observables (specifically $N_3$ and $\rho_3$) and statistical moments (mean, median, skew) are aggregated across each ensemble.
+4.  **Evolution and Aggregation:** The system is advanced via iterative applications of the **Evolution Operator** <Ref id="4.6.1" label="§4.6.1" />, denoted $\mathcal{U}$, up to a ceiling of $T_{\max} = 1500$ ticks, using fixed-horizon sampling for the 132-point 2D grid matrix (**Table 5.3.3.1**) and the operational $K = 1$ homeostatic stopping protocol $\tau_{\mathrm{homeo}}$ for the canonical multi-scale C++20 and design-point ensembles. The main 2D parameter sweep uses $T_{\max} = 100$ (**Phase Space Sweep** <Ref id="5.3.3" label="§5.3.3" />), while multi-tick persistence thresholds $\tau_K$ ($K \in \{1, 2, 5, 10\}$) and unstopped fixed-horizon checks ($K = \infty$) are analyzed separately alongside the $K = 1$ baseline. Observables (specifically $N_3$ and $\rho_3$) and statistical moments (mean, median, skew) are aggregated across each ensemble.
 
 ### 5.3.2.1 Commentary: Discrete Simulation Model and Stress Metrics {#5.3.2.1}
 
@@ -33080,7 +32977,7 @@ Key:
 :::info[**Statistical Validation of Derived Constants via Simulation Data**]
 :::
 
-Statistical analysis across both the canonical $\lambda_0 = e - 1$ corridor sweep (Calculation 5.3.3, terminated at $\tau_{\mathrm{homeo}}$ with $K=1$) and the fixed-horizon two-parameter ensemble matrix (**Table 5.3.3.2**) confirms distinct dynamical regimes bounded by strict friction thresholds. Below $\mu=0.35$, insufficient local friction fails to temper autocatalytic creation bursts: in Calculation 5.3.3, trials at $\mu = 0.2000$ collapse completely ($p_{\mathrm{surv}} = 0.0000$, $\langle\rho\rangle_{\mathrm{all}} = 0.000000$) and $\mu = 0.3000$ retains only $p_{\mathrm{surv}} = 0.0333$ survival ($\langle\rho\rangle_{\mathrm{all}} = 0.004167$), while at $(\mu=0.30,\lambda=1.7)$ in **Table 5.3.3.2** the unconditioned mean drops to $\rho \approx 0.0018$ (`0.002` rounded) with extreme distributional skew. Conversely, above $\mu=0.55$, excessive friction over-suppresses edge deletion and drives the network into dense jammed or boundary-saturated configurations, jumping from $\langle\rho\rangle_{\mathrm{QSD}} = 0.267627$ at $\mu = 0.5500$ to $\langle\rho\rangle_{\mathrm{QSD}} = 0.762833$ at $\mu = 0.6500$ alongside a sign inversion of the 2D-sweep skewness to $\gamma = -2.02$ at $\mu=0.65$.
+Statistical analysis across both the canonical $\lambda_0 = e - 1$ corridor sweep (Calculation 5.3.3, terminated at $\tau_{\mathrm{homeo}}$ with $K=1$) and the fixed-horizon two-parameter ensemble matrix (**Table 5.3.3.1**) confirms distinct dynamical regimes bounded by strict friction thresholds. Below $\mu=0.35$, insufficient local friction fails to temper autocatalytic creation bursts: in Calculation 5.3.3, trials at $\mu = 0.2000$ collapse completely ($p_{\mathrm{surv}} = 0.0000$, $\langle\rho\rangle_{\mathrm{all}} = 0.000000$) and $\mu = 0.3000$ retains only $p_{\mathrm{surv}} = 0.0333$ survival ($\langle\rho\rangle_{\mathrm{all}} = 0.004167$), while at $(\mu=0.30,\lambda=1.7)$ in **Table 5.3.3.1** the unconditioned mean drops to $\rho \approx 0.0018$ (`0.002` rounded) with extreme distributional skew. Conversely, above $\mu=0.55$, excessive friction over-suppresses edge deletion and drives the network into dense jammed or boundary-saturated configurations, jumping from $\langle\rho\rangle_{\mathrm{QSD}} = 0.267627$ at $\mu = 0.5500$ to $\langle\rho\rangle_{\mathrm{QSD}} = 0.762833$ at $\mu = 0.6500$ alongside a sign inversion of the 2D-sweep skewness to $\gamma = -2.02$ at $\mu=0.65$.
 
 In contrast, the canonical homeostatic corridor around $\mu_0 = 0.398942$ ($\mu=0.40$ in the 2D grid) demonstrates optimal statistical behavior: Calculation 5.3.3 yields $p_{\mathrm{surv}} = 0.3200$, $\langle\rho\rangle_{\mathrm{all}} = 0.028300$, and $\langle\rho\rangle_{\mathrm{QSD}} = 0.088438$, while the 2D sweep exhibits a positive skewness of $\gamma=1.87$, confirming a probability distribution with pronounced right-tail excursions that provide the necessary stochastic fluctuations to seed localized structural heterogeneity. Furthermore, the measured density standard deviation of $\sigma_{\rho} \approx 0.05$ aligns precisely with Poisson expectations, validating the thermodynamic stability of the fixed point and enabling rigorous scale-free extrapolation to cosmic dimensions.
 
@@ -33870,14 +33767,14 @@ The sampled coefficients increase from zero to the reference value at unit activ
 
 ### 5.4.4.3 Type-Theoretic Validation via Lean 4 and Mathlib {#5.4.4.3}
 
-:::note[**Lean 4 Encoding of Catalysis Bounds via Equilibrium Sign Brackets**]
+:::note[**Lean 4 Encoding of Catalysis Bounds via Activation-Entropy Exponential Interval**]
 :::
 
 Type-theoretic certification of the catalytic stability interval established in **Catalysis Bounds** <Ref id="5.4.4" label="§5.4.4" /> proceeds via the following verification strategy:
 
-1.  **Model:** Real-valued constitutive net fluxes evaluated across catalytic parameter intervals and strictly positive equilibrium density thresholds represent the catalytic stability buffer.
-2.  **Certified Claims:** The module certifies the explicit catalysis bounds preserving a strictly positive stable equilibrium in **Catalysis Bounds** <Ref id="5.4.4.1" label="§5.4.4.1" />.
-3.  **Scope Boundary:** The bounds certify the deterministic constitutive balance interval. Empirical finite-graph phase-space sweeps remain complementary simulation checks.
+1.  **Model:** Real-valued exponential activation-entropy maps $e^{\Delta S} - 1$ over the stipulated interval $0 \le \Delta S \le 1$ represent the constitutive catalytic range.
+2.  **Certified Claims:** The module certifies the explicit interval bounds $0 \le e^{\Delta S} - 1 \le e - 1 < 3$ in **Catalysis Bounds** <Ref id="5.4.4.1" label="§5.4.4.1" />.
+3.  **Scope Boundary:** The bounds certify the constitutive exponential interval on $0 \le \Delta S \le 1$. Equilibrium stability of the driven closure is certified separately in **Global Stability** <Ref id="5.4.3" label="§5.4.3" />.
 
 ```lean
 import QBDMathlib.Ch05.Defs
@@ -33903,7 +33800,7 @@ end QBDMathlib.Ch05
 
 **Verification Summary:**
 
-The machine-checked proof confirms the explicit catalytic parameter bounds within which the constitutive net flux maintains a strictly positive stable equilibrium. Finite-graph stochastic sweeps remain outside this deterministic interval certificate. The Lean 4 and Mathlib kernel accepts the closed proof term using only standard axioms, certifying the interval claims of **Catalysis Bounds** <Ref id="5.4.4" label="§5.4.4" />.
+The machine-checked proof confirms the explicit activation-entropy interval $0 \le e^{\Delta S} - 1 \le e - 1 < 3$ on $0 \le \Delta S \le 1$. Driven-equilibrium stability and finite-graph stochastic sweeps remain outside this arithmetic interval certificate. The Lean 4 and Mathlib kernel accepts the closed proof term using only standard axioms, certifying the interval claims of **Catalysis Bounds** <Ref id="5.4.4" label="§5.4.4" />.
 
 ### 5.4.4.4 Commentary: Stability Buffer {#5.4.4.4}
 :::info[**Resilience of the Vacuum State**]
@@ -35046,9 +34943,9 @@ Q.E.D.
 
 Type-theoretic certification of the conditional scar saturation bound established in **Conditional Scar Saturation Law** <Ref id="5.5.5" label="§5.5.5" /> proceeds via the following verification strategy:
 
-1.  **Model:** Real-valued scalar scar-density recurrences with sub-unit retention factors and bounded injection rates represent conditional scar saturation.
-2.  **Certified Claims:** The module certifies the exact closed-form geometric saturation ceiling for conditional scar density across all ticks in **Conditional Scar Saturation Law** <Ref id="5.5.5.1" label="§5.5.5.1" />.
-3.  **Scope Boundary:** Saturation is certified under the stated scalar closure and bounded injection premises. Full stochastic correlation corrections around the scalar closure remain outside this deterministic recurrence check.
+1.  **Model:** The continuous-time linear scalar relaxation ODE $\dot{s}(t) = r(C - s(t))$ with constant relaxation rate $r$ and limiting capacity $C$ represents conditional scar saturation.
+2.  **Certified Claims:** The module certifies the exact closed-form exponential saturation solution $s(t) = C + (s(0) - C)e^{-rt}$ for all real $t$ via integrating-factor differentiation in **Conditional Scar Saturation Law** <Ref id="5.5.5.1" label="§5.5.5.1" />.
+3.  **Scope Boundary:** Saturation is certified under the stated continuous-time scalar ODE closure. Full stochastic correlation corrections around the scalar closure remain outside this deterministic differential-equation check.
 
 ```lean
 import QBDMathlib.Ch05.Defs
@@ -35086,7 +34983,7 @@ end QBDMathlib.Ch05
 
 **Verification Summary:**
 
-The machine-checked proof confirms that the conditional scar density recurrence converges below its closed-form saturation ceiling for every tick under bounded injection and sub-unit retention. Fluctuations beyond the scalar closure remain outside this deterministic bound. The Lean 4 and Mathlib kernel accepts the closed proof term using only standard axioms, certifying the saturation law of **Conditional Scar Saturation Law** <Ref id="5.5.5" label="§5.5.5" />.
+The machine-checked proof confirms that every solution to the continuous-time scalar relaxation ODE $\dot{s}(t) = r(C - s(t))$ satisfies the closed-form saturation law $s(t) = C + (s(0) - C)e^{-rt}$ for all $t \in \mathbb{R}$. Stochastic fluctuations beyond this scalar ODE closure remain outside this deterministic certificate. The Lean 4 and Mathlib kernel accepts the closed proof term using only standard axioms, certifying the saturation law of **Conditional Scar Saturation Law** <Ref id="5.5.5" label="§5.5.5" />.
 
 ### 5.5.5.3 Commentary: Scalar Closure and Sampled Saturation {#5.5.5.3}
 
@@ -35188,14 +35085,14 @@ Q.E.D.
 
 ### 5.5.6.2 Type-Theoretic Validation via Lean 4 and Mathlib {#5.5.6.2}
 
-:::note[**Lean 4 Encoding of Uniform Curvature Bound via Degree-Bounded Ollivier-Ricci Estimates**]
+:::note[**Lean 4 Encoding of Uniform Curvature Bound via One-Hop Wasserstein Transport Diameter**]
 :::
 
 Type-theoretic certification of the uniform discrete curvature bound established in **Uniform Curvature Bound** <Ref id="5.5.6" label="§5.5.6" /> proceeds via the following verification strategy:
 
-1.  **Model:** Uniformly degree-bounded graphs, discrete Ollivier-Ricci curvature bounds, and Wasserstein transport comparisons represent singularity-free discrete geometry.
-2.  **Certified Claims:** The module certifies the uniform lower and upper curvature bounds derived from bounded vertex degree in **Uniform Curvature Bound** <Ref id="5.5.6.1" label="§5.5.6.1" />.
-3.  **Scope Boundary:** The bound consumes explicit uniform degree bounds and discrete transport estimates. Continuum Riemann curvature convergence remains outside this discrete metric-curvature check.
+1.  **Model:** Finite pseudo-metric spaces with unit adjacent edge length (`dist u v = 1`), one-hop supported probability marginals, and finite product couplings represent discrete Ollivier-Ricci transport bounds.
+2.  **Certified Claims:** The module certifies the uniform two-sided curvature bound $\lvert\kappa(u,v)\rvert \le 2$ derived purely from unit edge length, probability normalization, and the triangle inequality (without requiring a vertex-degree bound) in **Uniform Curvature Bound** <Ref id="5.5.6.1" label="§5.5.6.1" />.
+3.  **Scope Boundary:** The bound consumes only unit edge length and one-hop marginal support. Continuum Ricci curvature convergence remains outside this discrete metric-curvature check.
 
 ```lean
 import QBDMathlib.Ch05.Defs
@@ -35257,7 +35154,7 @@ end QBDMathlib.Ch05
 
 **Verification Summary:**
 
-The machine-checked proof confirms that uniform vertex-degree bounds enforce uniform two-sided bounds on discrete curvature, ruling out local curvature singularities. Continuum tensor convergence remains outside this discrete curvature module. The Lean 4 and Mathlib kernel accepts the closed proof term using only standard axioms, certifying the curvature bound of **Uniform Curvature Bound** <Ref id="5.5.6" label="§5.5.6" />.
+The machine-checked proof confirms that unit edge length, probability normalization, and one-hop marginal support enforce the uniform two-sided Ollivier-Ricci bound $\lvert\kappa(u,v)\rvert \le 2$ without any vertex-degree hypothesis. Continuum Ricci tensor convergence remains outside this discrete curvature module. The Lean 4 and Mathlib kernel accepts the closed proof term using only standard axioms, certifying the curvature bound of **Uniform Curvature Bound** <Ref id="5.5.6" label="§5.5.6" />.
 
 ### 5.5.6.3 Commentary: Preventing Singularities {#5.5.6.3}
 

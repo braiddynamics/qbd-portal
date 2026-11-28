@@ -25,7 +25,7 @@ for i in range(16):
         "State ψ⟩": f"{binary}⟩",
         "Excitations": excitations,
         "Parity": parity,
-        "Eigenvalue λ": int(eigenvalue),
+        "Eigenvalue": int(eigenvalue),
     })
 
 # Render as aligned Markdown table

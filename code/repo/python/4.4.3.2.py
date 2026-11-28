@@ -1,5 +1,5 @@
 """
-Validation for Monograph Section 4.4.3.3: Information-Theoretic Foundations
+Validation for Monograph Section 4.4.3.2: Information-Theoretic Foundations
 Verifies:
 1. Jaynes (1957) Maximum Entropy on the boolean edge state space.
 2. Exact temperature cancellation across 8 orders of magnitude of beta / T.
@@ -13,7 +13,7 @@ import networkx as nx
 
 def run_information_foundations_validation():
     print("=" * 78)
-    print("Section 4.4.3.3 Information-Theoretic Foundations & Temperature Cancellation")
+    print("Section 4.4.3.2 Information-Theoretic Foundations & Temperature Cancellation")
     print("=" * 78)
 
     # 1. Jaynes Maximum Entropy on Boolean Edge Simplex {0, 1}
