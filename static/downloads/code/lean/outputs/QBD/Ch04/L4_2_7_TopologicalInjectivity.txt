@@ -1,0 +1,3 @@
+'QBD.Ch04.historical_inclusion_injective' does not depend on any axioms
+'QBD.Ch04.adjacent_images_distinct' does not depend on any axioms
+'QBD.Ch04.chronological_cycle_excluded' depends on axioms: [propext, Quot.sound]

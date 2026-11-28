@@ -1,0 +1,1 @@
+'QBD.Ch03.VacuumTopology.depth_parity_bipartition' depends on axioms: [propext, Classical.choice, Quot.sound]

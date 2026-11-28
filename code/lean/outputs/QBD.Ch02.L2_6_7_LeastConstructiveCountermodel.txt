@@ -1,0 +1,5 @@
+'QBD.Ch02.triangle_mediated_acyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBD.Ch02.three_vertex_axiom1_acyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBD.Ch02.four_vertex_static_acyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBD.Ch02.constructive_four_countermodel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBD.Ch02.least_constructive_countermodel' depends on axioms: [propext, Classical.choice, Quot.sound]

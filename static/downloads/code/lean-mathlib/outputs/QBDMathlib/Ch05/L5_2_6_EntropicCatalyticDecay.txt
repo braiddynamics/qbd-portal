@@ -1,0 +1,3 @@
+'QBDMathlib.Ch05.entropic_catalytic_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch05.deletion_taylor_polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch05.damped_deletion_remainder' depends on axioms: [propext, Classical.choice, Quot.sound]

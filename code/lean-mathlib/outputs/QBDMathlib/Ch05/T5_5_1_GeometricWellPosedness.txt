@@ -1,0 +1,5 @@
+'QBDMathlib.Ch05.finite_ball_cover_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch05.geometric_precompactness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch05.geometric_precompactness_of_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch05.measured_geometric_precompactness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch05.geometric_well_posedness' depends on axioms: [propext, Classical.choice, Quot.sound]

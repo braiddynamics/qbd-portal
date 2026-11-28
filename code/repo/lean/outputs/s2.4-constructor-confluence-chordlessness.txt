@@ -1,4 +1,0 @@
-'ConstructorConfluence.frozen_constructor_confluence' depends on axioms: [propext, Classical.choice, Quot.sound]
-'ConstructorConfluence.isolated_cycle_two_path' depends on axioms: [propext, Quot.sound]
-'ConstructorConfluence.reciprocal_chord_threshold' depends on axioms: [propext, Quot.sound]
-'ConstructorConfluence.chorded_cycle_asymmetric_irreflexive' depends on axioms: [propext, Quot.sound]

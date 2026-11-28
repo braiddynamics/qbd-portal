@@ -90,7 +90,7 @@ A localized subgraph $\xi \subset G$ exhibits **Local Reducibility** if there ex
 :::info[**Structural Instability of Trivial Knots driven by Vacuum Fluctuations**]
 :::
 
-The formal definition of local reducibility establishes a direct correspondence between topological triviality and thermodynamic instability. In the context of the Causal Graph, a structure lacking a fundamental topological lock, such as a non-trivial knot invariant, presents no barrier to the vacuum's inherent drive toward simplification. This vulnerability is akin to the decay of unstable states in quantum systems, where the absence of a selection rule (conservation law) permits rapid transition to a lower energy configuration. The ambient thermal noise, manifested as the stochastic application of the rewrite rule $\mathcal{R}$, continuously explores the local phase space of the graph, similar to the thermal agitation modeled in <Cite id="A.75" label="(van Kampen, 1992)" /> for chemical reactions.
+The formal definition of local reducibility establishes a direct correspondence between topological triviality and thermodynamic instability. In the context of the Causal Graph, a structure lacking a fundamental topological lock, such as a non-trivial knot invariant, presents no barrier to the vacuum's inherent drive toward simplification. This vulnerability is akin to the decay of unstable states in quantum systems, where the absence of a selection rule (conservation law) permits rapid transition to a lower energy configuration. The ambient thermal noise, manifested as the stochastic application of the rewrite rule $\mathcal{R}$, continuously explores the local phase space of the graph, similar to the thermal agitation modeled in <Cite id="A.106" label="(van Kampen, 1992)" /> for chemical reactions.
 
 If a subgraph admits a sequence of local operations that reduces its complexity without requiring a coordinated global rearrangement, the system inevitably traverses this path due to the overwhelming statistical weight of the vacuum state. One may conceptualize this vulnerability through the mechanics of a "slip-knot." While a slip-knot may momentarily appear complex and localized, it lacks the essential entanglement required to resist deformation. A series of uncoordinated local perturbations, analogous to the random fluctuations of the rewrite rule, suffices to unravel the structure completely. The condition of reducibility implies that the transformation from the excited state to the vacuum state proceeds monotonically downward in the complexity landscape. No energy barrier or "activation energy" exists to halt the dissolution. Consequently, any topological fluctuation that fails to achieve a prime, irreducible configuration functions merely as a transient resonance; the vacuum "digests" these trivial excitations, returning the local geometry to the sparse equilibrium of the background. Persistence, therefore, demands an architecture that local operations cannot dismantle.
 
@@ -498,11 +498,11 @@ All five arms satisfy their tested predicates. Type II digon and double-path fra
 :::note[**Lean 4 Encoding of Legality-Indexed Elementary Tasks via Dependent Task Space and Reidemeister Realization**]
 :::
 
-Type-theoretic certification of the local task guards, braid identities, and deletion complexity (**Reducibility of Trivial Topologies** <Ref id="6.1.3.1" label="§6.1.3.1" />) (**Elementary Task Space** <Ref id="1.5.1" label="§1.5.1" />) proceeds via the following verification strategy:
+Type-theoretic certification of the local task guards, braid identities, and deletion complexity in **Reducibility of Trivial Topologies** <Ref id="6.1.3.1" label="§6.1.3.1" /> proceeds via the following verification strategy:
 
-1.  **Algebraic Braid Group and Graph Fragment Encoding:** The inductive types `BraidGen` and `BraidEquiv` formalize the Artin braid group $B_3$ modulo Yang-Baxter/Reidemeister III relations, while `LegalDel` and `LegalAdd` encode dependent elementary task guards over finite graph fragments.
-2.  **Topological Realization and Invariance Theorems:** The realization map `reid_to_braid` lifts Reidemeister generators into braid words, with theorems `typeI_is_trivial_braid` and `typeIII_realizes_braid_relation` formally certifying braid group equivalence to the Artin exchange $\sigma_1\sigma_2\sigma_1 \sim \sigma_2\sigma_1\sigma_2$.
-3.  **Strict Complexity Descent under Deletion:** List induction in `del_decreases_complexity` proves that deleting a present edge strictly decreases the encoded edge count.
+1.  **Model:** Inductive three-strand Artin braid words modulo the Yang-Baxter relation, Reidemeister generator maps, and legality-indexed edge addition and deletion guards over finite graph fragments model local moves of **Elementary Task Space** <Ref id="1.5.1" label="§1.5.1" />.
+2.  **Certified Claims:** The module certifies triviality of Type I moves, realization of the Artin braid exchange $\sigma_1\sigma_2\sigma_1 \sim \sigma_2\sigma_1\sigma_2$ under Type III moves, and strict decrease of encoded edge-list complexity under certified edge deletion for **Reducibility of Trivial Topologies** <Ref id="6.1.3.1" label="§6.1.3.1" />.
+3.  **Scope Boundary:** The addition guard checks distinct endpoints and edge freshness locally. Lifting a full diagram word into a PUC-compliant graph trajectory requires graph-side certificates at each intermediate step that lie outside this local module.
 
 ```lean
 -- ============================================================================
@@ -657,10 +657,16 @@ theorem del_decreases_complexity
         have ih' : (applyDel tl e).length < tl.length := by
           simpa [complexity] using ih htl
         simp [heq, Nat.succ_lt_succ ih']
+
+#print axioms artin_braid_relation
+#print axioms typeI_is_trivial_braid
+#print axioms typeIII_realizes_braid_relation
+#print axioms del_decreases_complexity
 ```
 
 **Verification Summary:**
-The Lean module checks the Type I and Type III braid-word identities in the declared equivalence relation and the strict decrease of the edge-list length for a certified deletion. Its addition guard checks distinct endpoints and edge freshness. A PUC-compliant lift of a diagram word requires graph-side certificates for each intermediate task. The validated local results supply inputs to such a construction.
+
+The machine-checked proofs confirm the Type I and Type III braid-word identities in the declared equivalence relation and strict decrease of edge-list length under every certified deletion. Local addition guards verify distinct endpoints and edge freshness, while lifting a full diagram word into a PUC-compliant graph trajectory requires intermediate graph-side certificates outside this module. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the local algebraic and complexity claims of **Reducibility of Trivial Topologies** <Ref id="6.1.3.1" label="§6.1.3.1" />.
 
 ### 6.1.3.4 Commentary: Thermodynamic Simplification {#6.1.3.4}
 
@@ -1056,7 +1062,7 @@ Q.E.D.
 :::info[**Preservation of global structure via protected local dynamics**]
 :::
 
-Sector separation is exact for the protected family (**Topological Barrier** <Ref id="6.1.5" label="§6.1.5" />). The relevant invariant is a global property of a closed embedded knot or link. For example, two disjoint closed components preserve their Gauss linking number throughout an intersection-free deformation. A diagrammatic writhe is sensitive to a Type I move, so a writhe-based argument needs a specified framing or a restricted move family that preserves the chosen quantity. This use of global observables accords with the treatment of knot invariants in <Cite id="A.81" label="(Witten, 1989)" />.
+Sector separation is exact for the protected family (**Topological Barrier** <Ref id="6.1.5" label="§6.1.5" />). The relevant invariant is a global property of a closed embedded knot or link. For example, two disjoint closed components preserve their Gauss linking number throughout an intersection-free deformation. A diagrammatic writhe is sensitive to a Type I move, so a writhe-based argument needs a specified framing or a restricted move family that preserves the chosen quantity. This use of global observables accords with the treatment of knot invariants in <Cite id="A.114" label="(Witten, 1989)" />.
 
 A topology-changing graph path requires a separate admission argument. The exact edge balance applies to a supplied legal sequence (**Reducibility of Trivial Topologies** <Ref id="6.1.3" label="§6.1.3" />). The path bound here also starts from a supplied sequence and quantifies the probability of its prescribed steps. Turning it into a decay-rate estimate would require control of the number and weights of competing paths, as well as a microscopic estimate of the accumulated cost for each.
 
@@ -1426,7 +1432,7 @@ Q.E.D.
 
 The **Exclusion of Single-Ribbon (n=1)** <Ref id="6.2.4" label="§6.2.4" /> separates the absence of inter-strand braiding from the dynamics of framing. The worked cost model assigns two supporting cycles to the first twist and then charges a linear marginal cost for each further twist. The cost therefore decreases when the count decreases. A Type II move lowers the number of marked crossings by cancelling a pair of opposite signs while leaving their net signed contribution unchanged.
 
-For a single ribbon with residual signed twist, the relaxation channel must include an admitted boundary release or another explicitly registered change of framing. In the graph model, such a path must also pass the elementary task legality checks at every step. The contrast with an inter-strand braid is the absence of a mutual braid obstruction, while fixed-boundary framing can still obstruct the proposed release. The same distinction between local errors and protected braid data motivates the comparison with <Cite id="A.44" label="(Kitaev, 2003)" />.
+For a single ribbon with residual signed twist, the relaxation channel must include an admitted boundary release or another explicitly registered change of framing. In the graph model, such a path must also pass the elementary task legality checks at every step. The contrast with an inter-strand braid is the absence of a mutual braid obstruction, while fixed-boundary framing can still obstruct the proposed release. The same distinction between local errors and protected braid data motivates the comparison with <Cite id="A.56" label="(Kitaev, 2003)" />.
 
 ### 6.2.4.3 Diagram: Decay of Single Ribbon {#6.2.4.3}
 
@@ -2898,7 +2904,7 @@ The **Spin Operator**, denoted $L_S$, is defined strictly as the global stabiliz
 :::info[**Characterization of Intrinsic Angular Momentum as Rung Parity**]
 :::
 
-The Spin Operator $L_S$ provides a mechanism for extracting the intrinsic angular momentum of a ribbon directly from its discrete geometry. In continuous spacetime, spin arises from representations of the Lorentz group; in the causal graph, it emerges from the parity of "rung excitations." This topological view of spin is consistent with the framework of <Cite id="A.9" label="(Baader & Nipkow, 1998)" /> on term rewriting, where properties are derived from the reduction rules of the system rather than assumed as primitives. Here, the "term" is the ribbon configuration, and the "reduction" is the measurement of its twist parity.
+The Spin Operator $L_S$ provides a mechanism for extracting the intrinsic angular momentum of a ribbon directly from its discrete geometry. In continuous spacetime, spin arises from representations of the Lorentz group; in the causal graph, it emerges from the parity of "rung excitations." This topological view of spin is consistent with the framework of <Cite id="A.10" label="(Baader & Nipkow, 1998)" /> on term rewriting, where properties are derived from the reduction rules of the system rather than assumed as primitives. Here, the "term" is the ribbon configuration, and the "reduction" is the measurement of its twist parity.
 
 Consider the ribbon as a ladder structure. In the ground state (untwisted), the rungs align without topological distortion. A twist introduces a disturbance that manifests as an excitation on the rungs. Specifically, the presence of a directed edge where vacuum quiescence would otherwise exist, or a flip in orientation relative to the frame. The operator $L_S$ acts as a parity checker for these excitations. It measures not the continuous angle of rotation but the discrete number of half-twists modulo 2.
 
@@ -3433,7 +3439,7 @@ Q.E.D.
 :::info[**Exclusion of Continuous Occupancy by Discrete Saturation**]
 :::
 
-The Binary State Principle asserts a fundamental discreteness: existence does not permit a continuum. An edge in the causal graph either connects two events, or it does not. No "partial connection" or "weighted influence" exists at the fundamental level. This strict binary encoding is a direct consequence of the graph-theoretic nature of the substrate, paralleling the foundational logic of <Cite id="A.22" label="(Diestel, 2017)" />, where edges are crisp set-theoretic relations.
+The Binary State Principle asserts a fundamental discreteness: existence does not permit a continuum. An edge in the causal graph either connects two events, or it does not. No "partial connection" or "weighted influence" exists at the fundamental level. This strict binary encoding is a direct consequence of the graph-theoretic nature of the substrate, paralleling the foundational logic of <Cite id="A.29" label="(Diestel, 2017)" />, where edges are crisp set-theoretic relations.
 
 This binary nature restricts the information capacity of any local region. A pair of vertices $(u, v)$ can support exactly two states: connected ($|1\rangle$) or disconnected ($|0\rangle$). This constitutes the physical realization of a qubit. By enforcing strict binary encoding, the theory prohibits the "stacking" of multiple particles on the same link. A state with "two edges" connecting $u$ and $v$ in the same direction does not exist in the configuration space. This saturation of local degrees of freedom serves as the precursor to the Pauli Exclusion Principle. Once a quantum state (an edge) is occupied, placing another particle there becomes physically impossible without altering the topology (creating a cycle), which the system forbids. The vacuum functions as a digital computer, not an analog one.
 
@@ -3996,11 +4002,11 @@ Q.E.D.
 :::note[**Lean 4 Encoding of Permutation-Fixed Writhe via Explicit Coordinate Proofs**]
 :::
 
-Type-theoretic validation of the relation established in the **Permutation-Fixed Writhe** <Ref id="7.3.6.1" label="§7.3.6.1" /> proceeds via the following verification strategy: The formal target concerns individual fixed integer labels (**Permutation-Fixed Writhe** <Ref id="7.3.6" label="§7.3.6" />).
+Type-theoretic validation of the fixed-label equivalence established in **Permutation-Fixed Writhe** <Ref id="7.3.6.1" label="§7.3.6.1" /> proceeds via the following verification strategy:
 
-1.  **Encoding:** The standalone Lean 4 and Mathlib v4.33.1 proof block encodes the integer writhe triple `WritheVector` over three ribbon coordinates, the constant configuration `uniform`, the coordinate permutation `permute`, and the pointwise invariance predicate `PermutationFixed`.
-2.  **Theorem Statement:** The displayed theorem `fixed_configurations` states that a triple satisfies `PermutationFixed` if and only if it equals `uniform k` for some integer `k`.
-3.  **Proof Closure:** The proof closes the equivalence via transposition swaps `(Equiv.swap 0 i)` and `funext` for necessity and `rfl` for sufficiency, certifying exact equality without extra axioms.
+1.  **Model:** Integer writhe triples over three ribbon coordinates, uniform constant configurations, coordinate permutations, and the pointwise permutation-invariance predicate model individual ribbon-writhe labels in **Permutation-Fixed Writhe** <Ref id="7.3.6" label="§7.3.6" />.
+2.  **Certified Claims:** The module certifies that an integer writhe triple is fixed pointwise by all coordinate permutations if and only if all three components share a single common integer value.
+3.  **Scope Boundary:** The formal target applies strictly to individual fixed integer coordinate triples. It does not equate this pointwise invariance predicate with the invariant singlet subspace of a quantum color representation.
 
 ```lean
 import Mathlib.Tactic
@@ -4043,7 +4049,8 @@ end QBD.Monograph.FixedWrithe
 ```
 
 **Verification Summary:**
-The minimal self-contained definitions `WritheVector`, `uniform`, `permute`, and `PermutationFixed` encode individual integer writhe triples and coordinate permutations. The tactic chain eliminates necessity using explicit index swaps with `Equiv.swap` and closes sufficiency by definitional equality; it does not equate this pointwise predicate with the invariant subspace of a quantum color representation. The kernel's acceptance of the closed proof term certifies the logical claim in the corresponding proof.
+
+The machine-checked proof establishes that an integer three-ribbon writhe triple is invariant under all coordinate permutations if and only if it is uniform. This pointwise coordinate characterization applies strictly to individual integer labels and does not equate the predicate with a quantum color-singlet subspace. The Lean 4 kernel accepts the closed proof term using only standard axioms, certifying the logical claim of **Permutation-Fixed Writhe** <Ref id="7.3.6.1" label="§7.3.6.1" />.
 
 ### 7.3.6.3 Commentary: Fixed Labels and Quantum Singlets {#7.3.6.3}
 
@@ -4126,11 +4133,11 @@ Q.E.D.
 :::note[**Lean 4 Encoding of Fixed-Charge Uniqueness via Explicit Coordinate Proofs**]
 :::
 
-Type-theoretic validation of the relation established in the **Fixed-Charge Uniqueness** <Ref id="7.3.7.1" label="§7.3.7.1" /> proceeds via the following verification strategy: The formal target retains the fixed integer charge as an explicit parameter (**Fixed-Charge Uniqueness** <Ref id="7.3.7" label="§7.3.7" />).
+Type-theoretic validation of the fixed-charge characterization established in **Fixed-Charge Uniqueness** <Ref id="7.3.7.1" label="§7.3.7.1" /> proceeds via the following verification strategy:
 
-1.  **Encoding:** The standalone Lean 4 and Mathlib v4.33.1 proof block defines `WritheVector` over three ribbon coordinates, the normalized rational charge `charge`, `uniform`, `permute`, and `PermutationFixed`, together with the helper lemmas `fixed_iff_uniform` and `charge_uniform`.
-2.  **Theorem Statement:** The displayed theorem `fixed_charge` asserts that `PermutationFixed w` and `charge w = k` hold together if and only if `w = uniform k`.
-3.  **Proof Closure:** The proof substitutes the constant characterization from `fixed_iff_uniform`, discharges integer-to-rational equality via `exact_mod_cast`, and verifies the converse by substitution, closing the biconditional cleanly.
+1.  **Model:** Three-component integer writhe triples, the normalized rational electric-charge functional, uniform configurations, and pointwise coordinate-permutation invariance model charged ribbon labels in **Fixed-Charge Uniqueness** <Ref id="7.3.7" label="§7.3.7" />.
+2.  **Certified Claims:** The module certifies that a writhe triple is both permutation-fixed and carries integer normalized charge $k$ if and only if it equals the uniform triple $(k, k, k)$.
+3.  **Scope Boundary:** Both permutation invariance and the fixed integer charge $k$ are retained as explicit parameters. The certificate establishes uniqueness within the permutation-fixed domain without excluding asymmetric writhe triples carrying the same total charge.
 
 ```lean
 import Mathlib.Tactic
@@ -4196,7 +4203,8 @@ end QBD.Monograph.ChargeUniqueness
 ```
 
 **Verification Summary:**
-The normalized charge functional `charge` and uniform label `uniform` express fixed integer charge directly on three-component writhe vectors. The proof term uses `fixed_iff_uniform`, `charge_uniform`, and `exact_mod_cast` to establish uniqueness within the fixed-configuration domain without excluding asymmetric configurations at the same charge. The kernel's acceptance of the closed proof term certifies the logical claim in the corresponding proof.
+
+The machine-checked proof confirms that within the permutation-fixed domain, a three-ribbon writhe triple carries integer normalized charge $k$ if and only if all three coordinates equal $k$. This characterization leaves asymmetric configurations at the same total charge outside its scope and takes fixed integer charge as an explicit parameter. The Lean 4 kernel accepts the closed proof term using only standard axioms, certifying the logical claim of **Fixed-Charge Uniqueness** <Ref id="7.3.7.1" label="§7.3.7.1" />.
 
 ### 7.3.7.3 Commentary: Ground State and Computational Excitation {#7.3.7.3}
 
@@ -4285,11 +4293,11 @@ Q.E.D.
 :::note[**Lean 4 Encoding of Low-Complexity Lepton Spectrum via Explicit Coordinate Proofs**]
 :::
 
-Type-theoretic validation of the relation established in the **Low-Complexity Lepton Spectrum** <Ref id="7.3.8.1" label="§7.3.8.1" /> proceeds via the following verification strategy: The complexity cutoff remains an explicit hypothesis of the formal target (**Low-Complexity Lepton Spectrum** <Ref id="7.3.8" label="§7.3.8" />).
+Type-theoretic validation of the bounded-complexity charge spectrum established in **Low-Complexity Lepton Spectrum** <Ref id="7.3.8.1" label="§7.3.8.1" /> proceeds via the following verification strategy:
 
-1.  **Encoding:** The standalone Lean 4 block defines integer writhe triples, rational normalized charge, absolute-writhe complexity, and pointwise coordinate-permutation invariance directly in the pinned Mathlib v4.33.1 environment.
-2.  **Theorem Statement:** The Lean declaration `selected_charges` asserts that every permutation-fixed triple satisfying the explicit complexity bound $C \le 3$ carries electric charge $-1$, $0$, or $1$.
-3.  **Proof Closure:** The closed proof reduces permutation invariance to uniform triples $(k, k, k)$, collapses the complexity bound to $|k| \le 1$, and checks the normalized charge at $k \in \{-1, 0, 1\}$ using only core Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
+1.  **Model:** Integer writhe triples, normalized rational electric charge, total absolute-writhe complexity, and pointwise coordinate-permutation invariance model low-complexity symmetric ribbon states in **Low-Complexity Lepton Spectrum** <Ref id="7.3.8" label="§7.3.8" />.
+2.  **Certified Claims:** The module certifies that every permutation-fixed writhe triple satisfying the complexity bound $C \le 3$ carries normalized electric charge in $\{-1, 0, 1\}$.
+3.  **Scope Boundary:** Both the permutation-fixed condition and the explicit complexity cutoff $C \le 3$ are retained as formal hypotheses. Deriving the cutoff from microscopic graph dynamics or excluding higher-complexity symmetric states lies outside this discrete arithmetic check.
 
 ```lean
 import Mathlib.Tactic
@@ -4359,7 +4367,8 @@ end QBD.Monograph.LowComplexity
 ```
 
 **Verification Summary:**
-The standalone module retains both the permutation-fixed predicate and the explicit complexity cutoff $C \le 3$ as explicit hypotheses rather than deriving the bound from microscopic graph dynamics or excluding higher-complexity symmetric labels. Within that discrete arithmetic model, the proof exhaustively certifies all allowed fixed-writhe charge values without auxiliary axioms or unproven admits. The kernel's acceptance of the closed proof term certifies the logical claim in the corresponding proof.
+
+The machine-checked proof exhaustively certifies that every permutation-fixed three-ribbon writhe triple with absolute-writhe complexity at most three carries normalized electric charge $-1$, $0$, or $1$. Both the permutation-fixed premise and the complexity cutoff $C \le 3$ remain explicit hypotheses rather than dynamical derivations from microscopic graph evolution. The Lean 4 kernel accepts the closed proof term using only standard axioms, certifying the logical claim of **Low-Complexity Lepton Spectrum** <Ref id="7.3.8.1" label="§7.3.8.1" />.
 
 ### 7.3.8.3 Commentary: Symmetry and Complexity Selection {#7.3.8.3}
 
@@ -4864,7 +4873,7 @@ Q.E.D.
 :::info[**Decoupling of Particle Mass from Vacuum Thermal Fluctuations**]
 :::
 
-Fundamental particles maintain stable rest masses despite the thermodynamic nature of the vacuum. As demonstrated in **Thermodynamic Equivalence** <Ref id="7.4.3.1" label="§7.4.3.1" />, the entropy $S$ vanishes for a protected topological state. This implies the particle effectively exists at absolute zero temperature, even if the surrounding vacuum is "hot" with fluctuations. This result resonates with the findings of <Cite id="A.77" label="(Verlinde, 2011)" /> on entropic gravity, where the emergence of inertia and mass is linked to the information content on holographic screens. Here, the "screen" is the topological boundary of the braid itself, which locks in a fixed information content (zero entropy) for the particle state.
+Fundamental particles maintain stable rest masses despite the thermodynamic nature of the vacuum. As demonstrated in **Thermodynamic Equivalence** <Ref id="7.4.3.1" label="§7.4.3.1" />, the entropy $S$ vanishes for a protected topological state. This implies the particle effectively exists at absolute zero temperature, even if the surrounding vacuum is "hot" with fluctuations. This result resonates with the findings of <Cite id="A.108" label="(Verlinde, 2011)" /> on entropic gravity, where the emergence of inertia and mass is linked to the information content on holographic screens. Here, the "screen" is the topological boundary of the braid itself, which locks in a fixed information content (zero entropy) for the particle state.
 
 Because the particle constitutes a single, rigid logical state (a code word), it lacks internal microstates that thermal noise could excite without breaking the particle entirely. The free energy $F = U - TS$ reduces to $F = U$. The mass is purely determined by the internal structural energy (the number of 3-cycles). This isolation shields the properties of matter from the chaotic environment of the quantum foam. An electron possesses the same mass whether in a cryostat or the center of a star because its topology protects its internal "machinery" from thermal degradation.
 
@@ -7762,7 +7771,7 @@ The **Chiral Invariant**, denoted $\chi$, is defined strictly as a topological q
 :::info[**Definition of Handedness through Temporal Directionality**]
 :::
 
-The **Chiral Invariant** <Ref id="8.4.1" label="§8.4.1" /> connects the direction of time to the handedness of particles. In a static knot, left and right are arbitrary conventions; one could flip the image and the physics would look the same. However, in a causal graph, the flow of timestamps provides an absolute reference frame that breaks this symmetry. This inherent directionality resonates with <Cite id="A.46" label="(Lamport, 1978)" /> theory of logical clocks, where the ordering of events is primary. In QBD, this ordering doesn't just sequence events; it determines the geometric orientation of interactions, distinguishing "forward" twists from "backward" ones.
+The **Chiral Invariant** <Ref id="8.4.1" label="§8.4.1" /> connects the direction of time to the handedness of particles. In a static knot, left and right are arbitrary conventions; one could flip the image and the physics would look the same. However, in a causal graph, the flow of timestamps provides an absolute reference frame that breaks this symmetry. This inherent directionality resonates with <Cite id="A.60" label="(Lamport, 1978)" /> theory of logical clocks, where the ordering of events is primary. In QBD, this ordering doesn't just sequence events; it determines the geometric orientation of interactions, distinguishing "forward" twists from "backward" ones.
 
 Defining chirality based on the timestamp difference of the crossing strands links geometry to causality. A left-handed crossing is defined as one where the over-crossing strand is causally earlier than the under-crossing one. This is a structural property, not just a label. The **Chiral Invariant** <Ref id="8.4.1" label="§8.4.1" /> allows the physics to distinguish between a process and its mirror image, providing the necessary hook for Parity Violation. The universe is not mirror-symmetric because the arrow of time breaks the symmetry between forward and backward crossing orders. The geometry of the weak force is literally shaped by the flow of time.
 
@@ -9813,7 +9822,7 @@ Across the $1{,}000$ seeded density draws, the mean Yukawa couplings scale inver
 :::info[**Explanation of Yukawa Couplings via Supply-Demand Ratios**]
 :::
 
-The "Flavor Problem", why fermion masses span 6 orders of magnitude, is solved here by the **topological Yukawa identity** <Ref id="8.7.5" label="§8.7.5" />. The coupling $y_f$ is defined as the ratio of "Demand" (the particle's complexity) to "Supply" (the vacuum's density). This ratio-based coupling mirrors the resource allocation models found in network theory, where the cost of a connection is proportional to the traffic it must support, a concept explored in the context of random graphs by <Cite id="A.14" label="(Bollobás, 2001)" />.
+The "Flavor Problem", why fermion masses span 6 orders of magnitude, is solved here by the **topological Yukawa identity** <Ref id="8.7.5" label="§8.7.5" />. The coupling $y_f$ is defined as the ratio of "Demand" (the particle's complexity) to "Supply" (the vacuum's density). This ratio-based coupling mirrors the resource allocation models found in network theory, where the cost of a connection is proportional to the traffic it must support, a concept explored in the context of random graphs by <Cite id="A.17" label="(Bollobás, 2001)" />.
 
 * **Light particles (such as the electron):** Minimal topological complexity ($N \sim 1$) means demand is easily met by local vacuum cycles, yielding a tiny Yukawa coupling $y_f$.
 * **Heavy particles (such as the top quark):** Massive complexity ($N \sim 10^6$ from quadratic torsion) creates huge demand, forcing a large coupling $y_f \approx 1$.
@@ -10278,7 +10287,7 @@ Q.E.D.
 
 As established in **Rank Conditions** <Ref id="9.1.2" label="§9.1.2" />, a hard, non-negotiable lower bound is placed on the complexity of the unifying gauge group. In Lie algebra theory, the "rank" of a group corresponds directly to the number of mutually commuting generators. In physics terms this translates to the number of quantum numbers that can be simultaneously conserved and measured. The Standard Model requires the conservation of four distinct charges: the two diagonal generators of color ($T_3, T_8$), the third component of weak isospin ($T_3$), and the hypercharge ($Y$). This implies that the "diagonal bandwidth" of the unification group must be at least 4.
 
-This constraint is not merely an algebraic technicality; it is a topological constraint on the connectivity of the underlying braid. If the group had a rank of 3 (like $SU(4)$), it would be geometrically impossible to distinguish a quark from a lepton while simultaneously maintaining color conservation; the "address space" of the particle would be too small to encode all necessary information. <Cite id="A.66" label="(Sachs, 1962)" /> systematically explored the properties of graph spectra related to Lie algebras, providing the mathematical groundwork for linking the discrete connectivity of graphs to the continuous symmetries of rank-constrained groups. His work illustrates that the dimensionality of the "hole structure" in the graph (the rank) dictates the complexity of the symmetries it can support. Consequently, the minimal simple group that satisfies this rank-4 condition is $SU(5)$. This provides a group-theoretical justification for the 5-ribbon braid model: fewer than 5 ribbons cannot generate enough diagonal operators to label the particles of the Standard Model.
+This constraint is not merely an algebraic technicality; it is a topological constraint on the connectivity of the underlying braid. If the group had a rank of 3 (like $SU(4)$), it would be geometrically impossible to distinguish a quark from a lepton while simultaneously maintaining color conservation; the "address space" of the particle would be too small to encode all necessary information. <Cite id="A.93" label="(Sachs, 1962)" /> systematically explored the properties of graph spectra related to Lie algebras, providing the mathematical groundwork for linking the discrete connectivity of graphs to the continuous symmetries of rank-constrained groups. His work illustrates that the dimensionality of the "hole structure" in the graph (the rank) dictates the complexity of the symmetries it can support. Consequently, the minimal simple group that satisfies this rank-4 condition is $SU(5)$. This provides a group-theoretical justification for the 5-ribbon braid model: fewer than 5 ribbons cannot generate enough diagonal operators to label the particles of the Standard Model.
 
 The rank comparison applies to the compact gauge-group embedding stated in the argument. A finite central quotient of the Standard Model product changes its global topology but not its Lie-algebra rank, so the same lower bound remains available at that level. Rank sufficiency is only a necessary condition: it does not identify a unique target group, produce a chiral matter representation or establish anomaly cancellation for any proposed physical spectrum.
 
@@ -10616,7 +10625,7 @@ The **Penta-Ribbon Braid** is herein defined as the composite topological struct
 
 The five-strand braid supplies the topological setting for the candidate represented sector (**Penta-Ribbon** <Ref id="9.2.1" label="§9.2.1" />). The model proposes a common ribbon structure for the matter multiplets, but the five-coordinate representation and its physical interpretation require explicit encoding data. The four adjacency labels index neighboring exchange directions. The enlarged compact Lie algebra additionally requires the admitted diagonal imbalance controls; four symmetric exchanges alone have the smaller ten-dimensional closure.
 
-This approach resonates with the seminal work of <Cite id="A.81" label="(Witten, 1989)" />, who demonstrated how Chern-Simons theory on 3-manifolds (specifically the knot complement) generates the quantum invariants of knots. Witten effectively linked the topology of braids to the Hilbert spaces of quantum field theories. In QBD, this relationship is inverted: the "quantum field" is simply the local state of the graph, and the "knot invariants" (like crossing number and writhe) become the conserved quantum numbers of the particle (mass, charge, spin). By defining matter this way, the theory moves away from point particles to extended, relational structures. A "particle" is no longer a dimensionless dot; it is a specific, stable braiding pattern of this 5-strand cable. Through the **Principle of Unique Causality (PUC)** <Ref id="2.3.4" label="§2.3.4" />, this cable is prevented from tangling into acausal knots (closed timelike curves), preserving the logical consistency of the particle's history.
+This approach resonates with the seminal work of <Cite id="A.114" label="(Witten, 1989)" />, who demonstrated how Chern-Simons theory on 3-manifolds (specifically the knot complement) generates the quantum invariants of knots. Witten effectively linked the topology of braids to the Hilbert spaces of quantum field theories. In QBD, this relationship is inverted: the "quantum field" is simply the local state of the graph, and the "knot invariants" (like crossing number and writhe) become the conserved quantum numbers of the particle (mass, charge, spin). By defining matter this way, the theory moves away from point particles to extended, relational structures. A "particle" is no longer a dimensionless dot; it is a specific, stable braiding pattern of this 5-strand cable. Through the **Principle of Unique Causality (PUC)** <Ref id="2.3.4" label="§2.3.4" />, this cable is prevented from tangling into acausal knots (closed timelike curves), preserving the logical consistency of the particle's history.
 
 ### 9.2.1.2 Diagram: Penta-Ribbon Unification {#9.2.1.2}
 
@@ -11997,11 +12006,11 @@ The explicit $5\times 5$ nested-bracket basis $\{F_{pq}, S_{pq}, H_p\}$ spans ex
 :::note[**Lean 4 Encoding of Closed Lie Algebra via Explicit Coordinate Proofs**]
 :::
 
-Type-theoretic validation of the relation established in the **Closed Lie Algebra** <Ref id="9.2.11.1" label="§9.2.11.1" /> proceeds via the following verification strategy: The formal conclusion concerns the matrix closure, not physical control admission (**Closed Lie Algebra** <Ref id="9.2.11" label="§9.2.11" />).
+Type-theoretic validation of the matrix Lie algebra closure established in **Closed Lie Algebra** <Ref id="9.2.11.1" label="§9.2.11.1" /> proceeds via the following verification strategy:
 
-1.  **Encoding:** The self-contained proof block specifies the mathematical objects independently of the target conclusion in the pinned Lean and Mathlib v4.33.1 environment.
-2.  **Theorem Statement:** The displayed theorem specializes the proved relation to the stated hypotheses without assuming its conclusion.
-3.  **Proof Closure:** The closed proof uses the mirrored dependency module and the displayed theorem to certify exactly the specified relation.
+1.  **Model:** Explicit complex $5 \times 5$ skew-Hermitian traceless matrices and real antisymmetric $5 \times 5$ matrices with commutator brackets model the target $\mathfrak{so}(5)$ and $\mathfrak{su}(5)$ algebras of **Closed Lie Algebra** <Ref id="9.2.11" label="§9.2.11" />.
+2.  **Certified Claims:** The module certifies the full Lie-algebra equalities for the bracket-generated spans together with explicit real coordinate equivalences establishing dimensions $10$ and $24$.
+3.  **Scope Boundary:** The formalization specializes to $n = 5$ matrix algebras and certifies algebraic commutator closure rather than physical Hamiltonian realizability or control admission on the discrete graph substrate.
 
 ```lean
 import Mathlib.Tactic
@@ -13166,7 +13175,8 @@ end QBD.Monograph.PentaClosure
 ```
 
 **Verification Summary:**
-The self-contained block defines both target algebras independently, exhibits bracket-generated bases and constructs real coordinate equivalences of dimensions ten and twenty-four. It proves the full algebra equalities as well as the counts. The specialization concerns matrices, not physical Hamiltonian availability. The full block and this specialization are mirrored together in the Lean repository, and compilation is checked separately from structural validation. The kernel's acceptance of the closed proof term certifies the logical claim in the corresponding proof.
+
+The machine-checked proof independently defines the $n = 5$ target matrix algebras, exhibits bracket-generated bases, establishes the full Lie-algebra equalities, and constructs real coordinate equivalences of dimensions ten and twenty-four. This formal certificate concerns matrix commutator closure at $n = 5$ rather than physical Hamiltonian availability or dynamical control admission. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the algebraic closure claim of **Closed Lie Algebra** <Ref id="9.2.11.1" label="§9.2.11.1" />.
 
 ### 9.2.11.4 Commentary: Closure of Unified Force {#9.2.11.4}
 
@@ -13889,7 +13899,7 @@ The **Leptoquark Processes** are defined strictly as transient physical rewrite 
 
 The **Leptoquark Processes** <Ref id="9.4.1" label="§9.4.1" /> introduces the "X and Y bosons," the legendary force carriers of Grand Unification. In standard models, these are massive particles. In QBD, they are demystified as specific, transient rewrite operations ($\mathcal{R}_{LQ}$). They are not particles that "live" in the vacuum like electrons; they are high-energy events that bridge the gap between the color sectors (ribbons 1-3) and the weak sectors (ribbons 4-5).
 
-An X-boson event is literally the process of a color ribbon twisting into a weak ribbon. This explains why they mediate proton decay: they allow a quark (color ribbon) to transform into a lepton (weak ribbon), violating baryon number. Their immense mass ($10^{15}$ GeV) reflects the immense topological "tension" required to execute this cross-sector twist in the rigid low-energy vacuum. This transient nature aligns with the concept of "virtual particles" in QFT but gives it a rigorous topological definition: they are non-local graph updates that cannot persist as stable structures. <Cite id="A.9" label="(Baader & Nipkow, 1998)" /> discuss the termination properties of rewrite systems; here, the "termination" of a leptoquark process is immediate because the resulting topology is unstable in the low-temperature vacuum, decaying back into separate color and weak sectors.
+An X-boson event is literally the process of a color ribbon twisting into a weak ribbon. This explains why they mediate proton decay: they allow a quark (color ribbon) to transform into a lepton (weak ribbon), violating baryon number. Their immense mass ($10^{15}$ GeV) reflects the immense topological "tension" required to execute this cross-sector twist in the rigid low-energy vacuum. This transient nature aligns with the concept of "virtual particles" in QFT but gives it a rigorous topological definition: they are non-local graph updates that cannot persist as stable structures. <Cite id="A.10" label="(Baader & Nipkow, 1998)" /> discuss the termination properties of rewrite systems; here, the "termination" of a leptoquark process is immediate because the resulting topology is unstable in the low-temperature vacuum, decaying back into separate color and weak sectors.
 
 ---
 
@@ -14759,7 +14769,7 @@ The **Folded Topology** representing the neutrino is topologically defined as a 
 
 The **Folded Topology** <Ref id="9.6.1" label="§9.6.1" /> introduces the topological structure of the neutrino: the "Folded Braid." Unlike charged leptons, which are open braids connecting infinity to infinity, the neutrino is defined as a loop structure where a braid segment ($\beta_+$) is joined to its anti-braid ($\beta_-$). This folding creates a "neutral" object, the twists cancel out globally ($Q=0$).
 
-Topologically, it is the simplest possible closed loop one can form in the graph. The left segment $\beta_+$ (exhibiting positive writhe from overcrossings) and right segment $\beta_-$ (exhibiting negative writhe from undercrossings) meet at a central fold vertex, ensuring that opposing writhes cancel globally ($w_{\text{total}} = 0$) to yield electric neutrality ($Q=0$), while local symmetries among the three-ribbon segments guarantee color singlet invariance. The strain at the fold vortex introduces minimal non-zero complexity for stability, enforcing a Majorana-like pairing. This minimality explains why neutrinos are so light and ghostly; lacking open ends to hook into the electromagnetic field, they slip through the causal web as self-contained topological bubbles, resonating with the foundational structures explored by <Cite id="A.68" label="(Sati & Schreiber, 2025)" /> in their "quantum monadology," where fundamental units are self-contained, indivisible entities.
+Topologically, it is the simplest possible closed loop one can form in the graph. The left segment $\beta_+$ (exhibiting positive writhe from overcrossings) and right segment $\beta_-$ (exhibiting negative writhe from undercrossings) meet at a central fold vertex, ensuring that opposing writhes cancel globally ($w_{\text{total}} = 0$) to yield electric neutrality ($Q=0$), while local symmetries among the three-ribbon segments guarantee color singlet invariance. The strain at the fold vortex introduces minimal non-zero complexity for stability, enforcing a Majorana-like pairing. This minimality explains why neutrinos are so light and ghostly; lacking open ends to hook into the electromagnetic field, they slip through the causal web as self-contained topological bubbles, resonating with the foundational structures explored by <Cite id="A.95" label="(Sati & Schreiber, 2025)" /> in their "quantum monadology," where fundamental units are self-contained, indivisible entities.
 
 ### 9.6.1.2 Diagram: Folded Braid {#9.6.1.2}
 
@@ -16298,7 +16308,7 @@ The **Braid Code Stabilizer Group**, denoted $\mathcal{S}$, is defined as the ab
 :::info[**Definition of Topological Integrity Rules**]
 :::
 
-The **Stabilizer Group** <Ref id="10.2.1" label="§10.2.1" /> introduces the "Stabilizer Group" for the braid code. In quantum error correction, stabilizers are operators that check for errors without destroying the quantum state. Here, these operators are not arbitrary matrices; they are geometric checks on the graph. This framework directly applies the stabilizer formalism pioneered by <Cite id="A.33" label="(Gottesman, 1997)" />, which generalizes the idea of parity checks to the quantum domain. Just as Gottesman's stabilizers define a codespace as the +1 eigenspace of a group of Pauli operators, the geometric stabilizers define the physical vacuum as the subspace satisfying all topological consistency conditions.
+The **Stabilizer Group** <Ref id="10.2.1" label="§10.2.1" /> introduces the "Stabilizer Group" for the braid code. In quantum error correction, stabilizers are operators that check for errors without destroying the quantum state. Here, these operators are not arbitrary matrices; they are geometric checks on the graph. This framework directly applies the stabilizer formalism pioneered by <Cite id="A.42" label="(Gottesman, 1997)" />, which generalizes the idea of parity checks to the quantum domain. Just as Gottesman's stabilizers define a codespace as the +1 eigenspace of a group of Pauli operators, the geometric stabilizers define the physical vacuum as the subspace satisfying all topological consistency conditions.
 
 * **Geometric Checks:** These verify that every 3-cycle is closed. A broken cycle signals a "bit-flip" error.
 * **Ribbon Integrity:** These ensure the ribbons are not frayed or cut.
@@ -20474,7 +20484,7 @@ Within Quantum Braid Dynamics, this algebraic mapping is pivotal for formalizing
 
 ---
 
-### 9. **Baader, F., & Nipkow, T. (1998).** {#A.9}
+### 10. **Baader, F., & Nipkow, T. (1998).** {#A.10}
 **"Term Rewriting and All That"**
     * **Link:** [http://dx.doi.org/10.1017/CBO9781139172752](http://dx.doi.org/10.1017/CBO9781139172752)
 
@@ -20487,7 +20497,7 @@ QBD operates as a discrete dynamical system driven by graph rewriting. In Chapte
 
 ---
 
-### 14. **Bollobás, B. (2001).** {#A.14}
+### 17. **Bollobás, B. (2001).** {#A.17}
 **"Random Graphs (2nd ed.)"**
     * **Link:** [https://doi.org/10.1017/CBO9780511814068](https://doi.org/10.1017/CBO9780511814068)
 
@@ -20500,7 +20510,7 @@ This reference is integral to the random graph audits conducted in Chapter 5. To
 
 ---
 
-### 20. **Coleman, S. (1977).** {#A.20}
+### 24. **Coleman, S. (1977).** {#A.24}
 **"The Uses of Instantons"**
     * **Link:** [http://www.physics.mcgill.ca/~jcline/742/Coleman-Instantons.pdf](http://www.physics.mcgill.ca/~jcline/742/Coleman-Instantons.pdf)
 
@@ -20513,7 +20523,7 @@ Instantons are the continuous analogs of the non-perturbative transition operati
 
 ---
 
-### 22. **Diestel, R. (2017).** {#A.22}
+### 29. **Diestel, R. (2017).** {#A.29}
 **"Graph Theory (5th ed.)"**
 - *Springer*
     * **Link:** [https://diestel-graph-theory.com/](https://diestel-graph-theory.com/)
@@ -20527,7 +20537,7 @@ This textbook is the foundation for the graph-theoretic proofs across the monogr
 
 ---
 
-### 33. **Gottesman, D. (1997).** {#A.33}
+### 42. **Gottesman, D. (1997).** {#A.42}
 **"Stabilizer Codes and Quantum Error Correction"**
     * **Link:** [https://arxiv.org/abs/quant-ph/9705052](https://arxiv.org/abs/quant-ph/9705052)
 
@@ -20540,7 +20550,7 @@ The stabilizer formalism is the leading tool used to protect the topological gra
 
 ---
 
-### 38. **Jacobson, T. (1995).** {#A.38}
+### 50. **Jacobson, T. (1995).** {#A.50}
 **"Thermodynamics of Spacetime: The Einstein Equation of State"**
     * **Link:** [https://arxiv.org/abs/gr-qc/9504004](https://arxiv.org/abs/gr-qc/9504004)
 
@@ -20553,7 +20563,7 @@ Jacobson's emergent gravity derivation is a key physical pillar for the geometro
 
 ---
 
-### 42. **Jones, V. F. R. (1985).** {#A.42}
+### 54. **Jones, V. F. R. (1985).** {#A.54}
 **"A polynomial invariant for knots via a von Neumann algebra"**
     * **Link:** [https://www.ams.org/bull/1985-12-01/S0273-0979-1985-15304-2/](https://www.ams.org/bull/1985-12-01/S0273-0979-1985-15304-2/)
 
@@ -20566,7 +20576,7 @@ The Jones polynomial is the direct topological invariant used to protect the par
 
 ---
 
-### 44. **Kitaev, A. Y. (2003).** {#A.44}
+### 56. **Kitaev, A. Y. (2003).** {#A.56}
 **"Fault-tolerant quantum computation by anyons"**
     * **Link:** [https://arxiv.org/abs/quant-ph/9707021](https://arxiv.org/abs/quant-ph/9707021)
 
@@ -20579,7 +20589,7 @@ Kitaev's toric code is the foremost conceptual model for the stabilizer-protecte
 
 ---
 
-### 46. **Lamport, L. (1978).** {#A.46}
+### 60. **Lamport, L. (1978).** {#A.60}
 **"Time, clocks, and the ordering of events in a distributed system"**
     * **Link:** [https://doi.org/10.1145/359545.359563](https://doi.org/10.1145/359545.359563)
 
@@ -20592,7 +20602,7 @@ Lamport's logical clock formalism is the starting point for the dual-time archit
 
 ---
 
-### 47. **Landauer, R. (1991).** {#A.47}
+### 62. **Landauer, R. (1991).** {#A.62}
 **"Information is Physical"**
     * **Link:** [https://doi.org/10.1063/1.881299](https://doi.org/10.1063/1.881299)
 
@@ -20605,7 +20615,7 @@ This physical principle is foundational for the dynamical rewrite engine formula
 
 ---
 
-### 50. **Maldacena, J. M. (1998).** {#A.50}
+### 70. **Maldacena, J. M. (1998).** {#A.70}
 **"The Large N Limit of Superconformal Field Theories and Supergravity"**
     * **Link:** [https://arxiv.org/abs/hep-th/9711200](https://arxiv.org/abs/hep-th/9711200)
 
@@ -20618,7 +20628,7 @@ This seminal duality provides the central conceptual paradigm for the holographi
 
 ---
 
-### 66. **Sachs, H. (1962).** {#A.66}
+### 93. **Sachs, H. (1962).** {#A.93}
 **"Über selbstkomplementäre Graphen"**
 - *Publicationes Mathematicae Debrecen*, 9, 270-288
     * **Link:** [https://scispace.com/pdf/uber-selbstkomplementare-graphen-2cpuwz9n.pdf](https://scispace.com/pdf/uber-selbstkomplementare-graphen-2cpuwz9n.pdf)
@@ -20632,7 +20642,7 @@ This reference is necessary for the tripartite braid audits conducted in Chapter
 
 ---
 
-### 68. **Sati, H., & Schreiber, U. (2025).** {#A.68}
+### 95. **Sati, H., & Schreiber, U. (2025).** {#A.95}
 **"The quantum monadology"**
     * **Link:** [https://ncatlab.org/schreiber/files/QuantumMonadology-250718.pdf](https://ncatlab.org/schreiber/files/QuantumMonadology-250718.pdf)
 
@@ -20645,7 +20655,7 @@ This categorical formulation is indispensable for the relational model defined i
 
 ---
 
-### 75. **van Kampen, N. G. (1992).** {#A.75}
+### 106. **van Kampen, N. G. (1992).** {#A.106}
 **"Stochastic Processes in Physics and Chemistry (2nd ed.)"**
 - *North-Holland*
     * **Link:** [https://books.google.com/books?id=N6II-6HlPxEC](https://books.google.com/books?id=N6II-6HlPxEC)
@@ -20659,7 +20669,7 @@ This textbook is the direct reference for the stochastic master equations formul
 
 ---
 
-### 77. **Verlinde, E. (2011).** {#A.77}
+### 108. **Verlinde, E. (2011).** {#A.108}
 **"On the Origin of Gravity and the Laws of Newton"**
     * **Link:** [https://arxiv.org/abs/1001.0785](https://arxiv.org/abs/1001.0785)
 
@@ -20672,7 +20682,7 @@ Verlinde's entropic gravity is a central conceptual foundation for the discrete 
 
 ---
 
-### 80. **Wilson, K. G. (1975).** {#A.80}
+### 113. **Wilson, K. G. (1975).** {#A.113}
 **"The renormalization group: Critical phenomena and the Kondo problem"**
     * **Link:** [https://journals.aps.org/rmp/abstract/10.1103/RevModPhys.47.773](https://journals.aps.org/rmp/abstract/10.1103/RevModPhys.47.773)
 
@@ -20685,7 +20695,7 @@ The renormalization group is the main tool used to calculate the continuum limit
 
 ---
 
-### 81. **Witten, E. (1989).** {#A.81}
+### 114. **Witten, E. (1989).** {#A.114}
 **"Quantum Field Theory and the Jones Polynomial"**
     * **Link:** [https://projecteuclid.org/journals/communications-in-mathematical-physics/volume-121/issue-3/Quantum-field-theory-and-the-Jones-polynomial/cmp/1104178138.full](https://projecteuclid.org/journals/communications-in-mathematical-physics/volume-121/issue-3/Quantum-field-theory-and-the-Jones-polynomial/cmp/1104178138.full)
 

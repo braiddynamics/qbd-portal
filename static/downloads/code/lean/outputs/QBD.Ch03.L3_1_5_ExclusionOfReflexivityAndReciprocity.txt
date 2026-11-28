@@ -1,0 +1,3 @@
+'QBD.Ch03.VacuumTopology.no_self_loop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBD.Ch03.VacuumTopology.no_reciprocal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBD.Ch03.VacuumTopology.vacuum_directed_causal_link' depends on axioms: [propext, Classical.choice, Quot.sound]

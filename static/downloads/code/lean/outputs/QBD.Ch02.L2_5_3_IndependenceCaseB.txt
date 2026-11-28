@@ -1,0 +1,4 @@
+'QBD.Ch02.case_b_mediated_relation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBD.Ch02.case_b_accretion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBD.Ch02.independence_case_b' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBD.Ch02.initial_tree_all_axioms' depends on axioms: [propext, Classical.choice, Quot.sound]

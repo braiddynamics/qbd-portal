@@ -1,0 +1,4 @@
+'QBD.Ch02.mediated_irreflexive' depends on axioms: [propext, Quot.sound]
+'QBD.Ch02.mediated_interior_split' depends on axioms: [propext, Quot.sound]
+'QBD.Ch02.mediated_split_at' depends on axioms: [propext, Quot.sound]
+'QBD.Ch02.mediated_strict_join' depends on axioms: [propext, Quot.sound]

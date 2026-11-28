@@ -1,3 +1,0 @@
-'antisymmetry_insufficient' does not depend on any axioms
-'asymmetry_implies_irreflexivity' does not depend on any axioms
-'asymmetry_equiv_irreflexive_and_antisymmetric' does not depend on any axioms

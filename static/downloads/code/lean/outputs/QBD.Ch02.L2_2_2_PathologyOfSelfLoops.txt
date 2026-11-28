@@ -1,0 +1,4 @@
+'QBD.Ch02.self_loop_is_one_cycle' depends on axioms: [propext]
+'QBD.Ch02.dag_excludes_self_loop' depends on axioms: [propext]
+'QBD.Ch02.asymmetry_implies_irreflexivity' does not depend on any axioms
+'QBD.Ch02.asymmetry_equiv_irreflexive_and_antisymmetric' does not depend on any axioms

@@ -1,0 +1,3 @@
+'QBD.Ch02.parallel_addition_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBD.Ch02.parallel_benchmark_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBD.Ch02.parallel_benchmark_terminates' depends on axioms: [propext, Classical.choice, Quot.sound]

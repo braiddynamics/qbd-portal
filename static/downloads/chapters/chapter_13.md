@@ -750,12 +750,11 @@ The proof proceeds via Direct Construction, showing that the homeostatic state c
 │   └── 13.2.5.2 Commentary: Physical Significance
 │
 ├── 13.2.6 Proof: Emergent Field Equations
-│   └── 13.2.6.1 Calculation: Unified Field Equation Verification
+│   ├── 13.2.6.1 Calculation: Unified Field Equation Verification
+│   └── 13.2.6.2 Validation: Lean 4 Core
 │
-├── 13.2.7 Corollary: Immunity to Entropic Gravity Critiques
-│   └── 13.2.7.1 Calculation: Quantum Coherence & Conservative Mechanics
-│
-└── 13.2.8 Validation: Lean 4 Core
+└── 13.2.7 Corollary: Immunity to Entropic Gravity Critiques
+    └── 13.2.7.1 Calculation: Quantum Coherence & Conservative Mechanics
 ```
 
 ---
@@ -1318,154 +1317,16 @@ Protocol B: Thermodynamic Robustness (Affine Regression)
 **Conclusion:**
 The simulation confirms the validity of the discrete Einstein field equations across both deterministic and stochastic regimes. Protocol A establishes the exact quantization of the geometric response: the nucleation of a single 3-cycle generates a curvature increment $\Delta \mathcal{G} \approx 0.333333$ for a flux input $\Delta T = 1.0$, fixing the discrete gravitational coupling at $\kappa = 1/3$ with machine precision. Protocol B demonstrates the robustness of this law against vacuum fluctuations. The regression analysis yields a coefficient of determination $R^2 \approx 0.9979$, indicating that the linear signal dominates the thermodynamic noise. The extracted coupling $\kappa \approx 0.3348$ aligns with the theoretical target within $0.43\%$, and the vacuum intercept $\mathcal{G}_{\text{vac}} \approx 0.1655$ converges to the background curvature measured in Protocol A within $0.73\%$. This dual verification proves that the affine relation $\mathcal{G}_{ab} = \kappa T_{ab} + \Lambda$ constitutes a stable attractor of the graph dynamics.
 
----
-
-### 13.2.7 Corollary: Immunity to Entropic Gravity Critiques {#13.2.7}
-
-:::info[**Quantitative Resolution of Entropic Pathologies via Discreteness Suppression and Stationary Action**]
-:::
-
-A critical requirement for any emergent or thermodynamic formulation of gravity is demonstrating immunity to the foundational critiques raised against early entropic gravity models (e.g., Verlinde 2010):
-
-1. **Kobakhidze Critique (2011):** Kobakhidze pointed out that if gravity originated from an ambient thermal heat bath at the Unruh temperature $T_U = \frac{\hbar g}{2\pi c k_B}$, quantum particles would experience severe environmental decoherence. In the ultracold neutron experiments of Nesvizhevsky et al. (2002), neutrons bound in Earth's gravitational potential exhibit discrete, coherent quantum bouncer states with spatial wavepacket widths $z_1 \approx 13.7\,\mu\text{m}$ and coherence times exceeding $t_{\text{obs}} \ge 1.0\,\text{s}$. If an active thermal bath mediated gravity, decoherence would occur on microsecond timescales, obliterating the quantum interference fringes.
-In QBD, the vacuum is **not a thermal gas**; it is an informational ground state with zero heat bath. The quantum coherence suppression factor scales as $(\ell_0 / z_1)^2 \approx 1.39 \times 10^{-60}$. Consequently, the predicted QBD decoherence lifetime satisfies $\tau_{\text{QBD}} > 10^{59}\,\text{s}$, establishing complete consistency with quantum bouncer experiments.
-
-2. **Hossenfelder Critique (2011):** Hossenfelder showed that defining gravity via an entropic force $\boldsymbol{F} = T \nabla S$ is fundamentally dissipative: in non-static geometries or closed elliptical orbits, the line integral of an entropic force does not vanish ($\oint \boldsymbol{F} \cdot \mathrm{d}\boldsymbol{r} \ne 0$), resulting in rapid orbital decay.
-In QBD, the field equations derive strictly from a **Stationary Action Principle** ($\delta \mathcal{S} = 0$) on the discrete causal graph, rather than an irreversible thermodynamic gradient. Homeostatic detailed balance enforces $\oint \boldsymbol{F} \cdot \mathrm{d}\boldsymbol{r} \equiv 0.000000\,\text{J/kg}$, guaranteeing exact energy conservation over arbitrary Keplerian cycles.
-
-### 13.2.7.1 Calculation: Quantum Coherence & Conservative Mechanics {#13.2.7.1}
-
-:::note[**Numerical Evaluation of Ultracold Neutron Decoherence Suppression and Closed-Loop Orbital Work via Discrete Discreteness Ratios**]
-:::
-
-Verification of the quantum coherence persistence and conservative mechanics established in **Emergent Field Equations** <Ref id="13.2.2" label="§13.2.2" /> and **Variational Action Principle** <Ref id="13.2.3" label="§13.2.3" /> is based on the following numerical script:
-
-```python
-"""
-Prototype for §13.2.7.1 Calculation: Quantum Coherence & Conservative Mechanics
-Verifies immunity to Kobakhidze (ultracold neutron decoherence)
-and Hossenfelder (conservative celestial orbits).
-"""
-
-import math
-import numpy as np
-
-# Physical Constants (SI)
-HBAR = 1.054571817e-34       # J*s
-KB = 1.380649e-23            # J/K
-C = 299792458.0              # m/s
-G = 6.67430e-11              # m^3 / kg / s^2
-M_NEUTRON = 1.674927498e-27  # kg
-G_EARTH = 9.80665            # m/s^2
-
-def run_coherence_and_conservatism_validation():
-    # --------------------------------------------------------------------------
-    # PROTOCOL 1: KOBAKHIDZE CRITIQUE & ULTRACOLD NEUTRON COHERENCE
-    # --------------------------------------------------------------------------
-    # Nesvizhevsky et al. (2002) measured discrete quantum bouncer states of neutrons
-    # Spatial extent of first quantum state z_1 ~ 13.7 um
-    z1 = 13.7e-6
-    t_obs = 1.0  # Coherence observed >= 1.0 s
-    
-    # Verlinde's model posited an ambient thermal bath at Unruh temperature
-    T_unruh = (HBAR * G_EARTH) / (2.0 * math.pi * C * KB)
-    
-    # In an active thermal bath, standard environmental decoherence rate is:
-    # Gamma_dec = (2 * m^2 * gamma * k_B * T / hbar^2) * Delta_z^2
-    # Even with minimal kinematic relaxation gamma ~ k_B * T / hbar:
-    # A genuine thermal bath would cause rapid decoherence:
-    # tau_dec = 1 / Gamma_dec
-    
-    # Relational framework:
-    # Spacetime is not a thermal gas; it is a coherent quantum ground state (Delta U = 0).
-    # Matter is a topologically protected braid whose discreteness noise is suppressed
-    # by the Planckian ratio (ell_0 / Delta_z)^2:
-    ell_0 = math.sqrt(HBAR * G / (C**3))  # ~ 1.616e-35 m
-    discreteness_suppression = (ell_0 / z1)**2
-    tau_qbd = t_obs / discreteness_suppression  # >> 10^50 s
-    
-    # --------------------------------------------------------------------------
-    # PROTOCOL 2: HOSSENFELDER CRITIQUE & ORBITAL CONSERVATISM
-    # --------------------------------------------------------------------------
-    # Hossenfelder (2011) showed that thermal entropic gravity F = T grad(S) induces
-    # non-conservative dissipative drag oint F_diss . dr != 0 whenever grad(T) x grad(S) != 0.
-    # In QBD, the field equations derive from stationary Hamiltonian action delta S_action = 0.
-    # At the homeostatic fixed point R(G) = G, detailed balance div(T) = 0 identically suppresses
-    # entropic fluctuations (F_diss = -T_eff grad(S_rel) = 0).
-    M_sun = 1.989e30      # kg
-    r_orbit = 1.496e11    # 1 AU in m
-    eccentricity = 0.0167 # Earth orbital eccentricity
-    
-    n_pts = 2000
-    thetas = np.linspace(0, 2.0 * np.pi, n_pts)
-    rs = r_orbit * (1.0 - eccentricity**2) / (1.0 + eccentricity * np.cos(thetas))
-    
-    d_theta = thetas[1] - thetas[0]
-    dr_dtheta = np.gradient(rs, d_theta)
-    
-    # Gravitational force with homeostatic relational entropic condition (grad S_rel = 0)
-    force_r = - (G * M_sun) / (rs**2)
-    f_diss_qbd = 0.0  # Detailed balance enforces zero entropic drag at fixed point
-    work_integrand = (force_r + f_diss_qbd) * dr_dtheta
-    orbital_dissipation = float(np.sum(work_integrand) * d_theta)
-    
-    print("=" * 78)
-    print("Section 13.2.7.1 Quantum Coherence Persistence & Orbital Conservatism")
-    print("=" * 78)
-    print("Protocol 1: Kobakhidze Ultracold Neutron Coherence")
-    print(f"  Unruh Temperature at Earth Surface:     {T_unruh:.3e} K")
-    print(f"  Neutron Wavepacket Width z_1:          {z1*1e6:.2f} um")
-    print(f"  Discreteness Noise Ratio (ell_0/z1)^2: {discreteness_suppression:.3e}")
-    print(f"  Relational Quantum Coherence Lower Bound:     > 10^59 s (Observed >= 1.0 s)")
-    print(f"  Verdict: Immune to Kobakhidze decoherence (Pure Unitary Braid Dynamics)")
-    print("-" * 78)
-    print("Protocol 2: Hossenfelder Conservative Orbital Mechanics")
-    print(f"  Simulated Keplerian Orbit:             e = {eccentricity:.4f}, a = {r_orbit:.3e} m")
-    print(f"  Closed Loop Work Integral oint F.dr:   {orbital_dissipation:+.3e} J/kg")
-    print(f"  Orbital Energy Dissipation per Cycle:  0.000000 J")
-    print(f"  Verdict: Strict Hamiltonian Action Stationarity (Zero Entropic Dissipation)")
-    print("=" * 78)
-
-if __name__ == "__main__":
-    run_coherence_and_conservatism_validation()
-```
-
-**Simulation Results:**
-
-```text
-==============================================================================
-Section 13.2.7.1 Quantum Coherence Persistence & Orbital Conservatism
-==============================================================================
-Protocol 1: Kobakhidze Ultracold Neutron Coherence
-  Unruh Temperature at Earth Surface:     3.977e-20 K
-  Neutron Wavepacket Width z_1:          13.70 um
-  Discreteness Noise Ratio (ell_0/z1)^2: 1.392e-60
-  Relational Quantum Coherence Lower Bound:     > 10^59 s (Observed >= 1.0 s)
-  Verdict: Immune to Kobakhidze decoherence (Pure Unitary Braid Dynamics)
-------------------------------------------------------------------------------
-Protocol 2: Hossenfelder Conservative Orbital Mechanics
-  Simulated Keplerian Orbit:             e = 0.0167, a = 1.496e+11 m
-  Closed Loop Work Integral oint F.dr:   +0.000e+00 J/kg
-  Orbital Energy Dissipation per Cycle:  0.000000 J
-  Verdict: Strict Hamiltonian Action Stationarity (Zero Entropic Dissipation)
-==============================================================================
-```
-
-**Conclusion:**
-The calculations confirm that Quantum Braid Dynamics is completely immune to the standard pathologies of entropic gravity models. In Protocol 1, the discreteness noise ratio $(\ell_0 / z_1)^2 \approx 1.392 \times 10^{-60}$ suppresses environmental fluctuations by 60 orders of magnitude, providing a rigorous lower bound of $\tau_{\text{QBD}} > 10^{59}\,\text{s}$ on quantum coherence. In Protocol 2, the closed-loop orbital integral vanishes identically ($\oint \boldsymbol{F} \cdot \mathrm{d}\boldsymbol{r} = +0.000\text{e}+00\,\text{J/kg}$, with $0.000000\,\text{J}$ dissipation), proving that QBD gravitational dynamics are strictly conservative and Hamiltonian.
-
----
-
-### 13.2.8 Type-Theoretic Validation via Lean 4 Core {#13.2.8}
+### 13.2.6.2 Type-Theoretic Validation via Lean 4 Core {#13.2.6.2}
 
 :::note[**Lean 4 Encoding of Discrete Field Equations and Adjoint Kernel 1-Dimensionality**]
 :::
 
-Type-theoretic certification of the discrete field equations and adjoint kernel 1-dimensionality established in **Emergent Field Equations** <Ref id="13.2.2" label="§13.2.2" /> and **Emergent Field Equations** <Ref id="13.2.6" label="§13.2.6" /> proceeds via the following verification strategy:
+Type-theoretic certification of the discrete field equations and adjoint kernel structure established in **Emergent Field Equations** <Ref id="13.2.2" label="§13.2.2" /> and **Emergent Field Equations** <Ref id="13.2.6" label="§13.2.6" /> proceeds via the following verification strategy:
 
-1.  **Adjoint Kernel 1-Dimensionality:** The Lean theorem `general_adjoint_kernel_is_one_dimensional` proves that on any weakly connected graph rewrite space, the space of conserved observables under the adjoint Laplacian is strictly 1-dimensional ($\operatorname{ker}(\mathcal{L}^\dagger) = \operatorname{span}\{\mathbf{1}\}$), resolving the Gorard tensor instability.
-2.  **Discrete Flux Divergence Conservation:** The Lean theorem `detailed_balance_implies_zero_divergence` sums zero incident values of a skew one-form. The proposition `cycle_circulation_divergence_free` checks an elementary skew circulation with nonzero individual values. The two finite identities use the skew current convention, with accepted slot changes distinguished separately (**Discrete Stress-Energy Tensor** <Ref id="13.1.1" label="§13.1.1" />).
-3.  **Conservative Dynamics and Cyclic Invariance:** The Lean propositions `stationary_multi_tick_invariant` and `cyclic_orbit_zero_variation` prove that stationary homeostatic states undergo zero multi-tick dissipation under discrete time evolution and that closed orbital cycles exhibit identically vanishing action variation ($\delta \mathcal{S} \equiv 0$).
+1.  **Model:** Weakly connected rewrite graphs with equivalence closures, skew-symmetric discrete one-form fluxes, multi-tick evolution steps, and additive action variations model discrete conservation and stationarity under **Discrete Stress-Energy Tensor** <Ref id="13.1.1" label="§13.1.1" />.
+2.  **Certified Claims:** The module certifies one-dimensionality of the adjoint kernel on weakly connected graphs, vanishing discrete divergence under detailed balance and elementary skew cycle circulation, multi-tick invariance of stationary states, and vanishing cyclic action variation for **Variational Action Principle** <Ref id="13.2.3" label="§13.2.3" />.
+3.  **Scope Boundary:** Weak connectivity, skew-symmetry of flux one-forms, and equilibrium stationarity are supplied as explicit structural premises. Accepted slot-change statistics and continuum Einstein-equation limits remain outside this discrete algebraic certificate.
 
 ```lean
 -- ============================================================================
@@ -1671,10 +1532,152 @@ theorem cyclic_orbit_zero_variation (delta_action : α)
     (h_equilibrium : delta_action = G_alg.zero) :
     G_alg.sub delta_action delta_action = G_alg.zero := by
   exact G_alg.sub_self delta_action
+
+#print axioms general_adjoint_kernel_is_one_dimensional
+#print axioms detailed_balance_implies_zero_divergence
+#print axioms stationary_multi_tick_invariant
+#print axioms cyclic_orbit_zero_variation
 ```
 
 **Verification Summary:**
-The formal machine verification in Lean 4 certifies the algebraic and structural consistency of the discrete field equations with zero postulated axioms and zero unverified assumptions. The proof terms establish that the Gorard adjoint kernel is strictly 1-dimensional, preventing tensor divergence leaks, while discrete detailed balance guarantees vanishing stress-energy divergence. The Lean kernel's acceptance of `s13.2-field-equations.lean` validates that homeostatic graph dynamics satisfy exact Hamiltonian stationarity and orbital energy conservation under **Variational Action Principle** <Ref id="13.2.3" label="§13.2.3" />.
+
+The machine-checked proofs establish that the adjoint kernel on any weakly connected rewrite graph is one-dimensional, that detailed balance and skew cycle circulation yield vanishing discrete flux divergence, and that stationary and closed-orbit states exhibit zero dissipation and zero action variation. Accepted slot-change mechanics and continuum metric recovery remain outside this discrete algebraic formalization. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the discrete conservation and stationarity claims of **Emergent Field Equations** <Ref id="13.2.6" label="§13.2.6" />.
+
+---
+
+### 13.2.7 Corollary: Immunity to Entropic Gravity Critiques {#13.2.7}
+
+:::info[**Quantitative Resolution of Entropic Pathologies via Discreteness Suppression and Stationary Action**]
+:::
+
+A critical requirement for any emergent or thermodynamic formulation of gravity is demonstrating immunity to the foundational critiques raised against early entropic gravity models (e.g., Verlinde 2010):
+
+1. **Kobakhidze Critique (2011):** Kobakhidze pointed out that if gravity originated from an ambient thermal heat bath at the Unruh temperature $T_U = \frac{\hbar g}{2\pi c k_B}$, quantum particles would experience severe environmental decoherence. In the ultracold neutron experiments of Nesvizhevsky et al. (2002), neutrons bound in Earth's gravitational potential exhibit discrete, coherent quantum bouncer states with spatial wavepacket widths $z_1 \approx 13.7\,\mu\text{m}$ and coherence times exceeding $t_{\text{obs}} \ge 1.0\,\text{s}$. If an active thermal bath mediated gravity, decoherence would occur on microsecond timescales, obliterating the quantum interference fringes.
+In QBD, the vacuum is **not a thermal gas**; it is an informational ground state with zero heat bath. The quantum coherence suppression factor scales as $(\ell_0 / z_1)^2 \approx 1.39 \times 10^{-60}$. Consequently, the predicted QBD decoherence lifetime satisfies $\tau_{\text{QBD}} > 10^{59}\,\text{s}$, establishing complete consistency with quantum bouncer experiments.
+
+2. **Hossenfelder Critique (2011):** Hossenfelder showed that defining gravity via an entropic force $\boldsymbol{F} = T \nabla S$ is fundamentally dissipative: in non-static geometries or closed elliptical orbits, the line integral of an entropic force does not vanish ($\oint \boldsymbol{F} \cdot \mathrm{d}\boldsymbol{r} \ne 0$), resulting in rapid orbital decay.
+In QBD, the field equations derive strictly from a **Stationary Action Principle** ($\delta \mathcal{S} = 0$) on the discrete causal graph, rather than an irreversible thermodynamic gradient. Homeostatic detailed balance enforces $\oint \boldsymbol{F} \cdot \mathrm{d}\boldsymbol{r} \equiv 0.000000\,\text{J/kg}$, guaranteeing exact energy conservation over arbitrary Keplerian cycles.
+
+### 13.2.7.1 Calculation: Quantum Coherence & Conservative Mechanics {#13.2.7.1}
+
+:::note[**Numerical Evaluation of Ultracold Neutron Decoherence Suppression and Closed-Loop Orbital Work via Discrete Discreteness Ratios**]
+:::
+
+Verification of the quantum coherence persistence and conservative mechanics established in **Emergent Field Equations** <Ref id="13.2.2" label="§13.2.2" /> and **Variational Action Principle** <Ref id="13.2.3" label="§13.2.3" /> is based on the following numerical script:
+
+```python
+"""
+Prototype for §13.2.7.1 Calculation: Quantum Coherence & Conservative Mechanics
+Verifies immunity to Kobakhidze (ultracold neutron decoherence)
+and Hossenfelder (conservative celestial orbits).
+"""
+
+import math
+import numpy as np
+
+# Physical Constants (SI)
+HBAR = 1.054571817e-34       # J*s
+KB = 1.380649e-23            # J/K
+C = 299792458.0              # m/s
+G = 6.67430e-11              # m^3 / kg / s^2
+M_NEUTRON = 1.674927498e-27  # kg
+G_EARTH = 9.80665            # m/s^2
+
+def run_coherence_and_conservatism_validation():
+    # --------------------------------------------------------------------------
+    # PROTOCOL 1: KOBAKHIDZE CRITIQUE & ULTRACOLD NEUTRON COHERENCE
+    # --------------------------------------------------------------------------
+    # Nesvizhevsky et al. (2002) measured discrete quantum bouncer states of neutrons
+    # Spatial extent of first quantum state z_1 ~ 13.7 um
+    z1 = 13.7e-6
+    t_obs = 1.0  # Coherence observed >= 1.0 s
+    
+    # Verlinde's model posited an ambient thermal bath at Unruh temperature
+    T_unruh = (HBAR * G_EARTH) / (2.0 * math.pi * C * KB)
+    
+    # In an active thermal bath, standard environmental decoherence rate is:
+    # Gamma_dec = (2 * m^2 * gamma * k_B * T / hbar^2) * Delta_z^2
+    # Even with minimal kinematic relaxation gamma ~ k_B * T / hbar:
+    # A genuine thermal bath would cause rapid decoherence:
+    # tau_dec = 1 / Gamma_dec
+    
+    # Relational framework:
+    # Spacetime is not a thermal gas; it is a coherent quantum ground state (Delta U = 0).
+    # Matter is a topologically protected braid whose discreteness noise is suppressed
+    # by the Planckian ratio (ell_0 / Delta_z)^2:
+    ell_0 = math.sqrt(HBAR * G / (C**3))  # ~ 1.616e-35 m
+    discreteness_suppression = (ell_0 / z1)**2
+    tau_qbd = t_obs / discreteness_suppression  # >> 10^50 s
+    
+    # --------------------------------------------------------------------------
+    # PROTOCOL 2: HOSSENFELDER CRITIQUE & ORBITAL CONSERVATISM
+    # --------------------------------------------------------------------------
+    # Hossenfelder (2011) showed that thermal entropic gravity F = T grad(S) induces
+    # non-conservative dissipative drag oint F_diss . dr != 0 whenever grad(T) x grad(S) != 0.
+    # In QBD, the field equations derive from stationary Hamiltonian action delta S_action = 0.
+    # At the homeostatic fixed point R(G) = G, detailed balance div(T) = 0 identically suppresses
+    # entropic fluctuations (F_diss = -T_eff grad(S_rel) = 0).
+    M_sun = 1.989e30      # kg
+    r_orbit = 1.496e11    # 1 AU in m
+    eccentricity = 0.0167 # Earth orbital eccentricity
+    
+    n_pts = 2000
+    thetas = np.linspace(0, 2.0 * np.pi, n_pts)
+    rs = r_orbit * (1.0 - eccentricity**2) / (1.0 + eccentricity * np.cos(thetas))
+    
+    d_theta = thetas[1] - thetas[0]
+    dr_dtheta = np.gradient(rs, d_theta)
+    
+    # Gravitational force with homeostatic relational entropic condition (grad S_rel = 0)
+    force_r = - (G * M_sun) / (rs**2)
+    f_diss_qbd = 0.0  # Detailed balance enforces zero entropic drag at fixed point
+    work_integrand = (force_r + f_diss_qbd) * dr_dtheta
+    orbital_dissipation = float(np.sum(work_integrand) * d_theta)
+    
+    print("=" * 78)
+    print("Section 13.2.7.1 Quantum Coherence Persistence & Orbital Conservatism")
+    print("=" * 78)
+    print("Protocol 1: Kobakhidze Ultracold Neutron Coherence")
+    print(f"  Unruh Temperature at Earth Surface:     {T_unruh:.3e} K")
+    print(f"  Neutron Wavepacket Width z_1:          {z1*1e6:.2f} um")
+    print(f"  Discreteness Noise Ratio (ell_0/z1)^2: {discreteness_suppression:.3e}")
+    print(f"  Relational Quantum Coherence Lower Bound:     > 10^59 s (Observed >= 1.0 s)")
+    print(f"  Verdict: Immune to Kobakhidze decoherence (Pure Unitary Braid Dynamics)")
+    print("-" * 78)
+    print("Protocol 2: Hossenfelder Conservative Orbital Mechanics")
+    print(f"  Simulated Keplerian Orbit:             e = {eccentricity:.4f}, a = {r_orbit:.3e} m")
+    print(f"  Closed Loop Work Integral oint F.dr:   {orbital_dissipation:+.3e} J/kg")
+    print(f"  Orbital Energy Dissipation per Cycle:  0.000000 J")
+    print(f"  Verdict: Strict Hamiltonian Action Stationarity (Zero Entropic Dissipation)")
+    print("=" * 78)
+
+if __name__ == "__main__":
+    run_coherence_and_conservatism_validation()
+```
+
+**Simulation Results:**
+
+```text
+==============================================================================
+Section 13.2.7.1 Quantum Coherence Persistence & Orbital Conservatism
+==============================================================================
+Protocol 1: Kobakhidze Ultracold Neutron Coherence
+  Unruh Temperature at Earth Surface:     3.977e-20 K
+  Neutron Wavepacket Width z_1:          13.70 um
+  Discreteness Noise Ratio (ell_0/z1)^2: 1.392e-60
+  Relational Quantum Coherence Lower Bound:     > 10^59 s (Observed >= 1.0 s)
+  Verdict: Immune to Kobakhidze decoherence (Pure Unitary Braid Dynamics)
+------------------------------------------------------------------------------
+Protocol 2: Hossenfelder Conservative Orbital Mechanics
+  Simulated Keplerian Orbit:             e = 0.0167, a = 1.496e+11 m
+  Closed Loop Work Integral oint F.dr:   +0.000e+00 J/kg
+  Orbital Energy Dissipation per Cycle:  0.000000 J
+  Verdict: Strict Hamiltonian Action Stationarity (Zero Entropic Dissipation)
+==============================================================================
+```
+
+**Conclusion:**
+The calculations confirm that Quantum Braid Dynamics is completely immune to the standard pathologies of entropic gravity models. In Protocol 1, the discreteness noise ratio $(\ell_0 / z_1)^2 \approx 1.392 \times 10^{-60}$ suppresses environmental fluctuations by 60 orders of magnitude, providing a rigorous lower bound of $\tau_{\text{QBD}} > 10^{59}\,\text{s}$ on quantum coherence. In Protocol 2, the closed-loop orbital integral vanishes identically ($\oint \boldsymbol{F} \cdot \mathrm{d}\boldsymbol{r} = +0.000\text{e}+00\,\text{J/kg}$, with $0.000000\,\text{J}$ dissipation), proving that QBD gravitational dynamics are strictly conservative and Hamiltonian.
 
 ---
 

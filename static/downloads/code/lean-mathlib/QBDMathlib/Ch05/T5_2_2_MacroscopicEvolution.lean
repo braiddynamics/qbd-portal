@@ -1,0 +1,36 @@
+import QBDMathlib.Ch05.L5_2_3_VacuumPermittivity
+import QBDMathlib.Ch05.L5_2_4_GeometricAutocatalysis
+import QBDMathlib.Ch05.L5_2_5_FrictionalSuppression
+import QBDMathlib.Ch05.L5_2_6_EntropicCatalyticDecay
+import QBDMathlib.Ch05.L5_2_7_KramersMoyalExpansion
+import QBD.Ch05.L5_2_8_InitialDepthChordBound
+
+open QBDMathlib.Ch04
+
+namespace QBDMathlib.Ch05
+
+theorem macroscopic_evolution (drive friction catalysis density : ℝ) :
+    netFlux drive friction catalysis density =
+      (drive + 9 * density ^ 2) * Real.exp (-6 * friction * density) -
+        (1 / 2) * density * (1 + 6 * catalysis * density) := by
+  unfold netFlux creationFlux
+  rw [← additionProbability, frictional_suppression]
+  rfl
+
+theorem birth_death_moments (size birth death : ℝ) (nonzero : size ≠ 0) :
+    (∑ j : Bool, ((if j then 1 else -1 : ℝ) / size) ^ (1 : ℕ) *
+      (size * (if j then birth else death))) = birth - death ∧
+    (∑ j : Bool, ((if j then 1 else -1 : ℝ) / size) ^ (2 : ℕ) *
+      (size * (if j then birth else death))) = (birth + death) / size := by
+  constructor
+  · rw [kramers_moyal_expansion size nonzero]
+    simp [Fintype.sum_bool]
+    ring
+  · rw [kramers_moyal_expansion size nonzero]
+    norm_num [Fintype.sum_bool]
+    ring
+
+end QBDMathlib.Ch05
+
+#print axioms QBDMathlib.Ch05.macroscopic_evolution
+#print axioms QBDMathlib.Ch05.birth_death_moments

@@ -1,0 +1,2 @@
+'QBDMathlib.Ch04.emergent_dynamics' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch04.emergent_dynamics_scheduler' depends on axioms: [propext, Classical.choice, Quot.sound]

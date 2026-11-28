@@ -1,5 +1,0 @@
-'BatchCausalAdmission.exact_poset_invariance' depends on axioms: [propext, Quot.sound]
-'BatchCausalAdmission.loop_erasure_reverse_witness' depends on axioms: [propext, Quot.sound]
-'BatchCausalAdmission.target_diagonal_equivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
-'BatchCausalAdmission.two_old_sinks_acyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
-'BatchCausalAdmission.graded_first_tick_acyclic' depends on axioms: [propext, Quot.sound]

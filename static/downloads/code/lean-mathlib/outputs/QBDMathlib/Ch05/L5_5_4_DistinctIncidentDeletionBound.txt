@@ -1,0 +1,3 @@
+'QBDMathlib.Ch05.expected_distinct_incident_deletion_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch05.graph_incident_selection_multiplicity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch05.graph_expected_distinct_incident_deletion_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

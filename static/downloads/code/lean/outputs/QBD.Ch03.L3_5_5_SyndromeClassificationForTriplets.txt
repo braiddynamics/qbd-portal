@@ -1,0 +1,3 @@
+'QBD.Ch03.pair_syndrome_even' does not depend on any axioms
+'QBD.Ch03.equal_pair_syndrome_iff' does not depend on any axioms
+'QBD.Ch03.syndrome_classification_for_triplets' depends on axioms: [propext]

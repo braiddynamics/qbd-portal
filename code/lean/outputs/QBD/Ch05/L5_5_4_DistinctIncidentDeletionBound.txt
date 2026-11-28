@@ -1,0 +1,2 @@
+'QBD.Ch05.distinct_incident_deletion_bound' depends on axioms: [propext, Quot.sound]
+'QBD.Ch05.incident_triangle_neighbor_bounds' depends on axioms: [propext, Quot.sound]

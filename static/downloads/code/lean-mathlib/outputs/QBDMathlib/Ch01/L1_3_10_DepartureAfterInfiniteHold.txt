@@ -1,0 +1,4 @@
+'QBDMathlib.Ch01.holdPrefix_measure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch01.finite_hold_departure_measure_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch01.infinite_hold_departure_at_null' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch01.departure_after_infinite_hold' depends on axioms: [propext, Classical.choice, Quot.sound]

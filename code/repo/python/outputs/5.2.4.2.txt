@@ -1,4 +1,6 @@
-Number of Nodes (N): 1000
-Number of Runs:      50
-Measured Exponent:   2.0008 ± 0.0022
-Theoretical Value:   2.0000
+Number of Nodes (N):       1000
+Number of Runs:            50
+Directed Amplitude (a):    8.8131 ± 0.0395 (Theoretical:  9.0000)
+Directed Exponent (b):     2.0016 ± 0.0021 (Theoretical:  2.0000)
+Undirected Amplitude (a):  17.5701 ± 0.0802 (Theoretical: 18.0000)
+Undirected Exponent (b):   2.0008 ± 0.0022 (Theoretical:  2.0000)

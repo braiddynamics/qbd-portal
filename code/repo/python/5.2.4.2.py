@@ -7,37 +7,42 @@ from scipy.optimize import curve_fit
 random.seed(42)
 np.random.seed(42)
 
-def count_open_paths(G):
+
+def count_directed_open_2paths(G):
     """
-    Counts the number of compliant open 2-paths in the graph.
-    
-    A compliant 2-path is u -> v -> w where no direct edge u-w exists.
-    This excludes paths internal to closed triangles, isolating the
-    interaction term for autocatalytic growth analysis.
-    
-    Parameters:
-    G (nx.Graph): The input graph.
-    
-    Returns:
-    int: Total count of open 2-paths.
+    Counts compliant directed open 2-paths u -> v -> w (u != w) where the
+    closing return chord (w, u) is absent.
     """
     paths = 0
-    nodes = list(G.nodes())
-    for v in nodes:
+    for v in G.nodes():
+        preds = list(G.predecessors(v))
+        succs = list(G.successors(v))
+        if not preds or not succs:
+            continue
+        for u in preds:
+            for w in succs:
+                if u != w and not G.has_edge(w, u):
+                    paths += 1
+    return paths
+
+
+def count_undirected_open_2paths(G):
+    """
+    Counts undirected open 2-paths u - v - w where no edge u - w exists.
+    """
+    paths = 0
+    for v in G.nodes():
         neighbors = list(G.neighbors(v))
         k = len(neighbors)
         if k < 2:
             continue
-        
-        # Iterate over all unique pairs of neighbors
         for i in range(k):
             for j in range(i + 1, k):
                 u, w = neighbors[i], neighbors[j]
-                
-                # Count only if the closing edge does not exist
                 if not G.has_edge(u, w):
                     paths += 1
     return paths
+
 
 # Simulation parameters
 N = 1000          # Number of nodes
@@ -45,46 +50,55 @@ runs = 50         # Number of independent runs
 max_cycles = 150  # Maximum cycles added per run
 
 all_densities = []
-all_paths = []
+all_dir_paths = []
+all_undir_paths = []
 
-for run in range(runs):
-    G = nx.Graph()
-    G.add_nodes_from(range(N))
-    
+for _ in range(runs):
+    G_dir = nx.DiGraph()
+    G_dir.add_nodes_from(range(N))
+    G_undir = nx.Graph()
+    G_undir.add_nodes_from(range(N))
+
     current_densities = []
-    current_paths = []
-    
+    current_dir_paths = []
+    current_undir_paths = []
+
     for c in range(1, max_cycles + 1):
-        # Add a random 3-cycle
-        triad = random.sample(range(N), 3)
-        nx.add_cycle(G, triad)
-        
-        # Record metrics after sufficient density
+        # Add a random directed 3-cycle a -> b -> c -> a (and undirected counterpart)
+        a, b, d = random.sample(range(N), 3)
+        G_dir.add_edges_from([(a, b), (b, d), (d, a)])
+        G_undir.add_edges_from([(a, b), (b, d), (d, a)])
+
         if c > 10:
             rho = c / N
-            path_count = count_open_paths(G)
-            path_density = path_count / N
-            
             current_densities.append(rho)
-            current_paths.append(path_density)
-    
+            current_dir_paths.append(count_directed_open_2paths(G_dir) / N)
+            current_undir_paths.append(count_undirected_open_2paths(G_undir) / N)
+
     all_densities.append(current_densities)
-    all_paths.append(current_paths)
+    all_dir_paths.append(current_dir_paths)
+    all_undir_paths.append(current_undir_paths)
 
-# Aggregate results
 mean_rho = np.mean(all_densities, axis=0)
-mean_paths = np.mean(all_paths, axis=0)
+mean_dir = np.mean(all_dir_paths, axis=0)
+mean_undir = np.mean(all_undir_paths, axis=0)
 
-# Fit to power law: y = a * x^b
+
 def power_law(x, a, b):
     return a * (x ** b)
 
-popt, pcov = curve_fit(power_law, mean_rho, mean_paths, p0=[1.0, 2.0])
-amplitude, exponent = popt
-std_err = np.sqrt(np.diag(pcov))[1]  # Standard error on exponent
 
-# Formatted console output
-print(f"Number of Nodes (N): {N}")
-print(f"Number of Runs:      {runs}")
-print(f"Measured Exponent:   {exponent:.4f} ± {std_err:.4f}")
-print(f"Theoretical Value:   2.0000")
+popt_dir, pcov_dir = curve_fit(power_law, mean_rho, mean_dir, p0=[9.0, 2.0])
+amp_dir, exp_dir = popt_dir
+amp_dir_err, exp_dir_err = np.sqrt(np.diag(pcov_dir))
+
+popt_undir, pcov_undir = curve_fit(power_law, mean_rho, mean_undir, p0=[18.0, 2.0])
+amp_undir, exp_undir = popt_undir
+amp_undir_err, exp_undir_err = np.sqrt(np.diag(pcov_undir))
+
+print(f"Number of Nodes (N):       {N}")
+print(f"Number of Runs:            {runs}")
+print(f"Directed Amplitude (a):    {amp_dir:.4f} ± {amp_dir_err:.4f} (Theoretical:  9.0000)")
+print(f"Directed Exponent (b):     {exp_dir:.4f} ± {exp_dir_err:.4f} (Theoretical:  2.0000)")
+print(f"Undirected Amplitude (a):  {amp_undir:.4f} ± {amp_undir_err:.4f} (Theoretical: 18.0000)")
+print(f"Undirected Exponent (b):   {exp_undir:.4f} ± {exp_undir_err:.4f} (Theoretical:  2.0000)")

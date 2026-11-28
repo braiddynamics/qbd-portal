@@ -1,4 +1,0 @@
-'dynamic_move_disjointness' does not depend on any axioms
-'dynamic_race_free_invariance' does not depend on any axioms
-'parallel_addition_commutes' depends on axioms: [propext, Quot.sound]
-'parallel_addition_idempotent' depends on axioms: [propext, Quot.sound]

@@ -1,0 +1,5 @@
+'QBDMathlib.Ch04.addition_site_edge_injective' depends on axioms: [propext]
+'QBDMathlib.Ch04.frozen_all_edges_present_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch04.frozen_birth_marginal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch04.frozen_retention_marginal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch04.frozen_required_edges_marginal' depends on axioms: [propext, Classical.choice, Quot.sound]

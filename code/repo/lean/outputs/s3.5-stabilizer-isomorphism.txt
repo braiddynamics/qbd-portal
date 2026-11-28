@@ -1,3 +1,0 @@
-'stabilizer_group_closure' does not depend on any axioms
-'stabilizer_generator_zero_syndrome' depends on axioms: [propext, Quot.sound]
-'extract_syndrome_homomorphism' does not depend on any axioms

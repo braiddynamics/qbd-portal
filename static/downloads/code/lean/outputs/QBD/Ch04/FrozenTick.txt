@@ -1,0 +1,3 @@
+'QBD.Ch04.frozen_additions_absent' depends on axioms: [propext]
+'QBD.Ch04.triangle_coordinate_present' depends on axioms: [propext, Quot.sound]
+'QBD.Ch04.frozen_deletions_present' depends on axioms: [propext, Quot.sound]

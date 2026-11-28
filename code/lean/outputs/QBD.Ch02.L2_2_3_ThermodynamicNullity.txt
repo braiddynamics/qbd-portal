@@ -1,0 +1,2 @@
+'QBD.Ch02.self_loop_simple_path_equivalence' depends on axioms: [propext, Quot.sound]
+'QBD.Ch02.self_loop_selected_path_count' depends on axioms: [propext, Quot.sound]

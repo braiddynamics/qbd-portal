@@ -1,0 +1,5 @@
+'QBD.Ch04.observation_difference' depends on axioms: [propext, Quot.sound]
+'QBD.Ch04.transport_identity' depends on axioms: [Quot.sound]
+'QBD.Ch04.transport_composition' depends on axioms: [Quot.sound]
+'QBD.Ch04.lift_identity' depends on axioms: [propext, Quot.sound]
+'QBD.Ch04.lift_composition' depends on axioms: [propext, Quot.sound]

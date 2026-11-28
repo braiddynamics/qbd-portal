@@ -1,0 +1,5 @@
+'QBD.Ch03.VacuumTopology.depth_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBD.Ch03.VacuumTopology.depth_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBD.Ch03.VacuumTopology.depth_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBD.Ch03.VacuumTopology.depth_along_walk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBD.Ch03.VacuumTopology.vacuum_dag' depends on axioms: [propext, Classical.choice, Quot.sound]

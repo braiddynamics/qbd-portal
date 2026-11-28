@@ -1,0 +1,2 @@
+'QBD.Ch02.perimeter_increasing_arcs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBD.Ch02.perimeter_mutual_mediation' depends on axioms: [propext, Classical.choice, Quot.sound]

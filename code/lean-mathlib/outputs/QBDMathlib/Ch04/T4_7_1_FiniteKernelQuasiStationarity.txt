@@ -1,0 +1,5 @@
+'QBDMathlib.Ch04.finite_kernel_quasi_stationarity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch04.irreducible_killed_kernel_qsd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch04.finite_kernel_conditioned_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch04.primitive_killed_kernel_exponential' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch04.primitive_killed_kernel_quasi_stationarity' depends on axioms: [propext, Classical.choice, Quot.sound]

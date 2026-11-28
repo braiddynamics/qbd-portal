@@ -1,4 +1,0 @@
-'asymmetry_implies_irreflexivity' does not depend on any axioms
-'asymmetry_equiv' does not depend on any axioms
-'edge_path_monotonicity_transitive' does not depend on any axioms
-'edge_monotone_no_causal_cycle' does not depend on any axioms

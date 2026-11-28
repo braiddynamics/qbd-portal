@@ -1,0 +1,5 @@
+'QBD.Ch04.incoming_height_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBD.Ch04.evolution_height_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBD.Ch04.finite_horizon_height_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBD.Ch04.bounded_active_encoding_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBD.Ch04.bounded_snapshot_codes_determine_active_state' depends on axioms: [propext, Classical.choice, Quot.sound]

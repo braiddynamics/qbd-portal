@@ -1,0 +1,109 @@
+import QBDMathlib.Ch03.L3_2_10_StructuralOptimalityMetric
+import QBD.Ch03.L3_1_7_GlobalAcyclicity
+import QBD.Ch03.L3_2_11_QuantitativeSupremacy
+import QBD.Ch03.L3_2_14_ExtensiveLeafBoundary
+import Mathlib.Analysis.SpecificLimits.Basic
+import Mathlib.Algebra.BigOperators.Fin
+import Mathlib.Data.Fin.VecNotation
+
+open Filter
+open scoped Topology
+
+namespace QBDMathlib.Ch03
+
+private theorem log2_two : Real.logb 2 2 = 1 := Real.logb_self_eq_one (by norm_num)
+
+private theorem log2_double {x : ℝ} (hx : x ≠ 0) :
+    Real.logb 2 (2 * x) = 1 + Real.logb 2 x := by
+  rw [Real.logb_mul (by norm_num) hx, log2_two]
+
+private theorem log2_four : Real.logb 2 4 = 2 := by
+  rw [show (4 : ℝ) = 2 * 2 by norm_num, log2_double (by norm_num), log2_two]
+  norm_num
+
+private theorem log2_eight : Real.logb 2 8 = 3 := by
+  rw [show (8 : ℝ) = 2 * 4 by norm_num, log2_double (by norm_num), log2_four]
+  norm_num
+
+private theorem log2_six : Real.logb 2 6 = 1 + Real.logb 2 3 := by
+  rw [show (6 : ℝ) = 2 * 3 by norm_num, log2_double (by norm_num)]
+
+private theorem log2_fortyEight : Real.logb 2 48 = 4 + Real.logb 2 3 := by
+  calc
+    Real.logb 2 48 = Real.logb 2 (8 * 6) := by norm_num
+    _ = 4 + Real.logb 2 3 := by
+      rw [Real.logb_mul (by norm_num) (by norm_num), log2_eight, log2_six]
+      ring
+
+private theorem log2_over_ten {x : ℝ} (hx : x ≠ 0) :
+    Real.logb 2 (x / 10) = Real.logb 2 x - Real.logb 2 10 :=
+  Real.logb_div hx (by norm_num)
+
+/-- The gap at equal weights for the orbit lists specified in the task. -/
+theorem real_score_gap :
+    structuralOptimalityScore (1 / 2) (Real.logb 2 8) (orbitEntropy 10 ![1, 1, 2, 2, 2, 2]) <
+    structuralOptimalityScore (1 / 2) (Real.logb 2 48) (orbitEntropy 10 ![1, 3, 6]) := by
+  simp [structuralOptimalityScore, orbitEntropy, Fin.sum_univ_succ]
+  rw [log2_eight, log2_fortyEight]
+  simp [log2_over_ten, log2_six]
+  have nonneg : 0 ≤ Real.logb 2 3 := Real.logb_nonneg (by norm_num) (by norm_num)
+  linarith
+
+/-- The same comparison for the orbit partition verified by Core and used in §3.2.11. -/
+theorem core_orbit_real_score_gap :
+    QBD.Ch03.expandedOrbitSizes QBD.Ch03.starSkeleton = [1, 3, 6] ∧
+    (QBD.Ch03.expandedOrbitSizes QBD.Ch03.pathSkeleton).Perm [2, 2, 2, 4] ∧
+    QBD.Ch03.attachmentPermutationCount QBD.Ch03.starSkeleton = 48 ∧
+    QBD.Ch03.attachmentPermutationCount QBD.Ch03.pathSkeleton = 8 ∧
+    structuralOptimalityScore (1 / 2) (Real.logb 2 8) (orbitEntropy 10 ![2, 2, 2, 4]) <
+      structuralOptimalityScore (1 / 2) (Real.logb 2 48) (orbitEntropy 10 ![1, 3, 6]) := by
+  obtain ⟨_, _, _, _, betheCount, caterpillarCount⟩ := QBD.Ch03.ten_vertex_symmetry_factors
+  refine ⟨QBD.Ch03.ten_vertex_orbit_sizes.1, QBD.Ch03.ten_vertex_orbit_sizes.2,
+    betheCount, caterpillarCount, ?_⟩
+  simp [structuralOptimalityScore, orbitEntropy, Fin.sum_univ_succ]
+  rw [log2_eight, log2_fortyEight]
+  simp [log2_over_ten, log2_four, log2_six]
+  have nonneg : 0 ≤ Real.logb 2 3 := Real.logb_nonneg (by norm_num) (by norm_num)
+  linarith
+
+/-- In a family of regular Bethe fragments reaching depth `d`, Core's finite handshaking
+identity expresses the leaf fraction as its limiting value plus a term vanishing with size. -/
+theorem bethe_leaf_fraction_tendsto {b : ℕ} (hb : 3 ≤ b) {N : ℕ → ℕ}
+    (G : ∀ d, QBD.Ch03.VacuumTopology (N d)) (regular : ∀ d, (G d).RegularBranching b)
+    (reachesDepth : ∀ d, ∃ v, d ≤ (G d).depth v) :
+    Tendsto (fun d => ((G d).leafCount : ℝ) / N d) atTop
+      (𝓝 (((b : ℝ) - 2) / ((b : ℝ) - 1))) := by
+  have depthBound (d : ℕ) : d ≤ N d := by
+    obtain ⟨v, reaches⟩ := reachesDepth d
+    exact reaches.trans (((G d).depth_bounds v).2.trans (Nat.sub_le _ _))
+  have sizeTends : Tendsto (fun d => (N d : ℝ)) atTop atTop :=
+    tendsto_atTop_mono (fun d => by exact_mod_cast depthBound d) tendsto_natCast_atTop_atTop
+  have b₁ : (b : ℝ) - 1 ≠ 0 := by
+    have : (3 : ℝ) ≤ b := by exact_mod_cast hb
+    linarith
+  have correction : Tendsto (fun d => (2 / ((b : ℝ) - 1)) / (N d : ℝ)) atTop (𝓝 0) :=
+    tendsto_const_nhds.div_atTop sizeTends
+  have total : Tendsto (fun d => ((b : ℝ) - 2) / ((b : ℝ) - 1) +
+      (2 / ((b : ℝ) - 1)) / (N d : ℝ)) atTop (𝓝 (((b : ℝ) - 2) / ((b : ℝ) - 1))) := by
+    simpa only [add_zero] using tendsto_const_nhds.add correction
+  apply total.congr'
+  filter_upwards [eventually_ge_atTop (1 : ℕ)] with d hd
+  have n₀ : (N d : ℝ) ≠ 0 := by exact_mod_cast (show N d ≠ 0 by have := depthBound d; omega)
+  have castCount := congrArg (fun n : ℕ => (n : ℝ)) ((G d).bethe_handshaking (regular d)).leaf_scaled
+  push_cast [show 1 ≤ b by omega, show 2 ≤ b by omega] at castCount
+  field_simp
+  linear_combination -castCount
+
+theorem trivalent_leaf_fraction_tendsto {N : ℕ → ℕ}
+    (G : ∀ d, QBD.Ch03.VacuumTopology (N d)) (regular : ∀ d, (G d).RegularBranching 3)
+    (reachesDepth : ∀ d, ∃ v, d ≤ (G d).depth v) :
+    Tendsto (fun d => ((G d).leafCount : ℝ) / N d) atTop (𝓝 (1 / 2)) := by
+  convert bethe_leaf_fraction_tendsto (by decide : 3 ≤ 3) G regular reachesDepth using 2
+  norm_num
+
+end QBDMathlib.Ch03
+
+#print axioms QBDMathlib.Ch03.real_score_gap
+#print axioms QBDMathlib.Ch03.core_orbit_real_score_gap
+#print axioms QBDMathlib.Ch03.bethe_leaf_fraction_tendsto
+#print axioms QBDMathlib.Ch03.trivalent_leaf_fraction_tendsto

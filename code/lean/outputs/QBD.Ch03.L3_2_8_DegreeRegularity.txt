@@ -1,0 +1,1 @@
+'QBD.Ch03.zero_variance_implies_constant' depends on axioms: [propext, Quot.sound]

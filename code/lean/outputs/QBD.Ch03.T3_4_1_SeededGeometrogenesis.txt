@@ -1,0 +1,1 @@
+'QBD.Ch03.seeded_geometrogenesis' depends on axioms: [propext, Classical.choice, Quot.sound]

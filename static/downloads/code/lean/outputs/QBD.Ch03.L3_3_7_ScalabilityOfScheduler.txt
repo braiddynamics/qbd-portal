@@ -1,0 +1,2 @@
+'QBD.Ch03.greedy_unit_operation_bound' depends on axioms: [propext]
+'QBD.Ch03.scheduler_prefix_budget' depends on axioms: [propext, Classical.choice, Quot.sound]

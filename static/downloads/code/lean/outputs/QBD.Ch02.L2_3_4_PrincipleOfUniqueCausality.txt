@@ -1,0 +1,4 @@
+'QBD.Ch02.puc_iff_short_paths_cardinality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBD.Ch02.puc_iff_short_paths_singleton' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBD.Ch02.puc_precludes_alternative_intermediate' does not depend on any axioms
+'QBD.Ch02.geometric_closure_triangle' does not depend on any axioms

@@ -72,7 +72,7 @@ def find_all_3_cycles(G):
     return cycles
 
 def is_permissible_puc(G, u, v, w):
-    """Enforces Parent-Uniqueness Condition PUC(G; u, v, w) for 2-path v -> w -> u."""
+    """Enforces Principle of Unique Causality PUC(G; u, v, w) for 2-path v -> w -> u."""
     if G.has_edge(v, u):
         return False
     for x in G.successors(v):

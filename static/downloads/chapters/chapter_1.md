@@ -72,21 +72,21 @@ Popular retellings often portray physics as an incremental, orderly march toward
 :::info[**Becoming, and the Infinite**]
 :::
 
-The earliest recorded physical inquiries in the Western tradition emerged during the sixth century BCE in Miletus, a prosperous Ionian port city where a convergence of Mediterranean cultures sparked a new mode of thinking. Here, natural philosophers sought the *arche*, the originating principle or foundational substance undergirding the entire cosmos. Thales (c. 624–546 BCE) concluded that water was this universal substrate. This marked a monumental conceptual shift: it posited that beneath the fluctuating plurality of sensory forms, a single, continuous material substance persists through every apparent transformation.
+The earliest recorded physical inquiries in the Western tradition emerged during the sixth century BCE in Miletus, a prosperous Ionian port city where a convergence of Mediterranean cultures sparked a new mode of thinking. Here, natural philosophers sought the *arche*, the originating principle or foundational substance undergirding the entire cosmos. Thales (c. 624 to 546 BCE) concluded that water was this universal substrate. This marked a monumental conceptual shift: it posited that beneath the fluctuating plurality of sensory forms, a single, continuous material substance persists through every apparent transformation.
 
-However, Thales' student, Anaximander (c. 610–546 BCE), recognized a structural flaw in identifying the *arche* with a specific element like water. If the foundational substance is inherently wet, how could it ever generate its opposite, fire? To resolve this deadlock, Anaximander introduced the *Apeiron*, the Boundless or the Unlimited. He envisioned the *Apeiron* as an indefinite, infinite primordial mass, distinct from any observable element, from which opposing qualities (hot and cold, wet and dry) separated out. Although fundamentally distinct from modern physics, this was a striking leap of abstraction; it represented an early attempt to explain the world through an unobservable, continuous underlying principle rather than a familiar material stuff.
+However, Thales' student, Anaximander (c. 610 to 546 BCE), recognized a structural flaw in identifying the *arche* with a specific element like water. If the foundational substance is inherently wet, how could it ever generate its opposite, fire? To resolve this deadlock, Anaximander introduced the *Apeiron*, the Boundless or the Unlimited. He envisioned the *Apeiron* as an indefinite, infinite primordial mass, distinct from any observable element, from which opposing qualities (hot and cold, wet and dry) separated out. Although fundamentally distinct from modern physics, this was a striking leap of abstraction; it represented an early attempt to explain the world through an unobservable, continuous underlying principle rather than a familiar material stuff.
 
-A radically different answer to the *arche* question was taking shape at the same time in the Greek colonies of southern Italy. Pythagoras of Samos (c. 570–495 BCE) settled in Croton and founded a community that treated mathematics as a rigorous spiritual discipline. Because Pythagoras left no writings, ancient sources frequently credit discoveries to him as a stand-in for the school as a whole; the earliest detailed Pythagorean doctrines reach us through Philolaus of Croton a century later.
+A radically different answer to the *arche* question was taking shape at the same time in the Greek colonies of southern Italy. Pythagoras of Samos (c. 570 to 495 BCE) settled in Croton and founded a community that treated mathematics as a rigorous spiritual discipline. Because Pythagoras left no writings, ancient sources frequently credit discoveries to him as a stand-in for the school as a whole; the earliest detailed Pythagorean doctrines reach us through Philolaus of Croton a century later.
 
 What this school proposed was genuinely new: the ultimate reality was not a substance at all, but a relation. The Pythagoreans discovered that musical intervals judged consonant by the ear, such as the octave, fifth, and fourth, corresponded to the simplest physical ratios of string length (2:1, 3:2, and 4:3). Harmony, once understood as a purely aesthetic quality, was revealed to rest on simple numerical ratios. From this, the school generalized that the entire cosmos is fundamentally structured by number. The Ionians had imagined a continuous material stuff; the Pythagoreans dispensed with stuff altogether, building their universe from form, pattern, and ratio instead. This was an architecture of relationships, not substance: a web of exact mathematical ratios.
 
 This doctrine eventually encountered what later tradition remembers as a profound internal challenge, though how much of this reached the historical Pythagorean school in real time, as opposed to being reconstructed retrospectively by later Greek mathematicians, remains disputed among historians of ancient science. As the story is usually told: if all magnitudes are ratios of whole numbers, then any two physical lengths must be commensurable, meaning they can be measured against an exact common unit. Yet the diagonal of a unit square resisted this rule; what modern mathematics defines as $\sqrt{2}$ cannot be expressed as a ratio of integers. This crisis of incommensurability threatened a philosophy that had staked reality on whole numbers, forcing Greek mathematics to develop a geometric theory of proportion (later preserved by Eudoxus and Euclid) that could handle continuous magnitudes that number alone could not reach.
 
-The progress of early natural philosophy was abruptly halted by a logical crisis introduced by Parmenides of Elea (c. 515–450 BCE). Parmenides challenged the validity of sensory experience and the very possibility of physical change. His argument was simple yet devastating: anything that can be thought or spoken of must possess *Being*. *Non-Being* (or nothingness) cannot exist, nor can it be coherently conceptualized. For change to occur, a thing must either come from what is not (generation) or pass into what is not (destruction). Because *Non-Being* is a logical impossibility, generation and destruction are likewise impossible.
+The progress of early natural philosophy was abruptly halted by a logical crisis introduced by Parmenides of Elea (c. 515 to 450 BCE). Parmenides challenged the validity of sensory experience and the very possibility of physical change. His argument was simple yet devastating: anything that can be thought or spoken of must possess *Being*. *Non-Being* (or nothingness) cannot exist, nor can it be coherently conceptualized. For change to occur, a thing must either come from what is not (generation) or pass into what is not (destruction). Because *Non-Being* is a logical impossibility, generation and destruction are likewise impossible.
 
-Parmenides concluded that reality is a single, static, continuous, and indestructible plenum of absolute *Being*. Motion is an illusion; the universe is a frozen, changeless block. This radical position stood in direct opposition to Heraclitus of Ephesus (c. 535–475 BCE), who argued that change is the primary reality (*panta rhei*, "all flows") and that fire, the dynamic agent of transformation, was the true *arche*. This philosophical deadlock paralyzed natural philosophy. Physics could not proceed if the very concept of motion was logically forbidden.
+Parmenides concluded that reality is a single, static, continuous, and indestructible plenum of absolute *Being*. Motion is an illusion; the universe is a frozen, changeless block. This radical position stood in direct opposition to Heraclitus of Ephesus (c. 535 to 475 BCE), who argued that change is the primary reality (*panta rhei*, "all flows") and that fire, the dynamic agent of transformation, was the true *arche*. This philosophical deadlock paralyzed natural philosophy. Physics could not proceed if the very concept of motion was logically forbidden.
 
-Defending Parmenides, Zeno of Elea (c. 490–430 BCE) sought to show that the alternative, which was a world of real motion and spatial plurality, was even less coherent. His arguments reach us secondhand, primarily through Aristotle's *Physics*. Zeno launched a coordinated assault, attacking the architecture of space and time from both ends at once.
+Defending Parmenides, Zeno of Elea (c. 490 to 430 BCE) sought to show that the alternative, which was a world of real motion and spatial plurality, was even less coherent. His arguments reach us secondhand, primarily through Aristotle's *Physics*. Zeno launched a coordinated assault, attacking the architecture of space and time from both ends at once.
 
 In the first of these, the Dichotomy, Zeno assumes space is infinitely divisible and continuous. An object crossing a room must first cross half the distance, then half of what remains, and then half of that remaining space, repeating this process infinitely. Because it is impossible to complete an infinite sequence of tasks, the object can never even begin its journey, rendering motion logically impossible.
 
@@ -109,7 +109,7 @@ Greek philosophy had hit a total structural dead end. If the continuous continuu
 
 In response to the Eleatic paralysis, thinkers in Greece and India converged, largely independently, on a shared strategy: reality must be plural at some level, even if Parmenides was right that nothing at that level is ever created or destroyed. What differed was where each tradition drew the line between the changeless and the changing, and how many kinds of changeless thing it needed.
 
-Although both traditions arrived at forms of atomism, they emphasized different philosophical problems. Greek atomists sought to reconcile motion with Parmenides' arguments, whereas Vaisheshika philosophers focused more directly on divisibility and the relation between parts and wholes. Leucippus and his pupil Democritus (c. 460–370 BCE) solved Parmenides' riddle by redefining the nature of Non-Being. They proposed that the Void (*kenon*) exists just as much as the Full (*pleres*). By granting existence to the Void, the domain of what is not, they provided a stage upon which what is, the atoms, could move.
+Although both traditions arrived at forms of atomism, they emphasized different philosophical problems. Greek atomists sought to reconcile motion with Parmenides' arguments, whereas Vaisheshika philosophers focused more directly on divisibility and the relation between parts and wholes. Leucippus and his pupil Democritus (c. 460 to 370 BCE) solved Parmenides' riddle by redefining the nature of Non-Being. They proposed that the Void (*kenon*) exists just as much as the Full (*pleres*). By granting existence to the Void, the domain of what is not, they provided a stage upon which what is, the atoms, could move.
 
 Democritean atoms (*atomos*, "uncuttable") were infinite in number, eternal, and unchangeable, satisfying the Parmenidean requirement for Being. However, by moving and rearranging themselves within the Void, they generated the appearance of change, satisfying the Heraclitean observation of flux. These atoms possessed only primary qualities, such as shape, size, and arrangement. Secondary qualities, including color, taste, and temperature, were merely conventional artifacts of sensory interaction. "By convention sweet, by convention bitter, by convention hot, by convention cold, by convention color: but in reality atoms and void," Democritus famously declared. The Democritean world had no purpose, no divine design, and no prime mover; it was driven only by necessity (*ananke*) and the blind collisions of matter in the dark.
 
@@ -117,12 +117,12 @@ Meanwhile, on the Indian subcontinent, the sage Kaṇāda founded the Vaisheshik
 
 Unlike the qualitative barrenness of Greek atoms, Vaisheshika atoms were classified qualitatively into four types corresponding to the eternal elements of Earth, Water, Fire, and Air. Each *Paramanu* possessed specific inherent qualities that distinguished it from others. Furthermore, where Democritus was vague on the cause of motion, Kaṇāda posited that while some motion is caused by impact, initial motions, such as the upward motion of fire or the attraction of a magnet, are caused by *Adrishta*, the Unseen. This concept of an invisible, latent potential allowed Kaṇāda to invoke an unseen cause of motion rather than relying on direct physical contact alone.
 
-Most crucially, Kaṇāda provided a detailed, constructive mechanism for atomic combination, providing one of antiquity's most explicit accounts of how imperceptible entities combine to produce visible matter. This explicit quantification demonstrated that the visible world is constructed from specific integer ratios of invisible particles, representing a profound leap in physical intuition. It bridged the gap between the imperceptible realm and the perceptible classical realm with a defined structural logic.
+Most crucially, the Vaisheshika tradition, beginning with Kaṇāda and later systematized by Praśastapāda, provided a detailed, constructive mechanism for atomic combination, offering one of antiquity's most explicit accounts of how imperceptible entities combine to produce visible matter. This explicit quantification demonstrated that the visible world is constructed from specific integer ratios of invisible particles, representing a profound leap in physical intuition. It bridged the gap between the imperceptible realm and the perceptible classical realm with a defined structural logic.
 
 
 ```text
 ┌───────────────────────────────────────────────────────────────────────────┐
-│             THE VAISHESHIKA HIERARCHY OF ASSEMBLY: c. 600 BCE             │
+│                   THE VAISHESHIKA HIERARCHY OF ASSEMBLY                   │
 └─────────────────────────────────────┬─────────────────────────────────────┘
                                       │
                                       ▼
@@ -165,13 +165,13 @@ Combination in the Jain system followed its own logic, a rule of asymmetric affi
 
 Yet, this physical slicing of reality was not the only escape hatch from the Eleatic deadlock. In both Greece and India, a rival intellectual lineage rejected the granule entirely, proving that a universe of change could be built upon an unbroken, continuous plenum.
 
-Empedocles of Acragas (c. 494–434 BCE), a near-contemporary of the atomists working in Sicily, solved Parmenides' riddle without inventing the void at all. He proposed four eternal, ungenerated roots of earth, water, air, and fire. What we call birth and death, Empedocles argued, are never the creation or destruction of anything; they are only the mixing and separating of these four roots in different proportions, driven by two cosmic forces: Love (*Philotes*), which draws the roots together, and Strife (*Neikos*), which drives them apart. Unlike Democritus's atoms, the roots do not combine as discrete countable grains touching in a void; they blend continuously, like pigments blending on a palette, in whatever ratio Love and Strife impose.
+Empedocles of Acragas (c. 494 to 434 BCE), a near-contemporary of the atomists working in Sicily, solved Parmenides' riddle without inventing the void at all. He proposed four eternal, ungenerated roots of earth, water, air, and fire. What we call birth and death, Empedocles argued, are never the creation or destruction of anything; they are only the mixing and separating of these four roots in different proportions, driven by two cosmic forces: Love (*Philotes*), which draws the roots together, and Strife (*Neikos*), which drives them apart. Unlike Democritus's atoms, the roots do not combine as discrete countable grains touching in a void; they blend continuously, like pigments blending on a palette, in whatever ratio Love and Strife impose.
 
 Samkhya, one of the oldest systematized philosophical traditions on the subcontinent, answered the question in a strikingly similar continuous register. It proposed a primitive that was continuous rather than granular: *prakriti*, primordial nature, a single undifferentiated root-substance standing opposite an inert, purely observing consciousness, or *purusha*. *Prakriti* is not built from parts; it is a seamless whole that differentiates internally, the way a single quantity of cloth can be woven into different patterns without ever ceasing to be cloth.
 
 Its inner structure is given by three *gunas*, which are constituent tendencies of clarity, activity, and inertia, present in every existing thing in some proportion. Change is neither creation nor destruction but a shifting equilibrium among these three tendencies. Just as the shifting ratios of Empedocles’s four roots determine the identity of a Mediterranean substance, the local equilibrium of the *gunas* determines the behavior of Indian matter. The mechanism is identical: diversity arises not from the arrangement of countable parts, but from the internal tuning of a single, continuous whole. Where Vaisheshika and Democritus answered the primitive question with discreteness, Samkhya and Empedocles answered it with an unbroken continuum differentiated by proportion.
 
-If the atomists gave a discrete answer, and Empedocles gave a continuous one, Anaxagoras of Clazomeane (c. 500–428 BCE) proposed a hybrid solution stranger than both. He accepted infinite divisibility, yet insisted that the sub-components of reality are qualitatively distinct. He agreed that Being could remain unchanged while appearing to change, but he rejected the idea that four roots could be enough. Anaxagoras proposed infinite seeds (*spermata*); every substance, including bone, flesh, gold, and blood, is present in some proportion within everything else. Nothing is purely one thing; what we call coming to be is nothing but seeds of one kind becoming locally dominant.
+If the atomists gave a discrete answer, and Empedocles gave a continuous one, Anaxagoras of Clazomenae (c. 500 to 428 BCE) proposed a hybrid solution stranger than both. He accepted infinite divisibility, yet insisted that the sub-components of reality are qualitatively distinct. He agreed that Being could remain unchanged while appearing to change, but he rejected the idea that four roots could be enough. Anaxagoras proposed infinite seeds (*spermata*); every substance, including bone, flesh, gold, and blood, is present in some proportion within everything else. Nothing is purely one thing; what we call coming to be is nothing but seeds of one kind becoming locally dominant.
 
 His most famous formula was blunt: in everything there is a portion of everything, except Mind (*Nous*). *Nous* alone, Anaxagoras insisted, is unmixed, self-ruling, and finer than any other thing. It was *Nous* that set an initial undifferentiated mass rotating, sorting seeds into the cosmos we observe. This was the first time a natural philosopher had split reality into two fundamentally different kinds of primitive: ordinary stuff, which was infinitely divisible and infinitely mixed, and a wholly separate ordering intelligence, unmixed with any of it. Whether reality ultimately requires one primitive or two remains a question that physics and philosophy continue to revisit.
 
@@ -221,7 +221,7 @@ Aristotle argued that a void is logically and physically impossible. His reasoni
 
 This led to a plenum physics where the universe is entirely full. Motion is only possible because as an object moves, the surrounding medium, such as air or water, rushes around to fill the space behind it, pushing it forward in a process known as antiperistasis. This cumbersome explanation for projectile motion, which claimed that the air actively pushes the arrow, would become the weakest link in Aristotelian physics, a vulnerability that later critics would attack to unravel the entire system.
 
-Epicurus (341–270 BCE), founding his school in Athens around 307 BCE, took up Democritus's atoms and void almost entirely intact, with one deliberate and consequential exception. Democritus's atoms fell eternally through the void along paths fixed by an unbroken chain of prior causes; there was no room in his system for anything to happen that strict necessity did not already determine. Epicurus regarded this consequence as ethically unacceptable rather than physically flawed. A universe of perfect mechanical determinism left no room for a soul's own agency, and Epicurus wanted his physics to underwrite human freedom rather than erase it.
+Epicurus (341 to 270 BCE), founding his school in Athens around 307 BCE, took up Democritus's atoms and void almost entirely intact, with one deliberate and consequential exception. Democritus's atoms fell eternally through the void along paths fixed by an unbroken chain of prior causes; there was no room in his system for anything to happen that strict necessity did not already determine. Epicurus regarded this consequence as ethically unacceptable rather than physically flawed. A universe of perfect mechanical determinism left no room for a soul's own agency, and Epicurus wanted his physics to underwrite human freedom rather than erase it.
 
 His solution was the *clinamen*, or the swerve. At unpredictable moments and by an unpredictably small amount, a falling atom deviates from its straight path, just enough to strike its neighbors and begin the endless combinations that build a world. In the atoms of the human soul, this deviation was just enough to leave room for a choice uncaused by anything before it. This marks the first time in this history that an apparently spontaneous, uncaused event was written into physics as a foundational feature rather than an admission of ignorance. It stands as a precursor to a debate this book will revisit in earnest for two thousand years, when Albert Einstein insists that God does not play dice, and Niels Bohr tells him to stop telling God what to do.
 
@@ -229,7 +229,7 @@ Epicurus's own writings on physics survive only in fragments. What carried his a
 
 In January 1417, the Italian scholar and papal secretary Poggio Bracciolini, hunting for lost classical texts in the libraries of German monasteries, found a copy in the abbey at Fulda. His transcription is the ancestor of every surviving text of the poem. It reached print by 1473, and within a century Lucretius's atoms were circulating through the same European intellectual world that would produce Pierre Gassendi's deliberate revival of Epicurean physics and, through him, the atomism Isaac Newton inherited. Democritus supplied the atom; Epicurus supplied the swerve; Lucretius, and the accident of a discovery in a German abbey, supplied the survival.
 
-Directly opposing Epicurus's discrete world of swerving grains was a rival Hellenistic lineage founded in Athens around 300 BCE by Zeno of Citium and systematized into rigorous physical doctrine by its third head, Chrysippus of Soli (c. 279–206 BCE). Chrysippus proposed an answer built on the opposite premise from either Democritus or Epicurus. For the Stoics, reality admitted no void within the world at all. Everything that genuinely exists, including matter, quality, soul, and even virtue and divinity, is a body, or *soma*, and the defining mark of a body is simply the capacity to act or be acted upon. Where the atomists needed empty space for their atoms to move through, the Stoics filled the cosmos completely, creating an unbroken plenum with no interstitial nothingness anywhere inside it.
+Directly opposing Epicurus's discrete world of swerving grains was a rival Hellenistic lineage founded in Athens around 300 BCE by Zeno of Citium and systematized into rigorous physical doctrine by its third head, Chrysippus of Soli (c. 279 to 206 BCE). Chrysippus proposed an answer built on the opposite premise from either Democritus or Epicurus. For the Stoics, reality admitted no void within the world at all. Everything that genuinely exists, including matter, quality, soul, and even virtue and divinity, is a body, or *soma*, and the defining mark of a body is simply the capacity to act or be acted upon. Where the atomists needed empty space for their atoms to move through, the Stoics filled the cosmos completely, creating an unbroken plenum with no interstitial nothingness anywhere inside it.
 
 The substance that filled it was *pneuma*, a compound of the two active elements, fire and air, blended with the two passive elements, earth and water, which permeated every object as the source of its cohesion, its qualities, and its identity. But the more consequential claim was not that *pneuma* exists; it was how it mixes with matter. Chrysippus distinguished mere juxtaposition, or *parathesis*, which was the atomist's picture of a mixture as grains of wheat and barley shaken together, remaining physically separate at the microscale, from *krasis di' holon*, meaning total blending. In total blending, two bodies interpenetrate one another completely. Each occupies the same volume as the other all the way through, while each retains its own distinct nature. Chrysippus's own example was a drop of wine mixed into the sea, where however small the drop, Stoic doctrine held that its wine-nature extends, undiluted in kind, through the entire volume of the ocean. This was a fundamental rejection of the atomist claim that all mixture must reduce to unmixed parts touching in a void.
 
@@ -239,7 +239,7 @@ Because this *pneuma* was continuous across the entire cosmos, the Stoics held t
 
 Stoic physics never developed the mathematical apparatus, containing no equations of *tonos* and no geometry of *pneuma*, that let the Archimedean and later Newtonian traditions become predictive science. After antiquity it survived mainly as ethics rather than physics, eclipsed when the early modern revival of Epicurean atomism gave the mechanical philosophy a corpuscular vocabulary the Stoics never supplied. The core intuition, that the void is a fiction and what looks like empty space is saturated by a continuous, tensioned medium, did not disappear with them. Gottfried Wilhelm Leibniz would call a true vacuum a logical absurdity. In the nineteenth century, Michael Faraday would insist the field, not the particle, was the primary reality. Neither was reviving Stoicism, yet both arrived at a vision in which continuous fields displaced empty space as the primary physical reality.
 
-While the Stoics and Epicureans locked horns over the qualitative reality of the void, a mathematician in Syracuse bypassed the metaphysical stalemate by developing mathematical techniques that could treat continuous figures through discrete constructions. Archimedes of Syracuse (c. 287–212 BCE) stood apart as the supreme practitioner of mathematical physics. While Aristotle wrote about physics using qualitative categories, Archimedes did physics using geometry and quantities. He is the essential bridge between the theoretical speculation of the philosophers and the engineering reality of the world.
+While the Stoics and Epicureans locked horns over the qualitative reality of the void, a mathematician in Syracuse bypassed the metaphysical stalemate by developing mathematical techniques that could treat continuous figures through discrete constructions. Archimedes of Syracuse (c. 287 to 212 BCE) stood apart as the supreme practitioner of mathematical physics. While Aristotle wrote about physics using qualitative categories, Archimedes did physics using geometry and quantities. He is the essential bridge between the theoretical speculation of the philosophers and the engineering reality of the world.
 
 Most significantly for the trajectory of physics, Archimedes developed the Method of Mechanical Theorems. As revealed in the Archimedes Palimpsest, a text lost for centuries and only recovered in the twentieth century, Archimedes used infinitesimals to calculate areas and volumes, developing methods closely resembling later integral calculus nearly two millennia before Newton and Leibniz. He mentally sliced geometric forms into infinite strips, which he treated as infinite parallel lines of no thickness, and weighed them on a virtual balance to find their centers of gravity. In doing so, he demonstrated how the discrete could be used to calculate the continuous. Archimedes represents an alternative trajectory in physics: a mathematical experimentalism that was largely ignored by the Roman and early Medieval inheritors of Greek thought, who preferred the qualitative descriptions of Aristotle. It was only when this Archimedean thread was picked up again, first by the Islamic world, then by Galileo Galilei, that the boundary of physics began to shift.
 
@@ -254,19 +254,19 @@ Most significantly for the trajectory of physics, Archimedes developed the Metho
 
 The standard Western narrative claiming that science slept between the fall of Rome and the rise of Nicolaus Copernicus no longer reflects the historical evidence. In reality, the center of gravity shifted to the Islamic world, where scholars not only preserved classical Greek texts but aggressively critiqued, experimented upon, and expanded them, synthesizing their insights with Indian mathematics and philosophy.
 
-Abu Rayhan al-Biruni (973–1048) occupies a rare place in the history of physics, representing the active fusion of Greek, Islamic, and Indian thought. Fluent in Sanskrit, Al-Biruni traveled to India, where he studied the sciences of the subcontinent. He translated Indian texts, such as Patañjali's *Yoga Sutras* and foundational works of the Samkhya school, into Arabic, helping to make Indian philosophical traditions more accessible within the Islamic intellectual world.
+Abu Rayhan al-Biruni (973 to 1048) occupies a rare place in the history of physics, representing the active fusion of Greek, Islamic, and Indian thought. Fluent in Sanskrit, Al-Biruni traveled to India, where he studied the sciences of the subcontinent. He translated Indian texts, such as Patañjali's *Yoga Sutras* and foundational works of the Samkhya school, into Arabic, helping to make Indian philosophical traditions more accessible within the Islamic intellectual world.
 
 Al-Biruni was a rigorous experimentalist who rejected unverified theory. He determined the specific gravity of eighteen precious stones and metals, including gold, mercury, and emeralds, with a degree of accuracy that compares favorably to modern values, utilizing a custom conical instrument and hydrostatic balance influenced by Archimedes. This work helped shift discussions of matter from qualitative philosophical description toward quantitative physical measurement.
 
 Al-Biruni engaged in a famous correspondence with Ibn Sina, sending him a set of pointed questions on Aristotle's *De Caelo* and *Physics* that pressed hard on several points of Aristotelian orthodoxy, including Aristotle's reasons for denying gravity and levity to the heavenly spheres and the claim that circular motion is an innate property of celestial bodies. Ibn Sina defended the Peripatetic position at length. Separately, Al-Biruni corresponded with the astronomer Al-Sijzi, who proposed that the Earth rotates on its own axis, an idea Al-Biruni took seriously enough to note that gravity at the center of the Earth would hold objects down even if the Earth spun, so that terrestrial bodies need not be flung away merely because the Earth rotates. He stopped short of endorsing rotation outright and left the physical question open.
 
-Opposing the Aristotelian consensus that dominated Islamic philosophy through Ibn Sina and his successors was Abu Bakr al-Razi (Rhazes, c. 865–925), a physician and philosopher who defended a metaphysics built on five eternal, uncreated principles: the Creator, the Universal Soul, Prime Matter, Absolute Space, and Absolute Time. Prime Matter, in Razi's system, was explicitly atomic and required a physical void to move through, a minority position against the Aristotelian consensus. Razi's atoms, unlike those of Democritus, were not infinite in their variety of shapes, yet they did retain size and extension, aggregating to form the bodies of ordinary experience. His void, defying centuries of *horror vacui*, was treated as a real, physically empty receptacle rather than a logical impossibility.
+Opposing the Aristotelian consensus that dominated Islamic philosophy through Ibn Sina and his successors was Abu Bakr al-Razi (Rhazes, c. 865 to 925), a physician and philosopher who defended a metaphysics built on five eternal, uncreated principles: the Creator, the Universal Soul, Prime Matter, Absolute Space, and Absolute Time. Prime Matter, in Razi's system, was explicitly atomic and required a physical void to move through, a minority position against the Aristotelian consensus. Razi's atoms, unlike those of Democritus, were not infinite in their variety of shapes, yet they did retain size and extension, aggregating to form the bodies of ordinary experience. His void, defying centuries of *horror vacui*, was treated as a real, physically empty receptacle rather than a logical impossibility.
 
-While Al-Biruni and Al-Razi mapped the spatial and material properties of the cosmos, Ibn al-Haytham (Alhazen, c. 965–1040) mapped the behavior of light. In his magnum opus, *Kitab al-Manazir*, translated as the *Book of Optics*, he dismantled the ancient extramission theory, which held that the eyes emit rays to touch objects, and established the intromission theory, proving through rigorous experimentation that light reflects off objects and enters the eye. Ibn al-Haytham was among the earliest thinkers to articulate a systematic experimental method. He insisted that a theory required both controlled verification, which he called *iʿtibar*, and mathematical demonstration before it could be accepted. Historians of Arabic science still debate how closely his *iʿtibar* resembles a fully modern experimental protocol as opposed to a rigorous, and in its own right novel, form of controlled observation. He also articulated an early precursor to inertia, stating that a projectile would move indefinitely unless stopped by an external force or resistance.
+While Al-Biruni and Al-Razi mapped the spatial and material properties of the cosmos, Ibn al-Haytham (Alhazen, c. 965 to 1040) mapped the behavior of light. In his magnum opus, *Kitab al-Manazir*, translated as the *Book of Optics*, he dismantled the ancient extramission theory, which held that the eyes emit rays to touch objects, and established the intromission theory, proving through rigorous experimentation that light reflects off objects and enters the eye. Ibn al-Haytham was among the earliest thinkers to articulate a systematic experimental method. He insisted that a theory required both controlled verification, which he called *iʿtibar*, and mathematical demonstration before it could be accepted. Historians of Arabic science still debate how closely his *iʿtibar* resembles a fully modern experimental protocol as opposed to a rigorous, and in its own right novel, form of controlled observation. He also articulated an early precursor to inertia, stating that a projectile would move indefinitely unless stopped by an external force or resistance.
 
 A unique and far more radical contribution of Islamic theology to physics was Ashʿarite atomism, the joint work of several generations of *kalam* theologians. Facing the challenge of Greek determinism, which seemed to leave no room for a freely acting deity, the Ashʿarite school built an atomism of both substance and time. Its systematic architect was Abu Bakr al-Baqillani (d. 1013), who gave the doctrine its classical formulation: the world is composed of indivisible atoms of substance, called *jawahir*, and the accidents, or *aʿrad*, that inhere in them, none of which endure for more than a single instant of time.
 
-It fell to Al-Ghazali (1058–1111), a generation later, to draw out the doctrine's most radical consequence for physical causation. In his *Tahafut al-Falasifa*, translated as *The Incoherence of the Philosophers*, Ghazali argued that God recreates the universe, and every accident within it, at every single instant. There is no natural cause connecting fire to burning cotton; there is only God's habitual practice, known as *ʿādat*, of creating the burning at the exact moment of contact, a connection of custom rather than necessity.
+It fell to Al-Ghazali (1058 to 1111), a generation later, to draw out the doctrine's most radical consequence for physical causation. In his *Tahafut al-Falasifa*, translated as *The Incoherence of the Philosophers*, Ghazali argued that God recreates the universe, and every accident within it, at every single instant. There is no natural cause connecting fire to burning cotton; there is only God's habitual practice, known as *ʿādat*, of creating the burning at the exact moment of contact, a connection of custom rather than necessity.
 
 Although developed for theological reasons, this vision replaced continuous persistence with discrete recreation. In this framework, reality became a succession of momentary acts rather than a self-sustaining process. Whether motivated by theology or physics, later thinkers would repeatedly return to the possibility that continuity is an appearance rather than a basic feature of nature.
 
@@ -278,7 +278,7 @@ The most significant theoretical leap regarding the ultimate it in motion came f
 
 For Ibn Sina, *Mayl* was an internal quality that sustained motion. Critically, he argued that in a void, if such a thing could exist, *Mayl* would not dissipate. This was a crucial step toward the concept of inertia: the realization that motion is a state conserved within the object, not a process sustained by the surrounding medium. However, Ibn Sina stopped short of the modern view; he still believed *Mayl* was a temporary quality that would naturally fade over time, distinct from the permanent nature of the object itself.
 
-In the fourteenth century, the French philosopher Jean Buridan (c. 1300–1358) refined Ibn Sina's *Mayl* into the theory of impetus. Buridan made a crucial modification that bridged the gap to modern mechanics: he argued that impetus was a permanent quality, or *res permanens*. Unlike Ibn Sina, who believed the quantity would self-dissipate, Buridan argued that impetus would stay in the body indefinitely unless opposed by external resistance, such as air friction, or the pull of gravity.
+In the fourteenth century, the French philosopher Jean Buridan (c. 1300 to 1358) refined Ibn Sina's *Mayl* into the theory of impetus. Buridan made a crucial modification that bridged the gap to modern mechanics: he argued that impetus was a permanent quality, or *res permanens*. Unlike Ibn Sina, who believed the quantity would self-dissipate, Buridan argued that impetus would stay in the body indefinitely unless opposed by external resistance, such as air friction, or the pull of gravity.
 
 This marked an important conceptual shift. Buridan wrote that if a mover sets a body in motion, he implants into it a certain impetus, which moves the body in the direction in which the mover set it in motion. He explicitly linked this to the rotation of the heavens, suggesting that God gave the planets an initial impetus at Creation, and since there is no friction in space, they have been spinning ever since. This paved the way for celestial mechanics, removing the need for spiritual entities to actively push the planets. For the first time, motion looked like something a body owned, not something continually done to it.
 
@@ -286,7 +286,7 @@ Buridan's impetus answered what keeps a body moving. It took a separate, contemp
 
 Heytesbury gave the group's central result its classical statement around 1335: a body moving with uniform acceleration, starting from rest, covers the same distance in a given time as a body moving for that same time at the constant speed it had at the midpoint of the interval. This Mean Speed Theorem is usually credited as one of the earliest purely kinematic laws in Western physics, a mathematical fact about motion with no impetus, no force, and no physical cause anywhere in its statement.
 
-Buridan's own student Nicole Oresme (c. 1320–1382), working in Paris rather than Oxford, gave the Mean Speed Theorem a form that reached further than its authors could have anticipated. In his *Tractatus de configurationibus qualitatum et motuum*, Oresme represented a body's velocity as a line, its length at each moment standing for the speed at that instant, and time as a second line perpendicular to it. A uniformly accelerating body traces a right triangle, and Oresme proved, by comparing areas, that the triangle's area equals the rectangle of the Mertonians' constant midpoint speed, providing a geometric proof of the mean speed theorem itself. Within this historical narrative, it marks the first sustained use of graphical reasoning about continuously varying physical quantities, establishing an approach that later mathematicians would develop much further, including the coordinate geometry René Descartes would formalize and the kinematic laws Galileo Galilei would use to analyze falling bodies.
+Buridan's own student Nicole Oresme (c. 1320 to 1382), working in Paris rather than Oxford, gave the Mean Speed Theorem a form that reached further than its authors could have anticipated. In his *Tractatus de configurationibus qualitatum et motuum*, Oresme represented a body's velocity as a line, its length at each moment standing for the speed at that instant, and time as a second line perpendicular to it. A uniformly accelerating body traces a right triangle, and Oresme proved, by comparing areas, that the triangle's area equals the rectangle of the Mertonians' constant midpoint speed, providing a geometric proof of the mean speed theorem itself. Within this historical narrative, it marks the first sustained use of graphical reasoning about continuously varying physical quantities, establishing an approach that later mathematicians would develop much further, including the coordinate geometry René Descartes would formalize and the kinematic laws Galileo Galilei would use to analyze falling bodies.
 
 ---
 
@@ -297,27 +297,27 @@ Buridan's own student Nicole Oresme (c. 1320–1382), working in Paris rather th
 
 The Scientific Revolution was neither a sudden break with ancient philosophy nor a wholesale rejection of the past; rather, it represented the ultimate triumph of Archimedean mathematical rigor over Aristotelian qualitative teleology.
 
-Before Galileo's kinematics or Descartes's mechanism, Johannes Kepler (1571–1630) pursued a project that looked backward as much as forward, seeking a rigorous, mathematical completion of the Pythagorean dream that number and ratio, not any particular stuff, are the true primitive of the cosmos. In his first major work, the *Mysterium Cosmographicum* (1596), Kepler proposed that the spacing of the six known planetary orbits was fixed by nesting the five Platonic solids inside one another, a geometric skeleton beneath the visible solar system. The scheme did not survive contact with better data, but the ambition behind it did not fade.
+Before Galileo's kinematics or Descartes's mechanism, Johannes Kepler (1571 to 1630) pursued a project that looked backward as much as forward, seeking a rigorous, mathematical completion of the Pythagorean dream that number and ratio, not any particular stuff, are the true primitive of the cosmos. In his first major work, the *Mysterium Cosmographicum* (1596), Kepler proposed that the spacing of the six known planetary orbits was fixed by nesting the five Platonic solids inside one another, a geometric skeleton beneath the visible solar system. The scheme did not survive contact with better data, but the ambition behind it did not fade.
 
 In the *Harmonices Mundi* (1619), Kepler returned to this instinct with the mathematics to actually test it, showing that the ratios of the planets' angular velocities at aphelion and perihelion approximate the same small-integer musical ratios, octaves, fifths, and thirds, that the Pythagoreans had found in a plucked string two thousand years earlier. It was in this same book that he noted, almost as an aside amid pages of numerology, what later became known as his Third Law: the square of a planet's orbital period is proportional to the cube of its orbital distance. Kepler conceived of his work as a direct continuation of Pythagoras and Philolaus, rather than a break from them. What distinguished Kepler was not the search for harmony itself but his insistence that harmony survive confrontation with observation, and it was that insistence, not the harmonic ambition itself, that let a mystical inheritance from antiquity yield a physical law.
 
-Galileo Galilei (1564–1642) explicitly aligned himself with Archimedes, whom he called "the divine." Bypassing qualitative Aristotelian physics, Galileo adopted Archimedean geometric methods to mathematically model the physical world. His primary genius was his capacity for idealization. By mentally abstracting away environmental friction, Galileo imagined perfect thought experiments unfolding in a void, a conceptual arena reminiscent of the void imagined by the ancient atomists but treated with the absolute rigor of geometry. Through this mathematical abstraction, he concluded that uniform motion requires no continual sustaining cause. He famously demonstrated that the path of a projectile is a parabola, which represents a synthesis of uniform horizontal motion, originating as impetus, and accelerating vertical motion, driven by gravity. Galileo stripped motion of its qualitative content, reducing it to a shifting geometric relation across space.
+Galileo Galilei (1564 to 1642) explicitly aligned himself with Archimedes, whom he called "the divine." Bypassing qualitative Aristotelian physics, Galileo adopted Archimedean geometric methods to mathematically model the physical world. His primary genius was his capacity for idealization. By mentally abstracting away environmental friction, Galileo imagined perfect thought experiments unfolding in a void, a conceptual arena reminiscent of the void imagined by the ancient atomists but treated with the absolute rigor of geometry. Through this mathematical abstraction, he concluded that uniform motion requires no continual sustaining cause. He famously demonstrated that the path of a projectile is a parabola, which represents a synthesis of uniform horizontal motion, originating as impetus, and accelerating vertical motion, driven by gravity. Galileo stripped motion of its qualitative content, reducing it to a shifting geometric relation across space.
 
 Galileo had focused on the kinematics of particles. René Descartes (1596 to 1650) turned instead to reconstructing the ontology of the ultimate it. Descartes rejected the void entirely, returning to a plenum theory but one stripped of Aristotelian qualities. For Descartes, space was matter, defined purely as extension. To explain planetary motion without a void, he proposed vortices, swirling whirlpools of subtle matter, or ether, that carried planets like boats in a river.
 
 Descartes' contribution was the strict mechanization of the universe. There were no souls in magnets, no desires in stones, and no sympathies. There was only matter in motion, transferring motion through direct contact. This divested the ultimate it of any remaining mystical properties, setting the stage for a purely mathematical treatment.
 
-Descartes's mechanism filled the universe; a contemporary and rival, Pierre Gassendi (1592–1655), a French priest and astronomer, set out to revive the tradition Descartes had rejected: atoms and void, recovered from Epicurus and Lucretius and made safe for a Christian audience. Gassendi's problem was theological before it was physical. Epicurus's atoms were eternal and uncreated, in motion by their own nature since before any beginning, which was the precise picture upon which the charge of atheism against ancient atomism had always rested. Gassendi's solution was to make the atoms finite in number, created at a single moment by God, and set into their initial motion by divine will rather than eternal necessity. Gassendi retained a modified version of the clinamen, though he was careful to frame it as compatible with providence rather than as a rival to it. What Gassendi produced was neither classical Epicureanism nor Cartesian mechanism: a corpuscularian physics respectable enough for a French priest to publish, mechanical enough to do the explanatory work Descartes's plenum did, and granular enough to keep the void Descartes had abolished.
+Descartes's mechanism filled the universe; a contemporary and rival, Pierre Gassendi (1592 to 1655), a French priest and astronomer, set out to revive the tradition Descartes had rejected: atoms and void, recovered from Epicurus and Lucretius and made safe for a Christian audience. Gassendi's problem was theological before it was physical. Epicurus's atoms were eternal and uncreated, in motion by their own nature since before any beginning, which was the precise picture upon which the charge of atheism against ancient atomism had always rested. Gassendi's solution was to make the atoms finite in number, created at a single moment by God, and set into their initial motion by divine will rather than eternal necessity. Gassendi retained a modified version of the clinamen, though he was careful to frame it as compatible with providence rather than as a rival to it. What Gassendi produced was neither classical Epicureanism nor Cartesian mechanism: a corpuscularian physics respectable enough for a French priest to publish, mechanical enough to do the explanatory work Descartes's plenum did, and granular enough to keep the void Descartes had abolished.
 
 This revival did not stay confined to Gassendi's own dense Latin volumes. Walter Charleton's *Physiologia Epicuro-Gassendo-Charltoniana* (1654) carried a popularized English version of the system directly into the intellectual circles Robert Boyle moved through, and Boyle's own corpuscularian chemistry, the working assumption that chemical behavior reduces to the shapes, sizes, and motions of unseen particles, took its immediate cue from exactly this line of transmission. By the time a young Newton was reading natural philosophy at Cambridge, "atom" no longer needed defending as a live option; Gassendi, and the chain of Charleton and Boyle running from him, had already done that work. Galileo's idealization of motion in a void and Gassendi's Christianized, finite atoms had directly shaped the architecture Newton was about to inherit.
 
-Isaac Newton (1642–1727) stands as the synthesizer who integrated the discrete atoms of Democritus, the void of the atomists, the inertia of Galileo, and the mathematics of Archimedes into a single system. But Newton was also an alchemist and a theologian, and his physics was deeply informed by his quest for the divine structure of reality.
+Isaac Newton (1642 to 1727) stands as the synthesizer who integrated the discrete atoms of Democritus, the void of the atomists, the inertia of Galileo, and the mathematics of Archimedes into a single system. But Newton was also an alchemist and a theologian, and his physics was deeply informed by his quest for the divine structure of reality.
 
 Newton was no simple materialist. He spent more time on alchemy and biblical chronology than on physics. His alchemical studies drew heavily on the Latin *Summa Perfectionis*, long attributed to the Arab alchemist Jabir ibn Hayyan but now understood by most historians to be a thirteenth-century Latin composition, likely by the Italian Paul of Taranto. His alchemical studies likely made him more receptive to the concept of gravity, an invisible force acting across a void, which the strict mechanists like Descartes rejected as an occult quality.
 
 Newton faced a metaphysical problem. If he accepted the Cartesian view that space is just the relation between bodies, then motion is relative. But Newton believed in true motion, which was evidenced by physical effects like centrifugal force. To anchor physics, Newton introduced absolute space and absolute time, independent frameworks that exist independently of the matter within them.
 
-This concept was heavily influenced by the Cambridge Platonist Henry More (1614–1687). More argued against Descartes, claiming that if God is infinite and omnipresent, and space is infinite, then space must be an attribute of God. More called space the "Spirit of Nature." Newton's conception bears the clear influence of Henry More, framing absolute space not just as physical parameters, but as the literal sensorium of God, the infinite, immovable, passive stage upon which the divine will operates and the atoms move. This allowed Newton to embrace the void of the atomists without succumbing to their atheism; the void was not nothing, it was the presence of God.
+This concept was heavily influenced by the Cambridge Platonist Henry More (1614 to 1687). More argued against Descartes, claiming that if God is infinite and omnipresent, and space is infinite, then space must be an attribute of God. More called space the "Spirit of Nature." Newton's conception bears the clear influence of Henry More, framing absolute space not just as physical parameters, but as the literal sensorium of God, the infinite, immovable, passive stage upon which the divine will operates and the atoms move. This allowed Newton to embrace the void of the atomists without succumbing to their atheism; the void was not nothing, it was the presence of God.
 
 Newton's definition of the ultimate it was formalized in terms of quantity of matter, which he termed mass. He cast off the medieval baggage of the impetus theory. For Newton, motion was simply a state: a body standing in a different relationship to absolute space, with nothing carried inside it.
 
@@ -409,11 +409,11 @@ $$
 
 This reduction of physical certainty into statistical probability provoked an immediate backlash among several prominent European physicists. The positivist philosopher and physicist Ernst Mach rejected atoms as unobservable metaphysical constructs, famously demanding of his colleagues, 'Have you ever seen one?' Concurrently, Wilhelm Ostwald championed a doctrine known as energeticism, asserting that energy, operating as a continuous field, was the basis of reality. In Ostwald's view, discrete atoms were a dispensable metaphor. By the late nineteenth century, a powerful consensus regarded the particle as a secondary effect, positioning continuous energy as the primary substrate of nature.
 
-A parallel expansion of the continuum was taking shape in the study of electromagnetism, beginning with the work of Michael Faraday, who lived from 1791 to 1867. A self-taught bookbinder's apprentice with little formal mathematical training, Faraday lacked the analytic vocabulary of Leonhard Euler or Joseph-Louis Lagrange. Instead, his approach was visual and physical. When he sprinkled iron filings over a magnet, he did not see discrete particles acting upon each other across an empty void; he observed a distinct shape. He perceived the space surrounding the bodies as an active, structured medium governed by what he called lines of force.
+A parallel expansion of the continuum was taking shape in the study of electromagnetism, beginning with the work of Michael Faraday (1791 to 1867). A self-taught bookbinder's apprentice with little formal mathematical training, Faraday lacked the analytic vocabulary of Leonhard Euler or Joseph-Louis Lagrange. Instead, his approach was visual and physical. When he sprinkled iron filings over a magnet, he did not see discrete particles acting upon each other across an empty void; he observed a distinct shape. He perceived the space surrounding the bodies as an active, structured medium governed by what he called lines of force.
 
 For Faraday, a true void was a physical impossibility. He considered action at a distance, the Newtonian premise that two masses could pull on one another instantaneously across empty space without a mediating physical connection, to be untenable. Faraday insisted that the force itself is the primary reality. Under this view, the magnetic field was not a mathematical abstraction or a convenient bookkeeping device; it was a physical state of tension within space. The particle became merely the termination point of these lines of force, functioning as a node where the continuous field concentrated. For Faraday, the continuous field was the primary primitive, not the point-mass.
 
-James Clerk Maxwell, who lived from 1831 to 1879, translated Faraday's visual intuition into the language of mathematical analysis. Maxwell took Faraday's lines of force and modeled them mechanically, initially imagining space to be filled with tiny rotating fluid vortices and intermediate gears. As he refined his model, this mechanical scaffolding fell away, leaving behind a set of partial differential equations that described a single, unified electromagnetic field. In 1864, Maxwell noticed a structural property hidden within the geometry of his equations: they permitted a transverse wave to propagate through the field. When he calculated the speed of this wave, it matched the known speed of light. Through this far-reaching synthesis, Maxwell declared that light itself is an electromagnetic disturbance.
+James Clerk Maxwell (1831 to 1879) translated Faraday's visual intuition into the language of mathematical analysis. Maxwell took Faraday's lines of force and modeled them mechanically, initially imagining space to be filled with tiny rotating fluid vortices and intermediate gears. As he refined his model, this mechanical scaffolding fell away, leaving behind a set of partial differential equations that described a single, unified electromagnetic field. In 1864, Maxwell noticed a structural property hidden within the geometry of his equations: they permitted a transverse wave to propagate through the field. When he calculated the speed of this wave, it matched the known speed of light. Through this far-reaching synthesis, Maxwell declared that light itself is an electromagnetic disturbance.
 
 This development resurrected an ancient argument in natural philosophy concerning the necessity of a physical medium. A wave, to the nineteenth-century mind, was not a standalone substance, but rather a behavior exhibited by an underlying material. A water wave travels in water, and a sound wave travels in air; if light was a wave, there had to be a substance waving. To carry light across the vacuum of space, natural philosophers resurrected the continuous plenum of Aristotle, the Stoics, and Descartes, renaming it the luminiferous ether. The ether was conceptualized as omnipresent, filling every interstitial gap between Dalton's chemical atoms and spanning the vast gulfs between stars, serving as the definitive continuous medium of the era.
 
@@ -421,7 +421,7 @@ The physical requirements of this ether, however, presented deep theoretical dif
 
 Seeking to unify these frameworks, Lord Kelvin attempted to subsume the discrete atom into this continuous medium. In 1867, inspired by the smoke-ring experiments of Peter Guthrie Tait, Kelvin proposed the vortex atom theory. He suggested that Dalton's atoms were not hard, impenetrable spheres of foreign matter dropped into a passive vacuum, but were instead stable, knotted vortices spinning within the continuous ether itself. Under this model, different chemical elements, such as hydrogen, oxygen, and carbon, were simply distinct topological knots. Kelvin's theory offered an elegant framework, aiming to resolve the long-standing tension between the discrete and the continuous by rendering the discrete a structural property of the continuous. Matter was redefined as a localized manifestation of the ether in motion.
 
-Kelvin had sought to interpret atoms as mechanical structures within the ether. An alternative approach eliminated the need for a material medium entirely, turning instead to geometry. William Kingdon Clifford, who lived from 1845 to 1879, drew on the non-Euclidean geometry of Bernhard Riemann to suggest that the mechanical properties attributed to the ether might instead be properties of space itself. In an 1876 address to the Cambridge Philosophical Society titled 'On the Space-Theory of Matter,' Clifford proposed that small regions of space carry continuous variations in curvature, functioning as localized anomalies on a manifold that is flat only on average. He argued that this curvature passes continuously from one region to the next, propagating much like a ripple across a pond. In Clifford's model, what observers perceive as the motion of matter is nothing but this moving variation in spatial curvature. The smooth, continuous geometry of space was itself redefined as the foundational primitive.
+Kelvin had sought to interpret atoms as mechanical structures within the ether. An alternative approach eliminated the need for a material medium entirely, turning instead to geometry. William Kingdon Clifford (1845 to 1879) drew on the non-Euclidean geometry of Bernhard Riemann to suggest that the mechanical properties attributed to the ether might instead be properties of space itself. In an 1876 address to the Cambridge Philosophical Society titled 'On the Space-Theory of Matter,' Clifford proposed that small regions of space carry continuous variations in curvature, functioning as localized anomalies on a manifold that is flat only on average. He argued that this curvature passes continuously from one region to the next, propagating much like a ripple across a pond. In Clifford's model, what observers perceive as the motion of matter is nothing but this moving variation in spatial curvature. The smooth, continuous geometry of space was itself redefined as the foundational primitive.
 
 By the close of the nineteenth century, the physics of the continuum had reached an exceptional level of explanatory scope. The universe was widely conceptualized as a full, continuous, vibrating medium, governed by Maxwell's deterministic fields and interpreted through Riemann's geometry. Within this framework, the discrete atom was frequently treated as an emergent effect, viewed as a transient knot or a localized ripple in a continuous fabric of reality. This period marked the most comprehensive articulation of the continuous plenum in classical physics, providing a unified view of fields and geometry that would soon face entirely new empirical challenges at the dawn of the next century.
 
@@ -485,7 +485,7 @@ The dissolution of the passive background container was now complete. Newton’s
 
 While Albert Einstein and David Hilbert were bending the geometric stage of the universe into a dynamic, breathing manifold, a quiet mathematical revolution was underway that would permanently redefine the actors standing upon it. The transition from classical mechanics to modern quantum theory was not simply a change in scale, a matter of zooming in until the classical rules stopped working; it was a total ontological pivot from substance to invariant rules.
 
-The pivot began not with a physical experiment, but with a mathematical puzzle. In 1915, David Hilbert invited the mathematician Emmy Noether (1882–1935) to Göttingen for a narrow, highly technical reason: Einstein’s new General Relativity seemed to have broken the law of energy conservation, and neither Hilbert nor Felix Klein could say precisely how or why.
+The pivot began not with a physical experiment, but with a mathematical puzzle. In 1915, David Hilbert invited the mathematician Emmy Noether (1882 to 1935) to Göttingen for a narrow, highly technical reason: Einstein’s new General Relativity seemed to have broken the law of energy conservation, and neither Hilbert nor Felix Klein could say precisely how or why.
 
 The problem was fundamental. In ordinary physics, energy conservation follows from the fact that the laws do not change from one moment to the next; time-translation symmetry provides a genuine, substantive constraint. However, general relativity is generally covariant; its laws hold in any coordinate system whatsoever, warping to fit the mass within it. Hilbert suspected that this excess of symmetry was dissolving the ordinary energy theorem into a mathematical triviality rather than a real physical law.
 
@@ -531,7 +531,7 @@ If Werner Heisenberg was the architect of the matrix formalism that dismantled t
 Drawing on Louis de Broglie's brilliant but speculative 1924 hypothesis that matter, like light, must possess a wave nature, Schrödinger formulated his famous wave equation:
 
 $$
-H\psi = E\psi
+i\hbar \frac{\partial \psi}{\partial t} = \hat{H}\psi
 $$
 
 Unlike Heisenberg's discrete matrices of transition data, Schrödinger's $\psi$ was a continuous, mathematically smooth field evolving deterministically in time. For a brief, euphoric moment, it seemed the classical "It" was saved; physicists, exhausted by the austere abstraction of matrix mechanics, embraced Wave Mechanics with profound relief. Schrödinger proposed that particles were not discrete billiard balls, but simply wave packets: localized lumps of field density moving through space, much like a ripple moving across a pond. The discrete atom had seemingly been successfully dissolved back into a continuous plenum.
@@ -550,9 +550,9 @@ Unveiled in 1927 at the Como Conference, Bohr's doctrine of Complementarity asse
 
 The death of the classical, observer-independent "It" did not happen without a ferocious defense. Albert Einstein served as the attorney for an objective reality, famously refusing to believe that God plays dice. At the Solvay Conferences of 1927 and 1930, Einstein repeatedly tried to defeat Bohr using brilliant thought experiments, such as the single-slit recoil and the Photon Box, designed to show that one could simultaneously measure position and momentum, thus violating Heisenberg's uncertainty and proving quantum mechanics logically inconsistent. Bohr, often after sleepless nights of agonizing calculation, successfully refuted Einstein every time, using Einstein's own theory of relativity to close the final loopholes. He proved that quantum mechanics, however counterintuitive, was mathematically airtight.
 
-Defeated on the grounds of internal consistency, Einstein changed his angle of attack to ontology. In 1935, Einstein, along with Boris Podolsky and Nathan Rosen, published the EPR paradox, which remains one of the most profound critiques of quantum mechanics ever written. They imagined two particles that interact and then fly far apart. By measuring the position of Particle A, one instantly knows the position of Particle B.
+Defeated on the grounds of internal consistency, Einstein changed his angle of attack to ontology. In 1935, Einstein, along with Boris Podolsky and Nathan Rosen, published the EPR paradox, which remains one of the most profound critiques of quantum mechanics ever written. They imagined two particles that interact and then fly far apart, remaining correlated in both position and momentum. By measuring the position of Particle A, an experimenter instantly knows the position of distant Particle B; alternatively, by choosing to measure A's momentum instead, the experimenter knows B's momentum with equal certainty.
 
-Einstein built his argument on two seemingly undeniable axioms: Locality, the principle that measuring A cannot physically disturb B faster than the speed of light, and Realism, the premise that if you can predict a property with absolute certainty without touching the system, that property must exist independently of observation. Since quantum mechanics insists B cannot have a definite position until it is measured, but the experimenter can know B's position by looking at A, EPR concluded that quantum mechanics was incomplete. The particles must carry hidden variables: a secret, predetermined script that tells them what to do.
+Einstein built his argument on two seemingly undeniable axioms: Locality, the principle that choosing what to measure on A cannot physically disturb B faster than the speed of light, and Realism, the premise that if you can predict a property with absolute certainty without touching the system, that property must exist independently of observation. Because the experimenter at A can freely choose to pin down either the position or the momentum of distant Particle B without ever disturbing it, B must simultaneously possess definite values of both quantities, in direct defiance of Heisenberg's uncertainty principle. EPR concluded that quantum mechanics was incomplete. The particles must carry hidden variables: a secret, predetermined script that tells them what to do.
 
 Bohr's response was a bolt from the blue, representing an utter rejection of Einstein's premise. Bohr argued that you cannot treat the two particles as separate entities. The entire arrangement, including the source, the particles, and the distant detectors, constitutes a single, unanalyzable phenomenon. There is no independent Particle B possessing its own private reality. This challenged the classical conjunction of locality and realism. Locality itself had failed; whatever was real now had to be understood as spread across the whole experimental arrangement.
 
@@ -585,9 +585,9 @@ The process began with second quantization. Paul Dirac's 1927 quantization of th
 
 Under this description, there is strictly no such thing as an electron acting as a persisting, standalone object. There is only the electron field, which persists everywhere and always. What we call an electron is merely a localized excitation in that field, exactly as a photon is an excitation of the electromagnetic field. Two electrons are not two separate objects that happen to be identical; they are two excitations of the exact same underlying field. This is why no experiment can ever tell one electron from another: they are ripples on the same pond.
 
-To govern these fields, physicists deployed Emmy Noether’s second theorem as their primary building tool. They demanded that a field theory hold a symmetry not just globally, but at every single point in space independently. When this local symmetry is demanded, the mathematics physically forces a new field, functioning as a gauge force, into existence to compensate.
+To govern these fields, physicists turned to the gauge principle, pioneered by Hermann Weyl for electromagnetism and governed by the mathematical law of Emmy Noether's second theorem. They demanded that a field theory hold a symmetry not just globally, but at every single point in space independently. When this local symmetry is demanded, the mathematics physically forces a new field, functioning as a gauge force, into existence to compensate.
 
-In 1954, Chen-Ning Yang and Robert Mills generalized this technique to symmetries far richer than James Clerk Maxwell's electromagnetism. The Yang-Mills framework became the scaffolding for both the strong and weak nuclear forces. The underlying ontology was no longer a particle; it was a continuous gauge field demanded by symmetry.
+In 1954, Chen-Ning Yang and Robert Mills generalized this gauge principle to non-Abelian symmetries far richer than James Clerk Maxwell's electromagnetism. The Yang-Mills framework became the scaffolding for both the strong and weak nuclear forces. The underlying ontology was no longer a particle; it was a continuous gauge field demanded by symmetry.
 
 But there was a problem: Yang-Mills force carriers came out mathematically massless by construction. This was fine for the photon, but the W and Z bosons carrying the weak force were famously massive. In 1964, Robert Brout, François Englert, and Peter Higgs found the fix, in a paper closely followed within weeks by an independent and equally complete treatment from Gerald Guralnik, Carl Hagen, and Tom Kibble. All three papers proposed essentially the same field, uniform and nonzero everywhere in space, even in a perfect vacuum, that spontaneously breaks the underlying symmetry and gives mass to whatever moves through it. The Guralnik, Hagen, and Kibble paper is generally credited with the clearest account of how this mechanism evades the Goldstone theorem, and all three groups shared the 2010 Sakurai Prize for the work. The particle's mass was no longer an intrinsic property; it was a measure of its interaction with this continuous background field.
 
@@ -610,11 +610,11 @@ The Standard Model was the high-water mark of continuous field ontology. It expl
 :::info[**Reinterpretation of Quantum Foundations**]
 :::
 
-By the late twentieth century, the Standard Model had successfully reduced the physical universe to continuous, interacting fields. Yet, beneath this undeniable experimental triumph, the foundational crisis provoked by quantum mechanics in the 1920s had never been resolved. The ontological spotlight was slowly shifting away from the fields themselves and onto the abstract information encoded within their correlations.
+By the late twentieth century, the Standard Model had successfully reduced the physical universe to continuous, interacting fields. Yet, beneath this undeniable experimental triumph, the foundational crisis provoked by quantum mechanics in the 1920s had never been resolved. A deeper question was forcing its way to the surface: whether the fields themselves were merely carriers for something even more fundamental, namely information.
 
 The first physical link between the abstract "Bit" and the concrete "Atom" had been forged decades earlier, almost unnoticed, by a Hungarian physicist fleeing the collapse of the Austro-Hungarian Empire. In 1929, Leo Szilard published a paper addressing the paradox of Maxwell's Demon, a hypothetical, microscopic being proposed by James Clerk Maxwell in 1867 who sorts fast molecules from slow ones to create a temperature difference, seemingly violating the Second Law of Thermodynamics without expending any energy.
 
-Szilard realized that for the Demon to sort the molecules, it must first *measure* them. It must acquire information about their velocity and store this result in a memory. Closing the cycle, which requires resetting the Demon's memory so it can measure again, carries an unavoidable thermodynamic cost. Szilard mathematically proved that the acquisition or erasure of one bit of information corresponds directly to an entropy increase of
+Szilard realized that for the Demon to sort the molecules, it must first *measure* them, acquiring information about their state and storing this result in a memory. As Rolf Landauer proved in 1961 and Charles Bennett later completed, closing the thermodynamic cycle requires resetting the Demon's memory so it can measure again, and erasing a record carries an unavoidable physical cost. Together, Szilard's engine and Landauer's erasure principle established that a single bit of information is tied to a minimum entropy increase of
 
 $$
 k_B \ln 2
@@ -634,7 +634,7 @@ Bell took Einstein's fundamental assumptions of local realism seriously: he assu
 
 Quantum mechanics, however, predicted correlations that broke that ceiling. In 1982, Alain Aspect and his team in Paris ran a landmark experiment, switching detector settings while entangled photons were already in flight. This configuration addressed the loophole that the detectors could somehow secretly communicate, though the switching itself followed a predictable, quasi-periodic pattern rather than a genuinely random one, and the detection loophole remained open. The inequality was violated by several standard deviations, a result physicists at the time found decisive, even though a fully loophole free version of the experiment, closing locality, detection, and memory loopholes all at once, would not arrive until three independent teams achieved it in 2015.
 
-Local realism was dead. Bell's theorem proved mathematically that reality could not be cleanly separated into independent, isolated parts. Einstein's hope that the universe was made of independent, localized stuff possessing its own private properties was false. Entanglement was real, and it was unavoidably non-local. The entire arrangement, including the source, the particles, and the distant detectors, constituted a single, unanalyzable phenomenon. Schrödinger's concept of entanglement was vindicated; when two systems interact, they lose their individual wave functions, and information is stored entirely within the abstract correlations between them.
+Local realism was dead. Bell's theorem proved mathematically that reality could not be cleanly separated into independent, isolated parts. Einstein's hope that the universe was made of independent, localized stuff possessing its own private properties was false. Entanglement was real, and it was unavoidably non-local. Distant particles could no longer be treated as isolated actors carrying private scripts across space; the experimental setup behaved as a single, indivisible quantum system. Schrödinger's concept of entanglement was vindicated; when two systems interact, they lose their individual wave functions, and information is stored entirely within the abstract correlations between them.
 
 This total capitulation of local realism left physics trapped in a non-local maze. If the universe at its base is a sprawling, undivided web of non-local entanglement where every history branches endlessly, how does a clean, localized classical reality emerge for human experience? Why do everyday objects appear solid and singular rather than smeared out across multiple places at once?
 
@@ -663,7 +663,7 @@ The failure of Geometrodynamics drove Wheeler toward a profound philosophical pi
 
 Wheeler challenged Bekenstein with a thought experiment. Wheeler joked about committing a crime against the Second Law of Thermodynamics: if he mixed hot tea with cold tea, he increased the entropy of the universe without doing work. But what if he threw the teacup into a black hole? The entropy would seemingly vanish from the observable universe, violating the Second Law. According to classical General Relativity, a black hole was a featureless, continuous pit possessing no external characteristics. If it had no internal features, it could have no entropy.
 
-Bekenstein’s solution was radical: the black hole itself must possess entropy. Crucially, he proved that this entropy was proportional not to the black hole's three-dimensional volume, as one would expect for a container of gas, but to the two-dimensional surface area of its event horizon.
+Bekenstein's solution was radical: the black hole itself must possess entropy, proportional not to its three-dimensional volume, as one would expect for a container of gas, but to the two-dimensional surface area of its event horizon. Stephen Hawking initially set out to disprove Bekenstein's heresy using quantum field theory, only to discover in 1974 that black holes radiate thermally, a reluctant confirmation that locked Bekenstein's proportionality into an exact law at one-quarter of the horizon area.
 
 This was the first fatal crack in the geometric facade. It implied that the absolute limit of information a region of space could hold was bounded by its surface, not its volume. The "It," representing the matter inside the hole, was perfectly and exclusively encoded on the "Bit" of the surface area. Wheeler championed Bekenstein's result, realizing instantly that thermodynamics and information were operating at a deeper, more fundamental level of reality than geometry.
 
@@ -714,7 +714,7 @@ Introduced by Rovelli in 1994, Relational Quantum Mechanics (RQM) operates as an
 
 As Rovelli famously formulated, the universe is not just simply the position of all its Democritean atoms; it is also the net of information systems have about other systems. In this view, there is no View from Nowhere or God's Eye View of the universe. There are only localized, relative descriptions. The **Relational Bit**, therefore, is the interaction between two physical systems, while the corresponding object or state is the resulting mathematical correlation established between them.
 
-When this relational perspective is applied to the problem of gravity, it leads directly to Loop Quantum Gravity (LQG). In LQG, the continuous metric of Einstein's general relativity is replaced by Spin Networks: mathematical graphs where nodes represent discrete, quantized chunks of volume, measuring roughly $10^{-99}$ cubic centimeters, and the links connecting them represent surfaces of area. Crucially, these spin networks do not exist *in* space; they *are* space. Geometry is nothing more than the graph of their connectivity.
+This relational perspective grew directly out of Rovelli and Lee Smolin's earlier work on Loop Quantum Gravity (LQG), pioneered with Abhay Ashtekar in the late 1980s. In LQG, the continuous metric of Einstein's general relativity is replaced by Spin Networks: mathematical graphs where nodes represent discrete, quantized chunks of volume, measuring roughly $10^{-99}$ cubic centimeters, and the links connecting them represent surfaces of area. Crucially, these spin networks do not exist *in* space; they *are* space. Geometry is nothing more than the graph of their connectivity.
 
 The most radical consequence of Rovelli's framework is the Thermal Time Hypothesis. In the fundamental, microscopic equations of Loop Quantum Gravity, the variable $t$ representing time disappears entirely. The theory describes how physical variables change with respect to one another, tracing, for example, how a pendulum swings relative to the position of a clock hand, but there is no external, overarching time parameter governing the whole system.
 
@@ -747,7 +747,7 @@ But what, exactly, was the physical glue projecting the boundary data into the b
 
 The connection between entanglement and geometry was solidified by Shinsei Ryu and Tadashi Takayanagi in 2006. The Ryu-Takayanagi formula mathematically equates the quantum entanglement of a region on the boundary to the physical area of a minimal surface dipping deep into the bulk spacetime. This suggested that the area of space is literally a measure of quantum entanglement. If you have two regions of space, the physical distance between them is determined by how entangled their boundary states are.
 
-In 2013, Maldacena and Susskind proposed the staggering **ER=EPR** conjecture. They linked two concepts Albert Einstein had introduced in separate papers in 1935, thinking them entirely unrelated: the Einstein-Rosen bridge, which is a wormhole in spacetime, and the Einstein-Podolsky-Rosen paradox, which describes quantum entanglement. Maldacena and Susskind declared they are the exact same phenomenon. A single pair of entangled particles is connected by a Planck-scale wormhole. If you entangle two macroscopic black holes, they are connected by a massive, traversable geometric wormhole.
+In 2013, Maldacena and Susskind proposed the staggering **ER=EPR** conjecture. They linked two concepts Albert Einstein had introduced in separate papers in 1935, thinking them entirely unrelated: the Einstein-Rosen bridge, which is a wormhole in spacetime, and the Einstein-Podolsky-Rosen paradox, which describes quantum entanglement. Maldacena and Susskind declared they are the exact same phenomenon. A single pair of entangled particles is connected by a Planck-scale wormhole. If you entangle two macroscopic black holes, they are connected by a massive geometric wormhole.
 
 The smooth, continuous connectivity of spacetime is an emergent property arising from the dense entanglement of quantum bits. If one were to theoretically break the entanglement between two regions of space, the space between them would pinch off and physically separate. Geometry is nothing but the result of the information processing of the boundary qubits.
 
@@ -781,7 +781,7 @@ A subtle but profound trend is visible across all of these theories: the shift f
 
 In the Newtonian and Einsteinian paradigms, the universe was governed by differential equations acting on a continuum. These equations assume that you can zoom in infinitely and the smooth geometric laws will still hold. But in the informational paradigms, the laws are akin to cellular automata, logic gates, or quantum error-correcting algorithms acting on discrete data.
 
-In 1900, David Hilbert wished to axiomatize physics, seeking to reduce reality to a finite set of logical primitives and derivation rules. While his specific, continuum-based axioms were superseded, the spirit of his dream has returned with a vengeance. Causal Set Theory and "It from Qubit" essentially attempt to find the machine code of the universe. The Bekenstein Bound acts as a strict, unviolable constraint on the memory capacity of any region of space, functioning much like a hard drive limit:
+In 1900, David Hilbert wished to axiomatize physics, seeking to reduce reality to a finite set of logical primitives and derivation rules. While his specific, continuum-based axioms were superseded, the spirit of his dream has returned with a vengeance. Causal Set Theory and "It from Qubit" essentially attempt to find the machine code of the universe. The Bekenstein-Hawking entropy formula, generalized into the Holographic Bound, acts as a strict, unviolable constraint on the memory capacity of any region of space, functioning much like a hard drive limit:
 
 $$
 S = \frac{A}{4}
@@ -834,9 +834,9 @@ Our actual universe, however, is de Sitter (dS) space. It has a positive cosmolo
 
 **The Open Question:** Holography maps one reality to another, but it requires a pre-existing stage (the boundary) to project upon. It is a duality, not yet a genesis. If the universe has no walls, where is the hologram projected? Holography explains how information is encoded; the origin of the screen itself is a question current formulations were not built to answer.
 
-### 3. QFT Scaffold and the Renormalization
+### 3. The QFT Scaffold and the Limits of Renormalization
 
-The Standard Model of particle physics is the most empirically successful theory in human history, yet it is fundamentally an "Effective Field Theory" (EFT), a placeholder that we know must break down at high energies. Quantum Field Theory (QFT) assumes a continuous, pre-existing, flat spacetime background upon which fields fluctuate. 
+The Standard Model of particle physics is the most empirically successful theory in human history, yet it is fundamentally an "Effective Field Theory" (EFT), a placeholder that we know must break down at high energies. Quantum Field Theory (QFT) assumes a continuous, pre-existing, fixed spacetime background upon which fields fluctuate. 
 
 When physicists attempt to quantize gravity using these same QFT methods, the mathematics explodes into uncontrollable infinities. The mathematical trick used to sweep these infinities under the rug in QED, *renormalization*, fails catastrophically for General Relativity. Gravity is not just another field; it is the geometry of the background itself. You cannot quantize the stage while simultaneously using the stage as a fixed reference frame to do the math.
 
@@ -869,13 +869,13 @@ What follows departs from history. The preceding chapters reconstructed the answ
 
 A single point, taken alone, offers no relational potential for evolution, so it is not a workable candidate for the primitive. A single qubit fares little better. It is pure potential, a description of what could be rather than what is, and its measurement outcome in a given basis is random, incapable of predicting anything beyond its own statistics. A prediction, by contrast, is a statement of correlation: the ability to measure a property here and, based on that outcome, infer a property over there. That requires a system of at least two parts whose states are correlated. On grounds of economy, the minimal structure that carries this relational information is not a point or a qubit, but a causal connection, and it is this minimality, rather than a claim of strict logical entailment, that motivates taking the causal link as the fundamental primitive.
 
-We therefore posit that the most primitive element of reality is the directed edge, or causal link, denoted \( A \to B \). This is not a statement about objects \( A \) and \( B \). Instead, it describes the pure, directed relation of causal influence itself: the indivisible, pre-geometric atom of temporal order, "before implies after."
+We therefore posit that the most primitive element of reality is the directed edge, or causal link, denoted $A \to B$. This is not a statement about objects $A$ and $B$. Instead, it describes the pure, directed relation of causal influence itself: the indivisible, pre-geometric atom of temporal order, "before implies after."
 
 While vertices (points, events) and edges (connections, relations) may be the simplest conceptual pieces of information, they are pre-geometric. Therefore, we propose a novel axiom: Relational cycles (loops) are the fundamental quanta of geometric information. This line of reasoning leads us to propose a foundation for the theory of Quantum Braid Dynamics, stated in two parts:
 
 1. **The Primitive of Causality:** The fundamental entity of the universe is the directed causal link, denoted $A \to B$. This is the irreducible atom of causal order.
 
-2. **The Primitive of Geometry:** The simplest, stable structure that can be built from these links, and the fundamental quantum of geometric information is the closed 3-cycle, $A \to B \to C \to A$. This self-referential loop provides the first stable standard against which metric intervals can be quantified and structure can be measured.
+2. **The Primitive of Geometry:** The simplest, stable structure that can be built from these links, and the fundamental quantum of geometric information, is the closed 3-cycle, $A \to B \to C \to A$. How three directed links can close a spatial loop to define an elementary unit of area without collapsing into a causal loop in time is the first formal hurdle the theory must clear, and the exact threshold where this loop becomes the first stable standard against which metric intervals can be quantified and structure can be measured.
 
 
 From matter to motion, we now stand at the threshold where philosophical speculation must yield to rigorous formal construction. The task ahead is to translate these conceptual primitive sketches into the language of a precise deductive mathematical system capable of generating dynamics, geometry, and ultimately the braids that form stable, persistent knots in the fabric of cosmology using the minimal assumptions required for a self-consistent universe to build itself from relational information alone. ❦
@@ -915,7 +915,7 @@ In Part 1, The Foundational Principles begins the construction of the physical u
          [ Universal Constructor & Awareness ]
                |
                v
-      5. GEOMETROGENSIS (Equilibrium)    "What does it Become?"
+      5. GEOMETROGENESIS (Equilibrium)    "What does it Become?"
          [ Dimensionality & Thermodynamics ]
 ```
 
@@ -1020,7 +1020,7 @@ Within this defined system, a formal proof is a finite sequence of WFFs where ea
   * a pre-stated assumption; or
   * derived from preceding statements in the sequence by applying a rule of inference.
 
-The final statement in the sequence is called a theorem. This definition is critical because it structurally separates axioms from theorems. Axioms are, by definition, the statements that begin a deductive chain; they cannot, therefore, be the conclusion of one <Cite id="A.25" label="(Enderton, 2001)" />. The very structure of a formal system thus makes the concept of "proving an axiom" an internal contradiction.
+The final statement in the sequence is called a theorem. This definition is critical because it structurally separates axioms from theorems. Axioms are, by definition, the statements that begin a deductive chain; they cannot, therefore, be the conclusion of one <Cite id="A.33" label="(Enderton, 2001)" />. The very structure of a formal system thus makes the concept of "proving an axiom" an internal contradiction.
 
 A proof is a sequence $S_1, S_2, \dots, S_n$, where $S_n$ constitutes the terminal derived proposition. Each $S_i$ must be an axiom or follow from previous sentences via an inference rule. If an axiom $A$ were to be proven, it would have to be the final sentence in such a sequence. But that sequence must start from other axioms. If it does, then $A$ is not an axiom but a theorem derived from those other axioms. If the proof of $A$ requires $A$ itself as a premise, the reasoning is circular and thus not a valid proof. Consequently, within any non-circular, deductive system, axioms are definitionally unprovable.
 
@@ -1051,13 +1051,13 @@ This distinction is paramount: axioms are the starting points for the syntactic 
 :::info[**Limits of Provability and Consistency imposed by Sufficiently Powerful Formal Systems**]
 :::
 
-Pursuant to the Incompleteness Theorems, for any consistent formal system $\mathfrak{F}$ capable of expressing primitive recursive arithmetic, there exists a statement $\mathcal{G}_{\mathrm{G\ddot{o}del}}$ such that $\mathfrak{F} \nvdash \mathcal{G}_{\mathrm{G\ddot{o}del}}$ and $\mathfrak{F} \nvdash \neg \mathcal{G}_{\mathrm{G\ddot{o}del}}$. Furthermore, the consistency of the system itself, denoted $Con(\mathfrak{F})$, cannot be derived using the resources of $\mathfrak{F}$ alone. Therefore, the validity of the axiomatic foundation $\mathcal{A}_{\mathrm{ax}}$ cannot be established by the deductive machinery it enables; justification must be sought through meta-systemic criteria.
+By the Gödel-Rosser theorem, for any consistent, effectively axiomatized first-order theory $\mathfrak{F}$ extending Robinson arithmetic, there exists a sentence $\sigma$ such that $\mathfrak{F} \nvdash \sigma$ and $\mathfrak{F} \nvdash \neg \sigma$. If $\mathfrak{F}$ also extends Peano arithmetic, Gödel's Second Incompleteness Theorem gives $\mathfrak{F} \nvdash Con(\mathfrak{F})$, where $Con(\mathfrak{F})$ is the standard arithmetized statement of its consistency. Therefore, the validity of the axiomatic foundation $\mathcal{A}_{\mathrm{ax}}$ cannot be established by the deductive machinery it enables; justification must be sought through meta-systemic criteria.
 
 The unprovability of axioms, while definitionally true, was elevated from a structural feature to a fundamental law of logic by the work of Kurt Gödel. Before Gödel, one could still harbor the ambition, as exemplified by the logicist program of Gottlob Frege and Bertrand Russell, of reducing the vast edifice of mathematics to a minimal set of purely logical axioms. The goal was to show that mathematical truths were simply complex tautologies. Gödel's incompleteness theorems demonstrated that this foundationalist dream was, for any sufficiently powerful system, mathematically impossible.
 
 **Gödel's Incompleteness Theorems**
 
-In 1931, Gödel published his two incompleteness theorems, which irrevocably altered the philosophy of mathematics. <Cite id="A.31" label="(Gödel, 1931)" />
+In 1931, Gödel published his two incompleteness theorems, which irrevocably altered the philosophy of mathematics. <Cite id="A.40" label="(Gödel, 1931)" />
 
   * **The First Incompleteness Theorem** states that for any consistent, effectively axiomatized formal system $F$ that is powerful enough to express the basic arithmetic of natural numbers, there will always be statements in the language of $F$ that are true but cannot be proven within $F$. Gödel's proof was constructive: he showed how to create such a statement, often called the Gödel sentence $\mathcal{G}_{\mathrm{G\ddot{o}del}}$, which can be informally interpreted as, "This statement is not provable in system $F$. If $F$ is consistent, then $\mathcal{G}_{\mathrm{G\ddot{o}del}}$ must be true, yet unprovable within $F$."
 
@@ -1157,7 +1157,7 @@ The historical evolution of axiomatic justification, epitomized by the independe
 
 The adoption of an Axiomatic Basis $\mathcal{A}_{\mathrm{ax}}$ is governed exclusively by the satisfaction of four **Coherence Criteria**:
 
-1. **Consistency:** The absolute guarantee of formal non-contradiction, ensuring $\mathcal{A}_{\mathrm{ax}} \nvdash \perp$.
+1. **Consistency:** The absence of a derivation of contradiction from the axiomatic basis, expressed by $\mathcal{A}_{\mathrm{ax}} \nvdash \perp$.
 2. **Independence:** The minimality of the basis, such that for every $a \in \mathcal{A}_{\mathrm{ax}}$, $\mathcal{A}_{\mathrm{ax}} \setminus \{a\} \nvdash a$, ensuring no redundant assumptions are codified as axioms.
 3. **Parsimony:** The minimization of the cardinality $|\mathcal{A}_{\mathrm{ax}}|$ and structural complexity of postulates relative to the explanatory scope of the system (Occam's razor).
 4. **Fertility (Systemic Utility):** The capacity of $(\mathcal{L}, \mathcal{A}_{\mathrm{ax}}, \mathcal{I})$ to generate a rich, non-trivial body of theorems ($\mathcal{A}_{\mathrm{ax}} \vdash \theta$) that unifies disparate structures, resolves foundational paradoxes, and, in the construction of a physical theory, maps isomorphically to observable phenomena.
@@ -1189,7 +1189,7 @@ The model of coherentist justification for foundational postulates is not confin
 
 **Introduction to Relational Quantum Mechanics (RQM)**
 
-Proposed by Rovelli in 1996, RQM is an interpretation of quantum mechanics that challenges the notion of an absolute, observer-independent quantum state <Cite id="A.63" label="(Rovelli, 1996)" />. The core tenet of RQM is that the properties of a physical system are relational; they are only meaningful with respect to another physical system (the "observer"). As Rovelli states, "different observers can give different accounts of the same set of events."
+Proposed by Rovelli in 1996, RQM is an interpretation of quantum mechanics that challenges the notion of an absolute, observer-independent quantum state <Cite id="A.90" label="(Rovelli, 1996)" />. The core tenet of RQM is that the properties of a physical system are relational; they are only meaningful with respect to another physical system (the "observer"). As Rovelli states, "different observers can give different accounts of the same set of events."
 
 Crucially, an "observer" in this context is not necessarily a conscious being but can be any physical system that interacts with another. A particle's spin, for example, does not have an absolute value but only a value relative to the measuring apparatus that interacts with it.
 
@@ -1207,11 +1207,11 @@ Rovelli's original formulation was motivated by information theory and based on 
 
 **Justification of RQM's Postulates**
 
-These postulates are not justified because they are directly observable or self-evident. We cannot "see" the relational nature of a quantum state in an absolute sense. Instead, their justification is entirely coherentist and pragmatic. By adopting this relational framework, many of the most persistent paradoxes of quantum mechanics, such as the measurement problem (the "collapse of the wavefunction") and the Schrödinger's cat paradox, are removed without needing to invoke more radical physics, such as hidden variables (as in Bohmian mechanics) or a multiplicity of universes (as in the Many-Worlds Interpretation).
+These postulates are not justified because they are directly observable or self-evident. We cannot "see" the relational nature of a quantum state in an absolute sense. Instead, their justification is entirely coherentist and pragmatic. By adopting this relational framework, RQM addresses the measurement problem (the "collapse of the wavefunction") and the Schrödinger's cat paradox in terms of outcomes relative to physical interactions, without needing to invoke more radical physics, such as hidden variables (as in Bohmian mechanics) or a multiplicity of universes (as in the Many-Worlds Interpretation).
 
-In RQM, the "collapse" is not a physical process happening in an absolute sense; it is simply the updating of an observer's information about a system relative to their interaction. For a different observer who has not interacted with the system-observer pair, the pair remains in a superposition. The justification for RQM's postulates is their explanatory power and their ability to create an internally consistent and coherent ontology for the quantum world, using only the existing mathematical formalism of the theory.
+In RQM, the "collapse" is not a physical process happening in an absolute sense; it is simply the updating of an observer's information about a system relative to their interaction. For a different observer who has not interacted with the system-observer pair, the pair remains in a superposition. The justification for RQM's postulates is their explanatory power and their ability to create an internally consistent and coherent ontology for the quantum world, using only the existing mathematical formalism of the theory. Adlam and Rovelli propose a cross-perspective link postulate for agreement when one observer reads another's preserved measurement record <Cite id="A.4" label="(Adlam & Rovelli, 2023)" />.
 
-This process mirrors the justification of non-Euclidean geometry. The measurement problem in quantum mechanics played a role analogous to the problematic parallel postulate in geometry, an element that seemed at odds with the philosophical underpinnings of the rest of the theory. The solution was not to prove the old assumption (absolute state) but to replace it with a new one (relational states) and demonstrate that the resulting system is consistent and resolves the initial tension. In both mathematics and physics, the justification for a foundational leap lies in the coherence and problem-solving power of the new intellectual world it constructs.
+This process mirrors the justification of non-Euclidean geometry. The measurement problem in quantum mechanics played a role analogous to the problematic parallel postulate in geometry, an element that seemed at odds with the philosophical underpinnings of the rest of the theory. The solution was not to prove the old assumption (absolute state) but to replace it with a new one (relational states) and examine how the relational postulates address the initial tension. In both mathematics and physics, the justification for a foundational leap lies in the coherence and problem-solving power of the new intellectual world it constructs.
 
 ---
 
@@ -1237,7 +1237,7 @@ Ultimately, foundational axioms are not the bedrock of truth in the sense of bei
 
 Foundational postulates gain warrant from the physical architecture they generate rather than from antecedent deduction (**Coherentist Justification** <Ref id="1.1.6" label="§1.1.6" />). Abandoning linear foundationalist regress clears the way for a computable axiomatic system characterized by internal consistency, minimality, and generative scope. Rather than positing pre-existing arenas, continuum manifolds, or unexplained empirical laws as self-evident truths, this ontological stance treats every axiom as an auditable rule tested collectively by structural coherence.
 
-Because no sufficiently expressive formal system proves its own consistency from inside (**Epistemological Foundations** <Ref id="1.1" label="§1.1" />), physical law shifts from passive discovery of pre-written absolutes to explicit architectural construction. Structural stability and inferential fertility jointly bear epistemic weight across the entire deductive web (**Coherentist Justification** <Ref id="1.1.6" label="§1.1.6" /> <Cite id="A.51" label="(Marker, 2002)" />). Consequently, constraints such as finiteness, bounded expressibility, and discrete computability function as strict ontological preconditions rather than optional heuristic preferences.
+Because no sufficiently expressive formal system proves its own consistency from inside (**Epistemological Foundations** <Ref id="1.1" label="§1.1" />), physical law shifts from passive discovery of pre-written absolutes to explicit architectural construction. Structural stability and inferential fertility jointly bear epistemic weight across the entire deductive web (**Coherentist Justification** <Ref id="1.1.6" label="§1.1.6" /> <Cite id="A.71" label="(Marker, 2002)" />). Consequently, constraints such as finiteness, bounded expressibility, and discrete computability function as strict ontological preconditions rather than optional heuristic preferences.
 
 Finiteness in the deductive framework demands an equally finite relational substrate free of uncomputable continuum infinities or undefined origins. Every spatial and temporal distinction must therefore be built from discrete connectivity primitives realizable within a **Directed Acyclic Graph** <Ref id="1.2.1" label="§1.2.1" />. Defining the structural vocabulary of open paths and closed loops supplies the exact geometric alphabet required before dynamics or temporal order can be formulated. We turn now to these discrete graph-theoretic shapes.
 
@@ -1260,12 +1260,19 @@ Our analysis remains confined to the most basic topological motifs to avoid prem
 
 A **Directed Acyclic Graph (DAG)** is a directed graph $G = (V, E)$ containing no directed cycles. Formally, there exists no sequence of vertices $(v_0, v_1, \dots, v_k)$ in $V$ of length $k \ge 1$ such that $v_0 = v_k$ and $(v_i, v_{i+1}) \in E$ for all $0 \le i < k$.
 
+**Lean 4 (`QBD.Ch01.Defs`):**
+
+```lean
+/-- §1.2.1 Directed acyclic graph. -/
+abbrev DirectedAcyclicGraph {V : Type u} (G : DiGraph V) := G.DAG
+```
+
 ### 1.2.1.1 Commentary: Causal Order and Posets {#1.2.1.1}
 
 :::info[**Epistemological Significance of Acyclic Connectivity in Spacetime Construction**]
 :::
 
-A directed acyclic graph represents a universe endowed with an absolute causal asymmetry, where it is topologically impossible for any event to act as its own historical cause or for causal influence to circulate in closed loops <Cite id="A.22" label="(Diestel, 2017)" />. By forbidding closed directed paths, the graph topology guarantees the existence of a strict partial order on the set of events. This poset structure establishes the non-negotiable temporal progression of the network, ensuring that influence flows irreversibly from ancestral causes to descendant effects without relying on a pre-existing background time parameter.
+A directed acyclic graph represents a universe endowed with an absolute causal asymmetry, where it is topologically impossible for any event to act as its own historical cause or for causal influence to circulate in closed loops <Cite id="A.29" label="(Diestel, 2017)" />. By forbidding closed directed paths, the graph topology guarantees the existence of a strict partial order on the set of events. This poset structure establishes the non-negotiable temporal progression of the network, ensuring that influence flows irreversibly from ancestral causes to descendant effects without relying on a pre-existing background time parameter.
 
 Unlike continuum spacetimes where causal structures are imposed via metric signatures on smooth manifolds, the acyclic graph establishes causal order purely through discrete topological connectivity. Every path through the graph defines a valid historical sequence, whereas the absence of directed cycles eliminates retroactive influence and grandfather-type paradoxes at the foundational level. The resulting poset provides the structural skeleton upon which emergent physical duration and relational coordinates are subsequently constructed.
 
@@ -1277,6 +1284,13 @@ Unlike continuum spacetimes where causal structures are imposed via metric signa
 :::
 
 A **Bipartite Graph** is a directed graph $G = (V, E)$ whose vertex set $V$ can be partitioned into two disjoint sets, $V_A$ and $V_B$ (where $V_A \cup V_B = V$ and $V_A \cap V_B = \emptyset$), such that every directed edge connects a vertex in $V_A$ to a vertex in $V_B$ or vice versa. Formally, the edge set satisfies $E \subseteq (V_A \times V_B) \cup (V_B \times V_A)$.
+
+**Lean 4 (`QBD.Ch01.Defs`):**
+
+```lean
+/-- §1.2.2 Bipartite graph. -/
+abbrev BipartiteGraph {V : Type u} (G : DiGraph V) := G.Bipartite
+```
 
 ### 1.2.2.1 Diagram: Bipartite Structure {#1.2.2.1}
 
@@ -1310,6 +1324,13 @@ In the broader context of Quantum Braid Dynamics, this bipartite division mirror
 
 A **Directed Path** in a directed graph $G = (V, E)$ is a sequence of vertices $(v_0, v_1, \dots, v_n)$ of length $n \ge 0$ such that for all $0 \le i < n$, the directed edge $(v_i, v_{i+1}) \in E$.
 
+**Lean 4 (`QBD.Ch01.Defs`):**
+
+```lean
+/-- §1.2.3 Directed path, including paths of length zero. -/
+abbrev DirectedPath {V : Type u} (G : DiGraph V) (a b : V) := Walk G a b
+```
+
 ### 1.2.3.1 Diagram: Directed Path Flow {#1.2.3.1}
 
 :::note[**Visualization of Sequential Directed Influence from Source to Target**]
@@ -1337,6 +1358,14 @@ Unlike continuous trajectories in classical geometry that depend on background s
 
 A **Simple Path** is a Directed Path $(v_0, v_1, \dots, v_n)$ containing no repeated vertices. Formally, $v_i \neq v_j$ for all $0 \le i < j \le n$.
 
+**Lean 4 (`QBD.Ch01.Defs`):**
+
+```lean
+/-- §1.2.4 Directed path with no repeated vertex. -/
+abbrev SimplePath {V : Type u} {G : DiGraph V} {a b : V} (path : DirectedPath G a b) :=
+  path.IsSimple
+```
+
 ### 1.2.4.1 Commentary: Non-Intersecting Trajectories {#1.2.4.1}
 
 :::info[**Exclusion of Self-Intersecting Causal Paths**]
@@ -1355,16 +1384,27 @@ This exclusion of self-intersection plays a vital role in maintaining the irreme
 
 A **2-Path** is a simple Directed Path of length exactly $2$. Formally, it is denoted as an ordered triplet of distinct vertices $(v, w, u)$ such that $(v, w) \in E$ and $(w, u) \in E$.
 
+**Lean 4 (`QBD.Ch01.Defs`):**
+
+```lean
+/-- §1.2.5 Simple directed two-path. -/
+abbrev TwoPath {V : Type u} (G : DiGraph V) (a b c : V) := G.TwoPath a b c
+```
+
 ### 1.2.5.1 Diagram: Open 2-Path {#1.2.5.1}
 
 :::note[**Visualization of Transitive Mediation through the Open 2-Path Structure**]
 :::
 
 ```text
-      w
-     ^ \
-    /   \
-   v     u
+            (w)
+           /   \
+          /     \
+         ^       v
+        /         \
+       /           \
+      /             \
+    (v)             (u)
 ```
 
 ### 1.2.5.2 Commentary: Transitive Mediation {#1.2.5.2}
@@ -1372,9 +1412,9 @@ A **2-Path** is a simple Directed Path of length exactly $2$. Formally, it is de
 :::info[**Precondition for Local Geometry and Edge Rewrite Rules**]
 :::
 
-The open 2-path $(v, w, u)$ constitutes the minimal unit of transitive mediation <Cite id="A.16" label="(Bondy & Murty, 2008)" /> necessary for the local rewrite rules to identify candidate sites for geometric accretion. In this configuration, the intermediate vertex $w$ acts as a common causal bridge connecting $v$ to $u$. By recognizing this shared mediator, the dynamical update rules possess the local information required to evaluate whether a direct link should form between $v$ and $u$, transforming indirect correlation into a direct relational bond.
+The open 2-path $(v, w, u)$ constitutes the minimal unit of transitive mediation <Cite id="A.19" label="(Bondy & Murty, 2008)" /> necessary for the local rewrite rules to identify candidate sites for geometric accretion. In this configuration, the intermediate vertex $w$ acts as a common causal bridge connecting $v$ to $u$. By recognizing this shared mediator, the dynamical update rules possess the local information required to evaluate whether a direct link should form between $v$ and $u$, transforming indirect correlation into a direct relational bond.
 
-This process of transitive mediation provides the mechanism through which pre-geometric topology generates emergent spatial locality. Rather than assuming that $v$ and $u$ inhabit a pre-existing metric space where distance is known, the system uses the 2-path as a purely topological indicator of proximity. When local rewrite rules act upon open 2-paths, they close relational gaps, establishing the foundational triangles that synthesize spatial volume and area from raw causal connectivity.
+This process of transitive mediation provides the mechanism through which pre-geometric topology generates emergent spatial locality. Quantum Graphity offers a related example of locality emerging in a dynamical network <Cite id="A.58" label="(Konopka et al., 2006)" />. Rather than assuming that $v$ and $u$ inhabit a pre-existing metric space where distance is known, the system uses the 2-path as a purely topological indicator of proximity. When local rewrite rules act upon open 2-paths, they close relational gaps, establishing the foundational triangles that synthesize spatial volume and area from raw causal connectivity.
 
 ---
 
@@ -1383,7 +1423,14 @@ This process of transitive mediation provides the mechanism through which pre-ge
 :::tip[**Cycle as the General Topological Expression of Causal Closure**]
 :::
 
-A **Cycle** (or directed cycle) is a non-trivial Directed Path $(v_0, v_1, \dots, v_k)$ of length $k \ge 1$ such that $v_0 = v_k$.
+A **Cycle** (or directed cycle) is a non-trivial Directed Path $(v_0, v_1, \dots, v_k)$ of length $k \ge 1$ such that $v_0 = v_k$. The vertices $v_0,\ldots,v_{k-1}$ are pairwise distinct.
+
+**Lean 4 (`QBD.Ch01.Defs`):**
+
+```lean
+/-- §1.2.6 Positive-length closed path, simple before returning to its start. -/
+abbrev Cycle {V : Type u} {G : DiGraph V} {a : V} (path : DirectedPath G a a) := path.IsCycle
+```
 
 ### 1.2.6.1 Commentary: Causal Closure and Feedback {#1.2.6.1}
 
@@ -1402,6 +1449,13 @@ Consequently, general directed cycles are strictly forbidden within the 4D event
 :::
 
 A **2-Cycle** is a Cycle of length exactly $k=2$. Formally, it consists of a pair of distinct vertices $\{u, v\}$ such that $(u, v) \in E$ and $(v, u) \in E$.
+
+**Lean 4 (`QBD.Ch01.Defs`):**
+
+```lean
+/-- §1.2.7 Directed two-cycle. -/
+abbrev TwoCycle {V : Type u} (G : DiGraph V) (a b : V) := G.TwoCycle a b
+```
 
 ### 1.2.7.1 Diagram: Closed 2-Cycle {#1.2.7.1}
 
@@ -1432,24 +1486,33 @@ To prevent this logical collapse, 2-cycles are axiomatically excluded from the c
 
 A **3-Cycle** is a Cycle of length exactly $k=3$. Formally, it consists of a triplet of distinct vertices $(A, B, C)$ such that $(A, B) \in E$, $(B, C) \in E$, and $(C, A) \in E$.
 
+**Lean 4 (`QBD.Ch01.Defs`):**
+
+```lean
+/-- §1.2.8 Directed three-cycle. -/
+abbrev ThreeCycle {V : Type u} (G : DiGraph V) (a b c : V) := G.ThreeCycle a b c
+```
+
 ### 1.2.8.1 Diagram: Closed 3-Cycle {#1.2.8.1}
 
 :::note[**Comparison of Transitive Flow and Cyclic Closure through Topological Motifs**]
 :::
 
 ```text
-OPEN 2-PATH (Pre-Geometric)       CLOSED 3-CYCLE (Geometric Quantum)
-   "Correlation without Area"        "The Smallest Area / Stable Bit"
+OPEN 2-PATH (Pre-Geometric)           CLOSED 3-CYCLE (Geometric Quantum)
+"Correlation without Area"            "The Smallest Area / Stable Bit"
 
-           (B)                                (B)
-           ^  \                               ^  \
-          /    \                             /    \
-         /      \                           /      \
-       (A)      (C)                       (A)<------(C)
-                                              e3
+            (B)                                      (B)
+           /   \                                    /   \
+          /     \                                  /     \
+         ^       v                                ^       v
+        /         \                              /         \
+       /           \                            /           \
+      /             \                          /             \
+    (A)             (C)                      (A) <--- e3 --- (C)
 
-   Relation: A->B, B->C               Relation: A->B->C->A
-   Status: Transitive Flow            Status: Self-Reference / Closure
+Relation: A -> B, B -> C              Relation: A -> B -> C -> A
+Status: Transitive Flow               Status: Self-Reference / Closure
 ```
 
 ### 1.2.8.2 Commentary: Minimal Area and Geometry {#1.2.8.2}
@@ -1457,7 +1520,7 @@ OPEN 2-PATH (Pre-Geometric)       CLOSED 3-CYCLE (Geometric Quantum)
 :::info[**Emergence of Geometric Area from Topological Closure**]
 :::
 
-The closed 3-cycle constitutes the minimal topological motif capable of enclosing an elementary spatial area, functioning as the fundamental Geometric Quantum of the theory. In close conceptual analogy to the triangular 2-simplices that form the building blocks of spatial geometry in Causal Dynamical Triangulations <Cite id="A.5" label="(Ambjørn et al., 2005)" />, the 3-cycle provides the discrete quantum of area. While an open 2-path represents unclosed transitive flow without spatial extent, the formation of a 3-cycle establishes a localized topological boundary, converting pure relational connectivity into an irreducible spatial unit.
+The closed 3-cycle constitutes the minimal topological motif capable of enclosing an elementary spatial area, functioning as the fundamental Geometric Quantum of the theory. In close conceptual analogy to the triangular 2-simplices that form the building blocks of spatial geometry in Causal Dynamical Triangulations <Cite id="A.6" label="(Ambjørn et al., 2005)" />, the 3-cycle provides the discrete quantum of area. While an open 2-path represents unclosed transitive flow without spatial extent, the formation of a 3-cycle establishes a localized topological boundary, converting pure relational connectivity into an irreducible spatial unit.
 
 Within the spatial state graph, these 3-cycles act as the elementary tiles that assemble emergent spatial hypersurfaces. By joining along shared edges, 3-cycles construct a discrete quantum mesh capable of supporting spatial curvature, flux retention, and topological features. This transformation from open causal flow to closed 3-cycle loops marks the precise transition where pre-geometric relational algebra gives rise to the physical geometry of space.
 
@@ -1486,12 +1549,12 @@ Logical time enumerates updates, while physical duration requires a separate int
 
 ---
 
-### 1.3.1 Definition: Dual Time Architecture {#1.3.1}
+### 1.3.1 Postulate: Dual Time Architecture {#1.3.1}
 
-:::tip[**Mathematical Characterization of the Dual Temporal Scales as a Formal Architecture**]
+:::warning[**Separation of Temporal Evolution through a Dual Time Architecture**]
 :::
 
-The temporal structure of the physical theory is defined as a **Dual Time Architecture** constituted by the pair $(t_{phys}, t_L)$, consisting of an emergent Physical Time ($t_{phys}$) and a fundamental Global Logical Time ($t_L$).
+The temporal structure of the physical theory constitutes a **Dual Time Architecture** given by the pair $(t_{phys}, t_L)$, separating emergent Physical Time ($t_{phys}$) from fundamental Global Logical Time ($t_L$).
 
 ### 1.3.1.1 Commentary: Dual Temporal Scales {#1.3.1.1}
 
@@ -1508,7 +1571,7 @@ This distinction between $t_{phys}$ and $t_L$ constitutes an indispensable struc
 4. Constructive definability, which mandates that all entities and processes arise from finite specifications;
 5. The phenomenon of evolution, wherein states succeed one another and generate observable change.
 
-Any attempt to merge or conflate these two temporal parameters into a single hybrid coordinate would reintroduce the severe conceptual paradoxes afflicting prior formulations, most notably the timeless stasis of the Wheeler-DeWitt constraint <Cite id="A.6" label="(Anderson, 2012)" /> and the collapse of causal order.
+Any attempt to merge or conflate these two temporal parameters into a single hybrid coordinate would reintroduce the severe conceptual paradoxes afflicting prior formulations, most notably the timeless stasis of the Wheeler-DeWitt constraint <Cite id="A.7" label="(Anderson, 2012)" /> and the collapse of causal order.
 
 ---
 
@@ -1525,6 +1588,16 @@ $$
 
 where $k$ is the topological path length and $f$ is a scaling function mapping discrete edge creation timestamps to proper time, emerging as continuous physical time in the macroscopic limit.
 
+**Lean 4 (`QBD.Ch01.Defs`):**
+
+```lean
+/-- §1.3.2 Proper duration from the path length and its edge heights in path order. -/
+def emergentPhysicalTime {V : Type u} {Duration : Type v} {a b : V}
+    (G : TimestampedGraph V) (f : Nat → List Nat → Duration)
+    (path : DirectedPath G.toDiGraph a b) : Duration :=
+  f path.length (path.edges.map G.H)
+```
+
 ### 1.3.2.1 Commentary: Relational Proper Duration {#1.3.2.1}
 
 :::info[**Ontological Characterization of Emergent Relational Proper Time**]
@@ -1533,8 +1606,6 @@ where $k$ is the topological path length and $f$ is a scaling function mapping d
 Physical proper time $t_{phys}$ emerges within the internal dynamics of the physical system as a purely relational quantity. Rather than referencing a global background clock, $t_{phys}$ derives its values from comparative path integrals across directed edges in the causal graph. This parameter exhibits a geometric character, aligning in the continuum limit with the proper time elapsed along observer worldlines in general relativity. Because it is computed along localized trajectories, physical time remains intrinsically local and relativistic, governing the rates of physical processes for internal observers.
 
 In contrast to the discrete global sequencer, physical proper time is measurable exclusively through internal physical clocks that are themselves subject to the network's dynamics. As discrete edge creation timestamps average out over macroscopic path lengths, the fine-grained quantum discreteness smooths into an effectively continuous proper time parameter. This relational construction guarantees that time dilation and gravitational redshifting arise naturally as variations in graph geodesic path lengths, embedding relativistic dynamics directly into the graph topology.
-
-The physical proper time $t_{phys}$ emerges within the internal dynamics of the physical system itself. It is inherently relational, meaning its values derive solely from comparisons among events or states embedded within the system. The parameter possesses a geometric character, aligning with the curved spacetime metrics of general relativity. It remains local in scope, applicable only to subsystems or observers confined to specific regions of the universe. The parameter appears continuous in the effective macroscopic limit, where quantum discreteness averages out to yield smooth trajectories. It becomes measurable exclusively through the agency of physical clocks, which are themselves constituents of the system and thus subject to the same emergent constraints.
 
 ---
 
@@ -1552,6 +1623,18 @@ $$
 
 The indices have their usual strict total order, including when distinct ticks have the same active configuration.
 
+**Lean 4 (`QBD.Ch01.Defs`):**
+
+```lean
+/-- §1.3.3 Global logical time counts forward updates from zero. -/
+abbrev LogicalTime := Nat
+
+/-- §1.3.3 The forward trajectory from a fixed initial state. -/
+def forwardTrajectory {State : Type u} (update : State → State) (initial : State) : LogicalTime → State
+  | 0 => initial
+  | tick + 1 => update (forwardTrajectory update initial tick)
+```
+
 ### 1.3.3.1 Commentary: Ontological Status {#1.3.3.1}
 
 :::info[**Classification of the Sequencer Parameter as a Meta-Theoretical Operator**]
@@ -1561,39 +1644,39 @@ The Global Logical Time $t_L$ stands as the fundamental temporal scaffold upon w
 
 The Wheeler-DeWitt constraint $\hat{H} \Psi = 0$ does not embody any intrinsic error in its formulation; rather, it stands as radically incomplete with respect to the full architecture of temporal dynamics. This equation accurately encodes the constraint that every valid state $U_{t_L}$ must satisfy, namely that $\hat{H}$ annihilates the wavefunction associated with that state, thereby enforcing the diffeomorphism invariance and constraint algebra inherent to background-independent theories. However, the equation remains entirely silent regarding the dynamical origin of the sequence itself, offering no mechanism to generate the progression from one constrained state to the next. The Global Sequencer rectifies this deficiency by supplying the missing dynamical rule: $\mathcal{U}$ acts to map any Wheeler-DeWitt-constrained state to another state that likewise satisfies the Wheeler-DeWitt constraint, ensuring that the constraint propagates invariantly across the entire sequence. As a direct consequence, the total wavefunction of the universe cannot be construed as a single, timeless entity $\Psi$ devoid of internal structure; instead, it manifests as an ordered history $\lbrace\Psi[U_{t_L}]\rbrace_{t_L=0}^\infty$, wherein the constraint $\hat{H} \Psi[U_{t_L}] = 0$ holds locally within logical time at every discrete step $t_L$, thereby reconciling the static constraint with the dynamical reality of succession.
 
-$t_L$ does not qualify as a physical observable, in the sense that no measurement protocol within the physical system can yield its value; no coordinate embedded within the spacetime manifold; no field propagating through the configuration space; no degree of freedom that varies independently within the dynamical variables of the theory; and no integral part of the substrate from which states are constructed. $t_L$ does not parametrize change within any state, instead, $t_L$ exists as a purely formal, meta-theoretical iteration counter, operating at a level of description that oversees and enumerates the computational steps without participating in their content or evolution. Its role parallels precisely the step number $n$ in a Conway’s Game of Life simulation, where $n$ merely indexes the generations of cellular updates without influencing the rules or states; or the renormalization scale $\mu$ in a holographic renormalization group flow, where $\mu$ parametrizes the coarse-graining hierarchy externally to the field theory itself; or the fictitious time $\tau$ employed in the Parisi-Wu stochastic quantization procedure, where $\tau$ drives the imaginary-time evolution as a non-physical auxiliary parameter; or the ontological time invoked in ’t Hooft’s Cellular Automaton Interpretation of quantum mechanics, where it discretely advances the hidden-variable substrate; or the unimodular time $\mathcal{T}$ introduced in the Henneaux-Teitelboim formulation of gravity, where $\mathcal{T}$ provides a global foliation parameter decoupled from local metrics. In each of these diverse frameworks (regardless of whether their respective authors have explicitly acknowledged the implication), an external, non-dynamical parameter covertly assumes the responsibility of generating succession, underscoring the ubiquity of such meta-temporal structures in foundational physical modeling.
+$t_L$ does not qualify as a physical observable, in the sense that no measurement protocol within the physical system can yield its value; no coordinate embedded within the spacetime manifold; no field propagating through the configuration space; no degree of freedom that varies independently within the dynamical variables of the theory; and no integral part of the substrate from which states are constructed. $t_L$ does not parametrize change within any state, instead, $t_L$ exists as a purely formal, meta-theoretical iteration counter, operating at a level of description that oversees and enumerates the computational steps without participating in their content or evolution. Its role invites comparison with the step number $n$ in a Conway’s Game of Life simulation, where $n$ merely indexes the generations of cellular updates without influencing the rules or states; or the renormalization scale $\mu$ in a holographic renormalization group flow, where $\mu$ parametrizes the coarse-graining hierarchy externally to the field theory itself; or the fictitious time $\tau$ employed in the Parisi-Wu stochastic quantization procedure, where $\tau$ drives the imaginary-time evolution as a non-physical auxiliary parameter; or the ontological time invoked in ’t Hooft’s Cellular Automaton Interpretation of quantum mechanics, where it discretely advances the hidden-variable substrate; or the unimodular time $\mathcal{T}$ introduced in the Henneaux-Teitelboim formulation of gravity, where $\mathcal{T}$ is a global canonical variable. Each of these frameworks uses a parameter to describe succession, with its status determined by the framework.
 
 ### 1.3.3.2 Commentary: Computational Cosmology {#1.3.3.2}
 
 :::info[**Algorithmic Origins of Physical Law derived from Computational Universes**]
 :::
 
-The operational nature of the Global Sequencer attains its most concrete and mechanistically detailed realization within the domain of discrete computational physics, particularly through the frameworks established by the Wolfram Physics Project <Cite id="A.83" label="(Wolfram, 2002)" />; <Cite id="A.84" label="(Wolfram, 2020)" /> and Gerard 't Hooft’s Cellular Automaton Interpretation (CAI) of Quantum Mechanics. These frameworks furnish the essential conceptual and mathematical machinery required to effect a profound transition in the conceptualization of time: from a passive geometric coordinate subordinated to the metric tensor, to an active algorithmic process that orchestrates the discrete unfolding of relational structures.
+The operational nature of the Global Sequencer attains its most concrete and mechanistically detailed realization within the domain of discrete computational physics, particularly through the frameworks established by the Wolfram Physics Project <Cite id="A.116" label="(Wolfram, 2002)" />; <Cite id="A.117" label="(Wolfram, 2020)" /> and Gerard 't Hooft’s Cellular Automaton Interpretation (CAI) of Quantum Mechanics. These frameworks furnish the essential conceptual and mathematical machinery required to effect a profound transition in the conceptualization of time: from a passive geometric coordinate subordinated to the metric tensor, to an active algorithmic process that orchestrates the discrete unfolding of relational structures.
 
 Within the Wolfram model, the instantaneous state of the universe deviates fundamentally from the paradigm of a continuous differentiable manifold; instead, it materializes as a spatial hypergraph (a vast, dynamically evolving network comprising abstract relations among a multitude of nodes, where edges encode the primitive causal or adjacency connections). In this representational scheme, the "laws of physics" transcend the rigidity of static partial differential equations imposed on continuous fields; they instead embody a set of dynamic Rewriting Rules, which prescribe transformations on local substructures of the hypergraph. The evolution of the universe proceeds precisely as the algorithmic process of exhaustively scanning the hypergraph for occurrences of predefined target sub-patterns (for instance, a pairwise relation denoted as $\{A, B\}$ conjoined with $\{B, C\}$) and systematically replacing each such occurrence with a prescribed updated pattern, such as $\{A, C\}$ augmented by $\{A, B\}$. This rewriting operation, when applied in parallel across all eligible sites, generates the progression of states.
 
 In this context, the Global Sequencer discharges the function of the Updater, coordinating the synchronous execution of all applicable rewrites within a given iteration. Each complete cycle of pattern identification and substitution delineates an "Elementary Interval" of logical time, during which the hypergraph undergoes a unitary transformation under the collective rule set. Time, therefore, does not "flow" as a continuous fluid medium susceptible to infinitesimal variations; rather, it "ticks" forward through a series of discrete updating events, each demarcated by the completion of the rewrite phase. The cumulative history of these successive updates coalesces into the Causal Graph, a directed acyclic structure that traces the precedence relations among elementary events; from this graph, the familiar macroscopic structures of relativistic spacetime (such as Lorentzian metrics, light cones, and geodesic paths) eventually emerge as effective approximations in the thermodynamic limit of large node counts. The Sequencer itself operates analogously to the "CPU clock" in a computational architecture, imposing a rhythmic discipline on the rewrite process and thereby converting the latent potential encoded within the initial rule set into the manifest actuality of an unfolding state history, replete with emergent complexity and observable phenomena.
 
-In a parallel vein, 't Hooft advances the position that the apparent indeterminism permeating standard formulations of Quantum Mechanics arises not as an intrinsic feature of nature but as an epistemic artifact stemming from the misapplication of continuous probabilistic superpositions to what is fundamentally a deterministic, discrete underlying mechanism. He delineates a sharp ontological distinction between the "Ontic State" (a precise, unambiguous configuration of binary bits (or analogous discrete elements) realized at each integer value of time $t$, constituting the bedrock reality inaccessible to direct measurement) and the "Quantum State," which serves merely as a statistical ensemble averaged over epistemic uncertainties, employed by observers whose instruments fail to resolve the granular updates of the ontic layer. Within this interpretive scheme, the universal evolution manifests as the action of a Permutation Operator $\hat{P}$, defined on the space of all possible ontic configurations and mapping this space onto itself in a bijective manner: $|\psi(t+1)\rangle = \hat{P} |\psi(t)\rangle$. This operator, by virtue of its discrete and exhaustive permutation of states, enacts precisely the role of the Global Sequencer: it constitutes the inexorable "cogwheel" mechanism that propels reality from one definite, ontically resolved configuration to the immediately succeeding one, thereby obviating any prospect of "timeless" stagnation or eternal superposition. The permutation ensures that succession occurs with absolute determinacy, aligning the discrete ticks of logical time with the emergence of quantum probabilities as mere shadows cast by incomplete observational access.
+In a parallel vein, 't Hooft advances the position that the apparent indeterminism permeating standard formulations of Quantum Mechanics arises not as an intrinsic feature of nature but as an epistemic artifact stemming from the misapplication of continuous probabilistic superpositions to what is fundamentally a deterministic, discrete underlying mechanism <Cite id="A.102" label="('t Hooft, 2014)" />. He delineates a sharp ontological distinction between the "Ontic State" (a precise, unambiguous configuration of binary bits (or analogous discrete elements) realized at each integer value of time $t$, constituting the bedrock reality inaccessible to direct measurement) and the "Quantum State," which serves merely as a statistical ensemble averaged over epistemic uncertainties, employed by observers whose instruments fail to resolve the granular updates of the ontic layer. Within this interpretive scheme, the universal evolution manifests as the action of a Permutation Operator $\hat{P}$, defined on the space of all possible ontic configurations and mapping this space onto itself in a bijective manner: $|\psi(t+1)\rangle = \hat{P} |\psi(t)\rangle$. This operator, by virtue of its discrete and exhaustive permutation of states, enacts precisely the role of the Global Sequencer: it constitutes the inexorable "cogwheel" mechanism that propels reality from one definite, ontically resolved configuration to the immediately succeeding one, thereby obviating any prospect of "timeless" stagnation or eternal superposition. The permutation ensures that succession occurs with absolute determinacy, aligning the discrete ticks of logical time with the emergence of quantum probabilities as mere shadows cast by incomplete observational access.
 
 ### 1.3.3.3 Commentary: Unimodular Gravity {#1.3.3.3}
 
-:::info[**Restoration of Unitarity by the Dynamical Cosmological Constant**]
+:::info[**Unimodular Time and the Cosmological Constant**]
 :::
 
-Although computational models delineate the precise mechanism underlying the Global Sequencer, the physical justification for separating the Sequencer parameter ($t_L$) from the emergent geometric time ($t_{phys}$) draws robust and formal support from the theory of **Unimodular Gravity (UMG)**, with particular emphasis on the canonical quantization framework developed by Henneaux and Teitelboim. This theoretical edifice extracts the concept of a global time parameter from the paralyzing "frozen formalism" endemic to standard General Relativity, wherein the diffeomorphism constraints render time evolution illusory.
+Although computational models delineate the precise mechanism underlying the Global Sequencer, the separation of the Sequencer parameter ($t_L$) from emergent geometric time ($t_{phys}$) has an analogue in the theory of **Unimodular Gravity (UMG)**, with particular emphasis on the canonical quantization framework developed by Henneaux and Teitelboim <Cite id="A.48" label="(Henneaux & Teitelboim, 1989)" />. This theoretical edifice extracts the concept of a global time parameter from the paralyzing "frozen formalism" endemic to standard General Relativity, wherein the diffeomorphism constraints render time evolution illusory.
 
-In the canonical formulation of standard General Relativity, the cosmological constant $\Lambda$ enters the action as an immutable, fixed parameter woven into the fabric of the Einstein field equations, dictating the global curvature scale without dynamical variability. Unimodular Gravity fundamentally alters this paradigm by promoting $\Lambda$ to the status of a dynamical variable (more precisely, by interpreting it as the canonical momentum conjugate to an independent spacetime volume variable, often denoted as the total integrated 4-volume). This promotion establishes a canonical conjugate pair, $[\hat{\Lambda}, \hat{\mathcal{T}}] = i\hbar$, wherein the commutator encodes the quantum uncertainty inherent to non-commuting observables. Here, the Unimodular Time variable $\mathcal{T}$ assumes the role of the "position-like" coordinate, while $\Lambda$ functions as its "momentum-like" counterpart; given that $\Lambda$ governs the vacuum energy density permeating empty spacetime, its conjugate $\mathcal{T}$ correspondingly tracks the cumulative accumulation of 4-volume across the expanse of the cosmos, thereby furnishing a global, objective metric for the universe's elapsed "run-time" that transcends local gauge choices.
+In the canonical formulation of standard General Relativity, the cosmological constant $\Lambda$ enters the action as an immutable, fixed parameter woven into the fabric of the Einstein field equations, dictating the global curvature scale without dynamical variability. In the Henneaux-Teitelboim formulation, $\Lambda$ can take different values in different solutions and remains constant on shell, $\partial_\mu\Lambda=0$. It is canonically conjugate to the global variable $\mathcal{T}$ associated with accumulated spacetime four-volume. This promotion establishes a canonical conjugate pair, $[\hat{\Lambda}, \hat{\mathcal{T}}] = i\hbar$, wherein the commutator encodes the quantum uncertainty inherent to non-commuting observables. Here, the Unimodular Time variable $\mathcal{T}$ assumes the role of the "position-like" coordinate, while $\Lambda$ functions as its "momentum-like" counterpart; given that $\Lambda$ governs the vacuum energy density permeating empty spacetime, its conjugate $\mathcal{T}$ correspondingly tracks the cumulative accumulation of 4-volume across the expanse of the cosmos, thereby furnishing a global, objective metric for the universe's elapsed "run-time" that transcends local gauge choices.
 
-This canonical structure achieves the restoration of unitarity to the formalism of quantum cosmology, which otherwise succumbs to the atemporal constraints of general covariance. In the conventional approach to quantum gravity, $\hat{H}$ imposes a primary constraint demanding $\hat{H}\Psi = 0$ on the physical state space, thereby projecting the dynamics onto a subspace where time evolution vanishes identically and yielding the infamous frozen 'Block Universe,' in which all configurations coexist in a static, changeless totality devoid of intrinsic becoming <Cite id="A.64" label="(Rovelli & Smolin, 1990)" />. By contrast, the incorporation of the dynamical time variable $\mathcal{T}$ within Unimodular Gravity perturbs the underlying constraint algebra, elevating the temporal progression to a first-class dynamical principle. The resultant equation of motion assumes the canonical form of a genuine Schrödinger equation parametrized by $\mathcal{T}$:
+This canonical structure achieves the restoration of unitarity to the formalism of quantum cosmology, which otherwise succumbs to the atemporal constraints of general covariance. In the conventional approach to quantum gravity, $\hat{H}$ imposes a primary constraint demanding $\hat{H}\Psi = 0$ on the physical state space, thereby projecting the dynamics onto a subspace where time evolution vanishes identically and yielding the infamous frozen 'Block Universe,' in which all configurations coexist in a static, changeless totality devoid of intrinsic becoming <Cite id="A.91" label="(Rovelli & Smolin, 1990)" />. By contrast, the incorporation of the dynamical time variable $\mathcal{T}$ within Unimodular Gravity perturbs the underlying constraint algebra, elevating the temporal progression to a first-class dynamical principle. The resultant equation of motion assumes the canonical form of a genuine Schrödinger equation parametrized by $\mathcal{T}$:
 
 $$
 i \hbar \frac{\partial \Psi}{\partial \mathcal{T}} = \hat{H} \Psi
 $$
 
-This evolution equation governs a state vector $|\Psi(\mathcal{T})\rangle$ that advances unitarily with respect to the affine parameter $\mathcal{T}$, preserving probabilities and inner products across increments in $\mathcal{T}$ while permitting the coherent accumulation of phases and amplitudes. The parameter $\mathcal{T}$ thereby incarnates the physical referent of the Global Sequencer within the gravitational sector: it operates in a "de-parameterized" mode, signifying its independence from the arbitrary local coordinate systems (or gauges) adopted by internal observers, who perceive only the relational $t_{phys}$ derived from light signals and rod-and-clock measurements.
+This evolution equation governs a state vector $|\Psi(\mathcal{T})\rangle$ that advances unitarily with respect to the affine parameter $\mathcal{T}$, preserving probabilities and inner products across increments in $\mathcal{T}$ while permitting the coherent accumulation of phases and amplitudes. The parameter $\mathcal{T}$ organizes evolution in this de-parameterized gravitational description and provides an analogy for the sequencing role of $t_L$. Internal observers still use the relational time $t_{phys}$ obtained through light signals and rod-and-clock measurements.
 
-This separation of temporal scales aligns seamlessly with the principles of Lee Smolin’s Temporal Naturalism, which systematically critiques the Block Universe ontology (characterized by the eternal, simultaneous existence of past, present, and future) as profoundly incompatible with the empirical reality of quantum evolution, wherein unitary transformations manifest genuine change and contingency. Smolin contends that time must occupy a fundamental ontological status, irreducible to an emergent illusion, and that the laws of physics themselves may undergo evolution across cosmological epochs, thereby demanding a dynamical framework capable of accommodating such variability. The Global Sequencer ($t_L$), when physically instantiated as the Unimodular Time ($\mathcal{T}$), delivers precisely this preferred foliation: it enforces a universal slicing of the state sequence that underwrites the reality of the present moment, while preserving the local Lorentz invariance experienced by inertial observers, who remain ensconced within their parochial geometric clocks and precluded from discerning the meta-temporal progression.
+This separation of temporal scales aligns seamlessly with the principles of Lee Smolin’s Temporal Naturalism <Cite id="A.97" label="(Smolin, 2013)" />, which systematically critiques the Block Universe ontology (characterized by the eternal, simultaneous existence of past, present, and future) as profoundly incompatible with the empirical reality of quantum evolution, wherein unitary transformations manifest genuine change and contingency. Smolin contends that time must occupy a fundamental ontological status, irreducible to an emergent illusion, and that the laws of physics themselves may undergo evolution across cosmological epochs, thereby demanding a dynamical framework capable of accommodating such variability. The Global Sequencer ($t_L$) gives the succession of states an explicit order. Identifying that order with unimodular time requires a correspondence between graph histories and spacetime regions, together with a calibration relating tick counts to their four-volume.
 
 ### 1.3.3.4 Commentary: Background Independence {#1.3.3.4}
 
@@ -1621,7 +1704,7 @@ $t_L$ obviates all three defects in a unified stroke, restoring a robust ontolog
   * Uniqueness inheres in the Sequencer by design; no multiplicity of alternatives exists, as it constitutes the singular, canonical iterator governing the universal state sequence.
   * The update process effected by the Sequencer qualifies as an objective physical transition, wherein uncomputed potential configurations crystallize into definite, actualized states through the deterministic application of $\mathcal{U}$, thereby instantiating genuine novelty and diachronic identity.
 
-Internal observers, operating within the emergent physical time $t_{phys}$, reconstruct the Page-Wootters conditional probabilities as an effective, approximate description valid in the regime of weak entanglement and coarse-grained measurements; however, the foundational ontology embeds authentic evolution, wherein each tick of $t_L$ marks an irrevocable advance from one ontically distinct reality to the next <Cite id="A.57" label="(Page & Wootters, 1983)" />; <Cite id="A.28" label="(Gambini, Porto, Torterolo, & Pullin, 2009)" />.
+Internal observers, operating within the emergent physical time $t_{phys}$, reconstruct the Page-Wootters conditional probabilities as an effective, approximate description valid in the regime of weak entanglement and coarse-grained measurements; however, the foundational ontology embeds authentic evolution, wherein each tick of $t_L$ marks an irrevocable advance from one ontically distinct reality to the next <Cite id="A.82" label="(Page & Wootters, 1983)" />; <Cite id="A.37" label="(Gambini, Porto, Torterolo, & Pullin, 2009)" />.
 
 ---
 
@@ -1636,41 +1719,51 @@ $$
 K\le M_{\mathrm{st}}-1,\qquad K\le\lfloor\log_2 M_{\mathrm{st}}\rfloor.
 $$
 
-These are tick bounds when $K$ bounds the number of past ticks.
-
 ### 1.3.4.1 Commentary: Argument Outline {#1.3.4.1}
 
 :::tip[**Structure of the Temporal Finitude Argument via Substrate Finiteness, Entropy Accumulation, Recurrence Exclusion, and Supertask Limits**]
 :::
 
-The proof proceeds by partition into the comb and continuing-prefix cases of an injective history encoding. The intermediate results separate realization entropy, records, adjacency and physical duration.
+The proof proceeds by partition into the comb and continuing-prefix cases of an injective history encoding.
 
 ```text
 • 1.3.4 Theorem Temporal Finitude  [by partition]
 │
 ├── 1.3.5 Lemma: Finite Information Substrate
 │   ├── 1.3.5.1 Proof: Finite Information Substrate
-│   └── 1.3.5.2 Commentary: Information Density
+│   ├── 1.3.5.2 Commentary: Information Density
+│   ├── 1.3.5.3 Validation: Lean 4 Core
+│   └── 1.3.5.4 Validation: Lean 4 and Mathlib
 │
 ├── 1.3.6 Lemma: Backward Accumulation
 │   ├── 1.3.6.1 Proof: Backward Accumulation
-│   └── 1.3.6.2 Commentary: History Accumulation
+│   ├── 1.3.6.2 Commentary: History Accumulation
+│   └── 1.3.6.3 Validation: Lean 4 Core
 │
 ├── 1.3.7 Lemma: Finite State Recurrence
 │   ├── 1.3.7.1 Proof: Finite State Recurrence
-│   └── 1.3.7.2 Commentary: State Recurrence
+│   ├── 1.3.7.2 Commentary: State Recurrence
+│   └── 1.3.7.3 Validation: Lean 4 Core
 │
 ├── 1.3.8 Lemma: Supertask Impossibility
 │   ├── 1.3.8.1 Proof: Supertask Impossibility
-│   └── 1.3.8.2 Commentary: Physical Duration and Logical Indexing
+│   ├── 1.3.8.2 Commentary: Physical Duration and Logical Indexing
+│   └── 1.3.8.3 Validation: Lean 4 Core
 │
 ├── 1.3.9 Lemma: Finite Capacity of History Encodings
 │   ├── 1.3.9.1 Proof: Finite Capacity of History Encodings
-│   └── 1.3.9.2 Commentary: History Trees and Recoverability
+│   ├── 1.3.9.2 Commentary: History Trees and Recoverability
+│   └── 1.3.9.3 Validation: Lean 4 Core
 │
-└── 1.3.10 Proof: Temporal Finitude
-    ├── 1.3.10.1 Example: Grim Reaper Paradox
-    └── 1.3.10.2 Diagram: Grim Reaper Paradox
+├── 1.3.10 Lemma: Departure After an Infinite Hold
+│   ├── 1.3.10.1 Proof: Departure After an Infinite Hold
+│   ├── 1.3.10.2 Commentary: Autonomous Activity and Idle Time
+│   └── 1.3.10.3 Validation: Lean 4 and Mathlib
+│
+└── 1.3.11 Proof: Temporal Finitude
+    ├── 1.3.11.1 Example: Grim Reaper Paradox
+    ├── 1.3.11.2 Diagram: Grim Reaper Paradox
+    └── 1.3.11.3 Validation: Lean 4 Core
 ```
 
 ---
@@ -1680,7 +1773,7 @@ The proof proceeds by partition into the comb and continuing-prefix cases of an 
 :::info[**Finite Information Substrate via Entropy of Finite Update Choices**]
 :::
 
-Let $A_t$ and $C_t$ count binary addition trials and old triangles with at most four deletion outcomes each in a frozen snapshot. The conditional realization entropy is at most $A_t+2C_t$ bits, and under fixed initialization, uniform degree, one trial per candidate edge and at most linear vertex growth, both the accumulated conditional choice entropy and induced graph trajectory entropy are $O(T^2)$ through $T$ ticks.
+Let $A_t$ and $C_t$ count the trials in a frozen snapshot, with one binary addition trial per distinct candidate return chord of a simple two-path, at most one deletion trial per old triangle with at most four outcomes, and the successor determined by the snapshot and realized trial list. The conditional realization entropy is at most $A_t+2C_t$ bits, and under fixed initialization, uniform degree, one trial per candidate edge and at most linear vertex growth, both the accumulated conditional choice entropy and induced graph trajectory entropy are $O(T^2)$ through $T$ ticks.
 
 ### 1.3.5.1 Proof: Finite Information Substrate {#1.3.5.1}
 
@@ -1698,7 +1791,7 @@ S_g=\{0,1\}^{A_t(g)}\times\prod_{j=1}^{C_t(g)}D_j(g),
 \le 2^{A_t(g)+2C_t(g)}.
 $$
 
-The successor is determined by the snapshot and the realized list (**Evolution Operator** <Ref id="4.6.1" label="§4.6.1" />). Write $q_\xi=\Pr(\Xi_t=\xi\mid G_t=g)$ and $n_g=|\{\xi:q_\xi>0\}|$. Concavity of $\log_2$ gives
+Write $q_\xi=\Pr(\Xi_t=\xi\mid G_t=g)$ and $n_g=|\{\xi:q_\xi>0\}|$. Concavity of $\log_2$ gives
 
 $$
 \begin{aligned}
@@ -1712,7 +1805,7 @@ $$
 
 **II. Counting Supporting Paths**
 
-For a middle vertex $w$ the ordered pair of incident directed edges $(v,w),(w,u)$ ranges over at most $d_{\mathrm{in}}(w)d_{\mathrm{out}}(w)$ possibilities. Requiring three distinct vertices can only reduce this count. Every admissible addition has a supporting two-path, and one path determines only the return chord $(u,v)$. Every directed triangle also contains a two-path, and a given path belongs to at most one directed triangle, since its third edge must be $(u,v)$. Consequently, for maximum degree $\Delta$,
+For a middle vertex $w$ the ordered pair of incident directed edges $(v,w),(w,u)$ ranges over at most $d_{\mathrm{in}}(w)d_{\mathrm{out}}(w)$ possibilities. Requiring three distinct vertices can only reduce this count (**2-Path** <Ref id="1.2.5" label="§1.2.5" />). Every admissible addition has a supporting two-path, and one path determines only the return chord $(u,v)$. Every directed triangle also contains a two-path, and a given path belongs to at most one directed triangle, since its third edge must be $(u,v)$. Consequently, for maximum degree $\Delta$,
 
 $$
 \begin{aligned}
@@ -1766,9 +1859,394 @@ Q.E.D.
 :::info[**Realizations and Graph Trajectories**]
 :::
 
-A tick can involve several elementary choices even though its visible output is a single graph. The choice list distinguishes events such as a proposal being rejected before merge and a selected proposal being suppressed by a reciprocal partner. Those events can have the same visible output. Counting the possible lists gives an upper bound for the entropy of the realized choices and, by deterministic mapping, for the entropy of the trajectory they produce.
+A tick can involve several elementary choices even though its visible output is a single graph. The choice list distinguishes events such as a proposal being rejected before merge and a selected proposal being suppressed by a reciprocal partner. Those events can have the same visible output. Counting the possible lists gives an upper bound for the entropy of the realized choices and, by deterministic mapping, for the entropy of the trajectory they produce. For a fixed past, the same count bounds the number of distinct one-tick extensions because each list determines a successor.
 
 The growth estimate uses the number of candidate paths and triangles in each snapshot. Its quadratic dependence on the horizon comes from summing a linear bound on those counts. A state observed at the end of the run can carry less information than the trajectory leading to it. Recoverability from that state is a separate requirement that depends on which histories are meant to remain distinguishable.
+
+### 1.3.5.3 Type-Theoretic Validation via Lean 4 Core {#1.3.5.3}
+
+:::note[**Lean 4 Encoding of Finite Information Substrate via Support Products and Horizon Summation**]
+:::
+
+Type-theoretic certification of the discrete counting and quadratic horizon bounds established in **Finite Information Substrate** <Ref id="1.3.5" label="§1.3.5" /> proceeds via the following verification strategy:
+
+1.  **Model:** Finite directed Boolean graphs with bounded incoming and outgoing degrees, per-tick trial counts for binary additions and at-most-four-outcome triangle deletions, and cumulative horizon sums represent the discrete update support across ticks.
+2.  **Certified Claims:** The module certifies the frozen-snapshot support product bound, the per-tick linear-growth trial exponent bound, and the quadratic horizon sum bound both for abstract bounded trial counts and for concrete candidate-chord and directed-triangle counts in **Finite Information Substrate** <Ref id="1.3.5.1" label="§1.3.5.1" />.
+3.  **Scope Boundary:** Uniform degree bounds and at-most-linear vertex growth are supplied as discrete hypotheses. Real-valued Shannon entropy bounds and the entropy chain rule are certified separately in **Type-Theoretic Validation via Lean 4 and Mathlib** <Ref id="1.3.5.4" label="§1.3.5.4" />.
+
+```lean
+import QBD.Ch01.L1_5_5_RelationalVertexEmergence
+
+namespace QBD.Ch01
+
+-- Sum the quantities at ticks `0` through `T - 1`.
+def tickSum (f : Nat → Nat) : Nat → Nat
+  | 0 => 0
+  | T + 1 => tickSum f T + f T
+
+-- The product of all deletion-trial outcome counts.
+def deletionOutcomeProduct {C : Nat} (d : Fin C → Nat) : Nat := (List.ofFn d).prod
+
+-- Support of the list of realized trial outcomes in a frozen snapshot.
+/-- Each deletion trial contributes at most `4 = 2 ^ 2` possible outcomes. The binary
+    addition outcomes contribute a factor of `2 ^ A` to the Cartesian product size. -/
+theorem support_product_bound (A : Nat) {C : Nat} (d : Fin C → Nat) (bound : ∀ j, d j ≤ 4) :
+    2 ^ A * deletionOutcomeProduct d ≤ 2 ^ (A + 2 * C) := by
+  have productBound : ∀ {n : Nat} (f : Fin n → Nat), (∀ j, f j ≤ 4) →
+      deletionOutcomeProduct f ≤ 2 ^ (2 * n) := by
+    intro n
+    induction n with
+    | zero => intro f _; simp [deletionOutcomeProduct]
+    | succ n ih =>
+      intro f bounded
+      have rest := ih (fun j => f j.succ) (fun j => bounded j.succ)
+      change (List.ofFn f).prod ≤ 2 ^ (2 * (n + 1))
+      rw [List.ofFn_succ, List.prod_cons, Nat.mul_succ, Nat.pow_add, Nat.mul_comm (2 ^ (2 * n))]
+      exact Nat.mul_le_mul (bounded 0) rest
+  rw [Nat.pow_add]
+  exact Nat.mul_le_mul_left _ (productBound d bound)
+
+-- Linear vertex growth gives the time-dependent bound on the snapshot exponent.
+/-- Substitute the bound `N ≤ a + b * t` into the snapshot counting inequality. -/
+theorem trial_exponent_linear_growth {N : Nat} (G : FinDiGraph N) (Δ A C a b t : Nat)
+    (degreeBound : ∀ w, d_in G w ≤ Δ ∧ d_out G w ≤ Δ)
+    (additions : A ≤ simpleTwoPathCount G) (deletions : C ≤ simpleTwoPathCount G)
+    (growth : N ≤ a + b * t) : A + 2 * C ≤ 3 * Δ ^ 2 * (a + b * t) :=
+  Nat.le_trans (trial_exponent_bound G Δ A C degreeBound additions deletions)
+    (Nat.mul_le_mul_left _ growth)
+
+-- A pointwise comparison remains valid after summation over a horizon.
+/-- The new tick at each induction step contributes its pointwise inequality. -/
+private theorem tickSum_mono {f g : Nat → Nat} {T : Nat} (bound : ∀ t, t < T → f t ≤ g t) :
+    tickSum f T ≤ tickSum g T := by
+  induction T with
+  | zero => exact Nat.le_refl _
+  | succ T ih =>
+    exact Nat.add_le_add (ih (fun t ht => bound t (Nat.lt_trans ht (Nat.lt_succ_self T))))
+      (bound T (Nat.lt_succ_self T))
+
+-- A constant factor can be taken out of a tick sum.
+/-- Distributivity gives the factorization at every successor horizon. -/
+private theorem tickSum_mul (c : Nat) (f : Nat → Nat) (T : Nat) :
+    tickSum (fun t => c * f t) T = c * tickSum f T := by
+  induction T with
+  | zero => simp [tickSum]
+  | succ T ih => simp only [tickSum, ih, Nat.mul_add]
+
+-- Sum an affine bound by counting the constant term and summing the tick indices.
+/-- Induction gives `a * T` for the constant term and `b` times the sum of tick indices. -/
+private theorem tickSum_affine (a b T : Nat) :
+    tickSum (fun t => a + b * t) T = a * T + b * tickSum id T := by
+  induction T with
+  | zero => simp [tickSum]
+  | succ T ih =>
+    simp only [tickSum, ih, id, Nat.mul_succ a T, Nat.mul_add]
+    ac_rfl
+
+-- Exact twice-triangular sum of the tick indices.
+/-- Doubling the sum of tick indices below `T` gives the product `T * (T - 1)`. -/
+theorem twice_tick_index_sum (T : Nat) : 2 * tickSum id T = T * (T - 1) := by
+  induction T with
+  | zero => rfl
+  | succ T ih =>
+    rw [tickSum, Nat.mul_add, ih]
+    cases T with
+    | zero => rfl
+    | succ k =>
+      simp only [id, Nat.succ_sub_one]
+      rw [Nat.succ_mul (k + 1) (k + 1), Nat.mul_succ (k + 1) k]
+      omega
+
+-- Exact doubled horizon sum of the affine exponent bound.
+/-- Factor out the degree coefficient and apply the twice-triangular identity to the linear term. -/
+theorem twice_quadratic_horizon_sum (Δ a b T : Nat) :
+    2 * tickSum (fun t => 3 * Δ ^ 2 * (a + b * t)) T =
+      3 * Δ ^ 2 * (2 * a * T + b * T * (T - 1)) := by
+  rw [tickSum_mul, tickSum_affine]
+  calc
+    _ = 3 * Δ ^ 2 * (2 * a * T + b * (2 * tickSum id T)) := by
+      rw [Nat.mul_left_comm 2, Nat.mul_add]
+      congr 1 <;> ac_rfl
+    _ = _ := by rw [twice_tick_index_sum, Nat.mul_assoc b]
+
+-- The sum of trial exponents is bounded by the quadratic horizon expression.
+/-- Substitute the per-tick affine bounds and replace the index sum by its exact closed form.
+    The numerator of the division by two is even by the doubled index-sum identity. -/
+theorem trial_exponent_horizon_bound (A C : Nat → Nat) (Δ a b T : Nat)
+    (pointwise : ∀ t, t < T → A t + 2 * C t ≤ 3 * Δ ^ 2 * (a + b * t)) :
+    tickSum (fun t => A t + 2 * C t) T ≤
+      3 * Δ ^ 2 * (a * T + b * T * (T - 1) / 2) := by
+  refine Nat.le_trans (tickSum_mono pointwise) ?_
+  rw [tickSum_mul, tickSum_affine, Nat.mul_assoc b, ← twice_tick_index_sum]
+  have exactDivision : b * (2 * tickSum id T) / 2 = b * tickSum id T := by
+    rw [Nat.mul_comm 2, ← Nat.mul_assoc, Nat.mul_div_cancel _ (by decide : 0 < 2)]
+  rw [exactDivision]
+  exact Nat.le_refl _
+
+-- Apply the horizon bound to a family of snapshots with uniformly bounded degrees.
+/-- The graph hypotheses at each tick give the pointwise trial bounds consumed by the horizon sum. -/
+theorem substrate_horizon_bound (N A C : Nat → Nat) (G : (t : Nat) → FinDiGraph (N t)) (Δ a b T : Nat)
+    (degreeBound : ∀ t, t < T → ∀ w, d_in (G t) w ≤ Δ ∧ d_out (G t) w ≤ Δ)
+    (additions : ∀ t, t < T → A t ≤ simpleTwoPathCount (G t))
+    (deletions : ∀ t, t < T → C t ≤ simpleTwoPathCount (G t))
+    (growth : ∀ t, t < T → N t ≤ a + b * t) :
+    tickSum (fun t => A t + 2 * C t) T ≤ 3 * Δ ^ 2 * (a * T + b * T * (T - 1) / 2) :=
+  trial_exponent_horizon_bound A C Δ a b T (fun t ht =>
+    trial_exponent_linear_growth (G t) Δ (A t) (C t) a b t
+      (degreeBound t ht) (additions t ht) (deletions t ht) (growth t ht))
+
+/-- The quadratic horizon bound with both trial counts derived from each input graph. -/
+theorem graph_trial_exponent_horizon_bound (N : Nat → Nat) (G : (t : Nat) → FinDiGraph (N t))
+    (Δ a b T : Nat) (degreeBound : ∀ t, t < T → ∀ w, d_in (G t) w ≤ Δ ∧ d_out (G t) w ≤ Δ)
+    (growth : ∀ t, t < T → N t ≤ a + b * t) :
+    tickSum (fun t => candidateChordCount (G t) + 2 * directedTriangleCount (G t)) T ≤
+      3 * Δ ^ 2 * (a * T + b * T * (T - 1) / 2) :=
+  trial_exponent_horizon_bound (fun t => candidateChordCount (G t))
+    (fun t => directedTriangleCount (G t)) Δ a b T fun t within =>
+      Nat.le_trans (graph_trial_exponent_bound (G t) Δ (degreeBound t within))
+        (Nat.mul_le_mul_left _ (growth t within))
+
+end QBD.Ch01
+
+#print axioms QBD.Ch01.support_product_bound
+#print axioms QBD.Ch01.substrate_horizon_bound
+#print axioms QBD.Ch01.graph_trial_exponent_horizon_bound
+```
+
+**Verification Summary:**
+
+The machine-checked proofs establish the frozen-snapshot support product bound and the quadratic horizon bound on accumulated trial exponents under uniform degree limits and linear vertex growth, including the concrete bound derived directly from candidate chords and directed triangles. Real-valued Shannon entropy inequalities and the entropy chain rule are established in the companion Mathlib validation. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the finitary counting claims of **Finite Information Substrate** <Ref id="1.3.5" label="§1.3.5" />.
+
+
+### 1.3.5.4 Type-Theoretic Validation via Lean 4 and Mathlib {#1.3.5.4}
+
+:::note[**Lean 4 Encoding of Finite Information Substrate via Real Shannon Entropy and Chain Rule**]
+:::
+
+Type-theoretic certification of the real-valued Shannon entropy bounds and chain rule established in **Finite Information Substrate** <Ref id="1.3.5" label="§1.3.5" /> proceeds via the following verification strategy:
+
+1.  **Model:** Finite real probability distributions, binary-logarithm Shannon entropy functionals, conditional fiber entropies, and bijection-preserving simple-path ensembles represent finite-support information content.
+2.  **Certified Claims:** The module certifies nonnegativity and the support-size upper bound for real Shannon entropy in bits, bijection invariance, self-loop simple-path entropy invariance, the exact chain rule with zero-mass fiber vanishing, and subadditivity in **Finite Information Substrate** <Ref id="1.3.5.1" label="§1.3.5.1" />.
+3.  **Scope Boundary:** Finite probability weights and conditional fiber distributions are supplied as discrete real inputs. Differential entropy on continuous state spaces remains outside this finite-support certificate.
+
+```lean
+import QBD.Ch01.L1_3_5_FiniteInformationSubstrate
+import QBD.Ch02.L2_2_3_ThermodynamicNullity
+import QBDMathlib.Ch04.L4_6_4_ThermodynamicArrow
+
+open QBDMathlib.Ch04
+
+namespace QBDMathlib.Ch01
+
+noncomputable section
+
+variable {X Y : Type*} [Fintype X] [Fintype Y]
+
+/-- Shannon entropy in bits, using the convention that a zero mass contributes zero. -/
+def shannonBits (p : X → ℝ) : ℝ := shannonEntropy p / Real.log 2
+
+theorem shannonBits_eq_logb (p : X → ℝ) :
+    shannonBits p = ∑ x, -(p x * Real.logb 2 (p x)) := by
+  unfold shannonBits shannonEntropy
+  rw [Finset.sum_div]
+  exact Finset.sum_congr rfl fun i _ => by unfold Real.logb; ring
+
+private theorem log_two_positive : 0 < Real.log (2 : ℝ) := Real.log_pos (by norm_num)
+
+theorem shannon_bits_nonnegative (p : FiniteLaw X) : 0 ≤ shannonBits p.weight := by
+  apply div_nonneg _ log_two_positive.le
+  apply Finset.sum_nonneg
+  intro x _
+  have leOne : p.weight x ≤ 1 := by
+    rw [← p.total]
+    exact Finset.single_le_sum (fun y _ => p.nonneg y) (Finset.mem_univ x)
+  exact neg_nonneg.mpr (mul_nonpos_of_nonneg_of_nonpos (p.nonneg x)
+    (Real.log_nonpos (p.nonneg x) leOne))
+
+/-- Comparison with a uniform reference on the positive support gives the entropy bound. -/
+theorem shannon_bits_support_bound (p : FiniteLaw X) [DecidablePred (fun i => 0 < p.weight i)] :
+    shannonBits p.weight ≤ Real.logb 2
+      ((Finset.univ.filter (fun i => 0 < p.weight i)).card : ℝ) := by
+  let S := Finset.univ.filter (fun i => 0 < p.weight i)
+  let q : X → ℝ := fun i => if 0 < p.weight i then 1 else 0
+  have qmass : mass q = (S.card : ℝ) := by
+    unfold mass q S
+    rw [← Finset.sum_filter]
+    simp
+  have cardPos : (0 : ℝ) < S.card := by
+    by_contra! no
+    have empty : S = ∅ := Finset.card_eq_zero.mp (by exact_mod_cast le_antisymm no (Nat.cast_nonneg _))
+    have allZero : ∀ i, p.weight i = 0 := by
+      intro i
+      apply le_antisymm _ (p.nonneg i)
+      by_contra! h
+      have mem : i ∈ S := Finset.mem_filter.mpr ⟨Finset.mem_univ i, h⟩
+      simp [empty] at mem
+    simpa [allZero] using p.total
+  have reference : finiteKL p.weight q = -shannonEntropy p.weight := by
+    unfold finiteKL shannonEntropy
+    rw [← Finset.sum_neg_distrib]
+    apply Finset.sum_congr rfl
+    intro i _
+    by_cases pos : 0 < p.weight i
+    · simp [q, pos]
+    · have zero := le_antisymm (le_of_not_gt pos) (p.nonneg i)
+      simp [zero]
+  have gibbs := finite_log_sum p.weight q p.nonneg
+    (fun i => by dsimp [q]; split <;> norm_num)
+    (fun i hi => by simp [q, hi])
+  rw [show mass p.weight = 1 from p.total, qmass, reference, one_mul, one_div, Real.log_inv] at gibbs
+  exact div_le_div_of_nonneg_right (by linarith) log_two_positive.le
+
+theorem shannon_bits_bijection (e : X ≃ Y) (p : Y → ℝ) :
+    shannonBits (p ∘ e) = shannonBits p := by
+  unfold shannonBits shannonEntropy
+  congr 1
+  exact Equiv.sum_comp e (fun y => -(p y * Real.log (p y)))
+
+/-- A self-loop gives a bijection on the selected simple paths and leaves every
+transported path distribution's entropy unchanged. -/
+theorem self_loop_shannon_entropy {V : Type*} (E : QBD.Edge V → Prop) (x a b : V)
+    (select : List (QBD.Edge V) → Prop)
+    (catalog : Finset (List (QBD.Edge V)))
+    [DecidablePred (fun path => select path ∧ QBD.IsSimple a path ∧ QBD.DirectedEdgePath E a b path)]
+    [DecidablePred (fun path => select path ∧ QBD.IsSimple a path ∧
+      QBD.DirectedEdgePath (fun e => E e ∨ e = (x, x)) a b path)]
+    (weights : List (QBD.Edge V) → ℝ) :
+    (∑ path ∈ catalog.filter (fun path => select path ∧ QBD.IsSimple a path ∧
+      QBD.DirectedEdgePath (fun e => E e ∨ e = (x, x)) a b path),
+        -(weights path * Real.logb 2 (weights path))) =
+    (∑ path ∈ catalog.filter (fun path => select path ∧ QBD.IsSimple a path ∧
+      QBD.DirectedEdgePath E a b path), -(weights path * Real.logb 2 (weights path))) := by
+  congr 1
+  ext path
+  simp only [Finset.mem_filter]
+  constructor
+  · rintro ⟨listed, selected, simple, directed⟩
+    exact ⟨listed, selected, simple,
+      (QBD.Ch02.self_loop_simple_path_equivalence E x a b path simple).mp directed⟩
+  · rintro ⟨listed, selected, simple, directed⟩
+    exact ⟨listed, selected, simple,
+      (QBD.Ch02.self_loop_simple_path_equivalence E x a b path simple).mpr directed⟩
+
+def marginalLeft (p : FiniteLaw (X × Y)) : FiniteLaw X :=
+  ⟨fun x => ∑ y, p.weight (x, y), fun x => Finset.sum_nonneg fun y _ => p.nonneg (x, y),
+    (Fintype.sum_prod_type p.weight).symm.trans p.total⟩
+
+def marginalRight (p : FiniteLaw (X × Y)) : FiniteLaw Y :=
+  ⟨fun y => ∑ x, p.weight (x, y), fun y => Finset.sum_nonneg fun x _ => p.nonneg (x, y),
+    Finset.sum_comm.trans (marginalLeft p).total⟩
+
+/-- Conditional entropy on a zero-mass fiber contributes zero. -/
+def conditionalShannonBits (p : FiniteLaw (X × Y)) : ℝ :=
+  ∑ x, (marginalLeft p).weight x *
+    shannonBits (fun y => p.weight (x, y) / (marginalLeft p).weight x)
+
+private theorem marginal_left_comparison (p : FiniteLaw (X × Y)) (x : X) (y : Y) :
+    p.weight (x, y) ≤ (marginalLeft p).weight x :=
+  Finset.single_le_sum (fun z _ => p.nonneg (x, z)) (Finset.mem_univ y)
+
+private theorem marginal_right_comparison (p : FiniteLaw (X × Y)) (x : X) (y : Y) :
+    p.weight (x, y) ≤ (marginalRight p).weight y :=
+  Finset.single_le_sum (fun z _ => p.nonneg (z, y)) (Finset.mem_univ x)
+
+theorem shannon_bits_chain_rule (p : FiniteLaw (X × Y)) :
+    shannonBits p.weight = shannonBits (marginalLeft p).weight + conditionalShannonBits p := by
+  classical
+  let a := marginalLeft p
+  have someY : Nonempty Y := by
+    by_contra! empty
+    have := p.total
+    rw [Fintype.sum_prod_type] at this
+    simp at this
+  letI : Nonempty Y := someY
+  let K (x : X) : FiniteLaw Y :=
+    if hx : a.weight x = 0 then
+      ⟨fun _ => (Fintype.card Y : ℝ)⁻¹, fun _ => by positivity,
+        by simp [Fintype.card_ne_zero]⟩
+    else ⟨fun y => p.weight (x, y) / a.weight x, fun y => div_nonneg (p.nonneg _) (a.nonneg _),
+      by rw [← Finset.sum_div]; exact div_self hx⟩
+  have joint : (fun xy : X × Y => a.weight xy.1 * (K xy.1).weight xy.2) = p.weight := by
+    funext ⟨x,y⟩
+    by_cases zero : a.weight x = 0
+    · have px := marginal_left_comparison p x y
+      change p.weight (x,y) ≤ a.weight x at px
+      have alsoZero := le_antisymm (px.trans_eq zero) (p.nonneg _)
+      simp [zero, alsoZero]
+    · simp only [K, dif_neg zero]
+      rw [mul_div_left_comm, div_self zero, mul_one]
+  have chain := trajectory_entropy_chain_rule a K
+  rw [joint] at chain
+  unfold shannonBits conditionalShannonBits
+  rw [chain, add_div, Finset.sum_div]
+  congr 1
+  apply Finset.sum_congr rfl
+  intro x _
+  change a.weight x * shannonEntropy (K x).weight / Real.log 2 =
+    a.weight x * shannonBits (fun y => p.weight (x, y) / a.weight x)
+  by_cases zero : a.weight x = 0
+  · simp [zero]
+  · simp [K, zero, shannonBits, mul_div_assoc]
+
+theorem shannon_bits_subadditive (p : FiniteLaw (X × Y)) :
+    shannonBits p.weight ≤ shannonBits (marginalLeft p).weight + shannonBits (marginalRight p).weight := by
+  let a := marginalLeft p
+  let b := marginalRight p
+  let q := fun xy : X × Y => a.weight xy.1 * b.weight xy.2
+  have massQ : mass q = 1 := by
+    unfold mass q
+    rw [Fintype.sum_prod_type]
+    simp_rw [← Finset.mul_sum, b.total, mul_one, a.total]
+  have q₀ (xy : X × Y) : 0 ≤ q xy := mul_nonneg (a.nonneg _) (b.nonneg _)
+  have support (xy : X × Y) (pos : 0 < p.weight xy) :
+      0 < a.weight xy.1 ∧ 0 < b.weight xy.2 := by
+    rcases xy with ⟨x,y⟩
+    exact ⟨pos.trans_le (marginal_left_comparison p x y),
+      pos.trans_le (marginal_right_comparison p x y)⟩
+  have kl := finite_log_sum p.weight q p.nonneg q₀ fun xy h =>
+    mul_pos (support xy h).1 (support xy h).2
+  rw [show mass p.weight = 1 from p.total, massQ, div_one, Real.log_one, mul_zero] at kl
+  have split (xy : X × Y) :
+      p.weight xy * Real.log (p.weight xy / q xy) =
+      p.weight xy * Real.log (p.weight xy) -
+        (p.weight xy * Real.log (a.weight xy.1) + p.weight xy * Real.log (b.weight xy.2)) := by
+    rcases (p.nonneg xy).eq_or_lt with zero | pos
+    · simp [← zero]
+    · have h := support xy pos
+      rw [Real.log_div pos.ne' (mul_pos h.1 h.2).ne', Real.log_mul h.1.ne' h.2.ne']
+      ring
+  have left : (∑ xy : X × Y, p.weight xy * Real.log (a.weight xy.1)) =
+      ∑ x, a.weight x * Real.log (a.weight x) := by
+    rw [Fintype.sum_prod_type]
+    simp_rw [← Finset.sum_mul]
+    rfl
+  have right : (∑ xy : X × Y, p.weight xy * Real.log (b.weight xy.2)) =
+      ∑ y, b.weight y * Real.log (b.weight y) := by
+    rw [Fintype.sum_prod_type, Finset.sum_comm]
+    simp_rw [← Finset.sum_mul]
+    rfl
+  simp_rw [finiteKL, split, Finset.sum_sub_distrib, Finset.sum_add_distrib, left, right] at kl
+  unfold shannonBits shannonEntropy
+  rw [← add_div]
+  apply div_le_div_of_nonneg_right _ log_two_positive.le
+  simp_rw [Finset.sum_neg_distrib] at *
+  exact (by linarith : -(∑ x, p.weight x * Real.log (p.weight x)) ≤
+    -(∑ x, a.weight x * Real.log (a.weight x)) + -(∑ x, b.weight x * Real.log (b.weight x)))
+
+end
+
+end QBDMathlib.Ch01
+
+#print axioms QBDMathlib.Ch01.shannon_bits_nonnegative
+#print axioms QBDMathlib.Ch01.shannon_bits_support_bound
+#print axioms QBDMathlib.Ch01.self_loop_shannon_entropy
+#print axioms QBDMathlib.Ch01.shannon_bits_chain_rule
+#print axioms QBDMathlib.Ch01.shannon_bits_subadditive
+```
+
+**Verification Summary:**
+
+The machine-checked proofs establish nonnegativity, the binary-logarithm support bound, bijection invariance, self-loop simple-path invariance, the exact chain rule, and subadditivity for finite-support real Shannon entropy in bits. Continuous differential entropy and infinite-alphabet coding limits remain outside this finite-distribution formalization. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying the information-theoretic claims of **Finite Information Substrate** <Ref id="1.3.5" label="§1.3.5" />.
 
 ---
 
@@ -1797,7 +2275,7 @@ $$
 |\mathcal E_b|-|\mathcal E_a|=\sum_{t=a}^{b-1}|B_t|\ge K.
 $$
 
-In a fixed-vertex execution of the **Evolution Operator** <Ref id="4.6.1" label="§4.6.1" />, let $A_t^{\mathrm{ret}}$ and $D_t$ count the retained additions and actual deletions on the transition from $t$ to $t+1$. Each addition contributes one fresh occurrence to $B_t$. The additions use absent pairs and the deletions remove old edges, so
+For a fixed-vertex edit history, let $A_t^{\mathrm{ret}}$ and $D_t$ denote the numbers of insertions and deletions from tick $t$ to tick $t+1$. Suppose deletions remove only preexisting pairs, insertions add only previously absent pairs, and $B_t$ consists of exactly one fresh record per insertion. These hypotheses yield
 
 $$
 \begin{aligned}
@@ -1842,6 +2320,215 @@ Q.E.D.
 One permanent entry in the occurrence record can be added by a deterministic step. In that case the record gets larger, while the conditional Shannon entropy of the step is zero because its outcome is known from the trajectory prefix. This example separates a combinatorial fact about the record from a probabilistic property of the law on trajectories.
 
 For stochastic updates, the lower bound concerns the conditional entropy given the full preceding trajectory. The premise requires a positive bound on the specified steps even after conditioning on that information. A local count of alternative rewrites may help identify where such uncertainty could arise, but the probabilities of the alternatives determine the actual entropy contribution. An occurrence ledger and an entropy estimate therefore answer different questions about history.
+
+### 1.3.6.3 Type-Theoretic Validation via Lean 4 Core {#1.3.6.3}
+
+:::note[**Lean 4 Encoding of Backward Accumulation via Append-Only Ledgers and Edge Balance**]
+:::
+
+Type-theoretic certification of the occurrence accumulation and active-tick bounds established in **Backward Accumulation** <Ref id="1.3.6" label="§1.3.6" /> proceeds via the following verification strategy:
+
+1.  **Model:** Duplicate-free append-only occurrence ledgers, fixed-vertex asymmetric loop-free edit histories, per-tick insertion and deletion counts, and half-open window sums represent the cumulative historical record and edge-count balance.
+2.  **Certified Claims:** The module certifies pairwise disjointness of per-tick increments, monotonic ledger inclusion, the occurrence growth lower bound, telescoping edge-count balance, and the uniform observation-ledger bound on active ticks in **Backward Accumulation** <Ref id="1.3.6.1" label="§1.3.6.1" />.
+3.  **Scope Boundary:** One-to-one recording of insertions and exact per-tick edge balance on a fixed vertex set are supplied as discrete premises. Real-valued conditional Shannon entropy summation remains outside this combinatorial Core certificate.
+
+```lean
+import QBD.Ch01.Defs
+
+namespace QBD.Ch01
+
+universe u
+
+-- A cumulative ledger extends by appending the fresh records at each tick.
+structure OccurrenceLedger (Ω : Type u) where
+  occurrences : Nat → List Ω
+  increments : Nat → List Ω
+  nodup : ∀ t, (occurrences t).Nodup
+  append_tick : ∀ t, occurrences (t + 1) = occurrences t ++ increments t
+
+-- A fixed-vertex edit history with one retained record per insertion.
+structure TemporalEditHistory (Ω : Type u) (N : Nat) where
+  ledger : OccurrenceLedger Ω
+  adjacency : Nat → LoopFreeAdjacency N
+  asymmetric : ∀ t, AsymmetricAdjacency (adjacency t)
+  insertions : Nat → Nat
+  deletions : Nat → Nat
+  records_per_insertion : ∀ t, insertions t = (ledger.increments t).length
+  balance : ∀ t, edgeCount (adjacency (t + 1)) + deletions t = edgeCount (adjacency t) + insertions t
+
+-- Sum a tick quantity over a finite window given its start and length.
+def tickWindowSumFrom (f : Nat → Nat) (a : Nat) : Nat → Nat
+  | 0 => 0
+  | n + 1 => tickWindowSumFrom f a n + f (a + n)
+
+-- Sum a tick quantity over the half-open interval `[a, b)`.
+def tickWindowSum (f : Nat → Nat) (a b : Nat) : Nat := tickWindowSumFrom f a (b - a)
+
+-- A natural indicator for a tick with at least one event of the specified kind.
+def positiveTick (n : Nat) : Nat := if 0 < n then 1 else 0
+
+-- Count ticks with an insertion or a deletion, counting a tick with both once.
+def activeTickCount {Ω : Type u} {N : Nat} (history : TemporalEditHistory Ω N) (a b : Nat) : Nat :=
+  tickWindowSum (fun t => positiveTick (history.insertions t + history.deletions t)) a b
+
+-- Appending inserts precisely the disjoint increment at each step.
+/-- The appended ledger is duplicate-free, so no occurrence in the new increment is already present. -/
+theorem ledger_increment_fresh {Ω : Type u} (ledger : OccurrenceLedger Ω) (t : Nat) :
+    (ledger.increments t).Nodup ∧
+    ∀ ω, ω ∈ ledger.increments t → ω ∉ ledger.occurrences t := by
+  have distinct := ledger.nodup (t + 1)
+  rw [ledger.append_tick] at distinct
+  obtain ⟨_, incrementDistinct, disjoint⟩ := List.nodup_append.1 distinct
+  exact ⟨incrementDistinct, fun ω fresh old => disjoint ω old ω fresh rfl⟩
+
+-- Every earlier ledger is included in every later ledger.
+/-- Induction across ticks preserves each member of the earlier ledger through the append steps. -/
+theorem ledger_monotone {Ω : Type u} (ledger : OccurrenceLedger Ω) {a b : Nat} (ordered : a ≤ b)
+    {ω : Ω} (member : ω ∈ ledger.occurrences a) : ω ∈ ledger.occurrences b := by
+  have retain : ∀ n, ω ∈ ledger.occurrences (a + n) := by
+    intro n
+    induction n with
+    | zero => exact member
+    | succ n ih =>
+      change ω ∈ ledger.occurrences (a + n + 1)
+      rw [ledger.append_tick]
+      exact List.mem_append_left _ ih
+  rw [← Nat.add_sub_of_le ordered]
+  exact retain (b - a)
+
+-- Increments at different ticks are disjoint.
+/-- An occurrence added earlier is already present when the later fresh increment is appended. -/
+theorem ledger_increments_disjoint {Ω : Type u} (ledger : OccurrenceLedger Ω) {s t : Nat}
+    (ordered : s < t) {ω : Ω} (member : ω ∈ ledger.increments s) : ω ∉ ledger.increments t := by
+  have recorded : ω ∈ ledger.occurrences (s + 1) := by
+    rw [ledger.append_tick]
+    exact List.mem_append_right _ member
+  exact fun later => (ledger_increment_fresh ledger t).2 ω later (ledger_monotone ledger ordered recorded)
+
+-- Pointwise comparison of tick quantities gives comparison of their interval totals.
+/-- At each induction step, add the inequality for the newly included tick. -/
+private theorem tickWindowSum_mono {f g : Nat → Nat} (pointwise : ∀ t, f t ≤ g t) (a b : Nat) :
+    tickWindowSum f a b ≤ tickWindowSum g a b := by
+  unfold tickWindowSum
+  induction b - a with
+  | zero => exact Nat.le_refl _
+  | succ n ih => exact Nat.add_le_add ih (pointwise (a + n))
+
+-- A tick sum distributes over addition of tick quantities.
+/-- The sum of total insertions and total deletions counts the two edit kinds across the window. -/
+private theorem tickWindowSum_add (f g : Nat → Nat) (a b : Nat) :
+    tickWindowSum (fun t => f t + g t) a b = tickWindowSum f a b + tickWindowSum g a b := by
+  unfold tickWindowSum
+  induction b - a with
+  | zero => rfl
+  | succ n ih =>
+    simp only [tickWindowSumFrom, ih]
+    omega
+
+-- The indicator for an active tick is bounded by its number of events.
+/-- A positive natural is at least one, and the indicator is zero otherwise. -/
+private theorem positiveTick_le (n : Nat) : positiveTick n ≤ n := by
+  unfold positiveTick
+  split <;> omega
+
+-- The ledger size grows by the sum of the sizes of the increments.
+/-- Induction sums the lengths of the disjoint appends over any ordered finite window. -/
+theorem occurrence_growth {Ω : Type u} (ledger : OccurrenceLedger Ω) {a b : Nat} (ordered : a ≤ b) :
+    (ledger.occurrences b).length = (ledger.occurrences a).length +
+      tickWindowSum (fun t => (ledger.increments t).length) a b := by
+  have growth : ∀ n, (ledger.occurrences (a + n)).length = (ledger.occurrences a).length +
+      tickWindowSumFrom (fun t => (ledger.increments t).length) a n := by
+    intro n
+    induction n with
+    | zero => rfl
+    | succ n ih =>
+      change (ledger.occurrences (a + n + 1)).length = _
+      rw [ledger.append_tick, List.length_append, ih, tickWindowSumFrom, Nat.add_assoc]
+  calc
+    (ledger.occurrences b).length = (ledger.occurrences (a + (b - a))).length := by
+      rw [Nat.add_sub_of_le ordered]
+    _ = _ := growth (b - a)
+
+-- At least one new record at each counted tick gives at least that much growth.
+/-- The sum of the positive-increment indicators is bounded by the total size of the increments. -/
+theorem occurrence_growth_lower_bound {Ω : Type u} (ledger : OccurrenceLedger Ω) {a b K : Nat}
+    (ordered : a ≤ b)
+    (counted : K ≤ tickWindowSum (fun t => positiveTick (ledger.increments t).length) a b) :
+    K ≤ (ledger.occurrences b).length - (ledger.occurrences a).length := by
+  rw [occurrence_growth ledger ordered, Nat.add_sub_cancel_left]
+  exact Nat.le_trans counted (tickWindowSum_mono (fun t => positiveTick_le (ledger.increments t).length) a b)
+
+-- Total insertions equal the increase in the cumulative ledger size.
+/-- One recorded occurrence per insertion identifies the insertion sum with occurrence growth. -/
+theorem insertion_total_eq_growth {Ω : Type u} {N : Nat} (history : TemporalEditHistory Ω N)
+    {a b : Nat} (ordered : a ≤ b) :
+    tickWindowSum history.insertions a b =
+      (history.ledger.occurrences b).length - (history.ledger.occurrences a).length := by
+  rw [occurrence_growth history.ledger ordered, Nat.add_sub_cancel_left]
+  have counts : history.insertions = fun t => (history.ledger.increments t).length :=
+    funext history.records_per_insertion
+  rw [counts]
+
+-- The per-tick edge-count balance telescopes over the window.
+/-- Add the next edit balance to the induction hypothesis and cancel the intermediate edge count. -/
+theorem edge_count_telescopes {Ω : Type u} {N : Nat} (history : TemporalEditHistory Ω N)
+    {a b : Nat} (ordered : a ≤ b) :
+    edgeCount (history.adjacency b) + tickWindowSum history.deletions a b =
+      edgeCount (history.adjacency a) + tickWindowSum history.insertions a b := by
+  have telescope : ∀ n,
+      edgeCount (history.adjacency (a + n)) + tickWindowSumFrom history.deletions a n =
+      edgeCount (history.adjacency a) + tickWindowSumFrom history.insertions a n := by
+    intro n
+    induction n with
+    | zero => rfl
+    | succ n ih =>
+      have step := history.balance (a + n)
+      change edgeCount (history.adjacency (a + n + 1)) + tickWindowSumFrom history.deletions a (n + 1) = _
+      simp only [tickWindowSumFrom]
+      omega
+  have total := telescope (b - a)
+  rwa [Nat.add_sub_of_le ordered] at total
+
+-- Active ticks are bounded by the total number of edits.
+/-- Counting at most one per tick is bounded by counting all insertions and deletions. -/
+theorem active_ticks_le_edits {Ω : Type u} {N : Nat} (history : TemporalEditHistory Ω N) (a b : Nat) :
+    activeTickCount history a b ≤ tickWindowSum history.insertions a b + tickWindowSum history.deletions a b := by
+  rw [← tickWindowSum_add]
+  exact tickWindowSum_mono (fun t => positiveTick_le (history.insertions t + history.deletions t)) a b
+
+-- The active-tick bound retains the final edge count before weakening to ledger growth.
+/-- Balance removes total deletions, leaving the start count and twice the number of insertions. -/
+theorem active_tick_bound {Ω : Type u} {N : Nat} (history : TemporalEditHistory Ω N)
+    {a b : Nat} (ordered : a ≤ b) :
+    (activeTickCount history a b + edgeCount (history.adjacency b) ≤
+      edgeCount (history.adjacency a) + 2 * tickWindowSum history.insertions a b) ∧
+    (activeTickCount history a b ≤ edgeCount (history.adjacency a) +
+      2 * ((history.ledger.occurrences b).length - (history.ledger.occurrences a).length)) := by
+  have edits := active_ticks_le_edits history a b
+  have balance := edge_count_telescopes history ordered
+  have growth := insertion_total_eq_growth history ordered
+  constructor <;> omega
+
+-- The observation ledger gives a uniform bound on every finite preceding window.
+/-- The initial adjacency occupies at most one direction per pair, and growth is at most
+    the size `B` of the complete observation ledger. -/
+theorem observation_active_tick_bound {Ω : Type u} {N : Nat} (history : TemporalEditHistory Ω N)
+    {a b B : Nat} (ordered : a ≤ b) (observationSize : (history.ledger.occurrences b).length = B) :
+    activeTickCount history a b ≤ N * (N - 1) / 2 + 2 * B := by
+  have active := (active_tick_bound history ordered).2
+  have edges := (asymmetric_adjacency_edge_bound _ (history.asymmetric a)).2
+  omega
+
+end QBD.Ch01
+
+#print axioms QBD.Ch01.ledger_increments_disjoint
+#print axioms QBD.Ch01.occurrence_growth_lower_bound
+#print axioms QBD.Ch01.observation_active_tick_bound
+```
+
+**Verification Summary:**
+
+The machine-checked proofs establish that append-only ledger increments at distinct ticks are disjoint, that counted active increments yield linear ledger growth, and that edge-count balance bounds active ticks across any preceding window by the asymmetric edge cap plus twice the observation ledger size. Conditional Shannon entropy lower bounds on stochastic trajectories remain outside this combinatorial formalization. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the ledger and edit-balance claims of **Backward Accumulation** <Ref id="1.3.6" label="§1.3.6" />.
 
 ---
 
@@ -1929,6 +2616,110 @@ Two snapshots can carry the same directed edges while referring to different cre
 
 The finite count applies to the projection that retains only adjacency on the fixed vertex set. Treating the recurrence as a relation between occurrences would identify two different objects that have the same projection. The time labels of observations preserve their order even when the projection repeats. An argument about recurrence of the full state needs a state space and transition law that include the relevant active data.
 
+### 1.3.7.3 Type-Theoretic Validation via Lean 4 Core {#1.3.7.3}
+
+:::note[**Lean 4 Encoding of Finite State Recurrence via Pigeonhole Counting and Ledger Separation**]
+:::
+
+Type-theoretic certification of the adjacency recurrence and ledger separation claims established in **Finite State Recurrence** <Ref id="1.3.7" label="§1.3.7" /> proceeds via the following verification strategy:
+
+1.  **Model:** Loop-free Boolean adjacencies on a fixed finite vertex set, injective binary encodings of off-diagonal pairs, snapshot-ledger pairs, and a concrete three-tick deletion-and-reinsertion sequence represent adjacency recurrence and occurrence identity.
+2.  **Certified Claims:** The module certifies guaranteed adjacency repetition among $2^{N(N-1)}+1$ observations, separation of full snapshot-ledger pairs whenever an intervening record is appended, and the explicit three-tick example separating recurrent adjacency from ledger identity in **Finite State Recurrence** <Ref id="1.3.7.1" label="§1.3.7.1" />.
+3.  **Scope Boundary:** The vertex set cardinality is held fixed and recurrence applies strictly to the loop-free adjacency projection. Dynamical transition probabilities and variable-vertex state spaces remain outside this finite combinatorial certificate.
+
+```lean
+import QBD.Ch01.L1_3_6_BackwardAccumulation
+
+namespace QBD.Ch01
+
+universe u
+
+/-- More observations than loop-free Boolean adjacencies force a recurrent adjacency. -/
+theorem finite_state_recurrence (N : Nat)
+    (observations : Fin (2 ^ (N * (N - 1)) + 1) → LoopFreeAdjacency N) :
+    ∃ i j, i < j ∧ observations i = observations j :=
+  finite_trajectory_recurrence _ (loopFreeAdjacencyCode N)
+    (@loopFreeAdjacencyCode_injective N) observations
+
+-- A newly recorded occurrence distinguishes even snapshots with equal adjacency.
+/-- Equality of the snapshot-ledger pairs would preserve membership in their second components. -/
+theorem ledger_separates_recurrent_adjacency {Ω : Type u} {N : Nat} (earlier later : LoopFreeAdjacency N)
+    (oldLedger newLedger : List Ω) (ω : Ω) (recorded : ω ∈ newLedger) (fresh : ω ∉ oldLedger) :
+    (earlier, oldLedger) ≠ (later, newLedger) := by
+  intro equal
+  have sameLedger : oldLedger = newLedger := congrArg Prod.snd equal
+  exact fresh (sameLedger.symm ▸ recorded)
+
+/-- An insertion anywhere between two observations distinguishes their full snapshot-ledger pairs. -/
+theorem intervening_record_separates_observations {Ω : Type u} {N : Nat}
+    (history : TemporalEditHistory Ω N) {a t b : Nat} (started : a ≤ t) (finished : t < b)
+    {ω : Ω} (fresh : ω ∈ history.ledger.increments t) :
+    (history.adjacency a, history.ledger.occurrences a) ≠
+      (history.adjacency b, history.ledger.occurrences b) := by
+  have added : ω ∈ history.ledger.occurrences (t + 1) := by
+    rw [history.ledger.append_tick]
+    exact List.mem_append_right _ fresh
+  exact ledger_separates_recurrent_adjacency _ _ _ _ ω (ledger_monotone _ finished added)
+    (fun old => (ledger_increment_fresh _ t).2 ω fresh (ledger_monotone _ started old))
+
+-- An occurrence in the two-vertex deletion and reinsertion example.
+structure ThreeTickOccurrence where
+  edge : OffDiagonal 2
+  birth : Nat
+  height : Nat
+
+-- The ordered edge used for both occurrences in the example.
+def threeTickEdge : OffDiagonal 2 := ⟨0, 1, by decide⟩
+
+-- The initial occurrence, with its initial height zero.
+def threeTickInitial : ThreeTickOccurrence := ⟨threeTickEdge, 0, 0⟩
+
+-- The fresh occurrence born when the edge is reinserted at tick two.
+def threeTickRecreated : ThreeTickOccurrence := ⟨threeTickEdge, 2, 1⟩
+
+-- The active edge is absent at the middle tick and present at both endpoints.
+def threeTickAdjacency (tick : Fin 3) : LoopFreeAdjacency 2 := fun edge =>
+  if tick.val = 1 then false else decide (edge.source = threeTickEdge.source ∧ edge.target = threeTickEdge.target)
+
+-- The deletion leaves the ledger intact, and the reinsertion appends its occurrence.
+def threeTickLedger (tick : Fin 3) : List ThreeTickOccurrence :=
+  if tick.val = 2 then [threeTickInitial, threeTickRecreated] else [threeTickInitial]
+
+-- The three-tick example has recurrent adjacency and distinct cumulative ledgers.
+/-- Reinsertion restores the active pair at tick two, while the birth tick distinguishes the
+    new occurrence and its append distinguishes the endpoint snapshots with their ledgers. -/
+theorem three_tick_ledger_example :
+    (∀ edge, threeTickAdjacency 0 edge =
+      decide (edge.source = threeTickEdge.source ∧ edge.target = threeTickEdge.target)) ∧
+    (∀ edge, threeTickAdjacency 1 edge = false) ∧
+    threeTickLedger 0 = [threeTickInitial] ∧ threeTickLedger 1 = [threeTickInitial] ∧
+    threeTickLedger 2 = [threeTickInitial, threeTickRecreated] ∧ threeTickInitial ≠ threeTickRecreated ∧
+    threeTickAdjacency 0 = threeTickAdjacency 2 ∧ threeTickLedger 0 ≠ threeTickLedger 2 ∧
+    (threeTickAdjacency 0, threeTickLedger 0) ≠ (threeTickAdjacency 2, threeTickLedger 2) := by
+  have different : threeTickInitial ≠ threeTickRecreated := by
+    intro equal
+    have birth := congrArg ThreeTickOccurrence.birth equal
+    cases birth
+  have fresh : threeTickRecreated ∉ threeTickLedger 0 := by
+    simp [threeTickLedger, Ne.symm different]
+  have recorded : threeTickRecreated ∈ threeTickLedger 2 := by simp [threeTickLedger]
+  have differentLedger : threeTickLedger 0 ≠ threeTickLedger 2 := by
+    intro equal
+    exact fresh (equal.symm ▸ recorded)
+  exact ⟨fun _ => rfl, fun _ => rfl, rfl, rfl, rfl, different, rfl, differentLedger,
+    ledger_separates_recurrent_adjacency _ _ _ _ _ recorded fresh⟩
+
+end QBD.Ch01
+
+#print axioms QBD.Ch01.finite_state_recurrence
+#print axioms QBD.Ch01.intervening_record_separates_observations
+#print axioms QBD.Ch01.three_tick_ledger_example
+```
+
+**Verification Summary:**
+
+The machine-checked proofs establish that more than $2^{N(N-1)}$ observations on a fixed finite vertex set force a repeated loop-free directed adjacency, while any intervening appended record distinguishes the corresponding snapshot-ledger pairs, as demonstrated explicitly by the three-tick deletion-and-reinsertion example. Recurrence applies solely to the fixed-vertex adjacency projection and does not constrain dynamical transition laws. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the logical claims of **Finite State Recurrence** <Ref id="1.3.7" label="§1.3.7" />.
+
 ---
 
 ### 1.3.8 Lemma: Supertask Impossibility {#1.3.8}
@@ -2002,6 +2793,86 @@ Logical time enumerates the updates and does not assign an elapsed duration to t
 
 By construction, a logical tick in which neither a retained addition nor an actual deletion occurs advances the sequencer index $t_L$ while registering no active transition and contributing zero physical duration. Because the physical interval bound counts only those active ticks separated by a strictly positive minimum step duration $\tau_0$, idle ticks can accumulate arbitrarily in logical indexing without inflating elapsed physical time. The active-step bound in **Supertask Impossibility** <Ref id="1.3.8" label="§1.3.8" /> holds conditioned on each specified finite trajectory and any chosen common initial configuration.
 
+### 1.3.8.3 Type-Theoretic Validation via Lean 4 Core {#1.3.8.3}
+
+:::note[**Lean 4 Encoding of Supertask Impossibility via Ordered Step-Interval Induction**]
+:::
+
+Type-theoretic certification of the sequential step bound and exclusion of unbounded step families established in **Supertask Impossibility** <Ref id="1.3.8" label="§1.3.8" /> proceeds via the following verification strategy:
+
+1.  **Model:** Ordered, nonoverlapping natural-number step intervals bounded within a finite observation window and sharing a common positive minimum duration represent sequential physical execution.
+2.  **Certified Claims:** The module certifies the accumulated duration inequality, the integer quotient upper bound on complete steps, and the impossibility of fitting one more step than that floor bound in **Supertask Impossibility** <Ref id="1.3.8.1" label="§1.3.8.1" />.
+3.  **Scope Boundary:** Step endpoints and minimum durations are modeled in discrete natural-number duration units with a stipulated positive lower bound. Real-valued physical durations and dynamical links between logical ticks and elapsed duration remain outside this discrete Core certificate.
+
+```lean
+import QBD.Ch01.Defs
+
+namespace QBD.Ch01
+
+-- Ordered, nonoverlapping intervals with a common minimum duration.
+structure OrderedStepIntervals (A B τ m : Nat) where
+  start : Fin m → Nat
+  finish : Fin m → Nat
+  first : ∀ j, j.val = 0 → A ≤ start j
+  last : ∀ j, j.val + 1 = m → finish j ≤ B
+  order : ∀ i j, i.val + 1 = j.val → finish i ≤ start j
+  duration : ∀ j, start j + τ ≤ finish j
+
+-- All step durations fit within the available physical duration.
+/-- Each interval end is at least the observation start plus the accumulated duration floors.
+    Applying the end bound at the last interval gives the result, with zero steps vacuous. -/
+theorem supertask_duration_sum {A B τ m : Nat} (_observation : A ≤ B)
+    (steps : OrderedStepIntervals A B τ m) : m * τ ≤ B - A := by
+  have accumulated : ∀ (j : Nat) (inRange : j < m), A + (j + 1) * τ ≤ steps.finish ⟨j, inRange⟩ := by
+    intro j
+    induction j with
+    | zero =>
+      intro inRange
+      have first := steps.first ⟨0, inRange⟩ rfl
+      have duration := steps.duration ⟨0, inRange⟩
+      rw [Nat.one_mul]
+      omega
+    | succ j ih =>
+      intro inRange
+      let previous : Fin m := ⟨j, Nat.lt_trans (Nat.lt_succ_self j) inRange⟩
+      let current : Fin m := ⟨j + 1, inRange⟩
+      have earlier := ih previous.isLt
+      have gap := steps.order previous current rfl
+      have duration := steps.duration current
+      change A + (j + 1) * τ ≤ steps.finish previous at earlier
+      change A + (j + 1 + 1) * τ ≤ steps.finish current
+      rw [Nat.succ_mul]
+      omega
+  cases m with
+  | zero => simp
+  | succ m =>
+    have finish := steps.last ⟨m, Nat.lt_succ_self m⟩ rfl
+    have total := accumulated m (Nat.lt_succ_self m)
+    omega
+
+-- A positive minimum duration bounds the number of sequential steps.
+/-- Natural division takes the floor of the available duration divided by the minimum. -/
+theorem supertask_step_bound {A B τ m : Nat} (observation : A ≤ B) (positive : 0 < τ)
+    (steps : OrderedStepIntervals A B τ m) : m ≤ (B - A) / τ :=
+  (Nat.le_div_iff_mul_le positive).2 (supertask_duration_sum observation steps)
+
+-- One more than the finite step bound cannot fit.
+/-- A family with `floor ((B - A) / τ) + 1` steps would violate the duration bound. -/
+theorem supertask_impossibility {A B τ : Nat} (observation : A ≤ B) (positive : 0 < τ) :
+    OrderedStepIntervals A B τ ((B - A) / τ + 1) → False := by
+  intro steps
+  exact (Nat.not_succ_le_self _) (supertask_step_bound observation positive steps)
+
+end QBD.Ch01
+
+#print axioms QBD.Ch01.supertask_step_bound
+#print axioms QBD.Ch01.supertask_impossibility
+```
+
+**Verification Summary:**
+
+The machine-checked proofs confirm that sequential nonoverlapping intervals with a positive minimum duration fit at most the integer floor of the observation window divided by that minimum, excluding any family exceeding that bound. The formalization uses natural-number duration units and treats the positive duration floor as an explicit premise. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the discrete execution bounds of **Supertask Impossibility** <Ref id="1.3.8" label="§1.3.8" />.
+
 ---
 
 ### 1.3.9 Lemma: Finite Capacity of History Encodings {#1.3.9}
@@ -2051,16 +2922,414 @@ A comb branches at each counted point but keeps only one continuing branch. Its 
 
 Injectivity expresses the requirement that different histories in the selected family be recoverable from distinct present states. The counting bound uses that requirement together with the size of the codomain. It measures branch depth in the specified family. Applying it to logical elapsed time requires a relation between branch depth and the ticks of the histories under consideration. Distinct termination records must survive until the specified observation for the comb estimate to apply.
 
+### 1.3.9.3 Type-Theoretic Validation via Lean 4 Core {#1.3.9.3}
+
+:::note[**Lean 4 Encoding of Finite History Capacity via Comb Traces and Binary Prefix Trees**]
+:::
+
+Type-theoretic certification of the comb and binary-tree capacity bounds established in **Finite Capacity of History Encodings** <Ref id="1.3.9" label="§1.3.9" /> proceeds via the following verification strategy:
+
+1.  **Model:** Boolean comb traces indexed by stop position, finite continuing-prefix trees with two distinct children per parent, and injective mappings into a finite state space represent distinguishable history families.
+2.  **Certified Claims:** The module certifies pairwise distinctness of retained comb traces, exponential level growth of continuing binary prefix trees, and both the linear comb bound and logarithmic binary depth bound in **Finite Capacity of History Encodings** <Ref id="1.3.9.1" label="§1.3.9.1" />.
+3.  **Scope Boundary:** Injectivity of the present-state encoding and retention of the specified comb or binary branch alternatives are supplied as explicit premises. Relating branch depth to elapsed logical ticks requires separate dynamical assumptions outside this combinatorial certificate.
+
+```lean
+import QBD.Ch01.Defs
+
+namespace QBD.Ch01
+
+-- A comb trace continues at branch `j` exactly when `j` precedes its stop index.
+def combTrace {K : Nat} (stop : Fin (K + 1)) : Fin K → Bool :=
+  fun branch => decide (branch.val < stop.val)
+
+-- A retained comb history is a trace of one of the possible stop indices.
+def CombHistory (K : Nat) := {trace : Fin K → Bool // ∃ stop : Fin (K + 1), trace = combTrace stop}
+
+-- The `K` stops and the final continuing trace are pairwise distinct.
+/-- At the earlier of two distinct stop indices, that trace terminates and the other continues. -/
+theorem comb_traces_distinct {K : Nat} {i j : Fin (K + 1)} (equal : combTrace i = combTrace j) : i = j := by
+  have disagree {p q : Fin (K + 1)} (before : p.val < q.val) (same : combTrace p = combTrace q) : False := by
+    let branch : Fin K := ⟨p.val, by have bound := q.isLt; omega⟩
+    have atBranch := congrFun same branch
+    change decide (p.val < p.val) = decide (p.val < q.val) at atBranch
+    simp [before] at atBranch
+  rcases Nat.lt_trichotomy i.val j.val with before | same | after
+  · exact False.elim (disagree before equal)
+  · exact Fin.ext same
+  · exact False.elim (disagree after equal.symm)
+
+-- Encoding every retained comb trace requires at least `K + 1` states.
+/-- Compose the distinct stop traces with the encoding, then apply finite capacity. -/
+theorem comb_history_capacity {K M : Nat} (encode : CombHistory K → Fin M)
+    (injective : ∀ ⦃i j⦄, encode i = encode j → i = j) : K + 1 ≤ M ∧ K ≤ M - 1 := by
+  let history (stop : Fin (K + 1)) : CombHistory K := ⟨combTrace stop, ⟨stop, rfl⟩⟩
+  have states := injective_history_capacity (fun s => encode (history s)) (by
+    intro i j equal
+    exact comb_traces_distinct (congrArg Subtype.val (injective equal)))
+  exact ⟨states, by omega⟩
+
+-- Finite levels of a continuing-prefix tree with two selected children per parent.
+structure BinaryPrefixTree (K : Nat) where
+  levelSize : Nat → Nat
+  root : levelSize 0 = 1
+  parent : ∀ j, j < K → Fin (levelSize (j + 1)) → Fin (levelSize j)
+  children : ∀ j, j < K → Fin (levelSize j) → Fin 2 → Fin (levelSize (j + 1))
+  parent_of_child : ∀ j (within : j < K) p b, parent j within (children j within p b) = p
+  distinct_children : ∀ j (within : j < K) p {a b},
+    children j within p a = children j within p b → a = b
+
+-- Distinct parents and branch choices contribute distinct children.
+/-- The parent map recovers the parent index, and within that parent the two children differ. -/
+theorem binary_prefix_level_doubles {K : Nat} (tree : BinaryPrefixTree K) {j : Nat} (within : j < K) :
+    2 * tree.levelSize j ≤ tree.levelSize (j + 1) := by
+  let parentIndex (i : Fin (2 * tree.levelSize j)) : Fin (tree.levelSize j) :=
+    ⟨i.val / 2, by have bound := i.isLt; omega⟩
+  let branch (i : Fin (2 * tree.levelSize j)) : Fin 2 := ⟨i.val % 2, by omega⟩
+  refine injective_history_capacity (fun i => tree.children j within (parentIndex i) (branch i)) ?_
+  intro i l equal
+  have sameParent := congrArg (tree.parent j within) equal
+  rw [tree.parent_of_child, tree.parent_of_child] at sameParent
+  have sameBranch : branch i = branch l := by
+    rw [sameParent] at equal
+    exact tree.distinct_children j within (parentIndex l) equal
+  have rows : i.val / 2 = l.val / 2 := congrArg Fin.val sameParent
+  have columns : i.val % 2 = l.val % 2 := congrArg Fin.val sameBranch
+  exact Fin.ext (by omega)
+
+-- Every level up to the depth has at least the corresponding power of two prefixes.
+/-- Start with one root and multiply the lower bound by two at each continuing level. -/
+theorem binary_prefix_level_bound {K : Nat} (tree : BinaryPrefixTree K) {j : Nat} (within : j ≤ K) :
+    2 ^ j ≤ tree.levelSize j := by
+  induction j with
+  | zero => rw [tree.root]; exact Nat.le_refl _
+  | succ j ih =>
+    rw [Nat.pow_succ, Nat.mul_comm (2 ^ j)]
+    exact Nat.le_trans (Nat.mul_le_mul_left 2 (ih (Nat.le_of_succ_le within)))
+      (binary_prefix_level_doubles tree (Nat.lt_of_succ_le within))
+
+-- Encoding all depth-`K` prefixes requires at least `2 ^ K` states.
+/-- Depth growth and injective capacity give the power bound, hence the floor-logarithm bound. -/
+theorem binary_history_capacity {K M : Nat} (tree : BinaryPrefixTree K)
+    (encode : Fin (tree.levelSize K) → Fin M)
+    (injective : ∀ ⦃i j⦄, encode i = encode j → i = j) :
+    2 ^ K ≤ M ∧ (1 ≤ M → K ≤ Nat.log2 M) := by
+  have states := Nat.le_trans (binary_prefix_level_bound tree (Nat.le_refl K))
+    (injective_history_capacity encode injective)
+  exact ⟨states, fun positive => (Nat.le_log2 (Nat.ne_of_gt positive)).2 states⟩
+
+end QBD.Ch01
+
+#print axioms QBD.Ch01.comb_history_capacity
+#print axioms QBD.Ch01.binary_history_capacity
+```
+
+**Verification Summary:**
+
+The machine-checked proofs establish that encoding all retained comb traces requires at least $K + 1$ states and that encoding all depth-$K$ prefixes of a continuing binary tree requires at least $2^K$ states, yielding the corresponding linear and logarithmic depth bounds. Relating branch depth to logical time and verifying retention of termination records remain outside this finite counting module. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the branching capacity claims of **Finite Capacity of History Encodings** <Ref id="1.3.9" label="§1.3.9" />.
+
 ---
 
-### 1.3.10 Proof: Temporal Finitude {#1.3.10}
+### 1.3.10 Lemma: Departure After an Infinite Hold {#1.3.10}
+
+:::info[**Exclusion of Positive Probability for Departure from an Infinite Hold**]
+:::
+
+Let $(X_t)_{t\in\mathbb Z}$ be a time-homogeneous Markov chain on a countable state space.
+Then the probability of a departure from a state occupied at every preceding tick is zero.
+
+### 1.3.10.1 Proof: Departure After an Infinite Hold {#1.3.10.1}
+
+:::tip[**Exclusion of Departure via Geometric Holding Probabilities**]
+:::
+
+**I. Probability of a Finite Hold and Departure**
+
+Let $S$ denote the countable state space and let $K$ denote the one-step transition kernel (**Departure After an Infinite Hold** <Ref id="1.3.10" label="§1.3.10" />). Let $x$ denote an arbitrary state in $S$, and let $s$ denote an arbitrary integer serving as the last holding tick. The next tick is $s+1$ under unit-step indexing (**Global Logical Time** <Ref id="1.3.3" label="§1.3.3" />). Let $p$ denote the probability $K(x,x)\in[0,1]$.
+
+Let $m$ denote a positive integer. For $0\le j\le m+1$, define $B_{m,j}$ as the event that each listed state equals $x$.
+
+$$
+B_{m,j}=\bigcap_{i=0}^{j}\{X_{s-m+i}=x\},
+\qquad 0\le j\le m+1.
+$$
+
+For $0\le j\le m$, let $t$ denote $s-m+j$. The intersection through index $j+1$ yields
+
+$$
+B_{m,j+1}=B_{m,j}\cap\{X_{t+1}=x\}.
+$$
+
+If $\Pr(B_{m,j})>0$, the inclusion $B_{m,j}\subseteq\{X_t=x\}$ implies $\Pr(X_t=x)>0$. Conditioning on $B_{m,j}$ specifies the successive states from $s-m$ through $t$. The reduction to conditioning on $X_t=x$ follows from the Markov property. Time homogeneity implies that the resulting conditional probability is $K(x,x)$. The successive equalities are
+
+$$
+\begin{aligned}
+\Pr(B_{m,j+1})
+&=\Pr(B_{m,j})\Pr(X_{t+1}=x\mid B_{m,j})\\
+&=\Pr(B_{m,j})\Pr(X_{t+1}=x\mid X_t=x)\\
+&=\Pr(B_{m,j})K(x,x)\\
+&=p\Pr(B_{m,j}).
+\end{aligned}
+$$
+
+If $\Pr(B_{m,j})=0$, the inclusion $B_{m,j+1}\subseteq B_{m,j}$ implies $\Pr(B_{m,j+1})=0=p\Pr(B_{m,j})$. The two cases establish the recurrence for every $0\le j\le m$.
+
+At $j=0$, the one-term intersection $B_{m,0}=\{X_{s-m}=x\}$ and the convention $p^0=1$ yield $\Pr(B_{m,0})=\Pr(X_{s-m}=x)p^0$. For $0\le j\le m$, the recurrence and the induction hypothesis $\Pr(B_{m,j})=\Pr(X_{s-m}=x)p^j$ yield
+
+$$
+\Pr(B_{m,j+1})
+=p\Pr(B_{m,j})
+=p\Pr(X_{s-m}=x)p^j
+=\Pr(X_{s-m}=x)p^{j+1}.
+$$
+
+In particular, $B_{m,m}$ records a hold through tick $s$, and $B_{m,m+1}=B_{m,m}\cap\{X_{s+1}=x\}$ records a hold through the next tick as well. Define $C_m$ as the event of a finite hold followed by departure, namely $B_{m,m}\setminus B_{m,m+1}$. The disjoint decomposition of $B_{m,m}$ into $C_m$ and $B_{m,m+1}$ and the two induction values yield
+
+$$
+\begin{aligned}
+\Pr(C_m)
+&=\Pr(B_{m,m})-\Pr(B_{m,m+1})\\
+&=\Pr(X_{s-m}=x)p^m-\Pr(X_{s-m}=x)p^{m+1}\\
+&=\Pr(X_{s-m}=x)p^m(1-p)\\
+&\le p^m(1-p).
+\end{aligned}
+$$
+
+**II. Probability of an Infinite Hold for a Fixed State and Tick**
+
+Define $A_{x,s}$ as the event that the chain occupies $x$ through every tick up to $s$ and departs at $s+1$.
+
+$$
+A_{x,s}=\{X_{s+1}\ne x\}\cap\bigcap_{t\le s}\{X_t=x\}.
+$$
+
+The intersection is countable. For every $m\ge1$, the conditions defining $A_{x,s}$ include all $m+1$ holding conditions in $B_{m,m}$ and the departure condition at $s+1$. These conditions imply $A_{x,s}\subseteq C_m$. Consequently $\Pr(A_{x,s})$ is bounded by $\Pr(C_m)$ in the chain
+
+$$
+0\le\Pr(A_{x,s})\le\Pr(C_m)\le p^m(1-p).
+$$
+
+For $p=0$ and $m\ge1$, the factor $p^m$ is zero. For $p=1$, the factor $1-p$ is zero. The zero upper bound in each case implies $\Pr(A_{x,s})=0$.
+
+For $0<p<1$, define $\delta$ as $(1-p)/p$. Then $\delta>0$ and $1+\delta=(p+1-p)/p=1/p$. The binomial expansion yields
+
+$$
+(1+\delta)^m
+=1+m\delta+\sum_{k=2}^{m}\binom{m}{k}\delta^k
+\ge 1+m\delta ,
+$$
+
+with the sum empty at $m=1$. Taking reciprocals of the positive lower bound yields
+
+$$
+0\le\Pr(A_{x,s})
+\le (1-p)p^m
+=\frac{1-p}{(1+\delta)^m}
+\le\frac{1-p}{1+m\delta}.
+$$
+
+For any $\varepsilon>0$, the choice of an integer $m>(1-p)/(\varepsilon\delta)$ implies $1+m\delta>(1-p)/\varepsilon$. Dividing $1-p$ by this positive denominator yields a bound strictly less than $\varepsilon$. If $\Pr(A_{x,s})$ were positive, $\varepsilon=\Pr(A_{x,s})$ would imply $\Pr(A_{x,s})<\Pr(A_{x,s})$. This contradiction establishes $\Pr(A_{x,s})=0$ also for $0<p<1$.
+
+**III. Exhaustion by Finite Sets of States and Ticks**
+
+Let $i$ denote an injection from $S$ into $\mathbb N_0$. Its existence follows from countability of $S$. For $n\in\mathbb N_0$, define $F_n$ as the set of pairs satisfying both index bounds and define $U_n$ as the union of the corresponding events.
+
+$$
+F_n=\{(x,s)\in S\times\mathbb Z:i(x)\le n,\ |s|\le n\},
+\qquad U_n=\bigcup_{(x,s)\in F_n}A_{x,s}.
+$$
+
+The index condition selects at most $n+1$ states, and the ticks are among $-n,-n+1,\ldots,n$, a list of $2n+1$ integers. The number of pairs in $F_n$ is bounded by the product $(n+1)(2n+1)$. Finite subadditivity and the fixed-pair result yield
+
+$$
+0\le\Pr(U_n)
+\le\sum_{(x,s)\in F_n}\Pr(A_{x,s})
+=\sum_{(x,s)\in F_n}0
+=0.
+$$
+
+The sets $F_n$ are increasing. For any pair $(x,s)$, the integer $n=\max\{i(x),|s|\}$ satisfies both membership conditions, which implies $(x,s)\in F_n$. This establishes that every pair appears in the exhaustion.
+
+**IV. Probability of Departure at an Arbitrary Tick**
+
+Let $A$ denote the event of departure from a state held at every preceding tick. Every outcome in $A$ specifies a holding state $x$ and a last holding tick $s$, which implies membership in $A_{x,s}$ and in some $U_n$. Conversely, every outcome in a $U_n$ belongs to an $A_{x,s}$ and satisfies the defining conditions of $A$. The two inclusions establish $A=\bigcup_{n\ge0} U_n$.
+
+Define $D_0$ as $U_0$ and, for $n\ge1$, define $D_n$ as $U_n\setminus U_{n-1}$. For $j<n$, the inclusion $D_j\subseteq U_j\subseteq U_{n-1}$ implies $D_j\cap D_n=\varnothing$. Every outcome in some $U_n$ belongs to $D_j$ at its least such index $j$, and every $D_n$ lies in $U_n$. These inclusions and the pairwise disjointness establish that $A$ is the disjoint union of the $D_n$. The inequalities $0\le\Pr(D_n)\le\Pr(U_n)=0$ imply $\Pr(D_n)=0$ for each $n$. Countable additivity yields
+
+$$
+\Pr(A)=\sum_{n=0}^{\infty}\Pr(D_n)=\sum_{n=0}^{\infty}0=0.
+$$
+
+Q.E.D.
+
+### 1.3.10.2 Commentary: Autonomous Activity and Idle Time {#1.3.10.2}
+
+:::info[**Constraints on the Onset of Activity from Time-Homogeneous Evolution**]
+:::
+
+An idle tick can advance the logical index while leaving the state that supplies the next transition law unchanged. Under a time-homogeneous transition law, a state that admits departure carries the same departure probability at each successive visit. Even a very small departure probability gives a geometrically decaying weight to a long idle stretch. The opposite case is an absorbing state, which can persist indefinitely and supplies no departure mechanism under that transition law (**Departure After an Infinite Hold** <Ref id="1.3.10" label="§1.3.10" />).
+
+The finite creation ledger is an independent premise in the application to temporal finitude. A finite snapshot provides a bound on the edges present at one tick, while repeated recreation of an edge can enlarge the ledger indefinitely. The ledger premise limits the total activity in the past, and time homogeneity then excludes a departure from the resulting indefinitely idle stretch. An externally scheduled change of the transition law would alter the holding probabilities used in that argument.
+
+### 1.3.10.3 Type-Theoretic Validation via Lean 4 and Mathlib {#1.3.10.3}
+
+:::note[**Lean 4 Encoding of Departure After an Infinite Hold via Measure-Theoretic Geometric Decay**]
+:::
+
+Type-theoretic certification of the zero-probability departure result established in **Departure After an Infinite Hold** <Ref id="1.3.10" label="§1.3.10" /> proceeds via the following verification strategy:
+
+1.  **Model:** A probability space with a two-sided integer-indexed process on a countable state space, holding-event intersections, a time-homogeneous holding recurrence, and countable unions over states and ticks represent infinite holds and departures.
+2.  **Certified Claims:** The module certifies the geometric holding law, the finite-hold departure probability bound, fixed-state and fixed-tick nullity, and countable-union nullity of departure from any infinite hold in **Departure After an Infinite Hold** <Ref id="1.3.10.1" label="§1.3.10.1" />.
+3.  **Scope Boundary:** The probability proof starts from the stated time-homogeneous holding recurrence on a countable state space. External schedule changes that violate time homogeneity remain outside this measure-theoretic certificate.
+
+```lean
+import Mathlib.MeasureTheory.Measure.Typeclasses.Probability
+import Mathlib.MeasureTheory.Measure.Real
+import Mathlib.Analysis.SpecificLimits.Basic
+
+open MeasureTheory Filter Set
+open scoped ENNReal Topology
+
+namespace QBDMathlib.Ch01
+
+variable {Ω S : Type*}
+
+/-- The first `j + 1` observations in the window starting at `s - m`. -/
+def holdPrefix (X : ℤ → Ω → S) (x : S) (s : ℤ) (m j : ℕ) : Set Ω :=
+  ⋂ i : Fin (j + 1), {ω | X (s - (m : ℤ) + (i.val : ℤ)) ω = x}
+
+def finiteHoldDeparture (X : ℤ → Ω → S) (x : S) (s : ℤ) (m : ℕ) : Set Ω :=
+  holdPrefix X x s m m \ holdPrefix X x s m (m + 1)
+
+def infiniteHoldDeparture (X : ℤ → Ω → S) (x : S) (s : ℤ) : Set Ω :=
+  {ω | (∀ t ≤ s, X t ω = x) ∧ X (s + 1) ω ≠ x}
+
+def someInfiniteHoldDeparture (X : ℤ → Ω → S) : Set Ω :=
+  {ω | ∃ x s, ω ∈ infiniteHoldDeparture X x s}
+
+variable [MeasurableSpace Ω]
+
+/-- The time-homogeneous Markov holding law on the finite prefixes, including null prefixes. -/
+def HoldingRecurrence (μ : Measure Ω) (X : ℤ → Ω → S) (p : S → ℝ) : Prop :=
+  ∀ x s m j, j ≤ m →
+    μ (holdPrefix X x s m (j + 1)) = ENNReal.ofReal (p x) * μ (holdPrefix X x s m j)
+
+theorem holdPrefix_measure (μ : Measure Ω) {X : ℤ → Ω → S} {p : S → ℝ}
+    (law : HoldingRecurrence μ X p) (x : S) (s : ℤ) (m j : ℕ) (bound : j ≤ m + 1) :
+    μ (holdPrefix X x s m j) = ENNReal.ofReal (p x) ^ j * μ (holdPrefix X x s m 0) := by
+  induction j with
+  | zero => simp
+  | succ j ih =>
+    rw [law x s m j (Nat.le_of_succ_le_succ bound), ih (Nat.le_of_succ_le bound), pow_succ']
+    rw [mul_assoc]
+
+omit [MeasurableSpace Ω] in
+private theorem holdPrefix_succ_subset (X : ℤ → Ω → S) (x : S) (s : ℤ) (m j : ℕ) :
+    holdPrefix X x s m (j + 1) ⊆ holdPrefix X x s m j := by
+  intro ω member
+  refine Set.mem_iInter.mpr fun i => ?_
+  exact Set.mem_iInter.mp member i.castSucc
+
+omit [MeasurableSpace Ω] in
+private theorem infinite_subset_finite (X : ℤ → Ω → S) (x : S) (s : ℤ) (m : ℕ) :
+    infiniteHoldDeparture X x s ⊆ finiteHoldDeparture X x s m := by
+  rintro ω ⟨held, departed⟩
+  constructor
+  · refine Set.mem_iInter.mpr fun i => ?_
+    change X (s - (m : ℤ) + (i.val : ℤ)) ω = x
+    have hi := i.isLt
+    exact held _ (by omega)
+  · intro member
+    have last := Set.mem_iInter.mp member (Fin.last (m + 1))
+    change X (s - (m : ℤ) + ((m + 1 : ℕ) : ℤ)) ω = x at last
+    have tick : s - (m : ℤ) + ((m + 1 : ℕ) : ℤ) = s + 1 := by omega
+    exact departed (by simpa only [tick] using last)
+
+variable [MeasurableSpace S] [MeasurableSingletonClass S]
+
+theorem finite_hold_departure_measure_le (μ : Measure Ω) [IsProbabilityMeasure μ]
+    {X : ℤ → Ω → S} (measurableX : ∀ t, Measurable (X t)) {p : S → ℝ}
+    (law : HoldingRecurrence μ X p) (x : S) (s : ℤ) (m : ℕ) (p₀ : 0 ≤ p x) (p₁ : p x ≤ 1) :
+    μ (finiteHoldDeparture X x s m) ≤ ENNReal.ofReal (p x ^ m * (1 - p x)) := by
+  have prefixMeasurable (j : ℕ) : MeasurableSet (holdPrefix X x s m j) :=
+    MeasurableSet.iInter fun i => (measurableSet_singleton x).preimage (measurableX _)
+  have prefixReal (j : ℕ) (hj : j ≤ m + 1) :
+      μ.real (holdPrefix X x s m j) = (p x) ^ j * μ.real (holdPrefix X x s m 0) := by
+    simpa [measureReal_def, ENNReal.toReal_mul, ENNReal.toReal_pow, ENNReal.toReal_ofReal p₀] using
+      congrArg ENNReal.toReal (holdPrefix_measure μ law x s m j hj)
+  have nonneg : 0 ≤ p x ^ m * (1 - p x) := mul_nonneg (pow_nonneg p₀ _) (sub_nonneg.mpr p₁)
+  apply (ENNReal.le_ofReal_iff_toReal_le (measure_ne_top μ _) nonneg).2
+  change μ.real (finiteHoldDeparture X x s m) ≤ _
+  rw [finiteHoldDeparture, measureReal_sdiff (holdPrefix_succ_subset X x s m m) (prefixMeasurable _),
+    prefixReal m (Nat.le_succ _), prefixReal (m + 1) le_rfl]
+  calc
+    _ = (p x ^ m * (1 - p x)) * μ.real (holdPrefix X x s m 0) := by rw [pow_succ]; ring
+    _ ≤ _ := mul_le_of_le_one_right nonneg measureReal_le_one
+
+theorem infinite_hold_departure_at_null (μ : Measure Ω) [IsProbabilityMeasure μ]
+    {X : ℤ → Ω → S} (measurableX : ∀ t, Measurable (X t)) {p : S → ℝ}
+    (law : HoldingRecurrence μ X p) (x : S) (s : ℤ) (p₀ : 0 ≤ p x) (p₁ : p x ≤ 1) :
+    μ (infiniteHoldDeparture X x s) = 0 := by
+  have bounded (m : ℕ) :
+      μ (infiniteHoldDeparture X x s) ≤ ENNReal.ofReal (p x ^ m * (1 - p x)) :=
+    (measure_mono (infinite_subset_finite X x s m)).trans
+      (finite_hold_departure_measure_le μ measurableX law x s m p₀ p₁)
+  rcases eq_or_lt_of_le p₀ with zero | positive
+  · exact nonpos_iff_eq_zero.mp (by simpa [← zero] using bounded 1)
+  rcases eq_or_lt_of_le p₁ with one | subunit
+  · exact nonpos_iff_eq_zero.mp (by simpa [one] using bounded 0)
+  have decay : Tendsto (fun m : ℕ => p x ^ m * (1 - p x)) atTop (𝓝 0) := by
+    simpa only [zero_mul] using (tendsto_pow_atTop_nhds_zero_of_lt_one positive.le subunit).mul_const (1 - p x)
+  have decayMeasure : Tendsto (fun m : ℕ => ENNReal.ofReal (p x ^ m * (1 - p x))) atTop (𝓝 0) := by
+    simpa only [Function.comp_def, ENNReal.ofReal_zero] using
+      (ENNReal.continuous_ofReal.tendsto 0).comp decay
+  exact nonpos_iff_eq_zero.mp (ge_of_tendsto decayMeasure (Eventually.of_forall bounded))
+
+/-- A countable union over states and departure ticks exhausts the event. -/
+theorem departure_after_infinite_hold [Countable S] (μ : Measure Ω) [IsProbabilityMeasure μ]
+    {X : ℤ → Ω → S} (measurableX : ∀ t, Measurable (X t)) {p : S → ℝ}
+    (law : HoldingRecurrence μ X p) (pBounds : ∀ x, 0 ≤ p x ∧ p x ≤ 1) :
+    μ (someInfiniteHoldDeparture X) = 0 := by
+  have exhaust : someInfiniteHoldDeparture X = ⋃ xs : S × ℤ, infiniteHoldDeparture X xs.1 xs.2 := by
+    ext ω
+    simp only [someInfiniteHoldDeparture, Set.mem_ofPred_eq, Set.mem_iUnion, Prod.exists]
+  rw [exhaust]
+  exact measure_iUnion_null fun ⟨x, s⟩ =>
+    infinite_hold_departure_at_null μ measurableX law x s (pBounds x).1 (pBounds x).2
+
+end QBDMathlib.Ch01
+
+#print axioms QBDMathlib.Ch01.holdPrefix_measure
+#print axioms QBDMathlib.Ch01.finite_hold_departure_measure_le
+#print axioms QBDMathlib.Ch01.infinite_hold_departure_at_null
+#print axioms QBDMathlib.Ch01.departure_after_infinite_hold
+```
+
+**Verification Summary:**
+
+The machine-checked proofs establish the geometric holding recurrence, prove that finite-hold departure probabilities vanish asymptotically for every state and tick, and apply countable subadditivity to certify measure zero for departure after any infinite hold. Time-inhomogeneous transition laws remain outside this formalization. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying the measure-theoretic claims of **Departure After an Infinite Hold** <Ref id="1.3.10" label="§1.3.10" />.
+
+---
+
+### 1.3.11 Proof: Temporal Finitude {#1.3.11}
  
 :::tip[**Temporal Finitude via Assembly of Conditional History Bounds**]
 :::
 
 **I. Identification of the Count**
 
-A finite choice list has bounded conditional entropy (**Finite Information Substrate** <Ref id="1.3.5" label="§1.3.5" />). A new creation grows the occurrence set (**Backward Accumulation** <Ref id="1.3.6" label="§1.3.6" />). A repeated adjacency can occur at distinct snapshots (**Finite State Recurrence** <Ref id="1.3.7" label="§1.3.7" />). The encoding premise applies to the specified histories.
+Let $\mathcal H$ denote the histories distinguished at observation and $\mathcal S$ the possible present states. The injective encoding $f:\mathcal H\to\mathcal S$ implies
+
+$$
+|\mathcal H|=|f(\mathcal H)|\le|\mathcal S|=M_{\mathrm{st}}.
+$$
+
+For one-tick extensions of a fixed past, let $\mathcal H_1\subseteq\mathcal H$ denote the distinct extensions from the frozen snapshot $g$. Under the trial hypotheses of **Finite Information Substrate** <Ref id="1.3.5" label="§1.3.5" />, each trial list in $S_g$ determines one extension and $|S_g|\le 2^{A_t+2C_t}$. Thus
+
+$$
+|\mathcal H_1|\le \min\{M_{\mathrm{st}},\,2^{A_t+2C_t}\}.
+$$
+
+Under the hypotheses of **Finite State Recurrence** <Ref id="1.3.7" label="§1.3.7" />, let $i<j$ index a pair with $E_i=E_j$. If a record is added between these observations, then $\mathcal E_i\ne\mathcal E_j$. For histories distinguished by their occurrence sets, equality of their adjacency images therefore precludes an injective encoding by adjacency alone.
 
 **II. Branch Depth**
 
@@ -2073,7 +3342,9 @@ $$
 
 If unbounded candidate past length forces unbounded $K$, the uniform bound on $K$ excludes unbounded candidate past length.
 
-The active-tick case uses the occurrence bound in **Backward Accumulation** <Ref id="1.3.6" label="§1.3.6" />. On a fixed $N$-vertex set with an asymmetric irreflexive adjacency, each unordered pair carries at most one edge. If the existing information premise bounds the number of recoverable creation records at observation by $B$, then every preceding finite interval ending at that observation satisfies
+In the active-tick case, assume a two-sided time-homogeneous Markov chain of snapshots $G_t=(V,E_t,H_t)$ on fixed finite $V$ with irreflexive asymmetric adjacency, natural-number edge labels, insertions of absent pairs, deletions of present pairs, unchanged labels on surviving edges, and a complete append-only ledger recording exactly one fresh occurrence per insertion.
+
+The active-tick case uses the occurrence bound in **Backward Accumulation** <Ref id="1.3.6" label="§1.3.6" />. On a fixed $N$-vertex set with an asymmetric irreflexive adjacency, each unordered pair carries at most one edge. On a realization with a finite complete observation ledger of size $B$, the ledger at the start of any preceding finite interval is a subset of the observation ledger. Thus every preceding finite interval ending at that observation satisfies
 
 $$
 M_{\mathrm{act}}
@@ -2081,7 +3352,22 @@ M_{\mathrm{act}}
 \le \binom N2+2B .
 $$
 
-An unbounded sequence of past active ticks would contain a finite segment with more than $\binom N2+2B$ active ticks, contradicting the same bound on that segment.
+If the prior history contained more than $\binom N2+2B$ active ticks, a finite interval beginning at the earliest of any $\binom N2+2B+1$ of them and ending at observation would violate the bound. Thus the set of prior active ticks is finite. If it is nonempty, let $s$ denote its least tick.
+
+For tick $t$, let $P_t$ denote the inserted pairs and $Q_t$ the deleted pairs. The edit hypotheses imply
+
+$$
+Q_t\subseteq E_t,\qquad P_t\cap E_t=\varnothing,\qquad
+E_{t+1}=(E_t\setminus Q_t)\cup P_t.
+$$
+
+For every $t<s$, $P_t=Q_t=\varnothing$ implies $E_{t+1}=E_t$. The fixed vertex set and unchanged surviving labels establish $G_{t+1}=G_t$. Chaining the equalities from $t$ up to $s$ gives $G_t=G_s$ for every $t\le s$. On tick $s$, the update and disjointness conditions give
+
+$$
+E_s\setminus E_{s+1}=Q_s,\qquad E_{s+1}\setminus E_s=P_s.
+$$
+
+At least one of $P_s,Q_s$ is nonempty, so $E_{s+1}\ne E_s$ and hence $G_{s+1}\ne G_s$. There are finitely many possible edge sets on the fixed vertex set, and the height assignments for each edge set form a finite product of countable sets. The snapshot state space is therefore countable. The event of a finite complete ledger and a nonempty active past is contained in the event of departure after an infinite hold for this time-homogeneous chain. Its probability is zero (**Departure After an Infinite Hold** <Ref id="1.3.10" label="§1.3.10" />).
 
 **III. Physical Execution**
 
@@ -2093,14 +3379,14 @@ $$
 
 Q.E.D.
 
-### 1.3.10.1 Example: Grim Reaper Paradox {#1.3.10.1}
+### 1.3.11.1 Example: Grim Reaper Paradox {#1.3.11.1}
 
 :::info[**Accumulating Execution Times in the Grim Reaper Example**]
 :::
 
 **I. The Schedule**
 
-Fred is alive at noon. Reaper $R_n$ is assigned the time $t_n=2^{1-n}$ hours after noon and acts exactly when Fred is alive immediately before that time. Once Fred dies he stays dead. The first two assignments are $t_1=1$ and $t_2=1/2$. Consecutive assignments obey
+The Grim Reaper setup adapts Benardete's paradoxes of infinity <Cite id="A.14" label="(Benardete, 1964)" />. Fred is alive at noon. Reaper $R_n$ is assigned the time $t_n=2^{1-n}$ hours after noon and acts exactly when Fred is alive immediately before that time. Once Fred dies he stays dead. The first two assignments are $t_1=1$ and $t_2=1/2$. Consecutive assignments obey
 
 $$
 t_{n+1}=\tfrac12t_n,\qquad
@@ -2127,18 +3413,18 @@ $$
 
 This contradicts $K_{n+1}=0$. The two cases exhaust the possible histories. The diagnosis concerns the incompatibility of this accumulation schedule with the specified causal action rule. The intervals $t_n-t_{n+1}=2^{-n}$ tend to zero, illustrating the role of a positive minimum duration in **Supertask Impossibility** <Ref id="1.3.8" label="§1.3.8" />.
 
-### 1.3.10.2 Diagram: Grim Reaper Paradox {#1.3.10.2}
+### 1.3.11.2 Diagram: Grim Reaper Paradox {#1.3.11.2}
 
 :::note[**Visualization of Asymptotic Convergence through the Grim Reaper Paradox**]
 :::
 
 ```text
 ┌───────────────────────────────────────────────────────────────────────┐
-│              THE PARADOX OF THE INFINITE PAST (Grim Reaper)           │
+│                    THE GRIM REAPER PARADOX                            │
 └───────────────────────────────────────────────────────────────────────┘
 
    The Scenario: An infinite line of Reapers.
-   If you survive Reaper n, Reaper n-1 kills you.
+   Each reaper acts exactly when Fred is alive immediately before its time.
 
    Time:   12:00                                                   1:00
    Range:    [-------------------------------------------------------]
@@ -2150,16 +3436,82 @@ This contradicts $K_{n+1}=0$. The two cases exhaust the possible histories. The 
    Trigger:  (...)  12:07   12:15       12:30                   1:00
 
    THE LOGICAL CRASH:
-   1. You are dead at 1:01. (R1 ensures it).
-   2. Who killed you?
-      - Was it R1? No, you were dead before 1:00 (R2 killed you).
-      - Was it R2? No, you were dead before 12:30 (R3 killed you).
-      - Was it R(n)? No, R(n+1) killed you first.
+   1. If no reaper acts, Fred is alive when R(1) is due, so R(1) acts.
+   2. If R(n) acts, no reaper has acted earlier, so Fred is alive
+      when R(n+1) is due. The rule requires R(n+1) to act earlier.
 
    CONCLUSION:
-   Effect (Death) exists without a Cause (Killer).
-   Therefore: Infinite causal regress is impossible.
+   The specified schedule and action rule admit no consistent history.
 ```
+
+### 1.3.11.3 Type-Theoretic Validation via Lean 4 Core {#1.3.11.3}
+
+:::note[**Lean 4 Encoding of Temporal Finitude via Modular Capacity Assembly and Schedule Contradiction**]
+:::
+
+Type-theoretic certification of the finitary assembly and schedule contradiction established in **Temporal Finitude** <Ref id="1.3.4" label="§1.3.4" /> proceeds via the following verification strategy:
+
+1.  **Model:** The assembly module imports the five certified Chapter 1 finiteness, ledger, recurrence, supertask, and branching-capacity modules alongside a zero-indexed consistency structure for the accumulating Grim Reaper schedule.
+2.  **Certified Claims:** The module assembles the finite injective history bound, the linear comb depth bound, and the logarithmic binary prefix-tree depth bound of **Temporal Finitude** <Ref id="1.3.4" label="§1.3.4" />, and certifies the logical unsatisfiability of the Grim Reaper schedule in **Temporal Finitude** <Ref id="1.3.11" label="§1.3.11" />.
+3.  **Scope Boundary:** Present-state encoding injectivity and the schedule consistency premises are supplied as discrete hypotheses. Real-analytic entropy concavity remains outside this Core module, while the measure-theoretic departure result of **Departure After an Infinite Hold** <Ref id="1.3.10" label="§1.3.10" /> is certified separately via Lean 4 and Mathlib in its companion validation.
+
+```lean
+import QBD.Ch01.L1_3_5_FiniteInformationSubstrate
+import QBD.Ch01.L1_3_6_BackwardAccumulation
+import QBD.Ch01.L1_3_7_FiniteStateRecurrence
+import QBD.Ch01.L1_3_8_SupertaskImpossibility
+import QBD.Ch01.L1_3_9_FiniteHistoryCapacity
+
+namespace QBD.Ch01
+
+-- The finite-capacity conclusions of Theorem 1.3.4 at a fixed state count.
+structure TemporalFinitude (M : Nat) : Prop where
+  histories : ∀ {h : Nat} (encode : Fin h → Fin M),
+    (∀ ⦃i j⦄, encode i = encode j → i = j) → h ≤ M
+  comb : ∀ {K : Nat} (encode : CombHistory K → Fin M),
+    (∀ ⦃i j⦄, encode i = encode j → i = j) → K + 1 ≤ M ∧ K ≤ M - 1
+  binary : ∀ {K : Nat} (tree : BinaryPrefixTree K) (encode : Fin (tree.levelSize K) → Fin M),
+    (∀ ⦃i j⦄, encode i = encode j → i = j) → 2 ^ K ≤ M ∧ (1 ≤ M → K ≤ Nat.log2 M)
+
+-- Theorem 1.3.4, assembled from finite capacity and the two branch counts.
+/-- An injective present-state encoding bounds arbitrary histories, the comb depth, and the
+    full continuing binary depth by their respective capacity inequalities. -/
+theorem temporal_finitude (M : Nat) : TemporalFinitude M :=
+  ⟨injective_history_capacity, comb_history_capacity, binary_history_capacity⟩
+
+-- The zero-indexed action rule for the accumulating Grim Reaper schedule.
+structure GrimReaperConsistency (acts : Nat → Bool) : Prop where
+  none_forces_first : (∀ n, acts n = false) → acts 0 = true
+  action_rules : ∀ n, acts n = true →
+    (∀ m, n < m → acts m = false) ∧ ((∀ m, n + 1 < m → acts m = false) → acts (n + 1) = true)
+
+-- No schedule satisfies the two action consistency conditions.
+/-- Any action both forbids and forces the next indexed action. This makes all actions false,
+    which in turn forces the first action. -/
+theorem grim_reaper_unsatisfiable : ¬ ∃ acts : Nat → Bool, GrimReaperConsistency acts := by
+  intro ⟨acts, consistent⟩
+  have none (n : Nat) : acts n = false := by
+    cases action : acts n with
+    | false => rfl
+    | true =>
+      obtain ⟨earlierNone, successorMustAct⟩ := consistent.action_rules n action
+      have forbidden := earlierNone (n + 1) (Nat.lt_succ_self n)
+      have forced := successorMustAct (fun m earlier => earlierNone m (Nat.lt_trans (Nat.lt_succ_self n) earlier))
+      rw [forbidden] at forced
+      contradiction
+  have forced := consistent.none_forces_first none
+  rw [none 0] at forced
+  contradiction
+
+end QBD.Ch01
+
+#print axioms QBD.Ch01.temporal_finitude
+#print axioms QBD.Ch01.grim_reaper_unsatisfiable
+```
+
+**Verification Summary:**
+
+The machine-checked proofs assemble the finite capacity inequalities for general, comb, and continuing binary history encodings directly from the per-lemma modules and establish that no zero-indexed action sequence satisfies the Grim Reaper consistency rules. Real-analytic entropy claims remain outside this discrete Core formalization, while the two-sided Markov departure result of **Departure After an Infinite Hold** <Ref id="1.3.10" label="§1.3.10" /> is certified separately via Lean 4 and Mathlib in its companion validation. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the assembled finitary claims of **Temporal Finitude** <Ref id="1.3.11" label="§1.3.11" />.
 
 ---
 
@@ -2168,11 +3520,11 @@ This contradicts $K_{n+1}=0$. The two cases exhaust the possible histories. The 
 :::note[**Temporal Ontology**]
 :::
 
-Finite present-state encoding bounds the distinguishable past alternatives (**Temporal Finitude** <Ref id="1.3.4" label="§1.3.4" />), while a strictly positive minimum step duration caps sequential active execution within any finite interval (**Supertask Impossibility** <Ref id="1.3.8" label="§1.3.8" />).
+Finite present-state encoding bounds the number of distinguishable pasts when distinct histories require distinct present states. In the comb and continuing binary cases, it also bounds the branch depth $K$, and thereby the number of past ticks whenever $K$ bounds that count (**Temporal Finitude** <Ref id="1.3.4" label="§1.3.4" />). The same directed adjacency can recur while the ledger grows, so one adjacency can represent distinct creation histories (**Finite State Recurrence** <Ref id="1.3.7" label="§1.3.7" />). On a fixed finite vertex set, a finite complete ledger limits the number of insertions, and the supply of initial and inserted edges limits the number of deletions. Together these counts bound the number of active ticks in the past (**Backward Accumulation** <Ref id="1.3.6" label="§1.3.6" />). Under the proof’s two-sided edit and time-homogeneous Markov hypotheses, the first tick of a finite, nonempty active past ends an infinite hold. Such a departure has probability zero (**Departure After an Infinite Hold** <Ref id="1.3.10" label="§1.3.10" />).
 
-This section resolves the tension between discrete computation and relativistic duration through the **Dual Time Architecture** <Ref id="1.3.1" label="§1.3.1" />. The non-dynamical iterator $t_L$ of **Global Logical Time** <Ref id="1.3.3" label="§1.3.3" /> strictly orders successive update steps, whereas **Emergent Physical Time** <Ref id="1.3.2" label="§1.3.2" /> measures internal relational duration along causal paths. Separating global update sequencing from intrinsic geometric intervals prevents frozen-formalism stasis without introducing an unphysical background clock coordinate.
+The **Dual Time Architecture** <Ref id="1.3.1" label="§1.3.1" /> locates temporal order in the sequence of graph updates and relational duration along paths within the graph. The non-dynamical iterator $t_L$ of **Global Logical Time** <Ref id="1.3.3" label="§1.3.3" /> advances at each update, while **Emergent Physical Time** <Ref id="1.3.2" label="§1.3.2" /> assigns a duration to a directed causal path from its length and edge labels. An update that leaves a path and its labels intact therefore leaves its assigned duration intact even as the logical tick advances. When sequential steps occupy nonoverlapping durations with a strictly positive minimum, a finite physical interval accommodates only finitely many complete steps (**Supertask Impossibility** <Ref id="1.3.8" label="§1.3.8" />).
 
-Establishing the temporal ordering still leaves the evolving mathematical object itself unspecified. The discrete sequencer requires an explicit combinatorial data structure whose vertices, directed edges, and immutable historical labels record every transition. Formalizing how causal timestamps, birth ticks, and transitive precedence coexist inside each snapshot sets the stage for legal graph updates. We turn now to the structural definition of the causal graph substrate.
+Establishing the temporal ordering still leaves the evolving mathematical object itself unspecified. The discrete sequencer requires an explicit combinatorial data structure whose directed relations describe each snapshot and whose immutable records preserve its creation history. How does the causal graph substrate carry causal heights, birth ticks, and the precedence relations between creation occurrences across successive snapshots?
 
 ---
 
@@ -2193,7 +3545,25 @@ Analysis is restricted to a specific class of graphs to ensure physical viabilit
 
 Let the **Causal Graph Substrate** at logical tick $t$ be the active spatial configuration $G_t=(V,E_t,H_t)$, where $V$ is a fixed finite vertex set, $E_t\subseteq V\times V$ is irreflexive and asymmetric, and $H_t:E_t\to\mathbb N_0$ records immutable causal heights of the active edge occurrences. Directed spatial cycles are permitted; the chronological order belongs to the distinct creation-event structure.
 
-A creation occurrence is a record $\omega=(u,v,b,h)$ with birth tick $b\in\mathbb N_0$ and causal height $h\in\mathbb N_0$. At most one occurrence of a given ordered pair is created per tick. The active-occurrence map $\alpha_t:E_t\to\mathcal E_t$ identifies the current record and satisfies $H_t(u,v)=h(\alpha_t(u,v))$. The cumulative creation record $\mathcal E_t$ retains past occurrences after active deletion (**Historical Category** <Ref id="4.1.2" label="§4.1.2" />).
+A creation occurrence is a record $\omega=(u,v,b,h)$ with birth tick $b\in\mathbb N_0$ and causal height $h\in\mathbb N_0$. At most one occurrence of a given ordered pair is created per tick. The active-occurrence map $\alpha_t:E_t\to\mathcal E_t$ identifies the current record and satisfies $H_t(u,v)=h(\alpha_t(u,v))$. The creation ledger $\mathcal E_t$ retains past occurrences after active deletion (**Historical Category** <Ref id="4.1.2" label="§4.1.2" />).
+
+**Lean 4 (`QBD.Ch01.Defs`):**
+
+```lean
+/-- An edge creation record, with separate birth tick and causal height. -/
+structure CreationOccurrence (N : Nat) where
+  edge : Edge (AbstractEvent N)
+  birth : LogicalTime
+  height : Nat
+  deriving DecidableEq
+
+/-- §1.4.1 The active graph, its birth coordinates, and the retained creation ledger. -/
+structure CausalGraphSubstrate (N : Nat) where
+  tick : LogicalTime
+  snapshot : TimestampedGraph (AbstractEvent N)
+  activeBirth : Edge (AbstractEvent N) → LogicalTime
+  ledger : List (CreationOccurrence N)
+```
 
 ### 1.4.1.1 Commentary: State Space Snapshots {#1.4.1.1}
 
@@ -2211,14 +3581,21 @@ Unlike static spatial networks in condensed matter physics, a causal graph $G_t$
 :::tip[**Formal Characterization of Event Vertices as Pre-Geometric Nodes**]
 :::
 
-Let $V = \{ v_1, v_2, \ldots, v_N \}$ be a finite set of vertices, where each element $v \in V$ is an **Abstract Event**. An abstract event is a structureless point representing the intersection of causal influences. It possesses no intrinsic coordinates, spatial volume, or physical attributes independent of its incidence relations within the edge set $E$.
+Let $V = \{ v_1, v_2, \ldots, v_N \}$ be a finite set of vertices, where each element $v \in V$ is an **Abstract Event**. An abstract event is a structureless vertex that persists across snapshots and represents the intersection of causal influences. It possesses no intrinsic coordinates, spatial volume, or physical attributes independent of its incidence relations within the edge set $E$.
+
+**Lean 4 (`QBD.Ch01.Defs`):**
+
+```lean
+/-- §1.4.2 A persistent abstract event in a fixed ambient vertex type. -/
+abbrev AbstractEvent (N : Nat) := Fin N
+```
 
 ### 1.4.2.1 Commentary: Pre-Geometric Event Identity {#1.4.2.1}
 
 :::info[**Ontological Justification of Relational Event Identity and Coordinate-Free Spacetime**]
 :::
 
-The relational ontology established by **Abstract Event** <Ref id="1.4.2" label="§1.4.2" /> locates identity strictly within the links rather than the nodes. The abstract event diverges fundamentally from a "point" in classical or Riemannian geometry. A geometric point derives identity from extrinsic coordinates embedded within a pre-existing background manifold, which serves as the substantive stage upon which dynamics unfold. In contrast, the abstract event in Quantum Braid Dynamics admits no such background. Its identity emerges purely relationally, defined exhaustively by the directed edges incident to it: outgoing edges designate it as cause, incoming as effect, with the degree sequence and timestamp offsets providing the sole descriptors.
+The relational ontology established by **Abstract Event** <Ref id="1.4.2" label="§1.4.2" /> locates identity strictly within the links rather than the nodes. The abstract event diverges fundamentally from a "point" in classical or Riemannian geometry. A geometric point derives identity from extrinsic coordinates embedded within a pre-existing background manifold, which serves as the substantive stage upon which dynamics unfold. In contrast, the abstract event in Quantum Braid Dynamics admits no such background. Its identity emerges purely relationally, defined exhaustively by the directed edges incident to it: outgoing edges designate it as a source, incoming edges as a target, with the degree sequence and timestamp offsets providing the sole descriptors.
 
 The absence of self-attributes ensures that physics originates from the topology and dynamical evolution of the relations interconnecting them. This relational ontology aligns the foundational structure with the background-independent imperatives of quantum gravity theories, where spacetime arises as a derived construct from causal sets or spin networks rather than a primitive arena. The explicit exclusion of coordinates precludes substantivalism, enforcing diffeomorphism invariance at the discrete level: relabeling vertices preserves the causal skeleton, with isomorphism classes under edge-preserving maps defining equivalence. This shift from substantive objects to relational structures not only evades the hole argument but also embeds the theory's discreteness, where events nucleate via edge additions, inheriting timestamps and influences solely from predecessors.
 
@@ -2226,23 +3603,31 @@ The absence of self-attributes ensures that physics originates from the topology
 
 ### 1.4.3 Definition: Causal Relation {#1.4.3}
 
-:::tip[**Formal Characterization of Causal Links as Directed Poset Edges**]
+:::tip[**Formal Characterization of Causal Links as Directed Edges in the Active Graph**]
 :::
 
-Let $E \subseteq V \times V$ be a set of directed edges, where each ordered pair $e = (u, v) \in E$ is a **Causal Relation**. An edge $e$ represents an irreducible causal link denoting the direct, unmediated logical proposition that event $u$ precedes and causally influences event $v$. The relation is strictly asymmetric, satisfying:
+Let $E \subseteq V \times V$ be a set of directed edges, where each ordered pair $e = (u, v) \in E$ is a **Causal Relation**. An edge $e$ represents a direct active link from source vertex $u$ to target vertex $v$. The relation is strictly asymmetric, satisfying:
 
 $$
 (u, v) \in E \implies (v, u) \notin E.
 $$
+
+**Lean 4 (`QBD.Ch01.Defs`):**
+
+```lean
+/-- §1.4.3 A causal relation is an ordered pair present in the active graph. -/
+abbrev CausalRelation {N : Nat} (G : CausalGraphSubstrate N) :=
+  {e : Edge (AbstractEvent N) // G.snapshot.E e = true}
+```
 
 ### 1.4.3.1 Commentary: Irreducible Influence {#1.4.3.1}
 
 :::info[**Sparsity and Irreducibility of Causal Edge Connections**]
 :::
 
-Irreducibility means that no intermediate events intervene in the relation; if such mediation existed, the direct edge would decompose into a path of multiple edges, preserving the transitive closure without loss of expressivity. The directed nature enforces asymmetry, aligning with the irreversible arrow of time, and the subset relation $E \subseteq V \times V$ permits sparsity <Cite id="A.15" label="(Bombelli et al., 1987)" />; <Cite id="A.70" label="(Sorkin, 2005)" />, reflecting the vacuum's low density where most potential pairs remain unrealized until relational necessity demands them.
+A primitive edge links its endpoints directly. A path through intermediate vertices represents a sequence of links. Chronological precedence orders creation occurrences. Asymmetry excludes reciprocal edges in the same snapshot, and the subset relation $E \subseteq V \times V$ permits sparsity <Cite id="A.18" label="(Bombelli et al., 1987)" />; <Cite id="A.98" label="(Sorkin, 2005)" />, reflecting the vacuum's low density where most potential pairs remain unrealized until relational necessity demands them.
 
-This unmediated edge structure highlights a key distinction between QBD and traditional Causal Set Theory (CST). While CST models spacetime as a continuum Poisson-sprinkled poset under complete transitive closure, QBD maintains explicit, unmediated primitive edges that track discrete update events. Within this 4D graph, physical distance is not an extrinsic coordinate metric, but a relational cost function defined by the minimal path length or rewrite cost required to transfer influence across the network. Geodesic distance thus measures the operational cost of causal propagation, providing a natural bridge between discrete graph topology and emergent metric geometry.
+This unmediated edge structure highlights a key distinction between QBD and traditional Causal Set Theory (CST). While CST models spacetime as a continuum Poisson-sprinkled poset under complete transitive closure, QBD maintains explicit, unmediated primitive edges in the active graph and records their creation separately. Within the active graph, physical distance is not an extrinsic coordinate metric, but a relational cost function defined by the minimal path length or rewrite cost required to transfer influence across the network. Geodesic distance thus measures the operational cost of causal propagation, providing a natural bridge between discrete graph topology and emergent metric geometry.
 
 ---
 
@@ -2259,6 +3644,19 @@ h_{\mathrm{new}}(u,v)=1+\max\bigl(\{H_t(x,u):(x,u)\in E_t\}\cup\{0\}\bigr),
 $$
 
 Existing occurrences retain their assigned heights. The initial substrate has $H_0(e)=0$. A deleted pair recreated later receives a new occurrence identifier even if its newly computed height equals an earlier height. The birth tick and height are both immutable coordinates of an occurrence; neither is a replacement for the other.
+
+**Lean 4 (`QBD.Ch01.Defs`):**
+
+```lean
+/-- §1.4.4 The height of the active occurrence of a causal relation. -/
+def creationTimestamp {N : Nat} (G : CausalGraphSubstrate N) (e : CausalRelation G) : Nat :=
+  G.snapshot.H e.val
+
+/-- §1.4.4 Height assigned to a new edge from `source`, using the input snapshot. -/
+def newCreationHeight {N : Nat} (G : TimestampedGraph (AbstractEvent N))
+    (source : AbstractEvent N) : Nat :=
+  1 + G.incomingMaximum source
+```
 
 ### 1.4.4.1 Commentary: Temporal Discreteness {#1.4.4.1}
 
@@ -2315,13 +3713,21 @@ The proof proceeds by induction, demonstrating that self-loops admit no stable t
 │
 ├── 1.4.6 Lemma: Irreflexivity of Timestamps
 │   ├── 1.4.6.1 Proof: Irreflexivity of Timestamps
-│   └── 1.4.6.2 Commentary: Loop Exclusion
+│   ├── 1.4.6.2 Commentary: Loop Exclusion
+│   └── 1.4.6.3 Validation: Lean 4 Core
 │
 ├── 1.4.7 Lemma: Transitive Causal Monotonicity
 │   ├── 1.4.7.1 Proof: Transitive Causal Monotonicity
-│   └── 1.4.7.2 Commentary: Lamport Ordering
+│   ├── 1.4.7.2 Commentary: Lamport Ordering
+│   └── 1.4.7.3 Validation: Lean 4 Core
 │
-└── 1.4.8 Proof: Monotonicity of History
+├── 1.4.8 Lemma: Least Admissible Causal Height
+│   ├── 1.4.8.1 Proof: Least Admissible Causal Height
+│   ├── 1.4.8.2 Commentary: Causal Height and Scheduler Delay
+│   └── 1.4.8.3 Validation: Lean 4 Core
+│
+└── 1.4.9 Proof: Monotonicity of History
+    └── 1.4.9.1 Validation: Lean 4 Core
 ```
 
 ### 1.4.5.2 Diagram: Causal Cone {#1.4.5.2}
@@ -2439,9 +3845,106 @@ Q.E.D.
 
 The logical exclusion of self-loops represents the atomic prevention of closed timelike curves. In general relativity, closed timelike curves permit retroactive causal influence, leading to logical inconsistencies. In QBD's pre-geometric framework, the stability contradiction ensures that no event can serve as its own cause, enforcing strict irreflexivity.
 
-This structure maintains a rigorous distinction between the 4D event-level Causal History Graph (a strict Directed Acyclic Graph by **Acyclic Effective Causality** <Ref id="2.7.1" label="§2.7.1" />) and the 3D instantaneous Spatial State Graph $G_t$, which is tiled with directed 3-cycles representing geometric area. Crucially, while a spatial 3-cycle represents a closed spatial boundary in a 3D slice, it does not constitute a temporal loop in the 4D event poset. The spatial 3-cycles instantiate spatial area elements (**Geometric Quantum** <Ref id="2.3.3" label="§2.3.3" />) without violating 4D causal acyclicity, establishing how 3D spatial hypersurfaces emerge dynamically within a 4D causal event graph while preserving global irreflexivity.
+This structure maintains a distinction between the dependency graph of creation occurrences and the active spatial graph $G_t$. Each dependency step strictly increases causal height, so a nonempty chain returning to its starting occurrence would require that occurrence's height to exceed itself (**Monotonicity of History** <Ref id="1.4.9" label="§1.4.9" />). A directed triangle closes a circuit among spatial vertices. Its three active edges do not impose a closed chain of dependencies among their creation occurrences.
 
 The contradiction concerns a stable assignment satisfying the recurrence on the graph containing the proposed self-loop. A provisional value computed from the pre-insertion graph is not itself such a stable assignment. Using this algebraic obstruction as a constructor rejection rule therefore requires the constructor to enforce the stated consistency condition, or to reject self-loops directly under the irreflexive causal-link constraint. The calculation does not equate an unchecked provisional timestamp with a successful validation.
+
+### 1.4.6.3 Type-Theoretic Validation via Lean 4 Core {#1.4.6.3}
+
+:::note[**Lean 4 Encoding of Timestamp Irreflexivity via Fixed-Point Obstruction and Re-Evaluation Divergence**]
+:::
+
+Type-theoretic certification of the self-loop fixed-point obstruction and re-evaluation divergence established in **Irreflexivity of Timestamps** <Ref id="1.4.6" label="§1.4.6" /> proceeds via the following verification strategy:
+
+1.  **Model:** Attained incoming height maxima on active edge predicates, the post-insertion re-evaluation map with fixed pre-insertion maximum, iterated re-evaluation sequences, and strict causal monotonicity over reachability represent self-loop timestamp instability.
+2.  **Certified Claims:** The module certifies the absence of any stable incoming self-loop timestamp, the nonexistence of any finite fixed point for the post-insertion equation, the exact linear divergence of re-evaluation iterates, and irreflexivity of transitive dependency reachability in **Irreflexivity of Timestamps** <Ref id="1.4.6.1" label="§1.4.6.1" />.
+3.  **Scope Boundary:** The attained incoming maximum and strict monotonicity relations are supplied as abstract premises. Enforcement of self-loop rejection by the concrete graph constructor remains outside this algebraic obstruction certificate.
+
+```lean
+import QBD.Ch01.Defs
+
+namespace QBD.Ch01
+
+universe u
+
+variable {Ω : Type u}
+
+-- Post-insertion re-evaluation with the pre-insertion maximum held fixed.
+def Ψ (m₀ h : Nat) : Nat := 1 + max m₀ h
+
+-- Repeated re-evaluation from the provisional height.
+def reEvalHeight (m₀ : Nat) : Nat → Nat
+  | 0 => m₀ + 1
+  | j + 1 => Ψ m₀ (reEvalHeight m₀ j)
+
+-- The fixed-point obstruction from the incoming-height bound.
+/-- A self-loop's height is bounded by the incoming maximum and cannot equal its successor. -/
+theorem no_stable_self_loop_timestamp (h m : Nat) : ¬ (h ≤ m ∧ h = 1 + m) := by
+  intro ⟨bound, recurrence⟩
+  rw [recurrence, Nat.add_comm 1 m] at bound
+  exact Nat.not_lt_of_ge bound (Nat.lt_succ_self m)
+
+-- A self-loop contributes its own timestamp to the incoming maximum.
+/-- When the active pair `(v, v)` belongs to the snapshot, its recursive incoming-maximum
+    timestamp equation has no solution at an attained maximum of that snapshot. -/
+theorem no_stable_incoming_self_loop_timestamp {V : Type u}
+    (active : V × V → Prop) (height : V × V → Nat) (v : V) (m : Nat)
+    (loop : active (v, v))
+    (maximum : AttainedHeightMaximum (fun e => active e ∧ e.2 = v) height m) :
+    height (v, v) ≠ 1 + m := by
+  intro recurrence
+  exact no_stable_self_loop_timestamp (height (v, v)) m
+    ⟨maximum.1 (v, v) ⟨loop, rfl⟩, recurrence⟩
+
+-- At least one unit of increase on each re-evaluation.
+/-- The post-insertion maximum includes the candidate height, so re-evaluation adds at least one. -/
+theorem re_eval_strict_increase (m₀ h : Nat) : h + 1 ≤ Ψ m₀ h := by
+  unfold Ψ
+  rw [Nat.add_comm 1 (max m₀ h)]
+  exact Nat.succ_le_succ (Nat.le_max_right m₀ h)
+
+-- Re-evaluation grows by at least one even when expressed as a difference.
+/-- Subtracting the current height from the new height leaves at least one unit of increase. -/
+theorem re_eval_increment (m₀ h : Nat) : 1 ≤ Ψ m₀ h - h := by
+  exact Nat.le_sub_of_add_le (by rw [Nat.add_comm]; exact re_eval_strict_increase m₀ h)
+
+-- The post-insertion equation has no fixed point.
+/-- For every pre-insertion maximum, no candidate satisfies `h = 1 + max m₀ h`. -/
+theorem no_stable_post_insertion_timestamp (m₀ h : Nat) : Ψ m₀ h ≠ h := by
+  exact Nat.ne_of_gt (re_eval_strict_increase m₀ h)
+
+-- No finite timestamp solves the explicit post-insertion equation.
+/-- For every pre-insertion maximum `m₀`, the equation `h = 1 + max m₀ h` has no solution. -/
+theorem no_post_insertion_solution (m₀ : Nat) : ¬ ∃ h : Nat, h = 1 + max m₀ h := by
+  intro ⟨h, equation⟩
+  exact no_stable_post_insertion_timestamp m₀ h equation.symm
+
+-- Exact re-evaluation height after any number of steps.
+/-- Starting at `m₀ + 1`, the iterate stays above `m₀` and grows by exactly one per step. -/
+theorem re_eval_iterate_formula (m₀ j : Nat) : reEvalHeight m₀ j = m₀ + j + 1 := by
+  induction j with
+  | zero => rfl
+  | succ j ih =>
+    have bound : m₀ ≤ m₀ + j + 1 := Nat.le_trans (Nat.le_add_right m₀ j) (Nat.le_succ _)
+    rw [reEvalHeight, ih, Ψ, Nat.max_eq_right bound, Nat.add_comm 1]
+    exact congrArg (· + 1) (Nat.add_assoc m₀ j 1)
+
+/-- Strict heights obstruct a return to the same occurrence. -/
+theorem dependency_irreflexive {D : Ω → Ω → Prop} {h : Ω → Nat}
+    (strict : StrictCausalMonotonicity D h) (ω : Ω) : ¬ Reachable D ω ω :=
+  strict.dag ω
+
+end QBD.Ch01
+
+#print axioms QBD.Ch01.no_stable_incoming_self_loop_timestamp
+#print axioms QBD.Ch01.no_post_insertion_solution
+#print axioms QBD.Ch01.re_eval_iterate_formula
+#print axioms QBD.Ch01.dependency_irreflexive
+```
+
+**Verification Summary:**
+
+The machine-checked proofs establish that a self-loop cannot satisfy the recursive incoming-maximum timestamp equation, that post-insertion re-evaluation diverges linearly without a finite fixed point, and that strict causal monotonicity enforces irreflexivity of dependency reachability. Concrete constructor rejection mechanics remain outside this algebraic certificate. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the logical claims of **Irreflexivity of Timestamps** <Ref id="1.4.6" label="§1.4.6" />.
 
 ---
 
@@ -2510,11 +4013,341 @@ Q.E.D.
 
 Sequential causality and spatial adjacency carry different information. A later incoming edge can meet an older outgoing edge at the same spatial vertex without making the latter a causal successor. Its immutable height is not recomputed. In a closed spatial triangle this timestamp drop blocks continuation around the perimeter as a strictly increasing chronological chain. The spatial cycle and the acyclic dependency order can consequently coexist without identifying their vertex domains or requiring the active graph to be a directed acyclic graph.
 
-The chain hypothesis records both succession and predecessor presence at the instant of creation. It is this snapshot membership that justifies the maximum inequality in the proof. A spatial walk assembled from edges created in another order has no such implication. Heights certify the recorded dependency relation, whereas scheduler birth ticks distinguish repeated creations and the parallel update index. These two coordinates together permit a precise account of causal ancestry without changing old outgoing heights whenever the spatial incidence pattern is modified.
+The chain hypothesis records both succession and predecessor presence at the instant of creation. It is this snapshot membership that justifies the maximum inequality in the proof. A spatial walk assembled from edges created in another order has no such implication. Heights increase along recorded dependencies, following the ordering condition for Lamport's logical clocks <Cite id="A.60" label="(Lamport, 1978)" />. Scheduler birth ticks distinguish repeated creations and identify the parallel update index. These two coordinates together permit a precise account of causal ancestry without changing old outgoing heights whenever the spatial incidence pattern is modified.
+
+### 1.4.7.3 Type-Theoretic Validation via Lean 4 Core {#1.4.7.3}
+
+:::note[**Lean 4 Encoding of Transitive Causal Monotonicity via Chain Height Induction**]
+:::
+
+Type-theoretic certification of the sequential chain bounds and transitive height increase established in **Transitive Causal Monotonicity** <Ref id="1.4.7" label="§1.4.7" /> proceeds via the following verification strategy:
+
+1.  **Model:** Finite direct dependency chains, local creation-snapshot recurrence predicates, birth-ordered source-maximum heights, and admissible integer labelings over the nonempty transitive dependency closure represent chronological ordering along causal chains.
+2.  **Certified Claims:** The module certifies the position-difference height lower bound, strict monotonicity between ordered chain positions, the end-to-end height increment bound for chains of length at least two, and strict height increase along nonempty transitive dependency paths in **Transitive Causal Monotonicity** <Ref id="1.4.7.1" label="§1.4.7.1" />.
+3.  **Scope Boundary:** Direct predecessor membership in each creation snapshot and the source-maximum recurrence are supplied as structural premises. Spatial walks whose edges were created out of chronological sequence lie outside this dependency-order certificate.
+
+```lean
+import QBD.Ch01.Defs
+
+namespace QBD.Ch01
+
+universe u
+
+variable {Ω : Type u}
+
+-- The local creation recurrence for consecutive occurrences in a finite chain.
+def ChainCreationRecurrence {k : Nat} (D : Ω → Ω → Prop) (chain : Fin k → Ω)
+    (h : Ω → Nat) : Prop :=
+  ∀ (i : Nat) (next : i + 1 < k),
+    let predecessor := chain ⟨i, Nat.lt_trans (Nat.lt_succ_self i) next⟩
+    let successor := chain ⟨i + 1, next⟩
+    D predecessor successor ∧
+      ∃ m : Nat, AttainedHeightMaximum (fun ω => D ω successor) h m ∧ h successor = 1 + m
+
+-- Consecutive occurrences are direct dependencies in their creation snapshots.
+def DirectDependencyChain {k : Nat} (D : Ω → Ω → Prop) (chain : Fin k → Ω) : Prop :=
+  ∀ (i : Nat) (next : i + 1 < k),
+    D (chain ⟨i, Nat.lt_trans (Nat.lt_succ_self i) next⟩) (chain ⟨i + 1, next⟩)
+
+-- A per-step increment accumulates between any two positions in a chain.
+/-- Induction on the later index gives a lower bound equal to the distance between positions. -/
+private theorem chain_height_distance_bound {k : Nat} {D : Ω → Ω → Prop}
+    {chain : Fin k → Ω} {h : Ω → Nat}
+    (creation : ChainCreationRecurrence D chain h) (i : Fin k) :
+    ∀ (j : Nat) (inRange : j < k), i.val ≤ j →
+      h (chain i) + (j - i.val) ≤ h (chain ⟨j, inRange⟩) := by
+  intro j
+  induction j with
+  | zero =>
+    intro inRange order
+    have same : i = (⟨0, inRange⟩ : Fin k) := Fin.ext (Nat.eq_zero_of_le_zero order)
+    subst i
+    exact Nat.le_refl _
+  | succ j ih =>
+    intro inRange order
+    by_cases same : i.val = j + 1
+    · have sameIndex : i = (⟨j + 1, inRange⟩ : Fin k) := Fin.ext same
+      rw [sameIndex, Nat.sub_self, Nat.add_zero]
+      exact Nat.le_refl _
+    · have before : i.val ≤ j := Nat.le_of_lt_succ (Nat.lt_of_le_of_ne order same)
+      have earlier := ih (Nat.lt_trans (Nat.lt_succ_self j) inRange) before
+      obtain ⟨predecessor, m, maximum, recurrence⟩ := creation j inRange
+      have step : h (chain ⟨j, Nat.lt_trans (Nat.lt_succ_self j) inRange⟩) + 1 ≤
+          h (chain ⟨j + 1, inRange⟩) := by
+        rw [recurrence, Nat.add_comm 1 m]
+        exact Nat.succ_le_succ (maximum.1 _ predecessor)
+      rw [Nat.succ_sub before]
+      change h (chain i) + ((j - i.val) + 1) ≤ h (chain ⟨j + 1, inRange⟩)
+      rw [← Nat.add_assoc]
+      exact Nat.le_trans (Nat.succ_le_succ earlier) step
+
+-- The lower bound at every position relative to the first occurrence.
+/-- The height at position `j` is at least the initial chain height plus `j`. -/
+theorem chain_height_lower_bound {k : Nat} {D : Ω → Ω → Prop} {chain : Fin k → Ω} {h : Ω → Nat}
+    (creation : ChainCreationRecurrence D chain h) (nonempty : 0 < k) (j : Fin k) :
+    h (chain ⟨0, nonempty⟩) + j.val ≤ h (chain j) :=
+  chain_height_distance_bound creation ⟨0, nonempty⟩ j.val j.isLt (Nat.zero_le _)
+
+-- The distance bound and strict increase between distinct ordered positions.
+/-- Positions `i < j` are separated by at least `j - i` height units. -/
+theorem chain_height_strict_mono {k : Nat} {D : Ω → Ω → Prop} {chain : Fin k → Ω} {h : Ω → Nat}
+    (creation : ChainCreationRecurrence D chain h) {i j : Fin k} (order : i < j) :
+    h (chain i) + (j.val - i.val) ≤ h (chain j) ∧ h (chain i) < h (chain j) := by
+  have distance := chain_height_distance_bound creation i j.val j.isLt (Nat.le_of_lt order)
+  have positive : 0 < j.val - i.val := Nat.sub_pos_of_lt order
+  exact ⟨distance, Nat.lt_of_lt_of_le (Nat.lt_add_of_pos_right positive) distance⟩
+
+-- The endpoint bound for a chain of at least two occurrences.
+/-- A chain of `k` occurrences increases its height by at least `k - 1` from end to end. -/
+theorem chain_height_endpoint_bound {k : Nat} {D : Ω → Ω → Prop} {chain : Fin k → Ω} {h : Ω → Nat}
+    (creation : ChainCreationRecurrence D chain h) (two : 2 ≤ k) :
+    let first : Fin k := ⟨0, Nat.lt_of_lt_of_le (by decide : 0 < 2) two⟩
+    let last : Fin k := ⟨k - 1, Nat.sub_lt (Nat.lt_of_lt_of_le (by decide : 0 < 2) two)
+      (Nat.zero_lt_succ 0)⟩
+    h (chain first) + k - 1 ≤ h (chain last) := by
+  dsimp
+  have positive := Nat.lt_of_lt_of_le (by decide : 0 < 2) two
+  rw [Nat.add_sub_assoc (Nat.succ_le_of_lt positive)]
+  exact chain_height_lower_bound creation positive
+    ⟨k - 1, Nat.sub_lt positive (Nat.zero_lt_succ 0)⟩
+
+-- The source-maximum specification supplies the recurrence along a direct dependency chain.
+/-- Each successor with a direct predecessor is born at a positive tick, where the shifted
+    specification yields the attained incoming maximum used by the chain bounds. -/
+theorem source_max_chain_creation {k : Nat} {birth : Ω → Nat} {D : Ω → Ω → Prop}
+    {chain : Fin k → Ω} {h : Ω → Nat} (birthRules : CausalBirthRules birth D)
+    (source : SourceMaximumHeight birth D h) (dependencies : DirectDependencyChain D chain) :
+    ChainCreationRecurrence D chain h := by
+  intro i next
+  have predecessor := dependencies i next
+  have later := Nat.lt_of_le_of_lt (Nat.zero_le _) (birthRules.predecessor_earlier predecessor)
+  exact ⟨predecessor, (source_max_shifted_iff D h _).2 (source.2 _ later)⟩
+
+/-- Admissible heights increase along the nonempty transitive closure. -/
+theorem dplus_height_strict_increase {birth : Ω → Nat} {D : Ω → Ω → Prop} {h : Ω → Nat}
+    (admissible : AdmissibleLabeling birth D h) {ω η : Ω} (path : Reachable D ω η) : h ω < h η :=
+  have strict : StrictCausalMonotonicity D h := fun _ _ step => admissible.2 _ _ step
+  strict.onReachable path
+
+end QBD.Ch01
+
+#print axioms QBD.Ch01.chain_height_strict_mono
+#print axioms QBD.Ch01.chain_height_endpoint_bound
+#print axioms QBD.Ch01.dplus_height_strict_increase
+```
+
+**Verification Summary:**
+
+The machine-checked proofs confirm that heights along any sequentially instantiated dependency chain increase by at least one unit per step, yielding both strict monotonicity and the end-to-end length bound, and that every admissible labeling strictly increases along the nonempty transitive closure of dependencies. Non-chronological spatial walks remain outside this dependency-chain module. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the logical claims of **Transitive Causal Monotonicity** <Ref id="1.4.7" label="§1.4.7" />.
 
 ---
 
-### 1.4.8 Proof: Monotonicity of History {#1.4.8}
+### 1.4.8 Lemma: Least Admissible Causal Height {#1.4.8}
+
+:::info[**Existence of a Pointwise Least Admissible Labeling from the Source-Maximum Recurrence**]
+:::
+
+Let an integer labeling $c$ of the creation occurrences be admissible if its values are at least zero on initial occurrences and at least one on later occurrences, and $c(\eta)\ge c(\omega)+1$ whenever $\omega D\eta$.
+Then the source-maximum height with zero initialization is the pointwise least admissible labeling (**Creation Timestamp** <Ref id="1.4.4" label="§1.4.4" />).
+
+### 1.4.8.1 Proof: Least Admissible Causal Height {#1.4.8.1}
+
+:::tip[**Pointwise Comparison by Induction on Birth Tick**]
+:::
+
+**I. Direct Predecessors and the Source-Maximum Formula**
+
+Let $P(\eta)$ denote the set $\{\omega:\omega D\eta\}$ of direct predecessors of an occurrence $\eta$. An initial occurrence has birth tick zero and height zero (**Creation Timestamp** <Ref id="1.4.4" label="§1.4.4" />). A direct predecessor must be present in the input snapshot of the transition creating its successor. The initial snapshot is stipulated, which implies that no transition creates its initial occurrences. The dependency definition then yields $P(\eta)=\varnothing$ when $b(\eta)=0$.
+
+For a later occurrence $\eta=(u,v,n,h(\eta))$ with $n\ge1$, the transition creating it uses $G_{n-1}$. Let $I_\eta$ denote the set of incoming pairs of its source in that snapshot. By the definition of $D$, a predecessor of $\eta$ is precisely the active occurrence of one such pair. The active-occurrence map yields (**Causal Graph Substrate** <Ref id="1.4.1" label="§1.4.1" />)
+
+$$
+I_\eta=\{(x,u)\in E_{n-1}:x\in V\},
+\qquad
+P(\eta)=\{\alpha_{n-1}(x,u):(x,u)\in I_\eta\}.
+$$
+
+The common second coordinate $u$ implies that distinct pairs in $I_\eta$ have distinct first coordinates. Projection onto the first coordinate is injective into the finite set $V$. The image under $\alpha_{n-1}$ has at most one entry per pair in $I_\eta$, which implies $|P(\eta)|\le |I_\eta|\le |V|$. Activity of each $\omega\in P(\eta)$ at tick $n-1$ implies that it was born by that tick and yields
+
+$$
+b(\omega)\le n-1<n=b(\eta).
+$$
+
+For every $(x,u)\in I_\eta$, the equality $H_{n-1}(x,u)=h(\alpha_{n-1}(x,u))$ follows from the definition of the active height. Substitution into the source-maximum rule and use of the displayed description of $P(\eta)$ yield
+
+$$
+\begin{aligned}
+h(\eta)
+&=1+\max\bigl(\{0\}\cup\{H_{n-1}(x,u):(x,u)\in I_\eta\}\bigr)\\
+&=1+\max\bigl(\{0\}\cup\{h(\alpha_{n-1}(x,u)):(x,u)\in I_\eta\}\bigr)\\
+&=1+\max\bigl(\{0\}\cup\{h(\omega):\omega\in P(\eta)\}\bigr).
+\end{aligned}
+$$
+
+Let $S_\eta$ denote $\{0\}\cup\{h(\omega):\omega\in P(\eta)\}$, and let $M_\eta$ denote $\max S_\eta$. Finiteness of $S_\eta$ and membership of zero imply that $M_\eta$ belongs to $S_\eta$. For every $a\in S_\eta$, $a\le M_\eta$ implies $a+1\le M_\eta+1$. Membership of $M_\eta$ in $S_\eta$ implies membership of $M_\eta+1$ in the shifted set $\{a+1:a\in S_\eta\}$. The attained upper bound yields
+
+$$
+\begin{aligned}
+h(\eta)
+&=1+M_\eta\\
+&=\max\{a+1:a\in S_\eta\}\\
+&=\max\bigl(\{1\}\cup\{h(\omega)+1:\omega\in P(\eta)\}\bigr).
+\end{aligned}
+$$
+
+The last equality uses the shift of $0$ to $1$ and the shift of each predecessor height to $h(\omega)+1$.
+
+**II. Verification of the Admissibility Conditions**
+
+At birth tick zero, $h(\eta)=0$ and $0\ge0$ establish the initial floor $h(\eta)\ge0$. At every later tick, membership of $1$ in the set whose maximum equals $h(\eta)$ implies $h(\eta)\ge1$.
+
+If $\omega D\eta$, then $\omega\in P(\eta)$, and $\eta$ is a later occurrence. Membership of $h(\omega)+1$ in the same set yields
+
+$$
+h(\eta)=\max\bigl(\{1\}\cup\{h(\xi)+1:\xi\in P(\eta)\}\bigr)
+\ge h(\omega)+1.
+$$
+
+The initial floor, the later floor, and the direct-dependency inequality establish admissibility of $h$.
+
+**III. Pointwise Comparison by Strong Induction**
+
+Let $c$ denote an arbitrary admissible labeling. For each $n\in\mathbb N_0$, the induction assertion is
+
+$$
+\forall\eta\quad b(\eta)=n\ \Longrightarrow\ c(\eta)\ge h(\eta).
+$$
+
+At $n=0$, initialization implies $h(\eta)=0$ for every occurrence with $b(\eta)=0$. The initial floor for $c$ yields
+
+$$
+c(\eta)\ge0=h(\eta).
+$$
+
+Let $n$ denote a positive birth tick. Assume the assertion for every birth tick $j<n$. Let $\eta$ denote an arbitrary occurrence with $b(\eta)=n$. The later floor for $c$ implies $c(\eta)\ge1$. For any $\omega\in P(\eta)$, let $j$ denote $b(\omega)$. The comparison from Part I establishes $j<n$. The induction hypothesis at $j$ yields $c(\omega)\ge h(\omega)$. Adding one to both sides and using admissibility across $\omega D\eta$ yields
+
+$$
+c(\eta)\ge c(\omega)+1\ge h(\omega)+1 .
+$$
+
+Every member of $\{1\}\cup\{h(\omega)+1:\omega\in P(\eta)\}$ is bounded by $c(\eta)$ from above. Its maximum belongs to the set and equals $h(\eta)$. The bound on that member establishes $c(\eta)\ge h(\eta)$ at tick $n$. When there are no predecessors, the set is $\{1\}$ and the same bound yields $c(\eta)\ge1=h(\eta)$.
+
+If the assertion failed at any tick, its failing ticks would form a nonempty subset of $\mathbb N_0$ with a least element. The base case excludes zero. At any positive least failing tick, the assertion holds at every smaller tick. The induction step then implies that the assertion holds at the supposed failing tick. This contradiction establishes the assertion at every birth tick.
+
+**IV. Least Admissible Labeling**
+
+Let $\mathcal C$ denote the set of admissible labelings. Membership $h\in\mathcal C$ follows from Part II. Part III applies to each $c\in\mathcal C$, and every occurrence has a birth tick in $\mathbb N_0$. These facts yield
+
+$$
+h\in\mathcal C
+\qquad\text{and}\qquad
+\forall c\in\mathcal C\ \forall\eta,\quad h(\eta)\le c(\eta).
+$$
+
+These are the membership and comparison conditions for $h$ to be the pointwise least element of $\mathcal C$.
+
+Q.E.D.
+
+### 1.4.8.2 Commentary: Causal Height and Scheduler Delay {#1.4.8.2}
+
+:::info[**Invariance of Least Causal Heights under Dependency-Preserving Rescheduling**]
+:::
+
+The birth tick places an occurrence in a particular execution. Its causal height records the integer constraints imposed by the occurrences on which it depends. A global delay can move an occurrence to a later tick while preserving both its predecessors and its initial or later status. When those data are preserved throughout the history, the admissibility conditions are identical, so the pointwise least heights coincide (**Least Admissible Causal Height** <Ref id="1.4.8" label="§1.4.8" />).
+
+The preservation condition matters when updates are rescheduled. Moving a creation across a deletion can change which incoming occurrences are present in its pre-tick snapshot. A later insertion of the same edge can also replace a predecessor by a distinct occurrence, even if the active adjacency looks the same. The fixed dependency relation and birth floors therefore determine what the height records. Changes to those inputs require a new evaluation of the recurrence.
+
+### 1.4.8.3 Type-Theoretic Validation via Lean 4 Core {#1.4.8.3}
+
+:::note[**Lean 4 Encoding of Least Admissible Causal Height via Strong Birth-Tick Induction**]
+:::
+
+Type-theoretic certification of the pointwise minimality and uniqueness claims established in **Least Admissible Causal Height** <Ref id="1.4.8" label="§1.4.8" /> proceeds via the following verification strategy:
+
+1.  **Model:** Birth-ordered causal dependency relations, zero-initialized source-maximum height labelings, admissible integer labelings, and the concrete incoming-maximum insertion height on finite timestamped graphs represent minimal causal height assignment.
+2.  **Certified Claims:** The module certifies that the source-maximum recurrence yields a pointwise least admissible labeling, that this least admissible labeling is unique, and that the concrete insertion height is the least positive height exceeding all active incoming heights at the source in **Least Admissible Causal Height** <Ref id="1.4.8.1" label="§1.4.8.1" />.
+3.  **Scope Boundary:** Strict birth-tick precedence across direct dependencies and the source-maximum recurrence are supplied as explicit premises. Rescheduling protocols that alter snapshot membership lie outside this order-theoretic certificate.
+
+```lean
+import QBD.Ch01.Defs
+
+namespace QBD.Ch01
+
+universe u
+
+variable {Ω : Type u}
+
+-- The source-maximum height is bounded by every admissible labeling.
+/-- Strong induction on birth tick compares the initialized height or its attaining
+    predecessor with the corresponding admissible lower bound. -/
+theorem source_max_pointwise_least {birth : Ω → Nat} {D : Ω → Ω → Prop} {h c : Ω → Nat}
+    (birthRules : CausalBirthRules birth D) (source : SourceMaximumHeight birth D h)
+    (admissible : AdmissibleLabeling birth D c) (η : Ω) : h η ≤ c η := by
+  have compare : ∀ n, ∀ occurrence, birth occurrence = n → h occurrence ≤ c occurrence := by
+    intro n
+    induction n using Nat.strongRecOn with
+    | ind n ih =>
+      intro occurrence tick
+      rcases n with _ | n
+      · rw [source.1 occurrence tick]
+        exact Nat.zero_le _
+      · have later : 0 < birth occurrence := tick.symm ▸ Nat.zero_lt_succ n
+        rcases (source.2 occurrence later).2 with floor | ⟨ω, predecessor, attained⟩
+        · rw [floor]
+          exact admissible.1 occurrence later
+        · have earlier := birthRules.predecessor_earlier predecessor
+          rw [tick] at earlier
+          have smaller := ih (birth ω) earlier ω rfl
+          rw [attained]
+          exact Nat.le_trans (Nat.succ_le_succ smaller) (admissible.2 ω occurrence predecessor)
+  exact compare (birth η) η rfl
+
+-- The recurrence determines a unique source-maximum height.
+/-- Each of two source-maximum labelings is admissible and pointwise bounded by the other. -/
+theorem source_max_unique_least {birth : Ω → Nat} {D : Ω → Ω → Prop} {h₁ h₂ : Ω → Nat}
+    (birthRules : CausalBirthRules birth D) (first : SourceMaximumHeight birth D h₁)
+    (second : SourceMaximumHeight birth D h₂) (η : Ω) : h₁ η = h₂ η :=
+  Nat.le_antisymm
+    (source_max_pointwise_least birthRules first (source_max_is_admissible birthRules second) η)
+    (source_max_pointwise_least birthRules second (source_max_is_admissible birthRules first) η)
+
+/-- The recurrence supplies the pointwise least admissible height. -/
+theorem source_max_least_admissible {birth : Ω → Nat} {D : Ω → Ω → Prop} {h : Ω → Nat}
+    (birthRules : CausalBirthRules birth D) (source : SourceMaximumHeight birth D h) :
+    PointwiseLeastAdmissible birth D h :=
+  ⟨source_max_is_admissible birthRules source, fun _ candidate =>
+    source_max_pointwise_least birthRules source candidate⟩
+
+/-- The concrete insertion height is the least height above zero and every incoming height. -/
+theorem new_creation_height_least {N : Nat} (G : TimestampedGraph (AbstractEvent N))
+    (source : AbstractEvent N) :
+    (1 ≤ newCreationHeight G source ∧
+      ∀ x, G.E (x, source) = true → G.H (x, source) < newCreationHeight G source) ∧
+    ∀ c, 1 ≤ c → (∀ x, G.E (x, source) = true → G.H (x, source) < c) →
+      newCreationHeight G source ≤ c := by
+  obtain ⟨upper, attained⟩ := G.incomingMaximum_spec source
+  simp only [newCreationHeight, Nat.add_comm 1]
+  refine ⟨⟨Nat.succ_le_succ (Nat.zero_le _), fun x active => Nat.lt_succ_of_le (upper x active)⟩, ?_⟩
+  intro c positive exceeds
+  rcases attained with zero | ⟨x, active, height⟩
+  · simpa only [zero] using positive
+  · rw [height]
+    exact Nat.succ_le_of_lt (exceeds x active)
+
+end QBD.Ch01
+
+#print axioms QBD.Ch01.source_max_least_admissible
+#print axioms QBD.Ch01.source_max_unique_least
+#print axioms QBD.Ch01.new_creation_height_least
+```
+
+**Verification Summary:**
+
+The machine-checked proofs establish by strong induction on birth tick that the zero-initialized source-maximum height is the unique pointwise least admissible labeling, and that the concrete insertion rule selects the least positive height strictly above all incoming heights at the source vertex. Scheduler policies that change predecessor availability remain outside this formalization. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the logical claims of **Least Admissible Causal Height** <Ref id="1.4.8" label="§1.4.8" />.
+
+---
+
+### 1.4.9 Proof: Monotonicity of History {#1.4.9}
 
 :::tip[**Synthesis of Irreflexivity via Transitivity to Establish Global Acyclicity**]
 :::
@@ -2528,6 +4361,8 @@ $$
 $$
 
 Stable self-loop assignment also has the independent obstruction $h\ge h+1$ (**Irreflexivity of Timestamps** <Ref id="1.4.6" label="§1.4.6" />). Physical self-loops are excluded directly by the irreflexive edge constraint.
+
+The source-maximum assignment is the pointwise least admissible labeling (**Least Admissible Causal Height** <Ref id="1.4.8" label="§1.4.8" />).
 
 **II. Finite Dependency Paths**
 
@@ -2551,6 +4386,70 @@ $$
 A reversed dependency chain $\omega_{j+1}D^+\omega_j$ satisfies $h(\omega_{j+1})\le h(\omega_j)-1$. Induction gives $h(\omega_j)+j\le h(\omega_0)$. Taking $j=h(\omega_0)+1$ contradicts nonnegativity. Therefore no infinite descending dependency chain exists, and $D^+$ is a well-founded strict partial order on creation occurrences.
 
 Q.E.D.
+
+### 1.4.9.1 Type-Theoretic Validation via Lean 4 Core {#1.4.9.1}
+
+:::note[**Lean 4 Encoding of History Monotonicity via Modular Order Assembly and Height Measure**]
+:::
+
+Type-theoretic certification of the causal order and least-labeling synthesis established in **Monotonicity of History** <Ref id="1.4.5" label="§1.4.5" /> proceeds via the following verification strategy:
+
+1.  **Model:** The assembly module imports the three certified Chapter 1 timestamp-irreflexivity, transitive-monotonicity, and least-admissible-height modules to assemble the full order-theoretic structure on creation occurrences.
+2.  **Certified Claims:** The module certifies strict monotonicity along direct dependency chains and nonempty transitive paths, irreflexivity, asymmetry, transitivity, well-foundedness of the transitive dependency relation, and unique pointwise minimality of the source-maximum height in **Monotonicity of History** <Ref id="1.4.9" label="§1.4.9" />.
+3.  **Scope Boundary:** Causal birth rules and the source-maximum recurrence are supplied as abstract premises on an occurrence type. Concrete snapshot evolution and spatial cycle dynamics remain outside this order-theoretic assembly.
+
+```lean
+import QBD.Ch01.L1_4_6_TimestampIrreflexivity
+import QBD.Ch01.L1_4_7_TransitiveCausalMonotonicity
+import QBD.Ch01.L1_4_8_LeastAdmissibleHeight
+
+namespace QBD.Ch01
+
+universe u
+
+variable {Ω : Type u}
+
+-- The order and least-labeling conclusions of Monotonicity of History.
+structure HistoryMonotonicity (birth : Ω → Nat) (D : Ω → Ω → Prop) (h : Ω → Nat) : Prop where
+  chain_height_increasing : ∀ {k : Nat} {chain : Fin k → Ω}, DirectDependencyChain D chain →
+    ∀ {i j : Fin k}, i < j → h (chain i) + (j.val - i.val) ≤ h (chain j) ∧ h (chain i) < h (chain j)
+  height_increasing : ∀ {ω η}, Reachable D ω η → h ω < h η
+  irreflexive : ∀ ω, ¬ Reachable D ω ω
+  asymmetric : ∀ {ω η}, Reachable D ω η → ¬ Reachable D η ω
+  transitive : ∀ {ω η ζ}, Reachable D ω η → Reachable D η ζ → Reachable D ω ζ
+  well_founded : WellFounded (Reachable D)
+  least : PointwiseLeastAdmissible birth D h
+  unique_least : ∀ c, PointwiseLeastAdmissible birth D c → ∀ η, h η = c η
+
+-- Theorem 1.4.5 and §1.4.9 on creation-occurrence dependencies.
+/-- The closure is a well-founded strict order under the height measure, and the
+    source-maximum recurrence supplies the unique pointwise least admissible height. -/
+theorem monotonicity_of_history {birth : Ω → Nat} {D : Ω → Ω → Prop} {h : Ω → Nat}
+    (birthRules : CausalBirthRules birth D) (source : SourceMaximumHeight birth D h) :
+    HistoryMonotonicity birth D h := by
+  have admissible := source_max_is_admissible birthRules source
+  have increases : ∀ {ω η}, Reachable D ω η → h ω < h η := dplus_height_strict_increase admissible
+  have least : PointwiseLeastAdmissible birth D h :=
+    source_max_least_admissible birthRules source
+  refine ⟨?_, @increases, ?_, ?_, @Reachable.trans Ω D, ?_, least, ?_⟩
+  · intro k chain dependencies i j order
+    exact chain_height_strict_mono (source_max_chain_creation birthRules source dependencies) order
+  · have strict : StrictCausalMonotonicity D h := fun _ _ step => admissible.2 _ _ step
+    exact dependency_irreflexive strict
+  · intro ω η forward backward
+    exact Nat.lt_asymm (increases forward) (increases backward)
+  · exact Subrelation.wf (fun path => increases path) (measure h).wf
+  · intro c candidate η
+    exact Nat.le_antisymm (least.2 c candidate.1 η) (candidate.2 h admissible η)
+
+end QBD.Ch01
+
+#print axioms QBD.Ch01.monotonicity_of_history
+```
+
+**Verification Summary:**
+
+The machine-checked proof assembles the per-lemma irreflexivity, transitive monotonicity, and least-height certificates into a single closed theorem showing that the nonempty transitive dependency closure is a well-founded strict partial order whose unique pointwise least admissible height is the source-maximum recurrence. Concrete graph update scheduling remains outside this abstract order-theoretic module. The Lean 4 kernel accepts the closed proof term using only standard axioms, certifying the logical synthesis of **Monotonicity of History** <Ref id="1.4.9" label="§1.4.9" />.
 
 ---
 
@@ -2582,20 +4481,28 @@ Admissible transformations are restricted to a Task Space containing only those 
 :::tip[**Mathematical Characterization of the Admissible Transformation Space as a Formal Architecture**]
 :::
 
-Let the **Elementary Task Space** $\mathfrak T(G)$ consist of guarded additions and deletions on a fixed spatial vertex set $V$. An addition changes one absent directed pair to present, preserves irreflexivity and asymmetry, assigns the source-side causal height, and satisfies the applicable candidate-relative PUC and causal-admission predicates; a deletion removes one present edge without erasing its historical occurrence (**Creation Timestamp** <Ref id="1.4.4" label="§1.4.4" />). The uniqueness predicate is candidate-relative (**Principle of Unique Causality (PUC)** <Ref id="2.3.4" label="§2.3.4" />).
+Let the **Elementary Task Space** $\mathfrak T(G)$ consist of elementary additions and deletions on a fixed spatial vertex set $V$. An addition inserts a directed pair between distinct vertices when both orientations are absent. It assigns the source-side causal height and records the new occurrence (**Creation Timestamp** <Ref id="1.4.4" label="§1.4.4" />). A deletion removes a present edge from the active graph and retains its historical occurrence.
 
-Each primitive preserves $V$, changes at most one active edge, and leaves all surviving occurrence heights unchanged. Spatial triangle creation is permitted. The event dependency order, rather than all active spatial adjacency, is the chronological structure. A fixed-snapshot parallel merge and a sequential re-evaluation of guards are different task schedules.
+Each primitive preserves $V$, changes exactly one active edge, and leaves all surviving occurrence heights unchanged.
+
+**Lean 4 (`QBD.Ch01.Defs`):**
+
+```lean
+/-- §1.5.1 Elementary tasks admissible at the input snapshot. -/
+abbrev ElementaryTaskSpace {N : Nat} (G : CausalGraphSubstrate N) :=
+  {task : VacuumTask N // task.Legal G.snapshot.E}
+```
 
 ### 1.5.1.1 Commentary: Kinematic Purity and Independence {#1.5.1.1}
 
 :::info[**Separation of Kinematic Feasibility from Dynamical Weighting**]
 :::
 
-A defining virtue of this task-theoretic formulation resides in its kinematic purity: membership in $\mathfrak{T}$ invokes no oracle of probability, no calculus of free energy, nor any measure of dynamical preferability. The space enumerates merely the structural feasibility of flux, remaining agnostic to enactment frequency or energetic toll. An addition $\mathfrak{T}_{add}(u,v)$ qualifies if irreflexive and compliant with the **Monotonicity of History**, but its thermodynamic viability ($\Delta F < 0$ at vacuum temperature) defers to the **Addition Mode** <Ref id="4.5.3" label="§4.5.3" />. Deletions preserve $H$'s monotonicity yet postpone Landauer costs until **Deletion Mode** <Ref id="4.5.4" label="§4.5.4" /> is active.
+A defining virtue of this task-theoretic formulation resides in its kinematic purity: membership in $\mathfrak{T}$ invokes no oracle of probability, no calculus of free energy, nor any measure of dynamical preferability. The space enumerates merely the structural feasibility of flux, remaining agnostic to enactment frequency or energetic toll <Cite id="A.28" label="(Deutsch & Marletto, 2015)" />. An addition $\mathfrak{T}_{add}(u,v)$ checks both orientations against the input snapshot, while a deletion checks that the edge to be removed is present. In a sequence of tasks, each edit checks these conditions against its own input. A change in free energy $\Delta F$ concerns the thermodynamic selection of an edit from this space.
  
- Within this space, transformations exclude infinite structural jumps, retroactive alteration of historical birth ticks, and the self-loops ruled out alongside **Directed Causal Link** <Ref id="2.1.1" label="§2.1.1" />. Because every legal transition holds the finite vertex set fixed ($V' = V$) and bounds each created edge's causal height $H'(u,v)$ by its incoming predecessors rather than imposing continuum metrics, **Monotonicity of History** <Ref id="1.4.5" label="§1.4.5" /> holds across all elementary steps. Independent of probabilistic weighting or energetic viability, $\mathfrak{T}$ enumerates exhaustively "what can be built" from discrete relations, serving as the kinematic substrate upon which dynamical laws impose selection <Cite id="A.58" label="(Abramsky, 2023)" />.
+Within this space, transformations exclude infinite structural jumps, retroactive alteration of historical birth ticks, and the self-loops ruled out by the **Causal Graph Substrate** <Ref id="1.4.1" label="§1.4.1" />. Every elementary transition holds the finite vertex set fixed ($V' = V$). Each creation assigns a height strictly above those of its incoming predecessors and retains their records, preserving **Monotonicity of History** <Ref id="1.4.5" label="§1.4.5" />. Independent of probabilistic weighting or energetic viability, $\mathfrak{T}$ enumerates exhaustively "what can be built" from discrete relations, serving as the kinematic substrate upon which dynamical laws impose selection <Cite id="A.83" label="(Abramsky, 2023)" />.
  
- This stratification upholds **Coherentist Justification**. Ontology affords the task space, while axioms constrain its potential to the **Principle of Unique Causality (PUC)** <Ref id="2.3.4" label="§2.3.4" />. Finally, the dynamics impose the **Universal Constructor** <Ref id="4.5.1" label="§4.5.1" />. The vacuum's relationality thus emerges as the agent of becoming: persistent yet enabling the full cycle of construction that begets the universe from nullity. This independence ensures modularity: alterations to dynamical parameters (e.g., temperature scaling) perturb selection without reshaping kinematic possibility, facilitating isolation of ontology from mechanism and permitting the theory's scalability across regimes.
+This stratification upholds **Coherentist Justification**. Ontology affords the task space, while the axioms govern which edits receive physical admission. The dynamics select among admitted edits. The vacuum's relationality thus emerges as the agent of becoming: persistent yet enabling the full cycle of construction that begets the universe from nullity. This independence ensures modularity: alterations to dynamical parameters (e.g., temperature scaling) perturb selection without reshaping kinematic possibility, facilitating isolation of ontology from mechanism and permitting the theory's scalability across regimes.
 
 ---
 
@@ -2604,7 +4511,7 @@ A defining virtue of this task-theoretic formulation resides in its kinematic pu
 :::tip[**Formal Specification of the Primitive Edge Insertion Operator via Edge Addition Task**]
 :::
 
-Let the **Edge Addition Task** $\mathfrak T_{add}(u,v)$ act on $G_t=(V,E_t,H_t)$ for an absent pair $(u,v)$ with $u\ne v$ and $(v,u)\notin E_t$. Its admitted candidate includes the required geometric and causal guard evidence. The updated components are
+Let the **Edge Addition Task** $\mathfrak T_{add}(u,v)$ act on $G_t=(V,E_t,H_t)$ for an absent pair $(u,v)$ with $u\ne v$ and $(v,u)\notin E_t$. The output snapshot $G'=(V',E',H')$ has the following vertex set, active edge set, and causal-height map.
 
 $$
 V'=V,\qquad E'=E_t\cup\{(u,v)\},\qquad
@@ -2612,16 +4519,30 @@ H'|_{E_t}=H_t,\qquad
 H'(u,v)=1+\max\bigl(\{H_t(x,u):(x,u)\in E_t\}\cup\{0\}\bigr).
 $$
 
-The transition from tick $t$ records the new occurrence $(u,v,t+1,H'(u,v))$. For a return chord across $v\to w\to u$, PUC is evaluated relative to that candidate (**Principle of Unique Causality (PUC)** <Ref id="2.3.4" label="§2.3.4" />). Passing PUC is one guard, not an assertion that every other guard holds. The target spatial graph can contain the newly closed triangle.
+The creation ledger at tick $t+1$ is $\mathcal E_{t+1}=\mathcal E_t\cup\{(u,v,t+1,H'(u,v))\}$.
+
+**Lean 4 (`QBD.Ch01.Defs`):**
+
+```lean
+/-- §1.5.2 Insert one edge with its source-side height and append its creation record. -/
+def edgeAdditionTask {N : Nat} (G : CausalGraphSubstrate N) (u v : AbstractEvent N)
+    (_legal : (VacuumTask.add u v).Legal G.snapshot.E) : CausalGraphSubstrate N :=
+  let height := newCreationHeight G.snapshot u
+  let birth := G.tick + 1
+  { tick := birth
+    snapshot := addRecordedEdge (u, v) height G.snapshot
+    activeBirth := updateAt G.activeBirth (u, v) birth
+    ledger := G.ledger ++ [⟨(u, v), birth, height⟩] }
+```
 
 ### 1.5.2.1 Commentary: Causal Construction {#1.5.2.1}
 
 :::info[**Accretion of Causal Links and Relational Horizon Expansion**]
 :::
 
-The edge addition task $\mathfrak{T}_{add}(u, v)$ serves as the primitive creation operator that accretes a novel causal link $e = (u, v)$ while preserving $H_t$ on existing edges and assigning the new link causal height $H'(u, v) = 1 + \max(\{H_t(x, u) : (x, u) \in E_t\} \cup \{0\})$ alongside scheduler birth tick $b = t + 1$ (**Creation Timestamp** <Ref id="1.4.4" label="§1.4.4" />). Because $H'(u, v)$ advances along incoming predecessors rather than echoing the global tick $t_L$, spatially parallel additions share heights bounded by elapsed scheduler steps. In sparse early network evolution, such additions predominate, extending the relational horizon across previously unlinked vertex loci.
+The edge addition task $\mathfrak{T}_{add}(u, v)$ serves as the primitive creation operator that accretes a novel causal link $e = (u, v)$ while preserving $H_t$ on existing edges and assigning the new link causal height $H'(u, v) = 1 + \max(\{H_t(x, u) : (x, u) \in E_t\} \cup \{0\})$ alongside scheduler birth tick $b = t + 1$ (**Creation Timestamp** <Ref id="1.4.4" label="§1.4.4" />). Additions at the same scheduler tick can receive different heights because the incoming heights at their sources can differ.
 
-By connecting an existing vertex pair, the edge addition task creates the structural preconditions for spatial geometry. For instance, adding a link across an open 2-path closes the triangular motif, instantiating a 3-cycle (**Geometric Quantum** <Ref id="2.3.3" label="§2.3.3" />) that defines an elementary unit of spatial area. Edge addition thus serves as the kinematic engine that builds 3D spatial hypersurfaces and 4D causal connectivity from fundamental relational steps.
+By connecting an existing vertex pair, the edge addition task creates the structural preconditions for spatial geometry. For instance, let $v\to w\to u$ be a simple directed two-path with both orientations between $u$ and $v$ absent. The insertion of $u\to v$ leaves $v\to w$ and $w\to u$ present. The three distinct vertices and their three edges form a **3-Cycle** <Ref id="1.2.8" label="§1.2.8" /> in the active graph. Closing the triangle creates one record, for the new edge. The supporting edges retain the heights and birth ticks recorded when they enter the graph.
 
 ---
 
@@ -2630,25 +4551,34 @@ By connecting an existing vertex pair, the edge addition task creates the struct
 :::tip[**Formal Specification of the Primitive Edge Excision Operator via Edge Deletion Task**]
 :::
 
-Let $G = (V, E, H)$ be a causal graph. For any edge $e = (u, v) \in E$, the **Edge Deletion Task** $\mathfrak{T}_{del}(u, v)$ is the mapping:
+Let the **Edge Deletion Task** $\mathfrak T_{del}(u,v)$ act on $G_t=(V,E_t,H_t)$ for $(u,v)\in E_t$. The output snapshot $G'=(V',E',H')$ has the following vertex set, active edge set, and causal-height map.
 
 $$
-\mathfrak{T}_{del}(u, v): G \mapsto G' = (V', E', H')
+V'=V,\qquad E'=E_t\setminus\{(u,v)\},\qquad H'=H_t|_{E'}.
 $$
 
-where the target components are defined by:
-1.  **Vertex Set**: $V' = V$.
-2.  **Edge Set**: $E' = E \setminus \{(u, v)\}$.
-3.  **Timestamp Assignment**: $H'$ is the restriction of $H$ to $E'$, satisfying $H'(e') = H(e')$ for all $e' \in E'$.
+The creation ledger at tick $t+1$ is $\mathcal E_{t+1}=\mathcal E_t$.
+
+**Lean 4 (`QBD.Ch01.Defs`):**
+
+```lean
+/-- §1.5.3 Delete an active edge while retaining its record in the ledger. -/
+def edgeDeletionTask {N : Nat} (G : CausalGraphSubstrate N) (u v : AbstractEvent N)
+    (_legal : (VacuumTask.del u v).Legal G.snapshot.E) : CausalGraphSubstrate N :=
+  { tick := G.tick + 1
+    snapshot := (deleteRecordedEdge (u, v) G.snapshot).1
+    activeBirth := updateAt G.activeBirth (u, v) 0
+    ledger := G.ledger }
+```
 
 ### 1.5.3.1 Commentary: Causal Destruction {#1.5.3.1}
 
 :::info[**Excision of Causal Links and Historical Poset Monotonicity**]
 :::
 
-The edge deletion task $\mathfrak{T}_{del}(u, v)$ executes the primitive excision transformation $G \to G - e$, where $e = (u, v) \in E$, removing an active link while preserving the immutable historical timestamp $H(e)$ and maintaining the global acyclicity of the target graph $G'$. This operation contracts superfluous connections and resolves local topological tensions, pruning redundant paths to enforce structural parsimony under **The Deletion Probability** <Ref id="4.5.7" label="§4.5.7" />.
+The edge deletion task $\mathfrak{T}_{del}(u, v)$ executes the primitive excision transformation $G \to G - e$, where $e = (u, v) \in E$, removing an active link while preserving the heights of surviving links. Because $E'\subseteq E$, every directed cycle in $G'$ already occurs in $G$. The excision can break a directed cycle that uses $e$ and leaves every cycle avoiding $e$ intact.
 
-$\mathfrak{T}_{del}$ is defined as a topological modification, not an informational erasure. Within the Elementary Task Space, the excision of a causal link $e$ removes the *active relation* (causal influence) while leaving intact the *historical occurrence* created when $e$ enters the graph. Under the append-only occurrence ledger, the scheduler birth tick $b(e) = t + 1$ and causal height $H_t(e)$ recorded at creation remain persistent facts of the universe's history even after geometric constituent $e$ leaves active snapshot $G'$. This distinction allows for pruning geometry without rewriting past occurrences, remaining consistent with **Monotonicity of History** <Ref id="1.4.5" label="§1.4.5" /> while incurring zero active-graph memory overhead. Once $e$ is pruned by $\mathfrak{T}_{del}$ (within the **Vacuum Repertoire** <Ref id="1.5.4" label="§1.5.4" />), $e$ is excised cleanly from active edge set $E'$, preserving strict computational sparsity without retaining deleted edges in memory.
+$\mathfrak{T}_{del}$ is defined as a topological modification, not an informational erasure. Within the Elementary Task Space, the excision of a causal link $e$ removes the *active relation* (causal influence) while leaving intact the *historical occurrence* created when $e$ enters the graph. Under the append-only occurrence ledger, the recorded scheduler birth tick and causal height remain persistent facts of the universe's history even after $e$ leaves the active snapshot $G'$. This distinction allows for pruning active relations without rewriting past occurrences, preserving the dependency order established by **Monotonicity of History** <Ref id="1.4.5" label="§1.4.5" />.
 
 ---
 
@@ -2657,7 +4587,7 @@ $\mathfrak{T}_{del}$ is defined as a topological modification, not an informatio
 :::info[**Vacuum Repertoire via Finite Composition and Recorded Rollback of Edge Tasks**]
 :::
 
-Let $\mathfrak T$ be the space of tasks witnessed by finite admissible sequences of guarded edge additions and deletions on a fixed vertex set $V$. Each task is a finite composition of the primitives, with active incidence determined by the edge set and rollback of each active update specified by the edited pair and its previous height.
+Let $\mathfrak T$ be the space of tasks witnessed by finite sequences of elementary edge additions and deletions on a fixed vertex set $V$. Each task is a finite composition of the primitives, with active incidence determined by the edge set and rollback of each active update specified by the edited pair and its previous height.
 
 ### 1.5.4.1 Commentary: Argument Outline {#1.5.4.1}
 
@@ -2672,14 +4602,16 @@ The proof proceeds by construction, decomposing any valid transformation in the 
 │
 ├── 1.5.5 Lemma: Relational Vertex Emergence
 │   ├── 1.5.5.1 Proof: Relational Vertex Emergence
-│   └── 1.5.5.2 Commentary: Ontological Minimality
+│   ├── 1.5.5.2 Commentary: Ontological Minimality
+│   └── 1.5.5.3 Validation: Lean 4 Core
 │
 ├── 1.5.6 Lemma: Reversibility of Primitives
 │   ├── 1.5.6.1 Proof: Reversibility of Primitives
-│   └── 1.5.6.2 Commentary: Constructor Reversibility
+│   ├── 1.5.6.2 Commentary: Constructor Reversibility
+│   └── 1.5.6.3 Validation: Lean 4 Core
 │
-├── 1.5.7 Proof: Vacuum Repertoire
-└── 1.5.8 Validation: Lean 4 Core
+└── 1.5.7 Proof: Vacuum Repertoire
+    └── 1.5.7.1 Validation: Lean 4 Core
 ```
 
 ### 1.5.4.2 Diagram: Task Repertoire {#1.5.4.2}
@@ -2704,9 +4636,9 @@ The proof proceeds by construction, decomposing any valid transformation in the 
 
    --------------------------------------------------------------
    CONSTRAINTS:
-   1. Acyclicity: Addition cannot close a loop (unless 3-cycle).
-   2. Monotonicity: H(e) = 1 + max(H_in) <= Current t_L.
-   3. Reversibility: If Add is possible, Del is possible.
+   1. Addition: Distinct endpoints with both orientations absent.
+   2. New height: H(e) = 1 + max(incoming heights and zero).
+   3. Deletion: Edge present. Keep its creation record in the ledger.
 ```
 
 ---
@@ -2805,6 +4737,464 @@ This relational subordination guarantees that empty space cannot exist as an aut
 
 The result distinguishes the fixed ambient vertex set of this primitive repertoire from the vertices currently supported by at least one edge. Activation and isolation alter incidence status within that ambient set. Neither operation creates a new vertex label or proves an extension of the ambient set to arbitrary graph sizes. A variable-vertex model therefore needs a separately specified state-space construction; it cannot be inferred solely from an endpoint becoming active.
 
+### 1.5.5.3 Type-Theoretic Validation via Lean 4 Core {#1.5.5.3}
+
+:::note[**Lean 4 Encoding of Relational Vertex Emergence via Degree Updates and Motif Counting**]
+:::
+
+Type-theoretic certification of the incidence dynamics and motif bounds established in **Relational Vertex Emergence** <Ref id="1.5.5" label="§1.5.5" /> proceeds via the following verification strategy:
+
+1.  **Model:** Finite directed Boolean graphs on a fixed ambient vertex type, incoming and outgoing neighbor lists, total incidence degrees, active-vertex predicates, simple two-paths, deduplicated candidate chords, canonical directed triangles, and legal primitive task traces represent vertex subordination and local motif support.
+2.  **Certified Claims:** The module certifies exact degree update identities, active-vertex add and delete membership formulas, ambient vertex invariance, and preservation of causal adjacency across legal primitive traces in **Relational Vertex Emergence** <Ref id="1.5.5.1" label="§1.5.5.1" />, alongside the candidate-chord, canonical-triangle, and snapshot trial-exponent bounds used by **Finite Information Substrate** <Ref id="1.3.5" label="§1.3.5" />.
+3.  **Scope Boundary:** The ambient vertex cardinality is fixed and per-step legality is supplied as an explicit discrete premise. Variable-vertex state spaces and dynamical selection weights remain outside this kinematic Core certificate.
+
+```lean
+import QBD.Ch01.Defs
+
+namespace QBD.Ch01
+
+-- Ordered endpoint pairs of simple two-paths through a given middle vertex.
+def simpleTwoPathsThrough {N : Nat} (G : FinDiGraph N) (w : Fin N) : List (Fin N × Fin N) :=
+  ((inNeighbors G w).flatMap (fun v => (outNeighbors G w).map (fun u => (v, u)))).filter
+    (fun (v, u) => decide (v ≠ w ∧ w ≠ u ∧ v ≠ u))
+
+-- Count simple directed two-paths by their unique middle vertex.
+def simpleTwoPathCount {N : Nat} (G : FinDiGraph N) : Nat :=
+  finSum (fun w => (simpleTwoPathsThrough G w).length)
+
+-- Project every simple two-path to its ordered return chord and deduplicate the result.
+def candidateChords {N : Nat} (G : FinDiGraph N) : List (Fin N × Fin N) :=
+  ((List.finRange N).flatMap (fun w => (simpleTwoPathsThrough G w).map Prod.swap)).eraseDups
+
+-- Count the distinct ordered return chords supported by the graph's simple two-paths.
+def candidateChordCount {N : Nat} (G : FinDiGraph N) : Nat := (candidateChords G).length
+
+-- Keep exactly the simple two-paths that start at the least vertex and close into a directed cycle.
+def canonicalTrianglesThrough {N : Nat} (G : FinDiGraph N) (w : Fin N) : List (Fin N × Fin N) :=
+  (simpleTwoPathsThrough G w).filter (fun (v, u) => decide (v < w ∧ v < u) && G (u, v))
+
+-- Count each directed triangle by the middle vertex of its least-start rotation.
+def directedTriangleCount {N : Nat} (G : FinDiGraph N) : Nat :=
+  finSum (fun w => (canonicalTrianglesThrough G w).length)
+
+-- Pointwise bounds survive summation over a finite list.
+/-- Adding the pointwise inequality at each list element bounds the sum. -/
+private theorem sum_map_le {α : Type} {f g : α → Nat} (bound : ∀ x, f x ≤ g x) (xs : List α) :
+    (xs.map f).sum ≤ (xs.map g).sum := by
+  induction xs with
+  | nil => exact Nat.le_refl _
+  | cons x xs ih => exact Nat.add_le_add (bound x) ih
+
+-- Summing a constant once per list element multiplies it by the length.
+/-- Induction adds one copy of the constant for each element. -/
+private theorem sum_map_const {α : Type} (xs : List α) (c : Nat) :
+    (xs.map (fun _ => c)).sum = xs.length * c := by
+  induction xs with
+  | nil => simp
+  | cons x xs ih => simp [ih, Nat.succ_mul, Nat.add_comm]
+
+-- The endpoint list contains exactly the simple two-paths through its middle vertex.
+/-- Membership requires the two directed edges and all three pairwise distinctness conditions. -/
+theorem simple_two_path_membership {N : Nat} (G : FinDiGraph N) (v w u : Fin N) :
+    (v, u) ∈ simpleTwoPathsThrough G w ↔
+      G (v, w) = true ∧ G (w, u) = true ∧ v ≠ w ∧ w ≠ u ∧ v ≠ u := by
+  simp only [simpleTwoPathsThrough, List.mem_filter, List.mem_flatMap, List.mem_map,
+    inNeighbors, outNeighbors, List.mem_finRange, true_and, Prod.mk.injEq, decide_eq_true_eq]
+  constructor
+  · rintro ⟨⟨source, incoming, target, outgoing, rfl, rfl⟩, distinct⟩
+    exact ⟨incoming, outgoing, distinct⟩
+  · rintro ⟨incoming, outgoing, distinct⟩
+    exact ⟨⟨v, incoming, u, outgoing, rfl, rfl⟩, distinct⟩
+
+-- Pairing distinct entries from two lists enumerates each ordered pair once.
+/-- Each row is duplicate-free by distinct right entries, and different rows have different left entries. -/
+private theorem paired_neighbors_nodup {α : Type} {xs ys : List α}
+    (left : xs.Nodup) (right : ys.Nodup) :
+    (xs.flatMap (fun x => ys.map (fun y => (x, y)))).Nodup := by
+  induction xs with
+  | nil => exact List.nodup_nil
+  | cons x xs ih =>
+    obtain ⟨fresh, rest⟩ := List.nodup_cons.1 left
+    rw [List.flatMap_cons, List.nodup_append]
+    refine ⟨?_, ih rest, ?_⟩
+    · exact List.Pairwise.map (fun y => (x, y)) (fun _ _ different eq => different (congrArg Prod.snd eq)) right
+    · intro first inRow second inRest equal
+      subst second
+      obtain ⟨y, _, firstPair⟩ := List.mem_map.1 inRow
+      obtain ⟨z, inOtherRow, inOtherMap⟩ := List.mem_flatMap.1 inRest
+      obtain ⟨q, _, otherPair⟩ := List.mem_map.1 inOtherMap
+      have same : x = z := congrArg Prod.fst (firstPair.trans otherPair.symm)
+      exact fresh (same.symm ▸ inOtherRow)
+
+-- Each simple two-path is counted once in its middle-vertex list.
+/-- Filtering the duplicate-free list of incoming and outgoing neighbor pairs preserves distinctness. -/
+theorem simple_two_path_nodup {N : Nat} (G : FinDiGraph N) (w : Fin N) :
+    (simpleTwoPathsThrough G w).Nodup := by
+  unfold simpleTwoPathsThrough
+  exact (paired_neighbors_nodup ((List.nodup_finRange N).filter _) ((List.nodup_finRange N).filter _)).filter _
+
+-- Deduplication preserves distinct entries and never increases length.
+/-- Retain the head and remove all its copies from the tail before continuing. -/
+private theorem eraseDups_distinct_and_shorter {α : Type} [BEq α] [LawfulBEq α] (xs : List α) :
+    xs.eraseDups.Nodup ∧ xs.eraseDups.length ≤ xs.length := by
+  induction size : xs.length using Nat.strongRecOn generalizing xs with
+  | ind n ih =>
+    rw [← size]
+    cases xs with
+    | nil => exact ⟨List.nodup_nil, Nat.le_refl _⟩
+    | cons x tail =>
+      let remaining := tail.filter (fun y => !y == x)
+      have lengthBound : remaining.length ≤ tail.length := List.length_filter_le _ _
+      have decreases : remaining.length < n := size ▸ Nat.lt_succ_of_le lengthBound
+      obtain ⟨distinct, shorter⟩ := ih remaining.length decreases remaining rfl
+      rw [List.eraseDups_cons, List.nodup_cons]
+      refine ⟨⟨?_, distinct⟩, Nat.succ_le_succ (Nat.le_trans shorter lengthBound)⟩
+      intro member
+      have kept := (List.mem_filter.1 (List.mem_eraseDups.1 member)).2
+      simp at kept
+
+-- The candidate list contains every supported ordered return chord exactly once.
+/-- Projection sends `(v, w, u)` to `(u, v)` and deduplication retains its membership. -/
+theorem candidate_chords_spec {N : Nat} (G : FinDiGraph N) :
+    (candidateChords G).Nodup ∧ ∀ u v, (u, v) ∈ candidateChords G ↔
+      ∃ w, (v, u) ∈ simpleTwoPathsThrough G w := by
+  refine ⟨(eraseDups_distinct_and_shorter _).1, ?_⟩
+  intro u v
+  simp only [candidateChords, List.mem_eraseDups, List.mem_flatMap, List.mem_finRange,
+    true_and, List.mem_map]
+  constructor
+  · rintro ⟨w, ⟨v', u'⟩, path, equal⟩
+    obtain ⟨rfl, rfl⟩ := Prod.mk.injEq .. |>.mp equal
+    exact ⟨w, path⟩
+  · rintro ⟨w, path⟩
+    exact ⟨w, (v, u), path, rfl⟩
+
+-- The number of distinct supported chords is bounded by the simple two-path count.
+/-- The projection produces one list entry per path, and deduplication can only reduce its length. -/
+theorem candidate_chord_count_le_two_paths {N : Nat} (G : FinDiGraph N) :
+    candidateChordCount G ≤ simpleTwoPathCount G := by
+  unfold candidateChordCount candidateChords simpleTwoPathCount finSum
+  refine Nat.le_trans (eraseDups_distinct_and_shorter _).2 ?_
+  rw [List.length_flatMap]
+  simp only [List.length_map]
+  exact Nat.le_refl _
+
+-- The triangle list at a middle vertex contains exactly the canonical directed cycles through it.
+/-- Closing the path supplies the third edge. The strictly least start selects one rotation
+    per cycle, and each selected path occurs once in its middle-vertex list. -/
+theorem canonical_triangles_spec {N : Nat} (G : FinDiGraph N) (w : Fin N) :
+    (canonicalTrianglesThrough G w).Nodup ∧ ∀ v u, (v, u) ∈ canonicalTrianglesThrough G w ↔
+      G (v, w) = true ∧ G (w, u) = true ∧ G (u, v) = true ∧ v < w ∧ v < u ∧ w ≠ u := by
+  refine ⟨(simple_two_path_nodup G w).filter _, ?_⟩
+  intro v u
+  simp only [canonicalTrianglesThrough, List.mem_filter, simple_two_path_membership,
+    Bool.and_eq_true, decide_eq_true_eq]
+  constructor
+  · rintro ⟨⟨first, second, _, middleNe, _⟩, ⟨least, closes⟩⟩
+    exact ⟨first, second, closes, least.1, least.2, middleNe⟩
+  · rintro ⟨first, second, closes, beforeMiddle, beforeLast, middleNe⟩
+    exact ⟨⟨first, second, fun eq => (Nat.ne_of_lt beforeMiddle) (congrArg Fin.val eq),
+      middleNe, fun eq => (Nat.ne_of_lt beforeLast) (congrArg Fin.val eq)⟩,
+      ⟨⟨beforeMiddle, beforeLast⟩, closes⟩⟩
+
+-- The number of canonical directed triangles is bounded by the simple two-path count.
+/-- At each middle vertex, the triangle list is a filter of the simple two-path list. -/
+theorem directed_triangle_count_le_two_paths {N : Nat} (G : FinDiGraph N) :
+    directedTriangleCount G ≤ simpleTwoPathCount G :=
+  sum_map_le (fun _ => List.length_filter_le _ _) _
+
+-- Count the full neighbor-pair list for one middle vertex.
+/-- Each incoming neighbor gives a row with exactly one pair per outgoing neighbor. -/
+private theorem two_path_count_at_le_degree_product {N : Nat} (G : FinDiGraph N) (w : Fin N) :
+    (simpleTwoPathsThrough G w).length ≤ d_in G w * d_out G w := by
+  unfold simpleTwoPathsThrough
+  refine Nat.le_trans (List.length_filter_le _ _) ?_
+  rw [List.length_flatMap]
+  simpa only [List.length_map, d_in, d_out, sum_map_const] using
+    (Nat.le_refl ((inNeighbors G w).length * (outNeighbors G w).length))
+
+-- Count simple two-paths by the degree product and the uniform degree bound.
+/-- Each middle vertex contributes at most its incoming times outgoing degree, which is at most `Δ²`. -/
+theorem two_path_count_bound {N : Nat} (G : FinDiGraph N) (Δ : Nat)
+    (degreeBound : ∀ w, d_in G w ≤ Δ ∧ d_out G w ≤ Δ) :
+    simpleTwoPathCount G ≤ finSum (fun w => d_in G w * d_out G w) ∧
+      finSum (fun w => d_in G w * d_out G w) ≤ N * Δ ^ 2 := by
+  refine ⟨sum_map_le (two_path_count_at_le_degree_product G) _, ?_⟩
+  have pointwise (w : Fin N) : d_in G w * d_out G w ≤ Δ ^ 2 := by
+    rw [Nat.pow_succ, Nat.pow_one]
+    exact Nat.mul_le_mul (degreeBound w).1 (degreeBound w).2
+  have total := sum_map_le pointwise (List.finRange N)
+  simpa only [finSum, sum_map_const, List.length_finRange] using total
+
+-- The snapshot exponent is bounded by three times the uniform path-count bound.
+/-- At most one return chord and at most one triangle per supporting path yield `A + 2C ≤ 3NΔ²`. -/
+theorem trial_exponent_bound {N : Nat} (G : FinDiGraph N) (Δ A C : Nat)
+    (degreeBound : ∀ w, d_in G w ≤ Δ ∧ d_out G w ≤ Δ)
+    (additions : A ≤ simpleTwoPathCount G) (deletions : C ≤ simpleTwoPathCount G) :
+    A + 2 * C ≤ 3 * Δ ^ 2 * N := by
+  obtain ⟨paths, products⟩ := two_path_count_bound G Δ degreeBound
+  have count := Nat.le_trans paths products
+  rw [Nat.mul_assoc, Nat.mul_comm (Δ ^ 2) N]
+  omega
+
+-- The concrete graph-derived trial exponent requires only the uniform degree bound.
+/-- Distinct supported return chords and canonical directed triangles are both bounded by
+    the same simple two-path count, so the snapshot exponent bound applies directly. -/
+theorem graph_trial_exponent_bound {N : Nat} (G : FinDiGraph N) (Δ : Nat)
+    (degreeBound : ∀ w, d_in G w ≤ Δ ∧ d_out G w ≤ Δ) :
+    candidateChordCount G + 2 * directedTriangleCount G ≤ 3 * Δ ^ 2 * N :=
+  trial_exponent_bound G Δ (candidateChordCount G) (directedTriangleCount G) degreeBound
+    (candidate_chord_count_le_two_paths G) (directed_triangle_count_le_two_paths G)
+
+-- The ambient vertex set in its canonical order, including isolated vertices.
+def ambientVertices {N : Nat} (_G : FinDiGraph N) : List (Fin N) := List.finRange N
+
+-- All snapshots of a run, including the input and final snapshots.
+def vacuumTrace {N : Nat} (G : FinDiGraph N) : List (VacuumTask N) → List (FinDiGraph N)
+  | [] => [G]
+  | task :: rest => G :: vacuumTrace (task.result G) rest
+
+-- Every task in a sequence is checked against its own input snapshot.
+def LegalVacuumSequence {N : Nat} (G : FinDiGraph N) : List (VacuumTask N) → Prop
+  | [] => True
+  | task :: rest => task.Legal G ∧ LegalVacuumSequence (task.result G) rest
+
+-- Positive total degree is exactly edge incidence.
+/-- A vertex is active precisely when it is the source or target of some present directed edge. -/
+theorem active_vertex_iff_incident {N : Nat} (G : FinDiGraph N) (x : Fin N) :
+    V_act G x ↔ ∃ y, G (y, x) = true ∨ G (x, y) = true := by
+  have incoming : 0 < d_in G x ↔ ∃ y, G (y, x) = true := by
+    simp only [d_in, inNeighbors, ← List.countP_eq_length_filter,
+      List.countP_pos_iff, List.mem_finRange, true_and]
+  have outgoing : 0 < d_out G x ↔ ∃ y, G (x, y) = true := by
+    simp only [d_out, outNeighbors, ← List.countP_eq_length_filter,
+      List.countP_pos_iff, List.mem_finRange, true_and]
+  constructor
+  · intro active
+    have positive : 0 < d_in G x ∨ 0 < d_out G x := by
+      change 0 < d_in G x + d_out G x at active
+      omega
+    rcases positive with input | output
+    · obtain ⟨y, edge⟩ := incoming.1 input
+      exact ⟨y, Or.inl edge⟩
+    · obtain ⟨y, edge⟩ := outgoing.1 output
+      exact ⟨y, Or.inr edge⟩
+  · rintro ⟨y, edge | edge⟩
+    · have positive := incoming.2 ⟨y, edge⟩
+      change 0 < d_in G x + d_out G x
+      omega
+    · have positive := outgoing.2 ⟨y, edge⟩
+      change 0 < d_in G x + d_out G x
+      omega
+
+-- A one-coordinate update replaces exactly one contribution to a duplicate-free count.
+/-- The updated count plus the old bit equals the old count plus the new bit when the key
+    occurs. With the key absent, the old and new contributions are both zero. -/
+private theorem countP_updateAt {α : Type} [DecidableEq α] (f : α → Bool) (key : α) (value : Bool)
+    (xs : List α) (distinct : xs.Nodup) :
+    xs.countP (updateAt f key value) + (if key ∈ xs then (f key).toNat else 0) =
+      xs.countP f + (if key ∈ xs then value.toNat else 0) := by
+  induction xs with
+  | nil => simp
+  | cons x tail ih =>
+    obtain ⟨fresh, rest⟩ := List.nodup_cons.1 distinct
+    by_cases here : x = key
+    · subst x
+      have unchanged : tail.countP (updateAt f key value) = tail.countP f := by
+        apply List.countP_congr
+        intro y member
+        have different : y ≠ key := fun equal => fresh (equal ▸ member)
+        simp [updateAt, different]
+      rw [List.countP_cons, List.countP_cons, unchanged]
+      simp only [List.mem_cons, true_or]
+      cases f key <;> cases value <;> simp [updateAt, Bool.toNat, Nat.add_comm, Nat.add_left_comm]
+    · have unchanged : updateAt f key value x = f x := by simp [updateAt, here]
+      rw [List.countP_cons, List.countP_cons, unchanged]
+      simp only [List.mem_cons, Ne.symm here, false_or]
+      have counts := ih rest
+      omega
+
+-- Outgoing degree changes only in the row of the edited edge's source.
+/-- Apply the one-coordinate count identity to the source row. All other rows are unchanged. -/
+private theorem out_degree_update {N : Nat} (G : FinDiGraph N) (u v x : Fin N) (value : Bool) :
+    d_out (updateAt G (u, v) value) x + (if x = u then (G (u, v)).toNat else 0) =
+      d_out G x + (if x = u then value.toNat else 0) := by
+  by_cases source : x = u
+  · subst x
+    have counts := countP_updateAt (fun y => G (u, y)) v value (List.finRange N) (List.nodup_finRange N)
+    unfold updateAt at counts
+    simpa [d_out, outNeighbors, ← List.countP_eq_length_filter, updateAt] using counts
+  · simp [d_out, outNeighbors, updateAt, source]
+
+-- Incoming degree changes only in the column of the edited edge's target.
+/-- Apply the one-coordinate count identity to the target column. All other columns are unchanged. -/
+private theorem in_degree_update {N : Nat} (G : FinDiGraph N) (u v x : Fin N) (value : Bool) :
+    d_in (updateAt G (u, v) value) x + (if x = v then (G (u, v)).toNat else 0) =
+      d_in G x + (if x = v then value.toNat else 0) := by
+  by_cases target : x = v
+  · subst x
+    have counts := countP_updateAt (fun y => G (y, v)) u value (List.finRange N) (List.nodup_finRange N)
+    unfold updateAt at counts
+    simpa [d_in, inNeighbors, ← List.countP_eq_length_filter, updateAt] using counts
+  · simp [d_in, inNeighbors, updateAt, target]
+
+-- The outgoing degree change from inserting an absent pair.
+/-- Only the source gains an outgoing edge. -/
+theorem add_out_degree {N : Nat} (G : FinDiGraph N) (u v x : Fin N) (absent : G (u, v) = false) :
+    d_out (addAdjacency u v G) x = d_out G x + (if x = u then 1 else 0) := by
+  simpa [addAdjacency, absent, Bool.toNat] using out_degree_update G u v x true
+
+-- The incoming degree change from inserting an absent pair.
+/-- Only the target gains an incoming edge. -/
+theorem add_in_degree {N : Nat} (G : FinDiGraph N) (u v x : Fin N) (absent : G (u, v) = false) :
+    d_in (addAdjacency u v G) x = d_in G x + (if x = v then 1 else 0) := by
+  simpa [addAdjacency, absent, Bool.toNat] using in_degree_update G u v x true
+
+-- The total incidence change from inserting an absent pair.
+/-- Sum the outgoing and incoming changes to add one contribution at each endpoint. -/
+theorem add_total_degree {N : Nat} (G : FinDiGraph N) (u v x : Fin N) (absent : G (u, v) = false) :
+    d_tot (addAdjacency u v G) x = d_tot G x + (if x = u then 1 else 0) + (if x = v then 1 else 0) := by
+  unfold d_tot
+  rw [add_out_degree G u v x absent, add_in_degree G u v x absent]
+  ac_rfl
+
+-- Addition activates both endpoints and retains all previously active vertices.
+/-- The degree increments make each endpoint active and leave all other degrees unchanged. -/
+theorem add_active_vertices {N : Nat} (G : FinDiGraph N) (u v x : Fin N) (absent : G (u, v) = false) :
+    V_act (addAdjacency u v G) x ↔ V_act G x ∨ x = u ∨ x = v := by
+  unfold V_act
+  rw [add_total_degree G u v x absent]
+  by_cases source : x = u <;> by_cases target : x = v <;> simp [source, target] <;> omega
+
+-- The outgoing degree change from deleting a present pair.
+/-- The source loses one outgoing incidence. The additive form avoids truncated subtraction. -/
+theorem del_out_degree {N : Nat} (G : FinDiGraph N) (u v x : Fin N) (present : G (u, v) = true) :
+    d_out (delAdjacency u v G) x + (if x = u then 1 else 0) = d_out G x := by
+  simpa [delAdjacency, present, Bool.toNat] using out_degree_update G u v x false
+
+-- The incoming degree change from deleting a present pair.
+/-- The target loses one incoming incidence. The additive form records the exact loss. -/
+theorem del_in_degree {N : Nat} (G : FinDiGraph N) (u v x : Fin N) (present : G (u, v) = true) :
+    d_in (delAdjacency u v G) x + (if x = v then 1 else 0) = d_in G x := by
+  simpa [delAdjacency, present, Bool.toNat] using in_degree_update G u v x false
+
+-- The total incidence change from deleting a present pair.
+/-- Add the incoming and outgoing losses to the new degree to recover the old degree. -/
+theorem del_total_degree {N : Nat} (G : FinDiGraph N) (u v x : Fin N) (present : G (u, v) = true) :
+    d_tot (delAdjacency u v G) x + (if x = u then 1 else 0) + (if x = v then 1 else 0) = d_tot G x := by
+  have output := del_out_degree G u v x present
+  have input := del_in_degree G u v x present
+  unfold d_tot
+  omega
+
+-- Deletion removes an endpoint from the active set exactly at old degree one.
+/-- Distinct endpoints lose one incidence each, and every other total degree is unchanged. -/
+theorem del_active_vertices {N : Nat} (G : FinDiGraph N) (u v x : Fin N)
+    (distinct : u ≠ v) (present : G (u, v) = true) :
+    V_act (delAdjacency u v G) x ↔ V_act G x ∧ ¬ ((x = u ∨ x = v) ∧ d_tot G x = 1) := by
+  have oneLoss {old new : Nat} (loss : new + 1 = old) : 0 < new ↔ 0 < old ∧ old ≠ 1 := by
+    constructor
+    · intro positive
+      exact ⟨by omega, fun one => by omega⟩
+    · intro ⟨_, notOne⟩
+      exact Nat.pos_of_ne_zero (fun zero => notOne (by omega))
+  have balance := del_total_degree G u v x present
+  unfold V_act
+  by_cases source : x = u
+  · have target : x ≠ v := fun equal => distinct (source.symm.trans equal)
+    rw [ite_eq_left source, ite_eq_right target, Nat.add_zero] at balance
+    simp only [show x = u ∨ x = v from Or.inl source, true_and]
+    exact oneLoss balance
+  · by_cases target : x = v
+    · rw [ite_eq_right source, ite_eq_left target, Nat.add_zero] at balance
+      simp only [show x = u ∨ x = v from Or.inr target, true_and]
+      exact oneLoss balance
+    · simp only [ite_eq_right source, ite_eq_right target, Nat.add_zero] at balance
+      simp [source, target, balance]
+
+-- Legal primitive tasks preserve irreflexivity and asymmetry.
+/-- The diagonal is untouched. Insertion checks the reverse edge, and deletion only removes an edge. -/
+theorem vacuum_task_preserves_causality {N : Nat} (G : FinDiGraph N) (task : VacuumTask N)
+    (causal : CausalAdjacency G) (legal : task.Legal G) : CausalAdjacency (task.result G) := by
+  have diagonalUnchanged (u v x : Fin N) (different : u ≠ v) (value : Bool) :
+      updateAt G (u, v) value (x, x) = false := by
+    have other : (x, x) ≠ (u, v) := by
+      intro equal
+      obtain ⟨source, target⟩ := Prod.mk.injEq .. |>.mp equal
+      exact different (source.symm.trans target)
+    simp [updateAt, other, causal.1 x]
+  cases task with
+  | add u v =>
+    obtain ⟨different, _, reverseAbsent⟩ := legal
+    refine ⟨fun x => diagonalUnchanged u v x different true, ?_⟩
+    intro x y present
+    change updateAt G (u, v) true (x, y) = true at present
+    change updateAt G (u, v) true (y, x) = false
+    by_cases edited : (x, y) = (u, v)
+    · obtain ⟨rfl, rfl⟩ := Prod.mk.injEq .. |>.mp edited
+      simp [updateAt, Ne.symm different, reverseAbsent]
+    · have wasPresent : G (x, y) = true := by simpa [updateAt, edited] using present
+      have reverseUnedited : (y, x) ≠ (u, v) := by
+        intro equal
+        obtain ⟨rfl, rfl⟩ := Prod.mk.injEq .. |>.mp equal
+        rw [reverseAbsent] at wasPresent
+        contradiction
+      simp [updateAt, reverseUnedited, causal.2 x y wasPresent]
+  | del u v =>
+    obtain ⟨different, _⟩ := legal
+    refine ⟨fun x => diagonalUnchanged u v x different false, ?_⟩
+    intro x y present
+    change updateAt G (u, v) false (x, y) = true at present
+    change updateAt G (u, v) false (y, x) = false
+    have wasPresent : G (x, y) = true := by
+      unfold updateAt at present
+      split at present
+      · contradiction
+      · exact present
+    unfold updateAt
+    split
+    · rfl
+    · exact causal.2 x y wasPresent
+
+-- Ambient vertices and incidence throughout any finite primitive sequence.
+/-- Every snapshot stays on the same `Fin N`. Its ambient enumeration is unchanged,
+    and its active vertices are precisely the endpoints of its present edges. -/
+theorem ambient_vertex_set_invariant {N : Nat} (G : FinDiGraph N) (tasks : List (VacuumTask N)) :
+    ∀ S ∈ vacuumTrace G tasks,
+      ambientVertices S = ambientVertices G ∧ (ambientVertices S).length = N ∧
+      (∀ x, V_act S x ↔ ∃ y, S (y, x) = true ∨ S (x, y) = true) := by
+  intro S _
+  exact ⟨rfl, List.length_finRange, active_vertex_iff_incident S⟩
+
+-- Causal adjacency holds at every step of a finite legal sequence.
+/-- Induction checks each legal edit against its input and propagates the causal adjacency conditions. -/
+theorem vacuum_trace_preserves_causality {N : Nat} (G : FinDiGraph N) (tasks : List (VacuumTask N))
+    (causal : CausalAdjacency G) (legal : LegalVacuumSequence G tasks) :
+    ∀ S ∈ vacuumTrace G tasks, CausalAdjacency S := by
+  induction tasks generalizing G with
+  | nil =>
+    intro S member
+    have same : S = G := by simpa [vacuumTrace] using member
+    exact same.symm ▸ causal
+  | cons task rest ih =>
+    intro S member
+    rcases List.mem_cons.1 member with same | later
+    · exact same.symm ▸ causal
+    · exact ih (task.result G) (vacuum_task_preserves_causality G task causal legal.1) legal.2 S later
+
+end QBD.Ch01
+
+#print axioms QBD.Ch01.graph_trial_exponent_bound
+#print axioms QBD.Ch01.candidate_chords_spec
+#print axioms QBD.Ch01.canonical_triangles_spec
+#print axioms QBD.Ch01.ambient_vertex_set_invariant
+#print axioms QBD.Ch01.vacuum_trace_preserves_causality
+```
+
+**Verification Summary:**
+
+The machine-checked proofs confirm that elementary edge additions and deletions preserve the ambient vertex enumeration, update incoming, outgoing, and total degrees by exact unit increments, govern active-vertex membership solely through edge incidence, preserve irreflexive asymmetric adjacency across legal traces, and bound candidate chords and canonical triangles by the simple two-path count. Variable-vertex extensions and dynamical weighting remain outside this fixed-ambient kinematic module. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the logical claims of **Relational Vertex Emergence** <Ref id="1.5.5" label="§1.5.5" />.
+
 ---
 
 ### 1.5.6 Lemma: Reversibility of Primitives {#1.5.6}
@@ -2875,6 +5265,98 @@ An active deletion keeps enough information for the pointwise inverse when the o
 
 The historical record distinguishes occurrences even when the active fields are restored. An implementation that needs reversible bookkeeping can retain the edited pair and its old height as part of its record. The chronology of fresh constructor actions remains governed by the creation rule. Reading the inverse as an identity on active fields makes its scope explicit and keeps the interpretation of the occurrence ledger separate.
 
+### 1.5.6.3 Type-Theoretic Validation via Lean 4 Core {#1.5.6.3}
+
+:::note[**Lean 4 Encoding of Primitive Reversibility via Pointwise Active-Field Restoration**]
+:::
+
+Type-theoretic certification of the active-field rollback identities established in **Reversibility of Primitives** <Ref id="1.5.6" label="§1.5.6" /> proceeds via the following verification strategy:
+
+1.  **Model:** Timestamped graphs pairing Boolean directed adjacency with natural-number height fields, recorded single-pair addition and height-saving deletion operators, and explicit rollback records represent elementary active-field inversion.
+2.  **Certified Claims:** The module certifies pointwise restoration of both active adjacency and height under deletion followed by recorded addition, pointwise restoration under addition followed by deletion on an absent zero-height pair, and extensional snapshot restoration for any legal elementary task in **Reversibility of Primitives** <Ref id="1.5.6.1" label="§1.5.6.1" />.
+3.  **Scope Boundary:** Restoration applies to the active adjacency and height fields under explicit presence, absence, and zero-height premises. Append-only ledger retention and dynamical transition probabilities remain outside this pointwise kinematic check.
+
+```lean
+import QBD.Ch01.Defs
+
+namespace QBD.Ch01
+
+universe u
+
+theorem del_then_recorded_add_pointwise {V : Type u} [DecidableEq V]
+    (G : TimestampedGraph V) (e x : V × V) (h_act : G.E e = true) :
+    (addRecordedEdge e (deleteRecordedEdge e G).2 (deleteRecordedEdge e G).1).E x = G.E x ∧
+    (addRecordedEdge e (deleteRecordedEdge e G).2 (deleteRecordedEdge e G).1).H x = G.H x := by
+  dsimp [addRecordedEdge, deleteRecordedEdge, updateAt]
+  by_cases hx : x = e
+  · subst hx
+    constructor
+    · rw [ite_eq_left rfl]
+      exact h_act.symm
+    · rw [ite_eq_left rfl]
+  · constructor
+    · rw [ite_eq_right hx, ite_eq_right hx]
+    · rw [ite_eq_right hx, ite_eq_right hx]
+
+theorem add_then_del_pointwise {V : Type u} [DecidableEq V]
+    (G : TimestampedGraph V) (e x : V × V) (h_rec : Nat)
+    (h_abs : G.E e = false) (h_zero : G.H e = 0) :
+    (deleteRecordedEdge e (addRecordedEdge e h_rec G)).1.E x = G.E x ∧
+    (deleteRecordedEdge e (addRecordedEdge e h_rec G)).1.H x = G.H x := by
+  dsimp [addRecordedEdge, deleteRecordedEdge, updateAt]
+  by_cases hx : x = e
+  · subst hx
+    constructor
+    · rw [ite_eq_left rfl]
+      exact h_abs.symm
+    · rw [ite_eq_left rfl]
+      exact h_zero.symm
+  · constructor
+    · rw [ite_eq_right hx, ite_eq_right hx]
+    · rw [ite_eq_right hx, ite_eq_right hx]
+
+/-- A rollback record contains the edited pair and, for a deletion, its saved height. -/
+inductive RecordedUndo (N : Nat) where
+  | remove (edge : Edge (AbstractEvent N))
+  | restore (edge : Edge (AbstractEvent N)) (height : Nat)
+
+def RecordedUndo.apply {N : Nat} (undo : RecordedUndo N) (G : TimestampedGraph (AbstractEvent N)) :
+    TimestampedGraph (AbstractEvent N) :=
+  match undo with
+  | .remove edge => (deleteRecordedEdge edge G).1
+  | .restore edge height => addRecordedEdge edge height G
+
+def ElementaryTaskSpace.recordUndo {N : Nat} {G : CausalGraphSubstrate N}
+    (task : ElementaryTaskSpace G) : RecordedUndo N :=
+  match task.val with
+  | .add u v => .remove (u, v)
+  | .del u v => .restore (u, v) (G.snapshot.H (u, v))
+
+/-- The saved undo restores both active fields at every ordered pair. -/
+theorem undo_elementary_task {N : Nat} {G : CausalGraphSubstrate N}
+    (zeroAbsent : ∀ e, G.snapshot.E e = false → G.snapshot.H e = 0)
+    (task : ElementaryTaskSpace G) : task.recordUndo.apply task.apply.snapshot = G.snapshot := by
+  have pointwise (x : Edge (AbstractEvent N)) :
+      (task.recordUndo.apply task.apply.snapshot).E x = G.snapshot.E x ∧
+      (task.recordUndo.apply task.apply.snapshot).H x = G.snapshot.H x := by
+    rcases task with ⟨task, legal⟩
+    cases task with
+    | add u v =>
+      exact add_then_del_pointwise G.snapshot (u, v) x _ legal.2.1 (zeroAbsent _ legal.2.1)
+    | del u v => exact del_then_recorded_add_pointwise G.snapshot (u, v) x legal.2
+  exact TimestampedGraph.ext (funext fun x => (pointwise x).1) (funext fun x => (pointwise x).2)
+
+end QBD.Ch01
+
+#print axioms QBD.Ch01.del_then_recorded_add_pointwise
+#print axioms QBD.Ch01.add_then_del_pointwise
+#print axioms QBD.Ch01.undo_elementary_task
+```
+
+**Verification Summary:**
+
+The machine-checked proofs establish that recorded edge addition restores both active adjacency and causal height after deleting a present edge, that deletion restores both fields after adding an absent zero-height edge, and that the saved rollback record extensionally recovers the prior snapshot for every legal elementary task. Archival ledger growth and dynamical weighting remain outside this pointwise kinematic certificate. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the rollback identities of **Reversibility of Primitives** <Ref id="1.5.6" label="§1.5.6" />.
+
 ---
 
 ### 1.5.7 Proof: Vacuum Repertoire {#1.5.7}
@@ -2888,11 +5370,15 @@ A task in the space specifies an admissible trajectory of active snapshots (**Va
 
 **II. Finite Task Composition**
 
-An admissible task has a witness sequence $G_0\xrightarrow{T_1}G_1\to\cdots\xrightarrow{T_m}G_m$, with each $T_j$ a guarded primitive in its input snapshot. Thus $G_m=(T_m\circ\cdots\circ T_1)(G_0)$. Each step preserves $V$, and at index $j$ the active vertex set is $\{v\in V:\deg_{G_j}(v)>0\}$ (**Relational Vertex Emergence** <Ref id="1.5.5" label="§1.5.5" />).
+An admissible task has a witness sequence $G_0\xrightarrow{T_1}G_1\to\cdots\xrightarrow{T_m}G_m$, with each $T_j$ an elementary edit defined on its input snapshot. Thus $G_m=(T_m\circ\cdots\circ T_1)(G_0)$.
+
+For an insertion of $(u,v)$, the input conditions $u\ne v$ and $(u,v),(v,u)\notin E$ imply that the sole new edge is neither a self-loop nor the reverse of an existing edge (**Edge Addition Task** <Ref id="1.5.2" label="§1.5.2" />). Every other pair retains its incidence and height. The new record enters the ledger by union. For a deletion, $E'=E\setminus\{(u,v)\}\subseteq E$ implies that any self-loop or reciprocal pair in $E'$ already belongs to $E$. Restriction preserves the height at each surviving edge, and $\mathcal E'=\mathcal E$ (**Edge Deletion Task** <Ref id="1.5.3" label="§1.5.3" />).
+
+Each step preserves the vertex set, leaves the active edge set irreflexive and asymmetric, and retains the causal heights of surviving edges. At index $j$ the active vertex set is $\{v\in V:\deg_{G_j}(v)>0\}$ (**Relational Vertex Emergence** <Ref id="1.5.5" label="§1.5.5" />).
 
 **III. Recorded Rollback**
 
-Let $R_j$ be the restoration determined by the record for step $j$. The pointwise identities give $R_j(G_j)=G_{j-1}$ (**Reversibility of Primitives** <Ref id="1.5.6" label="§1.5.6" />). Substitution from the last index to the first gives
+Let $R_j$ denote the active-field restoration determined by the edited pair and its previous height for step $j$. The ledger is append-only along the forward sequence. The pointwise identities give $R_j(G_j)=G_{j-1}$ (**Reversibility of Primitives** <Ref id="1.5.6" label="§1.5.6" />). Substitution from the last index to the first gives
 
 $$
 (R_1\circ\cdots\circ R_m)(G_m)=
@@ -2901,74 +5387,149 @@ $$
 
 Q.E.D.
 
----
+### 1.5.7.1 Type-Theoretic Validation via Lean 4 Core {#1.5.7.1}
 
-### 1.5.8 Type-Theoretic Validation via Lean 4 Core {#1.5.8}
-
-:::note[**Lean 4 Encoding of Recorded Edge Rollback via Pointwise Equality**]
+:::note[**Lean 4 Encoding of Vacuum Repertoire via Typed Task Runs and Recorded Rollback**]
 :::
 
-Type-theoretic certification of the active-field rollback identities (**Reversibility of Primitives** <Ref id="1.5.6" label="§1.5.6" />) and their pointwise derivation (**Reversibility of Primitives** <Ref id="1.5.6.1" label="§1.5.6.1" />) proceeds via the following verification strategy.
+Type-theoretic certification of the finite composition, ledger monotonicity, and recorded rollback claims established in **Vacuum Repertoire** <Ref id="1.5.4" label="§1.5.4" /> proceeds via the following verification strategy:
 
-1.  **Encoding:** A timestamped graph stores a Boolean adjacency and a natural height at each directed pair.
-2.  **Theorem Statements:** The two compositions preserve both fields at every pair in their stated domains.
-3.  **Proof Closure:** The proof splits on equality with the edited pair and rewrites the corresponding conditionals.
+1.  **Model:** The assembly module imports the certified relational-vertex-emergence and primitive-reversibility modules and defines typed finite runs of legal elementary tasks on valid causal graph substrates together with their recorded rollback logs.
+2.  **Certified Claims:** The module certifies preservation of substrate validity across every elementary task, preservation of ambient vertex invariance, active incidence, and causal adjacency across every snapshot of a finite run, append-only extension of the historical creation ledger, and exact active-snapshot restoration by folding the recorded rollback log in **Vacuum Repertoire** <Ref id="1.5.7" label="§1.5.7" />.
+3.  **Scope Boundary:** Initial substrate validity and per-step legality are supplied as discrete structural hypotheses on a fixed ambient vertex set. Thermodynamic selection weights and variable-vertex extensions remain outside this kinematic Core certificate.
 
 ```lean
-structure TimestampedGraph (V : Type) [DecidableEq V] where
-  E : V × V → Bool
-  H : V × V → Nat
+import QBD.Ch01.L1_5_5_RelationalVertexEmergence
+import QBD.Ch01.L1_5_6_ReversibilityOfPrimitives
 
-def T_add {V : Type} [DecidableEq V] (e : V × V) (h_rec : Nat) (G : TimestampedGraph V) :
-    TimestampedGraph V :=
-  { E := fun x => if x = e then true else G.E x
-    H := fun x => if x = e then h_rec else G.H x }
+namespace QBD.Ch01
 
-def T_del {V : Type} [DecidableEq V] (e : V × V) (G : TimestampedGraph V) :
-    TimestampedGraph V × Nat :=
-  ( { E := fun x => if x = e then false else G.E x
-      H := fun x => if x = e then 0 else G.H x },
-    G.H e )
+/-- A finite composition of elementary tasks, each checked on its own input. -/
+inductive VacuumRun {N : Nat} : CausalGraphSubstrate N → CausalGraphSubstrate N → Type where
+  | nil (G : CausalGraphSubstrate N) : VacuumRun G G
+  | step {G H : CausalGraphSubstrate N} (task : ElementaryTaskSpace G) :
+      VacuumRun task.apply H → VacuumRun G H
 
-theorem del_then_recorded_add_pointwise {V : Type} [DecidableEq V]
-    (G : TimestampedGraph V) (e x : V × V) (h_act : G.E e = true) :
-    (T_add e (T_del e G).2 (T_del e G).1).E x = G.E x ∧
-    (T_add e (T_del e G).2 (T_del e G).1).H x = G.H x := by
-  dsimp [T_add, T_del]
-  by_cases hx : x = e
-  · subst hx
-    constructor
-    · rw [ite_eq_left rfl]
-      exact h_act.symm
-    · rw [ite_eq_left rfl]
-  · constructor
-    · rw [ite_eq_right hx, ite_eq_right hx]
-    · rw [ite_eq_right hx, ite_eq_right hx]
+def VacuumRun.tasks {N : Nat} : {G H : CausalGraphSubstrate N} → VacuumRun G H → List (VacuumTask N)
+  | _, _, .nil _ => []
+  | _, _, .step task rest => task.val :: rest.tasks
 
-theorem add_then_del_pointwise {V : Type} [DecidableEq V]
-    (G : TimestampedGraph V) (e x : V × V) (h_rec : Nat)
-    (h_abs : G.E e = false) (h_zero : G.H e = 0) :
-    (T_del e (T_add e h_rec G)).1.E x = G.E x ∧
-    (T_del e (T_add e h_rec G)).1.H x = G.H x := by
-  dsimp [T_add, T_del]
-  by_cases hx : x = e
-  · subst hx
-    constructor
-    · rw [ite_eq_left rfl]
-      exact h_abs.symm
-    · rw [ite_eq_left rfl]
-      exact h_zero.symm
-  · constructor
-    · rw [ite_eq_right hx, ite_eq_right hx]
-    · rw [ite_eq_right hx, ite_eq_right hx]
+def VacuumRun.rollbackLog {N : Nat} :
+    {G H : CausalGraphSubstrate N} → VacuumRun G H → List (RecordedUndo N)
+  | _, _, .nil _ => []
+  | _, _, .step task rest => task.recordUndo :: rest.rollbackLog
 
-#print axioms del_then_recorded_add_pointwise
-#print axioms add_then_del_pointwise
+private theorem task_adjacency {N : Nat} {G : CausalGraphSubstrate N} (task : ElementaryTaskSpace G) :
+    task.apply.snapshot.E = task.val.result G.snapshot.E := by
+  rcases task with ⟨task, legal⟩
+  cases task <;> rfl
+
+theorem ElementaryTaskSpace.apply_valid {N : Nat} {G : CausalGraphSubstrate N}
+    (task : ElementaryTaskSpace G) (valid : G.Valid) : task.apply.Valid := by
+  obtain ⟨causal, normalized, active, unique, past, initial⟩ := valid
+  have causal' : CausalAdjacency task.apply.snapshot.E :=
+    task_adjacency task ▸ vacuum_task_preserves_causality G.snapshot.E task.val causal task.property
+  refine ⟨causal', ?_, ?_, ?_, ?_, ?_⟩
+  · rcases task with ⟨⟨u, v⟩ | ⟨u, v⟩, legal⟩ <;> intro e absent
+    · simp only [ElementaryTaskSpace.apply, edgeAdditionTask, addRecordedEdge, updateAt] at absent ⊢
+      split at absent
+      · contradiction
+      · rw [ite_eq_right ‹e ≠ (u, v)›]
+        exact normalized e absent
+    · simp only [ElementaryTaskSpace.apply, edgeDeletionTask, deleteRecordedEdge, updateAt] at absent ⊢
+      split at absent <;> simp_all
+  · rcases task with ⟨⟨u, v⟩ | ⟨u, v⟩, legal⟩ <;> intro ⟨e, present⟩
+    · by_cases edited : e = (u, v)
+      · simp [CausalGraphSubstrate.activeOccurrence, creationTimestamp, ElementaryTaskSpace.apply,
+          edgeAdditionTask, addRecordedEdge, updateAt, edited]
+      · have before : G.snapshot.E e = true := by
+          simpa [ElementaryTaskSpace.apply, edgeAdditionTask, addRecordedEdge, updateAt, edited] using present
+        simpa [CausalGraphSubstrate.activeOccurrence, creationTimestamp, ElementaryTaskSpace.apply,
+          edgeAdditionTask, addRecordedEdge, updateAt, edited] using
+          List.mem_append_left [⟨(u, v), G.tick + 1, newCreationHeight G.snapshot u⟩] (active ⟨e, before⟩)
+    · have edited : e ≠ (u, v) := by
+        intro equal
+        simp [ElementaryTaskSpace.apply, edgeDeletionTask, deleteRecordedEdge, updateAt, equal] at present
+      have before : G.snapshot.E e = true := by
+        simpa [ElementaryTaskSpace.apply, edgeDeletionTask, deleteRecordedEdge, updateAt, edited] using present
+      simpa [CausalGraphSubstrate.activeOccurrence, creationTimestamp, ElementaryTaskSpace.apply,
+        edgeDeletionTask, deleteRecordedEdge, updateAt, edited] using active ⟨e, before⟩
+  · rcases task with ⟨⟨u, v⟩ | ⟨u, v⟩, legal⟩
+    · simp only [ElementaryTaskSpace.apply, edgeAdditionTask, List.map_append, List.map_cons, List.map_nil]
+      refine List.nodup_append.2 ⟨unique, by simp, ?_⟩
+      intro p member q new equal
+      obtain ⟨ω, inLedger, rfl⟩ := List.mem_map.1 member
+      obtain rfl := List.mem_singleton.1 new
+      have sameBirth := congrArg Prod.snd equal
+      have earlier := past ω inLedger
+      change ω.birth = G.tick + 1 at sameBirth
+      rw [sameBirth] at earlier
+      exact Nat.not_succ_le_self _ earlier
+    · exact unique
+  · rcases task with ⟨⟨u, v⟩ | ⟨u, v⟩, legal⟩ <;> intro ω member
+    · change ω ∈ G.ledger ++ [_] at member
+      rcases List.mem_append.1 member with old | new
+      · exact Nat.le_trans (past ω old) (Nat.le_succ _)
+      · obtain rfl := List.mem_singleton.1 new
+        exact Nat.le_refl _
+    · exact Nat.le_trans (past ω member) (Nat.le_succ _)
+  · rcases task with ⟨⟨u, v⟩ | ⟨u, v⟩, legal⟩ <;> intro ω member zero
+    · change ω ∈ G.ledger ++ [_] at member
+      rcases List.mem_append.1 member with old | new
+      · exact initial ω old zero
+      · obtain rfl := List.mem_singleton.1 new
+        exact False.elim (Nat.succ_ne_zero _ zero)
+    · exact initial ω member zero
+
+theorem VacuumRun.legal_adjacency_trace {N : Nat} {G H : CausalGraphSubstrate N} (run : VacuumRun G H) :
+    LegalVacuumSequence G.snapshot.E run.tasks := by
+  induction run with
+  | nil => trivial
+  | step task rest ih =>
+    exact ⟨task.property, task_adjacency task ▸ ih⟩
+
+theorem VacuumRun.final_valid_and_ledger_extension {N : Nat} {G H : CausalGraphSubstrate N}
+    (run : VacuumRun G H) (valid : G.Valid) : H.Valid ∧ ∃ added, H.ledger = G.ledger ++ added := by
+  induction run with
+  | nil => exact ⟨valid, [], (List.append_nil _).symm⟩
+  | step task rest ih =>
+    obtain ⟨finalValid, added, extension⟩ := ih (task.apply_valid valid)
+    refine ⟨finalValid, ?_⟩
+    rcases task with ⟨⟨u, v⟩ | ⟨u, v⟩, legal⟩
+    · exact ⟨_ :: added, extension.trans (List.append_assoc _ _ _)⟩
+    · exact ⟨added, extension⟩
+
+/-- §1.5.4 Every legal finite composition preserves incidence and causal adjacency,
+    retains its input ledger, and admits rollback of the active adjacency and heights. -/
+theorem vacuum_repertoire {N : Nat} {G H : CausalGraphSubstrate N} (run : VacuumRun G H)
+    (valid : G.Valid) :
+    (∀ S ∈ vacuumTrace G.snapshot.E run.tasks,
+      ambientVertices S = ambientVertices G.snapshot.E ∧ (ambientVertices S).length = N ∧
+      (∀ x, V_act S x ↔ ∃ y, S (y, x) = true ∨ S (x, y) = true) ∧ CausalAdjacency S) ∧
+    (H.Valid ∧ ∃ added, H.ledger = G.ledger ++ added) ∧
+    run.rollbackLog.foldr RecordedUndo.apply H.snapshot = G.snapshot := by
+  refine ⟨?_, run.final_valid_and_ledger_extension valid, ?_⟩
+  · intro S member
+    obtain ⟨same, count, incidence⟩ := ambient_vertex_set_invariant G.snapshot.E run.tasks S member
+    exact ⟨same, count, incidence,
+      vacuum_trace_preserves_causality G.snapshot.E run.tasks valid.1 run.legal_adjacency_trace S member⟩
+  · induction run with
+    | nil => rfl
+    | step task rest ih =>
+      change task.recordUndo.apply (rest.rollbackLog.foldr RecordedUndo.apply _) = _
+      rw [ih (task.apply_valid valid)]
+      exact undo_elementary_task valid.2.1 task
+
+end QBD.Ch01
+
+#print axioms QBD.Ch01.ElementaryTaskSpace.apply_valid
+#print axioms QBD.Ch01.VacuumRun.final_valid_and_ledger_extension
+#print axioms QBD.Ch01.vacuum_repertoire
 ```
 
 **Verification Summary:**
 
-The two closed terms certify the active-field identities. Deletion rollback reads the saved height, and addition rollback uses the absent-pair zero-height premise. The Lean kernel accepts both pointwise results.
+The machine-checked proofs establish that every finite sequence of legal elementary edge additions and deletions preserves substrate validity, ambient vertex invariance, incidence-defined vertex activation, and causal adjacency at every step while extending the creation ledger append-only and admitting exact active-snapshot restoration via its recorded rollback log. Dynamical selection rules and variable-vertex constructions remain outside this kinematic assembly. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the assembled claims of **Vacuum Repertoire** <Ref id="1.5.7" label="§1.5.7" />.
 
 ---
 
@@ -3011,7 +5572,7 @@ The *substance* of reality is now established, but its *laws* remain unwritten. 
 | $\models$ | Semantic entailment (truth) | [§1.1.2](/monograph/rules/ontology/1.1/#1.1.2) |
 | $\Gamma$ | A set of premises | [§1.1.2](/monograph/rules/ontology/1.1/#1.1.2) |
 | $\theta$ | A derived theorem | [§1.1.2](/monograph/rules/ontology/1.1/#1.1.2) |
-| $\mathfrak{F}$ | A consistent system capable of primitive recursive arithmetic | [§1.1.3](/monograph/rules/ontology/1.1/#1.1.3) |
+| $\mathfrak{F}$ | A consistent, effectively axiomatized first-order theory extending Robinson arithmetic | [§1.1.3](/monograph/rules/ontology/1.1/#1.1.3) |
 | $\mathcal{G}_{\mathrm{G\ddot{o}del}}$ | The Gödel sentence (true but unprovable in $\mathfrak{F}$) | [§1.1.3](/monograph/rules/ontology/1.1/#1.1.3) |
 | $Con(\mathfrak{F})$ | The consistency statement of system $\mathfrak{F}$ | [§1.1.3](/monograph/rules/ontology/1.1/#1.1.3) |
 | $\perp$ | Logical contradiction | [§1.1.6](/monograph/rules/ontology/1.1/#1.1.6) |
@@ -3050,7 +5611,7 @@ The *substance* of reality is now established, but its *laws* remain unwritten. 
 | $\tau_0$ | Minimum step duration in the conditional sequential bound | [§1.3.8](/monograph/rules/ontology/1.3/#1.3.8) |
 | $T_{\mathrm{phys}}$ | Finite physical time interval length | [§1.3.8](/monograph/rules/ontology/1.3/#1.3.8) |
 | $\mathcal{H}_{\mathrm{hist}}$ | Family of distinguishable occurrence histories | [§1.3.9](/monograph/rules/ontology/1.3/#1.3.9) |
-| $R_n$ | The $n$-th Grim Reaper entity | [§1.3.10.1](/monograph/rules/ontology/1.3/#1.3.10.1) |
+| $R_n$ | The $n$-th Grim Reaper entity | [§1.3.11.1](/monograph/rules/ontology/1.3/#1.3.11.1) |
 | $G_t, G$ | Causal Graph snapshot $(V, E_t, H_t)$ and static form $(V, E, H)$ | [§1.4.1](/monograph/rules/ontology/1.4/#1.4.1) |
 | $H_t$ | Snapshot History Function assigning causal height $E_t \to \mathbb{N}_0$ | [§1.4.1](/monograph/rules/ontology/1.4/#1.4.1) |
 | $\omega=(u,v,b,h)$ | Historical creation occurrence record (endpoints, birth tick, height) | [§1.4.1](/monograph/rules/ontology/1.4/#1.4.1) |
@@ -3072,7 +5633,21 @@ The *substance* of reality is now established, but its *laws* remain unwritten. 
 \newpage
 # References
 
-### 5. **Ambjørn, J., Jurkiewicz, J., & Loll, R. (2005).** {#A.5}
+### 4. **Adlam, E., & Rovelli, C. (2023).** {#A.4}
+**"Information is Physical: Cross-Perspective Links in Relational Quantum Mechanics"**
+- *Philosophy of Physics, 1(1), 4*
+    * **Link:** [https://doi.org/10.31389/pop.8](https://doi.org/10.31389/pop.8)
+
+
+**Overview:**
+The authors propose a postulate relating an observer's measurement outcome to what another observer obtains by reading a preserved record of that outcome.
+
+**Relevance to QBD:**
+The postulate identifies an additional assumption that matters when applying the relational analogy to agreement between observers.
+
+---
+
+### 6. **Ambjørn, J., Jurkiewicz, J., & Loll, R. (2005).** {#A.6}
 **"Reconstructing the Universe"**
     * **Link:** [https://arxiv.org/abs/hep-th/0505154](https://arxiv.org/abs/hep-th/0505154)
 
@@ -3085,7 +5660,7 @@ This seminal work in discrete quantum gravity provides vital conceptual backing 
 
 ---
 
-### 6. **Anderson, E. (2012).** {#A.6}
+### 7. **Anderson, E. (2012).** {#A.7}
 **"The Problem of Time in Quantum Gravity"**
     * **Link:** [https://arxiv.org/abs/1009.2157](https://arxiv.org/abs/1009.2157)
 
@@ -3098,7 +5673,21 @@ The problem of time is resolved in QBD by the dual-time architecture developed i
 
 ---
 
-### 13. **Bennett, C. H. (1982).** {#A.13}
+### 14. **Benardete, J. A. (1964).** {#A.14}
+**"Infinity: An Essay in Metaphysics"**
+- *Clarendon Press*
+    * **Link:** [https://books.google.com/books/about/Infinity.html?id=wMgtAAAAMAAJ](https://books.google.com/books/about/Infinity.html?id=wMgtAAAAMAAJ)
+
+
+**Overview:**
+Benardete examines actual infinity through thought experiments, including scenarios with actions scheduled at times accumulating toward a limit.
+
+**Relevance to QBD:**
+The Grim Reaper example adapts this kind of accumulating-action paradox to distinguish contradiction in a particular schedule and rule from a general ban on infinite histories.
+
+---
+
+### 15. **Bennett, C. H. (1982).** {#A.15}
 **"The thermodynamics of computation: a review"**
     * **Link:** [https://link.springer.com/article/10.1007/BF02084158](https://link.springer.com/article/10.1007/BF02084158)
 
@@ -3111,7 +5700,7 @@ Bennett's insights are foundational for the dynamical rewrite rules formulated i
 
 ---
 
-### 15. **Bombelli, L., Lee, J., Meyer, D., & Sorkin, R. D. (1987).** {#A.15}
+### 18. **Bombelli, L., Lee, J., Meyer, D., & Sorkin, R. D. (1987).** {#A.18}
 **"Space-time as a causal set"**
     * **Link:** [https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.59.521](https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.59.521)
 
@@ -3124,7 +5713,7 @@ This classic paper is the conceptual precursor to the Causal Graph substrate def
 
 ---
 
-### 16. **Bondy, J. A., & Murty, U. S. R. (2008).** {#A.16}
+### 19. **Bondy, J. A., & Murty, U. S. R. (2008).** {#A.19}
 **"Graph Theory"**
     * **Link:** [https://link.springer.com/book/9781846289699](https://link.springer.com/book/9781846289699)
 
@@ -3137,7 +5726,21 @@ This textbook serves as the standard reference for all graph-theoretic operation
 
 ---
 
-### 22. **Diestel, R. (2017).** {#A.22}
+### 28. **Deutsch, D., & Marletto, C. (2015).** {#A.28}
+**"Constructor Theory of Information"**
+- *Proceedings of the Royal Society A, 471, 20140540*
+    * **Link:** [https://arxiv.org/abs/1405.5563](https://arxiv.org/abs/1405.5563)
+
+
+**Overview:**
+The authors formulate information in terms of possible and impossible transformations of physical systems.
+
+**Relevance to QBD:**
+The distinction motivates the separation between the elemental task space and the dynamical selection of its edits.
+
+---
+
+### 29. **Diestel, R. (2017).** {#A.29}
 **"Graph Theory (5th ed.)"**
 - *Springer*
     * **Link:** [https://diestel-graph-theory.com/](https://diestel-graph-theory.com/)
@@ -3151,7 +5754,7 @@ This textbook is the foundation for the graph-theoretic proofs across the monogr
 
 ---
 
-### 25. **Enderton, H. B. (2001).** {#A.25}
+### 33. **Enderton, H. B. (2001).** {#A.33}
 **"A Mathematical Introduction to Logic (2nd ed.)"**
     * **Link:** [https://www.sciencedirect.com/book/9780122384523/a-mathematical-introduction-to-logic](https://www.sciencedirect.com/book/9780122384523/a-mathematical-introduction-to-logic)
 
@@ -3164,7 +5767,7 @@ This logic reference is necessary for the epistemological foundations laid in Ch
 
 ---
 
-### 28. **Gambini, R., Porto, R. A., Torterolo, S., & Pullin, J. (2009).** {#A.28}
+### 37. **Gambini, R., Porto, R. A., Torterolo, S., & Pullin, J. (2009).** {#A.37}
 **"Conditional probabilities with Dirac observables and the problem of time in quantum gravity"**
 - *Physical Review D*, 79(4), 041501(R)
     * **Link:** [https://doi.org/10.1103/PhysRevD.79.041501](https://doi.org/10.1103/PhysRevD.79.041501) (arXiv: [https://arxiv.org/abs/0809.4235](https://arxiv.org/abs/0809.4235))
@@ -3178,7 +5781,7 @@ The Page-Wootters mechanism is the conceptual precursor to the relational time f
 
 ---
 
-### 31. **Gödel, K. (1931).** {#A.31}
+### 40. **Gödel, K. (1931).** {#A.40}
 **"On Formally Undecidable Propositions of Principia Mathematica and Related Systems"**
     * **Link:** [https://homepages.uc.edu/~martinj/History_of_Logic/Godel/Godel%20%E2%80%93%20On%20Formally%20Undecidable%20Propositions%20of%20Principia%20Mathematica%201931.pdf](https://homepages.uc.edu/~martinj/History_of_Logic/Godel/Godel%20%E2%80%93%20On%20Formally%20Undecidable%20Propositions%20of%20Principia%20Mathematica%201931.pdf)
 
@@ -3191,7 +5794,35 @@ Godel's incompleteness theorems provide the logical motivation for the epistemol
 
 ---
 
-### 46. **Lamport, L. (1978).** {#A.46}
+### 48. **Henneaux, M., & Teitelboim, C. (1989).** {#A.48}
+**"The Cosmological Constant and General Covariance"**
+- *Physics Letters B*, 222(2), 195–199
+    * **Link:** [https://www.sciencedirect.com/science/article/pii/0370269389912513](https://www.sciencedirect.com/science/article/pii/0370269389912513)
+
+
+**Overview:**
+Henneaux and Teitelboim formulate generally covariant unimodular gravity, in which the cosmological constant is an integration constant canonically conjugate to a global time variable.
+
+**Relevance to QBD:**
+The global variable provides a comparison for the role of an evolution parameter. The Global Sequencer indexes graph updates, while the unimodular variable belongs to the gravitational phase space.
+
+---
+
+### 58. **Konopka, T., Markopoulou, F., & Smolin, L. (2006).** {#A.58}
+**"Quantum Graphity"**
+- *arXiv:hep-th/0611197*
+    * **Link:** [https://arxiv.org/abs/hep-th/0611197](https://arxiv.org/abs/hep-th/0611197)
+
+
+**Overview:**
+The authors explore a dynamical graph model with a low-temperature phase in which locality emerges.
+
+**Relevance to QBD:**
+Quantum Graphity is a precedent for studying geometrogenesis in a network with dynamical connectivity.
+
+---
+
+### 60. **Lamport, L. (1978).** {#A.60}
 **"Time, clocks, and the ordering of events in a distributed system"**
     * **Link:** [https://doi.org/10.1145/359545.359563](https://doi.org/10.1145/359545.359563)
 
@@ -3204,7 +5835,7 @@ Lamport's logical clock formalism is the starting point for the dual-time archit
 
 ---
 
-### 47. **Landauer, R. (1991).** {#A.47}
+### 62. **Landauer, R. (1991).** {#A.62}
 **"Information is Physical"**
     * **Link:** [https://doi.org/10.1063/1.881299](https://doi.org/10.1063/1.881299)
 
@@ -3217,7 +5848,7 @@ This physical principle is foundational for the dynamical rewrite engine formula
 
 ---
 
-### 51. **Marker, D. (2002).** {#A.51}
+### 71. **Marker, D. (2002).** {#A.71}
 **"Model Theory: An Introduction"**
     * **Link:** [https://link.springer.com/book/10.1007/b98860](https://link.springer.com/book/10.1007/b98860)
 
@@ -3230,7 +5861,7 @@ This reference is necessary for the logical and model-theoretic analyses conduct
 
 ---
 
-### 57. **Page, D. N., & Wootters, W. K. (1983).** {#A.57}
+### 82. **Page, D. N., & Wootters, W. K. (1983).** {#A.82}
 **"Evolution without evolution: Dynamics described by stationary observables"**
     * **Link:** [https://journals.aps.org/prd/abstract/10.1103/PhysRevD.27.2885](https://journals.aps.org/prd/abstract/10.1103/PhysRevD.27.2885)
 
@@ -3243,7 +5874,7 @@ This relational time approach is the core architecture used to solve the problem
 
 ---
 
-### 58. **Palmigiano, A., & Sadrzadeh, M. (Eds.). (2023).** {#A.58}
+### 83. **Palmigiano, A., & Sadrzadeh, M. (Eds.). (2023).** {#A.83}
 **"Samson Abramsky on Logic and Structure in Computer Science and Beyond"**
     * **Link:** [https://link.springer.com/book/10.1007/978-3-031-24117-8](https://link.springer.com/book/10.1007/978-3-031-24117-8)
 
@@ -3256,7 +5887,7 @@ This volume is the direct reference for the categorical quantum mechanics models
 
 ---
 
-### 63. **Rovelli, C. (1996).** {#A.63}
+### 90. **Rovelli, C. (1996).** {#A.90}
 **"Relational Quantum Mechanics"**
     * **Link:** [https://arxiv.org/abs/quant-ph/9609002](https://arxiv.org/abs/quant-ph/9609002)
 
@@ -3269,7 +5900,7 @@ RQM is the central epistemological foundation for the update dynamics formulated
 
 ---
 
-### 64. **Rovelli, C., & Smolin, L. (1990).** {#A.64}
+### 91. **Rovelli, C., & Smolin, L. (1990).** {#A.91}
 **"Loop space representation of quantum general relativity"**
     * **Link:** [https://doi.org/10.1016/0550-3213(90)90019-A](https://doi.org/10.1016/0550-3213(90)90019-A)
 
@@ -3282,7 +5913,21 @@ This loop space representation is the foremost conceptual template for the spati
 
 ---
 
-### 70. **Sorkin, R. D. (2005).** {#A.70}
+### 97. **Smolin, L. (2013).** {#A.97}
+**"Temporal Naturalism"**
+- *arXiv:1310.8539*
+    * **Link:** [https://arxiv.org/abs/1310.8539](https://arxiv.org/abs/1310.8539)
+
+
+**Overview:**
+Smolin argues for an account of cosmology in which temporal succession is real and laws can evolve.
+
+**Relevance to QBD:**
+The account supplies philosophical context for treating succession as fundamental in the comparison with the Global Sequencer.
+
+---
+
+### 98. **Sorkin, R. D. (2005).** {#A.98}
 **"Causal sets: Discrete gravity"**
 - *In Lectures on Quantum Gravity (pp. 305-327). Springer*
     * **Link:** [https://arxiv.org/abs/gr-qc/0309009](https://arxiv.org/abs/gr-qc/0309009)
@@ -3296,7 +5941,21 @@ Sorkin's causal set model is a core physical pillar for the discrete causal subs
 
 ---
 
-### 83. **Wolfram, S. (2002).** {#A.83}
+### 102. **'t Hooft, G. (2014).** {#A.102}
+**"The Cellular Automaton Interpretation of Quantum Mechanics"**
+- *arXiv:1405.1548*
+    * **Link:** [https://arxiv.org/abs/1405.1548](https://arxiv.org/abs/1405.1548)
+
+
+**Overview:**
+The author develops an interpretation of quantum mechanics using deterministic cellular automata and a Hilbert-space description.
+
+**Relevance to QBD:**
+The update index in the automaton provides a comparison for the logical tick in a discrete evolution.
+
+---
+
+### 116. **Wolfram, S. (2002).** {#A.116}
 **"A New Kind of Science"**
     * **Link:** [https://www.wolframscience.com/nks/](https://www.wolframscience.com/nks/)
 
@@ -3309,7 +5968,7 @@ Wolfram's computational paradigm is a key conceptual precursor to the graph rewr
 
 ---
 
-### 84. **Wolfram, S. (2020).** {#A.84}
+### 117. **Wolfram, S. (2020).** {#A.117}
 **"A Project to Find the Fundamental Theory of Physics"**
     * **Link:** [https://writings.stephenwolfram.com/2020/04/finally-we-may-have-a-path-to-the-fundamental-theory-of-physics-and-its-beautiful/](https://writings.stephenwolfram.com/2020/04/finally-we-may-have-a-path-to-the-fundamental-theory-of-physics-and-its-beautiful/)
 

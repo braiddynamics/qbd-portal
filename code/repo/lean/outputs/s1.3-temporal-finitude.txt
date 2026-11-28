@@ -1,5 +1,0 @@
-'temporal_finitude' depends on axioms: [propext, Quot.sound]
-'finite_state_recurrence' depends on axioms: [propext, Quot.sound]
-'observation_active_tick_bound' depends on axioms: [propext, Quot.sound]
-'supertask_impossibility' depends on axioms: [propext, Quot.sound]
-'grim_reaper_unsatisfiable' does not depend on any axioms

@@ -1,0 +1,3 @@
+'QBD.Ch01.finite_state_recurrence' depends on axioms: [propext, Quot.sound]
+'QBD.Ch01.intervening_record_separates_observations' depends on axioms: [propext, Quot.sound]
+'QBD.Ch01.three_tick_ledger_example' depends on axioms: [propext]

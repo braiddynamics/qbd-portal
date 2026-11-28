@@ -22,5 +22,5 @@ Discrete Bethe-Tree Two-Threshold Invariants (b = 2)
   Cubic discriminant Delta(mu_0, lam_0)    : -28.300553
   Isolated deletion probability Q_del(2)   : 0.998849
   Pemantle-Liggett thresholds [c1, c2]     : [0.353553, 0.750000]
-  Bare vs. effective branching [hat, eff]  : [0.286380, 0.443889]
-Regime check: scalar drive stable (J < 0); tree branching in weak survival window.
+  Bare vs. emp.-clustered [hat, eff]       : [0.286380, 0.443889] (empirical 1+kappa=1.55)
+Regime check: scalar drive stable (J < 0); empirically clustered tree rate in weak survival window.

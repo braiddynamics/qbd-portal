@@ -1,0 +1,1 @@
+'QBDMathlib.Ch05.geometric_autocatalysis' depends on axioms: [propext, Classical.choice, Quot.sound]

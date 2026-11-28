@@ -74,7 +74,7 @@ const PARTS: Part[] = [
     number: 1,
     title: 'The Foundational Principles (The Rules)',
     chapters: '1-5',
-    tokens: '~496K',
+    tokens: '~839K',
     md: 'https://braiddynamics.com/downloads/parts/qbd_part_1_the_foundational_principles_the_rules.md',
     summary: 'Substrate ontology, axioms, object model (causal network architecture), dynamics (update rules), and geometrogenesis (equilibrium spacetime emergence).',
   },
@@ -114,20 +114,20 @@ const PARTS: Part[] = [
     number: 6,
     title: 'Appendices',
     chapters: 'A-C',
-    tokens: '~59K',
+    tokens: '~67K',
     md: 'https://braiddynamics.com/downloads/parts/qbd_part_6_appendices.md',
     summary: 'External references cited, Python simulation models, and comprehensive notation & symbol table.',
   },
 ];
 
 const CHAPTERS = [
-  { n: 1,  title: 'Substrate (Ontology)',                                        tokens: '~133K', md: '/downloads/chapters/chapter_1.md' },
-  { n: 2,  title: 'Constraints (Axioms)',                                        tokens: '~82K',  md: '/downloads/chapters/chapter_2.md' },
-  { n: 3,  title: 'Object Model (Architecture)',                                 tokens: '~94K', md: '/downloads/chapters/chapter_3.md' },
-  { n: 4,  title: 'Operations (Dynamics)',                                       tokens: '~105K', md: '/downloads/chapters/chapter_4.md' },
-  { n: 5,  title: 'Geometrogenesis (Equilibrium)',                               tokens: '~86K',  md: '/downloads/chapters/chapter_5.md' },
-  { n: 6,  title: 'Tripartite Braid (Fermions)',                                 tokens: '~59K',  md: '/downloads/chapters/chapter_6.md' },
-  { n: 7,  title: 'Quantum Numbers (Topology)',                                  tokens: '~52K',  md: '/downloads/chapters/chapter_7.md' },
+  { n: 1,  title: 'Substrate (Ontology)',                                        tokens: '~187K', md: '/downloads/chapters/chapter_1.md' },
+  { n: 2,  title: 'Constraints (Axioms)',                                        tokens: '~184K',  md: '/downloads/chapters/chapter_2.md' },
+  { n: 3,  title: 'Object Model (Architecture)',                                 tokens: '~173K', md: '/downloads/chapters/chapter_3.md' },
+  { n: 4,  title: 'Operations (Dynamics)',                                       tokens: '~159K', md: '/downloads/chapters/chapter_4.md' },
+  { n: 5,  title: 'Geometrogenesis (Equilibrium)',                               tokens: '~142K',  md: '/downloads/chapters/chapter_5.md' },
+  { n: 6,  title: 'Tripartite Braid (Fermions)',                                 tokens: '~60K',  md: '/downloads/chapters/chapter_6.md' },
+  { n: 7,  title: 'Quantum Numbers (Topology)',                                  tokens: '~51K',  md: '/downloads/chapters/chapter_7.md' },
   { n: 8,  title: 'Gauge Symmetries (Braids)',                                   tokens: '~87K',  md: '/downloads/chapters/chapter_8.md' },
   { n: 9,  title: 'Generations and Decay (Unification)',                         tokens: '~103K',  md: '/downloads/chapters/chapter_9.md' },
   { n: 10, title: 'Quantum Universality (Computation)',                          tokens: '~100K',  md: '/downloads/chapters/chapter_10.md' },
@@ -149,30 +149,23 @@ const CHAPTERS = [
 ];
 
 const APPENDICES = [
-  { id: 'A', title: 'Appendix A: External References Cited', tokens: '~34K', url: '/monograph/appendices/a-references', desc: 'Comprehensive bibliography of peer-reviewed literature, historical foundations, and foundational mathematical citations.' },
+  { id: 'A', title: 'Appendix A: External References Cited', tokens: '~42K', url: '/monograph/appendices/a-references', desc: 'Comprehensive bibliography of peer-reviewed literature, historical foundations, and foundational mathematical citations.' },
   { id: 'B', title: 'Appendix B: Python Simulation Models',  tokens: '~1K', url: '/monograph/appendices/b-sim-models', desc: 'Numerical simulation scripts, Monte Carlo algorithms, and empirical verification packages validating QBD theorems.' },
   { id: 'C', title: 'Appendix C: Notation & Symbol Table',   tokens: '~27K', url: '/monograph/appendices/notation', desc: 'Global mathematical notation ledger, operators, topological invariants, and physical units across all chapters.' },
 ];
 
+const LEAN_BUNDLES = [
+  { name: 'qbd_lean_core.zip',       url: '/downloads/code/qbd_lean_core.zip',       desc: 'Complete QBD Core Lake project (Lean 4.36.0 Core, zero external dependencies): shared graph/walk/timestamp primitives plus modular definitions, per-lemma proofs, and theorem assemblies for Chapters 1–5.' },
+  { name: 'qbd_lean_mathlib.zip',    url: '/downloads/code/qbd_lean_mathlib.zip',    desc: 'Complete QBDMathlib Lake project (Lean 4.36.0 + Mathlib v4.36.0): measure-theoretic probability, Shannon & multivariate Gaussian entropy, complex Hilbert-space stabilizers, Perron-Frobenius QSDs, transcendental stability, and measured Gromov–Hausdorff convergence for Chapters 1–5.' },
+];
+
 const LEAN_PROOFS = [
-  { name: 's1.5-recorded-edge-rollback.lean',       url: '/downloads/code/repo/lean/s1.5-recorded-edge-rollback.lean',       desc: 'Causal state rollback consistency and recorded edge retraction invariance under local undo operations.' },
-  { name: 's2.2-causal-primitive.lean',              url: '/downloads/code/repo/lean/s2.2-causal-primitive.lean',              desc: 'Topological axioms for causal set spacetime primitives.' },
-  { name: 's2.4-geometric-decomposition.lean',       url: '/downloads/code/repo/lean/s2.4-geometric-decomposition.lean',       desc: 'Topological geometric decomposition formalization.' },
-  { name: 's2.7-asymmetry.lean',                      url: '/downloads/code/repo/lean/s2.7-asymmetry.lean',                      desc: 'Proof of causal asymmetry conservation under evolution.' },
-  { name: 's3.3-maximal-parallelism.lean',           url: '/downloads/code/repo/lean/s3.3-maximal-parallelism.lean',           desc: 'Maximal parallel updates under strict causal consistency.' },
-  { name: 's3.5-stabilizer-isomorphism.lean',        url: '/downloads/code/repo/lean/s3.5-stabilizer-isomorphism.lean',        desc: 'Isomorphism of stabilizer quantum error-correcting codes.' },
-  { name: 's4.1-historical-occurrences.lean',         url: '/downloads/code/repo/lean/s4.1-historical-occurrences.lean',         desc: 'Causal order conservation across historical occurrence sets in the unpinned rewrite schedule.' },
-  { name: 's4.3-awareness-comonad.lean',             url: '/downloads/code/repo/lean/s4.3-awareness-comonad.lean',             desc: 'Comonadic awareness structures under background independence.' },
-  { name: 's4.4-maxent-foundations.lean',            url: '/downloads/code/repo/lean/s4.4-maxent-foundations.lean',            desc: 'Proof of boolean MaxEnt prior uniqueness, temperature cancellation, and Hist lossless retention.' },
-  { name: 's4.6-scheduler-confluence.lean',          url: '/downloads/code/repo/lean/s4.6-scheduler-confluence.lean',          desc: 'Proof of parallel scheduler confluence, move disjointness, and idempotent additions.' },
-  { name: 's5.4-vacuum-stability.lean',              url: '/downloads/code/repo/lean/s5.4-vacuum-stability.lean',              desc: 'Verification of quantum vacuum stability boundary conditions.' },
-  { name: 's5.5-scar-permanence.lean',               url: '/downloads/code/repo/lean/s5.5-scar-permanence.lean',               desc: 'Proof of topological scar deletion immunity, inductive multi-tick permanence, and absorbing state stationarity.' },
-  { name: 's6.1-task-reidemeister.lean',             url: '/downloads/code/repo/lean/s6.1-task-reidemeister.lean',             desc: 'Formalization of Reidemeister-like strand transformations on tripartite braids.' },
-  { name: 's7.3-fixed-charge-uniqueness.lean',        url: '/downloads/code/repo/lean/s7.3-fixed-charge-uniqueness.lean',        desc: 'Proof of integer electric charge quantization and uniqueness under fixed topological twist invariants.' },
-  { name: 's7.3-low-complexity-lepton-spectrum.lean', url: '/downloads/code/repo/lean/s7.3-low-complexity-lepton-spectrum.lean', desc: 'Minimal complexity bounds constraining the stable tripartite lepton mass spectrum.' },
-  { name: 's7.3-permutation-fixed-writhe.lean',       url: '/downloads/code/repo/lean/s7.3-permutation-fixed-writhe.lean',       desc: 'Verification that cyclic strand permutations preserve topological writhe and flavor state invariants.' },
-  { name: 's9.2-penta-ribbon-closure.lean',           url: '/downloads/code/repo/lean/s9.2-penta-ribbon-closure.lean',           desc: 'Proof of penta-ribbon topological boundary closure, anomaly cancellation, and GUT representation embedding.' },
-  { name: 's13.2-field-equations.lean',              url: '/downloads/code/repo/lean/s13.2-field-equations.lean',              desc: 'Proof of Gorard 1D adjoint kernel obstruction, detailed balance zero divergence, and non-dissipative orbital stationarity.' },
+  { name: 's6.1-task-reidemeister.lean',             url: '/downloads/code/repo/lean/s6.1-task-reidemeister.lean',             desc: 'Formalization of Reidemeister-like strand transformations on tripartite braids (Chapter 6).' },
+  { name: 's7.3-fixed-charge-uniqueness.lean',        url: '/downloads/code/repo/lean/s7.3-fixed-charge-uniqueness.lean',        desc: 'Proof of integer electric charge quantization and uniqueness under fixed topological twist invariants (Chapter 7).' },
+  { name: 's7.3-low-complexity-lepton-spectrum.lean', url: '/downloads/code/repo/lean/s7.3-low-complexity-lepton-spectrum.lean', desc: 'Minimal complexity bounds constraining the stable tripartite lepton mass spectrum (Chapter 7).' },
+  { name: 's7.3-permutation-fixed-writhe.lean',       url: '/downloads/code/repo/lean/s7.3-permutation-fixed-writhe.lean',       desc: 'Verification that cyclic strand permutations preserve topological writhe and flavor state invariants (Chapter 7).' },
+  { name: 's9.2-penta-ribbon-closure.lean',           url: '/downloads/code/repo/lean/s9.2-penta-ribbon-closure.lean',           desc: 'Proof of penta-ribbon topological boundary closure, anomaly cancellation, and GUT representation embedding (Chapter 9).' },
+  { name: 's13.2-field-equations.lean',              url: '/downloads/code/repo/lean/s13.2-field-equations.lean',              desc: 'Proof of Gorard 1D adjoint kernel obstruction, detailed balance zero divergence, and non-dissipative orbital stationarity (Chapter 13).' },
 ];
 
 const MODEL_CODE = [
@@ -436,7 +429,7 @@ export default function AiPage() {
 
         <pre style={{ ...s.pre, borderLeft: '4px solid var(--ifm-color-warning)', background: 'var(--ifm-color-warning-contrast-background)' }}>{`IMPORTANT — HOW TO REVIEW THIS WORK ACCURATELY:
 
-The monograph is ~1.80M tokens total across 25 chapters. Standalone papers are 2.5K–45K tokens each.
+The monograph is ~2.14M tokens total across 25 chapters. Standalone papers are 2.5K–45K tokens each.
 Large context windows (1M–2M) are available and useful for cross-referencing and maintaining coherence,
 but context size is NOT the limiting factor for accurate analysis.
 
@@ -483,7 +476,7 @@ Downloads base URL:  https://braiddynamics.com/downloads/
   Full book:         qbd_monograph_complete.{md,json,pdf}
   Parts:             parts/qbd_part_{1..6}_*.{md,json,pdf}
   Chapters:          chapters/chapter_{1..25}.{md,json,pdf}
-  Lean 4 proofs:     code/repo/lean/*.lean
+  Lean 4 proofs:     code/qbd_lean_core.zip, code/qbd_lean_mathlib.zip, code/lean/QBD/**/*.lean, code/lean-mathlib/QBDMathlib/**/*.lean, code/repo/lean/*.lean
   Python model:      code/model/*.py
 
 Machine-readable download catalogue:
@@ -721,18 +714,29 @@ Machine-readable download catalogue:
         {/* ── Formal Proofs ── */}
         <h2 style={s.h2}>MONOGRAPH FORMAL LEAN 4 PROOFS</h2>
         <p style={{ fontSize: '0.85rem', marginBottom: '0.5rem' }}>
-          Eighteen core theorem suites are formally verified in Lean 4 and embedded in the monograph.
-          Each file is self-contained and can be checked with{' '}
-          <code>lake build</code> in a standard Lean 4 + Mathlib environment.
+          All 5 chapters of Part 1 (Chapters 1–5) are formally verified in a modular Lean 4.36.0 library split into{' '}
+          <strong>QBD Core</strong> (135 zero-dependency modules) and <strong>QBDMathlib</strong> (59 Mathlib v4.36.0 modules),
+          plus 6 standalone verification suites in Chapters 6, 7, 9, and 13 — zero <code>sorry</code>, zero <code>admit</code>, standard axioms only.
+          Individual module URLs and archived <code>#print axioms</code> reports are listed in{' '}
+          <a href="https://braiddynamics.com/data/ai-downloads-info.json" style={s.a}>ai-downloads-info.json</a> and on{' '}
+          <a href="https://braiddynamics.com/monograph/download" style={s.a}>/monograph/download</a>.
         </p>
         <table style={s.table}>
           <thead>
             <tr>
-              <th style={s.th}>File</th>
-              <th style={s.th}>Proves</th>
+              <th style={s.th}>Bundle / File</th>
+              <th style={s.th}>Scope &amp; Proves</th>
             </tr>
           </thead>
           <tbody>
+            {LEAN_BUNDLES.map((f, i) => (
+              <tr key={`bundle-${i}`}>
+                <td style={s.td}>
+                  <a href={`https://braiddynamics.com${f.url}`} style={{ ...s.a, fontWeight: 700 }}>{f.name}</a>
+                </td>
+                <td style={s.td}>{f.desc}</td>
+              </tr>
+            ))}
             {LEAN_PROOFS.map((f, i) => (
               <tr key={i}>
                 <td style={s.td}>
@@ -772,8 +776,8 @@ Machine-readable download catalogue:
 
         {/* ── Context window guidance ── */}
         <h2 style={s.h2}>CONTEXT WINDOW GUIDANCE</h2>
-        <pre style={s.pre}>{`Total monograph:  ~1.80M tokens  (full book Markdown)
-                  ~1.94M tokens  (full book JSON, includes structure overhead)
+        <pre style={s.pre}>{`Total monograph:  ~2.14M tokens  (full book Markdown)
+                  ~2.30M tokens  (full book JSON, includes structure overhead)
 
 Analysis unit recommendation: ONE CHAPTER PER REVIEW PASS
   The bottleneck is reasoning depth, not context size. Reviewing one chapter
@@ -786,9 +790,9 @@ Analysis unit recommendation: ONE CHAPTER PER REVIEW PASS
 
 Chapter sizes (for planning):
   Smallest chapter:  ~24K tokens (Ch. 25)
-  Largest chapter:   ~133K tokens (Ch. 1)
+  Largest chapter:   ~187K tokens (Ch. 1)
   Typical chapter:   ~45–85K tokens
-  All 25 chapters:   ~1.80M tokens total
+  All 25 chapters:   ~2.14M tokens total
 
 File format guidance:
   Markdown  → best for prose reading and analysis (no overhead)

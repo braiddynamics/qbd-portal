@@ -1,0 +1,5 @@
+'QBD.Ch04.historical_coordinates_preserved' does not depend on any axioms
+'QBD.Ch04.different_birth_distinct' does not depend on any axioms
+'QBD.Ch04.next_height_bound' does not depend on any axioms
+'QBD.Ch04.excision_retains_occurrence' does not depend on any axioms
+'QBD.Ch04.evolution_retains_ledger' depends on axioms: [propext, Classical.choice, Quot.sound]

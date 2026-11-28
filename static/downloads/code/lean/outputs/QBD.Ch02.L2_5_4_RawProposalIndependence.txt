@@ -1,0 +1,4 @@
+'QBD.Ch02.raw_proposal_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBD.Ch02.raw_proposal_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBD.Ch02.raw_proposal_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBD.Ch02.geometric_admission_iff_axiom2' depends on axioms: [propext]

@@ -1,0 +1,3 @@
+'QBD.Ch01.source_max_least_admissible' does not depend on any axioms
+'QBD.Ch01.source_max_unique_least' does not depend on any axioms
+'QBD.Ch01.new_creation_height_least' depends on axioms: [propext, Classical.choice, Quot.sound]

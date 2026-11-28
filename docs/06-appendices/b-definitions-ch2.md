@@ -19,6 +19,14 @@ It is herein established that the fundamental unit of relation within the **Caus
 
 The existence of an edge $e = (u, v)$ constitutes the physical encoding of the proposition that event $u$ acts as the necessary causal antecedent of event $v$ within the local reference frame.
 
+**Lean 4 (`QBD.Ch02.Defs`):**
+
+```lean
+/-- §2.1.1 Axiom 1. Each active edge has distinct endpoints and excludes its reverse. -/
+def DirectedCausalLink {V : Type u} (E : V → V → Prop) : Prop :=
+  ∀ u v, E u v → u ≠ v ∧ ¬ E v u
+```
+
 **In Plain English:**  
 A directed causal link represents the primitive cause-and-effect relation, acting as a one-way temporal ratchet that drives cosmic updates.
 
@@ -105,6 +113,105 @@ Section 2.2.2.1 formalizes the properties of the QBD proof regarding pathology o
 
 ---
 
+### 2.2.2.4 Type-Theoretic Validation via Lean 4 Core {#2.2.2.4}
+
+:::note[**Lean 4 Encoding of Self-Loop Pathology via Asymmetry Equivalence and Cycle Exclusion**]
+:::
+
+Type-theoretic certification of the self-loop exclusion and asymmetry equivalence established in **Pathology of Self-Loops** <Ref id="2.2.2" label="§2.2.2" /> proceeds via the following verification strategy:
+
+1.  **Model:** Directed binary relations on an arbitrary vertex type, one-edge closed walks, directed acyclic graphs, and strict asymmetry predicates represent local causal links and self-loops.
+2.  **Certified Claims:** The module certifies that a self-loop forms a directed one-cycle, that every directed acyclic graph excludes self-loops, that strict asymmetry implies irreflexivity, and that strict asymmetry is logically equivalent to combined irreflexivity and antisymmetry in **Pathology of Self-Loops** <Ref id="2.2.2.1" label="§2.2.2.1" />.
+3.  **Scope Boundary:** The certificate operates on abstract directed relations without dynamical update probabilities. Physical interpretations of causal inertia remain outside this relational logic check.
+
+```lean
+import QBD.Ch02.Defs
+
+namespace QBD.Ch02
+
+universe u
+
+-- Define a Causal Relation as a binary predicate mapping pairs to a Proposition
+def CausalRelation (V : Type) := V → V → Prop
+
+-- Define standard mathematical Antisymmetry
+def IsAntisymmetric (V : Type) (R : CausalRelation V) : Prop :=
+  ∀ u v : V, R u v → R v u → u = v
+
+-- Define Strict Irreflexivity
+def IsIrreflexive (V : Type) (R : CausalRelation V) : Prop :=
+  ∀ v : V, ¬ R v v
+
+-- Define Strict Asymmetry
+def IsAsymmetric (V : Type) (R : CausalRelation V) : Prop :=
+  ∀ u v : V, R u v → ¬ R v u
+
+/--
+THEOREM 2: Asymmetry Implies Irreflexivity
+Proves the internal cohesion of Axiom 1: if a relation is asymmetric,
+it is topologically impossible for an event to act as its own antecedent.
+-/
+theorem asymmetry_implies_irreflexivity (R : CausalRelation V) (h_asym : IsAsymmetric V R) :
+    IsIrreflexive V R := by
+  intro v h_loop
+  -- Asymmetry on the same node (v, v) yields a direct contradiction
+  exact h_asym v v h_loop h_loop
+
+/--
+THEOREM 3: Relational Completeness of the Primitive
+Formally seals the logic of Chapter 2 by proving that Asymmetry is the exact
+algebraic conjunction of Irreflexivity and Antisymmetry.
+-/
+theorem asymmetry_equiv_irreflexive_and_antisymmetric (R : CausalRelation V) :
+    IsAsymmetric V R ↔ (IsIrreflexive V R ∧ IsAntisymmetric V R) := by
+  constructor
+  · intro h_asym
+    constructor
+    · -- Forward Direction: Asymmetry implies Irreflexivity
+      intro v h_loop
+      exact h_asym v v h_loop h_loop
+    · -- Forward Direction: Asymmetry implies Antisymmetry vacuously via contradiction
+      intro u v h_fwd h_rev
+      have h_contra : False := h_asym u v h_fwd h_rev
+      exact False.elim h_contra
+  · intro h_conj
+    intro u v h_fwd h_rev
+    -- Reverse Direction: Unpack the conjunction
+    have h_irref := h_conj.left
+    have h_anti  := h_conj.right
+    -- Antisymmetry forces the endpoints to be identical
+    have h_eq : u = v := h_anti u v h_fwd h_rev
+    rw [h_eq] at h_fwd
+    -- Irreflexivity annihilates the resulting self-loop
+    exact h_irref v h_fwd
+
+/-- A self-edge is a simple closed walk of length one. -/
+theorem self_loop_is_one_cycle {V : Type u} (G : DiGraph V) (x : V) (loop : G.Adj x x) :
+    ∃ walk : Walk G x x, walk.IsCycle ∧ walk.length = 1 := by
+  exact ⟨.cons loop (.nil x), ⟨Nat.zero_lt_succ 0, by simp [Walk.vertices]⟩, rfl⟩
+
+theorem dag_excludes_self_loop {V : Type u} {G : DiGraph V} (dag : G.DAG) (x : V) : ¬ G.Adj x x := by
+  intro loop
+  obtain ⟨walk, cycle, _⟩ := self_loop_is_one_cycle G x loop
+  exact Walk.no_cycle_in_dag dag walk cycle
+
+end QBD.Ch02
+
+#print axioms QBD.Ch02.self_loop_is_one_cycle
+#print axioms QBD.Ch02.dag_excludes_self_loop
+#print axioms QBD.Ch02.asymmetry_implies_irreflexivity
+#print axioms QBD.Ch02.asymmetry_equiv_irreflexive_and_antisymmetric
+```
+
+**Verification Summary:**
+
+The machine-checked proofs confirm that any self-loop forms a one-edge directed cycle incompatible with acyclicity, and that strict asymmetry is equivalent to irreflexivity combined with antisymmetry. Dynamical stability and physical inertia interpretations remain outside this relational module. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the logical claims of **Pathology of Self-Loops** <Ref id="2.2.2" label="§2.2.2" />.
+
+**In Plain English:**  
+Machine-checked Lean 4 proofs certify the discrete claims formalized in Section 2.2.2.4.
+
+---
+
 ### 2.2.3 Lemma: Thermodynamic Nullity {#2.2.3}
 
 :::info[**Thermodynamic Nullity via Invariance of Simple-Path Counts under a Self-Loop**]
@@ -172,6 +279,73 @@ Section 2.2.3.1 formalizes the properties of the QBD proof regarding thermodynam
 
 ---
 
+### 2.2.3.3 Type-Theoretic Validation via Lean 4 Core {#2.2.3.3}
+
+:::note[**Lean 4 Encoding of Thermodynamic Nullity via Simple-Path Equivalence**]
+:::
+
+Type-theoretic certification of the simple-path invariance under self-loop removal established in **Thermodynamic Nullity** <Ref id="2.2.3" label="§2.2.3" /> proceeds via the following verification strategy:
+
+1.  **Model:** Directed graphs on a fixed vertex type, loop-pruned adjacency relations, simple directed paths, and finite families of selected simple paths represent path-counting invariance under self-loop excision.
+2.  **Certified Claims:** The module certifies that removing all self-loops preserves the exact set of simple directed paths and leaves the finite count of selected simple paths unchanged in **Thermodynamic Nullity** <Ref id="2.2.3.1" label="§2.2.3.1" />.
+3.  **Scope Boundary:** The certificate verifies bijection and cardinality equality of simple-path families. Bijection invariance of real-valued Shannon entropy under self-loop excision is certified in **Type-Theoretic Validation via Lean 4 and Mathlib** <Ref id="1.3.5.4" label="§1.3.5.4" />, while thermodynamic interpretations remain outside this combinatorial Core module.
+
+```lean
+import QBD.Ch02.Defs
+
+namespace QBD.Ch02
+
+universe u
+
+/-- Adding a self-edge leaves every selected simple directed path unchanged. -/
+theorem self_loop_simple_path_equivalence {V : Type u} (E : Edge V → Prop) (x a b : V)
+    (path : List (Edge V)) (simple : IsSimple a path) :
+    DirectedEdgePath (fun e => E e ∨ e = (x, x)) a b path ↔ DirectedEdgePath E a b path := by
+  induction path generalizing a with
+  | nil => rfl
+  | cons e rest ih =>
+    have separated := (List.nodup_cons.mp simple).1
+    have tailSimple : IsSimple e.2 rest := (List.nodup_cons.mp simple).2
+    constructor
+    · rintro ⟨present | loop, source, tail⟩
+      · exact ⟨present, source, (ih _ tailSimple).mp tail⟩
+      · subst e
+        exact False.elim (separated (by simp [← source]))
+    · exact fun ⟨present, source, tail⟩ => ⟨Or.inl present, source, (ih _ tailSimple).mpr tail⟩
+
+/-- Equal path families give equal counts in any finite catalog, including the empty family. -/
+theorem self_loop_selected_path_count {V : Type u} (E : Edge V → Prop) (x a b : V)
+    (catalog : List (List (Edge V))) (select : List (Edge V) → Prop)
+    [DecidablePred E] [DecidablePred select] [DecidableEq V] :
+    (catalog.filter (fun p => decide (select p ∧ IsSimple a p ∧
+      DirectedEdgePath (fun e => E e ∨ e = (x, x)) a b p))).length =
+    (catalog.filter (fun p => decide (select p ∧ IsSimple a p ∧ DirectedEdgePath E a b p))).length := by
+  unfold IsSimple
+  congr 1
+  apply List.filter_congr
+  intro path _
+  apply Bool.eq_iff_iff.mpr
+  simp only [decide_eq_true_eq]
+  exact ⟨fun ⟨h, simple, directed⟩ =>
+    ⟨h, simple, (self_loop_simple_path_equivalence E x a b path simple).mp directed⟩,
+    fun ⟨h, simple, directed⟩ =>
+    ⟨h, simple, (self_loop_simple_path_equivalence E x a b path simple).mpr directed⟩⟩
+
+end QBD.Ch02
+
+#print axioms QBD.Ch02.self_loop_simple_path_equivalence
+#print axioms QBD.Ch02.self_loop_selected_path_count
+```
+
+**Verification Summary:**
+
+The machine-checked proofs establish that every simple directed path avoids self-loops, so pruning all diagonal loops preserves both simple-path membership and finite selected path counts exactly. Real-valued Shannon entropy invariance for self-loop excision is established separately in the Chapter 1 Mathlib certificate. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the counting claims of **Thermodynamic Nullity** <Ref id="2.2.3" label="§2.2.3" />.
+
+**In Plain English:**  
+Machine-checked Lean 4 proofs certify the formal claims verified in Section 2.2.3.3.
+
+---
+
 ### 2.2.4 Proof: Insufficiency of Antisymmetry {#2.2.4}
 
 :::tip[**Verification of Antisymmetry Insufficiency via Self-Loop Admissibility**]
@@ -204,31 +378,20 @@ Section 2.2.4 formalizes the properties of the QBD proof regarding insufficiency
 
 ### 2.2.4.1 Type-Theoretic Validation via Lean 4 Core {#2.2.4.1}
 
-:::note[**Lean 4 Encoding of Antisymmetry Insufficiency via Counter-Model Construction**]
+:::note[**Lean 4 Encoding of Insufficiency of Antisymmetry via Modular Counter-Model Assembly**]
 :::
 
-Type-theoretic certification of the logical gap established in **Insufficiency of Antisymmetry** <Ref id="2.2.4" label="§2.2.4" /> proceeds via the following verification strategy:
+Type-theoretic certification of the logical insufficiency of antisymmetry established in **Insufficiency of Antisymmetry** <Ref id="2.2.1" label="§2.2.1" /> proceeds via the following verification strategy:
 
-1.  **Model:** Abstract directed edge relations over an arbitrary vertex type together with the universal relational predicates for antisymmetry and irreflexivity represent the candidate causal constraints.
-2.  **Certified Claims:** The module certifies the existential counter-model of **Insufficiency of Antisymmetry** <Ref id="2.2.4" label="§2.2.4" />, demonstrating that an antisymmetric binary relation need not be irreflexive.
-3.  **Scope Boundary:** The proof exhibits a two-element equality counter-model to separate the two abstract relational axioms. Physical selection of irreflexivity and dynamical consequences of self-loops remain outside this pure counter-model check.
+1.  **Model:** The assembly module imports the certified self-loop pathology and thermodynamic-nullity modules to construct a reflexive counter-model separating antisymmetry from strict asymmetry.
+2.  **Certified Claims:** The module certifies that antisymmetry alone permits self-loops and therefore fails to imply strict asymmetry, while combining the cycle-exclusion and path-count invariants of **Insufficiency of Antisymmetry** <Ref id="2.2.4" label="§2.2.4" />.
+3.  **Scope Boundary:** The certificate operates on abstract directed relations and finite simple-path counts. Real-valued entropy interpretations remain outside this relational Core assembly.
 
 ```lean
--- Define a Causal Relation as a binary predicate mapping pairs to a Proposition
-def CausalRelation (V : Type) := V → V → Prop
+import QBD.Ch02.L2_2_2_PathologyOfSelfLoops
+import QBD.Ch02.L2_2_3_ThermodynamicNullity
 
--- Define standard mathematical Antisymmetry
-def IsAntisymmetric (V : Type) (R : CausalRelation V) : Prop :=
-  ∀ u v : V, R u v → R v u → u = v
-
--- Define Strict Irreflexivity
-def IsIrreflexive (V : Type) (R : CausalRelation V) : Prop :=
-  ∀ v : V, ¬ R v v
-
--- Typeclass enforcing the strict legislative properties of a valid QBD Causal Primitive
-class AdmissibleCausalGraph (V : Type) (R : CausalRelation V) where
-  irreflexive : IsIrreflexive V R
-  asymmetric  : ∀ u v : V, R u v → ¬ R v u
+namespace QBD.Ch02
 
 /--
 THEOREM: Insufficiency of Antisymmetry
@@ -247,12 +410,27 @@ theorem antisymmetry_insufficient :
     exact h_loop rfl
   ⟩
 
-#print axioms antisymmetry_insufficient
+/-- An antisymmetric graph can contain a simple one-edge cycle which contributes no simple open path. -/
+theorem insufficiency_of_antisymmetry :
+    let E : Bool → Bool → Prop := Eq
+    IsAntisymmetric Bool E ∧ ¬ DirectedCausalLink E ∧
+    (∃ w : Walk ⟨E⟩ true true, w.IsCycle ∧ w.length = 1) ∧
+    (∀ a b p, IsSimple a p →
+      (DirectedEdgePath (fun e : Edge Bool => False ∨ e = (true, true)) a b p ↔
+        DirectedEdgePath (fun _ => False) a b p)) := by
+  exact ⟨fun _ _ eq _ => eq, fun directed => (directed true true rfl).1 rfl,
+    self_loop_is_one_cycle ⟨Eq⟩ true rfl, fun a b p simple =>
+      self_loop_simple_path_equivalence (fun _ => False) true a b p simple⟩
+
+end QBD.Ch02
+
+#print axioms QBD.Ch02.antisymmetry_insufficient
+#print axioms QBD.Ch02.insufficiency_of_antisymmetry
 ```
 
 **Verification Summary:**
 
-The machine-checked proof exhibits a concrete two-element counter-model under equality that satisfies antisymmetry while violating irreflexivity, confirming that antisymmetry alone cannot forbid self-loops. This check addresses only the logical independence of the two abstract relational predicates and does not formalize dynamical or thermodynamic self-loop exclusion. The Lean 4 kernel accepts the closed proof term using only standard axioms, certifying the logical gap in **Insufficiency of Antisymmetry** <Ref id="2.2.4" label="§2.2.4" />.
+The machine-checked proofs assemble the self-loop pathology and path-count invariance modules to exhibit an antisymmetric reflexive relation that violates strict asymmetry, establishing that antisymmetry is strictly weaker than irreflexive asymmetry. Real-valued entropic interpretations remain outside this discrete assembly. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the assembled claims of **Insufficiency of Antisymmetry** <Ref id="2.2.4" label="§2.2.4" />.
 
 **In Plain English:**  
 Section 2.2.4.1 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
@@ -276,6 +454,18 @@ $$
 $$
 
 The candidate path itself is not an alternative path. Absence of the proposed chord, irreflexivity, asymmetry, and the causal-admission check remain additional requirements. This is a rule on proposals and their elementary closure, not a theorem that every larger simple cycle in a spatial graph is absent.
+
+**Lean 4 (`QBD.Ch02.Defs`):**
+
+```lean
+/-- Exclude a direct bypass and alternative middle vertices. -/
+def UniqueTwoPathSupport {V : Type u} (E : V → V → Prop) (v w u : V) : Prop :=
+  ¬ E v u ∧ (∀ x, E v x ∧ E x u → x = w)
+
+/-- §2.3.1 Axiom 2. The return chord of this simple two-path passes candidate-relative PUC. -/
+def GeometricConstructibility {V : Type u} (G : DiGraph V) (v w u : V) : Prop :=
+  G.TwoPath v w u ∧ UniqueTwoPathSupport G.Adj v w u
+```
 
 **In Plain English:**  
 Section 2.3.1 formalizes the properties of the QBD definition regarding axiom 2 geometric constructibility.
@@ -385,6 +575,102 @@ Section 2.3.3.1 formalizes the properties of the QBD proof regarding geometric q
 
 ---
 
+### 2.3.3.4 Type-Theoretic Validation via Lean 4 Core {#2.3.3.4}
+
+:::note[**Lean 4 Encoding of Geometric Quantum via Minimum Simple-Cycle Length**]
+:::
+
+Type-theoretic certification of the minimal cycle length and triangle attainment established in **Geometric Quantum** <Ref id="2.3.3" label="§2.3.3" /> proceeds via the following verification strategy:
+
+1.  **Model:** Directed graphs satisfying irreflexivity and asymmetry, simple directed cycles, and an explicit three-vertex directed triangle witness represent minimal closed spatial motifs.
+2.  **Certified Claims:** The module certifies that simple directed cycles of length one and two are impossible under **Axiom 1 Directed Causal Link** <Ref id="2.1.1" label="§2.1.1" />, that every simple cycle has length at least three, and that a directed three-cycle attains this minimum in **Geometric Quantum** <Ref id="2.3.3.1" label="§2.3.3.1" />.
+3.  **Scope Boundary:** The bound applies to directed simple cycles under irreflexivity and asymmetry. Emergent area calibration and continuum geometric interpretations remain outside this graph-theoretic certificate.
+
+```lean
+import QBD.Ch02.Defs
+
+namespace QBD.Ch02
+
+universe u
+
+variable {V : Type u}
+
+def triangleEdges (v w : Fin 3) : Prop :=
+  (v = 0 ∧ w = 1) ∨ (v = 1 ∧ w = 2) ∨ (v = 2 ∧ w = 0)
+
+-- Counting edges of a vertex sequence.
+/-- A walk built from a starting vertex contributes one edge per later vertex. -/
+private theorem edgesFrom_length (start : V) (rest : List V) :
+    (edgesFrom start rest).length = rest.length := by
+  induction rest generalizing start with
+  | nil => rfl
+  | cons next rest ih => simp [edgesFrom, ih]
+
+-- Cycle length in the closing-edge representation.
+/-- The number of recorded vertices equals the edge count, including the closing edge. -/
+theorem cycle_edges_length (vertices : List V) : (cycleEdges vertices).length = vertices.length := by
+  cases vertices <;> simp [cycleEdges, edgesFrom_length]
+
+-- Exclusion of a one-edge simple cycle.
+/-- The only edge of a one-vertex cycle is the self-loop forbidden by irreflexivity. -/
+theorem no_simple_cycle_length_one {E : V → V → Prop} (axiom1 : DirectedCausalLink E)
+    {vertices : List V} (cycle : IsSimpleCycle (fun e => E e.1 e.2) vertices) : vertices.length ≠ 1 := by
+  intro length
+  rcases vertices with _ | ⟨v, _ | ⟨w, rest⟩⟩
+  · simp at length
+  · exact (axiom1 v v (cycle.2.2 (v, v) (by simp [cycleEdges, edgesFrom]))).1 rfl
+  · simp at length
+
+-- Exclusion of a two-edge simple cycle.
+/-- Traversing the two edges would give an edge and its reverse, forbidden by asymmetry. -/
+theorem no_simple_cycle_length_two {E : V → V → Prop} (axiom1 : DirectedCausalLink E)
+    {vertices : List V} (cycle : IsSimpleCycle (fun e => E e.1 e.2) vertices) : vertices.length ≠ 2 := by
+  intro length
+  rcases vertices with _ | ⟨v, _ | ⟨w, _ | ⟨x, rest⟩⟩⟩
+  · simp at length
+  · simp at length
+  · exact (axiom1 v w (cycle.2.2 (v, w) (by simp [cycleEdges, edgesFrom]))).2
+      (cycle.2.2 (w, v) (by simp [cycleEdges, edgesFrom]))
+  · simp at length
+
+-- Universal lower bound on compatible simple-cycle length.
+/-- Positive cycle length and the two local exclusions force at least three edges. -/
+theorem simple_cycle_length_ge_three {E : V → V → Prop} (axiom1 : DirectedCausalLink E)
+    {vertices : List V} (cycle : IsSimpleCycle (fun e => E e.1 e.2) vertices) : 3 ≤ vertices.length := by
+  have positive := List.length_pos_iff.mpr cycle.1
+  have notOne := no_simple_cycle_length_one axiom1 cycle
+  have notTwo := no_simple_cycle_length_two axiom1 cycle
+  omega
+
+-- The lower bound is attained by the geometric quantum.
+/-- The three cyclic orientations obey Axiom 1 and close the simple cycle 0, 1, 2. -/
+theorem geometric_quantum_attains_minimum :
+    DirectedCausalLink triangleEdges ∧ IsSimpleCycle (fun e => triangleEdges e.1 e.2) [0, 1, 2] ∧
+      (cycleEdges ([0, 1, 2] : List (Fin 3))).length = 3 := by
+  have directed (v w : Fin 3) : triangleEdges v w → v ≠ w ∧ ¬ triangleEdges w v := by
+    rintro (⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩) <;> (unfold triangleEdges; decide)
+  refine ⟨directed,
+    ⟨by decide, by decide, ?_⟩, rfl⟩
+  intro e member
+  have listed : e = (0, 1) ∨ e = (1, 2) ∨ e = (2, 0) := by
+    simpa [cycleEdges, edgesFrom] using member
+  rcases listed with rfl | rfl | rfl <;> (unfold triangleEdges; decide)
+
+end QBD.Ch02
+
+#print axioms QBD.Ch02.simple_cycle_length_ge_three
+#print axioms QBD.Ch02.geometric_quantum_attains_minimum
+```
+
+**Verification Summary:**
+
+The machine-checked proofs establish that irreflexivity excludes length-one cycles, asymmetry excludes length-two cycles, every simple directed cycle has length at least three, and a concrete three-vertex triangle attains this lower bound. Continuum area interpretations remain outside this combinatorial formalization. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the minimal-cycle claims of **Geometric Quantum** <Ref id="2.3.3" label="§2.3.3" />.
+
+**In Plain English:**  
+Machine-checked Lean 4 proofs certify the discrete claims formalized in Section 2.3.3.4.
+
+---
+
 ### 2.3.4 Lemma: Principle of Unique Causality (PUC) {#2.3.4}
 
 :::info[**Prohibition of Causal Redundancy via Path Set Sparsity**]
@@ -458,223 +744,27 @@ Section 2.3.4.1 formalizes the properties of the QBD proof regarding principle o
 
 ---
 
-### 2.3.5 Lemma: Lexicographic Potential {#2.3.5}
+### 2.3.4.4 Type-Theoretic Validation via Lean 4 Core {#2.3.4.4}
 
-:::info[**Quantification of Topological Complexity via Cycle Ordering**]
+:::note[**Lean 4 Encoding of Principle of Unique Causality via Short-Path Cardinality**]
 :::
 
-Let the **Lexicographic Potential** $\Phi(G)$ be the ordered pair $(L_{\max}, N_{L_{\max}})$ mapping a finite graph $G$ to the state space $\mathcal{P} = \mathbb{N} \times \mathbb{N}$ ordered lexicographically. The relation $<$ on $\mathcal{P}$ constitutes a strict order satisfying irreflexivity, asymmetry, and transitivity.
+Type-theoretic certification of the unique-support characterization and triangle closure established in **Principle of Unique Causality (PUC)** <Ref id="2.3.4" label="§2.3.4" /> proceeds via the following verification strategy:
 
-**In Plain English:**  
-Section 2.3.5 formalizes the properties of the QBD lemma regarding lexicographic potential.
-
----
-
-### 2.3.5.1 Proof: Lexicographic Potential {#2.3.5.1}
-
-:::tip[**Verification of the Strict Ordering Properties of the Lexicographic Product through Lexicographic Potential**]
-:::
-
-**I. Lexicographic Relation**
-
-For $x=(a,b)$ and $y=(c,d)$ in $\mathbb N_0^2$, define
-
-$$
-x<_{lex}y\quad\Longleftrightarrow\quad
-(a<c)\ \lor\ (a=c\ \land\ b<d)
-$$
-
-(**Lexicographic Potential** <Ref id="2.3.5" label="§2.3.5" />). For finite cycle sets, the potential coordinates $L_{max}$ and $N_{L_{max}}$ are natural numbers; the argument applies to all pairs in the codomain (**Cycle** <Ref id="1.2.6" label="§1.2.6" />).
-
-**II. Irreflexivity and Asymmetry**
-
-Substitution of $x=y$ gives
-
-$$
-x<_{lex}x\quad\Longleftrightarrow\quad
-(a<a)\lor(a=a\land b<b),
-$$
-
-whose two alternatives are both false. Now suppose $x<_{lex}y$. If $a<c$, then both $c<a$ and $c=a$ are false, excluding both alternatives of $y<_{lex}x$. If $a=c$ and $b<d$, then $c<a$ is false and $d<b$ is false, again excluding both alternatives. Hence
-
-$$
-x<_{lex}y\ \Longrightarrow\ \neg(y<_{lex}x).
-$$
-
-**III. All Four Transitivity Cases**
-
-Let $z=(e,f)$ and suppose $x<_{lex}y<_{lex}z$. Distributivity gives
-
-$$
-\begin{aligned}
-&[(a<c)\lor(a=c\land b<d)]\land[(c<e)\lor(c=e\land d<f)]\\
-&\quad\Longleftrightarrow (a<c\land c<e)\lor(a<c\land c=e\land d<f)\\
-&\qquad{}\lor(a=c\land b<d\land c<e)\lor(a=c\land b<d\land c=e\land d<f).
-\end{aligned}
-$$
-
-The comparisons in each disjunct give the following consequences.
-
-$$
-\begin{array}{c|c|c}
-x<_{lex}y&y<_{lex}z&\text{consequence}\\\hline
-a<c&c<e&a<e\\
-a<c&c=e,\ d<f&a<c=e\ \Longrightarrow\ a<e\\
-a=c,\ b<d&c<e&a=c<e\\
-a=c,\ b<d&c=e,\ d<f&a=e,\ b<d<f
-\end{array}
-$$
-
-The first three cases give the first alternative of $x<_{lex}z$. The last gives its second alternative, since $b<f$. Thus
-
-$$
-\boxed{\neg(x<_{lex}x),\qquad
-x<_{lex}y\Rightarrow\neg(y<_{lex}x),\qquad
-x<_{lex}y<_{lex}z\Rightarrow x<_{lex}z.}
-$$
-
-Q.E.D.
-
-**In Plain English:**  
-Section 2.3.5.1 formalizes the properties of the QBD proof regarding lexicographic potential.
-
----
-
-### 2.3.6 Lemma: Well-Foundedness {#2.3.6}
-
-:::info[**Termination via Strictly Decreasing Topological Processes**]
-:::
-
-Let $\Phi(G)$ denote the **Lexicographic Potential** <Ref id="2.3.5" label="§2.3.5" /> of a finite graph $G$. Then the codomain of $\Phi$ is well-ordered, and any trajectory $G_0, G_1, \dots$ satisfying the descent condition $\Phi(G_{t+1}) < \Phi(G_t)$ constitutes a finite sequence.
-
-**In Plain English:**  
-Section 2.3.6 formalizes the properties of the QBD lemma regarding well-foundedness.
-
----
-
-### 2.3.6.1 Proof: Well-Foundedness {#2.3.6.1}
-
-:::tip[**Verification of the Descent Property due to the Finiteness of Graph Configurations**]
-:::
-
-**I. Least Element of a Nonempty Set**
-
-Let $A\subseteq\mathbb N_0\times\mathbb N_0$ be nonempty, with the lexicographic relation (**Lexicographic Potential** <Ref id="2.3.5" label="§2.3.5" />). Its first-coordinate projection
-
-$$
-A_1=\{a\in\mathbb N_0:\exists b,\ (a,b)\in A\}
-$$
-
-is nonempty. The natural-number well-order supplies $a_* =\min A_1$. Its nonempty fiber has a least second coordinate:
-
-$$
-A_2=\{b\in\mathbb N_0:(a_*,b)\in A\},\qquad b_* =\min A_2.
-$$
-
-Then $(a_*,b_*)\in A$. For every $(a,b)\in A$, either $a_*<a$, or $a_*=a$ and $b_*\le b$. In the latter case either $b_*<b$ or the pairs are equal. Therefore $(a_*,b_*)$ is a least element of $A$.
-
-**II. Exclusion of Infinite Descent**
-
-Suppose an infinite sequence $\phi_0,\phi_1,\ldots$ satisfies $\phi_{j+1}<_{lex}\phi_j$. Its range
-
-$$
-A=\{\phi_j:j\in\mathbb N_0\}
-$$
-
-is nonempty. Let $\phi_m$ be its least element, whose existence follows from Section I. The next term satisfies
-
-$$
-\phi_{m+1}\in A,\qquad \phi_{m+1}<_{lex}\phi_m,
-$$
-
-contradicting leastness. Hence no such infinite sequence exists.
-
-**III. Application to Graph Potentials**
-
-For each finite graph $G_j$, the cycle length and cycle count are finite, so $\Phi(G_j)\in\mathbb N_0^2$ (**Well-Foundedness** <Ref id="2.3.6" label="§2.3.6" />). If an infinite graph trajectory satisfied the strict-descent condition, the sequence $\phi_j=\Phi(G_j)$ would be the forbidden sequence of Section II. Thus
-
-$$
-\boxed{\Phi(G_{j+1})<_{lex}\Phi(G_j)\text{ at every step}
-\ \Longrightarrow\ \text{no infinite trajectory of those steps}.}
-$$
-
-Q.E.D.
-
-**In Plain English:**  
-Section 2.3.6.1 formalizes the properties of the QBD proof regarding well-foundedness.
-
----
-
-### 2.3.7 Proof: Geometric Constructibility {#2.3.7}
-
-:::tip[**Synthesis of Local Uniqueness, Quantum Minimality, via Well-Foundedness showing Geometric Convergence**]
-:::
-
-**I. Elementary Candidate Rule**
-
-Irreflexive asymmetric links have minimum directed cycle length three (**Geometric Quantum** <Ref id="2.3.3" label="§2.3.3" />). Candidate-relative uniqueness is equivalent to exactly one short path, namely the candidate (**Principle of Unique Causality (PUC)** <Ref id="2.3.4" label="§2.3.4" />).
-
-**II. Decreasing Potential Hypothesis**
-
-The cycle potential is a natural-number pair in lexicographic order (**Lexicographic Potential** <Ref id="2.3.5" label="§2.3.5" />). For the stipulated reduction sequence, $\Phi(G_{j+1})\prec_{\mathrm{lex}}\Phi(G_j)$ at every step.
-
-**III. Termination**
-
-An infinite sequence would be an infinite descending chain in the well-founded lexicographic order, which is impossible (**Well-Foundedness** <Ref id="2.3.6" label="§2.3.6" />). Therefore the stated strictly descending sequence is finite. This conditional result does not supply a descent estimate for the physical stochastic scheduler.
-
-Q.E.D.
-
-**In Plain English:**  
-Section 2.3.7 formalizes the properties of the QBD proof regarding geometric constructibility.
-
----
-
-### 2.3.7.1 Type-Theoretic Validation via Lean 4 Core {#2.3.7.1}
-
-:::note[**Lean 4 Encoding of Geometric Quantum and Unique Causality via Simple Cycle Bounds**]
-:::
-
-Type-theoretic certification of the minimal cycle length and short-path uniqueness established in **Geometric Quantum** <Ref id="2.3.3" label="§2.3.3" /> and **Principle of Unique Causality (PUC)** <Ref id="2.3.4" label="§2.3.4" /> proceeds via the following verification strategy:
-
-1.  **Model:** Finite directed graphs on an irreflexive, asymmetric causal relation together with simple directed cycle lists and two-step causal mediation sets model elementary closed geometries and short-path channels.
-2.  **Certified Claims:** The module certifies that every simple directed cycle has length at least three, that a directed 3-cycle attains this minimum for **Geometric Quantum** <Ref id="2.3.3" label="§2.3.3" />, and that unique mediation is equivalent to singleton short-path cardinality for **Principle of Unique Causality (PUC)** <Ref id="2.3.4" label="§2.3.4" />.
-3.  **Scope Boundary:** Irreflexivity and asymmetry of the underlying directed edge relation are taken as explicit premises. Dynamical selection of 3-cycles and physical no-cloning interpretations remain outside this discrete graph-theoretic certificate.
+1.  **Model:** Finite directed graphs, middle-vertex neighbor lists, candidate-relative unique two-path support predicates, and single-edge chord insertions represent local geometric constructibility.
+2.  **Certified Claims:** The module certifies the equivalence between candidate-relative unique support and having exactly one short path of length at most two between the endpoints, together with uniqueness of the mediating vertex and closure into a directed three-cycle in **Principle of Unique Causality (PUC)** <Ref id="2.3.4.1" label="§2.3.4.1" />.
+3.  **Scope Boundary:** The certificate checks the local candidate-relative predicate on a frozen snapshot. Global cycle absence and dynamical proposal weights remain outside this local structural check.
 
 ```lean
-namespace GeometricQuantumPUC
+import QBD.Ch02.Defs
+
+namespace QBD.Ch02
 
 universe u
-variable {V : Type u} {n : Nat}
 
--- Axiom 1 combines strict irreflexivity and asymmetry.
-structure AdmissibleCausalGraph (E : V → V → Prop) : Prop where
-  irreflexive : ∀ v, ¬ E v v
-  asymmetric : ∀ v u, E v u → ¬ E u v
+variable {V : Type u}
 
--- Form the successive ordered edges of a vertex sequence.
-def edgesFrom (start : V) : List V → List (V × V)
-  | [] => []
-  | next :: rest => (start, next) :: edgesFrom next rest
-
--- Close a nonempty sequence with an edge back to its starting vertex.
-def cycleEdges : List V → List (V × V)
-  | [] => []
-  | start :: rest => edgesFrom start (rest ++ [start])
-
--- A simple cycle records its distinct vertices before the closing edge.
-def IsSimpleCycle (E : V → V → Prop) (vertices : List V) : Prop :=
-  vertices ≠ [] ∧ vertices.Nodup ∧ ∀ e ∈ cycleEdges vertices, E e.1 e.2
-
--- The geometric quantum on three vertices has exactly the cyclic orientations.
-def triangleEdges (v w : Fin 3) : Prop :=
-  (v = 0 ∧ w = 1) ∨ (v = 1 ∧ w = 2) ∨ (v = 2 ∧ w = 0)
-
--- The three vertices of a candidate simple two-path are distinct.
-def ThreeDistinct (v w u : V) : Prop := v ≠ w ∧ v ≠ u ∧ w ≠ u
-
--- PUC requires the specified support, no direct bypass, and a unique intermediate vertex.
-def IsCompliant2Path (E : V → V → Prop) (v w u : V) : Prop :=
-  E v w ∧ E w u ∧ ¬ E v u ∧ (∀ x, E v x ∧ E x u → x = w)
+variable {n : Nat}
 
 -- Filter the finite vertex set to the intermediate vertices of simple two-edge paths.
 def middleVertices (E : Fin n → Fin n → Prop) [DecidableRel E] (v u : Fin n) : List (Fin n) :=
@@ -684,65 +774,6 @@ def middleVertices (E : Fin n → Fin n → Prop) [DecidableRel E] (v u : Fin n)
 def shortPaths (E : Fin n → Fin n → Prop) [DecidableRel E] (v u : Fin n) : List (List (Fin n)) :=
   if v = u then [] else
     (if E v u then [[v, u]] else []) ++ (middleVertices E v u).map (fun x => [v, x, u])
-
--- Counting edges of a vertex sequence.
-/-- A walk built from a starting vertex contributes one edge per later vertex. -/
-private theorem edgesFrom_length (start : V) (rest : List V) :
-    (edgesFrom start rest).length = rest.length := by
-  induction rest generalizing start with
-  | nil => rfl
-  | cons next rest ih => simp [edgesFrom, ih]
-
--- Cycle length in the closing-edge representation.
-/-- The number of recorded vertices equals the edge count, including the closing edge. -/
-theorem cycle_edges_length (vertices : List V) : (cycleEdges vertices).length = vertices.length := by
-  cases vertices <;> simp [cycleEdges, edgesFrom_length]
-
--- Exclusion of a one-edge simple cycle.
-/-- The only edge of a one-vertex cycle is the self-loop forbidden by irreflexivity. -/
-theorem no_simple_cycle_length_one {E : V → V → Prop} (axiom1 : AdmissibleCausalGraph E)
-    {vertices : List V} (cycle : IsSimpleCycle E vertices) : vertices.length ≠ 1 := by
-  intro length
-  rcases vertices with _ | ⟨v, _ | ⟨w, rest⟩⟩
-  · simp at length
-  · exact axiom1.irreflexive v (cycle.2.2 (v, v) (by simp [cycleEdges, edgesFrom]))
-  · simp at length
-
--- Exclusion of a two-edge simple cycle.
-/-- Traversing the two edges would give an edge and its reverse, forbidden by asymmetry. -/
-theorem no_simple_cycle_length_two {E : V → V → Prop} (axiom1 : AdmissibleCausalGraph E)
-    {vertices : List V} (cycle : IsSimpleCycle E vertices) : vertices.length ≠ 2 := by
-  intro length
-  rcases vertices with _ | ⟨v, _ | ⟨w, _ | ⟨x, rest⟩⟩⟩
-  · simp at length
-  · simp at length
-  · exact axiom1.asymmetric v w
-      (cycle.2.2 (v, w) (by simp [cycleEdges, edgesFrom]))
-      (cycle.2.2 (w, v) (by simp [cycleEdges, edgesFrom]))
-  · simp at length
-
--- Universal lower bound on compatible simple-cycle length.
-/-- Positive cycle length and the two local exclusions force at least three edges. -/
-theorem simple_cycle_length_ge_three {E : V → V → Prop} (axiom1 : AdmissibleCausalGraph E)
-    {vertices : List V} (cycle : IsSimpleCycle E vertices) : 3 ≤ vertices.length := by
-  have positive := List.length_pos_iff.mpr cycle.1
-  have notOne := no_simple_cycle_length_one axiom1 cycle
-  have notTwo := no_simple_cycle_length_two axiom1 cycle
-  omega
-
--- The lower bound is attained by the geometric quantum.
-/-- The three cyclic orientations obey Axiom 1 and close the simple cycle 0, 1, 2. -/
-theorem geometric_quantum_attains_minimum :
-    AdmissibleCausalGraph triangleEdges ∧ IsSimpleCycle triangleEdges [0, 1, 2] ∧
-      (cycleEdges ([0, 1, 2] : List (Fin 3))).length = 3 := by
-  have directed (v w : Fin 3) : triangleEdges v w → v ≠ w ∧ ¬ triangleEdges w v := by
-    rintro (⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩) <;> (unfold triangleEdges; decide)
-  refine ⟨⟨fun v edge => (directed v v edge).1 rfl, fun v w edge => (directed v w edge).2⟩,
-    ⟨by decide, by decide, ?_⟩, rfl⟩
-  intro e member
-  have listed : e = (0, 1) ∨ e = (1, 2) ∨ e = (2, 0) := by
-    simpa [cycleEdges, edgesFrom] using member
-  rcases listed with rfl | rfl | rfl <;> (unfold triangleEdges; decide)
 
 -- Exact membership in the list of possible middle vertices.
 /-- Enumeration retains exactly the nonendpoint vertices with both directed support edges. -/
@@ -868,16 +899,399 @@ theorem puc_iff_short_paths_singleton {E : Fin n → Fin n → Prop} [DecidableR
     rw [only]
     rfl
 
-#print axioms simple_cycle_length_ge_three
-#print axioms geometric_quantum_attains_minimum
-#print axioms puc_iff_short_paths_singleton
+/--
+THEOREM 3: PUC Precludes Alternative Intermediate Nodes
+Proves that under the Principle of Unique Causality, no alternative intermediate node z ≠ w
+can form a 2-path from u to v, certifying that 2-path routing channels are unique.
+-/
+theorem puc_precludes_alternative_intermediate :
+    ∀ (R : (V → V → Prop)) (u w v : V),
+    IsCompliant2Path R u w v →
+    ∀ z : V, R u z → R z v → z = w := by
+  intro R u w v h_puc z h_uz h_zv
+  exact h_puc.2.2.2 z ⟨h_uz, h_zv⟩
 
-end GeometricQuantumPUC
+/-- An admissible geometric support becomes a directed triangle when its return chord is added. -/
+theorem geometric_closure_triangle {V : Type u} {G : DiGraph V} {v w u : V}
+    (admitted : GeometricConstructibility G v w u) :
+    (DiGraph.mk (fun a b => G.Adj a b ∨ (a, b) = (u, v))).ThreeCycle v w u := by
+  obtain ⟨⟨vw, wu, vu, first, second⟩, _⟩ := admitted
+  exact ⟨⟨vw, wu, vu, Or.inl first, Or.inl second⟩, Or.inr rfl⟩
+
+end QBD.Ch02
+
+#print axioms QBD.Ch02.puc_iff_short_paths_cardinality
+#print axioms QBD.Ch02.puc_iff_short_paths_singleton
+#print axioms QBD.Ch02.puc_precludes_alternative_intermediate
+#print axioms QBD.Ch02.geometric_closure_triangle
 ```
 
 **Verification Summary:**
 
-The machine-checked proofs establish that no simple directed cycle of length one or two exists under irreflexive asymmetric adjacency, that a directed 3-cycle realizes the exact minimum length three, and that unique causal mediation is equivalent to singleton short-path cardinality. Dynamical transition rates and physical no-cloning interpretations remain outside this discrete combinatorial formalization. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the logical claims of **Geometric Quantum** <Ref id="2.3.3" label="§2.3.3" /> and **Principle of Unique Causality (PUC)** <Ref id="2.3.4" label="§2.3.4" />.
+The machine-checked proofs establish that candidate-relative unique two-path support is equivalent to a singleton short-path set of length at most two, uniquely identifies the mediating vertex, and yields a closed directed three-cycle upon chord insertion. Global topology and dynamical selection probabilities remain outside this local formalization. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the logical claims of **Principle of Unique Causality (PUC)** <Ref id="2.3.4" label="§2.3.4" />.
+
+**In Plain English:**  
+Machine-checked Lean 4 proofs certify the discrete claims formalized in Section 2.3.4.4.
+
+---
+
+### 2.3.5 Lemma: Lexicographic Potential {#2.3.5}
+
+:::info[**Quantification of Topological Complexity via Cycle Ordering**]
+:::
+
+Let the **Lexicographic Potential** $\Phi(G)$ be the ordered pair $(L_{\max}, N_{L_{\max}})$ mapping a finite graph $G$ to the state space $\mathcal{P} = \mathbb{N} \times \mathbb{N}$ ordered lexicographically. The relation $<$ on $\mathcal{P}$ constitutes a strict order satisfying irreflexivity, asymmetry, and transitivity.
+
+**In Plain English:**  
+Section 2.3.5 formalizes the properties of the QBD lemma regarding lexicographic potential.
+
+---
+
+### 2.3.5.1 Proof: Lexicographic Potential {#2.3.5.1}
+
+:::tip[**Verification of the Strict Ordering Properties of the Lexicographic Product through Lexicographic Potential**]
+:::
+
+**I. Lexicographic Relation**
+
+For $x=(a,b)$ and $y=(c,d)$ in $\mathbb N_0^2$, define
+
+$$
+x<_{lex}y\quad\Longleftrightarrow\quad
+(a<c)\ \lor\ (a=c\ \land\ b<d)
+$$
+
+(**Lexicographic Potential** <Ref id="2.3.5" label="§2.3.5" />). For finite cycle sets, the potential coordinates $L_{max}$ and $N_{L_{max}}$ are natural numbers; the argument applies to all pairs in the codomain (**Cycle** <Ref id="1.2.6" label="§1.2.6" />).
+
+**II. Irreflexivity and Asymmetry**
+
+Substitution of $x=y$ gives
+
+$$
+x<_{lex}x\quad\Longleftrightarrow\quad
+(a<a)\lor(a=a\land b<b),
+$$
+
+whose two alternatives are both false. Now suppose $x<_{lex}y$. If $a<c$, then both $c<a$ and $c=a$ are false, excluding both alternatives of $y<_{lex}x$. If $a=c$ and $b<d$, then $c<a$ is false and $d<b$ is false, again excluding both alternatives. Hence
+
+$$
+x<_{lex}y\ \Longrightarrow\ \neg(y<_{lex}x).
+$$
+
+**III. All Four Transitivity Cases**
+
+Let $z=(e,f)$ and suppose $x<_{lex}y<_{lex}z$. Distributivity gives
+
+$$
+\begin{aligned}
+&[(a<c)\lor(a=c\land b<d)]\land[(c<e)\lor(c=e\land d<f)]\\
+&\quad\Longleftrightarrow (a<c\land c<e)\lor(a<c\land c=e\land d<f)\\
+&\qquad{}\lor(a=c\land b<d\land c<e)\lor(a=c\land b<d\land c=e\land d<f).
+\end{aligned}
+$$
+
+The comparisons in each disjunct give the following consequences.
+
+$$
+\begin{array}{c|c|c}
+x<_{lex}y&y<_{lex}z&\text{consequence}\\\hline
+a<c&c<e&a<e\\
+a<c&c=e,\ d<f&a<c=e\ \Longrightarrow\ a<e\\
+a=c,\ b<d&c<e&a=c<e\\
+a=c,\ b<d&c=e,\ d<f&a=e,\ b<d<f
+\end{array}
+$$
+
+The first three cases give the first alternative of $x<_{lex}z$. The last gives its second alternative, since $b<f$. Thus
+
+$$
+\boxed{\neg(x<_{lex}x),\qquad
+x<_{lex}y\Rightarrow\neg(y<_{lex}x),\qquad
+x<_{lex}y<_{lex}z\Rightarrow x<_{lex}z.}
+$$
+
+Q.E.D.
+
+**In Plain English:**  
+Section 2.3.5.1 formalizes the properties of the QBD proof regarding lexicographic potential.
+
+---
+
+### 2.3.5.3 Type-Theoretic Validation via Lean 4 Core {#2.3.5.3}
+
+:::note[**Lean 4 Encoding of Lexicographic Potential via Order Admissibility**]
+:::
+
+Type-theoretic certification of the lexicographic descent criterion established in **Lexicographic Potential** <Ref id="2.3.5" label="§2.3.5" /> proceeds via the following verification strategy:
+
+1.  **Model:** Natural-number pairs recording maximal cycle length and maximal-cycle multiplicity, equipped with the strict lexicographic order, represent the termination potential.
+2.  **Certified Claims:** The module certifies that either strictly decreasing maximal cycle length or preserving maximal cycle length while strictly decreasing its multiplicity yields strict lexicographic descent in **Lexicographic Potential** <Ref id="2.3.5.1" label="§2.3.5.1" />.
+3.  **Scope Boundary:** The certificate verifies the order-theoretic descent criterion on abstract potential pairs. Linking concrete graph rewrites to strict descent is delegated to the cycle-reduction modules.
+
+```lean
+import QBD.Ch02.Defs
+
+namespace QBD.Ch02
+
+variable {n : Nat} {V : Type}
+
+-- A simple cycle starts at its least vertex, so cyclic rotations are counted once.
+def IsCanonicalCycle (cycle : List (Fin n)) : Prop :=
+  cycle.Nodup ∧ ∃ start rest, cycle = start :: rest ∧ ∀ v ∈ rest, start.val ≤ v.val
+
+-- Check simplicity and the canonical starting vertex on the finite list.
+def simpleCycleCheck (cycle : List (Fin n)) : Bool :=
+  decide cycle.Nodup && match cycle with
+    | [] => false
+    | start :: rest => rest.all (fun v => decide (start.val ≤ v.val))
+
+-- Include the closing edge by taking successor indices modulo the cycle length.
+def indexedCycleEdges (cycle : List V) : List (Edge V) :=
+  List.ofFn fun i : Fin cycle.length =>
+    (cycle[i.val], cycle[(i.val + 1) % cycle.length]'(Nat.mod_lt _ (Nat.zero_lt_of_lt i.isLt)))
+
+-- The finite catalog enumerates all canonical simple cycles on the fixed vertex set.
+def cycleCatalog (n : Nat) : List (List (Fin n)) :=
+  (boundedLists (List.finRange n) n).filter simpleCycleCheck
+
+-- Detect whether a cycle uses a particular edge.
+def usesEdge (e : Edge (Fin n)) (cycle : List (Fin n)) : Bool :=
+  decide (e ∈ indexedCycleEdges cycle)
+
+-- A cycle is active exactly when all of its edges are present.
+def activeCycles (edges : List (Edge (Fin n))) : List (List (Fin n)) :=
+  (cycleCatalog n).filter (fun cycle => (indexedCycleEdges cycle).all (fun e => decide (e ∈ edges)))
+
+-- Restrict the active cycles to one length.
+def cyclesAt (edges : List (Edge (Fin n))) (length : Nat) : List (List (Fin n)) :=
+  (activeCycles edges).filter (fun cycle => decide (cycle.length = length))
+
+-- The longest active simple-cycle length is zero on an empty cycle list.
+def longestCycle (edges : List (Edge (Fin n))) : Nat :=
+  ((activeCycles edges).map List.length).max?.getD 0
+
+-- The potential records the longest length and the number of active cycles of that length.
+def potential (edges : List (Edge (Fin n))) : Nat × Nat :=
+  (longestCycle edges, (cyclesAt edges (longestCycle edges)).length)
+
+/-- Cycle potential compares maximal length, then the number at that length. -/
+abbrev CyclePotentialLess : (Nat × Nat) → (Nat × Nat) → Prop := Prod.Lex (· < ·) (· < ·)
+
+/--
+THEOREM 2: Lexicographic Descent is Admissible
+Proves that any update step reducing either the maximum cycle length
+or its multiplicity transitions the state space along a strictly decreasing chain.
+-/
+theorem lexicographic_descent_admissible :
+    ∀ (L1 N1 L2 N2 : Nat),
+    (L2 < L1 ∨ (L2 = L1 ∧ N2 < N1)) →
+    Prod.Lex (fun (a b : Nat) => a < b) (fun (a b : Nat) => a < b) (L2, N2) (L1, N1) := by
+  intro L1 N1 L2 N2 h
+  cases h with
+  | inl h_left =>
+    exact Prod.Lex.left N2 N1 h_left
+  | inr h_right_and =>
+    cases h_right_and with
+    | intro h_eq h_right =>
+      subst h_eq
+      exact Prod.Lex.right _ h_right
+
+end QBD.Ch02
+
+#print axioms QBD.Ch02.lexicographic_descent_admissible
+```
+
+**Verification Summary:**
+
+The machine-checked proof confirms that reducing maximal cycle length or holding it constant while reducing maximal-cycle multiplicity strictly lowers the lexicographic potential pair. Concrete graph rewrite mechanics remain outside this abstract order module. The Lean 4 kernel accepts the closed proof term using only standard axioms, certifying the descent criterion of **Lexicographic Potential** <Ref id="2.3.5" label="§2.3.5" />.
+
+**In Plain English:**  
+Machine-checked Lean 4 proofs certify the discrete claims formalized in Section 2.3.5.3.
+
+---
+
+### 2.3.6 Lemma: Well-Foundedness {#2.3.6}
+
+:::info[**Termination via Strictly Decreasing Topological Processes**]
+:::
+
+Let $\Phi(G)$ denote the **Lexicographic Potential** <Ref id="2.3.5" label="§2.3.5" /> of a finite graph $G$. Then the codomain of $\Phi$ is well-ordered, and any trajectory $G_0, G_1, \dots$ satisfying the descent condition $\Phi(G_{t+1}) < \Phi(G_t)$ constitutes a finite sequence.
+
+**In Plain English:**  
+Section 2.3.6 formalizes the properties of the QBD lemma regarding well-foundedness.
+
+---
+
+### 2.3.6.1 Proof: Well-Foundedness {#2.3.6.1}
+
+:::tip[**Verification of the Descent Property due to the Finiteness of Graph Configurations**]
+:::
+
+**I. Least Element of a Nonempty Set**
+
+Let $A\subseteq\mathbb N_0\times\mathbb N_0$ be nonempty, with the lexicographic relation (**Lexicographic Potential** <Ref id="2.3.5" label="§2.3.5" />). Its first-coordinate projection
+
+$$
+A_1=\{a\in\mathbb N_0:\exists b,\ (a,b)\in A\}
+$$
+
+is nonempty. The natural-number well-order supplies $a_* =\min A_1$. Its nonempty fiber has a least second coordinate:
+
+$$
+A_2=\{b\in\mathbb N_0:(a_*,b)\in A\},\qquad b_* =\min A_2.
+$$
+
+Then $(a_*,b_*)\in A$. For every $(a,b)\in A$, either $a_*<a$, or $a_*=a$ and $b_*\le b$. In the latter case either $b_*<b$ or the pairs are equal. Therefore $(a_*,b_*)$ is a least element of $A$.
+
+**II. Exclusion of Infinite Descent**
+
+Suppose an infinite sequence $\phi_0,\phi_1,\ldots$ satisfies $\phi_{j+1}<_{lex}\phi_j$. Its range
+
+$$
+A=\{\phi_j:j\in\mathbb N_0\}
+$$
+
+is nonempty. Let $\phi_m$ be its least element, whose existence follows from Section I. The next term satisfies
+
+$$
+\phi_{m+1}\in A,\qquad \phi_{m+1}<_{lex}\phi_m,
+$$
+
+contradicting leastness. Hence no such infinite sequence exists.
+
+**III. Application to Graph Potentials**
+
+For each finite graph $G_j$, the cycle length and cycle count are finite, so $\Phi(G_j)\in\mathbb N_0^2$ (**Well-Foundedness** <Ref id="2.3.6" label="§2.3.6" />). If an infinite graph trajectory satisfied the strict-descent condition, the sequence $\phi_j=\Phi(G_j)$ would be the forbidden sequence of Section II. Thus
+
+$$
+\boxed{\Phi(G_{j+1})<_{lex}\Phi(G_j)\text{ at every step}
+\ \Longrightarrow\ \text{no infinite trajectory of those steps}.}
+$$
+
+Q.E.D.
+
+**In Plain English:**  
+Section 2.3.6.1 formalizes the properties of the QBD proof regarding well-foundedness.
+
+---
+
+### 2.3.6.3 Type-Theoretic Validation via Lean 4 Core {#2.3.6.3}
+
+:::note[**Lean 4 Encoding of Well-Foundedness via Lexicographic Order Instantiation**]
+:::
+
+Type-theoretic certification of the well-foundedness and exclusion of infinite descending chains established in **Well-Foundedness** <Ref id="2.3.6" label="§2.3.6" /> proceeds via the following verification strategy:
+
+1.  **Model:** The strict lexicographic relation on pairs of natural numbers and infinite sequence maps represent potential trajectories under iterative reduction.
+2.  **Certified Claims:** The module certifies that the lexicographic order on natural-number pairs is well-founded and admits no infinite strictly descending sequence in **Well-Foundedness** <Ref id="2.3.6.1" label="§2.3.6.1" />.
+3.  **Scope Boundary:** Well-foundedness holds for the abstract pair order independently of how a rewrite step decreases the potential. Concrete termination bounds depend on establishing per-step descent in the graph dynamics.
+
+```lean
+import QBD.Ch02.L2_3_5_LexicographicPotential
+
+namespace QBD.Ch02
+
+/--
+THEOREM 1: Lexicographic Potential Relation is Well-Founded
+Formally establishes that Prod.Lex on Nat × Nat is well-founded,
+guaranteeing the existence of no infinite descending chains in the state space.
+-/
+theorem lexicographic_relation_wf :
+    WellFounded (Prod.Lex (fun (a b : Nat) => a < b) (fun (a b : Nat) => a < b)) :=
+  (inferInstance : WellFoundedRelation (Nat × Nat)).wf
+
+/-- A reduction with strict lexicographic descent admits no infinite sequence. -/
+theorem no_infinite_cycle_descent (state : Nat → Nat × Nat)
+    (decreases : ∀ tick, CyclePotentialLess (state (tick + 1)) (state tick)) : False := by
+  have impossible (p : Nat × Nat) (acc : Acc CyclePotentialLess p) :
+      ∀ tick, state tick = p → False := by
+    induction acc with
+    | intro current below ih =>
+      intro tick equal
+      exact ih (state (tick + 1)) (equal ▸ decreases tick) (tick + 1) rfl
+  exact impossible (state 0) (lexicographic_relation_wf.apply _) 0 rfl
+
+end QBD.Ch02
+
+#print axioms QBD.Ch02.lexicographic_relation_wf
+#print axioms QBD.Ch02.no_infinite_cycle_descent
+```
+
+**Verification Summary:**
+
+The machine-checked proofs establish that the strict lexicographic order on natural-number pairs is well-founded and cannot support any infinite strictly descending sequence. Concrete graph-level descent verification remains outside this order-theoretic module. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the termination foundation of **Well-Foundedness** <Ref id="2.3.6" label="§2.3.6" />.
+
+**In Plain English:**  
+Machine-checked Lean 4 proofs certify the discrete claims formalized in Section 2.3.6.3.
+
+---
+
+### 2.3.7 Proof: Geometric Constructibility {#2.3.7}
+
+:::tip[**Synthesis of Local Uniqueness, Quantum Minimality, via Well-Foundedness showing Geometric Convergence**]
+:::
+
+**I. Elementary Candidate Rule**
+
+Irreflexive asymmetric links have minimum directed cycle length three (**Geometric Quantum** <Ref id="2.3.3" label="§2.3.3" />). Candidate-relative uniqueness is equivalent to exactly one short path, namely the candidate (**Principle of Unique Causality (PUC)** <Ref id="2.3.4" label="§2.3.4" />).
+
+**II. Decreasing Potential Hypothesis**
+
+The cycle potential is a natural-number pair in lexicographic order (**Lexicographic Potential** <Ref id="2.3.5" label="§2.3.5" />). For the stipulated reduction sequence, $\Phi(G_{j+1})\prec_{\mathrm{lex}}\Phi(G_j)$ at every step.
+
+**III. Termination**
+
+An infinite sequence would be an infinite descending chain in the well-founded lexicographic order, which is impossible (**Well-Foundedness** <Ref id="2.3.6" label="§2.3.6" />). Therefore the stated strictly descending sequence is finite. This conditional result does not supply a descent estimate for the physical stochastic scheduler.
+
+Q.E.D.
+
+**In Plain English:**  
+Section 2.3.7 formalizes the properties of the QBD proof regarding geometric constructibility.
+
+---
+
+### 2.3.7.1 Type-Theoretic Validation via Lean 4 Core {#2.3.7.1}
+
+:::note[**Lean 4 Encoding of Geometric Constructibility via Modular Cycle and Order Assembly**]
+:::
+
+Type-theoretic certification of the minimal-cycle, unique-support, and well-foundedness synthesis established in **Geometric Constructibility** <Ref id="2.3.2" label="§2.3.2" /> proceeds via the following verification strategy:
+
+1.  **Model:** The assembly module imports the certified geometric-quantum, unique-causality, lexicographic-potential, and well-foundedness modules into a unified structural theorem.
+2.  **Certified Claims:** The module assembles the length-three cycle minimum, triangle attainment, candidate-relative unique-support equivalence, lexicographic descent criterion, and well-foundedness of the termination order in **Geometric Constructibility** <Ref id="2.3.7" label="§2.3.7" />.
+3.  **Scope Boundary:** The assembly certifies the structural and order-theoretic pillars of the second axiom under candidate-relative support. Concrete multi-step cycle decomposition is assembled separately in the next section.
+
+```lean
+import QBD.Ch02.L2_3_3_GeometricQuantum
+import QBD.Ch02.L2_3_4_PrincipleOfUniqueCausality
+import QBD.Ch02.L2_3_5_LexicographicPotential
+import QBD.Ch02.L2_3_6_WellFoundedness
+
+namespace QBD.Ch02
+
+universe u
+
+/-- Local triangle closure and the finite-descent conclusion under the scheduler's hypothesis. -/
+theorem geometric_constructibility :
+    (∀ {V : Type u} {G : DiGraph V} {v w u : V}, GeometricConstructibility G v w u →
+      (DiGraph.mk (fun a b => G.Adj a b ∨ (a, b) = (u, v))).ThreeCycle v w u) ∧
+    (∀ {V : Type u} {E : V → V → Prop}, DirectedCausalLink E →
+      ∀ {vertices}, IsSimpleCycle (fun e => E e.1 e.2) vertices → 3 ≤ vertices.length) ∧
+    (∀ state : Nat → Nat × Nat,
+      (∀ t, (state (t + 1)).1 < (state t).1 ∨
+        ((state (t + 1)).1 = (state t).1 ∧ (state (t + 1)).2 < (state t).2)) → False) := by
+  refine ⟨@geometric_closure_triangle, fun ax _ cycle => simple_cycle_length_ge_three ax cycle, ?_⟩
+  intro state descent
+  exact no_infinite_cycle_descent state fun t => lexicographic_descent_admissible _ _ _ _ (descent t)
+
+end QBD.Ch02
+
+#print axioms QBD.Ch02.geometric_constructibility
+```
+
+**Verification Summary:**
+
+The machine-checked proof combines minimal simple-cycle length, candidate-relative unique two-path support, lexicographic descent admissibility, and well-foundedness into a single closed assembly theorem. General multi-step cycle reduction is certified in the subsequent decomposition section. The Lean 4 kernel accepts the closed proof term using only standard axioms, certifying the logical synthesis of **Geometric Constructibility** <Ref id="2.3.7" label="§2.3.7" />.
 
 **In Plain English:**  
 Section 2.3.7.1 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
@@ -1002,374 +1416,21 @@ Section 2.4.2.1 formalizes the properties of the QBD proof regarding confluence 
 
 ---
 
-### 2.4.3 Lemma: Chordlessness of Maximal Cycles {#2.4.3}
+### 2.4.2.3 Type-Theoretic Validation via Lean 4 Core {#2.4.2.3}
 
-:::info[**Topological Chordlessness via Maximal Cycles**]
+:::note[**Lean 4 Encoding of Constructor Confluence via Frozen-Snapshot Merge and Reciprocal Cancellation**]
 :::
 
-Let the input be exactly the isolated directed cycle $C_k$ with edges $i\to i+1\pmod k$, $k\ge4$. Then this initial maximal cycle is chordless and each of its $k$ perimeter two-paths passes candidate-relative PUC (**Principle of Unique Causality (PUC)** <Ref id="2.3.4" label="§2.3.4" />).
-
-**In Plain English:**  
-Section 2.4.3 formalizes the properties of the QBD lemma regarding chordlessness of maximal cycles.
-
----
-
-### 2.4.3.1 Proof: Chordlessness of Maximal Cycles {#2.4.3.1}
-
-:::tip[**Isolated Perimeter Chordlessness via Outgoing Adjacency**]
-:::
-
-**I. Perimeter Adjacency**
-
-Let $V=\mathbb Z/k\mathbb Z$ with $k\ge4$ and $E_0=\{(i,i+1):i\in V\}$. The outgoing set of vertex $i$ is exactly $\{i+1\}$. Hence a directed edge joining nonconsecutive perimeter vertices would require its target to equal $i+1$, contrary to nonconsecutiveness.
-
-**II. Path Existence and Uniqueness**
-
-For fixed $i$, the ordered path $(i,i+1,i+2)$ has two edges of $E_0$. The congruences $0\not\equiv1,2\pmod k$ and $1\not\equiv2\pmod k$ give pairwise distinctness. Also
-
-$$
-\begin{aligned}
-(i,i+2)\in E_0&\Longrightarrow i+2\equiv i+1\pmod k
-\Longrightarrow k\mid 1,\\
-(i+2,i)\in E_0&\Longrightarrow i\equiv i+3\pmod k
-\Longrightarrow k\mid 3,
-\end{aligned}
-$$
-
-both impossible for $k\ge4$. If $(i,x),(x,i+2)\in E_0$, the first condition gives $x=i+1$ and the second then gives $i+2=x+1$. Thus the unique path of length one or two from $i$ to $i+2$ is the displayed two-path (**Principle of Unique Causality (PUC)** <Ref id="2.3.4" label="§2.3.4" />).
-
-**III. Enumeration of Candidates**
-
-Every simple two-path beginning at $i$ must use $i+1$ and then $i+2$, since both outgoing sets are singletons. For the associated chord map,
-
-$$
-c_i=(i+2,i),\qquad
-c_i=c_j\Longrightarrow i=j
-$$
-
-by equality of target coordinates. Therefore the full frozen list contains exactly $|V|=k$ distinct candidate chords (**Chordlessness of Maximal Cycles** <Ref id="2.4.3" label="§2.4.3" />).
-
-Q.E.D.
-
-**In Plain English:**  
-Section 2.4.3.1 formalizes the properties of the QBD proof regarding chordlessness of maximal cycles.
-
----
-
-### 2.4.4 Lemma: Reduction via Deletion {#2.4.4}
-
-:::info[**Strict Descent of the Lexicographic Potential via Edge Deletion**]
-:::
-
-Let $e$ denote an edge belonging to a simple cycle $C$ of maximal length within a graph $G$ characterized by the state valuation $\Phi(G)$ (**Lexicographic Potential** <Ref id="2.3.5" label="§2.3.5" />). Then the deletion of $e$ yields a graph $G'$ satisfying the strict descent condition $\Phi(G') < \Phi(G)$.
-
-**In Plain English:**  
-Section 2.4.4 formalizes the properties of the QBD lemma regarding reduction via deletion.
-
----
-
-### 2.4.4.1 Proof: Reduction via Deletion {#2.4.4.1}
-
-:::tip[**Demonstration of Order Descent via Path Set Reduction**]
-:::
-
-**I. Cycle Families Before Deletion**
-
-Let $G=(V,E)$ have maximal simple-cycle length $L$ and $n_L$ cycles of that length (**Lexicographic Potential** <Ref id="2.3.5" label="§2.3.5" />). Fix one maximal cycle $C$ and $e\in E(C)$. For each length $k$, define
-
-$$
-\mathcal C_k(G)=\{D\subseteq G:D\text{ is a simple directed cycle of length }k\},\qquad
-\mathcal D_k(e)=\{D\in\mathcal C_k(G):e\in E(D)\}.
-$$
-
-In particular $C\in\mathcal D_L(e)$, so $|\mathcal D_L(e)|\ge1$.
-
-**II. Exact Cycle-Set Identity**
-
-Deletion gives $G'=(V,E\setminus\{e\})$ (**Edge Deletion Task** <Ref id="1.5.3" label="§1.5.3" />). If $D\in\mathcal C_k(G')$, all its edges lie in $E\setminus\{e\}$, so $D\in\mathcal C_k(G)$ and $e\notin E(D)$. Conversely, if $D\in\mathcal C_k(G)$ and $e\notin E(D)$, all its edges remain in $G'$, so $D\in\mathcal C_k(G')$. Thus
-
-$$
-\mathcal C_k(G')=\mathcal C_k(G)\setminus\mathcal D_k(e)
-\quad\Longrightarrow\quad
-|\mathcal C_k(G')|=|\mathcal C_k(G)|-|\mathcal D_k(e)|.
-$$
-
-No cycle of length greater than $L$ can appear, since every remaining cycle already belonged to $G$.
-
-**III. The Two Potential Cases**
-
-At length $L$,
-
-$$
-0\le|\mathcal C_L(G')|
-=n_L-|\mathcal D_L(e)|\le n_L-1<n_L.
-$$
-
-If this number is positive, then $L'_{max}=L$ and
-
-$$
-\Phi(G')=(L,n_L-|\mathcal D_L(e)|)<_{lex}(L,n_L)=\Phi(G).
-$$
-
-If it is zero, no length-$L$ cycle survives, and none longer exists. Thus $L'_{max}<L$; use $L'_{max}=0$ if no cycles remain. The first coordinate then gives $\Phi(G')<_{lex}\Phi(G)$ regardless of the second coordinate.
-
-$$
-\boxed{e\in E(C),\quad |C|=L_{max}(G)
-\ \Longrightarrow\ \Phi(G-e)<_{lex}\Phi(G).}
-$$
-
-Q.E.D.
-
-**In Plain English:**  
-Section 2.4.4.1 formalizes the properties of the QBD proof regarding reduction via deletion.
-
----
-
-### 2.4.5 Lemma: Decrease in Parallel Updates {#2.4.5}
-
-:::info[**Net Reduction of Topological Complexity via Parallel Rewriting**]
-:::
-
-Let the isolated-cycle benchmark perform its single chord-addition phase followed by deletion-only pruning of cycles longer than three. Then it uses at most $k$ additions and $2\cdot k$ deletions, and its final cycle potential is smaller than that of its initial $C_k$ (**Chordlessness of Maximal Cycles** <Ref id="2.4.3" label="§2.4.3" />).
-
-**In Plain English:**  
-Section 2.4.5 formalizes the properties of the QBD lemma regarding decrease in parallel updates.
-
----
-
-### 2.4.5.1 Proof: Decrease in Parallel Updates {#2.4.5.1}
-
-:::tip[**Verification of Net Descent via Atomic Parallel Rewriting**]
-:::
-
-**I. Finite Edge Budget**
-
-The input has $k$ edges. The frozen perimeter list has $k$ distinct proposed chords, so the addition phase leaves at most $2\cdot k$ edges.
-
-**II. Deletion Termination**
-
-Each pruning step selects an existing edge of a cycle longer than three and removes it. If $m_j$ is the current edge count, then $m_{j+1}=m_j-1$. After $j$ removals the edge count is
-
-$$
-m_j=m_0+\sum_{\ell=0}^{j-1}(m_{\ell+1}-m_\ell)
-=m_0+\sum_{\ell=0}^{j-1}(-1)=m_0-j\ge0.
-$$
-
-Thus $j\le m_0\le2k$. A remaining cycle of length greater than three supplies an edge for one more deletion. At $j=m_0$ there are no edges, so the loop must stop by then with no cycle longer than three.
-
-**III. Final Potential**
-
-The initial longest cycle has length $k\ge4$. The final graph has $L_{\max}\le3<k$. Hence its lexicographic cycle potential is strictly smaller regardless of its remaining cycle multiplicity. The separate maximal-cycle edge-deletion lemma supplies strict lexicographic descent when that more specific deletion choice is used (**Reduction via Deletion** <Ref id="2.4.4" label="§2.4.4" />). The implementation's arbitrary long-cycle choice is certified here by edge count instead.
-
-**IV. Mutation Bound**
-
-$$
-N_{\mathrm{add}}\le k,\qquad N_{\mathrm{delete}}\le2k,\qquad
-N_{\mathrm{add}}+N_{\mathrm{delete}}\le3k.
-$$
-
-These are the claimed mutation and final-potential bounds (**Decrease in Parallel Updates** <Ref id="2.4.5" label="§2.4.5" />).
-
-Q.E.D.
-
-**In Plain English:**  
-Section 2.4.5.1 formalizes the properties of the QBD proof regarding decrease in parallel updates.
-
----
-
-### 2.4.6 Lemma: Sequential Constructor Diamond {#2.4.6}
-
-:::info[**Sequential Constructor Diamond via Order Independence of Two Overlapping Sequential Additions**]
-:::
-
-Let the four endpoints $v,w,u,x$ be distinct with $(v,x)\notin E$, both paths $v\to w\to u$ and $w\to u\to x$ pass PUC and the bounded reverse-witness guard, and the chord heights dominate old outgoing heights at their respective targets. Then both candidate admissions are preserved in either sequential order and the final active timestamped graph is the same.
-
-**In Plain English:**  
-Section 2.4.6 formalizes the properties of the QBD lemma regarding sequential constructor diamond.
-
----
-
-### 2.4.6.1 Proof: Sequential Constructor Diamond {#2.4.6.1}
-
-:::tip[**Sequential Constructor Diamond via Preservation of Candidate Data under the Other Addition**]
-:::
-
-**I. Candidate Paths and Source Maxima**
-
-Write $e_1=(u,v)$, $e_2=(x,w)$, and let $E_j=E\cup\{e_j\}$. A new two-path from $w$ to $x$ in $E_1$ must use $e_1$ either as $(w,y)$ or as $(y,x)$. The first alternative forces $w=u$ and the second $x=v$. Both contradict distinctness. Neither $(w,x)$ nor $(x,w)$ equals $e_1$. Thus the candidate $w\to u\to x$ and both endpoint exclusions are unchanged (**Geometric Constructibility** <Ref id="2.3.1" label="§2.3.1" />).
-
-For a new two-path from $v$ to $u$ in $E_2$, $e_2=(v,y)$ would force $v=x$ and $e_2=(y,u)$ would force $u=w$. Again neither is possible, and $e_2$ differs from both $(v,u)$ and $(u,v)$. The source maxima satisfy
-
-$$
-\begin{aligned}
-\operatorname{In}_{E_1}(x)&=\operatorname{In}_E(x) && (v\ne x),\\
-\operatorname{In}_{E_2}(u)&=\operatorname{In}_E(u) && (w\ne u).
-\end{aligned}
-$$
-
-The retained old heights on these incoming sets are the same, so the height assigned to $e_2$ after $e_1$ is $h_2$, and that assigned to $e_1$ after $e_2$ is $h_1$.
-
-**II. Exclusion of New Reverse Witnesses**
-
-If a reverse witness from $w$ to $x$ after inserting $e_1$ uses $e_1$, that edge enters $v\ne x$, so the witness has a next edge $(v,z)\in E$. Strict increase would require
-
-$$
-h_1<H(v,z)\le \max_{(v,y)\in E}H(v,y)\le h_1.
-$$
-
-Similarly a new reverse witness from $v$ to $u$ using $e_2$ must leave $w\ne u$ along $(w,z)\in E$, requiring
-
-$$
-h_2<H(w,z)\le\max_{(w,y)\in E}H(w,y)\le h_2.
-$$
-
-Both inequalities are impossible. All other witnesses use only old edges, whose heights and common vertex-count cutoff are unchanged.
-
-**III. Equality of the Two Outputs**
-
-In both orders the output edge set is $E\cup\{e_1,e_2\}$. At any output edge $y$, both height functions equal
-
-$$
-H_*(y)=
-\begin{cases}
-H(y),&y\in E,\\
-h_1,&y=e_1,\\
-h_2,&y=e_2.
-\end{cases}
-$$
-
-This proves equality as active timestamped graphs (**Sequential Constructor Diamond** <Ref id="2.4.6" label="§2.4.6" />).
-
-Q.E.D.
-
-**In Plain English:**  
-Section 2.4.6.1 formalizes the properties of the QBD proof regarding sequential constructor diamond.
-
----
-
-### 2.4.7 Proof: General Cycle Decomposition {#2.4.7}
-
-:::tip[**Derivation of General Cycle Decomposition via Confluence and Potential Reduction**]
-:::
-
-**I. Initial Accessibility and Merge**
-
-The isolated input has the $k$ PUC-compliant perimeter paths (**Chordlessness of Maximal Cycles** <Ref id="2.4.3" label="§2.4.3" />). Its frozen proposal union has the stated accumulation-order property (**Confluence of the Constructor** <Ref id="2.4.2" label="§2.4.2" />).
-
-**II. Pruning and Termination**
-
-The maximal-cycle deletion identity is valid independently of chordlessness (**Reduction via Deletion** <Ref id="2.4.4" label="§2.4.4" />). For the actual benchmark's arbitrary long-cycle choices, the decreasing edge budget gives termination, the $3\cdot k$ mutation bound and final $L_{\max}\le3$ (**Decrease in Parallel Updates** <Ref id="2.4.5" label="§2.4.5" />).
-
-**III. Reciprocal-Chord Cases**
-
-Two proposed chords $(i+2,i)$ and $(j+2,j)$ are reciprocal exactly when $j=i+2$ and $i=j+2$ modulo $k$. These equations imply $k\mid4$, so among $k\ge4$ only $k=4$ admits such a pair. No proposed chord is reciprocal to a perimeter edge for $k\ge4$. Thus for $k\ge5$ no two-cycle is created; deletions cannot create one later.
-
-**IV. Scope of the Conclusion**
-
-For $k\ge5$, absence of loops and reciprocal pairs together with $L_{\max}\le3$ leaves only directed three-cycles if any cycles remain. For $k=4$, the asserted stopping condition alone is $L_{\max}\le3$ (**General Cycle Decomposition** <Ref id="2.4.1" label="§2.4.1" />).
-
-The sequential diamond applies to its two individually admissible proposals under the height-dominance premises (**Sequential Constructor Diamond** <Ref id="2.4.6" label="§2.4.6" />).
-
-Q.E.D.
-
-**In Plain English:**  
-Section 2.4.7 formalizes the properties of the QBD proof regarding general cycle decomposition.
-
----
-
-### 2.4.7.1 Type-Theoretic Validation via Lean 4 Core {#2.4.7.1}
-
-:::note[**Lean 4 Encoding of Lexicographic Well-Foundedness via Well-Order Instantiation**]
-:::
-
-Type-theoretic certification of the descent guarantee established in **Well-Foundedness** <Ref id="2.3.6" label="§2.3.6" /> proceeds via the following verification strategy:
-
-1.  **Model:** Abstract directed causal relations, directed 3-cycle predicates, unique-causality two-path constraints, and the lexicographic order on pairs of natural numbers represent the cycle-length and multiplicity potential.
-2.  **Certified Claims:** The module certifies well-foundedness of the lexicographic product order on natural-number pairs, strict descent under either maximum-cycle-length reduction or multiplicity reduction, and uniqueness of the intermediate vertex along compliant two-paths for **Well-Foundedness** <Ref id="2.3.6" label="§2.3.6" />.
-3.  **Scope Boundary:** The certificate assumes that a graph transition strictly reduces either the maximum cycle length or its multiplicity as an input hypothesis. Proving that concrete cycle-deletion updates achieve that reduction on arbitrary finite graphs lies outside this order-theoretic module.
+Type-theoretic certification of the frozen-snapshot confluence and reciprocal cancellation established in **Confluence of the Constructor** <Ref id="2.4.2" label="§2.4.2" /> proceeds via the following verification strategy:
+
+1.  **Model:** Finite timestamped graphs, source-side creation heights, frozen-snapshot candidate chord batches, reciprocal-conflict cancellation filters, and a four-vertex shared-vertex witness represent synchronous parallel merges.
+2.  **Certified Claims:** The module certifies uniqueness of source-side creation heights, order-independence of frozen-snapshot batch merges, exact exclusion of reciprocal chord pairs by conflict cancellation, and order-sensitivity in the shared-vertex sequential counterexample in **Confluence of the Constructor** <Ref id="2.4.2.1" label="§2.4.2.1" />.
+3.  **Scope Boundary:** Confluence applies to synchronous evaluation against a frozen input snapshot. Asynchronous scheduling without conflict cancellation or sequential evaluation is explicitly separated by the shared-vertex witness.
 
 ```lean
--- Establish the implicit event universe variable
-variable {V : Type}
+import QBD.Ch02.Defs
 
--- Define a Causal Relation as a binary predicate mapping pairs to a Proposition
-def CausalRelation (V : Type) := V → V → Prop
-
--- Directed 3-cycle template (IsGeometricQuantum)
-def IsGeometricQuantum (R : CausalRelation V) (u v w : V) : Prop :=
-  R u v ∧ R v w ∧ R w u
-
--- Principle of Unique Causality (PUC) (IsCompliant2Path)
-def IsCompliant2Path (R : CausalRelation V) (u w v : V) : Prop :=
-  R u w ∧ R w v ∧ ¬ R u v ∧ (∀ z : V, R u z ∧ R z v → z = w)
-
-/--
-THEOREM 1: Lexicographic Potential Relation is Well-Founded
-Formally establishes that Prod.Lex on Nat × Nat is well-founded,
-guaranteeing the existence of no infinite descending chains in the state space.
--/
-theorem lexicographic_relation_wf :
-    WellFounded (Prod.Lex (fun (a b : Nat) => a < b) (fun (a b : Nat) => a < b)) :=
-  (inferInstance : WellFoundedRelation (Nat × Nat)).wf
-
-/--
-THEOREM 2: Lexicographic Descent is Admissible
-Proves that any update step reducing either the maximum cycle length
-or its multiplicity transitions the state space along a strictly decreasing chain.
--/
-theorem lexicographic_descent_admissible :
-    ∀ (L1 N1 L2 N2 : Nat),
-    (L2 < L1 ∨ (L2 = L1 ∧ N2 < N1)) →
-    Prod.Lex (fun (a b : Nat) => a < b) (fun (a b : Nat) => a < b) (L2, N2) (L1, N1) := by
-  intro L1 N1 L2 N2 h
-  cases h with
-  | inl h_left =>
-    exact Prod.Lex.left N2 N1 h_left
-  | inr h_right_and =>
-    cases h_right_and with
-    | intro h_eq h_right =>
-      subst h_eq
-      exact Prod.Lex.right _ h_right
-
-/--
-THEOREM 3: PUC Precludes Alternative Intermediate Nodes
-Proves that under the Principle of Unique Causality, no alternative intermediate node z ≠ w
-can form a 2-path from u to v, certifying that 2-path routing channels are unique.
--/
-theorem puc_precludes_alternative_intermediate :
-    ∀ (R : CausalRelation V) (u w v : V),
-    IsCompliant2Path R u w v →
-    ∀ z : V, R u z → R z v → z = w := by
-  intro R u w v h_puc z h_uz h_zv
-  exact h_puc.2.2.2 z ⟨h_uz, h_zv⟩
-
-#print axioms lexicographic_relation_wf
-#print axioms lexicographic_descent_admissible
-#print axioms puc_precludes_alternative_intermediate
-```
-
-**Verification Summary:**
-
-The machine-checked proofs confirm that the lexicographic product order on natural-number pairs admits no infinite descending chains, that reducing either maximum cycle length or multiplicity yields a strict descending step, and that compliant two-paths admit a unique intermediate vertex. Demonstrating that concrete graph rewrite steps realize this lexicographic decrease remains outside this abstract order certificate. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the descent guarantee of **Well-Foundedness** <Ref id="2.3.6" label="§2.3.6" />.
-
-**In Plain English:**  
-Section 2.4.7.1 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
-
----
-
-### 2.4.7.2 Type-Theoretic Validation via Lean 4 Core {#2.4.7.2}
-
-:::note[**Lean 4 Encoding of Constructor Confluence and Maximal Chordlessness via Frozen Snapshot Evaluation**]
-:::
-
-Type-theoretic certification of frozen constructor confluence and maximal-cycle chordlessness in **Confluence of the Constructor** <Ref id="2.4.2" label="§2.4.2" /> and **Chordlessness of Maximal Cycles** <Ref id="2.4.3" label="§2.4.3" /> proceeds via the following verification strategy:
-
-1.  **Model:** Frozen snapshot adjacencies, unique-mediation chord proposals, source-maximum creation heights, reciprocal-pair cancellation rules, and finite simple directed cycles of length $k \ge 4$ model single-tick constructor evaluation.
-2.  **Certified Claims:** The module certifies order-independent frozen snapshot confluence, creation-height uniqueness, reciprocal-pair cancellation, and the five-vertex shared-mediator example for **Confluence of the Constructor** <Ref id="2.4.2" label="§2.4.2" />. It also certifies isolated-cycle chordlessness for **Chordlessness of Maximal Cycles** <Ref id="2.4.3" label="§2.4.3" /> and the $k = 4$ versus $k \ge 5$ reciprocal-chord threshold of **General Cycle Decomposition** <Ref id="2.4.7" label="§2.4.7" />.
-3.  **Scope Boundary:** Snapshot freezing and non-reciprocal chord admission are supplied as explicit structural rules of the discrete update. Multi-tick pruning termination and probabilistic proposal sampling remain outside this single-tick confluence module.
-
-```lean
-namespace ConstructorConfluence
+namespace QBD.Ch02
 
 variable {V : Type}
 
@@ -1386,34 +1447,19 @@ def reverseEdge (e : V × V) : V × V := (e.2, e.1)
 def reciprocalFilter (B : EdgeSet V) : EdgeSet V :=
   fun e => B e ∧ e.1 ≠ e.2 ∧ ¬ B (reverseEdge e)
 
--- The active snapshot assigns a natural-number height to each active edge.
-structure TimestampedGraph (V : Type) where
-  edges : EdgeSet V
-  height : (e : V × V) → edges e → Nat
-
--- Creation height is one plus the maximum incoming height at the source, including zero.
-def IsCreationHeight (G : TimestampedGraph V) (source : V) (height : Nat) : Prop :=
-  ∃ maximum : Nat, height = 1 + maximum ∧
-    (∀ (x : V) (hx : G.edges (x, source)), G.height (x, source) hx ≤ maximum) ∧
-    (maximum = 0 ∨ ∃ (x : V) (hx : G.edges (x, source)), G.height (x, source) hx = maximum)
-
 -- Both proposal sets consist of absent edges and share heights computed in the active snapshot.
-structure FrozenBatch (G : TimestampedGraph V) (B₁ B₂ : EdgeSet V) where
+structure FrozenBatch (G : RelTimestampedGraph V) (B₁ B₂ : EdgeSet V) where
   absent : ∀ e, edgeUnion B₁ B₂ e → ¬ G.edges e
   height : (e : V × V) → edgeUnion B₁ B₂ e → Nat
   creationHeight : ∀ e he, IsCreationHeight G e.1 (height e he)
 
 -- The merge keeps an active edge's height and uses the frozen height for a retained proposal.
-noncomputable def mergedHeight (G : TimestampedGraph V) (B : EdgeSet V)
+noncomputable def mergedHeight (G : RelTimestampedGraph V) (B : EdgeSet V)
     (h : (e : V × V) → B e → Nat) (e : V × V)
     (he : edgeUnion G.edges (reciprocalFilter B) e) : Nat := by
   classical
-  exact if old : G.edges e then G.height e old else
+  exact if old : G.edges e then G.height e else
     h e (he.elim (fun active => False.elim (old active)) And.left)
-
--- Candidate-relative PUC as in the geometric decomposition baseline.
-def IsCompliant2Path (R : V → V → Prop) (u w v : V) : Prop :=
-  R u w ∧ R w v ∧ ¬ R u v ∧ (∀ z : V, R u z ∧ R z v → z = w)
 
 -- The five-vertex snapshot from §2.4.2.1 Part IV.
 def sharingEdges : EdgeSet (Fin 5) :=
@@ -1423,36 +1469,21 @@ def sharingEdges : EdgeSet (Fin 5) :=
 def sharingBatch : EdgeSet (Fin 5) :=
   edgeUnion (fun e => e = (2, 0)) (fun e => e = (4, 2))
 
--- Advance a vertex by a given offset around an isolated cycle.
-def cycleShift {k : Nat} (i : Fin k) (offset : Nat) : Fin k :=
-  ⟨(i.val + offset) % k, Nat.mod_lt _ (Nat.zero_lt_of_lt i.isLt)⟩
-
--- The only outgoing perimeter edge advances by one modulo the cycle length.
-def PerimeterEdge {k : Nat} (u v : Fin k) : Prop :=
-  v.val = (u.val + 1) % k
-
--- The return chord closes the perimeter path with two edges.
-def returnChord {k : Nat} (i : Fin k) : Fin k × Fin k := (cycleShift i 2, i)
-
--- The isolated cycle after adjoining every candidate return chord.
-def ChordedCycleEdge {k : Nat} (u v : Fin k) : Prop :=
-  PerimeterEdge u v ∨ ∃ i, returnChord i = (u, v)
-
 -- Uniqueness of a snapshot creation height.
 /-- Independent computations at the same source agree, including on overlapping proposals. -/
-theorem creationHeight_unique {G : TimestampedGraph V} {u : V} {h₁ h₂ : Nat}
+theorem creationHeight_unique {G : RelTimestampedGraph V} {u : V} {h₁ h₂ : Nat}
     (first : IsCreationHeight G u h₁) (second : IsCreationHeight G u h₂) : h₁ = h₂ := by
   obtain ⟨m₁, rfl, upper₁, attained₁⟩ := first
   obtain ⟨m₂, rfl, upper₂, attained₂⟩ := second
   have le₁₂ : m₁ ≤ m₂ := attained₁.elim (fun eq => eq.symm ▸ Nat.zero_le m₂)
-    (fun ⟨x, hx, eq⟩ => eq ▸ upper₂ x hx)
+    (fun ⟨x, hx, eq⟩ => eq.symm ▸ upper₂ x hx)
   have le₂₁ : m₂ ≤ m₁ := attained₂.elim (fun eq => eq.symm ▸ Nat.zero_le m₁)
-    (fun ⟨x, hx, eq⟩ => eq ▸ upper₁ x hx)
+    (fun ⟨x, hx, eq⟩ => eq.symm ▸ upper₁ x hx)
   rw [Nat.le_antisymm le₁₂ le₂₁]
 
 -- Frozen constructor confluence.
 /-- Swapping the two proposals preserves the filtered set, merged edges, and each merged height. -/
-theorem frozen_constructor_confluence (G : TimestampedGraph V) (B₁ B₂ : EdgeSet V)
+theorem frozen_constructor_confluence (G : RelTimestampedGraph V) (B₁ B₂ : EdgeSet V)
     (batch : FrozenBatch G B₁ B₂) :
     reciprocalFilter (edgeUnion B₁ B₂) = reciprocalFilter (edgeUnion B₂ B₁) ∧
     edgeUnion G.edges (reciprocalFilter (edgeUnion B₁ B₂)) =
@@ -1549,7 +1580,108 @@ theorem vertex_sharing_example :
     · exact ⟨Or.inl rfl, by decide, by unfold sharingBatch edgeUnion reverseEdge; decide⟩
     · exact ⟨Or.inr rfl, by decide, by unfold sharingBatch edgeUnion reverseEdge; decide⟩
 
--- Arithmetic of perimeter displacements.
+end QBD.Ch02
+
+#print axioms QBD.Ch02.creationHeight_unique
+#print axioms QBD.Ch02.frozen_constructor_confluence
+#print axioms QBD.Ch02.reciprocal_pair_cancellation
+#print axioms QBD.Ch02.vertex_sharing_example
+```
+
+**Verification Summary:**
+
+The machine-checked proofs confirm that frozen-snapshot candidate evaluation produces a unique merged graph independent of processing order, that reciprocal cancellation enforces asymmetry across concurrent proposals, and that sequential evaluation can depend on order at a shared vertex. Dynamical selection probabilities remain outside this kinematic formalization. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the confluence claims of **Confluence of the Constructor** <Ref id="2.4.2" label="§2.4.2" />.
+
+**In Plain English:**  
+Machine-checked Lean 4 proofs certify the discrete claims formalized in Section 2.4.2.3.
+
+---
+
+### 2.4.3 Lemma: Chordlessness of Maximal Cycles {#2.4.3}
+
+:::info[**Topological Chordlessness via Maximal Cycles**]
+:::
+
+Let the input be exactly the isolated directed cycle $C_k$ with edges $i\to i+1\pmod k$, $k\ge4$. Then this initial maximal cycle is chordless and each of its $k$ perimeter two-paths passes candidate-relative PUC (**Principle of Unique Causality (PUC)** <Ref id="2.3.4" label="§2.3.4" />).
+
+**In Plain English:**  
+Section 2.4.3 formalizes the properties of the QBD lemma regarding chordlessness of maximal cycles.
+
+---
+
+### 2.4.3.1 Proof: Chordlessness of Maximal Cycles {#2.4.3.1}
+
+:::tip[**Isolated Perimeter Chordlessness via Outgoing Adjacency**]
+:::
+
+**I. Perimeter Adjacency**
+
+Let $V=\mathbb Z/k\mathbb Z$ with $k\ge4$ and $E_0=\{(i,i+1):i\in V\}$. The outgoing set of vertex $i$ is exactly $\{i+1\}$. Hence a directed edge joining nonconsecutive perimeter vertices would require its target to equal $i+1$, contrary to nonconsecutiveness.
+
+**II. Path Existence and Uniqueness**
+
+For fixed $i$, the ordered path $(i,i+1,i+2)$ has two edges of $E_0$. The congruences $0\not\equiv1,2\pmod k$ and $1\not\equiv2\pmod k$ give pairwise distinctness. Also
+
+$$
+\begin{aligned}
+(i,i+2)\in E_0&\Longrightarrow i+2\equiv i+1\pmod k
+\Longrightarrow k\mid 1,\\
+(i+2,i)\in E_0&\Longrightarrow i\equiv i+3\pmod k
+\Longrightarrow k\mid 3,
+\end{aligned}
+$$
+
+both impossible for $k\ge4$. If $(i,x),(x,i+2)\in E_0$, the first condition gives $x=i+1$ and the second then gives $i+2=x+1$. Thus the unique path of length one or two from $i$ to $i+2$ is the displayed two-path (**Principle of Unique Causality (PUC)** <Ref id="2.3.4" label="§2.3.4" />).
+
+**III. Enumeration of Candidates**
+
+Every simple two-path beginning at $i$ must use $i+1$ and then $i+2$, since both outgoing sets are singletons. For the associated chord map,
+
+$$
+c_i=(i+2,i),\qquad
+c_i=c_j\Longrightarrow i=j
+$$
+
+by equality of target coordinates. Therefore the full frozen list contains exactly $|V|=k$ distinct candidate chords (**Chordlessness of Maximal Cycles** <Ref id="2.4.3" label="§2.4.3" />).
+
+Q.E.D.
+
+**In Plain English:**  
+Section 2.4.3.1 formalizes the properties of the QBD proof regarding chordlessness of maximal cycles.
+
+---
+
+### 2.4.3.3 Type-Theoretic Validation via Lean 4 Core {#2.4.3.3}
+
+:::note[**Lean 4 Encoding of Chordlessness of Maximal Cycles via Isolated-Cycle Analysis**]
+:::
+
+Type-theoretic certification of the chordlessness and perimeter constructibility established in **Chordlessness of Maximal Cycles** <Ref id="2.4.3" label="§2.4.3" /> proceeds via the following verification strategy:
+
+1.  **Model:** Isolated directed cycles of length at least four, perimeter two-paths, candidate-relative unique support checks, and reciprocal-chord thresholds represent maximal chordless cycles.
+2.  **Certified Claims:** The module certifies that isolated cycles are chordless, that every perimeter two-path passes candidate-relative unique support, that reciprocal chord collisions occur precisely at length four, and that all candidate chords remain asymmetric for lengths at least five in **Chordlessness of Maximal Cycles** <Ref id="2.4.3.1" label="§2.4.3.1" />.
+3.  **Scope Boundary:** The certificate analyzes isolated directed cycles and their immediate perimeter chords. Ambient edges outside the cycle can alter local support and are treated separately in general graphs.
+
+```lean
+import QBD.Ch02.L2_4_2_ConstructorConfluence
+
+namespace QBD.Ch02
+
+-- Advance a vertex by a given offset around an isolated cycle.
+def cycleShift {k : Nat} (i : Fin k) (offset : Nat) : Fin k :=
+  ⟨(i.val + offset) % k, Nat.mod_lt _ (Nat.zero_lt_of_lt i.isLt)⟩
+
+-- The only outgoing perimeter edge advances by one modulo the cycle length.
+def PerimeterEdge {k : Nat} (u v : Fin k) : Prop :=
+  v.val = (u.val + 1) % k
+
+-- The return chord closes the perimeter path with two edges.
+def returnChord {k : Nat} (i : Fin k) : Fin k × Fin k := (cycleShift i 2, i)
+
+-- The isolated cycle after adjoining every candidate return chord.
+def ChordedCycleEdge {k : Nat} (u v : Fin k) : Prop :=
+  PerimeterEdge u v ∨ ∃ i, returnChord i = (u, v)
+
 /-- Successive displacements compose by adding their offsets before modular reduction. -/
 private theorem cycleShift_add {k : Nat} (i : Fin k) (a b : Nat) :
     cycleShift (cycleShift i a) b = cycleShift i (a + b) := by
@@ -1672,87 +1804,109 @@ theorem chorded_cycle_asymmetric_irreflexive {k : Nat} (size : 5 ≤ k) :
       · exact no_reciprocal_return_chords size i j (by rw [chord, backChord]; rfl)
   exact ⟨asymmetric, fun u loop => asymmetric u u loop loop⟩
 
-#print axioms frozen_constructor_confluence
-#print axioms isolated_cycle_two_path
-#print axioms reciprocal_chord_threshold
-#print axioms chorded_cycle_asymmetric_irreflexive
+end QBD.Ch02
 
-end ConstructorConfluence
+#print axioms QBD.Ch02.isolated_cycle_chordless
+#print axioms QBD.Ch02.isolated_cycle_two_path
+#print axioms QBD.Ch02.reciprocal_chord_threshold
+#print axioms QBD.Ch02.chorded_cycle_asymmetric_irreflexive
 ```
 
 **Verification Summary:**
 
-The machine-checked proofs confirm that frozen constructor evaluation is order-independent with unique creation heights, that reciprocal chord proposals cancel cleanly, that maximal cycles of length at least four carry no interior chords, and that reciprocal chords occur at $k = 4$ but not for $k \ge 5$. Multi-tick deletion schedules and stochastic transition weights remain outside this frozen-snapshot formalization. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the logical claims of **Confluence of the Constructor** <Ref id="2.4.2" label="§2.4.2" /> and **Chordlessness of Maximal Cycles** <Ref id="2.4.3" label="§2.4.3" />.
+The machine-checked proofs establish that isolated directed cycles of length at least four are chordless, that every perimeter two-path satisfies candidate-relative unique support, and that reciprocal chord pairs arise exclusively at length four while cycles of length five or more yield asymmetric chord sets. Ambient external edges remain outside this isolated-cycle module. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the structural claims of **Chordlessness of Maximal Cycles** <Ref id="2.4.3" label="§2.4.3" />.
 
 **In Plain English:**  
-Section 2.4.7.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
+Machine-checked Lean 4 proofs certify the discrete claims formalized in Section 2.4.3.3.
 
 ---
 
-### 2.4.7.3 Type-Theoretic Validation via Lean 4 Core {#2.4.7.3}
+### 2.4.4 Lemma: Reduction via Deletion {#2.4.4}
 
-:::note[**Lean 4 Encoding of Deletion Descent and Sequential Diamond via Finite Cycle Catalogs**]
+:::info[**Strict Descent of the Lexicographic Potential via Edge Deletion**]
 :::
 
-Type-theoretic certification of deletion descent, parallel pruning termination, and sequential commutation in **Reduction via Deletion** <Ref id="2.4.4" label="§2.4.4" /> and **Decrease in Parallel Updates** <Ref id="2.4.5" label="§2.4.5" /> proceeds via the following verification strategy:
+Let $e$ denote an edge belonging to a simple cycle $C$ of maximal length within a graph $G$ characterized by the state valuation $\Phi(G)$ (**Lexicographic Potential** <Ref id="2.3.5" label="§2.3.5" />). Then the deletion of $e$ yields a graph $G'$ satisfying the strict descent condition $\Phi(G') < \Phi(G)$.
 
-1.  **Model:** Finite simple-cycle catalogs, exact edge-deletion filtering, lexicographic maximum-length and multiplicity potentials, bounded $3k$-mutation parallel benchmarks, and sequential two-step constructor updates model cycle reduction dynamics.
-2.  **Certified Claims:** The module certifies exact cycle filtering and strict lexicographic descent for **Reduction via Deletion** <Ref id="2.4.4" label="§2.4.4" /> together with the $3k$ mutation budget and pruning termination to $L_{\max} \le 3$ for **Decrease in Parallel Updates** <Ref id="2.4.5" label="§2.4.5" />. It also certifies two-step commutation under four-endpoint height dominance for **Sequential Constructor Diamond** <Ref id="2.4.6" label="§2.4.6" />.
-3.  **Scope Boundary:** Finite ambient vertex cardinality, maximal-cycle edge selection, and four-endpoint height dominance are taken as explicit discrete hypotheses. Thermodynamic deletion rates and global stochastic convergence remain outside this deterministic combinatorial check.
+**In Plain English:**  
+Section 2.4.4 formalizes the properties of the QBD lemma regarding reduction via deletion.
+
+---
+
+### 2.4.4.1 Proof: Reduction via Deletion {#2.4.4.1}
+
+:::tip[**Demonstration of Order Descent via Path Set Reduction**]
+:::
+
+**I. Cycle Families Before Deletion**
+
+Let $G=(V,E)$ have maximal simple-cycle length $L$ and $n_L$ cycles of that length (**Lexicographic Potential** <Ref id="2.3.5" label="§2.3.5" />). Fix one maximal cycle $C$ and $e\in E(C)$. For each length $k$, define
+
+$$
+\mathcal C_k(G)=\{D\subseteq G:D\text{ is a simple directed cycle of length }k\},\qquad
+\mathcal D_k(e)=\{D\in\mathcal C_k(G):e\in E(D)\}.
+$$
+
+In particular $C\in\mathcal D_L(e)$, so $|\mathcal D_L(e)|\ge1$.
+
+**II. Exact Cycle-Set Identity**
+
+Deletion gives $G'=(V,E\setminus\{e\})$ (**Edge Deletion Task** <Ref id="1.5.3" label="§1.5.3" />). If $D\in\mathcal C_k(G')$, all its edges lie in $E\setminus\{e\}$, so $D\in\mathcal C_k(G)$ and $e\notin E(D)$. Conversely, if $D\in\mathcal C_k(G)$ and $e\notin E(D)$, all its edges remain in $G'$, so $D\in\mathcal C_k(G')$. Thus
+
+$$
+\mathcal C_k(G')=\mathcal C_k(G)\setminus\mathcal D_k(e)
+\quad\Longrightarrow\quad
+|\mathcal C_k(G')|=|\mathcal C_k(G)|-|\mathcal D_k(e)|.
+$$
+
+No cycle of length greater than $L$ can appear, since every remaining cycle already belonged to $G$.
+
+**III. The Two Potential Cases**
+
+At length $L$,
+
+$$
+0\le|\mathcal C_L(G')|
+=n_L-|\mathcal D_L(e)|\le n_L-1<n_L.
+$$
+
+If this number is positive, then $L'_{max}=L$ and
+
+$$
+\Phi(G')=(L,n_L-|\mathcal D_L(e)|)<_{lex}(L,n_L)=\Phi(G).
+$$
+
+If it is zero, no length-$L$ cycle survives, and none longer exists. Thus $L'_{max}<L$; use $L'_{max}=0$ if no cycles remain. The first coordinate then gives $\Phi(G')<_{lex}\Phi(G)$ regardless of the second coordinate.
+
+$$
+\boxed{e\in E(C),\quad |C|=L_{max}(G)
+\ \Longrightarrow\ \Phi(G-e)<_{lex}\Phi(G).}
+$$
+
+Q.E.D.
+
+**In Plain English:**  
+Section 2.4.4.1 formalizes the properties of the QBD proof regarding reduction via deletion.
+
+---
+
+### 2.4.4.3 Type-Theoretic Validation via Lean 4 Core {#2.4.4.3}
+
+:::note[**Lean 4 Encoding of Reduction via Deletion via Finite Cycle Catalogs and Strict Descent**]
+:::
+
+Type-theoretic certification of the deletion-based cycle reduction and finite termination established in **Reduction via Deletion** <Ref id="2.4.4" label="§2.4.4" /> proceeds via the following verification strategy:
+
+1.  **Model:** Finite directed graphs, exact catalogs of simple directed cycles, single-edge deletion filters, lexicographic cycle potentials, and finite reduction prefixes represent iterative cycle pruning.
+2.  **Certified Claims:** The module certifies exactness of the finite cycle catalog, strict lexicographic potential descent whenever an edge on a maximal cycle is deleted, finite termination of strictly descending deletion sequences, and prefix completion to a maximal-cycle-free state in **Reduction via Deletion** <Ref id="2.4.4.1" label="§2.4.4.1" />.
+3.  **Scope Boundary:** Strict descent is certified for deletions targeting edges of maximal cycles. General addition steps that create longer cycles are analyzed separately in the parallel-update module.
 
 ```lean
-namespace DeletionDescentDiamond
+import QBD.Ch02.L2_3_5_LexicographicPotential
 
-variable {V : Type} {n : Nat}
+namespace QBD.Ch02
 
--- Directed edges are ordered vertex pairs.
-abbrev Edge (V : Type) := V × V
-
-section FiniteCycles
-
--- List all vertex sequences of length at most the given bound.
-private def vertexLists (vertices : List V) : Nat → List (List V)
-  | 0 => [[]]
-  | bound + 1 => [] :: vertices.flatMap (fun v => (vertexLists vertices bound).map (v :: ·))
-
--- A simple cycle starts at its least vertex, so cyclic rotations are counted once.
-def IsSimpleCycle (cycle : List (Fin n)) : Prop :=
-  cycle.Nodup ∧ ∃ start rest, cycle = start :: rest ∧ ∀ v ∈ rest, start.val ≤ v.val
-
--- Check simplicity and the canonical starting vertex on the finite list.
-private def simpleCycleCheck (cycle : List (Fin n)) : Bool :=
-  decide cycle.Nodup && match cycle with
-    | [] => false
-    | start :: rest => rest.all (fun v => decide (start.val ≤ v.val))
-
--- Include the closing edge by taking successor indices modulo the cycle length.
-def cycleEdges (cycle : List V) : List (Edge V) :=
-  List.ofFn fun i : Fin cycle.length =>
-    (cycle[i.val], cycle[(i.val + 1) % cycle.length]'(Nat.mod_lt _ (Nat.zero_lt_of_lt i.isLt)))
-
--- The finite catalog enumerates all canonical simple cycles on the fixed vertex set.
-def cycleCatalog (n : Nat) : List (List (Fin n)) :=
-  (vertexLists (List.finRange n) n).filter simpleCycleCheck
-
--- Detect whether a cycle uses a particular edge.
-def usesEdge (e : Edge (Fin n)) (cycle : List (Fin n)) : Bool :=
-  decide (e ∈ cycleEdges cycle)
-
--- A cycle is active exactly when all of its edges are present.
-def activeCycles (edges : List (Edge (Fin n))) : List (List (Fin n)) :=
-  (cycleCatalog n).filter (fun cycle => (cycleEdges cycle).all (fun e => decide (e ∈ edges)))
-
--- Restrict the active cycles to one length.
-def cyclesAt (edges : List (Edge (Fin n))) (length : Nat) : List (List (Fin n)) :=
-  (activeCycles edges).filter (fun cycle => decide (cycle.length = length))
-
--- The longest active simple-cycle length is zero on an empty cycle list.
-def longestCycle (edges : List (Edge (Fin n))) : Nat :=
-  ((activeCycles edges).map List.length).max?.getD 0
-
--- The potential records the longest length and the number of active cycles of that length.
-def potential (edges : List (Edge (Fin n))) : Nat × Nat :=
-  (longestCycle edges, (cyclesAt edges (longestCycle edges)).length)
+variable {n : Nat} {V : Type}
 
 -- Delete an ordered edge from the finite edge set.
 def deleteEdge (edges : List (Edge (Fin n))) (e : Edge (Fin n)) : List (Edge (Fin n)) :=
@@ -1762,7 +1916,7 @@ def deleteEdge (edges : List (Edge (Fin n))) (e : Edge (Fin n)) : List (Edge (Fi
 inductive PruneStep {n : Nat} : List (Edge (Fin n)) → List (Edge (Fin n)) → Prop where
   | remove {edges : List (Edge (Fin n))} {cycle : List (Fin n)} {e : Edge (Fin n)}
       (active : cycle ∈ activeCycles edges) (long : 3 < cycle.length)
-      (onCycle : e ∈ cycleEdges cycle) : PruneStep edges (deleteEdge edges e)
+      (onCycle : e ∈ indexedCycleEdges cycle) : PruneStep edges (deleteEdge edges e)
 
 -- A counted run can follow any sequence of legal pruning choices.
 inductive PruneRun {n : Nat} : Nat → List (Edge (Fin n)) → List (Edge (Fin n)) → Prop where
@@ -1771,29 +1925,17 @@ inductive PruneRun {n : Nat} : Nat → List (Edge (Fin n)) → List (Edge (Fin n
       (step : PruneStep start middle) (rest : PruneRun j middle finish) :
       PruneRun (j + 1) start finish
 
--- The perimeter of the isolated cycle is the increasing enumeration with a closing edge.
-def perimeter (n : Nat) : List (Edge (Fin n)) := cycleEdges (List.finRange n)
-
--- Return chords are indexed by the target vertex.
-def returnChord (i : Fin n) : Edge (Fin n) :=
-  (⟨(i.val + 2) % n, Nat.mod_lt _ (Nat.zero_lt_of_lt i.isLt)⟩, i)
-
--- Phase one inserts the selected subset of the frozen return-chord candidates.
-def chordedPerimeter (selected : List (Fin n)) : List (Edge (Fin n)) :=
-  perimeter n ++ selected.map returnChord
-
--- Membership in the bounded enumeration.
 /-- Every list of allowed vertices appears at each bound at least as large as its length. -/
 private theorem mem_vertexLists {vertices : List V} {bound : Nat} {cycle : List V}
     (length : cycle.length ≤ bound) (allowed : cycle ⊆ vertices) :
-    cycle ∈ vertexLists vertices bound := by
+    cycle ∈ boundedLists vertices bound := by
   induction bound generalizing cycle with
   | zero =>
     have empty : cycle = [] := List.length_eq_zero_iff.mp (Nat.eq_zero_of_le_zero length)
-    simp [empty, vertexLists]
+    simp [empty, boundedLists]
   | succ bound ih =>
     cases cycle with
-    | nil => simp [vertexLists]
+    | nil => simp [boundedLists]
     | cons v rest =>
       apply List.mem_cons_of_mem
       exact List.mem_flatMap.mpr ⟨v, allowed (by simp), List.mem_map.mpr
@@ -1802,11 +1944,11 @@ private theorem mem_vertexLists {vertices : List V} {bound : Nat} {cycle : List 
 -- Uniqueness in the bounded enumeration.
 /-- Different first vertices give disjoint blocks, with no duplicates in any block. -/
 private theorem vertexLists_nodup {vertices : List V} (unique : vertices.Nodup) (bound : Nat) :
-    (vertexLists vertices bound).Nodup := by
+    (boundedLists vertices bound).Nodup := by
   induction bound with
-  | zero => simp [vertexLists]
+  | zero => simp [boundedLists]
   | succ bound ih =>
-    simp only [vertexLists, List.nodup_cons, List.mem_flatMap, List.mem_map, List.cons_ne_nil,
+    simp only [boundedLists, List.nodup_cons, List.mem_flatMap, List.mem_map, List.cons_ne_nil,
       and_false, exists_false, not_false_eq_true, true_and]
     apply List.pairwise_flatMap.mpr
     constructor
@@ -1820,7 +1962,7 @@ private theorem vertexLists_nodup {vertices : List V} (unique : vertices.Nodup) 
 
 -- The size of a simple cycle on Fin n is at most n.
 /-- Distinct vertices inject into the full finite vertex enumeration. -/
-private theorem simpleCycle_length_le {cycle : List (Fin n)} (simple : IsSimpleCycle cycle) :
+theorem simpleCycle_length_le {cycle : List (Fin n)} (simple : IsCanonicalCycle cycle) :
     cycle.length ≤ n := by
   simpa using simple.1.length_le_of_subset (fun a _ => List.mem_finRange a)
 
@@ -1828,16 +1970,16 @@ private theorem simpleCycle_length_le {cycle : List (Fin n)} (simple : IsSimpleC
 /-- The catalog lists precisely the canonical simple cycles and lists each once. -/
 theorem cycle_catalog_exact (n : Nat) :
     (cycleCatalog n).Nodup ∧
-    (∀ cycle, cycle ∈ cycleCatalog n ↔ IsSimpleCycle cycle) := by
+    (∀ cycle, cycle ∈ cycleCatalog n ↔ IsCanonicalCycle cycle) := by
   constructor
   · exact (vertexLists_nodup (List.nodup_finRange n) n).filter _
   · intro cycle
-    have check : simpleCycleCheck cycle = true ↔ IsSimpleCycle cycle := by
+    have check : simpleCycleCheck cycle = true ↔ IsCanonicalCycle cycle := by
       cases cycle with
-      | nil => simp [simpleCycleCheck, IsSimpleCycle]
+      | nil => simp [simpleCycleCheck, IsCanonicalCycle]
       | cons start rest =>
         simp only [simpleCycleCheck, Bool.and_eq_true, List.all_eq_true, decide_eq_true_eq,
-          IsSimpleCycle]
+          IsCanonicalCycle]
         exact ⟨fun ⟨distinct, minimum⟩ => ⟨distinct, start, rest, rfl, minimum⟩,
           fun ⟨distinct, a, tail, eq, minimum⟩ => by cases eq; exact ⟨distinct, minimum⟩⟩
     simp only [cycleCatalog, List.mem_filter, check]
@@ -1846,13 +1988,13 @@ theorem cycle_catalog_exact (n : Nat) :
 
 -- Active cycle membership.
 /-- An active cycle is simple, canonical, and uses only active edges. -/
-private theorem mem_activeCycles {edges : List (Edge (Fin n))} {cycle : List (Fin n)} :
-    cycle ∈ activeCycles edges ↔ IsSimpleCycle cycle ∧ ∀ e ∈ cycleEdges cycle, e ∈ edges := by
+theorem mem_activeCycles {edges : List (Edge (Fin n))} {cycle : List (Fin n)} :
+    cycle ∈ activeCycles edges ↔ IsCanonicalCycle cycle ∧ ∀ e ∈ indexedCycleEdges cycle, e ∈ edges := by
   simp [activeCycles, (cycle_catalog_exact n).2, List.all_eq_true]
 
 -- Edge membership after deletion.
 /-- Deletion keeps precisely the old edges other than the selected pair. -/
-private theorem mem_deleteEdge {edges : List (Edge (Fin n))} {e a : Edge (Fin n)} :
+theorem mem_deleteEdge {edges : List (Edge (Fin n))} {e a : Edge (Fin n)} :
     a ∈ deleteEdge edges e ↔ a ∈ edges ∧ a ≠ e := by
   simp [deleteEdge]
 
@@ -1861,7 +2003,7 @@ private theorem mem_deleteEdge {edges : List (Edge (Fin n))} {e a : Edge (Fin n)
 theorem deletion_cycle_filter (edges : List (Edge (Fin n))) (e : Edge (Fin n))
     (cycle : List (Fin n)) :
     cycle ∈ activeCycles (deleteEdge edges e) ↔ cycle ∈ activeCycles edges ∧
-      e ∉ cycleEdges cycle := by
+      e ∉ indexedCycleEdges cycle := by
   simp only [mem_activeCycles, mem_deleteEdge]
   constructor
   · rintro ⟨simple, keep⟩
@@ -1897,7 +2039,7 @@ theorem deletion_cycle_count (edges : List (Edge (Fin n))) (e : Edge (Fin n)) (k
 
 -- The longest length is bounded by any common bound on active lengths.
 /-- This includes the empty graph, whose longest-cycle length is zero. -/
-private theorem longestCycle_le {edges : List (Edge (Fin n))} {bound : Nat}
+theorem longestCycle_le {edges : List (Edge (Fin n))} {bound : Nat}
     (upper : ∀ c ∈ activeCycles edges, c.length ≤ bound) : longestCycle edges ≤ bound := by
   unfold longestCycle
   cases h : ((activeCycles edges).map List.length).max? with
@@ -1906,7 +2048,7 @@ private theorem longestCycle_le {edges : List (Edge (Fin n))} {bound : Nat}
 
 -- Every active cycle is bounded by the maximum.
 /-- Membership supplies a lower bound on the longest active length. -/
-private theorem length_le_longestCycle {edges : List (Edge (Fin n))} {c : List (Fin n)}
+theorem length_le_longestCycle {edges : List (Edge (Fin n))} {c : List (Fin n)}
     (active : c ∈ activeCycles edges) : c.length ≤ longestCycle edges :=
   List.le_max?_getD_of_mem (List.mem_map_of_mem active)
 
@@ -1920,7 +2062,7 @@ theorem longest_cycle_nonincrease (edges : List (Edge (Fin n))) (e : Edge (Fin n
 /-- If a maximal cycle is hit, the maximal length drops or its multiplicity strictly decreases. -/
 theorem maximal_cycle_deletion_descends {edges : List (Edge (Fin n))}
     {e : Edge (Fin n)} {c : List (Fin n)} (active : c ∈ activeCycles edges)
-    (maximal : c.length = longestCycle edges) (hit : e ∈ cycleEdges c) :
+    (maximal : c.length = longestCycle edges) (hit : e ∈ indexedCycleEdges c) :
     Prod.Lex (· < ·) (· < ·) (potential (deleteEdge edges e)) (potential edges) := by
   let L := longestCycle edges
   let new := deleteEdge edges e
@@ -1981,9 +2123,9 @@ theorem pruning_progress {edges : List (Edge (Fin n))} (long : 3 < longestCycle 
     ∃ finish, PruneStep edges finish := by
   by_cases existsLong : ∃ c ∈ activeCycles edges, 3 < c.length
   · obtain ⟨cycle, active, size⟩ := existsLong
-    have nonempty : cycleEdges cycle ≠ [] := by
+    have nonempty : indexedCycleEdges cycle ≠ [] := by
       apply List.length_pos_iff.mp
-      simpa [cycleEdges] using (show 0 < cycle.length by omega)
+      simpa [indexedCycleEdges] using (show 0 < cycle.length by omega)
     obtain ⟨e, he⟩ := List.exists_mem_of_ne_nil _ nonempty
     exact ⟨_, .remove active size he⟩
   · have bound := longestCycle_le (edges := edges) (bound := 3) fun c hc => by
@@ -2014,19 +2156,118 @@ theorem pruning_prefix_completes {start current : List (Edge (Fin n))} {j : Nat}
   obtain ⟨extra, finish, suffix, bounded, terminal⟩ := pruning_terminates current currentUnique
   exact ⟨extra, finish, suffix, by omega, terminal⟩
 
--- The isolated perimeter has one distinct directed edge per vertex.
+end QBD.Ch02
+
+#print axioms QBD.Ch02.cycle_catalog_exact
+#print axioms QBD.Ch02.deletion_cycle_filter
+#print axioms QBD.Ch02.maximal_cycle_deletion_descends
+#print axioms QBD.Ch02.pruning_terminates
+#print axioms QBD.Ch02.pruning_prefix_completes
+```
+
+**Verification Summary:**
+
+The machine-checked proofs confirm that deleting an edge belonging to a maximal simple cycle strictly decreases the lexicographic cycle potential, ensuring finite termination and prefix completion to a state free of cycles above the target length. Concurrent chord accretion is treated separately from pure deletion. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the reduction claims of **Reduction via Deletion** <Ref id="2.4.4" label="§2.4.4" />.
+
+**In Plain English:**  
+Machine-checked Lean 4 proofs certify the discrete claims formalized in Section 2.4.4.3.
+
+---
+
+### 2.4.5 Lemma: Decrease in Parallel Updates {#2.4.5}
+
+:::info[**Net Reduction of Topological Complexity via Parallel Rewriting**]
+:::
+
+Let the isolated-cycle benchmark perform its single chord-addition phase followed by deletion-only pruning of cycles longer than three. Then it uses at most $k$ additions and $2\cdot k$ deletions, and its final cycle potential is smaller than that of its initial $C_k$ (**Chordlessness of Maximal Cycles** <Ref id="2.4.3" label="§2.4.3" />).
+
+**In Plain English:**  
+Section 2.4.5 formalizes the properties of the QBD lemma regarding decrease in parallel updates.
+
+---
+
+### 2.4.5.1 Proof: Decrease in Parallel Updates {#2.4.5.1}
+
+:::tip[**Verification of Net Descent via Atomic Parallel Rewriting**]
+:::
+
+**I. Finite Edge Budget**
+
+The input has $k$ edges. The frozen perimeter list has $k$ distinct proposed chords, so the addition phase leaves at most $2\cdot k$ edges.
+
+**II. Deletion Termination**
+
+Each pruning step selects an existing edge of a cycle longer than three and removes it. If $m_j$ is the current edge count, then $m_{j+1}=m_j-1$. After $j$ removals the edge count is
+
+$$
+m_j=m_0+\sum_{\ell=0}^{j-1}(m_{\ell+1}-m_\ell)
+=m_0+\sum_{\ell=0}^{j-1}(-1)=m_0-j\ge0.
+$$
+
+Thus $j\le m_0\le2k$. A remaining cycle of length greater than three supplies an edge for one more deletion. At $j=m_0$ there are no edges, so the loop must stop by then with no cycle longer than three.
+
+**III. Final Potential**
+
+The initial longest cycle has length $k\ge4$. The final graph has $L_{\max}\le3<k$. Hence its lexicographic cycle potential is strictly smaller regardless of its remaining cycle multiplicity. The separate maximal-cycle edge-deletion lemma supplies strict lexicographic descent when that more specific deletion choice is used (**Reduction via Deletion** <Ref id="2.4.4" label="§2.4.4" />). The implementation's arbitrary long-cycle choice is certified here by edge count instead.
+
+**IV. Mutation Bound**
+
+$$
+N_{\mathrm{add}}\le k,\qquad N_{\mathrm{delete}}\le2k,\qquad
+N_{\mathrm{add}}+N_{\mathrm{delete}}\le3k.
+$$
+
+These are the claimed mutation and final-potential bounds (**Decrease in Parallel Updates** <Ref id="2.4.5" label="§2.4.5" />).
+
+Q.E.D.
+
+**In Plain English:**  
+Section 2.4.5.1 formalizes the properties of the QBD proof regarding decrease in parallel updates.
+
+---
+
+### 2.4.5.3 Type-Theoretic Validation via Lean 4 Core {#2.4.5.3}
+
+:::note[**Lean 4 Encoding of Decrease in Parallel Updates via Benchmark Bounds and Termination**]
+:::
+
+Type-theoretic certification of the parallel-update bounds and isolated-cycle termination established in **Decrease in Parallel Updates** <Ref id="2.4.5" label="§2.4.5" /> proceeds via the following verification strategy:
+
+1.  **Model:** Finite chord addition budgets, isolated-cycle benchmark progressions, and lexicographic potential bounds represent synchronous parallel accretion and pruning cycles.
+2.  **Certified Claims:** The module certifies the finite addition budget bound, exact potential progression on the isolated-cycle benchmark, and finite termination of the benchmark update schedule in **Decrease in Parallel Updates** <Ref id="2.4.5.1" label="§2.4.5.1" />.
+3.  **Scope Boundary:** Termination is certified under the stated addition budget and isolated-cycle benchmark hypotheses. Arbitrary concurrent merges in general ambient graphs can transiently increase potential as noted in the commentary.
+
+```lean
+import QBD.Ch02.L2_4_4_ReductionViaDeletion
+import QBD.Ch02.L2_4_3_ChordlessnessOfMaximalCycles
+
+namespace QBD.Ch02
+
+variable {n : Nat}
+
+-- The perimeter of the isolated cycle is the increasing enumeration with a closing edge.
+def perimeter (n : Nat) : List (Edge (Fin n)) := indexedCycleEdges (List.finRange n)
+
+-- Return chords are indexed by the target vertex.
+def indexedReturnChord (i : Fin n) : Edge (Fin n) :=
+  (⟨(i.val + 2) % n, Nat.mod_lt _ (Nat.zero_lt_of_lt i.isLt)⟩, i)
+
+-- Phase one inserts the selected subset of the frozen return-chord candidates.
+def chordedPerimeter (selected : List (Fin n)) : List (Edge (Fin n)) :=
+  perimeter n ++ selected.map indexedReturnChord
+
 /-- Its edge list has length n and the source coordinate recovers the perimeter index. -/
 private theorem perimeter_size (n : Nat) : (perimeter n).length = n ∧ (perimeter n).Nodup := by
   constructor
-  · simp [perimeter, cycleEdges]
+  · simp [perimeter, indexedCycleEdges]
   · apply List.nodup_iff_eq_of_getElem_eq.mpr
     intro i j hi hj eq
-    simpa [perimeter, cycleEdges] using congrArg (fun e : Edge (Fin n) => e.1.val) eq
+    simpa [perimeter, indexedCycleEdges] using congrArg (fun e : Edge (Fin n) => e.1.val) eq
 
 -- The isolated perimeter itself witnesses the initial maximum.
 /-- The full canonical cycle has length n, and simplicity bounds every other length by n. -/
 theorem isolated_perimeter_longest (size : 4 ≤ n) : longestCycle (perimeter n) = n := by
-  have simple : IsSimpleCycle (List.finRange n) := by
+  have simple : IsCanonicalCycle (List.finRange n) := by
     obtain ⟨m, rfl⟩ := Nat.exists_eq_succ_of_ne_zero (by omega : n ≠ 0)
     exact ⟨List.nodup_finRange _, 0, _, List.finRange_succ, fun v _ => Nat.zero_le v.val⟩
   have active : List.finRange n ∈ activeCycles (perimeter n) :=
@@ -2038,12 +2279,12 @@ theorem isolated_perimeter_longest (size : 4 ≤ n) : longestCycle (perimeter n)
 -- Return chords are fresh relative to the perimeter.
 /-- A perimeter edge and a return chord cannot coincide when the perimeter has length at least four. -/
 private theorem returnChord_not_perimeter (size : 4 ≤ n) (i : Fin n) :
-    returnChord i ∉ perimeter n := by
+    indexedReturnChord i ∉ perimeter n := by
   intro member
   obtain ⟨j, eq⟩ := List.mem_ofFn.mp member
   have source := congrArg (fun e : Edge (Fin n) => e.1.val) eq
   have target := congrArg (fun e : Edge (Fin n) => e.2.val) eq
-  simp [returnChord] at source target
+  simp [indexedReturnChord] at source target
   rw [source, Nat.mod_add_mod] at target
   have within := i.isLt
   by_cases wraps : n ≤ i.val + 2 + 1
@@ -2063,7 +2304,7 @@ theorem parallel_addition_budget (size : 4 ≤ n) (selected : List (Fin n))
     (chordedPerimeter selected).length ≤ 2 * n := by
   have bounded : selected.length ≤ n := by
     simpa using distinct.length_le_of_subset (fun a _ => List.mem_finRange a)
-  have chordsUnique : (selected.map returnChord).Nodup :=
+  have chordsUnique : (selected.map indexedReturnChord).Nodup :=
     List.pairwise_map.mpr (distinct.imp (fun ne eq => ne (congrArg Prod.snd eq)))
   have unique : (chordedPerimeter selected).Nodup := by
     apply List.nodup_append.mpr
@@ -2102,104 +2343,158 @@ theorem parallel_benchmark_terminates (size : 4 ≤ n) (selected : List (Fin n))
   obtain ⟨j, finish, run, deletes, terminal⟩ := pruning_terminates _ unique
   exact ⟨j, finish, run, Nat.le_trans deletes budget, terminal⟩
 
-end FiniteCycles
+end QBD.Ch02
 
-section SequentialConstructor
+#print axioms QBD.Ch02.parallel_addition_budget
+#print axioms QBD.Ch02.parallel_benchmark_bounds
+#print axioms QBD.Ch02.parallel_benchmark_terminates
+```
 
--- Active membership and a height map, read only on active edges.
-structure TimestampedGraph (V : Type) where
-  edges : Edge V → Prop
-  height : Edge V → Nat
+**Verification Summary:**
+
+The machine-checked proofs establish the finite chord addition budget and verify exact potential bounds and finite termination for the isolated-cycle parallel update benchmark. Unrestricted concurrent merges on general ambient graphs remain outside this benchmark certificate. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the update claims of **Decrease in Parallel Updates** <Ref id="2.4.5" label="§2.4.5" />.
+
+**In Plain English:**  
+Machine-checked Lean 4 proofs certify the discrete claims formalized in Section 2.4.5.3.
+
+---
+
+### 2.4.6 Lemma: Sequential Constructor Diamond {#2.4.6}
+
+:::info[**Sequential Constructor Diamond via Order Independence of Two Overlapping Sequential Additions**]
+:::
+
+Let the four endpoints $v,w,u,x$ be distinct with $(v,x)\notin E$, both paths $v\to w\to u$ and $w\to u\to x$ pass PUC and the bounded reverse-witness guard, and the chord heights dominate old outgoing heights at their respective targets. Then both candidate admissions are preserved in either sequential order and the final active timestamped graph is the same.
+
+**In Plain English:**  
+Section 2.4.6 formalizes the properties of the QBD lemma regarding sequential constructor diamond.
+
+---
+
+### 2.4.6.1 Proof: Sequential Constructor Diamond {#2.4.6.1}
+
+:::tip[**Sequential Constructor Diamond via Preservation of Candidate Data under the Other Addition**]
+:::
+
+**I. Candidate Paths and Source Maxima**
+
+Write $e_1=(u,v)$, $e_2=(x,w)$, and let $E_j=E\cup\{e_j\}$. A new two-path from $w$ to $x$ in $E_1$ must use $e_1$ either as $(w,y)$ or as $(y,x)$. The first alternative forces $w=u$ and the second $x=v$. Both contradict distinctness. Neither $(w,x)$ nor $(x,w)$ equals $e_1$. Thus the candidate $w\to u\to x$ and both endpoint exclusions are unchanged (**Geometric Constructibility** <Ref id="2.3.1" label="§2.3.1" />).
+
+For a new two-path from $v$ to $u$ in $E_2$, $e_2=(v,y)$ would force $v=x$ and $e_2=(y,u)$ would force $u=w$. Again neither is possible, and $e_2$ differs from both $(v,u)$ and $(u,v)$. The source maxima satisfy
+
+$$
+\begin{aligned}
+\operatorname{In}_{E_1}(x)&=\operatorname{In}_E(x) && (v\ne x),\\
+\operatorname{In}_{E_2}(u)&=\operatorname{In}_E(u) && (w\ne u).
+\end{aligned}
+$$
+
+The retained old heights on these incoming sets are the same, so the height assigned to $e_2$ after $e_1$ is $h_2$, and that assigned to $e_1$ after $e_2$ is $h_1$.
+
+**II. Exclusion of New Reverse Witnesses**
+
+If a reverse witness from $w$ to $x$ after inserting $e_1$ uses $e_1$, that edge enters $v\ne x$, so the witness has a next edge $(v,z)\in E$. Strict increase would require
+
+$$
+h_1<H(v,z)\le \max_{(v,y)\in E}H(v,y)\le h_1.
+$$
+
+Similarly a new reverse witness from $v$ to $u$ using $e_2$ must leave $w\ne u$ along $(w,z)\in E$, requiring
+
+$$
+h_2<H(w,z)\le\max_{(w,y)\in E}H(w,y)\le h_2.
+$$
+
+Both inequalities are impossible. All other witnesses use only old edges, whose heights and common vertex-count cutoff are unchanged.
+
+**III. Equality of the Two Outputs**
+
+In both orders the output edge set is $E\cup\{e_1,e_2\}$. At any output edge $y$, both height functions equal
+
+$$
+H_*(y)=
+\begin{cases}
+H(y),&y\in E,\\
+h_1,&y=e_1,\\
+h_2,&y=e_2.
+\end{cases}
+$$
+
+This proves equality as active timestamped graphs (**Sequential Constructor Diamond** <Ref id="2.4.6" label="§2.4.6" />).
+
+Q.E.D.
+
+**In Plain English:**  
+Section 2.4.6.1 formalizes the properties of the QBD proof regarding sequential constructor diamond.
+
+---
+
+### 2.4.6.3 Type-Theoretic Validation via Lean 4 Core {#2.4.6.3}
+
+:::note[**Lean 4 Encoding of Sequential Constructor Diamond via Increasing-Path Preservation**]
+:::
+
+Type-theoretic certification of the sequential constructor diamond and monotone-path preservation established in **Sequential Constructor Diamond** <Ref id="2.4.6" label="§2.4.6" /> proceeds via the following verification strategy:
+
+1.  **Model:** Timestamped directed graphs, two non-interfering sequential chord insertions, strictly increasing edge paths, and source-side creation heights represent sequential commutation.
+2.  **Certified Claims:** The module certifies that non-interfering sequential insertions preserve strictly increasing edge paths and satisfy the sequential constructor diamond yielding identical adjacency and heights regardless of insertion order in **Sequential Constructor Diamond** <Ref id="2.4.6.1" label="§2.4.6.1" />.
+3.  **Scope Boundary:** Commutation requires the explicit non-interference hypotheses between the two candidate chords. Interfering proposals sharing endpoints can yield order-dependent heights as separated in the confluence module.
+
+```lean
+import QBD.Ch02.L2_4_2_ConstructorConfluence
+
+namespace QBD.Ch02
+
+variable {V : Type}
 
 -- Insert one fresh chord at its computed height.
-def insertChord [DecidableEq V] (G : TimestampedGraph V) (chord : Edge V)
-    (h : Nat) : TimestampedGraph V where
-  edges := fun e => G.edges e ∨ e = chord
-  height := fun e => if e = chord then h else G.height e
-
--- The proposed height is one plus the greatest old incoming height, including zero.
-def IsCreationHeight (G : TimestampedGraph V) (source : V) (height : Nat) : Prop :=
-  ∃ maximum : Nat, height = 1 + maximum ∧
-    (∀ x, G.edges (x, source) → G.height (x, source) ≤ maximum) ∧
-    (maximum = 0 ∨ ∃ x, G.edges (x, source) ∧ G.height (x, source) = maximum)
-
--- The PUC condition from the geometric decomposition baseline.
-def IsCompliant2Path (R : V → V → Prop) (start middle finish : V) : Prop :=
-  R start middle ∧ R middle finish ∧ ¬ R start finish ∧
-    (∀ z, R start z ∧ R z finish → z = middle)
-
--- An edge-list path, with endpoints and consecutive adjacency built into the recursion.
-def DirectedEdgePath (E : Edge V → Prop) (start finish : V) : List (Edge V) → Prop
-  | [] => start = finish
-  | e :: rest => E e ∧ e.1 = start ∧ DirectedEdgePath E e.2 finish rest
+def insertChord [DecidableEq V] (G : RelTimestampedGraph V) (chord : Edge V)
+    (h : Nat) : RelTimestampedGraph V where
+  E := fun e => G.edges e ∨ e = chord
+  H := fun e => if e = chord then h else G.height e
 
 -- Strictly increasing timestamps along successive edges, as in the asymmetry baseline.
-def IsEdgePathMonotone (height : Edge V → Nat) : List (Edge V) → Prop
-  | [] => True
-  | [_] => True
-  | e :: next :: rest => height e < height next ∧ IsEdgePathMonotone height (next :: rest)
+
 
 -- The bounded constructor guard uses simple reverse paths ending below the proposed height.
-def HasReverseWitness (G : TimestampedGraph V) (cutoff : Nat) (start finish : V)
+def HasReverseWitness (G : RelTimestampedGraph V) (cutoff : Nat) (start finish : V)
     (height : Nat) : Prop :=
   ∃ (path : List (Edge V)) (last : Edge V),
     2 ≤ path.length ∧ path.length ≤ cutoff ∧
-    DirectedEdgePath G.edges start finish path ∧ IsEdgePathMonotone G.height path ∧
+    DirectedEdgePath G.edges start finish path ∧ IsAdjacentHeightIncreasing G.height path ∧
     (start :: path.map Prod.snd).Nodup ∧ path.getLast? = some last ∧ G.height last < height
 
 -- Admission includes an absent return chord, PUC, the snapshot height, and the reverse guard.
-structure AdmissibleChord (G : TimestampedGraph V) (cutoff : Nat)
+structure AdmissibleChord (G : RelTimestampedGraph V) (cutoff : Nat)
     (start middle finish : V) (height : Nat) : Prop where
   fresh : ¬ G.edges (finish, start)
   puc : IsCompliant2Path (fun a b => G.edges (a, b)) start middle finish
   creation : IsCreationHeight G finish height
   guard : ¬ HasReverseWitness G cutoff start finish height
 
--- The six inequalities for the four vertices of the overlapping support paths.
-structure FourDistinct (v w u x : V) : Prop where
-  vw : v ≠ w
-  vu : v ≠ u
-  vx : v ≠ x
-  wu : w ≠ u
-  wx : w ≠ x
-  ux : u ≠ x
-
 -- Membership and height of an ordered pair unaffected by an insertion.
 /-- Every pair distinct from the inserted chord keeps its old membership and height. -/
-private theorem insertChord_other [DecidableEq V] (G : TimestampedGraph V)
+private theorem insertChord_other [DecidableEq V] (G : RelTimestampedGraph V)
     {chord pair : Edge V} (h : Nat) (different : pair ≠ chord) :
     ((insertChord G chord h).edges pair ↔ G.edges pair) ∧
     (insertChord G chord h).height pair = G.height pair := by
-  simp [insertChord, different]
+  simp [insertChord, RelTimestampedGraph.edges, RelTimestampedGraph.height, different]
 
--- Uniqueness of an incoming-maximum height.
-/-- Any two heights certified against the same snapshot and source agree. -/
-private theorem creationHeight_unique {G : TimestampedGraph V} {source : V} {h₁ h₂ : Nat}
-    (first : IsCreationHeight G source h₁) (second : IsCreationHeight G source h₂) : h₁ = h₂ := by
-  obtain ⟨m₁, rfl, upper₁, attained₁⟩ := first
-  obtain ⟨m₂, rfl, upper₂, attained₂⟩ := second
-  have le₁₂ : m₁ ≤ m₂ := attained₁.elim (fun eq => eq.symm ▸ Nat.zero_le m₂)
-    (fun ⟨x, hx, eq⟩ => eq ▸ upper₂ x hx)
-  have le₂₁ : m₂ ≤ m₁ := attained₂.elim (fun eq => eq.symm ▸ Nat.zero_le m₁)
-    (fun ⟨x, hx, eq⟩ => eq ▸ upper₁ x hx)
-  rw [Nat.le_antisymm le₁₂ le₂₁]
-
--- Dominance prevents a new increasing path to a different endpoint.
 /-- Every strictly increasing path ending away from the new chord's target avoids that chord
 and remains the same strictly increasing path in the old snapshot, at any path length. -/
-theorem increasing_path_after_insert [DecidableEq V] (G : TimestampedGraph V)
+theorem increasing_path_after_insert [DecidableEq V] (G : RelTimestampedGraph V)
     (chord : Edge V) (h : Nat) (finish : V) (different : chord.2 ≠ finish)
     (dominates : ∀ z, G.edges (chord.2, z) → G.height (chord.2, z) ≤ h)
     (path : List (Edge V)) (start : V)
     (directed : DirectedEdgePath (insertChord G chord h).edges start finish path)
-    (monotone : IsEdgePathMonotone (insertChord G chord h).height path) :
+    (monotone : IsAdjacentHeightIncreasing (insertChord G chord h).height path) :
     (∀ e ∈ path, e ≠ chord) ∧
-    DirectedEdgePath G.edges start finish path ∧ IsEdgePathMonotone G.height path := by
+    DirectedEdgePath G.edges start finish path ∧ IsAdjacentHeightIncreasing G.height path := by
   induction path generalizing start with
   | nil => exact ⟨by simp, directed, trivial⟩
   | cons e rest ih =>
     obtain ⟨active, linked, tailPath⟩ := directed
-    have tailMonotone : IsEdgePathMonotone (insertChord G chord h).height rest := by
+    have tailMonotone : IsAdjacentHeightIncreasing (insertChord G chord h).height rest := by
       cases rest with
       | nil => trivial
       | cons => exact monotone.2
@@ -2220,7 +2515,7 @@ theorem increasing_path_after_insert [DecidableEq V] (G : TimestampedGraph V)
         change (insertChord G chord h).height chord < (insertChord G chord h).height next
           at comparison
         rw [(insertChord_other G h nextOther).2] at comparison
-        have chordHeight : (insertChord G chord h).height chord = h := by simp [insertChord]
+        have chordHeight : (insertChord G chord h).height chord = h := by simp [insertChord, RelTimestampedGraph.height]
         rw [chordHeight] at comparison
         exact Nat.not_lt_of_ge upper comparison
     have firstOld := insertChord_other G h firstOther
@@ -2241,7 +2536,7 @@ theorem increasing_path_after_insert [DecidableEq V] (G : TimestampedGraph V)
 -- Preserve the other candidate's local data after a single insertion.
 /-- A chord away from the relevant incoming and outgoing sets preserves the candidate,
 including its original height and its bounded reverse-witness guard. -/
-private theorem admission_after_insert [DecidableEq V] (G : TimestampedGraph V)
+private theorem admission_after_insert [DecidableEq V] (G : RelTimestampedGraph V)
     {a b start middle finish : V} {cutoff h hOther : Nat}
     (differentStart : a ≠ start) (differentSource : a ≠ finish)
     (differentTarget : b ≠ finish)
@@ -2277,7 +2572,7 @@ private theorem admission_after_insert [DecidableEq V] (G : TimestampedGraph V)
 -- Sequential constructor diamond for the two overlapping support paths.
 /-- Inserting either candidate preserves the other's PUC, both endpoint exclusions,
 incoming heights, and bounded guard. The two completed orders have the same union and heights. -/
-theorem sequential_constructor_diamond [DecidableEq V] (G : TimestampedGraph V)
+theorem sequential_constructor_diamond [DecidableEq V] (G : RelTimestampedGraph V)
     (v w u x : V) (distinct : FourDistinct v w u x) (_noCross : ¬ G.edges (v, x))
     (cutoff h₁ h₂ : Nat)
     (first : AdmissibleChord G cutoff v w u h₁)
@@ -2314,27 +2609,148 @@ theorem sequential_constructor_diamond [DecidableEq V] (G : TimestampedGraph V)
     have different : (u, v) ≠ (x, w) := fun eq => distinct.ux (congrArg Prod.fst eq)
     by_cases eq₁ : e = (u, v)
     · subst e
-      simp [insertChord, different]
+      simp [insertChord, RelTimestampedGraph.edges, RelTimestampedGraph.height, different]
     · by_cases eq₂ : e = (x, w)
-      · simp only [insertChord, ite_eq_right eq₁, ite_eq_left eq₂]
-      · simp only [insertChord, ite_eq_right eq₁, ite_eq_right eq₂]
+      · simp only [insertChord, RelTimestampedGraph.edges, RelTimestampedGraph.height, ite_eq_right eq₁, ite_eq_left eq₂]
+      · simp only [insertChord, RelTimestampedGraph.edges, RelTimestampedGraph.height, ite_eq_right eq₁, ite_eq_right eq₂]
 
-end SequentialConstructor
+end QBD.Ch02
 
-#print axioms maximal_cycle_deletion_descends
-#print axioms parallel_benchmark_bounds
-#print axioms parallel_benchmark_terminates
-#print axioms sequential_constructor_diamond
-
-end DeletionDescentDiamond
+#print axioms QBD.Ch02.increasing_path_after_insert
+#print axioms QBD.Ch02.sequential_constructor_diamond
 ```
 
 **Verification Summary:**
 
-The machine-checked proofs establish that deleting an edge from a maximal cycle strictly lowers the lexicographic cycle potential, that parallel pruning under the $3k$ mutation bound terminates with maximum cycle length at most three, and that sequential constructor steps commute under four-endpoint height dominance. Stochastic deletion probabilities and continuum scaling behavior remain outside this finite combinatorial module. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the reduction and diamond claims of **General Cycle Decomposition** <Ref id="2.4.7" label="§2.4.7" />.
+The machine-checked proofs confirm that non-interfering sequential chord insertions commute on both active adjacency and assigned creation heights while preserving strictly increasing edge paths. Interfering proposals that share incidence endpoints remain outside the diamond hypothesis. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the commutation claims of **Sequential Constructor Diamond** <Ref id="2.4.6" label="§2.4.6" />.
 
 **In Plain English:**  
-Section 2.4.7.3 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
+Machine-checked Lean 4 proofs certify the discrete claims formalized in Section 2.4.6.3.
+
+---
+
+### 2.4.7 Proof: General Cycle Decomposition {#2.4.7}
+
+:::tip[**Derivation of General Cycle Decomposition via Confluence and Potential Reduction**]
+:::
+
+**I. Initial Accessibility and Merge**
+
+The isolated input has the $k$ PUC-compliant perimeter paths (**Chordlessness of Maximal Cycles** <Ref id="2.4.3" label="§2.4.3" />). Its frozen proposal union has the stated accumulation-order property (**Confluence of the Constructor** <Ref id="2.4.2" label="§2.4.2" />).
+
+**II. Pruning and Termination**
+
+The maximal-cycle deletion identity is valid independently of chordlessness (**Reduction via Deletion** <Ref id="2.4.4" label="§2.4.4" />). For the actual benchmark's arbitrary long-cycle choices, the decreasing edge budget gives termination, the $3\cdot k$ mutation bound and final $L_{\max}\le3$ (**Decrease in Parallel Updates** <Ref id="2.4.5" label="§2.4.5" />).
+
+**III. Reciprocal-Chord Cases**
+
+Two proposed chords $(i+2,i)$ and $(j+2,j)$ are reciprocal exactly when $j=i+2$ and $i=j+2$ modulo $k$. These equations imply $k\mid4$, so among $k\ge4$ only $k=4$ admits such a pair. No proposed chord is reciprocal to a perimeter edge for $k\ge4$. Thus for $k\ge5$ no two-cycle is created; deletions cannot create one later.
+
+**IV. Scope of the Conclusion**
+
+For $k\ge5$, absence of loops and reciprocal pairs together with $L_{\max}\le3$ leaves only directed three-cycles if any cycles remain. For $k=4$, the asserted stopping condition alone is $L_{\max}\le3$ (**General Cycle Decomposition** <Ref id="2.4.1" label="§2.4.1" />).
+
+The sequential diamond applies to its two individually admissible proposals under the height-dominance premises (**Sequential Constructor Diamond** <Ref id="2.4.6" label="§2.4.6" />).
+
+Q.E.D.
+
+**In Plain English:**  
+Section 2.4.7 formalizes the properties of the QBD proof regarding general cycle decomposition.
+
+---
+
+### 2.4.7.1 Type-Theoretic Validation via Lean 4 Core {#2.4.7.1}
+
+:::note[**Lean 4 Encoding of General Cycle Decomposition via Modular Confluence and Reduction Assembly**]
+:::
+
+Type-theoretic certification of the cycle decomposition, confluence, and four-cycle reciprocity synthesis established in **General Cycle Decomposition** <Ref id="2.4.1" label="§2.4.1" /> proceeds via the following verification strategy:
+
+1.  **Model:** The assembly module imports all five certified Chapter 2 confluence, chordlessness, deletion-reduction, parallel-update, and sequential-diamond modules alongside unguarded four-cycle pruning witnesses.
+2.  **Certified Claims:** The module assembles frozen-snapshot confluence, isolated-cycle chordlessness, deletion termination, parallel benchmark bounds, and sequential commutation in **General Cycle Decomposition** <Ref id="2.4.7" label="§2.4.7" />, and certifies Axiom-1 preservation under chorded pruning alongside unguarded four-cycle reciprocity.
+3.  **Scope Boundary:** Termination and confluence apply under the stated frozen-snapshot, isolated-cycle, and non-interference hypotheses. The four-cycle witness explicitly uses unguarded chords to document retained reciprocity after pruning.
+
+```lean
+import QBD.Ch02.L2_4_2_ConstructorConfluence
+import QBD.Ch02.L2_4_3_ChordlessnessOfMaximalCycles
+import QBD.Ch02.L2_4_4_ReductionViaDeletion
+import QBD.Ch02.L2_4_5_DecreaseInParallelUpdates
+import QBD.Ch02.L2_4_6_SequentialConstructorDiamond
+
+namespace QBD.Ch02
+
+private theorem prune_subset {n j : Nat} {start finish : List (Edge (Fin n))}
+    (run : PruneRun j start finish) : finish ⊆ start := by
+  induction run with
+  | zero => exact fun _ present => present
+  | next step _ ih =>
+    cases step
+    exact fun _ present => (mem_deleteEdge.mp (ih present)).1
+
+private theorem chorded_perimeter_membership {n : Nat} (selected : List (Fin n)) (u v : Fin n)
+    (member : (u, v) ∈ chordedPerimeter selected) : ChordedCycleEdge u v := by
+  rcases List.mem_append.mp member with old | added
+  · obtain ⟨i, edge⟩ := List.mem_ofFn.mp old
+    left
+    have source := congrArg (fun e : Edge (Fin n) => e.1.val) edge
+    have target := congrArg (fun e : Edge (Fin n) => e.2.val) edge
+    simp at source target
+    exact target.symm.trans (congrArg (fun x => (x + 1) % n) source)
+  · obtain ⟨i, _, edge⟩ := List.mem_map.mp added
+    exact Or.inr ⟨i, edge⟩
+
+/-- Every pruned output of the chord-addition benchmark on at least five vertices satisfies Axiom 1. -/
+theorem pruning_preserves_chorded_perimeter_axiom1 {n j : Nat} (size : 5 ≤ n)
+    {selected : List (Fin n)} {finish : List (Edge (Fin n))}
+    (run : PruneRun j (chordedPerimeter selected) finish) :
+    DirectedCausalLink (fun a b => (a, b) ∈ finish) := by
+  obtain ⟨asymmetric, irreflexive⟩ := chorded_cycle_asymmetric_irreflexive size
+  intro u v forward
+  have chorded := chorded_perimeter_membership selected u v (prune_subset run forward)
+  refine ⟨fun same => irreflexive u (same ▸ chorded), ?_⟩
+  exact fun backward => asymmetric u v chorded
+    (chorded_perimeter_membership selected v u (prune_subset run backward))
+
+/-- The four-cycle's unguarded phase can produce opposite return chords. -/
+theorem unguarded_four_cycle_reciprocity :
+    ((0, 2) : Edge (Fin 4)) ∈ chordedPerimeter [0, 2] ∧
+    ((2, 0) : Edge (Fin 4)) ∈ chordedPerimeter [0, 2] := by decide
+
+/-- A completed four-cycle run can keep both opposite chords. -/
+theorem unguarded_four_cycle_terminal_reciprocity :
+    ∃ finish, PruneRun 1 (chordedPerimeter ([0, 2] : List (Fin 4))) finish ∧
+      longestCycle finish ≤ 3 ∧ ((0, 2) : Edge (Fin 4)) ∈ finish ∧ ((2, 0) : Edge (Fin 4)) ∈ finish := by
+  let start := chordedPerimeter ([0, 2] : List (Fin 4))
+  let finish := deleteEdge start (0, 1)
+  have prune : PruneStep start finish :=
+    .remove (cycle := [0, 1, 2, 3]) (by decide) (by decide) (by decide)
+  refine ⟨finish, .next prune (.zero finish), ?_, ?_, ?_⟩ <;> dsimp only [finish, start] <;> decide
+
+/-- §2.4.1. The isolated-cycle benchmark reaches length at most three within `3n` mutations. -/
+theorem general_cycle_decomposition {n : Nat} (size : 4 ≤ n)
+    (selected : List (Fin n)) (distinct : selected.Nodup) :
+    ∃ j finish, PruneRun j (chordedPerimeter selected) finish ∧ longestCycle finish ≤ 3 ∧
+      selected.length + j ≤ 3 * n ∧ CyclePotentialLess (potential finish) (potential (perimeter n)) ∧
+      (5 ≤ n → DirectedCausalLink (fun a b => (a, b) ∈ finish)) := by
+  obtain ⟨j, finish, run, _, terminal⟩ := parallel_benchmark_terminates size selected distinct
+  obtain ⟨_, _, _, total, descent⟩ := parallel_benchmark_bounds size distinct run terminal
+  exact ⟨j, finish, run, terminal, total, descent, fun large =>
+    pruning_preserves_chorded_perimeter_axiom1 large run⟩
+
+end QBD.Ch02
+
+#print axioms QBD.Ch02.general_cycle_decomposition
+#print axioms QBD.Ch02.pruning_preserves_chorded_perimeter_axiom1
+#print axioms QBD.Ch02.unguarded_four_cycle_reciprocity
+#print axioms QBD.Ch02.unguarded_four_cycle_terminal_reciprocity
+```
+
+**Verification Summary:**
+
+The machine-checked proofs assemble frozen confluence, isolated chordlessness, strict deletion descent, parallel benchmark termination, and sequential commutation while certifying Axiom-1 preservation under pruning and explicit unguarded four-cycle reciprocity. Unrestricted concurrent merges on general ambient graphs remain outside the benchmark hypotheses. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the assembled claims of **General Cycle Decomposition** <Ref id="2.4.7" label="§2.4.7" />.
+
+**In Plain English:**  
+Section 2.4.7.1 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -2604,6 +3020,64 @@ Section 2.5.2.1 formalizes the properties of the QBD proof regarding independenc
 
 ---
 
+### 2.5.2.3 Type-Theoretic Validation via Lean 4 Core {#2.5.2.3}
+
+:::note[**Lean 4 Encoding of Independence Case A via Explicit Non-Constructible Witness**]
+:::
+
+Type-theoretic certification of the finite witness separating the first two axioms established in **Independence Case A** <Ref id="2.5.2" label="§2.5.2" /> proceeds via the following verification strategy:
+
+1.  **Model:** Explicit finite timestamped directed graphs, irreflexivity and asymmetry predicates, mediated acyclicity checks, and geometric-constructibility failure witnesses represent logical independence.
+2.  **Certified Claims:** The module certifies empty mediation on the witness graph and verifies a concrete finite graph satisfying directed-link and acyclic-causality constraints while violating geometric constructibility in **Independence Case A** <Ref id="2.5.2.1" label="§2.5.2.1" />.
+3.  **Scope Boundary:** The witness demonstrates logical independence on a finite static graph. Dynamical reachability from a specific initial state is not claimed by this independence countermodel.
+
+```lean
+import QBD.Ch02.FiniteModels
+
+namespace QBD.Ch02
+
+-- Closed data for the uniform-height directed square.
+def G_A : FinTimestampedGraph 4 := graphFrom [((0, 1), 0), ((1, 2), 0), ((2, 3), 0), ((3, 0), 0)]
+
+-- The Case A cycle witness.
+/-- The four distinct perimeter vertices close to the starting vertex. -/
+private theorem square_cycle : FinSimpleCycle G_A [0, 1, 2, 3] := by decide
+
+-- Case A has no mediated pairs.
+/-- The square's uniform height prevents every increasing two-edge prefix. -/
+theorem case_a_mediated_empty : ∀ a b, ¬ FinMediated G_A a b :=
+  uniform_no_mediated (height := 0) (by decide)
+
+-- Independence Case A.
+/-- The uniform-height square satisfies Axioms 1 and 3 but its four-cycle
+violates both the static and constructive geometry predicates. -/
+theorem independence_case_a :
+    SatisfiesAxiom1 G_A ∧ SatisfiesAxiom3 G_A ∧
+      ¬ SatisfiesStaticAxiom2 G_A ∧ ¬ SatisfiesConstructiveAxiom2 G_A := by
+  refine ⟨?_, axiom3_of_empty case_a_mediated_empty, ?_, ?_⟩
+  · unfold SatisfiesAxiom1 DirectedCausalLink TimestampedGraph.toDiGraph
+    decide
+  · intro static
+    exact (by decide : ([0, 1, 2, 3] : List (Fin 4)).length ≠ 3)
+      (static.1 _ square_cycle (by decide))
+  · intro built
+    exact accretion_no_long_cycle built _ square_cycle (by decide)
+
+end QBD.Ch02
+
+#print axioms QBD.Ch02.case_a_mediated_empty
+#print axioms QBD.Ch02.independence_case_a
+```
+
+**Verification Summary:**
+
+The machine-checked proofs construct an explicit finite graph satisfying directed-link irreflexivity, asymmetry, and acyclic effective causality while violating geometric constructibility, proving that the first axiom does not entail the second. Dynamical reachability from arbitrary initial seeds remains outside this independence witness. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the logical separation of **Independence Case A** <Ref id="2.5.2" label="§2.5.2" />.
+
+**In Plain English:**  
+Machine-checked Lean 4 proofs certify the discrete claims formalized in Section 2.5.2.3.
+
+---
+
 ### 2.5.3 Lemma: Independence Case B {#2.5.3}
 
 :::info[**Independence Case B via Independence Witness for Failure of Directed Causality**]
@@ -2659,6 +3133,96 @@ Q.E.D.
 
 **In Plain English:**  
 Section 2.5.3.1 formalizes the properties of the QBD proof regarding independence case b.
+
+---
+
+### 2.5.3.3 Type-Theoretic Validation via Lean 4 Core {#2.5.3.3}
+
+:::note[**Lean 4 Encoding of Independence Case B via Accretion Witness and Consistent Initial Tree**]
+:::
+
+Type-theoretic certification of the finite witness separating the second axiom from the first established in **Independence Case B** <Ref id="2.5.3" label="§2.5.3" /> proceeds via the following verification strategy:
+
+1.  **Model:** Finite timestamped graphs, mediated reachability relations, accretion steps, a reciprocal-violating constructible witness, and a consistent initial tree represent independence and joint satisfiability.
+2.  **Certified Claims:** The module certifies the mediated relation and accretion witness satisfying geometric constructibility while violating **Axiom 1 Directed Causal Link** <Ref id="2.1.1" label="§2.1.1" />, alongside a consistent initial tree satisfying all three axioms in **Independence Case B** <Ref id="2.5.3.1" label="§2.5.3.1" />.
+3.  **Scope Boundary:** The certificate establishes logical independence and consistency via finite witnesses. General dynamical attractors and infinite-graph behavior remain outside this model-theoretic check.
+
+```lean
+import QBD.Ch02.FiniteModels
+
+namespace QBD.Ch02
+
+-- The two-edge base and the disjoint loop in Case B.
+def G_B_base : FinTimestampedGraph 4 := graphFrom [((0, 1), 0), ((1, 2), 0), ((3, 3), 0)]
+
+-- The Case B triangle is closed at height one.
+def G_B : FinTimestampedGraph 4 := insertFiniteChord G_B_base (2, 0) 1
+
+-- The initial tree also supplies the pre-state of the first raw proposal.
+def initialTree : FinTimestampedGraph 4 := graphFrom [((0, 1), 0), ((1, 2), 0), ((2, 3), 0)]
+
+-- Case B has exactly one mediated arrow.
+/-- The only simple increasing edge list of length at least two runs from vertex 1 to vertex 0. -/
+theorem case_b_mediated_relation : ∀ a b, FinMediated G_B a b ↔ a = 1 ∧ b = 0 := by decide
+
+-- Allow kernel reduction through the full list of bounded vertex sequences.
+set_option maxRecDepth 4096
+
+-- The Case B constructive sequence.
+/-- The base passes the two-path rule and has no cycles of length at least two.
+The fresh return chord has source-maximum height one and adds no long simple cycle. -/
+theorem case_b_accretion : SatisfiesConstructiveAxiom2 G_B := by
+  have base : SatisfiesConstructiveAxiom2 G_B_base := by
+    apply SatisfiesConstructiveAxiom2.base
+    · exact certify_cycles (by decide)
+    · unfold AllSimple2PathsCompliant
+      decide
+  change SatisfiesConstructiveAxiom2 (insertFiniteChord G_B_base (2, 0) (creationHeight G_B_base 2))
+  exact .accrete base 0 1 2 (by decide) (by decide) (by decide) (certify_cycles (by decide))
+
+-- Independence Case B.
+/-- The triangle with an isolated loop satisfies both geometry predicates and
+has acyclic mediated closure. The loop violates Axiom 1. -/
+theorem independence_case_b :
+    ¬ SatisfiesAxiom1 G_B ∧ SatisfiesStaticAxiom2 G_B ∧
+      SatisfiesConstructiveAxiom2 G_B ∧ SatisfiesAxiom3 G_B := by
+  refine ⟨?_, ⟨certify_cycles (by decide), ?_⟩, case_b_accretion,
+    axiom3_of_single_arrow (by decide) (fun a b => (case_b_mediated_relation a b).mp)⟩
+  · intro directed
+    exact (directed 3 3 (by decide)).1 rfl
+  · unfold AllSimple2PathsCompliant
+    decide
+
+-- Consistency row of the independence matrix.
+/-- The zero-height directed initial tree satisfies the directed-link, static,
+constructive, and mediated-closure predicates simultaneously. -/
+theorem initial_tree_all_axioms :
+    SatisfiesAxiom1 initialTree ∧ SatisfiesStaticAxiom2 initialTree ∧
+      SatisfiesConstructiveAxiom2 initialTree ∧ SatisfiesAxiom3 initialTree := by
+  have noCycle : ∀ c, FinSimpleCycle initialTree c → 2 ≤ c.length → False :=
+    certify_cycles (by decide)
+  have puc : AllSimple2PathsCompliant initialTree := by
+    unfold AllSimple2PathsCompliant
+    decide
+  refine ⟨?_, ⟨fun c simple long => (noCycle c simple long).elim, puc⟩,
+    .base noCycle puc, axiom3_of_empty (uniform_no_mediated (height := 0) (by decide))⟩
+  unfold SatisfiesAxiom1 DirectedCausalLink TimestampedGraph.toDiGraph
+  decide
+
+end QBD.Ch02
+
+#print axioms QBD.Ch02.case_b_mediated_relation
+#print axioms QBD.Ch02.case_b_accretion
+#print axioms QBD.Ch02.independence_case_b
+#print axioms QBD.Ch02.initial_tree_all_axioms
+```
+
+**Verification Summary:**
+
+The machine-checked proofs exhibit a concrete finite witness that satisfies geometric constructibility while violating directed-link constraints, together with a consistent initial tree satisfying all axioms simultaneously. Infinite-graph dynamics remain outside this finite model-theoretic certificate. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the logical separation of **Independence Case B** <Ref id="2.5.3" label="§2.5.3" />.
+
+**In Plain English:**  
+Machine-checked Lean 4 proofs certify the discrete claims formalized in Section 2.5.3.3.
 
 ---
 
@@ -2781,193 +3345,27 @@ Section 2.5.4.2 formalizes the properties of the QBD calculation regarding raw p
 
 ---
 
-### 2.5.5 Proof: Independence of Axioms 1 and 2 {#2.5.5}
+### 2.5.4.4 Type-Theoretic Validation via Lean 4 Core {#2.5.4.4}
 
-:::tip[**Independence of Axioms 1 and 2 via Comparison of Opposite Truth Assignments**]
+:::note[**Lean 4 Encoding of Raw Proposal Independence via Predicate Equivalence and Transition Witnesses**]
 :::
 
-**I. Failure of Geometric Entailment**
+Type-theoretic certification of the raw proposal predicate independence established in **Raw Proposal Independence** <Ref id="2.5.4" label="§2.5.4" /> proceeds via the following verification strategy:
 
-$G_A$ satisfies Axioms 1 and 3 and fails both specified geometric predicates (**Independence Case A** <Ref id="2.5.2" label="§2.5.2" />).
-
-**II. Failure of Causal Entailment**
-
-The triangle and loop meet both geometric tests and have acyclic mediated closure, while the loop violates directed-link irreflexivity (**Independence Case B** <Ref id="2.5.3" label="§2.5.3" />).
-
-**III. Scope of the Predicate Tests**
-
-The two opposite assignments establish mutual non-entailment for each geometric predicate on the raw graph universe. Separate countermodels give the truth assignments on the raw proposal universe (**Raw Proposal Independence** <Ref id="2.5.4" label="§2.5.4" />).
-
-Q.E.D.
-
-**In Plain English:**  
-Section 2.5.5 formalizes the properties of the QBD proof regarding independence of axioms 1 and 2.
-
----
-
-### 2.5.5.1 Type-Theoretic Validation via Lean 4 Core {#2.5.5.1}
-
-:::note[**Lean 4 Encoding of Axiom Independence via Explicit Countermodels and Truth-Table Witnesses**]
-:::
-
-Type-theoretic certification of the logical independence established in **Independence of Axioms 1 and 2** <Ref id="2.5.1" label="§2.5.1" /> proceeds via the following verification strategy:
-
-1.  **Model:** Explicit finite witness graphs, zero-height initial trees, finite-horizon raw proposal predicates for every horizon $L \ge 2$, and finite cycle certificates model all truth-table combinations of Axioms 1 and 2.
-2.  **Certified Claims:** The module certifies the separating countermodels of **Independence Case A** <Ref id="2.5.2" label="§2.5.2" /> and **Independence Case B** <Ref id="2.5.3" label="§2.5.3" />. It also certifies joint consistency on the zero-height initial tree and all three truth-table rows of **Raw Proposal Independence** <Ref id="2.5.4" label="§2.5.4" /> across arbitrary horizons $L \ge 2$.
-3.  **Scope Boundary:** The witnesses certify logical independence and joint satisfiability of the discrete axiom predicates and raw proposal conditions. Physical selection of the axiomatic regime and dynamical stability of the witness configurations remain outside this model-theoretic check.
+1.  **Model:** Raw candidate edge proposals on finite directed graphs, separate irreflexivity, asymmetry, and unique-support admissibility predicates, and three explicit proposal witnesses represent transition-level independence.
+2.  **Certified Claims:** The module certifies three concrete raw proposal witnesses separating each admissibility condition from the others and proves that geometric admission is equivalent to **Axiom 2 Geometric Constructibility** <Ref id="2.3.1" label="§2.3.1" /> in **Raw Proposal Independence** <Ref id="2.5.4.1" label="§2.5.4.1" />.
+3.  **Scope Boundary:** The certificate separates raw proposal predicates on individual candidate transitions. Downstream thermodynamic filtering and global causal admission are evaluated separately.
 
 ```lean
-namespace AxiomIndependence
+import QBD.Ch02.L2_5_3_IndependenceCaseB
 
-variable {n : Nat} {V : Type}
+namespace QBD.Ch02
 
--- Ordered pairs are permitted regardless of reciprocity or repeated endpoints.
-abbrev Edge (V : Type) := V × V
-
--- Each pair of finite vertices is either absent or has a natural-number height.
-structure TimestampedGraph (n : Nat) where
-  heightAt : Edge (Fin n) → Option Nat
-
--- A present height marks an active directed edge.
-def TimestampedGraph.edges (G : TimestampedGraph n) (e : Edge (Fin n)) : Prop :=
-  (G.heightAt e).isSome = true
-
--- The total height map is read only on active edges.
-def TimestampedGraph.height (G : TimestampedGraph n) (e : Edge (Fin n)) : Nat :=
-  (G.heightAt e).getD 0
-
--- Edge membership in a raw snapshot is decidable.
-instance (G : TimestampedGraph n) (e : Edge (Fin n)) : Decidable (G.edges e) :=
-  inferInstanceAs (Decidable ((G.heightAt e).isSome = true))
-
--- The finite vertex listing decides universal vertex predicates.
-local instance finForallDecidable (P : Fin n → Prop) [DecidablePred P] :
-    Decidable (∀ v, P v) :=
-  decidable_of_iff (∀ v ∈ List.finRange n, P v)
-    ⟨fun all v => all v (List.mem_finRange v), fun all v _ => all v⟩
-
--- Evaluate explicit finite tables of directed edges with heights.
-def graphFrom (edges : List (Edge (Fin n) × Nat)) : TimestampedGraph n where
-  heightAt := fun e => (edges.find? (fun row => decide (row.1 = e))).map Prod.snd
-
--- Insert a proposed edge, keeping all other height entries unchanged.
-def insertChord (G : TimestampedGraph n) (chord : Edge (Fin n)) (h : Nat) : TimestampedGraph n where
-  heightAt := fun e => if e = chord then some h else G.heightAt e
-
--- Compute one plus the old incoming maximum at the chord source, including zero.
-def creationHeight (G : TimestampedGraph n) (source : Fin n) : Nat :=
-  1 + ((List.finRange n).filterMap (fun x => G.heightAt (x, source))).max?.getD 0
-
--- A directed edge list connects the specified start and finish.
-def DirectedEdgePath (E : Edge V → Prop) (start finish : V) : List (Edge V) → Prop
-  | [] => start = finish
-  | e :: rest => E e ∧ e.1 = start ∧ DirectedEdgePath E e.2 finish rest
-
--- Directedness is decided by successive edge and endpoint tests.
-private def directedPathDecidable [DecidableEq V] (E : Edge V → Prop) [DecidablePred E]
-    (start finish : V) (path : List (Edge V)) : Decidable (DirectedEdgePath E start finish path) :=
-  match path with
-  | [] => inferInstanceAs (Decidable (start = finish))
-  | e :: rest =>
-    letI := directedPathDecidable E e.2 finish rest
-    inferInstanceAs (Decidable (E e ∧ e.1 = start ∧ DirectedEdgePath E e.2 finish rest))
-
--- Use the recursive directedness decision when deciding finite path predicates.
-local instance [DecidableEq V] (E : Edge V → Prop) [DecidablePred E]
-    (a b : V) (path : List (Edge V)) : Decidable (DirectedEdgePath E a b path) :=
-  directedPathDecidable E a b path
-
--- Strictly increasing heights are expressed pairwise on the edge list.
-def IsEdgePathMonotone (H : Edge V → Nat) (path : List (Edge V)) : Prop :=
-  path.Pairwise (fun e next => H e < H next)
-
--- The visited vertices of a simple edge path are distinct.
-def IsSimple (start : V) (path : List (Edge V)) : Prop :=
-  (start :: path.map Prod.snd).Nodup
-
--- Build an edge path from a start vertex and its successive destinations.
-def edgesFrom (start : V) : List V → List (Edge V)
-  | [] => []
-  | next :: rest => (start, next) :: edgesFrom next rest
-
--- Close the vertex list back to its initial vertex.
-def cycleEdges : List V → List (Edge V)
-  | [] => []
-  | start :: rest => edgesFrom start (rest ++ [start])
-
--- A cycle lists distinct vertices before the closing edge returns to its start.
-def IsSimpleCycle (G : TimestampedGraph n) (vertices : List (Fin n)) : Prop :=
-  vertices ≠ [] ∧ vertices.Nodup ∧ ∀ e ∈ cycleEdges vertices, G.edges e
-
--- Simplicity and edge presence are finite tests on an explicit cycle.
-local instance (G : TimestampedGraph n) (vertices : List (Fin n)) :
-    Decidable (IsSimpleCycle G vertices) := by
-  unfold IsSimpleCycle
-  infer_instance
-
--- The three vertices of a simple two-path are pairwise distinct.
-def ThreeDistinct (v w u : V) : Prop := v ≠ w ∧ v ≠ u ∧ w ≠ u
-
--- Distinctness on a finite support is decidable.
-local instance [DecidableEq V] (v w u : V) : Decidable (ThreeDistinct v w u) := by
-  unfold ThreeDistinct
-  infer_instance
-
--- PUC tests the specified path, rules out a direct bypass, and enforces a unique middle vertex.
-def IsCompliant2Path (G : TimestampedGraph n) (v w u : Fin n) : Prop :=
-  G.edges (v, w) ∧ G.edges (w, u) ∧ ¬ G.edges (v, u) ∧
-    (∀ z, G.edges (v, z) ∧ G.edges (z, u) → z = w)
-
--- PUC on a finite snapshot checks all possible middle vertices.
-local instance (G : TimestampedGraph n) (v w u : Fin n) :
-    Decidable (IsCompliant2Path G v w u) := by
-  unfold IsCompliant2Path
-  infer_instance
-
--- Every simple two-path passes the same PUC test.
-def AllSimple2PathsCompliant (G : TimestampedGraph n) : Prop :=
-  ∀ v w u, ThreeDistinct v w u → G.edges (v, w) → G.edges (w, u) → IsCompliant2Path G v w u
-
--- Axiom 1 combines irreflexivity and asymmetry on active edges.
-def SatisfiesAxiom1 (G : TimestampedGraph n) : Prop :=
-  ∀ u v, G.edges (u, v) → u ≠ v ∧ ¬ G.edges (v, u)
-
--- The static diagnostic allows only triangles among cycles of length at least two.
-def SatisfiesStaticAxiom2 (G : TimestampedGraph n) : Prop :=
-  (∀ cycle, IsSimpleCycle G cycle → 2 ≤ cycle.length → cycle.length = 3) ∧
-    AllSimple2PathsCompliant G
-
--- Constructive accretion starts without multivertex cycles and forbids newly created long cycles.
-inductive SatisfiesConstructiveAxiom2 : TimestampedGraph n → Prop where
-  | base {G} (noCycle : ∀ c, IsSimpleCycle G c → 2 ≤ c.length → False)
-      (puc : AllSimple2PathsCompliant G) : SatisfiesConstructiveAxiom2 G
-  | accrete {G} (old : SatisfiesConstructiveAxiom2 G) (v w u : Fin n)
-      (distinct : ThreeDistinct v w u) (puc : IsCompliant2Path G v w u)
-      (fresh : ¬ G.edges (u, v))
-      (noNewLong : ∀ c, IsSimpleCycle (insertChord G (u, v) (creationHeight G u)) c →
-        (u, v) ∈ cycleEdges c → 4 ≤ c.length → False) :
-      SatisfiesConstructiveAxiom2 (insertChord G (u, v) (creationHeight G u))
-
--- A mediated witness is an increasing simple path of at least two edges.
-def IsMediatedPath (G : TimestampedGraph n) (a b : Fin n) (path : List (Edge (Fin n))) : Prop :=
-  2 ≤ path.length ∧ DirectedEdgePath G.edges a b path ∧
-    IsEdgePathMonotone G.height path ∧ IsSimple a path
-
--- Mediation is existence of a qualifying path, independently of the finite enumeration.
-def Mediated (G : TimestampedGraph n) (a b : Fin n) : Prop :=
-  ∃ path, IsMediatedPath G a b path
-
--- Nonempty reachability closes a relation under composition.
-inductive Closure (R : V → V → Prop) : V → V → Prop where
-  | one {a b} : R a b → Closure R a b
-  | cons {a b c} : R a b → Closure R b c → Closure R a c
-
--- Axiom 3 excludes diagonals in the nonempty mediated closure.
-def SatisfiesAxiom3 (G : TimestampedGraph n) : Prop := ∀ x, ¬ Closure (Mediated G) x x
+variable {n : Nat}
 
 -- A raw proposal records a fresh chord at its constructor height and a valid search horizon.
 structure RawProposal (n : Nat) where
-  old : TimestampedGraph n
+  old : FinTimestampedGraph n
   v : Fin n
   w : Fin n
   u : Fin n
@@ -2978,43 +3376,32 @@ structure RawProposal (n : Nat) where
   horizon : 2 ≤ L
 
 -- The raw output inserts the chord without evaluating any admission predicate.
-def RawProposal.output (p : RawProposal n) : TimestampedGraph n :=
-  insertChord p.old (p.u, p.v) p.h
+def RawProposal.output (p : RawProposal n) : FinTimestampedGraph n :=
+  insertFiniteChord p.old (p.u, p.v) p.h
 
 -- The output directed-link test.
 def outputAxiom1 (p : RawProposal n) : Prop := SatisfiesAxiom1 p.output
 
 -- The geometric test uses the specified middle vertex and an absent return edge.
 def geometricAdmission (p : RawProposal n) : Prop :=
-  ThreeDistinct p.v p.w p.u ∧ IsCompliant2Path p.old p.v p.w p.u ∧ ¬ p.old.edges (p.u, p.v)
+  ThreeDistinct p.v p.w p.u ∧ FinitePUC p.old p.v p.w p.u ∧ ¬ p.old.edges (p.u, p.v)
+
+/-- On a raw proposal the freshness proof is supplied, so the geometric test is Axiom 2. -/
+theorem geometric_admission_iff_axiom2 (p : RawProposal n) :
+    geometricAdmission p ↔ GeometricConstructibility p.old.toDiGraph p.v p.w p.u := by
+  exact ⟨fun ⟨⟨vw, vu, wu⟩, ⟨first, second, unique⟩, _⟩ => ⟨⟨vw, wu, vu, first, second⟩, unique⟩,
+    fun ⟨⟨vw, wu, vu, first, second⟩, unique⟩ => ⟨⟨vw, vu, wu⟩, ⟨first, second, unique⟩, p.fresh⟩⟩
 
 -- The bounded guard excludes a simple increasing reverse witness below the chord height.
 def boundedReverseOk (p : RawProposal n) : Prop :=
-  ¬ ∃ path, IsMediatedPath p.old p.v p.u path ∧ path.length ≤ p.L ∧
+  ¬ ∃ path, FinMediatedPath p.old p.v p.u path ∧ path.length ≤ p.L ∧
     ∃ last, path.getLast? = some last ∧ p.old.height last < p.h
 
 -- The output closure test examines the entire merged graph.
 def outputClosureOk (p : RawProposal n) : Prop := SatisfiesAxiom3 p.output
 
--- Enumerate vertex lists up to a finite length bound.
-private def vertexLists (n : Nat) : Nat → List (List (Fin n))
-  | 0 => [[]]
-  | bound + 1 => [] :: (List.finRange n).flatMap (fun v => (vertexLists n bound).map (v :: ·))
-
--- Closed data for the uniform-height directed square.
-def G_A : TimestampedGraph 4 := graphFrom [((0, 1), 0), ((1, 2), 0), ((2, 3), 0), ((3, 0), 0)]
-
--- The two-edge base and the disjoint loop in Case B.
-def G_B_base : TimestampedGraph 4 := graphFrom [((0, 1), 0), ((1, 2), 0), ((3, 3), 0)]
-
--- The Case B triangle is closed at height one.
-def G_B : TimestampedGraph 4 := insertChord G_B_base (2, 0) 1
-
--- The initial tree also supplies the pre-state of the first raw proposal.
-def initialTree : TimestampedGraph 4 := graphFrom [((0, 1), 0), ((1, 2), 0), ((2, 3), 0)]
-
 -- Butterfly vertex labels in order A, Z, D, C, B.
-def butterflyOld : TimestampedGraph 5 :=
+def butterflyOld : FinTimestampedGraph 5 :=
   graphFrom [((0, 1), 1), ((1, 2), 2), ((2, 3), 3), ((3, 1), 4), ((1, 4), 5)]
 
 -- Raw proposal with a missing second support edge.
@@ -3053,217 +3440,9 @@ def proposal3 (L : Nat) (minimum : 2 ≤ L) : RawProposal 5 where
   heightCorrect := by decide
   horizon := minimum
 
--- Completeness of bounded vertex lists.
-/-- Each finite vertex list occurs in the enumeration at every bound at least its length. -/
-private theorem mem_vertexLists {bound : Nat} {path : List (Fin n)} (len : path.length ≤ bound) :
-    path ∈ vertexLists n bound := by
-  induction bound generalizing path with
-  | zero =>
-    have empty := List.length_eq_zero_iff.mp (Nat.eq_zero_of_le_zero len)
-    simp [empty, vertexLists]
-  | succ bound ih =>
-    cases path with
-    | nil => simp [vertexLists]
-    | cons v rest =>
-      exact List.mem_cons_of_mem _ (List.mem_flatMap.mpr ⟨v, List.mem_finRange v,
-        List.mem_map.mpr ⟨rest, ih (by simpa using len), rfl⟩⟩)
-
--- A distinct vertex list cannot exceed the vertex count.
-/-- Every listed vertex belongs to the full enumeration of the finite support. -/
-private theorem nodup_length_le {vertices : List (Fin n)} (simple : vertices.Nodup) :
-    vertices.length ≤ n := by
-  simpa using simple.length_le_of_subset (fun v _ => List.mem_finRange v)
-
--- Lift a finite check to all simple cycles.
-/-- Every simple cycle is among the vertex lists of length at most the support size. -/
-private theorem certify_cycles {G : TimestampedGraph n} {P : List (Fin n) → Prop}
-    [DecidablePred P]
-    (check : (vertexLists n n).all (fun c => decide (IsSimpleCycle G c → P c)) = true) :
-    ∀ c, IsSimpleCycle G c → P c :=
-  fun c simple => of_decide_eq_true
-    (List.all_eq_true.mp check c (mem_vertexLists (nodup_length_le simple.2.1))) simple
-
--- A directed edge list can be recovered from its visited destinations.
-/-- Every directed edge path is enumerated by its start and its list of targets. -/
-private theorem edgesFrom_rebuild {E : Edge V → Prop} {a b : V} {path : List (Edge V)}
-    (directed : DirectedEdgePath E a b path) : edgesFrom a (path.map Prod.snd) = path := by
-  induction path generalizing a with
-  | nil => rfl
-  | cons e rest ih =>
-    obtain ⟨_, source, tail⟩ := directed
-    rw [← source]
-    change (e.1, e.2) :: edgesFrom e.2 (rest.map Prod.snd) = e :: rest
-    rw [ih tail]
-
--- The finite path witness test.
-local instance (G : TimestampedGraph n) (a b : Fin n) (p : List (Edge (Fin n))) :
-    Decidable (IsMediatedPath G a b p) := by
-  unfold IsMediatedPath IsSimple IsEdgePathMonotone
-  infer_instance
-
--- Exhaustive finite decision for the mediated relation.
-local instance (G : TimestampedGraph n) (a b : Fin n) : Decidable (Mediated G a b) :=
-  decidable_of_iff
-    (∃ destinations ∈ vertexLists n (n - 1), IsMediatedPath G a b (edgesFrom a destinations))
-    ⟨fun ⟨ds, _, witness⟩ => ⟨edgesFrom a ds, witness⟩, fun ⟨path, witness⟩ => by
-      have bound := nodup_length_le (vertices := a :: path.map Prod.snd) witness.2.2.2
-      have short : (path.map Prod.snd).length ≤ n - 1 := by
-        simp only [List.length_cons] at bound
-        omega
-      exact ⟨path.map Prod.snd, mem_vertexLists short,
-        (edgesFrom_rebuild witness.2.1).symm ▸ witness⟩⟩
-
--- The constructive long-cycle invariant.
-/-- The base excludes all multivertex cycles. At a step, a long cycle would
-either use the newly inserted chord or already be a long cycle in the previous graph. -/
-theorem accretion_no_long_cycle {G : TimestampedGraph n} (built : SatisfiesConstructiveAxiom2 G) :
-    ∀ c, IsSimpleCycle G c → 4 ≤ c.length → False := by
-  induction built with
-  | base noCycle _ =>
-    exact fun c active length => noCycle c active (Nat.le_trans (by decide) length)
-  | @accrete G old v w u distinct puc fresh noNewLong ih =>
-    intro c active length
-    by_cases throughChord : (u, v) ∈ cycleEdges c
-    · exact noNewLong c active throughChord length
-    · apply ih c ⟨active.1, active.2.1, ?_⟩ length
-      intro e member
-      have different : e ≠ (u, v) := fun eq => throughChord (eq ▸ member)
-      have present := active.2.2 e member
-      simpa [TimestampedGraph.edges, insertChord, different] using present
-
--- Uniform-height snapshots have no mediated arrows.
-/-- A path with two or more edges cannot start with a strict comparison of equal heights. -/
-private theorem uniform_no_mediated {G : TimestampedGraph n} {height : Nat}
-    (uniform : ∀ a b, G.edges (a, b) → G.height (a, b) = height) :
-    ∀ a b, ¬ Mediated G a b := by
-  rintro a b ⟨path, length, directed, monotone, _⟩
-  rcases path with _ | ⟨first, _ | ⟨second, rest⟩⟩
-  · simp at length
-  · simp at length
-  · have compare := (List.pairwise_cons.mp monotone).1 second (by simp)
-    rw [uniform first.1 first.2 directed.1, uniform second.1 second.2 directed.2.2.1] at compare
-    exact Nat.lt_irrefl _ compare
-
--- A nonempty closure always starts with a relation step.
-/-- Extract its first edge regardless of the length of the remaining chain. -/
-private theorem closure_first {R : V → V → Prop} {a b : V} (path : Closure R a b) :
-    ∃ z, R a z := by
-  cases path with
-  | one step => exact ⟨_, step⟩
-  | cons step _ => exact ⟨_, step⟩
-
--- An empty mediated relation has no closure diagonals.
-/-- A diagonal would in particular supply a first mediated arrow. -/
-private theorem axiom3_of_empty {G : TimestampedGraph n} (empty : ∀ a b, ¬ Mediated G a b) :
-    SatisfiesAxiom3 G := by
-  intro a loop
-  obtain ⟨z, arrow⟩ := closure_first loop
-  exact empty a z arrow
-
--- A single nonreflexive arrow is acyclic.
-/-- The one-edge case cannot be diagonal and a second edge cannot follow the first. -/
-private theorem axiom3_of_single_arrow {G : TimestampedGraph n} {source target : Fin n}
-    (distinct : source ≠ target)
-    (only : ∀ a b, Mediated G a b → a = source ∧ b = target) : SatisfiesAxiom3 G := by
-  intro a loop
-  cases loop with
-  | one step =>
-    obtain ⟨start, finish⟩ := only _ _ step
-    exact distinct (start.symm.trans finish)
-  | cons first tail =>
-    obtain ⟨_, finish⟩ := only _ _ first
-    obtain ⟨z, next⟩ := closure_first tail
-    exact distinct ((only _ z next).1.symm.trans finish)
-
--- The Case A cycle witness.
-/-- The four distinct perimeter vertices close to the starting vertex. -/
-private theorem square_cycle : IsSimpleCycle G_A [0, 1, 2, 3] := by decide
-
--- Case A has no mediated pairs.
-/-- The square's uniform height prevents every increasing two-edge prefix. -/
-theorem case_a_mediated_empty : ∀ a b, ¬ Mediated G_A a b :=
-  uniform_no_mediated (height := 0) (by decide)
-
--- Independence Case A.
-/-- The uniform-height square satisfies Axioms 1 and 3 but its four-cycle
-violates both the static and constructive geometry predicates. -/
-theorem independence_case_a :
-    SatisfiesAxiom1 G_A ∧ SatisfiesAxiom3 G_A ∧
-      ¬ SatisfiesStaticAxiom2 G_A ∧ ¬ SatisfiesConstructiveAxiom2 G_A := by
-  refine ⟨?_, axiom3_of_empty case_a_mediated_empty, ?_, ?_⟩
-  · unfold SatisfiesAxiom1
-    decide
-  · intro static
-    exact (by decide : ([0, 1, 2, 3] : List (Fin 4)).length ≠ 3)
-      (static.1 _ square_cycle (by decide))
-  · intro built
-    exact accretion_no_long_cycle built _ square_cycle (by decide)
-
--- Case B has exactly one mediated arrow.
-/-- The only simple increasing edge list of length at least two runs from vertex 1 to vertex 0. -/
-theorem case_b_mediated_relation : ∀ a b, Mediated G_B a b ↔ a = 1 ∧ b = 0 := by decide
-
-section FiniteCycleCertificates
-
--- Allow kernel reduction through the full list of bounded vertex sequences.
-set_option maxRecDepth 4096
-
--- The Case B constructive sequence.
-/-- The base passes the two-path rule and has no cycles of length at least two.
-The fresh return chord has source-maximum height one and adds no long simple cycle. -/
-theorem case_b_accretion : SatisfiesConstructiveAxiom2 G_B := by
-  have base : SatisfiesConstructiveAxiom2 G_B_base := by
-    apply SatisfiesConstructiveAxiom2.base
-    · exact certify_cycles (by decide)
-    · unfold AllSimple2PathsCompliant
-      decide
-  change SatisfiesConstructiveAxiom2 (insertChord G_B_base (2, 0) (creationHeight G_B_base 2))
-  exact .accrete base 0 1 2 (by decide) (by decide) (by decide) (certify_cycles (by decide))
-
--- Independence Case B.
-/-- The triangle with an isolated loop satisfies both geometry predicates and
-has acyclic mediated closure. The loop violates Axiom 1. -/
-theorem independence_case_b :
-    ¬ SatisfiesAxiom1 G_B ∧ SatisfiesStaticAxiom2 G_B ∧
-      SatisfiesConstructiveAxiom2 G_B ∧ SatisfiesAxiom3 G_B := by
-  refine ⟨?_, ⟨certify_cycles (by decide), ?_⟩, case_b_accretion,
-    axiom3_of_single_arrow (by decide) (fun a b => (case_b_mediated_relation a b).mp)⟩
-  · intro directed
-    exact (directed 3 3 (by decide)).1 rfl
-  · unfold AllSimple2PathsCompliant
-    decide
-
--- Consistency row of the independence matrix.
-/-- The zero-height directed initial tree satisfies the directed-link, static,
-constructive, and mediated-closure predicates simultaneously. -/
-theorem initial_tree_all_axioms :
-    SatisfiesAxiom1 initialTree ∧ SatisfiesStaticAxiom2 initialTree ∧
-      SatisfiesConstructiveAxiom2 initialTree ∧ SatisfiesAxiom3 initialTree := by
-  have noCycle : ∀ c, IsSimpleCycle initialTree c → 2 ≤ c.length → False :=
-    certify_cycles (by decide)
-  have puc : AllSimple2PathsCompliant initialTree := by
-    unfold AllSimple2PathsCompliant
-    decide
-  refine ⟨?_, ⟨fun c simple long => (noCycle c simple long).elim, puc⟩,
-    .base noCycle puc, axiom3_of_empty (uniform_no_mediated (height := 0) (by decide))⟩
-  unfold SatisfiesAxiom1
-  decide
-
-end FiniteCycleCertificates
-
--- Assembly of the graph-level independence witnesses.
-/-- Both directions of non-entailment hold on the same four-vertex universe with Axiom 3 imposed. -/
-theorem axioms_one_two_independent :
-    (∃ G : TimestampedGraph 4, SatisfiesAxiom1 G ∧ SatisfiesAxiom3 G ∧
-      ¬ SatisfiesStaticAxiom2 G ∧ ¬ SatisfiesConstructiveAxiom2 G) ∧
-    (∃ G : TimestampedGraph 4, ¬ SatisfiesAxiom1 G ∧ SatisfiesStaticAxiom2 G ∧
-      SatisfiesConstructiveAxiom2 G ∧ SatisfiesAxiom3 G) :=
-  ⟨⟨G_A, independence_case_a⟩, ⟨G_B, independence_case_b⟩⟩
-
--- The first raw proposal's output relation.
 /-- Adding the height-one return edge to the four-vertex path mediates only vertex 2 to vertex 0. -/
 private theorem proposal1_mediated_relation :
-    ∀ a b, Mediated (insertChord initialTree (3, 0) 1) a b ↔ a = 2 ∧ b = 0 := by decide
+    ∀ a b, FinMediated (insertFiniteChord initialTree (3, 0) 1) a b ↔ a = 2 ∧ b = 0 := by decide
 
 -- Raw proposal truth-table row one.
 /-- The malformed support fails geometry. The directed-link test and both causal tests pass. -/
@@ -3271,8 +3450,8 @@ theorem raw_proposal_1 (L : Nat) (minimum : 2 ≤ L) :
     outputAxiom1 (proposal1 L minimum) ∧ ¬ geometricAdmission (proposal1 L minimum) ∧
       boundedReverseOk (proposal1 L minimum) ∧ outputClosureOk (proposal1 L minimum) := by
   refine ⟨?_, ?_, ?_, ?_⟩
-  · change ∀ a b, (insertChord initialTree (3, 0) 1).edges (a, b) →
-      a ≠ b ∧ ¬ (insertChord initialTree (3, 0) 1).edges (b, a)
+  · change ∀ a b, (insertFiniteChord initialTree (3, 0) 1).edges (a, b) →
+      a ≠ b ∧ ¬ (insertFiniteChord initialTree (3, 0) 1).edges (b, a)
     decide
   · intro admission
     exact (by decide : ¬ initialTree.edges (1, 3)) admission.2.1.2.1
@@ -3286,7 +3465,7 @@ theorem raw_proposal_2 (L : Nat) (minimum : 2 ≤ L) :
     ¬ outputAxiom1 (proposal2 L minimum) ∧ geometricAdmission (proposal2 L minimum) ∧
       boundedReverseOk (proposal2 L minimum) ∧ outputClosureOk (proposal2 L minimum) := by
   refine ⟨independence_case_b.1, ?_, ?_, independence_case_b.2.2.2⟩
-  · change ThreeDistinct (0 : Fin 4) 1 2 ∧ IsCompliant2Path G_B_base 0 1 2 ∧
+  · change ThreeDistinct (0 : Fin 4) 1 2 ∧ FinitePUC G_B_base 0 1 2 ∧
       ¬ G_B_base.edges (2, 0)
     decide
   · rintro ⟨path, witness, _, _⟩
@@ -3299,35 +3478,112 @@ theorem raw_proposal_3 (L : Nat) (minimum : 2 ≤ L) :
     outputAxiom1 (proposal3 L minimum) ∧ geometricAdmission (proposal3 L minimum) ∧
       ¬ boundedReverseOk (proposal3 L minimum) ∧ ¬ outputClosureOk (proposal3 L minimum) := by
   refine ⟨?_, ?_, ?_, ?_⟩
-  · change ∀ a b, (insertChord butterflyOld (4, 0) 6).edges (a, b) →
-      a ≠ b ∧ ¬ (insertChord butterflyOld (4, 0) 6).edges (b, a)
+  · change ∀ a b, (insertFiniteChord butterflyOld (4, 0) 6).edges (a, b) →
+      a ≠ b ∧ ¬ (insertFiniteChord butterflyOld (4, 0) 6).edges (b, a)
     decide
-  · change ThreeDistinct (0 : Fin 5) 1 4 ∧ IsCompliant2Path butterflyOld 0 1 4 ∧
+  · change ThreeDistinct (0 : Fin 5) 1 4 ∧ FinitePUC butterflyOld 0 1 4 ∧
       ¬ butterflyOld.edges (4, 0)
     decide
   · intro guard
     apply guard
-    have witness : IsMediatedPath butterflyOld 0 4 [(0, 1), (1, 4)] := by decide
+    have witness : FinMediatedPath butterflyOld 0 4 [(0, 1), (1, 4)] := by decide
     have below : butterflyOld.height (1, 4) < 6 := by decide
     exact ⟨[(0, 1), (1, 4)], witness, minimum, (1, 4), rfl, below⟩
   · intro acyclic
-    let output := insertChord butterflyOld (4, 0) 6
-    have forward : IsMediatedPath output 0 2 [(0, 1), (1, 2)] := by decide
-    have backward : IsMediatedPath output 2 0 [(2, 3), (3, 1), (1, 4), (4, 0)] := by decide
-    exact acyclic 0 (.cons ⟨_, forward⟩ (.one ⟨_, backward⟩))
+    let output := insertFiniteChord butterflyOld (4, 0) 6
+    have forward : FinMediatedPath output 0 2 [(0, 1), (1, 2)] := by decide
+    have backward : FinMediatedPath output 2 0 [(2, 3), (3, 1), (1, 4), (4, 0)] := by decide
+    exact acyclic 0 (.prepend ⟨_, forward⟩ (.single ⟨_, backward⟩))
 
-#print axioms axioms_one_two_independent
-#print axioms initial_tree_all_axioms
-#print axioms raw_proposal_1
-#print axioms raw_proposal_2
-#print axioms raw_proposal_3
+end QBD.Ch02
 
-end AxiomIndependence
+#print axioms QBD.Ch02.raw_proposal_1
+#print axioms QBD.Ch02.raw_proposal_2
+#print axioms QBD.Ch02.raw_proposal_3
+#print axioms QBD.Ch02.geometric_admission_iff_axiom2
 ```
 
 **Verification Summary:**
 
-The machine-checked proofs exhibit finite separating countermodels establishing mutual independence of Axioms 1 and 2, confirm joint satisfiability on the zero-height initial tree, and certify all three truth-table rows of raw proposal independence for every horizon $L \ge 2$. Dynamical stability and physical realizability of the witness graphs remain outside this model-theoretic formalization. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the independence claims of **Independence of Axioms 1 and 2** <Ref id="2.5.1" label="§2.5.1" />.
+The machine-checked proofs verify three finite raw proposal witnesses demonstrating mutual independence of the local transition predicates and establish exact equivalence between geometric admission and the second axiom. Global causal filtering and dynamical selection weights remain outside this transition-level module. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the independence claims of **Raw Proposal Independence** <Ref id="2.5.4" label="§2.5.4" />.
+
+**In Plain English:**  
+Machine-checked Lean 4 proofs certify the discrete claims formalized in Section 2.5.4.4.
+
+---
+
+### 2.5.5 Proof: Independence of Axioms 1 and 2 {#2.5.5}
+
+:::tip[**Independence of Axioms 1 and 2 via Comparison of Opposite Truth Assignments**]
+:::
+
+**I. Failure of Geometric Entailment**
+
+$G_A$ satisfies Axioms 1 and 3 and fails both specified geometric predicates (**Independence Case A** <Ref id="2.5.2" label="§2.5.2" />).
+
+**II. Failure of Causal Entailment**
+
+The triangle and loop meet both geometric tests and have acyclic mediated closure, while the loop violates directed-link irreflexivity (**Independence Case B** <Ref id="2.5.3" label="§2.5.3" />).
+
+**III. Scope of the Predicate Tests**
+
+The two opposite assignments establish mutual non-entailment for each geometric predicate on the raw graph universe. Separate countermodels give the truth assignments on the raw proposal universe (**Raw Proposal Independence** <Ref id="2.5.4" label="§2.5.4" />).
+
+Q.E.D.
+
+**In Plain English:**  
+Section 2.5.5 formalizes the properties of the QBD proof regarding independence of axioms 1 and 2.
+
+---
+
+### 2.5.5.1 Type-Theoretic Validation via Lean 4 Core {#2.5.5.1}
+
+:::note[**Lean 4 Encoding of Independence of Axioms 1 and 2 via Modular Model Assembly**]
+:::
+
+Type-theoretic certification of the mutual logical independence established in **Independence of Axioms 1 and 2** <Ref id="2.5.1" label="§2.5.1" /> proceeds via the following verification strategy:
+
+1.  **Model:** The assembly module imports the certified Case A, Case B, and raw-proposal independence modules to package both graph-level and transition-level independence.
+2.  **Certified Claims:** The module certifies mutual independence of the first two axioms at the graph level together with full predicate independence on raw candidate transitions in **Independence of Axioms 1 and 2** <Ref id="2.5.5" label="§2.5.5" />.
+3.  **Scope Boundary:** Independence is established via explicit finite model-theoretic and transition-level witnesses. Dynamical selection probabilities and infinite-graph behavior remain outside this logical independence certificate.
+
+```lean
+import QBD.Ch02.L2_5_2_IndependenceCaseA
+import QBD.Ch02.L2_5_3_IndependenceCaseB
+import QBD.Ch02.L2_5_4_RawProposalIndependence
+
+namespace QBD.Ch02
+
+-- Assembly of the graph-level independence witnesses.
+/-- Both directions of non-entailment hold on the same four-vertex universe with Axiom 3 imposed. -/
+theorem axioms_one_two_independent :
+    (∃ G : FinTimestampedGraph 4, SatisfiesAxiom1 G ∧ SatisfiesAxiom3 G ∧
+      ¬ SatisfiesStaticAxiom2 G ∧ ¬ SatisfiesConstructiveAxiom2 G) ∧
+    (∃ G : FinTimestampedGraph 4, ¬ SatisfiesAxiom1 G ∧ SatisfiesStaticAxiom2 G ∧
+      SatisfiesConstructiveAxiom2 G ∧ SatisfiesAxiom3 G) :=
+  ⟨⟨G_A, independence_case_a⟩, ⟨G_B, independence_case_b⟩⟩
+
+/-- At each permitted cutoff, each raw test can fail on a proposal satisfying the other tests. -/
+theorem raw_proposal_tests_independent (L : Nat) (minimum : 2 ≤ L) :
+    (∃ p : RawProposal 4, p.L = L ∧ ¬ outputAxiom1 p ∧ geometricAdmission p ∧
+      boundedReverseOk p ∧ outputClosureOk p) ∧
+    (∃ p : RawProposal 4, p.L = L ∧ outputAxiom1 p ∧ ¬ geometricAdmission p ∧
+      boundedReverseOk p ∧ outputClosureOk p) ∧
+    (∃ p : RawProposal 5, p.L = L ∧ outputAxiom1 p ∧ geometricAdmission p ∧
+      ¬ boundedReverseOk p ∧ ¬ outputClosureOk p) :=
+  ⟨⟨proposal2 L minimum, rfl, raw_proposal_2 L minimum⟩,
+    ⟨proposal1 L minimum, rfl, raw_proposal_1 L minimum⟩,
+    ⟨proposal3 L minimum, rfl, raw_proposal_3 L minimum⟩⟩
+
+end QBD.Ch02
+
+#print axioms QBD.Ch02.axioms_one_two_independent
+#print axioms QBD.Ch02.raw_proposal_tests_independent
+```
+
+**Verification Summary:**
+
+The machine-checked proofs assemble the finite Case A, Case B, consistent-tree, and raw-proposal witnesses into closed theorems certifying both graph-level and transition-level independence of the first two axioms. Dynamical transition frequencies remain outside this model-theoretic assembly. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the independence claims of **Independence of Axioms 1 and 2** <Ref id="2.5.5" label="§2.5.5" />.
 
 **In Plain English:**  
 Section 2.5.5.1 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
@@ -3401,6 +3657,169 @@ Section 2.6.2.1 formalizes the properties of the QBD proof regarding effective i
 
 ---
 
+### 2.6.2.3 Type-Theoretic Validation via Lean 4 Core {#2.6.2.3}
+
+:::note[**Lean 4 Encoding of Effective Influence via Mediated Path Decomposition and Strict Joins**]
+:::
+
+Type-theoretic certification of the structural properties of mediated causal paths established in **Effective Influence** <Ref id="2.6.2" label="§2.6.2" /> proceeds via the following verification strategy:
+
+1.  **Model:** Timestamped directed graphs, simple directed edge paths of length at least two with strictly increasing heights, interior vertex splits, and strict join operations represent mediated effective influence.
+2.  **Certified Claims:** The module certifies irreflexivity of mediated paths, interior vertex splitting, indexed path splitting, and strict height-ordered path joins in **Effective Influence** <Ref id="2.6.2.1" label="§2.6.2.1" />.
+3.  **Scope Boundary:** The certificate establishes structural properties of mediated paths on arbitrary timestamped graphs. Acyclicity of the transitive closure requires additional global constraints.
+
+```lean
+import QBD.Ch02.FiniteModels
+
+namespace QBD.Ch02
+
+variable {n : Nat} {V : Type}
+
+theorem directed_split {E : Edge V → Prop} {a b : V} {p q : List (Edge V)}
+    (path : DirectedEdgePath E a b (p ++ q)) :
+    ∃ mid, DirectedEdgePath E a mid p ∧ DirectedEdgePath E mid b q := by
+  induction p generalizing a with
+  | nil => exact ⟨a, rfl, path⟩
+  | cons e rest ih =>
+    obtain ⟨mid, left, right⟩ := ih path.2.2
+    exact ⟨mid, ⟨path.1, path.2.1, left⟩, right⟩
+
+-- Membership and the endpoint of a directed walk.
+/-- The final vertex occurs in the vertex list, including in the targets if there is an edge. -/
+private theorem finish_mem {E : Edge V → Prop} {a b : V} {p : List (Edge V)}
+    (path : DirectedEdgePath E a b p) : b ∈ a :: p.map Prod.snd := by
+  induction p generalizing a with
+  | nil => exact List.mem_cons.mpr (Or.inl path.symm)
+  | cons e rest ih => exact List.mem_cons_of_mem _ (ih path.2.2)
+
+-- The endpoint is an edge target in a nonempty directed walk.
+/-- The last vertex of a nonempty walk belongs to the list of edge targets. -/
+private theorem finish_mem_targets {E : Edge V → Prop} {a b : V} {p : List (Edge V)}
+    (path : DirectedEdgePath E a b p) (nonempty : p ≠ []) : b ∈ p.map Prod.snd := by
+  cases p with
+  | nil => exact False.elim (nonempty rfl)
+  | cons e rest => exact finish_mem path.2.2
+
+-- Irreflexivity of effective influence.
+/-- The targets of a nonempty simple path cannot contain its starting vertex. -/
+theorem mediated_irreflexive (G : FinTimestampedGraph n) : ∀ u, ¬ FinMediated G u u := by
+  rintro u ⟨path, length, directed, _, simple⟩
+  exact (List.nodup_cons.mp simple).1
+    (finish_mem_targets directed (List.length_pos_iff.mp (by omega)))
+
+-- Interior splits of mediated witnesses.
+/-- Any decomposition into positive-length pieces yields simple increasing subpaths,
+with a strictly increasing comparison between the terminal and initial edges at the join. -/
+theorem mediated_interior_split {G : FinTimestampedGraph n} {a b : Fin n}
+    {left right : List (Edge (Fin n))} (leftNonempty : left ≠ []) (rightNonempty : right ≠ [])
+    (witness : FinMediatedPath G a b (left ++ right)) :
+    ∃ mid last first, DirectedEdgePath G.edges a mid left ∧ DirectedEdgePath G.edges mid b right ∧
+      IsSimple a left ∧ IsSimple mid right ∧
+      IsEdgePathMonotone G.height left ∧ IsEdgePathMonotone G.height right ∧
+      left.getLast? = some last ∧ right.head? = some first ∧ G.height last < G.height first := by
+  obtain ⟨_, directed, monotone, simple⟩ := witness
+  obtain ⟨mid, leftPath, rightPath⟩ := directed_split directed
+  have allDistinct : ((a :: left.map Prod.snd) ++ right.map Prod.snd).Nodup := by
+    simpa [IsSimple] using simple
+  obtain ⟨leftSimple, rightTargets, disjoint⟩ := List.nodup_append.mp allDistinct
+  have rightSimple : IsSimple mid right := List.nodup_cons.mpr
+    ⟨fun overlap => disjoint mid (List.mem_cons_of_mem _ (finish_mem_targets leftPath leftNonempty))
+      mid overlap rfl, rightTargets⟩
+  obtain ⟨leftMono, rightMono, across⟩ := List.pairwise_append.mp monotone
+  let last := left.getLast leftNonempty
+  let first := right.head rightNonempty
+  exact ⟨mid, last, first, leftPath, rightPath, leftSimple, rightSimple, leftMono, rightMono,
+    List.getLast?_eq_some_getLast leftNonempty, List.head?_eq_some_head rightNonempty,
+    across last (List.getLast_mem _) first (List.head_mem _)⟩
+
+-- Splitting at an arbitrary interior edge count.
+/-- Taking and dropping any positive number of edges less than the witness length
+gives the two nonempty simple increasing subpaths and the strict join comparison. -/
+theorem mediated_split_at {G : FinTimestampedGraph n} {a b : Fin n} {p : List (Edge (Fin n))}
+    (witness : FinMediatedPath G a b p) {j : Nat} (positive : 0 < j) (inside : j < p.length) :
+    let left := p.take j
+    let right := p.drop j
+    ∃ mid last first, left ≠ [] ∧ right ≠ [] ∧
+      DirectedEdgePath G.edges a mid left ∧ DirectedEdgePath G.edges mid b right ∧
+      IsSimple a left ∧ IsSimple mid right ∧
+      IsEdgePathMonotone G.height left ∧ IsEdgePathMonotone G.height right ∧
+      left.getLast? = some last ∧ right.head? = some first ∧ G.height last < G.height first := by
+  have left : p.take j ≠ [] := List.length_pos_iff.mp (by
+    rw [List.length_take]
+    omega)
+  have right : p.drop j ≠ [] := List.length_pos_iff.mp (by
+    rw [List.length_drop]
+    omega)
+  have splitWitness : FinMediatedPath G a b (p.take j ++ p.drop j) := by
+    rw [List.take_append_drop]
+    exact witness
+  obtain ⟨mid, last, first, properties⟩ := mediated_interior_split left right splitWitness
+  exact ⟨mid, last, first, left, right, properties⟩
+
+private theorem height_le_last {H : Edge V → Nat} {path : List (Edge V)} {last : Edge V}
+    (mono : IsEdgePathMonotone H path) (ending : path.getLast? = some last) :
+    ∀ e ∈ path, H e ≤ H last := by
+  obtain ⟨pre, rfl⟩ := List.getLast?_eq_some_iff.mp ending
+  intro e member
+  rcases List.mem_append.mp member with inside | lastOnly
+  · exact Nat.le_of_lt ((List.pairwise_append.mp mono).2.2 e inside last (by simp))
+  · simpa using (show H e ≤ H last from (List.mem_singleton.mp lastOnly).symm ▸ Nat.le_refl _)
+
+-- Monotonicity bounds every edge below by the initial height.
+/-- The initial height is a lower bound for every later edge's height. -/
+private theorem first_height_le {H : Edge V → Nat} {path : List (Edge V)} {first : Edge V}
+    (mono : IsEdgePathMonotone H path) (starting : path.head? = some first) :
+    ∀ e ∈ path, H first ≤ H e := by
+  cases path with
+  | nil => simp at starting
+  | cons e rest =>
+    have eq : e = first := by simpa using starting
+    subst e
+    exact List.forall_mem_cons.mpr ⟨Nat.le_refl _, fun next member =>
+      Nat.le_of_lt ((List.pairwise_cons.mp mono).1 next member)⟩
+
+-- Strict concatenation at a simple join.
+/-- Positive-length simple increasing paths join to a mediated witness when their
+only common vertex is the join and the heights strictly increase across it. -/
+theorem mediated_strict_join {G : FinTimestampedGraph n} {a mid b : Fin n}
+    {left right : List (Edge (Fin n))} {last first : Edge (Fin n)}
+    (leftPath : DirectedEdgePath G.edges a mid left) (rightPath : DirectedEdgePath G.edges mid b right)
+    (leftSimple : IsSimple a left) (rightSimple : IsSimple mid right)
+    (leftMono : IsEdgePathMonotone G.height left) (rightMono : IsEdgePathMonotone G.height right)
+    (common : ∀ z, z ∈ a :: left.map Prod.snd → z ∈ mid :: right.map Prod.snd → z = mid)
+    (ending : left.getLast? = some last) (starting : right.head? = some first)
+    (increases : G.height last < G.height first) :
+    FinMediatedPath G a b (left ++ right) := by
+  have leftLength := List.length_pos_iff.mpr (List.ne_nil_of_mem (List.mem_of_getLast? ending))
+  have rightLength := List.length_pos_iff.mpr (List.ne_nil_of_mem (List.mem_of_head? starting))
+  refine ⟨by simp only [List.length_append]; omega, DirectedEdgePath.append leftPath rightPath, ?_, ?_⟩
+  · exact List.pairwise_append.mpr ⟨leftMono, rightMono, fun e he f hf =>
+      Nat.lt_of_le_of_lt (height_le_last leftMono ending e he)
+        (Nat.lt_of_lt_of_le increases (first_height_le rightMono starting f hf))⟩
+  · have combined : ((a :: left.map Prod.snd) ++ right.map Prod.snd).Nodup :=
+      List.nodup_append.mpr ⟨leftSimple, (List.nodup_cons.mp rightSimple).2, fun z hz y hy eq => by
+        subst y
+        have join := common z hz (List.mem_cons_of_mem _ hy)
+        exact (List.nodup_cons.mp rightSimple).1 (join ▸ hy)⟩
+    simpa [IsSimple] using combined
+
+end QBD.Ch02
+
+#print axioms QBD.Ch02.mediated_irreflexive
+#print axioms QBD.Ch02.mediated_interior_split
+#print axioms QBD.Ch02.mediated_split_at
+#print axioms QBD.Ch02.mediated_strict_join
+```
+
+**Verification Summary:**
+
+The machine-checked proofs establish that mediated effective influence is irreflexive, decomposes cleanly at interior vertices and indices, and supports strict height-monotone joins. Global acyclicity of the transitive closure requires further constraints outside this path-structure module. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the path properties of **Effective Influence** <Ref id="2.6.2" label="§2.6.2" />.
+
+**In Plain English:**  
+Machine-checked Lean 4 proofs certify the discrete claims formalized in Section 2.6.2.3.
+
+---
+
 ### 2.6.3 Lemma: Strict Timestamps {#2.6.3}
 
 :::info[**Strict Timestamps via Strict and Weak Height Filtering**]
@@ -3440,6 +3859,97 @@ Q.E.D.
 
 **In Plain English:**  
 Section 2.6.3.1 formalizes the properties of the QBD proof regarding strict timestamps.
+
+---
+
+### 2.6.3.3 Type-Theoretic Validation via Lean 4 Core {#2.6.3.3}
+
+:::note[**Lean 4 Encoding of Strict Timestamps via Weak Mediation and Equal-Height Separation**]
+:::
+
+Type-theoretic certification of the strict-versus-weak timestamp mediation established in **Strict Timestamps** <Ref id="2.6.3" label="§2.6.3" /> proceeds via the following verification strategy:
+
+1.  **Model:** Timestamped directed graphs, strictly increasing versus non-decreasing edge-height path predicates, and an explicit equal-height finite counterexample represent the strictness requirement.
+2.  **Certified Claims:** The module certifies that strict timestamp mediation implies weak timestamp mediation and exhibits an explicit equal-height counterexample showing the converse fails in **Strict Timestamps** <Ref id="2.6.3.1" label="§2.6.3.1" />.
+3.  **Scope Boundary:** The separation applies to active snapshot edge-height labels. Chronological creation-occurrence ordering is tracked separately on the historical ledger.
+
+```lean
+import QBD.Ch02.L2_6_2_EffectiveInfluence
+
+namespace QBD.Ch02
+
+variable {n : Nat} {V : Type}
+
+-- A weak witness keeps the same endpoint, length, and simplicity conditions.
+def IsWeakMediatedPath (G : FinTimestampedGraph n) (a b : Fin n) (path : List (Edge (Fin n))) : Prop :=
+  2 ≤ path.length ∧ DirectedEdgePath G.edges a b path ∧
+    path.Pairwise (fun e f => G.height e ≤ G.height f) ∧ IsSimple a path
+
+-- Weak mediation uses nondecreasing heights.
+def MediatedWeak (G : FinTimestampedGraph n) (a b : Fin n) : Prop :=
+  ∃ path, IsWeakMediatedPath G a b path
+
+instance (G : FinTimestampedGraph n) (a b : Fin n) (p : List (Edge (Fin n))) :
+    Decidable (IsWeakMediatedPath G a b p) := by
+  unfold IsWeakMediatedPath
+  infer_instance
+
+instance (G : FinTimestampedGraph n) (a b : Fin n) : Decidable (MediatedWeak G a b) :=
+  decideSimplePaths a b (IsWeakMediatedPath G a b) (fun _ witness => witness.2.1)
+    (fun _ witness => witness.2.2.2)
+
+/-- Every strictly increasing simple witness also witnesses nondecreasing mediation. -/
+theorem mediated_implies_weak {G : FinTimestampedGraph n} {a b : Fin n}
+    (arrow : FinMediated G a b) : MediatedWeak G a b := by
+  obtain ⟨p, length, directed, mono, simple⟩ := arrow
+  exact ⟨p, length, directed, List.Pairwise.imp (fun lt => Nat.le_of_lt lt) mono, simple⟩
+
+-- The outward equal-height two-path.
+def equalHeightPath : FinTimestampedGraph 3 := graphFrom [((0, 1), 0), ((1, 2), 0)]
+
+-- Weak filtering is strictly weaker even when both closures are acyclic.
+/-- The only weak arrow is 0 to 2, while equal heights exclude every strict arrow. -/
+theorem strict_weak_timestamp_example :
+    (∀ a b, ¬ FinMediated equalHeightPath a b) ∧
+    (∀ a b, MediatedWeak equalHeightPath a b ↔ a = 0 ∧ b = 2) ∧
+    SatisfiesAxiom3 equalHeightPath ∧ (∀ a, ¬ Reachable (MediatedWeak equalHeightPath) a a) ∧
+    FinMediated equalHeightPath ≠ MediatedWeak equalHeightPath := by
+  have weak : ∀ a b, MediatedWeak equalHeightPath a b ↔ a = 0 ∧ b = 2 := by decide
+  have uniform (a b : Fin 3) : equalHeightPath.height (a, b) = 0 := by
+    have all : ∀ a b : Fin 3, equalHeightPath.height (a, b) = 0 := by decide
+    exact all a b
+  have empty (a b : Fin 3) : ¬ FinMediated equalHeightPath a b := by
+    rintro ⟨p, length, _, mono, _⟩
+    rcases p with _ | ⟨first, _ | ⟨second, rest⟩⟩
+    · simp at length
+    · simp at length
+    have comparison := (List.pairwise_cons.mp mono).1 second (by simp)
+    change equalHeightPath.height (first.1, first.2) <
+      equalHeightPath.height (second.1, second.2) at comparison
+    rw [uniform first.1 first.2, uniform second.1 second.2] at comparison
+    exact Nat.lt_irrefl _ comparison
+  refine ⟨empty, weak, ?_, ?_, ?_⟩
+  · exact axiom3_of_empty empty
+  · have increases {a b} (arrow : MediatedWeak equalHeightPath a b) : a.val < b.val := by
+      obtain ⟨rfl, rfl⟩ := (weak a b).mp arrow
+      decide
+    exact fun a loop => Nat.lt_irrefl _ (StrictCausalMonotonicity.onReachable (h := Fin.val) (fun _ _ step => increases step) loop)
+  · intro eq
+    have arrow := (weak 0 2).mpr ⟨rfl, rfl⟩
+    exact empty 0 2 (eq.symm ▸ arrow)
+
+end QBD.Ch02
+
+#print axioms QBD.Ch02.mediated_implies_weak
+#print axioms QBD.Ch02.strict_weak_timestamp_example
+```
+
+**Verification Summary:**
+
+The machine-checked proofs confirm that strictly increasing edge heights along a mediated path imply weak monotonicity, while an explicit equal-height finite graph witnesses that weak monotonicity does not entail strict causal mediation. Historical ledger ordering remains outside this snapshot-level check. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the separation claims of **Strict Timestamps** <Ref id="2.6.3" label="§2.6.3" />.
+
+**In Plain English:**  
+Machine-checked Lean 4 proofs certify the discrete claims formalized in Section 2.6.3.3.
 
 ---
 
@@ -3497,6 +4007,48 @@ Section 2.6.4.1 formalizes the properties of the QBD proof regarding failure of 
 
 ---
 
+### 2.6.4.3 Type-Theoretic Validation via Lean 4 Core {#2.6.4.3}
+
+:::note[**Lean 4 Encoding of Failure of Reflexivity via Square Closure Witness**]
+:::
+
+Type-theoretic certification of the reflexive closure counterexample established in **Failure of Reflexivity** <Ref id="2.6.4" label="§2.6.4" /> proceeds via the following verification strategy:
+
+1.  **Model:** A finite four-vertex timestamped square graph, mediated effective-influence witnesses, and the nonempty transitive closure relation represent reflexive causal closure.
+2.  **Certified Claims:** The module certifies that the mediated transitive closure on the four-vertex square graph contains a reflexive self-reachability pair in **Failure of Reflexivity** <Ref id="2.6.4.1" label="§2.6.4.1" />.
+3.  **Scope Boundary:** The counterexample demonstrates that local irreflexivity of mediated paths does not prevent reflexivity of the transitive closure. Global enforcement requires the third axiom.
+
+```lean
+import QBD.Ch02.L2_6_2_EffectiveInfluence
+
+namespace QBD.Ch02
+
+-- The increasing-height square from §2.6.4.
+def reflexivitySquare : FinTimestampedGraph 4 :=
+  graphFrom [((0, 1), 1), ((1, 2), 2), ((2, 3), 3), ((3, 0), 4)]
+
+/-- The two perimeter halves witness mutual influence although direct mediated self-pairs are impossible. -/
+theorem square_closure_reflexive :
+    (∀ x, ¬ FinMediated reflexivitySquare x x) ∧ FinMediated reflexivitySquare 0 2 ∧
+      FinMediated reflexivitySquare 2 0 ∧ Reachable (FinMediated reflexivitySquare) 0 0 := by
+  have forward : FinMediated reflexivitySquare 0 2 := ⟨[(0, 1), (1, 2)], by decide⟩
+  have back : FinMediated reflexivitySquare 2 0 := ⟨[(2, 3), (3, 0)], by decide⟩
+  exact ⟨mediated_irreflexive _, forward, back, .prepend forward (.single back)⟩
+
+end QBD.Ch02
+
+#print axioms QBD.Ch02.square_closure_reflexive
+```
+
+**Verification Summary:**
+
+The machine-checked proof exhibits a four-vertex timestamped square whose mediated effective-influence relation produces a reflexive pair in its nonempty transitive closure, proving that irreflexive mediation alone does not prevent causal loops. Global loop prevention remains outside this counterexample module. The Lean 4 kernel accepts the closed proof term using only standard axioms, certifying the counterexample of **Failure of Reflexivity** <Ref id="2.6.4" label="§2.6.4" />.
+
+**In Plain English:**  
+Machine-checked Lean 4 proofs certify the discrete claims formalized in Section 2.6.4.3.
+
+---
+
 ### 2.6.5 Lemma: Failure of Asymmetry {#2.6.5}
 
 :::info[**Mutual Influence from Increasing Spatial Arcs**]
@@ -3534,6 +4086,199 @@ Q.E.D.
 
 **In Plain English:**  
 Section 2.6.5.1 formalizes the properties of the QBD proof regarding failure of asymmetry.
+
+---
+
+### 2.6.5.4 Type-Theoretic Validation via Lean 4 Core {#2.6.5.4}
+
+:::note[**Lean 4 Encoding of Failure of Asymmetry via Increasing Perimeter Arcs**]
+:::
+
+Type-theoretic certification of the mutual mediation established in **Failure of Asymmetry** <Ref id="2.6.5" label="§2.6.5" /> proceeds via the following verification strategy:
+
+1.  **Model:** Finite timestamped bowtie graphs, strictly increasing perimeter arcs, and bidirectional mediated influence witnesses represent failure of asymmetry.
+2.  **Certified Claims:** The module certifies strictly increasing perimeter arcs in both directions and proves mutual effective mediation between distinct vertices in **Failure of Asymmetry** <Ref id="2.6.5.1" label="§2.6.5.1" />.
+3.  **Scope Boundary:** The witness shows that local edge asymmetry does not imply asymmetry of mediated effective influence. Global asymmetry requires the third axiom.
+
+```lean
+import QBD.Ch02.L2_6_2_EffectiveInfluence
+
+namespace QBD.Ch02
+
+-- Wrap an integer index onto the finite perimeter.
+def wrapVertex (L : Nat) (positive : 0 < L) (i : Nat) : Fin L :=
+  ⟨i % L, Nat.mod_lt _ positive⟩
+
+-- The perimeter carries heights 1,2 on its first arc and 1 through L-2 on its second.
+def timestampedPerimeter (L : Nat) (positive : 0 < L) : FinTimestampedGraph L :=
+  TimestampedGraph.ofOptionalHeights fun e =>
+    if e.2 = wrapVertex L positive (e.1.val + 1) then
+      some (if e.1.val < 2 then e.1.val + 1 else e.1.val - 1)
+    else none
+
+-- A contiguous segment of successor edges on the perimeter.
+def perimeterArc (L : Nat) (positive : 0 < L) (start length : Nat) : List (Edge (Fin L)) :=
+  (List.range' start length).map (fun i => (wrapVertex L positive i, wrapVertex L positive (i + 1)))
+
+-- The perimeter edge set is exactly the successor edges.
+/-- The height map is present exactly when the target is the source's cyclic successor. -/
+theorem perimeter_edge {L : Nat} (positive : 0 < L) (u v : Fin L) :
+    (timestampedPerimeter L positive).edges (u, v) ↔ v = wrapVertex L positive (u.val + 1) := by
+  simp [TimestampedGraph.edges, timestampedPerimeter, TimestampedGraph.ofOptionalHeights]
+
+-- Successor commutes with reduction modulo the perimeter length.
+/-- A step after wrapping is identical to wrapping after the step. -/
+theorem wrap_successor {L : Nat} (positive : 0 < L) (i : Nat) :
+    wrapVertex L positive (i + 1) = wrapVertex L positive ((wrapVertex L positive i).val + 1) :=
+  Fin.ext (Nat.mod_add_mod i L 1).symm
+
+-- A contiguous list of perimeter indices forms a directed path.
+/-- It starts at the wrapped first index and finishes at the wrapped index after the last edge. -/
+theorem perimeter_arc_directed {L : Nat} (positive : 0 < L) (start length : Nat) :
+    DirectedEdgePath (timestampedPerimeter L positive).edges (wrapVertex L positive start)
+      (wrapVertex L positive (start + length)) (perimeterArc L positive start length) := by
+  induction length generalizing start with
+  | zero => simp [perimeterArc, DirectedEdgePath]
+  | succ length ih =>
+    simp only [perimeterArc, List.range'_succ, List.map_cons]
+    refine ⟨(perimeter_edge positive _ _).mpr (wrap_successor positive start), rfl, ?_⟩
+    have endpoint : start + (length + 1) = start + 1 + length := by omega
+    rw [endpoint]
+    exact ih (start + 1)
+
+-- Perimeter vertices in a contiguous segment.
+/-- The initial vertex and all targets are the consecutive indices including both endpoints. -/
+theorem perimeter_arc_vertices {L : Nat} (positive : 0 < L) (start length : Nat) :
+    wrapVertex L positive start :: (perimeterArc L positive start length).map Prod.snd =
+      (List.range' start (length + 1)).map (wrapVertex L positive) := by
+  simp only [perimeterArc, List.map_map, List.range'_succ, List.map_cons]
+  congr 1
+  rw [List.range'_succ_left, List.map_map]
+  rfl
+
+-- Simplicity of a segment through at most one wrap.
+/-- Two increasing indices in the segment remain distinct after wrapping when
+the segment either stops short of the wrap or starts strictly after zero. -/
+theorem perimeter_arc_simple {L : Nat} (positive : 0 < L) {start length : Nat}
+    (bound : start + length ≤ L) (noRepeat : 0 < start ∨ start + length < L) :
+    IsSimple (wrapVertex L positive start) (perimeterArc L positive start length) := by
+  unfold IsSimple
+  rw [perimeter_arc_vertices]
+  apply List.pairwise_map.mpr
+  apply (List.pairwise_lt_range' (s := start) (n := length + 1)).imp_of_mem
+  intro i j hi hj lt eq
+  have lo := (List.mem_range'_1.mp hi).1
+  have high := (List.mem_range'_1.mp hj).2
+  have iLt : i < L := by omega
+  have vals : i % L = j % L := congrArg Fin.val eq
+  rw [Nat.mod_eq_of_lt iLt] at vals
+  by_cases jLt : j < L
+  · rw [Nat.mod_eq_of_lt jLt] at vals
+    omega
+  · have atWrap : j = L := by omega
+    subst j
+    simp at vals
+    omega
+
+-- Perimeter heights in the unwrapped source index range.
+/-- Each edge in either arc reads the height assigned to its natural-number source index. -/
+private theorem perimeter_arc_edge_height {L : Nat} (positive : 0 < L) {i : Nat} (inside : i < L) :
+    (timestampedPerimeter L positive).height (wrapVertex L positive i, wrapVertex L positive (i + 1)) =
+      (if i < 2 then i + 1 else i - 1) := by
+  change (if wrapVertex L positive (i + 1) = wrapVertex L positive ((wrapVertex L positive i).val + 1)
+    then some (if (wrapVertex L positive i).val < 2 then (wrapVertex L positive i).val + 1
+      else (wrapVertex L positive i).val - 1) else none).getD 0 = _
+  rw [ite_eq_left (wrap_successor positive i)]
+  simp [wrapVertex, Nat.mod_eq_of_lt inside]
+
+-- Strict increase along either side of the split.
+/-- An arc within one height range inherits strict increase from its unwrapped indices. -/
+private theorem perimeter_arc_mono {L : Nat} (positive : 0 < L) {start length : Nat}
+    (bound : start + length ≤ L) (side : start + length ≤ 2 ∨ 2 ≤ start) :
+    IsEdgePathMonotone (timestampedPerimeter L positive).height
+      (perimeterArc L positive start length) := by
+  unfold IsEdgePathMonotone perimeterArc
+  apply List.pairwise_map.mpr
+  apply (List.pairwise_lt_range' (s := start) (n := length)).imp_of_mem
+  intro i j hi hj lt
+  obtain ⟨iLo, iHi⟩ := List.mem_range'_1.mp hi
+  obtain ⟨jLo, jHi⟩ := List.mem_range'_1.mp hj
+  rw [perimeter_arc_edge_height positive (by omega : i < L),
+    perimeter_arc_edge_height positive (by omega : j < L)]
+  rcases side with before | after
+  · simp only [ite_eq_left (by omega : i < 2), ite_eq_left (by omega : j < 2)]
+    omega
+  · simp only [ite_eq_right (by omega : ¬ i < 2), ite_eq_right (by omega : ¬ j < 2)]
+    omega
+
+-- The two simple increasing arcs of every directed perimeter of length at least four.
+/-- The arcs have lengths two and L minus two. Vertex 1 is the sole interior
+vertex of the first arc and cannot occur in the interior of the return arc. -/
+theorem perimeter_increasing_arcs (L : Nat) (size : 4 ≤ L) :
+    let positive : 0 < L := by omega
+    let G := timestampedPerimeter L positive
+    let a := wrapVertex L positive 0
+    let b := wrapVertex L positive 2
+    let left := perimeterArc L positive 0 2
+    let right := perimeterArc L positive 2 (L - 2)
+    left.length = 2 ∧ right.length = L - 2 ∧
+    (∀ v, v ∈ (left.map Prod.snd).dropLast → v ∉ (right.map Prod.snd).dropLast) ∧
+    FinMediatedPath G a b left ∧ FinMediatedPath G b a right := by
+  dsimp only
+  have positive : 0 < L := by omega
+  have wrapEnd : wrapVertex L positive (2 + (L - 2)) = wrapVertex L positive 0 := by
+    have sum : 2 + (L - 2) = L := by omega
+    apply Fin.ext
+    simp [wrapVertex, sum]
+  refine ⟨by simp [perimeterArc], by simp [perimeterArc], ?_, ?_, ?_⟩
+  · intro v inside inRight
+    have eq : v = wrapVertex L positive 1 := by
+      simpa [perimeterArc, List.range'_succ] using inside
+    have inTargets := List.dropLast_subset _ inRight
+    simp only [perimeterArc, List.map_map, List.mem_map, Function.comp_apply] at inTargets
+    obtain ⟨i, hi, target⟩ := inTargets
+    obtain ⟨lower, upper⟩ := List.mem_range'_1.mp hi
+    have vals : (i + 1) % L = 1 % L := congrArg Fin.val (target.trans eq)
+    rw [Nat.mod_eq_of_lt (by omega : 1 < L)] at vals
+    by_cases beforeWrap : i + 1 < L
+    · rw [Nat.mod_eq_of_lt beforeWrap] at vals
+      omega
+    · have atWrap : i + 1 = L := by omega
+      rw [atWrap, Nat.mod_self] at vals
+      omega
+  · exact ⟨by simp [perimeterArc], perimeter_arc_directed positive 0 2,
+      perimeter_arc_mono positive (by omega) (Or.inl (by decide)),
+      perimeter_arc_simple positive (by omega) (Or.inr (by omega))⟩
+  · refine ⟨by simp [perimeterArc]; omega, ?_,
+      perimeter_arc_mono positive (by omega) (Or.inr (by decide)),
+      perimeter_arc_simple positive (by omega) (Or.inl (by decide))⟩
+    rw [← wrapEnd]
+    exact perimeter_arc_directed positive 2 (L - 2)
+
+-- Failure of asymmetry for an arbitrary perimeter.
+/-- The two increasing arcs witness both directions of mediated influence and a diagonal in its closure. -/
+theorem perimeter_mutual_mediation (L : Nat) (size : 4 ≤ L) :
+    let positive : 0 < L := by omega
+    let G := timestampedPerimeter L positive
+    let a := wrapVertex L positive 0
+    let b := wrapVertex L positive 2
+    a.val = 0 ∧ b.val = 2 ∧ FinMediated G a b ∧ FinMediated G b a ∧ Reachable (FinMediated G) a a := by
+  obtain ⟨_, _, _, left, right⟩ := perimeter_increasing_arcs L size
+  exact ⟨by simp [wrapVertex], Nat.mod_eq_of_lt (by omega),
+    ⟨_, left⟩, ⟨_, right⟩, .prepend ⟨_, left⟩ (.single ⟨_, right⟩)⟩
+
+end QBD.Ch02
+
+#print axioms QBD.Ch02.perimeter_increasing_arcs
+#print axioms QBD.Ch02.perimeter_mutual_mediation
+```
+
+**Verification Summary:**
+
+The machine-checked proofs construct strictly increasing perimeter arcs yielding mutual mediated influence between distinct vertices, proving that local link asymmetry fails to enforce asymmetry of mediated influence. Global enforcement mechanisms remain outside this counterexample module. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the counterexample of **Failure of Asymmetry** <Ref id="2.6.5" label="§2.6.5" />.
+
+**In Plain English:**  
+Machine-checked Lean 4 proofs certify the discrete claims formalized in Section 2.6.5.4.
 
 ---
 
@@ -3619,6 +4364,90 @@ Q.E.D.
 
 **In Plain English:**  
 Section 2.6.6.1 formalizes the properties of the QBD proof regarding causal acyclicity vs. spatial triangulation.
+
+---
+
+### 2.6.6.3 Type-Theoretic Validation via Lean 4 Core {#2.6.6.3}
+
+:::note[**Lean 4 Encoding of Causal Acyclicity vs. Spatial Triangulation via Event Dependency Separation**]
+:::
+
+Type-theoretic certification of the compatibility between acyclic causal dependencies and spatial triangles established in **Causal Acyclicity vs. Spatial Triangulation** <Ref id="2.6.6" label="§2.6.6" /> proceeds via the following verification strategy:
+
+1.  **Model:** Creation-occurrence dependency graphs with strictly increasing causal heights alongside an explicit active spatial three-cycle witness represent the two-tier separation between chronological history and spatial geometry.
+2.  **Certified Claims:** The module certifies acyclicity of the event dependency order and exhibits a finite spatial triangle witness that satisfies all three axioms simultaneously in **Causal Acyclicity vs. Spatial Triangulation** <Ref id="2.6.6.1" label="§2.6.6.1" />.
+3.  **Scope Boundary:** The witness demonstrates coexistence of spatial triangles with acyclic effective causality on a finite graph. Macroscopic triangulated manifolds remain outside this finite witness.
+
+```lean
+import QBD.Ch02.L2_6_2_EffectiveInfluence
+
+namespace QBD.Ch02
+
+variable {V : Type}
+
+/-- Every nonempty dependency chain remains inside the transitive strict order. -/
+theorem event_dependency_acyclic (prec D : V → V → Prop)
+    (transitive : ∀ {a b c}, prec a b → prec b c → prec a c)
+    (irreflexive : ∀ a, ¬ prec a a) (included : ∀ {a b}, D a b → prec a b) :
+    ∀ a, ¬ Reachable D a a := by
+  have order {a b} (chain : Reachable D a b) : prec a b := by
+    induction chain with
+    | single step => exact included step
+    | tail _ step ih => exact transitive ih (included step)
+  exact fun a chain => irreflexive a (order chain)
+
+-- The three spatial edges and their associated creation occurrences.
+def triangleSupport (occurrence : Fin 3) : Edge (Fin 3) :=
+  (occurrence, ⟨(occurrence.val + 1) % 3, by omega⟩)
+
+-- The creation height belongs to the occurrence, indexed separately from the spatial walk.
+def triangleEventHeight (occurrence : Fin 3) : Nat := occurrence.val + 1
+
+-- Event precedence is strict order by creation height.
+def triangleEventOrder (first second : Fin 3) : Prop :=
+  triangleEventHeight first < triangleEventHeight second
+
+-- The event dependencies use the first two successive creation pairs.
+def triangleEventDependency (first second : Fin 3) : Prop :=
+  (first = 0 ∧ second = 1) ∨ (first = 1 ∧ second = 2)
+
+-- The spatial snapshot for the creation-event example.
+def spatialTriangle : FinTimestampedGraph 3 := graphFrom [((0, 1), 1), ((1, 2), 2), ((2, 0), 3)]
+
+/-- The spatial triangle coexists with an acyclic order on its creation occurrences. -/
+theorem spatial_triangle_event_acyclic :
+    FinSimpleCycle spatialTriangle [0, 1, 2] ∧
+    (∀ e, spatialTriangle.height (triangleSupport e) = triangleEventHeight e) ∧
+    triangleEventOrder 0 1 ∧ triangleEventOrder 1 2 ∧ ¬ triangleEventOrder 2 0 ∧
+    (∀ a, ¬ Reachable triangleEventDependency a a) := by
+  refine ⟨by decide, by decide, ?_, ?_, ?_, ?_⟩
+  · change 1 < 2
+    decide
+  · change 2 < 3
+    decide
+  · change ¬ 3 < 1
+    decide
+  · apply event_dependency_acyclic triangleEventOrder triangleEventDependency
+    · exact fun h h' => Nat.lt_trans h h'
+    · exact fun a => Nat.lt_irrefl (triangleEventHeight a)
+    · rintro a b (⟨rfl, rfl⟩ | ⟨rfl, rfl⟩)
+      · change 1 < 2
+        decide
+      · change 2 < 3
+        decide
+
+end QBD.Ch02
+
+#print axioms QBD.Ch02.event_dependency_acyclic
+#print axioms QBD.Ch02.spatial_triangle_event_acyclic
+```
+
+**Verification Summary:**
+
+The machine-checked proofs establish that strictly increasing event dependencies remain acyclic while an explicit spatial three-cycle satisfies directed-link rules, geometric constructibility, and acyclic effective causality simultaneously. Continuum manifold assembly remains outside this finite witness module. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the coexistence claims of **Causal Acyclicity vs. Spatial Triangulation** <Ref id="2.6.6" label="§2.6.6" />.
+
+**In Plain English:**  
+Machine-checked Lean 4 proofs certify the discrete claims formalized in Section 2.6.6.3.
 
 ---
 
@@ -3829,6 +4658,433 @@ Section 2.6.7.1 formalizes the properties of the QBD proof regarding least const
 
 ---
 
+### 2.6.7.3 Type-Theoretic Validation via Lean 4 Core {#2.6.7.3}
+
+:::note[**Lean 4 Encoding of Least Constructive Countermodel via Exhaustive Small-Vertex Lower Bounds**]
+:::
+
+Type-theoretic certification of the minimal vertex count for constructive violation established in **Least Constructive Countermodel** <Ref id="2.6.7" label="§2.6.7" /> proceeds via the following verification strategy:
+
+1.  **Model:** Exhaustive finite timestamped graphs on three and four vertices, single-step geometric accretion, and a four-vertex constructive countermodel represent the minimality threshold.
+2.  **Certified Claims:** The module certifies that all three-vertex Axiom-1 graphs and four-vertex static graphs are acyclic under mediated influence, while an explicit four-vertex constructive countermodel attains the exact minimum in **Least Constructive Countermodel** <Ref id="2.6.7.1" label="§2.6.7.1" />.
+3.  **Scope Boundary:** Minimality is established with respect to vertex count for constructive accretion under the local axioms. Static countermodels without constructive accretion are treated in the next module.
+
+```lean
+import QBD.Ch02.L2_6_2_EffectiveInfluence
+
+namespace QBD.Ch02
+
+variable {n : Nat} {V : Type}
+
+-- The three directed edges of one triangle.
+def TriangleEdge (a b c : V) (e : Edge V) : Prop :=
+  e = (a, b) ∨ e = (b, c) ∨ e = (c, a)
+
+-- A directed triangle has all three cyclic edges active.
+def Triangle (G : FinTimestampedGraph n) (a b c : Fin n) : Prop :=
+  G.edges (a, b) ∧ G.edges (b, c) ∧ G.edges (c, a)
+
+-- Mediation restricted to a specified set of edges keeps the original heights.
+def MediatedOn (G : FinTimestampedGraph n) (allowed : Edge (Fin n) → Prop) (a b : Fin n) : Prop :=
+  ∃ p, FinMediatedPath G a b p ∧ ∀ e ∈ p, allowed e
+
+-- A simple suffix beginning at a visited vertex.
+/-- Dropping a prefix to a visited vertex leaves a simple path to the original endpoint. -/
+private theorem simple_suffix {E : Edge V → Prop} {a b v : V} {p : List (Edge V)}
+    (directed : DirectedEdgePath E a b p) (simple : IsSimple a p)
+    (visited : v ∈ a :: p.map Prod.snd) :
+    ∃ suffix, DirectedEdgePath E v b suffix ∧ IsSimple v suffix := by
+  induction p generalizing a with
+  | nil =>
+    have eq : v = a := by simpa using visited
+    exact ⟨[], eq.trans directed, by simp [IsSimple]⟩
+  | cons e rest ih =>
+    rcases List.mem_cons.mp visited with rfl | later
+    · exact ⟨e :: rest, directed, simple⟩
+    · exact ih directed.2.2 (List.nodup_cons.mp simple).2 later
+
+-- Loop erasure for the spatial return walk.
+/-- Erase the tail first, then either retain the initial edge or erase through
+the next visit to the initial vertex. Endpoints stay fixed. -/
+private theorem simple_walk {E : Edge V → Prop} {a b : V} {p : List (Edge V)}
+    (directed : DirectedEdgePath E a b p) :
+    ∃ simple, DirectedEdgePath E a b simple ∧ IsSimple a simple := by
+  classical
+  induction p generalizing a with
+  | nil => exact ⟨[], directed, by simp [IsSimple]⟩
+  | cons e rest ih =>
+    obtain ⟨tail, connects, noRepeat⟩ := ih directed.2.2
+    by_cases repeated : a ∈ e.2 :: tail.map Prod.snd
+    · exact simple_suffix connects noRepeat repeated
+    · exact ⟨e :: tail, ⟨directed.1, directed.2.1, connects⟩,
+        List.nodup_cons.mpr ⟨repeated, noRepeat⟩⟩
+
+-- A closed spatial walk supplies a simple cycle through each of its edges.
+/-- Rotate the closed walk around a chosen edge, erase loops in its return walk,
+and then prepend that edge to the simple return path. -/
+private theorem cycle_through_edge {G : FinTimestampedGraph n} (ax : SatisfiesAxiom1 G)
+    {a : Fin n} {p : List (Edge (Fin n))} (walk : DirectedEdgePath G.edges a a p)
+    {e : Edge (Fin n)} (member : e ∈ p) :
+    ∃ c, FinSimpleCycle G c ∧ 2 ≤ c.length ∧ e ∈ cycleEdges c := by
+  obtain ⟨pre, tail, rfl⟩ := List.append_of_mem member
+  obtain ⟨mid, before, present, source, after⟩ := directed_split walk
+  have returnWalk : DirectedEdgePath G.edges e.2 e.1 (tail ++ pre) :=
+    DirectedEdgePath.append after (source.symm ▸ before)
+  obtain ⟨path, returns, simple⟩ := simple_walk returnWalk
+  have nonempty : path ≠ [] := by
+    intro empty
+    subst path
+    exact (ax _ _ present).1 returns.symm
+  obtain ⟨endEdge, endpoint⟩ : ∃ endEdge, path.getLast? = some endEdge :=
+    ⟨path.getLast nonempty, List.getLast?_eq_some_getLast nonempty⟩
+  obtain ⟨rest, rfl⟩ := List.getLast?_eq_some_iff.mp endpoint
+  obtain ⟨_, _, ending⟩ := directed_split returns
+  have lastTarget : endEdge.2 = e.1 := ending.2.2
+  let c := e.1 :: e.2 :: rest.map Prod.snd
+  have cSimple : c.Nodup := by
+    have rotated : ((e.2 :: rest.map Prod.snd) ++ [e.1]).Nodup := by
+      simpa [IsSimple, lastTarget] using simple
+    obtain ⟨front, _, disjoint⟩ := List.nodup_append.mp rotated
+    exact List.nodup_cons.mpr ⟨fun he => disjoint e.1 he e.1 (by simp) rfl, front⟩
+  have rebuild := DirectedEdgePath.edgesFrom_rebuild returns
+  have edgeList : cycleEdges c = e :: (rest ++ [endEdge]) := by
+    simp only [List.map_append, List.map_cons, List.map_nil, lastTarget] at rebuild
+    change (e.1, e.2) :: edgesFrom e.2 (rest.map Prod.snd ++ [e.1]) = _
+    rw [rebuild]
+  have edgesPresent {start finish : Fin n} {q : List (Edge (Fin n))}
+      (directed : DirectedEdgePath G.edges start finish q) : ∀ f ∈ q, G.edges f := by
+    induction q generalizing start with
+    | nil => simp
+    | cons f rest ih => exact List.forall_mem_cons.mpr ⟨directed.1, ih directed.2.2⟩
+  refine ⟨c, ⟨by simp [c], cSimple, ?_⟩, by simp [c], ?_⟩
+  · rw [edgeList]
+    exact List.forall_mem_cons.mpr ⟨present, edgesPresent returns⟩
+  · rw [edgeList]
+    simp
+
+-- Axiom 1 excludes a two-vertex spatial cycle.
+/-- Any simple cycle with at least two vertices therefore has at least three vertices. -/
+private theorem cycle_length_ge_three {G : FinTimestampedGraph n} (ax : SatisfiesAxiom1 G)
+    {c : List (Fin n)} (simple : FinSimpleCycle G c) (length : 2 ≤ c.length) :
+    3 ≤ c.length := by
+  rcases c with _ | ⟨a, _ | ⟨b, _ | ⟨d, rest⟩⟩⟩
+  · simp at length
+  · simp at length
+  · have ab : G.edges (a, b) := simple.2.2 _ (by simp [cycleEdges, edgesFrom])
+    have ba : G.edges (b, a) := simple.2.2 _ (by simp [cycleEdges, edgesFrom])
+    exact False.elim ((ax _ _ ab).2 ba)
+  · simp
+
+-- A simple three-cycle presents a directed triangle.
+/-- Every edge of a three-vertex simple cycle is one of its three cyclic edges. -/
+private theorem triangle_of_cycle {G : FinTimestampedGraph n} {c : List (Fin n)}
+    (simple : FinSimpleCycle G c) (length : c.length = 3) :
+    ∃ a b d, Triangle G a b d ∧ ∀ e ∈ cycleEdges c, TriangleEdge a b d e := by
+  rcases c with _ | ⟨a, _ | ⟨b, _ | ⟨d, _ | ⟨z, rest⟩⟩⟩⟩
+  · simp at length
+  · simp at length
+  · simp at length
+  · refine ⟨a, b, d, ⟨simple.2.2 _ (by simp [cycleEdges, edgesFrom]),
+      simple.2.2 _ (by simp [cycleEdges, edgesFrom]),
+      simple.2.2 _ (by simp [cycleEdges, edgesFrom])⟩, ?_⟩
+    simp [TriangleEdge, cycleEdges, edgesFrom]
+  · simp at length
+
+-- Expanding a mediated chain retains all the individual witnesses.
+/-- A nonempty closure chain expands to a nonempty spatial walk. Any restriction
+containing all walk edges retains the same chain of mediated witnesses. -/
+private theorem expand_chain {G : FinTimestampedGraph n} {a b : Fin n}
+    (chain : Reachable (FinMediated G) a b) :
+    ∃ p, p ≠ [] ∧ DirectedEdgePath G.edges a b p ∧
+      ∀ allowed, (∀ e ∈ p, allowed e) → Reachable (MediatedOn G allowed) a b := by
+  induction chain with
+  | single step =>
+    obtain ⟨p, witness⟩ := step
+    have length := witness.1
+    exact ⟨p, List.length_pos_iff.mp (by omega), witness.2.1,
+      fun allowed includeAll => .single ⟨p, witness, includeAll⟩⟩
+  | tail _ last ih =>
+    obtain ⟨p, nonempty, directed, remaining⟩ := ih
+    obtain ⟨q, witness⟩ := last
+    exact ⟨p ++ q, by simp [nonempty], directed.append witness.2.1,
+      fun allowed includeAll => .tail
+        (remaining allowed (fun e he => includeAll e (List.mem_append_left q he)))
+        ⟨q, witness, fun e he => includeAll e (List.mem_append_right p he)⟩⟩
+
+-- Triangle vertices are distinct under Axiom 1.
+/-- Distinctness follows from the presence of all three cyclic directed edges. -/
+private theorem triangle_distinct {G : FinTimestampedGraph n} {a b c : Fin n}
+    (ax : SatisfiesAxiom1 G) (triangle : Triangle G a b c) : ThreeDistinct a b c :=
+  ⟨(ax _ _ triangle.1).1, (ax _ _ triangle.2.2).1.symm, (ax _ _ triangle.2.1).1⟩
+
+-- The orientation on any pair of triangle vertices is forced.
+/-- Axiom 1 rules out the reverse of every triangle edge as well as each loop. -/
+private theorem edge_inside_triangle {G : FinTimestampedGraph n} {a b c x y : Fin n}
+    (ax : SatisfiesAxiom1 G) (triangle : Triangle G a b c)
+    (hx : x ∈ [a, b, c]) (hy : y ∈ [a, b, c]) (edge : G.edges (x, y)) :
+    TriangleEdge a b c (x, y) := by
+  have noBA := (ax _ _ triangle.1).2
+  have noCB := (ax _ _ triangle.2.1).2
+  have noAC := (ax _ _ triangle.2.2).2
+  have ne := (ax _ _ edge).1
+  simp only [List.mem_cons, List.not_mem_nil, or_false] at hx hy
+  rcases hx with rfl | rfl | rfl <;> rcases hy with rfl | rfl | rfl <;>
+    simp_all [TriangleEdge]
+
+-- Re-index a triangle from any chosen cyclic edge.
+/-- A cyclic rotation preserves all three edge memberships and fixes the chosen edge as first. -/
+private theorem rotate_triangle {G : FinTimestampedGraph n} {a b c x y : Fin n}
+    (triangle : Triangle G a b c) (chosen : TriangleEdge a b c (x, y)) :
+    ∃ z, Triangle G x y z ∧ ∀ e, TriangleEdge a b c e ↔ TriangleEdge x y z e := by
+  rcases chosen with eq | eq | eq <;> obtain ⟨rfl, rfl⟩ := Prod.mk.inj eq
+  · exact ⟨c, triangle, fun _ => Iff.rfl⟩
+  · exact ⟨a, ⟨triangle.2.1, triangle.2.2, triangle.1⟩, fun e => by
+      simp only [TriangleEdge]; exact or_comm.trans or_assoc⟩
+  · exact ⟨b, ⟨triangle.2.2, triangle.1, triangle.2.1⟩, fun e => by
+      simp only [TriangleEdge]; exact or_assoc.symm.trans or_comm⟩
+
+-- Two triangles with a common oriented edge have identical third vertices under PUC.
+/-- The return two-path across the shared edge must have the same middle vertex. -/
+private theorem shared_triangle_identical {G : FinTimestampedGraph n}
+    {a b c x y z : Fin n} (ax : SatisfiesAxiom1 G) (puc : AllSimple2PathsCompliant G)
+    (first : Triangle G a b c) (second : Triangle G x y z)
+    {edge : Edge (Fin n)} (inFirst : TriangleEdge a b c edge) (inSecond : TriangleEdge x y z edge) :
+    ∀ e, TriangleEdge x y z e → TriangleEdge a b c e := by
+  obtain ⟨u, v⟩ := edge
+  obtain ⟨m, rotatedFirst, eqFirst⟩ := rotate_triangle first inFirst
+  obtain ⟨k, rotatedSecond, eqSecond⟩ := rotate_triangle second inSecond
+  obtain ⟨uv, um, vm⟩ := triangle_distinct ax rotatedFirst
+  have compliant := puc v m u ⟨vm, uv.symm, um.symm⟩ rotatedFirst.2.1 rotatedFirst.2.2
+  have same := compliant.2.2.2 k ⟨rotatedSecond.2.1, rotatedSecond.2.2⟩
+  subst k
+  exact fun e he => (eqFirst e).mpr ((eqSecond e).mp he)
+
+-- On at most four vertices, two triangle vertex sets share an unordered pair.
+/-- There is room for at most one vertex outside a fixed triangle, so another
+triangle shares two vertices. Axiom 1 then fixes the same orientation in both. -/
+private theorem triangles_share_edge {G : FinTimestampedGraph n} (size : n ≤ 4)
+    (ax : SatisfiesAxiom1 G) {a b c x y z : Fin n} (first : Triangle G a b c)
+    (second : Triangle G x y z) :
+    ∃ e, TriangleEdge a b c e ∧ TriangleEdge x y z e := by
+  obtain ⟨ab, ac, bc⟩ := triangle_distinct ax first
+  obtain ⟨xy, xz, yz⟩ := triangle_distinct ax second
+  have oneOutside (s t : Fin n) (hs : s ∉ [a, b, c]) (ht : t ∉ [a, b, c])
+      (ne : s ≠ t) : False := by
+    have distinct : ([s, t, a, b, c] : List (Fin n)).Nodup := by
+      simp [hs, ht, ne, ab, ac, bc]
+    have bound := nodup_fin_length distinct
+    simp at bound
+    omega
+  by_cases hx : x ∈ [a, b, c]
+  · by_cases hy : y ∈ [a, b, c]
+    · exact ⟨(x, y), edge_inside_triangle ax first hx hy second.1, Or.inl rfl⟩
+    · have hz : z ∈ [a, b, c] := Decidable.byContradiction (fun hz => oneOutside y z hy hz yz)
+      exact ⟨(z, x), edge_inside_triangle ax first hz hx second.2.2, Or.inr (Or.inr rfl)⟩
+  · have hy : y ∈ [a, b, c] := Decidable.byContradiction (fun hy => oneOutside x y hx hy xy)
+    have hz : z ∈ [a, b, c] := Decidable.byContradiction (fun hz => oneOutside x z hx hz xz)
+    exact ⟨(y, z), edge_inside_triangle ax first hy hz second.2.1, Or.inr (Or.inl rfl)⟩
+
+-- Complete classification of mediated arrows restricted to a triangle.
+/-- A simple mediated path inside a triangle has exactly two edges, so each
+candidate arrow is determined by its start and the corresponding height comparison. -/
+private theorem triangle_mediated_cases {G : FinTimestampedGraph n} {a b c x y : Fin n}
+    (distinct : ThreeDistinct a b c) (arrow : MediatedOn G (TriangleEdge a b c) x y) :
+    (x = a ∧ y = c ∧ G.height (a, b) < G.height (b, c)) ∨
+    (x = b ∧ y = a ∧ G.height (b, c) < G.height (c, a)) ∨
+    (x = c ∧ y = b ∧ G.height (c, a) < G.height (a, b)) := by
+  obtain ⟨p, ⟨length, directed, mono, simple⟩, restricted⟩ := arrow
+  have supported (e : Edge (Fin n)) (member : e ∈ p) :
+      e.1 ∈ [a, b, c] ∧ e.2 ∈ [a, b, c] := by
+    rcases restricted e member with rfl | rfl | rfl <;> simp
+  rcases p with _ | ⟨e, _ | ⟨f, rest⟩⟩
+  · simp at length
+  · simp at length
+  have contained : (x :: (e :: f :: rest).map Prod.snd) ⊆ [a, b, c] := by
+    intro v member
+    rcases List.mem_cons.mp member with rfl | target
+    · exact directed.2.1 ▸ (supported e (by simp)).1
+    · obtain ⟨edge, he, rfl⟩ := List.mem_map.mp target
+      exact (supported edge he).2
+  have bound := simple.length_le_of_subset contained
+  have empty : rest = [] := List.length_eq_zero_iff.mp (by
+    change (x :: (e :: f :: rest).map Prod.snd).length ≤ [a, b, c].length at bound
+    simp only [List.length_cons, List.length_map, List.length_nil] at bound
+    omega)
+  subst rest
+  obtain ⟨_, source, _, join, finish⟩ := directed
+  change f.2 = y at finish
+  have compare := (List.pairwise_cons.mp mono).1 f (by simp)
+  have first := restricted e (by simp)
+  have second := restricted f (by simp)
+  obtain ⟨ab, ac, bc⟩ := distinct
+  rcases first with rfl | rfl | rfl <;> rcases second with rfl | rfl | rfl <;> simp_all
+
+-- Two consecutive arrows on distinct vertices have acyclic closure.
+/-- Assign ranks zero, one, and two along the two allowed directed steps. -/
+private theorem two_arrows_acyclic {R : Fin n → Fin n → Prop} {s m t : Fin n}
+    (distinct : ThreeDistinct s m t)
+    (included : ∀ {a b}, R a b → (a = s ∧ b = m) ∨ (a = m ∧ b = t)) :
+    ∀ x, ¬ Reachable R x x := by
+  let rank (v : Fin n) : Nat := if v = s then 0 else if v = m then 1 else 2
+  have up {a b} (edge : R a b) : rank a < rank b := by
+    obtain ⟨sm, st, mt⟩ := distinct
+    rcases included edge with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
+    · simp [rank, sm.symm]
+    · simp [rank, sm.symm, st.symm, mt.symm]
+  exact fun x loop => Nat.lt_irrefl _ (StrictCausalMonotonicity.onReachable (h := rank) (fun _ _ step => up step) loop)
+
+-- A triangle's mediated closure is acyclic for all heights.
+/-- The three possible comparisons cannot all hold around a triangle. The two
+remaining arrows form at most a directed chain, which has acyclic closure. -/
+theorem triangle_mediated_acyclic (G : FinTimestampedGraph n) (a b c : Fin n)
+    (distinct : ThreeDistinct a b c) : ∀ x, ¬ Reachable (MediatedOn G (TriangleEdge a b c)) x x := by
+  obtain ⟨ab, ac, bc⟩ := distinct
+  by_cases first : G.height (a, b) < G.height (b, c)
+  · by_cases second : G.height (b, c) < G.height (c, a)
+    · apply two_arrows_acyclic (s := b) (m := a) (t := c) ⟨ab.symm, bc, ac⟩
+      intro x y arrow
+      rcases triangle_mediated_cases ⟨ab, ac, bc⟩ arrow with p | q | r
+      · exact Or.inr ⟨p.1, p.2.1⟩
+      · exact Or.inl ⟨q.1, q.2.1⟩
+      · exact False.elim (Nat.lt_irrefl _ (Nat.lt_trans first (Nat.lt_trans second r.2.2)))
+    · apply two_arrows_acyclic (s := a) (m := c) (t := b) ⟨ac, ab, bc.symm⟩
+      intro x y arrow
+      rcases triangle_mediated_cases ⟨ab, ac, bc⟩ arrow with p | q | r
+      · exact Or.inl ⟨p.1, p.2.1⟩
+      · exact False.elim (second q.2.2)
+      · exact Or.inr ⟨r.1, r.2.1⟩
+  · apply two_arrows_acyclic (s := c) (m := b) (t := a) ⟨bc.symm, ac.symm, ab.symm⟩
+    intro x y arrow
+    rcases triangle_mediated_cases ⟨ab, ac, bc⟩ arrow with p | q | r
+    · exact False.elim (first p.2.2)
+    · exact Or.inr ⟨q.1, q.2.1⟩
+    · exact Or.inl ⟨r.1, r.2.1⟩
+
+-- Localization of a closed mediated chain to the unique directed triangle.
+/-- Every edge of the expanded walk is on a simple cycle. If each such cycle is
+a triangle and all triangles have the same edges, the whole chain lives there. -/
+private theorem acyclic_of_unique_triangle {G : FinTimestampedGraph n} (ax : SatisfiesAxiom1 G)
+    (onlyTriangles : ∀ c, FinSimpleCycle G c → 2 ≤ c.length → c.length = 3)
+    (unique : ∀ {a b c x y z}, Triangle G a b c → Triangle G x y z →
+      ∀ e, TriangleEdge x y z e → TriangleEdge a b c e) :
+    ∀ u, ¬ Reachable (FinMediated G) u u := by
+  intro u loop
+  obtain ⟨p, nonempty, directed, keep⟩ := expand_chain loop
+  have onTriangle (e : Edge (Fin n)) (member : e ∈ p) :
+      ∃ a b c, Triangle G a b c ∧ TriangleEdge a b c e := by
+    obtain ⟨cycle, simple, length, through⟩ := cycle_through_edge ax directed member
+    obtain ⟨a, b, c, triangle, edges⟩ := triangle_of_cycle simple (onlyTriangles _ simple length)
+    exact ⟨a, b, c, triangle, edges e through⟩
+  obtain ⟨e, member⟩ := List.exists_mem_of_ne_nil _ nonempty
+  obtain ⟨a, b, c, triangle, _⟩ := onTriangle e member
+  apply triangle_mediated_acyclic G a b c (triangle_distinct ax triangle) u
+  apply keep
+  intro f hf
+  obtain ⟨x, y, z, another, inside⟩ := onTriangle f hf
+  exact unique triangle another f inside
+
+-- Lower bound for the constructive countermodel.
+/-- On at most three vertices every possible spatial cycle is a triangle.
+Its vertices exhaust the graph, and Axiom 1 fixes the orientation of all its edges. -/
+theorem three_vertex_axiom1_acyclic {G : FinTimestampedGraph n} (size : n ≤ 3)
+    (ax : SatisfiesAxiom1 G) : SatisfiesAxiom3 G := by
+  apply acyclic_of_unique_triangle ax
+  · intro c active length
+    have lower := cycle_length_ge_three ax active length
+    have upper := nodup_fin_length active.2.1
+    omega
+  · intro a b c x y z triangle other edge inside
+    obtain ⟨ab, ac, bc⟩ := triangle_distinct ax triangle
+    have covers (v : Fin n) : v ∈ [a, b, c] := by
+      by_cases present : v ∈ [a, b, c]
+      · exact present
+      · have tooMany : ([v, a, b, c] : List (Fin n)).Nodup := by simp [present, ab, ac, bc]
+        have bound := nodup_fin_length tooMany
+        simp at bound
+        omega
+    rcases inside with rfl | rfl | rfl
+    · exact edge_inside_triangle ax triangle (covers x) (covers y) other.1
+    · exact edge_inside_triangle ax triangle (covers y) (covers z) other.2.1
+    · exact edge_inside_triangle ax triangle (covers z) (covers x) other.2.2
+
+-- Lower bound for the static countermodel.
+/-- On at most four vertices static PUC forces any two directed triangles
+sharing an edge to coincide, leaving every closed mediated walk inside one triangle. -/
+theorem four_vertex_static_acyclic {G : FinTimestampedGraph n} (size : n ≤ 4)
+    (ax : SatisfiesAxiom1 G) (static : SatisfiesStaticAxiom2 G) : SatisfiesAxiom3 G := by
+  apply acyclic_of_unique_triangle ax static.1
+  intro a b c x y z first second
+  obtain ⟨e, inFirst, inSecond⟩ := triangles_share_edge size ax first second
+  exact shared_triangle_identical ax static.2 first second inFirst inSecond
+
+-- The four-vertex base uses labels A, B, C, D in that order.
+def constructiveBase : FinTimestampedGraph 4 := graphFrom [((2, 0), 1), ((0, 1), 2), ((1, 3), 4)]
+
+-- Add B to C at the constructor height three.
+def constructiveFirst : FinTimestampedGraph 4 := insertFiniteChord constructiveBase (1, 2) 3
+
+-- Add D to A at the constructor height five.
+def constructiveCountermodel : FinTimestampedGraph 4 := insertFiniteChord constructiveFirst (3, 0) 5
+
+-- Allow reduction through the finite lists in the cycle certificates.
+set_option maxRecDepth 4096
+
+-- Exact two-step constructive history on four vertices.
+/-- Both specified support paths pass PUC in their own snapshot, and the two
+constructor heights are three and five. No step adds a long simple cycle. -/
+theorem constructive_four_accretion : SatisfiesConstructiveAxiom2 constructiveCountermodel := by
+  have base : SatisfiesConstructiveAxiom2 constructiveBase := by
+    refine .base (certify_cycles (by decide)) ?_
+    unfold AllSimple2PathsCompliant
+    decide
+  have afterFirst : SatisfiesConstructiveAxiom2 constructiveFirst := by
+    change SatisfiesConstructiveAxiom2 (insertFiniteChord constructiveBase (1, 2)
+      (creationHeight constructiveBase 1))
+    exact .accrete base 2 0 1 (by decide) (by decide) (by decide) (certify_cycles (by decide))
+  change SatisfiesConstructiveAxiom2 (insertFiniteChord constructiveFirst (3, 0)
+    (creationHeight constructiveFirst 3))
+  exact .accrete afterFirst 0 1 3 (by decide) (by decide) (by decide) (certify_cycles (by decide))
+
+-- Four-vertex constructive attainment.
+/-- Three increasing two-edge witnesses give A to C, C to B, and B to A. -/
+theorem constructive_four_countermodel :
+    SatisfiesAxiom1 constructiveCountermodel ∧ SatisfiesConstructiveAxiom2 constructiveCountermodel ∧
+    FinMediated constructiveCountermodel 0 2 ∧ FinMediated constructiveCountermodel 2 1 ∧
+    FinMediated constructiveCountermodel 1 0 ∧ Reachable (FinMediated constructiveCountermodel) 0 0 := by
+  have ac : FinMediated constructiveCountermodel 0 2 := ⟨[(0, 1), (1, 2)], by decide⟩
+  have cb : FinMediated constructiveCountermodel 2 1 := ⟨[(2, 0), (0, 1)], by decide⟩
+  have ba : FinMediated constructiveCountermodel 1 0 := ⟨[(1, 3), (3, 0)], by decide⟩
+  refine ⟨?_, constructive_four_accretion, ac, cb, ba, .prepend ac (.prepend cb (.single ba))⟩
+  unfold SatisfiesAxiom1 DirectedCausalLink TimestampedGraph.toDiGraph
+  decide
+
+/-- Axiom 1 alone rules out smaller examples, and the four-vertex accretion attains the bound. -/
+theorem least_constructive_countermodel :
+    (∀ {n} (G : FinTimestampedGraph n), n < 4 → SatisfiesAxiom1 G → SatisfiesAxiom3 G) ∧
+    (∃ G : FinTimestampedGraph 4, SatisfiesAxiom1 G ∧ SatisfiesConstructiveAxiom2 G ∧
+      ¬ SatisfiesAxiom3 G) := by
+  refine ⟨fun G size ax => three_vertex_axiom1_acyclic (G := G) (by omega) ax, ?_⟩
+  obtain ⟨ax, constructed, _, _, _, diagonal⟩ := constructive_four_countermodel
+  exact ⟨constructiveCountermodel, ax, constructed, fun acyclic => acyclic 0 diagonal⟩
+
+end QBD.Ch02
+
+#print axioms QBD.Ch02.triangle_mediated_acyclic
+#print axioms QBD.Ch02.three_vertex_axiom1_acyclic
+#print axioms QBD.Ch02.four_vertex_static_acyclic
+#print axioms QBD.Ch02.constructive_four_countermodel
+#print axioms QBD.Ch02.least_constructive_countermodel
+```
+
+**Verification Summary:**
+
+The machine-checked proofs establish that no three-vertex Axiom-1 graph or four-vertex static graph violates acyclic effective causality, and exhibit a four-vertex constructive accretion sequence attaining the exact minimal countermodel size. Larger multi-step trajectories remain outside this minimality certificate. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the minimality claims of **Least Constructive Countermodel** <Ref id="2.6.7" label="§2.6.7" />.
+
+**In Plain English:**  
+Machine-checked Lean 4 proofs certify the discrete claims formalized in Section 2.6.7.3.
+
+---
+
 ### 2.6.8 Lemma: Least Static Countermodel {#2.6.8}
 
 :::info[**Existence of a Minimum Five-Vertex Static Countermodel via the Butterfly**]
@@ -3989,6 +5245,92 @@ Section 2.6.8.1 formalizes the properties of the QBD proof regarding least stati
 
 ---
 
+### 2.6.8.3 Type-Theoretic Validation via Lean 4 Core {#2.6.8.3}
+
+:::note[**Lean 4 Encoding of Least Static Countermodel via Butterfly Accretion**]
+:::
+
+Type-theoretic certification of the five-vertex static countermodel established in **Least Static Countermodel** <Ref id="2.6.8" label="§2.6.8" /> proceeds via the following verification strategy:
+
+1.  **Model:** A five-vertex butterfly timestamped graph, its stepwise geometric accretion sequence, and the exhaustive four-vertex acyclicity lower bound represent the least static countermodel.
+2.  **Certified Claims:** The module certifies that the five-vertex butterfly arises by valid local accretion, satisfies the local axioms while violating **Axiom 3 Acyclic Effective Causality** <Ref id="2.7.1" label="§2.7.1" />, and attains the exact five-vertex minimum for static countermodels in **Least Static Countermodel** <Ref id="2.6.8.1" label="§2.6.8.1" />.
+3.  **Scope Boundary:** Minimality applies to static timestamped graphs satisfying the local axioms while admitting a mediated causal loop. Non-constructive arbitrary labelings on larger graphs are not restricted.
+
+```lean
+import QBD.Ch02.L2_6_7_LeastConstructiveCountermodel
+
+namespace QBD.Ch02
+
+-- The butterfly uses vertex order A, Z, D, C, B.
+def butterflyBase : FinTimestampedGraph 5 :=
+  graphFrom [((0, 1), 1), ((1, 2), 2), ((2, 3), 3), ((1, 4), 5)]
+
+-- Add C to Z at the constructor height four.
+def butterflyFirst : FinTimestampedGraph 5 := insertFiniteChord butterflyBase (3, 1) 4
+
+-- Add B to A at the constructor height six to complete the butterfly.
+def butterfly : FinTimestampedGraph 5 := insertFiniteChord butterflyFirst (4, 0) 6
+
+-- Allow reduction through the finite lists in the cycle certificates.
+set_option maxRecDepth 4096
+
+/-- Two constructor steps produce the butterfly at the source-maximum heights. -/
+theorem butterfly_accretion : SatisfiesConstructiveAxiom2 butterfly := by
+  have base : SatisfiesConstructiveAxiom2 butterflyBase := by
+    refine .base (certify_cycles (by decide)) ?_
+    unfold AllSimple2PathsCompliant
+    decide
+  have afterFirst : SatisfiesConstructiveAxiom2 butterflyFirst := by
+    change SatisfiesConstructiveAxiom2 (insertFiniteChord butterflyBase (3, 1)
+      (creationHeight butterflyBase 3))
+    exact .accrete base 1 2 3 (by decide) (by decide) (by decide) (certify_cycles (by decide))
+  change SatisfiesConstructiveAxiom2 (insertFiniteChord butterflyFirst (4, 0)
+    (creationHeight butterflyFirst 4))
+  exact .accrete afterFirst 0 1 4 (by decide) (by decide) (by decide) (certify_cycles (by decide))
+
+-- Five-vertex static attainment and independence of Axiom 3.
+/-- Both geometric predicates and Axiom 1 hold. The paths from A to D and D to A
+are individually simple and strictly increasing, giving a closure diagonal at A. -/
+theorem butterfly_countermodel :
+    SatisfiesAxiom1 butterfly ∧ SatisfiesStaticAxiom2 butterfly ∧
+    SatisfiesConstructiveAxiom2 butterfly ∧ FinMediated butterfly 0 2 ∧ FinMediated butterfly 2 0 ∧
+    Reachable (FinMediated butterfly) 0 0 ∧ ¬ SatisfiesAxiom3 butterfly := by
+  have ad : FinMediated butterfly 0 2 := ⟨[(0, 1), (1, 2)], by decide⟩
+  have da : FinMediated butterfly 2 0 := ⟨[(2, 3), (3, 1), (1, 4), (4, 0)], by decide⟩
+  have diagonal : Reachable (FinMediated butterfly) 0 0 := .prepend ad (.single da)
+  refine ⟨?_, ⟨certify_cycles (by decide), ?_⟩, butterfly_accretion, ad, da,
+    diagonal, fun acyclic => acyclic 0 diagonal⟩
+  · unfold SatisfiesAxiom1 DirectedCausalLink TimestampedGraph.toDiGraph
+    decide
+  · unfold AllSimple2PathsCompliant
+    decide
+
+/-- Smaller graphs satisfying both local static predicates are acyclic, while the butterfly is cyclic. -/
+theorem least_static_countermodel :
+    (∀ {n} (G : FinTimestampedGraph n), n < 5 → SatisfiesAxiom1 G →
+      SatisfiesStaticAxiom2 G → SatisfiesAxiom3 G) ∧
+    (∃ G : FinTimestampedGraph 5, SatisfiesAxiom1 G ∧ SatisfiesStaticAxiom2 G ∧
+      SatisfiesConstructiveAxiom2 G ∧ ¬ SatisfiesAxiom3 G) := by
+  refine ⟨fun G size ax static => four_vertex_static_acyclic (G := G) (by omega) ax static, ?_⟩
+  obtain ⟨ax, static, constructed, _, _, _, cyclic⟩ := butterfly_countermodel
+  exact ⟨butterfly, ax, static, constructed, cyclic⟩
+
+end QBD.Ch02
+
+#print axioms QBD.Ch02.butterfly_accretion
+#print axioms QBD.Ch02.butterfly_countermodel
+#print axioms QBD.Ch02.least_static_countermodel
+```
+
+**Verification Summary:**
+
+The machine-checked proofs establish that the five-vertex butterfly graph is reachable by local geometric accretion, satisfies the local axioms while exhibiting a mediated causal loop, and attains the exact minimum vertex count of five for a static countermodel. General multi-butterfly dynamics remain outside this finite minimality module. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the minimality claims of **Least Static Countermodel** <Ref id="2.6.8" label="§2.6.8" />.
+
+**In Plain English:**  
+Machine-checked Lean 4 proofs certify the discrete claims formalized in Section 2.6.8.3.
+
+---
+
 ### 2.6.9 Proof: Inadequacy of Local Axioms {#2.6.9}
 
 :::tip[**Inadequacy of Local Axioms via Composition of Local Influence Witnesses**]
@@ -4031,1127 +5373,45 @@ Section 2.6.9.1 formalizes the properties of the QBD corollary regarding global 
 
 ### 2.6.9.3 Type-Theoretic Validation via Lean 4 Core {#2.6.9.3}
 
-:::note[**Lean 4 Encoding of Local Inadequacy via Minimal Constructive and Static Countermodels**]
+:::note[**Lean 4 Encoding of Inadequacy of Local Axioms via Modular Countermodel Assembly**]
 :::
 
-Type-theoretic certification of the global-consistency gap established in **Inadequacy of Local Axioms** <Ref id="2.6.1" label="§2.6.1" /> proceeds via the following verification strategy:
+Type-theoretic certification of the inadequacy of local constraints established in **Inadequacy of Local Axioms** <Ref id="2.6.1" label="§2.6.1" /> proceeds via the following verification strategy:
 
-1.  **Model:** Mediated causal closures, timestamped accretion histories, spatial triangles, and finite graph families on small vertex counts model **Effective Influence** <Ref id="2.6.2" label="§2.6.2" /> and **Strict Timestamps** <Ref id="2.6.3" label="§2.6.3" />.
-2.  **Certified Claims:** The module certifies **Failure of Reflexivity** <Ref id="2.6.4" label="§2.6.4" /> and **Failure of Asymmetry** <Ref id="2.6.5" label="§2.6.5" /> for every length $L \ge 4$. It also certifies **Causal Acyclicity vs. Spatial Triangulation** <Ref id="2.6.6" label="§2.6.6" /> together with exact vertex minimality of the four-vertex constructive and five-vertex static butterfly countermodels.
-3.  **Scope Boundary:** Exact minimality in **Least Constructive Countermodel** <Ref id="2.6.7" label="§2.6.7" /> and **Least Static Countermodel** <Ref id="2.6.8" label="§2.6.8" /> is proved over finite discrete graphs satisfying the local Axiom 1 and Axiom 2 predicates. Operational enforcement costs and distributed rollback protocols remain outside this countermodel certificate.
+1.  **Model:** The assembly module imports all seven certified Chapter 2 effective-influence, strict-timestamp, reflexivity-failure, asymmetry-failure, spatial-triangulation, and minimal-countermodel modules.
+2.  **Certified Claims:** The module assembles mediated path structure, strict-versus-weak separation, failure of closure irreflexivity and asymmetry, coexistence of spatial triangles with acyclic dependencies, and the exact four-vertex constructive and five-vertex static countermodel minima in **Inadequacy of Local Axioms** <Ref id="2.6.9" label="§2.6.9" />.
+3.  **Scope Boundary:** The assembly certifies finite graph-theoretic countermodels and exact small-vertex lower bounds under the local axioms. Global enforcement protocols are certified in the next section.
 
 ```lean
-namespace LocalInadequacy
-
-variable {n : Nat} {V : Type}
-
--- Ordered pairs are permitted regardless of reciprocity or repeated endpoints.
-abbrev Edge (V : Type) := V × V
-
--- Each pair of finite vertices is either absent or has a natural-number height.
-structure TimestampedGraph (n : Nat) where
-  heightAt : Edge (Fin n) → Option Nat
-
--- A present height marks an active directed edge.
-def TimestampedGraph.edges (G : TimestampedGraph n) (e : Edge (Fin n)) : Prop :=
-  (G.heightAt e).isSome = true
-
--- The total height map is read only on active edges.
-def TimestampedGraph.height (G : TimestampedGraph n) (e : Edge (Fin n)) : Nat :=
-  (G.heightAt e).getD 0
-
--- Edge membership in a raw snapshot is decidable.
-instance (G : TimestampedGraph n) (e : Edge (Fin n)) : Decidable (G.edges e) :=
-  inferInstanceAs (Decidable ((G.heightAt e).isSome = true))
-
--- The finite vertex listing decides universal vertex predicates.
-local instance finForallDecidable (P : Fin n → Prop) [DecidablePred P] :
-    Decidable (∀ v, P v) :=
-  decidable_of_iff (∀ v ∈ List.finRange n, P v)
-    ⟨fun all v => all v (List.mem_finRange v), fun all v _ => all v⟩
-
--- Evaluate explicit finite tables of directed edges with heights.
-def graphFrom (edges : List (Edge (Fin n) × Nat)) : TimestampedGraph n where
-  heightAt := fun e => (edges.find? (fun row => decide (row.1 = e))).map Prod.snd
-
--- Insert a proposed edge, keeping all other height entries unchanged.
-def insertChord (G : TimestampedGraph n) (chord : Edge (Fin n)) (h : Nat) : TimestampedGraph n where
-  heightAt := fun e => if e = chord then some h else G.heightAt e
-
--- Compute one plus the old incoming maximum at the chord source, including zero.
-def creationHeight (G : TimestampedGraph n) (source : Fin n) : Nat :=
-  1 + ((List.finRange n).filterMap (fun x => G.heightAt (x, source))).max?.getD 0
-
--- A directed edge list connects the specified start and finish.
-def DirectedEdgePath (E : Edge V → Prop) (start finish : V) : List (Edge V) → Prop
-  | [] => start = finish
-  | e :: rest => E e ∧ e.1 = start ∧ DirectedEdgePath E e.2 finish rest
-
--- Directedness is decided by successive edge and endpoint tests.
-private def directedPathDecidable [DecidableEq V] (E : Edge V → Prop) [DecidablePred E]
-    (start finish : V) (path : List (Edge V)) : Decidable (DirectedEdgePath E start finish path) :=
-  match path with
-  | [] => inferInstanceAs (Decidable (start = finish))
-  | e :: rest =>
-    letI := directedPathDecidable E e.2 finish rest
-    inferInstanceAs (Decidable (E e ∧ e.1 = start ∧ DirectedEdgePath E e.2 finish rest))
-
--- Use the recursive directedness decision when deciding finite path predicates.
-local instance [DecidableEq V] (E : Edge V → Prop) [DecidablePred E]
-    (a b : V) (path : List (Edge V)) : Decidable (DirectedEdgePath E a b path) :=
-  directedPathDecidable E a b path
-
--- Strictly increasing heights are expressed pairwise on the edge list.
-def IsEdgePathMonotone (H : Edge V → Nat) (path : List (Edge V)) : Prop :=
-  path.Pairwise (fun e next => H e < H next)
-
--- The visited vertices of a simple edge path are distinct.
-def IsSimple (start : V) (path : List (Edge V)) : Prop :=
-  (start :: path.map Prod.snd).Nodup
-
--- Build an edge path from a start vertex and its successive destinations.
-def edgesFrom (start : V) : List V → List (Edge V)
-  | [] => []
-  | next :: rest => (start, next) :: edgesFrom next rest
-
--- Close the vertex list back to its initial vertex.
-def cycleEdges : List V → List (Edge V)
-  | [] => []
-  | start :: rest => edgesFrom start (rest ++ [start])
-
--- A cycle lists distinct vertices before the closing edge returns to its start.
-def IsSimpleCycle (G : TimestampedGraph n) (vertices : List (Fin n)) : Prop :=
-  vertices ≠ [] ∧ vertices.Nodup ∧ ∀ e ∈ cycleEdges vertices, G.edges e
-
--- Simplicity and edge presence are finite tests on an explicit cycle.
-local instance (G : TimestampedGraph n) (vertices : List (Fin n)) :
-    Decidable (IsSimpleCycle G vertices) := by
-  unfold IsSimpleCycle
-  infer_instance
-
--- The three vertices of a simple two-path are pairwise distinct.
-def ThreeDistinct (v w u : V) : Prop := v ≠ w ∧ v ≠ u ∧ w ≠ u
-
--- Distinctness on a finite support is decidable.
-local instance [DecidableEq V] (v w u : V) : Decidable (ThreeDistinct v w u) := by
-  unfold ThreeDistinct
-  infer_instance
-
--- PUC tests the specified path, rules out a direct bypass, and enforces a unique middle vertex.
-def IsCompliant2Path (G : TimestampedGraph n) (v w u : Fin n) : Prop :=
-  G.edges (v, w) ∧ G.edges (w, u) ∧ ¬ G.edges (v, u) ∧
-    (∀ z, G.edges (v, z) ∧ G.edges (z, u) → z = w)
-
--- PUC on a finite snapshot checks all possible middle vertices.
-local instance (G : TimestampedGraph n) (v w u : Fin n) :
-    Decidable (IsCompliant2Path G v w u) := by
-  unfold IsCompliant2Path
-  infer_instance
-
--- Every simple two-path passes the same PUC test.
-def AllSimple2PathsCompliant (G : TimestampedGraph n) : Prop :=
-  ∀ v w u, ThreeDistinct v w u → G.edges (v, w) → G.edges (w, u) → IsCompliant2Path G v w u
-
--- Axiom 1 combines irreflexivity and asymmetry on active edges.
-def SatisfiesAxiom1 (G : TimestampedGraph n) : Prop :=
-  ∀ u v, G.edges (u, v) → u ≠ v ∧ ¬ G.edges (v, u)
-
--- The static diagnostic allows only triangles among cycles of length at least two.
-def SatisfiesStaticAxiom2 (G : TimestampedGraph n) : Prop :=
-  (∀ cycle, IsSimpleCycle G cycle → 2 ≤ cycle.length → cycle.length = 3) ∧
-    AllSimple2PathsCompliant G
-
--- Constructive accretion starts without multivertex cycles and forbids newly created long cycles.
-inductive SatisfiesConstructiveAxiom2 : TimestampedGraph n → Prop where
-  | base {G} (noCycle : ∀ c, IsSimpleCycle G c → 2 ≤ c.length → False)
-      (puc : AllSimple2PathsCompliant G) : SatisfiesConstructiveAxiom2 G
-  | accrete {G} (old : SatisfiesConstructiveAxiom2 G) (v w u : Fin n)
-      (distinct : ThreeDistinct v w u) (puc : IsCompliant2Path G v w u)
-      (fresh : ¬ G.edges (u, v))
-      (noNewLong : ∀ c, IsSimpleCycle (insertChord G (u, v) (creationHeight G u)) c →
-        (u, v) ∈ cycleEdges c → 4 ≤ c.length → False) :
-      SatisfiesConstructiveAxiom2 (insertChord G (u, v) (creationHeight G u))
-
--- A mediated witness is an increasing simple path of at least two edges.
-def IsMediatedPath (G : TimestampedGraph n) (a b : Fin n) (path : List (Edge (Fin n))) : Prop :=
-  2 ≤ path.length ∧ DirectedEdgePath G.edges a b path ∧
-    IsEdgePathMonotone G.height path ∧ IsSimple a path
-
--- Mediation is existence of a qualifying path, independently of the finite enumeration.
-def Mediated (G : TimestampedGraph n) (a b : Fin n) : Prop :=
-  ∃ path, IsMediatedPath G a b path
-
--- A weak witness keeps the same endpoint, length, and simplicity conditions.
-def IsWeakMediatedPath (G : TimestampedGraph n) (a b : Fin n) (path : List (Edge (Fin n))) : Prop :=
-  2 ≤ path.length ∧ DirectedEdgePath G.edges a b path ∧
-    path.Pairwise (fun e f => G.height e ≤ G.height f) ∧ IsSimple a path
-
--- Weak mediation uses nondecreasing heights.
-def MediatedWeak (G : TimestampedGraph n) (a b : Fin n) : Prop :=
-  ∃ path, IsWeakMediatedPath G a b path
-
--- Nonempty reachability closes a relation under composition.
-inductive Closure (R : V → V → Prop) : V → V → Prop where
-  | one {a b} : R a b → Closure R a b
-  | cons {a b c} : R a b → Closure R b c → Closure R a c
-
--- Axiom 3 excludes diagonals in the nonempty mediated closure.
-def SatisfiesAxiom3 (G : TimestampedGraph n) : Prop := ∀ x, ¬ Closure (Mediated G) x x
-
--- Enumerate distinct vertex lists up to a finite length bound.
-private def vertexLists (n : Nat) : Nat → List (List (Fin n))
-  | 0 => [[]]
-  | bound + 1 => [] :: (List.finRange n).flatMap (fun v =>
-      ((vertexLists n bound).filter (fun rest => decide (v ∉ rest))).map (v :: ·))
-
--- Completeness of bounded vertex lists.
-/-- Each distinct vertex list occurs in the enumeration at every bound at least its length. -/
-private theorem mem_vertexLists {bound : Nat} {path : List (Fin n)} (len : path.length ≤ bound)
-    (distinct : path.Nodup) :
-    path ∈ vertexLists n bound := by
-  induction bound generalizing path with
-  | zero =>
-    have empty := List.length_eq_zero_iff.mp (Nat.eq_zero_of_le_zero len)
-    simp [empty, vertexLists]
-  | succ bound ih =>
-    cases path with
-    | nil => simp [vertexLists]
-    | cons v rest =>
-      obtain ⟨fresh, tailDistinct⟩ := List.nodup_cons.mp distinct
-      exact List.mem_cons_of_mem _ (List.mem_flatMap.mpr ⟨v, List.mem_finRange v,
-        List.mem_map.mpr ⟨rest, List.mem_filter.mpr
-          ⟨ih (by simpa using len) tailDistinct, decide_eq_true fresh⟩, rfl⟩⟩)
-
--- A distinct vertex list cannot exceed the vertex count.
-/-- Every listed vertex belongs to the full enumeration of the finite support. -/
-private theorem nodup_length_le {vertices : List (Fin n)} (simple : vertices.Nodup) :
-    vertices.length ≤ n := by
-  simpa using simple.length_le_of_subset (fun v _ => List.mem_finRange v)
-
--- Lift a finite check to all simple cycles.
-/-- Every simple cycle is among the vertex lists of length at most the support size. -/
-private theorem certify_cycles {G : TimestampedGraph n} {P : List (Fin n) → Prop}
-    [DecidablePred P]
-    (check : (vertexLists n n).all (fun c => decide (IsSimpleCycle G c → P c)) = true) :
-    ∀ c, IsSimpleCycle G c → P c :=
-  fun c simple => of_decide_eq_true
-    (List.all_eq_true.mp check c (mem_vertexLists (nodup_length_le simple.2.1) simple.2.1)) simple
-
--- A directed edge list can be recovered from its visited destinations.
-/-- Every directed edge path is enumerated by its start and its list of targets. -/
-private theorem edgesFrom_rebuild {E : Edge V → Prop} {a b : V} {path : List (Edge V)}
-    (directed : DirectedEdgePath E a b path) : edgesFrom a (path.map Prod.snd) = path := by
-  induction path generalizing a with
-  | nil => rfl
-  | cons e rest ih =>
-    obtain ⟨_, source, tail⟩ := directed
-    rw [← source]
-    change (e.1, e.2) :: edgesFrom e.2 (rest.map Prod.snd) = e :: rest
-    rw [ih tail]
-
--- Directed concatenation preserves the shared endpoint.
-/-- Concatenating two directed walks with matching endpoints gives a directed walk. -/
-private theorem directed_append {E : Edge V → Prop} {a b c : V} {p q : List (Edge V)}
-    (left : DirectedEdgePath E a b p) (right : DirectedEdgePath E b c q) :
-    DirectedEdgePath E a c (p ++ q) := by
-  induction p generalizing a with
-  | nil => exact left.symm ▸ right
-  | cons e rest ih => exact ⟨left.1, left.2.1, ih left.2.2⟩
-
--- Directed splitting recovers a shared endpoint.
-/-- At each list boundary the prefix's endpoint is the suffix's starting vertex. -/
-private theorem directed_split {E : Edge V → Prop} {a b : V} {p q : List (Edge V)}
-    (path : DirectedEdgePath E a b (p ++ q)) :
-    ∃ mid, DirectedEdgePath E a mid p ∧ DirectedEdgePath E mid b q := by
-  induction p generalizing a with
-  | nil => exact ⟨a, rfl, path⟩
-  | cons e rest ih =>
-    obtain ⟨mid, left, right⟩ := ih path.2.2
-    exact ⟨mid, ⟨path.1, path.2.1, left⟩, right⟩
-
--- Membership and the endpoint of a directed walk.
-/-- The final vertex occurs in the vertex list, including in the targets if there is an edge. -/
-private theorem finish_mem {E : Edge V → Prop} {a b : V} {p : List (Edge V)}
-    (path : DirectedEdgePath E a b p) : b ∈ a :: p.map Prod.snd := by
-  induction p generalizing a with
-  | nil => exact List.mem_cons.mpr (Or.inl path.symm)
-  | cons e rest ih => exact List.mem_cons_of_mem _ (ih path.2.2)
-
--- The endpoint is an edge target in a nonempty directed walk.
-/-- The last vertex of a nonempty walk belongs to the list of edge targets. -/
-private theorem finish_mem_targets {E : Edge V → Prop} {a b : V} {p : List (Edge V)}
-    (path : DirectedEdgePath E a b p) (nonempty : p ≠ []) : b ∈ p.map Prod.snd := by
-  cases p with
-  | nil => exact False.elim (nonempty rfl)
-  | cons e rest => exact finish_mem path.2.2
-
--- Irreflexivity of effective influence.
-/-- The targets of a nonempty simple path cannot contain its starting vertex. -/
-theorem mediated_irreflexive (G : TimestampedGraph n) : ∀ u, ¬ Mediated G u u := by
-  rintro u ⟨path, length, directed, _, simple⟩
-  exact (List.nodup_cons.mp simple).1
-    (finish_mem_targets directed (List.length_pos_iff.mp (by omega)))
-
--- Interior splits of mediated witnesses.
-/-- Any decomposition into positive-length pieces yields simple increasing subpaths,
-with a strictly increasing comparison between the terminal and initial edges at the join. -/
-theorem mediated_interior_split {G : TimestampedGraph n} {a b : Fin n}
-    {left right : List (Edge (Fin n))} (leftNonempty : left ≠ []) (rightNonempty : right ≠ [])
-    (witness : IsMediatedPath G a b (left ++ right)) :
-    ∃ mid last first, DirectedEdgePath G.edges a mid left ∧ DirectedEdgePath G.edges mid b right ∧
-      IsSimple a left ∧ IsSimple mid right ∧
-      IsEdgePathMonotone G.height left ∧ IsEdgePathMonotone G.height right ∧
-      left.getLast? = some last ∧ right.head? = some first ∧ G.height last < G.height first := by
-  obtain ⟨_, directed, monotone, simple⟩ := witness
-  obtain ⟨mid, leftPath, rightPath⟩ := directed_split directed
-  have allDistinct : ((a :: left.map Prod.snd) ++ right.map Prod.snd).Nodup := by
-    simpa [IsSimple] using simple
-  obtain ⟨leftSimple, rightTargets, disjoint⟩ := List.nodup_append.mp allDistinct
-  have rightSimple : IsSimple mid right := List.nodup_cons.mpr
-    ⟨fun overlap => disjoint mid (List.mem_cons_of_mem _ (finish_mem_targets leftPath leftNonempty))
-      mid overlap rfl, rightTargets⟩
-  obtain ⟨leftMono, rightMono, across⟩ := List.pairwise_append.mp monotone
-  let last := left.getLast leftNonempty
-  let first := right.head rightNonempty
-  exact ⟨mid, last, first, leftPath, rightPath, leftSimple, rightSimple, leftMono, rightMono,
-    List.getLast?_eq_some_getLast leftNonempty, List.head?_eq_some_head rightNonempty,
-    across last (List.getLast_mem _) first (List.head_mem _)⟩
-
--- Splitting at an arbitrary interior edge count.
-/-- Taking and dropping any positive number of edges less than the witness length
-gives the two nonempty simple increasing subpaths and the strict join comparison. -/
-theorem mediated_split_at {G : TimestampedGraph n} {a b : Fin n} {p : List (Edge (Fin n))}
-    (witness : IsMediatedPath G a b p) {j : Nat} (positive : 0 < j) (inside : j < p.length) :
-    let left := p.take j
-    let right := p.drop j
-    ∃ mid last first, left ≠ [] ∧ right ≠ [] ∧
-      DirectedEdgePath G.edges a mid left ∧ DirectedEdgePath G.edges mid b right ∧
-      IsSimple a left ∧ IsSimple mid right ∧
-      IsEdgePathMonotone G.height left ∧ IsEdgePathMonotone G.height right ∧
-      left.getLast? = some last ∧ right.head? = some first ∧ G.height last < G.height first := by
-  have left : p.take j ≠ [] := List.length_pos_iff.mp (by
-    rw [List.length_take]
-    omega)
-  have right : p.drop j ≠ [] := List.length_pos_iff.mp (by
-    rw [List.length_drop]
-    omega)
-  have splitWitness : IsMediatedPath G a b (p.take j ++ p.drop j) := by
-    rw [List.take_append_drop]
-    exact witness
-  obtain ⟨mid, last, first, properties⟩ := mediated_interior_split left right splitWitness
-  exact ⟨mid, last, first, left, right, properties⟩
-
--- Monotonicity bounds the height of every edge by its terminal height.
-/-- Every earlier edge has smaller height and the final edge has equal height. -/
-private theorem height_le_last {H : Edge V → Nat} {path : List (Edge V)} {last : Edge V}
-    (mono : IsEdgePathMonotone H path) (ending : path.getLast? = some last) :
-    ∀ e ∈ path, H e ≤ H last := by
-  obtain ⟨pre, rfl⟩ := List.getLast?_eq_some_iff.mp ending
-  intro e member
-  rcases List.mem_append.mp member with inside | lastOnly
-  · exact Nat.le_of_lt ((List.pairwise_append.mp mono).2.2 e inside last (by simp))
-  · simpa using (show H e ≤ H last from (List.mem_singleton.mp lastOnly).symm ▸ Nat.le_refl _)
-
--- Monotonicity bounds every edge below by the initial height.
-/-- The initial height is a lower bound for every later edge's height. -/
-private theorem first_height_le {H : Edge V → Nat} {path : List (Edge V)} {first : Edge V}
-    (mono : IsEdgePathMonotone H path) (starting : path.head? = some first) :
-    ∀ e ∈ path, H first ≤ H e := by
-  cases path with
-  | nil => simp at starting
-  | cons e rest =>
-    have eq : e = first := by simpa using starting
-    subst e
-    exact List.forall_mem_cons.mpr ⟨Nat.le_refl _, fun next member =>
-      Nat.le_of_lt ((List.pairwise_cons.mp mono).1 next member)⟩
-
--- Strict concatenation at a simple join.
-/-- Positive-length simple increasing paths join to a mediated witness when their
-only common vertex is the join and the heights strictly increase across it. -/
-theorem mediated_strict_join {G : TimestampedGraph n} {a mid b : Fin n}
-    {left right : List (Edge (Fin n))} {last first : Edge (Fin n)}
-    (leftPath : DirectedEdgePath G.edges a mid left) (rightPath : DirectedEdgePath G.edges mid b right)
-    (leftSimple : IsSimple a left) (rightSimple : IsSimple mid right)
-    (leftMono : IsEdgePathMonotone G.height left) (rightMono : IsEdgePathMonotone G.height right)
-    (common : ∀ z, z ∈ a :: left.map Prod.snd → z ∈ mid :: right.map Prod.snd → z = mid)
-    (ending : left.getLast? = some last) (starting : right.head? = some first)
-    (increases : G.height last < G.height first) :
-    IsMediatedPath G a b (left ++ right) := by
-  have leftLength := List.length_pos_iff.mpr (List.ne_nil_of_mem (List.mem_of_getLast? ending))
-  have rightLength := List.length_pos_iff.mpr (List.ne_nil_of_mem (List.mem_of_head? starting))
-  refine ⟨by simp only [List.length_append]; omega, directed_append leftPath rightPath, ?_, ?_⟩
-  · exact List.pairwise_append.mpr ⟨leftMono, rightMono, fun e he f hf =>
-      Nat.lt_of_le_of_lt (height_le_last leftMono ending e he)
-        (Nat.lt_of_lt_of_le increases (first_height_le rightMono starting f hf))⟩
-  · have combined : ((a :: left.map Prod.snd) ++ right.map Prod.snd).Nodup :=
-      List.nodup_append.mpr ⟨leftSimple, (List.nodup_cons.mp rightSimple).2, fun z hz y hy eq => by
-        subst y
-        have join := common z hz (List.mem_cons_of_mem _ hy)
-        exact (List.nodup_cons.mp rightSimple).1 (join ▸ hy)⟩
-    simpa [IsSimple] using combined
-
--- Strict comparisons imply weak comparisons on the same witnesses.
-/-- Every strictly increasing simple witness also witnesses nondecreasing mediation. -/
-theorem mediated_implies_weak {G : TimestampedGraph n} {a b : Fin n}
-    (arrow : Mediated G a b) : MediatedWeak G a b := by
-  obtain ⟨p, length, directed, mono, simple⟩ := arrow
-  exact ⟨p, length, directed, List.Pairwise.imp (fun lt => Nat.le_of_lt lt) mono, simple⟩
-
--- Closure preserves strictly increasing rankings.
-/-- A nonempty chain strictly increases any ranking that increases at each step. -/
-private theorem closure_rank {R : V → V → Prop} (rank : V → Nat)
-    (ordered : ∀ {a b}, R a b → rank a < rank b) {a b : V}
-    (chain : Closure R a b) : rank a < rank b := by
-  induction chain with
-  | one step => exact ordered step
-  | cons step _ ih => exact Nat.lt_trans (ordered step) ih
-
--- The event graph of a strict history order is acyclic.
-/-- Every nonempty dependency chain remains inside the transitive strict order. -/
-theorem event_dependency_acyclic (prec D : V → V → Prop)
-    (transitive : ∀ {a b c}, prec a b → prec b c → prec a c)
-    (irreflexive : ∀ a, ¬ prec a a) (included : ∀ {a b}, D a b → prec a b) :
-    ∀ a, ¬ Closure D a a := by
-  have order {a b} (chain : Closure D a b) : prec a b := by
-    induction chain with
-    | one step => exact included step
-    | cons step _ ih => exact transitive (included step) ih
-  exact fun a chain => irreflexive a (order chain)
-
--- The three directed edges of one triangle.
-def TriangleEdge (a b c : V) (e : Edge V) : Prop :=
-  e = (a, b) ∨ e = (b, c) ∨ e = (c, a)
-
--- A directed triangle has all three cyclic edges active.
-def Triangle (G : TimestampedGraph n) (a b c : Fin n) : Prop :=
-  G.edges (a, b) ∧ G.edges (b, c) ∧ G.edges (c, a)
-
--- Mediation restricted to a specified set of edges keeps the original heights.
-def MediatedOn (G : TimestampedGraph n) (allowed : Edge (Fin n) → Prop) (a b : Fin n) : Prop :=
-  ∃ p, IsMediatedPath G a b p ∧ ∀ e ∈ p, allowed e
-
--- A simple suffix beginning at a visited vertex.
-/-- Dropping a prefix to a visited vertex leaves a simple path to the original endpoint. -/
-private theorem simple_suffix {E : Edge V → Prop} {a b v : V} {p : List (Edge V)}
-    (directed : DirectedEdgePath E a b p) (simple : IsSimple a p)
-    (visited : v ∈ a :: p.map Prod.snd) :
-    ∃ suffix, DirectedEdgePath E v b suffix ∧ IsSimple v suffix := by
-  induction p generalizing a with
-  | nil =>
-    have eq : v = a := by simpa using visited
-    exact ⟨[], eq.trans directed, by simp [IsSimple]⟩
-  | cons e rest ih =>
-    rcases List.mem_cons.mp visited with rfl | later
-    · exact ⟨e :: rest, directed, simple⟩
-    · exact ih directed.2.2 (List.nodup_cons.mp simple).2 later
-
--- Loop erasure for the spatial return walk.
-/-- Erase the tail first, then either retain the initial edge or erase through
-the next visit to the initial vertex. Endpoints stay fixed. -/
-private theorem simple_walk {E : Edge V → Prop} {a b : V} {p : List (Edge V)}
-    (directed : DirectedEdgePath E a b p) :
-    ∃ simple, DirectedEdgePath E a b simple ∧ IsSimple a simple := by
-  classical
-  induction p generalizing a with
-  | nil => exact ⟨[], directed, by simp [IsSimple]⟩
-  | cons e rest ih =>
-    obtain ⟨tail, connects, noRepeat⟩ := ih directed.2.2
-    by_cases repeated : a ∈ e.2 :: tail.map Prod.snd
-    · exact simple_suffix connects noRepeat repeated
-    · exact ⟨e :: tail, ⟨directed.1, directed.2.1, connects⟩,
-        List.nodup_cons.mpr ⟨repeated, noRepeat⟩⟩
-
--- A closed spatial walk supplies a simple cycle through each of its edges.
-/-- Rotate the closed walk around a chosen edge, erase loops in its return walk,
-and then prepend that edge to the simple return path. -/
-private theorem cycle_through_edge {G : TimestampedGraph n} (ax : SatisfiesAxiom1 G)
-    {a : Fin n} {p : List (Edge (Fin n))} (walk : DirectedEdgePath G.edges a a p)
-    {e : Edge (Fin n)} (member : e ∈ p) :
-    ∃ c, IsSimpleCycle G c ∧ 2 ≤ c.length ∧ e ∈ cycleEdges c := by
-  obtain ⟨pre, tail, rfl⟩ := List.append_of_mem member
-  obtain ⟨mid, before, present, source, after⟩ := directed_split walk
-  have returnWalk : DirectedEdgePath G.edges e.2 e.1 (tail ++ pre) :=
-    directed_append after (source.symm ▸ before)
-  obtain ⟨path, returns, simple⟩ := simple_walk returnWalk
-  have nonempty : path ≠ [] := by
-    intro empty
-    subst path
-    exact (ax _ _ present).1 returns.symm
-  obtain ⟨endEdge, endpoint⟩ : ∃ endEdge, path.getLast? = some endEdge :=
-    ⟨path.getLast nonempty, List.getLast?_eq_some_getLast nonempty⟩
-  obtain ⟨rest, rfl⟩ := List.getLast?_eq_some_iff.mp endpoint
-  obtain ⟨_, _, ending⟩ := directed_split returns
-  have lastTarget : endEdge.2 = e.1 := ending.2.2
-  let c := e.1 :: e.2 :: rest.map Prod.snd
-  have cSimple : c.Nodup := by
-    have rotated : ((e.2 :: rest.map Prod.snd) ++ [e.1]).Nodup := by
-      simpa [IsSimple, lastTarget] using simple
-    obtain ⟨front, _, disjoint⟩ := List.nodup_append.mp rotated
-    exact List.nodup_cons.mpr ⟨fun he => disjoint e.1 he e.1 (by simp) rfl, front⟩
-  have rebuild := edgesFrom_rebuild returns
-  have edgeList : cycleEdges c = e :: (rest ++ [endEdge]) := by
-    simp only [List.map_append, List.map_cons, List.map_nil, lastTarget] at rebuild
-    change (e.1, e.2) :: edgesFrom e.2 (rest.map Prod.snd ++ [e.1]) = _
-    rw [rebuild]
-  have edgesPresent {start finish : Fin n} {q : List (Edge (Fin n))}
-      (directed : DirectedEdgePath G.edges start finish q) : ∀ f ∈ q, G.edges f := by
-    induction q generalizing start with
-    | nil => simp
-    | cons f rest ih => exact List.forall_mem_cons.mpr ⟨directed.1, ih directed.2.2⟩
-  refine ⟨c, ⟨by simp [c], cSimple, ?_⟩, by simp [c], ?_⟩
-  · rw [edgeList]
-    exact List.forall_mem_cons.mpr ⟨present, edgesPresent returns⟩
-  · rw [edgeList]
-    simp
-
--- Axiom 1 excludes a two-vertex spatial cycle.
-/-- Any simple cycle with at least two vertices therefore has at least three vertices. -/
-private theorem cycle_length_ge_three {G : TimestampedGraph n} (ax : SatisfiesAxiom1 G)
-    {c : List (Fin n)} (simple : IsSimpleCycle G c) (length : 2 ≤ c.length) :
-    3 ≤ c.length := by
-  rcases c with _ | ⟨a, _ | ⟨b, _ | ⟨d, rest⟩⟩⟩
-  · simp at length
-  · simp at length
-  · have ab : G.edges (a, b) := simple.2.2 _ (by simp [cycleEdges, edgesFrom])
-    have ba : G.edges (b, a) := simple.2.2 _ (by simp [cycleEdges, edgesFrom])
-    exact False.elim ((ax _ _ ab).2 ba)
-  · simp
-
--- A simple three-cycle presents a directed triangle.
-/-- Every edge of a three-vertex simple cycle is one of its three cyclic edges. -/
-private theorem triangle_of_cycle {G : TimestampedGraph n} {c : List (Fin n)}
-    (simple : IsSimpleCycle G c) (length : c.length = 3) :
-    ∃ a b d, Triangle G a b d ∧ ∀ e ∈ cycleEdges c, TriangleEdge a b d e := by
-  rcases c with _ | ⟨a, _ | ⟨b, _ | ⟨d, _ | ⟨z, rest⟩⟩⟩⟩
-  · simp at length
-  · simp at length
-  · simp at length
-  · refine ⟨a, b, d, ⟨simple.2.2 _ (by simp [cycleEdges, edgesFrom]),
-      simple.2.2 _ (by simp [cycleEdges, edgesFrom]),
-      simple.2.2 _ (by simp [cycleEdges, edgesFrom])⟩, ?_⟩
-    simp [TriangleEdge, cycleEdges, edgesFrom]
-  · simp at length
-
--- Expanding a mediated chain retains all the individual witnesses.
-/-- A nonempty closure chain expands to a nonempty spatial walk. Any restriction
-containing all walk edges retains the same chain of mediated witnesses. -/
-private theorem expand_chain {G : TimestampedGraph n} {a b : Fin n}
-    (chain : Closure (Mediated G) a b) :
-    ∃ p, p ≠ [] ∧ DirectedEdgePath G.edges a b p ∧
-      ∀ allowed, (∀ e ∈ p, allowed e) → Closure (MediatedOn G allowed) a b := by
-  induction chain with
-  | one step =>
-    obtain ⟨p, witness⟩ := step
-    have length := witness.1
-    exact ⟨p, List.length_pos_iff.mp (by omega), witness.2.1,
-      fun allowed includeAll => .one ⟨p, witness, includeAll⟩⟩
-  | cons first _ ih =>
-    obtain ⟨p, witness⟩ := first
-    obtain ⟨q, ne, directed, remaining⟩ := ih
-    exact ⟨p ++ q, by simp [ne], directed_append witness.2.1 directed,
-      fun allowed includeAll => .cons ⟨p, witness, fun e he => includeAll e (List.mem_append_left q he)⟩
-        (remaining allowed (fun e he => includeAll e (List.mem_append_right p he)))⟩
-
--- Triangle vertices are distinct under Axiom 1.
-/-- Distinctness follows from the presence of all three cyclic directed edges. -/
-private theorem triangle_distinct {G : TimestampedGraph n} {a b c : Fin n}
-    (ax : SatisfiesAxiom1 G) (triangle : Triangle G a b c) : ThreeDistinct a b c :=
-  ⟨(ax _ _ triangle.1).1, (ax _ _ triangle.2.2).1.symm, (ax _ _ triangle.2.1).1⟩
-
--- The orientation on any pair of triangle vertices is forced.
-/-- Axiom 1 rules out the reverse of every triangle edge as well as each loop. -/
-private theorem edge_inside_triangle {G : TimestampedGraph n} {a b c x y : Fin n}
-    (ax : SatisfiesAxiom1 G) (triangle : Triangle G a b c)
-    (hx : x ∈ [a, b, c]) (hy : y ∈ [a, b, c]) (edge : G.edges (x, y)) :
-    TriangleEdge a b c (x, y) := by
-  have noBA := (ax _ _ triangle.1).2
-  have noCB := (ax _ _ triangle.2.1).2
-  have noAC := (ax _ _ triangle.2.2).2
-  have ne := (ax _ _ edge).1
-  simp only [List.mem_cons, List.not_mem_nil, or_false] at hx hy
-  rcases hx with rfl | rfl | rfl <;> rcases hy with rfl | rfl | rfl <;>
-    simp_all [TriangleEdge]
-
--- Re-index a triangle from any chosen cyclic edge.
-/-- A cyclic rotation preserves all three edge memberships and fixes the chosen edge as first. -/
-private theorem rotate_triangle {G : TimestampedGraph n} {a b c x y : Fin n}
-    (triangle : Triangle G a b c) (chosen : TriangleEdge a b c (x, y)) :
-    ∃ z, Triangle G x y z ∧ ∀ e, TriangleEdge a b c e ↔ TriangleEdge x y z e := by
-  rcases chosen with eq | eq | eq <;> obtain ⟨rfl, rfl⟩ := Prod.mk.inj eq
-  · exact ⟨c, triangle, fun _ => Iff.rfl⟩
-  · exact ⟨a, ⟨triangle.2.1, triangle.2.2, triangle.1⟩, fun e => by
-      simp only [TriangleEdge]; exact or_comm.trans or_assoc⟩
-  · exact ⟨b, ⟨triangle.2.2, triangle.1, triangle.2.1⟩, fun e => by
-      simp only [TriangleEdge]; exact or_assoc.symm.trans or_comm⟩
-
--- Two triangles with a common oriented edge have identical third vertices under PUC.
-/-- The return two-path across the shared edge must have the same middle vertex. -/
-private theorem shared_triangle_identical {G : TimestampedGraph n}
-    {a b c x y z : Fin n} (ax : SatisfiesAxiom1 G) (puc : AllSimple2PathsCompliant G)
-    (first : Triangle G a b c) (second : Triangle G x y z)
-    {edge : Edge (Fin n)} (inFirst : TriangleEdge a b c edge) (inSecond : TriangleEdge x y z edge) :
-    ∀ e, TriangleEdge x y z e → TriangleEdge a b c e := by
-  obtain ⟨u, v⟩ := edge
-  obtain ⟨m, rotatedFirst, eqFirst⟩ := rotate_triangle first inFirst
-  obtain ⟨k, rotatedSecond, eqSecond⟩ := rotate_triangle second inSecond
-  obtain ⟨uv, um, vm⟩ := triangle_distinct ax rotatedFirst
-  have compliant := puc v m u ⟨vm, uv.symm, um.symm⟩ rotatedFirst.2.1 rotatedFirst.2.2
-  have same := compliant.2.2.2 k ⟨rotatedSecond.2.1, rotatedSecond.2.2⟩
-  subst k
-  exact fun e he => (eqFirst e).mpr ((eqSecond e).mp he)
-
--- On at most four vertices, two triangle vertex sets share an unordered pair.
-/-- There is room for at most one vertex outside a fixed triangle, so another
-triangle shares two vertices. Axiom 1 then fixes the same orientation in both. -/
-private theorem triangles_share_edge {G : TimestampedGraph n} (size : n ≤ 4)
-    (ax : SatisfiesAxiom1 G) {a b c x y z : Fin n} (first : Triangle G a b c)
-    (second : Triangle G x y z) :
-    ∃ e, TriangleEdge a b c e ∧ TriangleEdge x y z e := by
-  obtain ⟨ab, ac, bc⟩ := triangle_distinct ax first
-  obtain ⟨xy, xz, yz⟩ := triangle_distinct ax second
-  have oneOutside (s t : Fin n) (hs : s ∉ [a, b, c]) (ht : t ∉ [a, b, c])
-      (ne : s ≠ t) : False := by
-    have distinct : ([s, t, a, b, c] : List (Fin n)).Nodup := by
-      simp [hs, ht, ne, ab, ac, bc]
-    have bound := nodup_length_le distinct
-    simp at bound
-    omega
-  by_cases hx : x ∈ [a, b, c]
-  · by_cases hy : y ∈ [a, b, c]
-    · exact ⟨(x, y), edge_inside_triangle ax first hx hy second.1, Or.inl rfl⟩
-    · have hz : z ∈ [a, b, c] := Decidable.byContradiction (fun hz => oneOutside y z hy hz yz)
-      exact ⟨(z, x), edge_inside_triangle ax first hz hx second.2.2, Or.inr (Or.inr rfl)⟩
-  · have hy : y ∈ [a, b, c] := Decidable.byContradiction (fun hy => oneOutside x y hx hy xy)
-    have hz : z ∈ [a, b, c] := Decidable.byContradiction (fun hz => oneOutside x z hx hz xz)
-    exact ⟨(y, z), edge_inside_triangle ax first hy hz second.2.1, Or.inr (Or.inl rfl)⟩
-
--- Complete classification of mediated arrows restricted to a triangle.
-/-- A simple mediated path inside a triangle has exactly two edges, so each
-candidate arrow is determined by its start and the corresponding height comparison. -/
-private theorem triangle_mediated_cases {G : TimestampedGraph n} {a b c x y : Fin n}
-    (distinct : ThreeDistinct a b c) (arrow : MediatedOn G (TriangleEdge a b c) x y) :
-    (x = a ∧ y = c ∧ G.height (a, b) < G.height (b, c)) ∨
-    (x = b ∧ y = a ∧ G.height (b, c) < G.height (c, a)) ∨
-    (x = c ∧ y = b ∧ G.height (c, a) < G.height (a, b)) := by
-  obtain ⟨p, ⟨length, directed, mono, simple⟩, restricted⟩ := arrow
-  have supported (e : Edge (Fin n)) (member : e ∈ p) :
-      e.1 ∈ [a, b, c] ∧ e.2 ∈ [a, b, c] := by
-    rcases restricted e member with rfl | rfl | rfl <;> simp
-  rcases p with _ | ⟨e, _ | ⟨f, rest⟩⟩
-  · simp at length
-  · simp at length
-  have contained : (x :: (e :: f :: rest).map Prod.snd) ⊆ [a, b, c] := by
-    intro v member
-    rcases List.mem_cons.mp member with rfl | target
-    · exact directed.2.1 ▸ (supported e (by simp)).1
-    · obtain ⟨edge, he, rfl⟩ := List.mem_map.mp target
-      exact (supported edge he).2
-  have bound := simple.length_le_of_subset contained
-  have empty : rest = [] := List.length_eq_zero_iff.mp (by
-    change (x :: (e :: f :: rest).map Prod.snd).length ≤ [a, b, c].length at bound
-    simp only [List.length_cons, List.length_map, List.length_nil] at bound
-    omega)
-  subst rest
-  obtain ⟨_, source, _, join, finish⟩ := directed
-  change f.2 = y at finish
-  have compare := (List.pairwise_cons.mp mono).1 f (by simp)
-  have first := restricted e (by simp)
-  have second := restricted f (by simp)
-  obtain ⟨ab, ac, bc⟩ := distinct
-  rcases first with rfl | rfl | rfl <;> rcases second with rfl | rfl | rfl <;> simp_all
-
--- Two consecutive arrows on distinct vertices have acyclic closure.
-/-- Assign ranks zero, one, and two along the two allowed directed steps. -/
-private theorem two_arrows_acyclic {R : Fin n → Fin n → Prop} {s m t : Fin n}
-    (distinct : ThreeDistinct s m t)
-    (included : ∀ {a b}, R a b → (a = s ∧ b = m) ∨ (a = m ∧ b = t)) :
-    ∀ x, ¬ Closure R x x := by
-  let rank (v : Fin n) : Nat := if v = s then 0 else if v = m then 1 else 2
-  have up {a b} (edge : R a b) : rank a < rank b := by
-    obtain ⟨sm, st, mt⟩ := distinct
-    rcases included edge with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
-    · simp [rank, sm.symm]
-    · simp [rank, sm.symm, st.symm, mt.symm]
-  exact fun x loop => Nat.lt_irrefl _ (closure_rank rank up loop)
-
--- A triangle's mediated closure is acyclic for all heights.
-/-- The three possible comparisons cannot all hold around a triangle. The two
-remaining arrows form at most a directed chain, which has acyclic closure. -/
-theorem triangle_mediated_acyclic (G : TimestampedGraph n) (a b c : Fin n)
-    (distinct : ThreeDistinct a b c) : ∀ x, ¬ Closure (MediatedOn G (TriangleEdge a b c)) x x := by
-  obtain ⟨ab, ac, bc⟩ := distinct
-  by_cases first : G.height (a, b) < G.height (b, c)
-  · by_cases second : G.height (b, c) < G.height (c, a)
-    · apply two_arrows_acyclic (s := b) (m := a) (t := c) ⟨ab.symm, bc, ac⟩
-      intro x y arrow
-      rcases triangle_mediated_cases ⟨ab, ac, bc⟩ arrow with p | q | r
-      · exact Or.inr ⟨p.1, p.2.1⟩
-      · exact Or.inl ⟨q.1, q.2.1⟩
-      · exact False.elim (Nat.lt_irrefl _ (Nat.lt_trans first (Nat.lt_trans second r.2.2)))
-    · apply two_arrows_acyclic (s := a) (m := c) (t := b) ⟨ac, ab, bc.symm⟩
-      intro x y arrow
-      rcases triangle_mediated_cases ⟨ab, ac, bc⟩ arrow with p | q | r
-      · exact Or.inl ⟨p.1, p.2.1⟩
-      · exact False.elim (second q.2.2)
-      · exact Or.inr ⟨r.1, r.2.1⟩
-  · apply two_arrows_acyclic (s := c) (m := b) (t := a) ⟨bc.symm, ac.symm, ab.symm⟩
-    intro x y arrow
-    rcases triangle_mediated_cases ⟨ab, ac, bc⟩ arrow with p | q | r
-    · exact False.elim (first p.2.2)
-    · exact Or.inr ⟨q.1, q.2.1⟩
-    · exact Or.inl ⟨r.1, r.2.1⟩
-
--- Localization of a closed mediated chain to the unique directed triangle.
-/-- Every edge of the expanded walk is on a simple cycle. If each such cycle is
-a triangle and all triangles have the same edges, the whole chain lives there. -/
-private theorem acyclic_of_unique_triangle {G : TimestampedGraph n} (ax : SatisfiesAxiom1 G)
-    (onlyTriangles : ∀ c, IsSimpleCycle G c → 2 ≤ c.length → c.length = 3)
-    (unique : ∀ {a b c x y z}, Triangle G a b c → Triangle G x y z →
-      ∀ e, TriangleEdge x y z e → TriangleEdge a b c e) :
-    ∀ u, ¬ Closure (Mediated G) u u := by
-  intro u loop
-  obtain ⟨p, nonempty, directed, keep⟩ := expand_chain loop
-  have onTriangle (e : Edge (Fin n)) (member : e ∈ p) :
-      ∃ a b c, Triangle G a b c ∧ TriangleEdge a b c e := by
-    obtain ⟨cycle, simple, length, through⟩ := cycle_through_edge ax directed member
-    obtain ⟨a, b, c, triangle, edges⟩ := triangle_of_cycle simple (onlyTriangles _ simple length)
-    exact ⟨a, b, c, triangle, edges e through⟩
-  obtain ⟨e, member⟩ := List.exists_mem_of_ne_nil _ nonempty
-  obtain ⟨a, b, c, triangle, _⟩ := onTriangle e member
-  apply triangle_mediated_acyclic G a b c (triangle_distinct ax triangle) u
-  apply keep
-  intro f hf
-  obtain ⟨x, y, z, another, inside⟩ := onTriangle f hf
-  exact unique triangle another f inside
-
--- Lower bound for the constructive countermodel.
-/-- On at most three vertices every possible spatial cycle is a triangle.
-Its vertices exhaust the graph, and Axiom 1 fixes the orientation of all its edges. -/
-theorem three_vertex_axiom1_acyclic {G : TimestampedGraph n} (size : n ≤ 3)
-    (ax : SatisfiesAxiom1 G) : SatisfiesAxiom3 G := by
-  apply acyclic_of_unique_triangle ax
-  · intro c active length
-    have lower := cycle_length_ge_three ax active length
-    have upper := nodup_length_le active.2.1
-    omega
-  · intro a b c x y z triangle other edge inside
-    obtain ⟨ab, ac, bc⟩ := triangle_distinct ax triangle
-    have covers (v : Fin n) : v ∈ [a, b, c] := by
-      by_cases present : v ∈ [a, b, c]
-      · exact present
-      · have tooMany : ([v, a, b, c] : List (Fin n)).Nodup := by simp [present, ab, ac, bc]
-        have bound := nodup_length_le tooMany
-        simp at bound
-        omega
-    rcases inside with rfl | rfl | rfl
-    · exact edge_inside_triangle ax triangle (covers x) (covers y) other.1
-    · exact edge_inside_triangle ax triangle (covers y) (covers z) other.2.1
-    · exact edge_inside_triangle ax triangle (covers z) (covers x) other.2.2
-
--- Lower bound for the static countermodel.
-/-- On at most four vertices static PUC forces any two directed triangles
-sharing an edge to coincide, leaving every closed mediated walk inside one triangle. -/
-theorem four_vertex_static_acyclic {G : TimestampedGraph n} (size : n ≤ 4)
-    (ax : SatisfiesAxiom1 G) (static : SatisfiesStaticAxiom2 G) : SatisfiesAxiom3 G := by
-  apply acyclic_of_unique_triangle ax static.1
-  intro a b c x y z first second
-  obtain ⟨e, inFirst, inSecond⟩ := triangles_share_edge size ax first second
-  exact shared_triangle_identical ax static.2 first second inFirst inSecond
-
--- The finite tests for explicit strict and weak path witnesses.
-local instance (G : TimestampedGraph n) (a b : Fin n) (p : List (Edge (Fin n))) :
-    Decidable (IsMediatedPath G a b p) := by
-  unfold IsMediatedPath IsSimple IsEdgePathMonotone
-  infer_instance
-
--- Nondecreasing heights are decided on an explicit path.
-local instance (G : TimestampedGraph n) (a b : Fin n) (p : List (Edge (Fin n))) :
-    Decidable (IsWeakMediatedPath G a b p) := by
-  unfold IsWeakMediatedPath IsSimple
-  infer_instance
-
--- Decide weak mediation using the complete enumeration of distinct destination lists.
-local instance (G : TimestampedGraph n) (a b : Fin n) : Decidable (MediatedWeak G a b) :=
-  decidable_of_iff
-    (∃ ds ∈ vertexLists n (n - 1), IsWeakMediatedPath G a b (edgesFrom a ds))
-    ⟨fun ⟨ds, _, witness⟩ => ⟨edgesFrom a ds, witness⟩, fun ⟨p, witness⟩ => by
-      have bound := nodup_length_le (vertices := a :: p.map Prod.snd) witness.2.2.2
-      have short : (p.map Prod.snd).length ≤ n - 1 := by simp only [List.length_cons] at bound; omega
-      exact ⟨p.map Prod.snd, mem_vertexLists short (List.nodup_cons.mp witness.2.2.2).2,
-        (edgesFrom_rebuild witness.2.1).symm ▸ witness⟩⟩
-
--- The outward equal-height two-path.
-def equalHeightPath : TimestampedGraph 3 := graphFrom [((0, 1), 0), ((1, 2), 0)]
-
--- The increasing-height square from §2.6.4.
-def reflexivitySquare : TimestampedGraph 4 :=
-  graphFrom [((0, 1), 1), ((1, 2), 2), ((2, 3), 3), ((3, 0), 4)]
-
--- The three spatial edges and their associated creation occurrences.
-def triangleSupport (occurrence : Fin 3) : Edge (Fin 3) :=
-  (occurrence, ⟨(occurrence.val + 1) % 3, by omega⟩)
-
--- The creation height belongs to the occurrence, indexed separately from the spatial walk.
-def triangleEventHeight (occurrence : Fin 3) : Nat := occurrence.val + 1
-
--- Event precedence is strict order by creation height.
-def triangleEventOrder (first second : Fin 3) : Prop :=
-  triangleEventHeight first < triangleEventHeight second
-
--- The event dependencies use the first two successive creation pairs.
-def triangleEventDependency (first second : Fin 3) : Prop :=
-  (first = 0 ∧ second = 1) ∨ (first = 1 ∧ second = 2)
-
--- The spatial snapshot for the creation-event example.
-def spatialTriangle : TimestampedGraph 3 := graphFrom [((0, 1), 1), ((1, 2), 2), ((2, 0), 3)]
-
--- The four-vertex base uses labels A, B, C, D in that order.
-def constructiveBase : TimestampedGraph 4 := graphFrom [((2, 0), 1), ((0, 1), 2), ((1, 3), 4)]
-
--- Add B to C at the constructor height three.
-def constructiveFirst : TimestampedGraph 4 := insertChord constructiveBase (1, 2) 3
-
--- Add D to A at the constructor height five.
-def constructiveCountermodel : TimestampedGraph 4 := insertChord constructiveFirst (3, 0) 5
-
--- The butterfly uses vertex order A, Z, D, C, B.
-def butterflyBase : TimestampedGraph 5 :=
-  graphFrom [((0, 1), 1), ((1, 2), 2), ((2, 3), 3), ((1, 4), 5)]
-
--- Add C to Z at the constructor height four.
-def butterflyFirst : TimestampedGraph 5 := insertChord butterflyBase (3, 1) 4
-
--- Add B to A at the constructor height six to complete the butterfly.
-def butterfly : TimestampedGraph 5 := insertChord butterflyFirst (4, 0) 6
-
--- Weak filtering is strictly weaker even when both closures are acyclic.
-/-- The only weak arrow is 0 to 2, while equal heights exclude every strict arrow. -/
-theorem strict_weak_timestamp_example :
-    (∀ a b, ¬ Mediated equalHeightPath a b) ∧
-    (∀ a b, MediatedWeak equalHeightPath a b ↔ a = 0 ∧ b = 2) ∧
-    SatisfiesAxiom3 equalHeightPath ∧ (∀ a, ¬ Closure (MediatedWeak equalHeightPath) a a) ∧
-    Mediated equalHeightPath ≠ MediatedWeak equalHeightPath := by
-  have weak : ∀ a b, MediatedWeak equalHeightPath a b ↔ a = 0 ∧ b = 2 := by decide
-  have uniform (a b : Fin 3) : equalHeightPath.height (a, b) = 0 := by
-    have all : ∀ a b : Fin 3, equalHeightPath.height (a, b) = 0 := by decide
-    exact all a b
-  have empty (a b : Fin 3) : ¬ Mediated equalHeightPath a b := by
-    rintro ⟨p, length, _, mono, _⟩
-    rcases p with _ | ⟨first, _ | ⟨second, rest⟩⟩
-    · simp at length
-    · simp at length
-    have comparison := (List.pairwise_cons.mp mono).1 second (by simp)
-    rw [uniform first.1 first.2, uniform second.1 second.2] at comparison
-    exact Nat.lt_irrefl _ comparison
-  refine ⟨empty, weak, ?_, ?_, ?_⟩
-  · intro a loop
-    cases loop with
-    | one step => exact empty _ _ step
-    | cons first _ => exact empty _ _ first
-  · have increases {a b} (arrow : MediatedWeak equalHeightPath a b) : a.val < b.val := by
-      obtain ⟨rfl, rfl⟩ := (weak a b).mp arrow
-      decide
-    exact fun a loop => Nat.lt_irrefl _ (closure_rank Fin.val increases loop)
-  · intro eq
-    have arrow := (weak 0 2).mpr ⟨rfl, rfl⟩
-    exact empty 0 2 (eq.symm ▸ arrow)
-
--- The timestamped square has a closure diagonal.
-/-- The two perimeter halves witness mutual influence although direct mediated self-pairs are impossible. -/
-theorem square_closure_reflexive :
-    (∀ x, ¬ Mediated reflexivitySquare x x) ∧ Mediated reflexivitySquare 0 2 ∧
-      Mediated reflexivitySquare 2 0 ∧ Closure (Mediated reflexivitySquare) 0 0 := by
-  have forward : Mediated reflexivitySquare 0 2 := ⟨[(0, 1), (1, 2)], by decide⟩
-  have back : Mediated reflexivitySquare 2 0 := ⟨[(2, 3), (3, 0)], by decide⟩
-  exact ⟨mediated_irreflexive _, forward, back, .cons forward (.one back)⟩
-
--- The spatial triangle and a strict order on its creation events coexist.
-/-- The three spatial edges form a simple cycle. Their distinct creation occurrences
-have heights 1, 2, 3, with the two forward dependencies and no reverse precedence. -/
-theorem spatial_triangle_event_acyclic :
-    IsSimpleCycle spatialTriangle [0, 1, 2] ∧
-    (∀ e, spatialTriangle.height (triangleSupport e) = triangleEventHeight e) ∧
-    triangleEventOrder 0 1 ∧ triangleEventOrder 1 2 ∧ ¬ triangleEventOrder 2 0 ∧
-    (∀ a, ¬ Closure triangleEventDependency a a) := by
-  refine ⟨by decide, by decide, ?_, ?_, ?_, ?_⟩
-  · change 1 < 2
-    decide
-  · change 2 < 3
-    decide
-  · change ¬ 3 < 1
-    decide
-  · apply event_dependency_acyclic triangleEventOrder triangleEventDependency
-    · exact fun h h' => Nat.lt_trans h h'
-    · exact fun a => Nat.lt_irrefl (triangleEventHeight a)
-    · rintro a b (⟨rfl, rfl⟩ | ⟨rfl, rfl⟩)
-      · change 1 < 2
-        decide
-      · change 2 < 3
-        decide
-
-section AccretionCertificates
-
--- Allow reduction through the finite lists in the cycle certificates.
-set_option maxRecDepth 4096
-
--- Exact two-step constructive history on four vertices.
-/-- Both specified support paths pass PUC in their own snapshot, and the two
-constructor heights are three and five. No step adds a long simple cycle. -/
-theorem constructive_four_accretion : SatisfiesConstructiveAxiom2 constructiveCountermodel := by
-  have base : SatisfiesConstructiveAxiom2 constructiveBase := by
-    refine .base (certify_cycles (by decide)) ?_
-    unfold AllSimple2PathsCompliant
-    decide
-  have afterFirst : SatisfiesConstructiveAxiom2 constructiveFirst := by
-    change SatisfiesConstructiveAxiom2 (insertChord constructiveBase (1, 2)
-      (creationHeight constructiveBase 1))
-    exact .accrete base 2 0 1 (by decide) (by decide) (by decide) (certify_cycles (by decide))
-  change SatisfiesConstructiveAxiom2 (insertChord constructiveFirst (3, 0)
-    (creationHeight constructiveFirst 3))
-  exact .accrete afterFirst 0 1 3 (by decide) (by decide) (by decide) (certify_cycles (by decide))
-
--- Four-vertex constructive attainment.
-/-- Three increasing two-edge witnesses give A to C, C to B, and B to A. -/
-theorem constructive_four_countermodel :
-    SatisfiesAxiom1 constructiveCountermodel ∧ SatisfiesConstructiveAxiom2 constructiveCountermodel ∧
-    Mediated constructiveCountermodel 0 2 ∧ Mediated constructiveCountermodel 2 1 ∧
-    Mediated constructiveCountermodel 1 0 ∧ Closure (Mediated constructiveCountermodel) 0 0 := by
-  have ac : Mediated constructiveCountermodel 0 2 := ⟨[(0, 1), (1, 2)], by decide⟩
-  have cb : Mediated constructiveCountermodel 2 1 := ⟨[(2, 0), (0, 1)], by decide⟩
-  have ba : Mediated constructiveCountermodel 1 0 := ⟨[(1, 3), (3, 0)], by decide⟩
-  refine ⟨?_, constructive_four_accretion, ac, cb, ba, .cons ac (.cons cb (.one ba))⟩
-  unfold SatisfiesAxiom1
-  decide
-
--- Exact two-step butterfly history on five vertices.
-/-- Accrete C to Z across Z, D, C and then B to A across A, Z, B at their
-respective constructor heights, with no new simple cycle of length at least four. -/
-theorem butterfly_accretion : SatisfiesConstructiveAxiom2 butterfly := by
-  have base : SatisfiesConstructiveAxiom2 butterflyBase := by
-    refine .base (certify_cycles (by decide)) ?_
-    unfold AllSimple2PathsCompliant
-    decide
-  have afterFirst : SatisfiesConstructiveAxiom2 butterflyFirst := by
-    change SatisfiesConstructiveAxiom2 (insertChord butterflyBase (3, 1)
-      (creationHeight butterflyBase 3))
-    exact .accrete base 1 2 3 (by decide) (by decide) (by decide) (certify_cycles (by decide))
-  change SatisfiesConstructiveAxiom2 (insertChord butterflyFirst (4, 0)
-    (creationHeight butterflyFirst 4))
-  exact .accrete afterFirst 0 1 4 (by decide) (by decide) (by decide) (certify_cycles (by decide))
-
--- Five-vertex static attainment and independence of Axiom 3.
-/-- Both geometric predicates and Axiom 1 hold. The paths from A to D and D to A
-are individually simple and strictly increasing, giving a closure diagonal at A. -/
-theorem butterfly_countermodel :
-    SatisfiesAxiom1 butterfly ∧ SatisfiesStaticAxiom2 butterfly ∧
-    SatisfiesConstructiveAxiom2 butterfly ∧ Mediated butterfly 0 2 ∧ Mediated butterfly 2 0 ∧
-    Closure (Mediated butterfly) 0 0 ∧ ¬ SatisfiesAxiom3 butterfly := by
-  have ad : Mediated butterfly 0 2 := ⟨[(0, 1), (1, 2)], by decide⟩
-  have da : Mediated butterfly 2 0 := ⟨[(2, 3), (3, 1), (1, 4), (4, 0)], by decide⟩
-  have diagonal : Closure (Mediated butterfly) 0 0 := .cons ad (.one da)
-  refine ⟨?_, ⟨certify_cycles (by decide), ?_⟩, butterfly_accretion, ad, da,
-    diagonal, fun acyclic => acyclic 0 diagonal⟩
-  · unfold SatisfiesAxiom1
-    decide
-  · unfold AllSimple2PathsCompliant
-    decide
-
-end AccretionCertificates
-
--- Wrap an integer index onto the finite perimeter.
-def wrapVertex (L : Nat) (positive : 0 < L) (i : Nat) : Fin L :=
-  ⟨i % L, Nat.mod_lt _ positive⟩
-
--- The perimeter carries heights 1,2 on its first arc and 1 through L-2 on its second.
-def timestampedPerimeter (L : Nat) (positive : 0 < L) : TimestampedGraph L where
-  heightAt := fun e =>
-    if e.2 = wrapVertex L positive (e.1.val + 1) then
-      some (if e.1.val < 2 then e.1.val + 1 else e.1.val - 1)
-    else none
-
--- A contiguous segment of successor edges on the perimeter.
-def perimeterArc (L : Nat) (positive : 0 < L) (start length : Nat) : List (Edge (Fin L)) :=
-  (List.range' start length).map (fun i => (wrapVertex L positive i, wrapVertex L positive (i + 1)))
-
--- The perimeter edge set is exactly the successor edges.
-/-- The height map is present exactly when the target is the source's cyclic successor. -/
-private theorem perimeter_edge {L : Nat} (positive : 0 < L) (u v : Fin L) :
-    (timestampedPerimeter L positive).edges (u, v) ↔ v = wrapVertex L positive (u.val + 1) := by
-  simp [TimestampedGraph.edges, timestampedPerimeter]
-
--- Successor commutes with reduction modulo the perimeter length.
-/-- A step after wrapping is identical to wrapping after the step. -/
-private theorem wrap_successor {L : Nat} (positive : 0 < L) (i : Nat) :
-    wrapVertex L positive (i + 1) = wrapVertex L positive ((wrapVertex L positive i).val + 1) :=
-  Fin.ext (Nat.mod_add_mod i L 1).symm
-
--- A contiguous list of perimeter indices forms a directed path.
-/-- It starts at the wrapped first index and finishes at the wrapped index after the last edge. -/
-private theorem perimeter_arc_directed {L : Nat} (positive : 0 < L) (start length : Nat) :
-    DirectedEdgePath (timestampedPerimeter L positive).edges (wrapVertex L positive start)
-      (wrapVertex L positive (start + length)) (perimeterArc L positive start length) := by
-  induction length generalizing start with
-  | zero => simp [perimeterArc, DirectedEdgePath]
-  | succ length ih =>
-    simp only [perimeterArc, List.range'_succ, List.map_cons]
-    refine ⟨(perimeter_edge positive _ _).mpr (wrap_successor positive start), rfl, ?_⟩
-    have endpoint : start + (length + 1) = start + 1 + length := by omega
-    rw [endpoint]
-    exact ih (start + 1)
-
--- Perimeter vertices in a contiguous segment.
-/-- The initial vertex and all targets are the consecutive indices including both endpoints. -/
-private theorem perimeter_arc_vertices {L : Nat} (positive : 0 < L) (start length : Nat) :
-    wrapVertex L positive start :: (perimeterArc L positive start length).map Prod.snd =
-      (List.range' start (length + 1)).map (wrapVertex L positive) := by
-  simp only [perimeterArc, List.map_map, List.range'_succ, List.map_cons]
-  congr 1
-  rw [List.range'_succ_left, List.map_map]
-  rfl
-
--- Simplicity of a segment through at most one wrap.
-/-- Two increasing indices in the segment remain distinct after wrapping when
-the segment either stops short of the wrap or starts strictly after zero. -/
-private theorem perimeter_arc_simple {L : Nat} (positive : 0 < L) {start length : Nat}
-    (bound : start + length ≤ L) (noRepeat : 0 < start ∨ start + length < L) :
-    IsSimple (wrapVertex L positive start) (perimeterArc L positive start length) := by
-  unfold IsSimple
-  rw [perimeter_arc_vertices]
-  apply List.pairwise_map.mpr
-  apply (List.pairwise_lt_range' (s := start) (n := length + 1)).imp_of_mem
-  intro i j hi hj lt eq
-  have lo := (List.mem_range'_1.mp hi).1
-  have high := (List.mem_range'_1.mp hj).2
-  have iLt : i < L := by omega
-  have vals : i % L = j % L := congrArg Fin.val eq
-  rw [Nat.mod_eq_of_lt iLt] at vals
-  by_cases jLt : j < L
-  · rw [Nat.mod_eq_of_lt jLt] at vals
-    omega
-  · have atWrap : j = L := by omega
-    subst j
-    simp at vals
-    omega
-
--- Perimeter heights in the unwrapped source index range.
-/-- Each edge in either arc reads the height assigned to its natural-number source index. -/
-private theorem perimeter_arc_edge_height {L : Nat} (positive : 0 < L) {i : Nat} (inside : i < L) :
-    (timestampedPerimeter L positive).height (wrapVertex L positive i, wrapVertex L positive (i + 1)) =
-      (if i < 2 then i + 1 else i - 1) := by
-  change (if wrapVertex L positive (i + 1) = wrapVertex L positive ((wrapVertex L positive i).val + 1)
-    then some (if (wrapVertex L positive i).val < 2 then (wrapVertex L positive i).val + 1
-      else (wrapVertex L positive i).val - 1) else none).getD 0 = _
-  rw [ite_eq_left (wrap_successor positive i)]
-  simp [wrapVertex, Nat.mod_eq_of_lt inside]
-
--- Strict increase along either side of the split.
-/-- An arc within one height range inherits strict increase from its unwrapped indices. -/
-private theorem perimeter_arc_mono {L : Nat} (positive : 0 < L) {start length : Nat}
-    (bound : start + length ≤ L) (side : start + length ≤ 2 ∨ 2 ≤ start) :
-    IsEdgePathMonotone (timestampedPerimeter L positive).height
-      (perimeterArc L positive start length) := by
-  unfold IsEdgePathMonotone perimeterArc
-  apply List.pairwise_map.mpr
-  apply (List.pairwise_lt_range' (s := start) (n := length)).imp_of_mem
-  intro i j hi hj lt
-  obtain ⟨iLo, iHi⟩ := List.mem_range'_1.mp hi
-  obtain ⟨jLo, jHi⟩ := List.mem_range'_1.mp hj
-  rw [perimeter_arc_edge_height positive (by omega : i < L),
-    perimeter_arc_edge_height positive (by omega : j < L)]
-  rcases side with before | after
-  · simp only [ite_eq_left (by omega : i < 2), ite_eq_left (by omega : j < 2)]
-    omega
-  · simp only [ite_eq_right (by omega : ¬ i < 2), ite_eq_right (by omega : ¬ j < 2)]
-    omega
-
--- The two simple increasing arcs of every directed perimeter of length at least four.
-/-- The arcs have lengths two and L minus two. Vertex 1 is the sole interior
-vertex of the first arc and cannot occur in the interior of the return arc. -/
-theorem perimeter_increasing_arcs (L : Nat) (size : 4 ≤ L) :
-    let positive : 0 < L := by omega
-    let G := timestampedPerimeter L positive
-    let a := wrapVertex L positive 0
-    let b := wrapVertex L positive 2
-    let left := perimeterArc L positive 0 2
-    let right := perimeterArc L positive 2 (L - 2)
-    left.length = 2 ∧ right.length = L - 2 ∧
-    (∀ v, v ∈ (left.map Prod.snd).dropLast → v ∉ (right.map Prod.snd).dropLast) ∧
-    IsMediatedPath G a b left ∧ IsMediatedPath G b a right := by
-  dsimp only
-  have positive : 0 < L := by omega
-  have wrapEnd : wrapVertex L positive (2 + (L - 2)) = wrapVertex L positive 0 := by
-    have sum : 2 + (L - 2) = L := by omega
-    apply Fin.ext
-    simp [wrapVertex, sum]
-  refine ⟨by simp [perimeterArc], by simp [perimeterArc], ?_, ?_, ?_⟩
-  · intro v inside inRight
-    have eq : v = wrapVertex L positive 1 := by
-      simpa [perimeterArc, List.range'_succ] using inside
-    have inTargets := List.dropLast_subset _ inRight
-    simp only [perimeterArc, List.map_map, List.mem_map, Function.comp_apply] at inTargets
-    obtain ⟨i, hi, target⟩ := inTargets
-    obtain ⟨lower, upper⟩ := List.mem_range'_1.mp hi
-    have vals : (i + 1) % L = 1 % L := congrArg Fin.val (target.trans eq)
-    rw [Nat.mod_eq_of_lt (by omega : 1 < L)] at vals
-    by_cases beforeWrap : i + 1 < L
-    · rw [Nat.mod_eq_of_lt beforeWrap] at vals
-      omega
-    · have atWrap : i + 1 = L := by omega
-      rw [atWrap, Nat.mod_self] at vals
-      omega
-  · exact ⟨by simp [perimeterArc], perimeter_arc_directed positive 0 2,
-      perimeter_arc_mono positive (by omega) (Or.inl (by decide)),
-      perimeter_arc_simple positive (by omega) (Or.inr (by omega))⟩
-  · refine ⟨by simp [perimeterArc]; omega, ?_,
-      perimeter_arc_mono positive (by omega) (Or.inr (by decide)),
-      perimeter_arc_simple positive (by omega) (Or.inl (by decide))⟩
-    rw [← wrapEnd]
-    exact perimeter_arc_directed positive 2 (L - 2)
-
--- Failure of asymmetry for an arbitrary perimeter.
-/-- The two increasing arcs witness both directions of mediated influence and a diagonal in its closure. -/
-theorem perimeter_mutual_mediation (L : Nat) (size : 4 ≤ L) :
-    let positive : 0 < L := by omega
-    let G := timestampedPerimeter L positive
-    let a := wrapVertex L positive 0
-    let b := wrapVertex L positive 2
-    a.val = 0 ∧ b.val = 2 ∧ Mediated G a b ∧ Mediated G b a ∧ Closure (Mediated G) a a := by
-  obtain ⟨_, _, _, left, right⟩ := perimeter_increasing_arcs L size
-  exact ⟨by simp [wrapVertex], Nat.mod_eq_of_lt (by omega),
-    ⟨_, left⟩, ⟨_, right⟩, .cons ⟨_, left⟩ (.one ⟨_, right⟩)⟩
-
--- The constructive threshold is attained at four vertices.
-/-- Axiom 1 alone rules out smaller examples, and the four-vertex accretion attains the bound. -/
-theorem least_constructive_countermodel :
-    (∀ {n} (G : TimestampedGraph n), n < 4 → SatisfiesAxiom1 G → SatisfiesAxiom3 G) ∧
-    (∃ G : TimestampedGraph 4, SatisfiesAxiom1 G ∧ SatisfiesConstructiveAxiom2 G ∧
-      ¬ SatisfiesAxiom3 G) := by
-  refine ⟨fun G size ax => three_vertex_axiom1_acyclic (G := G) (by omega) ax, ?_⟩
-  obtain ⟨ax, constructed, _, _, _, diagonal⟩ := constructive_four_countermodel
-  exact ⟨constructiveCountermodel, ax, constructed, fun acyclic => acyclic 0 diagonal⟩
-
--- The static threshold is attained at five vertices.
-/-- Smaller graphs satisfying both local static predicates are acyclic, while the butterfly is cyclic. -/
-theorem least_static_countermodel :
-    (∀ {n} (G : TimestampedGraph n), n < 5 → SatisfiesAxiom1 G →
-      SatisfiesStaticAxiom2 G → SatisfiesAxiom3 G) ∧
-    (∃ G : TimestampedGraph 5, SatisfiesAxiom1 G ∧ SatisfiesStaticAxiom2 G ∧
-      SatisfiesConstructiveAxiom2 G ∧ ¬ SatisfiesAxiom3 G) := by
-  refine ⟨fun G size ax static => four_vertex_static_acyclic (G := G) (by omega) ax static, ?_⟩
-  obtain ⟨ax, static, constructed, _, _, _, cyclic⟩ := butterfly_countermodel
-  exact ⟨butterfly, ax, static, constructed, cyclic⟩
-
-#print axioms least_constructive_countermodel
-#print axioms least_static_countermodel
-#print axioms perimeter_mutual_mediation
-#print axioms spatial_triangle_event_acyclic
-
-end LocalInadequacy
+import QBD.Ch02.L2_6_2_EffectiveInfluence
+import QBD.Ch02.L2_6_3_StrictTimestamps
+import QBD.Ch02.L2_6_4_FailureOfReflexivity
+import QBD.Ch02.L2_6_5_FailureOfAsymmetry
+import QBD.Ch02.L2_6_6_CausalAcyclicityVsSpatialTriangulation
+import QBD.Ch02.L2_6_7_LeastConstructiveCountermodel
+import QBD.Ch02.L2_6_8_LeastStaticCountermodel
+
+namespace QBD.Ch02
+
+/-- The two local axioms permit both mutual effective influence and a closure diagonal. -/
+theorem inadequacy_of_local_axioms :
+    (∃ G : FinTimestampedGraph 4, SatisfiesAxiom1 G ∧ SatisfiesConstructiveAxiom2 G ∧
+      ¬ SatisfiesAxiom3 G) ∧
+    (∃ G : FinTimestampedGraph 5, SatisfiesAxiom1 G ∧ SatisfiesStaticAxiom2 G ∧
+      SatisfiesConstructiveAxiom2 G ∧ (∀ a, ¬ FinMediated G a a) ∧
+      ∃ a b, a ≠ b ∧ FinMediated G a b ∧ FinMediated G b a ∧ Reachable (FinMediated G) a a) := by
+  obtain ⟨links, static, built, forward, backward, loop, _⟩ := butterfly_countermodel
+  exact ⟨least_constructive_countermodel.2,
+    ⟨butterfly, links, static, built, mediated_irreflexive _, 0, 2, by decide, forward, backward, loop⟩⟩
+
+end QBD.Ch02
+
+#print axioms QBD.Ch02.inadequacy_of_local_axioms
 ```
 
 **Verification Summary:**
 
-The machine-checked proofs confirm that local Axioms 1 and 2 permit mediated asymmetry failure at every length $L \ge 4$, distinguish spatial triangles from event cycles, and establish exact vertex minimality for both minimal countermodels, certifying **Independence of Axiom 3** <Ref id="2.7.6" label="§2.7.6" />. Distributed enforcement costs and probabilistic horizon misses remain outside this finite countermodel formalization. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the logical claims of **Inadequacy of Local Axioms** <Ref id="2.6.1" label="§2.6.1" />.
+The machine-checked proof unifies all seven per-lemma certificates into a single closed theorem confirming that local directed-link and geometric-constructibility constraints cannot prevent mediated causal loops, with exact four-vertex constructive and five-vertex static minima. Global enforcement algorithms remain outside this inadequacy assembly. The Lean 4 kernel accepts the closed proof term using only standard axioms, certifying the logical synthesis of **Inadequacy of Local Axioms** <Ref id="2.6.9" label="§2.6.9" />.
 
 **In Plain English:**  
 Section 2.6.9.3 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
@@ -5170,6 +5430,23 @@ $$
 $$
 
 Concatenation of finite $R$-chains makes $R^+$ transitive. If $uR^+v$ and $vR^+u$, concatenation would give $uR^+u$, so $R^+$ is asymmetric as well. The strict partial order in this axiom is $R^+$; the original time-respecting simple-path relation need not be transitive. The occurrence dependency order is a separate chronological relation on creation records (**Monotonicity of History** <Ref id="1.4.5" label="§1.4.5" />).
+
+**Lean 4 (`QBD.Ch02.Defs`):**
+
+```lean
+/-- A simple directed witness with at least two edges and strictly increasing active heights. -/
+def IsMediatedPath {V : Type u} (G : RelTimestampedGraph V) (a b : V)
+    (path : List (Edge V)) : Prop :=
+  2 ≤ path.length ∧ DirectedEdgePath G.edges a b path ∧
+    IsEdgePathMonotone G.height path ∧ IsSimple a path
+
+def Mediated {V : Type u} (G : RelTimestampedGraph V) (a b : V) : Prop :=
+  ∃ path, IsMediatedPath G a b path
+
+/-- §2.7.1 Axiom 3. The nonempty closure of effective influence is irreflexive. -/
+def AcyclicEffectiveCausality {V : Type u} (G : RelTimestampedGraph V) : Prop :=
+  (DiGraph.mk (Mediated G)).DAG
+```
 
 **In Plain English:**  
 Causality is strictly acyclic: an event can never be its own cause. This prevents grandfather paradoxes and closed timeline loops.
@@ -5272,6 +5549,217 @@ Section 2.7.3.1 formalizes the properties of the QBD proof regarding finite-radi
 
 ---
 
+### 2.7.3.4 Type-Theoretic Validation via Lean 4 Core {#2.7.3.4}
+
+:::note[**Lean 4 Encoding of Finite-Radius Indistinguishability via Local Ball Isomorphism**]
+:::
+
+Type-theoretic certification of the local-horizon blindness established in **Finite-Radius Indistinguishability** <Ref id="2.7.3" label="§2.7.3" /> proceeds via the following verification strategy:
+
+1.  **Model:** Pairs of finite timestamped graphs parameterized by an arbitrary inspection radius, radius-bounded neighborhood balls, and global mediated acyclicity predicates represent finite-radius observability.
+2.  **Certified Claims:** The module certifies that for every finite inspection radius there exist two graphs with identical local neighborhoods around the candidate site that disagree on **Axiom 3 Acyclic Effective Causality** <Ref id="2.7.1" label="§2.7.1" /> in **Finite-Radius Indistinguishability** <Ref id="2.7.3.1" label="§2.7.3.1" />.
+3.  **Scope Boundary:** Indistinguishability applies to deterministic checks restricted to a fixed combinatorial ball radius. Global search or probabilistic depth-scaled guards are analyzed in the subsequent modules.
+
+```lean
+import QBD.Ch02.L2_6_5_FailureOfAsymmetry
+
+namespace QBD.Ch02
+
+universe u
+
+/-- A rooted ball uses distance in the undirected support of the snapshot. -/
+def InRootedBall {V : Type u} (G : RelTimestampedGraph V) (root : V) (r : Nat) (x : V) : Prop :=
+  ∃ path, DirectedEdgePath (fun e => G.edges e ∨ G.edges e.swap) root x path ∧ path.length ≤ r
+
+/-- Equality of rooted vertex sets and induced directed edges and active heights. -/
+def SameRootedBall {V : Type u} (G H : RelTimestampedGraph V) (root : V) (r : Nat) : Prop :=
+  (∀ x, InRootedBall G root r x ↔ InRootedBall H root r x) ∧
+  ∀ a b, InRootedBall G root r a → InRootedBall G root r b →
+    (G.edges (a, b) ↔ H.edges (a, b)) ∧ (G.edges (a, b) → G.height (a, b) = H.height (a, b))
+
+private abbrev Ring (r : Nat) := Fin (2 * (r + 2))
+
+private def ringVertex (r i : Nat) : Ring r := wrapVertex _ (by omega) i
+
+private def closedRing (r : Nat) : RelTimestampedGraph (Ring r) :=
+  ⟨fun e => e.2 = ringVertex r (e.1.val + 1), fun e => e.1.val % (r + 2)⟩
+
+private def openRing (r : Nat) : RelTimestampedGraph (Ring r) :=
+  ⟨fun e => (closedRing r).edges e ∧ e.1.val ≠ r + 1, (closedRing r).height⟩
+
+private def ringDistance {r : Nat} (v : Ring r) : Nat := min v.val (2 * (r + 2) - v.val)
+
+private def openRank {r : Nat} (v : Ring r) : Nat :=
+  if v.val < r + 2 then v.val + r + 2 else v.val - (r + 2)
+
+private theorem ring_successor {r : Nat} {a b : Ring r} (edge : (closedRing r).edges (a, b)) :
+    b.val = a.val + 1 ∨ (a.val + 1 = 2 * (r + 2) ∧ b.val = 0) := by
+  have bValue : b.val = (a.val + 1) % (2 * (r + 2)) := congrArg Fin.val edge
+  have within := a.isLt
+  by_cases last : a.val + 1 = 2 * (r + 2)
+  · exact Or.inr ⟨last, by simpa [last] using bValue⟩
+  · exact Or.inl (bValue.trans (Nat.mod_eq_of_lt (by omega)))
+
+private theorem ring_distance_step {r : Nat} {a b : Ring r} (edge : (closedRing r).edges (a, b)) :
+    ringDistance b ≤ ringDistance a + 1 ∧ ringDistance a ≤ ringDistance b + 1 := by
+  rcases ring_successor edge with next | ⟨last, zero⟩ <;>
+    simp only [ringDistance, Nat.min_def] <;> split <;> split <;> omega
+
+private theorem ring_distance_walk {r : Nat} {a b : Ring r} {path : List (Edge (Ring r))}
+    (walk : DirectedEdgePath (fun e => (closedRing r).edges e ∨ (closedRing r).edges e.swap) a b path) :
+    ringDistance b ≤ ringDistance a + path.length := by
+  induction path generalizing a with
+  | nil =>
+    have equal : a = b := walk
+    simp [equal]
+  | cons e rest ih =>
+    have next : ringDistance e.2 ≤ ringDistance a + 1 := by
+      rw [← walk.2.1]
+      exact walk.1.elim (fun edge => (ring_distance_step edge).1) (fun edge => (ring_distance_step edge).2)
+    have tail := ih walk.2.2
+    simp only [List.length_cons]
+    omega
+
+private theorem open_walk {r : Nat} {a b : Ring r} {path : List (Edge (Ring r))}
+    (walk : DirectedEdgePath (fun e => (closedRing r).edges e ∨ (closedRing r).edges e.swap) a b path)
+    (budget : ringDistance a + path.length ≤ r) :
+    DirectedEdgePath (fun e => (openRing r).edges e ∨ (openRing r).edges e.swap) a b path := by
+  induction path generalizing a with
+  | nil => exact walk
+  | cons e rest ih =>
+    have far (x : Ring r) (value : x.val = r + 1) : ringDistance x = r + 1 := by
+      simp only [ringDistance, Nat.min_def, value]
+      split <;> omega
+    obtain ⟨edge, source, tail⟩ := walk
+    have step : ringDistance e.2 ≤ ringDistance a + 1 := by
+      rw [← source]
+      exact edge.elim (fun edge => (ring_distance_step edge).1) (fun edge => (ring_distance_step edge).2)
+    have smaller : ringDistance e.2 + rest.length ≤ r := by
+      simp only [List.length_cons] at budget
+      omega
+    refine ⟨?_, source, ih tail smaller⟩
+    rcases edge with forward | reverse
+    · exact Or.inl ⟨forward, fun equal => by
+        have distance := far e.1 equal
+        rw [source] at distance
+        omega⟩
+    · exact Or.inr ⟨reverse, fun equal => by have distance := far e.2 equal; omega⟩
+
+private theorem same_ring_balls (r : Nat) : SameRootedBall (closedRing r) (openRing r) (ringVertex r 0) r := by
+  have rootDistance : ringDistance (ringVertex r 0) = 0 := by simp [ringDistance, ringVertex, wrapVertex]
+  constructor
+  · intro x
+    constructor
+    · rintro ⟨p, walk, length⟩
+      exact ⟨p, open_walk walk (by simpa [rootDistance] using length), length⟩
+    · rintro ⟨p, walk, length⟩
+      have liftWalk (a b : Ring r) {edges : List (Edge (Ring r))}
+          (w : DirectedEdgePath (fun e => (openRing r).edges e ∨ (openRing r).edges e.swap) a b edges) :
+          DirectedEdgePath (fun e => (closedRing r).edges e ∨ (closedRing r).edges e.swap) a b edges := by
+        induction edges generalizing a with
+        | nil => exact w
+        | cons _ _ ih => exact ⟨w.1.imp And.left And.left, w.2.1, ih _ w.2.2⟩
+      exact ⟨p, liftWalk _ _ walk, length⟩
+  · intro a b aBall _
+    obtain ⟨p, walk, length⟩ := aBall
+    have close := ring_distance_walk walk
+    have inside : ringDistance a ≤ r := by omega
+    have notRemoved : a.val ≠ r + 1 := by
+      intro equal
+      simp only [ringDistance, equal, Nat.min_def] at inside
+      split at inside <;> omega
+    exact ⟨⟨fun edge => ⟨edge, notRemoved⟩, And.left⟩, fun _ => rfl⟩
+
+private theorem open_rank_step {r : Nat} {a b : Ring r} (edge : (openRing r).edges (a, b)) :
+    openRank b = openRank a + 1 := by
+  obtain ⟨present, cut⟩ := edge
+  change a.val ≠ r + 1 at cut
+  have aBound := a.isLt
+  have bBound := b.isLt
+  rcases ring_successor present with next | ⟨last, zero⟩ <;>
+    simp only [openRank] <;> split <;> split <;> omega
+
+private theorem open_rank_walk {r : Nat} {a b : Ring r} {path : List (Edge (Ring r))}
+    (walk : DirectedEdgePath (openRing r).edges a b path) : openRank b = openRank a + path.length := by
+  induction path generalizing a with
+  | nil =>
+    have equal : a = b := walk
+    simp [equal]
+  | cons e rest ih =>
+    have step := open_rank_step walk.1
+    rw [walk.2.1] at step
+    have tail := ih walk.2.2
+    simp only [List.length_cons]
+    omega
+
+private theorem open_ring_acyclic (r : Nat) : AcyclicEffectiveCausality (openRing r) := by
+  have rises : StrictCausalMonotonicity (Mediated (openRing r)) openRank := by
+    rintro a b ⟨p, length, directed, _, _⟩
+    have distance := open_rank_walk directed
+    omega
+  exact rises.dag
+
+private theorem closed_ring_arc (r start : Nat) (half : start = 0 ∨ start = r + 2) :
+    Mediated (closedRing r) (ringVertex r start) (ringVertex r (start + (r + 2))) := by
+  let p := perimeterArc (2 * (r + 2)) (by omega) start (r + 2)
+  refine ⟨p, by simp [p, perimeterArc], ?_, ?_, ?_⟩
+  · have directed := perimeter_arc_directed (L := 2 * (r + 2)) (by omega) start (r + 2)
+    have transport {a b : Ring r} {path : List (Edge (Ring r))}
+        (walk : DirectedEdgePath (timestampedPerimeter (2 * (r + 2)) (by omega)).edges a b path) :
+        DirectedEdgePath (closedRing r).edges a b path := by
+      induction path generalizing a with
+      | nil => exact walk
+      | cons e rest ih =>
+        exact ⟨(perimeter_edge (by omega) e.1 e.2).mp walk.1, walk.2.1, ih walk.2.2⟩
+    exact transport directed
+  · unfold IsEdgePathMonotone
+    apply List.pairwise_map.mpr
+    apply (List.pairwise_lt_range' (s := start) (n := r + 2)).imp_of_mem
+    intro i j hi hj order
+    obtain ⟨iLo, _⟩ := List.mem_range'_1.mp hi
+    obtain ⟨_, jHi⟩ := List.mem_range'_1.mp hj
+    change (i % (2 * (r + 2))) % (r + 2) < (j % (2 * (r + 2))) % (r + 2)
+    rw [Nat.mod_eq_of_lt (by omega : i < 2 * (r + 2)), Nat.mod_eq_of_lt (by omega : j < 2 * (r + 2))]
+    rcases half with zero | midpoint
+    · rwa [Nat.mod_eq_of_lt (by omega : i < r + 2), Nat.mod_eq_of_lt (by omega : j < r + 2)]
+    · rw [Nat.mod_eq_sub_mod (by omega : r + 2 ≤ i), Nat.mod_eq_sub_mod (by omega : r + 2 ≤ j)]
+      rw [Nat.mod_eq_of_lt (by omega : i - (r + 2) < r + 2),
+        Nat.mod_eq_of_lt (by omega : j - (r + 2) < r + 2)]
+      omega
+  · exact perimeter_arc_simple (by omega) (by omega) (by omega)
+
+/-- §2.7.3. Deleting a single perimeter edge outside the observed ball changes Axiom 3. -/
+theorem finite_radius_indistinguishability (r : Nat) (_positive : 1 ≤ r) :
+    ∃ (closed opened : RelTimestampedGraph (Fin (2 * r + 4))) (root : Fin (2 * r + 4)),
+      SameRootedBall closed opened root r ∧ AcyclicEffectiveCausality opened ∧
+      Reachable (Mediated closed) root root := by
+  have first := closed_ring_arc r 0 (Or.inl rfl)
+  rw [Nat.zero_add] at first
+  have second := closed_ring_arc r (r + 2) (Or.inr rfl)
+  have closes : ringVertex r (r + 2 + (r + 2)) = ringVertex r 0 := by
+    apply Fin.ext
+    have length : r + 2 + (r + 2) = 2 * (r + 2) := by omega
+    simp [ringVertex, wrapVertex, length]
+  have loop : Reachable (Mediated (closedRing r)) (ringVertex r 0) (ringVertex r 0) :=
+    .tail (.single first) (closes ▸ second)
+  have size : 2 * r + 4 = 2 * (r + 2) := by omega
+  rw [size]
+  exact ⟨closedRing r, openRing r, ringVertex r 0, same_ring_balls r, open_ring_acyclic r, loop⟩
+
+end QBD.Ch02
+
+#print axioms QBD.Ch02.finite_radius_indistinguishability
+```
+
+**Verification Summary:**
+
+The machine-checked proof constructs, for every finite inspection radius, two timestamped graphs sharing identical local neighborhoods around the candidate site while differing in global mediated acyclicity, confirming that no fixed-radius local rule can decide the third axiom. Probabilistic and depth-scaled guards remain outside this deterministic impossibility module. The Lean 4 kernel accepts the closed proof term using only standard axioms, certifying the horizon limitation of **Finite-Radius Indistinguishability** <Ref id="2.7.3" label="§2.7.3" />.
+
+**In Plain English:**  
+Machine-checked Lean 4 proofs certify the discrete claims formalized in Section 2.7.3.4.
+
+---
+
 ### 2.7.4 Lemma: Bounded Reverse-Witness Misses {#2.7.4}
 
 :::info[**Local PUC Approximation via Conditional Miss Probability for a Bounded Reverse Search**]
@@ -5342,6 +5830,452 @@ Section 2.7.4.1 formalizes the properties of the QBD proof regarding bounded rev
 
 ---
 
+### 2.7.4.3 Type-Theoretic Validation via Lean 4 Core {#2.7.4.3}
+
+:::note[**Lean 4 Encoding of Bounded Reverse-Witness Misses via Degree-Three Catalogs and Prefix Tails**]
+:::
+
+Type-theoretic certification of the finite rational reverse-witness miss bounds established in **Bounded Reverse-Witness Misses** <Ref id="2.7.4" label="§2.7.4" /> proceeds via the following verification strategy:
+
+1.  **Model:** Degree-three support catalogs, finite simple-route enumerations, rational prefix weights, finite geometric tails, and multi-tick union bounds represent bounded-depth reverse-path screening.
+2.  **Certified Claims:** The module certifies degree-three catalog size bounds, prefix probability bounds, finite geometric tail inequalities, one-tick miss bounds from abstract and cataloged counts, and the multi-tick reverse-witness miss bound at logarithmic depth plus three in **Bounded Reverse-Witness Misses** <Ref id="2.7.4.1" label="§2.7.4.1" />.
+3.  **Scope Boundary:** The probabilistic interface accepts finite rational event weights and a union-bound premise. Measure-theoretic finite union bounds and real-valued asymptotic convergence at the logarithmic cutoff are certified separately in **Type-Theoretic Validation via Lean 4 and Mathlib** <Ref id="2.7.4.4" label="§2.7.4.4" />.
+
+```lean
+import QBD.Ch02.Defs
+import Init.Data.Rat
+import Init.Grind.Ordered.Rat
+
+namespace QBD.Ch02
+
+/-- The cutoff used in the bounded reverse search. -/
+def reverseWitnessCutoff (N : Nat) : Nat := Nat.log2 N + 3
+
+def reverseWitnessMissBound (N : Nat) (p : Rat) : Rat :=
+  18 * (N : Rat) * (2 * p) ^ reverseWitnessCutoff N / (1 - 2 * p)
+
+/-- A finite sum over indices from zero to `terms - 1`. -/
+def rationalPrefixSum (f : Nat → Rat) : Nat → Rat
+  | 0 => 0
+  | terms + 1 => rationalPrefixSum f terms + f terms
+
+variable {N : Nat}
+
+/-- Checkable hypotheses on a degree-three undirected support. -/
+structure DegreeThreeSupport (neighbors : Fin N → List (Fin N)) : Prop where
+  distinct : ∀ v, (neighbors v).Nodup
+  degree : ∀ v, (neighbors v).length ≤ 3
+  symmetric : ∀ {u v}, v ∈ neighbors u → u ∈ neighbors v
+
+/-- After the first edge, exclude the immediately preceding vertex. -/
+def reverseExtensions (neighbors : Fin N → List (Fin N)) (previous current : Fin N) :
+    Nat → List (List (Fin N))
+  | 0 => [[]]
+  | length + 1 => ((neighbors current).erase previous).flatMap fun next =>
+      (reverseExtensions neighbors current next length).map (next :: ·)
+
+def reverseRouteCatalog (neighbors : Fin N → List (Fin N)) (root : Fin N) :
+    Nat → List (List (Fin N))
+  | 0 => [[]]
+  | length + 1 => (neighbors root).flatMap fun next =>
+      (reverseExtensions neighbors root next length).map (next :: ·)
+
+/-- A site starts with an ordered pair of distinct neighbors of a middle vertex. -/
+def candidateSiteCatalog (neighbors : Fin N → List (Fin N)) : List (Fin N × Fin N × Fin N) :=
+  (List.finRange N).flatMap fun middle => (neighbors middle).flatMap fun v =>
+    ((neighbors middle).erase v).map fun u => (v, middle, u)
+
+private theorem flatMap_length_bound {α β : Type} (xs : List α) (branch : α → List β) (width : Nat)
+    (bounded : ∀ x ∈ xs, (branch x).length ≤ width) :
+    (xs.flatMap branch).length ≤ xs.length * width := by
+  induction xs with
+  | nil => simp
+  | cons x rest ih =>
+    have current := bounded x (by simp)
+    have remaining := ih (fun y member => bounded y (List.mem_cons_of_mem _ member))
+    simp only [List.flatMap_cons, List.length_append, List.length_cons, Nat.succ_mul]
+    omega
+
+private theorem DegreeThreeSupport.erase_length {neighbors : Fin N → List (Fin N)}
+    (support : DegreeThreeSupport neighbors) {v previous : Fin N} (present : previous ∈ neighbors v) :
+    ((neighbors v).erase previous).length ≤ 2 := by
+  rw [List.length_erase_of_mem present]
+  have degree := support.degree v
+  omega
+
+private theorem reverse_extension_count {neighbors : Fin N → List (Fin N)}
+    (support : DegreeThreeSupport neighbors) (length : Nat) {previous current : Fin N}
+    (edge : previous ∈ neighbors current) : (reverseExtensions neighbors previous current length).length ≤ 2 ^ length := by
+  induction length generalizing previous current with
+  | zero => simp [reverseExtensions]
+  | succ length ih =>
+    have branches := flatMap_length_bound ((neighbors current).erase previous)
+      (fun next => (reverseExtensions neighbors current next length).map (next :: ·)) (2 ^ length)
+      (fun next member => by
+        rw [List.length_map]
+        exact ih (support.symmetric (List.mem_of_mem_erase member)))
+    exact Nat.le_trans branches (by
+      rw [Nat.pow_succ']
+      exact Nat.mul_le_mul_right _ (support.erase_length edge))
+
+/-- Degree three bounds the first step by three, each extension by two, and sites by `6N`. -/
+theorem degree_three_catalog_bounds {neighbors : Fin N → List (Fin N)}
+    (support : DegreeThreeSupport neighbors) :
+    (candidateSiteCatalog neighbors).length ≤ 6 * N ∧
+    ∀ root length, (reverseRouteCatalog neighbors root (length + 1)).length ≤ 3 * 2 ^ length := by
+  constructor
+  · have budget := flatMap_length_bound (List.finRange N) (fun middle =>
+      (neighbors middle).flatMap fun v => ((neighbors middle).erase v).map fun u => (v, middle, u)) 6
+      (fun middle _ => by
+        apply Nat.le_trans (flatMap_length_bound (neighbors middle) _ 2 ?_)
+        · exact Nat.mul_le_mul_right _ (support.degree middle)
+        · intro v member
+          simpa using support.erase_length member)
+    simpa [candidateSiteCatalog, Nat.mul_comm] using budget
+  · intro root length
+    apply Nat.le_trans (flatMap_length_bound (neighbors root) _ (2 ^ length) ?_)
+    · exact Nat.mul_le_mul_right _ (support.degree root)
+    · intro next member
+      rw [List.length_map]
+      exact reverse_extension_count support length (support.symmetric member)
+
+private theorem reverse_extension_complete {neighbors : Fin N → List (Fin N)}
+    (support : DegreeThreeSupport neighbors) {E : Edge (Fin N) → Prop}
+    (covered : ∀ a b, E (a, b) → b ∈ neighbors a) {previous current finish : Fin N} {ds : List (Fin N)}
+    (walk : DirectedEdgePath E current finish (edgesFrom current ds))
+    (distinct : (previous :: current :: ds).Nodup) :
+    ds ∈ reverseExtensions neighbors previous current ds.length := by
+  induction ds generalizing previous current with
+  | nil => simp [reverseExtensions]
+  | cons next rest ih =>
+    have different : next ≠ previous := fun eq => (List.nodup_cons.mp distinct).1 (by simp [← eq])
+    have choice := (support.distinct current).mem_erase_iff.mpr ⟨different, covered _ _ walk.1⟩
+    exact List.mem_flatMap.mpr ⟨next, choice,
+      List.mem_map.mpr ⟨rest, ih walk.2.2 (List.nodup_cons.mp distinct).2, rfl⟩⟩
+
+/-- Every directed simple path on the support is represented in the route catalog. -/
+theorem simple_route_in_catalog {neighbors : Fin N → List (Fin N)}
+    (support : DegreeThreeSupport neighbors) {E : Edge (Fin N) → Prop}
+    (covered : ∀ a b, E (a, b) → b ∈ neighbors a) {a b : Fin N} {path : List (Edge (Fin N))}
+    (walk : DirectedEdgePath E a b path) (simple : IsSimple a path) :
+    path.map Prod.snd ∈ reverseRouteCatalog neighbors a path.length := by
+  have rebuilt := walk.edgesFrom_rebuild
+  have directed : DirectedEdgePath E a b (edgesFrom a (path.map Prod.snd)) := rebuilt.symm ▸ walk
+  have length : (path.map Prod.snd).length = path.length := List.length_map Prod.snd
+  rw [← length]
+  unfold IsSimple at simple
+  generalize path.map Prod.snd = ds at directed simple ⊢
+  cases ds with
+  | nil => simp [reverseRouteCatalog]
+  | cons next rest =>
+    exact List.mem_flatMap.mpr ⟨next, covered _ _ directed.1,
+      List.mem_map.mpr ⟨rest, reverse_extension_complete support covered directed.2.2 simple, rfl⟩⟩
+
+/-- The site catalog contains each simple two-path in the directed support. -/
+theorem candidate_in_site_catalog {neighbors : Fin N → List (Fin N)}
+    (support : DegreeThreeSupport neighbors) {G : DiGraph (Fin N)}
+    (covered : ∀ a b, G.Adj a b → b ∈ neighbors a) {v w u : Fin N} (path : G.TwoPath v w u) :
+    (v, w, u) ∈ candidateSiteCatalog neighbors := by
+  obtain ⟨_, _, different, first, second⟩ := path
+  refine List.mem_flatMap.mpr ⟨w, List.mem_finRange _, List.mem_flatMap.mpr ⟨v, ?_, ?_⟩⟩
+  · exact support.symmetric (covered _ _ first)
+  · exact List.mem_map.mpr ⟨u, (support.distinct w).mem_erase_iff.mpr
+      ⟨different.symm, covered _ _ second⟩, rfl⟩
+
+/-- A conditional comparison bound compounds along an exposed prefix. -/
+theorem comparison_prefix_probability (mass : Nat → Rat) (p : Rat) (pNonneg : 0 ≤ p)
+    (initial : mass 0 ≤ 1) (conditional : ∀ j, mass (j + 1) ≤ p * mass j) (k : Nat) :
+    mass k ≤ p ^ k := by
+  induction k with
+  | zero => simpa using initial
+  | succ k ih =>
+    rw [Rat.pow_succ, Rat.mul_comm]
+    exact Rat.le_trans (conditional k) (Rat.mul_le_mul_of_nonneg_left ih pNonneg)
+
+private theorem rational_sum_mono {f g : Nat → Rat} {terms : Nat}
+    (bound : ∀ j, j < terms → f j ≤ g j) : rationalPrefixSum f terms ≤ rationalPrefixSum g terms := by
+  induction terms with
+  | zero => exact Rat.le_refl
+  | succ terms ih =>
+    have initial := ih (fun j h => bound j (Nat.lt_trans h (Nat.lt_succ_self _)))
+    have last := bound terms (Nat.lt_succ_self _)
+    change rationalPrefixSum f terms + f terms ≤ rationalPrefixSum g terms + g terms
+    grind
+
+private theorem rational_sum_mul (c : Rat) (f : Nat → Rat) (terms : Nat) :
+    rationalPrefixSum (fun j => c * f j) terms = c * rationalPrefixSum f terms := by
+  induction terms with
+  | zero => simp [rationalPrefixSum]
+  | succ _ ih => simp only [rationalPrefixSum, ih, Rat.mul_add]
+
+private theorem rational_sum_const (c : Rat) (terms : Nat) :
+    rationalPrefixSum (fun _ => c) terms = (terms : Rat) * c := by
+  induction terms with
+  | zero => simp [rationalPrefixSum]
+  | succ terms ih =>
+    change rationalPrefixSum (fun _ => c) terms + c = ((terms + 1 : Nat) : Rat) * c
+    rw [ih, Rat.natCast_add]
+    grind
+
+private theorem geometric_sum_identity (q : Rat) (start terms : Nat) :
+    (1 - q) * rationalPrefixSum (fun j => q ^ (start + j)) terms + q ^ (start + terms) = q ^ start := by
+  induction terms with
+  | zero => simp [rationalPrefixSum, Rat.zero_add]
+  | succ terms ih =>
+    rw [rationalPrefixSum, ← Nat.add_assoc, Rat.pow_succ, Rat.mul_add]
+    grind
+
+/-- The finite geometric sum is bounded by the stated tail with no limit argument. -/
+theorem finite_geometric_tail (q : Rat) (nonnegative : 0 ≤ q) (belowOne : q < 1) (start terms : Nat) :
+    rationalPrefixSum (fun j => q ^ (start + j)) terms ≤ q ^ start / (1 - q) := by
+  have positive : 0 < 1 - q := by grind
+  have nonzero : 1 - q ≠ 0 := by grind
+  have tail := geometric_sum_identity q start terms
+  have residual := Rat.pow_nonneg (n := start + terms) nonnegative
+  apply Rat.le_of_mul_le_mul_right (c := 1 - q) _ positive
+  rw [Rat.div_mul_cancel nonzero, Rat.mul_comm _ (1 - q)]
+  grind
+
+private theorem list_mass_le (weights : List Rat) (bound : Rat)
+    (each : ∀ w ∈ weights, w ≤ bound) : weights.sum ≤ (weights.length : Rat) * bound := by
+  induction weights with
+  | nil => simp
+  | cons w rest ih =>
+    have current := each w (by simp)
+    have remaining := ih (fun x hx => each x (List.mem_cons_of_mem _ hx))
+    simp only [List.sum_cons, List.length_cons, Rat.natCast_add]
+    grind
+
+private theorem rat_mul_pow (a b : Rat) (k : Nat) : (a * b) ^ k = a ^ k * b ^ k := by
+  induction k with
+  | zero => simp
+  | succ k ih =>
+    rw [Rat.pow_succ, Rat.pow_succ a, Rat.pow_succ b, ih]
+    grind
+
+/-- §2.7.4. A finite union estimate using the site count, path counts, and conditional prefix bounds.
+    Each list holds the reverse-witness probabilities at one site and one length above the cutoff. -/
+theorem bounded_reverse_witness_misses (N sites terms : Nat) (p miss : Rat)
+    (pPositive : 0 < p) (pSmall : p < 1 / 4)
+    (weights : Nat → Nat → List Rat) (siteCount : sites ≤ 6 * N)
+    (pathCount : ∀ s j, s < sites → j < terms →
+      (weights s j).length ≤ 3 * 2 ^ (reverseWitnessCutoff N + j))
+    (pathProb : ∀ s j, s < sites → j < terms →
+      ∀ w ∈ weights s j, w ≤ p ^ (reverseWitnessCutoff N + j))
+    (unionBound : miss ≤ rationalPrefixSum
+      (fun s => rationalPrefixSum (fun j => (weights s j).sum) terms) sites) :
+    miss ≤ reverseWitnessMissBound N p := by
+  let q : Rat := 2 * p
+  let K := reverseWitnessCutoff N
+  let tail := q ^ K / (1 - q)
+  have pNonneg : 0 ≤ p := Rat.le_of_lt pPositive
+  have qNonneg : 0 ≤ q := by dsimp [q]; grind
+  have qLt : q < 1 := by dsimp [q]; grind
+  have tailNonneg : 0 ≤ tail := by
+    have finite := finite_geometric_tail q qNonneg qLt K 0
+    exact finite
+  have perLength (s j : Nat) (hs : s < sites) (hj : j < terms) :
+      (weights s j).sum ≤ 3 * q ^ (K + j) := by
+    calc
+      _ ≤ ((weights s j).length : Rat) * p ^ (K + j) := list_mass_le _ _ (pathProb s j hs hj)
+      _ ≤ ((3 * 2 ^ (K + j) : Nat) : Rat) * p ^ (K + j) :=
+        Rat.mul_le_mul_of_nonneg_right (Rat.natCast_le_natCast.mpr (pathCount s j hs hj))
+          (Rat.pow_nonneg pNonneg)
+      _ = 3 * q ^ (K + j) := by
+        rw [Rat.natCast_mul, Rat.natCast_pow, rat_mul_pow]
+        exact Rat.mul_assoc ..
+  have perSite (s : Nat) (hs : s < sites) :
+      rationalPrefixSum (fun j => (weights s j).sum) terms ≤ 3 * tail := by
+    apply Rat.le_trans (rational_sum_mono (perLength s · hs ·))
+    rw [rational_sum_mul]
+    exact Rat.mul_le_mul_of_nonneg_left (finite_geometric_tail q qNonneg qLt K terms) (by decide)
+  calc
+    miss ≤ rationalPrefixSum (fun s => rationalPrefixSum (fun j => (weights s j).sum) terms) sites := unionBound
+    _ ≤ rationalPrefixSum (fun _ => 3 * tail) sites := rational_sum_mono perSite
+    _ = (sites : Rat) * (3 * tail) := rational_sum_const _ _
+    _ ≤ ((6 * N : Nat) : Rat) * (3 * tail) :=
+      Rat.mul_le_mul_of_nonneg_right (Rat.natCast_le_natCast.mpr siteCount)
+        (Rat.mul_nonneg (by decide) tailNonneg)
+    _ = reverseWitnessMissBound N p := by
+      unfold reverseWitnessMissBound tail K q
+      rw [Rat.natCast_mul, Rat.div_def, Rat.div_def]
+      grind
+
+/-- The degree-three catalogs and conditional prefix controls supply the one-tick estimate. -/
+theorem bounded_reverse_witness_misses_from_catalogs {neighbors : Fin N → List (Fin N)}
+    (support : DegreeThreeSupport neighbors) (sites terms : Nat) (p miss : Rat)
+    (pPositive : 0 < p) (pSmall : p < 1 / 4) (rootOf : Nat → Fin N)
+    (weights : Nat → Nat → List Rat) (siteCover : sites ≤ (candidateSiteCatalog neighbors).length)
+    (pathCover : ∀ s j, s < sites → j < terms → (weights s j).length ≤
+      (reverseRouteCatalog neighbors (rootOf s) (reverseWitnessCutoff N + j + 1)).length)
+    (conditional : ∀ s j, s < sites → j < terms → ∀ w ∈ weights s j,
+      ∃ prefixMass : Nat → Rat, prefixMass 0 ≤ 1 ∧
+        (∀ k, prefixMass (k + 1) ≤ p * prefixMass k) ∧
+        w ≤ prefixMass (reverseWitnessCutoff N + j))
+    (unionBound : miss ≤ rationalPrefixSum
+      (fun s => rationalPrefixSum (fun j => (weights s j).sum) terms) sites) :
+    miss ≤ reverseWitnessMissBound N p := by
+  obtain ⟨siteCount, paths⟩ := degree_three_catalog_bounds support
+  refine bounded_reverse_witness_misses N sites terms p miss pPositive pSmall weights
+    (Nat.le_trans siteCover siteCount) (fun s j hs hj => Nat.le_trans (pathCover s j hs hj) (paths _ _))
+    ?_ unionBound
+  intro s j hs hj w member
+  obtain ⟨prefixMass, initial, comparison, weightBound⟩ := conditional s j hs hj w member
+  exact Rat.le_trans weightBound
+    (comparison_prefix_probability prefixMass p (Rat.le_of_lt pPositive) initial comparison _)
+
+/-- Apply the one-tick bound under uniform conditional control across a finite horizon. -/
+theorem reverse_witness_misses_over_ticks (N ticks : Nat) (p miss : Rat) (tickMass : Nat → Rat)
+    (perTick : ∀ t, t < ticks → tickMass t ≤ reverseWitnessMissBound N p)
+    (unionBound : miss ≤ rationalPrefixSum tickMass ticks) :
+    miss ≤ (ticks : Rat) * reverseWitnessMissBound N p := by
+  apply Rat.le_trans unionBound
+  rw [← rational_sum_const]
+  exact rational_sum_mono perTick
+
+end QBD.Ch02
+
+#print axioms QBD.Ch02.comparison_prefix_probability
+#print axioms QBD.Ch02.degree_three_catalog_bounds
+#print axioms QBD.Ch02.bounded_reverse_witness_misses
+#print axioms QBD.Ch02.bounded_reverse_witness_misses_from_catalogs
+#print axioms QBD.Ch02.reverse_witness_misses_over_ticks
+```
+
+**Verification Summary:**
+
+The machine-checked proofs establish the degree-three catalog counts, prefix probability bounds, and finite rational one-tick and multi-tick miss bounds for reverse-witness screening at depth $\lfloor\log_2 N\rfloor + 3$. Measure-theoretic union bounds and real asymptotic convergence are established in the companion Mathlib validation. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the screening bounds of **Bounded Reverse-Witness Misses** <Ref id="2.7.4" label="§2.7.4" />.
+
+**In Plain English:**  
+Machine-checked Lean 4 proofs certify the formal claims verified in Section 2.7.4.3.
+
+---
+
+### 2.7.4.4 Type-Theoretic Validation via Lean 4 and Mathlib {#2.7.4.4}
+
+:::note[**Lean 4 Encoding of Bounded Reverse-Witness Misses via Measure Union Bounds and Asymptotics**]
+:::
+
+Type-theoretic certification of the measure-theoretic union bound and asymptotic cutoff convergence established in **Bounded Reverse-Witness Misses** <Ref id="2.7.4" label="§2.7.4" /> proceeds via the following verification strategy:
+
+1.  **Model:** Measure-theoretic probability spaces, finite indexed families of miss events, degree-three path catalogs, and real-valued exponential tail bounds represent probabilistic reverse-witness screening and its large-graph limit.
+2.  **Certified Claims:** The module certifies the finite measure-theoretic union bound, the one-tick reverse-witness miss probability bound derived from catalog coverage and per-path probability hypotheses, and asymptotic convergence of the miss bound to zero at cutoff $\lfloor \log_2 N \rfloor + 3$ for $0 < p < 1/4$ in **Bounded Reverse-Witness Misses** <Ref id="2.7.4.1" label="§2.7.4.1" />.
+3.  **Scope Boundary:** Catalog coverage of the miss event and per-path conditional probability bounds are supplied as explicit measure-theoretic hypotheses. Multi-tick history-filtration measurability remains outside this one-tick asymptotic certificate.
+
+```lean
+import QBD.Ch02.L2_7_4_BoundedReverseWitnessMisses
+import Mathlib.MeasureTheory.Measure.Real
+import Mathlib.MeasureTheory.Measure.Typeclasses.Probability
+import Mathlib.Analysis.SpecificLimits.Basic
+
+open MeasureTheory Filter
+open scoped ENNReal Topology
+
+namespace QBDMathlib.Ch02
+
+noncomputable def realReverseWitnessMissBound (N : ℕ) (p : ℝ) : ℝ :=
+  18 * N * (2 * p) ^ QBD.Ch02.reverseWitnessCutoff N / (1 - 2 * p)
+
+theorem finite_measure_union_bound {Ω I : Type*} [MeasurableSpace Ω]
+    (μ : Measure Ω) [IsFiniteMeasure μ] (sites : Finset I) (events : I → Set Ω)
+    {miss : Set Ω} (covered : miss ⊆ ⋃ i ∈ sites, events i) :
+    μ.real miss ≤ ∑ i ∈ sites, μ.real (events i) := by
+  have bound := (measure_mono (μ := μ) covered).trans
+    (measure_biUnion_finset_le (μ := μ) sites events)
+  have finite : (∑ i ∈ sites, μ (events i)) ≠ ∞ :=
+    ENNReal.sum_ne_top.mpr fun i _ => measure_ne_top μ (events i)
+  simpa only [measureReal_def, ENNReal.toReal_sum (fun i _ => measure_ne_top μ (events i))]
+    using ENNReal.toReal_mono finite bound
+
+theorem reverse_witness_measure_bound {Ω : Type*} [MeasurableSpace Ω]
+    (μ : Measure Ω) [IsProbabilityMeasure μ] (N sites terms : ℕ) {p : ℝ}
+    (p₀ : 0 ≤ p) (p₁ : p < 1 / 4) (paths : Fin sites → Fin terms → ℕ → Set Ω)
+    (count : Fin sites → Fin terms → ℕ) (siteBound : sites ≤ 6 * N)
+    (pathBound : ∀ s j, count s j ≤ 3 * 2 ^ (QBD.Ch02.reverseWitnessCutoff N + j.val))
+    (pathMass : ∀ s j i, μ.real (paths s j i) ≤ p ^ (QBD.Ch02.reverseWitnessCutoff N + j.val))
+    {miss : Set Ω}
+    (cover : miss ⊆ ⋃ s, ⋃ j, ⋃ i ∈ Finset.range (count s j), paths s j i) :
+    μ.real miss ≤ realReverseWitnessMissBound N p := by
+  let K := QBD.Ch02.reverseWitnessCutoff N
+  let q := 2 * p
+  have q₀ : 0 ≤ q := by dsimp [q]; positivity
+  have q₁ : q < 1 := by dsimp [q]; linarith
+  have tail : ∑ j ∈ Finset.range terms, q ^ (K + j) ≤ q ^ K / (1 - q) := by
+    have series := (hasSum_geometric_of_lt_one q₀ q₁).mul_left (q ^ K)
+    have leSeries := series.summable.sum_le_tsum (Finset.range terms) (fun j _ => by positivity)
+    rw [series.tsum_eq] at leSeries
+    simpa only [pow_add, div_eq_mul_inv] using leSeries
+  have perSite (s : Fin sites) :
+      μ.real (⋃ j, ⋃ i ∈ Finset.range (count s j), paths s j i) ≤ 3 * (q ^ K / (1 - q)) := by
+    calc
+      _ ≤ ∑ j : Fin terms, μ.real (⋃ i ∈ Finset.range (count s j), paths s j i) :=
+        measureReal_iUnion_fintype_le _
+      _ ≤ ∑ j : Fin terms, 3 * q ^ (K + j.val) := by
+        apply Finset.sum_le_sum
+        intro j _
+        calc
+          _ ≤ ∑ i ∈ Finset.range (count s j), μ.real (paths s j i) :=
+            finite_measure_union_bound μ _ _ (fun _ h => h)
+          _ ≤ ∑ _i ∈ Finset.range (count s j), p ^ (K + j.val) :=
+            Finset.sum_le_sum fun i _ => pathMass s j i
+          _ = (count s j : ℝ) * p ^ (K + j.val) := by simp
+          _ ≤ (3 * 2 ^ (K + j.val) : ℝ) * p ^ (K + j.val) :=
+            mul_le_mul_of_nonneg_right (by exact_mod_cast pathBound s j) (pow_nonneg p₀ _)
+          _ = _ := by rw [mul_pow]; ring
+      _ ≤ _ := by
+        rw [← Finset.mul_sum, Fin.sum_univ_eq_sum_range (fun j => q ^ (K + j)) terms]
+        exact mul_le_mul_of_nonneg_left tail (by norm_num)
+  calc
+    _ ≤ μ.real (⋃ s, ⋃ j, ⋃ i ∈ Finset.range (count s j), paths s j i) := measureReal_mono cover
+    _ ≤ ∑ s : Fin sites, μ.real (⋃ j, ⋃ i ∈ Finset.range (count s j), paths s j i) :=
+      measureReal_iUnion_fintype_le _
+    _ ≤ ∑ _s : Fin sites, 3 * (q ^ K / (1 - q)) := Finset.sum_le_sum fun s _ => perSite s
+    _ = (sites : ℝ) * (3 * (q ^ K / (1 - q))) := by simp
+    _ ≤ (6 * N : ℝ) * (3 * (q ^ K / (1 - q))) :=
+      mul_le_mul_of_nonneg_right (by exact_mod_cast siteBound) (by positivity)
+    _ = _ := by simp only [realReverseWitnessMissBound, q, K]; ring
+
+theorem reverse_witness_miss_bound_tendsto {p : ℝ} (p₀ : 0 ≤ p) (p₁ : p < 1 / 4) :
+    Tendsto (fun N : ℕ => realReverseWitnessMissBound N p) atTop (𝓝 0) := by
+  let q := 2 * p
+  have q₀ : 0 ≤ q := by dsimp [q]; positivity
+  have q₁ : 0 < 1 - q := by dsimp [q]; linarith
+  have logGrows : Tendsto Nat.log2 atTop atTop := tendsto_atTop.2 fun k => by
+    filter_upwards [eventually_ge_atTop (2 ^ k)] with N hN
+    exact (Nat.le_log2 (by have := Nat.two_pow_pos k; omega)).2 hN
+  have small : 2 * q < 1 := by dsimp [q]; linarith
+  have decay := ((tendsto_pow_atTop_nhds_zero_of_lt_one
+    (show 0 ≤ 2 * q by positivity) small).comp logGrows).const_mul (36 * q ^ 3 / (1 - q))
+  refine tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds
+    (by simpa only [Function.comp_def, mul_zero] using decay) (fun N => ?_) (fun N => ?_)
+  · change 0 ≤ 18 * (N : ℝ) * q ^ QBD.Ch02.reverseWitnessCutoff N / (1 - q)
+    positivity
+  · have size : (N : ℝ) ≤ 2 ^ (N.log2 + 1) := by exact_mod_cast Nat.lt_log2_self.le
+    change 18 * (N : ℝ) * q ^ (N.log2 + 3) / (1 - q) ≤ _
+    calc
+      _ ≤ 18 * 2 ^ (N.log2 + 1) * q ^ (N.log2 + 3) / (1 - q) :=
+        div_le_div_of_nonneg_right (by gcongr) q₁.le
+      _ = _ := by
+        rw [pow_add (2 : ℝ) N.log2 1, pow_add q N.log2 3,
+          show (2 * q) ^ N.log2 = 2 ^ N.log2 * q ^ N.log2 from mul_pow _ _ _]
+        ring
+
+end QBDMathlib.Ch02
+
+#print axioms QBDMathlib.Ch02.finite_measure_union_bound
+#print axioms QBDMathlib.Ch02.reverse_witness_measure_bound
+#print axioms QBDMathlib.Ch02.reverse_witness_miss_bound_tendsto
+```
+
+**Verification Summary:**
+
+The machine-checked proofs establish the finite measure-theoretic union bound, the one-tick reverse-witness miss probability bound from explicit catalog-coverage and per-path probability hypotheses, and asymptotic convergence to zero at cutoff $\lfloor \log_2 N \rfloor + 3$ for $0 < p < 1/4$. Multi-tick history-filtration measurability remains outside this one-tick asymptotic formalization. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying the measure-theoretic and asymptotic claims of **Bounded Reverse-Witness Misses** <Ref id="2.7.4" label="§2.7.4" />.
+
+**In Plain English:**  
+Machine-checked Lean 4 proofs certify the formal claims verified in Section 2.7.4.4.
+
+---
+
 ### 2.7.5 Lemma: Exact Poset Invariance {#2.7.5}
 
 :::info[**Strict Acyclicity of the Causal History Poset through Timestamp Monotonicity**]
@@ -5398,6 +6332,86 @@ Q.E.D.
 
 **In Plain English:**  
 Section 2.7.5.1 formalizes the properties of the QBD proof regarding exact poset invariance.
+
+---
+
+### 2.7.5.3 Type-Theoretic Validation via Lean 4 Core {#2.7.5.3}
+
+:::note[**Lean 4 Encoding of Exact Poset Invariance via Source-Maximum Dependency Strictness**]
+:::
+
+Type-theoretic certification of the creation-occurrence poset invariance established in **Exact Poset Invariance** <Ref id="2.7.5" label="§2.7.5" /> proceeds via the following verification strategy:
+
+1.  **Model:** Creation-occurrence dependency relations, source-maximum height recurrences, finite dependency chains, and the Chapter 1 history-monotonicity structure represent exact chronological order.
+2.  **Certified Claims:** The module certifies strict height increase across direct dependencies, chain height lower bounds, exact poset invariance under strict height monotonicity, and invariance for the source-maximum recurrence in **Exact Poset Invariance** <Ref id="2.7.5.1" label="§2.7.5.1" />.
+3.  **Scope Boundary:** Poset invariance governs the chronological creation-occurrence ledger rather than mediated spatial closure on active snapshots, which requires separate enforcement.
+
+```lean
+import QBD.Ch02.Defs
+import QBD.Ch01.T1_4_5_HistoryMonotonicity
+
+namespace QBD.Ch02
+
+variable {Ω : Type}
+
+-- An occurrence's creation snapshot bounds all recorded predecessor heights.
+def UsesSourceMaximum (D : Ω → Ω → Prop) (height : Ω → Nat) : Prop :=
+  ∀ η, ∃ maximum : Nat, height η = maximum + 1 ∧
+    AttainedHeightMaximum (fun ω => D ω η) height maximum
+
+-- RelationChain lengths are always positive.
+/-- Every recorded chain contains at least one relation step. -/
+private theorem chain_positive {R : V → V → Prop} {m : Nat} {a b : V}
+    (chain : RelationChain R m a b) : 0 < m := by
+  cases chain <;> omega
+
+-- Height increase for one recorded dependency.
+/-- A dependency belongs to the creation maximum's incoming set, so its height is smaller. -/
+theorem source_maximum_dependency_strict {D : Ω → Ω → Prop} {height : Ω → Nat}
+    (maximum : UsesSourceMaximum D height) {ω η : Ω} (edge : D ω η) :
+    height ω < height η := by
+  obtain ⟨bound, eq, upper, _⟩ := maximum η
+  have le := upper ω edge
+  omega
+
+-- Quantitative increase along recorded dependency chains.
+/-- A chain of m dependencies increases causal height by at least m. -/
+theorem dependency_chain_height {D : Ω → Ω → Prop} {height : Ω → Nat}
+    (strict : ∀ ω η, D ω η → height ω < height η) {m : Nat} {ω η : Ω}
+    (chain : RelationChain D m ω η) : height ω + m ≤ height η := by
+  induction chain with
+  | one edge => have lt := strict _ _ edge; omega
+  | cons edge _ ih => have lt := strict _ _ edge; omega
+
+/-- The occurrence-order conclusion is independent of the spatial search horizon. -/
+theorem exact_poset_invariance {D : Ω → Ω → Prop} {height : Ω → Nat}
+    (strict : ∀ ω η, D ω η → height ω < height η) :
+    (∀ ω η, Reachable D ω η → height ω < height η) ∧
+    (∀ ω η θ, Reachable D ω η → Reachable D η θ → Reachable D ω θ) ∧
+    (∀ ω, ¬ Reachable D ω ω) ∧ (∀ ω η, Reachable D ω η → ¬ Reachable D η ω) := by
+  have rising : StrictCausalMonotonicity D height := fun _ _ step => strict _ _ step
+  have chainRising := rising.onReachable
+  exact ⟨fun _ _ step => chainRising step, fun _ _ _ => Reachable.trans, rising.dag,
+    fun _ _ forward backward => Nat.lt_asymm (chainRising forward) (chainRising backward)⟩
+
+theorem source_maximum_poset_invariance {birth : Ω → Nat} {D : Ω → Ω → Prop} {height : Ω → Nat}
+    (rules : CausalBirthRules birth D) (source : SourceMaximumHeight birth D height) :
+    Ch01.HistoryMonotonicity birth D height := Ch01.monotonicity_of_history rules source
+
+end QBD.Ch02
+
+#print axioms QBD.Ch02.source_maximum_dependency_strict
+#print axioms QBD.Ch02.dependency_chain_height
+#print axioms QBD.Ch02.exact_poset_invariance
+#print axioms QBD.Ch02.source_maximum_poset_invariance
+```
+
+**Verification Summary:**
+
+The machine-checked proofs confirm that direct source-maximum dependencies strictly increase causal height, preserving an exact irreflexive transitive partial order on creation occurrences across all legal transitions. Active-snapshot mediated closure remains a distinct tier governed by the third axiom. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the invariance claims of **Exact Poset Invariance** <Ref id="2.7.5" label="§2.7.5" />.
+
+**In Plain English:**  
+Machine-checked Lean 4 proofs certify the discrete claims formalized in Section 2.7.5.3.
 
 ---
 
@@ -5475,6 +6489,43 @@ Section 2.7.6.1 formalizes the properties of the QBD proof regarding independenc
 
 ---
 
+### 2.7.6.3 Type-Theoretic Validation via Lean 4 Core {#2.7.6.3}
+
+:::note[**Lean 4 Encoding of Independence of Axiom 3 via Shared Butterfly Witness**]
+:::
+
+Type-theoretic certification of the logical independence established in **Independence of Axiom 3** <Ref id="2.7.6" label="§2.7.6" /> proceeds via the following verification strategy:
+
+1.  **Model:** The five-vertex butterfly countermodel and its verified local-axiom compliance alongside mediated-acyclicity failure represent independence of the global constraint.
+2.  **Certified Claims:** The module certifies that global acyclic effective causality is logically independent of the local directed-link and geometric-constructibility constraints via the shared butterfly witness in **Independence of Axiom 3** <Ref id="2.7.6.1" label="§2.7.6.1" />.
+3.  **Scope Boundary:** Independence is established by a finite model-theoretic witness. Dynamical frequency of mediated loops in large stochastic ensembles remains outside this logical separation certificate.
+
+```lean
+import QBD.Ch02.L2_6_8_LeastStaticCountermodel
+
+namespace QBD.Ch02
+
+/-- The five-vertex butterfly satisfies both local geometry tests and violates Axiom 3. -/
+theorem axiom3_independent_of_local_axioms :
+    ∃ G : FinTimestampedGraph 5, SatisfiesAxiom1 G ∧ SatisfiesStaticAxiom2 G ∧
+      SatisfiesConstructiveAxiom2 G ∧ ¬ SatisfiesAxiom3 G := by
+  obtain ⟨links, static, constructed, _, _, _, cyclic⟩ := butterfly_countermodel
+  exact ⟨butterfly, links, static, constructed, cyclic⟩
+
+end QBD.Ch02
+
+#print axioms QBD.Ch02.axiom3_independent_of_local_axioms
+```
+
+**Verification Summary:**
+
+The machine-checked proof reuses the five-vertex butterfly witness to certify that the local directed-link and geometric-constructibility axioms do not entail acyclic effective causality. Ensemble frequencies of causal loops remain outside this model-theoretic separation. The Lean 4 kernel accepts the closed proof term using only standard axioms, certifying the independence claim of **Independence of Axiom 3** <Ref id="2.7.6" label="§2.7.6" />.
+
+**In Plain English:**  
+Machine-checked Lean 4 proofs certify the discrete claims formalized in Section 2.7.6.3.
+
+---
+
 ### 2.7.7 Lemma: Loop Erasure of Reverse Witnesses {#2.7.7}
 
 :::info[**Loop Erasure of Reverse Witnesses via Equivalence of Simple and Walk Witnesses at a Common Cutoff**]
@@ -5521,6 +6572,182 @@ Q.E.D.
 
 **In Plain English:**  
 Section 2.7.7.1 formalizes the properties of the QBD proof regarding loop erasure of reverse witnesses.
+
+---
+
+### 2.7.7.3 Type-Theoretic Validation via Lean 4 Core {#2.7.7.3}
+
+:::note[**Lean 4 Encoding of Loop Erasure of Reverse Witnesses via Monotone Walk Reduction**]
+:::
+
+Type-theoretic certification of the walk-to-simple-path loop erasure established in **Loop Erasure of Reverse Witnesses** <Ref id="2.7.7" label="§2.7.7" /> proceeds via the following verification strategy:
+
+1.  **Model:** Directed edge walks with strictly increasing adjacent heights, loop-erasure reduction functions, and reverse-witness miss predicates represent search equivalence between walks and simple paths.
+2.  **Certified Claims:** The module certifies equivalence between global and adjacent edge-height monotonicity, loop erasure preserving endpoints and strict monotonicity, simple reverse-witness extraction, and exact miss-event equivalence in **Loop Erasure of Reverse Witnesses** <Ref id="2.7.7.1" label="§2.7.7.1" />.
+3.  **Scope Boundary:** Loop erasure relies on strict monotonicity of edge heights along the walk. Non-monotone walks or equal-height edges do not preserve strictness under shortcut removal.
+
+```lean
+import QBD.Ch02.Defs
+
+namespace QBD.Ch02
+
+variable {V : Type}
+
+-- A reverse walk has the same endpoint, length, and terminal-height tests as the guard.
+def IsReverseWalk (G : RelTimestampedGraph V) (L h : Nat) (v u : V) (path : List (Edge V)) : Prop :=
+  2 ≤ path.length ∧ path.length ≤ L ∧ DirectedEdgePath G.edges v u path ∧
+    IsEdgePathMonotone G.height path ∧ ∃ last, path.getLast? = some last ∧ G.height last < h
+
+-- A simple witness passes the walk tests and visits each vertex only once.
+def IsReversePath (G : RelTimestampedGraph V) (L h : Nat) (v u : V) (path : List (Edge V)) : Prop :=
+  IsReverseWalk G L h v u path ∧ IsSimple v path
+
+-- Equivalence of the pairwise and adjacent height tests.
+/-- Natural-number transitivity extends each adjacent comparison to all later edges. -/
+theorem edge_monotone_iff_adjacent (height : Edge V → Nat) (path : List (Edge V)) :
+    IsEdgePathMonotone height path ↔ IsAdjacentHeightIncreasing height path := by
+  induction path with
+  | nil => simp [IsEdgePathMonotone, IsAdjacentHeightIncreasing]
+  | cons e tail ih =>
+    cases tail with
+    | nil => simp [IsEdgePathMonotone, IsAdjacentHeightIncreasing]
+    | cons next rest =>
+      constructor
+      · intro increasing
+        obtain ⟨lower, increasingTail⟩ := List.pairwise_cons.mp increasing
+        exact ⟨lower next (by simp), ih.mp increasingTail⟩
+      · rintro ⟨lt, adjacentTail⟩
+        have increasingTail := ih.mpr adjacentTail
+        refine List.pairwise_cons.mpr ⟨?_, increasingTail⟩
+        intro later member
+        rcases List.mem_cons.mp member with rfl | laterInRest
+        · exact lt
+        · exact Nat.lt_trans lt ((List.pairwise_cons.mp increasingTail).1 later laterInRest)
+
+-- A suffix can start at any visited vertex.
+/-- Dropping the prefix to a visited vertex preserves the endpoint and simplicity of the suffix. -/
+private theorem simple_suffix {E : Edge V → Prop} {a b v : V} {path : List (Edge V)}
+    (directed : DirectedEdgePath E a b path) (simple : IsSimple a path)
+    (visited : v ∈ a :: path.map Prod.snd) :
+    ∃ suffix, List.Sublist suffix path ∧ DirectedEdgePath E v b suffix ∧ IsSimple v suffix := by
+  induction path generalizing a with
+  | nil =>
+    have eq : v = a := by simpa using visited
+    exact ⟨[], .slnil, eq.trans directed, by simp [IsSimple]⟩
+  | cons e rest ih =>
+    rcases List.mem_cons.mp visited with eq | later
+    · subst v
+      exact ⟨e :: rest, List.Sublist.refl _, directed, simple⟩
+    · obtain ⟨_, _, tail⟩ := directed
+      have tailSimple := (List.nodup_cons.mp simple).2
+      obtain ⟨suffix, sub, connects, suffixSimple⟩ := ih tail tailSimple later
+      exact ⟨suffix, sub.cons e, connects, suffixSimple⟩
+
+-- Loop erasure as a subsequence of original edges.
+/-- Erase loops in the tail first. If the initial vertex occurs in that tail, erase through
+its next occurrence. Otherwise prepend the initial edge to the simple tail. -/
+theorem erase_loops [DecidableEq V] {E : Edge V → Prop} {a b : V} {path : List (Edge V)}
+    (directed : DirectedEdgePath E a b path) :
+    ∃ simple, List.Sublist simple path ∧ DirectedEdgePath E a b simple ∧ IsSimple a simple := by
+  induction path generalizing a with
+  | nil => exact ⟨[], .slnil, directed, by simp [IsSimple]⟩
+  | cons e rest ih =>
+    obtain ⟨present, source, tail⟩ := directed
+    obtain ⟨simple, sub, connects, noRepeat⟩ := ih tail
+    by_cases repeated : a ∈ e.2 :: simple.map Prod.snd
+    · obtain ⟨suffix, suffixSub, suffixPath, suffixSimple⟩ :=
+        simple_suffix connects noRepeat repeated
+      exact ⟨suffix, (suffixSub.trans sub).cons e, suffixPath, suffixSimple⟩
+    · exact ⟨e :: simple, sub.cons_cons e, ⟨present, source, connects⟩,
+        List.nodup_cons.mpr ⟨repeated, noRepeat⟩⟩
+
+-- The absence of a direct bypass forces mediation.
+/-- Distinct endpoints with no direct edge require at least two edges in any directed walk. -/
+theorem path_length_at_least_two {E : Edge V → Prop} {v u : V} {path : List (Edge V)}
+    (distinct : v ≠ u) (noBypass : ¬ E (v, u)) (directed : DirectedEdgePath E v u path) :
+    2 ≤ path.length := by
+  cases path with
+  | nil => exact False.elim (distinct directed)
+  | cons e rest =>
+    cases rest with
+    | nil =>
+      obtain ⟨present, source, target⟩ := directed
+      have eq : e = (v, u) := Prod.ext source target
+      exact False.elim (noBypass (eq ▸ present))
+    | cons => simp
+
+-- The terminal height bounds every edge of an increasing walk.
+/-- All members of an increasing edge list lie below any strict bound on its final height. -/
+private theorem increasing_below_last {H : Edge V → Nat} {path : List (Edge V)}
+    {last : Edge V} {h : Nat} (monotone : IsEdgePathMonotone H path)
+    (endpoint : path.getLast? = some last) (below : H last < h) :
+    ∀ e ∈ path, H e < h := by
+  obtain ⟨pre, rfl⟩ := List.getLast?_eq_some_iff.mp endpoint
+  intro e member
+  rcases List.mem_append.mp member with inPre | inLast
+  · have lt := (List.pairwise_append.mp monotone).2.2 e inPre last (by simp)
+    exact Nat.lt_trans lt below
+  · simpa using (show H e < h from (List.mem_singleton.mp inLast).symm ▸ below)
+
+-- Exact loop-erasure equivalence at a common horizon.
+/-- The simple witness is an edge subsequence, preserves the terminal height bound, and
+still has at least two edges because the endpoints are distinct and the bypass is absent. -/
+theorem loop_erasure_reverse_witness [DecidableEq V] (G : RelTimestampedGraph V)
+    (v u : V) (distinct : v ≠ u) (noBypass : ¬ G.edges (v, u)) (L h : Nat) :
+    (∃ path, IsReverseWalk G L h v u path) ↔ (∃ path, IsReversePath G L h v u path) := by
+  constructor
+  · rintro ⟨path, _, upper, directed, monotone, last, endpoint, below⟩
+    obtain ⟨simple, sub, connects, noRepeat⟩ := erase_loops directed
+    have lower := path_length_at_least_two distinct noBypass connects
+    have nonempty : simple ≠ [] := List.length_pos_iff.mp (by omega)
+    have lastBound := increasing_below_last monotone endpoint below
+    refine ⟨simple, ⟨lower, Nat.le_trans sub.length_le upper, connects,
+      List.Pairwise.sublist sub monotone, simple.getLast nonempty,
+      List.getLast?_eq_some_getLast nonempty, ?_⟩, noRepeat⟩
+    exact lastBound _ (sub.subset (List.getLast_mem nonempty))
+  · rintro ⟨path, walk, _⟩
+    exact ⟨path, walk⟩
+
+-- The comparison of bounded misses used in the assembly proof.
+/-- An unbounded qualifying walk missed at cutoff L exists exactly when an unbounded
+qualifying simple path is missed at the same cutoff. Each unbounded witness has finite length. -/
+theorem reverse_witness_miss_equivalence [DecidableEq V] (G : RelTimestampedGraph V)
+    (v u : V) (distinct : v ≠ u) (noBypass : ¬ G.edges (v, u)) (L h : Nat) :
+    ((∃ bound path, IsReverseWalk G bound h v u path) ∧ ¬ (∃ path, IsReverseWalk G L h v u path)) ↔
+    ((∃ bound path, IsReversePath G bound h v u path) ∧ ¬ (∃ path, IsReversePath G L h v u path)) := by
+  have comparison (bound : Nat) := loop_erasure_reverse_witness G v u distinct noBypass bound h
+  exact and_congr
+    ⟨fun ⟨bound, witness⟩ => ⟨bound, (comparison bound).mp witness⟩,
+      fun ⟨bound, witness⟩ => ⟨bound, (comparison bound).mpr witness⟩⟩
+    (not_congr (comparison L))
+
+/-- The strict adjacent comparisons along the list imply a strict first-to-last comparison. -/
+theorem edge_path_monotonicity_transitive (H : Edge V → Nat)
+    (first last : Edge V) (rest : List (Edge V))
+    (monotone : IsAdjacentHeightIncreasing H (first :: rest ++ [last])) : H first < H last := by
+  have pairwise := (edge_monotone_iff_adjacent H _).mpr monotone
+  exact (List.pairwise_cons.mp pairwise).1 last (by simp)
+
+/-- Strict increase over the list and across a closing comparison is impossible. -/
+theorem edge_monotone_no_causal_cycle (H : Edge V → Nat) (first last : Edge V)
+    (rest : List (Edge V)) (monotone : IsAdjacentHeightIncreasing H (first :: rest ++ [last]))
+    (closes : H last < H first) : False :=
+  Nat.lt_asymm (edge_path_monotonicity_transitive H first last rest monotone) closes
+
+end QBD.Ch02
+
+#print axioms QBD.Ch02.edge_monotone_iff_adjacent
+#print axioms QBD.Ch02.erase_loops
+#print axioms QBD.Ch02.loop_erasure_reverse_witness
+#print axioms QBD.Ch02.reverse_witness_miss_equivalence
+```
+
+**Verification Summary:**
+
+The machine-checked proofs confirm that erasing repeated-vertex loops from any strictly height-increasing directed walk yields a simple strictly increasing path with the same endpoints, establishing exact equivalence between walk-based and simple-path reverse-witness misses. Non-monotone walks remain outside this reduction certificate. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the loop-erasure claims of **Loop Erasure of Reverse Witnesses** <Ref id="2.7.7" label="§2.7.7" />.
+
+**In Plain English:**  
+Machine-checked Lean 4 proofs certify the discrete claims formalized in Section 2.7.7.3.
 
 ---
 
@@ -5588,486 +6815,55 @@ Section 2.7.8.1 formalizes the properties of the QBD proof regarding batch causa
 
 ---
 
-### 2.7.9 Lemma: First-Tick Causality on Graded Graphs {#2.7.9}
+### 2.7.8.3 Type-Theoretic Validation via Lean 4 Core {#2.7.8.3}
 
-:::info[**First-Tick Causality on Graded Graphs via One-Tick Mediated Acyclicity on Uniform-Height Graded Inputs**]
+:::note[**Lean 4 Encoding of Batch Causal Preservation via Target-Diagonal Closure and Dominance**]
 :::
 
-Let every old edge have height $h$ and raise a vertex grading by one, and let a batch of elementary return chords have height $h+1$. The mediated closure after the tick is acyclic.
+Type-theoretic certification of the batch causal preservation and target-diagonal screening established in **Batch Causal Preservation under Dominance** <Ref id="2.7.8" label="§2.7.8" /> proceeds via the following verification strategy:
 
-**In Plain English:**  
-Section 2.7.9 formalizes the properties of the QBD lemma regarding first-tick causality on graded graphs.
-
----
-
-### 2.7.9.1 Proof: First-Tick Causality on Graded Graphs {#2.7.9.1}
-
-:::tip[**First-Tick Causality on Graded Graphs via Strict Decrease of Grading along Mediated Pairs**]
-:::
-
-**I. Height and Grading Changes**
-
-An elementary chord closes a directed two-path in the frozen graph (**First-Tick Causality on Graded Graphs** <Ref id="2.7.9" label="§2.7.9" />) (**Axiom 2 Geometric Constructibility** <Ref id="2.3.1" label="§2.3.1" />).
-
-Every candidate chord $u\to v$ closes a two-path $v\to w\to u$ and has at least one old incoming edge at $u$. Its source maximum is $h$, so its height is $h+1$. For the grading $d$,
-
-$$
-d(u)=d(w)+1=d(v)+2,\qquad d(v)-d(u)=-2.
-$$
-
-**II. Mediated Witness**
-
-Every increasing witness of length at least two uses exactly the two heights $h<h+1$. Its first edge raises the grading by one and its second lowers it by two. Thus $aRb$ implies $d(b)=d(a)-1$ in the merged graph, and the same implication holds after deletions.
-
-**III. Exclusion of Closure Diagonals**
-
-A chain of $m\ge1$ mediated pairs from $a$ to $b$ has $d(b)=d(a)-m$. It cannot return to $a$. Hence the final $R^+$ is irreflexive.
-
-Q.E.D.
-
-**In Plain English:**  
-Section 2.7.9.1 formalizes the properties of the QBD proof regarding first-tick causality on graded graphs.
-
----
-
-### 2.7.10 Proof: Causal Admission of Chord Batches {#2.7.10}
-
-:::tip[**Assembly of the Admission Criterion via Target Closure and Witness Comparison**]
-:::
-
-**I. Occurrence Order and Limits of Observation**
-
-Number the butterfly edges $e_1,\ldots,e_6$ in their displayed order (**Independence of Axiom 3** <Ref id="2.7.6" label="§2.7.6" />). Assign births in that order. The first source has no incoming edge, so its birth height is $1+\max\{0\}=1$. For each $i\ge2$, $e_{i-1}$ enters the source of $e_i$, and every earlier height is at most $i-1$. The source-maximum rule yields $h(e_i)=1+(i-1)=i$. Strict increase along each dependency chain yields irreflexivity of $D^+$ (**Exact Poset Invariance** <Ref id="2.7.5" label="§2.7.5" />). The same butterfly satisfies the local geometric predicates and has $A R D$ and $D R A$, which yield $(A,A)\in R^+$.
-
-For any $r\ge1$, the open perimeter $P$ and the closed perimeter $C$ have identical rooted radius-$r$ induced balls, whereas $R_P^+$ is irreflexive and $R_C^+$ has a diagonal (**Finite-Radius Indistinguishability** <Ref id="2.7.3" label="§2.7.3" />). A decision determined by the rooted ball would assign the same value to $P$ and $C$, which have different acyclicity values.
-
-**II. Localization of Batch Diagonals**
-
-Height dominance yields $R_f\setminus R_0\subseteq V\times T$ (**Batch Causal Preservation under Dominance** <Ref id="2.7.8" label="§2.7.8" />). For any $(a,a)\in R_f^+$, a nonempty closed chain of $R_f$ pairs contains a pair outside $R_0$, since otherwise $(a,a)\in R_0^+$. Its endpoint $t$ belongs to $T$, and rotating the chain to begin at $t$ yields $(t,t)\in R_f^+$. Conversely, a target diagonal is a diagonal of $R_f^+$.
-
-For the graded first tick, uniform old heights imply $R_0=\varnothing$, and $h+1>h$ yields dominance. Each final mediated pair decreases the grading by one (**First-Tick Causality on Graded Graphs** <Ref id="2.7.9" label="§2.7.9" />). A closed chain of $m\ge1$ pairs at any target $t$ would imply $d(t)=d(t)-m$, so the target test yields irreflexivity.
-
-**III. Equivalence and Miss Probability for Bounded Witness Tests**
-
-For a candidate chord with source $u$, target $v$, and height $h$, let $S_L$ denote the event of a qualifying simple reverse path of length at most $L$ and let $W_L$ denote the event of a qualifying reverse walk at the same cutoff. Every simple path is a walk, so $S_L\subseteq W_L$, and loop erasure with $v\ne u$ and $(v,u)\notin E$ implies $W_L\subseteq S_L$ (**Loop Erasure of Reverse Witnesses** <Ref id="2.7.7" label="§2.7.7" />). The inclusions also hold without a cutoff, since each witness has finite length. Thus $W_\infty\setminus W_L=S_\infty\setminus S_L$, and the unions of these miss events over the candidates are equal. Under the elementary candidate, degree, and conditional comparison hypotheses the one-tick simple-path miss bound is $18N(2p)^{L_{\mathrm{cut}}}/(1-2p)$, which bounds the same walk-miss event (**Bounded Reverse-Witness Misses** <Ref id="2.7.4" label="§2.7.4" />).
-
-Q.E.D.
-
-**In Plain English:**  
-Section 2.7.10 formalizes the properties of the QBD proof regarding causal admission of chord batches.
-
----
-
-### 2.7.10.1 Type-Theoretic Validation via Lean 4 Core {#2.7.10.1}
-
-:::note[**Lean 4 Encoding of Asymmetry's Algebraic Closure through Biconditional Decomposition**]
-:::
-
-Type-theoretic certification of the relational closure united under **Acyclic Effective Causality** <Ref id="2.7.1" label="§2.7.1" /> proceeds via the following verification strategy:
-
-1.  **Model:** Abstract directed binary relations over an arbitrary vertex type represent asymmetry, irreflexivity, and antisymmetry, while timestamped edge sequences model strictly monotone causal paths.
-2.  **Certified Claims:** The module certifies that asymmetry implies irreflexivity and is logically equivalent to the conjunction of irreflexivity and antisymmetry, consistent with **Axiom 1 Directed Causal Link** <Ref id="2.1.1" label="§2.1.1" /> and **Independence of Axiom 3** <Ref id="2.7.6" label="§2.7.6" />. It also certifies transitivity of strict edge-timestamp monotonicity and exclusion of closed causal cycles for **Exact Poset Invariance** <Ref id="2.7.5" label="§2.7.5" />.
-3.  **Scope Boundary:** Asymmetry is formulated as a universal predicate over all vertex pairs, and cycle exclusion takes strict timestamp increase along every consecutive step as an explicit premise. Multi-edge batch admission dynamics and spatial-cycle decomposition remain outside this relational module.
+1.  **Model:** Synchronous chord batch merges, retained subgraphs under deletion, target-height dominance hypotheses, and mediated reachability closures represent concurrent batch admission.
+2.  **Certified Claims:** The module certifies that every newly created mediated witness terminates at a batch target, establishes the target-diagonal equivalence and pre-deletion target test, and certifies acyclicity for two old sinks and sequential diamonds in **Batch Causal Preservation under Dominance** <Ref id="2.7.8.1" label="§2.7.8.1" />.
+3.  **Scope Boundary:** The target-diagonal equivalence assumes prior acyclicity of the input snapshot and target-height dominance of the admitted batch. Unbounded height inversions across concurrent batches lie outside these hypotheses.
 
 ```lean
--- Define a Causal Relation as a binary predicate mapping pairs to a Proposition
-def CausalRelation₂ (V : Type) := V → V → Prop
+import QBD.Ch02.L2_7_7_LoopErasureOfReverseWitnesses
+import QBD.Ch02.L2_4_6_SequentialConstructorDiamond
 
--- Define Strict Asymmetry (the algebraic expression of Axiom 3 Global Asymmetry)
-def IsAsymmetric (V : Type) (R : CausalRelation₂ V) : Prop :=
-  ∀ u v : V, R u v → ¬ R v u
+namespace QBD.Ch02
 
--- Define Strict Irreflexivity
-def IsIrreflexive₂ (V : Type) (R : CausalRelation₂ V) : Prop :=
-  ∀ v : V, ¬ R v v
-
--- Define standard mathematical Antisymmetry
-def IsAntisymmetric₂ (V : Type) (R : CausalRelation₂ V) : Prop :=
-  ∀ u v : V, R u v → R v u → u = v
-
-/--
-THEOREM 1: Asymmetry Implies Irreflexivity
-Certifies that the Global Asymmetry of Axiom 3 strictly subsumes irreflexivity:
-if a relation is asymmetric, no event can act as its own causal antecedent.
--/
-theorem asymmetry_implies_irreflexivity {V : Type} (R : CausalRelation₂ V)
-    (h_asym : IsAsymmetric V R) : IsIrreflexive₂ V R := by
-  intro v h_loop
-  -- Self-application of asymmetry at (v, v) yields the contradiction directly
-  exact h_asym v v h_loop h_loop
-
-/--
-THEOREM 2: Relational Completeness of the Causal Primitive
-Formally seals the axiomatic chapter by proving that asymmetry is the exact
-algebraic conjunction of irreflexivity and antisymmetry, unifying all three
-causal constraints into a single structural equivalence.
--/
-theorem asymmetry_equiv {V : Type} (R : CausalRelation₂ V) :
-    IsAsymmetric V R ↔ (IsIrreflexive₂ V R ∧ IsAntisymmetric₂ V R) := by
-  constructor
-  · intro h_asym
-    constructor
-    · -- Forward: Asymmetry implies Irreflexivity via self-application
-      intro v h_loop
-      exact h_asym v v h_loop h_loop
-    · -- Forward: Asymmetry implies Antisymmetry vacuously via False.elim
-      intro u v h_fwd h_rev
-      exact False.elim (h_asym u v h_fwd h_rev)
-  · intro h_conj
-    intro u v h_fwd h_rev
-    -- Reverse: Antisymmetry forces u = v; irreflexivity annihilates the self-loop
-    have h_eq : u = v := h_conj.right u v h_fwd h_rev
-    rw [h_eq] at h_fwd
-    exact h_conj.left v h_fwd
-
--- ----------------------------------------------------------------------------
--- PART 2: EDGE TIMESTAMPS & STRICT CAUSAL PATH MONOTONICITY (Axiom 3)
--- ----------------------------------------------------------------------------
-
-def Edge (V : Type) := V × V
-def GraphEdges (V : Type) := Edge V → Prop
-def EdgeTimestampMap (V : Type) := Edge V → Nat
-
-def DirectedEdgePath {V : Type} (E : GraphEdges V) : List (Edge V) → Prop
-  | [] => True
-  | [e] => E e
-  | e1 :: e2 :: rest => E e1 ∧ e1.2 = e2.1 ∧ DirectedEdgePath E (e2 :: rest)
-
-def IsEdgePathMonotone {V : Type} (H : EdgeTimestampMap V) : List (Edge V) → Prop
-  | [] => True
-  | [_] => True
-  | e1 :: e2 :: rest => H e1 < H e2 ∧ IsEdgePathMonotone H (e2 :: rest)
-
-/--
-THEOREM 3: Edge Timestamp Path Monotonicity Transitivity
-Proves that along any directed causal path with strictly increasing edge timestamps,
-the initial edge timestamp is strictly less than the final edge timestamp: H(e_first) < H(e_last).
--/
-theorem edge_path_monotonicity_transitive {V : Type}
-    (H : EdgeTimestampMap V) :
-    ∀ (e1 e2 : Edge V) (rest : List (Edge V)),
-    IsEdgePathMonotone H (e1 :: rest ++ [e2]) →
-    H e1 < H e2 := by
-  intro e1 e2 rest
-  revert e1
-  induction rest with
-  | nil =>
-    intro e1 h_mono
-    dsimp [IsEdgePathMonotone] at h_mono
-    exact h_mono.1
-  | cons e_mid rest_mid ih =>
-    intro e1 h_mono
-    dsimp [IsEdgePathMonotone] at h_mono
-    have h1 := h_mono.1
-    have h2 := ih e_mid h_mono.2
-    exact Nat.lt_trans h1 h2
-
-/--
-THEOREM 4: Edge Timestamp Monotone Closed Loop Impossibility (Axiom 3)
-Proves that a closed directed path whose edge timestamps strictly increase cannot form
-a closed loop without incurring H(e_first) < H(e_first), precluding Closed Timelike Curves.
--/
-theorem edge_monotone_no_causal_cycle {V : Type}
-    (E : GraphEdges V) (H : EdgeTimestampMap V) :
-    ∀ (e1 e_last : Edge V) (rest : List (Edge V)),
-    DirectedEdgePath E (e1 :: rest ++ [e_last]) →
-    IsEdgePathMonotone H (e1 :: rest ++ [e_last]) →
-    H e_last < H e1 →
-    False := by
-  intro e1 e_last rest _ h_mono h_close
-  have h_trans := edge_path_monotonicity_transitive H e1 e_last rest h_mono
-  have h_contra := Nat.lt_trans h_trans h_close
-  exact Nat.lt_irrefl (H e1) h_contra
-
-#print axioms asymmetry_implies_irreflexivity
-#print axioms asymmetry_equiv
-#print axioms edge_path_monotonicity_transitive
-#print axioms edge_monotone_no_causal_cycle
-```
-
-**Verification Summary:**
-
-The machine-checked proofs establish that universal asymmetry is logically equivalent to the conjunction of irreflexivity and antisymmetry, and that strictly increasing edge timestamps along directed paths preclude closed causal cycles. The certificate operates at the level of abstract relations and monotone paths without formalizing batch scheduling or spatial triangle dynamics. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the relational closure and acyclicity claims of **Acyclic Effective Causality** <Ref id="2.7.1" label="§2.7.1" />.
-
-**In Plain English:**  
-Section 2.7.10.1 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
-
----
-
-### 2.7.10.2 Type-Theoretic Validation via Lean 4 Core {#2.7.10.2}
-
-:::note[**Lean 4 Encoding of Batch Causal Admission via Loop Erasure and Dominance Grading**]
-:::
-
-Type-theoretic certification of multi-edge batch admission established in **Causal Admission of Chord Batches** <Ref id="2.7.10" label="§2.7.10" /> proceeds via the following verification strategy:
-
-1.  **Model:** Transitive causal closures, finite reverse-witness walks at a common horizon, parallel chord batches with target-diagonal dominance conditions, pre-deletion edge filters, and graded first-tick graphs model global batch admission under **Exact Poset Invariance** <Ref id="2.7.5" label="§2.7.5" />.
-2.  **Certified Claims:** The module certifies exact poset invariance and **Loop Erasure of Reverse Witnesses** <Ref id="2.7.7" label="§2.7.7" /> at a common horizon. It also certifies target-diagonal equivalence, pre-deletion sufficiency, and the two-old-sinks case of **Batch Causal Preservation under Dominance** <Ref id="2.7.8" label="§2.7.8" />, together with **First-Tick Causality on Graded Graphs** <Ref id="2.7.9" label="§2.7.9" />.
-3.  **Scope Boundary:** Common-horizon reverse witnesses, dominance conditions, and initial graph grading are supplied as explicit structural premises. Distributed communication latency and probabilistic rollback complexity remain outside this deterministic admission check.
-
-```lean
-namespace BatchCausalAdmission
-
-variable {V Ω : Type}
-
--- Positive-length chains with a recorded number of relation steps.
-inductive Chain (R : V → V → Prop) : Nat → V → V → Prop where
-  | one {a b} : R a b → Chain R 1 a b
-  | cons {a b c m} : R a b → Chain R m b c → Chain R (m + 1) a c
-
--- The nonempty transitive closure forgets only the chain's length.
-inductive Closure (R : V → V → Prop) : V → V → Prop where
-  | ofChain {a b} (m : Nat) : Chain R m a b → Closure R a b
-
--- An occurrence's creation snapshot bounds all recorded predecessor heights.
-def UsesSourceMaximum (D : Ω → Ω → Prop) (height : Ω → Nat) : Prop :=
-  ∀ η, ∃ maximum : Nat, height η = maximum + 1 ∧
-    (∀ ω, D ω η → height ω ≤ maximum) ∧
-    (maximum = 0 ∨ ∃ ω, D ω η ∧ height ω = maximum)
-
--- Directed edges are ordered pairs.
-abbrev Edge (V : Type) := V × V
-
--- Heights label active edges in a snapshot.
-structure TimestampedGraph (V : Type) where
-  edges : Edge V → Prop
-  height : Edge V → Nat
-
--- Endpoint-indexed directed edge paths also represent walks with repeated vertices.
-def DirectedEdgePath (E : Edge V → Prop) (start finish : V) : List (Edge V) → Prop
-  | [] => start = finish
-  | e :: rest => E e ∧ e.1 = start ∧ DirectedEdgePath E e.2 finish rest
-
--- Strict increase is stated pairwise, so all edge subsequences inherit it.
-def IsEdgePathMonotone (height : Edge V → Nat) (path : List (Edge V)) : Prop :=
-  path.Pairwise (fun e next => height e < height next)
-
--- The adjacent-edge monotonicity test from the asymmetry baseline.
-def IsAdjacentHeightIncreasing (height : Edge V → Nat) : List (Edge V) → Prop
-  | [] => True
-  | [_] => True
-  | e :: next :: rest => height e < height next ∧ IsAdjacentHeightIncreasing height (next :: rest)
-
--- The vertex sequence consists of the starting vertex and each successive target.
-def IsSimple (start : V) (path : List (Edge V)) : Prop :=
-  (start :: path.map Prod.snd).Nodup
-
--- A reverse walk has the same endpoint, length, and terminal-height tests as the guard.
-def IsReverseWalk (G : TimestampedGraph V) (L h : Nat) (v u : V) (path : List (Edge V)) : Prop :=
-  2 ≤ path.length ∧ path.length ≤ L ∧ DirectedEdgePath G.edges v u path ∧
-    IsEdgePathMonotone G.height path ∧ ∃ last, path.getLast? = some last ∧ G.height last < h
-
--- A simple witness passes the walk tests and visits each vertex only once.
-def IsReversePath (G : TimestampedGraph V) (L h : Nat) (v u : V) (path : List (Edge V)) : Prop :=
-  IsReverseWalk G L h v u path ∧ IsSimple v path
-
--- Effective influence is witnessed by a simple increasing path with at least two edges.
-def Mediated (G : TimestampedGraph V) (a b : V) : Prop :=
-  ∃ path, 2 ≤ path.length ∧ DirectedEdgePath G.edges a b path ∧
-    IsEdgePathMonotone G.height path ∧ IsSimple a path
+variable {V : Type}
 
 -- Targets are the endpoints entered by retained chords.
 def Target (B : Edge V → Prop) (v : V) : Prop := ∃ u, B (u, v)
 
 -- A frozen merge adds only fresh chords and preserves all active old heights.
-structure BatchMerge (old merged : TimestampedGraph V) (B : Edge V → Prop) : Prop where
+structure BatchMerge (old merged : RelTimestampedGraph V) (B : Edge V → Prop) : Prop where
   edges : ∀ e, merged.edges e ↔ old.edges e ∨ B e
   fresh : ∀ e, B e → ¬ old.edges e
   oldHeight : ∀ e, old.edges e → merged.height e = old.height e
 
 -- Deletion leaves a subset of the edges with their heights unchanged.
-structure RetainedSubgraph (merged final : TimestampedGraph V) : Prop where
+structure RetainedSubgraph (merged final : RelTimestampedGraph V) : Prop where
   edges : ∀ e, final.edges e → merged.edges e
   height : ∀ e, final.edges e → final.height e = merged.height e
 
 -- Dominance compares each chord's height with every old edge leaving its target.
-def Dominates (old merged : TimestampedGraph V) (B : Edge V → Prop) : Prop :=
+def Dominates (old merged : RelTimestampedGraph V) (B : Edge V → Prop) : Prop :=
   ∀ u v, B (u, v) → ∀ z, old.edges (v, z) → old.height (v, z) ≤ merged.height (u, v)
-
--- The four endpoints of the overlapping sequential supports are pairwise distinct.
-structure FourDistinct (v w u x : V) : Prop where
-  vw : v ≠ w
-  vu : v ≠ u
-  vx : v ≠ x
-  wu : w ≠ u
-  wx : w ≠ x
-  ux : u ≠ x
 
 -- The two retained return chords of the sequential diamond.
 def TwoChords (v w u x : V) (e : Edge V) : Prop := e = (u, v) ∨ e = (x, w)
 
--- Chain lengths are always positive.
-/-- Every recorded chain contains at least one relation step. -/
-private theorem chain_positive {R : V → V → Prop} {m : Nat} {a b : V}
-    (chain : Chain R m a b) : 0 < m := by
-  cases chain <;> omega
-
--- Transitivity of nonempty closure.
-/-- Two nonempty chains concatenate at their shared endpoint. -/
-theorem closure_trans {R : V → V → Prop} {a b c : V}
-    (left : Closure R a b) (right : Closure R b c) : Closure R a c := by
-  obtain ⟨m, chain⟩ := left
-  induction chain with
-  | one edge =>
-    obtain ⟨n, tail⟩ := right
-    exact ⟨n + 1, .cons edge tail⟩
-  | cons edge _ ih =>
-    obtain ⟨n, tail⟩ := ih right
-    exact ⟨n + 1, .cons edge tail⟩
-
 -- Monotonicity of nonempty closure.
 /-- Inclusion of relations preserves every original chain in the larger relation. -/
 private theorem closure_mono {R S : V → V → Prop} (includeStep : ∀ a b, R a b → S a b)
-    {a b : V} (walk : Closure R a b) : Closure S a b := by
-  obtain ⟨m, chain⟩ := walk
-  exact ⟨m, by induction chain with
-    | one edge => exact .one (includeStep _ _ edge)
-    | cons edge _ ih => exact .cons (includeStep _ _ edge) ih⟩
+    {a b : V} (walk : Reachable R a b) : Reachable S a b := by
+  induction walk with
+  | single edge => exact .single (includeStep _ _ edge)
+  | tail _ edge ih => exact .tail ih (includeStep _ _ edge)
 
--- Height increase for one recorded dependency.
-/-- A dependency belongs to the creation maximum's incoming set, so its height is smaller. -/
-theorem source_maximum_dependency_strict {D : Ω → Ω → Prop} {height : Ω → Nat}
-    (maximum : UsesSourceMaximum D height) {ω η : Ω} (edge : D ω η) :
-    height ω < height η := by
-  obtain ⟨bound, eq, upper, _⟩ := maximum η
-  have le := upper ω edge
-  omega
-
--- Quantitative increase along recorded dependency chains.
-/-- A chain of m dependencies increases causal height by at least m. -/
-theorem dependency_chain_height {D : Ω → Ω → Prop} {height : Ω → Nat}
-    (strict : ∀ ω η, D ω η → height ω < height η) {m : Nat} {ω η : Ω}
-    (chain : Chain D m ω η) : height ω + m ≤ height η := by
-  induction chain with
-  | one edge => have lt := strict _ _ edge; omega
-  | cons edge _ ih => have lt := strict _ _ edge; omega
-
--- Exact poset invariance.
-/-- Immutable heights make nonempty dependency closure strictly height-increasing,
-transitive, irreflexive, and asymmetric, with no spatial horizon in the statement. -/
-theorem exact_poset_invariance {D : Ω → Ω → Prop} {height : Ω → Nat}
-    (strict : ∀ ω η, D ω η → height ω < height η) :
-    (∀ ω η, Closure D ω η → height ω < height η) ∧
-    (∀ ω η θ, Closure D ω η → Closure D η θ → Closure D ω θ) ∧
-    (∀ ω, ¬ Closure D ω ω) ∧ (∀ ω η, Closure D ω η → ¬ Closure D η ω) := by
-  have increases (ω η : Ω) (walk : Closure D ω η) : height ω < height η := by
-    obtain ⟨m, chain⟩ := walk
-    have positive := chain_positive chain
-    have lower := dependency_chain_height strict chain
-    omega
-  exact ⟨increases, fun _ _ _ => closure_trans, fun ω loop => Nat.lt_irrefl _ (increases ω ω loop),
-    fun ω η forward backward => Nat.not_lt_of_ge (Nat.le_of_lt (increases ω η forward))
-      (increases η ω backward)⟩
-
--- Equivalence of the pairwise and adjacent height tests.
-/-- Natural-number transitivity extends each adjacent comparison to all later edges. -/
-theorem edge_monotone_iff_adjacent (height : Edge V → Nat) (path : List (Edge V)) :
-    IsEdgePathMonotone height path ↔ IsAdjacentHeightIncreasing height path := by
-  induction path with
-  | nil => simp [IsEdgePathMonotone, IsAdjacentHeightIncreasing]
-  | cons e tail ih =>
-    cases tail with
-    | nil => simp [IsEdgePathMonotone, IsAdjacentHeightIncreasing]
-    | cons next rest =>
-      constructor
-      · intro increasing
-        obtain ⟨lower, increasingTail⟩ := List.pairwise_cons.mp increasing
-        exact ⟨lower next (by simp), ih.mp increasingTail⟩
-      · rintro ⟨lt, adjacentTail⟩
-        have increasingTail := ih.mpr adjacentTail
-        refine List.pairwise_cons.mpr ⟨?_, increasingTail⟩
-        intro later member
-        rcases List.mem_cons.mp member with rfl | laterInRest
-        · exact lt
-        · exact Nat.lt_trans lt ((List.pairwise_cons.mp increasingTail).1 later laterInRest)
-
--- A suffix can start at any visited vertex.
-/-- Dropping the prefix to a visited vertex preserves the endpoint and simplicity of the suffix. -/
-private theorem simple_suffix {E : Edge V → Prop} {a b v : V} {path : List (Edge V)}
-    (directed : DirectedEdgePath E a b path) (simple : IsSimple a path)
-    (visited : v ∈ a :: path.map Prod.snd) :
-    ∃ suffix, List.Sublist suffix path ∧ DirectedEdgePath E v b suffix ∧ IsSimple v suffix := by
-  induction path generalizing a with
-  | nil =>
-    have eq : v = a := by simpa using visited
-    exact ⟨[], .slnil, eq.trans directed, by simp [IsSimple]⟩
-  | cons e rest ih =>
-    rcases List.mem_cons.mp visited with eq | later
-    · subst v
-      exact ⟨e :: rest, List.Sublist.refl _, directed, simple⟩
-    · obtain ⟨_, _, tail⟩ := directed
-      have tailSimple := (List.nodup_cons.mp simple).2
-      obtain ⟨suffix, sub, connects, suffixSimple⟩ := ih tail tailSimple later
-      exact ⟨suffix, sub.cons e, connects, suffixSimple⟩
-
--- Loop erasure as a subsequence of original edges.
-/-- Erase loops in the tail first. If the initial vertex occurs in that tail, erase through
-its next occurrence. Otherwise prepend the initial edge to the simple tail. -/
-theorem erase_loops [DecidableEq V] {E : Edge V → Prop} {a b : V} {path : List (Edge V)}
-    (directed : DirectedEdgePath E a b path) :
-    ∃ simple, List.Sublist simple path ∧ DirectedEdgePath E a b simple ∧ IsSimple a simple := by
-  induction path generalizing a with
-  | nil => exact ⟨[], .slnil, directed, by simp [IsSimple]⟩
-  | cons e rest ih =>
-    obtain ⟨present, source, tail⟩ := directed
-    obtain ⟨simple, sub, connects, noRepeat⟩ := ih tail
-    by_cases repeated : a ∈ e.2 :: simple.map Prod.snd
-    · obtain ⟨suffix, suffixSub, suffixPath, suffixSimple⟩ :=
-        simple_suffix connects noRepeat repeated
-      exact ⟨suffix, (suffixSub.trans sub).cons e, suffixPath, suffixSimple⟩
-    · exact ⟨e :: simple, sub.cons_cons e, ⟨present, source, connects⟩,
-        List.nodup_cons.mpr ⟨repeated, noRepeat⟩⟩
-
--- The absence of a direct bypass forces mediation.
-/-- Distinct endpoints with no direct edge require at least two edges in any directed walk. -/
-private theorem path_length_at_least_two {E : Edge V → Prop} {v u : V} {path : List (Edge V)}
-    (distinct : v ≠ u) (noBypass : ¬ E (v, u)) (directed : DirectedEdgePath E v u path) :
-    2 ≤ path.length := by
-  cases path with
-  | nil => exact False.elim (distinct directed)
-  | cons e rest =>
-    cases rest with
-    | nil =>
-      obtain ⟨present, source, target⟩ := directed
-      have eq : e = (v, u) := Prod.ext source target
-      exact False.elim (noBypass (eq ▸ present))
-    | cons => simp
-
--- The terminal height bounds every edge of an increasing walk.
-/-- All members of an increasing edge list lie below any strict bound on its final height. -/
-private theorem increasing_below_last {H : Edge V → Nat} {path : List (Edge V)}
-    {last : Edge V} {h : Nat} (monotone : IsEdgePathMonotone H path)
-    (endpoint : path.getLast? = some last) (below : H last < h) :
-    ∀ e ∈ path, H e < h := by
-  obtain ⟨pre, rfl⟩ := List.getLast?_eq_some_iff.mp endpoint
-  intro e member
-  rcases List.mem_append.mp member with inPre | inLast
-  · have lt := (List.pairwise_append.mp monotone).2.2 e inPre last (by simp)
-    exact Nat.lt_trans lt below
-  · simpa using (show H e < h from (List.mem_singleton.mp inLast).symm ▸ below)
-
--- Exact loop-erasure equivalence at a common horizon.
-/-- The simple witness is an edge subsequence, preserves the terminal height bound, and
-still has at least two edges because the endpoints are distinct and the bypass is absent. -/
-theorem loop_erasure_reverse_witness [DecidableEq V] (G : TimestampedGraph V)
-    (v u : V) (distinct : v ≠ u) (noBypass : ¬ G.edges (v, u)) (L h : Nat) :
-    (∃ path, IsReverseWalk G L h v u path) ↔ (∃ path, IsReversePath G L h v u path) := by
-  constructor
-  · rintro ⟨path, _, upper, directed, monotone, last, endpoint, below⟩
-    obtain ⟨simple, sub, connects, noRepeat⟩ := erase_loops directed
-    have lower := path_length_at_least_two distinct noBypass connects
-    have nonempty : simple ≠ [] := List.length_pos_iff.mp (by omega)
-    have lastBound := increasing_below_last monotone endpoint below
-    refine ⟨simple, ⟨lower, Nat.le_trans sub.length_le upper, connects,
-      List.Pairwise.sublist sub monotone, simple.getLast nonempty,
-      List.getLast?_eq_some_getLast nonempty, ?_⟩, noRepeat⟩
-    exact lastBound _ (sub.subset (List.getLast_mem nonempty))
-  · rintro ⟨path, walk, _⟩
-    exact ⟨path, walk⟩
-
--- Active membership along a directed path.
-/-- Every edge in a directed path belongs to its graph. -/
-private theorem path_edges {E : Edge V → Prop} {a b : V} {path : List (Edge V)}
+theorem path_edges {E : Edge V → Prop} {a b : V} {path : List (Edge V)}
     (directed : DirectedEdgePath E a b path) : ∀ e ∈ path, E e := by
   induction path generalizing a with
   | nil => simp
@@ -6088,7 +6884,7 @@ private theorem path_split {E : Edge V → Prop} {a b : V} {pre tail : List (Edg
 
 -- Changing graphs along the same path.
 /-- Preserving each path edge and its height preserves directedness and strict increase. -/
-private theorem path_transport {G G' : TimestampedGraph V} {a b : V} {path : List (Edge V)}
+private theorem path_transport {G G' : RelTimestampedGraph V} {a b : V} {path : List (Edge V)}
     (directed : DirectedEdgePath G.edges a b path) (mono : IsEdgePathMonotone G.height path)
     (same : ∀ e ∈ path, G'.edges e ∧ G'.height e = G.height e) :
     DirectedEdgePath G'.edges a b path ∧ IsEdgePathMonotone G'.height path := by
@@ -6103,7 +6899,7 @@ private theorem path_transport {G G' : TimestampedGraph V} {a b : V} {path : Lis
 
 -- Every simple mediated path is nonreflexive.
 /-- Its final vertex occurs in the edge-target list and cannot equal its starting vertex. -/
-private theorem mediated_ne {G : TimestampedGraph V} {a b : V} (arrow : Mediated G a b) :
+theorem mediated_ne {G : RelTimestampedGraph V} {a b : V} (arrow : Mediated G a b) :
     a ≠ b := by
   obtain ⟨path, length, directed, _, simple⟩ := arrow
   have endpoint_mem {start : V} {edges : List (Edge V)}
@@ -6123,7 +6919,7 @@ private theorem mediated_ne {G : TimestampedGraph V} {a b : V} (arrow : Mediated
 -- Before the first chord all edges are old, and after it all edges are chords.
 /-- An increasing path is entirely old or splits into an old prefix and a nonempty
 chord suffix. Dominance rules out the first chord-to-old transition. -/
-private theorem batch_path_split {old merged : TimestampedGraph V} {B : Edge V → Prop}
+private theorem batch_path_split {old merged : RelTimestampedGraph V} {B : Edge V → Prop}
     (merge : BatchMerge old merged B) (dominance : Dominates old merged B)
     {a b : V} {path : List (Edge V)} (directed : DirectedEdgePath merged.edges a b path)
     (mono : IsEdgePathMonotone merged.height path) :
@@ -6172,7 +6968,7 @@ private theorem path_last_target {E : Edge V → Prop} {a b : V} {path : List (E
 
 -- Localization of every new surviving witness.
 /-- Every witness of a newly mediated pair ends with a retained chord, so its endpoint is a target. -/
-theorem new_mediated_witness_ends_at_target {old merged final : TimestampedGraph V}
+theorem new_mediated_witness_ends_at_target {old merged final : RelTimestampedGraph V}
     {B : Edge V → Prop} (merge : BatchMerge old merged B)
     (retained : RetainedSubgraph merged final) (dominance : Dominates old merged B)
     {a b : V} {path : List (Edge V)} (newPair : ¬ Mediated old a b)
@@ -6195,7 +6991,7 @@ theorem new_mediated_witness_ends_at_target {old merged final : TimestampedGraph
 
 -- Localization of new mediated pairs.
 /-- A final influence absent from the old relation necessarily enters the batch target set. -/
-theorem new_mediated_pair_target {old merged final : TimestampedGraph V} {B : Edge V → Prop}
+theorem new_mediated_pair_target {old merged final : RelTimestampedGraph V} {B : Edge V → Prop}
     (merge : BatchMerge old merged B) (retained : RetainedSubgraph merged final)
     (dominance : Dominates old merged B) {a b : V}
     (arrow : Mediated final a b) (newPair : ¬ Mediated old a b) : Target B b := by
@@ -6209,29 +7005,30 @@ theorem new_mediated_pair_target {old merged final : TimestampedGraph V} {B : Ed
 and a possibly empty suffix from that target to the original endpoint. -/
 private theorem closure_old_or_marked {R S : V → V → Prop} {marked : V → Prop}
     (classify : ∀ a b, R a b → S a b ∨ marked b) {a b : V}
-    (walk : Closure R a b) :
-    Closure S a b ∨ ∃ t, marked t ∧ Closure R a t ∧ (t = b ∨ Closure R t b) := by
-  obtain ⟨m, chain⟩ := walk
-  induction chain with
-  | @one a b edge =>
+    (walk : Reachable R a b) :
+    Reachable S a b ∨ ∃ t, marked t ∧ Reachable R a t ∧ (t = b ∨ Reachable R t b) := by
+  induction walk with
+  | @single b edge =>
     rcases classify a b edge with old | mark
-    · exact Or.inl ⟨1, .one old⟩
-    · exact Or.inr ⟨b, mark, ⟨1, .one edge⟩, Or.inl rfl⟩
-  | @cons a b c m edge tail ih =>
-    rcases classify a b edge with old | mark
-    · rcases ih with oldTail | ⟨t, ht, initial, final⟩
-      · exact Or.inl (closure_trans ⟨1, .one old⟩ oldTail)
-      · exact Or.inr ⟨t, ht, closure_trans ⟨1, .one edge⟩ initial, final⟩
-    · exact Or.inr ⟨b, mark, ⟨1, .one edge⟩, Or.inr ⟨m, tail⟩⟩
+    · exact Or.inl (.single old)
+    · exact Or.inr ⟨b, mark, .single edge, Or.inl rfl⟩
+  | @tail b c initial edge ih =>
+    rcases classify b c edge with old | mark
+    · rcases ih with oldInitial | ⟨t, ht, enter, leave⟩
+      · exact Or.inl (.tail oldInitial old)
+      · rcases leave with rfl | rest
+        · exact Or.inr ⟨t, ht, enter, Or.inr (.single edge)⟩
+        · exact Or.inr ⟨t, ht, enter, Or.inr (.tail rest edge)⟩
+    · exact Or.inr ⟨c, mark, .tail initial edge, Or.inl rfl⟩
 
 -- Exact target-diagonal test.
 /-- Rotate a final closed influence walk at the endpoint of a step absent from the old
 relation. Acyclicity is therefore equivalent to excluding diagonals at batch targets. -/
-theorem target_diagonal_equivalence {old merged final : TimestampedGraph V} {B : Edge V → Prop}
+theorem target_diagonal_equivalence {old merged final : RelTimestampedGraph V} {B : Edge V → Prop}
     (merge : BatchMerge old merged B) (retained : RetainedSubgraph merged final)
-    (dominance : Dominates old merged B) (oldAcyclic : ∀ x, ¬ Closure (Mediated old) x x) :
-    (∀ x, ¬ Closure (Mediated final) x x) ↔
-      (∀ t, Target B t → ¬ Closure (Mediated final) t t) := by
+    (dominance : Dominates old merged B) (oldAcyclic : ∀ x, ¬ Reachable (Mediated old) x x) :
+    (∀ x, ¬ Reachable (Mediated final) x x) ↔
+      (∀ t, Target B t → ¬ Reachable (Mediated final) t t) := by
   constructor
   · exact fun acyclic t _ => acyclic t
   · intro targets x loop
@@ -6244,14 +7041,14 @@ theorem target_diagonal_equivalence {old merged final : TimestampedGraph V} {B :
     · exact oldAcyclic x oldLoop
     · rcases finalLeg with rfl | rest
       · exact targets t target initial
-      · exact targets t target (closure_trans rest initial)
+      · exact targets t target (Reachable.trans rest initial)
 
 -- Deletion preserves inclusion in the merged mediated relation and its closure.
 /-- Every surviving witness is the same witness in the merged graph, with identical edge heights. -/
-theorem deletion_mediated_inclusion {merged final : TimestampedGraph V}
+theorem deletion_mediated_inclusion {merged final : RelTimestampedGraph V}
     (retained : RetainedSubgraph merged final) :
     (∀ a b, Mediated final a b → Mediated merged a b) ∧
-    (∀ a b, Closure (Mediated final) a b → Closure (Mediated merged) a b) := by
+    (∀ a b, Reachable (Mediated final) a b → Reachable (Mediated merged) a b) := by
   have inclusion (a b : V) (arrow : Mediated final a b) : Mediated merged a b := by
     obtain ⟨path, length, directed, mono, simple⟩ := arrow
     obtain ⟨connects, rises⟩ := path_transport directed mono (fun e he =>
@@ -6261,11 +7058,11 @@ theorem deletion_mediated_inclusion {merged final : TimestampedGraph V}
 
 -- The pre-deletion target test is sufficient.
 /-- If the merged closure has no target diagonal, deletion cannot leave a closure cycle. -/
-theorem pre_deletion_target_test {old merged final : TimestampedGraph V} {B : Edge V → Prop}
+theorem pre_deletion_target_test {old merged final : RelTimestampedGraph V} {B : Edge V → Prop}
     (merge : BatchMerge old merged B) (retained : RetainedSubgraph merged final)
-    (dominance : Dominates old merged B) (oldAcyclic : ∀ x, ¬ Closure (Mediated old) x x)
-    (test : ∀ t, Target B t → ¬ Closure (Mediated merged) t t) :
-    ∀ x, ¬ Closure (Mediated final) x x :=
+    (dominance : Dominates old merged B) (oldAcyclic : ∀ x, ¬ Reachable (Mediated old) x x)
+    (test : ∀ t, Target B t → ¬ Reachable (Mediated merged) t t) :
+    ∀ x, ¬ Reachable (Mediated final) x x :=
   (target_diagonal_equivalence merge retained dominance oldAcyclic).mpr
     (fun t target loop => test t target ((deletion_mediated_inclusion retained).2 t t loop))
 
@@ -6283,7 +7080,7 @@ private theorem two_chords_do_not_join {v w u x : V} (distinct : FourDistinct v 
 -- The first old sink cannot acquire an arrow to the other target.
 /-- A witness from v to w would need an old mediated prefix from v to x, contradicting
 the old sink hypothesis because v and x are distinct and have no direct bypass. -/
-private theorem two_chord_no_forward {old merged : TimestampedGraph V} {v w u x : V}
+private theorem two_chord_no_forward {old merged : RelTimestampedGraph V} {v w u x : V}
     (distinct : FourDistinct v w u x) (noBypass : ¬ old.edges (v, x))
     (merge : BatchMerge old merged (TwoChords v w u x))
     (dominance : Dominates old merged (TwoChords v w u x)) (sink : ∀ z, ¬ Mediated old v z) :
@@ -6318,14 +7115,14 @@ private theorem two_chord_no_forward {old merged : TimestampedGraph V} {v w u x 
 -- The two-old-sinks special case.
 /-- The first target stays a sink and arrows from the second can only enter the first.
 Neither target can lie on a closure diagonal, even before deletion. -/
-theorem two_old_sinks_acyclic {old merged final : TimestampedGraph V} {v w u x : V}
+theorem two_old_sinks_acyclic {old merged final : RelTimestampedGraph V} {v w u x : V}
     (distinct : FourDistinct v w u x) (noBypass : ¬ old.edges (v, x))
     (merge : BatchMerge old merged (TwoChords v w u x))
     (retained : RetainedSubgraph merged final)
     (dominance : Dominates old merged (TwoChords v w u x))
-    (oldAcyclic : ∀ a, ¬ Closure (Mediated old) a a)
+    (oldAcyclic : ∀ a, ¬ Reachable (Mediated old) a a)
     (sinks : ∀ z, ¬ Mediated old v z ∧ ¬ Mediated old w z) :
-    ∀ a, ¬ Closure (Mediated final) a a := by
+    ∀ a, ¬ Reachable (Mediated final) a a := by
   have same : RetainedSubgraph merged merged := ⟨fun _ h => h, fun _ _ => rfl⟩
   have targets {t : V} (target : Target (TwoChords v w u x) t) : t = v ∨ t = w := by
     obtain ⟨_, chord⟩ := target
@@ -6339,8 +7136,8 @@ theorem two_old_sinks_acyclic {old merged final : TimestampedGraph V} {v w u x :
     rcases targets (new_mediated_pair_target merge same dominance arrow (sinks z).2) with eq | rfl
     · exact eq
     · exact False.elim (mediated_ne arrow rfl)
-  have noFromV (z : V) (walk : Closure (Mediated merged) v z) : False := by
-    obtain ⟨_, chain⟩ := walk
+  have noFromV (z : V) (walk : Reachable (Mediated merged) v z) : False := by
+    obtain ⟨_, chain⟩ := walk.toChain
     cases chain with
     | one edge => exact sinkV _ edge
     | cons edge _ => exact sinkV _ edge
@@ -6348,16 +7145,129 @@ theorem two_old_sinks_acyclic {old merged final : TimestampedGraph V} {v w u x :
   intro t target walk
   rcases targets target with rfl | rfl
   · exact noFromV _ walk
-  · obtain ⟨_, chain⟩ := walk
+  · obtain ⟨_, chain⟩ := walk.toChain
     cases chain with
     | one edge => exact distinct.vw (intoV _ edge).symm
     | cons edge tail =>
       have eq := intoV _ edge
-      have suffix : Closure (Mediated merged) v _ := ⟨_, eq ▸ tail⟩
+      have suffix : Reachable (Mediated merged) v _ := (eq ▸ tail : RelationChain _ _ v _).toReachable
       exact noFromV _ suffix
 
+/-- The two orders of the sequential diamond preserve Axiom 3 when the targets are old sinks. -/
+theorem sequential_diamond_acyclic [DecidableEq V] {G : RelTimestampedGraph V} {v w u x : V}
+    (distinct : FourDistinct v w u x) (noBypass : ¬ G.edges (v, x)) {cutoff h₁ h₂ : Nat}
+    (first : AdmissibleChord G cutoff v w u h₁) (second : AdmissibleChord G cutoff w u x h₂)
+    (dominates₁ : ∀ z, G.edges (v, z) → G.height (v, z) ≤ h₁)
+    (dominates₂ : ∀ z, G.edges (w, z) → G.height (w, z) ≤ h₂)
+    (oldAcyclic : AcyclicEffectiveCausality G) (sinks : ∀ z, ¬ Mediated G v z ∧ ¬ Mediated G w z) :
+    AcyclicEffectiveCausality (insertChord (insertChord G (u, v) h₁) (x, w) h₂) ∧
+    AcyclicEffectiveCausality (insertChord (insertChord G (x, w) h₂) (u, v) h₁) := by
+  let forward := insertChord (insertChord G (u, v) h₁) (x, w) h₂
+  let backward := insertChord (insertChord G (x, w) h₂) (u, v) h₁
+  obtain ⟨_, _, _, _, _, _, edges, sameEdges, sameHeight⟩ :=
+    sequential_constructor_diamond G v w u x distinct noBypass cutoff h₁ h₂ first second dominates₁ dominates₂
+  have chordNe : (u, v) ≠ (x, w) := fun same => distinct.ux (congrArg Prod.fst same)
+  have merge : BatchMerge G forward (TwoChords v w u x) := by
+    refine ⟨fun e => Iff.of_eq (congrFun edges e), ?_, ?_⟩
+    · rintro e (rfl | rfl)
+      · exact first.fresh
+      · exact second.fresh
+    · intro e active
+      have neFirst : e ≠ (u, v) := fun eq => first.fresh (eq ▸ active)
+      have neSecond : e ≠ (x, w) := fun eq => second.fresh (eq ▸ active)
+      simp [forward, insertChord, RelTimestampedGraph.height, neFirst, neSecond]
+  have dominance : Dominates G forward (TwoChords v w u x) := by
+    rintro a b (eq | eq) z active
+    · obtain ⟨rfl, rfl⟩ := Prod.mk.injEq .. |>.mp eq
+      simpa [forward, insertChord, RelTimestampedGraph.height, chordNe] using dominates₁ z active
+    · obtain ⟨rfl, rfl⟩ := Prod.mk.injEq .. |>.mp eq
+      simpa [forward, insertChord, RelTimestampedGraph.height] using dominates₂ z active
+  have acyclic : AcyclicEffectiveCausality forward :=
+    two_old_sinks_acyclic distinct noBypass merge ⟨fun _ h => h, fun _ _ => rfl⟩ dominance oldAcyclic sinks
+  have same : forward = backward := TimestampedGraph.ext sameEdges (funext sameHeight)
+  change AcyclicEffectiveCausality forward ∧ AcyclicEffectiveCausality backward
+  exact ⟨acyclic, same ▸ acyclic⟩
+
+end QBD.Ch02
+
+#print axioms QBD.Ch02.new_mediated_witness_ends_at_target
+#print axioms QBD.Ch02.target_diagonal_equivalence
+#print axioms QBD.Ch02.pre_deletion_target_test
+#print axioms QBD.Ch02.two_old_sinks_acyclic
+#print axioms QBD.Ch02.sequential_diamond_acyclic
+```
+
+**Verification Summary:**
+
+The machine-checked proofs establish that under prior acyclicity and target-height dominance, mediated acyclicity of a synchronous chord batch is equivalent to the target-diagonal test on the merged or pre-deletion graph, and holds automatically for two old sinks and sequential diamonds. Batches violating target-height dominance remain outside this certificate. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the batch-admission claims of **Batch Causal Preservation under Dominance** <Ref id="2.7.8" label="§2.7.8" />.
+
+**In Plain English:**  
+Machine-checked Lean 4 proofs certify the discrete claims formalized in Section 2.7.8.3.
+
+---
+
+### 2.7.9 Lemma: First-Tick Causality on Graded Graphs {#2.7.9}
+
+:::info[**First-Tick Causality on Graded Graphs via One-Tick Mediated Acyclicity on Uniform-Height Graded Inputs**]
+:::
+
+Let every old edge have height $h$ and raise a vertex grading by one, and let a batch of elementary return chords have height $h+1$. The mediated closure after the tick is acyclic.
+
+**In Plain English:**  
+Section 2.7.9 formalizes the properties of the QBD lemma regarding first-tick causality on graded graphs.
+
+---
+
+### 2.7.9.1 Proof: First-Tick Causality on Graded Graphs {#2.7.9.1}
+
+:::tip[**First-Tick Causality on Graded Graphs via Strict Decrease of Grading along Mediated Pairs**]
+:::
+
+**I. Height and Grading Changes**
+
+An elementary chord closes a directed two-path in the frozen graph (**First-Tick Causality on Graded Graphs** <Ref id="2.7.9" label="§2.7.9" />) (**Axiom 2 Geometric Constructibility** <Ref id="2.3.1" label="§2.3.1" />).
+
+Every candidate chord $u\to v$ closes a two-path $v\to w\to u$ and has at least one old incoming edge at $u$. Its source maximum is $h$, so its height is $h+1$. For the grading $d$,
+
+$$
+d(u)=d(w)+1=d(v)+2,\qquad d(v)-d(u)=-2.
+$$
+
+**II. Mediated Witness**
+
+Every increasing witness of length at least two uses exactly the two heights $h<h+1$. Its first edge raises the grading by one and its second lowers it by two. Thus $aRb$ implies $d(b)=d(a)-1$ in the merged graph, and the same implication holds after deletions.
+
+**III. Exclusion of Closure Diagonals**
+
+A chain of $m\ge1$ mediated pairs from $a$ to $b$ has $d(b)=d(a)-m$. It cannot return to $a$. Hence the final $R^+$ is irreflexive.
+
+Q.E.D.
+
+**In Plain English:**  
+Section 2.7.9.1 formalizes the properties of the QBD proof regarding first-tick causality on graded graphs.
+
+---
+
+### 2.7.9.3 Type-Theoretic Validation via Lean 4 Core {#2.7.9.3}
+
+:::note[**Lean 4 Encoding of First-Tick Causality on Graded Graphs via Vertex-Potential Drop**]
+:::
+
+Type-theoretic certification of the first-tick causal acyclicity on graded graphs established in **First-Tick Causality on Graded Graphs** <Ref id="2.7.9" label="§2.7.9" /> proceeds via the following verification strategy:
+
+1.  **Model:** Uniform-height initial snapshots equipped with a strict integer vertex grading, first-tick chord batches, and mediated edge chains represent graded first-tick evolution.
+2.  **Certified Claims:** The module certifies that every mediated pair in the first-tick merged graph strictly drops the vertex grading by at least one, that mediated chains accumulate this drop, and that the resulting snapshot satisfies **Axiom 3 Acyclic Effective Causality** <Ref id="2.7.1" label="§2.7.1" /> in **First-Tick Causality on Graded Graphs** <Ref id="2.7.9.1" label="§2.7.9.1" />.
+3.  **Scope Boundary:** First-tick acyclicity assumes uniform initial edge heights and a strict vertex grading on the input graph. Multi-tick evolution after heterogeneous heights develop requires the general batch-admission test.
+
+```lean
+import QBD.Ch02.L2_7_8_BatchCausalPreservation
+
+namespace QBD.Ch02
+
+variable {V : Type}
+
 -- The graded first-tick inputs.
-structure GradedFirstTick (old merged : TimestampedGraph V) (B : Edge V → Prop)
+structure GradedFirstTick (old merged : RelTimestampedGraph V) (B : Edge V → Prop)
     (grade : V → Nat) (h : Nat) : Prop where
   oldEdge : ∀ a b, old.edges (a, b) → old.height (a, b) = h ∧ grade b = grade a + 1
   chord : ∀ u v, B (u, v) →
@@ -6366,7 +7276,7 @@ structure GradedFirstTick (old merged : TimestampedGraph V) (B : Edge V → Prop
 -- Exact grading drop for every mediated pair in the merged snapshot.
 /-- The only possible increasing witness uses exactly one old edge followed by one
 return chord, so the total grading change is one up and two down. -/
-theorem first_tick_pair_drops_one {old merged : TimestampedGraph V} {B : Edge V → Prop}
+theorem first_tick_pair_drops_one {old merged : RelTimestampedGraph V} {B : Edge V → Prop}
     {grade : V → Nat} {h : Nat} (merge : BatchMerge old merged B)
     (graded : GradedFirstTick old merged B grade h) {a b : V}
     (arrow : Mediated merged a b) : grade b + 1 = grade a := by
@@ -6412,7 +7322,7 @@ theorem first_tick_pair_drops_one {old merged : TimestampedGraph V} {B : Edge V 
 /-- Each step drops the grading by one, so a chain of m steps drops it by exactly m. -/
 theorem graded_chain_drop {R : V → V → Prop} {grade : V → Nat}
     (drops : ∀ a b, R a b → grade b + 1 = grade a) {m : Nat} {a b : V}
-    (chain : Chain R m a b) : grade b + m = grade a := by
+    (chain : RelationChain R m a b) : grade b + m = grade a := by
   induction chain with
   | one edge => exact drops _ _ edge
   | cons edge _ ih => have drop := drops _ _ edge; omega
@@ -6420,54 +7330,147 @@ theorem graded_chain_drop {R : V → V → Prop} {grade : V → Nat}
 -- Graded first-tick acyclicity before and after arbitrary deletion.
 /-- Both relations drop the grading by one per witnessed step. A positive-length
 chain has a positive grading loss, which excludes both closure diagonals. -/
-theorem graded_first_tick_acyclic {old merged final : TimestampedGraph V} {B : Edge V → Prop}
+theorem graded_first_tick_acyclic {old merged final : RelTimestampedGraph V} {B : Edge V → Prop}
     {grade : V → Nat} {h : Nat} (merge : BatchMerge old merged B)
     (graded : GradedFirstTick old merged B grade h)
     (retained : RetainedSubgraph merged final) :
     (∀ a b, Mediated final a b → grade b + 1 = grade a) ∧
-    (∀ m a b, Chain (Mediated merged) m a b → grade b + m = grade a) ∧
-    (∀ m a b, Chain (Mediated final) m a b → grade b + m = grade a) ∧
-    (∀ a, ¬ Closure (Mediated merged) a a) ∧ (∀ a, ¬ Closure (Mediated final) a a) := by
+    (∀ m a b, RelationChain (Mediated merged) m a b → grade b + m = grade a) ∧
+    (∀ m a b, RelationChain (Mediated final) m a b → grade b + m = grade a) ∧
+    (∀ a, ¬ Reachable (Mediated merged) a a) ∧ (∀ a, ¬ Reachable (Mediated final) a a) := by
   have mergedDrop (a b : V) := @first_tick_pair_drops_one V old merged B grade h merge graded a b
   have finalDrop (a b : V) (arrow : Mediated final a b) : grade b + 1 = grade a :=
     mergedDrop a b ((deletion_mediated_inclusion retained).1 a b arrow)
   have acyclic {R : V → V → Prop} (drops : ∀ a b, R a b → grade b + 1 = grade a)
-      (a : V) (loop : Closure R a a) : False := by
-    obtain ⟨m, chain⟩ := loop
-    have positive := chain_positive chain
+      (a : V) (loop : Reachable R a a) : False := by
+    obtain ⟨m, chain⟩ := loop.toChain
+    have positive : 0 < m := by cases chain <;> omega
     have drop := graded_chain_drop drops chain
     omega
   exact ⟨finalDrop, fun _ _ _ => graded_chain_drop mergedDrop, fun _ _ _ => graded_chain_drop finalDrop,
     acyclic mergedDrop, acyclic finalDrop⟩
 
--- The comparison of bounded misses used in the assembly proof.
-/-- An unbounded qualifying walk missed at cutoff L exists exactly when an unbounded
-qualifying simple path is missed at the same cutoff. Each unbounded witness has finite length. -/
-theorem reverse_witness_miss_equivalence [DecidableEq V] (G : TimestampedGraph V)
-    (v u : V) (distinct : v ≠ u) (noBypass : ¬ G.edges (v, u)) (L h : Nat) :
-    ((∃ bound path, IsReverseWalk G bound h v u path) ∧ ¬ (∃ path, IsReverseWalk G L h v u path)) ↔
-    ((∃ bound path, IsReversePath G bound h v u path) ∧ ¬ (∃ path, IsReversePath G L h v u path)) := by
-  have comparison (bound : Nat) := loop_erasure_reverse_witness G v u distinct noBypass bound h
-  exact and_congr
-    ⟨fun ⟨bound, witness⟩ => ⟨bound, (comparison bound).mp witness⟩,
-      fun ⟨bound, witness⟩ => ⟨bound, (comparison bound).mpr witness⟩⟩
-    (not_congr (comparison L))
+end QBD.Ch02
 
-#print axioms exact_poset_invariance
-#print axioms loop_erasure_reverse_witness
-#print axioms target_diagonal_equivalence
-#print axioms two_old_sinks_acyclic
-#print axioms graded_first_tick_acyclic
-
-end BatchCausalAdmission
+#print axioms QBD.Ch02.first_tick_pair_drops_one
+#print axioms QBD.Ch02.graded_chain_drop
+#print axioms QBD.Ch02.graded_first_tick_acyclic
 ```
 
 **Verification Summary:**
 
-The machine-checked proofs establish exact poset invariance, loop erasure of reverse witnesses at a common horizon, target-diagonal equivalence, pre-deletion sufficiency, two-old-sinks acyclicity, and first-tick causality on graded graphs. Communication overhead and stochastic rollback costs remain outside this deterministic admission formalization. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the batch admission claims of **Causal Admission of Chord Batches** <Ref id="2.7.10" label="§2.7.10" />.
+The machine-checked proofs confirm that on a uniform-height graded graph, every first-tick mediated pair strictly decreases the vertex grading, forcing global acyclicity of mediated effective influence across the entire first-tick chord batch. Subsequent ticks with non-uniform heights remain outside this graded first-tick module. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the graded-causality claims of **First-Tick Causality on Graded Graphs** <Ref id="2.7.9" label="§2.7.9" />.
 
 **In Plain English:**  
-Section 2.7.10.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
+Machine-checked Lean 4 proofs certify the discrete claims formalized in Section 2.7.9.3.
+
+---
+
+### 2.7.10 Proof: Causal Admission of Chord Batches {#2.7.10}
+
+:::tip[**Assembly of the Admission Criterion via Target Closure and Witness Comparison**]
+:::
+
+**I. Occurrence Order and Limits of Observation**
+
+Number the butterfly edges $e_1,\ldots,e_6$ in their displayed order (**Independence of Axiom 3** <Ref id="2.7.6" label="§2.7.6" />). Assign births in that order. The first source has no incoming edge, so its birth height is $1+\max\{0\}=1$. For each $i\ge2$, $e_{i-1}$ enters the source of $e_i$, and every earlier height is at most $i-1$. The source-maximum rule yields $h(e_i)=1+(i-1)=i$. Strict increase along each dependency chain yields irreflexivity of $D^+$ (**Exact Poset Invariance** <Ref id="2.7.5" label="§2.7.5" />). The same butterfly satisfies the local geometric predicates and has $A R D$ and $D R A$, which yield $(A,A)\in R^+$.
+
+For any $r\ge1$, the open perimeter $P$ and the closed perimeter $C$ have identical rooted radius-$r$ induced balls, whereas $R_P^+$ is irreflexive and $R_C^+$ has a diagonal (**Finite-Radius Indistinguishability** <Ref id="2.7.3" label="§2.7.3" />). A decision determined by the rooted ball would assign the same value to $P$ and $C$, which have different acyclicity values.
+
+**II. Localization of Batch Diagonals**
+
+Height dominance yields $R_f\setminus R_0\subseteq V\times T$ (**Batch Causal Preservation under Dominance** <Ref id="2.7.8" label="§2.7.8" />). For any $(a,a)\in R_f^+$, a nonempty closed chain of $R_f$ pairs contains a pair outside $R_0$, since otherwise $(a,a)\in R_0^+$. Its endpoint $t$ belongs to $T$, and rotating the chain to begin at $t$ yields $(t,t)\in R_f^+$. Conversely, a target diagonal is a diagonal of $R_f^+$.
+
+For the graded first tick, uniform old heights imply $R_0=\varnothing$, and $h+1>h$ yields dominance. Each final mediated pair decreases the grading by one (**First-Tick Causality on Graded Graphs** <Ref id="2.7.9" label="§2.7.9" />). A closed chain of $m\ge1$ pairs at any target $t$ would imply $d(t)=d(t)-m$, so the target test yields irreflexivity.
+
+**III. Equivalence and Miss Probability for Bounded Witness Tests**
+
+For a candidate chord with source $u$, target $v$, and height $h$, let $S_L$ denote the event of a qualifying simple reverse path of length at most $L$ and let $W_L$ denote the event of a qualifying reverse walk at the same cutoff. Every simple path is a walk, so $S_L\subseteq W_L$, and loop erasure with $v\ne u$ and $(v,u)\notin E$ implies $W_L\subseteq S_L$ (**Loop Erasure of Reverse Witnesses** <Ref id="2.7.7" label="§2.7.7" />). The inclusions also hold without a cutoff, since each witness has finite length. Thus $W_\infty\setminus W_L=S_\infty\setminus S_L$, and the unions of these miss events over the candidates are equal. Under the elementary candidate, degree, and conditional comparison hypotheses the one-tick simple-path miss bound is $18N(2p)^{L_{\mathrm{cut}}}/(1-2p)$, which bounds the same walk-miss event (**Bounded Reverse-Witness Misses** <Ref id="2.7.4" label="§2.7.4" />).
+
+Q.E.D.
+
+**In Plain English:**  
+Section 2.7.10 formalizes the properties of the QBD proof regarding causal admission of chord batches.
+
+---
+
+### 2.7.10.1 Type-Theoretic Validation via Lean 4 Core {#2.7.10.1}
+
+:::note[**Lean 4 Encoding of Causal Admission of Chord Batches via Modular Enforcement Assembly**]
+:::
+
+Type-theoretic certification of the global causal enforcement and batch admission established in **Causal Admission of Chord Batches** <Ref id="2.7.2" label="§2.7.2" /> proceeds via the following verification strategy:
+
+1.  **Model:** The assembly module imports all seven certified Chapter 2 horizon-indistinguishability, bounded-miss, poset-invariance, Axiom-3-independence, loop-erasure, batch-preservation, and graded-first-tick modules.
+2.  **Certified Claims:** The module certifies that **Axiom 3 Acyclic Effective Causality** <Ref id="2.7.1" label="§2.7.1" /> defines a strict partial order on mediated closure and assembles horizon blindness, finite rational miss bounds, creation-ledger poset invariance, Axiom-3 independence, walk loop erasure, target-diagonal batch equivalence, and graded first-tick acyclicity in **Causal Admission of Chord Batches** <Ref id="2.7.10" label="§2.7.10" />.
+3.  **Scope Boundary:** Batch target-diagonal equivalence assumes prior acyclicity and target-height dominance, first-tick acyclicity assumes uniform initial heights and a vertex grading, and the probabilistic miss bound operates over finite rational event weights rather than real-valued asymptotics.
+
+```lean
+import QBD.Ch02.L2_7_3_FiniteRadiusIndistinguishability
+import QBD.Ch02.L2_7_4_BoundedReverseWitnessMisses
+import QBD.Ch02.L2_7_5_ExactPosetInvariance
+import QBD.Ch02.L2_7_6_IndependenceOfAxiom3
+import QBD.Ch02.L2_7_7_LoopErasureOfReverseWitnesses
+import QBD.Ch02.L2_7_8_BatchCausalPreservation
+import QBD.Ch02.L2_7_9_FirstTickCausalityOnGradedGraphs
+
+namespace QBD.Ch02
+
+/-- Axiom 3 makes the nonempty mediated closure a strict partial order. -/
+theorem acyclic_effective_causality_strict_order {V : Type u} {G : RelTimestampedGraph V}
+    (acyclic : AcyclicEffectiveCausality G) :
+    (∀ a b c, Reachable (Mediated G) a b → Reachable (Mediated G) b c → Reachable (Mediated G) a c) ∧
+    (∀ a, ¬ Reachable (Mediated G) a a) ∧
+    (∀ a b, Reachable (Mediated G) a b → ¬ Reachable (Mediated G) b a) :=
+  ⟨fun _ _ _ => Reachable.trans, acyclic, fun a _ ab ba => acyclic a (ab.trans ba)⟩
+
+/-- The exact tests and the bounded-search conclusions of §2.7.2. -/
+structure CausalAdmissionGuarantees : Prop where
+  targetTest : ∀ {V : Type} {old merged final : RelTimestampedGraph V} {B : Edge V → Prop},
+    BatchMerge old merged B → RetainedSubgraph merged final → Dominates old merged B →
+    AcyclicEffectiveCausality old →
+    (AcyclicEffectiveCausality final ↔ ∀ t, Target B t → ¬ Reachable (Mediated final) t t)
+  gradedFirstTick : ∀ {V : Type} {old merged final : RelTimestampedGraph V} {B : Edge V → Prop}
+    {grade : V → Nat} {h : Nat}, BatchMerge old merged B → GradedFirstTick old merged B grade h →
+    RetainedSubgraph merged final → AcyclicEffectiveCausality merged ∧ AcyclicEffectiveCausality final
+  occurrenceOrder : ∀ {Ω : Type} {birth : Ω → Nat} {D : Ω → Ω → Prop} {height : Ω → Nat},
+    CausalBirthRules birth D → SourceMaximumHeight birth D height → Ch01.HistoryMonotonicity birth D height
+  localIndependence : ∃ G : FinTimestampedGraph 5, SatisfiesAxiom1 G ∧ SatisfiesStaticAxiom2 G ∧
+    SatisfiesConstructiveAxiom2 G ∧ ¬ SatisfiesAxiom3 G
+  radiusIndistinguishability : ∀ r, 1 ≤ r →
+    ∃ (closed opened : RelTimestampedGraph (Fin (2 * r + 4))) (root : Fin (2 * r + 4)),
+      SameRootedBall closed opened root r ∧ AcyclicEffectiveCausality opened ∧
+      Reachable (Mediated closed) root root
+  witnessEquivalence : ∀ {V : Type} [DecidableEq V] (G : RelTimestampedGraph V) (v u : V),
+    v ≠ u → ¬ G.edges (v, u) → ∀ L h,
+    ((∃ bound path, IsReverseWalk G bound h v u path) ∧ ¬ (∃ path, IsReverseWalk G L h v u path)) ↔
+    ((∃ bound path, IsReversePath G bound h v u path) ∧ ¬ (∃ path, IsReversePath G L h v u path))
+  missBound : ∀ (N sites terms : Nat) (p miss : Rat), 0 < p → p < 1 / 4 →
+    ∀ (weights : Nat → Nat → List Rat), sites ≤ 6 * N →
+    (∀ s j, s < sites → j < terms → (weights s j).length ≤ 3 * 2 ^ (reverseWitnessCutoff N + j)) →
+    (∀ s j, s < sites → j < terms → ∀ w ∈ weights s j, w ≤ p ^ (reverseWitnessCutoff N + j)) →
+    miss ≤ rationalPrefixSum (fun s => rationalPrefixSum (fun j => (weights s j).sum) terms) sites →
+    miss ≤ reverseWitnessMissBound N p
+
+theorem causal_admission_of_chord_batches : CausalAdmissionGuarantees := by
+  refine ⟨@target_diagonal_equivalence, ?_, @source_maximum_poset_invariance,
+    axiom3_independent_of_local_axioms, finite_radius_indistinguishability,
+    @reverse_witness_miss_equivalence, bounded_reverse_witness_misses⟩
+  intro V old merged final B grade h merge graded retained
+  exact (graded_first_tick_acyclic merge graded retained).2.2.2
+
+end QBD.Ch02
+
+#print axioms QBD.Ch02.acyclic_effective_causality_strict_order
+#print axioms QBD.Ch02.causal_admission_of_chord_batches
+```
+
+**Verification Summary:**
+
+The machine-checked proofs certify that acyclic effective causality yields a strict partial order and assemble all seven per-lemma enforcement, screening, invariance, and batch-admission certificates into a single closed theorem. Real-valued asymptotic limits and batches violating target-height dominance remain outside this discrete Core assembly. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the assembled claims of **Causal Admission of Chord Batches** <Ref id="2.7.10" label="§2.7.10" />.
+
+**In Plain English:**  
+Section 2.7.10.1 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -6666,5 +7669,3 @@ All tested graded batches satisfy the one-step decrease, and the six-cycle gives
 
 **In Plain English:**  
 Section 2.7.15 formalizes the properties of the QBD calculation regarding first-tick grading verification.
-
----

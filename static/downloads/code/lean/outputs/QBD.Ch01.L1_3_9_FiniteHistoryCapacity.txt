@@ -1,0 +1,2 @@
+'QBD.Ch01.comb_history_capacity' depends on axioms: [propext, Quot.sound]
+'QBD.Ch01.binary_history_capacity' depends on axioms: [propext, Quot.sound]

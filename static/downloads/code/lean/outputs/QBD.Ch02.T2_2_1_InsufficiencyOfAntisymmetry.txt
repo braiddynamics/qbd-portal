@@ -1,0 +1,2 @@
+'QBD.Ch02.antisymmetry_insufficient' does not depend on any axioms
+'QBD.Ch02.insufficiency_of_antisymmetry' depends on axioms: [propext, Quot.sound]

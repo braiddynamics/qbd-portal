@@ -1,0 +1,3 @@
+'QBD.Ch01.del_then_recorded_add_pointwise' does not depend on any axioms
+'QBD.Ch01.add_then_del_pointwise' does not depend on any axioms
+'QBD.Ch01.undo_elementary_task' depends on axioms: [propext, Quot.sound]

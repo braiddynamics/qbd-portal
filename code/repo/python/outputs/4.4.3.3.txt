@@ -25,8 +25,11 @@ T (arbitrary)   | beta = 1/T      | P_add           | P_del
   Verdict: Temperature T cancels identically for all T > 0; probability is fundamental.
 ------------------------------------------------------------------------------
 Protocol 3: Local Entropy Gain from Relational Loop Closure
-  Pre-closure Entropy S_pre:        0.000000
-  Post-closure Entropy S_post:      0.693147
+  Open 2-path count Omega_pre:      3
+  Closed 3-cycle count Omega_post:  6
+  Path Multiplicity Ratio:          2.000000
+  Pre-closure Entropy S_pre:        1.098612 nats (ln 3)
+  Post-closure Entropy S_post:      1.791759 nats (ln 6)
   Measured delta S:                 0.693147 nats
   Theoretical ln(2):                0.693147 nats
   Exact Match:                      True

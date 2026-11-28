@@ -1,4 +1,0 @@
-'permutation_invariance_uniquely_determines_prior' does not depend on any axioms
-'vacuum_odds_ratio_temperature_invariant' does not depend on any axioms
-'triad_interaction_ports_is_six' does not depend on any axioms
-'simplicial_boundary_cycle_closed' depends on axioms: [propext, Quot.sound]

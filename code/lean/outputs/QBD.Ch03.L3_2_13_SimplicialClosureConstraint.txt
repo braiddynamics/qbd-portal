@@ -1,0 +1,2 @@
+'QBD.Ch03.VacuumTopology.fan_face_count_eq_outdegree' depends on axioms: [propext]
+'QBD.Ch03.VacuumTopology.simplicial_closure_degree_three' depends on axioms: [propext, Classical.choice, Quot.sound]

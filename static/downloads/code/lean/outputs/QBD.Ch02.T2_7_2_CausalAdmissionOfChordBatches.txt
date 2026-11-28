@@ -1,0 +1,2 @@
+'QBD.Ch02.acyclic_effective_causality_strict_order' does not depend on any axioms
+'QBD.Ch02.causal_admission_of_chord_batches' depends on axioms: [propext, Classical.choice, Quot.sound]

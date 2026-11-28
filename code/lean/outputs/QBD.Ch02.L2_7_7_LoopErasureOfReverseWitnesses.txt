@@ -1,0 +1,4 @@
+'QBD.Ch02.edge_monotone_iff_adjacent' depends on axioms: [propext, Quot.sound]
+'QBD.Ch02.erase_loops' depends on axioms: [propext]
+'QBD.Ch02.loop_erasure_reverse_witness' depends on axioms: [propext, Quot.sound]
+'QBD.Ch02.reverse_witness_miss_equivalence' depends on axioms: [propext, Quot.sound]

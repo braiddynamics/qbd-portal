@@ -1,0 +1,5 @@
+'QBD.Ch02.comparison_prefix_probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBD.Ch02.degree_three_catalog_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBD.Ch02.bounded_reverse_witness_misses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBD.Ch02.bounded_reverse_witness_misses_from_catalogs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBD.Ch02.reverse_witness_misses_over_ticks' depends on axioms: [propext, Classical.choice, Quot.sound]

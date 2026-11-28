@@ -1,0 +1,5 @@
+'QBD.Ch04.cumulative_history_step_monotonicity' depends on axioms: [propext]
+'QBD.Ch04.cumulative_history_add_monotonicity' depends on axioms: [propext]
+'QBD.Ch04.cumulative_history_transitive_monotonicity' depends on axioms: [propext]
+'QBD.Ch04.append_includes' does not depend on any axioms
+'QBD.Ch04.support_inclusion' does not depend on any axioms

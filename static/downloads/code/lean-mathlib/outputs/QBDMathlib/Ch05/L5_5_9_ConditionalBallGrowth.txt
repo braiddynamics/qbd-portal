@@ -1,0 +1,2 @@
+'QBDMathlib.Ch05.conditional_ball_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch05.limit_ball_growth' depends on axioms: [propext, Classical.choice, Quot.sound]

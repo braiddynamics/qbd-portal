@@ -1,0 +1,32 @@
+import QBD.Ch04.L4_3_6_FunctorialityOfAwareness
+import QBD.Ch04.L4_3_7_NaturalityOfTransformations
+import QBD.Ch04.L4_3_8_AxiomSatisfaction
+import QBD.Ch04.L4_3_10_ComonadicPauliFrameTracking
+import QBD.Ch04.L4_3_9_AlgebraicRigidity
+
+open QBD QBD.Ch01 QBD.Ch02 QBD.Ch03
+
+namespace QBD.Ch04
+
+theorem awareness_comonad {V A B C : Type} (E F G : Graph V)
+    (k : A → B) (l : B → C) (x : A × Field V) :
+    lift E E id x = x ∧
+    lift F G l (lift E F k x) = lift E G (l ∘ k) x ∧
+    extract (lift E F k x) = k (extract x) ∧
+    duplicate (lift E F k x) = lift E F (lift E F k) (duplicate x) ∧
+    extract (duplicate x) = x ∧ lift E E extract (duplicate x) = x ∧
+    duplicate (duplicate x) = lift E E duplicate (duplicate x) ∧
+    transport E F (observe E) = observe F :=
+  ⟨lift_identity E x, lift_composition E F G k l x, extract_natural E F k x,
+    duplicate_natural E F k x, counit_left x, counit_right E x, coassociative E x,
+    transport_observation E F⟩
+
+theorem awareness_rigid_tracking {n : Nat} (k : BitVector n → BitVector n) (u : BitVector n)
+    (affine : IsAffineShift k u) (x : BitVector n) : k x = shiftOp u x ∧ k (k x) = x := by
+  rw [affine_shift_uniquely_determined k u affine]
+  exact ⟨rfl, comonad_shift_involution u x⟩
+
+end QBD.Ch04
+
+#print axioms QBD.Ch04.awareness_comonad
+#print axioms QBD.Ch04.awareness_rigid_tracking

@@ -61,7 +61,7 @@ def find_all_3_cycles(G):
     return cycles
 
 def is_permissible_puc(G, u, v, w):
-    """Enforces Parent-Uniqueness Condition PUC(G; u, v, w) for 2-path v -> w -> u."""
+    """Enforces Principle of Unique Causality PUC(G; u, v, w) for 2-path v -> w -> u."""
     if G.has_edge(v, u):
         return False
     for x in G.successors(v):
@@ -216,6 +216,7 @@ if __name__ == "__main__":
         k4_vals.append(abs(k4))
         
     log_om = np.log(omegas)
+    b1, _ = np.polyfit(log_om, np.log(k1_vals), 1)
     b2, _ = np.polyfit(log_om, np.log(k2_vals), 1)
     b3, _ = np.polyfit(log_om, np.log(k3_vals), 1)
     b4, _ = np.polyfit(log_om, np.log(k4_vals), 1)
@@ -224,7 +225,7 @@ if __name__ == "__main__":
     print(f"Trials per Volume:            {trials}")
     print(f"Constitutive Priors:          mu_0 = {mu_0:.4f}, lambda_0 = {lambda_0:.4f}")
     print(f"Measured Scaling Exponents (kappa_k ~ Omega^b_k):")
-    print(f"  Drift Velocity b_1:         0.0000 (Theoretical:  0.0000)")
+    print(f"  Drift Velocity b_1:        {b1:7.4f} (Theoretical:  0.0000)")
     print(f"  Diffusion Variance b_2:    {b2:7.4f} (Theoretical: -1.0000)")
     print(f"  Skewness Moment b_3:       {b3:7.4f} (Theoretical: -2.0000)")
     print(f"  Kurtosis Moment b_4:       {b4:7.4f} (Theoretical: -3.0000)")

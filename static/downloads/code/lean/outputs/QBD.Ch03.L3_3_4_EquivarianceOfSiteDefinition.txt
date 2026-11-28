@@ -1,0 +1,2 @@
+'QBD.Ch03.equivariance_of_site_definition' does not depend on any axioms
+'QBD.Ch03.annotated_site_equivariance' does not depend on any axioms

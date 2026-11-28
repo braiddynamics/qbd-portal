@@ -1,0 +1,2 @@
+'QBD.Ch04.new_edge_strictly_dominates_parent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBD.Ch04.edge_path_monotonicity_transitive' depends on axioms: [propext, Quot.sound]

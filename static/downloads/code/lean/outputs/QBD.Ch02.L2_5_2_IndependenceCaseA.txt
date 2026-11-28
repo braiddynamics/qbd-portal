@@ -1,0 +1,2 @@
+'QBD.Ch02.case_a_mediated_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBD.Ch02.independence_case_a' depends on axioms: [propext, Classical.choice, Quot.sound]

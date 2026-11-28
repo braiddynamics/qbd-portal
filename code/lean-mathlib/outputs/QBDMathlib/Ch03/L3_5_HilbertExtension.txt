@@ -1,0 +1,5 @@
+'QBDMathlib.Ch03.occupancy_inner_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch03.hilbert_extension_inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch03.hilbertExtension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch03.constraint_projector_laws' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch03.hilbert_image_exactly_common_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]

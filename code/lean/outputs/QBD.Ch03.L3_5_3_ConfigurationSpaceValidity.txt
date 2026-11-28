@@ -1,0 +1,4 @@
+'QBD.Ch03.decode_encode_occupancy' depends on axioms: [propext, Quot.sound]
+'QBD.Ch03.encode_decode_occupancy' depends on axioms: [propext, Quot.sound]
+'QBD.Ch03.configuration_space_validity' depends on axioms: [propext, Quot.sound]
+'QBD.Ch03.distinct_occupancy_supports_are_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]

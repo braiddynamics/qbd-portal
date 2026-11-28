@@ -1,0 +1,2 @@
+'QBDMathlib.Ch05.macroscopic_evolution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch05.birth_death_moments' depends on axioms: [propext, Classical.choice, Quot.sound]

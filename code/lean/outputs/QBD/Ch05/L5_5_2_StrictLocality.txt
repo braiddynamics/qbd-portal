@@ -1,0 +1,2 @@
+'QBD.Ch05.frozen_addition_two_path' depends on axioms: [propext]
+'QBD.Ch05.strict_locality' depends on axioms: [propext]

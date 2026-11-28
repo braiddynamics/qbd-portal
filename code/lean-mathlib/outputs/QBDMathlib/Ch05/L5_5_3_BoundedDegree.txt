@@ -1,0 +1,2 @@
+'QBDMathlib.Ch05.bounded_degree_coupling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch05.addition_tail_of_coupling' depends on axioms: [propext, Classical.choice, Quot.sound]

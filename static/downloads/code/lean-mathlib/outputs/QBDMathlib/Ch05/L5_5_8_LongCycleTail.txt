@@ -1,0 +1,4 @@
+'QBDMathlib.Ch05.long_cycle_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch05.rooted_directed_walk_count' depends on axioms: [propext, Quot.sound]
+'QBDMathlib.Ch05.rooted_simple_cycle_count' depends on axioms: [propext, Quot.sound]
+'QBDMathlib.Ch05.graph_long_cycle_tail' depends on axioms: [propext, Classical.choice, Quot.sound]

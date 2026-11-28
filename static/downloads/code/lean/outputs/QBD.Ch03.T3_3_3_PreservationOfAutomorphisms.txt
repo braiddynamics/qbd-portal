@@ -1,0 +1,5 @@
+'QBD.Ch03.equivariant_preserves_symmetry' does not depend on any axioms
+'QBD.Ch03.invariant_iff_union_of_orbits' does not depend on any axioms
+'QBD.Ch03.orbit_complete_addition_preserves_automorphism' does not depend on any axioms
+'QBD.Ch03.orbit_splitting_breaks_automorphism' does not depend on any axioms
+'QBD.Ch03.preservation_of_automorphisms' depends on axioms: [propext, Classical.choice, Quot.sound]

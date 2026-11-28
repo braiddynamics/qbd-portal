@@ -1,0 +1,1 @@
+'QBDMathlib.Ch05.spatial_cluster_decomposition' depends on axioms: [propext, Classical.choice, Quot.sound]

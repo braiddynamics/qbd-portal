@@ -1,5 +1,0 @@
-'AxiomIndependence.axioms_one_two_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
-'AxiomIndependence.initial_tree_all_axioms' depends on axioms: [propext, Classical.choice, Quot.sound]
-'AxiomIndependence.raw_proposal_1' depends on axioms: [propext, Classical.choice, Quot.sound]
-'AxiomIndependence.raw_proposal_2' depends on axioms: [propext, Classical.choice, Quot.sound]
-'AxiomIndependence.raw_proposal_3' depends on axioms: [propext, Classical.choice, Quot.sound]

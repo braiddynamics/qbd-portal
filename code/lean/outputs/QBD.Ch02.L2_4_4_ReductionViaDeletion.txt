@@ -1,0 +1,5 @@
+'QBD.Ch02.cycle_catalog_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBD.Ch02.deletion_cycle_filter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBD.Ch02.maximal_cycle_deletion_descends' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBD.Ch02.pruning_terminates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBD.Ch02.pruning_prefix_completes' depends on axioms: [propext, Classical.choice, Quot.sound]

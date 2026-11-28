@@ -1,0 +1,3 @@
+'QBDMathlib.Ch05.iid_diamond_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch05.bernstein_from_centered_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch05.iid_diamond_count_bernstein' depends on axioms: [propext, Classical.choice, Quot.sound]

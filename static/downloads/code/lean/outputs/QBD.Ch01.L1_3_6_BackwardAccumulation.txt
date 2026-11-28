@@ -1,0 +1,3 @@
+'QBD.Ch01.ledger_increments_disjoint' depends on axioms: [propext, Quot.sound]
+'QBD.Ch01.occurrence_growth_lower_bound' depends on axioms: [propext, Quot.sound]
+'QBD.Ch01.observation_active_tick_bound' depends on axioms: [propext, Quot.sound]

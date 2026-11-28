@@ -1,0 +1,3 @@
+'QBD.Ch02.butterfly_accretion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBD.Ch02.butterfly_countermodel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBD.Ch02.least_static_countermodel' depends on axioms: [propext, Classical.choice, Quot.sound]

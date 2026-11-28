@@ -1,5 +1,11 @@
-Partial Order Property Verification
-==================================
-Irreflexivity Verification: PASS
-Transitivity Verification:  PASS
-Check 0->2 (via 0->1->2):     PASS (Expected True)
+Partial Order Property Verification (Raw R vs. Closure R^+)
+===========================================================
+Raw R pairs (4):     [(0, 2), (2, 4), (2, 5), (3, 5)]
+Closure R^+ pairs (6): [(0, 2), (0, 4), (0, 5), (2, 4), (2, 5), (3, 5)]
+Raw R composable triples checked: 2
+Raw R transitivity failures:      2 [(0, 2, 4), (0, 2, 5)]
+R^+ Irreflexivity Verification:   PASS
+R^+ Asymmetry Verification:       PASS (6 pairs checked)
+R^+ Transitivity Verification:    PASS (2 composable triples checked)
+Check (0,2) in R (via 0->1->2):   PASS (Expected True)
+Check (0,1) not in R (len=1):     PASS (Expected False)

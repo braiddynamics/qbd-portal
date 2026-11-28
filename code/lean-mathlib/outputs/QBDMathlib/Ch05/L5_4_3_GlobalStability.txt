@@ -1,0 +1,5 @@
+'QBDMathlib.Ch05.drift_poly_factorization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch05.extinction_basin_negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch05.gradient_dominance_implies_stability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch05.perturbation_restoration_velocity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch05.global_stability' depends on axioms: [propext, Classical.choice, Quot.sound]

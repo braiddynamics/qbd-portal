@@ -1,0 +1,2 @@
+'QBD.Ch02.lexicographic_relation_wf' does not depend on any axioms
+'QBD.Ch02.no_infinite_cycle_descent' does not depend on any axioms

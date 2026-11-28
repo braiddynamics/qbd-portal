@@ -667,12 +667,12 @@
   "4.8": {
     "id": "4.8",
     "title": "Formal Synthesis",
-    "summary": "Life breathes into the static frame, assembling the complete runtime for the relational engine. The **Internal Causal Category** and **Historical Category** provide a rigorous syntax for evolution, ensuring that every update is a valid morphism that preserves causal structure. By equipping the graph with \"Awareness\" via the store comonad, the system gains the capacity to self-diagnose topological defects and guide its own growth without the need for an external observer."
+    "summary": "Life breathes into the static frame, assembling the complete runtime for the relational engine. The **Internal Causal Category** and **Historical Category** provide a rigorous syntax for evolution, ensuring that every update is a valid morphism that preserves causal structure. By equipping the graph with \"Awareness\" via the product (coreader) comonad, the system gains the capacity to self-diagnose topological defects and guide its own growth without the need for an external observer."
   },
   "5.6": {
     "id": "5.6",
     "title": "Formal Synthesis",
-    "summary": "Space is born from the statistical tumult of relations. The entropy of the causal graph proves extensive, scaling linearly with system size $N$, which justifies treating the vacuum as a thermodynamic reservoir. From this, the **Fundamental Equation of Geometrogenesis** emerges, a master equation that balances the explosive force of autocatalysis against the damping force of geometric friction, revealing the heartbeat of cosmic expansion."
+    "summary": "Space is approached here through explicit statistical and metric interfaces separating conditional continuum models from unpumped microscopic graph simulations. The block-encoding framework establishes a conditional extensive entropy interface: whenever summed block marginal entropies scale as $cN + o(N)$ and total correlation is subextensive $o(N)$, $\\log \\Omega_N = cN + o(N)$, leaving direct verification on QBD's conditioned graph law as a separate obligation. On the kinetic side, the driven mean-field **Master Equation** balances the auxiliary continuum source $\\Lambda_0 = 2^{-6}$ and autocatalytic creation against steric friction and catalytic deletion, admitting a globally attracting steady state $\\rho^* \\approx 0.037061$."
   },
   "6.5": {
     "id": "6.5",

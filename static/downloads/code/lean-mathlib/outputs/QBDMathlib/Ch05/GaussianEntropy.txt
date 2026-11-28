@@ -1,0 +1,5 @@
+'QBDMathlib.Ch05.standard_gaussian_normalization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch05.standard_gaussian_second_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch05.standard_gaussian_entropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch05.gaussian_factor_entropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch05.gaussian_factor_density' depends on axioms: [propext, Classical.choice, Quot.sound]

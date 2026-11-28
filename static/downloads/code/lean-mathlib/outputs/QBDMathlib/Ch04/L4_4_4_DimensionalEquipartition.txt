@@ -1,0 +1,1 @@
+'QBDMathlib.Ch04.dimensional_equipartition' depends on axioms: [propext, Classical.choice, Quot.sound]

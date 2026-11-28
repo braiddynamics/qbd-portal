@@ -1,0 +1,3 @@
+'QBDMathlib.Ch04.qsd_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch04.qsd_survival' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch04.geometric_lifetime_qsd' depends on axioms: [propext, Classical.choice, Quot.sound]

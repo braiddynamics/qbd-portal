@@ -1,0 +1,1 @@
+'QBD.Ch02.axiom3_independent_of_local_axioms' depends on axioms: [propext, Classical.choice, Quot.sound]

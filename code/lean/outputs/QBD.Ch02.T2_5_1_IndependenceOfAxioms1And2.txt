@@ -1,0 +1,2 @@
+'QBD.Ch02.axioms_one_two_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBD.Ch02.raw_proposal_tests_independent' depends on axioms: [propext, Classical.choice, Quot.sound]

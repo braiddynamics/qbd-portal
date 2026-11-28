@@ -1,0 +1,1 @@
+'QBD.Ch03.VacuumTopology.no_undirected_simple_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]

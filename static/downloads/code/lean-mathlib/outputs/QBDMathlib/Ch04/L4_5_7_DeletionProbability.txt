@@ -1,0 +1,4 @@
+'QBDMathlib.Ch04.deletion_baseline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch04.deletion_probability_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch04.deletion_to_addition_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch04.triangle_deletion_law' depends on axioms: [propext, Classical.choice, Quot.sound]

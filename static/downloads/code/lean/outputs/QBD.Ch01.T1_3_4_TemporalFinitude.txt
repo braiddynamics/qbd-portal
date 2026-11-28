@@ -1,0 +1,2 @@
+'QBD.Ch01.temporal_finitude' depends on axioms: [propext, Quot.sound]
+'QBD.Ch01.grim_reaper_unsatisfiable' does not depend on any axioms

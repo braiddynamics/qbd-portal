@@ -1,0 +1,4 @@
+'QBDMathlib.Ch05.uniform_entropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch05.extensive_entropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch05.block_entropy_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch05.extensive_entropy_of_uniform_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]

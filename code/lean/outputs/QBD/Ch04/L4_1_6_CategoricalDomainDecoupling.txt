@@ -1,0 +1,3 @@
+'QBD.Ch04.spatial_subgraph_of_cumulative_history' depends on axioms: [propext]
+'QBD.Ch04.deletion_preserves_cumulative_history' depends on axioms: [propext]
+'QBD.Ch04.lift_active_to_history' does not depend on any axioms

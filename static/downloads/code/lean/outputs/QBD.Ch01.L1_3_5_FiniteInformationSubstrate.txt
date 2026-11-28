@@ -1,0 +1,3 @@
+'QBD.Ch01.support_product_bound' depends on axioms: [propext, Quot.sound]
+'QBD.Ch01.substrate_horizon_bound' depends on axioms: [propext, Quot.sound]
+'QBD.Ch01.graph_trial_exponent_horizon_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

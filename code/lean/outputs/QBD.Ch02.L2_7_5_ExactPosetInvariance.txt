@@ -1,0 +1,4 @@
+'QBD.Ch02.source_maximum_dependency_strict' depends on axioms: [propext, Quot.sound]
+'QBD.Ch02.dependency_chain_height' depends on axioms: [propext, Quot.sound]
+'QBD.Ch02.exact_poset_invariance' does not depend on any axioms
+'QBD.Ch02.source_maximum_poset_invariance' depends on axioms: [propext]

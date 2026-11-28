@@ -51,7 +51,7 @@ The **Spin Operator**, denoted $L_S$, is defined strictly as the global stabiliz
 :::info[**Characterization of Intrinsic Angular Momentum as Rung Parity**]
 :::
 
-The Spin Operator $L_S$ provides a mechanism for extracting the intrinsic angular momentum of a ribbon directly from its discrete geometry. In continuous spacetime, spin arises from representations of the Lorentz group; in the causal graph, it emerges from the parity of "rung excitations." This topological view of spin is consistent with the framework of <Cite id="A.9" label="(Baader & Nipkow, 1998)" /> on term rewriting, where properties are derived from the reduction rules of the system rather than assumed as primitives. Here, the "term" is the ribbon configuration, and the "reduction" is the measurement of its twist parity.
+The Spin Operator $L_S$ provides a mechanism for extracting the intrinsic angular momentum of a ribbon directly from its discrete geometry. In continuous spacetime, spin arises from representations of the Lorentz group; in the causal graph, it emerges from the parity of "rung excitations." This topological view of spin is consistent with the framework of <Cite id="A.10" label="(Baader & Nipkow, 1998)" /> on term rewriting, where properties are derived from the reduction rules of the system rather than assumed as primitives. Here, the "term" is the ribbon configuration, and the "reduction" is the measurement of its twist parity.
 
 Consider the ribbon as a ladder structure. In the ground state (untwisted), the rungs align without topological distortion. A twist introduces a disturbance that manifests as an excitation on the rungs. Specifically, the presence of a directed edge where vacuum quiescence would otherwise exist, or a flip in orientation relative to the frame. The operator $L_S$ acts as a parity checker for these excitations. It measures not the continuous angle of rotation but the discrete number of half-twists modulo 2.
 
@@ -586,7 +586,7 @@ Q.E.D.
 :::info[**Exclusion of Continuous Occupancy by Discrete Saturation**]
 :::
 
-The Binary State Principle asserts a fundamental discreteness: existence does not permit a continuum. An edge in the causal graph either connects two events, or it does not. No "partial connection" or "weighted influence" exists at the fundamental level. This strict binary encoding is a direct consequence of the graph-theoretic nature of the substrate, paralleling the foundational logic of <Cite id="A.22" label="(Diestel, 2017)" />, where edges are crisp set-theoretic relations.
+The Binary State Principle asserts a fundamental discreteness: existence does not permit a continuum. An edge in the causal graph either connects two events, or it does not. No "partial connection" or "weighted influence" exists at the fundamental level. This strict binary encoding is a direct consequence of the graph-theoretic nature of the substrate, paralleling the foundational logic of <Cite id="A.29" label="(Diestel, 2017)" />, where edges are crisp set-theoretic relations.
 
 This binary nature restricts the information capacity of any local region. A pair of vertices $(u, v)$ can support exactly two states: connected ($|1\rangle$) or disconnected ($|0\rangle$). This constitutes the physical realization of a qubit. By enforcing strict binary encoding, the theory prohibits the "stacking" of multiple particles on the same link. A state with "two edges" connecting $u$ and $v$ in the same direction does not exist in the configuration space. This saturation of local degrees of freedom serves as the precursor to the Pauli Exclusion Principle. Once a quantum state (an edge) is occupied, placing another particle there becomes physically impossible without altering the topology (creating a cycle), which the system forbids. The vacuum functions as a digital computer, not an analog one.
 
@@ -1149,11 +1149,11 @@ Q.E.D.
 :::note[**Lean 4 Encoding of Permutation-Fixed Writhe via Explicit Coordinate Proofs**]
 :::
 
-Type-theoretic validation of the relation established in the **Permutation-Fixed Writhe** <Ref id="7.3.6.1" label="§7.3.6.1" /> proceeds via the following verification strategy: The formal target concerns individual fixed integer labels (**Permutation-Fixed Writhe** <Ref id="7.3.6" label="§7.3.6" />).
+Type-theoretic validation of the fixed-label equivalence established in **Permutation-Fixed Writhe** <Ref id="7.3.6.1" label="§7.3.6.1" /> proceeds via the following verification strategy:
 
-1.  **Encoding:** The standalone Lean 4 and Mathlib v4.33.1 proof block encodes the integer writhe triple `WritheVector` over three ribbon coordinates, the constant configuration `uniform`, the coordinate permutation `permute`, and the pointwise invariance predicate `PermutationFixed`.
-2.  **Theorem Statement:** The displayed theorem `fixed_configurations` states that a triple satisfies `PermutationFixed` if and only if it equals `uniform k` for some integer `k`.
-3.  **Proof Closure:** The proof closes the equivalence via transposition swaps `(Equiv.swap 0 i)` and `funext` for necessity and `rfl` for sufficiency, certifying exact equality without extra axioms.
+1.  **Model:** Integer writhe triples over three ribbon coordinates, uniform constant configurations, coordinate permutations, and the pointwise permutation-invariance predicate model individual ribbon-writhe labels in **Permutation-Fixed Writhe** <Ref id="7.3.6" label="§7.3.6" />.
+2.  **Certified Claims:** The module certifies that an integer writhe triple is fixed pointwise by all coordinate permutations if and only if all three components share a single common integer value.
+3.  **Scope Boundary:** The formal target applies strictly to individual fixed integer coordinate triples. It does not equate this pointwise invariance predicate with the invariant singlet subspace of a quantum color representation.
 
 ```lean
 import Mathlib.Tactic
@@ -1196,7 +1196,8 @@ end QBD.Monograph.FixedWrithe
 ```
 
 **Verification Summary:**
-The minimal self-contained definitions `WritheVector`, `uniform`, `permute`, and `PermutationFixed` encode individual integer writhe triples and coordinate permutations. The tactic chain eliminates necessity using explicit index swaps with `Equiv.swap` and closes sufficiency by definitional equality; it does not equate this pointwise predicate with the invariant subspace of a quantum color representation. The kernel's acceptance of the closed proof term certifies the logical claim in the corresponding proof.
+
+The machine-checked proof establishes that an integer three-ribbon writhe triple is invariant under all coordinate permutations if and only if it is uniform. This pointwise coordinate characterization applies strictly to individual integer labels and does not equate the predicate with a quantum color-singlet subspace. The Lean 4 kernel accepts the closed proof term using only standard axioms, certifying the logical claim of **Permutation-Fixed Writhe** <Ref id="7.3.6.1" label="§7.3.6.1" />.
 
 ### 7.3.6.3 Commentary: Fixed Labels and Quantum Singlets {#7.3.6.3}
 
@@ -1279,11 +1280,11 @@ Q.E.D.
 :::note[**Lean 4 Encoding of Fixed-Charge Uniqueness via Explicit Coordinate Proofs**]
 :::
 
-Type-theoretic validation of the relation established in the **Fixed-Charge Uniqueness** <Ref id="7.3.7.1" label="§7.3.7.1" /> proceeds via the following verification strategy: The formal target retains the fixed integer charge as an explicit parameter (**Fixed-Charge Uniqueness** <Ref id="7.3.7" label="§7.3.7" />).
+Type-theoretic validation of the fixed-charge characterization established in **Fixed-Charge Uniqueness** <Ref id="7.3.7.1" label="§7.3.7.1" /> proceeds via the following verification strategy:
 
-1.  **Encoding:** The standalone Lean 4 and Mathlib v4.33.1 proof block defines `WritheVector` over three ribbon coordinates, the normalized rational charge `charge`, `uniform`, `permute`, and `PermutationFixed`, together with the helper lemmas `fixed_iff_uniform` and `charge_uniform`.
-2.  **Theorem Statement:** The displayed theorem `fixed_charge` asserts that `PermutationFixed w` and `charge w = k` hold together if and only if `w = uniform k`.
-3.  **Proof Closure:** The proof substitutes the constant characterization from `fixed_iff_uniform`, discharges integer-to-rational equality via `exact_mod_cast`, and verifies the converse by substitution, closing the biconditional cleanly.
+1.  **Model:** Three-component integer writhe triples, the normalized rational electric-charge functional, uniform configurations, and pointwise coordinate-permutation invariance model charged ribbon labels in **Fixed-Charge Uniqueness** <Ref id="7.3.7" label="§7.3.7" />.
+2.  **Certified Claims:** The module certifies that a writhe triple is both permutation-fixed and carries integer normalized charge $k$ if and only if it equals the uniform triple $(k, k, k)$.
+3.  **Scope Boundary:** Both permutation invariance and the fixed integer charge $k$ are retained as explicit parameters. The certificate establishes uniqueness within the permutation-fixed domain without excluding asymmetric writhe triples carrying the same total charge.
 
 ```lean
 import Mathlib.Tactic
@@ -1349,7 +1350,8 @@ end QBD.Monograph.ChargeUniqueness
 ```
 
 **Verification Summary:**
-The normalized charge functional `charge` and uniform label `uniform` express fixed integer charge directly on three-component writhe vectors. The proof term uses `fixed_iff_uniform`, `charge_uniform`, and `exact_mod_cast` to establish uniqueness within the fixed-configuration domain without excluding asymmetric configurations at the same charge. The kernel's acceptance of the closed proof term certifies the logical claim in the corresponding proof.
+
+The machine-checked proof confirms that within the permutation-fixed domain, a three-ribbon writhe triple carries integer normalized charge $k$ if and only if all three coordinates equal $k$. This characterization leaves asymmetric configurations at the same total charge outside its scope and takes fixed integer charge as an explicit parameter. The Lean 4 kernel accepts the closed proof term using only standard axioms, certifying the logical claim of **Fixed-Charge Uniqueness** <Ref id="7.3.7.1" label="§7.3.7.1" />.
 
 ### 7.3.7.3 Commentary: Ground State and Computational Excitation {#7.3.7.3}
 
@@ -1438,11 +1440,11 @@ Q.E.D.
 :::note[**Lean 4 Encoding of Low-Complexity Lepton Spectrum via Explicit Coordinate Proofs**]
 :::
 
-Type-theoretic validation of the relation established in the **Low-Complexity Lepton Spectrum** <Ref id="7.3.8.1" label="§7.3.8.1" /> proceeds via the following verification strategy: The complexity cutoff remains an explicit hypothesis of the formal target (**Low-Complexity Lepton Spectrum** <Ref id="7.3.8" label="§7.3.8" />).
+Type-theoretic validation of the bounded-complexity charge spectrum established in **Low-Complexity Lepton Spectrum** <Ref id="7.3.8.1" label="§7.3.8.1" /> proceeds via the following verification strategy:
 
-1.  **Encoding:** The standalone Lean 4 block defines integer writhe triples, rational normalized charge, absolute-writhe complexity, and pointwise coordinate-permutation invariance directly in the pinned Mathlib v4.33.1 environment.
-2.  **Theorem Statement:** The Lean declaration `selected_charges` asserts that every permutation-fixed triple satisfying the explicit complexity bound $C \le 3$ carries electric charge $-1$, $0$, or $1$.
-3.  **Proof Closure:** The closed proof reduces permutation invariance to uniform triples $(k, k, k)$, collapses the complexity bound to $|k| \le 1$, and checks the normalized charge at $k \in \{-1, 0, 1\}$ using only core Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
+1.  **Model:** Integer writhe triples, normalized rational electric charge, total absolute-writhe complexity, and pointwise coordinate-permutation invariance model low-complexity symmetric ribbon states in **Low-Complexity Lepton Spectrum** <Ref id="7.3.8" label="§7.3.8" />.
+2.  **Certified Claims:** The module certifies that every permutation-fixed writhe triple satisfying the complexity bound $C \le 3$ carries normalized electric charge in $\{-1, 0, 1\}$.
+3.  **Scope Boundary:** Both the permutation-fixed condition and the explicit complexity cutoff $C \le 3$ are retained as formal hypotheses. Deriving the cutoff from microscopic graph dynamics or excluding higher-complexity symmetric states lies outside this discrete arithmetic check.
 
 ```lean
 import Mathlib.Tactic
@@ -1512,7 +1514,8 @@ end QBD.Monograph.LowComplexity
 ```
 
 **Verification Summary:**
-The standalone module retains both the permutation-fixed predicate and the explicit complexity cutoff $C \le 3$ as explicit hypotheses rather than deriving the bound from microscopic graph dynamics or excluding higher-complexity symmetric labels. Within that discrete arithmetic model, the proof exhaustively certifies all allowed fixed-writhe charge values without auxiliary axioms or unproven admits. The kernel's acceptance of the closed proof term certifies the logical claim in the corresponding proof.
+
+The machine-checked proof exhaustively certifies that every permutation-fixed three-ribbon writhe triple with absolute-writhe complexity at most three carries normalized electric charge $-1$, $0$, or $1$. Both the permutation-fixed premise and the complexity cutoff $C \le 3$ remain explicit hypotheses rather than dynamical derivations from microscopic graph evolution. The Lean 4 kernel accepts the closed proof term using only standard axioms, certifying the logical claim of **Low-Complexity Lepton Spectrum** <Ref id="7.3.8.1" label="§7.3.8.1" />.
 
 ### 7.3.8.3 Commentary: Symmetry and Complexity Selection {#7.3.8.3}
 
@@ -2017,7 +2020,7 @@ Q.E.D.
 :::info[**Decoupling of Particle Mass from Vacuum Thermal Fluctuations**]
 :::
 
-Fundamental particles maintain stable rest masses despite the thermodynamic nature of the vacuum. As demonstrated in **Thermodynamic Equivalence** <Ref id="7.4.3.1" label="§7.4.3.1" />, the entropy $S$ vanishes for a protected topological state. This implies the particle effectively exists at absolute zero temperature, even if the surrounding vacuum is "hot" with fluctuations. This result resonates with the findings of <Cite id="A.77" label="(Verlinde, 2011)" /> on entropic gravity, where the emergence of inertia and mass is linked to the information content on holographic screens. Here, the "screen" is the topological boundary of the braid itself, which locks in a fixed information content (zero entropy) for the particle state.
+Fundamental particles maintain stable rest masses despite the thermodynamic nature of the vacuum. As demonstrated in **Thermodynamic Equivalence** <Ref id="7.4.3.1" label="§7.4.3.1" />, the entropy $S$ vanishes for a protected topological state. This implies the particle effectively exists at absolute zero temperature, even if the surrounding vacuum is "hot" with fluctuations. This result resonates with the findings of <Cite id="A.108" label="(Verlinde, 2011)" /> on entropic gravity, where the emergence of inertia and mass is linked to the information content on holographic screens. Here, the "screen" is the topological boundary of the braid itself, which locks in a fixed information content (zero entropy) for the particle state.
 
 Because the particle constitutes a single, rigid logical state (a code word), it lacks internal microstates that thermal noise could excite without breaking the particle entirely. The free energy $F = U - TS$ reduces to $F = U$. The mass is purely determined by the internal structural energy (the number of 3-cycles). This isolation shields the properties of matter from the chaotic environment of the quantum foam. An electron possesses the same mass whether in a cryostat or the center of a star because its topology protects its internal "machinery" from thermal degradation.
 
@@ -2435,7 +2438,7 @@ The charge construction fixes a global phase action on the specified sectors. A 
 \newpage
 # References
 
-### 9. **Baader, F., & Nipkow, T. (1998).** {#A.9}
+### 10. **Baader, F., & Nipkow, T. (1998).** {#A.10}
 **"Term Rewriting and All That"**
     * **Link:** [http://dx.doi.org/10.1017/CBO9781139172752](http://dx.doi.org/10.1017/CBO9781139172752)
 
@@ -2448,7 +2451,7 @@ QBD operates as a discrete dynamical system driven by graph rewriting. In Chapte
 
 ---
 
-### 22. **Diestel, R. (2017).** {#A.22}
+### 29. **Diestel, R. (2017).** {#A.29}
 **"Graph Theory (5th ed.)"**
 - *Springer*
     * **Link:** [https://diestel-graph-theory.com/](https://diestel-graph-theory.com/)
@@ -2462,7 +2465,7 @@ This textbook is the foundation for the graph-theoretic proofs across the monogr
 
 ---
 
-### 50. **Maldacena, J. M. (1998).** {#A.50}
+### 70. **Maldacena, J. M. (1998).** {#A.70}
 **"The Large N Limit of Superconformal Field Theories and Supergravity"**
     * **Link:** [https://arxiv.org/abs/hep-th/9711200](https://arxiv.org/abs/hep-th/9711200)
 
@@ -2475,7 +2478,7 @@ This seminal duality provides the central conceptual paradigm for the holographi
 
 ---
 
-### 66. **Sachs, H. (1962).** {#A.66}
+### 93. **Sachs, H. (1962).** {#A.93}
 **"Über selbstkomplementäre Graphen"**
 - *Publicationes Mathematicae Debrecen*, 9, 270-288
     * **Link:** [https://scispace.com/pdf/uber-selbstkomplementare-graphen-2cpuwz9n.pdf](https://scispace.com/pdf/uber-selbstkomplementare-graphen-2cpuwz9n.pdf)
@@ -2489,7 +2492,7 @@ This reference is necessary for the tripartite braid audits conducted in Chapter
 
 ---
 
-### 77. **Verlinde, E. (2011).** {#A.77}
+### 108. **Verlinde, E. (2011).** {#A.108}
 **"On the Origin of Gravity and the Laws of Newton"**
     * **Link:** [https://arxiv.org/abs/1001.0785](https://arxiv.org/abs/1001.0785)
 

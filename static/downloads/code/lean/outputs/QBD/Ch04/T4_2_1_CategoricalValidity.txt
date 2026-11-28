@@ -1,0 +1,2 @@
+'QBD.Ch04.categorical_validity' depends on axioms: [propext]
+'QBD.Ch04.historical_category_validity' does not depend on any axioms

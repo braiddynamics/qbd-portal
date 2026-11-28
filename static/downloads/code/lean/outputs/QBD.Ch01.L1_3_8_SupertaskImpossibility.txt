@@ -1,0 +1,2 @@
+'QBD.Ch01.supertask_step_bound' depends on axioms: [propext, Quot.sound]
+'QBD.Ch01.supertask_impossibility' depends on axioms: [propext, Quot.sound]

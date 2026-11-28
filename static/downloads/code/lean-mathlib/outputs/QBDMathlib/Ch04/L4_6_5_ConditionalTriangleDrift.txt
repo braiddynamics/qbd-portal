@@ -1,0 +1,5 @@
+'QBDMathlib.Ch04.canonical_active_triads_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch04.frozen_tick_pushforward_expectation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch04.frozen_kernel_triad_marginal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch04.frozen_kernel_old_triad_retention' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch04.frozen_kernel_conditional_triangle_drift' depends on axioms: [propext, Classical.choice, Quot.sound]

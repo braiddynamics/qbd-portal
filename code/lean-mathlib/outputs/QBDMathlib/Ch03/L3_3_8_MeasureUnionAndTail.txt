@@ -1,0 +1,2 @@
+'QBDMathlib.Ch03.conditional_conflict_measure_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch03.conflict_diameter_tail_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]

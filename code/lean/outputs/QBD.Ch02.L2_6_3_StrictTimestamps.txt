@@ -1,0 +1,2 @@
+'QBD.Ch02.mediated_implies_weak' does not depend on any axioms
+'QBD.Ch02.strict_weak_timestamp_example' depends on axioms: [propext, Classical.choice, Quot.sound]

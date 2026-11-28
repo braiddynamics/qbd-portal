@@ -1,0 +1,4 @@
+'QBD.Ch03.unique_triangle_rotation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBD.Ch03.triangles_nodup' depends on axioms: [propext, Quot.sound]
+'QBD.Ch03.triangle_deletion_monotonicity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBD.Ch03.interacting_chord_fixture' depends on axioms: [propext, Classical.choice, Quot.sound]

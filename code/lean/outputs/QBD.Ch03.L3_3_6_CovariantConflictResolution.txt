@@ -1,0 +1,1 @@
+'QBD.Ch03.covariant_conflict_resolution' depends on axioms: [propext, Classical.choice, Quot.sound]

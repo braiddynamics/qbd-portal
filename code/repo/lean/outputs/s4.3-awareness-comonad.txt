@@ -1,4 +1,0 @@
-'QBD.Awareness.observation_difference' depends on axioms: [propext, Quot.sound]
-'QBD.Awareness.lift_composition' depends on axioms: [propext, Quot.sound]
-'QBD.Awareness.duplicate_natural' does not depend on any axioms
-'QBD.Awareness.coassociative' depends on axioms: [propext, Quot.sound]

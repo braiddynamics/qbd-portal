@@ -1,0 +1,2 @@
+'QBD.Ch03.diameter_forces_root_radius' depends on axioms: [propext, Quot.sound]
+'QBD.Ch03.conditional_conflict_diameter_tail' depends on axioms: [propext, Classical.choice, Quot.sound]

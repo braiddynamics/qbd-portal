@@ -1,0 +1,5 @@
+'QBDMathlib.Ch05.compact_measured_subsequence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch05.weak_limit_ball_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch05.weak_limit_supported_on_hausdorff_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch05.dimH_of_real_ball_growth_on_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch05.measured_hausdorff_limit_regularity' depends on axioms: [propext, Classical.choice, Quot.sound]

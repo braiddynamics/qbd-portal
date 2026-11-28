@@ -171,7 +171,7 @@ Q.E.D.
 
 As established in **Rank Conditions** <Ref id="9.1.2" label="§9.1.2" />, a hard, non-negotiable lower bound is placed on the complexity of the unifying gauge group. In Lie algebra theory, the "rank" of a group corresponds directly to the number of mutually commuting generators. In physics terms this translates to the number of quantum numbers that can be simultaneously conserved and measured. The Standard Model requires the conservation of four distinct charges: the two diagonal generators of color ($T_3, T_8$), the third component of weak isospin ($T_3$), and the hypercharge ($Y$). This implies that the "diagonal bandwidth" of the unification group must be at least 4.
 
-This constraint is not merely an algebraic technicality; it is a topological constraint on the connectivity of the underlying braid. If the group had a rank of 3 (like $SU(4)$), it would be geometrically impossible to distinguish a quark from a lepton while simultaneously maintaining color conservation; the "address space" of the particle would be too small to encode all necessary information. <Cite id="A.66" label="(Sachs, 1962)" /> systematically explored the properties of graph spectra related to Lie algebras, providing the mathematical groundwork for linking the discrete connectivity of graphs to the continuous symmetries of rank-constrained groups. His work illustrates that the dimensionality of the "hole structure" in the graph (the rank) dictates the complexity of the symmetries it can support. Consequently, the minimal simple group that satisfies this rank-4 condition is $SU(5)$. This provides a group-theoretical justification for the 5-ribbon braid model: fewer than 5 ribbons cannot generate enough diagonal operators to label the particles of the Standard Model.
+This constraint is not merely an algebraic technicality; it is a topological constraint on the connectivity of the underlying braid. If the group had a rank of 3 (like $SU(4)$), it would be geometrically impossible to distinguish a quark from a lepton while simultaneously maintaining color conservation; the "address space" of the particle would be too small to encode all necessary information. <Cite id="A.93" label="(Sachs, 1962)" /> systematically explored the properties of graph spectra related to Lie algebras, providing the mathematical groundwork for linking the discrete connectivity of graphs to the continuous symmetries of rank-constrained groups. His work illustrates that the dimensionality of the "hole structure" in the graph (the rank) dictates the complexity of the symmetries it can support. Consequently, the minimal simple group that satisfies this rank-4 condition is $SU(5)$. This provides a group-theoretical justification for the 5-ribbon braid model: fewer than 5 ribbons cannot generate enough diagonal operators to label the particles of the Standard Model.
 
 The rank comparison applies to the compact gauge-group embedding stated in the argument. A finite central quotient of the Standard Model product changes its global topology but not its Lie-algebra rank, so the same lower bound remains available at that level. Rank sufficiency is only a necessary condition: it does not identify a unique target group, produce a chiral matter representation or establish anomaly cancellation for any proposed physical spectrum.
 
@@ -509,7 +509,7 @@ The **Penta-Ribbon Braid** is herein defined as the composite topological struct
 
 The five-strand braid supplies the topological setting for the candidate represented sector (**Penta-Ribbon** <Ref id="9.2.1" label="§9.2.1" />). The model proposes a common ribbon structure for the matter multiplets, but the five-coordinate representation and its physical interpretation require explicit encoding data. The four adjacency labels index neighboring exchange directions. The enlarged compact Lie algebra additionally requires the admitted diagonal imbalance controls; four symmetric exchanges alone have the smaller ten-dimensional closure.
 
-This approach resonates with the seminal work of <Cite id="A.81" label="(Witten, 1989)" />, who demonstrated how Chern-Simons theory on 3-manifolds (specifically the knot complement) generates the quantum invariants of knots. Witten effectively linked the topology of braids to the Hilbert spaces of quantum field theories. In QBD, this relationship is inverted: the "quantum field" is simply the local state of the graph, and the "knot invariants" (like crossing number and writhe) become the conserved quantum numbers of the particle (mass, charge, spin). By defining matter this way, the theory moves away from point particles to extended, relational structures. A "particle" is no longer a dimensionless dot; it is a specific, stable braiding pattern of this 5-strand cable. Through the **Principle of Unique Causality (PUC)** <Ref id="2.3.4" label="§2.3.4" />, this cable is prevented from tangling into acausal knots (closed timelike curves), preserving the logical consistency of the particle's history.
+This approach resonates with the seminal work of <Cite id="A.114" label="(Witten, 1989)" />, who demonstrated how Chern-Simons theory on 3-manifolds (specifically the knot complement) generates the quantum invariants of knots. Witten effectively linked the topology of braids to the Hilbert spaces of quantum field theories. In QBD, this relationship is inverted: the "quantum field" is simply the local state of the graph, and the "knot invariants" (like crossing number and writhe) become the conserved quantum numbers of the particle (mass, charge, spin). By defining matter this way, the theory moves away from point particles to extended, relational structures. A "particle" is no longer a dimensionless dot; it is a specific, stable braiding pattern of this 5-strand cable. Through the **Principle of Unique Causality (PUC)** <Ref id="2.3.4" label="§2.3.4" />, this cable is prevented from tangling into acausal knots (closed timelike curves), preserving the logical consistency of the particle's history.
 
 ### 9.2.1.2 Diagram: Penta-Ribbon Unification {#9.2.1.2}
 
@@ -1890,11 +1890,11 @@ The explicit $5\times 5$ nested-bracket basis $\{F_{pq}, S_{pq}, H_p\}$ spans ex
 :::note[**Lean 4 Encoding of Closed Lie Algebra via Explicit Coordinate Proofs**]
 :::
 
-Type-theoretic validation of the relation established in the **Closed Lie Algebra** <Ref id="9.2.11.1" label="§9.2.11.1" /> proceeds via the following verification strategy: The formal conclusion concerns the matrix closure, not physical control admission (**Closed Lie Algebra** <Ref id="9.2.11" label="§9.2.11" />).
+Type-theoretic validation of the matrix Lie algebra closure established in **Closed Lie Algebra** <Ref id="9.2.11.1" label="§9.2.11.1" /> proceeds via the following verification strategy:
 
-1.  **Encoding:** The self-contained proof block specifies the mathematical objects independently of the target conclusion in the pinned Lean and Mathlib v4.33.1 environment.
-2.  **Theorem Statement:** The displayed theorem specializes the proved relation to the stated hypotheses without assuming its conclusion.
-3.  **Proof Closure:** The closed proof uses the mirrored dependency module and the displayed theorem to certify exactly the specified relation.
+1.  **Model:** Explicit complex $5 \times 5$ skew-Hermitian traceless matrices and real antisymmetric $5 \times 5$ matrices with commutator brackets model the target $\mathfrak{so}(5)$ and $\mathfrak{su}(5)$ algebras of **Closed Lie Algebra** <Ref id="9.2.11" label="§9.2.11" />.
+2.  **Certified Claims:** The module certifies the full Lie-algebra equalities for the bracket-generated spans together with explicit real coordinate equivalences establishing dimensions $10$ and $24$.
+3.  **Scope Boundary:** The formalization specializes to $n = 5$ matrix algebras and certifies algebraic commutator closure rather than physical Hamiltonian realizability or control admission on the discrete graph substrate.
 
 ```lean
 import Mathlib.Tactic
@@ -3059,7 +3059,8 @@ end QBD.Monograph.PentaClosure
 ```
 
 **Verification Summary:**
-The self-contained block defines both target algebras independently, exhibits bracket-generated bases and constructs real coordinate equivalences of dimensions ten and twenty-four. It proves the full algebra equalities as well as the counts. The specialization concerns matrices, not physical Hamiltonian availability. The full block and this specialization are mirrored together in the Lean repository, and compilation is checked separately from structural validation. The kernel's acceptance of the closed proof term certifies the logical claim in the corresponding proof.
+
+The machine-checked proof independently defines the $n = 5$ target matrix algebras, exhibits bracket-generated bases, establishes the full Lie-algebra equalities, and constructs real coordinate equivalences of dimensions ten and twenty-four. This formal certificate concerns matrix commutator closure at $n = 5$ rather than physical Hamiltonian availability or dynamical control admission. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the algebraic closure claim of **Closed Lie Algebra** <Ref id="9.2.11.1" label="§9.2.11.1" />.
 
 ### 9.2.11.4 Commentary: Closure of Unified Force {#9.2.11.4}
 
@@ -3782,7 +3783,7 @@ The **Leptoquark Processes** are defined strictly as transient physical rewrite 
 
 The **Leptoquark Processes** <Ref id="9.4.1" label="§9.4.1" /> introduces the "X and Y bosons," the legendary force carriers of Grand Unification. In standard models, these are massive particles. In QBD, they are demystified as specific, transient rewrite operations ($\mathcal{R}_{LQ}$). They are not particles that "live" in the vacuum like electrons; they are high-energy events that bridge the gap between the color sectors (ribbons 1-3) and the weak sectors (ribbons 4-5).
 
-An X-boson event is literally the process of a color ribbon twisting into a weak ribbon. This explains why they mediate proton decay: they allow a quark (color ribbon) to transform into a lepton (weak ribbon), violating baryon number. Their immense mass ($10^{15}$ GeV) reflects the immense topological "tension" required to execute this cross-sector twist in the rigid low-energy vacuum. This transient nature aligns with the concept of "virtual particles" in QFT but gives it a rigorous topological definition: they are non-local graph updates that cannot persist as stable structures. <Cite id="A.9" label="(Baader & Nipkow, 1998)" /> discuss the termination properties of rewrite systems; here, the "termination" of a leptoquark process is immediate because the resulting topology is unstable in the low-temperature vacuum, decaying back into separate color and weak sectors.
+An X-boson event is literally the process of a color ribbon twisting into a weak ribbon. This explains why they mediate proton decay: they allow a quark (color ribbon) to transform into a lepton (weak ribbon), violating baryon number. Their immense mass ($10^{15}$ GeV) reflects the immense topological "tension" required to execute this cross-sector twist in the rigid low-energy vacuum. This transient nature aligns with the concept of "virtual particles" in QFT but gives it a rigorous topological definition: they are non-local graph updates that cannot persist as stable structures. <Cite id="A.10" label="(Baader & Nipkow, 1998)" /> discuss the termination properties of rewrite systems; here, the "termination" of a leptoquark process is immediate because the resulting topology is unstable in the low-temperature vacuum, decaying back into separate color and weak sectors.
 
 ---
 
@@ -4652,7 +4653,7 @@ The **Folded Topology** representing the neutrino is topologically defined as a 
 
 The **Folded Topology** <Ref id="9.6.1" label="§9.6.1" /> introduces the topological structure of the neutrino: the "Folded Braid." Unlike charged leptons, which are open braids connecting infinity to infinity, the neutrino is defined as a loop structure where a braid segment ($\beta_+$) is joined to its anti-braid ($\beta_-$). This folding creates a "neutral" object, the twists cancel out globally ($Q=0$).
 
-Topologically, it is the simplest possible closed loop one can form in the graph. The left segment $\beta_+$ (exhibiting positive writhe from overcrossings) and right segment $\beta_-$ (exhibiting negative writhe from undercrossings) meet at a central fold vertex, ensuring that opposing writhes cancel globally ($w_{\text{total}} = 0$) to yield electric neutrality ($Q=0$), while local symmetries among the three-ribbon segments guarantee color singlet invariance. The strain at the fold vortex introduces minimal non-zero complexity for stability, enforcing a Majorana-like pairing. This minimality explains why neutrinos are so light and ghostly; lacking open ends to hook into the electromagnetic field, they slip through the causal web as self-contained topological bubbles, resonating with the foundational structures explored by <Cite id="A.68" label="(Sati & Schreiber, 2025)" /> in their "quantum monadology," where fundamental units are self-contained, indivisible entities.
+Topologically, it is the simplest possible closed loop one can form in the graph. The left segment $\beta_+$ (exhibiting positive writhe from overcrossings) and right segment $\beta_-$ (exhibiting negative writhe from undercrossings) meet at a central fold vertex, ensuring that opposing writhes cancel globally ($w_{\text{total}} = 0$) to yield electric neutrality ($Q=0$), while local symmetries among the three-ribbon segments guarantee color singlet invariance. The strain at the fold vortex introduces minimal non-zero complexity for stability, enforcing a Majorana-like pairing. This minimality explains why neutrinos are so light and ghostly; lacking open ends to hook into the electromagnetic field, they slip through the causal web as self-contained topological bubbles, resonating with the foundational structures explored by <Cite id="A.95" label="(Sati & Schreiber, 2025)" /> in their "quantum monadology," where fundamental units are self-contained, indivisible entities.
 
 ### 9.6.1.2 Diagram: Folded Braid {#9.6.1.2}
 
@@ -5507,7 +5508,7 @@ The two-state neutrino model gives a suppressed light eigenvalue once the mass e
 \newpage
 # References
 
-### 9. **Baader, F., & Nipkow, T. (1998).** {#A.9}
+### 10. **Baader, F., & Nipkow, T. (1998).** {#A.10}
 **"Term Rewriting and All That"**
     * **Link:** [http://dx.doi.org/10.1017/CBO9781139172752](http://dx.doi.org/10.1017/CBO9781139172752)
 
@@ -5520,7 +5521,7 @@ QBD operates as a discrete dynamical system driven by graph rewriting. In Chapte
 
 ---
 
-### 20. **Coleman, S. (1977).** {#A.20}
+### 24. **Coleman, S. (1977).** {#A.24}
 **"The Uses of Instantons"**
     * **Link:** [http://www.physics.mcgill.ca/~jcline/742/Coleman-Instantons.pdf](http://www.physics.mcgill.ca/~jcline/742/Coleman-Instantons.pdf)
 
@@ -5533,7 +5534,7 @@ Instantons are the continuous analogs of the non-perturbative transition operati
 
 ---
 
-### 50. **Maldacena, J. M. (1998).** {#A.50}
+### 70. **Maldacena, J. M. (1998).** {#A.70}
 **"The Large N Limit of Superconformal Field Theories and Supergravity"**
     * **Link:** [https://arxiv.org/abs/hep-th/9711200](https://arxiv.org/abs/hep-th/9711200)
 
@@ -5546,7 +5547,7 @@ This seminal duality provides the central conceptual paradigm for the holographi
 
 ---
 
-### 66. **Sachs, H. (1962).** {#A.66}
+### 93. **Sachs, H. (1962).** {#A.93}
 **"Über selbstkomplementäre Graphen"**
 - *Publicationes Mathematicae Debrecen*, 9, 270-288
     * **Link:** [https://scispace.com/pdf/uber-selbstkomplementare-graphen-2cpuwz9n.pdf](https://scispace.com/pdf/uber-selbstkomplementare-graphen-2cpuwz9n.pdf)
@@ -5560,7 +5561,7 @@ This reference is necessary for the tripartite braid audits conducted in Chapter
 
 ---
 
-### 68. **Sati, H., & Schreiber, U. (2025).** {#A.68}
+### 95. **Sati, H., & Schreiber, U. (2025).** {#A.95}
 **"The quantum monadology"**
     * **Link:** [https://ncatlab.org/schreiber/files/QuantumMonadology-250718.pdf](https://ncatlab.org/schreiber/files/QuantumMonadology-250718.pdf)
 
@@ -5573,7 +5574,7 @@ This categorical formulation is indispensable for the relational model defined i
 
 ---
 
-### 81. **Witten, E. (1989).** {#A.81}
+### 114. **Witten, E. (1989).** {#A.114}
 **"Quantum Field Theory and the Jones Polynomial"**
     * **Link:** [https://projecteuclid.org/journals/communications-in-mathematical-physics/volume-121/issue-3/Quantum-field-theory-and-the-Jones-polynomial/cmp/1104178138.full](https://projecteuclid.org/journals/communications-in-mathematical-physics/volume-121/issue-3/Quantum-field-theory-and-the-Jones-polynomial/cmp/1104178138.full)
 

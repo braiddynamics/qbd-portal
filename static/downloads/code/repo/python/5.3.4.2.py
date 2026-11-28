@@ -64,8 +64,10 @@ def main():
     b = 2
     lam_c1 = 1.0 / (2.0 * math.sqrt(b))
     lam_c2 = (b + 1.0) / (2.0 * b)
+    # Empirical clustering multiplier (1 + kappa_clust = 1.55; not a derived constant)
+    kappa_clust_empirical = 0.55
     hat_lam = lam_0 / (2.0 * (b + 1.0))
-    hat_lam_eff = hat_lam * (1.0 + 0.55)
+    hat_lam_eff = hat_lam * (1.0 + kappa_clust_empirical)
 
     print("Constitutive Analytical Priors and Three-Regime Phase Boundaries")
     print("=" * 72)
@@ -99,10 +101,10 @@ def main():
     print(f"  Cubic discriminant Delta(mu_0, lam_0)    : {delta_homo:.6f}")
     print(f"  Isolated deletion probability Q_del(2)   : {q_del_2:.6f}")
     print(f"  Pemantle-Liggett thresholds [c1, c2]     : [{lam_c1:.6f}, {lam_c2:.6f}]")
-    print(f"  Bare vs. effective branching [hat, eff]  : [{hat_lam:.6f}, {hat_lam_eff:.6f}]")
+    print(f"  Bare vs. emp.-clustered [hat, eff]       : [{hat_lam:.6f}, {hat_lam_eff:.6f}] (empirical 1+kappa={1.0 + kappa_clust_empirical:.2f})")
     assert p["mu_0"] > p["mu_crit"]
     assert lam_c1 <= hat_lam_eff < lam_c2
-    print("Regime check: scalar drive stable (J < 0); tree branching in weak survival window.")
+    print("Regime check: scalar drive stable (J < 0); empirically clustered tree rate in weak survival window.")
 
 
 if __name__ == "__main__":

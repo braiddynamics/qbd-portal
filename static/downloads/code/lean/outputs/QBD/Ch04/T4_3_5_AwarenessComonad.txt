@@ -1,0 +1,2 @@
+'QBD.Ch04.awareness_comonad' depends on axioms: [propext, Quot.sound]
+'QBD.Ch04.awareness_rigid_tracking' depends on axioms: [Quot.sound]

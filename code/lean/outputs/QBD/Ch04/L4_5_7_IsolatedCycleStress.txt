@@ -1,0 +1,2 @@
+'QBD.Ch04.canonical_triad_vertex_participation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBD.Ch04.isolated_3cycle_self_stress_eq_two' depends on axioms: [propext]

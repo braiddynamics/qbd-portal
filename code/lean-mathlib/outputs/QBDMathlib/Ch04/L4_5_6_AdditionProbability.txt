@@ -1,0 +1,3 @@
+'QBDMathlib.Ch04.barrierless_addition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch04.addition_baseline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch04.addition_probability_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]

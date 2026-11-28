@@ -32,6 +32,9 @@ __pycache__/
 .pytest_cache/
 .ipynb_checkpoints/
 
+# Lean 4 Lake build artifacts
+.lake/
+
 # Operating System Files
 Thumbs.db
 .DS_Store

@@ -1,0 +1,5 @@
+'QBD.Ch05.absorbing_state_stationary' depends on axioms: [propext]
+'QBD.Ch05.scar_edges_immune_to_deletion' does not depend on any axioms
+'QBD.Ch05.acyclic_dag_deletion_empty' does not depend on any axioms
+'QBD.Ch05.acyclic_scheduler_monotonic_expansion' does not depend on any axioms
+'QBD.Ch05.scar_multi_tick_induction' does not depend on any axioms

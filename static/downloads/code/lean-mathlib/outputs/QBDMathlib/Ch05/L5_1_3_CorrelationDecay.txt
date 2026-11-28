@@ -1,0 +1,2 @@
+'QBDMathlib.Ch05.geometric_envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch05.correlation_decay' depends on axioms: [propext, Classical.choice, Quot.sound]

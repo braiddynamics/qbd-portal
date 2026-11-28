@@ -1,0 +1,2 @@
+'QBDMathlib.Ch05.controlled_common_compact_realization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch05.common_compact_realization' depends on axioms: [propext, Classical.choice, Quot.sound]

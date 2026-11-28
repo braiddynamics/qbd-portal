@@ -1,0 +1,1 @@
+'QBDMathlib.Ch04.entropy_of_closure' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,2 @@
+'QBDMathlib.Ch04.catalysis_coefficient_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch04.catalysis_coefficient_pos' depends on axioms: [propext, Classical.choice, Quot.sound]

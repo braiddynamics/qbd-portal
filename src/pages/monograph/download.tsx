@@ -21,6 +21,23 @@ const formatTokens = (tokens: number) => {
 
 export default function DownloadPage() {
   const [activeTab, setActiveTab] = useState<'chapters' | 'parts' | 'full' | 'codebase'>('chapters');
+  const [leanPkgFilter, setLeanPkgFilter] = useState<'all' | 'core' | 'mathlib' | 'legacy'>('all');
+  const [leanChapterFilter, setLeanChapterFilter] = useState<string>('all');
+  const [leanSearch, setLeanSearch] = useState<string>('');
+
+  const leanModules: any[] = (downloadsInfo.codebase as any)?.lean || [];
+  const leanBundles: any[] = (downloadsInfo.codebase as any)?.lean_bundles || [];
+  const leanChapters: string[] = Array.from(new Set(leanModules.map((m) => m.chapter || 'Other')));
+  const filteredLeanModules = leanModules.filter((m) => {
+    if (leanPkgFilter !== 'all' && (m.package || 'legacy') !== leanPkgFilter) return false;
+    if (leanChapterFilter !== 'all' && (m.chapter || 'Other') !== leanChapterFilter) return false;
+    if (leanSearch.trim()) {
+      const q = leanSearch.trim().toLowerCase();
+      const hay = `${m.name || ''} ${m.section || ''} ${m.chapter || ''} ${m.description || ''}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
 
   return (
     <Layout
@@ -380,54 +397,192 @@ export default function DownloadPage() {
 
               {/* Category 3: Lean 4 Proof Suite */}
               <div style={{ marginBottom: '4rem' }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginBottom: '1.5rem', borderBottom: '1px solid var(--ifm-color-emphasis-200)', paddingBottom: '0.5rem' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginBottom: '1.5rem', borderBottom: '1px solid var(--ifm-color-emphasis-200)', paddingBottom: '0.5rem', flexWrap: 'wrap' }}>
                   <span style={{ fontSize: '1.5rem' }}>💎</span>
                   <h3 style={{ fontSize: '1.6rem', fontWeight: '800', margin: 0 }}>
                     Lean 4 Formal Proof Suite
                   </h3>
                   <span style={{ fontSize: '0.8rem', fontWeight: 'bold', color: 'var(--ifm-color-primary)', backgroundColor: 'var(--qbd-accent-soft)', padding: '0.2rem 0.5rem', borderRadius: '6px' }}>
-                    {downloadsInfo.codebase.lean.length} Modules
+                    {leanModules.length} Modules
                   </span>
                 </div>
-                <p style={{ color: 'var(--ifm-color-emphasis-600)', fontSize: '1rem', marginBottom: '2rem', maxWidth: '800px' }}>
-                  Mathematical sanity audits formalizing the core axioms of spacetime primitives, comonadic background independence, and stabilizer code isomorphisms under causal consistency.
+                <p style={{ color: 'var(--ifm-color-emphasis-600)', fontSize: '1rem', marginBottom: '1.5rem', maxWidth: '860px' }}>
+                  Modular Lean 4.36.0 formalization split into a zero-dependency <strong>QBD Core</strong> library and a <strong>QBDMathlib</strong> analytic extension (Mathlib v4.36.0), with zero <code>sorry</code>, zero <code>admit</code>, and standard axioms only. Download a complete Lake project bundle below to reproduce locally, or browse individual modules and archived axiom reports.
                 </p>
-                <div className="downloads-grid-code">
-                  {downloadsInfo.codebase.lean.map((module, idx) => (
-                    <div key={idx} className="qbd-interactive-card" style={{ padding: '1.5rem' }}>
-                      <div className="qbd-interactive-card-content" style={{ display: 'flex', flexDirection: 'column', height: '100%', justifyContent: 'space-between' }}>
-                        <div>
-                          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.5rem' }}>
-                            <span style={{ fontSize: '0.75rem', fontWeight: 'bold', color: '#10b981', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
-                              Lean 4 Source
-                            </span>
-                            <span style={{ fontSize: '0.8rem', color: 'var(--ifm-color-emphasis-500)' }}>
-                              {formatSize(module.file_size_bytes)}
-                            </span>
+
+                {/* Featured Lake Project Bundles */}
+                {leanBundles.length > 0 && (
+                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '1.5rem', marginBottom: '2rem' }}>
+                    {leanBundles.map((bundle: any) => (
+                      <div key={bundle.id} className="qbd-interactive-card" style={{ padding: '1.75rem' }}>
+                        <div className="qbd-interactive-card-content" style={{ display: 'flex', flexDirection: 'column', height: '100%', justifyContent: 'space-between', gap: '1rem' }}>
+                          <div>
+                            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.5rem' }}>
+                              <span style={{
+                                fontSize: '0.75rem',
+                                fontWeight: 'bold',
+                                textTransform: 'uppercase',
+                                letterSpacing: '0.5px',
+                                color: bundle.id === 'core' ? '#10b981' : '#8b5cf6'
+                              }}>
+                                {bundle.id === 'core' ? 'Lake Project · Core Only' : 'Lake Project · Mathlib v4.36.0'}
+                              </span>
+                              <span style={{ fontSize: '0.8rem', color: 'var(--ifm-color-emphasis-500)' }}>
+                                {bundle.module_count} files · {formatSize(bundle.file_size_bytes)}
+                              </span>
+                            </div>
+                            <h4 style={{ fontSize: '1.2rem', fontWeight: '800', margin: '0 0 0.5rem 0' }}>
+                              {bundle.name}
+                            </h4>
+                            <p style={{ fontSize: '0.9rem', color: 'var(--ifm-color-emphasis-600)', lineHeight: '1.45', margin: '0 0 0.75rem 0' }}>
+                              {bundle.description}
+                            </p>
+                            <code style={{ display: 'block', fontSize: '0.78rem', padding: '0.45rem 0.65rem', borderRadius: '6px', backgroundColor: 'var(--qbd-surface-muted)', color: 'var(--ifm-color-emphasis-800)' }}>
+                              {bundle.command}
+                            </code>
                           </div>
-                          <h4 style={{ fontSize: '1.1rem', fontWeight: '800', margin: '0 0 0.75rem 0', fontFamily: 'monospace' }}>
-                            {module.name}
-                          </h4>
-                          <p style={{ fontSize: '0.9rem', color: 'var(--ifm-color-emphasis-600)', lineHeight: '1.4', margin: '0 0 1rem 0' }}>
-                            {module.description}
-                          </p>
-                        </div>
-                        <div style={{ borderTop: '1px solid var(--ifm-color-emphasis-100)', paddingTop: '1rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
-                          <span style={{ fontSize: '0.8rem', color: 'var(--ifm-color-emphasis-550)' }}>
-                            {formatTokens(module.estimated_tokens)} tokens
-                          </span>
-                          <div style={{ display: 'flex', gap: '0.4rem' }}>
-                            <a href={module.url} download className="button button--sm btn-download-md" style={{ padding: '0.4rem 0.6rem', display: 'flex', alignItems: 'center', gap: '0.3rem', fontSize: '0.8rem' }}>
-                              Get Code
+                          <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap', borderTop: '1px solid var(--ifm-color-emphasis-100)', paddingTop: '1rem' }}>
+                            <a href={bundle.url} download className="button button--sm btn-download-md" style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.4rem', padding: '0.45rem 0.8rem' }}>
+                              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                              Download ZIP
                             </a>
-                            <a href={`https://github.com/braiddynamics/qbd-portal/blob/main/code/repo/lean/${module.name}`} target="_blank" rel="noopener noreferrer" className="button button--sm button--secondary" style={{ padding: '0.4rem 0.6rem', display: 'flex', alignItems: 'center', gap: '0.3rem', fontSize: '0.8rem' }}>
+                            <a href={bundle.github_url} target="_blank" rel="noopener noreferrer" className="button button--sm button--secondary" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.4rem', padding: '0.45rem 0.8rem' }}>
                               GitHub
                             </a>
                           </div>
                         </div>
                       </div>
-                    </div>
-                  ))}
+                    ))}
+                  </div>
+                )}
+
+                {/* Filter & Search Controls */}
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1rem' }}>
+                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem', alignItems: 'center' }}>
+                    {([
+                      { id: 'all', label: `All (${leanModules.length})` },
+                      { id: 'core', label: `Core (${leanModules.filter((m) => m.package === 'core').length})` },
+                      { id: 'mathlib', label: `Mathlib (${leanModules.filter((m) => m.package === 'mathlib').length})` },
+                      { id: 'legacy', label: `Ch. 6–13 (${leanModules.filter((m) => m.package === 'legacy').length})` },
+                    ] as const).map((pill) => (
+                      <button
+                        key={pill.id}
+                        type="button"
+                        onClick={() => setLeanPkgFilter(pill.id)}
+                        className={`button button--sm ${leanPkgFilter === pill.id ? 'button--primary' : 'button--secondary'}`}
+                        style={{ padding: '0.3rem 0.65rem', fontSize: '0.8rem' }}
+                      >
+                        {pill.label}
+                      </button>
+                    ))}
+                    <select
+                      aria-label="Filter Lean modules by chapter"
+                      value={leanChapterFilter}
+                      onChange={(e) => setLeanChapterFilter(e.target.value)}
+                      style={{
+                        padding: '0.32rem 0.6rem',
+                        fontSize: '0.82rem',
+                        borderRadius: '6px',
+                        border: '1px solid var(--ifm-color-emphasis-300)',
+                        backgroundColor: 'var(--ifm-background-surface-color)',
+                        color: 'var(--ifm-font-color-base)'
+                      }}
+                    >
+                      <option value="all">All Chapters</option>
+                      {leanChapters.map((ch) => (
+                        <option key={ch} value={ch}>{ch}</option>
+                      ))}
+                    </select>
+                  </div>
+                  <input
+                    type="search"
+                    placeholder="Search module, §section, or topic..."
+                    value={leanSearch}
+                    onChange={(e) => setLeanSearch(e.target.value)}
+                    style={{
+                      padding: '0.35rem 0.75rem',
+                      fontSize: '0.85rem',
+                      borderRadius: '6px',
+                      border: '1px solid var(--ifm-color-emphasis-300)',
+                      backgroundColor: 'var(--ifm-background-surface-color)',
+                      color: 'var(--ifm-font-color-base)',
+                      minWidth: '240px'
+                    }}
+                  />
+                </div>
+
+                {/* Compact Scrollable Lean Module Explorer */}
+                <div style={{
+                  border: '1px solid var(--ifm-color-emphasis-200)',
+                  borderRadius: '12px',
+                  backgroundColor: 'var(--ifm-background-surface-color)',
+                  overflow: 'hidden'
+                }}>
+                  <div style={{
+                    backgroundColor: 'var(--qbd-surface-muted)',
+                    padding: '0.75rem 1.25rem',
+                    borderBottom: '1px solid var(--qbd-border-subtle)',
+                    display: 'flex',
+                    justifyContent: 'space-between',
+                    alignItems: 'center',
+                    fontWeight: 'bold',
+                    fontSize: '0.9rem',
+                    color: 'var(--ifm-color-emphasis-700)'
+                  }}>
+                    <span>Lean 4 Module ({filteredLeanModules.length} shown)</span>
+                    <span>Actions</span>
+                  </div>
+
+                  <div style={{ maxHeight: '420px', overflowY: 'auto', padding: '0.5rem 0' }}>
+                    {filteredLeanModules.map((module: any, idx: number) => (
+                      <div key={module.name + idx} className="downloads-repo-row" style={{
+                        borderBottom: idx < filteredLeanModules.length - 1 ? '1px solid var(--qbd-border-subtle)' : 'none',
+                      }}>
+                        <div style={{ flex: 1, minWidth: 'min(100%, 240px)' }}>
+                          <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', marginBottom: '0.2rem', flexWrap: 'wrap' }}>
+                            <span style={{
+                              fontSize: '0.68rem',
+                              fontWeight: '800',
+                              textTransform: 'uppercase',
+                              padding: '0.12rem 0.42rem',
+                              borderRadius: '4px',
+                              backgroundColor: module.package === 'core' ? 'rgba(16, 185, 129, 0.14)' : module.package === 'mathlib' ? 'rgba(139, 92, 246, 0.15)' : 'rgba(100, 116, 139, 0.15)',
+                              color: module.package === 'core' ? '#10b981' : module.package === 'mathlib' ? '#8b5cf6' : 'var(--ifm-color-emphasis-700)'
+                            }}>
+                              {module.package === 'core' ? 'Core' : module.package === 'mathlib' ? 'Mathlib' : 'Legacy'}
+                            </span>
+                            {module.chapter && (
+                              <span style={{ fontSize: '0.7rem', fontWeight: '700', color: 'var(--ifm-color-emphasis-600)' }}>
+                                {module.chapter}{module.section ? ` · §${module.section}` : ''}
+                              </span>
+                            )}
+                            <span style={{ color: 'var(--ifm-color-primary)', fontWeight: '800', fontFamily: 'monospace', fontSize: '0.9rem', wordBreak: 'break-all' }}>
+                              {module.name}
+                            </span>
+                            <span style={{ fontSize: '0.75rem', color: 'var(--ifm-color-emphasis-450)' }}>
+                              ({formatSize(module.file_size_bytes)} | {formatTokens(module.estimated_tokens)} tokens)
+                            </span>
+                          </div>
+                          <div style={{ fontSize: '0.84rem', color: 'var(--ifm-color-emphasis-600)' }}>
+                            {module.description}
+                          </div>
+                        </div>
+                        <div style={{ display: 'flex', gap: '0.35rem', flexWrap: 'wrap' }}>
+                          <a href={module.url} download className="button button--sm btn-download-md" style={{ padding: '0.3rem 0.55rem', fontSize: '0.78rem' }}>
+                            .lean
+                          </a>
+                          {module.output_url && (
+                            <a href={module.output_url} download className="button button--sm btn-download-json" style={{ padding: '0.3rem 0.55rem', fontSize: '0.78rem' }}>
+                              Axioms
+                            </a>
+                          )}
+                          <a href={module.github_url || `https://github.com/braiddynamics/qbd-portal/blob/main/code/repo/lean/${module.name}`} target="_blank" rel="noopener noreferrer" className="button button--sm button--secondary" style={{ padding: '0.3rem 0.55rem', fontSize: '0.78rem' }}>
+                            GitHub
+                          </a>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
                 </div>
               </div>
 

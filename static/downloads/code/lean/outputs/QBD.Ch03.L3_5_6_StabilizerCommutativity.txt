@@ -1,0 +1,5 @@
+'QBD.Ch03.stabilizer_commutativity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBD.Ch03.occupancy_basis_eigenvector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBD.Ch03.hard_projections_idempotent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBD.Ch03.stabilizer_group_closure' does not depend on any axioms
+'QBD.Ch03.extract_syndrome_homomorphism' does not depend on any axioms

@@ -1,0 +1,5 @@
+'QBDMathlib.Ch01.shannon_bits_nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch01.shannon_bits_support_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch01.self_loop_shannon_entropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch01.shannon_bits_chain_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch01.shannon_bits_subadditive' depends on axioms: [propext, Classical.choice, Quot.sound]

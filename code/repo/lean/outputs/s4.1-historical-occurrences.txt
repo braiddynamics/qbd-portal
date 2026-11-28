@@ -1,2 +1,0 @@
-'QBD.CreationHistory.support_inclusion' does not depend on any axioms
-'QBD.CreationHistory.different_birth_distinct' does not depend on any axioms

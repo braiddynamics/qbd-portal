@@ -1,0 +1,5 @@
+'QBDMathlib.Ch03.autScore_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch03.orbitEntropy_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch03.structuralOptimalityScore_endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch03.structuralOptimalityScore_sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch03.structuralOptimalityScore_monotonicity' depends on axioms: [propext, Classical.choice, Quot.sound]

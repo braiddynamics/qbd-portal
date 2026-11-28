@@ -1,0 +1,4 @@
+'QBD.Ch04.active_comparisons_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBD.Ch04.new_height_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBD.Ch04.evolution_height_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBD.Ch04.bounded_shift_representative' depends on axioms: [propext, Quot.sound]

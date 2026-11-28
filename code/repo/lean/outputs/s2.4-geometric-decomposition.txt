@@ -1,3 +1,0 @@
-'lexicographic_relation_wf' does not depend on any axioms
-'lexicographic_descent_admissible' does not depend on any axioms
-'puc_precludes_alternative_intermediate' does not depend on any axioms

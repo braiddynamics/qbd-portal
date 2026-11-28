@@ -1,0 +1,4 @@
+'QBD.Ch03.stabilizer_isomorphism' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBD.Ch03.extension_preserves_linear_combination' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBD.Ch03.extension_preserves_finite_inner_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBD.Ch03.codespace_exactly_common_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]

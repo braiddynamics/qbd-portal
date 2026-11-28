@@ -2487,7 +2487,7 @@ The **Chiral Invariant**, denoted $\chi$, is defined strictly as a topological q
 :::info[**Definition of Handedness through Temporal Directionality**]
 :::
 
-The **Chiral Invariant** <Ref id="8.4.1" label="§8.4.1" /> connects the direction of time to the handedness of particles. In a static knot, left and right are arbitrary conventions; one could flip the image and the physics would look the same. However, in a causal graph, the flow of timestamps provides an absolute reference frame that breaks this symmetry. This inherent directionality resonates with <Cite id="A.46" label="(Lamport, 1978)" /> theory of logical clocks, where the ordering of events is primary. In QBD, this ordering doesn't just sequence events; it determines the geometric orientation of interactions, distinguishing "forward" twists from "backward" ones.
+The **Chiral Invariant** <Ref id="8.4.1" label="§8.4.1" /> connects the direction of time to the handedness of particles. In a static knot, left and right are arbitrary conventions; one could flip the image and the physics would look the same. However, in a causal graph, the flow of timestamps provides an absolute reference frame that breaks this symmetry. This inherent directionality resonates with <Cite id="A.60" label="(Lamport, 1978)" /> theory of logical clocks, where the ordering of events is primary. In QBD, this ordering doesn't just sequence events; it determines the geometric orientation of interactions, distinguishing "forward" twists from "backward" ones.
 
 Defining chirality based on the timestamp difference of the crossing strands links geometry to causality. A left-handed crossing is defined as one where the over-crossing strand is causally earlier than the under-crossing one. This is a structural property, not just a label. The **Chiral Invariant** <Ref id="8.4.1" label="§8.4.1" /> allows the physics to distinguish between a process and its mirror image, providing the necessary hook for Parity Violation. The universe is not mirror-symmetric because the arrow of time breaks the symmetry between forward and backward crossing orders. The geometry of the weak force is literally shaped by the flow of time.
 
@@ -4538,7 +4538,7 @@ Across the $1{,}000$ seeded density draws, the mean Yukawa couplings scale inver
 :::info[**Explanation of Yukawa Couplings via Supply-Demand Ratios**]
 :::
 
-The "Flavor Problem", why fermion masses span 6 orders of magnitude, is solved here by the **topological Yukawa identity** <Ref id="8.7.5" label="§8.7.5" />. The coupling $y_f$ is defined as the ratio of "Demand" (the particle's complexity) to "Supply" (the vacuum's density). This ratio-based coupling mirrors the resource allocation models found in network theory, where the cost of a connection is proportional to the traffic it must support, a concept explored in the context of random graphs by <Cite id="A.14" label="(Bollobás, 2001)" />.
+The "Flavor Problem", why fermion masses span 6 orders of magnitude, is solved here by the **topological Yukawa identity** <Ref id="8.7.5" label="§8.7.5" />. The coupling $y_f$ is defined as the ratio of "Demand" (the particle's complexity) to "Supply" (the vacuum's density). This ratio-based coupling mirrors the resource allocation models found in network theory, where the cost of a connection is proportional to the traffic it must support, a concept explored in the context of random graphs by <Cite id="A.17" label="(Bollobás, 2001)" />.
 
 * **Light particles (such as the electron):** Minimal topological complexity ($N \sim 1$) means demand is easily met by local vacuum cycles, yielding a tiny Yukawa coupling $y_f$.
 * **Heavy particles (such as the top quark):** Massive complexity ($N \sim 10^6$ from quadratic torsion) creates huge demand, forcing a large coupling $y_f \approx 1$.
@@ -4839,7 +4839,7 @@ An effective scalar doublet and local reservoir calibration give the weak-boson 
 \newpage
 # References
 
-### 14. **Bollobás, B. (2001).** {#A.14}
+### 17. **Bollobás, B. (2001).** {#A.17}
 **"Random Graphs (2nd ed.)"**
     * **Link:** [https://doi.org/10.1017/CBO9780511814068](https://doi.org/10.1017/CBO9780511814068)
 
@@ -4852,7 +4852,7 @@ This reference is integral to the random graph audits conducted in Chapter 5. To
 
 ---
 
-### 38. **Jacobson, T. (1995).** {#A.38}
+### 50. **Jacobson, T. (1995).** {#A.50}
 **"Thermodynamics of Spacetime: The Einstein Equation of State"**
     * **Link:** [https://arxiv.org/abs/gr-qc/9504004](https://arxiv.org/abs/gr-qc/9504004)
 
@@ -4865,7 +4865,7 @@ Jacobson's emergent gravity derivation is a key physical pillar for the geometro
 
 ---
 
-### 42. **Jones, V. F. R. (1985).** {#A.42}
+### 54. **Jones, V. F. R. (1985).** {#A.54}
 **"A polynomial invariant for knots via a von Neumann algebra"**
     * **Link:** [https://www.ams.org/bull/1985-12-01/S0273-0979-1985-15304-2/](https://www.ams.org/bull/1985-12-01/S0273-0979-1985-15304-2/)
 
@@ -4878,7 +4878,7 @@ The Jones polynomial is the direct topological invariant used to protect the par
 
 ---
 
-### 44. **Kitaev, A. Y. (2003).** {#A.44}
+### 56. **Kitaev, A. Y. (2003).** {#A.56}
 **"Fault-tolerant quantum computation by anyons"**
     * **Link:** [https://arxiv.org/abs/quant-ph/9707021](https://arxiv.org/abs/quant-ph/9707021)
 
@@ -4891,7 +4891,7 @@ Kitaev's toric code is the foremost conceptual model for the stabilizer-protecte
 
 ---
 
-### 46. **Lamport, L. (1978).** {#A.46}
+### 60. **Lamport, L. (1978).** {#A.60}
 **"Time, clocks, and the ordering of events in a distributed system"**
     * **Link:** [https://doi.org/10.1145/359545.359563](https://doi.org/10.1145/359545.359563)
 
@@ -4904,7 +4904,7 @@ Lamport's logical clock formalism is the starting point for the dual-time archit
 
 ---
 
-### 47. **Landauer, R. (1991).** {#A.47}
+### 62. **Landauer, R. (1991).** {#A.62}
 **"Information is Physical"**
     * **Link:** [https://doi.org/10.1063/1.881299](https://doi.org/10.1063/1.881299)
 
@@ -4917,7 +4917,7 @@ This physical principle is foundational for the dynamical rewrite engine formula
 
 ---
 
-### 50. **Maldacena, J. M. (1998).** {#A.50}
+### 70. **Maldacena, J. M. (1998).** {#A.70}
 **"The Large N Limit of Superconformal Field Theories and Supergravity"**
     * **Link:** [https://arxiv.org/abs/hep-th/9711200](https://arxiv.org/abs/hep-th/9711200)
 
@@ -4930,7 +4930,7 @@ This seminal duality provides the central conceptual paradigm for the holographi
 
 ---
 
-### 80. **Wilson, K. G. (1975).** {#A.80}
+### 113. **Wilson, K. G. (1975).** {#A.113}
 **"The renormalization group: Critical phenomena and the Kondo problem"**
     * **Link:** [https://journals.aps.org/rmp/abstract/10.1103/RevModPhys.47.773](https://journals.aps.org/rmp/abstract/10.1103/RevModPhys.47.773)
 

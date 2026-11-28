@@ -1,4 +1,0 @@
-'drift_poly_factorization' does not depend on any axioms
-'extinction_basin_negative' does not depend on any axioms
-'gradient_dominance_implies_stability' does not depend on any axioms
-'perturbation_restoration_velocity' does not depend on any axioms

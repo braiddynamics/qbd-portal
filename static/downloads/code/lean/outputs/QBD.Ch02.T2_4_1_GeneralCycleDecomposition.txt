@@ -1,0 +1,4 @@
+'QBD.Ch02.general_cycle_decomposition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBD.Ch02.pruning_preserves_chorded_perimeter_axiom1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBD.Ch02.unguarded_four_cycle_reciprocity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBD.Ch02.unguarded_four_cycle_terminal_reciprocity' depends on axioms: [propext, Classical.choice, Quot.sound]

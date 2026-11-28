@@ -1,0 +1,5 @@
+'QBD.Ch02.new_mediated_witness_ends_at_target' depends on axioms: [propext, Quot.sound]
+'QBD.Ch02.target_diagonal_equivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBD.Ch02.pre_deletion_target_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBD.Ch02.two_old_sinks_acyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBD.Ch02.sequential_diamond_acyclic' depends on axioms: [propext, Classical.choice, Quot.sound]

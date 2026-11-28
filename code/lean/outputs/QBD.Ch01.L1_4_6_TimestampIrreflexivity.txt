@@ -1,0 +1,4 @@
+'QBD.Ch01.no_stable_incoming_self_loop_timestamp' does not depend on any axioms
+'QBD.Ch01.no_post_insertion_solution' depends on axioms: [propext]
+'QBD.Ch01.re_eval_iterate_formula' does not depend on any axioms
+'QBD.Ch01.dependency_irreflexive' does not depend on any axioms

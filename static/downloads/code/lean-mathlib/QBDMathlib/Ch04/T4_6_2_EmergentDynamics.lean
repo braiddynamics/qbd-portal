@@ -1,0 +1,34 @@
+import QBDMathlib.Ch04.L4_6_3_EuclideanTransitionMeasure
+import QBDMathlib.Ch04.L4_6_4_ThermodynamicArrow
+import QBDMathlib.Ch04.L4_6_5_ConditionalTriangleDrift
+import QBDMathlib.Ch04.FrozenTickKernel
+import QBD.Ch04.L4_6_6_ExactUnpumpedQuiescence
+import QBD.Ch04.L4_6_7_FiniteHorizonHeightBound
+import QBD.Ch04.L4_6_8_CommonHeightShiftEquivariance
+
+open QBD QBD.Ch01 QBD.Ch02 QBD.Ch03 QBD.Ch04
+
+namespace QBDMathlib.Ch04
+
+theorem emergent_dynamics {X Y Ω : Type*} [Fintype X] [Fintype Y] [Fintype Ω] [DecidableEq Y]
+    (realize : Ω → Y) (law : FiniteLaw Ω) (p q : FiniteLaw X) (K : X → FiniteLaw Y)
+    (support : ∀ x, 0 < p.weight x → 0 < q.weight x) :
+    (∑ y, pushWeight realize law.weight y = 1) ∧
+    shannonEntropy p.weight ≤ shannonEntropy (fun xy : X × Y => p.weight xy.1 * (K xy.1).weight xy.2) ∧
+    finiteKL (rowStep p.weight (fun x => (K x).weight))
+      (rowStep q.weight (fun x => (K x).weight)) ≤ finiteKL p.weight q.weight :=
+  ⟨pushforward_normalized realize law, trajectory_entropy_monotone p K,
+    finite_kl_data_processing p q K support⟩
+
+theorem emergent_dynamics_scheduler {N : ℕ} (G G' : TimestampedGraph (Fin N))
+    {c : Int} (shift : CommonHeightShift G G' c) (A D : Edge (Fin N) → Prop)
+    (incoming : ∀ e, retainedAdditions A e → ∃ x, G.edges (x, e.1))
+    (M : ℕ) (bound : ∀ e, G.edges e → G.H e ≤ M) :
+    CommonHeightShift (evolutionOperator G A D) (evolutionOperator G' A D) c ∧
+    (∀ e, (evolutionOperator G A D).H e ≤ M + 1) :=
+  ⟨evolution_height_shift shift A D incoming, evolution_height_bound G A D M bound⟩
+
+end QBDMathlib.Ch04
+
+#print axioms QBDMathlib.Ch04.emergent_dynamics
+#print axioms QBDMathlib.Ch04.emergent_dynamics_scheduler

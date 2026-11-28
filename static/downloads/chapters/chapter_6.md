@@ -84,7 +84,7 @@ A localized subgraph $\xi \subset G$ exhibits **Local Reducibility** if there ex
 :::info[**Structural Instability of Trivial Knots driven by Vacuum Fluctuations**]
 :::
 
-The formal definition of local reducibility establishes a direct correspondence between topological triviality and thermodynamic instability. In the context of the Causal Graph, a structure lacking a fundamental topological lock, such as a non-trivial knot invariant, presents no barrier to the vacuum's inherent drive toward simplification. This vulnerability is akin to the decay of unstable states in quantum systems, where the absence of a selection rule (conservation law) permits rapid transition to a lower energy configuration. The ambient thermal noise, manifested as the stochastic application of the rewrite rule $\mathcal{R}$, continuously explores the local phase space of the graph, similar to the thermal agitation modeled in <Cite id="A.75" label="(van Kampen, 1992)" /> for chemical reactions.
+The formal definition of local reducibility establishes a direct correspondence between topological triviality and thermodynamic instability. In the context of the Causal Graph, a structure lacking a fundamental topological lock, such as a non-trivial knot invariant, presents no barrier to the vacuum's inherent drive toward simplification. This vulnerability is akin to the decay of unstable states in quantum systems, where the absence of a selection rule (conservation law) permits rapid transition to a lower energy configuration. The ambient thermal noise, manifested as the stochastic application of the rewrite rule $\mathcal{R}$, continuously explores the local phase space of the graph, similar to the thermal agitation modeled in <Cite id="A.106" label="(van Kampen, 1992)" /> for chemical reactions.
 
 If a subgraph admits a sequence of local operations that reduces its complexity without requiring a coordinated global rearrangement, the system inevitably traverses this path due to the overwhelming statistical weight of the vacuum state. One may conceptualize this vulnerability through the mechanics of a "slip-knot." While a slip-knot may momentarily appear complex and localized, it lacks the essential entanglement required to resist deformation. A series of uncoordinated local perturbations, analogous to the random fluctuations of the rewrite rule, suffices to unravel the structure completely. The condition of reducibility implies that the transformation from the excited state to the vacuum state proceeds monotonically downward in the complexity landscape. No energy barrier or "activation energy" exists to halt the dissolution. Consequently, any topological fluctuation that fails to achieve a prime, irreducible configuration functions merely as a transient resonance; the vacuum "digests" these trivial excitations, returning the local geometry to the sparse equilibrium of the background. Persistence, therefore, demands an architecture that local operations cannot dismantle.
 
@@ -492,11 +492,11 @@ All five arms satisfy their tested predicates. Type II digon and double-path fra
 :::note[**Lean 4 Encoding of Legality-Indexed Elementary Tasks via Dependent Task Space and Reidemeister Realization**]
 :::
 
-Type-theoretic certification of the local task guards, braid identities, and deletion complexity (**Reducibility of Trivial Topologies** <Ref id="6.1.3.1" label="§6.1.3.1" />) (**Elementary Task Space** <Ref id="1.5.1" label="§1.5.1" />) proceeds via the following verification strategy:
+Type-theoretic certification of the local task guards, braid identities, and deletion complexity in **Reducibility of Trivial Topologies** <Ref id="6.1.3.1" label="§6.1.3.1" /> proceeds via the following verification strategy:
 
-1.  **Algebraic Braid Group and Graph Fragment Encoding:** The inductive types `BraidGen` and `BraidEquiv` formalize the Artin braid group $B_3$ modulo Yang-Baxter/Reidemeister III relations, while `LegalDel` and `LegalAdd` encode dependent elementary task guards over finite graph fragments.
-2.  **Topological Realization and Invariance Theorems:** The realization map `reid_to_braid` lifts Reidemeister generators into braid words, with theorems `typeI_is_trivial_braid` and `typeIII_realizes_braid_relation` formally certifying braid group equivalence to the Artin exchange $\sigma_1\sigma_2\sigma_1 \sim \sigma_2\sigma_1\sigma_2$.
-3.  **Strict Complexity Descent under Deletion:** List induction in `del_decreases_complexity` proves that deleting a present edge strictly decreases the encoded edge count.
+1.  **Model:** Inductive three-strand Artin braid words modulo the Yang-Baxter relation, Reidemeister generator maps, and legality-indexed edge addition and deletion guards over finite graph fragments model local moves of **Elementary Task Space** <Ref id="1.5.1" label="§1.5.1" />.
+2.  **Certified Claims:** The module certifies triviality of Type I moves, realization of the Artin braid exchange $\sigma_1\sigma_2\sigma_1 \sim \sigma_2\sigma_1\sigma_2$ under Type III moves, and strict decrease of encoded edge-list complexity under certified edge deletion for **Reducibility of Trivial Topologies** <Ref id="6.1.3.1" label="§6.1.3.1" />.
+3.  **Scope Boundary:** The addition guard checks distinct endpoints and edge freshness locally. Lifting a full diagram word into a PUC-compliant graph trajectory requires graph-side certificates at each intermediate step that lie outside this local module.
 
 ```lean
 -- ============================================================================
@@ -651,10 +651,16 @@ theorem del_decreases_complexity
         have ih' : (applyDel tl e).length < tl.length := by
           simpa [complexity] using ih htl
         simp [heq, Nat.succ_lt_succ ih']
+
+#print axioms artin_braid_relation
+#print axioms typeI_is_trivial_braid
+#print axioms typeIII_realizes_braid_relation
+#print axioms del_decreases_complexity
 ```
 
 **Verification Summary:**
-The Lean module checks the Type I and Type III braid-word identities in the declared equivalence relation and the strict decrease of the edge-list length for a certified deletion. Its addition guard checks distinct endpoints and edge freshness. A PUC-compliant lift of a diagram word requires graph-side certificates for each intermediate task. The validated local results supply inputs to such a construction.
+
+The machine-checked proofs confirm the Type I and Type III braid-word identities in the declared equivalence relation and strict decrease of edge-list length under every certified deletion. Local addition guards verify distinct endpoints and edge freshness, while lifting a full diagram word into a PUC-compliant graph trajectory requires intermediate graph-side certificates outside this module. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the local algebraic and complexity claims of **Reducibility of Trivial Topologies** <Ref id="6.1.3.1" label="§6.1.3.1" />.
 
 ### 6.1.3.4 Commentary: Thermodynamic Simplification {#6.1.3.4}
 
@@ -1050,7 +1056,7 @@ Q.E.D.
 :::info[**Preservation of global structure via protected local dynamics**]
 :::
 
-Sector separation is exact for the protected family (**Topological Barrier** <Ref id="6.1.5" label="§6.1.5" />). The relevant invariant is a global property of a closed embedded knot or link. For example, two disjoint closed components preserve their Gauss linking number throughout an intersection-free deformation. A diagrammatic writhe is sensitive to a Type I move, so a writhe-based argument needs a specified framing or a restricted move family that preserves the chosen quantity. This use of global observables accords with the treatment of knot invariants in <Cite id="A.81" label="(Witten, 1989)" />.
+Sector separation is exact for the protected family (**Topological Barrier** <Ref id="6.1.5" label="§6.1.5" />). The relevant invariant is a global property of a closed embedded knot or link. For example, two disjoint closed components preserve their Gauss linking number throughout an intersection-free deformation. A diagrammatic writhe is sensitive to a Type I move, so a writhe-based argument needs a specified framing or a restricted move family that preserves the chosen quantity. This use of global observables accords with the treatment of knot invariants in <Cite id="A.114" label="(Witten, 1989)" />.
 
 A topology-changing graph path requires a separate admission argument. The exact edge balance applies to a supplied legal sequence (**Reducibility of Trivial Topologies** <Ref id="6.1.3" label="§6.1.3" />). The path bound here also starts from a supplied sequence and quantifies the probability of its prescribed steps. Turning it into a decay-rate estimate would require control of the number and weights of competing paths, as well as a microscopic estimate of the accumulated cost for each.
 
@@ -1420,7 +1426,7 @@ Q.E.D.
 
 The **Exclusion of Single-Ribbon (n=1)** <Ref id="6.2.4" label="§6.2.4" /> separates the absence of inter-strand braiding from the dynamics of framing. The worked cost model assigns two supporting cycles to the first twist and then charges a linear marginal cost for each further twist. The cost therefore decreases when the count decreases. A Type II move lowers the number of marked crossings by cancelling a pair of opposite signs while leaving their net signed contribution unchanged.
 
-For a single ribbon with residual signed twist, the relaxation channel must include an admitted boundary release or another explicitly registered change of framing. In the graph model, such a path must also pass the elementary task legality checks at every step. The contrast with an inter-strand braid is the absence of a mutual braid obstruction, while fixed-boundary framing can still obstruct the proposed release. The same distinction between local errors and protected braid data motivates the comparison with <Cite id="A.44" label="(Kitaev, 2003)" />.
+For a single ribbon with residual signed twist, the relaxation channel must include an admitted boundary release or another explicitly registered change of framing. In the graph model, such a path must also pass the elementary task legality checks at every step. The contrast with an inter-strand braid is the absence of a mutual braid obstruction, while fixed-boundary framing can still obstruct the proposed release. The same distinction between local errors and protected braid data motivates the comparison with <Cite id="A.56" label="(Kitaev, 2003)" />.
 
 ### 6.2.4.3 Diagram: Decay of Single Ribbon {#6.2.4.3}
 
@@ -2862,7 +2868,7 @@ Within Quantum Braid Dynamics, this algebraic mapping is pivotal for formalizing
 
 ---
 
-### 42. **Jones, V. F. R. (1985).** {#A.42}
+### 54. **Jones, V. F. R. (1985).** {#A.54}
 **"A polynomial invariant for knots via a von Neumann algebra"**
     * **Link:** [https://www.ams.org/bull/1985-12-01/S0273-0979-1985-15304-2/](https://www.ams.org/bull/1985-12-01/S0273-0979-1985-15304-2/)
 
@@ -2875,7 +2881,7 @@ The Jones polynomial is the direct topological invariant used to protect the par
 
 ---
 
-### 44. **Kitaev, A. Y. (2003).** {#A.44}
+### 56. **Kitaev, A. Y. (2003).** {#A.56}
 **"Fault-tolerant quantum computation by anyons"**
     * **Link:** [https://arxiv.org/abs/quant-ph/9707021](https://arxiv.org/abs/quant-ph/9707021)
 
@@ -2888,7 +2894,7 @@ Kitaev's toric code is the foremost conceptual model for the stabilizer-protecte
 
 ---
 
-### 75. **van Kampen, N. G. (1992).** {#A.75}
+### 106. **van Kampen, N. G. (1992).** {#A.106}
 **"Stochastic Processes in Physics and Chemistry (2nd ed.)"**
 - *North-Holland*
     * **Link:** [https://books.google.com/books?id=N6II-6HlPxEC](https://books.google.com/books?id=N6II-6HlPxEC)
@@ -2902,7 +2908,7 @@ This textbook is the direct reference for the stochastic master equations formul
 
 ---
 
-### 81. **Witten, E. (1989).** {#A.81}
+### 114. **Witten, E. (1989).** {#A.114}
 **"Quantum Field Theory and the Jones Polynomial"**
     * **Link:** [https://projecteuclid.org/journals/communications-in-mathematical-physics/volume-121/issue-3/Quantum-field-theory-and-the-Jones-polynomial/cmp/1104178138.full](https://projecteuclid.org/journals/communications-in-mathematical-physics/volume-121/issue-3/Quantum-field-theory-and-the-Jones-polynomial/cmp/1104178138.full)
 

@@ -1,0 +1,3 @@
+'QBD.Ch01.chain_height_strict_mono' depends on axioms: [propext]
+'QBD.Ch01.chain_height_endpoint_bound' depends on axioms: [propext]
+'QBD.Ch01.dplus_height_strict_increase' does not depend on any axioms

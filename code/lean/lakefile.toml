@@ -1,0 +1,6 @@
+name = "qbd"
+version = "0.1.0"
+defaultTargets = ["QBD"]
+
+[[lean_lib]]
+name = "QBD"

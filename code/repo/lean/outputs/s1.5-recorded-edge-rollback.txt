@@ -1,2 +1,0 @@
-'del_then_recorded_add_pointwise' does not depend on any axioms
-'add_then_del_pointwise' does not depend on any axioms
