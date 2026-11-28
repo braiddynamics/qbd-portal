@@ -1,0 +1,116 @@
+code/lean — lake build exit code 0
+Build completed successfully (336 jobs).
+code/lean-mathlib — lake build exit code 0
+Build completed successfully (7531 jobs).
+
+Chapter 1 source scan
+0 matches for sorry, admit, or custom axiom declarations across both Chapter 1 source trees.
+All 8 changed Lean files end with 1–5 #print axioms commands.
+
+Lean signatures and #print axioms output for all 24 new theorems
+The 20 public theorems and four private helpers use only propext, Classical.choice, and Quot.sound.
+
+[QBD.Ch01.L1_3_6_BackwardAccumulation]
+QBD.Ch01.edgeCount_update {N : Nat} (G : FinDiGraph N) (u v : Fin N) (different : u ≠ v) (value : Bool) :
+  edgeCount (offDiagonalAdjacency (updateAt G (u, v) value)) + (G (u, v)).toNat =
+    edgeCount (offDiagonalAdjacency G) + value.toNat
+'_private._stdin.0.QBD.Ch01.edgeCount_update' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBD.Ch01.edgeCount_addAdjacency {N : Nat} (G : FinDiGraph N) (u v : Fin N) (different : u ≠ v)
+  (absent : G (u, v) = false) :
+  edgeCount (offDiagonalAdjacency (addAdjacency u v G)) = edgeCount (offDiagonalAdjacency G) + 1
+'QBD.Ch01.edgeCount_addAdjacency' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBD.Ch01.edgeCount_delAdjacency {N : Nat} (G : FinDiGraph N) (u v : Fin N) (different : u ≠ v)
+  (present : G (u, v) = true) :
+  edgeCount (offDiagonalAdjacency (delAdjacency u v G)) + 1 = edgeCount (offDiagonalAdjacency G)
+'QBD.Ch01.edgeCount_delAdjacency' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBD.Ch01.SubstrateTrajectory.state_valid {N : Nat} (traj : SubstrateTrajectory N) (t : Nat) : (traj.state t).Valid
+'QBD.Ch01.SubstrateTrajectory.state_valid' depends on axioms: [propext, Quot.sound]
+QBD.Ch01.nodup_of_key_nodup {α β : Type} (key : α → β) {xs : List α} (unique : (List.map key xs).Nodup) : xs.Nodup
+'_private._stdin.0.QBD.Ch01.nodup_of_key_nodup' depends on axioms: [propext, Quot.sound]
+QBD.Ch01.SubstrateTrajectory.increment_spec {N : Nat} (traj : SubstrateTrajectory N) {t : Nat}
+  {ω : CreationOccurrence N} (member : ω ∈ traj.toTemporalEditHistory.ledger.increments t) :
+  ω.birth = (traj.state t).tick + 1 ∧ ω.height = newCreationHeight (traj.state t).snapshot ω.edge.fst
+'QBD.Ch01.SubstrateTrajectory.increment_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBD.Ch01.substrate_observation_active_tick_bound {N : Nat} (traj : SubstrateTrajectory N) {a b B : Nat}
+  (ordered : a ≤ b) (observationSize : (traj.state b).ledger.length = B) :
+  activeTickCount traj.toTemporalEditHistory a b ≤ N * (N - 1) / 2 + 2 * B
+'QBD.Ch01.substrate_observation_active_tick_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[QBD.Ch01.T1_3_4_TemporalFinitude]
+QBD.Ch01.temporal_finitude_complete {N : Nat} (traj : SubstrateTrajectory N) (M : Nat) : TemporalFinitudeComplete traj M
+'QBD.Ch01.temporal_finitude_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[QBD.Ch01.L1_4_6_TimestampIrreflexivity]
+QBD.Ch01.no_stable_self_loop_in_timestamped_graph {N : Nat} (G : TimestampedGraph (AbstractEvent N))
+  (v : AbstractEvent N) (present : G.E Bool (v, v) = true) : G.H Bool (v, v) ≠ newCreationHeight G v
+'QBD.Ch01.no_stable_self_loop_in_timestamped_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBD.Ch01.birth_rules_dependency_irreflexive.{u} {Ω : Type u} {birth : Ω → Nat} {D : Ω → Ω → Prop} {h : Ω → Nat}
+  (birthRules : CausalBirthRules birth D) (source : SourceMaximumHeight birth D h) (ω : Ω) : ¬Reachable D ω ω
+'QBD.Ch01.birth_rules_dependency_irreflexive' does not depend on any axioms
+
+[QBD.Ch01.T1_4_5_HistoryMonotonicity]
+QBD.Ch01.substrate_causal_birth_rules {N : Nat} (traj : SubstrateTrajectory N) (observation : Nat) :
+  CausalBirthRules (fun ω => ω.val.birth) fun ω η => SubstrateDep traj observation ω.val η.val
+'QBD.Ch01.substrate_causal_birth_rules' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBD.Ch01.positive_birth_has_increment {N : Nat} (traj : SubstrateTrajectory N) (fromZero : traj.initial.tick = 0)
+  {ω : CreationOccurrence N} (positive : 0 < ω.birth) {observation : Nat}
+  (member : ω ∈ (traj.state observation).ledger) :
+  ∃ t, t < observation ∧ ω ∈ traj.toTemporalEditHistory.ledger.increments t
+'_private._stdin.0.QBD.Ch01.positive_birth_has_increment' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBD.Ch01.substrate_source_maximum_height {N : Nat} (traj : SubstrateTrajectory N) (fromZero : traj.initial.tick = 0)
+  (observation : Nat) :
+  SourceMaximumHeight (fun ω => ω.val.birth) (fun ω η => SubstrateDep traj observation ω.val η.val) fun ω =>
+    ω.val.height
+'QBD.Ch01.substrate_source_maximum_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBD.Ch01.substrate_history_monotonicity {N : Nat} (traj : SubstrateTrajectory N) (fromZero : traj.initial.tick = 0)
+  (observation : Nat) :
+  HistoryMonotonicity (fun ω => ω.val.birth) (fun ω η => SubstrateDep traj observation ω.val η.val) fun ω =>
+    ω.val.height
+'QBD.Ch01.substrate_history_monotonicity' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[QBD.Ch01.L1_5_5_RelationalVertexEmergence]
+QBD.Ch01.dynamic_edit_preserves_carrier.{u} {G : DynamicCausalGraph} (edit : DynamicEdit G) :
+  edit.apply.V = G.V ∧
+    ∀ (x : G.V), x ≠ edit.endpoints.fst → x ≠ edit.endpoints.snd → (edit.apply.Incident x ↔ G.Incident x)
+'QBD.Ch01.dynamic_edit_preserves_carrier' depends on axioms: [propext, Quot.sound]
+QBD.Ch01.dynamic_trace_preserves_carrier.{u} {G : DynamicCausalGraph} (trace : DynamicTrace G) :
+  trace.apply.V = G.V ∧ ∀ (x : G.V), ¬trace.Touches x → (trace.apply.Incident x ↔ G.Incident x)
+'QBD.Ch01.dynamic_trace_preserves_carrier' depends on axioms: [propext, Quot.sound]
+
+[QBD.Ch01.L1_5_6_ReversibilityOfPrimitives]
+QBD.Ch01.deletionWitness_valid : deletionWitness.Valid
+'_private._stdin.0.QBD.Ch01.deletionWitness_valid' depends on axioms: [propext]
+QBD.Ch01.unrecorded_del_then_add_alters_height :
+  ∃ G u v,
+    G.Valid ∧
+      ∃ remove restore,
+        have G' := edgeAdditionTask (edgeDeletionTask G u v remove) u v restore;
+        G'.snapshot.H Bool (u, v) ≠ G.snapshot.H Bool (u, v) ∧ G'.snapshot ≠ G.snapshot
+'QBD.Ch01.unrecorded_del_then_add_alters_height' depends on axioms: [propext]
+QBD.Ch01.substrate_add_del_irreversible {N : Nat} (G : CausalGraphSubstrate N) (u v : Fin N)
+  (add : (VacuumTask.add u v).Legal (G.snapshot.E Bool))
+  (remove : (VacuumTask.del u v).Legal ((edgeAdditionTask G u v add).snapshot.E Bool)) :
+  have G' := edgeDeletionTask (edgeAdditionTask G u v add) u v remove;
+  G'.tick = G.tick + 2 ∧
+    G'.ledger.length = G.ledger.length + 1 ∧ G' ≠ G ∧ (G.snapshot.H Bool (u, v) = 0 → G'.snapshot = G.snapshot)
+'QBD.Ch01.substrate_add_del_irreversible' depends on axioms: [propext, Quot.sound]
+
+[QBDMathlib.Ch01.L1_3_8_SupertaskImpossibility]
+QBDMathlib.Ch01.real_supertask_duration_sum {A B τ : ℝ} {m : ℕ} (observation : A ≤ B)
+  (steps : RealOrderedStepIntervals A B τ m) : ↑m * τ ≤ B - A
+'QBDMathlib.Ch01.real_supertask_duration_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch01.real_supertask_step_bound {A B τ : ℝ} {m : ℕ} (observation : A ≤ B) (positive : 0 < τ)
+  (steps : RealOrderedStepIntervals A B τ m) : m ≤ ⌊(B - A) / τ⌋₊
+'QBDMathlib.Ch01.real_supertask_step_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch01.real_supertask_impossibility {A B τ : ℝ} (observation : A ≤ B) (positive : 0 < τ) :
+  ∀ (a : RealOrderedStepIntervals A B τ (⌊(B - A) / τ⌋₊ + 1)), False
+'QBDMathlib.Ch01.real_supertask_impossibility' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch01.no_infinite_real_supertask {A B τ : ℝ} (positive : 0 < τ) :
+  ¬∃ start finish,
+      A ≤ start 0 ∧
+        (∀ (n : ℕ), start n + τ ≤ finish n) ∧ (∀ (n : ℕ), finish n ≤ start (n + 1)) ∧ ∀ (n : ℕ), finish n ≤ B
+'QBDMathlib.Ch01.no_infinite_real_supertask' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch01.emergent_time_path_step_bound.{u_1} {V : Type u_1} {a b : V} {A B τ : ℝ} (G : QBD.TimestampedGraph V)
+  (f : ℕ → List ℕ → ℝ) (p : QBD.Ch01.DirectedPath G.toDiGraph a b) (duration : ∀ (n : ℕ) (hs : List ℕ), ↑n * τ ≤ f n hs)
+  (positive : 0 < τ) (within : QBD.Ch01.emergentPhysicalTime G f p ≤ B - A) : QBD.Walk.length p ≤ ⌊(B - A) / τ⌋₊
+'QBDMathlib.Ch01.emergent_time_path_step_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

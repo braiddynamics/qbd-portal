@@ -1,4 +1,0 @@
-'artin_braid_relation' does not depend on any axioms
-'typeI_is_trivial_braid' does not depend on any axioms
-'typeIII_realizes_braid_relation' does not depend on any axioms
-'del_decreases_complexity' depends on axioms: [propext]

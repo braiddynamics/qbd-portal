@@ -45,7 +45,37 @@ theorem grim_reaper_unsatisfiable : ¬ ∃ acts : Nat → Bool, GrimReaperConsis
   rw [none 0] at forced
   contradiction
 
+/-- Capacity, recurrence and duration bounds for a concrete legal substrate trajectory. -/
+structure TemporalFinitudeComplete {N : Nat} (traj : SubstrateTrajectory N) (M : Nat) : Prop where
+  substrate_capacity : ∀ Δ a b T : Nat,
+    (∀ t, t < T → ∀ w, d_in (traj.state t).snapshot.E w ≤ Δ ∧
+      d_out (traj.state t).snapshot.E w ≤ Δ) →
+    (∀ t, t < T → N ≤ a + b * t) →
+    tickSum (fun t => candidateChordCount (traj.state t).snapshot.E +
+      2 * directedTriangleCount (traj.state t).snapshot.E) T ≤
+      3 * Δ ^ 2 * (a * T + b * T * (T - 1) / 2)
+  active_ticks : ∀ {a b B : Nat}, a ≤ b → (traj.state b).ledger.length = B →
+    activeTickCount traj.toTemporalEditHistory a b ≤ N * (N - 1) / 2 + 2 * B
+  recurrence : ∀ observe : Fin (3 ^ (N * (N - 1) / 2) + 1) → Nat,
+    ∃ i j, i < j ∧ traj.toTemporalEditHistory.adjacency (observe i) =
+      traj.toTemporalEditHistory.adjacency (observe j)
+  supertask : ∀ {A B τ : Nat}, A ≤ B → 0 < τ →
+    OrderedStepIntervals A B τ ((B - A) / τ + 1) → False
+  histories : TemporalFinitude M
+
+theorem temporal_finitude_complete {N : Nat} (traj : SubstrateTrajectory N) (M : Nat) :
+    TemporalFinitudeComplete traj M where
+  substrate_capacity := graph_trial_exponent_horizon_bound (fun _ => N)
+    (fun t => (traj.state t).snapshot.E)
+  active_ticks := substrate_observation_active_tick_bound traj
+  recurrence := fun observe => finite_state_recurrence N
+    (fun k => traj.toTemporalEditHistory.adjacency (observe k))
+    (fun k => traj.toTemporalEditHistory.asymmetric (observe k))
+  supertask := supertask_impossibility
+  histories := temporal_finitude M
+
 end QBD.Ch01
 
 #print axioms QBD.Ch01.temporal_finitude
 #print axioms QBD.Ch01.grim_reaper_unsatisfiable
+#print axioms QBD.Ch01.temporal_finitude_complete

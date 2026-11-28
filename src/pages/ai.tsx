@@ -160,10 +160,6 @@ const LEAN_BUNDLES = [
 ];
 
 const LEAN_PROOFS = [
-  { name: 's6.1-task-reidemeister.lean',             url: '/downloads/code/repo/lean/s6.1-task-reidemeister.lean',             desc: 'Formalization of Reidemeister-like strand transformations on tripartite braids (Chapter 6).' },
-  { name: 's7.3-fixed-charge-uniqueness.lean',        url: '/downloads/code/repo/lean/s7.3-fixed-charge-uniqueness.lean',        desc: 'Proof of integer electric charge quantization and uniqueness under fixed topological twist invariants (Chapter 7).' },
-  { name: 's7.3-low-complexity-lepton-spectrum.lean', url: '/downloads/code/repo/lean/s7.3-low-complexity-lepton-spectrum.lean', desc: 'Minimal complexity bounds constraining the stable tripartite lepton mass spectrum (Chapter 7).' },
-  { name: 's7.3-permutation-fixed-writhe.lean',       url: '/downloads/code/repo/lean/s7.3-permutation-fixed-writhe.lean',       desc: 'Verification that cyclic strand permutations preserve topological writhe and flavor state invariants (Chapter 7).' },
   { name: 's9.2-penta-ribbon-closure.lean',           url: '/downloads/code/repo/lean/s9.2-penta-ribbon-closure.lean',           desc: 'Proof of penta-ribbon topological boundary closure, anomaly cancellation, and GUT representation embedding (Chapter 9).' },
   { name: 's13.2-field-equations.lean',              url: '/downloads/code/repo/lean/s13.2-field-equations.lean',              desc: 'Proof of Gorard 1D adjoint kernel obstruction, detailed balance zero divergence, and non-dissipative orbital stationarity (Chapter 13).' },
 ];
@@ -715,8 +711,8 @@ Machine-readable download catalogue:
         <h2 style={s.h2}>MONOGRAPH FORMAL LEAN 4 PROOFS</h2>
         <p style={{ fontSize: '0.85rem', marginBottom: '0.5rem' }}>
           Chapters 1–8 are formally verified in a modular Lean 4.36.0 library split into{' '}
-          <strong>QBD Core</strong> (166 zero-dependency modules) and <strong>QBDMathlib</strong> (126 Mathlib v4.36.0 modules),
-          plus 6 standalone verification suites in Chapters 6, 7, 9, and 13 — zero <code>sorry</code>, zero <code>admit</code>, standard axioms only.
+          <strong>QBD Core</strong> (166 zero-dependency modules) and <strong>QBDMathlib</strong> (127 Mathlib v4.36.0 modules),
+          plus 2 standalone verification suites in Chapters 9 and 13 — zero <code>sorry</code>, zero <code>admit</code>, standard axioms only.
           Individual module URLs and archived <code>#print axioms</code> reports are listed in{' '}
           <a href="https://braiddynamics.com/data/ai-downloads-info.json" style={s.a}>ai-downloads-info.json</a> and on{' '}
           <a href="https://braiddynamics.com/monograph/download" style={s.a}>/monograph/download</a>.

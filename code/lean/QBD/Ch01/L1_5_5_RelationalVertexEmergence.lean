@@ -238,7 +238,72 @@ theorem vacuum_trace_preserves_causality {N : Nat} (G : FinDiGraph N) (tasks : L
     · exact same.symm ▸ causal
     · exact ih (task.result G) (vacuum_task_preserves_causality G task causal legal.1) legal.2 S later
 
+/-- The vertex type belongs to the graph state, and can vary between initial states. -/
+structure DynamicCausalGraph where
+  V : Type u
+  decEq : DecidableEq V
+  edges : Edge V → Bool
+
+/-- Each primitive is indexed by the state whose vertices it edits. -/
+inductive DynamicEdit (G : DynamicCausalGraph.{u}) where
+  | add (source target : G.V)
+  | del (source target : G.V)
+
+def DynamicEdit.endpoints {G : DynamicCausalGraph.{u}} : DynamicEdit G → Edge G.V
+  | .add u v | .del u v => (u, v)
+
+def DynamicEdit.apply {G : DynamicCausalGraph.{u}} (edit : DynamicEdit G) : DynamicCausalGraph.{u} :=
+  letI := G.decEq
+  { G with edges := updateAt G.edges edit.endpoints (match edit with | .add .. => true | .del .. => false) }
+
+def DynamicCausalGraph.Incident (G : DynamicCausalGraph.{u}) (x : G.V) : Prop :=
+  ∃ y, G.edges (y, x) = true ∨ G.edges (x, y) = true
+
+/-- A primitive leaves incidence unchanged away from its two endpoints. -/
+theorem dynamic_edit_preserves_carrier {G : DynamicCausalGraph.{u}} (edit : DynamicEdit G) :
+    edit.apply.V = G.V ∧ ∀ x : G.V, x ≠ edit.endpoints.1 → x ≠ edit.endpoints.2 →
+      (edit.apply.Incident x ↔ G.Incident x) := by
+  refine ⟨rfl, ?_⟩
+  intro x notSource notTarget
+  have incoming (y : G.V) : (y, x) ≠ edit.endpoints :=
+    fun equal => notTarget (congrArg Prod.snd equal)
+  have outgoing (y : G.V) : (x, y) ≠ edit.endpoints :=
+    fun equal => notSource (congrArg Prod.fst equal)
+  simp [DynamicCausalGraph.Incident, DynamicEdit.apply, updateAt, incoming, outgoing]
+
+/-- Each subsequent primitive edits the graph resulting from its predecessor. -/
+inductive DynamicTrace : DynamicCausalGraph.{u} → Type (u + 1) where
+  | nil (G) : DynamicTrace G
+  | cons {G} (edit : DynamicEdit G) (rest : DynamicTrace edit.apply) : DynamicTrace G
+
+def DynamicTrace.resultEdges {G : DynamicCausalGraph.{u}} : DynamicTrace G → Edge G.V → Bool
+  | .nil G => G.edges
+  | .cons _ rest => rest.resultEdges
+
+def DynamicTrace.apply {G : DynamicCausalGraph.{u}} (trace : DynamicTrace G) : DynamicCausalGraph.{u} :=
+  { G with edges := trace.resultEdges }
+
+def DynamicTrace.Touches {G : DynamicCausalGraph.{u}} : DynamicTrace G → G.V → Prop
+  | .nil _, _ => False
+  | .cons edit rest, x => x = edit.endpoints.1 ∨ x = edit.endpoints.2 ∨ rest.Touches x
+
+/-- Incidence can change over a finite trace only at a vertex touched by some edit. -/
+theorem dynamic_trace_preserves_carrier {G : DynamicCausalGraph.{u}} (trace : DynamicTrace G) :
+    trace.apply.V = G.V ∧ ∀ x : G.V, ¬ trace.Touches x →
+      (trace.apply.Incident x ↔ G.Incident x) := by
+  refine ⟨rfl, ?_⟩
+  induction trace with
+  | nil => intro x _; rfl
+  | cons edit rest ih =>
+    intro x untouched
+    change ¬ (x = edit.endpoints.1 ∨ x = edit.endpoints.2 ∨ rest.Touches x) at untouched
+    exact (ih x (fun touched => untouched (Or.inr (Or.inr touched)))).trans
+      ((dynamic_edit_preserves_carrier edit).2 x
+        (fun equal => untouched (Or.inl equal)) (fun equal => untouched (Or.inr (Or.inl equal))))
+
 end QBD.Ch01
 
 #print axioms QBD.Ch01.ambient_vertex_set_invariant
 #print axioms QBD.Ch01.vacuum_trace_preserves_causality
+#print axioms QBD.Ch01.dynamic_edit_preserves_carrier
+#print axioms QBD.Ch01.dynamic_trace_preserves_carrier

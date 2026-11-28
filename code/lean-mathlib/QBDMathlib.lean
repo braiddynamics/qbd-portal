@@ -1,6 +1,7 @@
 import QBD
 import QBDMathlib.Core.Entropy
 import QBDMathlib.Ch01.L1_3_5_ShannonEntropy
+import QBDMathlib.Ch01.L1_3_8_SupertaskImpossibility
 import QBDMathlib.Ch01.L1_3_10_DepartureAfterInfiniteHold
 import QBDMathlib.Ch02.L2_2_3_ThermodynamicNullity
 import QBDMathlib.Ch02.L2_7_4_MeasureUnionAndAsymptotics
@@ -13,3 +14,5 @@ import QBDMathlib.Ch05
 import QBDMathlib.Ch06
 import QBDMathlib.Ch07
 import QBDMathlib.Ch08
+
+#print axioms QBDMathlib.Ch01.no_infinite_real_supertask

@@ -1,3 +1,4 @@
+import QBD.Ch01.T1_5_4_VacuumRepertoire
 import QBD.Ch01.Defs
 
 namespace QBD.Ch01
@@ -184,8 +185,185 @@ theorem observation_active_tick_bound {Ω : Type u} {N : Nat} (history : Tempora
   have edges := (asymmetric_adjacency_edge_bound _ (history.asymmetric a)).2
   omega
 
+/-- Read a Boolean adjacency at its off-diagonal coordinates. -/
+def offDiagonalAdjacency {N : Nat} (G : FinDiGraph N) : LoopFreeAdjacency N :=
+  fun e => G (e.source, e.target)
+
+private theorem edgeCount_update {N : Nat} (G : FinDiGraph N) (u v : Fin N)
+    (different : u ≠ v) (value : Bool) :
+    edgeCount (offDiagonalAdjacency (updateAt G (u, v) value)) + (G (u, v)).toNat =
+      edgeCount (offDiagonalAdjacency G) + value.toNat := by
+  let coords := List.ofFn (fun i : Fin (N * (N - 1)) => offDiagonalAt i)
+  let edited : OffDiagonal N := ⟨u, v, different.symm⟩
+  have distinct : coords.Nodup := by
+    apply List.nodup_iff_eq_of_getElem_eq.2
+    intro i j hi hj eq
+    simp only [coords, List.getElem_ofFn] at eq
+    have indices := congrArg offDiagonalIndex eq
+    rw [offDiagonal_index_at, offDiagonal_index_at] at indices
+    exact congrArg Fin.val indices
+  have member : edited ∈ coords :=
+    List.mem_ofFn.2 ⟨offDiagonalIndex edited, offDiagonal_at_index edited⟩
+  obtain ⟨before, after, split, _⟩ := List.eq_append_cons_of_mem member
+  rw [split, List.nodup_append] at distinct
+  have unchanged (x : OffDiagonal N) (other : x ≠ edited) :
+      offDiagonalAdjacency (updateAt G (u, v) value) x = offDiagonalAdjacency G x := by
+    have differentPair : (x.source, x.target) ≠ (u, v) := by
+      intro same
+      apply other
+      cases x
+      simp only [Prod.mk.injEq] at same
+      obtain ⟨rfl, rfl⟩ := same
+      rfl
+    simp [offDiagonalAdjacency, updateAt, differentPair]
+  have beforeCount : before.countP (offDiagonalAdjacency (updateAt G (u, v) value)) =
+      before.countP (offDiagonalAdjacency G) :=
+    List.countP_congr fun x hx => by
+      rw [unchanged x (fun eq => distinct.2.2 x hx edited (by simp) eq)]
+  have afterCount : after.countP (offDiagonalAdjacency (updateAt G (u, v) value)) =
+      after.countP (offDiagonalAdjacency G) :=
+    List.countP_congr fun x hx => by
+      rw [unchanged x (fun eq => (List.nodup_cons.1 distinct.2.1).1 (eq ▸ hx))]
+  have indicator (b : Bool) : (if b then (1 : Nat) else 0) = b.toNat := by
+    cases b <;> rfl
+  have countCons (p : OffDiagonal N → Bool) :
+      (edited :: after).countP p = after.countP p + (p edited).toNat := by
+    rw [List.countP_cons, indicator]
+  have newValue : offDiagonalAdjacency (updateAt G (u, v) value) edited = value := by
+    simp [offDiagonalAdjacency, edited, updateAt]
+  change (coords.filter _).length + _ = (coords.filter _).length + _
+  rw [← List.countP_eq_length_filter, ← List.countP_eq_length_filter, split,
+    List.countP_append, List.countP_append, countCons, countCons, beforeCount, afterCount, newValue]
+  change before.countP (offDiagonalAdjacency G) +
+      (after.countP (offDiagonalAdjacency G) + value.toNat) + (G (u, v)).toNat =
+    before.countP (offDiagonalAdjacency G) +
+      (after.countP (offDiagonalAdjacency G) + (G (u, v)).toNat) + value.toNat
+  omega
+
+theorem edgeCount_addAdjacency {N : Nat} (G : FinDiGraph N) (u v : Fin N)
+    (different : u ≠ v) (absent : G (u, v) = false) :
+    edgeCount (offDiagonalAdjacency (addAdjacency u v G)) =
+      edgeCount (offDiagonalAdjacency G) + 1 := by
+  simpa [addAdjacency, absent] using edgeCount_update G u v different true
+
+theorem edgeCount_delAdjacency {N : Nat} (G : FinDiGraph N) (u v : Fin N)
+    (different : u ≠ v) (present : G (u, v) = true) :
+    edgeCount (offDiagonalAdjacency (delAdjacency u v G)) + 1 =
+      edgeCount (offDiagonalAdjacency G) := by
+  simpa [delAdjacency, present] using edgeCount_update G u v different false
+
+/-- An initial valid substrate and a policy choosing a legal edit or an idle observation. -/
+structure SubstrateTrajectory (N : Nat) where
+  initial : CausalGraphSubstrate N
+  initial_valid : initial.Valid
+  choose : (t : Nat) → (G : CausalGraphSubstrate N) → Option (ElementaryTaskSpace G)
+
+private def applyOptionalEdit {N : Nat} {G : CausalGraphSubstrate N}
+    (task : Option (ElementaryTaskSpace G)) : CausalGraphSubstrate N :=
+  match task with
+  | none => G
+  | some edit => edit.apply
+
+/-- The observation index advances on idle steps as well as edits. -/
+def SubstrateTrajectory.state {N : Nat} (traj : SubstrateTrajectory N) : Nat → CausalGraphSubstrate N
+  | 0 => traj.initial
+  | t + 1 => applyOptionalEdit (traj.choose t (traj.state t))
+
+theorem SubstrateTrajectory.state_valid {N : Nat} (traj : SubstrateTrajectory N) (t : Nat) :
+    (traj.state t).Valid := by
+  induction t with
+  | zero => exact traj.initial_valid
+  | succ t ih =>
+    change (applyOptionalEdit (traj.choose t (traj.state t))).Valid
+    cases traj.choose t (traj.state t) with
+    | none => exact ih
+    | some task => exact task.apply_valid ih
+
+private def editRecords {N : Nat} {G : CausalGraphSubstrate N} :
+    Option (ElementaryTaskSpace G) → List (CreationOccurrence N)
+  | some ⟨.add u v, _⟩ => [⟨(u, v), G.tick + 1, newCreationHeight G.snapshot u⟩]
+  | _ => []
+
+private def editInsertions {N : Nat} {G : CausalGraphSubstrate N} :
+    Option (ElementaryTaskSpace G) → Nat
+  | some ⟨.add _ _, _⟩ => 1
+  | _ => 0
+
+private def editDeletions {N : Nat} {G : CausalGraphSubstrate N} :
+    Option (ElementaryTaskSpace G) → Nat
+  | some ⟨.del _ _, _⟩ => 1
+  | _ => 0
+
+private theorem nodup_of_key_nodup {α β : Type} (key : α → β) {xs : List α}
+    (unique : (xs.map key).Nodup) : xs.Nodup := by
+  induction xs with
+  | nil => simp
+  | cons x xs ih =>
+    obtain ⟨fresh, rest⟩ := List.nodup_cons.1 unique
+    exact List.nodup_cons.2 ⟨fun member => fresh (List.mem_map_of_mem member), ih rest⟩
+
+/-- Extract the active adjacency, edit counts and retained records from the legal run. -/
+def SubstrateTrajectory.toTemporalEditHistory {N : Nat} (traj : SubstrateTrajectory N) :
+    TemporalEditHistory (CreationOccurrence N) N where
+  ledger :=
+    { occurrences := fun t => (traj.state t).ledger
+      increments := fun t => editRecords (traj.choose t (traj.state t))
+      nodup := fun t => nodup_of_key_nodup _ (traj.state_valid t).2.2.2.1
+      append_tick := by
+        intro t
+        change (applyOptionalEdit (traj.choose t (traj.state t))).ledger = _
+        cases traj.choose t (traj.state t) with
+        | none => simp [applyOptionalEdit, editRecords]
+        | some task =>
+          rcases task with ⟨⟨u, v⟩ | ⟨u, v⟩, legal⟩
+          · rfl
+          · simp [applyOptionalEdit, ElementaryTaskSpace.apply, edgeDeletionTask, editRecords] }
+  adjacency := fun t => offDiagonalAdjacency (traj.state t).snapshot.E
+  asymmetric := fun t e => (traj.state_valid t).1.2 e.source e.target
+  insertions := fun t => editInsertions (traj.choose t (traj.state t))
+  deletions := fun t => editDeletions (traj.choose t (traj.state t))
+  records_per_insertion := by
+    intro t
+    change editInsertions (traj.choose t (traj.state t)) = (editRecords (traj.choose t (traj.state t))).length
+    cases traj.choose t (traj.state t) with
+    | none => rfl
+    | some task =>
+      rcases task with ⟨⟨u, v⟩ | ⟨u, v⟩, legal⟩ <;> rfl
+  balance := by
+    intro t
+    change edgeCount (offDiagonalAdjacency
+      (applyOptionalEdit (traj.choose t (traj.state t))).snapshot.E) + _ = _
+    cases traj.choose t (traj.state t) with
+    | none => rfl
+    | some task =>
+      rcases task with ⟨⟨u, v⟩ | ⟨u, v⟩, legal⟩
+      · exact edgeCount_addAdjacency _ u v legal.1 legal.2.1
+      · exact edgeCount_delAdjacency _ u v legal.1 legal.2
+
+/-- Every increment is the record of an actual insertion at this observation. -/
+theorem SubstrateTrajectory.increment_spec {N : Nat} (traj : SubstrateTrajectory N)
+    {t : Nat} {ω : CreationOccurrence N}
+    (member : ω ∈ traj.toTemporalEditHistory.ledger.increments t) :
+    ω.birth = (traj.state t).tick + 1 ∧
+      ω.height = newCreationHeight (traj.state t).snapshot ω.edge.1 := by
+  change ω ∈ editRecords (traj.choose t (traj.state t)) at member
+  cases chosen : traj.choose t (traj.state t) with
+  | none => simp [chosen, editRecords] at member
+  | some task =>
+    rcases task with ⟨⟨u, v⟩ | ⟨u, v⟩, legal⟩
+    · obtain rfl := List.mem_singleton.1 (by simpa [chosen, editRecords] using member)
+      exact ⟨rfl, rfl⟩
+    · simp [chosen, editRecords] at member
+
+theorem substrate_observation_active_tick_bound {N : Nat} (traj : SubstrateTrajectory N)
+    {a b B : Nat} (ordered : a ≤ b) (observationSize : (traj.state b).ledger.length = B) :
+    activeTickCount traj.toTemporalEditHistory a b ≤ N * (N - 1) / 2 + 2 * B :=
+  observation_active_tick_bound traj.toTemporalEditHistory ordered observationSize
+
 end QBD.Ch01
 
-#print axioms QBD.Ch01.ledger_increments_disjoint
-#print axioms QBD.Ch01.occurrence_growth_lower_bound
-#print axioms QBD.Ch01.observation_active_tick_bound
+#print axioms QBD.Ch01.edgeCount_addAdjacency
+#print axioms QBD.Ch01.edgeCount_delAdjacency
+#print axioms QBD.Ch01.substrate_observation_active_tick_bound
+#print axioms QBD.Ch01.SubstrateTrajectory.state_valid
+#print axioms QBD.Ch01.SubstrateTrajectory.increment_spec

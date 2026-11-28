@@ -67,8 +67,82 @@ theorem undo_elementary_task {N : Nat} {G : CausalGraphSubstrate N}
     | del u v => exact del_then_recorded_add_pointwise G.snapshot (u, v) x legal.2
   exact TimestampedGraph.ext (funext fun x => (pointwise x).1) (funext fun x => (pointwise x).2)
 
+/-- The state after inserting 0 → 1, inserting 1 → 2, and deleting 0 → 1. -/
+private def deletionWitness : CausalGraphSubstrate 3 where
+  tick := 3
+  snapshot := addRecordedEdge (1, 2) 2 ⟨fun _ => false, fun _ => 0⟩
+  activeBirth := updateAt (fun _ => 0) (1, 2) 2
+  ledger := [⟨(0, 1), 1, 1⟩, ⟨(1, 2), 2, 2⟩]
+
+private theorem deletionWitness_valid : deletionWitness.Valid := by
+  refine ⟨⟨?_, ?_⟩, ?_, ?_, by decide, ?_, ?_⟩
+  · intro x
+    have distinct : (x, x) ≠ ((1, 2) : Edge (Fin 3)) := by
+      intro equal
+      have first := congrArg Prod.fst equal
+      have second := congrArg Prod.snd equal
+      exact (by decide : (1 : Fin 3) ≠ 2) (first.symm.trans second)
+    simp [deletionWitness, addRecordedEdge, updateAt, distinct]
+  · intro u v present
+    have atEdge : (u, v) = ((1, 2) : Edge (Fin 3)) := by
+      simpa [deletionWitness, addRecordedEdge, updateAt] using present
+    obtain ⟨rfl, rfl⟩ := Prod.mk.inj atEdge
+    decide
+  · intro e absent
+    by_cases edited : e = ((1, 2) : Edge (Fin 3))
+    · simp [deletionWitness, addRecordedEdge, updateAt, edited] at absent
+    · simp [deletionWitness, addRecordedEdge, updateAt, edited]
+  · intro ⟨e, present⟩
+    have edited : e = ((1, 2) : Edge (Fin 3)) := by
+      simpa [deletionWitness, addRecordedEdge, updateAt] using present
+    simp [deletionWitness, CausalGraphSubstrate.activeOccurrence, creationTimestamp,
+      addRecordedEdge, updateAt, edited]
+  · intro ω member
+    simp only [deletionWitness, List.mem_cons, List.not_mem_nil, or_false] at member
+    rcases member with rfl | rfl <;> decide
+  · intro ω member
+    simp only [deletionWitness, List.mem_cons, List.not_mem_nil, or_false] at member
+    rcases member with rfl | rfl <;> decide
+
+/-- Removing an edge and re-creating it without its record can change its height. -/
+theorem unrecorded_del_then_add_alters_height :
+    ∃ (G : CausalGraphSubstrate 3) (u v : Fin 3), G.Valid ∧
+      ∃ (remove : (VacuumTask.del u v).Legal G.snapshot.E)
+        (restore : (VacuumTask.add u v).Legal (edgeDeletionTask G u v remove).snapshot.E),
+        let G' := edgeAdditionTask (edgeDeletionTask G u v remove) u v restore
+        G'.snapshot.H (u, v) ≠ G.snapshot.H (u, v) ∧ G'.snapshot ≠ G.snapshot := by
+  have remove : (VacuumTask.del 1 2).Legal deletionWitness.snapshot.E := by unfold VacuumTask.Legal; decide
+  have restore : (VacuumTask.add 1 2).Legal
+      (edgeDeletionTask deletionWitness 1 2 remove).snapshot.E := by
+    change (1 : Fin 3) ≠ 2 ∧ false = false ∧ false = false
+    decide
+  refine ⟨deletionWitness, 1, 2, deletionWitness_valid, remove, restore, ?_⟩
+  have changed : (edgeAdditionTask (edgeDeletionTask deletionWitness 1 2 remove) 1 2 restore).snapshot.H
+      (1, 2) ≠ deletionWitness.snapshot.H (1, 2) := by
+    change (1 : Nat) ≠ 2
+    decide
+  exact ⟨changed, fun equal => changed (congrArg (fun S => S.H (1, 2)) equal)⟩
+
+/-- An add/delete pair retains the creation record and advances the clock twice. -/
+theorem substrate_add_del_irreversible {N : Nat} (G : CausalGraphSubstrate N) (u v : Fin N)
+    (add : (VacuumTask.add u v).Legal G.snapshot.E)
+    (remove : (VacuumTask.del u v).Legal (edgeAdditionTask G u v add).snapshot.E) :
+    let G' := edgeDeletionTask (edgeAdditionTask G u v add) u v remove
+    G'.tick = G.tick + 2 ∧ G'.ledger.length = G.ledger.length + 1 ∧ G' ≠ G ∧
+      (G.snapshot.H (u, v) = 0 → G'.snapshot = G.snapshot) := by
+  refine ⟨rfl, by simp [edgeDeletionTask, edgeAdditionTask], ?_, ?_⟩
+  · intro equal
+    exact Nat.ne_of_gt (Nat.lt_add_of_pos_right (by decide : 0 < 2))
+      (congrArg CausalGraphSubstrate.tick equal)
+  · intro zero
+    have pointwise (x : Edge (Fin N)) := add_then_del_pointwise G.snapshot
+      (u, v) x (newCreationHeight G.snapshot u) add.2.1 zero
+    exact TimestampedGraph.ext (funext fun x => (pointwise x).1) (funext fun x => (pointwise x).2)
+
 end QBD.Ch01
 
 #print axioms QBD.Ch01.del_then_recorded_add_pointwise
 #print axioms QBD.Ch01.add_then_del_pointwise
 #print axioms QBD.Ch01.undo_elementary_task
+#print axioms QBD.Ch01.unrecorded_del_then_add_alters_height
+#print axioms QBD.Ch01.substrate_add_del_irreversible

@@ -71,9 +71,24 @@ theorem dependency_irreflexive {D : Ω → Ω → Prop} {h : Ω → Nat}
     (strict : StrictCausalMonotonicity D h) (ω : Ω) : ¬ Reachable D ω ω :=
   strict.dag ω
 
+/-- An active loop contributes its own height to the maximum used to re-create it. -/
+theorem no_stable_self_loop_in_timestamped_graph {N : Nat}
+    (G : TimestampedGraph (AbstractEvent N)) (v : AbstractEvent N)
+    (present : G.E (v, v) = true) : G.H (v, v) ≠ newCreationHeight G v := by
+  have bound : G.H (v, v) ≤ G.incomingMaximum v := (G.incomingMaximum_spec v).1 v present
+  unfold newCreationHeight
+  omega
+
+theorem birth_rules_dependency_irreflexive {birth : Ω → Nat} {D : Ω → Ω → Prop}
+    {h : Ω → Nat} (birthRules : CausalBirthRules birth D)
+    (source : SourceMaximumHeight birth D h) : ∀ ω, ¬ Reachable D ω ω := by
+  have admissible := source_max_is_admissible birthRules source
+  exact dependency_irreflexive (fun _ _ dependency => admissible.2 _ _ dependency)
+
 end QBD.Ch01
 
 #print axioms QBD.Ch01.no_stable_incoming_self_loop_timestamp
 #print axioms QBD.Ch01.no_post_insertion_solution
-#print axioms QBD.Ch01.re_eval_iterate_formula
 #print axioms QBD.Ch01.dependency_irreflexive
+#print axioms QBD.Ch01.no_stable_self_loop_in_timestamped_graph
+#print axioms QBD.Ch01.birth_rules_dependency_irreflexive

@@ -50,8 +50,8 @@ The comprehensive theoretical physics treatise *Quantum Braid Dynamics: A Comput
 
 ## 3. Mathematical Validation & Code
 - [QBD Core Lean 4 Library (ZIP)](https://braiddynamics.com/downloads/code/qbd_lean_core.zip): 166 zero-dependency Lean 4.36.0 Core modules formally verifying Chapters 1–8.
-- [QBDMathlib Analytic Library (ZIP)](https://braiddynamics.com/downloads/code/qbd_lean_mathlib.zip): 126 Mathlib v4.36.0 modules for Chapters 1–8.
-- [Lean 4 Monograph Proofs Directory](https://braiddynamics.com/downloads/code/repo/lean/): 6 standalone machine-checked theorem suites (Chapters 6, 7, 9, and 13).
+- [QBDMathlib Analytic Library (ZIP)](https://braiddynamics.com/downloads/code/qbd_lean_mathlib.zip): 127 Mathlib v4.36.0 modules for Chapters 1–8.
+- [Lean 4 Monograph Proofs Directory](https://braiddynamics.com/downloads/code/repo/lean/): 2 standalone machine-checked theorem suites (Chapters 9 and 13).
 - [Python Simulation Model](https://braiddynamics.com/downloads/code/model/): NumPy & NetworkX implementation of QBD graph dynamics.
 - [Terminology Glossary (JSON)](https://braiddynamics.com/data/definitions.json): 1,667 definitions across all 25 chapters covering physical, mathematical, and algorithmic terms.
 
