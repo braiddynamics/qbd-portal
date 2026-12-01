@@ -1,0 +1,5 @@
+N,arm,seed,n3_initial,rho_initial,n3_final,rho_final,rho_max,coverage_final,extinct_tick,steps
+40,above,40000127,7,0.175,0,0,0.4,0,18,40
+40,below,45000130,4,0.1,0,0,0.5,0,18,40
+40,above,40000128,7,0.175,0,0,0.475,0,27,40
+40,below,45000131,4,0.1,0,0,0.425,0,19,40
