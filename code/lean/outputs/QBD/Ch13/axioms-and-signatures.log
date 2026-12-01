@@ -1,0 +1,55 @@
+QBD.Ch13.CausalAutomorphism.toFun_injective {V : Type} {G : QBD.Ch11.CausalGraph V} (φ : QBD.Ch13.CausalAutomorphism G)
+  {x y : V} (h : φ.toFun x = φ.toFun y) : x = y
+'QBD.Ch13.CausalAutomorphism.toFun_injective' does not depend on any axioms
+QBD.Ch13.CausalAutomorphism.undirAdj_iff {V : Type} {G : QBD.Ch11.CausalGraph V} (φ : QBD.Ch13.CausalAutomorphism G)
+  (u v : V) : G.undirAdj (φ.toFun u) (φ.toFun v) ↔ G.undirAdj u v
+'QBD.Ch13.CausalAutomorphism.undirAdj_iff' depends on axioms: [propext]
+QBD.Ch13.CausalAutomorphism.undirPath_iff {V : Type} {G : QBD.Ch11.CausalGraph V} (φ : QBD.Ch13.CausalAutomorphism G)
+  (u v : V) (n : Nat) : G.UndirPath (φ.toFun u) (φ.toFun v) n ↔ G.UndirPath u v n
+'QBD.Ch13.CausalAutomorphism.undirPath_iff' depends on axioms: [propext]
+QBD.Ch13.CausalAutomorphism.distance_eq {V : Type} {G : QBD.Ch11.CausalGraph V} (φ : QBD.Ch13.CausalAutomorphism G)
+  (u v : V) : G.distance (φ.toFun u) (φ.toFun v) = G.distance u v
+'QBD.Ch13.CausalAutomorphism.distance_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBD.Ch13.CausalAutomorphism.past_card {V : Type} {G : QBD.Ch11.CausalGraph V} (φ : QBD.Ch13.CausalAutomorphism G)
+  (e : QBD.Ch11.Enumeration V) (u : V) :
+  (QBD.Ch11.neighbors e (G.past (φ.toFun u))).length = (QBD.Ch11.neighbors e (G.past u)).length
+'QBD.Ch13.CausalAutomorphism.past_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBD.Ch13.CausalAutomorphism.future_card {V : Type} {G : QBD.Ch11.CausalGraph V} (φ : QBD.Ch13.CausalAutomorphism G)
+  (e : QBD.Ch11.Enumeration V) (u : V) :
+  (QBD.Ch11.neighbors e (G.future (φ.toFun u))).length = (QBD.Ch11.neighbors e (G.future u)).length
+'QBD.Ch13.CausalAutomorphism.future_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBD.Ch13.CausalAutomorphism.lazyMeasure_eq {V : Type} {G : QBD.Ch11.CausalGraph V} (φ : QBD.Ch13.CausalAutomorphism G)
+  (e : QBD.Ch11.Enumeration V) (alpha beta : Rat) (u x : V) :
+  QBD.Ch11.lazyMeasure G e alpha beta (φ.toFun u) (φ.toFun x) = QBD.Ch11.lazyMeasure G e alpha beta u x
+'QBD.Ch13.CausalAutomorphism.lazyMeasure_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBD.Ch13.conserved_along_equiv_closure {α β : Type} {R : α → α → Prop} (f : α → β)
+  (h_cons : QBD.Ch13.IsConservedObservable R f) {x y : α} (h_eqv : QBD.Ch13.EquivClosure R x y) : f x = f y
+'QBD.Ch13.conserved_along_equiv_closure' does not depend on any axioms
+QBD.Ch13.general_adjoint_kernel_is_one_dimensional {α β : Type} {R : α → α → Prop}
+  (h_conn : QBD.Ch13.IsWeaklyConnected R) (f : α → β) (h_cons : QBD.Ch13.IsConservedObservable R f) (x y : α) :
+  f x = f y
+'QBD.Ch13.general_adjoint_kernel_is_one_dimensional' does not depend on any axioms
+QBD.Ch13.detailed_balance_implies_zero_divergence {α : Type} (G_alg : QBD.Ch13.AddCommGroup α) {V : Type}
+  (T : QBD.Ch13.DiscreteOneForm V α G_alg) (u : V) (neighbors : List V)
+  (h_bal : ∀ (v : V), v ∈ neighbors → T.flux u v = G_alg.zero) :
+  QBD.Ch13.discrete_divergence G_alg T u neighbors = G_alg.zero
+'QBD.Ch13.detailed_balance_implies_zero_divergence' does not depend on any axioms
+QBD.Ch13.cycle_flux_uv {α : Type} (G_alg : QBD.Ch13.AddCommGroup α) (u v w : Nat) :
+  QBD.Ch13.cycle_flux G_alg u v w u v = G_alg.one
+'QBD.Ch13.cycle_flux_uv' does not depend on any axioms
+QBD.Ch13.cycle_flux_uw {α : Type} (G_alg : QBD.Ch13.AddCommGroup α) (u v w : Nat) (h_uv : u ≠ v) (h_vw : v ≠ w)
+  (h_wu : w ≠ u) : QBD.Ch13.cycle_flux G_alg u v w u w = G_alg.neg G_alg.one
+'QBD.Ch13.cycle_flux_uw' does not depend on any axioms
+QBD.Ch13.cycle_circulation_divergence_free {α : Type} (G_alg : QBD.Ch13.AddCommGroup α) (u v w : Nat) (h_uv : u ≠ v)
+  (h_vw : v ≠ w) (h_wu : w ≠ u) :
+  G_alg.add (QBD.Ch13.cycle_flux G_alg u v w u v) (QBD.Ch13.cycle_flux G_alg u v w u w) = G_alg.zero
+'QBD.Ch13.cycle_circulation_divergence_free' does not depend on any axioms
+QBD.Ch13.stationary_multi_tick_invariant {S : Type} (U : QBD.Ch13.SchedulerStep S) (s : S)
+  (h_stat : QBD.Ch13.IsStationaryState U s) (k : Nat) : QBD.Ch13.multi_step U k s = s
+'QBD.Ch13.stationary_multi_tick_invariant' does not depend on any axioms
+QBD.Ch13.orbit_variation_telescopes {State : Type} (s : Nat → State) (S : State → Int) (m : Nat) :
+  QBD.Ch13.orbitVariation s S m = S (s m) - S (s 0)
+'QBD.Ch13.orbit_variation_telescopes' depends on axioms: [propext, Quot.sound]
+QBD.Ch13.cyclic_orbit_zero_variation {State : Type} (s : Nat → State) (S : State → Int) (m : Nat)
+  (hperiod : s m = s 0) : QBD.Ch13.orbitVariation s S m = 0
+'QBD.Ch13.cyclic_orbit_zero_variation' depends on axioms: [propext, Quot.sound]

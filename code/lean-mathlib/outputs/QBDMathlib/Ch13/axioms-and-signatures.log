@@ -1,0 +1,289 @@
+QBDMathlib.Ch13.occupation_increment (before after : Bool) :
+  QBDMathlib.Ch13.indicator after - QBDMathlib.Ch13.indicator before =
+    QBDMathlib.Ch13.indicator (!before && after) - QBDMathlib.Ch13.indicator (before && !after)
+'QBDMathlib.Ch13.occupation_increment' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch13.expectation_sub {Ω : Type} [Fintype Ω] (π : QBDMathlib.Ch11.Distribution Ω) (f g : Ω → ℝ) :
+  (QBDMathlib.Ch11.expectation π fun ω => f ω - g ω) = QBDMathlib.Ch11.expectation π f - QBDMathlib.Ch11.expectation π g
+'QBDMathlib.Ch13.expectation_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch13.stressEnergy_eq_expected_increment {Ω V : Type} [Fintype Ω] (tick : QBDMathlib.Ch13.SlotTick V Ω)
+  (a b : V) :
+  QBDMathlib.Ch13.stressEnergy tick a b =
+    QBDMathlib.Ch11.expectation tick.law fun ω =>
+      QBDMathlib.Ch13.indicator (tick.after ω a b) - QBDMathlib.Ch13.indicator (tick.before ω a b)
+'QBDMathlib.Ch13.stressEnergy_eq_expected_increment' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch13.stressEnergy_unused {Ω V : Type} [Fintype Ω] (tick : QBDMathlib.Ch13.SlotTick V Ω) (a b : V)
+  (h : ¬tick.potential a b) : QBDMathlib.Ch13.stressEnergy tick a b = 0
+'QBDMathlib.Ch13.stressEnergy_unused' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch13.expected_degree_increment {Ω V : Type} [Fintype Ω] [Fintype V] (tick : QBDMathlib.Ch13.SlotTick V Ω)
+  (a : V) :
+  (QBDMathlib.Ch11.expectation tick.law fun ω =>
+      QBDMathlib.Ch13.totalDegree tick.after ω a - QBDMathlib.Ch13.totalDegree tick.before ω a) =
+    ∑ b, (QBDMathlib.Ch13.stressEnergy tick a b + QBDMathlib.Ch13.stressEnergy tick b a)
+'QBDMathlib.Ch13.expected_degree_increment' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch13.global_stationarity {Ω V : Type} [Fintype Ω] [Fintype V] (tick : QBDMathlib.Ch13.SlotTick V Ω) (a : V)
+  (h :
+    (QBDMathlib.Ch11.expectation tick.law fun ω => QBDMathlib.Ch13.totalDegree tick.after ω a) =
+      QBDMathlib.Ch11.expectation tick.law fun ω => QBDMathlib.Ch13.totalDegree tick.before ω a) :
+  ∑ b, (QBDMathlib.Ch13.stressEnergy tick a b + QBDMathlib.Ch13.stressEnergy tick b a) = 0
+'QBDMathlib.Ch13.global_stationarity' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch13.stationary_slot_flux {Ω V : Type} [Fintype Ω] (tick : QBDMathlib.Ch13.SlotTick V Ω)
+  (h : QBDMathlib.Ch13.HasStationarySlots tick) (a b : V) : QBDMathlib.Ch13.stressEnergy tick a b = 0
+'QBDMathlib.Ch13.stationary_slot_flux' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch13.flux_separation {Ω V : Type} [Fintype Ω] [Fintype V] (tick : QBDMathlib.Ch13.SlotTick V Ω)
+  (h : QBDMathlib.Ch13.HasStationarySlots tick) (a : V) :
+  ∑ b, QBDMathlib.Ch13.stressEnergy tick a b = 0 ∧ ∑ b, QBDMathlib.Ch13.stressEnergy tick b a = 0
+'QBDMathlib.Ch13.flux_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch13.averagedStress_symm.{u_1} {V Ω : Type} {E : Type u_1} [Fintype Ω] [Fintype E] {d : ℕ}
+  (tick : QBDMathlib.Ch13.SlotTick V Ω) (slot : E → V × V) (W : QBDMathlib.Ch12.EdgeWeights E) (n : E → Fin d → ℝ)
+  (i j : Fin d) : QBDMathlib.Ch13.averagedStress tick slot W n i j = QBDMathlib.Ch13.averagedStress tick slot W n j i
+'QBDMathlib.Ch13.averagedStress_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch13.stationary_averagedStress_zero.{u_1} {V Ω : Type} {E : Type u_1} [Fintype Ω] [Fintype E] {d : ℕ}
+  (tick : QBDMathlib.Ch13.SlotTick V Ω) (h : QBDMathlib.Ch13.HasStationarySlots tick) (slot : E → V × V)
+  (W : QBDMathlib.Ch12.EdgeWeights E) (n : E → Fin d → ℝ) : QBDMathlib.Ch13.averagedStress tick slot W n = 0
+'QBDMathlib.Ch13.stationary_averagedStress_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch13.continuous_eq_zero_of_test_pairing.{u_2} {X : Type u_2} [TopologicalSpace X] [CompactSpace X]
+  [MeasurableSpace X] [BorelSpace X] (ν : MeasureTheory.Measure X) [MeasureTheory.IsFiniteMeasure ν]
+  [ν.IsOpenPosMeasure] {f : X → ℝ} (hf : Continuous f)
+  (hpair : ∀ (φ : X → ℝ), Continuous φ → ∫ (x : X), φ x * f x ∂ν = 0) (x : X) : f x = 0
+'QBDMathlib.Ch13.continuous_eq_zero_of_test_pairing' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch13.continuum_divergence_zero.{u_2} {d : ℕ} {X : Type u_2} [TopologicalSpace X] [CompactSpace X]
+  [MeasurableSpace X] [BorelSpace X] (ν : MeasureTheory.Measure X) [MeasureTheory.IsFiniteMeasure ν]
+  [ν.IsOpenPosMeasure] (νt : ℕ → MeasureTheory.Measure X) (Tt : ℕ → X → Matrix (Fin d) (Fin d) ℝ)
+  (T : X → Matrix (Fin d) (Fin d) ℝ) (divT : X → Fin d → ℝ) (gradient : (X → Fin d → ℝ) → X → Matrix (Fin d) (Fin d) ℝ)
+  (discretePair residual : ℕ → (X → Fin d → ℝ) → ℝ) (hdiv : ∀ (j : Fin d), Continuous fun x => divT x j)
+  (hweak :
+    ∀ (i j : Fin d) (ψ : X → ℝ),
+      Continuous ψ →
+        Filter.Tendsto (fun t => ∫ (x : X), ψ x * Tt t x i j ∂νt t) Filter.atTop (nhds (∫ (x : X), ψ x * T x i j ∂ν)))
+  (hgrad :
+    ∀ (φ : X → Fin d → ℝ),
+      (∀ (j : Fin d), Continuous fun x => φ x j) → ∀ (i j : Fin d), Continuous fun x => gradient φ x i j)
+  (hzero : ∀ (t : ℕ) (φ : X → Fin d → ℝ), discretePair t φ = 0)
+  (hdiscrete :
+    ∀ (t : ℕ) (φ : X → Fin d → ℝ),
+      (∀ (j : Fin d), Continuous fun x => φ x j) →
+        ∑ i, ∑ j, ∫ (x : X), gradient φ x i j * Tt t x i j ∂νt t = -discretePair t φ + residual t φ)
+  (hresidual :
+    ∀ (φ : X → Fin d → ℝ),
+      (∀ (j : Fin d), Continuous fun x => φ x j) → Filter.Tendsto (fun t => residual t φ) Filter.atTop (nhds 0))
+  (hcontinuum :
+    ∀ (φ : X → Fin d → ℝ),
+      (∀ (j : Fin d), Continuous fun x => φ x j) →
+        ∑ i, ∑ j, ∫ (x : X), gradient φ x i j * T x i j ∂ν = -∑ j, ∫ (x : X), φ x j * divT x j ∂ν)
+  (x : X) (j : Fin d) : divT x j = 0
+'QBDMathlib.Ch13.continuum_divergence_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch13.variational_action_principle {Ω : Type} [Fintype Ω] (π : QBDMathlib.Ch11.Distribution Ω)
+  (ΔS ΔN₃ : Ω → ℝ) (cπ : ℝ) (hc : 0 < cπ)
+  (h : QBDMathlib.Ch11.expectation π ΔS = cπ * QBDMathlib.Ch11.expectation π ΔN₃) :
+  QBDMathlib.Ch11.expectation π ΔN₃ = 0 ↔ QBDMathlib.Ch11.expectation π ΔS = 0
+'QBDMathlib.Ch13.variational_action_principle' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch13.oriented_birth_action_proportionality {Ω : Type} [Fintype Ω] (π : QBDMathlib.Ch11.Distribution Ω)
+  (p q : Ω → ℕ) (ΔN₃ : Ω → ℝ) (h : ∀ (ω : Ω), ΔN₃ ω = 1) :
+  have ΔS := fun ω => QBDMathlib.Ch11.orientedActionIncrement (p ω) (q ω);
+  ∃ cπ > 0, QBDMathlib.Ch11.expectation π ΔS = cπ * QBDMathlib.Ch11.expectation π ΔN₃
+'QBDMathlib.Ch13.oriented_birth_action_proportionality' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch13.slot_action_increment (S₀ S₁ : ℝ) (before after : Bool) :
+  QBDMathlib.Ch13.slotAction S₀ S₁ after - QBDMathlib.Ch13.slotAction S₀ S₁ before =
+    (S₁ - S₀) * (QBDMathlib.Ch13.indicator after - QBDMathlib.Ch13.indicator before)
+'QBDMathlib.Ch13.slot_action_increment' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch13.mean_slot_action_variation {V Ω : Type} [Fintype Ω] (tick : QBDMathlib.Ch13.SlotTick V Ω) (a b : V)
+  (S₀ S₁ : ℝ) :
+  (QBDMathlib.Ch11.expectation tick.law fun ω =>
+      QBDMathlib.Ch13.slotAction S₀ S₁ (tick.after ω a b) - QBDMathlib.Ch13.slotAction S₀ S₁ (tick.before ω a b)) =
+    (S₁ - S₀) * QBDMathlib.Ch13.stressEnergy tick a b
+'QBDMathlib.Ch13.mean_slot_action_variation' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch13.mean_slot_action_variation_varying_environment {V Ω : Type} [Fintype Ω]
+  (tick : QBDMathlib.Ch13.SlotTick V Ω) (a b : V) (S₀ S₁ : Ω → ℝ) :
+  (QBDMathlib.Ch11.expectation tick.law fun ω =>
+      QBDMathlib.Ch13.slotAction (S₀ ω) (S₁ ω) (tick.after ω a b) -
+        QBDMathlib.Ch13.slotAction (S₀ ω) (S₁ ω) (tick.before ω a b)) =
+    QBDMathlib.Ch11.expectation tick.law fun ω =>
+      (S₁ ω - S₀ ω) *
+        (QBDMathlib.Ch13.indicator (!tick.before ω a b && tick.after ω a b) -
+          QBDMathlib.Ch13.indicator (tick.before ω a b && !tick.after ω a b))
+'QBDMathlib.Ch13.mean_slot_action_variation_varying_environment' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+QBDMathlib.Ch13.skewCurrent_swap {V Ω : Type} [Fintype Ω] (tick : QBDMathlib.Ch13.SlotTick V Ω) (a b : V) :
+  QBDMathlib.Ch13.skewCurrent tick b a = -QBDMathlib.Ch13.skewCurrent tick a b
+'QBDMathlib.Ch13.skewCurrent_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch13.einsteinTensor_eq_half_transport_deficit {V : Type} [Fintype V] (G : QBD.Ch11.CausalGraph V) (a b : V) :
+  QBDMathlib.Ch13.einsteinTensor G a b =
+    1 / 2 *
+      (1 -
+        QBDMathlib.Ch11.W1 (QBDMathlib.Ch11.graphCost G) (QBDMathlib.Ch11.causalDistribution G a)
+          (QBDMathlib.Ch11.causalDistribution G b))
+'QBDMathlib.Ch13.einsteinTensor_eq_half_transport_deficit' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch13.einsteinTensor_symm {V : Type} [Fintype V] (G : QBD.Ch11.CausalGraph V) (a b : V) :
+  QBDMathlib.Ch13.einsteinTensor G b a = QBDMathlib.Ch13.einsteinTensor G a b
+'QBDMathlib.Ch13.einsteinTensor_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch13.curvature_flux_coupling {V Ω : Type} [Fintype Ω] [Fintype V] (G : QBD.Ch11.CausalGraph V)
+  (tick : QBDMathlib.Ch13.SlotTick V Ω) (κ : ℝ)
+  (hresponse :
+    ∀ (v : V → V → ℝ),
+      (∀ (a b : V), ¬tick.potential a b → v a b = 0) →
+        ∑ a, ∑ b, v a b * QBDMathlib.Ch13.einsteinTensor G a b =
+          κ * ∑ a, ∑ b, v a b * QBDMathlib.Ch13.stressEnergy tick a b)
+  (a b : V) : tick.potential a b → QBDMathlib.Ch13.einsteinTensor G a b = κ * QBDMathlib.Ch13.stressEnergy tick a b
+'QBDMathlib.Ch13.curvature_flux_coupling' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch13.physical_unit_conversion {G T κdisc C𝒢 CT : ℝ} (hT : CT ≠ 0) (h : G = κdisc * T) :
+  C𝒢 * G = QBDMathlib.Ch13.physicalCoupling κdisc C𝒢 CT * (CT * T)
+'QBDMathlib.Ch13.physical_unit_conversion' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch13.screening_coupling_pos {C ℓ₀ ξlat : ℝ} (hC : 0 < C) (hℓ : 0 < ℓ₀) (hξ : 0 < ξlat) :
+  0 < QBDMathlib.Ch13.screeningCoupling C ℓ₀ ξlat
+'QBDMathlib.Ch13.screening_coupling_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch13.screening_coupling_physical_length (C ℓ₀ ξphys : ℝ) :
+  QBDMathlib.Ch13.screeningCoupling C ℓ₀ (ξphys / ℓ₀) = C * ℓ₀ ^ 3 / ξphys
+'QBDMathlib.Ch13.screening_coupling_physical_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch13.screening_coupling_scaling (C ℓ₀ ξlat a b : ℝ) :
+  QBDMathlib.Ch13.screeningCoupling C (a * ℓ₀) (b * ξlat) = a ^ 2 / b * QBDMathlib.Ch13.screeningCoupling C ℓ₀ ξlat
+'QBDMathlib.Ch13.screening_coupling_scaling' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch13.vacuum_calibrations_agree {A B ℓ₀ ξlat ρ : ℝ} (hB : B ≠ 0) (hℓ : ℓ₀ ≠ 0) (hξ : ξlat ≠ 0) (hρ : ρ ≠ 0) :
+  QBDMathlib.Ch13.screeningCoupling A ℓ₀ ξlat = QBDMathlib.Ch13.screeningCoupling B ℓ₀ ρ ↔ ξlat = A / B * ρ
+'QBDMathlib.Ch13.vacuum_calibrations_agree' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch13.graphCost_invariant {V : Type} {G : QBD.Ch11.CausalGraph V} (φ : QBD.Ch13.CausalAutomorphism G)
+  (x y : V) : QBDMathlib.Ch11.graphCost G (φ.toFun x) (φ.toFun y) = QBDMathlib.Ch11.graphCost G x y
+'QBDMathlib.Ch13.graphCost_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch13.causalDistribution_mass_invariant {V : Type} {G : QBD.Ch11.CausalGraph V} [Fintype V]
+  (φ : QBD.Ch13.CausalAutomorphism G) (u x : V) :
+  (QBDMathlib.Ch11.causalDistribution G (φ.toFun u)).mass (φ.toFun x) = (QBDMathlib.Ch11.causalDistribution G u).mass x
+'QBDMathlib.Ch13.causalDistribution_mass_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch13.pullCoupling_cost {V : Type} {G : QBD.Ch11.CausalGraph V} [Fintype V]
+  (φ : QBD.Ch13.CausalAutomorphism G) (u v : V)
+  (π :
+    QBDMathlib.Ch11.Coupling (QBDMathlib.Ch11.causalDistribution G (φ.toFun u))
+      (QBDMathlib.Ch11.causalDistribution G (φ.toFun v))) :
+  QBDMathlib.Ch11.transportCost (QBDMathlib.Ch11.graphCost G) (QBDMathlib.Ch13.pullCoupling φ u v π) =
+    QBDMathlib.Ch11.transportCost (QBDMathlib.Ch11.graphCost G) π
+'QBDMathlib.Ch13.pullCoupling_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch13.W1_invariant {V : Type} {G : QBD.Ch11.CausalGraph V} [Fintype V] (φ : QBD.Ch13.CausalAutomorphism G)
+  (u v : V) :
+  QBDMathlib.Ch11.W1 (QBDMathlib.Ch11.graphCost G) (QBDMathlib.Ch11.causalDistribution G (φ.toFun u))
+      (QBDMathlib.Ch11.causalDistribution G (φ.toFun v)) =
+    QBDMathlib.Ch11.W1 (QBDMathlib.Ch11.graphCost G) (QBDMathlib.Ch11.causalDistribution G u)
+      (QBDMathlib.Ch11.causalDistribution G v)
+'QBDMathlib.Ch13.W1_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch13.curvature_invariant {V : Type} {G : QBD.Ch11.CausalGraph V} [Fintype V]
+  (φ : QBD.Ch13.CausalAutomorphism G) (u v : V) :
+  QBDMathlib.Ch11.curvature (QBDMathlib.Ch11.graphCost G) (QBDMathlib.Ch11.causalDistribution G) (φ.toFun u)
+      (φ.toFun v) =
+    QBDMathlib.Ch11.curvature (QBDMathlib.Ch11.graphCost G) (QBDMathlib.Ch11.causalDistribution G) u v
+'QBDMathlib.Ch13.curvature_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch13.action_invariant {V : Type} {G : QBD.Ch11.CausalGraph V} [Fintype V]
+  (φ : QBD.Ch13.CausalAutomorphism G) :
+  ∑ e ∈ QBDMathlib.Ch11.edgeSet G,
+      QBDMathlib.Ch11.curvature (QBDMathlib.Ch11.graphCost G) (QBDMathlib.Ch11.causalDistribution G) (φ.toFun e.1)
+        (φ.toFun e.2) =
+    QBDMathlib.Ch11.action G (QBDMathlib.Ch11.graphCost G) (QBDMathlib.Ch11.causalDistribution G)
+'QBDMathlib.Ch13.action_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch13.W1_scale {V : Type} [Fintype V] (d : V → V → ℝ) (μ ν : QBDMathlib.Ch11.Distribution V)
+  (hd : ∀ (x y : V), 0 ≤ d x y) {c : ℝ} (hc : 0 < c) :
+  QBDMathlib.Ch11.W1 (fun x y => c * d x y) μ ν = c * QBDMathlib.Ch11.W1 d μ ν
+'QBDMathlib.Ch13.W1_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch13.curvature_scale {V : Type} [Fintype V] (d : V → V → ℝ) (μ : V → QBDMathlib.Ch11.Distribution V)
+  (hd : ∀ (x y : V), 0 ≤ d x y) {c : ℝ} (hc : 0 < c) (u v : V) :
+  QBDMathlib.Ch11.curvature (fun x y => c * d x y) μ u v = QBDMathlib.Ch11.curvature d μ u v
+'QBDMathlib.Ch13.curvature_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch13.action_scale {V : Type} [Fintype V] (G : QBD.Ch11.CausalGraph V) (d : V → V → ℝ)
+  (μ : V → QBDMathlib.Ch11.Distribution V) (hd : ∀ (x y : V), 0 ≤ d x y) {c : ℝ} (hc : 0 < c) :
+  QBDMathlib.Ch11.action G (fun x y => c * d x y) μ = QBDMathlib.Ch11.action G d μ
+'QBDMathlib.Ch13.action_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch13.weighted_curvature_variation_tendsto.{u_1} {E : ℕ → Type u_1} [(t : ℕ) → Fintype (E t)]
+  (N δK : (t : ℕ) → E t → ℝ) (ℓ₀ variationNorm : ℕ → ℝ) {C M : ℝ} (hC : 0 ≤ C)
+  (hℓ : Filter.Tendsto ℓ₀ Filter.atTop (nhds 0))
+  (hbound : ∀ (t : ℕ), |∑ e, N t e * δK t e| ≤ C * ℓ₀ t ^ 2 * variationNorm t) (hvar : ∀ (t : ℕ), variationNorm t ≤ M) :
+  Filter.Tendsto (fun t => ∑ e, N t e * δK t e) Filter.atTop (nhds 0)
+'QBDMathlib.Ch13.weighted_curvature_variation_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch13.log_sq_div_sqrt_tendsto : Filter.Tendsto (fun x => Real.log x ^ 2 / √x) Filter.atTop (nhds 0)
+'QBDMathlib.Ch13.log_sq_div_sqrt_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch13.bianchi_error_scaling (divergenceNorm ℓ₀ N : ℕ → ℝ) (C₁ C₂ : ℝ)
+  (hℓ : Filter.Tendsto ℓ₀ Filter.atTop (nhds 0)) (hN : Filter.Tendsto N Filter.atTop Filter.atTop)
+  (hnonneg : ∀ (t : ℕ), 0 ≤ divergenceNorm t)
+  (hbound : ∀ (t : ℕ), divergenceNorm t ≤ C₁ * ℓ₀ t ^ 2 + C₂ * (Real.log (N t) ^ 2 / √(N t))) :
+  Filter.Tendsto divergenceNorm Filter.atTop (nhds 0)
+'QBDMathlib.Ch13.bianchi_error_scaling' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch13.conservation_of_complexity_flux {V Ω E : Type} [Fintype V] [Fintype Ω] [Fintype E] {d : ℕ}
+  (tick : QBDMathlib.Ch13.SlotTick V Ω) (h : QBDMathlib.Ch13.HasStationarySlots tick) (slot : E → V × V)
+  (W : QBDMathlib.Ch12.EdgeWeights E) (n : E → Fin d → ℝ) :
+  (∀ (a b : V), QBDMathlib.Ch13.stressEnergy tick a b = 0) ∧
+    (∀ (a : V), ∑ b, (QBDMathlib.Ch13.stressEnergy tick a b + QBDMathlib.Ch13.stressEnergy tick b a) = 0) ∧
+      (∀ (a : V), ∑ b, QBDMathlib.Ch13.stressEnergy tick a b = 0 ∧ ∑ b, QBDMathlib.Ch13.stressEnergy tick b a = 0) ∧
+        QBDMathlib.Ch13.averagedStress tick slot W n = 0
+'QBDMathlib.Ch13.conservation_of_complexity_flux' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch13.stationary_weak_stress_zero.{u_1, u_2} {X : Type u_1} {V Ω : Type} [Fintype Ω] [TopologicalSpace X]
+  [CompactSpace X] [MeasurableSpace X] [BorelSpace X] (ν : MeasureTheory.Measure X) [MeasureTheory.IsFiniteMeasure ν]
+  [ν.IsOpenPosMeasure] (νt : ℕ → MeasureTheory.Measure X) {E : ℕ → Type u_2} [(t : ℕ) → Fintype (E t)] {d : ℕ}
+  (ticks : ℕ → X → QBDMathlib.Ch13.SlotTick V Ω) (h : ∀ (t : ℕ) (x : X), QBDMathlib.Ch13.HasStationarySlots (ticks t x))
+  (slot : (t : ℕ) → E t → V × V) (W : (t : ℕ) → X → QBDMathlib.Ch12.EdgeWeights (E t))
+  (n : (t : ℕ) → X → E t → Fin d → ℝ) (T : X → Matrix (Fin d) (Fin d) ℝ)
+  (hT : ∀ (i j : Fin d), Continuous fun x => T x i j)
+  (hweak :
+    ∀ (i j : Fin d) (φ : X → ℝ),
+      Continuous φ →
+        Filter.Tendsto
+          (fun t => ∫ (x : X), φ x * QBDMathlib.Ch13.averagedStress (ticks t x) (slot t) (W t x) (n t x) i j ∂νt t)
+          Filter.atTop (nhds (∫ (x : X), φ x * T x i j ∂ν)))
+  (x : X) : T x = 0
+'QBDMathlib.Ch13.stationary_weak_stress_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch13.emergent_field_equations.{u_1, u_2} {X : Type u_1} {V Ω : Type} [Fintype V] [Fintype Ω]
+  [TopologicalSpace X] [CompactSpace X] [MeasurableSpace X] [BorelSpace X] (ν : MeasureTheory.Measure X)
+  [MeasureTheory.IsFiniteMeasure ν] [ν.IsOpenPosMeasure] (νt : ℕ → MeasureTheory.Measure X) {E : ℕ → Type u_2}
+  [(t : ℕ) → Fintype (E t)] {d : ℕ} (W : (t : ℕ) → X → QBDMathlib.Ch12.EdgeWeights (E t))
+  (n : (t : ℕ) → X → E t → Fin d → ℝ) (slot : (t : ℕ) → E t → V × V) (graphs : ℕ → X → QBD.Ch11.CausalGraph V)
+  (ticks : ℕ → X → QBDMathlib.Ch13.SlotTick V Ω) (G T : X → Matrix (Fin d) (Fin d) ℝ) (κ : ℝ)
+  (hslot : ∀ (t : ℕ) (x : X) (e : E t), (ticks t x).potential (slot t e).1 (slot t e).2)
+  (hresponse :
+    ∀ (t : ℕ) (x : X) (v : V → V → ℝ),
+      (∀ (a b : V), ¬(ticks t x).potential a b → v a b = 0) →
+        ∑ a, ∑ b, v a b * QBDMathlib.Ch13.einsteinTensor (graphs t x) a b =
+          κ * ∑ a, ∑ b, v a b * QBDMathlib.Ch13.stressEnergy (ticks t x) a b)
+  (hG : ∀ (i j : Fin d), Continuous fun x => G x i j) (hT : ∀ (i j : Fin d), Continuous fun x => T x i j)
+  (hweakG :
+    ∀ (i j : Fin d) (φ : X → ℝ),
+      Continuous φ →
+        Filter.Tendsto
+          (fun t =>
+            ∫ (x : X),
+              φ x *
+                QBDMathlib.Ch12.tensorAverage (W t x) (n t x)
+                  (fun e => QBDMathlib.Ch13.einsteinTensor (graphs t x) (slot t e).1 (slot t e).2) i j ∂νt t)
+          Filter.atTop (nhds (∫ (x : X), φ x * G x i j ∂ν)))
+  (hweakT :
+    ∀ (i j : Fin d) (φ : X → ℝ),
+      Continuous φ →
+        Filter.Tendsto
+          (fun t =>
+            ∫ (x : X),
+              φ x *
+                QBDMathlib.Ch12.tensorAverage (W t x) (n t x)
+                  (fun e => QBDMathlib.Ch13.stressEnergy (ticks t x) (slot t e).1 (slot t e).2) i j ∂νt t)
+          Filter.atTop (nhds (∫ (x : X), φ x * T x i j ∂ν)))
+  (x : X) : G x = κ • T x
+'QBDMathlib.Ch13.emergent_field_equations' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch13.discrete_divergence_free_geometry {V : Type} [Fintype V] (G : QBD.Ch11.CausalGraph V)
+  (φ : QBD.Ch13.CausalAutomorphism G) {c : ℝ} (hc : 0 < c) (divergenceNorm ℓ₀ N : ℕ → ℝ) (C₁ C₂ : ℝ)
+  (hℓ : Filter.Tendsto ℓ₀ Filter.atTop (nhds 0)) (hN : Filter.Tendsto N Filter.atTop Filter.atTop)
+  (hnonneg : ∀ (t : ℕ), 0 ≤ divergenceNorm t)
+  (hbound : ∀ (t : ℕ), divergenceNorm t ≤ C₁ * ℓ₀ t ^ 2 + C₂ * (Real.log (N t) ^ 2 / √(N t))) :
+  ∑ e ∈ QBDMathlib.Ch11.edgeSet G,
+        QBDMathlib.Ch11.curvature (QBDMathlib.Ch11.graphCost G) (QBDMathlib.Ch11.causalDistribution G) (φ.toFun e.1)
+          (φ.toFun e.2) =
+      QBDMathlib.Ch11.action G (QBDMathlib.Ch11.graphCost G) (QBDMathlib.Ch11.causalDistribution G) ∧
+    QBDMathlib.Ch11.action G (fun x y => c * QBDMathlib.Ch11.graphCost G x y) (QBDMathlib.Ch11.causalDistribution G) =
+        QBDMathlib.Ch11.action G (QBDMathlib.Ch11.graphCost G) (QBDMathlib.Ch11.causalDistribution G) ∧
+      Filter.Tendsto divergenceNorm Filter.atTop (nhds 0)
+'QBDMathlib.Ch13.discrete_divergence_free_geometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch13.continuum_geometry_divergence_zero.{u_1, u_2} {X : Type u_1} [TopologicalSpace X] [CompactSpace X]
+  [MeasurableSpace X] [BorelSpace X] (ν : MeasureTheory.Measure X) [MeasureTheory.IsFiniteMeasure ν]
+  [ν.IsOpenPosMeasure] {E : ℕ → Type u_2} [(t : ℕ) → Fintype (E t)] (N : (t : ℕ) → E t → ℝ) (ℓ₀ : ℕ → ℝ)
+  (hℓ : Filter.Tendsto ℓ₀ Filter.atTop (nhds 0)) (divG : X → ℝ) (hdiv : Continuous divG)
+  (hcomparison :
+    ∀ (ψ : X → ℝ),
+      Continuous ψ →
+        ∃ δK variationNorm C M,
+          0 ≤ C ∧
+            (∀ (t : ℕ), |∑ e, N t e * δK t e| ≤ C * ℓ₀ t ^ 2 * variationNorm t) ∧
+              (∀ (t : ℕ), variationNorm t ≤ M) ∧
+                Filter.Tendsto (fun t => ∑ e, N t e * δK t e) Filter.atTop (nhds (-2 * ∫ (x : X), ψ x * divG x ∂ν)))
+  (x : X) : divG x = 0
+'QBDMathlib.Ch13.continuum_geometry_divergence_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
