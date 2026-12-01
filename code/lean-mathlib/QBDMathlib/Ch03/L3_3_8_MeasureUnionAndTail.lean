@@ -54,7 +54,44 @@ theorem conflict_diameter_tail_tendsto (degree : ℕ) {p : ℝ} (p₀ : 0 ≤ p)
     (p ^ (QBD.Ch03.halfDiameter m - 1) * p)
   ring
 
+/-- Bound the diameter event by enumerating walks and contracting each conditional prefix chain. -/
+theorem conditional_conflict_measure_bound_from_graph {Ω : Type*} [MeasurableSpace Ω]
+    (μ : Measure Ω) [IsProbabilityMeasure μ] {given : Set Ω} (given₀ : μ given ≠ 0)
+    {N degree m : ℕ} {neighbors : Fin N → List (Fin N)}
+    (bounded : ∀ v, (neighbors v).length ≤ degree)
+    (reciprocal : ∀ {u v}, v ∈ neighbors u → u ∈ neighbors v)
+    (root : Fin N) (mpos : 1 ≤ m) {p : ℝ} (p₀ : 0 ≤ p) :
+    let radius := QBD.Ch03.halfDiameter m
+    let walks := QBD.Ch03.nonBacktrackingWalks neighbors root radius
+    ∀ (event : ∀ w ∈ walks, Set Ω) (chain : ∀ w ∈ walks, ℕ → Set Ω),
+      (∀ w hw, event w hw = chain w hw radius) →
+      (∀ w hw k, k < radius →
+        (cond μ given).real (chain w hw (k + 1)) ≤ p * (cond μ given).real (chain w hw k)) →
+      ∀ {diameter : Set Ω}, diameter ⊆ ⋃ w, ⋃ hw : w ∈ walks, event w hw →
+        (cond μ given).real diameter ≤ realConflictTail degree m p := by
+  intro radius walks event chain terminal contracts diameter cover
+  let conditionalProbability := cond_isProbabilityMeasure (μ := μ) given₀
+  have positive : 1 ≤ radius := by
+    change 1 ≤ QBD.Ch03.halfDiameter m
+    unfold QBD.Ch03.halfDiameter
+    omega
+  let indexed (i : Fin walks.length) := event walks[i.val] (List.getElem_mem i.isLt)
+  apply conditional_conflict_measure_bound μ given₀ degree m p₀ Finset.univ indexed
+  · simpa [walks, radius] using
+      QBD.Ch03.bounded_degree_nonbacktracking_count bounded reciprocal root positive
+  · intro i _
+    dsimp only [indexed]
+    rw [terminal]
+    exact QBDMathlib.Ch02.prefix_chain_measure_bound (cond μ given) p₀ _ radius (contracts _ _)
+  · intro x hx
+    have covered := cover hx
+    simp only [Set.mem_iUnion] at covered
+    obtain ⟨w, hw, member⟩ := covered
+    obtain ⟨i, hi, rfl⟩ := List.getElem_of_mem hw
+    exact Set.mem_iUnion.mpr ⟨⟨i, hi⟩, Set.mem_iUnion.mpr ⟨Finset.mem_univ _, member⟩⟩
+
 end QBDMathlib.Ch03
 
 #print axioms QBDMathlib.Ch03.conditional_conflict_measure_bound
 #print axioms QBDMathlib.Ch03.conflict_diameter_tail_tendsto
+#print axioms QBDMathlib.Ch03.conditional_conflict_measure_bound_from_graph

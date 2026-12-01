@@ -1,4 +1,5 @@
 'QBD.Ch02.isolated_cycle_chordless' does not depend on any axioms
-'QBD.Ch02.isolated_cycle_two_path' depends on axioms: [propext, Quot.sound]
 'QBD.Ch02.reciprocal_chord_threshold' depends on axioms: [propext, Quot.sound]
 'QBD.Ch02.chorded_cycle_asymmetric_irreflexive' depends on axioms: [propext, Quot.sound]
+'QBD.Ch02.chord_splits_simple_cycle' depends on axioms: [propext, Quot.sound]
+'QBD.Ch02.shortest_cycle_is_chordless' depends on axioms: [propext, Quot.sound]

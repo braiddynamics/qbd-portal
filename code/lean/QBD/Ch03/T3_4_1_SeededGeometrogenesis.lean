@@ -29,6 +29,45 @@ theorem seeded_geometrogenesis {N : Nat} {G : VacuumTopology N} (seed : RootSeed
     seed_outcome_weight_nonnegative p q (Rat.le_of_lt positive) pBound qNonnegative qBound,
     one_tick_seed_sector_survival p q⟩
 
+/-- Either cross-branch chord creates a distinct triangle that survives either original-leg deletion. -/
+theorem general_seed_one_tick_triangle_survival {N : Nat} {G : VacuumTopology N}
+    (seed : RootSeed G) (regular : G.RegularBranching 3) :
+    ∃ a b, a ≠ b ∧
+      ∀ c : Fin N, c = a ∨ c = b →
+        GeometricSite seed.snapshot.edges seed.endpoint G.r c ∧ c ≠ seed.middle ∧
+        ¬ seed.snapshot.toDiGraph.ThreeCycle seed.endpoint G.r c ∧
+        let added : DiGraph (Fin N) :=
+          ⟨fun u v => seed.snapshot.edges (u, v) ∨ (u, v) = (c, seed.endpoint)⟩
+        added.ThreeCycle seed.endpoint G.r c ∧
+        (∀ deleted : Edge (Fin N), deleted = (G.r, seed.middle) ∨
+            deleted = (seed.middle, seed.endpoint) →
+          (⟨fun u v => added.Adj u v ∧ (u, v) ≠ deleted⟩ : DiGraph (Fin N)).ThreeCycle
+            seed.endpoint G.r c) := by
+  obtain ⟨a, b, distinct, otherA, otherB, first, second⟩ := two_cross_branch_sites seed regular
+  refine ⟨a, b, distinct, ?_⟩
+  intro c hc
+  have site : GeometricSite seed.snapshot.edges seed.endpoint G.r c := by
+    rcases hc with rfl | rfl
+    · exact first.1
+    · exact second.1
+  have other : c ≠ seed.middle := by
+    rcases hc with rfl | rfl
+    · exact otherA
+    · exact otherB
+  obtain ⟨⟨endRoot, rootC, endC, returnEdge, branchEdge⟩, _, _⟩ := site.1
+  refine ⟨site, other, fun old => site.2 old.2, ?_, ?_⟩
+  · exact ⟨⟨endRoot, rootC, endC, Or.inl returnEdge, Or.inl branchEdge⟩, Or.inr rfl⟩
+  · intro deleted hd
+    have avoids : (seed.endpoint, G.r) ≠ deleted ∧ (G.r, c) ≠ deleted ∧
+        (c, seed.endpoint) ≠ deleted := by
+      have ⟨rootMiddle, middleEnd, _⟩ := seed.distinct
+      rcases hd with rfl | rfl
+      · simp [Prod.mk.injEq, endRoot, rootC.symm, other]
+      · simp [Prod.mk.injEq, middleEnd.symm, rootMiddle, other]
+    exact ⟨⟨endRoot, rootC, endC, ⟨Or.inl returnEdge, avoids.1⟩,
+      ⟨Or.inl branchEdge, avoids.2.1⟩⟩, ⟨Or.inr rfl, avoids.2.2⟩⟩
+
 end QBD.Ch03
 
 #print axioms QBD.Ch03.seeded_geometrogenesis
+#print axioms QBD.Ch03.general_seed_one_tick_triangle_survival

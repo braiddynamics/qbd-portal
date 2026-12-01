@@ -1,2 +1,23 @@
+Axiom audit
+
 'QBDMathlib.Ch03.conditional_conflict_measure_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'QBDMathlib.Ch03.conflict_diameter_tail_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch03.conditional_conflict_measure_bound_from_graph' depends on axioms: [propext,
+
+New theorem signatures
+
+ Classical.choice,
+ Quot.sound]
+QBDMathlib.Ch03.conditional_conflict_measure_bound_from_graph.{u_1} {Ω : Type u_1} [MeasurableSpace Ω]
+  (μ : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure μ] {given : Set Ω} (given₀ : μ given ≠ 0)
+  {N degree m : ℕ} {neighbors : Fin N → List (Fin N)} (bounded : ∀ (v : Fin N), (neighbors v).length ≤ degree)
+  (reciprocal : ∀ {u v : Fin N}, v ∈ neighbors u → u ∈ neighbors v) (root : Fin N) (mpos : 1 ≤ m) {p : ℝ} (p₀ : 0 ≤ p) :
+  have radius := QBD.Ch03.halfDiameter m;
+  have walks := QBD.Ch03.nonBacktrackingWalks neighbors root radius;
+  ∀ (event : (w : List (Fin N)) → w ∈ walks → Set Ω) (chain : (w : List (Fin N)) → w ∈ walks → ℕ → Set Ω),
+    (∀ (w : List (Fin N)) (hw : w ∈ walks), event w hw = chain w hw radius) →
+      (∀ (w : List (Fin N)) (hw : w ∈ walks),
+          ∀ k < radius, μ[|given].real (chain w hw (k + 1)) ≤ p * μ[|given].real (chain w hw k)) →
+        ∀ {diameter : Set Ω},
+          diameter ⊆ ⋃ w, ⋃ (hw : w ∈ walks), event w hw →
+            μ[|given].real diameter ≤ QBDMathlib.Ch03.realConflictTail degree m p

@@ -49,10 +49,41 @@ theorem scar_multi_tick_induction {V : Type} (E A D : Nat → Edge V → Prop)
       exact (step t e).mpr ⟨Or.inl ih,
         scar_edges_immune_to_deletion (grammar t) ⟨ih, triangleFree t⟩⟩
 
+private theorem length_filter_le_add {V : Type} (vertices : List V) (post old added : V → Bool)
+    (covered : ∀ u, post u = true → old u = true ∨ added u = true) :
+    (vertices.filter post).length ≤ (vertices.filter old).length + (vertices.filter added).length := by
+  induction vertices with
+  | nil => simp
+  | cons u rest ih =>
+    have hu := covered u
+    cases hp : post u <;> cases ho : old u <;> cases ha : added u <;>
+      simp [hp, ho, ha] at hu ⊢ <;> omega
+
+theorem frozen_tick_degree_increment_bound {N : Nat} (G : TimestampedGraph (Fin N))
+    (outcome : FrozenTickOutcome G) (v : Fin N) :
+    letI := Classical.propDecidable
+    let addedOut := ((List.finRange N).filter fun u =>
+      decide (retainedAdditions (frozenAdditions G outcome) (v, u))).length
+    let addedIn := ((List.finRange N).filter fun u =>
+      decide (retainedAdditions (frozenAdditions G outcome) (u, v))).length
+    d_tot (realizeFrozenTick G outcome).E v ≤ d_tot G.E v + addedOut + addedIn := by
+  classical
+  dsimp only
+  have covered (e : Edge (Fin N)) : (realizeFrozenTick G outcome).E e = true →
+      G.E e = true ∨ decide (retainedAdditions (frozenAdditions G outcome) e) = true := by
+    intro present
+    change decide (evolutionEdges G.edges (retainedAdditions (frozenAdditions G outcome))
+      (frozenDeletions G outcome) e) = true at present
+    simpa only [decide_eq_true_eq] using (of_decide_eq_true present).1
+  have incoming := length_filter_le_add (List.finRange N) _ _ _ (fun u => covered (u, v))
+  have outgoing := length_filter_le_add (List.finRange N) _ _ _ (fun u => covered (v, u))
+  unfold d_tot d_in d_out inNeighbors outNeighbors
+  omega
+
 end QBD.Ch05
 
 #print axioms QBD.Ch05.absorbing_state_stationary
 #print axioms QBD.Ch05.scar_edges_immune_to_deletion
 #print axioms QBD.Ch05.acyclic_dag_deletion_empty
 #print axioms QBD.Ch05.acyclic_scheduler_monotonic_expansion
-#print axioms QBD.Ch05.scar_multi_tick_induction
+#print axioms QBD.Ch05.frozen_tick_degree_increment_bound

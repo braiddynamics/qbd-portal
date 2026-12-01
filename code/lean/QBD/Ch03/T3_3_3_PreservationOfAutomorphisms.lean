@@ -45,10 +45,45 @@ theorem preservation_of_automorphisms {State Outcome : Type u} [DecidableEq Stat
   exact ⟨fun G o fixedG fixedO => by rw [← mergeMap, fixedG, fixedO],
     covariant_conflict_resolution law merge stateMap outcomeMap injective lawMap mergeMap⟩
 
+/-- Relabel each vertex of the ordered support of a geometric site. -/
+def AnnotatedAutomorphism.actSite {N nv ne : Nat} {S : AnnotatedStateSpace N nv ne}
+    (φ : AnnotatedAutomorphism S) (s : Fin N × Fin N × Fin N) : Fin N × Fin N × Fin N :=
+  (φ.perm s.1, φ.perm s.2.1, φ.perm s.2.2)
+
+/-- Eligibility and strict priority selection against proposed conflicts are invariant under relabeling. -/
+theorem automorphism_preserves_sites_and_retained {N nv ne : Nat} {S : AnnotatedStateSpace N nv ne}
+    (φ : AnnotatedAutomorphism S)
+    (proposed : (Fin N × Fin N × Fin N) → Prop)
+    (conflict : (Fin N × Fin N × Fin N) → (Fin N × Fin N × Fin N) → Prop)
+    (score : (Fin N × Fin N × Fin N) → Nat)
+    (proposalEquivariant : ∀ s, proposed (φ.actSite s) ↔ proposed s)
+    (conflictEquivariant : ∀ s t, conflict (φ.actSite s) (φ.actSite t) ↔ conflict s t)
+    (priorityEquivariant : ∀ s t, score (φ.actSite s) < score (φ.actSite t) ↔ score s < score t)
+    (s : Fin N × Fin N × Fin N) :
+    (GeometricSite S.snapshot.edges (φ.actSite s).1 (φ.actSite s).2.1 (φ.actSite s).2.2 ↔
+      GeometricSite S.snapshot.edges s.1 s.2.1 s.2.2) ∧
+    (Retained (fun s t => proposed t ∧ conflict s t) score (φ.actSite s) ↔
+      Retained (fun s t => proposed t ∧ conflict s t) score s) := by
+  refine ⟨annotated_site_equivariance φ s.1 s.2.1 s.2.2, ?_⟩
+  have surjective (t : Fin N × Fin N × Fin N) : ∃ u, φ.actSite u = t := by
+    obtain ⟨a, b, c⟩ := t
+    obtain ⟨x, rfl⟩ := φ.bijective.2 a
+    obtain ⟨y, rfl⟩ := φ.bijective.2 b
+    obtain ⟨z, rfl⟩ := φ.bijective.2 c
+    exact ⟨(x, y, z), rfl⟩
+  constructor
+  · intro keep t ht
+    exact (priorityEquivariant t s).mp
+      (keep (φ.actSite t) ⟨(proposalEquivariant t).mpr ht.1, (conflictEquivariant s t).mpr ht.2⟩)
+  · intro keep t ht
+    obtain ⟨u, rfl⟩ := surjective t
+    exact (priorityEquivariant u s).mpr
+      (keep u ⟨(proposalEquivariant u).mp ht.1, (conflictEquivariant s u).mp ht.2⟩)
+
 end QBD.Ch03
 
 #print axioms QBD.Ch03.equivariant_preserves_symmetry
-#print axioms QBD.Ch03.invariant_iff_union_of_orbits
 #print axioms QBD.Ch03.orbit_complete_addition_preserves_automorphism
 #print axioms QBD.Ch03.orbit_splitting_breaks_automorphism
 #print axioms QBD.Ch03.preservation_of_automorphisms
+#print axioms QBD.Ch03.automorphism_preserves_sites_and_retained

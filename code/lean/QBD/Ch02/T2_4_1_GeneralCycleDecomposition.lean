@@ -64,9 +64,33 @@ theorem general_cycle_decomposition {n : Nat} (size : 4 ≤ n)
   exact ⟨j, finish, run, terminal, total, descent, fun large =>
     pruning_preserves_chorded_perimeter_axiom1 large run⟩
 
+/-- Deletion prunes any finite graph to cycles of length at most three and preserves causal links. -/
+theorem general_finite_graph_cycle_pruning {n : Nat} (edges : List (Edge (Fin n)))
+    (distinct : edges.Nodup) :
+    ∃ (j : Nat) (finish : List (Edge (Fin n))), j ≤ edges.length ∧
+      PruneRun j edges finish ∧ longestCycle finish ≤ 3 ∧ finish ⊆ edges ∧
+      (j > 0 → CyclePotentialLess (potential finish) (potential edges)) ∧
+      (DirectedCausalLink (fun a b => (a, b) ∈ edges) →
+        DirectedCausalLink (fun a b => (a, b) ∈ finish)) := by
+  obtain ⟨j, finish, run, budget, terminal⟩ := pruning_terminates edges distinct
+  have subset := prune_subset run
+  refine ⟨j, finish, budget, run, terminal, subset, ?_, ?_⟩
+  · intro positive
+    cases run with
+    | zero => omega
+    | next step _ =>
+      cases step with
+      | remove active long _ =>
+        have lower := length_le_longestCycle active
+        exact Prod.Lex.left _ _ (show longestCycle finish < longestCycle edges by omega)
+  · intro causal a b forward
+    obtain ⟨distinct, noReverse⟩ := causal a b (subset forward)
+    exact ⟨distinct, fun backward => noReverse (subset backward)⟩
+
 end QBD.Ch02
 
 #print axioms QBD.Ch02.general_cycle_decomposition
 #print axioms QBD.Ch02.pruning_preserves_chorded_perimeter_axiom1
 #print axioms QBD.Ch02.unguarded_four_cycle_reciprocity
 #print axioms QBD.Ch02.unguarded_four_cycle_terminal_reciprocity
+#print axioms QBD.Ch02.general_finite_graph_cycle_pruning

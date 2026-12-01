@@ -49,6 +49,29 @@ theorem real_score_gap :
   have nonneg : 0 ≤ Real.logb 2 3 := Real.logb_nonneg (by norm_num) (by norm_num)
   linarith
 
+theorem logb_two_three_bounds : (1 : ℝ) < Real.logb 2 3 ∧ Real.logb 2 3 < 2 := by
+  constructor
+  · calc
+      1 = Real.logb 2 2 := log2_two.symm
+      _ < Real.logb 2 3 := Real.logb_lt_logb (by norm_num) (by norm_num) (by norm_num)
+  · calc
+      Real.logb 2 3 < Real.logb 2 4 := Real.logb_lt_logb (by norm_num) (by norm_num) (by norm_num)
+      _ = 2 := log2_four
+
+/-- The gap exceeds three fifths throughout the range beginning at weight two fifths. -/
+theorem core_orbit_real_score_gap_interval (w : ℝ) (hw : 2 / 5 ≤ w) :
+    structuralOptimalityScore w (Real.logb 2 8) (orbitEntropy 10 ![2, 2, 2, 4]) + 3 / 5 <
+      structuralOptimalityScore w (Real.logb 2 48) (orbitEntropy 10 ![1, 3, 6]) := by
+  have ⟨lower, upper⟩ := logb_two_three_bounds
+  have increasing : 0 ≤ (w - 2 / 5) * (1 / 5 + 19 / 10 * Real.logb 2 3) :=
+    mul_nonneg (sub_nonneg.mpr hw) (by linarith)
+  simp [structuralOptimalityScore, orbitEntropy, Fin.sum_univ_succ]
+  rw [log2_eight, log2_fortyEight]
+  simp [log2_over_ten, log2_four, log2_six]
+  have margin : 0 < (7 / 50 : ℝ) * (2 - Real.logb 2 3) :=
+    mul_pos (by norm_num) (sub_pos.mpr upper)
+  nlinarith only [margin, increasing]
+
 /-- The same comparison for the orbit partition verified by Core and used in §3.2.11. -/
 theorem core_orbit_real_score_gap :
     QBD.Ch03.expandedOrbitSizes QBD.Ch03.starSkeleton = [1, 3, 6] ∧
@@ -60,11 +83,8 @@ theorem core_orbit_real_score_gap :
   obtain ⟨_, _, _, _, betheCount, caterpillarCount⟩ := QBD.Ch03.ten_vertex_symmetry_factors
   refine ⟨QBD.Ch03.ten_vertex_orbit_sizes.1, QBD.Ch03.ten_vertex_orbit_sizes.2,
     betheCount, caterpillarCount, ?_⟩
-  simp [structuralOptimalityScore, orbitEntropy, Fin.sum_univ_succ]
-  rw [log2_eight, log2_fortyEight]
-  simp [log2_over_ten, log2_four, log2_six]
-  have nonneg : 0 ≤ Real.logb 2 3 := Real.logb_nonneg (by norm_num) (by norm_num)
-  linarith
+  exact (lt_add_of_pos_right _ (by norm_num : (0 : ℝ) < 3 / 5)).trans
+    (core_orbit_real_score_gap_interval (1 / 2) (by norm_num))
 
 /-- In a family of regular Bethe fragments reaching depth `d`, Core's finite handshaking
 identity expresses the leaf fraction as its limiting value plus a term vanishing with size. -/
@@ -103,7 +123,8 @@ theorem trivalent_leaf_fraction_tendsto {N : ℕ → ℕ}
 
 end QBDMathlib.Ch03
 
-#print axioms QBDMathlib.Ch03.real_score_gap
+#print axioms QBDMathlib.Ch03.logb_two_three_bounds
+#print axioms QBDMathlib.Ch03.core_orbit_real_score_gap_interval
 #print axioms QBDMathlib.Ch03.core_orbit_real_score_gap
 #print axioms QBDMathlib.Ch03.bethe_leaf_fraction_tendsto
 #print axioms QBDMathlib.Ch03.trivalent_leaf_fraction_tendsto

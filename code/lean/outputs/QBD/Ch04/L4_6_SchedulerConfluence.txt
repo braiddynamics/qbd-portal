@@ -2,3 +2,4 @@
 'QBD.Ch04.dynamic_race_free_invariance' does not depend on any axioms
 'QBD.Ch04.parallel_addition_commutes' depends on axioms: [propext, Quot.sound]
 'QBD.Ch04.parallel_addition_idempotent' depends on axioms: [propext, Quot.sound]
+'QBD.Ch04.evolutionOperator_perm_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]

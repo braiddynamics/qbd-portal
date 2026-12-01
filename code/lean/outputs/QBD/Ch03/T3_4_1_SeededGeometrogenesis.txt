@@ -1,1 +1,21 @@
+Axiom audit
+
 'QBD.Ch03.seeded_geometrogenesis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBD.Ch03.general_seed_one_tick_triangle_survival' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+New theorem signatures
+
+QBD.Ch03.general_seed_one_tick_triangle_survival {N : Nat} {G : QBD.Ch03.VacuumTopology N} (seed : QBD.Ch03.RootSeed G)
+  (regular : G.RegularBranching 3) :
+  ∃ a b,
+    a ≠ b ∧
+      ∀ (c : Fin N),
+        c = a ∨ c = b →
+          QBD.Ch03.GeometricSite seed.snapshot.edges seed.endpoint G.r c ∧
+            c ≠ seed.middle ∧
+              ¬seed.snapshot.toDiGraph.ThreeCycle seed.endpoint G.r c ∧
+                have added := { Adj := fun u v => seed.snapshot.edges (u, v) ∨ (u, v) = (c, seed.endpoint) };
+                added.ThreeCycle seed.endpoint G.r c ∧
+                  ∀ (deleted : QBD.Edge (Fin N)),
+                    deleted = (G.r, seed.middle) ∨ deleted = (seed.middle, seed.endpoint) →
+                      { Adj := fun u v => added.Adj u v ∧ (u, v) ≠ deleted }.ThreeCycle seed.endpoint G.r c

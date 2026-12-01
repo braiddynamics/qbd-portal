@@ -40,10 +40,28 @@ theorem support_inclusion {N : Nat} {A B : History N} (h : HistoricalInclusion A
     HistoricalInclusion (historySupport A) (historySupport B) :=
   fun _ ⟨w, hw, endpoint⟩ => ⟨w, h w hw, endpoint⟩
 
+theorem evolveSubstrate_ledger_monotone {N : Nat} (G : CausalGraphSubstrate N)
+    (A D : Edge (Fin N) → Prop) :
+    HistoricalInclusion (· ∈ G.ledger) (· ∈ (evolveSubstrate G A D).ledger) := by
+  intro w hw
+  exact List.mem_append.mpr (Or.inl hw)
+
+theorem evolveSubstrate_trajectory_monotone {N : Nat}
+    (traj : Nat → CausalGraphSubstrate N) (A D : Nat → Edge (Fin N) → Prop)
+    (step : ∀ t, traj (t + 1) = evolveSubstrate (traj t) (A t) (D t))
+    {t₁ t₂ : Nat} (ordered : t₁ ≤ t₂) :
+    HistoricalInclusion (· ∈ (traj t₁).ledger) (· ∈ (traj t₂).ledger) := by
+  intro w hw
+  induction ordered with
+  | refl => exact hw
+  | step h ih =>
+    rw [step]
+    exact evolveSubstrate_ledger_monotone _ _ _ w ih
+
 end QBD.Ch04
 
-#print axioms QBD.Ch04.cumulative_history_step_monotonicity
-#print axioms QBD.Ch04.cumulative_history_add_monotonicity
 #print axioms QBD.Ch04.cumulative_history_transitive_monotonicity
 #print axioms QBD.Ch04.append_includes
 #print axioms QBD.Ch04.support_inclusion
+#print axioms QBD.Ch04.evolveSubstrate_ledger_monotone
+#print axioms QBD.Ch04.evolveSubstrate_trajectory_monotone

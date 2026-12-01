@@ -1,4 +1,5 @@
 'QBDMathlib.Ch05.covariance_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
 'QBDMathlib.Ch05.controlled_fluctuations' depends on axioms: [propext, Classical.choice, Quot.sound]
-'QBDMathlib.Ch05.controlled_fluctuations_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
-'QBDMathlib.Ch05.controlled_fluctuations_in_probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch05.empirical_mean_variance_eq_cov_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch05.empirical_mean_fluctuations_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch05.empirical_mean_lln_in_probability' depends on axioms: [propext, Classical.choice, Quot.sound]

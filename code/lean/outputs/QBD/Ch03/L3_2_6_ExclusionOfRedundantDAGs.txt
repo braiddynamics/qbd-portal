@@ -1,1 +1,10 @@
+Axiom audit
+
 'QBD.Ch03.VacuumTopology.exclusion_of_redundant_dags' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBD.Ch03.VacuumTopology.excess_edges_force_reconvergence' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+New theorem signatures
+
+QBD.Ch03.VacuumTopology.excess_edges_force_reconvergence {N : Nat} (E : QBD.FinDiGraph N) (r : Fin N)
+  (root : QBD.d_in E r = 0) (nonroot : ∀ (v : Fin N), v ≠ r → 1 ≤ QBD.d_in E v)
+  (excess : N - 1 < (List.map (QBD.d_in E) (List.finRange N)).sum) : ∃ v, 2 ≤ QBD.d_in E v

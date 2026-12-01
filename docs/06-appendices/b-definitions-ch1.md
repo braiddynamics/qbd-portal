@@ -884,16 +884,17 @@ Section 1.3.6.1 formalizes the properties of the QBD proof regarding backward ac
 
 ### 1.3.6.2 Type-Theoretic Validation via Lean 4 Core {#1.3.6.2}
 
-:::note[**Lean 4 Encoding of Backward Accumulation via Append-Only Ledgers and Edge Balance**]
+:::note[**Lean 4 Encoding of Backward Accumulation via Append-Only Ledgers and Substrate Trajectories**]
 :::
 
-Type-theoretic certification of the occurrence accumulation and active-tick bounds established in **Backward Accumulation** <Ref id="1.3.6" label="§1.3.6" /> proceeds via the following verification strategy:
+Type-theoretic certification of the occurrence accumulation, edge-count balance, and concrete substrate-trajectory bounds established in **Backward Accumulation** <Ref id="1.3.6" label="§1.3.6" /> proceeds via the following verification strategy:
 
-1.  **Model:** Duplicate-free append-only occurrence ledgers, fixed-vertex asymmetric loop-free edit histories, per-tick insertion and deletion counts, and half-open window sums represent the cumulative historical record and edge-count balance.
-2.  **Certified Claims:** The module certifies pairwise disjointness of per-tick increments, monotonic ledger inclusion, the occurrence growth lower bound, telescoping edge-count balance, and the uniform observation-ledger bound on active ticks in **Backward Accumulation** <Ref id="1.3.6.1" label="§1.3.6.1" />.
-3.  **Scope Boundary:** One-to-one recording of insertions and exact per-tick edge balance on a fixed vertex set are supplied as discrete premises. Real-valued conditional Shannon entropy summation remains outside this combinatorial Core certificate.
+1.  **Model:** Duplicate-free append-only occurrence ledgers, fixed-vertex asymmetric loop-free edit histories, concrete causal-graph substrate trajectories, and half-open window sums represent cumulative historical accumulation and edge balance.
+2.  **Certified Claims:** The module certifies pairwise disjointness of per-tick increments, monotonic ledger inclusion, occurrence growth lower bounds, exact unit edge-count updates under adjacency addition and deletion, direct lifting of concrete substrate trajectories into temporal edit histories, and the uniform observation-ledger bound on active ticks in **Backward Accumulation** <Ref id="1.3.6.1" label="§1.3.6.1" />.
+3.  **Scope Boundary:** The active-tick bound is instantiated directly on concrete finite causal-graph substrate trajectories. Real-valued conditional Shannon entropy summation remains outside this combinatorial Core certificate.
 
 ```lean
+import QBD.Ch01.T1_5_4_VacuumRepertoire
 import QBD.Ch01.Defs
 
 namespace QBD.Ch01
@@ -1080,19 +1081,196 @@ theorem observation_active_tick_bound {Ω : Type u} {N : Nat} (history : Tempora
   have edges := (asymmetric_adjacency_edge_bound _ (history.asymmetric a)).2
   omega
 
+/-- Read a Boolean adjacency at its off-diagonal coordinates. -/
+def offDiagonalAdjacency {N : Nat} (G : FinDiGraph N) : LoopFreeAdjacency N :=
+  fun e => G (e.source, e.target)
+
+private theorem edgeCount_update {N : Nat} (G : FinDiGraph N) (u v : Fin N)
+    (different : u ≠ v) (value : Bool) :
+    edgeCount (offDiagonalAdjacency (updateAt G (u, v) value)) + (G (u, v)).toNat =
+      edgeCount (offDiagonalAdjacency G) + value.toNat := by
+  let coords := List.ofFn (fun i : Fin (N * (N - 1)) => offDiagonalAt i)
+  let edited : OffDiagonal N := ⟨u, v, different.symm⟩
+  have distinct : coords.Nodup := by
+    apply List.nodup_iff_eq_of_getElem_eq.2
+    intro i j hi hj eq
+    simp only [coords, List.getElem_ofFn] at eq
+    have indices := congrArg offDiagonalIndex eq
+    rw [offDiagonal_index_at, offDiagonal_index_at] at indices
+    exact congrArg Fin.val indices
+  have member : edited ∈ coords :=
+    List.mem_ofFn.2 ⟨offDiagonalIndex edited, offDiagonal_at_index edited⟩
+  obtain ⟨before, after, split, _⟩ := List.eq_append_cons_of_mem member
+  rw [split, List.nodup_append] at distinct
+  have unchanged (x : OffDiagonal N) (other : x ≠ edited) :
+      offDiagonalAdjacency (updateAt G (u, v) value) x = offDiagonalAdjacency G x := by
+    have differentPair : (x.source, x.target) ≠ (u, v) := by
+      intro same
+      apply other
+      cases x
+      simp only [Prod.mk.injEq] at same
+      obtain ⟨rfl, rfl⟩ := same
+      rfl
+    simp [offDiagonalAdjacency, updateAt, differentPair]
+  have beforeCount : before.countP (offDiagonalAdjacency (updateAt G (u, v) value)) =
+      before.countP (offDiagonalAdjacency G) :=
+    List.countP_congr fun x hx => by
+      rw [unchanged x (fun eq => distinct.2.2 x hx edited (by simp) eq)]
+  have afterCount : after.countP (offDiagonalAdjacency (updateAt G (u, v) value)) =
+      after.countP (offDiagonalAdjacency G) :=
+    List.countP_congr fun x hx => by
+      rw [unchanged x (fun eq => (List.nodup_cons.1 distinct.2.1).1 (eq ▸ hx))]
+  have indicator (b : Bool) : (if b then (1 : Nat) else 0) = b.toNat := by
+    cases b <;> rfl
+  have countCons (p : OffDiagonal N → Bool) :
+      (edited :: after).countP p = after.countP p + (p edited).toNat := by
+    rw [List.countP_cons, indicator]
+  have newValue : offDiagonalAdjacency (updateAt G (u, v) value) edited = value := by
+    simp [offDiagonalAdjacency, edited, updateAt]
+  change (coords.filter _).length + _ = (coords.filter _).length + _
+  rw [← List.countP_eq_length_filter, ← List.countP_eq_length_filter, split,
+    List.countP_append, List.countP_append, countCons, countCons, beforeCount, afterCount, newValue]
+  change before.countP (offDiagonalAdjacency G) +
+      (after.countP (offDiagonalAdjacency G) + value.toNat) + (G (u, v)).toNat =
+    before.countP (offDiagonalAdjacency G) +
+      (after.countP (offDiagonalAdjacency G) + (G (u, v)).toNat) + value.toNat
+  omega
+
+theorem edgeCount_addAdjacency {N : Nat} (G : FinDiGraph N) (u v : Fin N)
+    (different : u ≠ v) (absent : G (u, v) = false) :
+    edgeCount (offDiagonalAdjacency (addAdjacency u v G)) =
+      edgeCount (offDiagonalAdjacency G) + 1 := by
+  simpa [addAdjacency, absent] using edgeCount_update G u v different true
+
+theorem edgeCount_delAdjacency {N : Nat} (G : FinDiGraph N) (u v : Fin N)
+    (different : u ≠ v) (present : G (u, v) = true) :
+    edgeCount (offDiagonalAdjacency (delAdjacency u v G)) + 1 =
+      edgeCount (offDiagonalAdjacency G) := by
+  simpa [delAdjacency, present] using edgeCount_update G u v different false
+
+/-- An initial valid substrate and a policy choosing a legal edit or an idle observation. -/
+structure SubstrateTrajectory (N : Nat) where
+  initial : CausalGraphSubstrate N
+  initial_valid : initial.Valid
+  choose : (t : Nat) → (G : CausalGraphSubstrate N) → Option (ElementaryTaskSpace G)
+
+private def applyOptionalEdit {N : Nat} {G : CausalGraphSubstrate N}
+    (task : Option (ElementaryTaskSpace G)) : CausalGraphSubstrate N :=
+  match task with
+  | none => G
+  | some edit => edit.apply
+
+/-- The observation index advances on idle steps as well as edits. -/
+def SubstrateTrajectory.state {N : Nat} (traj : SubstrateTrajectory N) : Nat → CausalGraphSubstrate N
+  | 0 => traj.initial
+  | t + 1 => applyOptionalEdit (traj.choose t (traj.state t))
+
+theorem SubstrateTrajectory.state_valid {N : Nat} (traj : SubstrateTrajectory N) (t : Nat) :
+    (traj.state t).Valid := by
+  induction t with
+  | zero => exact traj.initial_valid
+  | succ t ih =>
+    change (applyOptionalEdit (traj.choose t (traj.state t))).Valid
+    cases traj.choose t (traj.state t) with
+    | none => exact ih
+    | some task => exact task.apply_valid ih
+
+private def editRecords {N : Nat} {G : CausalGraphSubstrate N} :
+    Option (ElementaryTaskSpace G) → List (CreationOccurrence N)
+  | some ⟨.add u v, _⟩ => [⟨(u, v), G.tick + 1, newCreationHeight G.snapshot u⟩]
+  | _ => []
+
+private def editInsertions {N : Nat} {G : CausalGraphSubstrate N} :
+    Option (ElementaryTaskSpace G) → Nat
+  | some ⟨.add _ _, _⟩ => 1
+  | _ => 0
+
+private def editDeletions {N : Nat} {G : CausalGraphSubstrate N} :
+    Option (ElementaryTaskSpace G) → Nat
+  | some ⟨.del _ _, _⟩ => 1
+  | _ => 0
+
+private theorem nodup_of_key_nodup {α β : Type} (key : α → β) {xs : List α}
+    (unique : (xs.map key).Nodup) : xs.Nodup := by
+  induction xs with
+  | nil => simp
+  | cons x xs ih =>
+    obtain ⟨fresh, rest⟩ := List.nodup_cons.1 unique
+    exact List.nodup_cons.2 ⟨fun member => fresh (List.mem_map_of_mem member), ih rest⟩
+
+/-- Extract the active adjacency, edit counts and retained records from the legal run. -/
+def SubstrateTrajectory.toTemporalEditHistory {N : Nat} (traj : SubstrateTrajectory N) :
+    TemporalEditHistory (CreationOccurrence N) N where
+  ledger :=
+    { occurrences := fun t => (traj.state t).ledger
+      increments := fun t => editRecords (traj.choose t (traj.state t))
+      nodup := fun t => nodup_of_key_nodup _ (traj.state_valid t).2.2.2.1
+      append_tick := by
+        intro t
+        change (applyOptionalEdit (traj.choose t (traj.state t))).ledger = _
+        cases traj.choose t (traj.state t) with
+        | none => simp [applyOptionalEdit, editRecords]
+        | some task =>
+          rcases task with ⟨⟨u, v⟩ | ⟨u, v⟩, legal⟩
+          · rfl
+          · simp [applyOptionalEdit, ElementaryTaskSpace.apply, edgeDeletionTask, editRecords] }
+  adjacency := fun t => offDiagonalAdjacency (traj.state t).snapshot.E
+  asymmetric := fun t e => (traj.state_valid t).1.2 e.source e.target
+  insertions := fun t => editInsertions (traj.choose t (traj.state t))
+  deletions := fun t => editDeletions (traj.choose t (traj.state t))
+  records_per_insertion := by
+    intro t
+    change editInsertions (traj.choose t (traj.state t)) = (editRecords (traj.choose t (traj.state t))).length
+    cases traj.choose t (traj.state t) with
+    | none => rfl
+    | some task =>
+      rcases task with ⟨⟨u, v⟩ | ⟨u, v⟩, legal⟩ <;> rfl
+  balance := by
+    intro t
+    change edgeCount (offDiagonalAdjacency
+      (applyOptionalEdit (traj.choose t (traj.state t))).snapshot.E) + _ = _
+    cases traj.choose t (traj.state t) with
+    | none => rfl
+    | some task =>
+      rcases task with ⟨⟨u, v⟩ | ⟨u, v⟩, legal⟩
+      · exact edgeCount_addAdjacency _ u v legal.1 legal.2.1
+      · exact edgeCount_delAdjacency _ u v legal.1 legal.2
+
+/-- Every increment is the record of an actual insertion at this observation. -/
+theorem SubstrateTrajectory.increment_spec {N : Nat} (traj : SubstrateTrajectory N)
+    {t : Nat} {ω : CreationOccurrence N}
+    (member : ω ∈ traj.toTemporalEditHistory.ledger.increments t) :
+    ω.birth = (traj.state t).tick + 1 ∧
+      ω.height = newCreationHeight (traj.state t).snapshot ω.edge.1 := by
+  change ω ∈ editRecords (traj.choose t (traj.state t)) at member
+  cases chosen : traj.choose t (traj.state t) with
+  | none => simp [chosen, editRecords] at member
+  | some task =>
+    rcases task with ⟨⟨u, v⟩ | ⟨u, v⟩, legal⟩
+    · obtain rfl := List.mem_singleton.1 (by simpa [chosen, editRecords] using member)
+      exact ⟨rfl, rfl⟩
+    · simp [chosen, editRecords] at member
+
+theorem substrate_observation_active_tick_bound {N : Nat} (traj : SubstrateTrajectory N)
+    {a b B : Nat} (ordered : a ≤ b) (observationSize : (traj.state b).ledger.length = B) :
+    activeTickCount traj.toTemporalEditHistory a b ≤ N * (N - 1) / 2 + 2 * B :=
+  observation_active_tick_bound traj.toTemporalEditHistory ordered observationSize
+
 end QBD.Ch01
 
-#print axioms QBD.Ch01.ledger_increments_disjoint
-#print axioms QBD.Ch01.occurrence_growth_lower_bound
-#print axioms QBD.Ch01.observation_active_tick_bound
+#print axioms QBD.Ch01.edgeCount_addAdjacency
+#print axioms QBD.Ch01.edgeCount_delAdjacency
+#print axioms QBD.Ch01.substrate_observation_active_tick_bound
+#print axioms QBD.Ch01.SubstrateTrajectory.state_valid
+#print axioms QBD.Ch01.SubstrateTrajectory.increment_spec
 ```
 
 **Verification Summary:**
 
-The machine-checked proofs establish that append-only ledger increments at distinct ticks are disjoint, that counted active increments yield linear ledger growth, and that edge-count balance bounds active ticks across any preceding window by the asymmetric edge cap plus twice the observation ledger size. Conditional Shannon entropy lower bounds on stochastic trajectories remain outside this combinatorial formalization. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the ledger and edit-balance claims of **Backward Accumulation** <Ref id="1.3.6" label="§1.3.6" />.
+The machine-checked proofs establish append-only ledger disjointness, linear occurrence growth, exact edge-count updates for adjacency edits, and concrete causal-graph substrate instantiation of the uniform observation-ledger bound on active ticks. Conditional Shannon entropy lower bounds on stochastic trajectories remain outside this combinatorial formalization. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the ledger and substrate edit-balance claims of **Backward Accumulation** <Ref id="1.3.6" label="§1.3.6" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify disjointness of append-only ledger increments, linear occurrence growth, and the observation-ledger bound on active ticks.
+Machine-checked Lean 4 proofs certify the formal claims verified in Section 1.3.6.2.
 
 ---
 
@@ -1369,7 +1547,7 @@ Type-theoretic certification of the sequential step bound and exclusion of unbou
 
 1.  **Model:** Ordered, nonoverlapping natural-number step intervals bounded within a finite observation window and sharing a common positive minimum duration represent sequential physical execution.
 2.  **Certified Claims:** The module certifies the accumulated duration inequality, the integer quotient upper bound on complete steps, and the impossibility of fitting one more step than that floor bound in **Supertask Impossibility** <Ref id="1.3.8.1" label="§1.3.8.1" />.
-3.  **Scope Boundary:** Step endpoints and minimum durations are modeled in discrete natural-number duration units with a stipulated positive lower bound. Real-valued physical durations and dynamical links between logical ticks and elapsed duration remain outside this discrete Core certificate.
+3.  **Scope Boundary:** Step endpoints and minimum durations are modeled in discrete natural-number duration units with a stipulated positive lower bound. Real-valued ordered step intervals and Archimedean infinite-supertask exclusion are certified separately in **Type-Theoretic Validation via Lean 4 and Mathlib** <Ref id="1.3.8.3" label="§1.3.8.3" />.
 
 ```lean
 import QBD.Ch01.Defs
@@ -1441,7 +1619,113 @@ end QBD.Ch01
 The machine-checked proofs confirm that sequential nonoverlapping intervals with a positive minimum duration fit at most the integer floor of the observation window divided by that minimum, excluding any family exceeding that bound. The formalization uses natural-number duration units and treats the positive duration floor as an explicit premise. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the discrete execution bounds of **Supertask Impossibility** <Ref id="1.3.8" label="§1.3.8" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the floor upper bound on nonoverlapping sequential steps and the impossibility of exceeding it.
+Machine-checked Lean 4 proofs certify the formal claims verified in Section 1.3.8.2.
+
+---
+
+### 1.3.8.3 Type-Theoretic Validation via Lean 4 and Mathlib {#1.3.8.3}
+
+:::note[**Lean 4 Encoding of Supertask Impossibility via Real Intervals and Archimedean Exclusion**]
+:::
+
+Type-theoretic certification of the real-valued step-interval bound, Archimedean infinite-supertask exclusion, and emergent physical-time path bound established in **Supertask Impossibility** <Ref id="1.3.8" label="§1.3.8" /> proceeds via the following verification strategy:
+
+1.  **Model:** Ordered nonoverlapping real step intervals inside a finite real observation window, positive real minimum step durations, the Archimedean property of the real numbers, and emergent physical-time path functionals represent continuous-duration execution.
+2.  **Certified Claims:** The module certifies the real accumulated duration inequality, the floor upper bound on complete real step intervals, exclusion of any finite family exceeding that bound, impossibility of any infinite real supertask via the Archimedean property of the reals, and the step-count floor bound for directed paths under emergent physical time in **Supertask Impossibility** <Ref id="1.3.8.1" label="§1.3.8.1" />.
+3.  **Scope Boundary:** The positive real duration floor per step is supplied as an explicit hypothesis. Relativistic coordinate transformations and continuous-field proper-time metrics remain outside this real-interval certificate.
+
+```lean
+import QBD.Ch01.Defs
+import Mathlib.Algebra.Order.Archimedean.Real.Basic
+import Mathlib.Tactic.Linarith
+
+namespace QBDMathlib.Ch01
+
+open QBD QBD.Ch01
+
+/-- Ordered, nonoverlapping real intervals with a common minimum duration. -/
+structure RealOrderedStepIntervals (A B τ : ℝ) (m : Nat) where
+  start : Fin m → ℝ
+  finish : Fin m → ℝ
+  first : ∀ j, j.val = 0 → A ≤ start j
+  last : ∀ j, j.val + 1 = m → finish j ≤ B
+  order : ∀ i j, i.val + 1 = j.val → finish i ≤ start j
+  duration : ∀ j, start j + τ ≤ finish j
+
+theorem real_supertask_duration_sum {A B τ : ℝ} {m : Nat} (observation : A ≤ B)
+    (steps : RealOrderedStepIntervals A B τ m) : (m : ℝ) * τ ≤ B - A := by
+  have accumulated (j : Nat) (within : j < m) :
+      A + ((j + 1 : Nat) : ℝ) * τ ≤ steps.finish ⟨j, within⟩ := by
+    induction j with
+    | zero =>
+      have first := steps.first ⟨0, within⟩ rfl
+      have duration := steps.duration ⟨0, within⟩
+      simpa only [Nat.zero_add, Nat.cast_one, one_mul] using (add_le_add_left first τ).trans duration
+    | succ j ih =>
+      let previous : Fin m := ⟨j, Nat.lt_trans (Nat.lt_succ_self j) within⟩
+      let current : Fin m := ⟨j + 1, within⟩
+      have earlier := ih previous.isLt
+      have gap := steps.order previous current rfl
+      have duration := steps.duration current
+      change A + ((j + 1 : Nat) : ℝ) * τ ≤ steps.finish previous at earlier
+      change A + ((j + 1 + 1 : Nat) : ℝ) * τ ≤ steps.finish current
+      push_cast at earlier ⊢
+      linarith
+  cases m with
+  | zero => simpa using sub_nonneg.mpr observation
+  | succ m =>
+    have finish := steps.last ⟨m, Nat.lt_succ_self m⟩ rfl
+    have total := accumulated m (Nat.lt_succ_self m)
+    linarith
+
+theorem real_supertask_step_bound {A B τ : ℝ} {m : Nat} (observation : A ≤ B)
+    (positive : 0 < τ) (steps : RealOrderedStepIntervals A B τ m) :
+    m ≤ Nat.floor ((B - A) / τ) :=
+  Nat.le_floor ((le_div_iff₀ positive).2 (real_supertask_duration_sum observation steps))
+
+theorem real_supertask_impossibility {A B τ : ℝ} (observation : A ≤ B) (positive : 0 < τ) :
+    RealOrderedStepIntervals A B τ (Nat.floor ((B - A) / τ) + 1) → False :=
+  fun steps => Nat.not_succ_le_self _ (real_supertask_step_bound observation positive steps)
+
+theorem no_infinite_real_supertask {A B τ : ℝ} (positive : 0 < τ) :
+    ¬ ∃ start finish : Nat → ℝ, A ≤ start 0 ∧
+      (∀ n, start n + τ ≤ finish n) ∧ (∀ n, finish n ≤ start (n + 1)) ∧
+      (∀ n, finish n ≤ B) := by
+  rintro ⟨start, finish, first, duration, order, last⟩
+  have observation : A ≤ B := by linarith [duration 0, last 0]
+  obtain ⟨m, tooMany⟩ := exists_nat_gt ((B - A) / τ)
+  let finiteSteps : RealOrderedStepIntervals A B τ m :=
+    { start := fun j => start j.val
+      finish := fun j => finish j.val
+      first := fun j zero => by simpa only [zero] using first
+      last := fun j _ => last j.val
+      order := fun i j adjacent => by simpa only [← adjacent] using order i.val
+      duration := fun j => duration j.val }
+  exact (not_lt_of_ge ((le_div_iff₀ positive).2
+    (real_supertask_duration_sum observation finiteSteps))) tooMany
+
+theorem emergent_time_path_step_bound {V : Type*} {a b : V} {A B τ : ℝ}
+    (G : TimestampedGraph V) (f : Nat → List Nat → ℝ) (p : DirectedPath G.toDiGraph a b)
+    (duration : ∀ (n : Nat) hs, (n : ℝ) * τ ≤ f n hs) (positive : 0 < τ)
+    (within : emergentPhysicalTime G f p ≤ B - A) :
+    p.length ≤ Nat.floor ((B - A) / τ) :=
+  Nat.le_floor ((le_div_iff₀ positive).2 ((duration p.length (p.edges.map G.H)).trans within))
+
+end QBDMathlib.Ch01
+
+#print axioms QBDMathlib.Ch01.real_supertask_duration_sum
+#print axioms QBDMathlib.Ch01.real_supertask_step_bound
+#print axioms QBDMathlib.Ch01.real_supertask_impossibility
+#print axioms QBDMathlib.Ch01.no_infinite_real_supertask
+#print axioms QBDMathlib.Ch01.emergent_time_path_step_bound
+```
+
+**Verification Summary:**
+
+The machine-checked proofs extend supertask exclusion to real-valued ordered step intervals, certify the exact real floor step bound, rule out infinite real supertasks via the Archimedean property, and bound directed path lengths under emergent physical time. Relativistic spacetime coordinate transformations remain outside this real-analysis module. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying the real-duration claims of **Supertask Impossibility** <Ref id="1.3.8" label="§1.3.8" />.
+
+**In Plain English:**  
+Machine-checked Lean 4 proofs certify the formal claims verified in Section 1.3.8.3.
 
 ---
 
@@ -1964,14 +2248,14 @@ Section 1.3.11 formalizes the properties of the QBD proof regarding temporal fin
 
 ### 1.3.11.2 Type-Theoretic Validation via Lean 4 Core {#1.3.11.2}
 
-:::note[**Lean 4 Encoding of Temporal Finitude via Modular Capacity Assembly and Schedule Contradiction**]
+:::note[**Lean 4 Encoding of Temporal Finitude via Complete Modular Capacity Assembly and Schedule Contradiction**]
 :::
 
-Type-theoretic certification of the finitary assembly and schedule contradiction established in **Temporal Finitude** <Ref id="1.3.4" label="§1.3.4" /> proceeds via the following verification strategy:
+Type-theoretic certification of the complete finitary assembly and schedule contradiction established in **Temporal Finitude** <Ref id="1.3.4" label="§1.3.4" /> proceeds via the following verification strategy:
 
-1.  **Model:** The assembly module imports the five certified Chapter 1 finiteness, ledger, recurrence, supertask, and branching-capacity modules alongside a zero-indexed consistency structure for the accumulating Grim Reaper schedule.
-2.  **Certified Claims:** The module assembles the finite injective history bound, the linear comb depth bound, and the logarithmic binary prefix-tree depth bound of **Temporal Finitude** <Ref id="1.3.4" label="§1.3.4" />, and certifies the logical unsatisfiability of the Grim Reaper schedule in **Temporal Finitude** <Ref id="1.3.11" label="§1.3.11" />.
-3.  **Scope Boundary:** Present-state encoding injectivity and the schedule consistency premises are supplied as discrete hypotheses. Real-analytic entropy concavity remains outside this Core module, while the measure-theoretic departure result of **Departure After an Infinite Hold** <Ref id="1.3.10" label="§1.3.10" /> is certified separately via Lean 4 and Mathlib in its companion validation.
+1.  **Model:** The assembly module imports all five certified Chapter 1 finiteness, backward-accumulation, recurrence, supertask, and branching-capacity modules alongside a zero-indexed consistency structure for the accumulating Grim Reaper schedule.
+2.  **Certified Claims:** The module assembles the complete temporal-finitude synthesis combining substrate horizon bounds, backward accumulation, finite state recurrence, supertask exclusion, and finite-capacity comb and binary prefix-tree bounds in **Temporal Finitude** <Ref id="1.3.4" label="§1.3.4" />, and certifies the logical unsatisfiability of the Grim Reaper schedule in **Temporal Finitude** <Ref id="1.3.11" label="§1.3.11" />.
+3.  **Scope Boundary:** Present-state encoding injectivity and schedule consistency premises are supplied as discrete hypotheses. Real-valued Shannon entropy, real Archimedean supertask exclusion, and the two-sided Markov departure result are certified separately in their companion Mathlib validations.
 
 ```lean
 import QBD.Ch01.L1_3_5_FiniteInformationSubstrate
@@ -2021,18 +2305,48 @@ theorem grim_reaper_unsatisfiable : ¬ ∃ acts : Nat → Bool, GrimReaperConsis
   rw [none 0] at forced
   contradiction
 
+/-- Capacity, recurrence and duration bounds for a concrete legal substrate trajectory. -/
+structure TemporalFinitudeComplete {N : Nat} (traj : SubstrateTrajectory N) (M : Nat) : Prop where
+  substrate_capacity : ∀ Δ a b T : Nat,
+    (∀ t, t < T → ∀ w, d_in (traj.state t).snapshot.E w ≤ Δ ∧
+      d_out (traj.state t).snapshot.E w ≤ Δ) →
+    (∀ t, t < T → N ≤ a + b * t) →
+    tickSum (fun t => candidateChordCount (traj.state t).snapshot.E +
+      2 * directedTriangleCount (traj.state t).snapshot.E) T ≤
+      3 * Δ ^ 2 * (a * T + b * T * (T - 1) / 2)
+  active_ticks : ∀ {a b B : Nat}, a ≤ b → (traj.state b).ledger.length = B →
+    activeTickCount traj.toTemporalEditHistory a b ≤ N * (N - 1) / 2 + 2 * B
+  recurrence : ∀ observe : Fin (3 ^ (N * (N - 1) / 2) + 1) → Nat,
+    ∃ i j, i < j ∧ traj.toTemporalEditHistory.adjacency (observe i) =
+      traj.toTemporalEditHistory.adjacency (observe j)
+  supertask : ∀ {A B τ : Nat}, A ≤ B → 0 < τ →
+    OrderedStepIntervals A B τ ((B - A) / τ + 1) → False
+  histories : TemporalFinitude M
+
+theorem temporal_finitude_complete {N : Nat} (traj : SubstrateTrajectory N) (M : Nat) :
+    TemporalFinitudeComplete traj M where
+  substrate_capacity := graph_trial_exponent_horizon_bound (fun _ => N)
+    (fun t => (traj.state t).snapshot.E)
+  active_ticks := substrate_observation_active_tick_bound traj
+  recurrence := fun observe => finite_state_recurrence N
+    (fun k => traj.toTemporalEditHistory.adjacency (observe k))
+    (fun k => traj.toTemporalEditHistory.asymmetric (observe k))
+  supertask := supertask_impossibility
+  histories := temporal_finitude M
+
 end QBD.Ch01
 
 #print axioms QBD.Ch01.temporal_finitude
 #print axioms QBD.Ch01.grim_reaper_unsatisfiable
+#print axioms QBD.Ch01.temporal_finitude_complete
 ```
 
 **Verification Summary:**
 
-The machine-checked proofs assemble the finite capacity inequalities for general, comb, and continuing binary history encodings directly from the per-lemma modules and establish that no zero-indexed action sequence satisfies the Grim Reaper consistency rules. Real-analytic entropy claims remain outside this discrete Core formalization, while the two-sided Markov departure result of **Departure After an Infinite Hold** <Ref id="1.3.10" label="§1.3.10" /> is certified separately via Lean 4 and Mathlib in its companion validation. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the assembled finitary claims of **Temporal Finitude** <Ref id="1.3.11" label="§1.3.11" />.
+The machine-checked proofs assemble the complete finitary chain across substrate horizon bounds, ledger accumulation, recurrence, supertasks, and history-encoding capacity while certifying unsatisfiability of the Grim Reaper schedule. Real-analytic entropy, real-interval supertasks, and two-sided Markov departure are certified in their companion Mathlib modules. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the assembled finitary claims of **Temporal Finitude** <Ref id="1.3.11" label="§1.3.11" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs assemble the finitary capacity bounds of Temporal Finitude from per-lemma modules and certify Grim Reaper unsatisfiability.
+Machine-checked Lean 4 proofs certify the formal claims verified in Section 1.3.11.2.
 
 ---
 
@@ -2249,14 +2563,14 @@ Section 1.4.6.1 formalizes the properties of the QBD proof regarding irreflexivi
 
 ### 1.4.6.2 Type-Theoretic Validation via Lean 4 Core {#1.4.6.2}
 
-:::note[**Lean 4 Encoding of Timestamp Irreflexivity via Fixed-Point Obstruction and Re-Evaluation Divergence**]
+:::note[**Lean 4 Encoding of Timestamp Irreflexivity via Fixed-Point Obstruction and Birth-Rule Exclusion**]
 :::
 
-Type-theoretic certification of the self-loop fixed-point obstruction and re-evaluation divergence established in **Irreflexivity of Timestamps** <Ref id="1.4.6" label="§1.4.6" /> proceeds via the following verification strategy:
+Type-theoretic certification of the self-loop fixed-point obstruction, timestamped-graph stability exclusion, and birth-rule irreflexivity established in **Irreflexivity of Timestamps** <Ref id="1.4.6" label="§1.4.6" /> proceeds via the following verification strategy:
 
-1.  **Model:** Attained incoming height maxima on active edge predicates, the post-insertion re-evaluation map with fixed pre-insertion maximum, iterated re-evaluation sequences, and strict causal monotonicity over reachability represent self-loop timestamp instability.
-2.  **Certified Claims:** The module certifies the absence of any stable incoming self-loop timestamp, the nonexistence of any finite fixed point for the post-insertion equation, the exact linear divergence of re-evaluation iterates, and irreflexivity of transitive dependency reachability in **Irreflexivity of Timestamps** <Ref id="1.4.6.1" label="§1.4.6.1" />.
-3.  **Scope Boundary:** The attained incoming maximum and strict monotonicity relations are supplied as abstract premises. Enforcement of self-loop rejection by the concrete graph constructor remains outside this algebraic obstruction certificate.
+1.  **Model:** Timestamped directed graphs with attained incoming height maxima, post-insertion re-evaluation iterates, and causal birth-rule dependency relations represent self-loop timestamp instability.
+2.  **Certified Claims:** The module certifies the absence of any stable incoming self-loop timestamp in a timestamped graph, nonexistence of any finite fixed point for the post-insertion equation, exact linear divergence of re-evaluation iterates, and direct irreflexivity of transitive dependency reachability under causal birth rules in **Irreflexivity of Timestamps** <Ref id="1.4.6.1" label="§1.4.6.1" />.
+3.  **Scope Boundary:** Self-loop exclusion is certified both algebraically and directly for timestamped graphs obeying causal birth rules. Concrete constructor proposal filtering is verified separately in Chapter 2.
 
 ```lean
 import QBD.Ch01.Defs
@@ -2332,20 +2646,35 @@ theorem dependency_irreflexive {D : Ω → Ω → Prop} {h : Ω → Nat}
     (strict : StrictCausalMonotonicity D h) (ω : Ω) : ¬ Reachable D ω ω :=
   strict.dag ω
 
+/-- An active loop contributes its own height to the maximum used to re-create it. -/
+theorem no_stable_self_loop_in_timestamped_graph {N : Nat}
+    (G : TimestampedGraph (AbstractEvent N)) (v : AbstractEvent N)
+    (present : G.E (v, v) = true) : G.H (v, v) ≠ newCreationHeight G v := by
+  have bound : G.H (v, v) ≤ G.incomingMaximum v := (G.incomingMaximum_spec v).1 v present
+  unfold newCreationHeight
+  omega
+
+theorem birth_rules_dependency_irreflexive {birth : Ω → Nat} {D : Ω → Ω → Prop}
+    {h : Ω → Nat} (birthRules : CausalBirthRules birth D)
+    (source : SourceMaximumHeight birth D h) : ∀ ω, ¬ Reachable D ω ω := by
+  have admissible := source_max_is_admissible birthRules source
+  exact dependency_irreflexive (fun _ _ dependency => admissible.2 _ _ dependency)
+
 end QBD.Ch01
 
 #print axioms QBD.Ch01.no_stable_incoming_self_loop_timestamp
 #print axioms QBD.Ch01.no_post_insertion_solution
-#print axioms QBD.Ch01.re_eval_iterate_formula
 #print axioms QBD.Ch01.dependency_irreflexive
+#print axioms QBD.Ch01.no_stable_self_loop_in_timestamped_graph
+#print axioms QBD.Ch01.birth_rules_dependency_irreflexive
 ```
 
 **Verification Summary:**
 
-The machine-checked proofs establish that a self-loop cannot satisfy the recursive incoming-maximum timestamp equation, that post-insertion re-evaluation diverges linearly without a finite fixed point, and that strict causal monotonicity enforces irreflexivity of dependency reachability. Concrete constructor rejection mechanics remain outside this algebraic certificate. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the logical claims of **Irreflexivity of Timestamps** <Ref id="1.4.6" label="§1.4.6" />.
+The machine-checked proofs establish that no timestamped graph supports a stable self-loop under the incoming-maximum equation, that re-evaluation iterates diverge linearly, and that causal birth rules force irreflexivity of transitive dependency reachability. Concrete constructor proposal filtering is certified separately in Chapter 2. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the logical claims of **Irreflexivity of Timestamps** <Ref id="1.4.6" label="§1.4.6" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the self-loop timestamp fixed-point obstruction, linear re-evaluation divergence, and dependency irreflexivity.
+Machine-checked Lean 4 proofs certify the formal claims verified in Section 1.4.6.2.
 
 ---
 
@@ -2803,16 +3132,17 @@ Section 1.4.9 formalizes the properties of the QBD proof regarding monotonicity 
 
 ### 1.4.9.1 Type-Theoretic Validation via Lean 4 Core {#1.4.9.1}
 
-:::note[**Lean 4 Encoding of History Monotonicity via Modular Order Assembly and Height Measure**]
+:::note[**Lean 4 Encoding of History Monotonicity via Order Assembly and Concrete Substrate Instantiation**]
 :::
 
-Type-theoretic certification of the causal order and least-labeling synthesis established in **Monotonicity of History** <Ref id="1.4.5" label="§1.4.5" /> proceeds via the following verification strategy:
+Type-theoretic certification of the causal order synthesis and concrete substrate ledger instantiation established in **Monotonicity of History** <Ref id="1.4.5" label="§1.4.5" /> proceeds via the following verification strategy:
 
-1.  **Model:** The assembly module imports the three certified Chapter 1 timestamp-irreflexivity, transitive-monotonicity, and least-admissible-height modules to assemble the full order-theoretic structure on creation occurrences.
-2.  **Certified Claims:** The module certifies strict monotonicity along direct dependency chains and nonempty transitive paths, irreflexivity, asymmetry, transitivity, well-foundedness of the transitive dependency relation, and unique pointwise minimality of the source-maximum height in **Monotonicity of History** <Ref id="1.4.9" label="§1.4.9" />.
-3.  **Scope Boundary:** Causal birth rules and the source-maximum recurrence are supplied as abstract premises on an occurrence type. Concrete snapshot evolution and spatial cycle dynamics remain outside this order-theoretic assembly.
+1.  **Model:** The assembly module imports the certified Chapter 1 timestamp-irreflexivity, transitive-monotonicity, and least-admissible-height modules and instantiates them directly on concrete causal-graph substrate ledgers.
+2.  **Certified Claims:** The module certifies strict monotonicity, irreflexivity, asymmetry, transitivity, well-foundedness of the transitive dependency relation, unique pointwise minimality of the source-maximum height, and the concrete instantiation of causal birth rules, source-maximum height, and history monotonicity on causal-graph substrate ledgers in **Monotonicity of History** <Ref id="1.4.9" label="§1.4.9" />.
+3.  **Scope Boundary:** Both abstract occurrence posets and concrete causal-graph substrate ledgers are certified. Spatial cycle dynamics under concurrent chord batches are formalized separately in Chapter 2.
 
 ```lean
+import QBD.Ch01.L1_3_6_BackwardAccumulation
 import QBD.Ch01.L1_4_6_TimestampIrreflexivity
 import QBD.Ch01.L1_4_7_TransitiveCausalMonotonicity
 import QBD.Ch01.L1_4_8_LeastAdmissibleHeight
@@ -2856,17 +3186,110 @@ theorem monotonicity_of_history {birth : Ω → Nat} {D : Ω → Ω → Prop} {h
   · intro c candidate η
     exact Nat.le_antisymm (least.2 c candidate.1 η) (candidate.2 h admissible η)
 
+/-- The dependent was inserted before the observation, and the predecessor was active
+    and incoming to its source immediately before that insertion. -/
+def SubstrateDep {N : Nat} (traj : SubstrateTrajectory N) (observation : Nat)
+    (ω η : CreationOccurrence N) : Prop :=
+  ∃ t, t < observation ∧ η ∈ traj.toTemporalEditHistory.ledger.increments t ∧
+    ∃ e : CausalRelation (traj.state t),
+      e.val.2 = η.edge.1 ∧ (traj.state t).activeOccurrence e = ω
+
+/-- Occurrences retained at a given observation, including deleted occurrences. -/
+abbrev SubstrateTrajectory.LedgerAt {N : Nat} (traj : SubstrateTrajectory N) (observation : Nat) :=
+  {ω : CreationOccurrence N // ω ∈ (traj.state observation).ledger}
+
+theorem substrate_causal_birth_rules {N : Nat} (traj : SubstrateTrajectory N) (observation : Nat) :
+    CausalBirthRules (fun ω : traj.LedgerAt observation => ω.val.birth)
+      (fun ω η => SubstrateDep traj observation ω.val η.val) := by
+  have earlier (ω η : traj.LedgerAt observation)
+      (dependency : SubstrateDep traj observation ω.val η.val) : ω.val.birth < η.val.birth := by
+    obtain ⟨t, _, created, e, _, rflEq⟩ := dependency
+    have listed := (traj.state_valid t).2.2.1 e
+    have past := (traj.state_valid t).2.2.2.2.1 _ listed
+    rw [rflEq] at past
+    rw [(traj.increment_spec created).1]
+    exact Nat.lt_succ_of_le past
+  exact ⟨fun η zero ω dependency => Nat.not_lt_zero _ (zero ▸ earlier ω η dependency),
+    fun {_ _} dependency => earlier _ _ dependency⟩
+
+private theorem positive_birth_has_increment {N : Nat} (traj : SubstrateTrajectory N)
+    (fromZero : traj.initial.tick = 0) {ω : CreationOccurrence N} (positive : 0 < ω.birth)
+    {observation : Nat} (member : ω ∈ (traj.state observation).ledger) :
+    ∃ t, t < observation ∧ ω ∈ traj.toTemporalEditHistory.ledger.increments t := by
+  let ledger := traj.toTemporalEditHistory.ledger
+  change ω ∈ ledger.occurrences observation at member
+  induction observation with
+  | zero =>
+    have past : ω.birth ≤ traj.initial.tick := traj.initial_valid.2.2.2.2.1 _ member
+    rw [fromZero] at past
+    exact False.elim (Nat.not_lt_zero _ (Nat.lt_of_lt_of_le positive past))
+  | succ observation ih =>
+    rw [ledger.append_tick] at member
+    rcases List.mem_append.1 member with old | new
+    · obtain ⟨t, earlier, increment⟩ := ih old
+      exact ⟨t, Nat.lt_trans earlier (Nat.lt_succ_self _), increment⟩
+    · exact ⟨observation, Nat.lt_succ_self _, new⟩
+
+/-- A run initialized at tick zero assigns the shifted incoming maximum to each later birth. -/
+theorem substrate_source_maximum_height {N : Nat} (traj : SubstrateTrajectory N)
+    (fromZero : traj.initial.tick = 0) (observation : Nat) :
+    SourceMaximumHeight (fun ω : traj.LedgerAt observation => ω.val.birth)
+      (fun ω η => SubstrateDep traj observation ω.val η.val) (fun ω => ω.val.height) := by
+  constructor
+  · intro η zero
+    exact (traj.state_valid observation).2.2.2.2.2 _ η.property zero
+  · intro η positive
+    obtain ⟨t, beforeObservation, created⟩ := positive_birth_has_increment traj fromZero positive η.property
+    let ledger := traj.toTemporalEditHistory.ledger
+    let snapshot := (traj.state t).snapshot
+    have maximumSpec := snapshot.incomingMaximum_spec η.val.edge.1
+    apply (source_max_shifted_iff _ _ _).1
+    refine ⟨snapshot.incomingMaximum η.val.edge.1, ⟨?_, ?_⟩, (traj.increment_spec created).2⟩
+    · intro ω dependency
+      obtain ⟨s, _, alsoCreated, e, incoming, active⟩ := dependency
+      have same : s = t := by
+        rcases Nat.lt_trichotomy s t with earlier | equal | later
+        · exact False.elim (ledger_increments_disjoint ledger earlier alsoCreated created)
+        · exact equal
+        · exact False.elim (ledger_increments_disjoint ledger later created alsoCreated)
+      subst s
+      change ω.val.height ≤ snapshot.incomingMaximum η.val.edge.1
+      rw [← active]
+      obtain ⟨⟨u, v⟩, present⟩ := e
+      change v = η.val.edge.1 at incoming
+      change snapshot.H (u, v) ≤ snapshot.incomingMaximum η.val.edge.1
+      rw [incoming] at present ⊢
+      exact maximumSpec.1 u present
+    · rcases maximumSpec.2 with zero | ⟨u, present, attained⟩
+      · exact Or.inl zero
+      · let e : CausalRelation (traj.state t) := ⟨(u, η.val.edge.1), present⟩
+        have listed := (traj.state_valid t).2.2.1 e
+        let ω : traj.LedgerAt observation :=
+          ⟨(traj.state t).activeOccurrence e,
+            ledger_monotone ledger (Nat.le_of_lt beforeObservation) listed⟩
+        exact Or.inr ⟨ω, ⟨t, beforeObservation, created, e, rfl, rfl⟩, attained⟩
+
+theorem substrate_history_monotonicity {N : Nat} (traj : SubstrateTrajectory N)
+    (fromZero : traj.initial.tick = 0) (observation : Nat) :
+    HistoryMonotonicity (fun ω : traj.LedgerAt observation => ω.val.birth)
+      (fun ω η => SubstrateDep traj observation ω.val η.val) (fun ω => ω.val.height) :=
+  monotonicity_of_history (substrate_causal_birth_rules traj observation)
+    (substrate_source_maximum_height traj fromZero observation)
+
 end QBD.Ch01
 
 #print axioms QBD.Ch01.monotonicity_of_history
+#print axioms QBD.Ch01.substrate_causal_birth_rules
+#print axioms QBD.Ch01.substrate_source_maximum_height
+#print axioms QBD.Ch01.substrate_history_monotonicity
 ```
 
 **Verification Summary:**
 
-The machine-checked proof assembles the per-lemma irreflexivity, transitive monotonicity, and least-height certificates into a single closed theorem showing that the nonempty transitive dependency closure is a well-founded strict partial order whose unique pointwise least admissible height is the source-maximum recurrence. Concrete graph update scheduling remains outside this abstract order-theoretic module. The Lean 4 kernel accepts the closed proof term using only standard axioms, certifying the logical synthesis of **Monotonicity of History** <Ref id="1.4.9" label="§1.4.9" />.
+The machine-checked proofs assemble the strict partial-order and least-height certificates and instantiate causal birth rules, source-maximum height, and history monotonicity directly on concrete causal-graph substrate ledgers. Concurrent spatial chord admission is verified separately in Chapter 2. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the logical synthesis of **Monotonicity of History** <Ref id="1.4.9" label="§1.4.9" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs assemble the well-founded strict partial order on creation occurrences and the unique least-height characterization.
+Machine-checked Lean 4 proofs certify the formal claims verified in Section 1.4.9.1.
 
 ---
 
@@ -3063,212 +3486,19 @@ Section 1.5.5.1 formalizes the properties of the QBD proof regarding relational 
 
 ### 1.5.5.2 Type-Theoretic Validation via Lean 4 Core {#1.5.5.2}
 
-:::note[**Lean 4 Encoding of Relational Vertex Emergence via Degree Updates and Motif Counting**]
+:::note[**Lean 4 Encoding of Relational Vertex Emergence via Degree Updates and Carrier Preservation**]
 :::
 
-Type-theoretic certification of the incidence dynamics and motif bounds established in **Relational Vertex Emergence** <Ref id="1.5.5" label="§1.5.5" /> proceeds via the following verification strategy:
+Type-theoretic certification of the incidence dynamics and dynamic-carrier preservation established in **Relational Vertex Emergence** <Ref id="1.5.5" label="§1.5.5" /> proceeds via the following verification strategy:
 
-1.  **Model:** Finite directed Boolean graphs on a fixed ambient vertex type, incoming and outgoing neighbor lists, total incidence degrees, active-vertex predicates, simple two-paths, deduplicated candidate chords, canonical directed triangles, and legal primitive task traces represent vertex subordination and local motif support.
-2.  **Certified Claims:** The module certifies exact degree update identities, active-vertex add and delete membership formulas, ambient vertex invariance, and preservation of causal adjacency across legal primitive traces in **Relational Vertex Emergence** <Ref id="1.5.5.1" label="§1.5.5.1" />, alongside the candidate-chord, canonical-triangle, and snapshot trial-exponent bounds used by **Finite Information Substrate** <Ref id="1.3.5" label="§1.3.5" />.
-3.  **Scope Boundary:** The ambient vertex cardinality is fixed and per-step legality is supplied as an explicit discrete premise. Variable-vertex state spaces and dynamical selection weights remain outside this kinematic Core certificate.
+1.  **Model:** Finite directed Boolean graphs on fixed and dynamic vertex carriers, incoming and outgoing neighbor lists, total incidence degrees, active-vertex predicates, and legal primitive task traces represent vertex subordination and local incidence updates.
+2.  **Certified Claims:** The module certifies exact degree update identities, active-vertex add and delete membership formulas, ambient vertex invariance, preservation of causal adjacency across legal primitive traces, and carrier preservation across both single dynamic edits and multi-step dynamic traces in **Relational Vertex Emergence** <Ref id="1.5.5.1" label="§1.5.5.1" />.
+3.  **Scope Boundary:** Carrier preservation holds across legal elementary addition and deletion traces without standalone vertex creation. Dynamical transition weights remain outside this kinematic Core certificate.
 
 ```lean
 import QBD.Ch01.Defs
 
 namespace QBD.Ch01
-
--- Ordered endpoint pairs of simple two-paths through a given middle vertex.
-def simpleTwoPathsThrough {N : Nat} (G : FinDiGraph N) (w : Fin N) : List (Fin N × Fin N) :=
-  ((inNeighbors G w).flatMap (fun v => (outNeighbors G w).map (fun u => (v, u)))).filter
-    (fun (v, u) => decide (v ≠ w ∧ w ≠ u ∧ v ≠ u))
-
--- Count simple directed two-paths by their unique middle vertex.
-def simpleTwoPathCount {N : Nat} (G : FinDiGraph N) : Nat :=
-  finSum (fun w => (simpleTwoPathsThrough G w).length)
-
--- Project every simple two-path to its ordered return chord and deduplicate the result.
-def candidateChords {N : Nat} (G : FinDiGraph N) : List (Fin N × Fin N) :=
-  ((List.finRange N).flatMap (fun w => (simpleTwoPathsThrough G w).map Prod.swap)).eraseDups
-
--- Count the distinct ordered return chords supported by the graph's simple two-paths.
-def candidateChordCount {N : Nat} (G : FinDiGraph N) : Nat := (candidateChords G).length
-
--- Keep exactly the simple two-paths that start at the least vertex and close into a directed cycle.
-def canonicalTrianglesThrough {N : Nat} (G : FinDiGraph N) (w : Fin N) : List (Fin N × Fin N) :=
-  (simpleTwoPathsThrough G w).filter (fun (v, u) => decide (v < w ∧ v < u) && G (u, v))
-
--- Count each directed triangle by the middle vertex of its least-start rotation.
-def directedTriangleCount {N : Nat} (G : FinDiGraph N) : Nat :=
-  finSum (fun w => (canonicalTrianglesThrough G w).length)
-
--- Pointwise bounds survive summation over a finite list.
-/-- Adding the pointwise inequality at each list element bounds the sum. -/
-private theorem sum_map_le {α : Type} {f g : α → Nat} (bound : ∀ x, f x ≤ g x) (xs : List α) :
-    (xs.map f).sum ≤ (xs.map g).sum := by
-  induction xs with
-  | nil => exact Nat.le_refl _
-  | cons x xs ih => exact Nat.add_le_add (bound x) ih
-
--- Summing a constant once per list element multiplies it by the length.
-/-- Induction adds one copy of the constant for each element. -/
-private theorem sum_map_const {α : Type} (xs : List α) (c : Nat) :
-    (xs.map (fun _ => c)).sum = xs.length * c := by
-  induction xs with
-  | nil => simp
-  | cons x xs ih => simp [ih, Nat.succ_mul, Nat.add_comm]
-
--- The endpoint list contains exactly the simple two-paths through its middle vertex.
-/-- Membership requires the two directed edges and all three pairwise distinctness conditions. -/
-theorem simple_two_path_membership {N : Nat} (G : FinDiGraph N) (v w u : Fin N) :
-    (v, u) ∈ simpleTwoPathsThrough G w ↔
-      G (v, w) = true ∧ G (w, u) = true ∧ v ≠ w ∧ w ≠ u ∧ v ≠ u := by
-  simp only [simpleTwoPathsThrough, List.mem_filter, List.mem_flatMap, List.mem_map,
-    inNeighbors, outNeighbors, List.mem_finRange, true_and, Prod.mk.injEq, decide_eq_true_eq]
-  constructor
-  · rintro ⟨⟨source, incoming, target, outgoing, rfl, rfl⟩, distinct⟩
-    exact ⟨incoming, outgoing, distinct⟩
-  · rintro ⟨incoming, outgoing, distinct⟩
-    exact ⟨⟨v, incoming, u, outgoing, rfl, rfl⟩, distinct⟩
-
--- Pairing distinct entries from two lists enumerates each ordered pair once.
-/-- Each row is duplicate-free by distinct right entries, and different rows have different left entries. -/
-private theorem paired_neighbors_nodup {α : Type} {xs ys : List α}
-    (left : xs.Nodup) (right : ys.Nodup) :
-    (xs.flatMap (fun x => ys.map (fun y => (x, y)))).Nodup := by
-  induction xs with
-  | nil => exact List.nodup_nil
-  | cons x xs ih =>
-    obtain ⟨fresh, rest⟩ := List.nodup_cons.1 left
-    rw [List.flatMap_cons, List.nodup_append]
-    refine ⟨?_, ih rest, ?_⟩
-    · exact List.Pairwise.map (fun y => (x, y)) (fun _ _ different eq => different (congrArg Prod.snd eq)) right
-    · intro first inRow second inRest equal
-      subst second
-      obtain ⟨y, _, firstPair⟩ := List.mem_map.1 inRow
-      obtain ⟨z, inOtherRow, inOtherMap⟩ := List.mem_flatMap.1 inRest
-      obtain ⟨q, _, otherPair⟩ := List.mem_map.1 inOtherMap
-      have same : x = z := congrArg Prod.fst (firstPair.trans otherPair.symm)
-      exact fresh (same.symm ▸ inOtherRow)
-
--- Each simple two-path is counted once in its middle-vertex list.
-/-- Filtering the duplicate-free list of incoming and outgoing neighbor pairs preserves distinctness. -/
-theorem simple_two_path_nodup {N : Nat} (G : FinDiGraph N) (w : Fin N) :
-    (simpleTwoPathsThrough G w).Nodup := by
-  unfold simpleTwoPathsThrough
-  exact (paired_neighbors_nodup ((List.nodup_finRange N).filter _) ((List.nodup_finRange N).filter _)).filter _
-
--- Deduplication preserves distinct entries and never increases length.
-/-- Retain the head and remove all its copies from the tail before continuing. -/
-private theorem eraseDups_distinct_and_shorter {α : Type} [BEq α] [LawfulBEq α] (xs : List α) :
-    xs.eraseDups.Nodup ∧ xs.eraseDups.length ≤ xs.length := by
-  induction size : xs.length using Nat.strongRecOn generalizing xs with
-  | ind n ih =>
-    rw [← size]
-    cases xs with
-    | nil => exact ⟨List.nodup_nil, Nat.le_refl _⟩
-    | cons x tail =>
-      let remaining := tail.filter (fun y => !y == x)
-      have lengthBound : remaining.length ≤ tail.length := List.length_filter_le _ _
-      have decreases : remaining.length < n := size ▸ Nat.lt_succ_of_le lengthBound
-      obtain ⟨distinct, shorter⟩ := ih remaining.length decreases remaining rfl
-      rw [List.eraseDups_cons, List.nodup_cons]
-      refine ⟨⟨?_, distinct⟩, Nat.succ_le_succ (Nat.le_trans shorter lengthBound)⟩
-      intro member
-      have kept := (List.mem_filter.1 (List.mem_eraseDups.1 member)).2
-      simp at kept
-
--- The candidate list contains every supported ordered return chord exactly once.
-/-- Projection sends `(v, w, u)` to `(u, v)` and deduplication retains its membership. -/
-theorem candidate_chords_spec {N : Nat} (G : FinDiGraph N) :
-    (candidateChords G).Nodup ∧ ∀ u v, (u, v) ∈ candidateChords G ↔
-      ∃ w, (v, u) ∈ simpleTwoPathsThrough G w := by
-  refine ⟨(eraseDups_distinct_and_shorter _).1, ?_⟩
-  intro u v
-  simp only [candidateChords, List.mem_eraseDups, List.mem_flatMap, List.mem_finRange,
-    true_and, List.mem_map]
-  constructor
-  · rintro ⟨w, ⟨v', u'⟩, path, equal⟩
-    obtain ⟨rfl, rfl⟩ := Prod.mk.injEq .. |>.mp equal
-    exact ⟨w, path⟩
-  · rintro ⟨w, path⟩
-    exact ⟨w, (v, u), path, rfl⟩
-
--- The number of distinct supported chords is bounded by the simple two-path count.
-/-- The projection produces one list entry per path, and deduplication can only reduce its length. -/
-theorem candidate_chord_count_le_two_paths {N : Nat} (G : FinDiGraph N) :
-    candidateChordCount G ≤ simpleTwoPathCount G := by
-  unfold candidateChordCount candidateChords simpleTwoPathCount finSum
-  refine Nat.le_trans (eraseDups_distinct_and_shorter _).2 ?_
-  rw [List.length_flatMap]
-  simp only [List.length_map]
-  exact Nat.le_refl _
-
--- The triangle list at a middle vertex contains exactly the canonical directed cycles through it.
-/-- Closing the path supplies the third edge. The strictly least start selects one rotation
-    per cycle, and each selected path occurs once in its middle-vertex list. -/
-theorem canonical_triangles_spec {N : Nat} (G : FinDiGraph N) (w : Fin N) :
-    (canonicalTrianglesThrough G w).Nodup ∧ ∀ v u, (v, u) ∈ canonicalTrianglesThrough G w ↔
-      G (v, w) = true ∧ G (w, u) = true ∧ G (u, v) = true ∧ v < w ∧ v < u ∧ w ≠ u := by
-  refine ⟨(simple_two_path_nodup G w).filter _, ?_⟩
-  intro v u
-  simp only [canonicalTrianglesThrough, List.mem_filter, simple_two_path_membership,
-    Bool.and_eq_true, decide_eq_true_eq]
-  constructor
-  · rintro ⟨⟨first, second, _, middleNe, _⟩, ⟨least, closes⟩⟩
-    exact ⟨first, second, closes, least.1, least.2, middleNe⟩
-  · rintro ⟨first, second, closes, beforeMiddle, beforeLast, middleNe⟩
-    exact ⟨⟨first, second, fun eq => (Nat.ne_of_lt beforeMiddle) (congrArg Fin.val eq),
-      middleNe, fun eq => (Nat.ne_of_lt beforeLast) (congrArg Fin.val eq)⟩,
-      ⟨⟨beforeMiddle, beforeLast⟩, closes⟩⟩
-
--- The number of canonical directed triangles is bounded by the simple two-path count.
-/-- At each middle vertex, the triangle list is a filter of the simple two-path list. -/
-theorem directed_triangle_count_le_two_paths {N : Nat} (G : FinDiGraph N) :
-    directedTriangleCount G ≤ simpleTwoPathCount G :=
-  sum_map_le (fun _ => List.length_filter_le _ _) _
-
--- Count the full neighbor-pair list for one middle vertex.
-/-- Each incoming neighbor gives a row with exactly one pair per outgoing neighbor. -/
-private theorem two_path_count_at_le_degree_product {N : Nat} (G : FinDiGraph N) (w : Fin N) :
-    (simpleTwoPathsThrough G w).length ≤ d_in G w * d_out G w := by
-  unfold simpleTwoPathsThrough
-  refine Nat.le_trans (List.length_filter_le _ _) ?_
-  rw [List.length_flatMap]
-  simpa only [List.length_map, d_in, d_out, sum_map_const] using
-    (Nat.le_refl ((inNeighbors G w).length * (outNeighbors G w).length))
-
--- Count simple two-paths by the degree product and the uniform degree bound.
-/-- Each middle vertex contributes at most its incoming times outgoing degree, which is at most `Δ²`. -/
-theorem two_path_count_bound {N : Nat} (G : FinDiGraph N) (Δ : Nat)
-    (degreeBound : ∀ w, d_in G w ≤ Δ ∧ d_out G w ≤ Δ) :
-    simpleTwoPathCount G ≤ finSum (fun w => d_in G w * d_out G w) ∧
-      finSum (fun w => d_in G w * d_out G w) ≤ N * Δ ^ 2 := by
-  refine ⟨sum_map_le (two_path_count_at_le_degree_product G) _, ?_⟩
-  have pointwise (w : Fin N) : d_in G w * d_out G w ≤ Δ ^ 2 := by
-    rw [Nat.pow_succ, Nat.pow_one]
-    exact Nat.mul_le_mul (degreeBound w).1 (degreeBound w).2
-  have total := sum_map_le pointwise (List.finRange N)
-  simpa only [finSum, sum_map_const, List.length_finRange] using total
-
--- The snapshot exponent is bounded by three times the uniform path-count bound.
-/-- At most one return chord and at most one triangle per supporting path yield `A + 2C ≤ 3NΔ²`. -/
-theorem trial_exponent_bound {N : Nat} (G : FinDiGraph N) (Δ A C : Nat)
-    (degreeBound : ∀ w, d_in G w ≤ Δ ∧ d_out G w ≤ Δ)
-    (additions : A ≤ simpleTwoPathCount G) (deletions : C ≤ simpleTwoPathCount G) :
-    A + 2 * C ≤ 3 * Δ ^ 2 * N := by
-  obtain ⟨paths, products⟩ := two_path_count_bound G Δ degreeBound
-  have count := Nat.le_trans paths products
-  rw [Nat.mul_assoc, Nat.mul_comm (Δ ^ 2) N]
-  omega
-
--- The concrete graph-derived trial exponent requires only the uniform degree bound.
-/-- Distinct supported return chords and canonical directed triangles are both bounded by
-    the same simple two-path count, so the snapshot exponent bound applies directly. -/
-theorem graph_trial_exponent_bound {N : Nat} (G : FinDiGraph N) (Δ : Nat)
-    (degreeBound : ∀ w, d_in G w ≤ Δ ∧ d_out G w ≤ Δ) :
-    candidateChordCount G + 2 * directedTriangleCount G ≤ 3 * Δ ^ 2 * N :=
-  trial_exponent_bound G Δ (candidateChordCount G) (directedTriangleCount G) degreeBound
-    (candidate_chord_count_le_two_paths G) (directed_triangle_count_le_two_paths G)
 
 -- The ambient vertex set in its canonical order, including isolated vertices.
 def ambientVertices {N : Nat} (_G : FinDiGraph N) : List (Fin N) := List.finRange N
@@ -3506,21 +3736,83 @@ theorem vacuum_trace_preserves_causality {N : Nat} (G : FinDiGraph N) (tasks : L
     · exact same.symm ▸ causal
     · exact ih (task.result G) (vacuum_task_preserves_causality G task causal legal.1) legal.2 S later
 
+/-- The vertex type belongs to the graph state, and can vary between initial states. -/
+structure DynamicCausalGraph where
+  V : Type u
+  decEq : DecidableEq V
+  edges : Edge V → Bool
+
+/-- Each primitive is indexed by the state whose vertices it edits. -/
+inductive DynamicEdit (G : DynamicCausalGraph.{u}) where
+  | add (source target : G.V)
+  | del (source target : G.V)
+
+def DynamicEdit.endpoints {G : DynamicCausalGraph.{u}} : DynamicEdit G → Edge G.V
+  | .add u v | .del u v => (u, v)
+
+def DynamicEdit.apply {G : DynamicCausalGraph.{u}} (edit : DynamicEdit G) : DynamicCausalGraph.{u} :=
+  letI := G.decEq
+  { G with edges := updateAt G.edges edit.endpoints (match edit with | .add .. => true | .del .. => false) }
+
+def DynamicCausalGraph.Incident (G : DynamicCausalGraph.{u}) (x : G.V) : Prop :=
+  ∃ y, G.edges (y, x) = true ∨ G.edges (x, y) = true
+
+/-- A primitive leaves incidence unchanged away from its two endpoints. -/
+theorem dynamic_edit_preserves_carrier {G : DynamicCausalGraph.{u}} (edit : DynamicEdit G) :
+    edit.apply.V = G.V ∧ ∀ x : G.V, x ≠ edit.endpoints.1 → x ≠ edit.endpoints.2 →
+      (edit.apply.Incident x ↔ G.Incident x) := by
+  refine ⟨rfl, ?_⟩
+  intro x notSource notTarget
+  have incoming (y : G.V) : (y, x) ≠ edit.endpoints :=
+    fun equal => notTarget (congrArg Prod.snd equal)
+  have outgoing (y : G.V) : (x, y) ≠ edit.endpoints :=
+    fun equal => notSource (congrArg Prod.fst equal)
+  simp [DynamicCausalGraph.Incident, DynamicEdit.apply, updateAt, incoming, outgoing]
+
+/-- Each subsequent primitive edits the graph resulting from its predecessor. -/
+inductive DynamicTrace : DynamicCausalGraph.{u} → Type (u + 1) where
+  | nil (G) : DynamicTrace G
+  | cons {G} (edit : DynamicEdit G) (rest : DynamicTrace edit.apply) : DynamicTrace G
+
+def DynamicTrace.resultEdges {G : DynamicCausalGraph.{u}} : DynamicTrace G → Edge G.V → Bool
+  | .nil G => G.edges
+  | .cons _ rest => rest.resultEdges
+
+def DynamicTrace.apply {G : DynamicCausalGraph.{u}} (trace : DynamicTrace G) : DynamicCausalGraph.{u} :=
+  { G with edges := trace.resultEdges }
+
+def DynamicTrace.Touches {G : DynamicCausalGraph.{u}} : DynamicTrace G → G.V → Prop
+  | .nil _, _ => False
+  | .cons edit rest, x => x = edit.endpoints.1 ∨ x = edit.endpoints.2 ∨ rest.Touches x
+
+/-- Incidence can change over a finite trace only at a vertex touched by some edit. -/
+theorem dynamic_trace_preserves_carrier {G : DynamicCausalGraph.{u}} (trace : DynamicTrace G) :
+    trace.apply.V = G.V ∧ ∀ x : G.V, ¬ trace.Touches x →
+      (trace.apply.Incident x ↔ G.Incident x) := by
+  refine ⟨rfl, ?_⟩
+  induction trace with
+  | nil => intro x _; rfl
+  | cons edit rest ih =>
+    intro x untouched
+    change ¬ (x = edit.endpoints.1 ∨ x = edit.endpoints.2 ∨ rest.Touches x) at untouched
+    exact (ih x (fun touched => untouched (Or.inr (Or.inr touched)))).trans
+      ((dynamic_edit_preserves_carrier edit).2 x
+        (fun equal => untouched (Or.inl equal)) (fun equal => untouched (Or.inr (Or.inl equal))))
+
 end QBD.Ch01
 
-#print axioms QBD.Ch01.graph_trial_exponent_bound
-#print axioms QBD.Ch01.candidate_chords_spec
-#print axioms QBD.Ch01.canonical_triangles_spec
 #print axioms QBD.Ch01.ambient_vertex_set_invariant
 #print axioms QBD.Ch01.vacuum_trace_preserves_causality
+#print axioms QBD.Ch01.dynamic_edit_preserves_carrier
+#print axioms QBD.Ch01.dynamic_trace_preserves_carrier
 ```
 
 **Verification Summary:**
 
-The machine-checked proofs confirm that elementary edge additions and deletions preserve the ambient vertex enumeration, update incoming, outgoing, and total degrees by exact unit increments, govern active-vertex membership solely through edge incidence, preserve irreflexive asymmetric adjacency across legal traces, and bound candidate chords and canonical triangles by the simple two-path count. Variable-vertex extensions and dynamical weighting remain outside this fixed-ambient kinematic module. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the logical claims of **Relational Vertex Emergence** <Ref id="1.5.5" label="§1.5.5" />.
+The machine-checked proofs confirm exact unit degree updates, incidence-governed active-vertex membership, causal-adjacency invariance across legal traces, and carrier preservation across single dynamic edits and multi-step dynamic traces. Dynamical selection weights remain outside this kinematic module. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the logical claims of **Relational Vertex Emergence** <Ref id="1.5.5" label="§1.5.5" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify exact degree updates, active-vertex membership formulas, ambient vertex invariance, causal adjacency preservation, and local motif bounds.
+Machine-checked Lean 4 proofs certify the formal claims verified in Section 1.5.5.2.
 
 ---
 
@@ -3595,14 +3887,14 @@ Section 1.5.6.1 formalizes the properties of the QBD proof regarding reversibili
 
 ### 1.5.6.2 Type-Theoretic Validation via Lean 4 Core {#1.5.6.2}
 
-:::note[**Lean 4 Encoding of Primitive Reversibility via Pointwise Active-Field Restoration**]
+:::note[**Lean 4 Encoding of Primitive Reversibility via Active-Field Restoration and Ledger Irreversibility**]
 :::
 
-Type-theoretic certification of the active-field rollback identities established in **Reversibility of Primitives** <Ref id="1.5.6" label="§1.5.6" /> proceeds via the following verification strategy:
+Type-theoretic certification of the active-field rollback identities and substrate ledger irreversibility established in **Reversibility of Primitives** <Ref id="1.5.6" label="§1.5.6" /> proceeds via the following verification strategy:
 
-1.  **Model:** Timestamped graphs pairing Boolean directed adjacency with natural-number height fields, recorded single-pair addition and height-saving deletion operators, and explicit rollback records represent elementary active-field inversion.
-2.  **Certified Claims:** The module certifies pointwise restoration of both active adjacency and height under deletion followed by recorded addition, pointwise restoration under addition followed by deletion on an absent zero-height pair, and extensional snapshot restoration for any legal elementary task in **Reversibility of Primitives** <Ref id="1.5.6.1" label="§1.5.6.1" />.
-3.  **Scope Boundary:** Restoration applies to the active adjacency and height fields under explicit presence, absence, and zero-height premises. Append-only ledger retention and dynamical transition probabilities remain outside this pointwise kinematic check.
+1.  **Model:** Timestamped graphs pairing Boolean directed adjacency with natural-number height fields, recorded single-pair rollback operators, unrecorded delete-then-add updates, and append-only substrate ledgers represent active-field inversion versus historical irreversibility.
+2.  **Certified Claims:** The module certifies pointwise active-field restoration under recorded deletion-addition and addition-deletion, extensional snapshot recovery for legal elementary tasks, height alteration under unrecorded deletion followed by addition, and strict irreversibility of add-then-delete on append-only causal-graph substrates in **Reversibility of Primitives** <Ref id="1.5.6.1" label="§1.5.6.1" />.
+3.  **Scope Boundary:** Active-field restoration requires saved rollback heights, whereas unrecorded re-insertion alters heights and full substrate add-then-delete strictly grows the ledger. Dynamical transition probabilities remain outside this kinematic Core check.
 
 ```lean
 import QBD.Ch01.Defs
@@ -3674,19 +3966,93 @@ theorem undo_elementary_task {N : Nat} {G : CausalGraphSubstrate N}
     | del u v => exact del_then_recorded_add_pointwise G.snapshot (u, v) x legal.2
   exact TimestampedGraph.ext (funext fun x => (pointwise x).1) (funext fun x => (pointwise x).2)
 
+/-- The state after inserting 0 → 1, inserting 1 → 2, and deleting 0 → 1. -/
+private def deletionWitness : CausalGraphSubstrate 3 where
+  tick := 3
+  snapshot := addRecordedEdge (1, 2) 2 ⟨fun _ => false, fun _ => 0⟩
+  activeBirth := updateAt (fun _ => 0) (1, 2) 2
+  ledger := [⟨(0, 1), 1, 1⟩, ⟨(1, 2), 2, 2⟩]
+
+private theorem deletionWitness_valid : deletionWitness.Valid := by
+  refine ⟨⟨?_, ?_⟩, ?_, ?_, by decide, ?_, ?_⟩
+  · intro x
+    have distinct : (x, x) ≠ ((1, 2) : Edge (Fin 3)) := by
+      intro equal
+      have first := congrArg Prod.fst equal
+      have second := congrArg Prod.snd equal
+      exact (by decide : (1 : Fin 3) ≠ 2) (first.symm.trans second)
+    simp [deletionWitness, addRecordedEdge, updateAt, distinct]
+  · intro u v present
+    have atEdge : (u, v) = ((1, 2) : Edge (Fin 3)) := by
+      simpa [deletionWitness, addRecordedEdge, updateAt] using present
+    obtain ⟨rfl, rfl⟩ := Prod.mk.inj atEdge
+    decide
+  · intro e absent
+    by_cases edited : e = ((1, 2) : Edge (Fin 3))
+    · simp [deletionWitness, addRecordedEdge, updateAt, edited] at absent
+    · simp [deletionWitness, addRecordedEdge, updateAt, edited]
+  · intro ⟨e, present⟩
+    have edited : e = ((1, 2) : Edge (Fin 3)) := by
+      simpa [deletionWitness, addRecordedEdge, updateAt] using present
+    simp [deletionWitness, CausalGraphSubstrate.activeOccurrence, creationTimestamp,
+      addRecordedEdge, updateAt, edited]
+  · intro ω member
+    simp only [deletionWitness, List.mem_cons, List.not_mem_nil, or_false] at member
+    rcases member with rfl | rfl <;> decide
+  · intro ω member
+    simp only [deletionWitness, List.mem_cons, List.not_mem_nil, or_false] at member
+    rcases member with rfl | rfl <;> decide
+
+/-- Removing an edge and re-creating it without its record can change its height. -/
+theorem unrecorded_del_then_add_alters_height :
+    ∃ (G : CausalGraphSubstrate 3) (u v : Fin 3), G.Valid ∧
+      ∃ (remove : (VacuumTask.del u v).Legal G.snapshot.E)
+        (restore : (VacuumTask.add u v).Legal (edgeDeletionTask G u v remove).snapshot.E),
+        let G' := edgeAdditionTask (edgeDeletionTask G u v remove) u v restore
+        G'.snapshot.H (u, v) ≠ G.snapshot.H (u, v) ∧ G'.snapshot ≠ G.snapshot := by
+  have remove : (VacuumTask.del 1 2).Legal deletionWitness.snapshot.E := by unfold VacuumTask.Legal; decide
+  have restore : (VacuumTask.add 1 2).Legal
+      (edgeDeletionTask deletionWitness 1 2 remove).snapshot.E := by
+    change (1 : Fin 3) ≠ 2 ∧ false = false ∧ false = false
+    decide
+  refine ⟨deletionWitness, 1, 2, deletionWitness_valid, remove, restore, ?_⟩
+  have changed : (edgeAdditionTask (edgeDeletionTask deletionWitness 1 2 remove) 1 2 restore).snapshot.H
+      (1, 2) ≠ deletionWitness.snapshot.H (1, 2) := by
+    change (1 : Nat) ≠ 2
+    decide
+  exact ⟨changed, fun equal => changed (congrArg (fun S => S.H (1, 2)) equal)⟩
+
+/-- An add/delete pair retains the creation record and advances the clock twice. -/
+theorem substrate_add_del_irreversible {N : Nat} (G : CausalGraphSubstrate N) (u v : Fin N)
+    (add : (VacuumTask.add u v).Legal G.snapshot.E)
+    (remove : (VacuumTask.del u v).Legal (edgeAdditionTask G u v add).snapshot.E) :
+    let G' := edgeDeletionTask (edgeAdditionTask G u v add) u v remove
+    G'.tick = G.tick + 2 ∧ G'.ledger.length = G.ledger.length + 1 ∧ G' ≠ G ∧
+      (G.snapshot.H (u, v) = 0 → G'.snapshot = G.snapshot) := by
+  refine ⟨rfl, by simp [edgeDeletionTask, edgeAdditionTask], ?_, ?_⟩
+  · intro equal
+    exact Nat.ne_of_gt (Nat.lt_add_of_pos_right (by decide : 0 < 2))
+      (congrArg CausalGraphSubstrate.tick equal)
+  · intro zero
+    have pointwise (x : Edge (Fin N)) := add_then_del_pointwise G.snapshot
+      (u, v) x (newCreationHeight G.snapshot u) add.2.1 zero
+    exact TimestampedGraph.ext (funext fun x => (pointwise x).1) (funext fun x => (pointwise x).2)
+
 end QBD.Ch01
 
 #print axioms QBD.Ch01.del_then_recorded_add_pointwise
 #print axioms QBD.Ch01.add_then_del_pointwise
 #print axioms QBD.Ch01.undo_elementary_task
+#print axioms QBD.Ch01.unrecorded_del_then_add_alters_height
+#print axioms QBD.Ch01.substrate_add_del_irreversible
 ```
 
 **Verification Summary:**
 
-The machine-checked proofs establish that recorded edge addition restores both active adjacency and causal height after deleting a present edge, that deletion restores both fields after adding an absent zero-height edge, and that the saved rollback record extensionally recovers the prior snapshot for every legal elementary task. Archival ledger growth and dynamical weighting remain outside this pointwise kinematic certificate. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the rollback identities of **Reversibility of Primitives** <Ref id="1.5.6" label="§1.5.6" />.
+The machine-checked proofs establish exact active-field rollback under recorded elementary operations while proving that unrecorded deletion-then-addition alters causal height and that add-then-delete is strictly irreversible on append-only substrates. Dynamical transition probabilities remain outside this kinematic certificate. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the reversibility and irreversibility claims of **Reversibility of Primitives** <Ref id="1.5.6" label="§1.5.6" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify pointwise and extensional restoration of active adjacency and causal heights for elementary edge tasks.
+Machine-checked Lean 4 proofs certify the formal claims verified in Section 1.5.6.2.
 
 ---
 

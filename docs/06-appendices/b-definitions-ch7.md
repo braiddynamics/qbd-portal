@@ -616,14 +616,14 @@ Section 7.1.5 formalizes the properties of the QBD proof regarding topological s
 
 ### 7.1.5.1 Type-Theoretic Validation via Lean 4 and Mathlib {#7.1.5.1}
 
-:::note[**Lean 4 Encoding of Topological Statistics via Spinor Exchange and Twist Synthesis**]
+:::note[**Lean 4 Encoding of Topological Statistics via Unified Concrete Spinor Exchange Synthesis**]
 :::
 
-Type-theoretic certification of the formal assembly connecting odd-rung sign reversal, spinor rotation periodicity, and fermionic exchange negation in **Topological Statistics** <Ref id="7.1.2" label="§7.1.2" /> proceeds via the following verification strategy:
+Type-theoretic certification of the formal assembly connecting odd-rung sign reversal, spinor rotation periodicity, and unified concrete fermionic exchange negation in **Topological Statistics** <Ref id="7.1.2" label="§7.1.2" /> proceeds via the following verification strategy:
 
-1.  **Model:** The assembly module imports the certified twist-anticommutation and exchange-rotation modules to establish both the abstract representation-bridge statement and the concrete belt-exchange spinor statistics statement.
-2.  **Certified Claims:** The module certifies that any complex spinor representation realizing the $2\pi$ rotation bridge negates under exchange, and establishes the concrete spinor statistics result directly from the explicit belt quarter-turn operator without an abstract rotation bridge in **Topological Statistics** <Ref id="7.1.5" label="§7.1.5" />.
-3.  **Scope Boundary:** The abstract statement consumes the representation bridge from framed exchange to $2\pi$ rotation, while the concrete statement certifies the encoded belt-exchange operator directly. Identifying the encoded operator with physical exchange of fermionic world-tubes remains a separate premise.
+1.  **Model:** The assembly module imports the certified twist-anticommutation and exchange-rotation modules to establish the abstract representation-bridge statement, the concrete belt-exchange spinor statistics statement, and the unified concrete topological-statistics synthesis.
+2.  **Certified Claims:** The module certifies exchange negation under an abstract $2\pi$ rotation bridge, proves concrete spinor exchange negation directly from the explicit belt quarter-turn operator, and establishes the unified concrete topological-statistics statement combining rung-parity reversal, unitary half-twist anticommutation, $2\pi$/$4\pi$ spinor periods, and concrete belt-exchange negation in **Topological Statistics** <Ref id="7.1.5" label="§7.1.5" />.
+3.  **Scope Boundary:** The unified concrete certificate establishes all algebraic and spinor exchange properties without an abstract rotation bridge. Identifying the encoded belt-exchange operator with physical spatial exchange of fermionic world-tubes remains a separate physical premise.
 
 ```lean
 import QBDMathlib.Ch07.L7_1_3_UnitaryTwistAnticommutation
@@ -657,15 +657,33 @@ theorem concrete_topological_statistics :
       beltExchange (beltBasis frame) = beltBasis (QBD.Ch07.beltQuarterTurn (QBD.Ch07.beltQuarterTurn frame))) :=
   ⟨fun ψ => ⟨beltExchange_eq_neg ψ, beltExchange_sq ψ⟩, beltExchange_on_basis⟩
 
+/-- The concrete encoding realizes odd-mask parity reversal, Pauli
+anticommutation, and belt exchange with the spinor rotation periods. -/
+theorem unified_concrete_topological_statistics :
+    (∀ bits mask : List Bool, bits.length = mask.length → QBD.Ch07.spinSign mask = -1 →
+      QBD.Ch07.spinSign (List.zipWith Bool.xor bits mask) = -QBD.Ch07.spinSign bits) ∧
+    pauliX * pauliZ = -(pauliZ * pauliX) ∧
+    (∀ ψ : Spinor, beltExchange ψ = -ψ ∧ beltExchange (beltExchange ψ) = ψ) ∧
+    (∀ frame : Bool × Bool, beltExchange (beltBasis frame) =
+      beltBasis (QBD.Ch07.beltQuarterTurn (QBD.Ch07.beltQuarterTurn frame))) ∧
+    beltLift * beltLift = spinorRotation (2 * Real.pi) ∧
+    (beltLift * beltLift) * (beltLift * beltLift) = spinorRotation (4 * Real.pi) ∧
+    spinorRotation (4 * Real.pi) = 1 :=
+  ⟨fun _ _ lengths odd => QBD.Ch07.odd_rung_flip_reverses_spin lengths odd,
+    pauli_half_twist_anticommutes, concrete_topological_statistics.1,
+    concrete_topological_statistics.2, belt_lift_realization.2.1,
+    belt_lift_realization.2.2, spinor_rotation_periods.2⟩
+
 end QBDMathlib.Ch07
 
 #print axioms QBDMathlib.Ch07.topological_statistics
 #print axioms QBDMathlib.Ch07.concrete_topological_statistics
+#print axioms QBDMathlib.Ch07.unified_concrete_topological_statistics
 ```
 
 **Verification Summary:**
 
-The machine-checked proofs establish fermionic exchange negation both under an abstract spinor-rotation bridge and concretely for the explicit belt quarter-turn exchange operator alongside odd-rung parity reversal. Identifying the encoded operator with physical world-tube exchange remains outside this formal assembly. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying **Topological Statistics** <Ref id="7.1.5" label="§7.1.5" />.
+The machine-checked proofs establish fermionic exchange negation both under an abstract spinor-rotation bridge and in a unified concrete synthesis combining rung-parity reversal, unitary half-twist anticommutation, $2\pi$/$4\pi$ spinor periods, and explicit belt-exchange negation. Identifying the encoded operator with physical world-tube exchange remains outside this formal assembly. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying **Topological Statistics** <Ref id="7.1.5" label="§7.1.5" />.
 
 **In Plain English:**  
 Machine-checked Lean 4 proofs certify the formal claims verified in Section 7.1.5.1.

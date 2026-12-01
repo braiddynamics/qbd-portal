@@ -1210,14 +1210,14 @@ Section 6.1.6 formalizes the properties of the QBD proof regarding particle nece
 
 ### 6.1.6.1 Type-Theoretic Validation via Lean 4 and Mathlib {#6.1.6.1}
 
-:::note[**Lean 4 Encoding of Particle Necessity via Invariant Obstruction and Drift Synthesis**]
+:::note[**Lean 4 Encoding of Particle Necessity via Tripartite Local Irreducibility and Drift Synthesis**]
 :::
 
-Type-theoretic certification of the formal assembly synthesizing local reducibility, super-equilibrium drift, and topological obstruction in **Particle Necessity** <Ref id="6.1.2" label="§6.1.2" /> proceeds via the following verification strategy:
+Type-theoretic certification of the formal assembly synthesizing local reducibility, super-equilibrium drift, topological obstruction, and tripartite local irreducibility in **Particle Necessity** <Ref id="6.1.2" label="§6.1.2" /> proceeds via the following verification strategy:
 
-1.  **Model:** The assembly module imports the certified Chapter 6 reducibility, catalyzed-instability, and topological-barrier modules to connect trivial-sector reduction with non-trivial tripartite obstruction and negative super-equilibrium drift.
-2.  **Certified Claims:** The module certifies that any configuration resistant to horizon-supported local reduction on a certified trivial-reduction sector must carry a non-zero invariant, and establishes the combined tripartite necessity theorem pairing negative super-equilibrium current with writhe, endpoint, and pair-crossing obstructions in **Particle Necessity** <Ref id="6.1.6" label="§6.1.6" />.
-3.  **Scope Boundary:** The formal certificate requires a certified reduction witness for zero-invariant states and a supplied graph-to-braid realization. Identifying protected graph defects with physical Standard Model fermions remains an interpretive postulate outside this assembly.
+1.  **Model:** The assembly module imports the certified Chapter 6 reducibility, catalyzed-instability, and topological-barrier modules to connect trivial-sector reduction with non-trivial tripartite local irreducibility and negative super-equilibrium drift.
+2.  **Certified Claims:** The module certifies that any configuration resistant to horizon-supported local reduction on a certified trivial-reduction sector must carry a non-zero invariant, pairs negative super-equilibrium current with writhe, endpoint, and pair-crossing obstructions, and proves tripartite local irreducibility directly in **Particle Necessity** <Ref id="6.1.6" label="§6.1.6" />.
+3.  **Scope Boundary:** The formal certificate requires a certified reduction witness for zero-invariant states and a supplied graph-to-braid realization. Identifying protected graph defects with physical Standard Model fermions remains an interpretive postulate outside this formal assembly.
 
 ```lean
 import QBD.Ch06.L6_1_3_ReducibilityOfTrivialTopologies
@@ -1266,15 +1266,50 @@ theorem tripartite_particle_necessity {V : Type} [DecidableEq V] {G H : TaskGrap
   obtain ⟨hw, he, hp⟩ := tripartite_vacuum_obstruction diagram sourceDiagram vacuum word
   exact ⟨hw, he, hp, catalyzed_instability source rootNonneg above balance⟩
 
+/-- A braid-preserving horizon cannot take either reference diagram to vacuum.
+The reference current is negative at every density above a nonnegative balance root. -/
+theorem tripartite_local_irreducibility {V : Type} [DecidableEq V]
+    (diagram : TaskGraph V → BraidWord 3) (G : TaskGraph V)
+    (sourceDiagram : diagram G = [s1, s2] ∨
+      diagram G = [s1, s2, s1.inverse, s2.inverse])
+    (horizon : ∀ {A B : TaskGraph V}, Task A B → Prop)
+    (preservesBraid : ∀ {A B : TaskGraph V} (t : Task A B),
+      horizon t → BraidEquiv (diagram A) (diagram B))
+    (vacuum : TaskGraph V → Prop) (vacuumDiagram : ∀ H, vacuum H → diagram H = [])
+    (cycles : TaskGraph V → Nat) :
+    (¬ LocalReducibility horizon (fun A => (⟨diagram A, fun _ => 0⟩ : TripartiteBraid).braid)
+      vacuum cycles G) ∧
+    (∀ {drive root density : ℝ}, 0 ≤ drive → 0 ≤ root → root < density →
+      TranscendentalBalance drive frictionCoefficient catalysisCoefficient root →
+      netFlux drive frictionCoefficient catalysisCoefficient density < 0) := by
+  refine ⟨?_, fun source rootNonneg above balance =>
+    catalyzed_instability source rootNonneg above balance⟩
+  intro reduction
+  obtain ⟨H, word, localWord, _, _, target⟩ := reduction
+  have preservesEndpoint {A B : TaskGraph V} (trace : TaskWord A B)
+      (localTrace : trace.Respects horizon) :
+      trace.Respects (fun {A B} _ => endpoint (diagram A) 0 = endpoint (diagram B) 0) := by
+    induction trace with
+    | nil => trivial
+    | cons t _ ih =>
+      exact ⟨endpoint_invariant (preservesBraid t localTrace.1) 0, ih localTrace.2⟩
+  have empty := vacuumDiagram H target
+  rcases sourceDiagram with source | source
+  · exact (tripartite_vacuum_obstruction diagram source empty word).2.1
+      (preservesEndpoint word localWord)
+  · exact (zero_writhe_commutator_vacuum_obstruction diagram source empty word).2
+      (preservesEndpoint word localWord)
+
 end QBDMathlib.Ch06
 
 #print axioms QBDMathlib.Ch06.particle_necessity
 #print axioms QBDMathlib.Ch06.tripartite_particle_necessity
+#print axioms QBDMathlib.Ch06.tripartite_local_irreducibility
 ```
 
 **Verification Summary:**
 
-The machine-checked proofs assemble trivial-sector reduction, super-equilibrium negative drift, and tripartite invariant obstructions to certify that persistence against local reduction requires non-trivial topological invariants. Constructing the graph-to-embedding functor and identifying protected sectors with physical fermions remain outside this formal assembly. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying **Particle Necessity** <Ref id="6.1.6" label="§6.1.6" />.
+The machine-checked proofs assemble trivial-sector reduction, super-equilibrium negative drift, tripartite invariant obstructions, and direct tripartite local irreducibility to certify that persistence against local reduction requires non-trivial topological invariants. Constructing the graph-to-embedding functor and identifying protected sectors with physical fermions remain outside this formal assembly. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying **Particle Necessity** <Ref id="6.1.6" label="§6.1.6" />.
 
 **In Plain English:**  
 Machine-checked Lean 4 proofs certify the formal claims verified in Section 6.1.6.1.
@@ -1419,14 +1454,14 @@ Section 6.2.3.1 formalizes the properties of the QBD proof regarding exclusion o
 
 ### 6.2.3.2 Type-Theoretic Validation via Lean 4 Core {#6.2.3.2}
 
-:::note[**Lean 4 Encoding of Unbraided Cluster Exclusion via Crossing Absence and Deletion**]
+:::note[**Lean 4 Encoding of Unbraided Cluster Exclusion via Crossing Absence and Local Reducibility**]
 :::
 
-Type-theoretic certification of the unbraided cluster reduction established in **Exclusion of Unbraided Clusters (n=0)** <Ref id="6.2.3" label="§6.2.3" /> proceeds via the following verification strategy:
+Type-theoretic certification of the unbraided cluster deletion and direct local reducibility established in **Exclusion of Unbraided Clusters (n=0)** <Ref id="6.2.3" label="§6.2.3" /> proceeds via the following verification strategy:
 
-1.  **Model:** Zero- and one-strand Artin braid words together with finite duplicate-free edge graphs and deletion task words represent unbraided localized clusters.
-2.  **Certified Claims:** The module certifies that braid words on at most one strand contain no crossings and that any non-empty unbraided cluster admits a horizon-supported local reduction to the empty graph via edge deletions in **Exclusion of Unbraided Clusters (n=0)** <Ref id="6.2.3.1" label="§6.2.3.1" />.
-3.  **Scope Boundary:** The certificate verifies crossing absence and deletion-based reduction on trivial-invariant edge configurations. Stochastic decay rates in the ambient vacuum are treated separately in thermodynamic drift modules.
+1.  **Model:** Zero- and one-strand Artin braid words together with finite duplicate-free edge graphs, deletion task words, and the formal local-reducibility predicate represent unbraided localized clusters.
+2.  **Certified Claims:** The module certifies that braid words on at most one strand contain no crossings, proves deletion-based reduction to the empty graph, and establishes direct local reducibility of every non-empty unbraided cluster in **Exclusion of Unbraided Clusters (n=0)** <Ref id="6.2.3.1" label="§6.2.3.1" />.
+3.  **Scope Boundary:** The certificate verifies crossing absence and direct local reducibility on trivial-invariant edge configurations. Stochastic decay rates in the ambient vacuum are treated separately in thermodynamic drift modules.
 
 ```lean
 import QBD.Ch06.L6_1_3_ReducibilityOfTrivialTopologies
@@ -1448,14 +1483,26 @@ theorem unbraided_cluster_reduces {V : Type} [DecidableEq V]
   refine ⟨rfl, .cons (.del e present) (.nil _), rfl, ?_⟩
   exact del_decreases_complexity _ e present
 
+/-- An unbraided cluster reduces to the empty graph by endpoint-local deletions. -/
+theorem unbraided_cluster_locally_reducible {V : Type} [DecidableEq V]
+    (word : BraidWord 0) (G : TaskGraph V) (nonempty : G.edges ≠ [])
+    (dist : V → V → Nat) (self : ∀ v, dist v v = 0) :
+    word = [] ∧ writhe word = 0 ∧
+    LocalReducibility
+      (fun t => t.HorizonSupported dist 0 (fun v => v = t.edge.1 ∨ v = t.edge.2))
+      (fun _ => ()) (· = emptyTaskGraph V) (fun _ => 0) G := by
+  have empty := no_crossings (by decide) word
+  exact ⟨empty, by rw [empty]; rfl, edge_only_locally_reducible G nonempty dist self⟩
+
 end QBD.Ch06
 
 #print axioms QBD.Ch06.unbraided_cluster_reduces
+#print axioms QBD.Ch06.unbraided_cluster_locally_reducible
 ```
 
 **Verification Summary:**
 
-The machine-checked proofs confirm that zero- and one-strand braid words carry no crossings and that every non-empty unbraided edge cluster reduces locally to the empty graph by certified edge deletions. Ambient stochastic evaporation rates remain outside this combinatorial Core certificate. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the exclusion claim of **Exclusion of Unbraided Clusters (n=0)** <Ref id="6.2.3" label="§6.2.3" />.
+The machine-checked proofs confirm that zero- and one-strand braid words carry no crossings and prove direct local reducibility of every non-empty unbraided edge cluster to the empty graph via certified deletions. Ambient stochastic evaporation rates remain outside this combinatorial Core certificate. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the exclusion claims of **Exclusion of Unbraided Clusters (n=0)** <Ref id="6.2.3" label="§6.2.3" />.
 
 **In Plain English:**  
 Machine-checked Lean 4 proofs certify the formal claims verified in Section 6.2.3.2.

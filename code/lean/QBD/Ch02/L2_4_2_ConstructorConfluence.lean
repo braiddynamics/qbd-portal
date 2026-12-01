@@ -150,9 +150,28 @@ theorem vertex_sharing_example :
     · exact ⟨Or.inl rfl, by decide, by unfold sharingBatch edgeUnion reverseEdge; decide⟩
     · exact ⟨Or.inr rfl, by decide, by unfold sharingBatch edgeUnion reverseEdge; decide⟩
 
+/-- The merge gives equal heights even when each batch order computes its own creation heights. -/
+theorem frozen_constructor_confluence_independent_heights
+    (G : RelTimestampedGraph V) (B₁ B₂ : EdgeSet V)
+    (h₁₂ : (e : V × V) → edgeUnion B₁ B₂ e → Nat)
+    (h₂₁ : (e : V × V) → edgeUnion B₂ B₁ e → Nat)
+    (creation₁₂ : ∀ e he, IsCreationHeight G e.1 (h₁₂ e he))
+    (creation₂₁ : ∀ e he, IsCreationHeight G e.1 (h₂₁ e he))
+    (e : V × V)
+    (he₁₂ : edgeUnion G.edges (reciprocalFilter (edgeUnion B₁ B₂)) e)
+    (he₂₁ : edgeUnion G.edges (reciprocalFilter (edgeUnion B₂ B₁)) e) :
+    mergedHeight G (edgeUnion B₁ B₂) h₁₂ e he₁₂ =
+      mergedHeight G (edgeUnion B₂ B₁) h₂₁ e he₂₁ := by
+  classical
+  by_cases old : G.edges e
+  · simp [mergedHeight, old]
+  · simp only [mergedHeight, dite_eq_right old]
+    exact creationHeight_unique (creation₁₂ e _) (creation₂₁ e _)
+
 end QBD.Ch02
 
 #print axioms QBD.Ch02.creationHeight_unique
 #print axioms QBD.Ch02.frozen_constructor_confluence
 #print axioms QBD.Ch02.reciprocal_pair_cancellation
 #print axioms QBD.Ch02.vertex_sharing_example
+#print axioms QBD.Ch02.frozen_constructor_confluence_independent_heights

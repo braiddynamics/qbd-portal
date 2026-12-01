@@ -1,5 +1,5 @@
 'QBDMathlib.Ch05.gaussian_mutual_information' depends on axioms: [propext, Classical.choice, Quot.sound]
 'QBDMathlib.Ch05.whitened_covariance_determinant' depends on axioms: [propext, Classical.choice, Quot.sound]
 'QBDMathlib.Ch05.gaussian_block_entropy_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
-'QBDMathlib.Ch05.gaussian_block_mutual_information' depends on axioms: [propext, Classical.choice, Quot.sound]
-'QBDMathlib.Ch05.multivariate_gaussian_entropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch05.whitened_covariance_determinant_spectral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch05.gaussian_block_mutual_information_spectral' depends on axioms: [propext, Classical.choice, Quot.sound]

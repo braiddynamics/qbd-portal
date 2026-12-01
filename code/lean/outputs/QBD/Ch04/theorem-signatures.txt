@@ -1,0 +1,102 @@
+L4_1_4_TrajectoryMonotonicity.lean
+
+theorem evolveSubstrate_ledger_monotone {N : Nat} (G : CausalGraphSubstrate N)
+    (A D : Edge (Fin N) → Prop) :
+    HistoricalInclusion (· ∈ G.ledger) (· ∈ (evolveSubstrate G A D).ledger)
+
+theorem evolveSubstrate_trajectory_monotone {N : Nat}
+    (traj : Nat → CausalGraphSubstrate N) (A D : Nat → Edge (Fin N) → Prop)
+    (step : ∀ t, traj (t + 1) = evolveSubstrate (traj t) (A t) (D t))
+    {t₁ t₂ : Nat} (ordered : t₁ ≤ t₂) :
+    HistoricalInclusion (· ∈ (traj t₁).ledger) (· ∈ (traj t₂).ledger)
+
+L4_1_6_CategoricalDomainDecoupling.lean
+
+private theorem evolved_edge_present {N : Nat} (G : CausalGraphSubstrate N)
+    (A D : Edge (Fin N) → Prop) (e : Edge (Fin N)) :
+    (evolveSubstrate G A D).snapshot.edges e ↔
+      evolutionEdges G.snapshot.edges (retainedAdditions A) D e
+
+theorem evolveSubstrate_preserves_valid {N : Nat} (G : CausalGraphSubstrate N)
+    (A D : Edge (Fin N) → Prop) (valid : G.Valid)
+    (addLegal : IsLegalAdditionSet G.snapshot.edges A)
+    (delLegal : IsLegalDeletionSet G.snapshot.edges D)
+    (loopFree : ∀ u, ¬ A (u, u))
+    (noReverse : ∀ u v, A (u, v) → ¬ G.snapshot.edges (v, u)) :
+    (evolveSubstrate G A D).Valid
+
+theorem evolveSubstrate_active_in_history {N : Nat} (G : CausalGraphSubstrate N)
+    (A D : Edge (Fin N) → Prop) (valid : (evolveSubstrate G A D).Valid)
+    (e : Edge (Fin N)) (active : (evolveSubstrate G A D).snapshot.edges e) :
+    historySupport (· ∈ (evolveSubstrate G A D).ledger) e
+
+theorem evolveSubstrate_deletion_retains_history {N : Nat} (G : CausalGraphSubstrate N)
+    (A D : Edge (Fin N) → Prop) (valid : G.Valid)
+    (e : Edge (Fin N)) (active : G.snapshot.edges e) (deleted : D e) :
+    ¬ (evolveSubstrate G A D).snapshot.edges e ∧
+      G.activeOccurrence ⟨e, active⟩ ∈ (evolveSubstrate G A D).ledger
+
+L4_3_10_ComonadicPauliFrameTracking.lean
+
+theorem transport_comp_and_involution {V : Type} (E F G : Graph V) (b : Field V) :
+    transport F G (transport E F b) = transport E G b ∧
+      transport F E (transport E F b) = b
+
+private theorem observe_edge_flip_bit {V : Type} [DecidableEq V] (E : Graph V)
+    (e x y : Edge V) :
+    xor (updateAt E e (!E e) x) (updateAt E e (!E e) y) =
+      if (x = e ∧ y ≠ e) ∨ (x ≠ e ∧ y = e) then !(xor (E x) (E y))
+      else xor (E x) (E y)
+
+theorem edge_flip_syndrome_locality {V : Type} [DecidableEq V] (E : Graph V)
+    (e : Edge V) (f : Field V) (a b c : V) :
+    let F := updateAt E e (!E e)
+    let p := (a, b, c)
+    let flips := fun (x y : Edge V) => (x = e ∧ y ≠ e) ∨ (x ≠ e ∧ y = e)
+    (e ≠ (a, b) → e ≠ (b, c) → e ≠ (c, a) →
+      observe F p = observe E p ∧ transport E F f p = f p) ∧
+    (flips (a, b) (b, c) → observe F p 0 = !(observe E p 0)) ∧
+    (flips (b, c) (c, a) → observe F p 1 = !(observe E p 1)) ∧
+    (flips (c, a) (a, b) → observe F p 2 = !(observe E p 2))
+
+L4_3_9_AlgebraicRigidity.lean
+
+theorem transport_unique_equivariant {V : Type} (E F : Graph V) (T : Field V → Field V)
+    (anchored : T (observe E) = observe F)
+    (equivariant : ∀ b c, T (add b c) = add (T b) c) : T = transport E F
+
+L4_6_SchedulerConfluence.lean
+
+theorem evolutionOperator_perm_invariant {N : Nat} (G : TimestampedGraph (Fin N))
+    (As As' Ds Ds' : List (Edge (Fin N))) (adds : As'.Perm As) (deletes : Ds'.Perm Ds) :
+    evolutionOperator G (· ∈ As') (· ∈ Ds') = evolutionOperator G (· ∈ As) (· ∈ Ds)
+
+T4_1_3_OrthogonalityOfState.lean
+
+theorem orthogonality_of_state_evolve {N : Nat} (G : CausalGraphSubstrate N)
+    (A D : Edge (Fin N) → Prop) (valid : G.Valid)
+    (addLegal : IsLegalAdditionSet G.snapshot.edges A)
+    (delLegal : IsLegalDeletionSet G.snapshot.edges D)
+    (loopFree : ∀ u, ¬ A (u, u))
+    (noReverse : ∀ u v, A (u, v) → ¬ G.snapshot.edges (v, u)) :
+    let next := evolveSubstrate G A D
+    HistoricalInclusion (· ∈ G.ledger) (· ∈ next.ledger) ∧ next.Valid ∧
+    (∀ e, next.snapshot.edges e → historySupport (· ∈ next.ledger) e) ∧
+    (∀ e (active : G.snapshot.edges e), D e →
+      ¬ next.snapshot.edges e ∧ G.activeOccurrence ⟨e, active⟩ ∈ next.ledger)
+
+T4_3_5_AwarenessComonad.lean
+
+theorem awareness_comonad_field_rigidity {V : Type} [DecidableEq V] (E : Graph V)
+    (e : Edge V) (T : Field V → Field V)
+    (anchored : T (observe E) = observe (updateAt E e (!E e)))
+    (equivariant : ∀ b c, T (add b c) = add (T b) c) (f : Field V) (a b c : V) :
+    let F := updateAt E e (!E e)
+    let p := (a, b, c)
+    let flips := fun (x y : Edge V) => (x = e ∧ y ≠ e) ∨ (x ≠ e ∧ y = e)
+    T = transport E F ∧
+    (e ≠ (a, b) → e ≠ (b, c) → e ≠ (c, a) → observe F p = observe E p ∧ T f p = f p) ∧
+    (flips (a, b) (b, c) → observe F p 0 = !(observe E p 0)) ∧
+    (flips (b, c) (c, a) → observe F p 1 = !(observe E p 1)) ∧
+    (flips (c, a) (a, b) → observe F p 2 = !(observe E p 2))
+

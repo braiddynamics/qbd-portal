@@ -28,8 +28,25 @@ theorem comonad_shift_involution {n : Nat} (u x : BitVector n) :
   dsimp [shiftOp, xorVec]
   cases x i <;> cases u i <;> rfl
 
+theorem transport_unique_equivariant {V : Type} (E F : Graph V) (T : Field V → Field V)
+    (anchored : T (observe E) = observe F)
+    (equivariant : ∀ b c, T (add b c) = add (T b) c) : T = transport E F := by
+  funext b
+  have split : add (observe E) (add (observe E) b) = b := by
+    funext p i
+    dsimp [add]
+    cases observe E p i <;> cases b p i <;> rfl
+  calc
+    T b = T (add (observe E) (add (observe E) b)) := congrArg T split.symm
+    _ = add (observe F) (add (observe E) b) := by rw [equivariant, anchored]
+    _ = transport E F b := by
+      funext p i
+      dsimp [transport, add]
+      cases observe E p i <;> cases observe F p i <;> cases b p i <;> rfl
+
 end QBD.Ch04
 
 #print axioms QBD.Ch04.affine_shift_uniquely_determined
 #print axioms QBD.Ch04.affine_morphism_unique
 #print axioms QBD.Ch04.comonad_shift_involution
+#print axioms QBD.Ch04.transport_unique_equivariant

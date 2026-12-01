@@ -1,0 +1,116 @@
+L5_1_4_GaussianMutualInformation.lean
+
+private theorem gram_posSemidef {I J : Type*} [Fintype I] (M : Matrix I J ℝ) :
+    (M.transpose * M).PosSemidef
+
+theorem whitened_covariance_determinant_spectral {I J : Type*} [Fintype I] [Fintype J]
+    [DecidableEq I] [DecidableEq J] (M : Matrix I J ℝ) :
+    let hGram := (gram_posSemidef M).isHermitian
+    let σ (j : J) := Real.sqrt (hGram.eigenvalues j)
+    (fromBlocks (1 : Matrix I I ℝ) M M.transpose (1 : Matrix J J ℝ)).det =
+      ∏ j, (1 - σ j ^ 2)
+
+theorem gaussian_block_mutual_information_spectral {I J : Type*} [Fintype I] [Fintype J]
+    [DecidableEq I] [DecidableEq J] (L : Matrix I I ℝ) (R : Matrix J J ℝ)
+    (joint : Matrix (I ⊕ J) (I ⊕ J) ℝ) (M : Matrix I J ℝ)
+    (hL : IsUnit L.det) (hR : IsUnit R.det) (hJoint : IsUnit joint.det)
+    (covariance : joint * joint.transpose =
+      fromBlocks (L * L.transpose) (L * M * R.transpose)
+        (R * M.transpose * L.transpose) (R * R.transpose))
+    (cap : ℝ) (capNonneg : 0 ≤ cap) (capSmall : cap < 1) :
+    let hGram := (gram_posSemidef M).isHermitian
+    let σ (j : J) := Real.sqrt (hGram.eigenvalues j)
+    (∀ j, σ j ≤ cap) →
+      let information := gaussianFactorEntropy L + gaussianFactorEntropy R - gaussianFactorEntropy joint
+      information = -(1 / 2) * ∑ j, Real.log (1 - σ j ^ 2) ∧
+        information ≤ (∑ j, σ j ^ 2) / (2 * (1 - cap ^ 2))
+
+L5_2_7_KramersMoyalExpansion.lean
+
+theorem kramers_moyal_taylor_limit {J : Type*} [Fintype J] (jump intensiveRate : J → ℝ)
+    (f : ℝ → ℝ) (x f' : ℝ) (derivative : HasDerivAt f f' x) :
+    Tendsto (fun N : ℕ => jumpGenerator (N : ℝ) jump intensiveRate f x)
+      atTop (𝓝 ((∑ j, jump j * intensiveRate j) * f'))
+
+L5_4_4_CatalysisBounds.lean
+
+theorem catalysis_bounds_of_binary_law (p : FiniteLaw Bool) :
+    0 ≤ Real.exp (shannonEntropy p.weight / Real.log 2) - 1 ∧
+      Real.exp (shannonEntropy p.weight / Real.log 2) - 1 ≤ catalysisCoefficient ∧
+      catalysisCoefficient < 3
+
+L5_5_10_IidDiamondCountConcentration.lean
+
+private theorem iid_centered_moment_variance (n : ℕ) (p : ℝ) (p0 : 0 ≤ p) (p1 : p ≤ 1)
+    (s : ℝ) (s0 : 0 ≤ s) (s3 : s < 3) :
+    (∑ hits, (iidHitLaw n p p0 p1).weight hits *
+      Real.exp (s * ((∑ i, hitIndicator (hits i)) - n * p))) ≤
+      Real.exp ((n : ℝ) * p * (1 - p) * s ^ 2 / (2 * (1 - s / 3)))
+
+theorem iid_diamond_count_bernstein_upper (n : ℕ) (p t : ℝ)
+    (p0 : 0 ≤ p) (p1 : p ≤ 1) (positive : 0 < t) :
+    (∑ hits : Fin n → Bool, if (n : ℝ) * p + t ≤ (∑ i, if hits i then 1 else 0 : ℝ)
+      then (iidHitLaw n p p0 p1).weight hits else 0) ≤
+      Real.exp (-(t ^ 2) / (2 * ((n : ℝ) * p * (1 - p) + t / 3)))
+
+L5_5_3_BoundedDegree.lean
+
+theorem bounded_degree_exponential_tail {M : ℕ} (p t : ℝ)
+    (p0 : 0 ≤ p) (p1 : p ≤ 1) (positive : 0 < t)
+    (retained : (Fin M → Bool) → ℕ)
+    (ordered : ∀ ω, retained ω ≤ ∑ i, if ω i then 1 else 0) :
+    (∑ ω, if (M : ℝ) * p + t ≤ (retained ω : ℝ)
+      then (iidHitLaw M p p0 p1).weight ω else 0) ≤
+      Real.exp (-(t ^ 2) / (2 * ((M : ℝ) * p * (1 - p) + t / 3)))
+
+L5_5_7_CorrelationDecay.lean
+
+theorem empirical_mean_variance_eq_cov_sum {Ω : Type*} [Fintype Ω] {N : ℕ}
+    (law : FiniteLaw Ω) (f : Fin N → Ω → ℝ) :
+    finiteExpectation law (fun ω => (empiricalMean f ω - finiteExpectation law (empiricalMean f)) ^ 2) =
+      (∑ x, ∑ y, empiricalCov law f x y) / (N : ℝ) ^ 2
+
+theorem empirical_mean_fluctuations_tail {Ω : Type*} [Fintype Ω] {N : ℕ} (nonempty : 0 < N)
+    (law : FiniteLaw Ω) (f : Fin N → Ω → ℝ) (C threshold : ℝ) (positive : 0 < threshold)
+    (rowBound : ∀ x, ∑ y, |empiricalCov law f x y| ≤ C) :
+    (∑ ω, if threshold ≤ |empiricalMean f ω - finiteExpectation law (empiricalMean f)|
+      then law.weight ω else 0) ≤ C / (N : ℝ) / threshold ^ 2
+
+theorem empirical_mean_lln_in_probability (Ω : ℕ → Type*) [∀ n, Fintype (Ω n)]
+    (law : ∀ n, FiniteLaw (Ω n)) (f : ∀ n, Fin n → Ω n → ℝ)
+    (C threshold : ℝ) (positive : 0 < threshold)
+    (rowBound : ∀ n x, ∑ y, |empiricalCov (law n) (f n) x y| ≤ C) :
+    Tendsto (fun n => ∑ ω, if threshold ≤
+        |empiricalMean (f n) ω - finiteExpectation (law n) (empiricalMean (f n))|
+      then (law n).weight ω else 0) atTop (𝓝 0)
+
+T5_1_1_ExtensiveEntropy.lean
+
+private theorem block_total_correlation_nonneg {I : Type*} [Fintype I] {Block : I → Type*}
+    [∀ i, Fintype (Block i)] [Fintype (∀ i, Block i)]
+    (joint : FiniteLaw (∀ i, Block i)) :
+    0 ≤ finiteKL joint.weight (fun tuple => ∏ i, blockMarginal joint.weight i (tuple i))
+
+theorem extensive_entropy_of_sublinear_kl
+    (I : ℕ → Type) (Block : ∀ n, I n → Type) (Config : ℕ → Type)
+    [∀ n, Fintype (I n)] [∀ n i, Fintype (Block n i)] [∀ n, Fintype (Config n)]
+    [∀ n, Nonempty (∀ i, Block n i)] [∀ n, Fintype (∀ i, Block n i)]
+    (encode : ∀ n, Config n ≃ (∀ i, Block n i))
+    (joint : ∀ n, FiniteLaw (∀ i, Block n i))
+    (uniform : ∀ n tuple, (joint n).weight tuple = (Fintype.card (Config n) : ℝ)⁻¹)
+    (cardBlocks : ∀ n, Fintype.card (I n) = n)
+    (c C α : ℝ) (ε : ℕ → ℝ) (errorLimit : Tendsto ε atTop (𝓝 0))
+    (errorBound : ∀ n i, |shannonEntropy (blockMarginal (joint n).weight i) - c| ≤ ε n)
+    (_Cnonneg : 0 ≤ C) (_αnonneg : 0 ≤ α) (αlt : α < 1)
+    (klBound : ∀ n, finiteKL (joint n).weight
+      (fun tuple => ∏ i, blockMarginal (joint n).weight i (tuple i)) ≤ C * (n : ℝ) ^ α) :
+    Tendsto (fun n => Real.log (Fintype.card (Config n)) / (n : ℝ)) atTop (𝓝 c)
+
+T5_2_2_MacroscopicEvolution.lean
+
+theorem birth_death_generator_tendsto_netFlux (drive friction catalysis density : ℝ)
+    (f : ℝ → ℝ) (x f' : ℝ) (derivative : HasDerivAt f f' x) :
+    Tendsto (fun N : ℕ => jumpGenerator (N : ℝ) (fun b : Bool => if b then 1 else -1)
+      (fun b => if b then creationFlux drive friction density
+        else baselineDeletionFlux catalysis density) f x)
+      atTop (𝓝 (netFlux drive friction catalysis density * f'))

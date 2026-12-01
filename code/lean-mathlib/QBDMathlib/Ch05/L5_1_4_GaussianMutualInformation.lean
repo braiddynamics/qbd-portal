@@ -171,10 +171,50 @@ theorem multivariate_gaussian_entropy {I : Type*} [Fintype I] [DecidableEq I]
       Measure.map_map (by fun_prop) (by fun_prop)]
     congr 1
 
+private theorem gram_posSemidef {I J : Type*} [Fintype I] (M : Matrix I J ℝ) :
+    (M.transpose * M).PosSemidef := by
+  simpa only [Matrix.conjTranspose_eq_transpose_of_trivial] using
+    Matrix.posSemidef_conjTranspose_mul_self M
+
+theorem whitened_covariance_determinant_spectral {I J : Type*} [Fintype I] [Fintype J]
+    [DecidableEq I] [DecidableEq J] (M : Matrix I J ℝ) :
+    let hGram := (gram_posSemidef M).isHermitian
+    let σ (j : J) := Real.sqrt (hGram.eigenvalues j)
+    (fromBlocks (1 : Matrix I I ℝ) M M.transpose (1 : Matrix J J ℝ)).det =
+      ∏ j, (1 - σ j ^ 2) := by
+  dsimp only
+  let hGram := (gram_posSemidef M).isHermitian
+  apply whitened_covariance_determinant M
+    (↑hGram.eigenvectorUnitary) (↑(star hGram.eigenvectorUnitary))
+  · exact Unitary.coe_mul_star_self _
+  · simp_rw [Real.sq_sqrt ((gram_posSemidef M).eigenvalues_nonneg _)]
+    simpa only [Unitary.conjStarAlgAut_apply, Unitary.coe_star, RCLike.ofReal_real_eq_id, Function.id_comp]
+      using hGram.spectral_theorem
+
+theorem gaussian_block_mutual_information_spectral {I J : Type*} [Fintype I] [Fintype J]
+    [DecidableEq I] [DecidableEq J] (L : Matrix I I ℝ) (R : Matrix J J ℝ)
+    (joint : Matrix (I ⊕ J) (I ⊕ J) ℝ) (M : Matrix I J ℝ)
+    (hL : IsUnit L.det) (hR : IsUnit R.det) (hJoint : IsUnit joint.det)
+    (covariance : joint * joint.transpose =
+      fromBlocks (L * L.transpose) (L * M * R.transpose)
+        (R * M.transpose * L.transpose) (R * R.transpose))
+    (cap : ℝ) (capNonneg : 0 ≤ cap) (capSmall : cap < 1) :
+    let hGram := (gram_posSemidef M).isHermitian
+    let σ (j : J) := Real.sqrt (hGram.eigenvalues j)
+    (∀ j, σ j ≤ cap) →
+      let information := gaussianFactorEntropy L + gaussianFactorEntropy R - gaussianFactorEntropy joint
+      information = -(1 / 2) * ∑ j, Real.log (1 - σ j ^ 2) ∧
+        information ≤ (∑ j, σ j ^ 2) / (2 * (1 - cap ^ 2)) := by
+  intro hGram σ bounded information
+  exact gaussian_mutual_information σ cap information _ (fun _ => Real.sqrt_nonneg _)
+    bounded capNonneg capSmall
+    (gaussian_block_entropy_identity L R joint M hL hR hJoint covariance).1
+    (whitened_covariance_determinant_spectral M)
+
 end QBDMathlib.Ch05
 
 #print axioms QBDMathlib.Ch05.gaussian_mutual_information
 #print axioms QBDMathlib.Ch05.whitened_covariance_determinant
 #print axioms QBDMathlib.Ch05.gaussian_block_entropy_identity
-#print axioms QBDMathlib.Ch05.gaussian_block_mutual_information
-#print axioms QBDMathlib.Ch05.multivariate_gaussian_entropy
+#print axioms QBDMathlib.Ch05.whitened_covariance_determinant_spectral
+#print axioms QBDMathlib.Ch05.gaussian_block_mutual_information_spectral

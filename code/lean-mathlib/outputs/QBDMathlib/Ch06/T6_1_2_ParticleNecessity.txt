@@ -1,2 +1,3 @@
 'QBDMathlib.Ch06.particle_necessity' depends on axioms: [propext, Classical.choice, Quot.sound]
 'QBDMathlib.Ch06.tripartite_particle_necessity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch06.tripartite_local_irreducibility' depends on axioms: [propext, Classical.choice, Quot.sound]

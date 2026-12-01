@@ -64,9 +64,63 @@ theorem controlled_fluctuations_in_probability (Ω : ℕ → Type*) [∀ n, Fint
   · simpa only [zero_div] using
       (tendsto_const_div_atTop_nhds_zero_nat C).div_const (threshold ^ 2)
 
+noncomputable def finiteExpectation {Ω : Type*} [Fintype Ω] (law : FiniteLaw Ω)
+    (g : Ω → ℝ) : ℝ :=
+  ∑ ω, law.weight ω * g ω
+
+noncomputable def empiricalMean {Ω : Type*} {N : ℕ} (f : Fin N → Ω → ℝ) (ω : Ω) : ℝ :=
+  (∑ x, f x ω) / (N : ℝ)
+
+noncomputable def empiricalCov {Ω : Type*} [Fintype Ω] {N : ℕ} (law : FiniteLaw Ω)
+    (f : Fin N → Ω → ℝ) (x y : Fin N) : ℝ :=
+  finiteExpectation law (fun ω =>
+    (f x ω - finiteExpectation law (f x)) * (f y ω - finiteExpectation law (f y)))
+
+theorem empirical_mean_variance_eq_cov_sum {Ω : Type*} [Fintype Ω] {N : ℕ}
+    (law : FiniteLaw Ω) (f : Fin N → Ω → ℝ) :
+    finiteExpectation law (fun ω => (empiricalMean f ω - finiteExpectation law (empiricalMean f)) ^ 2) =
+      (∑ x, ∑ y, empiricalCov law f x y) / (N : ℝ) ^ 2 := by
+  have mean : finiteExpectation law (empiricalMean f) =
+      (∑ x, finiteExpectation law (f x)) / (N : ℝ) := by
+    simp_rw [finiteExpectation, empiricalMean, ← mul_div_assoc, ← Finset.sum_div, Finset.mul_sum]
+    rw [Finset.sum_comm]
+  have square (ω : Ω) :
+      (empiricalMean f ω - finiteExpectation law (empiricalMean f)) ^ 2 =
+        (∑ x, ∑ y, (f x ω - finiteExpectation law (f x)) *
+          (f y ω - finiteExpectation law (f y))) / (N : ℝ) ^ 2 := by
+    rw [mean, empiricalMean, ← sub_div, div_pow, ← Finset.sum_sub_distrib, pow_two,
+      Finset.sum_mul]
+    simp only [Finset.mul_sum]
+  change (∑ ω, law.weight ω *
+    (empiricalMean f ω - finiteExpectation law (empiricalMean f)) ^ 2) = _
+  simp_rw [square, ← mul_div_assoc, ← Finset.sum_div, Finset.mul_sum,
+    empiricalCov, finiteExpectation]
+  congr 1
+  rw [Finset.sum_comm]
+  exact Finset.sum_congr rfl fun x _ => Finset.sum_comm
+
+theorem empirical_mean_fluctuations_tail {Ω : Type*} [Fintype Ω] {N : ℕ} (nonempty : 0 < N)
+    (law : FiniteLaw Ω) (f : Fin N → Ω → ℝ) (C threshold : ℝ) (positive : 0 < threshold)
+    (rowBound : ∀ x, ∑ y, |empiricalCov law f x y| ≤ C) :
+    (∑ ω, if threshold ≤ |empiricalMean f ω - finiteExpectation law (empiricalMean f)|
+      then law.weight ω else 0) ≤ C / (N : ℝ) / threshold ^ 2 :=
+  controlled_fluctuations_tail nonempty law _ (empiricalCov law f) C threshold positive
+    rowBound (empirical_mean_variance_eq_cov_sum law f)
+
+theorem empirical_mean_lln_in_probability (Ω : ℕ → Type*) [∀ n, Fintype (Ω n)]
+    (law : ∀ n, FiniteLaw (Ω n)) (f : ∀ n, Fin n → Ω n → ℝ)
+    (C threshold : ℝ) (positive : 0 < threshold)
+    (rowBound : ∀ n x, ∑ y, |empiricalCov (law n) (f n) x y| ≤ C) :
+    Tendsto (fun n => ∑ ω, if threshold ≤
+        |empiricalMean (f n) ω - finiteExpectation (law n) (empiricalMean (f n))|
+      then (law n).weight ω else 0) atTop (𝓝 0) :=
+  controlled_fluctuations_in_probability Ω law _ (fun n => empiricalCov (law n) (f n))
+    C threshold positive rowBound (fun n => empirical_mean_variance_eq_cov_sum (law n) (f n))
+
 end QBDMathlib.Ch05
 
 #print axioms QBDMathlib.Ch05.covariance_decay
 #print axioms QBDMathlib.Ch05.controlled_fluctuations
-#print axioms QBDMathlib.Ch05.controlled_fluctuations_tail
-#print axioms QBDMathlib.Ch05.controlled_fluctuations_in_probability
+#print axioms QBDMathlib.Ch05.empirical_mean_variance_eq_cov_sum
+#print axioms QBDMathlib.Ch05.empirical_mean_fluctuations_tail
+#print axioms QBDMathlib.Ch05.empirical_mean_lln_in_probability

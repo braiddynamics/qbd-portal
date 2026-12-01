@@ -1,0 +1,3 @@
+lake build
+Build completed successfully (336 jobs).
+Exit code 0

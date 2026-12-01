@@ -1,1 +1,2 @@
 'QBD.Ch06.unbraided_cluster_reduces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBD.Ch06.unbraided_cluster_locally_reducible' depends on axioms: [propext, Quot.sound]

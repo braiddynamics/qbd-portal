@@ -30,7 +30,22 @@ theorem birth_death_moments (size birth death : ℝ) (nonzero : size ≠ 0) :
     norm_num [Fintype.sum_bool]
     ring
 
+open Filter
+open scoped Topology
+
+theorem birth_death_generator_tendsto_netFlux (drive friction catalysis density : ℝ)
+    (f : ℝ → ℝ) (x f' : ℝ) (derivative : HasDerivAt f f' x) :
+    Tendsto (fun N : ℕ => jumpGenerator (N : ℝ) (fun b : Bool => if b then 1 else -1)
+      (fun b => if b then creationFlux drive friction density
+        else baselineDeletionFlux catalysis density) f x)
+      atTop (𝓝 (netFlux drive friction catalysis density * f')) := by
+  simpa [Fintype.sum_bool, netFlux, sub_eq_add_neg, add_comm] using
+    kramers_moyal_taylor_limit (fun b : Bool => if b then 1 else -1)
+      (fun b => if b then creationFlux drive friction density
+        else baselineDeletionFlux catalysis density) f x f' derivative
+
 end QBDMathlib.Ch05
 
 #print axioms QBDMathlib.Ch05.macroscopic_evolution
 #print axioms QBDMathlib.Ch05.birth_death_moments
+#print axioms QBDMathlib.Ch05.birth_death_generator_tendsto_netFlux

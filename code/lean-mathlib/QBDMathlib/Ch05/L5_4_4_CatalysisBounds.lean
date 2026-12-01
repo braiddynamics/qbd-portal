@@ -1,3 +1,4 @@
+import Mathlib.Analysis.SpecialFunctions.BinaryEntropy
 import QBDMathlib.Ch05.Defs
 import Mathlib.Analysis.Complex.ExponentialBounds
 
@@ -14,6 +15,23 @@ theorem catalysis_bounds {entropy : ℝ} (lower : 0 ≤ entropy) (upper : entrop
   unfold catalysisCoefficient
   exact ⟨by linarith, by linarith, by linarith [Real.exp_one_lt_three]⟩
 
+theorem catalysis_bounds_of_binary_law (p : FiniteLaw Bool) :
+    0 ≤ Real.exp (shannonEntropy p.weight / Real.log 2) - 1 ∧
+      Real.exp (shannonEntropy p.weight / Real.log 2) - 1 ≤ catalysisCoefficient ∧
+      catalysisCoefficient < 3 := by
+  have total := p.total
+  rw [Fintype.sum_bool] at total
+  have complement : p.weight false = 1 - p.weight true := by linarith
+  have entropy : shannonEntropy p.weight = Real.binEntropy (p.weight true) := by
+    rw [shannonEntropy, Fintype.sum_bool, complement, Real.binEntropy, Real.log_inv, Real.log_inv]
+    ring
+  have logPos : 0 < Real.log 2 := Real.log_pos (by norm_num)
+  rw [entropy]
+  apply catalysis_bounds
+  · exact div_nonneg (Real.binEntropy_nonneg (p.nonneg true) (by linarith [p.nonneg false])) logPos.le
+  · exact (div_le_one logPos).2 Real.binEntropy_le_log_two
+
 end QBDMathlib.Ch05
 
 #print axioms QBDMathlib.Ch05.catalysis_bounds
+#print axioms QBDMathlib.Ch05.catalysis_bounds_of_binary_law

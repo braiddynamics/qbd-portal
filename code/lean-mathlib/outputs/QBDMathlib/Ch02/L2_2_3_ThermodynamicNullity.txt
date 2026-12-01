@@ -1,0 +1,2 @@
+'QBDMathlib.Ch02.self_loop_shannon_entropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch02.self_loop_path_law_entropy_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]

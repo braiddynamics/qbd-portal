@@ -1,0 +1,20 @@
+L5_2_8_InitialDepthChordBound.lean
+
+theorem vacuum_tree_initial_depth_chord_bound {N : Nat} (G : QBD.Ch03.VacuumTopology N)
+    {v w u : Fin N} (path : G.directed.TwoPath v w u) :
+    G.depth u = G.depth v + 2 ∧ G.depth v = G.depth u - 2
+
+L5_5_3_BoundedDegree.lean
+
+private theorem length_filter_le_add {V : Type} (vertices : List V) (post old added : V → Bool)
+    (covered : ∀ u, post u = true → old u = true ∨ added u = true) :
+    (vertices.filter post).length ≤ (vertices.filter old).length + (vertices.filter added).length
+
+theorem frozen_tick_degree_increment_bound {N : Nat} (G : TimestampedGraph (Fin N))
+    (outcome : FrozenTickOutcome G) (v : Fin N) :
+    letI := Classical.propDecidable
+    let addedOut := ((List.finRange N).filter fun u =>
+      decide (retainedAdditions (frozenAdditions G outcome) (v, u))).length
+    let addedIn := ((List.finRange N).filter fun u =>
+      decide (retainedAdditions (frozenAdditions G outcome) (u, v))).length
+    d_tot (realizeFrozenTick G outcome).E v ≤ d_tot G.E v + addedOut + addedIn

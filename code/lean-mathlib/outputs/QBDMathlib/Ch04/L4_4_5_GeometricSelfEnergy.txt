@@ -1,1 +1,2 @@
 'QBDMathlib.Ch04.geometric_self_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch04.geometric_self_energy_independent_law' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -2,6 +2,8 @@ import QBD.Ch02.L2_4_2_ConstructorConfluence
 
 namespace QBD.Ch02
 
+universe u
+
 -- Advance a vertex by a given offset around an isolated cycle.
 def cycleShift {k : Nat} (i : Fin k) (offset : Nat) : Fin k :=
   ⟨(i.val + offset) % k, Nat.mod_lt _ (Nat.zero_lt_of_lt i.isLt)⟩
@@ -139,9 +141,133 @@ theorem chorded_cycle_asymmetric_irreflexive {k : Nat} (size : 5 ≤ k) :
       · exact no_reciprocal_return_chords size i j (by rw [chord, backChord]; rfl)
   exact ⟨asymmetric, fun u loop => asymmetric u u loop loop⟩
 
+private theorem edgesFrom_eq_ofFn {V : Type u} (a : V) (xs : List V) :
+    edgesFrom a xs = List.ofFn (fun k : Fin xs.length =>
+      ((a :: xs)[k.val]'(by simp; omega), xs[k.val])) := by
+  induction xs generalizing a with
+  | nil => simp [edgesFrom]
+  | cons b xs ih =>
+    rw [List.ofFn_succ]
+    simp only [edgesFrom, Fin.val_zero, Fin.val_succ, List.getElem_cons_zero, List.getElem_cons_succ]
+    rw [ih]
+
+/-- A directed cycle uses the successor edge at each vertex, including the last-to-first edge. -/
+private theorem cycle_edge_iff_successors {V : Type u} (E : Edge V → Prop) (vertices : List V) :
+    (∀ e ∈ cycleEdges vertices, E e) ↔
+      ∀ k : Fin vertices.length, E (vertices[k.val], vertices[(k.val + 1) % vertices.length]'
+        (Nat.mod_lt _ (Nat.zero_lt_of_lt k.isLt))) := by
+  cases vertices with
+  | nil => simp [cycleEdges]
+  | cons a xs =>
+    rw [cycleEdges, edgesFrom_eq_ofFn]
+    have length_eq : (xs ++ [a]).length = (a :: xs).length := by simp
+    have edge_eq (k : Nat) (hk : k < (xs ++ [a]).length) :
+        ((a :: (xs ++ [a]))[k]'(by simpa using Nat.lt_succ_of_lt hk), (xs ++ [a])[k]) =
+        ((a :: xs)[k]'(by omega),
+          (a :: xs)[(k + 1) % (a :: xs).length]'(Nat.mod_lt _ (by simp))) := by
+      congr 1
+      · exact List.getElem_append_left (as := a :: xs) (bs := [a]) (by omega)
+      · by_cases beforeLast : k < xs.length
+        · have nowrap : (k + 1) % (a :: xs).length = k + 1 :=
+            Nat.mod_eq_of_lt (by simp; omega)
+          simp only [List.getElem_append_left beforeLast, nowrap, List.getElem_cons_succ]
+        · have last : k = xs.length := by simp at hk; omega
+          have wrap : (k + 1) % (a :: xs).length = 0 := by simp [last]
+          simp only [List.getElem_append_right (show xs.length ≤ k by omega), wrap]
+          simp [last]
+    constructor
+    · intro all k
+      have hk : k.val < (xs ++ [a]).length := length_eq.symm ▸ k.isLt
+      have onCycle := all _ (List.mem_ofFn.mpr ⟨⟨k.val, hk⟩, rfl⟩)
+      simpa only [edge_eq] using onCycle
+    · intro all e member
+      obtain ⟨k, rfl⟩ := List.mem_ofFn.mp member
+      rw [edge_eq]
+      exact all ⟨k.val, by rw [← length_eq]; exact k.isLt⟩
+
+private theorem split_at_chord {V : Type u} {E : Edge V → Prop} {cycle : List V}
+    (simple : IsSimpleCycle E cycle) (i j : Fin cycle.length)
+    (nonSuccessor : j.val ≠ (i.val + 1) % cycle.length)
+    (chord : E (cycle[i.val], cycle[j.val])) :
+    ∃ short : List V, IsSimpleCycle E short ∧ short.length < cycle.length := by
+  let n := cycle.length
+  -- Walk from the target of the chord to its source, then close with the chord.
+  let distance := if j.val ≤ i.val then i.val - j.val else n - j.val + i.val
+  have hi := i.isLt
+  have hj := j.isLt
+  have distance_lt : distance < n := by dsimp [distance, n]; split <;> omega
+  have endpoint : cycleShift j distance = i := by
+    apply Fin.ext
+    change (j.val + distance) % n = i.val
+    dsimp only [distance]
+    split
+    · rw [show j.val + (i.val - j.val) = i.val by omega, Nat.mod_eq_of_lt hi]
+    · rw [show j.val + (n - j.val + i.val) = n + i.val by omega, Nat.add_mod_left,
+        Nat.mod_eq_of_lt hi]
+  have short_length : distance + 1 < n := by
+    apply Nat.lt_of_not_ge
+    intro bound
+    have full : distance + 1 = n := by omega
+    apply nonSuccessor
+    have eq : cycleShift i 1 = j := by
+      rw [← endpoint, cycleShift_add, full]
+      apply Fin.ext
+      exact (Nat.add_mod_right _ _).trans (Nat.mod_eq_of_lt hj)
+    exact (congrArg Fin.val eq).symm
+  let short := List.ofFn fun k : Fin (distance + 1) => cycle[(cycleShift j k.val).val]
+  have len : short.length = distance + 1 := List.length_ofFn
+  have index (k : Nat) (hk : k < short.length) :
+      short[k] = cycle[(cycleShift j k).val] := List.getElem_ofFn _
+  have start : cycleShift j 0 = j := Fin.ext (by simp [cycleShift, Nat.mod_eq_of_lt hj])
+  refine ⟨short, ⟨List.length_pos_iff.mp (by omega), ?_, ?_⟩, by omega⟩
+  · apply List.nodup_iff_eq_of_getElem_eq.mpr
+    intro a b ha hb eq
+    rw [index, index] at eq
+    have shifted : cycleShift j a = cycleShift j b :=
+      Fin.ext (simple.2.1.eq_of_getElem_eq _ _ eq)
+    have offset_ne (a b : Nat) (ab : a < b) (hb : b < short.length)
+        (same : cycleShift j a = cycleShift j b) : False := by
+      apply cycleShift_ne_self (cycleShift j a) (offset := b - a) (by omega) (by omega)
+      rw [cycleShift_add, show a + (b - a) = b by omega, same]
+    rcases Nat.lt_trichotomy a b with ab | equal | ba
+    · exact (offset_ne a b ab hb shifted).elim
+    · exact equal
+    · exact (offset_ne b a ba ha shifted.symm).elim
+  · apply (cycle_edge_iff_successors E short).mpr
+    intro k
+    have hk := k.isLt
+    rw [index, index]
+    by_cases closing : k.val = distance
+    · simpa only [closing, len, Nat.mod_self, endpoint, start] using chord
+    · have next : k.val + 1 < short.length := by omega
+      have step := (cycle_edge_iff_successors E cycle).mp simple.2.2 (cycleShift j k.val)
+      change E (cycle[(cycleShift j k.val).val],
+        cycle[(cycleShift (cycleShift j k.val) 1).val]) at step
+      simpa only [Nat.mod_eq_of_lt next, cycleShift_add] using step
+
+/-- An internal chord closes a strictly shorter simple cycle in the original graph. -/
+theorem chord_splits_simple_cycle {V : Type u} {E : Edge V → Prop} {cycle : List V}
+    (simple : IsSimpleCycle E cycle) (_size : 4 ≤ cycle.length) (i j : Fin cycle.length)
+    (_distinct : i ≠ j) (nonSuccessor : j.val ≠ (i.val + 1) % cycle.length)
+    (chord : E (cycle[i.val], cycle[j.val])) :
+    ∃ short : List V, IsSimpleCycle E short ∧ short.length < cycle.length :=
+  split_at_chord simple i j nonSuccessor chord
+
+/-- A shortest simple directed cycle has no internal chord, even when it has fewer than four vertices. -/
+theorem shortest_cycle_is_chordless {V : Type u} {E : Edge V → Prop} {cycle : List V}
+    (simple : IsSimpleCycle E cycle)
+    (shortest : ∀ other, IsSimpleCycle E other → cycle.length ≤ other.length)
+    (i j : Fin cycle.length) (_distinct : i ≠ j)
+    (nonSuccessor : j.val ≠ (i.val + 1) % cycle.length) :
+    ¬ E (cycle[i.val], cycle[j.val]) := by
+  intro chord
+  obtain ⟨short, shortSimple, shorter⟩ := split_at_chord simple i j nonSuccessor chord
+  exact (Nat.not_lt_of_ge (shortest short shortSimple)) shorter
+
 end QBD.Ch02
 
 #print axioms QBD.Ch02.isolated_cycle_chordless
-#print axioms QBD.Ch02.isolated_cycle_two_path
 #print axioms QBD.Ch02.reciprocal_chord_threshold
 #print axioms QBD.Ch02.chorded_cycle_asymmetric_irreflexive
+#print axioms QBD.Ch02.chord_splits_simple_cycle
+#print axioms QBD.Ch02.shortest_cycle_is_chordless

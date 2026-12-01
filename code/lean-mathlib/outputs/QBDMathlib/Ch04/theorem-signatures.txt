@@ -1,0 +1,85 @@
+FrozenTickKernel.lean
+
+theorem frozen_site_trial_weights_positive (G : TimestampedGraph (Fin N)) (μ catalyst : ℝ)
+    (mu : 0 ≤ μ) (cat : 0 ≤ catalyst) :
+    (∀ a : AdditionSite G, 0 < (frozenAdditionTrial G μ mu a).weight true) ∧
+    (∀ (c : TriangleSite G) (j : Fin 3), 0 < (frozenDeletionTrial G μ catalyst cat c).weight (some j))
+
+private theorem vertex_stress_eq_zero_of_no_triangle_sites (G : TimestampedGraph (Fin N))
+    (none : TriangleSite G → False) (v : Fin N) : vertexStress G v = 0
+
+private theorem all_addition_sites_fire_of_no_triangle_sites (G : TimestampedGraph (Fin N))
+    (μ catalyst : ℝ) (mu : 0 ≤ μ) (cat : 0 ≤ catalyst) (none : TriangleSite G → False)
+    (ξ : FrozenTickOutcome G) (positive : 0 < (frozenTickLaw G μ catalyst mu cat).weight ξ)
+    (a : AdditionSite G) : ξ.1 a = true
+
+theorem frozen_tick_kernel_quiescent (G : TimestampedGraph (Fin N)) (_causal : CausalAdjacency G.E)
+    (μ catalyst : ℝ) (mu : 0 ≤ μ) (cat : 0 ≤ catalyst) :
+    (∀ ξ : FrozenTickOutcome G, 0 < (frozenTickLaw G μ catalyst mu cat).weight ξ →
+      (realizeFrozenTick G ξ).E = G.E) ↔
+      (IsEmpty (TriangleSite G) ∧
+        ∀ a : AdditionSite G, ∃ a' : AdditionSite G, additionSiteEdge a' = (additionSiteEdge a).swap)
+
+L4_4_2_InformationModulus.lean
+
+private theorem degenerate_gibbs_weight {X : Type*} [Fintype X] [Nonempty X]
+    (energy beta : ℝ) :
+    Real.exp (-beta * energy) / (∑ _ : X, Real.exp (-beta * energy)) =
+      (Fintype.card X : ℝ)⁻¹
+
+theorem degenerate_gibbs_law_uniform (X : Type*) [Fintype X] [Nonempty X] (energy beta : ℝ) :
+    degenerateGibbsLaw X energy beta = uniformFiniteLaw X
+
+L4_4_3_EntropyOfClosure.lean
+
+private theorem uniform_finite_law_entropy {X : Type*} [Fintype X] [Nonempty X] :
+    shannonEntropy (uniformFiniteLaw X).weight = Real.log (Fintype.card X)
+
+theorem entropy_of_closure_uniform_laws :
+    shannonEntropy (uniformFiniteLaw (Fin (triadPathCount closedTriad))).weight -
+    shannonEntropy (uniformFiniteLaw (Fin (triadPathCount openTriad))).weight =
+      informationModulus
+
+L4_4_4_DimensionalEquipartition.lean
+
+theorem cyclic_invariant_equipartition (f : Fin 3 → ℝ)
+    (cyclic : ∀ i : Fin 3, f (i + 1) = f i)
+    (total : ∑ i : Fin 3, f i = informationModulus) :
+    ∀ i, f i = informationModulus / 3
+
+L4_4_5_GeometricSelfEnergy.lean
+
+theorem geometric_self_energy_independent_law (ω : Fin 6 → Bool) :
+    independentPortLaw.weight ω = 1 / 64
+
+T4_5_5_UniversalConstructor.lean
+
+theorem universal_constructor_frozen_kernel {N : ℕ} (G : TimestampedGraph (Fin N))
+    (μ catalyst : ℝ) (mu : 0 ≤ μ) (cat : 0 ≤ catalyst) :
+    let scan := scanConstructor G
+    let realize := fun ξ => (⟨realizeFrozenTick G ξ, ⟨ξ, rfl⟩⟩ : FrozenSuccessor G)
+    let kernel := frozenTickKernel G μ catalyst mu cat
+    (∀ v w u, scan.additions (v, w, u) ↔ ∃ a : AdditionSite G, a.val = (v, w, u)) ∧
+    (∀ v w u, (scan.deletions (v, w, u) ∧ v < w ∧ v < u) ↔
+      ∃ c : TriangleSite G, c.val = (v, w, u)) ∧
+    kernel.weight = pushWeight realize (frozenTickLaw G μ catalyst mu cat).weight ∧
+    (∑ H : FrozenSuccessor G, kernel.weight H) = 1 ∧
+    (∀ a : AdditionSite G, 0 < (frozenAdditionTrial G μ mu a).weight true) ∧
+    (∀ (c : TriangleSite G) (j : Fin 3), 0 < (frozenDeletionTrial G μ catalyst cat c).weight (some j))
+
+T4_6_2_EmergentDynamics.lean
+
+theorem emergent_dynamics_frozen_kernel {N : ℕ} (G : TimestampedGraph (Fin N))
+    (causal : CausalAdjacency G.E) (μ catalyst : ℝ) (mu : 0 ≤ μ) (cat : 0 ≤ catalyst) :
+    let kernel := frozenTickKernel G μ catalyst mu cat
+    (∑ H : FrozenSuccessor G, kernel.weight H) = 1 ∧
+    ((∑ H : FrozenSuccessor G, kernel.weight H *
+        ((directedTriangleCount H.val.E : ℝ) - (directedTriangleCount G.E : ℝ))) =
+      (∑ t ∈ canonicalCandidateTriads G \ canonicalActiveTriads G,
+        frozenTriadBirth G μ t * frozenTriadRetention G μ catalyst t) -
+      ∑ t ∈ canonicalActiveTriads G, (1 - frozenTriadRetention G μ catalyst t)) ∧
+    ((∀ ξ : FrozenTickOutcome G, 0 < (frozenTickLaw G μ catalyst mu cat).weight ξ →
+      (realizeFrozenTick G ξ).E = G.E) ↔
+      (IsEmpty (TriangleSite G) ∧
+        ∀ a : AdditionSite G, ∃ a' : AdditionSite G, additionSiteEdge a' = (additionSiteEdge a).swap))
+
