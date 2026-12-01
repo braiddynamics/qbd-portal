@@ -1,0 +1,33 @@
+QBD.Ch09.minimum_crossings_exists.{u_1} {Diagram : Sort u_1} (isotopy : Setoid Diagram) (crossings : Diagram → Nat)
+  (d : Diagram) : ∃ n, QBD.Ch09.MinimumCrossings isotopy crossings d n
+'QBD.Ch09.minimum_crossings_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBD.Ch09.protected_path_isotopy.{u_1} {Diagram : Sort u_1} (isotopy : Setoid Diagram)
+  {rewrite : Diagram → Diagram → Prop} (preserves : ∀ (a b : Diagram), rewrite a b → Setoid.r a b) {a b : Diagram}
+  (path : QBD.Ch09.RewritePath rewrite a b) : Setoid.r a b
+'QBD.Ch09.protected_path_isotopy' does not depend on any axioms
+QBD.Ch09.minimum_crossings_preserved.{u_1} {Diagram : Sort u_1} (isotopy : Setoid Diagram) (crossings : Diagram → Nat)
+  {rewrite : Diagram → Diagram → Prop} (preserves : ∀ (a b : Diagram), rewrite a b → Setoid.r a b) {a b : Diagram}
+  {m n : Nat} (path : QBD.Ch09.RewritePath rewrite a b) (ha : QBD.Ch09.MinimumCrossings isotopy crossings a m)
+  (hb : QBD.Ch09.MinimumCrossings isotopy crossings b n) : m = n
+'QBD.Ch09.minimum_crossings_preserved' does not depend on any axioms
+QBD.Ch09.no_smaller_crossings.{u_1} {Diagram : Sort u_1} (isotopy : Setoid Diagram) (crossings : Diagram → Nat)
+  {rewrite : Diagram → Diagram → Prop} (preserves : ∀ (a b : Diagram), rewrite a b → Setoid.r a b) {a b : Diagram}
+  {m n : Nat} (ha : QBD.Ch09.MinimumCrossings isotopy crossings a m)
+  (hb : QBD.Ch09.MinimumCrossings isotopy crossings b n) (h : n < m) : ¬QBD.Ch09.RewritePath rewrite a b
+'QBD.Ch09.no_smaller_crossings' does not depend on any axioms
+QBD.Ch09.peak_barrier_ge.{u_1} {Diagram : Type u_1} (energy : Diagram → Int) (initial : Diagram) (path : List Diagram)
+  {crossingBarrier : Int} (escape : ∃ d, d ∈ path ∧ crossingBarrier ≤ energy d - energy initial) :
+  crossingBarrier ≤ QBD.Ch09.peakBarrier energy initial path
+'QBD.Ch09.peak_barrier_ge' depends on axioms: [propext]
+QBD.Ch09.positron_pion_unique_minimum (c : QBD.Ch09.ChannelCosts) (protonCost : Nat) (hμ : c.positron < c.muon)
+  (hτ : c.muon < c.tau) (hK : c.pion < c.kaon) (channel : QBD.Ch09.ProtonChannel) :
+  c.change protonCost QBD.Ch09.ProtonChannel.positronPion ≤ c.change protonCost channel ∧
+    (c.change protonCost channel = c.change protonCost QBD.Ch09.ProtonChannel.positronPion ↔
+      channel = QBD.Ch09.ProtonChannel.positronPion)
+'QBD.Ch09.positron_pion_unique_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBD.Ch09.neutral_permutation_fixed (w₁ w₂ w₃ : Int) (h₁₂ : w₁ = w₂) (h₂₃ : w₂ = w₃) (neutral : w₁ + w₂ + w₃ = 0) :
+  w₁ = 0 ∧ w₂ = 0 ∧ w₃ = 0
+'QBD.Ch09.neutral_permutation_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBD.Ch09.folded_writhe_and_mass (wPlus wMinus : Int) (foldCost massPerUnit : Nat) (opposite : wMinus = -wPlus)
+  (hFold : 0 < foldCost) (hMass : 0 < massPerUnit) : wPlus + wMinus = 0 ∧ 0 < massPerUnit * foldCost
+'QBD.Ch09.folded_writhe_and_mass' depends on axioms: [propext, Quot.sound]

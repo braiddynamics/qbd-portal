@@ -1,0 +1,13 @@
+ℹ [6638/6670] Replayed QBDMathlib.Ch09.L9_2_11_ClosedLieAlgebra
+info: QBDMathlib/Ch09/L9_2_11_ClosedLieAlgebra.lean:1116:0: 'QBDMathlib.Ch09.adjacent_commutator' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: QBDMathlib/Ch09/L9_2_11_ClosedLieAlgebra.lean:1117:0: 'QBDMathlib.Ch09.conjugate_adjacent' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: QBDMathlib/Ch09/L9_2_11_ClosedLieAlgebra.lean:1118:0: 'QBDMathlib.Ch09.four_zero_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: QBDMathlib/Ch09/L9_2_11_ClosedLieAlgebra.lean:1119:0: 'QBDMathlib.Ch09.eight_eq_su' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: QBDMathlib/Ch09/L9_2_11_ClosedLieAlgebra.lean:1120:0: 'QBDMathlib.Ch09.eight_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: QBDMathlib/Ch09/L9_2_11_ClosedLieAlgebra.lean:1121:0: 'QBDMathlib.Ch09.four_eq_twistedSo' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: QBDMathlib/Ch09/L9_2_11_ClosedLieAlgebra.lean:1122:0: 'QBDMathlib.Ch09.four_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: QBDMathlib/Ch09/L9_2_11_ClosedLieAlgebra.lean:1134:0: 'QBDMathlib.Ch09.closure_dimensions' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: QBDMathlib/Ch09/L9_2_11_ClosedLieAlgebra.lean:1135:0: 'QBDMathlib.Ch09.full_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [6667/6670] Built QBDMathlib.Ch09.T9_2_4_TopologicalUnification (14s)
+✔ [6669/6670] Built QBDMathlib.Ch09 (14s)
+Build completed successfully (6670 jobs).

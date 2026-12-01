@@ -1,10 +1,8 @@
-import Mathlib.Tactic
-import Mathlib.LinearAlgebra.Matrix.Notation
-import Mathlib.Algebra.Lie.Matrix
-import Mathlib.Algebra.Lie.Subalgebra
-import Mathlib.LinearAlgebra.Complex.Module
-import Mathlib.LinearAlgebra.Dimension.Constructions
-import Mathlib.LinearAlgebra.Matrix.Trace
+module
+
+public import QBDMathlib.Ch09.Defs
+
+@[expose] public section
 
 attribute [local instance 100] LieRing.ofAssociativeRing
 
@@ -12,26 +10,14 @@ noncomputable section
 set_option maxHeartbeats 4000000
 set_option maxRecDepth 4000
 
-namespace QBD.SU5Closure
-abbrev M := Matrix (Fin 5) (Fin 5) ℂ
+-- Keep the certificate's original exhaustive tactic scripts during migration.
+set_option linter.unusedTactic false
+set_option linter.unreachableTactic false
+set_option linter.unnecessarySeqFocus false
 
--- The compact real matrix Lie algebra, independently of its generators.
-def su : LieSubalgebra ℝ M where
-  carrier := {a | a.conjTranspose = -a ∧ a.trace = 0}
-  zero_mem' := by simp
-  add_mem' := by
-    intro a b ha hb
-    exact ⟨by simp [Matrix.conjTranspose_add, ha.1, hb.1, add_comm], by simp [Matrix.trace_add, ha.2, hb.2]⟩
-  smul_mem' := by
-    intro r a ha
-    exact ⟨by simp [Matrix.conjTranspose_smul, ha.1], by simp [Matrix.trace_smul, ha.2]⟩
-  lie_mem' := by
-    intro a b ha hb
-    constructor
-    · change (a * b - b * a).conjTranspose = -(a * b - b * a)
-      simp [Matrix.conjTranspose_sub, Matrix.conjTranspose_mul, ha.1, hb.1]
-    · change (a * b - b * a).trace = 0
-      rw [Matrix.trace_sub, Matrix.trace_mul_comm a b, sub_self]
+namespace QBDMathlib.Ch09
+
+abbrev M := M5
 
 def realSkew : LieSubalgebra ℝ M where
   carrier := {a | a.transpose = -a ∧ ∀ i j, (a i j).im = 0}
@@ -92,14 +78,6 @@ def twistedSo : LieSubalgebra ℝ M where
 
 
 open scoped Matrix
-
-def E (i j : Fin 5) : M := Matrix.single i j 1
-
-@[simp] theorem E_apply (i j a b : Fin 5) :
-    E i j a b = if i.val = a.val ∧ j.val = b.val then 1 else 0 := by
-  simp only [E, Matrix.single_apply, Fin.ext_iff]
-
-def F (i j : Fin 5) : M := E i j - E j i
 
 def S (i j : Fin 5) : M := Complex.I • (E i j + E j i)
 
@@ -200,7 +178,7 @@ theorem coord24_synth24 (v : Fin 24 → ℝ) : coord24 (synth24 v) = v := by
   fin_cases t <;>
     norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, coord24, synth24, basis24, F, S, H, E_apply, Matrix.single_apply, Fin.sum_univ_succ] <;> rfl
 
-theorem synth24_reconstruct (m : M) (hm : m ∈ su) : synth24 (coord24 m) = m := by
+theorem synth24_reconstruct (m : M) (hm : m ∈ su5) : synth24 (coord24 m) = m := by
   have hre (i j : Fin 5) : (m j i).re = -(m i j).re := by
     have h := congrArg Complex.re (congrFun (congrFun hm.1 i) j)
     simpa using h
@@ -623,6 +601,7 @@ theorem basis24_mem (t : Fin 24) : basis24 t ∈ eight := by
   · exact H2_mem
   · exact H3_mem
 
+set_option maxHeartbeats 15000000 in
 theorem synth24_mem (v : Fin 24 → ℝ) : synth24 v ∈ eight := by
   have heq : (∑ t : Fin 24, v t • basis24 t) = synth24 v := by
     ext i j
@@ -634,19 +613,21 @@ theorem synth24_mem (v : Fin 24 → ℝ) : synth24 v ∈ eight := by
   rw [← heq]
   exact eight.sum_mem fun t _ => eight.smul_mem _ (basis24_mem t)
 
-theorem eight_le_su : eight ≤ su := by
+theorem eight_le_su : eight ≤ su5 := by
   apply LieSubalgebra.lieSpan_le.mpr
   intro m hm
   rcases hm with ⟨k, rfl⟩ | ⟨k, rfl⟩
-  all_goals
+  · have h : k.castSucc ≠ k.succ := by simp [Fin.ext_iff]
+    change (A k).conjTranspose = -A k ∧ (A k).trace = 0
     constructor
-    · ext i j
-      fin_cases k <;> fin_cases i <;> fin_cases j <;> apply Complex.ext <;>
-        norm_num [Fin.succ, Fin.ofNat, A, C, S, E_apply]
-    · fin_cases k <;> apply Complex.ext <;>
-        norm_num [Fin.succ, Fin.ofNat, A, C, S, E_apply, Matrix.trace, Fin.sum_univ_succ]
+    · simp [A, S, add_comm]
+    · simp [A, S, E, Matrix.trace_add, Matrix.trace_single_eq_of_ne, h, h.symm]
+  · change (C k).conjTranspose = -C k ∧ (C k).trace = 0
+    constructor
+    · simp [C, Matrix.conjTranspose_sub]
+    · simp [C, E, Matrix.trace_sub, Matrix.trace_smul]
 
-theorem eight_eq_su : eight = su := by
+theorem eight_eq_su : eight = su5 := by
   apply le_antisymm eight_le_su
   intro m hm
   rw [← synth24_reconstruct m hm]
@@ -1140,10 +1121,6 @@ theorem original_dimension_24_false : Module.finrank ℝ four ≠ 24 := by
 #print axioms four_eq_twistedSo
 #print axioms four_dimension
 
-end QBD.SU5Closure
-
-namespace QBD.Monograph.PentaClosure
-open QBD.SU5Closure
 
 -- Compare the original and enlarged real matrix Lie spans.
 /-- The original closure has dimension ten; the direct enlarged closure has dimension twenty-four. -/
@@ -1152,8 +1129,8 @@ theorem closure_dimensions : Module.finrank ℝ four = 10 ∧ Module.finrank ℝ
 
 -- Identify the target independently of a dimension count.
 /-- The enlarged generated algebra is the traceless skew-Hermitian matrix algebra. -/
-theorem full_target : eight = su := eight_eq_su
+theorem full_target : eight = su5 := eight_eq_su
 
 #print axioms closure_dimensions
 #print axioms full_target
-end QBD.Monograph.PentaClosure
+end QBDMathlib.Ch09

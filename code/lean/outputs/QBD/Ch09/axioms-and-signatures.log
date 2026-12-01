@@ -1,0 +1,104 @@
+QBD.Ch09.standardModel_rank : QBD.Ch09.standardModelRank = 4
+'QBD.Ch09.standardModel_rank' does not depend on any axioms
+QBD.Ch09.cartan_rank_bound {rank : Nat} (e : QBD.Ch09.CartanEmbedding rank) : 4 ≤ rank
+'QBD.Ch09.cartan_rank_bound' depends on axioms: [propext, Quot.sound]
+QBD.Ch09.lowerRankTypes_complete (t : QBD.Ch09.SimpleLieType) : t.rank < 4 ↔ t ∈ QBD.Ch09.lowerRankTypes
+'QBD.Ch09.lowerRankTypes_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBD.Ch09.lower_rank_exclusion (t : QBD.Ch09.SimpleLieType) (h : t ∈ QBD.Ch09.lowerRankTypes) :
+  ¬Nonempty (QBD.Ch09.CartanEmbedding t.rank)
+'QBD.Ch09.lower_rank_exclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBD.Ch09.rankFourTypes_complete (t : QBD.Ch09.SimpleLieType) : t.rank = 4 ↔ t ∈ QBD.Ch09.rankFourTypes
+'QBD.Ch09.rankFourTypes_complete' depends on axioms: [propext]
+QBD.Ch09.unique_complex_rank_four (t : QBD.Ch09.SimpleLieType) : t.rank = 4 ∧ t.hasComplexIrrep = true ↔ t = QBD.Ch09.A₄
+'QBD.Ch09.unique_complex_rank_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBD.Ch09.generation_anomalies :
+  QBD.Ch09.a5bar = -1 ∧
+    QBD.Ch09.a10 = 1 ∧
+      QBD.Ch09.a5bar + QBD.Ch09.a10 = 0 ∧
+        QBD.Ch09.hyperchargeSixths.length = 15 ∧
+          QBD.Ch09.hyperchargeSixths.sum = 0 ∧
+            (List.map (fun x => x ^ 3) QBD.Ch09.hyperchargeSixths).sum = 0 ∧
+              (List.zipWith (fun x1 x2 => x1 * x2) QBD.Ch09.hyperchargeSixths QBD.Ch09.colorIndices).sum = 0 ∧
+                (List.zipWith (fun x1 x2 => x1 * x2) QBD.Ch09.hyperchargeSixths QBD.Ch09.weakIndices).sum = 0
+'QBD.Ch09.generation_anomalies' does not depend on any axioms
+QBD.Ch09.minimal_gut_uniqueness :
+  Nonempty (QBD.Ch09.CartanEmbedding QBD.Ch09.A₄.rank) ∧
+    QBD.Ch09.A₄.hasComplexIrrep = true ∧
+      QBD.Ch09.a5bar + QBD.Ch09.a10 = 0 ∧
+        (∀ (t : QBD.Ch09.SimpleLieType), Nonempty (QBD.Ch09.CartanEmbedding t.rank) → 4 ≤ t.rank) ∧
+          ∀ (t : QBD.Ch09.SimpleLieType),
+            t.rank ≤ 4 → Nonempty (QBD.Ch09.CartanEmbedding t.rank) → t.hasComplexIrrep = true → t = QBD.Ch09.A₄
+'QBD.Ch09.minimal_gut_uniqueness' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBD.Ch09.artin_commute_iff (i j : QBD.Ch09.Generator) (hne : i ≠ j) :
+  QBD.Ch09.BraidEq [QBD.Ch09.positive i, QBD.Ch09.positive j] [QBD.Ch09.positive j, QBD.Ch09.positive i] ↔
+    QBD.Ch09.Distant i j
+'QBD.Ch09.artin_commute_iff' does not depend on any axioms
+QBD.Ch09.independent_registers_commute.{u_1, u_2} {α : Type u_1} {β : Type u_2} (f : α → α) (g : β → β) :
+  ((fun p => (f p.fst, p.snd)) ∘ fun p => (p.fst, g p.snd)) = (fun p => (p.fst, g p.snd)) ∘ fun p => (f p.fst, p.snd)
+'QBD.Ch09.independent_registers_commute' does not depend on any axioms
+QBD.Ch09.lifted_artin_relations {K : Type} (R S : K × K → K × K) (left : ∀ (p : K × K), S (R p) = p)
+  (right : ∀ (p : K × K), R (S p) = p)
+  (yangBaxter :
+    ∀ (p : QBD.Ch09.Register3 K),
+      QBD.Ch09.firstPair R (QBD.Ch09.secondPair R (QBD.Ch09.firstPair R p)) =
+        QBD.Ch09.secondPair R (QBD.Ch09.firstPair R (QBD.Ch09.secondPair R p))) :
+  (∀ (i : Fin 4) (p : QBD.Ch09.Register5 K),
+      QBD.Ch09.liftPair S i (QBD.Ch09.liftPair R i p) = p ∧ QBD.Ch09.liftPair R i (QBD.Ch09.liftPair S i p) = p) ∧
+    (∀ (i j : QBD.Ch09.Generator),
+        QBD.Ch09.Distant i j →
+          ∀ (p : QBD.Ch09.Register5 K),
+            QBD.Ch09.liftPair R i (QBD.Ch09.liftPair R j p) = QBD.Ch09.liftPair R j (QBD.Ch09.liftPair R i p)) ∧
+      ∀ (i : Fin 3) (p : QBD.Ch09.Register5 K),
+        QBD.Ch09.liftPair R i.castSucc (QBD.Ch09.liftPair R i.succ (QBD.Ch09.liftPair R i.castSucc p)) =
+          QBD.Ch09.liftPair R i.succ (QBD.Ch09.liftPair R i.castSucc (QBD.Ch09.liftPair R i.succ p))
+'QBD.Ch09.lifted_artin_relations' depends on axioms: [propext]
+QBD.Ch09.coefficientLift_artin {K : Type} (S : K × K → K × K)
+  (yangBaxter :
+    ∀ (p : QBD.Ch09.Register3 K),
+      QBD.Ch09.firstPair S (QBD.Ch09.secondPair S (QBD.Ch09.firstPair S p)) =
+        QBD.Ch09.secondPair S (QBD.Ch09.firstPair S (QBD.Ch09.secondPair S p))) :
+  (∀ (i j : QBD.Ch09.Generator),
+      QBD.Ch09.Distant i j →
+        ∀ (v : QBD.Ch09.Register5 K → Rat),
+          QBD.Ch09.coefficientLift S i (QBD.Ch09.coefficientLift S j v) =
+            QBD.Ch09.coefficientLift S j (QBD.Ch09.coefficientLift S i v)) ∧
+    ∀ (i : Fin 3) (v : QBD.Ch09.Register5 K → Rat),
+      QBD.Ch09.coefficientLift S i.castSucc
+          (QBD.Ch09.coefficientLift S i.succ (QBD.Ch09.coefficientLift S i.castSucc v)) =
+        QBD.Ch09.coefficientLift S i.succ (QBD.Ch09.coefficientLift S i.castSucc (QBD.Ch09.coefficientLift S i.succ v))
+'QBD.Ch09.coefficientLift_artin' depends on axioms: [propext, Quot.sound]
+QBD.Ch09.occupation_number_word (r j : Fin 5) :
+  QBD.Ch09.occupationNumber r (QBD.Ch09.occupationWord j) = if r = j then 1 else 0
+'QBD.Ch09.occupation_number_word' depends on axioms: [propext, Quot.sound]
+QBD.Ch09.rung_number_word (r j : Fin 5) : QBD.Ch09.rungNumber r (QBD.Ch09.rungWord j) = if r = j then 1 else 0
+'QBD.Ch09.rung_number_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBD.Ch09.occupation_ket {Word : Type} [DecidableEq Word] (e : QBD.Ch09.Encoding Word) (r j : Fin 5) :
+  QBD.Ch09.diagonal (e.occupancy r) (QBD.Ch09.ket (e.word j)) = fun w =>
+    (if r = j then 1 else 0) * QBD.Ch09.ket (e.word j) w
+'QBD.Ch09.occupation_ket' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBD.Ch09.diagonal_intertwining {Word : Type} (e : QBD.Ch09.Encoding Word) (k : Fin 4) (v : QBD.Ch09.State (Fin 5)) :
+  QBD.Ch09.diagonal (QBD.Ch09.imbalance e k) (QBD.Ch09.encode e v) =
+    QBD.Ch09.encode e (QBD.Ch09.diagonal (QBD.Ch09.logicalImbalance k) v)
+'QBD.Ch09.diagonal_intertwining' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBD.Ch09.decode_encode {Word : Type} (e : QBD.Ch09.Encoding Word) (v : QBD.Ch09.State (Fin 5)) :
+  QBD.Ch09.decode e (QBD.Ch09.encode e v) = v
+'QBD.Ch09.decode_encode' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBD.Ch09.codeProjection_idempotent {Word : Type} (e : QBD.Ch09.Encoding Word) (v : QBD.Ch09.State Word) :
+  QBD.Ch09.codeProjection e (QBD.Ch09.codeProjection e v) = QBD.Ch09.codeProjection e v
+'QBD.Ch09.codeProjection_idempotent' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBD.Ch09.zero_off_code {Word : Type} (e : QBD.Ch09.Encoding Word) (k : Fin 4) (v : QBD.Ch09.State (Fin 5)) :
+  (fun w =>
+      QBD.Ch09.diagonal (QBD.Ch09.imbalance e k) (QBD.Ch09.encode e v) w -
+        QBD.Ch09.codeProjection e (QBD.Ch09.diagonal (QBD.Ch09.imbalance e k) (QBD.Ch09.encode e v)) w) =
+    fun x => 0
+'QBD.Ch09.zero_off_code' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBD.Ch09.validity_commutes {Word : Type} (e : QBD.Ch09.Encoding Word) (valid : Word → Bool) (k : Fin 4)
+  (v : QBD.Ch09.State Word) :
+  QBD.Ch09.diagonal (QBD.Ch09.validityWeight valid) (QBD.Ch09.diagonal (QBD.Ch09.imbalance e k) v) =
+    QBD.Ch09.diagonal (QBD.Ch09.imbalance e k) (QBD.Ch09.diagonal (QBD.Ch09.validityWeight valid) v)
+'QBD.Ch09.validity_commutes' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBD.Ch09.signed_check_compatibility (r : Fin 5) (m : Fin 7) (k : Fin 4) (v : QBD.Ch09.State QBD.Ch09.RungWord) :
+  QBD.Ch09.diagonal (QBD.Ch09.signedCheck r m) (QBD.Ch09.diagonal (QBD.Ch09.imbalance QBD.Ch09.rungEncoding k) v) =
+      QBD.Ch09.diagonal (QBD.Ch09.imbalance QBD.Ch09.rungEncoding k) (QBD.Ch09.diagonal (QBD.Ch09.signedCheck r m) v) ∧
+    ∀ (j : Fin 5), QBD.Ch09.signedCheck r m (QBD.Ch09.rungWord j) = 1
+'QBD.Ch09.signed_check_compatibility' depends on axioms: [propext, Classical.choice, Quot.sound]

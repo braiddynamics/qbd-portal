@@ -1,0 +1,247 @@
+QBDMathlib.Ch09.generation_cost_step {wCross wLink x y l m : ℝ} (hCross : 0 < wCross) (hLink : 0 < wLink) (hx : x ≤ y)
+  (hl : l ≤ m) (strict : x < y ∨ l < m) :
+  QBDMathlib.Ch09.generationCost wCross wLink x l < QBDMathlib.Ch09.generationCost wCross wLink y m
+'QBDMathlib.Ch09.generation_cost_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch09.complexity_ordering {wCross wLink κ β A : ℝ} (hCross : 0 < wCross) (hLink : 0 < wLink) (hκ : 0 < κ)
+  (hβ : 0 < β) (hA : 0 < A) (x l : Fin 3 → ℝ) (hx : x 0 ≤ x 1 ∧ x 1 ≤ x 2) (hl : l 0 ≤ l 1 ∧ l 1 ≤ l 2)
+  (hs₀ : x 0 < x 1 ∨ l 0 < l 1) (hs₁ : x 1 < x 2 ∨ l 1 < l 2) :
+  have C := fun i => QBDMathlib.Ch09.generationCost wCross wLink (x i) (l i);
+  have P := fun c => A * Real.exp (-β * c);
+  C 0 < C 1 ∧ C 1 < C 2 ∧ κ * C 0 < κ * C 1 ∧ κ * C 1 < κ * C 2 ∧ P (C 1) < P (C 0) ∧ P (C 2) < P (C 1)
+'QBDMathlib.Ch09.complexity_ordering' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch09.decay_tunneling {p ell hbar : ℝ} (hp : 0 < p) (hell : 0 < ell) (hh : 0 < hbar) :
+  have κ := p * ell / hbar;
+  0 < κ ∧
+    (∀ (peak initial : ℝ),
+        Real.exp (-QBDMathlib.Ch09.barrierAction p (ell * (peak - initial)) hbar) ^ 2 =
+          Real.exp (-2 * κ * (peak - initial))) ∧
+      StrictAnti fun gap => Real.exp (-2 * κ * gap)
+'QBDMathlib.Ch09.decay_tunneling' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch09.generational_metastability {Diagram : Type} (isotopy : Setoid Diagram) (crossings : Diagram → ℕ)
+  (rewrite : Diagram → Diagram → Prop) (preserves : ∀ (a b : Diagram), rewrite a b → isotopy a b) (x l : ℕ → ℝ)
+  {wCross wLink massScale β A cutoff : ℝ} (hCross : 0 < wCross) (hLink : 0 < wLink) (hmass : 0 < massScale) (hβ : 0 < β)
+  (hA : 0 < A) (hx : Monotone x) (hl : Monotone l) (hs : ∀ i < 2, x i < x (i + 1) ∨ l i < l (i + 1))
+  {p ell hbar barrier Γ₀ : ℝ} (hp : 0 < p) (hell : 0 < ell) (hh : 0 < hbar) (hbarrier : 0 < barrier) (hΓ : 0 < Γ₀)
+  (accepted₃ : QBDMathlib.Ch09.generationCost wCross wLink (x 2) (l 2) ≤ cutoff)
+  (rejected₄ : cutoff < QBDMathlib.Ch09.generationCost wCross wLink (x 3) (l 3)) :
+  have C := fun i => QBDMathlib.Ch09.generationCost wCross wLink (x i) (l i);
+  have P := fun c => A * Real.exp (-β * c);
+  have κ := p * ell / hbar;
+  C 0 < C 1 ∧
+    C 1 < C 2 ∧
+      massScale * C 0 < massScale * C 1 ∧
+        massScale * C 1 < massScale * C 2 ∧
+          P (C 1) < P (C 0) ∧
+            P (C 2) < P (C 1) ∧
+              (∀ (i : ℕ), C i ≤ cutoff ↔ i < 3) ∧
+                (∀ (a b : Diagram) {m n : ℕ},
+                    QBD.Ch09.MinimumCrossings isotopy crossings a m →
+                      QBD.Ch09.MinimumCrossings isotopy crossings b n → n < m → ¬QBD.Ch09.RewritePath rewrite a b) ∧
+                  (∀ (gap : ℝ),
+                      barrier ≤ gap →
+                        Γ₀ * Real.exp (-QBDMathlib.Ch09.barrierAction p (ell * gap) hbar) ^ 2 ≤
+                          Γ₀ * Real.exp (-2 * κ * barrier)) ∧
+                    Γ₀ * Real.exp (-2 * κ * barrier) < Γ₀
+'QBDMathlib.Ch09.generational_metastability' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch09.interaction_vertex_hermitian (B : Matrix QBDMathlib.Ch09.Color QBDMathlib.Ch09.Weak ℂ) :
+  Matrix.conjTranspose (QBDMathlib.Ch09.interactionVertex B) = QBDMathlib.Ch09.interactionVertex B ∧
+    Matrix.trace (QBDMathlib.Ch09.interactionVertex B) = 0
+'QBDMathlib.Ch09.interaction_vertex_hermitian' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch09.interaction_vertex_factorization.{u_1} {ι : Type u_1} [Fintype ι] (g : ℂ)
+  (B : Matrix QBDMathlib.Ch09.Color QBDMathlib.Ch09.Weak ℂ) (A : Matrix ι ι ℂ) (l : QBDMathlib.Ch09.Weak → ℂ)
+  (q : QBDMathlib.Ch09.Color → ℂ) (x v : ι → ℂ) :
+  (QBDMathlib.Ch09.vertexOverlap (QBDMathlib.Ch09.emissionKernel g B A) (fun i => l i.1 * x i.2) fun j =>
+      q j.1 * v j.2) =
+    g * QBDMathlib.Ch09.vertexOverlap B.conjTranspose l q * QBDMathlib.Ch09.vertexOverlap A x v
+'QBDMathlib.Ch09.interaction_vertex_factorization' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch09.nonzero_vertex_entry_preserves_writhe.{u_1, u_2} {a : Type u_1} {b : Type u_2} [Fintype a] [Fintype b]
+  [DecidableEq a] [DecidableEq b] (T : Matrix a b ℂ) (outW : a → ℂ) (inW : b → ℂ)
+  (conserves : Matrix.diagonal outW * T = T * Matrix.diagonal inW) (i : a) (j : b) (nonzero : T i j ≠ 0) :
+  outW i = inW j
+'QBDMathlib.Ch09.nonzero_vertex_entry_preserves_writhe' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch09.interaction_vertex_writhe.{u_1, u_2} {a : Type u_1} {b : Type u_2} [Fintype a] [Fintype b]
+  [DecidableEq a] [DecidableEq b] (T : Matrix a b ℂ) (outW : a → ℂ) (inW : b → ℂ)
+  (conserves : Matrix.diagonal outW * T = T * Matrix.diagonal inW) (v : a → ℂ) (u : b → ℂ) (Wout Win : ℂ)
+  (hv : ∀ (i : a), v i ≠ 0 → outW i = Wout) (hu : ∀ (j : b), u j ≠ 0 → inW j = Win)
+  (nonzero : QBDMathlib.Ch09.vertexOverlap T v u ≠ 0) : Win = Wout
+'QBDMathlib.Ch09.interaction_vertex_writhe' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch09.fragmentation_cost_identity (c₅ c₃ c₂ w₃ w₂ l₃ l₂ k wLink : ℝ) :
+  QBDMathlib.Ch09.fragmentationCost c₅ (w₃ + w₂) (l₃ + l₂ + 3 * 2) k wLink -
+      (QBDMathlib.Ch09.fragmentationCost c₃ w₃ l₃ k wLink + QBDMathlib.Ch09.fragmentationCost c₂ w₂ l₂ k wLink) =
+    c₅ - c₃ - c₂ + 2 * k * w₃ * w₂ + 6 * wLink
+'QBDMathlib.Ch09.fragmentation_cost_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch09.fragmentation_tunneling (crossing writhe links k : ℝ) {wLink S hbar : ℝ} (hw : 0 < wLink) (hS : 0 < S)
+  (hh : 0 < hbar) :
+  QBDMathlib.Ch09.fragmentationCost crossing writhe (links + 3 * 2) k wLink -
+        QBDMathlib.Ch09.fragmentationCost crossing writhe links k wLink =
+      6 * wLink ∧
+    0 < 6 * wLink ∧
+      Real.exp (-S / hbar) ^ 2 = Real.exp (-2 * S / hbar) ∧ 0 < Real.exp (-2 * S / hbar) ∧ Real.exp (-2 * S / hbar) < 1
+'QBDMathlib.Ch09.fragmentation_tunneling' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch09.interaction_vertex_generator_mem (B : Matrix QBDMathlib.Ch09.Color QBDMathlib.Ch09.Weak ℂ) :
+  Complex.I • QBDMathlib.Ch09.interactionVertex B ∈ QBDMathlib.Ch09.leptoquarkSubspace
+'QBDMathlib.Ch09.interaction_vertex_generator_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch09.leptoquarkCoordinates :
+  ↥QBDMathlib.Ch09.leptoquarkSubspace ≃ₗ[ℝ] Matrix QBDMathlib.Ch09.Color QBDMathlib.Ch09.Weak ℂ
+'QBDMathlib.Ch09.leptoquarkCoordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch09.leptoquark_dimension : Module.finrank ℝ ↥QBDMathlib.Ch09.leptoquarkSubspace = 12
+'QBDMathlib.Ch09.leptoquark_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch09.standard_model_block_dimension : Module.finrank ℝ ↥QBDMathlib.Ch09.smSubalgebra = 12
+'QBDMathlib.Ch09.standard_model_block_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch09.leptoquark_inf : QBDMathlib.Ch09.smSubalgebra ⊓ QBDMathlib.Ch09.leptoquarkSubspace = ⊥
+'QBDMathlib.Ch09.leptoquark_inf' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch09.leptoquark_sup :
+  QBDMathlib.Ch09.smSubalgebra ⊔ QBDMathlib.Ch09.leptoquarkSubspace = QBDMathlib.Ch09.su5.toSubmodule
+'QBDMathlib.Ch09.leptoquark_sup' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch09.leptoquark_generators :
+  QBDMathlib.Ch09.smSubalgebra ⊓ QBDMathlib.Ch09.leptoquarkSubspace = ⊥ ∧
+    QBDMathlib.Ch09.smSubalgebra ⊔ QBDMathlib.Ch09.leptoquarkSubspace = QBDMathlib.Ch09.su5.toSubmodule ∧
+      Module.finrank ℝ ↥QBDMathlib.Ch09.smSubalgebra = 12 ∧ Module.finrank ℝ ↥QBDMathlib.Ch09.leptoquarkSubspace = 12
+'QBDMathlib.Ch09.leptoquark_generators' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch09.leptoquark_quantum_numbers (lepton : Bool) :
+  (QBDMathlib.Ch09.quarkLeptonChange lepton).1 = -1 / 3 ∧
+    ((QBDMathlib.Ch09.quarkLeptonChange lepton).2 = 1 ∨ (QBDMathlib.Ch09.quarkLeptonChange lepton).2 = -1)
+'QBDMathlib.Ch09.leptoquark_quantum_numbers' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch09.leptoquark_two_body_accounting :
+  2 / 3 + 2 / 3 = 1 / 3 + 1 ∧ -1 / 3 - 2 / 3 = -1 ∧ -1 - 0 = -1 ∧ -1 / 3 - 2 / 3 - (-1 - 0) = 0
+'QBDMathlib.Ch09.leptoquark_two_body_accounting' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch09.leptoquark_fragmentation {wLink S hbar : ℝ} (hw : 0 < wLink) (hS : 0 < S) (hh : 0 < hbar)
+  (B : Matrix QBDMathlib.Ch09.Color QBDMathlib.Ch09.Weak ℂ) (crossing writhe links k : ℝ) :
+  QBDMathlib.Ch09.leptoquarkMatrix B ∈ QBDMathlib.Ch09.leptoquarkSubspace ∧
+    Matrix.conjTranspose (QBDMathlib.Ch09.interactionVertex B) = QBDMathlib.Ch09.interactionVertex B ∧
+      QBDMathlib.Ch09.fragmentationCost crossing writhe (links + 6) k wLink -
+            QBDMathlib.Ch09.fragmentationCost crossing writhe links k wLink =
+          6 * wLink ∧
+        0 < Real.exp (-2 * S / hbar) ∧ Real.exp (-2 * S / hbar) < 1
+'QBDMathlib.Ch09.leptoquark_fragmentation' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch09.eft_lifetime_bounds :
+  5.0664 * 10 ^ 31 < QBDMathlib.Ch09.eftLifetime ∧ QBDMathlib.Ch09.eftLifetime < 5.0666 * 10 ^ 31
+'QBDMathlib.Ch09.eft_lifetime_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch09.proton_lifetime_threshold (ΔS : ℝ) :
+  QBDMathlib.Ch09.protonLifetimeLimit < QBDMathlib.Ch09.eftLifetime * Real.exp ΔS ↔
+    Real.log (QBDMathlib.Ch09.protonLifetimeLimit / QBDMathlib.Ch09.eftLifetime) < ΔS
+'QBDMathlib.Ch09.proton_lifetime_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch09.exp_taylor8_error {x : ℝ} (hx : |x| ≤ 1) :
+  |Real.exp x - ∑ i ∈ Finset.range 8, x ^ i / ↑i.factorial| ≤ |x| ^ 8 * (9 / (40320 * 8))
+'QBDMathlib.Ch09.exp_taylor8_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch09.proton_log_enclosure :
+  6.15 < Real.log (QBDMathlib.Ch09.protonLifetimeLimit / QBDMathlib.Ch09.eftLifetime) ∧
+    Real.log (QBDMathlib.Ch09.protonLifetimeLimit / QBDMathlib.Ch09.eftLifetime) < 6.17
+'QBDMathlib.Ch09.proton_log_enclosure' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch09.action_mass_proportionality {κ a ε : ℝ} (hκ : 0 < κ) (ha : 0 < a) (hε : 0 < ε) (b N : ℝ) :
+  have rateSlope := κ * a / ε;
+  have M := ε * N;
+  0 < rateSlope ∧
+    QBDMathlib.Ch09.instantonAction κ a b N = rateSlope * M + κ * b ∧
+      Real.exp (-QBDMathlib.Ch09.instantonAction κ a b N) = Real.exp (-κ * b) * Real.exp (-rateSlope * M)
+'QBDMathlib.Ch09.action_mass_proportionality' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch09.proton_stability (costs : QBD.Ch09.ChannelCosts) (protonCost : ℕ) (hμ : costs.positron < costs.muon)
+  (hτ : costs.muon < costs.tau) (hK : costs.pion < costs.kaon) {κ a ε : ℝ} (hκ : 0 < κ) (ha : 0 < a) (hε : 0 < ε)
+  (b N : ℝ)
+  (suppression :
+    Real.log (QBDMathlib.Ch09.protonLifetimeLimit / QBDMathlib.Ch09.eftLifetime) <
+      QBDMathlib.Ch09.instantonAction κ a b N) :
+  (∀ (channel : QBD.Ch09.ProtonChannel),
+      costs.change protonCost QBD.Ch09.ProtonChannel.positronPion ≤ costs.change protonCost channel ∧
+        (costs.change protonCost channel = costs.change protonCost QBD.Ch09.ProtonChannel.positronPion ↔
+          channel = QBD.Ch09.ProtonChannel.positronPion)) ∧
+    Real.exp (-QBDMathlib.Ch09.instantonAction κ a b N) = Real.exp (-κ * b) * Real.exp (-(κ * a / ε) * (ε * N)) ∧
+      QBDMathlib.Ch09.protonLifetimeLimit <
+        QBDMathlib.Ch09.eftLifetime * Real.exp (QBDMathlib.Ch09.instantonAction κ a b N)
+'QBDMathlib.Ch09.proton_stability' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch09.seesaw_vieta (d M : ℝ) :
+  QBDMathlib.Ch09.seesawPlus d M + QBDMathlib.Ch09.seesawMinus d M = M ∧
+    QBDMathlib.Ch09.seesawPlus d M * QBDMathlib.Ch09.seesawMinus d M = -d ^ 2
+'QBDMathlib.Ch09.seesaw_vieta' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch09.seesaw_signs {d M : ℝ} (hd : 0 < d) (hM : 0 < M) :
+  QBDMathlib.Ch09.seesawMinus d M < 0 ∧ 0 < QBDMathlib.Ch09.seesawPlus d M
+'QBDMathlib.Ch09.seesaw_signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch09.seesaw_eigenpair (d M eigenvalue : ℝ)
+  (heigenvalue : eigenvalue = QBDMathlib.Ch09.seesawMinus d M ∨ eigenvalue = QBDMathlib.Ch09.seesawPlus d M) :
+  (QBDMathlib.Ch09.seesawMatrix d M - eigenvalue • 1).det = 0 ∧
+    (QBDMathlib.Ch09.seesawMatrix d M).mulVec ![d, eigenvalue] = eigenvalue • ![d, eigenvalue] ∧
+      (d ≠ 0 → ![d, eigenvalue] ≠ 0)
+'QBDMathlib.Ch09.seesaw_eigenpair' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch09.seesaw_light_identity {d M : ℝ} (hd : 0 < d) (hM : 0 < M) :
+  0 < QBDMathlib.Ch09.seesawLight d M ∧ QBDMathlib.Ch09.seesawLight d M * (M + QBDMathlib.Ch09.seesawLight d M) = d ^ 2
+'QBDMathlib.Ch09.seesaw_light_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch09.seesaw_sandwich {d M : ℝ} (hd : 0 < d) (hM : 0 < M) :
+  d ^ 2 / (M + d ^ 2 / M) ≤ QBDMathlib.Ch09.seesawLight d M ∧ QBDMathlib.Ch09.seesawLight d M < d ^ 2 / M
+'QBDMathlib.Ch09.seesaw_sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch09.seesaw_asymptotic {d : ℝ} (hd : 0 < d) :
+  Filter.Tendsto (fun M => M * QBDMathlib.Ch09.seesawLight d M / d ^ 2) Filter.atTop (nhds 1)
+'QBDMathlib.Ch09.seesaw_asymptotic' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch09.density_stress_scaling (ρ₀ : ℝ) {cρ κσ : ℝ} (hc : 0 < cρ) (hκ : 0 < κσ) :
+  StrictMono (QBDMathlib.Ch09.localDensity ρ₀ cρ) ∧
+    StrictMono (QBDMathlib.Ch09.topologyStress ρ₀ cρ κσ) ∧
+      ∀ (N h : ℝ),
+        QBDMathlib.Ch09.topologyStress ρ₀ cρ κσ N = κσ * ρ₀ + κσ * cρ * N ∧
+          QBDMathlib.Ch09.topologyStress ρ₀ cρ κσ (N + h) - QBDMathlib.Ch09.topologyStress ρ₀ cρ κσ N = κσ * cρ * h
+'QBDMathlib.Ch09.density_stress_scaling' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch09.friction_strictAnti {μ : ℝ} (hμ : 0 < μ) : StrictAnti (QBDMathlib.Ch09.syndromeFriction μ)
+'QBDMathlib.Ch09.friction_strictAnti' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch09.friction_tendsto_zero {μ : ℝ} (hμ : 0 < μ) :
+  Filter.Tendsto (QBDMathlib.Ch09.syndromeFriction μ) Filter.atTop (nhds 0)
+'QBDMathlib.Ch09.friction_tendsto_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch09.friction_threshold {μ r : ℝ} (hμ : 0 < μ) (hr : 0 < r) (hr₁ : r < 1) :
+  0 < QBDMathlib.Ch09.criticalStress μ r ∧
+    (∀ (σ : ℝ), QBDMathlib.Ch09.criticalStress μ r < σ ↔ QBDMathlib.Ch09.syndromeFriction μ σ < r) ∧
+      ∃! σ, QBDMathlib.Ch09.syndromeFriction μ σ = r
+'QBDMathlib.Ch09.friction_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch09.complexity_balance_derivative (μ x : ℝ) :
+  HasDerivAt (QBDMathlib.Ch09.complexityBalance μ) (Real.exp (-μ * x) * (1 - μ * x)) x
+'QBDMathlib.Ch09.complexity_balance_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch09.complexity_balance_mono {μ : ℝ} (hμ : 0 < μ) :
+  StrictMonoOn (QBDMathlib.Ch09.complexityBalance μ) (Set.Iic (1 / μ)) ∧
+    StrictAntiOn (QBDMathlib.Ch09.complexityBalance μ) (Set.Ici (1 / μ))
+'QBDMathlib.Ch09.complexity_balance_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch09.complexity_balance_maximum {μ : ℝ} (hμ : 0 < μ) (hμ₂ : μ < 2 / Real.exp 1) :
+  QBDMathlib.Ch09.complexityBalance μ (1 / μ) = 1 / (μ * Real.exp 1) ∧
+    1 / 2 < QBDMathlib.Ch09.complexityBalance μ (1 / μ) ∧
+      ∀ (x : ℝ), x ≠ 1 / μ → QBDMathlib.Ch09.complexityBalance μ x < QBDMathlib.Ch09.complexityBalance μ (1 / μ)
+'QBDMathlib.Ch09.complexity_balance_maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch09.complexity_balance_tendsto_zero {μ : ℝ} (hμ : 0 < μ) :
+  Filter.Tendsto (QBDMathlib.Ch09.complexityBalance μ) Filter.atTop (nhds 0)
+'QBDMathlib.Ch09.complexity_balance_tendsto_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch09.complexity_upper_root {μ : ℝ} (hμ : 0 < μ) (hμ₂ : μ < 2 / Real.exp 1) :
+  ∃! x, 1 / μ < x ∧ QBDMathlib.Ch09.complexityBalance μ x = 1 / 2
+'QBDMathlib.Ch09.complexity_upper_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch09.exp_254_bounds : 12.67 < Real.exp 2.54 ∧ Real.exp 2.54 < 12.70
+'QBDMathlib.Ch09.exp_254_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch09.exp_2548_bounds : 12.74 < Real.exp 2.548 ∧ Real.exp 2.548 < 12.80
+'QBDMathlib.Ch09.exp_2548_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch09.complexity_root_enclosure {x : ℝ} (hx : 1 / (2 / 5) < x)
+  (he : QBDMathlib.Ch09.complexityBalance (2 / 5) x = 1 / 2) : 6.35 < x ∧ x < 6.37
+'QBDMathlib.Ch09.complexity_root_enclosure' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch09.planck_anchor_monotonicity {A c μ : ℝ} (hA : 0 < A) (hc : 0 < c) (hμ : 0 < μ) :
+  (StrictMono fun a => QBDMathlib.Ch09.anchoredMass a c μ) ∧
+    StrictMonoOn (fun t => QBDMathlib.Ch09.anchoredMass A c t) (Set.Ioi 0) ∧
+      StrictAnti fun b => QBDMathlib.Ch09.anchoredMass A b μ
+'QBDMathlib.Ch09.planck_anchor_monotonicity' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch09.exp_69_bounds : 990 < Real.exp 6.9 ∧ Real.exp 6.9 < 995
+'QBDMathlib.Ch09.exp_69_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch09.planck_anchor_enclosure :
+  1.22 * 10 ^ 16 < QBDMathlib.Ch09.anchoredMass 1 2.76 0.40 ∧ QBDMathlib.Ch09.anchoredMass 1 2.76 0.40 < 1.24 * 10 ^ 16
+'QBDMathlib.Ch09.planck_anchor_enclosure' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch09.matched_anchor :
+  QBDMathlib.Ch09.anchoredMass QBDMathlib.Ch09.matchedAnchorPrefactor 2.76 0.40 = QBDMathlib.Ch09.matchedHeavyMass
+'QBDMathlib.Ch09.matched_anchor' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch09.neutrino_benchmark_enclosures :
+  (64105e-8 < QBDMathlib.Ch09.benchmarkLightEv 0.50 ∧ QBDMathlib.Ch09.benchmarkLightEv 0.50 < 64107e-8) ∧
+    256423e-8 < QBDMathlib.Ch09.benchmarkLightEv 1 ∧ QBDMathlib.Ch09.benchmarkLightEv 1 < 256425e-8
+'QBDMathlib.Ch09.neutrino_benchmark_enclosures' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch09.neutrino_mass_mechanism (wPlus wMinus : ℤ) (foldCost massPerUnit : ℕ) (opposite : wMinus = -wPlus)
+  (hf : 0 < foldCost) (hm : 0 < massPerUnit) (ρ₀ : ℝ) {cρ κσ r : ℝ} (hc : 0 < cρ) (hκ : 0 < κσ) (hr : 0 < r)
+  (hr₁ : r < 1) :
+  wPlus + wMinus = 0 ∧
+    0 < massPerUnit * foldCost ∧
+      StrictMono (QBDMathlib.Ch09.topologyStress ρ₀ cρ κσ) ∧
+        (∀ (σ : ℝ), QBDMathlib.Ch09.criticalStress (2 / 5) r < σ ↔ QBDMathlib.Ch09.syndromeFriction (2 / 5) σ < r) ∧
+          (∃! x, 1 / (2 / 5) < x ∧ QBDMathlib.Ch09.complexityBalance (2 / 5) x = 1 / 2 ∧ 6.35 < x ∧ x < 6.37) ∧
+            (1.22 * 10 ^ 16 < QBDMathlib.Ch09.anchoredMass 1 2.76 0.40 ∧
+                QBDMathlib.Ch09.anchoredMass 1 2.76 0.40 < 1.24 * 10 ^ 16) ∧
+              QBDMathlib.Ch09.anchoredMass QBDMathlib.Ch09.matchedAnchorPrefactor 2.76 0.40 =
+                  QBDMathlib.Ch09.matchedHeavyMass ∧
+                (64105e-8 < QBDMathlib.Ch09.benchmarkLightEv 0.50 ∧ QBDMathlib.Ch09.benchmarkLightEv 0.50 < 64107e-8) ∧
+                  256423e-8 < QBDMathlib.Ch09.benchmarkLightEv 1 ∧ QBDMathlib.Ch09.benchmarkLightEv 1 < 256425e-8
+'QBDMathlib.Ch09.neutrino_mass_mechanism' depends on axioms: [propext, Classical.choice, Quot.sound]

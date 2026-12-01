@@ -1,0 +1,133 @@
+QBDMathlib.Ch09.encoded_control_correspondence.{u_1} {ι : Type u_1} [Fintype ι] {W : Matrix ι (Fin 5) ℂ}
+  (admitted : QBDMathlib.Ch09.AdmittedControls W) (k : Fin 4) :
+  QBDMathlib.Ch09.compression W (admitted.exchange k) = QBDMathlib.Ch09.X k ∧
+    QBDMathlib.Ch09.compression W (admitted.imbalance k) = QBDMathlib.Ch09.Z k
+'QBDMathlib.Ch09.encoded_control_correspondence' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch09.exchange_imbalance_commutator (k : Fin 4) :
+  ⁅Complex.I • QBDMathlib.Ch09.X k, Complex.I • QBDMathlib.Ch09.Z k⁆ = 2 • Complex.I • QBDMathlib.Ch09.Y k
+'QBDMathlib.Ch09.exchange_imbalance_commutator' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch09.generators_commute_of_unitary_groups.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι]
+  (T U : Matrix ι ι ℂ)
+  (h : ∀ (t s : ℝ), Commute (NormedSpace.exp (t • Complex.I • T)) (NormedSpace.exp (s • Complex.I • U))) : ⁅T, U⁆ = 0
+'QBDMathlib.Ch09.generators_commute_of_unitary_groups' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch09.compressLie.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] (W : Matrix ι (Fin 5) ℂ)
+  (hW : W.conjTranspose * W = 1) : ↥(QBDMathlib.Ch09.preserving W) →ₗ⁅ℝ⁆ QBDMathlib.Ch09.M5
+'QBDMathlib.Ch09.compressLie' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch09.four_eq_twistedSo : QBDMathlib.Ch09.four = QBDMathlib.Ch09.twistedSo
+'QBDMathlib.Ch09.four_eq_twistedSo' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch09.four_dimension : Module.finrank ℝ ↥QBDMathlib.Ch09.four = 10
+'QBDMathlib.Ch09.four_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch09.four_zero_diagonal (m : QBDMathlib.Ch09.M) (hm : m ∈ QBDMathlib.Ch09.four) (i : Fin 5) : m i i = 0
+'QBDMathlib.Ch09.four_zero_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch09.original_dimension_24_false : Module.finrank ℝ ↥QBDMathlib.Ch09.four ≠ 24
+'QBDMathlib.Ch09.original_dimension_24_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch09.adjacent_commutator (k : Fin 4) :
+  ⁅QBDMathlib.Ch09.A k, QBDMathlib.Ch09.C k⁆ = 2 • QBDMathlib.Ch09.F k.castSucc k.succ
+'QBDMathlib.Ch09.adjacent_commutator' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch09.eight_eq_su : QBDMathlib.Ch09.eight = QBDMathlib.Ch09.su5
+'QBDMathlib.Ch09.eight_eq_su' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch09.eight_dimension : Module.finrank ℝ ↥QBDMathlib.Ch09.eight = 24
+'QBDMathlib.Ch09.eight_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch09.closure_dimensions :
+  Module.finrank ℝ ↥QBDMathlib.Ch09.four = 10 ∧ Module.finrank ℝ ↥QBDMathlib.Ch09.eight = 24
+'QBDMathlib.Ch09.closure_dimensions' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch09.full_target : QBDMathlib.Ch09.eight = QBDMathlib.Ch09.su5
+'QBDMathlib.Ch09.full_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch09.dualMatrix_mem_su5 {T : QBDMathlib.Ch09.M5} (hT : T ∈ QBDMathlib.Ch09.su5) :
+  QBDMathlib.Ch09.dualMatrix T ∈ QBDMathlib.Ch09.su5
+'QBDMathlib.Ch09.dualMatrix_mem_su5' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch09.dualMatrix_lie (T U : QBDMathlib.Ch09.M5) :
+  QBDMathlib.Ch09.dualMatrix ⁅T, U⁆ = ⁅QBDMathlib.Ch09.dualMatrix T, QBDMathlib.Ch09.dualMatrix U⁆
+'QBDMathlib.Ch09.dualMatrix_lie' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch09.antiFundamental : ↥QBDMathlib.Ch09.su5 →ₗ⁅ℝ⁆ ↥QBDMathlib.Ch09.su5
+'QBDMathlib.Ch09.antiFundamental' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch09.antiFundamental_dimensions :
+  Module.finrank ℂ (QBDMathlib.Ch09.Color → ℂ) = 3 ∧
+    Module.finrank ℂ (QBDMathlib.Ch09.Weak → ℂ) = 2 ∧ Module.finrank ℂ (Fin 5 → ℂ) = 5
+'QBDMathlib.Ch09.antiFundamental_dimensions' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch09.antiFundamental_blocks (C : Matrix QBDMathlib.Ch09.Color QBDMathlib.Ch09.Color ℂ)
+  (L : Matrix QBDMathlib.Ch09.Weak QBDMathlib.Ch09.Weak ℂ) (v : QBDMathlib.Ch09.Color → ℂ)
+  (w : QBDMathlib.Ch09.Weak → ℂ) :
+  (-(Matrix.fromBlocks C 0 0 L).transpose).mulVec (Sum.elim v w) =
+    Sum.elim ((-C.transpose).mulVec v) ((-L.transpose).mulVec w)
+'QBDMathlib.Ch09.antiFundamental_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch09.weak_pairing_equivariant (L : Matrix QBDMathlib.Ch09.Weak QBDMathlib.Ch09.Weak ℂ) (hL : L.trace = 0) :
+  L * QBDMathlib.Ch09.weakPairing = QBDMathlib.Ch09.weakPairing * -L.transpose
+'QBDMathlib.Ch09.weak_pairing_equivariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch09.antiFundamental_hypercharge :
+  QBDMathlib.Ch09.dualMatrix QBDMathlib.Ch09.hypercharge = Matrix.diagonal fun i => if ↑i < 3 then 1 / 3 else -1 / 2
+'QBDMathlib.Ch09.antiFundamental_hypercharge' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch09.exteriorBasis_eq (p : QBDMathlib.Ch09.Pair5) :
+  QBDMathlib.Ch09.exteriorBasis p = QBDMathlib.Ch09.wedge (↑p).1 (↑p).2
+'QBDMathlib.Ch09.exteriorBasis_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch09.exterior_dimension : Module.finrank ℂ ↥QBDMathlib.Ch09.Skew5 = 10
+'QBDMathlib.Ch09.exterior_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch09.extAction_lie (T U : QBDMathlib.Ch09.M5) (D : ↥QBDMathlib.Ch09.Skew5) :
+  (QBDMathlib.Ch09.extAction ⁅T, U⁆) D =
+    (QBDMathlib.Ch09.extAction T) ((QBDMathlib.Ch09.extAction U) D) -
+      (QBDMathlib.Ch09.extAction U) ((QBDMathlib.Ch09.extAction T) D)
+'QBDMathlib.Ch09.extAction_lie' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch09.exteriorRepresentation : ↥QBDMathlib.Ch09.su5 →ₗ⁅ℝ⁆ Module.End ℂ ↥QBDMathlib.Ch09.Skew5
+'QBDMathlib.Ch09.exteriorRepresentation' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch09.exterior_irreducible (V : Submodule ℂ ↥QBDMathlib.Ch09.Skew5) (hV : QBDMathlib.Ch09.ExteriorInvariant V)
+  (hne : V ≠ ⊥) : V = ⊤
+'QBDMathlib.Ch09.exterior_irreducible' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch09.exterior_blocks (C : Matrix QBDMathlib.Ch09.Color QBDMathlib.Ch09.Color ℂ)
+  (L : Matrix QBDMathlib.Ch09.Weak QBDMathlib.Ch09.Weak ℂ) (P : Matrix QBDMathlib.Ch09.Color QBDMathlib.Ch09.Color ℂ)
+  (Q : Matrix QBDMathlib.Ch09.Color QBDMathlib.Ch09.Weak ℂ) (S : Matrix QBDMathlib.Ch09.Weak QBDMathlib.Ch09.Weak ℂ) :
+  have T := Matrix.fromBlocks C 0 0 L;
+  have D := Matrix.fromBlocks P Q (-Q.transpose) S;
+  T * D + D * T.transpose =
+    Matrix.fromBlocks (C * P + P * C.transpose) (C * Q + Q * L.transpose) (-(C * Q + Q * L.transpose).transpose)
+      (L * S + S * L.transpose)
+'QBDMathlib.Ch09.exterior_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch09.exterior_color_dual (C P : Matrix QBDMathlib.Ch09.Color QBDMathlib.Ch09.Color ℂ) (hC : C.trace = 0)
+  (hP : P.transpose = -P) :
+  QBDMathlib.Ch09.colorExteriorCoordinates (C * P + P * C.transpose) =
+    (-C.transpose).mulVec (QBDMathlib.Ch09.colorExteriorCoordinates P)
+'QBDMathlib.Ch09.exterior_color_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch09.exterior_weak_trivial (L P : Matrix QBDMathlib.Ch09.Weak QBDMathlib.Ch09.Weak ℂ) (hL : L.trace = 0)
+  (hP : P.transpose = -P) : L * P + P * L.transpose = 0
+'QBDMathlib.Ch09.exterior_weak_trivial' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch09.exterior_block_dimensions :
+  Module.finrank ℂ (Matrix QBDMathlib.Ch09.Color QBDMathlib.Ch09.Weak ℂ) = 6 ∧
+    Fintype.card { p // p.1 < p.2 } = 3 ∧ Fintype.card { p // p.1 < p.2 } = 1
+'QBDMathlib.Ch09.exterior_block_dimensions' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch09.generation_cubic_weights (a b c d e : ℂ) (h : a + b + c + d + e = 0) :
+  (-a) ^ 3 + (-b) ^ 3 + (-c) ^ 3 + (-d) ^ 3 + (-e) ^ 3 +
+      ((a + b) ^ 3 + (a + c) ^ 3 + (a + d) ^ 3 + (a + e) ^ 3 + (b + c) ^ 3 + (b + d) ^ 3 + (b + e) ^ 3 + (c + d) ^ 3 +
+          (c + e) ^ 3 +
+        (d + e) ^ 3) =
+    0
+'QBDMathlib.Ch09.generation_cubic_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch09.representedClosure_eq_eight.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] {W : Matrix ι (Fin 5) ℂ}
+  (controls : QBDMathlib.Ch09.AdmittedControls W) : QBDMathlib.Ch09.representedClosure controls = QBDMathlib.Ch09.eight
+'QBDMathlib.Ch09.representedClosure_eq_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch09.encoded_yang_baxter {K H : Type} (R : K × K → K × K) (U : QBD.Ch09.Register5 K → H)
+  (rewrite : Fin 4 → H → H)
+  (intertwines : ∀ (i : Fin 4) (p : QBD.Ch09.Register5 K), rewrite i (U p) = U (QBD.Ch09.liftPair R i p))
+  (yangBaxter :
+    ∀ (p : QBD.Ch09.Register3 K),
+      QBD.Ch09.firstPair R (QBD.Ch09.secondPair R (QBD.Ch09.firstPair R p)) =
+        QBD.Ch09.secondPair R (QBD.Ch09.firstPair R (QBD.Ch09.secondPair R p)))
+  (i : Fin 3) (p : QBD.Ch09.Register5 K) :
+  rewrite i.castSucc (rewrite i.succ (rewrite i.castSucc (U p))) =
+    rewrite i.succ (rewrite i.castSucc (rewrite i.succ (U p)))
+'QBDMathlib.Ch09.encoded_yang_baxter' depends on axioms: [propext]
+QBDMathlib.Ch09.encoded_distant_commutativity {K H : Type} (R : K × K → K × K) (U : QBD.Ch09.Register5 K → H)
+  (rewrite : Fin 4 → H → H)
+  (intertwines : ∀ (i : Fin 4) (p : QBD.Ch09.Register5 K), rewrite i (U p) = U (QBD.Ch09.liftPair R i p)) (i j : Fin 4)
+  (h : QBD.Ch09.Distant i j) (p : QBD.Ch09.Register5 K) : rewrite i (rewrite j (U p)) = rewrite j (rewrite i (U p))
+'QBDMathlib.Ch09.encoded_distant_commutativity' depends on axioms: [propext]
+QBDMathlib.Ch09.topological_unification.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] {W : Matrix ι (Fin 5) ℂ}
+  (controls : QBDMathlib.Ch09.AdmittedControls W) :
+  QBDMathlib.Ch09.representedClosure controls = QBDMathlib.Ch09.su5 ∧
+    Module.finrank ℝ ↥(QBDMathlib.Ch09.representedClosure controls) = 24 ∧
+      Module.finrank ℂ (Fin 5 → ℂ) = 5 ∧
+        Module.finrank ℂ ↥QBDMathlib.Ch09.Skew5 = 10 ∧
+          (∀ (V : Submodule ℂ ↥QBDMathlib.Ch09.Skew5), QBDMathlib.Ch09.ExteriorInvariant V → V ≠ ⊥ → V = ⊤) ∧
+            (∀ (Word : Type) (e : QBD.Ch09.Encoding Word) (k : Fin 4) (v : QBD.Ch09.State (Fin 5)),
+                QBD.Ch09.codeProjection e (QBD.Ch09.diagonal (QBD.Ch09.imbalance e k) (QBD.Ch09.encode e v)) =
+                  QBD.Ch09.diagonal (QBD.Ch09.imbalance e k) (QBD.Ch09.encode e v)) ∧
+              ∀ (r j : Fin 5) (m : Fin 7), QBD.Ch09.signedCheck r m (QBD.Ch09.rungWord j) = 1
+'QBDMathlib.Ch09.topological_unification' depends on axioms: [propext, Classical.choice, Quot.sound]
