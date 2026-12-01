@@ -1,0 +1,203 @@
+QBD.Ch10.RibbonPair : Type
+QBD.Ch10.WritheShuffle : Type
+QBD.Ch10.WritheShuffle.apply (s : QBD.Ch10.WritheShuffle) (w : QBD.Ch10.WritheTriple) : QBD.Ch10.WritheTriple
+QBD.Ch10.applyShuffles (steps : List QBD.Ch10.WritheShuffle) (w : QBD.Ch10.WritheTriple) : QBD.Ch10.WritheTriple
+QBD.Ch10.shuffle_preserves_writhe (s : QBD.Ch10.WritheShuffle) (w : QBD.Ch10.WritheTriple) :
+  QBD.Ch10.totalWrithe (s.apply w) = QBD.Ch10.totalWrithe w
+'QBD.Ch10.shuffle_preserves_writhe' depends on axioms: [propext, Quot.sound]
+QBD.Ch10.shuffles_preserve_writhe (steps : List QBD.Ch10.WritheShuffle) (w : QBD.Ch10.WritheTriple) :
+  QBD.Ch10.totalWrithe (QBD.Ch10.applyShuffles steps w) = QBD.Ch10.totalWrithe w
+'QBD.Ch10.shuffles_preserve_writhe' depends on axioms: [propext, Quot.sound]
+QBD.Ch10.logicalShuffle : QBD.Ch10.WritheShuffle
+QBD.Ch10.inverseLogicalShuffle : QBD.Ch10.WritheShuffle
+QBD.Ch10.logical_shuffle_path :
+  QBD.Ch10.applyShuffles [QBD.Ch10.logicalShuffle] QBD.Ch10.wZero = QBD.Ch10.wOne ∧
+    QBD.Ch10.applyShuffles [QBD.Ch10.inverseLogicalShuffle] QBD.Ch10.wOne = QBD.Ch10.wZero
+'QBD.Ch10.logical_shuffle_path' does not depend on any axioms
+QBD.Ch10.charge_eq_of_writhe_eq {u v : QBD.Ch10.WritheTriple} (h : QBD.Ch10.totalWrithe u = QBD.Ch10.totalWrithe v) :
+  QBD.Ch10.electricCharge u = QBD.Ch10.electricCharge v
+'QBD.Ch10.charge_eq_of_writhe_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBD.Ch10.shuffle_preserves_charge (s : QBD.Ch10.WritheShuffle) (w : QBD.Ch10.WritheTriple) :
+  QBD.Ch10.electricCharge (s.apply w) = QBD.Ch10.electricCharge w
+'QBD.Ch10.shuffle_preserves_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBD.Ch10.logical_shuffle_charge (steps : List QBD.Ch10.WritheShuffle) {w : QBD.Ch10.WritheTriple}
+  (logical : w = QBD.Ch10.wZero ∨ w = QBD.Ch10.wOne) : QBD.Ch10.electricCharge (QBD.Ch10.applyShuffles steps w) = -1
+'QBD.Ch10.logical_shuffle_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBD.Ch10.Ribbon.Word : Type
+QBD.Ch10.Ribbon.dualWord (a : QBD.Ch10.Ribbon.Word) : QBD.Ch10.Ribbon.Word
+QBD.Ch10.Ribbon.dual_append (a b : QBD.Ch10.Ribbon.Word) :
+  QBD.Ch10.Ribbon.dualWord (a ++ b) = QBD.Ch10.Ribbon.dualWord b ++ QBD.Ch10.Ribbon.dualWord a
+'QBD.Ch10.Ribbon.dual_append' depends on axioms: [propext]
+QBD.Ch10.Ribbon.Diagram : Type
+QBD.Ch10.Ribbon.Boundary : QBD.Ch10.Ribbon.Diagram → QBD.Ch10.Ribbon.Word → QBD.Ch10.Ribbon.Word → Prop
+QBD.Ch10.Ribbon.cups : QBD.Ch10.Ribbon.Word → QBD.Ch10.Ribbon.Diagram
+QBD.Ch10.Ribbon.caps : QBD.Ch10.Ribbon.Word → QBD.Ch10.Ribbon.Diagram
+QBD.Ch10.Ribbon.cups_boundary (a : QBD.Ch10.Ribbon.Word) :
+  QBD.Ch10.Ribbon.Boundary (QBD.Ch10.Ribbon.cups a) [] (a ++ QBD.Ch10.Ribbon.dualWord a)
+'QBD.Ch10.Ribbon.cups_boundary' depends on axioms: [propext]
+QBD.Ch10.Ribbon.caps_boundary (a : QBD.Ch10.Ribbon.Word) :
+  QBD.Ch10.Ribbon.Boundary (QBD.Ch10.Ribbon.caps a) (List.map (fun x => !x) a ++ List.reverse a) []
+'QBD.Ch10.Ribbon.caps_boundary' depends on axioms: [propext]
+QBD.Ch10.Ribbon.nestedCap (a : QBD.Ch10.Ribbon.Word) : QBD.Ch10.Ribbon.Diagram
+QBD.Ch10.Ribbon.nested_cap_boundary (a : QBD.Ch10.Ribbon.Word) :
+  QBD.Ch10.Ribbon.Boundary (QBD.Ch10.Ribbon.nestedCap a) (QBD.Ch10.Ribbon.dualWord a ++ a) []
+'QBD.Ch10.Ribbon.nested_cap_boundary' depends on axioms: [propext]
+QBD.Ch10.Ribbon.nestedPartner (n j : Nat) : Nat
+QBD.Ch10.Ribbon.SnakeRouting (n : Nat) : Prop
+QBD.Ch10.Ribbon.nested_snake_routing (n : Nat) : QBD.Ch10.Ribbon.SnakeRouting n
+'QBD.Ch10.Ribbon.nested_snake_routing' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBD.Ch10.Ribbon.SweepPairs (m n i j : Nat) : Prop
+QBD.Ch10.Ribbon.sweep_right_pairs (m n k i j : Nat) :
+  QBD.Ch10.Ribbon.SweepPairs m (n + k) i j ↔
+    QBD.Ch10.Ribbon.SweepPairs m n i j ∨ n ≤ j ∧ QBD.Ch10.Ribbon.SweepPairs m k i (j - n)
+'QBD.Ch10.Ribbon.sweep_right_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBD.Ch10.Ribbon.sweep_left_pairs (m n k i j : Nat) :
+  QBD.Ch10.Ribbon.SweepPairs (m + n) k i j ↔
+    QBD.Ch10.Ribbon.SweepPairs m k i j ∨ m ≤ i ∧ QBD.Ch10.Ribbon.SweepPairs n k (i - m) j
+'QBD.Ch10.Ribbon.sweep_left_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBD.Ch10.Ribbon.Move : QBD.Ch10.Ribbon.Diagram → QBD.Ch10.Ribbon.Diagram → Prop
+QBD.Ch10.Ribbon.Deforms : QBD.Ch10.Ribbon.Diagram → QBD.Ch10.Ribbon.Diagram → Prop
+QBD.Ch10.Ribbon.diagramSetoid : Setoid QBD.Ch10.Ribbon.Diagram
+QBD.Ch10.Ribbon.DiagramClass : Type
+QBD.Ch10.Ribbon.deform_eq {f g : QBD.Ch10.Ribbon.Diagram} (h : QBD.Ch10.Ribbon.Deforms f g) :
+  Quotient.mk QBD.Ch10.Ribbon.diagramSetoid f = Quotient.mk QBD.Ch10.Ribbon.diagramSetoid g
+'QBD.Ch10.Ribbon.deform_eq' depends on axioms: [Quot.sound]
+QBD.Ch10.Ribbon.Hom (a b : QBD.Ch10.Ribbon.Word) : Type
+QBD.Ch10.Ribbon.ofDiagram {f : QBD.Ch10.Ribbon.Diagram} {a b : QBD.Ch10.Ribbon.Word}
+  (hf : QBD.Ch10.Ribbon.Boundary f a b) : QBD.Ch10.Ribbon.Hom a b
+QBD.Ch10.Ribbon.id (a : QBD.Ch10.Ribbon.Word) : QBD.Ch10.Ribbon.Hom a a
+QBD.Ch10.Ribbon.stackClass : QBD.Ch10.Ribbon.DiagramClass → QBD.Ch10.Ribbon.DiagramClass → QBD.Ch10.Ribbon.DiagramClass
+QBD.Ch10.Ribbon.besideClass : QBD.Ch10.Ribbon.DiagramClass → QBD.Ch10.Ribbon.DiagramClass → QBD.Ch10.Ribbon.DiagramClass
+QBD.Ch10.Ribbon.comp {a b c : QBD.Ch10.Ribbon.Word} (f : QBD.Ch10.Ribbon.Hom a b) (g : QBD.Ch10.Ribbon.Hom b c) :
+  QBD.Ch10.Ribbon.Hom a c
+QBD.Ch10.Ribbon.id_comp {a b : QBD.Ch10.Ribbon.Word} (f : QBD.Ch10.Ribbon.Hom a b) :
+  QBD.Ch10.Ribbon.comp (QBD.Ch10.Ribbon.id a) f = f
+'QBD.Ch10.Ribbon.id_comp' depends on axioms: [Quot.sound]
+QBD.Ch10.Ribbon.comp_id {a b : QBD.Ch10.Ribbon.Word} (f : QBD.Ch10.Ribbon.Hom a b) :
+  QBD.Ch10.Ribbon.comp f (QBD.Ch10.Ribbon.id b) = f
+'QBD.Ch10.Ribbon.comp_id' depends on axioms: [Quot.sound]
+QBD.Ch10.Ribbon.comp_assoc {a b c d : QBD.Ch10.Ribbon.Word} (f : QBD.Ch10.Ribbon.Hom a b) (g : QBD.Ch10.Ribbon.Hom b c)
+  (h : QBD.Ch10.Ribbon.Hom c d) :
+  QBD.Ch10.Ribbon.comp (QBD.Ch10.Ribbon.comp f g) h = QBD.Ch10.Ribbon.comp f (QBD.Ch10.Ribbon.comp g h)
+'QBD.Ch10.Ribbon.comp_assoc' depends on axioms: [Quot.sound]
+QBD.Ch10.Ribbon.tensor {a b c d : QBD.Ch10.Ribbon.Word} (f : QBD.Ch10.Ribbon.Hom a b) (g : QBD.Ch10.Ribbon.Hom c d) :
+  QBD.Ch10.Ribbon.Hom (a ++ c) (b ++ d)
+QBD.Ch10.Ribbon.straightIso {a b : QBD.Ch10.Ribbon.Word} (h : a = b) : QBD.Ch10.Ribbon.Hom a b
+QBD.Ch10.Ribbon.associator (a b c : QBD.Ch10.Ribbon.Word) : QBD.Ch10.Ribbon.Hom (a ++ b ++ c) (a ++ (b ++ c))
+QBD.Ch10.Ribbon.leftUnitor (a : QBD.Ch10.Ribbon.Word) : QBD.Ch10.Ribbon.Hom ([] ++ a) a
+QBD.Ch10.Ribbon.rightUnitor (a : QBD.Ch10.Ribbon.Word) : QBD.Ch10.Ribbon.Hom (a ++ []) a
+QBD.Ch10.Ribbon.tensor_id (a b : QBD.Ch10.Ribbon.Word) :
+  QBD.Ch10.Ribbon.tensor (QBD.Ch10.Ribbon.id a) (QBD.Ch10.Ribbon.id b) = QBD.Ch10.Ribbon.id (a ++ b)
+'QBD.Ch10.Ribbon.tensor_id' depends on axioms: [Quot.sound]
+QBD.Ch10.Ribbon.tensor_interchange {a b c d e j : QBD.Ch10.Ribbon.Word} (f : QBD.Ch10.Ribbon.Hom a b)
+  (f' : QBD.Ch10.Ribbon.Hom b c) (g : QBD.Ch10.Ribbon.Hom d e) (g' : QBD.Ch10.Ribbon.Hom e j) :
+  QBD.Ch10.Ribbon.tensor (QBD.Ch10.Ribbon.comp f f') (QBD.Ch10.Ribbon.comp g g') =
+    QBD.Ch10.Ribbon.comp (QBD.Ch10.Ribbon.tensor f g) (QBD.Ch10.Ribbon.tensor f' g')
+'QBD.Ch10.Ribbon.tensor_interchange' depends on axioms: [Quot.sound]
+QBD.Ch10.Ribbon.associator_natural {a a' b b' c c' : QBD.Ch10.Ribbon.Word} (f : QBD.Ch10.Ribbon.Hom a a')
+  (g : QBD.Ch10.Ribbon.Hom b b') (h : QBD.Ch10.Ribbon.Hom c c') :
+  QBD.Ch10.Ribbon.comp (QBD.Ch10.Ribbon.tensor (QBD.Ch10.Ribbon.tensor f g) h) (QBD.Ch10.Ribbon.associator a' b' c') =
+    QBD.Ch10.Ribbon.comp (QBD.Ch10.Ribbon.associator a b c) (QBD.Ch10.Ribbon.tensor f (QBD.Ch10.Ribbon.tensor g h))
+'QBD.Ch10.Ribbon.associator_natural' depends on axioms: [propext, Quot.sound]
+QBD.Ch10.Ribbon.monoidal_pentagon (a b c d : QBD.Ch10.Ribbon.Word) :
+  QBD.Ch10.Ribbon.comp (QBD.Ch10.Ribbon.associator (a ++ b) c d) (QBD.Ch10.Ribbon.associator a b (c ++ d)) =
+    QBD.Ch10.Ribbon.comp
+      (QBD.Ch10.Ribbon.comp (QBD.Ch10.Ribbon.tensor (QBD.Ch10.Ribbon.associator a b c) (QBD.Ch10.Ribbon.id d))
+        (QBD.Ch10.Ribbon.associator a (b ++ c) d))
+      (QBD.Ch10.Ribbon.tensor (QBD.Ch10.Ribbon.id a) (QBD.Ch10.Ribbon.associator b c d))
+'QBD.Ch10.Ribbon.monoidal_pentagon' depends on axioms: [propext, Quot.sound]
+QBD.Ch10.Ribbon.monoidal_triangle (a b : QBD.Ch10.Ribbon.Word) :
+  QBD.Ch10.Ribbon.comp (QBD.Ch10.Ribbon.associator a [] b)
+      (QBD.Ch10.Ribbon.tensor (QBD.Ch10.Ribbon.id a) (QBD.Ch10.Ribbon.leftUnitor b)) =
+    QBD.Ch10.Ribbon.tensor (QBD.Ch10.Ribbon.rightUnitor a) (QBD.Ch10.Ribbon.id b)
+'QBD.Ch10.Ribbon.monoidal_triangle' depends on axioms: [propext, Quot.sound]
+QBD.Ch10.Ribbon.braid (a b : QBD.Ch10.Ribbon.Word) : QBD.Ch10.Ribbon.Hom (a ++ b) (b ++ a)
+QBD.Ch10.Ribbon.inverseBraid (a b : QBD.Ch10.Ribbon.Word) : QBD.Ch10.Ribbon.Hom (b ++ a) (a ++ b)
+QBD.Ch10.Ribbon.braid_inverse (a b : QBD.Ch10.Ribbon.Word) :
+  QBD.Ch10.Ribbon.comp (QBD.Ch10.Ribbon.braid a b) (QBD.Ch10.Ribbon.inverseBraid a b) = QBD.Ch10.Ribbon.id (a ++ b) ∧
+    QBD.Ch10.Ribbon.comp (QBD.Ch10.Ribbon.inverseBraid a b) (QBD.Ch10.Ribbon.braid a b) = QBD.Ch10.Ribbon.id (b ++ a)
+'QBD.Ch10.Ribbon.braid_inverse' depends on axioms: [Quot.sound]
+QBD.Ch10.Ribbon.braid_natural {a a' b b' : QBD.Ch10.Ribbon.Word} (f : QBD.Ch10.Ribbon.Hom a a')
+  (g : QBD.Ch10.Ribbon.Hom b b') :
+  QBD.Ch10.Ribbon.comp (QBD.Ch10.Ribbon.tensor f g) (QBD.Ch10.Ribbon.braid a' b') =
+    QBD.Ch10.Ribbon.comp (QBD.Ch10.Ribbon.braid a b) (QBD.Ch10.Ribbon.tensor g f)
+'QBD.Ch10.Ribbon.braid_natural' depends on axioms: [Quot.sound]
+QBD.Ch10.Ribbon.braid_hexagon_right (a b c : QBD.Ch10.Ribbon.Word) :
+  QBD.Ch10.Ribbon.braid a (b ++ c) =
+    QBD.Ch10.Ribbon.comp
+      (QBD.Ch10.Ribbon.comp
+        (QBD.Ch10.Ribbon.comp
+          (QBD.Ch10.Ribbon.comp (QBD.Ch10.Ribbon.straightIso ⋯)
+            (QBD.Ch10.Ribbon.tensor (QBD.Ch10.Ribbon.braid a b) (QBD.Ch10.Ribbon.id c)))
+          (QBD.Ch10.Ribbon.associator b a c))
+        (QBD.Ch10.Ribbon.tensor (QBD.Ch10.Ribbon.id b) (QBD.Ch10.Ribbon.braid a c)))
+      (QBD.Ch10.Ribbon.straightIso ⋯)
+'QBD.Ch10.Ribbon.braid_hexagon_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBD.Ch10.Ribbon.braid_hexagon_left (a b c : QBD.Ch10.Ribbon.Word) :
+  QBD.Ch10.Ribbon.braid (a ++ b) c =
+    QBD.Ch10.Ribbon.comp
+      (QBD.Ch10.Ribbon.comp
+        (QBD.Ch10.Ribbon.comp
+          (QBD.Ch10.Ribbon.comp (QBD.Ch10.Ribbon.associator a b c)
+            (QBD.Ch10.Ribbon.tensor (QBD.Ch10.Ribbon.id a) (QBD.Ch10.Ribbon.braid b c)))
+          (QBD.Ch10.Ribbon.straightIso ⋯))
+        (QBD.Ch10.Ribbon.tensor (QBD.Ch10.Ribbon.braid a c) (QBD.Ch10.Ribbon.id b)))
+      (QBD.Ch10.Ribbon.associator c a b)
+'QBD.Ch10.Ribbon.braid_hexagon_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBD.Ch10.Ribbon.braid_three_block (a b c : QBD.Ch10.Ribbon.Word) :
+  Quotient.mk QBD.Ch10.Ribbon.diagramSetoid
+      ((((QBD.Ch10.Ribbon.Diagram.cross true a b).beside QBD.Ch10.Ribbon.Diagram.straight).stack
+            (QBD.Ch10.Ribbon.Diagram.straight.beside (QBD.Ch10.Ribbon.Diagram.cross true a c))).stack
+        ((QBD.Ch10.Ribbon.Diagram.cross true b c).beside QBD.Ch10.Ribbon.Diagram.straight)) =
+    Quotient.mk QBD.Ch10.Ribbon.diagramSetoid
+      (((QBD.Ch10.Ribbon.Diagram.straight.beside (QBD.Ch10.Ribbon.Diagram.cross true b c)).stack
+            ((QBD.Ch10.Ribbon.Diagram.cross true a c).beside QBD.Ch10.Ribbon.Diagram.straight)).stack
+        (QBD.Ch10.Ribbon.Diagram.straight.beside (QBD.Ch10.Ribbon.Diagram.cross true a b)))
+'QBD.Ch10.Ribbon.braid_three_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBD.Ch10.Ribbon.coev (a : QBD.Ch10.Ribbon.Word) : QBD.Ch10.Ribbon.Hom [] (a ++ QBD.Ch10.Ribbon.dualWord a)
+QBD.Ch10.Ribbon.ev (a : QBD.Ch10.Ribbon.Word) : QBD.Ch10.Ribbon.Hom (QBD.Ch10.Ribbon.dualWord a ++ a) []
+QBD.Ch10.Ribbon.snake_right (a : QBD.Ch10.Ribbon.Word) :
+  QBD.Ch10.Ribbon.comp
+      (QBD.Ch10.Ribbon.comp
+        (QBD.Ch10.Ribbon.comp
+          (QBD.Ch10.Ribbon.comp (QBD.Ch10.Ribbon.straightIso ⋯)
+            (QBD.Ch10.Ribbon.tensor (QBD.Ch10.Ribbon.coev a) (QBD.Ch10.Ribbon.id a)))
+          (QBD.Ch10.Ribbon.associator a (QBD.Ch10.Ribbon.dualWord a) a))
+        (QBD.Ch10.Ribbon.tensor (QBD.Ch10.Ribbon.id a) (QBD.Ch10.Ribbon.ev a)))
+      (QBD.Ch10.Ribbon.rightUnitor a) =
+    QBD.Ch10.Ribbon.id a
+'QBD.Ch10.Ribbon.snake_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBD.Ch10.Ribbon.snake_left (a : QBD.Ch10.Ribbon.Word) :
+  QBD.Ch10.Ribbon.comp
+      (QBD.Ch10.Ribbon.comp
+        (QBD.Ch10.Ribbon.comp
+          (QBD.Ch10.Ribbon.comp (QBD.Ch10.Ribbon.straightIso ⋯)
+            (QBD.Ch10.Ribbon.tensor (QBD.Ch10.Ribbon.id (QBD.Ch10.Ribbon.dualWord a)) (QBD.Ch10.Ribbon.coev a)))
+          (QBD.Ch10.Ribbon.straightIso ⋯))
+        (QBD.Ch10.Ribbon.tensor (QBD.Ch10.Ribbon.ev a) (QBD.Ch10.Ribbon.id (QBD.Ch10.Ribbon.dualWord a))))
+      (QBD.Ch10.Ribbon.leftUnitor (QBD.Ch10.Ribbon.dualWord a)) =
+    QBD.Ch10.Ribbon.id (QBD.Ch10.Ribbon.dualWord a)
+'QBD.Ch10.Ribbon.snake_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBD.Ch10.Ribbon.twist (a : QBD.Ch10.Ribbon.Word) : QBD.Ch10.Ribbon.Hom a a
+QBD.Ch10.Ribbon.inverseTwist (a : QBD.Ch10.Ribbon.Word) : QBD.Ch10.Ribbon.Hom a a
+QBD.Ch10.Ribbon.dualEndomorphism {a : QBD.Ch10.Ribbon.Word} (f : QBD.Ch10.Ribbon.Hom a a) :
+  QBD.Ch10.Ribbon.Hom (QBD.Ch10.Ribbon.dualWord a) (QBD.Ch10.Ribbon.dualWord a)
+QBD.Ch10.Ribbon.twist_inverse (a : QBD.Ch10.Ribbon.Word) :
+  QBD.Ch10.Ribbon.comp (QBD.Ch10.Ribbon.twist a) (QBD.Ch10.Ribbon.inverseTwist a) = QBD.Ch10.Ribbon.id a ∧
+    QBD.Ch10.Ribbon.comp (QBD.Ch10.Ribbon.inverseTwist a) (QBD.Ch10.Ribbon.twist a) = QBD.Ch10.Ribbon.id a
+'QBD.Ch10.Ribbon.twist_inverse' depends on axioms: [Quot.sound]
+QBD.Ch10.Ribbon.twist_natural {a b : QBD.Ch10.Ribbon.Word} (f : QBD.Ch10.Ribbon.Hom a b) :
+  QBD.Ch10.Ribbon.comp (QBD.Ch10.Ribbon.twist a) f = QBD.Ch10.Ribbon.comp f (QBD.Ch10.Ribbon.twist b)
+'QBD.Ch10.Ribbon.twist_natural' depends on axioms: [Quot.sound]
+QBD.Ch10.Ribbon.twist_unit : QBD.Ch10.Ribbon.twist [] = QBD.Ch10.Ribbon.id []
+'QBD.Ch10.Ribbon.twist_unit' depends on axioms: [Quot.sound]
+QBD.Ch10.Ribbon.twist_balancing (a b : QBD.Ch10.Ribbon.Word) :
+  QBD.Ch10.Ribbon.twist (a ++ b) =
+    QBD.Ch10.Ribbon.comp
+      (QBD.Ch10.Ribbon.comp (QBD.Ch10.Ribbon.tensor (QBD.Ch10.Ribbon.twist a) (QBD.Ch10.Ribbon.twist b))
+        (QBD.Ch10.Ribbon.braid a b))
+      (QBD.Ch10.Ribbon.braid b a)
+'QBD.Ch10.Ribbon.twist_balancing' depends on axioms: [Quot.sound]
+QBD.Ch10.Ribbon.twist_dual (a : QBD.Ch10.Ribbon.Word) :
+  QBD.Ch10.Ribbon.twist (QBD.Ch10.Ribbon.dualWord a) = QBD.Ch10.Ribbon.dualEndomorphism (QBD.Ch10.Ribbon.twist a)
+'QBD.Ch10.Ribbon.twist_dual' depends on axioms: [propext, Quot.sound]

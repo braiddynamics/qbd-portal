@@ -1,0 +1,268 @@
+QBDMathlib.Ch10.LogicalMatrix : Type
+QBDMathlib.Ch10.σX : QBDMathlib.Ch10.LogicalMatrix
+QBDMathlib.Ch10.σY : QBDMathlib.Ch10.LogicalMatrix
+QBDMathlib.Ch10.σZ : QBDMathlib.Ch10.LogicalMatrix
+QBDMathlib.Ch10.ket0 : Fin 2 → ℂ
+QBDMathlib.Ch10.ket1 : Fin 2 → ℂ
+QBDMathlib.Ch10.su2 : LieSubalgebra ℝ QBDMathlib.Ch10.LogicalMatrix
+QBDMathlib.Ch10.mem_su2 (a : QBDMathlib.Ch10.LogicalMatrix) :
+  a ∈ QBDMathlib.Ch10.su2 ↔ Matrix.conjTranspose a = -a ∧ Matrix.trace a = 0
+'QBDMathlib.Ch10.mem_su2' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch10.GappedHamiltonian (C L : Type) : Type
+QBDMathlib.Ch10.hamiltonian_preserves_logical_sector {C L : Type} (H : QBDMathlib.Ch10.GappedHamiltonian C L)
+  [DecidableEq (C ⊕ L)] (i : C) (j : L) : H.matrix (Sum.inr j) (Sum.inl i) = 0
+'QBDMathlib.Ch10.hamiltonian_preserves_logical_sector' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch10.spectral_energy_separation {C L : Type} (H : QBDMathlib.Ch10.GappedHamiltonian C L) (i : C) (j : L) :
+  H.gap ≤ H.leakageEnergy j - H.logicalEnergy i
+'QBDMathlib.Ch10.spectral_energy_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch10.normalized_energy_separation {C L : Type} [Fintype C] [Fintype L]
+  (H : QBDMathlib.Ch10.GappedHamiltonian C L) (ψ : C → ℂ) (η : L → ℂ) (hψ : ∑ i, Complex.normSq (ψ i) = 1)
+  (hη : ∑ j, Complex.normSq (η j) = 1) :
+  H.gap ≤ ∑ j, Complex.normSq (η j) * H.leakageEnergy j - ∑ i, Complex.normSq (ψ i) * H.logicalEnergy i
+'QBDMathlib.Ch10.normalized_energy_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch10.escape_envelope_strictAnti {Γ₀ : ℝ} (hΓ : 0 < Γ₀) : StrictAnti (QBDMathlib.Ch10.escapeEnvelope Γ₀)
+'QBDMathlib.Ch10.escape_envelope_strictAnti' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch10.escape_rate_suppression {Γ Γ₀ S barrier : ℝ} (hΓ : 0 < Γ₀)
+  (rate : Γ ≤ QBDMathlib.Ch10.escapeEnvelope Γ₀ S) (action : barrier ≤ S) :
+  Γ ≤ QBDMathlib.Ch10.escapeEnvelope Γ₀ barrier
+'QBDMathlib.Ch10.escape_rate_suppression' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch10.iX : QBDMathlib.Ch10.LogicalMatrix
+QBDMathlib.Ch10.iY : QBDMathlib.Ch10.LogicalMatrix
+QBDMathlib.Ch10.iZ : QBDMathlib.Ch10.LogicalMatrix
+QBDMathlib.Ch10.iX_mem_su2 : QBDMathlib.Ch10.iX ∈ QBDMathlib.Ch10.su2
+'QBDMathlib.Ch10.iX_mem_su2' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch10.iY_mem_su2 : QBDMathlib.Ch10.iY ∈ QBDMathlib.Ch10.su2
+'QBDMathlib.Ch10.iY_mem_su2' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch10.iZ_mem_su2 : QBDMathlib.Ch10.iZ ∈ QBDMathlib.Ch10.su2
+'QBDMathlib.Ch10.iZ_mem_su2' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch10.pauli_control_bracket : ⁅QBDMathlib.Ch10.iX, QBDMathlib.Ch10.iZ⁆ = 2 • QBDMathlib.Ch10.iY
+'QBDMathlib.Ch10.pauli_control_bracket' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch10.su2Coord (a : QBDMathlib.Ch10.LogicalMatrix) : Fin 3 → ℝ
+QBDMathlib.Ch10.su2Synth (v : Fin 3 → ℝ) : QBDMathlib.Ch10.LogicalMatrix
+QBDMathlib.Ch10.su2_reconstruct (a : QBDMathlib.Ch10.LogicalMatrix) (ha : a ∈ QBDMathlib.Ch10.su2) :
+  QBDMathlib.Ch10.su2Synth (QBDMathlib.Ch10.su2Coord a) = a
+'QBDMathlib.Ch10.su2_reconstruct' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch10.su2_coords_synth (v : Fin 3 → ℝ) : QBDMathlib.Ch10.su2Coord (QBDMathlib.Ch10.su2Synth v) = v
+'QBDMathlib.Ch10.su2_coords_synth' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch10.su2Coordinates : ↥QBDMathlib.Ch10.su2 ≃ₗ[ℝ] Fin 3 → ℝ
+QBDMathlib.Ch10.su2_finrank : Module.finrank ℝ ↥QBDMathlib.Ch10.su2 = 3
+'QBDMathlib.Ch10.su2_finrank' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch10.generatedControls (α β : ℝ) : LieSubalgebra ℝ QBDMathlib.Ch10.LogicalMatrix
+QBDMathlib.Ch10.generated_controls_eq_su2 (α β : ℝ) (ha : α ≠ 0) (hb : β ≠ 0) :
+  QBDMathlib.Ch10.generatedControls α β = QBDMathlib.Ch10.su2
+'QBDMathlib.Ch10.generated_controls_eq_su2' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch10.generated_controls_finrank (α β : ℝ) (ha : α ≠ 0) (hb : β ≠ 0) :
+  Module.finrank ℝ ↥(QBDMathlib.Ch10.generatedControls α β) = 3
+'QBDMathlib.Ch10.generated_controls_finrank' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch10.encodedControl.{u_1} {N : Type u_1} [Fintype N] (W : Matrix N (Fin 2) ℂ)
+  (A : QBDMathlib.Ch10.LogicalMatrix) : Matrix N N ℂ
+QBDMathlib.Ch10.encoded_control_restriction.{u_1} {N : Type u_1} [Fintype N] (W : Matrix N (Fin 2) ℂ)
+  (hW : W.conjTranspose * W = 1) (A : QBDMathlib.Ch10.LogicalMatrix) : QBDMathlib.Ch10.encodedControl W A * W = W * A
+'QBDMathlib.Ch10.encoded_control_restriction' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch10.encoded_control_preserves_code_and_writhe.{u_1} {N : Type u_1} [Fintype N] [DecidableEq N]
+  (W : Matrix N (Fin 2) ℂ) (hW : W.conjTranspose * W = 1) (T : Matrix N N ℂ) (hT : T * W = -3 • W)
+  (A : QBDMathlib.Ch10.LogicalMatrix) :
+  (1 - W * W.conjTranspose) * (QBDMathlib.Ch10.encodedControl W A * W) = 0 ∧
+    T * (QBDMathlib.Ch10.encodedControl W A * W) = -3 • (QBDMathlib.Ch10.encodedControl W A * W)
+'QBDMathlib.Ch10.encoded_control_preserves_code_and_writhe' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch10.P₀ : QBDMathlib.Ch10.LogicalMatrix
+QBDMathlib.Ch10.P₁ : QBDMathlib.Ch10.LogicalMatrix
+QBDMathlib.Ch10.colorCasimir (level : ℝ) : QBDMathlib.Ch10.LogicalMatrix
+QBDMathlib.Ch10.color_spectral_projectors (level : ℝ) :
+  Matrix.conjTranspose QBDMathlib.Ch10.P₀ = QBDMathlib.Ch10.P₀ ∧
+    Matrix.conjTranspose QBDMathlib.Ch10.P₁ = QBDMathlib.Ch10.P₁ ∧
+      QBDMathlib.Ch10.P₀ * QBDMathlib.Ch10.P₀ = QBDMathlib.Ch10.P₀ ∧
+        QBDMathlib.Ch10.P₁ * QBDMathlib.Ch10.P₁ = QBDMathlib.Ch10.P₁ ∧
+          QBDMathlib.Ch10.P₀ * QBDMathlib.Ch10.P₁ = 0 ∧
+            QBDMathlib.Ch10.P₀ + QBDMathlib.Ch10.P₁ = 1 ∧
+              QBDMathlib.Ch10.colorCasimir level = 0 • QBDMathlib.Ch10.P₀ + ↑level • QBDMathlib.Ch10.P₁
+'QBDMathlib.Ch10.color_spectral_projectors' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch10.PointerIndex : Type
+QBDMathlib.Ch10.PointerMatrix : Type
+QBDMathlib.Ch10.pointerUnitary : QBDMathlib.Ch10.PointerMatrix
+QBDMathlib.Ch10.tensorKet (x y : Fin 2 → ℂ) : QBDMathlib.Ch10.PointerIndex → ℂ
+QBDMathlib.Ch10.pointer_is_unitary :
+  Matrix.conjTranspose QBDMathlib.Ch10.pointerUnitary * QBDMathlib.Ch10.pointerUnitary = 1 ∧
+    QBDMathlib.Ch10.pointerUnitary * Matrix.conjTranspose QBDMathlib.Ch10.pointerUnitary = 1
+'QBDMathlib.Ch10.pointer_is_unitary' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch10.pointer_reads_basis :
+  Matrix.mulVec QBDMathlib.Ch10.pointerUnitary (QBDMathlib.Ch10.tensorKet QBDMathlib.Ch10.ket0 QBDMathlib.Ch10.ket0) =
+      QBDMathlib.Ch10.tensorKet QBDMathlib.Ch10.ket0 QBDMathlib.Ch10.ket0 ∧
+    Matrix.mulVec QBDMathlib.Ch10.pointerUnitary (QBDMathlib.Ch10.tensorKet QBDMathlib.Ch10.ket1 QBDMathlib.Ch10.ket0) =
+      QBDMathlib.Ch10.tensorKet QBDMathlib.Ch10.ket1 QBDMathlib.Ch10.ket1
+'QBDMathlib.Ch10.pointer_reads_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch10.color_eigenbasis (level : ℝ) (hlevel : 0 < level) :
+  Matrix.mulVec (QBDMathlib.Ch10.colorCasimir level) QBDMathlib.Ch10.ket0 = 0 ∧
+    Matrix.mulVec (QBDMathlib.Ch10.colorCasimir level) QBDMathlib.Ch10.ket1 = ↑level • QBDMathlib.Ch10.ket1 ∧ 0 ≠ level
+'QBDMathlib.Ch10.color_eigenbasis' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch10.Operator.{u_1} (N : Type u_1) : Type u_1
+QBDMathlib.Ch10.Recovery.{u_3, u_4} (N : Type u_3) (S : Type u_4) [Fintype N] [DecidableEq N] [Fintype S] :
+  Type (max u_3 u_4)
+QBDMathlib.Ch10.Recovery.kraus.{u_1, u_2} {N : Type u_1} {S : Type u_2} [Fintype N] [DecidableEq N] [Fintype S]
+  (R : QBDMathlib.Ch10.Recovery N S) (s : S) : QBDMathlib.Ch10.Operator N
+QBDMathlib.Ch10.Recovery.channel.{u_1, u_2} {N : Type u_1} {S : Type u_2} [Fintype N] [DecidableEq N] [Fintype S]
+  (R : QBDMathlib.Ch10.Recovery N S) (ρ : QBDMathlib.Ch10.Operator N) : QBDMathlib.Ch10.Operator N
+QBDMathlib.Ch10.recovery_trace_preservation.{u_1, u_2} {N : Type u_1} {S : Type u_2} [Fintype N] [DecidableEq N]
+  [Fintype S] (R : QBDMathlib.Ch10.Recovery N S) : ∑ s, Matrix.conjTranspose (R.kraus s) * R.kraus s = 1
+'QBDMathlib.Ch10.recovery_trace_preservation' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch10.recovery_exact.{u_1, u_2} {N : Type u_1} {S : Type u_2} [Fintype N] [DecidableEq N] [Fintype S]
+  (R : QBDMathlib.Ch10.Recovery N S) (code E ρ : QBDMathlib.Ch10.Operator N) (s : S)
+  (hcode : Matrix.conjTranspose code = code) (hρ : code * ρ * code = ρ)
+  (isolated : ∀ (t : S), t ≠ s → R.projector t * E * code = 0) (selected : R.projector s * E * code = E * code)
+  (undo : R.inverse s * E * code = code) : R.channel (E * ρ * Matrix.conjTranspose E) = ρ
+'QBDMathlib.Ch10.recovery_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch10.successfulMass (n : ℕ) (p : ℝ) : ℝ
+QBDMathlib.Ch10.independent_error_bound (n : ℕ) (p : ℝ) (hp : 0 ≤ p) (hp₁ : p ≤ 1) :
+  1 - ↑(n.choose 2) * p ^ 2 ≤ QBDMathlib.Ch10.successfulMass n p
+'QBDMathlib.Ch10.independent_error_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch10.pure_state_fidelity_bound.{u_3} {History : Type u_3} [Fintype History] (corrected : Finset History)
+  (prob overlap : History → ℝ) (nonnegProb : ∀ (h : History), 0 ≤ prob h)
+  (nonnegOverlap : ∀ (h : History), 0 ≤ overlap h) (exactRecovery : ∀ h ∈ corrected, overlap h = 1) (n : ℕ) (p : ℝ)
+  (hp : 0 ≤ p) (hp₁ : p ≤ 1) (mass : ∑ h ∈ corrected, prob h = QBDMathlib.Ch10.successfulMass n p) :
+  1 - ↑(n.choose 2) * p ^ 2 ≤ ∑ h, prob h * overlap h
+'QBDMathlib.Ch10.pure_state_fidelity_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch10.recovery_preserves_trace.{u_1, u_2} {N : Type u_1} {S : Type u_2} [Fintype N] [DecidableEq N]
+  [Fintype S] (R : QBDMathlib.Ch10.Recovery N S) (ρ : QBDMathlib.Ch10.Operator N) :
+  Matrix.trace (R.channel ρ) = Matrix.trace ρ
+'QBDMathlib.Ch10.recovery_preserves_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch10.recovery_positive.{u_1, u_2} {N : Type u_1} {S : Type u_2} [Fintype N] [DecidableEq N] [Fintype S]
+  (R : QBDMathlib.Ch10.Recovery N S) {ρ : QBDMathlib.Ch10.Operator N} (hρ : Matrix.PosSemidef ρ) :
+  Matrix.PosSemidef (R.channel ρ)
+'QBDMathlib.Ch10.recovery_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch10.pureDensity.{u_1} {N : Type u_1} (ψ : N → ℂ) : QBDMathlib.Ch10.Operator N
+QBDMathlib.Ch10.pureOverlap.{u_1} {N : Type u_1} [Fintype N] (ψ : N → ℂ) (ρ : QBDMathlib.Ch10.Operator N) : ℝ
+QBDMathlib.Ch10.pure_overlap_nonnegative.{u_1} {N : Type u_1} [Fintype N] (ψ : N → ℂ) {ρ : QBDMathlib.Ch10.Operator N}
+  (hρ : Matrix.PosSemidef ρ) : 0 ≤ QBDMathlib.Ch10.pureOverlap ψ ρ
+'QBDMathlib.Ch10.pure_overlap_nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch10.normalized_pure_overlap.{u_1} {N : Type u_1} [Fintype N] (ψ : N → ℂ) (hψ : star ψ ⬝ᵥ ψ = 1) :
+  QBDMathlib.Ch10.pureOverlap ψ (QBDMathlib.Ch10.pureDensity ψ) = 1
+'QBDMathlib.Ch10.normalized_pure_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch10.iidRecoveredState.{u_1} {N : Type u_1} (n : ℕ) (p : ↑unitInterval)
+  (output : ℕ → QBDMathlib.Ch10.Operator N) : QBDMathlib.Ch10.Operator N
+QBDMathlib.Ch10.iid_pure_state_fidelity_bound.{u_1} {N : Type u_1} [Fintype N] (n : ℕ) (p : ↑unitInterval) (ψ : N → ℂ)
+  (hψ : star ψ ⬝ᵥ ψ = 1) (output : ℕ → QBDMathlib.Ch10.Operator N) (positive : ∀ (k : ℕ), Matrix.PosSemidef (output k))
+  (corrected : ∀ k ≤ 1, output k = QBDMathlib.Ch10.pureDensity ψ) :
+  1 - ↑(n.choose 2) * ↑p ^ 2 ≤ QBDMathlib.Ch10.pureOverlap ψ (QBDMathlib.Ch10.iidRecoveredState n p output)
+'QBDMathlib.Ch10.iid_pure_state_fidelity_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch10.VertexFockSpace.{u_1} (H : ℕ → Type u_1) [(N : ℕ) → NormedAddCommGroup (H N)] : AddSubgroup (PreLp H)
+QBDMathlib.Ch10.sizeSector.{u_1} (H : ℕ → Type u_1) [(N : ℕ) → NormedAddCommGroup (H N)] (N : ℕ) (v : H N) :
+  ↥(QBDMathlib.Ch10.VertexFockSpace H)
+QBDMathlib.Ch10.size_sectors_orthogonal.{u_1} (H : ℕ → Type u_1) [(N : ℕ) → NormedAddCommGroup (H N)]
+  [(N : ℕ) → InnerProductSpace ℂ (H N)] {N M : ℕ} (different : N ≠ M) (u : H N) (v : H M) :
+  inner ℂ (QBDMathlib.Ch10.sizeSector H N u) (QBDMathlib.Ch10.sizeSector H M v) = 0
+'QBDMathlib.Ch10.size_sectors_orthogonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch10.Insertion.{u_1} (H : ℕ → Type u_1) [(N : ℕ) → NormedAddCommGroup (H N)]
+  [(N : ℕ) → InnerProductSpace ℂ (H N)] (N : ℕ) (E : Submodule ℂ (H N)) : Type u_1
+QBDMathlib.Ch10.removeMode.{u_1} (H : ℕ → Type u_1) [(N : ℕ) → NormedAddCommGroup (H N)]
+  [(N : ℕ) → InnerProductSpace ℂ (H N)] [∀ (N : ℕ), FiniteDimensional ℂ (H N)] {N : ℕ} {E : Submodule ℂ (H N)}
+  (V : QBDMathlib.Ch10.Insertion H N E) : H (N + 1) →ₗ[ℂ] ↥E
+QBDMathlib.Ch10.remove_insert.{u_1} (H : ℕ → Type u_1) [(N : ℕ) → NormedAddCommGroup (H N)]
+  [(N : ℕ) → InnerProductSpace ℂ (H N)] [∀ (N : ℕ), FiniteDimensional ℂ (H N)] {N : ℕ} {E : Submodule ℂ (H N)}
+  (V : QBDMathlib.Ch10.Insertion H N E) : QBDMathlib.Ch10.removeMode H V ∘ₗ V.toLinearMap = LinearMap.id
+'QBDMathlib.Ch10.remove_insert' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch10.remove_orthogonal.{u_1} (H : ℕ → Type u_1) [(N : ℕ) → NormedAddCommGroup (H N)]
+  [(N : ℕ) → InnerProductSpace ℂ (H N)] [∀ (N : ℕ), FiniteDimensional ℂ (H N)] {N : ℕ} {E : Submodule ℂ (H N)}
+  (V : QBDMathlib.Ch10.Insertion H N E) (w : H (N + 1)) (h : ∀ (x : ↥E), inner ℂ (V x) w = 0) :
+  (QBDMathlib.Ch10.removeMode H V) w = 0
+'QBDMathlib.Ch10.remove_orthogonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch10.logical_isotopy_distinct.{u_1} {Ω : Type u_1} (label : Ω → QBD.Ch10.WritheTriple)
+  (Isotopic : Ω → Ω → Prop) (label_invariant : ∀ (a b : Ω), Isotopic a b → ∃ p, p.act (label a) = label b) {a b : Ω}
+  (ha : label a = QBD.Ch10.wZero) (hb : label b = QBD.Ch10.wOne) : ¬Isotopic a b
+'QBDMathlib.Ch10.logical_isotopy_distinct' depends on axioms: [propext, Quot.sound]
+QBDMathlib.Ch10.logical_configuration_orthogonality.{u_1} {Ω : Type u_1} (label : Ω → QBD.Ch10.WritheTriple)
+  (ψ η : ↥(lp (fun x => ℂ) 2)) (hψ : ∀ (g : Ω), ↑ψ g ≠ 0 → ∃ p, p.act QBD.Ch10.wZero = label g)
+  (hη : ∀ (g : Ω), ↑η g ≠ 0 → ∃ p, p.act QBD.Ch10.wOne = label g) : inner ℂ ψ η = 0
+'QBDMathlib.Ch10.logical_configuration_orthogonality' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch10.qubit_optimality.{u_1} {C L : Type} {N : Type u_1} [Fintype C] [Fintype L] [Fintype N] [DecidableEq N]
+  (H : QBDMathlib.Ch10.GappedHamiltonian C L) (Γ₀ : ℝ) (hΓ : 0 < Γ₀) (α β : ℝ) (ha : α ≠ 0) (hb : β ≠ 0)
+  (W : Matrix N (Fin 2) ℂ) (hW : W.conjTranspose * W = 1) (T : Matrix N N ℂ) (hT : T * W = -3 • W) (level : ℝ)
+  (hlevel : 0 < level) :
+  (QBD.Ch10.totalWrithe QBD.Ch10.wZero = -3 ∧
+      QBD.Ch10.totalWrithe QBD.Ch10.wOne = -3 ∧
+        QBD.Ch10.electricCharge QBD.Ch10.wZero = -1 ∧ QBD.Ch10.electricCharge QBD.Ch10.wOne = -1) ∧
+    (∀ (p q : QBD.Ch10.RibbonPerm), p.act QBD.Ch10.wZero ≠ q.act QBD.Ch10.wOne) ∧
+      (∀ (ψ : C → ℂ) (η : L → ℂ),
+          ∑ i, Complex.normSq (ψ i) = 1 →
+            ∑ j, Complex.normSq (η j) = 1 →
+              H.gap ≤ ∑ j, Complex.normSq (η j) * H.leakageEnergy j - ∑ i, Complex.normSq (ψ i) * H.logicalEnergy i) ∧
+        StrictAnti (QBDMathlib.Ch10.escapeEnvelope Γ₀) ∧
+          QBDMathlib.Ch10.generatedControls α β = QBDMathlib.Ch10.su2 ∧
+            Module.finrank ℝ ↥(QBDMathlib.Ch10.generatedControls α β) = 3 ∧
+              (∀ (A : QBDMathlib.Ch10.LogicalMatrix),
+                  (1 - W * W.conjTranspose) * (QBDMathlib.Ch10.encodedControl W A * W) = 0 ∧
+                    T * (QBDMathlib.Ch10.encodedControl W A * W) = -3 • (QBDMathlib.Ch10.encodedControl W A * W)) ∧
+                (Matrix.mulVec (QBDMathlib.Ch10.colorCasimir level) QBDMathlib.Ch10.ket0 = 0 ∧
+                    Matrix.mulVec (QBDMathlib.Ch10.colorCasimir level) QBDMathlib.Ch10.ket1 =
+                        ↑level • QBDMathlib.Ch10.ket1 ∧
+                      0 ≠ level) ∧
+                  (Matrix.conjTranspose QBDMathlib.Ch10.pointerUnitary * QBDMathlib.Ch10.pointerUnitary = 1 ∧
+                      QBDMathlib.Ch10.pointerUnitary * Matrix.conjTranspose QBDMathlib.Ch10.pointerUnitary = 1) ∧
+                    Matrix.mulVec QBDMathlib.Ch10.pointerUnitary
+                          (QBDMathlib.Ch10.tensorKet QBDMathlib.Ch10.ket0 QBDMathlib.Ch10.ket0) =
+                        QBDMathlib.Ch10.tensorKet QBDMathlib.Ch10.ket0 QBDMathlib.Ch10.ket0 ∧
+                      Matrix.mulVec QBDMathlib.Ch10.pointerUnitary
+                          (QBDMathlib.Ch10.tensorKet QBDMathlib.Ch10.ket1 QBDMathlib.Ch10.ket0) =
+                        QBDMathlib.Ch10.tensorKet QBDMathlib.Ch10.ket1 QBDMathlib.Ch10.ket1
+'QBDMathlib.Ch10.qubit_optimality' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch10.BraidCheckIndex.{u_1} (m k : ℕ) (V : Type u_1) : Type u_1
+QBDMathlib.Ch10.SingleEdgeError {n : ℕ} (e : Fin n) (E : QBD.Ch10.PauliOp n) : Prop
+QBDMathlib.Ch10.braid_single_edge_syndrome {V : Type} {n m k : ℕ} [DecidableEq V] (G : QBD.Ch10.SimpleGraph V n)
+  (H : QBD.Ch10.CycleIncidence m n) (plaquette : Fin (k + 1) → QBD.Ch10.RibbonPlaquette G)
+  (nonzero : ∀ (e : Fin n), (fun j => H j e) ≠ fun x => false) (e : Fin n) (E : QBD.Ch10.PauliOp n)
+  (single : QBDMathlib.Ch10.SingleEdgeError e E) :
+  ∃ j, QBD.Ch10.relativeSyndrome (QBD.Ch10.braidChecks G H plaquette) E j = true
+'QBDMathlib.Ch10.braid_single_edge_syndrome' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch10.braid_single_edge_orthogonal {V : Type} {n m k : ℕ} {State : Type} [DecidableEq V]
+  (G : QBD.Ch10.SimpleGraph V n) (H : QBD.Ch10.CycleIncidence m n)
+  (plaquette : Fin (k + 1) → QBD.Ch10.RibbonPlaquette G) (nonzero : ∀ (e : Fin n), (fun j => H j e) ≠ fun x => false)
+  (M : QBD.Ch10.SyndromeModel (QBD.Ch10.braidChecks G H plaquette) State) (e : Fin n) (E : QBD.Ch10.PauliOp n)
+  (single : QBDMathlib.Ch10.SingleEdgeError e E) (u v : State) (hu : ∀ (j : (Fin m ⊕ Fin (k + 1)) ⊕ V), M.check j u = u)
+  (hv : ∀ (j : (Fin m ⊕ Fin (k + 1)) ⊕ V), M.check j v = v) : M.inner u (M.error E v) = 0
+'QBDMathlib.Ch10.braid_single_edge_orthogonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch10.topological_fault_tolerance.{u_1, u_2, u_3} {V : Type} {N : Type u_2} {S : Type u_3} {n m k : ℕ}
+  {State Scalar : Type} [DecidableEq V] [Fintype N] [DecidableEq N] [Fintype S] (G : QBD.Ch10.SimpleGraph V n)
+  (H : QBD.Ch10.CycleIncidence m n) (plaquette : Fin (k + 1) → QBD.Ch10.RibbonPlaquette G)
+  (strip : QBD.Ch10.RibbonStrip k n) (stripChecks : ∀ (j : Fin (k + 1)), strip.incidence j = (plaquette j).edges)
+  (even : ∀ (i : Fin m) (v : V), QBD.Ch10.overlapSize (H i) (G.star v) % 2 = 0)
+  (nonzero : ∀ (e : Fin n), (fun j => H j e) ≠ fun x => false)
+  (distinct : ∀ (e f : Fin n), e ≠ f → (fun j => H j e) ≠ fun j => H j f) (A : QBD.Ch10.LogicalAction n State Scalar)
+  (M : QBD.Ch10.SyndromeModel (QBD.Ch10.braidChecks G H plaquette) State)
+  (low :
+    ∀ (P : QBD.Ch10.PauliOp n),
+      QBD.Ch10.ZeroSyndrome (QBD.Ch10.braidChecks G H plaquette) P →
+        QBD.Ch10.pauliWeight P ≤ 2 → QBD.Ch10.ActsAsScalar A P)
+  (R : QBDMathlib.Ch10.Recovery N S) (sectors : ℕ → Type u_1) [(i : ℕ) → NormedAddCommGroup (sectors i)]
+  [(i : ℕ) → InnerProductSpace ℂ (sectors i)] [∀ (i : ℕ), FiniteDimensional ℂ (sectors i)] {size : ℕ}
+  {eligible : Submodule ℂ (sectors size)} (insert : QBDMathlib.Ch10.Insertion sectors size eligible) :
+  QBD.Ch10.BraidCodeConsistent G H plaquette strip ∧
+    (∀ (e : Fin n) (E : QBD.Ch10.PauliOp n),
+        QBDMathlib.Ch10.SingleEdgeError e E →
+          ∃ j, QBD.Ch10.relativeSyndrome (QBD.Ch10.braidChecks G H plaquette) E j = true) ∧
+      (∀ (e : Fin n) (E : QBD.Ch10.PauliOp n),
+          QBDMathlib.Ch10.SingleEdgeError e E →
+            ∀ (u v : State),
+              (∀ (j : (Fin m ⊕ Fin (k + 1)) ⊕ V), M.check j u = u) →
+                (∀ (j : (Fin m ⊕ Fin (k + 1)) ⊕ V), M.check j v = v) → M.inner u (M.error E v) = 0) ∧
+        (∀ (d : ℕ), QBD.Ch10.IsCodeDistance (QBD.Ch10.braidChecks G H plaquette) A d → 3 ≤ d) ∧
+          (QBD.Ch10.IsLogicalWeight (QBD.Ch10.braidChecks G H plaquette) A 3 →
+              QBD.Ch10.IsCodeDistance (QBD.Ch10.braidChecks G H plaquette) A 3) ∧
+            ∑ s, Matrix.conjTranspose (R.kraus s) * R.kraus s = 1 ∧
+              (∀ (code E ρ : QBDMathlib.Ch10.Operator N) (s : S),
+                  Matrix.conjTranspose code = code →
+                    code * ρ * code = ρ →
+                      (∀ (t : S), t ≠ s → R.projector t * E * code = 0) →
+                        R.projector s * E * code = E * code →
+                          R.inverse s * E * code = code → R.channel (E * ρ * Matrix.conjTranspose E) = ρ) ∧
+                (∀ (p : ↑unitInterval) (ψ : N → ℂ),
+                    star ψ ⬝ᵥ ψ = 1 →
+                      ∀ (output : ℕ → QBDMathlib.Ch10.Operator N),
+                        (∀ (j : ℕ), Matrix.PosSemidef (output j)) →
+                          (∀ j ≤ 1, output j = QBDMathlib.Ch10.pureDensity ψ) →
+                            1 - ↑(n.choose 2) * ↑p ^ 2 ≤
+                              QBDMathlib.Ch10.pureOverlap ψ (QBDMathlib.Ch10.iidRecoveredState n p output)) ∧
+                  (∀ (p : ℝ), 0 ≤ p → p ≤ 1 → 1 - ↑(n.choose 2) * p ^ 2 ≤ QBDMathlib.Ch10.successfulMass n p) ∧
+                    QBDMathlib.Ch10.removeMode sectors insert ∘ₗ insert.toLinearMap = LinearMap.id ∧
+                      ∀ (w : sectors (size + 1)),
+                        (∀ (x : ↥eligible), inner ℂ (insert x) w = 0) →
+                          (QBDMathlib.Ch10.removeMode sectors insert) w = 0
+'QBDMathlib.Ch10.topological_fault_tolerance' depends on axioms: [propext, Classical.choice, Quot.sound]

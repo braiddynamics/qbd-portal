@@ -1,0 +1,376 @@
+QBDMathlib.Ch10.exp_mul_of_eigen.{u_1} {A : Type u_1} [NormedRing A] [NormedAlgebra ℂ A] [CompleteSpace A] (H P : A)
+  (z : ℂ) (h : H * P = z • P) : NormedSpace.exp H * P = Complex.exp z • P
+'QBDMathlib.Ch10.exp_mul_of_eigen' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch10.probeHamiltonian.{u_1, u_2, u_3} {G : Type u_1} {N : Type u_2} {K : Type u_3} [Fintype G]
+  (ρ : G → Matrix N N ℂ) (B : G → Matrix K K ℂ) : Matrix (N × K) (N × K) ℂ
+QBDMathlib.Ch10.singlet_probe_annihilates.{u_1, u_2, u_3} {G : Type u_1} {N : Type u_2} {K : Type u_3} [Fintype G]
+  [Fintype N] [Fintype K] (ρ : G → Matrix N N ℂ) (B : G → Matrix K K ℂ) (P : Matrix N N ℂ) (h : ∀ (a : G), ρ a * P = 0)
+  [DecidableEq K] : QBDMathlib.Ch10.probeHamiltonian ρ B * Matrix.kroneckerMap (fun x1 x2 => x1 * x2) P 1 = 0
+'QBDMathlib.Ch10.singlet_probe_annihilates' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch10.singlet_probe_evolution.{u_1, u_2, u_3} {G : Type u_1} {N : Type u_2} {K : Type u_3} [Fintype G]
+  [Fintype N] [Fintype K] [DecidableEq N] [DecidableEq K] (ρ : G → Matrix N N ℂ) (B : G → Matrix K K ℂ)
+  (P : Matrix N N ℂ) (h : ∀ (a : G), ρ a * P = 0) (t : ℝ) :
+  NormedSpace.exp ((-Complex.I * ↑t) • QBDMathlib.Ch10.probeHamiltonian ρ B) *
+      Matrix.kroneckerMap (fun x1 x2 => x1 * x2) P 1 =
+    Matrix.kroneckerMap (fun x1 x2 => x1 * x2) P 1
+'QBDMathlib.Ch10.singlet_probe_evolution' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch10.colorHolonomy (θ : ℝ) : QBDMathlib.Ch10.LogicalMatrix
+QBDMathlib.Ch10.phase_conj_product (θ : ℝ) :
+  (starRingEnd ℂ) (Complex.exp (↑θ * Complex.I)) * Complex.exp (↑θ * Complex.I) = 1
+'QBDMathlib.Ch10.phase_conj_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch10.color_holonomy_unitary (θ : ℝ) :
+  Matrix.conjTranspose (QBDMathlib.Ch10.colorHolonomy θ) * QBDMathlib.Ch10.colorHolonomy θ = 1 ∧
+    QBDMathlib.Ch10.colorHolonomy θ * Matrix.conjTranspose (QBDMathlib.Ch10.colorHolonomy θ) = 1
+'QBDMathlib.Ch10.color_holonomy_unitary' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch10.color_holonomy_basis (θ : ℝ) :
+  Matrix.mulVec (QBDMathlib.Ch10.colorHolonomy θ) QBDMathlib.Ch10.ket0 = QBDMathlib.Ch10.ket0 ∧
+    Matrix.mulVec (QBDMathlib.Ch10.colorHolonomy θ) QBDMathlib.Ch10.ket1 =
+      Complex.exp (↑θ * Complex.I) • QBDMathlib.Ch10.ket1
+'QBDMathlib.Ch10.color_holonomy_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch10.color_holonomy_logical_z (k : ℤ) :
+  QBDMathlib.Ch10.colorHolonomy (Real.pi + 2 * Real.pi * ↑k) = QBDMathlib.Ch10.σZ
+'QBDMathlib.Ch10.color_holonomy_logical_z' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch10.pauliZ_square : QBDMathlib.Ch10.σZ * QBDMathlib.Ch10.σZ = 1
+'QBDMathlib.Ch10.pauliZ_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch10.coolingExcess (initial τ t : ℝ) : ℝ
+QBDMathlib.Ch10.dephasingRate (rate barrier T : ℝ) : ℝ
+QBDMathlib.Ch10.coherenceTime (rate barrier T : ℝ) : ℝ
+QBDMathlib.Ch10.cooling_strictAnti {initial τ : ℝ} (hinit : 0 < initial) (hτ : 0 < τ) :
+  StrictAnti (QBDMathlib.Ch10.coolingExcess initial τ)
+'QBDMathlib.Ch10.cooling_strictAnti' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch10.cooling_tendsto_zero (initial : ℝ) {τ : ℝ} (hτ : 0 < τ) :
+  Filter.Tendsto (QBDMathlib.Ch10.coolingExcess initial τ) Filter.atTop (nhds 0)
+'QBDMathlib.Ch10.cooling_tendsto_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch10.coherence_time_formula (rate barrier T : ℝ) :
+  QBDMathlib.Ch10.coherenceTime rate barrier T = rate⁻¹ * Real.exp (barrier / T)
+'QBDMathlib.Ch10.coherence_time_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch10.coherence_time_strictAntiOn {rate barrier : ℝ} (hr : 0 < rate) (hb : 0 < barrier) :
+  StrictAntiOn (QBDMathlib.Ch10.coherenceTime rate barrier) (Set.Ioi 0)
+'QBDMathlib.Ch10.coherence_time_strictAntiOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch10.quadraticWritheEnergy (base coupling : ℝ) (w : QBD.Ch10.WritheTriple) (s : ℝ) : ℝ
+QBDMathlib.Ch10.gibbsPair (β E F : ℝ) : ℝ
+QBDMathlib.Ch10.logical_writhe_degenerate (base coupling : ℝ) :
+  QBDMathlib.Ch10.quadraticWritheEnergy base coupling QBD.Ch10.wZero 0 =
+    QBDMathlib.Ch10.quadraticWritheEnergy base coupling QBD.Ch10.wOne 2
+'QBDMathlib.Ch10.logical_writhe_degenerate' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch10.gibbs_equal_weights (β E F : ℝ) (h : E = F) :
+  QBDMathlib.Ch10.gibbsPair β E F = 1 / 2 ∧ QBDMathlib.Ch10.gibbsPair β F E = 1 / 2
+'QBDMathlib.Ch10.gibbs_equal_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch10.logical_writhe_gibbs (base coupling β : ℝ) :
+  QBDMathlib.Ch10.gibbsPair β (QBDMathlib.Ch10.quadraticWritheEnergy base coupling QBD.Ch10.wZero 0)
+        (QBDMathlib.Ch10.quadraticWritheEnergy base coupling QBD.Ch10.wOne 2) =
+      1 / 2 ∧
+    QBDMathlib.Ch10.gibbsPair β (QBDMathlib.Ch10.quadraticWritheEnergy base coupling QBD.Ch10.wOne 2)
+        (QBDMathlib.Ch10.quadraticWritheEnergy base coupling QBD.Ch10.wZero 0) =
+      1 / 2
+'QBDMathlib.Ch10.logical_writhe_gibbs' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch10.exp_involution.{u_1} {A : Type u_1} [NormedRing A] [NormedAlgebra ℂ A] [CompleteSpace A] (S : A)
+  (hS : S * S = 1) (u : ℝ) :
+  NormedSpace.exp (-(↑u * Complex.I) • S) = ↑(Real.cos u) • 1 - (↑(Real.sin u) * Complex.I) • S
+'QBDMathlib.Ch10.exp_involution' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch10.syndromeInteraction.{u_1} {N : Type u_1} [Fintype N] [DecidableEq N] (S : Matrix N N ℂ) (g t : ℝ) :
+  Matrix (N × Fin 2) (N × Fin 2) ℂ
+QBDMathlib.Ch10.syndrome_coupling_formula.{u_1} {N : Type u_1} [Fintype N] [DecidableEq N] (S : Matrix N N ℂ)
+  (hS : S * S = 1) (g t : ℝ) :
+  QBDMathlib.Ch10.syndromeInteraction S g t =
+    ↑(Real.cos (g * t)) • 1 -
+      (↑(Real.sin (g * t)) * Complex.I) • Matrix.kroneckerMap (fun x1 x2 => x1 * x2) S QBDMathlib.Ch10.σZ
+'QBDMathlib.Ch10.syndrome_coupling_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch10.syndrome_coupling_commutes.{u_1} {N : Type u_1} [Fintype N] [DecidableEq N] (S : Matrix N N ℂ)
+  (hS : S * S = 1) (g t : ℝ) :
+  Commute (QBDMathlib.Ch10.syndromeInteraction S g t) (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) S 1)
+'QBDMathlib.Ch10.syndrome_coupling_commutes' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch10.syndromePointer (sign : ℂ) (u : ℝ) : Fin 2 → ℂ
+QBDMathlib.Ch10.syndrome_pointer_branch.{u_1} {N : Type u_1} [Fintype N] [DecidableEq N] (S : Matrix N N ℂ)
+  (hS : S * S = 1) (g t : ℝ) (sign : ℂ) (v : N → ℂ) (hv : S.mulVec v = sign • v) :
+  ((QBDMathlib.Ch10.syndromeInteraction S g t).mulVec fun ij => v ij.1 * QBDMathlib.Ch10.ketPlus ij.2) = fun ij =>
+    v ij.1 * QBDMathlib.Ch10.syndromePointer sign (g * t) ij.2
+'QBDMathlib.Ch10.syndrome_pointer_branch' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch10.syndrome_pointers_orthogonal :
+  star (QBDMathlib.Ch10.syndromePointer 1 (Real.pi / 4)) ⬝ᵥ QBDMathlib.Ch10.syndromePointer (-1) (Real.pi / 4) = 0
+'QBDMathlib.Ch10.syndrome_pointers_orthogonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch10.P₁₁ : QBDMathlib.Ch10.PointerMatrix
+QBDMathlib.Ch10.controlled_projector_idempotent : QBDMathlib.Ch10.P₁₁ * QBDMathlib.Ch10.P₁₁ = QBDMathlib.Ch10.P₁₁
+'QBDMathlib.Ch10.controlled_projector_idempotent' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch10.exp_projector.{u_1} {A : Type u_1} [NormedRing A] [NormedAlgebra ℂ A] [CompleteSpace A] (P : A) (z : ℂ)
+  (hP : P * P = P) : NormedSpace.exp (z • P) = 1 + (Complex.exp z - 1) • P
+'QBDMathlib.Ch10.exp_projector' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch10.CZ : QBDMathlib.Ch10.PointerMatrix
+QBDMathlib.Ch10.controlled_phase_exponential (J t : ℝ) :
+  NormedSpace.exp ((-Complex.I * (↑J * ↑t)) • QBDMathlib.Ch10.P₁₁) =
+    1 + (Complex.exp (-Complex.I * (↑J * ↑t)) - 1) • QBDMathlib.Ch10.P₁₁
+'QBDMathlib.Ch10.controlled_phase_exponential' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch10.calibrated_controlled_phase (J t : ℝ) (h : J * t = Real.pi) :
+  NormedSpace.exp ((-Complex.I * (↑J * ↑t)) • QBDMathlib.Ch10.P₁₁) = QBDMathlib.Ch10.CZ
+'QBDMathlib.Ch10.calibrated_controlled_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch10.phaseGate (z : ℂ) : QBDMathlib.Ch10.LogicalMatrix
+QBDMathlib.Ch10.gateT : QBDMathlib.Ch10.LogicalMatrix
+QBDMathlib.Ch10.gateS : QBDMathlib.Ch10.LogicalMatrix
+QBDMathlib.Ch10.phase_gate_mul (u v : ℂ) :
+  QBDMathlib.Ch10.phaseGate u * QBDMathlib.Ch10.phaseGate v = QBDMathlib.Ch10.phaseGate (u * v)
+'QBDMathlib.Ch10.phase_gate_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch10.gate_t_holonomy : QBDMathlib.Ch10.gateT = QBDMathlib.Ch10.colorHolonomy (Real.pi / 4)
+'QBDMathlib.Ch10.gate_t_holonomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch10.gate_t_unitary :
+  Matrix.conjTranspose QBDMathlib.Ch10.gateT * QBDMathlib.Ch10.gateT = 1 ∧
+    QBDMathlib.Ch10.gateT * Matrix.conjTranspose QBDMathlib.Ch10.gateT = 1
+'QBDMathlib.Ch10.gate_t_unitary' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch10.gate_t_square : QBDMathlib.Ch10.gateT ^ 2 = QBDMathlib.Ch10.gateS
+'QBDMathlib.Ch10.gate_t_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch10.gate_s_square : QBDMathlib.Ch10.gateS ^ 2 = QBDMathlib.Ch10.σZ
+'QBDMathlib.Ch10.gate_s_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch10.gate_t_fourth : QBDMathlib.Ch10.gateT ^ 4 = QBDMathlib.Ch10.σZ
+'QBDMathlib.Ch10.gate_t_fourth' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch10.gate_t_eighth : QBDMathlib.Ch10.gateT ^ 8 = 1
+'QBDMathlib.Ch10.gate_t_eighth' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch10.exp_pi_quarter : Complex.exp (↑(Real.pi / 4) * Complex.I) = QBDMathlib.Ch10.invSqrtTwo * (1 + Complex.I)
+'QBDMathlib.Ch10.exp_pi_quarter' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch10.gate_t_conjugates_x :
+  QBDMathlib.Ch10.gateT * QBDMathlib.Ch10.σX * Matrix.conjTranspose QBDMathlib.Ch10.gateT =
+    QBDMathlib.Ch10.invSqrtTwo • (QBDMathlib.Ch10.σX + QBDMathlib.Ch10.σY)
+'QBDMathlib.Ch10.gate_t_conjugates_x' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch10.gate_t_not_clifford (z : ℂ) :
+  QBDMathlib.Ch10.gateT * QBDMathlib.Ch10.σX * Matrix.conjTranspose QBDMathlib.Ch10.gateT ≠ z • QBDMathlib.Ch10.σX ∧
+    QBDMathlib.Ch10.gateT * QBDMathlib.Ch10.σX * Matrix.conjTranspose QBDMathlib.Ch10.gateT ≠ z • QBDMathlib.Ch10.σY ∧
+      QBDMathlib.Ch10.gateT * QBDMathlib.Ch10.σX * Matrix.conjTranspose QBDMathlib.Ch10.gateT ≠ z • QBDMathlib.Ch10.σZ ∧
+        QBDMathlib.Ch10.gateT * QBDMathlib.Ch10.σX * Matrix.conjTranspose QBDMathlib.Ch10.gateT ≠ z • 1
+'QBDMathlib.Ch10.gate_t_not_clifford' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch10.normalizedT : QBDMathlib.Ch10.LogicalMatrix
+QBDMathlib.Ch10.htRotation : QBDMathlib.Ch10.LogicalMatrix
+QBDMathlib.Ch10.normalized_t_det : Matrix.det QBDMathlib.Ch10.normalizedT = 1
+'QBDMathlib.Ch10.normalized_t_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch10.ht_rotation_trace : Matrix.trace QBDMathlib.Ch10.htRotation = 1 + QBDMathlib.Ch10.invSqrtTwo
+'QBDMathlib.Ch10.ht_rotation_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch10.ht_trace_not_integral : ¬IsIntegral ℤ (Matrix.trace QBDMathlib.Ch10.htRotation)
+'QBDMathlib.Ch10.ht_trace_not_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch10.ht_rotation_infinite_order (n : ℕ) (hn : 0 < n) : QBDMathlib.Ch10.htRotation ^ n ≠ 1
+'QBDMathlib.Ch10.ht_rotation_infinite_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch10.ht_trace_not_rational_angle (q : ℚ) :
+  Matrix.trace QBDMathlib.Ch10.htRotation ≠ 2 * Complex.cos (↑q * ↑Real.pi)
+'QBDMathlib.Ch10.ht_trace_not_rational_angle' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch10.CNOT : QBDMathlib.Ch10.PointerMatrix
+QBDMathlib.Ch10.gate_s_conjugates_x :
+  QBDMathlib.Ch10.gateS * QBDMathlib.Ch10.σX * Matrix.conjTranspose QBDMathlib.Ch10.gateS = QBDMathlib.Ch10.σY
+'QBDMathlib.Ch10.gate_s_conjugates_x' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch10.gate_s_adjoint : Matrix.conjTranspose QBDMathlib.Ch10.gateS = QBDMathlib.Ch10.gateS ^ 3
+'QBDMathlib.Ch10.gate_s_adjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch10.cz_projector_blocks :
+  QBDMathlib.Ch10.CZ =
+    Matrix.kroneckerMap (fun x1 x2 => x1 * x2) QBDMathlib.Ch10.P₀ 1 +
+      Matrix.kroneckerMap (fun x1 x2 => x1 * x2) QBDMathlib.Ch10.P₁ QBDMathlib.Ch10.σZ
+'QBDMathlib.Ch10.cz_projector_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch10.controlled_z_to_cnot :
+  Matrix.kroneckerMap (fun x1 x2 => x1 * x2) 1 QBDMathlib.Ch10.hadamard * QBDMathlib.Ch10.CZ *
+      Matrix.kroneckerMap (fun x1 x2 => x1 * x2) 1 QBDMathlib.Ch10.hadamard =
+    QBDMathlib.Ch10.CNOT
+'QBDMathlib.Ch10.controlled_z_to_cnot' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch10.cnotTarget (a b : Fin 2) : Fin 2
+QBDMathlib.Ch10.cnot_basis (a b : Fin 2) :
+  Matrix.mulVec QBDMathlib.Ch10.CNOT (QBDMathlib.Ch10.twoBasis a b) =
+    QBDMathlib.Ch10.twoBasis a (QBDMathlib.Ch10.cnotTarget a b)
+'QBDMathlib.Ch10.cnot_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch10.clifford_generation :
+  QBDMathlib.Ch10.gateT ^ 2 = QBDMathlib.Ch10.gateS ∧
+    QBDMathlib.Ch10.gateS ^ 2 = QBDMathlib.Ch10.σZ ∧
+      QBDMathlib.Ch10.hadamard * QBDMathlib.Ch10.σZ * QBDMathlib.Ch10.hadamard = QBDMathlib.Ch10.σX ∧
+        QBDMathlib.Ch10.gateS * QBDMathlib.Ch10.σX * Matrix.conjTranspose QBDMathlib.Ch10.gateS = QBDMathlib.Ch10.σY ∧
+          Matrix.conjTranspose QBDMathlib.Ch10.gateS = QBDMathlib.Ch10.gateS ^ 3 ∧
+            Matrix.kroneckerMap (fun x1 x2 => x1 * x2) 1 QBDMathlib.Ch10.hadamard * QBDMathlib.Ch10.CZ *
+                  Matrix.kroneckerMap (fun x1 x2 => x1 * x2) 1 QBDMathlib.Ch10.hadamard =
+                QBDMathlib.Ch10.CNOT ∧
+              ∀ (a b : Fin 2),
+                Matrix.mulVec QBDMathlib.Ch10.CNOT (QBDMathlib.Ch10.twoBasis a b) =
+                  QBDMathlib.Ch10.twoBasis a (QBDMathlib.Ch10.cnotTarget a b)
+'QBDMathlib.Ch10.clifford_generation' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch10.skExponent : ℝ
+QBDMathlib.Ch10.skRatio (ε₀ ε : ℝ) : ℝ
+QBDMathlib.Ch10.skDepth (ε₀ ε : ℝ) : ℕ
+QBDMathlib.Ch10.sk_refinement (errors : ℕ → ℝ) (lengths : ℕ → ℕ) (nonneg : ∀ (j : ℕ), 0 ≤ errors j)
+  (errorStep : ∀ (j : ℕ), errors (j + 1) ≤ errors j ^ (3 / 2)) (lengthStep : ∀ (j : ℕ), lengths (j + 1) ≤ 5 * lengths j)
+  (k : ℕ) : errors k ≤ errors 0 ^ (3 / 2) ^ k ∧ lengths k ≤ 5 ^ k * lengths 0
+'QBDMathlib.Ch10.sk_refinement' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch10.sk_approximation (ε₀ ε : ℝ) (hε : 0 < ε) (hbelow : ε < ε₀) (hbase : ε₀ < 1) (L₀ : ℕ) :
+  ε₀ ^ (3 / 2) ^ QBDMathlib.Ch10.skDepth ε₀ ε ≤ ε ∧
+    ↑(5 ^ QBDMathlib.Ch10.skDepth ε₀ ε * L₀) ≤ 5 * ↑L₀ * QBDMathlib.Ch10.skRatio ε₀ ε ^ QBDMathlib.Ch10.skExponent
+'QBDMathlib.Ch10.sk_approximation' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch10.sk_exponent_enclosure : 3.96 < QBDMathlib.Ch10.skExponent ∧ QBDMathlib.Ch10.skExponent < 3.98
+'QBDMathlib.Ch10.sk_exponent_enclosure' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch10.solovay_kitaev_bound (errors : ℕ → ℝ) (lengths : ℕ → ℕ) (nonneg : ∀ (j : ℕ), 0 ≤ errors j)
+  (errorStep : ∀ (j : ℕ), errors (j + 1) ≤ errors j ^ (3 / 2)) (lengthStep : ∀ (j : ℕ), lengths (j + 1) ≤ 5 * lengths j)
+  (ε : ℝ) (hε : 0 < ε) (hbelow : ε < errors 0) (hbase : errors 0 < 1) :
+  errors (QBDMathlib.Ch10.skDepth (errors 0) ε) ≤ ε ∧
+    ↑(lengths (QBDMathlib.Ch10.skDepth (errors 0) ε)) ≤
+      5 * ↑(lengths 0) * QBDMathlib.Ch10.skRatio (errors 0) ε ^ QBDMathlib.Ch10.skExponent
+'QBDMathlib.Ch10.solovay_kitaev_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch10.pauliX_hermitian : Matrix.conjTranspose QBDMathlib.Ch10.σX = QBDMathlib.Ch10.σX
+'QBDMathlib.Ch10.pauliX_hermitian' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch10.pauliX_square : QBDMathlib.Ch10.σX * QBDMathlib.Ch10.σX = 1
+'QBDMathlib.Ch10.pauliX_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch10.pauliX_unitary : Matrix.conjTranspose QBDMathlib.Ch10.σX * QBDMathlib.Ch10.σX = 1
+'QBDMathlib.Ch10.pauliX_unitary' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch10.pauliX_swaps_basis :
+  Matrix.mulVec QBDMathlib.Ch10.σX QBDMathlib.Ch10.ket0 = QBDMathlib.Ch10.ket1 ∧
+    Matrix.mulVec QBDMathlib.Ch10.σX QBDMathlib.Ch10.ket1 = QBDMathlib.Ch10.ket0
+'QBDMathlib.Ch10.pauliX_swaps_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch10.logical_x_gate.{u_1} {N : Type u_1} [Fintype N] [DecidableEq N] (W : Matrix N (Fin 2) ℂ)
+  (hW : W.conjTranspose * W = 1) (total charge : Matrix N N ℂ) (hw : total * W = -3 • W) (hq : charge * W = -1 • W) :
+  QBDMathlib.Ch10.encodedControl W QBDMathlib.Ch10.σX * W = W * QBDMathlib.Ch10.σX ∧
+    (1 - W * W.conjTranspose) * (QBDMathlib.Ch10.encodedControl W QBDMathlib.Ch10.σX * W) = 0 ∧
+      total * (QBDMathlib.Ch10.encodedControl W QBDMathlib.Ch10.σX * W) =
+          -3 • (QBDMathlib.Ch10.encodedControl W QBDMathlib.Ch10.σX * W) ∧
+        charge * (QBDMathlib.Ch10.encodedControl W QBDMathlib.Ch10.σX * W) =
+            -1 • (QBDMathlib.Ch10.encodedControl W QBDMathlib.Ch10.σX * W) ∧
+          QBD.Ch10.applyShuffles [QBD.Ch10.logicalShuffle] QBD.Ch10.wZero = QBD.Ch10.wOne ∧
+            ∀ (path : List QBD.Ch10.WritheShuffle),
+              QBD.Ch10.totalWrithe (QBD.Ch10.applyShuffles path QBD.Ch10.wZero) = -3 ∧
+                QBD.Ch10.electricCharge (QBD.Ch10.applyShuffles path QBD.Ch10.wZero) = -1
+'QBDMathlib.Ch10.logical_x_gate' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch10.logical_z_gate.{u_1, u_2} {G : Type u_1} {K : Type u_2} [Fintype G] [Fintype K] [DecidableEq K]
+  (ρ : G → QBDMathlib.Ch10.LogicalMatrix) (B : G → Matrix K K ℂ) (P : QBDMathlib.Ch10.LogicalMatrix)
+  (singlet : ∀ (a : G), ρ a * P = 0) (t : ℝ) (k : ℤ) :
+  NormedSpace.exp ((-Complex.I * ↑t) • QBDMathlib.Ch10.probeHamiltonian ρ B) *
+        Matrix.kroneckerMap (fun x1 x2 => x1 * x2) P 1 =
+      Matrix.kroneckerMap (fun x1 x2 => x1 * x2) P 1 ∧
+    QBDMathlib.Ch10.colorHolonomy (Real.pi + 2 * Real.pi * ↑k) = QBDMathlib.Ch10.σZ ∧
+      Matrix.conjTranspose (QBDMathlib.Ch10.colorHolonomy (Real.pi + 2 * Real.pi * ↑k)) *
+          QBDMathlib.Ch10.colorHolonomy (Real.pi + 2 * Real.pi * ↑k) =
+        1
+'QBDMathlib.Ch10.logical_z_gate' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch10.invSqrtTwo : ℂ
+QBDMathlib.Ch10.invSqrtTwo_square : QBDMathlib.Ch10.invSqrtTwo ^ 2 = 1 / 2
+'QBDMathlib.Ch10.invSqrtTwo_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch10.hadamard : QBDMathlib.Ch10.LogicalMatrix
+QBDMathlib.Ch10.ketPlus : Fin 2 → ℂ
+QBDMathlib.Ch10.hadamard_hermitian : Matrix.conjTranspose QBDMathlib.Ch10.hadamard = QBDMathlib.Ch10.hadamard
+'QBDMathlib.Ch10.hadamard_hermitian' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch10.hadamard_square : QBDMathlib.Ch10.hadamard * QBDMathlib.Ch10.hadamard = 1
+'QBDMathlib.Ch10.hadamard_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch10.hadamard_basis :
+  Matrix.mulVec QBDMathlib.Ch10.hadamard QBDMathlib.Ch10.ket0 = QBDMathlib.Ch10.ketPlus ∧
+    Matrix.mulVec QBDMathlib.Ch10.hadamard QBDMathlib.Ch10.ket1 =
+      QBDMathlib.Ch10.invSqrtTwo • (QBDMathlib.Ch10.ket0 - QBDMathlib.Ch10.ket1)
+'QBDMathlib.Ch10.hadamard_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch10.hadamard_conjugates_x :
+  QBDMathlib.Ch10.hadamard * QBDMathlib.Ch10.σX * QBDMathlib.Ch10.hadamard = QBDMathlib.Ch10.σZ
+'QBDMathlib.Ch10.hadamard_conjugates_x' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch10.hadamard_conjugates_z :
+  QBDMathlib.Ch10.hadamard * QBDMathlib.Ch10.σZ * QBDMathlib.Ch10.hadamard = QBDMathlib.Ch10.σX
+'QBDMathlib.Ch10.hadamard_conjugates_z' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch10.hadamard_gate (initial τ : ℝ) (hi : 0 < initial) (ht : 0 < τ) (base coupling : ℝ) :
+  Matrix.conjTranspose QBDMathlib.Ch10.hadamard * QBDMathlib.Ch10.hadamard = 1 ∧
+    (Matrix.mulVec QBDMathlib.Ch10.hadamard QBDMathlib.Ch10.ket0 = QBDMathlib.Ch10.ketPlus ∧
+        Matrix.mulVec QBDMathlib.Ch10.hadamard QBDMathlib.Ch10.ket1 =
+          QBDMathlib.Ch10.invSqrtTwo • (QBDMathlib.Ch10.ket0 - QBDMathlib.Ch10.ket1)) ∧
+      QBDMathlib.Ch10.hadamard * QBDMathlib.Ch10.σX * QBDMathlib.Ch10.hadamard = QBDMathlib.Ch10.σZ ∧
+        QBDMathlib.Ch10.hadamard * QBDMathlib.Ch10.σZ * QBDMathlib.Ch10.hadamard = QBDMathlib.Ch10.σX ∧
+          StrictAnti (QBDMathlib.Ch10.coolingExcess initial τ) ∧
+            QBDMathlib.Ch10.quadraticWritheEnergy base coupling QBD.Ch10.wZero 0 =
+              QBDMathlib.Ch10.quadraticWritheEnergy base coupling QBD.Ch10.wOne 2
+'QBDMathlib.Ch10.hadamard_gate' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch10.hadamard_thermal_conditions (initial τ rate barrier base coupling β : ℝ) (hi : 0 < initial) (ht : 0 < τ)
+  (hr : 0 < rate) (hb : 0 < barrier) :
+  StrictAnti (QBDMathlib.Ch10.coolingExcess initial τ) ∧
+    Filter.Tendsto (QBDMathlib.Ch10.coolingExcess initial τ) Filter.atTop (nhds 0) ∧
+      StrictAntiOn (QBDMathlib.Ch10.coherenceTime rate barrier) (Set.Ioi 0) ∧
+        QBDMathlib.Ch10.gibbsPair β (QBDMathlib.Ch10.quadraticWritheEnergy base coupling QBD.Ch10.wZero 0)
+              (QBDMathlib.Ch10.quadraticWritheEnergy base coupling QBD.Ch10.wOne 2) =
+            1 / 2 ∧
+          QBDMathlib.Ch10.gibbsPair β (QBDMathlib.Ch10.quadraticWritheEnergy base coupling QBD.Ch10.wOne 2)
+              (QBDMathlib.Ch10.quadraticWritheEnergy base coupling QBD.Ch10.wZero 0) =
+            1 / 2
+'QBDMathlib.Ch10.hadamard_thermal_conditions' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch10.cz_diagonal : QBDMathlib.Ch10.CZ = Matrix.diagonal fun p => if p.1 = 1 ∧ p.2 = 1 then -1 else 1
+'QBDMathlib.Ch10.cz_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch10.cz_hermitian : Matrix.conjTranspose QBDMathlib.Ch10.CZ = QBDMathlib.Ch10.CZ
+'QBDMathlib.Ch10.cz_hermitian' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch10.cz_square : QBDMathlib.Ch10.CZ * QBDMathlib.Ch10.CZ = 1
+'QBDMathlib.Ch10.cz_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch10.cz_unitary : Matrix.conjTranspose QBDMathlib.Ch10.CZ * QBDMathlib.Ch10.CZ = 1
+'QBDMathlib.Ch10.cz_unitary' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch10.twoBasis (a b : Fin 2) : QBDMathlib.Ch10.PointerIndex → ℂ
+QBDMathlib.Ch10.cz_basis (a b : Fin 2) :
+  Matrix.mulVec QBDMathlib.Ch10.CZ (QBDMathlib.Ch10.twoBasis a b) = (-1) ^ (↑a * ↑b) • QBDMathlib.Ch10.twoBasis a b
+'QBDMathlib.Ch10.cz_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch10.cz_plus_entries (p : QBDMathlib.Ch10.PointerIndex) :
+  Matrix.mulVec QBDMathlib.Ch10.CZ (QBDMathlib.Ch10.tensorKet QBDMathlib.Ch10.ketPlus QBDMathlib.Ch10.ketPlus) p =
+    if p.1 = 1 ∧ p.2 = 1 then -1 / 2 else 1 / 2
+'QBDMathlib.Ch10.cz_plus_entries' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch10.cz_entangles :
+  ¬∃ u v,
+      Matrix.mulVec QBDMathlib.Ch10.CZ (QBDMathlib.Ch10.tensorKet QBDMathlib.Ch10.ketPlus QBDMathlib.Ch10.ketPlus) =
+        QBDMathlib.Ch10.tensorKet u v
+'QBDMathlib.Ch10.cz_entangles' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch10.controlled_z_gate (J t : ℝ) (h : J * t = Real.pi) :
+  NormedSpace.exp ((-Complex.I * (↑J * ↑t)) • QBDMathlib.Ch10.P₁₁) = QBDMathlib.Ch10.CZ ∧
+    Matrix.conjTranspose QBDMathlib.Ch10.CZ = QBDMathlib.Ch10.CZ ∧
+      Matrix.conjTranspose QBDMathlib.Ch10.CZ * QBDMathlib.Ch10.CZ = 1 ∧
+        QBDMathlib.Ch10.CZ * QBDMathlib.Ch10.CZ = 1 ∧
+          (∀ (a b : Fin 2),
+              Matrix.mulVec QBDMathlib.Ch10.CZ (QBDMathlib.Ch10.twoBasis a b) =
+                (-1) ^ (↑a * ↑b) • QBDMathlib.Ch10.twoBasis a b) ∧
+            (¬∃ u v,
+                  Matrix.mulVec QBDMathlib.Ch10.CZ
+                      (QBDMathlib.Ch10.tensorKet QBDMathlib.Ch10.ketPlus QBDMathlib.Ch10.ketPlus) =
+                    QBDMathlib.Ch10.tensorKet u v) ∧
+              star (QBDMathlib.Ch10.syndromePointer 1 (Real.pi / 4)) ⬝ᵥ
+                  QBDMathlib.Ch10.syndromePointer (-1) (Real.pi / 4) =
+                0
+'QBDMathlib.Ch10.controlled_z_gate' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch10.t_gate :
+  (∀ (a b c d : QBD.Ch10.Ribbon.Word),
+      QBD.Ch10.Ribbon.comp (QBD.Ch10.Ribbon.associator (a ++ b) c d) (QBD.Ch10.Ribbon.associator a b (c ++ d)) =
+        QBD.Ch10.Ribbon.comp
+          (QBD.Ch10.Ribbon.comp (QBD.Ch10.Ribbon.tensor (QBD.Ch10.Ribbon.associator a b c) (QBD.Ch10.Ribbon.id d))
+            (QBD.Ch10.Ribbon.associator a (b ++ c) d))
+          (QBD.Ch10.Ribbon.tensor (QBD.Ch10.Ribbon.id a) (QBD.Ch10.Ribbon.associator b c d))) ∧
+    (∀ (a b : QBD.Ch10.Ribbon.Word),
+        QBD.Ch10.Ribbon.comp (QBD.Ch10.Ribbon.braid a b) (QBD.Ch10.Ribbon.inverseBraid a b) =
+          QBD.Ch10.Ribbon.id (a ++ b)) ∧
+      (∀ (a : QBD.Ch10.Ribbon.Word),
+          QBD.Ch10.Ribbon.twist (QBD.Ch10.Ribbon.dualWord a) =
+            QBD.Ch10.Ribbon.dualEndomorphism (QBD.Ch10.Ribbon.twist a)) ∧
+        (∀ (a b : QBD.Ch10.Ribbon.Word),
+            QBD.Ch10.Ribbon.twist (a ++ b) =
+              QBD.Ch10.Ribbon.comp
+                (QBD.Ch10.Ribbon.comp (QBD.Ch10.Ribbon.tensor (QBD.Ch10.Ribbon.twist a) (QBD.Ch10.Ribbon.twist b))
+                  (QBD.Ch10.Ribbon.braid a b))
+                (QBD.Ch10.Ribbon.braid b a)) ∧
+          QBDMathlib.Ch10.gateT = QBDMathlib.Ch10.colorHolonomy (Real.pi / 4) ∧
+            Matrix.conjTranspose QBDMathlib.Ch10.gateT * QBDMathlib.Ch10.gateT = 1 ∧
+              Matrix.mulVec QBDMathlib.Ch10.gateT QBDMathlib.Ch10.ket0 = QBDMathlib.Ch10.ket0 ∧
+                Matrix.mulVec QBDMathlib.Ch10.gateT QBDMathlib.Ch10.ket1 =
+                    Complex.exp (↑(Real.pi / 4) * Complex.I) • QBDMathlib.Ch10.ket1 ∧
+                  (∀ (z : ℂ),
+                      QBDMathlib.Ch10.gateT * QBDMathlib.Ch10.σX * Matrix.conjTranspose QBDMathlib.Ch10.gateT ≠
+                          z • QBDMathlib.Ch10.σX ∧
+                        QBDMathlib.Ch10.gateT * QBDMathlib.Ch10.σX * Matrix.conjTranspose QBDMathlib.Ch10.gateT ≠
+                            z • QBDMathlib.Ch10.σY ∧
+                          QBDMathlib.Ch10.gateT * QBDMathlib.Ch10.σX * Matrix.conjTranspose QBDMathlib.Ch10.gateT ≠
+                              z • QBDMathlib.Ch10.σZ ∧
+                            QBDMathlib.Ch10.gateT * QBDMathlib.Ch10.σX * Matrix.conjTranspose QBDMathlib.Ch10.gateT ≠
+                              z • 1) ∧
+                    ∀ (n : ℕ), 0 < n → QBDMathlib.Ch10.htRotation ^ n ≠ 1
+'QBDMathlib.Ch10.t_gate' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch10.dense_addressed_gate_closure.{u_1, u_2, u_3} {Local : Type u_1} {Register : Type u_2} {Site : Type u_3}
+  [Group Local] [TopologicalSpace Local] [Group Register] [TopologicalSpace Register] [IsTopologicalGroup Register]
+  (admitted : Set Local) (entanglers : Set Register) (address : Site → Local →* Register)
+  (continuousAddress : ∀ (i : Site), Continuous ⇑(address i)) (localDense : Dense ↑(Subgroup.closure admitted))
+  (registerGenerates : Subgroup.closure ({u | ∃ i g, u = (address i) g} ∪ entanglers) = ⊤) :
+  (Subgroup.closure ({u | ∃ i, ∃ g ∈ admitted, u = (address i) g} ∪ entanglers)).topologicalClosure = ⊤
+'QBDMathlib.Ch10.dense_addressed_gate_closure' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch10.group_closure_and_compilation (errors : ℕ → ℝ) (lengths : ℕ → ℕ) (nonneg : ∀ (j : ℕ), 0 ≤ errors j)
+  (errorStep : ∀ (j : ℕ), errors (j + 1) ≤ errors j ^ (3 / 2)) (lengthStep : ∀ (j : ℕ), lengths (j + 1) ≤ 5 * lengths j)
+  (ε : ℝ) (hε : 0 < ε) (hbelow : ε < errors 0) (hbase : errors 0 < 1) :
+  QBDMathlib.Ch10.hadamard * QBDMathlib.Ch10.hadamard = 1 ∧
+    QBDMathlib.Ch10.CZ * QBDMathlib.Ch10.CZ = 1 ∧
+      QBDMathlib.Ch10.gateT ^ 8 = 1 ∧
+        QBDMathlib.Ch10.gateT ^ 2 = QBDMathlib.Ch10.gateS ∧
+          Matrix.kroneckerMap (fun x1 x2 => x1 * x2) 1 QBDMathlib.Ch10.hadamard * QBDMathlib.Ch10.CZ *
+                Matrix.kroneckerMap (fun x1 x2 => x1 * x2) 1 QBDMathlib.Ch10.hadamard =
+              QBDMathlib.Ch10.CNOT ∧
+            (∀ (n : ℕ), 0 < n → QBDMathlib.Ch10.htRotation ^ n ≠ 1) ∧
+              errors (QBDMathlib.Ch10.skDepth (errors 0) ε) ≤ ε ∧
+                ↑(lengths (QBDMathlib.Ch10.skDepth (errors 0) ε)) ≤
+                    5 * ↑(lengths 0) * QBDMathlib.Ch10.skRatio (errors 0) ε ^ QBDMathlib.Ch10.skExponent ∧
+                  3.96 < QBDMathlib.Ch10.skExponent ∧ QBDMathlib.Ch10.skExponent < 3.98
+'QBDMathlib.Ch10.group_closure_and_compilation' depends on axioms: [propext, Classical.choice, Quot.sound]

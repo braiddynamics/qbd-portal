@@ -1,0 +1,234 @@
+module
+
+public import QBD.Ch10.L10_2_5_RibbonIntegrityCommutation
+public import QBD.Ch10.L10_2_6_FrayingDetection
+public import QBD.Ch10.L10_2_7_VertexCommutation
+public import QBD.Ch10.L10_2_8_PhaseErrorDetection
+
+@[expose] public section
+
+namespace QBD.Ch10
+
+def pauliAdd (a b : PauliOp n) : PauliOp n :=
+  (fun e => Bool.xor (a.1 e) (b.1 e), fun e => Bool.xor (a.2 e) (b.2 e))
+
+def pauliIdentity : PauliOp n := pureX (fun _ => false)
+
+theorem parityOn_xor (p q : α → Bool) (es : List α) :
+    parityOn (fun e => Bool.xor (p e) (q e)) es =
+      Bool.xor (parityOn p es) (parityOn q es) := by
+  induction es with
+  | nil => rfl
+  | cons e es ih =>
+    simp only [parityOn, ih]
+    cases p e <;> cases q e <;> cases parityOn p es <;> cases parityOn q es <;> decide
+
+theorem symplectic_add_right (a b c : PauliOp n) :
+    symplecticInner a (pauliAdd b c) =
+      Bool.xor (symplecticInner a b) (symplecticInner a c) := by
+  unfold symplecticInner
+  rw [← parityOn_xor]
+  congr 1
+  funext e
+  change Bool.xor (a.1 e && Bool.xor (b.2 e) (c.2 e))
+    (a.2 e && Bool.xor (b.1 e) (c.1 e)) = _
+  cases a.1 e <;> cases a.2 e <;> cases b.1 e <;> cases b.2 e <;>
+    cases c.1 e <;> cases c.2 e <;> decide
+
+/-- Binary supports of products of the registered checks, with phases omitted. -/
+inductive GeneratedChecks (checks : J → PauliOp n) : PauliOp n → Prop
+  | identity : GeneratedChecks checks pauliIdentity
+  | generator (j : J) : GeneratedChecks checks (checks j)
+  | product : GeneratedChecks checks a → GeneratedChecks checks b →
+      GeneratedChecks checks (pauliAdd a b)
+
+private theorem commutes_identity (a : PauliOp n) : pauliCommutes a pauliIdentity := by
+  simp [pauliCommutes, symplecticInner, pauliIdentity, pureX]
+
+theorem generated_checks_commute {checks : J → PauliOp n}
+    (pairwise : ∀ i j, pauliCommutes (checks i) (checks j))
+    {a b : PauliOp n} (ha : GeneratedChecks checks a) (hb : GeneratedChecks checks b) :
+    pauliCommutes a b := by
+  have hgen (i : J) {p : PauliOp n} (hp : GeneratedChecks checks p) :
+      pauliCommutes (checks i) p := by
+    induction hp with
+    | identity => exact commutes_identity _
+    | generator j => exact pairwise i j
+    | product _ _ h₁ h₂ =>
+      unfold pauliCommutes at h₁ h₂ ⊢; simp [symplectic_add_right, h₁, h₂]
+  induction hb with
+  | identity => exact commutes_identity _
+  | generator j =>
+    rw [pauliCommutes, symplectic_symm]
+    exact hgen j ha
+  | product _ _ h₁ h₂ =>
+    unfold pauliCommutes at h₁ h₂ ⊢; simp [symplectic_add_right, h₁, h₂]
+
+
+/-- The real signed Paulis, in the order (-1)^phase X(x) Z(z). -/
+@[ext] structure SignedPauli (n : Nat) where
+  support : PauliOp n
+  phase : Bool
+
+def crossingPhase (a b : PauliOp n) : Bool :=
+  parityOn (fun e => a.2 e && b.1 e) (List.finRange n)
+
+def SignedPauli.mul (a b : SignedPauli n) : SignedPauli n :=
+  ⟨pauliAdd a.support b.support, Bool.xor (Bool.xor a.phase b.phase)
+    (crossingPhase a.support b.support)⟩
+
+def SignedPauli.one : SignedPauli n := ⟨pauliIdentity, false⟩
+
+def SignedPauli.inv (a : SignedPauli n) : SignedPauli n :=
+  ⟨a.support, Bool.xor a.phase (crossingPhase a.support a.support)⟩
+
+private theorem pauliAdd_assoc (a b c : PauliOp n) :
+    pauliAdd (pauliAdd a b) c = pauliAdd a (pauliAdd b c) := by
+  apply Prod.ext <;> funext e <;> exact Bool.xor_assoc _ _ _
+
+private theorem pauliAdd_comm (a b : PauliOp n) : pauliAdd a b = pauliAdd b a := by
+  apply Prod.ext <;> funext e <;> exact Bool.xor_comm _ _
+
+private theorem crossing_add_left (a b c : PauliOp n) :
+    crossingPhase (pauliAdd a b) c = Bool.xor (crossingPhase a c) (crossingPhase b c) := by
+  unfold crossingPhase
+  rw [← parityOn_xor]
+  congr 1
+  funext e
+  change (Bool.xor (a.2 e) (b.2 e) && c.1 e) = _
+  cases a.2 e <;> cases b.2 e <;> cases c.1 e <;> decide
+
+private theorem crossing_add_right (a b c : PauliOp n) :
+    crossingPhase a (pauliAdd b c) = Bool.xor (crossingPhase a b) (crossingPhase a c) := by
+  unfold crossingPhase
+  rw [← parityOn_xor]
+  congr 1
+  funext e
+  change (a.2 e && Bool.xor (b.1 e) (c.1 e)) = _
+  cases a.2 e <;> cases b.1 e <;> cases c.1 e <;> decide
+
+theorem SignedPauli.mul_assoc (a b c : SignedPauli n) :
+    (a.mul b).mul c = a.mul (b.mul c) := by
+  apply SignedPauli.ext
+  · exact pauliAdd_assoc _ _ _
+  · simp only [SignedPauli.mul, crossing_add_left, crossing_add_right]
+    simp only [Bool.xor_assoc, Bool.xor_left_comm, Bool.xor_comm]
+
+theorem SignedPauli.one_mul (a : SignedPauli n) : one.mul a = a := by
+  apply SignedPauli.ext
+  · apply Prod.ext <;> funext e <;> simp [one, mul, pauliAdd, pauliIdentity, pureX]
+  · simp [one, mul, crossingPhase, pauliIdentity, pureX]
+
+theorem SignedPauli.mul_one (a : SignedPauli n) : a.mul one = a := by
+  apply SignedPauli.ext
+  · apply Prod.ext <;> funext e <;> simp [one, mul, pauliAdd, pauliIdentity, pureX]
+  · simp [one, mul, crossingPhase, pauliIdentity, pureX]
+
+theorem SignedPauli.inv_mul (a : SignedPauli n) : a.inv.mul a = one := by
+  apply SignedPauli.ext
+  · apply Prod.ext <;> funext e <;> simp [inv, one, mul, pauliAdd, pauliIdentity, pureX]
+  · change Bool.xor (Bool.xor (Bool.xor a.phase (crossingPhase a.support a.support)) a.phase)
+      (crossingPhase a.support a.support) = false
+    cases a.phase <;> cases crossingPhase a.support a.support <;> decide
+
+theorem SignedPauli.mul_inv (a : SignedPauli n) : a.mul a.inv = one := by
+  apply SignedPauli.ext
+  · apply Prod.ext <;> funext e <;> simp [inv, one, mul, pauliAdd, pauliIdentity, pureX]
+  · change Bool.xor (Bool.xor a.phase (Bool.xor a.phase (crossingPhase a.support a.support)))
+      (crossingPhase a.support a.support) = false
+    cases a.phase <;> cases crossingPhase a.support a.support <;> decide
+
+theorem SignedPauli.mul_comm_of_symplectic (a b : SignedPauli n)
+    (h : pauliCommutes a.support b.support) : a.mul b = b.mul a := by
+  have hs : symplecticInner a.support b.support =
+      Bool.xor (crossingPhase b.support a.support) (crossingPhase a.support b.support) := by
+    simp only [symplecticInner, crossingPhase, ← parityOn_xor, Bool.and_comm]
+  have heq : crossingPhase b.support a.support = crossingPhase a.support b.support := by
+    simpa [pauliCommutes, hs] using h
+  apply SignedPauli.ext
+  · exact pauliAdd_comm _ _
+  · change Bool.xor (Bool.xor a.phase b.phase) (crossingPhase a.support b.support) =
+      Bool.xor (Bool.xor b.phase a.phase) (crossingPhase b.support a.support)
+    rw [heq, Bool.xor_comm a.phase b.phase]
+
+/-- The subgroup generated by checks carrying their registered signs. -/
+inductive GeneratedSignedChecks (checks : J → SignedPauli n) : SignedPauli n → Prop
+  | identity : GeneratedSignedChecks checks SignedPauli.one
+  | generator (j : J) : GeneratedSignedChecks checks (checks j)
+  | product : GeneratedSignedChecks checks a → GeneratedSignedChecks checks b →
+      GeneratedSignedChecks checks (a.mul b)
+  | inverse : GeneratedSignedChecks checks a → GeneratedSignedChecks checks a.inv
+
+theorem generated_signed_checks_abelian {checks : J → SignedPauli n}
+    (pairwise : ∀ i j, pauliCommutes (checks i).support (checks j).support)
+    {a b : SignedPauli n} (ha : GeneratedSignedChecks checks a)
+    (hb : GeneratedSignedChecks checks b) : a.mul b = b.mul a := by
+  have forget {p : SignedPauli n} (hp : GeneratedSignedChecks checks p) :
+      GeneratedChecks (fun j => (checks j).support) p.support := by
+    induction hp with
+    | identity => exact GeneratedChecks.identity
+    | generator j => exact GeneratedChecks.generator j
+    | product _ _ ha hb => exact GeneratedChecks.product ha hb
+    | inverse _ h => exact h
+  exact SignedPauli.mul_comm_of_symplectic a b
+    (generated_checks_commute pairwise (forget ha) (forget hb))
+/-- Z cycles, Z ribbon plaquettes, and X vertex stars in a single check family. -/
+def braidChecks [DecidableEq V] (G : SimpleGraph V n) (H : CycleIncidence m n)
+    (plaquette : R → RibbonPlaquette G) : (Fin m ⊕ R) ⊕ V → PauliOp n
+  | .inl (.inl i) => pureZ (H i)
+  | .inl (.inr p) => pureZ (plaquette p).edges
+  | .inr v => G.vertexCheck v
+
+theorem braid_checks_pairwise [DecidableEq V] (G : SimpleGraph V n)
+    (H : CycleIncidence m n) (plaquette : R → RibbonPlaquette G)
+    (even : ∀ i v, overlapSize (H i) (G.star v) % 2 = 0) :
+    ∀ i j, pauliCommutes (braidChecks G H plaquette i) (braidChecks G H plaquette j) := by
+  have mixed (i : Fin m ⊕ R) (v : V) :
+      pauliCommutes (braidChecks G H plaquette (.inl i)) (G.vertexCheck v) := by
+    cases i with
+    | inl i => exact (geometric_vertex_commutes_iff _ _).2 (even i v)
+    | inr p => exact (ribbon_commutes (plaquette p) (fun _ => false) v).2
+  intro i j
+  rcases i with i | u <;> rcases j with j | v
+  · cases i <;> cases j <;> exact geometric_commute _ _
+  · exact mixed i v
+  · rw [pauliCommutes, symplectic_symm]
+    exact mixed j u
+  · exact vertex_commute G u v
+
+def BraidCodeConsistent [DecidableEq V] (G : SimpleGraph V n)
+    (H : CycleIncidence m n) (plaquette : Fin (k + 1) → RibbonPlaquette G)
+    (S : RibbonStrip k n)
+    : Prop :=
+    (∀ (sign : (Fin m ⊕ Fin (k + 1)) ⊕ V → Bool) a b,
+      GeneratedSignedChecks (fun j => ⟨braidChecks G H plaquette j, sign j⟩) a →
+      GeneratedSignedChecks (fun j => ⟨braidChecks G H plaquette j, sign j⟩) b →
+      a.mul b = b.mul a) ∧
+    (∀ a b, GeneratedChecks (braidChecks G H plaquette) a →
+      GeneratedChecks (braidChecks G H plaquette) b → pauliCommutes a b) ∧
+    (∀ e, bitSyndrome H e ≠ fun _ => false) ∧
+    (∀ e f, e ≠ f → bitSyndrome H e ≠ bitSyndrome H f) ∧
+    (∀ i j, symplecticInner (pureZ (plaquette j).edges) (singleX (S.rung i)) = true ↔
+      j = i.castSucc ∨ j = i.succ) ∧
+    (∀ i j, rungSyndrome S i = rungSyndrome S j → i = j) ∧
+    (∀ e v, phaseSyndrome G e v = true ↔ v = G.src e ∨ v = G.dst e) ∧
+    (∀ e f, phaseSyndrome G e = phaseSyndrome G f → e = f)
+
+theorem braid_code_consistency [DecidableEq V] (G : SimpleGraph V n)
+    (H : CycleIncidence m n) (plaquette : Fin (k + 1) → RibbonPlaquette G)
+    (S : RibbonStrip k n) (stripChecks : ∀ j, S.incidence j = (plaquette j).edges)
+    (even : ∀ i v, overlapSize (H i) (G.star v) % 2 = 0)
+    (nonzero : ∀ e, (fun j => H j e) ≠ fun _ => false)
+    (distinct : ∀ e f, e ≠ f → (fun j => H j e) ≠ (fun j => H j f)) :
+    BraidCodeConsistent G H plaquette S := by
+  have compatible := braid_checks_pairwise G H plaquette even
+  refine ⟨fun _ _ _ => generated_signed_checks_abelian compatible,
+    fun _ _ => generated_checks_commute compatible,
+    (bit_flips_detectable_iff H).2 nonzero, (bit_flips_distinguishable_iff H).2 distinct,
+    ?_, fun _ _ => rung_syndrome_injective S, phase_syndrome_endpoints G,
+    fun _ _ => phase_syndrome_injective G⟩
+  intro i j
+  rw [← stripChecks]
+  exact rung_syndrome_pair S i j
+
+end QBD.Ch10

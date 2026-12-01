@@ -1,0 +1,210 @@
+QBD.Ch10.WritheTriple : Type
+QBD.Ch10.wZero : QBD.Ch10.WritheTriple
+QBD.Ch10.wOne : QBD.Ch10.WritheTriple
+QBD.Ch10.totalWrithe (w : QBD.Ch10.WritheTriple) : Int
+QBD.Ch10.electricCharge (w : QBD.Ch10.WritheTriple) : Rat
+QBD.Ch10.writheAt (w : QBD.Ch10.WritheTriple) (i : Fin 3) : Int
+QBD.Ch10.RibbonPerm : Type
+QBD.Ch10.RibbonPerm.act (p : QBD.Ch10.RibbonPerm) (w : QBD.Ch10.WritheTriple) : QBD.Ch10.WritheTriple
+QBD.Ch10.Support (n : Nat) : Type
+QBD.Ch10.PauliOp (n : Nat) : Type
+QBD.Ch10.CycleIncidence (m n : Nat) : Type
+QBD.Ch10.pureX {n : Nat} (x : QBD.Ch10.Support n) : QBD.Ch10.PauliOp n
+QBD.Ch10.pureZ {n : Nat} (z : QBD.Ch10.Support n) : QBD.Ch10.PauliOp n
+QBD.Ch10.single {n : Nat} (e : Fin n) : QBD.Ch10.Support n
+QBD.Ch10.singleX {n : Nat} (e : Fin n) : QBD.Ch10.PauliOp n
+QBD.Ch10.singleZ {n : Nat} (e : Fin n) : QBD.Ch10.PauliOp n
+QBD.Ch10.singleY {n : Nat} (e : Fin n) : QBD.Ch10.PauliOp n
+QBD.Ch10.pauliWeight {n : Nat} (a : QBD.Ch10.PauliOp n) : Nat
+QBD.Ch10.parityOn.{u_1} {α : Type u_1} (p : α → Bool) : List α → Bool
+QBD.Ch10.symplecticInner {n : Nat} (a b : QBD.Ch10.PauliOp n) : Bool
+QBD.Ch10.pauliCommutes {n : Nat} (a b : QBD.Ch10.PauliOp n) : Prop
+QBD.Ch10.overlapSize {n : Nat} (a b : QBD.Ch10.Support n) : Nat
+QBD.Ch10.SimpleGraph (V : Type) (n : Nat) : Type
+QBD.Ch10.SimpleGraph.Adj {V : Type} {n : Nat} (G : QBD.Ch10.SimpleGraph V n) (u v : V) : Prop
+QBD.Ch10.SimpleGraph.adj_irrefl {V : Type} {n : Nat} (G : QBD.Ch10.SimpleGraph V n) (v : V) : ¬G.Adj v v
+'QBD.Ch10.SimpleGraph.adj_irrefl' does not depend on any axioms
+QBD.Ch10.SimpleGraph.adj_symm {V : Type} {n : Nat} {u v : V} (G : QBD.Ch10.SimpleGraph V n) : G.Adj u v → G.Adj v u
+'QBD.Ch10.SimpleGraph.adj_symm' does not depend on any axioms
+QBD.Ch10.SimpleGraph.star {V : Type} {n : Nat} [DecidableEq V] (G : QBD.Ch10.SimpleGraph V n) (v : V) :
+  QBD.Ch10.Support n
+QBD.Ch10.SimpleGraph.vertexCheck {V : Type} {n : Nat} [DecidableEq V] (G : QBD.Ch10.SimpleGraph V n) (v : V) :
+  QBD.Ch10.PauliOp n
+QBD.Ch10.RibbonPlaquette {V : Type} {n : Nat} [DecidableEq V] (G : QBD.Ch10.SimpleGraph V n) : Type
+QBD.Ch10.RibbonStrip (k n : Nat) : Type
+QBD.Ch10.logical_labels :
+  QBD.Ch10.wZero = (-1, -1, -1) ∧
+    QBD.Ch10.wOne = (-2, -1, 0) ∧
+      QBD.Ch10.totalWrithe QBD.Ch10.wZero = -3 ∧
+        QBD.Ch10.totalWrithe QBD.Ch10.wOne = -3 ∧
+          QBD.Ch10.electricCharge QBD.Ch10.wZero = -1 ∧ QBD.Ch10.electricCharge QBD.Ch10.wOne = -1
+'QBD.Ch10.logical_labels' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBD.Ch10.wZero_invariant (p : QBD.Ch10.RibbonPerm) : p.act QBD.Ch10.wZero = QBD.Ch10.wZero
+'QBD.Ch10.wZero_invariant' depends on axioms: [propext]
+QBD.Ch10.wOne_not_invariant : ∃ p, p.act QBD.Ch10.wOne ≠ QBD.Ch10.wOne
+'QBD.Ch10.wOne_not_invariant' depends on axioms: [propext, Quot.sound]
+QBD.Ch10.distinct_permutation_orbits (p q : QBD.Ch10.RibbonPerm) : p.act QBD.Ch10.wZero ≠ q.act QBD.Ch10.wOne
+'QBD.Ch10.distinct_permutation_orbits' depends on axioms: [propext, Quot.sound]
+QBD.Ch10.no_ribbon_permutation_maps_logical_zero_to_one (p : QBD.Ch10.RibbonPerm) : p.act QBD.Ch10.wZero ≠ QBD.Ch10.wOne
+'QBD.Ch10.no_ribbon_permutation_maps_logical_zero_to_one' depends on axioms: [propext, Quot.sound]
+QBD.Ch10.logical_sectors_orthogonal {State Scalar : Type} (inner : State → State → Scalar) (zero : Scalar)
+  (label : State → QBD.Ch10.WritheTriple)
+  (respect : ∀ (u v : State), (∀ (p q : QBD.Ch10.RibbonPerm), p.act (label u) ≠ q.act (label v)) → inner u v = zero)
+  (u v : State) (hu : label u = QBD.Ch10.wZero) (hv : label v = QBD.Ch10.wOne) : inner u v = zero
+'QBD.Ch10.logical_sectors_orthogonal' depends on axioms: [propext, Quot.sound]
+QBD.Ch10.parityOn_false.{u_1} {α : Type u_1} (es : List α) : QBD.Ch10.parityOn (fun x => false) es = false
+'QBD.Ch10.parityOn_false' depends on axioms: [propext]
+QBD.Ch10.parityOn_even_iff.{u_1} {α : Type u_1} (p : α → Bool) (es : List α) :
+  QBD.Ch10.parityOn p es = false ↔ (List.filter p es).length % 2 = 0
+'QBD.Ch10.parityOn_even_iff' depends on axioms: [propext, Quot.sound]
+QBD.Ch10.symplectic_symm {n : Nat} (a b : QBD.Ch10.PauliOp n) :
+  QBD.Ch10.symplecticInner a b = QBD.Ch10.symplecticInner b a
+'QBD.Ch10.symplectic_symm' depends on axioms: [Quot.sound]
+QBD.Ch10.geometric_commute {n : Nat} (c d : QBD.Ch10.Support n) :
+  QBD.Ch10.pauliCommutes (QBD.Ch10.pureZ c) (QBD.Ch10.pureZ d)
+'QBD.Ch10.geometric_commute' depends on axioms: [propext, Quot.sound]
+QBD.Ch10.geometric_vertex_commutes_iff {n : Nat} (c s : QBD.Ch10.Support n) :
+  QBD.Ch10.pauliCommutes (QBD.Ch10.pureZ c) (QBD.Ch10.pureX s) ↔ QBD.Ch10.overlapSize c s % 2 = 0
+'QBD.Ch10.geometric_vertex_commutes_iff' depends on axioms: [propext, Quot.sound]
+QBD.Ch10.parityOn_single {n : Nat} (es : List (Fin n)) (nodup : es.Nodup) (e : Fin n) (s : QBD.Ch10.Support n) :
+  QBD.Ch10.parityOn (fun f => s f && QBD.Ch10.single e f) es = (decide (e ∈ es) && s e)
+'QBD.Ch10.parityOn_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBD.Ch10.singleX_bit {n : Nat} (z : QBD.Ch10.Support n) (e : Fin n) :
+  QBD.Ch10.symplecticInner (QBD.Ch10.pureZ z) (QBD.Ch10.singleX e) = z e
+'QBD.Ch10.singleX_bit' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBD.Ch10.singleZ_bit {n : Nat} (x : QBD.Ch10.Support n) (e : Fin n) :
+  QBD.Ch10.symplecticInner (QBD.Ch10.pureX x) (QBD.Ch10.singleZ e) = x e
+'QBD.Ch10.singleZ_bit' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBD.Ch10.bitSyndrome {m n : Nat} (H : QBD.Ch10.CycleIncidence m n) (e : Fin n) : QBD.Ch10.Support m
+QBD.Ch10.bit_syndrome_column {m n : Nat} (H : QBD.Ch10.CycleIncidence m n) (e : Fin n) :
+  QBD.Ch10.bitSyndrome H e = fun j => H j e
+'QBD.Ch10.bit_syndrome_column' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBD.Ch10.bit_flips_detectable_iff {m n : Nat} (H : QBD.Ch10.CycleIncidence m n) :
+  (∀ (e : Fin n), QBD.Ch10.bitSyndrome H e ≠ fun x => false) ↔ ∀ (e : Fin n), (fun j => H j e) ≠ fun x => false
+'QBD.Ch10.bit_flips_detectable_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBD.Ch10.bit_flips_distinguishable_iff {m n : Nat} (H : QBD.Ch10.CycleIncidence m n) :
+  (∀ (e f : Fin n), e ≠ f → QBD.Ch10.bitSyndrome H e ≠ QBD.Ch10.bitSyndrome H f) ↔
+    ∀ (e f : Fin n), e ≠ f → (fun j => H j e) ≠ fun j => H j f
+'QBD.Ch10.bit_flips_distinguishable_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBD.Ch10.ribbon_star_even {V : Type} {n : Nat} [DecidableEq V] {G : QBD.Ch10.SimpleGraph V n}
+  (p : QBD.Ch10.RibbonPlaquette G) (v : V) : QBD.Ch10.overlapSize p.edges (G.star v) % 2 = 0
+'QBD.Ch10.ribbon_star_even' depends on axioms: [propext]
+QBD.Ch10.ribbon_commutes {V : Type} {n : Nat} [DecidableEq V] {G : QBD.Ch10.SimpleGraph V n}
+  (p : QBD.Ch10.RibbonPlaquette G) (c : QBD.Ch10.Support n) (v : V) :
+  QBD.Ch10.pauliCommutes (QBD.Ch10.pureZ p.edges) (QBD.Ch10.pureZ c) ∧
+    QBD.Ch10.pauliCommutes (QBD.Ch10.pureZ p.edges) (G.vertexCheck v)
+'QBD.Ch10.ribbon_commutes' depends on axioms: [propext, Quot.sound]
+QBD.Ch10.rungSyndrome {k n : Nat} (S : QBD.Ch10.RibbonStrip k n) (i : Fin k) : QBD.Ch10.Support (k + 1)
+QBD.Ch10.rung_syndrome_pair {k n : Nat} (S : QBD.Ch10.RibbonStrip k n) (i : Fin k) (j : Fin (k + 1)) :
+  QBD.Ch10.rungSyndrome S i j = true ↔ j = i.castSucc ∨ j = i.succ
+'QBD.Ch10.rung_syndrome_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBD.Ch10.rung_syndrome_injective {k n : Nat} (S : QBD.Ch10.RibbonStrip k n) {i j : Fin k}
+  (h : QBD.Ch10.rungSyndrome S i = QBD.Ch10.rungSyndrome S j) : i = j
+'QBD.Ch10.rung_syndrome_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBD.Ch10.pureX_commute {n : Nat} (a b : QBD.Ch10.Support n) :
+  QBD.Ch10.pauliCommutes (QBD.Ch10.pureX a) (QBD.Ch10.pureX b)
+'QBD.Ch10.pureX_commute' depends on axioms: [propext, Quot.sound]
+QBD.Ch10.vertex_commute {V : Type} {n : Nat} [DecidableEq V] (G : QBD.Ch10.SimpleGraph V n) (u v : V) :
+  QBD.Ch10.pauliCommutes (G.vertexCheck u) (G.vertexCheck v)
+'QBD.Ch10.vertex_commute' depends on axioms: [propext, Quot.sound]
+QBD.Ch10.phaseSyndrome {V : Type} {n : Nat} [DecidableEq V] (G : QBD.Ch10.SimpleGraph V n) (e : Fin n) (v : V) : Bool
+QBD.Ch10.phase_syndrome_endpoints {V : Type} {n : Nat} [DecidableEq V] (G : QBD.Ch10.SimpleGraph V n) (e : Fin n)
+  (v : V) : QBD.Ch10.phaseSyndrome G e v = true ↔ v = G.src e ∨ v = G.dst e
+'QBD.Ch10.phase_syndrome_endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBD.Ch10.phase_syndrome_injective {V : Type} {n : Nat} [DecidableEq V] (G : QBD.Ch10.SimpleGraph V n) {e f : Fin n}
+  (h : QBD.Ch10.phaseSyndrome G e = QBD.Ch10.phaseSyndrome G f) : e = f
+'QBD.Ch10.phase_syndrome_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBD.Ch10.relativeSyndrome.{u_1} {J : Sort u_1} {n : Nat} (checks : J → QBD.Ch10.PauliOp n) (e : QBD.Ch10.PauliOp n) :
+  J → Bool
+QBD.Ch10.single_edge_detected.{u_1} {J : Sort u_1} {n : Nat} (checks : J → QBD.Ch10.PauliOp n) (e : Fin n)
+  (hz : ∃ j z, checks j = QBD.Ch10.pureZ z ∧ z e = true) (hx : ∃ j x, checks j = QBD.Ch10.pureX x ∧ x e = true) :
+  (∃ j, QBD.Ch10.relativeSyndrome checks (QBD.Ch10.singleX e) j = true) ∧
+    (∃ j, QBD.Ch10.relativeSyndrome checks (QBD.Ch10.singleY e) j = true) ∧
+      ∃ j, QBD.Ch10.relativeSyndrome checks (QBD.Ch10.singleZ e) j = true
+'QBD.Ch10.single_edge_detected' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBD.Ch10.SyndromeModel.{u_1} {J : Sort u_1} {n : Nat} (checks : J → QBD.Ch10.PauliOp n) (State : Type) :
+  Sort (max 1 u_1)
+QBD.Ch10.flipped_syndrome_orthogonal.{u_1} {J : Sort u_1} {n : Nat} {State : Type} {checks : J → QBD.Ch10.PauliOp n}
+  (M : QBD.Ch10.SyndromeModel checks State) (E : QBD.Ch10.PauliOp n) (j : J)
+  (flip : QBD.Ch10.relativeSyndrome checks E j = true) (u v : State) (hu : M.check j u = u) (hv : M.check j v = v) :
+  M.check j (M.error E v) = M.neg (M.error E v) ∧ M.inner u (M.error E v) = 0
+'QBD.Ch10.flipped_syndrome_orthogonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBD.Ch10.LogicalAction (n : Nat) (State Scalar : Type) : Type
+QBD.Ch10.ActsAsScalar {n : Nat} {State Scalar : Type} (A : QBD.Ch10.LogicalAction n State Scalar)
+  (P : QBD.Ch10.PauliOp n) : Prop
+QBD.Ch10.ZeroSyndrome.{u_1} {J : Sort u_1} {n : Nat} (checks : J → QBD.Ch10.PauliOp n) (P : QBD.Ch10.PauliOp n) : Prop
+QBD.Ch10.IsLogicalWeight.{u_1} {J : Sort u_1} {n : Nat} {State Scalar : Type} (checks : J → QBD.Ch10.PauliOp n)
+  (A : QBD.Ch10.LogicalAction n State Scalar) (d : Nat) : Prop
+QBD.Ch10.IsCodeDistance.{u_1} {J : Sort u_1} {n : Nat} {State Scalar : Type} (checks : J → QBD.Ch10.PauliOp n)
+  (A : QBD.Ch10.LogicalAction n State Scalar) (d : Nat) : Prop
+QBD.Ch10.code_distance_unique.{u_1} {J : Sort u_1} {n : Nat} {State Scalar : Type} {checks : J → QBD.Ch10.PauliOp n}
+  {A : QBD.Ch10.LogicalAction n State Scalar} {d e : Nat} (hd : QBD.Ch10.IsCodeDistance checks A d)
+  (he : QBD.Ch10.IsCodeDistance checks A e) : d = e
+'QBD.Ch10.code_distance_unique' does not depend on any axioms
+QBD.Ch10.distance_at_least_three.{u_1} {J : Sort u_1} {n : Nat} {State Scalar : Type} {checks : J → QBD.Ch10.PauliOp n}
+  {A : QBD.Ch10.LogicalAction n State Scalar} {d : Nat} (distance : QBD.Ch10.IsCodeDistance checks A d)
+  (low :
+    ∀ (P : QBD.Ch10.PauliOp n),
+      QBD.Ch10.ZeroSyndrome checks P → QBD.Ch10.pauliWeight P ≤ 2 → QBD.Ch10.ActsAsScalar A P) :
+  3 ≤ d
+'QBD.Ch10.distance_at_least_three' depends on axioms: [propext, Quot.sound]
+QBD.Ch10.distance_eq_three_of_witness.{u_1} {J : Sort u_1} {n : Nat} {State Scalar : Type}
+  {checks : J → QBD.Ch10.PauliOp n} {A : QBD.Ch10.LogicalAction n State Scalar}
+  (low :
+    ∀ (P : QBD.Ch10.PauliOp n), QBD.Ch10.ZeroSyndrome checks P → QBD.Ch10.pauliWeight P ≤ 2 → QBD.Ch10.ActsAsScalar A P)
+  (witness : QBD.Ch10.IsLogicalWeight checks A 3) : QBD.Ch10.IsCodeDistance checks A 3
+'QBD.Ch10.distance_eq_three_of_witness' depends on axioms: [propext, Quot.sound]
+QBD.Ch10.pauliAdd {n : Nat} (a b : QBD.Ch10.PauliOp n) : QBD.Ch10.PauliOp n
+QBD.Ch10.pauliIdentity {n : Nat} : QBD.Ch10.PauliOp n
+QBD.Ch10.parityOn_xor.{u_1} {α : Type u_1} (p q : α → Bool) (es : List α) :
+  QBD.Ch10.parityOn (fun e => p e ^^ q e) es = (QBD.Ch10.parityOn p es ^^ QBD.Ch10.parityOn q es)
+'QBD.Ch10.parityOn_xor' does not depend on any axioms
+QBD.Ch10.symplectic_add_right {n : Nat} (a b c : QBD.Ch10.PauliOp n) :
+  QBD.Ch10.symplecticInner a (QBD.Ch10.pauliAdd b c) = (QBD.Ch10.symplecticInner a b ^^ QBD.Ch10.symplecticInner a c)
+'QBD.Ch10.symplectic_add_right' depends on axioms: [Quot.sound]
+QBD.Ch10.GeneratedChecks.{u_1} {J : Sort u_1} {n : Nat} (checks : J → QBD.Ch10.PauliOp n) : QBD.Ch10.PauliOp n → Prop
+QBD.Ch10.generated_checks_commute.{u_1} {J : Sort u_1} {n : Nat} {checks : J → QBD.Ch10.PauliOp n}
+  (pairwise : ∀ (i j : J), QBD.Ch10.pauliCommutes (checks i) (checks j)) {a b : QBD.Ch10.PauliOp n}
+  (ha : QBD.Ch10.GeneratedChecks checks a) (hb : QBD.Ch10.GeneratedChecks checks b) : QBD.Ch10.pauliCommutes a b
+'QBD.Ch10.generated_checks_commute' depends on axioms: [propext, Quot.sound]
+QBD.Ch10.SignedPauli (n : Nat) : Type
+QBD.Ch10.crossingPhase {n : Nat} (a b : QBD.Ch10.PauliOp n) : Bool
+QBD.Ch10.SignedPauli.mul {n : Nat} (a b : QBD.Ch10.SignedPauli n) : QBD.Ch10.SignedPauli n
+QBD.Ch10.SignedPauli.one {n : Nat} : QBD.Ch10.SignedPauli n
+QBD.Ch10.SignedPauli.inv {n : Nat} (a : QBD.Ch10.SignedPauli n) : QBD.Ch10.SignedPauli n
+QBD.Ch10.SignedPauli.mul_assoc {n : Nat} (a b c : QBD.Ch10.SignedPauli n) : (a.mul b).mul c = a.mul (b.mul c)
+'QBD.Ch10.SignedPauli.mul_assoc' depends on axioms: [propext, Quot.sound]
+QBD.Ch10.SignedPauli.one_mul {n : Nat} (a : QBD.Ch10.SignedPauli n) : QBD.Ch10.SignedPauli.one.mul a = a
+'QBD.Ch10.SignedPauli.one_mul' depends on axioms: [propext, Quot.sound]
+QBD.Ch10.SignedPauli.mul_one {n : Nat} (a : QBD.Ch10.SignedPauli n) : a.mul QBD.Ch10.SignedPauli.one = a
+'QBD.Ch10.SignedPauli.mul_one' depends on axioms: [propext, Quot.sound]
+QBD.Ch10.SignedPauli.inv_mul {n : Nat} (a : QBD.Ch10.SignedPauli n) : a.inv.mul a = QBD.Ch10.SignedPauli.one
+'QBD.Ch10.SignedPauli.inv_mul' depends on axioms: [propext, Quot.sound]
+QBD.Ch10.SignedPauli.mul_inv {n : Nat} (a : QBD.Ch10.SignedPauli n) : a.mul a.inv = QBD.Ch10.SignedPauli.one
+'QBD.Ch10.SignedPauli.mul_inv' depends on axioms: [propext, Quot.sound]
+QBD.Ch10.SignedPauli.mul_comm_of_symplectic {n : Nat} (a b : QBD.Ch10.SignedPauli n)
+  (h : QBD.Ch10.pauliCommutes a.support b.support) : a.mul b = b.mul a
+'QBD.Ch10.SignedPauli.mul_comm_of_symplectic' depends on axioms: [propext, Quot.sound]
+QBD.Ch10.GeneratedSignedChecks.{u_1} {J : Sort u_1} {n : Nat} (checks : J → QBD.Ch10.SignedPauli n) :
+  QBD.Ch10.SignedPauli n → Prop
+QBD.Ch10.generated_signed_checks_abelian.{u_1} {J : Sort u_1} {n : Nat} {checks : J → QBD.Ch10.SignedPauli n}
+  (pairwise : ∀ (i j : J), QBD.Ch10.pauliCommutes (checks i).support (checks j).support) {a b : QBD.Ch10.SignedPauli n}
+  (ha : QBD.Ch10.GeneratedSignedChecks checks a) (hb : QBD.Ch10.GeneratedSignedChecks checks b) : a.mul b = b.mul a
+'QBD.Ch10.generated_signed_checks_abelian' depends on axioms: [propext, Quot.sound]
+QBD.Ch10.braidChecks.{u_1} {V : Type} {n m : Nat} {R : Type u_1} [DecidableEq V] (G : QBD.Ch10.SimpleGraph V n)
+  (H : QBD.Ch10.CycleIncidence m n) (plaquette : R → QBD.Ch10.RibbonPlaquette G) : (Fin m ⊕ R) ⊕ V → QBD.Ch10.PauliOp n
+QBD.Ch10.braid_checks_pairwise.{u_1} {V : Type} {n m : Nat} {R : Type u_1} [DecidableEq V]
+  (G : QBD.Ch10.SimpleGraph V n) (H : QBD.Ch10.CycleIncidence m n) (plaquette : R → QBD.Ch10.RibbonPlaquette G)
+  (even : ∀ (i : Fin m) (v : V), QBD.Ch10.overlapSize (H i) (G.star v) % 2 = 0) (i j : (Fin m ⊕ R) ⊕ V) :
+  QBD.Ch10.pauliCommutes (QBD.Ch10.braidChecks G H plaquette i) (QBD.Ch10.braidChecks G H plaquette j)
+'QBD.Ch10.braid_checks_pairwise' depends on axioms: [propext, Quot.sound]
+QBD.Ch10.BraidCodeConsistent {V : Type} {n m k : Nat} [DecidableEq V] (G : QBD.Ch10.SimpleGraph V n)
+  (H : QBD.Ch10.CycleIncidence m n) (plaquette : Fin (k + 1) → QBD.Ch10.RibbonPlaquette G)
+  (S : QBD.Ch10.RibbonStrip k n) : Prop
+QBD.Ch10.braid_code_consistency {V : Type} {n m k : Nat} [DecidableEq V] (G : QBD.Ch10.SimpleGraph V n)
+  (H : QBD.Ch10.CycleIncidence m n) (plaquette : Fin (k + 1) → QBD.Ch10.RibbonPlaquette G)
+  (S : QBD.Ch10.RibbonStrip k n) (stripChecks : ∀ (j : Fin (k + 1)), S.incidence j = (plaquette j).edges)
+  (even : ∀ (i : Fin m) (v : V), QBD.Ch10.overlapSize (H i) (G.star v) % 2 = 0)
+  (nonzero : ∀ (e : Fin n), (fun j => H j e) ≠ fun x => false)
+  (distinct : ∀ (e f : Fin n), e ≠ f → (fun j => H j e) ≠ fun j => H j f) : QBD.Ch10.BraidCodeConsistent G H plaquette S
+'QBD.Ch10.braid_code_consistency' depends on axioms: [propext, Classical.choice, Quot.sound]
