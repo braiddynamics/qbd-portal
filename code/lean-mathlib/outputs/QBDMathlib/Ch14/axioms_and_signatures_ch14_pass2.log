@@ -1,0 +1,505 @@
+QBDMathlib.Ch14.MinkowskiVector : Type
+'QBDMathlib.Ch14.MinkowskiVector' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.LorentzMatrix : Type
+'QBDMathlib.Ch14.LorentzMatrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.minkowski_squared : QBDMathlib.Ch14.minkowski * QBDMathlib.Ch14.minkowski = 1
+'QBDMathlib.Ch14.minkowski_squared' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.minkowski_symm : QBDMathlib.Ch14.minkowski.transpose = QBDMathlib.Ch14.minkowski
+'QBDMathlib.Ch14.minkowski_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.minkowski_quadratic (x : QBDMathlib.Ch14.MinkowskiVector) :
+  QBDMathlib.Ch14.quadraticForm QBDMathlib.Ch14.minkowski x = -x 0 ^ 2 + ∑ i, x (Fin.succ i) ^ 2
+'QBDMathlib.Ch14.minkowski_quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.quadratic_pullback.{u_1, u_2} {ι : Type u_1} {κ : Type u_2} [Fintype ι] [Fintype κ] (A : Matrix ι κ ℝ)
+  (g : Matrix ι ι ℝ) (x : κ → ℝ) :
+  QBDMathlib.Ch14.quadraticForm (A.transpose * g * A) x = QBDMathlib.Ch14.quadraticForm g (A.mulVec x)
+'QBDMathlib.Ch14.quadratic_pullback' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.ProperLorentz : Type
+'QBDMathlib.Ch14.ProperLorentz' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.ProperLorentz.det_unit (A : QBDMathlib.Ch14.ProperLorentz) : IsUnit (Matrix.det A.matrix)
+'QBDMathlib.Ch14.ProperLorentz.det_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.ProperLorentz.inverse_formula (A : QBDMathlib.Ch14.ProperLorentz) :
+  A.matrix⁻¹ = QBDMathlib.Ch14.minkowski * Matrix.transpose A.matrix * QBDMathlib.Ch14.minkowski
+'QBDMathlib.Ch14.ProperLorentz.inverse_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.ProperLorentz.row_metric (A : QBDMathlib.Ch14.ProperLorentz) :
+  A.matrix * QBDMathlib.Ch14.minkowski * Matrix.transpose A.matrix = QBDMathlib.Ch14.minkowski
+'QBDMathlib.Ch14.ProperLorentz.row_metric' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.ProperLorentz.preserves_quadratic (A : QBDMathlib.Ch14.ProperLorentz)
+  (x : QBDMathlib.Ch14.MinkowskiVector) :
+  QBDMathlib.Ch14.quadraticForm QBDMathlib.Ch14.minkowski (Matrix.mulVec A.matrix x) =
+    QBDMathlib.Ch14.quadraticForm QBDMathlib.Ch14.minkowski x
+'QBDMathlib.Ch14.ProperLorentz.preserves_quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.ProperLorentz.time_row_sq (A : QBDMathlib.Ch14.ProperLorentz) :
+  ∑ i, A.matrix 0 (Fin.succ i) ^ 2 = A.matrix 0 0 ^ 2 - 1
+'QBDMathlib.Ch14.ProperLorentz.time_row_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.ProperLorentz.time_nonneg_of_forward (A : QBDMathlib.Ch14.ProperLorentz)
+  (x : QBDMathlib.Ch14.MinkowskiVector) (ht : 0 ≤ x 0)
+  (hq : QBDMathlib.Ch14.quadraticForm QBDMathlib.Ch14.minkowski x ≤ 0) : 0 ≤ Matrix.mulVec A.matrix x 0
+'QBDMathlib.Ch14.ProperLorentz.time_nonneg_of_forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.ProperLorentz.time_col_sq (A : QBDMathlib.Ch14.ProperLorentz) :
+  ∑ i, A.matrix (Fin.succ i) 0 ^ 2 = A.matrix 0 0 ^ 2 - 1
+'QBDMathlib.Ch14.ProperLorentz.time_col_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.ProperLorentz.product_metric (A B : QBDMathlib.Ch14.ProperLorentz) :
+  (A.matrix * B.matrix).transpose * QBDMathlib.Ch14.minkowski * (A.matrix * B.matrix) = QBDMathlib.Ch14.minkowski
+'QBDMathlib.Ch14.ProperLorentz.product_metric' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.ProperLorentz.product_time_pos (A B : QBDMathlib.Ch14.ProperLorentz) : 0 < (A.matrix * B.matrix) 0 0
+'QBDMathlib.Ch14.ProperLorentz.product_time_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.ProperLorentz.one_matrix : QBDMathlib.Ch14.ProperLorentz.matrix 1 = 1
+'QBDMathlib.Ch14.ProperLorentz.one_matrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.ProperLorentz.mul_matrix (A B : QBDMathlib.Ch14.ProperLorentz) : (A * B).matrix = A.matrix * B.matrix
+'QBDMathlib.Ch14.ProperLorentz.mul_matrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.ProperLorentz.inv_matrix (A : QBDMathlib.Ch14.ProperLorentz) : A⁻¹.matrix = A.matrix⁻¹
+'QBDMathlib.Ch14.ProperLorentz.inv_matrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.ProperLorentz.jacobian_one (A : QBDMathlib.Ch14.ProperLorentz) : |Matrix.det A.matrix| = 1
+'QBDMathlib.Ch14.ProperLorentz.jacobian_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.Poincare : Type
+'QBDMathlib.Ch14.Poincare' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.Poincare.act (g : QBDMathlib.Ch14.Poincare) (x : QBDMathlib.Ch14.MinkowskiVector) :
+  QBDMathlib.Ch14.MinkowskiVector
+'QBDMathlib.Ch14.Poincare.act' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.Poincare.inverse_act (g : QBDMathlib.Ch14.Poincare) (x : QBDMathlib.Ch14.MinkowskiVector) :
+  g.lorentz.matrix⁻¹.mulVec (g.act x - g.translation) = x
+'QBDMathlib.Ch14.Poincare.inverse_act' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.Poincare.measurePreserving_act (g : QBDMathlib.Ch14.Poincare) :
+  MeasureTheory.MeasurePreserving g.act MeasureTheory.volume MeasureTheory.volume
+'QBDMathlib.Ch14.Poincare.measurePreserving_act' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.Poincare.homeomorph (g : QBDMathlib.Ch14.Poincare) :
+  QBDMathlib.Ch14.MinkowskiVector ≃ₜ QBDMathlib.Ch14.MinkowskiVector
+'QBDMathlib.Ch14.Poincare.homeomorph' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.smear.{u_1} {ι : Type u_1} [Fintype ι] (Φ f : QBDMathlib.Ch14.MinkowskiVector → ι → ℂ) : ℂ
+'QBDMathlib.Ch14.smear' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.transformTest.{u_1} {ι : Type u_1} [Fintype ι] (g : QBDMathlib.Ch14.Poincare) (S : Matrix ι ι ℂ)
+  (f : QBDMathlib.Ch14.MinkowskiVector → ι → ℂ) (y : QBDMathlib.Ch14.MinkowskiVector) : ι → ℂ
+'QBDMathlib.Ch14.transformTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.smeared_covariance.{u_1} {ι : Type u_1} [Fintype ι] (g : QBDMathlib.Ch14.Poincare) (S : Matrix ι ι ℂ)
+  (Φ Ψ f : QBDMathlib.Ch14.MinkowskiVector → ι → ℂ)
+  (hpoint : ∀ (x : QBDMathlib.Ch14.MinkowskiVector), Ψ x = S.mulVec (Φ (g.act x))) :
+  QBDMathlib.Ch14.smear Ψ f = QBDMathlib.Ch14.smear Φ (QBDMathlib.Ch14.transformTest g S f)
+'QBDMathlib.Ch14.smeared_covariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.hermitian_evolution_unitary.{u_1} {A : Type u_1} [CStarAlgebra A] (H : A) (hH : IsSelfAdjoint H)
+  (t : ℝ) : star (NormedSpace.exp ((Complex.I * ↑t) • H)) * NormedSpace.exp ((Complex.I * ↑t) • H) = 1
+'QBDMathlib.Ch14.hermitian_evolution_unitary' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.ordered_generator_limit.{u_1, u_2} {Mesh : Type u_1} {X : Type u_2} [TopologicalSpace X]
+  (atFine : Filter Mesh) (f : X → ℝ) (x : X) (flow : ℝ → X) (base : Mesh → X) (move : ℝ → Mesh → X) (hflow : flow 0 = x)
+  (hb : Filter.Tendsto base atFine (nhds x)) (hm : ∀ (ε : ℝ), ε ≠ 0 → Filter.Tendsto (move ε) atFine (nhds (flow ε)))
+  (hf : Continuous f) {d : ℝ} (hd : HasDerivAt (fun ε => f (flow ε)) d 0) :
+  (∀ (ε : ℝ),
+      ε ≠ 0 → Filter.Tendsto (fun h => (f (move ε h) - f (base h)) / ε) atFine (nhds ((f (flow ε) - f x) / ε))) ∧
+    Filter.Tendsto (fun ε => (f (flow ε) - f x) / ε) (nhdsWithin 0 {0}ᶜ) (nhds d)
+'QBDMathlib.Ch14.ordered_generator_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.stationary_law_invariant.{u_1} {Law : Type u_1} (P act : Law → Law) (π : Law) (hπ : P π = π)
+  (hunique : ∀ (μ : Law), P μ = μ → μ = π) (hequiv : Function.Commute P act) : act π = π
+'QBDMathlib.Ch14.stationary_law_invariant' does not depend on any axioms
+QBDMathlib.Ch14.vacuum_matrix_element.{u_1} {H : Type u_1} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+  (U : H ≃ₗᵢ[ℂ] H) {vac : H} (hU : U vac = vac) (A : H → H) : inner ℂ vac (U.symm (A (U vac))) = inner ℂ vac (A vac)
+'QBDMathlib.Ch14.vacuum_matrix_element' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.orderedFields.{u_1, u_2} {H : Type u_1} {X : Type u_2} (F : X → H → H) (fs : List X) : H → H
+'QBDMathlib.Ch14.orderedFields' does not depend on any axioms
+QBDMathlib.Ch14.orderedFields_intertwine.{u_1, u_2} {H : Type u_1} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+  {X : Type u_2} (F : X → H → H) (U : H ≃ₗᵢ[ℂ] H) (act : X → X) (h : ∀ (f : X) (x : H), F (act f) (U x) = U (F f x))
+  (fs : List X) (x : H) :
+  QBDMathlib.Ch14.orderedFields F (List.map act fs) (U x) = U (QBDMathlib.Ch14.orderedFields F fs x)
+'QBDMathlib.Ch14.orderedFields_intertwine' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.wightman_npoint_invariant.{u_1, u_2} {H : Type u_1} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+  {X : Type u_2} (F : X → H → H) (U : H ≃ₗᵢ[ℂ] H) (act : X → X) {vac : H} (hU : U vac = vac)
+  (h : ∀ (f : X) (x : H), F (act f) (U x) = U (F f x)) (fs : List X) :
+  inner ℂ vac (QBDMathlib.Ch14.orderedFields F (List.map act fs) vac) =
+    inner ℂ vac (QBDMathlib.Ch14.orderedFields F fs vac)
+'QBDMathlib.Ch14.wightman_npoint_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.IsCyclicVacuum.{u_1, u_2} {H : Type u_1} [NormedAddCommGroup H] [InnerProductSpace ℂ H] {X : Type u_2}
+  (F : X → H → H) (vac : H) : Prop
+'QBDMathlib.Ch14.IsCyclicVacuum' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.vacuum_unique_up_to_phase.{u_1} {H : Type u_1} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+  {vac ψ : H} (hv : ‖vac‖ = 1) (hψ : ‖ψ‖ = 1) (hline : ψ ∈ ℂ ∙ vac) : ∃ z, ‖z‖ = 1 ∧ ψ = z • vac
+'QBDMathlib.Ch14.vacuum_unique_up_to_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.spatialLength (p : QBDMathlib.Ch14.MinkowskiVector) : ℝ
+'QBDMathlib.Ch14.spatialLength' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.forwardCone : Set QBDMathlib.Ch14.MinkowskiVector
+'QBDMathlib.Ch14.forwardCone' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.mem_forwardCone (p : QBDMathlib.Ch14.MinkowskiVector) :
+  p ∈ QBDMathlib.Ch14.forwardCone ↔ QBDMathlib.Ch14.spatialLength p ≤ p 0
+'QBDMathlib.Ch14.mem_forwardCone' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.forwardCone_closed : IsClosed QBDMathlib.Ch14.forwardCone
+'QBDMathlib.Ch14.forwardCone_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.forwardCone_pointed : QBDMathlib.Ch14.forwardCone ∩ -QBDMathlib.Ch14.forwardCone = {0}
+'QBDMathlib.Ch14.forwardCone_pointed' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.forwardCone_convex : Convex ℝ QBDMathlib.Ch14.forwardCone
+'QBDMathlib.Ch14.forwardCone_convex' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.forwardCone_lorentz (A : QBDMathlib.Ch14.ProperLorentz) (p : QBDMathlib.Ch14.MinkowskiVector)
+  (hp : p ∈ QBDMathlib.Ch14.forwardCone) : Matrix.mulVec A.matrix p ∈ QBDMathlib.Ch14.forwardCone
+'QBDMathlib.Ch14.forwardCone_lorentz' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.boostBlocks (γ w : ℝ) (n : QBDMathlib.Ch14.SpatialIndex → ℝ) :
+  Matrix QBDMathlib.Ch14.SplitIndex QBDMathlib.Ch14.SplitIndex ℝ
+'QBDMathlib.Ch14.boostBlocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.boost_metric (γ w : ℝ) (n : QBDMathlib.Ch14.SpatialIndex → ℝ) (hn : ∑ i, n i ^ 2 = 1)
+  (hg : γ ^ 2 - w ^ 2 = 1) :
+  (QBDMathlib.Ch14.boostBlocks γ w n).transpose * Matrix.fromBlocks (-1) 0 0 1 * QBDMathlib.Ch14.boostBlocks γ w n =
+    Matrix.fromBlocks (-1) 0 0 1
+'QBDMathlib.Ch14.boost_metric' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.boost_det (γ w : ℝ) (n : QBDMathlib.Ch14.SpatialIndex → ℝ) (hn : ∑ i, n i ^ 2 = 1)
+  (hg : γ ^ 2 - w ^ 2 = 1) (hγ : 0 < γ) : (QBDMathlib.Ch14.boostBlocks γ w n).det = 1
+'QBDMathlib.Ch14.boost_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.minkowski_split :
+  QBDMathlib.Ch14.minkowski =
+    (Matrix.reindex QBDMathlib.Ch14.spacetimeIndex QBDMathlib.Ch14.spacetimeIndex) (Matrix.fromBlocks (-1) 0 0 1)
+'QBDMathlib.Ch14.minkowski_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.lorentzBoost (β : ℝ) (n : QBDMathlib.Ch14.SpatialIndex → ℝ) (hβ : |β| < 1) (hn : ∑ i, n i ^ 2 = 1) :
+  QBDMathlib.Ch14.ProperLorentz
+'QBDMathlib.Ch14.lorentzBoost' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.lorentzBoost_time (β : ℝ) (n : QBDMathlib.Ch14.SpatialIndex → ℝ) (hβ : |β| < 1) (hn : ∑ i, n i ^ 2 = 1)
+  (p : QBDMathlib.Ch14.MinkowskiVector) :
+  Matrix.mulVec (QBDMathlib.Ch14.lorentzBoost β n hβ hn).matrix p 0 =
+    (p 0 - β * ∑ i, n i * p (Fin.succ i)) / √(1 - β ^ 2)
+'QBDMathlib.Ch14.lorentzBoost_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.spacelike_negative_boost (p : QBDMathlib.Ch14.MinkowskiVector) (hp : 0 ≤ p 0)
+  (hs : p 0 < QBDMathlib.Ch14.spatialLength p) : ∃ A, Matrix.mulVec A.matrix p 0 < 0
+'QBDMathlib.Ch14.spacelike_negative_boost' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.invariant_energy_spectral_confinement (S : Set QBDMathlib.Ch14.MinkowskiVector)
+  (hpos : ∀ p ∈ S, 0 ≤ p 0) (hcov : ∀ (A : QBDMathlib.Ch14.ProperLorentz), ∀ p ∈ S, Matrix.mulVec A.matrix p ∈ S) :
+  S ⊆ QBDMathlib.Ch14.forwardCone
+'QBDMathlib.Ch14.invariant_energy_spectral_confinement' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.SpectralSupport.{u_1} {E : Type u_1} [Zero E] (P : Set QBDMathlib.Ch14.MinkowskiVector → E) :
+  Set QBDMathlib.Ch14.MinkowskiVector
+'QBDMathlib.Ch14.SpectralSupport' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.spectral_measure_confinement.{u_1} {E : Type u_1} [Zero E] (P : Set QBDMathlib.Ch14.MinkowskiVector → E)
+  (henergy : ∀ U ⊆ {q | q 0 < 0}, P U = 0)
+  (hboost :
+    ∀ (A : QBDMathlib.Ch14.ProperLorentz) (U : Set QBDMathlib.Ch14.MinkowskiVector),
+      P ((fun q => Matrix.mulVec A.matrix q) '' U) = 0 → P U = 0) :
+  QBDMathlib.Ch14.SpectralSupport P ⊆ QBDMathlib.Ch14.forwardCone
+'QBDMathlib.Ch14.spectral_measure_confinement' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.Spacelike (x y : QBDMathlib.Ch14.SpacetimeIndex → ℝ) : Prop
+'QBDMathlib.Ch14.Spacelike' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.SpacelikeSupports.{u_1} {F : Type u_1} [Zero F] (f g : (QBDMathlib.Ch14.SpacetimeIndex → ℝ) → F) : Prop
+'QBDMathlib.Ch14.SpacelikeSupports' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.gradedCommutator.{u_1} {A : Type u_1} [Mul A] [AddGroup A] [SMul ℂ A] (p q : ℕ) (a b : A) : A
+'QBDMathlib.Ch14.gradedCommutator' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.local_graded_product_zero.{u_1} {A B : Type} {R : Type u_1} [Ring R] [QBD.Ch14.UnitalOperatorMul A]
+  [QBD.Ch14.UnitalOperatorMul B] (ρ : QBD.Ch14.SignedPureTensor A B → R)
+  (hmul : ∀ (x y : QBD.Ch14.SignedPureTensor A B), ρ (x * y) = ρ x * ρ y)
+  (hscale : ∀ (s : ℤ) (x : QBD.Ch14.SignedPureTensor A B), ρ (QBD.Ch14.SignedPureTensor.scale s x) = ↑s * ρ x) (a : A)
+  (b : B) (p q : ℕ) :
+  have X := QBD.Ch14.SignedPureTensor.pure a 1 p 0;
+  have Y := QBD.Ch14.SignedPureTensor.pure 1 b 0 q;
+  ρ X * ρ Y - (-1) ^ (p * q) * (ρ Y * ρ X) = 0
+'QBDMathlib.Ch14.local_graded_product_zero' depends on axioms: [propext, Quot.sound]
+QBDMathlib.Ch14.graded_product_limit.{u_1} {H : Type u_1} [NormedAddCommGroup H] [InnerProductSpace ℂ H] (D : Set H)
+  (hD : Dense D) (s : ℂ) (AB BA : H → H) (ab ba : ℕ → H → H → ℂ)
+  (hlocal : ∀ (n : ℕ) (ψ χ : H), ψ ∈ D → χ ∈ D → ab n ψ χ = s * ba n ψ χ)
+  (hab : ∀ (ψ χ : H), ψ ∈ D → χ ∈ D → Filter.Tendsto (fun n => ab n ψ χ) Filter.atTop (nhds (inner ℂ ψ (AB χ))))
+  (hba : ∀ (ψ χ : H), ψ ∈ D → χ ∈ D → Filter.Tendsto (fun n => ba n ψ χ) Filter.atTop (nhds (inner ℂ ψ (BA χ))))
+  (χ : H) : χ ∈ D → AB χ - s • BA χ = 0
+'QBDMathlib.Ch14.graded_product_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.rotation_exchange_phase (twoSpin : ℕ) (k : ℤ) :
+  Complex.exp (-2 * ↑Real.pi * Complex.I * (-↑twoSpin / 2 + ↑k)) = (-1) ^ twoSpin
+'QBDMathlib.Ch14.rotation_exchange_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.represented_spin_locality.{u_1} {H : Type u_1} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+  (D : Set H) (hD : Dense D) (n : ℕ) (AB BA : H → H) (ab ba : ℕ → H → H → ℂ)
+  (hloc :
+    ∀ (t : ℕ) (ψ χ : H),
+      ψ ∈ D → χ ∈ D → ab t ψ χ = ↑(QBD.Ch14.koszulSign (QBD.Ch14.spinParity n) (QBD.Ch14.spinParity n)) * ba t ψ χ)
+  (hab : ∀ (ψ χ : H), ψ ∈ D → χ ∈ D → Filter.Tendsto (fun t => ab t ψ χ) Filter.atTop (nhds (inner ℂ ψ (AB χ))))
+  (hba : ∀ (ψ χ : H), ψ ∈ D → χ ∈ D → Filter.Tendsto (fun t => ba t ψ χ) Filter.atTop (nhds (inner ℂ ψ (BA χ))))
+  (χ : H) : χ ∈ D → AB χ - (-1) ^ n • BA χ = 0
+'QBDMathlib.Ch14.represented_spin_locality' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.integer_spin_commutator.{u_1} {H : Type u_1} [AddCommGroup H] [Module ℂ H] (n : ℕ) (x y : H)
+  (h : x - (-1) ^ (2 * n) • y = 0) : x - y = 0
+'QBDMathlib.Ch14.integer_spin_commutator' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.half_integer_spin_anticommutator.{u_1} {H : Type u_1} [AddCommGroup H] [Module ℂ H] (n : ℕ) (x y : H)
+  (h : x - (-1) ^ (2 * n + 1) • y = 0) : x + y = 0
+'QBDMathlib.Ch14.half_integer_spin_anticommutator' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.resolvent_square_integral {p : ℝ} (hp : 0 < p) : ∫ (s : ℝ) in Set.Ioi 0, 1 / (p + s) ^ 2 = 1 / p
+'QBDMathlib.Ch14.resolvent_square_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.diagonalEntropy.{u_1} {ι : Type u_1} [Fintype ι] (p : ι → ℝ → ℝ) (ε : ℝ) : ℝ
+'QBDMathlib.Ch14.diagonalEntropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.modularExpectation.{u_1} {ι : Type u_1} [Fintype ι] (p : ι → ℝ → ℝ) (ε : ℝ) : ℝ
+'QBDMathlib.Ch14.modularExpectation' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.diagonal_entanglement_first_law.{u_1} {ι : Type u_1} [Fintype ι] (p : ι → ℝ → ℝ) (dp : ι → ℝ)
+  (hp : ∀ (i : ι), 0 < p i 0) (hd : ∀ (i : ι), HasDerivAt (p i) (dp i) 0)
+  (htrace : ∀ᶠ (ε : ℝ) in nhds 0, ∑ i, p i ε = 1) :
+  have δK := ∑ i, -Real.log (p i 0) * dp i;
+  HasDerivAt (QBDMathlib.Ch14.diagonalEntropy p) δK 0 ∧ HasDerivAt (QBDMathlib.Ch14.modularExpectation p) δK 0
+'QBDMathlib.Ch14.diagonal_entanglement_first_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.cut_entropy_area_density {S kB A s₃ a₃ N₃ : ℝ} (ha : a₃ ≠ 0) (hn : N₃ ≠ 0) (hS : S / kB = s₃ * N₃)
+  (hA : A = a₃ * N₃) : S / (kB * A) = s₃ / a₃
+'QBDMathlib.Ch14.cut_entropy_area_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.modularStressFlux.{u_1} {A : Type u_1} [MeasurableSpace A] (area : MeasureTheory.Measure A)
+  (L hbar c : ℝ) (Tkk : A → ℝ → ℝ) : ℝ
+'QBDMathlib.Ch14.modularStressFlux' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.sakharovNewton (c hbar s₃ a₃ : ℝ) : ℝ
+'QBDMathlib.Ch14.sakharovNewton' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.einsteinCoupling (c G : ℝ) : ℝ
+'QBDMathlib.Ch14.einsteinCoupling' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.benchmarkNewton (c hbar ell rho : ℝ) : ℝ
+'QBDMathlib.Ch14.benchmarkNewton' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.sakharov_matching {kB N₃ hbar G c s₃ a₃ : ℝ} (hk : 0 < kB) (hn : 0 < N₃) (hh : 0 < hbar) (hG : 0 < G)
+  (hs : 0 < s₃) : kB * s₃ * N₃ = kB * c ^ 3 / (4 * hbar * G) * a₃ * N₃ ↔ G = QBDMathlib.Ch14.sakharovNewton c hbar s₃ a₃
+'QBDMathlib.Ch14.sakharov_matching' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.sakharov_area_normalizations {c hbar ell rho : ℝ} (hh : 0 < hbar) (hr : 0 < rho) :
+  QBDMathlib.Ch14.sakharovNewton c hbar (1 / 4) (ell ^ 2 / (4 * rho)) = QBDMathlib.Ch14.benchmarkNewton c hbar ell rho ∧
+    QBDMathlib.Ch14.sakharovNewton c hbar (1 / 4) (ell ^ 2 / rho) = 4 * QBDMathlib.Ch14.benchmarkNewton c hbar ell rho
+'QBDMathlib.Ch14.sakharov_area_normalizations' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.sakharov_benchmark {c hbar ell rho : ℝ} (hc : 0 < c) (hh : 0 < hbar) (he : 0 < ell) (hr : 0 < rho) :
+  0 < QBDMathlib.Ch14.benchmarkNewton c hbar ell rho ∧
+    0 < QBDMathlib.Ch14.einsteinCoupling c (QBDMathlib.Ch14.benchmarkNewton c hbar ell rho) ∧
+      QBDMathlib.Ch14.einsteinCoupling c (QBDMathlib.Ch14.benchmarkNewton c hbar ell rho) =
+          2 * Real.pi * ell ^ 2 / (hbar * c * rho) ∧
+        hbar * QBDMathlib.Ch14.benchmarkNewton c hbar ell rho / c ^ 3 = ell ^ 2 / (4 * rho)
+'QBDMathlib.Ch14.sakharov_benchmark' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.benchmarkNewton_strictMono_ell {c hbar rho : ℝ} (hc : 0 < c) (hh : 0 < hbar) (hr : 0 < rho) :
+  StrictMonoOn (fun ell => QBDMathlib.Ch14.benchmarkNewton c hbar ell rho) (Set.Ioi 0)
+'QBDMathlib.Ch14.benchmarkNewton_strictMono_ell' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.benchmarkNewton_strictAnti_rho {c hbar ell : ℝ} (hc : 0 < c) (hh : 0 < hbar) (he : 0 < ell) :
+  StrictAntiOn (QBDMathlib.Ch14.benchmarkNewton c hbar ell) (Set.Ioi 0)
+'QBDMathlib.Ch14.benchmarkNewton_strictAnti_rho' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.triangular_focusing_integral (R : ℝ → ℝ) (hR : Continuous R) (L : ℝ) :
+  ∫ (t : ℝ) in 0..L, ∫ (s : ℝ) in 0..t, R s = ∫ (s : ℝ) in 0..L, (L - s) * R s
+'QBDMathlib.Ch14.triangular_focusing_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.centered_weight_integral (L : ℝ) : ∫ (s : ℝ) in 0..L, L - 2 * s = 0
+'QBDMathlib.Ch14.centered_weight_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.abs_interval_integral_le_of_le {f g : ℝ → ℝ} {L : ℝ} (hL : 0 ≤ L)
+  (hf : IntervalIntegrable f MeasureTheory.volume 0 L) (hg : IntervalIntegrable g MeasureTheory.volume 0 L)
+  (h : ∀ s ∈ Set.Icc 0 L, |f s| ≤ g s) : |∫ (s : ℝ) in 0..L, f s| ≤ ∫ (s : ℝ) in 0..L, g s
+'QBDMathlib.Ch14.abs_interval_integral_le_of_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.focusing_weight_replacement (R : ℝ → ℝ) (hR : Continuous R) {L C : ℝ} (hL : 0 ≤ L) (_hC : 0 ≤ C)
+  (hLip : ∀ s ∈ Set.Icc 0 L, |R s - R 0| ≤ C * s) : |∫ (s : ℝ) in 0..L, (L - 2 * s) * R s| ≤ C * L ^ 3 / 2
+'QBDMathlib.Ch14.focusing_weight_replacement' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.exp_remainder_quadratic (x : ℝ) : |Real.exp x - 1 - x| ≤ x ^ 2 * Real.exp |x| / 2
+'QBDMathlib.Ch14.exp_remainder_quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.local_area_focusing (R r θ a : ℝ → ℝ) (hR : Continuous R) (hr : Continuous r) (hθ0 : θ 0 = 0)
+  {L C₂ CR : ℝ} (hL : 0 ≤ L) (hL₁ : L ≤ 1) (hC₂ : 0 ≤ C₂) (hCR : 0 ≤ CR) (ha : ∀ s ∈ Set.Icc 0 L, 0 < a s)
+  (hθ : ∀ s ∈ Set.Icc 0 L, HasDerivAt θ (-R s + r s) s)
+  (hlog : ∀ s ∈ Set.Icc 0 L, HasDerivAt (fun t => Real.log (a t)) (θ s) s)
+  (herr : ∀ s ∈ Set.Icc 0 L, |r s| ≤ C₂ * s ^ 2) (hLip : ∀ s ∈ Set.Icc 0 L, |R s - R 0| ≤ CR * s) :
+  have M := |R 0| + CR + C₂;
+  |(a L - a 0) / a 0 + ∫ (s : ℝ) in 0..L, s * R s| ≤ (M ^ 2 * Real.exp M / 2 + C₂ + CR / 2) * L ^ 3
+'QBDMathlib.Ch14.local_area_focusing' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.focusing_normalized_limit (error : ℝ → ℝ) (C : ℝ)
+  (h : ∀ᶠ (L : ℝ) in nhdsWithin 0 (Set.Ioi 0), |error L| ≤ C * L ^ 3) :
+  Filter.Tendsto (fun L => 2 / L ^ 2 * error L) (nhdsWithin 0 (Set.Ioi 0)) (nhds 0)
+'QBDMathlib.Ch14.focusing_normalized_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.ComponentTest.{u_1} (ι : Type u_1) : Type u_1
+'QBDMathlib.Ch14.ComponentTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.IsStronglyContinuousPoincareAction.{u_1} {H : Type u_1} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+  (U : QBDMathlib.Ch14.Poincare → H ≃ₗᵢ[ℂ] H) : Prop
+'QBDMathlib.Ch14.IsStronglyContinuousPoincareAction' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.LocalProductComparison.{u_2} {H : Type u_2} [NormedAddCommGroup H] [InnerProductSpace ℂ H] (D : Set H)
+  (twoSpin : ℕ) (AB BA : H → H) : Type u_2
+'QBDMathlib.Ch14.LocalProductComparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.WightmanCompliance.{u_1, u_2, u_3} {ι : Type u_1} {H : Type u_2} [Fintype ι] [NormedAddCommGroup H]
+  [InnerProductSpace ℂ H] {E : Type u_3} [Zero E] (field : QBDMathlib.Ch14.ComponentTest ι → H → H)
+  (U : QBDMathlib.Ch14.Poincare → H ≃ₗᵢ[ℂ] H) (S : QBDMathlib.Ch14.Poincare → Matrix ι ι ℂ)
+  (P : Set QBDMathlib.Ch14.MinkowskiVector → E) (D : Set H) (vac : H) (twoSpin : ℕ) : Prop
+'QBDMathlib.Ch14.WightmanCompliance' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.wightman_compliance.{u_1, u_2, u_3} {ι : Type u_1} {H : Type u_2} [Fintype ι] [NormedAddCommGroup H]
+  [InnerProductSpace ℂ H] {E : Type u_3} [Zero E] (field : QBDMathlib.Ch14.ComponentTest ι → H → H)
+  (U : QBDMathlib.Ch14.Poincare → H ≃ₗᵢ[ℂ] H) (S : QBDMathlib.Ch14.Poincare → Matrix ι ι ℂ)
+  (P : Set QBDMathlib.Ch14.MinkowskiVector → E) (D : Set H) (hD : Dense D) (vac : H) (twoSpin : ℕ)
+  (hrep : QBDMathlib.Ch14.IsStronglyContinuousPoincareAction U)
+  (hfieldDomain : ∀ (f : QBDMathlib.Ch14.ComponentTest ι), ∀ χ ∈ D, field f χ ∈ D)
+  (components : H → H → QBDMathlib.Ch14.ComponentTest ι)
+  (hfield :
+    ∀ (f : QBDMathlib.Ch14.ComponentTest ι) (ψ χ : H),
+      ψ ∈ D → χ ∈ D → inner ℂ ψ (field f χ) = QBDMathlib.Ch14.smear (components ψ χ) f)
+  (hUdomain : ∀ (g : QBDMathlib.Ch14.Poincare), ∀ ψ ∈ D, (U g).symm ψ ∈ D)
+  (hpoint :
+    ∀ (g : QBDMathlib.Ch14.Poincare) (ψ χ : H),
+      ψ ∈ D →
+        χ ∈ D →
+          ∀ (x : QBDMathlib.Ch14.MinkowskiVector),
+            components ((U g).symm ψ) ((U g).symm χ) x = (S g).mulVec (components ψ χ (g.act x)))
+  (henergy : ∀ O ⊆ {q | q 0 < 0}, P O = 0)
+  (hboost :
+    ∀ (A : QBDMathlib.Ch14.ProperLorentz) (O : Set QBDMathlib.Ch14.MinkowskiVector),
+      P ((fun q => Matrix.mulVec A.matrix q) '' O) = 0 → P O = 0)
+  (hfixed : ∀ (g : QBDMathlib.Ch14.Poincare), (U g) vac = vac) (hnorm : ‖vac‖ = 1)
+  (hcyclic : QBDMathlib.Ch14.IsCyclicVacuum field vac)
+  (hline : ∀ (ψ : H), (∀ (g : QBDMathlib.Ch14.Poincare), (U g) ψ = ψ) → ψ ∈ ℂ ∙ vac)
+  (hlocal :
+    (f g : QBDMathlib.Ch14.ComponentTest ι) →
+      QBDMathlib.Ch14.SpacelikeSupports f g →
+        QBDMathlib.Ch14.LocalProductComparison D twoSpin (field f ∘ field g) (field g ∘ field f)) :
+  QBDMathlib.Ch14.WightmanCompliance field U S P D vac twoSpin
+'QBDMathlib.Ch14.wightman_compliance' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.WightmanComparisonInput.{u_1, u_2, u_3} {ι : Type u_1} {H : Type u_2} [Fintype ι] [NormedAddCommGroup H]
+  [InnerProductSpace ℂ H] {E : Type u_3} [Zero E] (field : QBDMathlib.Ch14.ComponentTest ι → H → H)
+  (U : QBDMathlib.Ch14.Poincare → H ≃ₗᵢ[ℂ] H) (S : QBDMathlib.Ch14.Poincare → Matrix ι ι ℂ)
+  (P : Set QBDMathlib.Ch14.MinkowskiVector → E) (D : Set H) (vac : H) (twoSpin : ℕ) : Type (max u_1 u_2)
+'QBDMathlib.Ch14.WightmanComparisonInput' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.WightmanComparisonInput.verify.{u_1, u_2, u_3} {ι : Type u_1} {H : Type u_2} [Fintype ι]
+  [NormedAddCommGroup H] [InnerProductSpace ℂ H] {E : Type u_3} [Zero E]
+  {field : QBDMathlib.Ch14.ComponentTest ι → H → H} {U : QBDMathlib.Ch14.Poincare → H ≃ₗᵢ[ℂ] H}
+  {S : QBDMathlib.Ch14.Poincare → Matrix ι ι ℂ} {P : Set QBDMathlib.Ch14.MinkowskiVector → E} {D : Set H} {vac : H}
+  {twoSpin : ℕ} (W : QBDMathlib.Ch14.WightmanComparisonInput field U S P D vac twoSpin) :
+  QBDMathlib.Ch14.WightmanCompliance field U S P D vac twoSpin
+'QBDMathlib.Ch14.WightmanComparisonInput.verify' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.entropy_equilibrium_coupling {c hbar G IR IT : ℝ} (hc : 0 < c) (hh : 0 < hbar) (hG : 0 < G) :
+  0 = -(c ^ 3 / (4 * hbar * G)) * IR + 2 * Real.pi / (hbar * c) * IT ↔ IR = QBDMathlib.Ch14.einsteinCoupling c G * IT
+'QBDMathlib.Ch14.entropy_equilibrium_coupling' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.pencilAverage (f : ℝ → ℝ) (L : ℝ) : ℝ
+'QBDMathlib.Ch14.pencilAverage' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.shrinking_pencil_limit (f : ℝ → ℝ) (hf : Continuous f) :
+  Filter.Tendsto (QBDMathlib.Ch14.pencilAverage f) (nhdsWithin 0 (Set.Ioi 0)) (nhds (f 0))
+'QBDMathlib.Ch14.shrinking_pencil_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.pencil_equilibrium_at_tip (R T : ℝ → ℝ) (hR : Continuous R) (hT : Continuous T) {c hbar G : ℝ}
+  (hc : 0 < c) (hh : 0 < hbar) (hG : 0 < G)
+  (heq :
+    ∀ᶠ (L : ℝ) in nhdsWithin 0 (Set.Ioi 0),
+      0 =
+        (-(c ^ 3 / (4 * hbar * G)) * ∫ (t : ℝ) in 0..L, t * R t) +
+          2 * Real.pi / (hbar * c) * ∫ (t : ℝ) in 0..L, t * T t) :
+  R 0 = QBDMathlib.Ch14.einsteinCoupling c G * T 0
+'QBDMathlib.Ch14.pencil_equilibrium_at_tip' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.pencil_equilibrium_at_tip_with_error (R T opticalError : ℝ → ℝ) (hR : Continuous R) (hT : Continuous T)
+  {c hbar G C : ℝ} (hc : 0 < c) (hh : 0 < hbar) (hG : 0 < G)
+  (herr : ∀ᶠ (L : ℝ) in nhdsWithin 0 (Set.Ioi 0), |opticalError L| ≤ C * L ^ 3)
+  (heq :
+    ∀ᶠ (L : ℝ) in nhdsWithin 0 (Set.Ioi 0),
+      opticalError L =
+        (-(c ^ 3 / (4 * hbar * G)) * ∫ (t : ℝ) in 0..L, t * R t) +
+          2 * Real.pi / (hbar * c) * ∫ (t : ℝ) in 0..L, t * T t) :
+  R 0 = QBDMathlib.Ch14.einsteinCoupling c G * T 0
+'QBDMathlib.Ch14.pencil_equilibrium_at_tip_with_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.minkowski_null_cone_tensor (B : QBDMathlib.Ch14.LorentzMatrix) (hB : Matrix.transpose B = B)
+  (hnull :
+    ∀ (k : QBDMathlib.Ch14.SpacetimeIndex → ℝ),
+      QBDMathlib.Ch14.quadraticForm QBDMathlib.Ch14.minkowski k = 0 → QBDMathlib.Ch14.quadraticForm B k = 0) :
+  B = -B 0 0 • QBDMathlib.Ch14.minkowski
+'QBDMathlib.Ch14.minkowski_null_cone_tensor' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.lorentzian_null_cone_tensor (e g B : QBDMathlib.Ch14.LorentzMatrix) (he : IsUnit (Matrix.det e))
+  (hg : g = Matrix.transpose e * QBDMathlib.Ch14.minkowski * e) (hB : Matrix.transpose B = B)
+  (hnull :
+    ∀ (k : QBDMathlib.Ch14.SpacetimeIndex → ℝ),
+      QBDMathlib.Ch14.quadraticForm g k = 0 → QBDMathlib.Ch14.quadraticForm B k = 0) :
+  ∃! f, B = f • g
+'QBDMathlib.Ch14.lorentzian_null_cone_tensor' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.einsteinTensorAt (g Ric : QBDMathlib.Ch14.LorentzMatrix) (scalar : ℝ) : QBDMathlib.Ch14.LorentzMatrix
+'QBDMathlib.Ch14.einsteinTensorAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.covariant_closure.{u_1} {X : Type u_1} [NormedAddCommGroup X] [NormedSpace ℝ X] (U : Set X)
+  (ho : IsOpen U) (hc : IsPreconnected U) (f scalar : X → ℝ) (hf : DifferentiableOn ℝ f U)
+  (hs : DifferentiableOn ℝ scalar U) (divRic divStress : X → X →L[ℝ] ℝ) (κ : ℝ)
+  (hBianchi : ∀ x ∈ U, divRic x = (1 / 2) • fderiv ℝ scalar x) (hConserved : ∀ x ∈ U, divStress x = 0)
+  (hDivergence : ∀ x ∈ U, divRic x + fderiv ℝ f x = κ • divStress x) : ∃ Λ, ∀ x ∈ U, f x + scalar x / 2 = Λ
+'QBDMathlib.Ch14.covariant_closure' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.trace_reversed_einstein (g Ric T : QBDMathlib.Ch14.LorentzMatrix) (scalar f Λ κ : ℝ)
+  (heq : Ric + f • g = κ • T) (hΛ : f + scalar / 2 = Λ) : QBDMathlib.Ch14.einsteinTensorAt g Ric scalar + Λ • g = κ • T
+'QBDMathlib.Ch14.trace_reversed_einstein' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.vacuumStress (g : QBDMathlib.Ch14.LorentzMatrix) (V₀ : ℝ) : QBDMathlib.Ch14.LorentzMatrix
+'QBDMathlib.Ch14.vacuumStress' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.restMetric (g : QBDMathlib.Ch14.LorentzMatrix) (u : QBDMathlib.Ch14.MinkowskiVector) :
+  QBDMathlib.Ch14.LorentzMatrix
+'QBDMathlib.Ch14.restMetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.vacuumPressure (g : QBDMathlib.Ch14.LorentzMatrix) (u : QBDMathlib.Ch14.MinkowskiVector) (V₀ : ℝ) : ℝ
+'QBDMathlib.Ch14.vacuumPressure' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.homogeneous_vacuum_pressure (g : QBDMathlib.Ch14.LorentzMatrix) (u : QBDMathlib.Ch14.MinkowskiVector)
+  (V₀ : ℝ) (hg : IsUnit (Matrix.det g)) (hu : QBDMathlib.Ch14.quadraticForm g u = -1) :
+  QBDMathlib.Ch14.quadraticForm (QBDMathlib.Ch14.vacuumStress g V₀) u = V₀ ∧ QBDMathlib.Ch14.vacuumPressure g u V₀ = -V₀
+'QBDMathlib.Ch14.homogeneous_vacuum_pressure' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.homogeneous_vacuum_equation_of_state (g : QBDMathlib.Ch14.LorentzMatrix)
+  (u : QBDMathlib.Ch14.MinkowskiVector) (V₀ : ℝ) (hg : IsUnit (Matrix.det g))
+  (hu : QBDMathlib.Ch14.quadraticForm g u = -1) (hV : V₀ ≠ 0) :
+  QBDMathlib.Ch14.vacuumPressure g u V₀ / QBDMathlib.Ch14.quadraticForm (QBDMathlib.Ch14.vacuumStress g V₀) u = -1
+'QBDMathlib.Ch14.homogeneous_vacuum_equation_of_state' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.homogeneous_vacuum_shear (g : QBDMathlib.Ch14.LorentzMatrix) (u : QBDMathlib.Ch14.MinkowskiVector)
+  (V₀ : ℝ) (hg : IsUnit (Matrix.det g)) (hu : QBDMathlib.Ch14.quadraticForm g u = -1) :
+  QBDMathlib.Ch14.vacuumStress g V₀ - V₀ • Matrix.vecMulVec (Matrix.mulVec g u) (Matrix.mulVec g u) -
+      QBDMathlib.Ch14.vacuumPressure g u V₀ • QBDMathlib.Ch14.restMetric g u =
+    0
+'QBDMathlib.Ch14.homogeneous_vacuum_shear' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.homogeneous_vacuum_shift (g E T : QBDMathlib.Ch14.LorentzMatrix) (Λ κ V₀ : ℝ)
+  (h : E + Λ • g = κ • (T + QBDMathlib.Ch14.vacuumStress g V₀)) : E + (Λ + κ * V₀) • g = κ • T
+'QBDMathlib.Ch14.homogeneous_vacuum_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.einstein_field_equations (U : Set QBDMathlib.Ch14.MinkowskiVector) (ho : IsOpen U)
+  (hc : IsPreconnected U) (g Ric stress : QBDMathlib.Ch14.MinkowskiVector → QBDMathlib.Ch14.LorentzMatrix)
+  (scalar : QBDMathlib.Ch14.MinkowskiVector → ℝ) (κ : ℝ) (hscalar : DifferentiableOn ℝ scalar U)
+  (hframe : ∀ x ∈ U, ∃ e, IsUnit (Matrix.det e) ∧ g x = Matrix.transpose e * QBDMathlib.Ch14.minkowski * e)
+  (hsymm : ∀ x ∈ U, Matrix.transpose (Ric x - κ • stress x) = Ric x - κ • stress x)
+  (hnull :
+    ∀ x ∈ U,
+      ∀ (k : QBDMathlib.Ch14.SpacetimeIndex → ℝ),
+        QBDMathlib.Ch14.quadraticForm (g x) k = 0 → QBDMathlib.Ch14.quadraticForm (Ric x - κ • stress x) k = 0)
+  (f : QBDMathlib.Ch14.MinkowskiVector → ℝ) (hf : DifferentiableOn ℝ f U)
+  (hcalibratedTrace : ∀ x ∈ U, ∀ (a : ℝ), Ric x - κ • stress x = a • g x → f x = -a)
+  (divRic divStress : QBDMathlib.Ch14.MinkowskiVector → QBDMathlib.Ch14.MinkowskiVector →L[ℝ] ℝ)
+  (hBianchi : ∀ x ∈ U, divRic x = (1 / 2) • fderiv ℝ scalar x) (hConserved : ∀ x ∈ U, divStress x = 0)
+  (hCompatibility : ∀ x ∈ U, Ric x + f x • g x = κ • stress x → divRic x + fderiv ℝ f x = κ • divStress x) :
+  ∃ Λ, ∀ x ∈ U, QBDMathlib.Ch14.einsteinTensorAt (g x) (Ric x) (scalar x) + Λ • g x = κ • stress x
+'QBDMathlib.Ch14.einstein_field_equations' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.LapseComparisonInput.{u_1, u_2} (E : Type u_1) [NormedAddCommGroup E] (V : ℕ → Type u_2)
+  [(n : ℕ) → Fintype (V n)] : Type (max u_1 u_2)
+'QBDMathlib.Ch14.LapseComparisonInput' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.CausalComparisonInput {V : Type} (G : QBD.Ch11.CausalGraph V)
+  (r : QBDMathlib.Ch14.Coordinates → QBDMathlib.Ch14.Coordinates → Prop) (S : Set QBDMathlib.Ch14.Coordinates)
+  (φ : V → ↑S) (causal : ℝ → ℝ → (ℝ → QBDMathlib.Ch14.Coordinates) → Prop) (T : QBDMathlib.Ch14.Coordinates → ℝ) : Prop
+'QBDMathlib.Ch14.CausalComparisonInput' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.EinsteinComparisonInput (U : Set QBDMathlib.Ch14.Coordinates)
+  (g Ric stress : QBDMathlib.Ch14.Coordinates → QBDMathlib.Ch14.LorentzMatrix)
+  (scalar : QBDMathlib.Ch14.Coordinates → ℝ) (c hbar G : ℝ) : Type
+'QBDMathlib.Ch14.EinsteinComparisonInput' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.verify_einstein_comparison (U : Set QBDMathlib.Ch14.Coordinates) (ho : IsOpen U)
+  (hcU : IsPreconnected U) (g Ric stress : QBDMathlib.Ch14.Coordinates → QBDMathlib.Ch14.LorentzMatrix)
+  (scalar : QBDMathlib.Ch14.Coordinates → ℝ) {c hbar G : ℝ} (hc : 0 < c) (hh : 0 < hbar) (hG : 0 < G)
+  (hframe : ∀ x ∈ U, ∃ e, IsUnit (Matrix.det e) ∧ g x = Matrix.transpose e * QBDMathlib.Ch14.minkowski * e)
+  (P : QBDMathlib.Ch14.EinsteinComparisonInput U g Ric stress scalar c hbar G) :
+  ∃ Λ,
+    ∀ x ∈ U,
+      QBDMathlib.Ch14.einsteinTensorAt (g x) (Ric x) (scalar x) + Λ • g x =
+        QBDMathlib.Ch14.einsteinCoupling c G • stress x
+'QBDMathlib.Ch14.verify_einstein_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.smooth_adm_field (N : QBDMathlib.Ch14.Coordinates → ℝ)
+  (β : QBDMathlib.Ch14.Coordinates → QBDMathlib.Ch14.SpatialIndex → ℝ)
+  (h : QBDMathlib.Ch14.Coordinates → Matrix QBDMathlib.Ch14.SpatialIndex QBDMathlib.Ch14.SpatialIndex ℝ)
+  (hN : ContDiff ℝ (↑⊤) N) (hβ : ∀ (i : QBDMathlib.Ch14.SpatialIndex), ContDiff ℝ ↑⊤ fun x => β x i)
+  (hh : ∀ (i j : QBDMathlib.Ch14.SpatialIndex), ContDiff ℝ ↑⊤ fun x => h x i j) (i j : QBDMathlib.Ch14.SpacetimeIndex) :
+  ContDiff ℝ ↑⊤ fun x => QBDMathlib.Ch14.admField N β h x i j
+'QBDMathlib.Ch14.smooth_adm_field' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.DoubleStarGain (p q : ℕ) : Prop
+'QBDMathlib.Ch14.DoubleStarGain' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.ContinuumLimitTheorem.{u_1, u_2, u_3, u_4, u_5} {E : Type u_1} [NormedAddCommGroup E] {V : ℕ → Type u_2}
+  [(n : ℕ) → Fintype (V n)] {ι : Type u_3} {H : Type u_4} {SP : Type u_5} [Fintype ι] [NormedAddCommGroup H]
+  [InnerProductSpace ℂ H] [Zero SP] {W : Type} (G : QBD.Ch11.CausalGraph W)
+  (r : QBDMathlib.Ch14.Coordinates → QBDMathlib.Ch14.Coordinates → Prop) (S : Set QBDMathlib.Ch14.Coordinates)
+  (φ : W → ↑S) (causal : ℝ → ℝ → (ℝ → QBDMathlib.Ch14.Coordinates) → Prop) (time : QBDMathlib.Ch14.Coordinates → ℝ)
+  (spaces : Set GromovHausdorff.GHSpace) (divergenceNorm : ℕ → ℝ) (L : QBDMathlib.Ch14.LapseComparisonInput E V)
+  (β : QBDMathlib.Ch14.Coordinates → QBDMathlib.Ch14.SpatialIndex → ℝ)
+  (h : QBDMathlib.Ch14.Coordinates → Matrix QBDMathlib.Ch14.SpatialIndex QBDMathlib.Ch14.SpatialIndex ℝ)
+  (field : QBDMathlib.Ch14.ComponentTest ι → H → H) (action : QBDMathlib.Ch14.Poincare → H ≃ₗᵢ[ℂ] H)
+  (spinAction : QBDMathlib.Ch14.Poincare → Matrix ι ι ℂ) (spectral : Set QBDMathlib.Ch14.MinkowskiVector → SP)
+  (D : Set H) (vac : H) (twoSpin : ℕ) (U : Set QBDMathlib.Ch14.Coordinates)
+  (Ric stress : QBDMathlib.Ch14.Coordinates → QBDMathlib.Ch14.LorentzMatrix) (scalar : QBDMathlib.Ch14.Coordinates → ℝ)
+  (c hbar ell rho : ℝ) : Prop
+'QBDMathlib.Ch14.ContinuumLimitTheorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.continuum_limit.{u_1, u_2, u_3, u_4, u_5} {E : Type u_1} [NormedAddCommGroup E] {V : ℕ → Type u_2}
+  [(n : ℕ) → Fintype (V n)] {ι : Type u_3} {H : Type u_4} {SP : Type u_5} [Fintype ι] [NormedAddCommGroup H]
+  [InnerProductSpace ℂ H] [Zero SP] [CompleteSpace E] {W : Type} (G : QBD.Ch11.CausalGraph W)
+  (r : QBDMathlib.Ch14.Coordinates → QBDMathlib.Ch14.Coordinates → Prop) (S : Set QBDMathlib.Ch14.Coordinates)
+  (φ : W → ↑S) (causal : ℝ → ℝ → (ℝ → QBDMathlib.Ch14.Coordinates) → Prop) (time : QBDMathlib.Ch14.Coordinates → ℝ)
+  (causality : QBDMathlib.Ch14.CausalComparisonInput G r S φ causal time) (spaces : Set GromovHausdorff.GHSpace)
+  {diameter : ℝ} {radius : ℕ → ℝ} {number : ℕ → ℕ} (shrinks : Filter.Tendsto radius Filter.atTop (nhds 0))
+  (bounded : ∀ p ∈ spaces, Metric.diam Set.univ ≤ diameter)
+  (covers : ∀ p ∈ spaces, ∀ (n : ℕ), ∃ s, Cardinal.mk ↑s ≤ ↑(number n) ∧ Set.univ ⊆ ⋃ x ∈ s, Metric.ball x (radius n))
+  (L : QBDMathlib.Ch14.LapseComparisonInput E V) (β : QBDMathlib.Ch14.Coordinates → QBDMathlib.Ch14.SpatialIndex → ℝ)
+  (h : QBDMathlib.Ch14.Coordinates → Matrix QBDMathlib.Ch14.SpatialIndex QBDMathlib.Ch14.SpatialIndex ℝ)
+  (hβ : ∀ (i : QBDMathlib.Ch14.SpatialIndex), ContDiff ℝ ↑⊤ fun x => β x i)
+  (hpos : ∀ (x : QBDMathlib.Ch14.Coordinates), (h x).PosDef)
+  (Reg : QBDMathlib.Ch14.SpatialIndex → QBDMathlib.Ch14.SpatialIndex → ℕ → Prop) (s₀ : ℕ)
+  (hbase : ∀ (i j : QBDMathlib.Ch14.SpatialIndex), Reg i j s₀)
+  (hgain : ∀ (i j : QBDMathlib.Ch14.SpatialIndex) (s : ℕ), Reg i j s → Reg i j (s + 2))
+  (hembed : ∀ (i j : QBDMathlib.Ch14.SpatialIndex) (s k : ℕ), k + 2 < s → Reg i j s → ContDiff ℝ ↑k fun x => h x i j)
+  (divergenceNorm mesh graphSize : ℕ → ℝ) (C₁ C₂ : ℝ) (hmesh : Filter.Tendsto mesh Filter.atTop (nhds 0))
+  (hsize : Filter.Tendsto graphSize Filter.atTop Filter.atTop) (hdiv : ∀ (n : ℕ), 0 ≤ divergenceNorm n)
+  (herr : ∀ (n : ℕ), divergenceNorm n ≤ C₁ * mesh n ^ 2 + C₂ * (Real.log (graphSize n) ^ 2 / √(graphSize n)))
+  (field : QBDMathlib.Ch14.ComponentTest ι → H → H) (action : QBDMathlib.Ch14.Poincare → H ≃ₗᵢ[ℂ] H)
+  (spinAction : QBDMathlib.Ch14.Poincare → Matrix ι ι ℂ) (spectral : Set QBDMathlib.Ch14.MinkowskiVector → SP)
+  (D : Set H) (vac : H) (twoSpin : ℕ)
+  (qft : QBDMathlib.Ch14.WightmanComparisonInput field action spinAction spectral D vac twoSpin)
+  (U : Set QBDMathlib.Ch14.Coordinates) (ho : IsOpen U) (hU : IsPreconnected U)
+  (Ric stress : QBDMathlib.Ch14.Coordinates → QBDMathlib.Ch14.LorentzMatrix) (scalar : QBDMathlib.Ch14.Coordinates → ℝ)
+  {c hbar ell rho : ℝ} (hc : 0 < c) (hh : 0 < hbar) (he : 0 < ell) (hρ : 0 < rho)
+  (pencils :
+    (l : E) →
+      Filter.Tendsto L.u Filter.atTop (nhds l) →
+        QBDMathlib.Ch14.EinsteinComparisonInput U (QBDMathlib.Ch14.admField (L.realize l) β h) Ric stress scalar c hbar
+          (QBDMathlib.Ch14.benchmarkNewton c hbar ell rho)) :
+  QBDMathlib.Ch14.ContinuumLimitTheorem G r S φ causal time spaces divergenceNorm L β h field action spinAction spectral
+    D vac twoSpin U Ric stress scalar c hbar ell rho
+'QBDMathlib.Ch14.continuum_limit' depends on axioms: [propext, Classical.choice, Quot.sound]

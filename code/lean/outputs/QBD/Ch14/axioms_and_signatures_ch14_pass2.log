@@ -1,0 +1,55 @@
+QBD.Ch14.GraphSpacelike {V : Type} (G : QBD.Ch11.CausalGraph V) (u v : V) : Prop
+'QBD.Ch14.GraphSpacelike' does not depend on any axioms
+QBD.Ch14.graphSpacelike_symm {V : Type} {G : QBD.Ch11.CausalGraph V} {u v : V} (h : QBD.Ch14.GraphSpacelike G u v) :
+  QBD.Ch14.GraphSpacelike G v u
+'QBD.Ch14.graphSpacelike_symm' does not depend on any axioms
+QBD.Ch14.graphSpacelike_iff_no_paths {V : Type} (G : QBD.Ch11.CausalGraph V) (u v : V) :
+  QBD.Ch14.GraphSpacelike G u v ↔ (¬∃ n, G.DirPath u v n) ∧ ¬∃ n, G.DirPath v u n
+'QBD.Ch14.graphSpacelike_iff_no_paths' does not depend on any axioms
+QBD.Ch14.koszulSign (p q : Nat) : Int
+'QBD.Ch14.koszulSign' does not depend on any axioms
+QBD.Ch14.koszulSign_mul_self (p q : Nat) : QBD.Ch14.koszulSign p q * QBD.Ch14.koszulSign p q = 1
+'QBD.Ch14.koszulSign_mul_self' depends on axioms: [propext]
+QBD.Ch14.UnitalOperatorMul (A : Type) : Type
+'QBD.Ch14.UnitalOperatorMul' does not depend on any axioms
+QBD.Ch14.SignedPureTensor (A B : Type) : Type
+'QBD.Ch14.SignedPureTensor' does not depend on any axioms
+QBD.Ch14.SignedPureTensor.pure {A B : Type} (a : A) (b : B) (p q : Nat) : QBD.Ch14.SignedPureTensor A B
+'QBD.Ch14.SignedPureTensor.pure' does not depend on any axioms
+QBD.Ch14.SignedPureTensor.scale {A B : Type} (s : Int) (x : QBD.Ch14.SignedPureTensor A B) :
+  QBD.Ch14.SignedPureTensor A B
+'QBD.Ch14.SignedPureTensor.scale' does not depend on any axioms
+QBD.Ch14.SignedPureTensor.comp {A B : Type} [Mul A] [Mul B] (x y : QBD.Ch14.SignedPureTensor A B) :
+  QBD.Ch14.SignedPureTensor A B
+'QBD.Ch14.SignedPureTensor.comp' does not depend on any axioms
+QBD.Ch14.SignedPureTensor.pure_mul {A B : Type} [Mul A] [Mul B] (a c : A) (b d : B) (p q r s : Nat) :
+  QBD.Ch14.SignedPureTensor.pure a b p q * QBD.Ch14.SignedPureTensor.pure c d r s =
+    QBD.Ch14.SignedPureTensor.scale (QBD.Ch14.koszulSign q r)
+      (QBD.Ch14.SignedPureTensor.pure (a * c) (b * d) (p + r) (q + s))
+'QBD.Ch14.SignedPureTensor.pure_mul' depends on axioms: [propext]
+QBD.Ch14.SignedPureTensor.disjoint_supercommute {A B : Type} [QBD.Ch14.UnitalOperatorMul A]
+  [QBD.Ch14.UnitalOperatorMul B] (a : A) (b : B) (p q : Nat) :
+  QBD.Ch14.SignedPureTensor.pure a 1 p 0 * QBD.Ch14.SignedPureTensor.pure 1 b 0 q =
+    QBD.Ch14.SignedPureTensor.scale (QBD.Ch14.koszulSign p q)
+      (QBD.Ch14.SignedPureTensor.pure 1 b 0 q * QBD.Ch14.SignedPureTensor.pure a 1 p 0)
+'QBD.Ch14.SignedPureTensor.disjoint_supercommute' depends on axioms: [propext]
+QBD.Ch14.SignedPureTensor.disjoint_even_commute {A B : Type} [QBD.Ch14.UnitalOperatorMul A]
+  [QBD.Ch14.UnitalOperatorMul B] (a : A) (b : B) (q : Nat) :
+  QBD.Ch14.SignedPureTensor.pure a 1 0 0 * QBD.Ch14.SignedPureTensor.pure 1 b 0 q =
+    QBD.Ch14.SignedPureTensor.pure 1 b 0 q * QBD.Ch14.SignedPureTensor.pure a 1 0 0
+'QBD.Ch14.SignedPureTensor.disjoint_even_commute' depends on axioms: [propext]
+QBD.Ch14.spinParity (twoSpin : Nat) : Nat
+'QBD.Ch14.spinParity' does not depend on any axioms
+QBD.Ch14.spinParity_cases (n : Nat) : QBD.Ch14.spinParity n = 0 ∨ QBD.Ch14.spinParity n = 1
+'QBD.Ch14.spinParity_cases' depends on axioms: [propext, Quot.sound]
+QBD.Ch14.spinParity_self_sign (n : Nat) :
+  QBD.Ch14.koszulSign (QBD.Ch14.spinParity n) (QBD.Ch14.spinParity n) = (-1) ^ QBD.Ch14.spinParity n
+'QBD.Ch14.spinParity_self_sign' depends on axioms: [propext, Quot.sound]
+QBD.Ch14.spinParity_sign (n : Nat) : (-1) ^ QBD.Ch14.spinParity n = (-1) ^ n
+'QBD.Ch14.spinParity_sign' depends on axioms: [propext, Quot.sound]
+QBD.Ch14.integer_spin_sign (n : Nat) :
+  QBD.Ch14.koszulSign (QBD.Ch14.spinParity (2 * n)) (QBD.Ch14.spinParity (2 * n)) = 1
+'QBD.Ch14.integer_spin_sign' depends on axioms: [propext, Quot.sound]
+QBD.Ch14.half_integer_spin_sign (n : Nat) :
+  QBD.Ch14.koszulSign (QBD.Ch14.spinParity (2 * n + 1)) (QBD.Ch14.spinParity (2 * n + 1)) = -1
+'QBD.Ch14.half_integer_spin_sign' depends on axioms: [propext, Quot.sound]

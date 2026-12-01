@@ -1,0 +1,61 @@
+QBD.Ch14.CausalOrder {V : Type} (G : QBD.Ch11.CausalGraph V) (x y : V) : Prop
+'QBD.Ch14.CausalOrder' does not depend on any axioms
+QBD.Ch14.IsAcyclic {V : Type} (G : QBD.Ch11.CausalGraph V) : Prop
+'QBD.Ch14.IsAcyclic' does not depend on any axioms
+QBD.Ch14.causalFuture {V : Type} (r : V → V → Prop) (p x : V) : Prop
+'QBD.Ch14.causalFuture' does not depend on any axioms
+QBD.Ch14.causalPast {V : Type} (r : V → V → Prop) (q x : V) : Prop
+'QBD.Ch14.causalPast' does not depend on any axioms
+QBD.Ch14.causalDiamond {V : Type} (r : V → V → Prop) (p q x : V) : Prop
+'QBD.Ch14.causalDiamond' does not depend on any axioms
+QBD.Ch14.OrderEmbedding {V M : Type} (r : V → V → Prop) (s : M → M → Prop) : Type
+'QBD.Ch14.OrderEmbedding' does not depend on any axioms
+QBD.Ch14.OrderIsomorphism {V M : Type} (r : V → V → Prop) (s : M → M → Prop) : Type
+'QBD.Ch14.OrderIsomorphism' does not depend on any axioms
+QBD.Ch14.causalOrder_trans {V : Type} (G : QBD.Ch11.CausalGraph V) {x y z : V} (h : QBD.Ch14.CausalOrder G x y)
+  (k : QBD.Ch14.CausalOrder G y z) : QBD.Ch14.CausalOrder G x z
+'QBD.Ch14.causalOrder_trans' depends on axioms: [propext, Quot.sound]
+QBD.Ch14.causalOrder_strict {V : Type} (G : QBD.Ch11.CausalGraph V) (h : QBD.Ch14.IsAcyclic G) :
+  (∀ (x : V), ¬QBD.Ch14.CausalOrder G x x) ∧
+    (∀ (x y : V), QBD.Ch14.CausalOrder G x y → ¬QBD.Ch14.CausalOrder G y x) ∧
+      ∀ (x y z : V), QBD.Ch14.CausalOrder G x y → QBD.Ch14.CausalOrder G y z → QBD.Ch14.CausalOrder G x z
+'QBD.Ch14.causalOrder_strict' depends on axioms: [propext, Quot.sound]
+QBD.Ch14.causalIsomorphism {V M : Type} (r : V → V → Prop) (s : M → M → Prop) (φ : V → M) (hinj : Function.Injective φ)
+  (hsurj : Function.Surjective φ) (hrel : ∀ (x y : V), r x y ↔ s (φ x) (φ y)) : QBD.Ch14.OrderIsomorphism r s
+'QBD.Ch14.causalIsomorphism' does not depend on any axioms
+QBD.Ch14.OrderIsomorphism.future_iff {V M : Type} {r : V → V → Prop} {s : M → M → Prop}
+  (φ : QBD.Ch14.OrderIsomorphism r s) (p x : V) :
+  QBD.Ch14.causalFuture r p x ↔ QBD.Ch14.causalFuture s (φ.toFun p) (φ.toFun x)
+'QBD.Ch14.OrderIsomorphism.future_iff' does not depend on any axioms
+QBD.Ch14.OrderIsomorphism.past_iff {V M : Type} {r : V → V → Prop} {s : M → M → Prop}
+  (φ : QBD.Ch14.OrderIsomorphism r s) (q x : V) :
+  QBD.Ch14.causalPast r q x ↔ QBD.Ch14.causalPast s (φ.toFun q) (φ.toFun x)
+'QBD.Ch14.OrderIsomorphism.past_iff' does not depend on any axioms
+QBD.Ch14.OrderIsomorphism.diamond_iff {V M : Type} {r : V → V → Prop} {s : M → M → Prop}
+  (φ : QBD.Ch14.OrderIsomorphism r s) (p q x : V) :
+  QBD.Ch14.causalDiamond r p q x ↔ QBD.Ch14.causalDiamond s (φ.toFun p) (φ.toFun q) (φ.toFun x)
+'QBD.Ch14.OrderIsomorphism.diamond_iff' does not depend on any axioms
+QBD.Ch14.OrderIsomorphism.future_image {V M : Type} {r : V → V → Prop} {s : M → M → Prop}
+  (φ : QBD.Ch14.OrderIsomorphism r s) (p : V) (z : M) :
+  (∃ x, QBD.Ch14.causalFuture r p x ∧ φ.toFun x = z) ↔ QBD.Ch14.causalFuture s (φ.toFun p) z
+'QBD.Ch14.OrderIsomorphism.future_image' does not depend on any axioms
+QBD.Ch14.OrderIsomorphism.past_image {V M : Type} {r : V → V → Prop} {s : M → M → Prop}
+  (φ : QBD.Ch14.OrderIsomorphism r s) (q : V) (z : M) :
+  (∃ x, QBD.Ch14.causalPast r q x ∧ φ.toFun x = z) ↔ QBD.Ch14.causalPast s (φ.toFun q) z
+'QBD.Ch14.OrderIsomorphism.past_image' does not depend on any axioms
+QBD.Ch14.OrderIsomorphism.diamond_image {V M : Type} {r : V → V → Prop} {s : M → M → Prop}
+  (φ : QBD.Ch14.OrderIsomorphism r s) (p q : V) (z : M) :
+  (∃ x, QBD.Ch14.causalDiamond r p q x ∧ φ.toFun x = z) ↔ QBD.Ch14.causalDiamond s (φ.toFun p) (φ.toFun q) z
+'QBD.Ch14.OrderIsomorphism.diamond_image' does not depend on any axioms
+QBD.Ch14.walk_rel_of_pos {V : Type} {r : V → V → Prop} (htrans : ∀ {x y z : V}, r x y → r y z → r x z) {x y : V}
+  {n : Nat} (h : QBD.Ch11.CausalGraph.Walk r x y n) (hn : 0 < n) : r x y
+'QBD.Ch14.walk_rel_of_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBD.Ch14.no_closed_causal_walk {V : Type} {r : V → V → Prop} (hirr : ∀ (x : V), ¬r x x)
+  (htrans : ∀ {x y z : V}, r x y → r y z → r x z) (x : V) (n : Nat) (hn : 0 < n) : ¬QBD.Ch11.CausalGraph.Walk r x x n
+'QBD.Ch14.no_closed_causal_walk' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBD.Ch14.no_closed_graph_causal_walk {V : Type} (G : QBD.Ch11.CausalGraph V) (h : QBD.Ch14.IsAcyclic G) (x : V)
+  (n : Nat) (hn : 0 < n) : ¬QBD.Ch11.CausalGraph.Walk (QBD.Ch14.CausalOrder G) x x n
+'QBD.Ch14.no_closed_graph_causal_walk' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBD.Ch14.finite_causal_diamond {V : Type} (r : V → V → Prop) (p q : V) (vertices : List V) :
+  ∃ diamond, diamond.Sublist vertices ∧ ∀ (x : V), x ∈ diamond ↔ x ∈ vertices ∧ QBD.Ch14.causalDiamond r p q x
+'QBD.Ch14.finite_causal_diamond' depends on axioms: [propext, Classical.choice, Quot.sound]

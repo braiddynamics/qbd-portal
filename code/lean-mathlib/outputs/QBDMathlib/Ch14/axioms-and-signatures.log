@@ -1,0 +1,378 @@
+QBDMathlib.Ch14.SpatialIndex : Type
+'QBDMathlib.Ch14.SpatialIndex' does not depend on any axioms
+QBDMathlib.Ch14.SpacetimeIndex : Type
+'QBDMathlib.Ch14.SpacetimeIndex' does not depend on any axioms
+QBDMathlib.Ch14.SplitIndex : Type
+'QBDMathlib.Ch14.SplitIndex' does not depend on any axioms
+QBDMathlib.Ch14.spacetimeIndex : QBDMathlib.Ch14.SplitIndex ≃ QBDMathlib.Ch14.SpacetimeIndex
+'QBDMathlib.Ch14.spacetimeIndex' depends on axioms: [propext, Quot.sound]
+QBDMathlib.Ch14.timeBlock (t : ℝ) : Matrix (Fin 1) (Fin 1) ℝ
+'QBDMathlib.Ch14.timeBlock' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.shiftColumn (β : QBDMathlib.Ch14.SpatialIndex → ℝ) : Matrix QBDMathlib.Ch14.SpatialIndex (Fin 1) ℝ
+'QBDMathlib.Ch14.shiftColumn' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.minkowski : Matrix QBDMathlib.Ch14.SpacetimeIndex QBDMathlib.Ch14.SpacetimeIndex ℝ
+'QBDMathlib.Ch14.minkowski' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.admBlocks (N : ℝ) (β : QBDMathlib.Ch14.SpatialIndex → ℝ)
+  (g : Matrix QBDMathlib.Ch14.SpatialIndex QBDMathlib.Ch14.SpatialIndex ℝ) :
+  Matrix QBDMathlib.Ch14.SplitIndex QBDMathlib.Ch14.SplitIndex ℝ
+'QBDMathlib.Ch14.admBlocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.admMetric (N : ℝ) (β : QBDMathlib.Ch14.SpatialIndex → ℝ)
+  (g : Matrix QBDMathlib.Ch14.SpatialIndex QBDMathlib.Ch14.SpatialIndex ℝ) :
+  Matrix QBDMathlib.Ch14.SpacetimeIndex QBDMathlib.Ch14.SpacetimeIndex ℝ
+'QBDMathlib.Ch14.admMetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.localCausalAverage.{u_1, u_2} {X : Type u_1} {V : Type u_2} [Fintype V] (ψ : X → V → ℝ) (f : V → ℝ)
+  (x : X) : ℝ
+'QBDMathlib.Ch14.localCausalAverage' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.quadraticForm.{u_1} {ι : Type u_1} [Fintype ι] (g : Matrix ι ι ℝ) (v : ι → ℝ) : ℝ
+'QBDMathlib.Ch14.quadraticForm' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.localCausalAverageLinear.{u_1, u_2} {X : Type u_1} {V : Type u_2} [Fintype V] (ψ : X → V → ℝ) :
+  (V → ℝ) →ₗ[ℝ] X → ℝ
+'QBDMathlib.Ch14.localCausalAverageLinear' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.localCausalAverage_const.{u_1, u_2} {X : Type u_1} {V : Type u_2} [Fintype V] (ψ : X → V → ℝ)
+  (hnormalized : ∀ (x : X), ∑ v, ψ x v = 1) (c : ℝ) (x : X) : QBDMathlib.Ch14.localCausalAverage ψ (fun x => c) x = c
+'QBDMathlib.Ch14.localCausalAverage_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.localCausalAverage_bounds.{u_1, u_2} {X : Type u_1} {V : Type u_2} [Fintype V] (ψ : X → V → ℝ)
+  (f : V → ℝ) (hnonneg : ∀ (x : X) (v : V), 0 ≤ ψ x v) (hnormalized : ∀ (x : X), ∑ v, ψ x v = 1) {lo hi : ℝ}
+  (hlow : ∀ (v : V), lo ≤ f v) (hhigh : ∀ (v : V), f v ≤ hi) (x : X) :
+  lo ≤ QBDMathlib.Ch14.localCausalAverage ψ f x ∧ QBDMathlib.Ch14.localCausalAverage ψ f x ≤ hi
+'QBDMathlib.Ch14.localCausalAverage_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.localCausalAverage_lower.{u_1, u_2} {X : Type u_1} {V : Type u_2} [Fintype V] (ψ : X → V → ℝ)
+  (f : V → ℝ) (hnonneg : ∀ (x : X) (v : V), 0 ≤ ψ x v) (hnormalized : ∀ (x : X), ∑ v, ψ x v = 1) {c : ℝ}
+  (hc : ∀ (v : V), c ≤ f v) (x : X) : c ≤ QBDMathlib.Ch14.localCausalAverage ψ f x
+'QBDMathlib.Ch14.localCausalAverage_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.localCausalAverage_positive.{u_1, u_2} {X : Type u_1} {V : Type u_2} [Fintype V] (ψ : X → V → ℝ)
+  (f : V → ℝ) (hnonneg : ∀ (x : X) (v : V), 0 ≤ ψ x v) (hnormalized : ∀ (x : X), ∑ v, ψ x v = 1) {c : ℝ} (hc : 0 < c)
+  (hf : ∀ (v : V), c ≤ f v) (x : X) : 0 < QBDMathlib.Ch14.localCausalAverage ψ f x
+'QBDMathlib.Ch14.localCausalAverage_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.normalizedKernel.{u_1, u_2} {X : Type u_1} {V : Type u_2} [Fintype V] (ψ : X → V → ℝ) (x : X) (v : V) :
+  ℝ
+'QBDMathlib.Ch14.normalizedKernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.normalizedKernel_partition.{u_1, u_2} {X : Type u_1} {V : Type u_2} [Fintype V] (ψ : X → V → ℝ) (x : X)
+  (hnonneg : ∀ (v : V), 0 ≤ ψ x v) (hpos : 0 < ∑ v, ψ x v) :
+  (∀ (v : V), 0 ≤ QBDMathlib.Ch14.normalizedKernel ψ x v) ∧ ∑ v, QBDMathlib.Ch14.normalizedKernel ψ x v = 1
+'QBDMathlib.Ch14.normalizedKernel_partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.normalizedKernel_smooth.{u_1, u_2} {X : Type u_1} {V : Type u_2} [Fintype V] [NormedAddCommGroup X]
+  [NormedSpace ℝ X] (ψ : X → V → ℝ) (hψ : ∀ (v : V), ContDiff ℝ ↑⊤ fun x => ψ x v) (hpos : ∀ (x : X), 0 < ∑ j, ψ x j)
+  (v : V) : ContDiff ℝ ↑⊤ fun x => QBDMathlib.Ch14.normalizedKernel ψ x v
+'QBDMathlib.Ch14.normalizedKernel_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.localCausalAverage_min_max.{u_1, u_2} {X : Type u_1} {V : Type u_2} [Fintype V] [Nonempty V]
+  (ψ : X → V → ℝ) (f : V → ℝ) (hnonneg : ∀ (x : X) (v : V), 0 ≤ ψ x v) (hnormalized : ∀ (x : X), ∑ v, ψ x v = 1)
+  (x : X) :
+  Finset.univ.inf' ⋯ f ≤ QBDMathlib.Ch14.localCausalAverage ψ f x ∧
+    QBDMathlib.Ch14.localCausalAverage ψ f x ≤ Finset.univ.sup' ⋯ f
+'QBDMathlib.Ch14.localCausalAverage_min_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.localCausalAverage_smooth.{u_1, u_2} {X : Type u_1} {V : Type u_2} [Fintype V] [NormedAddCommGroup X]
+  [NormedSpace ℝ X] (ψ : X → V → ℝ) (f : V → ℝ) (hψ : ∀ (v : V), ContDiff ℝ ↑⊤ fun x => ψ x v) :
+  ContDiff ℝ (↑⊤) (QBDMathlib.Ch14.localCausalAverage ψ f)
+'QBDMathlib.Ch14.localCausalAverage_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.cauchySeq_of_summable_steps.{u_1} {E : Type u_1} [NormedAddCommGroup E] (u : ℕ → E)
+  (h : Summable fun n => ‖u (n + 1) - u n‖) : CauchySeq u
+'QBDMathlib.Ch14.cauchySeq_of_summable_steps' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.sobolev_limit_unique.{u_1} {E : Type u_1} [NormedAddCommGroup E] [CompleteSpace E] (u : ℕ → E)
+  (h : CauchySeq u) : ∃! l, Filter.Tendsto u Filter.atTop (nhds l)
+'QBDMathlib.Ch14.sobolev_limit_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.sobolev_limit_of_summable_steps.{u_1} {E : Type u_1} [NormedAddCommGroup E] [CompleteSpace E]
+  (u : ℕ → E) (h : Summable fun n => ‖u (n + 1) - u n‖) : CauchySeq u ∧ ∃! l, Filter.Tendsto u Filter.atTop (nhds l)
+'QBDMathlib.Ch14.sobolev_limit_of_summable_steps' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.sobolev_limit_compatible.{u_1, u_2} {E : Type u_1} {F : Type u_2} [NormedAddCommGroup E]
+  [NormedAddCommGroup F] (embed : E → F) (he : Continuous embed) {u : ℕ → E} {v : ℕ → F} {l : E} {m : F}
+  (hlevels : ∀ (n : ℕ), embed (u n) = v n) (hu : Filter.Tendsto u Filter.atTop (nhds l))
+  (hv : Filter.Tendsto v Filter.atTop (nhds m)) : embed l = m
+'QBDMathlib.Ch14.sobolev_limit_compatible' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.sobolev_ladder_limits.{u_3} (H : ℕ → Type u_3) [(k : ℕ) → NormedAddCommGroup (H k)]
+  [∀ (k : ℕ), CompleteSpace (H k)] (u : (k : ℕ) → ℕ → H k) (embed : (k : ℕ) → H (k + 1) → H k)
+  (he : ∀ (k : ℕ), Continuous (embed k)) (hseq : ∀ (k n : ℕ), embed k (u (k + 1) n) = u k n)
+  (hsteps : ∀ (k : ℕ), Summable fun n => ‖u k (n + 1) - u k n‖) :
+  ∃! l, (∀ (k : ℕ), Filter.Tendsto (u k) Filter.atTop (nhds (l k))) ∧ ∀ (k : ℕ), embed k (l (k + 1)) = l k
+'QBDMathlib.Ch14.sobolev_ladder_limits' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.tetradBlocks (N : ℝ) (β : QBDMathlib.Ch14.SpatialIndex → ℝ)
+  (E : Matrix QBDMathlib.Ch14.SpatialIndex QBDMathlib.Ch14.SpatialIndex ℝ) :
+  Matrix QBDMathlib.Ch14.SplitIndex QBDMathlib.Ch14.SplitIndex ℝ
+'QBDMathlib.Ch14.tetradBlocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.admTetrad (N : ℝ) (β : QBDMathlib.Ch14.SpatialIndex → ℝ)
+  (E : Matrix QBDMathlib.Ch14.SpatialIndex QBDMathlib.Ch14.SpatialIndex ℝ) :
+  Matrix QBDMathlib.Ch14.SpacetimeIndex QBDMathlib.Ch14.SpacetimeIndex ℝ
+'QBDMathlib.Ch14.admTetrad' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.adm_tetrad_decomposition (N : ℝ) (β : QBDMathlib.Ch14.SpatialIndex → ℝ)
+  (g E : Matrix QBDMathlib.Ch14.SpatialIndex QBDMathlib.Ch14.SpatialIndex ℝ) (hE : E.transpose * E = g) :
+  (QBDMathlib.Ch14.admTetrad N β E).transpose * QBDMathlib.Ch14.minkowski * QBDMathlib.Ch14.admTetrad N β E =
+    QBDMathlib.Ch14.admMetric N β g
+'QBDMathlib.Ch14.adm_tetrad_decomposition' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.adm_tetrad_det (N : ℝ) (β : QBDMathlib.Ch14.SpatialIndex → ℝ)
+  (E : Matrix QBDMathlib.Ch14.SpatialIndex QBDMathlib.Ch14.SpatialIndex ℝ) :
+  (QBDMathlib.Ch14.admTetrad N β E).det = N * E.det
+'QBDMathlib.Ch14.adm_tetrad_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.adm_tetrad_det_ne_zero {N : ℝ} (hN : 0 < N) (β : QBDMathlib.Ch14.SpatialIndex → ℝ)
+  (E : Matrix QBDMathlib.Ch14.SpatialIndex QBDMathlib.Ch14.SpatialIndex ℝ) (hE : E.det ≠ 0) :
+  (QBDMathlib.Ch14.admTetrad N β E).det ≠ 0
+'QBDMathlib.Ch14.adm_tetrad_det_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.spatial_triad_exists (g : Matrix QBDMathlib.Ch14.SpatialIndex QBDMathlib.Ch14.SpatialIndex ℝ)
+  (hg : g.PosDef) : ∃ E, E.transpose * E = g ∧ E.det ≠ 0
+'QBDMathlib.Ch14.spatial_triad_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.minkowski_det : QBDMathlib.Ch14.minkowski.det = -1
+'QBDMathlib.Ch14.minkowski_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.adm_metric_det (N : ℝ) (β : QBDMathlib.Ch14.SpatialIndex → ℝ)
+  (g : Matrix QBDMathlib.Ch14.SpatialIndex QBDMathlib.Ch14.SpatialIndex ℝ) (hg : g.PosDef) :
+  (QBDMathlib.Ch14.admMetric N β g).det = -N ^ 2 * g.det
+'QBDMathlib.Ch14.adm_metric_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.adm_lorentzian_signature {N : ℝ} (hN : 0 < N) (β : QBDMathlib.Ch14.SpatialIndex → ℝ)
+  (g : Matrix QBDMathlib.Ch14.SpatialIndex QBDMathlib.Ch14.SpatialIndex ℝ) (hg : g.PosDef) :
+  ∃ e, IsUnit e ∧ e.transpose * QBDMathlib.Ch14.minkowski * e = QBDMathlib.Ch14.admMetric N β g
+'QBDMathlib.Ch14.adm_lorentzian_signature' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.adm_metric_det_neg {N : ℝ} (hN : 0 < N) (β : QBDMathlib.Ch14.SpatialIndex → ℝ)
+  (g : Matrix QBDMathlib.Ch14.SpatialIndex QBDMathlib.Ch14.SpatialIndex ℝ) (hg : g.PosDef) :
+  (QBDMathlib.Ch14.admMetric N β g).det < 0
+'QBDMathlib.Ch14.adm_metric_det_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.continuous_quadraticForm.{u_1} {ι : Type u_1} [Fintype ι] :
+  Continuous fun p => QBDMathlib.Ch14.quadraticForm p.1 p.2
+'QBDMathlib.Ch14.continuous_quadraticForm' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.limiting_lightlike.{u_1} {ι : Type u_1} [Fintype ι] {g : Matrix ι ι ℝ} {k : ι → ℝ}
+  {gn : ℕ → Matrix ι ι ℝ} {kn : ℕ → ι → ℝ} (hg : Filter.Tendsto gn Filter.atTop (nhds g))
+  (hk : Filter.Tendsto kn Filter.atTop (nhds k))
+  (hnull : Filter.Tendsto (fun n => QBDMathlib.Ch14.quadraticForm (gn n) (kn n)) Filter.atTop (nhds 0)) :
+  QBDMathlib.Ch14.quadraticForm g k = 0
+'QBDMathlib.Ch14.limiting_lightlike' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.quadraticForm_reindex.{u_1, u_2} {ι : Type u_1} {κ : Type u_2} [Fintype ι] [Fintype κ] (e : ι ≃ κ)
+  (g : Matrix ι ι ℝ) (v : κ → ℝ) :
+  QBDMathlib.Ch14.quadraticForm ((Matrix.reindex e e) g) v = QBDMathlib.Ch14.quadraticForm g (v ∘ ⇑e)
+'QBDMathlib.Ch14.quadraticForm_reindex' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.spatialPart (k : QBDMathlib.Ch14.SpacetimeIndex → ℝ) : QBDMathlib.Ch14.SpatialIndex → ℝ
+'QBDMathlib.Ch14.spatialPart' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.adm_line_element (N : ℝ) (β : QBDMathlib.Ch14.SpatialIndex → ℝ)
+  (g : Matrix QBDMathlib.Ch14.SpatialIndex QBDMathlib.Ch14.SpatialIndex ℝ) (k : QBDMathlib.Ch14.SpacetimeIndex → ℝ) :
+  QBDMathlib.Ch14.quadraticForm (QBDMathlib.Ch14.admMetric N β g) k =
+    -N ^ 2 * k 0 ^ 2 + QBDMathlib.Ch14.quadraticForm g (QBDMathlib.Ch14.spatialPart k + k 0 • β)
+'QBDMathlib.Ch14.adm_line_element' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.admSpatialSlice : Submodule ℝ (QBDMathlib.Ch14.SpacetimeIndex → ℝ)
+'QBDMathlib.Ch14.admSpatialSlice' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.admSpatialSliceEquiv : ↥QBDMathlib.Ch14.admSpatialSlice ≃ₗ[ℝ] QBDMathlib.Ch14.SpatialIndex → ℝ
+'QBDMathlib.Ch14.admSpatialSliceEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.adm_spatial_finrank : Module.finrank ℝ ↥QBDMathlib.Ch14.admSpatialSlice = 3
+'QBDMathlib.Ch14.adm_spatial_finrank' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.adm_spatial_positive (N : ℝ) (β : QBDMathlib.Ch14.SpatialIndex → ℝ)
+  (g : Matrix QBDMathlib.Ch14.SpatialIndex QBDMathlib.Ch14.SpatialIndex ℝ) (hg : g.PosDef)
+  (k : QBDMathlib.Ch14.SpacetimeIndex → ℝ) (ht : k 0 = 0) (hk : QBDMathlib.Ch14.spatialPart k ≠ 0) :
+  0 < QBDMathlib.Ch14.quadraticForm (QBDMathlib.Ch14.admMetric N β g) k
+'QBDMathlib.Ch14.adm_spatial_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.adm_spatial_slice_pos (N : ℝ) (β : QBDMathlib.Ch14.SpatialIndex → ℝ)
+  (g : Matrix QBDMathlib.Ch14.SpatialIndex QBDMathlib.Ch14.SpatialIndex ℝ) (hg : g.PosDef)
+  (k : ↥QBDMathlib.Ch14.admSpatialSlice) (hk : k ≠ 0) :
+  0 < QBDMathlib.Ch14.quadraticForm (QBDMathlib.Ch14.admMetric N β g) ↑k
+'QBDMathlib.Ch14.adm_spatial_slice_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.adm_timelike_direction {N : ℝ} (hN : 0 < N) (β : QBDMathlib.Ch14.SpatialIndex → ℝ)
+  (g : Matrix QBDMathlib.Ch14.SpatialIndex QBDMathlib.Ch14.SpatialIndex ℝ) :
+  ∃ k, k 0 = 1 ∧ QBDMathlib.Ch14.quadraticForm (QBDMathlib.Ch14.admMetric N β g) k < 0
+'QBDMathlib.Ch14.adm_timelike_direction' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.zero_shift_quadraticForm (N : ℝ)
+  (g : Matrix QBDMathlib.Ch14.SpatialIndex QBDMathlib.Ch14.SpatialIndex ℝ) (k : QBDMathlib.Ch14.SpacetimeIndex → ℝ) :
+  QBDMathlib.Ch14.quadraticForm (QBDMathlib.Ch14.admMetric N 0 g) k =
+    -N ^ 2 * k 0 ^ 2 + QBDMathlib.Ch14.quadraticForm g (QBDMathlib.Ch14.spatialPart k)
+'QBDMathlib.Ch14.zero_shift_quadraticForm' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.spatialNorm (g : Matrix QBDMathlib.Ch14.SpatialIndex QBDMathlib.Ch14.SpatialIndex ℝ)
+  (v : QBDMathlib.Ch14.SpatialIndex → ℝ) : ℝ
+'QBDMathlib.Ch14.spatialNorm' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.zero_shift_null_iff {N : ℝ} (hN : 0 < N)
+  (g : Matrix QBDMathlib.Ch14.SpatialIndex QBDMathlib.Ch14.SpatialIndex ℝ) (hg : g.PosDef)
+  (k : QBDMathlib.Ch14.SpacetimeIndex → ℝ) :
+  QBDMathlib.Ch14.quadraticForm (QBDMathlib.Ch14.admMetric N 0 g) k = 0 ↔
+    QBDMathlib.Ch14.spatialNorm g (QBDMathlib.Ch14.spatialPart k) = N * |k 0|
+'QBDMathlib.Ch14.zero_shift_null_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.IsGlobalTime.{u_1} {M : Type u_1} (causal : ℝ → ℝ → (ℝ → M) → Prop) (T : M → ℝ) : Prop
+'QBDMathlib.Ch14.IsGlobalTime' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.IsSmoothGlobalTime.{u_1} {M : Type u_1} [NormedAddCommGroup M] [NormedSpace ℝ M]
+  (causal : ℝ → ℝ → (ℝ → M) → Prop) (T : M → ℝ) : Prop
+'QBDMathlib.Ch14.IsSmoothGlobalTime' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.globalTime_lt_of_causal_curve.{u_1} {M : Type u_1} {causal : ℝ → ℝ → (ℝ → M) → Prop} {T : M → ℝ}
+  (hT : QBDMathlib.Ch14.IsGlobalTime causal T) {a b : ℝ} {γ : ℝ → M} (hγ : causal a b γ) (hab : a < b) :
+  T (γ a) < T (γ b)
+'QBDMathlib.Ch14.globalTime_lt_of_causal_curve' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.no_closed_causal_curve.{u_1} {M : Type u_1} {causal : ℝ → ℝ → (ℝ → M) → Prop} {T : M → ℝ}
+  (hT : QBDMathlib.Ch14.IsGlobalTime causal T) {a b : ℝ} {γ : ℝ → M} (hγ : causal a b γ) (hab : a < b) : γ a ≠ γ b
+'QBDMathlib.Ch14.no_closed_causal_curve' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.compact_diamond_of_closed_comparison.{u_1} {M : Type u_1} [TopologicalSpace M]
+  {diamond cylinder : Set M} (hclosed : IsClosed diamond) (hcylinder : IsCompact cylinder)
+  (hcontained : diamond ⊆ cylinder) : IsCompact diamond
+'QBDMathlib.Ch14.compact_diamond_of_closed_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.compact_diamond_time_slab.{u_1} {M : Type u_1} [TopologicalSpace M] (diamond : Set M)
+  (hd : IsCompact diamond) (T : M → ℝ) (hT : Continuous T) (t₀ t₁ : ℝ) : IsCompact (diamond ∩ T ⁻¹' Set.Icc t₀ t₁)
+'QBDMathlib.Ch14.compact_diamond_time_slab' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.IsSmoothManifoldGlobalTime.{u_1, u_2, u_3} {E : Type u_1} {H : Type u_2} {M : Type u_3}
+  [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H] [TopologicalSpace M] [ChartedSpace H M]
+  (I : ModelWithCorners ℝ E H) (causal : ℝ → ℝ → (ℝ → M) → Prop) (T : M → ℝ) : Prop
+'QBDMathlib.Ch14.IsSmoothManifoldGlobalTime' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.manifold_compact_diamond_time_slab.{u_1, u_2, u_3} {E : Type u_1} {H : Type u_2} {M : Type u_3}
+  [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H] [TopologicalSpace M] [ChartedSpace H M]
+  (I : ModelWithCorners ℝ E H) {causal : ℝ → ℝ → (ℝ → M) → Prop} {T : M → ℝ}
+  (hT : QBDMathlib.Ch14.IsSmoothManifoldGlobalTime I causal T) (diamond : Set M) (hd : IsCompact diamond) (t₀ t₁ : ℝ) :
+  IsCompact (diamond ∩ T ⁻¹' Set.Icc t₀ t₁)
+'QBDMathlib.Ch14.manifold_compact_diamond_time_slab' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.finite_causal_diamond_compact {V : Type} [TopologicalSpace V] (r : V → V → Prop) (p q : V) (s : Set V)
+  (hs : s.Finite) : IsCompact (s ∩ {x | QBD.Ch14.causalDiamond r p q x})
+'QBDMathlib.Ch14.finite_causal_diamond_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.Coordinates : Type
+'QBDMathlib.Ch14.Coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.PhasePoint : Type
+'QBDMathlib.Ch14.PhasePoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.coordinateVector (i : QBDMathlib.Ch14.SpacetimeIndex) : QBDMathlib.Ch14.Coordinates
+'QBDMathlib.Ch14.coordinateVector' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.variedAction (L : QBDMathlib.Ch14.PhasePoint → ℝ) (a b : ℝ) (γ v : ℝ → QBDMathlib.Ch14.Coordinates)
+  (i : QBDMathlib.Ch14.SpacetimeIndex) (φ : ℝ → ℝ) (ε : ℝ) : ℝ
+'QBDMathlib.Ch14.variedAction' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.IsStationary (L : QBDMathlib.Ch14.PhasePoint → ℝ) (a b : ℝ) (γ v : ℝ → QBDMathlib.Ch14.Coordinates) :
+  Prop
+'QBDMathlib.Ch14.IsStationary' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.positionPartial (L : QBDMathlib.Ch14.PhasePoint → ℝ) (p : QBDMathlib.Ch14.PhasePoint)
+  (i : QBDMathlib.Ch14.SpacetimeIndex) : ℝ
+'QBDMathlib.Ch14.positionPartial' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.velocityPartial (L : QBDMathlib.Ch14.PhasePoint → ℝ) (p : QBDMathlib.Ch14.PhasePoint)
+  (i : QBDMathlib.Ch14.SpacetimeIndex) : ℝ
+'QBDMathlib.Ch14.velocityPartial' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.action_first_variation (L : QBDMathlib.Ch14.PhasePoint → ℝ) (hL : ContDiff ℝ 2 L) (a b : ℝ)
+  (γ v : ℝ → QBDMathlib.Ch14.Coordinates) (hγ : ContDiff ℝ 1 γ) (hv : ContDiff ℝ 1 v)
+  (i : QBDMathlib.Ch14.SpacetimeIndex) (φ : ℝ → ℝ) (hφ : ContDiff ℝ (↑⊤) φ) :
+  HasDerivAt (QBDMathlib.Ch14.variedAction L a b γ v i φ)
+    (∫ (t : ℝ) in a..b,
+      QBDMathlib.Ch14.positionPartial L (γ t, v t) i * φ t + QBDMathlib.Ch14.velocityPartial L (γ t, v t) i * deriv φ t)
+    0
+'QBDMathlib.Ch14.action_first_variation' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.euler_lagrange (L : QBDMathlib.Ch14.PhasePoint → ℝ) (hL : ContDiff ℝ 2 L) {a b : ℝ}
+  (γ v : ℝ → QBDMathlib.Ch14.Coordinates) (hγ : ContDiff ℝ 1 γ) (hv : ContDiff ℝ 1 v)
+  (hs : QBDMathlib.Ch14.IsStationary L a b γ v) (i : QBDMathlib.Ch14.SpacetimeIndex) :
+  Set.EqOn (fun t => deriv (fun s => QBDMathlib.Ch14.velocityPartial L (γ s, v s) i) t)
+    (fun t => QBDMathlib.Ch14.positionPartial L (γ t, v t) i) (Set.Ioo a b)
+'QBDMathlib.Ch14.euler_lagrange' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.kineticLagrangian
+  (g : QBDMathlib.Ch14.Coordinates → Matrix QBDMathlib.Ch14.SpacetimeIndex QBDMathlib.Ch14.SpacetimeIndex ℝ)
+  (p : QBDMathlib.Ch14.PhasePoint) : ℝ
+'QBDMathlib.Ch14.kineticLagrangian' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.properTimeLagrangian
+  (g : QBDMathlib.Ch14.Coordinates → Matrix QBDMathlib.Ch14.SpacetimeIndex QBDMathlib.Ch14.SpacetimeIndex ℝ)
+  (p : QBDMathlib.Ch14.PhasePoint) : ℝ
+'QBDMathlib.Ch14.properTimeLagrangian' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.HasTimelikeSpeed
+  (g : QBDMathlib.Ch14.Coordinates → Matrix QBDMathlib.Ch14.SpacetimeIndex QBDMathlib.Ch14.SpacetimeIndex ℝ)
+  (γ v : ℝ → QBDMathlib.Ch14.Coordinates) (a b c : ℝ) : Prop
+'QBDMathlib.Ch14.HasTimelikeSpeed' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.kinetic_contDiff {n : WithTop ℕ∞}
+  (g : QBDMathlib.Ch14.Coordinates → Matrix QBDMathlib.Ch14.SpacetimeIndex QBDMathlib.Ch14.SpacetimeIndex ℝ)
+  (hg : ∀ (i j : QBDMathlib.Ch14.SpacetimeIndex), ContDiff ℝ n fun x => g x i j) :
+  ContDiff ℝ n (QBDMathlib.Ch14.kineticLagrangian g)
+'QBDMathlib.Ch14.kinetic_contDiff' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.metricPartial
+  (g : QBDMathlib.Ch14.Coordinates → Matrix QBDMathlib.Ch14.SpacetimeIndex QBDMathlib.Ch14.SpacetimeIndex ℝ)
+  (x : QBDMathlib.Ch14.Coordinates) (i j k : QBDMathlib.Ch14.SpacetimeIndex) : ℝ
+'QBDMathlib.Ch14.metricPartial' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.kinetic_positionPartial
+  (g : QBDMathlib.Ch14.Coordinates → Matrix QBDMathlib.Ch14.SpacetimeIndex QBDMathlib.Ch14.SpacetimeIndex ℝ)
+  (hg : ∀ (i j : QBDMathlib.Ch14.SpacetimeIndex), ContDiff ℝ 1 fun x => g x i j) (x v : QBDMathlib.Ch14.Coordinates)
+  (i : QBDMathlib.Ch14.SpacetimeIndex) :
+  QBDMathlib.Ch14.positionPartial (QBDMathlib.Ch14.kineticLagrangian g) (x, v) i =
+    1 / 2 * ∑ j, ∑ k, v j * (QBDMathlib.Ch14.metricPartial g x i j k * v k)
+'QBDMathlib.Ch14.kinetic_positionPartial' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.kinetic_velocityPartial
+  (g : QBDMathlib.Ch14.Coordinates → Matrix QBDMathlib.Ch14.SpacetimeIndex QBDMathlib.Ch14.SpacetimeIndex ℝ)
+  (hg : ∀ (i j : QBDMathlib.Ch14.SpacetimeIndex), ContDiff ℝ 1 fun x => g x i j)
+  (hsymm : ∀ (x : QBDMathlib.Ch14.Coordinates) (i j : QBDMathlib.Ch14.SpacetimeIndex), g x i j = g x j i)
+  (x v : QBDMathlib.Ch14.Coordinates) (i : QBDMathlib.Ch14.SpacetimeIndex) :
+  QBDMathlib.Ch14.velocityPartial (QBDMathlib.Ch14.kineticLagrangian g) (x, v) i = ∑ j, g x i j * v j
+'QBDMathlib.Ch14.kinetic_velocityPartial' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.christoffelForce
+  (g : QBDMathlib.Ch14.Coordinates → Matrix QBDMathlib.Ch14.SpacetimeIndex QBDMathlib.Ch14.SpacetimeIndex ℝ)
+  (x v : QBDMathlib.Ch14.Coordinates) : QBDMathlib.Ch14.Coordinates
+'QBDMathlib.Ch14.christoffelForce' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.loweredChristoffel
+  (g : QBDMathlib.Ch14.Coordinates → Matrix QBDMathlib.Ch14.SpacetimeIndex QBDMathlib.Ch14.SpacetimeIndex ℝ)
+  (x : QBDMathlib.Ch14.Coordinates) (i j k : QBDMathlib.Ch14.SpacetimeIndex) : ℝ
+'QBDMathlib.Ch14.loweredChristoffel' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.christoffelForce_eq_contraction
+  (g : QBDMathlib.Ch14.Coordinates → Matrix QBDMathlib.Ch14.SpacetimeIndex QBDMathlib.Ch14.SpacetimeIndex ℝ)
+  (x v : QBDMathlib.Ch14.Coordinates) (i : QBDMathlib.Ch14.SpacetimeIndex) :
+  QBDMathlib.Ch14.christoffelForce g x v i = ∑ j, ∑ k, QBDMathlib.Ch14.loweredChristoffel g x i j k * v j * v k
+'QBDMathlib.Ch14.christoffelForce_eq_contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.lowered_christoffel_unique
+  (g : QBDMathlib.Ch14.Coordinates → Matrix QBDMathlib.Ch14.SpacetimeIndex QBDMathlib.Ch14.SpacetimeIndex ℝ)
+  (hsymm : ∀ (x : QBDMathlib.Ch14.Coordinates) (i j : QBDMathlib.Ch14.SpacetimeIndex), g x i j = g x j i)
+  (x : QBDMathlib.Ch14.Coordinates) :
+  ∃! C,
+    (∀ (i j k : QBDMathlib.Ch14.SpacetimeIndex), C i j k = C i k j) ∧
+      ∀ (i j k : QBDMathlib.Ch14.SpacetimeIndex), C i j k + C k j i = QBDMathlib.Ch14.metricPartial g x j i k
+'QBDMathlib.Ch14.lowered_christoffel_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.kinetic_geodesic
+  (g : QBDMathlib.Ch14.Coordinates → Matrix QBDMathlib.Ch14.SpacetimeIndex QBDMathlib.Ch14.SpacetimeIndex ℝ)
+  (hg : ∀ (i j : QBDMathlib.Ch14.SpacetimeIndex), ContDiff ℝ 2 fun x => g x i j)
+  (hsymm : ∀ (x : QBDMathlib.Ch14.Coordinates) (i j : QBDMathlib.Ch14.SpacetimeIndex), g x i j = g x j i)
+  (hdet : ∀ (x : QBDMathlib.Ch14.Coordinates), (g x).det ≠ 0) {a b : ℝ} (γ v : ℝ → QBDMathlib.Ch14.Coordinates)
+  (hγ : ContDiff ℝ 1 γ) (hv : ContDiff ℝ 1 v) (hvelocity : ∀ (t : ℝ), HasDerivAt γ (v t) t)
+  (hs : QBDMathlib.Ch14.IsStationary (QBDMathlib.Ch14.kineticLagrangian g) a b γ v) {t : ℝ} (ht : t ∈ Set.Ioo a b) :
+  deriv v t + (g (γ t))⁻¹.mulVec (QBDMathlib.Ch14.christoffelForce g (γ t) (v t)) = 0
+'QBDMathlib.Ch14.kinetic_geodesic' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.constant_metric_geodesic (g : Matrix QBDMathlib.Ch14.SpacetimeIndex QBDMathlib.Ch14.SpacetimeIndex ℝ)
+  (hsymm : ∀ (i j : QBDMathlib.Ch14.SpacetimeIndex), g i j = g j i) (hdet : g.det ≠ 0) {a b : ℝ}
+  (γ v : ℝ → QBDMathlib.Ch14.Coordinates) (hγ : ContDiff ℝ 1 γ) (hv : ContDiff ℝ 1 v)
+  (hvelocity : ∀ (t : ℝ), HasDerivAt γ (v t) t)
+  (hs : QBDMathlib.Ch14.IsStationary (QBDMathlib.Ch14.kineticLagrangian fun x => g) a b γ v) (t : ℝ) :
+  t ∈ Set.Ioo a b → deriv v t = 0
+'QBDMathlib.Ch14.constant_metric_geodesic' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.affine_of_zero_acceleration {a b : ℝ} (γ v : ℝ → QBDMathlib.Ch14.Coordinates) (hv : Differentiable ℝ v)
+  (hvelocity : ∀ (t : ℝ), HasDerivAt γ (v t) t) (hacc : ∀ t ∈ Set.Ioo a b, deriv v t = 0) {s t : ℝ}
+  (hs : s ∈ Set.Ioo a b) (ht : t ∈ Set.Ioo a b) : γ t = γ s + (t - s) • v s
+'QBDMathlib.Ch14.affine_of_zero_acceleration' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.proper_time_first_variation
+  (g : QBDMathlib.Ch14.Coordinates → Matrix QBDMathlib.Ch14.SpacetimeIndex QBDMathlib.Ch14.SpacetimeIndex ℝ)
+  (hg : ∀ (i j : QBDMathlib.Ch14.SpacetimeIndex), ContDiff ℝ 2 fun x => g x i j) {a b c : ℝ} (hab : a ≤ b)
+  (γ v : ℝ → QBDMathlib.Ch14.Coordinates) (hγ : ContDiff ℝ 1 γ) (hv : ContDiff ℝ 1 v)
+  (hspeed : QBDMathlib.Ch14.HasTimelikeSpeed g γ v a b c) (i : QBDMathlib.Ch14.SpacetimeIndex) (φ : ℝ → ℝ)
+  (hφ : ContDiff ℝ (↑⊤) φ) :
+  HasDerivAt (QBDMathlib.Ch14.variedAction (QBDMathlib.Ch14.properTimeLagrangian g) a b γ v i φ)
+    (-1 / c * deriv (QBDMathlib.Ch14.variedAction (QBDMathlib.Ch14.kineticLagrangian g) a b γ v i φ) 0) 0
+'QBDMathlib.Ch14.proper_time_first_variation' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.proper_time_geodesic
+  (g : QBDMathlib.Ch14.Coordinates → Matrix QBDMathlib.Ch14.SpacetimeIndex QBDMathlib.Ch14.SpacetimeIndex ℝ)
+  (hg : ∀ (i j : QBDMathlib.Ch14.SpacetimeIndex), ContDiff ℝ 2 fun x => g x i j)
+  (hsymm : ∀ (x : QBDMathlib.Ch14.Coordinates) (i j : QBDMathlib.Ch14.SpacetimeIndex), g x i j = g x j i)
+  (hdet : ∀ (x : QBDMathlib.Ch14.Coordinates), (g x).det ≠ 0) {a b c : ℝ} (hab : a ≤ b)
+  (γ v : ℝ → QBDMathlib.Ch14.Coordinates) (hγ : ContDiff ℝ 1 γ) (hv : ContDiff ℝ 1 v)
+  (hvelocity : ∀ (t : ℝ), HasDerivAt γ (v t) t) (hspeed : QBDMathlib.Ch14.HasTimelikeSpeed g γ v a b c)
+  (hs : QBDMathlib.Ch14.IsStationary (QBDMathlib.Ch14.properTimeLagrangian g) a b γ v) {t : ℝ} (ht : t ∈ Set.Ioo a b) :
+  deriv v t + (g (γ t))⁻¹.mulVec (QBDMathlib.Ch14.christoffelForce g (γ t) (v t)) = 0
+'QBDMathlib.Ch14.proper_time_geodesic' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.smoothness_of_the_lapse.{u_1, u_2, u_3} {X : Type u_1} {E : Type u_2} {V : ℕ → Type u_3}
+  [NormedAddCommGroup X] [NormedSpace ℝ X] [(n : ℕ) → Fintype (V n)] [NormedAddCommGroup E] [CompleteSpace E]
+  (u : ℕ → E) (realize : E → X → ℝ) (f : (n : ℕ) → V n → ℝ) (ψ : (n : ℕ) → X → V n → ℝ)
+  (hsteps : Summable fun n => ‖u (n + 1) - u n‖) (hrealize : ∀ (x : X), Continuous fun e => realize e x)
+  (happrox : ∀ (n : ℕ), realize (u n) = QBDMathlib.Ch14.localCausalAverage (ψ n) (f n))
+  (hweight : ∀ (n : ℕ) (x : X) (v : V n), 0 ≤ ψ n x v) (hnormalized : ∀ (n : ℕ) (x : X), ∑ v, ψ n x v = 1) {c : ℝ}
+  (hc : 0 < c) (hbound : ∀ (n : ℕ) (v : V n), c ≤ f n v) (H : E → ℕ → Prop) (s₀ : ℕ)
+  (hbase : ∀ (l : E), Filter.Tendsto u Filter.atTop (nhds l) → H l s₀) (hgain : ∀ (l : E) (s : ℕ), H l s → H l (s + 2))
+  (hembed : ∀ (l : E) (s k : ℕ), k + 2 < s → H l s → ContDiff ℝ (↑k) (realize l)) :
+  ∃ l,
+    Filter.Tendsto u Filter.atTop (nhds l) ∧
+      (∀ (x : X), c ≤ realize l x ∧ 0 < realize l x) ∧ ContDiff ℝ (↑⊤) (realize l)
+'QBDMathlib.Ch14.smoothness_of_the_lapse' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.admField (N : QBDMathlib.Ch14.Coordinates → ℝ)
+  (β : QBDMathlib.Ch14.Coordinates → QBDMathlib.Ch14.SpatialIndex → ℝ)
+  (h : QBDMathlib.Ch14.Coordinates → Matrix QBDMathlib.Ch14.SpatialIndex QBDMathlib.Ch14.SpatialIndex ℝ)
+  (x : QBDMathlib.Ch14.Coordinates) : Matrix QBDMathlib.Ch14.SpacetimeIndex QBDMathlib.Ch14.SpacetimeIndex ℝ
+'QBDMathlib.Ch14.admField' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.LorentzianComparison {V : Type} (G : QBD.Ch11.CausalGraph V)
+  (r : QBDMathlib.Ch14.Coordinates → QBDMathlib.Ch14.Coordinates → Prop) (S : Set QBDMathlib.Ch14.Coordinates)
+  (φ : V → ↑S) (causal : ℝ → ℝ → (ℝ → QBDMathlib.Ch14.Coordinates) → Prop) (T : QBDMathlib.Ch14.Coordinates → ℝ)
+  (g : QBDMathlib.Ch14.Coordinates → Matrix QBDMathlib.Ch14.SpacetimeIndex QBDMathlib.Ch14.SpacetimeIndex ℝ) : Prop
+'QBDMathlib.Ch14.LorentzianComparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch14.emergent_lorentzian_manifold {V : Type} (G : QBD.Ch11.CausalGraph V) (hacyclic : QBD.Ch14.IsAcyclic G)
+  (r : QBDMathlib.Ch14.Coordinates → QBDMathlib.Ch14.Coordinates → Prop) (S : Set QBDMathlib.Ch14.Coordinates)
+  (φ : V → ↑S) (hinj : Function.Injective φ) (hsurj : Function.Surjective φ)
+  (hrel : ∀ (x y : V), QBD.Ch14.CausalOrder G x y ↔ r ↑(φ x) ↑(φ y))
+  (causal : ℝ → ℝ → (ℝ → QBDMathlib.Ch14.Coordinates) → Prop) (T : QBDMathlib.Ch14.Coordinates → ℝ)
+  (hT : QBDMathlib.Ch14.IsSmoothGlobalTime causal T)
+  (hcurve : ∀ (x y : QBDMathlib.Ch14.Coordinates), r x y → ∃ a b γ, a < b ∧ causal a b γ ∧ γ a = x ∧ γ b = y)
+  (hclosed : ∀ (p q : QBDMathlib.Ch14.Coordinates), IsClosed {x | QBD.Ch14.causalDiamond r p q x})
+  (hcompact :
+    ∀ (p q : QBDMathlib.Ch14.Coordinates),
+      ∃ cylinder, IsCompact cylinder ∧ {x | QBD.Ch14.causalDiamond r p q x} ⊆ cylinder)
+  (N : QBDMathlib.Ch14.Coordinates → ℝ) (β : QBDMathlib.Ch14.Coordinates → QBDMathlib.Ch14.SpatialIndex → ℝ)
+  (h : QBDMathlib.Ch14.Coordinates → Matrix QBDMathlib.Ch14.SpatialIndex QBDMathlib.Ch14.SpatialIndex ℝ)
+  (hN : ∀ (x : QBDMathlib.Ch14.Coordinates), 0 < N x) (hpos : ∀ (x : QBDMathlib.Ch14.Coordinates), (h x).PosDef)
+  (hsmooth : ∀ (i j : QBDMathlib.Ch14.SpacetimeIndex), ContDiff ℝ 2 fun x => QBDMathlib.Ch14.admField N β h x i j) :
+  QBDMathlib.Ch14.LorentzianComparison G r S φ causal T (QBDMathlib.Ch14.admField N β h)
+'QBDMathlib.Ch14.emergent_lorentzian_manifold' depends on axioms: [propext, Classical.choice, Quot.sound]
