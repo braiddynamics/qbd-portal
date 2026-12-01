@@ -10,3 +10,4 @@ import QBD.Ch08
 import QBD.Ch09
 import QBD.Ch10
 import QBD.Ch11
+import QBD.Ch12

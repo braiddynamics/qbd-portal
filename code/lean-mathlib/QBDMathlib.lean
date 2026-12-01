@@ -17,5 +17,6 @@ import QBDMathlib.Ch08
 import QBDMathlib.Ch09
 import QBDMathlib.Ch10
 import QBDMathlib.Ch11
+import QBDMathlib.Ch12
 
 #print axioms QBDMathlib.Ch01.no_infinite_real_supertask

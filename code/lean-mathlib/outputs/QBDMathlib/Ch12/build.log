@@ -1,0 +1,11 @@
+✔ [5599/5618] Built QBDMathlib.Ch12.L12_2_3_DirectionalMeasures (9.9s)
+✔ [5601/5618] Built QBDMathlib.Ch12.L12_3_3_CausalDrift (13s)
+✔ [5603/5618] Built QBDMathlib.Ch12.L12_2_4_RiemannSumApproximation (15s)
+✔ [5605/5618] Built QBDMathlib.Ch12.L12_1_6_OllivierRicciAsymptoticLimit (15s)
+✔ [5607/5618] Built QBDMathlib.Ch12.L12_3_4_NullBoundary (13s)
+✔ [5609/5618] Built QBDMathlib.Ch12.L12_2_5_EFEConvergence (12s)
+✔ [5611/5618] Built QBDMathlib.Ch12.T12_1_2_SmoothManifoldLimit (13s)
+✔ [5613/5618] Built QBDMathlib.Ch12.T12_3_2_SignatureSelectivity (13s)
+✔ [5615/5618] Built QBDMathlib.Ch12.T12_2_2_TensorialContinuumLimit (12s)
+✔ [5617/5618] Built QBDMathlib.Ch12 (10s)
+Build completed successfully (5618 jobs).

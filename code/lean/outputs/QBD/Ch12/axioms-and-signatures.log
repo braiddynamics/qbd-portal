@@ -1,0 +1,17 @@
+QBD.Ch12.WeightedGraph (V : Type) : Type
+'QBD.Ch12.WeightedGraph' depends on axioms: [propext, Quot.sound]
+QBD.Ch12.WeightedGraph.degree {V : Type} (G : QBD.Ch12.WeightedGraph V) (u : V) : Rat
+'QBD.Ch12.WeightedGraph.degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBD.Ch12.WeightedGraph.transition {V : Type} (G : QBD.Ch12.WeightedGraph V) [DecidableEq V] (u v : V) : Rat
+'QBD.Ch12.WeightedGraph.transition' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBD.Ch12.WeightedGraph.weightedLaplacian {V : Type} (G : QBD.Ch12.WeightedGraph V) [DecidableEq V] (d : Nat) (ell : Rat)
+  (f : V → Rat) (u : V) : Rat
+'QBD.Ch12.WeightedGraph.weightedLaplacian' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBD.Ch12.EdgeScalar (E : Type) : Type
+'QBD.Ch12.EdgeScalar' does not depend on any axioms
+QBD.Ch12.sobolevOrder (s₀ m : Nat) : Nat
+'QBD.Ch12.sobolevOrder' does not depend on any axioms
+QBD.Ch12.sobolevOrder_succ (s₀ m : Nat) : QBD.Ch12.sobolevOrder s₀ (m + 1) = QBD.Ch12.sobolevOrder s₀ m + 2
+'QBD.Ch12.sobolevOrder_succ' depends on axioms: [propext, Quot.sound]
+QBD.Ch12.exists_sobolevOrder_gt (s₀ k : Nat) : ∃ m, k + 2 < QBD.Ch12.sobolevOrder s₀ m
+'QBD.Ch12.exists_sobolevOrder_gt' depends on axioms: [propext, Quot.sound]

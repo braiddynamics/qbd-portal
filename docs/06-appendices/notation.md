@@ -350,7 +350,7 @@ This table defines the standard notation used throughout the Quantum Braid Dynam
 | $\widetilde{\mathcal{T}}_{ij}^{(t)}$ | Coarse-grained (averaged) stress-energy tensor | [§12.2.5.1](/monograph/stage/reconstruction/12.2/#12.2.5.1) |
 | $\nu_t$ | Embedded common comparison measure | [§12.2.5.1](/monograph/stage/reconstruction/12.2/#12.2.5.1) |
 | $\mathcal{C}_x$ | Emergent causal light cone in tangent space $T_x M$ | [§12.3.1](/monograph/stage/reconstruction/12.3/#12.3.1) |
-| $D^\mu$ | Non-vanishing causal drift vector field | [§12.3.3.2](/monograph/stage/reconstruction/12.3/#12.3.3.2) |
+| $D^\mu$ | Non-vanishing causal drift vector field | [§12.3.3.3](/monograph/stage/reconstruction/12.3/#12.3.3.3) |
 | $\Theta_c$ | Causal aperture half-angle ($\arctan K_{\max}$) | [§12.3.4](/monograph/stage/reconstruction/12.3/#12.3.4) |
 | $P^{\mu\nu}$ | Second-moment causal propagator tensor | [§12.3.5](/monograph/stage/reconstruction/12.3/#12.3.5) |
 | $T_{ab}$ | Discrete stress-energy tensor | [§13.1.1](/monograph/stage/dynamics/13.1/#13.1.1) |

@@ -1,0 +1,420 @@
+QBDMathlib.Ch12.WeightedGraph.{u_1} (V : Type u_1) : Type u_1
+'QBDMathlib.Ch12.WeightedGraph' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch12.WeightedGraph.degree.{u_1} {V : Type u_1} [Fintype V] (G : QBDMathlib.Ch12.WeightedGraph V) (u : V) : ℝ
+'QBDMathlib.Ch12.WeightedGraph.degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch12.WeightedGraph.totalDegree.{u_1} {V : Type u_1} [Fintype V] (G : QBDMathlib.Ch12.WeightedGraph V) : ℝ
+'QBDMathlib.Ch12.WeightedGraph.totalDegree' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch12.WeightedGraph.transition.{u_1} {V : Type u_1} [Fintype V] (G : QBDMathlib.Ch12.WeightedGraph V)
+  [DecidableEq V] (u v : V) : ℝ
+'QBDMathlib.Ch12.WeightedGraph.transition' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch12.WeightedGraph.stationary.{u_1} {V : Type u_1} [Fintype V] (G : QBDMathlib.Ch12.WeightedGraph V)
+  (u : V) : ℝ
+'QBDMathlib.Ch12.WeightedGraph.stationary' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch12.WeightedGraph.diffusionScale (d : ℕ) (ell : ℝ) : ℝ
+'QBDMathlib.Ch12.WeightedGraph.diffusionScale' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch12.WeightedGraph.weightedLaplacian.{u_1} {V : Type u_1} [Fintype V] (G : QBDMathlib.Ch12.WeightedGraph V)
+  [DecidableEq V] (d : ℕ) (ell : ℝ) (f : V → ℝ) (u : V) : ℝ
+'QBDMathlib.Ch12.WeightedGraph.weightedLaplacian' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch12.WeightedGraph.weightedInner.{u_1} {V : Type u_1} [Fintype V] (G : QBDMathlib.Ch12.WeightedGraph V)
+  (f g : V → ℝ) : ℝ
+'QBDMathlib.Ch12.WeightedGraph.weightedInner' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch12.WeightedGraph.dirichletForm.{u_1} {V : Type u_1} [Fintype V] (G : QBDMathlib.Ch12.WeightedGraph V)
+  [DecidableEq V] (d : ℕ) (ell : ℝ) (f g : V → ℝ) : ℝ
+'QBDMathlib.Ch12.WeightedGraph.dirichletForm' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch12.WeightedGraph.transition_sum.{u_1} {V : Type u_1} [Fintype V] (G : QBDMathlib.Ch12.WeightedGraph V)
+  [DecidableEq V] (u : V) : ∑ v, G.transition u v = 1
+'QBDMathlib.Ch12.WeightedGraph.transition_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch12.WeightedGraph.laplacian_const.{u_1} {V : Type u_1} [Fintype V] (G : QBDMathlib.Ch12.WeightedGraph V)
+  [DecidableEq V] (d : ℕ) (ell c : ℝ) : (G.weightedLaplacian d ell fun x => c) = 0
+'QBDMathlib.Ch12.WeightedGraph.laplacian_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch12.WeightedGraph.degree_nonneg.{u_1} {V : Type u_1} [Fintype V] (G : QBDMathlib.Ch12.WeightedGraph V)
+  (u : V) : 0 ≤ G.degree u
+'QBDMathlib.Ch12.WeightedGraph.degree_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch12.WeightedGraph.totalDegree_nonneg.{u_1} {V : Type u_1} [Fintype V]
+  (G : QBDMathlib.Ch12.WeightedGraph V) : 0 ≤ G.totalDegree
+'QBDMathlib.Ch12.WeightedGraph.totalDegree_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch12.WeightedGraph.stationary_sum.{u_1} {V : Type u_1} [Fintype V] (G : QBDMathlib.Ch12.WeightedGraph V)
+  (hG : G.totalDegree ≠ 0) : ∑ u, G.stationary u = 1
+'QBDMathlib.Ch12.WeightedGraph.stationary_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch12.WeightedGraph.detailed_balance.{u_1} {V : Type u_1} [Fintype V] (G : QBDMathlib.Ch12.WeightedGraph V)
+  [DecidableEq V] (u v : V) : G.stationary u * G.transition u v = G.adjacency u v / G.totalDegree
+'QBDMathlib.Ch12.WeightedGraph.detailed_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch12.WeightedGraph.dirichlet_bilinear.{u_1} {V : Type u_1} [Fintype V] (G : QBDMathlib.Ch12.WeightedGraph V)
+  [DecidableEq V] (d : ℕ) (ell : ℝ) (f g : V → ℝ) :
+  G.dirichletForm d ell f g =
+    (↑d + 2) / (ell ^ 2 * G.totalDegree) * ∑ u, ∑ v, G.adjacency u v * ((f u - f v) * (g u - g v))
+'QBDMathlib.Ch12.WeightedGraph.dirichlet_bilinear' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch12.WeightedGraph.weightedLaplacian_selfAdjoint.{u_1} {V : Type u_1} [Fintype V]
+  (G : QBDMathlib.Ch12.WeightedGraph V) [DecidableEq V] (d : ℕ) (ell : ℝ) (f g : V → ℝ) :
+  G.weightedInner f (G.weightedLaplacian d ell g) = G.weightedInner (G.weightedLaplacian d ell f) g
+'QBDMathlib.Ch12.WeightedGraph.weightedLaplacian_selfAdjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch12.WeightedGraph.dirichlet_energy.{u_1} {V : Type u_1} [Fintype V] (G : QBDMathlib.Ch12.WeightedGraph V)
+  [DecidableEq V] (d : ℕ) (ell : ℝ) (f : V → ℝ) :
+  G.dirichletForm d ell f f = (↑d + 2) / (ell ^ 2 * G.totalDegree) * ∑ u, ∑ v, G.adjacency u v * (f u - f v) ^ 2
+'QBDMathlib.Ch12.WeightedGraph.dirichlet_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch12.WeightedGraph.dirichlet_nonneg.{u_1} {V : Type u_1} [Fintype V] (G : QBDMathlib.Ch12.WeightedGraph V)
+  [DecidableEq V] (d : ℕ) (ell : ℝ) (f : V → ℝ) : 0 ≤ G.dirichletForm d ell f f
+'QBDMathlib.Ch12.WeightedGraph.dirichlet_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch12.rayleigh_tendsto_of_relative_error.{u_1} {ι : Type u_1} {l : Filter ι} (q : ι → ℝ) (q₀ : ℝ) (ε : ι → ℝ)
+  (he : Filter.Tendsto ε l (nhds 0)) (hq : ∀ (i : ι), |q i - q₀| ≤ ε i * |q₀|) : Filter.Tendsto q l (nhds q₀)
+'QBDMathlib.Ch12.rayleigh_tendsto_of_relative_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch12.rayleighQuotient.{u_1} {X : Type u_1} (form normSq : X → ℝ) (x : X) : ℝ
+'QBDMathlib.Ch12.rayleighQuotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch12.rayleighQuotient_tendsto.{u_1, u_2} {X : Type u_1} {ι : Type u_2} {l : Filter ι} (form : ι → X → ℝ)
+  (limitForm normSq : X → ℝ) (x : X) (hx : 0 < normSq x) (ε : ι → ℝ) (he : Filter.Tendsto ε l (nhds 0))
+  (hform : ∀ (i : ι) (y : X), |form i y - limitForm y| ≤ ε i * |limitForm y|) :
+  Filter.Tendsto (fun i => QBDMathlib.Ch12.rayleighQuotient (form i) normSq x) l
+    (nhds (QBDMathlib.Ch12.rayleighQuotient limitForm normSq x))
+'QBDMathlib.Ch12.rayleighQuotient_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch12.minmax_error.{u_1, u_2} {S : Type u_1} [Nonempty S] {U : S → Type u_2} [∀ (s : S), Nonempty (U s)]
+  (q r : (s : S) → U s → ℝ) (ε : ℝ) (hq : ∀ (s : S), BddBelow (Set.range (q s)))
+  (hr : ∀ (s : S), BddBelow (Set.range (r s))) (hQ : BddAbove (Set.range fun s => ⨅ u, q s u))
+  (hR : BddAbove (Set.range fun s => ⨅ u, r s u)) (h : ∀ (s : S) (u : U s), |q s u - r s u| ≤ ε) :
+  |(⨆ s, ⨅ u, q s u) - ⨆ s, ⨅ u, r s u| ≤ ε
+'QBDMathlib.Ch12.minmax_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch12.eigenvalues_tendsto_of_resolvent_error.{u_1} {ι : Type u_1} {l : Filter ι} (r : ι → ℝ) (r₀ : ℝ)
+  (hr₀ : 0 < r₀) (ε : ι → ℝ) (he : Filter.Tendsto ε l (nhds 0)) (h : ∀ (i : ι), |r i - r₀| ≤ ε i) :
+  Filter.Tendsto (fun i => (r i)⁻¹ - 1) l (nhds (r₀⁻¹ - 1))
+'QBDMathlib.Ch12.eigenvalues_tendsto_of_resolvent_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch12.minmax_eigenvalues_tendsto.{u_1, u_2, u_3} {S : Type u_1} {ι : Type u_2} [Nonempty S] {U : S → Type u_3}
+  [∀ (s : S), Nonempty (U s)] {l : Filter ι} (q : ι → (s : S) → U s → ℝ) (r : (s : S) → U s → ℝ) (ε : ι → ℝ)
+  (he : Filter.Tendsto ε l (nhds 0)) (hq : ∀ (i : ι) (s : S), BddBelow (Set.range (q i s)))
+  (hr : ∀ (s : S), BddBelow (Set.range (r s))) (hQ : ∀ (i : ι), BddAbove (Set.range fun s => ⨅ u, q i s u))
+  (hR : BddAbove (Set.range fun s => ⨅ u, r s u)) (hpos : 0 < ⨆ s, ⨅ u, r s u)
+  (h : ∀ (i : ι) (s : S) (u : U s), |q i s u - r s u| ≤ ε i) :
+  Filter.Tendsto (fun i => (⨆ s, ⨅ u, q i s u)⁻¹ - 1) l (nhds ((⨆ s, ⨅ u, r s u)⁻¹ - 1))
+'QBDMathlib.Ch12.minmax_eigenvalues_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch12.WeightedGraph.laplacianMatrix.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V]
+  (G : QBDMathlib.Ch12.WeightedGraph V) (d : ℕ) (ell : ℝ) : Matrix V V ℝ
+'QBDMathlib.Ch12.WeightedGraph.laplacianMatrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch12.WeightedGraph.laplacianMatrix_mulVec.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V]
+  (G : QBDMathlib.Ch12.WeightedGraph V) (d : ℕ) (ell : ℝ) (f : V → ℝ) :
+  (G.laplacianMatrix d ell).mulVec f = G.weightedLaplacian d ell f
+'QBDMathlib.Ch12.WeightedGraph.laplacianMatrix_mulVec' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch12.WeightedGraph.heatMatrix.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V]
+  (G : QBDMathlib.Ch12.WeightedGraph V) (d : ℕ) (ell t : ℝ) : Matrix V V ℝ
+'QBDMathlib.Ch12.WeightedGraph.heatMatrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch12.WeightedGraph.heat.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V]
+  (G : QBDMathlib.Ch12.WeightedGraph V) (d : ℕ) (ell t : ℝ) (f : V → ℝ) : V → ℝ
+'QBDMathlib.Ch12.WeightedGraph.heat' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch12.WeightedGraph.heat_zero.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V]
+  (G : QBDMathlib.Ch12.WeightedGraph V) (d : ℕ) (ell : ℝ) (f : V → ℝ) : G.heat d ell 0 f = f
+'QBDMathlib.Ch12.WeightedGraph.heat_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch12.WeightedGraph.heat_add.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V]
+  (G : QBDMathlib.Ch12.WeightedGraph V) (d : ℕ) (ell s t : ℝ) (f : V → ℝ) :
+  G.heat d ell (s + t) f = G.heat d ell s (G.heat d ell t f)
+'QBDMathlib.Ch12.WeightedGraph.heat_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch12.WeightedGraph.heat_hasDerivAt.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V]
+  (G : QBDMathlib.Ch12.WeightedGraph V) (d : ℕ) (ell t : ℝ) (f : V → ℝ) (u : V) :
+  HasDerivAt (fun s => G.heat d ell s f u) (-G.weightedLaplacian d ell (G.heat d ell t f) u) t
+'QBDMathlib.Ch12.WeightedGraph.heat_hasDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch12.WeightedGraph.heatMass.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V]
+  (G : QBDMathlib.Ch12.WeightedGraph V) (d : ℕ) (ell t : ℝ) (f : V → ℝ) : ℝ
+'QBDMathlib.Ch12.WeightedGraph.heatMass' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch12.WeightedGraph.heat_mass.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V]
+  (G : QBDMathlib.Ch12.WeightedGraph V) (d : ℕ) (ell t : ℝ) (f : V → ℝ) :
+  G.heatMass d ell t f = ∑ u, G.stationary u * f u
+'QBDMathlib.Ch12.WeightedGraph.heat_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch12.WeightedGraph.heat_energy_deriv.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V]
+  (G : QBDMathlib.Ch12.WeightedGraph V) (d : ℕ) (ell t : ℝ) (f : V → ℝ) :
+  HasDerivAt (fun s => G.weightedInner (G.heat d ell s f) (G.heat d ell s f))
+    (-2 * G.dirichletForm d ell (G.heat d ell t f) (G.heat d ell t f)) t
+'QBDMathlib.Ch12.WeightedGraph.heat_energy_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch12.WeightedGraph.heat_energy_antitone.{u_1} {V : Type u_1} [Fintype V] [DecidableEq V]
+  (G : QBDMathlib.Ch12.WeightedGraph V) (d : ℕ) (ell : ℝ) (f : V → ℝ) :
+  Antitone fun t => G.weightedInner (G.heat d ell t f) (G.heat d ell t f)
+'QBDMathlib.Ch12.WeightedGraph.heat_energy_antitone' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch12.gaussianKernel (d : ℕ) (t r : ℝ) : ℝ
+'QBDMathlib.Ch12.gaussianKernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch12.gaussianKernel_pos (d : ℕ) {t : ℝ} (ht : 0 < t) (r : ℝ) : 0 < QBDMathlib.Ch12.gaussianKernel d t r
+'QBDMathlib.Ch12.gaussianKernel_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch12.gaussianKernel_scaling (d : ℕ) {t a : ℝ} (ht : 0 < t) (ha : 0 < a) (r : ℝ) :
+  QBDMathlib.Ch12.gaussianKernel d (a * t) (√a * r) = a ^ (-↑d / 2) * QBDMathlib.Ch12.gaussianKernel d t r
+'QBDMathlib.Ch12.gaussianKernel_scaling' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch12.gaussianKernel_relative_tendsto.{u_1} {ι : Type u_1} {l : Filter ι} (d : ℕ) (t r K ε : ι → ℝ)
+  (ht : ∀ (i : ι), 0 < t i) (he : Filter.Tendsto ε l (nhds 0))
+  (h :
+    ∀ (i : ι),
+      |K i - QBDMathlib.Ch12.gaussianKernel d (t i) (r i)| ≤ ε i * QBDMathlib.Ch12.gaussianKernel d (t i) (r i)) :
+  Filter.Tendsto (fun i => K i / QBDMathlib.Ch12.gaussianKernel d (t i) (r i)) l (nhds 1)
+'QBDMathlib.Ch12.gaussianKernel_relative_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch12.smooth_of_sobolev_gain.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [NormedAddCommGroup X] [NormedSpace ℝ X]
+  [NormedAddCommGroup Y] [NormedSpace ℝ Y] (f : X → Y) (H : ℕ → Prop) (s₀ : ℕ) (hbase : H s₀)
+  (hgain : ∀ (s : ℕ), H s → H (s + 2)) (hembed : ∀ (s k : ℕ), k + 2 < s → H s → ContDiff ℝ (↑k) f) : ContDiff ℝ (↑⊤) f
+'QBDMathlib.Ch12.smooth_of_sobolev_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch12.inverseMetric (J cov : Matrix (Fin 4) (Fin 4) ℝ) : Matrix (Fin 4) (Fin 4) ℝ
+'QBDMathlib.Ch12.inverseMetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch12.inverseMetric_posDef (J cov : Matrix (Fin 4) (Fin 4) ℝ)
+  (hJ : Function.Injective fun v => Matrix.vecMul v J) (hcov : cov.PosDef) :
+  (QBDMathlib.Ch12.inverseMetric J cov).PosDef
+'QBDMathlib.Ch12.inverseMetric_posDef' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch12.inverseMetric_symmetric (J cov : Matrix (Fin 4) (Fin 4) ℝ)
+  (hJ : Function.Injective fun v => Matrix.vecMul v J) (hcov : cov.PosDef) :
+  (QBDMathlib.Ch12.inverseMetric J cov).transpose = QBDMathlib.Ch12.inverseMetric J cov
+'QBDMathlib.Ch12.inverseMetric_symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch12.metric_unique (J cov : Matrix (Fin 4) (Fin 4) ℝ) (hJ : Function.Injective fun v => Matrix.vecMul v J)
+  (hcov : cov.PosDef) : ∃! g, QBDMathlib.Ch12.inverseMetric J cov * g = 1
+'QBDMathlib.Ch12.metric_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch12.coordinateJacobian (Φ : EuclideanSpace ℝ (Fin 4) → EuclideanSpace ℝ (Fin 4))
+  (x : EuclideanSpace ℝ (Fin 4)) : Matrix (Fin 4) (Fin 4) ℝ
+'QBDMathlib.Ch12.coordinateJacobian' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch12.coordinate_inverse_metric (Φ : EuclideanSpace ℝ (Fin 4) → EuclideanSpace ℝ (Fin 4))
+  (x : EuclideanSpace ℝ (Fin 4))
+  (hJ : Function.Injective fun v => Matrix.vecMul v (QBDMathlib.Ch12.coordinateJacobian Φ x)) :
+  have J := QBDMathlib.Ch12.coordinateJacobian Φ x;
+  (J * J.transpose).PosDef ∧ (J * J.transpose).transpose = J * J.transpose ∧ ∃! g, J * J.transpose * g = 1
+'QBDMathlib.Ch12.coordinate_inverse_metric' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch12.transport_cost_le_add {V : Type} [Fintype V] {μ ν : QBDMathlib.Ch11.Distribution V}
+  (p : QBDMathlib.Ch11.Coupling μ ν) (d d' : V → V → ℝ) (ε : ℝ) (h : ∀ (i j : V), d i j ≤ d' i j + ε) :
+  QBDMathlib.Ch11.transportCost d p ≤ QBDMathlib.Ch11.transportCost d' p + ε
+'QBDMathlib.Ch12.transport_cost_le_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch12.W1_ground_error {V : Type} [Fintype V] (μ ν : QBDMathlib.Ch11.Distribution V) (d d' : V → V → ℝ) (ε : ℝ)
+  (hd : ∀ (i j : V), 0 ≤ d i j) (hd' : ∀ (i j : V), 0 ≤ d' i j) (h : ∀ (i j : V), |d i j - d' i j| ≤ ε) :
+  |QBDMathlib.Ch11.W1 d μ ν - QBDMathlib.Ch11.W1 d' μ ν| ≤ ε
+'QBDMathlib.Ch12.W1_ground_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch12.W1_triangle {V : Type} [Fintype V] (μ ν ρ : QBDMathlib.Ch11.Distribution V) (d : V → V → ℝ)
+  (hd : ∀ (x y : V), 0 ≤ d x y) (ht : ∀ (x y z : V), d x z ≤ d x y + d y z) :
+  QBDMathlib.Ch11.W1 d μ ρ ≤ QBDMathlib.Ch11.W1 d μ ν + QBDMathlib.Ch11.W1 d ν ρ
+'QBDMathlib.Ch12.W1_triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch12.W1_symmetric {V : Type} [Fintype V] (μ ν : QBDMathlib.Ch11.Distribution V) (d : V → V → ℝ)
+  (hd : ∀ (x y : V), 0 ≤ d x y) (hs : ∀ (x y : V), d x y = d y x) : QBDMathlib.Ch11.W1 d μ ν = QBDMathlib.Ch11.W1 d ν μ
+'QBDMathlib.Ch12.W1_symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch12.W1_marginal_error {V : Type} [Fintype V] (μ ν μ' ν' : QBDMathlib.Ch11.Distribution V) (d : V → V → ℝ)
+  (hd : ∀ (x y : V), 0 ≤ d x y) (hs : ∀ (x y : V), d x y = d y x) (ht : ∀ (x y z : V), d x z ≤ d x y + d y z) :
+  |QBDMathlib.Ch11.W1 d μ ν - QBDMathlib.Ch11.W1 d μ' ν'| ≤ QBDMathlib.Ch11.W1 d μ μ' + QBDMathlib.Ch11.W1 d ν ν'
+'QBDMathlib.Ch12.W1_marginal_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch12.W1_comparison_error {V : Type} [Fintype V] (μ ν μ' ν' : QBDMathlib.Ch11.Distribution V)
+  (d d' : V → V → ℝ) (ε : ℝ) (hd : ∀ (x y : V), 0 ≤ d x y) (hd' : ∀ (x y : V), 0 ≤ d' x y)
+  (hs : ∀ (x y : V), d' x y = d' y x) (ht : ∀ (x y z : V), d' x z ≤ d' x y + d' y z)
+  (hcost : ∀ (x y : V), |d x y - d' x y| ≤ ε) :
+  |QBDMathlib.Ch11.W1 d μ ν - QBDMathlib.Ch11.W1 d' μ' ν'| ≤
+    ε + (QBDMathlib.Ch11.W1 d' μ μ' + QBDMathlib.Ch11.W1 d' ν ν')
+'QBDMathlib.Ch12.W1_comparison_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch12.ollivierRicci_error (d : ℕ) (ric h a B C δ δh W Wh : ℝ) (hh : 0 < h) (ha : 0 < a) (hδ : a * h ≤ δ)
+  (hδh : a * h ≤ δh) (hW : |W| ≤ B * h) (htransport : |Wh - W| ≤ C * h ^ 4) (hcenter : |δh - δ| ≤ C * h ^ 4)
+  (hball : |1 - W / δ - h ^ 2 / (2 * (↑d + 2)) * ric| ≤ B * h ^ 3) :
+  |1 - Wh / δh - h ^ 2 / (2 * (↑d + 2)) * ric| ≤ (B + C / a + B * C / a ^ 2) * h ^ 3
+'QBDMathlib.Ch12.ollivierRicci_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch12.ollivierRicci_asymptotic.{u_1} {ι : Type u_1} {l : Filter ι} (d : ℕ) (ric a B C : ℝ)
+  (h δ δh W Wh : ι → ℝ) (ha : 0 < a) (hzero : Filter.Tendsto h l (nhds 0)) (hpositive : ∀ᶠ (i : ι) in l, 0 < h i)
+  (hδ : ∀ᶠ (i : ι) in l, 2 * a * h i ≤ δ i) (hW : ∀ᶠ (i : ι) in l, |W i| ≤ B * h i)
+  (htransport : ∀ᶠ (i : ι) in l, |Wh i - W i| ≤ C * h i ^ 4) (hcenter : ∀ᶠ (i : ι) in l, |δh i - δ i| ≤ C * h i ^ 4)
+  (hball : ∀ᶠ (i : ι) in l, |1 - W i / δ i - h i ^ 2 / (2 * (↑d + 2)) * ric| ≤ B * h i ^ 3) :
+  (fun i => 1 - Wh i / δh i - h i ^ 2 / (2 * (↑d + 2)) * ric) =O[l] fun i => h i ^ 3
+'QBDMathlib.Ch12.ollivierRicci_asymptotic' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch12.directional_ricci_average {d : ℕ} (Ric : Fin d → Fin d → ℝ) (σ : MeasureTheory.Measure (Fin d → ℝ))
+  (hint : ∀ (i j : Fin d), MeasureTheory.Integrable (fun n => n i * n j) σ)
+  (hiso : ∀ (i j : Fin d), ∫ (n : Fin d → ℝ), n i * n j ∂σ = if i = j then (↑d)⁻¹ else 0) :
+  ∫ (n : Fin d → ℝ), ∑ i, ∑ j, Ric i j * (n i * n j) ∂σ = (∑ i, Ric i i) / ↑d
+'QBDMathlib.Ch12.directional_ricci_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch12.continuum_action_coefficient.{u_1} {X : Type u_1} [MeasurableSpace X] (ν : MeasureTheory.Measure X)
+  (d : ℕ) (ρ R : X → ℝ) :
+  ∫ (x : X), ρ x * (R x / ↑d / (2 * (↑d + 2))) ∂ν = 1 / (2 * ↑d * (↑d + 2)) * ∫ (x : X), ρ x * R x ∂ν
+'QBDMathlib.Ch12.continuum_action_coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch12.continuum_action_of_isotropic_moments.{u_1} {X : Type u_1} [MeasurableSpace X]
+  (ν : MeasureTheory.Measure X) (d : ℕ) (ρ : X → ℝ) (Ric : X → Fin d → Fin d → ℝ)
+  (σ : X → MeasureTheory.Measure (Fin d → ℝ))
+  (hint : ∀ (x : X) (i j : Fin d), MeasureTheory.Integrable (fun n => n i * n j) (σ x))
+  (hiso : ∀ (x : X) (i j : Fin d), ∫ (n : Fin d → ℝ), n i * n j ∂σ x = if i = j then (↑d)⁻¹ else 0) :
+  ∫ (x : X), ρ x * ((∫ (n : Fin d → ℝ), ∑ i, ∑ j, Ric x i j * (n i * n j) ∂σ x) / (2 * (↑d + 2))) ∂ν =
+    1 / (2 * ↑d * (↑d + 2)) * ∫ (x : X), ρ x * ∑ i, Ric x i i ∂ν
+'QBDMathlib.Ch12.continuum_action_of_isotropic_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch12.EdgeWeights.{u_1} (E : Type u_1) [Fintype E] : Type u_1
+'QBDMathlib.Ch12.EdgeWeights' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch12.EdgeWeights.prob.{u_1} {E : Type u_1} [Fintype E] (W : QBDMathlib.Ch12.EdgeWeights E) (e : E) : ℝ
+'QBDMathlib.Ch12.EdgeWeights.prob' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch12.EdgeWeights.prob_nonneg.{u_1} {E : Type u_1} [Fintype E] (W : QBDMathlib.Ch12.EdgeWeights E) (e : E) :
+  0 ≤ W.prob e
+'QBDMathlib.Ch12.EdgeWeights.prob_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch12.EdgeWeights.sum_prob.{u_1} {E : Type u_1} [Fintype E] (W : QBDMathlib.Ch12.EdgeWeights E) :
+  ∑ e, W.prob e = 1
+'QBDMathlib.Ch12.EdgeWeights.sum_prob' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch12.secondMoment.{u_1} {E : Type u_1} [Fintype E] {d : ℕ} (W : QBDMathlib.Ch12.EdgeWeights E)
+  (n : E → Fin d → ℝ) (i j : Fin d) : ℝ
+'QBDMathlib.Ch12.secondMoment' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch12.reflect {d : ℕ} (i : Fin d) (n : Fin d → ℝ) : Fin d → ℝ
+'QBDMathlib.Ch12.reflect' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch12.isotropic_second_moment {d : ℕ} (σ : MeasureTheory.Measure (Fin d → ℝ))
+  [MeasureTheory.IsProbabilityMeasure σ] (hsphere : ∀ᵐ (n : Fin d → ℝ) ∂σ, ∑ i, n i ^ 2 = 1)
+  (hrefl : ∀ (i : Fin d), MeasureTheory.MeasurePreserving (QBDMathlib.Ch12.reflect i) σ σ)
+  (hperm : ∀ (p : Equiv.Perm (Fin d)), MeasureTheory.MeasurePreserving (fun n j => n (p j)) σ σ) (i j : Fin d) :
+  ∫ (n : Fin d → ℝ), n i * n j ∂σ = if i = j then (↑d)⁻¹ else 0
+'QBDMathlib.Ch12.isotropic_second_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch12.tensorAverage.{u_1} {E : Type u_1} [Fintype E] {d : ℕ} (W : QBDMathlib.Ch12.EdgeWeights E)
+  (n : E → Fin d → ℝ) (S : E → ℝ) : Matrix (Fin d) (Fin d) ℝ
+'QBDMathlib.Ch12.tensorAverage' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch12.tensorAverage_symm.{u_1} {E : Type u_1} [Fintype E] {d : ℕ} (W : QBDMathlib.Ch12.EdgeWeights E)
+  (n : E → Fin d → ℝ) (S : E → ℝ) (i j : Fin d) :
+  QBDMathlib.Ch12.tensorAverage W n S i j = QBDMathlib.Ch12.tensorAverage W n S j i
+'QBDMathlib.Ch12.tensorAverage_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch12.tensorAverage_linear.{u_1} {E : Type u_1} [Fintype E] {d : ℕ} (W : QBDMathlib.Ch12.EdgeWeights E)
+  (n : E → Fin d → ℝ) (S T : E → ℝ) (a b : ℝ) (i j : Fin d) :
+  QBDMathlib.Ch12.tensorAverage W n (fun e => a * S e + b * T e) i j =
+    a * QBDMathlib.Ch12.tensorAverage W n S i j + b * QBDMathlib.Ch12.tensorAverage W n T i j
+'QBDMathlib.Ch12.tensorAverage_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch12.isotropicMoment {d : ℕ} (i j : Fin d) : ℝ
+'QBDMathlib.Ch12.isotropicMoment' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch12.tensorAverage_error.{u_1} {E : Type u_1} [Fintype E] {d : ℕ} (W : QBDMathlib.Ch12.EdgeWeights E)
+  (n : E → Fin d → ℝ) (S : E → ℝ) (s δ : ℝ) (i j : Fin d) (hn : ∀ (e : E) (k : Fin d), |n e k| ≤ 1)
+  (hS : ∀ (e : E), |S e - s| ≤ δ) :
+  |QBDMathlib.Ch12.tensorAverage W n S i j - s * QBDMathlib.Ch12.isotropicMoment i j| ≤
+    δ + |s| * |QBDMathlib.Ch12.secondMoment W n i j - QBDMathlib.Ch12.isotropicMoment i j|
+'QBDMathlib.Ch12.tensorAverage_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch12.tensorAverage_sup_error.{u_1} {E : Type u_1} [Fintype E] {d : ℕ} [Nonempty E]
+  (W : QBDMathlib.Ch12.EdgeWeights E) (n : E → Fin d → ℝ) (S : E → ℝ) (s : ℝ) (i j : Fin d)
+  (hunit : ∀ (e : E), ∑ k, n e k ^ 2 = 1) :
+  |QBDMathlib.Ch12.tensorAverage W n S i j - s * QBDMathlib.Ch12.isotropicMoment i j| ≤
+    (Finset.univ.sup' ⋯ fun e => |S e - s|) +
+      |s| * |QBDMathlib.Ch12.secondMoment W n i j - QBDMathlib.Ch12.isotropicMoment i j|
+'QBDMathlib.Ch12.tensorAverage_sup_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch12.tensorAverage_tendsto.{u_1} {E : Type u_1} [Fintype E] {d : ℕ} {s : ℝ} {i j : Fin d}
+  (W : ℕ → QBDMathlib.Ch12.EdgeWeights E) (n : ℕ → E → Fin d → ℝ) (S : ℕ → E → ℝ) (δ : ℕ → ℝ)
+  (hn : ∀ (t : ℕ) (e : E) (k : Fin d), |n t e k| ≤ 1) (hS : ∀ (t : ℕ) (e : E), |S t e - s| ≤ δ t)
+  (hδ : Filter.Tendsto δ Filter.atTop (nhds 0))
+  (hM :
+    Filter.Tendsto (fun t => QBDMathlib.Ch12.secondMoment (W t) (n t) i j) Filter.atTop
+      (nhds (QBDMathlib.Ch12.isotropicMoment i j))) :
+  Filter.Tendsto (fun t => QBDMathlib.Ch12.tensorAverage (W t) (n t) (S t) i j) Filter.atTop
+    (nhds (s * QBDMathlib.Ch12.isotropicMoment i j))
+'QBDMathlib.Ch12.tensorAverage_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch12.tensorAverage_field_equation.{u_1} {E : Type u_1} [Fintype E] {d : ℕ}
+  (W : QBDMathlib.Ch12.EdgeWeights E) (n : E → Fin d → ℝ) (G T : E → ℝ) (κ : ℝ) (h : ∀ (e : E), G e = κ * T e) :
+  QBDMathlib.Ch12.tensorAverage W n G = κ • QBDMathlib.Ch12.tensorAverage W n T
+'QBDMathlib.Ch12.tensorAverage_field_equation' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch12.pointwise_field_equation_of_weak_limits.{u_1} {X : Type u_1} [TopologicalSpace X] [CompactSpace X]
+  [MeasurableSpace X] [BorelSpace X] (ν : MeasureTheory.Measure X) [MeasureTheory.IsFiniteMeasure ν]
+  [ν.IsOpenPosMeasure] (νt : ℕ → MeasureTheory.Measure X) (G T : X → ℝ) (Gt Tt : ℕ → X → ℝ) (κ : ℝ) (hG : Continuous G)
+  (hT : Continuous T) (hfinite : ∀ (t : ℕ) (x : X), Gt t x = κ * Tt t x)
+  (hweakG :
+    ∀ (φ : X → ℝ),
+      Continuous φ →
+        Filter.Tendsto (fun t => ∫ (x : X), φ x * Gt t x ∂νt t) Filter.atTop (nhds (∫ (x : X), φ x * G x ∂ν)))
+  (hweakT :
+    ∀ (φ : X → ℝ),
+      Continuous φ →
+        Filter.Tendsto (fun t => ∫ (x : X), φ x * Tt t x ∂νt t) Filter.atTop (nhds (∫ (x : X), φ x * T x ∂ν)))
+  (x : X) : G x = κ * T x
+'QBDMathlib.Ch12.pointwise_field_equation_of_weak_limits' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch12.Velocity : Type
+'QBDMathlib.Ch12.Velocity' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch12.meanDrift.{u_1} {E : Type u_1} [Fintype E] (W : QBDMathlib.Ch12.EdgeWeights E)
+  (v : E → QBDMathlib.Ch12.Velocity) : QBDMathlib.Ch12.Velocity
+'QBDMathlib.Ch12.meanDrift' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch12.meanDrift_margin.{u_1} {E : Type u_1} [Fintype E] (W : QBDMathlib.Ch12.EdgeWeights E)
+  (v : E → QBDMathlib.Ch12.Velocity) (τ : QBDMathlib.Ch12.Velocity) (c : ℝ) (h : ∀ (e : E), c ≤ inner ℝ (v e) τ) :
+  c ≤ inner ℝ (QBDMathlib.Ch12.meanDrift W v) τ
+'QBDMathlib.Ch12.meanDrift_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch12.meanDrift_ne_zero.{u_1} {E : Type u_1} [Fintype E] (W : QBDMathlib.Ch12.EdgeWeights E)
+  (v : E → QBDMathlib.Ch12.Velocity) (τ : QBDMathlib.Ch12.Velocity) {c : ℝ} (hc : 0 < c)
+  (h : ∀ (e : E), c ≤ inner ℝ (v e) τ) : QBDMathlib.Ch12.meanDrift W v ≠ 0
+'QBDMathlib.Ch12.meanDrift_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch12.integral_drift_margin (μ : MeasureTheory.Measure QBDMathlib.Ch12.Velocity)
+  [MeasureTheory.IsProbabilityMeasure μ] (τ : QBDMathlib.Ch12.Velocity) (c : ℝ)
+  (hv : MeasureTheory.Integrable (fun v => v) μ) (h : ∀ᵐ (v : QBDMathlib.Ch12.Velocity) ∂μ, c ≤ inner ℝ v τ) :
+  c ≤ inner ℝ (∫ (v : QBDMathlib.Ch12.Velocity), v ∂μ) τ
+'QBDMathlib.Ch12.integral_drift_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch12.integral_drift_ne_zero (μ : MeasureTheory.Measure QBDMathlib.Ch12.Velocity)
+  [MeasureTheory.IsProbabilityMeasure μ] (τ : QBDMathlib.Ch12.Velocity) {c : ℝ} (hc : 0 < c)
+  (hv : MeasureTheory.Integrable (fun v => v) μ) (h : ∀ᵐ (v : QBDMathlib.Ch12.Velocity) ∂μ, c ≤ inner ℝ v τ) :
+  ∫ (v : QBDMathlib.Ch12.Velocity), v ∂μ ≠ 0
+'QBDMathlib.Ch12.integral_drift_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch12.causalCone (u : QBDMathlib.Ch12.Velocity) (θ : ℝ) : Set QBDMathlib.Ch12.Velocity
+'QBDMathlib.Ch12.causalCone' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch12.lorentzQuadratic (u : QBDMathlib.Ch12.Velocity) (θ : ℝ) (v : QBDMathlib.Ch12.Velocity) : ℝ
+'QBDMathlib.Ch12.lorentzQuadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch12.causalCone_closed (u : QBDMathlib.Ch12.Velocity) (θ : ℝ) : IsClosed (QBDMathlib.Ch12.causalCone u θ)
+'QBDMathlib.Ch12.causalCone_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch12.causalCone_nonneg_combination (u : QBDMathlib.Ch12.Velocity) {θ : ℝ} (hc : 0 ≤ Real.cos θ)
+  {v w : QBDMathlib.Ch12.Velocity} (hv : v ∈ QBDMathlib.Ch12.causalCone u θ) (hw : w ∈ QBDMathlib.Ch12.causalCone u θ)
+  {a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) : a • v + b • w ∈ QBDMathlib.Ch12.causalCone u θ
+'QBDMathlib.Ch12.causalCone_nonneg_combination' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch12.causalCone_convex (u : QBDMathlib.Ch12.Velocity) {θ : ℝ} (hc : 0 ≤ Real.cos θ) :
+  Convex ℝ (QBDMathlib.Ch12.causalCone u θ)
+'QBDMathlib.Ch12.causalCone_convex' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch12.causalCone_pointed (u : QBDMathlib.Ch12.Velocity) {θ : ℝ} (hc : 0 < Real.cos θ) :
+  {v | v ∈ QBDMathlib.Ch12.causalCone u θ ∧ -v ∈ QBDMathlib.Ch12.causalCone u θ} = {0}
+'QBDMathlib.Ch12.causalCone_pointed' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch12.acute_cos_pos {θ : ℝ} (h₁ : 0 < θ) (h₂ : θ < Real.pi / 2) : 0 < Real.cos θ
+'QBDMathlib.Ch12.acute_cos_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch12.causalCone_iff_quadratic (u v : QBDMathlib.Ch12.Velocity) {θ : ℝ} (hc : 0 < Real.cos θ)
+  (hv : 0 ≤ inner ℝ v u) : v ∈ QBDMathlib.Ch12.causalCone u θ ↔ QBDMathlib.Ch12.lorentzQuadratic u θ v ≤ 0
+'QBDMathlib.Ch12.causalCone_iff_quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch12.quadratic_eq_zero_on_boundary (u v : QBDMathlib.Ch12.Velocity) {θ : ℝ} (hc : 0 < Real.cos θ)
+  (hv : ‖v‖ * Real.cos θ = inner ℝ v u) : QBDMathlib.Ch12.lorentzQuadratic u θ v = 0
+'QBDMathlib.Ch12.quadratic_eq_zero_on_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch12.quadratic_eq_zero_on_frontier (u v : QBDMathlib.Ch12.Velocity) {θ : ℝ} (hc : 0 < Real.cos θ)
+  (hv : v ∈ frontier (QBDMathlib.Ch12.causalCone u θ)) : QBDMathlib.Ch12.lorentzQuadratic u θ v = 0
+'QBDMathlib.Ch12.quadratic_eq_zero_on_frontier' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch12.smooth_manifold_limit.{u_1, u_2, u_3} {X : Type u_1} {Y : Type u_2} [NormedAddCommGroup X]
+  [NormedSpace ℝ X] [NormedAddCommGroup Y] [NormedSpace ℝ Y] (q t r K ε : ℕ → ℝ) (q₀ : ℝ) (f : X → Y) (H : ℕ → Prop)
+  (s₀ : ℕ) (J cov : Matrix (Fin 4) (Fin 4) ℝ) (ht : ∀ (i : ℕ), 0 < t i) (he : Filter.Tendsto ε Filter.atTop (nhds 0))
+  (hq : ∀ (i : ℕ), |q i - q₀| ≤ ε i * |q₀|)
+  (hheat :
+    ∀ (i : ℕ),
+      |K i - QBDMathlib.Ch12.gaussianKernel 4 (t i) (r i)| ≤ ε i * QBDMathlib.Ch12.gaussianKernel 4 (t i) (r i))
+  (hbase : H s₀) (hgain : ∀ (s : ℕ), H s → H (s + 2)) (hembed : ∀ (s k : ℕ), k + 2 < s → H s → ContDiff ℝ (↑k) f)
+  (hJ : Function.Injective fun v => Matrix.vecMul v J) (hcov : cov.PosDef) {M : Type u_3} [MeasurableSpace M]
+  (ν : MeasureTheory.Measure M) (ρ : M → ℝ) (Ric : M → Fin 4 → Fin 4 → ℝ) (σ : M → MeasureTheory.Measure (Fin 4 → ℝ))
+  (hint : ∀ (x : M) (i j : Fin 4), MeasureTheory.Integrable (fun n => n i * n j) (σ x))
+  (hiso : ∀ (x : M) (i j : Fin 4), ∫ (n : Fin 4 → ℝ), n i * n j ∂σ x = if i = j then 4⁻¹ else 0) :
+  Filter.Tendsto q Filter.atTop (nhds q₀) ∧
+    Filter.Tendsto (fun i => K i / QBDMathlib.Ch12.gaussianKernel 4 (t i) (r i)) Filter.atTop (nhds 1) ∧
+      ContDiff ℝ (↑⊤) f ∧
+        (QBDMathlib.Ch12.inverseMetric J cov).PosDef ∧
+          (∃! g, QBDMathlib.Ch12.inverseMetric J cov * g = 1) ∧
+            ∫ (x : M), ρ x * ((∫ (n : Fin 4 → ℝ), ∑ i, ∑ j, Ric x i j * (n i * n j) ∂σ x) / (2 * (4 + 2))) ∂ν =
+              1 / (2 * 4 * (4 + 2)) * ∫ (x : M), ρ x * ∑ i, Ric x i i ∂ν
+'QBDMathlib.Ch12.smooth_manifold_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch12.tensorial_continuum_limit.{u_1, u_2} {X : Type u_1} [TopologicalSpace X] [CompactSpace X]
+  [MeasurableSpace X] [BorelSpace X] (ν : MeasureTheory.Measure X) [MeasureTheory.IsFiniteMeasure ν]
+  [ν.IsOpenPosMeasure] (νt : ℕ → MeasureTheory.Measure X) {E : ℕ → Type u_2} [(t : ℕ) → Fintype (E t)] {d : ℕ}
+  (W : (t : ℕ) → X → QBDMathlib.Ch12.EdgeWeights (E t)) (n : (t : ℕ) → X → E t → Fin d → ℝ)
+  (Gt Tt : (t : ℕ) → X → E t → ℝ) (G T : X → Matrix (Fin d) (Fin d) ℝ) (κ : ℝ)
+  (hfinite : ∀ (t : ℕ) (x : X) (e : E t), Gt t x e = κ * Tt t x e) (hG : ∀ (i j : Fin d), Continuous fun x => G x i j)
+  (hT : ∀ (i j : Fin d), Continuous fun x => T x i j)
+  (hweakG :
+    ∀ (i j : Fin d) (φ : X → ℝ),
+      Continuous φ →
+        Filter.Tendsto (fun t => ∫ (x : X), φ x * QBDMathlib.Ch12.tensorAverage (W t x) (n t x) (Gt t x) i j ∂νt t)
+          Filter.atTop (nhds (∫ (x : X), φ x * G x i j ∂ν)))
+  (hweakT :
+    ∀ (i j : Fin d) (φ : X → ℝ),
+      Continuous φ →
+        Filter.Tendsto (fun t => ∫ (x : X), φ x * QBDMathlib.Ch12.tensorAverage (W t x) (n t x) (Tt t x) i j ∂νt t)
+          Filter.atTop (nhds (∫ (x : X), φ x * T x i j ∂ν)))
+  (x : X) : G x = κ • T x
+'QBDMathlib.Ch12.tensorial_continuum_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch12.effectiveMetric (u : QBDMathlib.Ch12.Velocity) (θ : ℝ) : Matrix (Fin 4) (Fin 4) ℝ
+'QBDMathlib.Ch12.effectiveMetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch12.effectiveMetric_transpose (u : QBDMathlib.Ch12.Velocity) (θ : ℝ) :
+  (QBDMathlib.Ch12.effectiveMetric u θ).transpose = QBDMathlib.Ch12.effectiveMetric u θ
+'QBDMathlib.Ch12.effectiveMetric_transpose' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch12.effectiveMetric_longitudinal (u : QBDMathlib.Ch12.Velocity) (θ : ℝ) (hu : ‖u‖ = 1) :
+  (QBDMathlib.Ch12.effectiveMetric u θ).mulVec u.ofLp = -Real.tan θ ^ 2 • u.ofLp
+'QBDMathlib.Ch12.effectiveMetric_longitudinal' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch12.effectiveMetric_transverse (u w : QBDMathlib.Ch12.Velocity) (θ : ℝ) (hw : inner ℝ w u = 0) :
+  (QBDMathlib.Ch12.effectiveMetric u θ).mulVec w.ofLp = w.ofLp
+'QBDMathlib.Ch12.effectiveMetric_transverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch12.temporal_eigenvalue_neg {θ : ℝ} (h₁ : 0 < θ) (h₂ : θ < Real.pi / 2) : -Real.tan θ ^ 2 < 0
+'QBDMathlib.Ch12.temporal_eigenvalue_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch12.effectiveMetric_negative_eigenspace (u v : QBDMathlib.Ch12.Velocity) {θ : ℝ} (hu : ‖u‖ = 1) :
+  (QBDMathlib.Ch12.effectiveMetric u θ).mulVec v.ofLp = -Real.tan θ ^ 2 • v.ofLp ↔ v ∈ ℝ ∙ u
+'QBDMathlib.Ch12.effectiveMetric_negative_eigenspace' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch12.effectiveMetric_positive_eigenspace (u v : QBDMathlib.Ch12.Velocity) (θ : ℝ) (hu : ‖u‖ = 1) :
+  (QBDMathlib.Ch12.effectiveMetric u θ).mulVec v.ofLp = v.ofLp ↔ v ∈ (ℝ ∙ u)ᗮ
+'QBDMathlib.Ch12.effectiveMetric_positive_eigenspace' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch12.effectiveMetric_eigenspace_dimensions (u : QBDMathlib.Ch12.Velocity) (hu : ‖u‖ = 1) :
+  Module.finrank ℝ ↥(ℝ ∙ u) = 1 ∧ Module.finrank ℝ ↥(ℝ ∙ u)ᗮ = 3
+'QBDMathlib.Ch12.effectiveMetric_eigenspace_dimensions' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch12.effectiveMetric_quadratic (u v : QBDMathlib.Ch12.Velocity) (θ : ℝ) :
+  v.ofLp ⬝ᵥ (QBDMathlib.Ch12.effectiveMetric u θ).mulVec v.ofLp = QBDMathlib.Ch12.lorentzQuadratic u θ v
+'QBDMathlib.Ch12.effectiveMetric_quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch12.effectiveMetric_nondegenerate (u : QBDMathlib.Ch12.Velocity) {θ : ℝ} (hu : ‖u‖ = 1) (h₁ : 0 < θ)
+  (h₂ : θ < Real.pi / 2) (v : QBDMathlib.Ch12.Velocity) (hv : (QBDMathlib.Ch12.effectiveMetric u θ).mulVec v.ofLp = 0) :
+  v = 0
+'QBDMathlib.Ch12.effectiveMetric_nondegenerate' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch12.effectiveMetric_doubleCone (u v : QBDMathlib.Ch12.Velocity) {θ : ℝ} (h₁ : 0 < θ)
+  (h₂ : θ < Real.pi / 2) :
+  v.ofLp ⬝ᵥ (QBDMathlib.Ch12.effectiveMetric u θ).mulVec v.ofLp ≤ 0 ↔
+    v ∈ QBDMathlib.Ch12.causalCone u θ ∨ -v ∈ QBDMathlib.Ch12.causalCone u θ
+'QBDMathlib.Ch12.effectiveMetric_doubleCone' depends on axioms: [propext, Classical.choice, Quot.sound]
