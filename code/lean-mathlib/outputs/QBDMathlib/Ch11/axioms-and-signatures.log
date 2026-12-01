@@ -1,0 +1,345 @@
+QBDMathlib.Ch11.Distribution (V : Type) [Fintype V] : Type
+'QBDMathlib.Ch11.Distribution' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch11.Distribution.ext_mass {V : Type} [Fintype V] {μ ν : QBDMathlib.Ch11.Distribution V}
+  (h : μ.mass = ν.mass) : μ = ν
+'QBDMathlib.Ch11.Distribution.ext_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch11.Coupling {V : Type} [Fintype V] (μ ν : QBDMathlib.Ch11.Distribution V) : Type
+'QBDMathlib.Ch11.Coupling' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch11.Coupling.independent {V : Type} [Fintype V] (μ ν : QBDMathlib.Ch11.Distribution V) :
+  QBDMathlib.Ch11.Coupling μ ν
+'QBDMathlib.Ch11.Coupling.independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch11.Coupling.total {V : Type} [Fintype V] {μ ν : QBDMathlib.Ch11.Distribution V}
+  (π : QBDMathlib.Ch11.Coupling μ ν) : ∑ x, ∑ y, π.mass x y = 1
+'QBDMathlib.Ch11.Coupling.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch11.transportCost {V : Type} [Fintype V] {μ ν : QBDMathlib.Ch11.Distribution V} (d : V → V → ℝ)
+  (π : QBDMathlib.Ch11.Coupling μ ν) : ℝ
+'QBDMathlib.Ch11.transportCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch11.W1 {V : Type} [Fintype V] (d : V → V → ℝ) (μ ν : QBDMathlib.Ch11.Distribution V) : ℝ
+'QBDMathlib.Ch11.W1' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch11.weak_duality {V : Type} [Fintype V] {μ ν : QBDMathlib.Ch11.Distribution V} {d : V → V → ℝ} {f : V → ℝ}
+  (hf : ∀ (x y : V), f x - f y ≤ d x y) (π : QBDMathlib.Ch11.Coupling μ ν) :
+  ∑ x, f x * (μ.mass x - ν.mass x) ≤ QBDMathlib.Ch11.transportCost d π
+'QBDMathlib.Ch11.weak_duality' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch11.W1_le_cost {V : Type} [Fintype V] {μ ν : QBDMathlib.Ch11.Distribution V} {d : V → V → ℝ}
+  (hd : ∀ (x y : V), 0 ≤ d x y) (π : QBDMathlib.Ch11.Coupling μ ν) :
+  QBDMathlib.Ch11.W1 d μ ν ≤ QBDMathlib.Ch11.transportCost d π
+'QBDMathlib.Ch11.W1_le_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch11.dual_le_W1 {V : Type} [Fintype V] {μ ν : QBDMathlib.Ch11.Distribution V} {d : V → V → ℝ} {f : V → ℝ}
+  (hf : ∀ (x y : V), f x - f y ≤ d x y) : ∑ x, f x * (μ.mass x - ν.mass x) ≤ QBDMathlib.Ch11.W1 d μ ν
+'QBDMathlib.Ch11.dual_le_W1' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch11.W1_eq_of_certificate {V : Type} [Fintype V] {μ ν : QBDMathlib.Ch11.Distribution V} {d : V → V → ℝ}
+  {f : V → ℝ} (hf : ∀ (x y : V), f x - f y ≤ d x y) (π : QBDMathlib.Ch11.Coupling μ ν)
+  (tight : ∀ (x y : V), π.mass x y ≠ 0 → d x y = f x - f y) :
+  QBDMathlib.Ch11.W1 d μ ν = ∑ x, f x * (μ.mass x - ν.mass x)
+'QBDMathlib.Ch11.W1_eq_of_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch11.W1_congr_on_support {V : Type} [Fintype V] (μ ν : QBDMathlib.Ch11.Distribution V) {d d' : V → V → ℝ}
+  (h : ∀ (x y : V), μ.mass x ≠ 0 → ν.mass y ≠ 0 → d x y = d' x y) : QBDMathlib.Ch11.W1 d μ ν = QBDMathlib.Ch11.W1 d' μ ν
+'QBDMathlib.Ch11.W1_congr_on_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch11.curvature {V : Type} [Fintype V] (d : V → V → ℝ) (μ : V → QBDMathlib.Ch11.Distribution V) (u v : V) : ℝ
+'QBDMathlib.Ch11.curvature' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch11.edgeSet {V : Type} [Fintype V] (G : QBD.Ch11.CausalGraph V) : Finset (V × V)
+'QBDMathlib.Ch11.edgeSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch11.action {V : Type} [Fintype V] (G : QBD.Ch11.CausalGraph V) (d : V → V → ℝ)
+  (μ : V → QBDMathlib.Ch11.Distribution V) : ℝ
+'QBDMathlib.Ch11.action' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch11.enumeration (V : Type) [Fintype V] : QBD.Ch11.Enumeration V
+'QBDMathlib.Ch11.enumeration' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch11.causalDistribution {V : Type} [Fintype V] (G : QBD.Ch11.CausalGraph V) (u : V) :
+  QBDMathlib.Ch11.Distribution V
+'QBDMathlib.Ch11.causalDistribution' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch11.graphCost {V : Type} (G : QBD.Ch11.CausalGraph V) (u v : V) : ℝ
+'QBDMathlib.Ch11.graphCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch11.entropy (a b : ℝ) : ℝ
+'QBDMathlib.Ch11.entropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch11.entropy_maximization {a b : ℝ} (ha : 0 < a) (hb : 0 < b) (hn : a + 2 * b = 1) :
+  QBDMathlib.Ch11.entropy a b ≤ Real.log 3 ∧ (QBDMathlib.Ch11.entropy a b = Real.log 3 ↔ a = 1 / 3 ∧ b = 1 / 3)
+'QBDMathlib.Ch11.entropy_maximization' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch11.ball {V : Type} (G : QBD.Ch11.CausalGraph V) (v : V) (r : ℕ) : Set V
+'QBDMathlib.Ch11.ball' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch11.shell {V : Type} (G : QBD.Ch11.CausalGraph V) (v : V) (r : ℕ) : Set V
+'QBDMathlib.Ch11.shell' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch11.shell_eq_sphere {V : Type} (G : QBD.Ch11.CausalGraph V) (v : V) (r : ℕ) :
+  QBDMathlib.Ch11.shell G v r = {x | G.distance v x = some (r + 1)}
+'QBDMathlib.Ch11.shell_eq_sphere' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch11.shellLink {V : Type} (G : QBD.Ch11.CausalGraph V) (v : V) (r : ℕ) : PreAbstractSimplicialComplex V
+'QBDMathlib.Ch11.shellLink' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch11.ballCount {V : Type} (G : QBD.Ch11.CausalGraph V) [Fintype V] (v : V) (r : ℕ) : ℕ
+'QBDMathlib.Ch11.ballCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch11.volume_ratio_bound {r C A e₁ e₂ B₁ B₂ : ℝ} (hr : 0 < r) (hC : 0 ≤ C) (hscale : 2 * C ≤ r) (hA : 0 < A)
+  (h₁ : B₁ = A * r ^ 4 * (1 + e₁)) (h₂ : B₂ = A * (2 * r) ^ 4 * (1 + e₂)) (he₁ : |e₁| ≤ C / r)
+  (he₂ : |e₂| ≤ C / (2 * r)) : |B₂ / B₁ - 16| ≤ 48 * C / r
+'QBDMathlib.Ch11.volume_ratio_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch11.ball_volume_ratio_bound {V : Type} (G : QBD.Ch11.CausalGraph V) [Fintype V] (v : V) {r : ℕ} (hr : 0 < r)
+  {C A e₁ e₂ : ℝ} (hC : 0 ≤ C) (hscale : 2 * C ≤ ↑r) (hA : 0 < A)
+  (h₁ : ↑(QBDMathlib.Ch11.ballCount G v r) = A * ↑r ^ 4 * (1 + e₁))
+  (h₂ : ↑(QBDMathlib.Ch11.ballCount G v (2 * r)) = A * (2 * ↑r) ^ 4 * (1 + e₂)) (he₁ : |e₁| ≤ C / ↑r)
+  (he₂ : |e₂| ≤ C / (2 * ↑r)) :
+  |↑(QBDMathlib.Ch11.ballCount G v (2 * r)) / ↑(QBDMathlib.Ch11.ballCount G v r) - 16| ≤ 48 * C / ↑r
+'QBDMathlib.Ch11.ball_volume_ratio_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch11.shell_euler_zero {b₀ b₁ b₂ b₃ : ℤ} (h₀ : b₀ = b₃) (h₁ : b₁ = b₂) : b₀ - b₁ + b₂ - b₃ = 0
+'QBDMathlib.Ch11.shell_euler_zero' depends on axioms: [propext, Quot.sound]
+QBDMathlib.Ch11.fanHeight {E I : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] (A : I → (Fin 4 → ℝ) ≃ₗ[ℝ] E) (i : I)
+  (x : E) : ℝ
+'QBDMathlib.Ch11.fanHeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch11.fanCone {E I : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] (A : I → (Fin 4 → ℝ) ≃ₗ[ℝ] E) (i : I)
+  (x : E) : Prop
+'QBDMathlib.Ch11.fanCone' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch11.fanSection {E I : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] (A : I → (Fin 4 → ℝ) ≃ₗ[ℝ] E) : Set E
+'QBDMathlib.Ch11.fanSection' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch11.fanHeight_smul {E I : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] (A : I → (Fin 4 → ℝ) ≃ₗ[ℝ] E)
+  (i : I) (r : ℝ) (x : E) : QBDMathlib.Ch11.fanHeight A i (r • x) = r * QBDMathlib.Ch11.fanHeight A i x
+'QBDMathlib.Ch11.fanHeight_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch11.fanCone_smul {E I : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] (A : I → (Fin 4 → ℝ) ≃ₗ[ℝ] E) (i : I)
+  (r : ℝ) (x : E) (hr : 0 ≤ r) (hx : QBDMathlib.Ch11.fanCone A i x) : QBDMathlib.Ch11.fanCone A i (r • x)
+'QBDMathlib.Ch11.fanCone_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch11.fanHeight_pos {E I : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] (A : I → (Fin 4 → ℝ) ≃ₗ[ℝ] E)
+  (i : I) (x : E) (hx : x ≠ 0) (hc : QBDMathlib.Ch11.fanCone A i x) : 0 < QBDMathlib.Ch11.fanHeight A i x
+'QBDMathlib.Ch11.fanHeight_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch11.fanSectionHomeomorph {E I : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] (A : I → (Fin 4 → ℝ) ≃ₗ[ℝ] E)
+  (hcompact : IsCompact (QBDMathlib.Ch11.fanSection A)) (hcover : ∀ (x : E), ∃ i, QBDMathlib.Ch11.fanCone A i x)
+  (hcommon :
+    ∀ (i j : I) (x : E),
+      QBDMathlib.Ch11.fanCone A i x →
+        QBDMathlib.Ch11.fanCone A j x → QBDMathlib.Ch11.fanHeight A i x = QBDMathlib.Ch11.fanHeight A j x) :
+  ↑(QBDMathlib.Ch11.fanSection A) ≃ₜ ↑(Metric.sphere 0 1)
+'QBDMathlib.Ch11.fanSectionHomeomorph' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch11.nucleate {V : Type} (G : QBD.Ch11.CausalGraph V) {u v : V} (he : G.edge u v) :
+  QBD.Ch11.CausalGraph (Option V)
+'QBDMathlib.Ch11.nucleate' does not depend on any axioms
+QBDMathlib.Ch11.directedTriangle {V : Type} (G : QBD.Ch11.CausalGraph V) (x y z : V) : Prop
+'QBDMathlib.Ch11.directedTriangle' does not depend on any axioms
+QBDMathlib.Ch11.nucleation_fresh_triangle {V : Type} (G : QBD.Ch11.CausalGraph V) {u v : V} (he : G.edge u v)
+  (x y : Option V) : QBDMathlib.Ch11.directedTriangle (QBDMathlib.Ch11.nucleate G he) none x y ↔ x = some u ∧ y = some v
+'QBDMathlib.Ch11.nucleation_fresh_triangle' depends on axioms: [propext]
+QBDMathlib.Ch11.nucleation_old_triangle {V : Type} (G : QBD.Ch11.CausalGraph V) {u v : V} (he : G.edge u v)
+  (x y z : V) :
+  QBDMathlib.Ch11.directedTriangle (QBDMathlib.Ch11.nucleate G he) (some x) (some y) (some z) ↔
+    QBDMathlib.Ch11.directedTriangle G x y z
+'QBDMathlib.Ch11.nucleation_old_triangle' does not depend on any axioms
+QBDMathlib.Ch11.nucleation_adds_one_triangle {V : Type} [Fintype V] (G : QBD.Ch11.CausalGraph V) {u v : V}
+  (he : G.edge u v) :
+  {x |
+        match x with
+        | (x, y) => QBDMathlib.Ch11.directedTriangle (QBDMathlib.Ch11.nucleate G he) none x y}.card =
+    1
+'QBDMathlib.Ch11.nucleation_adds_one_triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch11.addedMass (n : ℕ) : ℝ
+'QBDMathlib.Ch11.addedMass' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch11.addedMass_pos (n : ℕ) : 0 < QBDMathlib.Ch11.addedMass n
+'QBDMathlib.Ch11.addedMass_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch11.addedMass_le (n : ℕ) : QBDMathlib.Ch11.addedMass n ≤ 1 / 3
+'QBDMathlib.Ch11.addedMass_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch11.atom {V : Type} (w x : V) : ℝ
+'QBDMathlib.Ch11.atom' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch11.measure_dilution {V : Type} (n : ℕ) (oldSector stationary : V → ℝ) (w x : V) :
+  have oldMass := stationary x + 1 / 3 * oldSector x;
+  have newMass := stationary x + 1 / 3 * (↑n / (↑n + 1) * oldSector x + 1 / (↑n + 1) * QBDMathlib.Ch11.atom w x);
+  newMass - oldMass = QBDMathlib.Ch11.addedMass n * (QBDMathlib.Ch11.atom w x - oldSector x)
+'QBDMathlib.Ch11.measure_dilution' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch11.nucleated_measures_valid {V : Type} [Fintype V] (G : QBD.Ch11.CausalGraph V) {u v : V}
+  (he : G.edge u v) :
+  ∑ x, (QBDMathlib.Ch11.causalDistribution (QBDMathlib.Ch11.nucleate G he) (some u)).mass x = 1 ∧
+    ∑ x, (QBDMathlib.Ch11.causalDistribution (QBDMathlib.Ch11.nucleate G he) (some v)).mass x = 1
+'QBDMathlib.Ch11.nucleated_measures_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch11.nucleated_fresh_masses {V : Type} [Fintype V] (G : QBD.Ch11.CausalGraph V) {u v : V} (he : G.edge u v) :
+  (QBDMathlib.Ch11.causalDistribution (QBDMathlib.Ch11.nucleate G he) (some u)).mass none =
+      QBDMathlib.Ch11.addedMass (QBD.Ch11.neighbors (QBDMathlib.Ch11.enumeration V) (G.past u)).length ∧
+    (QBDMathlib.Ch11.causalDistribution (QBDMathlib.Ch11.nucleate G he) (some v)).mass none =
+      QBDMathlib.Ch11.addedMass (QBD.Ch11.neighbors (QBDMathlib.Ch11.enumeration V) (G.future v)).length
+'QBDMathlib.Ch11.nucleated_fresh_masses' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch11.nucleation_dilutes_past {V : Type} [Fintype V] (G : QBD.Ch11.CausalGraph V) {u v : V} (he : G.edge u v)
+  (x : V) :
+  (QBDMathlib.Ch11.causalDistribution (QBDMathlib.Ch11.nucleate G he) (some u)).mass (some x) -
+      (QBDMathlib.Ch11.causalDistribution G u).mass x =
+    -QBDMathlib.Ch11.addedMass (QBD.Ch11.neighbors (QBDMathlib.Ch11.enumeration V) (G.past u)).length *
+      ↑(QBD.Ch11.sector (QBDMathlib.Ch11.enumeration V) u (G.past u) 1 x)
+'QBDMathlib.Ch11.nucleation_dilutes_past' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch11.nucleation_dilutes_future {V : Type} [Fintype V] (G : QBD.Ch11.CausalGraph V) {u v : V}
+  (he : G.edge u v) (x : V) :
+  (QBDMathlib.Ch11.causalDistribution (QBDMathlib.Ch11.nucleate G he) (some v)).mass (some x) -
+      (QBDMathlib.Ch11.causalDistribution G v).mass x =
+    -QBDMathlib.Ch11.addedMass (QBD.Ch11.neighbors (QBDMathlib.Ch11.enumeration V) (G.future v)).length *
+      ↑(QBD.Ch11.sector (QBDMathlib.Ch11.enumeration V) v (G.future v) 1 x)
+'QBDMathlib.Ch11.nucleation_dilutes_future' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch11.nucleation_preserves_old_distance {V : Type} (G : QBD.Ch11.CausalGraph V) {u v : V} (he : G.edge u v)
+  (x y : V) : (QBDMathlib.Ch11.nucleate G he).distance (some x) (some y) = G.distance x y
+'QBDMathlib.Ch11.nucleation_preserves_old_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch11.nucleation_fresh_distance {V : Type} (G : QBD.Ch11.CausalGraph V) {u v : V} (he : G.edge u v) (x : V)
+  {du dv : ℕ} (hu : G.distance u x = some du) (hv : G.distance v x = some dv) :
+  (QBDMathlib.Ch11.nucleate G he).distance none (some x) = some (min du dv + 1)
+'QBDMathlib.Ch11.nucleation_fresh_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch11.residualCoupling {V : Type} [Fintype V] (μ ν : QBDMathlib.Ch11.Distribution V) (common : V → ℝ)
+  (hc : ∀ (x : V), 0 ≤ common x) (hμ : ∀ (x : V), common x ≤ μ.mass x) (hν : ∀ (x : V), common x ≤ ν.mass x) :
+  QBDMathlib.Ch11.Coupling μ ν
+'QBDMathlib.Ch11.residualCoupling' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch11.stationaryAt {V : Type} [Fintype V] (μ ν : QBDMathlib.Ch11.Distribution V) (w : V) :
+  QBDMathlib.Ch11.Coupling μ ν
+'QBDMathlib.Ch11.stationaryAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch11.stationaryAt_mass {V : Type} [Fintype V] (μ ν : QBDMathlib.Ch11.Distribution V) (w : V) :
+  (QBDMathlib.Ch11.stationaryAt μ ν w).mass w w = min (μ.mass w) (ν.mass w)
+'QBDMathlib.Ch11.stationaryAt_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch11.nucleation_stationary_mass {V : Type} [Fintype V] (G : QBD.Ch11.CausalGraph V) {u v : V}
+  (he : G.edge u v) :
+  have H := QBDMathlib.Ch11.nucleate G he;
+  have π :=
+    QBDMathlib.Ch11.stationaryAt (QBDMathlib.Ch11.causalDistribution H (some u))
+      (QBDMathlib.Ch11.causalDistribution H (some v)) none;
+  π.mass none none =
+      min (QBDMathlib.Ch11.addedMass (QBD.Ch11.neighbors (QBDMathlib.Ch11.enumeration V) (G.past u)).length)
+        (QBDMathlib.Ch11.addedMass (QBD.Ch11.neighbors (QBDMathlib.Ch11.enumeration V) (G.future v)).length) ∧
+    QBDMathlib.Ch11.graphCost H none none * π.mass none none = 0
+'QBDMathlib.Ch11.nucleation_stationary_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch11.cancelCommon {V : Type} [Fintype V] (μ ν : QBDMathlib.Ch11.Distribution V) :
+  QBDMathlib.Ch11.Coupling μ ν
+'QBDMathlib.Ch11.cancelCommon' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch11.W1_eq_of_residual_potential {V : Type} [Fintype V] (μ ν : QBDMathlib.Ch11.Distribution V)
+  (d : V → V → ℝ) (f : V → ℝ) (hzero : ∀ (x : V), d x x = 0) (hf : ∀ (x y : V), f x - f y ≤ d x y)
+  (ht : ∀ (x y : V), ν.mass x < μ.mass x → μ.mass y < ν.mass y → d x y = f x - f y) :
+  QBDMathlib.Ch11.W1 d μ ν = ∑ x, f x * (μ.mass x - ν.mass x)
+'QBDMathlib.Ch11.W1_eq_of_residual_potential' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch11.siteCenter (i : Fin 5) : Fin 3
+'QBDMathlib.Ch11.siteCenter' depends on axioms: [propext]
+QBDMathlib.Ch11.leafDepth (i : Fin 5) : ℕ
+'QBDMathlib.Ch11.leafDepth' depends on axioms: [propext]
+QBDMathlib.Ch11.doubleStarCost {V : Type} (site : V → Fin 5) (x y : V) : ℝ
+'QBDMathlib.Ch11.doubleStarCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch11.doubleStarCost_self {V : Type} (site : V → Fin 5) (x : V) : QBDMathlib.Ch11.doubleStarCost site x x = 0
+'QBDMathlib.Ch11.doubleStarCost_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch11.doubleStarCost_symm {V : Type} (site : V → Fin 5) (x y : V) :
+  QBDMathlib.Ch11.doubleStarCost site x y = QBDMathlib.Ch11.doubleStarCost site y x
+'QBDMathlib.Ch11.doubleStarCost_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch11.doubleStarCost_nonneg {V : Type} (site : V → Fin 5) (x y : V) :
+  0 ≤ QBDMathlib.Ch11.doubleStarCost site x y
+'QBDMathlib.Ch11.doubleStarCost_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch11.doubleStarCost_triangle {V : Type} (site : V → Fin 5) (x y z : V) :
+  QBDMathlib.Ch11.doubleStarCost site x z ≤
+    QBDMathlib.Ch11.doubleStarCost site x y + QBDMathlib.Ch11.doubleStarCost site y z
+'QBDMathlib.Ch11.doubleStarCost_triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch11.doubleStarPotential (hi : Bool) (i : Fin 5) : ℝ
+'QBDMathlib.Ch11.doubleStarPotential' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch11.siteBalance {V : Type} [Fintype V] (site : V → Fin 5) (μ ν : QBDMathlib.Ch11.Distribution V)
+  (i : Fin 5) : ℝ
+'QBDMathlib.Ch11.siteBalance' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch11.doubleStar_optimal_cost {V : Type} [Fintype V] (site : V → Fin 5) (μ ν : QBDMathlib.Ch11.Distribution V)
+  (hi : Bool) (hs : ∀ (x : V), ν.mass x < μ.mass x → site x = 0 ∨ site x = 3 ∨ site x = 2 ∧ hi = true)
+  (ht : ∀ (y : V), μ.mass y < ν.mass y → site y = 1 ∨ site y = 4 ∨ site y = 2 ∧ hi = false) :
+  QBDMathlib.Ch11.W1 (QBDMathlib.Ch11.doubleStarCost site) μ ν =
+    ∑ i, QBDMathlib.Ch11.doubleStarPotential hi i * QBDMathlib.Ch11.siteBalance site μ ν i
+'QBDMathlib.Ch11.doubleStar_optimal_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch11.doubleStar_cost_formula {V : Type} [Fintype V] (site : V → Fin 5) (μ ν : QBDMathlib.Ch11.Distribution V)
+  (a b s L R : ℝ) (hs : ∀ (x : V), ν.mass x < μ.mass x → site x = 0 ∨ site x = 3 ∨ site x = 2 ∧ b ≤ a)
+  (ht : ∀ (y : V), μ.mass y < ν.mass y → site y = 1 ∨ site y = 4 ∨ site y = 2 ∧ a < b)
+  (hu : QBDMathlib.Ch11.siteBalance site μ ν 0 = s - a - L) (hw : QBDMathlib.Ch11.siteBalance site μ ν 2 = a - b)
+  (hL : QBDMathlib.Ch11.siteBalance site μ ν 3 = L) (hR : QBDMathlib.Ch11.siteBalance site μ ν 4 = -R) :
+  QBDMathlib.Ch11.W1 (QBDMathlib.Ch11.doubleStarCost site) μ ν = L + R + s - min a b
+'QBDMathlib.Ch11.doubleStar_cost_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch11.contraction_identity {W₀ W₁ L R s a b Iu Iv : ℝ} (ha : 0 < a) (hb : 0 < b) (hu : 0 ≤ Iu) (hv : 0 ≤ Iv)
+  (h₀ : W₀ = L + R + s) (h₁ : W₁ = L - a * Iu + (R - b * Iv) + s - min a b) :
+  W₀ - W₁ = min a b + a * Iu + b * Iv ∧ 0 < W₀ - W₁
+'QBDMathlib.Ch11.contraction_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch11.nonemptyIndicator (n : ℕ) : ℝ
+'QBDMathlib.Ch11.nonemptyIndicator' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch11.nonemptyIndicator_nonneg (n : ℕ) : 0 ≤ QBDMathlib.Ch11.nonemptyIndicator n
+'QBDMathlib.Ch11.nonemptyIndicator_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch11.nonemptyIndicator_le_one (n : ℕ) : QBDMathlib.Ch11.nonemptyIndicator n ≤ 1
+'QBDMathlib.Ch11.nonemptyIndicator_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch11.leaves_mass (n : ℕ) : ↑n * QBDMathlib.Ch11.addedMass n = 1 / 3 - QBDMathlib.Ch11.addedMass n
+'QBDMathlib.Ch11.leaves_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch11.orientedActionIncrement (p q : ℕ) : ℝ
+'QBDMathlib.Ch11.orientedActionIncrement' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch11.oriented_action_formula (p q : ℕ) :
+  QBDMathlib.Ch11.orientedActionIncrement p q =
+    2 / 3 + min (QBDMathlib.Ch11.addedMass p) (QBDMathlib.Ch11.addedMass q) +
+        (2 - QBDMathlib.Ch11.nonemptyIndicator p) * QBDMathlib.Ch11.addedMass p +
+      (2 - QBDMathlib.Ch11.nonemptyIndicator q) * QBDMathlib.Ch11.addedMass q
+'QBDMathlib.Ch11.oriented_action_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch11.oriented_action_gt (p q : ℕ) : 2 / 3 < QBDMathlib.Ch11.orientedActionIncrement p q
+'QBDMathlib.Ch11.oriented_action_gt' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch11.two_hop_cost {V : Type} [Fintype V] (μ ν : QBDMathlib.Ch11.Distribution V) (d : V → V → ℝ) (w : V)
+  (hzero : ∀ (x : V), d x x = 0) (htri : ∀ (x y z : V), d x z ≤ d x y + d y z)
+  (hs : ∀ (x : V), ν.mass x < μ.mass x → x = w) (ht : ∀ (y : V), μ.mass y < ν.mass y → d w y = 2) :
+  QBDMathlib.Ch11.W1 d μ ν = 2 * (μ.mass w - ν.mass w)
+'QBDMathlib.Ch11.two_hop_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch11.W1_symm {V : Type} [Fintype V] (μ ν : QBDMathlib.Ch11.Distribution V) (d : V → V → ℝ)
+  (hn : ∀ (x y : V), 0 ≤ d x y) (hd : ∀ (x y : V), d x y = d y x) : QBDMathlib.Ch11.W1 d μ ν = QBDMathlib.Ch11.W1 d ν μ
+'QBDMathlib.Ch11.W1_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch11.new_edge_curvatures {V : Type} [Fintype V] {p q : ℕ} (μ : V → QBDMathlib.Ch11.Distribution V)
+  (d : V → V → ℝ) (u v w : V) (hzero : ∀ (x : V), d x x = 0) (htri : ∀ (x y z : V), d x z ≤ d x y + d y z)
+  (hn : ∀ (x y : V), 0 ≤ d x y) (hd : ∀ (x y : V), d x y = d y x) (hvw : d v w = 1) (hwu : d w u = 1)
+  (hs : ∀ c ∈ {u, v}, ∀ (x : V), (μ c).mass x < (μ w).mass x → x = w)
+  (ht : ∀ c ∈ {u, v}, ∀ (y : V), (μ w).mass y < (μ c).mass y → d w y = 2)
+  (hu : (μ w).mass w - (μ u).mass w = ↑p * QBDMathlib.Ch11.addedMass p)
+  (hv : (μ w).mass w - (μ v).mass w = ↑q * QBDMathlib.Ch11.addedMass q) :
+  QBDMathlib.Ch11.curvature d μ v w = 1 - 2 * ↑q * QBDMathlib.Ch11.addedMass q ∧
+    QBDMathlib.Ch11.curvature d μ w u = 1 - 2 * ↑p * QBDMathlib.Ch11.addedMass p
+'QBDMathlib.Ch11.new_edge_curvatures' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch11.leaf_curvature_sum {V : Type} [Fintype V] {n : ℕ} (leaf : Fin n → V) (center : V)
+  (μ₀ μ₁ : V → QBDMathlib.Ch11.Distribution V) (d₀ d₁ : V → V → ℝ) (hzero₀ : ∀ (x : V), d₀ x x = 0)
+  (hzero₁ : ∀ (x : V), d₁ x x = 0) (htri₀ : ∀ (x y z : V), d₀ x z ≤ d₀ x y + d₀ y z)
+  (htri₁ : ∀ (x y z : V), d₁ x z ≤ d₁ x y + d₁ y z) (hd₀ : ∀ (i : Fin n), d₀ (leaf i) center = 1)
+  (hd₁ : ∀ (i : Fin n), d₁ (leaf i) center = 1)
+  (hs₀ : ∀ (i : Fin n) (x : V), (μ₀ center).mass x < (μ₀ (leaf i)).mass x → x = leaf i)
+  (hs₁ : ∀ (i : Fin n) (x : V), (μ₁ center).mass x < (μ₁ (leaf i)).mass x → x = leaf i)
+  (ht₀ : ∀ (i : Fin n) (y : V), (μ₀ (leaf i)).mass y < (μ₀ center).mass y → d₀ (leaf i) y = 2)
+  (ht₁ : ∀ (i : Fin n) (y : V), (μ₁ (leaf i)).mass y < (μ₁ center).mass y → d₁ (leaf i) y = 2)
+  (hm₀ : ∀ (i : Fin n), (μ₀ (leaf i)).mass (leaf i) - (μ₀ center).mass (leaf i) = 2 / 3 - 1 / 3 / ↑n)
+  (hm₁ : ∀ (i : Fin n), (μ₁ (leaf i)).mass (leaf i) - (μ₁ center).mass (leaf i) = 2 / 3 - QBDMathlib.Ch11.addedMass n) :
+  ∑ i, (QBDMathlib.Ch11.curvature d₁ μ₁ (leaf i) center - QBDMathlib.Ch11.curvature d₀ μ₀ (leaf i) center) =
+    -2 * QBDMathlib.Ch11.nonemptyIndicator n * QBDMathlib.Ch11.addedMass n
+'QBDMathlib.Ch11.leaf_curvature_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch11.action_from_edge_contributions (p q : ℕ) (gain incoming outgoing vw wu : ℝ)
+  (hg :
+    gain =
+      min (QBDMathlib.Ch11.addedMass p) (QBDMathlib.Ch11.addedMass q) +
+          QBDMathlib.Ch11.nonemptyIndicator p * QBDMathlib.Ch11.addedMass p +
+        QBDMathlib.Ch11.nonemptyIndicator q * QBDMathlib.Ch11.addedMass q)
+  (hi : incoming = -2 * QBDMathlib.Ch11.nonemptyIndicator p * QBDMathlib.Ch11.addedMass p)
+  (ho : outgoing = -2 * QBDMathlib.Ch11.nonemptyIndicator q * QBDMathlib.Ch11.addedMass q)
+  (hv : vw = 1 - 2 * ↑q * QBDMathlib.Ch11.addedMass q) (hw : wu = 1 - 2 * ↑p * QBDMathlib.Ch11.addedMass p) :
+  gain + incoming + outgoing + vw + wu = QBDMathlib.Ch11.orientedActionIncrement p q ∧
+    2 / 3 < gain + incoming + outgoing + vw + wu
+'QBDMathlib.Ch11.action_from_edge_contributions' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch11.action_increment_on_partition {V : Type} [Fintype V] (G₀ G₁ : QBD.Ch11.CausalGraph V)
+  (d₀ d₁ : V → V → ℝ) (μ₀ μ₁ : V → QBDMathlib.Ch11.Distribution V) (added : Finset (V × V))
+  (hdisj : Disjoint (QBDMathlib.Ch11.edgeSet G₀) added)
+  (hnew : QBDMathlib.Ch11.edgeSet G₁ = (QBDMathlib.Ch11.edgeSet G₀).disjUnion added hdisj) :
+  QBDMathlib.Ch11.action G₁ d₁ μ₁ - QBDMathlib.Ch11.action G₀ d₀ μ₀ =
+    ∑ e ∈ QBDMathlib.Ch11.edgeSet G₀,
+        (QBDMathlib.Ch11.curvature d₁ μ₁ e.1 e.2 - QBDMathlib.Ch11.curvature d₀ μ₀ e.1 e.2) +
+      ∑ e ∈ added, QBDMathlib.Ch11.curvature d₁ μ₁ e.1 e.2
+'QBDMathlib.Ch11.action_increment_on_partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch11.expectation {E : Type} [Fintype E] (π : QBDMathlib.Ch11.Distribution E) (f : E → ℝ) : ℝ
+'QBDMathlib.Ch11.expectation' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch11.action_complexity_proportionality {E : Type} [Fintype E] (π : QBDMathlib.Ch11.Distribution E)
+  (ΔS ΔN₃ : E → ℝ) (h : ∀ (e : E), ΔN₃ e = 1) :
+  QBDMathlib.Ch11.expectation π ΔS = QBDMathlib.Ch11.expectation π ΔS * QBDMathlib.Ch11.expectation π ΔN₃
+'QBDMathlib.Ch11.action_complexity_proportionality' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch11.oriented_ensemble_coefficient_gt {E : Type} [Fintype E] (π : QBDMathlib.Ch11.Distribution E)
+  (p q : E → ℕ) : 2 / 3 < QBDMathlib.Ch11.expectation π fun e => QBDMathlib.Ch11.orientedActionIncrement (p e) (q e)
+'QBDMathlib.Ch11.oriented_ensemble_coefficient_gt' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch11.oriented_action_le (p q : ℕ) : QBDMathlib.Ch11.orientedActionIncrement p q ≤ 7 / 3
+'QBDMathlib.Ch11.oriented_action_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch11.action_complexity_integral {Ω : Type} [MeasurableSpace Ω] (π : MeasureTheory.Measure Ω)
+  [MeasureTheory.IsProbabilityMeasure π] (ΔS ΔN₃ : Ω → ℝ) (h : ΔN₃ =ᵐ[π] fun x => 1) :
+  ∫ (ω : Ω), ΔS ω ∂π = (∫ (ω : Ω), ΔS ω ∂π) * ∫ (ω : Ω), ΔN₃ ω ∂π
+'QBDMathlib.Ch11.action_complexity_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch11.oriented_ensemble_integral_gt {Ω : Type} [MeasurableSpace Ω] (π : MeasureTheory.Measure Ω)
+  [MeasureTheory.IsProbabilityMeasure π] (p q : Ω → ℕ)
+  (h : MeasureTheory.AEStronglyMeasurable (fun ω => QBDMathlib.Ch11.orientedActionIncrement (p ω) (q ω)) π) :
+  2 / 3 < ∫ (ω : Ω), QBDMathlib.Ch11.orientedActionIncrement (p ω) (q ω) ∂π
+'QBDMathlib.Ch11.oriented_ensemble_integral_gt' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch11.edge_transport_bounds {V : Type} [Fintype V] (G : QBD.Ch11.CausalGraph V) {u v : V} (he : G.edge u v) :
+  0 ≤
+      QBDMathlib.Ch11.W1 (QBDMathlib.Ch11.graphCost G) (QBDMathlib.Ch11.causalDistribution G u)
+        (QBDMathlib.Ch11.causalDistribution G v) ∧
+    QBDMathlib.Ch11.W1 (QBDMathlib.Ch11.graphCost G) (QBDMathlib.Ch11.causalDistribution G u)
+        (QBDMathlib.Ch11.causalDistribution G v) ≤
+      3
+'QBDMathlib.Ch11.edge_transport_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch11.causal_geometry_construction {V : Type} [Fintype V] (G : QBD.Ch11.CausalGraph V) {u v : V}
+  (he : G.edge u v) :
+  G.distance u v = some 1 ∧
+    QBDMathlib.Ch11.causalDistribution G.reverse u = QBDMathlib.Ch11.causalDistribution G u ∧
+      -2 ≤ QBDMathlib.Ch11.curvature (QBDMathlib.Ch11.graphCost G) (QBDMathlib.Ch11.causalDistribution G) u v ∧
+        QBDMathlib.Ch11.curvature (QBDMathlib.Ch11.graphCost G) (QBDMathlib.Ch11.causalDistribution G) u v ≤ 1
+'QBDMathlib.Ch11.causal_geometry_construction' depends on axioms: [propext, Classical.choice, Quot.sound]

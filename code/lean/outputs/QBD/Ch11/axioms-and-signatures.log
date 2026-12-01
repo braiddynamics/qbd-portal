@@ -1,0 +1,108 @@
+QBD.Ch11.CausalGraph (V : Type) : Type
+'QBD.Ch11.CausalGraph' does not depend on any axioms
+QBD.Ch11.Enumeration (V : Type) : Type
+'QBD.Ch11.Enumeration' does not depend on any axioms
+QBD.Ch11.CausalGraph.past {V : Type} (G : QBD.Ch11.CausalGraph V) (u x : V) : Prop
+'QBD.Ch11.CausalGraph.past' does not depend on any axioms
+QBD.Ch11.CausalGraph.future {V : Type} (G : QBD.Ch11.CausalGraph V) (u x : V) : Prop
+'QBD.Ch11.CausalGraph.future' does not depend on any axioms
+QBD.Ch11.CausalGraph.sectors_disjoint {V : Type} (G : QBD.Ch11.CausalGraph V) (u x : V) :
+  (G.past u x → x ≠ u) ∧ (G.future u x → x ≠ u) ∧ (G.past u x → ¬G.future u x)
+'QBD.Ch11.CausalGraph.sectors_disjoint' does not depend on any axioms
+QBD.Ch11.CausalGraph.undirAdj {V : Type} (G : QBD.Ch11.CausalGraph V) (u v : V) : Prop
+'QBD.Ch11.CausalGraph.undirAdj' does not depend on any axioms
+QBD.Ch11.CausalGraph.Walk {V : Type} (adj : V → V → Prop) : V → V → Nat → Prop
+'QBD.Ch11.CausalGraph.Walk' does not depend on any axioms
+QBD.Ch11.CausalGraph.exists_shortest {V : Type} {adj : V → V → Prop} {u v : V}
+  (h : ∃ n, QBD.Ch11.CausalGraph.Walk adj u v n) :
+  ∃ n, QBD.Ch11.CausalGraph.Walk adj u v n ∧ ∀ (m : Nat), QBD.Ch11.CausalGraph.Walk adj u v m → n ≤ m
+'QBD.Ch11.CausalGraph.exists_shortest' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBD.Ch11.CausalGraph.shortestDistance {V : Type} (adj : V → V → Prop) (u v : V) : Option Nat
+'QBD.Ch11.CausalGraph.shortestDistance' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBD.Ch11.CausalGraph.shortestDistance_eq_some {V : Type} {adj : V → V → Prop} {u v : V} {n : Nat} :
+  QBD.Ch11.CausalGraph.shortestDistance adj u v = some n ↔
+    QBD.Ch11.CausalGraph.Walk adj u v n ∧ ∀ (m : Nat), QBD.Ch11.CausalGraph.Walk adj u v m → n ≤ m
+'QBD.Ch11.CausalGraph.shortestDistance_eq_some' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBD.Ch11.CausalGraph.shortestDistance_eq_none {V : Type} {adj : V → V → Prop} {u v : V} :
+  QBD.Ch11.CausalGraph.shortestDistance adj u v = none ↔ ¬∃ n, QBD.Ch11.CausalGraph.Walk adj u v n
+'QBD.Ch11.CausalGraph.shortestDistance_eq_none' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBD.Ch11.neighbors {V : Type} (e : QBD.Ch11.Enumeration V) (p : V → Prop) : List V
+'QBD.Ch11.neighbors' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBD.Ch11.pointMass.{u_1} {V : Sort u_1} (u : V) (a : Rat) (x : V) : Rat
+'QBD.Ch11.pointMass' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBD.Ch11.sector {V : Type} (e : QBD.Ch11.Enumeration V) (u : V) (p : V → Prop) (a : Rat) (x : V) : Rat
+'QBD.Ch11.sector' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBD.Ch11.lazyMeasure {V : Type} (G : QBD.Ch11.CausalGraph V) (e : QBD.Ch11.Enumeration V) (alpha beta : Rat) (u x : V) :
+  Rat
+'QBD.Ch11.lazyMeasure' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBD.Ch11.sector_sum {V : Type} (e : QBD.Ch11.Enumeration V) (u : V) (p : V → Prop) (a : Rat) :
+  (List.map (QBD.Ch11.sector e u p a) e.vertices).sum = a
+'QBD.Ch11.sector_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBD.Ch11.lazyMeasure_valid {V : Type} (G : QBD.Ch11.CausalGraph V) (e : QBD.Ch11.Enumeration V) {alpha beta : Rat}
+  (ha : 0 < alpha) (hb : 0 < beta) (h : alpha + 2 * beta = 1) (u : V) :
+  (∀ (x : V), 0 ≤ QBD.Ch11.lazyMeasure G e alpha beta u x) ∧
+    (List.map (QBD.Ch11.lazyMeasure G e alpha beta u) e.vertices).sum = 1
+'QBD.Ch11.lazyMeasure_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBD.Ch11.triality_measure_valid {V : Type} (G : QBD.Ch11.CausalGraph V) (e : QBD.Ch11.Enumeration V) (u : V) :
+  (∀ (x : V), 0 ≤ QBD.Ch11.lazyMeasure G e (1 / 3) (1 / 3) u x) ∧
+    (List.map (QBD.Ch11.lazyMeasure G e (1 / 3) (1 / 3) u) e.vertices).sum = 1
+'QBD.Ch11.triality_measure_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBD.Ch11.CausalGraph.Walk.append {V : Type} {adj : V → V → Prop} {u v w : V} {m n : Nat}
+  (h : QBD.Ch11.CausalGraph.Walk adj u v m) (k : QBD.Ch11.CausalGraph.Walk adj v w n) :
+  QBD.Ch11.CausalGraph.Walk adj u w (m + n)
+'QBD.Ch11.CausalGraph.Walk.append' does not depend on any axioms
+QBD.Ch11.CausalGraph.Walk.reverse {V : Type} {adj : V → V → Prop} {u v : V} {n : Nat}
+  (symm : ∀ {x y : V}, adj x y → adj y x) (h : QBD.Ch11.CausalGraph.Walk adj u v n) :
+  QBD.Ch11.CausalGraph.Walk adj v u n
+'QBD.Ch11.CausalGraph.Walk.reverse' does not depend on any axioms
+QBD.Ch11.CausalGraph.distance_symm {V : Type} (G : QBD.Ch11.CausalGraph V) (u v : V) : G.distance u v = G.distance v u
+'QBD.Ch11.CausalGraph.distance_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBD.Ch11.CausalGraph.distance_le_walk {V : Type} (G : QBD.Ch11.CausalGraph V) {u v : V} {n : Nat}
+  (h : G.UndirPath u v n) : ∃ m, m ≤ n ∧ G.distance u v = some m
+'QBD.Ch11.CausalGraph.distance_le_walk' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBD.Ch11.CausalGraph.distance_triangle {V : Type} (G : QBD.Ch11.CausalGraph V) {u v w : V} {m n : Nat}
+  (h : G.distance u v = some m) (k : G.distance v w = some n) : ∃ l, l ≤ m + n ∧ G.distance u w = some l
+'QBD.Ch11.CausalGraph.distance_triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBD.Ch11.CausalGraph.distance_zero_iff {V : Type} (G : QBD.Ch11.CausalGraph V) (u v : V) :
+  G.distance u v = some 0 ↔ u = v
+'QBD.Ch11.CausalGraph.distance_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBD.Ch11.CausalGraph.distance_adj {V : Type} (G : QBD.Ch11.CausalGraph V) {u v : V} (h : G.undirAdj u v) :
+  G.distance u v = some 1
+'QBD.Ch11.CausalGraph.distance_adj' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBD.Ch11.CausalGraph.distance_edge {V : Type} (G : QBD.Ch11.CausalGraph V) {u v : V} (h : G.edge u v) :
+  G.distance u v = some 1
+'QBD.Ch11.CausalGraph.distance_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBD.Ch11.CausalGraph.support_walk {V : Type} (G : QBD.Ch11.CausalGraph V) (e : QBD.Ch11.Enumeration V) (a b : Rat)
+  (u x : V) (h : QBD.Ch11.lazyMeasure G e a b u x ≠ 0) : ∃ n, n ≤ 1 ∧ G.UndirPath u x n
+'QBD.Ch11.CausalGraph.support_walk' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBD.Ch11.CausalGraph.support_distance_le_three {V : Type} (G : QBD.Ch11.CausalGraph V) (e : QBD.Ch11.Enumeration V)
+  (a b : Rat) {u v x y : V} (huv : G.edge u v) (hx : QBD.Ch11.lazyMeasure G e a b u x ≠ 0)
+  (hy : QBD.Ch11.lazyMeasure G e a b v y ≠ 0) : ∃ n, n ≤ 3 ∧ G.distance x y = some n
+'QBD.Ch11.CausalGraph.support_distance_le_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBD.Ch11.singleEdge : QBD.Ch11.CausalGraph Bool
+'QBD.Ch11.singleEdge' depends on axioms: [propext]
+QBD.Ch11.singleEdge_no_backward_path : QBD.Ch11.CausalGraph.shortestDistance QBD.Ch11.singleEdge.edge true false = none
+'QBD.Ch11.singleEdge_no_backward_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBD.Ch11.CausalGraph.reverse {V : Type} (G : QBD.Ch11.CausalGraph V) : QBD.Ch11.CausalGraph V
+'QBD.Ch11.CausalGraph.reverse' does not depend on any axioms
+QBD.Ch11.reversal_preserves_measure {V : Type} (G : QBD.Ch11.CausalGraph V) (e : QBD.Ch11.Enumeration V) (a b : Rat)
+  (u x : V) : QBD.Ch11.lazyMeasure G.reverse e a b u x = QBD.Ch11.lazyMeasure G e a b u x
+'QBD.Ch11.reversal_preserves_measure' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBD.Ch11.reversal_preserves_distance {V : Type} (G : QBD.Ch11.CausalGraph V) (u v : V) :
+  G.reverse.distance u v = G.distance u v
+'QBD.Ch11.reversal_preserves_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBD.Ch11.future_sector_recovers_edge {V : Type} (G : QBD.Ch11.CausalGraph V) (e : QBD.Ch11.Enumeration V) {b : Rat}
+  (hb : 0 < b) {u x : V} (hx : x ≠ u) : QBD.Ch11.sector e u (G.future u) b x ≠ 0 ↔ G.edge u x
+'QBD.Ch11.future_sector_recovers_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBD.Ch11.measures_do_not_determine_direction (e : QBD.Ch11.Enumeration Bool) :
+  QBD.Ch11.singleEdge.edge ≠ QBD.Ch11.singleEdge.reverse.edge ∧
+    QBD.Ch11.lazyMeasure QBD.Ch11.singleEdge e = QBD.Ch11.lazyMeasure QBD.Ch11.singleEdge.reverse e
+'QBD.Ch11.measures_do_not_determine_direction' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBD.Ch11.threeChain : QBD.Ch11.CausalGraph (Fin 3)
+'QBD.Ch11.threeChain' depends on axioms: [propext, Quot.sound]
+QBD.Ch11.threeVertices : QBD.Ch11.Enumeration (Fin 3)
+'QBD.Ch11.threeVertices' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBD.Ch11.threeChain_boundary_and_interior :
+  have μ := QBD.Ch11.lazyMeasure QBD.Ch11.threeChain QBD.Ch11.threeVertices (1 / 3) (1 / 3);
+  (μ 0 0, μ 0 1, μ 0 2) = (2 / 3, 1 / 3, 0) ∧ (μ 1 0, μ 1 1, μ 1 2) = (1 / 3, 1 / 3, 1 / 3)
+'QBD.Ch11.threeChain_boundary_and_interior' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,29 @@
+QBDMathlib.Ch11.orientedDoubleStar_curvature_monotonicity (p q : ℕ) :
+  let G₀ := QBDMathlib.Ch11.orientedDoubleStar p q;
+  have G₁ := QBDMathlib.Ch11.nucleate G₀ ⋯;
+  have W₀ :=
+    QBDMathlib.Ch11.W1 (QBDMathlib.Ch11.graphCost G₀)
+      (QBDMathlib.Ch11.causalDistribution G₀ QBDMathlib.Ch11.DoubleStarVertex.leftCenter)
+      (QBDMathlib.Ch11.causalDistribution G₀ QBDMathlib.Ch11.DoubleStarVertex.rightCenter);
+  have W₁ :=
+    QBDMathlib.Ch11.W1 (QBDMathlib.Ch11.graphCost G₁)
+      (QBDMathlib.Ch11.causalDistribution G₁ (some QBDMathlib.Ch11.DoubleStarVertex.leftCenter))
+      (QBDMathlib.Ch11.causalDistribution G₁ (some QBDMathlib.Ch11.DoubleStarVertex.rightCenter));
+  QBDMathlib.Ch11.curvature (QBDMathlib.Ch11.graphCost G₀) (QBDMathlib.Ch11.causalDistribution G₀)
+        QBDMathlib.Ch11.DoubleStarVertex.leftCenter QBDMathlib.Ch11.DoubleStarVertex.rightCenter <
+      QBDMathlib.Ch11.curvature (QBDMathlib.Ch11.graphCost G₁) (QBDMathlib.Ch11.causalDistribution G₁)
+        (some QBDMathlib.Ch11.DoubleStarVertex.leftCenter) (some QBDMathlib.Ch11.DoubleStarVertex.rightCenter) ∧
+    W₀ - W₁ =
+        min (QBDMathlib.Ch11.addedMass p) (QBDMathlib.Ch11.addedMass q) +
+            QBDMathlib.Ch11.addedMass p * QBDMathlib.Ch11.nonemptyIndicator p +
+          QBDMathlib.Ch11.addedMass q * QBDMathlib.Ch11.nonemptyIndicator q ∧
+      0 < W₀ - W₁
+'QBDMathlib.Ch11.orientedDoubleStar_curvature_monotonicity' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch11.orientedDoubleStar_action_increment (p q : ℕ) :
+  let G₀ := QBDMathlib.Ch11.orientedDoubleStar p q;
+  have G₁ := QBDMathlib.Ch11.nucleate G₀ ⋯;
+  have ΔS :=
+    QBDMathlib.Ch11.action G₁ (QBDMathlib.Ch11.graphCost G₁) (QBDMathlib.Ch11.causalDistribution G₁) -
+      QBDMathlib.Ch11.action G₀ (QBDMathlib.Ch11.graphCost G₀) (QBDMathlib.Ch11.causalDistribution G₀);
+  ΔS = QBDMathlib.Ch11.orientedActionIncrement p q ∧ 2 / 3 < ΔS
+'QBDMathlib.Ch11.orientedDoubleStar_action_increment' depends on axioms: [propext, Classical.choice, Quot.sound]
