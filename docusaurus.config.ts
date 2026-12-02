@@ -110,7 +110,7 @@ const config: Config = {
       rspackBundler: true,
       mdxCrossCompilerCache: true,
       rspackPersistentCache: false,
-      ssgWorkerThreads: true,
+      ssgWorkerThreads: false,
     },
     v4: {
       removeLegacyPostBuildHeadAttribute: true,
@@ -124,6 +124,7 @@ const config: Config = {
         docs: {
           sidebarPath: './sidebars.ts',
           routeBasePath: '/monograph',
+          exclude: ['**/b-definitions-ch*.md'],
           remarkPlugins: [require('remark-math')],
           rehypePlugins: [[require('rehype-katex'), {
             strict: false,
