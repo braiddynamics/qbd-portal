@@ -1,6 +1,6 @@
-Wormhole Length & Braid Group Complexity Dynamics (Section 15.3.5.1)
+Braid Word Translation Length (Section 15.4.5.1)
 ================================================================================
-Braid Complexity (C)   | Matrix Trace |Tr M|    | Throat Length L (ell_P)  | Growth Rate (dL/dC)
+Sampled Word Length (C) | Matrix Trace |Tr M|    | Mean Translation Length  | Mean Length / C
 ------------------------------------------------------------------------------------------
 0                      | 2.0000                 | 0.0000                   | 0.0000
 5                      | 2.6080                 | 1.0582                   | 0.2116
@@ -10,7 +10,7 @@ Braid Complexity (C)   | Matrix Trace |Tr M|    | Throat Length L (ell_P)  | Gro
 100                    | 376102044.1400         | 27.2973                  | 0.2730
 ------------------------------------------------------------------------------------------
 checks:
-1. Braid Group Artin Representation    : pass (SL(2, C) Holonomy Monodromy)
-2. Hyperbolic Geodesic Length Mapping  : pass (L = 2 arccosh(|Tr M| / 2))
-3. Complexity = Volume Linear Growth   : pass (Wormhole throat expands with C)
+1. Braid Group Artin Representation    : pass (determinant and Artin relations checked)
+2. Translation Length                : computed with clipped trace formula
+3. Sampled Mean Lengths               : pass (increasing on listed lengths)
 ================================================================================

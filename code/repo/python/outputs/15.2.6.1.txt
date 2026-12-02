@@ -1,4 +1,4 @@
-CHSH Quantum Violation & Detector Angle Optimization (Section 15.2.5.1)
+§15.2.6.1 CHSH Score Verification
 ================================================================================
 Entanglement (phi)   | Entanglement S_vN    | Optimal CHSH Score (S_max)   | Status
 -------------------------------------------------------------------------------------
@@ -10,6 +10,6 @@ Entanglement (phi)   | Entanglement S_vN    | Optimal CHSH Score (S_max)   | Sta
 -------------------------------------------------------------------------------------
 checks:
 1. Angular Parameter Optimization     : pass (BFGS Minima Converged)
-2. Classical Local Bound Verification : pass (Unentangled S_max = 2.0000)
-3. Tsirelson Bound Saturation         : pass (Bell State S_max = 2.8284)
+2. Classical Local Bound Verification : pass (unentangled S_max = 2.0000)
+3. Tsirelson Bound Saturation         : pass (Bell-state S_max = 2.8284)
 ================================================================================

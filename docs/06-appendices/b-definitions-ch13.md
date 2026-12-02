@@ -176,7 +176,7 @@ end QBDMathlib.Ch13
 The Lean 4 kernel with Mathlib verifies that binary edge-occupation increments decompose exactly into birth minus death indicators and sum over incident slots to the expected total-degree change. Consequently, stationary expected vertex degree enforces exact vanishing of the summed incident stress-energy flux. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Global Stationarity** <Ref id="13.1.3" label="§13.1.3" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 13.1.3.2.
+Section 13.1.3.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -290,7 +290,7 @@ end QBDMathlib.Ch13
 The Lean 4 kernel with Mathlib certifies that slot-level balance annihilates every individual directed stress-energy entry, separating the global stationarity sum into independent zero-sum equations for outgoing and incoming fluxes at every vertex. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Flux Separation (Detailed Balance)** <Ref id="13.1.4" label="§13.1.4" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 13.1.4.2.
+Section 13.1.4.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -538,7 +538,7 @@ end QBDMathlib.Ch13
 The Lean 4 kernel with Mathlib certifies exact index symmetry and stationary vanishing of the tensorially averaged discrete stress-energy, and proves that vanishing weak test-function pairings under a finite full-support measure force pointwise vanishing of the continuous divergence field. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Discrete Stress-Energy Continuum Limit** <Ref id="13.1.5" label="§13.1.5" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 13.1.5.2.
+Section 13.1.5.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -897,7 +897,7 @@ end QBDMathlib.Ch13
 The Lean 4 kernel with Mathlib assembles global stationarity, flux separation, and weak-limit localization into a single conservation certificate. Both the discrete slot-balance identities and pointwise vanishing of the stationary weak-limit stress field discharge cleanly. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Conservation of Complexity Flux** <Ref id="13.1.2" label="§13.1.2" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 13.1.6.2.
+Section 13.1.6.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -1038,7 +1038,7 @@ end QBDMathlib.Ch13
 The Lean 4 kernel with Mathlib proves that positive proportionality makes vanishing expected complexity change strictly equivalent to vanishing expected discrete Einstein-Hilbert action change. For oriented double-star births, it further certifies that the proportionality coefficient strictly exceeds $2/3$. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Variational Action Principle** <Ref id="13.2.3" label="§13.2.3" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 13.2.3.2.
+Section 13.2.3.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -1213,7 +1213,7 @@ end QBDMathlib.Ch13
 The Lean 4 kernel with Mathlib verifies exact slotwise action-variation linearity, symmetry of the discrete Einstein tensor, antisymmetry of the skew current, and pointwise localization of the variational response pairing to $G_{ab} = \kappa T_{ab}$ on every potential slot. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Curvature-Flux Coupling** <Ref id="13.2.4" label="§13.2.4" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 13.2.4.2.
+Section 13.2.4.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -1355,7 +1355,7 @@ end QBDMathlib.Ch13
 The Lean 4 kernel with Mathlib certifies exact dimensional conversion of the discrete field equation, positivity and homogeneous scaling of the inverse-screening gravitational coupling, and exact agreement conditions between alternative vacuum calibrations. All algebraic identities are verified symbolically. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Gravitational Coupling Scale** <Ref id="13.2.5" label="§13.2.5" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 13.2.5.2.
+Section 13.2.5.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -1750,7 +1750,7 @@ end QBD.Ch13
 The Lean 4 Core kernel verifies one-dimensionality of the conserved-observable kernel on weakly connected graphs, zero discrete divergence for both detailed-balance and cyclic-circulation fluxes, multi-tick stationarity invariance, and exact periodic-orbit action telescoping. All proofs compile constructively in Lean Core. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Emergent Field Equations** <Ref id="13.2.2" label="§13.2.2" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 13.2.6.2.
+Section 13.2.6.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -1820,7 +1820,7 @@ end QBDMathlib.Ch13
 The Lean 4 kernel with Mathlib unites slotwise curvature-flux localization, physical gravitational-scale conversion, and weak-limit tensor transfer into a single certificate for the emergent Einstein field equations. Every discrete-to-continuum step discharges cleanly under standard axioms. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Emergent Field Equations** <Ref id="13.2.2" label="§13.2.2" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 13.2.6.3.
+Section 13.2.6.3 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -2176,7 +2176,7 @@ end QBD.Ch13
 The Lean 4 Core kernel proves constructively that any causal graph automorphism preserves undirected paths, exact shortest-path distances, past-future degree counts, and all lazy causal measure weights. This supplies the discrete equivariance foundation for general covariance of the graph action. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Action Invariance** <Ref id="13.3.3" label="§13.3.3" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 13.3.3.2.
+Section 13.3.3.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -2297,7 +2297,7 @@ end QBDMathlib.Ch13
 The Lean 4 kernel with Mathlib lifts Core automorphism equivariance through coupling pullbacks to certify exact invariance of $W_1$, edge Ollivier-Ricci curvature, and the summed discrete Einstein-Hilbert action under arbitrary vertex relabelings. No unproven placeholders remain. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Action Invariance** <Ref id="13.3.3" label="§13.3.3" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 13.3.3.3.
+Section 13.3.3.3 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -2458,7 +2458,7 @@ end QBDMathlib.Ch13
 The Lean 4 kernel with Mathlib certifies exact homogeneity of $W_1$ and scale invariance of both Ollivier-Ricci curvature and the discrete Einstein-Hilbert action under positive metric rescalings. It further proves that any $O(\ell_0^2)$-bounded weighted curvature variation vanishes identically in the $\ell_0 \to 0$ continuum limit. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Discrete Schläfli Identity** <Ref id="13.3.4" label="§13.3.4" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 13.3.4.2.
+Section 13.3.4.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -2642,7 +2642,7 @@ end QBDMathlib.Ch13
 The Lean 4 kernel with Mathlib proves that $(\ln x)^2 / \sqrt{x} \to 0$ as $x \to \infty$ and applies squeeze convergence to certify that the combined discretization and stochastic sampling bound drives the discrete Bianchi divergence residual strictly to zero. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Bianchi Error Scaling** <Ref id="13.3.5" label="§13.3.5" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 13.3.5.2.
+Section 13.3.5.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -2865,4 +2865,6 @@ end QBDMathlib.Ch13
 The Lean 4 kernel with Mathlib synthesizes action invariance, metric-scale invariance, Bianchi error scaling, and weak-limit localization into a single certificate for discrete and continuum divergence-free geometry. All algebraic, analytic, and measure-theoretic obligations discharge cleanly. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Discrete Divergence-Free Geometry** <Ref id="13.3.2" label="§13.3.2" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 13.3.6.2.
+Section 13.3.6.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
+
+---

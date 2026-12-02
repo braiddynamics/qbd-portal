@@ -586,7 +586,7 @@ end QBD.Ch06
 The machine-checked proofs establish Type I triviality, Type III Artin-relation realization, exact edge-count balance under certified task words, and explicit deletion-word local reducibility for trivial edge-only configurations. Graph-to-embedding lifts for general unknot diagrams remain outside this discrete Core module. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the local reduction claims of **Reducibility of Trivial Topologies** <Ref id="6.1.3" label="§6.1.3" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 6.1.3.3.
+Section 6.1.3.3 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -936,7 +936,7 @@ end QBDMathlib.Ch06
 The machine-checked proofs confirm strict negativity of the reference current above its balanced density root and prove that quadratic catalytic decay dominates linear baseline decay above the crossover threshold. Spatial correlation effects and stochastic finite-size fluctuations remain outside this scalar mean-field formalization. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying the decay-drift claims of **Catalyzed Instability** <Ref id="6.1.4" label="§6.1.4" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 6.1.4.3.
+Section 6.1.4.3 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -1103,7 +1103,7 @@ end QBD.Ch06
 The machine-checked proofs establish invariant preservation along protected task words, prove that any invariant change requires an unprotected task, and verify independent writhe, endpoint, and pair-crossing obstructions to vacuum reduction, including the zero-writhe commutator. Graph-to-embedding constructions for Jones and Gauss invariants remain outside this Core module. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the obstruction claims of **Topological Barrier** <Ref id="6.1.5" label="§6.1.5" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 6.1.5.2.
+Section 6.1.5.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -1149,7 +1149,7 @@ end QBDMathlib.Ch06
 The machine-checked proof bounds the cumulative acceptance product of any prescribed topology-changing path by an exponential decay in its summed step costs. Channel-counting union bounds and graph-to-braid embeddings remain outside this single-path formalization. The Lean 4 and Mathlib kernel accepts the closed proof term using only standard axioms, certifying the exponential path-suppression claim of **Topological Barrier** <Ref id="6.1.5" label="§6.1.5" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 6.1.5.3.
+Section 6.1.5.3 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -1312,7 +1312,7 @@ end QBDMathlib.Ch06
 The machine-checked proofs assemble trivial-sector reduction, super-equilibrium negative drift, tripartite invariant obstructions, and direct tripartite local irreducibility to certify that persistence against local reduction requires non-trivial topological invariants. Constructing the graph-to-embedding functor and identifying protected sectors with physical fermions remain outside this formal assembly. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying **Particle Necessity** <Ref id="6.1.6" label="§6.1.6" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 6.1.6.1.
+Section 6.1.6.1 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -1505,7 +1505,7 @@ end QBD.Ch06
 The machine-checked proofs confirm that zero- and one-strand braid words carry no crossings and prove direct local reducibility of every non-empty unbraided edge cluster to the empty graph via certified deletions. Ambient stochastic evaporation rates remain outside this combinatorial Core certificate. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the exclusion claims of **Exclusion of Unbraided Clusters (n=0)** <Ref id="6.2.3" label="§6.2.3" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 6.2.3.2.
+Section 6.2.3.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -1645,7 +1645,7 @@ end QBD.Ch06
 The machine-checked proofs establish triviality of the one-strand Artin braid group and prove by induction on twist count that legal single-step relaxations unwind any single-ribbon framing to zero twist. Continuum elasticity and thermal timescales remain outside this discrete Core module. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the exclusion claims of **Exclusion of Single-Ribbon (n=1)** <Ref id="6.2.4" label="§6.2.4" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 6.2.4.2.
+Section 6.2.4.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -1847,7 +1847,7 @@ end QBD.Ch06
 The machine-checked proofs construct the explicit isomorphism between the two-strand Artin braid group and the integers, prove commutativity of two-strand braiding, and show that every multiplicative image is abelian. Topological closure of representations in continuous groups is verified in the companion Mathlib module. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the algebraic claims of **Exclusion of Two-Ribbon (n=2)** <Ref id="6.2.5" label="§6.2.5" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 6.2.5.2.
+Section 6.2.5.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -1897,7 +1897,7 @@ end QBDMathlib.Ch06
 The machine-checked proof extends commutativity of two-strand braid images to their topological closure in any Hausdorff space with continuous multiplication, ruling out dense non-abelian Lie-group generation. Concrete gauge-group identifications remain outside this general topological module. The Lean 4 and Mathlib kernel accepts the closed proof term using only standard axioms, certifying the closure-commutativity claim of **Exclusion of Two-Ribbon (n=2)** <Ref id="6.2.5" label="§6.2.5" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 6.2.5.3.
+Section 6.2.5.3 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -2133,7 +2133,7 @@ end QBDMathlib.Ch06
 The machine-checked proofs certify the Boltzmann-weight ratio, establish strict thermodynamic suppression for strand-connected braids with four or more strands via the $n - 1$ crossing lower bound, and confirm the traceless diagonal rank obstruction. Unequal configurational multiplicities and continuum renormalization remain outside this statistical formalization. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying the exclusion claims of **Exclusion of Higher Order Configurations (n > 3)** <Ref id="6.2.6" label="§6.2.6" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 6.2.6.3.
+Section 6.2.6.3 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -2263,7 +2263,7 @@ end QBDMathlib.Ch06
 The machine-checked proofs establish that three is the smallest non-abelian Artin strand count and the unique Boltzmann-weight maximizer among strand-connected configurations under equal multiplicity and positive crossing cost. Physical fermion identification and explicit gauge-codespace realizations remain outside this formal assembly. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying **Tripartite Braid Theorem** <Ref id="6.2.7" label="§6.2.7" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 6.2.7.1.
+Section 6.2.7.1 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -2489,7 +2489,7 @@ end QBD.Ch06
 The machine-checked proofs establish existence of minimal-crossing Artin diagrams, linear scaling of excess crossing quanta, minimality of positive braid words via the writhe lower bound, and exact additivity under concatenation of positive words. Non-positive diagram minimization and explicit graph-bridge realization remain outside this Core module. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the linear scaling claims of **Linear Scaling of Crossings** <Ref id="6.3.4" label="§6.3.4" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 6.3.4.2.
+Section 6.3.4.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -2771,7 +2771,7 @@ end QBD.Ch06
 The machine-checked proofs verify quadratic torsional scaling from odd-multiple marginal schedules, confirm the exact half-twist strain formula, and derive the quadratic cost directly by enumerating ordered and distinct twist-pair interactions. Physical coupling calibration remains outside this combinatorial Core module. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the quadratic scaling claims of **Quadratic Scaling of Torsion** <Ref id="6.3.5" label="§6.3.5" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 6.3.5.3.
+Section 6.3.5.3 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -2947,7 +2947,7 @@ end QBDMathlib.Ch06
 The machine-checked proofs establish exact equality of Helmholtz and internal energy for non-degenerate states and prove that logarithmic thermal entropy corrections vanish asymptotically relative to linear and quadratic complexity under polynomial multiplicity growth. Exponentially degenerate disordered regimes remain outside this asymptotic formalization. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying the entropic vanishing claims of **Entropy Negligibility** <Ref id="6.3.6" label="§6.3.6" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 6.3.6.2.
+Section 6.3.6.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -3119,7 +3119,7 @@ end QBDMathlib.Ch06
 The machine-checked proofs derive the exact one-state topological mass decomposition into linear crossing and quadratic torsional terms, confirm binomial twist-pair identities, and certify asymptotic convergence of the relative free-energy ratio for positive braid words under polynomial multiplicity. Identifying the converted free-energy functional with physical inertial mass remains outside this formal assembly. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying **Topological Mass** <Ref id="6.3.7" label="§6.3.7" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 6.3.7.1.
+Section 6.3.7.1 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -3440,7 +3440,7 @@ end QBD.Ch06
 The machine-checked proofs establish the $2 m R$ reach bound for $m$ overlapping radius-$R$ task supports and certify that every frozen constructor proposal connects endpoints at graph distance at most two. Continuum Gauss linking-number isotopy invariance remains outside this discrete metric module. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the locality bounds of **Local Horizon** <Ref id="6.4.3" label="§6.4.3" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 6.4.3.3.
+Section 6.4.3.3 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -3619,7 +3619,7 @@ end QBD.Ch06
 The machine-checked proofs establish discrete bounded-advance traversal limits, linear-barrier horizon exceedance, unit writhe variation per local braid edit, and the lower bound $|w| \le m$ for any $m$-step local edit chain reaching zero writhe. Real-valued exponential tunneling suppression is verified in the companion Mathlib module. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the discrete barrier claims of **Global Unwinding Barrier** <Ref id="6.4.4" label="§6.4.4" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 6.4.4.2.
+Section 6.4.4.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -3737,7 +3737,7 @@ end QBDMathlib.Ch06
 The machine-checked proofs establish real bounded-advance traversal step bounds, exponential path-weight suppression, thermal peak domination, strict separation between logarithmic horizons and linear barriers, and exponential decay in $|w|$ for local unwinding edit chains. Channel-summed union bounds are established in the formal assembly. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying the analytic barrier claims of **Global Unwinding Barrier** <Ref id="6.4.4" label="§6.4.4" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 6.4.4.3.
+Section 6.4.4.3 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -3941,4 +3941,6 @@ end QBDMathlib.Ch06
 The machine-checked proofs assemble protected-word invariance, local horizon limits, multi-channel escape union bounds, summed WKB rate envelopes, repeated-attempt bounds, and the writhe-indexed escape bound $\min(1, K e^{-\varepsilon |w|})$. Continuum non-perturbative instanton dynamics remain outside this finite-covering assembly. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying **Architectural Stability** <Ref id="6.4.5" label="§6.4.5" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 6.4.5.1.
+Section 6.4.5.1 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
+
+---

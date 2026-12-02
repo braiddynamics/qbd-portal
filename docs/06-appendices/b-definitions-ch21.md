@@ -988,7 +988,7 @@ Section 21.2.6 formalizes the properties of the QBD lemma regarding holographic 
 
 **I. Holographic Bound on Causal Volumes**
 
-From the **Holographic Principle** <Ref id="16.2.2" label="§16.2.2" /> on discrete graph networks, the maximum entropy in a causal ball of radius $L_{IR}$ is bounded by its boundary area in Planck units:
+Assume the state of the causal ball of radius $L_{IR}$ admits the calibrated horizon encoding in **Horizon Entropy Bound** <Ref id="16.2.2" label="§16.2.2" />. The capacity is given in nats below, with $\ell_0=\ell_P$ for this comparison.
 
 $$
 S_{\text{max}} = \frac{A}{4 \ell_0^2} = \frac{\pi L_{IR}^2}{\ell_0^2}
@@ -1201,14 +1201,10 @@ Section 21.3.3.1 formalizes the properties of the QBD proof regarding photopion 
 
 ### 21.3.4 Lemma: Gravitational Radiation Energy Loss Bound {#21.3.4}
 
-:::info[**Gravitational Energy Loss Bound via Quadrupole Metric Dissipation**]
+:::info[**Gravitational Energy Loss Bound from a Power Ceiling**]
 :::
 
-Consider an ultra-relativistic $B_4$ defect propagating through the Cosmic Microwave Background. Then its continuous energy loss rate via gravitational quadrupole radiation is bounded by:
-
-$$
-\left( \frac{\mathrm{d}E}{\mathrm{d}x} \right)_{\text{grav}} \le 10^{-42}\text{ GeV/Mpc}
-$$
+Suppose a $B_4$ defect propagates through the Cosmic Microwave Background at speed $v\ge v_{\min}>0$ and its gravitational power loss in the bath frame is at most $P_*$ throughout the flight. Then its energy loss per unit distance is at most $P_*/v_{\min}$.
 
 **In Plain English:**  
 Section 21.3.4 formalizes the properties of the QBD lemma regarding gravitational radiation energy loss bound.
@@ -1217,47 +1213,41 @@ Section 21.3.4 formalizes the properties of the QBD lemma regarding gravitationa
 
 ### 21.3.4.1 Proof: Gravitational Radiation Energy Loss Bound {#21.3.4.1}
 
-:::tip[**Evaluation of Relativistic Gravitational Bremsstrahlung on Cosmic Photon Backgrounds via Quadrupole Formalism**]
+:::tip[**Gravitational Loss via Power-to-Distance Conversion**]
 :::
 
-**I. Gravitational Bremsstrahlung Rate**
+**I. Energy and Speed Scales**
 
-An ultra-relativistic defect of mass $m_{B_4}$ and Lorentz factor $\gamma$ scattering gravitationally off isotropic background CMB photons with energy density $\rho_\gamma \approx 0.260\text{ eV/cm}^3 \approx 4.165 \times 10^{-14}\text{ J/m}^3$ radiates gravitational waves at the relativistic quadrupole rate derived in **Discrete Gravitational Waves** <Ref id="14.1.2" label="§14.1.2" />:
+The flight starts at the energy of **Topological Tension Relic Acceleration** <Ref id="21.3.2" label="§21.3.2" />, with the rest energy of **4-Strand Topological Mass Functional** <Ref id="21.1.4" label="§21.1.4" />. For the numerical scales $E_0=10^{20}\,\mathrm{eV}$ and $m_{B_4}c^2=5.0265\,\mathrm{GeV}$, the initial Lorentz factor is $\gamma_0=10^{11}/5.0265>10^{10}$. This fixes the initial speed through $v_0=c\sqrt{1-\gamma_0^{-2}}$. The minimum speed and the gravitational power ceiling along the flight are separate inputs. Let $E_{\mathrm{grav}}(t)$ denote the accumulated gravitational energy loss and $x(t)$ the distance traveled in the bath frame.
 
-$$
-\frac{\mathrm{d}E_{\text{grav}}}{\mathrm{d}t} = \frac{32 G^4 m_{B_4}^4 \gamma^2 \rho_\gamma}{5 c^5}
-$$
+**II. Spatial and Integrated Loss Bound**
 
-**II. Spatial Energy Loss Rate Conversion**
-
-Converting to spatial energy loss rate $\left( \frac{\mathrm{d}E}{\mathrm{d}x} \right)_{\text{grav}} = \frac{1}{c} \frac{\mathrm{d}E_{\text{grav}}}{\mathrm{d}t}$:
+Since $\mathrm{d}x/\mathrm{d}t=v\ge v_{\min}$ and $0\le \mathrm{d}E_{\mathrm{grav}}/\mathrm{d}t\le P_*$, the distance is strictly increasing and the chain rule yields
 
 $$
-\left( \frac{\mathrm{d}E}{\mathrm{d}x} \right)_{\text{grav}} = \frac{32 G^4 m_{B_4}^4 \gamma^2 \rho_\gamma}{5 c^6}
+0\le \frac{\mathrm{d}E_{\mathrm{grav}}}{\mathrm{d}x}
+=\frac{\mathrm{d}E_{\mathrm{grav}}/\mathrm{d}t}{\mathrm{d}x/\mathrm{d}t}
+\le \frac{P_*}{v_{\min}},\qquad
+E_{\mathrm{grav}}(x)-E_{\mathrm{grav}}(0)
+\le \int_0^x\frac{P_*}{v_{\min}}\,\mathrm{d}u
+=\frac{xP_*}{v_{\min}}.
 $$
 
-Substituting physical constants:
-- $G = 6.674 \times 10^{-11}\text{ m}^3\text{kg}^{-1}\text{s}^{-2} \implies G^4 = 1.984 \times 10^{-40}\text{ m}^{12}\text{kg}^{-4}\text{s}^{-8}$
-- $m_{B_4} = 5.0265\text{ GeV}/c^2 = 8.960 \times 10^{-27}\text{ kg} \implies m_{B_4}^4 = 6.445 \times 10^{-105}\text{ kg}^4$
-- $\gamma = 2.0 \times 10^{10} \implies \gamma^2 = 4.0 \times 10^{20}$
-- $\rho_\gamma = 4.165 \times 10^{-14}\text{ J/m}^3$
-- $c = 3.0 \times 10^8\text{ m/s} \implies c^6 = 7.29 \times 10^{50}\text{ m}^6/\text{s}^6$
+**III. Power Needed for a Numerical Ceiling**
 
-**III. Numerical Evaluation in Astronomical Units**
-
-Multiplying all terms together gives:
+To infer $10^{-42}\,\mathrm{GeV/Mpc}$ from this inequality requires $P_*\le v_{\min}(10^{-42}\,\mathrm{GeV/Mpc})$. For example, with $v_{\min}=c/2$, this would require, in SI units,
 
 $$
-\left( \frac{\mathrm{d}E}{\mathrm{d}x} \right)_{\text{grav}} = \frac{32 (1.984 \times 10^{-40}) (6.445 \times 10^{-105}) (4.0 \times 10^{20}) (4.165 \times 10^{-14})}{5 (7.29 \times 10^{50})} = 1.87 \times 10^{-191}\text{ J/m}
+\frac{2.9979\times10^8\,\mathrm{m/s}}{2}
+\frac{10^{-42}\times1.6022\times10^{-10}\,\mathrm J}{3.0857\times10^{22}\,\mathrm m}
+\approx 7.78\times10^{-67}\,\mathrm W.
 $$
 
-Converting Joules per meter to GeV per megaparsec ($1\text{ J} = 6.242 \times 10^9\text{ GeV}$, $1\text{ Mpc} = 3.086 \times 10^{22}\text{ m}$):
+A bath-frame gravitational interaction calculation is needed to determine whether its power obeys that ceiling.
 
-$$
-\left( \frac{\mathrm{d}E}{\mathrm{d}x} \right)_{\text{grav}} = (1.87 \times 10^{-191}) \times (6.242 \times 10^9) \times (3.086 \times 10^{22}) \approx 3.60 \times 10^{-159}\text{ GeV/Mpc} \le 10^{-42}\text{ GeV/Mpc}
-$$
+**IV. Conditional Gravitational Loss Bound**
 
-Under the **Holographic Principle** <Ref id="16.2.2" label="§16.2.2" /> bound, the characteristic stopping distance $L_{\text{grav}} = E / (\mathrm{d}E/\mathrm{d}x) \gg 10^{50}\text{ Mpc} \gg H_0^{-1}$, proving that gravitational metric drag is completely negligible.
+Under the stated uniform speed and power bounds, the differential loss is at most $P_*/v_{\min}$ and its accumulated value over distance $x$ is at most $xP_*/v_{\min}$.
 
 Q.E.D.
 
@@ -1556,7 +1546,7 @@ From the **Topological Tension Relic Acceleration** <Ref id="21.3.2" label="§21
 
 **II. Cosmic Transparency**
 
-From the **Photopion Resonance Transition Suppression** <Ref id="21.3.3" label="§21.3.3" /> and **Gravitational Radiation Energy Loss Bound** <Ref id="21.3.4" label="§21.3.4" /> derivations, the photopion resonance amplitude for $B_4$ relics vanishes identically and gravitational losses satisfy $\frac{\mathrm{d}E}{\mathrm{d}x} \le 10^{-42}\text{ GeV/Mpc}$. Under the **Cosmic Photon Bath Comoving Transparency** <Ref id="21.3.5" label="§21.3.5" /> theorem, the comoving mean free path is infinite ($\lambda_{\text{CMB}} \to \infty$).
+The photopion resonance amplitude vanishes under the interaction assumptions of **Photopion Resonance Transition Suppression** <Ref id="21.3.3" label="§21.3.3" />. The corresponding interaction mean free path is infinite under **Cosmic Photon Bath Comoving Transparency** <Ref id="21.3.5" label="§21.3.5" />. If the flight has an independent gravitational power ceiling $P_*$ and speed floor $v_{\min}>0$, the gravitational loss is at most $xP_*/v_{\min}$ over distance $x$ by **Gravitational Radiation Energy Loss Bound** <Ref id="21.3.4" label="§21.3.4" />.
 
 **III. Atmospheric Detection**
 

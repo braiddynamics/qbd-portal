@@ -653,13 +653,7 @@ Section 22.2.1 formalizes the properties of the QBD definition regarding desynch
 :::info[**Formal Equivalence between Horizon Cross-Sectional Area and Quantum Graph Entanglement Entropy via Boundary Plaquettes**]
 :::
 
-Let $\mathcal{H}_{\text{desync}}$ be a stationary spherical desynchronization boundary of radius $r_s = 2GM$ embedded in a 3-regular causal graph $G$. Then the quantum entanglement entropy $S(\mathcal{H})$ associated with the boundary cut-set satisfies the Bekenstein-Hawking area formula:
-
-$$
-S(\mathcal{H}) = \frac{1}{4} N_{\text{links}}(\partial \mathcal{H}) = \frac{A(\mathcal{H})}{4\ell_0^2}
-$$
-
-establishing the combinatorial origin of black hole entropy from holographic 4-to-1 plaquette cycle counting.
+Let $\mathcal H_{\text{desync}}$ be a stationary spherical desynchronization boundary of radius $r_s=2GM$ in the stated comparison. Suppose its boundary state is represented by the maximally mixed binary plaquette model with area $4\ell_P^2\ln 2$ per plaquette. Then its entropy in units of $k_B$ is $S(\mathcal H)/k_B=A(\mathcal H)/(4\ell_P^2)$.
 
 **In Plain English:**  
 Section 22.2.2 formalizes the properties of the QBD theorem regarding horizon area-entropy equivalence.
@@ -803,7 +797,7 @@ Section 22.2.4.1 formalizes the properties of the QBD proof regarding divergence
 :::info[**Proportionality of Boundary Directed Link Capacity via Geometric Horizon Area**]
 :::
 
-Let $\partial \mathcal{H}$ be a closed 2-dimensional boundary cut-set separating interior and exterior vertices on a 3-regular spatial graph. Then the number of directed links $N_{\text{links}}(\partial \mathcal{H})$ intersecting the boundary is proportional to the geometric surface area $A(\mathcal{H})$:
+Let $\partial \mathcal{H}$ be a closed boundary cut-set separating interior and exterior vertices in a calibrated tiling with one outgoing link per tile of area $\ell_0^2$. Then the number of directed links $N_{\text{links}}(\partial \mathcal{H})$ intersecting the boundary is proportional to the geometric surface area $A(\mathcal{H})$:
 
 $$
 N_{\text{links}}(\partial \mathcal{H}) = \frac{A(\mathcal{H})}{\ell_0^2}
@@ -823,7 +817,7 @@ Section 22.2.5 formalizes the properties of the QBD lemma regarding boundary-cro
 
 **I. Discrete Surface Area and Graph Triangulation**
 
-In accordance with **Geometric Tiling Factor of Trapped Surfaces** <Ref id="16.2.5" label="§16.2.5" />, a smooth 2-dimensional boundary surface $\partial \mathcal{H}$ is discretized as a simplicial cut-set on the 3-regular graph lattice, where each elementary area element corresponds to a fundamental Planck cell $\sigma_0 = \ell_0^2$.
+The link calculation assumes a tiling of $\partial\mathcal H$ and a bijection from its cells of area $\sigma_0=\ell_0^2$ to outgoing boundary links. The calibrated binary entropy plaquettes in **Geometric Tiling Factor of Trapped Surfaces** <Ref id="16.2.6" label="§16.2.6" /> are counted by their own area assignment.
 
 **II. Boundary Cut-Set Formulation**
 
@@ -837,7 +831,7 @@ Let $N_{\text{links}}(\partial \mathcal{H}) = |E_{\text{cut}}|$ denote the cardi
 
 **III. Area-Link Proportionality Integration**
 
-Because the spatial graph possesses uniform coordination degree and Planck scale spacing $\ell_0$, the total continuous surface area $A(\mathcal{H})$ is recovered by integrating over all boundary-puncturing links:
+Under the assumed tile-to-link bijection, the area $A(\mathcal{H})$ is the sum of the areas assigned to the outgoing links:
 
 $$
 A(\mathcal{H}) = \int_{\partial \mathcal{H}} \mathrm{d}^2 A = \sum_{e \in E_{\text{cut}}} \sigma_0 = N_{\text{links}}(\partial \mathcal{H}) \ell_0^2
@@ -862,16 +856,10 @@ Section 22.2.5.1 formalizes the properties of the QBD proof regarding boundary-c
 
 ### 22.2.6 Lemma: Holographic Plaquette Cycle Projection {#22.2.6}
 
-:::info[**Derivation of the One-Quarter Entropy Factor via 4-to-1 Plaquette Stabilizer Decoupling**]
+:::info[**Binary Horizon Entropy via Calibrated Boundary Plaquettes**]
 :::
 
-Let $\partial \mathcal{H}$ be a discrete graph boundary with $N_{\text{links}}$ crossing edges. Then the number of independent topological 3-cycle stabilizers $N_{\text{cycles}}(\partial \mathcal{H})$ that can be independently excited on the boundary satisfies:
-
-$$
-N_{\text{cycles}}(\partial \mathcal{H}) = \frac{1}{4} N_{\text{links}}(\partial \mathcal{H}) = \frac{A(\mathcal{H})}{4\ell_0^2}
-$$
-
-deriving the exact Bekenstein-Hawking numerical prefactor $1/4$.
+Suppose a calibrated tiling of area $A$ has $N_f$ plaquettes of area $4\ell_P^2\ln 2$ and each plaquette stores one independent equiprobable bit. Then the boundary entropy in units of $k_B$ is $N_f\ln 2=A/(4\ell_P^2)$.
 
 **In Plain English:**  
 Section 22.2.6 formalizes the properties of the QBD lemma regarding holographic plaquette cycle projection.
@@ -880,40 +868,20 @@ Section 22.2.6 formalizes the properties of the QBD lemma regarding holographic 
 
 ### 22.2.6.1 Proof: Holographic Plaquette Cycle Projection {#22.2.6.1}
 
-:::tip[**Combinatorial Assembly of Plaquette Cycles via Braid Stabilizer Decoupling**]
+:::tip[**Boundary State Entropy via Equiprobable Binary Plaquettes**]
 :::
 
-**I. Closed Boundary Plaquettes and 3-Cycles**
+**I. Binary State Space**
 
-In accordance with **Holographic Screen Mechanism** <Ref id="16.2.4" label="§16.2.4" />, the boundary entanglement entropy of a stabilized graph region is equal to the logarithm of the dimension of the boundary stabilizer codespace:
+The assumed encoding gives $2^{N_f}$ states. The stipulated equiprobable weights are $2^{-N_f}$ per state, so the entropy is $S/k_B=N_f\ln 2$.
 
-$$
-S(\partial \mathcal{H}) = \ln \dim \mathcal{H}_{\text{boundary}} = N_{\text{cycles}}(\partial \mathcal{H}) \ln 2
-$$
+**II. Plaquette Area**
 
-where $N_{\text{cycles}}$ is the number of mutually commuting, independent 3-cycle stabilizers supported on the boundary.
+Under **Geometric Tiling Factor of Trapped Surfaces** <Ref id="16.2.6" label="§16.2.6" />, the plaquettes have area $4\ell_P^2\ln 2$ each. Their sum is $A=4\ell_P^2\ln 2\,N_f$. Division gives the area coefficient in **Calibrated Horizon Plaquette Entropy** <Ref id="16.2.7" label="§16.2.7" />.
 
-**II. 4-to-1 Plaquette Geometric Tiling**
+**III. Link Count on the Same Boundary**
 
-On the tripartite ribbon lattice, closing a gauge-invariant, unpinned 3-cycle across a 2-dimensional boundary requires a minimal closed loop consisting of four contiguous boundary-crossing links forming a plaquette $\square = (e_1, e_2, e_3, e_4)$. Any attempt to construct a stabilizer on fewer than four boundary edges violates gauge covariance under the **Braid Group Isomorphism** <Ref id="8.1.2" label="§8.1.2" />.
-
-**III. Stabilizer Decoupling and Cycle Count**
-
-Because each independent boundary stabilizer consumes exactly four boundary links, the maximum number of mutually commuting, non-overlapping cycle operators is:
-
-$$
-N_{\text{cycles}}(\partial \mathcal{H}) = \frac{N_{\text{links}}(\partial \mathcal{H})}{4}
-$$
-
-**IV. Evaluation of Bekenstein Area Law**
-
-Substituting **Boundary-Crossing Link Counting** <Ref id="22.2.5" label="§22.2.5" /> into the cycle count yields:
-
-$$
-N_{\text{cycles}}(\partial \mathcal{H}) = \frac{1}{4} \left(\frac{A(\mathcal{H})}{\ell_0^2}\right) = \frac{A(\mathcal{H})}{4\ell_0^2}
-$$
-
-In natural information units (nats), setting the single-qubit cycle entropy to 1 nat yields $S_{\text{BH}} = A / (4\ell_0^2)$. Therefore, the Bekenstein-Hawking area-entropy prefactor $1/4$ is derived from 4-to-1 holographic plaquette tiling.
+Under **Boundary-Crossing Link Counting** <Ref id="22.2.5" label="§22.2.5" />, the independently calibrated outgoing links satisfy $A=\ell_0^2 N_{\mathrm{links}}$. If both representations are given for the same area, these assignments imply $N_f/N_{\mathrm{links}}=\ell_0^2/(4\ell_P^2\ln 2)$. A grouping of links would require a separate combinatorial certificate, and a pierced-cycle count uses the independent convention of the Chapter 14 comparison.
 
 Q.E.D.
 
@@ -941,15 +909,11 @@ By **Boundary-Crossing Link Counting** <Ref id="22.2.5" label="§22.2.5" />, the
 
 **IV. Holographic Plaquette Projection and Entropy Evaluation**
 
-Applying **Holographic Plaquette Cycle Projection** <Ref id="22.2.6" label="§22.2.6" />, the gauge-invariant boundary stabilizer degrees of freedom require a 4-to-1 link plaquette tiling. The total entanglement entropy across the desynchronization horizon evaluates to:
+Under the encoding and area assignments in **Holographic Plaquette Cycle Projection** <Ref id="22.2.6" label="§22.2.6" />, the maximally mixed boundary state gives $S(\mathcal H)/k_B=N_f\ln 2=A/(4\ell_P^2)$.
 
-$$
-S(\mathcal{H}) = N_{\text{cycles}}(\partial \mathcal{H}) = \frac{1}{4} N_{\text{links}}(\partial \mathcal{H}) = \frac{A(\mathcal{H})}{4\ell_0^2}
-$$
+**V. Operational and Entropy Comparisons**
 
-**V. Formal Synthesis and Conclusion**
-
-Combining the lapse freezing $N(r_s) = 0$, syndrome latency divergence $\Delta\tau_{\text{cycle}} \to \infty$, boundary link scaling $N_{\text{links}} = A/\ell_0^2$, and 4-to-1 plaquette projection $N_{\text{cycles}} = N_{\text{links}}/4$, it follows that the black hole entanglement entropy is identically equal to one-quarter of the horizon surface area, establishing Horizon Area-Entropy Equivalence as a proven theorem of Quantum Braid Dynamics.
+The lapse determines the location used in the comparison. The entropy evaluation at that location uses the independent state and area premises. The two evaluations apply to the same assigned horizon area.
 
 Q.E.D.
 
@@ -963,14 +927,14 @@ Section 22.2.7 formalizes the properties of the QBD proof regarding horizon area
 :::note[**Evaluation of Horizon Syndrome Latency Dynamics via Radial Lapse Profiling**]
 :::
 
-Verification of the horizon syndrome latency divergence and 4-to-1 boundary cycle scaling established in the **Horizon Area-Entropy Equivalence Proof** <Ref id="22.2.7" label="§22.2.7" /> is based on the following protocols:
+This radial fixture evaluates the lapse and the calibrated area formula used in the **Horizon Area-Entropy Equivalence Proof** <Ref id="22.2.7" label="§22.2.7" /> is based on the following protocols:
 
 1.  **Radial Configuration:** Configure a black hole system of mass $M = 50.0 M_P$ with Schwarzschild radius $r_s = 100.0 \ell_0$ defined by **Desynchronization Boundary** <Ref id="22.2.1" label="§22.2.1" /> and compute geometric surface area $A(r) = 4\pi r^2$ across radial checkpoints $r \in [0.5 r_s, 3.0 r_s]$.
 2.  **Lapse and Latency Evaluation:** Compute the emergent Lapse function $N(r) = \sqrt{\max(0, 1 - r_s/r)}$ and evaluate the physical syndrome measurement latency $\Delta\tau_{\text{cycle}} = \Delta t_{\text{corr}} / N(r)$ with $\Delta t_{\text{corr}} = 4.0$ ticks.
-3.  **Holographic Entropy Scaling:** Measure boundary-crossing link count $N_{\text{links}} = A/\ell_0^2$ and independent 3-cycle count $N_{\text{cycles}} = 0.25 N_{\text{links}}$ to verify exact Bekenstein-Hawking entropy scaling $S_{\text{BH}} = A / (4\ell_0^2)$.
+3.  **Holographic Entropy Scaling:** Evaluate the outgoing-link proxy $A/\ell_0^2$ and the area-equivalent binary-plaquette count $A/(4\ell_P^2\ln 2)$ using $\ell_0=\ell_P=1$ in the fixture. The continuous proxies are obtained from the assigned area.
 
 ```python
-# §22.2.7.1 — Horizon Syndrome Latency and Boundary Cycle Density
+# §22.2.7.1 — Horizon Syndrome Latency and Calibrated Boundary Entropy
 # Evaluates QECC stabilizer cycle latency divergence and boundary link capacity
 
 import numpy as np
@@ -1016,15 +980,15 @@ def run_horizon_syndrome_latency():
 
         # Boundary surface area at radius r
         area = 4.0 * np.pi * (r**2)
-        
-        # Number of boundary-crossing directed graph links on 3-regular substrate (§16.2.5)
+
+        # Area-equivalent outgoing links under the independent link calibration (§22.2.5).
         n_links = area / (ell_0**2)
-        
-        # 4-to-1 projected independent 3-cycle stabilizers
-        n_cycles = 0.25 * n_links
-        
+
+        # Area-equivalent binary plaquettes in Planck units (§16.2.7).
+        n_faces = area / (4.0 * np.log(2.0))
+
         # Bekenstein-Hawking entropy
-        s_bh = 0.25 * area / (ell_0**2)
+        s_bh = n_faces * np.log(2.0)
 
         results.append({
             "r / r_s": f"{(r / r_s):.3f}",
@@ -1033,7 +997,7 @@ def run_horizon_syndrome_latency():
             "Cycle Latency Delta_tau": f"{tau_cycle:.2f}" if np.isfinite(tau_cycle) else "inf",
             "Area A": f"{area:.1f}",
             "Links N_links": f"{n_links:.1f}",
-            "Cycles N_cycles": f"{n_cycles:.1f}",
+            "Area-equivalent N_f": f"{n_faces:.1f}",
             "S_BH (nats)": f"{s_bh:.1f}",
             "Phase State": causal_status
         })
@@ -1041,18 +1005,18 @@ def run_horizon_syndrome_latency():
     df = pd.DataFrame(results)
 
     horizon_area = 4.0 * np.pi * (r_s**2)
-    horizon_cycles = 0.25 * horizon_area / (ell_0**2)
-    s_horizon = 0.25 * horizon_area / (ell_0**2)
+    horizon_faces = horizon_area / (4.0 * np.log(2.0))
+    s_horizon = horizon_faces * np.log(2.0)
 
     output_lines = [
         "-" * 78,
-        "§22.2.7.1 Horizon Syndrome Latency and Boundary Cycle Density",
+        "§22.2.7.1 Horizon Syndrome Latency and Calibrated Boundary Entropy",
         "-" * 78,
         f"Black Hole Mass M: {M_bh:.1f} M_Pl",
         f"Schwarzschild Radius r_s: {r_s:.1f} ell_0",
         f"Horizon Area A_horizon: {horizon_area:.1f} ell_0^2",
-        f"Independent Horizon Cycle Count: {horizon_cycles:.1f}",
-        f"Bekenstein-Hawking Entropy S_BH: {s_horizon:.1f} nats (Factor 1/4 verified)",
+        f"Area-equivalent Binary Plaquettes: {horizon_faces:.1f}",
+        f"Bekenstein-Hawking Entropy S_BH: {s_horizon:.1f} nats (calibrated area model)",
         "-" * 78,
         df.to_markdown(index=False, tablefmt="github"),
         "-" * 78,
@@ -1073,33 +1037,33 @@ if __name__ == "__main__":
 **Simulation Results:**
 ```text
 ------------------------------------------------------------------------------
-§22.2.7.1 Horizon Syndrome Latency and Boundary Cycle Density
+§22.2.7.1 Horizon Syndrome Latency and Calibrated Boundary Entropy
 ------------------------------------------------------------------------------
 Black Hole Mass M: 50.0 M_Pl
 Schwarzschild Radius r_s: 100.0 ell_0
 Horizon Area A_horizon: 125663.7 ell_0^2
-Independent Horizon Cycle Count: 31415.9
-Bekenstein-Hawking Entropy S_BH: 31415.9 nats (Factor 1/4 verified)
+Area-equivalent Binary Plaquettes: 45323.6
+Bekenstein-Hawking Entropy S_BH: 31415.9 nats (calibrated area model)
 ------------------------------------------------------------------------------
-|   r / r_s |   Radius r |   Lapse N(r) |   Cycle Latency Delta_tau |           Area A |    Links N_links |   Cycles N_cycles |   S_BH (nats) | Phase State               |
-|-----------|------------|--------------|---------------------------|------------------|------------------|-------------------|---------------|---------------------------|
-|     0.5   |       50   |       0      |                    inf    |  31415.9         |  31415.9         |            7854   |        7854   | Desynchronized (Interior) |
-|     0.8   |       80   |       0      |                    inf    |  80424.8         |  80424.8         |           20106.2 |       20106.2 | Desynchronized (Interior) |
-|     0.99  |       99   |       0      |                    inf    | 123163           | 123163           |           30790.7 |       30790.7 | Desynchronized (Interior) |
-|     1.001 |      100.1 |       0.0316 |                    126.55 | 125915           | 125915           |           31478.8 |       31478.8 | Critical Latency          |
-|     1.01  |      101   |       0.0995 |                     40.2  | 128190           | 128190           |           32047.4 |       32047.4 | Critical Latency          |
-|     1.05  |      105   |       0.2182 |                     18.33 | 138544           | 138544           |           34636.1 |       34636.1 | Synchronized (Exterior)   |
-|     1.2   |      120   |       0.4082 |                      9.8  | 180956           | 180956           |           45238.9 |       45238.9 | Synchronized (Exterior)   |
-|     1.5   |      150   |       0.5774 |                      6.93 | 282743           | 282743           |           70685.8 |       70685.8 | Synchronized (Exterior)   |
-|     2     |      200   |       0.7071 |                      5.66 | 502655           | 502655           |          125664   |      125664   | Synchronized (Exterior)   |
-|     3     |      300   |       0.8165 |                      4.9  |      1.13097e+06 |      1.13097e+06 |          282743   |      282743   | Synchronized (Exterior)   |
+|   r / r_s |   Radius r |   Lapse N(r) |   Cycle Latency Delta_tau |           Area A |    Links N_links |   Area-equivalent N_f |   S_BH (nats) | Phase State               |
+|-----------|------------|--------------|---------------------------|------------------|------------------|-----------------------|---------------|---------------------------|
+|     0.5   |       50   |       0      |                    inf    |  31415.9         |  31415.9         |               11330.9 |        7854   | Desynchronized (Interior) |
+|     0.8   |       80   |       0      |                    inf    |  80424.8         |  80424.8         |               29007.1 |       20106.2 | Desynchronized (Interior) |
+|     0.99  |       99   |       0      |                    inf    | 123163           | 123163           |               44421.7 |       30790.7 | Desynchronized (Interior) |
+|     1.001 |      100.1 |       0.0316 |                    126.55 | 125915           | 125915           |               45414.3 |       31478.8 | Critical Latency          |
+|     1.01  |      101   |       0.0995 |                     40.2  | 128190           | 128190           |               46234.6 |       32047.4 | Critical Latency          |
+|     1.05  |      105   |       0.2182 |                     18.33 | 138544           | 138544           |               49969.3 |       34636.1 | Synchronized (Exterior)   |
+|     1.2   |      120   |       0.4082 |                      9.8  | 180956           | 180956           |               65266   |       45238.9 | Synchronized (Exterior)   |
+|     1.5   |      150   |       0.5774 |                      6.93 | 282743           | 282743           |              101978   |       70685.8 | Synchronized (Exterior)   |
+|     2     |      200   |       0.7071 |                      5.66 | 502655           | 502655           |              181294   |      125664   | Synchronized (Exterior)   |
+|     3     |      300   |       0.8165 |                      4.9  |      1.13097e+06 |      1.13097e+06 |              407912   |      282743   | Synchronized (Exterior)   |
 ------------------------------------------------------------------------------
 status: pass
 ------------------------------------------------------------------------------
 ```
 
 **Conclusion:**
-The radial numerical evaluation verifies that as the radial distance approaches the Schwarzschild boundary $r \to r_s = 100.0\ell_0$ from the exterior, the emergent Lapse function collapses from $N = 0.8165$ at $r = 3r_s$ to $N = 0.0316$ at $r = 1.001r_s$, driving the error-correction syndrome latency from $\Delta\tau_{\text{cycle}} = 4.90$ to $\Delta\tau_{\text{cycle}} = 126.55$ proper time units, before diverging to $\Delta\tau_{\text{cycle}} = \infty$ across the entire interior $r \le r_s$. At the horizon boundary, the geometric surface area $A_{\text{horizon}} = 125663.7\ell_0^2$ yields an exact 4-to-1 independent cycle stabilizer count $N_{\text{cycles}} = 31415.9$, matching the Bekenstein-Hawking entropy $S_{\text{BH}} = 31415.9\text{ nats}$ with a numerical ratio of exactly $0.2500$. These results confirm that event horizons operate as causal desynchronization boundaries of infinite syndrome latency and establish the Bekenstein prefactor from discrete plaquette tiling, validating the derivation in the Horizon Area-Entropy Equivalence Proof.
+The lapse in the fixture decreases to zero at the prescribed boundary and its reciprocal controls the reported latency. At $r_s=100\ell_P$ the assigned area is about $125663.7\ell_P^2$, giving about $31415.9$ nats for the calibrated binary model. The reported area-equivalent numbers are continuous proxies. The fixture uses the area normalization as input.
 
 **In Plain English:**  
 Section 22.2.7.1 formalizes the properties of the QBD calculation regarding horizon syndrome latency dynamics.
@@ -1129,7 +1093,7 @@ $$
 S(\text{Rad}, t) = \min\left(S_{\text{semi}}(\text{Rad}, t), \frac{A(\mathcal{H}, t)}{4\ell_0^2} + S_{\text{bulk}}(I)\right)
 $$
 
-turning over at the Page time $t_{\text{Page}} \approx 0.5679 t_{\text{evap}}$ and terminating in a pure state ($S_{\text{rad}}(t_{\text{evap}}) = 0$), establishing complete quantum information recovery.
+turning over at the Page time $t_{\text{Page}} \approx 0.5680 t_{\text{evap}}$ and terminating in a pure state ($S_{\text{rad}}(t_{\text{evap}}) = 0$), establishing complete quantum information recovery.
 
 **In Plain English:**  
 Section 22.3.2 formalizes the properties of the QBD theorem regarding unitary black hole evaporation.
@@ -1277,7 +1241,7 @@ Section 22.3.4.1 formalizes the properties of the QBD proof regarding negative f
 :::info[**Turnover of the Radiation Entanglement Entropy via Minimal Surface Island Transition**]
 :::
 
-Let $S_{\text{gen}}(\text{Rad})$ be the generalized entanglement entropy of the radiated Hawking field computed via the Ryu-Takayanagi island formula. Then at the Page time $t_{\text{Page}} \approx 0.5679 t_{\text{evap}}$, the globally minimizing extremal surface shifts discontinuously from the empty set $\emptyset$ to the horizon boundary $\partial \mathcal{H}$:
+Suppose the island prescription for the radiation has only the empty and horizon branches as minimizing candidates, with the stipulated semiclassical production rate and zero bulk entropy for the horizon branch. Then the minimizing branch is the empty island before $t_{\text{Page}}=[1-(4/7)^{3/2}]t_{\text{evap}}\approx0.5680\,t_{\text{evap}}$ and the horizon island afterward, with a tie at the crossing:
 
 $$
 S(\text{Rad}, t) = 
@@ -1301,7 +1265,7 @@ Section 22.3.5 formalizes the properties of the QBD lemma regarding ryu-takayana
 
 **I. Generalized Entropy Functional Formulation**
 
-In accordance with **Ryu-Takayanagi Correspondence** <Ref id="16.1.2" label="§16.1.2" /> and **Min-Cut Entropy Identity** <Ref id="16.1.4" label="§16.1.4" />, the fine-grained entanglement entropy of a boundary subregion $\text{Rad}$ is given by the generalized entropy minimization:
+Assume the generalized entropy prescription for the admitted radiation sector and its candidate islands. The fixed-cut entropy calculation in **Code-Model Entropy Identity** <Ref id="16.1.5" label="§16.1.5" /> explains the area-plus-bulk form for one code split. Here the island prescription gives the additional minimization over candidate splits:
 
 $$
 S(\text{Rad}) = \min_{I} \left[\frac{\text{Area}(\partial I)}{4G} + S_{\text{bulk}}(\text{Rad} \cup I)\right]
@@ -1311,9 +1275,13 @@ where $I \subset V$ represents a candidate quantum island in the interior graph.
 
 **II. Candidate Extremal Surfaces**
 
-There are two competing extremal surfaces on the graph:
-1.  **Trivial Island ($I = \emptyset$):** $\text{Area}(\partial \emptyset) = 0$, yielding the semiclassical cumulative entropy $S_{\text{semi}}(\text{Rad}, t) = \frac{4}{3} S_0 \left[1 - \left(1 - \frac{t}{t_{\text{evap}}}\right)^{2/3}\right]$.
-2.  **Horizon Island ($I = V_{\text{core}}$):** $\partial I = \mathcal{H}_{\text{desync}}$, with vanishing bulk entanglement $S_{\text{bulk}}(\text{Rad} \cup V_{\text{core}}) = 0$ due to pure-state closure, yielding $S_{\text{island}}(t) = \frac{A(\mathcal{H}, t)}{4\ell_0^2} = S_0 \left(1 - \frac{t}{t_{\text{evap}}}\right)^{2/3}$.
+Let $u(t)=1-t/t_{\text{evap}}$ for $0\le t\le t_{\text{evap}}$. The area along the contraction law is $A(t)/A(0)=[M(t)/M_0]^2=u(t)^{2/3}$ (**Negative Flux Horizon Contraction** <Ref id="22.3.4" label="§22.3.4" />). Let $S_0=A(0)/(4\ell_P^2)>0$ in the calibrated entropy units (**Horizon Area-Entropy Equivalence** <Ref id="22.2.2" label="§22.2.2" />). For the empty island the area term is zero and the stipulated entropy production is $4/3$ times the decrease of the horizon term. For the horizon island the bulk term is zero by hypothesis. The two values are therefore
+
+$$
+S_{\text{semi}}(t)=\frac43\left(S_0-\frac{A(t)}{4\ell_P^2}\right)
+=\frac43S_0[1-u(t)^{2/3}],\qquad
+S_{\text{island}}(t)=\frac{A(t)}{4\ell_P^2}=S_0u(t)^{2/3}.
+$$
 
 **III. Minimal Cut Intersection and Page Time Turnover**
 
@@ -1341,7 +1309,7 @@ $$
 
 **IV. Entropy Inversion Closure**
 
-For $t > t_{\text{Page}}$, the island branch dominates ($S_{\text{island}} < S_{\text{semi}}$), forcing $S(\text{Rad}, t)$ to decrease monotonically alongside the shrinking horizon area. Therefore, the minimal surface shifts to the horizon island at the Page time.
+The difference $S_{\text{semi}}-S_{\text{island}}=(S_0/3)(4-7u^{2/3})$ strictly increases because $u$ decreases from one to zero and $S_0>0$. The difference is negative before the unique crossing and positive after it. Hence the empty island minimizes before the crossing, both tie at it, and the horizon island minimizes afterward under the stated candidate hypothesis.
 
 Q.E.D.
 
@@ -1423,7 +1391,7 @@ By **Negative Flux Horizon Contraction** <Ref id="22.3.4" label="§22.3.4" />, t
 
 **III. Quantum Island Turnover at the Page Time**
 
-Applying **Ryu-Takayanagi Island Min-Cut Shift** <Ref id="22.3.5" label="§22.3.5" />, the generalized entropy minimal cut shifts from the trivial empty set to the horizon boundary at $t_{\text{Page}} / t_{\text{evap}} = 1 - (4/7)^{3/2} \approx 0.5679$. Beyond this turnover, the fine-grained entropy of the radiation follows the shrinking horizon capacity $S(\text{Rad}, t) = S_{\text{BH}}(t)$.
+Under the two-candidate premises, the generalized entropy minimal cut shifts from the empty island to the horizon island at $t_{\text{Page}}/t_{\text{evap}}=1-(4/7)^{3/2}\approx0.5680$ (**Ryu-Takayanagi Island Min-Cut Shift** <Ref id="22.3.5" label="§22.3.5" />). Beyond this turnover, the fine-grained entropy of the radiation follows the shrinking horizon capacity $S(\text{Rad}, t)=S_{\text{BH}}(t)$.
 
 **IV. Final Pure State Recovery**
 
@@ -1470,7 +1438,7 @@ def run_page_curve_integration():
     # Theoretical Page time where S_rad(semiclassical) = S_BH(t)
     # S_rad_semi = (4/3) * S_0 * (1 - (1 - t/t_evap)^(2/3))
     # Setting equal to S_0 * (1 - t/t_evap)^(2/3) yields (1 - t/t_evap)^(2/3) = 4/7
-    # t_Page / t_evap = 1 - (4/7)^(1.5) approx 0.5679
+    # t_Page / t_evap = 1 - (4/7)^(1.5)
     t_page_ratio = 1.0 - (4.0 / 7.0)**1.5
     t_page = t_page_ratio * t_evap
 
@@ -1491,7 +1459,7 @@ def run_page_curve_integration():
         # Cumulative semiclassical radiation entropy without quantum islands
         s_semi = (4.0 / 3.0) * S_0 * (1.0 - (rem_factor**(2.0 / 3.0)))
         
-        # Fine-grained radiation entanglement entropy from Ryu-Takayanagi island rule (§16.3.1)
+        # Radiation entropy under the assumed island prescription (§22.3.5).
         # S_rad(t) = min(S_semi, S_BH(t))
         s_rad_island = min(s_semi, s_bh)
         
@@ -1515,7 +1483,7 @@ def run_page_curve_integration():
         "-" * 78,
         f"Initial Black Hole Mass M_0: {M_0:.1f} M_Pl",
         f"Initial Bekenstein-Hawking Entropy S_0: {S_0:.1f} nats",
-        f"Calculated Page Time Ratio t_Page / t_evap: {t_page_ratio:.4f} (~56.79% lifetime)",
+        f"Calculated Page Time Ratio t_Page / t_evap: {t_page_ratio:.4f} (~{t_page_ratio:.2%} lifetime)",
         f"Maximum Entanglement Entropy at Page Time: {S_0 * ((4.0/7.0)):.1f} nats",
         f"Final Radiation Entanglement Entropy S_rad(t_evap): 0.0 nats (Pure state: pass)",
         "-" * 78,
@@ -1542,7 +1510,7 @@ if __name__ == "__main__":
 ------------------------------------------------------------------------------
 Initial Black Hole Mass M_0: 100.0 M_Pl
 Initial Bekenstein-Hawking Entropy S_0: 125663.7 nats
-Calculated Page Time Ratio t_Page / t_evap: 0.5680 (~56.79% lifetime)
+Calculated Page Time Ratio t_Page / t_evap: 0.5680 (~56.80% lifetime)
 Maximum Entanglement Entropy at Page Time: 71807.8 nats
 Final Radiation Entanglement Entropy S_rad(t_evap): 0.0 nats (Pure state: pass)
 ------------------------------------------------------------------------------
@@ -1563,7 +1531,7 @@ status: pass
 ```
 
 **Conclusion:**
-The numerical integration of the dual-branch radiation entropy dynamics demonstrates that the fine-grained entanglement entropy of the emitted Hawking radiation initially increases along the semiclassical branch from $S_{\text{rad}} = 0.0$ to a maximum of $S_{\text{rad}} = 71807.8\text{ nats}$ at the Page turnover time $t_{\text{Page}} / t_{\text{evap}} = 0.5680$ (56.79% of total lifetime). At this critical juncture, the active minimal-cut surface shifts from the trivial empty set to the horizon boundary (incorporating the interior core island), forcing the entanglement entropy to turn downward and strictly follow the decreasing Bekenstein-Hawking horizon capacity from $S_{\text{BH}} = 71807.8\text{ nats}$ down to $S_{\text{rad}} = 0.0\text{ nats}$ at complete evaporation $t = t_{\text{evap}}$. These numerical findings verify the restoration of full quantum purity and the absence of information loss, validating the derivation in the Unitary Black Hole Evaporation Proof.
+The numerical integration of the dual-branch radiation entropy dynamics demonstrates that the fine-grained entanglement entropy of the emitted Hawking radiation initially increases along the semiclassical branch from $S_{\text{rad}} = 0.0$ to a maximum of $S_{\text{rad}} = 71807.8\text{ nats}$ at the Page turnover time $t_{\text{Page}} / t_{\text{evap}} \approx 0.5680$ (56.80% of total lifetime). At this critical juncture, the active minimal-cut surface shifts from the trivial empty set to the horizon boundary (incorporating the interior core island), forcing the entanglement entropy to turn downward and strictly follow the decreasing Bekenstein-Hawking horizon capacity from $S_{\text{BH}} = 71807.8\text{ nats}$ down to $S_{\text{rad}} = 0.0\text{ nats}$ at complete evaporation $t = t_{\text{evap}}$. These numerical findings verify the branch comparison within the stipulated model.
 
 **In Plain English:**  
 Section 22.3.7.1 formalizes the properties of the QBD calculation regarding page curve integration dynamics.

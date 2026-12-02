@@ -1,0 +1,5 @@
+Central charge from ghost conformal weights (Section 17.3.9.1)
+b,c (weight 2): -26
+beta,gamma (weight 3/2): +11
+Left central coefficient at m=2: 0
+Right central coefficient at m=2: 7.5 -13 +5.5 = 0

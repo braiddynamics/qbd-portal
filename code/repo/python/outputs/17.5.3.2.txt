@@ -1,0 +1,5 @@
+E8 root brackets and selected subalgebras (Section 17.5.3.2)
+E8 roots: 240
+Color A2 roots: 6
+Weak A1 roots: 2
+Jacobi basis triples checked: 69520

@@ -143,7 +143,7 @@ $$
 
 The last two terms come from replacing $Q_u$ with $Q(x_u)$ at each vertex and then replacing the discrete measure by $\nu$. In the Laplace-Beltrami comparison the normalization of $Q$ and $\nu$ must give the intended continuum Dirichlet form. A variational resolvent comparison additionally needs interpolation, control of varying sequences of tests, and energy compactness.
 
-In the mesoscopic kernel route one instead compares an operator built with bandwidth $h_t$, which is distinct from the one-hop spacing. For example, the $\varepsilon$-graph comparison of <Cite id="A.21" label="(Calder & García Trillos, 2022)" /> uses independent samples with a smooth positive density bounded away from zero on a compact smooth manifold without boundary, and the small-bandwidth sampling regime $(\log N_t/N_t)^{1/d}\ll h_t\ll1$ for eigenvalue consistency. For the sampled points $x_i$ the operator and its continuum normalization are
+In the mesoscopic kernel route one instead compares an operator built with bandwidth $h_t$, which is distinct from the one-hop spacing. For example, the $\varepsilon$-graph comparison of <Cite id="A.24" label="(Calder & García Trillos, 2022)" /> uses independent samples with a smooth positive density bounded away from zero on a compact smooth manifold without boundary, and the small-bandwidth sampling regime $(\log N_t/N_t)^{1/d}\ll h_t\ll1$ for eigenvalue consistency. For the sampled points $x_i$ the operator and its continuum normalization are
 
 $$
 \begin{aligned}
@@ -605,7 +605,7 @@ end QBDMathlib.Ch12
 The Lean 4 kernel with Mathlib verifies detailed balance, self-adjointness, and exact non-negative Dirichlet energy for the scaled graph Laplacian. It also proves general min-max and resolvent stability bounds ensuring that vanishing form error implies eigenvalue convergence. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Spectral Convergence** <Ref id="12.1.3" label="§12.1.3" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 12.1.3.3.
+Section 12.1.3.3 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -994,7 +994,7 @@ end QBDMathlib.Ch12
 The Lean 4 kernel with Mathlib certifies that the discrete graph heat semigroup satisfies the exact diffusion equation, preserves total stationary mass, and monotonically decays energy via the Dirichlet form. It further verifies exact parabolic scaling and relative asymptotic convergence for the $d$-dimensional Gaussian kernel. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Heat Kernel Asymptotics** <Ref id="12.1.4" label="§12.1.4" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 12.1.4.3.
+Section 12.1.4.3 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -1069,7 +1069,7 @@ $$
 
 A weak $L^2(U)$ limit of the uniformly bounded quotients therefore represents $\partial_j\partial_i u$. Summing the bounds over coordinate directions and using $F=\lambda_kbu$ yields $\|f_k\|_{H^2(U)}\le C(1+|\lambda_k|)\|f_k\|_{L^2(V)}$.
 
-At higher orders the interior elliptic estimate for smooth coefficients <Cite id="A.38" label="(Gilbarg & Trudinger, 2001)" /> gives the local gain
+At higher orders the interior elliptic estimate for smooth coefficients <Cite id="A.46" label="(Gilbarg & Trudinger, 2001)" /> gives the local gain
 
 $$
 \|f_k\|_{H^{m+2}(U)}
@@ -1088,7 +1088,7 @@ $$
 
 **III. Smooth eigenfunctions**
 
-For each integer $r\ge0$, choose $2j>r+4/2$. In dimension four the Sobolev embedding <Cite id="A.3" label="(Adams & Fournier, 2003)" /> gives
+For each integer $r\ge0$, choose $2j>r+4/2$. In dimension four the Sobolev embedding <Cite id="A.4" label="(Adams & Fournier, 2003)" /> gives
 
 $$
 f_k\in H^{2j}_{\mathrm{loc}}\subset C^r_{\mathrm{loc}},
@@ -1146,7 +1146,7 @@ end QBD.Ch12
 The Lean 4 Core kernel verifies constructively that repeated order-two elliptic gain surpasses any prescribed differentiability threshold $k + 2$ in finitely many steps. This provides the pure arithmetic backbone for the four-dimensional Sobolev embedding bootstrap. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Smoothness via Elliptic Regularity** <Ref id="12.1.5" label="§12.1.5" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 12.1.5.2.
+Section 12.1.5.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -1246,7 +1246,7 @@ end QBDMathlib.Ch12
 The Lean 4 kernel with Mathlib certifies that combining the Core Sobolev index ladder with order-two elliptic gain and Sobolev embedding forces full $C^\infty$ smoothness. It also verifies positive-definiteness and uniqueness of the reconstructed Riemannian metric tensor under invertible coordinate transformations. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Smoothness via Elliptic Regularity** <Ref id="12.1.5" label="§12.1.5" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 12.1.5.3.
+Section 12.1.5.3 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -1286,7 +1286,7 @@ $$
 w\longmapsto \bigl(\exp_x w,\exp_y(\mathcal P_{x\to y}w)\bigr)
 $$
 
-is a coupling $\pi_{\mathrm{PT}}$ of the two tangent-ball push-forward laws, since parallel transport $\mathcal P_{x\to y}$ is an isometry. For the curvature convention $R(v,w,w,v)>0$ on positive sectional curvature planes, the distance expansion of Proposition 6 <Cite id="A.77" label="(Ollivier, 2009)" /> gives
+is a coupling $\pi_{\mathrm{PT}}$ of the two tangent-ball push-forward laws, since parallel transport $\mathcal P_{x\to y}$ is an isometry. For the curvature convention $R(v,w,w,v)>0$ on positive sectional curvature planes, the distance expansion of Proposition 6 <Cite id="A.89" label="(Ollivier, 2009)" /> gives
 
 $$
 d_g\bigl(\exp_x w,\exp_y(\mathcal P_{x\to y}w)\bigr)
@@ -1337,7 +1337,7 @@ $$
        {\operatorname{Vol}_g(B_h(x))}\,\mathrm dw .
 $$
 
-Example 7 <Cite id="A.77" label="(Ollivier, 2009)" /> uses the common part of the two volume-density corrections under parallel transport and bounds the remaining mismatch. It also provides the matching lower bound by testing a Lipschitz distance to an exponentiated transverse set. These two steps give the optimal cost and the corresponding curvature:
+Example 7 <Cite id="A.89" label="(Ollivier, 2009)" /> uses the common part of the two volume-density corrections under parallel transport and bounds the remaining mismatch. It also provides the matching lower bound by testing a Lipschitz distance to an exponentiated transverse set. These two steps give the optimal cost and the corresponding curvature:
 
 $$
 \begin{aligned}
@@ -1839,7 +1839,7 @@ end QBDMathlib.Ch12
 The Lean 4 kernel with Mathlib proves the Wasserstein triangle inequality, transfers comparison errors to Ollivier-Ricci curvature with $O(h^3)$ remainder, and certifies the exact $1/[2d(d+2)]$ continuum action coefficient under isotropic directional averaging. All algebraic and analytic estimates are verified symbolically. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Ollivier-Ricci Asymptotic Limit** <Ref id="12.1.6" label="§12.1.6" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 12.1.6.2.
+Section 12.1.6.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -1952,7 +1952,7 @@ end QBDMathlib.Ch12
 The Lean 4 kernel with Mathlib unites the spectral, heat-kernel, elliptic-regularity, and Ollivier-Ricci modules into a single machine-checked convergence certificate. Every component theorem composes cleanly with zero unproven obligations. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Smooth Manifold Limit** <Ref id="12.1.2" label="§12.1.2" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 12.1.7.1.
+Section 12.1.7.1 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -2226,7 +2226,7 @@ end QBDMathlib.Ch12
 The Lean 4 kernel with Mathlib proves that any signed-permutation-invariant probability measure on the unit sphere in $\mathbb{R}^d$ has exact second-moment tensor $\delta_{ij}/d$. Both off-diagonal cancellation and diagonal normalization follow directly from measure invariance and linearity of integration. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Directional Measures** <Ref id="12.2.3" label="§12.2.3" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 12.2.3.3.
+Section 12.2.3.3 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -2519,7 +2519,7 @@ end QBDMathlib.Ch12
 The Lean 4 kernel with Mathlib certifies symmetry, linearity, and sharp weighted and supremum componentwise error bounds for the discrete tensorial averaging operator. Vanishing approximation error therefore guarantees exact componentwise convergence of the averaged symmetric tensors. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Riemann Sum Approximation** <Ref id="12.2.4" label="§12.2.4" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 12.2.4.3.
+Section 12.2.4.3 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -2681,7 +2681,7 @@ end QBDMathlib.Ch12
 The Lean 4 kernel with Mathlib proves that if discrete edge fields obey $g_e = \kappa t_e$ and their weak pairings against all continuous test functions converge to the limiting fields $G$ and $T$ under a full-support finite measure, then $G(x) = \kappa T(x)$ holds pointwise everywhere. The proof uses Urysohn-style localization on open sets where $G - \kappa T$ would be nonzero. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **EFE Convergence** <Ref id="12.2.5" label="§12.2.5" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 12.2.5.2.
+Section 12.2.5.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -2786,7 +2786,7 @@ end QBDMathlib.Ch12
 The Lean 4 kernel with Mathlib combines discrete tensorial linearity with weak-limit localization to transfer edge-level proportionality directly to the pointwise continuum tensor equation $G_{ij}(x) = \kappa T_{ij}(x)$. All algebraic and measure-theoretic steps discharge cleanly. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Tensorial Continuum Limit** <Ref id="12.2.2" label="§12.2.2" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 12.2.6.1.
+Section 12.2.6.1 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -2965,7 +2965,7 @@ end QBDMathlib.Ch12
 The Lean 4 kernel with Mathlib certifies that a uniform positive inner-product margin along a reference causal direction passes identically to both finite weighted means and Bochner probability integrals, forcing the emergent causal drift vector to be strictly nonzero. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Causal Drift** <Ref id="12.3.3" label="§12.3.3" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 12.3.3.2.
+Section 12.3.3.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -3164,7 +3164,7 @@ end QBDMathlib.Ch12
 The Lean 4 kernel with Mathlib verifies that the acute causal cone is closed, convex, and pointed, characterizes its future half-space via non-positivity of the Lorentz quadratic form, and proves that every point on the topological frontier is strictly null. All geometric and topological steps are machine-checked. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Null Boundary** <Ref id="12.3.4" label="§12.3.4" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 12.3.4.2.
+Section 12.3.4.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -3456,4 +3456,6 @@ end QBDMathlib.Ch12
 The Lean 4 kernel with Mathlib proves that the effective metric determined by the unit causal drift vector and acute light-cone angle is symmetric, non-degenerate, has exact eigenspace dimensions $1$ (negative, eigenvalue $-\tan^2\theta$) and $3$ (positive, eigenvalue $+1$), and recovers the double causal cone as its non-positive quadratic locus. This certifies the exact four-dimensional Lorentzian signature $(-, +, +, +)$. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Signature Selectivity** <Ref id="12.3.2" label="§12.3.2" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 12.3.5.2.
+Section 12.3.5.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
+
+---

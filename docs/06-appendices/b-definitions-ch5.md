@@ -255,7 +255,7 @@ end QBDMathlib.Ch05
 The machine-checked proof establishes the finite Pinsker inequality linking regional mutual information to total-variation clustering between joint and product distributions. Infinite-volume continuum Gibbs fields remain outside this finite-distribution module. The Lean 4 and Mathlib kernel accepts the closed proof term using only standard axioms, certifying the clustering bound of **Spatial Cluster Decomposition** <Ref id="5.1.2" label="§5.1.2" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 5.1.2.3.
+Section 5.1.2.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -383,7 +383,7 @@ end QBDMathlib.Ch05
 The machine-checked proofs establish the geometric path-weight envelope and prove exponential decay of spatial correlations with separation distance under sub-unit contraction. Graph-specific percolation estimates remain outside this analytic envelope certificate. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying the decay claims of **Correlation Decay** <Ref id="5.1.3" label="§5.1.3" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 5.1.3.3.
+Section 5.1.3.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -741,7 +741,7 @@ end QBDMathlib.Ch05
 The machine-checked proofs derive multivariate Gaussian differential entropy from Mathlib centered Gaussian measures and apply the spectral theorem to the whitened Gram matrix to certify the block covariance determinant and singular-value mutual-information bound. Non-Gaussian higher cumulants remain outside this Gaussian module. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying the mutual-information claims of **Gaussian Mutual Information** <Ref id="5.1.4" label="§5.1.4" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 5.1.4.2.
+Section 5.1.4.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -1018,7 +1018,7 @@ end QBDMathlib.Ch05
 The machine-checked proofs assemble spatial cluster decomposition, correlation decay, spectral Gaussian mutual information, and exact asymptotic extensivity of entropy directly from sublinear Kullback-Leibler divergence. Critical phase transitions with diverging correlation length remain outside this formal assembly. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying **Extensive Entropy** <Ref id="5.1.5" label="§5.1.5" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 5.1.5.2.
+Section 5.1.5.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -1163,7 +1163,7 @@ end QBDMathlib.Ch05
 The machine-checked proof confirms that the constitutive creation flux evaluated at zero triangle density equals the vacuum permittivity source exactly. Microscopic tunneling derivations remain outside this macroscopic constitutive identity. The Lean 4 and Mathlib kernel accepts the closed proof term using only standard axioms, certifying the source claim of **Vacuum Permittivity ($\Lambda$)** <Ref id="5.2.3" label="§5.2.3" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 5.2.3.3.
+Section 5.2.3.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -1221,9 +1221,9 @@ Section 5.2.4.1 formalizes the properties of the QBD proof regarding geometric a
 
 Computational verification of the quadratic precursor scaling relation established by **Geometric Autocatalysis ($J_{auto}$)** <Ref id="5.2.4.1" label="§5.2.4.1" /> is based on the following protocols:
 
-1.  **Ensemble Initialization:** The algorithm generates ensembles of graphs across varying cycle counts to model different density regimes.
-2.  **Open Path Enumeration:** The protocol identifies and counts all open **2-paths** $(u \to v \to w)$ where the direct chord $(u, w)$ is absent, satisfying the compliance condition.
-3.  **Power-Law Fitting:** The metric fits the resulting path density as a function of cycle density $\rho$ to the power-law relation $y = a \cdot x^b$, verifying $b \approx 2.0$.
+1.  **Ensemble Initialization:** The algorithm generates paired directed and undirected ensembles across varying 3-cycle counts to model different density regimes and test the factor-of-two orientation convention.
+2.  **Open Path Enumeration:** The protocol counts both compliant directed open **2-paths** ($u \to v \to w$, $u \neq w$, with return chord $(w, u)$ absent) and undirected open 2-paths ($u - v - w$ with edge $(u, w)$ absent).
+3.  **Power-Law Fitting:** The metric fits both path densities as functions of cycle density $\rho$ to $y = a \cdot x^b$, verifying the directed amplitude $a \approx 9.0$ alongside the quadratic exponent $b \approx 2.0$ (contrasted with the undirected amplitude $a \approx 18.0$).
 
 ```python
 import networkx as nx
@@ -1235,37 +1235,42 @@ from scipy.optimize import curve_fit
 random.seed(42)
 np.random.seed(42)
 
-def count_open_paths(G):
+
+def count_directed_open_2paths(G):
     """
-    Counts the number of compliant open 2-paths in the graph.
-    
-    A compliant 2-path is u -> v -> w where no direct edge u-w exists.
-    This excludes paths internal to closed triangles, isolating the
-    interaction term for autocatalytic growth analysis.
-    
-    Parameters:
-    G (nx.Graph): The input graph.
-    
-    Returns:
-    int: Total count of open 2-paths.
+    Counts compliant directed open 2-paths u -> v -> w (u != w) where the
+    closing return chord (w, u) is absent.
     """
     paths = 0
-    nodes = list(G.nodes())
-    for v in nodes:
+    for v in G.nodes():
+        preds = list(G.predecessors(v))
+        succs = list(G.successors(v))
+        if not preds or not succs:
+            continue
+        for u in preds:
+            for w in succs:
+                if u != w and not G.has_edge(w, u):
+                    paths += 1
+    return paths
+
+
+def count_undirected_open_2paths(G):
+    """
+    Counts undirected open 2-paths u - v - w where no edge u - w exists.
+    """
+    paths = 0
+    for v in G.nodes():
         neighbors = list(G.neighbors(v))
         k = len(neighbors)
         if k < 2:
             continue
-        
-        # Iterate over all unique pairs of neighbors
         for i in range(k):
             for j in range(i + 1, k):
                 u, w = neighbors[i], neighbors[j]
-                
-                # Count only if the closing edge does not exist
                 if not G.has_edge(u, w):
                     paths += 1
     return paths
+
 
 # Simulation parameters
 N = 1000          # Number of nodes
@@ -1273,62 +1278,73 @@ runs = 50         # Number of independent runs
 max_cycles = 150  # Maximum cycles added per run
 
 all_densities = []
-all_paths = []
+all_dir_paths = []
+all_undir_paths = []
 
-for run in range(runs):
-    G = nx.Graph()
-    G.add_nodes_from(range(N))
-    
+for _ in range(runs):
+    G_dir = nx.DiGraph()
+    G_dir.add_nodes_from(range(N))
+    G_undir = nx.Graph()
+    G_undir.add_nodes_from(range(N))
+
     current_densities = []
-    current_paths = []
-    
+    current_dir_paths = []
+    current_undir_paths = []
+
     for c in range(1, max_cycles + 1):
-        # Add a random 3-cycle
-        triad = random.sample(range(N), 3)
-        nx.add_cycle(G, triad)
-        
-        # Record metrics after sufficient density
+        # Add a random directed 3-cycle a -> b -> c -> a (and undirected counterpart)
+        a, b, d = random.sample(range(N), 3)
+        G_dir.add_edges_from([(a, b), (b, d), (d, a)])
+        G_undir.add_edges_from([(a, b), (b, d), (d, a)])
+
         if c > 10:
             rho = c / N
-            path_count = count_open_paths(G)
-            path_density = path_count / N
-            
             current_densities.append(rho)
-            current_paths.append(path_density)
-    
+            current_dir_paths.append(count_directed_open_2paths(G_dir) / N)
+            current_undir_paths.append(count_undirected_open_2paths(G_undir) / N)
+
     all_densities.append(current_densities)
-    all_paths.append(current_paths)
+    all_dir_paths.append(current_dir_paths)
+    all_undir_paths.append(current_undir_paths)
 
-# Aggregate results
 mean_rho = np.mean(all_densities, axis=0)
-mean_paths = np.mean(all_paths, axis=0)
+mean_dir = np.mean(all_dir_paths, axis=0)
+mean_undir = np.mean(all_undir_paths, axis=0)
 
-# Fit to power law: y = a * x^b
+
 def power_law(x, a, b):
     return a * (x ** b)
 
-popt, pcov = curve_fit(power_law, mean_rho, mean_paths, p0=[1.0, 2.0])
-amplitude, exponent = popt
-std_err = np.sqrt(np.diag(pcov))[1]  # Standard error on exponent
 
-# Formatted console output
-print(f"Number of Nodes (N): {N}")
-print(f"Number of Runs:      {runs}")
-print(f"Measured Exponent:   {exponent:.4f} ± {std_err:.4f}")
-print(f"Theoretical Value:   2.0000")
+popt_dir, pcov_dir = curve_fit(power_law, mean_rho, mean_dir, p0=[9.0, 2.0])
+amp_dir, exp_dir = popt_dir
+amp_dir_err, exp_dir_err = np.sqrt(np.diag(pcov_dir))
+
+popt_undir, pcov_undir = curve_fit(power_law, mean_rho, mean_undir, p0=[18.0, 2.0])
+amp_undir, exp_undir = popt_undir
+amp_undir_err, exp_undir_err = np.sqrt(np.diag(pcov_undir))
+
+print(f"Number of Nodes (N):       {N}")
+print(f"Number of Runs:            {runs}")
+print(f"Directed Amplitude (a):    {amp_dir:.4f} ± {amp_dir_err:.4f} (Theoretical:  9.0000)")
+print(f"Directed Exponent (b):     {exp_dir:.4f} ± {exp_dir_err:.4f} (Theoretical:  2.0000)")
+print(f"Undirected Amplitude (a):  {amp_undir:.4f} ± {amp_undir_err:.4f} (Theoretical: 18.0000)")
+print(f"Undirected Exponent (b):   {exp_undir:.4f} ± {exp_undir_err:.4f} (Theoretical:  2.0000)")
 ```
 
 **Simulation Results:**
 
 ```text
-Number of Nodes (N): 1000
-Number of Runs:      50
-Measured Exponent:   2.0008 ± 0.0022
-Theoretical Value:   2.0000
+Number of Nodes (N):       1000
+Number of Runs:            50
+Directed Amplitude (a):    8.8131 ± 0.0395 (Theoretical:  9.0000)
+Directed Exponent (b):     2.0016 ± 0.0021 (Theoretical:  2.0000)
+Undirected Amplitude (a):  17.5701 ± 0.0802 (Theoretical: 18.0000)
+Undirected Exponent (b):   2.0008 ± 0.0022 (Theoretical:  2.0000)
 ```
 
 **Conclusion:**
-The simulation confirms that open **2-path** precursor density scales quadratically with cycle density ($b = 2.0008 \pm 0.0022$), matching the theoretical value $2.0000$ to high statistical precision, verifying the quadratic growth derived in **Geometric Autocatalysis ($J_{auto}$)** <Ref id="5.2.4" label="§5.2.4" />.
+Sampling directed 3-cycles confirms both the quadratic exponent ($b = 2.0016 \pm 0.0021$) and the directed amplitude ($a = 8.8131 \pm 0.0395$, approaching the dilute asymptotic value $9.0000$ up to finite-density edge collisions), while the undirected control reproduces the expected factor-of-two convention ($a = 17.5701 \pm 0.0802$ vs. $18.0000$, $b = 2.0008 \pm 0.0022$), directly testing the scaling of **Geometric Autocatalysis ($J_{auto}$)** <Ref id="5.2.4" label="§5.2.4" />.
 
 **In Plain English:**  
 Section 5.2.4.2 formalizes the properties of the QBD calculation regarding precursor scaling verification.
@@ -1376,7 +1392,7 @@ end QBDMathlib.Ch05
 The machine-checked proof confirms the exact quadratic precursor scaling $9\rho^2$ entering the autocatalytic creation flux. Spatial correlation corrections beyond mean-field closure remain outside this intensive identity. The Lean 4 and Mathlib kernel accepts the closed proof term using only standard axioms, certifying the scaling claim of **Geometric Autocatalysis ($J_{auto}$)** <Ref id="5.2.4" label="§5.2.4" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 5.2.4.4.
+Section 5.2.4.3 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -1647,7 +1663,7 @@ end QBDMathlib.Ch05
 The machine-checked proof verifies the exact exponential frictional suppression factor at mean local stress $6\rho$ and confirms its positivity and monotone damping with density. Spatial stress variance remains outside this scalar closure. The Lean 4 and Mathlib kernel accepts the closed proof term using only standard axioms, certifying the suppression claim of **Frictional Suppression ($P_{acc}$)** <Ref id="5.2.5" label="§5.2.5" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 5.2.5.4.
+Section 5.2.5.3 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -1869,7 +1885,7 @@ end QBDMathlib.Ch05
 The machine-checked proofs confirm the baseline catalytic deletion flux, the polynomial expansion of the damped deletion closure, and the exact remainder bound separating the two forms. Multi-triangle edge collisions remain outside this scalar flux certificate. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying the decay claims of **Entropic & Catalytic Decay ($J_{out}$)** <Ref id="5.2.6" label="§5.2.6" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 5.2.6.4.
+Section 5.2.6.3 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -2003,7 +2019,7 @@ def find_all_3_cycles(G):
     return cycles
 
 def is_permissible_puc(G, u, v, w):
-    """Enforces Parent-Uniqueness Condition PUC(G; u, v, w) for 2-path v -> w -> u."""
+    """Enforces Principle of Unique Causality PUC(G; u, v, w) for 2-path v -> w -> u."""
     if G.has_edge(v, u):
         return False
     for x in G.successors(v):
@@ -2158,6 +2174,7 @@ if __name__ == "__main__":
         k4_vals.append(abs(k4))
         
     log_om = np.log(omegas)
+    b1, _ = np.polyfit(log_om, np.log(k1_vals), 1)
     b2, _ = np.polyfit(log_om, np.log(k2_vals), 1)
     b3, _ = np.polyfit(log_om, np.log(k3_vals), 1)
     b4, _ = np.polyfit(log_om, np.log(k4_vals), 1)
@@ -2166,7 +2183,7 @@ if __name__ == "__main__":
     print(f"Trials per Volume:            {trials}")
     print(f"Constitutive Priors:          mu_0 = {mu_0:.4f}, lambda_0 = {lambda_0:.4f}")
     print(f"Measured Scaling Exponents (kappa_k ~ Omega^b_k):")
-    print(f"  Drift Velocity b_1:         0.0000 (Theoretical:  0.0000)")
+    print(f"  Drift Velocity b_1:        {b1:7.4f} (Theoretical:  0.0000)")
     print(f"  Diffusion Variance b_2:    {b2:7.4f} (Theoretical: -1.0000)")
     print(f"  Skewness Moment b_3:       {b3:7.4f} (Theoretical: -2.0000)")
     print(f"  Kurtosis Moment b_4:       {b4:7.4f} (Theoretical: -3.0000)")
@@ -2179,14 +2196,14 @@ System Volumes (Omega):       [50, 100, 200, 400]
 Trials per Volume:            1200
 Constitutive Priors:          mu_0 = 0.3989, lambda_0 = 1.7183
 Measured Scaling Exponents (kappa_k ~ Omega^b_k):
-  Drift Velocity b_1:         0.0000 (Theoretical:  0.0000)
+  Drift Velocity b_1:         0.1755 (Theoretical:  0.0000)
   Diffusion Variance b_2:    -1.4948 (Theoretical: -1.0000)
   Skewness Moment b_3:       -2.1235 (Theoretical: -2.0000)
   Kurtosis Moment b_4:       -1.9935 (Theoretical: -3.0000)
 ```
 
 **Conclusion:**
-The computational evaluation measures decay of the finite-volume jump cumulants across $\Omega \in \{50, 100, 200, 400\}$ under the canonical four-step scheduler ($\kappa_2 \sim \Omega^{-1.49}$, $\kappa_3 \sim \Omega^{-2.12}$, and $\kappa_4 \sim \Omega^{-1.99}$), showing that diffusion and higher-order jump moments diminish with increasing volume, while these finite root-seeded fits do not by themselves establish an asymptotic continuum limit or prove second-order Pawula truncation (**Kramers-Moyal Continuum Expansion** <Ref id="5.2.7" label="§5.2.7" />).
+Fitting all four finite-volume jump cumulants across $\Omega \in \{50, 100, 200, 400\}$ under the canonical four-step scheduler yields $\kappa_1 \sim \Omega^{+0.1755}$, $\kappa_2 \sim \Omega^{-1.4948}$, $\kappa_3 \sim \Omega^{-2.1235}$, and $\kappa_4 \sim \Omega^{-1.9935}$. While variance and higher-order jump moments diminish rapidly with increasing volume, the visible finite-size deviations from the ideal extensive exponents $(0, -1, -2, -3)$ reflect root-localized seeding and finite-shell boundary effects on small Bethe fragments, confirming that these finite-volume fits do not by themselves establish an asymptotic continuum limit or prove second-order Pawula truncation (**Kramers-Moyal Continuum Expansion** <Ref id="5.2.7" label="§5.2.7" />).
 
 **In Plain English:**  
 Section 5.2.7.2 formalizes the properties of the QBD calculation regarding jump moment scaling verification.
@@ -2265,7 +2282,7 @@ end QBDMathlib.Ch05
 The machine-checked proofs define the explicit birth-death jump generator and establish convergence of its scaled action to the Kramers-Moyal drift-diffusion operator in the Taylor limit. Discontinuous observables and singular boundary layers remain outside this smooth-test-function module. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying the expansion claims of **Kramers-Moyal Continuum Expansion** <Ref id="5.2.7" label="§5.2.7" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 5.2.7.3.
+Section 5.2.7.3 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -2398,7 +2415,7 @@ def find_all_3_cycles(G):
     return cycles
 
 def is_permissible_puc(G, u, v, w):
-    """Enforces Parent-Uniqueness Condition PUC(G; u, v, w) for 2-path v -> w -> u."""
+    """Enforces Principle of Unique Causality PUC(G; u, v, w) for 2-path v -> w -> u."""
     if G.has_edge(v, u):
         return False
     for x in G.successors(v):
@@ -2583,7 +2600,7 @@ end QBD.Ch05
 The machine-checked proofs establish the explicit initial-depth chord bound directly on finite rooted vacuum trees. Multi-tick dense cyclic chord counts are controlled separately by bounded-degree estimates. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the depth-bound claims of **Initial-Depth Chord Bound** <Ref id="5.2.8" label="§5.2.8" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 5.2.8.3.
+Section 5.2.8.3 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -2799,7 +2816,7 @@ end QBDMathlib.Ch05
 The machine-checked proofs assemble the microscopic flux terms and jump-generator expansion to certify direct convergence of the birth-death generator to the macroscopic net flux. Rare-event large deviations remain outside this mean-field formal assembly. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying **Macroscopic Evolution** <Ref id="5.2.9" label="§5.2.9" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 5.2.9.2.
+Section 5.2.9.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -2810,8 +2827,8 @@ Machine-checked Lean 4 proofs certify the formal claims verified in Section 5.2.
 
 Let $\rho(t) = N_3(t)/N$ denote the time-dependent cycle density of a causal graph simulation on $N$ vertices. The **Region of Physical Viability (RPV)** is defined as the subset of the parameter space $(\mu, \lambda_{\text{cat}})$ wherein the ensemble statistics of density evolution (evaluated at $N = 100$ under the operational $K = 1$ homeostatic stopping protocol $\tau_{\mathrm{homeo}}$ bounded by $T_{\max} = 1500$, [Algorithmic Agency](/monograph/rules/dynamics/4.5/#4.5.1.1)) satisfy three invariant physical conditions:
 
-1.  **Non-Perturbative Ignition:** The system must strictly escape immediate extinction at $t=1$, generating an unconditioned ensemble with non-zero mean $\langle \rho \rangle = 0.0290 \pm 0.0052$, survival fraction $p_{\mathrm{surv}} = 0.270 \pm 0.044$, and zero-inflated skewness $\gamma = 1.867$.
-2.  **Sparsity of the Active Foam:** Conditioned on active arrest under $\tau_{\mathrm{homeo}}$ in the active Quasi-Stationary Distribution (QSD), the stationary density must remain bounded in a sparse geometric regime with $\langle \rho \rangle_{\mathrm{QSD}} = 0.0919 \pm 0.0119$ and median $\rho_{\mathrm{med,QSD}} = 0.0800$.
+1.  **Non-Perturbative Ignition:** Evaluated under the operational first-pause stopping rule $\tau_{\mathrm{homeo}}$ ($K = 1$, which records first-pause arrest statistics rather than asymptotic $K = \infty$ persistence), the system escapes immediate extinction at $t=1$, generating an unconditioned ensemble with non-zero mean $\langle \rho \rangle = 0.0290 \pm 0.0052$, first-pause arrest survival fraction $p_{\mathrm{surv}} = 0.270 \pm 0.044$, and zero-inflated skewness $\gamma = 1.867$.
+2.  **Sparsity of the Active Foam:** Conditioned on active arrest under the $K = 1$ stopping rule $\tau_{\mathrm{homeo}}$, the arrested density remains bounded in a sparse geometric regime with $\langle \rho \rangle_{\mathrm{QSD}} = 0.0919 \pm 0.0119$ and median $\rho_{\mathrm{med,QSD}} = 0.0800$.
 3.  **Fluctuation Regulation:** The variance across surviving trajectories must be bounded by sub-percolating Poisson fluctuations with Fano factor $F_{\mathrm{QSD}} = \mathrm{Var}(N_3)/\langle N_3 \rangle \approx 4.14$, strictly avoiding explosive percolation or runaway small-world collapse.
 
 **Lean 4 (`QBDMathlib.Ch05.Defs`):**
@@ -2853,7 +2870,7 @@ The **Parameter Sweep Protocol** is defined as the algorithmic procedure for the
 1.  **Grid Discretization:** The phase space is discretized into a 132-point grid. The friction coefficient $\mu$ is sampled from $[0.15, 0.65]$ with step size $\delta_\mu = 0.05$. The catalysis coefficient $\lambda_{\text{cat}}$ is sampled from $[0.8, 4.1]$ with step size $\delta_\lambda = 0.3$, with refined sampling ($\delta_\lambda = 0.1$) in the vicinity of the theoretical nominal value derived via **Catalysis Coefficient** <Ref id="4.4.6" label="§4.4.6" />.
 2.  **Ensemble Initialization:** For each grid point, an ensemble of **100** independent trajectories is instantiated. Each trajectory is initialized from a **Zero-Point Information (ZPI) Vacuum**, defined as a finite, rooted, outward-directed Bethe fragment ($N \approx 100$) exhibiting trivalent coordination at the root and bivalent coordination at internal nodes.
 3.  **Ignition Injection:** A symmetry-breaking edge $(u, v)$ is added to the ZPI vacuum such that $\pi(u) = \pi(v)$ by **Seeded Geometrogenesis** <Ref id="3.4.1" label="§3.4.1" />, creating the first **3-cycle** ($H=1$) and transforming the inert vacuum into an active initial state.
-4.  **Evolution and Aggregation:** The system is advanced via iterative applications of the **Evolution Operator** <Ref id="4.6.1" label="§4.6.1" />, denoted $\mathcal{U}$, up to a ceiling of $T_{\max} = 1500$ ticks, using fixed-horizon sampling for the 132-point 2D grid matrix (**Table 5.3.3.2**) and the operational $K = 1$ homeostatic stopping protocol $\tau_{\mathrm{homeo}}$ for the canonical multi-scale C++20 and design-point ensembles. The main 2D parameter sweep uses $T_{\max} = 100$ (**Phase Space Sweep** <Ref id="5.3.3" label="§5.3.3" />), while multi-tick persistence thresholds $\tau_K$ ($K \in \{1, 2, 5, 10\}$) and unstopped fixed-horizon checks ($K = \infty$) are analyzed separately alongside the $K = 1$ baseline. Observables (specifically $N_3$ and $\rho_3$) and statistical moments (mean, median, skew) are aggregated across each ensemble.
+4.  **Evolution and Aggregation:** The system is advanced via iterative applications of the **Evolution Operator** <Ref id="4.6.1" label="§4.6.1" />, denoted $\mathcal{U}$, up to a ceiling of $T_{\max} = 1500$ ticks, using fixed-horizon sampling for the 132-point 2D grid matrix (**Table 5.3.3.1**) and the operational $K = 1$ homeostatic stopping protocol $\tau_{\mathrm{homeo}}$ for the canonical multi-scale C++20 and design-point ensembles. The main 2D parameter sweep uses $T_{\max} = 100$ (**Phase Space Sweep** <Ref id="5.3.3" label="§5.3.3" />), while multi-tick persistence thresholds $\tau_K$ ($K \in \{1, 2, 5, 10\}$) and unstopped fixed-horizon checks ($K = \infty$) are analyzed separately alongside the $K = 1$ baseline. Observables (specifically $N_3$ and $\rho_3$) and statistical moments (mean, median, skew) are aggregated across each ensemble.
 
 **In Plain English:**  
 Section 5.3.2 formalizes the properties of the QBD definition regarding parameter sweep protocol.
@@ -3098,9 +3115,9 @@ Section 5.3.3 formalizes the properties of the QBD calculation regarding phase s
 
 The **Viability Channel** forms a contiguous band in the $(\mu, \lambda_{\text{cat}})$ phase plane where active geometric foam remains stable against both absorbing extinction and dense jamming:
 
-1.  **Extinction Boundary ($\mu \le 0.25$):** Under-damped initial bursts consume all local precursors and trigger Planar Unitarity Constraint rejections, causing the **3-cycle** population to rapidly extinguish into a static scarred directed acyclic graph.
+1.  **Extinction Boundary ($\mu \le 0.25$):** Under-damped initial bursts consume all local precursors and trigger Principle of Unique Causality (PUC) rejections, causing the **3-cycle** population to rapidly extinguish into a static scarred directed acyclic graph.
 2.  **Topological Jamming Boundary ($\mu \ge 0.55$):** Over-damped dynamics heavily penalize edge deletions, freezing the graph into an unphysical high-density regime ($\rho > 0.10$) with negative skewness and loss of manifold locality.
-3.  **Active Soliton Scaling:** Within the viable corridor ($\mu \in [0.35, 0.50]$) under the operational $K = 1$ first-pause stopping protocol $\tau_{\mathrm{homeo}}$ ($T_{\max} = 1500$), single-seed point ignition produces a localized topological soliton with sub-extensive core mass $\langle N_3 \rangle_{\mathrm{QSD}} \approx 9.2$ cycles at $N = 100$ (C++20 $7.85$, scaling to $123.59 \sim 10^2$ at $N = 10^4$). Although the leaf fraction $L/N = \tfrac{1}{2} + \tfrac{1}{N} \to 50\%$ is scale-invariant, growing radial shell depth ($d \sim \log_2 N$) shields the interior core so survival rises from $p_{\mathrm{surv}} = 0.270 \pm 0.044$ to $0.990 \pm 0.010$ with zero $T_{\max} = 1500$ horizon censorship across $N \in [10, 10^4]$, mean stopping duration scaling as $\tau_{\mathrm{ext}} \approx 6.45\,N^{0.51}$ over $N \in [10^2, 10^4]$ ($67.88$ to $751.53$ ticks, or $N^{0.64}$ including depth-2 $N = 10$), and intensive density $\langle \rho \rangle_{\mathrm{QSD}} \sim \mathcal{O}(1/N)$, whereas distributed multi-seed initial conditions exceeding $\rho_c \approx 0.130$ drive extensive volume-filling bulk geometrogenesis.
+3.  **Active Soliton Scaling:** Within the viable corridor ($\mu \in [0.35, 0.50]$) under the operational $K = 1$ first-pause stopping protocol $\tau_{\mathrm{homeo}}$ ($T_{\max} = 1500$, which measures first-pause arrest statistics rather than asymptotic $K = \infty$ persistence), single-seed point ignition produces a localized topological soliton with sub-extensive core mass $\langle N_3 \rangle_{\mathrm{QSD}} \approx 9.2$ cycles at $N = 100$ (C++20 $7.85$, scaling to $123.59 \sim 10^2$ at $N = 10^4$). Although the leaf fraction $L/N = \tfrac{1}{2} + \tfrac{1}{N} \to 50\%$ is scale-invariant, growing radial shell depth ($d \sim \log_2 N$) shields the interior core so first-pause arrest survival rises from $p_{\mathrm{surv}} = 0.270 \pm 0.044$ to $0.990 \pm 0.010$ with zero $T_{\max} = 1500$ horizon censorship across $N \in [10, 10^4]$ (whereas unstopped $K = \infty$ runs extinguish $100/100$ at $N = 100$ and $98/100$ at $N = 1000$ by $T_{\max} = 1500$), mean stopping duration scales as $\tau_{\mathrm{ext}} \approx 6.45\,N^{0.51}$ over $N \in [10^2, 10^4]$ ($67.88$ to $751.53$ ticks, or $N^{0.64}$ including depth-2 $N = 10$), and intensive density scales as $\langle \rho \rangle_{\mathrm{QSD}} \sim \mathcal{O}(1/N)$, while distributed multi-seed initial conditions exceeding $\rho_c \approx 0.130$ drive extensive volume-filling bulk geometrogenesis.
 
 **Lean 4 (`QBDMathlib.Ch05.Defs`):**
 
@@ -3125,7 +3142,7 @@ Algorithmic verification of the theoretical prior coordinates established by **V
 
 1.  **Analytical Invariant Synthesis:** The evaluation computes the microscopic constants anchored to the canonical reference priors: base conversion modulus $\beta_c = \ln 2$, thermodynamic friction $\mu_0 = 1/\sqrt{2\pi}$, catalytic defect relaxation $\lambda_0 = e - 1$, elementary geometric quantum energy $\varepsilon_0 = \frac{\ln 2}{3}$, and driven cosmological flux $\Lambda_0 = 2^{-6}$.
 2.  **Three-Regime Scalar Root Classification:** The solver evaluates the critical unpumped barrier $\rho_c = \frac{1}{24 - 6e} \approx 0.130034$, the saddle-node limit $\mu_{\mathrm{crit}} = \frac{(9 - 3\lambda_0)^2}{108} \approx 0.136900$, the negative homogeneous discriminant $\Delta(\mu_0, \lambda_0) \approx -28.300553$, and all positive fixed points and linearized Jacobians across the driven undamped, unpumped symmetric, driven symmetric, and unit-offset closures.
-3.  **Bethe-Tree Threshold Check:** The benchmark computes the isolated cycle deletion probability $Q_{\mathrm{del}}(2) \approx 0.998849$ together with the Bethe-tree ($b=2$) Pemantle-Liggett thresholds $[\lambda_{c1}, \lambda_{c2}] \approx [0.353553, 0.750000]$, checking both $\mu_0 > \mu_{\mathrm{crit}}$ and clustering-adjusted branching placement $\lambda_{c1} \le \hat{\lambda}_{\mathrm{eff}} \approx 0.443889 < \lambda_{c2}$ under $\kappa_{\mathrm{clust}} = 0.55$.
+3.  **Bethe-Tree Threshold Check:** The benchmark computes the isolated cycle deletion probability $Q_{\mathrm{del}}(2) \approx 0.998849$ together with the Bethe-tree ($b=2$) Pemantle-Liggett thresholds $[\lambda_{c1}, \lambda_{c2}] \approx [0.353553, 0.750000]$, checking $\mu_0 > \mu_{\mathrm{crit}}$ and noting that the bare tree branching parameter $\hat{\lambda} \approx 0.286380$ lies below $\lambda_{c1}$ and enters the weak-survival window ($\hat{\lambda}_{\mathrm{eff}} \approx 0.443889 \in [\lambda_{c1}, \lambda_{c2})$) only after multiplying by an empirical clustering factor $1 + \kappa_{\mathrm{clust}} = 1.55$ (not a derived constant).
 
 ```python
 """Evaluate constitutive analytical priors, three-regime scalar fixed points, and Bethe-tree branching thresholds."""
@@ -3194,8 +3211,10 @@ def main():
     b = 2
     lam_c1 = 1.0 / (2.0 * math.sqrt(b))
     lam_c2 = (b + 1.0) / (2.0 * b)
+    # Empirical clustering multiplier (1 + kappa_clust = 1.55; not a derived constant)
+    kappa_clust_empirical = 0.55
     hat_lam = lam_0 / (2.0 * (b + 1.0))
-    hat_lam_eff = hat_lam * (1.0 + 0.55)
+    hat_lam_eff = hat_lam * (1.0 + kappa_clust_empirical)
 
     print("Constitutive Analytical Priors and Three-Regime Phase Boundaries")
     print("=" * 72)
@@ -3229,10 +3248,10 @@ def main():
     print(f"  Cubic discriminant Delta(mu_0, lam_0)    : {delta_homo:.6f}")
     print(f"  Isolated deletion probability Q_del(2)   : {q_del_2:.6f}")
     print(f"  Pemantle-Liggett thresholds [c1, c2]     : [{lam_c1:.6f}, {lam_c2:.6f}]")
-    print(f"  Bare vs. effective branching [hat, eff]  : [{hat_lam:.6f}, {hat_lam_eff:.6f}]")
+    print(f"  Bare vs. emp.-clustered [hat, eff]       : [{hat_lam:.6f}, {hat_lam_eff:.6f}] (empirical 1+kappa={1.0 + kappa_clust_empirical:.2f})")
     assert p["mu_0"] > p["mu_crit"]
     assert lam_c1 <= hat_lam_eff < lam_c2
-    print("Regime check: scalar drive stable (J < 0); tree branching in weak survival window.")
+    print("Regime check: scalar drive stable (J < 0); empirically clustered tree rate in weak survival window.")
 
 
 if __name__ == "__main__":
@@ -3266,12 +3285,12 @@ Discrete Bethe-Tree Two-Threshold Invariants (b = 2)
   Cubic discriminant Delta(mu_0, lam_0)    : -28.300553
   Isolated deletion probability Q_del(2)   : 0.998849
   Pemantle-Liggett thresholds [c1, c2]     : [0.353553, 0.750000]
-  Bare vs. effective branching [hat, eff]  : [0.286380, 0.443889]
-Regime check: scalar drive stable (J < 0); tree branching in weak survival window.
+  Bare vs. emp.-clustered [hat, eff]       : [0.286380, 0.443889] (empirical 1+kappa=1.55)
+Regime check: scalar drive stable (J < 0); empirically clustered tree rate in weak survival window.
 ```
 
 **Conclusion:**
-The numerical evaluation establishes the quantitative separation between the driven continuum attractor ($\rho^* = 0.037061$, $J = -0.332922$), the symmetric-damping nucleation barrier ($\rho_c = 0.130034$, splitting under $\Lambda_0 = 2^{-6}$ into conjugate fixed points $0.052225$ and $0.077809$), and the unpumped undamped mean-field extinction ($\Delta = -28.300553 < 0$), showing that the clustering-adjusted effective branching rate ($\hat{\lambda}_{\mathrm{eff}} = \hat{\lambda}(1 + 0.55) = 0.443889 \in [0.353553, 0.750000)$ with $\kappa_{\mathrm{clust}} = 0.55$) falls directly inside the Bethe-tree weak-survival interval as an effective-rate correspondence capturing core clustering on the non-Markovian timestamped rewrite chain.
+The numerical evaluation establishes the quantitative separation between the driven continuum attractor ($\rho^* = 0.037061$, $J = -0.332922$), the symmetric-damping nucleation barrier ($\rho_c = 0.130034$, splitting under $\Lambda_0 = 2^{-6}$ into conjugate fixed points $0.052225$ and $0.077809$), and the unpumped undamped mean-field extinction ($\Delta = -28.300553 < 0$). Relative to the two-threshold contact process on binary trees <Cite id="A.98" label="(Pemantle, 1992)" /> <Cite id="A.75" label="(Liggett, 1996)" />, the bare tree branching parameter $\hat{\lambda} = 0.286380$ lies below $\lambda_{c1} = 0.353553$ and enters the weak-survival interval $[\lambda_{c1}, \lambda_{c2}) = [0.353553, 0.750000)$ only when multiplied by the empirical clustering factor $1 + \kappa_{\mathrm{clust}} = 1.55$ ($\hat{\lambda}_{\mathrm{eff}} = 0.443889$), framing this placement as an empirical correspondence rather than a first-principles derivation.
 
 **In Plain English:**  
 Section 5.3.4.1 formalizes the properties of the QBD calculation regarding constitutive analytical priors verification.
@@ -3689,7 +3708,7 @@ end QBDMathlib.Ch05
 The machine-checked proofs certify drift factorization, negative Jacobian gradient dominance, perturbation restoration velocity, and existence and uniqueness of a globally attracting equilibrium for the scalar flux equation. Finite-size stochastic fluctuations remain outside this deterministic ODE stability certificate. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying the stability claims of **Global Stability** <Ref id="5.4.3" label="§5.4.3" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 5.4.3.3.
+Section 5.4.3.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -3842,7 +3861,7 @@ end QBDMathlib.Ch05
 The machine-checked proofs derive both catalytic rate bounds directly from the explicit binary site law. Extended multi-site spatial correlations remain outside this local binary-law module. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying the catalysis bounds of **Catalysis Bounds** <Ref id="5.4.4" label="§5.4.4" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 5.4.4.3.
+Section 5.4.4.3 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -4001,7 +4020,7 @@ end QBDMathlib.Ch05
 The machine-checked proofs certify that the reference equilibrium lies strictly inside $0.03706 < \rho^* < 0.03707$, has negative Jacobian derivative, and globally attracts every nonnegative solution of the reference scalar equation. Finite-size stochastic fluctuations remain outside this deterministic ODE assembly. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying the stability synthesis of **Vacuum Stability** <Ref id="5.4.5" label="§5.4.5" />.
 
 **In Plain English:**  
-Section 5.4.5.1 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
+Section 5.4.5.1 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -4106,7 +4125,7 @@ Section 5.5.2.1 formalizes the properties of the QBD proof regarding strict loca
 
 Computational evaluation of the microscopic proposal metric distance established by **Strict Locality** <Ref id="5.5.2" label="§5.5.2" /> and **Iid Diamond Count Concentration** <Ref id="5.5.10" label="§5.5.10" /> is based on the following protocols:
 
-1.  **Compliant Proposal Discovery:** The algorithm evaluates candidate addition sites $(v, w, u)$ satisfying the Parent-Uniqueness Condition (PUC) on directed causal graphs.
+1.  **Compliant Proposal Discovery:** The algorithm evaluates candidate addition sites $(v, w, u)$ satisfying the Principle of Unique Causality (PUC) on directed causal graphs.
 2.  **Undirected Metric Evaluation:** For every proposal targeting candidate edge $(u, v)$, the script computes the undirected shortest-path metric distance $\bar{d}(u, v)$ across the existing substrate.
 3.  **Horizon Confinement Certification:** The protocol calculates the maximum and mean proposal distances, certifying that $100\%$ of candidate additions satisfy $\bar{d}(u, v) \le 2$.
 
@@ -4236,7 +4255,7 @@ end QBD.Ch05
 The machine-checked proofs confirm that every legal frozen-snapshot chord addition is mediated by an existing directed two-path, enforcing strict two-hop graph locality for all constructive proposals. Global causal admission screening belongs to Chapter 2. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the locality claims of **Strict Locality** <Ref id="5.5.2" label="§5.5.2" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 5.5.2.5.
+Section 5.5.2.3 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -4458,7 +4477,7 @@ end QBD.Ch05
 The machine-checked proofs establish the deterministic per-tick degree increment bound directly on the frozen update substrate. Exponential degree-tail suppression under stochastic deletion is verified in the companion Mathlib module. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the deterministic degree bounds of **Bounded Degree** <Ref id="5.5.3" label="§5.5.3" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 5.5.3.3.
+Section 5.5.3.3 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -4534,7 +4553,7 @@ end QBDMathlib.Ch05
 The machine-checked proofs establish negative high-degree drift and certify exponential degree-tail suppression on the bounded-degree frozen-tick dynamics. Empirical finite-size prefactors remain outside this analytic tail module. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying the tail-suppression claims of **Bounded Degree** <Ref id="5.5.3" label="§5.5.3" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 5.5.3.4.
+Section 5.5.3.4 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -4713,7 +4732,7 @@ end QBD.Ch05
 The machine-checked proofs establish the deterministic combinatorial upper bound on distinct incident edge deletions and certify the directed neighbor-count bounds of at most $\Delta - 1$ for triangles sharing an incident edge under bounded total vertex degree. Expected-value bounds over random deletion trials are established separately in the companion Mathlib validation. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the combinatorial claims of **Distinct Incident Deletion Bound** <Ref id="5.5.4" label="§5.5.4" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 5.5.4.4.
+Section 5.5.4.3 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -4899,7 +4918,7 @@ end QBDMathlib.Ch05
 The machine-checked proofs derive collision multiplicity directly from the pre-update graph and bound the expected number of distinct incident edge deletions at a vertex from the two incident-edge trial probabilities. Infinite-volume thermodynamic limits remain outside this finite-snapshot expectation certificate. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying the expected-deletion claims of **Distinct Incident Deletion Bound** <Ref id="5.5.4" label="§5.5.4" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 5.5.4.5.
+Section 5.5.4.4 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -4966,9 +4985,9 @@ Section 5.5.5.1 formalizes the properties of the QBD proof regarding conditional
 
 Type-theoretic certification of the conditional scar saturation bound established in **Conditional Scar Saturation Law** <Ref id="5.5.5" label="§5.5.5" /> proceeds via the following verification strategy:
 
-1.  **Model:** Real-valued scalar scar-density recurrences with sub-unit retention factors and bounded injection rates represent conditional scar saturation.
-2.  **Certified Claims:** The module certifies the exact closed-form geometric saturation ceiling for conditional scar density across all ticks in **Conditional Scar Saturation Law** <Ref id="5.5.5.1" label="§5.5.5.1" />.
-3.  **Scope Boundary:** Saturation is certified under the stated scalar closure and bounded injection premises. Full stochastic correlation corrections around the scalar closure remain outside this deterministic recurrence check.
+1.  **Model:** The continuous-time linear scalar relaxation ODE $\dot{s}(t) = r(C - s(t))$ with constant relaxation rate $r$ and limiting capacity $C$ represents conditional scar saturation.
+2.  **Certified Claims:** The module certifies the exact closed-form exponential saturation solution $s(t) = C + (s(0) - C)e^{-rt}$ for all real $t$ via integrating-factor differentiation in **Conditional Scar Saturation Law** <Ref id="5.5.5.1" label="§5.5.5.1" />.
+3.  **Scope Boundary:** Saturation is certified under the stated continuous-time scalar ODE closure. Full stochastic correlation corrections around the scalar closure remain outside this deterministic differential-equation check.
 
 ```lean
 import QBDMathlib.Ch05.Defs
@@ -5006,10 +5025,10 @@ end QBDMathlib.Ch05
 
 **Verification Summary:**
 
-The machine-checked proof confirms that the conditional scar density recurrence converges below its closed-form saturation ceiling for every tick under bounded injection and sub-unit retention. Fluctuations beyond the scalar closure remain outside this deterministic bound. The Lean 4 and Mathlib kernel accepts the closed proof term using only standard axioms, certifying the saturation law of **Conditional Scar Saturation Law** <Ref id="5.5.5" label="§5.5.5" />.
+The machine-checked proof confirms that every solution to the continuous-time scalar relaxation ODE $\dot{s}(t) = r(C - s(t))$ satisfies the closed-form saturation law $s(t) = C + (s(0) - C)e^{-rt}$ for all $t \in \mathbb{R}$. Stochastic fluctuations beyond this scalar ODE closure remain outside this deterministic certificate. The Lean 4 and Mathlib kernel accepts the closed proof term using only standard axioms, certifying the saturation law of **Conditional Scar Saturation Law** <Ref id="5.5.5" label="§5.5.5" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 5.5.5.3.
+Section 5.5.5.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -5112,14 +5131,14 @@ Section 5.5.6.1 formalizes the properties of the QBD proof regarding uniform cur
 
 ### 5.5.6.2 Type-Theoretic Validation via Lean 4 and Mathlib {#5.5.6.2}
 
-:::note[**Lean 4 Encoding of Uniform Curvature Bound via Degree-Bounded Ollivier-Ricci Estimates**]
+:::note[**Lean 4 Encoding of Uniform Curvature Bound via One-Hop Wasserstein Transport Diameter**]
 :::
 
 Type-theoretic certification of the uniform discrete curvature bound established in **Uniform Curvature Bound** <Ref id="5.5.6" label="§5.5.6" /> proceeds via the following verification strategy:
 
-1.  **Model:** Uniformly degree-bounded graphs, discrete Ollivier-Ricci curvature bounds, and Wasserstein transport comparisons represent singularity-free discrete geometry.
-2.  **Certified Claims:** The module certifies the uniform lower and upper curvature bounds derived from bounded vertex degree in **Uniform Curvature Bound** <Ref id="5.5.6.1" label="§5.5.6.1" />.
-3.  **Scope Boundary:** The bound consumes explicit uniform degree bounds and discrete transport estimates. Continuum Riemann curvature convergence remains outside this discrete metric-curvature check.
+1.  **Model:** Finite pseudo-metric spaces with unit adjacent edge length (`dist u v = 1`), one-hop supported probability marginals, and finite product couplings represent discrete Ollivier-Ricci transport bounds.
+2.  **Certified Claims:** The module certifies the uniform two-sided curvature bound $\lvert\kappa(u,v)\rvert \le 2$ derived purely from unit edge length, probability normalization, and the triangle inequality (without requiring a vertex-degree bound) in **Uniform Curvature Bound** <Ref id="5.5.6.1" label="§5.5.6.1" />.
+3.  **Scope Boundary:** The bound consumes only unit edge length and one-hop marginal support. Continuum Ricci curvature convergence remains outside this discrete metric-curvature check.
 
 ```lean
 import QBDMathlib.Ch05.Defs
@@ -5181,10 +5200,10 @@ end QBDMathlib.Ch05
 
 **Verification Summary:**
 
-The machine-checked proof confirms that uniform vertex-degree bounds enforce uniform two-sided bounds on discrete curvature, ruling out local curvature singularities. Continuum tensor convergence remains outside this discrete curvature module. The Lean 4 and Mathlib kernel accepts the closed proof term using only standard axioms, certifying the curvature bound of **Uniform Curvature Bound** <Ref id="5.5.6" label="§5.5.6" />.
+The machine-checked proof confirms that unit edge length, probability normalization, and one-hop marginal support enforce the uniform two-sided Ollivier-Ricci bound $\lvert\kappa(u,v)\rvert \le 2$ without any vertex-degree hypothesis. Continuum Ricci tensor convergence remains outside this discrete curvature module. The Lean 4 and Mathlib kernel accepts the closed proof term using only standard axioms, certifying the curvature bound of **Uniform Curvature Bound** <Ref id="5.5.6" label="§5.5.6" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 5.5.6.3.
+Section 5.5.6.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -5193,7 +5212,7 @@ Machine-checked Lean 4 proofs certify the formal claims verified in Section 5.5.
 :::info[**Conditional Covariance Decay from Subcritical Weights**]
 :::
 
-Let local observables satisfy a nonnegative walk-sum domination of their absolute covariance with conditional step weight at most $p$ on a degree-$D$ support. For $D\ge2$ and $q=(D-1)p<1$, the covariance is bounded above in absolute value by $ADp\,q^{r-1}/(1-q)$ for vertices at distance $r\ge1$, where $A$ is the prefactor of the domination.
+Let local observables satisfy the nonnegative walk-sum domination of **Correlation Decay** <Ref id="5.1.3" label="§5.1.3" /> with conditional step weight at most $p$ on a degree-$D$ support. For $D\ge2$ and $q=(D-1)p<1$, the covariance satisfies $|\operatorname{Cov}(f(x),f(y))|\le ADp\,q^{r-1}/(1-q)$ at distance $r\ge1$, specializing to $8A(7/8)^{r-1}$ when $D=8$ and $p\le1/8$.
 
 **In Plain English:**  
 Section 5.5.7 formalizes the properties of the QBD lemma regarding correlation decay.
@@ -5462,7 +5481,7 @@ end QBDMathlib.Ch05
 The machine-checked proofs establish the exact covariance-sum variance identity for empirical means, derive the Chebyshev fluctuation tail bound, and prove convergence in probability via the weak law of large numbers under uniform covariance summability. Fourth-moment strong laws remain outside this second-moment module. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying the concentration claims of **Correlation Decay** <Ref id="5.5.7" label="§5.5.7" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 5.5.7.4.
+Section 5.5.7.4 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -5632,7 +5651,7 @@ end QBDMathlib.Ch05
 The machine-checked proofs derive rooted directed walk and simple-cycle count bounds directly from maximum outdegree $D$ and bound the expected number of long non-local cycles by an exponentially decaying geometric tail under per-cycle probability hypotheses. Critical percolation exponents remain outside this subcritical tail module. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying the tail bounds of **Long-Cycle Tail** <Ref id="5.5.8" label="§5.5.8" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 5.5.8.3.
+Section 5.5.8.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -5833,7 +5852,7 @@ end QBDMathlib.Ch05
 The machine-checked proofs confirm that two-sided power-law ball-growth bounds survive spatial rescaling and pass cleanly to the continuum limit envelope. Microscopic derivation of the discrete ball counts remains outside this scaling-limit module. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying the ball-growth claims of **Conditional Ball Growth** <Ref id="5.5.9" label="§5.5.9" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 5.5.9.3.
+Section 5.5.9.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -6308,7 +6327,7 @@ end QBDMathlib.Ch05
 The machine-checked proofs certify both Hoeffding concentration and the exact-variance Bernstein upper tail bound with variance $M p (1 - p)$ for independent diamond indicator sums. Weakly dependent overlapping diamond ensembles remain outside this independent-indicator module. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying the concentration claims of **Iid Diamond Count Concentration** <Ref id="5.5.10" label="§5.5.10" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 5.5.10.3.
+Section 5.5.10.3 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -6325,11 +6344,11 @@ $$
 \frac{M}{c(\epsilon/3)^d}.
 $$
 
-The finitely many earlier finite spaces have finite covering numbers. Together with the diameter bound this yields uniform metric total boundedness and Gromov precompactness.
+The finitely many earlier finite spaces have finite covering numbers. Together with the diameter bound this yields uniform metric total boundedness and Gromov precompactness <Cite id="A.52" label="(Gromov, 1981)" />.
 
 **II. Measured Subsequences**
 
-Along a Gromov-Hausdorff convergent subsequence, embed the spaces and their limit in a common compact metric space with Hausdorff convergence. The uniform total mass bound gives a further weakly convergent measure subsequence. The limiting measure $\mu$ is supported on the metric limit $X$, since each closed subset a positive distance from $X$ has a neighborhood with zero mass for all sufficiently large indices.
+Along a Gromov-Hausdorff convergent subsequence, embed the spaces and their limit in a common compact metric space with Hausdorff convergence <Cite id="A.43" label="(Fukaya, 1987)" />. The uniform total mass bound gives a further weakly convergent measure subsequence. The limiting measure $\mu$ is supported on the metric limit $X$, since each closed subset a positive distance from $X$ has a neighborhood with zero mass for all sufficiently large indices.
 
 **III. Limit Ball Bounds**
 
@@ -6665,4 +6684,6 @@ end QBDMathlib.Ch05
 The machine-checked proofs establish uniform finite ball-cover bounds, measured geometric precompactness, and the end-to-end geometric well-posedness theorem producing a common compact realization and weakly convergent subsequence whose limit measure matches the Hausdorff limit support, preserves two-sided ball bounds, and has Hausdorff dimension $d$. Smooth Riemannian curvature convergence remains outside this metric-measure assembly. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying the geometric well-posedness claims of **Geometric Well-Posedness** <Ref id="5.5.11" label="§5.5.11" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 5.5.11.1.
+Section 5.5.11.1 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
+
+---

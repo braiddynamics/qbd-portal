@@ -203,7 +203,7 @@ end QBD.Ch03.VacuumTopology
 The machine-checked proofs establish that every vacuum topology has positive finite vertex count, respects its uniform branching ceiling, and admits a finite branching budget across its horizon. Continuum scaling limits remain outside this finite combinatorial module. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the finiteness claims of **Existence and Finiteness** <Ref id="3.1.4" label="§3.1.4" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 3.1.4.3.
+Section 3.1.4.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -310,7 +310,7 @@ end QBD.Ch03.VacuumTopology
 The machine-checked proofs establish that the rooted non-reconvergent vacuum topology admits neither self-loops nor reciprocal directed pairs, thereby satisfying directed-link constraints automatically. Post-initial dynamical edits remain outside this static topology check. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the exclusion claims of **Exclusion of Reflexivity and Reciprocity** <Ref id="3.1.5" label="§3.1.5" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 3.1.5.3.
+Section 3.1.5.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -420,7 +420,7 @@ end QBD.Ch03.VacuumTopology
 The machine-checked proof confirms that unique-parent non-reconvergence and root reachability rule out every positive-length directed cycle in the initial vacuum topology. Dynamical spatial cycles created after initialization remain outside this static check. The Lean 4 kernel accepts the closed proof term using only standard axioms, certifying the acyclicity claim of **Exclusion of Cyclic Paths** <Ref id="3.1.6" label="§3.1.6" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 3.1.6.3.
+Section 3.1.6.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -642,7 +642,7 @@ end QBD.Ch03.VacuumTopology
 The machine-checked proofs confirm that root-path depth vanishes at the root, increases by exactly one across every directed edge, and renders the initial vacuum topology a globally acyclic directed graph. Subsequent dynamical updates remain outside this static topology certificate. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the global acyclicity claims of **Global Acyclicity** <Ref id="3.1.7" label="§3.1.7" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 3.1.7.4.
+Section 3.1.7.3 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -792,7 +792,7 @@ end QBD.Ch03.VacuumTopology
 The machine-checked proof establishes that every pair of vertices in the initial vacuum topology is connected by an undirected walk passing through the root, certifying global weak connectivity. Multi-component initial states remain outside the vacuum topology assumptions. The Lean 4 kernel accepts the closed proof term using only standard axioms, certifying the connectivity claim of **Global Connectivity** <Ref id="3.1.8" label="§3.1.8" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 3.1.8.4.
+Section 3.1.8.3 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -1005,7 +1005,7 @@ end QBD.Ch03.VacuumTopology
 The machine-checked proofs establish that every vertex admits a unique directed path from the root, that non-root indegrees equal one while root indegree is zero, and that total edge cardinality equals vertex count minus one. Dynamical edge accretion remains outside this initial-tree certificate. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the uniqueness and sparsity claims of **Path Uniqueness and Sparsity** <Ref id="3.1.9" label="§3.1.9" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 3.1.9.3.
+Section 3.1.9.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -1138,7 +1138,7 @@ end QBD.Ch03.VacuumTopology
 The machine-checked proof confirms that coloring vertices by root-path depth modulo two produces a valid bipartition of the initial vacuum topology. Parity-breaking chord insertions belong to the subsequent ignition analysis. The Lean 4 kernel accepts the closed proof term using only standard axioms, certifying the bipartition claim of **Depth-Parity Bipartition** <Ref id="3.1.10" label="§3.1.10" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 3.1.10.3.
+Section 3.1.10.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -1293,7 +1293,7 @@ end QBD.Ch03.VacuumTopology
 The machine-checked proofs establish that bipartiteness forces every closed undirected walk to have even length, categorically excluding odd cycles and directed three-cycles from the initial vacuum topology. Post-tunneling triangle formation remains outside this static vacuum certificate. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the odd-cycle exclusion of **Exclusion of Odd Cycles** <Ref id="3.1.11" label="§3.1.11" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 3.1.11.3.
+Section 3.1.11.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -1405,7 +1405,7 @@ end QBD.Ch03.VacuumTopology
 The machine-checked proof unifies all eight per-lemma certificates into a single closed theorem confirming that every initial vacuum topology is a finite, acyclic, weakly connected, sparse, bipartite rooted tree free of odd cycles. Dynamical evolution from this vacuum remains outside this static assembly. The Lean 4 kernel accepts the closed proof term using only standard axioms, certifying the logical synthesis of **Vacuum Structure** <Ref id="3.1.12" label="§3.1.12" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 3.1.12.2.
+Section 3.1.12.1 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -1583,7 +1583,7 @@ end QBD.Ch03.VacuumTopology
 The machine-checked proof confirms that the underlying undirected graph of every rooted vacuum topology admits no simple cycle, confirming its tree structure. Post-initialization cyclic deformations remain outside this static exclusion module. The Lean 4 kernel accepts the closed proof term using only standard axioms, certifying the cycle exclusion of **Exclusion of Cyclic Topologies** <Ref id="3.2.3" label="§3.2.3" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 3.2.3.3.
+Section 3.2.3.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -1685,7 +1685,7 @@ end QBD.Ch03
 The machine-checked proof confirms that irreflexivity and asymmetry exclude all length-one self-loops and length-two reciprocal cycles. Longer cycle families are governed by separate global constraints. The Lean 4 kernel accepts the closed proof term using only standard axioms, certifying the short-loop exclusion of **Exclusion of Short-Range Loops** <Ref id="3.2.4" label="§3.2.4" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 3.2.4.3.
+Section 3.2.4.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -1761,7 +1761,7 @@ end QBD.Ch03.VacuumTopology
 The machine-checked proof confirms that universal reachability from the root prevents partitioning the vacuum topology into disconnected components. Physical interpretations of isolated sectors remain outside this graph-theoretic module. The Lean 4 kernel accepts the closed proof term using only standard axioms, certifying the connectivity exclusion of **Exclusion of Disconnected States** <Ref id="3.2.5" label="§3.2.5" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 3.2.5.3.
+Section 3.2.5.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -1866,7 +1866,7 @@ end QBD.Ch03.VacuumTopology
 The machine-checked proofs confirm that a rooted vacuum topology has exactly $|V_0| - 1$ directed edges and prove that exceeding this edge count forces a reconvergent vertex of indegree at least two. Dynamic chord insertions after initialization remain outside this static sparsity module. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the sparsity claims of **Exclusion of Redundant DAGs** <Ref id="3.2.6" label="§3.2.6" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 3.2.6.2.
+Section 3.2.6.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -2061,7 +2061,7 @@ end QBD.Ch03.VacuumTopology
 The machine-checked proofs confirm that every simple directed two-path in a rooted vacuum tree satisfies unique support with no competing bypass or alternative mediator, maximizing admissible geometric sites. Concurrent conflict resolution remains outside this static site-counting module. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the maximality claims of **Site Maximality** <Ref id="3.2.7" label="§3.2.7" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 3.2.7.3.
+Section 3.2.7.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -2315,7 +2315,7 @@ end QBD.Ch03
 The machine-checked proofs establish the exact bidirectional equivalence between constant degree and zero squared deviation from the mean, instantiated directly on internal vertices of a vacuum topology. Continuous entropy-maximization derivations remain outside this discrete algebraic check. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the regularity claims of **Degree Regularity** <Ref id="3.2.8" label="§3.2.8" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 3.2.8.3.
+Section 3.2.8.3 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -2825,7 +2825,7 @@ end QBD.Ch03
 The machine-checked proofs establish that coordinate permutations induce automorphisms acting transitively on every fixed-depth shell of a regular Bethe fragment. Symmetry breaking on irregular trees remains outside this regular-fragment module. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the transitivity claims of **Orbit Transitivity** <Ref id="3.2.9" label="§3.2.9" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 3.2.9.3.
+Section 3.2.9.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -3044,7 +3044,7 @@ end QBDMathlib.Ch03
 The machine-checked proofs confirm nonnegativity and the $\log_2$ orbit-count upper bound for real Shannon orbit entropy, exact endpoint identities, interpolation bounds, and strict monotonicity of the structural optimality score. Concrete tree skeleton evaluation is handled in the companion supremacy certificates. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying the metric properties of **Structural Optimality Metric** <Ref id="3.2.10" label="§3.2.10" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 3.2.10.2.
+Section 3.2.10.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -3580,7 +3580,7 @@ end QBD.Ch03
 The machine-checked proofs verify the finite tree skeleton census, exact automorphism symmetry factors of 48 and 8, orbit partitions, and the parameterized rational score gap favoring the regular Bethe fragment. Real-valued logarithmic evaluation and asymptotic depth limits are certified separately via Mathlib. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the discrete census claims of **Quantitative Supremacy** <Ref id="3.2.11" label="§3.2.11" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 3.2.11.5.
+Section 3.2.11.4 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -3713,7 +3713,7 @@ end QBD.Ch03.VacuumTopology
 The machine-checked proofs establish the local fan-counting identity and confirm that simplicial closure singles out coordination degree three. Global manifold reconstruction remains outside this local combinatorial module. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the closure constraints of **The Simplicial Closure Constraint** <Ref id="3.2.13" label="§3.2.13" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 3.2.13.3.
+Section 3.2.13.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -3980,7 +3980,7 @@ end QBD.Ch03.VacuumTopology
 The machine-checked proofs establish exact finite handshaking, outdegree sums, leaf routing exclusion, and closed-form internal and leaf counts for every positive-depth regular Bethe fragment. The asymptotic real-valued limit as depth diverges is certified separately via Mathlib. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the finite boundary identities of **Extensive Leaf Boundary of Bethe Fragments** <Ref id="3.2.14" label="§3.2.14" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 3.2.14.3.
+Section 3.2.14.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -4241,7 +4241,7 @@ end QBD.Ch03
 The machine-checked proofs establish unique canonical rotation and duplicate-free enumeration of directed triangles, certify deletion monotonicity of face incidence, and verify exact face counts on the interacting-chord fixture. Dynamical selection weights remain outside this combinatorial certificate. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the incidence claims of **Full Triangle Incidence Check** <Ref id="3.2.15" label="§3.2.15" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 3.2.15.4.
+Section 3.2.15.3 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -4367,7 +4367,7 @@ end QBD.Ch03
 The machine-checked proofs assemble all discrete exclusion filters, finite skeleton census bounds, and regular Bethe fragment certificates into a unified Core theorem. Real-valued logarithmic score gaps and asymptotic leaf-fraction limits are certified in the companion Mathlib validation. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the discrete assembly of **Optimal Vacuum** <Ref id="3.2.16" label="§3.2.16" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 3.2.16.1.
+Section 3.2.16.1 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -4520,7 +4520,7 @@ end QBDMathlib.Ch03
 The machine-checked proofs certify $1 < \log_2 3 < 2$, prove that the real $\log_2$ optimality score gap exceeds $3/5$ across the full interval $w \ge 2/5$ for the Core-verified ten-vertex skeletons, and establish convergence of regular Bethe and trivalent leaf fractions to $(b - 2)/(b - 1)$ and $1/2$. Finite skeleton enumeration is certified in the companion Core assembly. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying the analytic claims of **Optimal Vacuum** <Ref id="3.2.16" label="§3.2.16" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 3.2.16.2.
+Section 3.2.16.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -4729,7 +4729,7 @@ end QBD.Ch03
 The machine-checked proofs confirm that geometric site eligibility and annotated rewrite footprints are strictly equivariant under graph automorphisms. Extrinsic coordinate-dependent selection rules remain outside this equivariant framework. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the equivariance claims of **Equivariance of Site Definition** <Ref id="3.3.4" label="§3.3.4" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 3.3.4.3.
+Section 3.3.4.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -4912,7 +4912,7 @@ end QBD.Ch03
 The machine-checked proofs establish that retained candidate sets are pairwise conflict-free and that weighted conflict resolution commutes with graph relabeling whenever weights are automorphism-invariant. Index-dependent tie-breakers remain outside this covariant certificate. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the resolution claims of **Conflict Resolution** <Ref id="3.3.5" label="§3.3.5" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 3.3.5.5.
+Section 3.3.5.4 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -5019,7 +5019,7 @@ end QBD.Ch03
 The machine-checked proof confirms that conflict resolution driven by automorphism-invariant causal timestamps commutes with every annotated graph automorphism. Non-covariant tie-breaking rules remain outside this formalization. The Lean 4 kernel accepts the closed proof term using only standard axioms, certifying the covariance claim of **Covariant Conflict Resolution** <Ref id="3.3.6" label="§3.3.6" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 3.3.6.3.
+Section 3.3.6.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -5064,7 +5064,7 @@ $$
 n_{\mathrm{nonfull}}\le \sum_{t=0}^{T-1}(D_t-D_{t+1})=D_0-D_T=D .
 $$
 
-Consequently $T=n_{\mathrm{full}}+n_{\mathrm{nonfull}}\le\lfloor W/P\rfloor+D$ <Cite id="A.20" label="(Brent, 1974)" />.
+Consequently $T=n_{\mathrm{full}}+n_{\mathrm{nonfull}}\le\lfloor W/P\rfloor+D$ <Cite id="A.23" label="(Brent, 1974)" />.
 
 **III. Extension Probabilities and Prefix Counts**
 
@@ -5220,7 +5220,7 @@ end QBD.Ch03
 The machine-checked proofs establish per-site unit-operation caps, finite prefix work budgets, and the greedy parallel makespan bound for bounded-degree conflict graphs. Physical hardware latencies and asynchronous network delays remain outside this discrete complexity module. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the scalability bounds of **Scalability of the Scheduler** <Ref id="3.3.7" label="§3.3.7" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 3.3.7.2.
+Section 3.3.7.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -5373,7 +5373,7 @@ end QBD.Ch03
 The machine-checked proofs establish half-radius reduction, derive the $D (D - 1)^{r - 1}$ nonbacktracking path-count bound for reciprocal bounded-degree graphs, and certify the conditional finite union-bound tail estimate. Measure-theoretic union bounds and exponential tail decay are established in the companion Mathlib validation. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the discrete tail bounds of **Conditional Conflict Diameter Tail** <Ref id="3.3.8" label="§3.3.8" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 3.3.8.2.
+Section 3.3.8.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -5493,7 +5493,7 @@ end QBDMathlib.Ch03
 The machine-checked proofs establish the measure-theoretic conditional union bound directly from reciprocal bounded-degree conflict graphs and prove exponential convergence of the tail bound to zero whenever $(D - 1) p < 1$. Infinite-volume percolation critical exponents remain outside this subcritical tail formalization. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying the probabilistic tail claims of **Conditional Conflict Diameter Tail** <Ref id="3.3.8" label="§3.3.8" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 3.3.8.3.
+Section 3.3.8.3 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -5629,7 +5629,7 @@ end QBD.Ch03
 The machine-checked proofs assemble site equivariance, covariant conflict resolution, simultaneous preservation of eligible sites and retained updates under automorphisms, and finite kernel covariance while showing that split selections break orbit symmetry. Asynchronous scheduling outside the covariant framework remains outside this assembly. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the assembled claims of **Preservation of Automorphisms** <Ref id="3.3.9" label="§3.3.9" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 3.3.9.1.
+Section 3.3.9.1 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -5831,7 +5831,7 @@ end QBD.Ch03
 The machine-checked proofs confirm that inserting an opposite-parity edge preserves bipartiteness while inserting a same-parity chord breaks bipartition and constructs an explicit odd cycle. Physical tunneling rates remain outside this combinatorial module. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the tunneling claims of **Topological Tunneling** <Ref id="3.4.2" label="§3.4.2" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 3.4.2.3.
+Section 3.4.2.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -6000,7 +6000,7 @@ end QBD.Ch03
 The machine-checked proofs establish that a minimal cross-branch tunneling edge nucleates two distinct candidate sites satisfying unique two-path support and the reverse-witness guard. Distant multi-seed interactions remain outside this local nucleation module. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the nucleation claims of **Nucleation of Compliant Sites** <Ref id="3.4.3" label="§3.4.3" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 3.4.3.3.
+Section 3.4.3.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -6110,7 +6110,7 @@ end QBD.Ch03
 The machine-checked proofs confirm the exact source-side creation height and prove that closing a nucleated cross-branch two-path produces the first directed three-cycle geometric quantum. Macroscopic bulk percolation remains outside this single-step module. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the triangle-formation claims of **First Geometric Quantum** <Ref id="3.4.4" label="§3.4.4" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 3.4.4.3.
+Section 3.4.4.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -6258,7 +6258,7 @@ end QBD.Ch03
 The machine-checked proofs enumerate all 16 local outcomes of the seeded fixture, verify nonnegative normalized rational weights, derive the exact ignition mass formula, and prove strict positivity of ignition probability. Multi-tick global growth remains outside this one-tick fixture module. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the probability claims of **Ignition Probability** <Ref id="3.4.5" label="§3.4.5" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 3.4.5.3.
+Section 3.4.5.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -6440,7 +6440,7 @@ end QBD.Ch03
 The machine-checked proofs classify all 16 one-tick descendants of the seeded fixture across deletion outcomes and certify the exact rational probability mass of named-triangle survival. Multi-tick asymptotic persistence remains outside this one-tick local check. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the survival claims of **One-Tick Seed-Sector Survival** <Ref id="3.4.6" label="§3.4.6" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 3.4.6.4.
+Section 3.4.6.3 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -6494,9 +6494,9 @@ Verification of the finite local descendant survival estimate (**Seeded Geometro
 The old triangle contributes incidence one at $u$, $r$, and $w_1$ and zero at $w_2,w_3$. Thus each addition stress is $s_{\mathrm{add}}=1+1+0=2$, and the deletion stress is $1+1+1-1=2$. Substituting these stresses into the snapshot weights (**Evolution Operator** <Ref id="4.6.1" label="§4.6.1" />) gives
 
 $$
-p=e^{-\mu(1+1+0)}=e^{-2\mu},\qquad
-q=\min\left(1,\tfrac12\bigl(1+\lambda(1+1+1-1)\bigr)e^{-\mu(1+1+1-1)}\right)
-=\min\left(1,\tfrac12(1+2\lambda)e^{-2\mu}\right).
+p=e^{-\mu_0(1+1+0)}=e^{-2\mu_0},\qquad
+q=\min\left(1,\tfrac12\bigl(1+\lambda_0(1+1+1-1)\bigr)e^{-\mu_0(1+1+1-1)}\right)
+=\min\left(1,\tfrac12(1+2\lambda_0)e^{-2\mu_0}\right).
 $$
 
 ```python
@@ -6642,7 +6642,7 @@ end QBD.Ch03
 The machine-checked proofs unify tunneling odd-cycle creation, cross-branch nucleation, first-triangle formation, strictly positive ignition mass, named-triangle survival, and general one-tick triangle survival on seeded graphs. Multi-tick macroscopic percolation remains outside this one-tick assembly. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the logical synthesis of **Seeded Geometrogenesis** <Ref id="3.4.7" label="§3.4.7" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 3.4.7.2.
+Section 3.4.7.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -6686,7 +6686,7 @@ The laws of physics operate as a topological quantum error-correcting code, util
 
 ### 3.5.2 Theorem: Stabilizer Isomorphism {#3.5.2}
 
-:::info[**Isomorphism between Quantum Braid Dynamics and Stabilizer Quantum Error Correction established by Operator Mapping**]
+:::info[**Isometric Embedding of Admissible Graph Configurations into the Diagonal Codespace via Operator Mapping**]
 :::
 
 Let $F$ be a fixed locality mask and let $\Omega_F$ be the labeled adjacency configurations satisfying the hard occupancy projections. Then the adjacency map is a bijection from $\Omega_F$ onto the valid computational basis states and extends to a linear isometric isomorphism $\ell^2(\Omega_F)\cong\mathcal C_F$ (**Generalized Stabilizer Formulation** <Ref id="3.5.1" label="§3.5.1" />).
@@ -6859,7 +6859,7 @@ end QBD.Ch03
 The machine-checked proofs confirm that off-diagonal adjacency configurations correspond bijectively to binary occupancy bit-vectors with pairwise disjoint basis supports. Complex linear superpositions over this basis are certified separately via Mathlib. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the configuration-space claims of **Configuration Space Validity** <Ref id="3.5.3" label="§3.5.3" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 3.5.3.4.
+Section 3.5.3.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -7024,7 +7024,7 @@ for i in range(16):
         "State ψ⟩": f"{binary}⟩",
         "Excitations": excitations,
         "Parity": parity,
-        "Eigenvalue λ": int(eigenvalue),
+        "Eigenvalue": int(eigenvalue),
     })
 
 # Render as aligned Markdown table
@@ -7034,7 +7034,7 @@ print(df.to_markdown(index=False, tablefmt="github"))
 
 **Simulation Results:**
 
-| State ψ⟩   |   Excitations | Parity   |   Eigenvalue λ |
+| State ψ⟩   |   Excitations | Parity   |   Eigenvalue |
 |------------|---------------|----------|----------------|
 | 0000⟩      |             0 | Even     |              1 |
 | 0001⟩      |             1 | Odd      |             -1 |
@@ -7056,7 +7056,7 @@ print(df.to_markdown(index=False, tablefmt="github"))
 **Conclusion:**
 The simulation output confirms the fundamental operation of the stabilizer code. States with an even number of occupied edges (e.g., `|0000>`, `|0011>`, `|1111>`) consistently yield the $+1$ eigenvalue, identifying them as members of the valid code subspace $\mathcal{C}$. Conversely, states with an odd number of occupied edges (e.g., `|0001>`, `|0111>`) yield the $-1$ eigenvalue, flagging them as error states.
 
-This parity check provides the mechanism for **Error Detection**. A local rewrite operation corresponds to a Pauli-X bit flip. A single bit flip (e.g., `|0000>` $\to$ `|1000>`) transitions the system from a $+1$ eigenstate to a $-1$ eigenstate. This spectral gap allows the vacuum to detect topological violations (such as open strings or forbidden 2-cycles) purely through the measurement of local operators, without requiring global knowledge of the graph state. The set of valid states forms the kernel of the error syndrome, ensuring that the physical vacuum is a protected topological phase.
+This parity check provides the mechanism for **Error Detection**. A local rewrite operation corresponds to a Pauli-X bit flip. A single bit flip (e.g., `|0000>` $\to$ `|1000>`) transitions the system from a $+1$ eigenstate to a $-1$ eigenstate. This eigenvalue separation allows local parity operators to flag odd-occupancy configurations directly on the computational basis without global graph inspection. Within this diagonal occupancy model, valid configurations form the $+1$ eigenspace of the check operator; full quantum error correction or a gapped topological phase requires additional non-commuting structure beyond Chapter 3's kinematic embedding.
 
 **In Plain English:**  
 Section 3.5.4.2 formalizes the properties of the QBD calculation regarding eigenvalue verification.
@@ -7138,7 +7138,7 @@ end QBD.Ch03
 The machine-checked proofs establish that passing the reciprocal-pair and locality hard tests is equivalent to configuration validity and that both diagonal projectors annihilate every invalid configuration. Temporal causal admission remains outside this static constraint module. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the hard-constraint claims of **Hard Constraint Validity** <Ref id="3.5.4" label="§3.5.4" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 3.5.4.4.
+Section 3.5.4.3 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -7217,117 +7217,98 @@ Section 3.5.5.1 formalizes the properties of the QBD proof regarding syndrome cl
 
 ### 3.5.5.2 Calculation: Qubit Syndrome Table {#3.5.5.2}
 
-:::note[**Computational Generation of the Syndrome Table for 5 and 7-Qubit Code via Algebraic Simulation**]
+:::note[**Computational Verification of Triplet $\mathbb{F}_2$ Syndrome Inversion and Diagonal Channel Detection via Algebraic Simulation**]
 :::
 
-Algorithmic generation of the diagnostic lookup tables established by **Syndrome Classification for Triplets** <Ref id="3.5.5.1" label="§3.5.5.1" /> is based on the following protocols:
+Algorithmic verification of the diagnostic lookup tables established by **Syndrome Classification for Triplets** <Ref id="3.5.5.1" label="§3.5.5.1" /> is based on the following protocols:
 
-1.  **Commutation Logic:** A procedure is defined to test the commutation relations between Pauli error operators ($X, Y, Z$) and the stabilizer generators, conforming to the **Generalized Stabilizer Formulation** <Ref id="3.5.1" label="§3.5.1" />. Anti-commutation indicates error detection <Cite id="A.42" label="(Gottesman, 1997)" />.
-2.  **Syndrome Mapping:** The simulation iterates through all single-qubit error channels for both the 5-qubit perfect code and the 7-qubit Steane code <Cite id="A.59" label="(Laflamme et al., 1996)" /> <Cite id="A.99" label="(Steane, 1996)" />. For each error, it generates a syndrome bitstring based on the anti-commutation pattern.
-3.  **Injectivity Check:** The resulting table is aggregated to verify that every distinct single-qubit error maps to a unique syndrome signature, confirming the code's ability to uniquely identify local faults.
+1.  **$\mathbb{F}_2$ Syndrome & Inversion Check:** Across all 8 triad occupancy states $|x_1 x_2 x_3\rangle \in (\mathbb{C}^2)^{\otimes 3}$, the script computes the pair-check bits $(s_1, s_2, s_3)$ and volume bit $t$, asserting even parity ($s_1 \oplus s_2 \oplus s_3 = 0$), complement degeneracy ($x$ vs. $x \oplus 111$), and exact recovery via $(t \oplus s_2, t \oplus s_3, t \oplus s_1) = (x_1, x_2, x_3)$.
+2.  **Diagonal Channel Commutation:** For QBD's commuting $Z$-diagonal check set $(S_1, S_2, S_3, V) = (\mathrm{ZZI}, \mathrm{IZZ}, \mathrm{ZIZ}, \mathrm{ZZZ})$, the script computes the anti-commutation syndrome delta for all single-edge Pauli operators ($X, Y, Z$) on edges $e_1, e_2, e_3$.
+3.  **Localization vs. Phase-Insensitivity:** The channel table confirms that every single-edge occupancy flip ($X_i$) produces a unique non-zero syndrome delta, whereas diagonal phase operators ($Z_i$) commute with every check (`0000`), matching the diagonal diagnostic scope of **Generalized Stabilizer Formulation** <Ref id="3.5.1" label="§3.5.1" />.
 
 ```python
 import pandas as pd
 
+# 1. F2 Syndrome Classification & Explicit Inverse across all 8 triad states
+rows = []
+for i in range(8):
+    x1, x2, x3 = (i >> 2) & 1, (i >> 1) & 1, i & 1
+    s1, s2, s3 = x1 ^ x2, x2 ^ x3, x3 ^ x1
+    t = x1 ^ x2 ^ x3
+    assert (s1 ^ s2 ^ s3) == 0, "Even parity violated"
+    inv = (t ^ s2, t ^ s3, t ^ s1)
+    assert inv == (x1, x2, x3), "Inverse failed"
+    rows.append({
+        "State |x1x2x3>": f"|{x1}{x2}{x3}>",
+        "Pair (s1,s2,s3)": f"{s1}{s2}{s3}",
+        "Vol t": t,
+        "Inverse (t^s2,t^s3,t^s1)": f"{inv[0]}{inv[1]}{inv[2]}",
+        "Complement": f"|{x1^1}{x2^1}{x3^1}>",
+    })
+
+print("Triplet F2 Syndrome & Inversion Table")
+print(pd.DataFrame(rows).to_markdown(index=False, tablefmt="github"))
+print()
+
+# 2. Single-edge Pauli channel detection against diagonal checks (S1, S2, S3, V)
+checks = ["ZZI", "IZZ", "ZIZ", "ZZZ"]
+
 def commutes(p1: str, p2: str) -> bool:
-    """Return True if two Pauli strings commute (even number of anti-commuting sites)."""
-    anti_count = 0
-    for a, b in zip(p1, p2):
-        if a in 'XYZ' and b in 'XYZ' and a != b:
-            anti_count += 1
-    return anti_count % 2 == 0
+    return sum(a in "XYZ" and b in "XYZ" and a != b for a, b in zip(p1, p2)) % 2 == 0
 
-def syndrome(error: str, stabilizers: list[str]) -> str:
-    """Compute syndrome bitstring for a given error under the stabilizer set."""
-    return ''.join('0' if commutes(error, stab) else '1' for stab in stabilizers)
+def syndrome_delta(op: str) -> str:
+    return "".join("0" if commutes(op, c) else "1" for c in checks)
 
-def generate_syndrome_table(n_qubits: int, stabilizers: list[str], code_name: str):
-    """Generate and print syndrome table for a stabilizer code."""
-    results = []
-    
-    # No error
-    identity = 'I' * n_qubits
-    results.append({'Error Type': 'None', 'Qubit': '-', 'Syndrome': syndrome(identity, stabilizers)})
-    
-    # Single-qubit errors
-    for q in range(n_qubits):
-        for pauli in ['X', 'Y', 'Z']:
-            error_str = list(identity)
-            error_str[q] = pauli
-            error_str = ''.join(error_str)
-            results.append({
-                'Error Type': pauli,
-                'Qubit': q,
-                'Syndrome': syndrome(error_str, stabilizers)
-            })
-    
-    df = pd.DataFrame(results)
-    print(f"{code_name} Syndrome Table")
-    print("=" * (len(code_name) + 14))
-    print(df.to_markdown(index=False, tablefmt="github"))
-    print()
+chan_rows = [{"Operator": "III (None)", "Edge": "-", "Delta (S1,S2,S3,V)": syndrome_delta("III"), "Detected": "No"}]
+for q in range(3):
+    for p in ["X", "Y", "Z"]:
+        op = ["I", "I", "I"]
+        op[q] = p
+        op_s = "".join(op)
+        d = syndrome_delta(op_s)
+        chan_rows.append({
+            "Operator": op_s,
+            "Edge": f"e{q+1}",
+            "Delta (S1,S2,S3,V)": d,
+            "Detected": "Yes" if "1" in d else "No (commutes)",
+        })
 
-# 5-qubit perfect code
-stabilizers_5 = ['XZZXI', 'IXZZX', 'XIXZZ', 'ZXIXZ']
-generate_syndrome_table(5, stabilizers_5, "5-Qubit Perfect Code")
-
-# 7-qubit Steane code
-stabilizers_7 = ['IIIXXXX', 'IXXIIXX', 'XIXIXIX', 'IIIZZZZ', 'IZZIIZZ', 'ZIZIZIZ']
-generate_syndrome_table(7, stabilizers_7, "7-Qubit Steane Code")
+print("Diagonal Triad Channel Detection Table")
+print(pd.DataFrame(chan_rows).to_markdown(index=False, tablefmt="github"))
 ```
 
 **Simulation Results:**
 
-5-Qubit Perfect Code Syndrome Table
-==================================
-| Error Type   | Qubit   |   Syndrome |
-|--------------|---------|------------|
-| None         | -       |       0000 |
-| X            | 0       |       0001 |
-| Y            | 0       |       1011 |
-| Z            | 0       |       1010 |
-| X            | 1       |       1000 |
-| Y            | 1       |       1101 |
-| Z            | 1       |       0101 |
-| X            | 2       |       1100 |
-| Y            | 2       |       1110 |
-| Z            | 2       |       0010 |
-| X            | 3       |       0110 |
-| Y            | 3       |       1111 |
-| Z            | 3       |       1001 |
-| X            | 4       |       0011 |
-| Y            | 4       |       0111 |
-| Z            | 4       |       0100 |
+Triplet F2 Syndrome & Inversion Table
 
-7-Qubit Steane Code Syndrome Table
-=================================
-| Error Type   | Qubit   |   Syndrome |
-|--------------|---------|------------|
-| None         | -       |     000000 |
-| X            | 0       |     000001 |
-| Y            | 0       |     001001 |
-| Z            | 0       |     001000 |
-| X            | 1       |     000010 |
-| Y            | 1       |     010010 |
-| Z            | 1       |     010000 |
-| X            | 2       |     000011 |
-| Y            | 2       |     011011 |
-| Z            | 2       |     011000 |
-| X            | 3       |     000100 |
-| Y            | 3       |     100100 |
-| Z            | 3       |     100000 |
-| X            | 4       |     000101 |
-| Y            | 4       |     101101 |
-| Z            | 4       |     101000 |
-| X            | 5       |     000110 |
-| Y            | 5       |     110110 |
-| Z            | 5       |     110000 |
-| X            | 6       |     000111 |
-| Y            | 6       |     111111 |
-| Z            | 6       |     111000 |
+| State \|x1x2x3\> | Pair (s1,s2,s3) | Vol t | Inverse (t^s2,t^s3,t^s1) | Complement |
+| :--- | :---: | :---: | :---: | :--- |
+| \|000\> | 000 | 0 | 000 | \|111\> |
+| \|001\> | 011 | 1 | 001 | \|110\> |
+| \|010\> | 110 | 1 | 010 | \|101\> |
+| \|011\> | 101 | 0 | 011 | \|100\> |
+| \|100\> | 101 | 1 | 100 | \|011\> |
+| \|101\> | 110 | 0 | 101 | \|010\> |
+| \|110\> | 011 | 0 | 110 | \|001\> |
+| \|111\> | 000 | 1 | 111 | \|000\> |
+
+Diagonal Triad Channel Detection Table
+
+| Operator | Edge | Delta (S1,S2,S3,V) | Detected |
+| :--- | :---: | :---: | :--- |
+| III (None) | - | 0000 | No |
+| XII | e1 | 1011 | Yes |
+| YII | e1 | 1011 | Yes |
+| ZII | e1 | 0000 | No (commutes) |
+| IXI | e2 | 1101 | Yes |
+| IYI | e2 | 1101 | Yes |
+| IZI | e2 | 0000 | No (commutes) |
+| IIX | e3 | 0111 | Yes |
+| IIY | e3 | 0111 | Yes |
+| IIZ | e3 | 0000 | No (commutes) |
 
 **Conclusion:**
-The tables confirm that each single-qubit error generates a unique syndrome signature. No two single-qubit errors map to the same syndrome string (e.g., in 5-qubit code, X on Q0 is `0001`, Z on Q0 is `1010`). This injectivity verifies the capability of the stabilizer formalism to identify and distinguish local errors, supporting the physical interpretation of syndromes as diagnostic data. This capability allows the system to localize faults precisely without collapsing the global wavefunction.
+The first table verifies all claims of **Syndrome Classification for Triplets** <Ref id="3.5.5.1" label="§3.5.5.1" /> exhaustively: every pair syndrome satisfies even binary parity, complementary occupancy strings share identical pair syndromes, and adjoining the volume bit $t$ yields an exact $\mathbb{F}_2$ bijection onto all 8 triad states. The second table confirms that single-edge occupancy flips ($X_1, X_2, X_3$) map to three distinct non-zero syndrome deltas (`1011`, `1101`, `0111`), uniquely localizing edge insertions and deletions, while diagonal phase operators ($Z_1, Z_2, Z_3$) commute with all checks (`0000`), reflecting the purely diagonal occupancy scope of Chapter 3's readout algebra.
 
 **In Plain English:**  
 Section 3.5.5.2 formalizes the properties of the QBD calculation regarding qubit syndrome table.
@@ -7458,7 +7439,7 @@ end QBD.Ch03
 The machine-checked proofs confirm that pairwise triplet syndromes have even weight, exhibit exact complement degeneracy, and uniquely recover the triplet occupancy state once combined with total volume parity. Full quantum error-correction threshold theorems remain outside this local diagnostic module. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the syndrome claims of **Syndrome Classification for Triplets** <Ref id="3.5.5" label="§3.5.5" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 3.5.5.5.
+Section 3.5.5.4 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -7639,7 +7620,7 @@ end QBD.Ch03
 The machine-checked proofs confirm pairwise projector commutativity, Pauli-Z involutivity, commutativity with pair-product operators, the pure-Z Pauli action homomorphism, and syndrome linearity. Complex Hilbert-space operator norms are verified separately in the companion Mathlib assembly. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the commutativity claims of **Stabilizer Commutativity** <Ref id="3.5.6" label="§3.5.6" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 3.5.6.2.
+Section 3.5.6.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -7728,14 +7709,14 @@ Section 3.5.7.1 formalizes the properties of the QBD proof regarding codespace n
 
 ### 3.5.7.2 Type-Theoretic Validation via Lean 4 Core {#3.5.7.2}
 
-:::note[**Lean 4 Encoding of Codespace Non-Triviality via Empty-Vacuum Witness**]
+:::note[**Lean 4 Encoding of Codespace Non-Triviality via Locality-Compliant Vacuum Topology Witness**]
 :::
 
 Type-theoretic certification of the codespace non-triviality established in **Codespace Non-Triviality** <Ref id="3.5.7" label="§3.5.7" /> proceeds via the following verification strategy:
 
-1.  **Model:** Valid off-diagonal configurations, the empty-edge vacuum witness, diagonal constraint projectors, and binary Pauli syndrome generators represent codespace existence.
-2.  **Certified Claims:** The module certifies that every valid basis state is fixed by all hard projectors, that the empty vacuum configuration witnesses a nonempty valid codespace, and that generator states carry zero syndrome in **Codespace Non-Triviality** <Ref id="3.5.7.1" label="§3.5.7.1" />.
-3.  **Scope Boundary:** Non-triviality is witnessed combinatorially by the empty vacuum configuration. Physical energy spectra and ground-state gaps remain outside this algebraic check.
+1.  **Model:** Valid off-diagonal configurations, an arbitrary locality-compliant `VacuumTopology N` witness, diagonal constraint projectors, and binary Pauli syndrome generators represent codespace existence.
+2.  **Certified Claims:** The module certifies that every valid basis state is fixed by all hard projectors, that any locality-compliant `G : VacuumTopology N` witnesses a nonempty valid codespace, and that generator states carry zero syndrome in **Codespace Non-Triviality** <Ref id="3.5.7.1" label="§3.5.7.1" />.
+3.  **Scope Boundary:** Non-triviality is witnessed combinatorially by any locality-compliant `VacuumTopology N`. Physical energy spectra and ground-state gaps remain outside this algebraic check.
 
 ```lean
 import QBD.Ch03.L3_5_6_StabilizerCommutativity
@@ -7785,10 +7766,10 @@ end QBD.Ch03
 
 **Verification Summary:**
 
-The machine-checked proofs confirm that every valid occupancy basis state lies in the common fixed space, that the empty vacuum witnesses non-triviality of the codespace, and that stabilizer generators yield zero syndrome. Physical Hamiltonian spectra remain outside this algebraic module. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the non-triviality claims of **Codespace Non-Triviality** <Ref id="3.5.7" label="§3.5.7" />.
+The machine-checked proofs confirm that every valid occupancy basis state lies in the common fixed space, that any locality-compliant `VacuumTopology N` witnesses non-triviality of the codespace, and that stabilizer generators yield zero syndrome. Physical Hamiltonian spectra remain outside this algebraic module. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the non-triviality claims of **Codespace Non-Triviality** <Ref id="3.5.7" label="§3.5.7" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 3.5.7.3.
+Section 3.5.7.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -8252,4 +8233,6 @@ end QBDMathlib.Ch03
 The machine-checked proofs extend the discrete stabilizer isomorphism to finite-dimensional complex Hilbert space, certifying the complex linear isometry, Hermitian idempotent commuting projector laws, and exact equality with the common $+1$ eigenspace over $\mathbb{C}$. Dynamical error-correction thresholds remain outside this kinematic codespace module. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying the complex Hilbert-space claims of **Stabilizer Isomorphism** <Ref id="3.5.8" label="§3.5.8" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 3.5.8.4.
+Section 3.5.8.3 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
+
+---

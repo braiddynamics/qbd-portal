@@ -181,7 +181,7 @@ end QBD.Ch08
 The machine-checked proofs establish that every relation-preserving generator assignment descends to a multiplicative homomorphism on the $n$-strand Artin braid group matching every generator on its image. Faithfulness of concrete graph-level realizations remains outside this universal-property Core module. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the homomorphism claims of **Braid Group Isomorphism** <Ref id="8.1.2" label="§8.1.2" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 8.1.2.2.
+Section 8.1.2.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -304,7 +304,7 @@ end QBD.Ch08
 The machine-checked proofs confirm distant Artin commutativity, characterize the $n \ge 4$ threshold for disjoint generator pairs, and verify commutativity of independent single-coordinate updates. Spatially overlapping graph rewrites remain outside this disjoint-support Core module. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the locality claims of **Distant Commutativity** <Ref id="8.1.3" label="§8.1.3" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 8.1.3.2.
+Section 8.1.3.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -423,7 +423,7 @@ end QBD.Ch08
 The machine-checked proofs verify the cubic Yang-Baxter relation for adjacent Artin generators and its transport across any equivariant encoding intertwiner. Concrete complex unitary exchange matrices are verified in the companion Mathlib module. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the algebraic slide claims of **Yang-Baxter Relations** <Ref id="8.1.4" label="§8.1.4" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 8.1.4.2.
+Section 8.1.4.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -470,7 +470,7 @@ end QBDMathlib.Ch08
 The machine-checked proofs confirm that the concrete complex adjacent exchange matrices are unitary and satisfy the cubic Yang-Baxter matrix identity. Continuous spectral-parameter $R$-matrices remain outside this constant-exchange formalization. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying the unitary-matrix claims of **Yang-Baxter Relations** <Ref id="8.1.4" label="§8.1.4" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 8.1.4.3.
+Section 8.1.4.3 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -866,7 +866,7 @@ end QBD.Ch08
 The machine-checked proof assembles distant commutativity and cubic Yang-Baxter identities for arbitrary represented Artin generator assignments. Continuous matrix exponential flows and skew-Hermitian Lie generators are certified in the companion Mathlib assembly. The Lean 4 kernel accepts the closed proof term using only standard axioms, certifying the discrete algebraic relations of **Lie Algebra Generator** <Ref id="8.1.5" label="§8.1.5" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 8.1.5.1.
+Section 8.1.5.1 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -988,7 +988,7 @@ end QBDMathlib.Ch08
 The machine-checked proofs establish unique Hermitian factorization of skew-Hermitian matrices, unitary matrix exponential flows, and the finite-dimensional Stone correspondence for differentiable one-parameter unitary matrix groups. Infinite-dimensional strongly continuous groups and discrete logarithm branch choices remain outside this formal assembly. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying **Lie Algebra Generator** <Ref id="8.1.5" label="§8.1.5" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 8.1.5.2.
+Section 8.1.5.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -1178,7 +1178,7 @@ end QBDMathlib.Ch08
 The machine-checked proofs confirm that commuting adjacent exchange and diagonal generators produces every adjacent quadrature direction and closes the local $\mathfrak{su}(2)$ triple. Non-adjacent strand propagation is verified separately. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying the local bracket claims of **Quadrature Generation** <Ref id="8.2.3" label="§8.2.3" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 8.2.3.2.
+Section 8.2.3.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -1385,7 +1385,7 @@ end QBDMathlib.Ch08
 The machine-checked proofs establish the four three-index bracket identities and prove by finite interval induction that adjacent exchange and quadrature seeds generate every off-diagonal and diagonal direction across all pairs of strands. Disconnected coupling graphs remain outside this connected-chain module. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying the propagation claims of **Off-Diagonal Propagation** <Ref id="8.2.4" label="§8.2.4" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 8.2.4.2.
+Section 8.2.4.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -1624,7 +1624,7 @@ end QBDMathlib.Ch08
 The machine-checked proofs construct explicit real coordinate-reading functionals satisfying biorthogonality on the anchored basis and certify real linear independence for all finite dimensions $n$. Completeness and dimension counting are certified in the following module. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying the independence claims of **Basis Independence** <Ref id="8.2.5" label="§8.2.5" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 8.2.5.2.
+Section 8.2.5.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -1882,7 +1882,7 @@ end QBDMathlib.Ch08
 The machine-checked proofs establish explicit real basis reconstruction for every traceless skew-Hermitian matrix and certify that the real dimension of $\mathfrak{su}(n)$ is exactly $n^2 - 1$. Infinite-dimensional Lie algebras remain outside this finite-matrix module. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying the completeness claims of **Basis Completeness** <Ref id="8.2.6" label="§8.2.6" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 8.2.6.2.
+Section 8.2.6.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -2069,7 +2069,7 @@ end QBDMathlib.Ch08
 The machine-checked proofs bound the nested commutator depth of every off-diagonal direction by strand separation and prove that every anchored basis element of $\mathfrak{su}(n)$ is attained at commutator depth at most $n$. Discrete Trotter-Suzuki compilation error remains outside this algebraic depth module. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying the depth claims of **Bounded Commutator Depth** <Ref id="8.2.7" label="§8.2.7" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 8.2.7.2.
+Section 8.2.7.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -2568,7 +2568,7 @@ end QBDMathlib.Ch08
 The machine-checked proofs establish unitary conjugation of the swap-only closure to $\mathfrak{so}(n)$, verify its exact dimension $n(n - 1)/2$, and certify strict proper containment inside $\mathfrak{su}(n)$ for all $n \ge 2$. Dynamical phase-control implementation remains outside this Lie-subalgebra module. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying the obstruction claims of **Swap-Only Closure** <Ref id="8.2.8" label="§8.2.8" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 8.2.8.3.
+Section 8.2.8.3 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -2846,7 +2846,7 @@ end QBDMathlib.Ch08
 The machine-checked proofs assemble quadrature generation, off-diagonal propagation, explicit basis independence and completeness, bounded depth at most $n$, and exact dimensions $3$, $8$, and $24$ for $n = 2, 3, 5$. Mapping matrix generators to concrete graph rewrites remains outside this formal assembly. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying **Adjacent Generator Closure** <Ref id="8.2.9" label="§8.2.9" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 8.2.9.2.
+Section 8.2.9.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -3020,7 +3020,7 @@ end QBDMathlib.Ch08
 The machine-checked proofs verify Hermiticity and tracelessness for all eight raw and normalized three-ribbon Gell-Mann basis matrices, confirming that their skew-Hermitian multiples lie in $\mathfrak{su}(3)$. Physical color-label identification remains outside this matrix-verification module. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying the basis claims of **Basis Verification** <Ref id="8.3.3" label="§8.3.3" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 8.3.3.2.
+Section 8.3.3.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -3162,7 +3162,7 @@ end QBDMathlib.Ch08
 The machine-checked proofs confirm that adjacent three-strand generators produce all off-diagonal directions and all eight skew-Hermitian tripartite Gell-Mann basis elements via iterated commutators. Dynamical scattering cross sections remain outside this algebraic module. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying the generation claims of **Commutator Generation** <Ref id="8.3.4" label="§8.3.4" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 8.3.4.2.
+Section 8.3.4.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -3378,7 +3378,7 @@ end QBDMathlib.Ch08
 The machine-checked proof specializes the adjacent-generator closure theorem to $n = 3$, certifying exact equality with $\mathfrak{su}(3)$ and real dimension $8$. Renormalization-group running of the strong coupling remains outside this Lie-algebraic certificate. The Lean 4 and Mathlib kernel accepts the closed proof term using only standard axioms, certifying the closure claim of **Algebraic Closure** <Ref id="8.3.5" label="§8.3.5" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 8.3.5.3.
+Section 8.3.5.3 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -3596,7 +3596,7 @@ end QBDMathlib.Ch08
 The machine-checked proofs establish linear flux-tube energy scaling, additive transport phases, geodesic lower bounds on walk potential, and unbounded potential growth with separation. Quark-antiquark string breaking at high energy remains outside this pure-flux model. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying the confinement claims of **Flux Tube Confinement** <Ref id="8.3.6" label="§8.3.6" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 8.3.6.3.
+Section 8.3.6.3 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -3753,7 +3753,7 @@ end QBDMathlib.Ch08
 The machine-checked proofs assemble Gell-Mann basis verification, eight-dimensional $\mathfrak{su}(3)$ closure, and geodesic linear flux-tube confinement into a unified color-symmetry certificate. Physical QCD color identification and non-perturbative hadron spectroscopy remain outside this formal assembly. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying **Color Symmetry Emergence** <Ref id="8.3.7" label="§8.3.7" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 8.3.7.1.
+Section 8.3.7.1 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -3930,7 +3930,7 @@ end QBD.Ch08
 The machine-checked proofs confirm invariance of the chiral sign under order-preserving timestamp maps, left-handedness of strictly monotone causal two-paths, and conservation of writhe handedness along protected task words. Unprotected tunneling transitions remain outside this protected-word Core module. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the stability claims of **Chiral Stability** <Ref id="8.4.3" label="§8.4.3" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 8.4.3.2.
+Section 8.4.3.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -4109,7 +4109,7 @@ end QBDMathlib.Ch08
 The machine-checked proofs verify the cyclic skew-Hermitian Pauli commutator relations and specialize adjacent-generator closure to $n = 2$, certifying exact equality with $\mathfrak{su}(2)$ and real dimension $3$. Chiral left-handed restriction is verified separately. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying the weak-algebra claims of **Weak Algebra Emergence** <Ref id="8.4.4" label="§8.4.4" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 8.4.4.2.
+Section 8.4.4.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -4297,7 +4297,7 @@ end QBDMathlib.Ch08
 The machine-checked proofs certify chiral projector orthogonality, left-block $\mathfrak{su}(2) \subset \mathfrak{su}(4)$ embedding with exact right-handed annihilation and flow invariance, and exponential vanishing of right-handed survival probability. Sterile right-handed sectors remain outside this chiral-projection module. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying the rejection claims of **Right-Handed Rejection** <Ref id="8.4.5" label="§8.4.5" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 8.4.5.2.
+Section 8.4.5.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -4415,7 +4415,7 @@ end QBD.Ch08
 The machine-checked proofs confirm exact sign reversal of both timestamp chirality and total braid writhe under mirroring. Complex matrix parity conjugation on chiral projectors is verified in the companion Mathlib module. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the mirror-reversal claims of **Topological Parity Violation** <Ref id="8.4.6" label="§8.4.6" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 8.4.6.2.
+Section 8.4.6.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -4462,7 +4462,7 @@ end QBDMathlib.Ch08
 The machine-checked proofs confirm that the parity operator swaps left and right chiral projectors by conjugation and fails to commute with a purely left-handed coupling. Combined CP-violation phases remain outside this parity-conjugation module. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying the operator parity-violation claims of **Topological Parity Violation** <Ref id="8.4.6" label="§8.4.6" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 8.4.6.3.
+Section 8.4.6.3 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -4581,7 +4581,7 @@ end QBD.Ch08
 The machine-checked proofs confirm that a locally mirrored proposal is rejected whenever the fixed causal background supplies a distinct alternative short path, while full orientation reversal preserves legality. Cosmological initial-condition selection remains outside this discrete Core module. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the PUC asymmetry claims of **Mirror PUC Violation** <Ref id="8.4.7" label="§8.4.7" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 8.4.7.2.
+Section 8.4.7.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -4708,7 +4708,7 @@ end QBDMathlib.Ch08
 The machine-checked proof synthesizes monotone chiral stability, three-dimensional $\mathfrak{su}(2)$ emergence, left-chiral projection and parity non-invariance, and fixed-background mirror PUC rejection. Weak-decay kinetics and electroweak mixing are treated in subsequent sections. The Lean 4 and Mathlib kernel accepts the closed proof term using only standard axioms, certifying **Chiral Symmetry and Parity Violation** <Ref id="8.4.8" label="§8.4.8" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 8.4.8.1.
+Section 8.4.8.1 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -4834,7 +4834,7 @@ end QBDMathlib.Ch08
 The machine-checked proof establishes the sharp upper bound $1/k$ on the computational friction ratio, characterizing strict inequality by $\mu \rho > 0$ and equality at zero friction or density. Lattice estimation of $\mu$ remains outside this algebraic module. The Lean 4 and Mathlib kernel accepts the closed proof term using only standard axioms, certifying the friction-ratio claim of **Computational Friction Ratio** <Ref id="8.5.2" label="§8.5.2" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 8.5.2.2.
+Section 8.5.2.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -4947,7 +4947,7 @@ end QBDMathlib.Ch08
 The machine-checked proofs verify factorization of squared transition amplitudes and exact cancellation of common nonzero amplitudes in the weak-to-hypercharge probability ratio. Higher-order radiative corrections remain outside this tree-level module. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying the correspondence claims of **Coupling-Probability Correspondence** <Ref id="8.5.3" label="§8.5.3" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 8.5.3.2.
+Section 8.5.3.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -5148,7 +5148,7 @@ end QBDMathlib.Ch08
 The machine-checked proofs confirm central commutativity of scalar hypercharge, trivial intersection of $\mathfrak{su}(2)$ and $\mathfrak{u}(1)$, and unique direct-sum decomposition of $\mathfrak{u}(2)$. Mapping these factors to concrete graph closures remains outside this Lie-algebraic module. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying the decomposition claims of **Topological Complexity Identification** <Ref id="8.5.4" label="§8.5.4" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 8.5.4.2.
+Section 8.5.4.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -5356,7 +5356,7 @@ end QBDMathlib.Ch08
 The machine-checked proofs establish the sharp electroweak mixing bound $\sin^2\theta_W \le 1/(1+k)$ with strict inequality precisely when $\mu \rho > 0$, alongside matched-channel amplitude cancellation and $\mathfrak{u}(2)$ direct-sum structure. Scale-dependent running of the Weinberg angle remains outside this formal assembly. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying **Topological Weinberg Angle** <Ref id="8.5.5" label="§8.5.5" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 8.5.5.1.
+Section 8.5.5.1 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -5536,7 +5536,7 @@ end QBDMathlib.Ch08
 The machine-checked proofs derive the exact closed-form coherent weak-doublet exponential, confirm the off-diagonal transition probability $\sin^2(gt/2)$, and certify its fourth-order small-angle bound. Environmental decoherence effects remain outside this coherent-step module. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying the coupling-identity claims of **Probabilistic Coupling Identity** <Ref id="8.6.2" label="§8.6.2" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 8.6.2.2.
+Section 8.6.2.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -5681,7 +5681,7 @@ end QBDMathlib.Ch08
 The machine-checked proofs confirm exact canonical trace orthogonality $\operatorname{Tr}(T_a T_b) = \frac{1}{2}\delta_{ab}$ across both the three $\mathfrak{su}(2)$ weak generators and the eight $\mathfrak{su}(3)$ color generators. Higher-dimensional representations remain outside this fundamental-representation module. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying the normalization claims of **Trace Normalization** <Ref id="8.6.3" label="§8.6.3" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 8.6.3.2.
+Section 8.6.3.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -5819,7 +5819,7 @@ end QBDMathlib.Ch08
 The machine-checked proofs verify spherical $4\pi$ and $2\pi^2$ normalizations, normalized Haar translation invariance, and the strict numerical bracket $0.85076 < V_{\mathrm{top}} < 0.85077$ for the independent topological volume factor. Identifying the abstract Haar measure with discrete graph dynamics remains outside this geometric module. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying the normalization claims of **Geometric Normalization** <Ref id="8.6.4" label="§8.6.4" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 8.6.4.2.
+Section 8.6.4.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -5954,7 +5954,7 @@ end QBDMathlib.Ch08
 The machine-checked proofs derive $\ln 2$ from uniform binary Shannon entropy, equate the entropic dimensionality factor to $\frac{1}{4}\ln 2$, and certify its tight numerical bracket. The derivation of four macroscopic spacetime dimensions remains outside this entropic-weight module. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying the dimensionality claims of **Entropic Dimensionality** <Ref id="8.6.5" label="§8.6.5" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 8.6.5.2.
+Section 8.6.5.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -6190,7 +6190,7 @@ end QBDMathlib.Ch08
 The machine-checked proofs derive the seven-channel multiplier $2^3 - 1 = 7$ directly from the certified real dimension of $\mathfrak{su}(2)$ and confirm that summing uniform channel weights yields $7 \cdot p$. Non-uniform channel weightings remain outside this combinatorial module. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying the multiplier claims of **Local State Space Multiplier** <Ref id="8.6.6" label="§8.6.6" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 8.6.6.3.
+Section 8.6.6.3 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -6394,7 +6394,7 @@ Type-theoretic certification of the formal assembly deriving the emergent weak g
 
 1.  **Model:** The assembly module imports the certified coupling-identity, trace-normalization, $4\pi$ spherical-normalization, entropic-dimensionality, and seven-channel modules together with the Chapter 5 equilibrium density bracket $0.03706 < \rho^* < 0.03707$.
 2.  **Certified Claims:** The module certifies the closed-form emergent gauge coupling formula, pairs it with canonically normalized $\mathfrak{su}(2)$ generators and coherent weak-flip probabilities, and proves the strict numerical bracket $0.7515 < g(\rho^*) < 0.7518$ at every density in the Chapter 5 continuum equilibrium interval $0.03706 < \rho^* < 0.03707$ in **Emergent Gauge Coupling** <Ref id="8.6.7" label="§8.6.7" />.
-3.  **Scope Boundary:** The certified numerical bracket uses the $4\pi$ spherical normalization and the Chapter 5 continuum equilibrium interval; the separate topological volume factor is bounded independently in **Geometric Normalization** <Ref id="8.6.4.2" label="§8.6.4.2" />. Loop-level renormalization-group running to the $Z$-boson mass scale remains outside this bare-coupling assembly.
+3.  **Scope Boundary:** The certified numerical bracket uses the $4\pi$ spherical normalization and the Chapter 5 continuum equilibrium interval; the separate topological volume factor is bounded independently in **Validation via Lean 4 and Mathlib** <Ref id="8.6.4.2" label="§8.6.4.2" />. Loop-level renormalization-group running to the $Z$-boson mass scale remains outside this bare-coupling assembly.
 
 ```lean
 import QBDMathlib.Ch05.T5_4_2_VacuumStability
@@ -6470,7 +6470,7 @@ end QBDMathlib.Ch08
 The machine-checked proofs assemble the probabilistic coupling identity, canonical $\mathfrak{su}(2)$ trace normalization, $4\pi$ spherical factor, entropic weight, and seven-channel count to certify $0.7515 < g(\rho^*) < 0.7518$ across the continuum equilibrium bracket $0.03706 < \rho^* < 0.03707$. Renormalization-group running to experimental collider scales remains outside this formal assembly. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying **Emergent Gauge Coupling** <Ref id="8.6.7" label="§8.6.7" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 8.6.7.2.
+Section 8.6.7.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -6671,7 +6671,7 @@ end QBDMathlib.Ch08
 The machine-checked proofs diagonalize the symmetric $2 \times 2$ neutral mass-squared matrix explicitly, exhibiting the orthogonal massless photon and massive $Z$-boson eigenvectors and deriving $M_W / M_Z = \cos\theta_W$ directly from the eigenvalues. Radiative loop corrections remain outside this tree-level matrix module. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying the boson-mass claims of **Boson Mass Prediction** <Ref id="8.7.3" label="§8.7.3" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 8.7.3.2.
+Section 8.7.3.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -6825,7 +6825,7 @@ end QBDMathlib.Ch08
 The machine-checked proofs confirm square-root density scaling, strict monotonicity, exact differentiation, and constant logarithmic density elasticity $1/2$ for the geometric reservoir functional. Empirical energy-scale calibration remains outside this analytic scaling module. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying the VEV-scaling claims of **Dimensionful VEV Scaling** <Ref id="8.7.4" label="§8.7.4" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 8.7.4.2.
+Section 8.7.4.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -7064,7 +7064,7 @@ end QBDMathlib.Ch08
 The machine-checked proofs verify the Yukawa factorization identity, strict monotonicity in registered quanta count, and double scale invariance of dimensionless Yukawa ratios under mass and reservoir rescaling. Off-diagonal flavor mixing remains outside this diagonal-coupling module. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying the Yukawa claims of **Topological Yukawa Identity** <Ref id="8.7.5" label="§8.7.5" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 8.7.5.3.
+Section 8.7.5.3 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -7319,7 +7319,7 @@ end QBDMathlib.Ch08
 The machine-checked proofs certify implicit equilibrium-root differentiation, non-vanishing of the equilibrium Jacobian for $\rho \ge 0$, logarithmic mass sensitivities, and first-order relative quadrature propagation for $W$-boson and VEV scales. Nonlinear covariance-matrix uncertainty propagation remains outside this first-order module. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying the sensitivity claims of **Sensitivity and Error Propagation** <Ref id="8.7.6" label="§8.7.6" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 8.7.6.2.
+Section 8.7.6.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -7528,4 +7528,6 @@ end QBDMathlib.Ch08
 The machine-checked proofs assemble tree-level electroweak boson mass eigenvalues with $M_W / M_Z = \cos\theta_W$, square-root VEV scaling, scale-invariant Yukawa ratios, and first-order neutral-mass response bounds. Empirical scale calibration and radiative loop corrections remain outside this formal assembly. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying **Emergent Mass Generation** <Ref id="8.7.7" label="§8.7.7" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 8.7.7.1.
+Section 8.7.7.1 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
+
+---

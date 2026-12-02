@@ -436,7 +436,7 @@ end QBD.Ch11
 The Lean 4 Core kernel verifies by exact finite summation that empty-sector fallback preserves every sector weight and forces total mass to equal one identically. Both the general normalized parameter family and the symmetric triality measure are certified non-negative and normalized at every vertex. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Measure Validity** <Ref id="11.2.4" label="§11.2.4" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 11.2.4.3.
+Section 11.2.4.3 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -753,7 +753,7 @@ end QBDMathlib.Ch11
 The Lean 4 kernel with Mathlib certifies the sharp upper bound $\ln 3$ on the three-sector Shannon entropy and proves that the uniform point $\alpha = \beta = 1/3$ is its unique maximizer. All real-logarithm inequalities are verified symbolically without numerical approximation. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Entropy Maximization** <Ref id="11.2.5" label="§11.2.5" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 11.2.5.3.
+Section 11.2.5.3 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -1076,7 +1076,7 @@ end QBD.Ch11
 The Lean 4 Core kernel verifies all metric axioms for the undirected shortest-path distance and proves that adjacent lazy-measure supports lie within diameter three. It also exhibits an explicit directed edge with no backward directed path, certifying why symmetrization is required for a finite ground metric. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Metric Necessity** <Ref id="11.2.6" label="§11.2.6" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 11.2.6.3.
+Section 11.2.6.3 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -1449,7 +1449,7 @@ end QBD.Ch11
 The Lean 4 Core kernel certifies that the labeled future sector uniquely identifies every directed edge while full edge reversal leaves the combined lazy measure and undirected metric strictly invariant. The explicit three-vertex chain calculation further confirms boundary-versus-interior weight asymmetry. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Compensation by Causal Measures** <Ref id="11.2.7" label="§11.2.7" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 11.2.7.3.
+Section 11.2.7.3 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -1762,7 +1762,7 @@ end QBDMathlib.Ch11
 The Lean 4 kernel with Mathlib verifies the shell-sphere identity, the exact $48C/r$ volume-doubling error bound, Betti-duality Euler cancellation, and an explicit radial homeomorphism from a compact simplicial fan to $S^3$. The good-cover nerve theorem bridging arbitrary discrete graph balls to the simplicial fan remains outside the mechanized scope. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Combinatorial Reifenberg Flatness** <Ref id="11.2.8" label="§11.2.8" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 11.2.8.2.
+Section 11.2.8.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -1886,7 +1886,7 @@ end QBDMathlib.Ch11
 The Lean 4 kernel with Mathlib assembles the Core metric and measure properties with Kantorovich duality to certify that every directed edge has unit length, finite transport cost bounded between zero and three, and causal Ollivier-Ricci curvature bounded in $[-2, 1]$. All coupling and duality obligations discharge cleanly. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Causal Geometry Construction** <Ref id="11.2.3" label="§11.2.3" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 11.2.9.1.
+Section 11.2.9.1 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -2363,7 +2363,7 @@ end QBDMathlib.Ch11
 The Lean 4 kernel with Mathlib verifies exact mass redistribution on the source past sector, target future sector, and fresh vertex after triangular nucleation. It also certifies that exactly one new directed triangle is created while every pre-existing shortest-path distance remains strictly unchanged. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Measure Dilution (Phase 1)** <Ref id="11.3.3" label="§11.3.3" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 11.3.3.2.
+Section 11.3.3.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -2566,7 +2566,7 @@ end QBDMathlib.Ch11
 The Lean 4 kernel with Mathlib formalizes diagonal mass cancellation and residual coupling assembly, proving that stationary mass at the newly nucleated shared neighbor incurs zero transport cost. Combined with weak duality, any matching $1$-Lipschitz potential certifies exact optimality of the residual transport plan. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Transport Feasibility (Phase 2)** <Ref id="11.3.4" label="§11.3.4" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 11.3.4.2.
+Section 11.3.4.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -2839,7 +2839,7 @@ end QBDMathlib.Ch11
 The Lean 4 kernel with Mathlib pairs explicit primal transport plans with matching $1$-Lipschitz potentials on the five-site double-star metric to certify the closed-form Wasserstein distance. Taking the difference before and after nucleation yields the exact positive cost-contraction identity. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Cost Contraction (Phase 3)** <Ref id="11.3.5" label="§11.3.5" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 11.3.5.2.
+Section 11.3.5.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -3421,7 +3421,7 @@ end QBDMathlib.Ch11
 The Lean 4 kernel with Mathlib verifies the exact curvature contributions of the two new edges and all adjacent leaf edges, proving that the net discrete Einstein-Hilbert action increment exceeds $2/3$ for every $(p, q)$. Measure-theoretic integration further certifies that the strict $2/3$ lower bound persists over arbitrary probability ensembles. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Action-Complexity Proportionality** <Ref id="11.3.6" label="§11.3.6" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 11.3.6.3.
+Section 11.3.6.3 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -3703,4 +3703,6 @@ end QBDMathlib.Ch11
 The Lean 4 kernel with Mathlib discharges every distance, measure, coupling, and edge-summation obligation end-to-end for the concrete oriented double-star family across all $p, q \in \mathbb{N}$, including empty leaf sectors. Both strict central-edge curvature monotonicity and the strict $\Delta S > 2/3$ action increment are certified unconditionally. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Curvature Monotonicity** <Ref id="11.3.2" label="§11.3.2" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 11.3.7.1.
+Section 11.3.7.1 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
+
+---

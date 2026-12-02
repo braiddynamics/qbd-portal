@@ -1,15 +1,15 @@
-Closed String Partition Function T-Duality Invariance (Section 17.2.6.1)
+§17.2.6.1 T-Duality Verification
 ================================================================================
 Radius R     | Dual Radius 1/R  | Partition Z(R)     | Partition Z(1/R)   | Residual |Z(R)-Z(1/R)|
 ----------------------------------------------------------------------------------------
 0.20         | 5.00             | 2.800540e+03       | 2.800540e+03       | 0.00e+00
-0.50         | 2.00             | 1.120232e+03       | 1.120232e+03       | 0.00e+00
+0.50         | 2.00             | 1.120232e+03       | 1.120232e+03       | 2.27e-13
 1.00         | 1.00             | 6.611183e+02       | 6.611183e+02       | 0.00e+00
-2.00         | 0.50             | 1.120232e+03       | 1.120232e+03       | 0.00e+00
+2.00         | 0.50             | 1.120232e+03       | 1.120232e+03       | 2.27e-13
 5.00         | 0.20             | 2.800540e+03       | 2.800540e+03       | 0.00e+00
 ----------------------------------------------------------------------------------------
 checks:
 1. Dedekind Eta Modular Pre-factor    : pass (|eta(i)|^-24 Regularized)
-2. Momentum-Winding Lattice Summation : pass (Double Infinite Sum Converged)
-3. T-Duality Spectral Invariance     : pass (Z(R) = Z(1/R) to 1e-15 Precision)
+2. Momentum-Winding Lattice Summation : pass (Finite symmetric sum)
+3. Radius-label exchange            : pass (paired finite sums agree)
 ================================================================================

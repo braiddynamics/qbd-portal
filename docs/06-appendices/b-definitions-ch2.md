@@ -208,7 +208,7 @@ end QBD.Ch02
 The machine-checked proofs confirm that any self-loop forms a one-edge directed cycle incompatible with acyclicity, and that strict asymmetry is equivalent to irreflexivity combined with antisymmetry. Dynamical stability and physical inertia interpretations remain outside this relational module. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the logical claims of **Pathology of Self-Loops** <Ref id="2.2.2" label="§2.2.2" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the discrete claims formalized in Section 2.2.2.4.
+Section 2.2.2.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -342,7 +342,7 @@ end QBD.Ch02
 The machine-checked proofs establish that every simple directed path avoids self-loops, so pruning all diagonal loops preserves both simple-path membership and finite selected path counts exactly. Normalized path-law Shannon entropy invariance for self-loop excision is certified separately in the companion Mathlib validation. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the counting claims of **Thermodynamic Nullity** <Ref id="2.2.3" label="§2.2.3" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 2.2.3.2.
+Section 2.2.3.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -448,7 +448,7 @@ end QBDMathlib.Ch02
 The machine-checked proofs establish that self-loop excision preserves the exact finite set of selected simple paths, any normalized path law, its nonnegative real Shannon entropy in bits, and the exact $\log_2 |S|$ uniform entropy formula. Infinite-volume continuum thermodynamics remains outside this finite-catalog formalization. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying the entropy-invariance claims of **Thermodynamic Nullity** <Ref id="2.2.3" label="§2.2.3" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 2.2.3.3.
+Section 2.2.3.3 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -773,7 +773,7 @@ end QBD.Ch02
 The machine-checked proofs establish that irreflexivity excludes length-one cycles, asymmetry excludes length-two cycles, every simple directed cycle has length at least three, and a concrete three-vertex triangle attains this lower bound. Continuum area interpretations remain outside this combinatorial formalization. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the minimal-cycle claims of **Geometric Quantum** <Ref id="2.3.3" label="§2.3.3" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the discrete claims formalized in Section 2.3.3.4.
+Section 2.3.3.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -1048,7 +1048,7 @@ end QBD.Ch02
 The machine-checked proofs establish equivalence between candidate-relative unique two-path support and singleton short-path cardinality, uniquely identify the mediating vertex, and certify that geometric chord closure produces a unique directed triangle. Global topology and dynamical selection probabilities remain outside this local formalization. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the logical claims of **Principle of Unique Causality (PUC)** <Ref id="2.3.4" label="§2.3.4" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 2.3.4.2.
+Section 2.3.4.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -1223,7 +1223,7 @@ end QBD.Ch02
 The machine-checked proof confirms that reducing maximal cycle length or holding it constant while reducing maximal-cycle multiplicity strictly lowers the lexicographic potential pair. Concrete graph rewrite mechanics remain outside this abstract order module. The Lean 4 kernel accepts the closed proof term using only standard axioms, certifying the descent criterion of **Lexicographic Potential** <Ref id="2.3.5" label="§2.3.5" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the discrete claims formalized in Section 2.3.5.3.
+Section 2.3.5.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -1345,7 +1345,7 @@ end QBD.Ch02
 The machine-checked proofs establish well-foundedness of the strict lexicographic order on natural-number pairs and directly rule out any infinite sequence of graphs with strictly descending lexicographic potential. Concrete cycle-pruning transitions realizing per-step descent are certified in the decomposition section. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the termination claims of **Well-Foundedness** <Ref id="2.3.6" label="§2.3.6" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 2.3.6.2.
+Section 2.3.6.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -1432,7 +1432,7 @@ end QBD.Ch02
 The machine-checked proofs combine minimal simple-cycle length, candidate-relative unique two-path support, unique triangle closure, lexicographic descent admissibility, and exclusion of infinite graph-potential descent. General multi-step cycle reduction is certified in the subsequent decomposition section. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the logical synthesis of **Geometric Constructibility** <Ref id="2.3.7" label="§2.3.7" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 2.3.7.1.
+Section 2.3.7.1 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -1750,7 +1750,7 @@ end QBD.Ch02
 The machine-checked proofs confirm that frozen-snapshot candidate evaluation produces a unique merged graph with order-independent adjacency and creation heights, that reciprocal cancellation enforces asymmetry across concurrent proposals, and that sequential evaluation can depend on order at a shared vertex. Dynamical selection probabilities remain outside this kinematic formalization. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the confluence claims of **Confluence of the Constructor** <Ref id="2.4.2" label="§2.4.2" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 2.4.2.2.
+Section 2.4.2.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -2100,7 +2100,7 @@ end QBD.Ch02
 The machine-checked proofs establish that any chord splits a simple cycle into a strictly shorter cycle, that every shortest cycle in a general graph is chordless, and that isolated cycles of length five or more yield asymmetric perimeter chords. Dynamical proposal weighting remains outside this combinatorial module. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the structural claims of **Chordlessness of Maximal Cycles** <Ref id="2.4.3" label="§2.4.3" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 2.4.3.2.
+Section 2.4.3.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -2453,7 +2453,7 @@ end QBD.Ch02
 The machine-checked proofs confirm that deleting an edge belonging to a maximal simple cycle strictly decreases the lexicographic cycle potential, ensuring finite termination and prefix completion to a state free of cycles above the target length. Concurrent chord accretion is treated separately from pure deletion. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the reduction claims of **Reduction via Deletion** <Ref id="2.4.4" label="§2.4.4" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the discrete claims formalized in Section 2.4.4.3.
+Section 2.4.4.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -2638,7 +2638,7 @@ end QBD.Ch02
 The machine-checked proofs establish the finite chord addition budget and verify exact potential bounds and finite termination for the isolated-cycle parallel update benchmark. Unrestricted concurrent merges on general ambient graphs remain outside this benchmark certificate. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the update claims of **Decrease in Parallel Updates** <Ref id="2.4.5" label="§2.4.5" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the discrete claims formalized in Section 2.4.5.3.
+Section 2.4.5.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -2647,7 +2647,7 @@ Machine-checked Lean 4 proofs certify the discrete claims formalized in Section 
 :::info[**Sequential Constructor Diamond via Order Independence of Two Overlapping Sequential Additions**]
 :::
 
-Let the four endpoints $v,w,u,x$ be distinct with $(v,x)\notin E$, both paths $v\to w\to u$ and $w\to u\to x$ pass PUC and the bounded reverse-witness guard, and the chord heights dominate old outgoing heights at their respective targets. Then both candidate admissions are preserved in either sequential order and the final active timestamped graph is the same.
+Let the four endpoints $v,w,u,x$ be distinct, both paths $v\to w\to u$ and $w\to u\to x$ pass PUC and the bounded reverse-witness guard, and the chord heights dominate old outgoing heights at their respective targets. Then both candidate admissions are preserved in either sequential order and the final active timestamped graph is the same.
 
 **In Plain English:**  
 Section 2.4.6 formalizes the properties of the QBD lemma regarding sequential constructor diamond.
@@ -2856,7 +2856,7 @@ private theorem admission_after_insert [DecidableEq V] (G : RelTimestampedGraph 
 /-- Inserting either candidate preserves the other's PUC, both endpoint exclusions,
 incoming heights, and bounded guard. The two completed orders have the same union and heights. -/
 theorem sequential_constructor_diamond [DecidableEq V] (G : RelTimestampedGraph V)
-    (v w u x : V) (distinct : FourDistinct v w u x) (_noCross : ¬ G.edges (v, x))
+    (v w u x : V) (distinct : FourDistinct v w u x)
     (cutoff h₁ h₂ : Nat)
     (first : AdmissibleChord G cutoff v w u h₁)
     (second : AdmissibleChord G cutoff w u x h₂)
@@ -2908,7 +2908,7 @@ end QBD.Ch02
 The machine-checked proofs confirm that non-interfering sequential chord insertions commute on both active adjacency and assigned creation heights while preserving strictly increasing edge paths. Interfering proposals that share incidence endpoints remain outside the diamond hypothesis. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the commutation claims of **Sequential Constructor Diamond** <Ref id="2.4.6" label="§2.4.6" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the discrete claims formalized in Section 2.4.6.3.
+Section 2.4.6.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -3057,7 +3057,7 @@ end QBD.Ch02
 The machine-checked proofs assemble frozen confluence, shortest-cycle chordlessness, strict deletion descent, general finite-graph cycle pruning preserving Axiom 1, parallel benchmark termination, sequential commutation, and unguarded four-cycle reciprocity. Unrestricted concurrent merges without reciprocal cancellation remain outside the guarded hypotheses. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the assembled claims of **General Cycle Decomposition** <Ref id="2.4.7" label="§2.4.7" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 2.4.7.1.
+Section 2.4.7.1 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -3242,7 +3242,7 @@ print(df.to_markdown(index=False))
 |                 12 |        12 |         3 |            15 |
 
 **Conclusion:**
-The tabulated data establishes a linear correlation between the initial cycle length $k$ and the addition count ($Ops_{add} = k$). The deletion count stabilizes at a constant value ($Ops_{del} = 3$) for all topologies with $k \ge 7$. This finite scaling confirms that the algorithmic reduction complexity is proportional to the defect size $O(k)$, validating the termination logic of the proof.
+The tabulated data establishes an exact linear addition count ($Ops_{add} = k$) across $k \in [4, 12]$. Under this deterministic NetworkX cycle-enumeration schedule, the deletion count plateaus at $Ops_{del} = 3$ for $k \in [7, 12]$, well within the schedule-independent $2\cdot k$ upper bound of **General Cycle Decomposition** <Ref id="2.4.1" label="§2.4.1" /> and confirming linear $O(k)$ benchmark scaling.
 
 **In Plain English:**  
 Section 2.4.11 formalizes the properties of the QBD calculation regarding simulation verification.
@@ -3381,7 +3381,7 @@ end QBD.Ch02
 The machine-checked proofs construct an explicit finite graph satisfying directed-link irreflexivity, asymmetry, and acyclic effective causality while violating geometric constructibility, proving that the first axiom does not entail the second. Dynamical reachability from arbitrary initial seeds remains outside this independence witness. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the logical separation of **Independence Case A** <Ref id="2.5.2" label="§2.5.2" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the discrete claims formalized in Section 2.5.2.3.
+Section 2.5.2.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -3529,7 +3529,7 @@ end QBD.Ch02
 The machine-checked proofs exhibit a concrete finite witness that satisfies geometric constructibility while violating directed-link constraints, together with a consistent initial tree satisfying all axioms simultaneously. Infinite-graph dynamics remain outside this finite model-theoretic certificate. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the logical separation of **Independence Case B** <Ref id="2.5.3" label="§2.5.3" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the discrete claims formalized in Section 2.5.3.3.
+Section 2.5.3.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -3815,7 +3815,7 @@ end QBD.Ch02
 The machine-checked proofs verify three finite raw proposal witnesses demonstrating mutual independence of the local transition predicates and establish exact equivalence between geometric admission and the second axiom. Global causal filtering and dynamical selection weights remain outside this transition-level module. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the independence claims of **Raw Proposal Independence** <Ref id="2.5.4" label="§2.5.4" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the discrete claims formalized in Section 2.5.4.4.
+Section 2.5.4.3 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -4123,7 +4123,7 @@ end QBD.Ch02
 The machine-checked proofs establish that mediated effective influence is irreflexive, decomposes cleanly at interior vertices and indices, and supports strict height-monotone joins. Global acyclicity of the transitive closure requires further constraints outside this path-structure module. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the path properties of **Effective Influence** <Ref id="2.6.2" label="§2.6.2" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the discrete claims formalized in Section 2.6.2.3.
+Section 2.6.2.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -4256,7 +4256,7 @@ end QBD.Ch02
 The machine-checked proofs confirm that strictly increasing edge heights along a mediated path imply weak monotonicity, while an explicit equal-height finite graph witnesses that weak monotonicity does not entail strict causal mediation. Historical ledger ordering remains outside this snapshot-level check. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the separation claims of **Strict Timestamps** <Ref id="2.6.3" label="§2.6.3" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the discrete claims formalized in Section 2.6.3.3.
+Section 2.6.3.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -4352,7 +4352,7 @@ end QBD.Ch02
 The machine-checked proof exhibits a four-vertex timestamped square whose mediated effective-influence relation produces a reflexive pair in its nonempty transitive closure, proving that irreflexive mediation alone does not prevent causal loops. Global loop prevention remains outside this counterexample module. The Lean 4 kernel accepts the closed proof term using only standard axioms, certifying the counterexample of **Failure of Reflexivity** <Ref id="2.6.4" label="§2.6.4" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the discrete claims formalized in Section 2.6.4.3.
+Section 2.6.4.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -4585,7 +4585,7 @@ end QBD.Ch02
 The machine-checked proofs construct strictly increasing perimeter arcs yielding mutual mediated influence between distinct vertices, proving that local link asymmetry fails to enforce asymmetry of mediated influence. Global enforcement mechanisms remain outside this counterexample module. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the counterexample of **Failure of Asymmetry** <Ref id="2.6.5" label="§2.6.5" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the discrete claims formalized in Section 2.6.5.4.
+Section 2.6.5.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -4754,7 +4754,7 @@ end QBD.Ch02
 The machine-checked proofs establish that strictly increasing event dependencies remain acyclic while an explicit spatial three-cycle satisfies directed-link rules, geometric constructibility, and acyclic effective causality simultaneously. Continuum manifold assembly remains outside this finite witness module. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the coexistence claims of **Causal Acyclicity vs. Spatial Triangulation** <Ref id="2.6.6" label="§2.6.6" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the discrete claims formalized in Section 2.6.6.3.
+Section 2.6.6.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -5388,7 +5388,7 @@ end QBD.Ch02
 The machine-checked proofs establish that no three-vertex Axiom-1 graph or four-vertex static graph violates acyclic effective causality, and exhibit a four-vertex constructive accretion sequence attaining the exact minimal countermodel size. Larger multi-step trajectories remain outside this minimality certificate. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the minimality claims of **Least Constructive Countermodel** <Ref id="2.6.7" label="§2.6.7" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the discrete claims formalized in Section 2.6.7.3.
+Section 2.6.7.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -5634,7 +5634,7 @@ end QBD.Ch02
 The machine-checked proofs establish that the five-vertex butterfly graph is reachable by local geometric accretion, satisfies the local axioms while exhibiting a mediated causal loop, and attains the exact minimum vertex count of five for a static countermodel. General multi-butterfly dynamics remain outside this finite minimality module. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the minimality claims of **Least Static Countermodel** <Ref id="2.6.8" label="§2.6.8" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the discrete claims formalized in Section 2.6.8.3.
+Section 2.6.8.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -6063,7 +6063,7 @@ end QBD.Ch02
 The machine-checked proof constructs, for every finite inspection radius, two timestamped graphs sharing identical local neighborhoods around the candidate site while differing in global mediated acyclicity, confirming that no fixed-radius local rule can decide the third axiom. Probabilistic and depth-scaled guards remain outside this deterministic impossibility module. The Lean 4 kernel accepts the closed proof term using only standard axioms, certifying the horizon limitation of **Finite-Radius Indistinguishability** <Ref id="2.7.3" label="§2.7.3" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the discrete claims formalized in Section 2.7.3.4.
+Section 2.7.3.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -6454,7 +6454,7 @@ end QBD.Ch02
 The machine-checked proofs establish the degree-three catalog counts, prefix probability bounds, and finite rational one-tick and multi-tick miss bounds for reverse-witness screening at depth $\lfloor\log_2 N\rfloor + 3$. Measure-theoretic union bounds and real asymptotic convergence are established in the companion Mathlib validation. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the screening bounds of **Bounded Reverse-Witness Misses** <Ref id="2.7.4" label="§2.7.4" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 2.7.4.3.
+Section 2.7.4.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -6652,7 +6652,7 @@ end QBDMathlib.Ch02
 The machine-checked proofs establish the finite measure-theoretic union bound, inductive prefix-chain probability decay, the one-tick reverse-witness miss bound derived directly from a degree-three support, and asymptotic convergence to zero at cutoff $\lfloor \log_2 N \rfloor + 3$ for $0 < p < 1/4$. Multi-tick filtration measurability remains outside this one-tick asymptotic formalization. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying the measure-theoretic and asymptotic claims of **Bounded Reverse-Witness Misses** <Ref id="2.7.4" label="§2.7.4" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 2.7.4.3.
+Section 2.7.4.3 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -6791,7 +6791,7 @@ end QBD.Ch02
 The machine-checked proofs confirm that direct source-maximum dependencies strictly increase causal height, preserving an exact irreflexive transitive partial order on creation occurrences across all legal transitions. Active-snapshot mediated closure remains a distinct tier governed by the third axiom. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the invariance claims of **Exact Poset Invariance** <Ref id="2.7.5" label="§2.7.5" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the discrete claims formalized in Section 2.7.5.3.
+Section 2.7.5.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -6902,7 +6902,7 @@ end QBD.Ch02
 The machine-checked proof reuses the five-vertex butterfly witness to certify that the local directed-link and geometric-constructibility axioms do not entail acyclic effective causality. Ensemble frequencies of causal loops remain outside this model-theoretic separation. The Lean 4 kernel accepts the closed proof term using only standard axioms, certifying the independence claim of **Independence of Axiom 3** <Ref id="2.7.6" label="§2.7.6" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the discrete claims formalized in Section 2.7.6.3.
+Section 2.7.6.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -7127,7 +7127,7 @@ end QBD.Ch02
 The machine-checked proofs confirm that erasing repeated-vertex loops from any strictly height-increasing directed walk yields a simple strictly increasing path with the same endpoints, establishing exact equivalence between walk-based and simple-path reverse-witness misses. Non-monotone walks remain outside this reduction certificate. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the loop-erasure claims of **Loop Erasure of Reverse Witnesses** <Ref id="2.7.7" label="§2.7.7" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the discrete claims formalized in Section 2.7.7.3.
+Section 2.7.7.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -7545,7 +7545,7 @@ theorem sequential_diamond_acyclic [DecidableEq V] {G : RelTimestampedGraph V} {
   let forward := insertChord (insertChord G (u, v) h₁) (x, w) h₂
   let backward := insertChord (insertChord G (x, w) h₂) (u, v) h₁
   obtain ⟨_, _, _, _, _, _, edges, sameEdges, sameHeight⟩ :=
-    sequential_constructor_diamond G v w u x distinct noBypass cutoff h₁ h₂ first second dominates₁ dominates₂
+    sequential_constructor_diamond G v w u x distinct cutoff h₁ h₂ first second dominates₁ dominates₂
   have chordNe : (u, v) ≠ (x, w) := fun same => distinct.ux (congrArg Prod.fst same)
   have merge : BatchMerge G forward (TwoChords v w u x) := by
     refine ⟨fun e => Iff.of_eq (congrFun edges e), ?_, ?_⟩
@@ -7582,7 +7582,7 @@ end QBD.Ch02
 The machine-checked proofs establish that under prior acyclicity and target-height dominance, mediated acyclicity of a synchronous chord batch is equivalent to the target-diagonal test on the merged or pre-deletion graph, and holds automatically for two old sinks and sequential diamonds. Batches violating target-height dominance remain outside this certificate. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the batch-admission claims of **Batch Causal Preservation under Dominance** <Ref id="2.7.8" label="§2.7.8" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the discrete claims formalized in Section 2.7.8.3.
+Section 2.7.8.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -7742,7 +7742,7 @@ end QBD.Ch02
 The machine-checked proofs confirm that on a uniform-height graded graph, every first-tick mediated pair strictly decreases the vertex grading, forcing global acyclicity of mediated effective influence across the entire first-tick chord batch. Subsequent ticks with non-uniform heights remain outside this graded first-tick module. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the graded-causality claims of **First-Tick Causality on Graded Graphs** <Ref id="2.7.9" label="§2.7.9" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the discrete claims formalized in Section 2.7.9.3.
+Section 2.7.9.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -8049,3 +8049,5 @@ All tested graded batches satisfy the one-step decrease, and the six-cycle gives
 
 **In Plain English:**  
 Section 2.7.15 formalizes the properties of the QBD calculation regarding first-tick grading verification.
+
+---

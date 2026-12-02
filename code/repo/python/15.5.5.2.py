@@ -1,4 +1,4 @@
-# §15.4.5.2 — Sub-Ensemble Correlation Sorting
+# §15.5.5.2 — Sub-Ensemble Correlation Sorting
 
 import numpy as np
 import pandas as pd
@@ -54,10 +54,20 @@ def calculate_subensemble_sorting():
 
     vis_plus = float(2.0 * np.abs(rho_A_plus[0, 1]) / (np.real(rho_A_plus[0, 0] + rho_A_plus[1, 1])))
     vis_minus = float(2.0 * np.abs(rho_A_minus[0, 1]) / (np.real(rho_A_minus[0, 0] + rho_A_minus[1, 1])))
+    phase_plus = np.angle(rho_A_plus[0, 1]) % (2.0 * np.pi)
+    phase_minus = np.angle(rho_A_minus[0, 1]) % (2.0 * np.pi)
+    phase_difference = abs(phase_minus - phase_plus)
 
     # Verify recombination equality: p_+ * rho_A_+ + p_- * rho_A_- == rho_A
     rho_recomb = p_plus * rho_A_plus + p_minus * rho_A_minus
     recomb_diff = float(np.max(np.abs(rho_recomb - rho_A)))
+
+    tolerance = 1e-12
+    assert np.isclose(vis_agg, 0.0, rtol=0.0, atol=tolerance), vis_agg
+    assert np.isclose(vis_plus, 1.0, rtol=0.0, atol=tolerance), vis_plus
+    assert np.isclose(vis_minus, 1.0, rtol=0.0, atol=tolerance), vis_minus
+    assert recomb_diff < tolerance, recomb_diff
+    assert np.isclose(phase_difference, np.pi, rtol=0.0, atol=tolerance), phase_difference
 
     table_data = [{
         "State Channel": "Unconditioned Marginal rho_A",
@@ -70,36 +80,33 @@ def calculate_subensemble_sorting():
         "Probability": f"{p_plus:.4f}",
         "Coherence |rho_01|": f"{np.abs(rho_A_plus[0, 1]):.4f}",
         "Visibility V": f"{vis_plus:.4f}",
-        "Phase Shift": "0.0000"
+        "Phase Shift": f"{phase_plus:.4f}"
     }, {
         "State Channel": "Sub-ensemble D2 (|->B)",
         "Probability": f"{p_minus:.4f}",
         "Coherence |rho_01|": f"{np.abs(rho_A_minus[0, 1]):.4f}",
         "Visibility V": f"{vis_minus:.4f}",
-        "Phase Shift": f"{np.pi:.4f}"
+        "Phase Shift": f"{phase_minus:.4f}"
     }]
 
     df = pd.DataFrame(table_data)
 
     output_lines = [
         "-" * 72,
-        "§15.4.5.2 Sub-Ensemble Correlation Sorting",
+        "§15.5.5.2 Sub-Ensemble Correlation Sorting",
         "-" * 72,
         f"Aggregate Screen Fringe Visibility: {vis_agg:.6f}",
         f"Eraser D1 (+) Sub-Ensemble Visibility: {vis_plus:.6f}",
         f"Eraser D2 (-) Sub-Ensemble Visibility: {vis_minus:.6f}",
         f"Sub-Ensemble Recombination Error: {recomb_diff:.6e}",
-        f"No-Signaling Invariance: verified (V_agg = 0.0, V_pm = 1.0)",
+        f"Conditional Phase Difference: {phase_difference:.6f}",
         "-" * 72,
         df.to_markdown(index=False, tablefmt="github"),
         "-" * 72,
         "status: pass",
         "-" * 72
     ]
-    output_str = "\n".join(output_lines)
-    print(output_str)
-    with open("code/repo/python/outputs/15.4.5.2.txt", "w", encoding="utf-8") as f:
-        f.write(output_str + "\n")
+    print("\n".join(output_lines))
 
 if __name__ == "__main__":
     calculate_subensemble_sorting()

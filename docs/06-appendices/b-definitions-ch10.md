@@ -190,7 +190,7 @@ end QBDMathlib.Ch10
 The Lean 4 kernel with Mathlib verifies that a positive spectral gap in a block-diagonal logical-leakage decomposition enforces exact energy separation across all normalized states. It further certifies that the exponential escape envelope is strictly decreasing in the action barrier, yielding monotonic rate suppression whenever the barrier lower bound holds. No unproven placeholders or custom axioms appear in the formal proof. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Topological Stability** <Ref id="10.1.3" label="§10.1.3" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 10.1.3.2.
+Section 10.1.3.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -386,7 +386,7 @@ end QBD.Ch10
 The Lean 4 Core kernel checks by finite case analysis over all ribbon permutations that the symmetric and asymmetric logical writhe triples share identical total writhe and electric charge yet occupy disjoint permutation orbits. Any inner product respecting these orbit sectors therefore renders the two logical basis states strictly orthogonal. All logical steps are verified directly in the core calculus. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Topological Distinctness** <Ref id="10.1.4" label="§10.1.4" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 10.1.4.2.
+Section 10.1.4.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -680,7 +680,7 @@ end QBDMathlib.Ch10
 The Lean 4 kernel with Mathlib certifies that any two nonzero axial controls generate all three real dimensions of $\mathfrak{su}(2)$ through explicit coordinate reconstruction. It also verifies that lifting any logical generator through an isometric code embedding leaves both the logical codespace and the total-writhe sector strictly invariant. The verification completes with zero unproven obligations. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **State Controllability** <Ref id="10.1.5" label="§10.1.5" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 10.1.5.2.
+Section 10.1.5.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -829,7 +829,7 @@ end QBDMathlib.Ch10
 The Lean 4 kernel with Mathlib verifies that the logical basis projectors form a complete orthogonal resolution of the identity that diagonalizes the color-Casimir observable with distinct eigenvalues. It further certifies that the explicit controlled-pointer matrix is unitary and correlates the two logical basis states with orthogonal pointer states. All matrix identities are checked symbolically without approximation. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Basis Measurability** <Ref id="10.1.6" label="§10.1.6" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 10.1.6.2.
+Section 10.1.6.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -1003,7 +1003,7 @@ end QBDMathlib.Ch10
 The Lean 4 kernel with Mathlib assembles the four preceding lemmas into a single machine-checked certificate for the topological qubit architecture. It additionally verifies ambient-isotopy separation and Hilbert-space orthogonality on square-summable configuration amplitudes supported on distinct permutation orbits. Every component depends strictly on standard Lean and Mathlib foundations. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Qubit Optimality** <Ref id="10.1.2" label="§10.1.2" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 10.1.7.1.
+Section 10.1.7.1 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -1210,7 +1210,7 @@ end QBD.Ch10
 The Lean 4 Core kernel verifies the exact equivalence between binary symplectic vanishing and even-cardinality support overlap. Consequently, all pure-$Z$ geometric checks mutually commute, and geometric-vertex commutation reduces strictly to the even-overlap rule. All proofs are constructive and kernel-checked. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Geometric Commutation** <Ref id="10.2.3" label="§10.2.3" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 10.2.3.2.
+Section 10.2.3.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -1318,7 +1318,7 @@ end QBD.Ch10
 The Lean 4 Core kernel proves that the single-edge bit-flip syndrome coincides identically with the corresponding column of the cycle incidence matrix. Both detectability and unique localization therefore reduce without loss to nonzero and pairwise distinct incidence columns. No external axioms are required. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Bit-Flip Localization** <Ref id="10.2.4" label="§10.2.4" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 10.2.4.2.
+Section 10.2.4.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -1447,7 +1447,7 @@ end QBD.Ch10
 The Lean 4 Core kernel verifies that a four-edge ribbon plaquette meets any vertex star in an even number of edges. Combined with the binary symplectic rule, this guarantees exact commutation of every ribbon integrity check with all geometric cycle checks and all vertex star checks. The proof compiles cleanly in Lean Core. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Ribbon Integrity Commutation** <Ref id="10.2.5" label="§10.2.5" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 10.2.5.2.
+Section 10.2.5.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -1554,7 +1554,7 @@ end QBD.Ch10
 The Lean 4 Core kernel confirms that any single internal-rung bit flip activates exactly the two flanking ribbon plaquette checks. Because distinct internal rungs activate distinct adjacent pairs, the rung syndrome uniquely identifies the frayed rung location. All claims follow constructively from finite index arithmetic. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Fraying Detection** <Ref id="10.2.6" label="§10.2.6" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 10.2.6.2.
+Section 10.2.6.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -1659,7 +1659,7 @@ end QBD.Ch10
 The Lean 4 Core kernel verifies directly from the binary symplectic form that pure-$X$ operators always commute. Applied to vertex stars, every pair of vertex checks commutes unconditionally regardless of shared edges or vertex adjacency. The proof is self-contained in Lean Core. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Vertex Commutation** <Ref id="10.2.7" label="§10.2.7" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 10.2.7.2.
+Section 10.2.7.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -1790,7 +1790,7 @@ end QBD.Ch10
 The Lean 4 Core kernel proves that a single-edge phase error flips the vertex checks at its two endpoints and nowhere else. By the simple-graph uniqueness of unordered endpoint pairs, distinct edges yield distinct phase syndromes, guaranteeing unique single-phase localization. All steps are checked in Lean Core. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Phase Error Detection** <Ref id="10.2.8" label="§10.2.8" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 10.2.8.2.
+Section 10.2.8.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -2191,7 +2191,7 @@ end QBD.Ch10
 The Lean 4 Core kernel certifies the full group axioms for signed Pauli operators and proves that pairwise commuting generators produce a strictly abelian stabilizer group. Combining the six preceding lemmas, it establishes mutual commutation of all geometric, ribbon, and vertex checks alongside injective localization for single bit flips, rung frays, and phase errors. The entire formal assembly relies strictly on Lean Core. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Braid Code Consistency** <Ref id="10.2.2" label="§10.2.2" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 10.2.9.2.
+Section 10.2.9.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -2354,7 +2354,7 @@ end QBD.Ch10
 The Lean 4 Core kernel verifies that every single-edge Pauli error flips at least one covering check whenever the edge lies in both a pure-$Z$ and a pure-$X$ support. It further certifies that flipping any check reverses its eigenvalue on errored codespace states, forcing exact orthogonality to the uncorrupted codespace. All proofs are constructive in Lean Core. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Syndrome Flipping** <Ref id="10.3.3" label="§10.3.3" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 10.3.3.2.
+Section 10.3.3.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -2497,7 +2497,7 @@ end QBD.Ch10
 The Lean 4 Core kernel certifies that the minimum weight of a nontrivial zero-syndrome operator is uniquely determined. It proves that ruling out nontrivial logical operators of weight at most two establishes $d \ge 3$, and combining that exclusion with a weight-three logical witness yields exact distance $d = 3$. No external axioms are used. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Minimum Weight** <Ref id="10.3.4" label="§10.3.4" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 10.3.4.2.
+Section 10.3.4.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -2839,7 +2839,7 @@ end QBDMathlib.Ch10
 The Lean 4 kernel with Mathlib verifies trace preservation, positivity, and exact codespace restoration for syndrome-directed Kraus recovery channels. It also proves the elementary binomial inequality bounding the zero- and one-error probability mass from below by $1 - \binom{n}{2}p^2$, transferring this bound directly to pure-state recovery fidelity. All steps are checked symbolically with zero placeholders. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Thermodynamic Correction** <Ref id="10.3.5" label="§10.3.5" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 10.3.5.3.
+Section 10.3.5.3 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -2985,7 +2985,7 @@ end QBDMathlib.Ch10
 The Lean 4 kernel with Mathlib verifies that embedding fixed-size graph Hilbert spaces into an $\ell^2$ direct sum yields exact orthogonality between distinct vertex-count sectors. It further certifies that the adjoint of any isometric vertex-insertion operator cleanly inverts insertion and annihilates orthogonal states. All operator-theoretic properties follow from standard Mathlib Hilbert-space foundations. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Vertex Fock Space Formalization** <Ref id="10.3.6" label="§10.3.6" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 10.3.6.2.
+Section 10.3.6.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -3156,7 +3156,7 @@ end QBDMathlib.Ch10
 The Lean 4 kernel with Mathlib unifies the syndrome-flipping, code-distance, thermodynamic-recovery, and Fock-space lemmas into a single fault-tolerance certificate. It bridges the binary braid checks directly to single-edge syndrome orthogonality and pairs that with exact recovery and quadratic error suppression. All dependencies remain strictly within standard Lean and Mathlib axioms. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Topological Fault Tolerance** <Ref id="10.3.2" label="§10.3.2" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 10.3.7.1.
+Section 10.3.7.1 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -3328,7 +3328,7 @@ end QBD.Ch10
 The Lean 4 Core kernel verifies by integer arithmetic and list induction that transferring writhe between any pair of ribbons leaves the total writhe strictly invariant. It also certifies an explicit reversible shuffle pair mapping $(-1, -1, -1)$ to $(-2, -1, 0)$ and back. All claims are checked directly in Lean Core. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Writhe Conservation** <Ref id="10.4.3" label="§10.4.3" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 10.4.3.2.
+Section 10.4.3.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -3460,7 +3460,7 @@ end QBD.Ch10
 The Lean 4 Core kernel confirms that electric charge is completely determined by total writhe and therefore remains invariant under all pairwise writhe transfers. Starting from either logical electron state, any finite sequence of writhe shuffles preserves $Q = -1$ exactly. The verification requires no external axioms. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Charge Conservation** <Ref id="10.4.4" label="§10.4.4" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 10.4.4.2.
+Section 10.4.4.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -3589,7 +3589,7 @@ end QBDMathlib.Ch10
 The Lean 4 kernel with Mathlib certifies the algebraic unitarity, involutivity, and basis-swapping action of the logical $X$ operator together with its subspace-preserving encoded lift. Combined with the Core writhe and charge conservation lemmas, it confirms that the logical bit flip leaves both total writhe and electric charge invariant. All identities are checked symbolically with zero placeholders. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Logical X Gate** <Ref id="10.4.2" label="§10.4.2" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 10.4.5.1.
+Section 10.4.5.1 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -3735,7 +3735,7 @@ end QBDMathlib.Ch10
 The Lean 4 kernel with Mathlib proves a general matrix-exponential eigenvalue identity and applies it to the Kronecker-product probe Hamiltonian. Because every color generator annihilates the singlet projector, the probe unitary acts strictly as the identity on the singlet sector for all interaction times. The proof uses only standard Mathlib normed-algebra exponentials. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Singlet Transparency** <Ref id="10.5.2" label="§10.5.2" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 10.5.2.2.
+Section 10.5.2.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -3897,7 +3897,7 @@ end QBDMathlib.Ch10
 The Lean 4 kernel with Mathlib verifies unitarity and basis action of the diagonal color-holonomy matrix for all real angles. At odd integer multiples of $\pi$, Euler's identity reduces the holonomy identically to the involutive Pauli-$Z$ gate. No numerical approximations or unproven steps are present. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Color Phase** <Ref id="10.5.3" label="§10.5.3" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 10.5.3.2.
+Section 10.5.3.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -3997,7 +3997,7 @@ end QBDMathlib.Ch10
 The Lean 4 kernel with Mathlib combines singlet probe invariance and calibrated phase-gate identities into a single certificate for the logical $Z$ gate. Both the dynamical invariance of $|0_L\rangle$ and the exact sign flip on $|1_L\rangle$ are verified symbolically. All obligations discharge cleanly under standard axioms. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Logical Z Gate** <Ref id="10.5.1" label="§10.5.1" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 10.5.4.1.
+Section 10.5.4.1 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -4136,7 +4136,7 @@ end QBDMathlib.Ch10
 The Lean 4 kernel with Mathlib verifies that exponential cooling strictly reduces excess temperature toward zero in the large-time limit. It also proves that lowering positive temperature strictly increases the Arrhenius coherence time, certifying the thermal-quench control inequalities. All real-analysis limits are machine-checked. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Temperature Control** <Ref id="10.6.2" label="§10.6.2" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 10.6.2.2.
+Section 10.6.2.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -4264,7 +4264,7 @@ end QBDMathlib.Ch10
 The Lean 4 kernel with Mathlib evaluates the quadratic writhe energies of both logical configurations directly and proves their exact equality at the compensated point. Consequently, the two-state Boltzmann weights are identically $1/2$ for every inverse temperature, certifying unbiased thermal mixing. All steps are checked algebraically. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Topological Degeneracy** <Ref id="10.6.3" label="§10.6.3" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 10.6.3.2.
+Section 10.6.3.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -4474,7 +4474,7 @@ end QBDMathlib.Ch10
 The Lean 4 kernel with Mathlib verifies every algebraic property of the Hadamard gate, including unitarity, Hermiticity, basis mapping, and exact $X \leftrightarrow Z$ conjugation, alongside the full thermal-control and degeneracy inequalities. The entire assembly discharges cleanly with zero unproven steps. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Hadamard Gate** <Ref id="10.6.1" label="§10.6.1" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 10.6.4.2.
+Section 10.6.4.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -4691,7 +4691,7 @@ end QBDMathlib.Ch10
 The Lean 4 kernel with Mathlib proves the closed-form cosine-sine exponential identity for any involutive operator in a complex normed algebra. Applied to the syndrome-probe coupling, it certifies nondemolition commutation with the syndrome and exact orthogonality of the two $+1$ and $-1$ pointer branches at $gt = \pi/4$. All matrix and analytic identities are formally checked. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Syndrome Coupling** <Ref id="10.7.2" label="§10.7.2" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 10.7.2.2.
+Section 10.7.2.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -4828,7 +4828,7 @@ end QBDMathlib.Ch10
 The Lean 4 kernel with Mathlib establishes the exact exponential formula for any idempotent element of a complex Banach algebra. Instantiating it on the $|11\rangle$ projector certifies that setting the integrated coupling $J t = \pi$ yields the exact diagonal Controlled-$Z$ unitary. No numerical approximations are involved. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Control Dynamics** <Ref id="10.7.3" label="§10.7.3" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 10.7.3.2.
+Section 10.7.3.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -4987,7 +4987,7 @@ end QBDMathlib.Ch10
 The Lean 4 kernel with Mathlib verifies unitarity, Hermiticity, and exact basis action for the calibrated Controlled-$Z$ gate, and proves by direct contradiction that $CZ|++\rangle$ cannot factor as a tensor product of single-qubit states. Together with syndrome-pointer orthogonality, this certifies exact two-qubit entangling capability. All steps compile cleanly with zero placeholders. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Controlled-Z Gate** <Ref id="10.7.1" label="§10.7.1" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 10.7.4.1.
+Section 10.7.4.1 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -5309,7 +5309,7 @@ end QBD.Ch10.Ribbon
 The Lean 4 Core kernel verifies boundary consistency for all elementary ribbon generators, constructs explicit nested snake routings for arbitrary strand counts, and certifies the category axioms in the deformation quotient. This provides the foundational categorical backbone for the monoidal, braiding, duality, and twist modules. Every proof is constructive in Lean Core. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Ribbon Category** <Ref id="10.8.3" label="§10.8.3" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 10.8.3.2.
+Section 10.8.3.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -5463,7 +5463,7 @@ end QBD.Ch10.Ribbon
 The Lean 4 Core kernel certifies that horizontal juxtaposition of ribbon diagrams defines a coherent monoidal structure obeying the interchange law, associator naturality, pentagon identity, and triangle identity. All coherence diagrams close identically in the quotient category with zero unproven obligations. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Monoidal Structure** <Ref id="10.8.4" label="§10.8.4" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 10.8.4.2.
+Section 10.8.4.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -5667,7 +5667,7 @@ end QBD.Ch10.Ribbon
 The Lean 4 Core kernel verifies invertibility, naturality, both hexagon axioms, and the three-block Yang-Baxter identity for ribbon exchanges. These identities establish that the collared-ribbon quotient forms a bona fide braided monoidal category. All steps are checked constructively in Lean Core. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Braiding Structure** <Ref id="10.8.5" label="§10.8.5" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 10.8.5.2.
+Section 10.8.5.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -5782,7 +5782,7 @@ end QBD.Ch10.Ribbon
 The Lean 4 Core kernel proves both left and right snake identities by combining the nested snake-routing invariants with monoidal coherence. This certifies rigid duality for all oriented ribbon objects in the category. The proof compiles cleanly in Lean Core. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Duality Structure** <Ref id="10.8.6" label="§10.8.6" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 10.8.6.2.
+Section 10.8.6.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -5921,7 +5921,7 @@ end QBD.Ch10.Ribbon
 The Lean 4 Core kernel verifies all five ribbon-twist axioms: invertibility, naturality, triviality on the unit object, the balancing identity, and compatibility with duality. Together with the preceding four modules, this completes a machine-checked ribbon category structure in Lean Core. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Twist Structure** <Ref id="10.8.7" label="§10.8.7" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 10.8.7.2.
+Section 10.8.7.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -6262,7 +6262,7 @@ end QBDMathlib.Ch10
 The Lean 4 kernel with Mathlib proves that $T$ is unitary, obeys the exact eighth-root hierarchy $T^2=S$, $T^4=Z$, $T^8=I$, and conjugates Pauli-$X$ outside the Pauli group. Using algebraic integrality of $2\cos(q\pi)$ over $\mathbb{Z}$, it further certifies that the normalized $HT$ rotation has trace $1 + 1/\sqrt{2}$ and therefore infinite order at an irrational angle. Every algebraic number-theoretic step is formally verified. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Gate Set Universality** <Ref id="10.8.8" label="§10.8.8" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 10.8.8.2.
+Section 10.8.8.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -6439,7 +6439,7 @@ end QBDMathlib.Ch10
 The Lean 4 kernel with Mathlib joins the Core ribbon-category coherence laws with the Mathlib algebraic proof of $T$-gate unitarity, non-Clifford character, and infinite-order $HT$ rotation. This establishes that the topological twist gate supplies the non-Clifford resource required for quantum universality. All claims compile cleanly under standard axioms. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **T-Gate** <Ref id="10.8.2" label="§10.8.2" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 10.8.9.2.
+Section 10.8.9.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -6752,7 +6752,7 @@ end QBDMathlib.Ch10
 The Lean 4 kernel with Mathlib verifies that the admitted Hadamard, $T$, and Controlled-$Z$ gates algebraically generate the full Pauli group, the phase gate $S$ and its adjoint, and the exact two-qubit $\mathrm{CNOT}$ gate via target-qubit Hadamard conjugation. All four computational-basis transitions of $\mathrm{CNOT}$ are checked symbolically. Zero unproven placeholders remain. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Clifford Generation** <Ref id="10.9.2" label="§10.9.2" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 10.9.2.2.
+Section 10.9.2.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -6950,7 +6950,7 @@ end QBDMathlib.Ch10
 The Lean 4 kernel with Mathlib proves by induction that quadratic-like Solovay-Kitaev refinement drives approximation error below any positive target $\varepsilon$ within polylogarithmic gate count. Using rigorous real-logarithm bounds, it further certifies the exact numerical enclosure $3.96 < \ln 5 / \ln(3/2) < 3.98$ for the scaling exponent. All analytic inequalities are machine-checked. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Solovay-Kitaev Density** <Ref id="10.9.3" label="§10.9.3" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 10.9.3.2.
+Section 10.9.3.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -7387,7 +7387,7 @@ end QBDMathlib.Ch10
 The Lean 4 kernel with Mathlib certifies the topological-group closure transfer showing that dense local generators lift through continuous addressed embeddings and entanglers to a dense subgroup of the full register. Combined with exact Clifford and $\mathrm{CNOT}$ generation, non-Clifford $T$-gate certificates, and the Solovay-Kitaev polylogarithmic bound ($3.96 < c < 3.98$), this completes the machine-checked universality proof for Chapter 10. All dependencies stay strictly within standard Lean and Mathlib axioms. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Group Closure** <Ref id="10.9.1" label="§10.9.1" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 10.9.4.2.
+Section 10.9.4.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -7759,4 +7759,3 @@ Executing the gate-compiled Beauregard architecture strictly with one- and two-q
 Section 10.9.5.1 formalizes the properties of the QBD calculation regarding shor's algorithm.
 
 ---
-

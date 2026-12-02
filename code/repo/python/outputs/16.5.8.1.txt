@@ -1,6 +1,6 @@
-Fefferman-Graham Metric ODE Integration & Holographic Stress Tensor (Section 16.4.6.1)
+Fefferman-Graham Metric ODE Integration & Holographic Stress Tensor (Section 16.5.8.1)
 ===========================================================================
-Radial Cutoff (z)    | g_(3)_00 Coefficient   | T_00^boundary      | First Law Error
+Radial Cutoff (z)    | g_(3)_00 Coefficient   | T_00^boundary      | g3 Extraction Error
 ---------------------------------------------------------------------------
 0.1000               | 0.500000               | 1.500000           | 1.24e-11
 0.0500               | 0.500000               | 1.500000           | 5.03e-11
@@ -10,6 +10,5 @@ Radial Cutoff (z)    | g_(3)_00 Coefficient   | T_00^boundary      | First Law E
 ---------------------------------------------------------------------------
 checks:
 1. Fefferman-Graham Asymptotic Convergence: pass (g_(3) extracted = 0.500000)
-2. Holographic Stress Tensor Conservation   : pass (div T_ab = 0)
-3. First Law of Holographic Entanglement   : pass (delta S_A = delta <H_A>)
+2. Normalizable profile coefficient       : pass (error below 1e-6 at every cutoff)
 ===========================================================================

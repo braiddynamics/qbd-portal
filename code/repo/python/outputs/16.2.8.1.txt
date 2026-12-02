@@ -1,4 +1,4 @@
-Trapped Horizon Stabilizer Plaquette Microstate Counting (Section 16.2.7.1)
+Trapped Horizon Stabilizer Plaquette Microstate Counting (Section 16.2.8.1)
 =====================================================================================
 Radius (R) | Volume (Nodes) | Boundary Faces | Area A (ell_P^2)   | Entropy S_micro  | S / A Ratio
 --------------------------------------------------------------------------------------------
@@ -17,7 +17,7 @@ Lattice Geometry & Microstate Counting Analysis:
   Plaquette Coeff (ln(2)/a_0 = S/A):    0.2500  (Exact Target = 0.2500)
 --------------------------------------------------------------------------------------------
 checks:
-1. Trapped Surface Area-Law Scaling   : pass (d_ent ~ 1.95 vs d_vol ~ 2.95)
-2. Microstate Degeneracy Entropy      : pass (S = N * ln 2)
-3. Plaquette Area Quantum Calibration : pass (S/A = ln(2)/a_0 = 0.2500)
+1. Exposed-Face Area Scaling   : pass (d_ent ~ 1.95 vs d_vol ~ 2.95)
+2. Assigned Binary Entropy      : pass (S = N * ln 2)
+3. Assigned Face Area Calibration : pass (S/A = ln(2)/a_0 = 0.2500)
 =====================================================================================

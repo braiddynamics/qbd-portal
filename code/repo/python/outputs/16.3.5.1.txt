@@ -1,0 +1,30 @@
+Clipped-Support Covariance Projection (Section 16.3.5.1)
+================================================================================
+Bulk Depth (z) | Subregion A Frac   | Support Threshold | Support Included | Projected Weight Fraction | Status
+------------------------------------------------------------------------------------------
+0.10           | 0.20               | 0.0638         | True           | 1.000000       | pass (prescribed support included)
+0.10           | 0.40               | 0.0638         | True           | 1.000000       | pass (prescribed support included)
+0.10           | 0.60               | 0.0638         | True           | 1.000000       | pass (prescribed support included)
+0.10           | 0.80               | 0.0638         | True           | 1.000000       | pass (prescribed support included)
+0.30           | 0.20               | 0.1940         | True           | 1.000000       | pass (prescribed support included)
+0.30           | 0.40               | 0.1940         | True           | 1.000000       | pass (prescribed support included)
+0.30           | 0.60               | 0.1940         | True           | 1.000000       | pass (prescribed support included)
+0.30           | 0.80               | 0.1940         | True           | 1.000000       | pass (prescribed support included)
+0.50           | 0.20               | 0.3333         | False          | 0.918003       | pass (projection loses weight)
+0.50           | 0.40               | 0.3333         | True           | 1.000000       | pass (prescribed support included)
+0.50           | 0.60               | 0.3333         | True           | 1.000000       | pass (prescribed support included)
+0.50           | 0.80               | 0.3333         | True           | 1.000000       | pass (prescribed support included)
+0.70           | 0.20               | 0.4936         | False          | 0.722137       | pass (projection loses weight)
+0.70           | 0.40               | 0.4936         | False          | 0.991416       | pass (projection loses weight)
+0.70           | 0.60               | 0.4936         | True           | 1.000000       | pass (prescribed support included)
+0.70           | 0.80               | 0.4936         | True           | 1.000000       | pass (prescribed support included)
+0.90           | 0.20               | 0.7129         | False          | 0.534619       | pass (projection loses weight)
+0.90           | 0.40               | 0.7129         | False          | 0.871356       | pass (projection loses weight)
+0.90           | 0.60               | 0.7129         | False          | 0.994373       | pass (projection loses weight)
+0.90           | 0.80               | 0.7129         | True           | 1.000000       | pass (prescribed support included)
+------------------------------------------------------------------------------------------
+checks:
+1. CFT Two-Point Matrix Assembly       : pass (Positive-Definite Regulated C_ij)
+2. Prescribed Kernel & Covariance Norm       : pass (Compact Profile, W_total > 0)
+3. Covariance Projection              : pass (unit retained weight for included support)
+================================================================================

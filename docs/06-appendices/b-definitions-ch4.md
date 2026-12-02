@@ -16,7 +16,7 @@ The **Internal Causal Category**, denoted $\mathbf{Caus}_t$, is defined as the m
 1.  **Objects:** The set of objects $\text{Ob}(\mathbf{Caus}_t)$ is strictly identical to the vertex set $V$ of the causal graph $G_t$.
 2.  **Morphisms:** For any ordered pair of objects $(u, v)$, the set of morphisms $\text{Hom}(u, v)$ consists of all **Directed Path** <Ref id="1.2.3" label="§1.2.3" /> originating at $u$ and terminating at $v$. This set includes the **Trivial Path** of length $\ell=0$.
 3.  **Composition:** The composition operation $\circ: \text{Hom}(v, w) \times \text{Hom}(u, v) \to \text{Hom}(u, w)$ is defined as the concatenation of path sequences. For morphisms $p = (u, \dots, v)$ and $q = (v, \dots, w)$, the composition $q \circ p$ yields the sequence $(u, \dots, v, \dots, w)$.
-4.  **Identity:** For each object $u$, the identity morphism $\text{id}_u$ is defined as the Trivial Path containing the single vertex sequence $(u)$. [**(Awodey, 2010)**](/monograph/appendices/a-references#A.9)
+4.  **Identity:** For each object $u$, the identity morphism $\text{id}_u$ is defined as the Trivial Path containing the single vertex sequence $(u)$. [**(Awodey, 2010)**](/monograph/appendices/a-references#A.12)
 
 **Lean 4 (`QBD.Ch04.Defs`):**
 
@@ -246,7 +246,7 @@ end QBD.Ch04
 The machine-checked proofs establish monotonic inclusion of cumulative history across single edits, multi-step traces, and concrete evolving substrate ledgers and trajectories. Stochastic trajectory weighting remains outside this kinematic Core module. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the monotonicity claims of **Trajectory Monotonicity under Edge Excision** <Ref id="4.1.4" label="§4.1.4" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 4.1.4.2.
+Section 4.1.4.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -352,7 +352,7 @@ end QBD.Ch04
 The machine-checked proofs confirm that birth ticks and causal heights of recorded creation occurrences remain immutable under kinematic excision and full substrate evolution, and that distinct birth ticks separate recreated occurrences. Active-snapshot deletion zeroes only the live edge field. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the preservation claims of **Timestamp Preservation under Kinematic Excision** <Ref id="4.1.5" label="§4.1.5" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 4.1.5.3.
+Section 4.1.5.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -604,7 +604,7 @@ end QBD.Ch04
 The machine-checked proofs confirm that concrete substrate evolution preserves active-state validity, keeps active edges embedded within cumulative history, and retains deleted-edge records after active removal. Dynamical transition probabilities remain outside this kinematic module. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the decoupling claims of **Categorical Domain Decoupling** <Ref id="4.1.6" label="§4.1.6" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 4.1.6.2.
+Section 4.1.6.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -694,7 +694,7 @@ end QBD.Ch04
 The machine-checked proofs assemble trajectory monotonicity, domain decoupling, and direct state orthogonality on evolving causal-graph substrates. Continuous quantum inner-product representations remain outside this discrete Core assembly. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying **Orthogonality of Kinematic and Historical State** <Ref id="4.1.7" label="§4.1.7" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 4.1.7.1.
+Section 4.1.7.1 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -816,7 +816,7 @@ end QBD.Ch04
 The machine-checked proof confirms that composing any directed path morphism on the left or right with the trivial zero-length path leaves the morphism unchanged. Mediated path restrictions belong to separate eligibility checks. The Lean 4 kernel accepts the closed proof term using only standard axioms, certifying the identity laws of **Identity for $\mathbf{Caus}_t$** <Ref id="4.2.2" label="§4.2.2" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 4.2.2.3.
+Section 4.2.2.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -925,7 +925,7 @@ end QBD.Ch04
 The machine-checked proof establishes that concatenating three composable directed path morphisms is strictly associative, completing the core composition law for the internal causal category. Cross-snapshot dynamics remain outside this static category check. The Lean 4 kernel accepts the closed proof term using only standard axioms, certifying the associativity law of **Associativity for $\mathbf{Caus}_t$** <Ref id="4.2.3" label="§4.2.3" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 4.2.3.3.
+Section 4.2.3.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -1014,7 +1014,7 @@ end QBD.Ch04
 The machine-checked proofs establish that every newly created edge strictly exceeds the causal height of its active incoming parents and that strict height monotonicity propagates transitively along directed paths. Non-monotone spatial walks remain outside this chronological check. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the monotonicity claims of **Timestamp Monotonicity** <Ref id="4.2.4" label="§4.2.4" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 4.2.4.3.
+Section 4.2.4.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -1111,7 +1111,7 @@ end QBD.Ch04
 The machine-checked proofs confirm that reflexive historical inclusion acts as both left and right identity for composition of inclusion maps in the historical category. Dynamical ledger generation remains outside this categorical axiom check. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the identity laws of **Identity for $\mathbf{Hist}$** <Ref id="4.2.5" label="§4.2.5" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 4.2.5.3.
+Section 4.2.5.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -1205,7 +1205,7 @@ end QBD.Ch04
 The machine-checked proofs establish transitivity of historical inclusion and strict associativity of composed inclusion morphisms across historical stages. Active spatial deletions remain outside this archival category check. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the associativity laws of **Associativity for $\mathbf{Hist}$** <Ref id="4.2.6" label="§4.2.6" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 4.2.6.3.
+Section 4.2.6.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -1214,7 +1214,7 @@ Machine-checked Lean 4 proofs certify the formal claims verified in Section 4.2.
 :::info[**Necessity of Injectivity via Irreflexivity**]
 :::
 
-Let $f: \mathcal{H}_t \to \mathcal{H}_{t+1}$ be a structure-preserving map valid in $\mathbf{Hist}$. Then $f$ is injective on connected vertices, the identification of adjacent vertices yields a Self-Loop, which the **Directed Causal Link** <Ref id="2.1.1" label="§2.1.1" /> excludes.
+Let $f: \mathcal{E}_t \to \mathcal{E}_{t+1}$ be a structure-preserving map valid in $\mathbf{Hist}$. Then $f$ is injective on connected vertices, the identification of adjacent vertices yields a Self-Loop, which the **Directed Causal Link** <Ref id="2.1.1" label="§2.1.1" /> excludes.
 
 **In Plain English:**  
 Section 4.2.7 formalizes the properties of the QBD lemma regarding topological injectivity.
@@ -1325,7 +1325,7 @@ end QBD.Ch04
 The machine-checked proofs confirm that historical inclusion maps are injective, preserve distinctness of adjacent occurrences, and exclude chronological cycles under strict causal heights. Non-injective spatial coarse-grainings remain outside this archival module. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the injectivity claims of **Topological Injectivity** <Ref id="4.2.7" label="§4.2.7" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 4.2.7.3.
+Section 4.2.7.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -1413,7 +1413,7 @@ end QBD.Ch04
 The machine-checked proof establishes that an eligible morphism exists between two vertices precisely when mediated effective influence holds between them, faithfully encoding causal influence inside the internal category. Global closure acyclicity is verified in the subsequent partial-order module. The Lean 4 kernel accepts the closed proof term using only standard axioms, certifying the encoding claim of **Effective Influence Encoding** <Ref id="4.2.8" label="§4.2.8" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 4.2.8.3.
+Section 4.2.8.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -1497,7 +1497,7 @@ end QBD.Ch04
 The machine-checked proof confirms that acyclic effective causality renders the nonempty transitive closure of mediated morphisms irreflexive, asymmetric, and transitive, establishing a strict partial order on events. Dynamical enforcement of acyclicity across updates belongs to Chapter 2. The Lean 4 kernel accepts the closed proof term using only standard axioms, certifying the partial-order claim of **Partial Order Property** <Ref id="4.2.9" label="§4.2.9" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 4.2.9.3.
+Section 4.2.9.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -1507,12 +1507,12 @@ Machine-checked Lean 4 proofs certify the formal claims verified in Section 4.2.
 :::
 
 **I. The Structural Hypothesis**
-The collection of internal causal paths ($\mathbf{Caus}_t$) and global historical embeddings ($\mathbf{Hist}$) are asserted to satisfy the rigorous Eilenberg-MacLane axioms required to define a Category.
+The collection of internal causal paths ($\mathbf{Caus}_t$) and global historical embeddings ($\mathbf{Hist}$) are asserted to satisfy the rigorous Eilenberg-Mac Lane axioms required to define a Category <Cite id="A.37" label="(Eilenberg & Mac Lane, 1945)" />.
 
 **II. The Verification Chain**
 1.  **Identity for $\mathbf{Caus}_t$** <Ref id="4.2.2" label="§4.2.2" /> and **Identity for $\mathbf{Hist}$** <Ref id="4.2.5" label="§4.2.5" />: Verification of the neutral elements establishes that the trivial path in $\mathbf{Caus}_t$ serves as the identity on nodes and the identity function in $\mathbf{Hist}$ serves as the identity on graphs.
 2.  **Associativity for $\mathbf{Caus}_t$** <Ref id="4.2.3" label="§4.2.3" /> and **Associativity for $\mathbf{Hist}$** <Ref id="4.2.6" label="§4.2.6" />: Verification of composition rules confirms that both path concatenation and function composition are associative.
-3.  **Timestamp Monotonicity** <Ref id="4.2.4" label="§4.2.4" />: Verification of the embedding maps demonstrates that composition preserves the inequality $H(e) \le H'(f(e))$ along all causal trajectories.
+3.  **Timestamp Monotonicity** <Ref id="4.2.4" label="§4.2.4" />: Verification of the embedding maps demonstrates that composition preserves strict coordinate equality $b(f(\omega)) = b(\omega)$ and $h(f(\omega)) = h(\omega)$ for every source occurrence.
 4.  **Topological Injectivity** <Ref id="4.2.7" label="§4.2.7" />: Verification of structural injectivity proves that morphisms map connected components injectively to prevent topological collapse.
 
 **III. Convergence**
@@ -1596,36 +1596,39 @@ Section 4.2.10.1 formalizes the properties of the QBD type-theoretic regarding v
 
 Computational verification of the strict partial order of effective influence established by **Partial Order Property** <Ref id="4.2.9.1" label="§4.2.9.1" /> is based on the following protocols:
 
-1.  **Graph Generation:** The protocol constructs a Directed Acyclic Graph (DAG) with strictly increasing edge timestamps to model a valid causal history.
-2.  **Relation Extraction:** The algorithm computes the **Effective Influence** relation $u \le v$ by searching for at least one path between nodes that satisfies:
-    * **Mediation:** Path length (edges) $\ge 2$.
-    * **Monotonicity:** Strictly increasing edge timestamps.
-3.  **Property Validation:** The simulation iterates over all nodes and triplets to verify:
-    * **Irreflexivity:** $u \not\le u$ for all $u$.
-    * **Transitivity:** If $u \le v$ and $v \le w$, then $u \le w$.
+1.  **Graph Generation:** The protocol constructs a 6-vertex Directed Acyclic Graph (DAG) with edge timestamps designed to admit composable pairs $(u, v)$ and $(v, w)$ in the raw mediated relation $R$ while violating single-path timestamp monotonicity across the junction at vertex $2$.
+2.  **Relation Extraction:** The algorithm extracts the raw **Effective Influence** relation $R$ (simple directed paths of length $\ge 2$ with strictly increasing timestamps) and constructs its nonempty transitive closure $R^+$.
+3.  **Property Validation:** The simulation executes non-vacuous checks across all composable triples to contrast raw $R$ (which fails transitivity in general) with $R^+$ (which satisfies irreflexivity, asymmetry, and transitivity).
 
 ```python
 import networkx as nx
 import itertools
 
+
 def verify_partial_order():
-    # 1. Setup: Create a valid Causal DAG with timestamps
-    # Structure: 0 -> 1 -> 2 -> 3 (Linear chain with valid timestamps)
-    # plus a shortcut 0 -> 2 (to test multiple path options)
+    # 1. Setup: Create a valid Causal DAG with timestamps that contains
+    # composable pairs in raw effective influence R while showing that
+    # raw R is not transitive in general, whereas its transitive closure R^+
+    # is a strict partial order.
     G = nx.DiGraph()
     edges = [
         (0, 1, {'t': 10}),
         (1, 2, {'t': 20}),
-        (2, 3, {'t': 30}),
-        (0, 2, {'t': 15}) # Shortcut, valid but length=1
+        (0, 2, {'t': 15}),  # Length-1 shortcut (not effective on its own)
+        (2, 3, {'t': 15}),
+        (3, 4, {'t': 25}),
+        (4, 5, {'t': 35}),
     ]
     G.add_edges_from(edges)
 
-    nodes = list(G.nodes())
+    nodes = sorted(G.nodes())
 
-    # 2. Define the Effective Influence Check (u <= v)
-    def has_effective_influence(u, v):
-        if u == v: return False # Optimization, but checked formally below
+    # 2. Define raw Effective Influence R(u, v):
+    # Exists a simple directed path u -> ... -> v of length >= 2 with
+    # strictly increasing edge timestamps.
+    def has_raw_effective_influence(u, v):
+        if u == v:
+            return False
 
         try:
             paths = nx.all_simple_paths(G, source=u, target=v)
@@ -1633,61 +1636,86 @@ def verify_partial_order():
             return False
 
         for path in paths:
-            # Check Length Constraint (>= 2 edges)
-            # path list contains nodes; edges = len(path) - 1
             if len(path) - 1 < 2:
                 continue
 
-            # Check Monotonicity Constraint
             timestamps = []
             valid_time = True
             for i in range(len(path) - 1):
-                u_curr, v_next = path[i], path[i+1]
-                t = G[u_curr][v_next]['t']
+                t = G[path[i]][path[i + 1]]['t']
                 if timestamps and t <= timestamps[-1]:
                     valid_time = False
                     break
                 timestamps.append(t)
 
             if valid_time:
-                return True # Found at least one valid causal morphism
+                return True
 
         return False
 
-    print("Partial Order Property Verification")
-    print("=" * 34)
+    # Build raw relation R and its nonempty transitive closure R^+
+    raw_R = {
+        (u, v)
+        for u in nodes
+        for v in nodes
+        if has_raw_effective_influence(u, v)
+    }
 
-    # 3. Check Irreflexivity (u !<= u)
-    # Axiom: No node should effectively influence itself (requires cycle)
-    irreflexive = True
-    for n in nodes:
-        if has_effective_influence(n, n):
-            print(f"Violation: Reflexive loop found at {n}")
-            irreflexive = False
+    R_graph = nx.DiGraph()
+    R_graph.add_nodes_from(nodes)
+    R_graph.add_edges_from(raw_R)
+    closure_R = {
+        (u, v)
+        for u in nodes
+        for v in nx.descendants(R_graph, u)
+    }
 
-    print(f"Irreflexivity Verification: {'PASS' if irreflexive else 'FAIL'}")
+    print("Partial Order Property Verification (Raw R vs. Closure R^+)")
+    print("=" * 59)
+    print(f"Raw R pairs ({len(raw_R)}):     {sorted(raw_R)}")
+    print(f"Closure R^+ pairs ({len(closure_R)}): {sorted(closure_R)}")
 
-    # 4. Check Transitivity (u <= v AND v <= w => u <= w)
-    transitive = True
-    # Check all permutations of 3 nodes
-    for u, v, w in itertools.permutations(nodes, 3):
-        u_v = has_effective_influence(u, v)
-        v_w = has_effective_influence(v, w)
-        u_w = has_effective_influence(u, w)
+    # 3. Raw R transitivity check (non-vacuous)
+    raw_composable = [
+        (u, v, w)
+        for u, v, w in itertools.permutations(nodes, 3)
+        if (u, v) in raw_R and (v, w) in raw_R
+    ]
+    raw_missing = [
+        (u, v, w)
+        for u, v, w in raw_composable
+        if (u, w) not in raw_R
+    ]
+    print(f"Raw R composable triples checked: {len(raw_composable)}")
+    print(f"Raw R transitivity failures:      {len(raw_missing)} {raw_missing}")
 
-        if u_v and v_w:
-            if not u_w:
-                print(f"Violation: Transitivity failed for {u}->{v}->{w}")
-                transitive = False
+    # 4. Closure R^+ strict partial order verification (non-vacuous)
+    irreflexive = all((n, n) not in closure_R for n in nodes)
+    asymmetric = all((v, u) not in closure_R for (u, v) in closure_R)
 
-    print(f"Transitivity Verification:  {'PASS' if transitive else 'FAIL'}")
+    closure_composable = [
+        (u, v, w)
+        for u, v, w in itertools.permutations(nodes, 3)
+        if (u, v) in closure_R and (v, w) in closure_R
+    ]
+    transitive = all((u, w) in closure_R for u, v, w in closure_composable)
 
-    # 5. Specific Edge Case Check
-    # 0->1 (len 1, t=10): Not Effective
-    # 1->2 (len 1, t=20): Not Effective
-    # 0->1->2 (len 2, t=10,20): Effective
-    check_0_2 = has_effective_influence(0, 2)
-    print(f"Check 0->2 (via 0->1->2):     {'PASS' if check_0_2 else 'FAIL'} (Expected True)")
+    assert len(raw_composable) > 0, "Raw R composable check must be non-vacuous"
+    assert len(raw_missing) > 0, "Raw R should demonstrate non-transitivity"
+    assert len(closure_composable) > 0, "R^+ transitivity check must be non-vacuous"
+    assert irreflexive and asymmetric and transitive
+
+    print(f"R^+ Irreflexivity Verification:   {'PASS' if irreflexive else 'FAIL'}")
+    print(f"R^+ Asymmetry Verification:       {'PASS' if asymmetric else 'FAIL'} ({len(closure_R)} pairs checked)")
+    print(f"R^+ Transitivity Verification:    {'PASS' if transitive else 'FAIL'} ({len(closure_composable)} composable triples checked)")
+
+    # 5. Specific Edge Case Checks
+    # 0->2 has a length-1 shortcut (t=15) and a mediated path 0->1->2 (t=10,20)
+    check_0_2 = (0, 2) in raw_R
+    check_0_1 = (0, 1) in raw_R
+    print(f"Check (0,2) in R (via 0->1->2):   {'PASS' if check_0_2 else 'FAIL'} (Expected True)")
+    print(f"Check (0,1) not in R (len=1):     {'PASS' if not check_0_1 else 'FAIL'} (Expected False)")
+
 
 if __name__ == "__main__":
     verify_partial_order()
@@ -1696,17 +1724,22 @@ if __name__ == "__main__":
 **Simulation Results:**
 
 ```
-Partial Order Property Verification
-==================================
-Irreflexivity Verification: PASS
-Transitivity Verification:  PASS
-Check 0->2 (via 0->1->2):     PASS (Expected True)
+Partial Order Property Verification (Raw R vs. Closure R^+)
+===========================================================
+Raw R pairs (4):     [(0, 2), (2, 4), (2, 5), (3, 5)]
+Closure R^+ pairs (6): [(0, 2), (0, 4), (0, 5), (2, 4), (2, 5), (3, 5)]
+Raw R composable triples checked: 2
+Raw R transitivity failures:      2 [(0, 2, 4), (0, 2, 5)]
+R^+ Irreflexivity Verification:   PASS
+R^+ Asymmetry Verification:       PASS (6 pairs checked)
+R^+ Transitivity Verification:    PASS (2 composable triples checked)
+Check (0,2) in R (via 0->1->2):   PASS (Expected True)
+Check (0,1) not in R (len=1):     PASS (Expected False)
 ```
 
 **Conclusion:**
 
-The simulation output confirms that the constraints applied to the raw graph topology successfully induce a strict partial order.
-The `PASS` result for irreflexivity verifies that no node exerts effective influence upon itself, confirming the absence of valid cyclic morphisms. The `PASS` result for transitivity confirms that for all valid sequential influence chains ($u \le v$ and $v \le w$), the composite influence $u \le w$ exists and satisfies the requisite constraints. The specific check on the $0 \to 2$ relationship verifies the structure defined in **Effective Influence Encoding** <Ref id="4.2.8" label="§4.2.8" />: although a direct edge exists, the effective influence relation is established only via the mediated path $0 \to 1 \to 2$, demonstrating the correct application of the length constraint ($\ell \ge 2$).
+The simulation output non-vacuously contrasts raw mediated influence $R$ with its nonempty transitive closure $R^+$. Two composable triples in raw $R$, namely $(0, 2, 4)$ and $(0, 2, 5)$, fail single-path transitivity because the timestamps drop across vertex $2$, confirming that raw $R$ is not closed under concatenation. On the transitive closure $R^+$, all irreflexivity, asymmetry (6 ordered pairs), and transitivity (2 composable triples) checks pass non-vacuously. The edge-case checks confirm **Effective Influence Encoding** <Ref id="4.2.8" label="§4.2.8" />: $(0, 2)$ enters $R$ via the mediated path $0 \to 1 \to 2$ rather than the length-1 shortcut, while the unmediated edge $(0, 1)$ is excluded.
 
 **In Plain English:**  
 Section 4.2.11 formalizes the properties of the QBD calculation regarding partial order verification.
@@ -1965,7 +1998,7 @@ end QBD.Ch04
 The machine-checked proofs confirm that diagnostic transport respects identity and composition via binary XOR cancellation, ensuring that the awareness lift satisfies both functorial laws identically. Physical decoding algorithms remain outside this algebraic endofunctor module. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the functoriality claims of **Functoriality of Awareness** <Ref id="4.3.6" label="§4.3.6" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 4.3.6.3.
+Section 4.3.6.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -2072,7 +2105,7 @@ end QBD.Ch04
 The machine-checked proofs confirm that both context extraction and meta-check duplication commute strictly with the awareness lift on all morphisms, establishing naturality of the counit and comultiplication. Dynamical selection rules remain outside this categorical module. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the naturality claims of **Naturality of Transformations** <Ref id="4.3.7" label="§4.3.7" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 4.3.7.3.
+Section 4.3.7.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -2176,7 +2209,7 @@ end QBD.Ch04
 The machine-checked proofs confirm that context extraction and meta-check duplication satisfy both counit identities and coassociativity across all annotated states. Uniqueness of the diagnostic shift map is verified separately in the rigidity module. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the comonad laws of **Axiom Satisfaction** <Ref id="4.3.8" label="§4.3.8" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 4.3.8.4.
+Section 4.3.8.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -2202,8 +2235,8 @@ Section 4.3.9 formalizes the properties of the QBD lemma regarding algebraic rig
 Fix the local triad $p=(v,w,u)$ and label its slots $e_1=(v,w)$, $e_2=(w,u)$, $e_3=(u,v)$. Write $x_j=\mathbf1_E(e_j)\in\mathbb F_2$. The three check operators specified in the statement are (**Algebraic Rigidity of the Annotation Map** <Ref id="4.3.9" label="§4.3.9" />)
 
 $$
-K_1=Z_{e_1}Z_{e_2},\qquad K_2=Z_{e_2}Z_{e_3},\qquad
-K_3=Z_{e_3}Z_{e_1}.
+S_1=Z_{e_1}Z_{e_2},\qquad S_2=Z_{e_2}Z_{e_3},\qquad
+S_3=Z_{e_3}Z_{e_1}.
 $$
 
 On an occupancy ket, the single-edge action is $Z_e|x_e\rangle=(-1)^{x_e}|x_e\rangle$ (**Configuration Space Validity** <Ref id="3.5.3" label="§3.5.3" />). Thus the binary syndrome and its eigenvalue encoding are
@@ -2253,17 +2286,17 @@ Let $X(\Delta E)=\prod_{e\in\Delta E}X_e$ on the edge tensor factors. On one fac
 
 $$
 \begin{aligned}
-K_1X(\Delta E)&=(-1)^{d_1+d_2}X(\Delta E)K_1,\\
-K_2X(\Delta E)&=(-1)^{d_2+d_3}X(\Delta E)K_2,\\
-K_3X(\Delta E)&=(-1)^{d_3+d_1}X(\Delta E)K_3.
+S_1X(\Delta E)&=(-1)^{d_1+d_2}X(\Delta E)S_1,\\
+S_2X(\Delta E)&=(-1)^{d_2+d_3}X(\Delta E)S_2,\\
+S_3X(\Delta E)&=(-1)^{d_3+d_1}X(\Delta E)S_3.
 \end{aligned}
 $$
 
-Thus if $K_j|\psi\rangle=(-1)^{s_j}|\psi\rangle$,
+Thus if $S_j|\psi\rangle=(-1)^{s_j}|\psi\rangle$,
 
 $$
-K_jX(\Delta E)|\psi\rangle
-=(-1)^{u_j}X(\Delta E)K_j|\psi\rangle
+S_jX(\Delta E)|\psi\rangle
+=(-1)^{u_j}X(\Delta E)S_j|\psi\rangle
 =(-1)^{s_j+u_j}X(\Delta E)|\psi\rangle.
 $$
 
@@ -2387,7 +2420,7 @@ end QBD.Ch04
 The machine-checked proofs establish algebraic rigidity and prove uniqueness of equivariant Pauli-frame transport under stabilizer covariance. Continuous gauge-connection holonomies remain outside this discrete Core module. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the rigidity claims of **Algebraic Rigidity of the Annotation Map** <Ref id="4.3.9" label="§4.3.9" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 4.3.9.2.
+Section 4.3.9.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -2545,7 +2578,7 @@ end QBD.Ch04
 The machine-checked proofs establish functorial composition and involutivity of Pauli-frame transport and confirm strict locality of edge-flip syndromes. Multi-fault stochastic decoding thresholds remain outside this discrete Core module. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the frame-tracking claims of **Comonadic Pauli Frame Tracking** <Ref id="4.3.10" label="§4.3.10" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 4.3.10.2.
+Section 4.3.10.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -2711,7 +2744,7 @@ end QBD.Ch04
 The machine-checked proofs assemble the comonad axioms, unique equivariant Pauli-frame transport, local syndrome tracking, and end-to-end awareness comonad field rigidity. Continuum sheaf-theoretic extensions remain outside this discrete Core assembly. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying **Awareness Comonad** <Ref id="4.3.11" label="§4.3.11" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 4.3.11.2.
+Section 4.3.11.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -2732,7 +2765,7 @@ The vacuum has a fundamental temperature of ln(2), representing the exact thermo
 :::info[**Derivation of the Base Conversion Modulus and Prior Uniqueness via Jaynes Maximum Entropy**]
 :::
 
-Given the relational boolean state space of edge candidates $\Sigma = \{0, 1\}$, the following holds: the information modulus $\beta_c = \ln 2$ constitutes the exact base-conversion constant between Shannon bits and natural units ($1\text{ bit} = \ln 2\text{ nats}$). Under Jaynes (1957) Maximum Entropy with bit-flip symmetry $P(0) = P(1)$, the prior distribution on cycle preservation is uniquely determined as the unbiased Bernoulli prior $Q_0 = 1/2$; moreover, the fictitious vacuum temperature $T$ cancels identically out of the microscopic acceptance probabilities for all $T > 0$, establishing that probability is fundamental and temperature is not.
+Given the relational boolean state space of edge candidates $\Sigma = \{0, 1\}$, the following holds: the information modulus $\beta_c = \ln 2$ constitutes the exact base-conversion constant between Shannon bits and natural units ($1\text{ bit} = \ln 2\text{ nats}$). Under maximum entropy with bit-flip symmetry $P(0) = P(1)$, the prior distribution on cycle preservation is uniquely determined as the unbiased Bernoulli prior $Q_0 = 1/2$; moreover, the fictitious vacuum temperature $T$ cancels identically out of the microscopic acceptance probabilities for all $T > 0$, establishing that probability is fundamental and temperature is not.
 
 **In Plain English:**  
 Section 4.4.2 formalizes the properties of the QBD lemma regarding information modulus & prior uniqueness.
@@ -2949,7 +2982,7 @@ end QBDMathlib.Ch04
 The machine-checked proofs confirm the information-modulus scaling relation and derive exact uniformity of any degenerate finite Gibbs equilibrium law. Non-degenerate multi-level Boltzmann ensembles remain outside this degenerate-sector module. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying the modulus claims of **Information Modulus & Prior Uniqueness** <Ref id="4.4.2" label="§4.4.2" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 4.4.2.2.
+Section 4.4.2.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -3049,27 +3082,28 @@ Computational verification of the information-theoretic foundations established 
 
 ```python
 """
-Validation for Monograph Section 4.4.3.3: Information-Theoretic Foundations
+Validation for Monograph Section 4.4.3.2: Information-Theoretic Foundations
 Verifies:
 1. Jaynes (1957) Maximum Entropy on the boolean edge state space.
 2. Exact temperature cancellation across 8 orders of magnitude of beta / T.
-3. Local relational entropy gain Delta S = ln(2) upon 3-cycle closure.
+3. Local relational entropy gain Delta S = ln(2) upon 3-cycle closure via
+   distinct-endpoint simple directed path counting (Lemma 4.4.3.1).
 """
 
 import math
-import numpy as np
 import networkx as nx
+
 
 def run_information_foundations_validation():
     print("=" * 78)
-    print("Section 4.4.3.3 Information-Theoretic Foundations & Temperature Cancellation")
+    print("Section 4.4.3.2 Information-Theoretic Foundations & Temperature Cancellation")
     print("=" * 78)
-    
+
     # 1. Jaynes Maximum Entropy on Boolean Edge Simplex {0, 1}
     p0, p1 = 0.5, 0.5
-    H_shannon = - (p0 * math.log2(p0) + p1 * math.log2(p1))
-    H_nats = - (p0 * math.log(p0) + p1 * math.log(p1))
-    
+    H_shannon = -(p0 * math.log2(p0) + p1 * math.log2(p1))
+    H_nats = -(p0 * math.log(p0) + p1 * math.log(p1))
+
     print("Protocol 1: Jaynes Maximum Entropy on Boolean Edge Space")
     print(f"  Unbiased Bernoulli Prior:         P(edge=0) = {p0:.1f}, P(edge=1) = {p1:.1f}")
     print(f"  Shannon Information Entropy:       {H_shannon:.6f} bits")
@@ -3077,16 +3111,16 @@ def run_information_foundations_validation():
     print(f"  Base-Conversion Modulus beta_c:    ln(2) = {math.log(2.0):.6f}")
     print(f"  Exact Identity:                   H_nats == ln(2): {math.isclose(H_nats, math.log(2.0))}")
     print("-" * 78)
-    
+
     # 2. Temperature Cancellation in Ground-State Relational Dynamics (Delta U = 0)
     print("Protocol 2: Temperature Independence of Acceptance Probabilities (Delta U = 0)")
     print(f"{'T (arbitrary)':<15} | {'beta = 1/T':<15} | {'P_add':<15} | {'P_del':<15}")
     print("-" * 65)
-    
+
     temperatures = [1e-4, 1e-2, 0.1, 0.693147, 1.0, 10.0, 100.0, 1e4]
     p_add_results = []
     p_del_results = []
-    
+
     for T in temperatures:
         beta = 1.0 / T
         # Ground state: Delta U = 0
@@ -3096,17 +3130,17 @@ def run_information_foundations_validation():
         delta_F_add = delta_U - T * delta_S_add  # - T * ln(2)
         # Metropolis: min(1, exp(-beta * delta_F)) = min(1, exp( (T*ln2)/T )) = min(1, 2) = 1.0
         p_add = min(1.0, math.exp(-beta * delta_F_add))
-        
+
         # Deletion mode: Delta S = -ln(2)
         delta_S_del = -math.log(2.0)
         delta_F_del = delta_U - T * delta_S_del  # + T * ln(2)
         # min(1, exp(-beta * delta_F)) = exp(- (T*ln2)/T ) = exp(-ln2) = 0.5
         p_del = math.exp(-beta * delta_F_del)
-        
+
         p_add_results.append(p_add)
         p_del_results.append(p_del)
         print(f"{T:<15.4e} | {beta:<15.4e} | {p_add:<15.6f} | {p_del:<15.6f}")
-        
+
     all_add_unitary = all(math.isclose(p, 1.0) for p in p_add_results)
     all_del_half = all(math.isclose(p, 0.5) for p in p_del_results)
     print("-" * 65)
@@ -3114,29 +3148,40 @@ def run_information_foundations_validation():
     print(f"  P_del == 0.5 across all T: {all_del_half}")
     print(f"  Verdict: Temperature T cancels identically for all T > 0; probability is fundamental.")
     print("-" * 78)
-    
-    # 3. Local Relational Entropy Gain from Loop Closure (Homological Cycle Rank)
-    def relational_entropy(G):
-        # Topological microstate volume: Omega = 2^(b_1) where b_1 = |E| - |V| + c
-        c = nx.number_weakly_connected_components(G)
-        betti_1 = G.number_of_edges() - G.number_of_nodes() + c
-        omega = 2 ** betti_1
-        return math.log(omega)
+
+    # 3. Local Relational Entropy Gain from Loop Closure (Simple Directed Path Count)
+    def count_distinct_endpoint_simple_paths(G):
+        nodes = list(G.nodes())
+        paths = []
+        for u in nodes:
+            for v in nodes:
+                if u != v:
+                    paths.extend(nx.all_simple_paths(G, source=u, target=v))
+        return len(paths)
 
     G_pre = nx.DiGraph([(0, 1), (1, 2)])
-    S_pre = relational_entropy(G_pre)
+    omega_pre = count_distinct_endpoint_simple_paths(G_pre)
+    S_pre = math.log(omega_pre)
+
     G_post = G_pre.copy()
     G_post.add_edge(2, 0)
-    S_post = relational_entropy(G_post)
+    omega_post = count_distinct_endpoint_simple_paths(G_post)
+    S_post = math.log(omega_post)
+
     delta_S = S_post - S_pre
+    assert omega_pre == 3 and omega_post == 6
 
     print("Protocol 3: Local Entropy Gain from Relational Loop Closure")
-    print(f"  Pre-closure Entropy S_pre:        {S_pre:.6f}")
-    print(f"  Post-closure Entropy S_post:      {S_post:.6f}")
+    print(f"  Open 2-path count Omega_pre:      {omega_pre}")
+    print(f"  Closed 3-cycle count Omega_post:  {omega_post}")
+    print(f"  Path Multiplicity Ratio:          {omega_post / omega_pre:.6f}")
+    print(f"  Pre-closure Entropy S_pre:        {S_pre:.6f} nats (ln 3)")
+    print(f"  Post-closure Entropy S_post:      {S_post:.6f} nats (ln 6)")
     print(f"  Measured delta S:                 {delta_S:.6f} nats")
     print(f"  Theoretical ln(2):                {math.log(2.0):.6f} nats")
     print(f"  Exact Match:                      {math.isclose(delta_S, math.log(2.0))}")
     print("=" * 78)
+
 
 if __name__ == "__main__":
     run_information_foundations_validation()
@@ -3146,7 +3191,7 @@ if __name__ == "__main__":
 
 ```text
 ==============================================================================
-Section 4.4.3.3 Information-Theoretic Foundations & Temperature Cancellation
+Section 4.4.3.2 Information-Theoretic Foundations & Temperature Cancellation
 ==============================================================================
 Protocol 1: Jaynes Maximum Entropy on Boolean Edge Space
   Unbiased Bernoulli Prior:         P(edge=0) = 0.5, P(edge=1) = 0.5
@@ -3172,8 +3217,11 @@ T (arbitrary)   | beta = 1/T      | P_add           | P_del
   Verdict: Temperature T cancels identically for all T > 0; probability is fundamental.
 ------------------------------------------------------------------------------
 Protocol 3: Local Entropy Gain from Relational Loop Closure
-  Pre-closure Entropy S_pre:        0.000000
-  Post-closure Entropy S_post:      0.693147
+  Open 2-path count Omega_pre:      3
+  Closed 3-cycle count Omega_post:  6
+  Path Multiplicity Ratio:          2.000000
+  Pre-closure Entropy S_pre:        1.098612 nats (ln 3)
+  Post-closure Entropy S_post:      1.791759 nats (ln 6)
   Measured delta S:                 0.693147 nats
   Theoretical ln(2):                0.693147 nats
   Exact Match:                      True
@@ -3181,7 +3229,7 @@ Protocol 3: Local Entropy Gain from Relational Loop Closure
 ```
 
 **Conclusion:**
-The computational output formally confirms all three foundational pillars: (1) Jaynes maximum entropy on $\{0, 1\}$ evaluates identically to $1\text{ bit} = \ln 2\text{ nats}$; (2) ground-state acceptance rates evaluate identically to $P_{\mathrm{add}} = 1.0$ and $Q_{\mathrm{del}} = 0.5$ across all temperatures $10^{-4} \le T \le 10^4$, proving temperature cancellation; and (3) directed cycle closure yields an exact relational entropy gain of $\Delta S = \ln 2\text{ nats}$.
+The computational output formally confirms all three foundational pillars: (1) maximum entropy on $\{0, 1\}$ evaluates identically to $1\text{ bit} = \ln 2\text{ nats}$; (2) ground-state acceptance rates evaluate identically to $P_{\mathrm{add}} = 1.0$ and $Q_{\mathrm{del}} = 0.5$ across all temperatures $10^{-4} \le T \le 10^4$, confirming temperature cancellation; and (3) distinct-endpoint simple directed path counting on the isolated triad doubles from $3$ to $6$ paths ($S_{\mathrm{pre}} = \ln 3$, $S_{\mathrm{post}} = \ln 6$), yielding an exact relational entropy gain of $\Delta S_{\mathrm{close}} = \ln 2\text{ nats}$.
 
 **In Plain English:**  
 Section 4.4.3.2 formalizes the properties of the QBD calculation regarding information foundations & cancellation.
@@ -3246,7 +3294,7 @@ end QBDMathlib.Ch04
 The machine-checked proofs derive the exact logarithmic closure entropy directly from uniform probability laws on finite pre- and post-closure supports. Nonequilibrium non-uniform distributions remain outside this uniform-law module. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying the closure-entropy claims of **Entropy of Closure** <Ref id="4.4.3" label="§4.4.3" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 4.4.3.3.
+Section 4.4.3.3 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -3357,16 +3405,16 @@ end QBDMathlib.Ch04
 The machine-checked proofs derive exact dimensional equipartition directly from cyclic permutation invariance across finite dimensional shares. Anisotropic symmetry breaking remains outside this cyclic-invariance module. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying the equipartition claims of **Dimensional Equipartition** <Ref id="4.4.4" label="§4.4.4" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 4.4.4.2.
+Section 4.4.4.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
 ### 4.4.5 Lemma: Geometric Self-Energy {#4.4.5}
 
-:::info[**Simplicial Interaction Boundary Permittivity via Triad Port Configuration Combinatorics**]
+:::info[**Simplicial Interaction Boundary Permittivity ($\Lambda_0 = 2^{-6}$) via Triad Port Configuration Combinatorics, Distinct from Per-Channel Self-Energy ($\varepsilon_0 = \ln 2 / 3$)**]
 :::
 
-Let each of a triad's three vertices carry two stipulated routing-decision variables, and let the six binary variables be independent and fair. Then one specified joint alignment has probability $\Lambda_0=2^{-6}=1/64$ (**Information-Theoretic Foundations** <Ref id="4.4.1" label="§4.4.1" />).
+Let each of a triad's three vertices carry two stipulated routing-decision variables, and let the six binary variables be independent and fair. Then one specified joint alignment has simplicial permittivity probability $\Lambda_0=2^{-6}=1/64$ (**Information-Theoretic Foundations** <Ref id="4.4.1" label="§4.4.1" />).
 
 **In Plain English:**  
 Section 4.4.5 formalizes the properties of the QBD lemma regarding geometric self-energy.
@@ -3451,13 +3499,13 @@ end QBDMathlib.Ch04
 The machine-checked proofs establish the geometric self-energy formula directly from independent product closure laws. Correlated multi-cycle interactions remain outside this independent-law module. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying the self-energy claims of **Geometric Self-Energy** <Ref id="4.4.5" label="§4.4.5" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 4.4.5.2.
+Section 4.4.5.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
 ### 4.4.6 Lemma: Catalysis Coefficient {#4.4.6}
 
-:::info[**Unique Linear Markov Jump Generator via Arrhenius Defect Relaxation and Move Additivity**]
+:::info[**Unique Affine Catalytic Slope ($\lambda_0 = e - 1$) via Unit-Nat Reference Pinning**]
 :::
 
 Let the catalytic factor be restricted to the affine family $f(s)=1+\lambda s$ and impose the unit-nat reference value $f(1)=e$. Then $\lambda=e-1$ is the unique coefficient in that family (**Information-Theoretic Foundations** <Ref id="4.4.1" label="§4.4.1" />).
@@ -3469,7 +3517,7 @@ Section 4.4.6 formalizes the properties of the QBD lemma regarding catalysis coe
 
 ### 4.4.6.1 Proof: Catalysis Coefficient {#4.4.6.1}
 
-:::tip[**Derivation of the Catalytic Relaxation Constant via Arrhenius Rates and Markov Generator Linearity**]
+:::tip[**Derivation of the Catalytic Slope from the Affine Family and Unit-Nat Reference**]
 :::
 
 **I. Endpoint Conditions as a Linear System**
@@ -3558,7 +3606,7 @@ end QBDMathlib.Ch04
 The machine-checked proofs confirm that $\mathrm{e} - 1$ is the unique strictly positive real solution matching the unit-step exponential catalysis condition. Off-reference parameter regimes remain outside this constitutive identity. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying the catalysis claims of **Catalysis Coefficient** <Ref id="4.4.6" label="§4.4.6" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 4.4.6.3.
+Section 4.4.6.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -3835,7 +3883,7 @@ end QBDMathlib.Ch04
 The machine-checked proofs establish strict positivity of $1 / \sqrt{2\pi}$, certify the Gaussian lattice Poisson summation and normalization identities, and bound the discrete lattice correction explicitly. Higher-dimensional curved-lattice extensions remain outside this real-analysis module. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying the friction claims of **Friction Coefficient** <Ref id="4.4.7" label="§4.4.7" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 4.4.7.4.
+Section 4.4.7.3 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -3912,7 +3960,7 @@ end QBDMathlib.Ch04
 The machine-checked proof unites maximum-entropy prior uniqueness, closure entropy, three-channel equipartition, six-port self-energy, catalysis uniqueness, and Gaussian lattice friction bounds into a single closed real-analysis theorem. Dimensional unit calibrations remain outside this dimensionless assembly. The Lean 4 and Mathlib kernel accepts the closed proof term using only standard axioms, certifying the logical synthesis of **Information-Theoretic Foundations** <Ref id="4.4.8" label="§4.4.8" />.
 
 **In Plain English:**  
-Section 4.4.8.1 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
+Section 4.4.8.1 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -3921,7 +3969,7 @@ Section 4.4.8.1 formalizes the properties of the QBD type-theoretic regarding va
 :::tip[**Algorithmic Implementation of the Rewrite Rule $\mathcal{R}$ by Thermodynamic Modulation**]
 :::
 
-The **Universal Constructor** $\mathcal{R}$ is defined as a stochastic map $\mathcal{R}: \mathbf{AnnCG} \to \mathcal{P}(\mathbf{CG})$ that transforms an annotated graph $(G, \sigma)$ into a probability distribution over potential successor states. The constructor operates via a strictly defined sequence of **Scanning**, **Validation**, and **Weighting**, formally implemented by the following algorithm: [**(Gillespie, 1977)**](/monograph/appendices/a-references#A.39)
+The **Universal Constructor** $\mathcal{R}$ is defined as a stochastic map $\mathcal{R}: \mathbf{AnnCG} \to \mathcal{P}(\mathbf{CG})$ that transforms an annotated graph $(G, \sigma)$ into a probability distribution over potential successor states. The constructor prepares a synchronous discrete-time parallel batch of independent Bernoulli and categorical proposals (subsequently resolved with reciprocal filtering in the evolution operator) via a strictly defined sequence of **Scanning**, **Validation**, and **Weighting**, formally implemented by the following algorithm:
 
 ```python
 def R(annotated_graph, T, mu, lambda_cat):
@@ -4060,7 +4108,7 @@ Section 4.5.3 formalizes the properties of the QBD definition regarding addition
 :::tip[**Destructive Operation Proposing Edge Removals via Deletion Mode**]
 :::
 
-The **Deletion Mode** is defined as the destructive operation of the Action Layer, acting on directed 3-cycles governed by the **Geometric Quantum** <Ref id="2.3.3" label="§2.3.3" />. It generates a set of tuples `(target_edge, P_del)`, where $P_{del}$ is the catalysis-boosted probability derived from the **Catalytic Tension Factor** <Ref id="4.5.2" label="§4.5.2" />.
+The **Deletion Mode** is defined as the destructive operation of the Action Layer, acting on directed 3-cycles governed by the **Geometric Quantum** <Ref id="2.3.3" label="§2.3.3" />. It generates a set of cycle-level proposal tuples `(cycle, P_del)`, where $P_{\mathrm{del}}$ is the catalysis-boosted, friction-damped trigger probability derived from the **Catalytic Tension Factor** <Ref id="4.5.2" label="§4.5.2" />; whenever a cycle triggers during realization, one of its three directed edges is selected uniformly at random for excision.
 
 **Lean 4 (`QBD.Ch04.Defs`):**
 
@@ -4106,7 +4154,7 @@ Section 4.5.6 formalizes the properties of the QBD lemma regarding addition prob
 
 **I. Thermodynamic Factor and Barrierless Condition**
 
-Let $T>0$ and let the thermodynamic acceptance factor be
+Let $T>0$ and let the clipped exponential Metropolis-Hastings acceptance factor <Cite id="A.84" label="(Metropolis et al., 1953)" /> <Cite id="A.57" label="(Hastings, 1970)" /> be
 
 $$
 P_{thermo}=\min\{1,e^{-\Delta F/T}\},\qquad
@@ -4238,7 +4286,7 @@ end QBDMathlib.Ch04
 The machine-checked proofs confirm that zero-stress addition is barrierless with probability one, verify the exponential damping baseline, and establish that addition probability lies strictly in $(0, 1]$ for all nonnegative parameters. Concurrent multi-site interference remains outside this single-candidate weight check. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying the probability bounds of **Addition Probability** <Ref id="4.5.6" label="§4.5.6" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 4.5.6.3.
+Section 4.5.6.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -4410,7 +4458,7 @@ end QBDMathlib.Ch04
 The machine-checked proofs establish the baseline deletion probability, unit-interval bounds, exact catalytic deletion-to-addition ratio, and normalization of the four-outcome triangle deletion law. Shared-edge overlap between distinct triangles is resolved separately in the synchronous tick kernel. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying the deletion-law claims of **Deletion Probability** <Ref id="4.5.7" label="§4.5.7" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 4.5.7.3.
+Section 4.5.7.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -4425,7 +4473,7 @@ Let the annotated graph $(G, \sigma)$ evolve stochastically under the constructo
 
 **II. Base Probability Calibration**
 
-The base thermodynamic probabilities are calibrated at the critical vacuum temperature. Edge additions occur barrierless with unitary probability $\mathbb{P}_{\text{acc,thermo}} = 1$ according to **Addition Probability** <Ref id="4.5.6" label="§4.5.6" />. Edge deletions face an entropic barrier, yielding a half-unit probability $\mathbb{P}_{\text{del,thermo}} = 1/2$ according to **Deletion Probability** <Ref id="4.5.7" label="§4.5.7" />.
+The base thermodynamic probabilities are evaluated under the $T_c = \ln 2$ energy-scale normalization. Edge additions occur barrierless with unitary probability $\mathbb{P}_{\text{acc,thermo}} = 1$ according to **Addition Probability** <Ref id="4.5.6" label="§4.5.6" />. Edge deletions face an entropic barrier, yielding a half-unit probability $\mathbb{P}_{\text{del,thermo}} = 1/2$ according to **Deletion Probability** <Ref id="4.5.7" label="§4.5.7" />.
 
 Writing $p_{\mathrm{bare}}$ and $q_{\mathrm{bare}}$ for the two thermodynamic baselines, the zero addition barrier and one-bit deletion cost give
 
@@ -4582,7 +4630,7 @@ end QBDMathlib.Ch04
 The machine-checked proofs wire the universal constructor synthesis directly to the normalized frozen-tick transition kernel, certifying positive frozen-site trial weights and kernel quiescence. Continuum partial-differential-equation limits remain outside this discrete-tick formal assembly. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying **Universal Constructor** <Ref id="4.5.8" label="§4.5.8" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 4.5.8.1.
+Section 4.5.8.1 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -4901,7 +4949,7 @@ end QBDMathlib.Ch04
 The machine-checked proofs confirm that independent frozen-snapshot trials induce a nonnegative normalized pushforward kernel whose Euclidean action adds linearly across trials and characterizes deterministic transitions exactly. Continuum path-integral limits remain outside this finite-tick formalization. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying the transition-measure claims of **Euclidean Transition Measure** <Ref id="4.6.3" label="§4.6.3" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 4.6.3.4.
+Section 4.6.3.3 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -5055,97 +5103,21 @@ noncomputable section
 
 variable {X Y : Type*} [Fintype X] [Fintype Y]
 
-private theorem neg_mul_log_mul (a b : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b) :
-    -(a * b * Real.log (a * b)) =
-      b * (-(a * Real.log a)) + a * (-(b * Real.log b)) := by
-  rcases ha.eq_or_lt with zero | pos
-  · simp [← zero]
-  rcases hb.eq_or_lt with zero | positive
-  · simp [← zero]
-  rw [Real.log_mul pos.ne' positive.ne']
-  ring
-
 theorem trajectory_entropy_chain_rule (p : FiniteLaw X) (K : X → FiniteLaw Y) :
     shannonEntropy (fun xy : X × Y => p.weight xy.1 * (K xy.1).weight xy.2) =
-      shannonEntropy p.weight + ∑ x, p.weight x * shannonEntropy (K x).weight := by
-  unfold shannonEntropy
-  rw [Fintype.sum_prod_type]
-  calc
-    _ = ∑ x, (-(p.weight x * Real.log (p.weight x)) +
-        p.weight x * ∑ y, -((K x).weight y * Real.log ((K x).weight y))) := by
-      apply Finset.sum_congr rfl
-      intro x _
-      simp_rw [neg_mul_log_mul _ _ (p.nonneg x) ((K x).nonneg _), Finset.sum_add_distrib,
-        ← Finset.mul_sum, ← Finset.sum_mul, (K x).total, one_mul]
-    _ = _ := Finset.sum_add_distrib
+      shannonEntropy p.weight + ∑ x, p.weight x * shannonEntropy (K x).weight :=
+  QBDMathlib.trajectory_entropy_chain_rule p K
 
 theorem trajectory_entropy_monotone (p : FiniteLaw X) (K : X → FiniteLaw Y) :
     shannonEntropy p.weight ≤
-      shannonEntropy (fun xy : X × Y => p.weight xy.1 * (K xy.1).weight xy.2) := by
-  rw [trajectory_entropy_chain_rule]
-  apply le_add_of_nonneg_right
-  apply Finset.sum_nonneg
-  intro x _
-  apply mul_nonneg (p.nonneg x)
-  apply Finset.sum_nonneg
-  intro y _
-  have leOne : (K x).weight y ≤ 1 := by
-    rw [← (K x).total]
-    exact Finset.single_le_sum (fun z _ => (K x).nonneg z) (Finset.mem_univ y)
-  exact neg_nonneg.mpr (mul_nonpos_of_nonneg_of_nonpos ((K x).nonneg y)
-    (Real.log_nonpos ((K x).nonneg y) leOne))
-
-private theorem relative_term_lower {a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b)
-    (support : 0 < a → 0 < b) : a - b ≤ a * Real.log (a / b) := by
-  rcases ha.eq_or_lt with zero | pos
-  · simpa [← zero] using (neg_nonpos.mpr hb)
-  have bp := support pos
-  have logBound := mul_le_mul_of_nonneg_left
-    (Real.log_le_sub_one_of_pos (div_pos bp pos)) ha
-  rw [Real.log_div bp.ne' pos.ne'] at logBound
-  rw [Real.log_div pos.ne' bp.ne']
-  have clear : a * (b / a - 1) = b - a := by field_simp
-  rw [clear] at logBound
-  linarith
+      shannonEntropy (fun xy : X × Y => p.weight xy.1 * (K xy.1).weight xy.2) :=
+  QBDMathlib.trajectory_entropy_monotone p K
 
 /-- Log-sum inequality with the support condition for finite real KL. -/
 theorem finite_log_sum (a b : X → ℝ) (ha : ∀ x, 0 ≤ a x) (hb : ∀ x, 0 ≤ b x)
     (support : ∀ x, 0 < a x → 0 < b x) :
-    mass a * Real.log (mass a / mass b) ≤ finiteKL a b := by
-  classical
-  by_cases zero : mass a = 0
-  · have zeroAt (x : X) : a x = 0 := by
-      have bound : a x ≤ mass a := Finset.single_le_sum (fun y _ => ha y) (Finset.mem_univ x)
-      linarith [ha x]
-    simp [zero, finiteKL, zeroAt]
-  have ap : 0 < mass a := lt_of_le_of_ne (Finset.sum_nonneg (fun x _ => ha x)) (Ne.symm zero)
-  have bp : 0 < mass b := by
-    by_contra! notPos
-    have allZero : ∀ x, a x = 0 := by
-      intro x
-      have bound : b x ≤ mass b := Finset.single_le_sum (fun y _ => hb y) (Finset.mem_univ x)
-      by_contra ne
-      have := support x (lt_of_le_of_ne (ha x) (Ne.symm ne))
-      linarith
-    exact zero (by simp [mass, allZero])
-  let ratio := mass a / mass b
-  have ratioPos : 0 < ratio := div_pos ap bp
-  have expand (x : X) :
-      a x * Real.log (a x / (b x * ratio)) =
-        a x * Real.log (a x / b x) - a x * Real.log ratio := by
-    rcases (ha x).eq_or_lt with h | h
-    · simp [← h]
-    rw [show a x / (b x * ratio) = (a x / b x) / ratio by ring,
-      Real.log_div (div_pos h (support x h)).ne' ratioPos.ne']
-    ring
-  have sumBound := Finset.sum_le_sum (s := (Finset.univ : Finset X)) (fun x _ =>
-    relative_term_lower (ha x) (mul_nonneg (hb x) ratioPos.le)
-      (fun positive => mul_pos (support x positive) ratioPos))
-  simp_rw [expand, Finset.sum_sub_distrib, ← Finset.sum_mul] at sumBound
-  change mass a - mass b * ratio ≤ finiteKL a b - mass a * Real.log ratio at sumBound
-  have cancel : mass b * ratio = mass a := by dsimp [ratio]; field_simp
-  rw [cancel, sub_self] at sumBound
-  exact sub_nonneg.mp sumBound
+    mass a * Real.log (mass a / mass b) ≤ finiteKL a b :=
+  QBDMathlib.finite_log_sum a b ha hb support
 
 theorem finite_kl_data_processing (p q : FiniteLaw X) (K : X → FiniteLaw Y)
     (support : ∀ x, 0 < p.weight x → 0 < q.weight x) :
@@ -5196,7 +5168,7 @@ end QBDMathlib.Ch04
 The machine-checked proofs establish the finite trajectory entropy chain rule, monotone growth of trajectory entropy, the finite log-sum inequality, and contraction of Kullback-Leibler divergence under Markov kernels. Infinite-state continuous limits remain outside this finite-kernel module. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying the irreversibility claims of **Thermodynamic Arrow** <Ref id="4.6.4" label="§4.6.4" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 4.6.4.5.
+Section 4.6.4.3 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -5927,7 +5899,7 @@ end QBDMathlib.Ch04
 The machine-checked proofs derive both birth and retention marginals directly from the normalized frozen-tick pushforward sampler, establish the exact expected change in the directed triangle count, and certify explicit upper and lower incidence bounds on one-tick drift. Continuum partial-differential-equation limits remain outside this finite-tick drift certificate. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying the drift claims of **Conditional Triangle Drift** <Ref id="4.6.5" label="§4.6.5" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 4.6.5.4.
+Section 4.6.5.3 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -6140,7 +6112,7 @@ end QBD.Ch04
 The machine-checked proofs establish the exact fixed-point condition for evolved edges and confirm that unpumped snapshots lacking deletion triggers and surviving additions remain strictly quiescent. Driven open-boundary dynamics remain outside this unpumped fixed-point module. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the quiescence claims of **Exact Unpumped Quiescence** <Ref id="4.6.6" label="§4.6.6" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 4.6.6.4.
+Section 4.6.6.3 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -6293,7 +6265,7 @@ end QBD.Ch04
 The machine-checked proofs confirm that causal heights grow by at most one per logical tick, yielding an injective finite-state encoding of all active snapshots reachable within any finite horizon. Unbounded-horizon reduction is handled separately by shift equivariance. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the height-bound claims of **Finite-Horizon Height Bound** <Ref id="4.6.7" label="§4.6.7" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 4.6.7.3.
+Section 4.6.7.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -6469,7 +6441,7 @@ end QBD.Ch04
 The machine-checked proofs establish that translating all active edge heights by a common offset preserves pairwise comparisons, commutes identically with source-side creation and one-tick evolution, and admits bounded shift representatives. Historical birth ticks remain unshifted in the archival ledger. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the shift-equivariance claims of **Common-Height Shift Equivariance** <Ref id="4.6.8" label="§4.6.8" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 4.6.8.3.
+Section 4.6.8.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -6570,7 +6542,7 @@ end QBDMathlib.Ch04
 The machine-checked proofs wire the emergent-dynamics synthesis directly to the normalized frozen-tick transition kernel, combining conditional triangle drift, quiescence, and trial-weight positivity. Discrete scheduler permutation invariance is certified in the companion Core module. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying **Emergent Dynamics** <Ref id="4.6.9" label="§4.6.9" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 4.6.9.1.
+Section 4.6.9.1 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -6670,7 +6642,7 @@ end QBD.Ch04
 The machine-checked proofs establish permutation invariance of the discrete evolution operator across arbitrary reorderings of mutually disjoint local updates. Overlapping conflict resolution is handled separately in Chapter 3. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the scheduler-confluence claims of **Emergent Dynamics** <Ref id="4.6.9" label="§4.6.9" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 4.6.9.2.
+Section 4.6.9.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -6843,7 +6815,7 @@ end QBDMathlib.Ch04
 The machine-checked proofs establish exact equivalence between quasi-stationary distributions and positive left Perron eigenvectors of finite substochastic matrices and construct irreducible Perron data directly. Infinite-state Markov chains remain outside this finite-matrix module. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying the Perron claims of **Perron Characterization of the QSD** <Ref id="4.7.2" label="§4.7.2" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 4.7.2.3.
+Section 4.7.2.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -6950,7 +6922,7 @@ end QBDMathlib.Ch04
 The machine-checked proofs confirm that evolving a quasi-stationary distribution under powers of a finite killed kernel scales the vector by exact powers of the Perron eigenvalue, yielding a strictly geometric absorption lifetime. Convergence from non-stationary initial laws is verified in the subsequent spectral module. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying the lifetime claims of **Geometric Lifetime from the QSD** <Ref id="4.7.3" label="§4.7.3" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 4.7.3.3.
+Section 4.7.3.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -7169,7 +7141,7 @@ end QBDMathlib.Ch04
 The machine-checked proofs decompose powers of a primitive killed kernel into the rank-one Perron projection plus a contracting spectral remainder, certifying uniform all-time exponential total-variation convergence of conditioned distributions. Periodic chains remain outside the primitive spectral-gap hypothesis. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying the convergence claims of **Conditional Spectral Convergence** <Ref id="4.7.4" label="§4.7.4" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 4.7.4.3.
+Section 4.7.4.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -7389,4 +7361,6 @@ end QBDMathlib.Ch04
 The machine-checked proofs assemble Perron existence, exact geometric lifetimes, and primitive spectral-gap contraction into closed theorems certifying quasi-stationarity and exponential conditioned convergence for finite killed kernels. Infinite-state and time-inhomogeneous chains remain outside this finite-matrix assembly. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying the logical synthesis of **Finite-Kernel Quasi-Stationarity** <Ref id="4.7.5" label="§4.7.5" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 4.7.5.1.
+Section 4.7.5.1 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
+
+---

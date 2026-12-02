@@ -1,11 +1,11 @@
 ------------------------------------------------------------------------
-§15.4.5.2 Sub-Ensemble Correlation Sorting
+§15.5.5.2 Sub-Ensemble Correlation Sorting
 ------------------------------------------------------------------------
 Aggregate Screen Fringe Visibility: 0.000000
 Eraser D1 (+) Sub-Ensemble Visibility: 1.000000
 Eraser D2 (-) Sub-Ensemble Visibility: 1.000000
 Sub-Ensemble Recombination Error: 2.220446e-16
-No-Signaling Invariance: verified (V_agg = 0.0, V_pm = 1.0)
+Conditional Phase Difference: 3.141593
 ------------------------------------------------------------------------
 | State Channel                |   Probability |   Coherence |rho_01| |   Visibility V | Phase Shift   |
 |------------------------------|---------------|----------------------|----------------|---------------|

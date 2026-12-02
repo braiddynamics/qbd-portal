@@ -3,7 +3,7 @@
 ------------------------------------------------------------------------------
 Initial Black Hole Mass M_0: 100.0 M_Pl
 Initial Bekenstein-Hawking Entropy S_0: 125663.7 nats
-Calculated Page Time Ratio t_Page / t_evap: 0.5680 (~56.79% lifetime)
+Calculated Page Time Ratio t_Page / t_evap: 0.5680 (~56.80% lifetime)
 Maximum Entanglement Entropy at Page Time: 71807.8 nats
 Final Radiation Entanglement Entropy S_rad(t_evap): 0.0 nats (Pure state: pass)
 ------------------------------------------------------------------------------

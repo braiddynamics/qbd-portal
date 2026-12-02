@@ -3,8 +3,8 @@ import numpy as np
 from scipy.optimize import curve_fit
 
 def verify_ryu_takayanagi_scaling():
-    """§16.1.7.1: MERA min-cut entropy S vs boundary size L and bond dimension chi."""
-    print("Discrete MERA Min-Cut & Bond Dimension Scaling (Section 16.1.7.1)")
+    """§16.1.8.1: MERA-like graph cut capacity S vs boundary size L and bond dimension chi."""
+    print("Discrete MERA Min-Cut & Bond Dimension Scaling (Section 16.1.8.1)")
     print("=" * 75)
 
     # 1. Bulk Geometry Construction (MERA / AdS Discretization)
@@ -39,7 +39,7 @@ def verify_ryu_takayanagi_scaling():
     bond_dimensions = [2, 4, 8]
     region_sizes = [2, 4, 8, 16, 32, 64]
 
-    print(f"{'Bond Dim (chi)':<15} | {'Region (L)':<12} | {'Min-Cut (|Cut|)':<16} | {'Entropy S(L, chi)':<18} | {'Ratio S/ln(L)'}")
+    print(f"{'Bond Dim (chi)':<15} | {'Region (L)':<12} | {'Min-Cut (|Cut|)':<16} | {'Capacity C(L, chi)':<18} | {'Ratio S/ln(L)'}")
     print("-" * 75)
 
     for chi in bond_dimensions:
@@ -59,6 +59,7 @@ def verify_ryu_takayanagi_scaling():
             cut_val, _ = nx.minimum_cut(G, "SOURCE", "SINK")
             entropy = cut_val * ln_chi
 
+            assert cut_val == np.log2(L) + 2
             cut_values.append(cut_val)
             entropies.append(entropy)
 
@@ -81,14 +82,14 @@ def verify_ryu_takayanagi_scaling():
 
         print("-" * 75)
         print(f"Fit Results (chi = {chi}):")
-        print(f"  Fitted Central Charge (c_eff): {c_eff_fit:.4f}  (Theoretical MERA Target = {c_theory:.4f})")
+        print(f"  Logarithmic Fit Coefficient (c_eff): {c_eff_fit:.4f}  (Dyadic Fixture Target = {c_theory:.4f})")
         print(f"  Geometric Offset (k):         {k_fit:.4f}")
         print("-" * 75)
 
     print("checks:")
-    print("1. Min-Cut Network Optimization       : pass (Edmonds-Karp Max-Flow Converged)")
+    print("1. Minimum cut                        : pass (dyadic fixture counts)")
     print("2. Bond Dimension Scaling (ln chi)    : pass (Exact Proportionality Verified)")
-    print("3. Holographic Central Charge Scaling : pass (c_eff ~ log2(chi))")
+    print("3. Logarithmic Capacity Scaling       : fitted on the listed sizes")
     print("=" * 75)
 
 if __name__ == "__main__":

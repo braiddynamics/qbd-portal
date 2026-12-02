@@ -1,6 +1,6 @@
-Discrete MERA Min-Cut & Bond Dimension Scaling (Section 16.1.7.1)
+Discrete MERA Min-Cut & Bond Dimension Scaling (Section 16.1.8.1)
 ===========================================================================
-Bond Dim (chi)  | Region (L)   | Min-Cut (|Cut|)  | Entropy S(L, chi)  | Ratio S/ln(L)
+Bond Dim (chi)  | Region (L)   | Min-Cut (|Cut|)  | Capacity C(L, chi) | Ratio S/ln(L)
 ---------------------------------------------------------------------------
 2               | 2            | 3.0              | 2.0794             | 3.0000
 2               | 4            | 4.0              | 2.7726             | 2.0000
@@ -10,7 +10,7 @@ Bond Dim (chi)  | Region (L)   | Min-Cut (|Cut|)  | Entropy S(L, chi)  | Ratio S
 2               | 64           | 8.0              | 5.5452             | 1.3333
 ---------------------------------------------------------------------------
 Fit Results (chi = 2):
-  Fitted Central Charge (c_eff): 3.0000  (Theoretical MERA Target = 3.0000)
+  Logarithmic Fit Coefficient (c_eff): 3.0000  (Dyadic Fixture Target = 3.0000)
   Geometric Offset (k):         1.3863
 ---------------------------------------------------------------------------
 4               | 2            | 3.0              | 4.1589             | 6.0000
@@ -21,7 +21,7 @@ Fit Results (chi = 2):
 4               | 64           | 8.0              | 11.0904            | 2.6667
 ---------------------------------------------------------------------------
 Fit Results (chi = 4):
-  Fitted Central Charge (c_eff): 6.0000  (Theoretical MERA Target = 6.0000)
+  Logarithmic Fit Coefficient (c_eff): 6.0000  (Dyadic Fixture Target = 6.0000)
   Geometric Offset (k):         2.7726
 ---------------------------------------------------------------------------
 8               | 2            | 3.0              | 6.2383             | 9.0000
@@ -32,11 +32,11 @@ Fit Results (chi = 4):
 8               | 64           | 8.0              | 16.6355            | 4.0000
 ---------------------------------------------------------------------------
 Fit Results (chi = 8):
-  Fitted Central Charge (c_eff): 9.0000  (Theoretical MERA Target = 9.0000)
+  Logarithmic Fit Coefficient (c_eff): 9.0000  (Dyadic Fixture Target = 9.0000)
   Geometric Offset (k):         4.1589
 ---------------------------------------------------------------------------
 checks:
-1. Min-Cut Network Optimization       : pass (Edmonds-Karp Max-Flow Converged)
+1. Minimum cut                        : pass (dyadic fixture counts)
 2. Bond Dimension Scaling (ln chi)    : pass (Exact Proportionality Verified)
-3. Holographic Central Charge Scaling : pass (c_eff ~ log2(chi))
+3. Logarithmic Capacity Scaling       : fitted on the listed sizes
 ===========================================================================

@@ -292,7 +292,7 @@ end QBDMathlib.Ch14
 The Lean 4 kernel with Mathlib verifies that normalized non-negative smoothing kernels preserve constants, respect two-sided bounds, and maintain strict positivity for the averaged lapse field. All finite-sum inequalities are checked symbolically. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Local Causal Averages** <Ref id="14.1.3" label="§14.1.3" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 14.1.3.3.
+Section 14.1.3.3 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -464,7 +464,7 @@ end QBDMathlib.Ch14
 The Lean 4 kernel with Mathlib certifies that summable step norms in complete normed spaces guarantee unique limits and that continuous embeddings keep limits consistent across all levels of an infinite Sobolev ladder. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Sobolev Convergence** <Ref id="14.1.4" label="§14.1.4" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 14.1.4.2.
+Section 14.1.4.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -689,7 +689,7 @@ end QBDMathlib.Ch14
 The Lean 4 kernel with Mathlib combines local causal averaging bounds with complete-space Sobolev convergence to certify a unique, strictly positive, smooth continuum lapse function. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Smoothness of the Lapse** <Ref id="14.1.2" label="§14.1.2" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 14.1.5.2.
+Section 14.1.5.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -939,7 +939,7 @@ end QBDMathlib.Ch14
 The Lean 4 kernel with Mathlib constructs an invertible spatial triad from Cholesky/spectral positivity and lifts it to an explicit invertible $4 \times 4$ ADM tetrad satisfying $e^\top \eta e = g_{\mathrm{ADM}}$. It further certifies exact determinant identity $\det(g_{\mathrm{ADM}}) = -N^2 \det(g) < 0$. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Emergent Tetrad** <Ref id="14.2.3" label="§14.2.3" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 14.2.3.2.
+Section 14.2.3.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -1080,7 +1080,7 @@ end QBD.Ch14
 The Lean 4 Core kernel verifies that acyclicity induces a strict partial order and that any order isomorphism maps causal futures, pasts, and Alexandrov diamonds bijectively between the discrete graph and the continuum relation. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Causal Isomorphism** <Ref id="14.2.4" label="§14.2.4" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 14.2.4.2.
+Section 14.2.4.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -1307,7 +1307,7 @@ end QBDMathlib.Ch14
 The Lean 4 kernel with Mathlib verifies continuity of quadratic forms on converging metric sequences, exact ADM line-element decomposition, three-dimensional spatial positivity, timelike direction existence, and the exact zero-shift light-cone condition. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Coincidence of Null Cones** <Ref id="14.2.5" label="§14.2.5" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 14.2.5.2.
+Section 14.2.5.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -1423,7 +1423,7 @@ end QBD.Ch14
 The Lean 4 Core kernel proves constructively that acyclicity rules out all closed positive-length causal walks and constructs explicit finite sublists for every discrete causal diamond. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Global Hyperbolicity** <Ref id="14.2.6" label="§14.2.6" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 14.2.6.2.
+Section 14.2.6.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -1518,7 +1518,7 @@ end QBDMathlib.Ch14
 The Lean 4 kernel with Mathlib certifies that a global time function forbids closed causal curves and that closed causal diamonds inside compact cylinders, as well as their time-slab intersections and finite discrete diamonds, are compact. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Global Hyperbolicity** <Ref id="14.2.6" label="§14.2.6" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 14.2.6.3.
+Section 14.2.6.3 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -2075,7 +2075,7 @@ end QBDMathlib.Ch14
 The Lean 4 kernel with Mathlib proves the Euler-Lagrange equations from smooth compactly supported variations, establishes uniqueness of lowered Christoffel symbols, and derives the exact geodesic equations for both the kinetic and proper-time actions. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Geodesic Motion** <Ref id="14.2.7" label="§14.2.7" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 14.2.7.2.
+Section 14.2.7.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -2367,7 +2367,7 @@ end QBDMathlib.Ch14
 The Lean 4 kernel with Mathlib unifies ADM tetrad construction, causal order isomorphism, light-cone alignment, global hyperbolicity, and geodesic motion into a single machine-checked Lorentzian manifold certificate. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Emergent Lorentzian Manifold** <Ref id="14.2.2" label="§14.2.2" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 14.2.8.2.
+Section 14.2.8.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -2790,7 +2790,7 @@ end QBDMathlib.Ch14
 The Lean 4 kernel with Mathlib certifies proper orthochronous Lorentz closure, forward-cone preservation, Lebesgue volume invariance of Poincaré transformations, exact smeared-field covariance, and unitarity of self-adjoint exponentials. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Poincaré Covariance** <Ref id="14.3.3" label="§14.3.3" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 14.3.3.2.
+Section 14.3.3.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -2917,7 +2917,7 @@ end QBDMathlib.Ch14
 The Lean 4 kernel with Mathlib verifies that unique stationary laws inherit every commuting symmetry, unit rays are unique up to phase, and vacuum-fixing unitary intertwiners preserve all Wightman $n$-point correlation functions identically. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Vacuum Invariance (Haar Measure)** <Ref id="14.3.4" label="§14.3.4" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 14.3.4.2.
+Section 14.3.4.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -3257,7 +3257,7 @@ end QBDMathlib.Ch14
 The Lean 4 kernel with Mathlib constructs explicit orthochronous Lorentz boosts to drive any spacelike four-momentum to negative energy, proving that boost-covariant non-negative energy confines the entire energy-momentum spectrum to the closed forward light cone. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Spectral Condition** <Ref id="14.3.5" label="§14.3.5" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 14.3.5.2.
+Section 14.3.5.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -3542,7 +3542,7 @@ end QBD.Ch14
 The Lean 4 Core kernel verifies symmetry of graph spacelike separation and proves exact Koszul-graded supercommutation for disjointly supported tensor operators directly in the core calculus. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Microcausality** <Ref id="14.3.6" label="§14.3.6" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 14.3.6.3.
+Section 14.3.6.3 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -3625,7 +3625,7 @@ end QBDMathlib.Ch14
 The Lean 4 kernel with Mathlib lifts Core Koszul supercommutation through ring representations and proves that dense-domain weak convergence preserves exact graded commutation or anticommutation in the continuum limit. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Microcausality** <Ref id="14.3.6" label="§14.3.6" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 14.3.6.4.
+Section 14.3.6.4 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -3739,7 +3739,7 @@ end QBD.Ch14
 The Lean 4 Core kernel verifies by exact integer arithmetic that even twice-spin gives Koszul exchange sign $+1$ (bosonic) and odd twice-spin gives $-1$ (fermionic). The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Spin-Statistics Relation** <Ref id="14.3.7" label="§14.3.7" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 14.3.7.2.
+Section 14.3.7.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -3807,7 +3807,7 @@ end QBDMathlib.Ch14
 The Lean 4 kernel with Mathlib certifies the complex rotation phase identity $(-1)^{2s}$ and proves that dense-domain graded locality yields exact bosonic commutation for integer spin and exact fermionic anticommutation for half-integer spin. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Spin-Statistics Relation** <Ref id="14.3.7" label="§14.3.7" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 14.3.7.3.
+Section 14.3.7.3 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -4081,7 +4081,7 @@ end QBDMathlib.Ch14
 The Lean 4 kernel with Mathlib assembles the covariance, vacuum, spectral-condition, microcausality, and spin-statistics modules into a single machine-checked Wightman compliance certificate. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Wightman Compliance** <Ref id="14.3.2" label="§14.3.2" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 14.3.8.2.
+Section 14.3.8.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -4282,7 +4282,7 @@ end QBDMathlib.Ch14
 The Lean 4 kernel with Mathlib certifies the resolvent integral identity, proves the exact first-order equality $\delta S_{\mathrm{ent}} = \delta \langle K \rangle$ for trace-preserving density perturbations, and verifies the cut-set entropy-per-area ratio. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **First Law of Entanglement Equilibrium** <Ref id="14.4.2" label="§14.4.2" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 14.4.2.2.
+Section 14.4.2.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -4445,7 +4445,7 @@ end QBDMathlib.Ch14
 The Lean 4 kernel with Mathlib verifies that equating microscopic cut-set entropy to Bekenstein-Hawking area entropy determines Newton's constant $G$ uniquely, proves strict positivity and exact proportionality of the Einstein coupling $\kappa$, and certifies strict monotonicity in $\ell_0$ and $\rho_3^*$. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Sakharov Induced Metric Elasticity (G)** <Ref id="14.4.3" label="§14.4.3" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 14.4.3.2.
+Section 14.4.3.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -4779,7 +4779,7 @@ end QBDMathlib.Ch14
 The Lean 4 kernel with Mathlib proves the triangular focusing integral identity, bounds weight replacement and exponential area linearization to $O(L^3)$, and certifies that the normalized focusing error vanishes strictly as the null pencil shrinks to its tip. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Raychaudhuri Horizon Focusing** <Ref id="14.4.4" label="§14.4.4" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 14.4.4.2.
+Section 14.4.4.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -5329,7 +5329,7 @@ end QBDMathlib.Ch14
 The Lean 4 kernel with Mathlib certifies the complete Jacobson-Sakharov-Bianchi derivation of the continuum Einstein field equations with cosmological constant from shrinking null-pencil equilibrium, Lorentzian null-cone tensor uniqueness, and connected covariant closure, together with the exact $w = -1$ shear-free vacuum equation of state. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Einstein Field Equations** <Ref id="14.4.1" label="§14.4.1" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 14.4.5.2.
+Section 14.4.5.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -5552,4 +5552,6 @@ end QBDMathlib.Ch14
 The Lean 4 kernel with Mathlib verifies smooth ADM metric assembly and Einstein comparison closure, composing every phase-level theorem from Chapters 5, 11, 12, 13, and 14 into a single master Continuum Limit certificate with zero unproven obligations. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **The Continuum Limit** <Ref id="14.5" label="§14.5" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 14.5.1.
+Section 14.5.1 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
+
+---

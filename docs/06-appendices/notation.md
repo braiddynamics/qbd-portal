@@ -376,54 +376,30 @@ This table defines the standard notation used throughout the Quantum Braid Dynam
 | $S_{\text{ent}}$ | Vacuum entanglement entropy | [§14.4.2](/monograph/stage/time/14.4/#14.4.2) |
 | $\delta\langle K\rangle$ | Modular Hamiltonian expectation variation | [§14.4.2](/monograph/stage/time/14.4/#14.4.2) |
 | $G$ | Emergent gravitational constant | [§14.4.3](/monograph/stage/time/14.4/#14.4.3) |
-| $E_{bridge}$ | Entanglement shortcut edges (non-local) | [§15.1.1](/monograph/stage/epr/15.1/#15.1.1) |
-| $d_{geo}$ | Emergent spatial distance on manifold | [§15.1.2](/monograph/stage/epr/15.1/#15.1.2) |
-| $d_{topo}$ | Intrinsic topological distance on causal graph | [§15.1.2](/monograph/stage/epr/15.1/#15.1.2) |
-| $E_{bulk}$ | Standard spatial edges (local) | [§15.1.5.1](/monograph/stage/epr/15.1/#15.1.5.1) |
-| $S$ | Bell CHSH correlation metric | [§15.2.4](/monograph/stage/epr/15.2/#15.2.4) |
-| $S(A)$ | Boundary entanglement entropy of region $A$ | [§15.3.3.1](/monograph/stage/epr/15.3/#15.3.3.1) |
-| $W_1(\mu_A, \mu_B)$ | Wasserstein-1 transport metric | [§15.3.3.1](/monograph/stage/epr/15.3/#15.3.3.1) |
-| $\vert\Psi_{AB}\rangle$ | Bipartite entangled quantum state | [§15.3.5](/monograph/stage/epr/15.3/#15.3.5) |
-| $\mathcal{E}$ | Causal history path ensemble | [§15.4.1](/monograph/stage/epr/15.4/#15.4.1) |
-| $\rho_A$ | Reduced density matrix of region $A$ | [§15.4.4.1](/monograph/stage/epr/15.4/#15.4.4.1) |
-| $\lvert \Psi_{\text{bulk}} \rangle$ | Hierarchical bulk tensor network state | [§16.1.1](/monograph/stage/holography/16.1/#16.1.1) |
-| $V_{\partial}$ | Boundary tensor network vertex set | [§16.1.1](/monograph/stage/holography/16.1/#16.1.1) |
-| $\gamma_A$ | Ryu-Takayanagi Minimal Surface | [§16.1.2](/monograph/stage/holography/16.1/#16.1.2) |
-| $G_N$ | Boundary Newton gravitational constant | [§16.1.2](/monograph/stage/holography/16.1/#16.1.2) |
-| $S(\rho_A)$ | Von Neumann entanglement entropy of subregion $A$ | [§16.1.2](/monograph/stage/holography/16.1/#16.1.2) |
-| $r_A$ | Bipartite Schmidt Rank Capacity | [§16.1.3](/monograph/stage/holography/16.1/#16.1.3) |
-| $W_k$ | Isometric tensor mapping bulk to boundary | [§16.1.5.1](/monograph/stage/holography/16.1/#16.1.5.1) |
-| $d_{\text{AdS}}$ | Anti-de Sitter Geodesic Distance | [§16.1.6](/monograph/stage/holography/16.1/#16.1.6) |
-| $\rho_{\text{max}}$ | Bulk Saturation Density Limit | [§16.2.1](/monograph/stage/holography/16.2/#16.2.1) |
-| $S(\Omega)$ | Universal holographic information bound on spatial subgraph | [§16.2.2](/monograph/stage/holography/16.2/#16.2.2) |
-| $\text{Area}(\partial \Omega)$ | Surface area of holographic screen boundary $\partial \Omega$ | [§16.2.4](/monograph/stage/holography/16.2/#16.2.4) |
-| $\Phi_S$ | Information entropy flux through holographic screen boundary | [§16.2.4](/monograph/stage/holography/16.2/#16.2.4) |
-| $\eta$ | Horizon 3-Cycle Tiling Efficiency ($1/4$) | [§16.2.5](/monograph/stage/holography/16.2/#16.2.5) |
-| $S_{\text{BH}}$ | Bekenstein-Hawking Black Hole Entropy | [§16.2.6](/monograph/stage/holography/16.2/#16.2.6) |
-| $\mathcal{W}_E(A)$ | Entanglement Wedge of Subregion $A$ | [§16.3.1](/monograph/stage/holography/16.3/#16.3.1) |
-| $K(x, z; x')$ | HKLL Bulk-to-Boundary Smearing Kernel | [§16.3.3](/monograph/stage/holography/16.3/#16.3.3) |
-| $\Phi(x,z)$ | Bulk scalar field dual to $\mathcal{O}_\Delta(x)$ | [§16.4.1](/monograph/stage/holography/16.4/#16.4.1) |
-| $\mathcal{O}_\Delta(x)$ | Boundary CFT scalar operator of scaling dimension $\Delta$ | [§16.4.1](/monograph/stage/holography/16.4/#16.4.1) |
-| $H_A$ | Boundary Modular Hamiltonian | [§16.4.2](/monograph/stage/holography/16.4/#16.4.2) |
-| $g_{(d)\alpha\beta}$ | Fefferman-Graham Metric Coefficient | [§16.4.3](/monograph/stage/holography/16.4/#16.4.3) |
-| $T_{\alpha\beta}^{\text{boundary}}$ | Holographic Energy-Momentum Tensor | [§16.4.3](/monograph/stage/holography/16.4/#16.4.3) |
-| $S_{\text{ct}}$ | Holographic Renormalization Counterterm Action | [§16.4.4](/monograph/stage/holography/16.4/#16.4.4) |
-| $\mathcal{T}$ | Causal tube history subgraph | [§17.1.1](/monograph/stage/worldsheets/17.1/#17.1.1) |
-| $\Sigma$ | Discrete worldsheet / causal tube | [§17.1.1](/monograph/stage/worldsheets/17.1/#17.1.1) |
-| $\Phi$ | Topological Berry phase of holonomy loop | [§17.1.4.1](/monograph/stage/worldsheets/17.1/#17.1.4.1) |
-| $S_{NG}$ | Nambu-Goto informational action | [§17.1.5](/monograph/stage/worldsheets/17.1/#17.1.5) |
-| $T_0$ | Relativistic string tension | [§17.1.5](/monograph/stage/worldsheets/17.1/#17.1.5) |
-| $h_{ab}$ | Auxiliary 2D worldsheet metric tensor | [§17.1.5](/monograph/stage/worldsheets/17.1/#17.1.5) |
-| $R$ | Kaluza-Klein / toroidal compactification radius | [§17.2.1](/monograph/stage/worldsheets/17.2/#17.2.1) |
-| $H(R)$ | Hamiltonian operator of compactified string | [§17.2.2](/monograph/stage/worldsheets/17.2/#17.2.2) |
-| $\mathcal{D}$ | T-duality transformation | [§17.2.2](/monograph/stage/worldsheets/17.2/#17.2.2) |
-| $T_H$ | Hagedorn maximum temperature bound | [§17.2.5](/monograph/stage/worldsheets/17.2/#17.2.5) |
-| $D_L, D_R$ | Left-moving and right-moving critical dimensions | [§17.3.3.2](/monograph/stage/worldsheets/17.3/#17.3.3.2) |
-| $\mathcal{H}_{Het}$ | Heterotic chiral-fusion Hilbert space | [§17.4.1](/monograph/stage/worldsheets/17.4/#17.4.1) |
-| $\Gamma_{16}$ | Even self-dual rank-16 momentum lattice | [§17.4.1](/monograph/stage/worldsheets/17.4/#17.4.1) |
-| $E_8 \times E_8$ | Heterotic unified gauge lattice group | [§17.4.2](/monograph/stage/worldsheets/17.4/#17.4.2) |
-| $B_{\mu\nu}$ | Kalb-Ramond 2-form field | [§17.4.5.1](/monograph/stage/worldsheets/17.4/#17.4.5.1) |
-| $A_\mu$ | Emergent heterotic gauge field | [§17.4.6.1](/monograph/stage/worldsheets/17.4/#17.4.6.1) |
+| $A,B$ | Disjoint vertex sets | [§15.1.1](/monograph/stage/epr/15.1/#15.1.1) |
+| $d_{\mathrm{topo}}$ | Full graph hop metric | [§15.1.2](/monograph/stage/epr/15.1/#15.1.2) |
+| $d_g$ | Reconstructed bulk distance | [§15.1.2](/monograph/stage/epr/15.1/#15.1.2) |
+| $S$ | CHSH expectation | [§15.2.1](/monograph/stage/epr/15.2/#15.2.1) |
+| $W_1$ | Transport metric | [§15.3.4](/monograph/stage/epr/15.3/#15.3.4) |
+| $N_{\mathrm{Bell}}$ | Independent cross-cut Bell-pair count | [§15.3.5](/monograph/stage/epr/15.3/#15.3.5) |
+| $L(M_C)$ | Represented translation length | [§15.4.4](/monograph/stage/epr/15.4/#15.4.4) |
+| $\rho_{AB}$ | Input to the boundary projection | [§15.5.1](/monograph/stage/epr/15.5/#15.5.1) |
+| $\rho_{A\mid m}$ | Conditional signal state | [§15.5.4](/monograph/stage/epr/15.5/#15.5.4) |
+| $z_k$ | Poincaré depth of dyadic layer | [§16.1.1](/monograph/stage/holography/16.1/#16.1.1) |
+| $\chi_{\mathrm{bond}}$ | Bond dimension, written $\chi$ in tensor-network formulas | [§16.1.4](/monograph/stage/holography/16.1/#16.1.4) |
+| $\rho_{\max}$ | Critical bulk density | [§16.2.1](/monograph/stage/holography/16.2/#16.2.1) |
+| $N_f$ | Calibrated horizon face count | [§16.2.2](/monograph/stage/holography/16.2/#16.2.2) |
+| $D[A]$ | Boundary domain of dependence | [§16.3.1](/monograph/stage/holography/16.3/#16.3.1) |
+| $B$ | Boundary sampling matrix | [§16.3.4](/monograph/stage/holography/16.3/#16.3.4) |
+| $\mathcal W_E(A)$ | Entanglement wedge | [§16.4.1](/monograph/stage/holography/16.4/#16.4.1) |
+| $\Delta_\Phi$ | Boundary scaling dimension for the scalar $\Phi$ | [§16.5.1](/monograph/stage/holography/16.5/#16.5.1) |
+| $\delta E_{ab}$ | Linearized Einstein tensor | [§16.5.5](/monograph/stage/holography/16.5/#16.5.5) |
+| $\mathcal T$ | Causal-tube worldsheet mesh | [§17.1.1](/monograph/stage/worldsheets/17.1/#17.1.1) |
+| $T_0$ | Worldsheet tension | [§17.1.2](/monograph/stage/worldsheets/17.1/#17.1.2) |
+| $w_{\mathrm{wind}}$ | Winding number, written $w$ in compact-circle formulas | [§17.2.1](/monograph/stage/worldsheets/17.2/#17.2.1) |
+| $\beta_H$ | Thermal instability threshold | [§17.2.5](/monograph/stage/worldsheets/17.2/#17.2.5) |
+| $\Gamma_{\mathrm{int}}$ | Internal momentum lattice | [§17.4.1](/monograph/stage/worldsheets/17.4/#17.4.1) |
+| $Y_{\mathrm{SM}}$ | Hypercharge generator | [§17.5.3.1](/monograph/stage/worldsheets/17.5/#17.5.3.1) |
 | $k, b$ | Root coordination number ($k=3$) and internal branching factor ($b=2$) | [§18.1.1](/monograph/output/inflation/18.1/#18.1.1) |
 | $\rho_3$ | Directed 3-cycle intensive density in pre-geometric vacuum ($=0$) | [§18.1.1](/monograph/output/inflation/18.1/#18.1.1) |
 | $d_S, d_H$ | Spectral and Hausdorff dimensions of emergent spatial slice ($1 \to 4$) | [§18.1.1](/monograph/output/inflation/18.1/#18.1.1) |
@@ -530,7 +506,7 @@ This table defines the standard notation used throughout the Quantum Braid Dynam
 | $N(r)$ | Emergent gravitational lapse function in regular black hole core | [§22.1.7](/monograph/output/extremes/22.1/#22.1.7) |
 | $R_{\text{core}}$ | Minimum quantum core radius of non-singular regular black holes | [§22.1.8.1](/monograph/output/extremes/22.1/#22.1.8.1) |
 | $\mathcal{H}_{\text{desync}}$ | Causal desynchronization horizon boundary ($N(x)=0$) | [§22.2.1](/monograph/output/extremes/22.2/#22.2.1) |
-| $S(\mathcal{H})$ | Horizon Bekenstein-Hawking boundary graph entropy ($A(\mathcal{H})/(4\ell_0^2)$) | [§22.2.2](/monograph/output/extremes/22.2/#22.2.2) |
+| $S(\mathcal{H})$ | Horizon boundary entropy ($S/k_B=A(\mathcal H)/(4\ell_P^2)$) | [§22.2.2](/monograph/output/extremes/22.2/#22.2.2) |
 | $\Delta\tau_{\text{cycle}}(r)$ | Proper-time error-correction syndrome extraction latency | [§22.2.4](/monograph/output/extremes/22.2/#22.2.4) |
 | $\hat{\mathcal{E}}_{\text{Hawking}}$ | Boundary swap Hawking evaporation unitary transition operator | [§22.3.1](/monograph/output/extremes/22.3/#22.3.1) |
 | $t_{\text{Page}}$ | Unitary quantum island entanglement turnover Page time ($\approx 0.5679 t_{\text{evap}}$) | [§22.3.2](/monograph/output/extremes/22.3/#22.3.2) |

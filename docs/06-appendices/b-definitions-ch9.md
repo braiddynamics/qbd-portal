@@ -179,7 +179,7 @@ end QBD.Ch09
 The machine-checked proofs confirm that the Standard Model Cartan rank sums to four and establish the lower bound requiring any unifying simple Lie algebra to have rank at least four. Explicit root-system embeddings remain outside this rank-accounting Core module. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the rank claims of **Rank Conditions** <Ref id="9.1.2" label="§9.1.2" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 9.1.2.2.
+Section 9.1.2.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -288,7 +288,7 @@ end QBD.Ch09
 The machine-checked proofs verify completeness of the compact simple Lie-type list below rank four and certify that every lower-rank simple candidate violates the Standard Model Cartan rank bound. Semi-simple product extensions remain outside this simple-type Core module. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the exclusion claims of **Lower Rank Exclusion** <Ref id="9.1.3" label="§9.1.3" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 9.1.3.2.
+Section 9.1.3.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -382,7 +382,7 @@ end QBD.Ch09
 The machine-checked proofs verify completeness of the rank-four compact simple Lie-type list and prove that $A_4$ is the unique rank-four type admitting complex representations. Higher-rank unification groups remain outside this minimal-rank Core module. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the elimination claims of **Candidate Elimination** <Ref id="9.1.4" label="§9.1.4" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 9.1.4.2.
+Section 9.1.4.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -615,7 +615,7 @@ end QBD.Ch09
 The machine-checked proofs assemble the rank-four lower bound, lower-rank exclusion, unique complex-representation selection of $A_4$, and exact generation anomaly cancellation into a unified Core certificate. Dynamical symmetry-breaking potentials remain outside this classification assembly. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying **Minimal GUT Uniqueness** <Ref id="9.1.5" label="§9.1.5" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 9.1.5.2.
+Section 9.1.5.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -843,7 +843,7 @@ end QBD.Ch09
 The machine-checked proofs characterize distant generator commutativity in the five-strand Artin group and verify commutativity of updates acting on disjoint registers. Continuous unitary-group generator commutativity is verified in the companion Mathlib module. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the locality claims of **Distant Commutativity** <Ref id="9.2.5" label="§9.2.5" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 9.2.5.2.
+Section 9.2.5.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -1039,7 +1039,7 @@ end QBD.Ch09
 The machine-checked proofs confirm that reversible basis swaps satisfy the five-strand Artin and cubic Yang-Baxter relations and induce a relation-preserving linear action on register coefficients. Complex matrix-exponential lifting is verified separately via Mathlib. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the braid-relation claims of **Yang-Baxter Relations** <Ref id="9.2.6" label="§9.2.6" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 9.2.6.2.
+Section 9.2.6.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -1432,7 +1432,7 @@ end QBD.Ch09
 The machine-checked proofs verify exact occupation-number and rung-number evaluations and establish diagonal intertwining between the occupation-word and rung-word encodings. Continuous complex phase-gate exponentials are certified via Mathlib. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the diagonal-action claims of **Diagonal Encoded Action** <Ref id="9.2.7" label="§9.2.7" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 9.2.7.3.
+Section 9.2.7.3 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -1734,7 +1734,7 @@ end QBD.Ch09
 The machine-checked proofs confirm idempotence of the code-sector projector and prove exact vanishing of diagonal encoded operators off the logical codespace. Off-diagonal control compression is certified via Mathlib. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the sector-preservation claims of **Diagonal Sector Preservation** <Ref id="9.2.8" label="§9.2.8" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 9.2.8.3.
+Section 9.2.8.3 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -1948,7 +1948,7 @@ end QBD.Ch09
 The machine-checked proofs establish commutation of diagonal actions with validity predicates, confirm $+1$ signed-check eigenvalues on encoded rung words, and certify signed stabilizer compatibility. Physical noisy-channel error rates remain outside this discrete stabilizer module. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the compatibility claims of **Constraint Compatibility** <Ref id="9.2.9" label="§9.2.9" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 9.2.9.3.
+Section 9.2.9.3 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -2201,7 +2201,7 @@ end QBDMathlib.Ch09
 The machine-checked proofs derive generator commutativity from commuting unitary flows, verify the exchange-imbalance commutator, and prove exact Lie-bracket preservation under isometric compression onto the logical sector. Physical pulse-level graph realizations remain outside this conditional representation module. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying the correspondence claims of **Encoded Control Correspondence** <Ref id="9.2.10" label="§9.2.10" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 9.2.10.2.
+Section 9.2.10.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -3626,7 +3626,7 @@ end QBDMathlib.Ch09
 The machine-checked proofs certify that the four adjacent exchanges alone span a $10$-dimensional twisted $\mathfrak{so}(5)$ subalgebra with vanishing diagonals, while adding the four diagonal imbalances closes identically to the $24$-dimensional compact Lie algebra $\mathfrak{su}(5)$. Concrete graph-level control implementation is separated into the preceding correspondence module. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying the closure claims of **Closed Lie Algebra** <Ref id="9.2.11" label="§9.2.11" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 9.2.11.3.
+Section 9.2.11.3 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -3813,7 +3813,7 @@ end QBDMathlib.Ch09
 The machine-checked proofs establish the $3 + 2$ block decomposition of the anti-fundamental $\mathfrak{su}(5)$ representation, confirm weak-pairing equivariance, and certify exact hypercharges $+1/3$ and $-1/2$ on the color and weak sectors. Physical particle naming remains outside this representation-theoretic module. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying the multiplet claims of **Anti-Fundamental Multiplet** <Ref id="9.2.12" label="§9.2.12" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 9.2.12.2.
+Section 9.2.12.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -4284,7 +4284,7 @@ end QBDMathlib.Ch09
 The machine-checked proofs certify ten-dimensional irreducibility of the exterior-square representation of $\mathfrak{su}(5)$, establish its $6 + 3 + 1$ Standard Model block decomposition with color-dual and weak-singlet structure, and verify generation cubic weight cancellation. Multi-generation replication is treated separately. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying the multiplet claims of **Antisymmetric Multiplet** <Ref id="9.2.13" label="§9.2.13" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 9.2.13.2.
+Section 9.2.13.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -4543,7 +4543,7 @@ end QBDMathlib.Ch09
 The machine-checked proofs assemble encoded Artin relations, exact $24$-dimensional $\mathfrak{su}(5)$ closure, and the $\overline{\mathbf{5}} \oplus \mathbf{10}$ multiplet decompositions into a unified topological unification certificate. Dynamical symmetry breaking and proton decay are verified in subsequent sections. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying **Topological Unification** <Ref id="9.2.14" label="§9.2.14" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 9.2.14.1.
+Section 9.2.14.1 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -4688,7 +4688,7 @@ end QBDMathlib.Ch09
 The machine-checked proofs confirm strictly positive complexity increments between successive generations and establish strict monotonic complexity ordering. Empirical flavor-mixing angles remain outside this algebraic ordering module. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying the ordering claims of **Complexity Ordering** <Ref id="9.3.2" label="§9.3.2" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 9.3.2.2.
+Section 9.3.2.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -4836,7 +4836,7 @@ end QBD.Ch09
 The machine-checked proofs establish existence and preservation of minimal crossing counts and prove the peak-barrier lower bound separating distinct topological sectors. Exponential tunneling suppression is verified in the subsequent Mathlib module. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the protection claims of **Topological Protection** <Ref id="9.3.3" label="§9.3.3" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 9.3.3.2.
+Section 9.3.3.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -4946,7 +4946,7 @@ end QBDMathlib.Ch09
 The machine-checked proof certifies strict exponential suppression of inter-generational decay rates as a function of barrier height. Detailed final-state phase-space integrals remain outside this tunneling-rate module. The Lean 4 and Mathlib kernel accepts the closed proof term using only standard axioms, certifying the tunneling claim of **Decay Tunneling** <Ref id="9.3.4" label="§9.3.4" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 9.3.4.2.
+Section 9.3.4.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -5115,7 +5115,7 @@ end QBDMathlib.Ch09
 The machine-checked proofs assemble strict generational complexity ordering, minimal-crossing barrier protection, and exponential tunneling suppression into a unified metastability certificate. Empirical lifetime calibration remains outside this formal assembly. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying **Generational Metastability** <Ref id="9.3.5" label="§9.3.5" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 9.3.5.1.
+Section 9.3.5.1 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -5335,7 +5335,7 @@ end QBDMathlib.Ch09
 The machine-checked proofs confirm Hermiticity, color-weak factorization, and exact writhe balance for the off-diagonal leptoquark interaction vertex. Loop-level vertex renormalization remains outside this tree-level algebraic module. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying the vertex claims of **Interaction Vertex** <Ref id="9.4.3" label="§9.4.3" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 9.4.3.2.
+Section 9.4.3.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -5483,7 +5483,7 @@ end QBDMathlib.Ch09
 The machine-checked proofs establish the fragmentation cost identity and certify exponential suppression of leptoquark fragmentation tunneling. Hadronic matrix-element form factors remain outside this analytic tunneling module. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying the tunneling claims of **Fragmentation Tunneling** <Ref id="9.4.4" label="§9.4.4" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 9.4.4.2.
+Section 9.4.4.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -5761,7 +5761,7 @@ end QBDMathlib.Ch09
 The machine-checked proofs certify the exact $12 + 12$ direct-sum decomposition of $\mathfrak{su}(5)$ into Standard Model and leptoquark subspaces together with leptoquark quantum numbers, two-body accounting, and fragmentation tunneling suppression. Unification-scale Higgs dynamics remain outside this formal assembly. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying **Leptoquark Generators** <Ref id="9.4.5" label="§9.4.5" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 9.4.5.1.
+Section 9.4.5.1 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -6150,7 +6150,7 @@ end QBDMathlib.Ch09
 The machine-checked proofs establish the EFT proton-lifetime bounds, derive the suppression threshold, and certify the strict logarithmic enclosure $6.15 < \ln(L / \tau_0) < 6.17$. Experimental detector systematics remain outside this analytic threshold module. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying the tension claims of **Tension Verification** <Ref id="9.5.2" label="§9.5.2" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 9.5.2.3.
+Section 9.5.2.3 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -6275,7 +6275,7 @@ end QBD.Ch09
 The machine-checked proof verifies that the positron-pion channel uniquely minimizes discrete topological action over the finite decay-channel catalog. Continuous kinematic phase-space factors remain outside this combinatorial Core module. The Lean 4 kernel accepts the closed proof term using only standard axioms, certifying the pathway-minimality claim of **Minimal Action Pathway** <Ref id="9.5.3" label="§9.5.3" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 9.5.3.2.
+Section 9.5.3.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -6399,7 +6399,7 @@ end QBDMathlib.Ch09
 The machine-checked proof certifies exact linear proportionality between tunneling action and mediator mass under the constant-tension barrier model. Nonlinear Planck-scale corrections remain outside this scaling module. The Lean 4 and Mathlib kernel accepts the closed proof term using only standard axioms, certifying the proportionality claim of **Action-Mass Proportionality** <Ref id="9.5.4" label="§9.5.4" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 9.5.4.2.
+Section 9.5.4.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -6527,7 +6527,7 @@ end QBDMathlib.Ch09
 The machine-checked proof combines the certified logarithmic threshold enclosure, unique minimal-action positron-pion channel, and linear action-mass scaling to establish proton stability in the finite decay-channel model. Non-perturbative hadronic matrix elements remain outside this formal assembly. The Lean 4 and Mathlib kernel accepts the closed proof term using only standard axioms, certifying **Proton Stability** <Ref id="9.5.5" label="§9.5.5" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 9.5.5.1.
+Section 9.5.5.1 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -6652,7 +6652,7 @@ end QBD.Ch09
 The machine-checked proofs confirm $S_3$-permutation invariance of the neutral zero-writhe triple and exact zero total writhe with positive folded complexity. Seesaw mass-matrix diagonalization is certified separately via Mathlib. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the neutrality claims of **Neutrality Verification** <Ref id="9.6.3" label="§9.6.3" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 9.6.3.2.
+Section 9.6.3.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -6938,7 +6938,7 @@ end QBDMathlib.Ch09
 The machine-checked proofs verify Vieta relations, opposite signs, exact $2 \times 2$ eigenpairs, two-sided sandwich bounds, and the exact asymptotic $m_D^2 / M_R$ seesaw limit. Three-flavor PMNS mixing remains outside this one-generation matrix module. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying the seesaw claims of **Seesaw Dynamics** <Ref id="9.6.4" label="§9.6.4" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 9.6.4.2.
+Section 9.6.4.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -7071,7 +7071,7 @@ end QBDMathlib.Ch09
 The machine-checked proof certifies the exact complexity-density stress scaling relation for folded topologies. Discrete Planck-scale lattice corrections remain outside this analytic scaling module. The Lean 4 and Mathlib kernel accepts the closed proof term using only standard axioms, certifying the scaling claim of **Complexity Density Scaling** <Ref id="9.6.5" label="§9.6.5" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 9.6.5.2.
+Section 9.6.5.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -7237,7 +7237,7 @@ end QBDMathlib.Ch09
 The machine-checked proofs confirm strict antitonicity, convergence to zero at large complexity, and explicit threshold suppression for the exponential friction factor. Non-exponential damping regimes remain outside this analytic module. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying the suppression claims of **Friction Suppression Limit** <Ref id="9.6.6" label="§9.6.6" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 9.6.6.2.
+Section 9.6.6.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -7472,7 +7472,7 @@ end QBDMathlib.Ch09
 The machine-checked proofs characterize the unimodal complexity-balance profile, establish existence of the upper critical root, and certify the strict numerical enclosure $6.35 < x_+ < 6.37$. Stochastic fluctuations around the critical point remain outside this deterministic calculus module. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying the balance claims of **Critical Complexity Balance** <Ref id="9.6.7" label="§9.6.7" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 9.6.7.2.
+Section 9.6.7.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -7638,7 +7638,7 @@ end QBDMathlib.Ch09
 The machine-checked proofs establish monotonic scaling of the Planck anchor and certify the strict unit-prefactor enclosure $1.22 \times 10^{16} < M_R < 1.24 \times 10^{16}\ \mathrm{GeV}$. Quantum-gravitational prefactor corrections remain outside this analytic enclosure module. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying the anchor claims of **Planck Anchor** <Ref id="9.6.8" label="§9.6.8" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 9.6.8.2.
+Section 9.6.8.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -7902,4 +7902,6 @@ end QBDMathlib.Ch09
 The machine-checked proofs assemble folded neutrality, exact seesaw suppression, the $6.35 < x_+ < 6.37$ critical root, the $1.22 \times 10^{16} < M_R < 1.24 \times 10^{16}\ \mathrm{GeV}$ Planck anchor, and benchmark light-neutrino mass enclosures near $0.6411\ \mathrm{meV}$ and $2.5642\ \mathrm{meV}$. Three-flavor oscillation spectra remain outside this formal assembly. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying **Neutrino Mass Mechanism** <Ref id="9.6.9" label="§9.6.9" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 9.6.9.2.
+Section 9.6.9.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
+
+---

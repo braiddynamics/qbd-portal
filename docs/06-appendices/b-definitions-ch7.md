@@ -192,7 +192,7 @@ end QBD.Ch07
 The machine-checked proofs establish the $\pm 1$ rung-parity spectrum, its Hamming-weight formula, and exact sign reversal under odd-weight rung flips. Complex unitary matrix representations and continuous spinor rotations are verified in the companion Mathlib module. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the combinatorial parity claims of **Unitary Twist Anticommutation** <Ref id="7.1.3" label="§7.1.3" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 7.1.3.2.
+Section 7.1.3.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -266,7 +266,7 @@ end QBDMathlib.Ch07
 The machine-checked proofs confirm the complex rung-basis spin action, unitarity and anticommutation of the Pauli half-twist, and exact $2\pi$ negation and $4\pi$ periodicity of spinor rotations. Continuum relativistic Dirac field quantization remains outside this finite-dimensional operator module. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying the operator claims of **Unitary Twist Anticommutation** <Ref id="7.1.3" label="§7.1.3" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 7.1.3.3.
+Section 7.1.3.3 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -418,7 +418,7 @@ end QBD.Ch07
 The machine-checked proofs establish the two-turn sign reversal and four-turn identity of the discrete belt frame, verify twist transport under framed Artin exchange, and distinguish double positive exchange from pure twist by nonzero writhe. Complex spinor lifting is verified in the companion Mathlib module. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the framed-exchange claims of **Exchange-Rotation Equivalence** <Ref id="7.1.4" label="§7.1.4" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 7.1.4.2.
+Section 7.1.4.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -540,7 +540,7 @@ end QBDMathlib.Ch07
 The machine-checked proofs confirm parity conjugation, joint-parity conservation, and the concrete belt-lift realization sending every spinor to its negative while squaring to the identity. Identifying the encoded belt operator with physical particle exchange remains an external physical premise. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying the spinor-exchange claims of **Exchange-Rotation Equivalence** <Ref id="7.1.4" label="§7.1.4" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 7.1.4.3.
+Section 7.1.4.3 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -686,7 +686,7 @@ end QBDMathlib.Ch07
 The machine-checked proofs establish fermionic exchange negation both under an abstract spinor-rotation bridge and in a unified concrete synthesis combining rung-parity reversal, unitary half-twist anticommutation, $2\pi$/$4\pi$ spinor periods, and explicit belt-exchange negation. Identifying the encoded operator with physical world-tube exchange remains outside this formal assembly. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying **Topological Statistics** <Ref id="7.1.5" label="§7.1.5" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 7.1.5.1.
+Section 7.1.5.1 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -848,7 +848,7 @@ end QBD.Ch07
 The machine-checked proofs confirm that off-diagonal directed edge occupancy is strictly binary, idempotent under squaring, and involutive under double toggling. Multi-particle quantum antisymmetrization remains outside this single-channel Core module. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the binary-capacity claims of **Binary State Principle** <Ref id="7.2.2" label="§7.2.2" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 7.2.2.2.
+Section 7.2.2.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -964,7 +964,7 @@ end QBD.Ch07
 The machine-checked proofs establish that reciprocal edge pairs have combined occupancy at most one under asymmetry and that double-occupied reciprocal slots are annihilated by the hard-constraint projector. Antisymmetric complex-amplitude vanishing is verified in the companion Mathlib module. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the discrete exclusion claims of **Forbidden Occupancy** <Ref id="7.2.3" label="§7.2.3" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 7.2.3.2.
+Section 7.2.3.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -1014,7 +1014,7 @@ end QBDMathlib.Ch07
 The machine-checked proofs establish that antisymmetric complex two-particle amplitudes vanish identically on coinciding modes and yield zero occupancy probability. Continuum relativistic field-theoretic spin-statistics derivations remain outside this finite-amplitude formalization. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying the amplitude-vanishing claims of **Forbidden Occupancy** <Ref id="7.2.3" label="§7.2.3" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 7.2.3.3.
+Section 7.2.3.3 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -1125,7 +1125,7 @@ end QBDMathlib.Ch07
 The machine-checked proof synthesizes binary edge capacity, asymmetric reciprocal exclusion, hard-constraint projection, and zero identical-mode probability for antisymmetric states. General multi-fermion Fock-space representations remain outside this two-mode formal assembly. The Lean 4 and Mathlib kernel accepts the closed proof term using only standard axioms, certifying **Pauli Exclusion Principle** <Ref id="7.2.4" label="§7.2.4" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 7.2.4.1.
+Section 7.2.4.1 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -1358,7 +1358,7 @@ end QBDMathlib.Ch07
 The machine-checked proofs confirm probability invariance and periodicity under global writhe-phase rotations alongside endpoint covariance of open parallel transport and strict gauge invariance of closed holonomies. Non-abelian gauge connections remain outside this abelian $U(1)$ module. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying the symmetry claims of **Gauge Symmetry** <Ref id="7.3.4" label="§7.3.4" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 7.3.4.2.
+Section 7.3.4.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -1532,7 +1532,7 @@ end QBD.Ch07
 The machine-checked proofs establish total writhe invariance under pairwise ribbon twist transfers, protected task words, and cancelling crossing pairs, together with mod-two ribbon parity stability. Rational linear charge-operator conservation is verified in the companion Mathlib module. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the conservation claims of **Conservation of Total Writhe** <Ref id="7.3.5" label="§7.3.5" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 7.3.5.2.
+Section 7.3.5.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -1585,7 +1585,7 @@ end QBDMathlib.Ch07
 The machine-checked proofs confirm that writhe basis states are exact eigenstates of the rational charge operator and that local twist transfers and certified rewrites conserve electric charge. Continuum Maxwell current continuity remains outside this discrete operator formalization. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying the charge-conservation claims of **Conservation of Total Writhe** <Ref id="7.3.5" label="§7.3.5" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 7.3.5.3.
+Section 7.3.5.3 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -1730,7 +1730,7 @@ end QBDMathlib.Ch07
 The machine-checked proofs establish that $S_3$-fixed writhe vectors are precisely the uniform triples and confirm invariance of rational electric charge under arbitrary ribbon permutations. Continuous Lie-group singlet decompositions remain outside this discrete $S_3$ module. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying the symmetry claims of **Permutation-Fixed Writhe** <Ref id="7.3.6" label="§7.3.6" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 7.3.6.2.
+Section 7.3.6.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -1855,7 +1855,7 @@ end QBDMathlib.Ch07
 The machine-checked proofs confirm that uniform writhe triples carry exact integer charge and uniquely determine every permutation-fixed state of given integer charge. Non-uniform fractional sectors are treated separately. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying the uniqueness claims of **Fixed-Charge Uniqueness** <Ref id="7.3.7" label="§7.3.7" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 7.3.7.2.
+Section 7.3.7.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -1997,7 +1997,7 @@ end QBDMathlib.Ch07
 The machine-checked proofs evaluate uniform triple complexity and classify all $S_3$-fixed writhe states of complexity at most three into exactly the charges $-1$, $0$, and $+1$. Higher-generation lepton masses and mixing remain outside this finite classification module. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying the lepton-spectrum claims of **Low-Complexity Lepton Spectrum** <Ref id="7.3.8" label="§7.3.8" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 7.3.8.2.
+Section 7.3.8.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -2417,7 +2417,7 @@ end QBDMathlib.Ch07
 The machine-checked proofs classify both capped and unbounded global linear and quadratic minima at total writhe $\pm 1$ and $\pm 2$, confirming exact fractional charges $\pm 1/3$ and $\pm 2/3$, orbit cardinality three, and conjugation invariance. Identifying discrete permutation orbits with continuous color gauge triplets remains outside this combinatorial module. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying the quark-sector claims of **Quark Charge Solutions** <Ref id="7.3.9" label="§7.3.9" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 7.3.9.2.
+Section 7.3.9.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -2589,7 +2589,7 @@ end QBDMathlib.Ch07
 The machine-checked proofs establish electron charge normalization, $1/3$-quantization, divisibility-by-three integrality, unit doublet shifts, conjugation sign reversal, and exact generation charge neutrality. Continuum chiral anomaly calculations remain outside this rational arithmetic module. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying the normalization claims of **Charge Normalization** <Ref id="7.3.10" label="§7.3.10" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 7.3.10.2.
+Section 7.3.10.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -2788,7 +2788,7 @@ end QBDMathlib.Ch07
 The machine-checked proofs assemble gauge invariance, writhe conservation, unbounded global quark and lepton minima, exact orbit cardinalities, doublet and conjugation relations, and orbit-weighted generation neutrality. Physical electromagnetic coupling calibration remains outside this formal assembly. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying **Emergence of Electric Charge** <Ref id="7.3.11" label="§7.3.11" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 7.3.11.1.
+Section 7.3.11.1 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -3000,7 +3000,7 @@ end QBDMathlib.Ch07
 The machine-checked proofs establish exact one-state free-energy collapse, temperature independence of unique-microstate mass, and asymptotic vanishing of relative entropy corrections under polynomial multiplicity growth. Exponentially degenerate disordered regimes remain outside this thermodynamic module. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying the equivalence claims of **Thermodynamic Equivalence** <Ref id="7.4.3" label="§7.4.3" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 7.4.3.2.
+Section 7.4.3.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -3152,7 +3152,7 @@ end QBD.Ch07
 The machine-checked proofs confirm exact additivity of baseline-subtracted crossing resources, minimal-crossing additivity on positive words, and the isolated ribbon quanta decomposition. Real mass calibration and shared-cycle efficiency savings are certified separately. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the linear-scaling claims of **Base Mass Linear Scaling** <Ref id="7.4.4" label="§7.4.4" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 7.4.4.2.
+Section 7.4.4.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -3281,7 +3281,7 @@ end QBD.Ch07
 The machine-checked proofs establish the exact balance between isolated ribbon counts, combined registered counts, and pairwise-shared cycle savings, together with the unit single-cycle sharing witness. Physical mass calibration of geometric quanta remains outside this combinatorial Core module. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the efficiency claims of **Integer Geometric Efficiency** <Ref id="7.4.5" label="§7.4.5" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 7.4.5.2.
+Section 7.4.5.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -3532,4 +3532,6 @@ end QBDMathlib.Ch07
 The machine-checked proofs establish linear base-mass scaling, the exact registered topological mass formula with shared-cycle savings, integer quantization in conversion units, and calibration independence of dimensionless mass ratios. Empirical mass calibration and radiative corrections remain outside this formal assembly. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying **Topological Mass Functional** <Ref id="7.4.6" label="§7.4.6" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 7.4.6.2.
+Section 7.4.6.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
+
+---

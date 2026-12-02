@@ -250,13 +250,13 @@ A sequence index supplies order. Measuring duration requires a separate clock as
 :::tip[**Mathematical Characterization as Relational Physical Duration**]
 :::
 
-Let $G = (V, E, H)$ be a causal graph. For any directed causal path $\pi_{\mathrm{path}} = (v_0, v_1, \dots, v_k)$ in $G$ representing an observer's trajectory, the **Emergent Physical Time** interval $\Delta t_{phys}$ along the path is defined as:
+Let $G = (V, E, H)$ be a causal graph. For any directed causal path $\pi_{\mathrm{path}} = (v_0, v_1, \dots, v_k)$ in $G$ with ordered edges $e_i = (v_{i-1}, v_i)$ ($1 \le i \le k$) representing an observer's trajectory, the **Emergent Physical Time** interval $\Delta t_{phys}$ along the path is defined as:
 
 $$
-\Delta t_{phys} = \tau(\pi_{\mathrm{path}}) = f\left(k, \{H(e) \mid e \in \pi_{\mathrm{path}}\}\right)
+\Delta t_{phys} = \tau(\pi_{\mathrm{path}}) = f\bigl(k, (H(e_1), \dots, H(e_k))\bigr)
 $$
 
-where $k$ is the topological path length and $f$ is a scaling function mapping discrete edge creation timestamps to proper time, emerging as continuous physical time in the macroscopic limit.
+where $k$ is the topological path length and $f$ is a scaling function mapping the path length and ordered sequence of edge creation timestamps to proper time, emerging as continuous physical time in the macroscopic limit.
 
 **Lean 4 (`QBD.Ch01.Defs`):**
 
@@ -428,9 +428,202 @@ Type-theoretic certification of the discrete counting and quadratic horizon boun
 3.  **Scope Boundary:** Uniform degree bounds and at-most-linear vertex growth are supplied as discrete hypotheses. Real-valued Shannon entropy bounds and the entropy chain rule are certified separately in **Type-Theoretic Validation via Lean 4 and Mathlib** <Ref id="1.3.5.3" label="§1.3.5.3" />.
 
 ```lean
-import QBD.Ch01.L1_5_5_RelationalVertexEmergence
+import QBD.Ch01.Defs
 
 namespace QBD.Ch01
+
+-- Ordered endpoint pairs of simple two-paths through a given middle vertex.
+def simpleTwoPathsThrough {N : Nat} (G : FinDiGraph N) (w : Fin N) : List (Fin N × Fin N) :=
+  ((inNeighbors G w).flatMap (fun v => (outNeighbors G w).map (fun u => (v, u)))).filter
+    (fun (v, u) => decide (v ≠ w ∧ w ≠ u ∧ v ≠ u))
+
+-- Count simple directed two-paths by their unique middle vertex.
+def simpleTwoPathCount {N : Nat} (G : FinDiGraph N) : Nat :=
+  finSum (fun w => (simpleTwoPathsThrough G w).length)
+
+-- Project every simple two-path to its ordered return chord and deduplicate the result.
+def candidateChords {N : Nat} (G : FinDiGraph N) : List (Fin N × Fin N) :=
+  ((List.finRange N).flatMap (fun w => (simpleTwoPathsThrough G w).map Prod.swap)).eraseDups
+
+-- Count the distinct ordered return chords supported by the graph's simple two-paths.
+def candidateChordCount {N : Nat} (G : FinDiGraph N) : Nat := (candidateChords G).length
+
+-- Keep exactly the simple two-paths that start at the least vertex and close into a directed cycle.
+def canonicalTrianglesThrough {N : Nat} (G : FinDiGraph N) (w : Fin N) : List (Fin N × Fin N) :=
+  (simpleTwoPathsThrough G w).filter (fun (v, u) => decide (v < w ∧ v < u) && G (u, v))
+
+-- Count each directed triangle by the middle vertex of its least-start rotation.
+def directedTriangleCount {N : Nat} (G : FinDiGraph N) : Nat :=
+  finSum (fun w => (canonicalTrianglesThrough G w).length)
+
+-- Pointwise bounds survive summation over a finite list.
+/-- Adding the pointwise inequality at each list element bounds the sum. -/
+private theorem sum_map_le {α : Type} {f g : α → Nat} (bound : ∀ x, f x ≤ g x) (xs : List α) :
+    (xs.map f).sum ≤ (xs.map g).sum := by
+  induction xs with
+  | nil => exact Nat.le_refl _
+  | cons x xs ih => exact Nat.add_le_add (bound x) ih
+
+-- Summing a constant once per list element multiplies it by the length.
+/-- Induction adds one copy of the constant for each element. -/
+private theorem sum_map_const {α : Type} (xs : List α) (c : Nat) :
+    (xs.map (fun _ => c)).sum = xs.length * c := by
+  induction xs with
+  | nil => simp
+  | cons x xs ih => simp [ih, Nat.succ_mul, Nat.add_comm]
+
+-- The endpoint list contains exactly the simple two-paths through its middle vertex.
+/-- Membership requires the two directed edges and all three pairwise distinctness conditions. -/
+theorem simple_two_path_membership {N : Nat} (G : FinDiGraph N) (v w u : Fin N) :
+    (v, u) ∈ simpleTwoPathsThrough G w ↔
+      G (v, w) = true ∧ G (w, u) = true ∧ v ≠ w ∧ w ≠ u ∧ v ≠ u := by
+  simp only [simpleTwoPathsThrough, List.mem_filter, List.mem_flatMap, List.mem_map,
+    inNeighbors, outNeighbors, List.mem_finRange, true_and, Prod.mk.injEq, decide_eq_true_eq]
+  constructor
+  · rintro ⟨⟨source, incoming, target, outgoing, rfl, rfl⟩, distinct⟩
+    exact ⟨incoming, outgoing, distinct⟩
+  · rintro ⟨incoming, outgoing, distinct⟩
+    exact ⟨⟨v, incoming, u, outgoing, rfl, rfl⟩, distinct⟩
+
+-- Pairing distinct entries from two lists enumerates each ordered pair once.
+/-- Each row is duplicate-free by distinct right entries, and different rows have different left entries. -/
+private theorem paired_neighbors_nodup {α : Type} {xs ys : List α}
+    (left : xs.Nodup) (right : ys.Nodup) :
+    (xs.flatMap (fun x => ys.map (fun y => (x, y)))).Nodup := by
+  induction xs with
+  | nil => exact List.nodup_nil
+  | cons x xs ih =>
+    obtain ⟨fresh, rest⟩ := List.nodup_cons.1 left
+    rw [List.flatMap_cons, List.nodup_append]
+    refine ⟨?_, ih rest, ?_⟩
+    · exact List.Pairwise.map (fun y => (x, y)) (fun _ _ different eq => different (congrArg Prod.snd eq)) right
+    · intro first inRow second inRest equal
+      subst second
+      obtain ⟨y, _, firstPair⟩ := List.mem_map.1 inRow
+      obtain ⟨z, inOtherRow, inOtherMap⟩ := List.mem_flatMap.1 inRest
+      obtain ⟨q, _, otherPair⟩ := List.mem_map.1 inOtherMap
+      have same : x = z := congrArg Prod.fst (firstPair.trans otherPair.symm)
+      exact fresh (same.symm ▸ inOtherRow)
+
+-- Each simple two-path is counted once in its middle-vertex list.
+/-- Filtering the duplicate-free list of incoming and outgoing neighbor pairs preserves distinctness. -/
+theorem simple_two_path_nodup {N : Nat} (G : FinDiGraph N) (w : Fin N) :
+    (simpleTwoPathsThrough G w).Nodup := by
+  unfold simpleTwoPathsThrough
+  exact (paired_neighbors_nodup ((List.nodup_finRange N).filter _) ((List.nodup_finRange N).filter _)).filter _
+
+-- Deduplication preserves distinct entries and never increases length.
+/-- Retain the head and remove all its copies from the tail before continuing. -/
+private theorem eraseDups_distinct_and_shorter {α : Type} [BEq α] [LawfulBEq α] (xs : List α) :
+    xs.eraseDups.Nodup ∧ xs.eraseDups.length ≤ xs.length := by
+  induction size : xs.length using Nat.strongRecOn generalizing xs with
+  | ind n ih =>
+    rw [← size]
+    cases xs with
+    | nil => exact ⟨List.nodup_nil, Nat.le_refl _⟩
+    | cons x tail =>
+      let remaining := tail.filter (fun y => !y == x)
+      have lengthBound : remaining.length ≤ tail.length := List.length_filter_le _ _
+      have decreases : remaining.length < n := size ▸ Nat.lt_succ_of_le lengthBound
+      obtain ⟨distinct, shorter⟩ := ih remaining.length decreases remaining rfl
+      rw [List.eraseDups_cons, List.nodup_cons]
+      refine ⟨⟨?_, distinct⟩, Nat.succ_le_succ (Nat.le_trans shorter lengthBound)⟩
+      intro member
+      have kept := (List.mem_filter.1 (List.mem_eraseDups.1 member)).2
+      simp at kept
+
+-- The candidate list contains every supported ordered return chord exactly once.
+/-- Projection sends `(v, w, u)` to `(u, v)` and deduplication retains its membership. -/
+theorem candidate_chords_spec {N : Nat} (G : FinDiGraph N) :
+    (candidateChords G).Nodup ∧ ∀ u v, (u, v) ∈ candidateChords G ↔
+      ∃ w, (v, u) ∈ simpleTwoPathsThrough G w := by
+  refine ⟨(eraseDups_distinct_and_shorter _).1, ?_⟩
+  intro u v
+  simp only [candidateChords, List.mem_eraseDups, List.mem_flatMap, List.mem_finRange,
+    true_and, List.mem_map]
+  constructor
+  · rintro ⟨w, ⟨v', u'⟩, path, equal⟩
+    obtain ⟨rfl, rfl⟩ := Prod.mk.injEq .. |>.mp equal
+    exact ⟨w, path⟩
+  · rintro ⟨w, path⟩
+    exact ⟨w, (v, u), path, rfl⟩
+
+-- The number of distinct supported chords is bounded by the simple two-path count.
+/-- The projection produces one list entry per path, and deduplication can only reduce its length. -/
+theorem candidate_chord_count_le_two_paths {N : Nat} (G : FinDiGraph N) :
+    candidateChordCount G ≤ simpleTwoPathCount G := by
+  unfold candidateChordCount candidateChords simpleTwoPathCount finSum
+  refine Nat.le_trans (eraseDups_distinct_and_shorter _).2 ?_
+  rw [List.length_flatMap]
+  simp only [List.length_map]
+  exact Nat.le_refl _
+
+-- The triangle list at a middle vertex contains exactly the canonical directed cycles through it.
+/-- Closing the path supplies the third edge. The strictly least start selects one rotation
+    per cycle, and each selected path occurs once in its middle-vertex list. -/
+theorem canonical_triangles_spec {N : Nat} (G : FinDiGraph N) (w : Fin N) :
+    (canonicalTrianglesThrough G w).Nodup ∧ ∀ v u, (v, u) ∈ canonicalTrianglesThrough G w ↔
+      G (v, w) = true ∧ G (w, u) = true ∧ G (u, v) = true ∧ v < w ∧ v < u ∧ w ≠ u := by
+  refine ⟨(simple_two_path_nodup G w).filter _, ?_⟩
+  intro v u
+  simp only [canonicalTrianglesThrough, List.mem_filter, simple_two_path_membership,
+    Bool.and_eq_true, decide_eq_true_eq]
+  constructor
+  · rintro ⟨⟨first, second, _, middleNe, _⟩, ⟨least, closes⟩⟩
+    exact ⟨first, second, closes, least.1, least.2, middleNe⟩
+  · rintro ⟨first, second, closes, beforeMiddle, beforeLast, middleNe⟩
+    exact ⟨⟨first, second, fun eq => (Nat.ne_of_lt beforeMiddle) (congrArg Fin.val eq),
+      middleNe, fun eq => (Nat.ne_of_lt beforeLast) (congrArg Fin.val eq)⟩,
+      ⟨⟨beforeMiddle, beforeLast⟩, closes⟩⟩
+
+-- The number of canonical directed triangles is bounded by the simple two-path count.
+/-- At each middle vertex, the triangle list is a filter of the simple two-path list. -/
+theorem directed_triangle_count_le_two_paths {N : Nat} (G : FinDiGraph N) :
+    directedTriangleCount G ≤ simpleTwoPathCount G :=
+  sum_map_le (fun _ => List.length_filter_le _ _) _
+
+-- Count the full neighbor-pair list for one middle vertex.
+/-- Each incoming neighbor gives a row with exactly one pair per outgoing neighbor. -/
+private theorem two_path_count_at_le_degree_product {N : Nat} (G : FinDiGraph N) (w : Fin N) :
+    (simpleTwoPathsThrough G w).length ≤ d_in G w * d_out G w := by
+  unfold simpleTwoPathsThrough
+  refine Nat.le_trans (List.length_filter_le _ _) ?_
+  rw [List.length_flatMap]
+  simpa only [List.length_map, d_in, d_out, sum_map_const] using
+    (Nat.le_refl ((inNeighbors G w).length * (outNeighbors G w).length))
+
+-- Count simple two-paths by the degree product and the uniform degree bound.
+/-- Each middle vertex contributes at most its incoming times outgoing degree, which is at most `Δ²`. -/
+theorem two_path_count_bound {N : Nat} (G : FinDiGraph N) (Δ : Nat)
+    (degreeBound : ∀ w, d_in G w ≤ Δ ∧ d_out G w ≤ Δ) :
+    simpleTwoPathCount G ≤ finSum (fun w => d_in G w * d_out G w) ∧
+      finSum (fun w => d_in G w * d_out G w) ≤ N * Δ ^ 2 := by
+  refine ⟨sum_map_le (two_path_count_at_le_degree_product G) _, ?_⟩
+  have pointwise (w : Fin N) : d_in G w * d_out G w ≤ Δ ^ 2 := by
+    rw [Nat.pow_succ, Nat.pow_one]
+    exact Nat.mul_le_mul (degreeBound w).1 (degreeBound w).2
+  have total := sum_map_le pointwise (List.finRange N)
+  simpa only [finSum, sum_map_const, List.length_finRange] using total
+
+-- The snapshot exponent is bounded by three times the uniform path-count bound.
+/-- At most one return chord and at most one triangle per supporting path yield `A + 2C ≤ 3NΔ²`. -/
+theorem trial_exponent_bound {N : Nat} (G : FinDiGraph N) (Δ A C : Nat)
+    (degreeBound : ∀ w, d_in G w ≤ Δ ∧ d_out G w ≤ Δ)
+    (additions : A ≤ simpleTwoPathCount G) (deletions : C ≤ simpleTwoPathCount G) :
+    A + 2 * C ≤ 3 * Δ ^ 2 * N := by
+  obtain ⟨paths, products⟩ := two_path_count_bound G Δ degreeBound
+  have count := Nat.le_trans paths products
+  rw [Nat.mul_assoc, Nat.mul_comm (Δ ^ 2) N]
+  omega
+
+-- The concrete graph-derived trial exponent requires only the uniform degree bound.
+/-- Distinct supported return chords and canonical directed triangles are both bounded by
+    the same simple two-path count, so the snapshot exponent bound applies directly. -/
+theorem graph_trial_exponent_bound {N : Nat} (G : FinDiGraph N) (Δ : Nat)
+    (degreeBound : ∀ w, d_in G w ≤ Δ ∧ d_out G w ≤ Δ) :
+    candidateChordCount G + 2 * directedTriangleCount G ≤ 3 * Δ ^ 2 * N :=
+  trial_exponent_bound G Δ (candidateChordCount G) (directedTriangleCount G) degreeBound
+    (candidate_chord_count_le_two_paths G) (directed_triangle_count_le_two_paths G)
 
 -- Sum the quantities at ticks `0` through `T - 1`.
 def tickSum (f : Nat → Nat) : Nat → Nat
@@ -571,7 +764,7 @@ end QBD.Ch01
 The machine-checked proofs establish the frozen-snapshot support product bound and the quadratic horizon bound on accumulated trial exponents under uniform degree limits and linear vertex growth, including the concrete bound derived directly from candidate chords and directed triangles. Real-valued Shannon entropy inequalities and the entropy chain rule are established in the companion Mathlib validation. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the finitary counting claims of **Finite Information Substrate** <Ref id="1.3.5" label="§1.3.5" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 1.3.5.3.
+Section 1.3.5.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -582,16 +775,12 @@ Machine-checked Lean 4 proofs certify the formal claims verified in Section 1.3.
 
 Type-theoretic certification of the real-valued Shannon entropy bounds and chain rule established in **Finite Information Substrate** <Ref id="1.3.5" label="§1.3.5" /> proceeds via the following verification strategy:
 
-1.  **Model:** Finite real probability distributions, binary-logarithm Shannon entropy functionals, conditional fiber entropies, and bijection-preserving simple-path ensembles represent finite-support information content.
-2.  **Certified Claims:** The module certifies nonnegativity and the support-size upper bound for real Shannon entropy in bits, bijection invariance, self-loop simple-path entropy invariance, the exact chain rule with zero-mass fiber vanishing, and subadditivity in **Finite Information Substrate** <Ref id="1.3.5.1" label="§1.3.5.1" />.
+1.  **Model:** Finite real probability distributions, binary-logarithm Shannon entropy functionals, and conditional fiber entropies represent finite-support information content.
+2.  **Certified Claims:** The module certifies nonnegativity and the support-size upper bound for real Shannon entropy in bits, bijection invariance, the exact chain rule with zero-mass fiber vanishing, and subadditivity in **Finite Information Substrate** <Ref id="1.3.5.1" label="§1.3.5.1" />.
 3.  **Scope Boundary:** Finite probability weights and conditional fiber distributions are supplied as discrete real inputs. Differential entropy on continuous state spaces remains outside this finite-support certificate.
 
 ```lean
-import QBD.Ch01.L1_3_5_FiniteInformationSubstrate
-import QBD.Ch02.L2_2_3_ThermodynamicNullity
-import QBDMathlib.Ch04.L4_6_4_ThermodynamicArrow
-
-open QBDMathlib.Ch04
+import QBDMathlib.Core.Entropy
 
 namespace QBDMathlib.Ch01
 
@@ -660,31 +849,6 @@ theorem shannon_bits_bijection (e : X ≃ Y) (p : Y → ℝ) :
   unfold shannonBits shannonEntropy
   congr 1
   exact Equiv.sum_comp e (fun y => -(p y * Real.log (p y)))
-
-/-- A self-loop gives a bijection on the selected simple paths and leaves every
-transported path distribution's entropy unchanged. -/
-theorem self_loop_shannon_entropy {V : Type*} (E : QBD.Edge V → Prop) (x a b : V)
-    (select : List (QBD.Edge V) → Prop)
-    (catalog : Finset (List (QBD.Edge V)))
-    [DecidablePred (fun path => select path ∧ QBD.IsSimple a path ∧ QBD.DirectedEdgePath E a b path)]
-    [DecidablePred (fun path => select path ∧ QBD.IsSimple a path ∧
-      QBD.DirectedEdgePath (fun e => E e ∨ e = (x, x)) a b path)]
-    (weights : List (QBD.Edge V) → ℝ) :
-    (∑ path ∈ catalog.filter (fun path => select path ∧ QBD.IsSimple a path ∧
-      QBD.DirectedEdgePath (fun e => E e ∨ e = (x, x)) a b path),
-        -(weights path * Real.logb 2 (weights path))) =
-    (∑ path ∈ catalog.filter (fun path => select path ∧ QBD.IsSimple a path ∧
-      QBD.DirectedEdgePath E a b path), -(weights path * Real.logb 2 (weights path))) := by
-  congr 1
-  ext path
-  simp only [Finset.mem_filter]
-  constructor
-  · rintro ⟨listed, selected, simple, directed⟩
-    exact ⟨listed, selected, simple,
-      (QBD.Ch02.self_loop_simple_path_equivalence E x a b path simple).mp directed⟩
-  · rintro ⟨listed, selected, simple, directed⟩
-    exact ⟨listed, selected, simple,
-      (QBD.Ch02.self_loop_simple_path_equivalence E x a b path simple).mpr directed⟩
 
 def marginalLeft (p : FiniteLaw (X × Y)) : FiniteLaw X :=
   ⟨fun x => ∑ y, p.weight (x, y), fun x => Finset.sum_nonneg fun y _ => p.nonneg (x, y),
@@ -796,17 +960,16 @@ end QBDMathlib.Ch01
 
 #print axioms QBDMathlib.Ch01.shannon_bits_nonnegative
 #print axioms QBDMathlib.Ch01.shannon_bits_support_bound
-#print axioms QBDMathlib.Ch01.self_loop_shannon_entropy
 #print axioms QBDMathlib.Ch01.shannon_bits_chain_rule
 #print axioms QBDMathlib.Ch01.shannon_bits_subadditive
 ```
 
 **Verification Summary:**
 
-The machine-checked proofs establish nonnegativity, the binary-logarithm support bound, bijection invariance, self-loop simple-path invariance, the exact chain rule, and subadditivity for finite-support real Shannon entropy in bits. Continuous differential entropy and infinite-alphabet coding limits remain outside this finite-distribution formalization. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying the information-theoretic claims of **Finite Information Substrate** <Ref id="1.3.5" label="§1.3.5" />.
+The machine-checked proofs establish nonnegativity, the binary-logarithm support bound, bijection invariance, the exact chain rule, and subadditivity for finite-support real Shannon entropy in bits. Continuous differential entropy and infinite-alphabet coding limits remain outside this finite-distribution formalization. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying the information-theoretic claims of **Finite Information Substrate** <Ref id="1.3.5" label="§1.3.5" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 1.3.5.4.
+Section 1.3.5.3 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -1270,16 +1433,16 @@ end QBD.Ch01
 The machine-checked proofs establish append-only ledger disjointness, linear occurrence growth, exact edge-count updates for adjacency edits, and concrete causal-graph substrate instantiation of the uniform observation-ledger bound on active ticks. Conditional Shannon entropy lower bounds on stochastic trajectories remain outside this combinatorial formalization. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the ledger and substrate edit-balance claims of **Backward Accumulation** <Ref id="1.3.6" label="§1.3.6" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 1.3.6.2.
+Section 1.3.6.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
 ### 1.3.7 Lemma: Finite State Recurrence {#1.3.7}
 
-:::info[**Finite State Recurrence via Recurrence of Directed Adjacency**]
+:::info[**Finite State Recurrence via Recurrence of Asymmetric Directed Adjacency**]
 :::
 
-Let $V$ be a fixed finite vertex set of size $N$ and $E_t$ the loop-free directed adjacency. Among $2^{N(N-1)}+1$ observations there are two with equal adjacency, and their cumulative occurrence sets differ if a record is added between the two snapshots.
+Let $V$ be a fixed finite vertex set of size $N$ and $E_t$ an irreflexive, asymmetric directed adjacency. Among $3^{\binom{N}{2}}+1$ observations there are two with equal adjacency, and their cumulative occurrence sets differ if a record is added between the two snapshots.
 
 **In Plain English:**  
 Section 1.3.7 formalizes the properties of the QBD lemma regarding finite state recurrence.
@@ -1288,33 +1451,33 @@ Section 1.3.7 formalizes the properties of the QBD lemma regarding finite state 
 
 ### 1.3.7.1 Proof: Finite State Recurrence {#1.3.7.1}
 
-:::tip[**Finite State Recurrence via Pigeonhole Counting on the Adjacency Projection**]
+:::tip[**Finite State Recurrence via Pigeonhole Counting on the Asymmetric Adjacency Projection**]
 :::
 
-**I. Coordinates of the Adjacency Projection**
+**I. Coordinates of the Asymmetric Adjacency Projection**
 
-Fix a vertex set $V$ of size $N$. For the directed pair domain $P=\{(u,v)\in V^2:u\ne v\}$, each of the $N$ source vertices admits $N-1$ target vertices. An active adjacency is determined by the vector of edge indicators (**Causal Graph Substrate** <Ref id="1.4.1" label="§1.4.1" />)
-
-$$
-|P|=\sum_{u\in V}(N-1)=N(N-1),\qquad
-E_t\longmapsto (\mathbf 1_{\{e\in E_t\}})_{e\in P}\in\{0,1\}^{P}.
-$$
-
-Two different edge sets differ on at least one pair, so this map is injective. The cardinality of the target is
+Fix a vertex set $V$ of size $N$ with a total ordering on its elements, and let $P_{\mathrm{un}}=\{(u,v)\in V^2:u<v\}$ denote the set of unordered distinct vertex pairs in canonical increasing order, so that $|P_{\mathrm{un}}|=\binom{N}{2}=N(N-1)/2$. Because an active adjacency is irreflexive and asymmetric (**Causal Graph Substrate** <Ref id="1.4.1" label="§1.4.1" />), each pair $(u,v)\in P_{\mathrm{un}}$ realizes exactly one of three mutually exclusive states in $E_t$: absent ($0$), forward $(u,v)\in E_t$ ($1$), or reverse $(v,u)\in E_t$ ($2$). Writing $\sigma_t(u,v)\in\{0,1,2\}$ for this ternary state gives
 
 $$
-|\{0,1\}^{P}|=\prod_{e\in P}2=2^{|P|}=2^{N(N-1)}.
+|P_{\mathrm{un}}|=\binom{N}{2}=\frac{N(N-1)}{2},\qquad
+E_t\longmapsto (\sigma_t(p))_{p\in P_{\mathrm{un}}}\in\{0,1,2\}^{P_{\mathrm{un}}}.
+$$
+
+Two different asymmetric edge sets differ on at least one unordered pair, so this map is injective. The cardinality of the target is
+
+$$
+|\{0,1,2\}^{P_{\mathrm{un}}}|=\prod_{p\in P_{\mathrm{un}}}3=3^{|P_{\mathrm{un}}|}=3^{\binom{N}{2}}.
 $$
 
 **II. Repeated Projection**
 
-For $m=2^{N(N-1)}+1$ observation ticks $t_1<\cdots<t_m$, suppose all adjacencies were distinct. Injectivity would give
+For $m=3^{\binom{N}{2}}+1$ observation ticks $t_1<\cdots<t_m$, suppose all adjacencies were distinct. Injectivity would give
 
 $$
-2^{N(N-1)}+1
+3^{\binom{N}{2}}+1
 =m
 =|\{E_{t_1},\ldots,E_{t_m}\}|
-\le |\{0,1\}^{P}|=2^{N(N-1)},
+\le |\{0,1,2\}^{P_{\mathrm{un}}}|=3^{\binom{N}{2}},
 $$
 
 a contradiction. Hence $E_s=E_t$ for two distinct observation ticks $s<t$.
@@ -1366,9 +1529,9 @@ Section 1.3.7.1 formalizes the properties of the QBD proof regarding finite stat
 
 Type-theoretic certification of the adjacency recurrence and ledger separation claims established in **Finite State Recurrence** <Ref id="1.3.7" label="§1.3.7" /> proceeds via the following verification strategy:
 
-1.  **Model:** Loop-free Boolean adjacencies on a fixed finite vertex set, injective binary encodings of off-diagonal pairs, snapshot-ledger pairs, and a concrete three-tick deletion-and-reinsertion sequence represent adjacency recurrence and occurrence identity.
-2.  **Certified Claims:** The module certifies guaranteed adjacency repetition among $2^{N(N-1)}+1$ observations, separation of full snapshot-ledger pairs whenever an intervening record is appended, and the explicit three-tick example separating recurrent adjacency from ledger identity in **Finite State Recurrence** <Ref id="1.3.7.1" label="§1.3.7.1" />.
-3.  **Scope Boundary:** The vertex set cardinality is held fixed and recurrence applies strictly to the loop-free adjacency projection. Dynamical transition probabilities and variable-vertex state spaces remain outside this finite combinatorial certificate.
+1.  **Model:** Irreflexive, asymmetric Boolean adjacencies on a fixed finite vertex set, injective ternary encodings of unordered distinct pairs, snapshot-ledger pairs, and a concrete three-tick deletion-and-reinsertion sequence represent adjacency recurrence and occurrence identity.
+2.  **Certified Claims:** The module certifies guaranteed adjacency repetition among $3^{\binom{N}{2}}+1$ asymmetric observations, separation of full snapshot-ledger pairs whenever an intervening record is appended, and the explicit three-tick example separating recurrent adjacency from ledger identity in **Finite State Recurrence** <Ref id="1.3.7.1" label="§1.3.7.1" />.
+3.  **Scope Boundary:** The vertex set cardinality is held fixed and recurrence applies strictly to the asymmetric loop-free adjacency projection. Dynamical transition probabilities and variable-vertex state spaces remain outside this finite combinatorial certificate.
 
 ```lean
 import QBD.Ch01.L1_3_6_BackwardAccumulation
@@ -1377,12 +1540,20 @@ namespace QBD.Ch01
 
 universe u
 
-/-- More observations than loop-free Boolean adjacencies force a recurrent adjacency. -/
+/-- More observations than asymmetric loop-free adjacencies force a recurrent adjacency. -/
 theorem finite_state_recurrence (N : Nat)
-    (observations : Fin (2 ^ (N * (N - 1)) + 1) → LoopFreeAdjacency N) :
-    ∃ i j, i < j ∧ observations i = observations j :=
-  finite_trajectory_recurrence _ (loopFreeAdjacencyCode N)
-    (@loopFreeAdjacencyCode_injective N) observations
+    (observations : Fin (3 ^ (N * (N - 1) / 2) + 1) → LoopFreeAdjacency N)
+    (asymmetric : ∀ k, AsymmetricAdjacency (observations k)) :
+    ∃ i j, i < j ∧ observations i = observations j := by
+  let encode : {adj : LoopFreeAdjacency N // AsymmetricAdjacency adj} → Fin (3 ^ (N * (N - 1) / 2)) :=
+    fun adj => asymmetricAdjacencyCode N adj.1
+  have encode_inj : ∀ ⦃a b : {adj : LoopFreeAdjacency N // AsymmetricAdjacency adj}⦄,
+      encode a = encode b → a = b := by
+    intro a b h
+    exact Subtype.ext (asymmetricAdjacencyCode_injective a.2 b.2 h)
+  obtain ⟨i, j, hij, hEq⟩ := finite_trajectory_recurrence _ encode encode_inj
+    (fun k => ⟨observations k, asymmetric k⟩)
+  exact ⟨i, j, hij, congrArg Subtype.val hEq⟩
 
 -- A newly recorded occurrence distinguishes even snapshots with equal adjacency.
 /-- Equality of the snapshot-ledger pairs would preserve membership in their second components. -/
@@ -1461,10 +1632,10 @@ end QBD.Ch01
 
 **Verification Summary:**
 
-The machine-checked proofs establish that more than $2^{N(N-1)}$ observations on a fixed finite vertex set force a repeated loop-free directed adjacency, while any intervening appended record distinguishes the corresponding snapshot-ledger pairs, as demonstrated explicitly by the three-tick deletion-and-reinsertion example. Recurrence applies solely to the fixed-vertex adjacency projection and does not constrain dynamical transition laws. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the logical claims of **Finite State Recurrence** <Ref id="1.3.7" label="§1.3.7" />.
+The machine-checked proofs establish that more than $3^{\binom{N}{2}}$ asymmetric observations on a fixed finite vertex set force a repeated directed adjacency, while any intervening appended record distinguishes the corresponding snapshot-ledger pairs, as demonstrated explicitly by the three-tick deletion-and-reinsertion example. Recurrence applies solely to the fixed-vertex adjacency projection and does not constrain dynamical transition laws. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the logical claims of **Finite State Recurrence** <Ref id="1.3.7" label="§1.3.7" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify adjacency recurrence on a fixed finite vertex set and separation of snapshot-ledger pairs by intervening records.
+Section 1.3.7.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -1619,7 +1790,7 @@ end QBD.Ch01
 The machine-checked proofs confirm that sequential nonoverlapping intervals with a positive minimum duration fit at most the integer floor of the observation window divided by that minimum, excluding any family exceeding that bound. The formalization uses natural-number duration units and treats the positive duration floor as an explicit premise. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the discrete execution bounds of **Supertask Impossibility** <Ref id="1.3.8" label="§1.3.8" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 1.3.8.2.
+Section 1.3.8.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -1725,7 +1896,7 @@ end QBDMathlib.Ch01
 The machine-checked proofs extend supertask exclusion to real-valued ordered step intervals, certify the exact real floor step bound, rule out infinite real supertasks via the Archimedean property, and bound directed path lengths under emergent physical time. Relativistic spacetime coordinate transformations remain outside this real-analysis module. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying the real-duration claims of **Supertask Impossibility** <Ref id="1.3.8" label="§1.3.8" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 1.3.8.3.
+Section 1.3.8.3 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -1883,7 +2054,7 @@ end QBD.Ch01
 The machine-checked proofs establish that encoding all retained comb traces requires at least $K + 1$ states and that encoding all depth-$K$ prefixes of a continuing binary tree requires at least $2^K$ states, yielding the corresponding linear and logarithmic depth bounds. Relating branch depth to logical time and verifying retention of termination records remain outside this finite counting module. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the branching capacity claims of **Finite Capacity of History Encodings** <Ref id="1.3.9" label="§1.3.9" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the linear comb capacity bound and the logarithmic binary prefix-tree depth bound.
+Section 1.3.9.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -2168,7 +2339,7 @@ end QBDMathlib.Ch01
 The machine-checked proofs establish the geometric holding recurrence, prove that finite-hold departure probabilities vanish asymptotically for every state and tick, and apply countable subadditivity to certify measure zero for departure after any infinite hold. Time-inhomogeneous transition laws remain outside this formalization. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying the measure-theoretic claims of **Departure After an Infinite Hold** <Ref id="1.3.10" label="§1.3.10" />.
 
 **In Plain English:**  
-Section 1.3.10.2 formalizes the corresponding Chapter 1 statement.
+Section 1.3.10.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -2346,7 +2517,7 @@ end QBD.Ch01
 The machine-checked proofs assemble the complete finitary chain across substrate horizon bounds, ledger accumulation, recurrence, supertasks, and history-encoding capacity while certifying unsatisfiability of the Grim Reaper schedule. Real-analytic entropy, real-interval supertasks, and two-sided Markov departure are certified in their companion Mathlib modules. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the assembled finitary claims of **Temporal Finitude** <Ref id="1.3.11" label="§1.3.11" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 1.3.11.2.
+Section 1.3.11.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -2674,7 +2845,7 @@ end QBD.Ch01
 The machine-checked proofs establish that no timestamped graph supports a stable self-loop under the incoming-maximum equation, that re-evaluation iterates diverge linearly, and that causal birth rules force irreflexivity of transitive dependency reachability. Concrete constructor proposal filtering is certified separately in Chapter 2. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the logical claims of **Irreflexivity of Timestamps** <Ref id="1.4.6" label="§1.4.6" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 1.4.6.2.
+Section 1.4.6.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -2872,7 +3043,7 @@ end QBD.Ch01
 The machine-checked proofs confirm that heights along any sequentially instantiated dependency chain increase by at least one unit per step, yielding both strict monotonicity and the end-to-end length bound, and that every admissible labeling strictly increases along the nonempty transitive closure of dependencies. Non-chronological spatial walks remain outside this dependency-chain module. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the logical claims of **Transitive Causal Monotonicity** <Ref id="1.4.7" label="§1.4.7" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify step-by-step and end-to-end height bounds along direct dependency chains and strict increase along transitive paths.
+Section 1.4.7.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -3081,7 +3252,7 @@ end QBD.Ch01
 The machine-checked proofs establish by strong induction on birth tick that the zero-initialized source-maximum height is the unique pointwise least admissible labeling, and that the concrete insertion rule selects the least positive height strictly above all incoming heights at the source vertex. Scheduler policies that change predecessor availability remain outside this formalization. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the logical claims of **Least Admissible Causal Height** <Ref id="1.4.8" label="§1.4.8" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify that the source-maximum recurrence yields the unique pointwise least admissible causal height.
+Section 1.4.8.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -3289,7 +3460,7 @@ end QBD.Ch01
 The machine-checked proofs assemble the strict partial-order and least-height certificates and instantiate causal birth rules, source-maximum height, and history monotonicity directly on concrete causal-graph substrate ledgers. Concurrent spatial chord admission is verified separately in Chapter 2. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the logical synthesis of **Monotonicity of History** <Ref id="1.4.9" label="§1.4.9" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 1.4.9.1.
+Section 1.4.9.1 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -3812,7 +3983,7 @@ end QBD.Ch01
 The machine-checked proofs confirm exact unit degree updates, incidence-governed active-vertex membership, causal-adjacency invariance across legal traces, and carrier preservation across single dynamic edits and multi-step dynamic traces. Dynamical selection weights remain outside this kinematic module. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the logical claims of **Relational Vertex Emergence** <Ref id="1.5.5" label="§1.5.5" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 1.5.5.2.
+Section 1.5.5.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -4052,7 +4223,7 @@ end QBD.Ch01
 The machine-checked proofs establish exact active-field rollback under recorded elementary operations while proving that unrecorded deletion-then-addition alters causal height and that add-then-delete is strictly irreversible on append-only substrates. Dynamical transition probabilities remain outside this kinematic certificate. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the reversibility and irreversibility claims of **Reversibility of Primitives** <Ref id="1.5.6" label="§1.5.6" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 1.5.6.2.
+Section 1.5.6.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -4234,4 +4405,6 @@ end QBD.Ch01
 The machine-checked proofs establish that every finite sequence of legal elementary edge additions and deletions preserves substrate validity, ambient vertex invariance, incidence-defined vertex activation, and causal adjacency at every step while extending the creation ledger append-only and admitting exact active-snapshot restoration via its recorded rollback log. Dynamical selection rules and variable-vertex constructions remain outside this kinematic assembly. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the assembled claims of **Vacuum Repertoire** <Ref id="1.5.7" label="§1.5.7" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify validity preservation, append-only ledger extension, and recorded active-snapshot rollback for finite compositions of elementary tasks.
+Section 1.5.7.1 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
+
+---
