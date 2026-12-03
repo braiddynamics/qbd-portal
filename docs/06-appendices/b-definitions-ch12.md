@@ -21,6 +21,28 @@ $$
 
 Here $d$ is the dimension used in the diffusion calibration. On a component of positive degree the inner product is weighted by $\pi_u=d_u/\sum_x d_x$. An isolated vertex is a separate one-dimensional component with zero Laplacian. The physical scaling factor has units of inverse length squared.
 
+**Lean 4 (`QBDMathlib.Ch12.Defs`):**
+```lean
+noncomputable def degree (u : V) : ℝ := ∑ v, G.adjacency u v
+
+noncomputable def totalDegree : ℝ := ∑ u, G.degree u
+
+noncomputable def transition [DecidableEq V] (u v : V) : ℝ :=
+  if G.degree u = 0 then if u = v then 1 else 0
+  else G.adjacency u v / G.degree u
+
+noncomputable def stationary (u : V) : ℝ := G.degree u / G.totalDegree
+
+noncomputable def diffusionScale (d : ℕ) (ell : ℝ) : ℝ := 2 * (d + 2) / ell ^ 2
+
+noncomputable def weightedLaplacian [DecidableEq V] (d : ℕ) (ell : ℝ)
+    (f : V → ℝ) (u : V) : ℝ :=
+  diffusionScale d ell * (f u - ∑ v, G.transition u v * f v)
+
+noncomputable def weightedInner (f g : V → ℝ) : ℝ :=
+  ∑ u, G.stationary u * (f u * g u)
+```
+
 **In Plain English:**  
 Section 12.1.1 formalizes the properties of the QBD definition regarding consistently weighted laplacian.
 
@@ -1973,6 +1995,25 @@ where:
 3.  **Dimensional Distribution:** The projection distributes the scalar magnitude across the $d=4$ orthogonal axes of the tangent space. In an isotropic distribution, the trace of the output tensor evaluates exactly to the scalar average of the input ($\text{Tr}(\widetilde{S}) = \langle \mathcal{S} \rangle$), with each diagonal component carrying $1/d$ of the total magnitude.
 4.  **Uniform Weighting:** The weights $w_e = 1$ reflect the uniform measure of the Ahlfors-regular graph.
 
+The excerpt takes the localized edge set and its directions as inputs.
+
+**Lean 4 (`QBDMathlib.Ch12.L12_2_3_DirectionalMeasures`):**
+```lean
+structure EdgeWeights (E : Type*) [Fintype E] where
+  weight : E → ℝ
+  nonneg : ∀ e, 0 ≤ weight e
+  total_pos : 0 < ∑ e, weight e
+
+noncomputable def prob (e : E) : ℝ := W.weight e / ∑ e, W.weight e
+```
+
+**Lean 4 (`QBDMathlib.Ch12.L12_2_4_RiemannSumApproximation`):**
+```lean
+noncomputable def tensorAverage (W : EdgeWeights E) (n : E → Fin d → ℝ)
+    (S : E → ℝ) : Matrix (Fin d) (Fin d) ℝ :=
+  fun i j => ∑ e, W.prob e * S e * (n e i * n e j)
+```
+
 **In Plain English:**  
 Section 12.2.1 formalizes the properties of the QBD definition regarding tensorial averaging map.
 
@@ -2812,6 +2853,17 @@ Formally, let $\mu_{x}^{(t)}$ be the empirical probability measure of unit tange
     * **Spacelike:** $\mathcal{S}_x = T_x M \setminus \mathcal{C}_x$. Vectors connecting causally disconnected events in the local frame.
 
 This structure constitutes the **Causal Wedge**, strictly bounding the instantaneous rate of change for all physical fields and establishing the local causal order on the manifold.
+
+The excerpt formalizes a closed axial cone with prescribed axis and opening angle. The limiting empirical measure and the construction of the cone from its support have no corresponding Lean definition.
+
+**Lean 4 (`QBDMathlib.Ch12.L12_3_4_NullBoundary`):**
+```lean
+noncomputable def causalCone (u : Velocity) (θ : ℝ) : Set Velocity :=
+  {v | ‖v‖ * Real.cos θ ≤ ⟪v, u⟫_ℝ}
+
+noncomputable def lorentzQuadratic (u : Velocity) (θ : ℝ) (v : Velocity) : ℝ :=
+  -(Real.tan θ ^ 2) * ⟪v, u⟫_ℝ ^ 2 + (‖v‖ ^ 2 - ⟪v, u⟫_ℝ ^ 2)
+```
 
 **In Plain English:**  
 Section 12.3.1 formalizes the properties of the QBD definition regarding emergent light cone.

@@ -29,6 +29,21 @@ A[\mathcal T]=\sum_{p\in\mathcal T^{(2)}}a_p,\qquad
 a_p=\int_p\mathrm{d}\mu_{g_p}.
 $$
 
+The excerpt gives directed paths and the positive constant-cost path model used in the minimum-action comparison. The swept charged mesh and its signed cell action and area have no corresponding Lean definition.
+
+**Lean 4 (`QBD.Ch17.Defs`):**
+```lean
+inductive DirectedPath {V : Type u} (edge : V → V → Prop) : V → V → Type u
+  | nil (v : V) : DirectedPath edge v v
+  | cons : edge s u → DirectedPath edge u t → DirectedPath edge s t
+
+def DirectedPath.length : DirectedPath edge s t → Nat
+  | .nil _ => 0
+  | .cons _ p => p.length + 1
+
+def pathAction (μ : Nat) (p : DirectedPath edge s t) : Nat := μ * p.length
+```
+
 **In Plain English:**  
 Section 17.1.1 formalizes the properties of the QBD definition regarding causal tube.
 
@@ -1123,6 +1138,24 @@ p_L=\frac nR+\frac{wR}{\alpha'},\qquad
 p_R=\frac nR-\frac{wR}{\alpha'},\qquad
 \frac{p_L^2+p_R^2}{2}=\left(\frac nR\right)^2+\left(\frac{wR}{\alpha'}\right)^2 .
 $$
+
+The excerpts formalize the circle mode and compact momenta. The momentum formulas take real arguments, while the circle mode uses an integer translation label.
+
+**Lean 4 (`QBDMathlib.Ch17.L17_2_3_TranslationWindingDecomposition`):**
+```lean
+def circleMode (R : ℝ) (n : ℤ) (x : ℝ) : ℂ :=
+  (Real.sqrt (2 * Real.pi * R) : ℂ)⁻¹ *
+    Complex.exp ((n : ℂ) * I / (R : ℂ) * (x : ℂ))
+```
+
+**Lean 4 (`QBDMathlib.Ch17.Defs`):**
+```lean
+def pLeft (R α n w : ℝ) : ℝ := n / R + w * R / α
+
+def pRight (R α n w : ℝ) : ℝ := n / R - w * R / α
+
+def compactMass (R α n w : ℝ) : ℝ := (n / R)^2 + (w * R / α)^2
+```
 
 **In Plain English:**  
 Section 17.2.1 formalizes the properties of the QBD definition regarding winding vs kinetic modes.
@@ -3631,6 +3664,22 @@ $$
 \langle p_1,p_2\rangle=0\quad
 (p_1\in\Gamma_1,\ p_2\in\Gamma_2).
 $$
+
+The excerpts give the projected spin trace and the dual lattice under an input pairing. The full projected chiral Hilbert space has no corresponding Lean definition.
+
+**Lean 4 (`QBDMathlib.Ch17.T17_4_2_EmergenceE8xE8Lattice`):**
+```lean
+def rightSpin (θ₂ θ₃ θ₄ η : ℂ) : ℂ := (θ₃^4 - θ₄^4 - θ₂^4) / (2*η^12)
+
+def heteroticTrace (y : ℝ) (E η θ₂ θ₃ θ₄ : ℂ) : ℂ :=
+  ((y : ℂ)^4)⁻¹ * (E^2 / η^24) * conj (rightSpin θ₂ θ₃ θ₄ η)
+```
+
+**Lean 4 (`QBDMathlib.Ch17.L17_4_5_OrthogonalRankEightSplitting`):**
+```lean
+def dualBy {V : Type*} (pairing : V → V → ℝ) (L : Set V) : Set V :=
+  {v | ∀ w ∈ L, integralPairing (pairing v w)}
+```
 
 **In Plain English:**  
 Section 17.4.1 formalizes the properties of the QBD definition regarding chiral fusion.

@@ -20,6 +20,15 @@ $$
 
 The logical sequencer label $t_L$ orders graph updates, and $H(e)$ records an edge history label. A comparison assigns a coordinate-time increment $\Delta T$ to a logical interval and a proper duration $\Delta\tau$ to the registered transitions of a represented clock. In that comparison $\Delta\tau/\Delta T$ is the discrete lapse estimate. A ratio of changes in $H(e)$ and $t_L$ represents it when the corresponding clock calibrations have been established.
 
+The excerpt formalizes the weighted average of the supplied calibrated vertex clock ratios. The proper-time derivative and the construction of the ratios from clock readings have no corresponding Lean definition.
+
+**Lean 4 (`QBDMathlib.Ch14.Defs`):**
+```lean
+noncomputable def localCausalAverage {X V : Type*} [Fintype V]
+    (ψ : X → V → ℝ) (f : V → ℝ) (x : X) : ℝ :=
+  ∑ v, ψ x v * f v
+```
+
 **In Plain English:**  
 Section 14.1.1 formalizes the properties of the QBD definition regarding lapse function.
 
@@ -705,6 +714,26 @@ $$
 $$
 
 where Greek indices span spacetime coordinates and Latin indices span the spatial hypersurface. The temporal coordinate $x^0=T$ belongs to the calibrated continuum comparison. In the zero-shift chart $\beta^i=0$, the line element is $\mathrm{d}s^2=-N^2\mathrm{d}T^2+g_{ij}\mathrm{d}x^i\mathrm{d}x^j$. With $N>0$ and $g_{ij}$ positive definite, the signature is $(-,+,+,+)$.
+
+**Lean 4 (`QBDMathlib.Ch14.Defs`):**
+```lean
+noncomputable def admBlocks (N : ℝ) (β : SpatialIndex → ℝ)
+    (g : Matrix SpatialIndex SpatialIndex ℝ) : Matrix SplitIndex SplitIndex ℝ :=
+  let B := shiftColumn β
+  Matrix.fromBlocks (timeBlock (-(N ^ 2)) + Bᵀ * (g * B)) (Bᵀ * g) (g * B) g
+
+noncomputable def admMetric (N : ℝ) (β : SpatialIndex → ℝ)
+    (g : Matrix SpatialIndex SpatialIndex ℝ) : Matrix SpacetimeIndex SpacetimeIndex ℝ :=
+  Matrix.reindex spacetimeIndex spacetimeIndex (admBlocks N β g)
+```
+
+**Lean 4 (`QBDMathlib.Ch14.T14_2_2_EmergentLorentzianManifold`):**
+```lean
+noncomputable def admField (N : Coordinates → ℝ) (β : Coordinates → SpatialIndex → ℝ)
+    (h : Coordinates → Matrix SpatialIndex SpatialIndex ℝ) (x : Coordinates) :
+    Matrix SpacetimeIndex SpacetimeIndex ℝ :=
+  admMetric (N x) (β x) (h x)
+```
 
 **In Plain English:**  
 Section 14.2.1 formalizes the properties of the QBD definition regarding lorentzian metric.
@@ -2413,6 +2442,34 @@ $$
 $$
 
 This axiom enforces the strict independence of spacelike separated events, ensuring that the quantum dynamics respect the causal structure of the emergent metric.
+
+The excerpt states the conditions on a represented Minkowski sector, with covariance and locality evaluated on a common invariant domain.
+
+**Lean 4 (`QBDMathlib.Ch14.T14_3_2_WightmanCompliance`):**
+```lean
+def IsStronglyContinuousPoincareAction {H : Type*}
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] (U : Poincare → (H ≃ₗᵢ[ℂ] H)) : Prop :=
+  (∀ ψ, U 1 ψ = ψ) ∧ (∀ g h ψ, U (g * h) ψ = U g (U h ψ)) ∧
+    (∀ ψ, Continuous (fun g => U g ψ))
+
+structure WightmanCompliance {E : Type*} [Zero E]
+    (field : ComponentTest ι → H → H) (U : Poincare → (H ≃ₗᵢ[ℂ] H))
+    (S : Poincare → Matrix ι ι ℂ) (P : Set MinkowskiVector → E)
+    (D : Set H) (vac : H) (twoSpin : ℕ) : Prop where
+  representation : IsStronglyContinuousPoincareAction U
+  fieldDomain : ∀ f χ, χ ∈ D → field f χ ∈ D
+  covariance : ∀ g f ψ χ, ψ ∈ D → χ ∈ D →
+    ⟪ψ, U g (field f ((U g).symm χ))⟫_ℂ = ⟪ψ, field (transformTest g (S g) f) χ⟫_ℂ
+  spectrum : SpectralSupport P ⊆ forwardCone
+  vacuumInvariant : ∀ g, U g vac = vac
+  vacuumCyclic : IsCyclicVacuum field vac
+  vacuumUnique : ∀ ψ : H, ‖ψ‖ = 1 → (∀ g, U g ψ = ψ) →
+    ∃ z : ℂ, ‖z‖ = 1 ∧ ψ = z • vac
+  locality : ∀ f g : ComponentTest ι, SpacelikeSupports f g → ∀ χ ∈ D,
+    field f (field g χ) - ((-1 : ℂ)^twoSpin) • field g (field f χ) = 0
+  exchangePhase : ∀ k : ℤ, Complex.exp (-2 * (Real.pi : ℂ) * Complex.I *
+    (-(twoSpin : ℂ)/2 + (k : ℂ))) = (-1 : ℂ)^twoSpin
+```
 
 **In Plain English:**  
 Section 14.3.1 formalizes the properties of the QBD definition regarding wightman axioms.

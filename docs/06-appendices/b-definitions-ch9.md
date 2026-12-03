@@ -626,6 +626,32 @@ Section 9.1.5.2 formalizes the properties of the QBD type-theoretic regarding va
 
 The **Penta-Ribbon Braid** is herein defined as the composite topological structure comprising exactly five interacting, framed world-tubes, denoted $\{R_1, R_2, R_3, R_4, R_5\}$, embedded within the four-dimensional causal graph $G_t$. The adjacent crossing structure is indexed by four local rewrite rules $\{\mathcal{R}_1, \mathcal{R}_2, \mathcal{R}_3, \mathcal{R}_4\}$, which correspond to the elementary crossing operations between adjacent ribbons. These operations are subject to the **Principle of Unique Causality (PUC)** <Ref id="2.3.4" label="§2.3.4" />, maintaining the global topological invariants of the Braid Group $B_5$ while the candidate five-state encoding and its physical control hypotheses are specified separately below.
 
+The excerpt formalizes the five-strand braid-word quotient. Framing, the graph embedding, and admission of the graph rewrites are additional data.
+
+**Lean 4 (`QBD.Ch09.Defs`):**
+```lean
+abbrev Generator := Fin 4
+
+abbrev BraidWord := List (Generator × Bool)
+
+inductive BraidEq : BraidWord → BraidWord → Prop
+  | refl (w) : BraidEq w w
+  | symm : BraidEq u v → BraidEq v u
+  | trans : BraidEq u v → BraidEq v w → BraidEq u w
+  | append : BraidEq u v → BraidEq x y → BraidEq (u ++ x) (v ++ y)
+  | cancel (i : Generator) (s : Bool) : BraidEq [(i,s), (i,!s)] []
+  | distant (i j) : Distant i j →
+      BraidEq [positive i, positive j] [positive j, positive i]
+  | adjacent (i : Fin 3) :
+      BraidEq [positive i.castSucc, positive i.succ, positive i.castSucc]
+        [positive i.succ, positive i.castSucc, positive i.succ]
+
+def BraidSetoid : Setoid BraidWord :=
+  ⟨BraidEq, BraidEq.refl, BraidEq.symm, BraidEq.trans⟩
+
+abbrev B₅ := Quotient BraidSetoid
+```
+
 **In Plain English:**  
 Section 9.2.1 formalizes the properties of the QBD definition regarding penta-ribbon.
 
@@ -668,6 +694,75 @@ $$
 
 The word patterns are distinct, so orthogonality gives $W^\dagger W=I_5$. The candidate definition is restricted to these two data sets, not an arbitrary isometry with five chosen graph kets. It specifies finite encoded states and observables without identifying them as physical particles or admitting their Hamiltonian evolutions.
 
+The excerpts formalize the active-bit registers and their rational state-space encoding. The fixed graph scaffolds specify the physical placement of the bits.
+
+**Lean 4 (`QBD.Ch09.Defs`):**
+```lean
+abbrev OccupationWord := Fin 5 → Bool
+
+abbrev RungWord := Fin 5 → Fin 8 → Bool
+
+def marked (r j : Fin 5) : Bool := decide (r = j)
+
+def occupationWord (j : Fin 5) : OccupationWord := fun r => marked r j
+
+def referenceBit (m : Fin 8) : Bool := Nat.testBit 0x99 m.val
+
+def rungWord (j : Fin 5) : RungWord := fun r m => xor (referenceBit m) (marked r j)
+```
+
+**Lean 4 (`QBD.Ch09.L9_2_7_DiagonalEncodedAction`):**
+```lean
+structure Encoding (Word : Type) where
+  word : Fin 5 → Word
+  distinguish : ∀ i j, word i = word j → i = j
+  occupancy : Fin 5 → Word → Rat
+  occupancy_word : ∀ r j, occupancy r (word j) = if r = j then 1 else 0
+
+def occupationNumber (r : Fin 5) (w : OccupationWord) : Rat :=
+  if w r then 1 else 0
+
+def rungNumber (r : Fin 5) (w : RungWord) : Rat :=
+  (((List.finRange 8).map fun m => (1 - rungSign m * bitSign (w r m)) / 2).sum) / 8
+
+def occupationEncoding : Encoding OccupationWord where
+  word := occupationWord
+  occupancy := occupationNumber
+  occupancy_word := occupation_number_word
+  distinguish i j h := by
+    have hh := congrArg (occupationNumber i) h
+    rw [occupation_number_word, occupation_number_word, ite_eq_left rfl] at hh
+    by_cases hn : i = j
+    · exact hn
+    · rw [ite_eq_right hn] at hh
+      exact False.elim ((by decide : (1 : Rat) ≠ 0) hh)
+
+def rungEncoding : Encoding RungWord where
+  word := rungWord
+  occupancy := rungNumber
+  occupancy_word := rung_number_word
+  distinguish i j h := by
+    have hh := congrArg (rungNumber i) h
+    rw [rung_number_word, rung_number_word, ite_eq_left rfl] at hh
+    by_cases hn : i = j
+    · exact hn
+    · rw [ite_eq_right hn] at hh
+      exact False.elim ((by decide : (1 : Rat) ≠ 0) hh)
+
+noncomputable def encode (e : Encoding Word) (v : State (Fin 5)) : State Word := by
+  classical
+  exact fun w => if h : ∃ j, e.word j = w then v (Classical.choose h) else 0
+
+def imbalance (e : Encoding Word) (k : Fin 4) : State Word :=
+  fun w => e.occupancy k.castSucc w - e.occupancy k.succ w
+```
+
+**Lean 4 (`QBD.Ch09.L9_2_8_DiagonalSectorPreservation`):**
+```lean
+noncomputable def codeProjection (e : Encoding Word) (v : State Word) : State Word :=
+  encode e (decode e v)
+```
+
 **In Plain English:**  
 Section 9.2.2 formalizes the properties of the QBD definition regarding candidate ribbon encoding.
 
@@ -692,6 +787,23 @@ W^\dagger\widehat H(u,v)W
 $$
 
 on the same invariant sector. For an infinite-dimensional ambient description, products used on this sector must be defined there; invariance ensures that successive factors remain within their stated domains. This is an explicit physical admission premise, not a consequence of real linear closure of abstract matrices. Defining or measuring a diagonal observable does not supply the premise. The candidate diagonal action is proved below, while physical sector identification and coherent exchange/control availability remain inputs.
+
+The excerpt records the admission hypotheses for finite-dimensional matrices. Physical availability and ambient operator domains remain premises of the monograph.
+
+**Lean 4 (`QBDMathlib.Ch09.L9_2_10_EncodedControlCorrespondence`):**
+```lean
+structure AdmittedControls (W : Matrix ι (Fin 5) ℂ) where
+  isometry : W.conjTranspose * W = 1
+  exchange : Fin 4 → Matrix ι ι ℂ
+  imbalance : Fin 4 → Matrix ι ι ℂ
+  exchange_hermitian : ∀ k, (exchange k).conjTranspose = exchange k
+  imbalance_hermitian : ∀ k, (imbalance k).conjTranspose = imbalance k
+  exchange_action : ∀ k, exchange k * W = W * X k
+  imbalance_action : ∀ k, imbalance k * W = W * Z k
+
+def compression (W : Matrix ι (Fin 5) ℂ) (T : Matrix ι ι ℂ) : M5 :=
+  W.conjTranspose * (T * W)
+```
 
 **In Plain English:**  
 Section 9.2.3 formalizes the properties of the QBD definition regarding admitted encoded controls.
@@ -5126,6 +5238,19 @@ Section 9.3.5.1 formalizes the properties of the QBD type-theoretic regarding va
 
 The **Leptoquark Processes** are defined strictly as transient physical rewrite processes $\{\mathcal{R}_{LQ}\}$ (associated with the X and Y Bosons) acting upon the penta-ribbon braid. These processes are generated by the 12 off-diagonal leptoquark generators of the $\mathfrak{su}(5)$ algebra that explicitly mix the color subspace $\{1,2,3\}$ with the weak subspace $\{4,5\}$, thereby effecting transitions characterized by a baryon number change $\Delta B = -1/3$ and a lepton number change $\Delta L = \pm 1$.
 
+The excerpt formalizes the generators that mix the color and weak sectors and charge changes. The transient graph rewrites remain physical input.
+
+**Lean 4 (`QBDMathlib.Ch09.T9_4_2_LeptoquarkGenerators`):**
+```lean
+def leptoquarkSubspace : Submodule ℝ M5 := supportedSu5 fun i j => sectorTag i ≠ sectorTag j
+
+def leptoquarkMatrix (B : Matrix Color Weak ℂ) : M5 :=
+  Matrix.reindex sectorIndex sectorIndex (Matrix.fromBlocks 0 B (-B.conjTranspose) 0)
+
+def quarkLeptonChange (lepton : Bool) : ℚ × ℚ :=
+  (0 - 1 / 3, (if lepton then 1 else -1) - 0)
+```
+
 **In Plain English:**  
 Section 9.4.1 formalizes the properties of the QBD definition regarding leptoquark processes.
 
@@ -6540,6 +6665,16 @@ The **Folded Topology** representing the neutrino is topologically defined as a 
 1.  **Electric Neutrality:** Global cancellation of writhe $w(\beta_+) + w(\beta_-) = 0$.
 2.  **Color Singlet:** Invariance under color permutations.
 3.  **Non-Triviality:** Existence of non-zero local complexity at the fold vertex, enabling non-zero mass generation.
+
+The excerpt verifies writhe cancellation and positive modeled mass given opposite writhes and positive fold cost. The folded graph, color action on it, and minimality have no corresponding Lean definition.
+
+**Lean 4 (`QBD.Ch09.L9_6_3_NeutralityVerification`):**
+```lean
+theorem folded_writhe_and_mass (wPlus wMinus : Int) (foldCost massPerUnit : Nat)
+    (opposite : wMinus = -wPlus) (hFold : 0 < foldCost) (hMass : 0 < massPerUnit) :
+    wPlus + wMinus = 0 ∧ 0 < massPerUnit * foldCost :=
+  ⟨by omega, Nat.mul_pos hMass hFold⟩
+```
 
 **In Plain English:**  
 Section 9.6.1 formalizes the properties of the QBD definition regarding folded topology.

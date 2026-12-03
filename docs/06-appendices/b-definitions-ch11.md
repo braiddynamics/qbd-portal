@@ -44,6 +44,23 @@ $$
 
 Convergence of a sequence of measured metric spaces within the Gromov-Hausdorff-Wasserstein metric guarantees that the sequence converges simultaneously in geometric shape, as captured by the Gromov-Hausdorff component, and in the distribution of the measure across that shape, as captured by the Wasserstein component.
 
+The excerpt formalizes the Wasserstein component on a finite ambient space. The combined Gromov-Hausdorff-Wasserstein metric has no corresponding Lean definition in QBD.
+
+**Lean 4 (`QBDMathlib.Ch11.Defs`):**
+```lean
+structure Coupling (μ ν : Distribution V) where
+  mass : V → V → ℝ
+  nonneg : ∀ x y, 0 ≤ mass x y
+  left : ∀ x, ∑ y, mass x y = μ.mass x
+  right : ∀ y, ∑ x, mass x y = ν.mass y
+
+def transportCost {μ ν : Distribution V} (d : V → V → ℝ) (π : Coupling μ ν) : ℝ :=
+  ∑ x, ∑ y, d x y * π.mass x y
+
+noncomputable def W1 (d : V → V → ℝ) (μ ν : Distribution V) : ℝ :=
+  ⨅ π : Coupling μ ν, transportCost d π
+```
+
 **In Plain English:**  
 Section 11.1.1 formalizes the properties of the QBD definition regarding ghw metric.
 
@@ -62,6 +79,24 @@ The **Undirected Shortest-Path Metric** $\bar{d}: V \times V \to \mathbb{N} \cup
   - Triangle inequality: $\bar{d}(u,w) \le \bar{d}(u,v) + \bar{d}(v,w)$ for all $u, v, w \in V$.
 
 These axioms ensure that $\bar{d}$ defines a valid metric structure on the vertex set $V$, enabling its use as the cost function in optimal transport computations.
+
+The value `none` represents infinite distance between disconnected components.
+
+**Lean 4 (`QBD.Ch11.Defs`):**
+```lean
+def undirAdj (G : CausalGraph V) (u v : V) : Prop := G.edge u v ∨ G.edge v u
+
+inductive Walk (adj : V → V → Prop) : V → V → Nat → Prop
+  | nil (u) : Walk adj u u 0
+  | cons {u v w n} : adj u v → Walk adj v w n → Walk adj u w (n + 1)
+
+abbrev UndirPath (G : CausalGraph V) := Walk G.undirAdj
+
+noncomputable def shortestDistance (adj : V → V → Prop) (u v : V) : Option Nat :=
+  if h : ∃ n, Walk adj u v n then some (Classical.choose (exists_shortest h)) else none
+
+noncomputable abbrev distance (G : CausalGraph V) := shortestDistance G.undirAdj
+```
 
 **In Plain English:**  
 Section 11.1.2 formalizes the properties of the QBD definition regarding undirected shortest-path metric.
@@ -97,6 +132,38 @@ If a neighborhood is empty, its allocated mass $\beta$ is reassigned to the vert
 * If $N^-(u) = \emptyset$, $\mu_u(u) \leftarrow \alpha + \beta$.
 * If both are empty, $\mu_u(u) = 1$.
 
+The Lean law adds the sector contributions at vertices that belong to both neighborhoods. The displayed piecewise formula agrees with it when the neighborhoods are disjoint.
+
+**Lean 4 (`QBD.Ch11.Defs`):**
+```lean
+open Classical in
+
+noncomputable def sector (e : Enumeration V) (u : V) (p : V → Prop) (a : Rat) (x : V) :
+    Rat :=
+  if (neighbors e p).isEmpty then pointMass u a x
+  else if p x then a / ((neighbors e p).length : Rat) else 0
+
+noncomputable def lazyMeasure (G : CausalGraph V) (e : Enumeration V)
+    (alpha beta : Rat) (u x : V) : Rat :=
+  pointMass u alpha x + sector e u (G.past u) beta x + sector e u (G.future u) beta x
+```
+
+**Lean 4 (`QBDMathlib.Ch11.Defs`):**
+```lean
+noncomputable def causalDistribution (G : CausalGraph V) (u : V) : Distribution V where
+  mass x := (lazyMeasure G (enumeration V) (1/3) (1/3) u x : Rat)
+  nonneg x := by
+    exact_mod_cast (triality_measure_valid G (enumeration V) u).1 x
+  total := by
+    have h := congrArg (fun r : Rat => (r : ℝ))
+      (triality_measure_valid G (enumeration V) u).2
+    change (↑(((Finset.univ : Finset V).toList.map
+      (lazyMeasure G (enumeration V) (1/3) (1/3) u)).sum) : ℝ) = (↑(1 : Rat) : ℝ) at h
+    rw [Rat.cast_list_sum, List.map_map, Finset.toList, Multiset.sum_map_toList,
+      Rat.cast_one] at h
+    exact h
+```
+
 **In Plain English:**  
 Section 11.2.1 formalizes the properties of the QBD definition regarding lazy causal measure.
 
@@ -126,6 +193,12 @@ W_1(\mu_u, \mu_v) = \inf_{\pi \in \Pi(\mu_u, \mu_v)} \sum_{x,y \in V} \bar{d}(x,
 $$
 
 where $\Pi(\mu_u, \mu_v)$ is the set of all transport couplings $\pi: V \times V \to [0,1]$ satisfying the marginal constraints $\sum_y \pi(x,y) = \mu_u(x)$ and $\sum_x \pi(x,y) = \mu_v(y)$.
+
+**Lean 4 (`QBDMathlib.Ch11.Defs`):**
+```lean
+noncomputable def curvature (d : V → V → ℝ) (μ : V → Distribution V) (u v : V) : ℝ :=
+  1 - W1 d (μ u) (μ v) / d u v
+```
 
 **In Plain English:**  
 Section 11.2.2 formalizes the properties of the QBD definition regarding causal ollivier-ricci curvature.
@@ -1902,6 +1975,15 @@ $$
 $$
 
 This functional serves as the intrinsic measure of the total geometric content of the finite graph, with its baseline value $\mathcal{S}[G_0]$ anchored in the 3-cycle equilibrium density $\rho_3^* \approx 0.037061$ derived in **Transcendental Balance** <Ref id="5.4.1" label="§5.4.1" />. The normalized bulk comparison to a Riemannian scalar-curvature integral uses the directional curvature coefficient and the edge-count measure in **Ollivier-Ricci Asymptotic Limit** <Ref id="12.1.6" label="§12.1.6" />.
+
+**Lean 4 (`QBDMathlib.Ch11.Defs`):**
+```lean
+open Classical in
+
+noncomputable def action (G : CausalGraph V) (d : V → V → ℝ)
+    (μ : V → Distribution V) : ℝ :=
+  ∑ e ∈ edgeSet G, curvature d μ e.1 e.2
+```
 
 **In Plain English:**  
 Section 11.3.1 formalizes the properties of the QBD definition regarding discrete einstein-hilbert action.

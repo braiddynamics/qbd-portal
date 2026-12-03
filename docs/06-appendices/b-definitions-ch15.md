@@ -35,6 +35,23 @@ d_{\mathrm{bridge}}(A,B)
 \end{aligned}
 $$
 
+The excerpt formalizes the two-qubit Bell state and its check operators. The graph support, designated bridge, and mixed-state separability condition have no corresponding joint Lean definition.
+
+**Lean 4 (`QBDMathlib.Ch15.Defs`):**
+```lean
+noncomputable def phiPlus (i : PairIndex) : ℂ :=
+  if i.1 = i.2 then bellScale else 0
+
+noncomputable def rhoPhiPlus : TwoQubit := outer phiPlus
+```
+
+**Lean 4 (`QBDMathlib.Ch15.L15_1_5_BellStabilizerCertification`):**
+```lean
+def XX : TwoQubit := tensor pauliX pauliX
+
+def ZZ : TwoQubit := tensor pauliZ pauliZ
+```
+
 **In Plain English:**  
 Section 15.1.1 formalizes the properties of the QBD definition regarding topological entanglement.
 
@@ -65,6 +82,24 @@ The lattice calibration length $\ell_0>0$ turns the bulk hop count into the refe
 $$
 \frac{d_g(u,v)}{\ell_0d_{\mathrm{topo}}(u,v)} .
 $$
+
+The excerpt gives the graph-distance comparison for a square grid with a corner bridge. The continuum Riemannian distance and the calibration map are outside this formalization.
+
+**Lean 4 (`QBD.Ch15.Defs`):**
+```lean
+def GridStep (p q : GridPoint L) : Prop :=
+  ((p.1.val + 1 = q.1.val ∨ q.1.val + 1 = p.1.val) ∧ p.2 = q.2) ∨
+  (p.1 = q.1 ∧ (p.2.val + 1 = q.2.val ∨ q.2.val + 1 = p.2.val))
+
+def Shortest (adj : V → V → Prop) (p q : V) (n : Nat) : Prop :=
+  Path adj p q n ∧ ∀ m, Path adj p q m → n ≤ m
+```
+
+**Lean 4 (`QBD.Ch15.T15_1_3_GridDistanceGapCore`):**
+```lean
+def BridgeStep (h : 2 ≤ L) (p q : GridPoint L) : Prop :=
+  GridStep p q ∨ (p = origin h ∧ q = corner h) ∨ (p = corner h ∧ q = origin h)
+```
 
 **In Plain English:**  
 Section 15.1.2 formalizes the properties of the QBD definition regarding bi-metric structure.
@@ -4708,6 +4743,21 @@ p_m=\operatorname{Tr}(Q_m\rho_{AB}),\qquad
 \qquad
 \rho_A=\operatorname{Tr}_B\rho_{AB}.
 $$
+
+The excerpts give the terminal state update and signal marginal. The set of admitted rewritten histories selected by positive outcome probability has no corresponding Lean definition.
+
+**Lean 4 (`QBDMathlib.Ch15.L15_5_4_BoundaryConditionedFixedPoint`):**
+```lean
+noncomputable def condMap {α : Type*} [Fintype α] (Q σ : Matrix α α ℂ) : Matrix α α ℂ :=
+  ((Q * σ).trace)⁻¹ • (Q * σ * Q)
+
+def idlerProjector (P : OneQubit) : TwoQubit := tensor (1 : OneQubit) P
+```
+
+**Lean 4 (`QBDMathlib.Ch15.Defs`):**
+```lean
+def partialTraceB (ρ : TwoQubit) : OneQubit := fun i j => ∑ b, ρ (i, b) (j, b)
+```
 
 **In Plain English:**  
 Section 15.5.1 formalizes the properties of the QBD definition regarding history ensemble.

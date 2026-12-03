@@ -19,6 +19,28 @@ The **Logical Basis** of the topological qubit, denoted $\mathcal{B}_L = \{|0_L\
 
 The fixed-label uniqueness result applies to the symmetric charge sector **Fixed-Charge Uniqueness** <Ref id="7.3.7" label="§7.3.7" />. The asymmetric logical excitation remains an allowed computational candidate at the same charge; its coherent control and transient color interpretation retain their stated physical assumptions.
 
+The excerpts specify the writhe labels and their two logical coordinates. The underlying stable braid states and their color interpretation are physical data.
+
+**Lean 4 (`QBD.Ch10.Defs`):**
+```lean
+abbrev WritheTriple := Int × Int × Int
+
+def wZero : WritheTriple := (-1, -1, -1)
+
+def wOne : WritheTriple := (-2, -1, 0)
+
+def totalWrithe (w : WritheTriple) : Int := w.1 + w.2.1 + w.2.2
+
+def electricCharge (w : WritheTriple) : Rat := (totalWrithe w : Rat) / 3
+```
+
+**Lean 4 (`QBDMathlib.Ch10.Defs`):**
+```lean
+def ket0 : Fin 2 → ℂ := ![1, 0]
+
+def ket1 : Fin 2 → ℂ := ![0, 1]
+```
+
 **In Plain English:**  
 Section 10.1.1 formalizes the properties of the QBD definition regarding logical basis.
 
@@ -1016,6 +1038,24 @@ The **Braid Code Stabilizer Group**, denoted $\mathcal{S}$, is defined as the ab
 1.  **Geometric Stabilizers:** For every fundamental 3-cycle $\gamma$ in the braid lattice, the operator $S_{\text{geom}}^{(\gamma)} = \prod_{e \in \gamma} Z_e$ enforces the geometric closure condition, possessing the eigenvalue $-1$ for valid cycles and $+1$ for broken cycles.
 2.  **Ribbon Stabilizers:** For every plaquette $p$ defining a segment of a ribbon $k$, the operator $S_{\text{ribbon}}^{(k,p)} = \prod_{e \in p} Z_e$ enforces the structural connectivity of the strand, possessing the eigenvalue $+1$ for intact ribbons and $-1$ for frayed or disconnected segments.
 3.  **Vertex Stabilizers:** For every vertex $v$ in the braid subgraph, the operator $S_{\text{vert}}^{(v)} = \prod_{e \in \text{star}(v)} X_e$ enforces the conservation of flux at the node, possessing the eigenvalue $+1$ for valid flow and $-1$ for phase defects.
+
+The excerpt gives the three check supports and the signed closure. Commutativity of the represented family uses the overlap condition from the braid code consistency proof.
+
+**Lean 4 (`QBD.Ch10.T10_2_2_BraidCodeConsistency`):**
+```lean
+inductive GeneratedSignedChecks (checks : J → SignedPauli n) : SignedPauli n → Prop
+  | identity : GeneratedSignedChecks checks SignedPauli.one
+  | generator (j : J) : GeneratedSignedChecks checks (checks j)
+  | product : GeneratedSignedChecks checks a → GeneratedSignedChecks checks b →
+      GeneratedSignedChecks checks (a.mul b)
+  | inverse : GeneratedSignedChecks checks a → GeneratedSignedChecks checks a.inv
+
+def braidChecks [DecidableEq V] (G : SimpleGraph V n) (H : CycleIncidence m n)
+    (plaquette : R → RibbonPlaquette G) : (Fin m ⊕ R) ⊕ V → PauliOp n
+  | .inl (.inl i) => pureZ (H i)
+  | .inl (.inr p) => pureZ (plaquette p).edges
+  | .inr v => G.vertexCheck v
+```
 
 **In Plain English:**  
 Section 10.2.1 formalizes the properties of the QBD definition regarding stabilizer group.
@@ -2202,6 +2242,26 @@ Section 10.2.9.2 formalizes the properties of the QBD type-theoretic regarding v
 
 The **Logical Codespace**, denoted $\mathcal{C}_L$, is defined as the two-dimensional subspace of the global Hilbert space spanned by the orthonormal stable electron braid configurations, $\mathcal{C}_L = \text{span}\{|\beta_e\rangle, |\beta_{e*}\rangle\}$. This subspace is energetically protected by the mass gap of the vacuum, such that any state $|\psi\rangle \in \mathcal{C}_L$ is a simultaneous eigenstate of the full stabilizer group $\mathcal{S}$ with the specific code-defined syndrome vector.
 
+The excerpts model the encoded sector through an input matrix and describe the energy gap through a Hamiltonian structure. The specific braid embedding and its common stabilizer syndrome are supplied separately.
+
+**Lean 4 (`QBDMathlib.Ch10.L10_1_5_StateControllability`):**
+```lean
+def encodedControl [Fintype N] (W : Matrix N (Fin 2) ℂ) (A : LogicalMatrix) :
+    Matrix N N ℂ := W * A * W.conjTranspose
+```
+
+**Lean 4 (`QBDMathlib.Ch10.L10_1_3_TopologicalStability`):**
+```lean
+structure GappedHamiltonian (C L : Type) where
+  logicalEnergy : C → ℝ
+  leakageEnergy : L → ℝ
+  ceiling : ℝ
+  gap : ℝ
+  gap_pos : 0 < gap
+  logical_le : ∀ i, logicalEnergy i ≤ ceiling
+  leakage_ge : ∀ j, ceiling + gap ≤ leakageEnergy j
+```
+
 **In Plain English:**  
 Section 10.3.1 formalizes the properties of the QBD definition regarding logical codespace.
 
@@ -3166,6 +3226,31 @@ Section 10.3.7.1 formalizes the properties of the QBD type-theoretic regarding v
 :::
 
 The **Writhe Shuffling** process (implementing the Logical X Gate, denoted $\mathcal{R}_X$) is defined as the specific sequence of PUC-compliant graph rewrites that transforms the internal writhe configuration from the symmetric vector $(-1, -1, -1)$ to the asymmetric vector $(-2, -1, 0)$ and vice versa. This process constitutes a conservative redistribution of local twist among the ribbons, constrained by the strict invariance of the total writhe $W$ and the linking number $L$.
+
+The excerpt formalizes the writhe transfer and its inverse. The linking invariant and graph rewrite admission require additional graph data.
+
+**Lean 4 (`QBD.Ch10.L10_4_3_WritheConservation`):**
+```lean
+inductive RibbonPair
+  | firstSecond | firstThird | secondThird
+
+structure WritheShuffle where
+  pair : RibbonPair
+  amount : Int
+
+def WritheShuffle.apply (s : WritheShuffle) (w : WritheTriple) : WritheTriple :=
+  match s.pair with
+  | .firstSecond => (w.1 - s.amount, w.2.1 + s.amount, w.2.2)
+  | .firstThird => (w.1 - s.amount, w.2.1, w.2.2 + s.amount)
+  | .secondThird => (w.1, w.2.1 - s.amount, w.2.2 + s.amount)
+
+def applyShuffles (steps : List WritheShuffle) (w : WritheTriple) : WritheTriple :=
+  steps.foldl (fun state step => step.apply state) w
+
+def logicalShuffle : WritheShuffle := ⟨.firstThird, 1⟩
+
+def inverseLogicalShuffle : WritheShuffle := ⟨.firstThird, -1⟩
+```
 
 **In Plain English:**  
 Section 10.4.1 formalizes the properties of the QBD definition regarding writhe shuffling.
@@ -5000,6 +5085,15 @@ The **T-Gate Process**, denoted $\mathcal{R}_T$, is defined as a composite seque
 1.  **Loop Nucleation:** A rewrite process that nucleates a temporary, closed 3-cycle loop adjacent to the target braid, adhering to the **Axiom 2: Geometric Constructibility** <Ref id="2.3.1" label="§2.3.1" /> by forming irreducible geometric quanta.
 2.  **Self-Braiding:** A topological transport phase where the loop encircles a single strand of the target ribbon and passes through the framing, realizing a geometric half-Dehn twist.
 3.  **Loop Annihilation:** An inverse rewrite process that de-allocates the temporary loop, returning the graph to vacuum while retaining the accumulated geometric phase on the target qubit.
+
+The excerpt formalizes the resulting logical phase gate. The three-stage PUC-compliant graph process has no corresponding Lean definition.
+
+**Lean 4 (`QBDMathlib.Ch10.L10_8_8_GateSetUniversality`):**
+```lean
+def phaseGate (z : ℂ) : LogicalMatrix := !![1, 0; 0, z]
+
+def gateT : LogicalMatrix := phaseGate (Complex.exp (((Real.pi / 4 : ℝ) : ℂ) * I))
+```
 
 **In Plain English:**  
 Section 10.8.1 formalizes the properties of the QBD definition regarding rewrite process.

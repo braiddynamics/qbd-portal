@@ -24,6 +24,28 @@ $$
 
 The candidate selection and deletion probabilities enter the complete tick law together with the merge and purge steps. The net slot probabilities are marginals of that law (**Evolution Operator** <Ref id="4.6.1" label="§4.6.1" />). Extend $T$ by zero on unused slots. The optional skew current is $J_{ab}=T_{ab}-T_{ba}$, with $J_{ba}=-J_{ab}$. The reverse-slot probability difference $T_{ba}$ has its own occupation indicators.
 
+**Lean 4 (`QBDMathlib.Ch13.Defs`):**
+```lean
+structure SlotTick (V Ω : Type) [Fintype Ω] where
+  law : Distribution Ω
+  potential : V → V → Prop
+  before : Ω → V → V → Bool
+  after : Ω → V → V → Bool
+  unused : ∀ ω a b, ¬ potential a b → before ω a b = false ∧ after ω a b = false
+
+noncomputable def pAdd (tick : SlotTick V Ω) (a b : V) : ℝ :=
+  expectation tick.law fun ω => indicator (!tick.before ω a b && tick.after ω a b)
+
+noncomputable def pDel (tick : SlotTick V Ω) (a b : V) : ℝ :=
+  expectation tick.law fun ω => indicator (tick.before ω a b && !tick.after ω a b)
+
+noncomputable def stressEnergy (tick : SlotTick V Ω) (a b : V) : ℝ :=
+  pAdd tick a b - pDel tick a b
+
+noncomputable def skewCurrent (tick : SlotTick V Ω) (a b : V) : ℝ :=
+  stressEnergy tick a b - stressEnergy tick b a
+```
+
 **In Plain English:**  
 Section 13.1.1 formalizes the properties of the QBD definition regarding discrete stress-energy tensor.
 
@@ -911,6 +933,15 @@ The **Discrete Einstein Tensor**, denoted $\mathcal{G}_{ab}$, is defined as the 
 2.  **Trace Normalization:** The prefactor of $\frac{1}{2}$ aligns the discrete scalar with the trace-reversed formulation of the continuum Einstein tensor, ensuring that the contraction of the tensor over the local neighborhood recovers the discrete scalar curvature density $R_{\text{disc}}(a) = 2 \mathcal{G}_{aa} = \sum_{b \in N(a)} K(a,b)$.
 3.  **Vacuum Extension:** The domain of the tensor extends to the set of potential edges $(a,b) \notin E_t$ satisfying the undirected distance constraint $\bar{d}(a,b) > 2$ **Undirected Shortest-Path Metric** <Ref id="11.1.2" label="§11.1.2" /> through the assignment $\mathcal{G}_{ab} = \frac{1}{2}(1 - W_1(\mu_a, \mu_b))$, which quantifies the geometric potential of the acausal vacuum.
 4.  **Transport Symmetry and Causal Labeling:** By **Compensation by Causal Measures** <Ref id="11.2.7" label="§11.2.7" />, optimal transport $W_1(\mu_a, \mu_b)$ over the undirected shortest-path metric $\bar{d}$ is symmetric ($W_1(\mu_b, \mu_a) = W_1(\mu_a, \mu_b)$), so $\mathcal{G}_{ba} = \mathcal{G}_{ab}$ yields a symmetric coarse-grained tensor distinct from the skew current $J_{ab} = T_{ab} - T_{ba}$, while causal orientation resides in the ordered future/past neighbor sectors $N^+(u), N^-(u)$ of $\mu_a$ and $\mu_b$.
+
+Lean applies the vacuum formula to every absent ordered edge, including the diagonal of a loopless graph. The neighborhood trace formula in the prose is a separate prescription.
+
+**Lean 4 (`QBDMathlib.Ch13.Defs`):**
+```lean
+noncomputable def einsteinTensor (G : CausalGraph V) (a b : V) : ℝ :=
+  (1 / 2) * if G.edge a b then curvature (graphCost G) (causalDistribution G) a b
+    else 1 - W1 (graphCost G) (causalDistribution G a) (causalDistribution G b)
+```
 
 **In Plain English:**  
 Section 13.2.1 formalizes the properties of the QBD definition regarding discrete einstein tensor.
@@ -1980,6 +2011,14 @@ $$
 $$
 
 This identity asserts that the net "geometric charge" of any vertex vanishes, ensuring that the curvature field does not contain intrinsic sources or sinks that would violate the conservation of the stress-energy tensor to which it is coupled.
+
+The excerpt formalizes the divergence sum. The Lean convergence result assumes a quantitative bound on that sum. Exact vanishing on every finite graph is outside its scope.
+
+**Lean 4 (`QBDMathlib.Ch13.Defs`):**
+```lean
+noncomputable def einsteinDivergence (G : CausalGraph V) (a : V) : ℝ :=
+  ∑ b ∈ Finset.univ.filter (G.undirAdj a), einsteinTensor G a b
+```
 
 **In Plain English:**  
 The light cone emerges from the maximum propagation speed of updates through the graph, establishing a causal horizon for all physical interactions.

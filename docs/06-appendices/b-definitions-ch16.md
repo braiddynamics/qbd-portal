@@ -34,6 +34,26 @@ $$
 k=D-j,\qquad z_k=z_0\,2^k\quad(0\le k\le D).
 $$
 
+The excerpt formalizes matrix isometries, their tensor product, and the ordered encoder for supplied layer matrices. The bond incidences and radial scale assignment are additional data.
+
+**Lean 4 (`QBDMathlib.Ch16.L16_1_3_IsometricEncoding`):**
+```lean
+structure IsometricMatrix (a b : Type*) [Fintype b] [DecidableEq a] where
+  matrix : Matrix b a ℂ
+  isometry : matrixᴴ * matrix = 1
+
+def IsometricMatrix.tensor [Fintype b] [Fintype d] [DecidableEq a] [DecidableEq c]
+    (W : IsometricMatrix a b) (V : IsometricMatrix c d) :
+    IsometricMatrix (a × c) (b × d) :=
+  ⟨W.matrix ⊗ₘ V.matrix, matrix_isometry_tensor _ _ W.isometry V.isometry⟩
+
+def matrixEncoding {H : ℕ → Type*} [∀ j, Fintype (H j)] [DecidableEq (H 0)]
+    (layer : (j : ℕ) → Matrix (H (j + 1)) (H j) ℂ) :
+    (n : ℕ) → Matrix (H n) (H 0) ℂ
+  | 0 => 1
+  | j + 1 => layer j * matrixEncoding layer j
+```
+
 **In Plain English:**  
 Section 16.1.1 formalizes the properties of the QBD definition regarding causal tensor network.
 
@@ -1824,6 +1844,17 @@ $$
 
 The continuous boundary value of the pole prescription is $p_{\mathrm{pole}}(\rho_{\max})=0$ as $\varepsilon\downarrow0$.
 
+The excerpt takes the density as an input and formalizes the two admission prescriptions. The graph triangle count is external to these functions.
+
+**Lean 4 (`QBDMathlib.Ch16.L16_2_3_VacuumIncompressibility`):**
+```lean
+noncomputable def hardAddition (below : ℝ → ℝ) (ρmax ρ : ℝ) : ℝ :=
+  if ρ < ρmax then below ρ else 0
+
+noncomputable def poleAddition (b : ℝ → ℝ) (μ₀ ρ₀ ρmax ρ : ℝ) : ℝ :=
+  b ρ * Real.exp (-(μ₀ / (1 - ρ / ρmax) * ρ / ρ₀))
+```
+
 **In Plain English:**  
 Section 16.2.1 formalizes the properties of the QBD definition regarding bulk saturation limit.
 
@@ -2912,6 +2943,17 @@ $$
 \mathcal W_C(A)=M\cap J^+_{\overline M}(D[A])\cap J^-_{\overline M}(D[A]) .
 $$
 
+The excerpt gives the causal future and past of a single point for an input causal relation. The set-based bulk wedge and the boundary domain of dependence have no corresponding Lean definition.
+
+**Lean 4 (`QBD.Ch14.Defs`):**
+```lean
+def causalFuture {V : Type} (r : V → V → Prop) (p x : V) : Prop :=
+  p = x ∨ r p x
+
+def causalPast {V : Type} (r : V → V → Prop) (q x : V) : Prop :=
+  causalFuture r x q
+```
+
 **In Plain English:**  
 Section 16.3.1 formalizes the properties of the QBD definition regarding causal wedge & boundary domain of dependence.
 
@@ -3757,6 +3799,15 @@ $$
 \mathcal H_{\mathrm{code}}=\mathcal H_L\otimes\mathcal H_R .
 $$
 
+The excerpt formalizes the encoder with the two logical tensor factors of the finite cut model. The continuum homology region, extremal surface, and domain of dependence have no corresponding Lean definition.
+
+**Lean 4 (`QBDMathlib.Ch16.L16_4_3_ComplementErasureDecoupling`):**
+```lean
+noncomputable def cutEncoder [Fintype L] [Fintype R] [DecidableEq L] [DecidableEq R]
+    (D : ℕ) (W : Matrix A (L × Fin D) ℂ) (V : Matrix Ac (R × Fin D) ℂ) :
+    Matrix (A × Ac) (L × R) ℂ := (W ⊗ₘ V) * appendBell D
+```
+
 **In Plain English:**  
 Section 16.4.1 formalizes the properties of the QBD definition regarding entanglement wedge.
 
@@ -4509,6 +4560,17 @@ G=\frac{R^2}{z^2}\bigl(\mathrm{d}z^2+g(z)\bigr),
 g(z)=g_{(0)}+\sum_{0<2j<d}z^{2j}g_{(2j)}
 +z^d\left(g_{(d)}+\widetilde g_{(d)}\ln(z/z_*)\right)+o(z^d).
 $$
+
+The excerpt verifies the mass-dimension relation for the upper indicial root. The full asymptotic scalar source and response dictionary has no corresponding Lean definition.
+
+**Lean 4 (`QBDMathlib.Ch16.L16_3_3_AdSRindlerModes`):**
+```lean
+theorem normalizable_indicial_root (d m R : ℝ) (h : 0 ≤ d ^ 2 / 4 + m ^ 2 * R ^ 2) :
+    let Δ := d / 2 + Real.sqrt (d ^ 2 / 4 + m ^ 2 * R ^ 2)
+    Δ * (Δ - d) = m ^ 2 * R ^ 2 := by
+  dsimp
+  nlinarith [Real.sq_sqrt h]
+```
 
 **In Plain English:**  
 Section 16.5.1 formalizes the properties of the QBD definition regarding boundary operator-bulk field correspondence.
