@@ -124,6 +124,169 @@ Section 17.1.3.1 formalizes the properties of the QBD proof regarding minimum-ac
 
 ---
 
+### 17.1.3.2 Type-Theoretic Validation via Lean 4 Core {#17.1.3.2}
+
+:::note[**Lean 4 Encoding of Directed Path Core via Inductive Path Action and Diamond Multiplicity**]
+:::
+
+Type-theoretic certification of the equivalence between positive-weight path-action minimization and shortest directed path length, plus exact diamond-graph multiplicity established in **Minimum-Action Directed Paths** <Ref id="17.1.3" label="§17.1.3" /> proceeds via the following verification strategy:
+
+1.  **Model:** Inductive directed paths over a graph edge relation with linear action $\mu \cdot \mathrm{length}(p)$ for $\mu > 0$, together with an explicit four-vertex diamond adjacency matrix.
+2.  **Certified Claims:** Minimizing path action is equivalent to minimizing combinatorial path length; any connected pair admits a shortest directed path; equal actions coincide with equal lengths; and the diamond adjacency matrix has exact length-two count $2$ and vanishing cube.
+3.  **Scope Boundary:** This Core module certifies discrete shortest-path existence and diamond multiplicity over natural-number weights; real-valued exponential tail bounds are certified in the companion Mathlib module.
+
+```lean
+module
+public import QBD.Ch17.Defs
+@[expose] public section
+
+namespace QBD.Ch17
+
+theorem pathAction_minimizer_iff (μ : Nat) (hμ : 0 < μ) (p : DirectedPath edge s t) :
+    (∀ q : DirectedPath edge s t, pathAction μ p ≤ pathAction μ q) ↔
+      ∀ q : DirectedPath edge s t, p.length ≤ q.length := by
+  simp only [pathAction, Nat.mul_le_mul_left_iff hμ]
+
+theorem shortest_path_exists (p : DirectedPath edge s t) :
+    ∃ shortest : DirectedPath edge s t, ∀ q : DirectedPath edge s t,
+      shortest.length ≤ q.length := by
+  suffices h : ∀ n, ∀ q : DirectedPath edge s t, q.length = n →
+      ∃ shortest : DirectedPath edge s t, ∀ r : DirectedPath edge s t,
+        shortest.length ≤ r.length from h p.length p rfl
+  intro n
+  induction n using Nat.strongRecOn with
+  | ind n ih =>
+    intro q hq
+    by_cases h : ∃ r : DirectedPath edge s t, r.length < n
+    · obtain ⟨r, hr⟩ := h
+      exact ih r.length hr r rfl
+    · refine ⟨q, fun r => ?_⟩
+      rw [hq]
+      exact Nat.le_of_not_gt (fun hr => h ⟨r, hr⟩)
+
+theorem pathAction_eq_iff (μ : Nat) (hμ : 0 < μ) (p q : DirectedPath edge s t) :
+    pathAction μ p = pathAction μ q ↔ p.length = q.length := by
+  simp only [pathAction, Nat.mul_left_cancel_iff hμ]
+
+theorem diamond_square : diamondMul diamond diamond .s .t = 2 := rfl
+
+theorem diamond_cube : diamondMul (diamondMul diamond diamond) diamond = fun _ _ => 0 := by
+  funext i j
+  cases i <;> cases j <;> rfl
+
+end QBD.Ch17
+```
+
+**Verification Summary:**
+
+The Lean 4 Core kernel proves constructively that positive-weight action minimization selects shortest directed paths and verifies exact length-two multiplicity on the diamond graph. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Minimum-Action Directed Paths** <Ref id="17.1.3" label="§17.1.3" />.
+
+**In Plain English:**  
+Machine-checked Lean 4 proofs certify the formal claims verified in Section 17.1.3.2.
+
+---
+
+### 17.1.3.3 Type-Theoretic Validation via Lean 4 and Mathlib {#17.1.3.3}
+
+:::note[**Lean 4 Encoding of Minimum-Action Directed Paths via Real Action Equivalence and Exponential Tail Suppression**]
+:::
+
+Type-theoretic certification of the real-valued minimum-action path selection and exponential suppression of non-minimal excess path weights in the large-gap regime established in **Minimum-Action Directed Paths** <Ref id="17.1.3" label="§17.1.3" /> proceeds via the following verification strategy:
+
+1.  **Model:** Real-weighted directed paths with action $\mu \cdot \mathrm{length}(p)$ ($\mu > 0$) paired with geometric series majorants $C e^{-g(k+1)}$ for excess-length multiplicity counts bounded by $C e^{s(k+1)}$ with $s < \mu$.
+2.  **Certified Claims:** Real action minimization coincides with combinatorial length minimization; excess path weights are summable and bounded above by $C / (e^{\mu - s} - 1)$; and the fractional contribution $R(g)/(1 + R(g))$ of all non-minimal paths vanishes as the gap $g \to \infty$.
+3.  **Scope Boundary:** Tail suppression assumes an exponential multiplicity envelope $C e^{s(k+1)}$ strictly below the action penalty $s < \mu$.
+
+```lean
+module
+public import QBDMathlib.Ch17.Defs
+@[expose] public section
+
+open Filter QBD.Ch17
+open scoped Topology
+
+namespace QBDMathlib.Ch17
+
+theorem real_pathAction_minimizer (μ : ℝ) (hμ : 0 < μ) (p : DirectedPath edge s t) :
+    (∀ q : DirectedPath edge s t, μ * p.length ≤ μ * q.length) ↔
+      ∀ q : DirectedPath edge s t, p.length ≤ q.length := by
+  simp only [mul_le_mul_iff_right₀ hμ, Nat.cast_le]
+
+theorem exact_diamond :
+    diamondMul diamond diamond .s .t = 2 ∧
+    diamondMul (diamondMul diamond diamond) diamond = fun _ _ => 0 :=
+  ⟨diamond_square, diamond_cube⟩
+
+theorem excess_majorant (C gap : ℝ) (hg : 0 < gap) :
+    HasSum (fun k : ℕ => C * Real.exp (-gap * (k+1))) (C / (Real.exp gap - 1)) := by
+  let r := Real.exp (-gap)
+  have hr₀ : 0 < r := Real.exp_pos _
+  have hr₁ : r < 1 := Real.exp_lt_one_iff.mpr (by linarith)
+  have hs := (hasSum_geometric_of_lt_one hr₀.le hr₁).mul_left (C * r)
+  have hE : Real.exp gap ≠ 0 := (Real.exp_pos _).ne'
+  have hE₁ : Real.exp gap - 1 ≠ 0 := sub_ne_zero.mpr (Real.one_lt_exp_iff.mpr hg).ne'
+  convert hs using 1
+  · ext k
+    rw [mul_add, mul_one, Real.exp_add, mul_comm (-gap) (k : ℝ), Real.exp_nat_mul]
+    dsimp [r]
+    ring
+  · dsimp [r]
+    rw [Real.exp_neg]
+    field_simp
+
+theorem excess_weight_bound (C gap : ℝ) (hg : 0 < gap) (weights : ℕ → ℝ)
+    (h₀ : ∀ k, 0 ≤ weights k) (hC : ∀ k, weights k ≤ C * Real.exp (-gap * (k+1))) :
+    Summable weights ∧ (∑' k, weights k) ≤ C / (Real.exp gap - 1) := by
+  have hs := excess_majorant C gap hg
+  have hw := Summable.of_nonneg_of_le h₀ hC hs.summable
+  exact ⟨hw, hs.tsum_eq ▸ hw.tsum_le_tsum hC hs.summable⟩
+
+theorem weighted_path_tail (C μ s : ℝ) (hgap : s < μ) (counts : ℕ → ℝ)
+    (hn : ∀ k, 0 ≤ counts k) (hc : ∀ k, counts k ≤ C * Real.exp (s * (k+1))) :
+    Summable (fun k : ℕ => counts k * Real.exp (-μ * (k+1))) ∧
+      (∑' k : ℕ, counts k * Real.exp (-μ * (k+1))) ≤ C / (Real.exp (μ-s) - 1) := by
+  apply excess_weight_bound C (μ-s) (sub_pos.mpr hgap)
+  · intro k
+    exact mul_nonneg (hn k) (Real.exp_nonneg _)
+  · intro k
+    calc
+      _ ≤ (C * Real.exp (s * (k+1))) * Real.exp (-μ * (k+1)) :=
+        mul_le_mul_of_nonneg_right (hc k) (Real.exp_nonneg _)
+      _ = _ := by
+        rw [mul_assoc, ← Real.exp_add]
+        congr 2
+        ring
+
+theorem excess_fraction_limit (C : ℝ) (R : ℝ → ℝ)
+    (hR : ∀ g > 0, 0 ≤ R g ∧ R g ≤ C / (Real.exp g - 1)) :
+    Tendsto (fun g => R g / (1 + R g)) atTop (𝓝 0) := by
+  have hden : Tendsto (fun g => Real.exp g - 1) atTop atTop :=
+    tendsto_atTop.2 fun b => by
+      filter_upwards [(tendsto_atTop.1 Real.tendsto_exp_atTop) (b + 1)] with g hg'
+      change b ≤ Real.exp g - 1
+      linarith
+  have hbound : Tendsto (fun g => C / (Real.exp g - 1)) atTop (𝓝 0) :=
+    tendsto_const_nhds.div_atTop hden
+  refine tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds hbound ?_ ?_
+  · filter_upwards [eventually_gt_atTop (0 : ℝ)] with g hg
+    have := (hR g hg).1
+    positivity
+  · filter_upwards [eventually_gt_atTop (0 : ℝ)] with g hg
+    obtain ⟨h₀, h₁⟩ := hR g hg
+    exact (div_le_self h₀ (by linarith)).trans h₁
+
+end QBDMathlib.Ch17
+```
+
+**Verification Summary:**
+
+The Lean 4 kernel with Mathlib certifies real-weighted shortest-path equivalence, geometric-series summability of excess path weights, and vanishing non-minimal path fraction in the large-gap limit. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Minimum-Action Directed Paths** <Ref id="17.1.3" label="§17.1.3" />.
+
+**In Plain English:**  
+Machine-checked Lean 4 proofs certify the formal claims verified in Section 17.1.3.3.
+
+---
+
 ### 17.1.4 Lemma: Linear Flux-Tube Confinement Bounds {#17.1.4}
 
 :::info[**Linear Flux-Tube Bounds from Connected Support and an Admitted Trial Chain**]
@@ -179,6 +342,79 @@ Q.E.D.
 
 **In Plain English:**  
 Section 17.1.4.1 formalizes the properties of the QBD proof regarding linear flux-tube confinement bounds.
+
+---
+
+### 17.1.4.2 Type-Theoretic Validation via Lean 4 and Mathlib {#17.1.4.2}
+
+:::note[**Lean 4 Encoding of Linear Flux-Tube Confinement Bounds via Link-Count Bracketing and Asymptotic Tension**]
+:::
+
+Type-theoretic certification of the two-sided linear energy bounds in separation $r$ and strict positivity of the asymptotic string tension bracket established in **Linear Flux-Tube Confinement Bounds** <Ref id="17.1.4" label="§17.1.4" /> proceeds via the following verification strategy:
+
+1.  **Model:** Discrete flux-tube configurations $\gamma \in \Gamma$ with positive link length $\ell$, link-energy bounds $\varepsilon_{\min} \le \varepsilon_{\max}$, and a trial configuration scaling linearly with separation $r$.
+2.  **Certified Claims:** Any flux-tube energy $E(\gamma) - E_0$ satisfies the lower linear bound $(\varepsilon_{\min}/\ell) r$ while the trial path provides an upper linear envelope; consequently, any asymptotic slope $\sigma = \lim_{r \to \infty} E(r)/r$ satisfies $0 < a \le \sigma \le b$.
+3.  **Scope Boundary:** The asymptotic tension bracket applies whenever the energy-per-separation limit $\sigma$ exists under the two-sided linear envelope.
+
+```lean
+module
+public import QBDMathlib.Ch17.Defs
+@[expose] public section
+
+open Filter
+open scoped Topology
+
+namespace QBDMathlib.Ch17
+
+theorem linear_flux_bounds {Γ : Type*} (r ℓ εmin εmax C C₀ E₀ : ℝ)
+    (hℓ : 0 < ℓ) (hmin : 0 < εmin) (hmax : εmin ≤ εmax)
+    (links : Γ → ℕ) (E : Γ → ℝ) (trial : Γ)
+    (hlinks : ∀ γ, r ≤ ℓ * links γ) (hcost : ∀ γ, εmin * links γ ≤ E γ - E₀)
+    (htrial : (links trial : ℝ) ≤ C * r / ℓ + C₀)
+    (htrialCost : E trial - E₀ ≤ εmax * links trial) :
+    εmin / ℓ * r ≤ (⨅ γ, E γ - E₀) ∧
+      (⨅ γ, E γ - E₀) ≤ εmax * C / ℓ * r + εmax * C₀ := by
+  have : Nonempty Γ := ⟨trial⟩
+  have hb (γ : Γ) : εmin / ℓ * r ≤ E γ - E₀ := by
+    have hh : r / ℓ ≤ (links γ : ℝ) := (div_le_iff₀ hℓ).2 (by simpa [mul_comm] using hlinks γ)
+    calc
+      εmin / ℓ * r = εmin * (r / ℓ) := by ring
+      _ ≤ εmin * links γ := mul_le_mul_of_nonneg_left hh hmin.le
+      _ ≤ E γ - E₀ := hcost γ
+  refine ⟨le_ciInf hb, (ciInf_le ⟨εmin / ℓ * r, ?_⟩ trial).trans (htrialCost.trans ?_)⟩
+  · rintro _ ⟨γ, rfl⟩
+    exact hb γ
+  · calc
+      εmax * links trial ≤ εmax * (C * r / ℓ + C₀) :=
+        mul_le_mul_of_nonneg_left htrial (hmin.le.trans hmax)
+      _ = _ := by ring
+
+theorem asymptotic_tension_bracket (a b c σ : ℝ) (ha : 0 < a) (E : ℝ → ℝ)
+    (h : ∀ r > 0, a * r ≤ E r ∧ E r ≤ b * r + c)
+    (hlim : Tendsto (fun r => E r / r) atTop (𝓝 σ)) :
+    0 < σ ∧ a ≤ σ ∧ σ ≤ b := by
+  have hc : Tendsto (fun r : ℝ => b + c / r) atTop (𝓝 b) := by
+    simpa using (tendsto_const_nhds (x := b)).add
+      ((tendsto_const_nhds (x := c)).div_atTop tendsto_id)
+  have hlo : a ≤ σ := by
+    apply le_of_tendsto_of_tendsto tendsto_const_nhds hlim
+    filter_upwards [eventually_gt_atTop (0 : ℝ)] with r hr
+    exact (le_div_iff₀ hr).2 (h r hr).1
+  refine ⟨ha.trans_le hlo, hlo, le_of_tendsto_of_tendsto hlim hc ?_⟩
+  filter_upwards [eventually_gt_atTop (0 : ℝ)] with r hr
+  apply (div_le_iff₀ hr).2
+  convert (h r hr).2 using 1
+  field_simp
+
+end QBDMathlib.Ch17
+```
+
+**Verification Summary:**
+
+The Lean 4 kernel with Mathlib certifies the two-sided linear confinement energy bounds and proves that the asymptotic flux-tube tension $\sigma$ is strictly positive and bracketed by the microscopic link bounds. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Linear Flux-Tube Confinement Bounds** <Ref id="17.1.4" label="§17.1.4" />.
+
+**In Plain English:**  
+Machine-checked Lean 4 proofs certify the formal claims verified in Section 17.1.4.2.
 
 ---
 
@@ -272,6 +508,223 @@ Section 17.1.5.1 formalizes the properties of the QBD proof regarding auxiliary 
 
 ---
 
+### 17.1.5.2 Type-Theoretic Validation via Lean 4 and Mathlib {#17.1.5.2}
+
+:::note[**Lean 4 Encoding of Auxiliary Metric Elimination via Lorentzian First Variation and On-Shell Nambu-Goto Density**]
+:::
+
+Type-theoretic certification of the algebraic elimination of the auxiliary $2 \times 2$ worldsheet metric $h$ from the Polyakov density to recover the Nambu-Goto area density $-T \sqrt{-\det g}$ established in **Auxiliary Metric Elimination** <Ref id="17.1.5" label="§17.1.5" /> proceeds via the following verification strategy:
+
+1.  **Model:** Symmetric $2 \times 2$ metrics $h, g$ with Lorentzian signature $\det h < 0$, explicit inverse metric $h^{-1}$, and affine inverse-metric variations $t \mapsto (h^{-1} + t \delta)^{-1}$.
+2.  **Certified Claims:** Inverse-metric variation satisfies the exact matrix identity $\delta h = -h (\delta h^{-1}) h$; the Polyakov density has exact derivative given by the first variation along every symmetric $\delta$; vanishing first variation forces conformal proportionality $g = c h$ with $c = \tfrac{1}{2} \operatorname{tr}(h^{-1} g)$; and substituting $g = c h$ ($c > 0$) reduces the Polyakov density identically to $-T \sqrt{-\det g}$.
+3.  **Scope Boundary:** Exact on-shell equivalence holds pointwise for any Lorentzian auxiliary metric $\det h < 0$ on the positive conformal branch $c > 0$.
+
+```lean
+module
+public import QBDMathlib.Ch17.Defs
+public import Mathlib.Analysis.SpecialFunctions.Sqrt
+public import Mathlib.Analysis.Calculus.Deriv.Add
+public import Mathlib.Analysis.Calculus.Deriv.Inv
+public import Mathlib.Analysis.Calculus.Deriv.Mul
+public import Mathlib.Analysis.Calculus.Deriv.Pow
+@[expose] public section
+
+open scoped BigOperators
+
+namespace QBDMathlib.Ch17
+
+open SymmetricMetric
+
+/-- The covariant first variation obtained by multiplying the differentiated
+inverse identity by the covariant metric. -/
+theorem inverse_metric_variation (h dh dk : SymmetricMetric) (hh : h.det ≠ 0)
+    (hprod : ∀ i j : Fin 2,
+      ∑ k, (dh.entry i k * h.inverse.entry k j + h.entry i k * dk.entry k j) = 0)
+    (i j : Fin 2) :
+    dh.entry i j = -(∑ k : Fin 2, ∑ l : Fin 2,
+      h.entry i k * dk.entry k l * h.entry l j) := by
+  have ha := hprod 0 0
+  have hb := hprod 0 1
+  have hc := hprod 1 0
+  have hd := hprod 1 1
+  simp [entry, inverse, Fin.sum_univ_two] at ha hb hc hd
+  field_simp [hh] at ha hb hc hd
+  unfold det at ha hb hc hd
+  fin_cases i <;> fin_cases j <;> simp [entry, Fin.sum_univ_two] <;>
+    apply mul_left_cancel₀ hh <;> unfold det
+  · linear_combination h.1 * ha + h.2.1 * hb
+  · linear_combination h.2.1 * ha + h.2.2 * hb
+  · linear_combination h.1 * hc + h.2.1 * hd
+  · linear_combination h.2.1 * hc + h.2.2 * hd
+
+/-- The first-variation functional with respect to an independent symmetric
+inverse-metric variation. -/
+noncomputable def metricFirstVariation (T : ℝ) (h g δ : SymmetricMetric) : ℝ :=
+  -T / 2 * Real.sqrt (-h.det) *
+    (δ.contraction g - h.inverse.contraction g / 2 * δ.contraction h)
+
+theorem stationary_metric_proportional (T : ℝ) (h g : SymmetricMetric)
+    (hT : T ≠ 0) (hh : h.det < 0)
+    (hstat : ∀ δ, metricFirstVariation T h g δ = 0) :
+    g = h.scale (h.inverse.contraction g / 2) := by
+  have hp : -T / 2 * Real.sqrt (-h.det) ≠ 0 :=
+    mul_ne_zero (div_ne_zero (neg_ne_zero.mpr hT) (by norm_num))
+      (Real.sqrt_pos.2 (neg_pos.mpr hh)).ne'
+  have hz (δ : SymmetricMetric) :
+      δ.contraction g - h.inverse.contraction g / 2 * δ.contraction h = 0 :=
+    (mul_eq_zero.mp (hstat δ)).resolve_left hp
+  have h₁ := hz (1, 0, 0)
+  have h₂ := hz (0, 1, 0)
+  have h₃ := hz (0, 0, 1)
+  simp only [contraction, one_mul, mul_one, mul_zero, zero_mul, add_zero, zero_add] at h₁ h₂ h₃
+  apply Prod.ext
+  · exact sub_eq_zero.mp h₁
+  · apply Prod.ext
+    · simp only [scale, contraction]
+      nlinarith only [h₂]
+    · exact sub_eq_zero.mp h₃
+
+theorem on_shell_area (T c : ℝ) (h g : SymmetricMetric) (hh : h.det < 0)
+    (hc : 0 < c) (hg : g = h.scale c) :
+    polyakov T h g = -T * Real.sqrt (-g.det) := by
+  subst g
+  have hd : (h.scale c).det = c^2 * h.det := by
+    unfold det scale
+    ring
+  have ht : h.inverse.contraction (h.scale c) = 2*c := by
+    unfold contraction inverse scale
+    field_simp [hh.ne]
+    unfold det
+    ring
+  rw [polyakov, ht, hd, show -(c^2 * h.det) = c^2 * (-h.det) by ring,
+    Real.sqrt_mul (sq_nonneg c), Real.sqrt_sq hc.le]
+  ring
+
+theorem stationary_positive_branch (T : ℝ) (h g : SymmetricMetric)
+    (hT : T ≠ 0) (hh : h.det < 0) (hc : 0 < h.inverse.contraction g / 2)
+    (hs : ∀ δ, metricFirstVariation T h g δ = 0) :
+    polyakov T h g = -T * Real.sqrt (-g.det) :=
+  on_shell_area T _ h g hh hc (stationary_metric_proportional T h g hT hh hs)
+
+theorem metric_inverse_det (h : SymmetricMetric) (_hh : h.det ≠ 0) :
+    h.inverse.det = h.det⁻¹ := by
+  unfold inverse det at *
+  field_simp
+
+theorem metric_inverse_inverse (h : SymmetricMetric) (hh : h.det ≠ 0) :
+    h.inverse.inverse = h := by
+  change (h.inverse.2.2 / h.inverse.det, -h.inverse.2.1 / h.inverse.det,
+    h.inverse.1 / h.inverse.det) = h
+  rw [metric_inverse_det h hh]
+  rcases h with ⟨a, b, c⟩
+  simp [inverse, div_eq_mul_inv, hh]
+
+def affineInverseMetric (k δ : SymmetricMetric) (t : ℝ) : SymmetricMetric :=
+  (k.1 + t * δ.1, k.2.1 + t * δ.2.1, k.2.2 + t * δ.2.2)
+
+theorem polyakov_inverse_derivative (T : ℝ) (h g δ : SymmetricMetric) (hh : h.det < 0) :
+    HasDerivAt (fun t => polyakov T (affineInverseMetric h.inverse δ t).inverse g)
+      (metricFirstVariation T h g δ) 0 := by
+  let k := h.inverse
+  let d := -k.det
+  let q := Real.sqrt d
+  have hk : k.det = h.det⁻¹ := metric_inverse_det h hh.ne
+  have hd : 0 < d := by
+    change 0 < -k.det
+    exact neg_pos.mpr (hk.symm ▸ inv_lt_zero'.mpr hh)
+  have hq : 0 < q := Real.sqrt_pos.mpr hd
+  have hsq : q^2 = d := Real.sq_sqrt hd.le
+  have hs : Real.sqrt (-h.det) = q⁻¹ := by
+    change Real.sqrt (-h.det) = (Real.sqrt (-k.det))⁻¹
+    rw [hk, neg_inv, Real.sqrt_inv, inv_inv]
+  have hcoef :
+      -(k.1 * δ.2.2 + k.2.2 * δ.1 - 2 * k.2.1 * δ.2.1) =
+        d * δ.contraction h := by
+    unfold d
+    rw [hk]
+    dsimp [k, inverse, contraction]
+    field_simp [hh.ne]
+    ring
+  have hexpand (t : ℝ) : -(affineInverseMetric k δ t).det =
+      d + (d * δ.contraction h) * t - δ.det * t^2 := by
+    rw [← hcoef]
+    unfold affineInverseMetric d det
+    ring
+  have hdet : HasDerivAt (fun t => -(affineInverseMetric k δ t).det)
+      (d * δ.contraction h) 0 := by
+    simp_rw [hexpand]
+    have h₁ : HasDerivAt (fun t : ℝ => d + d * δ.contraction h * t)
+        (d * δ.contraction h) 0 := by
+      exact HasDerivAt.const_add d (hasDerivAt_const_mul (d * δ.contraction h))
+    have h₂ : HasDerivAt (fun t : ℝ => δ.det * t^2) 0 0 := by
+      simpa only [Nat.reduceSub, pow_one, mul_zero] using
+        HasDerivAt.const_mul δ.det (hasDerivAt_pow 2 (0 : ℝ))
+    simpa only [sub_zero, Pi.sub_def] using HasDerivAt.sub h₁ h₂
+  have hval : -(affineInverseMetric k δ 0).det = d := by simp [hexpand]
+  have hroot := hdet.sqrt (by rw [hval]; exact hd.ne')
+  rw [hval] at hroot
+  have hrootVal : Real.sqrt (-(affineInverseMetric k δ 0).det) = q := by rw [hval]
+  have hinv := hroot.inv (by rw [hrootVal]; exact hq.ne')
+  rw [hrootVal] at hinv
+  change HasDerivAt _ (-(d * δ.contraction h / (2 * q)) / q^2) 0 at hinv
+  have hder : -(d * δ.contraction h / (2 * q)) / q^2 =
+      -(δ.contraction h / (2 * q)) := by
+    rw [← hsq]
+    field_simp [hq.ne']
+  rw [hder] at hinv
+  have htr (t : ℝ) : (affineInverseMetric k δ t).contraction g =
+      k.contraction g + t * δ.contraction g := by
+    unfold affineInverseMetric contraction
+    ring
+  have htrace : HasDerivAt (fun t => (affineInverseMetric k δ t).contraction g)
+      (δ.contraction g) 0 := by
+    simp_rw [htr]
+    exact HasDerivAt.const_add (k.contraction g) (hasDerivAt_mul_const (δ.contraction g))
+  have haction := (hinv.mul htrace).const_mul (-T / 2)
+  have hact := haction.congr_of_eventuallyEq (f₁ :=
+    fun t => polyakov T (affineInverseMetric k δ t).inverse g) ?_
+  · change HasDerivAt _ (-T / 2 *
+      (-(δ.contraction h / (2 * q)) * (affineInverseMetric k δ 0).contraction g +
+        (Real.sqrt (-(affineInverseMetric k δ 0).det))⁻¹ * δ.contraction g)) 0 at hact
+    rw [hrootVal, htr 0, zero_mul, add_zero] at hact
+    have heq : -T / 2 * (-(δ.contraction h / (2 * q)) * k.contraction g +
+        q⁻¹ * δ.contraction g) = metricFirstVariation T h g δ := by
+      unfold metricFirstVariation
+      rw [hs]
+      change -T / 2 * (-(δ.contraction h / (2 * q)) * k.contraction g +
+        q⁻¹ * δ.contraction g) =
+        -T / 2 * q⁻¹ * (δ.contraction g - k.contraction g / 2 * δ.contraction h)
+      field_simp [hq.ne']
+      ring
+    rw [heq] at hact
+    exact hact
+  · filter_upwards [hdet.continuousAt.eventually_ne (by rw [hval]; exact hd.ne')] with t ht
+    have hne : (affineInverseMetric k δ t).det ≠ 0 := neg_ne_zero.mp ht
+    unfold polyakov
+    rw [metric_inverse_det _ hne, metric_inverse_inverse _ hne, neg_inv, Real.sqrt_inv]
+    simp only [Pi.mul_apply, Pi.inv_apply]
+    ring
+
+theorem stationary_polyakov (T : ℝ) (h g : SymmetricMetric)
+    (hT : T ≠ 0) (hh : h.det < 0)
+    (hstat : ∀ δ, deriv (fun t => polyakov T (affineInverseMetric h.inverse δ t).inverse g) 0 = 0) :
+    g = h.scale (h.inverse.contraction g / 2) := by
+  apply stationary_metric_proportional T h g hT hh
+  intro δ
+  rw [← (polyakov_inverse_derivative T h g δ hh).deriv, hstat δ]
+
+end QBDMathlib.Ch17
+```
+
+**Verification Summary:**
+
+The Lean 4 kernel with Mathlib differentiates the $2 \times 2$ Polyakov action with respect to the inverse auxiliary metric, proves conformal proportionality at stationarity, and certifies exact on-shell reduction to $-T \sqrt{-\det g}$. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Auxiliary Metric Elimination** <Ref id="17.1.5" label="§17.1.5" />.
+
+**In Plain English:**  
+Machine-checked Lean 4 proofs certify the formal claims verified in Section 17.1.5.2.
+
+---
+
 ### 17.1.6 Lemma: Calibrated Update-Count Area Limit {#17.1.6}
 
 :::info[**Convergence to the Worldsheet Area Action due to Vanishing Aggregate Calibration Error and Convergent Area Sums**]
@@ -339,6 +792,81 @@ Q.E.D.
 
 **In Plain English:**  
 Section 17.1.6.1 formalizes the properties of the QBD proof regarding calibrated update-count area limit.
+
+---
+
+### 17.1.6.2 Type-Theoretic Validation via Lean 4 and Mathlib {#17.1.6.2}
+
+:::note[**Lean 4 Encoding of Calibrated Update-Count Area Limit via Cellwise Triangle Inequality and Uniform Continuum Limit**]
+:::
+
+Type-theoretic certification of the cellwise calibration error control and convergence of discrete worldsheet update sums to the continuum Nambu-Goto action $-T A$ established in **Calibrated Update-Count Area Limit** <Ref id="17.1.6" label="§17.1.6" /> proceeds via the following verification strategy:
+
+1.  **Model:** Sequences of finite worldsheet cell decompositions with local action costs $\varepsilon_j(p)$ and cell areas $a_j(p)$, plus uniform $M_j$-cell refinements.
+2.  **Certified Claims:** The deviation $|{-}\sum_p \varepsilon(p) + T A|$ is bounded by $\sum_p |\varepsilon(p) - T a(p)| + |T| |\sum_p a(p) - A|$; whenever both calibration and area remainders vanish, the discrete action converges to $-T A$; and uniform cells with $M_j a_j \to A$ and $\varepsilon_j / a_j \to T$ converge to $-T A$.
+3.  **Scope Boundary:** Continuum convergence takes vanishing total calibration defect and total cell-area convergence to $A$ as explicit refinement hypotheses.
+
+```lean
+module
+public import QBDMathlib.Ch17.Defs
+@[expose] public section
+
+open Filter
+open scoped BigOperators Topology
+
+namespace QBDMathlib.Ch17
+
+theorem calibration_bound {ι : Type*} (cells : Finset ι) (ε a : ι → ℝ) (T A : ℝ) :
+    |-(∑ p ∈ cells, ε p) + T*A| ≤
+      (∑ p ∈ cells, |ε p - T*a p|) + |T| * |(∑ p ∈ cells, a p) - A| := by
+  have he : -(∑ p ∈ cells, ε p) + T*A =
+      -(∑ p ∈ cells, (ε p - T*a p)) + T*(A - ∑ p ∈ cells, a p) := by
+    rw [Finset.sum_sub_distrib, ← Finset.mul_sum]
+    ring
+  rw [he]
+  refine (abs_add_le ..).trans ?_
+  rw [abs_neg, abs_mul, abs_sub_comm A]
+  exact add_le_add (Finset.abs_sum_le_sum_abs (fun p => ε p - T*a p) cells) le_rfl
+
+theorem calibrated_area_limit {ι : Type*} (cells : ℕ → Finset ι)
+    (ε a : ℕ → ι → ℝ) (T A : ℝ)
+    (he : Tendsto (fun j => ∑ p ∈ cells j, |ε j p - T*a j p|) atTop (𝓝 0))
+    (ha : Tendsto (fun j => ∑ p ∈ cells j, a j p) atTop (𝓝 A)) :
+    Tendsto (fun j => -(∑ p ∈ cells j, ε j p)) atTop (𝓝 (-T*A)) := by
+  have hz := (ha.sub (tendsto_const_nhds (x := A))).abs
+  rw [sub_self, abs_zero] at hz
+  have hh := he.add ((tendsto_const_nhds (x := |T|)).mul hz)
+  rw [mul_zero, add_zero] at hh
+  apply tendsto_iff_dist_tendsto_zero.mpr
+  refine tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds hh
+    (fun _ => dist_nonneg) ?_
+  intro j
+  dsimp only
+  rw [Real.dist_eq, show -(∑ p ∈ cells j, ε j p) - -T * A =
+    -(∑ p ∈ cells j, ε j p) + T*A by ring]
+  exact calibration_bound (cells j) (ε j) (a j) T A
+
+theorem uniform_calibration (M : ℕ → ℕ) (ε a : ℕ → ℝ) (T A : ℝ)
+    (hp : ∀ j, 0 < a j)
+    (ha : Tendsto (fun j => (M j : ℝ)*a j) atTop (𝓝 A))
+    (hε : Tendsto (fun j => ε j / a j) atTop (𝓝 T)) :
+    Tendsto (fun j => -((M j : ℝ)*ε j)) atTop (𝓝 (-T*A)) := by
+  have heq : (fun j => -((M j : ℝ)*ε j)) =
+      fun j => -(ε j / a j * ((M j : ℝ) * a j)) := by
+    funext j
+    field_simp [(hp j).ne']
+  rw [heq]
+  simpa only [neg_mul] using (hε.mul ha).neg
+
+end QBDMathlib.Ch17
+```
+
+**Verification Summary:**
+
+The Lean 4 kernel with Mathlib certifies the finite-cell calibration inequality and proves convergence of calibrated discrete update sums to the continuum worldsheet action $-T A$. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Calibrated Update-Count Area Limit** <Ref id="17.1.6" label="§17.1.6" />.
+
+**In Plain English:**  
+Machine-checked Lean 4 proofs certify the formal claims verified in Section 17.1.6.2.
 
 ---
 
@@ -506,6 +1034,65 @@ Section 17.1.7.1 formalizes the properties of the QBD calculation regarding diso
 
 ---
 
+### 17.1.7.2 Type-Theoretic Validation via Lean 4 and Mathlib {#17.1.7.2}
+
+:::note[**Lean 4 Encoding of Action Equivalence (Nambu-Goto) via Cellwise Metric Elimination and Continuum Convergence**]
+:::
+
+Type-theoretic certification of the unified convergence of calibrated discrete worldsheet sums with cellwise stationary auxiliary metrics to the continuum Nambu-Goto action $-T A$ established in **Action Equivalence (Nambu-Goto)** <Ref id="17.1.2" label="§17.1.2" /> proceeds via the following verification strategy:
+
+1.  **Model:** Refinement sequences of finite cell decompositions carrying cellwise Lorentzian auxiliary metrics $h_{j,p}$, induced metrics $g_{j,p}$, local update costs $\varepsilon_{j,p}$, and coordinate weights.
+2.  **Certified Claims:** Combining cellwise Polyakov stationarity on the positive branch with vanishing calibration defect and Riemann-sum area convergence proves that both the discrete update sum and the stationary Polyakov sum converge identically to the Nambu-Goto action $-T A$.
+3.  **Scope Boundary:** The unified limit assumes cellwise Lorentzian stationarity, positive conformal factor, and vanishing calibration and area defects.
+
+```lean
+module
+public import QBDMathlib.Ch17.L17_1_3_MinimumActionDirectedPaths
+public import QBDMathlib.Ch17.L17_1_4_LinearFluxTubeBounds
+public import QBDMathlib.Ch17.L17_1_5_AuxiliaryMetricElimination
+public import QBDMathlib.Ch17.L17_1_6_CalibratedAreaLimit
+@[expose] public section
+
+open Filter
+open scoped BigOperators Topology
+
+namespace QBDMathlib.Ch17
+
+theorem nambu_goto_action_equivalence {ι : Type*} (cells : ℕ → Finset ι)
+    (h g : ℕ → ι → SymmetricMetric) (ε weight : ℕ → ι → ℝ) (T A : ℝ)
+    (hT : T ≠ 0)
+    (hh : ∀ j p, (h j p).det < 0)
+    (hc : ∀ j p, 0 < (h j p).inverse.contraction (g j p) / 2)
+    (hs : ∀ j p δ, deriv (fun t =>
+      polyakov T (affineInverseMetric (h j p).inverse δ t).inverse (g j p)) 0 = 0)
+    (he : Tendsto (fun j => ∑ p ∈ cells j,
+      |ε j p - T * (weight j p * Real.sqrt (-(g j p).det))|) atTop (𝓝 0))
+    (ha : Tendsto (fun j => ∑ p ∈ cells j,
+      weight j p * Real.sqrt (-(g j p).det)) atTop (𝓝 A)) :
+    (∀ j, (∑ p ∈ cells j, weight j p * polyakov T (h j p) (g j p)) =
+      -T * ∑ p ∈ cells j, weight j p * Real.sqrt (-(g j p).det)) ∧
+    Tendsto (fun j => -(∑ p ∈ cells j, ε j p)) atTop (𝓝 (-T*A)) := by
+  refine ⟨?_, calibrated_area_limit cells ε _ T A he ha⟩
+  intro j
+  rw [Finset.mul_sum]
+  apply Finset.sum_congr rfl
+  intro p _
+  rw [on_shell_area T _ _ _ (hh j p) (hc j p)
+    (stationary_polyakov T _ _ hT (hh j p) (hs j p))]
+  ring
+
+end QBDMathlib.Ch17
+```
+
+**Verification Summary:**
+
+The Lean 4 kernel with Mathlib unites cellwise auxiliary metric elimination with calibrated update-count convergence into a single end-to-end Nambu-Goto action equivalence certificate. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Action Equivalence (Nambu-Goto)** <Ref id="17.1.2" label="§17.1.2" />.
+
+**In Plain English:**  
+Machine-checked Lean 4 proofs certify the formal claims verified in Section 17.1.7.2.
+
+---
+
 ### 17.2.1 Definition: Winding vs Kinetic Modes {#17.2.1}
 
 :::tip[**Winding vs Kinetic Modes ($(n,w)$) as the Topological and Translation Charges of a Compact Coordinate**]
@@ -649,6 +1236,156 @@ Section 17.2.3.1 formalizes the properties of the QBD proof regarding translatio
 
 ---
 
+### 17.2.3.2 Type-Theoretic Validation via Lean 4 and Mathlib {#17.2.3.2}
+
+:::note[**Lean 4 Encoding of Translation-Winding Joint Decomposition via Finite ZMod and Continuum Circle Fourier Bases**]
+:::
+
+Type-theoretic certification of the commutativity of sector-preserving translations with winding number, finite $\mathbb{Z}/N\mathbb{Z}$ character orthonormality, and continuum $L^2(S^1_R)$ Fourier completeness established in **Translation-Winding Joint Decomposition** <Ref id="17.2.3" label="§17.2.3" /> proceeds via the following verification strategy:
+
+1.  **Model:** Winding-graded complex vector spaces, finite cyclic group characters on $\mathbb{Z}/N\mathbb{Z}$, and continuum circle modes $e^{i n x / R} / \sqrt{2 \pi R}$ on $[0, 2 \pi R]$.
+2.  **Certified Claims:** Winding-preserving linear translations commute with the winding operator; finite cyclic modes are orthonormal and reconstruct arbitrary vectors; continuum circle modes transform by $e^{i n \delta / R}$ under shifts, are orthonormal on $[0, 2 \pi R]$, and form a complete Hilbert basis on the circle of radius $R > 0$.
+3.  **Scope Boundary:** Continuum completeness is certified on $L^2$ of the circle of circumference $2 \pi R$ for every $R > 0$.
+
+```lean
+module
+public import QBDMathlib.Ch17.Defs
+public import Mathlib.Analysis.Fourier.ZMod
+public import Mathlib.Analysis.Fourier.AddCircle
+public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+@[expose] public section
+
+open scoped BigOperators ComplexConjugate
+open Complex AddChar ZMod
+
+namespace QBDMathlib.Ch17
+
+theorem translation_winding_commute {V : ℤ → Type*} [∀ w, AddCommGroup (V w)]
+    [∀ w, Module ℂ (V w)] (T : ∀ w, V w →ₗ[ℂ] V w) (ψ : ∀ w, V w) :
+    (fun w : ℤ => T w ((w : ℂ) • ψ w)) = fun w : ℤ => (w : ℂ) • T w (ψ w) := by
+  funext w
+  exact map_smul (T w) _ _
+
+noncomputable section
+
+def finiteMode (N : ℕ) [NeZero N] (k j : ZMod N) : ℂ :=
+  (Real.sqrt N : ℂ)⁻¹ * ZMod.stdAddChar (j*k)
+
+theorem finite_mode_translation (N : ℕ) [NeZero N] (k j : ZMod N) :
+    finiteMode N k (j + 1) = ZMod.stdAddChar k * finiteMode N k j := by
+  unfold finiteMode
+  rw [add_mul, one_mul, map_add_eq_mul]
+  ring
+
+theorem finite_fourier_reconstruction (N : ℕ) [NeZero N] (a : ZMod N → ℂ) (j : ZMod N) :
+    a j = (N : ℂ)⁻¹ * ∑ k : ZMod N, ZMod.stdAddChar (k*j) *
+      ∑ h : ZMod N, ZMod.stdAddChar (-(h*k)) * a h := by
+  have h := congrFun ((ZMod.dft (N := N) (E := ℂ)).symm_apply_apply a) j
+  simpa only [ZMod.invDFT_apply, ZMod.dft_apply, smul_eq_mul] using h.symm
+
+theorem finite_character_orthogonality (N : ℕ) [NeZero N] (k l : ZMod N) :
+    (N : ℂ)⁻¹ * ∑ j : ZMod N, ZMod.stdAddChar (j*(l-k)) =
+      if l = k then 1 else 0 := by
+  have hN : (N : ℂ) ≠ 0 := by exact_mod_cast NeZero.ne N
+  split_ifs with h
+  · subst l
+    simp [hN]
+  · have hz : ∑ j : ZMod N, ZMod.stdAddChar ((l-k)*j) = 0 :=
+      sum_eq_zero_of_ne_one (ZMod.isPrimitive_stdAddChar N (sub_ne_zero.mpr h))
+    rw [show (∑ j : ZMod N, ZMod.stdAddChar (j*(l-k))) = 0 by
+      simpa only [mul_comm] using hz, mul_zero]
+
+theorem finite_modes_orthonormal (N : ℕ) [NeZero N] (k l : ZMod N) :
+    (∑ j : ZMod N, conj (finiteMode N k j) * finiteMode N l j) =
+      if l = k then 1 else 0 := by
+  have hN : (0 : ℝ) ≤ N := Nat.cast_nonneg N
+  have hs : (Real.sqrt N : ℂ)^2 = (N : ℂ) := by
+    rw [← ofReal_pow, Real.sq_sqrt hN, ofReal_natCast]
+  have hconj (x : ZMod N) : conj (ZMod.stdAddChar x) = ZMod.stdAddChar (-x) := by
+    rw [AddChar.map_neg_eq_inv, ZMod.stdAddChar_apply, ← Circle.coe_inv_eq_conj, Circle.coe_inv]
+  rw [← finite_character_orthogonality N k l, Finset.mul_sum]
+  apply Finset.sum_congr rfl
+  intro j _
+  unfold finiteMode
+  rw [map_mul, map_inv₀, conj_ofReal, hconj]
+  calc
+    _ = ((Real.sqrt N : ℂ)⁻¹)^2 *
+      (ZMod.stdAddChar (-(j*k)) * ZMod.stdAddChar (j*l)) := by ring
+    _ = (N : ℂ)⁻¹ * ZMod.stdAddChar (j*(l-k)) := by
+      rw [inv_pow, hs, ← map_add_eq_mul, show -(j*k) + j*l = j*(l-k) by ring]
+
+def circleMode (R : ℝ) (n : ℤ) (x : ℝ) : ℂ :=
+  (Real.sqrt (2 * Real.pi * R) : ℂ)⁻¹ *
+    Complex.exp ((n : ℂ) * I / (R : ℂ) * (x : ℂ))
+
+theorem circle_mode_translation (R x shift : ℝ) (n : ℤ) :
+    circleMode R n (x + shift) =
+      exp ((n : ℂ) * I / (R : ℂ) * (shift : ℂ)) * circleMode R n x := by
+  unfold circleMode
+  rw [ofReal_add, mul_add, exp_add]
+  ring
+
+theorem circle_character_integral (R : ℝ) (hR : 0 < R) (n : ℤ) :
+    (∫ x in (0 : ℝ)..(2*Real.pi*R),
+        Complex.exp ((n : ℂ)*I/(R : ℂ)*(x : ℂ))) =
+      if n = 0 then (2*Real.pi*R : ℝ) else 0 := by
+  have hRc : (R : ℂ) ≠ 0 := by exact_mod_cast hR.ne'
+  split_ifs with hn
+  · subst n
+    simp
+  · have hnc : (n : ℂ) ≠ 0 := by exact_mod_cast hn
+    rw [integral_exp_mul_complex (div_ne_zero (mul_ne_zero hnc I_ne_zero) hRc)]
+    push_cast
+    rw [show (n : ℂ)*I/(R : ℂ)*(2*(Real.pi : ℂ)*(R : ℂ)) =
+      (n : ℂ)*(2*Real.pi*I) by field_simp, exp_int_mul_two_pi_mul_I]
+    simp
+
+theorem circle_modes_orthonormal (R : ℝ) (hR : 0 < R) (m n : ℤ) :
+    (∫ x in (0 : ℝ)..(2 * Real.pi * R), conj (circleMode R m x) * circleMode R n x) =
+      if n = m then 1 else 0 := by
+  have hp : 0 < 2 * Real.pi * R := by positivity
+  have hs : (Real.sqrt (2 * Real.pi * R) : ℂ)^2 = ((2 * Real.pi * R : ℝ) : ℂ) := by
+    rw [← ofReal_pow, Real.sq_sqrt hp.le]
+  have hRc : (R : ℂ) ≠ 0 := by exact_mod_cast hR.ne'
+  have heq (x : ℝ) : conj (circleMode R m x) * circleMode R n x =
+      ((2 * Real.pi * R : ℝ) : ℂ)⁻¹ * exp (((n - m : ℤ) : ℂ) * I / (R : ℂ) * (x : ℂ)) := by
+    unfold circleMode
+    rw [map_mul, map_inv₀, conj_ofReal, ← exp_conj]
+    simp only [map_mul, map_div₀, conj_ofReal, Complex.conj_I, map_intCast]
+    rw [mul_mul_mul_comm, ← pow_two, inv_pow, hs, ← exp_add]
+    congr 2
+    push_cast
+    field_simp
+    ring
+  simp_rw [heq]
+  rw [intervalIntegral.integral_const_mul, circle_character_integral R hR (n-m)]
+  by_cases h : n = m
+  · rw [h, sub_self, ite_eq_left rfl, ite_eq_left rfl]
+    exact inv_mul_cancel₀ (by exact_mod_cast hp.ne')
+  · simp [h, sub_ne_zero.mpr h]
+
+theorem circle_fourier_complete (R : ℝ) (hR : 0 < R) :
+    letI : Fact (0 < 2 * Real.pi * R) := ⟨by positivity⟩
+    Orthonormal ℂ (fourierLp (T := 2 * Real.pi * R) (p := 2)) ∧
+    Submodule.topologicalClosure (Submodule.span ℂ
+      (Set.range (fourierLp (T := 2 * Real.pi * R) (p := 2)))) = ⊤ := by
+  let : Fact (0 < 2 * Real.pi * R) := ⟨by positivity⟩
+  exact ⟨orthonormal_fourier, span_fourierLp_closure_eq_top (by simp)⟩
+
+end
+
+end QBDMathlib.Ch17
+```
+
+**Verification Summary:**
+
+The Lean 4 kernel with Mathlib verifies translation-winding commutativity, finite discrete Fourier orthonormality and inversion, and continuum $S^1_R$ Fourier mode orthonormality and completeness. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Translation-Winding Joint Decomposition** <Ref id="17.2.3" label="§17.2.3" />.
+
+**In Plain English:**  
+Machine-checked Lean 4 proofs certify the formal claims verified in Section 17.2.3.2.
+
+---
+
 ### 17.2.4 Lemma: Free Compact Boson Virasoro Decoupling {#17.2.4}
 
 :::info[**Separation of Mass and Matching Conditions by Sum and Difference of the Chiral Constraints**]
@@ -716,6 +1453,66 @@ Section 17.2.4.1 formalizes the properties of the QBD proof regarding free compa
 
 ---
 
+### 17.2.4.2 Type-Theoretic Validation via Lean 4 and Mathlib {#17.2.4.2}
+
+:::note[**Lean 4 Encoding of Free Compact Boson Virasoro Decoupling via Chiral Zero-Mode Sum and Difference Identities**]
+:::
+
+Type-theoretic certification of the cancellation of momentum-winding cross terms in the mass-squared sum and isolation of the $n w$ level-matching constraint established in **Free Compact Boson Virasoro Decoupling** <Ref id="17.2.4" label="§17.2.4" /> proceeds via the following verification strategy:
+
+1.  **Model:** Real compact radius $R \neq 0$, Regge slope $\alpha' \neq 0$, momentum and winding charges $n, w$, and chiral left-right zero modes $p_L, p_R$.
+2.  **Certified Claims:** The half-sum $(p_L^2 + p_R^2)/2$ cancels the cross term identically to yield the compact mass contribution; the scaled difference $(\alpha'/4)(p_L^2 - p_R^2)$ equals $n w$; and the simultaneous left and right Virasoro constraints are logically equivalent to the decoupled mass-squared formula together with $n w + N_L - N_R = 0$.
+3.  **Scope Boundary:** The algebraic equivalence holds for all nonzero real radii $R$ and nonzero slopes $\alpha'$.
+
+```lean
+module
+public import QBDMathlib.Ch17.Defs
+@[expose] public section
+
+namespace QBDMathlib.Ch17
+
+theorem compact_halfSum (R α n w : ℝ) :
+    (pLeft R α n w ^ 2 + pRight R α n w ^ 2) / 2 = compactMass R α n w := by
+  unfold pLeft pRight compactMass
+  ring
+
+theorem compact_difference (R α n w : ℝ) (hR : R ≠ 0) (hα : α ≠ 0) :
+    α / 4 * (pLeft R α n w ^ 2 - pRight R α n w ^ 2) = n * w := by
+  unfold pLeft pRight
+  field_simp
+  ring
+
+theorem virasoro_decoupling (R α n w m left right : ℝ) (hR : R ≠ 0) (hα : α ≠ 0) :
+    (-α * m / 4 + α * pLeft R α n w ^ 2 / 4 + left = 0 ∧
+      -α * m / 4 + α * pRight R α n w ^ 2 / 4 + right = 0) ↔
+      m = massSquared R α n w left right ∧ n * w + left - right = 0 := by
+  have hs := compact_halfSum R α n w
+  have hd := compact_difference R α n w hR hα
+  have hm : α * massSquared R α n w left right =
+      α * compactMass R α n w + 2 * (left + right) := by
+    unfold massSquared
+    field_simp
+  constructor
+  · rintro ⟨h₁, h₂⟩
+    refine ⟨mul_left_cancel₀ hα ?_, by linarith only [h₁, h₂, hd]⟩
+    rw [hm]
+    nlinarith only [h₁, h₂, congrArg (fun x => α * x) hs]
+  · rintro ⟨rfl, h⟩
+    have hs' := congrArg (fun x => α * x) hs
+    constructor <;> nlinarith only [hm, hs', hd, h]
+
+end QBDMathlib.Ch17
+```
+
+**Verification Summary:**
+
+The Lean 4 kernel with Mathlib certifies exact cross-term cancellation in $(p_L^2 + p_R^2)/2$ and proves full logical equivalence between the chiral Virasoro constraints and the decoupled mass and level-matching equations. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Free Compact Boson Virasoro Decoupling** <Ref id="17.2.4" label="§17.2.4" />.
+
+**In Plain English:**  
+Machine-checked Lean 4 proofs certify the formal claims verified in Section 17.2.4.2.
+
+---
+
 ### 17.2.5 Lemma: Heterotic Thermal Winding Instability {#17.2.5}
 
 :::info[**Thermal Threshold from the First Heterotic Unit-Winding Mass Zero**]
@@ -776,6 +1573,106 @@ Q.E.D.
 
 **In Plain English:**  
 Section 17.2.5.1 formalizes the properties of the QBD proof regarding heterotic thermal winding instability.
+
+---
+
+### 17.2.5.2 Type-Theoretic Validation via Lean 4 and Mathlib {#17.2.5.2}
+
+:::note[**Lean 4 Encoding of Heterotic Thermal Winding Instability via Quadratic Factorization and Hagedorn Threshold**]
+:::
+
+Type-theoretic certification of the exact root factorization of the thermal winding mass, open tachyonic instability interval $(y_-, y_+)$, and exact heterotic Hagedorn inverse temperature established in **Heterotic Thermal Winding Instability** <Ref id="17.2.5" label="§17.2.5" /> proceeds via the following verification strategy:
+
+1.  **Model:** Dimensionless thermal radius variable $y > 0$, positive slope $\alpha' > 0$, and the heterotic thermal winding mass function with roots $y_{\pm} = (\sqrt{2} \pm 1)^2 / 2$.
+2.  **Certified Claims:** Clearing denominators yields the quadratic $4 y^2 - 12 y + 1 = (y - y_+)(y - y_-) \cdot 4$ with $0 < y_- < y_+$; the thermal winding mass is strictly negative if and only if $y_- < y < y_+$ and vanishes precisely at $y_\pm$; and the upper critical point yields the exact Hagedorn inverse temperature $\pi (2 + \sqrt{2}) \sqrt{\alpha'}$.
+3.  **Scope Boundary:** Sign and root characterizations hold for all strictly positive $\alpha'$ and $y$.
+
+```lean
+module
+public import QBDMathlib.Ch17.Defs
+@[expose] public section
+
+namespace QBDMathlib.Ch17
+
+noncomputable section
+
+def yMinus : ℝ := (3 - 2 * Real.sqrt 2) / 2
+def yPlus : ℝ := (3 + 2 * Real.sqrt 2) / 2
+
+def thermalMass (α y : ℝ) : ℝ := (y + 1 / (4 * y) - 3) / α
+
+theorem thermal_clear (y : ℝ) (hy : 0 < y) :
+    y + 1 / (4 * y) - 3 = 0 ↔ 4 * y^2 - 12 * y + 1 = 0 := by
+  have h : 4 * y ≠ 0 := by positivity
+  rw [← mul_right_inj' h]
+  field_simp
+  ring_nf
+
+theorem thermal_root_forms :
+    yMinus = (Real.sqrt 2 - 1)^2 / 2 ∧ yPlus = (Real.sqrt 2 + 1)^2 / 2 := by
+  have hs := Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 2)
+  unfold yMinus yPlus
+  constructor <;> nlinarith
+
+theorem thermal_roots (y : ℝ) :
+    y^2 - 3*y + 1/4 = (y - yPlus) * (y - yMinus) := by
+  unfold yPlus yMinus
+  nlinarith only [Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 2)]
+
+theorem thermal_root_order : 0 < yMinus ∧ yMinus < yPlus := by
+  have hp : 0 < Real.sqrt 2 := by positivity
+  have hlt : Real.sqrt 2 < 3/2 := by
+    nlinarith [Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 2)]
+  unfold yMinus yPlus
+  constructor <;> linarith
+
+theorem thermal_mass_factor (α y : ℝ) (hα : 0 < α) (hy : 0 < y) :
+    α * y * thermalMass α y = (y - yPlus) * (y - yMinus) := by
+  rw [← thermal_roots]
+  unfold thermalMass
+  field_simp
+  ring
+
+theorem thermal_instability (α y : ℝ) (hα : 0 < α) (hy : 0 < y) :
+    thermalMass α y < 0 ↔ yMinus < y ∧ y < yPlus := by
+  have hp : 0 < α * y := mul_pos hα hy
+  have h := thermal_mass_factor α y hα hy
+  have hs : thermalMass α y < 0 ↔ α * y * thermalMass α y < 0 := by
+    simpa only [mul_zero] using (mul_lt_mul_iff_right₀ (b := thermalMass α y) (c := 0) hp).symm
+  rw [hs, h, mul_neg_iff]
+  have ho := thermal_root_order.2
+  constructor
+  · rintro (⟨h₁, h₂⟩ | ⟨h₁, h₂⟩) <;> constructor <;> linarith
+  · rintro ⟨h₁, h₂⟩
+    exact Or.inr ⟨by linarith, by linarith⟩
+
+theorem thermal_massless_roots (α y : ℝ) (hα : 0 < α) (hy : 0 < y) :
+    thermalMass α y = 0 ↔ y = yMinus ∨ y = yPlus := by
+  have hαy : α * y ≠ 0 := (mul_pos hα hy).ne'
+  rw [← mul_right_inj' hαy, mul_zero, thermal_mass_factor α y hα hy,
+    mul_eq_zero, sub_eq_zero, sub_eq_zero, or_comm]
+
+theorem hagedorn_inverse_temperature (α : ℝ) :
+    2 * Real.pi * Real.sqrt α * Real.sqrt yPlus =
+      Real.pi * (2 + Real.sqrt 2) * Real.sqrt α := by
+  have hs : 0 ≤ (2 + Real.sqrt 2) / 2 := by positivity
+  have hq : ((2 + Real.sqrt 2) / 2)^2 = yPlus := by
+    unfold yPlus
+    nlinarith only [Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 2)]
+  rw [← hq, Real.sqrt_sq hs]
+  ring
+
+end
+
+end QBDMathlib.Ch17
+```
+
+**Verification Summary:**
+
+The Lean 4 kernel with Mathlib factors the heterotic thermal winding mass exactly, certifies the open tachyonic window $(y_-, y_+)$, and derives the exact closed-form Hagedorn inverse temperature $\pi (2 + \sqrt{2}) \sqrt{\alpha'}$. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Heterotic Thermal Winding Instability** <Ref id="17.2.5" label="§17.2.5" />.
+
+**In Plain English:**  
+Machine-checked Lean 4 proofs certify the formal claims verified in Section 17.2.5.2.
 
 ---
 
@@ -938,6 +1835,169 @@ Section 17.2.6.1 formalizes the properties of the QBD calculation regarding t-du
 
 ---
 
+### 17.2.6.2 Type-Theoretic Validation via Lean 4 Core {#17.2.6.2}
+
+:::note[**Lean 4 Encoding of T-Duality Involution Core via Charge-Swap Bijection and Cutoff Preservation**]
+:::
+
+Type-theoretic certification of the involutivity, bijectivity, product invariance, and cutoff preservation of the momentum-winding swap $(n, w) \mapsto (w, n)$ established in **Spectral Invariance (T-Duality)** <Ref id="17.2.2" label="§17.2.2" /> proceeds via the following verification strategy:
+
+1.  **Model:** Integer momentum-winding charge pairs $(n, w) \in \mathbb{Z} \times \mathbb{Z}$ under the coordinate swap involution and symmetric box cutoffs $|n|, |w| \le K$.
+2.  **Certified Claims:** The charge swap is involutive and bijective on $\mathbb{Z} \times \mathbb{Z}$, preserves the level-matching product $n w$ identically, and restricts to a bijection on every finite symmetric cutoff box of bound $K$.
+3.  **Scope Boundary:** This Core module establishes the discrete charge-swap bijection without real analysis; reciprocal-radius spectral and partition-function invariance are certified in the companion Mathlib module.
+
+```lean
+module
+public import QBD.Ch17.Defs
+@[expose] public section
+
+namespace QBD.Ch17
+
+theorem chargeSwap_involutive (p : Int × Int) : chargeSwap (chargeSwap p) = p := by
+  cases p
+  rfl
+
+theorem chargeSwap_bijective :
+    (∀ ⦃p q⦄, chargeSwap p = chargeSwap q → p = q) ∧
+      (∀ q, ∃ p, chargeSwap p = q) := by
+  constructor
+  · intro p q h
+    simpa only [chargeSwap_involutive] using congrArg chargeSwap h
+  · intro q
+    exact ⟨chargeSwap q, chargeSwap_involutive q⟩
+
+theorem chargeSwap_product (p : Int × Int) :
+    (chargeSwap p).1 * (chargeSwap p).2 = p.1 * p.2 :=
+  Int.mul_comm _ _
+
+theorem chargeSwap_cutoff (K : Nat) (p : Int × Int) :
+    cutoff K (chargeSwap p) ↔ cutoff K p := and_comm
+
+theorem chargeSwap_cutoff_bijective (K : Nat) (q : Int × Int) (hq : cutoff K q) :
+    ∃ p, cutoff K p ∧ chargeSwap p = q ∧ ∀ p', chargeSwap p' = q → p' = p := by
+  refine ⟨chargeSwap q, (chargeSwap_cutoff K q).2 hq, chargeSwap_involutive q, ?_⟩
+  intro p hp
+  simpa only [chargeSwap_involutive] using congrArg chargeSwap hp
+
+end QBD.Ch17
+```
+
+**Verification Summary:**
+
+The Lean 4 Core kernel proves constructively that the momentum-winding swap is an involutive, product-preserving bijection on all charges and on every finite symmetric cutoff box. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Spectral Invariance (T-Duality)** <Ref id="17.2.2" label="§17.2.2" />.
+
+**In Plain English:**  
+Machine-checked Lean 4 proofs certify the formal claims verified in Section 17.2.6.2.
+
+---
+
+### 17.2.6.3 Type-Theoretic Validation via Lean 4 and Mathlib {#17.2.6.3}
+
+:::note[**Lean 4 Encoding of Spectral Invariance (T-Duality) via Reciprocal-Radius Bijection and Partition Identity**]
+:::
+
+Type-theoretic certification of the exact invariance of chiral momenta, mass-squared spectrum, projected mass eigenspaces, and finite-cutoff thermal partition sums under $R \mapsto \alpha' / R$ established in **Spectral Invariance (T-Duality)** <Ref id="17.2.2" label="§17.2.2" /> proceeds via the following verification strategy:
+
+1.  **Model:** Real compact radius $R \neq 0$, slope $\alpha' \neq 0$, integer charge pairs $(n, w)$, abstract oscillator sectors with right-moving reflection, and finite-cutoff Boltzmann partition sums.
+2.  **Certified Claims:** Replacing $(R, n, w)$ with $(\alpha'/R, w, n)$ fixes $p_L$, negates $p_R$, and leaves $m^2$ invariant; reflecting right-moving oscillators preserves oscillator levels; the combined map induces an explicit bijection between projected mass eigenspaces; and the finite-cutoff partition function is strictly invariant under $R \mapsto \alpha'/R$.
+3.  **Scope Boundary:** Partition-function invariance is proved over arbitrary finite symmetric cutoffs $K$; eigenspace bijections hold for any compatible level-preserving projection.
+
+```lean
+module
+public import QBDMathlib.Ch17.L17_2_3_TranslationWindingDecomposition
+public import QBDMathlib.Ch17.L17_2_4_CompactBosonVirasoroDecoupling
+public import QBDMathlib.Ch17.L17_2_5_HeteroticThermalWindingInstability
+@[expose] public section
+
+open scoped BigOperators
+open QBD.Ch17
+
+namespace QBDMathlib.Ch17
+
+theorem reciprocal_momenta (R α n w : ℝ) (hR : R ≠ 0) (hα : α ≠ 0) :
+    pLeft (α/R) α w n = pLeft R α n w ∧
+    pRight (α/R) α w n = -pRight R α n w := by
+  unfold pLeft pRight
+  constructor <;> field_simp <;> ring
+
+theorem reciprocal_mass (R α n w left right : ℝ) (hR : R ≠ 0) (hα : α ≠ 0) :
+    massSquared (α/R) α w n left right = massSquared R α n w left right := by
+  have h := reciprocal_momenta R α n w hR hα
+  simp only [massSquared, ← compact_halfSum, h, neg_sq]
+
+theorem right_reflection_preserves_level {ι : Type*} (I : Finset ι)
+    (a b weight : ι → ℝ) (reflected : ι → Bool) :
+    (∑ i ∈ I, weight i *
+      ((if reflected i then -a i else a i) * (if reflected i then -b i else b i))) =
+      ∑ i ∈ I, weight i * (a i * b i) := by
+  apply Finset.sum_congr rfl
+  intro i _
+  split <;> simp_all
+
+/-- Equivariance carries fixed points of the physical projectors in both directions. -/
+def projectedDuality {X Y : Type*} (D : X ≃ Y) (P : X → X) (P' : Y → Y)
+    (h : ∀ x, P' (D x) = D (P x)) : {x // P x = x} ≃ {y // P' y = y} where
+  toFun x := ⟨D x, (h x).trans (congrArg D x.property)⟩
+  invFun y := ⟨D.symm y, D.injective (by rw [← h, D.apply_symm_apply, y.property])⟩
+  left_inv x := Subtype.ext (D.symm_apply_apply x)
+  right_inv y := Subtype.ext (D.apply_symm_apply y)
+
+theorem duality_on_mass_eigenspaces {X Y : Type*} (D : X ≃ Y) (P : X → X) (P' : Y → Y)
+    (m : X → ℝ) (m' : Y → ℝ) (value : ℝ)
+    (hp : ∀ x, P' (D x) = D (P x)) (hm : ∀ x, m' (D x) = m x) :
+    Nonempty ({x // P x = x ∧ m x = value} ≃ {y // P' y = y ∧ m' y = value}) := by
+  refine ⟨D.subtypeEquiv (fun x => ?_)⟩
+  rw [hp, hm, D.injective.eq_iff]
+
+/-- The oscillator reflection is an involution on the represented oscillator states,
+and the two shifted levels are preserved by it. -/
+theorem compact_projected_mass_duality {Ω : Type*} (reflect : Ω ≃ Ω)
+    (left right : Ω → ℝ) (hL : ∀ o, left (reflect o) = left o)
+    (hRlevel : ∀ o, right (reflect o) = right o) (R α mass : ℝ)
+    (hR : R ≠ 0) (hα : α ≠ 0)
+    (P P' : ((ℤ × ℤ) × Ω) → ((ℤ × ℤ) × Ω))
+    (hp : ∀ x, P' (chargeSwap x.1, reflect x.2) =
+      (chargeSwap (P x).1, reflect (P x).2)) :
+    Nonempty
+      ({x : (ℤ × ℤ) × Ω // P x = x ∧
+        massSquared R α x.1.1 x.1.2 (left x.2) (right x.2) = mass} ≃
+       {x : (ℤ × ℤ) × Ω // P' x = x ∧
+        massSquared (α/R) α x.1.1 x.1.2 (left x.2) (right x.2) = mass}) := by
+  let D : ((ℤ × ℤ) × Ω) ≃ ((ℤ × ℤ) × Ω) := (Equiv.prodComm ℤ ℤ).prodCongr reflect
+  apply duality_on_mass_eigenspaces D P P' _ _ mass hp
+  intro x
+  change massSquared (α/R) α (x.1.2 : ℝ) (x.1.1 : ℝ)
+    (left (reflect x.2)) (right (reflect x.2)) = _
+  rw [hL, hRlevel, reciprocal_mass R α _ _ _ _ hR hα]
+
+noncomputable def compactPartition (K : ℕ) (R α β : ℝ) : ℝ :=
+  ∑ n ∈ Finset.Icc (-(K : ℤ)) K, ∑ w ∈ Finset.Icc (-(K : ℤ)) K,
+    Real.exp (-β * compactMass R α n w)
+
+theorem compact_partition_duality (K : ℕ) (R α β : ℝ) (hR : R ≠ 0) (hα : α ≠ 0) :
+    compactPartition K (α/R) α β = compactPartition K R α β := by
+  unfold compactPartition
+  rw [Finset.sum_comm]
+  apply Finset.sum_congr rfl
+  intro n _
+  apply Finset.sum_congr rfl
+  intro w _
+  rw [← compact_halfSum, ← compact_halfSum R]
+  obtain ⟨hl, hr⟩ := reciprocal_momenta R α (n : ℝ) (w : ℝ) hR hα
+  rw [hl, hr, neg_sq]
+
+end QBDMathlib.Ch17
+```
+
+**Verification Summary:**
+
+The Lean 4 kernel with Mathlib certifies reciprocal-radius invariance of chiral momenta, mass squared, projected mass eigenspaces, and cutoff partition sums under the T-duality involution. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Spectral Invariance (T-Duality)** <Ref id="17.2.2" label="§17.2.2" />.
+
+**In Plain English:**  
+Machine-checked Lean 4 proofs certify the formal claims verified in Section 17.2.6.3.
+
+---
+
 ### 17.3.1 Theorem: Chiral Critical Dimensions {#17.3.1}
 
 :::info[**Chiral Critical Dimensions through Matter and Ghost Anomaly Cancellation**]
@@ -1032,6 +2092,227 @@ Section 17.3.2.1 formalizes the properties of the QBD proof regarding real cliff
 
 ---
 
+### 17.3.2.2 Type-Theoretic Validation via Lean 4 Core {#17.3.2.2}
+
+:::note[**Lean 4 Encoding of Clifford Periodicity Core via Bott Period-8 Table and D4 Outer Automorphism Enumeration**]
+:::
+
+Type-theoretic certification of the Bott period-8 growth of real Clifford module dimensions, exact saturation at $N \in \{1, 2, 4, 8\}$, and explicit $S_3$ enumeration of $D_4$ leg permutations established in **Real Clifford Modules & Spin(8) Triality** <Ref id="17.3.2" label="§17.3.2" /> proceeds via the following verification strategy:
+
+1.  **Model:** Recursive real Clifford module dimension function obeying $\mathrm{dim}(N + 8) = 16 \cdot \mathrm{dim}(N)$ and center-fixing bijections of the four-node $D_4$ star graph.
+2.  **Certified Claims:** The first eight dimensions equal $[1, 2, 4, 4, 8, 8, 8, 8]$; $\mathrm{dim}(N) \ge N$ for all $N > 0$ with strict inequality for $N \ge 9$; equality $\mathrm{dim}(N) = N$ holds if and only if $N \in \{1, 2, 4, 8\}$; and center-fixing $D_4$ automorphisms restrict to the $6$ permutations of its $3$ outer legs.
+3.  **Scope Boundary:** This Core module proves Bott periodicity arithmetic and discrete $D_4$ leg combinatorics; algebraic even-subalgebra Clifford relations and cardinality via `Nat.card` are certified in the companion Mathlib module.
+
+```lean
+module
+public import QBD.Ch17.Defs
+@[expose] public section
+
+namespace QBD.Ch17
+
+theorem cliffordDim_table :
+    (List.range 8).map (fun n => cliffordDim (n + 1)) = [1, 2, 4, 4, 8, 8, 8, 8] := rfl
+
+theorem cliffordDim_period (N : Nat) (hN : 0 < N) :
+    cliffordDim (N + 8) = 16 * cliffordDim N := by
+  have h₁ : (N + 8 - 1) / 8 = (N - 1) / 8 + 1 := by omega
+  have h₂ : (N + 8 - 1) % 8 = (N - 1) % 8 := by omega
+  simp only [cliffordDim, ite_eq_right (by omega : N + 8 ≠ 0), ite_eq_right (by omega : N ≠ 0),
+    h₁, h₂, Nat.pow_succ]
+  rw [Nat.mul_left_comm, ← Nat.mul_assoc]
+
+theorem cliffordDim_growth (N : Nat) (hN : 0 < N) :
+    N ≤ cliffordDim N ∧ (9 ≤ N → N < cliffordDim N) := by
+  induction N using Nat.strongRecOn with
+  | ind N ih =>
+    by_cases h : N ≤ 8
+    · obtain rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl :
+        N = 1 ∨ N = 2 ∨ N = 3 ∨ N = 4 ∨ N = 5 ∨ N = 6 ∨ N = 7 ∨ N = 8 := by omega
+      all_goals decide
+    · have hp : 0 < N - 8 := by omega
+      have he : N - 8 + 8 = N := by omega
+      have hb := (ih (N - 8) (by omega) hp).1
+      have hr := cliffordDim_period (N - 8) hp
+      rw [he] at hr
+      omega
+
+theorem cliffordDim_saturation (N : Nat) (hN : 0 < N) :
+    cliffordDim N = N ↔ N = 1 ∨ N = 2 ∨ N = 4 ∨ N = 8 := by
+  by_cases h : N ≤ 8
+  · obtain rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl :
+        N = 1 ∨ N = 2 ∨ N = 3 ∨ N = 4 ∨ N = 5 ∨ N = 6 ∨ N = 7 ∨ N = 8 := by omega
+    all_goals decide
+  · have := (cliffordDim_growth N hN).2 (by omega)
+    omega
+
+/-- The central node is none, and each outer node is a leg of type Fin 3. -/
+def extendLegPermutation (p q : Fin 3 → Fin 3) : (Option (Fin 3) → Option (Fin 3)) ×
+    (Option (Fin 3) → Option (Fin 3)) := (Option.map p, Option.map q)
+
+theorem extendLegPermutation_inverses (p q : Fin 3 → Fin 3)
+    (hp : ∀ i, q (p i) = i) (hq : ∀ i, p (q i) = i) :
+    (∀ i, (extendLegPermutation p q).2 ((extendLegPermutation p q).1 i) = i) ∧
+    (∀ i, (extendLegPermutation p q).1 ((extendLegPermutation p q).2 i) = i) := by
+  constructor <;> intro i <;> cases i <;> simp [extendLegPermutation, hp, hq]
+
+/-- The six permutations, listed by their images of the three legs. -/
+def legOrders : List (Nat × Nat × Nat) :=
+  [(0, 1, 2), (0, 2, 1), (1, 0, 2), (1, 2, 0), (2, 0, 1), (2, 1, 0)]
+
+theorem legOrders_exact (a b c : Nat) :
+    (a, b, c) ∈ legOrders ↔ a < 3 ∧ b < 3 ∧ c < 3 ∧ a ≠ b ∧ a ≠ c ∧ b ≠ c := by
+  simp only [legOrders, List.mem_cons, List.not_mem_nil, or_false, Prod.mk.injEq]
+  omega
+
+theorem legOrders_count : legOrders.Nodup ∧ legOrders.length = 6 := by decide
+
+theorem centerFixing_restrict (f : Option (Fin 3) → Option (Fin 3))
+    (hf : ∀ x y, f x = f y → x = y) (hc : f none = none) :
+    ∃ p : Fin 3 → Fin 3, f = Option.map p := by
+  have hs (i : Fin 3) : (f (some i)).isSome = true := by
+    cases h : f (some i) with
+    | none =>
+      have := hf (some i) none (h.trans hc.symm)
+      contradiction
+    | some j => rfl
+  refine ⟨fun i => (f (some i)).get (hs i), ?_⟩
+  funext x
+  cases x with
+  | none => exact hc
+  | some i =>
+    cases h : f (some i) with
+    | none =>
+      have hi := hs i
+      rw [h] at hi
+      contradiction
+    | some j => simp [h]
+
+end QBD.Ch17
+```
+
+**Verification Summary:**
+
+The Lean 4 Core kernel certifies Bott period-8 growth, proves that real spinor-vector dimension equality occurs exclusively for $N \in \{1, 2, 4, 8\}$, and enumerates all $6$ center-fixing $D_4$ leg permutations. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Real Clifford Modules & Spin(8) Triality** <Ref id="17.3.2" label="§17.3.2" />.
+
+**In Plain English:**  
+Machine-checked Lean 4 proofs certify the formal claims verified in Section 17.3.2.2.
+
+---
+
+### 17.3.2.3 Type-Theoretic Validation via Lean 4 and Mathlib {#17.3.2.3}
+
+:::note[**Lean 4 Encoding of Real Clifford Modules & Spin(8) Triality via Even-Subalgebra Relations and D4 Stabilizer**]
+:::
+
+Type-theoretic certification of the anticommuting square-minus-one generators in the even Clifford subalgebra, spinor-vector dimension saturation at $N = 8$, and order-$6$ $D_4$ triality symmetry established in **Real Clifford Modules & Spin(8) Triality** <Ref id="17.3.2" label="§17.3.2" /> proceeds via the following verification strategy:
+
+1.  **Model:** Abstract associative rings with anticommuting generators $e_i^2 = -1$ and the finite group of center-fixing automorphisms of the $D_4$ Dynkin graph.
+2.  **Certified Claims:** Products $e_i e_N$ in the even Clifford subalgebra square to $-1$ and mutually anticommute; spinor-vector dimension saturation holds if and only if $N \in \{1, 2, 4, 8\}$; and every element of the $D_4$ center stabilizer preserves graph adjacency with exact group order $6$.
+3.  **Scope Boundary:** Ring-level even-subalgebra relations hold in any associative ring with Clifford generators; triality is certified at the Dynkin-diagram automorphism level.
+
+```lean
+module
+public import QBDMathlib.Ch17.Defs
+public import Mathlib.LinearAlgebra.CliffordAlgebra.EvenEquiv
+public import Mathlib.Logic.Equiv.Option
+public import Mathlib.Data.Fintype.Perm
+@[expose] public section
+
+namespace QBDMathlib.Ch17
+
+open CliffordAlgebra QBD.Ch17
+
+noncomputable section
+
+def evenCliffordEquiv {V : Type*} [AddCommGroup V] [Module ℝ V]
+    (Q : QuadraticForm ℝ V) :
+    CliffordAlgebra.even (CliffordAlgebra.EquivEven.Q' Q) ≃ₐ[ℝ] CliffordAlgebra Q :=
+  (CliffordAlgebra.equivEven Q).symm
+
+theorem even_generator_square {A : Type*} [Ring A] (ei eN : A)
+    (hi : ei * ei = -1) (hN : eN * eN = -1) (h : eN * ei = -(ei * eN)) :
+    (ei * eN) * (ei * eN) = -1 := by
+  calc
+    (ei * eN) * (ei * eN) = ei * (eN * ei) * eN := by noncomm_ring
+    _ = -(ei * ei) * (eN * eN) := by rw [h]; noncomm_ring
+    _ = -1 := by simp [hi, hN]
+
+theorem even_generators_anticommute {A : Type*} [Ring A] (ei ej eN : A)
+    (hN : eN * eN = -1) (hi : eN * ei = -(ei * eN)) (hj : eN * ej = -(ej * eN))
+    (hij : ei * ej + ej * ei = 0) :
+    (ei * eN) * (ej * eN) + (ej * eN) * (ei * eN) = 0 := by
+  have pair (x y : A) (hy : eN * y = -(y * eN)) : (x * eN) * (y * eN) = x*y := by
+    calc
+      (x * eN) * (y * eN) = x * (eN*y) * eN := by noncomm_ring
+      _ = -(x*y) * (eN*eN) := by rw [hy]; noncomm_ring
+      _ = x*y := by simp [hN]
+  rw [pair ei ej hj, pair ej ei hi, hij]
+
+theorem spinor_vector_saturation (N : ℕ) (hN : 0 < N) :
+    cliffordDim N = N ↔ N = 1 ∨ N = 2 ∨ N = 4 ∨ N = 8 :=
+  cliffordDim_saturation N hN
+
+def D4CenterStabilizer : Subgroup (Equiv.Perm (Option (Fin 3))) where
+  carrier := {p | p none = none}
+  one_mem' := rfl
+  mul_mem' {p q} hp hq := by change p (q none) = none; rw [show q none = none from hq]; exact hp
+  inv_mem' {p} hp := by
+    change p.symm none = none
+    apply p.injective
+    simpa using (show p none = none from hp).symm
+
+/-- The star edges of the D₄ diagram join the centre to each of the three legs. -/
+def D4Adjacent (x y : Option (Fin 3)) : Prop :=
+  (x = none ∧ y ≠ none) ∨ (y = none ∧ x ≠ none)
+
+theorem triality_preserves_edges (p : D4CenterStabilizer) (x y : Option (Fin 3)) :
+    D4Adjacent (p.1 x) (p.1 y) ↔ D4Adjacent x y := by
+  have h : p.1 none = none := p.2
+  have he (z : Option (Fin 3)) : p.1 z = none ↔ z = none := by
+    nth_rw 1 [← h]
+    exact p.1.injective.eq_iff
+  simp only [D4Adjacent, ne_eq, he]
+
+def trialityEquiv : Equiv.Perm (Fin 3) ≃* D4CenterStabilizer where
+  toFun p := ⟨Equiv.optionCongr p, rfl⟩
+  invFun p := Equiv.removeNone p.1
+  left_inv p := Equiv.removeNone_optionCongr p
+  right_inv p := by
+    apply Subtype.ext
+    apply Equiv.ext
+    intro x
+    cases x with
+    | none => exact (show p.1 none = none from p.2).symm
+    | some i =>
+      change some (Equiv.removeNone p.1 i) = p.1 (some i)
+      apply Equiv.removeNone_some
+      cases he : p.1 (some i) with
+      | none =>
+        have hc := p.1.injective (he.trans (show p.1 none = none from p.2).symm)
+        cases hc
+      | some j => exact ⟨j, rfl⟩
+  map_mul' p q := by
+    apply Subtype.ext
+    exact Equiv.ext fun x => by cases x <;> rfl
+
+theorem triality_order : Nat.card D4CenterStabilizer = 6 := by
+  rw [← Nat.card_congr trialityEquiv.toEquiv, Nat.card_eq_fintype_card, Fintype.card_perm]
+  decide
+
+end
+
+end QBDMathlib.Ch17
+```
+
+**Verification Summary:**
+
+The Lean 4 kernel with Mathlib verifies the even Clifford generator algebra, the exact $N \in \{1, 2, 4, 8\}$ saturation theorem, and adjacency preservation and order $6$ of the $D_4$ triality group. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Real Clifford Modules & Spin(8) Triality** <Ref id="17.3.2" label="§17.3.2" />.
+
+**In Plain English:**  
+Machine-checked Lean 4 proofs certify the formal claims verified in Section 17.3.2.3.
+
+---
+
 ### 17.3.3 Lemma: Tripartite Mode-Space Saturation {#17.3.3}
 
 :::info[**Transverse Bosonic Mode Count from a Tripartite Direct Sum**]
@@ -1096,6 +2377,67 @@ Q.E.D.
 
 **In Plain English:**  
 Section 17.3.3.1 formalizes the properties of the QBD proof regarding tripartite mode-space saturation.
+
+---
+
+### 17.3.3.2 Type-Theoretic Validation via Lean 4 and Mathlib {#17.3.3.2}
+
+:::note[**Lean 4 Encoding of Tripartite Mode-Space Saturation via Finite-Dimensional Vector Space Rank and Scalar Pole**]
+:::
+
+Type-theoretic certification of the exact $24$-dimensional transverse mode sum from three $8$-dimensional sectors, $26$-dimensional light-cone extension, and critical scalar pole $D/2 = 13$ established in **Tripartite Mode-Space Saturation** <Ref id="17.3.3" label="§17.3.3" /> proceeds via the following verification strategy:
+
+1.  **Model:** Three finite-dimensional real vector spaces each of rank $8$, extended by a two-dimensional light-cone factor $\mathbb{R}^2$, paired with the rational scalar pole function $D/2$.
+2.  **Certified Claims:** The product of three $8$-dimensional real spaces has exact finite rank $24$; appending the $2$-dimensional light-cone factor yields exact total dimension $26$; and the scalar pole $D/2$ evaluates to $13$ at $D = 26$.
+3.  **Scope Boundary:** Dimension arithmetic holds for arbitrary triples of $8$-dimensional finite-dimensional real vector spaces.
+
+```lean
+module
+public import QBDMathlib.Ch17.Defs
+public import Mathlib.LinearAlgebra.Dimension.Constructions
+public import Mathlib.LinearAlgebra.Basis.VectorSpace
+@[expose] public section
+
+open scoped BigOperators
+
+namespace QBDMathlib.Ch17
+
+theorem tripartite_dimension (V : Fin 3 → Type*) [∀ i : Fin 3, AddCommGroup (V i)]
+    [∀ i : Fin 3, Module ℝ (V i)] [∀ i : Fin 3, Module.Finite ℝ (V i)]
+    (hV : ∀ i, Module.finrank ℝ (V i) = 8) :
+    Module.finrank ℝ (∀ i, V i) = 24 ∧
+      Module.finrank ℝ ((∀ i, V i) × (Fin 2 → ℝ)) = 26 := by
+  have ht : Module.finrank ℝ (∀ i, V i) = 24 := by
+    rw [Module.finrank_pi_fintype]
+    simp [hV]
+  refine ⟨ht, ?_⟩
+  rw [Module.finrank_prod, ht, Module.finrank_fintype_fun_eq_card]
+  norm_num
+
+/-- Numerator of the fourth-order pole from the two scalar Wick pairings. -/
+noncomputable def scalarPole (D : ℕ) : ℚ :=
+  (1 / 4) * ∑ i : Fin D, ∑ j : Fin D,
+    ((if i = j then 1 else 0) + (if i = j then 1 else 0))
+
+theorem scalarPole_eq (D : ℕ) : scalarPole D = (D : ℚ) / 2 := by
+  classical
+  unfold scalarPole
+  simp [Finset.sum_add_distrib]
+  ring
+
+theorem scalarPole_critical : scalarPole 26 = 13 := by
+  rw [scalarPole_eq]
+  norm_num
+
+end QBDMathlib.Ch17
+```
+
+**Verification Summary:**
+
+The Lean 4 kernel with Mathlib verifies that three $8$-dimensional transverse sectors assemble to rank $24$, extend with two light-cone directions to rank $26$, and yield the exact critical scalar pole $13$. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Tripartite Mode-Space Saturation** <Ref id="17.3.3" label="§17.3.3" />.
+
+**In Plain English:**  
+Machine-checked Lean 4 proofs certify the formal claims verified in Section 17.3.3.2.
 
 ---
 
@@ -1228,6 +2570,118 @@ Section 17.3.4.1 formalizes the properties of the QBD proof regarding bosonic br
 
 ---
 
+### 17.3.4.2 Type-Theoretic Validation via Lean 4 Core {#17.3.4.2}
+
+:::note[**Lean 4 Encoding of BRST Polynomial Core via Integer Ghost Charge, Cubic Jacobi Identity, and Critical Roots**]
+:::
+
+Type-theoretic certification of the exact integer ghost central charges $c_{bc} = -26$ and $c_{\beta\gamma} = 11$, cubic ghost Jacobi cancellation, and unique integer critical roots $(c, a) = (26, 1)$ and $D_R = 10$ established in **Bosonic BRST Operator Nilpotency** <Ref id="17.3.4" label="§17.3.4" /> proceeds via the following verification strategy:
+
+1.  **Model:** Exact integer polynomial formulas for the $bc$ ghost charge, cubic ghost Jacobi sum, bosonic BRST anomaly polynomial, and superghost charge.
+2.  **Certified Claims:** The weight-$2$ $bc$ ghost charge equals $-26$; the cubic ghost Jacobi sum vanishes identically for all integers $m, n, k$; the bosonic anomaly vanishes for all $m \ge 1$ if and only if $c = 26$ and $a = 1$; and the superghost charge $11$ yields combined charge $-15$ and unique right dimension $D = 10$.
+3.  **Scope Boundary:** This Core module proves the exact integer polynomial identities without real analysis; real-coefficient Wick contractions and mode criteria are certified in the companion Mathlib modules.
+
+```lean
+module
+public import QBD.Ch17.Defs
+import Lean
+@[expose] public section
+
+namespace QBD.Ch17
+
+theorem ghostCharge_two : ghostCharge 2 = -26 := rfl
+
+theorem cubicGhost_jacobi (m n k : Int) :
+    (m-n)*(m+n-k) + (n-k)*(n+k-m) + (k-m)*(k+m-n) = 0 := by
+  grind
+
+theorem bosonicAnomaly_vanishes (c a : Int) :
+    (∀ m : Int, 1 ≤ m → bosonicAnomaly c a m = 0) ↔ c = 26 ∧ a = 1 := by
+  constructor
+  · intro h
+    have h₁ := h 1 (by decide)
+    have h₂ := h 2 (by decide)
+    unfold bosonicAnomaly at h₁ h₂
+    change (c - 26) * 0 + 24 * (a - 1) * 1 = 0 at h₁
+    change (c - 26) * 6 + 24 * (a - 1) * 2 = 0 at h₂
+    omega
+  · rintro ⟨rfl, rfl⟩ m _
+    simp [bosonicAnomaly]
+
+theorem superghost_charge : twiceSuperghostCharge 3 = 2 * 11 := rfl
+
+theorem combinedGhost_charge : ghostCharge 2 + 11 = -15 := rfl
+
+theorem rightDimension (D : Int) : 3 * D = 2 * 15 ↔ D = 10 := by omega
+
+end QBD.Ch17
+```
+
+**Verification Summary:**
+
+The Lean 4 Core kernel proves constructively that the bosonic BRST anomaly polynomial vanishes for all modes if and only if $(c, a) = (26, 1)$ and that combined superghost cancellation locks $D = 10$. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Bosonic BRST Operator Nilpotency** <Ref id="17.3.4" label="§17.3.4" />.
+
+**In Plain English:**  
+Machine-checked Lean 4 proofs certify the formal claims verified in Section 17.3.4.2.
+
+---
+
+### 17.3.4.3 Type-Theoretic Validation via Lean 4 and Mathlib {#17.3.4.3}
+
+:::note[**Lean 4 Encoding of Bosonic BRST Operator Nilpotency via Real Wick Contraction and Mode-Coefficient Vanishing**]
+:::
+
+Type-theoretic certification of the real-weight $bc$ Wick contraction formula, exact $c_{bc}(2) = -26$ ghost charge, real cubic ghost Jacobi identity, and unique bosonic BRST nilpotency criterion established in **Bosonic BRST Operator Nilpotency** <Ref id="17.3.4" label="§17.3.4" /> proceeds via the following verification strategy:
+
+1.  **Model:** Real-valued conformal weight polynomials for $bc$ ghosts, cubic ghost mode sums, and the bosonic BRST anomaly coefficient as a function of $(c, a, m)$.
+2.  **Certified Claims:** The $bc$ Wick contraction sum equals $c_{bc}(\lambda)/2$ for every real weight $\lambda$ and evaluates to $-26$ at $\lambda = 2$; the real cubic ghost Jacobi identity holds identically; and the bosonic BRST anomaly coefficient vanishes for all $m \ge 1$ if and only if $c = 26$ and $a = 1$.
+3.  **Scope Boundary:** Nilpotency is certified through exact vanishing of the mode-dependent central anomaly polynomial across all positive integer modes.
+
+```lean
+module
+public import QBDMathlib.Ch17.Defs
+@[expose] public section
+
+namespace QBDMathlib.Ch17
+
+def bcCharge (weight : ℝ) : ℝ := -2 * (6 * weight^2 - 6 * weight + 1)
+
+theorem bc_wick_coefficient (weight : ℝ) :
+    -(1-weight)^2 - weight^2 + 4*weight*(1-weight) = bcCharge weight / 2 := by
+  unfold bcCharge
+  ring
+
+theorem bcCharge_two : bcCharge 2 = -26 := by norm_num [bcCharge]
+
+theorem ghostJacobi (m n k : ℝ) :
+    (m-n)*(m+n-k) + (n-k)*(n+k-m) + (k-m)*(k+m-n) = 0 := by ring
+
+noncomputable def bosonicCoefficient (c a m : ℝ) : ℝ :=
+  (c - 26) / 12 * (m^3 - m) + 2 * (a - 1) * m
+
+theorem bosonic_coefficient_criterion (c a : ℝ) :
+    (∀ m : ℕ, 1 ≤ m → bosonicCoefficient c a m = 0) ↔ c = 26 ∧ a = 1 := by
+  constructor
+  · intro h
+    have h₁ := h 1 (by decide)
+    have h₂ := h 2 (by decide)
+    norm_num [bosonicCoefficient] at h₁ h₂
+    constructor <;> linarith
+  · rintro ⟨rfl, rfl⟩ m _
+    simp [bosonicCoefficient]
+
+end QBDMathlib.Ch17
+```
+
+**Verification Summary:**
+
+The Lean 4 kernel with Mathlib certifies the $bc$ Wick contraction identity, $c_{bc}(2) = -26$, cubic ghost Jacobi cancellation, and the exact $(c, a) = (26, 1)$ bosonic BRST nilpotency condition. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Bosonic BRST Operator Nilpotency** <Ref id="17.3.4" label="§17.3.4" />.
+
+**In Plain English:**  
+Machine-checked Lean 4 proofs certify the formal claims verified in Section 17.3.4.3.
+
+---
+
 ### 17.3.5 Lemma: Superstring BRST Nilpotency {#17.3.5}
 
 :::info[**Right-Moving Nilpotency via Super-Virasoro Ghost Balance**]
@@ -1342,6 +2796,67 @@ Section 17.3.5.1 formalizes the properties of the QBD proof regarding superstrin
 
 ---
 
+### 17.3.5.2 Type-Theoretic Validation via Lean 4 and Mathlib {#17.3.5.2}
+
+:::note[**Lean 4 Encoding of Superstring BRST Nilpotency via Superghost Wick Contraction and NS/R Mode Criteria**]
+:::
+
+Type-theoretic certification of the exact $\beta\gamma$ superghost charge $11$, combined superstring ghost charge $-15$, and unique superstring critical dimension $D = 10$ established in **Superstring BRST Nilpotency** <Ref id="17.3.5" label="§17.3.5" /> proceeds via the following verification strategy:
+
+1.  **Model:** Real conformal-weight polynomials for commuting $\beta\gamma$ superghosts and the super-Virasoro BRST anomaly coefficient across both NS ($r = 3/2$) and R ($r = 1$) mode sectors.
+2.  **Certified Claims:** The $\beta\gamma$ Wick contraction equals $c_{\beta\gamma}(\lambda)/2$ and gives $c_{\beta\gamma}(3/2) = 11$; combining $bc$ and $\beta\gamma$ ghosts yields $-15$; the super-Virasoro anomaly vanishes for any $r^2 \neq 1/4$ (including both $r = 3/2$ and $r = 1$) if and only if $c = 15$; and $\tfrac{3}{2} D = 15$ holds if and only if $D = 10$.
+3.  **Scope Boundary:** Central-charge cancellation is certified at the level of the super-Virasoro mode anomaly polynomial in both spin sectors.
+
+```lean
+module
+public import QBDMathlib.Ch17.L17_3_4_BosonicBRSTNilpotency
+@[expose] public section
+
+namespace QBDMathlib.Ch17
+
+def betaGammaCharge (weight : ℝ) : ℝ := 2 * (6 * weight^2 - 6 * weight + 1)
+
+theorem betaGamma_wick_coefficient (weight : ℝ) :
+    (weight-1)^2 + weight^2 + 4*weight*(weight-1) = betaGammaCharge weight / 2 := by
+  unfold betaGammaCharge
+  ring
+
+theorem betaGammaCharge_three_halves : betaGammaCharge (3/2) = 11 := by
+  norm_num [betaGammaCharge]
+
+theorem superstring_ghost_balance : bcCharge 2 + betaGammaCharge (3/2) = -15 := by
+  rw [bcCharge_two, betaGammaCharge_three_halves]
+  norm_num
+
+noncomputable def superCoefficient (c r : ℝ) : ℝ := (c - 15) / 3 * (r^2 - 1/4)
+
+theorem super_coefficient_criterion (c r : ℝ) (hr : r^2 ≠ 1/4) :
+    superCoefficient c r = 0 ↔ c = 15 := by
+  unfold superCoefficient
+  rw [mul_eq_zero]
+  have h : r^2 - 1/4 ≠ 0 := sub_ne_zero.mpr hr
+  rw [or_iff_left h, div_eq_zero_iff, or_iff_left (by norm_num : (3 : ℝ) ≠ 0), sub_eq_zero]
+
+theorem super_spin_sector_criteria (c : ℝ) :
+    (superCoefficient c (3/2) = 0 ↔ c = 15) ∧
+    (superCoefficient c 1 = 0 ↔ c = 15) := by
+  constructor <;> apply super_coefficient_criterion <;> norm_num
+
+theorem right_critical_dimension (D : ℝ) : D * (3/2) = 15 ↔ D = 10 := by
+  constructor <;> intro h <;> linarith
+
+end QBDMathlib.Ch17
+```
+
+**Verification Summary:**
+
+The Lean 4 kernel with Mathlib verifies the $\beta\gamma$ superghost charge $11$, total ghost charge $-15$, unique central charge $c = 15$ across NS and R sectors, and unique right-moving critical dimension $D = 10$. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Superstring BRST Nilpotency** <Ref id="17.3.5" label="§17.3.5" />.
+
+**In Plain English:**  
+Machine-checked Lean 4 proofs certify the formal claims verified in Section 17.3.5.2.
+
+---
+
 ### 17.3.6 Lemma: Chiral Zero-Point Energies {#17.3.6}
 
 :::info[**Chiral Intercepts from Regularized Integral and Half-Integral Frequencies**]
@@ -1401,6 +2916,71 @@ Q.E.D.
 
 **In Plain English:**  
 Section 17.3.6.1 formalizes the properties of the QBD proof regarding chiral zero-point energies.
+
+---
+
+### 17.3.6.2 Type-Theoretic Validation via Lean 4 and Mathlib {#17.3.6.2}
+
+:::note[**Lean 4 Encoding of Chiral Zero-Point Energies via Mathlib Hurwitz Zeta Evaluation at Minus One**]
+:::
+
+Type-theoretic certification of the analytic Hurwitz zeta evaluation $\zeta(x, -1) = -B_2(x)/2$ and exact chiral vacuum energies $a_L = 1$, $a_{\mathrm{NS}} = 1/2$, and $a_{\mathrm{R}} = 0$ established in **Chiral Zero-Point Energies** <Ref id="17.3.6" label="§17.3.6" /> proceeds via the following verification strategy:
+
+1.  **Model:** Mathlib's analytic `HurwitzZeta.hurwitzZeta` function on $[0, 1]$ evaluated at $s = -1$ via the second Bernoulli polynomial $B_2(x)$.
+2.  **Certified Claims:** For every $x \in [0, 1]$, $\zeta(x, -1) = -B_2(x)/2$; specializing gives exact regularized frequencies $\zeta(1, -1) = -1/12$ and $\zeta(1/2, -1) = 1/24$; and summing over transverse bosonic and fermionic modes yields exact vacuum energies $-1$ (left), $-1/2$ (NS), and $0$ (Ramond).
+3.  **Scope Boundary:** Zero-point energies are derived directly from Mathlib's analytic continuation of the Hurwitz zeta function without formal divergent-series assumptions.
+
+```lean
+module
+public import QBDMathlib.Ch17.Defs
+public import Mathlib.NumberTheory.LSeries.HurwitzZetaValues
+@[expose] public section
+
+namespace QBDMathlib.Ch17
+
+noncomputable section
+
+def bernoulli₂ (x : ℂ) : ℂ := x^2 - x + 1/6
+
+theorem hurwitz_minus_one (x : ℝ) (hx : x ∈ Set.Icc (0 : ℝ) 1) :
+    HurwitzZeta.hurwitzZeta x (-1) = -bernoulli₂ (x : ℂ) / 2 := by
+  have h := HurwitzZeta.hurwitzZeta_neg_nat (k := 1) (by decide) hx
+  norm_num [Polynomial.bernoulli_def, Finset.sum_range_succ, bernoulli₂,
+    bernoulli_zero, bernoulli_one, bernoulli_two] at h ⊢
+  linear_combination h
+
+theorem zeta_frequencies :
+    HurwitzZeta.hurwitzZeta (1 : ℝ) (-1) = -1/12 ∧
+    HurwitzZeta.hurwitzZeta (↑(1/2 : ℝ)) (-1) = 1/24 := by
+  constructor
+  · rw [hurwitz_minus_one 1 (by norm_num)]
+    norm_num [bernoulli₂]
+  · rw [hurwitz_minus_one (1/2) (by norm_num)]
+    norm_num [bernoulli₂]
+
+def leftVacuumEnergy : ℂ := 24 * (HurwitzZeta.hurwitzZeta (1 : ℝ) (-1) / 2)
+def ramondVacuumEnergy : ℂ :=
+  8 * (HurwitzZeta.hurwitzZeta (1 : ℝ) (-1) / 2 - HurwitzZeta.hurwitzZeta (1 : ℝ) (-1) / 2)
+def nsVacuumEnergy : ℂ :=
+  8 * (HurwitzZeta.hurwitzZeta (1 : ℝ) (-1) / 2 -
+    HurwitzZeta.hurwitzZeta (↑(1/2 : ℝ)) (-1) / 2)
+
+theorem chiral_vacuum_energies :
+    leftVacuumEnergy = -1 ∧ nsVacuumEnergy = -1/2 ∧ ramondVacuumEnergy = 0 := by
+  norm_num [leftVacuumEnergy, nsVacuumEnergy, ramondVacuumEnergy,
+    zeta_frequencies.1, zeta_frequencies.2]
+
+end
+
+end QBDMathlib.Ch17
+```
+
+**Verification Summary:**
+
+The Lean 4 kernel with Mathlib evaluates the analytically continued Hurwitz zeta function at $s = -1$ to certify $\zeta(1, -1) = -1/12$, $\zeta(1/2, -1) = 1/24$, and the exact heterotic chiral vacuum energies $(-1, -1/2, 0)$. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Chiral Zero-Point Energies** <Ref id="17.3.6" label="§17.3.6" />.
+
+**In Plain English:**  
+Machine-checked Lean 4 proofs certify the formal claims verified in Section 17.3.6.2.
 
 ---
 
@@ -1475,6 +3055,145 @@ Q.E.D.
 
 **In Plain English:**  
 Section 17.3.7.1 formalizes the properties of the QBD proof regarding heterotic level matching & gso projection.
+
+---
+
+### 17.3.7.2 Type-Theoretic Validation via Lean 4 Core {#17.3.7.2}
+
+:::note[**Lean 4 Encoding of Level Matching Core via Cleared-Denominator Arithmetic and NS Parity Projector**]
+:::
+
+Type-theoretic certification of the cleared-denominator level matching, idempotence of the NS parity projector, tachyon removal, and exact enumeration of massless left-moving states established in **Heterotic Level Matching & GSO Projection** <Ref id="17.3.7" label="§17.3.7" /> proceeds via the following verification strategy:
+
+1.  **Model:** Integer cleared-denominator level-matching equations, discrete parity projection on fermion-number counts, and natural-number left-moving excitation pairs $(N_L, P^2)$.
+2.  **Certified Claims:** Matching left and right mass levels yields $2 N_L + P^2 - 2 = 2 N_R - 2 a_R$; the NS parity projector is idempotent, annihilates the $F = 0$ tachyonic vacuum, and fixes $F = 1$ massless states; every odd-fermion NS state has doubled level at least $1$; and massless left states satisfy $(N_L, P^2) \in \{(1, 0), (0, 2)\}$.
+3.  **Scope Boundary:** This Core module certifies discrete integer level matching and parity projection; real-valued mass non-negativity and linear-operator projection are certified in the companion Mathlib module.
+
+```lean
+module
+public import QBD.Ch17.Defs
+@[expose] public section
+
+namespace QBD.Ch17
+
+theorem clearedLevelMatching (massLevel NL P2 twiceNR twiceAR : Int)
+    (hL : massLevel = 2 * NL + P2 - 2) (hR : massLevel = twiceNR - twiceAR) :
+    2 * NL + P2 - 2 = twiceNR - twiceAR := hL.symm.trans hR
+
+theorem nsParityProjector_idempotent (F : Nat) (x : Int) :
+    nsParityProjector F (nsParityProjector F x) = nsParityProjector F x := by
+  by_cases h : F % 2 = 1 <;> simp [nsParityProjector, h]
+
+theorem nsParityProjector_vacuum (x : Int) : nsParityProjector 0 x = 0 := rfl
+
+theorem nsParityProjector_first (x : Int) : nsParityProjector 1 x = x := rfl
+
+theorem masslessLeft (NL P2 : Nat) :
+    2 * NL + P2 = 2 ↔ (NL = 1 ∧ P2 = 0) ∨ (NL = 0 ∧ P2 = 2) := by omega
+
+/-- Each fermionic oscillator contributes its positive doubled NS frequency. -/
+def doubledNSLevel (bosons : Nat) (fermions : List Nat) : Nat :=
+  2 * bosons + (fermions.map (fun k => 2*k+1)).sum
+
+theorem projected_ns_level (bosons : Nat) (fermions : List Nat)
+    (hodd : fermions.length % 2 = 1) : 1 ≤ doubledNSLevel bosons fermions := by
+  cases fermions with
+  | nil => simp at hodd
+  | cons k ks => simp only [doubledNSLevel, List.map_cons, List.sum_cons]; omega
+
+end QBD.Ch17
+```
+
+**Verification Summary:**
+
+The Lean 4 Core kernel proves constructively that the NS parity projector removes the tachyon, enforces non-negative odd-fermion levels, and restricts massless left-moving states to $(N_L, P^2) = (1, 0)$ or $(0, 2)$. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Heterotic Level Matching & GSO Projection** <Ref id="17.3.7" label="§17.3.7" />.
+
+**In Plain English:**  
+Machine-checked Lean 4 proofs certify the formal claims verified in Section 17.3.7.2.
+
+---
+
+### 17.3.7.3 Type-Theoretic Validation via Lean 4 and Mathlib {#17.3.7.3}
+
+:::note[**Lean 4 Encoding of Heterotic Level Matching & GSO Projection via Linear Parity Idempotence and Tachyon-Free Mass Bounds**]
+:::
+
+Type-theoretic certification of the heterotic level matching, idempotence of the linear operator projector $\tfrac{1}{2}(1 - P)$, non-negativity of all GSO-projected NS and Ramond masses, and massless left-sector classification established in **Heterotic Level Matching & GSO Projection** <Ref id="17.3.7" label="§17.3.7" /> proceeds via the following verification strategy:
+
+1.  **Model:** Real mass-shell equations with $\alpha' > 0$, linear involutions $P^2 = 1$ on real vector spaces, and half-integer NS fermion mode lists of odd length.
+2.  **Certified Claims:** Joint left-right mass-shell equations force $N_L + P^2/2 - 1 = N_R - a_R$; any linear involution $P^2 = 1$ induces an idempotent projector $\tfrac{1}{2}(1 - P)$; every odd-fermion NS state and every Ramond state satisfies $m \ge 0$ for $\alpha' > 0$; and massless left states occur exclusively at $(N_L, P^2/2) = (1, 0)$ or $(0, 1)$.
+3.  **Scope Boundary:** Mass non-negativity holds for all positive $\alpha'$ and all non-negative bosonic oscillator levels.
+
+```lean
+module
+public import QBDMathlib.Ch17.Defs
+@[expose] public section
+
+open scoped BigOperators
+
+namespace QBDMathlib.Ch17
+
+theorem heterotic_level_matching (α m NL P2 NR aR : ℝ)
+    (hL : -α*m/4 + NL + P2/2 - 1 = 0)
+    (hR : -α*m/4 + NR - aR = 0) :
+    α*m/4 = NL + P2/2 - 1 ∧ NL + P2/2 - 1 = NR - aR := by
+  constructor <;> linarith
+
+theorem parity_projection {V : Type*} [AddCommGroup V] [Module ℝ V] (P : Module.End ℝ V)
+    (hP : P * P = 1) :
+    ((1/2 : ℝ) • (1 - P)) * ((1/2 : ℝ) • (1 - P)) = (1/2 : ℝ) • (1 - P) := by
+  rw [smul_mul_assoc, mul_smul_comm, smul_smul]
+  have h : (1 - P) * (1 - P) = (2 : ℝ) • (1 - P) := by
+    rw [sub_mul, mul_sub, mul_sub, one_mul, one_mul, mul_one, hP, two_smul]
+    abel
+  rw [h, smul_smul]
+  norm_num
+
+theorem ns_retained_level (fermionModes : List ℕ) (bosonicLevel : ℝ)
+    (hb : 0 ≤ bosonicLevel) (hodd : fermionModes.length % 2 = 1) :
+    0 ≤ bosonicLevel + (fermionModes.map (fun k : ℕ => (k : ℝ) + 1/2)).sum - 1/2 := by
+  cases fermionModes with
+  | nil => simp at hodd
+  | cons k ks =>
+    have hn (xs : List ℕ) : 0 ≤ (xs.map (fun j : ℕ => (j : ℝ) + 1/2)).sum := by
+      induction xs with
+      | nil => simp
+      | cons x xs ih =>
+        simp only [List.map_cons, List.sum_cons]
+        linarith [Nat.cast_nonneg (α := ℝ) x]
+    simp only [List.map_cons, List.sum_cons]
+    linarith [Nat.cast_nonneg (α := ℝ) k, hn ks]
+
+theorem projected_mass_nonnegative (α m NR aR : ℝ) (hα : 0 < α)
+    (hlevel : 0 ≤ NR - aR) (hm : α * m / 4 = NR - aR) : 0 ≤ m := by
+  have h : 0 ≤ α * m := by linarith
+  exact nonneg_of_mul_nonneg_right h hα
+
+theorem ns_projected_mass_nonnegative (α m bosonicLevel : ℝ) (fermionModes : List ℕ)
+    (hα : 0 < α) (hb : 0 ≤ bosonicLevel) (hodd : fermionModes.length % 2 = 1)
+    (hm : α*m/4 = bosonicLevel + (fermionModes.map (fun j : ℕ => (j : ℝ) + 1/2)).sum - 1/2) :
+    0 ≤ m :=
+  projected_mass_nonnegative α m _ (1/2) hα (ns_retained_level fermionModes bosonicLevel hb hodd) hm
+
+theorem ramond_projected_mass_nonnegative (α m level : ℝ) (hα : 0 < α)
+    (hl : 0 ≤ level) (hm : α*m/4 = level) : 0 ≤ m :=
+  projected_mass_nonnegative α m level 0 hα (by simpa) (by simpa)
+
+theorem massless_left_levels (NL halfP2 : ℕ) :
+    (NL : ℝ) + halfP2 - 1 = 0 ↔
+      (NL = 1 ∧ halfP2 = 0) ∨ (NL = 0 ∧ halfP2 = 1) := by
+  rw [sub_eq_zero, ← Nat.cast_add, ← Nat.cast_one (R := ℝ), Nat.cast_inj]
+  omega
+
+end QBDMathlib.Ch17
+```
+
+**Verification Summary:**
+
+The Lean 4 kernel with Mathlib verifies heterotic level matching, linear GSO projector idempotence, tachyon-free mass non-negativity in both NS and Ramond sectors, and exact massless left-sector classification. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Heterotic Level Matching & GSO Projection** <Ref id="17.3.7" label="§17.3.7" />.
+
+**In Plain English:**  
+Machine-checked Lean 4 proofs certify the formal claims verified in Section 17.3.7.3.
 
 ---
 
@@ -1556,6 +3275,149 @@ Q.E.D.
 
 **In Plain English:**  
 Section 17.3.8.1 formalizes the properties of the QBD proof regarding diagonal clifford phases & the t gate.
+
+---
+
+### 17.3.8.2 Type-Theoretic Validation via Lean 4 and Mathlib {#17.3.8.2}
+
+:::note[**Lean 4 Encoding of Diagonal Clifford Phases & the T Gate via Complex Matrix Powers and Axial Exponential**]
+:::
+
+Type-theoretic certification of the exact multiplicative orders $8$ and $4$ of the $T$ and $S$ gates, $T^2 = S$, axial Pauli-$Z$ exponential representation, and projective order-$3$ spectrum of $H S$ established in **Diagonal Clifford Phases & the T Gate** <Ref id="17.3.8" label="§17.3.8" /> proceeds via the following verification strategy:
+
+1.  **Model:** $2 \times 2$ complex matrices for diagonal phase gates $T, S$, Pauli $Z$, and Hadamard $H$, using Mathlib's normed-space matrix exponential.
+2.  **Certified Claims:** $T^k = I$ holds if and only if $8 \mid k$ (exact order $8$), $T^2 = S$, and $S^k = I$ holds if and only if $4 \mid k$; $e^{i \pi / 8} \exp(-i \pi Z / 8) = T$ identically; and the two eigenvalues of $H S$ satisfy $\lambda_1 / \lambda_2 = e^{2 \pi i / 3}$ with projective order $3$.
+3.  **Scope Boundary:** All gate orders, exponential identities, and eigenvalue ratios are certified over exact complex $2 \times 2$ matrices.
+
+```lean
+module
+public import QBDMathlib.Ch17.Defs
+public import Mathlib.Analysis.Normed.Algebra.MatrixExponential
+public import Mathlib.Analysis.SpecialFunctions.Exponential
+public import Mathlib.RingTheory.RootsOfUnity.Complex
+public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+@[expose] public section
+
+open Complex Matrix
+
+namespace QBDMathlib.Ch17
+
+noncomputable section
+
+def phase (z : ℂ) : Matrix (Fin 2) (Fin 2) ℂ := diagonal ![1, z]
+
+def tGate : Matrix (Fin 2) (Fin 2) ℂ := phase (exp (2*(Real.pi : ℂ)*I/8))
+
+def sGate : Matrix (Fin 2) (Fin 2) ℂ := phase I
+
+def pauliZ : Matrix (Fin 2) (Fin 2) ℂ := diagonal ![1, -1]
+
+def hadamard : Matrix (Fin 2) (Fin 2) ℂ :=
+  ((Real.sqrt 2 : ℂ)⁻¹) • !![1, 1; 1, -1]
+
+theorem phase_power (z : ℂ) (k : ℕ) : phase z ^ k = phase (z ^ k) := by
+  rw [phase, diagonal_pow]
+  congr 1
+  ext i
+  fin_cases i <;> simp
+
+theorem phase_eq_one (z : ℂ) : phase z = 1 ↔ z = 1 := by
+  constructor
+  · intro h
+    simpa [phase] using congrFun (congrFun h (1 : Fin 2)) (1 : Fin 2)
+  · rintro rfl
+    ext i j
+    fin_cases i <;> fin_cases j <;> simp [phase]
+
+theorem tGate_power_iff (k : ℕ) : tGate ^ k = 1 ↔ 8 ∣ k := by
+  rw [tGate, phase_power, phase_eq_one]
+  exact (isPrimitiveRoot_exp 8 (by decide)).pow_eq_one_iff_dvd k
+
+theorem tGate_order : tGate ^ 8 = 1 ∧ ∀ k : ℕ, 1 ≤ k → k < 8 → tGate ^ k ≠ 1 := by
+  refine ⟨(tGate_power_iff 8).2 dvd_rfl, ?_⟩
+  intro k hk hlt h
+  exact (not_le_of_gt hlt) (Nat.le_of_dvd hk ((tGate_power_iff k).1 h))
+
+theorem tGate_squared : tGate ^ 2 = sGate := by
+  rw [tGate, phase_power, sGate, ← exp_nat_mul,
+    show (2 : ℕ) * (2*(Real.pi : ℂ)*I/8) = (Real.pi : ℂ)/2*I by push_cast; ring, exp_pi_div_two_mul_I]
+
+theorem sGate_power_iff (k : ℕ) : sGate ^ k = 1 ↔ 4 ∣ k := by
+  rw [← tGate_squared, ← pow_mul, tGate_power_iff]
+  omega
+
+theorem axial_rotation :
+    exp ((Real.pi : ℂ)*I/8) • NormedSpace.exp ((-(Real.pi : ℂ)*I/8 : ℂ) • pauliZ) = tGate := by
+  rw [pauliZ, ← diagonal_smul, Matrix.exp_diagonal, tGate, phase]
+  ext i j
+  fin_cases i <;> fin_cases j <;> simp [← Complex.exp_eq_exp_ℂ, ← Complex.exp_add]
+  · rw [show (Real.pi : ℂ) * I / 8 + (-((Real.pi : ℂ) * I) / 8) = 0 by ring, exp_zero]
+  · congr 1
+    ring
+
+/-- The determinant test exhibits the two eigenvalues and their projective ratio. -/
+theorem hadamard_phase_spectrum :
+    ∃ eigen₁ eigen₂ : ℂ, eigen₂ ≠ 0 ∧
+      (hadamard * sGate - eigen₁ • (1 : Matrix (Fin 2) (Fin 2) ℂ)).det = 0 ∧
+      (hadamard * sGate - eigen₂ • (1 : Matrix (Fin 2) (Fin 2) ℂ)).det = 0 ∧
+      eigen₁ / eigen₂ = exp (2*(Real.pi : ℂ)*I/3) ∧ (eigen₁ / eigen₂)^4 ≠ 1 := by
+  let q : ℂ := (Real.sqrt 2 : ℂ)⁻¹
+  let ω : ℂ := q * (1-I)
+  have hw : ω ≠ 0 := by
+    apply mul_ne_zero (inv_ne_zero (by exact_mod_cast Real.sqrt_ne_zero'.2 (by norm_num))) 
+    intro h
+    have := congrArg Complex.re h
+    norm_num at this
+  have hdet (μ : ℂ) (hμ : μ^2 - μ + 1 = 0) :
+      (hadamard * sGate - (ω*μ) • (1 : Matrix (Fin 2) (Fin 2) ℂ)).det = 0 := by
+    have hmat : hadamard * sGate = !![q, q*I; q, -q*I] := by
+      ext i j
+      fin_cases i <;> fin_cases j <;> simp [hadamard, sGate, phase, q, Matrix.mul_diagonal]
+    rw [hmat, Matrix.det_fin_two]
+    simp [ω]
+    linear_combination q^2 * (1-I)^2 * hμ - q^2 * Complex.I_sq
+  have hpoly (z : ℂ) (hc : z^3 = -1) (hn : z ≠ -1) : z^2-z+1 = 0 := by
+    have h : (z + 1) * (z^2-z+1) = 0 := by linear_combination hc
+    exact (mul_eq_zero.mp h).resolve_left (by simpa [add_eq_zero_iff_eq_neg] using hn)
+  have hroot : IsPrimitiveRoot (exp (2*(Real.pi : ℂ)*I/6)) 6 := isPrimitiveRoot_exp 6 (by decide)
+  let z : ℂ := exp (2*(Real.pi : ℂ)*I/6)
+  have hz₀ : z ≠ 0 := exp_ne_zero _
+  have hz₃ : z^3 = -1 := by
+    dsimp [z]
+    rw [← exp_nat_mul, show (3 : ℕ) * (2*(Real.pi : ℂ)*I/6) = (Real.pi : ℂ)*I by push_cast; ring, exp_pi_mul_I]
+  have hzn : z ≠ -1 := by
+    intro h
+    have hd := (hroot.pow_eq_one_iff_dvd 2).1 (by change z^2 = 1; rw [h]; norm_num)
+    norm_num at hd
+  have hi₃ : z⁻¹^3 = -1 := by rw [inv_pow, hz₃]; norm_num
+  have hin : z⁻¹ ≠ -1 := by
+    intro h
+    apply hzn
+    simpa using congrArg Inv.inv h
+  refine ⟨ω*z, ω*z⁻¹, mul_ne_zero hw (inv_ne_zero hz₀), hdet _ (hpoly _ hz₃ hzn),
+    hdet _ (hpoly _ hi₃ hin), ?_, ?_⟩
+  · rw [mul_div_mul_left _ _ hw, div_inv_eq_mul, ← pow_two]
+    dsimp [z]
+    rw [← exp_nat_mul]
+    congr 1
+    push_cast
+    ring
+  · rw [mul_div_mul_left _ _ hw, div_inv_eq_mul, ← pow_two, ← pow_mul]
+    intro h
+    have hd := (hroot.pow_eq_one_iff_dvd 8).1 h
+    norm_num at hd
+
+end
+
+end QBDMathlib.Ch17
+```
+
+**Verification Summary:**
+
+The Lean 4 kernel with Mathlib certifies the exact order-$8$ $T$-gate law, $T^2 = S$, the axial Pauli-$Z$ exponential formula for $T$, and the order-$3$ projective eigenvalue ratio of $H S$. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Diagonal Clifford Phases & the T Gate** <Ref id="17.3.8" label="§17.3.8" />.
+
+**In Plain English:**  
+Machine-checked Lean 4 proofs certify the formal claims verified in Section 17.3.8.2.
 
 ---
 
@@ -1685,6 +3547,61 @@ Section 17.3.9.1 formalizes the properties of the QBD calculation regarding weig
 
 ---
 
+### 17.3.9.2 Type-Theoretic Validation via Lean 4 and Mathlib {#17.3.9.2}
+
+:::note[**Lean 4 Encoding of Chiral Critical Dimensions via Joint Bosonic-Superstring Anomaly Vanishing and Massless Spectrum**]
+:::
+
+Type-theoretic certification of the simultaneous locking of $(D_L, D_R, a) = (26, 10, 1)$ together with the exact chiral vacuum intercepts and massless left-sector classification established in **Chiral Critical Dimensions** <Ref id="17.3.1" label="§17.3.1" /> proceeds via the following verification strategy:
+
+1.  **Model:** Coupled bosonic and super-Virasoro BRST anomaly criteria over real dimensions $(D_L, D_R, a)$, paired with the Hurwitz-zeta vacuum energies and massless level-matching constraint.
+2.  **Certified Claims:** Simultaneous vanishing of the bosonic anomaly for all $m \ge 1$ and the super-Virasoro anomaly for all $r$ holds if and only if $D_L = 26$, $D_R = 10$, and $a = 1$; furthermore, the chiral vacuum energies equal $(-1, -1/2, 0)$ and massless left states satisfy $(N_L, P^2/2) \in \{(1, 0), (0, 1)\}$.
+3.  **Scope Boundary:** The unified certificate combines the BRST polynomial criteria, Hurwitz-zeta intercepts, and massless left-level equations into a single closed theorem.
+
+```lean
+module
+public import QBDMathlib.Ch17.L17_3_2_RealCliffordTriality
+public import QBDMathlib.Ch17.L17_3_3_TripartiteModeSpaceSaturation
+public import QBDMathlib.Ch17.L17_3_5_SuperstringBRSTNilpotency
+public import QBDMathlib.Ch17.L17_3_6_ChiralZeroPointEnergies
+public import QBDMathlib.Ch17.L17_3_7_HeteroticLevelMatchingGSO
+public import QBDMathlib.Ch17.L17_3_8_DiagonalCliffordPhasesTGate
+@[expose] public section
+
+namespace QBDMathlib.Ch17
+
+theorem chiral_critical_dimensions (DL DR a : ℝ) :
+    ((∀ m : ℕ, 1 ≤ m → bosonicCoefficient DL a m = 0) ∧
+      ∀ r : ℝ, superCoefficient (DR * (3/2)) r = 0) ↔
+    DL = 26 ∧ DR = 10 ∧ a = 1 := by
+  rw [bosonic_coefficient_criterion]
+  constructor
+  · rintro ⟨⟨hL, ha⟩, hR⟩
+    exact ⟨hL, (right_critical_dimension _).1
+      ((super_spin_sector_criteria _).1.mp (hR (3/2))), ha⟩
+  · rintro ⟨rfl, rfl, rfl⟩
+    refine ⟨⟨rfl, rfl⟩, fun r => ?_⟩
+    norm_num [superCoefficient]
+
+theorem critical_intercepts_and_massless_levels (NL halfP2 : ℕ) :
+    leftVacuumEnergy = -1 ∧ nsVacuumEnergy = -1/2 ∧ ramondVacuumEnergy = 0 ∧
+    ((NL : ℝ) + halfP2 - 1 = 0 ↔
+      (NL = 1 ∧ halfP2 = 0) ∨ (NL = 0 ∧ halfP2 = 1)) :=
+  ⟨chiral_vacuum_energies.1, chiral_vacuum_energies.2.1, chiral_vacuum_energies.2.2,
+    massless_left_levels NL halfP2⟩
+
+end QBDMathlib.Ch17
+```
+
+**Verification Summary:**
+
+The Lean 4 kernel with Mathlib certifies that joint chiral BRST anomaly cancellation uniquely locks $(D_L, D_R, a) = (26, 10, 1)$ alongside the exact vacuum intercepts and massless left-sector spectrum. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Chiral Critical Dimensions** <Ref id="17.3.1" label="§17.3.1" />.
+
+**In Plain English:**  
+Machine-checked Lean 4 proofs certify the formal claims verified in Section 17.3.9.2.
+
+---
+
 ### 17.4.1 Definition: Chiral Fusion {#17.4.1}
 
 :::tip[**Chiral Fusion ($\mathcal H_{\mathrm{Het}},\Gamma_{\mathrm{int}}$) as the Projected Chiral State Space of a Heterotic Worldsheet**]
@@ -1799,6 +3716,146 @@ Section 17.4.3.1 formalizes the properties of the QBD proof regarding evenness f
 
 ---
 
+### 17.4.3.2 Type-Theoretic Validation via Lean 4 and Mathlib {#17.4.3.2}
+
+:::note[**Lean 4 Encoding of Evenness from Modular T-Invariance via Gaussian Shell Uniqueness and Polarization**]
+:::
+
+Type-theoretic certification of the exponential Dirichlet-series shell uniqueness, extraction of even squared norms from $T$-invariance, and integrality of inner products by polarization established in **Evenness from Modular T-Invariance** <Ref id="17.4.3" label="§17.4.3" /> proceeds via the following verification strategy:
+
+1.  **Model:** Strictly increasing sequences of squared norms with positive shell multiplicities, complex exponential Dirichlet series on $y > 0$, and real inner-product subgroups.
+2.  **Certified Claims:** Any absolutely convergent Gaussian shell series vanishing for all $y > 0$ has identically zero coefficients; $e^{i \pi a} = 1$ holds if and only if $a$ is an even integer; $T$-invariance of a positive-multiplicity theta series forces every shell norm to be even; and polarization of even squared norms forces every lattice inner product to be an integer.
+3.  **Scope Boundary:** Shell uniqueness requires strict monotonicity of distinct norm shells and absolute summability at $y = 1$.
+
+```lean
+module
+public import QBDMathlib.Ch17.Defs
+public import Mathlib.Analysis.Normed.Group.Tannery
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.Analysis.Normed.Ring.InfiniteSum
+public import Mathlib.Analysis.SpecialFunctions.Complex.Log
+@[expose] public section
+
+open Filter
+open scoped Topology
+
+namespace QBDMathlib.Ch17
+
+theorem gaussian_decay (a : ℝ) (ha : 0 < a) :
+    Tendsto (fun y : ℝ => Real.exp (-y*a)) atTop (𝓝 0) := by
+  apply Real.tendsto_exp_atBot.comp
+  apply tendsto_atBot.mpr
+  intro b
+  filter_upwards [eventually_ge_atTop (-b/a)] with y hy
+  have hm := (div_le_iff₀ ha).1 hy
+  linarith
+
+/-- Scale by the first nonzero shell, using a summable majorant for the scaled tail. -/
+theorem gaussian_shell_uniqueness (a : ℕ → ℝ) (c : ℕ → ℂ)
+    (ha : StrictMono a) (habs : Summable (fun j => ‖c j‖ * Real.exp (-a j)))
+    (hzero : ∀ y : ℝ, 0 < y →
+      (∑' j, c j * (Real.exp (-y * a j) : ℂ)) = 0) :
+    ∀ j, c j = 0 := by
+  classical
+  by_contra h
+  push Not at h
+  let k := Nat.find h
+  have hk : c k ≠ 0 := Nat.find_spec h
+  have hprev (j : ℕ) (hj : j < k) : c j = 0 := by
+    by_contra hn
+    exact (not_le_of_gt hj) (Nat.find_min' h hn)
+  let f (y : ℝ) (j : ℕ) := c j * (Real.exp (-y * (a j - a k)) : ℂ)
+  let g (j : ℕ) : ℂ := if j = k then c k else 0
+  have hlim (j : ℕ) : Tendsto (f · j) atTop (𝓝 (g j)) := by
+    rcases lt_trichotomy j k with hj | rfl | hj
+    · simp [f, g, hprev j hj, hj.ne]
+    · simp [f, g]
+    · have hd : 0 < a j - a k := sub_pos.mpr (ha hj)
+      have hz := Complex.continuous_ofReal.continuousAt.tendsto.comp (gaussian_decay _ hd)
+      have ht := (tendsto_const_nhds (x := c j)).mul hz
+      simpa [f, g, hj.ne', Function.comp_def] using ht
+  have hb : ∀ᶠ y : ℝ in atTop, ∀ j, ‖f y j‖ ≤
+      Real.exp (a k) * (‖c j‖ * Real.exp (-a j)) := by
+    filter_upwards [eventually_ge_atTop (1 : ℝ)] with y hy j
+    by_cases hj : j < k
+    · simp [f, hprev j hj]
+    · have hd : 0 ≤ a j - a k := sub_nonneg.mpr (ha.monotone (Nat.le_of_not_gt hj))
+      dsimp only [f]
+      rw [norm_mul, Complex.norm_real, Real.norm_eq_abs, abs_of_pos (Real.exp_pos _)]
+      rw [mul_left_comm, ← Real.exp_add]
+      apply mul_le_mul_of_nonneg_left (Real.exp_le_exp.mpr _) (norm_nonneg _)
+      nlinarith [mul_nonneg (sub_nonneg.mpr hy) hd]
+  have hs := tendsto_tsum_of_dominated_convergence (habs.mul_left (Real.exp (a k))) hlim hb
+  have hg : (∑' j, g j) = c k := by simp [g]
+  rw [hg] at hs
+  have hz : ∀ᶠ y : ℝ in atTop, (∑' j, f y j) = 0 := by
+    filter_upwards [eventually_gt_atTop (0 : ℝ)] with y hy
+    have he (j : ℕ) : f y j =
+        (Real.exp (y * a k) : ℂ) * (c j * (Real.exp (-y * a j) : ℂ)) := by
+      unfold f
+      rw [mul_left_comm, ← Complex.ofReal_mul, ← Real.exp_add]
+      congr 3
+      ring
+    rw [tsum_congr he, tsum_mul_left, hzero y hy, mul_zero]
+  have he : (fun _ : ℝ => (0 : ℂ)) =ᶠ[atTop] fun y => ∑' j, f y j :=
+    Filter.EventuallyEq.symm hz
+  exact hk (tendsto_nhds_unique hs (tendsto_const_nhds.congr' he))
+
+theorem phase_one_iff_even (a : ℝ) :
+    Complex.exp ((Real.pi : ℂ) * Complex.I * a) = 1 ↔ ∃ n : ℤ, a = 2 * n := by
+  rw [Complex.exp_eq_one_iff]
+  have hπ : (Real.pi : ℂ) * Complex.I ≠ 0 :=
+    mul_ne_zero (by exact_mod_cast Real.pi_ne_zero) Complex.I_ne_zero
+  constructor
+  · rintro ⟨n, hn⟩
+    refine ⟨n, ?_⟩
+    have he : (a : ℂ) = 2 * n := mul_left_cancel₀ hπ (by
+      calc
+        _ = (n : ℂ) * (2 * Real.pi * Complex.I) := hn
+        _ = _ := by ring)
+    exact_mod_cast he
+  · rintro ⟨n, rfl⟩
+    exact ⟨n, by push_cast; ring⟩
+
+theorem modularT_shell_even (a : ℕ → ℝ) (m : ℕ → ℕ)
+    (ha : StrictMono a) (hm : ∀ j, 0 < m j)
+    (habs : Summable (fun j => ‖(m j : ℂ) *
+      (Complex.exp ((Real.pi : ℂ) * Complex.I * a j) - 1)‖ * Real.exp (-(Real.pi * a j))))
+    (hT : ∀ y : ℝ, 0 < y →
+      (∑' j, (m j : ℂ) * (Complex.exp ((Real.pi : ℂ) * Complex.I * a j) - 1) *
+        (Real.exp (-y * (Real.pi * a j)) : ℂ)) = 0) :
+    ∀ j, ∃ n : ℤ, a j = 2 * n := by
+  intro j
+  have hz := gaussian_shell_uniqueness (fun j => Real.pi * a j)
+    (fun j => (m j : ℂ) * (Complex.exp ((Real.pi : ℂ) * Complex.I * a j) - 1))
+    (fun i j h => mul_lt_mul_of_pos_left (ha h) Real.pi_pos) habs hT j
+  have hm' : (m j : ℂ) ≠ 0 := by exact_mod_cast (hm j).ne'
+  exact (phase_one_iff_even _).mp (sub_eq_zero.mp ((mul_eq_zero.mp hz).resolve_left hm'))
+
+def integralPairing (x : ℝ) : Prop := ∃ n : ℤ, x = n
+
+theorem polarization_integral {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+    (L : AddSubgroup V) (he : ∀ x ∈ L, ∃ n : ℤ, ‖x‖^2 = 2*n)
+    (v w : V) (hv : v ∈ L) (hw : w ∈ L) : integralPairing (inner ℝ v w) := by
+  obtain ⟨p, hp⟩ := he v hv
+  obtain ⟨q, hq⟩ := he w hw
+  obtain ⟨r, hr⟩ := he (v+w) (L.add_mem hv hw)
+  refine ⟨r-p-q, ?_⟩
+  push_cast
+  linarith only [norm_add_sq_real v w, hp, hq, hr]
+
+end QBDMathlib.Ch17
+```
+
+**Verification Summary:**
+
+The Lean 4 kernel with Mathlib certifies Gaussian shell uniqueness, proves that modular $T$-invariance enforces even squared norms across all lattice shells, and derives integral inner products by polarization. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Evenness from Modular T-Invariance** <Ref id="17.4.3" label="§17.4.3" />.
+
+**In Plain English:**  
+Machine-checked Lean 4 proofs certify the formal claims verified in Section 17.4.3.2.
+
+---
+
 ### 17.4.4 Lemma: Self-Duality from Modular S-Invariance {#17.4.4}
 
 :::info[**Lattice Self-Duality by Poisson Summation**]
@@ -1901,6 +3958,312 @@ Section 17.4.4.1 formalizes the properties of the QBD proof regarding self-duali
 
 ---
 
+### 17.4.4.2 Type-Theoretic Validation via Lean 4 Core {#17.4.4.2}
+
+:::note[**Lean 4 Encoding of ADE Root-Ratio Core via Simply-Laced Root Counts and Rank-16/Rank-8 Classifications**]
+:::
+
+Type-theoretic certification of the exact root-to-rank upper bounds for simply-laced ADE root systems and exhaustive classification of $480$-root rank-$16$ and $240$-root rank-$8$ sums established in **Self-Duality from Modular S-Invariance** <Ref id="17.4.4" label="§17.4.4" /> proceeds via the following verification strategy:
+
+1.  **Model:** Inductive ADE root-system components ($A_n, D_n, E_6, E_7, E_8$) with exact rank and root-count formulas summed over finite lists.
+2.  **Certified Claims:** Every ADE component of rank at most $16$ satisfies $\mathrm{roots} \le 30 \cdot \mathrm{rank}$ with equality exclusively for $D_{16}$ or $E_8$; every rank-$\le 16$ list with $480$ roots is either $[D_{16}]$ or $[E_8, E_8]$; and every rank-$\le 8$ list with $240$ roots is uniquely $[E_8]$.
+3.  **Scope Boundary:** This Core module certifies the discrete ADE root-count classification constructively; Poisson covolume extraction and Gram-matrix self-duality are certified in the companion Mathlib module.
+
+```lean
+module
+public import Init
+@[expose] public section
+
+namespace QBD.Ch17
+
+/-- In the two infinite families, the parameter counts ranks above 1 and 4. -/
+inductive ADEComponent
+  | A (extra : Nat)
+  | D (extra : Nat)
+  | E6 | E7 | E8
+  deriving DecidableEq
+
+namespace ADEComponent
+
+def rank : ADEComponent → Nat
+  | .A n => n + 1
+  | .D n => n + 4
+  | .E6 => 6
+  | .E7 => 7
+  | .E8 => 8
+
+def roots (c : ADEComponent) : Nat :=
+  match c with
+  | .A _ => (c.rank + 1) * c.rank
+  | .D _ => (2 * (c.rank - 1)) * c.rank
+  | .E6 => 72
+  | .E7 => 126
+  | .E8 => 240
+
+def D16 : ADEComponent := .D 12
+
+theorem positive_rank (c : ADEComponent) : 0 < c.rank := by
+  cases c <;> simp [rank] <;> omega
+
+theorem root_count_A (n : Nat) :
+    (.A n : ADEComponent).roots = (n+1)*(n+2) :=
+  Nat.mul_comm _ _
+
+theorem root_count_D (n : Nat) :
+    (.D n : ADEComponent).roots = 2*(n+4)*(n+3) := by
+  change (2*(n+3))*(n+4) = (2*(n+4))*(n+3)
+  rw [Nat.mul_assoc, Nat.mul_assoc, Nat.mul_comm (n+3) (n+4)]
+
+theorem rank16_bound (c : ADEComponent) (hr : c.rank ≤ 16) :
+    c.roots ≤ 30*c.rank ∧ (c.roots = 30*c.rank ↔ c = D16 ∨ c = .E8) := by
+  cases c with
+  | A n =>
+    have h : n + 1 ≤ 16 := hr
+    have hlt : (n+2)*(n+1) < 30*(n+1) :=
+      Nat.mul_lt_mul_of_pos_right (by omega) (by omega)
+    exact ⟨Nat.le_of_lt hlt, by simp [roots, rank, D16, Nat.ne_of_lt hlt]⟩
+  | D n =>
+    have h : n + 4 ≤ 16 := hr
+    have hle : 2*(n+3) ≤ 30 := by omega
+    change (2*(n+3))*(n+4) ≤ 30*(n+4) ∧
+      ((2*(n+3))*(n+4) = 30*(n+4) ↔ ADEComponent.D n = D16 ∨ ADEComponent.D n = .E8)
+    refine ⟨Nat.mul_le_mul_right _ hle, ?_⟩
+    rw [Nat.mul_right_cancel_iff (by omega : 0 < n+4)]
+    simp only [D16, ADEComponent.D.injEq, reduceCtorEq, or_false]
+    omega
+  | E6 => decide
+  | E7 => decide
+  | E8 => decide
+
+theorem rank8_bound (c : ADEComponent) (hr : c.rank ≤ 8) (hne : c ≠ .E8) :
+    c.roots ≤ 18*c.rank := by
+  cases c with
+  | A n =>
+    have h : n+1 ≤ 8 := hr
+    exact Nat.mul_le_mul_right (n+1) (by omega : n+2 ≤ 18)
+  | D n =>
+    have h : n+4 ≤ 8 := hr
+    exact Nat.mul_le_mul_right (n+4) (by omega : 2*(n+3) ≤ 18)
+  | E6 => decide
+  | E7 => decide
+  | E8 => exact False.elim (hne rfl)
+
+def totalRank (cs : List ADEComponent) : Nat := (cs.map rank).sum
+def totalRoots (cs : List ADEComponent) : Nat := (cs.map roots).sum
+
+theorem rank16_sum_bound (cs : List ADEComponent) (hr : totalRank cs ≤ 16) :
+    totalRoots cs ≤ 30 * totalRank cs ∧
+    (totalRoots cs = 30 * totalRank cs → ∀ c ∈ cs, c = D16 ∨ c = .E8) := by
+  induction cs with
+  | nil => simp [totalRank, totalRoots]
+  | cons c cs ih =>
+    change c.rank + totalRank cs ≤ 16 at hr
+    have hc := rank16_bound c (by omega)
+    have hs := ih (by omega)
+    change c.roots + totalRoots cs ≤ 30 * (c.rank + totalRank cs) ∧
+      (c.roots + totalRoots cs = 30 * (c.rank + totalRank cs) →
+        ∀ x ∈ c :: cs, x = D16 ∨ x = .E8)
+    refine ⟨by omega, fun he x hx => ?_⟩
+    rcases List.mem_cons.mp hx with rfl | hx
+    · exact hc.2.mp (by omega)
+    · exact hs.2 (by omega) x hx
+
+theorem eq_nil_of_totalRank_zero (cs : List ADEComponent) (h : totalRank cs = 0) :
+    cs = [] := by
+  cases cs with
+  | nil => rfl
+  | cons c cs =>
+    change c.rank + totalRank cs = 0 at h
+    have := positive_rank c
+    omega
+
+theorem rank16_classification (cs : List ADEComponent) (hr : totalRank cs ≤ 16)
+    (ht : totalRoots cs = 480) : cs = [D16] ∨ cs = [.E8, .E8] := by
+  obtain ⟨hb, he⟩ := rank16_sum_bound cs hr
+  have hr' : totalRank cs = 16 := by omega
+  have hmember := he (by omega)
+  cases cs with
+  | nil => contradiction
+  | cons c rest =>
+    rcases hmember c (by simp) with rfl | rfl
+    · change 16 + totalRank rest = 16 at hr'
+      rw [eq_nil_of_totalRank_zero rest (by omega)]
+      exact Or.inl rfl
+    · change 8 + totalRank rest = 16 at hr'
+      cases rest with
+      | nil => contradiction
+      | cons d tail =>
+        rcases hmember d (by simp) with rfl | rfl
+        · change 8 + (16 + totalRank tail) = 16 at hr'
+          omega
+        · change 8 + (8 + totalRank tail) = 16 at hr'
+          rw [eq_nil_of_totalRank_zero tail (by omega)]
+          exact Or.inr rfl
+
+theorem rank8_sum_bound (cs : List ADEComponent) (hr : totalRank cs ≤ 8)
+    (hne : .E8 ∉ cs) : totalRoots cs ≤ 18 * totalRank cs := by
+  induction cs with
+  | nil => decide
+  | cons c cs ih =>
+    change c.rank + totalRank cs ≤ 8 at hr
+    have hc := rank8_bound c (by omega) (fun h => hne (h ▸ List.mem_cons_self))
+    have hs := ih (by omega) (fun h => hne (List.mem_cons_of_mem _ h))
+    change c.roots + totalRoots cs ≤ 18 * (c.rank + totalRank cs)
+    omega
+
+theorem rank_le_totalRank (cs : List ADEComponent) (x : ADEComponent) (hx : x ∈ cs) :
+    x.rank ≤ totalRank cs := by
+  induction cs with
+  | nil => contradiction
+  | cons c cs ih =>
+    change x.rank ≤ c.rank + totalRank cs
+    rcases List.mem_cons.mp hx with rfl | hm
+    · omega
+    · have := ih hm
+      omega
+
+theorem rank8_classification (cs : List ADEComponent) (hr : totalRank cs ≤ 8)
+    (ht : totalRoots cs = 240) : cs = [.E8] := by
+  induction cs with
+  | nil => contradiction
+  | cons c cs ih =>
+    change c.rank + totalRank cs ≤ 8 at hr
+    change c.roots + totalRoots cs = 240 at ht
+    by_cases h : c = .E8
+    · subst c
+      change 8 + totalRank cs ≤ 8 at hr
+      rw [eq_nil_of_totalRank_zero cs (by omega)]
+    · by_cases hm : .E8 ∈ cs
+      · have hd : 8 ≤ totalRank cs := rank_le_totalRank cs .E8 hm
+        have := positive_rank c
+        omega
+      · have hb := rank8_sum_bound (c :: cs) hr (by
+          intro hE
+          rcases List.mem_cons.mp hE with hE | hE
+          · exact h hE.symm
+          · exact hm hE)
+        change c.roots + totalRoots cs ≤ 18 * (c.rank + totalRank cs) at hb
+        omega
+
+end ADEComponent
+
+end QBD.Ch17
+```
+
+**Verification Summary:**
+
+The Lean 4 Core kernel proves constructively that $480$ roots in rank at most $16$ classify uniquely to $D_{16}$ or $E_8 \oplus E_8$, and that $240$ roots in rank at most $8$ classify uniquely to $E_8$. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Self-Duality from Modular S-Invariance** <Ref id="17.4.4" label="§17.4.4" />.
+
+**In Plain English:**  
+Machine-checked Lean 4 proofs certify the formal claims verified in Section 17.4.4.2.
+
+---
+
+### 17.4.4.3 Type-Theoretic Validation via Lean 4 and Mathlib {#17.4.4.3}
+
+:::note[**Lean 4 Encoding of Self-Duality from Modular S-Invariance via Poisson Covolume Extraction and Unit Gram Determinant**]
+:::
+
+Type-theoretic certification of the asymptotic theta-function limit $\theta(i y) \to 1$, Poisson extraction of unit covolume, Gram-determinant lattice index identity, and rank-$16$ root-system classification established in **Self-Duality from Modular S-Invariance** <Ref id="17.4.4" label="§17.4.4" /> proceeds via the following verification strategy:
+
+1.  **Model:** Summable Gaussian theta series, positive covolume scaling under modular inversion, integer Gram matrices of lattice inclusions $L \le L^*$, and rank-$16$ ADE root-system lists.
+2.  **Certified Claims:** Any positive-shell Gaussian theta series converges to $1$ as $y \to \infty$; modular $S$-invariance with Poisson scaling forces $\mathrm{covol}(L) = 1$; $\det(B^T B) = |\det B|^2$ and unit Gram determinant $|\det G| = 1$ force $L = L^*$; and rank-$\le 16$ root systems with $480$ roots are uniquely $D_{16}$ or $E_8 \oplus E_8$.
+3.  **Scope Boundary:** Unit covolume is extracted from the Poisson-resummed modular $S$-transformation identity as $y \to \infty$.
+
+```lean
+module
+public import QBDMathlib.Ch17.L17_4_3_EvennessModularT
+public import Mathlib.LinearAlgebra.FreeModule.Finite.CardQuotient
+public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+@[expose] public section
+
+open Filter Matrix Module
+open scoped Topology
+
+namespace QBDMathlib.Ch17
+
+theorem gaussian_theta_limit {ι : Type*} (a : ι → ℝ) (origin : ι)
+    (h0 : a origin = 0) (hp : ∀ i ≠ origin, 0 < a i)
+    (hs : Summable (fun i => Real.exp (-a i))) :
+    Tendsto (fun y : ℝ => ∑' i, Real.exp (-y * a i)) atTop (𝓝 1) := by
+  classical
+  have hpos (i : ι) : 0 ≤ a i := by
+    by_cases h : i = origin
+    · simp [h, h0]
+    · exact (hp i h).le
+  have hpoint (i : ι) :
+      Tendsto (fun y : ℝ => Real.exp (-y * a i)) atTop (𝓝 (if i = origin then 1 else 0)) := by
+    by_cases h : i = origin
+    · simp [h, h0]
+    · simpa [h] using gaussian_decay (a i) (hp i h)
+  have hb : ∀ᶠ y : ℝ in atTop, ∀ i, ‖Real.exp (-y * a i)‖ ≤ Real.exp (-a i) := by
+    filter_upwards [eventually_ge_atTop (1 : ℝ)] with y hy i
+    rw [Real.norm_eq_abs, abs_of_pos (Real.exp_pos _), Real.exp_le_exp]
+    nlinarith [mul_nonneg (sub_nonneg.mpr hy) (hpos i)]
+  have h := tendsto_tsum_of_dominated_convergence hs hpoint hb
+  simpa using h
+
+theorem poisson_covolume_one (covol : ℝ) (_hcov : 0 < covol) (theta dual : ℝ → ℝ)
+    (ht : Tendsto theta atTop (𝓝 1)) (hd : Tendsto dual atTop (𝓝 1))
+    (hPoisson : ∀ y : ℝ, 0 < y → y^8 / covol * dual y = y^8 * theta y) :
+    covol = 1 := by
+  have he : ∀ᶠ y in atTop, covol⁻¹ * dual y = theta y := by
+    filter_upwards [eventually_gt_atTop (0 : ℝ)] with y hy
+    apply mul_left_cancel₀ (show y^8 ≠ 0 by positivity)
+    calc
+      _ = y^8 / covol * dual y := by ring
+      _ = _ := hPoisson y hy
+  have hz : covol⁻¹ = 1 := by
+    have hh := (tendsto_const_nhds (x := covol⁻¹)).mul hd
+    exact tendsto_nhds_unique (by simpa using hh) (ht.congr' (Filter.EventuallyEq.symm he))
+  simpa using congrArg Inv.inv hz
+
+theorem gram_determinant {ι : Type*} [Fintype ι] [DecidableEq ι] (B : Matrix ι ι ℝ) :
+    (B.transpose * B).det = |B.det|^2 := by
+  rw [Matrix.det_mul, Matrix.det_transpose, sq_abs, pow_two]
+
+/-- In dual-basis coordinates the inclusion of the original lattice is the Gram matrix. -/
+theorem lattice_index_from_gram {V ι : Type*} [AddCommGroup V]
+    [Fintype ι] [DecidableEq ι] (L dual : AddSubgroup V) (hle : L ≤ dual)
+    (b : Basis ι ℤ L.toIntSubmodule) (bDual : Basis ι ℤ dual.toIntSubmodule)
+    (G : Matrix ι ι ℤ)
+    (hG : ∀ i j, bDual.repr ⟨b j, hle (b j).property⟩ i = G i j) :
+    L.relIndex dual = G.det.natAbs := by
+  rw [AddSubgroup.relIndex_eq_natAbs_det L dual hle b bDual]
+  congr 1
+  rw [Basis.det_apply]
+  congr 1
+  ext i j
+  exact hG i j
+
+theorem lattice_eq_dual_of_unit_gram {V ι : Type*} [AddCommGroup V]
+    [Fintype ι] [DecidableEq ι] (L dual : AddSubgroup V) (hle : L ≤ dual)
+    (b : Basis ι ℤ L.toIntSubmodule) (bDual : Basis ι ℤ dual.toIntSubmodule)
+    (G : Matrix ι ι ℤ)
+    (hG : ∀ i j, bDual.repr ⟨b j, hle (b j).property⟩ i = G i j)
+    (hdet : G.det.natAbs = 1) : L = dual := by
+  have h := lattice_index_from_gram L dual hle b bDual G hG
+  rw [hdet] at h
+  exact le_antisymm hle (AddSubgroup.relIndex_eq_one.mp h)
+
+theorem rank16_root_system (cs : List QBD.Ch17.ADEComponent)
+    (hr : QBD.Ch17.ADEComponent.totalRank cs ≤ 16)
+    (hc : QBD.Ch17.ADEComponent.totalRoots cs = 480) :
+    cs = [QBD.Ch17.ADEComponent.D16] ∨ cs = [.E8, .E8] :=
+  QBD.Ch17.ADEComponent.rank16_classification cs hr hc
+
+end QBDMathlib.Ch17
+```
+
+**Verification Summary:**
+
+The Lean 4 kernel with Mathlib certifies asymptotic theta-limit extraction of unit covolume, proves $L = L^*$ from $|\det G| = 1$, and links to the rank-$16$ root-system classification. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Self-Duality from Modular S-Invariance** <Ref id="17.4.4" label="§17.4.4" />.
+
+**In Plain English:**  
+Machine-checked Lean 4 proofs certify the formal claims verified in Section 17.4.4.3.
+
+---
+
 ### 17.4.5 Lemma: Orthogonal Rank-Eight Lattice Splitting {#17.4.5}
 
 :::info[**Uniqueness of the Exceptional Product from an Orthogonal Integral Split**]
@@ -1978,6 +4341,297 @@ Section 17.4.5.1 formalizes the properties of the QBD proof regarding orthogonal
 
 ---
 
+### 17.4.5.2 Type-Theoretic Validation via Lean 4 and Mathlib {#17.4.5.2}
+
+:::note[**Lean 4 Encoding of Orthogonal Rank-Eight Lattice Splitting via Unimodular Factor Splitting and Exhaustive E8 Root Enumeration**]
+:::
+
+Type-theoretic certification of the inheritance of evenness and self-duality on orthogonal factors, exclusion of integral enlargements, explicit $E_8$ Gram determinant $1$, and exhaustive $240$-root enumeration established in **Orthogonal Rank-Eight Lattice Splitting** <Ref id="17.4.5" label="§17.4.5" /> proceeds via the following verification strategy:
+
+1.  **Model:** Orthogonal product pairings on $V \times W$, explicit doubled $E_8$ basis and integer Gram matrix with verified determinant $1$, and explicit lists of $112$ integer and $128$ half-integer $E_8$ roots.
+2.  **Certified Claims:** An orthogonal product lattice is even and self-dual if and only if each factor is even and self-dual; a self-dual sublattice admits no proper integral enlargement (ruling out glue vectors); the explicit $E_8$ Gram matrix has diagonal $2$ and determinant $1$; its norm-$2$ vectors are exhaustively the $112 + 128 = 240$ listed roots; and rank-$8$ root systems of size $240$ classify uniquely to $E_8$.
+3.  **Scope Boundary:** Exhaustive root enumeration is certified constructively over the doubled integer lattice representation of $E_8$.
+
+```lean
+module
+public import QBDMathlib.Ch17.L17_4_4_SelfDualityModularS
+@[expose] public section
+
+open Matrix
+open scoped BigOperators
+
+namespace QBDMathlib.Ch17
+
+def dualBy {V : Type*} (pairing : V → V → ℝ) (L : Set V) : Set V :=
+  {v | ∀ w ∈ L, integralPairing (pairing v w)}
+
+theorem dual_orthogonal_product {V W : Type*} [AddGroup V] [AddGroup W]
+    (b : V → V → ℝ) (c : W → W → ℝ) (L : AddSubgroup V) (M : AddSubgroup W)
+    (hb : ∀ v, b v 0 = 0) (hc : ∀ w, c w 0 = 0) :
+    dualBy (fun v w : V × W => b v.1 w.1 + c v.2 w.2) ((L : Set V) ×ˢ (M : Set W)) =
+      dualBy b L ×ˢ dualBy c M := by
+  ext x
+  constructor
+  · intro h
+    refine ⟨fun y hy => ?_, fun z hz => ?_⟩
+    · simpa only [hc, add_zero] using h (y, 0) ⟨hy, M.zero_mem⟩
+    · simpa only [hb, zero_add] using h (0, z) ⟨L.zero_mem, hz⟩
+  · rintro ⟨h₁, h₂⟩ y ⟨hy, hz⟩
+    obtain ⟨n, hn⟩ := h₁ y.1 hy
+    obtain ⟨m, hm⟩ := h₂ y.2 hz
+    exact ⟨n+m, by rw [Int.cast_add, ← hn, ← hm]⟩
+
+theorem split_self_duality {V W : Type*} [AddGroup V] [AddGroup W]
+    (b : V → V → ℝ) (c : W → W → ℝ) (L : AddSubgroup V) (M : AddSubgroup W)
+    (hb : ∀ v, b v 0 = 0) (hc : ∀ w, c w 0 = 0)
+    (hs : dualBy (fun v w : V × W => b v.1 w.1 + c v.2 w.2)
+      ((L : Set V) ×ˢ (M : Set W)) = (L : Set V) ×ˢ (M : Set W)) :
+    dualBy b L = L ∧ dualBy c M = M := by
+  rw [dual_orthogonal_product b c L M hb hc] at hs
+  have h := (Set.prod_eq_prod_iff_of_nonempty
+    (show ((L : Set V) ×ˢ (M : Set W)).Nonempty from ⟨(0, 0), L.zero_mem, M.zero_mem⟩)).mp hs.symm
+  exact ⟨h.1.symm, h.2.symm⟩
+
+theorem split_evenness {V W : Type*} [AddGroup V] [AddGroup W]
+    (b : V → V → ℝ) (c : W → W → ℝ) (L : AddSubgroup V) (M : AddSubgroup W)
+    (hb : b 0 0 = 0) (hc : c 0 0 = 0)
+    (he : ∀ x ∈ L, ∀ y ∈ M, ∃ z : ℤ, b x x + c y y = 2*z) :
+    (∀ x ∈ L, ∃ z : ℤ, b x x = 2*z) ∧ (∀ y ∈ M, ∃ z : ℤ, c y y = 2*z) := by
+  exact ⟨fun x hx => by simpa [hc] using he x hx 0 M.zero_mem,
+    fun y hy => by simpa [hb] using he 0 L.zero_mem y hy⟩
+
+theorem selfDual_sublattice_no_enlargement {V : Type*} [AddGroup V]
+    (b : V → V → ℝ) (L M : AddSubgroup V) (hle : L ≤ M)
+    (hs : dualBy b L = (L : Set V)) (hi : ∀ x ∈ M, ∀ y ∈ M, integralPairing (b x y)) :
+    L = M := by
+  apply le_antisymm hle
+  intro x hx
+  have hd : x ∈ dualBy b L := fun y hy => hi x hx y (hle hy)
+  rw [hs] at hd
+  exact hd
+
+def e8Gram : Matrix (Fin 8) (Fin 8) ℤ :=
+  !![2,-1,0,0,0,0,0,0;
+     -1,2,-1,0,0,0,0,0;
+     0,-1,2,-1,0,0,0,0;
+     0,0,-1,2,-1,0,0,0;
+     0,0,0,-1,2,-1,-1,0;
+     0,0,0,0,-1,2,0,0;
+     0,0,0,0,-1,0,2,-1;
+     0,0,0,0,0,0,-1,2]
+
+def doubledE8Basis : Matrix (Fin 8) (Fin 8) ℤ :=
+  !![2,-2,0,0,0,0,0,0;
+     0,2,-2,0,0,0,0,0;
+     0,0,2,-2,0,0,0,0;
+     0,0,0,2,-2,0,0,0;
+     0,0,0,0,2,-2,0,0;
+     0,0,0,0,0,2,-2,0;
+     0,0,0,0,0,2,2,0;
+     -1,-1,-1,-1,-1,-1,-1,-1]
+
+theorem e8_gram_from_basis (i j : Fin 8) :
+    ∑ k : Fin 8, doubledE8Basis i k * doubledE8Basis j k = 4 * e8Gram i j := by
+  fin_cases i <;> fin_cases j <;> decide +kernel
+
+theorem e8Gram_diagonal (i : Fin 8) : e8Gram i i = 2 := by
+  fin_cases i <;> rfl
+
+/-- Exact Laplace expansion on the first row, skipping zero entries. -/
+def integralDet : (n : ℕ) → Matrix (Fin n) (Fin n) ℤ → ℤ
+  | 0, _ => 1
+  | n+1, A => ∑ j : Fin (n+1),
+      if A 0 j = 0 then 0 else
+        (-1)^j.val * A 0 j * integralDet n (A.submatrix Fin.succ j.succAbove)
+
+theorem integralDet_correct (n : ℕ) (A : Matrix (Fin n) (Fin n) ℤ) :
+    integralDet n A = A.det := by
+  induction n with
+  | zero => simp [integralDet]
+  | succ n ih =>
+    rw [integralDet, Matrix.det_succ_row_zero]
+    apply Finset.sum_congr rfl
+    intro j _
+    rw [ih]
+    split_ifs with h
+    · simp [h]
+    · rfl
+
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 2000000 in
+theorem e8Gram_det : e8Gram.det = 1 := by
+  rw [← integralDet_correct]
+  decide +kernel
+
+/-- Doubled coordinates for the integer coset, with increasing support indices. -/
+def e8IntegerRoots : List (List ℤ) :=
+  (List.range 8).flatMap fun i =>
+    ((List.range 8).filter (i < ·)).flatMap fun j =>
+      ([-2, 2] : List ℤ).flatMap fun a =>
+        ([-2, 2] : List ℤ).map fun b =>
+          (List.range 8).map fun k => if k = i then a else if k = j then b else 0
+
+def e8HalfRoots : List (List ℤ) :=
+  ((List.range 256).map fun n =>
+      (List.range 8).map fun k => if n.testBit k then (-1 : ℤ) else 1).filter
+    (fun v => v.count (-1) % 2 = 0)
+
+def e8Roots : List (List ℤ) := e8IntegerRoots ++ e8HalfRoots
+
+def doubledNorm (v : List ℤ) : ℤ := (v.map fun x => x*x).sum
+
+theorem e8_root_counts :
+    e8IntegerRoots.length = 112 ∧ e8HalfRoots.length = 128 ∧ e8Roots.length = 240 := by
+  decide +kernel
+
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 2000000 in
+theorem e8_root_enumeration :
+    e8Roots.Nodup ∧ e8Roots.all (fun v => v.length = 8 && doubledNorm v = 8) = true := by
+  decide +kernel
+
+def e8DoubledLattice (v : List ℤ) : Prop :=
+  v.length = 8 ∧ v.sum % 4 = 0 ∧
+    ((∀ x ∈ v, x % 2 = 0) ∨ (∀ x ∈ v, x % 2 = 1))
+
+theorem doubledNorm_coordinate (v : List ℤ) (x : ℤ) (hx : x ∈ v) :
+    x*x ≤ doubledNorm v := by
+  have hb (xs : List ℤ) : 0 ≤ doubledNorm xs := by
+    apply List.sum_nonneg
+    intro y hy
+    obtain ⟨z, _, rfl⟩ := List.mem_map.mp hy
+    exact mul_self_nonneg z
+  induction v with
+  | nil => contradiction
+  | cons y v ih =>
+    change x*x ≤ y*y + doubledNorm v
+    rcases List.mem_cons.mp hx with rfl | h
+    · linarith [hb v]
+    · linarith [ih h, mul_self_nonneg y]
+
+/-- Every norm-two lattice vector has one of the two root shapes. -/
+theorem e8_norm_two_shapes (v : List ℤ) (hL : e8DoubledLattice v) (hN : doubledNorm v = 8) :
+    ((∀ x ∈ v, x = -2 ∨ x = 0 ∨ x = 2) ∧ v.countP (· != 0) = 2) ∨
+    ((∀ x ∈ v, x = -1 ∨ x = 1) ∧ v.count (-1) % 2 = 0) := by
+  obtain ⟨hlen, hsum, hpar | hpar⟩ := hL
+  · have hc (x : ℤ) (hx : x ∈ v) : x = -2 ∨ x = 0 ∨ x = 2 := by
+      have hs : x*x ≤ 8 := (doubledNorm_coordinate v x hx).trans_eq hN
+      have h₁ : x < 3 := by
+        by_contra! hn
+        nlinarith [mul_nonneg (by omega : 0 ≤ x-3) (by omega : 0 ≤ x+3)]
+      have h₂ : -3 < x := by
+        by_contra! hn
+        nlinarith [mul_nonneg (by omega : 0 ≤ -x-3) (by omega : 0 ≤ -x+3)]
+      have := hpar x hx
+      omega
+    have he (xs : List ℤ) (h : ∀ x ∈ xs, x = -2 ∨ x = 0 ∨ x = 2) :
+        doubledNorm xs = 4 * (xs.countP (· != 0) : ℤ) := by
+      induction xs with
+      | nil => rfl
+      | cons x xs ih =>
+        have hh := ih (fun y hy => h y (List.mem_cons_of_mem _ hy))
+        change x*x + doubledNorm xs = _
+        rcases h x (by simp) with rfl | rfl | rfl <;>
+          simp [hh] <;> ring
+    have h := he v hc
+    exact Or.inl ⟨hc, by omega⟩
+  · have hc (x : ℤ) (hx : x ∈ v) : x = -1 ∨ x = 1 := by
+      have hs : x*x ≤ 8 := (doubledNorm_coordinate v x hx).trans_eq hN
+      have h₁ : x < 3 := by
+        by_contra! hn
+        nlinarith [mul_nonneg (by omega : 0 ≤ x-3) (by omega : 0 ≤ x+3)]
+      have h₂ : -3 < x := by
+        by_contra! hn
+        nlinarith [mul_nonneg (by omega : 0 ≤ -x-3) (by omega : 0 ≤ -x+3)]
+      have := hpar x hx
+      omega
+    have he (xs : List ℤ) (h : ∀ x ∈ xs, x = -1 ∨ x = 1) :
+        xs.sum = (xs.length : ℤ) - 2 * (xs.count (-1) : ℤ) := by
+      induction xs with
+      | nil => rfl
+      | cons x xs ih =>
+        have hh := ih (fun y hy => h y (List.mem_cons_of_mem _ hy))
+        rcases h x (by simp) with rfl | rfl <;> simp [hh] <;> ring
+    have h := he v hc
+    exact Or.inr ⟨hc, by omega⟩
+
+private def encodeEvenCoordinate (k : Fin 3) : ℤ := 2*(k.val : ℤ)-2
+private def encodeOddCoordinate (k : Fin 2) : ℤ := 2*(k.val : ℤ)-1
+
+set_option maxRecDepth 16384 in
+set_option maxHeartbeats 5000000 in
+private theorem even_root_codes : ∀ x : Fin 8 → Fin 3,
+    let v := List.ofFn (fun i => encodeEvenCoordinate (x i))
+    doubledNorm v = 8 → v ∈ e8IntegerRoots := by
+  decide +kernel
+
+set_option maxRecDepth 16384 in
+set_option maxHeartbeats 5000000 in
+private theorem odd_root_codes : ∀ x : Fin 8 → Fin 2,
+    let v := List.ofFn (fun i => encodeOddCoordinate (x i))
+    v.count (-1) % 2 = 0 → v ∈ e8HalfRoots := by
+  decide +kernel
+
+theorem e8_norm_two_complete (v : List ℤ) (hL : e8DoubledLattice v) (hN : doubledNorm v = 8) :
+    v ∈ e8Roots := by
+  let w (i : Fin 8) : ℤ := v.get ⟨i.val, by rw [hL.1]; exact i.isLt⟩
+  have hw : List.ofFn w = v := by
+    apply List.ext_getElem
+    · simpa using hL.1.symm
+    · intro i hi hj
+      rw [List.getElem_ofFn]
+      rfl
+  have hm (i : Fin 8) : w i ∈ v := by
+    rw [← hw]
+    exact List.mem_ofFn.mpr ⟨i, rfl⟩
+  rw [e8Roots, List.mem_append]
+  rcases e8_norm_two_shapes v hL hN with ⟨hc, _⟩ | ⟨hc, hcount⟩
+  · let x (i : Fin 8) : Fin 3 := if w i = -2 then 0 else if w i = 0 then 1 else 2
+    have he : (fun i => encodeEvenCoordinate (x i)) = w := by
+      funext i
+      rcases hc _ (hm i) with h | h | h <;> norm_num [x, encodeEvenCoordinate, h]
+    apply Or.inl
+    simpa only [he, hw] using even_root_codes x (by simpa only [he, hw] using hN)
+  · let x (i : Fin 8) : Fin 2 := if w i = -1 then 0 else 1
+    have he : (fun i => encodeOddCoordinate (x i)) = w := by
+      funext i
+      rcases hc _ (hm i) with h | h <;> norm_num [x, encodeOddCoordinate, h]
+    apply Or.inr
+    simpa only [he, hw] using odd_root_codes x (by simpa only [he, hw] using hcount)
+
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 2000000 in
+private theorem e8_root_lattice_certificate :
+    e8Roots.all (fun v => v.length == 8 && v.sum % 4 == 0 &&
+      (v.all (fun x => x % 2 == 0) || v.all (fun x => x % 2 == 1)) &&
+      doubledNorm v == 8) = true := by decide +kernel
+
+theorem e8_norm_two_iff (v : List ℤ) :
+    v ∈ e8Roots ↔ e8DoubledLattice v ∧ doubledNorm v = 8 := by
+  constructor
+  · intro hv
+    have h := List.all_eq_true.mp e8_root_lattice_certificate v hv
+    simp only [Bool.and_eq_true, Bool.or_eq_true, beq_iff_eq, List.all_eq_true] at h
+    exact ⟨⟨h.1.1.1, h.1.1.2, h.1.2⟩, h.2⟩
+  · exact fun h => e8_norm_two_complete v h.1 h.2
+
+theorem rank8_root_system (cs : List QBD.Ch17.ADEComponent)
+    (hr : QBD.Ch17.ADEComponent.totalRank cs ≤ 8)
+    (hc : QBD.Ch17.ADEComponent.totalRoots cs = 240) : cs = [.E8] :=
+  QBD.Ch17.ADEComponent.rank8_classification cs hr hc
+
+end QBDMathlib.Ch17
+```
+
+**Verification Summary:**
+
+The Lean 4 kernel with Mathlib certifies orthogonal-factor self-duality, rules out integral glue enlargements, verifies $\det G_{E_8} = 1$, and exhaustively enumerates all $240$ roots of $E_8$. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Orthogonal Rank-Eight Lattice Splitting** <Ref id="17.4.5" label="§17.4.5" />.
+
+**In Plain English:**  
+Machine-checked Lean 4 proofs certify the formal claims verified in Section 17.4.5.2.
+
+---
+
 ### 17.4.6 Lemma: Eisenstein Identification {#17.4.6}
 
 :::info[**Exceptional Theta Series as the Normalized Weight-Four Eisenstein Series**]
@@ -2039,6 +4693,193 @@ Section 17.4.6.1 formalizes the properties of the QBD proof regarding eisenstein
 
 ---
 
+### 17.4.6.2 Type-Theoretic Validation via Lean 4 and Mathlib {#17.4.6.2}
+
+:::note[**Lean 4 Encoding of Eisenstein Identification via Jacobi Coset Theta Sums and Weight-Four Modular Uniqueness**]
+:::
+
+Type-theoretic certification of the Jacobi theta-function representation of $\Theta_{E_8}$, exact weight-$4$ modular-form uniqueness $f = E_4$, and leading $q$-expansion coefficients $(1, 240, 2160)$ established in **Eisenstein Identification** <Ref id="17.4.6" label="§17.4.6" /> proceeds via the following verification strategy:
+
+1.  **Model:** Parity-filtered Cartesian theta sums over $\mathbb{Z}^8$ and $(\mathbb{Z} + 1/2)^8$ together with Mathlib's `ModularForm` space of weight $4$ for $\mathrm{SL}_2(\mathbb{Z})$ and its Eisenstein series $E_4$.
+2.  **Certified Claims:** Signed half-integer theta sums vanish by reflection symmetry, yielding $\Theta_{E_8}(\tau) = \tfrac{1}{2}(\theta_3^8 + \theta_4^8 + \theta_2^8)$; every normalized weight-$4$ modular form on $\mathrm{SL}_2(\mathbb{Z})$ equals $E_4$ identically so any split pair multiplies to $E_4^2$; and the leading $q$-expansion coefficients of $E_4$ are $1$, $240$, and $2160$.
+3.  **Scope Boundary:** Weight-$4$ uniqueness uses Mathlib's finite-dimensionality of `ModularForm` of weight $4$ on the full modular group.
+
+```lean
+module
+public import QBDMathlib.Ch17.L17_4_5_OrthogonalRankEightSplitting
+public import Mathlib.Analysis.Normed.Ring.InfiniteSum
+public import Mathlib.NumberTheory.ArithmeticFunction.Misc
+public import Mathlib.NumberTheory.ModularForms.LevelOne.DimensionFormula
+@[expose] public section
+
+open scoped BigOperators
+
+namespace QBDMathlib.Ch17
+
+noncomputable section
+
+def paritySign (m : ℤ) : ℂ := (-1 : ℂ)^m
+
+theorem parity_sign_add (m n : ℤ) : paritySign (m+n) = paritySign m * paritySign n :=
+  zpow_add₀ (by norm_num) m n
+
+theorem parity_sign_even (m : ℤ) : paritySign m = if m % 2 = 0 then 1 else -1 := by
+  have he : m = m%2 + 2*(m/2) := by omega
+  have htwo : paritySign (2*(m/2)) = 1 := by
+    unfold paritySign
+    rw [zpow_mul]
+    norm_num
+  have hsplit : paritySign m = paritySign (m%2) := by
+    conv_lhs => rw [he]
+    rw [parity_sign_add, htwo, mul_one]
+  rw [hsplit]
+  have h : m%2 = 0 ∨ m%2 = 1 := by omega
+  rcases h with h | h <;> simp [h, paritySign]
+
+theorem signed_half_theta_zero (f : ℤ → ℂ) (hf : ∀ j, f (-j-1) = f j) :
+    (∑' j : ℤ, paritySign j * f j) = 0 := by
+  let e : ℤ ≃ ℤ :=
+    ⟨fun j => -j-1, fun j => -j-1, fun j => by dsimp; omega, fun j => by dsimp; omega⟩
+  have he (j : ℤ) : paritySign (e j) = -paritySign j := by
+    rw [parity_sign_even, parity_sign_even j]
+    change (if (-j-1)%2 = 0 then _ else _) = _
+    split_ifs <;> norm_num <;> omega
+  have h := e.tsum_eq (fun j => paritySign j * f j)
+  have hs : (∑' j : ℤ, paritySign j * f j) = -(∑' j : ℤ, paritySign j * f j) := by
+    calc
+      _ = ∑' j, paritySign (e j) * f (e j) := h.symm
+      _ = _ := by simp only [he, show ∀ j, f (e j) = f j from hf, neg_mul, tsum_neg]
+  linear_combination hs / 2
+
+theorem half_gaussian_reflection (u : ℂ) (j : ℤ) :
+    Complex.exp (u * (((-j-1 : ℤ) : ℂ) + 1/2)^2) =
+      Complex.exp (u * ((j : ℂ) + 1/2)^2) := by
+  push_cast
+  congr 1
+  ring
+
+/-- Product factorization on the finite number of independent coordinate axes. -/
+theorem theta_cartesian_factor (f : ℤ → ℂ) (hf : Summable fun j => ‖f j‖) (n : ℕ) :
+    (∑' v : Fin n → ℤ, ∏ i, f (v i)) = (∑' j, f j)^n ∧
+    Summable (fun v : Fin n → ℤ => ‖∏ i, f (v i)‖) := by
+  induction n with
+  | zero =>
+    constructor
+    · simp
+    · let : Fintype (Fin 0 → ℤ) := Fintype.ofFinite _
+      exact (hasSum_fintype _).summable
+  | succ n ih =>
+    let e := Fin.consEquiv (fun _ : Fin (n+1) => ℤ)
+    have hterm (v : ℤ × (Fin n → ℤ)) :
+        (∏ i, f (e v i)) = f v.1 * ∏ i, f (v.2 i) := by
+      simp [e, Fin.prod_univ_succ, Fin.consEquiv_apply]
+    constructor
+    · rw [← e.tsum_eq, pow_succ', ← ih.1, tsum_mul_tsum_of_summable_norm hf ih.2]
+      exact tsum_congr hterm
+    · rw [← e.summable_iff]
+      change Summable (fun v : ℤ × (Fin n → ℤ) => ‖∏ i, f (e v i)‖)
+      simpa only [hterm, norm_mul] using hf.mul_norm ih.2
+
+def evenCosetTheta (n : ℕ) (f : ℤ → ℂ) : ℂ :=
+  ∑' v : Fin n → ℤ, if (∑ i, v i) % 2 = 0 then ∏ i, f (v i) else 0
+
+theorem parity_sign_sum (n : ℕ) (v : Fin n → ℤ) :
+    paritySign (∑ i, v i) = ∏ i, paritySign (v i) := by
+  classical
+  induction (Finset.univ : Finset (Fin n)) using Finset.induction_on with
+  | empty => simp [paritySign]
+  | insert i I hi ih =>
+    rw [Finset.sum_insert hi, Finset.prod_insert hi, parity_sign_add, ih]
+
+theorem parity_filtered_theta (f : ℤ → ℂ) (hf : Summable fun j => ‖f j‖)
+    (hs : Summable fun j => ‖paritySign j * f j‖) (n : ℕ) :
+    evenCosetTheta n f = ((∑' j, f j)^n + (∑' j, paritySign j * f j)^n) / 2 := by
+  have hf' := theta_cartesian_factor f hf n
+  have hs' := theta_cartesian_factor (fun j => paritySign j * f j) hs n
+  have he (v : Fin n → ℤ) :
+      (if (∑ i, v i) % 2 = 0 then ∏ i, f (v i) else 0) =
+        ((∏ i, f (v i)) + ∏ i, paritySign (v i) * f (v i)) / 2 := by
+    rw [Finset.prod_mul_distrib, ← parity_sign_sum, parity_sign_even]
+    split_ifs <;> ring
+  unfold evenCosetTheta
+  simp_rw [he]
+  rw [tsum_div_const, hf'.2.of_norm.tsum_add hs'.2.of_norm, hf'.1, hs'.1]
+
+theorem e8_theta_parity_formula (f h : ℤ → ℂ)
+    (hf : Summable fun j => ‖f j‖) (hfs : Summable fun j => ‖paritySign j * f j‖)
+    (hh : Summable fun j => ‖h j‖) (hhs : Summable fun j => ‖paritySign j * h j‖)
+    (hreflect : ∀ j, h (-j-1) = h j) :
+    evenCosetTheta 8 f + evenCosetTheta 8 h =
+      ((∑' j, h j)^8 + (∑' j, f j)^8 + (∑' j, paritySign j * f j)^8) / 2 := by
+  rw [parity_filtered_theta f hf hfs, parity_filtered_theta h hh hhs,
+    signed_half_theta_zero h hreflect]
+  ring
+
+/-- Coefficients of the standard divisor-sum normalization of E₄. -/
+def e4Coefficient (n : ℕ) : ℕ :=
+  if n = 0 then 1 else 240 * ∑ d ∈ n.divisors, d^3
+
+theorem e4_first_coefficients :
+    e4Coefficient 0 = 1 ∧ e4Coefficient 1 = 240 ∧ e4Coefficient 2 = 2160 := by
+  decide +kernel
+
+def thetaIntegerWeight (τ : ℂ) (j : ℤ) : ℂ :=
+  Complex.exp (Real.pi * Complex.I * τ * (j : ℂ)^2)
+
+def thetaHalfWeight (τ : ℂ) (j : ℤ) : ℂ :=
+  Complex.exp (Real.pi * Complex.I * τ * ((j : ℂ)+1/2)^2)
+
+theorem exceptional_theta_value (τ : ℂ)
+    (h₃ : Summable (fun j => ‖thetaIntegerWeight τ j‖))
+    (h₄ : Summable (fun j => ‖paritySign j * thetaIntegerWeight τ j‖))
+    (h₂ : Summable (fun j => ‖thetaHalfWeight τ j‖))
+    (hh : Summable (fun j => ‖paritySign j * thetaHalfWeight τ j‖)) :
+    evenCosetTheta 8 (thetaIntegerWeight τ) + evenCosetTheta 8 (thetaHalfWeight τ) =
+      ((∑' j, thetaHalfWeight τ j)^8 + (∑' j, thetaIntegerWeight τ j)^8 +
+        (∑' j, paritySign j * thetaIntegerWeight τ j)^8) / 2 :=
+  e8_theta_parity_formula _ _ h₃ h₄ h₂ hh (half_gaussian_reflection _)
+
+open scoped MatrixGroups
+open ModularForm EisensteinSeries UpperHalfPlane Module
+
+theorem normalized_weight_four (f : ModularForm 𝒮ℒ 4)
+    (hf : (qExpansion 1 f).coeff 0 = 1) : f = E₄ := by
+  have h0 : (qExpansion 1 (f-E₄)).coeff 0 = 0 := by
+    rw [ModularForm.qExpansion_sub one_pos one_mem_strictPeriods_SL]
+    rw [map_sub, hf, E_qExpansion_coeff_zero (by decide : 3 ≤ 4) (by decide : Even 4), sub_self]
+  have hZ : Module.rank ℂ (CuspForm 𝒮ℒ 4) = 0 :=
+    CuspForm.rank_eq_zero_of_weight_lt_twelve (by decide)
+  have h := (rank_zero_iff_forall_zero.mp hZ) (ModularForm.toCuspForm (f-E₄) h0)
+  apply sub_eq_zero.mp
+  ext z
+  exact congrArg (fun g : CuspForm 𝒮ℒ 4 => g z) h
+
+theorem split_theta_product (left right : ModularForm 𝒮ℒ 4)
+    (hl : (qExpansion 1 left).coeff 0 = 1) (hr : (qExpansion 1 right).coeff 0 = 1)
+    (τ : ℍ) : left τ * right τ = E₄ τ ^ 2 := by
+  rw [normalized_weight_four left hl, normalized_weight_four right hr, pow_two]
+
+theorem eisenstein_four_leading :
+    (qExpansion 1 E₄).coeff 0 = 1 ∧ (qExpansion 1 E₄).coeff 1 = 240 ∧
+    (qExpansion 1 E₄).coeff 2 = 2160 := by
+  refine ⟨E_qExpansion_coeff_zero (by decide) ⟨2, rfl⟩, E₄_qExpansion_coeff_one, ?_⟩
+  norm_num [E_qExpansion_coeff _ ⟨2, rfl⟩, show bernoulli 4 = -1/30 by decide +kernel,
+    ArithmeticFunction.sigma_apply, show (2 : ℕ).divisors = {1, 2} by decide]
+
+end
+
+end QBDMathlib.Ch17
+```
+
+**Verification Summary:**
+
+The Lean 4 kernel with Mathlib derives the Jacobi coset identity for $\Theta_{E_8}$, proves uniqueness of the normalized weight-$4$ modular form $E_4$, and certifies its leading coefficients $(1, 240, 2160)$. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Eisenstein Identification** <Ref id="17.4.6" label="§17.4.6" />.
+
+**In Plain English:**  
+Machine-checked Lean 4 proofs certify the formal claims verified in Section 17.4.6.2.
+
+---
+
 ### 17.4.7 Lemma: Left-Moving Oscillator T-Cancellation {#17.4.7}
 
 :::info[**Cancellation of the Left Translation Phase by Eta Multipliers**]
@@ -2097,6 +4938,75 @@ Q.E.D.
 
 **In Plain English:**  
 Section 17.4.7.1 formalizes the properties of the QBD proof regarding left-moving oscillator t-cancellation.
+
+---
+
+### 17.4.7.2 Type-Theoretic Validation via Lean 4 and Mathlib {#17.4.7.2}
+
+:::note[**Lean 4 Encoding of Left-Moving Oscillator T-Cancellation via Dedekind Eta Phase-24 Identity**]
+:::
+
+Type-theoretic certification of the exact $24$-th root of unity phase law of Dedekind $\eta(\tau + 1)$ and exact $T$-invariance of $E_4(\tau)^2 / \eta(\tau)^{24}$ established in **Left-Moving Oscillator T-Cancellation** <Ref id="17.4.7" label="§17.4.7" /> proceeds via the following verification strategy:
+
+1.  **Model:** Mathlib's Dedekind eta function `ModularForm.eta` on the upper half-plane paired with the phase factor $\zeta_{24} = e^{i \pi / 12}$ and any $T$-invariant function $E_4$.
+2.  **Certified Claims:** $\zeta_{24}^{24} = 1$ and $\zeta_{24}^{12} = -1$; Dedekind eta satisfies $\eta(z + 1) = \zeta_{24} \eta(z)$ identically; and consequently $E_4(z + 1)^2 / \eta(z + 1)^{24} = E_4(z)^2 / \eta(z)^{24}$ with exact cancellation of the $24$ oscillator phases.
+3.  **Scope Boundary:** The $T$-cancellation identity holds for every $T$-invariant numerator $E_4$ on the domain of `ModularForm.eta`.
+
+```lean
+module
+public import QBDMathlib.Ch17.L17_4_6_EisensteinIdentification
+public import Mathlib.NumberTheory.ModularForms.DedekindEta
+@[expose] public section
+
+open Complex
+
+namespace QBDMathlib.Ch17
+
+noncomputable section
+
+def etaPhase : ℂ := exp (2 * Real.pi * I / 24)
+
+theorem etaPhase_pow24 : etaPhase ^ 24 = 1 := by
+  unfold etaPhase
+  rw [← exp_nat_mul]
+  push_cast
+  rw [show (24 : ℂ) * (2 * Real.pi * I / 24) = 2 * Real.pi * I by ring,
+    exp_two_pi_mul_I]
+
+theorem etaPhase_pow12 : etaPhase ^ 12 = -1 := by
+  unfold etaPhase
+  rw [← exp_nat_mul]
+  push_cast
+  rw [show (12 : ℂ) * (2 * Real.pi * I / 24) = Real.pi * I by ring,
+    exp_pi_mul_I]
+
+theorem eta_translation (z : ℂ) : ModularForm.eta (z+1) = etaPhase * ModularForm.eta z := by
+  have hp : (fun n : ℕ => 1 - ModularForm.eta_q n (z+1)) =
+      fun n => 1 - ModularForm.eta_q n z := by
+    funext n
+    rw [ModularForm.eta_q_eq_pow, ModularForm.eta_q_eq_pow,
+      mul_add, mul_one, exp_add, exp_two_pi_mul_I, mul_one]
+  rw [ModularForm.eta, ModularForm.eta, hp]
+  unfold Function.Periodic.qParam etaPhase
+  push_cast
+  rw [mul_add, mul_one, add_div, exp_add]
+  ring
+
+theorem left_oscillator_T (E4 : ℂ → ℂ) (hT : ∀ z, E4 (z+1) = E4 z) (z : ℂ) :
+    E4 (z+1)^2 / ModularForm.eta (z+1)^24 = E4 z^2 / ModularForm.eta z^24 := by
+  rw [hT, eta_translation, mul_pow, etaPhase_pow24, one_mul]
+
+end
+
+end QBDMathlib.Ch17
+```
+
+**Verification Summary:**
+
+The Lean 4 kernel with Mathlib proves $\eta(z + 1) = e^{i \pi / 12} \eta(z)$ and certifies exact cancellation of the $24$-th power oscillator phase in $E_4(\tau)^2 / \eta(\tau)^{24}$. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Left-Moving Oscillator T-Cancellation** <Ref id="17.4.7" label="§17.4.7" />.
+
+**In Plain English:**  
+Machine-checked Lean 4 proofs certify the formal claims verified in Section 17.4.7.2.
 
 ---
 
@@ -2251,6 +5161,155 @@ The unit dual index used in **Self-Duality from Modular S-Invariance** <Ref id="
 
 **In Plain English:**  
 Section 17.4.8.1 formalizes the properties of the QBD calculation regarding e8 gram-matrix unimodularity & evenness suite.
+
+---
+
+### 17.4.8.2 Type-Theoretic Validation via Lean 4 and Mathlib {#17.4.8.2}
+
+:::note[**Lean 4 Encoding of Emergence of the E8 x E8 Lattice (Genus-One) via Full SL(2, Z) Trace Invariance and Split Theta Recognition**]
+:::
+
+Type-theoretic certification of the exact $T$- and $S$-invariance of the heterotic genus-one trace, modular measure Jacobian invariance, and unique split-lattice recognition as $E_8 \oplus E_8$ with theta product $E_4^2$ established in **Emergence of the E8 x E8 Lattice (Genus-One)** <Ref id="17.4.2" label="§17.4.2" /> proceeds via the following verification strategy:
+
+1.  **Model:** The full heterotic genus-one trace expression in $(y, E, \eta, \theta_2, \theta_3, \theta_4)$, real $2 \times 2$ Jacobian determinant of $\tau \mapsto -1/\tau$, and pairs of rank-$8$ ADE root lists and weight-$4$ modular forms.
+2.  **Certified Claims:** The heterotic trace is strictly invariant under both modular $T$ and modular $S$ transformations; the hyperbolic measure Jacobian cancels $(-1/\tau).\mathrm{im}^2$ to preserve $1/\tau.\mathrm{im}^2$; and any split rank-$(8, 8)$ pair with $240$ roots per factor and normalized weight-$4$ theta functions is uniquely $([E_8], [E_8])$ with product $E_4^2$.
+3.  **Scope Boundary:** Genus-one $T$- and $S$-invariance are certified algebraically from the modular transformation laws of $E_4, \eta$, and Jacobi theta functions.
+
+```lean
+module
+public import QBDMathlib.Ch17.L17_4_7_LeftOscillatorTCancellation
+@[expose] public section
+
+open Complex
+open scoped ComplexConjugate
+
+namespace QBDMathlib.Ch17
+
+noncomputable section
+
+def rightSpin (θ₂ θ₃ θ₄ η : ℂ) : ℂ := (θ₃^4 - θ₄^4 - θ₂^4) / (2*η^12)
+
+def heteroticTrace (y : ℝ) (E η θ₂ θ₃ θ₄ : ℂ) : ℂ :=
+  ((y : ℂ)^4)⁻¹ * (E^2 / η^24) * conj (rightSpin θ₂ θ₃ θ₄ η)
+
+theorem genus_one_T (y : ℝ) (E η θ₂ θ₃ θ₄ : ℂ) :
+    heteroticTrace y E (etaPhase*η) (exp (Real.pi*I/4)*θ₂) θ₄ θ₃ =
+      heteroticTrace y E η θ₂ θ₃ θ₄ := by
+  have hphase : exp (Real.pi*I/4)^4 = -1 := by
+    rw [← exp_nat_mul]
+    push_cast
+    rw [show (4 : ℂ) * (Real.pi*I/4) = Real.pi*I by ring, exp_pi_mul_I]
+  unfold heteroticTrace rightSpin
+  rw [mul_pow etaPhase η, etaPhase_pow24, one_mul, mul_pow etaPhase η,
+    etaPhase_pow12, mul_pow (exp _) θ₂, hphase]
+  congr 2
+  rw [show θ₄^4 - θ₃^4 - -1*θ₂^4 = -(θ₃^4 - θ₄^4 - θ₂^4) by ring,
+    show (2 : ℂ) * (-1*η^12) = -(2*η^12) by ring, neg_div_neg_eq]
+
+theorem inversion_imaginary_part (τ : ℂ) :
+    (-1 / τ).im = τ.im / normSq τ := by
+  simp [neg_div, inv_im]
+
+theorem inversion_measure (y J : ℝ) (hy : y ≠ 0) (hJ : J ≠ 0) :
+    J⁻¹ ^ 2 / (y / J)^2 = 1 / y^2 := by field_simp
+
+/-- The real derivative matrix of complex multiplication. For inversion the
+multiplier is τ⁻². -/
+def complexDerivativeMatrix (c : ℂ) : Matrix (Fin 2) (Fin 2) ℝ :=
+  !![c.re, -c.im; c.im, c.re]
+
+theorem complexDerivativeMatrix_det (c : ℂ) :
+    (complexDerivativeMatrix c).det = normSq c := by
+  simp [complexDerivativeMatrix, Matrix.det_fin_two, normSq_apply]
+
+theorem modular_inversion_jacobian (τ : ℂ) :
+    (complexDerivativeMatrix (τ⁻¹^2)).det = (normSq τ)⁻¹^2 := by
+  rw [complexDerivativeMatrix_det, map_pow, map_inv₀]
+
+theorem modular_inversion_measure (τ : ℂ) (hτ : τ ≠ 0) (hy : τ.im ≠ 0) :
+    (complexDerivativeMatrix (τ⁻¹^2)).det / ((-1/τ).im)^2 = 1 / τ.im^2 := by
+  rw [modular_inversion_jacobian, inversion_imaginary_part]
+  exact inversion_measure _ _ hy (mt normSq_eq_zero.mp hτ)
+
+/-- The inversion multiplier is checked for the left and right chiral factors,
+before using the noncompact measure weight. -/
+theorem genus_one_S (τ : ℂ) (hτ : τ ≠ 0) (hy : τ.im ≠ 0) (E η θ₂ θ₃ θ₄ u : ℂ)
+    (hu : u^2 = -I*τ) :
+    heteroticTrace (-1/τ).im (τ^4*E) (u*η) (u*θ₄) (u*θ₃) (u*θ₂) =
+      heteroticTrace τ.im E η θ₂ θ₃ θ₄ := by
+  have hJ : normSq τ ≠ 0 := mt normSq_eq_zero.mp hτ
+  have hpair : (normSq τ : ℂ) = τ * conj τ := (mul_conj τ).symm
+  have hi : I^2 = (-1 : ℂ) := I_sq
+  have hu0 : u ≠ 0 := by
+    intro hz
+    subst u
+    simp [I_ne_zero, hτ] at hu
+  have hl : (τ^4*E)^2 / (u*η)^24 = τ⁻¹^4 * (E^2/η^24) := by
+    rw [mul_pow, mul_pow, show u^24 = (u^2)^12 by ring, hu]
+    have h₀ : (-I)^12 = (1 : ℂ) := by
+      rw [show (-I : ℂ)^12 = (I^2)^6 by ring, hi]
+      norm_num
+    rw [mul_pow, h₀, one_mul]
+    by_cases hη : η = 0
+    · simp [hη]
+    · field_simp [hτ, hη]
+  have hr : rightSpin (u*θ₄) (u*θ₃) (u*θ₂) (u*η) =
+      τ⁻¹^4 * rightSpin θ₂ θ₃ θ₄ η := by
+    unfold rightSpin
+    have h4 : u^4 = -τ^2 := by
+      rw [show u^4 = (u^2)^2 by ring, hu, mul_pow, neg_sq, hi]
+      ring
+    have h12 : u^12 = -τ^6 := by rw [show u^12 = (u^4)^3 by ring, h4]; ring
+    simp only [mul_pow, h4, h12]
+    by_cases hη : η = 0
+    · simp [hη]
+    · field_simp [hτ, hη]
+      ring
+  unfold heteroticTrace
+  rw [inversion_imaginary_part, hl, hr, map_mul, map_pow, map_inv₀]
+  push_cast
+  rw [hpair]
+  have hy' : (τ.im : ℂ) ≠ 0 := by exact_mod_cast hy
+  have hc : conj τ ≠ 0 := (map_ne_zero (starRingEnd ℂ)).mpr hτ
+  field_simp [hy', hτ, hc]
+
+theorem split_lattice_root_types (left right : List QBD.Ch17.ADEComponent)
+    (hl : QBD.Ch17.ADEComponent.totalRank left ≤ 8)
+    (hr : QBD.Ch17.ADEComponent.totalRank right ≤ 8)
+    (hL : QBD.Ch17.ADEComponent.totalRoots left = 240)
+    (hR : QBD.Ch17.ADEComponent.totalRoots right = 240) :
+    left ++ right = [.E8, .E8] := by
+  rw [rank8_root_system left hl hL, rank8_root_system right hr hR]
+  rfl
+
+open UpperHalfPlane EisensteinSeries ModularForm
+open scoped MatrixGroups
+
+theorem split_lattice_theta_recognition (left right : List QBD.Ch17.ADEComponent)
+    (f g : ModularForm 𝒮ℒ 4)
+    (hl : QBD.Ch17.ADEComponent.totalRank left ≤ 8)
+    (hr : QBD.Ch17.ADEComponent.totalRank right ≤ 8)
+    (hf₀ : (qExpansion 1 f).coeff 0 = 1) (hg₀ : (qExpansion 1 g).coeff 0 = 1)
+    (hf₁ : (qExpansion 1 f).coeff 1 = (QBD.Ch17.ADEComponent.totalRoots left : ℂ))
+    (hg₁ : (qExpansion 1 g).coeff 1 = (QBD.Ch17.ADEComponent.totalRoots right : ℂ)) :
+    left ++ right = [.E8, .E8] ∧ ∀ τ : ℍ, f τ * g τ = E₄ τ ^ 2 := by
+  refine ⟨split_lattice_root_types left right hl hr ?_ ?_, split_theta_product f g hf₀ hg₀⟩
+  · rw [normalized_weight_four f hf₀, eisenstein_four_leading.2.1] at hf₁
+    exact_mod_cast hf₁.symm
+  · rw [normalized_weight_four g hg₀, eisenstein_four_leading.2.1] at hg₁
+    exact_mod_cast hg₁.symm
+
+end
+
+end QBDMathlib.Ch17
+```
+
+**Verification Summary:**
+
+The Lean 4 kernel with Mathlib certifies both modular $T$- and $S$-invariance of the heterotic genus-one trace, modular measure invariance, and unique recognition of the split lattice as $E_8 \oplus E_8$ with theta series $E_4^2$. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Emergence of the E8 x E8 Lattice (Genus-One)** <Ref id="17.4.2" label="§17.4.2" />.
+
+**In Plain English:**  
+Machine-checked Lean 4 proofs certify the formal claims verified in Section 17.4.8.2.
 
 ---
 
@@ -2440,6 +5499,133 @@ Q.E.D.
 
 **In Plain English:**  
 Section 17.5.2.1 formalizes the properties of the QBD proof regarding green-schwarz 10d anomaly factorization.
+
+---
+
+### 17.5.2.2 Type-Theoretic Validation via Lean 4 and Mathlib {#17.5.2.2}
+
+:::note[**Lean 4 Encoding of Green-Schwarz 10D Anomaly Factorization via Rational 12-Form Expansion and Trace Identities**]
+:::
+
+Type-theoretic certification of the unique cancellation of the irreducible gravitational $\operatorname{tr} R^6$ term at $n = 496$, exact $SO(32)$ and $E_8 \times E_8$ trace reductions, $I_{12} = X_4 X_8 / 768$ factorization, and descent cancellation established in **Green-Schwarz 10D Anomaly Factorization** <Ref id="17.5.2" label="§17.5.2" /> proceeds via the following verification strategy:
+
+1.  **Model:** Exact rational anomaly $12$-form polynomials in curvature traces $(r_2, r_4, r_6)$ and gauge traces $(P_2, P_4, P_6)$, $E_8$ root-moment sums, and an abstract rational algebra for descent.
+2.  **Certified Claims:** The irreducible gravitational term vanishes if and only if $n = 496$; at $n = 496$, $I_{12}$ splits into $X_4 X_8 / 768$ plus a gauge remainder; exact trace reductions for both $SO(32)$ and $E_8 \times E_8$ annihilate the gauge remainder identically; and the Green-Schwarz counterterm cancels the factorized anomaly under descent.
+3.  **Scope Boundary:** Trace reductions and $12$-form factorization are certified over exact rational polynomials; explicit $E_8$ moments are computed directly from the $240$ roots.
+
+```lean
+module
+public import QBDMathlib.Ch17.L17_4_5_OrthogonalRankEightSplitting
+@[expose] public section
+
+namespace QBDMathlib.Ch17
+
+def anomaly12 (n r₂ r₄ r₆ P₂ P₄ P₆ : ℚ) : ℚ :=
+  ((n+8)*(r₆/362880+r₂*r₄/276480+r₂^3/663552) -
+    (P₂+r₂)/2*(r₄/5760+r₂^2/4608) + (P₄+r₄)*r₂/1152 -
+    (P₆+r₆)/720)/2
+
+def greenSchwarz4 (r₂ P₂ : ℚ) : ℚ := r₂ - P₂/30
+def greenSchwarz8 (r₂ r₄ P₂ P₄ : ℚ) : ℚ :=
+  r₄ + r₂^2/4 - P₂*r₂/30 + P₄/3 - P₂^2/900
+
+def gaugeRemainder (P₂ P₄ P₆ : ℚ) : ℚ := -P₆ + P₄*P₂/48 - P₂^3/14400
+
+theorem irreducible_gravity_coefficient (n : ℚ) :
+    anomaly12 n 0 0 1 0 0 0 = 0 ↔ n = 496 := by
+  unfold anomaly12
+  constructor <;> intro h <;> linarith
+
+theorem anomaly12_expansion (n r₂ r₄ r₆ P₂ P₄ P₆ : ℚ) :
+    anomaly12 n r₂ r₄ r₆ P₂ P₄ P₆ =
+      (n-496)/725760*r₆ + ((n-496)/552960+1/768)*r₂*r₄ +
+      ((n-496)/1327104+1/3072)*r₂^3 - P₂*r₄/23040 -
+      P₂*r₂^2/18432 + P₄*r₂/2304 - P₆/1440 := by
+  unfold anomaly12
+  ring
+
+theorem factorization_with_remainder (r₂ r₄ r₆ P₂ P₄ P₆ : ℚ) :
+    anomaly12 496 r₂ r₄ r₆ P₂ P₄ P₆ =
+      greenSchwarz4 r₂ P₂ * greenSchwarz8 r₂ r₄ P₂ P₄ / 768 +
+        gaugeRemainder P₂ P₄ P₆ / 1440 := by
+  unfold anomaly12 greenSchwarz4 greenSchwarz8 gaugeRemainder
+  ring
+
+/-- Sum over the four choices of signs for an orthogonal root pair. -/
+def signedPairTrace (k : ℕ) (x y : ℚ) : ℚ :=
+  (x+y)^k + (x-y)^k + (-x+y)^k + (-x-y)^k
+
+theorem signed_pair_expansion (x y : ℚ) :
+    signedPairTrace 2 x y = 4*(x^2+y^2) ∧
+    signedPairTrace 4 x y = 4*(x^4+y^4)+24*x^2*y^2 ∧
+    signedPairTrace 6 x y = 4*(x^6+y^6)+60*(x^4*y^2+x^2*y^4) := by
+  unfold signedPairTrace
+  refine ⟨?_, ?_, ?_⟩ <;> ring
+
+theorem so32_trace_reduction (s₂ s₄ s₆ : ℚ) :
+    60*s₂ = 30*(2*s₂) ∧
+    60*s₄ + 24*((s₂^2-s₄)/2) = 24*(2*s₄)+3*(2*s₂)^2 ∧
+    60*s₆ + 60*(s₄*s₂-s₆) = 15*(2*s₂)*(2*s₄) := by
+  refine ⟨?_, ?_, ?_⟩ <;> ring
+
+/-- Integer moments before dividing doubled coordinates by two.
+These are the representative even monomials in degrees two, four and six. -/
+def doubledRootMoment (exponents : List ℕ) : ℤ :=
+  (e8Roots.map (fun v => (List.zipWith (fun x k => x^k) v exponents).prod)).sum
+
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 2000000 in
+theorem e8_trace_moments :
+    doubledRootMoment [2] = 240 ∧
+    doubledRootMoment [4] = 576 ∧ doubledRootMoment [2,2] = 192 ∧
+    doubledRootMoment [6] = 1920 ∧ doubledRootMoment [4,2] = 384 ∧
+    doubledRootMoment [2,2,2] = 128 := by decide +kernel
+
+theorem e8_trace_reduction (s₂ s₄ s₆ pairs orderedPairs triples : ℚ)
+    (hp : s₂^2 = s₄ + 2*pairs) (hc : s₂^3 = s₆ + 3*orderedPairs + 6*triples) :
+    (28+32)*s₂ = 60*s₂ ∧
+    (28+8)*s₄+(24+48)*pairs = (60*s₂)^2/100 ∧
+    (28+2)*s₆+(60+30)*orderedPairs+180*triples = (60*s₂)^3/7200 := by
+  refine ⟨by ring, ?_, ?_⟩
+  · linear_combination -36*hp
+  · linear_combination -30*hc
+
+theorem so32_gauge_remainder (p₂ p₄ : ℚ) :
+    gaugeRemainder (30*p₂) (24*p₄+3*p₂^2) (15*p₂*p₄) = 0 := by
+  unfold gaugeRemainder
+  ring
+
+theorem e8_pair_gauge_remainder (u v : ℚ) :
+    gaugeRemainder (u+v) (u^2/100+v^2/100) (u^3/7200+v^3/7200) = 0 := by
+  unfold gaugeRemainder
+  ring
+
+theorem so32_anomaly_factorization (r₂ r₄ r₆ p₂ p₄ : ℚ) :
+    anomaly12 496 r₂ r₄ r₆ (30*p₂) (24*p₄+3*p₂^2) (15*p₂*p₄) =
+      greenSchwarz4 r₂ (30*p₂)*greenSchwarz8 r₂ r₄ (30*p₂) (24*p₄+3*p₂^2)/768 := by
+  rw [factorization_with_remainder, so32_gauge_remainder, zero_div, add_zero]
+
+theorem e8_pair_anomaly_factorization (r₂ r₄ r₆ u v : ℚ) :
+    anomaly12 496 r₂ r₄ r₆ (u+v) (u^2/100+v^2/100) (u^3/7200+v^3/7200) =
+      greenSchwarz4 r₂ (u+v)*greenSchwarz8 r₂ r₄ (u+v) (u^2/100+v^2/100)/768 := by
+  rw [factorization_with_remainder, e8_pair_gauge_remainder, zero_div, add_zero]
+
+/-- With the factor 1/768 in the coupling and δB = ω, the variations cancel
+pointwise. The same equality exhibits the convention moving it into δB. -/
+theorem greenSchwarz_descent {A : Type*} [Ring A] [Algebra ℚ A] (ω X₈ : A) :
+    (1/768 : ℚ) • (ω * X₈) + ((-1/768 : ℚ) • ω) * X₈ = 0 := by
+  rw [smul_mul_assoc, ← add_smul]
+  norm_num
+
+end QBDMathlib.Ch17
+```
+
+**Verification Summary:**
+
+The Lean 4 kernel with Mathlib certifies $n = 496$ gravitational cancellation, proves exact trace reductions for both $SO(32)$ and $E_8 \times E_8$, and verifies full Green-Schwarz factorization and descent cancellation. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Green-Schwarz 10D Anomaly Factorization** <Ref id="17.5.2" label="§17.5.2" />.
+
+**In Plain English:**  
+Machine-checked Lean 4 proofs certify the formal claims verified in Section 17.5.2.2.
 
 ---
 
@@ -2668,6 +5854,271 @@ Section 17.5.3.2 formalizes the properties of the QBD calculation regarding e8 r
 
 ---
 
+### 17.5.3.3 Type-Theoretic Validation via Lean 4 Core {#17.5.3.3}
+
+:::note[**Lean 4 Encoding of Exceptional Branching Core via Adjoint Dimension Partition and Z6 Kernel Arithmetic**]
+:::
+
+Type-theoretic certification of the exact $E_8 \supset E_6 \times SU(3)$ root and adjoint dimension counts, $E_6 \supset SO(10) \times U(1)$ charge neutrality, hypercharge tracelessness, and $\mathbb{Z}_6$ kernel modular arithmetic established in **Exceptional Branching Chain** <Ref id="17.5.3" label="§17.5.3" /> proceeds via the following verification strategy:
+
+1.  **Model:** Exact natural-number and integer arithmetic for the $240$-root and $248$-dimensional adjoint decompositions, $27 = 16 + 10 + 1$ fundamental branching, scaled hypercharge list, and residue classes modulo $6$.
+2.  **Certified Claims:** The root partition $6 + 72 + 2 \cdot 3 \cdot (10 + 1 + 16) = 240$ and adjoint sum $78 + 8 + 2 \cdot 27 \cdot 3 = 248$ hold identically; $U(1)$ charges sum to $0$ on the $27$; the cleared hypercharge diagonal is traceless; and $(2 j, -3 j)$ both vanish modulo $6$ if and only if $6 \mid j$.
+3.  **Scope Boundary:** This Core module establishes the discrete branching dimensions and modulo-$6$ kernel arithmetic; explicit $E_8$ root-sector filtering and $SU(5)$ complex matrix embeddings are certified in the companion Mathlib module.
+
+```lean
+module
+public import Init
+@[expose] public section
+
+namespace QBD.Ch17
+
+theorem exceptional_root_partition : 6 + 72 + 2*3*(10+1+16) = (240 : Nat) := rfl
+
+theorem exceptional_adjoint_dimensions : 78*1 + 1*8 + 27*3 + 27*3 = (248 : Nat) := rfl
+
+theorem exceptional_fundamental_dimensions : 16+10+1 = (27 : Nat) := rfl
+
+theorem exceptional_charge_neutrality : 16*1 + 10*(-2) + 1*4 = (0 : Int) := rfl
+
+def sixHypercharge : List Int := [-2, -2, -2, 3, 3]
+
+theorem sixHypercharge_traceless : sixHypercharge.sum = 0 := rfl
+
+theorem standardModel_kernel_arithmetic (j : Int) :
+    ((3*(2*j)) % 6 = 0 ∧ (2*(-3*j)) % 6 = 0) ∧
+      ((2*j) % 6 = 0 ∧ (-3*j) % 6 = 0 ↔ j % 6 = 0) := by omega
+
+theorem standardModel_kernel_residues (j : Int) :
+    j % 6 = 0 ∨ j % 6 = 1 ∨ j % 6 = 2 ∨ j % 6 = 3 ∨ j % 6 = 4 ∨ j % 6 = 5 := by omega
+
+end QBD.Ch17
+```
+
+**Verification Summary:**
+
+The Lean 4 Core kernel verifies constructively the $240$-root and $248$-adjoint branching counts, $U(1)$ and hypercharge tracelessness, and exact modulo-$6$ kernel arithmetic for the Standard Model embedding. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Exceptional Branching Chain** <Ref id="17.5.3" label="§17.5.3" />.
+
+**In Plain English:**  
+Machine-checked Lean 4 proofs certify the formal claims verified in Section 17.5.3.3.
+
+---
+
+### 17.5.3.4 Type-Theoretic Validation via Lean 4 and Mathlib {#17.5.3.4}
+
+:::note[**Lean 4 Encoding of Exceptional Branching Chain via Disjoint E8 Root Filtering and SU(5) Standard Model Block Kernel**]
+:::
+
+Type-theoretic certification of the disjoint partition of all $240$ $E_8$ roots into $A_2$, $E_6$, and fundamental sectors, traceless hypercharge generator, and exact $\mathbb{Z}_6$ kernel of the $SU(3) \times SU(2) \times U(1) \to SU(5)$ embedding established in **Exceptional Branching Chain** <Ref id="17.5.3" label="§17.5.3" /> proceeds via the following verification strategy:
+
+1.  **Model:** Explicit $240$-element $E_8$ root list partitioned by $A_2$ projection, $5 \times 5$ rational hypercharge matrix, and block-diagonal special unitary $5 \times 5$ complex matrices parametrized by $SU(3) \times SU(2) \times U(1)$.
+2.  **Certified Claims:** Filtering the $240$ $E_8$ roots yields exactly $6$ $A_2$ roots, $72$ $E_6$ roots, and disjoint fundamental sectors of exact multiplicities; the hypercharge matrix is traceless; the Standard Model block map lands in $SU(5)$; and its kernel is parametrized injectively by the $6$-th roots of unity in $\mathbb{C}$.
+3.  **Scope Boundary:** Root-sector partitioning is verified exhaustively over the $240$ $E_8$ roots; the Standard Model group quotient is certified at the exact complex $SU(5)$ matrix level.
+
+```lean
+module
+public import QBDMathlib.Ch17.L17_4_5_OrthogonalRankEightSplitting
+public import Mathlib.LinearAlgebra.UnitaryGroup
+public import Mathlib.RingTheory.RootsOfUnity.Complex
+public import Mathlib.GroupTheory.SpecificGroups.Cyclic
+public import Mathlib.Algebra.Group.Submonoid.Operations
+@[expose] public section
+
+open Matrix Complex
+open scoped ComplexConjugate
+
+namespace QBDMathlib.Ch17
+
+/- Doubled coordinates multiply the first-three A₂ projection by three. -/
+def a2Projection (r : List ℤ) : List ℤ :=
+  let s := (r.take 3).sum
+  (r.take 3).map (fun x => 3*x-s)
+
+def a2Root (r : List ℤ) : Bool :=
+  (r.drop 3).all (· == 0) && (r.take 3).sum == 0
+
+def e6Root (r : List ℤ) : Bool := r[0]! == r[1]! && r[1]! == r[2]!
+
+def positiveFundamentalWeights : List (List ℤ) := [[4,-2,-2],[-2,4,-2],[-2,-2,4]]
+
+def branchingSector (w : List ℤ) : List (List ℤ) :=
+  e8Roots.filter (fun r => a2Projection r == w)
+
+def branchingCharge (r : List ℤ) : ℤ := -(r.take 3).sum
+
+theorem root_subsystems_count :
+    (e8Roots.filter a2Root).length = 6 ∧
+    (e8Roots.filter e6Root).length = 72 := by decide +kernel
+
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 2000000 in
+theorem exceptional_root_sectors :
+    e8Roots.all (fun r => a2Root r || e6Root r ||
+      positiveFundamentalWeights.contains (a2Projection r) ||
+      positiveFundamentalWeights.contains ((a2Projection r).map Neg.neg)) = true ∧
+    positiveFundamentalWeights.all (fun w =>
+      (branchingSector w).length == 27 &&
+      ((branchingSector w).filter (fun r => branchingCharge r == -2)).length == 10 &&
+      ((branchingSector w).filter (fun r => branchingCharge r == 4)).length == 1 &&
+      ((branchingSector w).filter (fun r => branchingCharge r == 1)).length == 16 &&
+      (branchingSector (w.map Neg.neg)).length == 27) = true := by
+  decide +kernel
+
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 2000000 in
+theorem exceptional_root_sectors_disjoint :
+    e8Roots.all (fun r =>
+      (if a2Root r then 1 else 0) + (if e6Root r then 1 else 0) +
+      positiveFundamentalWeights.count (a2Projection r) +
+      positiveFundamentalWeights.count ((a2Projection r).map Neg.neg) == 1) = true := by
+  decide +kernel
+
+theorem e6_root_transitions :
+    let q : List ℤ := [1,1,1,1,1,1,1,1]
+    let singlet : List ℤ := [0,-2,-2,0,0,0,0,0]
+    let vector : List ℤ := [2,0,0,2,0,0,0,0]
+    q ∈ e8Roots ∧ e6Root q = true ∧
+    singlet ∈ branchingSector [4,-2,-2] ∧ vector ∈ branchingSector [4,-2,-2] ∧
+    List.zipWith (· + ·) singlet q ∈ branchingSector [4,-2,-2] ∧
+    List.zipWith (· - ·) vector q ∈ branchingSector [4,-2,-2] := by decide +kernel
+
+theorem branching_multiplicities :
+    (72+6)*1 + 1*(6+2) + (16+10+1)*3 + (16+10+1)*3 = (248 : ℕ) ∧
+    (16*1 + 10*(-2) + 1*4 : ℤ) = 0 :=
+  ⟨by decide, QBD.Ch17.exceptional_charge_neutrality⟩
+
+def hypercharge : Matrix (Fin 5) (Fin 5) ℚ := diagonal ![-1/3,-1/3,-1/3,1/2,1/2]
+
+theorem hypercharge_trace : hypercharge.trace = 0 := by
+  norm_num [hypercharge, Matrix.trace, Fin.sum_univ_succ]
+
+theorem hypercharge_cleared :
+    (6 : ℚ) • hypercharge = diagonal ![-2,-2,-2,3,3] := by
+  ext i j
+  fin_cases i <;> fin_cases j <;> norm_num [hypercharge]
+
+noncomputable def standardModelBlock (A : Matrix (Fin 3) (Fin 3) ℂ)
+    (B : Matrix (Fin 2) (Fin 2) ℂ) (z : ℂ) : Matrix (Fin 3 ⊕ Fin 2) (Fin 3 ⊕ Fin 2) ℂ :=
+  fromBlocks ((z^2)⁻¹ • A) 0 0 (z^3 • B)
+
+theorem standardModelBlock_det (A : Matrix (Fin 3) (Fin 3) ℂ)
+    (B : Matrix (Fin 2) (Fin 2) ℂ) (z : ℂ) (hz : z ≠ 0)
+    (hA : A.det = 1) (hB : B.det = 1) : (standardModelBlock A B z).det = 1 := by
+  rw [standardModelBlock, det_fromBlocks_zero₂₁, det_smul, det_smul, hA, hB]
+  norm_num
+  rw [← pow_mul, ← pow_mul]
+  exact inv_mul_cancel₀ (pow_ne_zero _ hz)
+
+theorem standardModelBlock_special_unitary (A : Matrix (Fin 3) (Fin 3) ℂ)
+    (B : Matrix (Fin 2) (Fin 2) ℂ) (z : ℂ) (hz : z * conj z = 1)
+    (hA : A ∈ specialUnitaryGroup _ ℂ) (hB : B ∈ specialUnitaryGroup _ ℂ) :
+    standardModelBlock A B z ∈ specialUnitaryGroup _ ℂ := by
+  have hz₀ : z ≠ 0 := by rintro rfl; simp at hz
+  obtain ⟨hAU, hAD⟩ := mem_specialUnitaryGroup_iff.mp hA
+  obtain ⟨hBU, hBD⟩ := mem_specialUnitaryGroup_iff.mp hB
+  have hscale {ι : Type} [Fintype ι] [DecidableEq ι]
+      (X : Matrix ι ι ℂ) (c : ℂ) (hc : c * conj c = 1)
+      (hX : X ∈ unitaryGroup ι ℂ) : (c • X) * star (c • X) = 1 := by
+    rw [star_smul, smul_mul_assoc, mul_smul_comm, smul_smul]
+    change (c * conj c) • (X * star X) = _
+    rw [hc, one_smul, mem_unitaryGroup_iff.mp hX]
+  have h₂ : (z^2)⁻¹ * conj ((z^2)⁻¹) = 1 := by
+    rw [map_inv₀, map_pow, ← mul_inv, ← mul_pow, hz, one_pow, inv_one]
+  have h₃ : z^3 * conj (z^3) = 1 := by rw [map_pow, ← mul_pow, hz, one_pow]
+  refine ⟨?_, standardModelBlock_det A B z hz₀ hAD hBD⟩
+  change standardModelBlock A B z ∈ unitaryGroup (Fin 3 ⊕ Fin 2) ℂ
+  rw [mem_unitaryGroup_iff, standardModelBlock, star_eq_conjTranspose,
+    fromBlocks_conjTranspose, conjTranspose_zero, conjTranspose_zero, fromBlocks_multiply]
+  simp only [Matrix.mul_zero, Matrix.zero_mul, add_zero, zero_add, ← star_eq_conjTranspose]
+  exact (congrArg₂ (fun X Y => fromBlocks X 0 0 Y)
+    (hscale A _ h₂ hAU) (hscale B _ h₃ hBU)).trans fromBlocks_one
+
+theorem standardModelBlock_kernel (A : Matrix (Fin 3) (Fin 3) ℂ)
+    (B : Matrix (Fin 2) (Fin 2) ℂ) (z : ℂ) (hz : z ≠ 0)
+    (hA : A.det = 1) :
+    standardModelBlock A B z = 1 ↔
+      A = z^2 • 1 ∧ B = (z^3)⁻¹ • 1 ∧ z^6 = 1 := by
+  have hz₂ := pow_ne_zero 2 hz
+  have hz₃ := pow_ne_zero 3 hz
+  constructor
+  · intro h
+    rw [standardModelBlock, ← fromBlocks_one] at h
+    have ha := congrArg toBlocks₁₁ h
+    have hb := congrArg toBlocks₂₂ h
+    change (z^2)⁻¹ • A = 1 at ha
+    change z^3 • B = 1 at hb
+    have ha' : A = z^2 • 1 := by
+      rw [← ha, smul_smul, mul_inv_cancel₀ hz₂, one_smul]
+    have hb' : B = (z^3)⁻¹ • 1 := by
+      rw [← hb, smul_smul, inv_mul_cancel₀ hz₃, one_smul]
+    refine ⟨ha', hb', ?_⟩
+    rw [ha', det_smul, det_one, mul_one] at hA
+    simpa [← pow_mul] using hA
+  · rintro ⟨rfl, rfl, _⟩
+    rw [standardModelBlock, smul_smul, smul_smul,
+      inv_mul_cancel₀ hz₂, mul_inv_cancel₀ hz₃, one_smul, one_smul, fromBlocks_one]
+
+theorem standardModel_six_phases : Nat.card (rootsOfUnity 6 ℂ) = 6 :=
+  Complex.card_rootsOfUnity 6
+
+theorem standardModel_primitive_phase :
+    IsPrimitiveRoot (exp (2*Real.pi*I/6)) 6 := Complex.isPrimitiveRoot_exp 6 (by decide)
+
+abbrev StandardModelTriple :=
+  Matrix (Fin 3) (Fin 3) ℂ × Matrix (Fin 2) (Fin 2) ℂ × ℂˣ
+
+noncomputable def standardModelKernelParam : rootsOfUnity 6 ℂ →* StandardModelTriple where
+  toFun z :=
+    let t := ((z : ℂˣ) : ℂ)
+    (t^2 • 1, (t^3)⁻¹ • 1, z)
+  map_one' := by simp
+  map_mul' z w := by
+    apply Prod.ext
+    · change (((z : ℂˣ) : ℂ) * ((w : ℂˣ) : ℂ))^2 • (1 : Matrix (Fin 3) (Fin 3) ℂ) =
+        (((z : ℂˣ) : ℂ)^2 • 1) * (((w : ℂˣ) : ℂ)^2 • 1)
+      rw [mul_pow, smul_mul_assoc, mul_smul_comm, smul_smul, one_mul]
+    · apply Prod.ext
+      · change ((((z : ℂˣ) : ℂ) * ((w : ℂˣ) : ℂ))^3)⁻¹ • (1 : Matrix (Fin 2) (Fin 2) ℂ) =
+          ((((z : ℂˣ) : ℂ)^3)⁻¹ • 1) * ((((w : ℂˣ) : ℂ)^3)⁻¹ • 1)
+        rw [mul_pow, mul_inv, smul_mul_assoc, mul_smul_comm, smul_smul, one_mul]
+      · rfl
+
+theorem standardModelKernelParam_injective : Function.Injective standardModelKernelParam := by
+  intro z w h
+  exact Subtype.ext (congrArg (fun x : StandardModelTriple => x.2.2) h)
+
+/-- The image is the full kernel among determinant-one blocks. -/
+theorem standardModelKernelParam_range (x : StandardModelTriple) (hA : x.1.det = 1) :
+    x ∈ MonoidHom.mrange standardModelKernelParam ↔ standardModelBlock x.1 x.2.1 (x.2.2 : ℂ) = 1 := by
+  have hz : (x.2.2 : ℂ) ≠ 0 := Units.ne_zero _
+  rw [standardModelBlock_kernel _ _ _ hz hA]
+  constructor
+  · rintro ⟨z, rfl⟩
+    exact ⟨rfl, rfl, (mem_rootsOfUnity' 6 _).mp z.property⟩
+  · rintro ⟨ha, hb, hz6⟩
+    exact ⟨⟨x.2.2, (mem_rootsOfUnity' 6 _).mpr hz6⟩,
+      Prod.ext ha.symm (Prod.ext hb.symm rfl)⟩
+
+noncomputable def standardModelKernelEquiv :
+    Multiplicative (ZMod 6) ≃* MonoidHom.mrange standardModelKernelParam :=
+  by
+    have he := zmodCyclicMulEquiv (rootsOfUnity.isCyclic ℂ 6)
+    rw [standardModel_six_phases] at he
+    exact he.trans (MulEquiv.ofBijective standardModelKernelParam.mrangeRestrict
+      ⟨fun _ _ h => standardModelKernelParam_injective (congrArg Subtype.val h),
+        standardModelKernelParam.mrangeRestrict_surjective⟩)
+
+end QBDMathlib.Ch17
+```
+
+**Verification Summary:**
+
+The Lean 4 kernel with Mathlib certifies the disjoint $240$-root $E_8 \supset E_6 \times SU(3)$ partition, hypercharge tracelessness, special-unitarity of the $SU(5)$ block embedding, and its exact $\mathbb{Z}_6$ kernel. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Exceptional Branching Chain** <Ref id="17.5.3" label="§17.5.3" />.
+
+**In Plain English:**  
+Machine-checked Lean 4 proofs certify the formal claims verified in Section 17.5.3.4.
+
+---
+
 ### 17.5.4 Lemma: Discrete Wilson-Line Symmetry Breaking {#17.5.4}
 
 :::info[**Residual Gauge Symmetry as the Centralizer of the Wilson-Line Holonomy**]
@@ -2752,6 +6203,132 @@ Section 17.5.4.1 formalizes the properties of the QBD proof regarding discrete w
 
 ---
 
+### 17.5.4.2 Type-Theoretic Validation via Lean 4 and Mathlib {#17.5.4.2}
+
+:::note[**Lean 4 Encoding of Discrete Wilson-Line Symmetry Breaking via Torsion Holonomy and SU(3) Block Centralizer**]
+:::
+
+Type-theoretic certification of the cyclic torsion holonomy periodicity, finite $m^r$ torus torsion count, exact $SU(3)$ centralizer characterization of a $\mathbb{Z}_2$ Wilson line, and generator-set centralizer reduction established in **Discrete Wilson-Line Symmetry Breaking** <Ref id="17.5.4" label="§17.5.4" /> proceeds via the following verification strategy:
+
+1.  **Model:** Group homomorphisms $\rho : G \to H$ on torsion elements, $r$-fold families of $m$-th roots of unity, and the diagonal order-$2$ matrix $W \in SU(3)$ acting on $3 \times 3$ complex block matrices.
+2.  **Certified Claims:** Torsion relations $g^m = 1$ propagate to $\rho(g)^m = 1$ with $m$-periodic powers; there are exactly $m^r$ order-$m$ holonomies on an $r$-generator torus; $W \in SU(3)$ has exact order $2$ and commutes with $U$ if and only if $U$ is $2 \oplus 1$ block-diagonal with $A \in U(2)$, $d \in U(1)$, and $\det(A)\det(d) = 1$; and centralizing a homomorphism image is equivalent to commuting with the images of a generating set.
+3.  **Scope Boundary:** The explicit block centralizer is certified for the order-$2$ diagonal Wilson line in $SU(3)$; generator centralizer reduction holds for arbitrary groups.
+
+```lean
+module
+public import QBDMathlib.Ch17.L17_5_3_ExceptionalBranchingChain
+public import Mathlib.GroupTheory.Subgroup.Centralizer
+@[expose] public section
+
+open Complex Matrix
+
+namespace QBDMathlib.Ch17
+
+theorem cyclic_holonomy {G H : Type*} [Group G] [Group H]
+    (ρ : G →* H) (g : G) (m : ℕ) (hg : g^m = 1) :
+    ρ g ^ m = 1 := by rw [← map_pow, hg, map_one]
+
+theorem cyclic_holonomy_word {G : Type*} [Group G] (W : G) (m : ℕ) (hW : W^m = 1)
+    (j k : ℤ) : W^(j + k*m) = W^j := by
+  rw [zpow_add, mul_comm k, zpow_mul]
+  simp [hW]
+
+theorem torus_torsion_card (m r : ℕ) [NeZero m] :
+    Nat.card (Fin r → rootsOfUnity m ℂ) = m^r := by
+  rw [Nat.card_pi]
+  rw [Finset.prod_const, Finset.card_univ, Fintype.card_fin, Complex.card_rootsOfUnity]
+
+def wilsonW : Matrix (Fin 2 ⊕ Fin 1) (Fin 2 ⊕ Fin 1) ℂ :=
+  diagonal (Sum.elim (fun _ => -1) (fun _ => 1))
+
+theorem wilsonW_special_unitary : wilsonW ∈ specialUnitaryGroup (Fin 2 ⊕ Fin 1) ℂ := by
+  rw [mem_specialUnitaryGroup_iff, mem_unitaryGroup_iff]
+  constructor
+  · simp only [wilsonW, star_eq_conjTranspose, diagonal_conjTranspose, diagonal_mul_diagonal]
+    rw [← diagonal_one]
+    congr 1
+    funext i
+    cases i <;> simp
+  · simp [wilsonW, det_diagonal, Fintype.prod_sum_type]
+
+theorem wilsonW_power (m : ℕ) :
+    wilsonW ^ m = 1 ↔ Even m := by
+  rw [wilsonW, diagonal_pow]
+  constructor
+  · intro h
+    have hh := congrFun (congrFun h (Sum.inl (0 : Fin 2))) (Sum.inl (0 : Fin 2))
+    exact (neg_one_pow_eq_one_iff_even (by norm_num : (-1 : ℂ) ≠ 1)).mp (by simpa using hh)
+  · intro hm
+    ext i j
+    cases i <;> cases j <;> simp [Matrix.one_apply, diagonal_apply, hm.neg_one_pow]
+
+def wilsonBlock (A : Matrix (Fin 2) (Fin 2) ℂ) (d : Matrix (Fin 1) (Fin 1) ℂ) :
+    Matrix (Fin 2 ⊕ Fin 1) (Fin 2 ⊕ Fin 1) ℂ := fromBlocks A 0 0 d
+
+theorem wilson_commutes_iff_blocks (U : Matrix (Fin 2 ⊕ Fin 1) (Fin 2 ⊕ Fin 1) ℂ) :
+    Commute wilsonW U ↔ ∃ A d, U = wilsonBlock A d := by
+  constructor
+  · intro h
+    refine ⟨U.toBlocks₁₁, U.toBlocks₂₂, ?_⟩
+    ext i j
+    have he := congrFun (congrFun h.eq i) j
+    rw [wilsonW, diagonal_mul, mul_diagonal] at he
+    cases i <;> cases j <;> simp [wilsonBlock, toBlocks₁₁, toBlocks₂₂] at he ⊢
+    · linear_combination -he / 2
+    · linear_combination he / 2
+  · rintro ⟨A, d, rfl⟩
+    change wilsonW * wilsonBlock A d = wilsonBlock A d * wilsonW
+    ext i j
+    rw [wilsonW, diagonal_mul, mul_diagonal]
+    cases i <;> cases j <;> simp [wilsonBlock]
+
+theorem wilson_block_unitary_determinant
+    (A : Matrix (Fin 2) (Fin 2) ℂ) (d : Matrix (Fin 1) (Fin 1) ℂ) :
+    wilsonBlock A d ∈ specialUnitaryGroup (Fin 2 ⊕ Fin 1) ℂ ↔
+      A ∈ unitaryGroup (Fin 2) ℂ ∧ d ∈ unitaryGroup (Fin 1) ℂ ∧ A.det * d.det = 1 := by
+  rw [mem_specialUnitaryGroup_iff, mem_unitaryGroup_iff, mem_unitaryGroup_iff,
+    mem_unitaryGroup_iff, wilsonBlock, det_fromBlocks_zero₂₁]
+  simp only [star_eq_conjTranspose, fromBlocks_conjTranspose, conjTranspose_zero,
+    fromBlocks_multiply, Matrix.mul_zero, Matrix.zero_mul, add_zero, zero_add]
+  rw [← fromBlocks_one]
+  constructor
+  · rintro ⟨h, hd⟩
+    exact ⟨congrArg toBlocks₁₁ h, congrArg toBlocks₂₂ h, hd⟩
+  · rintro ⟨hA, hd, hdet⟩
+    rw [hA, hd]
+    exact ⟨rfl, hdet⟩
+
+theorem centralizer_of_generators {G H : Type*} [Group G] [Group H]
+    (ρ : G →* H) (S : Set G) (hS : Subgroup.closure S = ⊤) (u : H) :
+    u ∈ Subgroup.centralizer (Set.range ρ) ↔ ∀ g ∈ S, Commute (ρ g) u := by
+  constructor
+  · intro h g _
+    exact (Subgroup.mem_centralizer_iff.mp h) _ ⟨g, rfl⟩
+  · intro h
+    rw [Subgroup.mem_centralizer_iff]
+    rintro _ ⟨g, rfl⟩
+    have hp : Subgroup.closure S ≤ (Subgroup.centralizer {u}).comap ρ := by
+      apply (Subgroup.closure_le _).mpr
+      intro x hx
+      exact Subgroup.mem_centralizer_iff.mpr (by
+        intro y hy
+        rw [Set.mem_singleton_iff.mp hy]
+        exact (h x hx).eq.symm)
+    exact ((Subgroup.mem_centralizer_iff.mp (hp (by simp [hS] : g ∈ Subgroup.closure S))) u
+      (Set.mem_singleton u)).symm
+
+end QBDMathlib.Ch17
+```
+
+**Verification Summary:**
+
+The Lean 4 kernel with Mathlib verifies cyclic torsion holonomy, the $m^r$ torus holonomy count, exact $S(U(2) \times U(1))$ block-centralizer breaking in $SU(3)$, and generator-level centralizer reduction. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Discrete Wilson-Line Symmetry Breaking** <Ref id="17.5.4" label="§17.5.4" />.
+
+**In Plain English:**  
+Machine-checked Lean 4 proofs certify the formal claims verified in Section 17.5.4.2.
+
+---
+
 ### 17.5.5 Proof: Heterotic Anomalies & Gauge Embedding {#17.5.5}
 
 :::tip[**Anomaly and Gauge Conclusions through Descent, Branching, and Holonomy**]
@@ -2790,3 +6367,64 @@ Q.E.D.
 Section 17.5.5 formalizes the properties of the QBD proof regarding heterotic anomalies & gauge embedding.
 
 ---
+
+### 17.5.5.1 Type-Theoretic Validation via Lean 4 and Mathlib {#17.5.5.1}
+
+:::note[**Lean 4 Encoding of Heterotic Anomalies & Gauge Embedding via Unified Factorization, SU(5) Embedding, and Wilson-Line Centralizer**]
+:::
+
+Type-theoretic certification of the simultaneous certification of $E_8 \times E_8$ Green-Schwarz anomaly factorization and descent, $SU(5)$ Standard Model block embedding, and $S(U(2) \times U(1))$ Wilson-line residual gauge symmetry established in **Heterotic Anomalies & Gauge Embedding** <Ref id="17.5.1" label="§17.5.1" /> proceeds via the following verification strategy:
+
+1.  **Model:** The combined rational $E_8 \times E_8$ $12$-form anomaly polynomial, complex $SU(5)$ Standard Model block matrices, and $SU(3)$ $\mathbb{Z}_2$ Wilson-line centralizer.
+2.  **Certified Claims:** At $n = 496$, the $E_8 \times E_8$ anomaly polynomial factorizes identically into $X_4 X_8 / 768$ with vanishing descent sum while the Standard Model block map lands in $SU(5)$; and the residual gauge group commuting with the order-$2$ Wilson line in $SU(3)$ is characterized identically by $2 \oplus 1$ special unitary blocks.
+3.  **Scope Boundary:** The unified theorem assembles the verified anomaly-factorization, group-embedding, and Wilson-line centralizer results into a single closed certificate.
+
+```lean
+module
+public import QBDMathlib.Ch17.L17_5_2_GreenSchwarzFactorization
+public import QBDMathlib.Ch17.L17_5_4_DiscreteWilsonLineBreaking
+@[expose] public section
+
+open Matrix
+open scoped ComplexConjugate
+
+namespace QBDMathlib.Ch17
+
+/-- Anomaly factorization, cancellation of the descended variation, and the
+block embedding and global kernel for the indicated heterotic branch. -/
+theorem heterotic_anomalies_and_embedding (r₂ r₄ r₆ u v ω : ℚ)
+    (A : Matrix (Fin 3) (Fin 3) ℂ) (B : Matrix (Fin 2) (Fin 2) ℂ)
+    (z : ℂ) (hz : z * conj z = 1)
+    (hA : A ∈ specialUnitaryGroup _ ℂ) (hB : B ∈ specialUnitaryGroup _ ℂ) :
+    anomaly12 496 r₂ r₄ r₆ (u+v) (u^2/100+v^2/100) (u^3/7200+v^3/7200) =
+      greenSchwarz4 r₂ (u+v)*greenSchwarz8 r₂ r₄ (u+v) (u^2/100+v^2/100)/768 ∧
+    (1/768 : ℚ) • (ω * greenSchwarz8 r₂ r₄ (u+v) (u^2/100+v^2/100)) +
+      ((-1/768 : ℚ) • ω) * greenSchwarz8 r₂ r₄ (u+v) (u^2/100+v^2/100) = 0 ∧
+    standardModelBlock A B z ∈ specialUnitaryGroup _ ℂ ∧
+    (standardModelBlock A B z = 1 ↔ A = z^2 • 1 ∧ B = (z^3)⁻¹ • 1 ∧ z^6 = 1) := by
+  have hz₀ : z ≠ 0 := by rintro rfl; simp at hz
+  exact ⟨e8_pair_anomaly_factorization r₂ r₄ r₆ u v, greenSchwarz_descent _ _,
+    standardModelBlock_special_unitary A B z hz hA hB,
+    standardModelBlock_kernel A B z hz₀ (mem_specialUnitaryGroup_iff.mp hA).2⟩
+
+theorem wilson_residual_special_unitary (U : Matrix (Fin 2 ⊕ Fin 1) (Fin 2 ⊕ Fin 1) ℂ) :
+    (U ∈ specialUnitaryGroup _ ℂ ∧ Commute wilsonW U) ↔
+      ∃ A d, U = wilsonBlock A d ∧ A ∈ unitaryGroup (Fin 2) ℂ ∧
+        d ∈ unitaryGroup (Fin 1) ℂ ∧ A.det * d.det = 1 := by
+  constructor
+  · rintro ⟨hU, hC⟩
+    obtain ⟨A, d, rfl⟩ := (wilson_commutes_iff_blocks U).mp hC
+    exact ⟨A, d, rfl, (wilson_block_unitary_determinant A d).mp hU⟩
+  · rintro ⟨A, d, rfl, h⟩
+    exact ⟨(wilson_block_unitary_determinant A d).mpr h,
+      (wilson_commutes_iff_blocks _).mpr ⟨A, d, rfl⟩⟩
+
+end QBDMathlib.Ch17
+```
+
+**Verification Summary:**
+
+The Lean 4 kernel with Mathlib unites $E_8 \times E_8$ Green-Schwarz anomaly cancellation, $SU(5)$ Standard Model block embedding, and $\mathbb{Z}_2$ Wilson-line centralizer breaking into a single machine-checked certificate. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Heterotic Anomalies & Gauge Embedding** <Ref id="17.5.1" label="§17.5.1" />.
+
+**In Plain English:**  
+Machine-checked Lean 4 proofs certify the formal claims verified in Section 17.5.5.1.

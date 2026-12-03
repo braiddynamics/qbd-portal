@@ -22,5 +22,6 @@ import QBDMathlib.Ch13
 import QBDMathlib.Ch14
 import QBDMathlib.Ch15
 import QBDMathlib.Ch16
+import QBDMathlib.Ch17
 
 #print axioms QBDMathlib.Ch01.no_infinite_real_supertask
