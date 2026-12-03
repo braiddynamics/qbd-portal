@@ -8,5 +8,5 @@ N (Nodes)    | Mean Divergence (Error)   | Max Divergence
 500          | 2.0400e-17                | 1.7764e-15
 -----------------------------------------------------------------
 RESULT: Divergence vanishes to machine precision.
-        Geometric conservation is mathematically exact given G ~ T.
+        Cycle-current cancellation is exact for this skew proxy.
 =================================================================

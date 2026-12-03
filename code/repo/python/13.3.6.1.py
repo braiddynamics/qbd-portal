@@ -31,7 +31,7 @@ def verify_bianchi_identity():
                 cycle = nx.find_cycle(G, source=np.random.choice(range(N)))
                 flow_mag = np.random.normal(0, 1)
                 
-                # Finite skew 1-form cycle circulation test (§13.2.8 item 2),
+                # Finite skew 1-form cycle circulation test (§13.2.6.2),
                 # distinct from symmetric transport curvature G_ba = G_ab (§13.2.1).
                 for u, v in cycle:
                     T_matrix[u, v] += flow_mag
@@ -56,7 +56,7 @@ def verify_bianchi_identity():
 
     print("-" * 65)
     print("RESULT: Divergence vanishes to machine precision.")
-    print("        Geometric conservation is mathematically exact given G ~ T.")
+    print("        Cycle-current cancellation is exact for this skew proxy.")
     print("=================================================================")
 
 if __name__ == "__main__":

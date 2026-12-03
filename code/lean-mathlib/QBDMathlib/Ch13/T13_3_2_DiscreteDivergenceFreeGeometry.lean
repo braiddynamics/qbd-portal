@@ -14,13 +14,35 @@ namespace QBDMathlib.Ch13
 open QBD.Ch11 QBD.Ch13 QBDMathlib.Ch11 Filter MeasureTheory
 open scoped Topology
 
-/-- Causal automorphisms preserve both branches of the discrete Einstein tensor. -/
+/-- Causal automorphisms preserve all three branches of the discrete Einstein tensor. -/
 theorem einsteinTensor_invariant {V : Type} [Fintype V] {G : CausalGraph V}
     (φ : CausalAutomorphism G) (a b : V) :
     einsteinTensor G (φ.toFun a) (φ.toFun b) = einsteinTensor G a b := by
-  by_cases edge : G.edge a b
-  · simp only [einsteinTensor, ite_eq_left edge, ite_eq_left ((φ.edge_iff a b).mpr edge), curvature_invariant φ]
-  · simp only [einsteinTensor, ite_eq_right edge, ite_eq_right (fun h => edge ((φ.edge_iff a b).mp h)), W1_invariant φ]
+  classical
+  by_cases hab : a = b
+  · subst b
+    simp only [einsteinTensor]
+    apply congrArg ((1 / 2 : ℝ) * ·)
+    symm
+    refine Finset.sum_nbij' φ.toFun φ.invFun ?_ ?_ ?_ ?_ ?_
+    · intro c
+      simpa only [Finset.mem_filter, Finset.mem_univ, true_and] using (φ.undirAdj_iff a c).mpr
+    · intro c
+      simpa only [Finset.mem_filter, Finset.mem_univ, true_and, CausalAutomorphism.symm, φ.left_inv]
+        using (φ.symm.undirAdj_iff (φ.toFun a) c).mpr
+    · intro c _
+      exact φ.left_inv c
+    · intro c _
+      exact φ.right_inv c
+    · intro c _
+      exact (curvature_invariant φ a c).symm
+  · have hφ : φ.toFun a ≠ φ.toFun b := fun h =>
+      hab ((φ.left_inv a).symm.trans ((congrArg φ.invFun h).trans (φ.left_inv b)))
+    by_cases edge : G.edge a b
+    · simp only [einsteinTensor, ite_eq_right hab, ite_eq_right hφ,
+        ite_eq_left edge, ite_eq_left ((φ.edge_iff a b).mpr edge), curvature_invariant φ]
+    · simp only [einsteinTensor, ite_eq_right hab, ite_eq_right hφ,
+        ite_eq_right edge, ite_eq_right (fun h => edge ((φ.edge_iff a b).mp h)), W1_invariant φ]
 
 /-- Relabeling bijects the one-hop neighborhoods and preserves each tensor entry. -/
 theorem einsteinDivergence_invariant {V : Type} [Fintype V] {G : CausalGraph V}

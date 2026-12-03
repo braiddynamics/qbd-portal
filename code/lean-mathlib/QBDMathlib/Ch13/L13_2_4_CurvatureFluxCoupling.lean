@@ -50,11 +50,11 @@ theorem skewCurrent_swap (tick : SlotTick V Ω) (a b : V) :
 
 variable [Fintype V]
 
-theorem einsteinTensor_eq_half_transport_deficit (G : CausalGraph V) (a b : V) :
+theorem einsteinTensor_eq_half_transport_deficit (G : CausalGraph V) (a b : V) (hne : a ≠ b) :
     einsteinTensor G a b =
       (1 / 2) * (1 - W1 (graphCost G) (causalDistribution G a) (causalDistribution G b)) := by
   classical
-  unfold einsteinTensor
+  simp only [einsteinTensor, ite_eq_right hne]
   split
   · rename_i hab
     have hd : graphCost G a b = 1 := by
@@ -64,10 +64,14 @@ theorem einsteinTensor_eq_half_transport_deficit (G : CausalGraph V) (a b : V) :
 
 theorem einsteinTensor_symm (G : CausalGraph V) (a b : V) :
     einsteinTensor G b a = einsteinTensor G a b := by
+  by_cases hab : a = b
+  · subst b
+    rfl
   have hd (u v : V) : graphCost G u v = graphCost G v u := by
     simp only [graphCost, G.distance_symm u v]
-  simp only [einsteinTensor_eq_half_transport_deficit]
-  rw [W1_symm (causalDistribution G b) (causalDistribution G a) (graphCost G)
+  rw [einsteinTensor_eq_half_transport_deficit G b a (fun h => hab h.symm),
+    einsteinTensor_eq_half_transport_deficit G a b hab,
+    W1_symm (causalDistribution G b) (causalDistribution G a) (graphCost G)
     (fun _ _ => Nat.cast_nonneg _) hd]
 
 /-- The constitutive comparison identifies the geometric and source responses

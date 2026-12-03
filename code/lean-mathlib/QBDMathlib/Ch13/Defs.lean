@@ -41,11 +41,15 @@ def totalDegree (occupied : Ω → V → V → Bool) (ω : Ω) (a : V) : ℝ :=
   ∑ b, (indicator (occupied ω a b) + indicator (occupied ω b a))
 
 open Classical in
-/-- The reverse orientation of a realized link has the same ground distance one.
-The vacuum formula also defines the extension to the remaining pairs. -/
+/-- Use the neighborhood trace on the diagonal and the vacuum extension on absent off-diagonal edges. -/
 noncomputable def einsteinTensor (G : CausalGraph V) (a b : V) : ℝ :=
-  (1 / 2) * if G.edge a b then curvature (graphCost G) (causalDistribution G) a b
-    else 1 - W1 (graphCost G) (causalDistribution G a) (causalDistribution G b)
+  if a = b then
+    (1 / 2) * ∑ c ∈ Finset.univ.filter (G.undirAdj a),
+      curvature (graphCost G) (causalDistribution G) a c
+  else if G.edge a b then
+    (1 / 2) * curvature (graphCost G) (causalDistribution G) a b
+  else
+    (1 / 2) * (1 - W1 (graphCost G) (causalDistribution G a) (causalDistribution G b))
 
 open Classical in
 /-- §13.3.1. Sum the Einstein tensor over the undirected one-hop neighborhood. -/

@@ -930,17 +930,23 @@ Section 13.1.6.2 formalizes the properties of the QBD type-theoretic regarding v
 
 The **Discrete Einstein Tensor**, denoted $\mathcal{G}_{ab}$, is defined as the scalar geometric invariant quantifying the local curvature response of the manifold for every ordered pair of vertices $(a,b)$ within the causal graph $G_t = (V_t, E_t, H_t)$. The tensor is constituted by the following structural components:
 1.  **Curvature Mapping:** For any realized directed edge $(a,b) \in E_t$, the tensor adopts the value $\mathcal{G}_{ab} = \frac{1}{2} K(a,b)$, where $K(a,b)$ denotes the Causal Ollivier-Ricci curvature derived from the Wasserstein transport distance between the lazy causal measures $\mu_a$ and $\mu_b$ **Lazy Causal Measure** <Ref id="11.2.1" label="§11.2.1" />.
-2.  **Trace Normalization:** The prefactor of $\frac{1}{2}$ aligns the discrete scalar with the trace-reversed formulation of the continuum Einstein tensor, ensuring that the contraction of the tensor over the local neighborhood recovers the discrete scalar curvature density $R_{\text{disc}}(a) = 2 \mathcal{G}_{aa} = \sum_{b \in N(a)} K(a,b)$.
-3.  **Vacuum Extension:** The domain of the tensor extends to the set of potential edges $(a,b) \notin E_t$ satisfying the undirected distance constraint $\bar{d}(a,b) > 2$ **Undirected Shortest-Path Metric** <Ref id="11.1.2" label="§11.1.2" /> through the assignment $\mathcal{G}_{ab} = \frac{1}{2}(1 - W_1(\mu_a, \mu_b))$, which quantifies the geometric potential of the acausal vacuum.
+2.  **Trace Normalization:** For the undirected one-hop neighborhood $N(a)$, the diagonal entry is $\mathcal{G}_{aa} = \frac{1}{2}\sum_{b \in N(a)} K(a,b)$, so $R_{\mathrm{disc}}(a) = 2\mathcal{G}_{aa}$. In this sum, curvature uses the unit ground distance in either orientation of a realized link.
+3.  **Vacuum Extension:** For distinct vertices with $(a,b) \notin E_t$, the assignment $\mathcal{G}_{ab} = \frac{1}{2}(1 - W_1(\mu_a, \mu_b))$ extends the tensor. The interpretation as a potential edge of the acausal vacuum applies to pairs satisfying $\bar{d}(a,b) > 2$ **Undirected Shortest-Path Metric** <Ref id="11.1.2" label="§11.1.2" />.
 4.  **Transport Symmetry and Causal Labeling:** By **Compensation by Causal Measures** <Ref id="11.2.7" label="§11.2.7" />, optimal transport $W_1(\mu_a, \mu_b)$ over the undirected shortest-path metric $\bar{d}$ is symmetric ($W_1(\mu_b, \mu_a) = W_1(\mu_a, \mu_b)$), so $\mathcal{G}_{ba} = \mathcal{G}_{ab}$ yields a symmetric coarse-grained tensor distinct from the skew current $J_{ab} = T_{ab} - T_{ba}$, while causal orientation resides in the ordered future/past neighbor sectors $N^+(u), N^-(u)$ of $\mu_a$ and $\mu_b$.
 
-Lean applies the vacuum formula to every absent ordered edge, including the diagonal of a loopless graph. The neighborhood trace formula in the prose is a separate prescription.
+Lean implements the diagonal trace normalization, the realized-edge curvature, and the absent-edge vacuum formula. It evaluates the vacuum formula on all absent off-diagonal ordered pairs, while $\bar{d}(a,b)>2$ restricts which pairs represent potential edges. For disconnected pairs, Lean's real-valued ground cost uses a zero fallback where the shortest-path distance is infinite.
 
 **Lean 4 (`QBDMathlib.Ch13.Defs`):**
 ```lean
+open Classical in
 noncomputable def einsteinTensor (G : CausalGraph V) (a b : V) : ℝ :=
-  (1 / 2) * if G.edge a b then curvature (graphCost G) (causalDistribution G) a b
-    else 1 - W1 (graphCost G) (causalDistribution G a) (causalDistribution G b)
+  if a = b then
+    (1 / 2) * ∑ c ∈ Finset.univ.filter (G.undirAdj a),
+      curvature (graphCost G) (causalDistribution G) a c
+  else if G.edge a b then
+    (1 / 2) * curvature (graphCost G) (causalDistribution G) a b
+  else
+    (1 / 2) * (1 - W1 (graphCost G) (causalDistribution G a) (causalDistribution G b))
 ```
 
 **In Plain English:**  
@@ -1140,8 +1146,8 @@ Section 13.2.4.1 formalizes the properties of the QBD proof regarding curvature-
 
 Type-theoretic certification of the expected slot action variation, discrete Einstein-tensor symmetry, skew-current antisymmetry, and pointwise slotwise curvature-flux proportionality established in **Curvature-Flux Coupling** <Ref id="13.2.4" label="§13.2.4" /> proceeds via the following verification strategy:
 
-1.  **Model:** Binary slot-action functionals on a single-tick stochastic rewrite space paired with the discrete Einstein tensor $G_{ab} = \frac{1}{2}(1 - W_1(\mu_a, \mu_b))$ and variational test weights on potential slots.
-2.  **Certified Claims:** Expected single-slot action variation equals $(S_1 - S_0) T_{ab}$; the skew current is antisymmetric under endpoint exchange while the discrete Einstein tensor is symmetric and equals half the transport deficit; and any constitutive linear response identity tested over all allowed slot weights localizes pointwise to $G_{ab} = \kappa T_{ab}$ on every potential slot.
+1.  **Model:** Binary slot-action functionals on a single-tick stochastic rewrite space paired with the discrete Einstein tensor and variational test weights on potential slots.
+2.  **Certified Claims:** Expected single-slot action variation equals $(S_1 - S_0) T_{ab}$. The skew current is antisymmetric under endpoint exchange, and the discrete Einstein tensor is symmetric and equals half the transport deficit for distinct endpoints. A constitutive linear response identity tested over all allowed slot weights localizes pointwise to $G_{ab} = \kappa T_{ab}$ on every potential slot.
 3.  **Scope Boundary:** Pointwise localization treats the variational linear-response pairing across potential slots as an explicit constitutive premise, certifying its exact equivalence to slotwise proportionality.
 
 ```lean
@@ -1197,11 +1203,11 @@ theorem skewCurrent_swap (tick : SlotTick V Ω) (a b : V) :
 
 variable [Fintype V]
 
-theorem einsteinTensor_eq_half_transport_deficit (G : CausalGraph V) (a b : V) :
+theorem einsteinTensor_eq_half_transport_deficit (G : CausalGraph V) (a b : V) (hne : a ≠ b) :
     einsteinTensor G a b =
       (1 / 2) * (1 - W1 (graphCost G) (causalDistribution G a) (causalDistribution G b)) := by
   classical
-  unfold einsteinTensor
+  simp only [einsteinTensor, ite_eq_right hne]
   split
   · rename_i hab
     have hd : graphCost G a b = 1 := by
@@ -1211,10 +1217,14 @@ theorem einsteinTensor_eq_half_transport_deficit (G : CausalGraph V) (a b : V) :
 
 theorem einsteinTensor_symm (G : CausalGraph V) (a b : V) :
     einsteinTensor G b a = einsteinTensor G a b := by
+  by_cases hab : a = b
+  · subst b
+    rfl
   have hd (u v : V) : graphCost G u v = graphCost G v u := by
     simp only [graphCost, G.distance_symm u v]
-  simp only [einsteinTensor_eq_half_transport_deficit]
-  rw [W1_symm (causalDistribution G b) (causalDistribution G a) (graphCost G)
+  rw [einsteinTensor_eq_half_transport_deficit G b a (fun h => hab h.symm),
+    einsteinTensor_eq_half_transport_deficit G a b hab,
+    W1_symm (causalDistribution G b) (causalDistribution G a) (graphCost G)
     (fun _ _ => Nat.cast_nonneg _) hd]
 
 /-- The constitutive comparison identifies the geometric and source responses
@@ -2004,15 +2014,15 @@ Section 13.2.7.1 formalizes the properties of the QBD calculation regarding quan
 :::tip[**Definition of the Geometric Consistency Condition via the Discrete Einstein Tensor**]
 :::
 
-The **Discrete Bianchi Identity** is defined as the local orthogonality condition satisfied by the discrete Einstein tensor $\mathcal{G}_{ab}$ with respect to the discrete divergence operator. For every vertex $a \in V_t$ within the causal graph $G_t$, the summation of the curvature response over the local 1-hop neighborhood $N(a)$ must satisfy the condition:
+For each vertex $a \in V_t$, the **discrete divergence** of the Einstein tensor is the sum over the undirected one-hop neighborhood $N(a)$.
 
 $$
-\nabla \cdot \mathcal{G} \equiv \sum_{b \in N(a)} \mathcal{G}_{ab} = 0.
+(\nabla \cdot \mathcal{G})(a) \equiv \sum_{b \in N(a)} \mathcal{G}_{ab}.
 $$
 
-This identity asserts that the net "geometric charge" of any vertex vanishes, ensuring that the curvature field does not contain intrinsic sources or sinks that would violate the conservation of the stress-energy tensor to which it is coupled.
+The **Discrete Bianchi Identity** is the asymptotic condition $(\nabla \cdot \mathcal{G})(a) \to 0$ along every vertex sequence in the thermodynamic limit $\ell_0\to 0$ and $N\to\infty$. The uniform scaling bound controls the finite-graph residual by $C_1\ell_0^2+C_2(\log N)^2/\sqrt N$ under the hypotheses of **Bianchi Error Scaling** <Ref id="13.3.5" label="§13.3.5" />. The continuum comparison yields the exact identity $\nabla \cdot \mathcal{G} = 0$ in the continuum limit (**Discrete Divergence-Free Geometry** <Ref id="13.3.6" label="§13.3.6" />).
 
-The excerpt formalizes the divergence sum. The Lean convergence result assumes a quantitative bound on that sum. Exact vanishing on every finite graph is outside its scope.
+Lean defines the discrete divergence sum below. The Lean validation of **Discrete Divergence-Free Geometry** <Ref id="13.3.2" label="§13.3.2" /> certifies convergence to zero under the uniform scaling bound.
 
 **Lean 4 (`QBDMathlib.Ch13.Defs`):**
 ```lean
@@ -2030,7 +2040,7 @@ The light cone emerges from the maximum propagation speed of updates through the
 :::info[**Proof that the Discrete Einstein Tensor is Divergence-Free due to the Thermodynamic Limit**]
 :::
 
-Suppose $\mathcal{G}_{ab}$ is the discrete Einstein tensor. Then it satisfies the divergence-free condition in the thermodynamic limit.
+Let $\mathcal{G}_{ab}$ be the discrete Einstein tensor on a refining graph family with $\ell_0\to 0$ and $N\to\infty$. Under the uniform per-vertex bound of **Bianchi Error Scaling** <Ref id="13.3.5" label="§13.3.5" />, its discrete divergence tends to zero along every vertex sequence.
 
 **In Plain English:**  
 Section 13.3.2 formalizes the properties of the QBD theorem regarding discrete divergence-free geometry.
@@ -2730,14 +2740,14 @@ Section 13.3.6 formalizes the properties of the QBD proof regarding discrete div
 
 ### 13.3.6.1 Calculation: Bianchi Error Scaling {#13.3.6.1}
 
-:::note[**Verification of the Discrete Bianchi Identity via Divergence Minimization**]
+:::note[**Evaluation of Finite-Graph Divergence via a Skew Cycle-Current Proxy**]
 :::
 
-Verification of the geometric divergence conservation established in **Bianchi Error Scaling** <Ref id="13.3.5" label="§13.3.5" /> (supporting **Discrete Divergence-Free Geometry** <Ref id="13.3.6" label="§13.3.6" />) is based on the following protocols:
+This calculation tests finite-graph cancellation for a skew cycle-current proxy. For a three-vertex circulation, Lean 4 Core proves the same cancellation (**Emergent Field Equations** <Ref id="13.2.6.2" label="§13.2.6.2" />).
 
 1.  **Conserved Flux Generation:** The algorithm constructs regular graphs and injects strictly conserved stress-energy flux configurations generated from closed cycle flows.
-2.  **Geometric Curvature Mapping:** The protocol maps the conserved flux to the discrete Einstein curvature tensor using the Einstein-Hilbert coupling constant.
-3.  **Divergence Scaling Analysis:** The metric evaluates the local divergence of the Einstein tensor across varying graph scales to verify that it vanishes in the thermodynamic limit.
+2.  **Proxy Construction:** The protocol multiplies the conserved flux by the Einstein-Hilbert coupling constant to form a skew proxy.
+3.  **Divergence Evaluation:** The metric evaluates the row sums of the proxy at each graph size.
 
 ```python
 import numpy as np
@@ -2773,7 +2783,7 @@ def verify_bianchi_identity():
                 cycle = nx.find_cycle(G, source=np.random.choice(range(N)))
                 flow_mag = np.random.normal(0, 1)
 
-                # Finite skew 1-form cycle circulation test (§13.2.8 item 2),
+                # Finite skew 1-form cycle circulation test (§13.2.6.2),
                 # distinct from symmetric transport curvature G_ba = G_ab (§13.2.1).
                 for u, v in cycle:
                     T_matrix[u, v] += flow_mag
@@ -2798,7 +2808,7 @@ def verify_bianchi_identity():
 
     print("-" * 65)
     print("RESULT: Divergence vanishes to machine precision.")
-    print("        Geometric conservation is mathematically exact given G ~ T.")
+    print("        Cycle-current cancellation is exact for this skew proxy.")
     print("=================================================================")
 
 if __name__ == "__main__":
@@ -2818,12 +2828,12 @@ N (Nodes)    | Mean Divergence (Error)   | Max Divergence
 500          | 2.0400e-17                | 1.7764e-15
 -----------------------------------------------------------------
 RESULT: Divergence vanishes to machine precision.
-        Geometric conservation is mathematically exact given G ~ T.
+        Cycle-current cancellation is exact for this skew proxy.
 =================================================================
 ```
 
 **Conclusion:**
-The simulation confirms the **Discrete Divergence-Free Geometry** <Ref id="13.3.2" label="§13.3.2" /> to machine precision. The mean divergence of the discrete Einstein tensor consistently scales at the order of $10^{-17}$ (e.g., $7.99 \times 10^{-17}$ for $N=50$), while the maximum divergence remains bounded at $10^{-15}$. These values correspond to the intrinsic machine epsilon for double-precision floating-point arithmetic, indicating that the theoretical divergence is strictly zero. The absence of error scaling with increasing system size $N$ (from 50 to 500) demonstrates that the conservation is structural and exact, rather than an approximate asymptotic effect. This validates that the discrete geometry naturally enforces the "no-leak" condition $\nabla \cdot \mathcal{G} = 0$, ensuring full compatibility with the conservation of information flux.
+The skew proxy has zero row sums up to floating-point roundoff at the tested sizes because each cycle contributes equal incoming and outgoing flux at every vertex it visits. The thermodynamic-limit result for the symmetric Einstein tensor uses the uniform bound in **Bianchi Error Scaling** <Ref id="13.3.5" label="§13.3.5" />.
 
 **In Plain English:**  
 Section 13.3.6.1 formalizes the properties of the QBD calculation regarding bianchi error scaling.
@@ -2858,13 +2868,35 @@ namespace QBDMathlib.Ch13
 open QBD.Ch11 QBD.Ch13 QBDMathlib.Ch11 Filter MeasureTheory
 open scoped Topology
 
-/-- Causal automorphisms preserve both branches of the discrete Einstein tensor. -/
+/-- Causal automorphisms preserve all three branches of the discrete Einstein tensor. -/
 theorem einsteinTensor_invariant {V : Type} [Fintype V] {G : CausalGraph V}
     (φ : CausalAutomorphism G) (a b : V) :
     einsteinTensor G (φ.toFun a) (φ.toFun b) = einsteinTensor G a b := by
-  by_cases edge : G.edge a b
-  · simp only [einsteinTensor, ite_eq_left edge, ite_eq_left ((φ.edge_iff a b).mpr edge), curvature_invariant φ]
-  · simp only [einsteinTensor, ite_eq_right edge, ite_eq_right (fun h => edge ((φ.edge_iff a b).mp h)), W1_invariant φ]
+  classical
+  by_cases hab : a = b
+  · subst b
+    simp only [einsteinTensor]
+    apply congrArg ((1 / 2 : ℝ) * ·)
+    symm
+    refine Finset.sum_nbij' φ.toFun φ.invFun ?_ ?_ ?_ ?_ ?_
+    · intro c
+      simpa only [Finset.mem_filter, Finset.mem_univ, true_and] using (φ.undirAdj_iff a c).mpr
+    · intro c
+      simpa only [Finset.mem_filter, Finset.mem_univ, true_and, CausalAutomorphism.symm, φ.left_inv]
+        using (φ.symm.undirAdj_iff (φ.toFun a) c).mpr
+    · intro c _
+      exact φ.left_inv c
+    · intro c _
+      exact φ.right_inv c
+    · intro c _
+      exact (curvature_invariant φ a c).symm
+  · have hφ : φ.toFun a ≠ φ.toFun b := fun h =>
+      hab ((φ.left_inv a).symm.trans ((congrArg φ.invFun h).trans (φ.left_inv b)))
+    by_cases edge : G.edge a b
+    · simp only [einsteinTensor, ite_eq_right hab, ite_eq_right hφ,
+        ite_eq_left edge, ite_eq_left ((φ.edge_iff a b).mpr edge), curvature_invariant φ]
+    · simp only [einsteinTensor, ite_eq_right hab, ite_eq_right hφ,
+        ite_eq_right edge, ite_eq_right (fun h => edge ((φ.edge_iff a b).mp h)), W1_invariant φ]
 
 /-- Relabeling bijects the one-hop neighborhoods and preserves each tensor entry. -/
 theorem einsteinDivergence_invariant {V : Type} [Fintype V] {G : CausalGraph V}

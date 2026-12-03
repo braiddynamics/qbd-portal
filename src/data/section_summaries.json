@@ -712,7 +712,7 @@
   "13.4": {
     "id": "13.4",
     "title": "Formal Synthesis",
-    "summary": "The derivation of the microscopic field equations governing the causal graph yields the discrete analogue of General Relativity, $\\mathcal{G}_{ab} = \\kappa T_{ab}$, directly from variational principles. Through the application of discrete calculus, the local conservation of the stress-energy tensor $T_{ab}$ is established, and the Discrete Bianchi Identity ($\\nabla \\cdot \\mathcal{G} = 0$) is verified under vertex relabeling invariance."
+    "summary": "The derivation of the microscopic field equations governing the causal graph yields the discrete analogue of General Relativity, $\\mathcal{G}_{ab} = \\kappa T_{ab}$, directly from variational principles. Through the application of discrete calculus under homeostatic stationarity, local conservation of the stress-energy tensor $T_{ab}$ is established, while vertex relabeling preserves the discrete geometric divergence and the uniform Bianchi bound drives $\\nabla \\cdot \\mathcal{G} \\to 0$ in the thermodynamic limit."
   },
   "14.6": {
     "id": "14.6",
