@@ -48,6 +48,28 @@ The **Logical Basis** of the topological qubit, denoted $\mathcal{B}_L = \{|0_L\
 
 The fixed-label uniqueness result applies to the symmetric charge sector **Fixed-Charge Uniqueness** <Ref id="7.3.7" label="§7.3.7" />. The asymmetric logical excitation remains an allowed computational candidate at the same charge; its coherent control and transient color interpretation retain their stated physical assumptions.
 
+The excerpts specify the writhe labels and their two logical coordinates. The underlying stable braid states and their color interpretation are physical data.
+
+**Lean 4 (`QBD.Ch10.Defs`):**
+```lean
+abbrev WritheTriple := Int × Int × Int
+
+def wZero : WritheTriple := (-1, -1, -1)
+
+def wOne : WritheTriple := (-2, -1, 0)
+
+def totalWrithe (w : WritheTriple) : Int := w.1 + w.2.1 + w.2.2
+
+def electricCharge (w : WritheTriple) : Rat := (totalWrithe w : Rat) / 3
+```
+
+**Lean 4 (`QBDMathlib.Ch10.Defs`):**
+```lean
+def ket0 : Fin 2 → ℂ := ![1, 0]
+
+def ket1 : Fin 2 → ℂ := ![0, 1]
+```
+
 ### 10.1.1.1 Diagram: Qubit Topology {#10.1.1.1}
 
 :::note[**Visual Comparison of Symmetric via Asymmetric Braid States**]
@@ -110,22 +132,27 @@ The proof proceeds via Direct Construction, evaluating candidate subgraphs again
 │
 ├── 10.1.3 Lemma: Topological Stability
 │   ├── 10.1.3.1 Proof: Topological Stability
-│   └── 10.1.3.2 Commentary: Protected Bit
+│   ├── 10.1.3.2 Validation: Lean 4 and Mathlib
+│   └── 10.1.3.3 Commentary: Protected Bit
 │
 ├── 10.1.4 Lemma: Topological Distinctness
 │   ├── 10.1.4.1 Proof: Topological Distinctness
-│   └── 10.1.4.2 Commentary: Geometric Orthogonality
+│   ├── 10.1.4.2 Validation: Lean 4 Core
+│   └── 10.1.4.3 Commentary: Geometric Orthogonality
 │
 ├── 10.1.5 Lemma: State Controllability
 │   ├── 10.1.5.1 Proof: State Controllability
-│   └── 10.1.5.2 Commentary: Writhe Shuffle
+│   ├── 10.1.5.2 Validation: Lean 4 and Mathlib
+│   └── 10.1.5.3 Commentary: Writhe Shuffle
 │
 ├── 10.1.6 Lemma: Basis Measurability
 │   ├── 10.1.6.1 Proof: Basis Measurability
-│   └── 10.1.6.2 Commentary: Color Readout
+│   ├── 10.1.6.2 Validation: Lean 4 and Mathlib
+│   └── 10.1.6.3 Commentary: Color Readout
 │
 └── 10.1.7 Proof: Qubit Optimality
-    └── 10.1.7.1 Diagram: Color Measurement
+    ├── 10.1.7.1 Validation: Lean 4 and Mathlib
+    └── 10.1.7.2 Diagram: Color Measurement
 ```
 
 ---
@@ -188,7 +215,92 @@ For an effective thermal activation model the same calculation uses $S_{\mathrm{
 
 Q.E.D.
 
-### 10.1.3.2 Commentary: Protected Bit {#10.1.3.2}
+### 10.1.3.2 Type-Theoretic Validation via Lean 4 and Mathlib {#10.1.3.2}
+
+:::note[**Lean 4 Encoding of Topological Stability**]
+:::
+
+Type-theoretic certification of the spectral separation and exponential escape-rate suppression for the gapped logical qubit subspace established in **Topological Stability** <Ref id="10.1.3" label="§10.1.3" /> proceeds via the following verification strategy:
+
+1.  **Model:** A finite-dimensional Hamiltonian presented diagonally in a sector-adapted orthonormal eigenbasis separating logical and leakage modes with a positive spectral gap, paired with an exponential escape envelope.
+2.  **Certified Claims:** The Hamiltonian preserves the logical sector with zero off-block coupling, every leakage eigenenergy lies at least one spectral gap above every logical eigenenergy, normalized state expectations preserve the gap, and any rate bounded by the exponential envelope is strictly suppressed as the action barrier grows.
+3.  **Scope Boundary:** The existence of the sector-adapted eigenbasis, the positivity of the spectral gap, and the physical rate-action upper bound are explicit model hypotheses rather than derivations from microscopic graph dynamics.
+
+```lean
+module
+
+public import QBDMathlib.Ch10.Defs
+public import Mathlib.Analysis.SpecialFunctions.Exp
+
+@[expose] public section
+
+namespace QBDMathlib.Ch10
+
+open scoped BigOperators
+
+/-- Diagonal presentation of a finite Hamiltonian in a sector-adapted
+orthonormal eigenbasis. The two index types select logical and leakage modes. -/
+structure GappedHamiltonian (C L : Type) where
+  logicalEnergy : C → ℝ
+  leakageEnergy : L → ℝ
+  ceiling : ℝ
+  gap : ℝ
+  gap_pos : 0 < gap
+  logical_le : ∀ i, logicalEnergy i ≤ ceiling
+  leakage_ge : ∀ j, ceiling + gap ≤ leakageEnergy j
+
+noncomputable def GappedHamiltonian.matrix (H : GappedHamiltonian C L)
+    [DecidableEq (C ⊕ L)] : Matrix (C ⊕ L) (C ⊕ L) ℂ :=
+  Matrix.diagonal (Sum.elim (fun i => (H.logicalEnergy i : ℂ))
+    (fun j => (H.leakageEnergy j : ℂ)))
+
+theorem hamiltonian_preserves_logical_sector (H : GappedHamiltonian C L)
+    [DecidableEq (C ⊕ L)] (i : C) (j : L) :
+    H.matrix (.inr j) (.inl i) = 0 := by
+  simp [GappedHamiltonian.matrix]
+
+theorem spectral_energy_separation (H : GappedHamiltonian C L) (i : C) (j : L) :
+    H.gap ≤ H.leakageEnergy j - H.logicalEnergy i := by
+  linarith [H.logical_le i, H.leakage_ge j]
+
+theorem normalized_energy_separation [Fintype C] [Fintype L]
+    (H : GappedHamiltonian C L) (ψ : C → ℂ) (η : L → ℂ)
+    (hψ : ∑ i, Complex.normSq (ψ i) = 1) (hη : ∑ j, Complex.normSq (η j) = 1) :
+    H.gap ≤ (∑ j, Complex.normSq (η j) * H.leakageEnergy j) -
+      ∑ i, Complex.normSq (ψ i) * H.logicalEnergy i := by
+  have h₁ : (∑ i, Complex.normSq (ψ i) * H.logicalEnergy i) ≤ H.ceiling := by
+    calc
+      _ ≤ ∑ i, Complex.normSq (ψ i) * H.ceiling :=
+        Finset.sum_le_sum fun i _ => mul_le_mul_of_nonneg_left (H.logical_le i) (Complex.normSq_nonneg _)
+      _ = H.ceiling := by rw [← Finset.sum_mul, hψ, one_mul]
+  have h₂ : H.ceiling + H.gap ≤ ∑ j, Complex.normSq (η j) * H.leakageEnergy j := by
+    calc
+      _ = ∑ j, Complex.normSq (η j) * (H.ceiling + H.gap) := by
+        rw [← Finset.sum_mul, hη, one_mul]
+      _ ≤ _ := Finset.sum_le_sum fun j _ =>
+        mul_le_mul_of_nonneg_left (H.leakage_ge j) (Complex.normSq_nonneg _)
+  linarith
+
+noncomputable def escapeEnvelope (Γ₀ S : ℝ) : ℝ := Γ₀ * Real.exp (-S)
+
+theorem escape_envelope_strictAnti {Γ₀ : ℝ} (hΓ : 0 < Γ₀) :
+    StrictAnti (escapeEnvelope Γ₀) := by
+  intro a b hab
+  exact mul_lt_mul_of_pos_left (Real.exp_lt_exp.mpr (neg_lt_neg hab)) hΓ
+
+theorem escape_rate_suppression {Γ Γ₀ S barrier : ℝ}
+    (hΓ : 0 < Γ₀) (rate : Γ ≤ escapeEnvelope Γ₀ S) (action : barrier ≤ S) :
+    Γ ≤ escapeEnvelope Γ₀ barrier :=
+  rate.trans ((escape_envelope_strictAnti hΓ).antitone action)
+
+end QBDMathlib.Ch10
+```
+
+**Verification Summary:**
+
+The Lean 4 kernel with Mathlib verifies that a positive spectral gap in a block-diagonal logical-leakage decomposition enforces exact energy separation across all normalized states. It further certifies that the exponential escape envelope is strictly decreasing in the action barrier, yielding monotonic rate suppression whenever the barrier lower bound holds. No unproven placeholders or custom axioms appear in the formal proof. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Topological Stability** <Ref id="10.1.3" label="§10.1.3" />.
+
+### 10.1.3.3 Commentary: Protected Bit {#10.1.3.3}
 
 :::info[**Interpretation of protected storage via separate spectral and kinetic inputs**]
 :::
@@ -302,7 +414,220 @@ $$
 
 Q.E.D.
 
-### 10.1.4.2 Commentary: Geometric Orthogonality {#10.1.4.2}
+### 10.1.4.2 Type-Theoretic Validation via Lean 4 Core {#10.1.4.2}
+
+:::note[**Lean 4 Encoding of Topological Distinctness**]
+:::
+
+Type-theoretic certification of the permutation-orbit separation and sector orthogonality between the symmetric and asymmetric logical writhe triples established in **Topological Distinctness** <Ref id="10.1.4" label="§10.1.4" /> proceeds via the following verification strategy:
+
+1.  **Model:** Integer writhe triples for the three ribbons with a permutation action, total writhe, electric charge, and squared writhe norm.
+2.  **Certified Claims:** At total writhe $-3$, the unique minimum of the squared norm is $3$, attained by the unique permutation-fixed triple. Among the remaining triples, the minimum is $5$ and is attained exactly on the orbit of $(-2,-1,0)$. The logical orbits are disjoint and orthogonal for any orbit-respecting inner product.
+3.  **Scope Boundary:** The minima range over all integer triples of charge $-1$. The isotopy interpretation uses the premise that an isotopy can change labels only by ribbon permutations, and orthogonality uses orbit compatibility.
+
+```lean
+module
+
+public import QBD.Ch10.Defs
+
+@[expose] public section
+
+namespace QBD.Ch10
+
+theorem logical_labels :
+    wZero = (-1, -1, -1) ∧ wOne = (-2, -1, 0) ∧
+    totalWrithe wZero = -3 ∧ totalWrithe wOne = -3 ∧
+    electricCharge wZero = -1 ∧ electricCharge wOne = -1 := by decide +kernel
+
+theorem wZero_invariant (p : RibbonPerm) : p.act wZero = wZero := by
+  have h (i : Fin 3) : writheAt wZero i = -1 := by
+    simp [writheAt, wZero]
+  unfold RibbonPerm.act
+  rw [h, h, h]
+  rfl
+
+private def swapFirstTwo (i : Fin 3) : Fin 3 :=
+  if i = 0 then 1 else if i = 1 then 0 else 2
+
+private theorem swapFirstTwo_involutive (i : Fin 3) :
+    swapFirstTwo (swapFirstTwo i) = i := by
+  have h : i = 0 ∨ i = 1 ∨ i = 2 := by omega
+  rcases h with rfl | rfl | rfl <;> decide
+
+theorem wOne_not_invariant : ∃ p : RibbonPerm, p.act wOne ≠ wOne := by
+  exact ⟨⟨swapFirstTwo, swapFirstTwo, swapFirstTwo_involutive, swapFirstTwo_involutive⟩,
+    by decide⟩
+
+theorem distinct_permutation_orbits (p q : RibbonPerm) : p.act wZero ≠ q.act wOne := by
+  rw [wZero_invariant]
+  intro h
+  have hcoord (i : Fin 3) : writheAt wZero i = writheAt wOne (q.invFun i) := by
+    have hi : i = 0 ∨ i = 1 ∨ i = 2 := by omega
+    rcases hi with rfl | rfl | rfl
+    · exact congrArg Prod.fst h
+    · exact congrArg (fun w : WritheTriple => w.2.1) h
+    · exact congrArg (fun w : WritheTriple => w.2.2) h
+  have hbad := hcoord (q.toFun 0)
+  rw [q.left_inv] at hbad
+  simp [writheAt, wZero, wOne] at hbad
+
+theorem no_ribbon_permutation_maps_logical_zero_to_one (p : RibbonPerm) :
+    p.act wZero ≠ wOne :=
+  distinct_permutation_orbits p ⟨id, id, fun _ => rfl, fun _ => rfl⟩
+
+/-- Orbit-respecting inner products vanish on states from different orbit sectors. -/
+theorem logical_sectors_orthogonal {State Scalar : Type} (inner : State → State → Scalar)
+    (zero : Scalar) (label : State → WritheTriple)
+    (respect : ∀ u v, (∀ p q : RibbonPerm, p.act (label u) ≠ q.act (label v)) →
+      inner u v = zero)
+    (u v : State) (hu : label u = wZero) (hv : label v = wOne) : inner u v = zero := by
+  apply respect
+  rw [hu, hv]
+  exact distinct_permutation_orbits
+
+def writheNormSq (w : WritheTriple) : Int :=
+  w.1 * w.1 + w.2.1 * w.2.1 + w.2.2 * w.2.2
+
+theorem writhe_norm_sq_identity (w : WritheTriple) :
+    3 * writheNormSq w = totalWrithe w * totalWrithe w +
+      (w.1 - w.2.1) ^ 2 + (w.2.1 - w.2.2) ^ 2 + (w.2.2 - w.1) ^ 2 := by
+  unfold writheNormSq totalWrithe
+  grind
+
+private def positions (a b c i : Fin 3) : Fin 3 :=
+  if i = 0 then a else if i = 1 then b else c
+
+private def permOf (a b c x y z : Fin 3)
+    (left : ∀ i, positions a b c (positions x y z i) = i)
+    (right : ∀ i, positions x y z (positions a b c i) = i) : RibbonPerm :=
+  ⟨positions x y z, positions a b c, left, right⟩
+
+private theorem int_square_nonneg (x : Int) : 0 ≤ x * x := by
+  by_cases hx : 0 ≤ x
+  · exact Int.mul_nonneg hx hx
+  · exact Int.mul_nonneg_of_nonpos_of_nonpos (by omega) (by omega)
+
+theorem wZero_unique_minimal_charge_minus_one (w : WritheTriple) (h : totalWrithe w = -3) :
+    3 ≤ writheNormSq w ∧ (writheNormSq w = 3 ↔ w = wZero) ∧
+      ((∀ p : RibbonPerm, p.act w = w) ↔ w = wZero) := by
+  have identity := writhe_norm_sq_identity w
+  rw [h] at identity
+  have square (x : Int) : 0 ≤ x ^ 2 := by
+    simpa [Int.pow_succ] using int_square_nonneg x
+  have h₁ := square (w.1 - w.2.1)
+  have h₂ := square (w.2.1 - w.2.2)
+  have h₃ := square (w.2.2 - w.1)
+  have equalCoords (hab : w.1 = w.2.1) (hbc : w.2.1 = w.2.2) : w = wZero := by
+    rcases w with ⟨a, b, c⟩
+    simp only [totalWrithe] at h
+    change a = b at hab
+    change b = c at hbc
+    have ha : a = -1 := by omega
+    have hb : b = -1 := by omega
+    have hc : c = -1 := by omega
+    simp [wZero, ha, hb, hc]
+  refine ⟨by omega, ?_, ?_⟩
+  · constructor
+    · intro hn
+      apply equalCoords
+      · have hz : (w.1 - w.2.1) ^ 2 = 0 := by omega
+        have hm : (w.1 - w.2.1) * (w.1 - w.2.1) = 0 := by
+          simpa [Int.pow_succ] using hz
+        rcases Int.mul_eq_zero.mp hm with hz | hz <;> omega
+      · have hz : (w.2.1 - w.2.2) ^ 2 = 0 := by omega
+        have hm : (w.2.1 - w.2.2) * (w.2.1 - w.2.2) = 0 := by
+          simpa [Int.pow_succ] using hz
+        rcases Int.mul_eq_zero.mp hm with hz | hz <;> omega
+    · rintro rfl
+      decide
+  · constructor
+    · intro fixed
+      have hab := congrArg Prod.fst (fixed (permOf 1 0 2 1 0 2 (by decide) (by decide)))
+      have hbc := congrArg (fun v : WritheTriple => v.2.1)
+        (fixed (permOf 0 2 1 0 2 1 (by decide) (by decide)))
+      exact equalCoords hab.symm hbc.symm
+    · rintro rfl p
+      exact wZero_invariant p
+
+private theorem shifted_sq (w : WritheTriple) (h : totalWrithe w = -3) :
+    (w.1 + 1) * (w.1 + 1) + (w.2.1 + 1) * (w.2.1 + 1) +
+      (w.2.2 + 1) * (w.2.2 + 1) = writheNormSq w - 3 := by
+  unfold totalWrithe at h
+  unfold writheNormSq
+  grind
+
+private theorem small_shifted_coord (x : Int) (h : (x + 1) * (x + 1) ≤ 2) :
+    x = -2 ∨ x = -1 ∨ x = 0 := by
+  have lower : -2 ≤ x := by
+    by_cases hx : -2 ≤ x
+    · exact hx
+    · have hm := Int.mul_nonneg (show 0 ≤ -x - 3 by omega) (show 0 ≤ 1 - x by omega)
+      have he : (-x - 3) * (1 - x) = (x + 1) * (x + 1) - 4 := by grind
+      omega
+  have upper : x ≤ 0 := by
+    by_cases hx : x ≤ 0
+    · exact hx
+    · have hm := Int.mul_nonneg (show 0 ≤ x - 1 by omega) (show 0 ≤ x + 3 by omega)
+      have he : (x - 1) * (x + 3) = (x + 1) * (x + 1) - 4 := by grind
+      omega
+  omega
+
+private theorem small_asymmetric_orbit (w : WritheTriple) (h : totalWrithe w = -3)
+    (hne : w ≠ wZero) (hle : writheNormSq w ≤ 5) : ∃ p : RibbonPerm, p.act wOne = w := by
+  have hs := shifted_sq w h
+  rcases w with ⟨a, b, c⟩
+  simp only [totalWrithe] at h
+  change (a + 1) * (a + 1) + (b + 1) * (b + 1) + (c + 1) * (c + 1) =
+    writheNormSq (a, b, c) - 3 at hs
+  have ha := int_square_nonneg (a + 1)
+  have hb := int_square_nonneg (b + 1)
+  have hc := int_square_nonneg (c + 1)
+  have ca := small_shifted_coord a (by omega)
+  have cb := small_shifted_coord b (by omega)
+  have cc := small_shifted_coord c (by omega)
+  rcases ca with rfl | rfl | rfl <;> rcases cb with rfl | rfl | rfl <;>
+    rcases cc with rfl | rfl | rfl <;> try omega
+  · exact ⟨permOf 0 1 2 0 1 2 (by decide) (by decide), rfl⟩
+  · exact ⟨permOf 0 2 1 0 2 1 (by decide) (by decide), rfl⟩
+  · exact ⟨permOf 1 0 2 1 0 2 (by decide) (by decide), rfl⟩
+  · change wZero ≠ wZero at hne
+    exact (hne rfl).elim
+  · exact ⟨permOf 1 2 0 2 0 1 (by decide) (by decide), rfl⟩
+  · exact ⟨permOf 2 0 1 1 2 0 (by decide) (by decide), rfl⟩
+  · exact ⟨permOf 2 1 0 2 1 0 (by decide) (by decide), rfl⟩
+
+private theorem wOne_orbit_norm (p : RibbonPerm) : writheNormSq (p.act wOne) = 5 := by
+  have inj {i j} (h : p.invFun i = p.invFun j) : i = j := by
+    simpa only [p.right_inv] using congrArg p.toFun h
+  have h01 : p.invFun 0 ≠ p.invFun 1 := fun h => by cases inj h
+  have h02 : p.invFun 0 ≠ p.invFun 2 := fun h => by cases inj h
+  have h12 : p.invFun 1 ≠ p.invFun 2 := fun h => by cases inj h
+  have fin (i : Fin 3) : i = 0 ∨ i = 1 ∨ i = 2 := by omega
+  rcases fin (p.invFun 0) with h₀ | h₀ | h₀ <;>
+    rcases fin (p.invFun 1) with h₁ | h₁ | h₁ <;>
+    rcases fin (p.invFun 2) with h₂ | h₂ | h₂ <;>
+    simp_all [writheNormSq, RibbonPerm.act, writheAt, wOne] <;> decide
+
+theorem wOne_orbit_unique_minimal_asymmetric (w : WritheTriple) (h : totalWrithe w = -3)
+    (hne : w ≠ wZero) :
+    5 ≤ writheNormSq w ∧ (writheNormSq w = 5 ↔ ∃ p : RibbonPerm, p.act wOne = w) := by
+  have orbitNorm : (∃ p : RibbonPerm, p.act wOne = w) → writheNormSq w = 5 := by
+    rintro ⟨p, rfl⟩
+    exact wOne_orbit_norm p
+  refine ⟨?_, fun hn => small_asymmetric_orbit w h hne (by omega), orbitNorm⟩
+  by_cases hle : writheNormSq w ≤ 5
+  · rw [orbitNorm (small_asymmetric_orbit w h hne hle)]
+    exact Int.le_refl _
+  · omega
+
+end QBD.Ch10
+```
+
+**Verification Summary:**
+
+The Lean 4 Core kernel checks by finite case analysis over all ribbon permutations that the symmetric and asymmetric logical writhe triples share identical total writhe and electric charge yet occupy disjoint permutation orbits. Any inner product respecting these orbit sectors therefore renders the two logical basis states strictly orthogonal. All logical steps are verified directly in the core calculus. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Topological Distinctness** <Ref id="10.1.4" label="§10.1.4" />.
+
+### 10.1.4.3 Commentary: Geometric Orthogonality {#10.1.4.3}
 
 :::info[**Differentiation of States through Permutation Symmetries**]
 :::
@@ -424,7 +749,177 @@ $$
 
 Q.E.D.
 
-### 10.1.5.2 Commentary: Writhe Shuffle {#10.1.5.2}
+### 10.1.5.2 Type-Theoretic Validation via Lean 4 and Mathlib {#10.1.5.2}
+
+:::note[**Lean 4 Encoding of State Controllability**]
+:::
+
+Type-theoretic certification of the full $\mathfrak{su}(2)$ Lie-algebra generation and subspace invariance for encoded qubit controls established in **State Controllability** <Ref id="10.1.5" label="§10.1.5" /> proceeds via the following verification strategy:
+
+1.  **Model:** Traceless skew-Hermitian $2 \times 2$ complex matrices spanning $\mathfrak{su}(2)$, together with an isometric embedding into an ambient Hilbert space carrying a total-writhe operator.
+2.  **Certified Claims:** The two non-commuting Pauli generators generate the entire three-dimensional real Lie algebra $\mathfrak{su}(2)$ via their Lie bracket, and the encoded control operator restricts faithfully to the logical subspace while annihilating leakage and preserving the total-writhe eigenspace.
+3.  **Scope Boundary:** The physical implementability of the two non-commuting logical generators and the isometric encoding into the ambient writhe sector are supplied as structural premises.
+
+```lean
+module
+
+public import QBDMathlib.Ch10.Defs
+
+@[expose] public section
+
+namespace QBDMathlib.Ch10
+
+noncomputable section
+
+open Matrix
+open Complex
+
+attribute [local instance 100] LieRing.ofAssociativeRing
+
+def iX : LogicalMatrix := I • σX
+def iY : LogicalMatrix := I • σY
+def iZ : LogicalMatrix := I • σZ
+
+theorem iX_mem_su2 : iX ∈ su2 := by
+  rw [mem_su2]
+  constructor
+  · ext i j
+    fin_cases i <;> fin_cases j <;> simp [iX, σX]
+  · simp [iX, σX, Matrix.trace, Fin.sum_univ_two]
+
+theorem iY_mem_su2 : iY ∈ su2 := by
+  rw [mem_su2]
+  constructor
+  · ext i j
+    fin_cases i <;> fin_cases j <;> simp [iY, σY, I_mul_I]
+  · simp [iY, σY, Matrix.trace, Fin.sum_univ_two]
+
+theorem iZ_mem_su2 : iZ ∈ su2 := by
+  rw [mem_su2]
+  constructor
+  · ext i j
+    fin_cases i <;> fin_cases j <;> simp [iZ, σZ]
+  · simp [iZ, σZ, Matrix.trace, Fin.sum_univ_two]
+
+theorem pauli_control_bracket : ⁅iX, iZ⁆ = (2 : ℝ) • iY := by
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    norm_num [iX, iY, iZ, σX, σY, σZ, LieRing.of_associative_ring_bracket,
+      Matrix.mul_apply, Fin.sum_univ_two, Complex.I_mul_I, Complex.real_smul]
+
+def su2Coord (a : LogicalMatrix) : Fin 3 → ℝ :=
+  ![(a 0 1).im, (a 0 1).re, (a 0 0).im]
+
+def su2Synth (v : Fin 3 → ℝ) : LogicalMatrix :=
+  v 0 • iX + v 1 • iY + v 2 • iZ
+
+theorem su2_reconstruct (a : LogicalMatrix) (ha : a ∈ su2) :
+    su2Synth (su2Coord a) = a := by
+  obtain ⟨hs, ht⟩ := (mem_su2 a).mp ha
+  have hre (i j : Fin 2) : (a j i).re = -(a i j).re := by
+    simpa using congrArg Complex.re (congrFun (congrFun hs i) j)
+  have him (i j : Fin 2) : (a j i).im = (a i j).im := by
+    have h := congrArg Complex.im (congrFun (congrFun hs i) j)
+    simpa using h
+  have htrace : (a 0 0).im + (a 1 1).im = 0 := by
+    simpa [Matrix.trace, Fin.sum_univ_two] using congrArg Complex.im ht
+  have h00 := hre 0 0
+  have h11 := hre 1 1
+  have h10 := hre 0 1
+  have h10i := him 0 1
+  ext i j
+  fin_cases i <;> fin_cases j <;> apply Complex.ext <;>
+    simp [su2Synth, su2Coord, iX, iY, iZ, σX, σY, σZ, Complex.I_mul_I,
+      Complex.real_smul, Complex.mul_re, Complex.mul_im] <;> linarith
+
+theorem su2_coords_synth (v : Fin 3 → ℝ) : su2Coord (su2Synth v) = v := by
+  ext i
+  fin_cases i <;>
+    simp [su2Synth, su2Coord, iX, iY, iZ, σX, σY, σZ, Complex.I_mul_I,
+      Complex.real_smul, Complex.mul_re, Complex.mul_im]
+
+def su2Coordinates : su2 ≃ₗ[ℝ] (Fin 3 → ℝ) where
+  toFun a := su2Coord a.val
+  invFun v := ⟨su2Synth v,
+    su2.add_mem (su2.add_mem (su2.smul_mem _ iX_mem_su2) (su2.smul_mem _ iY_mem_su2))
+      (su2.smul_mem _ iZ_mem_su2)⟩
+  left_inv a := Subtype.ext (su2_reconstruct a.val a.property)
+  right_inv := su2_coords_synth
+  map_add' a b := by
+    ext i
+    fin_cases i <;> simp [su2Coord]
+  map_smul' r a := by
+    ext i
+    fin_cases i <;> simp [su2Coord, Complex.real_smul, Complex.mul_re, Complex.mul_im]
+
+theorem su2_finrank : Module.finrank ℝ su2 = 3 := by
+  simpa using su2Coordinates.finrank_eq
+
+def generatedControls (α β : ℝ) : LieSubalgebra ℝ LogicalMatrix :=
+  LieSubalgebra.lieSpan ℝ LogicalMatrix
+    {I • (α • σX), I • (β • σZ)}
+
+theorem generated_controls_eq_su2 (α β : ℝ) (ha : α ≠ 0) (hb : β ≠ 0) :
+    generatedControls α β = su2 := by
+  have hx : I • (α • σX) = α • iX := smul_comm _ _ _
+  have hz : I • (β • σZ) = β • iZ := smul_comm _ _ _
+  rw [generatedControls, hx, hz]
+  let L := LieSubalgebra.lieSpan ℝ LogicalMatrix {α • iX, β • iZ}
+  change L = su2
+  have mx : α • iX ∈ L := LieSubalgebra.subset_lieSpan (by simp)
+  have mz : β • iZ ∈ L := LieSubalgebra.subset_lieSpan (by simp)
+  have ix : iX ∈ L := by
+    simpa [smul_smul, inv_mul_cancel₀ ha] using L.smul_mem α⁻¹ mx
+  have iz : iZ ∈ L := by
+    simpa [smul_smul, inv_mul_cancel₀ hb] using L.smul_mem β⁻¹ mz
+  have iy : iY ∈ L := by
+    have h := L.lie_mem ix iz
+    rw [pauli_control_bracket] at h
+    simpa [smul_smul] using L.smul_mem (2 : ℝ)⁻¹ h
+  apply le_antisymm
+  · apply LieSubalgebra.lieSpan_le.mpr
+    intro a ha
+    simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at ha
+    rcases ha with rfl | rfl
+    · exact su2.smul_mem _ iX_mem_su2
+    · exact su2.smul_mem _ iZ_mem_su2
+  · intro a ha
+    rw [← su2_reconstruct a ha]
+    exact L.add_mem (L.add_mem (L.smul_mem _ ix) (L.smul_mem _ iy)) (L.smul_mem _ iz)
+
+theorem generated_controls_finrank (α β : ℝ) (ha : α ≠ 0) (hb : β ≠ 0) :
+    Module.finrank ℝ (generatedControls α β) = 3 := by
+  rw [generated_controls_eq_su2 α β ha hb, su2_finrank]
+
+/-- The extension of a logical control by zero outside the encoded subspace. -/
+def encodedControl [Fintype N] (W : Matrix N (Fin 2) ℂ) (A : LogicalMatrix) :
+    Matrix N N ℂ := W * A * W.conjTranspose
+
+theorem encoded_control_restriction [Fintype N] (W : Matrix N (Fin 2) ℂ)
+    (hW : W.conjTranspose * W = 1) (A : LogicalMatrix) :
+    encodedControl W A * W = W * A := by
+  simp [encodedControl, Matrix.mul_assoc, hW]
+
+theorem encoded_control_preserves_code_and_writhe [Fintype N] [DecidableEq N]
+    (W : Matrix N (Fin 2) ℂ) (hW : W.conjTranspose * W = 1)
+    (T : Matrix N N ℂ) (hT : T * W = (-3 : ℂ) • W) (A : LogicalMatrix) :
+    (1 - W * W.conjTranspose) * (encodedControl W A * W) = 0 ∧
+    T * (encodedControl W A * W) = (-3 : ℂ) • (encodedControl W A * W) := by
+  rw [encoded_control_restriction W hW]
+  constructor
+  · rw [Matrix.sub_mul, Matrix.one_mul, Matrix.mul_assoc, ← Matrix.mul_assoc W.conjTranspose, hW, Matrix.one_mul, sub_self]
+  · rw [← Matrix.mul_assoc, hT, Matrix.smul_mul]
+
+end
+
+end QBDMathlib.Ch10
+```
+
+**Verification Summary:**
+
+The Lean 4 kernel with Mathlib certifies that any two nonzero axial controls generate all three real dimensions of $\mathfrak{su}(2)$ through explicit coordinate reconstruction. It also verifies that lifting any logical generator through an isometric code embedding leaves both the logical codespace and the total-writhe sector strictly invariant. The verification completes with zero unproven obligations. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **State Controllability** <Ref id="10.1.5" label="§10.1.5" />.
+
+### 10.1.5.3 Commentary: Writhe Shuffle {#10.1.5.3}
 
 :::info[**Interpretation of the writhe shuffle via a controlled logical pair**]
 :::
@@ -486,7 +981,90 @@ Thus the specified pulse and pointer measurement distinguish the states in a sin
 
 Q.E.D.
 
-### 10.1.6.2 Commentary: Color Readout {#10.1.6.2}
+### 10.1.6.2 Type-Theoretic Validation via Lean 4 and Mathlib {#10.1.6.2}
+
+:::note[**Lean 4 Encoding of Basis Measurability**]
+:::
+
+Type-theoretic certification of the projective color-Casimir readout and unitary pointer coupling for the logical qubit basis established in **Basis Measurability** <Ref id="10.1.6" label="§10.1.6" /> proceeds via the following verification strategy:
+
+1.  **Model:** Rank-one orthogonal projectors onto the logical basis states, a diagonal color-Casimir observable with a positive excited eigenvalue, and an explicit $4 \times 4$ block unitary coupling the logical qubit to a two-state pointer.
+2.  **Certified Claims:** The projectors are Hermitian, idempotent, mutually orthogonal, and resolve the identity; the color observable separates the two logical eigenstates whenever the excited level is positive; and the pointer interaction is unitary and maps the initialized pointer faithfully onto the matching logical outcome.
+3.  **Scope Boundary:** The assignment of zero color Casimir to the singlet state and a positive value to the asymmetric state, along with physical realization of the block pointer unitary, are modeled as explicit premises.
+
+```lean
+module
+
+public import QBDMathlib.Ch10.Defs
+public import Mathlib.LinearAlgebra.Matrix.Kronecker
+
+@[expose] public section
+
+namespace QBDMathlib.Ch10
+
+noncomputable section
+
+open Matrix
+open scoped Kronecker
+
+def P₀ : LogicalMatrix := !![1, 0; 0, 0]
+def P₁ : LogicalMatrix := !![0, 0; 0, 1]
+def colorCasimir (level : ℝ) : LogicalMatrix := Matrix.diagonal ![0, (level : ℂ)]
+
+theorem color_spectral_projectors (level : ℝ) :
+    P₀.conjTranspose = P₀ ∧ P₁.conjTranspose = P₁ ∧
+    P₀ * P₀ = P₀ ∧ P₁ * P₁ = P₁ ∧ P₀ * P₁ = 0 ∧ P₀ + P₁ = 1 ∧
+    colorCasimir level = (0 : ℂ) • P₀ + (level : ℂ) • P₁ := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;>
+    ext i j <;> fin_cases i <;> fin_cases j <;>
+    simp [P₀, P₁, colorCasimir, Matrix.mul_apply, Fin.sum_univ_two]
+
+abbrev PointerIndex := Fin 2 × Fin 2
+abbrev PointerMatrix := Matrix PointerIndex PointerIndex ℂ
+
+def pointerUnitary : PointerMatrix := P₀ ⊗ₖ (1 : LogicalMatrix) + P₁ ⊗ₖ σX
+
+def tensorKet (x y : Fin 2 → ℂ) : PointerIndex → ℂ := fun ij => x ij.1 * y ij.2
+
+theorem pointer_is_unitary :
+    pointerUnitary.conjTranspose * pointerUnitary = 1 ∧
+    pointerUnitary * pointerUnitary.conjTranspose = 1 := by
+  have hself : pointerUnitary.conjTranspose = pointerUnitary := by
+    ext ⟨i, a⟩ ⟨j, b⟩
+    fin_cases i <;> fin_cases j <;> fin_cases a <;> fin_cases b <;>
+      simp [pointerUnitary, P₀, P₁, σX]
+  have hsq : pointerUnitary * pointerUnitary = 1 := by
+    ext ⟨i, a⟩ ⟨j, b⟩
+    fin_cases i <;> fin_cases j <;> fin_cases a <;> fin_cases b <;>
+      simp [pointerUnitary, Matrix.mul_apply, Fintype.sum_prod_type, Fin.sum_univ_two,
+        P₀, P₁, σX, Matrix.one_apply]
+  rw [hself]
+  exact ⟨hsq, hsq⟩
+
+theorem pointer_reads_basis :
+    pointerUnitary.mulVec (tensorKet ket0 ket0) = tensorKet ket0 ket0 ∧
+    pointerUnitary.mulVec (tensorKet ket1 ket0) = tensorKet ket1 ket1 := by
+  constructor <;> funext ⟨i, j⟩ <;> fin_cases i <;> fin_cases j <;>
+    simp [Matrix.mulVec, dotProduct, Fintype.sum_prod_type, Fin.sum_univ_two,
+      pointerUnitary, P₀, P₁, σX, Matrix.one_apply, tensorKet, ket0, ket1]
+
+theorem color_eigenbasis (level : ℝ) (hlevel : 0 < level) :
+    colorCasimir level *ᵥ ket0 = 0 ∧ colorCasimir level *ᵥ ket1 = (level : ℂ) • ket1 ∧
+    (0 : ℝ) ≠ level := by
+  refine ⟨?_, ?_, ne_of_lt hlevel⟩ <;>
+    funext i <;> fin_cases i <;>
+    simp [colorCasimir, Matrix.mulVec_diagonal, ket0, ket1]
+
+end
+
+end QBDMathlib.Ch10
+```
+
+**Verification Summary:**
+
+The Lean 4 kernel with Mathlib verifies that the logical basis projectors form a complete orthogonal resolution of the identity that diagonalizes the color-Casimir observable with distinct eigenvalues. It further certifies that the explicit controlled-pointer matrix is unitary and correlates the two logical basis states with orthogonal pointer states. All matrix identities are checked symbolically without approximation. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Basis Measurability** <Ref id="10.1.6" label="§10.1.6" />.
+
+### 10.1.6.3 Commentary: Color Readout {#10.1.6.3}
 
 :::info[**Interpretation of single-shot readout via orthogonal pointer states**]
 :::
@@ -568,7 +1146,100 @@ Measuring the pointer gives probabilities $|\alpha|^2$ and $|\beta|^2$. Since $P
 
 Q.E.D.
 
-### 10.1.7.1 Diagram: Color Measurement {#10.1.7.1}
+### 10.1.7.1 Type-Theoretic Validation via Lean 4 and Mathlib {#10.1.7.1}
+
+:::note[**Lean 4 Encoding of Qubit Optimality**]
+:::
+
+Type-theoretic certification of the composite qubit optimality assembly uniting stability, distinctness, controllability, and measurability established in **Qubit Optimality** <Ref id="10.1.2" label="§10.1.2" /> proceeds via the following verification strategy:
+
+1.  **Model:** The combined logical writhe labels, orbit-invariant isotopy relation, square-summable configuration space, gapped logical-leakage Hamiltonian, encoded $\mathfrak{su}(2)$ control algebra, and unitary color-pointer readout.
+2.  **Certified Claims:** Under the supplied Hamiltonian, isotopy, and control hypotheses, the logical pair carries identical charge, lies in disjoint isotopy and orthogonal configuration sectors, maintains a spectral gap with monotonic escape suppression, supports three-dimensional $\mathfrak{su}(2)$ control preserving total writhe, and admits exact unitary pointer readout.
+3.  **Scope Boundary:** Uniqueness among all possible physical encodings is bounded by the supplied physical premises; the formal assembly certifies simultaneous satisfaction of all four operational criteria rather than an exhaustive search over arbitrary graph families.
+
+```lean
+module
+
+public import QBD.Ch10.L10_1_4_TopologicalDistinctness
+public import QBDMathlib.Ch10.L10_1_3_TopologicalStability
+public import QBDMathlib.Ch10.L10_1_5_StateControllability
+public import QBDMathlib.Ch10.L10_1_6_BasisMeasurability
+public import Mathlib.Analysis.InnerProductSpace.l2Space
+
+@[expose] public section
+
+namespace QBDMathlib.Ch10
+
+open QBD.Ch10
+
+/-- Distinct ambient-isotopy classes follow when the label of an isotopic
+configuration can change only by a ribbon permutation. -/
+theorem logical_isotopy_distinct {Ω : Type*} (label : Ω → WritheTriple)
+    (Isotopic : Ω → Ω → Prop)
+    (label_invariant : ∀ a b, Isotopic a b → ∃ p : RibbonPerm, p.act (label a) = label b)
+    {a b : Ω} (ha : label a = wZero) (hb : label b = wOne) : ¬ Isotopic a b := by
+  intro h
+  obtain ⟨p, hp⟩ := label_invariant a b h
+  rw [ha, hb] at hp
+  exact no_ribbon_permutation_maps_logical_zero_to_one p hp
+
+/-- The closed configuration Hilbert-space sectors specified by orbit support
+are orthogonal, including for states with infinite support. -/
+theorem logical_configuration_orthogonality {Ω : Type*} (label : Ω → WritheTriple)
+    (ψ η : lp (fun _ : Ω => ℂ) 2)
+    (hψ : ∀ g, ψ g ≠ 0 → ∃ p : RibbonPerm, p.act wZero = label g)
+    (hη : ∀ g, η g ≠ 0 → ∃ p : RibbonPerm, p.act wOne = label g) :
+    inner ℂ ψ η = 0 := by
+  rw [lp.inner_eq_tsum]
+  have disjoint (g : Ω) : inner ℂ (ψ g) (η g) = 0 := by
+    by_cases hz : ψ g = 0
+    · simp [hz]
+    by_cases ho : η g = 0
+    · simp [ho]
+    obtain ⟨p, hp⟩ := hψ g hz
+    obtain ⟨q, hq⟩ := hη g ho
+    exact (distinct_permutation_orbits p q (hp.trans hq.symm)).elim
+  calc
+    _ = ∑' _ : Ω, (0 : ℂ) := tsum_congr disjoint
+    _ = 0 := tsum_zero
+
+/-- The selected pair meets the stated storage, control, and readout criteria. -/
+theorem qubit_optimality [Fintype C] [Fintype L] [Fintype N] [DecidableEq N]
+    (H : GappedHamiltonian C L) (Γ₀ : ℝ) (hΓ : 0 < Γ₀)
+    (α β : ℝ) (ha : α ≠ 0) (hb : β ≠ 0)
+    (W : Matrix N (Fin 2) ℂ) (hW : W.conjTranspose * W = 1)
+    (T : Matrix N N ℂ) (hT : T * W = (-3 : ℂ) • W)
+    (level : ℝ) (hlevel : 0 < level) :
+    (totalWrithe wZero = -3 ∧ totalWrithe wOne = -3 ∧
+      electricCharge wZero = -1 ∧ electricCharge wOne = -1) ∧
+    (∀ p q : RibbonPerm, p.act wZero ≠ q.act wOne) ∧
+    (∀ (ψ : C → ℂ) (η : L → ℂ), (∑ i, Complex.normSq (ψ i)) = 1 →
+      (∑ j, Complex.normSq (η j)) = 1 →
+      H.gap ≤ (∑ j, Complex.normSq (η j) * H.leakageEnergy j) -
+        ∑ i, Complex.normSq (ψ i) * H.logicalEnergy i) ∧
+    StrictAnti (escapeEnvelope Γ₀) ∧
+    generatedControls α β = su2 ∧ Module.finrank ℝ (generatedControls α β) = 3 ∧
+    (∀ A, (1 - W * W.conjTranspose) * (encodedControl W A * W) = 0 ∧
+      T * (encodedControl W A * W) = (-3 : ℂ) • (encodedControl W A * W)) ∧
+    ((colorCasimir level).mulVec ket0 = 0 ∧
+      (colorCasimir level).mulVec ket1 = (level : ℂ) • ket1 ∧ (0 : ℝ) ≠ level) ∧
+    (pointerUnitary.conjTranspose * pointerUnitary = 1 ∧
+      pointerUnitary * pointerUnitary.conjTranspose = 1) ∧
+    (pointerUnitary.mulVec (tensorKet ket0 ket0) = tensorKet ket0 ket0 ∧
+      pointerUnitary.mulVec (tensorKet ket1 ket0) = tensorKet ket1 ket1) :=
+  ⟨logical_labels.2.2, distinct_permutation_orbits, normalized_energy_separation H,
+    escape_envelope_strictAnti hΓ, generated_controls_eq_su2 α β ha hb,
+    generated_controls_finrank α β ha hb, encoded_control_preserves_code_and_writhe W hW T hT,
+    color_eigenbasis level hlevel, pointer_is_unitary, pointer_reads_basis⟩
+
+end QBDMathlib.Ch10
+```
+
+**Verification Summary:**
+
+The Lean 4 kernel with Mathlib assembles the four preceding lemmas into a single machine-checked certificate for the topological qubit architecture. It additionally verifies ambient-isotopy separation and Hilbert-space orthogonality on square-summable configuration amplitudes supported on distinct permutation orbits. Every component depends strictly on standard Lean and Mathlib foundations. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Qubit Optimality** <Ref id="10.1.2" label="§10.1.2" />.
+
+### 10.1.7.2 Diagram: Color Measurement {#10.1.7.2}
 
 :::note[**Schematic of State-Dependent Interaction by Gauge Fields**]
 :::
@@ -657,7 +1328,7 @@ The preceding chapters concern local defects and the controls that act on them. 
 | $\mathcal{R}_H$ | Hadamard gate rewrite process (admitted coherent drive) | [§10.6.1](/monograph/players/computation/10.6/#10.6.1) |
 | $T_{local}$ | Local temperature of a graph region | [§10.6.2.1](/monograph/players/computation/10.6/#10.6.2.1) |
 | $\mathcal{R}_{CZ}$ | Controlled-Z gate rewrite process (matched projector interaction) | [§10.7.1](/monograph/players/computation/10.7/#10.7.1) |
-| $\sigma_{eff}$ | Effective stress syndrome | [§10.7.2.2](/monograph/players/computation/10.7/#10.7.2.2) |
+| $\sigma_{eff}$ | Effective stress syndrome | [§10.7.2.3](/monograph/players/computation/10.7/#10.7.2.3) |
 | $\mathcal{R}_T$ | T-gate rewrite process (Self-Braiding) | [§10.8.1](/monograph/players/computation/10.8/#10.8.1) |
 | $\mathcal{C}_{QBD}$ | Ribbon category of collared framed tangles | [§10.8.3](/monograph/players/computation/10.8/#10.8.3) |
 | $\theta_X$ | Ribbon twist isomorphism (positive full framing rotation) | [§10.8.7](/monograph/players/computation/10.8/#10.8.7) |
@@ -685,6 +1356,24 @@ The **Braid Code Stabilizer Group**, denoted $\mathcal{S}$, is defined as the ab
 1.  **Geometric Stabilizers:** For every fundamental 3-cycle $\gamma$ in the braid lattice, the operator $S_{\text{geom}}^{(\gamma)} = \prod_{e \in \gamma} Z_e$ enforces the geometric closure condition, possessing the eigenvalue $-1$ for valid cycles and $+1$ for broken cycles.
 2.  **Ribbon Stabilizers:** For every plaquette $p$ defining a segment of a ribbon $k$, the operator $S_{\text{ribbon}}^{(k,p)} = \prod_{e \in p} Z_e$ enforces the structural connectivity of the strand, possessing the eigenvalue $+1$ for intact ribbons and $-1$ for frayed or disconnected segments.
 3.  **Vertex Stabilizers:** For every vertex $v$ in the braid subgraph, the operator $S_{\text{vert}}^{(v)} = \prod_{e \in \text{star}(v)} X_e$ enforces the conservation of flux at the node, possessing the eigenvalue $+1$ for valid flow and $-1$ for phase defects.
+
+The excerpt gives the three check supports and the signed closure. Commutativity of the represented family uses the overlap condition from the braid code consistency proof.
+
+**Lean 4 (`QBD.Ch10.T10_2_2_BraidCodeConsistency`):**
+```lean
+inductive GeneratedSignedChecks (checks : J → SignedPauli n) : SignedPauli n → Prop
+  | identity : GeneratedSignedChecks checks SignedPauli.one
+  | generator (j : J) : GeneratedSignedChecks checks (checks j)
+  | product : GeneratedSignedChecks checks a → GeneratedSignedChecks checks b →
+      GeneratedSignedChecks checks (a.mul b)
+  | inverse : GeneratedSignedChecks checks a → GeneratedSignedChecks checks a.inv
+
+def braidChecks [DecidableEq V] (G : SimpleGraph V n) (H : CycleIncidence m n)
+    (plaquette : R → RibbonPlaquette G) : (Fin m ⊕ R) ⊕ V → PauliOp n
+  | .inl (.inl i) => pureZ (H i)
+  | .inl (.inr p) => pureZ (plaquette p).edges
+  | .inr v => G.vertexCheck v
+```
 
 ### 10.2.1.1 Diagram: Stabilizer Schematics {#10.2.1.1}
 
@@ -720,7 +1409,7 @@ The **Braid Code Stabilizer Group**, denoted $\mathcal{S}$, is defined as the ab
 :::info[**Definition of Topological Integrity Rules**]
 :::
 
-The **Stabilizer Group** <Ref id="10.2.1" label="§10.2.1" /> introduces the "Stabilizer Group" for the braid code. In quantum error correction, stabilizers are operators that check for errors without destroying the quantum state. Here, these operators are not arbitrary matrices; they are geometric checks on the graph. This framework directly applies the stabilizer formalism pioneered by <Cite id="A.42" label="(Gottesman, 1997)" />, which generalizes the idea of parity checks to the quantum domain. Just as Gottesman's stabilizers define a codespace as the +1 eigenspace of a group of Pauli operators, the geometric stabilizers define the physical vacuum as the subspace satisfying all topological consistency conditions.
+The **Stabilizer Group** <Ref id="10.2.1" label="§10.2.1" /> introduces the "Stabilizer Group" for the braid code. In quantum error correction, stabilizers are operators that check for errors without destroying the quantum state. Here, these operators are not arbitrary matrices; they are geometric checks on the graph. This framework directly applies the stabilizer formalism pioneered by <Cite id="A.50" label="(Gottesman, 1997)" />, which generalizes the idea of parity checks to the quantum domain. Just as Gottesman's stabilizers define a codespace as the +1 eigenspace of a group of Pauli operators, the geometric stabilizers define the physical vacuum as the subspace satisfying all topological consistency conditions.
 
 * **Geometric Checks:** These verify that every 3-cycle is closed. A broken cycle signals a "bit-flip" error.
 * **Ribbon Integrity:** These ensure the ribbons are not frayed or cut.
@@ -749,30 +1438,37 @@ The proof proceeds via Direct Construction, establishing a mutually commuting se
 │
 ├── 10.2.3 Lemma: Geometric Commutation
 │   ├── 10.2.3.1 Proof: Geometric Commutation
-│   └── 10.2.3.2 Commentary: Even-Overlap Rule
+│   ├── 10.2.3.2 Validation: Lean 4 Core
+│   └── 10.2.3.3 Commentary: Even-Overlap Rule
 │
 ├── 10.2.4 Lemma: Bit-Flip Localization
 │   ├── 10.2.4.1 Proof: Bit-Flip Localization
-│   └── 10.2.4.2 Commentary: Error Triangulation
+│   ├── 10.2.4.2 Validation: Lean 4 Core
+│   └── 10.2.4.3 Commentary: Error Triangulation
 │
 ├── 10.2.5 Lemma: Ribbon Integrity Commutation
 │   ├── 10.2.5.1 Proof: Ribbon Integrity Commutation
-│   └── 10.2.5.2 Commentary: Strand Verification
+│   ├── 10.2.5.2 Validation: Lean 4 Core
+│   └── 10.2.5.3 Commentary: Strand Verification
 │
 ├── 10.2.6 Lemma: Fraying Detection
 │   ├── 10.2.6.1 Proof: Fraying Detection
-│   └── 10.2.6.2 Commentary: Fray Identification
+│   ├── 10.2.6.2 Validation: Lean 4 Core
+│   └── 10.2.6.3 Commentary: Fray Identification
 │
 ├── 10.2.7 Lemma: Vertex Commutation
 │   ├── 10.2.7.1 Proof: Vertex Commutation
-│   └── 10.2.7.2 Commentary: Flow Consistency
+│   ├── 10.2.7.2 Validation: Lean 4 Core
+│   └── 10.2.7.3 Commentary: Flow Consistency
 │
 ├── 10.2.8 Lemma: Phase Error Detection
 │   ├── 10.2.8.1 Proof: Phase Error Detection
-│   └── 10.2.8.2 Commentary: Phase Flip Discovery
+│   ├── 10.2.8.2 Validation: Lean 4 Core
+│   └── 10.2.8.3 Commentary: Phase Flip Discovery
 │
 └── 10.2.9 Proof: Braid Code Consistency
-    └── 10.2.9.1 Calculation: Stabilizer Commutativity Verification
+    ├── 10.2.9.1 Calculation: Stabilizer Commutativity Verification
+    └── 10.2.9.2 Validation: Lean 4 Core
 ```
 
 ---
@@ -863,7 +1559,86 @@ $$
 
 Q.E.D.
 
-### 10.2.3.2 Commentary: Even-Overlap Rule {#10.2.3.2}
+### 10.2.3.2 Type-Theoretic Validation via Lean 4 Core {#10.2.3.2}
+
+:::note[**Lean 4 Encoding of Geometric Commutation**]
+:::
+
+Type-theoretic certification of the binary symplectic commutation law for geometric cycle checks and vertex checks established in **Geometric Commutation** <Ref id="10.2.3" label="§10.2.3" /> proceeds via the following verification strategy:
+
+1.  **Model:** Finite binary Pauli operators represented by bit-vector supports over a finite edge set, equipped with the mod-2 symplectic inner product.
+2.  **Certified Claims:** Every pair of pure-$Z$ geometric checks commutes identically, the symplectic inner product is symmetric, and a pure-$Z$ cycle check commutes with a pure-$X$ vertex check if and only if their edge overlap has even cardinality.
+3.  **Scope Boundary:** Operators are abstracted to their binary Pauli supports modulo overall phases; global phase composition is handled separately in the signed Pauli assembly.
+
+```lean
+module
+
+public import QBD.Ch10.Defs
+
+@[expose] public section
+
+namespace QBD.Ch10
+
+@[simp] theorem parityOn_false (es : List α) : parityOn (fun _ => false) es = false := by
+  induction es with
+  | nil => rfl
+  | cons e es ih => simp [parityOn, ih]
+
+theorem parityOn_even_iff (p : α → Bool) (es : List α) :
+    parityOn p es = false ↔ (es.filter p).length % 2 = 0 := by
+  induction es with
+  | nil => simp [parityOn]
+  | cons e es ih =>
+    cases h : p e
+    · simpa [parityOn, h] using ih
+    · simp only [parityOn, h, List.filter_cons, ↓reduceIte, List.length_cons]
+      cases hp : parityOn p es <;> simp [hp] at ih ⊢ <;> omega
+
+theorem symplectic_symm (a b : PauliOp n) : symplecticInner a b = symplecticInner b a := by
+  unfold symplecticInner
+  congr 1
+  funext e
+  cases a.1 e <;> cases a.2 e <;> cases b.1 e <;> cases b.2 e <;> decide
+
+theorem geometric_commute (c d : Support n) : pauliCommutes (pureZ c) (pureZ d) := by
+  simp [pauliCommutes, symplecticInner, pureZ]
+
+theorem geometric_vertex_commutes_iff (c s : Support n) :
+    pauliCommutes (pureZ c) (pureX s) ↔ overlapSize c s % 2 = 0 := by
+  simpa [pauliCommutes, symplecticInner, pureX, pureZ, overlapSize] using
+    parityOn_even_iff (fun e => c e && s e) (List.finRange n)
+
+theorem parityOn_single (es : List (Fin n)) (nodup : es.Nodup) (e : Fin n)
+    (s : Support n) :
+    parityOn (fun f => s f && single e f) es = (decide (e ∈ es) && s e) := by
+  induction es with
+  | nil => simp [parityOn]
+  | cons f es ih =>
+    have h := List.nodup_cons.mp nodup
+    simp only [parityOn, ih h.2]
+    by_cases he : f = e
+    · subst f
+      simp [single, h.1]
+    · simp [single, he, Ne.symm he]
+
+@[simp] theorem singleX_bit (z : Support n) (e : Fin n) :
+    symplecticInner (pureZ z) (singleX e) = z e := by
+  simpa [symplecticInner, singleX, pureX, pureZ] using
+    parityOn_single (List.finRange n) (List.nodup_finRange n) e z
+
+@[simp] theorem singleZ_bit (x : Support n) (e : Fin n) :
+    symplecticInner (pureX x) (singleZ e) = x e := by
+  simp only [symplecticInner, singleZ, pureX, pureZ, Bool.and_false, Bool.xor_false]
+  simpa using parityOn_single (List.finRange n) (List.nodup_finRange n) e x
+
+end QBD.Ch10
+```
+
+**Verification Summary:**
+
+The Lean 4 Core kernel verifies the exact equivalence between binary symplectic vanishing and even-cardinality support overlap. Consequently, all pure-$Z$ geometric checks mutually commute, and geometric-vertex commutation reduces strictly to the even-overlap rule. All proofs are constructive and kernel-checked. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Geometric Commutation** <Ref id="10.2.3" label="§10.2.3" />.
+
+### 10.2.3.3 Commentary: Even-Overlap Rule {#10.2.3.3}
 
 :::info[**Preservation of Commutativity via Topological Intersection**]
 :::
@@ -927,7 +1702,51 @@ The single check detects any of the three flips and leaves their locations indis
 
 Q.E.D.
 
-### 10.2.4.2 Commentary: Error Triangulation {#10.2.4.2}
+### 10.2.4.2 Type-Theoretic Validation via Lean 4 Core {#10.2.4.2}
+
+:::note[**Lean 4 Encoding of Bit-Flip Localization**]
+:::
+
+Type-theoretic certification of the incidence-column criteria for detecting and localizing single-edge bit-flip errors established in **Bit-Flip Localization** <Ref id="10.2.4" label="§10.2.4" /> proceeds via the following verification strategy:
+
+1.  **Model:** A finite cycle-edge incidence matrix over Booleans paired with the binary bit-flip syndrome map induced by pure-$Z$ cycle checks.
+2.  **Certified Claims:** The syndrome of a single-edge $X$ error equals the corresponding column of the cycle-edge incidence matrix; all single-edge bit flips are detectable if and only if every column is nonzero, and uniquely localizable if and only if all columns are pairwise distinct.
+3.  **Scope Boundary:** The verification characterizes localization strictly in terms of incidence-column nondegeneracy and distinctness; verifying those conditions on a specific graph embedding is an input hypothesis.
+
+```lean
+module
+
+public import QBD.Ch10.L10_2_3_GeometricCommutation
+
+@[expose] public section
+
+namespace QBD.Ch10
+
+def bitSyndrome (H : CycleIncidence m n) (e : Fin n) : Support m :=
+  fun j => symplecticInner (pureZ (H j)) (singleX e)
+
+theorem bit_syndrome_column (H : CycleIncidence m n) (e : Fin n) :
+    bitSyndrome H e = fun j => H j e := by
+  funext j
+  exact singleX_bit (H j) e
+
+theorem bit_flips_detectable_iff (H : CycleIncidence m n) :
+    (∀ e, bitSyndrome H e ≠ fun _ => false) ↔
+    (∀ e, (fun j => H j e) ≠ fun _ => false) := by simp [bit_syndrome_column]
+
+theorem bit_flips_distinguishable_iff (H : CycleIncidence m n) :
+    (∀ e f, e ≠ f → bitSyndrome H e ≠ bitSyndrome H f) ↔
+    (∀ e f, e ≠ f → (fun j => H j e) ≠ (fun j => H j f)) := by
+  simp [bit_syndrome_column]
+
+end QBD.Ch10
+```
+
+**Verification Summary:**
+
+The Lean 4 Core kernel proves that the single-edge bit-flip syndrome coincides identically with the corresponding column of the cycle incidence matrix. Both detectability and unique localization therefore reduce without loss to nonzero and pairwise distinct incidence columns. No external axioms are required. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Bit-Flip Localization** <Ref id="10.2.4" label="§10.2.4" />.
+
+### 10.2.4.3 Commentary: Error Triangulation {#10.2.4.3}
 
 :::info[**Interpretation of localization via measured edge signatures**]
 :::
@@ -1015,7 +1834,44 @@ $$
 
 Q.E.D.
 
-### 10.2.5.2 Commentary: Strand Verification {#10.2.5.2}
+### 10.2.5.2 Type-Theoretic Validation via Lean 4 Core {#10.2.5.2}
+
+:::note[**Lean 4 Encoding of Ribbon Integrity Commutation**]
+:::
+
+Type-theoretic certification of the commutation of four-edge ribbon plaquette checks with all geometric and vertex checks established in **Ribbon Integrity Commutation** <Ref id="10.2.5" label="§10.2.5" /> proceeds via the following verification strategy:
+
+1.  **Model:** A finite simple graph with four-edge ribbon plaquettes whose incidence at every vertex has even degree (zero or two incident edges).
+2.  **Certified Claims:** Every ribbon plaquette overlaps every vertex star in an even number of edges, so each pure-$Z$ ribbon integrity check commutes with every geometric check and every vertex check.
+3.  **Scope Boundary:** The four-edge plaquette incidence structure is encoded via the ribbon plaquette record on a finite simple graph; physical confinement of ribbons to such plaquettes is a structural premise.
+
+```lean
+module
+
+public import QBD.Ch10.L10_2_3_GeometricCommutation
+
+@[expose] public section
+
+namespace QBD.Ch10
+
+theorem ribbon_star_even [DecidableEq V] {G : SimpleGraph V n}
+    (p : RibbonPlaquette G) (v : V) : overlapSize p.edges (G.star v) % 2 = 0 := by
+  rcases p.degree v with h | h <;> simp [h]
+
+theorem ribbon_commutes [DecidableEq V] {G : SimpleGraph V n}
+    (p : RibbonPlaquette G) (c : Support n) (v : V) :
+    pauliCommutes (pureZ p.edges) (pureZ c) ∧
+      pauliCommutes (pureZ p.edges) (G.vertexCheck v) :=
+  ⟨geometric_commute _ _, (geometric_vertex_commutes_iff _ _).2 (ribbon_star_even p v)⟩
+
+end QBD.Ch10
+```
+
+**Verification Summary:**
+
+The Lean 4 Core kernel verifies that a four-edge ribbon plaquette meets any vertex star in an even number of edges. Combined with the binary symplectic rule, this guarantees exact commutation of every ribbon integrity check with all geometric cycle checks and all vertex star checks. The proof compiles cleanly in Lean Core. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Ribbon Integrity Commutation** <Ref id="10.2.5" label="§10.2.5" />.
+
+### 10.2.5.3 Commentary: Strand Verification {#10.2.5.3}
 
 :::info[**Confirmation of Ribbon Connectivity via Segment Stabilizers**]
 :::
@@ -1077,7 +1933,52 @@ over $\mathbb F_2$, because the shared mark cancels.
 
 Q.E.D.
 
-### 10.2.6.2 Commentary: Fray Identification {#10.2.6.2}
+### 10.2.6.2 Type-Theoretic Validation via Lean 4 Core {#10.2.6.2}
+
+:::note[**Lean 4 Encoding of Fraying Detection**]
+:::
+
+Type-theoretic certification of the adjacent-plaquette syndrome localization for internal ribbon rung fraying errors established in **Fraying Detection** <Ref id="10.2.6" label="§10.2.6" /> proceeds via the following verification strategy:
+
+1.  **Model:** A finite chain of adjacent ribbon plaquettes sharing internal rungs so that each internal rung belongs exclusively to its two flanking plaquettes.
+2.  **Certified Claims:** An $X$ error on an internal rung triggers the ribbon syndrome on precisely its two adjacent plaquettes, and this adjacent-pair syndrome map is injective across all internal rungs.
+3.  **Scope Boundary:** Injectivity applies to single-rung errors along a contiguous ribbon strip; multi-rung error chains and boundary rungs outside the strip are not covered by the single-rung localization map.
+
+```lean
+module
+
+public import QBD.Ch10.L10_2_4_BitFlipLocalization
+
+@[expose] public section
+
+namespace QBD.Ch10
+
+def rungSyndrome (S : RibbonStrip k n) (i : Fin k) : Support (k + 1) :=
+  bitSyndrome S.incidence (S.rung i)
+
+theorem rung_syndrome_pair (S : RibbonStrip k n) (i : Fin k) (j : Fin (k + 1)) :
+    rungSyndrome S i j = true ↔ j = i.castSucc ∨ j = i.succ := by
+  simp [rungSyndrome, bit_syndrome_column, S.adjacent]
+
+theorem rung_syndrome_injective (S : RibbonStrip k n) {i j : Fin k}
+    (h : rungSyndrome S i = rungSyndrome S j) : i = j := by
+  have hj := (rung_syndrome_pair S j i.castSucc).mp
+    (congrFun h i.castSucc ▸ (rung_syndrome_pair S i i.castSucc).mpr (Or.inl rfl))
+  have hi := (rung_syndrome_pair S i j.castSucc).mp
+    (congrFun h.symm j.castSucc ▸ (rung_syndrome_pair S j j.castSucc).mpr (Or.inl rfl))
+  apply Fin.ext
+  rcases hi with hi | hi <;> rcases hj with hj | hj <;>
+    have h₁ := congrArg Fin.val hi <;> have h₂ := congrArg Fin.val hj <;>
+    simp only [Fin.val_castSucc, Fin.val_succ] at h₁ h₂ <;> omega
+
+end QBD.Ch10
+```
+
+**Verification Summary:**
+
+The Lean 4 Core kernel confirms that any single internal-rung bit flip activates exactly the two flanking ribbon plaquette checks. Because distinct internal rungs activate distinct adjacent pairs, the rung syndrome uniquely identifies the frayed rung location. All claims follow constructively from finite index arithmetic. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Fraying Detection** <Ref id="10.2.6" label="§10.2.6" />.
+
+### 10.2.6.3 Commentary: Fray Identification {#10.2.6.3}
 
 :::info[**Interpretation of the fraying signature via strip incidence**]
 :::
@@ -1145,7 +2046,40 @@ Together with the cycle-star and plaquette-star relations (**Geometric Commutati
 
 Q.E.D.
 
-### 10.2.7.2 Commentary: Flow Consistency {#10.2.7.2}
+### 10.2.7.2 Type-Theoretic Validation via Lean 4 Core {#10.2.7.2}
+
+:::note[**Lean 4 Encoding of Vertex Commutation**]
+:::
+
+Type-theoretic certification of the mutual commutation of all pure-$X$ vertex star checks on a finite simple graph established in **Vertex Commutation** <Ref id="10.2.7" label="§10.2.7" /> proceeds via the following verification strategy:
+
+1.  **Model:** Pure-$X$ Pauli operators supported on the incident-edge stars of vertices in a finite simple graph.
+2.  **Certified Claims:** Any two pure-$X$ Pauli supports have zero symplectic inner product, so all pairs of vertex star checks commute identically across the graph.
+3.  **Scope Boundary:** The result governs pairwise commutation of binary Pauli supports; phase factors in products of multiple checks are certified in the signed Pauli group assembly.
+
+```lean
+module
+
+public import QBD.Ch10.L10_2_3_GeometricCommutation
+
+@[expose] public section
+
+namespace QBD.Ch10
+
+theorem pureX_commute (a b : Support n) : pauliCommutes (pureX a) (pureX b) := by
+  simp [pauliCommutes, symplecticInner, pureX]
+
+theorem vertex_commute [DecidableEq V] (G : SimpleGraph V n) (u v : V) :
+    pauliCommutes (G.vertexCheck u) (G.vertexCheck v) := pureX_commute _ _
+
+end QBD.Ch10
+```
+
+**Verification Summary:**
+
+The Lean 4 Core kernel verifies directly from the binary symplectic form that pure-$X$ operators always commute. Applied to vertex stars, every pair of vertex checks commutes unconditionally regardless of shared edges or vertex adjacency. The proof is self-contained in Lean Core. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Vertex Commutation** <Ref id="10.2.7" label="§10.2.7" />.
+
+### 10.2.7.3 Commentary: Flow Consistency {#10.2.7.3}
 
 :::info[**Enforcement of Conservation Laws via Vertex Flux Checks**]
 :::
@@ -1230,7 +2164,53 @@ $$
 
 Q.E.D.
 
-### 10.2.8.2 Commentary: Phase Flip Discovery {#10.2.8.2}
+### 10.2.8.2 Type-Theoretic Validation via Lean 4 Core {#10.2.8.2}
+
+:::note[**Lean 4 Encoding of Phase Error Detection**]
+:::
+
+Type-theoretic certification of the endpoint-pair localization for single-edge phase errors on a finite simple graph established in **Phase Error Detection** <Ref id="10.2.8" label="§10.2.8" /> proceeds via the following verification strategy:
+
+1.  **Model:** A finite simple graph with distinct edge endpoints and no parallel edges, together with the binary phase syndrome produced by vertex star checks.
+2.  **Certified Claims:** A single-edge $Z$ error triggers the vertex syndrome at precisely its two incident endpoints, and the simplicity of the graph makes this phase-syndrome map injective on edges.
+3.  **Scope Boundary:** Injectivity holds for single-edge phase errors on simple graphs without parallel edges; multi-edge phase strings forming closed cycles lie in the kernel of the vertex syndrome.
+
+```lean
+module
+
+public import QBD.Ch10.L10_2_3_GeometricCommutation
+
+@[expose] public section
+
+namespace QBD.Ch10
+
+def phaseSyndrome [DecidableEq V] (G : SimpleGraph V n) (e : Fin n) (v : V) : Bool :=
+  symplecticInner (G.vertexCheck v) (singleZ e)
+
+theorem phase_syndrome_endpoints [DecidableEq V] (G : SimpleGraph V n) (e : Fin n) (v : V) :
+    phaseSyndrome G e v = true ↔ v = G.src e ∨ v = G.dst e := by
+  simp [phaseSyndrome, SimpleGraph.vertexCheck, SimpleGraph.star]
+
+theorem phase_syndrome_injective [DecidableEq V] (G : SimpleGraph V n) {e f : Fin n}
+    (h : phaseSyndrome G e = phaseSyndrome G f) : e = f := by
+  have hs := (phase_syndrome_endpoints G f (G.src e)).mp
+    (congrFun h (G.src e) ▸ (phase_syndrome_endpoints G e (G.src e)).mpr (Or.inl rfl))
+  have ht := (phase_syndrome_endpoints G f (G.dst e)).mp
+    (congrFun h (G.dst e) ▸ (phase_syndrome_endpoints G e (G.dst e)).mpr (Or.inr rfl))
+  rcases hs with hs | hs <;> rcases ht with ht | ht
+  · exact False.elim (G.loopless e (hs.trans ht.symm))
+  · exact G.simple e f (Or.inl ⟨hs, ht⟩)
+  · exact G.simple e f (Or.inr ⟨hs, ht⟩)
+  · exact False.elim (G.loopless e (hs.trans ht.symm))
+
+end QBD.Ch10
+```
+
+**Verification Summary:**
+
+The Lean 4 Core kernel proves that a single-edge phase error flips the vertex checks at its two endpoints and nowhere else. By the simple-graph uniqueness of unordered endpoint pairs, distinct edges yield distinct phase syndromes, guaranteeing unique single-phase localization. All steps are checked in Lean Core. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Phase Error Detection** <Ref id="10.2.8" label="§10.2.8" />.
+
+### 10.2.8.3 Commentary: Phase Flip Discovery {#10.2.8.3}
 
 :::info[**Dual Mechanism for Error Visibility via Vertex Endpoint Syndromes**]
 :::
@@ -1379,6 +2359,315 @@ Commutators near 0 confirm commutation where designed.
 **Conclusion:**
 The simulation confirms that all designed stabilizer pairs (disjoint and even-overlap) yield a commutator norm of exactly 0.0. Specifically, the vertex-geometric interaction with an even overlap (sharing 2 edges) commutes, validating the topological intersection rule. In contrast, the control case with an odd overlap yields a non-zero norm (128.0), confirming that the code correctly distinguishes valid topological intersections from errors. These results validate the consistency of the stabilizer group structure.
 
+### 10.2.9.2 Type-Theoretic Validation via Lean 4 Core {#10.2.9.2}
+
+:::note[**Lean 4 Encoding of Braid Code Consistency**]
+:::
+
+Type-theoretic certification of the abelian signed Pauli stabilizer group and full single-error localization for the braid code established in **Braid Code Consistency** <Ref id="10.2.2" label="§10.2.2" /> proceeds via the following verification strategy:
+
+1.  **Model:** Real signed Pauli operators on a finite edge set, generated by pure-$Z$ cycle and plaquette checks and pure-$X$ vertex star checks.
+2.  **Certified Claims:** Pairwise symplectic commutation makes the generated signed checks abelian. With even cycle-star overlaps, the all-$+1$ generators produce only phase-zero elements, so the stabilizer excludes $-I$. With nonzero, distinct incidence columns, syndromes localize single bit flips, internal-rung frays, and single-edge phase errors.
+3.  **Scope Boundary:** The phase-zero conclusion uses the all-$+1$ assignment. Commutativity holds for arbitrary sign assignments. The overlap and incidence conditions are hypotheses on the input data.
+
+```lean
+module
+
+public import QBD.Ch10.L10_2_5_RibbonIntegrityCommutation
+public import QBD.Ch10.L10_2_6_FrayingDetection
+public import QBD.Ch10.L10_2_7_VertexCommutation
+public import QBD.Ch10.L10_2_8_PhaseErrorDetection
+
+@[expose] public section
+
+namespace QBD.Ch10
+
+def pauliAdd (a b : PauliOp n) : PauliOp n :=
+  (fun e => Bool.xor (a.1 e) (b.1 e), fun e => Bool.xor (a.2 e) (b.2 e))
+
+def pauliIdentity : PauliOp n := pureX (fun _ => false)
+
+theorem parityOn_xor (p q : α → Bool) (es : List α) :
+    parityOn (fun e => Bool.xor (p e) (q e)) es =
+      Bool.xor (parityOn p es) (parityOn q es) := by
+  induction es with
+  | nil => rfl
+  | cons e es ih =>
+    simp only [parityOn, ih]
+    cases p e <;> cases q e <;> cases parityOn p es <;> cases parityOn q es <;> decide
+
+theorem symplectic_add_right (a b c : PauliOp n) :
+    symplecticInner a (pauliAdd b c) =
+      Bool.xor (symplecticInner a b) (symplecticInner a c) := by
+  unfold symplecticInner
+  rw [← parityOn_xor]
+  congr 1
+  funext e
+  change Bool.xor (a.1 e && Bool.xor (b.2 e) (c.2 e))
+    (a.2 e && Bool.xor (b.1 e) (c.1 e)) = _
+  cases a.1 e <;> cases a.2 e <;> cases b.1 e <;> cases b.2 e <;>
+    cases c.1 e <;> cases c.2 e <;> decide
+
+/-- Binary supports of products of the registered checks, with phases omitted. -/
+inductive GeneratedChecks (checks : J → PauliOp n) : PauliOp n → Prop
+  | identity : GeneratedChecks checks pauliIdentity
+  | generator (j : J) : GeneratedChecks checks (checks j)
+  | product : GeneratedChecks checks a → GeneratedChecks checks b →
+      GeneratedChecks checks (pauliAdd a b)
+
+private theorem commutes_identity (a : PauliOp n) : pauliCommutes a pauliIdentity := by
+  simp [pauliCommutes, symplecticInner, pauliIdentity, pureX]
+
+theorem generated_checks_commute {checks : J → PauliOp n}
+    (pairwise : ∀ i j, pauliCommutes (checks i) (checks j))
+    {a b : PauliOp n} (ha : GeneratedChecks checks a) (hb : GeneratedChecks checks b) :
+    pauliCommutes a b := by
+  have hgen (i : J) {p : PauliOp n} (hp : GeneratedChecks checks p) :
+      pauliCommutes (checks i) p := by
+    induction hp with
+    | identity => exact commutes_identity _
+    | generator j => exact pairwise i j
+    | product _ _ h₁ h₂ =>
+      unfold pauliCommutes at h₁ h₂ ⊢; simp [symplectic_add_right, h₁, h₂]
+  induction hb with
+  | identity => exact commutes_identity _
+  | generator j =>
+    rw [pauliCommutes, symplectic_symm]
+    exact hgen j ha
+  | product _ _ h₁ h₂ =>
+    unfold pauliCommutes at h₁ h₂ ⊢; simp [symplectic_add_right, h₁, h₂]
+
+
+/-- The real signed Paulis, in the order (-1)^phase X(x) Z(z). -/
+@[ext] structure SignedPauli (n : Nat) where
+  support : PauliOp n
+  phase : Bool
+
+def crossingPhase (a b : PauliOp n) : Bool :=
+  parityOn (fun e => a.2 e && b.1 e) (List.finRange n)
+
+def SignedPauli.mul (a b : SignedPauli n) : SignedPauli n :=
+  ⟨pauliAdd a.support b.support, Bool.xor (Bool.xor a.phase b.phase)
+    (crossingPhase a.support b.support)⟩
+
+def SignedPauli.one : SignedPauli n := ⟨pauliIdentity, false⟩
+
+def SignedPauli.inv (a : SignedPauli n) : SignedPauli n :=
+  ⟨a.support, Bool.xor a.phase (crossingPhase a.support a.support)⟩
+
+private theorem pauliAdd_assoc (a b c : PauliOp n) :
+    pauliAdd (pauliAdd a b) c = pauliAdd a (pauliAdd b c) := by
+  apply Prod.ext <;> funext e <;> exact Bool.xor_assoc _ _ _
+
+private theorem pauliAdd_comm (a b : PauliOp n) : pauliAdd a b = pauliAdd b a := by
+  apply Prod.ext <;> funext e <;> exact Bool.xor_comm _ _
+
+private theorem crossing_add_left (a b c : PauliOp n) :
+    crossingPhase (pauliAdd a b) c = Bool.xor (crossingPhase a c) (crossingPhase b c) := by
+  unfold crossingPhase
+  rw [← parityOn_xor]
+  congr 1
+  funext e
+  change (Bool.xor (a.2 e) (b.2 e) && c.1 e) = _
+  cases a.2 e <;> cases b.2 e <;> cases c.1 e <;> decide
+
+private theorem crossing_add_right (a b c : PauliOp n) :
+    crossingPhase a (pauliAdd b c) = Bool.xor (crossingPhase a b) (crossingPhase a c) := by
+  unfold crossingPhase
+  rw [← parityOn_xor]
+  congr 1
+  funext e
+  change (a.2 e && Bool.xor (b.1 e) (c.1 e)) = _
+  cases a.2 e <;> cases b.1 e <;> cases c.1 e <;> decide
+
+theorem SignedPauli.mul_assoc (a b c : SignedPauli n) :
+    (a.mul b).mul c = a.mul (b.mul c) := by
+  apply SignedPauli.ext
+  · exact pauliAdd_assoc _ _ _
+  · simp only [SignedPauli.mul, crossing_add_left, crossing_add_right]
+    simp only [Bool.xor_assoc, Bool.xor_left_comm, Bool.xor_comm]
+
+theorem SignedPauli.one_mul (a : SignedPauli n) : one.mul a = a := by
+  apply SignedPauli.ext
+  · apply Prod.ext <;> funext e <;> simp [one, mul, pauliAdd, pauliIdentity, pureX]
+  · simp [one, mul, crossingPhase, pauliIdentity, pureX]
+
+theorem SignedPauli.mul_one (a : SignedPauli n) : a.mul one = a := by
+  apply SignedPauli.ext
+  · apply Prod.ext <;> funext e <;> simp [one, mul, pauliAdd, pauliIdentity, pureX]
+  · simp [one, mul, crossingPhase, pauliIdentity, pureX]
+
+theorem SignedPauli.inv_mul (a : SignedPauli n) : a.inv.mul a = one := by
+  apply SignedPauli.ext
+  · apply Prod.ext <;> funext e <;> simp [inv, one, mul, pauliAdd, pauliIdentity, pureX]
+  · change Bool.xor (Bool.xor (Bool.xor a.phase (crossingPhase a.support a.support)) a.phase)
+      (crossingPhase a.support a.support) = false
+    cases a.phase <;> cases crossingPhase a.support a.support <;> decide
+
+theorem SignedPauli.mul_inv (a : SignedPauli n) : a.mul a.inv = one := by
+  apply SignedPauli.ext
+  · apply Prod.ext <;> funext e <;> simp [inv, one, mul, pauliAdd, pauliIdentity, pureX]
+  · change Bool.xor (Bool.xor a.phase (Bool.xor a.phase (crossingPhase a.support a.support)))
+      (crossingPhase a.support a.support) = false
+    cases a.phase <;> cases crossingPhase a.support a.support <;> decide
+
+theorem SignedPauli.mul_comm_of_symplectic (a b : SignedPauli n)
+    (h : pauliCommutes a.support b.support) : a.mul b = b.mul a := by
+  have hs : symplecticInner a.support b.support =
+      Bool.xor (crossingPhase b.support a.support) (crossingPhase a.support b.support) := by
+    simp only [symplecticInner, crossingPhase, ← parityOn_xor, Bool.and_comm]
+  have heq : crossingPhase b.support a.support = crossingPhase a.support b.support := by
+    simpa [pauliCommutes, hs] using h
+  apply SignedPauli.ext
+  · exact pauliAdd_comm _ _
+  · change Bool.xor (Bool.xor a.phase b.phase) (crossingPhase a.support b.support) =
+      Bool.xor (Bool.xor b.phase a.phase) (crossingPhase b.support a.support)
+    rw [heq, Bool.xor_comm a.phase b.phase]
+
+/-- The subgroup generated by checks carrying their registered signs. -/
+inductive GeneratedSignedChecks (checks : J → SignedPauli n) : SignedPauli n → Prop
+  | identity : GeneratedSignedChecks checks SignedPauli.one
+  | generator (j : J) : GeneratedSignedChecks checks (checks j)
+  | product : GeneratedSignedChecks checks a → GeneratedSignedChecks checks b →
+      GeneratedSignedChecks checks (a.mul b)
+  | inverse : GeneratedSignedChecks checks a → GeneratedSignedChecks checks a.inv
+
+theorem generated_signed_checks_abelian {checks : J → SignedPauli n}
+    (pairwise : ∀ i j, pauliCommutes (checks i).support (checks j).support)
+    {a b : SignedPauli n} (ha : GeneratedSignedChecks checks a)
+    (hb : GeneratedSignedChecks checks b) : a.mul b = b.mul a := by
+  have forget {p : SignedPauli n} (hp : GeneratedSignedChecks checks p) :
+      GeneratedChecks (fun j => (checks j).support) p.support := by
+    induction hp with
+    | identity => exact GeneratedChecks.identity
+    | generator j => exact GeneratedChecks.generator j
+    | product _ _ ha hb => exact GeneratedChecks.product ha hb
+    | inverse _ h => exact h
+  exact SignedPauli.mul_comm_of_symplectic a b
+    (generated_checks_commute pairwise (forget ha) (forget hb))
+/-- Z cycles, Z ribbon plaquettes, and X vertex stars in a single check family. -/
+def braidChecks [DecidableEq V] (G : SimpleGraph V n) (H : CycleIncidence m n)
+    (plaquette : R → RibbonPlaquette G) : (Fin m ⊕ R) ⊕ V → PauliOp n
+  | .inl (.inl i) => pureZ (H i)
+  | .inl (.inr p) => pureZ (plaquette p).edges
+  | .inr v => G.vertexCheck v
+
+theorem braid_checks_pairwise [DecidableEq V] (G : SimpleGraph V n)
+    (H : CycleIncidence m n) (plaquette : R → RibbonPlaquette G)
+    (even : ∀ i v, overlapSize (H i) (G.star v) % 2 = 0) :
+    ∀ i j, pauliCommutes (braidChecks G H plaquette i) (braidChecks G H plaquette j) := by
+  have mixed (i : Fin m ⊕ R) (v : V) :
+      pauliCommutes (braidChecks G H plaquette (.inl i)) (G.vertexCheck v) := by
+    cases i with
+    | inl i => exact (geometric_vertex_commutes_iff _ _).2 (even i v)
+    | inr p => exact (ribbon_commutes (plaquette p) (fun _ => false) v).2
+  intro i j
+  rcases i with i | u <;> rcases j with j | v
+  · cases i <;> cases j <;> exact geometric_commute _ _
+  · exact mixed i v
+  · rw [pauliCommutes, symplectic_symm]
+    exact mixed j u
+  · exact vertex_commute G u v
+
+theorem braid_stabilizer_phase_false [DecidableEq V] (G : SimpleGraph V n)
+    (H : CycleIncidence m n) (plaquette : R → RibbonPlaquette G)
+    (even : ∀ i v, overlapSize (H i) (G.star v) % 2 = 0)
+    {a : SignedPauli n}
+    (ha : GeneratedSignedChecks (fun j => ⟨braidChecks G H plaquette j, false⟩) a) :
+    a.phase = false := by
+  let xChecks := fun v => braidChecks G H plaquette (.inr v)
+  let zChecks := fun (i : Fin m ⊕ R) => braidChecks G H plaquette (.inl i)
+  have generators (i : Fin m ⊕ R) (v : V) :
+      crossingPhase (zChecks i) (xChecks v) = false := by
+    have h := braid_checks_pairwise G H plaquette even (.inl i) (.inr v)
+    cases i <;>
+      simpa [pauliCommutes, symplecticInner, crossingPhase, braidChecks, xChecks, zChecks,
+        pureZ, SimpleGraph.vertexCheck, pureX] using h
+  have crossZero {z x : PauliOp n}
+      (hz : GeneratedChecks zChecks z) (hx : GeneratedChecks xChecks x) :
+      crossingPhase z x = false := by
+    have crossGenerator (i : Fin m ⊕ R) :
+        crossingPhase (zChecks i) x = false := by
+      induction hx with
+      | identity => simp [crossingPhase, pauliIdentity, pureX]
+      | generator v => exact generators i v
+      | product _ _ ha hb => simp [crossing_add_right, ha, hb]
+    induction hz with
+    | identity => simp [crossingPhase, pauliIdentity, pureX]
+    | generator i => exact crossGenerator i
+    | product _ _ ha hb => simp [crossing_add_left, ha, hb]
+  have invariant {p : SignedPauli n}
+      (hp : GeneratedSignedChecks (fun j => ⟨braidChecks G H plaquette j, false⟩) p) :
+      GeneratedChecks xChecks (pureX p.support.1) ∧
+        GeneratedChecks zChecks (pureZ p.support.2) ∧ p.phase = false := by
+    induction hp with
+    | identity => exact ⟨.identity, .identity, rfl⟩
+    | generator j =>
+      rcases j with (i | r) | v
+      · exact ⟨.identity, GeneratedChecks.generator (checks := zChecks) (.inl i), rfl⟩
+      · exact ⟨.identity, GeneratedChecks.generator (checks := zChecks) (.inr r), rfl⟩
+      · exact ⟨.generator v, .identity, rfl⟩
+    | product _ _ h₁ h₂ =>
+      obtain ⟨hx₁, hz₁, hp₁⟩ := h₁
+      obtain ⟨hx₂, hz₂, hp₂⟩ := h₂
+      refine ⟨.product hx₁ hx₂, .product hz₁ hz₂, ?_⟩
+      simpa [SignedPauli.mul, hp₁, hp₂, crossingPhase, pureZ, pureX] using crossZero hz₁ hx₂
+    | inverse _ h =>
+      obtain ⟨hx, hz, hp⟩ := h
+      refine ⟨hx, hz, ?_⟩
+      simpa [SignedPauli.inv, hp, crossingPhase, pureZ, pureX] using crossZero hz hx
+  exact (invariant ha).2.2
+
+theorem neg_identity_not_in_braid_stabilizer [DecidableEq V] (G : SimpleGraph V n)
+    (H : CycleIncidence m n) (plaquette : R → RibbonPlaquette G)
+    (even : ∀ i v, overlapSize (H i) (G.star v) % 2 = 0) :
+    ¬ GeneratedSignedChecks (fun j => ⟨braidChecks G H plaquette j, false⟩)
+      ⟨pauliIdentity, true⟩ := by
+  intro h
+  cases braid_stabilizer_phase_false G H plaquette even h
+
+def BraidCodeConsistent [DecidableEq V] (G : SimpleGraph V n)
+    (H : CycleIncidence m n) (plaquette : Fin (k + 1) → RibbonPlaquette G)
+    (S : RibbonStrip k n)
+    : Prop :=
+    (∀ (sign : (Fin m ⊕ Fin (k + 1)) ⊕ V → Bool) a b,
+      GeneratedSignedChecks (fun j => ⟨braidChecks G H plaquette j, sign j⟩) a →
+      GeneratedSignedChecks (fun j => ⟨braidChecks G H plaquette j, sign j⟩) b →
+      a.mul b = b.mul a) ∧
+    (∀ a b, GeneratedChecks (braidChecks G H plaquette) a →
+      GeneratedChecks (braidChecks G H plaquette) b → pauliCommutes a b) ∧
+    (∀ e, bitSyndrome H e ≠ fun _ => false) ∧
+    (∀ e f, e ≠ f → bitSyndrome H e ≠ bitSyndrome H f) ∧
+    (∀ i j, symplecticInner (pureZ (plaquette j).edges) (singleX (S.rung i)) = true ↔
+      j = i.castSucc ∨ j = i.succ) ∧
+    (∀ i j, rungSyndrome S i = rungSyndrome S j → i = j) ∧
+    (∀ e v, phaseSyndrome G e v = true ↔ v = G.src e ∨ v = G.dst e) ∧
+    (∀ e f, phaseSyndrome G e = phaseSyndrome G f → e = f)
+
+theorem braid_code_consistency [DecidableEq V] (G : SimpleGraph V n)
+    (H : CycleIncidence m n) (plaquette : Fin (k + 1) → RibbonPlaquette G)
+    (S : RibbonStrip k n) (stripChecks : ∀ j, S.incidence j = (plaquette j).edges)
+    (even : ∀ i v, overlapSize (H i) (G.star v) % 2 = 0)
+    (nonzero : ∀ e, (fun j => H j e) ≠ fun _ => false)
+    (distinct : ∀ e f, e ≠ f → (fun j => H j e) ≠ (fun j => H j f)) :
+    BraidCodeConsistent G H plaquette S := by
+  have compatible := braid_checks_pairwise G H plaquette even
+  refine ⟨fun _ _ _ => generated_signed_checks_abelian compatible,
+    fun _ _ => generated_checks_commute compatible,
+    (bit_flips_detectable_iff H).2 nonzero, (bit_flips_distinguishable_iff H).2 distinct,
+    ?_, fun _ _ => rung_syndrome_injective S, phase_syndrome_endpoints G,
+    fun _ _ => phase_syndrome_injective G⟩
+  intro i j
+  rw [← stripChecks]
+  exact rung_syndrome_pair S i j
+
+end QBD.Ch10
+```
+
+**Verification Summary:**
+
+The Lean 4 Core kernel certifies the full group axioms for signed Pauli operators and proves that pairwise commuting generators produce a strictly abelian stabilizer group. Combining the six preceding lemmas, it establishes mutual commutation of all geometric, ribbon, and vertex checks alongside injective localization for single bit flips, rung frays, and phase errors. The entire formal assembly relies strictly on Lean Core. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Braid Code Consistency** <Ref id="10.2.2" label="§10.2.2" />.
+
 ---
 
 ### 10.2.Z Implications and Synthesis {#10.2.Z}
@@ -1418,6 +2707,26 @@ We establish topological fault tolerance by mapping logical errors to high-stres
 
 The **Logical Codespace**, denoted $\mathcal{C}_L$, is defined as the two-dimensional subspace of the global Hilbert space spanned by the orthonormal stable electron braid configurations, $\mathcal{C}_L = \text{span}\{|\beta_e\rangle, |\beta_{e*}\rangle\}$. This subspace is energetically protected by the mass gap of the vacuum, such that any state $|\psi\rangle \in \mathcal{C}_L$ is a simultaneous eigenstate of the full stabilizer group $\mathcal{S}$ with the specific code-defined syndrome vector.
 
+The excerpts model the encoded sector through an input matrix and describe the energy gap through a Hamiltonian structure. The specific braid embedding and its common stabilizer syndrome are supplied separately.
+
+**Lean 4 (`QBDMathlib.Ch10.L10_1_5_StateControllability`):**
+```lean
+def encodedControl [Fintype N] (W : Matrix N (Fin 2) ℂ) (A : LogicalMatrix) :
+    Matrix N N ℂ := W * A * W.conjTranspose
+```
+
+**Lean 4 (`QBDMathlib.Ch10.L10_1_3_TopologicalStability`):**
+```lean
+structure GappedHamiltonian (C L : Type) where
+  logicalEnergy : C → ℝ
+  leakageEnergy : L → ℝ
+  ceiling : ℝ
+  gap : ℝ
+  gap_pos : 0 < gap
+  logical_le : ∀ i, logicalEnergy i ≤ ceiling
+  leakage_ge : ∀ j, ceiling + gap ≤ leakageEnergy j
+```
+
 ### 10.3.1.1 Commentary: Information Sanctuary {#10.3.1.1}
 
 :::info[**Insulation of Qubits via Protected Subspaces**]
@@ -1450,22 +2759,27 @@ The proof proceeds via Direct Construction, utilizing topological distance and t
 │
 ├── 10.3.3 Lemma: Syndrome Flipping
 │   ├── 10.3.3.1 Proof: Syndrome Flipping
-│   └── 10.3.3.2 Commentary: Alarm System
+│   ├── 10.3.3.2 Validation: Lean 4 Core
+│   └── 10.3.3.3 Commentary: Alarm System
 │
 ├── 10.3.4 Lemma: Minimum Weight
 │   ├── 10.3.4.1 Proof: Minimum Weight
-│   └── 10.3.4.2 Commentary: Coincidence Robustness
+│   ├── 10.3.4.2 Validation: Lean 4 Core
+│   └── 10.3.4.3 Commentary: Coincidence Robustness
 │
 ├── 10.3.5 Lemma: Thermodynamic Correction
 │   ├── 10.3.5.1 Proof: Thermodynamic Correction
 │   ├── 10.3.5.2 Calculation: Code Distance Verification
-│   └── 10.3.5.3 Commentary: Thermodynamic Correction
+│   ├── 10.3.5.3 Validation: Lean 4 and Mathlib
+│   └── 10.3.5.4 Commentary: Thermodynamic Correction
 │
 ├── 10.3.6 Lemma: Vertex Fock Space Formalization
 │   ├── 10.3.6.1 Proof: Vertex Fock Space Formalization
-│   └── 10.3.6.2 Commentary: Vertex Fock Space Formalization
+│   ├── 10.3.6.2 Validation: Lean 4 and Mathlib
+│   └── 10.3.6.3 Commentary: Vertex Fock Space Formalization
 │
 └── 10.3.7 Proof: Topological Fault Tolerance
+    └── 10.3.7.1 Validation: Lean 4 and Mathlib
 ```
 
 ---
@@ -1520,7 +2834,81 @@ If the observed syndrome identifies $E$ up to a phase and a stabilizer, an inver
 
 Q.E.D.
 
-### 10.3.3.2 Commentary: Alarm System {#10.3.3.2}
+### 10.3.3.2 Type-Theoretic Validation via Lean 4 Core {#10.3.3.2}
+
+:::note[**Lean 4 Encoding of Syndrome Flipping**]
+:::
+
+Type-theoretic certification of the single-edge error detection and syndrome-sector orthogonality established in **Syndrome Flipping** <Ref id="10.3.3" label="§10.3.3" /> proceeds via the following verification strategy:
+
+1.  **Model:** A family of binary Pauli checks paired with an abstract signed-check representation and inner product obeying check self-adjointness and commutation-sign intertwining.
+2.  **Certified Claims:** Any edge covered by both a pure-$Z$ check and a pure-$X$ check produces a nonzero relative syndrome under single-edge $X$, $Y$, and $Z$ errors, and any error flipping a check maps codespace states into the $-1$ eigenspace strictly orthogonal to the $+1$ codespace.
+3.  **Scope Boundary:** Orthogonality is proved for any representation satisfying the signed-check intertwining and self-adjointness axioms; concrete matrix realizations are instantiated in the Mathlib fault-tolerance assembly.
+
+```lean
+module
+
+public import QBD.Ch10.L10_2_3_GeometricCommutation
+
+@[expose] public section
+
+namespace QBD.Ch10
+
+def relativeSyndrome (checks : J → PauliOp n) (e : PauliOp n) : J → Bool :=
+  fun j => symplecticInner (checks j) e
+
+theorem single_edge_detected (checks : J → PauliOp n) (e : Fin n)
+    (hz : ∃ j z, checks j = pureZ z ∧ z e = true)
+    (hx : ∃ j x, checks j = pureX x ∧ x e = true) :
+    (∃ j, relativeSyndrome checks (singleX e) j = true) ∧
+    (∃ j, relativeSyndrome checks (singleY e) j = true) ∧
+    (∃ j, relativeSyndrome checks (singleZ e) j = true) := by
+  obtain ⟨jz, z, hcheckz, hz⟩ := hz
+  obtain ⟨jx, x, hcheckx, hx⟩ := hx
+  refine ⟨⟨jz, ?_⟩, ⟨jz, ?_⟩, ⟨jx, ?_⟩⟩
+  · simp [relativeSyndrome, hcheckz, hz]
+  · rw [relativeSyndrome, hcheckz]
+    have h : symplecticInner (pureZ z) (singleY e) =
+        symplecticInner (pureZ z) (singleX e) := by
+      simp [symplecticInner, pureZ, singleY, singleX, pureX]
+    rw [h, singleX_bit, hz]
+  · simp [relativeSyndrome, hcheckx, hx]
+
+/-- Signed check action and inner-product identities needed for the sector argument.
+The commutation sign is defined by the binary Pauli supports. -/
+structure SyndromeModel (checks : J → PauliOp n) (State : Type) where
+  check : J → State → State
+  error : PauliOp n → State → State
+  neg : State → State
+  inner : State → State → Rat
+  check_isometry : ∀ j u v, inner (check j u) (check j v) = inner u v
+  inner_neg : ∀ u v, inner u (neg v) = -inner u v
+  check_error : ∀ j E u, check j (error E u) =
+    if relativeSyndrome checks E j then neg (error E (check j u)) else error E (check j u)
+
+theorem flipped_syndrome_orthogonal {checks : J → PauliOp n}
+    (M : SyndromeModel checks State) (E : PauliOp n) (j : J)
+    (flip : relativeSyndrome checks E j = true) (u v : State)
+    (hu : M.check j u = u) (hv : M.check j v = v) :
+    M.check j (M.error E v) = M.neg (M.error E v) ∧
+    M.inner u (M.error E v) = 0 := by
+  have hflip : M.check j (M.error E v) = M.neg (M.error E v) := by
+    simp [M.check_error, flip, hv]
+  refine ⟨hflip, ?_⟩
+  have h := M.check_isometry j u (M.error E v)
+  rw [hu, hflip, M.inner_neg] at h
+  have hn := congrArg Rat.num h
+  rw [Rat.neg_num] at hn
+  exact Rat.num_eq_zero.mp (by omega)
+
+end QBD.Ch10
+```
+
+**Verification Summary:**
+
+The Lean 4 Core kernel verifies that every single-edge Pauli error flips at least one covering check whenever the edge lies in both a pure-$Z$ and a pure-$X$ support. It further certifies that flipping any check reverses its eigenvalue on errored codespace states, forcing exact orthogonality to the uncorrupted codespace. All proofs are constructive in Lean Core. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Syndrome Flipping** <Ref id="10.3.3" label="§10.3.3" />.
+
+### 10.3.3.3 Commentary: Alarm System {#10.3.3.3}
 
 :::info[**Interpretation of the diagnostic alarm via signed check coverage**]
 :::
@@ -1588,7 +2976,78 @@ Moreover $Z_1|111\rangle=-|111\rangle$ and $Z_1|010\rangle=|010\rangle$, with bo
 
 Q.E.D.
 
-### 10.3.4.2 Commentary: Coincidence Robustness {#10.3.4.2}
+### 10.3.4.2 Type-Theoretic Validation via Lean 4 Core {#10.3.4.2}
+
+:::note[**Lean 4 Encoding of Minimum Weight**]
+:::
+
+Type-theoretic certification of the code-distance uniqueness and the exact distance-$3$ criterion established in **Minimum Weight** <Ref id="10.3.4" label="§10.3.4" /> proceeds via the following verification strategy:
+
+1.  **Model:** An abstract representation of Pauli actions on a codespace distinguishing scalar-acting stabilizers from nontrivial zero-syndrome logical operators by Pauli weight.
+2.  **Certified Claims:** Code distance is unique whenever it exists; if every zero-syndrome operator of weight at most $2$ acts as a scalar on the codespace then the code distance satisfies $d \ge 3$, and exhibiting a nontrivial zero-syndrome witness of weight $3$ pins the distance to $d = 3$.
+3.  **Scope Boundary:** The low-weight scalar condition and the weight-$3$ logical witness are explicit hypotheses on the concrete code family rather than automatically enumerated over an arbitrary graph.
+
+```lean
+module
+
+public import QBD.Ch10.L10_3_3_SyndromeFlipping
+
+@[expose] public section
+
+namespace QBD.Ch10
+
+/-- A representation of Pauli actions and the scalar action on a codespace. -/
+structure LogicalAction (n : Nat) (State Scalar : Type) where
+  code : State → Prop
+  action : PauliOp n → State → State
+  smul : Scalar → State → State
+
+def ActsAsScalar (A : LogicalAction n State Scalar) (P : PauliOp n) : Prop :=
+  ∃ c : Scalar, ∀ v, A.code v → A.action P v = A.smul c v
+
+def ZeroSyndrome (checks : J → PauliOp n) (P : PauliOp n) : Prop :=
+  ∀ j, relativeSyndrome checks P j = false
+
+def IsLogicalWeight (checks : J → PauliOp n) (A : LogicalAction n State Scalar)
+    (d : Nat) : Prop :=
+  ∃ P, pauliWeight P = d ∧ ZeroSyndrome checks P ∧ ¬ ActsAsScalar A P
+
+/-- A finite distance is a least realized logical weight. Codes with no such
+operator have no finite distance. -/
+def IsCodeDistance (checks : J → PauliOp n) (A : LogicalAction n State Scalar)
+    (d : Nat) : Prop :=
+  IsLogicalWeight checks A d ∧ ∀ k, IsLogicalWeight checks A k → d ≤ k
+
+theorem code_distance_unique {checks : J → PauliOp n} {A : LogicalAction n State Scalar}
+    {d e : Nat} (hd : IsCodeDistance checks A d) (he : IsCodeDistance checks A e) : d = e :=
+  Nat.le_antisymm (hd.2 _ he.1) (he.2 _ hd.1)
+
+theorem distance_at_least_three {checks : J → PauliOp n}
+    {A : LogicalAction n State Scalar} {d : Nat}
+    (distance : IsCodeDistance checks A d)
+    (low : ∀ P, ZeroSyndrome checks P → pauliWeight P ≤ 2 → ActsAsScalar A P) :
+    3 ≤ d := by
+  obtain ⟨P, hw, hz, hn⟩ := distance.1
+  apply Decidable.byContradiction; intro h
+  exact hn (low P hz (by omega))
+
+theorem distance_eq_three_of_witness {checks : J → PauliOp n}
+    {A : LogicalAction n State Scalar}
+    (low : ∀ P, ZeroSyndrome checks P → pauliWeight P ≤ 2 → ActsAsScalar A P)
+    (witness : IsLogicalWeight checks A 3) : IsCodeDistance checks A 3 := by
+  refine ⟨witness, ?_⟩
+  rintro k ⟨P, hw, hz, hn⟩
+  apply Decidable.byContradiction; intro h
+  exact hn (low P hz (by omega))
+
+end QBD.Ch10
+```
+
+**Verification Summary:**
+
+The Lean 4 Core kernel certifies that the minimum weight of a nontrivial zero-syndrome operator is uniquely determined. It proves that ruling out nontrivial logical operators of weight at most two establishes $d \ge 3$, and combining that exclusion with a weight-three logical witness yields exact distance $d = 3$. No external axioms are used. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Minimum Weight** <Ref id="10.3.4" label="§10.3.4" />.
+
+### 10.3.4.3 Commentary: Coincidence Robustness {#10.3.4.3}
 
 :::info[**Interpretation of code distance via a full stabilizer test**]
 :::
@@ -1706,7 +3165,222 @@ X0 X1 check sign: -1
 **Conclusion:**
 Both $X_0$ and $X_1$ flip the check to $+1$, so the check detects them but cannot distinguish them. The identity, $Z_0$, and $X_0X_1$ all give the baseline sign $-1$. This tests one check. The distance of a specified physical code depends on its full check family and the action of its low-weight zero-syndrome errors.
 
-### 10.3.5.3 Commentary: Thermodynamic Correction {#10.3.5.3}
+### 10.3.5.3 Type-Theoretic Validation via Lean 4 and Mathlib {#10.3.5.3}
+
+:::note[**Lean 4 Encoding of Thermodynamic Correction**]
+:::
+
+Type-theoretic certification of the trace-preserving recovery, exact single-error restoration, and the independent-noise fidelity lower bound established in **Thermodynamic Correction** <Ref id="10.3.5" label="§10.3.5" /> proceeds via the following verification strategy:
+
+1.  **Model:** Finite-dimensional matrix recovery channels built from orthogonal syndrome projectors and unitary inverters, together with binomial independent-edge error histories.
+2.  **Certified Claims:** The recovery channel is completely positive and trace-preserving, restores any codespace density matrix exactly whenever an error isolates a single syndrome sector whose inverter undoes it, and achieves pure-state fidelity at least $1 - \binom{n}{2} p^2$ under independent edge noise whenever zero- and single-error histories are recovered.
+3.  **Scope Boundary:** Exact recovery is conditional on the decoder isolating and inverting each single-error syndrome sector, and the quadratic failure bound assumes independent identical edge error probabilities.
+
+```lean
+module
+
+public import QBDMathlib.Ch10.Defs
+public import Mathlib.Data.Nat.Choose.Basic
+public import Mathlib.LinearAlgebra.Matrix.PosDef
+public import Mathlib.Probability.Distributions.Binomial
+
+@[expose] public section
+
+namespace QBDMathlib.Ch10
+
+noncomputable section
+
+open Matrix
+open scoped BigOperators
+
+abbrev Operator (N : Type*) := Matrix N N ℂ
+
+variable {N S : Type*} [Fintype N] [DecidableEq N] [Fintype S]
+
+structure Recovery (N S : Type*) [Fintype N] [DecidableEq N] [Fintype S] where
+  projector : S → Operator N
+  inverse : S → Operator N
+  hermitian : ∀ s, (projector s).conjTranspose = projector s
+  idempotent : ∀ s, projector s * projector s = projector s
+  orthogonal : ∀ s t, s ≠ t → projector s * projector t = 0
+  complete : ∑ s, projector s = 1
+  inverse_unitary : ∀ s, (inverse s).conjTranspose * inverse s = 1
+
+def Recovery.kraus (R : Recovery N S) (s : S) : Operator N :=
+  R.inverse s * R.projector s
+
+def Recovery.channel (R : Recovery N S) (ρ : Operator N) : Operator N :=
+  ∑ s, R.kraus s * ρ * (R.kraus s).conjTranspose
+
+theorem recovery_trace_preservation (R : Recovery N S) :
+    ∑ s, (R.kraus s).conjTranspose * R.kraus s = 1 := by
+  calc
+    _ = ∑ s, R.projector s := by
+      apply Finset.sum_congr rfl
+      intro s _
+      rw [Recovery.kraus, Matrix.conjTranspose_mul, R.hermitian,
+        ← Matrix.mul_assoc, Matrix.mul_assoc (R.projector s), R.inverse_unitary,
+        Matrix.mul_one, R.idempotent]
+    _ = 1 := R.complete
+
+theorem recovery_exact (R : Recovery N S) (code E ρ : Operator N) (s : S)
+    (hcode : code.conjTranspose = code) (hρ : code * ρ * code = ρ)
+    (isolated : ∀ t, t ≠ s → R.projector t * E * code = 0)
+    (selected : R.projector s * E * code = E * code)
+    (undo : R.inverse s * E * code = code) :
+    R.channel (E * ρ * E.conjTranspose) = ρ := by
+  have hterm (t : S) : R.kraus t * (E * ρ * E.conjTranspose) * (R.kraus t).conjTranspose =
+      (R.kraus t * E * code) * ρ * (R.kraus t * E * code).conjTranspose := by
+    conv_lhs => rw [← hρ]
+    simp only [Matrix.conjTranspose_mul, hcode, Matrix.mul_assoc]
+  have hcorrect : R.kraus s * E * code = code := by
+    simpa only [Recovery.kraus, Matrix.mul_assoc] using
+      calc
+        R.inverse s * (R.projector s * E * code) = R.inverse s * (E * code) :=
+          congrArg (fun a => R.inverse s * a) selected
+        _ = code := by simpa only [Matrix.mul_assoc] using undo
+  classical
+  rw [Recovery.channel, Finset.sum_eq_single s]
+  · rw [hterm, hcorrect, hcode, hρ]
+  · intro t _ hts
+    rw [hterm]
+    have hz : R.kraus t * E * code = 0 := by
+      simpa only [Recovery.kraus, Matrix.mul_assoc, Matrix.mul_zero] using
+        congrArg (fun a => R.inverse t * a) (isolated t hts)
+    simp [hz]
+  · simp
+
+/-- The mass of the zero- and one-error histories of independent edge noise. -/
+def successfulMass (n : ℕ) (p : ℝ) : ℝ :=
+  (1 - p)^n + (n : ℝ) * p * (1 - p)^(n - 1)
+
+theorem independent_error_bound (n : ℕ) (p : ℝ) (hp : 0 ≤ p) (hp₁ : p ≤ 1) :
+    1 - (n.choose 2 : ℝ) * p^2 ≤ successfulMass n p := by
+  cases n with
+  | zero => simp [successfulMass]
+  | succ n =>
+    induction n with
+    | zero => norm_num [successfulMass]
+    | succ n ih =>
+      have hpow : (1 - p)^n ≤ 1 := pow_le_one₀ (sub_nonneg.mpr hp₁) (by linarith)
+      have hfactor : 0 ≤ ((n + 1 : ℕ) : ℝ) * p^2 := by positivity
+      have hstep : ((n + 1 : ℕ) : ℝ) * p^2 * (1 - p)^n ≤
+          ((n + 1 : ℕ) : ℝ) * p^2 := by
+        simpa only [mul_one] using mul_le_mul_of_nonneg_left hpow hfactor
+      have hmass : successfulMass (n + 2) p = successfulMass (n + 1) p -
+          ((n + 1 : ℕ) : ℝ) * p^2 * (1 - p)^n := by
+        simp only [successfulMass, Nat.add_sub_cancel, show n + 2 - 1 = n + 1 by omega,
+          pow_succ' (1 - p) n, pow_succ' (1 - p) (n + 1), Nat.cast_add, Nat.cast_one,
+          Nat.cast_ofNat]
+        ring
+      have hchoose : (((n + 2).choose 2 : ℕ) : ℝ) =
+          ((n + 1).choose 2 : ℝ) + ((n + 1 : ℕ) : ℝ) := by
+        rw [show (n + 2).choose 2 = (n + 1).choose 1 + (n + 1).choose 2 from
+          Nat.choose_succ_succ (n + 1) 1, Nat.cast_add, Nat.choose_one_right, add_comm]
+      change 1 - ((n + 2).choose 2 : ℝ) * p^2 ≤ successfulMass (n + 2) p
+      rw [hmass, hchoose]
+      linarith only [ih, hstep]
+
+/-- Fidelity of a pure input against a mixture, with conditional overlaps for
+each history. Corrected histories have overlap one. -/
+theorem pure_state_fidelity_bound {History : Type*} [Fintype History]
+    (corrected : Finset History) (prob overlap : History → ℝ)
+    (nonnegProb : ∀ h, 0 ≤ prob h) (nonnegOverlap : ∀ h, 0 ≤ overlap h)
+    (exactRecovery : ∀ h ∈ corrected, overlap h = 1)
+    (n : ℕ) (p : ℝ) (hp : 0 ≤ p) (hp₁ : p ≤ 1)
+    (mass : ∑ h ∈ corrected, prob h = successfulMass n p) :
+    1 - (n.choose 2 : ℝ) * p^2 ≤ ∑ h, prob h * overlap h := by
+  classical
+  calc
+    _ ≤ successfulMass n p := independent_error_bound n p hp hp₁
+    _ = ∑ h ∈ corrected, prob h * overlap h := by
+      rw [← mass]
+      exact Finset.sum_congr rfl fun h hh => by rw [exactRecovery h hh, mul_one]
+    _ ≤ _ := Finset.sum_le_sum_of_subset_of_nonneg (Finset.subset_univ _) fun h _ _ =>
+      mul_nonneg (nonnegProb h) (nonnegOverlap h)
+
+theorem recovery_preserves_trace (R : Recovery N S) (ρ : Operator N) :
+    (R.channel ρ).trace = ρ.trace := by
+  calc
+    _ = ∑ s, Matrix.trace ((R.kraus s).conjTranspose * R.kraus s * ρ) := by
+      rw [Recovery.channel, Matrix.trace_sum]
+      apply Finset.sum_congr rfl
+      intro s _
+      rw [Matrix.trace_mul_comm, Matrix.mul_assoc]
+    _ = Matrix.trace ((∑ s, (R.kraus s).conjTranspose * R.kraus s) * ρ) := by
+      rw [Finset.sum_mul, Matrix.trace_sum]
+    _ = _ := by rw [recovery_trace_preservation, Matrix.one_mul]
+
+open scoped ComplexOrder unitInterval
+open MeasureTheory
+
+theorem recovery_positive (R : Recovery N S) {ρ : Operator N} (hρ : ρ.PosSemidef) :
+    (R.channel ρ).PosSemidef :=
+  Matrix.posSemidef_sum _ fun s _ => hρ.mul_mul_conjTranspose_same (R.kraus s)
+
+def pureDensity (ψ : N → ℂ) : Operator N := Matrix.vecMulVec ψ (star ψ)
+
+def pureOverlap (ψ : N → ℂ) (ρ : Operator N) : ℝ :=
+  (star ψ ⬝ᵥ ρ *ᵥ ψ).re
+
+omit [DecidableEq N] in
+theorem pure_overlap_nonnegative (ψ : N → ℂ) {ρ : Operator N} (hρ : ρ.PosSemidef) :
+    0 ≤ pureOverlap ψ ρ :=
+  (Complex.nonneg_iff.mp (hρ.dotProduct_mulVec_nonneg ψ)).1
+
+omit [DecidableEq N] in
+theorem normalized_pure_overlap (ψ : N → ℂ) (hψ : star ψ ⬝ᵥ ψ = 1) :
+    pureOverlap ψ (pureDensity ψ) = 1 := by
+  simp [pureOverlap, pureDensity, Matrix.vecMulVec_mulVec, hψ]
+
+/-- Aggregate the recovered output over the independent error-count distribution. -/
+def iidRecoveredState (n : ℕ) (p : I) (output : ℕ → Operator N) : Operator N :=
+  ∑ k ∈ Finset.range (n + 1),
+    ((ProbabilityTheory.binomial n p).real {k} : ℂ) • output k
+
+omit [DecidableEq N] in
+theorem iid_pure_state_fidelity_bound (n : ℕ) (p : I) (ψ : N → ℂ)
+    (hψ : star ψ ⬝ᵥ ψ = 1) (output : ℕ → Operator N)
+    (positive : ∀ k, (output k).PosSemidef)
+    (corrected : ∀ k ≤ 1, output k = pureDensity ψ) :
+    1 - (n.choose 2 : ℝ) * (p : ℝ)^2 ≤ pureOverlap ψ (iidRecoveredState n p output) := by
+  have overlap_eq (k : ℕ) (hk : k ≤ 1) : pureOverlap ψ (output k) = 1 := by
+    rw [corrected k hk, normalized_pure_overlap ψ hψ]
+  have split :
+      pureOverlap ψ (iidRecoveredState n p output) =
+        ∑ k ∈ Finset.range (n + 1),
+          (ProbabilityTheory.binomial n p).real {k} * pureOverlap ψ (output k) := by
+    simp [pureOverlap, iidRecoveredState, Matrix.sum_mulVec, dotProduct_sum,
+      Matrix.smul_mulVec, dotProduct_smul, Complex.mul_re]
+  rw [split]
+  refine (independent_error_bound n p p.property.1 p.property.2).trans ?_
+  cases n with
+  | zero => simp [successfulMass, overlap_eq 0 (by decide)]
+  | succ n =>
+    calc
+      _ = ∑ k ∈ ({0, 1} : Finset ℕ),
+          (ProbabilityTheory.binomial (n + 1) p).real {k} * pureOverlap ψ (output k) := by
+        simp [successfulMass, ProbabilityTheory.binomial_real_singleton,
+          overlap_eq 0 (by decide), overlap_eq 1 (by decide)]
+      _ ≤ _ := by
+        apply Finset.sum_le_sum_of_subset_of_nonneg
+        · intro k hk
+          simp at hk
+          rcases hk with rfl | rfl <;> simp
+        · intro k _ _
+          exact mul_nonneg (by rw [ProbabilityTheory.binomial_real_singleton]; exact ProbabilityTheory.binomial_nonneg)
+            (pure_overlap_nonnegative ψ (positive k))
+
+end
+
+end QBDMathlib.Ch10
+```
+
+**Verification Summary:**
+
+The Lean 4 kernel with Mathlib verifies trace preservation, positivity, and exact codespace restoration for syndrome-directed Kraus recovery channels. It also proves the elementary binomial inequality bounding the zero- and one-error probability mass from below by $1 - \binom{n}{2}p^2$, transferring this bound directly to pure-state recovery fidelity. All steps are checked symbolically with zero placeholders. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Thermodynamic Correction** <Ref id="10.3.5" label="§10.3.5" />.
+
+### 10.3.5.4 Commentary: Thermodynamic Correction {#10.3.5.4}
 
 :::info[**Interpretation of vacuum repair via a specified recovery channel**]
 :::
@@ -1778,7 +3452,77 @@ If the mode is admissible throughout $\mathcal H_N$, the first identity is $I_{\
 
 Q.E.D.
 
-### 10.3.6.2 Commentary: Vertex Fock Space Formalization {#10.3.6.2}
+### 10.3.6.2 Type-Theoretic Validation via Lean 4 and Mathlib {#10.3.6.2}
+
+:::note[**Lean 4 Encoding of Vertex Fock Space Formalization**]
+:::
+
+Type-theoretic certification of the Hilbert direct-sum decomposition and partial-isometry mode removal on the vertex Fock space established in **Vertex Fock Space Formalization** <Ref id="10.3.6" label="§10.3.6" /> proceeds via the following verification strategy:
+
+1.  **Model:** A square-summable $\ell^2$ Hilbert direct sum of complex Hilbert spaces indexed by graph vertex count $N \in \mathbb{N}$, paired with an isometric insertion map from a closed subspace of sector $N$ into sector $N + 1$.
+2.  **Certified Claims:** Distinct graph-size sectors are mutually orthogonal in the Fock inner product, and the Hilbert adjoint of an isometric mode insertion acts as a left inverse on the inserted subspace while annihilating its orthogonal complement.
+3.  **Scope Boundary:** The formalization certifies the abstract Hilbert-space direct-sum and adjoint-removal structure for arbitrary sector Hilbert spaces without fixing a specific microscopic vertex-creation interaction.
+
+```lean
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Adjoint
+public import Mathlib.Analysis.InnerProductSpace.l2Space
+
+@[expose] public section
+
+namespace QBDMathlib.Ch10
+
+noncomputable section
+
+variable (H : ℕ → Type*) [∀ N, NormedAddCommGroup (H N)] [∀ N, InnerProductSpace ℂ (H N)]
+
+/-- The square-summable Hilbert direct sum of the graph-size sectors. -/
+abbrev VertexFockSpace := lp H 2
+
+def sizeSector (N : ℕ) (v : H N) : VertexFockSpace H := lp.single 2 N v
+
+theorem size_sectors_orthogonal {N M : ℕ} (different : N ≠ M) (u : H N) (v : H M) :
+    inner ℂ (sizeSector H N u) (sizeSector H M v) = 0 := by
+  rw [sizeSector, lp.inner_single_left]
+  simp [sizeSector, Pi.single_eq_of_ne different]
+
+variable [∀ N, FiniteDimensional ℂ (H N)]
+
+/-- A legal insertion maps the eligible subspace into the next size sector. -/
+abbrev Insertion (N : ℕ) (E : Submodule ℂ (H N)) := E →ₗᵢ[ℂ] H (N + 1)
+
+def removeMode {N : ℕ} {E : Submodule ℂ (H N)} (V : Insertion H N E) :
+    H (N + 1) →ₗ[ℂ] E := V.toLinearMap.adjoint
+
+theorem remove_insert {N : ℕ} {E : Submodule ℂ (H N)} (V : Insertion H N E) :
+    (removeMode H V).comp V.toLinearMap = LinearMap.id := by
+  apply LinearMap.ext
+  intro x
+  apply ext_inner_left ℂ
+  intro y
+  change inner ℂ y (V.toLinearMap.adjoint (V x)) = inner ℂ y x
+  rw [LinearMap.adjoint_inner_right]
+  exact V.inner_map_map y x
+
+theorem remove_orthogonal {N : ℕ} {E : Submodule ℂ (H N)} (V : Insertion H N E)
+    (w : H (N + 1)) (h : ∀ x : E, inner ℂ (V x) w = 0) :
+    removeMode H V w = 0 := by
+  apply ext_inner_left ℂ
+  intro x
+  rw [inner_zero_right, removeMode, LinearMap.adjoint_inner_right]
+  exact h x
+
+end
+
+end QBDMathlib.Ch10
+```
+
+**Verification Summary:**
+
+The Lean 4 kernel with Mathlib verifies that embedding fixed-size graph Hilbert spaces into an $\ell^2$ direct sum yields exact orthogonality between distinct vertex-count sectors. It further certifies that the adjoint of any isometric vertex-insertion operator cleanly inverts insertion and annihilates orthogonal states. All operator-theoretic properties follow from standard Mathlib Hilbert-space foundations. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Vertex Fock Space Formalization** <Ref id="10.3.6" label="§10.3.6" />.
+
+### 10.3.6.3 Commentary: Vertex Fock Space Formalization {#10.3.6.3}
 
 :::info[**Graph-Size Superpositions and the Scope of Vertex Modes**]
 :::
@@ -1838,6 +3582,118 @@ For a fixed legal insertion with isometry $J$ on its eligible sector, $J^\dagger
 
 Q.E.D.
 
+### 10.3.7.1 Type-Theoretic Validation via Lean 4 and Mathlib {#10.3.7.1}
+
+:::note[**Lean 4 Encoding of Topological Fault Tolerance**]
+:::
+
+Type-theoretic certification of the integrated fault-tolerance assembly combining braid-check syndrome orthogonality, code distance, recovery fidelity, and Fock-space adjoint removal established in **Topological Fault Tolerance** <Ref id="10.3.2" label="§10.3.2" /> proceeds via the following verification strategy:
+
+1.  **Model:** The combined braid stabilizer checks, signed syndrome representation, distance-$3$ logical action, Kraus recovery channel, independent-noise fidelity model, and vertex Fock-space insertion map.
+2.  **Certified Claims:** Every single-edge $X$, $Y$, or $Z$ error flips a braid check and maps codespace states to an orthogonal syndrome sector; the low-weight scalar criterion and weight-$3$ witness fix $d = 3$; the recovery channel is positive, trace-preserving, exact on isolated errors, and satisfies the $1 - \binom{n}{2}p^2$ fidelity bound; and vertex-mode adjoint removal inverts insertion cleanly.
+3.  **Scope Boundary:** Nonzero incidence columns, the low-weight scalar condition, decoder isolation, and independent edge noise remain explicit structural hypotheses on the physical realization.
+
+```lean
+module
+
+public import QBD.Ch10.T10_2_2_BraidCodeConsistency
+public import QBD.Ch10.L10_3_4_MinimumWeight
+public import QBDMathlib.Ch10.L10_3_5_ThermodynamicCorrection
+public import QBDMathlib.Ch10.L10_3_6_VertexFockSpaceFormalization
+
+@[expose] public section
+
+namespace QBDMathlib.Ch10
+
+open QBD.Ch10
+open scoped ComplexOrder unitInterval
+
+abbrev BraidCheckIndex (m k : ℕ) (V : Type*) := (Fin m ⊕ Fin (k + 1)) ⊕ V
+
+def SingleEdgeError (e : Fin n) (E : PauliOp n) : Prop :=
+  E = singleX e ∨ E = singleY e ∨ E = singleZ e
+
+theorem braid_single_edge_syndrome [DecidableEq V] (G : QBD.Ch10.SimpleGraph V n)
+    (H : CycleIncidence m n) (plaquette : Fin (k + 1) → RibbonPlaquette G)
+    (nonzero : ∀ e, (fun j => H j e) ≠ fun _ => false)
+    (e : Fin n) (E : PauliOp n) (single : SingleEdgeError e E) :
+    ∃ j, relativeSyndrome (braidChecks G H plaquette) E j = true := by
+  have z : ∃ j, H j e = true := by
+    classical
+    by_contra h
+    apply nonzero e
+    funext j
+    cases hj : H j e
+    · rfl
+    · exact False.elim (h ⟨j, hj⟩)
+  obtain ⟨j, hj⟩ := z
+  have hx : G.star (G.src e) e = true := by simp [QBD.Ch10.SimpleGraph.star]
+  obtain ⟨dx, dy, dz⟩ := single_edge_detected (braidChecks G H plaquette) e
+    ⟨.inl (.inl j), H j, rfl, hj⟩ ⟨.inr (G.src e), _, rfl, hx⟩
+  rcases single with rfl | rfl | rfl
+  · exact dx
+  · exact dy
+  · exact dz
+
+theorem braid_single_edge_orthogonal [DecidableEq V] (G : QBD.Ch10.SimpleGraph V n)
+    (H : CycleIncidence m n) (plaquette : Fin (k + 1) → RibbonPlaquette G)
+    (nonzero : ∀ e, (fun j => H j e) ≠ fun _ => false)
+    (M : SyndromeModel (braidChecks G H plaquette) State)
+    (e : Fin n) (E : PauliOp n) (single : SingleEdgeError e E) (u v : State)
+    (hu : ∀ j, M.check j u = u) (hv : ∀ j, M.check j v = v) :
+    M.inner u (M.error E v) = 0 := by
+  obtain ⟨j, hj⟩ := braid_single_edge_syndrome G H plaquette nonzero e E single
+  exact (flipped_syndrome_orthogonal M E j hj u v (hu j) (hv j)).2
+
+/-- Synthesis for a specified braid check system, recovery round, and legal
+vertex mode. The low-weight scalar test is a premise on the full code. -/
+theorem topological_fault_tolerance [DecidableEq V] [Fintype N] [DecidableEq N] [Fintype S]
+    (G : QBD.Ch10.SimpleGraph V n) (H : CycleIncidence m n) (plaquette : Fin (k + 1) → RibbonPlaquette G)
+    (strip : RibbonStrip k n) (stripChecks : ∀ j, strip.incidence j = (plaquette j).edges)
+    (even : ∀ i v, overlapSize (H i) (G.star v) % 2 = 0)
+    (nonzero : ∀ e, (fun j => H j e) ≠ fun _ => false)
+    (distinct : ∀ e f, e ≠ f → (fun j => H j e) ≠ (fun j => H j f))
+    (A : LogicalAction n State Scalar)
+    (M : SyndromeModel (braidChecks G H plaquette) State)
+    (low : ∀ P, ZeroSyndrome (braidChecks G H plaquette) P → pauliWeight P ≤ 2 → ActsAsScalar A P)
+    (R : Recovery N S)
+    (sectors : ℕ → Type*) [∀ i, NormedAddCommGroup (sectors i)]
+    [∀ i, InnerProductSpace ℂ (sectors i)] [∀ i, FiniteDimensional ℂ (sectors i)]
+    {size : ℕ} {eligible : Submodule ℂ (sectors size)} (insert : Insertion sectors size eligible) :
+    BraidCodeConsistent G H plaquette strip ∧
+    (∀ e E, SingleEdgeError e E →
+      ∃ j, relativeSyndrome (braidChecks G H plaquette) E j = true) ∧
+    (∀ e E, SingleEdgeError e E → ∀ u v,
+      (∀ j, M.check j u = u) → (∀ j, M.check j v = v) → M.inner u (M.error E v) = 0) ∧
+    (∀ d, IsCodeDistance (braidChecks G H plaquette) A d → 3 ≤ d) ∧
+    (IsLogicalWeight (braidChecks G H plaquette) A 3 →
+      IsCodeDistance (braidChecks G H plaquette) A 3) ∧
+    (∑ s, (R.kraus s).conjTranspose * R.kraus s) = 1 ∧
+    (∀ code E ρ s, code.conjTranspose = code → code * ρ * code = ρ →
+      (∀ t, t ≠ s → R.projector t * E * code = 0) →
+      R.projector s * E * code = E * code → R.inverse s * E * code = code →
+      R.channel (E * ρ * E.conjTranspose) = ρ) ∧
+    (∀ p : I, ∀ ψ : N → ℂ, dotProduct (star ψ) ψ = 1 → ∀ output : ℕ → Operator N,
+      (∀ j, (output j).PosSemidef) → (∀ j ≤ 1, output j = pureDensity ψ) →
+      1 - (n.choose 2 : ℝ) * (p : ℝ)^2 ≤ pureOverlap ψ (iidRecoveredState n p output)) ∧
+    (∀ p : ℝ, 0 ≤ p → p ≤ 1 → 1 - (n.choose 2 : ℝ) * p^2 ≤ successfulMass n p) ∧
+    (removeMode sectors insert).comp insert.toLinearMap = LinearMap.id ∧
+    (∀ w, (∀ x, inner ℂ (insert x) w = 0) → removeMode sectors insert w = 0) :=
+  ⟨braid_code_consistency G H plaquette strip stripChecks even nonzero distinct,
+    braid_single_edge_syndrome G H plaquette nonzero,
+    braid_single_edge_orthogonal G H plaquette nonzero M,
+    fun _ hd => distance_at_least_three hd low, distance_eq_three_of_witness low,
+    recovery_trace_preservation R, recovery_exact R, iid_pure_state_fidelity_bound n,
+    independent_error_bound n, remove_insert sectors insert,
+    remove_orthogonal sectors insert⟩
+
+end QBDMathlib.Ch10
+```
+
+**Verification Summary:**
+
+The Lean 4 kernel with Mathlib unifies the syndrome-flipping, code-distance, thermodynamic-recovery, and Fock-space lemmas into a single fault-tolerance certificate. It bridges the binary braid checks directly to single-edge syndrome orthogonality and pairs that with exact recovery and quadratic error suppression. All dependencies remain strictly within standard Lean and Mathlib axioms. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Topological Fault Tolerance** <Ref id="10.3.2" label="§10.3.2" />.
+
 ---
 
 ### 10.3.Z Implications and Synthesis {#10.3.Z}
@@ -1869,6 +3725,31 @@ We define the Logical X gate as a conservative redistribution of local twist amo
 :::
 
 The **Writhe Shuffling** process (implementing the Logical X Gate, denoted $\mathcal{R}_X$) is defined as the specific sequence of PUC-compliant graph rewrites that transforms the internal writhe configuration from the symmetric vector $(-1, -1, -1)$ to the asymmetric vector $(-2, -1, 0)$ and vice versa. This process constitutes a conservative redistribution of local twist among the ribbons, constrained by the strict invariance of the total writhe $W$ and the linking number $L$.
+
+The excerpt formalizes the writhe transfer and its inverse. The linking invariant and graph rewrite admission require additional graph data.
+
+**Lean 4 (`QBD.Ch10.L10_4_3_WritheConservation`):**
+```lean
+inductive RibbonPair
+  | firstSecond | firstThird | secondThird
+
+structure WritheShuffle where
+  pair : RibbonPair
+  amount : Int
+
+def WritheShuffle.apply (s : WritheShuffle) (w : WritheTriple) : WritheTriple :=
+  match s.pair with
+  | .firstSecond => (w.1 - s.amount, w.2.1 + s.amount, w.2.2)
+  | .firstThird => (w.1 - s.amount, w.2.1, w.2.2 + s.amount)
+  | .secondThird => (w.1, w.2.1 - s.amount, w.2.2 + s.amount)
+
+def applyShuffles (steps : List WritheShuffle) (w : WritheTriple) : WritheTriple :=
+  steps.foldl (fun state step => step.apply state) w
+
+def logicalShuffle : WritheShuffle := ⟨.firstThird, 1⟩
+
+def inverseLogicalShuffle : WritheShuffle := ⟨.firstThird, -1⟩
+```
 
 ### 10.4.1.1 Diagram: X-Gate Topology {#10.4.1.1}
 
@@ -1920,13 +3801,16 @@ The proof proceeds via Direct Construction, executing a charge-conserving rewrit
 │
 ├── 10.4.3 Lemma: Writhe Conservation
 │   ├── 10.4.3.1 Proof: Writhe Conservation
-│   └── 10.4.3.2 Commentary: Writhe Shuffle
+│   ├── 10.4.3.2 Validation: Lean 4 Core
+│   └── 10.4.3.3 Commentary: Writhe Shuffle
 │
 ├── 10.4.4 Lemma: Charge Conservation
 │   ├── 10.4.4.1 Proof: Charge Conservation
-│   └── 10.4.4.2 Commentary: Conservation Permission
+│   ├── 10.4.4.2 Validation: Lean 4 Core
+│   └── 10.4.4.3 Commentary: Conservation Permission
 │
 └── 10.4.5 Proof: Logical X Gate
+    └── 10.4.5.1 Validation: Lean 4 and Mathlib
 ```
 
 ---
@@ -2001,7 +3885,70 @@ $$
 
 Q.E.D.
 
-### 10.4.3.2 Commentary: Writhe Shuffle {#10.4.3.2}
+### 10.4.3.2 Type-Theoretic Validation via Lean 4 Core {#10.4.3.2}
+
+:::note[**Lean 4 Encoding of Writhe Conservation**]
+:::
+
+Type-theoretic certification of the total-writhe invariance under arbitrary finite sequences of ribbon writhe shuffles established in **Writhe Conservation** <Ref id="10.4.3" label="§10.4.3" /> proceeds via the following verification strategy:
+
+1.  **Model:** Integer writhe triples acted upon by elementary pairwise writhe-transfer steps that add an integer shift to one ribbon and subtract it from a distinct partner ribbon.
+2.  **Certified Claims:** Every elementary writhe shuffle preserves the total writhe identically, every finite composition of shuffles preserves total writhe, and explicit single-step forward and inverse shuffles connect the logical $|0_L\rangle$ and $|1_L\rangle$ writhe triples.
+3.  **Scope Boundary:** The model certifies discrete integer writhe accounting along rewrite paths; physical energy barriers and continuous-time control scheduling are outside this combinatorial check.
+
+```lean
+module
+
+public import QBD.Ch10.Defs
+
+@[expose] public section
+
+namespace QBD.Ch10
+
+/-- The three unordered choices of ribbon pair. A signed amount selects direction. -/
+inductive RibbonPair
+  | firstSecond | firstThird | secondThird
+
+structure WritheShuffle where
+  pair : RibbonPair
+  amount : Int
+
+def WritheShuffle.apply (s : WritheShuffle) (w : WritheTriple) : WritheTriple :=
+  match s.pair with
+  | .firstSecond => (w.1 - s.amount, w.2.1 + s.amount, w.2.2)
+  | .firstThird => (w.1 - s.amount, w.2.1, w.2.2 + s.amount)
+  | .secondThird => (w.1, w.2.1 - s.amount, w.2.2 + s.amount)
+
+def applyShuffles (steps : List WritheShuffle) (w : WritheTriple) : WritheTriple :=
+  steps.foldl (fun state step => step.apply state) w
+
+theorem shuffle_preserves_writhe (s : WritheShuffle) (w : WritheTriple) :
+    totalWrithe (s.apply w) = totalWrithe w := by
+  obtain ⟨pair, amount⟩ := s
+  cases pair <;> simp [WritheShuffle.apply, totalWrithe] <;> omega
+
+theorem shuffles_preserve_writhe (steps : List WritheShuffle) (w : WritheTriple) :
+    totalWrithe (applyShuffles steps w) = totalWrithe w := by
+  induction steps generalizing w with
+  | nil => rfl
+  | cons s rest ih =>
+    exact (ih (s.apply w)).trans (shuffle_preserves_writhe s w)
+
+def logicalShuffle : WritheShuffle := ⟨.firstThird, 1⟩
+def inverseLogicalShuffle : WritheShuffle := ⟨.firstThird, -1⟩
+
+theorem logical_shuffle_path :
+    applyShuffles [logicalShuffle] wZero = wOne ∧
+    applyShuffles [inverseLogicalShuffle] wOne = wZero := by decide +kernel
+
+end QBD.Ch10
+```
+
+**Verification Summary:**
+
+The Lean 4 Core kernel verifies by integer arithmetic and list induction that transferring writhe between any pair of ribbons leaves the total writhe strictly invariant. It also certifies an explicit reversible shuffle pair mapping $(-1, -1, -1)$ to $(-2, -1, 0)$ and back. All claims are checked directly in Lean Core. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Writhe Conservation** <Ref id="10.4.3" label="§10.4.3" />.
+
+### 10.4.3.3 Commentary: Writhe Shuffle {#10.4.3.3}
 
 :::info[**Redistribution of Topology via Invariant Invariance**]
 :::
@@ -2090,7 +4037,50 @@ $$
 
 Q.E.D.
 
-### 10.4.4.2 Commentary: Conservation Permission {#10.4.4.2}
+### 10.4.4.2 Type-Theoretic Validation via Lean 4 Core {#10.4.4.2}
+
+:::note[**Lean 4 Encoding of Charge Conservation**]
+:::
+
+Type-theoretic certification of the electric-charge invariance along every writhe-shuffling rewrite sequence established in **Charge Conservation** <Ref id="10.4.4" label="§10.4.4" /> proceeds via the following verification strategy:
+
+1.  **Model:** The integer electric-charge functional defined as one-third of the total writhe on three-ribbon writhe triples under finite writhe-shuffle lists.
+2.  **Certified Claims:** Equal total writhe implies equal electric charge, every elementary writhe shuffle preserves electric charge, and every finite shuffle sequence starting from either logical basis triple maintains electric charge $Q = -1$.
+3.  **Scope Boundary:** Charge conservation is certified through the topological writhe-to-charge identity; coupling to external electromagnetic gauge fields is not modeled in this combinatorial layer.
+
+```lean
+module
+
+public import QBD.Ch10.L10_4_3_WritheConservation
+public import QBD.Ch10.L10_1_4_TopologicalDistinctness
+
+@[expose] public section
+
+namespace QBD.Ch10
+
+theorem charge_eq_of_writhe_eq {u v : WritheTriple}
+    (h : totalWrithe u = totalWrithe v) : electricCharge u = electricCharge v := by
+  simp only [electricCharge, h]
+
+theorem shuffle_preserves_charge (s : WritheShuffle) (w : WritheTriple) :
+    electricCharge (s.apply w) = electricCharge w :=
+  charge_eq_of_writhe_eq (shuffle_preserves_writhe s w)
+
+theorem logical_shuffle_charge (steps : List WritheShuffle) {w : WritheTriple}
+    (logical : w = wZero ∨ w = wOne) : electricCharge (applyShuffles steps w) = -1 := by
+  have h := charge_eq_of_writhe_eq (shuffles_preserve_writhe steps w)
+  rcases logical with rfl | rfl
+  · exact h.trans logical_labels.2.2.2.2.1
+  · exact h.trans logical_labels.2.2.2.2.2
+
+end QBD.Ch10
+```
+
+**Verification Summary:**
+
+The Lean 4 Core kernel confirms that electric charge is completely determined by total writhe and therefore remains invariant under all pairwise writhe transfers. Starting from either logical electron state, any finite sequence of writhe shuffles preserves $Q = -1$ exactly. The verification requires no external axioms. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Charge Conservation** <Ref id="10.4.4" label="§10.4.4" />.
+
+### 10.4.4.3 Commentary: Conservation Permission {#10.4.4.3}
 
 :::info[**Legality of Operations via Invariant Conservation Bounds**]
 :::
@@ -2161,6 +4151,69 @@ Thus an exact global color conservation law would need a matched model of the co
 
 Q.E.D.
 
+### 10.4.5.1 Type-Theoretic Validation via Lean 4 and Mathlib {#10.4.5.1}
+
+:::note[**Lean 4 Encoding of Logical X Gate**]
+:::
+
+Type-theoretic certification of the unitary logical bit-flip operator and its writhe- and charge-preserving encoded action established in **Logical X Gate** <Ref id="10.4.2" label="§10.4.2" /> proceeds via the following verification strategy:
+
+1.  **Model:** The $2 \times 2$ Pauli-$X$ matrix lifted through an isometric code embedding into an ambient Hilbert space carrying total-writhe ($-3$) and electric-charge ($-1$) operators, paired with the combinatorial writhe-shuffle path.
+2.  **Certified Claims:** Pauli-$X$ is Hermitian, involutive, and unitary and exchanges $|0\rangle$ with $|1\rangle$; its encoded lift acts as logical $X$ on the codespace, annihilates leakage, and preserves both the total-writhe and electric-charge eigenspaces alongside the reversible combinatorial shuffle path.
+3.  **Scope Boundary:** Realization of the encoded lift by a physical rewrite pulse and the isometric encoding into the charge $-1$ sector are supplied as explicit premises.
+
+```lean
+module
+
+public import QBD.Ch10.L10_4_4_ChargeConservation
+public import QBDMathlib.Ch10.L10_1_5_StateControllability
+
+@[expose] public section
+
+namespace QBDMathlib.Ch10
+
+open QBD.Ch10 Matrix
+noncomputable section
+
+theorem pauliX_hermitian : σX.conjTranspose = σX := by
+  ext i j
+  fin_cases i <;> fin_cases j <;> simp [σX]
+
+theorem pauliX_square : σX * σX = 1 := by
+  ext i j
+  fin_cases i <;> fin_cases j <;> simp [σX, Matrix.mul_apply, Fin.sum_univ_two]
+
+theorem pauliX_unitary : σX.conjTranspose * σX = 1 := by
+  rw [pauliX_hermitian, pauliX_square]
+
+theorem pauliX_swaps_basis : σX *ᵥ ket0 = ket1 ∧ σX *ᵥ ket1 = ket0 := by
+  constructor <;> funext i <;> fin_cases i <;>
+    simp [σX, ket0, ket1, Matrix.mulVec, dotProduct, Fin.sum_univ_two]
+
+theorem logical_x_gate [Fintype N] [DecidableEq N] (W : Matrix N (Fin 2) ℂ)
+    (hW : W.conjTranspose * W = 1) (total charge : Matrix N N ℂ)
+    (hw : total * W = (-3 : ℂ) • W) (hq : charge * W = (-1 : ℂ) • W) :
+    encodedControl W σX * W = W * σX ∧
+    (1 - W * W.conjTranspose) * (encodedControl W σX * W) = 0 ∧
+    total * (encodedControl W σX * W) = (-3 : ℂ) • (encodedControl W σX * W) ∧
+    charge * (encodedControl W σX * W) = (-1 : ℂ) • (encodedControl W σX * W) ∧
+    applyShuffles [logicalShuffle] wZero = wOne ∧
+    (∀ path, totalWrithe (applyShuffles path wZero) = -3 ∧
+      electricCharge (applyShuffles path wZero) = -1) := by
+  obtain ⟨hleak, htotal⟩ := encoded_control_preserves_code_and_writhe W hW total hw σX
+  refine ⟨encoded_control_restriction W hW σX, hleak, htotal, ?_, logical_shuffle_path.1,
+    fun path => ⟨(shuffles_preserve_writhe path wZero).trans logical_labels.2.2.1,
+      logical_shuffle_charge path (Or.inl rfl)⟩⟩
+  rw [encoded_control_restriction W hW, ← Matrix.mul_assoc, hq, Matrix.smul_mul]
+
+end
+end QBDMathlib.Ch10
+```
+
+**Verification Summary:**
+
+The Lean 4 kernel with Mathlib certifies the algebraic unitarity, involutivity, and basis-swapping action of the logical $X$ operator together with its subspace-preserving encoded lift. Combined with the Core writhe and charge conservation lemmas, it confirms that the logical bit flip leaves both total writhe and electric charge invariant. All identities are checked symbolically with zero placeholders. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Logical X Gate** <Ref id="10.4.2" label="§10.4.2" />.
+
 ---
 
 ### 10.4.Z Implications and Synthesis {#10.4.Z}
@@ -2205,13 +4258,16 @@ The proof proceeds via Direct Construction, exploiting state-dependent gauge int
 │
 ├── 10.5.2 Lemma: Singlet Transparency
 │   ├── 10.5.2.1 Proof: Singlet Transparency
-│   └── 10.5.2.2 Commentary: Invisible Qubit
+│   ├── 10.5.2.2 Validation: Lean 4 and Mathlib
+│   └── 10.5.2.3 Commentary: Invisible Qubit
 │
 ├── 10.5.3 Lemma: Color Phase
 │   ├── 10.5.3.1 Proof: Color Phase
-│   └── 10.5.3.2 Commentary: Phase Imprint
+│   ├── 10.5.3.2 Validation: Lean 4 and Mathlib
+│   └── 10.5.3.3 Commentary: Phase Imprint
 │
 └── 10.5.4 Proof: Logical Z Gate
+    └── 10.5.4.1 Validation: Lean 4 and Mathlib
 ```
 
 ---
@@ -2263,7 +4319,79 @@ The probe-induced phase on that sector is zero relative to free evolution.
 
 Q.E.D.
 
-### 10.5.2.2 Commentary: Invisible Qubit {#10.5.2.2}
+### 10.5.2.2 Type-Theoretic Validation via Lean 4 and Mathlib {#10.5.2.2}
+
+:::note[**Lean 4 Encoding of Singlet Transparency**]
+:::
+
+Type-theoretic certification of the exact dynamical transparency for a color-singlet subspace under a gauge-probe interaction Hamiltonian established in **Singlet Transparency** <Ref id="10.5.2" label="§10.5.2" /> proceeds via the following verification strategy:
+
+1.  **Model:** A finite sum of Kronecker-product probe couplings between system color generators and probe operators acting on a system-probe matrix algebra, together with a singlet projector annihilated by every color generator.
+2.  **Certified Claims:** The probe Hamiltonian annihilates the singlet-tensored-identity subspace identically, and the full matrix-exponential time evolution fixes that subspace for every real duration $t$.
+3.  **Scope Boundary:** Transparency relies on the exact singlet annihilation premise for the color generators; non-ideal couplings or higher-order leakage terms are outside this exact algebraic check.
+
+```lean
+module
+
+public import QBDMathlib.Ch10.Defs
+public import Mathlib.Analysis.Normed.Algebra.MatrixExponential
+public import Mathlib.Analysis.Matrix.Normed
+public import Mathlib.Analysis.SpecialFunctions.Exponential
+public import Mathlib.LinearAlgebra.Matrix.Kronecker
+
+@[expose] public section
+
+namespace QBDMathlib.Ch10
+
+open Matrix Complex
+open scoped Kronecker Matrix.Norms.Operator
+noncomputable section
+
+/-- Exponentiation preserves a scalar action on the image of a right factor. -/
+theorem exp_mul_of_eigen {A : Type*} [NormedRing A] [NormedAlgebra ℂ A] [CompleteSpace A]
+    (H P : A) (z : ℂ) (h : H * P = z • P) :
+    NormedSpace.exp H * P = Complex.exp z • P := by
+  have powers (n : ℕ) : H ^ n * P = z ^ n • P := by
+    induction n with
+    | zero => simp
+    | succ n ih => rw [pow_succ', mul_assoc, ih, mul_smul_comm, h, smul_smul, pow_succ]
+  rw [Complex.exp_eq_exp_ℂ]
+  simp only [NormedSpace.exp_eq_tsum ℂ]
+  rw [← (NormedSpace.expSeries_summable' (𝕂 := ℂ) H).tsum_mul_right P]
+  simp_rw [smul_mul_assoc, powers, smul_smul]
+  exact (NormedSpace.expSeries_summable' (𝕂 := ℂ) z).tsum_smul_const P
+
+def probeHamiltonian [Fintype G] (ρ : G → Matrix N N ℂ) (B : G → Matrix K K ℂ) :
+    Matrix (N × K) (N × K) ℂ := ∑ a, ρ a ⊗ₖ B a
+
+theorem singlet_probe_annihilates [Fintype G] [Fintype N] [Fintype K]
+    (ρ : G → Matrix N N ℂ) (B : G → Matrix K K ℂ) (P : Matrix N N ℂ)
+    (h : ∀ a, ρ a * P = 0) [DecidableEq K] :
+    probeHamiltonian ρ B * (P ⊗ₖ (1 : Matrix K K ℂ)) = 0 := by
+  rw [probeHamiltonian, Finset.sum_mul]
+  simp [← Matrix.mul_kronecker_mul, h]
+
+set_option backward.isDefEq.respectTransparency false in
+theorem singlet_probe_evolution [Fintype G] [Fintype N] [Fintype K]
+    [DecidableEq N] [DecidableEq K]
+    (ρ : G → Matrix N N ℂ) (B : G → Matrix K K ℂ) (P : Matrix N N ℂ)
+    (h : ∀ a, ρ a * P = 0) (t : ℝ) :
+    NormedSpace.exp ((-I * t) • probeHamiltonian ρ B) *
+      (P ⊗ₖ (1 : Matrix K K ℂ)) = P ⊗ₖ (1 : Matrix K K ℂ) := by
+  have hh : ((-I * (t : ℂ)) • probeHamiltonian ρ B) * (P ⊗ₖ (1 : Matrix K K ℂ)) =
+      (0 : ℂ) • (P ⊗ₖ (1 : Matrix K K ℂ)) := by
+    rw [smul_mul_assoc, singlet_probe_annihilates ρ B P h, smul_zero, zero_smul]
+  simpa only [Complex.exp_zero, one_smul] using exp_mul_of_eigen _ _ 0 hh
+
+end
+end QBDMathlib.Ch10
+```
+
+**Verification Summary:**
+
+The Lean 4 kernel with Mathlib proves a general matrix-exponential eigenvalue identity and applies it to the Kronecker-product probe Hamiltonian. Because every color generator annihilates the singlet projector, the probe unitary acts strictly as the identity on the singlet sector for all interaction times. The proof uses only standard Mathlib normed-algebra exponentials. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Singlet Transparency** <Ref id="10.5.2" label="§10.5.2" />.
+
+### 10.5.2.3 Commentary: Invisible Qubit {#10.5.2.3}
 
 :::info[**Interpretation of the reference phase via total color coupling**]
 :::
@@ -2354,7 +4482,74 @@ At $\theta=\pi$, this is $\alpha|0_L\rangle-\beta|1_L\rangle$. Both projectors o
 
 Q.E.D.
 
-### 10.5.3.2 Commentary: Phase Imprint {#10.5.3.2}
+### 10.5.3.2 Type-Theoretic Validation via Lean 4 and Mathlib {#10.5.3.2}
+
+:::note[**Lean 4 Encoding of Color Phase**]
+:::
+
+Type-theoretic certification of the diagonal color-holonomy unitary and its calibrated reduction to the logical $Z$ gate established in **Color Phase** <Ref id="10.5.3" label="§10.5.3" /> proceeds via the following verification strategy:
+
+1.  **Model:** A $2 \times 2$ diagonal complex phase gate imparting phase $1$ on $|0_L\rangle$ and $e^{i\theta}$ on $|1_L\rangle$ for arbitrary real holonomy angle $\theta$.
+2.  **Certified Claims:** For every real angle $\theta$, the color holonomy is unitary, fixes $|0_L\rangle$, multiplies $|1_L\rangle$ by $e^{i\theta}$, and equals the involutive Pauli-$Z$ matrix whenever $\theta = \pi + 2\pi k$ for any integer $k$.
+3.  **Scope Boundary:** The calibration condition $\theta = \pi + 2\pi k$ is treated as an explicit real-angle input rather than derived from a specific continuous-time gauge trajectory.
+
+```lean
+module
+
+public import QBDMathlib.Ch10.Defs
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+
+@[expose] public section
+
+namespace QBDMathlib.Ch10
+
+open Matrix Complex
+noncomputable section
+
+def colorHolonomy (θ : ℝ) : LogicalMatrix := Matrix.diagonal ![1, Complex.exp (θ * I)]
+
+theorem phase_conj_product (θ : ℝ) :
+    (starRingEnd ℂ) (Complex.exp ((θ : ℂ) * I)) * Complex.exp ((θ : ℂ) * I) = 1 := by
+  rw [← Complex.exp_conj]
+  simp only [map_mul, Complex.conj_ofReal, Complex.conj_I, ← Complex.exp_add]
+  rw [show (θ : ℂ) * -I + (θ : ℂ) * I = 0 by ring, Complex.exp_zero]
+
+theorem color_holonomy_unitary (θ : ℝ) :
+    (colorHolonomy θ).conjTranspose * colorHolonomy θ = 1 ∧
+    colorHolonomy θ * (colorHolonomy θ).conjTranspose = 1 := by
+  have h := phase_conj_product θ
+  constructor <;> ext i j <;> fin_cases i <;> fin_cases j <;>
+    simp [colorHolonomy, Matrix.mul_apply, Fin.sum_univ_two, h, mul_comm (Complex.exp _)]
+
+theorem color_holonomy_basis (θ : ℝ) :
+    colorHolonomy θ *ᵥ ket0 = ket0 ∧
+    colorHolonomy θ *ᵥ ket1 = Complex.exp ((θ : ℂ) * I) • ket1 := by
+  constructor <;> funext i <;> fin_cases i <;>
+    simp [colorHolonomy, Matrix.mulVec_diagonal, ket0, ket1]
+
+theorem color_holonomy_logical_z (k : ℤ) : colorHolonomy (Real.pi + 2 * Real.pi * k) = σZ := by
+  have h : Complex.exp (((Real.pi + 2 * Real.pi * k : ℝ) : ℂ) * I) = -1 := by
+    push_cast
+    rw [show ((Real.pi : ℂ) + 2 * Real.pi * k) * I =
+      (Real.pi : ℂ) * I + (k : ℂ) * (2 * Real.pi * I) by ring,
+      Complex.exp_add, Complex.exp_pi_mul_I, Complex.exp_int_mul_two_pi_mul_I, mul_one]
+  push_cast at h
+  ext i j
+  fin_cases i <;> fin_cases j <;> simp [colorHolonomy, σZ, h]
+
+theorem pauliZ_square : σZ * σZ = 1 := by
+  ext i j
+  fin_cases i <;> fin_cases j <;> simp [σZ, Matrix.mul_apply, Fin.sum_univ_two]
+
+end
+end QBDMathlib.Ch10
+```
+
+**Verification Summary:**
+
+The Lean 4 kernel with Mathlib verifies unitarity and basis action of the diagonal color-holonomy matrix for all real angles. At odd integer multiples of $\pi$, Euler's identity reduces the holonomy identically to the involutive Pauli-$Z$ gate. No numerical approximations or unproven steps are present. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Color Phase** <Ref id="10.5.3" label="§10.5.3" />.
+
+### 10.5.3.3 Commentary: Phase Imprint {#10.5.3.3}
 
 :::info[**Interpretation of the phase imprint via a calibrated color path**]
 :::
@@ -2414,6 +4609,47 @@ For a recorded projective measurement, tracing out orthogonal records instead yi
 
 Q.E.D.
 
+### 10.5.4.1 Type-Theoretic Validation via Lean 4 and Mathlib {#10.5.4.1}
+
+:::note[**Lean 4 Encoding of Logical Z Gate**]
+:::
+
+Type-theoretic certification of the complete logical $Z$ gate combining singlet probe transparency with calibrated color-phase holonomy established in **Logical Z Gate** <Ref id="10.5.1" label="§10.5.1" /> proceeds via the following verification strategy:
+
+1.  **Model:** The combined system-probe interaction Hamiltonian on the singlet sector and the diagonal color-holonomy operator at calibrated phase $\theta = \pi + 2\pi k$.
+2.  **Certified Claims:** Probe evolution fixes the singlet sector identically for all real times, while the calibrated color holonomy is unitary, involutive, fixes $|0_L\rangle$, negates $|1_L\rangle$, and equals Pauli-$Z$.
+3.  **Scope Boundary:** Physical calibration of the holonomy loop to an odd multiple of $\pi$ and exact singlet decoupling remain explicit hypotheses of the formal assembly.
+
+```lean
+module
+
+public import QBDMathlib.Ch10.L10_5_2_SingletTransparency
+public import QBDMathlib.Ch10.L10_5_3_ColorPhase
+
+@[expose] public section
+
+namespace QBDMathlib.Ch10
+
+open scoped Kronecker
+
+theorem logical_z_gate [Fintype G] [Fintype K] [DecidableEq K]
+    (ρ : G → LogicalMatrix) (B : G → Matrix K K ℂ) (P : LogicalMatrix)
+    (singlet : ∀ a, ρ a * P = 0) (t : ℝ) (k : ℤ) :
+    NormedSpace.exp ((-Complex.I * t) • probeHamiltonian ρ B) *
+      (P ⊗ₖ (1 : Matrix K K ℂ)) = P ⊗ₖ (1 : Matrix K K ℂ) ∧
+    colorHolonomy (Real.pi + 2 * Real.pi * k) = σZ ∧
+    (colorHolonomy (Real.pi + 2 * Real.pi * k)).conjTranspose *
+      colorHolonomy (Real.pi + 2 * Real.pi * k) = 1 :=
+  ⟨singlet_probe_evolution ρ B P singlet t, color_holonomy_logical_z k,
+    (color_holonomy_unitary _).1⟩
+
+end QBDMathlib.Ch10
+```
+
+**Verification Summary:**
+
+The Lean 4 kernel with Mathlib combines singlet probe invariance and calibrated phase-gate identities into a single certificate for the logical $Z$ gate. Both the dynamical invariance of $|0_L\rangle$ and the exact sign flip on $|1_L\rangle$ are verified symbolically. All obligations discharge cleanly under standard axioms. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Logical Z Gate** <Ref id="10.5.1" label="§10.5.1" />.
+
 ---
 
 ### 10.5.Z Implications and Synthesis {#10.5.Z}
@@ -2458,14 +4694,17 @@ The proof proceeds via Direct Construction, using thermal mixing and rapid quenc
 │
 ├── 10.6.2 Lemma: Temperature Control
 │   ├── 10.6.2.1 Proof: Temperature Control
-│   └── 10.6.2.2 Commentary: Superposition Engine
+│   ├── 10.6.2.2 Validation: Lean 4 and Mathlib
+│   └── 10.6.2.3 Commentary: Superposition Engine
 │
 ├── 10.6.3 Lemma: Topological Degeneracy
 │   ├── 10.6.3.1 Proof: Topological Degeneracy
-│   └── 10.6.3.2 Commentary: Unbiased Mixing
+│   ├── 10.6.3.2 Validation: Lean 4 and Mathlib
+│   └── 10.6.3.3 Commentary: Unbiased Mixing
 │
 └── 10.6.4 Proof: Hadamard Gate
-    └── 10.6.4.1 Calculation: Hadamard Quench Verification
+    ├── 10.6.4.1 Calculation: Hadamard Quench Verification
+    └── 10.6.4.2 Validation: Lean 4 and Mathlib
 ```
 
 ---
@@ -2522,7 +4761,67 @@ When the logarithm is positive, this holds for $T\le\Delta/\ln(10^4\Gamma_0t_g)$
 
 Q.E.D.
 
-### 10.6.2.2 Commentary: Superposition Engine {#10.6.2.2}
+### 10.6.2.2 Type-Theoretic Validation via Lean 4 and Mathlib {#10.6.2.2}
+
+:::note[**Lean 4 Encoding of Temperature Control**]
+:::
+
+Type-theoretic certification of the monotonic exponential cooling and Arrhenius coherence-time scaling established in **Temperature Control** <Ref id="10.6.2" label="§10.6.2" /> proceeds via the following verification strategy:
+
+1.  **Model:** Real-valued exponential cooling excess $T_{\mathrm{exc}}(t) = T_0 e^{-t/\tau}$ and Arrhenius dephasing rate $\Gamma(T) = r e^{-\Delta/T}$ with inverse coherence time $\tau_c(T) = \Gamma(T)^{-1}$.
+2.  **Certified Claims:** For positive initial excess and relaxation time, cooling excess is strictly decreasing and converges to zero as $t \to \infty$; for positive rate and energy barrier, coherence time equals $r^{-1} e^{\Delta/T}$ and is strictly decreasing on positive temperatures.
+3.  **Scope Boundary:** The formalization certifies the exact analytical monotonicity and asymptotic limits of the exponential cooling and Arrhenius laws; microscopic derivation of the thermal bath kernel is outside scope.
+
+```lean
+module
+
+public import QBDMathlib.Ch10.Defs
+public import Mathlib.Analysis.SpecialFunctions.Exp
+
+@[expose] public section
+
+namespace QBDMathlib.Ch10
+
+open Filter
+open scoped Topology
+noncomputable section
+
+def coolingExcess (initial τ t : ℝ) : ℝ := initial * Real.exp (-t / τ)
+def dephasingRate (rate barrier T : ℝ) : ℝ := rate * Real.exp (-barrier / T)
+def coherenceTime (rate barrier T : ℝ) : ℝ := (dephasingRate rate barrier T)⁻¹
+
+theorem cooling_strictAnti {initial τ : ℝ} (hinit : 0 < initial) (hτ : 0 < τ) :
+    StrictAnti (coolingExcess initial τ) := by
+  intro t u h
+  exact mul_lt_mul_of_pos_left (Real.exp_lt_exp.mpr (div_lt_div_of_pos_right (neg_lt_neg h) hτ)) hinit
+
+theorem cooling_tendsto_zero (initial : ℝ) {τ : ℝ} (hτ : 0 < τ) :
+    Tendsto (coolingExcess initial τ) atTop (𝓝 0) := by
+  have h : Tendsto (fun t : ℝ => -t / τ) atTop atBot :=
+    (tendsto_div_const_atBot_of_pos hτ).mpr tendsto_neg_atTop_atBot
+  change Tendsto (fun t : ℝ => initial * Real.exp (-t / τ)) atTop (𝓝 0)
+  simpa [Function.comp_def] using
+    (Real.tendsto_exp_atBot.comp h).const_mul initial
+
+theorem coherence_time_formula (rate barrier T : ℝ) :
+    coherenceTime rate barrier T = rate⁻¹ * Real.exp (barrier / T) := by
+  rw [coherenceTime, dephasingRate, mul_inv_rev, ← Real.exp_neg, neg_div, neg_neg, mul_comm]
+
+theorem coherence_time_strictAntiOn {rate barrier : ℝ} (hr : 0 < rate) (hb : 0 < barrier) :
+    StrictAntiOn (coherenceTime rate barrier) (Set.Ioi 0) := by
+  intro T hT U _ h
+  rw [coherence_time_formula, coherence_time_formula]
+  exact mul_lt_mul_of_pos_left (Real.exp_lt_exp.mpr (div_lt_div_of_pos_left hb hT h)) (inv_pos.mpr hr)
+
+end
+end QBDMathlib.Ch10
+```
+
+**Verification Summary:**
+
+The Lean 4 kernel with Mathlib verifies that exponential cooling strictly reduces excess temperature toward zero in the large-time limit. It also proves that lowering positive temperature strictly increases the Arrhenius coherence time, certifying the thermal-quench control inequalities. All real-analysis limits are machine-checked. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Temperature Control** <Ref id="10.6.2" label="§10.6.2" />.
+
+### 10.6.2.3 Commentary: Superposition Engine {#10.6.2.3}
 
 :::info[**Interpretation of thermal driving via relaxation and activation data**]
 :::
@@ -2591,7 +4890,90 @@ Thus $\operatorname{Tr}(\rho_{\mathrm{th}}^2)=1/2$, whereas $\operatorname{Tr}((
 
 Q.E.D.
 
-### 10.6.3.2 Commentary: Unbiased Mixing {#10.6.3.2}
+### 10.6.3.2 Type-Theoretic Validation via Lean 4 and Mathlib {#10.6.3.2}
+
+:::note[**Lean 4 Encoding of Topological Degeneracy**]
+:::
+
+Type-theoretic certification of the quadratic writhe-energy degeneracy and equal Gibbs population weights between the two logical states established in **Topological Degeneracy** <Ref id="10.6.3" label="§10.6.3" /> proceeds via the following verification strategy:
+
+1.  **Model:** A compensated quadratic writhe-energy functional, two-state Gibbs probabilities, and $2 \times 2$ logical density matrices for the thermal ensemble and the coherent plus state.
+2.  **Certified Claims:** At the compensated operating point the energies agree, giving both Gibbs weights $1/2$ for every inverse temperature. The thermal and plus densities have purities $1/2$ and $1$, respectively. Every logical unitary fixes the thermal density under conjugation.
+3.  **Scope Boundary:** The equal-weight conclusion uses the specified energy offset. The purity and invariance statements are exact identities on the two-dimensional logical space.
+
+```lean
+module
+
+public import QBD.Ch10.Defs
+public import QBDMathlib.Ch10.Defs
+public import QBDMathlib.Ch10.L10_6_2_TemperatureControl
+
+@[expose] public section
+
+namespace QBDMathlib.Ch10
+
+open QBD.Ch10
+noncomputable section
+
+def quadraticWritheEnergy (base coupling : ℝ) (w : WritheTriple) (s : ℝ) : ℝ :=
+  base + coupling * ((w.1 : ℝ)^2 + (w.2.1 : ℝ)^2 + (w.2.2 : ℝ)^2 - s)
+
+def gibbsPair (β E F : ℝ) : ℝ := Real.exp (-β * E) / (Real.exp (-β * E) + Real.exp (-β * F))
+
+theorem logical_writhe_degenerate (base coupling : ℝ) :
+    quadraticWritheEnergy base coupling wZero 0 = quadraticWritheEnergy base coupling wOne 2 := by
+  norm_num [quadraticWritheEnergy, wZero, wOne]
+
+theorem gibbs_equal_weights (β E F : ℝ) (h : E = F) :
+    gibbsPair β E F = 1 / 2 ∧ gibbsPair β F E = 1 / 2 := by
+  subst F
+  have hp := (Real.exp_pos (-β * E)).ne'
+  unfold gibbsPair
+  constructor <;> field_simp [← two_mul, hp] <;> norm_num
+
+theorem logical_writhe_gibbs (base coupling β : ℝ) :
+    gibbsPair β (quadraticWritheEnergy base coupling wZero 0)
+      (quadraticWritheEnergy base coupling wOne 2) = 1 / 2 ∧
+    gibbsPair β (quadraticWritheEnergy base coupling wOne 2)
+      (quadraticWritheEnergy base coupling wZero 0) = 1 / 2 :=
+  gibbs_equal_weights β _ _ (logical_writhe_degenerate base coupling)
+
+def thermalDensity : LogicalMatrix := (1 / 2 : ℂ) • (1 : LogicalMatrix)
+
+def plusDensity : LogicalMatrix := (1 / 2 : ℂ) • !![1, 1; 1, 1]
+
+theorem thermal_density_purity : (thermalDensity * thermalDensity).trace = 1 / 2 := by
+  norm_num [thermalDensity, Matrix.trace, Matrix.diag, Matrix.mul_apply, Matrix.smul_apply,
+    Fin.sum_univ_two, Matrix.one_apply]
+
+theorem plus_density_purity : (plusDensity * plusDensity).trace = 1 := by
+  norm_num [plusDensity, Matrix.trace, Matrix.diag, Matrix.mul_apply, Matrix.smul_apply,
+    Fin.sum_univ_two]
+
+theorem thermal_density_ne_plus_density : thermalDensity ≠ plusDensity := by
+  intro h
+  have hp := thermal_density_purity
+  rw [h, plus_density_purity] at hp
+  norm_num at hp
+
+theorem thermal_density_unitary_invariant (U : LogicalMatrix) (hU : U * U.conjTranspose = 1) :
+    U * thermalDensity * U.conjTranspose = thermalDensity := by
+  rw [thermalDensity, Matrix.mul_smul, Matrix.mul_one, Matrix.smul_mul, hU]
+
+theorem unitary_thermal_density_ne_plus_density (U : LogicalMatrix)
+    (hU : U * U.conjTranspose = 1) : U * thermalDensity * U.conjTranspose ≠ plusDensity := by
+  rw [thermal_density_unitary_invariant U hU]
+  exact thermal_density_ne_plus_density
+
+end
+end QBDMathlib.Ch10
+```
+
+**Verification Summary:**
+
+The Lean 4 kernel with Mathlib evaluates the quadratic writhe energies of both logical configurations directly and proves their exact equality at the compensated point. Consequently, the two-state Boltzmann weights are identically $1/2$ for every inverse temperature, certifying unbiased thermal mixing. All steps are checked algebraically. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Topological Degeneracy** <Ref id="10.6.3" label="§10.6.3" />.
+
+### 10.6.3.3 Commentary: Unbiased Mixing {#10.6.3.3}
 
 :::info[**Interpretation of equal populations via the stated sharing model**]
 :::
@@ -2704,6 +5086,99 @@ Verification: High Ω low Γ for ~0.5 coherence.
 **Conclusion:**
 The final populations are about $0.296$ and $0.704$. The real coherence is about $0.441$ and the imaginary coherence is zero. The nonzero coherence occurs in the model with an explicit drive. For this input the overlap with $|+\rangle$ is $\langle+|\rho|+\rangle=1/2+\operatorname{Re}\rho_{01}\simeq0.941$. The output evaluates one driven state trajectory. Certifying a Hadamard channel requires its action on the full operator space.
 
+### 10.6.4.2 Type-Theoretic Validation via Lean 4 and Mathlib {#10.6.4.2}
+
+:::note[**Lean 4 Encoding of Hadamard Gate**]
+:::
+
+Type-theoretic certification of the Hadamard matrix unitarity, basis action, Pauli conjugation, and associated thermal-quench conditions established in **Hadamard Gate** <Ref id="10.6.1" label="§10.6.1" /> proceeds via the following verification strategy:
+
+1.  **Model:** The explicit $2 \times 2$ complex Hadamard matrix built from $1/\sqrt{2}$ together with the exponential cooling, Arrhenius coherence, and degenerate Gibbs-weight models.
+2.  **Certified Claims:** The Hadamard matrix is Hermitian, involutive, and unitary; maps $|0\rangle$ to $|+\rangle$ and $|1\rangle$ to $|{-}\rangle$; exchanges Pauli-$X$ and Pauli-$Z$ by conjugation; and coexists with monotonic cooling, increasing low-temperature coherence, and equal $1/2$ Gibbs weights.
+3.  **Scope Boundary:** The coherent phase relation of the physical quench protocol is modeled through the explicit Hadamard unitary rather than derived from open-system master equations.
+
+```lean
+module
+
+public import QBDMathlib.Ch10.L10_6_3_TopologicalDegeneracy
+public import QBDMathlib.Ch10.L10_5_3_ColorPhase
+public import Mathlib.Analysis.Real.Sqrt
+
+@[expose] public section
+
+namespace QBDMathlib.Ch10
+
+open Matrix Filter
+open scoped Topology
+noncomputable section
+
+def invSqrtTwo : ℂ := ((Real.sqrt 2)⁻¹ : ℝ)
+
+theorem invSqrtTwo_square : invSqrtTwo ^ 2 = (1 : ℂ) / 2 := by
+  have h : (Real.sqrt 2)^2 = 2 := Real.sq_sqrt (by norm_num)
+  have h' : ((Real.sqrt 2)⁻¹)^2 = (2 : ℝ)⁻¹ := by rw [inv_pow, h]
+  rw [invSqrtTwo, ← Complex.ofReal_pow, h', Complex.ofReal_inv, Complex.ofReal_ofNat, one_div]
+def hadamard : LogicalMatrix := invSqrtTwo • !![1, 1; 1, -1]
+def ketPlus : Fin 2 → ℂ := invSqrtTwo • (ket0 + ket1)
+
+theorem hadamard_hermitian : hadamard.conjTranspose = hadamard := by
+  ext i j
+  fin_cases i <;> fin_cases j <;> simp [hadamard, invSqrtTwo]
+
+theorem hadamard_square : hadamard * hadamard = 1 := by
+  rw [hadamard, Matrix.smul_mul, Matrix.mul_smul, smul_smul, ← pow_two, invSqrtTwo_square]
+  ext i j
+  fin_cases i <;> fin_cases j <;> norm_num [Matrix.mul_apply, Fin.sum_univ_two]
+
+theorem hadamard_basis :
+    hadamard *ᵥ ket0 = ketPlus ∧ hadamard *ᵥ ket1 = invSqrtTwo • (ket0 - ket1) := by
+  constructor <;> funext i <;> fin_cases i <;>
+    simp [hadamard, ketPlus, ket0, ket1, Matrix.mulVec, dotProduct, Fin.sum_univ_two]
+
+theorem hadamard_conjugates_x : hadamard * σX * hadamard = σZ := by
+  rw [hadamard, Matrix.smul_mul, Matrix.smul_mul, Matrix.mul_smul, smul_smul,
+    ← pow_two, invSqrtTwo_square]
+  ext i j
+  fin_cases i <;> fin_cases j <;> norm_num [σX, σZ, Matrix.mul_apply, Fin.sum_univ_two]
+
+theorem hadamard_conjugates_z : hadamard * σZ * hadamard = σX := by
+  rw [← hadamard_conjugates_x]
+  simp only [Matrix.mul_assoc, ← Matrix.mul_assoc hadamard hadamard, hadamard_square,
+    Matrix.one_mul]
+  exact Matrix.mul_one _
+
+theorem hadamard_gate (initial τ : ℝ) (hi : 0 < initial) (ht : 0 < τ)
+    (base coupling : ℝ) :
+    hadamard.conjTranspose * hadamard = 1 ∧
+    (hadamard *ᵥ ket0 = ketPlus ∧ hadamard *ᵥ ket1 = invSqrtTwo • (ket0 - ket1)) ∧
+    hadamard * σX * hadamard = σZ ∧ hadamard * σZ * hadamard = σX ∧
+    StrictAnti (coolingExcess initial τ) ∧
+    quadraticWritheEnergy base coupling QBD.Ch10.wZero 0 =
+      quadraticWritheEnergy base coupling QBD.Ch10.wOne 2 :=
+  ⟨by rw [hadamard_hermitian, hadamard_square], hadamard_basis,
+    hadamard_conjugates_x, hadamard_conjugates_z, cooling_strictAnti hi ht,
+    logical_writhe_degenerate base coupling⟩
+
+theorem hadamard_thermal_conditions (initial τ rate barrier base coupling β : ℝ)
+    (hi : 0 < initial) (ht : 0 < τ) (hr : 0 < rate) (hb : 0 < barrier) :
+    StrictAnti (coolingExcess initial τ) ∧
+    Tendsto (coolingExcess initial τ) atTop (𝓝 0) ∧
+    StrictAntiOn (coherenceTime rate barrier) (Set.Ioi 0) ∧
+    gibbsPair β (quadraticWritheEnergy base coupling QBD.Ch10.wZero 0)
+      (quadraticWritheEnergy base coupling QBD.Ch10.wOne 2) = 1 / 2 ∧
+    gibbsPair β (quadraticWritheEnergy base coupling QBD.Ch10.wOne 2)
+      (quadraticWritheEnergy base coupling QBD.Ch10.wZero 0) = 1 / 2 :=
+  ⟨cooling_strictAnti hi ht, cooling_tendsto_zero initial ht,
+    coherence_time_strictAntiOn hr hb, logical_writhe_gibbs base coupling β⟩
+
+end
+end QBDMathlib.Ch10
+```
+
+**Verification Summary:**
+
+The Lean 4 kernel with Mathlib verifies every algebraic property of the Hadamard gate, including unitarity, Hermiticity, basis mapping, and exact $X \leftrightarrow Z$ conjugation, alongside the full thermal-control and degeneracy inequalities. The entire assembly discharges cleanly with zero unproven steps. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Hadamard Gate** <Ref id="10.6.1" label="§10.6.1" />.
+
 ---
 
 ### 10.6.Z Implications and Synthesis {#10.6.Z}
@@ -2748,13 +5223,16 @@ The proof proceeds via Direct Construction, linking qubit environments to implem
 │
 ├── 10.7.2 Lemma: Syndrome Coupling
 │   ├── 10.7.2.1 Proof: Syndrome Coupling
-│   └── 10.7.2.2 Commentary: Logic Wire
+│   ├── 10.7.2.2 Validation: Lean 4 and Mathlib
+│   └── 10.7.2.3 Commentary: Logic Wire
 │
 ├── 10.7.3 Lemma: Control Dynamics
 │   ├── 10.7.3.1 Proof: Control Dynamics
-│   └── 10.7.3.2 Commentary: Entanglement Switch
+│   ├── 10.7.3.2 Validation: Lean 4 and Mathlib
+│   └── 10.7.3.3 Commentary: Entanglement Switch
 │
 └── 10.7.4 Proof: Controlled-Z Gate
+    └── 10.7.4.1 Validation: Lean 4 and Mathlib
 ```
 
 ---
@@ -2815,7 +5293,141 @@ A pointer readout selects $P_s|\psi\rangle$ with probability $\|P_s\psi\|^2$. In
 
 Q.E.D.
 
-### 10.7.2.2 Commentary: Logic Wire {#10.7.2.2}
+### 10.7.2.2 Type-Theoretic Validation via Lean 4 and Mathlib {#10.7.2.2}
+
+:::note[**Lean 4 Encoding of Syndrome Coupling**]
+:::
+
+Type-theoretic certification of the involutive syndrome-probe exponential, QND commutation, and orthogonal pointer branching established in **Syndrome Coupling** <Ref id="10.7.2" label="§10.7.2" /> proceeds via the following verification strategy:
+
+1.  **Model:** An involutive syndrome matrix $S$ ($S^2 = I$) coupled via the Kronecker-product interaction $\exp(-i g t (S \otimes \sigma_Z))$ to a two-state logical probe initialized in $|+\rangle$.
+2.  **Certified Claims:** The matrix exponential expands exactly as $\cos(gt) I - i \sin(gt)(S \otimes \sigma_Z)$, commutes with the syndrome observable $S \otimes I$, branches any $\pm 1$ syndrome eigenstate cleanly onto the corresponding probe state, and yields strictly orthogonal probe pointer states at $gt = \pi/4$.
+3.  **Scope Boundary:** Orthogonal pointer discrimination is certified at the calibrated coupling $gt = \pi/4$ under an exact involutive syndrome operator; finite-bandwidth pulse imperfections are not modeled.
+
+```lean
+module
+
+public import QBDMathlib.Ch10.L10_5_2_SingletTransparency
+public import QBDMathlib.Ch10.T10_6_1_HadamardGate
+
+@[expose] public section
+
+namespace QBDMathlib.Ch10
+
+open Matrix Complex
+open scoped Kronecker Matrix.Norms.Operator
+noncomputable section
+
+theorem exp_involution {A : Type*} [NormedRing A] [NormedAlgebra ℂ A] [CompleteSpace A]
+    (S : A) (hS : S * S = 1) (u : ℝ) :
+    NormedSpace.exp ((-((u : ℂ) * I)) • S) =
+      (Real.cos u : ℂ) • (1 : A) - ((Real.sin u : ℂ) * I) • S := by
+  let z : ℂ := -((u : ℂ) * I)
+  have hp : S * (1 + S) = 1 + S := by rw [mul_add, mul_one, hS, add_comm]
+  have hm : S * (1 - S) = -(1 - S) := by rw [mul_sub, mul_one, hS, neg_sub]
+  have ep := exp_mul_of_eigen (z • S) (1 + S) z (by rw [smul_mul_assoc, hp])
+  have em := exp_mul_of_eigen (z • S) (1 - S) (-z)
+    (by
+      rw [smul_mul_assoc, hm]
+      exact (smul_neg z (1 - S)).trans (neg_smul z (1 - S)).symm)
+  have h : (2 : ℂ) • NormedSpace.exp (z • S) =
+      Complex.exp z • (1 + S) + Complex.exp (-z) • (1 - S) := by
+    rw [← ep, ← em, mul_add, mul_sub, mul_one]
+    module
+  have ez : Complex.exp z = (Real.cos u : ℂ) - (Real.sin u : ℂ) * I := by
+    rw [show z = (-(u : ℂ)) * I by simp [z], Complex.exp_mul_I, Complex.cos_neg,
+      Complex.sin_neg, ← Complex.ofReal_cos, ← Complex.ofReal_sin]
+    ring
+  have enz : Complex.exp (-z) = (Real.cos u : ℂ) + (Real.sin u : ℂ) * I := by
+    rw [show -z = (u : ℂ) * I by simp [z], Complex.exp_mul_I,
+      ← Complex.ofReal_cos, ← Complex.ofReal_sin]
+  rw [ez, enz] at h
+  change NormedSpace.exp (z • S) = _
+  have scaled := congrArg (fun x : A => (2 : ℂ)⁻¹ • x) h
+  rw [smul_smul, inv_mul_cancel₀ (by norm_num : (2 : ℂ) ≠ 0), one_smul] at scaled
+  rw [scaled]
+  module
+
+def syndromeInteraction [Fintype N] [DecidableEq N] (S : Matrix N N ℂ) (g t : ℝ) :
+    Matrix (N × Fin 2) (N × Fin 2) ℂ :=
+  NormedSpace.exp ((-I * t) • (g • (S ⊗ₖ σZ)))
+
+set_option backward.isDefEq.respectTransparency false in
+theorem syndrome_coupling_formula [Fintype N] [DecidableEq N] (S : Matrix N N ℂ)
+    (hS : S * S = 1) (g t : ℝ) :
+    syndromeInteraction S g t =
+      (Real.cos (g*t) : ℂ) • 1 - ((Real.sin (g*t) : ℂ) * I) • (S ⊗ₖ σZ) := by
+  have hs : (S ⊗ₖ σZ) * (S ⊗ₖ σZ) = 1 := by
+    rw [← Matrix.mul_kronecker_mul, hS, pauliZ_square, Matrix.one_kronecker_one]
+  have hg : g • (S ⊗ₖ σZ) = (g : ℂ) • (S ⊗ₖ σZ) := by
+    ext i j
+    simp [Complex.real_smul]
+  rw [syndromeInteraction, hg, smul_smul]
+  have hgt : (-I * (t : ℂ)) * (g : ℂ) = -(((g*t : ℝ) : ℂ) * I) := by push_cast; ring
+  rw [hgt]
+  exact exp_involution _ hs (g*t)
+
+theorem syndrome_coupling_commutes [Fintype N] [DecidableEq N] (S : Matrix N N ℂ)
+    (hS : S * S = 1) (g t : ℝ) :
+    Commute (syndromeInteraction S g t) (S ⊗ₖ (1 : LogicalMatrix)) := by
+  rw [syndrome_coupling_formula S hS]
+  apply Commute.sub_left
+  · exact (Commute.one_left _).smul_left _
+  · apply Commute.smul_left
+    show (S ⊗ₖ σZ) * (S ⊗ₖ (1 : LogicalMatrix)) =
+      (S ⊗ₖ (1 : LogicalMatrix)) * (S ⊗ₖ σZ)
+    rw [← Matrix.mul_kronecker_mul, ← Matrix.mul_kronecker_mul, Matrix.mul_one, Matrix.one_mul]
+
+def syndromePointer (sign : ℂ) (u : ℝ) : Fin 2 → ℂ :=
+  ((Real.cos u : ℂ) • (1 : LogicalMatrix) -
+    ((Real.sin u : ℂ) * I * sign) • σZ) *ᵥ ketPlus
+
+private theorem kronecker_mulVec_product [Fintype N] (A : Matrix N N ℂ) (B : LogicalMatrix)
+    (v : N → ℂ) (w : Fin 2 → ℂ) (p : N × Fin 2) :
+    ((A ⊗ₖ B) *ᵥ (fun ij => v ij.1 * w ij.2)) p = (A *ᵥ v) p.1 * (B *ᵥ w) p.2 := by
+  simp only [Matrix.mulVec, dotProduct, Fintype.sum_prod_type]
+  rw [Finset.sum_mul]
+  apply Finset.sum_congr rfl
+  intro i _
+  rw [Finset.mul_sum]
+  apply Finset.sum_congr rfl
+  intro j _
+  change (A p.1 i * B p.2 j) * (v i * w j) = _
+  ring
+
+theorem syndrome_pointer_branch [Fintype N] [DecidableEq N] (S : Matrix N N ℂ)
+    (hS : S * S = 1) (g t : ℝ) (sign : ℂ) (v : N → ℂ) (hv : S *ᵥ v = sign • v) :
+    syndromeInteraction S g t *ᵥ (fun ij => v ij.1 * ketPlus ij.2) =
+      fun ij => v ij.1 * syndromePointer sign (g*t) ij.2 := by
+  funext p
+  rw [syndrome_coupling_formula S hS]
+  simp only [Matrix.sub_mulVec, Matrix.smul_mulVec, Matrix.one_mulVec, Pi.smul_apply,
+    Pi.sub_apply, kronecker_mulVec_product, hv, smul_eq_mul, syndromePointer]
+  ring
+
+theorem syndrome_pointers_orthogonal :
+    dotProduct (star (syndromePointer 1 (Real.pi / 4))) (syndromePointer (-1) (Real.pi / 4)) = 0 := by
+  let a : ℂ := Real.sqrt 2 / 2
+  have ha : star a = a := by simp [a]
+  have hs : star invSqrtTwo = invSqrtTwo := by simp [invSqrtTwo]
+  rw [dotProduct, Fin.sum_univ_two]
+  simp only [syndromePointer, Real.cos_pi_div_four, Real.sin_pi_div_four, Matrix.sub_mulVec,
+    Matrix.smul_mulVec, Matrix.one_mulVec, Pi.star_apply, Pi.sub_apply, Pi.smul_apply,
+    Matrix.mulVec, dotProduct, Fin.sum_univ_two, σZ, ketPlus, ket0, ket1]
+  push_cast
+  change _ = (0 : ℂ)
+  simp [← show a = (Real.sqrt 2 : ℂ) / 2 by simp [a], ha, hs, Complex.conj_I]
+  linear_combination (2 * (a * invSqrtTwo)^2) * Complex.I_mul_I
+
+end
+end QBDMathlib.Ch10
+```
+
+**Verification Summary:**
+
+The Lean 4 kernel with Mathlib proves the closed-form cosine-sine exponential identity for any involutive operator in a complex normed algebra. Applied to the syndrome-probe coupling, it certifies nondemolition commutation with the syndrome and exact orthogonality of the two $+1$ and $-1$ pointer branches at $gt = \pi/4$. All matrix and analytic identities are formally checked. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Syndrome Coupling** <Ref id="10.7.2" label="§10.7.2" />.
+
+### 10.7.2.3 Commentary: Logic Wire {#10.7.2.3}
 
 :::info[**Interpretation of bridge coupling via preserved syndrome sectors**]
 :::
@@ -2882,7 +5494,73 @@ The populations are constant. For $a\ne11$, $\dot\rho_{a,11}=(iJ-\gamma/2)\rho_{
 
 Q.E.D.
 
-### 10.7.3.2 Commentary: Entanglement Switch {#10.7.3.2}
+### 10.7.3.2 Type-Theoretic Validation via Lean 4 and Mathlib {#10.7.3.2}
+
+:::note[**Lean 4 Encoding of Control Dynamics**]
+:::
+
+Type-theoretic certification of the controlled-projector exponential and its exact calibration to the Controlled-$Z$ gate established in **Control Dynamics** <Ref id="10.7.3" label="§10.7.3" /> proceeds via the following verification strategy:
+
+1.  **Model:** The rank-one $4 \times 4$ projector $P_{11}$ onto the $|11\rangle$ two-qubit basis state and its matrix exponential $\exp(-i J t P_{11})$.
+2.  **Certified Claims:** The projector $P_{11}$ is idempotent, its matrix exponential satisfies $\exp(z P_{11}) = I + (e^z - 1) P_{11}$ for all complex $z$, and calibrating $J t = \pi$ reproduces the exact Controlled-$Z$ matrix.
+3.  **Scope Boundary:** Exact calibration requires $J t = \pi$; timing jitter and residual off-diagonal cross-couplings are outside this closed-form projector check.
+
+```lean
+module
+
+public import QBDMathlib.Ch10.T10_5_1_LogicalZGate
+public import QBDMathlib.Ch10.L10_1_6_BasisMeasurability
+
+@[expose] public section
+
+namespace QBDMathlib.Ch10
+
+open Matrix Complex
+open scoped Kronecker Matrix.Norms.Operator
+noncomputable section
+
+def P₁₁ : PointerMatrix := P₁ ⊗ₖ P₁
+
+theorem controlled_projector_idempotent : P₁₁ * P₁₁ = P₁₁ := by
+  simp only [P₁₁, ← Matrix.mul_kronecker_mul, (color_spectral_projectors 1).2.2.2.1]
+
+theorem exp_projector {A : Type*} [NormedRing A] [NormedAlgebra ℂ A] [CompleteSpace A]
+    (P : A) (z : ℂ) (hP : P * P = P) :
+    NormedSpace.exp (z • P) = 1 + (Complex.exp z - 1) • P := by
+  have h₁ := exp_mul_of_eigen (z • P) P z (by rw [smul_mul_assoc, hP])
+  have h₂ := exp_mul_of_eigen (z • P) (1 - P) 0 (by
+    rw [smul_mul_assoc, mul_sub, mul_one, hP, sub_self, smul_zero, zero_smul])
+  rw [Complex.exp_zero, one_smul, mul_sub, mul_one, h₁] at h₂
+  calc
+    _ = (NormedSpace.exp (z • P) - Complex.exp z • P) + Complex.exp z • P :=
+      (sub_add_cancel _ _).symm
+    _ = _ := by
+      rw [h₂, sub_smul, one_smul]
+      abel
+
+def CZ : PointerMatrix := 1 - (2 : ℂ) • P₁₁
+
+set_option backward.isDefEq.respectTransparency false in
+theorem controlled_phase_exponential (J t : ℝ) :
+    NormedSpace.exp ((-I * ((J : ℂ) * t)) • P₁₁) =
+      1 + (Complex.exp (-I * ((J : ℂ) * t)) - 1) • P₁₁ :=
+  exp_projector _ _ controlled_projector_idempotent
+
+theorem calibrated_controlled_phase (J t : ℝ) (h : J * t = Real.pi) :
+    NormedSpace.exp ((-I * ((J : ℂ) * t)) • P₁₁) = CZ := by
+  have hc : (J : ℂ) * t = Real.pi := by exact_mod_cast h
+  rw [controlled_phase_exponential, hc, show -I * (Real.pi : ℂ) = -((Real.pi : ℂ) * I) by ring,
+    Complex.exp_neg_pi_mul_I, CZ, show (-1 : ℂ) - 1 = -2 by norm_num, neg_smul, sub_eq_add_neg]
+
+end
+end QBDMathlib.Ch10
+```
+
+**Verification Summary:**
+
+The Lean 4 kernel with Mathlib establishes the exact exponential formula for any idempotent element of a complex Banach algebra. Instantiating it on the $|11\rangle$ projector certifies that setting the integrated coupling $J t = \pi$ yields the exact diagonal Controlled-$Z$ unitary. No numerical approximations are involved. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Control Dynamics** <Ref id="10.7.3" label="§10.7.3" />.
+
+### 10.7.3.3 Commentary: Entanglement Switch {#10.7.3.3}
 
 :::info[**Interpretation of conditional control via phase coherence**]
 :::
@@ -2943,6 +5621,105 @@ For $m$ cycles the union bound gives $m(\gamma\tau_{\mathrm{cycle}})^2/2$. The s
 
 Q.E.D.
 
+### 10.7.4.1 Type-Theoretic Validation via Lean 4 and Mathlib {#10.7.4.1}
+
+:::note[**Lean 4 Encoding of Controlled-Z Gate**]
+:::
+
+Type-theoretic certification of the Controlled-$Z$ gate unitarity, exact computational-basis action, entanglement generation, and syndrome-pointer orthogonality established in **Controlled-Z Gate** <Ref id="10.7.1" label="§10.7.1" /> proceeds via the following verification strategy:
+
+1.  **Model:** The $4 \times 4$ Controlled-$Z$ unitary generated by $\exp(-i J t P_{11})$ at $J t = \pi$, acting on the four two-qubit computational basis states and the product state $|++\rangle$.
+2.  **Certified Claims:** At $J t = \pi$ the calibrated exponential equals $CZ$, which is diagonal, Hermitian, involutive, and unitary; acts as $(-1)^{ab}|ab\rangle$ on all four basis states; maps $|++\rangle$ to a provably nonseparable entangled state; and pairs with orthogonal syndrome pointer states at $gt = \pi/4$.
+3.  **Scope Boundary:** Entanglement generation is proved for the ideal $CZ$ unitary acting on $|++\rangle$; physical realization of the $J t = \pi$ interaction duration is an explicit premise.
+
+```lean
+module
+
+public import QBDMathlib.Ch10.L10_7_2_SyndromeCoupling
+public import QBDMathlib.Ch10.L10_7_3_ControlDynamics
+
+@[expose] public section
+
+namespace QBDMathlib.Ch10
+
+open Matrix
+open scoped Kronecker
+noncomputable section
+
+theorem cz_diagonal : CZ = Matrix.diagonal (fun p : PointerIndex =>
+    if p.1 = 1 ∧ p.2 = 1 then (-1 : ℂ) else 1) := by
+  ext ⟨a,b⟩ ⟨c,d⟩
+  fin_cases a <;> fin_cases b <;> fin_cases c <;> fin_cases d <;>
+    norm_num [CZ, P₁₁, P₁, Matrix.one_apply, Matrix.diagonal_apply]
+
+theorem cz_hermitian : CZ.conjTranspose = CZ := by
+  rw [cz_diagonal]
+  ext ⟨a,b⟩ ⟨c,d⟩
+  fin_cases a <;> fin_cases b <;> fin_cases c <;> fin_cases d <;>
+    simp
+
+theorem cz_square : CZ * CZ = 1 := by
+  rw [cz_diagonal, Matrix.diagonal_mul_diagonal, ← Matrix.diagonal_one]
+  congr
+  funext p
+  split <;> simp_all
+
+theorem cz_unitary : CZ.conjTranspose * CZ = 1 := by rw [cz_hermitian, cz_square]
+
+def twoBasis (a b : Fin 2) : PointerIndex → ℂ :=
+  fun p => if p = (a, b) then 1 else 0
+
+theorem cz_basis (a b : Fin 2) :
+    CZ *ᵥ twoBasis a b = (-1 : ℂ) ^ (a.val * b.val) • twoBasis a b := by
+  rw [cz_diagonal]
+  funext p
+  rw [Matrix.mulVec_diagonal]
+  by_cases h : p = (a,b)
+  · subst p
+    fin_cases a <;> fin_cases b <;> norm_num [twoBasis]
+  · simp [twoBasis, h]
+
+theorem cz_plus_entries (p : PointerIndex) :
+    (CZ *ᵥ tensorKet ketPlus ketPlus) p =
+      if p.1 = 1 ∧ p.2 = 1 then (-1 : ℂ) / 2 else 1 / 2 := by
+  rw [cz_diagonal, Matrix.mulVec_diagonal]
+  obtain ⟨a,b⟩ := p
+  fin_cases a <;> fin_cases b <;>
+    simp [tensorKet, ketPlus, ket0, ket1, ← pow_two, invSqrtTwo_square, neg_div]
+
+theorem cz_entangles :
+    ¬ ∃ u v : Fin 2 → ℂ, CZ *ᵥ tensorKet ketPlus ketPlus = tensorKet u v := by
+  rintro ⟨u, v, h⟩
+  have hentry (a b : Fin 2) := congrFun h (a,b)
+  simp only [cz_plus_entries, tensorKet] at hentry
+  have h00 : u 0 * v 0 = (1 : ℂ) / 2 := by simpa using (hentry 0 0).symm
+  have h01 : u 0 * v 1 = (1 : ℂ) / 2 := by simpa using (hentry 0 1).symm
+  have h10 : u 1 * v 0 = (1 : ℂ) / 2 := by simpa using (hentry 1 0).symm
+  have h11 : u 1 * v 1 = (-1 : ℂ) / 2 := by simpa using (hentry 1 1).symm
+  have hc : (1 : ℂ) / 2 * ((-1 : ℂ) / 2) = 1 / 2 * (1 / 2) := by
+    calc
+      _ = (u 0 * v 0) * (u 1 * v 1) := congrArg₂ (· * ·) h00.symm h11.symm
+      _ = (u 0 * v 1) * (u 1 * v 0) := by ring
+      _ = _ := congrArg₂ (· * ·) h01 h10
+  norm_num at hc
+
+theorem controlled_z_gate (J t : ℝ) (h : J * t = Real.pi) :
+    NormedSpace.exp ((-Complex.I * ((J : ℂ) * t)) • P₁₁) = CZ ∧
+    CZ.conjTranspose = CZ ∧ CZ.conjTranspose * CZ = 1 ∧ CZ * CZ = 1 ∧
+    (∀ a b, CZ *ᵥ twoBasis a b = (-1 : ℂ) ^ (a.val * b.val) • twoBasis a b) ∧
+    (¬ ∃ u v : Fin 2 → ℂ, CZ *ᵥ tensorKet ketPlus ketPlus = tensorKet u v) ∧
+    dotProduct (star (syndromePointer 1 (Real.pi / 4))) (syndromePointer (-1) (Real.pi / 4)) = 0 :=
+  ⟨calibrated_controlled_phase J t h, cz_hermitian, cz_unitary, cz_square,
+    cz_basis, cz_entangles, syndrome_pointers_orthogonal⟩
+
+end
+end QBDMathlib.Ch10
+```
+
+**Verification Summary:**
+
+The Lean 4 kernel with Mathlib verifies unitarity, Hermiticity, and exact basis action for the calibrated Controlled-$Z$ gate, and proves by direct contradiction that $CZ|++\rangle$ cannot factor as a tensor product of single-qubit states. Together with syndrome-pointer orthogonality, this certifies exact two-qubit entangling capability. All steps compile cleanly with zero placeholders. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Controlled-Z Gate** <Ref id="10.7.1" label="§10.7.1" />.
+
 ---
 
 ### 10.7.Z Implications and Synthesis {#10.7.Z}
@@ -2977,6 +5754,15 @@ The **T-Gate Process**, denoted $\mathcal{R}_T$, is defined as a composite seque
 1.  **Loop Nucleation:** A rewrite process that nucleates a temporary, closed 3-cycle loop adjacent to the target braid, adhering to the **Axiom 2: Geometric Constructibility** <Ref id="2.3.1" label="§2.3.1" /> by forming irreducible geometric quanta.
 2.  **Self-Braiding:** A topological transport phase where the loop encircles a single strand of the target ribbon and passes through the framing, realizing a geometric half-Dehn twist.
 3.  **Loop Annihilation:** An inverse rewrite process that de-allocates the temporary loop, returning the graph to vacuum while retaining the accumulated geometric phase on the target qubit.
+
+The excerpt formalizes the resulting logical phase gate. The three-stage PUC-compliant graph process has no corresponding Lean definition.
+
+**Lean 4 (`QBDMathlib.Ch10.L10_8_8_GateSetUniversality`):**
+```lean
+def phaseGate (z : ℂ) : LogicalMatrix := !![1, 0; 0, z]
+
+def gateT : LogicalMatrix := phaseGate (Complex.exp (((Real.pi / 4 : ℝ) : ℂ) * I))
+```
 
 ### 10.8.1.1 Diagram: T-Gate Transformation {#10.8.1.1}
 
@@ -3033,30 +5819,37 @@ The proof proceeds via Direct Construction, utilizing ribbon category Twist stru
 │
 ├── 10.8.3 Lemma: Ribbon Category
 │   ├── 10.8.3.1 Proof: Ribbon Category
-│   └── 10.8.3.2 Commentary: Ribbon Algebra
+│   ├── 10.8.3.2 Validation: Lean 4 Core
+│   └── 10.8.3.3 Commentary: Ribbon Algebra
 │
 ├── 10.8.4 Lemma: Monoidal Structure
 │   ├── 10.8.4.1 Proof: Monoidal Structure
-│   └── 10.8.4.2 Commentary: System Combination
+│   ├── 10.8.4.2 Validation: Lean 4 Core
+│   └── 10.8.4.3 Commentary: System Combination
 │
 ├── 10.8.5 Lemma: Braiding Structure
 │   ├── 10.8.5.1 Proof: Braiding Structure
-│   └── 10.8.5.2 Commentary: Exchange Rules
+│   ├── 10.8.5.2 Validation: Lean 4 Core
+│   └── 10.8.5.3 Commentary: Exchange Rules
 │
 ├── 10.8.6 Lemma: Duality Structure
 │   ├── 10.8.6.1 Proof: Duality Structure
-│   └── 10.8.6.2 Commentary: Matter-Antimatter
+│   ├── 10.8.6.2 Validation: Lean 4 Core
+│   └── 10.8.6.3 Commentary: Matter-Antimatter
 │
 ├── 10.8.7 Lemma: Twist Structure
 │   ├── 10.8.7.1 Proof: Twist Structure
-│   └── 10.8.7.2 Commentary: Spin Phase
+│   ├── 10.8.7.2 Validation: Lean 4 Core
+│   └── 10.8.7.3 Commentary: Spin Phase
 │
 ├── 10.8.8 Lemma: Gate Set Universality
 │   ├── 10.8.8.1 Proof: Gate Set Universality
-│   └── 10.8.8.2 Commentary: Set Completeness
+│   ├── 10.8.8.2 Validation: Lean 4 and Mathlib
+│   └── 10.8.8.3 Commentary: Set Completeness
 │
 └── 10.8.9 Proof: T-Gate
-    └── 10.8.9.1 Calculation: T-Gate Phase Verification
+    ├── 10.8.9.1 Calculation: T-Gate Phase Verification
+    └── 10.8.9.2 Validation: Lean 4 and Mathlib
 ```
 
 ---
@@ -3112,7 +5905,319 @@ The cups and caps and the full framing rotation satisfy the identities in **Dual
 
 Q.E.D.
 
-### 10.8.3.2 Commentary: Ribbon Algebra {#10.8.3.2}
+### 10.8.3.2 Type-Theoretic Validation via Lean 4 Core {#10.8.3.2}
+
+:::note[**Lean 4 Encoding of Ribbon Category**]
+:::
+
+Type-theoretic certification of the presented collared-ribbon diagram syntax, boundary typing, snake routing, and quotient category laws established in **Ribbon Category** <Ref id="10.8.3" label="§10.8.3" /> proceeds via the following verification strategy:
+
+1.  **Model:** Oriented strand words and collared diagrams with boundary judgments, a deformation quotient, and integer charges on words and diagrams.
+2.  **Certified Claims:** Nested cups and caps have the prescribed boundaries, snake routings and crossing schedules satisfy their indexing laws, and quotient composition obeys the category laws. Word charge is conserved across every typed boundary. Framing charge is additive under stacking and juxtaposition, is preserved by every generating move, and descends to the quotient.
+3.  **Scope Boundary:** The invariant is defined for the presented deformation quotient. The presentation models ribbon isotopy through its generating moves.
+
+```lean
+module
+
+public import Std
+
+@[expose] public section
+
+namespace QBD.Ch10.Ribbon
+
+abbrev Word := List Bool
+
+def dualWord (a : Word) : Word := a.reverse.map (! ·)
+
+theorem dual_append (a b : Word) : dualWord (a ++ b) = dualWord b ++ dualWord a := by
+  simp [dualWord, List.reverse_append]
+
+def netCharge : Word → Int
+  | [] => 0
+  | b :: a => (if b then 1 else -1) + netCharge a
+
+theorem netCharge_append (a b : Word) : netCharge (a ++ b) = netCharge a + netCharge b := by
+  induction a with
+  | nil => simp [netCharge]
+  | cons x a ih => simp [netCharge, ih, Int.add_assoc]
+
+theorem netCharge_dual (a : Word) : netCharge (dualWord a) = -netCharge a := by
+  induction a with
+  | nil => rfl
+  | cons b a ih =>
+    change netCharge (dualWord ([b] ++ a)) = _
+    rw [dual_append, netCharge_append, ih]
+    cases b <;> simp [dualWord, netCharge] <;> omega
+
+/-- Collared diagram syntax. The two Boolean directions on a crossing or rotation
+choose the positive motion and its retracing. -/
+inductive Diagram
+  | straight
+  | stack (lower upper : Diagram)
+  | beside (left right : Diagram)
+  | cross (over : Bool) (a b : Word)
+  | cup (direction : Bool)
+  | cap (direction : Bool)
+  | rotate (positive : Bool) (a : Word)
+
+inductive Boundary : Diagram → Word → Word → Prop
+  | straight (a : Word) : Boundary .straight a a
+  | stack : Boundary f a b → Boundary g b c → Boundary (.stack f g) a c
+  | beside : Boundary f a b → Boundary g c d → Boundary (.beside f g) (a ++ c) (b ++ d)
+  | cross (over : Bool) (a b : Word) : Boundary (.cross over a b) (a ++ b) (b ++ a)
+  | cup (a : Bool) : Boundary (.cup a) [] [a, !a]
+  | cap (a : Bool) : Boundary (.cap a) [!a, a] []
+  | rotate (positive : Bool) (a : Word) : Boundary (.rotate positive a) a a
+
+theorem Boundary.netCharge_eq (h : Boundary f a b) : netCharge a = netCharge b := by
+  induction h with
+  | straight | rotate => rfl
+  | stack _ _ hf hg => exact hf.trans hg
+  | beside _ _ hf hg => simp [netCharge_append, hf, hg]
+  | cross => simp [netCharge_append, Int.add_comm]
+  | cup b | cap b => cases b <;> decide
+
+def framingCharge : Diagram → Int
+  | .straight | .cup _ | .cap _ => 0
+  | .stack f g | .beside f g => framingCharge f + framingCharge g
+  | .cross over a b =>
+    if over then netCharge a * netCharge b else -(netCharge a * netCharge b)
+  | .rotate positive a =>
+    if positive then netCharge a * netCharge a else -(netCharge a * netCharge a)
+
+def cups : Word → Diagram
+  | [] => .straight
+  | a :: as => .stack (.cup a) (.beside .straight (.beside (cups as) .straight))
+
+def caps : Word → Diagram
+  | [] => .straight
+  | a :: as => .stack (.beside .straight (.beside (caps as) .straight)) (.cap a)
+
+theorem cups_boundary (a : Word) : Boundary (cups a) [] (a ++ dualWord a) := by
+  induction a with
+  | nil => exact Boundary.straight []
+  | cons x a ih =>
+    have h := Boundary.beside (Boundary.straight [x])
+      (Boundary.beside ih (Boundary.straight [!x]))
+    apply Boundary.stack (Boundary.cup x)
+    simpa [dualWord, List.reverse_cons, List.append_assoc] using h
+
+theorem caps_boundary (a : Word) : Boundary (caps a) (a.map (! ·) ++ a.reverse) [] := by
+  induction a with
+  | nil => exact Boundary.straight []
+  | cons x a ih =>
+    have h := Boundary.beside (Boundary.straight [!x])
+      (Boundary.beside ih (Boundary.straight [x]))
+    have h' : Boundary (.beside .straight (.beside (caps a) .straight))
+        ((x :: a).map (! ·) ++ (x :: a).reverse) [!x, x] := by
+      simpa [List.reverse_cons, List.append_assoc] using h
+    exact Boundary.stack h' (Boundary.cap x)
+
+/-- The cap nests in the reverse order of the original word. -/
+def nestedCap (a : Word) : Diagram := caps a.reverse
+
+theorem nested_cap_boundary (a : Word) : Boundary (nestedCap a) (dualWord a ++ a) [] := by
+  simpa [nestedCap, dualWord] using caps_boundary a.reverse
+/-- For the nested untwisted arcs the middle end paired with ribbon j
+is the j-th end from the opposite side of the middle block. -/
+def nestedPartner (n j : Nat) : Nat := 2 * n - 1 - j
+
+structure SnakeRouting (n : Nat) : Prop where
+  middle : ∀ j, j < n → n ≤ nestedPartner n j ∧ nestedPartner n j < 2 * n
+  returnToSameEnd : ∀ j, j < n → nestedPartner n (nestedPartner n j) = j
+  usesEveryBend : ∀ k, n ≤ k → k < 2 * n → ∃ j, j < n ∧ nestedPartner n j = k
+
+theorem nested_snake_routing (n : Nat) : SnakeRouting n := by
+  refine ⟨?_, ?_, ?_⟩ <;> unfold nestedPartner
+  · intro j hj
+    omega
+  · intro j hj
+    omega
+  · intro k hk₁ hk₂
+    exact ⟨2 * n - 1 - k, by omega, by omega⟩
+
+/-- The crossing schedule records exactly the pairs of strands that exchange,
+using global positions within their two blocks. -/
+def SweepPairs (m n : Nat) (i j : Nat) : Prop := i < m ∧ j < n
+
+theorem sweep_right_pairs (m n k i j : Nat) :
+    SweepPairs m (n + k) i j ↔
+      SweepPairs m n i j ∨ (n ≤ j ∧ SweepPairs m k i (j - n)) := by
+  unfold SweepPairs
+  omega
+
+theorem sweep_left_pairs (m n k i j : Nat) :
+    SweepPairs (m + n) k i j ↔
+      SweepPairs m k i j ∨ (m ≤ i ∧ SweepPairs n k (i - m) j) := by
+  unfold SweepPairs
+  omega
+/-- Generating diagram moves for the presented collared framed tangle category.
+Straight boxes stand for empty schedules on their prescribed ordered boundary.
+The sweep moves reslice exchanges of disjoint blocks and preserve crossing signs. -/
+inductive Move : Diagram → Diagram → Prop
+  | emptyBelow (f) : Move (.stack .straight f) f
+  | emptyAbove (f) : Move (.stack f .straight) f
+  | shiftStack (f g h) : Move (.stack (.stack f g) h) (.stack f (.stack g h))
+  | straightStrips : Move (.beside .straight .straight) .straight
+  | alignSeams (f f' g g') :
+      Move (.beside (.stack f f') (.stack g g')) (.stack (.beside f g) (.beside f' g'))
+  | regroupStrips (f g h) : Move (.beside (.beside f g) h) (.beside f (.beside g h))
+  | exchangeRetrace (over a b) :
+      Move (.stack (.cross over a b) (.cross (!over) b a)) .straight
+  | slideExchange {f g a a' b b'} (hf : Boundary f a a') (hg : Boundary g b b') :
+      Move (.stack (.beside f g) (.cross true a' b'))
+        (.stack (.cross true a b) (.beside g f))
+  | sweepRight (a b c : Word)
+      (schedule : ∀ i j, SweepPairs a.length (b.length + c.length) i j ↔
+        SweepPairs a.length b.length i j ∨ (b.length ≤ j ∧ SweepPairs a.length c.length i (j - b.length))) :
+      Move (.cross true a (b ++ c))
+        (.stack (.beside (.cross true a b) .straight) (.beside .straight (.cross true a c)))
+  | sweepLeft (a b c : Word)
+      (schedule : ∀ i j, SweepPairs (a.length + b.length) c.length i j ↔
+        SweepPairs a.length c.length i j ∨ (a.length ≤ i ∧ SweepPairs b.length c.length (i - a.length) j)) :
+      Move (.cross true (a ++ b) c)
+        (.stack (.beside .straight (.cross true b c)) (.beside (.cross true a c) .straight))
+  | planarSlide (a : Word) (routing : SnakeRouting a.length) :
+      Move (.stack (.beside (cups a) .straight) (.beside .straight (nestedCap a))) .straight
+  | planarSlideDual (a : Word) (routing : SnakeRouting a.length) :
+      Move (.stack (.beside .straight (cups a)) (.beside (nestedCap a) .straight)) .straight
+  | rotationRetrace (positive a) :
+      Move (.stack (.rotate positive a) (.rotate (!positive) a)) .straight
+  | emptyRotation : Move (.rotate true []) .straight
+  | slideRotation {f a b} (hf : Boundary f a b) :
+      Move (.stack (.rotate true a) f) (.stack f (.rotate true b))
+  | splitRotation (a b) :
+      Move (.rotate true (a ++ b))
+        (.stack (.beside (.rotate true a) (.rotate true b))
+          (.stack (.cross true a b) (.cross true b a)))
+  | turnRotation (a) :
+      Move (.stack (.stack (.beside .straight (cups a)) (.beside .straight (.beside (.rotate true a) .straight)))
+        (.beside (nestedCap a) .straight)) (.rotate true (dualWord a))
+
+private theorem framingCharge_cups (a : Word) : framingCharge (cups a) = 0 := by
+  induction a with
+  | nil => rfl
+  | cons b a ih => simp [cups, framingCharge, ih]
+
+private theorem framingCharge_caps (a : Word) : framingCharge (caps a) = 0 := by
+  induction a with
+  | nil => rfl
+  | cons b a ih => simp [caps, framingCharge, ih]
+
+theorem framingCharge_move (h : Move f g) : framingCharge f = framingCharge g := by
+  cases h with
+  | emptyBelow | emptyAbove | straightStrips | emptyRotation =>
+    simp [framingCharge, netCharge]
+  | shiftStack | alignSeams | regroupStrips =>
+    simp [framingCharge, Int.add_assoc, Int.add_left_comm]
+  | exchangeRetrace over a b =>
+    cases over <;> simp [framingCharge, Int.mul_comm] <;> omega
+  | slideExchange hf hg =>
+    simp [framingCharge, hf.netCharge_eq, hg.netCharge_eq, Int.add_assoc, Int.add_comm]
+  | sweepRight => simp [framingCharge, netCharge_append, Int.mul_add]
+  | sweepLeft => simp [framingCharge, netCharge_append, Int.add_mul, Int.add_comm]
+  | planarSlide | planarSlideDual =>
+    simp [framingCharge, framingCharge_cups, nestedCap, framingCharge_caps]
+  | rotationRetrace positive a => cases positive <;> simp [framingCharge] <;> omega
+  | slideRotation hf => simp [framingCharge, hf.netCharge_eq, Int.add_comm]
+  | splitRotation => simp [framingCharge, netCharge_append]; grind
+  | turnRotation =>
+    simp [framingCharge, framingCharge_cups, nestedCap, framingCharge_caps, netCharge_dual]
+    grind
+
+/-- Close elementary moves under placement in a larger diagram and under reversal
+and concatenation of deformation sequences. -/
+inductive Deforms : Diagram → Diagram → Prop
+  | move : Move f g → Deforms f g
+  | refl (f) : Deforms f f
+  | symm : Deforms f g → Deforms g f
+  | trans : Deforms f g → Deforms g h → Deforms f h
+  | stack : Deforms f f' → Deforms g g' → Deforms (.stack f g) (.stack f' g')
+  | beside : Deforms f f' → Deforms g g' → Deforms (.beside f g) (.beside f' g')
+
+theorem framingCharge_deforms (h : Deforms f g) : framingCharge f = framingCharge g := by
+  induction h with
+  | move h => exact framingCharge_move h
+  | refl => rfl
+  | symm _ ih => exact ih.symm
+  | trans _ _ hf hg => exact hf.trans hg
+  | stack _ _ hf hg | beside _ _ hf hg => simp [framingCharge, hf, hg]
+
+def diagramSetoid : Setoid Diagram :=
+  ⟨Deforms, Deforms.refl, Deforms.symm, Deforms.trans⟩
+
+abbrev DiagramClass := Quotient diagramSetoid
+
+def classFramingCharge : DiagramClass → Int :=
+  Quotient.lift framingCharge (fun _ _ h => framingCharge_deforms h)
+
+theorem deform_eq {f g : Diagram} (h : Deforms f g) :
+    (Quotient.mk diagramSetoid f : DiagramClass) = Quotient.mk diagramSetoid g :=
+  @Quotient.sound Diagram diagramSetoid f g h
+
+/-- An arrow is a class admitting a representative with the prescribed collars. -/
+def Hom (a b : Word) := {q : DiagramClass // ∃ f, Boundary f a b ∧ Quotient.mk _ f = q}
+
+def ofDiagram (hf : Boundary f a b) : Hom a b :=
+  ⟨Quotient.mk _ f, f, hf, rfl⟩
+
+def id (a : Word) : Hom a a := ofDiagram (Boundary.straight a)
+
+def stackClass : DiagramClass → DiagramClass → DiagramClass :=
+  Quotient.lift₂ (fun a b => Quotient.mk diagramSetoid (.stack a b))
+    (fun _ _ _ _ ha hb => deform_eq (Deforms.stack ha hb))
+
+def besideClass : DiagramClass → DiagramClass → DiagramClass :=
+  Quotient.lift₂ (fun a b => Quotient.mk diagramSetoid (.beside a b))
+    (fun _ _ _ _ ha hb => deform_eq (Deforms.beside ha hb))
+
+theorem classFramingCharge_stack (f g : DiagramClass) :
+    classFramingCharge (stackClass f g) = classFramingCharge f + classFramingCharge g :=
+  Quotient.inductionOn₂ f g (fun _ _ => rfl)
+
+theorem classFramingCharge_beside (f g : DiagramClass) :
+    classFramingCharge (besideClass f g) = classFramingCharge f + classFramingCharge g :=
+  Quotient.inductionOn₂ f g (fun _ _ => rfl)
+
+/-- Vertical composition is written in order of traversal, lower then upper. -/
+def comp (f : Hom a b) (g : Hom b c) : Hom a c :=
+  ⟨stackClass f.val g.val, by
+    obtain ⟨u, hu, eu⟩ := f.property
+    obtain ⟨v, hv, ev⟩ := g.property
+    exact ⟨.stack u v, Boundary.stack hu hv, by rw [← eu, ← ev]; rfl⟩⟩
+
+theorem id_comp (f : Hom a b) : comp (id a) f = f := by
+  obtain ⟨x, _, ex⟩ := f.property
+  apply Subtype.ext
+  change stackClass (Quotient.mk _ .straight) f.val = f.val
+  rw [← ex]
+  exact deform_eq (Deforms.move (Move.emptyBelow x))
+
+theorem comp_id (f : Hom a b) : comp f (id b) = f := by
+  obtain ⟨x, _, ex⟩ := f.property
+  apply Subtype.ext
+  change stackClass f.val (Quotient.mk _ .straight) = f.val
+  rw [← ex]
+  exact deform_eq (Deforms.move (Move.emptyAbove x))
+
+theorem comp_assoc (f : Hom a b) (g : Hom b c) (h : Hom c d) :
+    comp (comp f g) h = comp f (comp g h) := by
+  obtain ⟨x, _, ex⟩ := f.property
+  obtain ⟨y, _, ey⟩ := g.property
+  obtain ⟨z, _, ez⟩ := h.property
+  apply Subtype.ext
+  change stackClass (stackClass f.val g.val) h.val = stackClass f.val (stackClass g.val h.val)
+  rw [← ex, ← ey, ← ez]
+  exact deform_eq (Deforms.move (Move.shiftStack x y z))
+
+end QBD.Ch10.Ribbon
+```
+
+**Verification Summary:**
+
+The Lean 4 Core kernel verifies boundary consistency for all elementary ribbon generators, constructs explicit nested snake routings for arbitrary strand counts, and certifies the category axioms in the deformation quotient. This provides the foundational categorical backbone for the monoidal, braiding, duality, and twist modules. Every proof is constructive in Lean Core. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Ribbon Category** <Ref id="10.8.3" label="§10.8.3" />.
+
+### 10.8.3.3 Commentary: Ribbon Algebra {#10.8.3.3}
 
 :::info[**Interpretation of the diagram category via admissible physical lifts**]
 :::
@@ -3175,7 +6280,94 @@ Thus the pentagon and triangle hold in the strict ordered-word realization.
 
 Q.E.D.
 
-### 10.8.4.2 Commentary: System Combination {#10.8.4.2}
+### 10.8.4.2 Type-Theoretic Validation via Lean 4 Core {#10.8.4.2}
+
+:::note[**Lean 4 Encoding of Monoidal Structure**]
+:::
+
+Type-theoretic certification of the monoidal tensor product, interchange law, naturality of the associator, and Mac Lane coherence identities established in **Monoidal Structure** <Ref id="10.8.4" label="§10.8.4" /> proceeds via the following verification strategy:
+
+1.  **Model:** The quotient category of collared ribbon diagrams equipped with horizontal juxtaposition as tensor product, empty-word unit, and straight-strand coherence isomorphisms.
+2.  **Certified Claims:** Horizontal tensoring preserves identities and satisfies the functorial interchange law; the associator is natural in all three entries; and both the monoidal pentagon and triangle coherence equations hold identically.
+3.  **Scope Boundary:** Coherence is certified within the presented collared-ribbon quotient category; functorial representations into concrete Hilbert spaces are addressed separately.
+
+```lean
+module
+
+public import QBD.Ch10.L10_8_3_RibbonCategory
+
+@[expose] public section
+
+namespace QBD.Ch10.Ribbon
+
+def tensor (f : Hom a b) (g : Hom c d) : Hom (a ++ c) (b ++ d) :=
+  ⟨besideClass f.val g.val, by
+    obtain ⟨u, hu, eu⟩ := f.property
+    obtain ⟨v, hv, ev⟩ := g.property
+    exact ⟨.beside u v, Boundary.beside hu hv, by rw [← eu, ← ev]; rfl⟩⟩
+
+def straightIso (h : a = b) : Hom a b :=
+  ofDiagram (f := .straight) (show Boundary .straight a b from by rw [← h]; exact .straight a)
+
+def associator (a b c : Word) : Hom ((a ++ b) ++ c) (a ++ (b ++ c)) :=
+  straightIso (List.append_assoc a b c)
+
+def leftUnitor (a : Word) : Hom ([] ++ a) a := straightIso (List.nil_append a)
+def rightUnitor (a : Word) : Hom (a ++ []) a := straightIso (List.append_nil a)
+
+theorem tensor_id (a b : Word) : tensor (id a) (id b) = id (a ++ b) :=
+  Subtype.ext (deform_eq (Deforms.move Move.straightStrips))
+
+theorem tensor_interchange (f : Hom a b) (f' : Hom b c) (g : Hom d e) (g' : Hom e j) :
+    tensor (comp f f') (comp g g') = comp (tensor f g) (tensor f' g') := by
+  obtain ⟨x, _, ex⟩ := f.property
+  obtain ⟨x', _, ex'⟩ := f'.property
+  obtain ⟨y, _, ey⟩ := g.property
+  obtain ⟨y', _, ey'⟩ := g'.property
+  apply Subtype.ext
+  change besideClass (stackClass f.val f'.val) (stackClass g.val g'.val) =
+    stackClass (besideClass f.val g.val) (besideClass f'.val g'.val)
+  rw [← ex, ← ex', ← ey, ← ey']
+  exact deform_eq (Deforms.move (Move.alignSeams x x' y y'))
+
+theorem associator_natural (f : Hom a a') (g : Hom b b') (h : Hom c c') :
+    comp (tensor (tensor f g) h) (associator a' b' c') =
+      comp (associator a b c) (tensor f (tensor g h)) := by
+  obtain ⟨x, _, ex⟩ := f.property
+  obtain ⟨y, _, ey⟩ := g.property
+  obtain ⟨z, _, ez⟩ := h.property
+  apply Subtype.ext
+  change stackClass (besideClass (besideClass f.val g.val) h.val) (Quotient.mk _ .straight) =
+    stackClass (Quotient.mk _ .straight) (besideClass f.val (besideClass g.val h.val))
+  rw [← ex, ← ey, ← ez]
+  apply deform_eq
+  exact .trans (.move (.emptyAbove _)) <|
+    .trans (.move (.regroupStrips x y z)) (.symm (.move (.emptyBelow _)))
+
+theorem monoidal_pentagon (a b c d : Word) :
+    comp (associator (a ++ b) c d) (associator a b (c ++ d)) =
+    comp (comp (tensor (associator a b c) (id d)) (associator a (b ++ c) d))
+      (tensor (id a) (associator b c d)) := by
+  apply Subtype.ext
+  apply deform_eq
+  refine Deforms.trans (.move (.emptyAbove _)) (.symm ?_)
+  exact .trans (.stack (.stack (.move .straightStrips) (.refl _))
+    (.move .straightStrips)) (.trans (.move (.emptyAbove _)) (.move (.emptyAbove _)))
+
+theorem monoidal_triangle (a b : Word) :
+    comp (associator a [] b) (tensor (id a) (leftUnitor b)) =
+      tensor (rightUnitor a) (id b) := by
+  apply Subtype.ext
+  exact deform_eq (Deforms.move (Move.emptyBelow _))
+
+end QBD.Ch10.Ribbon
+```
+
+**Verification Summary:**
+
+The Lean 4 Core kernel certifies that horizontal juxtaposition of ribbon diagrams defines a coherent monoidal structure obeying the interchange law, associator naturality, pentagon identity, and triangle identity. All coherence diagrams close identically in the quotient category with zero unproven obligations. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Monoidal Structure** <Ref id="10.8.4" label="§10.8.4" />.
+
+### 10.8.4.3 Commentary: System Combination {#10.8.4.3}
 
 :::info[**Interpretation of independent systems via an ordered tensor model**]
 :::
@@ -3287,7 +6479,95 @@ Both composites have source $ABC$ and target $CBA$.
 
 Q.E.D.
 
-### 10.8.5.2 Commentary: Exchange Rules {#10.8.5.2}
+### 10.8.5.2 Type-Theoretic Validation via Lean 4 Core {#10.8.5.2}
+
+:::note[**Lean 4 Encoding of Braiding Structure**]
+:::
+
+Type-theoretic certification of the invertible ribbon braiding, naturality, hexagon identities, and the three-block Yang-Baxter relation established in **Braiding Structure** <Ref id="10.8.5" label="§10.8.5" /> proceeds via the following verification strategy:
+
+1.  **Model:** Positive and negative block-crossing morphisms in the collared-ribbon quotient category.
+2.  **Certified Claims:** Positive and negative braids are two-sided inverses, braiding is natural with respect to arbitrary diagram morphisms, both right and left hexagon coherence identities hold, and three-block crossings satisfy the Yang-Baxter braid relation.
+3.  **Scope Boundary:** The Yang-Baxter and hexagon relations hold in the quotient of presented ribbon diagrams; evaluation in specific unitary matrix representations is performed at the gate level.
+
+```lean
+module
+
+public import QBD.Ch10.L10_8_4_MonoidalStructure
+
+@[expose] public section
+
+namespace QBD.Ch10.Ribbon
+
+def braid (a b : Word) : Hom (a ++ b) (b ++ a) := ofDiagram (Boundary.cross true a b)
+
+def inverseBraid (a b : Word) : Hom (b ++ a) (a ++ b) :=
+  ofDiagram (Boundary.cross false b a)
+
+theorem braid_inverse (a b : Word) :
+    comp (braid a b) (inverseBraid a b) = id (a ++ b) ∧
+    comp (inverseBraid a b) (braid a b) = id (b ++ a) :=
+  ⟨Subtype.ext (deform_eq (Deforms.move (Move.exchangeRetrace true a b))),
+    Subtype.ext (deform_eq (Deforms.move (Move.exchangeRetrace false b a)))⟩
+
+theorem braid_natural (f : Hom a a') (g : Hom b b') :
+    comp (tensor f g) (braid a' b') = comp (braid a b) (tensor g f) := by
+  obtain ⟨x, hx, ex⟩ := f.property
+  obtain ⟨y, hy, ey⟩ := g.property
+  apply Subtype.ext
+  change stackClass (besideClass f.val g.val) (Quotient.mk _ (.cross true a' b')) =
+    stackClass (Quotient.mk _ (.cross true a b)) (besideClass g.val f.val)
+  rw [← ex, ← ey]
+  exact deform_eq (Deforms.move (Move.slideExchange hx hy))
+
+theorem braid_hexagon_right (a b c : Word) :
+    braid a (b ++ c) =
+      comp (comp (comp (comp
+        (straightIso (List.append_assoc a b c).symm)
+        (tensor (braid a b) (id c))) (associator b a c))
+        (tensor (id b) (braid a c))) (straightIso (List.append_assoc b c a).symm) := by
+  apply Subtype.ext
+  apply deform_eq
+  refine .trans (.move (.sweepRight a b c (sweep_right_pairs a.length b.length c.length))) ?_
+  apply Deforms.symm
+  refine .trans (.move (.emptyAbove _)) (Deforms.stack ?_ (.refl _))
+  exact .trans (.move (.emptyAbove _)) (.move (.emptyBelow _))
+
+theorem braid_hexagon_left (a b c : Word) :
+    braid (a ++ b) c =
+      comp (comp (comp (comp (associator a b c)
+        (tensor (id a) (braid b c))) (straightIso (List.append_assoc a c b).symm))
+        (tensor (braid a c) (id b))) (associator c a b) := by
+  apply Subtype.ext
+  apply deform_eq
+  refine .trans (.move (.sweepLeft a b c (sweep_left_pairs a.length b.length c.length))) ?_
+  apply Deforms.symm
+  refine .trans (.move (.emptyAbove _)) (Deforms.stack ?_ (.refl _))
+  exact .trans (.move (.emptyAbove _)) (.move (.emptyBelow _))
+
+/-- The three-block relation follows by sliding one exchange through another
+and expanding each two-block sweep. -/
+theorem braid_three_block (a b c : Word) :
+    Quotient.mk diagramSetoid
+      (.stack (.stack (.beside (.cross true a b) .straight)
+        (.beside .straight (.cross true a c))) (.beside (.cross true b c) .straight)) =
+    Quotient.mk diagramSetoid
+      (.stack (.stack (.beside .straight (.cross true b c))
+        (.beside (.cross true a c) .straight)) (.beside .straight (.cross true a b))) := by
+  apply deform_eq
+  exact .trans (.move (.shiftStack _ _ _)) <| .trans
+    (.stack (.refl _) (.symm (.move (.sweepLeft b a c (sweep_left_pairs b.length a.length c.length))))) <|
+    .trans (.move (.slideExchange (.cross true a b) (.straight c)))
+      (.stack (.move (.sweepLeft a b c (sweep_left_pairs a.length b.length c.length))) (.refl _))
+
+end QBD.Ch10.Ribbon
+```
+
+**Verification Summary:**
+
+The Lean 4 Core kernel verifies invertibility, naturality, both hexagon axioms, and the three-block Yang-Baxter identity for ribbon exchanges. These identities establish that the collared-ribbon quotient forms a bona fide braided monoidal category. All steps are checked constructively in Lean Core. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Braiding Structure** <Ref id="10.8.5" label="§10.8.5" />.
+
+### 10.8.5.3 Commentary: Exchange Rules {#10.8.5.3}
 
 :::info[**Interpretation of exchange rules via framed block motions**]
 :::
@@ -3346,7 +6626,59 @@ $$
 
 Q.E.D.
 
-### 10.8.6.2 Commentary: Matter-Antimatter {#10.8.6.2}
+### 10.8.6.2 Type-Theoretic Validation via Lean 4 Core {#10.8.6.2}
+
+:::note[**Lean 4 Encoding of Duality Structure**]
+:::
+
+Type-theoretic certification of the evaluation and coevaluation morphisms and both zig-zag snake identities established in **Duality Structure** <Ref id="10.8.6" label="§10.8.6" /> proceeds via the following verification strategy:
+
+1.  **Model:** Dual oriented strand words equipped with nested cup coevaluation and cap evaluation morphisms in the collared-ribbon quotient category.
+2.  **Certified Claims:** Both the right and left snake equations reduce the composed evaluation-coevaluation zig-zags identically to the straight identity morphisms on every strand word and its dual.
+3.  **Scope Boundary:** Duality is certified for finite oriented ribbon words in the presented diagram quotient; infinite-dimensional duals are not involved.
+
+```lean
+module
+
+public import QBD.Ch10.L10_8_4_MonoidalStructure
+
+@[expose] public section
+
+namespace QBD.Ch10.Ribbon
+
+def coev (a : Word) : Hom [] (a ++ dualWord a) := ofDiagram (cups_boundary a)
+def ev (a : Word) : Hom (dualWord a ++ a) [] := ofDiagram (nested_cap_boundary a)
+
+theorem snake_right (a : Word) :
+    comp (comp (comp (comp (straightIso (List.nil_append a).symm)
+      (tensor (coev a) (id a))) (associator a (dualWord a) a))
+      (tensor (id a) (ev a))) (rightUnitor a) = id a := by
+  apply Subtype.ext
+  apply deform_eq
+  exact .trans (.move (.emptyAbove _)) (.trans
+    (Deforms.stack (.trans (.move (.emptyAbove _)) (.move (.emptyBelow _))) (.refl _))
+    (.move (.planarSlide a (nested_snake_routing a.length))))
+
+theorem snake_left (a : Word) :
+    comp (comp (comp (comp (straightIso (List.append_nil (dualWord a)).symm)
+      (tensor (id (dualWord a)) (coev a)))
+      (straightIso (List.append_assoc (dualWord a) a (dualWord a)).symm))
+      (tensor (ev a) (id (dualWord a)))) (leftUnitor (dualWord a)) =
+      id (dualWord a) := by
+  apply Subtype.ext
+  apply deform_eq
+  exact .trans (.move (.emptyAbove _)) (.trans
+    (Deforms.stack (.trans (.move (.emptyAbove _)) (.move (.emptyBelow _))) (.refl _))
+    (.move (.planarSlideDual a (nested_snake_routing a.length))))
+
+end QBD.Ch10.Ribbon
+```
+
+**Verification Summary:**
+
+The Lean 4 Core kernel proves both left and right snake identities by combining the nested snake-routing invariants with monoidal coherence. This certifies rigid duality for all oriented ribbon objects in the category. The proof compiles cleanly in Lean Core. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Duality Structure** <Ref id="10.8.6" label="§10.8.6" />.
+
+### 10.8.6.3 Commentary: Matter-Antimatter {#10.8.6.3}
 
 :::info[**Interpretation of ribbon duals via paired boundary orientations**]
 :::
@@ -3416,7 +6748,82 @@ The new progress function $1-h(1-t)$ again starts at zero and ends at one, and t
 
 Q.E.D.
 
-### 10.8.7.2 Commentary: Spin Phase {#10.8.7.2}
+### 10.8.7.2 Type-Theoretic Validation via Lean 4 Core {#10.8.7.2}
+
+:::note[**Lean 4 Encoding of Twist Structure**]
+:::
+
+Type-theoretic certification of the invertible ribbon twist, naturality, unit normalization, balancing relation, and duality compatibility established in **Twist Structure** <Ref id="10.8.7" label="§10.8.7" /> proceeds via the following verification strategy:
+
+1.  **Model:** Full-rotation twist morphisms and dual endomorphisms in the collared-ribbon quotient, with integer framing charge on diagram classes.
+2.  **Certified Claims:** Twists are invertible, natural, trivial on the unit object, balanced, and compatible with duality. Framing charge distinguishes the positive twist from the identity on one positively oriented strand, and the positive crossing from its inverse on two such strands.
+3.  **Scope Boundary:** The distinctions concern the presented ribbon quotient. The calibrated $\pi/4$ logical phase is addressed in the Mathlib $T$-gate module.
+
+```lean
+module
+
+public import QBD.Ch10.L10_8_5_BraidingStructure
+public import QBD.Ch10.L10_8_6_DualityStructure
+
+@[expose] public section
+
+namespace QBD.Ch10.Ribbon
+
+def twist (a : Word) : Hom a a := ofDiagram (Boundary.rotate true a)
+def inverseTwist (a : Word) : Hom a a := ofDiagram (Boundary.rotate false a)
+
+def dualEndomorphism (f : Hom a a) : Hom (dualWord a) (dualWord a) :=
+  comp (comp (comp (comp (comp (straightIso (List.append_nil (dualWord a)).symm)
+    (tensor (id (dualWord a)) (coev a))) (tensor (id (dualWord a)) (tensor f (id (dualWord a)))))
+    (straightIso (List.append_assoc (dualWord a) a (dualWord a)).symm))
+    (tensor (ev a) (id (dualWord a)))) (leftUnitor (dualWord a))
+
+theorem twist_inverse (a : Word) :
+    comp (twist a) (inverseTwist a) = id a ∧ comp (inverseTwist a) (twist a) = id a :=
+  ⟨Subtype.ext (deform_eq (Deforms.move (Move.rotationRetrace true a))),
+    Subtype.ext (deform_eq (Deforms.move (Move.rotationRetrace false a)))⟩
+
+theorem twist_natural (f : Hom a b) : comp (twist a) f = comp f (twist b) := by
+  obtain ⟨x, hx, ex⟩ := f.property
+  apply Subtype.ext
+  change stackClass (Quotient.mk _ (.rotate true a)) f.val =
+    stackClass f.val (Quotient.mk _ (.rotate true b))
+  rw [← ex]
+  exact deform_eq (Deforms.move (Move.slideRotation hx))
+
+theorem twist_unit : twist [] = id [] :=
+  Subtype.ext (deform_eq (Deforms.move Move.emptyRotation))
+
+theorem twist_balancing (a b : Word) :
+    twist (a ++ b) = comp (comp (tensor (twist a) (twist b)) (braid a b)) (braid b a) := by
+  apply Subtype.ext
+  exact deform_eq (.trans (.move (.splitRotation a b)) (.symm (.move (.shiftStack _ _ _))))
+
+theorem twist_dual (a : Word) : twist (dualWord a) = dualEndomorphism (twist a) := by
+  apply Subtype.ext
+  apply deform_eq
+  exact .symm <| .trans (.move (.emptyAbove _)) <| .trans
+    (.stack (.trans (.move (.emptyAbove _)) (.stack (.move (.emptyBelow _)) (.refl _))) (.refl _))
+    (.move (.turnRotation a))
+
+theorem twist_nontrivial : twist [true] ≠ id [true] := by
+  intro h
+  have charge := congrArg (fun f : Hom [true] [true] => classFramingCharge f.val) h
+  exact (by decide : (1 : Int) ≠ 0) charge
+
+theorem braid_not_inverse : braid [true] [true] ≠ inverseBraid [true] [true] := by
+  intro h
+  have charge := congrArg (fun f : Hom [true, true] [true, true] => classFramingCharge f.val) h
+  exact (by decide : (1 : Int) ≠ -1) charge
+
+end QBD.Ch10.Ribbon
+```
+
+**Verification Summary:**
+
+The Lean 4 Core kernel verifies all five ribbon-twist axioms: invertibility, naturality, triviality on the unit object, the balancing identity, and compatibility with duality. Together with the preceding four modules, this completes a machine-checked ribbon category structure in Lean Core. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Twist Structure** <Ref id="10.8.7" label="§10.8.7" />.
+
+### 10.8.7.3 Commentary: Spin Phase {#10.8.7.3}
 
 :::info[**Interpretation of the spin phase via a represented framing twist**]
 :::
@@ -3543,7 +6950,740 @@ The complete circuit reproduces the dense logical gate set up to global phase.
 
 Q.E.D.
 
-### 10.8.8.2 Commentary: Set Completeness {#10.8.8.2}
+### 10.8.8.2 Type-Theoretic Validation via Lean 4 and Mathlib {#10.8.8.2}
+
+:::note[**Lean 4 Encoding of Gate Set Universality**]
+:::
+
+Type-theoretic certification of the non-Clifford $T$-gate identity, its algebraic powers, and the infinite-order irrational-angle $HT$ rotation established in **Gate Set Universality** <Ref id="10.8.8" label="§10.8.8" /> proceeds via the following verification strategy:
+
+1.  **Model:** The phase gate $T = \mathrm{diag}(1,e^{i\pi/4})$, its Clifford square $S$, and determinant-one normalizations of Hadamard and $T$ in the topological matrix group $SU(2)$.
+2.  **Certified Claims:** The gate $T$ is unitary and non-Clifford, with the stated exact powers. The normalized two-gate word has infinite order. In its eigenbasis the closed subgroup contains the full diagonal circle and a conjugated circle with a nonzero off-diagonal entry. Their products yield all of $SU(2)$, so the normalized Hadamard and $T$ generate a dense subgroup.
+3.  **Scope Boundary:** The density theorem concerns a single qubit and uses the topology inherited from complex matrices. The addressed-register transfer uses continuous single-site embeddings and a full-register generation hypothesis.
+
+```lean
+module
+
+public import QBDMathlib.Ch10.T10_6_1_HadamardGate
+public import Mathlib.LinearAlgebra.Matrix.Charpoly.Eigs
+public import Mathlib.Analysis.Complex.Polynomial.Basic
+public import Mathlib.FieldTheory.IsAlgClosed.Spectrum
+public import Mathlib.NumberTheory.Niven
+public import Mathlib.LinearAlgebra.UnitaryGroup
+public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+public import Mathlib.Topology.Instances.AddCircle.DenseSubgroup
+public import Mathlib.Topology.Algebra.Group.ClosedSubgroup
+public import Mathlib.Topology.Algebra.OpenSubgroup
+
+@[expose] public section
+
+namespace QBDMathlib.Ch10
+
+open Matrix Complex
+noncomputable section
+
+def phaseGate (z : ℂ) : LogicalMatrix := !![1, 0; 0, z]
+def gateT : LogicalMatrix := phaseGate (Complex.exp (((Real.pi / 4 : ℝ) : ℂ) * I))
+def gateS : LogicalMatrix := phaseGate I
+
+theorem phase_gate_mul (u v : ℂ) : phaseGate u * phaseGate v = phaseGate (u * v) := by
+  ext i j
+  fin_cases i <;> fin_cases j <;> simp [phaseGate, Matrix.mul_apply, Fin.sum_univ_two]
+
+theorem gate_t_holonomy : gateT = colorHolonomy (Real.pi / 4) := by
+  ext i j
+  fin_cases i <;> fin_cases j <;> simp [gateT, phaseGate, colorHolonomy]
+
+theorem gate_t_unitary : gateT.conjTranspose * gateT = 1 ∧ gateT * gateT.conjTranspose = 1 := by
+  rw [gate_t_holonomy]
+  exact color_holonomy_unitary _
+
+theorem gate_t_square : gateT ^ 2 = gateS := by
+  rw [pow_two, gateT, phase_gate_mul, ← pow_two, ← Complex.exp_nat_mul]
+  push_cast
+  rw [show (2 : ℂ) * ((Real.pi / 4) * I) = (Real.pi / 2) * I by ring,
+    Complex.exp_pi_div_two_mul_I, gateS]
+
+theorem gate_s_square : gateS ^ 2 = σZ := by
+  rw [pow_two, gateS, phase_gate_mul, Complex.I_mul_I]
+  rfl
+
+theorem gate_t_fourth : gateT ^ 4 = σZ := by
+  rw [show (4 : ℕ) = 2 * 2 by decide, pow_mul, gate_t_square, gate_s_square]
+
+theorem gate_t_eighth : gateT ^ 8 = 1 := by
+  rw [show (8 : ℕ) = 4 * 2 by decide, pow_mul, gate_t_fourth, pow_two, pauliZ_square]
+
+theorem exp_pi_quarter : Complex.exp (((Real.pi / 4 : ℝ) : ℂ) * I) =
+    invSqrtTwo * (1 + I) := by
+  have hs : (Real.sqrt 2)^2 = (2 : ℝ) := Real.sq_sqrt (by norm_num)
+  have hi : (Real.sqrt 2)⁻¹ = Real.sqrt 2 / 2 := by
+    field_simp [ne_of_gt (Real.sqrt_pos.2 (by norm_num : (0 : ℝ) < 2))]
+    nlinarith
+  rw [Complex.exp_mul_I, ← Complex.ofReal_cos, ← Complex.ofReal_sin,
+    Real.cos_pi_div_four, Real.sin_pi_div_four, invSqrtTwo, hi]
+  ring
+
+theorem gate_t_conjugates_x :
+    gateT * σX * gateT.conjTranspose = invSqrtTwo • (σX + σY) := by
+  have hT : gateT = phaseGate (invSqrtTwo * (1 + I)) := congrArg phaseGate exp_pi_quarter
+  have hs : (starRingEnd ℂ) invSqrtTwo = invSqrtTwo := by simp [invSqrtTwo]
+  rw [hT]
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    simp [phaseGate, σX, σY, Matrix.mul_apply, Fin.sum_univ_two, hs, mul_add]
+
+theorem gate_t_not_clifford :
+    ∀ z : ℂ, gateT * σX * gateT.conjTranspose ≠ z • σX ∧
+      gateT * σX * gateT.conjTranspose ≠ z • σY ∧
+      gateT * σX * gateT.conjTranspose ≠ z • σZ ∧
+      gateT * σX * gateT.conjTranspose ≠ z • (1 : LogicalMatrix) := by
+  rw [gate_t_conjugates_x]
+  have hc : invSqrtTwo ≠ 0 := by
+    intro h
+    simpa [h] using invSqrtTwo_square
+  have hi : I ≠ 0 := Complex.I_ne_zero
+  have hvalue : invSqrtTwo * (1 + I) ≠ 0 := by
+    apply mul_ne_zero hc
+    intro h
+    have hre := congrArg Complex.re h
+    simp at hre
+  intro z
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · intro h
+    have h01 : invSqrtTwo * (1 - I) = z := by
+      simpa [σX, σY, sub_eq_add_neg] using congrFun (congrFun h 0) 1
+    have h10 : invSqrtTwo * (1 + I) = z := by
+      simpa [σX, σY] using congrFun (congrFun h 1) 0
+    have he : invSqrtTwo * (2 * I) = 0 := by linear_combination h10 - h01
+    exact (mul_ne_zero hc (mul_ne_zero two_ne_zero hi)) he
+  · intro h
+    have h01 : invSqrtTwo * (1 - I) = -(z * I) := by
+      simpa [σX, σY, sub_eq_add_neg] using congrFun (congrFun h 0) 1
+    have h10 : invSqrtTwo * (1 + I) = z * I := by
+      simpa [σX, σY] using congrFun (congrFun h 1) 0
+    have hz : invSqrtTwo * 2 = 0 := by linear_combination h01 + h10
+    exact (mul_ne_zero hc two_ne_zero) hz
+  · intro h
+    exact hvalue (by simpa [σX, σY, σZ] using congrFun (congrFun h 1) 0)
+  · intro h
+    exact hvalue (by simpa [σX, σY] using congrFun (congrFun h 1) 0)
+
+def normalizedT : LogicalMatrix :=
+  Complex.exp (-(((Real.pi / 8 : ℝ) : ℂ) * I)) • gateT
+
+def htRotation : LogicalMatrix := normalizedT * hadamard * normalizedT * hadamard
+
+private theorem normalized_phase_product :
+    Complex.exp (-(((Real.pi / 8 : ℝ) : ℂ) * I))^2 *
+      Complex.exp (((Real.pi / 4 : ℝ) : ℂ) * I) = 1 := by
+  rw [← Complex.exp_nat_mul, ← Complex.exp_add]
+  push_cast
+  rw [show (2 : ℂ) * -(↑Real.pi / 8 * I) + ↑Real.pi / 4 * I = 0 by ring, Complex.exp_zero]
+
+theorem normalized_t_det : normalizedT.det = 1 := by
+  rw [Matrix.det_fin_two]
+  simpa [normalizedT, gateT, phaseGate, pow_two, mul_assoc] using normalized_phase_product
+
+theorem ht_rotation_trace : htRotation.trace = 1 + invSqrtTwo := by
+  let z := Complex.exp (-(((Real.pi / 8 : ℝ) : ℂ) * I))
+  let p := Complex.exp (((Real.pi / 4 : ℝ) : ℂ) * I)
+  have hp : z^2 * p = 1 := normalized_phase_product
+  have hz : z^2 = (starRingEnd ℂ) p := by
+    rw [show (starRingEnd ℂ) p = Complex.exp (-(((Real.pi / 4 : ℝ) : ℂ) * I)) by
+      change (starRingEnd ℂ) (Complex.exp (((Real.pi / 4 : ℝ) : ℂ) * I)) = _
+      rw [← Complex.exp_conj, map_mul, Complex.conj_ofReal, Complex.conj_I, mul_neg]]
+    dsimp [z]
+    rw [← Complex.exp_nat_mul]
+    congr 1
+    push_cast
+    ring
+  have hp' : z^2 + p = 2 * invSqrtTwo := by
+    rw [hz, show p = invSqrtTwo * (1 + I) from exp_pi_quarter]
+    have hs : (starRingEnd ℂ) invSqrtTwo = invSqrtTwo := by simp [invSqrtTwo]
+    simp only [map_mul, map_add, map_one, Complex.conj_I, hs]
+    ring
+  have hp₂ : z^2 * p^2 = p := by linear_combination p * hp
+  have raw : htRotation.trace = invSqrtTwo^2 * (z^2 + 2 * (z^2 * p) + z^2 * p^2) := by
+    change ((z • phaseGate p) * (invSqrtTwo • !![1, 1; 1, -1]) *
+      (z • phaseGate p) * (invSqrtTwo • !![1, 1; 1, -1])).trace = _
+    simp [Matrix.trace, Fin.sum_univ_two, phaseGate]
+    ring
+  rw [raw, invSqrtTwo_square, hp, hp₂]
+  linear_combination hp' / 2
+
+private theorem finite_order_trace_integral (A : LogicalMatrix) {n : ℕ} (hn : 0 < n)
+    (h : A^n = 1) : IsIntegral ℤ A.trace := by
+  rw [A.trace_eq_sum_roots_charpoly]
+  have roots (x : ℂ) (hx : x ∈ A.charpoly.roots) : IsIntegral ℤ x := by
+    have hspec : x ∈ spectrum ℂ A :=
+      Matrix.mem_spectrum_iff_isRoot_charpoly.mpr (Polynomial.isRoot_of_mem_roots hx)
+    have hxpow := spectrum.pow_mem_pow A n hspec
+    rw [h] at hxpow
+    have he : x^n = 1 := by
+      by_contra hne
+      rw [spectrum.mem_iff] at hxpow
+      apply hxpow
+      rw [← map_one (algebraMap ℂ LogicalMatrix), ← map_sub]
+      exact (isUnit_iff_ne_zero.mpr (sub_ne_zero.mpr hne)).map _
+    exact IsIntegral.of_pow hn (he ▸ isIntegral_one)
+  generalize A.charpoly.roots = s at roots ⊢
+  induction s using Multiset.induction_on with
+  | empty => simpa using (isIntegral_zero : IsIntegral ℤ (0 : ℂ))
+  | cons x s ih =>
+    rw [Multiset.sum_cons]
+    exact (roots x (by simp)).add (ih (fun y hy => roots y (by simp [hy])))
+
+theorem ht_trace_not_integral : ¬ IsIntegral ℤ htRotation.trace := by
+  intro hint
+  rw [ht_rotation_trace] at hint
+  have ha : IsIntegral ℤ invSqrtTwo := by simpa using hint.sub isIntegral_one
+  have hhalf : IsIntegral ℤ ((1 : ℂ) / 2) := invSqrtTwo_square ▸ ha.pow 2
+  have hr : IsIntegral ℤ ((1 : ℚ) / 2) :=
+    (isIntegral_algebraMap_iff (B := ℂ)).mp (by
+      rwa [map_div₀, map_one, map_ofNat])
+  obtain ⟨z, hz⟩ := IsIntegrallyClosed.isIntegral_iff.mp hr
+  have hz' : (2 : ℚ) * (z : ℚ) = 1 := by
+    change (z : ℚ) = 1 / 2 at hz
+    linarith
+  have hh : (2 : ℤ) * z = 1 := by exact_mod_cast hz'
+  omega
+
+theorem ht_rotation_infinite_order (n : ℕ) (hn : 0 < n) : htRotation ^ n ≠ 1 :=
+  fun h => ht_trace_not_integral (finite_order_trace_integral htRotation hn h)
+
+theorem ht_trace_not_rational_angle (q : ℚ) :
+    htRotation.trace ≠ 2 * Complex.cos (q * Real.pi) := by
+  intro h
+  exact ht_trace_not_integral (h.symm ▸ Complex.isIntegral_two_mul_cos_rat_mul_pi q)
+
+open scoped ComplexConjugate
+
+abbrev SU2 := Matrix.specialUnitaryGroup (Fin 2) ℂ
+
+instance : IsTopologicalGroup SU2 where
+  continuous_mul := Continuous.subtype_mk
+    (continuous_subtype_val.comp continuous_fst |>.mul
+      (continuous_subtype_val.comp continuous_snd)) _
+  continuous_inv := Continuous.subtype_mk
+    continuous_subtype_val.matrix_conjTranspose _
+
+private def su2Matrix (a b : ℂ) : LogicalMatrix := !![a, -conj b; b, conj a]
+
+private theorem su2Matrix_mem {a b : ℂ} (h : normSq a + normSq b = 1) :
+    su2Matrix a b ∈ Matrix.specialUnitaryGroup (Fin 2) ℂ := by
+  have hab : (normSq a : ℂ) + normSq b = 1 := by exact_mod_cast h
+  simp only [← Complex.mul_conj] at hab
+  rw [Matrix.mem_specialUnitaryGroup_iff, Matrix.mem_unitaryGroup_iff]
+  refine ⟨?_, ?_⟩
+  · ext i j
+    fin_cases i <;> fin_cases j <;>
+      simp [su2Matrix, Matrix.star_eq_conjTranspose, Matrix.mul_apply, Fin.sum_univ_two]
+    · rw [mul_comm (conj b) b]
+      exact hab
+    · ring
+    · ring
+    · rw [mul_comm (conj a) a, add_comm]
+      exact hab
+  · rw [Matrix.det_fin_two]
+    simp [su2Matrix]
+    linear_combination hab
+
+private def su2OfPair (a b : ℂ) (h : normSq a + normSq b = 1) : SU2 :=
+  ⟨su2Matrix a b, su2Matrix_mem h⟩
+
+private theorem su2_form (U : SU2) :
+    (U : LogicalMatrix) = su2Matrix (U.1 0 0) (U.1 1 0) := by
+  let A : LogicalMatrix := U.1
+  obtain ⟨hu, hd⟩ := Matrix.mem_specialUnitaryGroup_iff.mp U.2
+  have inv := Matrix.mem_unitaryGroup_iff.mp hu
+  have adj : A * A.adjugate = 1 := by rw [Matrix.mul_adjugate, hd, one_smul]
+  have e : star A = A.adjugate := by
+    rw [← one_mul (star A), ← mul_eq_one_comm.mp adj, mul_assoc, inv, mul_one]
+  rw [Matrix.adjugate_fin_two] at e
+  have diag := congrArg (fun M : LogicalMatrix => M 0 0) e
+  have off := congrArg (fun M : LogicalMatrix => M 0 1) e
+  change conj (A 0 0) = A 1 1 at diag
+  change conj (A 1 0) = -A 0 1 at off
+  change A = su2Matrix (A 0 0) (A 1 0)
+  ext i j
+  fin_cases i <;> fin_cases j <;> simp [su2Matrix, ← diag, off]
+
+private theorem su2_normSq (U : SU2) : normSq (U.1 0 0) + normSq (U.1 1 0) = 1 := by
+  have hd := (Matrix.mem_specialUnitaryGroup_iff.mp U.2).2
+  change (U : LogicalMatrix).det = 1 at hd
+  rw [su2_form U, Matrix.det_fin_two] at hd
+  simp [su2Matrix] at hd
+  exact_mod_cast (show ((normSq (U.1 0 0) : ℝ) : ℂ) + normSq (U.1 1 0) = 1 by
+    simp only [← Complex.mul_conj]
+    linear_combination hd)
+
+private theorem su2_ext {U V : SU2} (ha : U.1 0 0 = V.1 0 0) (hb : U.1 1 0 = V.1 1 0) :
+    U = V := by
+  apply Subtype.ext
+  exact (su2_form U).trans ((congrArg₂ su2Matrix ha hb).trans (su2_form V).symm)
+
+private def su2Diagonal : Circle →* SU2 where
+  toFun z := su2OfPair z 0 (by simp)
+  map_one' := su2_ext (by simp [su2OfPair, su2Matrix]) (by simp [su2OfPair, su2Matrix])
+  map_mul' z w := by
+    apply su2_ext
+    · simp [su2OfPair, su2Matrix]
+    · simp [su2OfPair, su2Matrix]
+
+private theorem su2Diagonal_val (z : Circle) :
+    (su2Diagonal z).1 = su2Matrix (z : ℂ) 0 := rfl
+
+private theorem continuous_su2Diagonal : Continuous su2Diagonal := by
+  apply Continuous.subtype_mk
+  apply continuous_matrix
+  intro i j
+  fin_cases i <;> fin_cases j <;> simp [su2Matrix] <;> fun_prop
+
+private theorem continuous_su2_entry (i j : Fin 2) : Continuous (fun U : SU2 => U.1 i j) :=
+  continuous_subtype_val.matrix_elem i j
+
+private theorem diagonal_of_lowerLeft_zero (U : SU2) (h : U.1 1 0 = 0) :
+    ∃ z : Circle, U = su2Diagonal z := by
+  have hn := su2_normSq U
+  rw [h, map_zero, add_zero] at hn
+  let z : Circle := ⟨U.1 0 0, mem_sphere_zero_iff_norm.mpr
+    (by rw [Complex.norm_def, hn, Real.sqrt_one])⟩
+  exact ⟨z, su2_ext rfl h⟩
+
+def normalizedH : LogicalMatrix := (-I) • hadamard
+
+def su2H : SU2 := ⟨normalizedH, by
+  have hs : conj invSqrtTwo = invSqrtTwo := by simp [invSqrtTwo]
+  rw [Matrix.mem_specialUnitaryGroup_iff]
+  have hm : normalizedH = su2Matrix (-I * invSqrtTwo) (-I * invSqrtTwo) := by
+    ext i j
+    fin_cases i <;> fin_cases j <;> simp [normalizedH, hadamard, su2Matrix, hs]
+  rw [← Matrix.mem_specialUnitaryGroup_iff, hm]
+  apply su2Matrix_mem
+  have hn : normSq invSqrtTwo = 1 / 2 := by
+    apply Complex.ofReal_injective
+    push_cast
+    rw [← Complex.mul_conj, hs, ← pow_two, invSqrtTwo_square]
+  norm_num [Complex.normSq_mul, hn]⟩
+
+private def tPhase : Circle := Circle.exp (-(Real.pi / 8))
+
+private theorem tPhase_val : (tPhase : ℂ) = Complex.exp (-(((Real.pi / 8 : ℝ) : ℂ) * I)) := by
+  simp only [tPhase, Circle.coe_exp, Complex.ofReal_neg, neg_mul]
+
+private theorem normalizedT_matrix : normalizedT = su2Matrix (tPhase : ℂ) 0 := by
+  have h : conj (tPhase : ℂ) = (tPhase : ℂ) * Complex.exp (((Real.pi / 4 : ℝ) : ℂ) * I) := by
+    rw [← Circle.coe_inv_eq_conj, tPhase, ← Circle.exp_neg]
+    simp only [Circle.coe_exp, neg_neg, ← Complex.exp_add, Complex.ofReal_neg]
+    congr 1
+    push_cast
+    ring
+  rw [normalizedT, ← tPhase_val, gateT]
+  ext i j
+  fin_cases i <;> fin_cases j
+  · simp [su2Matrix, phaseGate]
+  · simp [su2Matrix, phaseGate]
+  · simp [su2Matrix, phaseGate]
+  · exact h.symm
+
+def su2T : SU2 := ⟨normalizedT, by
+  rw [normalizedT_matrix]
+  exact su2Matrix_mem (by simp)⟩
+
+theorem su2T_val : (su2T : LogicalMatrix) = normalizedT := rfl
+
+private theorem su2T_eq_diagonal : su2T = su2Diagonal tPhase :=
+  Subtype.ext normalizedT_matrix
+
+private theorem su2_diagonalize (U : SU2) :
+    ∃ V : SU2, ∃ z : Circle, U = V * su2Diagonal z * V⁻¹ := by
+  by_cases hb : U.1 1 0 = 0
+  · obtain ⟨z, hz⟩ := diagonal_of_lowerLeft_zero U hb
+    exact ⟨1, z, by simpa⟩
+  let a := U.1 0 0
+  let b := U.1 1 0
+  let r := Real.sqrt (a.im ^ 2 + normSq b)
+  let eigenvalue : ℂ := (a.re : ℂ) + (r : ℂ) * I
+  have hr : r ^ 2 = a.im ^ 2 + normSq b :=
+    Real.sq_sqrt (add_nonneg (sq_nonneg _) (Complex.normSq_nonneg _))
+  have hn := su2_normSq U
+  change normSq a + normSq b = 1 at hn
+  have heigenvalue : normSq eigenvalue = 1 := by
+    rw [show normSq eigenvalue = a.re ^ 2 + r ^ 2 by simp [eigenvalue, Complex.normSq_apply, pow_two]]
+    rw [hr]
+    rw [Complex.normSq_apply a] at hn
+    simpa only [pow_two, add_assoc] using hn
+  let z : Circle := ⟨eigenvalue, mem_sphere_zero_iff_norm.mpr
+    (by rw [Complex.norm_def, heigenvalue, Real.sqrt_one])⟩
+  let c := eigenvalue - conj a
+  let s := Real.sqrt (normSq c + normSq b)
+  have hcs : 0 < normSq c + normSq b :=
+    add_pos_of_nonneg_of_pos (Complex.normSq_nonneg _) (Complex.normSq_pos.2 hb)
+  have hcol : normSq (c / (s : ℂ)) + normSq (b / (s : ℂ)) = 1 := by
+    rw [map_div₀, map_div₀, ← add_div, Complex.normSq_ofReal,
+      ← pow_two, Real.sq_sqrt hcs.le, div_self hcs.ne']
+  let V := su2OfPair (c / (s : ℂ)) (b / (s : ℂ)) hcol
+  refine ⟨V, z, ?_⟩
+  apply eq_mul_inv_of_mul_eq
+  apply su2_ext
+  · have he : (a - eigenvalue) * c = conj b * b := by
+      have ea : a = (a.re : ℂ) + (a.im : ℂ) * I := (Complex.re_add_im a).symm
+      have ec : conj a = (a.re : ℂ) - (a.im : ℂ) * I := by
+        apply Complex.ext <;> simp [Complex.mul_re, Complex.mul_im]
+      have hd : a - eigenvalue = ((a.im : ℂ) - (r : ℂ)) * I := by
+        calc
+          _ = ((a.re : ℂ) + (a.im : ℂ) * I) - eigenvalue := congrArg (· - eigenvalue) ea
+          _ = _ := by dsimp [eigenvalue]; ring
+      have hc : c = ((r : ℂ) + (a.im : ℂ)) * I := by
+        change eigenvalue - conj a = _
+        rw [ec]
+        dsimp [eigenvalue]
+        ring
+      have ht : ((r : ℂ) ^ 2) = (a.im : ℂ) ^ 2 + normSq b := by exact_mod_cast hr
+      rw [Complex.normSq_eq_conj_mul_self] at ht
+      have hi : I ^ 2 = -1 := by simp [pow_two, Complex.I_mul_I]
+      rw [hd, hc]
+      linear_combination -(I ^ 2) * ht - (conj b * b) * hi
+    change ((U : LogicalMatrix) * su2Matrix (c / (s : ℂ)) (b / (s : ℂ))) 0 0 =
+      (su2Matrix (c / (s : ℂ)) (b / (s : ℂ)) * su2Matrix eigenvalue 0) 0 0
+    have hU : U.1 = su2Matrix a b := su2_form U
+    rw [hU]
+    simp [su2Matrix, Matrix.mul_apply, Fin.sum_univ_two]
+    have he' : a * c - conj b * b = c * eigenvalue := by linear_combination he
+    calc
+      _ = (a * c - conj b * b) / (s : ℂ) := by ring
+      _ = _ := by rw [he']; ring
+  · change ((U : LogicalMatrix) * su2Matrix (c / (s : ℂ)) (b / (s : ℂ))) 1 0 =
+      (su2Matrix (c / (s : ℂ)) (b / (s : ℂ)) * su2Matrix eigenvalue 0) 1 0
+    have hU : U.1 = su2Matrix a b := su2_form U
+    rw [hU]
+    simp [su2Matrix, Matrix.mul_apply, Fin.sum_univ_two, c]
+    ring
+
+private theorem denseRange_circle_zpow (z : Circle)
+    (hinf : ∀ n : ℕ, 0 < n → z ^ n ≠ 1) : DenseRange (fun k : ℤ => z ^ k) := by
+  let : Fact (0 < 2 * Real.pi) := ⟨by positivity⟩
+  let e := AddCircle.homeomorphCircle (T := 2 * Real.pi) (by positivity)
+  let u := e.symm z
+  have hmap (v : AddCircle (2 * Real.pi)) : e v = AddCircle.toCircle v :=
+    AddCircle.homeomorphCircle_apply _ v
+  have hz : AddCircle.toCircle u = z := (hmap u).symm.trans (e.apply_symm_apply z)
+  have hu : addOrderOf u = 0 := addOrderOf_eq_zero_iff'.2 fun n hn h => hinf n hn (by
+    rw [← hz, ← AddCircle.toCircle_nsmul, h, AddCircle.toCircle_zero])
+  have hd := (AddCircle.denseRange_zsmul_iff (a := u)).2 hu
+  have hd' := e.surjective.denseRange.comp hd e.continuous
+  convert hd' using 1
+  funext k
+  change z ^ k = e (k • u)
+  rw [hmap, AddCircle.toCircle_zsmul, hz]
+
+private theorem diagonal_mem_of_infinite_order (K : Subgroup SU2)
+    (hK : IsClosed (K : Set SU2)) (z : Circle) (hz : su2Diagonal z ∈ K)
+    (hinf : ∀ n : ℕ, 0 < n → z ^ n ≠ 1) (w : Circle) : su2Diagonal w ∈ K := by
+  exact closure_minimal
+    (show Set.range (fun k : ℤ => z ^ k) ⊆ su2Diagonal ⁻¹' (K : Set SU2) from by
+      rintro _ ⟨k, rfl⟩
+      change su2Diagonal (z ^ k) ∈ K
+      rw [map_zpow]
+      exact K.zpow_mem hz k)
+    (hK.preimage continuous_su2Diagonal) (denseRange_circle_zpow z hinf w)
+
+private theorem diagonal_sandwich (l r : Circle) (U : SU2) :
+    (su2Diagonal l * U * su2Diagonal r).1 0 0 = (l : ℂ) * (r : ℂ) * U.1 0 0 ∧
+    (su2Diagonal l * U * su2Diagonal r).1 1 0 =
+      conj (l : ℂ) * (r : ℂ) * U.1 1 0 := by
+  change ((su2Diagonal l).1 * U.1 * (su2Diagonal r).1) 0 0 = _ ∧
+    ((su2Diagonal l).1 * U.1 * (su2Diagonal r).1) 1 0 = _
+  constructor <;>
+    simp [su2Diagonal_val, su2Matrix, Matrix.mul_apply, Matrix.vecMul, dotProduct,
+      Fin.sum_univ_two] <;> ring
+
+private def su2RealRotation (t : ℝ) : SU2 :=
+  su2OfPair (↑(Real.cos t)) (↑(Real.sin t)) (by
+    simpa only [Complex.normSq_ofReal, pow_two] using Real.cos_sq_add_sin_sq t)
+
+private theorem su2RealRotation_zero : su2RealRotation 0 = 1 := by
+  apply su2_ext <;> simp [su2RealRotation, su2OfPair, su2Matrix]
+
+private theorem su2RealRotation_add (s t : ℝ) :
+    su2RealRotation (s + t) = su2RealRotation s * su2RealRotation t := by
+  apply su2_ext
+  · change (↑(Real.cos (s + t)) : ℂ) =
+      (su2Matrix (↑(Real.cos s)) (↑(Real.sin s)) *
+        su2Matrix (↑(Real.cos t)) (↑(Real.sin t))) 0 0
+    simp [su2Matrix, Matrix.mul_apply, Fin.sum_univ_two, Real.cos_add, sub_eq_add_neg,
+      -Complex.ofReal_cos, -Complex.ofReal_sin]
+  · change (↑(Real.sin (s + t)) : ℂ) =
+      (su2Matrix (↑(Real.cos s)) (↑(Real.sin s)) *
+        su2Matrix (↑(Real.cos t)) (↑(Real.sin t))) 1 0
+    simp [su2Matrix, Matrix.mul_apply, Fin.sum_univ_two, Real.sin_add, mul_comm,
+      -Complex.ofReal_cos, -Complex.ofReal_sin]
+
+private theorem continuous_su2RealRotation : Continuous su2RealRotation := by
+  apply Continuous.subtype_mk
+  apply continuous_matrix
+  intro i j
+  change Continuous (fun t : ℝ => su2Matrix (↑(Real.cos t)) (↑(Real.sin t)) i j)
+  fin_cases i <;> fin_cases j <;> simp [su2Matrix] <;> fun_prop
+
+/-- With the diagonal circle available, the modulus of the lower-left entry
+determines membership in the subgroup. The other modulus follows from unitarity. -/
+private theorem su2_mem_of_norm_eq (K : Subgroup SU2) (hD : ∀ z, su2Diagonal z ∈ K)
+    {U V : SU2} (hV : V ∈ K) (h : ‖U.1 1 0‖ = ‖V.1 1 0‖) : U ∈ K := by
+  have h0 : ‖U.1 0 0‖ = ‖V.1 0 0‖ := by
+    have hu := su2_normSq U
+    have hv := su2_normSq V
+    simp only [Complex.normSq_eq_norm_sq, h] at hu hv
+    exact (sq_eq_sq₀ (norm_nonneg _) (norm_nonneg _)).mp (by linarith)
+  let α := Complex.arg (U.1 0 0) - Complex.arg (V.1 0 0)
+  let β := Complex.arg (U.1 1 0) - Complex.arg (V.1 1 0)
+  let l := Circle.exp ((α - β) / 2)
+  let r := Circle.exp ((α + β) / 2)
+  have phase (x y : ℂ) (hn : ‖x‖ = ‖y‖) :
+      (Circle.exp (arg x - arg y) : ℂ) * y = x := by
+    calc
+      _ = (Circle.exp (arg x - arg y) : ℂ) * (↑‖y‖ * Complex.exp (arg y * I)) :=
+        congrArg (_ * ·) (Complex.norm_mul_exp_arg_mul_I y).symm
+      _ = x := by
+        rw [← mul_assoc, mul_comm (↑(Circle.exp _) : ℂ), mul_assoc, Circle.coe_exp]
+        rw [← Complex.exp_add, show (↑(arg x - arg y) : ℂ) * I + (arg y : ℂ) * I =
+          (arg x : ℂ) * I by push_cast; ring, ← hn, Complex.norm_mul_exp_arg_mul_I]
+  have he := diagonal_sandwich l r V
+  have hlr : l * r = Circle.exp α := by
+    rw [← Circle.exp_add]
+    congr 1
+    ring
+  have hlr' : l⁻¹ * r = Circle.exp β := by
+    rw [← Circle.exp_neg, ← Circle.exp_add]
+    congr 1
+    ring
+  have hv : su2Diagonal l * V * su2Diagonal r = U := by
+    apply su2_ext
+    · rw [he.1, ← Circle.coe_mul, hlr]
+      exact phase _ _ h0
+    · rw [he.2, ← Circle.coe_inv_eq_conj, ← Circle.coe_mul, hlr']
+      exact phase _ _ h
+  rw [← hv]
+  exact K.mul_mem (K.mul_mem (hD l) hV) (hD r)
+
+private theorem su2_eq_top_of_path (K : Subgroup SU2) (hK : IsClosed (K : Set SU2))
+    (hD : ∀ z, su2Diagonal z ∈ K) (p : ℝ → SU2) (hp : Continuous p)
+    (hpK : ∀ t, p t ∈ K) (hp0 : p 0 = 1) (t₀ : ℝ) (ht₀ : (p t₀).1 1 0 ≠ 0) :
+    K = ⊤ := by
+  let f := fun t => ‖(p t).1 1 0‖
+  have hf : Continuous f := ((continuous_su2_entry 1 0).comp hp).norm
+  have hf0 : f 0 = 0 := by simp [f, hp0]
+  have hδ : 0 < f t₀ := norm_pos_iff.mpr ht₀
+  let A : AddSubgroup ℝ :=
+    { carrier := su2RealRotation ⁻¹' (K : Set SU2)
+      zero_mem' := by change su2RealRotation 0 ∈ K; rw [su2RealRotation_zero]; exact K.one_mem
+      add_mem' := fun {s t} hs ht => by
+        change su2RealRotation (s + t) ∈ K
+        rw [su2RealRotation_add]
+        exact K.mul_mem hs ht
+      neg_mem' := fun {t} ht => by
+        change su2RealRotation (-t) ∈ K
+        have h : su2RealRotation (-t) * su2RealRotation t = 1 := by
+          rw [← su2RealRotation_add, neg_add_cancel, su2RealRotation_zero]
+        rw [eq_inv_of_mul_eq_one_left h]
+        exact K.inv_mem ht }
+  have hAclosed : IsClosed (A : Set ℝ) := hK.preimage continuous_su2RealRotation
+  have hAopen : IsOpen (A : Set ℝ) := by
+    apply A.isOpen_of_mem_nhds (g := 0)
+    let g := fun t => ‖(su2RealRotation t).1 1 0‖
+    have hg : Continuous g := ((continuous_su2_entry 1 0).comp continuous_su2RealRotation).norm
+    have hg0 : g 0 = 0 := by simp [g, su2RealRotation_zero]
+    have hn := hg.continuousAt.preimage_mem_nhds (Iio_mem_nhds (hg0 ▸ hδ))
+    apply Filter.mem_of_superset hn
+    intro t ht
+    have ht' : g t ∈ Set.Icc (f 0) (f t₀) := ⟨by rw [hf0]; exact norm_nonneg _, le_of_lt ht⟩
+    obtain ⟨s, hs⟩ := intermediate_value_univ 0 t₀ hf ht'
+    exact su2_mem_of_norm_eq K hD (hpK s) hs.symm
+  have hA := IsClopen.eq_univ ⟨hAclosed, hAopen⟩ ⟨0, A.zero_mem⟩
+  apply eq_top_iff.mpr
+  intro U _
+  have hn : ‖U.1 1 0‖ ≤ 1 := by
+    have hu := su2_normSq U
+    rw [Complex.normSq_eq_norm_sq (U.1 1 0)] at hu
+    have hp := Complex.normSq_nonneg (U.1 0 0)
+    nlinarith [norm_nonneg (U.1 1 0)]
+  let t := Real.arcsin ‖U.1 1 0‖
+  have hsin : Real.sin t = ‖U.1 1 0‖ :=
+    Real.sin_arcsin (by linarith [norm_nonneg (U.1 1 0)]) hn
+  have ht : su2RealRotation t ∈ K := show t ∈ (A : Set ℝ) from hA.symm ▸ Set.mem_univ t
+  apply su2_mem_of_norm_eq K hD ht
+  change ‖U.1 1 0‖ = ‖(Real.sin t : ℂ)‖
+  rw [hsin, Complex.norm_real, Real.norm_of_nonneg (norm_nonneg _)]
+
+private def htSU2 : SU2 := su2T * su2H * su2T * su2H
+
+private theorem htSU2_val : htSU2.1 = -htRotation := by
+  change normalizedT * normalizedH * normalizedT * normalizedH = _
+  simp only [normalizedH, Matrix.mul_smul, Matrix.smul_mul, smul_smul]
+  rw [show (-I : ℂ) * (-I) = -1 by simp [Complex.I_mul_I], neg_one_smul]
+  rfl
+
+private theorem htSU2_infinite_order (n : ℕ) (hn : 0 < n) : htSU2 ^ n ≠ 1 := by
+  intro h
+  have hm : htSU2.1 ^ n = 1 := congrArg Subtype.val h
+  have hi := finite_order_trace_integral _ hn hm
+  rw [htSU2_val, Matrix.trace_neg] at hi
+  exact ht_trace_not_integral (by simpa using hi.neg)
+
+private theorem htSU2_column :
+    htSU2.1 0 0 = -(1 + conj (invSqrtTwo * (1 + I))) / 2 ∧
+    htSU2.1 1 0 = (invSqrtTwo * (1 + I) - 1) / 2 := by
+  let z : ℂ := (tPhase : ℂ)
+  have hz : z * conj z = 1 := by rw [Complex.mul_conj]; simp [z]
+  have hz₂ : z ^ 2 = conj (invSqrtTwo * (1 + I)) := by
+    rw [← exp_pi_quarter]
+    rw [show z = _ from tPhase_val]
+    rw [← Complex.exp_nat_mul, ← Complex.exp_conj, map_mul, Complex.conj_ofReal, Complex.conj_I]
+    congr 1
+    push_cast
+    ring
+  have hcz₂ : conj z ^ 2 = invSqrtTwo * (1 + I) := by
+    simpa only [map_pow, Complex.conj_conj] using congrArg (starRingEnd ℂ) hz₂
+  have hmul : htRotation = su2Matrix z 0 * hadamard * su2Matrix z 0 * hadamard := by
+    simp only [htRotation, normalizedT_matrix, z]
+  have h00 : (-htRotation) 0 0 = -(invSqrtTwo ^ 2 * (z ^ 2 + z * conj z)) := by
+    rw [hmul]
+    simp [su2Matrix, hadamard]
+    ring
+  have h10 : (-htRotation) 1 0 = invSqrtTwo ^ 2 * (conj z ^ 2 - z * conj z) := by
+    rw [hmul]
+    simp [su2Matrix, hadamard]
+    ring
+  rw [htSU2_val, h00, h10, invSqrtTwo_square, hz, hz₂, hcz₂]
+  constructor <;> ring
+
+private def quarterZ : SU2 := su2Diagonal (Circle.exp (-(Real.pi / 2)))
+
+private theorem su2T_fourth : su2T ^ 4 = quarterZ := by
+  rw [su2T_eq_diagonal, ← map_pow, quarterZ, tPhase, ← Circle.exp_nsmul]
+  rw [show (4 : ℕ) • (-(Real.pi / 8)) = -(Real.pi / 2) by rw [nsmul_eq_mul]; push_cast; ring]
+
+private theorem htSU2_conjugate_not_commute :
+    htSU2 * (quarterZ * htSU2 * quarterZ⁻¹) ≠ (quarterZ * htSU2 * quarterZ⁻¹) * htSU2 := by
+  let U := htSU2
+  let a := U.1 0 0
+  let b := U.1 1 0
+  have hs : (0 : ℝ) < (Real.sqrt 2)⁻¹ := by positivity
+  have hre : invSqrtTwo.re = (Real.sqrt 2)⁻¹ := Complex.ofReal_re _
+  have him : invSqrtTwo.im = 0 := Complex.ofReal_im _
+  have hhalf : (2 : ℂ)⁻¹ = (↑(1 / 2 : ℝ) : ℂ) := by norm_num
+  have ha : a.im = (Real.sqrt 2)⁻¹ / 2 := by
+    change (htSU2.1 0 0).im = _
+    rw [htSU2_column.1]
+    simp only [div_eq_mul_inv, hhalf, Complex.mul_im, Complex.ofReal_im, Complex.ofReal_re,
+      Complex.I_re, Complex.I_im, Complex.one_re, Complex.one_im, Complex.add_im,
+      Complex.add_re, Complex.conj_im, Complex.neg_im, hre, him]
+    ring
+  have hb : b.im = (Real.sqrt 2)⁻¹ / 2 := by
+    change (htSU2.1 1 0).im = _
+    rw [htSU2_column.2]
+    simp only [div_eq_mul_inv, hhalf, Complex.mul_im, Complex.ofReal_im, Complex.ofReal_re,
+      Complex.I_re, Complex.I_im, Complex.one_re, Complex.one_im, Complex.add_im,
+      Complex.add_re, Complex.sub_im, hre, him]
+    ring
+  have ha' : a ≠ conj a := by
+    intro h
+    have hi := congrArg Complex.im h
+    simp only [Complex.conj_im, ha] at hi
+    linarith
+  have hb' : b ≠ 0 := by
+    intro h
+    have hi := congrArg Complex.im h
+    simp only [Complex.zero_im, hb] at hi
+    linarith
+  have hz : (Circle.exp (-(Real.pi / 2)) : ℂ) = -I := by
+    rw [Circle.coe_exp, Complex.ofReal_neg, neg_mul, Complex.exp_neg]
+    simp [Complex.exp_pi_div_two_mul_I, Complex.inv_I]
+  have hZ : quarterZ.1 = su2Matrix (-I) 0 := by
+    change su2Matrix (Circle.exp (-(Real.pi / 2)) : ℂ) 0 = _
+    rw [hz]
+  have hZi : (quarterZ⁻¹).1 = su2Matrix I 0 := by
+    change (quarterZ.1).conjTranspose = _
+    rw [hZ]
+    ext i j
+    fin_cases i <;> fin_cases j <;> simp [su2Matrix]
+  have hU : U.1 = su2Matrix a b := su2_form U
+  have hC : (quarterZ * U * quarterZ⁻¹).1 = su2Matrix a (-b) := by
+    change quarterZ.1 * U.1 * (quarterZ⁻¹).1 = _
+    rw [hZ, hZi, hU]
+    ext i j
+    fin_cases i <;> fin_cases j <;>
+      simp [su2Matrix, Matrix.mul_apply, Fin.sum_univ_two] <;>
+      ring_nf <;> simp [Complex.I_sq]
+  intro h
+  change U * (quarterZ * U * quarterZ⁻¹) = (quarterZ * U * quarterZ⁻¹) * U at h
+  have he := congrArg (fun W : SU2 => W.1 1 0) h
+  change (U.1 * (quarterZ * U * quarterZ⁻¹).1) 1 0 =
+    ((quarterZ * U * quarterZ⁻¹).1 * U.1) 1 0 at he
+  rw [hU, hC] at he
+  simp [su2Matrix, Matrix.mul_apply, Fin.sum_univ_two] at he
+  apply (mul_ne_zero (mul_ne_zero (by norm_num : (2 : ℂ) ≠ 0) hb') (sub_ne_zero.mpr ha'))
+  linear_combination he
+
+theorem su2_ht_dense : Dense (Subgroup.closure {su2H, su2T} : Set SU2) := by
+  let G := Subgroup.closure ({su2H, su2T} : Set SU2)
+  let K := G.topologicalClosure
+  have hH : su2H ∈ K := G.le_topologicalClosure (Subgroup.subset_closure (by simp))
+  have hT : su2T ∈ K := G.le_topologicalClosure (Subgroup.subset_closure (by simp))
+  have hg : htSU2 ∈ K := K.mul_mem (K.mul_mem (K.mul_mem hT hH) hT) hH
+  obtain ⟨V, z, hV⟩ := su2_diagonalize htSU2
+  let e := MulAut.conj V
+  have he (U : SU2) : e U = V * U * V⁻¹ := rfl
+  have hec : Continuous e := by
+    change Continuous (fun U : SU2 => V * U * V⁻¹)
+    fun_prop
+  let L := K.comap e.toMonoidHom
+  have hLc : IsClosed (L : Set SU2) := G.isClosed_topologicalClosure.preimage hec
+  have hd : su2Diagonal z ∈ L := by
+    change e (su2Diagonal z) ∈ K
+    rwa [he, ← hV]
+  have hz (n : ℕ) (hn : 0 < n) : z ^ n ≠ 1 := by
+    intro hf
+    apply htSU2_infinite_order n hn
+    rw [show htSU2 = e (su2Diagonal z) from hV, ← map_pow, ← map_pow, hf, map_one, map_one]
+  have hD := diagonal_mem_of_infinite_order L hLc z hd hz
+  let Q := e.symm quarterZ
+  have hQ : Q ∈ L := by
+    change e (e.symm quarterZ) ∈ K
+    rw [e.apply_symm_apply, ← su2T_fourth]
+    exact K.pow_mem hT _
+  let p := fun t : ℝ => Q * su2Diagonal (Circle.exp t) * Q⁻¹
+  have hp : Continuous p :=
+    (continuous_const.mul (continuous_su2Diagonal.comp Circle.exp.continuous)).mul continuous_const
+  have hpL (t : ℝ) : p t ∈ L := L.mul_mem (L.mul_mem hQ (hD _)) (L.inv_mem hQ)
+  have hp0 : p 0 = 1 := by simp [p]
+  obtain ⟨t, ht⟩ := Circle.exp_surjective z
+  have hpt : (p t).1 1 0 ≠ 0 := by
+    intro h
+    obtain ⟨w, hw⟩ := diagonal_of_lowerLeft_zero (p t) h
+    have hc : su2Diagonal z * p t = p t * su2Diagonal z := by
+      rw [hw, ← map_mul, ← map_mul, mul_comm]
+    have hm := congrArg e hc
+    have hg' : e (su2Diagonal z) = htSU2 := hV.symm
+    have hq' : e Q = quarterZ := e.apply_symm_apply _
+    simp only [p, map_mul, map_inv, ht, hg', hq'] at hm
+    exact htSU2_conjugate_not_commute hm
+  have hL := su2_eq_top_of_path L hLc hD p hp hpL hp0 t hpt
+  intro U
+  have hmem : e.symm U ∈ L := hL.symm ▸ Subgroup.mem_top _
+  change e (e.symm U) ∈ K at hmem
+  rwa [e.apply_symm_apply] at hmem
+
+end
+end QBDMathlib.Ch10
+```
+
+**Verification Summary:**
+
+The Lean 4 kernel with Mathlib proves that $T$ is unitary, obeys the exact eighth-root hierarchy $T^2=S$, $T^4=Z$, $T^8=I$, and conjugates Pauli-$X$ outside the Pauli group. Using algebraic integrality of $2\cos(q\pi)$ over $\mathbb{Z}$, it further certifies that the normalized $HT$ rotation has trace $1 + 1/\sqrt{2}$ and therefore infinite order at an irrational angle. Every algebraic number-theoretic step is formally verified. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Gate Set Universality** <Ref id="10.8.8" label="§10.8.8" />.
+
+### 10.8.8.3 Commentary: Set Completeness {#10.8.8.3}
 
 :::info[**Interpretation of gate universality via a common coherent encoding**]
 :::
@@ -3658,6 +7798,64 @@ Verification: Phases match T-gate unitary, confirming state-dependent geometric 
 **Conclusion:**
 For the assigned matrix the real overlaps are $1$, $\cos(\pi/4)\simeq0.7071$, and $(1+\cos(\pi/4))/2\simeq0.8536$. These real overlaps would be the same for the opposite phase. The program checks the assigned matrix and leaves the sign and physical realization of the geometric phase to the representation calibration.
 
+### 10.8.9.2 Type-Theoretic Validation via Lean 4 and Mathlib {#10.8.9.2}
+
+:::note[**Lean 4 Encoding of T-Gate**]
+:::
+
+Type-theoretic certification of the unified $T$-gate assembly linking the ribbon-category axioms to the calibrated non-Clifford phase gate and infinite-order $HT$ rotation established in **T-Gate** <Ref id="10.8.2" label="§10.8.2" /> proceeds via the following verification strategy:
+
+1.  **Model:** The Core collared-ribbon category axioms paired with the calibrated $\pi/4$ logical phase gate $T$ and the normalized $HT$ word.
+2.  **Certified Claims:** The monoidal pentagon, braiding invertibility, snake duality, and twist balancing laws hold simultaneously alongside unitarity of $T$, its eighth-root power ladder, its non-Clifford conjugation of $\sigma_X$, and the infinite order and irrational angle of the normalized $HT$ rotation.
+3.  **Scope Boundary:** The calibration mapping the physical ribbon twist to phase $\pi/4$ is an explicit logical phase assignment rather than derived from a specific microscopic knot-energy simulation.
+
+```lean
+module
+
+public import QBD.Ch10.L10_8_7_TwistStructure
+public import QBDMathlib.Ch10.L10_8_8_GateSetUniversality
+
+@[expose] public section
+
+namespace QBDMathlib.Ch10
+
+open QBD.Ch10.Ribbon Matrix
+noncomputable section
+
+/-- Exact calibration of the admitted twist, alongside its diagram operations.
+The calibration is a logical phase assignment to the physical rewrite. -/
+theorem t_gate :
+    (∀ a b c d : Word,
+      comp (associator (a ++ b) c d) (associator a b (c ++ d)) =
+        comp (comp (tensor (associator a b c) (QBD.Ch10.Ribbon.id d)) (associator a (b ++ c) d))
+          (tensor (QBD.Ch10.Ribbon.id a) (associator b c d))) ∧
+    (∀ a b : Word, comp (braid a b) (inverseBraid a b) = QBD.Ch10.Ribbon.id (a ++ b)) ∧
+    (∀ a : Word, twist (dualWord a) = dualEndomorphism (twist a)) ∧
+    (∀ a b : Word,
+      twist (a ++ b) = comp (comp (tensor (twist a) (twist b)) (braid a b)) (braid b a)) ∧
+    gateT = colorHolonomy (Real.pi / 4) ∧
+    gateT.conjTranspose * gateT = 1 ∧
+    gateT *ᵥ ket0 = ket0 ∧
+    gateT *ᵥ ket1 = Complex.exp (((Real.pi / 4 : ℝ) : ℂ) * Complex.I) • ket1 ∧
+    (∀ z : ℂ, gateT * σX * gateT.conjTranspose ≠ z • σX ∧
+      gateT * σX * gateT.conjTranspose ≠ z • σY ∧
+      gateT * σX * gateT.conjTranspose ≠ z • σZ ∧
+      gateT * σX * gateT.conjTranspose ≠ z • (1 : LogicalMatrix)) ∧
+    (∀ n : ℕ, 0 < n → htRotation ^ n ≠ 1) := by
+  have basis := color_holonomy_basis (Real.pi / 4)
+  rw [← gate_t_holonomy] at basis
+  exact ⟨monoidal_pentagon, fun a b => (braid_inverse a b).1,
+    twist_dual, twist_balancing, gate_t_holonomy, gate_t_unitary.1, basis.1, basis.2,
+    gate_t_not_clifford, ht_rotation_infinite_order⟩
+
+end
+end QBDMathlib.Ch10
+```
+
+**Verification Summary:**
+
+The Lean 4 kernel with Mathlib joins the Core ribbon-category coherence laws with the Mathlib algebraic proof of $T$-gate unitarity, non-Clifford character, and infinite-order $HT$ rotation. This establishes that the topological twist gate supplies the non-Clifford resource required for quantum universality. All claims compile cleanly under standard axioms. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **T-Gate** <Ref id="10.8.2" label="§10.8.2" />.
+
 ---
 
 ### 10.8.Z Implications and Synthesis {#10.8.Z}
@@ -3702,14 +7900,17 @@ The proof proceeds via Direct Construction, utilizing Solovay-Kitaev approximati
 │
 ├── 10.9.2 Lemma: Clifford Generation
 │   ├── 10.9.2.1 Proof: Clifford Generation
-│   └── 10.9.2.2 Commentary: Clifford Generation
+│   ├── 10.9.2.2 Validation: Lean 4 and Mathlib
+│   └── 10.9.2.3 Commentary: Clifford Generation
 │
 ├── 10.9.3 Lemma: Solovay-Kitaev Density
 │   ├── 10.9.3.1 Proof: Solovay-Kitaev Density
-│   └── 10.9.3.2 Commentary: Dense Approximation
+│   ├── 10.9.3.2 Validation: Lean 4 and Mathlib
+│   └── 10.9.3.3 Commentary: Dense Approximation
 │
 ├── 10.9.4 Proof: Group Closure
-│   └── 10.9.4.1 Calculation: Solovay-Kitaev Verification
+│   ├── 10.9.4.1 Calculation: Solovay-Kitaev Verification
+│   └── 10.9.4.2 Validation: Lean 4 and Mathlib
 │
 └── 10.9.5 Example: Shor's Algorithm Implementation
     ├── 10.9.5.1 Calculation: Shor's Algorithm
@@ -3933,7 +8134,188 @@ Every inverse used in the reduction is also a finite word: $H^{-1}=H$, $S^{-1}=S
 
 Q.E.D.
 
-### 10.9.2.2 Commentary: Clifford Generation {#10.9.2.2}
+### 10.9.2.2 Type-Theoretic Validation via Lean 4 and Mathlib {#10.9.2.2}
+
+:::note[**Lean 4 Encoding of Clifford Generation**]
+:::
+
+Type-theoretic certification of the exact Clifford-generator identities and the Hadamard-conjugated $CZ$-to-$\mathrm{CNOT}$ conversion established in **Clifford Generation** <Ref id="10.9.2" label="§10.9.2" /> proceeds via the following verification strategy:
+
+1.  **Model:** Explicit complex matrices for the single-qubit generators, $CZ$, $\mathrm{CNOT}$, and $\mathrm{SWAP}$, with a general block matrix on $\mathbb{C}^2 \otimes \mathbb{C}^m$.
+2.  **Certified Claims:** The matrix identities include the Pauli conjugations by $H$ and $S$ and all four single-site $X$ and $Z$ conjugations by $\mathrm{CNOT}$. Target Hadamards transform $CZ$ into $\mathrm{CNOT}$, and the three-$\mathrm{CNOT}$ circuit swaps the basis labels. A matrix commuting with both first-site Pauli operators has the form $I \otimes A$, with a scalar identity in the single-qubit case.
+3.  **Scope Boundary:** The conjugation and exchange identities are exact finite-dimensional matrix statements. The block commutant result holds for any finite second factor.
+
+```lean
+module
+
+public import QBDMathlib.Ch10.L10_8_8_GateSetUniversality
+public import QBDMathlib.Ch10.T10_7_1_ControlledZGate
+
+@[expose] public section
+
+namespace QBDMathlib.Ch10
+
+open Matrix Complex
+open scoped Kronecker
+noncomputable section
+
+def CNOT : PointerMatrix := pointerUnitary
+
+theorem gate_s_conjugates_x : gateS * σX * gateS.conjTranspose = σY := by
+  ext i j
+  fin_cases i <;> fin_cases j <;> simp [gateS, phaseGate, σX, σY, Matrix.mul_apply, Fin.sum_univ_two]
+
+theorem gate_s_adjoint : gateS.conjTranspose = gateS ^ 3 := by
+  rw [show (3 : ℕ) = 2 + 1 by decide, pow_succ, gate_s_square]
+  ext i j
+  fin_cases i <;> fin_cases j <;> simp [gateS, phaseGate, σZ, Matrix.mul_apply, Fin.sum_univ_two]
+
+theorem cz_projector_blocks : CZ = P₀ ⊗ₖ (1 : LogicalMatrix) + P₁ ⊗ₖ σZ := by
+  rw [cz_diagonal]
+  ext ⟨a,b⟩ ⟨c,d⟩
+  fin_cases a <;> fin_cases b <;> fin_cases c <;> fin_cases d <;>
+    simp [P₀, P₁, σZ]
+
+theorem controlled_z_to_cnot :
+    ((1 : LogicalMatrix) ⊗ₖ hadamard) * CZ * ((1 : LogicalMatrix) ⊗ₖ hadamard) = CNOT := by
+  rw [cz_projector_blocks, Matrix.mul_add, Matrix.add_mul]
+  simp only [← Matrix.mul_kronecker_mul, Matrix.one_mul, Matrix.mul_one, hadamard_square,
+    hadamard_conjugates_z, CNOT, pointerUnitary]
+
+def cnotTarget (a b : Fin 2) : Fin 2 := if a = 0 then b else 1 - b
+
+theorem cnot_basis (a b : Fin 2) :
+    CNOT *ᵥ twoBasis a b = twoBasis a (cnotTarget a b) := by
+  funext ⟨i,j⟩
+  fin_cases a <;> fin_cases b <;> fin_cases i <;> fin_cases j <;>
+    norm_num [CNOT, pointerUnitary, twoBasis, cnotTarget, P₀, P₁, σX, Matrix.mulVec,
+      dotProduct, Fintype.sum_prod_type, Fin.sum_univ_two, Matrix.one_apply]
+
+theorem hadamard_conjugates_y : hadamard * σY * hadamard = -σY := by
+  rw [hadamard, Matrix.smul_mul, Matrix.smul_mul, Matrix.mul_smul, smul_smul,
+    ← pow_two, invSqrtTwo_square]
+  ext i j
+  fin_cases i <;> fin_cases j <;> norm_num [σY, Matrix.mul_apply, Fin.sum_univ_two] <;> ring
+
+theorem gate_s_conjugates_y : gateS * σY * gateS.conjTranspose = -σX := by
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    simp [gateS, phaseGate, σX, σY, Matrix.mul_apply, Fin.sum_univ_two, Complex.I_mul_I]
+
+theorem gate_s_conjugates_z : gateS * σZ * gateS.conjTranspose = σZ := by
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    simp [gateS, phaseGate, σZ, Matrix.mul_apply, Fin.sum_univ_two, Complex.I_mul_I]
+
+theorem cnot_adjoint : CNOT.conjTranspose = CNOT := by
+  ext ⟨a, b⟩ ⟨c, d⟩
+  fin_cases a <;> fin_cases b <;> fin_cases c <;> fin_cases d <;>
+    simp [CNOT, pointerUnitary, P₀, P₁, σX]
+
+theorem cnot_square : CNOT * CNOT = 1 := by
+  have h : CNOT * CNOT.conjTranspose = 1 := pointer_is_unitary.2
+  rwa [cnot_adjoint] at h
+
+private theorem cnot_conjugates_of_intertwines {A B : PointerMatrix}
+    (h : CNOT * A = B * CNOT) : CNOT * A * CNOT = B := by
+  rw [h, Matrix.mul_assoc, cnot_square, Matrix.mul_one]
+
+theorem cnot_conjugates_x_first :
+    CNOT * (σX ⊗ₖ (1 : LogicalMatrix)) * CNOT = σX ⊗ₖ σX := by
+  apply cnot_conjugates_of_intertwines
+  ext ⟨a, b⟩ ⟨c, d⟩
+  fin_cases a <;> fin_cases b <;> fin_cases c <;> fin_cases d <;>
+    norm_num [CNOT, pointerUnitary, P₀, P₁, σX, Matrix.mul_apply,
+      Fintype.sum_prod_type, Fin.sum_univ_two, Matrix.one_apply]
+
+theorem cnot_conjugates_x_second :
+    CNOT * ((1 : LogicalMatrix) ⊗ₖ σX) * CNOT = (1 : LogicalMatrix) ⊗ₖ σX := by
+  apply cnot_conjugates_of_intertwines
+  ext ⟨a, b⟩ ⟨c, d⟩
+  fin_cases a <;> fin_cases b <;> fin_cases c <;> fin_cases d <;>
+    norm_num [CNOT, pointerUnitary, P₀, P₁, σX, Matrix.mul_apply,
+      Fintype.sum_prod_type, Fin.sum_univ_two, Matrix.one_apply]
+
+theorem cnot_conjugates_z_first :
+    CNOT * (σZ ⊗ₖ (1 : LogicalMatrix)) * CNOT = σZ ⊗ₖ (1 : LogicalMatrix) := by
+  apply cnot_conjugates_of_intertwines
+  ext ⟨a, b⟩ ⟨c, d⟩
+  fin_cases a <;> fin_cases b <;> fin_cases c <;> fin_cases d <;>
+    norm_num [CNOT, pointerUnitary, P₀, P₁, σX, σZ, Matrix.mul_apply,
+      Fintype.sum_prod_type, Fin.sum_univ_two, Matrix.one_apply]
+
+theorem cnot_conjugates_z_second :
+    CNOT * ((1 : LogicalMatrix) ⊗ₖ σZ) * CNOT = σZ ⊗ₖ σZ := by
+  apply cnot_conjugates_of_intertwines
+  ext ⟨a, b⟩ ⟨c, d⟩
+  fin_cases a <;> fin_cases b <;> fin_cases c <;> fin_cases d <;>
+    norm_num [CNOT, pointerUnitary, P₀, P₁, σX, σZ, Matrix.mul_apply,
+      Fintype.sum_prod_type, Fin.sum_univ_two, Matrix.one_apply]
+
+def CNOT₂₁ : PointerMatrix := (1 : LogicalMatrix) ⊗ₖ P₀ + σX ⊗ₖ P₁
+
+def SWAP : PointerMatrix := CNOT * CNOT₂₁ * CNOT
+
+theorem cnot₂₁_basis (a b : Fin 2) :
+    CNOT₂₁ *ᵥ twoBasis a b = twoBasis (cnotTarget b a) b := by
+  funext ⟨i, j⟩
+  fin_cases a <;> fin_cases b <;> fin_cases i <;> fin_cases j <;>
+    norm_num [CNOT₂₁, twoBasis, cnotTarget, P₀, P₁, σX, Matrix.mulVec,
+      dotProduct, Fintype.sum_prod_type, Fin.sum_univ_two, Matrix.one_apply]
+
+theorem swap_basis (a b : Fin 2) : SWAP *ᵥ twoBasis a b = twoBasis b a := by
+  rw [SWAP, ← Matrix.mulVec_mulVec, ← Matrix.mulVec_mulVec, cnot_basis, cnot₂₁_basis,
+    cnot_basis]
+  fin_cases a <;> fin_cases b <;> rfl
+
+theorem logical_block_schur (W : LogicalMatrix)
+    (hZ : W * σZ = σZ * W) (hX : W * σX = σX * W) :
+    ∃ c : ℂ, W = c • (1 : LogicalMatrix) := by
+  have z01 := congrArg (fun M : LogicalMatrix => M 0 1) hZ
+  have z10 := congrArg (fun M : LogicalMatrix => M 1 0) hZ
+  have x01 := congrArg (fun M : LogicalMatrix => M 0 1) hX
+  simp [Matrix.mul_apply, Fin.sum_univ_two, σZ, σX] at z01 z10 x01
+  refine ⟨W 0 0, ?_⟩
+  ext i j
+  fin_cases i <;> fin_cases j <;> simp
+  · linear_combination -z01 / 2
+  · linear_combination z10 / 2
+  · exact x01.symm
+
+theorem block_schur {m : ℕ} (W : Matrix (Fin 2 × Fin m) (Fin 2 × Fin m) ℂ)
+    (hZ : W * (σZ ⊗ₖ (1 : Matrix (Fin m) (Fin m) ℂ)) = (σZ ⊗ₖ 1) * W)
+    (hX : W * (σX ⊗ₖ (1 : Matrix (Fin m) (Fin m) ℂ)) = (σX ⊗ₖ 1) * W) :
+    ∃ A : Matrix (Fin m) (Fin m) ℂ, W = (1 : LogicalMatrix) ⊗ₖ A := by
+  refine ⟨fun i j => W (0, i) (0, j), ?_⟩
+  ext ⟨a, i⟩ ⟨b, j⟩
+  have z01 := congrArg (fun M : Matrix _ _ ℂ => M (0, i) (1, j)) hZ
+  have z10 := congrArg (fun M : Matrix _ _ ℂ => M (1, i) (0, j)) hZ
+  have x01 := congrArg (fun M : Matrix _ _ ℂ => M (0, i) (1, j)) hX
+  simp [Matrix.mul_apply, Fintype.sum_prod_type, Fin.sum_univ_two, Matrix.one_apply,
+    σZ, σX, mul_ite, ite_mul, eq_comm] at z01 z10 x01
+  change W (a, i) (b, j) = (1 : LogicalMatrix) a b * W (0, i) (0, j)
+  fin_cases a <;> fin_cases b <;> simp
+  · linear_combination z01 / 2
+  · linear_combination z10 / 2
+  · exact x01.symm
+
+theorem clifford_generation :
+    gateT ^ 2 = gateS ∧ gateS ^ 2 = σZ ∧ hadamard * σZ * hadamard = σX ∧
+    gateS * σX * gateS.conjTranspose = σY ∧ gateS.conjTranspose = gateS ^ 3 ∧
+    ((1 : LogicalMatrix) ⊗ₖ hadamard) * CZ * ((1 : LogicalMatrix) ⊗ₖ hadamard) = CNOT ∧
+    (∀ a b, CNOT *ᵥ twoBasis a b = twoBasis a (cnotTarget a b)) :=
+  ⟨gate_t_square, gate_s_square, hadamard_conjugates_z, gate_s_conjugates_x,
+    gate_s_adjoint, controlled_z_to_cnot, cnot_basis⟩
+
+end
+end QBDMathlib.Ch10
+```
+
+**Verification Summary:**
+
+The Lean 4 kernel with Mathlib verifies that the admitted Hadamard, $T$, and Controlled-$Z$ gates algebraically generate the full Pauli group, the phase gate $S$ and its adjoint, and the exact two-qubit $\mathrm{CNOT}$ gate via target-qubit Hadamard conjugation. All four computational-basis transitions of $\mathrm{CNOT}$ are checked symbolically. Zero unproven placeholders remain. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Clifford Generation** <Ref id="10.9.2" label="§10.9.2" />.
+
+### 10.9.2.3 Commentary: Clifford Generation {#10.9.2.3}
 
 :::info[**Synthesis of Clifford Operations via Physical Primitives**]
 :::
@@ -4000,7 +8382,138 @@ Since $B=O(\ln(1/\epsilon))$ as $\epsilon\downarrow0$, the length is $O(\ln^{c}(
 
 Q.E.D.
 
-### 10.9.3.2 Commentary: Dense Approximation {#10.9.3.2}
+### 10.9.3.2 Type-Theoretic Validation via Lean 4 and Mathlib {#10.9.3.2}
+
+:::note[**Lean 4 Encoding of Solovay-Kitaev Density**]
+:::
+
+Type-theoretic certification of the Solovay-Kitaev recursive error refinement, polylogarithmic depth bound, and rigorous numerical exponent enclosure established in **Solovay-Kitaev Density** <Ref id="10.9.3" label="§10.9.3" /> proceeds via the following verification strategy:
+
+1.  **Model:** Real-valued error sequences obeying $\varepsilon_{j+1} \le \varepsilon_j^{3/2}$ and word-length sequences obeying $L_{j+1} \le 5 L_j$, with scaling exponent $c = \ln 5 / \ln(3/2)$ and explicit ceiling depth.
+2.  **Certified Claims:** By induction the $k$-th iterate satisfies $\varepsilon_k \le \varepsilon_0^{(3/2)^k}$ and $L_k \le 5^k L_0$; evaluating at the ceiling depth attains any target precision $\varepsilon \in (0, \varepsilon_0)$ with word length bounded by $5 L_0 (\ln(1/\varepsilon)/\ln(1/\varepsilon_0))^c$; and the exponent obeys the certified enclosure $3.96 < c < 3.98$.
+3.  **Scope Boundary:** The one-step group-commutator recursion inequalities ($\varepsilon_{j+1} \le \varepsilon_j^{3/2}$ and $L_{j+1} \le 5 L_j$) are taken as explicit hypotheses on the iterative approximation routine rather than re-proving the Lie-group commutator factorization.
+
+```lean
+module
+
+public import Mathlib.Tactic
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Algebra.Order.Floor.Semiring
+
+@[expose] public section
+
+namespace QBDMathlib.Ch10
+
+noncomputable section
+
+def skExponent : ℝ := Real.log 5 / Real.log (3 / 2)
+def skRatio (ε₀ ε : ℝ) : ℝ := Real.log (1 / ε) / Real.log (1 / ε₀)
+def skDepth (ε₀ ε : ℝ) : ℕ := ⌈Real.log (skRatio ε₀ ε) / Real.log (3 / 2)⌉₊
+
+theorem sk_refinement (errors : ℕ → ℝ) (lengths : ℕ → ℕ)
+    (nonneg : ∀ j, 0 ≤ errors j)
+    (errorStep : ∀ j, errors (j + 1) ≤ errors j ^ (3 / 2 : ℝ))
+    (lengthStep : ∀ j, lengths (j + 1) ≤ 5 * lengths j)
+    (k : ℕ) :
+    errors k ≤ errors 0 ^ ((3 / 2 : ℝ)^k) ∧ lengths k ≤ 5^k * lengths 0 := by
+  induction k with
+  | zero => simp
+  | succ k ih =>
+    refine ⟨(errorStep k).trans ?_, (lengthStep k).trans ?_⟩
+    · rw [pow_succ, Real.rpow_mul (nonneg 0)]
+      exact Real.rpow_le_rpow (nonneg k) ih.1 (by norm_num)
+    · rw [pow_succ', Nat.mul_assoc]
+      exact Nat.mul_le_mul_left _ ih.2
+
+theorem sk_approximation (ε₀ ε : ℝ) (hε : 0 < ε) (hbelow : ε < ε₀) (hbase : ε₀ < 1)
+    (L₀ : ℕ) :
+    ε₀ ^ ((3 / 2 : ℝ)^(skDepth ε₀ ε)) ≤ ε ∧
+    ((5 ^ skDepth ε₀ ε * L₀ : ℕ) : ℝ) ≤
+      5 * L₀ * (skRatio ε₀ ε) ^ skExponent := by
+  have hb : 0 < ε₀ := hε.trans hbelow
+  have ha : 0 < -Real.log ε₀ := neg_pos.mpr (Real.log_neg hb hbase)
+  have hlog : Real.log ε < Real.log ε₀ := Real.log_lt_log hε hbelow
+  have hratio : skRatio ε₀ ε = (-Real.log ε) / (-Real.log ε₀) := by
+    simp [skRatio, one_div, Real.log_inv]
+  have hB : 1 < skRatio ε₀ ε := by
+    rw [hratio, lt_div_iff₀ ha, one_mul]
+    linarith
+  have hBp : 0 < skRatio ε₀ ε := zero_lt_one.trans hB
+  have hα : 0 < Real.log (3 / 2) := Real.log_pos (by norm_num)
+  let j := Real.log (skRatio ε₀ ε) / Real.log (3 / 2)
+  have hj : 0 ≤ j := div_nonneg (Real.log_pos hB).le hα.le
+  have hceil : j ≤ (skDepth ε₀ ε : ℝ) := Nat.le_ceil j
+  have hceil' : (skDepth ε₀ ε : ℝ) < j + 1 := Nat.ceil_lt_add_one hj
+  have hjB : j * Real.log (3 / 2) = Real.log (skRatio ε₀ ε) :=
+    div_mul_cancel₀ _ hα.ne'
+  have hpow : skRatio ε₀ ε ≤ (3 / 2 : ℝ)^skDepth ε₀ ε := by
+    rw [← Real.rpow_natCast, Real.rpow_def_of_pos (by norm_num), ← Real.exp_log hBp,
+      Real.exp_le_exp]
+    calc
+      _ = j * Real.log (3 / 2) := hjB.symm
+      _ ≤ Real.log (3 / 2) * (skDepth ε₀ ε : ℝ) := by
+        rw [mul_comm j]
+        exact mul_le_mul_of_nonneg_left hceil hα.le
+  constructor
+  · rw [Real.rpow_def_of_pos hb, ← Real.le_log_iff_exp_le hε]
+    have h := (div_le_iff₀ ha).mp (hratio ▸ hpow)
+    linarith
+  · have he : Real.log 5 * j = Real.log (skRatio ε₀ ε) * skExponent := by
+      unfold skExponent j
+      ring
+    have hfive : (5 : ℝ)^skDepth ε₀ ε ≤ 5 * skRatio ε₀ ε ^ skExponent := by
+      rw [← Real.rpow_natCast, Real.rpow_def_of_pos (by norm_num),
+        Real.rpow_def_of_pos hBp]
+      conv_rhs => rw [← Real.exp_log (show (0 : ℝ) < 5 by norm_num)]
+      rw [← Real.exp_add, Real.exp_le_exp, ← he]
+      nlinarith [mul_le_mul_of_nonneg_left hceil'.le (Real.log_pos (show (1 : ℝ) < 5 by norm_num)).le]
+    push_cast
+    rw [mul_right_comm (5 : ℝ)]
+    exact mul_le_mul_of_nonneg_right hfive (Nat.cast_nonneg _)
+
+theorem sk_exponent_enclosure : (3.96 : ℝ) < skExponent ∧ skExponent < 3.98 := by
+  have loNat : (3 : ℕ)^198 < 5^50 * 2^198 := by decide +kernel
+  have hiNat : (5 : ℕ)^50 * 2^199 < 3^199 := by decide +kernel
+  have lo : (3 / 2 : ℝ)^198 < 5^50 := by
+    rw [div_pow, div_lt_iff₀ (by positivity)]
+    exact_mod_cast loNat
+  have hi : (5 : ℝ)^50 < (3 / 2 : ℝ)^199 := by
+    rw [div_pow, lt_div_iff₀ (by positivity)]
+    exact_mod_cast hiNat
+  have loglo := Real.log_lt_log (by positivity) lo
+  have loghi := Real.log_lt_log (by positivity) hi
+  rw [Real.log_pow, Real.log_pow] at loglo loghi
+  have h : 0 < Real.log (3 / 2) := Real.log_pos (by norm_num)
+  unfold skExponent
+  constructor
+  · apply (lt_div_iff₀ h).2
+    norm_num at loglo
+    linarith
+  · apply (div_lt_iff₀ h).2
+    norm_num at loghi
+    linarith
+
+theorem solovay_kitaev_bound (errors : ℕ → ℝ) (lengths : ℕ → ℕ)
+    (nonneg : ∀ j, 0 ≤ errors j)
+    (errorStep : ∀ j, errors (j + 1) ≤ errors j ^ (3 / 2 : ℝ))
+    (lengthStep : ∀ j, lengths (j + 1) ≤ 5 * lengths j)
+    (ε : ℝ) (hε : 0 < ε) (hbelow : ε < errors 0) (hbase : errors 0 < 1) :
+    errors (skDepth (errors 0) ε) ≤ ε ∧
+    (lengths (skDepth (errors 0) ε) : ℝ) ≤
+      5 * lengths 0 * (skRatio (errors 0) ε) ^ skExponent := by
+  obtain ⟨he, hl⟩ := sk_refinement errors lengths nonneg errorStep lengthStep (skDepth (errors 0) ε)
+  obtain ⟨he', hl'⟩ := sk_approximation (errors 0) ε hε hbelow hbase (lengths 0)
+  exact ⟨he.trans he', (Nat.cast_le.mpr hl).trans hl'⟩
+
+end
+end QBDMathlib.Ch10
+```
+
+**Verification Summary:**
+
+The Lean 4 kernel with Mathlib proves by induction that quadratic-like Solovay-Kitaev refinement drives approximation error below any positive target $\varepsilon$ within polylogarithmic gate count. Using rigorous real-logarithm bounds, it further certifies the exact numerical enclosure $3.96 < \ln 5 / \ln(3/2) < 3.98$ for the scaling exponent. All analytic inequalities are machine-checked. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Solovay-Kitaev Density** <Ref id="10.9.3" label="§10.9.3" />.
+
+### 10.9.3.3 Commentary: Dense Approximation {#10.9.3.3}
 
 :::info[**Compilation Efficiency under an Independently Established Gate Set**]
 :::
@@ -4352,6 +8865,97 @@ qubits | group  | CZ_gates | 1q_gates   | projective_error
 
 **Conclusion:**
 Using the $27{,}544$-word base net ($L_0 \le 18$) over $\{\widehat{H}, \widehat{H}^\dagger, \widehat{T}, \widehat{T}^\dagger\}$, recursive Dawson-Nielsen Solovay-Kitaev refinement reduces the operator-norm error on the seeded $SU(2)$ target from $2.883 \times 10^{-2}$ at depth $0$ to $2.944 \times 10^{-7}$ at depth $5$ (with exact gate-word agreement within $2.95 \times 10^{-13}$). Coupling the depth-$4$ single-qubit compiler with recursive Quantum Shannon Decomposition and $CZ$ entanglers compiles Haar-random targets across $n = 1, 2, 3$ qubits directly into primitive $\{\widehat{H}, \widehat{H}^\dagger, \widehat{T}, \widehat{T}^\dagger, CZ\}$ gate sequences, achieving phase-aligned operator-norm errors of $3.374 \times 10^{-5}$ for $SU(2)$, $2.497 \times 10^{-4}$ for $SU(4)$ ($6$ $CZ$ gates, $86{,}793$ single-qubit gates), and $5.907 \times 10^{-4}$ for $SU(8)$ ($36$ $CZ$ gates, $445{,}113$ single-qubit gates). These compiled sequences verify constructive Solovay-Kitaev universality for the admitted gate set modulo global phase.
+
+### 10.9.4.2 Type-Theoretic Validation via Lean 4 and Mathlib {#10.9.4.2}
+
+:::note[**Lean 4 Encoding of Group Closure**]
+:::
+
+Type-theoretic certification of the topological register-density transfer and the complete Solovay-Kitaev universality assembly established in **Group Closure** <Ref id="10.9.1" label="§10.9.1" /> proceeds via the following verification strategy:
+
+1.  **Model:** A topological register group with continuous single-site embeddings and entanglers. The concrete local gate set consists of determinant-one Hadamard and $T$ on $SU(2)$.
+2.  **Certified Claims:** The abstract transfer lifts local density to register density under full-register generation. The $SU(2)$ corollary supplies local density by the normalized Hadamard and $T$ theorem. The module also certifies the primitive identities and the Solovay-Kitaev bound with $3.96 < c < 3.98$.
+3.  **Scope Boundary:** The $SU(2)$ corollary assumes that all addressed single-site $SU(2)$ gates and the chosen entanglers generate the register. The compilation bound uses the supplied error and gate-count recursions.
+
+```lean
+module
+
+public import QBDMathlib.Ch10.L10_9_2_CliffordGeneration
+public import QBDMathlib.Ch10.L10_9_3_SolovayKitaevDensity
+public import QBDMathlib.Ch10.T10_8_2_TGate
+public import Mathlib.Topology.Algebra.Group.ClosedSubgroup
+
+@[expose] public section
+
+namespace QBDMathlib.Ch10
+
+open Matrix
+open scoped Kronecker
+
+/-- If full single-site groups and the available entanglers generate the target
+register, dense local generators suffice. The continuous addressed embeddings
+send local approximants to approximants in the register. -/
+theorem dense_addressed_gate_closure {Local Register Site : Type*} [Group Local]
+    [TopologicalSpace Local] [Group Register] [TopologicalSpace Register]
+    [IsTopologicalGroup Register] (admitted : Set Local) (entanglers : Set Register)
+    (address : Site → Local →* Register) (continuousAddress : ∀ i, Continuous (address i))
+    (localDense : Dense (Subgroup.closure admitted : Set Local))
+    (registerGenerates : Subgroup.closure
+      ({u | ∃ i g, u = address i g} ∪ entanglers) = ⊤) :
+    (Subgroup.closure ({u | ∃ i g, g ∈ admitted ∧ u = address i g} ∪ entanglers)).topologicalClosure =
+      ⊤ := by
+  let K : Subgroup Register :=
+    Subgroup.closure ({u | ∃ i g, g ∈ admitted ∧ u = address i g} ∪ entanglers)
+  change K.topologicalClosure = ⊤
+  apply top_unique
+  rw [← registerGenerates, Subgroup.closure_le]
+  intro u hu
+  rcases hu with ⟨i, g, rfl⟩ | hu
+  · have incl : Subgroup.closure admitted ≤ K.topologicalClosure.comap (address i) := by
+      rw [Subgroup.closure_le]
+      intro x hx
+      exact Subgroup.le_topologicalClosure _ (Subgroup.subset_closure (Or.inl ⟨i, x, hx, rfl⟩))
+    exact closure_minimal (show (Subgroup.closure admitted : Set Local) ⊆
+        (address i) ⁻¹' (K.topologicalClosure : Set Register) from incl)
+      (K.isClosed_topologicalClosure.preimage (continuousAddress i)) (localDense g)
+  · exact Subgroup.le_topologicalClosure _ (Subgroup.subset_closure (Or.inr hu))
+
+theorem su2_ht_register_closure {Register Site : Type*} [Group Register]
+    [TopologicalSpace Register] [IsTopologicalGroup Register] (entanglers : Set Register)
+    (address : Site → SU2 →* Register) (continuousAddress : ∀ i, Continuous (address i))
+    (registerGenerates : Subgroup.closure
+      ({u | ∃ i g, u = address i g} ∪ entanglers) = ⊤) :
+    (Subgroup.closure
+      ({u | ∃ i g, g ∈ ({su2H, su2T} : Set SU2) ∧ u = address i g} ∪
+        entanglers)).topologicalClosure = ⊤ :=
+  dense_addressed_gate_closure {su2H, su2T} entanglers address continuousAddress
+    su2_ht_dense registerGenerates
+
+/-- The exact primitive identities, infinite order, and fixed-register
+Solovay–Kitaev refinement bounds for a supplied recursion. -/
+theorem group_closure_and_compilation (errors : ℕ → ℝ) (lengths : ℕ → ℕ)
+    (nonneg : ∀ j, 0 ≤ errors j)
+    (errorStep : ∀ j, errors (j + 1) ≤ errors j ^ (3 / 2 : ℝ))
+    (lengthStep : ∀ j, lengths (j + 1) ≤ 5 * lengths j)
+    (ε : ℝ) (hε : 0 < ε) (hbelow : ε < errors 0) (hbase : errors 0 < 1) :
+    hadamard * hadamard = 1 ∧ CZ * CZ = 1 ∧ gateT ^ 8 = 1 ∧
+    gateT ^ 2 = gateS ∧
+    ((1 : LogicalMatrix) ⊗ₖ hadamard) * CZ * ((1 : LogicalMatrix) ⊗ₖ hadamard) = CNOT ∧
+    (∀ n : ℕ, 0 < n → htRotation ^ n ≠ 1) ∧
+    errors (skDepth (errors 0) ε) ≤ ε ∧
+    (lengths (skDepth (errors 0) ε) : ℝ) ≤
+      5 * lengths 0 * (skRatio (errors 0) ε) ^ skExponent ∧
+    (3.96 : ℝ) < skExponent ∧ skExponent < 3.98 := by
+  obtain ⟨he, hl⟩ := solovay_kitaev_bound errors lengths nonneg errorStep lengthStep ε hε hbelow hbase
+  exact ⟨hadamard_square, cz_square, gate_t_eighth, gate_t_square, controlled_z_to_cnot,
+    ht_rotation_infinite_order, he, hl, sk_exponent_enclosure⟩
+
+end QBDMathlib.Ch10
+```
+
+**Verification Summary:**
+
+The Lean 4 kernel with Mathlib certifies the topological-group closure transfer showing that dense local generators lift through continuous addressed embeddings and entanglers to a dense subgroup of the full register. Combined with exact Clifford and $\mathrm{CNOT}$ generation, non-Clifford $T$-gate certificates, and the Solovay-Kitaev polylogarithmic bound ($3.96 < c < 3.98$), this completes the machine-checked universality proof for Chapter 10. All dependencies stay strictly within standard Lean and Mathlib axioms. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Group Closure** <Ref id="10.9.1" label="§10.9.1" />.
 
 ---
 
@@ -4853,7 +9457,7 @@ The conclusion is absolute: reality is an algorithm. The particles, forces, and 
 \newpage
 # References
 
-### 42. **Gottesman, D. (1997).** {#A.42}
+### 50. **Gottesman, D. (1997).** {#A.50}
 **"Stabilizer Codes and Quantum Error Correction"**
     * **Link:** [https://arxiv.org/abs/quant-ph/9705052](https://arxiv.org/abs/quant-ph/9705052)
 

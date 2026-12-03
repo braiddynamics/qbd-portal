@@ -1,5 +1,13 @@
+Axiom audit
+
 'QBDMathlib.Ch03.autScore_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
 'QBDMathlib.Ch03.orbitEntropy_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
 'QBDMathlib.Ch03.structuralOptimalityScore_endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
 'QBDMathlib.Ch03.structuralOptimalityScore_sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]
-'QBDMathlib.Ch03.structuralOptimalityScore_monotonicity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch03.orbitEntropy_le_logb_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+New theorem signatures
+
+QBDMathlib.Ch03.orbitEntropy_le_logb_card {m N : ℕ} (orbits : Fin m → ℕ) (mpos : 0 < m)
+  (positive : ∀ (j : Fin m), 0 < orbits j) (total : ∑ j, orbits j = N) :
+  QBDMathlib.Ch03.orbitEntropy N orbits ≤ Real.logb 2 ↑m ∧ QBDMathlib.Ch03.orbitEntropy N orbits ≤ Real.logb 2 ↑N

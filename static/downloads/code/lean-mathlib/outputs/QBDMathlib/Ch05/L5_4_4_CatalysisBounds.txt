@@ -1,1 +1,2 @@
 'QBDMathlib.Ch05.catalysis_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch05.catalysis_bounds_of_binary_law' depends on axioms: [propext, Classical.choice, Quot.sound]

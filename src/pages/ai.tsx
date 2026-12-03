@@ -14,7 +14,7 @@ const SITE_INFO = {
   github: 'https://github.com/braiddynamics/qbd-portal',
   contact: 'https://x.com/BraidDynamics',
   license: 'https://braiddynamics.com/legal',
-  lastUpdated: '2026-11-28',
+  lastUpdated: '2026-12-03',
 };
 
 const DESCRIPTION = `Quantum Braid Dynamics (QBD) is an independent theoretical physics research project
@@ -74,7 +74,7 @@ const PARTS: Part[] = [
     number: 1,
     title: 'The Foundational Principles (The Rules)',
     chapters: '1-5',
-    tokens: '~839K',
+    tokens: '~885K',
     md: 'https://braiddynamics.com/downloads/parts/qbd_part_1_the_foundational_principles_the_rules.md',
     summary: 'Substrate ontology, axioms, object model (causal network architecture), dynamics (update rules), and geometrogenesis (equilibrium spacetime emergence).',
   },
@@ -82,7 +82,7 @@ const PARTS: Part[] = [
     number: 2,
     title: 'Topological Nature of Matter (The Players)',
     chapters: '6-10',
-    tokens: '~525K',
+    tokens: '~681K',
     md: 'https://braiddynamics.com/downloads/parts/qbd_part_2_topological_nature_of_matter_the_players.md',
     summary: 'Tripartite braid fermions, quantum numbers from topology, gauge symmetries as braid automorphisms, particle generations and decay, quantum universality as computation.',
   },
@@ -90,7 +90,7 @@ const PARTS: Part[] = [
     number: 3,
     title: 'Emergent Reality (The Stage)',
     chapters: '11-17',
-    tokens: '~350K',
+    tokens: '~760K',
     md: 'https://braiddynamics.com/downloads/parts/qbd_part_3_emergent_reality_the_stage.md',
     summary: 'Discrete differential geometry, discrete Einstein field equations, continuum limit convergence, Lorentzian time, geometry of entanglement (ER=EPR), isomorphism/holography principle, string limit.',
   },
@@ -98,7 +98,7 @@ const PARTS: Part[] = [
     number: 4,
     title: 'Phenomenological Consequences (The Output)',
     chapters: '18-22',
-    tokens: '~371K',
+    tokens: '~369K',
     md: 'https://braiddynamics.com/downloads/parts/qbd_part_4_phenomenological_consequences_the_output.md',
     summary: 'Big Kindling / inflation, nucleosynthesis, cosmic web, dark sector relics, singularities & saturated core condensates.',
   },
@@ -114,55 +114,52 @@ const PARTS: Part[] = [
     number: 6,
     title: 'Appendices',
     chapters: 'A-C',
-    tokens: '~68K',
+    tokens: '~69K',
     md: 'https://braiddynamics.com/downloads/parts/qbd_part_6_appendices.md',
     summary: 'External references cited, Python simulation models, and comprehensive notation & symbol table.',
   },
 ];
 
 const CHAPTERS = [
-  { n: 1,  title: 'Substrate (Ontology)',                                        tokens: '~187K', md: '/downloads/chapters/chapter_1.md' },
-  { n: 2,  title: 'Constraints (Axioms)',                                        tokens: '~184K',  md: '/downloads/chapters/chapter_2.md' },
-  { n: 3,  title: 'Object Model (Architecture)',                                 tokens: '~173K', md: '/downloads/chapters/chapter_3.md' },
-  { n: 4,  title: 'Operations (Dynamics)',                                       tokens: '~158K', md: '/downloads/chapters/chapter_4.md' },
-  { n: 5,  title: 'Geometrogenesis (Equilibrium)',                               tokens: '~142K',  md: '/downloads/chapters/chapter_5.md' },
-  { n: 6,  title: 'Tripartite Braid (Fermions)',                                 tokens: '~91K',  md: '/downloads/chapters/chapter_6.md' },
-  { n: 7,  title: 'Quantum Numbers (Topology)',                                  tokens: '~83K',  md: '/downloads/chapters/chapter_7.md' },
+  { n: 1,  title: 'Substrate (Ontology)',                                        tokens: '~198K', md: '/downloads/chapters/chapter_1.md' },
+  { n: 2,  title: 'Constraints (Axioms)',                                        tokens: '~192K',  md: '/downloads/chapters/chapter_2.md' },
+  { n: 3,  title: 'Object Model (Architecture)',                                 tokens: '~182K', md: '/downloads/chapters/chapter_3.md' },
+  { n: 4,  title: 'Operations (Dynamics)',                                       tokens: '~168K', md: '/downloads/chapters/chapter_4.md' },
+  { n: 5,  title: 'Geometrogenesis (Equilibrium)',                               tokens: '~151K',  md: '/downloads/chapters/chapter_5.md' },
+  { n: 6,  title: 'Tripartite Braid (Fermions)',                                 tokens: '~92K',  md: '/downloads/chapters/chapter_6.md' },
+  { n: 7,  title: 'Quantum Numbers (Topology)',                                  tokens: '~84K',  md: '/downloads/chapters/chapter_7.md' },
   { n: 8,  title: 'Gauge Symmetries (Braids)',                                   tokens: '~152K',  md: '/downloads/chapters/chapter_8.md' },
-  { n: 9,  title: 'Generations and Decay (Unification)',                         tokens: '~103K',  md: '/downloads/chapters/chapter_9.md' },
-  { n: 10, title: 'Quantum Universality (Computation)',                          tokens: '~100K',  md: '/downloads/chapters/chapter_10.md' },
-  { n: 11, title: 'Differential Geometry (Discrete)',                            tokens: '~50K',  md: '/downloads/chapters/chapter_11.md' },
-  { n: 12, title: 'Continuum Limit (Convergence)',                               tokens: '~47K',  md: '/downloads/chapters/chapter_12.md' },
-  { n: 13, title: 'Discrete Field Equations (Einstein)',                         tokens: '~47K',  md: '/downloads/chapters/chapter_13.md' },
-  { n: 14, title: 'Lorentzian Reality (Time)',                                   tokens: '~56K',  md: '/downloads/chapters/chapter_14.md' },
-  { n: 15, title: 'Geometry of Entanglement (ER = EPR)',                         tokens: '~52K',  md: '/downloads/chapters/chapter_15.md' },
-  { n: 16, title: 'Isomorphism Principle (Holography)',                          tokens: '~47K',  md: '/downloads/chapters/chapter_16.md' },
-  { n: 17, title: 'String Limit (Worldsheets)',                                  tokens: '~54K',  md: '/downloads/chapters/chapter_17.md' },
+  { n: 9,  title: 'Generations and Decay (Unification)',                         tokens: '~173K',  md: '/downloads/chapters/chapter_9.md' },
+  { n: 10, title: 'Quantum Universality (Computation)',                          tokens: '~183K',  md: '/downloads/chapters/chapter_10.md' },
+  { n: 11, title: 'Differential Geometry (Discrete)',                            tokens: '~84K',  md: '/downloads/chapters/chapter_11.md' },
+  { n: 12, title: 'Continuum Limit (Convergence)',                               tokens: '~79K',  md: '/downloads/chapters/chapter_12.md' },
+  { n: 13, title: 'Discrete Field Equations (Einstein)',                         tokens: '~72K',  md: '/downloads/chapters/chapter_13.md' },
+  { n: 14, title: 'Lorentzian Reality (Time)',                                   tokens: '~125K',  md: '/downloads/chapters/chapter_14.md' },
+  { n: 15, title: 'Geometry of Entanglement (ER = EPR)',                         tokens: '~128K',  md: '/downloads/chapters/chapter_15.md' },
+  { n: 16, title: 'Isomorphism Principle (Holography)',                          tokens: '~134K',  md: '/downloads/chapters/chapter_16.md' },
+  { n: 17, title: 'String Limit (Worldsheets)',                                  tokens: '~141K',  md: '/downloads/chapters/chapter_17.md' },
   { n: 18, title: 'Big Kindling (Inflation)',                                    tokens: '~83K',  md: '/downloads/chapters/chapter_18.md' },
   { n: 19, title: 'Hot Universe (Nucleosynthesis)',                              tokens: '~56K',  md: '/downloads/chapters/chapter_19.md' },
   { n: 20, title: 'Structured Universe (Cosmic Web)',                            tokens: '~97K',  md: '/downloads/chapters/chapter_20.md' },
   { n: 21, title: 'Dark Sector (Relics)',                                        tokens: '~54K',  md: '/downloads/chapters/chapter_21.md' },
-  { n: 22, title: 'Singularities & Condensates (Extremes)',                      tokens: '~82K',  md: '/downloads/chapters/chapter_22.md' },
+  { n: 22, title: 'Singularities & Condensates (Extremes)',                      tokens: '~81K',  md: '/downloads/chapters/chapter_22.md' },
   { n: 23, title: 'Operational Verification (Universality)',                     tokens: '~58K',  md: '/downloads/chapters/chapter_23.md' },
   { n: 24, title: 'Non-Perturbative Foundations & The Mass Gap (Derivations)',   tokens: '~68K',  md: '/downloads/chapters/chapter_24.md' },
   { n: 25, title: 'Architectural Synthesis (Synthesis)',                         tokens: '~24K',  md: '/downloads/chapters/chapter_25.md' },
 ];
 
 const APPENDICES = [
-  { id: 'A', title: 'Appendix A: External References Cited', tokens: '~42K', url: '/monograph/appendices/a-references', desc: 'Comprehensive bibliography of peer-reviewed literature, historical foundations, and foundational mathematical citations.' },
+  { id: 'A', title: 'Appendix A: External References Cited', tokens: '~45K', url: '/monograph/appendices/a-references', desc: 'Comprehensive bibliography of peer-reviewed literature, historical foundations, and foundational mathematical citations.' },
   { id: 'B', title: 'Appendix B: Python Simulation Models',  tokens: '~1K', url: '/monograph/appendices/b-sim-models', desc: 'Numerical simulation scripts, Monte Carlo algorithms, and empirical verification packages validating QBD theorems.' },
-  { id: 'C', title: 'Appendix C: Notation & Symbol Table',   tokens: '~27K', url: '/monograph/appendices/notation', desc: 'Global mathematical notation ledger, operators, topological invariants, and physical units across all chapters.' },
+  { id: 'C', title: 'Appendix C: Notation & Symbol Table',   tokens: '~26K', url: '/monograph/appendices/notation', desc: 'Global mathematical notation ledger, operators, topological invariants, and physical units across all chapters.' },
 ];
 
 const LEAN_BUNDLES = [
-  { name: 'qbd_lean_core.zip',       url: '/downloads/code/qbd_lean_core.zip',       desc: 'Complete QBD Core Lake project (Lean 4.36.0 Core, zero external dependencies): shared graph/walk/timestamp primitives plus modular definitions, per-lemma proofs, and theorem assemblies for Chapters 1–8.' },
-  { name: 'qbd_lean_mathlib.zip',    url: '/downloads/code/qbd_lean_mathlib.zip',    desc: 'Complete QBDMathlib Lake project (Lean 4.36.0 + Mathlib v4.36.0): measure-theoretic probability, Shannon & multivariate Gaussian entropy, complex Hilbert-space stabilizers, Perron-Frobenius QSDs, transcendental stability, and measured Gromov–Hausdorff convergence for Chapters 1–8.' },
+  { name: 'qbd_lean_core.zip',       url: '/downloads/code/qbd_lean_core.zip',       desc: 'Complete QBD Core Lake project (Lean 4.36.0 Core, zero external dependencies): shared graph/walk/timestamp primitives plus modular definitions, per-lemma proofs, and theorem assemblies for Chapters 1–17 (Parts 1–3).' },
+  { name: 'qbd_lean_mathlib.zip',    url: '/downloads/code/qbd_lean_mathlib.zip',    desc: 'Complete QBDMathlib Lake project (Lean 4.36.0 + Mathlib v4.36.0): measure-theoretic probability, Shannon & multivariate Gaussian entropy, complex Hilbert-space stabilizers, Perron-Frobenius QSDs, transcendental stability, and measured Gromov–Hausdorff convergence for Chapters 1–17 (Parts 1–3).' },
 ];
 
-const LEAN_PROOFS = [
-  { name: 's9.2-penta-ribbon-closure.lean',           url: '/downloads/code/repo/lean/s9.2-penta-ribbon-closure.lean',           desc: 'Proof of penta-ribbon topological boundary closure, anomaly cancellation, and GUT representation embedding (Chapter 9).' },
-  { name: 's13.2-field-equations.lean',              url: '/downloads/code/repo/lean/s13.2-field-equations.lean',              desc: 'Proof of Gorard 1D adjoint kernel obstruction, detailed balance zero divergence, and non-dissipative orbital stationarity (Chapter 13).' },
-];
+const LEAN_PROOFS: { name: string; url: string; desc: string }[] = [];
 
 const MODEL_CODE = [
   { name: 'braids.py',      url: '/downloads/code/model/braids.py',      desc: 'Topological braids and fermions layer, writhe configurations, and mass hierarchy formulas.' },
@@ -425,7 +422,7 @@ export default function AiPage() {
 
         <pre style={{ ...s.pre, borderLeft: '4px solid var(--ifm-color-warning)', background: 'var(--ifm-color-warning-contrast-background)' }}>{`IMPORTANT — HOW TO REVIEW THIS WORK ACCURATELY:
 
-The monograph is ~2.27M tokens total across 25 chapters. Standalone papers are 2.5K–45K tokens each.
+The monograph is ~2.87M tokens total across 25 chapters. Standalone papers are 2.5K–45K tokens each.
 Large context windows (1M–2M) are available and useful for cross-referencing and maintaining coherence,
 but context size is NOT the limiting factor for accurate analysis.
 
@@ -472,7 +469,7 @@ Downloads base URL:  https://braiddynamics.com/downloads/
   Full book:         qbd_monograph_complete.{md,json,pdf}
   Parts:             parts/qbd_part_{1..6}_*.{md,json,pdf}
   Chapters:          chapters/chapter_{1..25}.{md,json,pdf}
-  Lean 4 proofs:     code/qbd_lean_core.zip, code/qbd_lean_mathlib.zip, code/lean/QBD/**/*.lean, code/lean-mathlib/QBDMathlib/**/*.lean, code/repo/lean/*.lean
+  Lean 4 proofs:     code/qbd_lean_core.zip, code/qbd_lean_mathlib.zip, code/lean/QBD/**/*.lean, code/lean-mathlib/QBDMathlib/**/*.lean
   Python model:      code/model/*.py
 
 Machine-readable download catalogue:
@@ -701,7 +698,7 @@ Machine-readable download catalogue:
         </table>
 
         <p style={{ fontSize: '0.85rem' }}>
-          Complete definitions for all 1,667 terms used in the monograph:{' '}
+          Complete definitions for all 2,070 terms used in the monograph:{' '}
           <a href="https://braiddynamics.com/data/definitions.json" style={s.a}>
             https://braiddynamics.com/data/definitions.json
           </a>
@@ -710,9 +707,9 @@ Machine-readable download catalogue:
         {/* ── Formal Proofs ── */}
         <h2 style={s.h2}>MONOGRAPH FORMAL LEAN 4 PROOFS</h2>
         <p style={{ fontSize: '0.85rem', marginBottom: '0.5rem' }}>
-          Chapters 1–8 are formally verified in a modular Lean 4.36.0 library split into{' '}
-          <strong>QBD Core</strong> (166 zero-dependency modules) and <strong>QBDMathlib</strong> (127 Mathlib v4.36.0 modules),
-          plus 2 standalone verification suites in Chapters 9 and 13 — zero <code>sorry</code>, zero <code>admit</code>, standard axioms only.
+          Chapters 1–17 (Parts 1–3) are formally verified in a modular Lean 4.36.0 library split into{' '}
+          <strong>QBD Core</strong> (236 zero-dependency modules) and <strong>QBDMathlib</strong> (319 Mathlib v4.36.0 modules)
+          — zero <code>sorry</code>, zero <code>admit</code>, standard axioms only.
           Individual module URLs and archived <code>#print axioms</code> reports are listed in{' '}
           <a href="https://braiddynamics.com/data/ai-downloads-info.json" style={s.a}>ai-downloads-info.json</a> and on{' '}
           <a href="https://braiddynamics.com/monograph/download" style={s.a}>/monograph/download</a>.
@@ -772,8 +769,8 @@ Machine-readable download catalogue:
 
         {/* ── Context window guidance ── */}
         <h2 style={s.h2}>CONTEXT WINDOW GUIDANCE</h2>
-        <pre style={s.pre}>{`Total monograph:  ~2.27M tokens  (full book Markdown)
-                  ~2.43M tokens  (full book JSON, includes structure overhead)
+        <pre style={s.pre}>{`Total monograph:  ~2.87M tokens  (full book Markdown)
+                  ~3.06M tokens  (full book JSON, includes structure overhead)
 
 Analysis unit recommendation: ONE CHAPTER PER REVIEW PASS
   The bottleneck is reasoning depth, not context size. Reviewing one chapter
@@ -786,9 +783,9 @@ Analysis unit recommendation: ONE CHAPTER PER REVIEW PASS
 
 Chapter sizes (for planning):
   Smallest chapter:  ~24K tokens (Ch. 25)
-  Largest chapter:   ~187K tokens (Ch. 1)
+  Largest chapter:   ~198K tokens (Ch. 1)
   Typical chapter:   ~45–85K tokens
-  All 25 chapters:   ~2.27M tokens total
+  All 25 chapters:   ~2.87M tokens total
 
 File format guidance:
   Markdown  → best for prose reading and analysis (no overhead)

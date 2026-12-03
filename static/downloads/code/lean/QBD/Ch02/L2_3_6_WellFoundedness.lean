@@ -22,7 +22,13 @@ theorem no_infinite_cycle_descent (state : Nat → Nat × Nat)
       exact ih (state (tick + 1)) (equal ▸ decreases tick) (tick + 1) rfl
   exact impossible (state 0) (lexicographic_relation_wf.apply _) 0 rfl
 
+/-- Finite-graph cycle potentials cannot decrease at every tick of an infinite schedule. -/
+theorem no_infinite_graph_potential_descent {n : Nat} (G : Nat → List (Edge (Fin n)))
+    (decreases : ∀ t, CyclePotentialLess (potential (G (t + 1))) (potential (G t))) : False :=
+  no_infinite_cycle_descent (fun t => potential (G t)) decreases
+
 end QBD.Ch02
 
 #print axioms QBD.Ch02.lexicographic_relation_wf
 #print axioms QBD.Ch02.no_infinite_cycle_descent
+#print axioms QBD.Ch02.no_infinite_graph_potential_descent

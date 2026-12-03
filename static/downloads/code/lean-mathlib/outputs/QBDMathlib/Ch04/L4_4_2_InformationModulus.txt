@@ -2,4 +2,4 @@
 'QBDMathlib.Ch04.permutation_invariance_uniquely_determines_prior' depends on axioms: [propext, Classical.choice, Quot.sound]
 'QBDMathlib.Ch04.binary_maxent_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
 'QBDMathlib.Ch04.zero_energy_temperature_cancels' depends on axioms: [propext, Classical.choice, Quot.sound]
-'QBDMathlib.Ch04.degenerate_gibbs_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch04.degenerate_gibbs_law_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,1 +1,2 @@
 'QBDMathlib.Ch04.dimensional_equipartition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch04.cyclic_invariant_equipartition' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,1 +1,2 @@
 'QBDMathlib.Ch05.kramers_moyal_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch05.kramers_moyal_taylor_limit' depends on axioms: [propext, Classical.choice, Quot.sound]

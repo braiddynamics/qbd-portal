@@ -18,8 +18,8 @@ By grounding non-Abelian gauge dynamics in discrete graph topology, this chapter
 
 :::tip[Preconditions and Goals]
 * Construct the non-perturbative gauge Hilbert space and prove vacuum state isolation via projective group averaging.
-* Derive the strictly positive Yang-Mills mass gap from knot-theoretic trefoil crossing minimality on trivalent networks.
-* Establish causal poset renormalization decimation and asymptotic scale transmutation under non-Abelian anti-screening.
+* Derive the strictly positive Yang-Mills mass gap from trefoil crossing minimality on trivalent networks.
+* Establish causal poset renormalization decimation and asymptotic scale transmutation under anti-screening.
 * Prove topological color confinement and dynamical ribbon bisection string breaking at the meson crossover scale.
 * Formulate Osterwalder-Schrader continuum reconstruction and evaluate the four-tier epistemic verification matrix.
 :::

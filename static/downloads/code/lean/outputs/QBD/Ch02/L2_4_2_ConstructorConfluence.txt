@@ -2,3 +2,4 @@
 'QBD.Ch02.frozen_constructor_confluence' depends on axioms: [propext, Classical.choice, Quot.sound]
 'QBD.Ch02.reciprocal_pair_cancellation' depends on axioms: [propext, Quot.sound]
 'QBD.Ch02.vertex_sharing_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBD.Ch02.frozen_constructor_confluence_independent_heights' depends on axioms: [propext, Classical.choice, Quot.sound]

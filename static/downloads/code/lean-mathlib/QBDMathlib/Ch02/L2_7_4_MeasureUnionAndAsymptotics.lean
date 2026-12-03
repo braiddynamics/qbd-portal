@@ -95,8 +95,81 @@ theorem reverse_witness_miss_bound_tendsto {p : ℝ} (p₀ : 0 ≤ p) (p₁ : p 
           show (2 * q) ^ N.log2 = 2 ^ N.log2 * q ^ N.log2 from mul_pow _ _ _]
         ring
 
+/-- Each additional prefix constraint multiplies the probability bound by at most `p`. -/
+theorem prefix_chain_measure_bound {Ω : Type*} [MeasurableSpace Ω]
+    (μ : Measure Ω) [IsProbabilityMeasure μ] {p : ℝ} (p₀ : 0 ≤ p)
+    (chain : ℕ → Set Ω) (m : ℕ)
+    (contracts : ∀ k < m, μ.real (chain (k + 1)) ≤ p * μ.real (chain k)) :
+    μ.real (chain m) ≤ p ^ m := by
+  induction m with
+  | zero => simp [measureReal_le_one]
+  | succ m ih =>
+    calc
+      _ ≤ p * μ.real (chain m) := contracts m (Nat.lt_succ_self m)
+      _ ≤ p * p ^ m := mul_le_mul_of_nonneg_left
+        (ih fun k hk => contracts k (Nat.lt_succ_of_lt hk)) p₀
+      _ = _ := (pow_succ' p m).symm
+
+/-- The candidate-site and route budgets follow from degree three, and route mass follows
+from prefix contraction. -/
+theorem reverse_witness_measure_bound_from_support {Ω : Type*} [MeasurableSpace Ω]
+    (μ : Measure Ω) [IsProbabilityMeasure μ] {N : ℕ} {neighbors : Fin N → List (Fin N)}
+    (support : QBD.Ch02.DegreeThreeSupport neighbors) {p : ℝ}
+    (p₀ : 0 ≤ p) (p₁ : p < 1 / 4) (terms : ℕ) :
+    let sites := QBD.Ch02.candidateSiteCatalog neighbors
+    let depth := fun j : Fin terms => QBD.Ch02.reverseWitnessCutoff N + j.val
+    let routes := fun (s : Fin N × Fin N × Fin N) j =>
+      QBD.Ch02.reverseRouteCatalog neighbors s.1 (depth j)
+    ∀ (routeEvent : ∀ s ∈ sites, ∀ j, ∀ r ∈ routes s j, Set Ω)
+      (chain : ∀ s ∈ sites, ∀ j, ∀ r ∈ routes s j, ℕ → Set Ω),
+      (∀ s hs j r hr, routeEvent s hs j r hr = chain s hs j r hr (depth j)) →
+      (∀ s hs j r hr k, chain s hs j r hr (k + 1) ⊆ chain s hs j r hr k) →
+      (∀ s hs j r hr k, k < depth j →
+        μ.real (chain s hs j r hr (k + 1)) ≤ p * μ.real (chain s hs j r hr k)) →
+      ∀ {miss : Set Ω},
+        miss ⊆ ⋃ s, ⋃ hs : s ∈ sites, ⋃ j, ⋃ r, ⋃ hr : r ∈ routes s j, routeEvent s hs j r hr →
+        μ.real miss ≤ realReverseWitnessMissBound N p := by
+  intro sites depth routes routeEvent chain terminal _ contracts miss cover
+  obtain ⟨siteBound, routeBound⟩ := QBD.Ch02.degree_three_catalog_bounds support
+  let count := fun (s : Fin sites.length) j => (routes sites[s.val] j).length
+  let paths := fun (s : Fin sites.length) j (i : ℕ) =>
+    if hi : i < count s j then
+      routeEvent sites[s.val] (List.getElem_mem s.isLt) j (routes sites[s.val] j)[i]
+        (List.getElem_mem hi)
+    else ∅
+  apply reverse_witness_measure_bound μ N sites.length terms p₀ p₁ paths count siteBound
+  · intro s j
+    change (routes sites[s.val] j).length ≤ 3 * 2 ^ depth j
+    have positive : 0 < depth j := by
+      simp [depth, QBD.Ch02.reverseWitnessCutoff]
+    cases h : depth j with
+    | zero => omega
+    | succ k =>
+      rw [show routes sites[s.val] j =
+        QBD.Ch02.reverseRouteCatalog neighbors sites[s.val].1 (k + 1) by simp [routes, h]]
+      exact (routeBound _ k).trans (Nat.mul_le_mul_left 3 (Nat.pow_le_pow_right (by decide) (by omega)))
+  · intro s j i
+    dsimp only [paths]
+    split
+    · rw [terminal]
+      exact prefix_chain_measure_bound μ p₀ _ _ (contracts _ _ _ _ _)
+    · simp only [measureReal_empty]
+      positivity
+  · intro x hx
+    have covered := cover hx
+    simp only [Set.mem_iUnion] at covered
+    obtain ⟨s, hs, j, r, hr, member⟩ := covered
+    obtain ⟨si, hsi, rfl⟩ := List.getElem_of_mem hs
+    obtain ⟨ri, hri, rfl⟩ := List.getElem_of_mem hr
+    refine Set.mem_iUnion.mpr ⟨⟨si, hsi⟩, Set.mem_iUnion.mpr ⟨j, ?_⟩⟩
+    refine Set.mem_iUnion.mpr ⟨ri, Set.mem_iUnion.mpr ⟨Finset.mem_range.mpr hri, ?_⟩⟩
+    have inRange : ri < count ⟨si, hsi⟩ j := hri
+    simpa only [paths, dite_eq_left inRange] using member
+
 end QBDMathlib.Ch02
 
 #print axioms QBDMathlib.Ch02.finite_measure_union_bound
 #print axioms QBDMathlib.Ch02.reverse_witness_measure_bound
 #print axioms QBDMathlib.Ch02.reverse_witness_miss_bound_tendsto
+#print axioms QBDMathlib.Ch02.prefix_chain_measure_bound
+#print axioms QBDMathlib.Ch02.reverse_witness_measure_bound_from_support

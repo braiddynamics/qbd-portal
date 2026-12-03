@@ -1,1 +1,2 @@
 'QBD.Ch02.geometric_constructibility' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBD.Ch02.geometric_constructibility_graph_descent' depends on axioms: [propext, Classical.choice, Quot.sound]

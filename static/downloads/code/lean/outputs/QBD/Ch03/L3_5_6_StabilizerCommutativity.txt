@@ -1,5 +1,26 @@
+Axiom audit
+
 'QBD.Ch03.stabilizer_commutativity' depends on axioms: [propext, Classical.choice, Quot.sound]
-'QBD.Ch03.occupancy_basis_eigenvector' depends on axioms: [propext, Classical.choice, Quot.sound]
 'QBD.Ch03.hard_projections_idempotent' depends on axioms: [propext, Classical.choice, Quot.sound]
-'QBD.Ch03.stabilizer_group_closure' does not depend on any axioms
-'QBD.Ch03.extract_syndrome_homomorphism' does not depend on any axioms
+'QBD.Ch03.pauliZ_involutive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBD.Ch03.pauliZ_and_pairProduct_commute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBD.Ch03.pureZ_pauli_action_hom' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+New theorem signatures
+
+QBD.Ch03.pauliZ_involutive {N : Nat} (e : QBD.OffDiagonal N) (ψ : QBD.Ch03.Diagonal N) :
+  QBD.Ch03.actDiagonal (QBD.Ch03.pauliZ e) (QBD.Ch03.actDiagonal (QBD.Ch03.pauliZ e) ψ) = ψ
+QBD.Ch03.pauliZ_and_pairProduct_commute {N : Nat} (e f g : QBD.OffDiagonal N) (ψ : QBD.Ch03.Diagonal N) :
+  QBD.Ch03.actDiagonal (QBD.Ch03.pauliZ e) (QBD.Ch03.actDiagonal (QBD.Ch03.pairProductCheck e f) ψ) =
+      QBD.Ch03.actDiagonal (QBD.Ch03.pairProductCheck e f) (QBD.Ch03.actDiagonal (QBD.Ch03.pauliZ e) ψ) ∧
+    QBD.Ch03.actDiagonal (QBD.Ch03.pauliZ e) (QBD.Ch03.actDiagonal (QBD.Ch03.cycleProjector g) ψ) =
+        QBD.Ch03.actDiagonal (QBD.Ch03.cycleProjector g) (QBD.Ch03.actDiagonal (QBD.Ch03.pauliZ e) ψ) ∧
+      QBD.Ch03.actDiagonal (QBD.Ch03.pairProductCheck e f) (QBD.Ch03.actDiagonal (QBD.Ch03.cycleProjector g) ψ) =
+        QBD.Ch03.actDiagonal (QBD.Ch03.cycleProjector g) (QBD.Ch03.actDiagonal (QBD.Ch03.pairProductCheck e f) ψ)
+QBD.Ch03.pureZ_pauli_action_hom {N : Nat} (a b : QBD.Ch03.PauliOp (N * (N - 1))) (aPure : a.x = fun x => false)
+  (bPure : b.x = fun x => false) (ψ : QBD.Ch03.Diagonal N) :
+  QBD.Ch03.Commutes a b ∧
+    QBD.Ch03.actDiagonal (QBD.Ch03.pureZDiagonal (QBD.Ch03.pauli_mul a b)) ψ =
+        QBD.Ch03.actDiagonal (QBD.Ch03.pureZDiagonal a) (QBD.Ch03.actDiagonal (QBD.Ch03.pureZDiagonal b) ψ) ∧
+      QBD.Ch03.actDiagonal (QBD.Ch03.pureZDiagonal a) (QBD.Ch03.actDiagonal (QBD.Ch03.pureZDiagonal b) ψ) =
+        QBD.Ch03.actDiagonal (QBD.Ch03.pureZDiagonal b) (QBD.Ch03.actDiagonal (QBD.Ch03.pureZDiagonal a) ψ)

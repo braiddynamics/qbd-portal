@@ -9,9 +9,6 @@ noncomputable section
 
 variable {N : ℕ}
 
-def additionSiteEdge {G : TimestampedGraph (Fin N)} (a : AdditionSite G) : Edge (Fin N) :=
-  (a.val.2.2, a.val.1)
-
 theorem addition_site_edge_injective (G : TimestampedGraph (Fin N)) :
     Function.Injective (additionSiteEdge (G := G)) := by
   rintro ⟨⟨v, w, u⟩, ha⟩ ⟨⟨v', w', u'⟩, hb⟩ eq

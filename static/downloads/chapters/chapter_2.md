@@ -19,7 +19,7 @@ These constraints act as the legislative bedrock of our model, clamping down on 
 :::tip[Preconditions and Goals]
 
 * Demonstrate independence through countermodels where one axiom holds and others fail.
-* Verify cycle decomposition terminates at length $3$ units linearly with parallel confluence.
+* Verify cycle decomposition terminates at length 3 units linearly with parallel confluence.
 * Expose how local primitives induce reflexive and asymmetric influences requiring global resolution.
 * Confirm enforcement through local approximations with exponential error and logarithmic checks.
 * Synthesize exclusions for unique constraints regarding arrows, quanta uniqueness, and strict partial order.
@@ -64,11 +64,11 @@ def DirectedCausalLink {V : Type u} (E : V → V → Prop) : Prop :=
 :::info[**Derivation of Temporal Directionality from the Topological Rejection of Inertia and Simultaneity**]
 :::
 
-The selection of a strictly directed and irreflexive primitive constitutes the foundational requirement for modeling a universe of **becoming** (dynamic evolution) rather than a universe of **being** (static existence). This distinction aligns directly with the Causal Set program initiated by <Cite id="A.18" label="(Bombelli et al., 1987)" />, which posits that the causal order is the primary structure of spacetime, antecedent to metric geometry. However, while Causal Set Theory often assumes the partial order as a given, QBD constructs it mechanically from the edge primitive. In classical crystallography or standard network theory, an undirected edge $\{u, v\}$ signifies a mutual and persistent bond, a state of structural equilibrium where the relationship exists simultaneously for both nodes. However, a theory of fundamental causality requires a mechanism to drive the system strictly out of equilibrium. If the fundamental relations were symmetric, the system would settle into a static lattice. By enforcing directionality, we compel the system to compute its own future.
+The selection of a strictly directed and irreflexive primitive constitutes the foundational requirement for modeling a universe of **becoming** (dynamic evolution) rather than a universe of **being** (static existence). This distinction aligns directly with the Causal Set program initiated by <Cite id="A.21" label="(Bombelli et al., 1987)" />, which posits that the causal order is the primary structure of spacetime, antecedent to metric geometry. However, while Causal Set Theory often assumes the partial order as a given, QBD constructs it mechanically from the edge primitive. In classical crystallography or standard network theory, an undirected edge $\{u, v\}$ signifies a mutual and persistent bond, a state of structural equilibrium where the relationship exists simultaneously for both nodes. However, a theory of fundamental causality requires a mechanism to drive the system strictly out of equilibrium. If the fundamental relations were symmetric, the system would settle into a static lattice. By enforcing directionality, we compel the system to compute its own future.
 
 **The Rejection of Inertia (Irreflexivity)** serves as the topological enforcement of fundamental change. A reflexive link $u \to u$ represents a "closed loop of zero length," a pathological process wherein the output of an event instantaneously feeds back into its own input without traversing any distance in the causal graph. Such a structure models a state of pure inertia or solipsism, decoupling the event from the rest of the relational web. In a universe governed by information transfer, a state that only communicates with itself is thermodynamically indistinguishable from a state that does not exist. By axiomatically forbidding $u \to u$, the theory mandates that existence requires interaction with the external. An event cannot sustain itself through internal recurrence: it must derive its existence from a distinct antecedent and contribute its influence to a distinct consequent. This constraint effectively "hard-codes" the flow of time into the topology: the system must move to persist.
 
-**The Rejection of Simultaneity (Asymmetry)** serves as the microscopic seed of the macroscopic arrow of time. If the substrate permitted symmetric relations (where $u \to v$ and $v \to u$ coexist), the distinction between "cause" and "effect" would vanish within that local neighborhood. This would collapse the temporal separation between $u$ and $v$ into a single simultaneous cluster, effectively reducing the causal graph to a rigid and undirected lattice akin to a spatial crystal. The imposition of strict asymmetry creates a local potential gradient. It ensures that every elementary interaction acts as a "ratchet," permitting influence to propagate in only one direction. This atomic directionality, resonating with <Cite id="A.98" label="(Sorkin, 2005)" />'s definition of discrete gravity, prevents the system from stagnating in reversible loops and provides the necessary thrust for the emergence of a global and irreversible causal order.
+**The Rejection of Simultaneity (Asymmetry)** serves as the microscopic seed of the macroscopic arrow of time. If the substrate permitted symmetric relations (where $u \to v$ and $v \to u$ coexist), the distinction between "cause" and "effect" would vanish within that local neighborhood. This would collapse the temporal separation between $u$ and $v$ into a single simultaneous cluster, effectively reducing the causal graph to a rigid and undirected lattice akin to a spatial crystal. The imposition of strict asymmetry creates a local potential gradient. It ensures that every elementary interaction acts as a "ratchet," permitting influence to propagate in only one direction. This atomic directionality, resonating with <Cite id="A.112" label="(Sorkin, 2005)" />'s definition of discrete gravity, prevents the system from stagnating in reversible loops and provides the necessary thrust for the emergence of a global and irreversible causal order.
 
 ---
 
@@ -122,7 +122,8 @@ The proof proceeds via Direct Construction, identifying a topological loop-defec
 ├── 2.2.3 Lemma: Thermodynamic Nullity
 │   ├── 2.2.3.1 Proof: Thermodynamic Nullity
 │   ├── 2.2.3.2 Validation: Lean 4 Core
-│   └── 2.2.3.3 Commentary: Entropic Barrenness
+│   ├── 2.2.3.3 Validation: Lean 4 and Mathlib
+│   └── 2.2.3.4 Commentary: Entropic Barrenness
 │
 └── 2.2.4 Proof: Insufficiency of Antisymmetry
     └── 2.2.4.1 Validation: Lean 4 Core
@@ -414,7 +415,7 @@ Type-theoretic certification of the simple-path invariance under self-loop remov
 
 1.  **Model:** Directed graphs on a fixed vertex type, loop-pruned adjacency relations, simple directed paths, and finite families of selected simple paths represent path-counting invariance under self-loop excision.
 2.  **Certified Claims:** The module certifies that removing all self-loops preserves the exact set of simple directed paths and leaves the finite count of selected simple paths unchanged in **Thermodynamic Nullity** <Ref id="2.2.3.1" label="§2.2.3.1" />.
-3.  **Scope Boundary:** The certificate verifies bijection and cardinality equality of simple-path families. Bijection invariance of real-valued Shannon entropy under self-loop excision is certified in **Type-Theoretic Validation via Lean 4 and Mathlib** <Ref id="1.3.5.3" label="§1.3.5.3" />, while thermodynamic interpretations remain outside this combinatorial Core module.
+3.  **Scope Boundary:** The certificate verifies bijection and cardinality equality of simple-path families. Normalized path-law Shannon entropy invariance under self-loop excision is certified separately in **Type-Theoretic Validation via Lean 4 and Mathlib** <Ref id="2.2.3.3" label="§2.2.3.3" />, while thermodynamic interpretations remain outside this combinatorial Core module.
 
 ```lean
 import QBD.Ch02.Defs
@@ -465,9 +466,110 @@ end QBD.Ch02
 
 **Verification Summary:**
 
-The machine-checked proofs establish that every simple directed path avoids self-loops, so pruning all diagonal loops preserves both simple-path membership and finite selected path counts exactly. Real-valued Shannon entropy invariance for self-loop excision is certified separately in the companion Mathlib module (`QBDMathlib.Ch02.L2_2_3_ThermodynamicNullity`). The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the counting claims of **Thermodynamic Nullity** <Ref id="2.2.3" label="§2.2.3" />.
+The machine-checked proofs establish that every simple directed path avoids self-loops, so pruning all diagonal loops preserves both simple-path membership and finite selected path counts exactly. Normalized path-law Shannon entropy invariance for self-loop excision is certified separately in the companion Mathlib validation. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the counting claims of **Thermodynamic Nullity** <Ref id="2.2.3" label="§2.2.3" />.
 
-### 2.2.3.3 Commentary: Entropic Barrenness {#2.2.3.3}
+### 2.2.3.3 Type-Theoretic Validation via Lean 4 and Mathlib {#2.2.3.3}
+
+:::note[**Lean 4 Encoding of Thermodynamic Nullity via Normalized Path-Law Shannon Entropy**]
+:::
+
+Type-theoretic certification of the real-valued Shannon entropy invariance for self-loop excision established in **Thermodynamic Nullity** <Ref id="2.2.3" label="§2.2.3" /> proceeds via the following verification strategy:
+
+1.  **Model:** Finite sets of selected simple directed paths in loop-augmented versus loop-free graphs, normalized real path probability distributions, and base-two Shannon entropy functionals represent path-space entropy under self-loop excision.
+2.  **Certified Claims:** The module certifies that adding or removing a self-loop leaves the finite set of selected simple paths identical, preserves nonnegativity and unit normalization of any path probability law, leaves its real Shannon entropy in bits strictly invariant and nonnegative, and yields exact $\log_2 |S|$ entropy for the uniform path law in **Thermodynamic Nullity** <Ref id="2.2.3.1" label="§2.2.3.1" />.
+3.  **Scope Boundary:** Invariance applies to arbitrary normalized probability distributions over finite catalogs of selected simple paths. Infinite-path continuum thermodynamics remains outside this finite-catalog certificate.
+
+```lean
+import QBD.Ch02.L2_2_3_ThermodynamicNullity
+import Mathlib.Analysis.SpecialFunctions.Log.Base
+
+namespace QBDMathlib.Ch02
+
+noncomputable section
+
+/-- A self-loop gives a bijection on the selected simple paths and leaves every
+transported path distribution's entropy unchanged. -/
+theorem self_loop_shannon_entropy {V : Type*} (E : QBD.Edge V → Prop) (x a b : V)
+    (select : List (QBD.Edge V) → Prop)
+    (catalog : Finset (List (QBD.Edge V)))
+    [DecidablePred (fun path => select path ∧ QBD.IsSimple a path ∧ QBD.DirectedEdgePath E a b path)]
+    [DecidablePred (fun path => select path ∧ QBD.IsSimple a path ∧
+      QBD.DirectedEdgePath (fun e => E e ∨ e = (x, x)) a b path)]
+    (weights : List (QBD.Edge V) → ℝ) :
+    (∑ path ∈ catalog.filter (fun path => select path ∧ QBD.IsSimple a path ∧
+      QBD.DirectedEdgePath (fun e => E e ∨ e = (x, x)) a b path),
+        -(weights path * Real.logb 2 (weights path))) =
+    (∑ path ∈ catalog.filter (fun path => select path ∧ QBD.IsSimple a path ∧
+      QBD.DirectedEdgePath E a b path), -(weights path * Real.logb 2 (weights path))) := by
+  congr 1
+  ext path
+  simp only [Finset.mem_filter]
+  constructor
+  · rintro ⟨listed, selected, simple, directed⟩
+    exact ⟨listed, selected, simple,
+      (QBD.Ch02.self_loop_simple_path_equivalence E x a b path simple).mp directed⟩
+  · rintro ⟨listed, selected, simple, directed⟩
+    exact ⟨listed, selected, simple,
+      (QBD.Ch02.self_loop_simple_path_equivalence E x a b path simple).mpr directed⟩
+
+/-- Adding a self-loop preserves the normalized law and its Shannon entropy in bits. -/
+theorem self_loop_path_law_entropy_invariant {V : Type*} (E : QBD.Edge V → Prop) (x a b : V)
+    (select : List (QBD.Edge V) → Prop) (catalog : Finset (List (QBD.Edge V)))
+    [DecidablePred (fun path => select path ∧ QBD.IsSimple a path ∧ QBD.DirectedEdgePath E a b path)]
+    [DecidablePred (fun path => select path ∧ QBD.IsSimple a path ∧
+      QBD.DirectedEdgePath (fun e => E e ∨ e = (x, x)) a b path)]
+    (w : List (QBD.Edge V) → ℝ) :
+    let S := catalog.filter (fun path => select path ∧ QBD.IsSimple a path ∧
+      QBD.DirectedEdgePath E a b path)
+    let S' := catalog.filter (fun path => select path ∧ QBD.IsSimple a path ∧
+      QBD.DirectedEdgePath (fun e => E e ∨ e = (x, x)) a b path)
+    let entropy := fun (paths : Finset (List (QBD.Edge V))) =>
+      ∑ path ∈ paths, -(w path * Real.logb 2 (w path))
+    (∀ path ∈ S, 0 ≤ w path) → (∑ path ∈ S, w path = 1) →
+      S' = S ∧ (∀ path ∈ S', 0 ≤ w path) ∧ (∑ path ∈ S', w path = 1) ∧
+      entropy S' = entropy S ∧ 0 ≤ entropy S ∧
+      (S.Nonempty → (∀ path ∈ S, w path = (S.card : ℝ)⁻¹) →
+        entropy S' = Real.logb 2 (S.card : ℝ) ∧ entropy S = Real.logb 2 (S.card : ℝ)) := by
+  intro S S' entropy nonnegative normalized
+  have paths_eq : S' = S := by
+    ext path
+    dsimp [S, S']
+    simp only [Finset.mem_filter]
+    by_cases simple : QBD.IsSimple a path
+    · simp [simple, QBD.Ch02.self_loop_simple_path_equivalence E x a b path simple]
+    · simp [simple]
+  refine ⟨paths_eq, paths_eq.symm ▸ nonnegative, paths_eq.symm ▸ normalized,
+    congrArg entropy paths_eq, ?_, ?_⟩
+  · apply Finset.sum_nonneg
+    intro path member
+    have weight := nonnegative path member
+    have upper : w path ≤ 1 := normalized ▸ Finset.single_le_sum nonnegative member
+    exact neg_nonneg.mpr (mul_nonpos_of_nonneg_of_nonpos weight
+      (Real.logb_nonpos (by norm_num) weight upper))
+  · intro _ uniform
+    have law : entropy S = Real.logb 2 (S.card : ℝ) := by
+      change (∑ path ∈ S, -(w path * Real.logb 2 (w path))) = _
+      calc
+        _ = ∑ path ∈ S, w path * Real.logb 2 (S.card : ℝ) := by
+          apply Finset.sum_congr rfl
+          intro path member
+          rw [uniform path member, Real.logb_inv, mul_neg, neg_neg]
+        _ = _ := by rw [← Finset.sum_mul, normalized, one_mul]
+    exact ⟨(congrArg entropy paths_eq).trans law, law⟩
+
+end
+
+end QBDMathlib.Ch02
+
+#print axioms QBDMathlib.Ch02.self_loop_shannon_entropy
+#print axioms QBDMathlib.Ch02.self_loop_path_law_entropy_invariant
+```
+
+**Verification Summary:**
+
+The machine-checked proofs establish that self-loop excision preserves the exact finite set of selected simple paths, any normalized path law, its nonnegative real Shannon entropy in bits, and the exact $\log_2 |S|$ uniform entropy formula. Infinite-volume continuum thermodynamics remains outside this finite-catalog formalization. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying the entropy-invariance claims of **Thermodynamic Nullity** <Ref id="2.2.3" label="§2.2.3" />.
+
+### 2.2.3.4 Commentary: Entropic Barrenness {#2.2.3.4}
 
 :::info[**Simple Paths and Path Entropy**]
 :::
@@ -877,7 +979,7 @@ The machine-checked proofs establish that irreflexivity excludes length-one cycl
 :::info[**Identification of the 3-Cycle as the First Stable Closure permitting Feedback without Simultaneity**]
 :::
 
-The integer $3$ represents the fundamental topological limit for causal closure. It constitutes the first structure capable of closing a causal loop without violating the logical constraints of time and causality. This mirrors the findings of <Cite id="A.6" label="(Ambjørn, Jurkiewicz, & Loll, 2005)" /> in Causal Dynamical Triangulations (CDT), where spacetime is constructed from simplicial building blocks (triangles in 2D, tetrahedra in 3D) that respect a strict causal foliation. In both QBD and CDT, the triangle is not just a shape but the atom of geometry, the minimal unit required to define an "interior" and thus generate manifold-like properties from discrete data.
+The integer $3$ represents the fundamental topological limit for causal closure. It constitutes the first structure capable of closing a causal loop without violating the logical constraints of time and causality. This mirrors the findings of <Cite id="A.7" label="(Ambjørn, Jurkiewicz, & Loll, 2005)" /> in Causal Dynamical Triangulations (CDT), where spacetime is constructed from simplicial building blocks (triangles in 2D, tetrahedra in 3D) that respect a strict causal foliation. In both QBD and CDT, the triangle is not just a shape but the atom of geometry, the minimal unit required to define an "interior" and thus generate manifold-like properties from discrete data.
 
 Structures of length $1$ and $2$ imply logical contradictions within a directed causal framework. As established, the self-loop (length $1$) implies self-creation: a violation of the causal demand for antecedence. The feedback loop (length $2$) implies simultaneity: if $A$ causes $B$ and $B$ causes $A$, the temporal interval between them vanishes, collapsing them into a single event. The $3$-cycle, however, permits feedback (a return to the origin) while preserving local directionality. In the sequence $A \to B \to C \to A$, event $A$ precedes $B$, $B$ precedes $C$, and $C$ precedes $A$. Locally, every link maintains a strict forward orientation in logical time. The paradox of the loop is distributed across three events, creating a structure possessing an "interior" or area rather than a singularity. The triangle functions as the unique topological solution to the problem of creating a closed structure (a persistent object) from directed arrows of influence. Importantly, this spatial directed 3-cycle ($A \to B \to C \to A$) is a structural motif within the Spatial State Graph $G_t$ representing spatial adjacency and area. Because the timeline of global physical updates is governed by a strict Causal Poset of Events, the spatial loop does not constitute a chronological loop of events (**Monotonicity of History** <Ref id="1.4.5" label="§1.4.5" />). Consequently, spatial triangles form while the history remains a strict Directed Acyclic Graph (DAG) under **Acyclic Effective Causality** <Ref id="2.7.1" label="§2.7.1" />.
 
@@ -950,14 +1052,14 @@ Q.E.D.
 
 ### 2.3.4.2 Type-Theoretic Validation via Lean 4 Core {#2.3.4.2}
 
-:::note[**Lean 4 Encoding of Principle of Unique Causality via Short-Path Cardinality**]
+:::note[**Lean 4 Encoding of Principle of Unique Causality via Short-Path Cardinality and Unique Triangle Closure**]
 :::
 
-Type-theoretic certification of the unique-support characterization and triangle closure established in **Principle of Unique Causality (PUC)** <Ref id="2.3.4" label="§2.3.4" /> proceeds via the following verification strategy:
+Type-theoretic certification of the unique-support characterization and unique directed-triangle closure established in **Principle of Unique Causality (PUC)** <Ref id="2.3.4" label="§2.3.4" /> proceeds via the following verification strategy:
 
 1.  **Model:** Finite directed graphs, middle-vertex neighbor lists, candidate-relative unique two-path support predicates, and single-edge chord insertions represent local geometric constructibility.
-2.  **Certified Claims:** The module certifies the equivalence between candidate-relative unique support and having exactly one short path of length at most two between the endpoints, together with uniqueness of the mediating vertex and closure into a directed three-cycle in **Principle of Unique Causality (PUC)** <Ref id="2.3.4.1" label="§2.3.4.1" />.
-3.  **Scope Boundary:** The certificate checks the local candidate-relative predicate on a frozen snapshot. Global cycle absence and dynamical proposal weights remain outside this local structural check.
+2.  **Certified Claims:** The module certifies the equivalence between candidate-relative unique support and having exactly one short path of length at most two between the endpoints, proves uniqueness of the mediating vertex, and certifies that geometric closure creates a unique directed three-cycle on the inserted chord in **Principle of Unique Causality (PUC)** <Ref id="2.3.4.1" label="§2.3.4.1" />.
+3.  **Scope Boundary:** The certificate checks the local candidate-relative predicate and unique triangle closure on a frozen snapshot. Global cycle absence and dynamical proposal weights remain outside this local structural check.
 
 ```lean
 import QBD.Ch02.Defs
@@ -1122,17 +1224,28 @@ theorem geometric_closure_triangle {V : Type u} {G : DiGraph V} {v w u : V}
   obtain ⟨⟨vw, wu, vu, first, second⟩, _⟩ := admitted
   exact ⟨⟨vw, wu, vu, Or.inl first, Or.inl second⟩, Or.inr rfl⟩
 
+/-- The return edge closes the admitted triangle, whose two original edges have unique support. -/
+theorem geometric_closure_unique_triangle {G : DiGraph V} {v w u : V}
+    (admitted : GeometricConstructibility G v w u) :
+    let G' := DiGraph.mk (fun a b => G.Adj a b ∨ (a, b) = (u, v))
+    G'.ThreeCycle v w u ∧ ¬ G.Adj v u ∧
+      (∀ z, G.TwoPath v z u → z = w) ∧
+      (DirectedCausalLink G.Adj → ∀ z, G.Adj v z ∧ G.Adj z u → z = w) :=
+  ⟨geometric_closure_triangle admitted, admitted.2.1,
+    fun z path => admitted.2.2 z path.2.2.2, fun _ => admitted.2.2⟩
+
 end QBD.Ch02
 
 #print axioms QBD.Ch02.puc_iff_short_paths_cardinality
 #print axioms QBD.Ch02.puc_iff_short_paths_singleton
 #print axioms QBD.Ch02.puc_precludes_alternative_intermediate
 #print axioms QBD.Ch02.geometric_closure_triangle
+#print axioms QBD.Ch02.geometric_closure_unique_triangle
 ```
 
 **Verification Summary:**
 
-The machine-checked proofs establish that candidate-relative unique two-path support is equivalent to a singleton short-path set of length at most two, uniquely identifies the mediating vertex, and yields a closed directed three-cycle upon chord insertion. Global topology and dynamical selection probabilities remain outside this local formalization. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the logical claims of **Principle of Unique Causality (PUC)** <Ref id="2.3.4" label="§2.3.4" />.
+The machine-checked proofs establish equivalence between candidate-relative unique two-path support and singleton short-path cardinality, uniquely identify the mediating vertex, and certify that geometric chord closure produces a unique directed triangle. Global topology and dynamical selection probabilities remain outside this local formalization. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the logical claims of **Principle of Unique Causality (PUC)** <Ref id="2.3.4" label="§2.3.4" />.
 
 ### 2.3.4.3 Diagram: Principle of Unique Causality {#2.3.4.3}
 
@@ -1202,7 +1315,7 @@ def is_permissible(G: nx.DiGraph, v: int, w: int, u: int) -> bool:
     return True
 ```
 
-From a physical standpoint, the PUC acts as a topological analog of the quantum no-cloning theorem within the discrete substrate. Quantum no-cloning excludes a universal copying operation for arbitrary unknown quantum states by linear quantum evolution <Cite id="A.118" label="(Wootters & Zurek, 1982)" />. The PUC applies to directed paths on a frozen graph. In Quantum Braid Dynamics, a directed path represents an irreducible trajectory of causal information transmission. The existence of the mediated **2-path** $v \to w \to u$ indicates that the state of $v$ influences $u$ specifically through the intermediate event $w$. Instantiating a secondary concurrent channel between the same endpoint pair would duplicate this causal dependency, introducing routing ambiguity at the candidate site.
+From a physical standpoint, the PUC acts as a topological analog of the quantum no-cloning theorem within the discrete substrate. Quantum no-cloning excludes a universal copying operation for arbitrary unknown quantum states by linear quantum evolution <Cite id="A.132" label="(Wootters & Zurek, 1982)" />. The PUC applies to directed paths on a frozen graph. In Quantum Braid Dynamics, a directed path represents an irreducible trajectory of causal information transmission. The existence of the mediated **2-path** $v \to w \to u$ indicates that the state of $v$ influences $u$ specifically through the intermediate event $w$. Instantiating a secondary concurrent channel between the same endpoint pair would duplicate this causal dependency, introducing routing ambiguity at the candidate site.
 
 Crucially, this uniqueness constraint operates under a strictly local path-length cutoff ($\ell \le 2$). Longer paths are outside the candidate's uniqueness test. While the PUC ensures a unique supporting route at the candidate site, global consistency must be policed by the stronger transitive constraint of **Acyclic Effective Causality** <Ref id="2.7.1" label="§2.7.1" />.
 
@@ -1436,14 +1549,14 @@ Q.E.D.
 
 ### 2.3.6.2 Type-Theoretic Validation via Lean 4 Core {#2.3.6.2}
 
-:::note[**Lean 4 Encoding of Well-Foundedness via Lexicographic Order Instantiation**]
+:::note[**Lean 4 Encoding of Well-Foundedness via Lexicographic Order and Graph-Potential Descent**]
 :::
 
-Type-theoretic certification of the well-foundedness and exclusion of infinite descending chains established in **Well-Foundedness** <Ref id="2.3.6" label="§2.3.6" /> proceeds via the following verification strategy:
+Type-theoretic certification of the lexicographic well-foundedness and exclusion of infinite graph-potential descent established in **Well-Foundedness** <Ref id="2.3.6" label="§2.3.6" /> proceeds via the following verification strategy:
 
-1.  **Model:** The strict lexicographic relation on pairs of natural numbers and infinite sequence maps represent potential trajectories under iterative reduction.
-2.  **Certified Claims:** The module certifies that the lexicographic order on natural-number pairs is well-founded and admits no infinite strictly descending sequence in **Well-Foundedness** <Ref id="2.3.6.1" label="§2.3.6.1" />.
-3.  **Scope Boundary:** Well-foundedness holds for the abstract pair order independently of how a rewrite step decreases the potential. Concrete termination bounds depend on establishing per-step descent in the graph dynamics.
+1.  **Model:** The strict lexicographic relation on pairs of natural numbers, graph-valued potential functions, and infinite reduction sequences represent termination under iterative graph reduction.
+2.  **Certified Claims:** The module certifies that the lexicographic order on natural-number pairs is well-founded, admits no infinite strictly descending pair sequence, and directly excludes any infinite sequence of graphs with strictly descending lexicographic potential in **Well-Foundedness** <Ref id="2.3.6.1" label="§2.3.6.1" />.
+3.  **Scope Boundary:** Termination holds for any graph transition relation that strictly decreases the lexicographic potential at each step. Concrete multi-step cycle decomposition is assembled separately in the next section.
 
 ```lean
 import QBD.Ch02.L2_3_5_LexicographicPotential
@@ -1470,15 +1583,21 @@ theorem no_infinite_cycle_descent (state : Nat → Nat × Nat)
       exact ih (state (tick + 1)) (equal ▸ decreases tick) (tick + 1) rfl
   exact impossible (state 0) (lexicographic_relation_wf.apply _) 0 rfl
 
+/-- Finite-graph cycle potentials cannot decrease at every tick of an infinite schedule. -/
+theorem no_infinite_graph_potential_descent {n : Nat} (G : Nat → List (Edge (Fin n)))
+    (decreases : ∀ t, CyclePotentialLess (potential (G (t + 1))) (potential (G t))) : False :=
+  no_infinite_cycle_descent (fun t => potential (G t)) decreases
+
 end QBD.Ch02
 
 #print axioms QBD.Ch02.lexicographic_relation_wf
 #print axioms QBD.Ch02.no_infinite_cycle_descent
+#print axioms QBD.Ch02.no_infinite_graph_potential_descent
 ```
 
 **Verification Summary:**
 
-The machine-checked proofs establish that the strict lexicographic order on natural-number pairs is well-founded and cannot support any infinite strictly descending sequence. Concrete graph-level descent verification remains outside this order-theoretic module. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the termination foundation of **Well-Foundedness** <Ref id="2.3.6" label="§2.3.6" />.
+The machine-checked proofs establish well-foundedness of the strict lexicographic order on natural-number pairs and directly rule out any infinite sequence of graphs with strictly descending lexicographic potential. Concrete cycle-pruning transitions realizing per-step descent are certified in the decomposition section. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the termination claims of **Well-Foundedness** <Ref id="2.3.6" label="§2.3.6" />.
 
 ### 2.3.6.3 Commentary: Causal Well-Foundedness {#2.3.6.3}
 
@@ -1514,14 +1633,14 @@ Q.E.D.
 
 ### 2.3.7.1 Type-Theoretic Validation via Lean 4 Core {#2.3.7.1}
 
-:::note[**Lean 4 Encoding of Geometric Constructibility via Modular Cycle and Order Assembly**]
+:::note[**Lean 4 Encoding of Geometric Constructibility via Cycle, Unique-Support, and Graph-Descent Assembly**]
 :::
 
-Type-theoretic certification of the minimal-cycle, unique-support, and well-foundedness synthesis established in **Geometric Constructibility** <Ref id="2.3.2" label="§2.3.2" /> proceeds via the following verification strategy:
+Type-theoretic certification of the minimal-cycle, unique-support, and graph-potential descent synthesis established in **Geometric Constructibility** <Ref id="2.3.2" label="§2.3.2" /> proceeds via the following verification strategy:
 
-1.  **Model:** The assembly module imports the certified geometric-quantum, unique-causality, lexicographic-potential, and well-foundedness modules into a unified structural theorem.
-2.  **Certified Claims:** The module assembles the length-three cycle minimum, triangle attainment, candidate-relative unique-support equivalence, lexicographic descent criterion, and well-foundedness of the termination order in **Geometric Constructibility** <Ref id="2.3.7" label="§2.3.7" />.
-3.  **Scope Boundary:** The assembly certifies the structural and order-theoretic pillars of the second axiom under candidate-relative support. Concrete multi-step cycle decomposition is assembled separately in the next section.
+1.  **Model:** The assembly module imports the certified geometric-quantum, unique-causality, lexicographic-potential, and well-foundedness modules into a unified structural and termination certificate.
+2.  **Certified Claims:** The module assembles the length-three cycle minimum, triangle attainment, candidate-relative unique-support equivalence, unique triangle closure, lexicographic descent criterion, and exclusion of infinite graph-potential descent in **Geometric Constructibility** <Ref id="2.3.7" label="§2.3.7" />.
+3.  **Scope Boundary:** The assembly certifies the structural and termination pillars of the second axiom under candidate-relative support. Concrete multi-step cycle decomposition is assembled separately in the next section.
 
 ```lean
 import QBD.Ch02.L2_3_3_GeometricQuantum
@@ -1546,14 +1665,29 @@ theorem geometric_constructibility :
   intro state descent
   exact no_infinite_cycle_descent state fun t => lexicographic_descent_admissible _ _ _ _ (descent t)
 
+/-- Unique triangle closure, the minimum simple-cycle length, and finite-graph descent. -/
+theorem geometric_constructibility_graph_descent :
+    (∀ {V : Type u} {G : DiGraph V} {v w u : V}, GeometricConstructibility G v w u →
+      let G' := DiGraph.mk (fun a b => G.Adj a b ∨ (a, b) = (u, v))
+      G'.ThreeCycle v w u ∧ ¬ G.Adj v u ∧
+        (∀ z, G.TwoPath v z u → z = w) ∧
+        (DirectedCausalLink G.Adj → ∀ z, G.Adj v z ∧ G.Adj z u → z = w)) ∧
+    (∀ {V : Type u} {E : V → V → Prop}, DirectedCausalLink E →
+      ∀ {vertices}, IsSimpleCycle (fun e => E e.1 e.2) vertices → 3 ≤ vertices.length) ∧
+    (∀ {n : Nat} (G : Nat → List (Edge (Fin n))),
+      (∀ t, CyclePotentialLess (potential (G (t + 1))) (potential (G t))) → False) :=
+  ⟨@geometric_closure_unique_triangle, fun causal _ cycle => simple_cycle_length_ge_three causal cycle,
+    @no_infinite_graph_potential_descent⟩
+
 end QBD.Ch02
 
 #print axioms QBD.Ch02.geometric_constructibility
+#print axioms QBD.Ch02.geometric_constructibility_graph_descent
 ```
 
 **Verification Summary:**
 
-The machine-checked proof combines minimal simple-cycle length, candidate-relative unique two-path support, lexicographic descent admissibility, and well-foundedness into a single closed assembly theorem. General multi-step cycle reduction is certified in the subsequent decomposition section. The Lean 4 kernel accepts the closed proof term using only standard axioms, certifying the logical synthesis of **Geometric Constructibility** <Ref id="2.3.7" label="§2.3.7" />.
+The machine-checked proofs combine minimal simple-cycle length, candidate-relative unique two-path support, unique triangle closure, lexicographic descent admissibility, and exclusion of infinite graph-potential descent. General multi-step cycle reduction is certified in the subsequent decomposition section. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the logical synthesis of **Geometric Constructibility** <Ref id="2.3.7" label="§2.3.7" />.
 
 ---
 
@@ -1783,14 +1917,14 @@ Q.E.D.
 
 ### 2.4.2.2 Type-Theoretic Validation via Lean 4 Core {#2.4.2.2}
 
-:::note[**Lean 4 Encoding of Constructor Confluence via Frozen-Snapshot Merge and Reciprocal Cancellation**]
+:::note[**Lean 4 Encoding of Constructor Confluence via Frozen-Snapshot Merge and Independent Heights**]
 :::
 
-Type-theoretic certification of the frozen-snapshot confluence and reciprocal cancellation established in **Confluence of the Constructor** <Ref id="2.4.2" label="§2.4.2" /> proceeds via the following verification strategy:
+Type-theoretic certification of the frozen-snapshot confluence, height-independence, and reciprocal cancellation established in **Confluence of the Constructor** <Ref id="2.4.2" label="§2.4.2" /> proceeds via the following verification strategy:
 
 1.  **Model:** Finite timestamped graphs, source-side creation heights, frozen-snapshot candidate chord batches, reciprocal-conflict cancellation filters, and a four-vertex shared-vertex witness represent synchronous parallel merges.
-2.  **Certified Claims:** The module certifies uniqueness of source-side creation heights, order-independence of frozen-snapshot batch merges, exact exclusion of reciprocal chord pairs by conflict cancellation, and order-sensitivity in the shared-vertex sequential counterexample in **Confluence of the Constructor** <Ref id="2.4.2.1" label="§2.4.2.1" />.
-3.  **Scope Boundary:** Confluence applies to synchronous evaluation against a frozen input snapshot. Asynchronous scheduling without conflict cancellation or sequential evaluation is explicitly separated by the shared-vertex witness.
+2.  **Certified Claims:** The module certifies uniqueness of source-side creation heights, order-independence of frozen-snapshot batch merges, exact exclusion of reciprocal chord pairs by conflict cancellation, order-independence of both adjacency and creation heights for frozen constructor batches, and order-sensitivity in the shared-vertex sequential counterexample in **Confluence of the Constructor** <Ref id="2.4.2.1" label="§2.4.2.1" />.
+3.  **Scope Boundary:** Confluence of both adjacency and creation heights applies to synchronous evaluation against a frozen input snapshot. Sequential evaluation without conflict cancellation is explicitly separated by the shared-vertex witness.
 
 ```lean
 import QBD.Ch02.Defs
@@ -1945,24 +2079,43 @@ theorem vertex_sharing_example :
     · exact ⟨Or.inl rfl, by decide, by unfold sharingBatch edgeUnion reverseEdge; decide⟩
     · exact ⟨Or.inr rfl, by decide, by unfold sharingBatch edgeUnion reverseEdge; decide⟩
 
+/-- The merge gives equal heights even when each batch order computes its own creation heights. -/
+theorem frozen_constructor_confluence_independent_heights
+    (G : RelTimestampedGraph V) (B₁ B₂ : EdgeSet V)
+    (h₁₂ : (e : V × V) → edgeUnion B₁ B₂ e → Nat)
+    (h₂₁ : (e : V × V) → edgeUnion B₂ B₁ e → Nat)
+    (creation₁₂ : ∀ e he, IsCreationHeight G e.1 (h₁₂ e he))
+    (creation₂₁ : ∀ e he, IsCreationHeight G e.1 (h₂₁ e he))
+    (e : V × V)
+    (he₁₂ : edgeUnion G.edges (reciprocalFilter (edgeUnion B₁ B₂)) e)
+    (he₂₁ : edgeUnion G.edges (reciprocalFilter (edgeUnion B₂ B₁)) e) :
+    mergedHeight G (edgeUnion B₁ B₂) h₁₂ e he₁₂ =
+      mergedHeight G (edgeUnion B₂ B₁) h₂₁ e he₂₁ := by
+  classical
+  by_cases old : G.edges e
+  · simp [mergedHeight, old]
+  · simp only [mergedHeight, dite_eq_right old]
+    exact creationHeight_unique (creation₁₂ e _) (creation₂₁ e _)
+
 end QBD.Ch02
 
 #print axioms QBD.Ch02.creationHeight_unique
 #print axioms QBD.Ch02.frozen_constructor_confluence
 #print axioms QBD.Ch02.reciprocal_pair_cancellation
 #print axioms QBD.Ch02.vertex_sharing_example
+#print axioms QBD.Ch02.frozen_constructor_confluence_independent_heights
 ```
 
 **Verification Summary:**
 
-The machine-checked proofs confirm that frozen-snapshot candidate evaluation produces a unique merged graph independent of processing order, that reciprocal cancellation enforces asymmetry across concurrent proposals, and that sequential evaluation can depend on order at a shared vertex. Dynamical selection probabilities remain outside this kinematic formalization. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the confluence claims of **Confluence of the Constructor** <Ref id="2.4.2" label="§2.4.2" />.
+The machine-checked proofs confirm that frozen-snapshot candidate evaluation produces a unique merged graph with order-independent adjacency and creation heights, that reciprocal cancellation enforces asymmetry across concurrent proposals, and that sequential evaluation can depend on order at a shared vertex. Dynamical selection probabilities remain outside this kinematic formalization. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the confluence claims of **Confluence of the Constructor** <Ref id="2.4.2" label="§2.4.2" />.
 
 ### 2.4.2.3 Commentary: Confluence Properties {#2.4.2.3}
 
 :::info[**Convergence of Alternative Path Branches in the Macro-Timeline**]
 :::
 
-Confluence properties guarantee that spatially independent rewrite paths eventually converge, ensuring that the macroscopic timeline remains unique regardless of the local update schedule. In a distributed pre-geometric substrate, updates execute concurrently across disparate regions, mirroring the Church-Rosser and critical-pair confluence theorems of algebraic graph transformation (<Cite id="A.31" label="(Ehrig et al., 2006)" />). Local confluence ensures that the final topological configuration depends exclusively on the set of applied rules rather than the arbitrary sequential ordering of intermediate operations.
+Confluence properties guarantee that spatially independent rewrite paths eventually converge, ensuring that the macroscopic timeline remains unique regardless of the local update schedule. In a distributed pre-geometric substrate, updates execute concurrently across disparate regions, mirroring the Church-Rosser and critical-pair confluence theorems of algebraic graph transformation (<Cite id="A.36" label="(Ehrig et al., 2006)" />). Local confluence ensures that the final topological configuration depends exclusively on the set of applied rules rather than the arbitrary sequential ordering of intermediate operations.
 
 In the absence of confluence, disparate sequences of local graph rewrites would branch into incompatible parallel geometries, destroying macroscopic coherence. By guaranteeing that local path choices reconcile into a unified global state, the confluent constructor prevents history splitting at the Planck scale. This mathematical property secures the uniqueness of classical spacetime histories, providing the structural foundation for determinism and macroscopic timeline stability.
 
@@ -2014,19 +2167,21 @@ Q.E.D.
 
 ### 2.4.3.2 Type-Theoretic Validation via Lean 4 Core {#2.4.3.2}
 
-:::note[**Lean 4 Encoding of Chordlessness of Maximal Cycles via Isolated-Cycle Analysis**]
+:::note[**Lean 4 Encoding of Chordlessness of Maximal Cycles via Chord Splitting and Shortest-Cycle Analysis**]
 :::
 
-Type-theoretic certification of the chordlessness and perimeter constructibility established in **Chordlessness of Maximal Cycles** <Ref id="2.4.3" label="§2.4.3" /> proceeds via the following verification strategy:
+Type-theoretic certification of the chord splitting, shortest-cycle chordlessness, and perimeter constructibility established in **Chordlessness of Maximal Cycles** <Ref id="2.4.3" label="§2.4.3" /> proceeds via the following verification strategy:
 
-1.  **Model:** Isolated directed cycles of length at least four, perimeter two-paths, candidate-relative unique support checks, and reciprocal-chord thresholds represent maximal chordless cycles.
-2.  **Certified Claims:** The module certifies that isolated cycles are chordless, that every perimeter two-path passes candidate-relative unique support, that reciprocal chord collisions occur precisely at length four, and that all candidate chords remain asymmetric for lengths at least five in **Chordlessness of Maximal Cycles** <Ref id="2.4.3.1" label="§2.4.3.1" />.
-3.  **Scope Boundary:** The certificate analyzes isolated directed cycles and their immediate perimeter chords. Ambient edges outside the cycle can alter local support and are treated separately in general graphs.
+1.  **Model:** General simple directed cycles with internal chords, shortest-cycle minimality predicates, isolated directed cycles of length at least four, and reciprocal-chord thresholds represent chordless cycle decomposition.
+2.  **Certified Claims:** The module certifies that any chord across a simple cycle splits it into a strictly shorter simple cycle, proves that every shortest cycle in an arbitrary directed graph is chordless, and verifies perimeter unique support and reciprocal-chord exclusion for isolated cycles of length at least five in **Chordlessness of Maximal Cycles** <Ref id="2.4.3.1" label="§2.4.3.1" />.
+3.  **Scope Boundary:** Chord splitting and shortest-cycle chordlessness hold on arbitrary directed graphs, while perimeter unique-support and reciprocal-chord thresholds are analyzed on isolated cycles. Dynamical proposal probabilities remain outside this structural module.
 
 ```lean
 import QBD.Ch02.L2_4_2_ConstructorConfluence
 
 namespace QBD.Ch02
+
+universe u
 
 -- Advance a vertex by a given offset around an isolated cycle.
 def cycleShift {k : Nat} (i : Fin k) (offset : Nat) : Fin k :=
@@ -2165,17 +2320,141 @@ theorem chorded_cycle_asymmetric_irreflexive {k : Nat} (size : 5 ≤ k) :
       · exact no_reciprocal_return_chords size i j (by rw [chord, backChord]; rfl)
   exact ⟨asymmetric, fun u loop => asymmetric u u loop loop⟩
 
+private theorem edgesFrom_eq_ofFn {V : Type u} (a : V) (xs : List V) :
+    edgesFrom a xs = List.ofFn (fun k : Fin xs.length =>
+      ((a :: xs)[k.val]'(by simp; omega), xs[k.val])) := by
+  induction xs generalizing a with
+  | nil => simp [edgesFrom]
+  | cons b xs ih =>
+    rw [List.ofFn_succ]
+    simp only [edgesFrom, Fin.val_zero, Fin.val_succ, List.getElem_cons_zero, List.getElem_cons_succ]
+    rw [ih]
+
+/-- A directed cycle uses the successor edge at each vertex, including the last-to-first edge. -/
+private theorem cycle_edge_iff_successors {V : Type u} (E : Edge V → Prop) (vertices : List V) :
+    (∀ e ∈ cycleEdges vertices, E e) ↔
+      ∀ k : Fin vertices.length, E (vertices[k.val], vertices[(k.val + 1) % vertices.length]'
+        (Nat.mod_lt _ (Nat.zero_lt_of_lt k.isLt))) := by
+  cases vertices with
+  | nil => simp [cycleEdges]
+  | cons a xs =>
+    rw [cycleEdges, edgesFrom_eq_ofFn]
+    have length_eq : (xs ++ [a]).length = (a :: xs).length := by simp
+    have edge_eq (k : Nat) (hk : k < (xs ++ [a]).length) :
+        ((a :: (xs ++ [a]))[k]'(by simpa using Nat.lt_succ_of_lt hk), (xs ++ [a])[k]) =
+        ((a :: xs)[k]'(by omega),
+          (a :: xs)[(k + 1) % (a :: xs).length]'(Nat.mod_lt _ (by simp))) := by
+      congr 1
+      · exact List.getElem_append_left (as := a :: xs) (bs := [a]) (by omega)
+      · by_cases beforeLast : k < xs.length
+        · have nowrap : (k + 1) % (a :: xs).length = k + 1 :=
+            Nat.mod_eq_of_lt (by simp; omega)
+          simp only [List.getElem_append_left beforeLast, nowrap, List.getElem_cons_succ]
+        · have last : k = xs.length := by simp at hk; omega
+          have wrap : (k + 1) % (a :: xs).length = 0 := by simp [last]
+          simp only [List.getElem_append_right (show xs.length ≤ k by omega), wrap]
+          simp [last]
+    constructor
+    · intro all k
+      have hk : k.val < (xs ++ [a]).length := length_eq.symm ▸ k.isLt
+      have onCycle := all _ (List.mem_ofFn.mpr ⟨⟨k.val, hk⟩, rfl⟩)
+      simpa only [edge_eq] using onCycle
+    · intro all e member
+      obtain ⟨k, rfl⟩ := List.mem_ofFn.mp member
+      rw [edge_eq]
+      exact all ⟨k.val, by rw [← length_eq]; exact k.isLt⟩
+
+private theorem split_at_chord {V : Type u} {E : Edge V → Prop} {cycle : List V}
+    (simple : IsSimpleCycle E cycle) (i j : Fin cycle.length)
+    (nonSuccessor : j.val ≠ (i.val + 1) % cycle.length)
+    (chord : E (cycle[i.val], cycle[j.val])) :
+    ∃ short : List V, IsSimpleCycle E short ∧ short.length < cycle.length := by
+  let n := cycle.length
+  -- Walk from the target of the chord to its source, then close with the chord.
+  let distance := if j.val ≤ i.val then i.val - j.val else n - j.val + i.val
+  have hi := i.isLt
+  have hj := j.isLt
+  have distance_lt : distance < n := by dsimp [distance, n]; split <;> omega
+  have endpoint : cycleShift j distance = i := by
+    apply Fin.ext
+    change (j.val + distance) % n = i.val
+    dsimp only [distance]
+    split
+    · rw [show j.val + (i.val - j.val) = i.val by omega, Nat.mod_eq_of_lt hi]
+    · rw [show j.val + (n - j.val + i.val) = n + i.val by omega, Nat.add_mod_left,
+        Nat.mod_eq_of_lt hi]
+  have short_length : distance + 1 < n := by
+    apply Nat.lt_of_not_ge
+    intro bound
+    have full : distance + 1 = n := by omega
+    apply nonSuccessor
+    have eq : cycleShift i 1 = j := by
+      rw [← endpoint, cycleShift_add, full]
+      apply Fin.ext
+      exact (Nat.add_mod_right _ _).trans (Nat.mod_eq_of_lt hj)
+    exact (congrArg Fin.val eq).symm
+  let short := List.ofFn fun k : Fin (distance + 1) => cycle[(cycleShift j k.val).val]
+  have len : short.length = distance + 1 := List.length_ofFn
+  have index (k : Nat) (hk : k < short.length) :
+      short[k] = cycle[(cycleShift j k).val] := List.getElem_ofFn _
+  have start : cycleShift j 0 = j := Fin.ext (by simp [cycleShift, Nat.mod_eq_of_lt hj])
+  refine ⟨short, ⟨List.length_pos_iff.mp (by omega), ?_, ?_⟩, by omega⟩
+  · apply List.nodup_iff_eq_of_getElem_eq.mpr
+    intro a b ha hb eq
+    rw [index, index] at eq
+    have shifted : cycleShift j a = cycleShift j b :=
+      Fin.ext (simple.2.1.eq_of_getElem_eq _ _ eq)
+    have offset_ne (a b : Nat) (ab : a < b) (hb : b < short.length)
+        (same : cycleShift j a = cycleShift j b) : False := by
+      apply cycleShift_ne_self (cycleShift j a) (offset := b - a) (by omega) (by omega)
+      rw [cycleShift_add, show a + (b - a) = b by omega, same]
+    rcases Nat.lt_trichotomy a b with ab | equal | ba
+    · exact (offset_ne a b ab hb shifted).elim
+    · exact equal
+    · exact (offset_ne b a ba ha shifted.symm).elim
+  · apply (cycle_edge_iff_successors E short).mpr
+    intro k
+    have hk := k.isLt
+    rw [index, index]
+    by_cases closing : k.val = distance
+    · simpa only [closing, len, Nat.mod_self, endpoint, start] using chord
+    · have next : k.val + 1 < short.length := by omega
+      have step := (cycle_edge_iff_successors E cycle).mp simple.2.2 (cycleShift j k.val)
+      change E (cycle[(cycleShift j k.val).val],
+        cycle[(cycleShift (cycleShift j k.val) 1).val]) at step
+      simpa only [Nat.mod_eq_of_lt next, cycleShift_add] using step
+
+/-- An internal chord closes a strictly shorter simple cycle in the original graph. -/
+theorem chord_splits_simple_cycle {V : Type u} {E : Edge V → Prop} {cycle : List V}
+    (simple : IsSimpleCycle E cycle) (_size : 4 ≤ cycle.length) (i j : Fin cycle.length)
+    (_distinct : i ≠ j) (nonSuccessor : j.val ≠ (i.val + 1) % cycle.length)
+    (chord : E (cycle[i.val], cycle[j.val])) :
+    ∃ short : List V, IsSimpleCycle E short ∧ short.length < cycle.length :=
+  split_at_chord simple i j nonSuccessor chord
+
+/-- A shortest simple directed cycle has no internal chord, even when it has fewer than four vertices. -/
+theorem shortest_cycle_is_chordless {V : Type u} {E : Edge V → Prop} {cycle : List V}
+    (simple : IsSimpleCycle E cycle)
+    (shortest : ∀ other, IsSimpleCycle E other → cycle.length ≤ other.length)
+    (i j : Fin cycle.length) (_distinct : i ≠ j)
+    (nonSuccessor : j.val ≠ (i.val + 1) % cycle.length) :
+    ¬ E (cycle[i.val], cycle[j.val]) := by
+  intro chord
+  obtain ⟨short, shortSimple, shorter⟩ := split_at_chord simple i j nonSuccessor chord
+  exact (Nat.not_lt_of_ge (shortest short shortSimple)) shorter
+
 end QBD.Ch02
 
 #print axioms QBD.Ch02.isolated_cycle_chordless
-#print axioms QBD.Ch02.isolated_cycle_two_path
 #print axioms QBD.Ch02.reciprocal_chord_threshold
 #print axioms QBD.Ch02.chorded_cycle_asymmetric_irreflexive
+#print axioms QBD.Ch02.chord_splits_simple_cycle
+#print axioms QBD.Ch02.shortest_cycle_is_chordless
 ```
 
 **Verification Summary:**
 
-The machine-checked proofs establish that isolated directed cycles of length at least four are chordless, that every perimeter two-path satisfies candidate-relative unique support, and that reciprocal chord pairs arise exclusively at length four while cycles of length five or more yield asymmetric chord sets. Ambient external edges remain outside this isolated-cycle module. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the structural claims of **Chordlessness of Maximal Cycles** <Ref id="2.4.3" label="§2.4.3" />.
+The machine-checked proofs establish that any chord splits a simple cycle into a strictly shorter cycle, that every shortest cycle in a general graph is chordless, and that isolated cycles of length five or more yield asymmetric perimeter chords. Dynamical proposal weighting remains outside this combinatorial module. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the structural claims of **Chordlessness of Maximal Cycles** <Ref id="2.4.3" label="§2.4.3" />.
 
 ### 2.4.3.3 Commentary: Chordless Cycles {#2.4.3.3}
 
@@ -2184,7 +2463,7 @@ The machine-checked proofs establish that isolated directed cycles of length at 
 
 Chordlessness here is a property of the isolated initial cycle $C_k$. Each vertex has only its perimeter successor, so the only supporting two-path from that vertex follows the next two perimeter edges. The enumeration of return-chord candidates uses this isolation. An additional outgoing edge within the perimeter could supply another two-path and change the candidate list.
 
-The closed perimeter is reminiscent of a Wilson loop, where the trace of gauge transport around a closed lattice path defines a gauge-invariant observable <Cite id="A.112" label="(Wilson, 1974)" />. The stabilizer analogy concerns the idea of specifying constraints on elementary structures. In a quantum stabilizer code, commuting operators define the codespace through their common $+1$ eigenspace <Cite id="A.42" label="(Gottesman, 1997)" />. The graph lemma establishes a claim about perimeter edges and candidate chords. Gauge transport and stabilizer operators would require additional structure.
+The closed perimeter is reminiscent of a Wilson loop, where the trace of gauge transport around a closed lattice path defines a gauge-invariant observable <Cite id="A.126" label="(Wilson, 1974)" />. The stabilizer analogy concerns the idea of specifying constraints on elementary structures. In a quantum stabilizer code, commuting operators define the codespace through their common $+1$ eigenspace <Cite id="A.50" label="(Gottesman, 1997)" />. The graph lemma establishes a claim about perimeter edges and candidate chords. Gauge transport and stabilizer operators would require additional structure.
 
 ---
 
@@ -3024,14 +3303,14 @@ Q.E.D.
 
 ### 2.4.7.1 Type-Theoretic Validation via Lean 4 Core {#2.4.7.1}
 
-:::note[**Lean 4 Encoding of General Cycle Decomposition via Modular Confluence and Reduction Assembly**]
+:::note[**Lean 4 Encoding of General Cycle Decomposition via Confluence and General-Graph Pruning Assembly**]
 :::
 
-Type-theoretic certification of the cycle decomposition, confluence, and four-cycle reciprocity synthesis established in **General Cycle Decomposition** <Ref id="2.4.1" label="§2.4.1" /> proceeds via the following verification strategy:
+Type-theoretic certification of the cycle decomposition, confluence, and general-graph pruning synthesis established in **General Cycle Decomposition** <Ref id="2.4.1" label="§2.4.1" /> proceeds via the following verification strategy:
 
-1.  **Model:** The assembly module imports all five certified Chapter 2 confluence, chordlessness, deletion-reduction, parallel-update, and sequential-diamond modules alongside unguarded four-cycle pruning witnesses.
-2.  **Certified Claims:** The module assembles frozen-snapshot confluence, isolated-cycle chordlessness, deletion termination, parallel benchmark bounds, and sequential commutation in **General Cycle Decomposition** <Ref id="2.4.7" label="§2.4.7" />, and certifies Axiom-1 preservation under chorded pruning alongside unguarded four-cycle reciprocity.
-3.  **Scope Boundary:** Termination and confluence apply under the stated frozen-snapshot, isolated-cycle, and non-interference hypotheses. The four-cycle witness explicitly uses unguarded chords to document retained reciprocity after pruning.
+1.  **Model:** The assembly module imports all five certified Chapter 2 confluence, chordlessness, deletion-reduction, parallel-update, and sequential-diamond modules alongside general finite-graph pruning and unguarded four-cycle witnesses.
+2.  **Certified Claims:** The module assembles frozen-snapshot confluence, shortest-cycle chordlessness, deletion termination, parallel benchmark bounds, sequential commutation, general finite-graph cycle pruning preserving Axiom 1, and explicit unguarded four-cycle reciprocity in **General Cycle Decomposition** <Ref id="2.4.7" label="§2.4.7" />.
+3.  **Scope Boundary:** Termination and pruning are certified for general finite directed graphs alongside the frozen-snapshot and non-interference benchmarks. The four-cycle witness explicitly documents retained reciprocity under unguarded chords.
 
 ```lean
 import QBD.Ch02.L2_4_2_ConstructorConfluence
@@ -3100,17 +3379,41 @@ theorem general_cycle_decomposition {n : Nat} (size : 4 ≤ n)
   exact ⟨j, finish, run, terminal, total, descent, fun large =>
     pruning_preserves_chorded_perimeter_axiom1 large run⟩
 
+/-- Deletion prunes any finite graph to cycles of length at most three and preserves causal links. -/
+theorem general_finite_graph_cycle_pruning {n : Nat} (edges : List (Edge (Fin n)))
+    (distinct : edges.Nodup) :
+    ∃ (j : Nat) (finish : List (Edge (Fin n))), j ≤ edges.length ∧
+      PruneRun j edges finish ∧ longestCycle finish ≤ 3 ∧ finish ⊆ edges ∧
+      (j > 0 → CyclePotentialLess (potential finish) (potential edges)) ∧
+      (DirectedCausalLink (fun a b => (a, b) ∈ edges) →
+        DirectedCausalLink (fun a b => (a, b) ∈ finish)) := by
+  obtain ⟨j, finish, run, budget, terminal⟩ := pruning_terminates edges distinct
+  have subset := prune_subset run
+  refine ⟨j, finish, budget, run, terminal, subset, ?_, ?_⟩
+  · intro positive
+    cases run with
+    | zero => omega
+    | next step _ =>
+      cases step with
+      | remove active long _ =>
+        have lower := length_le_longestCycle active
+        exact Prod.Lex.left _ _ (show longestCycle finish < longestCycle edges by omega)
+  · intro causal a b forward
+    obtain ⟨distinct, noReverse⟩ := causal a b (subset forward)
+    exact ⟨distinct, fun backward => noReverse (subset backward)⟩
+
 end QBD.Ch02
 
 #print axioms QBD.Ch02.general_cycle_decomposition
 #print axioms QBD.Ch02.pruning_preserves_chorded_perimeter_axiom1
 #print axioms QBD.Ch02.unguarded_four_cycle_reciprocity
 #print axioms QBD.Ch02.unguarded_four_cycle_terminal_reciprocity
+#print axioms QBD.Ch02.general_finite_graph_cycle_pruning
 ```
 
 **Verification Summary:**
 
-The machine-checked proofs assemble frozen confluence, isolated chordlessness, strict deletion descent, parallel benchmark termination, and sequential commutation while certifying Axiom-1 preservation under pruning and explicit unguarded four-cycle reciprocity. Unrestricted concurrent merges on general ambient graphs remain outside the benchmark hypotheses. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the assembled claims of **General Cycle Decomposition** <Ref id="2.4.7" label="§2.4.7" />.
+The machine-checked proofs assemble frozen confluence, shortest-cycle chordlessness, strict deletion descent, general finite-graph cycle pruning preserving Axiom 1, parallel benchmark termination, sequential commutation, and unguarded four-cycle reciprocity. Unrestricted concurrent merges without reciprocal cancellation remain outside the guarded hypotheses. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the assembled claims of **General Cycle Decomposition** <Ref id="2.4.7" label="§2.4.7" />.
 
 ---
 
@@ -6535,7 +6838,7 @@ The machine-checked proof constructs, for every finite inspection radius, two ti
 :::info[**Local Information and Ambient Distance**]
 :::
 
-A bounded observation can see the same induced neighborhood in an open directed path and in a distant closed perimeter. The indistinguishability argument depends on placing the differing edge outside the observation radius. It identifies a limitation of the information delivered by that local observation, independent of any probability assigned to the two input graphs. This use of rooted neighborhoods follows the locality perspective of distributed graph algorithms <Cite id="A.66" label="(Linial, 1992)" />.
+A bounded observation can see the same induced neighborhood in an open directed path and in a distant closed perimeter. The indistinguishability argument depends on placing the differing edge outside the observation radius. It identifies a limitation of the information delivered by that local observation, independent of any probability assigned to the two input graphs. This use of rooted neighborhoods follows the locality perspective of distributed graph algorithms <Cite id="A.77" label="(Linial, 1992)" />.
 
 For a repair algorithm, the distance that matters is measured in the ambient graph. A perimeter can have no chords among its own vertices and still have short routes through vertices outside it. Establishing a coordination cost from the perimeter length therefore requires a premise about the routes available to the algorithm. The conditional repair example uses the ambient distance directly. The two finite examples separate the local view from the global closure.
 
@@ -6763,7 +7066,7 @@ theorem comparison_prefix_probability (mass : Nat → Rat) (p : Rat) (pNonneg : 
     rw [Rat.pow_succ, Rat.mul_comm]
     exact Rat.le_trans (conditional k) (Rat.mul_le_mul_of_nonneg_left ih pNonneg)
 
-private theorem rational_sum_mono {f g : Nat → Rat} {terms : Nat}
+theorem rational_sum_mono {f g : Nat → Rat} {terms : Nat}
     (bound : ∀ j, j < terms → f j ≤ g j) : rationalPrefixSum f terms ≤ rationalPrefixSum g terms := by
   induction terms with
   | zero => exact Rat.le_refl
@@ -6773,7 +7076,7 @@ private theorem rational_sum_mono {f g : Nat → Rat} {terms : Nat}
     change rationalPrefixSum f terms + f terms ≤ rationalPrefixSum g terms + g terms
     grind
 
-private theorem rational_sum_mul (c : Rat) (f : Nat → Rat) (terms : Nat) :
+theorem rational_sum_mul (c : Rat) (f : Nat → Rat) (terms : Nat) :
     rationalPrefixSum (fun j => c * f j) terms = c * rationalPrefixSum f terms := by
   induction terms with
   | zero => simp [rationalPrefixSum]
@@ -6807,7 +7110,7 @@ theorem finite_geometric_tail (q : Rat) (nonnegative : 0 ≤ q) (belowOne : q < 
   rw [Rat.div_mul_cancel nonzero, Rat.mul_comm _ (1 - q)]
   grind
 
-private theorem list_mass_le (weights : List Rat) (bound : Rat)
+theorem list_mass_le (weights : List Rat) (bound : Rat)
     (each : ∀ w ∈ weights, w ≤ bound) : weights.sum ≤ (weights.length : Rat) * bound := by
   induction weights with
   | nil => simp
@@ -6919,14 +7222,14 @@ The machine-checked proofs establish the degree-three catalog counts, prefix pro
 
 ### 2.7.4.3 Type-Theoretic Validation via Lean 4 and Mathlib {#2.7.4.3}
 
-:::note[**Lean 4 Encoding of Bounded Reverse-Witness Misses via Measure Union Bounds and Asymptotics**]
+:::note[**Lean 4 Encoding of Bounded Reverse-Witness Misses via Prefix Chains and Support Measure Bounds**]
 :::
 
-Type-theoretic certification of the measure-theoretic union bound and asymptotic cutoff convergence established in **Bounded Reverse-Witness Misses** <Ref id="2.7.4" label="§2.7.4" /> proceeds via the following verification strategy:
+Type-theoretic certification of the prefix-chain measure bound, support-derived reverse-witness probability bound, and asymptotic cutoff convergence established in **Bounded Reverse-Witness Misses** <Ref id="2.7.4" label="§2.7.4" /> proceeds via the following verification strategy:
 
-1.  **Model:** Measure-theoretic probability spaces, finite indexed families of miss events, degree-three path catalogs, and real-valued exponential tail bounds represent probabilistic reverse-witness screening and its large-graph limit.
-2.  **Certified Claims:** The module certifies the finite measure-theoretic union bound, the one-tick reverse-witness miss probability bound derived from catalog coverage and per-path probability hypotheses, and asymptotic convergence of the miss bound to zero at cutoff $\lfloor \log_2 N \rfloor + 3$ for $0 < p < 1/4$ in **Bounded Reverse-Witness Misses** <Ref id="2.7.4.1" label="§2.7.4.1" />.
-3.  **Scope Boundary:** Catalog coverage of the miss event and per-path conditional probability bounds are supplied as explicit measure-theoretic hypotheses. Multi-tick history-filtration measurability remains outside this one-tick asymptotic certificate.
+1.  **Model:** Measure-theoretic probability spaces, nested prefix event chains with conditional step bounds, degree-three graph supports, finite indexed miss-event families, and real exponential tail bounds represent probabilistic reverse-witness screening.
+2.  **Certified Claims:** The module certifies the finite measure-theoretic union bound, the inductive prefix-chain measure bound, the one-tick reverse-witness miss probability bound derived directly from a degree-three support and conditional prefix controls, and asymptotic convergence of the miss bound to zero at cutoff $\lfloor \log_2 N \rfloor + 3$ for $0 < p < 1/4$ in **Bounded Reverse-Witness Misses** <Ref id="2.7.4.1" label="§2.7.4.1" />.
+3.  **Scope Boundary:** Catalog coverage of the miss event and conditional prefix step bounds are supplied as explicit measure-theoretic hypotheses on the degree-three support. Multi-tick history-filtration measurability remains outside this one-tick asymptotic certificate.
 
 ```lean
 import QBD.Ch02.L2_7_4_BoundedReverseWitnessMisses
@@ -7026,16 +7329,89 @@ theorem reverse_witness_miss_bound_tendsto {p : ℝ} (p₀ : 0 ≤ p) (p₁ : p 
           show (2 * q) ^ N.log2 = 2 ^ N.log2 * q ^ N.log2 from mul_pow _ _ _]
         ring
 
+/-- Each additional prefix constraint multiplies the probability bound by at most `p`. -/
+theorem prefix_chain_measure_bound {Ω : Type*} [MeasurableSpace Ω]
+    (μ : Measure Ω) [IsProbabilityMeasure μ] {p : ℝ} (p₀ : 0 ≤ p)
+    (chain : ℕ → Set Ω) (m : ℕ)
+    (contracts : ∀ k < m, μ.real (chain (k + 1)) ≤ p * μ.real (chain k)) :
+    μ.real (chain m) ≤ p ^ m := by
+  induction m with
+  | zero => simp [measureReal_le_one]
+  | succ m ih =>
+    calc
+      _ ≤ p * μ.real (chain m) := contracts m (Nat.lt_succ_self m)
+      _ ≤ p * p ^ m := mul_le_mul_of_nonneg_left
+        (ih fun k hk => contracts k (Nat.lt_succ_of_lt hk)) p₀
+      _ = _ := (pow_succ' p m).symm
+
+/-- The candidate-site and route budgets follow from degree three, and route mass follows
+from prefix contraction. -/
+theorem reverse_witness_measure_bound_from_support {Ω : Type*} [MeasurableSpace Ω]
+    (μ : Measure Ω) [IsProbabilityMeasure μ] {N : ℕ} {neighbors : Fin N → List (Fin N)}
+    (support : QBD.Ch02.DegreeThreeSupport neighbors) {p : ℝ}
+    (p₀ : 0 ≤ p) (p₁ : p < 1 / 4) (terms : ℕ) :
+    let sites := QBD.Ch02.candidateSiteCatalog neighbors
+    let depth := fun j : Fin terms => QBD.Ch02.reverseWitnessCutoff N + j.val
+    let routes := fun (s : Fin N × Fin N × Fin N) j =>
+      QBD.Ch02.reverseRouteCatalog neighbors s.1 (depth j)
+    ∀ (routeEvent : ∀ s ∈ sites, ∀ j, ∀ r ∈ routes s j, Set Ω)
+      (chain : ∀ s ∈ sites, ∀ j, ∀ r ∈ routes s j, ℕ → Set Ω),
+      (∀ s hs j r hr, routeEvent s hs j r hr = chain s hs j r hr (depth j)) →
+      (∀ s hs j r hr k, chain s hs j r hr (k + 1) ⊆ chain s hs j r hr k) →
+      (∀ s hs j r hr k, k < depth j →
+        μ.real (chain s hs j r hr (k + 1)) ≤ p * μ.real (chain s hs j r hr k)) →
+      ∀ {miss : Set Ω},
+        miss ⊆ ⋃ s, ⋃ hs : s ∈ sites, ⋃ j, ⋃ r, ⋃ hr : r ∈ routes s j, routeEvent s hs j r hr →
+        μ.real miss ≤ realReverseWitnessMissBound N p := by
+  intro sites depth routes routeEvent chain terminal _ contracts miss cover
+  obtain ⟨siteBound, routeBound⟩ := QBD.Ch02.degree_three_catalog_bounds support
+  let count := fun (s : Fin sites.length) j => (routes sites[s.val] j).length
+  let paths := fun (s : Fin sites.length) j (i : ℕ) =>
+    if hi : i < count s j then
+      routeEvent sites[s.val] (List.getElem_mem s.isLt) j (routes sites[s.val] j)[i]
+        (List.getElem_mem hi)
+    else ∅
+  apply reverse_witness_measure_bound μ N sites.length terms p₀ p₁ paths count siteBound
+  · intro s j
+    change (routes sites[s.val] j).length ≤ 3 * 2 ^ depth j
+    have positive : 0 < depth j := by
+      simp [depth, QBD.Ch02.reverseWitnessCutoff]
+    cases h : depth j with
+    | zero => omega
+    | succ k =>
+      rw [show routes sites[s.val] j =
+        QBD.Ch02.reverseRouteCatalog neighbors sites[s.val].1 (k + 1) by simp [routes, h]]
+      exact (routeBound _ k).trans (Nat.mul_le_mul_left 3 (Nat.pow_le_pow_right (by decide) (by omega)))
+  · intro s j i
+    dsimp only [paths]
+    split
+    · rw [terminal]
+      exact prefix_chain_measure_bound μ p₀ _ _ (contracts _ _ _ _ _)
+    · simp only [measureReal_empty]
+      positivity
+  · intro x hx
+    have covered := cover hx
+    simp only [Set.mem_iUnion] at covered
+    obtain ⟨s, hs, j, r, hr, member⟩ := covered
+    obtain ⟨si, hsi, rfl⟩ := List.getElem_of_mem hs
+    obtain ⟨ri, hri, rfl⟩ := List.getElem_of_mem hr
+    refine Set.mem_iUnion.mpr ⟨⟨si, hsi⟩, Set.mem_iUnion.mpr ⟨j, ?_⟩⟩
+    refine Set.mem_iUnion.mpr ⟨ri, Set.mem_iUnion.mpr ⟨Finset.mem_range.mpr hri, ?_⟩⟩
+    have inRange : ri < count ⟨si, hsi⟩ j := hri
+    simpa only [paths, dite_eq_left inRange] using member
+
 end QBDMathlib.Ch02
 
 #print axioms QBDMathlib.Ch02.finite_measure_union_bound
 #print axioms QBDMathlib.Ch02.reverse_witness_measure_bound
 #print axioms QBDMathlib.Ch02.reverse_witness_miss_bound_tendsto
+#print axioms QBDMathlib.Ch02.prefix_chain_measure_bound
+#print axioms QBDMathlib.Ch02.reverse_witness_measure_bound_from_support
 ```
 
 **Verification Summary:**
 
-The machine-checked proofs establish the finite measure-theoretic union bound, the one-tick reverse-witness miss probability bound from explicit catalog-coverage and per-path probability hypotheses, and asymptotic convergence to zero at cutoff $\lfloor \log_2 N \rfloor + 3$ for $0 < p < 1/4$. Multi-tick history-filtration measurability remains outside this one-tick asymptotic formalization. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying the measure-theoretic and asymptotic claims of **Bounded Reverse-Witness Misses** <Ref id="2.7.4" label="§2.7.4" />.
+The machine-checked proofs establish the finite measure-theoretic union bound, inductive prefix-chain probability decay, the one-tick reverse-witness miss bound derived directly from a degree-three support, and asymptotic convergence to zero at cutoff $\lfloor \log_2 N \rfloor + 3$ for $0 < p < 1/4$. Multi-tick filtration measurability remains outside this one-tick asymptotic formalization. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying the measure-theoretic and asymptotic claims of **Bounded Reverse-Witness Misses** <Ref id="2.7.4" label="§2.7.4" />.
 
 ### 2.7.4.4 Commentary: Cost of Certainty {#2.7.4.4}
 
@@ -8273,7 +8649,7 @@ The final target diagonal set is empty. The batch fails the pre-deletion check a
 :::tip[**Calculation of Coordination and Memory Reset Costs in a Specified Repair Model**]
 :::
 
-Let $D_G(C)=\max_{u,v\in V(C)}d_G(u,v)$ denote the diameter of the vertices of a perimeter $C$, measured in the ambient undirected support. Suppose a repair must transmit a message between vertices $u_*,v_*\in V(C)$ attaining this distance, at a cost of at least $\epsilon_{\mathrm{hop}}>0$ per hop. Suppose also that repair requires a cyclic isothermal reset of at least $b$ independent, unbiased bits whose values are unavailable in retained side information. The Landauer work cost is at least $k_BT_{\mathrm{bath}}\log 2$ per such bit <Cite id="A.15" label="(Bennett, 1982)" /> <Cite id="A.61" label="(Landauer, 1961)" />.
+Let $D_G(C)=\max_{u,v\in V(C)}d_G(u,v)$ denote the diameter of the vertices of a perimeter $C$, measured in the ambient undirected support. Suppose a repair must transmit a message between vertices $u_*,v_*\in V(C)$ attaining this distance, at a cost of at least $\epsilon_{\mathrm{hop}}>0$ per hop. Suppose also that repair requires a cyclic isothermal reset of at least $b$ independent, unbiased bits whose values are unavailable in retained side information. The Landauer work cost is at least $k_BT_{\mathrm{bath}}\log 2$ per such bit <Cite id="A.18" label="(Bennett, 1982)" /> <Cite id="A.72" label="(Landauer, 1961)" />.
 
 Let $n_{\mathrm{hop}}$ denote the number of hops in the required route and $n_{\mathrm{bit}}$ the number of such bits reset. The distance and reset premises yield $n_{\mathrm{hop}}\ge d_G(u_*,v_*)=D_G(C)$ and $n_{\mathrm{bit}}\ge b$. With additive costs,
 
@@ -8545,7 +8921,7 @@ But a set of rules is not a universe: laws require a jurisdiction. Possessing th
 \newpage
 # References
 
-### 6. **Ambjørn, J., Jurkiewicz, J., & Loll, R. (2005).** {#A.6}
+### 7. **Ambjørn, J., Jurkiewicz, J., & Loll, R. (2005).** {#A.7}
 **"Reconstructing the Universe"**
     * **Link:** [https://arxiv.org/abs/hep-th/0505154](https://arxiv.org/abs/hep-th/0505154)
 
@@ -8558,7 +8934,7 @@ This seminal work in discrete quantum gravity provides vital conceptual backing 
 
 ---
 
-### 15. **Bennett, C. H. (1982).** {#A.15}
+### 18. **Bennett, C. H. (1982).** {#A.18}
 **"The thermodynamics of computation: a review"**
     * **Link:** [https://link.springer.com/article/10.1007/BF02084158](https://link.springer.com/article/10.1007/BF02084158)
 
@@ -8571,7 +8947,7 @@ Bennett's insights are foundational for the dynamical rewrite rules formulated i
 
 ---
 
-### 17. **Bollobás, B. (2001).** {#A.17}
+### 20. **Bollobás, B. (2001).** {#A.20}
 **"Random Graphs (2nd ed.)"**
     * **Link:** [https://doi.org/10.1017/CBO9780511814068](https://doi.org/10.1017/CBO9780511814068)
 
@@ -8584,7 +8960,7 @@ This reference is integral to the random graph audits conducted in Chapter 5. To
 
 ---
 
-### 18. **Bombelli, L., Lee, J., Meyer, D., & Sorkin, R. D. (1987).** {#A.18}
+### 21. **Bombelli, L., Lee, J., Meyer, D., & Sorkin, R. D. (1987).** {#A.21}
 **"Space-time as a causal set"**
     * **Link:** [https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.59.521](https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.59.521)
 
@@ -8597,7 +8973,7 @@ This classic paper is the conceptual precursor to the Causal Graph substrate def
 
 ---
 
-### 31. **Ehrig, H., Ehrig, K., Prange, U., & Taentzer, G. (2006).** {#A.31}
+### 36. **Ehrig, H., Ehrig, K., Prange, U., & Taentzer, G. (2006).** {#A.36}
 **"Fundamentals of Algebraic Graph Transformation"**
 - *Monographs in Theoretical Computer Science. An EATCS Series, Springer*
     * **Link:** [https://doi.org/10.1007/3-540-31188-2](https://doi.org/10.1007/3-540-31188-2)
@@ -8611,7 +8987,7 @@ The double-pushout framework and graph confluence theorems are used in Chapter 2
 
 ---
 
-### 34. **Erdős, P., & Rényi, A. (1960).** {#A.34}
+### 39. **Erdős, P., & Rényi, A. (1960).** {#A.39}
 **"On the evolution of random graphs"**
     * **Link:** [https://users.renyi.hu/~p_erdos/1960-10.pdf](https://users.renyi.hu/~p_erdos/1960-10.pdf)
 
@@ -8624,7 +9000,7 @@ This seminal work is the foundation for the geometrogenesis proofs in Chapter 11
 
 ---
 
-### 42. **Gottesman, D. (1997).** {#A.42}
+### 50. **Gottesman, D. (1997).** {#A.50}
 **"Stabilizer Codes and Quantum Error Correction"**
     * **Link:** [https://arxiv.org/abs/quant-ph/9705052](https://arxiv.org/abs/quant-ph/9705052)
 
@@ -8637,7 +9013,7 @@ The stabilizer formalism is the leading tool used to protect the topological gra
 
 ---
 
-### 61. **Landauer, R. (1961).** {#A.61}
+### 72. **Landauer, R. (1961).** {#A.72}
 **"Irreversibility and heat generation in the computing process"**
 - *IBM Journal of Research and Development, 5(3), 183–191.*
     * **Link:** [https://doi.org/10.1147/rd.53.0183](https://doi.org/10.1147/rd.53.0183)
@@ -8651,7 +9027,7 @@ Chapter 2 uses the reset bound for unbiased bits in a conditional rollback-cost 
 
 ---
 
-### 66. **Linial, N. (1992).** {#A.66}
+### 77. **Linial, N. (1992).** {#A.77}
 **"Locality in distributed graph algorithms"**
 - *SIAM Journal on Computing, 21(1), 193–201.*
     * **Link:** [https://doi.org/10.1137/0221015](https://doi.org/10.1137/0221015)
@@ -8665,7 +9041,7 @@ This provides context for the fixed-radius observation model in Chapter 2. The o
 
 ---
 
-### 98. **Sorkin, R. D. (2005).** {#A.98}
+### 112. **Sorkin, R. D. (2005).** {#A.112}
 **"Causal sets: Discrete gravity"**
 - *In Lectures on Quantum Gravity (pp. 305-327). Springer*
     * **Link:** [https://arxiv.org/abs/gr-qc/0309009](https://arxiv.org/abs/gr-qc/0309009)
@@ -8679,7 +9055,7 @@ Sorkin's causal set model is a core physical pillar for the discrete causal subs
 
 ---
 
-### 112. **Wilson, K. G. (1974).** {#A.112}
+### 126. **Wilson, K. G. (1974).** {#A.126}
 **"Confinement of quarks"**
 - *Physical Review D, 10(8), 2445–2459.*
     * **Link:** [https://doi.org/10.1103/PhysRevD.10.2445](https://doi.org/10.1103/PhysRevD.10.2445)
@@ -8693,7 +9069,7 @@ Chapter 2 draws an analogy between a closed graph perimeter and the closed path 
 
 ---
 
-### 118. **Wootters, W. K., & Zurek, W. H. (1982).** {#A.118}
+### 132. **Wootters, W. K., & Zurek, W. H. (1982).** {#A.132}
 **"A single quantum cannot be cloned"**
 - *Nature, 299, 802–803.*
     * **Link:** [https://doi.org/10.1038/299802a0](https://doi.org/10.1038/299802a0)

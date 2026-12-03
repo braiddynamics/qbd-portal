@@ -1,1 +1,18 @@
+Axiom audit
+
 'QBD.Ch03.zero_variance_implies_constant' depends on axioms: [propext, Quot.sound]
+'QBD.Ch03.constant_implies_zero_variance' depends on axioms: [propext, Quot.sound]
+'QBD.Ch03.zero_variance_iff_constant' depends on axioms: [propext, Quot.sound]
+'QBD.Ch03.vacuum_internal_degree_regularity_iff' depends on axioms: [propext, Quot.sound]
+
+New theorem signatures
+
+QBD.Ch03.constant_implies_zero_variance.{u} {α : Type u} (J : List α) (k : α → Nat)
+  (constant : ∀ (v : α), v ∈ J → ∀ (w : α), w ∈ J → k v = k w) : QBD.Ch03.clearedVariance J k = 0
+QBD.Ch03.zero_variance_iff_constant.{u} {α : Type u} (J : List α) (k : α → Nat) (nonempty : 0 < J.length) :
+  QBD.Ch03.clearedVariance J k = 0 ↔ ∀ (v : α), v ∈ J → ∀ (w : α), w ∈ J → k v = k w
+QBD.Ch03.vacuum_internal_degree_regularity_iff {N : Nat} (G : QBD.Ch03.VacuumTopology N) :
+  have internal := List.filter (fun v => decide (0 < QBD.d_out G.E v)) (List.finRange N);
+  0 < internal.length →
+    (QBD.Ch03.clearedVariance internal (QBD.d_out G.E) = 0 ↔
+      ∀ (v : Fin N), v ∈ internal → ∀ (w : Fin N), w ∈ internal → QBD.d_out G.E v = QBD.d_out G.E w)

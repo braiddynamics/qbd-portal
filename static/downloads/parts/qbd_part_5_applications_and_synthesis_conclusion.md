@@ -18,10 +18,10 @@ Quantum Braid Dynamics resolves this isolation by establishing that its pre-geom
 
 :::tip[Preconditions and Goals]
 * Map discrete causal graph rewrites to driven-dissipative Rydberg atom array facilitation dynamics.
-* Prove that multi-qubit stabilizer syndrome extraction reproduces the pre-geometric fault-tolerance threshold $p_{\text{th}} \approx 0.104$.
+* Prove that multi-qubit stabilizer syndrome extraction reproduces the pre-geometric fault-tolerance threshold.
 * Establish the holographic phase jitter bound and demonstrate code-distance suppression of low-frequency noise.
 * Derive the spontaneous decoherence rate for macroscopic spatial superpositions from discrete lapse latency.
-* Formulate the empirical protocol verifying the non-perturbative transition from discrete graph kinematics to continuous Lorentzian geometry.
+* Formulate the empirical protocol verifying the transition from discrete graph kinematics to Lorentzian geometry.
 :::
 
 ---
@@ -2114,8 +2114,8 @@ By grounding non-Abelian gauge dynamics in discrete graph topology, this chapter
 
 :::tip[Preconditions and Goals]
 * Construct the non-perturbative gauge Hilbert space and prove vacuum state isolation via projective group averaging.
-* Derive the strictly positive Yang-Mills mass gap from knot-theoretic trefoil crossing minimality on trivalent networks.
-* Establish causal poset renormalization decimation and asymptotic scale transmutation under non-Abelian anti-screening.
+* Derive the strictly positive Yang-Mills mass gap from trefoil crossing minimality on trivalent networks.
+* Establish causal poset renormalization decimation and asymptotic scale transmutation under anti-screening.
 * Prove topological color confinement and dynamical ribbon bisection string breaking at the meson crossover scale.
 * Formulate Osterwalder-Schrader continuum reconstruction and evaluate the four-tier epistemic verification matrix.
 :::

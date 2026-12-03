@@ -123,11 +123,6 @@ def LocalReducibility [DecidableEq V] {I : Type}
     (H.edges.length < G.edges.length ∨ cycleCount H < cycleCount G) ∧
     invariant H = invariant G ∧ vacuum H
 
-/-- §6.4.1. The minimum cost of an admitted topology-changing path, when attained. -/
-def IsUnwindingCost {Path : Type} (admitted : Path → Prop) (cost : Path → Nat)
-    (minimum : Nat) : Prop :=
-  (∃ p, admitted p ∧ cost p = minimum) ∧ ∀ p, admitted p → minimum ≤ cost p
-
 /-- §6.4.1. A linear lower bound on admitted unwinding costs above the horizon. -/
 def LinearBarrier {Path : Type} (admitted : Path → Prop) (cost : Path → Nat)
     (scale complexity horizon : Nat) : Prop :=

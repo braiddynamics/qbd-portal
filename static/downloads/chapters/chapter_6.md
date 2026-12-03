@@ -98,7 +98,7 @@ def LocalReducibility [DecidableEq V] {I : Type}
 :::info[**Structural Instability of Trivial Knots driven by Vacuum Fluctuations**]
 :::
 
-The formal definition of local reducibility establishes a direct correspondence between topological triviality and thermodynamic instability. In the context of the Causal Graph, a structure lacking a fundamental topological lock, such as a non-trivial knot invariant, presents no barrier to the vacuum's inherent drive toward simplification. This vulnerability is akin to the decay of unstable states in quantum systems, where the absence of a selection rule (conservation law) permits rapid transition to a lower energy configuration. The ambient thermal noise, manifested as the stochastic application of the rewrite rule $\mathcal{R}$, continuously explores the local phase space of the graph, similar to the thermal agitation modeled in <Cite id="A.106" label="(van Kampen, 1992)" /> for chemical reactions.
+The formal definition of local reducibility establishes a direct correspondence between topological triviality and thermodynamic instability. In the context of the Causal Graph, a structure lacking a fundamental topological lock, such as a non-trivial knot invariant, presents no barrier to the vacuum's inherent drive toward simplification. This vulnerability is akin to the decay of unstable states in quantum systems, where the absence of a selection rule (conservation law) permits rapid transition to a lower energy configuration. The ambient thermal noise, manifested as the stochastic application of the rewrite rule $\mathcal{R}$, continuously explores the local phase space of the graph, similar to the thermal agitation modeled in <Cite id="A.120" label="(van Kampen, 1992)" /> for chemical reactions.
 
 If a subgraph admits a sequence of local operations that reduces its complexity without requiring a coordinated global rearrangement, the system inevitably traverses this path due to the overwhelming statistical weight of the vacuum state. One may conceptualize this vulnerability through the mechanics of a "slip-knot." While a slip-knot may momentarily appear complex and localized, it lacks the essential entanglement required to resist deformation. A series of uncoordinated local perturbations, analogous to the random fluctuations of the rewrite rule, suffices to unravel the structure completely. The condition of reducibility implies that the transformation from the excited state to the vacuum state proceeds monotonically downward in the complexity landscape. No energy barrier or "activation energy" exists to halt the dissolution. Consequently, any topological fluctuation that fails to achieve a prime, irreducible configuration functions merely as a transient resonance; the vacuum "digests" these trivial excitations, returning the local geometry to the sparse equilibrium of the background. Persistence, therefore, demands an architecture that local operations cannot dismantle.
 
@@ -1221,7 +1221,7 @@ The machine-checked proof bounds the cumulative acceptance product of any prescr
 :::info[**Preservation of global structure via protected local dynamics**]
 :::
 
-Sector separation is exact for the protected family (**Topological Barrier** <Ref id="6.1.5" label="§6.1.5" />). The relevant invariant is a global property of a closed embedded knot or link. For example, two disjoint closed components preserve their Gauss linking number throughout an intersection-free deformation. A diagrammatic writhe is sensitive to a Type I move, so a writhe-based argument needs a specified framing or a restricted move family that preserves the chosen quantity. This use of global observables accords with the treatment of knot invariants in <Cite id="A.114" label="(Witten, 1989)" />.
+Sector separation is exact for the protected family (**Topological Barrier** <Ref id="6.1.5" label="§6.1.5" />). The relevant invariant is a global property of a closed embedded knot or link. For example, two disjoint closed components preserve their Gauss linking number throughout an intersection-free deformation. A diagrammatic writhe is sensitive to a Type I move, so a writhe-based argument needs a specified framing or a restricted move family that preserves the chosen quantity. This use of global observables accords with the treatment of knot invariants in <Cite id="A.128" label="(Witten, 1989)" />.
 
 A topology-changing graph path requires a separate admission argument. The exact edge balance applies to a supplied legal sequence (**Reducibility of Trivial Topologies** <Ref id="6.1.3" label="§6.1.3" />). The path bound here also starts from a supplied sequence and quantifies the probability of its prescribed steps. Turning it into a decay-rate estimate would require control of the number and weights of competing paths, as well as a microscopic estimate of the accumulated cost for each.
 
@@ -1279,14 +1279,14 @@ Q.E.D.
 
 ### 6.1.6.1 Type-Theoretic Validation via Lean 4 and Mathlib {#6.1.6.1}
 
-:::note[**Lean 4 Encoding of Particle Necessity via Invariant Obstruction and Drift Synthesis**]
+:::note[**Lean 4 Encoding of Particle Necessity via Tripartite Local Irreducibility and Drift Synthesis**]
 :::
 
-Type-theoretic certification of the formal assembly synthesizing local reducibility, super-equilibrium drift, and topological obstruction in **Particle Necessity** <Ref id="6.1.2" label="§6.1.2" /> proceeds via the following verification strategy:
+Type-theoretic certification of the formal assembly synthesizing local reducibility, super-equilibrium drift, topological obstruction, and tripartite local irreducibility in **Particle Necessity** <Ref id="6.1.2" label="§6.1.2" /> proceeds via the following verification strategy:
 
-1.  **Model:** The assembly module imports the certified Chapter 6 reducibility, catalyzed-instability, and topological-barrier modules to connect trivial-sector reduction with non-trivial tripartite obstruction and negative super-equilibrium drift.
-2.  **Certified Claims:** The module certifies that any configuration resistant to horizon-supported local reduction on a certified trivial-reduction sector must carry a non-zero invariant, and establishes the combined tripartite necessity theorem pairing negative super-equilibrium current with writhe, endpoint, and pair-crossing obstructions in **Particle Necessity** <Ref id="6.1.6" label="§6.1.6" />.
-3.  **Scope Boundary:** The formal certificate requires a certified reduction witness for zero-invariant states and a supplied graph-to-braid realization. Identifying protected graph defects with physical Standard Model fermions remains an interpretive postulate outside this assembly.
+1.  **Model:** The assembly module imports the certified Chapter 6 reducibility, catalyzed-instability, and topological-barrier modules to connect trivial-sector reduction with non-trivial tripartite local irreducibility and negative super-equilibrium drift.
+2.  **Certified Claims:** The module certifies that any configuration resistant to horizon-supported local reduction on a certified trivial-reduction sector must carry a non-zero invariant, pairs negative super-equilibrium current with writhe, endpoint, and pair-crossing obstructions, and proves tripartite local irreducibility directly in **Particle Necessity** <Ref id="6.1.6" label="§6.1.6" />.
+3.  **Scope Boundary:** The formal certificate requires a certified reduction witness for zero-invariant states and a supplied graph-to-braid realization. Identifying protected graph defects with physical Standard Model fermions remains an interpretive postulate outside this formal assembly.
 
 ```lean
 import QBD.Ch06.L6_1_3_ReducibilityOfTrivialTopologies
@@ -1335,15 +1335,50 @@ theorem tripartite_particle_necessity {V : Type} [DecidableEq V] {G H : TaskGrap
   obtain ⟨hw, he, hp⟩ := tripartite_vacuum_obstruction diagram sourceDiagram vacuum word
   exact ⟨hw, he, hp, catalyzed_instability source rootNonneg above balance⟩
 
+/-- A braid-preserving horizon cannot take either reference diagram to vacuum.
+The reference current is negative at every density above a nonnegative balance root. -/
+theorem tripartite_local_irreducibility {V : Type} [DecidableEq V]
+    (diagram : TaskGraph V → BraidWord 3) (G : TaskGraph V)
+    (sourceDiagram : diagram G = [s1, s2] ∨
+      diagram G = [s1, s2, s1.inverse, s2.inverse])
+    (horizon : ∀ {A B : TaskGraph V}, Task A B → Prop)
+    (preservesBraid : ∀ {A B : TaskGraph V} (t : Task A B),
+      horizon t → BraidEquiv (diagram A) (diagram B))
+    (vacuum : TaskGraph V → Prop) (vacuumDiagram : ∀ H, vacuum H → diagram H = [])
+    (cycles : TaskGraph V → Nat) :
+    (¬ LocalReducibility horizon (fun A => (⟨diagram A, fun _ => 0⟩ : TripartiteBraid).braid)
+      vacuum cycles G) ∧
+    (∀ {drive root density : ℝ}, 0 ≤ drive → 0 ≤ root → root < density →
+      TranscendentalBalance drive frictionCoefficient catalysisCoefficient root →
+      netFlux drive frictionCoefficient catalysisCoefficient density < 0) := by
+  refine ⟨?_, fun source rootNonneg above balance =>
+    catalyzed_instability source rootNonneg above balance⟩
+  intro reduction
+  obtain ⟨H, word, localWord, _, _, target⟩ := reduction
+  have preservesEndpoint {A B : TaskGraph V} (trace : TaskWord A B)
+      (localTrace : trace.Respects horizon) :
+      trace.Respects (fun {A B} _ => endpoint (diagram A) 0 = endpoint (diagram B) 0) := by
+    induction trace with
+    | nil => trivial
+    | cons t _ ih =>
+      exact ⟨endpoint_invariant (preservesBraid t localTrace.1) 0, ih localTrace.2⟩
+  have empty := vacuumDiagram H target
+  rcases sourceDiagram with source | source
+  · exact (tripartite_vacuum_obstruction diagram source empty word).2.1
+      (preservesEndpoint word localWord)
+  · exact (zero_writhe_commutator_vacuum_obstruction diagram source empty word).2
+      (preservesEndpoint word localWord)
+
 end QBDMathlib.Ch06
 
 #print axioms QBDMathlib.Ch06.particle_necessity
 #print axioms QBDMathlib.Ch06.tripartite_particle_necessity
+#print axioms QBDMathlib.Ch06.tripartite_local_irreducibility
 ```
 
 **Verification Summary:**
 
-The machine-checked proofs assemble trivial-sector reduction, super-equilibrium negative drift, and tripartite invariant obstructions to certify that persistence against local reduction requires non-trivial topological invariants. Constructing the graph-to-embedding functor and identifying protected sectors with physical fermions remain outside this formal assembly. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying **Particle Necessity** <Ref id="6.1.6" label="§6.1.6" />.
+The machine-checked proofs assemble trivial-sector reduction, super-equilibrium negative drift, tripartite invariant obstructions, and direct tripartite local irreducibility to certify that persistence against local reduction requires non-trivial topological invariants. Constructing the graph-to-embedding functor and identifying protected sectors with physical fermions remain outside this formal assembly. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying **Particle Necessity** <Ref id="6.1.6" label="§6.1.6" />.
 
 ---
 
@@ -1581,14 +1616,14 @@ Q.E.D.
 
 ### 6.2.3.2 Type-Theoretic Validation via Lean 4 Core {#6.2.3.2}
 
-:::note[**Lean 4 Encoding of Unbraided Cluster Exclusion via Crossing Absence and Deletion**]
+:::note[**Lean 4 Encoding of Unbraided Cluster Exclusion via Crossing Absence and Local Reducibility**]
 :::
 
-Type-theoretic certification of the unbraided cluster reduction established in **Exclusion of Unbraided Clusters (n=0)** <Ref id="6.2.3" label="§6.2.3" /> proceeds via the following verification strategy:
+Type-theoretic certification of the unbraided cluster deletion and direct local reducibility established in **Exclusion of Unbraided Clusters (n=0)** <Ref id="6.2.3" label="§6.2.3" /> proceeds via the following verification strategy:
 
-1.  **Model:** Zero- and one-strand Artin braid words together with finite duplicate-free edge graphs and deletion task words represent unbraided localized clusters.
-2.  **Certified Claims:** The module certifies that braid words on at most one strand contain no crossings and that any non-empty unbraided cluster admits a horizon-supported local reduction to the empty graph via edge deletions in **Exclusion of Unbraided Clusters (n=0)** <Ref id="6.2.3.1" label="§6.2.3.1" />.
-3.  **Scope Boundary:** The certificate verifies crossing absence and deletion-based reduction on trivial-invariant edge configurations. Stochastic decay rates in the ambient vacuum are treated separately in thermodynamic drift modules.
+1.  **Model:** Zero- and one-strand Artin braid words together with finite duplicate-free edge graphs, deletion task words, and the formal local-reducibility predicate represent unbraided localized clusters.
+2.  **Certified Claims:** The module certifies that braid words on at most one strand contain no crossings, proves deletion-based reduction to the empty graph, and establishes direct local reducibility of every non-empty unbraided cluster in **Exclusion of Unbraided Clusters (n=0)** <Ref id="6.2.3.1" label="§6.2.3.1" />.
+3.  **Scope Boundary:** The certificate verifies crossing absence and direct local reducibility on trivial-invariant edge configurations. Stochastic decay rates in the ambient vacuum are treated separately in thermodynamic drift modules.
 
 ```lean
 import QBD.Ch06.L6_1_3_ReducibilityOfTrivialTopologies
@@ -1610,14 +1645,26 @@ theorem unbraided_cluster_reduces {V : Type} [DecidableEq V]
   refine ⟨rfl, .cons (.del e present) (.nil _), rfl, ?_⟩
   exact del_decreases_complexity _ e present
 
+/-- An unbraided cluster reduces to the empty graph by endpoint-local deletions. -/
+theorem unbraided_cluster_locally_reducible {V : Type} [DecidableEq V]
+    (word : BraidWord 0) (G : TaskGraph V) (nonempty : G.edges ≠ [])
+    (dist : V → V → Nat) (self : ∀ v, dist v v = 0) :
+    word = [] ∧ writhe word = 0 ∧
+    LocalReducibility
+      (fun t => t.HorizonSupported dist 0 (fun v => v = t.edge.1 ∨ v = t.edge.2))
+      (fun _ => ()) (· = emptyTaskGraph V) (fun _ => 0) G := by
+  have empty := no_crossings (by decide) word
+  exact ⟨empty, by rw [empty]; rfl, edge_only_locally_reducible G nonempty dist self⟩
+
 end QBD.Ch06
 
 #print axioms QBD.Ch06.unbraided_cluster_reduces
+#print axioms QBD.Ch06.unbraided_cluster_locally_reducible
 ```
 
 **Verification Summary:**
 
-The machine-checked proofs confirm that zero- and one-strand braid words carry no crossings and that every non-empty unbraided edge cluster reduces locally to the empty graph by certified edge deletions. Ambient stochastic evaporation rates remain outside this combinatorial Core certificate. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the exclusion claim of **Exclusion of Unbraided Clusters (n=0)** <Ref id="6.2.3" label="§6.2.3" />.
+The machine-checked proofs confirm that zero- and one-strand braid words carry no crossings and prove direct local reducibility of every non-empty unbraided edge cluster to the empty graph via certified deletions. Ambient stochastic evaporation rates remain outside this combinatorial Core certificate. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the exclusion claims of **Exclusion of Unbraided Clusters (n=0)** <Ref id="6.2.3" label="§6.2.3" />.
 
 ### 6.2.3.3 Commentary: Fate of the Unknotted Cluster {#6.2.3.3}
 
@@ -1805,7 +1852,7 @@ THE DECAY OF A SINGLE RIBBON (Type II Move)
 
 The **Exclusion of Single-Ribbon (n=1)** <Ref id="6.2.4" label="§6.2.4" /> separates the absence of inter-strand braiding from the dynamics of framing. The worked cost model assigns two supporting cycles to the first twist and then charges a linear marginal cost for each further twist. The cost therefore decreases when the count decreases. A Type II move lowers the number of marked crossings by cancelling a pair of opposite signs while leaving their net signed contribution unchanged.
 
-For a single ribbon with residual signed twist, the relaxation channel must include an admitted boundary release or another explicitly registered change of framing. In the graph model, such a path must also pass the elementary task legality checks at every step. The contrast with an inter-strand braid is the absence of a mutual braid obstruction, while fixed-boundary framing can still obstruct the proposed release. The same distinction between local errors and protected braid data motivates the comparison with <Cite id="A.56" label="(Kitaev, 2003)" />.
+For a single ribbon with residual signed twist, the relaxation channel must include an admitted boundary release or another explicitly registered change of framing. In the graph model, such a path must also pass the elementary task legality checks at every step. The contrast with an inter-strand braid is the absence of a mutual braid obstruction, while fixed-boundary framing can still obstruct the proposed release. The same distinction between local errors and protected braid data motivates the comparison with <Cite id="A.67" label="(Kitaev, 2003)" />.
 
 ---
 
@@ -3397,11 +3444,6 @@ The **Linear Barrier** is defined as the minimum computational cost required to 
 
 **Lean 4 (`QBD.Ch06.Defs`):**
 ```lean
-/-- §6.4.1. The minimum cost of an admitted topology-changing path, when attained. -/
-def IsUnwindingCost {Path : Type} (admitted : Path → Prop) (cost : Path → Nat)
-    (minimum : Nat) : Prop :=
-  (∃ p, admitted p ∧ cost p = minimum) ∧ ∀ p, admitted p → minimum ≤ cost p
-
 /-- §6.4.1. A linear lower bound on admitted unwinding costs above the horizon. -/
 def LinearBarrier {Path : Type} (admitted : Path → Prop) (cost : Path → Nat)
     (scale complexity horizon : Nat) : Prop :=
@@ -4325,7 +4367,7 @@ Within Quantum Braid Dynamics, this algebraic mapping is pivotal for formalizing
 
 ---
 
-### 54. **Jones, V. F. R. (1985).** {#A.54}
+### 65. **Jones, V. F. R. (1985).** {#A.65}
 **"A polynomial invariant for knots via a von Neumann algebra"**
     * **Link:** [https://www.ams.org/bull/1985-12-01/S0273-0979-1985-15304-2/](https://www.ams.org/bull/1985-12-01/S0273-0979-1985-15304-2/)
 
@@ -4338,7 +4380,7 @@ The Jones polynomial is the direct topological invariant used to protect the par
 
 ---
 
-### 56. **Kitaev, A. Y. (2003).** {#A.56}
+### 67. **Kitaev, A. Y. (2003).** {#A.67}
 **"Fault-tolerant quantum computation by anyons"**
     * **Link:** [https://arxiv.org/abs/quant-ph/9707021](https://arxiv.org/abs/quant-ph/9707021)
 
@@ -4351,7 +4393,7 @@ Kitaev's toric code is the foremost conceptual model for the stabilizer-protecte
 
 ---
 
-### 106. **van Kampen, N. G. (1992).** {#A.106}
+### 120. **van Kampen, N. G. (1992).** {#A.120}
 **"Stochastic Processes in Physics and Chemistry (2nd ed.)"**
 - *North-Holland*
     * **Link:** [https://books.google.com/books?id=N6II-6HlPxEC](https://books.google.com/books?id=N6II-6HlPxEC)
@@ -4365,7 +4407,7 @@ This textbook is the direct reference for the stochastic master equations formul
 
 ---
 
-### 114. **Witten, E. (1989).** {#A.114}
+### 128. **Witten, E. (1989).** {#A.128}
 **"Quantum Field Theory and the Jones Polynomial"**
     * **Link:** [https://projecteuclid.org/journals/communications-in-mathematical-physics/volume-121/issue-3/Quantum-field-theory-and-the-Jones-polynomial/cmp/1104178138.full](https://projecteuclid.org/journals/communications-in-mathematical-physics/volume-121/issue-3/Quantum-field-theory-and-the-Jones-polynomial/cmp/1104178138.full)
 

@@ -1,2 +1,13 @@
+Axiom audit
+
 'QBD.Ch03.diameter_forces_root_radius' depends on axioms: [propext, Quot.sound]
 'QBD.Ch03.conditional_conflict_diameter_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBD.Ch03.bounded_degree_nonbacktracking_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+New theorem signatures
+
+QBD.Ch03.bounded_degree_nonbacktracking_count {N : Nat} {neighbors : Fin N → List (Fin N)} {degree : Nat}
+  (bounded : ∀ (v : Fin N), (neighbors v).length ≤ degree)
+  (reciprocal : ∀ {u v : Fin N}, v ∈ neighbors u → u ∈ neighbors v) (root : Fin N) {steps : Nat}
+  (positive : 1 ≤ steps) :
+  (QBD.Ch03.nonBacktrackingWalks neighbors root steps).length ≤ degree * (degree - 1) ^ (steps - 1)

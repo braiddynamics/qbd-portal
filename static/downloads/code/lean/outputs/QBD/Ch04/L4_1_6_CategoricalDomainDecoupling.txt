@@ -1,3 +1,5 @@
-'QBD.Ch04.spatial_subgraph_of_cumulative_history' depends on axioms: [propext]
 'QBD.Ch04.deletion_preserves_cumulative_history' depends on axioms: [propext]
 'QBD.Ch04.lift_active_to_history' does not depend on any axioms
+'QBD.Ch04.evolveSubstrate_preserves_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBD.Ch04.evolveSubstrate_active_in_history' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBD.Ch04.evolveSubstrate_deletion_retains_history' depends on axioms: [propext, Classical.choice, Quot.sound]

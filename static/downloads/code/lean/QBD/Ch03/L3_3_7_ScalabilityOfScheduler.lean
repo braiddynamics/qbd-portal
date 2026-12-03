@@ -34,8 +34,58 @@ theorem scheduler_prefix_sum_bound (p : Rat) (positive : 0 ≤ p) (subcritical :
   rw [Ch02.rational_sum_mul] at counted
   exact Rat.le_trans counted weighted
 
+/-- Round occupancies of a unit-operation schedule on `P` processors. -/
+structure GreedySchedule (P : Nat) where
+  rounds : List Nat
+  bounded : ∀ r ∈ rounds, r ≤ P
+
+def GreedySchedule.totalWork {P : Nat} (sched : GreedySchedule P) : Nat := sched.rounds.sum
+
+def GreedySchedule.fullRounds {P : Nat} (sched : GreedySchedule P) : Nat :=
+  (sched.rounds.filter (· == P)).length
+
+def GreedySchedule.shortRounds {P : Nat} (sched : GreedySchedule P) : Nat :=
+  (sched.rounds.filter (fun r => decide (r < P))).length
+
+theorem greedy_schedule_work_bound {P : Nat} (sched : GreedySchedule P) :
+    P * sched.fullRounds ≤ sched.totalWork := by
+  unfold GreedySchedule.fullRounds GreedySchedule.totalWork
+  generalize sched.rounds = rounds
+  induction rounds with
+  | nil => simp
+  | cons r rs ih =>
+    by_cases full : r = P
+    · subst r
+      simp [Nat.mul_add]
+      omega
+    · simpa [full] using Nat.le_trans ih (Nat.le_add_left rs.sum r)
+
+theorem greedy_schedule_round_partition {P : Nat} (sched : GreedySchedule P) :
+    sched.rounds.length = sched.fullRounds + sched.shortRounds := by
+  unfold GreedySchedule.fullRounds GreedySchedule.shortRounds
+  have partition (rs : List Nat) (bounded : ∀ r ∈ rs, r ≤ P) :
+      rs.length = (rs.filter (· == P)).length + (rs.filter (fun r => decide (r < P))).length := by
+    induction rs with
+    | nil => simp
+    | cons r rs ih =>
+      have tail := ih (fun x hx => bounded x (List.mem_cons_of_mem _ hx))
+      have le := bounded r (List.mem_cons_self ..)
+      rcases Nat.lt_or_eq_of_le le with lt | rfl
+      · simp [Nat.ne_of_lt lt, lt]
+        omega
+      · simp
+        omega
+  exact partition sched.rounds sched.bounded
+
+theorem greedy_schedule_makespan_bound {P : Nat} (sched : GreedySchedule P) (processors : 0 < P) :
+    sched.rounds.length ≤ sched.totalWork / P + sched.shortRounds := by
+  rw [greedy_schedule_round_partition sched]
+  exact greedy_unit_operation_bound processors (greedy_schedule_work_bound sched) (Nat.le_refl _)
+
 end QBD.Ch03
 
 #print axioms QBD.Ch03.greedy_unit_operation_bound
-#print axioms QBD.Ch03.scheduler_prefix_budget
 #print axioms QBD.Ch03.scheduler_prefix_sum_bound
+#print axioms QBD.Ch03.greedy_schedule_work_bound
+#print axioms QBD.Ch03.greedy_schedule_round_partition
+#print axioms QBD.Ch03.greedy_schedule_makespan_bound

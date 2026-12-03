@@ -37,7 +37,6 @@ abbrev EffectiveHom {V : Type u} (G : RelTimestampedGraph V) (a b : V) :=
 /-- §4.3.1. An annotated graph has a global three-bit diagnostic at each ordered triple. -/
 abbrev Graph (V : Type) := Edge V → Bool
 abbrev Field (V : Type) := (V × V × V) → Fin 3 → Bool
-abbrev AnnCG (V : Type) := Graph V × Field V
 
 def add {V : Type} (a b : Field V) : Field V :=
   fun p i => xor (a p i) (b p i)

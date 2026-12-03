@@ -1,2 +1,16 @@
+Axiom audit
+
 'QBD.Ch03.greedy_unit_operation_bound' depends on axioms: [propext]
-'QBD.Ch03.scheduler_prefix_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBD.Ch03.scheduler_prefix_sum_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBD.Ch03.greedy_schedule_work_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBD.Ch03.greedy_schedule_round_partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBD.Ch03.greedy_schedule_makespan_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+New theorem signatures
+
+QBD.Ch03.greedy_schedule_work_bound {P : Nat} (sched : QBD.Ch03.GreedySchedule P) :
+  P * sched.fullRounds ≤ sched.totalWork
+QBD.Ch03.greedy_schedule_round_partition {P : Nat} (sched : QBD.Ch03.GreedySchedule P) :
+  sched.rounds.length = sched.fullRounds + sched.shortRounds
+QBD.Ch03.greedy_schedule_makespan_bound {P : Nat} (sched : QBD.Ch03.GreedySchedule P) (processors : 0 < P) :
+  sched.rounds.length ≤ sched.totalWork / P + sched.shortRounds

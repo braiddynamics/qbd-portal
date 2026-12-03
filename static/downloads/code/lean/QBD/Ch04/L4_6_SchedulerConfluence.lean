@@ -61,9 +61,17 @@ theorem parallel_addition_idempotent {V : Type}
     · exact Or.inl (Or.inl hE)
     · exact Or.inr he
 
+theorem evolutionOperator_perm_invariant {N : Nat} (G : TimestampedGraph (Fin N))
+    (As As' Ds Ds' : List (Edge (Fin N))) (adds : As'.Perm As) (deletes : Ds'.Perm Ds) :
+    evolutionOperator G (· ∈ As') (· ∈ Ds') = evolutionOperator G (· ∈ As) (· ∈ Ds) := by
+  have addEq : (· ∈ As') = (· ∈ As) := funext fun _ => propext adds.mem_iff
+  have delEq : (· ∈ Ds') = (· ∈ Ds) := funext fun _ => propext deletes.mem_iff
+  rw [addEq, delEq]
+
 end QBD.Ch04
 
 #print axioms QBD.Ch04.dynamic_move_disjointness
 #print axioms QBD.Ch04.dynamic_race_free_invariance
 #print axioms QBD.Ch04.parallel_addition_commutes
 #print axioms QBD.Ch04.parallel_addition_idempotent
+#print axioms QBD.Ch04.evolutionOperator_perm_invariant

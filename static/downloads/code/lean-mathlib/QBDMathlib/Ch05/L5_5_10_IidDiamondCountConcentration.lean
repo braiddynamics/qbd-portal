@@ -1,10 +1,11 @@
+import Mathlib.Topology.Order.OrderClosed
 import QBDMathlib.Ch05.Defs
 import Mathlib.Probability.Distributions.SetBernoulli
 import Mathlib.Analysis.SpecialFunctions.Exponential
 import Mathlib.Analysis.SpecificLimits.Basic
 
 open MeasureTheory ProbabilityTheory QBDMathlib.Ch04
-open scoped BigOperators
+open scoped BigOperators Topology
 open scoped unitInterval
 
 namespace QBDMathlib.Ch05
@@ -182,8 +183,132 @@ theorem iid_diamond_count_bernstein (n : ℕ) (p threshold : ℝ)
   · simpa [neg_mul, abs_of_nonneg sp.le] using
       iid_centered_moment n p p0 p1 (-s) (by rwa [abs_neg, abs_of_nonneg sp.le])
 
+private theorem iid_centered_moment_variance (n : ℕ) (p : ℝ) (p0 : 0 ≤ p) (p1 : p ≤ 1)
+    (s : ℝ) (s0 : 0 ≤ s) (s3 : s < 3) :
+    (∑ hits, (iidHitLaw n p p0 p1).weight hits *
+      Real.exp (s * ((∑ i, hitIndicator (hits i)) - n * p))) ≤
+      Real.exp ((n : ℝ) * p * (1 - p) * s ^ 2 / (2 * (1 - s / 3))) := by
+  let factor (b : Bool) := bernoulliWeight p b * Real.exp (s * (hitIndicator b - p))
+  let k := s ^ 2 / (2 * (1 - s / 3))
+  have rem (z : ℝ) (bound : |z| ≤ 1) :
+      Real.exp (s * z) ≤ 1 + s * z + z ^ 2 * k := by
+    have scaled : |s * z| ≤ s := by
+      rw [abs_mul, abs_of_nonneg s0]
+      simpa using mul_le_mul_of_nonneg_left bound s0
+    have den : 0 < 2 * (1 - s / 3) := by linarith
+    have h := exp_centered_remainder (s * z) (scaled.trans_lt s3)
+    have enlarge : |s * z| ^ 2 / (2 * (1 - |s * z| / 3)) ≤ z ^ 2 * k := by
+      calc
+        _ ≤ |s * z| ^ 2 / (2 * (1 - s / 3)) :=
+          div_le_div_of_nonneg_left (sq_nonneg _) den (by linarith)
+        _ = _ := by dsimp [k]; rw [sq_abs, mul_pow]; ring
+    linarith
+  have single : ∑ b, factor b ≤ Real.exp (p * (1 - p) * k) := by
+    have yes := mul_le_mul_of_nonneg_left (rem (1 - p) (abs_le.mpr ⟨by linarith, by linarith⟩)) p0
+    have no := mul_le_mul_of_nonneg_left (rem (-p) (abs_le.mpr ⟨by linarith, by linarith⟩))
+      (sub_nonneg.mpr p1)
+    calc
+      _ ≤ p * (1 + s * (1 - p) + (1 - p) ^ 2 * k) +
+          (1 - p) * (1 + s * (-p) + (-p) ^ 2 * k) := by
+        simpa [Fintype.sum_bool, factor, bernoulliWeight, hitIndicator] using add_le_add yes no
+      _ = 1 + p * (1 - p) * k := by ring
+      _ ≤ _ := by linarith [Real.add_one_le_exp (p * (1 - p) * k)]
+  have expand (hits : Fin n → Bool) :
+      (iidHitLaw n p p0 p1).weight hits *
+        Real.exp (s * ((∑ i, hitIndicator (hits i)) - n * p)) = ∏ i, factor (hits i) := by
+    have exponents : s * ((∑ i : Fin n, hitIndicator (hits i)) - n * p) =
+        ∑ i : Fin n, s * (hitIndicator (hits i) - p) := by
+      simp [mul_sub, Finset.sum_sub_distrib, ← Finset.mul_sum, nsmul_eq_mul, mul_assoc]
+      ring
+    rw [exponents, Real.exp_sum]
+    unfold factor iidHitLaw
+    rw [Finset.prod_mul_distrib]
+  simp_rw [expand]
+  rw [← Fintype.prod_sum (f := fun _ : Fin n => factor)]
+  calc
+    _ ≤ ∏ _ : Fin n, Real.exp (p * (1 - p) * k) := by
+      apply Finset.prod_le_prod₀ _ (fun _ _ => single)
+      intro _ _
+      exact Finset.sum_nonneg fun b _ => mul_nonneg
+        (by cases b <;> simp [bernoulliWeight, p0, p1]) (Real.exp_nonneg _)
+    _ = _ := by
+      rw [← Real.exp_sum]
+      simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
+      congr 1
+      dsimp [k]
+      ring
+
+/-- One-sided Bernstein bound for the iid hit count with its exact variance. -/
+theorem iid_diamond_count_bernstein_upper (n : ℕ) (p t : ℝ)
+    (p0 : 0 ≤ p) (p1 : p ≤ 1) (positive : 0 < t) :
+    (∑ hits : Fin n → Bool, if (n : ℝ) * p + t ≤ (∑ i, if hits i then 1 else 0 : ℝ)
+      then (iidHitLaw n p p0 p1).weight hits else 0) ≤
+      Real.exp (-(t ^ 2) / (2 * ((n : ℝ) * p * (1 - p) + t / 3))) := by
+  let v := (n : ℝ) * p * (1 - p)
+  have v0 : 0 ≤ v := mul_nonneg (mul_nonneg (Nat.cast_nonneg _) p0) (sub_nonneg.mpr p1)
+  let tail : ℝ := ∑ hits : Fin n → Bool,
+    if (n : ℝ) * p + t ≤ (∑ i, if hits i then 1 else 0 : ℝ)
+    then (iidHitLaw n p p0 p1).weight hits else 0
+  change tail ≤ Real.exp (-(t ^ 2) / (2 * (v + t / 3)))
+  have bound (w : ℝ) (hw : v ≤ w) (wp : 0 < w) :
+      tail ≤ Real.exp (-(t ^ 2) / (2 * (w + t / 3))) := by
+    let d := w + t / 3
+    have dp : 0 < d := by dsimp [d]; linarith
+    let s := t / d
+    have sp : 0 < s := div_pos positive dp
+    have s3 : s < 3 := (div_lt_iff₀ dp).2 (by dsimp [d]; linarith)
+    have expPos := Real.exp_pos (s * t)
+    have point (hits : Fin n → Bool) :
+        (if (n : ℝ) * p + t ≤ (∑ i, hitIndicator (hits i))
+          then (iidHitLaw n p p0 p1).weight hits else 0) ≤
+          ((iidHitLaw n p p0 p1).weight hits *
+            Real.exp (s * ((∑ i, hitIndicator (hits i)) - n * p))) / Real.exp (s * t) := by
+      split
+      · rename_i hit
+        apply (le_div_iff₀ expPos).2
+        exact mul_le_mul_of_nonneg_left
+          (Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_left (by linarith) sp.le))
+          ((iidHitLaw n p p0 p1).nonneg hits)
+      · exact div_nonneg (mul_nonneg ((iidHitLaw n p p0 p1).nonneg hits) (Real.exp_nonneg _)) expPos.le
+    have moment := iid_centered_moment_variance n p p0 p1 s sp.le s3
+    have varianceBound : v * s ^ 2 / (2 * (1 - s / 3)) ≤
+        w * s ^ 2 / (2 * (1 - s / 3)) :=
+      div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_right hw (sq_nonneg _)) (by linarith)
+    calc
+      tail ≤ (∑ hits, (iidHitLaw n p p0 p1).weight hits *
+          Real.exp (s * ((∑ i, hitIndicator (hits i)) - n * p))) / Real.exp (s * t) := by
+        rw [Finset.sum_div]
+        exact Finset.sum_le_sum fun hits _ => point hits
+      _ ≤ Real.exp (w * s ^ 2 / (2 * (1 - s / 3))) / Real.exp (s * t) :=
+        div_le_div_of_nonneg_right (moment.trans (Real.exp_le_exp.mpr varianceBound)) expPos.le
+      _ = _ := by
+        rw [← Real.exp_sub]
+        congr 1
+        have denominator : 1 - s / 3 = w / d := by
+          dsimp [s]
+          field_simp
+          dsimp [d]
+          ring
+        rw [denominator]
+        dsimp [s]
+        change w * (t / d) ^ 2 / (2 * (w / d)) - t / d * t = -(t ^ 2) / (2 * d)
+        field_simp
+        <;> ring
+  have denominatorPos : 0 < 2 * (v + t / 3) := by linarith
+  have denominatorContinuous : ContinuousAt (fun w : ℝ => 2 * (w + t / 3)) v := by
+    fun_prop
+  have continuousBound : ContinuousAt (fun w : ℝ =>
+      Real.exp (-(t ^ 2) / (2 * (w + t / 3)))) v :=
+    Real.continuous_exp.continuousAt.comp
+      (continuousAt_const.div denominatorContinuous denominatorPos.ne')
+  have limit := continuousBound.continuousWithinAt (s := Set.Ioi v)
+  apply le_of_tendsto_of_tendsto tendsto_const_nhds limit
+  filter_upwards [self_mem_nhdsWithin] with w (hw : v < w)
+  exact bound w hw.le (v0.trans_lt hw)
+
 end QBDMathlib.Ch05
 
 #print axioms QBDMathlib.Ch05.iid_diamond_count
 #print axioms QBDMathlib.Ch05.bernstein_from_centered_moments
 #print axioms QBDMathlib.Ch05.iid_diamond_count_bernstein
+#print axioms QBDMathlib.Ch05.iid_diamond_count_bernstein_upper

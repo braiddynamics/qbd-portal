@@ -4194,11 +4194,11 @@ Relying on classical Big Bang nucleosynthesis (BBN) and continuum QFT reheating 
 We resolve this cosmological phase transition by establishing the pre-geometric graph dynamics of cosmic reheating and nucleosynthesis. We prove that kinetic graph update relaxation converts expansion energy into localized topological braid defects, determining the reheating temperature $T_{\text{rh}} \sim 10^{15}\text{ GeV}$ from graph updating kinetics and steric friction relaxation. We demonstrate that timestamp monotonicity along causal graph edges imparts an intrinsic chiral asymmetry to Majorana neutrino braid decays, generating the baryon asymmetry $\eta \sim 10^{-10}$. Finally, we derive hadronic mass splitting and weak freeze-out rates directly from braid knot geometry, establishing primordial Helium-4 abundance $Y_p \approx 0.25$ as a structural theorem of quantum braid thermodynamics.
 
 :::tip[Preconditions and Goals]
-* Derive the cosmic reheating temperature $T_{\text{rh}} \approx 1.2 \times 10^{15}\text{ GeV}$ from graph kinetic update relaxation under steric friction.
-* Prove compliance with Sakharov conditions through chiral Majorana neutrino braid decays under causal timestamp monotonicity.
-* Compute the baryon-to-photon ratio $\eta \approx 6.1 \times 10^{-10}$ from topological $B-L$ conservation and sphaleron redistribution.
-* Derive hadronic mass splitting $\Delta m_{np} \approx 1.293\text{ MeV}$ from torsional writhe energy and up-down braid knot geometry.
-* Establish the primordial Helium-4 mass fraction $Y_p \approx 0.248$ from weak rate freeze-out and free neutron decay kinetics.
+* Derive the cosmic reheating temperature from graph kinetic update relaxation under steric friction.
+* Prove Sakharov compliance via chiral Majorana neutrino braid decays under causal timestamp monotonicity.
+* Compute the baryon-to-photon ratio from topological B-L conservation and sphaleron redistribution.
+* Derive neutron-proton mass splitting from torsional writhe energy and up-down braid knot geometry.
+* Establish the primordial Helium-4 mass fraction from weak rate freeze-out and free neutron decay kinetics.
 :::
 
 ---
@@ -6660,9 +6660,9 @@ Continuous fluid mechanics resolves this structural deadlock by postulating ad h
 Quantum Braid Dynamics resolves the primordial plasma paradox by establishing the microscopic graph dynamics of photon-braid scattering and geometric decoupling. High-frequency graph updates drive the photon motif ensemble to ergodic blackbody equilibrium on the trivalent substrate. Recombination is derived as a topological phase transition where multi-level atomic braid binding overcomes photo-dissociation, releasing photon motifs to propagate freely along causal graph paths. Gravitational potential wells formed by primordial 3-cycle overdensities modulate photon frequencies through the discrete Lapse function, deriving the Sachs-Wolfe temperature anisotropies directly from causal graph geometry.
 
 :::tip[Preconditions and Goals]
-* Derive blackbody equilibrium of the primordial photon-braid plasma from ergodic mixing under high-frequency graph updates.
-* Establish the non-equilibrium multi-level braid recombination kinetics governing hydrogen atom synthesis on discrete ladders.
-* Compute the Sachs-Wolfe temperature anisotropies from gravitational time dilation in low-Lapse 3-cycle potential wells.
+* Derive blackbody equilibrium of the primordial photon-braid plasma from ergodic high-frequency updates.
+* Establish non-equilibrium multi-level braid recombination kinetics for hydrogen synthesis on discrete ladders.
+* Compute Sachs-Wolfe temperature anisotropies from gravitational time dilation in low-Lapse 3-cycle wells.
 * Derive the photon optical depth and visibility function profile fixing the Last Scattering Surface.
 * Prove the Recombination Decoupling Transition releasing the fossilized cosmic microwave background spectrum.
 :::
@@ -10857,10 +10857,10 @@ Admitting unobserved particle families or fine-tuned zero-point quantum vacuum s
 We resolve the dark sector mysteries by demonstrating that dark matter and dark energy are macroscopic relics of pre-geometric graph dynamics. We prove that dark matter consists of unreduced 4-strand topological braid defects ($B_4$) nucleated during dimensional crystallization, possessing zero gauge coupling and a mass ratio of $5.36$ derived from the Topological Mass Functional. Furthermore, we demonstrate that dark energy is the active 3-cycle creation pressure of the Master Equation at homeostatic equilibrium, fixing $w = -1.000$ and naturally suppressing the cosmological constant through holographic horizon bounds.
 
 :::tip[Preconditions and Goals]
-* Derive dark matter relic abundance ratio $\Omega_{DM}/\Omega_B \approx 5.36$ from 4-strand braid topological crossing complexity.
-* Prove collisionless gauge sterility of 4-strand defects via representation orthogonality to Standard Model Lie algebra generators.
+* Derive the dark matter relic abundance ratio from 4-strand braid topological crossing complexity.
+* Prove collisionless gauge sterility of 4-strand defects via orthogonality to Standard Model generators.
 * Formulate the macroscopic vacuum energy density through Master Equation equilibrium cycle creation pressure.
-* Resolve the ultra-high-energy cosmic ray anomaly via vanishing photopion resonance amplitudes on non-Abelian braid defects.
+* Resolve the ultra-high-energy cosmic ray anomaly via vanishing photopion amplitudes on non-Abelian braids.
 :::
 
 ---
@@ -11950,7 +11950,7 @@ $$
 
 **I. Holographic Bound on Causal Volumes**
 
-From the **Holographic Principle** <Ref id="16.2.2" label="§16.2.2" /> on discrete graph networks, the maximum entropy in a causal ball of radius $L_{IR}$ is bounded by its boundary area in Planck units:
+Assume the state of the causal ball of radius $L_{IR}$ admits the calibrated horizon encoding in **Horizon Entropy Bound** <Ref id="16.2.2" label="§16.2.2" />. The capacity is given in nats below, with $\ell_0=\ell_P$ for this comparison.
 
 $$
 S_{\text{max}} = \frac{A}{4 \ell_0^2} = \frac{\pi L_{IR}^2}{\ell_0^2}
@@ -12228,58 +12228,48 @@ This resonant suppression is exact rather than perturbative across cosmological 
 
 ### 21.3.4 Lemma: Gravitational Radiation Energy Loss Bound {#21.3.4}
 
-:::info[**Gravitational Energy Loss Bound via Quadrupole Metric Dissipation**]
+:::info[**Gravitational Energy Loss Bound from a Power Ceiling**]
 :::
 
-Consider an ultra-relativistic $B_4$ defect propagating through the Cosmic Microwave Background. Then its continuous energy loss rate via gravitational quadrupole radiation is bounded by:
-
-$$
-\left( \frac{\mathrm{d}E}{\mathrm{d}x} \right)_{\text{grav}} \le 10^{-42}\text{ GeV/Mpc}
-$$
+Suppose a $B_4$ defect propagates through the Cosmic Microwave Background at speed $v\ge v_{\min}>0$ and its gravitational power loss in the bath frame is at most $P_*$ throughout the flight. Then its energy loss per unit distance is at most $P_*/v_{\min}$.
 
 ### 21.3.4.1 Proof: Gravitational Radiation Energy Loss Bound {#21.3.4.1}
 
-:::tip[**Evaluation of Relativistic Gravitational Bremsstrahlung on Cosmic Photon Backgrounds via Quadrupole Formalism**]
+:::tip[**Gravitational Loss via Power-to-Distance Conversion**]
 :::
 
-**I. Gravitational Bremsstrahlung Rate**
+**I. Energy and Speed Scales**
 
-An ultra-relativistic defect of mass $m_{B_4}$ and Lorentz factor $\gamma$ scattering gravitationally off isotropic background CMB photons with energy density $\rho_\gamma \approx 0.260\text{ eV/cm}^3 \approx 4.165 \times 10^{-14}\text{ J/m}^3$ radiates gravitational waves at the relativistic quadrupole rate derived in **Discrete Gravitational Waves** <Ref id="14.1.2" label="§14.1.2" />:
+The flight starts at the energy of **Topological Tension Relic Acceleration** <Ref id="21.3.2" label="§21.3.2" />, with the rest energy of **4-Strand Topological Mass Functional** <Ref id="21.1.4" label="§21.1.4" />. For the numerical scales $E_0=10^{20}\,\mathrm{eV}$ and $m_{B_4}c^2=5.0265\,\mathrm{GeV}$, the initial Lorentz factor is $\gamma_0=10^{11}/5.0265>10^{10}$. This fixes the initial speed through $v_0=c\sqrt{1-\gamma_0^{-2}}$. The minimum speed and the gravitational power ceiling along the flight are separate inputs. Let $E_{\mathrm{grav}}(t)$ denote the accumulated gravitational energy loss and $x(t)$ the distance traveled in the bath frame.
 
-$$
-\frac{\mathrm{d}E_{\text{grav}}}{\mathrm{d}t} = \frac{32 G^4 m_{B_4}^4 \gamma^2 \rho_\gamma}{5 c^5}
-$$
+**II. Spatial and Integrated Loss Bound**
 
-**II. Spatial Energy Loss Rate Conversion**
-
-Converting to spatial energy loss rate $\left( \frac{\mathrm{d}E}{\mathrm{d}x} \right)_{\text{grav}} = \frac{1}{c} \frac{\mathrm{d}E_{\text{grav}}}{\mathrm{d}t}$:
+Since $\mathrm{d}x/\mathrm{d}t=v\ge v_{\min}$ and $0\le \mathrm{d}E_{\mathrm{grav}}/\mathrm{d}t\le P_*$, the distance is strictly increasing and the chain rule yields
 
 $$
-\left( \frac{\mathrm{d}E}{\mathrm{d}x} \right)_{\text{grav}} = \frac{32 G^4 m_{B_4}^4 \gamma^2 \rho_\gamma}{5 c^6}
+0\le \frac{\mathrm{d}E_{\mathrm{grav}}}{\mathrm{d}x}
+=\frac{\mathrm{d}E_{\mathrm{grav}}/\mathrm{d}t}{\mathrm{d}x/\mathrm{d}t}
+\le \frac{P_*}{v_{\min}},\qquad
+E_{\mathrm{grav}}(x)-E_{\mathrm{grav}}(0)
+\le \int_0^x\frac{P_*}{v_{\min}}\,\mathrm{d}u
+=\frac{xP_*}{v_{\min}}.
 $$
 
-Substituting physical constants:
-- $G = 6.674 \times 10^{-11}\text{ m}^3\text{kg}^{-1}\text{s}^{-2} \implies G^4 = 1.984 \times 10^{-40}\text{ m}^{12}\text{kg}^{-4}\text{s}^{-8}$
-- $m_{B_4} = 5.0265\text{ GeV}/c^2 = 8.960 \times 10^{-27}\text{ kg} \implies m_{B_4}^4 = 6.445 \times 10^{-105}\text{ kg}^4$
-- $\gamma = 2.0 \times 10^{10} \implies \gamma^2 = 4.0 \times 10^{20}$
-- $\rho_\gamma = 4.165 \times 10^{-14}\text{ J/m}^3$
-- $c = 3.0 \times 10^8\text{ m/s} \implies c^6 = 7.29 \times 10^{50}\text{ m}^6/\text{s}^6$
+**III. Power Needed for a Numerical Ceiling**
 
-**III. Numerical Evaluation in Astronomical Units**
-
-Multiplying all terms together gives:
+To infer $10^{-42}\,\mathrm{GeV/Mpc}$ from this inequality requires $P_*\le v_{\min}(10^{-42}\,\mathrm{GeV/Mpc})$. For example, with $v_{\min}=c/2$, this would require, in SI units,
 
 $$
-\left( \frac{\mathrm{d}E}{\mathrm{d}x} \right)_{\text{grav}} = \frac{32 (1.984 \times 10^{-40}) (6.445 \times 10^{-105}) (4.0 \times 10^{20}) (4.165 \times 10^{-14})}{5 (7.29 \times 10^{50})} = 1.87 \times 10^{-191}\text{ J/m}
+\frac{2.9979\times10^8\,\mathrm{m/s}}{2}
+\frac{10^{-42}\times1.6022\times10^{-10}\,\mathrm J}{3.0857\times10^{22}\,\mathrm m}
+\approx 7.78\times10^{-67}\,\mathrm W.
 $$
 
-Converting Joules per meter to GeV per megaparsec ($1\text{ J} = 6.242 \times 10^9\text{ GeV}$, $1\text{ Mpc} = 3.086 \times 10^{22}\text{ m}$):
+A bath-frame gravitational interaction calculation is needed to determine whether its power obeys that ceiling.
 
-$$
-\left( \frac{\mathrm{d}E}{\mathrm{d}x} \right)_{\text{grav}} = (1.87 \times 10^{-191}) \times (6.242 \times 10^9) \times (3.086 \times 10^{22}) \approx 3.60 \times 10^{-159}\text{ GeV/Mpc} \le 10^{-42}\text{ GeV/Mpc}
-$$
+**IV. Conditional Gravitational Loss Bound**
 
-Under the **Holographic Principle** <Ref id="16.2.2" label="§16.2.2" /> bound, the characteristic stopping distance $L_{\text{grav}} = E / (\mathrm{d}E/\mathrm{d}x) \gg 10^{50}\text{ Mpc} \gg H_0^{-1}$, proving that gravitational metric drag is completely negligible.
+Under the stated uniform speed and power bounds, the differential loss is at most $P_*/v_{\min}$ and its accumulated value over distance $x$ is at most $xP_*/v_{\min}$.
 
 Q.E.D.
 
@@ -12290,9 +12280,9 @@ Q.E.D.
 
 While 4-strand relics interact purely through gravity, moving through the cosmic radiation bath causes infinitesimal metric distortions. In principle, relativistic particles can lose energy via gravitational bremsstrahlung as they traverse background gravitational potential fluctuations across intergalactic space during their cosmological journey.
 
-Evaluating the quadrupole gravitational radiation formula confirms that this energy loss is thoroughly negligible. A $10^{20}\text{ eV}$ relic would require $10^{53}\text{ Mpc}$ (vastly larger than the observable universe) to lose even a single percent of its initial kinetic energy, proving that metric drag does not attenuate the cosmic ray flux over observable distances.
+The conversion to an energy loss per unit distance requires a bound on gravitational power in the bath frame. Over a distance $x$, the integrated bound controls the fractional loss by $xP_*/(v_{\min}E_0)$. The initial Lorentz factor fixes the speed at emission, while the denominator uses a speed floor that must hold over the whole flight.
 
-This extreme transparency ensures that energy loss during propagation is governed purely by metric expansion redshifting rather than radiative dissipation. Consequently, the ultra-high-energy spectral shape directly reflects the source injection spectrum unmodified by intergalactic photon scattering across cosmological baselines.
+An upper bound on gravitational power would quantify when radiative dissipation can be neglected in a propagation model. For a fractional-loss tolerance $\varepsilon$ over a distance $x$, the estimate requires $P_*\le\varepsilon v_{\min}E_0/x$. The effect of cosmic expansion on the detected spectrum is determined separately from the losses accumulated in scattering.
 
 ---
 
@@ -12587,7 +12577,7 @@ From the **Topological Tension Relic Acceleration** <Ref id="21.3.2" label="§21
 
 **II. Cosmic Transparency**
 
-From the **Photopion Resonance Transition Suppression** <Ref id="21.3.3" label="§21.3.3" /> and **Gravitational Radiation Energy Loss Bound** <Ref id="21.3.4" label="§21.3.4" /> derivations, the photopion resonance amplitude for $B_4$ relics vanishes identically and gravitational losses satisfy $\frac{\mathrm{d}E}{\mathrm{d}x} \le 10^{-42}\text{ GeV/Mpc}$. Under the **Cosmic Photon Bath Comoving Transparency** <Ref id="21.3.5" label="§21.3.5" /> theorem, the comoving mean free path is infinite ($\lambda_{\text{CMB}} \to \infty$).
+The photopion resonance amplitude vanishes under the interaction assumptions of **Photopion Resonance Transition Suppression** <Ref id="21.3.3" label="§21.3.3" />. The corresponding interaction mean free path is infinite under **Cosmic Photon Bath Comoving Transparency** <Ref id="21.3.5" label="§21.3.5" />. If the flight has an independent gravitational power ceiling $P_*$ and speed floor $v_{\min}>0$, the gravitational loss is at most $xP_*/v_{\min}$ over distance $x$ by **Gravitational Radiation Energy Loss Bound** <Ref id="21.3.4" label="§21.3.4" />.
 
 **III. Atmospheric Detection**
 
@@ -12604,7 +12594,7 @@ Q.E.D.
 
 A physical resolution of the cosmic ray GZK anomaly is established by the **Super-GZK Relic Propagation** <Ref id="21.3.1" label="§21.3.1" /> derivation. By identifying super-GZK events as top-down topological decay cascades of metastable Grand Unified 5-strand defects nucleated during dimensional crystallization, the framework demonstrates that ultra-high-energy cosmic rays can reach Earth from distant extragalactic sources without violating Lorentz invariance or invoking hypothetical local accelerators.
 
-This cosmological transparency is secured by **Photopion Resonance Transition Suppression** <Ref id="21.3.3" label="§21.3.3" /> and **Cosmic Photon Bath Comoving Transparency** <Ref id="21.3.5" label="§21.3.5" />. Because 4-strand defects carry zero Standard Model gauge projection, their photopion cross-section against CMB photons vanishes identically ($\sigma_{\text{gauge}} = 0$). Furthermore, metric drag from gravitational wave emission is bounded below $10^{-42}\text{ GeV/Mpc}$ by **Gravitational Radiation Energy Loss Bound** <Ref id="21.3.4" label="§21.3.4" />, ensuring unattenuated propagation across gigaparsec baselines.
+This cosmological transparency is secured by **Photopion Resonance Transition Suppression** <Ref id="21.3.3" label="§21.3.3" /> and **Cosmic Photon Bath Comoving Transparency** <Ref id="21.3.5" label="§21.3.5" />. Because 4-strand defects carry zero Standard Model gauge projection, their photopion cross-section against CMB photons vanishes identically ($\sigma_{\text{gauge}} = 0$). The additional gravitational loss depends on the power ceiling in **Gravitational Radiation Energy Loss Bound** <Ref id="21.3.4" label="§21.3.4" />.
 
 The observable detection of these cascades is resolved by **Atmospheric Hadronic-Scale Contact Cross-Section** <Ref id="21.3.6" label="§21.3.6" />. At extreme center-of-mass energies ($\sqrt{s} > 1000\text{ TeV}$), secondary hadronic primaries shatter atmospheric target nuclei with cross-section $\sigma_{\text{geom}} \approx 30\text{ mb}$, initiating extensive air showers indistinguishable from standard hadronic cascades, while dark matter relics remain gauge sterile. This resolves the GZK paradox, establishing the theoretical groundwork for examining cosmological density alignment in **Cosmic Coincidence Dynamical Resolution** <Ref id="21.4.1" label="§21.4.1" />.
 
@@ -13824,7 +13814,7 @@ In classical general relativity, an event horizon is defined teleologically as t
 
 Standard semiclassical approaches treat horizons as smooth geometric hypersurfaces where local quantum fields remain in their vacuum state, relying on global coordinate transformations to derive Hawking radiation and thermodynamic entropy. However, assuming that quantum fields propagate across a passive continuum metric leads directly to the trans-Planckian problem, wherein outgoing radiation originates from arbitrarily blueshifted, unphysical continuum modes. Without a discrete substrate that grounds horizon physics in finite graph degrees of freedom, continuous field theory cannot explain the combinatorial origin of the Bekenstein-Hawking area prefactor $1/4$ or the mechanism of information confinement.
 
-We resolve this foundational challenge by proving that black hole horizons are Causal Desynchronization Boundaries characterized by the divergence of quantum error-correction syndrome latency. As the emergent ADM Lapse function $N(r)$ vanishes at $r = r_s$, the local proper time elapsed per global sequencer tick slows to a complete halt, causing the latency of stabilizer error checks to diverge to infinity ($\Delta\tau_{\text{cycle}} \to \infty$). This operational freeze decouples the interior graph from the exterior causal network, projecting the interior quantum information onto the boundary cut-set and establishing the Bekenstein-Hawking area-entropy law $S_{\text{BH}} = A / (4\ell_0^2)$ through a 4-to-1 holographic plaquette tiling.
+We approach this foundational challenge by characterizing a stationary horizon as a causal desynchronization boundary in the stipulated comparison. As the emergent ADM lapse $N(r)$ vanishes at $r=r_s$, a local error-correction cycle takes arbitrarily long as measured by the exterior sequencer. To recover the Bekenstein-Hawking area law, we then compare the same boundary with a tiling of independent binary plaquettes, each with an assigned area of $4\ell_P^2\ln 2$, and take their labels to be equiprobable. A second tiling calibration relates the outgoing links to that area.
 
 ---
 
@@ -13857,20 +13847,14 @@ When the emergent Lapse function vanishes ($N = 0$), the underlying graph nodes 
 :::info[**Formal Equivalence between Horizon Cross-Sectional Area and Quantum Graph Entanglement Entropy via Boundary Plaquettes**]
 :::
 
-Let $\mathcal{H}_{\text{desync}}$ be a stationary spherical desynchronization boundary of radius $r_s = 2GM$ embedded in a 3-regular causal graph $G$. Then the quantum entanglement entropy $S(\mathcal{H})$ associated with the boundary cut-set satisfies the Bekenstein-Hawking area formula:
-
-$$
-S(\mathcal{H}) = \frac{1}{4} N_{\text{links}}(\partial \mathcal{H}) = \frac{A(\mathcal{H})}{4\ell_0^2}
-$$
-
-establishing the combinatorial origin of black hole entropy from holographic 4-to-1 plaquette cycle counting.
+Let $\mathcal H_{\text{desync}}$ be a stationary spherical desynchronization boundary of radius $r_s=2GM$ in the stated comparison. Suppose its boundary state is represented by the maximally mixed binary plaquette model with area $4\ell_P^2\ln 2$ per plaquette. Then its entropy in units of $k_B$ is $S(\mathcal H)/k_B=A(\mathcal H)/(4\ell_P^2)$.
 
 ### 22.2.2.1 Commentary: Argument Outline {#22.2.2.1}
 
 :::tip[**Structure of the Horizon Area-Entropy Equivalence Argument via Lapse Freezing, Syndrome Divergence, and Plaquette Projection**]
 :::
 
-The proof proceeds by construction, establishing that lapse freezing enforces infinite error-correction latency, isolates the boundary cut-set, and projects independent 3-cycle stabilizers into a holographic 4-to-1 area law.
+The proof proceeds by construction, evaluating the latency and applying the specified plaquette calibration to the boundary state.
 
 ```text
 • 22.2.2 Theorem Horizon Area-Entropy Equivalence  [by construction]
@@ -14036,7 +14020,7 @@ At the desynchronization horizon, because local time freezes relative to the out
 :::info[**Proportionality of Boundary Directed Link Capacity via Geometric Horizon Area**]
 :::
 
-Let $\partial \mathcal{H}$ be a closed 2-dimensional boundary cut-set separating interior and exterior vertices on a 3-regular spatial graph. Then the number of directed links $N_{\text{links}}(\partial \mathcal{H})$ intersecting the boundary is proportional to the geometric surface area $A(\mathcal{H})$:
+Let $\partial \mathcal{H}$ be a closed boundary cut-set separating interior and exterior vertices in a calibrated tiling with one outgoing link per tile of area $\ell_0^2$. Then the number of directed links $N_{\text{links}}(\partial \mathcal{H})$ intersecting the boundary is proportional to the geometric surface area $A(\mathcal{H})$:
 
 $$
 N_{\text{links}}(\partial \mathcal{H}) = \frac{A(\mathcal{H})}{\ell_0^2}
@@ -14051,7 +14035,7 @@ establishing the maximum information carrying capacity of the horizon cut-set.
 
 **I. Discrete Surface Area and Graph Triangulation**
 
-In accordance with **Geometric Tiling Factor of Trapped Surfaces** <Ref id="16.2.5" label="§16.2.5" />, a smooth 2-dimensional boundary surface $\partial \mathcal{H}$ is discretized as a simplicial cut-set on the 3-regular graph lattice, where each elementary area element corresponds to a fundamental Planck cell $\sigma_0 = \ell_0^2$.
+The link calculation assumes a tiling of $\partial\mathcal H$ and a bijection from its cells of area $\sigma_0=\ell_0^2$ to outgoing boundary links. The calibrated binary entropy plaquettes in **Geometric Tiling Factor of Trapped Surfaces** <Ref id="16.2.6" label="§16.2.6" /> are counted by their own area assignment.
 
 **II. Boundary Cut-Set Formulation**
 
@@ -14065,7 +14049,7 @@ Let $N_{\text{links}}(\partial \mathcal{H}) = |E_{\text{cut}}|$ denote the cardi
 
 **III. Area-Link Proportionality Integration**
 
-Because the spatial graph possesses uniform coordination degree and Planck scale spacing $\ell_0$, the total continuous surface area $A(\mathcal{H})$ is recovered by integrating over all boundary-puncturing links:
+Under the assumed tile-to-link bijection, the area $A(\mathcal{H})$ is the sum of the areas assigned to the outgoing links:
 
 $$
 A(\mathcal{H}) = \int_{\partial \mathcal{H}} \mathrm{d}^2 A = \sum_{e \in E_{\text{cut}}} \sigma_0 = N_{\text{links}}(\partial \mathcal{H}) \ell_0^2
@@ -14096,64 +14080,38 @@ Every directed edge puncturing the horizon surface $\partial \mathcal{H}$ acts a
 
 ### 22.2.6 Lemma: Holographic Plaquette Cycle Projection {#22.2.6}
 
-:::info[**Derivation of the One-Quarter Entropy Factor via 4-to-1 Plaquette Stabilizer Decoupling**]
+:::info[**Binary Horizon Entropy via Calibrated Boundary Plaquettes**]
 :::
 
-Let $\partial \mathcal{H}$ be a discrete graph boundary with $N_{\text{links}}$ crossing edges. Then the number of independent topological 3-cycle stabilizers $N_{\text{cycles}}(\partial \mathcal{H})$ that can be independently excited on the boundary satisfies:
-
-$$
-N_{\text{cycles}}(\partial \mathcal{H}) = \frac{1}{4} N_{\text{links}}(\partial \mathcal{H}) = \frac{A(\mathcal{H})}{4\ell_0^2}
-$$
-
-deriving the exact Bekenstein-Hawking numerical prefactor $1/4$.
+Suppose a calibrated tiling of area $A$ has $N_f$ plaquettes of area $4\ell_P^2\ln 2$ and each plaquette stores one independent equiprobable bit. Then the boundary entropy in units of $k_B$ is $N_f\ln 2=A/(4\ell_P^2)$.
 
 ### 22.2.6.1 Proof: Holographic Plaquette Cycle Projection {#22.2.6.1}
 
-:::tip[**Combinatorial Assembly of Plaquette Cycles via Braid Stabilizer Decoupling**]
+:::tip[**Boundary State Entropy via Equiprobable Binary Plaquettes**]
 :::
 
-**I. Closed Boundary Plaquettes and 3-Cycles**
+**I. Binary State Space**
 
-In accordance with **Holographic Screen Mechanism** <Ref id="16.2.4" label="§16.2.4" />, the boundary entanglement entropy of a stabilized graph region is equal to the logarithm of the dimension of the boundary stabilizer codespace:
+The assumed encoding gives $2^{N_f}$ states. The stipulated equiprobable weights are $2^{-N_f}$ per state, so the entropy is $S/k_B=N_f\ln 2$.
 
-$$
-S(\partial \mathcal{H}) = \ln \dim \mathcal{H}_{\text{boundary}} = N_{\text{cycles}}(\partial \mathcal{H}) \ln 2
-$$
+**II. Plaquette Area**
 
-where $N_{\text{cycles}}$ is the number of mutually commuting, independent 3-cycle stabilizers supported on the boundary.
+Under **Geometric Tiling Factor of Trapped Surfaces** <Ref id="16.2.6" label="§16.2.6" />, the plaquettes have area $4\ell_P^2\ln 2$ each. Their sum is $A=4\ell_P^2\ln 2\,N_f$. Division gives the area coefficient in **Calibrated Horizon Plaquette Entropy** <Ref id="16.2.7" label="§16.2.7" />.
 
-**II. 4-to-1 Plaquette Geometric Tiling**
+**III. Link Count on the Same Boundary**
 
-On the tripartite ribbon lattice, closing a gauge-invariant, unpinned 3-cycle across a 2-dimensional boundary requires a minimal closed loop consisting of four contiguous boundary-crossing links forming a plaquette $\square = (e_1, e_2, e_3, e_4)$. Any attempt to construct a stabilizer on fewer than four boundary edges violates gauge covariance under the **Braid Group Isomorphism** <Ref id="8.1.2" label="§8.1.2" />.
-
-**III. Stabilizer Decoupling and Cycle Count**
-
-Because each independent boundary stabilizer consumes exactly four boundary links, the maximum number of mutually commuting, non-overlapping cycle operators is:
-
-$$
-N_{\text{cycles}}(\partial \mathcal{H}) = \frac{N_{\text{links}}(\partial \mathcal{H})}{4}
-$$
-
-**IV. Evaluation of Bekenstein Area Law**
-
-Substituting **Boundary-Crossing Link Counting** <Ref id="22.2.5" label="§22.2.5" /> into the cycle count yields:
-
-$$
-N_{\text{cycles}}(\partial \mathcal{H}) = \frac{1}{4} \left(\frac{A(\mathcal{H})}{\ell_0^2}\right) = \frac{A(\mathcal{H})}{4\ell_0^2}
-$$
-
-In natural information units (nats), setting the single-qubit cycle entropy to 1 nat yields $S_{\text{BH}} = A / (4\ell_0^2)$. Therefore, the Bekenstein-Hawking area-entropy prefactor $1/4$ is derived from 4-to-1 holographic plaquette tiling.
+Under **Boundary-Crossing Link Counting** <Ref id="22.2.5" label="§22.2.5" />, the independently calibrated outgoing links satisfy $A=\ell_0^2 N_{\mathrm{links}}$. If both representations are given for the same area, these assignments imply $N_f/N_{\mathrm{links}}=\ell_0^2/(4\ell_P^2\ln 2)$. A grouping of links would require a separate combinatorial certificate, and a pierced-cycle count uses the independent convention of the Chapter 14 comparison.
 
 Q.E.D.
 
 ### 22.2.6.2 Commentary: Origin of Bekenstein Prefactor {#22.2.6.2}
 
-:::info[**Topological Origin of the Famous 1/4 Factor in Black Hole Entropy**]
+:::info[**Entropy Coefficient via Binary State and Area Calibration**]
 :::
 
-The factor of $1/4$ in the Bekenstein-Hawking entropy formula $S = A / 4\ell_P^2$ has stood for half a century as one of the deepest mysteries in theoretical physics. While semi-classical Euclidean path integrals confirm the factor mathematically through imaginary time periodicity, they offer no intuitive physical explanation for why entropy should equal one-fourth of the area rather than unity or one-half.
+The factor $1/4$ in the Bekenstein-Hawking law $S/k_B=A/(4\ell_P^2)$ presents a concrete question for a discrete theory. Which boundary degrees of freedom are being counted, and which area belongs to each? An equiprobable independent binary degree of freedom contributes $\ln 2$ to the entropy in units of $k_B$. In the calibrated plaquette model the unit of geometric area carries the same logarithm. The ratio of entropy per plaquette to area per plaquette gives the coefficient $1/(4\ell_P^2)$. An ensemble with correlations or biased occupancies can have smaller entropy on the same tiling.
 
-Quantum Braid Dynamics resolves this mystery through the discrete geometry of boundary stabilizers. Individual graph links crossing the horizon cannot store unconstrained quantum information; physical states must satisfy local gauge constraints on closed loops. Because forming a minimal closed gauge loop on the boundary cut-set requires exactly 4 directed links, the number of independent physical quantum states is four times smaller than the raw link count. The Bekenstein factor is thus recognized as the geometric aspect ratio of boundary plaquettes.
+The graph link model supplies a separate count of outgoing edges. Converting the two counts requires a common physical area and the two calibrations. In a boundary stabilizer picture, gauge constraints can bind several link variables into one physical degree of freedom. Counting those degrees of freedom by grouping links would require showing that the groups define independent binary labels and accounting for links shared by adjacent plaquettes.
 
 ---
 
@@ -14176,15 +14134,11 @@ By **Boundary-Crossing Link Counting** <Ref id="22.2.5" label="§22.2.5" />, the
 
 **IV. Holographic Plaquette Projection and Entropy Evaluation**
 
-Applying **Holographic Plaquette Cycle Projection** <Ref id="22.2.6" label="§22.2.6" />, the gauge-invariant boundary stabilizer degrees of freedom require a 4-to-1 link plaquette tiling. The total entanglement entropy across the desynchronization horizon evaluates to:
+Under the encoding and area assignments in **Holographic Plaquette Cycle Projection** <Ref id="22.2.6" label="§22.2.6" />, the maximally mixed boundary state gives $S(\mathcal H)/k_B=N_f\ln 2=A/(4\ell_P^2)$.
 
-$$
-S(\mathcal{H}) = N_{\text{cycles}}(\partial \mathcal{H}) = \frac{1}{4} N_{\text{links}}(\partial \mathcal{H}) = \frac{A(\mathcal{H})}{4\ell_0^2}
-$$
+**V. Operational and Entropy Comparisons**
 
-**V. Formal Synthesis and Conclusion**
-
-Combining the lapse freezing $N(r_s) = 0$, syndrome latency divergence $\Delta\tau_{\text{cycle}} \to \infty$, boundary link scaling $N_{\text{links}} = A/\ell_0^2$, and 4-to-1 plaquette projection $N_{\text{cycles}} = N_{\text{links}}/4$, it follows that the black hole entanglement entropy is identically equal to one-quarter of the horizon surface area, establishing Horizon Area-Entropy Equivalence as a proven theorem of Quantum Braid Dynamics.
+The lapse determines the location used in the comparison. The entropy evaluation at that location uses the independent state and area premises. The two evaluations apply to the same assigned horizon area.
 
 Q.E.D.
 
@@ -14193,14 +14147,14 @@ Q.E.D.
 :::note[**Evaluation of Horizon Syndrome Latency Dynamics via Radial Lapse Profiling**]
 :::
 
-Verification of the horizon syndrome latency divergence and 4-to-1 boundary cycle scaling established in the **Horizon Area-Entropy Equivalence Proof** <Ref id="22.2.7" label="§22.2.7" /> is based on the following protocols:
+This radial fixture evaluates the lapse and the calibrated area formula used in the **Horizon Area-Entropy Equivalence Proof** <Ref id="22.2.7" label="§22.2.7" /> is based on the following protocols:
 
 1.  **Radial Configuration:** Configure a black hole system of mass $M = 50.0 M_P$ with Schwarzschild radius $r_s = 100.0 \ell_0$ defined by **Desynchronization Boundary** <Ref id="22.2.1" label="§22.2.1" /> and compute geometric surface area $A(r) = 4\pi r^2$ across radial checkpoints $r \in [0.5 r_s, 3.0 r_s]$.
 2.  **Lapse and Latency Evaluation:** Compute the emergent Lapse function $N(r) = \sqrt{\max(0, 1 - r_s/r)}$ and evaluate the physical syndrome measurement latency $\Delta\tau_{\text{cycle}} = \Delta t_{\text{corr}} / N(r)$ with $\Delta t_{\text{corr}} = 4.0$ ticks.
-3.  **Holographic Entropy Scaling:** Measure boundary-crossing link count $N_{\text{links}} = A/\ell_0^2$ and independent 3-cycle count $N_{\text{cycles}} = 0.25 N_{\text{links}}$ to verify exact Bekenstein-Hawking entropy scaling $S_{\text{BH}} = A / (4\ell_0^2)$.
+3.  **Holographic Entropy Scaling:** Evaluate the outgoing-link proxy $A/\ell_0^2$ and the area-equivalent binary-plaquette count $A/(4\ell_P^2\ln 2)$ using $\ell_0=\ell_P=1$ in the fixture. The continuous proxies are obtained from the assigned area.
 
 ```python
-# §22.2.7.1  -  Horizon Syndrome Latency and Boundary Cycle Density
+# §22.2.7.1  -  Horizon Syndrome Latency and Calibrated Boundary Entropy
 # Evaluates QECC stabilizer cycle latency divergence and boundary link capacity
 
 import numpy as np
@@ -14246,15 +14200,15 @@ def run_horizon_syndrome_latency():
 
         # Boundary surface area at radius r
         area = 4.0 * np.pi * (r**2)
-        
-        # Number of boundary-crossing directed graph links on 3-regular substrate (§16.2.5)
+
+        # Area-equivalent outgoing links under the independent link calibration (§22.2.5).
         n_links = area / (ell_0**2)
-        
-        # 4-to-1 projected independent 3-cycle stabilizers
-        n_cycles = 0.25 * n_links
-        
+
+        # Area-equivalent binary plaquettes in Planck units (§16.2.7).
+        n_faces = area / (4.0 * np.log(2.0))
+
         # Bekenstein-Hawking entropy
-        s_bh = 0.25 * area / (ell_0**2)
+        s_bh = n_faces * np.log(2.0)
 
         results.append({
             "r / r_s": f"{(r / r_s):.3f}",
@@ -14263,7 +14217,7 @@ def run_horizon_syndrome_latency():
             "Cycle Latency Delta_tau": f"{tau_cycle:.2f}" if np.isfinite(tau_cycle) else "inf",
             "Area A": f"{area:.1f}",
             "Links N_links": f"{n_links:.1f}",
-            "Cycles N_cycles": f"{n_cycles:.1f}",
+            "Area-equivalent N_f": f"{n_faces:.1f}",
             "S_BH (nats)": f"{s_bh:.1f}",
             "Phase State": causal_status
         })
@@ -14271,18 +14225,18 @@ def run_horizon_syndrome_latency():
     df = pd.DataFrame(results)
 
     horizon_area = 4.0 * np.pi * (r_s**2)
-    horizon_cycles = 0.25 * horizon_area / (ell_0**2)
-    s_horizon = 0.25 * horizon_area / (ell_0**2)
+    horizon_faces = horizon_area / (4.0 * np.log(2.0))
+    s_horizon = horizon_faces * np.log(2.0)
 
     output_lines = [
         "-" * 78,
-        "§22.2.7.1 Horizon Syndrome Latency and Boundary Cycle Density",
+        "§22.2.7.1 Horizon Syndrome Latency and Calibrated Boundary Entropy",
         "-" * 78,
         f"Black Hole Mass M: {M_bh:.1f} M_Pl",
         f"Schwarzschild Radius r_s: {r_s:.1f} ell_0",
         f"Horizon Area A_horizon: {horizon_area:.1f} ell_0^2",
-        f"Independent Horizon Cycle Count: {horizon_cycles:.1f}",
-        f"Bekenstein-Hawking Entropy S_BH: {s_horizon:.1f} nats (Factor 1/4 verified)",
+        f"Area-equivalent Binary Plaquettes: {horizon_faces:.1f}",
+        f"Bekenstein-Hawking Entropy S_BH: {s_horizon:.1f} nats (calibrated area model)",
         "-" * 78,
         df.to_markdown(index=False, tablefmt="github"),
         "-" * 78,
@@ -14303,33 +14257,33 @@ if __name__ == "__main__":
 **Simulation Results:**
 ```text
 ------------------------------------------------------------------------------
-§22.2.7.1 Horizon Syndrome Latency and Boundary Cycle Density
+§22.2.7.1 Horizon Syndrome Latency and Calibrated Boundary Entropy
 ------------------------------------------------------------------------------
 Black Hole Mass M: 50.0 M_Pl
 Schwarzschild Radius r_s: 100.0 ell_0
 Horizon Area A_horizon: 125663.7 ell_0^2
-Independent Horizon Cycle Count: 31415.9
-Bekenstein-Hawking Entropy S_BH: 31415.9 nats (Factor 1/4 verified)
+Area-equivalent Binary Plaquettes: 45323.6
+Bekenstein-Hawking Entropy S_BH: 31415.9 nats (calibrated area model)
 ------------------------------------------------------------------------------
-|   r / r_s |   Radius r |   Lapse N(r) |   Cycle Latency Delta_tau |           Area A |    Links N_links |   Cycles N_cycles |   S_BH (nats) | Phase State               |
-|-----------|------------|--------------|---------------------------|------------------|------------------|-------------------|---------------|---------------------------|
-|     0.5   |       50   |       0      |                    inf    |  31415.9         |  31415.9         |            7854   |        7854   | Desynchronized (Interior) |
-|     0.8   |       80   |       0      |                    inf    |  80424.8         |  80424.8         |           20106.2 |       20106.2 | Desynchronized (Interior) |
-|     0.99  |       99   |       0      |                    inf    | 123163           | 123163           |           30790.7 |       30790.7 | Desynchronized (Interior) |
-|     1.001 |      100.1 |       0.0316 |                    126.55 | 125915           | 125915           |           31478.8 |       31478.8 | Critical Latency          |
-|     1.01  |      101   |       0.0995 |                     40.2  | 128190           | 128190           |           32047.4 |       32047.4 | Critical Latency          |
-|     1.05  |      105   |       0.2182 |                     18.33 | 138544           | 138544           |           34636.1 |       34636.1 | Synchronized (Exterior)   |
-|     1.2   |      120   |       0.4082 |                      9.8  | 180956           | 180956           |           45238.9 |       45238.9 | Synchronized (Exterior)   |
-|     1.5   |      150   |       0.5774 |                      6.93 | 282743           | 282743           |           70685.8 |       70685.8 | Synchronized (Exterior)   |
-|     2     |      200   |       0.7071 |                      5.66 | 502655           | 502655           |          125664   |      125664   | Synchronized (Exterior)   |
-|     3     |      300   |       0.8165 |                      4.9  |      1.13097e+06 |      1.13097e+06 |          282743   |      282743   | Synchronized (Exterior)   |
+|   r / r_s |   Radius r |   Lapse N(r) |   Cycle Latency Delta_tau |           Area A |    Links N_links |   Area-equivalent N_f |   S_BH (nats) | Phase State               |
+|-----------|------------|--------------|---------------------------|------------------|------------------|-----------------------|---------------|---------------------------|
+|     0.5   |       50   |       0      |                    inf    |  31415.9         |  31415.9         |               11330.9 |        7854   | Desynchronized (Interior) |
+|     0.8   |       80   |       0      |                    inf    |  80424.8         |  80424.8         |               29007.1 |       20106.2 | Desynchronized (Interior) |
+|     0.99  |       99   |       0      |                    inf    | 123163           | 123163           |               44421.7 |       30790.7 | Desynchronized (Interior) |
+|     1.001 |      100.1 |       0.0316 |                    126.55 | 125915           | 125915           |               45414.3 |       31478.8 | Critical Latency          |
+|     1.01  |      101   |       0.0995 |                     40.2  | 128190           | 128190           |               46234.6 |       32047.4 | Critical Latency          |
+|     1.05  |      105   |       0.2182 |                     18.33 | 138544           | 138544           |               49969.3 |       34636.1 | Synchronized (Exterior)   |
+|     1.2   |      120   |       0.4082 |                      9.8  | 180956           | 180956           |               65266   |       45238.9 | Synchronized (Exterior)   |
+|     1.5   |      150   |       0.5774 |                      6.93 | 282743           | 282743           |              101978   |       70685.8 | Synchronized (Exterior)   |
+|     2     |      200   |       0.7071 |                      5.66 | 502655           | 502655           |              181294   |      125664   | Synchronized (Exterior)   |
+|     3     |      300   |       0.8165 |                      4.9  |      1.13097e+06 |      1.13097e+06 |              407912   |      282743   | Synchronized (Exterior)   |
 ------------------------------------------------------------------------------
 status: pass
 ------------------------------------------------------------------------------
 ```
 
 **Conclusion:**
-The radial numerical evaluation verifies that as the radial distance approaches the Schwarzschild boundary $r \to r_s = 100.0\ell_0$ from the exterior, the emergent Lapse function collapses from $N = 0.8165$ at $r = 3r_s$ to $N = 0.0316$ at $r = 1.001r_s$, driving the error-correction syndrome latency from $\Delta\tau_{\text{cycle}} = 4.90$ to $\Delta\tau_{\text{cycle}} = 126.55$ proper time units, before diverging to $\Delta\tau_{\text{cycle}} = \infty$ across the entire interior $r \le r_s$. At the horizon boundary, the geometric surface area $A_{\text{horizon}} = 125663.7\ell_0^2$ yields an exact 4-to-1 independent cycle stabilizer count $N_{\text{cycles}} = 31415.9$, matching the Bekenstein-Hawking entropy $S_{\text{BH}} = 31415.9\text{ nats}$ with a numerical ratio of exactly $0.2500$. These results confirm that event horizons operate as causal desynchronization boundaries of infinite syndrome latency and establish the Bekenstein prefactor from discrete plaquette tiling, validating the derivation in the Horizon Area-Entropy Equivalence Proof.
+The lapse in the fixture decreases to zero at the prescribed boundary and its reciprocal controls the reported latency. At $r_s=100\ell_P$ the assigned area is about $125663.7\ell_P^2$, giving about $31415.9$ nats for the calibrated binary model. The reported area-equivalent numbers are continuous proxies. The fixture uses the area normalization as input.
 
 ---
 
@@ -14340,7 +14294,7 @@ The radial numerical evaluation verifies that as the radial distance approaches 
 
 The operational nature of horizons (**Desynchronization Boundary** <Ref id="22.2.1" label="§22.2.1" />) recasts black holes from abstract geometric singularities into operational thresholds of computational latency. By demonstrating that the emergent Lapse function vanishes at the Schwarzschild radius ($N(r_s) = 0$), the framework establishes through latency divergence (**Divergence of Syndrome Latency** <Ref id="22.2.4" label="§22.2.4" />) that the physical proper time required to execute a single comonadic quantum error-correction cycle diverges to infinity ($\Delta\tau_{\text{cycle}} \to \infty$). This temporal freezing cleanly explains why classical signals cannot escape from the interior: the interior graph nodes are computationally decoupled from the exterior sequencer frame rate, halting outgoing causal feedback.
 
-Furthermore, analyzing the combinatorial structure of the boundary cut-set provides an exact, microscopic derivation of area entropy (**Horizon Area-Entropy Equivalence** <Ref id="22.2.2" label="§22.2.2" />). Because each directed graph edge puncturing the horizon represents an elementary unit of channel capacity, the total boundary link count scales as $N_{\text{links}} = A/\ell_0^2$. Grouping these links into gauge-invariant 4-link boundary plaquettes via cycle projection (**Holographic Plaquette Cycle Projection** <Ref id="22.2.6" label="§22.2.6" />) yields an independent stabilizer count of $N_{\text{cycles}} = A / (4\ell_0^2)$, explaining the factor of $1/4$ as a geometric consequence of the tripartite ribbon lattice without invoking continuous field approximations or ad-hoc parameter tuning.
+The outgoing-link count and the binary entropy use separate calibrated boundary representations. In the equiprobable plaquette model, the entropy at the assigned desynchronization boundary is $A/(4\ell_P^2)$ in units of $k_B$ (**Horizon Area-Entropy Equivalence** <Ref id="22.2.2" label="§22.2.2" />).
 
 While the desynchronization horizon permanently traps classical signals and enforces area-law entanglement, quantum fluctuations near the boundary induce discrete instanton swaps that lead to black hole evaporation. The investigation transitions in subsequent analysis to instanton-mediated evaporation processes (**Boundary Swap Hawking Evaporation** <Ref id="22.3.1" label="§22.3.1" />), examining how quantum island transitions preserve purity and trace the Page curve of quantum information recovery.
 
@@ -14352,7 +14306,7 @@ The black hole information paradox stands as the central conceptual crisis of mo
 
 Semiclassical quantum field theory fails to preserve information because it models the horizon as a static geometric boundary that emits thermal radiation without tracking the backreaction on microscopic entanglement degrees of freedom. In a continuum description, calculating the fine-grained entanglement entropy of the Hawking radiation yields a monotonically increasing curve that diverges at the evaporation endpoint, violating the fundamental bound set by the remaining Bekenstein-Hawking area. Without a discrete graph architecture that incorporates the interior core degrees of freedom into the generalized entropy calculation, continuum models cannot reproduce the turnaround required by Don Page's theorem.
 
-We resolve this paradox by proving the Unitary Black Hole Evaporation Theorem through discrete path-sum instantons and Ryu-Takayanagi quantum island transitions. We demonstrate that Hawking radiation corresponds to discrete topological edge swaps across the desynchronization boundary, transferring negative cycle flux into the interior while emitting entangled braid packets into the asymptotic network. At the Page time $t_{\text{Page}} \approx 0.5679 t_{\text{evap}}$, the generalized minimal cut shifts from the empty set to the interior saturated core boundary, causing the radiation entanglement entropy to turn over and follow the shrinking horizon area down to exactly zero nats upon final evaporation.
+We resolve this paradox by proving the Unitary Black Hole Evaporation Theorem through discrete path-sum instantons and Ryu-Takayanagi quantum island transitions. We demonstrate that Hawking radiation corresponds to discrete topological edge swaps across the desynchronization boundary, transferring negative cycle flux into the interior while emitting entangled braid packets into the asymptotic network. At the Page time $t_{\text{Page}} \approx 0.5680 t_{\text{evap}}$, the generalized minimal cut shifts from the empty set to the interior saturated core boundary, causing the radiation entanglement entropy to turn over and follow the shrinking horizon area down to exactly zero nats upon final evaporation.
 
 ---
 
@@ -14385,7 +14339,7 @@ $$
 S(\text{Rad}, t) = \min\left(S_{\text{semi}}(\text{Rad}, t), \frac{A(\mathcal{H}, t)}{4\ell_0^2} + S_{\text{bulk}}(I)\right)
 $$
 
-turning over at the Page time $t_{\text{Page}} \approx 0.5679 t_{\text{evap}}$ and terminating in a pure state ($S_{\text{rad}}(t_{\text{evap}}) = 0$), establishing complete quantum information recovery.
+turning over at the Page time $t_{\text{Page}} \approx 0.5680 t_{\text{evap}}$ and terminating in a pure state ($S_{\text{rad}}(t_{\text{evap}}) = 0$), establishing complete quantum information recovery.
 
 ### 22.3.2.1 Commentary: Argument Outline {#22.3.2.1}
 
@@ -14562,7 +14516,7 @@ As each Hawking emission event removes a 3-cycle from the boundary cut-set, the 
 :::info[**Turnover of the Radiation Entanglement Entropy via Minimal Surface Island Transition**]
 :::
 
-Let $S_{\text{gen}}(\text{Rad})$ be the generalized entanglement entropy of the radiated Hawking field computed via the Ryu-Takayanagi island formula. Then at the Page time $t_{\text{Page}} \approx 0.5679 t_{\text{evap}}$, the globally minimizing extremal surface shifts discontinuously from the empty set $\emptyset$ to the horizon boundary $\partial \mathcal{H}$:
+Suppose the island prescription for the radiation has only the empty and horizon branches as minimizing candidates, with the stipulated semiclassical production rate and zero bulk entropy for the horizon branch. Then the minimizing branch is the empty island before $t_{\text{Page}}=[1-(4/7)^{3/2}]t_{\text{evap}}\approx0.5680\,t_{\text{evap}}$ and the horizon island afterward, with a tie at the crossing:
 
 $$
 S(\text{Rad}, t) = 
@@ -14581,7 +14535,7 @@ initiating the purification phase of the radiated quantum information.
 
 **I. Generalized Entropy Functional Formulation**
 
-In accordance with **Ryu-Takayanagi Correspondence** <Ref id="16.1.2" label="§16.1.2" /> and **Min-Cut Entropy Identity** <Ref id="16.1.4" label="§16.1.4" />, the fine-grained entanglement entropy of a boundary subregion $\text{Rad}$ is given by the generalized entropy minimization:
+Assume the generalized entropy prescription for the admitted radiation sector and its candidate islands. The fixed-cut entropy calculation in **Code-Model Entropy Identity** <Ref id="16.1.5" label="§16.1.5" /> explains the area-plus-bulk form for one code split. Here the island prescription gives the additional minimization over candidate splits:
 
 $$
 S(\text{Rad}) = \min_{I} \left[\frac{\text{Area}(\partial I)}{4G} + S_{\text{bulk}}(\text{Rad} \cup I)\right]
@@ -14591,9 +14545,13 @@ where $I \subset V$ represents a candidate quantum island in the interior graph.
 
 **II. Candidate Extremal Surfaces**
 
-There are two competing extremal surfaces on the graph:
-1.  **Trivial Island ($I = \emptyset$):** $\text{Area}(\partial \emptyset) = 0$, yielding the semiclassical cumulative entropy $S_{\text{semi}}(\text{Rad}, t) = \frac{4}{3} S_0 \left[1 - \left(1 - \frac{t}{t_{\text{evap}}}\right)^{2/3}\right]$.
-2.  **Horizon Island ($I = V_{\text{core}}$):** $\partial I = \mathcal{H}_{\text{desync}}$, with vanishing bulk entanglement $S_{\text{bulk}}(\text{Rad} \cup V_{\text{core}}) = 0$ due to pure-state closure, yielding $S_{\text{island}}(t) = \frac{A(\mathcal{H}, t)}{4\ell_0^2} = S_0 \left(1 - \frac{t}{t_{\text{evap}}}\right)^{2/3}$.
+Let $u(t)=1-t/t_{\text{evap}}$ for $0\le t\le t_{\text{evap}}$. The area along the contraction law is $A(t)/A(0)=[M(t)/M_0]^2=u(t)^{2/3}$ (**Negative Flux Horizon Contraction** <Ref id="22.3.4" label="§22.3.4" />). Let $S_0=A(0)/(4\ell_P^2)>0$ in the calibrated entropy units (**Horizon Area-Entropy Equivalence** <Ref id="22.2.2" label="§22.2.2" />). For the empty island the area term is zero and the stipulated entropy production is $4/3$ times the decrease of the horizon term. For the horizon island the bulk term is zero by hypothesis. The two values are therefore
+
+$$
+S_{\text{semi}}(t)=\frac43\left(S_0-\frac{A(t)}{4\ell_P^2}\right)
+=\frac43S_0[1-u(t)^{2/3}],\qquad
+S_{\text{island}}(t)=\frac{A(t)}{4\ell_P^2}=S_0u(t)^{2/3}.
+$$
 
 **III. Minimal Cut Intersection and Page Time Turnover**
 
@@ -14621,7 +14579,7 @@ $$
 
 **IV. Entropy Inversion Closure**
 
-For $t > t_{\text{Page}}$, the island branch dominates ($S_{\text{island}} < S_{\text{semi}}$), forcing $S(\text{Rad}, t)$ to decrease monotonically alongside the shrinking horizon area. Therefore, the minimal surface shifts to the horizon island at the Page time.
+The difference $S_{\text{semi}}-S_{\text{island}}=(S_0/3)(4-7u^{2/3})$ strictly increases because $u$ decreases from one to zero and $S_0>0$. The difference is negative before the unique crossing and positive after it. Hence the empty island minimizes before the crossing, both tie at it, and the horizon island minimizes afterward under the stated candidate hypothesis.
 
 Q.E.D.
 
@@ -14630,7 +14588,7 @@ Q.E.D.
 :::info[**Geometric and Information-Theoretic Significance of Quantum Island Formation**]
 :::
 
-The quantum island transition at $t_{\text{Page}} \approx 0.5679 t_{\text{evap}}$ represents the exact mathematical mechanism that restores unitarity to black hole evaporation. Before the Page time, the emitted Hawking radiation contains fewer qubits than the remaining black hole, meaning the radiation appears predominantly thermal and entangled with the interior. During this early phase, the minimal cut is the empty set, allowing the entanglement entropy $S(\text{Rad})$ to rise steadily.
+The quantum island transition at $t_{\text{Page}} \approx 0.5680 t_{\text{evap}}$ represents the exact mathematical mechanism that restores unitarity to black hole evaporation. Before the Page time, the emitted Hawking radiation contains fewer qubits than the remaining black hole, meaning the radiation appears predominantly thermal and entangled with the interior. During this early phase, the minimal cut is the empty set, allowing the entanglement entropy $S(\text{Rad})$ to rise steadily.
 
 Once more than half of the black hole's entropy has been radiated (at $t = t_{\text{Page}}$), the capacity of the remaining horizon becomes smaller than the entanglement of the radiation. In graph theory, the flow of information is governed by the global minimum cut. The minimal surface abruptly jumps from the exterior to wrap around the interior core, incorporating the saturated core into the entanglement wedge of the radiation. From this moment onward, new Hawking emissions do not increase entanglement; instead, they carry away quantum correlations that purify the earlier radiation, forcing the entropy curve to turn downward.
 
@@ -14710,7 +14668,7 @@ By **Negative Flux Horizon Contraction** <Ref id="22.3.4" label="§22.3.4" />, t
 
 **III. Quantum Island Turnover at the Page Time**
 
-Applying **Ryu-Takayanagi Island Min-Cut Shift** <Ref id="22.3.5" label="§22.3.5" />, the generalized entropy minimal cut shifts from the trivial empty set to the horizon boundary at $t_{\text{Page}} / t_{\text{evap}} = 1 - (4/7)^{3/2} \approx 0.5679$. Beyond this turnover, the fine-grained entropy of the radiation follows the shrinking horizon capacity $S(\text{Rad}, t) = S_{\text{BH}}(t)$.
+Under the two-candidate premises, the generalized entropy minimal cut shifts from the empty island to the horizon island at $t_{\text{Page}}/t_{\text{evap}}=1-(4/7)^{3/2}\approx0.5680$ (**Ryu-Takayanagi Island Min-Cut Shift** <Ref id="22.3.5" label="§22.3.5" />). Beyond this turnover, the fine-grained entropy of the radiation follows the shrinking horizon capacity $S(\text{Rad}, t)=S_{\text{BH}}(t)$.
 
 **IV. Final Pure State Recovery**
 
@@ -14752,7 +14710,7 @@ def run_page_curve_integration():
     # Theoretical Page time where S_rad(semiclassical) = S_BH(t)
     # S_rad_semi = (4/3) * S_0 * (1 - (1 - t/t_evap)^(2/3))
     # Setting equal to S_0 * (1 - t/t_evap)^(2/3) yields (1 - t/t_evap)^(2/3) = 4/7
-    # t_Page / t_evap = 1 - (4/7)^(1.5) approx 0.5679
+    # t_Page / t_evap = 1 - (4/7)^(1.5)
     t_page_ratio = 1.0 - (4.0 / 7.0)**1.5
     t_page = t_page_ratio * t_evap
 
@@ -14773,7 +14731,7 @@ def run_page_curve_integration():
         # Cumulative semiclassical radiation entropy without quantum islands
         s_semi = (4.0 / 3.0) * S_0 * (1.0 - (rem_factor**(2.0 / 3.0)))
         
-        # Fine-grained radiation entanglement entropy from Ryu-Takayanagi island rule (§16.3.1)
+        # Radiation entropy under the assumed island prescription (§22.3.5).
         # S_rad(t) = min(S_semi, S_BH(t))
         s_rad_island = min(s_semi, s_bh)
         
@@ -14797,7 +14755,7 @@ def run_page_curve_integration():
         "-" * 78,
         f"Initial Black Hole Mass M_0: {M_0:.1f} M_Pl",
         f"Initial Bekenstein-Hawking Entropy S_0: {S_0:.1f} nats",
-        f"Calculated Page Time Ratio t_Page / t_evap: {t_page_ratio:.4f} (~56.79% lifetime)",
+        f"Calculated Page Time Ratio t_Page / t_evap: {t_page_ratio:.4f} (~{t_page_ratio:.2%} lifetime)",
         f"Maximum Entanglement Entropy at Page Time: {S_0 * ((4.0/7.0)):.1f} nats",
         f"Final Radiation Entanglement Entropy S_rad(t_evap): 0.0 nats (Pure state: pass)",
         "-" * 78,
@@ -14824,7 +14782,7 @@ if __name__ == "__main__":
 ------------------------------------------------------------------------------
 Initial Black Hole Mass M_0: 100.0 M_Pl
 Initial Bekenstein-Hawking Entropy S_0: 125663.7 nats
-Calculated Page Time Ratio t_Page / t_evap: 0.5680 (~56.79% lifetime)
+Calculated Page Time Ratio t_Page / t_evap: 0.5680 (~56.80% lifetime)
 Maximum Entanglement Entropy at Page Time: 71807.8 nats
 Final Radiation Entanglement Entropy S_rad(t_evap): 0.0 nats (Pure state: pass)
 ------------------------------------------------------------------------------
@@ -14845,7 +14803,7 @@ status: pass
 ```
 
 **Conclusion:**
-The numerical integration of the dual-branch radiation entropy dynamics demonstrates that the fine-grained entanglement entropy of the emitted Hawking radiation initially increases along the semiclassical branch from $S_{\text{rad}} = 0.0$ to a maximum of $S_{\text{rad}} = 71807.8\text{ nats}$ at the Page turnover time $t_{\text{Page}} / t_{\text{evap}} = 0.5680$ (56.79% of total lifetime). At this critical juncture, the active minimal-cut surface shifts from the trivial empty set to the horizon boundary (incorporating the interior core island), forcing the entanglement entropy to turn downward and strictly follow the decreasing Bekenstein-Hawking horizon capacity from $S_{\text{BH}} = 71807.8\text{ nats}$ down to $S_{\text{rad}} = 0.0\text{ nats}$ at complete evaporation $t = t_{\text{evap}}$. These numerical findings verify the restoration of full quantum purity and the absence of information loss, validating the derivation in the Unitary Black Hole Evaporation Proof.
+The numerical integration of the dual-branch radiation entropy dynamics demonstrates that the fine-grained entanglement entropy of the emitted Hawking radiation initially increases along the semiclassical branch from $S_{\text{rad}} = 0.0$ to a maximum of $S_{\text{rad}} = 71807.8\text{ nats}$ at the Page turnover time $t_{\text{Page}} / t_{\text{evap}} \approx 0.5680$ (56.80% of total lifetime). At this critical juncture, the active minimal-cut surface shifts from the trivial empty set to the horizon boundary (incorporating the interior core island), forcing the entanglement entropy to turn downward and strictly follow the decreasing Bekenstein-Hawking horizon capacity from $S_{\text{BH}} = 71807.8\text{ nats}$ down to $S_{\text{rad}} = 0.0\text{ nats}$ at complete evaporation $t = t_{\text{evap}}$. These numerical findings verify the branch comparison within the stipulated model.
 
 ---
 
@@ -14856,7 +14814,7 @@ The numerical integration of the dual-branch radiation entropy dynamics demonstr
 
 Under unitary evaporation dynamics (**Unitary Black Hole Evaporation** <Ref id="22.3.2" label="§22.3.2" />), the information paradox is fully resolved when gravitational collapse is analyzed on a discrete relational graph. By proving that Hawking radiation is driven by discrete topological instanton swaps across the desynchronization boundary, the framework shows that energy emission is accompanied by a continuous negative cycle flux into the interior. Through horizon contraction (**Negative Flux Horizon Contraction** <Ref id="22.3.4" label="§22.3.4" />), this process deflates the horizon surface area according to $A(t) = A_0(1 - t/t_{\text{evap}})^{2/3}$ while transferring microscopic entanglement degrees of freedom into the asymptotic radiation field.
 
-The decisive turning point occurs at the Page time $t_{\text{Page}} \approx 0.5679 t_{\text{evap}}$, where island min-cut transitions (**Ryu-Takayanagi Island Min-Cut Shift** <Ref id="22.3.5" label="§22.3.5" />) shift the minimal-cut surface from the exterior to encompass the saturated interior core. This geometric island transition forces the fine-grained radiation entanglement entropy to turn over via pure state recovery (**Zero-Entropy Final Pure Recovery** <Ref id="22.3.6" label="§22.3.6" />), decoupling the microscopic quantum state from semiclassical thermal divergences. As the final Planckian core dissipates, the radiation entropy reaches exactly zero nats, proving that the evaporation process is mathematically and physically unitary.
+The decisive turning point occurs at the Page time $t_{\text{Page}} \approx 0.5680 t_{\text{evap}}$, where island min-cut transitions (**Ryu-Takayanagi Island Min-Cut Shift** <Ref id="22.3.5" label="§22.3.5" />) shift the minimal-cut surface from the exterior to encompass the saturated interior core. This geometric island transition forces the fine-grained radiation entanglement entropy to turn over via pure state recovery (**Zero-Entropy Final Pure Recovery** <Ref id="22.3.6" label="§22.3.6" />), decoupling the microscopic quantum state from semiclassical thermal divergences. As the final Planckian core dissipates, the radiation entropy reaches exactly zero nats, proving that the evaporation process is mathematically and physically unitary.
 
 Having established how microscopic graph dynamics govern the collapse, horizon physics, and complete evaporation of extreme vacuum gravitational states, we must investigate how these topological principles manifest in high-density degenerate matter. The investigation transitions in subsequent analysis to dense fermionic assemblies (**Degenerate Tripartite Braid Media** <Ref id="22.4.1" label="§22.4.1" />), deriving the Tolman-Oppenheimer-Volkoff mass threshold and analyzing the structural stability of relativistic compact stars.
 
@@ -16489,7 +16447,7 @@ Having completed the derivation of the four output domains in Part 4 (Inflation,
 | $N(r)$ | Emergent gravitational lapse function in regular black hole core | [§22.1.7](/monograph/output/extremes/22.1/#22.1.7) |
 | $R_{\text{core}}$ | Minimum quantum core radius of non-singular regular black holes | [§22.1.8.1](/monograph/output/extremes/22.1/#22.1.8.1) |
 | $\mathcal{H}_{\text{desync}}$ | Causal desynchronization horizon boundary ($N(x)=0$) | [§22.2.1](/monograph/output/extremes/22.2/#22.2.1) |
-| $S(\mathcal{H})$ | Horizon Bekenstein-Hawking boundary graph entropy ($A(\mathcal{H})/(4\ell_0^2)$) | [§22.2.2](/monograph/output/extremes/22.2/#22.2.2) |
+| $S(\mathcal{H})$ | Horizon boundary entropy ($S/k_B=A(\mathcal H)/(4\ell_P^2)$) | [§22.2.2](/monograph/output/extremes/22.2/#22.2.2) |
 | $\Delta\tau_{\text{cycle}}(r)$ | Proper-time error-correction syndrome extraction latency | [§22.2.4](/monograph/output/extremes/22.2/#22.2.4) |
 | $\hat{\mathcal{E}}_{\text{Hawking}}$ | Boundary swap Hawking evaporation unitary transition operator | [§22.3.1](/monograph/output/extremes/22.3/#22.3.1) |
 | $t_{\text{Page}}$ | Unitary quantum island entanglement turnover Page time ($\approx 0.5679 t_{\text{evap}}$) | [§22.3.2](/monograph/output/extremes/22.3/#22.3.2) |

@@ -28,7 +28,25 @@ theorem emergent_dynamics_scheduler {N : ℕ} (G G' : TimestampedGraph (Fin N))
     (∀ e, (evolutionOperator G A D).H e ≤ M + 1) :=
   ⟨evolution_height_shift shift A D incoming, evolution_height_bound G A D M bound⟩
 
+theorem emergent_dynamics_frozen_kernel {N : ℕ} (G : TimestampedGraph (Fin N))
+    (causal : CausalAdjacency G.E) (μ catalyst : ℝ) (mu : 0 ≤ μ) (cat : 0 ≤ catalyst) :
+    let kernel := frozenTickKernel G μ catalyst mu cat
+    (∑ H : FrozenSuccessor G, kernel.weight H) = 1 ∧
+    ((∑ H : FrozenSuccessor G, kernel.weight H *
+        ((directedTriangleCount H.val.E : ℝ) - (directedTriangleCount G.E : ℝ))) =
+      (∑ t ∈ canonicalCandidateTriads G \ canonicalActiveTriads G,
+        frozenTriadBirth G μ t * frozenTriadRetention G μ catalyst t) -
+      ∑ t ∈ canonicalActiveTriads G, (1 - frozenTriadRetention G μ catalyst t)) ∧
+    ((∀ ξ : FrozenTickOutcome G, 0 < (frozenTickLaw G μ catalyst mu cat).weight ξ →
+      (realizeFrozenTick G ξ).E = G.E) ↔
+      (IsEmpty (TriangleSite G) ∧
+        ∀ a : AdditionSite G, ∃ a' : AdditionSite G, additionSiteEdge a' = (additionSiteEdge a).swap)) :=
+  ⟨frozen_tick_kernel_normalized G μ catalyst mu cat,
+    frozen_kernel_conditional_triangle_drift G μ catalyst mu cat,
+    frozen_tick_kernel_quiescent G causal μ catalyst mu cat⟩
+
 end QBDMathlib.Ch04
 
 #print axioms QBDMathlib.Ch04.emergent_dynamics
 #print axioms QBDMathlib.Ch04.emergent_dynamics_scheduler
+#print axioms QBDMathlib.Ch04.emergent_dynamics_frozen_kernel

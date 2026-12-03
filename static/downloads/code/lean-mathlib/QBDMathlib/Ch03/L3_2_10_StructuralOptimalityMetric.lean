@@ -1,4 +1,6 @@
 import Mathlib.Analysis.SpecialFunctions.Log.Base
+import Mathlib.Analysis.Convex.Jensen
+import Mathlib.Analysis.Convex.SpecificFunctions.Basic
 
 namespace QBDMathlib.Ch03
 
@@ -46,6 +48,35 @@ theorem structuralOptimalityScore_monotonicity (A H : ℝ) :
   constructor <;> intro order x _ y _ le <;> unfold structuralOptimalityScore <;>
     nlinarith [mul_nonneg (sub_nonneg.mpr le) (sub_nonneg.mpr order)]
 
+/-- The entropy is bounded by the logarithm of the orbit count, and hence of the vertex count. -/
+theorem orbitEntropy_le_logb_card {m N : ℕ} (orbits : Fin m → ℕ) (mpos : 0 < m)
+    (positive : ∀ j, 0 < orbits j) (total : ∑ j, orbits j = N) :
+    orbitEntropy N orbits ≤ Real.logb 2 m ∧ orbitEntropy N orbits ≤ Real.logb 2 N := by
+  have card : m ≤ N := by
+    calc
+      m = ∑ _j : Fin m, (1 : ℕ) := by simp
+      _ ≤ ∑ j, orbits j := Finset.sum_le_sum fun j _ => positive j
+      _ = N := total
+  have Npos : (0 : ℝ) < N := by exact_mod_cast mpos.trans_le card
+  let p := fun j => (orbits j : ℝ) / N
+  have ppos (j : Fin m) : 0 < p j := div_pos (by exact_mod_cast positive j) Npos
+  have normalized : ∑ j, p j = 1 := by
+    have castTotal : ∑ j, (orbits j : ℝ) = N := by exact_mod_cast total
+    simp [p, ← Finset.sum_div, castTotal, Npos.ne']
+  have inverseMean : ∑ j, p j * (p j)⁻¹ = (m : ℝ) := by
+    simp [ne_of_gt (ppos _)]
+  have jensen := strictConcaveOn_log_Ioi.concaveOn.le_map_sum
+    (t := Finset.univ) (w := p) (p := fun j => (p j)⁻¹)
+    (fun j _ => (ppos j).le) normalized (fun j _ => inv_pos.mpr (ppos j))
+  simp only [smul_eq_mul, Real.log_inv, mul_neg, Finset.sum_neg_distrib] at jensen
+  rw [inverseMean] at jensen
+  have entropy : orbitEntropy N orbits ≤ Real.logb 2 m := by
+    change -(∑ j, p j * (Real.log (p j) / Real.log 2)) ≤ Real.log m / Real.log 2
+    simp only [← mul_div_assoc, ← Finset.sum_div, ← neg_div]
+    exact div_le_div_of_nonneg_right jensen (Real.log_pos (by norm_num)).le
+  exact ⟨entropy, entropy.trans (Real.logb_le_logb_of_le (by norm_num)
+    (by exact_mod_cast mpos) (by exact_mod_cast card))⟩
+
 end
 
 end QBDMathlib.Ch03
@@ -54,4 +85,4 @@ end QBDMathlib.Ch03
 #print axioms QBDMathlib.Ch03.orbitEntropy_nonneg
 #print axioms QBDMathlib.Ch03.structuralOptimalityScore_endpoints
 #print axioms QBDMathlib.Ch03.structuralOptimalityScore_sandwich
-#print axioms QBDMathlib.Ch03.structuralOptimalityScore_monotonicity
+#print axioms QBDMathlib.Ch03.orbitEntropy_le_logb_card

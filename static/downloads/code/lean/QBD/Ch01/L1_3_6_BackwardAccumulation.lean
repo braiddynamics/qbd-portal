@@ -256,7 +256,7 @@ theorem edgeCount_delAdjacency {N : Nat} (G : FinDiGraph N) (u v : Fin N)
 structure SubstrateTrajectory (N : Nat) where
   initial : CausalGraphSubstrate N
   initial_valid : initial.Valid
-  choose : (t : Nat) → (G : CausalGraphSubstrate N) → Option (ElementaryTaskSpace G)
+  choose : (t : LogicalTime) → (G : CausalGraphSubstrate N) → Option (ElementaryTaskSpace G)
 
 private def applyOptionalEdit {N : Nat} {G : CausalGraphSubstrate N}
     (task : Option (ElementaryTaskSpace G)) : CausalGraphSubstrate N :=
@@ -265,7 +265,7 @@ private def applyOptionalEdit {N : Nat} {G : CausalGraphSubstrate N}
   | some edit => edit.apply
 
 /-- The observation index advances on idle steps as well as edits. -/
-def SubstrateTrajectory.state {N : Nat} (traj : SubstrateTrajectory N) : Nat → CausalGraphSubstrate N
+def SubstrateTrajectory.state {N : Nat} (traj : SubstrateTrajectory N) : LogicalTime → CausalGraphSubstrate N
   | 0 => traj.initial
   | t + 1 => applyOptionalEdit (traj.choose t (traj.state t))
 

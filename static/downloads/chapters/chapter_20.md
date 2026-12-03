@@ -17,9 +17,9 @@ Continuous fluid mechanics resolves this structural deadlock by postulating ad h
 Quantum Braid Dynamics resolves the primordial plasma paradox by establishing the microscopic graph dynamics of photon-braid scattering and geometric decoupling. High-frequency graph updates drive the photon motif ensemble to ergodic blackbody equilibrium on the trivalent substrate. Recombination is derived as a topological phase transition where multi-level atomic braid binding overcomes photo-dissociation, releasing photon motifs to propagate freely along causal graph paths. Gravitational potential wells formed by primordial 3-cycle overdensities modulate photon frequencies through the discrete Lapse function, deriving the Sachs-Wolfe temperature anisotropies directly from causal graph geometry.
 
 :::tip[Preconditions and Goals]
-* Derive blackbody equilibrium of the primordial photon-braid plasma from ergodic mixing under high-frequency graph updates.
-* Establish the non-equilibrium multi-level braid recombination kinetics governing hydrogen atom synthesis on discrete ladders.
-* Compute the Sachs-Wolfe temperature anisotropies from gravitational time dilation in low-Lapse 3-cycle potential wells.
+* Derive blackbody equilibrium of the primordial photon-braid plasma from ergodic high-frequency updates.
+* Establish non-equilibrium multi-level braid recombination kinetics for hydrogen synthesis on discrete ladders.
+* Compute Sachs-Wolfe temperature anisotropies from gravitational time dilation in low-Lapse 3-cycle wells.
 * Derive the photon optical depth and visibility function profile fixing the Last Scattering Surface.
 * Prove the Recombination Decoupling Transition releasing the fossilized cosmic microwave background spectrum.
 :::

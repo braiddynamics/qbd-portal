@@ -160,9 +160,20 @@ theorem geometric_closure_triangle {V : Type u} {G : DiGraph V} {v w u : V}
   obtain ⟨⟨vw, wu, vu, first, second⟩, _⟩ := admitted
   exact ⟨⟨vw, wu, vu, Or.inl first, Or.inl second⟩, Or.inr rfl⟩
 
+/-- The return edge closes the admitted triangle, whose two original edges have unique support. -/
+theorem geometric_closure_unique_triangle {G : DiGraph V} {v w u : V}
+    (admitted : GeometricConstructibility G v w u) :
+    let G' := DiGraph.mk (fun a b => G.Adj a b ∨ (a, b) = (u, v))
+    G'.ThreeCycle v w u ∧ ¬ G.Adj v u ∧
+      (∀ z, G.TwoPath v z u → z = w) ∧
+      (DirectedCausalLink G.Adj → ∀ z, G.Adj v z ∧ G.Adj z u → z = w) :=
+  ⟨geometric_closure_triangle admitted, admitted.2.1,
+    fun z path => admitted.2.2 z path.2.2.2, fun _ => admitted.2.2⟩
+
 end QBD.Ch02
 
 #print axioms QBD.Ch02.puc_iff_short_paths_cardinality
 #print axioms QBD.Ch02.puc_iff_short_paths_singleton
 #print axioms QBD.Ch02.puc_precludes_alternative_intermediate
 #print axioms QBD.Ch02.geometric_closure_triangle
+#print axioms QBD.Ch02.geometric_closure_unique_triangle

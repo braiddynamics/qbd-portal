@@ -1,62 +1,50 @@
-import numpy as np
-from itertools import product, combinations
+"""Check the integral E8 Gram matrix and its minimum nonzero norm."""
 
-def run_heterotic_isomorphism_suite():
-    """§17.4.8.1: build E8 simple-root basis, check det(G)=1 (unimodular) and even lattice min norm^2=2."""
-    print("Heterotic String Isomorphism & E8 Unimodular Gram Matrix Suite (Section 17.4.8.1)")
-    print("=" * 80)
+from fractions import Fraction
+from itertools import combinations, product
 
-    # 1. Construct 8 Simple Roots for E8 Root Lattice
-    alpha1 = np.array([1.0, -1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0])
-    alpha2 = np.array([0.0, 1.0, -1.0, 0.0, 0.0, 0.0, 0.0, 0.0])
-    alpha3 = np.array([0.0, 0.0, 1.0, -1.0, 0.0, 0.0, 0.0, 0.0])
-    alpha4 = np.array([0.0, 0.0, 0.0, 1.0, -1.0, 0.0, 0.0, 0.0])
-    alpha5 = np.array([0.0, 0.0, 0.0, 0.0, 1.0, -1.0, 0.0, 0.0])
-    alpha6 = np.array([0.0, 0.0, 0.0, 0.0, 0.0, 1.0, -1.0, 0.0])
-    alpha7 = np.array([0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 1.0, 0.0])
-    alpha8 = np.array([-0.5, -0.5, -0.5, -0.5, -0.5, -0.5, -0.5, -0.5])
-    
-    B_E8 = np.vstack([alpha1, alpha2, alpha3, alpha4, alpha5, alpha6, alpha7, alpha8])
 
-    # 2. Compute Gram Matrix G = B * B^T
-    G_gram = B_E8 @ B_E8.T
-    det_G = float(np.linalg.det(G_gram))
-    
-    print(f"{'Metric Property':<24} | {'Calculated Value':<20} | {'Theoretical Target':<20} | {'Status'}")
-    print("-" * 88)
-    print(f"{'Simple Root Count':<24} | {B_E8.shape[0]:<20} | {8:<20} | {'pass'}")
-    print(f"{'Gram Determinant':<24} | {det_G:<20.10f} | {1.0000000000:<20.10f} | {'pass (Unimodular)'}")
-    print(f"{'Simple Root Norm^2':<24} | {G_gram[0,0]:<20.1f} | {2.0:<20.1f} | {'pass (Even Lattice)'}")
-    print("-" * 88)
+def determinant(matrix):
+    entries = [[Fraction(value) for value in row] for row in matrix]
+    result = Fraction(1)
+    for i, row in enumerate(entries):
+        pivot = row[i]
+        result *= pivot
+        for other in entries[i + 1 :]:
+            scale = other[i] / pivot
+            other[i:] = [value - scale * basis for value, basis in zip(other[i:], row[i:])]
+    return result
 
-    # 3. Full 240 Root Generation & Tachyonic Stability
-    roots_D8 = []
-    for i, j in combinations(range(8), 2):
-        for s1, s2 in product([1, -1], repeat=2):
-            v = np.zeros(8); v[i]=s1; v[j]=s2
-            roots_D8.append(v)
-            
-    roots_Spinor = []
-    for signs in product([-0.5, 0.5], repeat=8):
-        v = np.array(signs)
-        if np.sum(v < 0) % 2 == 0: 
-            roots_Spinor.append(v)
-            
-    roots_E8 = np.vstack((roots_D8, roots_Spinor))
-    norms_sq = np.sum(roots_E8**2, axis=1)
-    min_norm_sq = float(np.min(norms_sq))
-    is_even_lattice = np.allclose(norms_sq % 2.0, 0.0)
 
-    print(f"Heterotic E8 Lattice Stability & Parity Analysis:")
-    print(f"  Total E8 Root Multiplicity: {len(roots_E8):<4} (112 D8 Vector + 128 Spinor)")
-    print(f"  Strict Even Lattice Check:  {str(is_even_lattice):<4} (All <v,v> in 2Z)")
-    print(f"  Min Square Norm (m^2_min):  {min_norm_sq:<4.1f} (GSO Parity Protection: No Tachyons)")
-    print("-" * 88)
-    print("checks:")
-    print("1. Primitive Basis Gram Matrix       : pass (Explicit Simple Roots B_E8 Constructed)")
-    print("2. E8 Unimodularity (Modular Invar)  : pass (det(G) = 1.0000000000 Exact)")
-    print("3. GSO Projection Tachyonic Stability: pass (m^2_min = 2.0 > 0 Confirmed)")
-    print("=" * 80)
+def verify_lattice():
+    units = [tuple(2 * (i == j) for j in range(8)) for i in range(8)]
+    basis = [
+        tuple(a - b for a, b in zip(units[i], units[i + 1])) for i in range(6)
+    ]
+    basis.append(tuple(a + b for a, b in zip(units[5], units[6])))
+    basis.append((-1,) * 8)
+    doubled_products = [[sum(a * b for a, b in zip(x, y)) for y in basis] for x in basis]
+    assert all(value % 4 == 0 for row in doubled_products for value in row)
+    gram = [[value // 4 for value in row] for row in doubled_products]
+    assert all(gram[i][i] == 2 for i in range(8))
+    det = determinant(gram)
+    assert det == 1
+    # An integral Gram matrix with even diagonal gives even norms for all integer combinations.
+    integer_roots = [
+        tuple(first if k == i else second if k == j else 0 for k in range(8))
+        for i, j in combinations(range(8), 2)
+        for first, second in product((-2, 2), repeat=2)
+    ]
+    spinor_roots = [v for v in product((-1, 1), repeat=8) if v.count(-1) % 2 == 0]
+    roots = integer_roots + spinor_roots
+    assert len(set(roots)) == 240
+    assert all(sum(value * value for value in root) == 8 for root in roots)
+    print("E8 integral Gram matrix (Section 17.4.8.1)")
+    print(f"Exact determinant: {det}")
+    print("Integral Gram matrix with even diagonal: pass")
+    print(f"Norm-two root multiplicity: {len(roots)}")
+    print("Minimum nonzero lattice norm squared: 2")
+
 
 if __name__ == "__main__":
-    run_heterotic_isomorphism_suite()
+    verify_lattice()

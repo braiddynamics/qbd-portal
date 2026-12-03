@@ -1,0 +1,5 @@
+module
+
+public import QBDMathlib.Ch12.T12_1_2_SmoothManifoldLimit
+public import QBDMathlib.Ch12.T12_2_2_TensorialContinuumLimit
+public import QBDMathlib.Ch12.T12_3_2_SignatureSelectivity

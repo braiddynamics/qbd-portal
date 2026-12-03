@@ -1,3 +1,5 @@
+import QBDMathlib.Ch05.L5_5_10_IidDiamondCountConcentration
+import Mathlib.Algebra.Order.Floor.Semiring
 import QBD.Ch05.L5_5_3_BoundedDegree
 import QBDMathlib.Ch05.Defs
 
@@ -32,7 +34,20 @@ theorem addition_tail_of_coupling {Ω : Type*} [Fintype Ω] (law : FiniteLaw Ω)
   · simp [h, h.trans (ordered ω)]
   · by_cases h' : threshold ≤ dominating ω <;> simp [h, h', law.nonneg ω]
 
+theorem bounded_degree_exponential_tail {M : ℕ} (p t : ℝ)
+    (p0 : 0 ≤ p) (p1 : p ≤ 1) (positive : 0 < t)
+    (retained : (Fin M → Bool) → ℕ)
+    (ordered : ∀ ω, retained ω ≤ ∑ i, if ω i then 1 else 0) :
+    (∑ ω, if (M : ℝ) * p + t ≤ (retained ω : ℝ)
+      then (iidHitLaw M p p0 p1).weight ω else 0) ≤
+      Real.exp (-(t ^ 2) / (2 * ((M : ℝ) * p * (1 - p) + t / 3))) := by
+  have coupled := addition_tail_of_coupling (iidHitLaw M p p0 p1) retained
+    (fun ω => ∑ i, if ω i then 1 else 0) ordered ⌈(M : ℝ) * p + t⌉₊
+  simp only [Nat.ceil_le, Nat.cast_sum, Nat.cast_ite, Nat.cast_one, Nat.cast_zero] at coupled
+  exact coupled.trans (iid_diamond_count_bernstein_upper M p t p0 p1 positive)
+
 end QBDMathlib.Ch05
 
 #print axioms QBDMathlib.Ch05.bounded_degree_coupling
 #print axioms QBDMathlib.Ch05.addition_tail_of_coupling
+#print axioms QBDMathlib.Ch05.bounded_degree_exponential_tail

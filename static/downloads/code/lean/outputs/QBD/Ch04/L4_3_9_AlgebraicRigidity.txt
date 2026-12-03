@@ -1,3 +1,4 @@
 'QBD.Ch04.affine_shift_uniquely_determined' depends on axioms: [Quot.sound]
 'QBD.Ch04.affine_morphism_unique' depends on axioms: [Quot.sound]
 'QBD.Ch04.comonad_shift_involution' depends on axioms: [Quot.sound]
+'QBD.Ch04.transport_unique_equivariant' depends on axioms: [Quot.sound]

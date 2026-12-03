@@ -1,5 +1,21 @@
+Axiom audit
+
 'QBD.Ch03.equivariant_preserves_symmetry' does not depend on any axioms
-'QBD.Ch03.invariant_iff_union_of_orbits' does not depend on any axioms
 'QBD.Ch03.orbit_complete_addition_preserves_automorphism' does not depend on any axioms
 'QBD.Ch03.orbit_splitting_breaks_automorphism' does not depend on any axioms
 'QBD.Ch03.preservation_of_automorphisms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBD.Ch03.automorphism_preserves_sites_and_retained' does not depend on any axioms
+
+New theorem signatures
+
+QBD.Ch03.automorphism_preserves_sites_and_retained {N nv ne : Nat} {S : QBD.Ch03.AnnotatedStateSpace N nv ne}
+  (φ : QBD.Ch03.AnnotatedAutomorphism S) (proposed : Fin N × Fin N × Fin N → Prop)
+  (conflict : Fin N × Fin N × Fin N → Fin N × Fin N × Fin N → Prop) (score : Fin N × Fin N × Fin N → Nat)
+  (proposalEquivariant : ∀ (s : Fin N × Fin N × Fin N), proposed (φ.actSite s) ↔ proposed s)
+  (conflictEquivariant : ∀ (s t : Fin N × Fin N × Fin N), conflict (φ.actSite s) (φ.actSite t) ↔ conflict s t)
+  (priorityEquivariant : ∀ (s t : Fin N × Fin N × Fin N), score (φ.actSite s) < score (φ.actSite t) ↔ score s < score t)
+  (s : Fin N × Fin N × Fin N) :
+  (QBD.Ch03.GeometricSite S.snapshot.edges (φ.actSite s).fst (φ.actSite s).snd.fst (φ.actSite s).snd.snd ↔
+      QBD.Ch03.GeometricSite S.snapshot.edges s.fst s.snd.fst s.snd.snd) ∧
+    (QBD.Ch03.Retained (fun s t => proposed t ∧ conflict s t) score (φ.actSite s) ↔
+      QBD.Ch03.Retained (fun s t => proposed t ∧ conflict s t) score s)

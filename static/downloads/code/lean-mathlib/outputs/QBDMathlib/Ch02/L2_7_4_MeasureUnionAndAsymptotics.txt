@@ -1,3 +1,5 @@
 'QBDMathlib.Ch02.finite_measure_union_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'QBDMathlib.Ch02.reverse_witness_measure_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'QBDMathlib.Ch02.reverse_witness_miss_bound_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch02.prefix_chain_measure_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch02.reverse_witness_measure_bound_from_support' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -16,7 +16,7 @@ def run_page_curve_integration():
     # Theoretical Page time where S_rad(semiclassical) = S_BH(t)
     # S_rad_semi = (4/3) * S_0 * (1 - (1 - t/t_evap)^(2/3))
     # Setting equal to S_0 * (1 - t/t_evap)^(2/3) yields (1 - t/t_evap)^(2/3) = 4/7
-    # t_Page / t_evap = 1 - (4/7)^(1.5) approx 0.5679
+    # t_Page / t_evap = 1 - (4/7)^(1.5)
     t_page_ratio = 1.0 - (4.0 / 7.0)**1.5
     t_page = t_page_ratio * t_evap
 
@@ -37,7 +37,7 @@ def run_page_curve_integration():
         # Cumulative semiclassical radiation entropy without quantum islands
         s_semi = (4.0 / 3.0) * S_0 * (1.0 - (rem_factor**(2.0 / 3.0)))
         
-        # Fine-grained radiation entanglement entropy from Ryu-Takayanagi island rule (§16.3.1)
+        # Radiation entropy under the assumed island prescription (§22.3.5).
         # S_rad(t) = min(S_semi, S_BH(t))
         s_rad_island = min(s_semi, s_bh)
         
@@ -61,7 +61,7 @@ def run_page_curve_integration():
         "-" * 78,
         f"Initial Black Hole Mass M_0: {M_0:.1f} M_Pl",
         f"Initial Bekenstein-Hawking Entropy S_0: {S_0:.1f} nats",
-        f"Calculated Page Time Ratio t_Page / t_evap: {t_page_ratio:.4f} (~56.79% lifetime)",
+        f"Calculated Page Time Ratio t_Page / t_evap: {t_page_ratio:.4f} (~{t_page_ratio:.2%} lifetime)",
         f"Maximum Entanglement Entropy at Page Time: {S_0 * ((4.0/7.0)):.1f} nats",
         f"Final Radiation Entanglement Entropy S_rad(t_evap): 0.0 nats (Pure state: pass)",
         "-" * 78,

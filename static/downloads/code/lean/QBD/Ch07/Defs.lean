@@ -11,8 +11,6 @@ def spinSign (rungs : List Bool) : Int := (rungs.map pauliSign).prod
 /-- §7.3.1. Signed integral labels of the three input ribbons. -/
 abbrev WritheVector := Fin 3 → Int
 
-def writheLabels (b : Ch06.TripartiteBraid) : WritheVector := b.twist
-
 def totalWrithe (w : WritheVector) : Int := w 0 + w 1 + w 2
 
 /-- §7.3.2. Parity of an individual integer label. -/

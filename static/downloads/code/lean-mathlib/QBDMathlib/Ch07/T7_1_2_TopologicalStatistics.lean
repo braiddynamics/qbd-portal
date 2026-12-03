@@ -29,7 +29,25 @@ theorem concrete_topological_statistics :
       beltExchange (beltBasis frame) = beltBasis (QBD.Ch07.beltQuarterTurn (QBD.Ch07.beltQuarterTurn frame))) :=
   ⟨fun ψ => ⟨beltExchange_eq_neg ψ, beltExchange_sq ψ⟩, beltExchange_on_basis⟩
 
+/-- The concrete encoding realizes odd-mask parity reversal, Pauli
+anticommutation, and belt exchange with the spinor rotation periods. -/
+theorem unified_concrete_topological_statistics :
+    (∀ bits mask : List Bool, bits.length = mask.length → QBD.Ch07.spinSign mask = -1 →
+      QBD.Ch07.spinSign (List.zipWith Bool.xor bits mask) = -QBD.Ch07.spinSign bits) ∧
+    pauliX * pauliZ = -(pauliZ * pauliX) ∧
+    (∀ ψ : Spinor, beltExchange ψ = -ψ ∧ beltExchange (beltExchange ψ) = ψ) ∧
+    (∀ frame : Bool × Bool, beltExchange (beltBasis frame) =
+      beltBasis (QBD.Ch07.beltQuarterTurn (QBD.Ch07.beltQuarterTurn frame))) ∧
+    beltLift * beltLift = spinorRotation (2 * Real.pi) ∧
+    (beltLift * beltLift) * (beltLift * beltLift) = spinorRotation (4 * Real.pi) ∧
+    spinorRotation (4 * Real.pi) = 1 :=
+  ⟨fun _ _ lengths odd => QBD.Ch07.odd_rung_flip_reverses_spin lengths odd,
+    pauli_half_twist_anticommutes, concrete_topological_statistics.1,
+    concrete_topological_statistics.2, belt_lift_realization.2.1,
+    belt_lift_realization.2.2, spinor_rotation_periods.2⟩
+
 end QBDMathlib.Ch07
 
 #print axioms QBDMathlib.Ch07.topological_statistics
 #print axioms QBDMathlib.Ch07.concrete_topological_statistics
+#print axioms QBDMathlib.Ch07.unified_concrete_topological_statistics

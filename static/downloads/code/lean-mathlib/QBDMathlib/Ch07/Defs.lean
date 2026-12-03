@@ -18,8 +18,6 @@ def SpinOperator (n : Nat) : ((Fin n → Bool) →₀ ℂ) →ₗ[ℂ] ((Fin n �
 /-- §7.3.1. Rational charge in the normalization of the electron label. -/
 def charge (w : WritheVector) : ℚ := (totalWrithe w : ℚ) / 3
 
-def braidCharge (b : QBD.Ch06.TripartiteBraid) : ℚ := charge (writheLabels b)
-
 /-- §7.3.1. Diagonal charge operator on the finite-support writhe basis. -/
 def ChargeOperator : (WritheVector →₀ ℚ) →ₗ[ℚ] (WritheVector →₀ ℚ) :=
   Finsupp.lsum ℚ fun w => LinearMap.smulRight LinearMap.id (Finsupp.single w (charge w))

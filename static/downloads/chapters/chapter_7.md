@@ -59,7 +59,7 @@ def SpinOperator (n : Nat) : ((Fin n → Bool) →₀ ℂ) →ₗ[ℂ] ((Fin n �
 :::info[**Characterization of Intrinsic Angular Momentum as Rung Parity**]
 :::
 
-The Spin Operator $L_S$ provides a mechanism for extracting the intrinsic angular momentum of a ribbon directly from its discrete geometry. In continuous spacetime, spin arises from representations of the Lorentz group; in the causal graph, it emerges from the parity of "rung excitations." This topological view of spin is consistent with the framework of <Cite id="A.10" label="(Baader & Nipkow, 1998)" /> on term rewriting, where properties are derived from the reduction rules of the system rather than assumed as primitives. Here, the "term" is the ribbon configuration, and the "reduction" is the measurement of its twist parity.
+The Spin Operator $L_S$ provides a mechanism for extracting the intrinsic angular momentum of a ribbon directly from its discrete geometry. In continuous spacetime, spin arises from representations of the Lorentz group; in the causal graph, it emerges from the parity of "rung excitations." This topological view of spin is consistent with the framework of <Cite id="A.13" label="(Baader & Nipkow, 1998)" /> on term rewriting, where properties are derived from the reduction rules of the system rather than assumed as primitives. Here, the "term" is the ribbon configuration, and the "reduction" is the measurement of its twist parity.
 
 Consider the ribbon as a ladder structure. In the ground state (untwisted), the rungs align without topological distortion. A twist introduces a disturbance that manifests as an excitation on the rungs. Specifically, the presence of a directed edge where vacuum quiescence would otherwise exist, or a flip in orientation relative to the frame. The operator $L_S$ acts as a parity checker for these excitations. It measures not the continuous angle of rotation but the discrete number of half-twists modulo 2.
 
@@ -767,14 +767,14 @@ Q.E.D.
 
 ### 7.1.5.1 Type-Theoretic Validation via Lean 4 and Mathlib {#7.1.5.1}
 
-:::note[**Lean 4 Encoding of Topological Statistics via Spinor Exchange and Twist Synthesis**]
+:::note[**Lean 4 Encoding of Topological Statistics via Unified Concrete Spinor Exchange Synthesis**]
 :::
 
-Type-theoretic certification of the formal assembly connecting odd-rung sign reversal, spinor rotation periodicity, and fermionic exchange negation in **Topological Statistics** <Ref id="7.1.2" label="§7.1.2" /> proceeds via the following verification strategy:
+Type-theoretic certification of the formal assembly connecting odd-rung sign reversal, spinor rotation periodicity, and unified concrete fermionic exchange negation in **Topological Statistics** <Ref id="7.1.2" label="§7.1.2" /> proceeds via the following verification strategy:
 
-1.  **Model:** The assembly module imports the certified twist-anticommutation and exchange-rotation modules to establish both the abstract representation-bridge statement and the concrete belt-exchange spinor statistics statement.
-2.  **Certified Claims:** The module certifies that any complex spinor representation realizing the $2\pi$ rotation bridge negates under exchange, and establishes the concrete spinor statistics result directly from the explicit belt quarter-turn operator without an abstract rotation bridge in **Topological Statistics** <Ref id="7.1.5" label="§7.1.5" />.
-3.  **Scope Boundary:** The abstract statement consumes the representation bridge from framed exchange to $2\pi$ rotation, while the concrete statement certifies the encoded belt-exchange operator directly. Identifying the encoded operator with physical exchange of fermionic world-tubes remains a separate premise.
+1.  **Model:** The assembly module imports the certified twist-anticommutation and exchange-rotation modules to establish the abstract representation-bridge statement, the concrete belt-exchange spinor statistics statement, and the unified concrete topological-statistics synthesis.
+2.  **Certified Claims:** The module certifies exchange negation under an abstract $2\pi$ rotation bridge, proves concrete spinor exchange negation directly from the explicit belt quarter-turn operator, and establishes the unified concrete topological-statistics statement combining rung-parity reversal, unitary half-twist anticommutation, $2\pi$/$4\pi$ spinor periods, and concrete belt-exchange negation in **Topological Statistics** <Ref id="7.1.5" label="§7.1.5" />.
+3.  **Scope Boundary:** The unified concrete certificate establishes all algebraic and spinor exchange properties without an abstract rotation bridge. Identifying the encoded belt-exchange operator with physical spatial exchange of fermionic world-tubes remains a separate physical premise.
 
 ```lean
 import QBDMathlib.Ch07.L7_1_3_UnitaryTwistAnticommutation
@@ -808,15 +808,33 @@ theorem concrete_topological_statistics :
       beltExchange (beltBasis frame) = beltBasis (QBD.Ch07.beltQuarterTurn (QBD.Ch07.beltQuarterTurn frame))) :=
   ⟨fun ψ => ⟨beltExchange_eq_neg ψ, beltExchange_sq ψ⟩, beltExchange_on_basis⟩
 
+/-- The concrete encoding realizes odd-mask parity reversal, Pauli
+anticommutation, and belt exchange with the spinor rotation periods. -/
+theorem unified_concrete_topological_statistics :
+    (∀ bits mask : List Bool, bits.length = mask.length → QBD.Ch07.spinSign mask = -1 →
+      QBD.Ch07.spinSign (List.zipWith Bool.xor bits mask) = -QBD.Ch07.spinSign bits) ∧
+    pauliX * pauliZ = -(pauliZ * pauliX) ∧
+    (∀ ψ : Spinor, beltExchange ψ = -ψ ∧ beltExchange (beltExchange ψ) = ψ) ∧
+    (∀ frame : Bool × Bool, beltExchange (beltBasis frame) =
+      beltBasis (QBD.Ch07.beltQuarterTurn (QBD.Ch07.beltQuarterTurn frame))) ∧
+    beltLift * beltLift = spinorRotation (2 * Real.pi) ∧
+    (beltLift * beltLift) * (beltLift * beltLift) = spinorRotation (4 * Real.pi) ∧
+    spinorRotation (4 * Real.pi) = 1 :=
+  ⟨fun _ _ lengths odd => QBD.Ch07.odd_rung_flip_reverses_spin lengths odd,
+    pauli_half_twist_anticommutes, concrete_topological_statistics.1,
+    concrete_topological_statistics.2, belt_lift_realization.2.1,
+    belt_lift_realization.2.2, spinor_rotation_periods.2⟩
+
 end QBDMathlib.Ch07
 
 #print axioms QBDMathlib.Ch07.topological_statistics
 #print axioms QBDMathlib.Ch07.concrete_topological_statistics
+#print axioms QBDMathlib.Ch07.unified_concrete_topological_statistics
 ```
 
 **Verification Summary:**
 
-The machine-checked proofs establish fermionic exchange negation both under an abstract spinor-rotation bridge and concretely for the explicit belt quarter-turn exchange operator alongside odd-rung parity reversal. Identifying the encoded operator with physical world-tube exchange remains outside this formal assembly. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying **Topological Statistics** <Ref id="7.1.5" label="§7.1.5" />.
+The machine-checked proofs establish fermionic exchange negation both under an abstract spinor-rotation bridge and in a unified concrete synthesis combining rung-parity reversal, unitary half-twist anticommutation, $2\pi$/$4\pi$ spinor periods, and explicit belt-exchange negation. Identifying the encoded operator with physical world-tube exchange remains outside this formal assembly. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying **Topological Statistics** <Ref id="7.1.5" label="§7.1.5" />.
 
 ---
 
@@ -1018,7 +1036,7 @@ The machine-checked proofs confirm that off-diagonal directed edge occupancy is 
 :::info[**Exclusion of Continuous Occupancy by Discrete Saturation**]
 :::
 
-The Binary State Principle asserts a fundamental discreteness: existence does not permit a continuum. An edge in the causal graph either connects two events, or it does not. No "partial connection" or "weighted influence" exists at the fundamental level. This strict binary encoding is a direct consequence of the graph-theoretic nature of the substrate, paralleling the foundational logic of <Cite id="A.29" label="(Diestel, 2017)" />, where edges are crisp set-theoretic relations.
+The Binary State Principle asserts a fundamental discreteness: existence does not permit a continuum. An edge in the causal graph either connects two events, or it does not. No "partial connection" or "weighted influence" exists at the fundamental level. This strict binary encoding is a direct consequence of the graph-theoretic nature of the substrate, paralleling the foundational logic of <Cite id="A.34" label="(Diestel, 2017)" />, where edges are crisp set-theoretic relations.
 
 This binary nature restricts the information capacity of any local region. A pair of vertices $(u, v)$ can support exactly two states: connected ($|1\rangle$) or disconnected ($|0\rangle$). This constitutes the physical realization of a qubit. By enforcing strict binary encoding, the theory prohibits the "stacking" of multiple particles on the same link. A state with "two edges" connecting $u$ and $v$ in the same direction does not exist in the configuration space. This saturation of local degrees of freedom serves as the precursor to the Pauli Exclusion Principle. Once a quantum state (an edge) is occupied, placing another particle there becomes physically impossible without altering the topology (creating a cycle), which the system forbids. The vacuum functions as a digital computer, not an analog one.
 
@@ -1366,8 +1384,6 @@ The label-level definition assigns a rational charge to each integer configurati
 ```lean
 /-- §7.3.1. Rational charge in the normalization of the electron label. -/
 def charge (w : WritheVector) : ℚ := (totalWrithe w : ℚ) / 3
-
-def braidCharge (b : QBD.Ch06.TripartiteBraid) : ℚ := charge (writheLabels b)
 
 /-- §7.3.1. Diagonal charge operator on the finite-support writhe basis. -/
 def ChargeOperator : (WritheVector →₀ ℚ) →ₗ[ℚ] (WritheVector →₀ ℚ) :=
@@ -3368,7 +3384,7 @@ The machine-checked proofs establish exact one-state free-energy collapse, tempe
 :::info[**Decoupling of Particle Mass from Vacuum Thermal Fluctuations**]
 :::
 
-Fundamental particles maintain stable rest masses despite the thermodynamic nature of the vacuum. As demonstrated in **Thermodynamic Equivalence** <Ref id="7.4.3.1" label="§7.4.3.1" />, the entropy $S$ vanishes for a protected topological state. This implies the particle effectively exists at absolute zero temperature, even if the surrounding vacuum is "hot" with fluctuations. This result resonates with the findings of <Cite id="A.108" label="(Verlinde, 2011)" /> on entropic gravity, where the emergence of inertia and mass is linked to the information content on holographic screens. Here, the "screen" is the topological boundary of the braid itself, which locks in a fixed information content (zero entropy) for the particle state.
+Fundamental particles maintain stable rest masses despite the thermodynamic nature of the vacuum. As demonstrated in **Thermodynamic Equivalence** <Ref id="7.4.3.1" label="§7.4.3.1" />, the entropy $S$ vanishes for a protected topological state. This implies the particle effectively exists at absolute zero temperature, even if the surrounding vacuum is "hot" with fluctuations. This result resonates with the findings of <Cite id="A.122" label="(Verlinde, 2011)" /> on entropic gravity, where the emergence of inertia and mass is linked to the information content on holographic screens. Here, the "screen" is the topological boundary of the braid itself, which locks in a fixed information content (zero entropy) for the particle state.
 
 Because the particle constitutes a single, rigid logical state (a code word), it lacks internal microstates that thermal noise could excite without breaking the particle entirely. The free energy $F = U - TS$ reduces to $F = U$. The mass is purely determined by the internal structural energy (the number of 3-cycles). This isolation shields the properties of matter from the chaotic environment of the quantum foam. An electron possesses the same mass whether in a cryostat or the center of a star because its topology protects its internal "machinery" from thermal degradation.
 
@@ -3965,7 +3981,7 @@ The charge construction fixes a global phase action on the specified sectors. A 
 \newpage
 # References
 
-### 10. **Baader, F., & Nipkow, T. (1998).** {#A.10}
+### 13. **Baader, F., & Nipkow, T. (1998).** {#A.13}
 **"Term Rewriting and All That"**
     * **Link:** [http://dx.doi.org/10.1017/CBO9781139172752](http://dx.doi.org/10.1017/CBO9781139172752)
 
@@ -3978,7 +3994,7 @@ QBD operates as a discrete dynamical system driven by graph rewriting. In Chapte
 
 ---
 
-### 29. **Diestel, R. (2017).** {#A.29}
+### 34. **Diestel, R. (2017).** {#A.34}
 **"Graph Theory (5th ed.)"**
 - *Springer*
     * **Link:** [https://diestel-graph-theory.com/](https://diestel-graph-theory.com/)
@@ -3992,7 +4008,7 @@ This textbook is the foundation for the graph-theoretic proofs across the monogr
 
 ---
 
-### 70. **Maldacena, J. M. (1998).** {#A.70}
+### 81. **Maldacena, J. M. (1998).** {#A.81}
 **"The Large N Limit of Superconformal Field Theories and Supergravity"**
     * **Link:** [https://arxiv.org/abs/hep-th/9711200](https://arxiv.org/abs/hep-th/9711200)
 
@@ -4005,7 +4021,7 @@ This seminal duality provides the central conceptual paradigm for the holographi
 
 ---
 
-### 93. **Sachs, H. (1962).** {#A.93}
+### 106. **Sachs, H. (1962).** {#A.106}
 **"Über selbstkomplementäre Graphen"**
 - *Publicationes Mathematicae Debrecen*, 9, 270-288
     * **Link:** [https://scispace.com/pdf/uber-selbstkomplementare-graphen-2cpuwz9n.pdf](https://scispace.com/pdf/uber-selbstkomplementare-graphen-2cpuwz9n.pdf)
@@ -4019,7 +4035,7 @@ This reference is necessary for the tripartite braid audits conducted in Chapter
 
 ---
 
-### 108. **Verlinde, E. (2011).** {#A.108}
+### 122. **Verlinde, E. (2011).** {#A.122}
 **"On the Origin of Gravity and the Laws of Newton"**
     * **Link:** [https://arxiv.org/abs/1001.0785](https://arxiv.org/abs/1001.0785)
 
