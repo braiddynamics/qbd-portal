@@ -4,18 +4,8 @@ namespace QBD.Ch01
 
 universe u v
 
-/-- §1.2.1 Directed acyclic graph. -/
-abbrev DirectedAcyclicGraph {V : Type u} (G : DiGraph V) := G.DAG
-
-/-- §1.2.2 Bipartite graph. -/
-abbrev BipartiteGraph {V : Type u} (G : DiGraph V) := G.Bipartite
-
 /-- §1.2.3 Directed path, including paths of length zero. -/
 abbrev DirectedPath {V : Type u} (G : DiGraph V) (a b : V) := Walk G a b
-
-/-- §1.2.4 Directed path with no repeated vertex. -/
-abbrev SimplePath {V : Type u} {G : DiGraph V} {a b : V} (path : DirectedPath G a b) :=
-  path.IsSimple
 
 /-- §1.2.5 Simple directed two-path. -/
 abbrev TwoPath {V : Type u} (G : DiGraph V) (a b c : V) := G.TwoPath a b c
@@ -37,11 +27,6 @@ def emergentPhysicalTime {V : Type u} {Duration : Type v} {a b : V}
 
 /-- §1.3.3 Global logical time counts forward updates from zero. -/
 abbrev LogicalTime := Nat
-
-/-- §1.3.3 The forward trajectory from a fixed initial state. -/
-def forwardTrajectory {State : Type u} (update : State → State) (initial : State) : LogicalTime → State
-  | 0 => initial
-  | tick + 1 => update (forwardTrajectory update initial tick)
 
 /-- §1.4.2 A persistent abstract event in a fixed ambient vertex type. -/
 abbrev AbstractEvent (N : Nat) := Fin N

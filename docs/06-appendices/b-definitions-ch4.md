@@ -1771,7 +1771,21 @@ The ambient category permits arbitrary annotation maps. Physical faithful-label 
 /-- §4.3.1. An annotated graph has a global three-bit diagnostic at each ordered triple. -/
 abbrev Graph (V : Type) := Edge V → Bool
 abbrev Field (V : Type) := (V × V × V) → Fin 3 → Bool
-abbrev AnnCG (V : Type) := Graph V × Field V
+
+def add {V : Type} (a b : Field V) : Field V :=
+  fun p i => xor (a p i) (b p i)
+
+def observe {V : Type} (E : Graph V) : Field V :=
+  fun p i => match i.val with
+    | 0 => xor (E (p.1, p.2.1)) (E (p.2.1, p.2.2))
+    | 1 => xor (E (p.2.1, p.2.2)) (E (p.2.2, p.1))
+    | _ => xor (E (p.2.2, p.1)) (E (p.1, p.2.1))
+
+def edgeDifference {V : Type} (E F : Graph V) : Graph V :=
+  fun e => xor (E e) (F e)
+
+def transport {V : Type} (E F : Graph V) (b : Field V) : Field V :=
+  add b (add (observe E) (observe F))
 ```
 
 **In Plain English:**  
@@ -3236,7 +3250,50 @@ Section 4.4.3.2 formalizes the properties of the QBD calculation regarding infor
 
 ---
 
-### 4.4.3.3 Type-Theoretic Validation via Lean 4 and Mathlib {#4.4.3.3}
+### 4.4.3.3 Type-Theoretic Validation via Lean 4 Core {#4.4.3.3}
+
+:::note[**Lean 4 Encoding of Closure Path Counts via Open and Closed Triad Enumeration**]
+:::
+
+Type-theoretic certification of the exact finite directed-path counts on the open and closed three-vertex triads established in **Entropy of Closure** <Ref id="4.4.3" label="§4.4.3" /> proceeds via the following verification strategy:
+
+1.  **Model:** Explicit three-vertex finite directed graphs `openTriad` and `closedTriad` together with the finite nontrivial simple-path count `triadPathCount` combining out-degrees and simple two-paths.
+2.  **Certified Claims:** Decidable kernel evaluation proves `closure_path_counts`, establishing that the open triad admits exactly $3$ nontrivial simple paths and the closed triad admits exactly $6$.
+3.  **Scope Boundary:** This Core module certifies the exact combinatorial path counts over finite graphs; real-valued logarithmic entropy ratios are certified separately in the companion Mathlib module.
+
+```lean
+import QBD.Ch04.Defs
+
+open QBD QBD.Ch01 QBD.Ch02 QBD.Ch03
+
+namespace QBD.Ch04
+
+def openTriad : FinDiGraph 3 := fun e => decide (e = (0, 1) ∨ e = (1, 2))
+
+def closedTriad : FinDiGraph 3 := fun e => openTriad e || decide (e = (2, 0))
+
+/-- A simple nontrivial path on three vertices has either one or two edges. -/
+def triadPathCount (G : FinDiGraph 3) : Nat :=
+  finSum (d_out G) + simpleTwoPathCount G
+
+theorem closure_path_counts : triadPathCount openTriad = 3 ∧ triadPathCount closedTriad = 6 := by
+  decide
+
+end QBD.Ch04
+
+#print axioms QBD.Ch04.closure_path_counts
+```
+
+**Verification Summary:**
+
+Kernel evaluation certifies that closing the open three-vertex path into a directed triad doubles the exact count of nontrivial simple directed paths from $3$ to $6$. Real-valued logarithmic entropy calculations using these counts are certified in the companion Mathlib validation. The Lean 4 kernel accepts the closed proof term using only standard axioms, certifying the combinatorial count foundation of **Entropy of Closure** <Ref id="4.4.3" label="§4.4.3" />.
+
+**In Plain English:**  
+Lean 4 Core verification of exact three-vertex open and closed triad path counts (3 and 6).
+
+---
+
+### 4.4.3.4 Type-Theoretic Validation via Lean 4 and Mathlib {#4.4.3.4}
 
 :::note[**Lean 4 Encoding of Entropy of Closure via Uniform-Law Shannon Entropy**]
 :::
@@ -3453,7 +3510,94 @@ Section 4.4.5.1 formalizes the properties of the QBD proof regarding geometric s
 
 ---
 
-### 4.4.5.2 Type-Theoretic Validation via Lean 4 and Mathlib {#4.4.5.2}
+### 4.4.5.2 Type-Theoretic Validation via Lean 4 Core {#4.4.5.2}
+
+:::note[**Lean 4 Encoding of Geometric Self-Energy Core via Interaction Ports and Simplicial Boundary Closure**]
+:::
+
+Type-theoretic certification of the discrete boundary-port count, permittivity power scale, and algebraic boundary-of-boundary closure established in **Geometric Self-Energy** <Ref id="4.4.5" label="§4.4.5" /> proceeds via the following verification strategy:
+
+1.  **Model:** Discrete boundary decision channels per vertex yielding `triad_interaction_ports`, together with explicit formal integer 1-chains `Chain1`, 2-chains `Chain2`, and boundary operators `boundary1` and `boundary2`.
+2.  **Certified Claims:** Exact computation proves `triad_interaction_ports_is_six` ($6$ boundary ports on a triad) and `simplicial_permittivity_scale` ($2^6 = 64$), while structural induction proves `simplicial_boundary_cycle_closed` ($\partial_1 \circ \partial_2 = 0$).
+3.  **Scope Boundary:** This Core module certifies discrete port counts, binary capacity powers, and chain-complex boundary cancellation; real-valued logarithmic self-energy ratios are certified in the companion Mathlib module.
+
+```lean
+import QBD.Ch04.Defs
+
+open QBD QBD.Ch01 QBD.Ch02 QBD.Ch03
+
+namespace QBD.Ch04
+
+def boundary_decision_channels_per_vertex : Nat := 2
+
+def triad_interaction_ports (num_vertices : Nat) : Nat :=
+  num_vertices * boundary_decision_channels_per_vertex
+
+theorem triad_interaction_ports_is_six :
+    triad_interaction_ports 3 = 6 := by
+  rfl
+
+theorem simplicial_permittivity_scale :
+    2 ^ (triad_interaction_ports 3) = 64 := by
+  rfl
+
+abbrev Chain1 (V : Type) := List (Int × V × V)
+
+abbrev Chain2 (V : Type) := List (Int × V × V × V)
+
+def boundary1 {V : Type} [DecidableEq V] : Chain1 V → V → Int
+  | [], _ => 0
+  | (k, u, v) :: rest, x =>
+    (if x = v then k else 0) - (if x = u then k else 0) + boundary1 rest x
+
+def simplexBoundary2 {V : Type} (k : Int) (a b c : V) : Chain1 V :=
+  [(k, b, c), (-k, a, c), (k, a, b)]
+
+def boundary2 {V : Type} : Chain2 V → Chain1 V
+  | [] => []
+  | (k, a, b, c) :: rest => simplexBoundary2 k a b c ++ boundary2 rest
+
+theorem boundary1_append {V : Type} [DecidableEq V] (c1 c2 : Chain1 V) (x : V) :
+    boundary1 (c1 ++ c2) x = boundary1 c1 x + boundary1 c2 x := by
+  induction c1 with
+  | nil => simp [boundary1]
+  | cons hd tl ih =>
+    rcases hd with ⟨k, u, v⟩
+    simp [boundary1, ih]
+    omega
+
+theorem simplex_boundary1_boundary2 {V : Type} [DecidableEq V]
+    (k : Int) (a b c x : V) :
+    boundary1 (simplexBoundary2 k a b c) x = 0 := by
+  simp [simplexBoundary2, boundary1]
+  split <;> split <;> split <;> omega
+
+theorem simplicial_boundary_cycle_closed {V : Type} [DecidableEq V]
+    (c2 : Chain2 V) (x : V) :
+    boundary1 (boundary2 c2) x = 0 := by
+  induction c2 with
+  | nil => rfl
+  | cons hd tl ih =>
+    rcases hd with ⟨k, a, b, c⟩
+    simp [boundary2, boundary1_append, simplex_boundary1_boundary2, ih]
+
+end QBD.Ch04
+
+#print axioms QBD.Ch04.triad_interaction_ports_is_six
+#print axioms QBD.Ch04.simplicial_permittivity_scale
+#print axioms QBD.Ch04.simplicial_boundary_cycle_closed
+```
+
+**Verification Summary:**
+
+The machine-checked proofs confirm the six-port triad capacity, the binary permittivity scale $2^6 = 64$, and exact vanishing of the composed simplicial boundary operator $\partial_1 \circ \partial_2 = 0$ on arbitrary finite integer 2-chains. Real-valued self-energy expressions are certified in the companion Mathlib validation. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the combinatorial and homological structure of **Geometric Self-Energy** <Ref id="4.4.5" label="§4.4.5" />.
+
+**In Plain English:**  
+Lean 4 Core verification of six triad interaction ports, permittivity scale 64, and simplicial boundary closure.
+
+---
+
+### 4.4.5.3 Type-Theoretic Validation via Lean 4 and Mathlib {#4.4.5.3}
 
 :::note[**Lean 4 Encoding of Geometric Self-Energy via Independent Closure Laws**]
 :::
@@ -4392,7 +4536,50 @@ Section 4.5.7.1 formalizes the properties of the QBD proof regarding deletion pr
 
 ---
 
-### 4.5.7.2 Type-Theoretic Validation via Lean 4 and Mathlib {#4.5.7.2}
+### 4.5.7.2 Type-Theoretic Validation via Lean 4 Core {#4.5.7.2}
+
+:::note[**Lean 4 Encoding of Isolated Cycle Stress via Canonical Triad Participation**]
+:::
+
+Type-theoretic certification of the unit vertex-participation count and exact self-stress value on an isolated three-cycle established in **Deletion Probability** <Ref id="4.5.7" label="§4.5.7" /> proceeds via the following verification strategy:
+
+1.  **Model:** The canonical timestamped three-vertex closed triad `isolatedTriangle` built from `closedTriad` together with `vertexStress` and `deletionStress`.
+2.  **Certified Claims:** Decidable kernel evaluation proves `canonical_triad_vertex_participation` (every vertex of the isolated triad participates in exactly $1$ cycle) and `isolated_3cycle_self_stress_eq_two` (the net deletion self-stress equals $2$).
+3.  **Scope Boundary:** This Core module certifies the exact discrete stress count on the isolated triad; real-valued deletion probabilities and catalytic weights are certified in the companion Mathlib module.
+
+```lean
+import QBD.Ch04.L4_4_3_ClosurePathCounts
+
+open QBD QBD.Ch01 QBD.Ch02 QBD.Ch03
+
+namespace QBD.Ch04
+
+def isolatedTriangle : TimestampedGraph (Fin 3) := ⟨closedTriad, fun _ => 0⟩
+
+theorem canonical_triad_vertex_participation (v : Fin 3) :
+    vertexStress isolatedTriangle v = 1 := by
+  have all : ∀ u : Fin 3, vertexStress isolatedTriangle u = 1 := by decide
+  exact all v
+
+theorem isolated_3cycle_self_stress_eq_two :
+    deletionStress isolatedTriangle 0 1 2 = 2 := by decide
+
+end QBD.Ch04
+
+#print axioms QBD.Ch04.canonical_triad_vertex_participation
+#print axioms QBD.Ch04.isolated_3cycle_self_stress_eq_two
+```
+
+**Verification Summary:**
+
+Kernel evaluation confirms that each vertex of an isolated three-cycle carries unit cycle participation and that subtracting the unit offset leaves an exact deletion self-stress of $2$. Real-valued deletion probabilities using this discrete self-stress are certified in the companion Mathlib validation. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the discrete stress count of **Deletion Probability** <Ref id="4.5.7" label="§4.5.7" />.
+
+**In Plain English:**  
+Lean 4 Core verification of unit vertex participation and exact self-stress 2 on an isolated three-cycle.
+
+---
+
+### 4.5.7.3 Type-Theoretic Validation via Lean 4 and Mathlib {#4.5.7.3}
 
 :::note[**Lean 4 Encoding of Deletion Probability via Catalytic Tension and Detailed Balance Ratio**]
 :::

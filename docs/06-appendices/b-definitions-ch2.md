@@ -6299,7 +6299,7 @@ theorem comparison_prefix_probability (mass : Nat → Rat) (p : Rat) (pNonneg : 
     rw [Rat.pow_succ, Rat.mul_comm]
     exact Rat.le_trans (conditional k) (Rat.mul_le_mul_of_nonneg_left ih pNonneg)
 
-private theorem rational_sum_mono {f g : Nat → Rat} {terms : Nat}
+theorem rational_sum_mono {f g : Nat → Rat} {terms : Nat}
     (bound : ∀ j, j < terms → f j ≤ g j) : rationalPrefixSum f terms ≤ rationalPrefixSum g terms := by
   induction terms with
   | zero => exact Rat.le_refl
@@ -6309,7 +6309,7 @@ private theorem rational_sum_mono {f g : Nat → Rat} {terms : Nat}
     change rationalPrefixSum f terms + f terms ≤ rationalPrefixSum g terms + g terms
     grind
 
-private theorem rational_sum_mul (c : Rat) (f : Nat → Rat) (terms : Nat) :
+theorem rational_sum_mul (c : Rat) (f : Nat → Rat) (terms : Nat) :
     rationalPrefixSum (fun j => c * f j) terms = c * rationalPrefixSum f terms := by
   induction terms with
   | zero => simp [rationalPrefixSum]
@@ -6343,7 +6343,7 @@ theorem finite_geometric_tail (q : Rat) (nonnegative : 0 ≤ q) (belowOne : q < 
   rw [Rat.div_mul_cancel nonzero, Rat.mul_comm _ (1 - q)]
   grind
 
-private theorem list_mass_le (weights : List Rat) (bound : Rat)
+theorem list_mass_le (weights : List Rat) (bound : Rat)
     (each : ∀ w ∈ weights, w ≤ bound) : weights.sum ≤ (weights.length : Rat) * bound := by
   induction weights with
   | nil => simp

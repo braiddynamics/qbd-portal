@@ -69,10 +69,6 @@ structure AnnotatedAutomorphism {N nv ne : Nat} (G : AnnotatedStateSpace N nv ne
   edge : ∀ u v (active : G.snapshot.edges (u, v)),
     G.edgeLabel ⟨(perm u, perm v), (preserves_edges u v).mpr active⟩ = G.edgeLabel ⟨(u, v), active⟩
 
-structure RewriteSite (N : Nat) (Proposal : Type u) where
-  footprint : List (Edge (Fin N))
-  proposal : Proposal
-
 /-- §3.3.2. Eligibility, footprints, proposals, and deterministic joint updates respect relabeling. -/
 structure FormalSymmetryFramework (Symmetry State Site Footprint Proposal : Type u) where
   relabelState : Symmetry → State → State

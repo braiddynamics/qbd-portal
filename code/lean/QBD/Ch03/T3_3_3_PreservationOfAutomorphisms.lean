@@ -12,6 +12,40 @@ theorem equivariant_preserves_symmetry {Γ X : Type u} (act : Γ → X → X) (f
     (equivariant : ∀ g x, f (act g x) = act g (f x)) {g : Γ} {x : X}
     (fixed : act g x = x) : act g (f x) = f x := by rw [← equivariant, fixed]
 
+/-- At a fixed state, eligibility is invariant under the site relabeling. -/
+theorem formalSymmetryFramework_eligible_invariant {Symmetry State Site Footprint Proposal : Type u}
+    (F : FormalSymmetryFramework Symmetry State Site Footprint Proposal) {g : Symmetry} {x : State}
+    (fixed : F.relabelState g x = x) (s : Site) :
+    F.eligible x (F.relabelSite g s) ↔ F.eligible x s := by
+  simpa only [fixed] using F.eligibility_equivariant g x s
+
+/-- A joint update along an invariant selection preserves the symmetry of the input state. -/
+theorem formalSymmetryFramework_preserves_automorphism
+    {Symmetry State Site Footprint Proposal : Type u}
+    (F : FormalSymmetryFramework Symmetry State Site Footprint Proposal) {g : Symmetry} {x : State}
+    (fixed : F.relabelState g x = x) (selected : Site → Prop)
+    (invariant : ∀ s, selected (F.relabelSite g s) ↔ selected s) :
+    F.relabelState g (F.update x selected) = F.update x selected := by
+  rw [F.joint_equivariant, fixed]
+  congr 1
+  funext s
+  apply propext
+  constructor
+  · rintro ⟨t, chosen, rfl⟩
+    exact (invariant t).mpr chosen
+  · intro chosen
+    obtain ⟨t, rfl⟩ := (F.site_bijective g).2 s
+    exact ⟨t, (invariant t).mp chosen, rfl⟩
+
+/-- Selecting every eligible site preserves each symmetry of the input state. -/
+theorem formalSymmetryFramework_all_eligible_preserves_automorphism
+    {Symmetry State Site Footprint Proposal : Type u}
+    (F : FormalSymmetryFramework Symmetry State Site Footprint Proposal) {g : Symmetry} {x : State}
+    (fixed : F.relabelState g x = x) :
+    F.relabelState g (F.update x (F.eligible x)) = F.update x (F.eligible x) :=
+  formalSymmetryFramework_preserves_automorphism F fixed (F.eligible x)
+    (formalSymmetryFramework_eligible_invariant F fixed)
+
 /-- Selection is invariant precisely when it is constant on the induced orbits. -/
 theorem invariant_iff_union_of_orbits {Γ S : Type u} (act : Γ → S → S) (selected : S → Prop) :
     (∀ g s, selected (act g s) ↔ selected s) ↔
@@ -83,6 +117,9 @@ theorem automorphism_preserves_sites_and_retained {N nv ne : Nat} {S : Annotated
 end QBD.Ch03
 
 #print axioms QBD.Ch03.equivariant_preserves_symmetry
+#print axioms QBD.Ch03.formalSymmetryFramework_eligible_invariant
+#print axioms QBD.Ch03.formalSymmetryFramework_preserves_automorphism
+#print axioms QBD.Ch03.formalSymmetryFramework_all_eligible_preserves_automorphism
 #print axioms QBD.Ch03.orbit_complete_addition_preserves_automorphism
 #print axioms QBD.Ch03.orbit_splitting_breaks_automorphism
 #print axioms QBD.Ch03.preservation_of_automorphisms

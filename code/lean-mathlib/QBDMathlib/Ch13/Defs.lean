@@ -47,7 +47,9 @@ noncomputable def einsteinTensor (G : CausalGraph V) (a b : V) : ℝ :=
   (1 / 2) * if G.edge a b then curvature (graphCost G) (causalDistribution G) a b
     else 1 - W1 (graphCost G) (causalDistribution G a) (causalDistribution G b)
 
+open Classical in
+/-- §13.3.1. Sum the Einstein tensor over the undirected one-hop neighborhood. -/
 noncomputable def einsteinDivergence (G : CausalGraph V) (a : V) : ℝ :=
-  ∑ b, einsteinTensor G a b
+  ∑ b ∈ Finset.univ.filter (G.undirAdj a), einsteinTensor G a b
 
 end QBDMathlib.Ch13

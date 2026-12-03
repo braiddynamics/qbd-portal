@@ -30,6 +30,4 @@ def weightedLaplacian [DecidableEq V] (d : Nat) (ell : Rat)
 
 end WeightedGraph
 
-abbrev EdgeScalar (E : Type) := E → Rat
-
 end QBD.Ch12

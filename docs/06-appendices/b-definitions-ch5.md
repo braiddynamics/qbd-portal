@@ -2820,63 +2820,6 @@ Section 5.2.9.2 formalizes the properties of the QBD type-theoretic regarding va
 
 ---
 
-### 5.3.1 Definition: Region of Physical Viability {#5.3.1}
-
-:::tip[**Criteria through a Stable Geometric Vacuum**]
-:::
-
-Let $\rho(t) = N_3(t)/N$ denote the time-dependent cycle density of a causal graph simulation on $N$ vertices. The **Region of Physical Viability (RPV)** is defined as the subset of the parameter space $(\mu, \lambda_{\text{cat}})$ wherein the ensemble statistics of density evolution (evaluated at $N = 100$ under the operational $K = 1$ homeostatic stopping protocol $\tau_{\mathrm{homeo}}$ bounded by $T_{\max} = 1500$, [Algorithmic Agency](/monograph/rules/dynamics/4.5/#4.5.1.1)) satisfy three invariant physical conditions:
-
-1.  **Non-Perturbative Ignition:** Evaluated under the operational first-pause stopping rule $\tau_{\mathrm{homeo}}$ ($K = 1$, which records first-pause arrest statistics rather than asymptotic $K = \infty$ persistence), the system escapes immediate extinction at $t=1$, generating an unconditioned ensemble with non-zero mean $\langle \rho \rangle = 0.0290 \pm 0.0052$, first-pause arrest survival fraction $p_{\mathrm{surv}} = 0.270 \pm 0.044$, and zero-inflated skewness $\gamma = 1.867$.
-2.  **Sparsity of the Active Foam:** Conditioned on active arrest under the $K = 1$ stopping rule $\tau_{\mathrm{homeo}}$, the arrested density remains bounded in a sparse geometric regime with $\langle \rho \rangle_{\mathrm{QSD}} = 0.0919 \pm 0.0119$ and median $\rho_{\mathrm{med,QSD}} = 0.0800$.
-3.  **Fluctuation Regulation:** The variance across surviving trajectories must be bounded by sub-percolating Poisson fluctuations with Fano factor $F_{\mathrm{QSD}} = \mathrm{Var}(N_3)/\langle N_3 \rangle \approx 4.14$, strictly avoiding explosive percolation or runaway small-world collapse.
-
-**Lean 4 (`QBDMathlib.Ch05.Defs`):**
-
-```lean
-/-- §5.3.1. Observations from the specified 100-vertex protocol with first-pause
-stopping and a 1500-tick ceiling. -/
-structure ViabilityStatistics where
-  ignitionMean : ℝ
-  survivalFraction : ℝ
-  ignitionSkewness : ℝ
-  activeMean : ℝ
-  activeMedian : ℝ
-  activeFano : ℝ
-
-/-- Empirical criteria. The tolerance for the approximate Fano target is supplied
-by the analysis protocol. -/
-def RegionOfPhysicalViability (observe : ℝ × ℝ → ViabilityStatistics)
-    (fanoTolerance : ℝ) : Set (ℝ × ℝ) :=
-  {p | let s := observe p
-       |s.ignitionMean - 0.0290| ≤ 0.0052 ∧
-       |s.survivalFraction - 0.270| ≤ 0.044 ∧ s.ignitionSkewness = 1.867 ∧
-       |s.activeMean - 0.0919| ≤ 0.0119 ∧ s.activeMedian = 0.0800 ∧
-       |s.activeFano - 4.14| ≤ fanoTolerance}
-```
-
-**In Plain English:**  
-Section 5.3.1 formalizes the properties of the QBD definition regarding region of physical viability.
-
----
-
-### 5.3.2 Definition: Parameter Sweep Protocol {#5.3.2}
-
-:::tip[**Monte Carlo Exploration of the Phase Space via Parameter Sweep Protocol**]
-:::
-
-The **Parameter Sweep Protocol** is defined as the algorithmic procedure for the exhaustive Monte Carlo exploration of the $(\mu, \lambda_{\text{cat}})$ phase space. The protocol consists of four strictly ordered phases:
-
-1.  **Grid Discretization:** The phase space is discretized into a 132-point grid. The friction coefficient $\mu$ is sampled from $[0.15, 0.65]$ with step size $\delta_\mu = 0.05$. The catalysis coefficient $\lambda_{\text{cat}}$ is sampled from $[0.8, 4.1]$ with step size $\delta_\lambda = 0.3$, with refined sampling ($\delta_\lambda = 0.1$) in the vicinity of the theoretical nominal value derived via **Catalysis Coefficient** <Ref id="4.4.6" label="§4.4.6" />.
-2.  **Ensemble Initialization:** For each grid point, an ensemble of **100** independent trajectories is instantiated. Each trajectory is initialized from a **Zero-Point Information (ZPI) Vacuum**, defined as a finite, rooted, outward-directed Bethe fragment ($N \approx 100$) exhibiting trivalent coordination at the root and bivalent coordination at internal nodes.
-3.  **Ignition Injection:** A symmetry-breaking edge $(u, v)$ is added to the ZPI vacuum such that $\pi(u) = \pi(v)$ by **Seeded Geometrogenesis** <Ref id="3.4.1" label="§3.4.1" />, creating the first **3-cycle** ($H=1$) and transforming the inert vacuum into an active initial state.
-4.  **Evolution and Aggregation:** The system is advanced via iterative applications of the **Evolution Operator** <Ref id="4.6.1" label="§4.6.1" />, denoted $\mathcal{U}$, up to a ceiling of $T_{\max} = 1500$ ticks, using fixed-horizon sampling for the 132-point 2D grid matrix (**Table 5.3.3.1**) and the operational $K = 1$ homeostatic stopping protocol $\tau_{\mathrm{homeo}}$ for the canonical multi-scale C++20 and design-point ensembles. The main 2D parameter sweep uses $T_{\max} = 100$ (**Phase Space Sweep** <Ref id="5.3.3" label="§5.3.3" />), while multi-tick persistence thresholds $\tau_K$ ($K \in \{1, 2, 5, 10\}$) and unstopped fixed-horizon checks ($K = \infty$) are analyzed separately alongside the $K = 1$ baseline. Observables (specifically $N_3$ and $\rho_3$) and statistical moments (mean, median, skew) are aggregated across each ensemble.
-
-**In Plain English:**  
-Section 5.3.2 formalizes the properties of the QBD definition regarding parameter sweep protocol.
-
----
-
 ### 5.3.3 Calculation: Phase Space Sweep {#5.3.3}
 
 :::note[**Algorithmic Sweep of Phase Space through Parallel Execution**]
@@ -3105,31 +3048,6 @@ Executing the complete four-step parallel scheduler under homeostatic stopping $
 
 **In Plain English:**  
 Section 5.3.3 formalizes the properties of the QBD calculation regarding phase space sweep.
-
----
-
-### 5.3.4 Definition: Viability Channel {#5.3.4}
-
-:::tip[**Empirical Validation of the Axiomatic Constants via Viability Channel**]
-:::
-
-The **Viability Channel** forms a contiguous band in the $(\mu, \lambda_{\text{cat}})$ phase plane where active geometric foam remains stable against both absorbing extinction and dense jamming:
-
-1.  **Extinction Boundary ($\mu \le 0.25$):** Under-damped initial bursts consume all local precursors and trigger Principle of Unique Causality (PUC) rejections, causing the **3-cycle** population to rapidly extinguish into a static scarred directed acyclic graph.
-2.  **Topological Jamming Boundary ($\mu \ge 0.55$):** Over-damped dynamics heavily penalize edge deletions, freezing the graph into an unphysical high-density regime ($\rho > 0.10$) with negative skewness and loss of manifold locality.
-3.  **Active Soliton Scaling:** Within the viable corridor ($\mu \in [0.35, 0.50]$) under the operational $K = 1$ first-pause stopping protocol $\tau_{\mathrm{homeo}}$ ($T_{\max} = 1500$, which measures first-pause arrest statistics rather than asymptotic $K = \infty$ persistence), single-seed point ignition produces a localized topological soliton with sub-extensive core mass $\langle N_3 \rangle_{\mathrm{QSD}} \approx 9.2$ cycles at $N = 100$ (C++20 $7.85$, scaling to $123.59 \sim 10^2$ at $N = 10^4$). Although the leaf fraction $L/N = \tfrac{1}{2} + \tfrac{1}{N} \to 50\%$ is scale-invariant, growing radial shell depth ($d \sim \log_2 N$) shields the interior core so first-pause arrest survival rises from $p_{\mathrm{surv}} = 0.270 \pm 0.044$ to $0.990 \pm 0.010$ with zero $T_{\max} = 1500$ horizon censorship across $N \in [10, 10^4]$ (whereas unstopped $K = \infty$ runs extinguish $100/100$ at $N = 100$ and $98/100$ at $N = 1000$ by $T_{\max} = 1500$), mean stopping duration scales as $\tau_{\mathrm{ext}} \approx 6.45\,N^{0.51}$ over $N \in [10^2, 10^4]$ ($67.88$ to $751.53$ ticks, or $N^{0.64}$ including depth-2 $N = 10$), and intensive density scales as $\langle \rho \rangle_{\mathrm{QSD}} \sim \mathcal{O}(1/N)$, while distributed multi-seed initial conditions exceeding $\rho_c \approx 0.130$ drive extensive volume-filling bulk geometrogenesis.
-
-**Lean 4 (`QBDMathlib.Ch05.Defs`):**
-
-```lean
-/-- §5.3.4. The reported active corridor within the empirical viability region. -/
-def ViabilityChannel (observe : ℝ × ℝ → ViabilityStatistics) (fanoTolerance : ℝ) :
-    Set (ℝ × ℝ) :=
-  {p ∈ RegionOfPhysicalViability observe fanoTolerance | p.1 ∈ Set.Icc 0.35 0.50}
-```
-
-**In Plain English:**  
-Section 5.3.4 formalizes the properties of the QBD definition regarding viability channel.
 
 ---
 
