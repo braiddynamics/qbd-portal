@@ -133,4 +133,124 @@ theorem effectiveMetric_doubleCone (u v : Velocity) {θ : ℝ} (h₁ : 0 < θ)
     · rw [← hneg]
       exact (causalCone_iff_quadratic u (-v) hc (hforward (-v) h)).mp h
 
+private theorem symmetric_quadratic_add_smul
+    {M : Matrix (Fin 4) (Fin 4) ℝ} (hM : Mᵀ = M)
+    (x y : Fin 4 → ℝ) (a b : ℝ) :
+    (a • x + b • y) ⬝ᵥ (M *ᵥ (a • x + b • y)) =
+      a ^ 2 * (x ⬝ᵥ (M *ᵥ x)) + 2 * a * b * (x ⬝ᵥ (M *ᵥ y)) +
+        b ^ 2 * (y ⬝ᵥ (M *ᵥ y)) := by
+  have hsym := dotProduct_transpose_mulVec M x y
+  rw [hM] at hsym
+  simp only [mulVec_add, mulVec_smul, add_dotProduct, dotProduct_add, smul_dotProduct,
+    dotProduct_smul, smul_eq_mul, ← hsym]
+  ring
+
+theorem null_cone_determines_metric_up_to_scale
+    (u : Velocity) {θ : ℝ} (hu : ‖u‖ = 1) (h₁ : 0 < θ) (h₂ : θ < Real.pi / 2)
+    (M : Matrix (Fin 4) (Fin 4) ℝ) (hM : Mᵀ = M)
+    (hnull : ∀ n : Velocity, ‖n‖ = 1 → ⟪n, u⟫_ℝ = 0 →
+      (u + Real.tan θ • n).ofLp ⬝ᵥ (M *ᵥ (u + Real.tan θ • n).ofLp) = 0 ∧
+      (u - Real.tan θ • n).ofLp ⬝ᵥ (M *ᵥ (u - Real.tan θ • n).ofLp) = 0) :
+    let c := -(u.ofLp ⬝ᵥ (M *ᵥ u.ofLp)) / Real.tan θ ^ 2
+    (∀ n : Velocity, ⟪n, u⟫_ℝ = 0 → u.ofLp ⬝ᵥ (M *ᵥ n.ofLp) = 0) ∧
+    (∀ n : Velocity, ⟪n, u⟫_ℝ = 0 → n.ofLp ⬝ᵥ (M *ᵥ n.ofLp) = c * ‖n‖ ^ 2) ∧
+    M = c • effectiveMetric u θ := by
+  intro c
+  have htSq : 0 < Real.tan θ ^ 2 := neg_lt_zero.mp (temporal_eigenvalue_neg h₁ h₂)
+  have ht : Real.tan θ ≠ 0 := by
+    intro hz
+    simp [hz] at htSq
+  have hc : c * Real.tan θ ^ 2 = -(u.ofLp ⬝ᵥ (M *ᵥ u.ofLp)) :=
+    div_mul_cancel₀ _ htSq.ne'
+  have hunit (n : Velocity) (hn : ‖n‖ = 1) (hnu : ⟪n, u⟫_ℝ = 0) :
+      u.ofLp ⬝ᵥ (M *ᵥ n.ofLp) = 0 ∧ n.ofLp ⬝ᵥ (M *ᵥ n.ofLp) = c := by
+    obtain ⟨hp, hm⟩ := hnull n hn hnu
+    have hp' := symmetric_quadratic_add_smul hM u.ofLp n.ofLp 1 (Real.tan θ)
+    have hm' := symmetric_quadratic_add_smul hM u.ofLp n.ofLp 1 (-Real.tan θ)
+    simp only [one_smul] at hp' hm'
+    rw [WithLp.ofLp_add, WithLp.ofLp_smul, hp'] at hp
+    rw [sub_eq_add_neg, ← neg_smul, WithLp.ofLp_add, WithLp.ofLp_smul, hm'] at hm
+    have hmix : Real.tan θ * (u.ofLp ⬝ᵥ (M *ᵥ n.ofLp)) = 0 := by
+      linear_combination (hp - hm) / 4
+    have hspace : Real.tan θ ^ 2 * (n.ofLp ⬝ᵥ (M *ᵥ n.ofLp) - c) = 0 := by
+      linear_combination (hp + hm) / 2 - hc
+    exact ⟨(mul_eq_zero.mp hmix).resolve_left ht,
+      sub_eq_zero.mp ((mul_eq_zero.mp hspace).resolve_left htSq.ne')⟩
+  have htransverse (n : Velocity) (hnu : ⟪n, u⟫_ℝ = 0) :
+      u.ofLp ⬝ᵥ (M *ᵥ n.ofLp) = 0 ∧ n.ofLp ⬝ᵥ (M *ᵥ n.ofLp) = c * ‖n‖ ^ 2 := by
+    by_cases hn : n = 0
+    · simp [hn]
+    have hnPos : 0 < ‖n‖ := norm_pos_iff.mpr hn
+    let e : Velocity := ‖n‖⁻¹ • n
+    have heNorm : ‖e‖ = 1 := by
+      simp [e, norm_smul, inv_mul_cancel₀ hnPos.ne']
+    have heOrth : ⟪e, u⟫_ℝ = 0 := by simp [e, real_inner_smul_left, hnu]
+    have hscale : (‖n‖ • e).ofLp = n.ofLp := by
+      rw [show ‖n‖ • e = n by simp [e, smul_smul, mul_inv_cancel₀ hnPos.ne']]
+    obtain ⟨hmix, hquad⟩ := hunit e heNorm heOrth
+    rw [← hscale]
+    simp only [WithLp.ofLp_smul, mulVec_smul, smul_dotProduct, dotProduct_smul,
+      smul_eq_mul, hmix, hquad, mul_zero]
+    exact ⟨True.intro, by ring⟩
+  refine ⟨fun n hn => (htransverse n hn).1, fun n hn => (htransverse n hn).2, ?_⟩
+  let N := c • effectiveMetric u θ
+  have hN : Nᵀ = N := by simp [N, effectiveMetric_transpose]
+  have hlong : u.ofLp ⬝ᵥ (N *ᵥ u.ofLp) = u.ofLp ⬝ᵥ (M *ᵥ u.ofLp) := by
+    simp only [N, smul_mulVec, effectiveMetric_longitudinal u θ hu, dotProduct_smul,
+      velocity_dot, real_inner_self_eq_norm_sq, hu, one_pow, smul_eq_mul, mul_one]
+    linarith only [hc]
+  have hquadratic (v : Velocity) : v.ofLp ⬝ᵥ (M *ᵥ v.ofLp) = v.ofLp ⬝ᵥ (N *ᵥ v.ofLp) := by
+    let a := ⟪v, u⟫_ℝ
+    let w := v - a • u
+    have hw : ⟪w, u⟫_ℝ = 0 := by
+      simp [w, a, inner_sub_left, real_inner_smul_left, hu]
+    have hv : v.ofLp = a • u.ofLp + (1 : ℝ) • w.ofLp := by
+      have hdecomp : v = a • u + w := by simp [w]
+      simpa only [WithLp.ofLp_add, WithLp.ofLp_smul, one_smul] using
+        congrArg (fun z : Velocity => z.ofLp) hdecomp
+    have hNu : u.ofLp ⬝ᵥ (N *ᵥ w.ofLp) = 0 := by
+      have hwu : ⟪u, w⟫_ℝ = 0 := (real_inner_comm w u).trans hw
+      simp [N, smul_mulVec, effectiveMetric_transverse u w θ hw, dotProduct_smul,
+        velocity_dot, hwu]
+    have hNw : w.ofLp ⬝ᵥ (N *ᵥ w.ofLp) = c * ‖w‖ ^ 2 := by
+      simp [N, smul_mulVec, effectiveMetric_transverse u w θ hw, dotProduct_smul,
+        velocity_dot]
+    obtain ⟨hMu, hMw⟩ := htransverse w hw
+    rw [hv, symmetric_quadratic_add_smul hM, symmetric_quadratic_add_smul hN,
+      hlong, hMu, hNu, hMw, hNw]
+  have hquad (x : Fin 4 → ℝ) : x ⬝ᵥ (M *ᵥ x) = x ⬝ᵥ (N *ᵥ x) :=
+    hquadratic (WithLp.toLp 2 x)
+  have hbilinear (x y : Fin 4 → ℝ) : x ⬝ᵥ (M *ᵥ y) = x ⬝ᵥ (N *ᵥ y) := by
+    have hsum := hquad ((1 : ℝ) • x + (1 : ℝ) • y)
+    rw [symmetric_quadratic_add_smul hM, symmetric_quadratic_add_smul hN, hquad x, hquad y]
+      at hsum
+    linarith
+  ext i j
+  simpa [N, single_dotProduct, mulVec_single_one] using hbilinear (Pi.single i 1) (Pi.single j 1)
+
+theorem null_cone_forces_lorentzian_signature
+    (u : Velocity) {θ : ℝ} (hu : ‖u‖ = 1) (h₁ : 0 < θ) (h₂ : θ < Real.pi / 2)
+    (M : Matrix (Fin 4) (Fin 4) ℝ) (hM : Mᵀ = M)
+    (hnull : ∀ n : Velocity, ‖n‖ = 1 → ⟪n, u⟫_ℝ = 0 →
+      (u + Real.tan θ • n).ofLp ⬝ᵥ (M *ᵥ (u + Real.tan θ • n).ofLp) = 0 ∧
+      (u - Real.tan θ • n).ofLp ⬝ᵥ (M *ᵥ (u - Real.tan θ • n).ofLp) = 0)
+    (hpos : ∃ w : Velocity, w ≠ 0 ∧ ⟪w, u⟫_ℝ = 0 ∧ 0 < w.ofLp ⬝ᵥ (M *ᵥ w.ofLp)) :
+    let c := -(u.ofLp ⬝ᵥ (M *ᵥ u.ofLp)) / Real.tan θ ^ 2
+    0 < c ∧ M *ᵥ u.ofLp = (-(c * Real.tan θ ^ 2)) • u.ofLp ∧
+    -(c * Real.tan θ ^ 2) < 0 ∧
+    ∀ w : Velocity, ⟪w, u⟫_ℝ = 0 → M *ᵥ w.ofLp = c • w.ofLp := by
+  intro c
+  obtain ⟨_, hquad, hmetric⟩ := null_cone_determines_metric_up_to_scale u hu h₁ h₂ M hM hnull
+  obtain ⟨w, _, hwu, hpositive⟩ := hpos
+  rw [hquad w hwu] at hpositive
+  have hc : 0 < c := pos_of_mul_pos_left hpositive (sq_nonneg ‖w‖)
+  have hneg : -(c * Real.tan θ ^ 2) < 0 :=
+    neg_neg_of_pos (mul_pos hc (neg_lt_zero.mp (temporal_eigenvalue_neg h₁ h₂)))
+  refine ⟨hc, ?_, hneg, ?_⟩
+  · nth_rw 1 [hmetric]
+    rw [smul_mulVec, effectiveMetric_longitudinal u θ hu, smul_smul, mul_neg]
+  · intro v hv
+    nth_rw 1 [hmetric]
+    rw [smul_mulVec, effectiveMetric_transverse u v θ hv]
+
 end QBDMathlib.Ch12
