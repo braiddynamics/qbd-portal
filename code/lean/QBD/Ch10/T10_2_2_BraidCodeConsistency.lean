@@ -196,6 +196,63 @@ theorem braid_checks_pairwise [DecidableEq V] (G : SimpleGraph V n)
     exact mixed j u
   · exact vertex_commute G u v
 
+theorem braid_stabilizer_phase_false [DecidableEq V] (G : SimpleGraph V n)
+    (H : CycleIncidence m n) (plaquette : R → RibbonPlaquette G)
+    (even : ∀ i v, overlapSize (H i) (G.star v) % 2 = 0)
+    {a : SignedPauli n}
+    (ha : GeneratedSignedChecks (fun j => ⟨braidChecks G H plaquette j, false⟩) a) :
+    a.phase = false := by
+  let xChecks := fun v => braidChecks G H plaquette (.inr v)
+  let zChecks := fun (i : Fin m ⊕ R) => braidChecks G H plaquette (.inl i)
+  have generators (i : Fin m ⊕ R) (v : V) :
+      crossingPhase (zChecks i) (xChecks v) = false := by
+    have h := braid_checks_pairwise G H plaquette even (.inl i) (.inr v)
+    cases i <;>
+      simpa [pauliCommutes, symplecticInner, crossingPhase, braidChecks, xChecks, zChecks,
+        pureZ, SimpleGraph.vertexCheck, pureX] using h
+  have crossZero {z x : PauliOp n}
+      (hz : GeneratedChecks zChecks z) (hx : GeneratedChecks xChecks x) :
+      crossingPhase z x = false := by
+    have crossGenerator (i : Fin m ⊕ R) :
+        crossingPhase (zChecks i) x = false := by
+      induction hx with
+      | identity => simp [crossingPhase, pauliIdentity, pureX]
+      | generator v => exact generators i v
+      | product _ _ ha hb => simp [crossing_add_right, ha, hb]
+    induction hz with
+    | identity => simp [crossingPhase, pauliIdentity, pureX]
+    | generator i => exact crossGenerator i
+    | product _ _ ha hb => simp [crossing_add_left, ha, hb]
+  have invariant {p : SignedPauli n}
+      (hp : GeneratedSignedChecks (fun j => ⟨braidChecks G H plaquette j, false⟩) p) :
+      GeneratedChecks xChecks (pureX p.support.1) ∧
+        GeneratedChecks zChecks (pureZ p.support.2) ∧ p.phase = false := by
+    induction hp with
+    | identity => exact ⟨.identity, .identity, rfl⟩
+    | generator j =>
+      rcases j with (i | r) | v
+      · exact ⟨.identity, GeneratedChecks.generator (checks := zChecks) (.inl i), rfl⟩
+      · exact ⟨.identity, GeneratedChecks.generator (checks := zChecks) (.inr r), rfl⟩
+      · exact ⟨.generator v, .identity, rfl⟩
+    | product _ _ h₁ h₂ =>
+      obtain ⟨hx₁, hz₁, hp₁⟩ := h₁
+      obtain ⟨hx₂, hz₂, hp₂⟩ := h₂
+      refine ⟨.product hx₁ hx₂, .product hz₁ hz₂, ?_⟩
+      simpa [SignedPauli.mul, hp₁, hp₂, crossingPhase, pureZ, pureX] using crossZero hz₁ hx₂
+    | inverse _ h =>
+      obtain ⟨hx, hz, hp⟩ := h
+      refine ⟨hx, hz, ?_⟩
+      simpa [SignedPauli.inv, hp, crossingPhase, pureZ, pureX] using crossZero hz hx
+  exact (invariant ha).2.2
+
+theorem neg_identity_not_in_braid_stabilizer [DecidableEq V] (G : SimpleGraph V n)
+    (H : CycleIncidence m n) (plaquette : R → RibbonPlaquette G)
+    (even : ∀ i v, overlapSize (H i) (G.star v) % 2 = 0) :
+    ¬ GeneratedSignedChecks (fun j => ⟨braidChecks G H plaquette j, false⟩)
+      ⟨pauliIdentity, true⟩ := by
+  intro h
+  cases braid_stabilizer_phase_false G H plaquette even h
+
 def BraidCodeConsistent [DecidableEq V] (G : SimpleGraph V n)
     (H : CycleIncidence m n) (plaquette : Fin (k + 1) → RibbonPlaquette G)
     (S : RibbonStrip k n)

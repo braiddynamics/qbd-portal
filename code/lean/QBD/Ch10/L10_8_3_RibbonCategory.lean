@@ -13,6 +13,23 @@ def dualWord (a : Word) : Word := a.reverse.map (! ·)
 theorem dual_append (a b : Word) : dualWord (a ++ b) = dualWord b ++ dualWord a := by
   simp [dualWord, List.reverse_append]
 
+def netCharge : Word → Int
+  | [] => 0
+  | b :: a => (if b then 1 else -1) + netCharge a
+
+theorem netCharge_append (a b : Word) : netCharge (a ++ b) = netCharge a + netCharge b := by
+  induction a with
+  | nil => simp [netCharge]
+  | cons x a ih => simp [netCharge, ih, Int.add_assoc]
+
+theorem netCharge_dual (a : Word) : netCharge (dualWord a) = -netCharge a := by
+  induction a with
+  | nil => rfl
+  | cons b a ih =>
+    change netCharge (dualWord ([b] ++ a)) = _
+    rw [dual_append, netCharge_append, ih]
+    cases b <;> simp [dualWord, netCharge] <;> omega
+
 /-- Collared diagram syntax. The two Boolean directions on a crossing or rotation
 choose the positive motion and its retracing. -/
 inductive Diagram
@@ -32,6 +49,22 @@ inductive Boundary : Diagram → Word → Word → Prop
   | cup (a : Bool) : Boundary (.cup a) [] [a, !a]
   | cap (a : Bool) : Boundary (.cap a) [!a, a] []
   | rotate (positive : Bool) (a : Word) : Boundary (.rotate positive a) a a
+
+theorem Boundary.netCharge_eq (h : Boundary f a b) : netCharge a = netCharge b := by
+  induction h with
+  | straight | rotate => rfl
+  | stack _ _ hf hg => exact hf.trans hg
+  | beside _ _ hf hg => simp [netCharge_append, hf, hg]
+  | cross => simp [netCharge_append, Int.add_comm]
+  | cup b | cap b => cases b <;> decide
+
+def framingCharge : Diagram → Int
+  | .straight | .cup _ | .cap _ => 0
+  | .stack f g | .beside f g => framingCharge f + framingCharge g
+  | .cross over a b =>
+    if over then netCharge a * netCharge b else -(netCharge a * netCharge b)
+  | .rotate positive a =>
+    if positive then netCharge a * netCharge a else -(netCharge a * netCharge a)
 
 def cups : Word → Diagram
   | [] => .straight
@@ -142,6 +175,37 @@ inductive Move : Diagram → Diagram → Prop
       Move (.stack (.stack (.beside .straight (cups a)) (.beside .straight (.beside (.rotate true a) .straight)))
         (.beside (nestedCap a) .straight)) (.rotate true (dualWord a))
 
+private theorem framingCharge_cups (a : Word) : framingCharge (cups a) = 0 := by
+  induction a with
+  | nil => rfl
+  | cons b a ih => simp [cups, framingCharge, ih]
+
+private theorem framingCharge_caps (a : Word) : framingCharge (caps a) = 0 := by
+  induction a with
+  | nil => rfl
+  | cons b a ih => simp [caps, framingCharge, ih]
+
+theorem framingCharge_move (h : Move f g) : framingCharge f = framingCharge g := by
+  cases h with
+  | emptyBelow | emptyAbove | straightStrips | emptyRotation =>
+    simp [framingCharge, netCharge]
+  | shiftStack | alignSeams | regroupStrips =>
+    simp [framingCharge, Int.add_assoc, Int.add_left_comm]
+  | exchangeRetrace over a b =>
+    cases over <;> simp [framingCharge, Int.mul_comm] <;> omega
+  | slideExchange hf hg =>
+    simp [framingCharge, hf.netCharge_eq, hg.netCharge_eq, Int.add_assoc, Int.add_comm]
+  | sweepRight => simp [framingCharge, netCharge_append, Int.mul_add]
+  | sweepLeft => simp [framingCharge, netCharge_append, Int.add_mul, Int.add_comm]
+  | planarSlide | planarSlideDual =>
+    simp [framingCharge, framingCharge_cups, nestedCap, framingCharge_caps]
+  | rotationRetrace positive a => cases positive <;> simp [framingCharge] <;> omega
+  | slideRotation hf => simp [framingCharge, hf.netCharge_eq, Int.add_comm]
+  | splitRotation => simp [framingCharge, netCharge_append]; grind
+  | turnRotation =>
+    simp [framingCharge, framingCharge_cups, nestedCap, framingCharge_caps, netCharge_dual]
+    grind
+
 /-- Close elementary moves under placement in a larger diagram and under reversal
 and concatenation of deformation sequences. -/
 inductive Deforms : Diagram → Diagram → Prop
@@ -152,10 +216,21 @@ inductive Deforms : Diagram → Diagram → Prop
   | stack : Deforms f f' → Deforms g g' → Deforms (.stack f g) (.stack f' g')
   | beside : Deforms f f' → Deforms g g' → Deforms (.beside f g) (.beside f' g')
 
+theorem framingCharge_deforms (h : Deforms f g) : framingCharge f = framingCharge g := by
+  induction h with
+  | move h => exact framingCharge_move h
+  | refl => rfl
+  | symm _ ih => exact ih.symm
+  | trans _ _ hf hg => exact hf.trans hg
+  | stack _ _ hf hg | beside _ _ hf hg => simp [framingCharge, hf, hg]
+
 def diagramSetoid : Setoid Diagram :=
   ⟨Deforms, Deforms.refl, Deforms.symm, Deforms.trans⟩
 
 abbrev DiagramClass := Quotient diagramSetoid
+
+def classFramingCharge : DiagramClass → Int :=
+  Quotient.lift framingCharge (fun _ _ h => framingCharge_deforms h)
 
 theorem deform_eq {f g : Diagram} (h : Deforms f g) :
     (Quotient.mk diagramSetoid f : DiagramClass) = Quotient.mk diagramSetoid g :=
@@ -176,6 +251,14 @@ def stackClass : DiagramClass → DiagramClass → DiagramClass :=
 def besideClass : DiagramClass → DiagramClass → DiagramClass :=
   Quotient.lift₂ (fun a b => Quotient.mk diagramSetoid (.beside a b))
     (fun _ _ _ _ ha hb => deform_eq (Deforms.beside ha hb))
+
+theorem classFramingCharge_stack (f g : DiagramClass) :
+    classFramingCharge (stackClass f g) = classFramingCharge f + classFramingCharge g :=
+  Quotient.inductionOn₂ f g (fun _ _ => rfl)
+
+theorem classFramingCharge_beside (f g : DiagramClass) :
+    classFramingCharge (besideClass f g) = classFramingCharge f + classFramingCharge g :=
+  Quotient.inductionOn₂ f g (fun _ _ => rfl)
 
 /-- Vertical composition is written in order of traversal, lower then upper. -/
 def comp (f : Hom a b) (g : Hom b c) : Hom a c :=

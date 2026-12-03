@@ -44,4 +44,14 @@ theorem twist_dual (a : Word) : twist (dualWord a) = dualEndomorphism (twist a) 
     (.stack (.trans (.move (.emptyAbove _)) (.stack (.move (.emptyBelow _)) (.refl _))) (.refl _))
     (.move (.turnRotation a))
 
+theorem twist_nontrivial : twist [true] ≠ id [true] := by
+  intro h
+  have charge := congrArg (fun f : Hom [true] [true] => classFramingCharge f.val) h
+  exact (by decide : (1 : Int) ≠ 0) charge
+
+theorem braid_not_inverse : braid [true] [true] ≠ inverseBraid [true] [true] := by
+  intro h
+  have charge := congrArg (fun f : Hom [true, true] [true, true] => classFramingCharge f.val) h
+  exact (by decide : (1 : Int) ≠ -1) charge
+
 end QBD.Ch10.Ribbon

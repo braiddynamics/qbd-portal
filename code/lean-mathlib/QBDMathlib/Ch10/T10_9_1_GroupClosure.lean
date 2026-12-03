@@ -40,6 +40,17 @@ theorem dense_addressed_gate_closure {Local Register Site : Type*} [Group Local]
       (K.isClosed_topologicalClosure.preimage (continuousAddress i)) (localDense g)
   · exact Subgroup.le_topologicalClosure _ (Subgroup.subset_closure (Or.inr hu))
 
+theorem su2_ht_register_closure {Register Site : Type*} [Group Register]
+    [TopologicalSpace Register] [IsTopologicalGroup Register] (entanglers : Set Register)
+    (address : Site → SU2 →* Register) (continuousAddress : ∀ i, Continuous (address i))
+    (registerGenerates : Subgroup.closure
+      ({u | ∃ i g, u = address i g} ∪ entanglers) = ⊤) :
+    (Subgroup.closure
+      ({u | ∃ i g, g ∈ ({su2H, su2T} : Set SU2) ∧ u = address i g} ∪
+        entanglers)).topologicalClosure = ⊤ :=
+  dense_addressed_gate_closure {su2H, su2T} entanglers address continuousAddress
+    su2_ht_dense registerGenerates
+
 /-- The exact primitive identities, infinite order, and fixed-register
 Solovay–Kitaev refinement bounds for a supplied recursion. -/
 theorem group_closure_and_compilation (errors : ℕ → ℝ) (lengths : ℕ → ℕ)
