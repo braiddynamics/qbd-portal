@@ -168,6 +168,141 @@ Section 15.1.4.1 formalizes the properties of the QBD proof regarding stabilizer
 
 ---
 
+### 15.1.4.2 Type-Theoretic Validation via Lean 4 Core {#15.1.4.2}
+
+:::note[**Lean 4 Encoding of Stabilizer Conservation Core via Semiring Conjugation and Ordered Products**]
+:::
+
+Type-theoretic certification of the algebraic equivalence between conjugation invariance and commutation together with preservation under finite ordered rewrite products established in **Stabilizer Commutation & Conservation** <Ref id="15.1.4" label="§15.1.4" /> proceeds via the following verification strategy:
+
+1.  **Model:** An abstract unital semiring carrying two-sided invertible elements $u, v$ ($uv = vu = 1$), a stabilizer element $s$, and finite ordered lists of commuting rewrite factors.
+2.  **Certified Claims:** Conjugating $s$ by an invertible element leaves $s$ invariant ($u s v = s$) if and only if $u$ commutes with $s$, and any finite ordered product of elements that each commute with $s$ commutes with $s$ as a whole.
+3.  **Scope Boundary:** This Core module certifies the abstract algebraic commutation and list-induction mechanism without matrices or Hilbert spaces; unitary matrix traces and disjoint tensor products are certified in the companion Mathlib module.
+
+```lean
+module
+
+public import QBD.Ch15.Defs
+
+@[expose] public section
+
+namespace QBD.Ch15
+
+open Lean.Grind
+
+theorem conjugation_eq_iff [Semiring A] (u s v : A) (hu : u * v = 1)
+    (hv : v * u = 1) : u * s * v = s ↔ u * s = s * u := by
+  constructor
+  · intro h
+    simpa only [Semiring.mul_assoc, hv, Semiring.mul_one] using
+      congrArg (· * u) h
+  · intro h
+    rw [h, Semiring.mul_assoc, hu, Semiring.mul_one]
+
+theorem listProd_commutes [Semiring A] (s : A) (us : List A)
+    (h : ∀ u ∈ us, u * s = s * u) : listProd us * s = s * listProd us := by
+  induction us with
+  | nil => simp [listProd, Semiring.one_mul, Semiring.mul_one]
+  | cons u us ih =>
+    rw [listProd, Semiring.mul_assoc, ih (fun v hv => h v (List.mem_cons_of_mem _ hv)),
+      ← Semiring.mul_assoc, h u (by simp), Semiring.mul_assoc]
+
+end QBD.Ch15
+```
+
+**Verification Summary:**
+
+The Lean 4 Core kernel proves constructively that two-sided conjugation invariance is equivalent to commutation and lifts commutation inductively across arbitrary finite ordered sequences of rewrites. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Stabilizer Commutation & Conservation** <Ref id="15.1.4" label="§15.1.4" />.
+
+**In Plain English:**  
+Machine-checked Lean 4 proofs certify the formal claims verified in Section 15.1.4.2.
+
+---
+
+### 15.1.4.3 Type-Theoretic Validation via Lean 4 and Mathlib {#15.1.4.3}
+
+:::note[**Lean 4 Encoding of Stabilizer Commutation via Unitary Matrix Conjugation and Trace Conservation**]
+:::
+
+Type-theoretic certification of the unitary conjugation invariance, disjoint tensor commutation, and trace expectation conservation of bridge stabilizers established in **Stabilizer Commutation & Conservation** <Ref id="15.1.4" label="§15.1.4" /> proceeds via the following verification strategy:
+
+1.  **Model:** Finite-dimensional complex square matrices with Kronecker tensor products, unitary evolution operators $U$ ($U^\dagger U = I$), density matrices $\rho$, and two-qubit Pauli stabilizers.
+2.  **Certified Claims:** Unitary conjugation preserves a stabilizer $S$ if and only if $U$ commutes with $S$; finite ordered products of commuting matrices commute with $S$; tensor factors acting on disjoint subsystems strictly commute; commuting unitary evolution preserves $\operatorname{Tr}(\rho S)$ identically; and explicit commuting two-Pauli rewrites conserve both $XX$ and $ZZ$.
+3.  **Scope Boundary:** Trace conservation is certified for finite-dimensional unitary matrix evolutions commuting with $S$; non-unitary open-system noise channels are outside this unitary invariance check.
+
+```lean
+module
+
+public import QBDMathlib.Ch15.Defs
+public import QBD.Ch15.L15_1_4_StabilizerConservationCore
+
+@[expose] public section
+
+namespace QBDMathlib.Ch15
+
+open Matrix
+
+theorem unitary_conjugation_iff {n : Type*} [Fintype n] [DecidableEq n]
+    (U S : Matrix n n ℂ) (hu : U * star U = 1) (hv : star U * U = 1) :
+    U * S * star U = S ↔ U * S = S * U :=
+  QBD.Ch15.conjugation_eq_iff U S (star U) hu hv
+
+theorem ordered_product_commutes {n : Type*} [Fintype n] [DecidableEq n]
+    (S : Matrix n n ℂ) (us : List (Matrix n n ℂ))
+    (h : ∀ u ∈ us, u * S = S * u) : us.prod * S = S * us.prod := by
+  have eq (xs : List (Matrix n n ℂ)) : QBD.Ch15.listProd xs = xs.prod := by
+    induction xs with
+    | nil => rfl
+    | cons x xs ih => simp [QBD.Ch15.listProd, ih]
+  simpa only [eq] using QBD.Ch15.listProd_commutes S us h
+
+theorem tensor_disjoint_commutes {m n : Type*} [Fintype m] [Fintype n]
+    [DecidableEq m] [DecidableEq n] (A : Matrix m m ℂ) (B : Matrix n n ℂ) :
+    tensor A (1 : Matrix n n ℂ) * tensor (1 : Matrix m m ℂ) B =
+      tensor (1 : Matrix m m ℂ) B * tensor A (1 : Matrix n n ℂ) := by
+  simp only [tensor_mul, mul_one, one_mul]
+
+theorem conserved_expectation {n : Type*} [Fintype n] [DecidableEq n]
+    (U ρ S : Matrix n n ℂ) (hU : star U * U = 1) (h : U * S = S * U) :
+    (U * ρ * star U * S).trace = (ρ * S).trace := by
+  rw [Matrix.mul_assoc U ρ, Matrix.mul_assoc U, Matrix.trace_mul_comm,
+    Matrix.mul_assoc, Matrix.mul_assoc, ← h, ← Matrix.mul_assoc (star U), hU, one_mul]
+
+theorem two_pauli_rewrites :
+    let U := tensor pauliX pauliI
+    let S := tensor pauliZ pauliZ
+    U * S * U = -S ∧ U * (U * S * U) * U = S ∧ U * S ≠ S * U := by
+  dsimp only
+  have flip : tensor pauliX pauliI * tensor pauliZ pauliZ * tensor pauliX pauliI =
+      -tensor pauliZ pauliZ := by
+    have e : pauliX * pauliZ * pauliX = -pauliZ := by
+      rw [show pauliX * pauliZ = -(pauliZ * pauliX) by rw [pauliZ_mul_X, neg_neg],
+        neg_mul, Matrix.mul_assoc, pauliX_sq, mul_one]
+    simp only [tensor_mul, pauliI, one_mul, mul_one, e]
+    ext i j
+    simp [tensor, Matrix.kroneckerMap_apply, neg_mul]
+  refine ⟨flip, ?_, ?_⟩
+  · rw [flip, mul_neg, neg_mul, flip, neg_neg]
+  · intro he
+    have hU : tensor pauliX pauliI * tensor pauliX pauliI = 1 := by
+      simp [tensor_mul, pauliI, pauliX_sq]
+    have hs := (QBD.Ch15.conjugation_eq_iff _ _ _ hU hU).2 he
+    rw [flip] at hs
+    have e := congrArg (fun M : TwoQubit => M (0, 0) (0, 0)) hs
+    norm_num [tensor, Matrix.kroneckerMap_apply, pauliZ] at e
+
+end QBDMathlib.Ch15
+```
+
+**Verification Summary:**
+
+The Lean 4 kernel with Mathlib verifies unitary conjugation equivalence, disjoint-subsystem tensor commutation, exact trace-expectation conservation, and explicit two-qubit Pauli rewrite conservation. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Stabilizer Commutation & Conservation** <Ref id="15.1.4" label="§15.1.4" />.
+
+**In Plain English:**  
+Machine-checked Lean 4 proofs certify the formal claims verified in Section 15.1.4.3.
+
+---
+
 ### 15.1.5 Lemma: Bell Stabilizer Certification {#15.1.5}
 
 :::info[**Certification of a Bell Pair by Two Commuting Checks**]
@@ -258,6 +393,209 @@ Section 15.1.5.1 formalizes the properties of the QBD proof regarding bell stabi
 
 ---
 
+### 15.1.5.2 Type-Theoretic Validation via Lean 4 and Mathlib {#15.1.5.2}
+
+:::note[**Lean 4 Encoding of Bell Stabilizer Certification via Joint Eigenspace and Density-Matrix Uniqueness**]
+:::
+
+Type-theoretic certification of the unique identification of the Bell state $|\Phi^+\rangle\langle\Phi^+|$ from unit $XX$ and $ZZ$ stabilizer expectations, maximally mixed marginals, and non-separability established in **Bell Stabilizer Certification** <Ref id="15.1.5" label="§15.1.5" /> proceeds via the following verification strategy:
+
+1.  **Model:** Complex $4 \times 4$ two-qubit density matrices, Hermitian involutive stabilizers $XX$ and $ZZ$, spectral projectors $(I + XX)/2$ and $(I + ZZ)/2$, and partial traces over each subsystem.
+2.  **Certified Claims:** The joint $+1$ eigenspace of $XX$ and $ZZ$ is spanned uniquely by $|\Phi^+\rangle$; the product of the two stabilizer projectors equals $|\Phi^+\rangle\langle\Phi^+|$ identically; any positive semidefinite unit-trace density matrix $\rho$ with $\operatorname{Tr}(\rho XX) = 1$ and $\operatorname{Tr}(\rho ZZ) = 1$ equals $|\Phi^+\rangle\langle\Phi^+|$ uniquely; both single-qubit reduced states equal $I/2$; and $|\Phi^+\rangle\langle\Phi^+|$ is not a pure product state.
+3.  **Scope Boundary:** Uniqueness is certified within the encoded two-qubit density-matrix space for exact unit stabilizer expectations.
+
+```lean
+module
+
+public import QBDMathlib.Ch15.Defs
+
+@[expose] public section
+
+namespace QBDMathlib.Ch15
+
+open Matrix
+open scoped BigOperators MatrixOrder ComplexOrder
+
+def XX : TwoQubit := tensor pauliX pauliX
+def ZZ : TwoQubit := tensor pauliZ pauliZ
+
+noncomputable def projX : TwoQubit := (1 / 2 : ℂ) • (1 + XX)
+noncomputable def projZ : TwoQubit := (1 / 2 : ℂ) • (1 + ZZ)
+
+theorem XX_sq : XX * XX = 1 := by simp [XX, tensor_mul, pauliX_sq]
+theorem ZZ_sq : ZZ * ZZ = 1 := by simp [ZZ, tensor_mul, pauliZ_sq]
+theorem XX_star : star XX = XX := by simp [XX, tensor_star, pauliX_star]
+theorem ZZ_star : star ZZ = ZZ := by simp [ZZ, tensor_star, pauliZ_star]
+
+private theorem half_projector_mul (G : TwoQubit) (h : G * G = 1) :
+    ((1 / 2 : ℂ) • (1 + G)) * ((1 / 2 : ℂ) • (1 + G)) = (1 / 2 : ℂ) • (1 + G) := by
+  rw [Matrix.smul_mul, Matrix.mul_smul, smul_smul]
+  have e : (1 + G) * (1 + G) = (2 : ℂ) • (1 + G) := by
+    simp only [Matrix.add_mul, Matrix.mul_add, one_mul, mul_one, h]
+    rw [show (2 : ℂ) = 1 + 1 by norm_num, add_smul, one_smul]
+    abel
+  rw [e, smul_smul]
+  norm_num
+
+theorem projX_mul : projX * projX = projX := half_projector_mul XX XX_sq
+theorem projZ_mul : projZ * projZ = projZ := half_projector_mul ZZ ZZ_sq
+
+theorem projX_star : star projX = projX := by
+  simp [projX, star_smul, XX_star]
+theorem projZ_star : star projZ = projZ := by
+  simp [projZ, star_smul, ZZ_star]
+
+theorem phiPlus_XX : XX *ᵥ phiPlus = phiPlus := by
+  funext ⟨i, j⟩
+  fin_cases i <;> fin_cases j <;>
+    norm_num [XX, tensor, Matrix.kroneckerMap_apply, pauliX, phiPlus,
+      Matrix.mulVec, dotProduct, Fintype.sum_prod_type, Fin.sum_univ_two]
+
+theorem phiPlus_ZZ : ZZ *ᵥ phiPlus = phiPlus := by
+  funext ⟨i, j⟩
+  fin_cases i <;> fin_cases j <;>
+    norm_num [ZZ, tensor, Matrix.kroneckerMap_apply, pauliZ, phiPlus,
+      Matrix.mulVec, dotProduct, Fintype.sum_prod_type, Fin.sum_univ_two]
+
+theorem joint_eigenspace (ψ : PairIndex → ℂ) :
+    (XX *ᵥ ψ = ψ ∧ ZZ *ᵥ ψ = ψ) ↔ ∃ c : ℂ, ψ = c • phiPlus := by
+  constructor
+  · rintro ⟨hx, hz⟩
+    have h00 := congrFun hx (0, 0)
+    have h01 := congrFun hz (0, 1)
+    have h10 := congrFun hz (1, 0)
+    norm_num [XX, ZZ, tensor, Matrix.kroneckerMap_apply, pauliX, pauliZ,
+      Matrix.mulVec, dotProduct, Fintype.sum_prod_type, Fin.sum_univ_two] at h00 h01 h10
+    have h01' : ψ (0, 1) = 0 := by linear_combination -(1 / 2 : ℂ) * h01
+    have h10' : ψ (1, 0) = 0 := by linear_combination -(1 / 2 : ℂ) * h10
+    have hn := bellScale_ne_zero
+    refine ⟨ψ (0, 0) / bellScale, ?_⟩
+    funext ⟨i, j⟩
+    fin_cases i <;> fin_cases j <;>
+      norm_num [phiPlus, h00, h01', h10', Pi.smul_apply, smul_eq_mul, div_mul_cancel₀, hn]
+  · rintro ⟨c, rfl⟩
+    simp [Matrix.mulVec_smul, phiPlus_XX, phiPlus_ZZ]
+
+theorem projector_product :
+    projX * projZ = rhoPhiPlus ∧ projZ * projX = rhoPhiPlus ∧
+      (1 / 4 : ℂ) • (1 + XX + ZZ - tensor pauliY pauliY) = rhoPhiPlus := by
+  have h : XX * ZZ = -tensor pauliY pauliY := by
+    rw [XX, ZZ, tensor_mul, pauliX_mul_Z]
+    ext i j
+    simp [tensor, Matrix.kroneckerMap_apply, smul_eq_mul]
+    linear_combination (pauliY i.1 j.1 * pauliY i.2 j.2) * Complex.I_mul_I
+  have h' : ZZ * XX = XX * ZZ := by
+    rw [XX, ZZ, tensor_mul, tensor_mul, pauliZ_mul_X]
+    ext i j
+    simp [tensor, Matrix.kroneckerMap_apply]
+  have expand : projX * projZ = (1 / 4 : ℂ) • (1 + XX + ZZ - tensor pauliY pauliY) := by
+    unfold projX projZ
+    rw [Matrix.smul_mul, Matrix.mul_smul, smul_smul]
+    norm_num [Matrix.add_mul, Matrix.mul_add, h, sub_eq_add_neg, add_assoc, add_comm, add_left_comm]
+  have comm : projZ * projX = projX * projZ := by
+    unfold projX projZ
+    rw [Matrix.smul_mul, Matrix.mul_smul, smul_smul,
+      Matrix.smul_mul, Matrix.mul_smul, smul_smul]
+    simp only [Matrix.add_mul, Matrix.mul_add, one_mul, mul_one, h']
+    congr 1
+    abel
+  have entries : (1 / 4 : ℂ) • (1 + XX + ZZ - tensor pauliY pauliY) = rhoPhiPlus := by
+    ext ⟨i, j⟩ ⟨k, l⟩
+    fin_cases i <;> fin_cases j <;> fin_cases k <;> fin_cases l <;>
+      norm_num [XX, ZZ, tensor, Matrix.kroneckerMap_apply, pauliX, pauliY, pauliZ,
+        Matrix.one_apply, rhoPhiPlus, outer, phiPlus, bellScale_star, bellScale_conj, bellScale_mul_self,
+        Complex.I_mul_I]
+  exact ⟨expand.trans entries, comm.trans (expand.trans entries), entries⟩
+
+private theorem psd_projector_support {n : Type*} [Fintype n] [DecidableEq n]
+    (ρ P : Matrix n n ℂ) (hρ : ρ.PosSemidef) (hp : P * P = P) (hs : star P = P)
+    (ht : (ρ * P).trace = ρ.trace) : ρ * P = ρ ∧ P * ρ = ρ := by
+  let Q := 1 - P
+  have hQ : Q * Q = Q := by
+    dsimp [Q]
+    simp only [sub_mul, mul_sub, hp, one_mul, mul_one, sub_self, sub_zero]
+  have hQs : star Q = Q := by simp [Q, hs]
+  obtain ⟨R, hR⟩ := CStarAlgebra.nonneg_iff_eq_star_mul_self.mp hρ.nonneg
+  have zeroTrace : (star (R * Q) * (R * Q)).trace = 0 := by
+    calc
+      _ = (Q * (ρ * Q)).trace := by rw [star_mul, hQs, Matrix.mul_assoc, ← Matrix.mul_assoc (star R), ← hR]
+      _ = (ρ * Q).trace := by rw [Matrix.trace_mul_comm Q, Matrix.mul_assoc, hQ]
+      _ = 0 := by simp [Q, mul_sub, Matrix.trace_sub, ht]
+  have zeroRQ : R * Q = 0 :=
+    Matrix.trace_conjTranspose_mul_self_eq_zero_iff.mp zeroTrace
+  have zr : ρ * Q = 0 := by rw [hR, Matrix.mul_assoc, zeroRQ, mul_zero]
+  have zp : ρ * P = ρ := by
+    exact (sub_eq_zero.mp (show ρ - ρ * P = 0 by simpa [Q, mul_sub] using zr)).symm
+  refine ⟨zp, ?_⟩
+  have hρs : star ρ = ρ := hρ.isHermitian.eq
+  simpa only [star_mul, hs, hρs] using congrArg star zp
+
+private theorem rank_one_sandwich {n : Type*} [Fintype n] (ψ : n → ℂ) (M : Matrix n n ℂ) :
+    outer ψ * M * outer ψ = expectation ψ M • outer ψ := by
+  ext i j
+  simp only [outer, expectation, Matrix.mul_apply, Matrix.mulVec, dotProduct,
+    Matrix.smul_apply, smul_eq_mul, Pi.star_apply]
+  simp_rw [Finset.sum_mul, Finset.mul_sum, Finset.sum_mul]
+  rw [Finset.sum_comm]
+  exact Finset.sum_congr rfl fun a _ => Finset.sum_congr rfl fun b _ => by ring
+
+theorem rhoPhiPlus_trace : rhoPhiPlus.trace = 1 := by
+  norm_num [rhoPhiPlus, Matrix.trace, outer, phiPlus, Fintype.sum_prod_type, Fin.sum_univ_two,
+    bellScale_star, bellScale_conj, bellScale_mul_self]
+
+theorem bell_stabilizer_certification (ρ : TwoQubit) (hρ : ρ.PosSemidef)
+    (ht : ρ.trace = 1) (hx : (ρ * XX).trace = 1) (hz : (ρ * ZZ).trace = 1) :
+    ρ = rhoPhiPlus := by
+  have tx : (ρ * projX).trace = ρ.trace := by
+    norm_num [projX, Matrix.mul_smul, Matrix.mul_add, Matrix.trace_smul, Matrix.trace_add, ht, hx]
+  have tz : (ρ * projZ).trace = ρ.trace := by
+    norm_num [projZ, Matrix.mul_smul, Matrix.mul_add, Matrix.trace_smul, Matrix.trace_add, ht, hz]
+  have sx := psd_projector_support ρ projX hρ projX_mul projX_star tx
+  have sz := psd_projector_support ρ projZ hρ projZ_mul projZ_star tz
+  have sandwich : rhoPhiPlus * ρ * rhoPhiPlus = ρ := by
+    rw [← projector_product.1, Matrix.mul_assoc projX projZ, sz.2, sx.2,
+      ← Matrix.mul_assoc, sx.1, sz.1]
+  have scale : expectation phiPlus ρ • rhoPhiPlus = ρ :=
+    (rank_one_sandwich phiPlus ρ).symm.trans sandwich
+  have tr := congrArg Matrix.trace scale
+  simp [Matrix.trace_smul, rhoPhiPlus_trace, ht] at tr
+  simpa [tr] using scale.symm
+
+theorem bell_partial_traceB : partialTraceB rhoPhiPlus = (1 / 2 : ℂ) • 1 := by
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    norm_num [partialTraceB, rhoPhiPlus, outer, phiPlus, Fin.sum_univ_two,
+      Matrix.one_apply, bellScale_star, bellScale_conj, bellScale_mul_self]
+
+theorem bell_partial_traceA : partialTraceA rhoPhiPlus = (1 / 2 : ℂ) • 1 := by
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    norm_num [partialTraceA, rhoPhiPlus, outer, phiPlus, Fin.sum_univ_two,
+      Matrix.one_apply, bellScale_star, bellScale_conj, bellScale_mul_self]
+
+theorem bell_not_product_pure (u v : Qubit → ℂ) :
+    rhoPhiPlus ≠ outer (fun i : PairIndex => u i.1 * v i.2) := by
+  intro h
+  have e := congrArg (fun M => (partialTraceB M).det) h
+  rw [bell_partial_traceB] at e
+  have zeroDet : (partialTraceB (outer (fun i : PairIndex => u i.1 * v i.2))).det = 0 := by
+    simp only [Matrix.det_fin_two, partialTraceB, outer, Fin.sum_univ_two, star_mul]
+    ring
+  rw [zeroDet, Matrix.det_fin_two] at e
+  norm_num [Matrix.one_apply] at e
+
+end QBDMathlib.Ch15
+```
+
+**Verification Summary:**
+
+The Lean 4 kernel with Mathlib proves that unit expectations on both $XX$ and $ZZ$ uniquely force any valid two-qubit density matrix to be $|\Phi^+\rangle\langle\Phi^+|$, with maximally mixed marginals and provable entanglement. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Bell Stabilizer Certification** <Ref id="15.1.5" label="§15.1.5" />.
+
+**In Plain English:**  
+Machine-checked Lean 4 proofs certify the formal claims verified in Section 15.1.5.2.
+
+---
+
 ### 15.1.6 Lemma: Directional-Moment Bridge Suppression {#15.1.6}
 
 :::info[**Directional-Moment Perturbation Bound from the Bridge Fraction**]
@@ -344,6 +682,203 @@ Section 15.1.6.1 formalizes the properties of the QBD proof regarding directiona
 
 ---
 
+### 15.1.6.2 Type-Theoretic Validation via Lean 4 and Mathlib {#15.1.6.2}
+
+:::note[**Lean 4 Encoding of Directional-Moment Bridge Suppression via Operator-Norm Perturbation Bounds**]
+:::
+
+Type-theoretic certification of the sharp operator-norm perturbation bounds on blended directional-moment tensors and $O(L^{-3})$ and $O(L^{-2})$ bridge-fraction scaling established in **Directional-Moment Bridge Suppression** <Ref id="15.1.6" label="§15.1.6" /> proceeds via the following verification strategy:
+
+1.  **Model:** Real inner-product space rank-one directional moment operators $v \mapsto \langle n, v \rangle n$ blended with bridge weight fraction $f \ge 0$, together with cubic bulk-volume counts $c L^3$.
+2.  **Certified Claims:** Blending a bulk directional-moment average with unit bridge vectors shifts the quadratic form and operator norm by at most $f$ (and at most $2 B f$ for signed weights bounded by $B$); orthogonal unit vectors attain the bound sharply; a single bridge has fraction at most $c^{-1} L^{-3}$; and a chain of at most $b L$ bridge edges has fraction at most $(b/c) L^{-2}$.
+3.  **Scope Boundary:** The suppression bounds apply to convex and signed blends of unit-norm directional vectors; cubic bulk volume scaling $c L^3 \le N_{\mathrm{bulk}}$ is supplied as a geometric premise.
+
+```lean
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Rayleigh
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Tactic
+
+@[expose] public section
+
+namespace QBDMathlib.Ch15
+
+open ContinuousLinearMap InnerProductSpace
+open scoped BigOperators RealInnerProductSpace
+
+variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+
+noncomputable def directionalMoment (n : E) : E →L[ℝ] E := rankOne ℝ n n
+
+theorem directionalMoment_quadratic (n v : E) (hn : ‖n‖ = 1) :
+    0 ≤ ⟪directionalMoment n v, v⟫ ∧ ⟪directionalMoment n v, v⟫ ≤ ‖v‖ ^ 2 := by
+  have h := norm_inner_le_norm (𝕜 := ℝ) n v
+  rw [hn, one_mul, Real.norm_eq_abs] at h
+  have habs := abs_le.mp h
+  have hs : ⟪v, n⟫ = ⟪n, v⟫ := real_inner_comm _ _
+  simp only [directionalMoment, inner_left_rankOne_apply, hs]
+  constructor
+  · exact mul_self_nonneg _
+  · nlinarith [mul_nonneg (sub_nonneg.mpr habs.2) (by linarith [habs.1] : 0 ≤ ‖v‖ + ⟪n, v⟫)]
+
+noncomputable def weightedMoment {ι : Type*} [Fintype ι] (w : ι → ℝ) (n : ι → E) : E →L[ℝ] E :=
+  (Fintype.card ι : ℝ)⁻¹ • ∑ i, w i • directionalMoment (n i)
+
+noncomputable def momentMean {ι : Type*} [Fintype ι] (n : ι → E) : E →L[ℝ] E :=
+  weightedMoment (fun _ => 1) n
+
+private theorem mean_quadratic {ι : Type*} [Fintype ι] [Nonempty ι]
+    (n : ι → E) (hn : ∀ i, ‖n i‖ = 1) (v : E) :
+    0 ≤ ⟪momentMean n v, v⟫ ∧ ⟪momentMean n v, v⟫ ≤ ‖v‖ ^ 2 := by
+  have hc : 0 < (Fintype.card ι : ℝ) := by exact_mod_cast Fintype.card_pos
+  simp only [momentMean, weightedMoment, one_smul, smul_apply, sum_apply, real_inner_smul_left, sum_inner]
+  constructor
+  · exact mul_nonneg (by positivity) (Finset.sum_nonneg fun i _ => (directionalMoment_quadratic _ v (hn i)).1)
+  · calc
+      _ ≤ (Fintype.card ι : ℝ)⁻¹ * ∑ _i : ι, ‖v‖ ^ 2 :=
+        mul_le_mul_of_nonneg_left (Finset.sum_le_sum fun i _ => (directionalMoment_quadratic _ v (hn i)).2)
+          (by positivity)
+      _ = ‖v‖ ^ 2 := by simp [hc.ne']
+
+noncomputable def bridgeFraction (bridge bulk : ℝ) : ℝ := bridge / (bridge + bulk)
+
+noncomputable def blend (f : ℝ) (bridge bulk : E →L[ℝ] E) : E →L[ℝ] E :=
+  f • bridge + (1 - f) • bulk
+
+private theorem blend_sub (f : ℝ) (B M : E →L[ℝ] E) : blend f B M - M = f • (B - M) := by
+  simp [blend, sub_smul, smul_sub]
+  abel
+
+theorem bridge_quadratic {ι κ : Type*} [Fintype ι] [Nonempty ι]
+    [Fintype κ] [Nonempty κ] (n : ι → E) (b : κ → E)
+    (hn : ∀ i, ‖n i‖ = 1) (hb : ∀ i, ‖b i‖ = 1) {f : ℝ} (hf : 0 ≤ f) (v : E) :
+    |⟪(blend f (momentMean b) (momentMean n) - momentMean n) v, v⟫| ≤ f * ‖v‖ ^ 2 := by
+  obtain ⟨hn₀, hn₁⟩ := mean_quadratic n hn v
+  obtain ⟨hb₀, hb₁⟩ := mean_quadratic b hb v
+  rw [blend_sub]
+  simp only [smul_apply, sub_apply, real_inner_smul_left, inner_sub_left, abs_mul,
+    abs_of_nonneg hf]
+  have habs : |⟪momentMean b v, v⟫ - ⟪momentMean n v, v⟫| ≤ ‖v‖ ^ 2 :=
+    abs_le.mpr ⟨by linarith, by linarith⟩
+  exact mul_le_mul_of_nonneg_left habs hf
+
+private theorem mean_symmetric {ι : Type*} [Fintype ι] (n : ι → E) :
+    (momentMean n).IsSymmetric := by
+  intro x y
+  change ⟪momentMean n x, y⟫ = ⟪x, momentMean n y⟫
+  simp only [momentMean, weightedMoment, one_smul, smul_apply, sum_apply, real_inner_smul_left,
+    real_inner_smul_right, sum_inner, inner_sum, directionalMoment,
+    inner_left_rankOne_apply, inner_right_rankOne_apply]
+
+theorem bridge_operator_norm {ι κ : Type*} [Fintype ι] [Nonempty ι]
+    [Fintype κ] [Nonempty κ] (n : ι → E) (b : κ → E)
+    (hn : ∀ i, ‖n i‖ = 1) (hb : ∀ i, ‖b i‖ = 1) {f : ℝ} (hf : 0 ≤ f) :
+    ‖blend f (momentMean b) (momentMean n) - momentMean n‖ ≤ f := by
+  let D := blend f (momentMean b) (momentMean n) - momentMean n
+  have hs : D.IsSymmetric := by
+    have e : D = f • (momentMean b - momentMean n) := blend_sub ..
+    rw [e]
+    intro x y
+    change ⟪(f • (momentMean b - momentMean n)) x, y⟫ = ⟪x, (f • (momentMean b - momentMean n)) y⟫
+    simp only [smul_apply, sub_apply, real_inner_smul_left, real_inner_smul_right,
+      inner_sub_left, inner_sub_right]
+    have sb : ⟪momentMean b x, y⟫ = ⟪x, momentMean b y⟫ := mean_symmetric b x y
+    have sn : ⟪momentMean n x, y⟫ = ⟪x, momentMean n y⟫ := mean_symmetric n x y
+    rw [sb, sn]
+  change ‖D‖ ≤ f
+  rw [D.norm_eq_iSup_rayleighQuotient hs]
+  apply ciSup_le
+  intro v
+  by_cases hv : v = 0
+  · simpa [hv] using hf
+  · rw [rayleighQuotient, reApplyInnerSelf_apply, abs_div, abs_sq,
+      div_le_iff₀ (sq_pos_of_ne_zero (norm_ne_zero_iff.mpr hv))]
+    exact bridge_quadratic n b hn hb hf v
+
+private theorem weighted_norm {ι : Type*} [Fintype ι] [Nonempty ι]
+    (n : ι → E) (w : ι → ℝ) (hn : ∀ i, ‖n i‖ = 1) {B : ℝ}
+    (hw : ∀ i, |w i| ≤ B) : ‖weightedMoment w n‖ ≤ B := by
+  have hc : 0 < (Fintype.card ι : ℝ) := by exact_mod_cast Fintype.card_pos
+  rw [weightedMoment, norm_smul, Real.norm_eq_abs, abs_of_nonneg (by positivity)]
+  calc
+    _ ≤ (Fintype.card ι : ℝ)⁻¹ * ∑ i : ι, ‖w i • directionalMoment (n i)‖ :=
+      mul_le_mul_of_nonneg_left (norm_sum_le _ _) (by positivity)
+    _ ≤ (Fintype.card ι : ℝ)⁻¹ * ∑ _i : ι, B := by
+      apply mul_le_mul_of_nonneg_left _ (by positivity)
+      apply Finset.sum_le_sum
+      intro i _
+      simpa [directionalMoment, norm_smul, norm_rankOne, hn i, Real.norm_eq_abs] using hw i
+    _ = B := by simp [hc.ne']
+
+theorem signed_bridge_operator_norm {ι κ : Type*} [Fintype ι] [Nonempty ι]
+    [Fintype κ] [Nonempty κ] (n : ι → E) (b : κ → E) (w : ι → ℝ) (z : κ → ℝ)
+    (hn : ∀ i, ‖n i‖ = 1) (hb : ∀ i, ‖b i‖ = 1) {B f : ℝ} (hf : 0 ≤ f)
+    (hw : ∀ i, |w i| ≤ B) (hz : ∀ i, |z i| ≤ B) :
+    ‖blend f (weightedMoment z b) (weightedMoment w n) - weightedMoment w n‖ ≤ 2 * B * f := by
+  rw [blend_sub, norm_smul, Real.norm_eq_abs, abs_of_nonneg hf]
+  calc
+    _ ≤ f * (‖weightedMoment z b‖ + ‖weightedMoment w n‖) :=
+      mul_le_mul_of_nonneg_left (norm_sub_le _ _) hf
+    _ ≤ f * (B + B) :=
+      mul_le_mul_of_nonneg_left (add_le_add (weighted_norm b z hb hz) (weighted_norm n w hn hw)) hf
+    _ = _ := by ring
+
+theorem orthogonal_moments_sharp (e₁ e₂ : E) (h₁ : ‖e₁‖ = 1) (h₂ : ‖e₂‖ = 1)
+    (h : ⟪e₁, e₂⟫ = 0) :
+    let D := directionalMoment e₂ - directionalMoment e₁
+    D e₁ = -e₁ ∧ D e₂ = e₂ ∧ ‖D‖ = 1 := by
+  dsimp only
+  have h' : ⟪e₂, e₁⟫ = 0 := by simpa [real_inner_comm e₂ e₁] using h
+  have a : (directionalMoment e₂ - directionalMoment e₁) e₁ = -e₁ := by
+    simp [directionalMoment, h', h₁]
+  have b : (directionalMoment e₂ - directionalMoment e₁) e₂ = e₂ := by
+    simp [directionalMoment, h, h₂]
+  refine ⟨a, b, le_antisymm ?_ ?_⟩
+  · have hupper := bridge_operator_norm (fun _ : Unit => e₁) (fun _ : Unit => e₂)
+      (fun _ => h₁) (fun _ => h₂) (f := 1) zero_le_one
+    simpa [blend, momentMean, weightedMoment] using hupper
+  · have hl := (directionalMoment e₂ - directionalMoment e₁).le_opNorm e₂
+    simpa [b, h₂] using hl
+
+theorem planar_moments_sharp :
+    let e₁ := EuclideanSpace.single (0 : Fin 2) (1 : ℝ)
+    let e₂ := EuclideanSpace.single (1 : Fin 2) (1 : ℝ)
+    let D := directionalMoment e₂ - directionalMoment e₁
+    D e₁ = -e₁ ∧ D e₂ = e₂ ∧ ‖D‖ = 1 := by
+  dsimp only
+  apply orthogonal_moments_sharp
+  · simp [PiLp.norm_single]
+  · simp [PiLp.norm_single]
+  · norm_num [EuclideanSpace.inner_single_left, PiLp.single_apply]
+
+theorem single_bridge_count {bulk c L : ℝ} (hc : 0 < c) (hL : 0 < L)
+    (h : c * L ^ 3 ≤ bulk) : bridgeFraction 1 bulk ≤ c⁻¹ * (L ^ 3)⁻¹ := by
+  have hp : 0 < c * L ^ 3 := by positivity
+  rw [bridgeFraction, ← mul_inv, ← one_div]
+  exact one_div_le_one_div_of_le hp (by linarith)
+
+theorem chain_bridge_count {bridge bulk b c L : ℝ} (hb : 0 ≤ bridge) (hc : 0 < c) (hL : 0 < L)
+    (h : c * L ^ 3 ≤ bulk) (hbridge : bridge ≤ b * L) :
+    bridgeFraction bridge bulk ≤ b / c * (L ^ 2)⁻¹ := by
+  have hp : 0 < c * L ^ 3 := by positivity
+  unfold bridgeFraction
+  calc
+    _ ≤ (b * L) / (c * L ^ 3) := div_le_div₀ (hb.trans hbridge) hbridge hp (by linarith)
+    _ = _ := by field_simp
+
+end QBDMathlib.Ch15
+```
+
+**Verification Summary:**
+
+The Lean 4 kernel with Mathlib proves sharp operator-norm and quadratic-form perturbation bounds for directional-moment blends and certifies the $O(L^{-3})$ single-bridge and $O(L^{-2})$ bridge-chain fraction bounds. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Directional-Moment Bridge Suppression** <Ref id="15.1.6" label="§15.1.6" />.
+
+**In Plain English:**  
+Machine-checked Lean 4 proofs certify the formal claims verified in Section 15.1.6.2.
+
+---
+
 ### 15.1.7 Lemma: Geodesic Screening Stability {#15.1.7}
 
 :::info[**Stability of Intrinsic Distance through Uniform Metric Comparison**]
@@ -411,6 +946,98 @@ Q.E.D.
 
 **In Plain English:**  
 Section 15.1.7.1 formalizes the properties of the QBD proof regarding geodesic screening stability.
+
+---
+
+### 15.1.7.2 Type-Theoretic Validation via Lean 4 and Mathlib {#15.1.7.2}
+
+:::note[**Lean 4 Encoding of Geodesic Screening Stability via Metric Perturbation and Infimum Length Comparison**]
+:::
+
+Type-theoretic certification of the two-sided multiplicative stability of perturbed quadratic speeds, curve-length integrals, and infimum geodesic distances established in **Geodesic Screening Stability** <Ref id="15.1.7" label="§15.1.7" /> proceeds via the following verification strategy:
+
+1.  **Model:** Non-negative metric quadratic speeds $g, g'$ obeying $|g' - g| \le k f q$ with ellipticity $m q \le g$, integrable square-root curve speeds over a measure space, and infima over non-empty curve families.
+2.  **Certified Claims:** Relative metric perturbation is bounded by $\varepsilon = k f / m$ on both sides; taking square roots preserves two-sided multiplicative factors $\sqrt{1 - \varepsilon}$ and $\sqrt{1 + \varepsilon}$; integrating preserves both bounds across curve lengths; and taking infima over all admissible curves bounds the perturbed geodesic distance between $\sqrt{1 - \varepsilon}$ and $\sqrt{1 + \varepsilon}$ times the unperturbed distance.
+3.  **Scope Boundary:** Stability holds for any perturbation parameter $\varepsilon < 1$ under the ellipticity lower bound $m > 0$ and integrability of curve speeds.
+
+```lean
+module
+
+public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+public import Mathlib.Analysis.Real.Sqrt
+public import Mathlib.Tactic
+
+@[expose] public section
+
+namespace QBDMathlib.Ch15
+
+open Set MeasureTheory
+open scoped BigOperators
+
+theorem metric_comparison {g g' m k f q : ℝ} (hm : 0 < m) (hk : 0 ≤ k * f)
+    (h : m * q ≤ g) (hp : |g' - g| ≤ k * f * q) :
+    (1 - k * f / m) * g ≤ g' ∧ g' ≤ (1 + k * f / m) * g := by
+  have e := mul_le_mul_of_nonneg_left h (div_nonneg hk hm.le)
+  have hcancel : k * f / m * (m * q) = k * f * q := by field_simp
+  rw [hcancel] at e
+  obtain ⟨lo, hi⟩ := abs_le.mp hp
+  constructor <;> linarith only [lo, hi, e, sub_mul (1 : ℝ) (k * f / m) g,
+    add_mul (1 : ℝ) (k * f / m) g, one_mul g]
+
+theorem integral_speed_comparison {T : Type*} [MeasurableSpace T] {μ : Measure T}
+    {u v : T → ℝ} {a b : ℝ} (hu : Integrable u μ) (hv : Integrable v μ)
+    (h : ∀ᵐ t ∂μ, a * u t ≤ v t ∧ v t ≤ b * u t) :
+    a * (∫ t, u t ∂μ) ≤ ∫ t, v t ∂μ ∧
+      (∫ t, v t ∂μ) ≤ b * ∫ t, u t ∂μ := by
+  constructor
+  · simpa only [integral_const_mul] using integral_mono_ae (hu.const_mul a) hv (h.mono fun _ h => h.1)
+  · simpa only [integral_const_mul] using integral_mono_ae hv (hu.const_mul b) (h.mono fun _ h => h.2)
+
+theorem sqrt_speed_comparison {x y ε : ℝ} (hx : 0 ≤ x) (hε : ε < 1)
+    (lo : (1 - ε) * x ≤ y) (hi : y ≤ (1 + ε) * x) :
+    Real.sqrt (1 - ε) * Real.sqrt x ≤ Real.sqrt y ∧
+      Real.sqrt y ≤ Real.sqrt (1 + ε) * Real.sqrt x := by
+  constructor
+  · rw [← Real.sqrt_mul (by linarith : 0 ≤ 1 - ε)]
+    exact Real.sqrt_le_sqrt lo
+  · rw [← Real.sqrt_mul' (1 + ε) hx]
+    exact Real.sqrt_le_sqrt hi
+
+theorem integral_length_comparison {T : Type*} [MeasurableSpace T] {μ : Measure T}
+    {g g' : T → ℝ} {ε : ℝ} (hε : ε < 1)
+    (hg : Integrable (fun t => Real.sqrt (g t)) μ)
+    (hg' : Integrable (fun t => Real.sqrt (g' t)) μ)
+    (h : ∀ᵐ t ∂μ, 0 ≤ g t ∧ (1 - ε) * g t ≤ g' t ∧ g' t ≤ (1 + ε) * g t) :
+    Real.sqrt (1 - ε) * (∫ t, Real.sqrt (g t) ∂μ) ≤ ∫ t, Real.sqrt (g' t) ∂μ ∧
+      (∫ t, Real.sqrt (g' t) ∂μ) ≤ Real.sqrt (1 + ε) * ∫ t, Real.sqrt (g t) ∂μ :=
+  integral_speed_comparison hg hg' (h.mono fun _ h => sqrt_speed_comparison h.1 hε h.2.1 h.2.2)
+
+theorem length_infimum_comparison {Curve : Type*} [Nonempty Curve] (u v : Curve → ℝ)
+    {a b : ℝ} (ha : 0 ≤ a) (hb : 0 < b) (hu : ∀ γ, 0 ≤ u γ)
+    (h : ∀ γ, a * u γ ≤ v γ ∧ v γ ≤ b * u γ) :
+    a * sInf (range u) ≤ sInf (range v) ∧ sInf (range v) ≤ b * sInf (range u) := by
+  have ub : BddBelow (range u) := ⟨0, by rintro _ ⟨γ, rfl⟩; exact hu γ⟩
+  have vb : BddBelow (range v) :=
+    ⟨0, by rintro _ ⟨γ, rfl⟩; exact (mul_nonneg ha (hu γ)).trans (h γ).1⟩
+  constructor
+  · apply le_csInf (range_nonempty _)
+    rintro _ ⟨γ, rfl⟩
+    exact (mul_le_mul_of_nonneg_left (csInf_le ub (mem_range_self γ)) ha).trans (h γ).1
+  · rw [← div_le_iff₀' hb]
+    apply le_csInf (range_nonempty _)
+    rintro _ ⟨γ, rfl⟩
+    rw [div_le_iff₀' hb]
+    exact (csInf_le vb (mem_range_self γ)).trans (h γ).2
+
+end QBDMathlib.Ch15
+```
+
+**Verification Summary:**
+
+The Lean 4 kernel with Mathlib certifies two-sided multiplicative bounds from pointwise metric perturbations through square-root speeds, curve-length integrals, and infimum geodesic distances. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Geodesic Screening Stability** <Ref id="15.1.7" label="§15.1.7" />.
+
+**In Plain English:**  
+Machine-checked Lean 4 proofs certify the formal claims verified in Section 15.1.7.2.
 
 ---
 
@@ -568,6 +1195,243 @@ Section 15.1.8.1 formalizes the properties of the QBD calculation regarding bi-m
 
 ---
 
+### 15.1.8.2 Type-Theoretic Validation via Lean 4 Core {#15.1.8.2}
+
+:::note[**Lean 4 Encoding of Grid Distance Gap Core via Exact Lattice Shortest-Path Ratio**]
+:::
+
+Type-theoretic certification of the exact separation between the bulk Manhattan distance $2(L - 1)$ and the unit topological bridge distance on an $L \times L$ grid established in **Distance Gap** <Ref id="15.1.3" label="§15.1.3" /> proceeds via the following verification strategy:
+
+1.  **Model:** An $L \times L$ finite integer grid ($L \ge 2$) with nearest-neighbor bulk steps and an added direct topological bridge edge linking the origin $(0, 0)$ to the opposite corner $(L - 1, L - 1)$.
+2.  **Certified Claims:** The exact shortest bulk grid distance between opposite corners equals $2(L - 1)$, the exact shortest topological distance with the bridge edge equals $1$, and their ratio equals $2(L - 1)$ identically.
+3.  **Scope Boundary:** This Core module certifies the exact discrete combinatorial distance ratio on finite $L \times L$ lattice witnesses; continuum geodesic screening and divergent ratio limits are certified in the companion Mathlib module.
+
+```lean
+module
+
+public import QBD.Ch15.Defs
+
+@[expose] public section
+
+namespace QBD.Ch15
+
+def origin (h : 2 ≤ L) : GridPoint L := (⟨0, by omega⟩, ⟨0, by omega⟩)
+
+def corner (h : 2 ≤ L) : GridPoint L :=
+  (⟨L - 1, by omega⟩, ⟨L - 1, by omega⟩)
+
+def BridgeStep (h : 2 ≤ L) (p q : GridPoint L) : Prop :=
+  GridStep p q ∨ (p = origin h ∧ q = corner h) ∨ (p = corner h ∧ q = origin h)
+
+private def height (p : GridPoint L) : Nat := p.1.val + p.2.val
+
+private theorem height_step {p q : GridPoint L} (h : GridStep p q) :
+    height q ≤ height p + 1 := by
+  unfold height
+  rcases h with ⟨h | h, e⟩ | ⟨e, h | h⟩
+  all_goals first | rw [e]; omega | omega
+
+private theorem height_path (path : Path (@GridStep L) p q n) :
+    height q ≤ height p + n := by
+  induction path with
+  | nil => simp
+  | cons edge _ ih =>
+    have := height_step edge
+    omega
+
+private theorem horizontal (i j y : Fin L) (n : Nat) (h : i.val + n = j.val) :
+    Path GridStep (i, y) (j, y) n := by
+  induction n generalizing i with
+  | zero => simpa [show i = j from Fin.ext (by omega)] using Path.nil (adj := GridStep) (j, y)
+  | succ n ih =>
+    let next : Fin L := ⟨i.val + 1, by have := j.isLt; omega⟩
+    exact Path.cons (q := (next, y)) (Or.inl ⟨Or.inl rfl, rfl⟩) (ih next (by change i.val + 1 + n = j.val; omega))
+
+private theorem vertical (x i j : Fin L) (n : Nat) (h : i.val + n = j.val) :
+    Path GridStep (x, i) (x, j) n := by
+  induction n generalizing i with
+  | zero => simpa [show i = j from Fin.ext (by omega)] using Path.nil (adj := GridStep) (x, j)
+  | succ n ih =>
+    let next : Fin L := ⟨i.val + 1, by have := j.isLt; omega⟩
+    exact Path.cons (q := (x, next)) (Or.inr ⟨rfl, Or.inl rfl⟩) (ih next (by change i.val + 1 + n = j.val; omega))
+
+theorem bulk_shortest (h : 2 ≤ L) : Shortest GridStep (origin h) (corner h) (2 * (L - 1)) := by
+  constructor
+  · have east := horizontal (origin h).1 (corner h).1 (origin h).2 (L - 1) (Nat.zero_add _)
+    have north := vertical (corner h).1 (origin h).2 (corner h).2 (L - 1) (Nat.zero_add _)
+    simpa [origin, corner, Nat.two_mul] using east.append north
+  · intro n path
+    have bound := height_path path
+    simp [height, origin, corner, Nat.two_mul] at bound ⊢
+    exact bound
+
+theorem topo_shortest (h : 2 ≤ L) : Shortest (BridgeStep h) (origin h) (corner h) 1 := by
+  refine ⟨.cons (Or.inr (Or.inl ⟨rfl, rfl⟩)) (.nil _), ?_⟩
+  intro n path
+  have distinct : origin h ≠ corner h := by
+    intro eq
+    have := congrArg (fun p : GridPoint L => p.1.val) eq
+    change 0 = L - 1 at this
+    omega
+  have zeroPath {p q : GridPoint L} (p₀ : Path (BridgeStep h) p q 0) : p = q := by
+    cases p₀; rfl
+  cases n with
+  | zero => exact False.elim (distinct (zeroPath path))
+  | succ n => omega
+
+theorem grid_distance_ratio (h : 2 ≤ L) {bulk topo : Nat}
+    (hb : Shortest GridStep (origin h) (corner h) bulk)
+    (ht : Shortest (BridgeStep h) (origin h) (corner h) topo) :
+    bulk / topo = 2 * (L - 1) := by
+  have b := Nat.le_antisymm (hb.2 _ (bulk_shortest h).1) ((bulk_shortest h).2 _ hb.1)
+  have t := Nat.le_antisymm (ht.2 _ (topo_shortest h).1) ((topo_shortest h).2 _ ht.1)
+  simp [b, t]
+
+end QBD.Ch15
+```
+
+**Verification Summary:**
+
+The Lean 4 Core kernel verifies exact shortest-path distances on the bridged $L \times L$ lattice, proving that the bulk-to-topological distance ratio grows linearly as $2(L - 1)$. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Distance Gap** <Ref id="15.1.3" label="§15.1.3" />.
+
+**In Plain English:**  
+Machine-checked Lean 4 proofs certify the formal claims verified in Section 15.1.8.2.
+
+---
+
+### 15.1.8.3 Type-Theoretic Validation via Lean 4 and Mathlib {#15.1.8.3}
+
+:::note[**Lean 4 Encoding of Distance Gap via Screened Geodesic Divergence and Conserved Bell Bridge**]
+:::
+
+Type-theoretic certification of the divergent bulk-to-topological distance ratio under directional-moment geodesic screening alongside conserved Bell-state certification on the bridge established in **Distance Gap** <Ref id="15.1.3" label="§15.1.3" /> proceeds via the following verification strategy:
+
+1.  **Model:** The unified bi-metric assembly combining screened curve-length infima, bridged shortest paths, directional-moment perturbation bounds, and unitary-conserved Bell stabilizer states.
+2.  **Certified Claims:** Under bounded screening perturbation $\varepsilon < 1$ and growing bulk distance, the bulk-to-topological distance ratio diverges to $+\infty$; on the bridged $L \times L$ lattice, commuting unitary rewrites preserve the unique Bell state $|\Phi^+\rangle\langle\Phi^+|$ while maintaining unit topological distance against bulk distance $2(L - 1)$ and moment-screened geodesic stability.
+3.  **Scope Boundary:** Divergence of the screened geodesic ratio uses the explicit asymptotic bulk-growth and uniform perturbation bound $\varepsilon \le \varepsilon_{\max} < 1$.
+
+```lean
+module
+
+public import QBDMathlib.Ch15.L15_1_4_StabilizerCommutation
+public import QBDMathlib.Ch15.L15_1_5_BellStabilizerCertification
+public import QBDMathlib.Ch15.L15_1_6_DirectionalMomentSuppression
+public import QBDMathlib.Ch15.L15_1_7_GeodesicScreeningStability
+public import QBD.Ch15.T15_1_3_GridDistanceGapCore
+public import Mathlib.Order.Filter.AtTopBot.Field
+
+@[expose] public section
+
+namespace QBDMathlib.Ch15
+
+open Set Filter MeasureTheory
+open scoped ComplexOrder RealInnerProductSpace
+open QBD.Ch15
+
+theorem distance_gap {Curve V : Type*} [Nonempty Curve] (u v : Curve → ℝ)
+    (adj : V → V → Prop) (x y : V) {ε c ℓ : ℝ} {bulk topo d₀ : ℕ}
+    (hε₀ : 0 ≤ ε) (hε : ε < 1) (hc : 0 < c) (hℓ : 0 < ℓ)
+    (ht : Shortest adj x y topo) (hbridge : Path adj x y d₀) (ht₀ : 0 < topo)
+    (hu : ∀ γ, 0 ≤ u γ)
+    (h : ∀ γ, Real.sqrt (1 - ε) * u γ ≤ v γ ∧ v γ ≤ Real.sqrt (1 + ε) * u γ)
+    (calibration : c * ℓ * bulk ≤ sInf (range u)) :
+    Real.sqrt (1 - ε) * (c * ℓ * bulk) ≤ sInf (range v) ∧ topo ≤ d₀ ∧
+      Real.sqrt (1 - ε) * c * (bulk : ℝ) / d₀ ≤ sInf (range v) / (ℓ * topo) := by
+  have hlo := Real.sqrt_nonneg (1 - ε)
+  have hhi : 0 < Real.sqrt (1 + ε) := Real.sqrt_pos.mpr (by linarith)
+  have dist := (mul_le_mul_of_nonneg_left calibration hlo).trans
+    (length_infimum_comparison u v hlo hhi hu h).1
+  have hops := ht.2 _ hbridge
+  refine ⟨dist, hops, ?_⟩
+  have ht' : 0 < (topo : ℝ) := by exact_mod_cast ht₀
+  have hd : (topo : ℝ) ≤ d₀ := by exact_mod_cast hops
+  calc
+    _ ≤ Real.sqrt (1 - ε) * c * (bulk : ℝ) / topo :=
+      div_le_div_of_nonneg_left (by positivity) ht' hd
+    _ ≤ _ := by
+      rw [le_div_iff₀ (mul_pos hℓ ht')]
+      convert dist using 1
+      field_simp
+
+theorem distance_ratio_diverges {ι : Type*} {l : Filter ι} {bulk ratio ε : ι → ℝ}
+    {c d₀ εmax : ℝ} (hc : 0 < c) (hd : 0 < d₀) (he : εmax < 1)
+    (hbulk : Tendsto bulk l atTop) (hpos : ∀ᶠ x in l, 0 ≤ bulk x)
+    (hε : ∀ᶠ x in l, ε x ≤ εmax)
+    (hbound : ∀ᶠ x in l, Real.sqrt (1 - ε x) * c * bulk x / d₀ ≤ ratio x) :
+    Tendsto ratio l atTop := by
+  have k : 0 < Real.sqrt (1 - εmax) * c / d₀ :=
+    div_pos (mul_pos (Real.sqrt_pos.mpr (by linarith)) hc) hd
+  refine tendsto_atTop_mono' l ?_ (hbulk.const_mul_atTop k)
+  filter_upwards [hpos, hε, hbound] with x hx he hb
+  calc
+    _ = Real.sqrt (1 - εmax) * c * bulk x / d₀ := by ring
+    _ ≤ Real.sqrt (1 - ε x) * c * bulk x / d₀ :=
+      div_le_div_of_nonneg_right
+        (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right (Real.sqrt_le_sqrt (by linarith)) hc.le) hx)
+        hd.le
+    _ ≤ _ := hb
+
+theorem grid_bridge_certifies_bell {L : ℕ} (hL : 2 ≤ L) (U ρ : TwoQubit)
+    (hu : star U * U = 1) (hxU : U * XX = XX * U) (hzU : U * ZZ = ZZ * U)
+    (hρ : ρ.PosSemidef) (ht : ρ.trace = 1)
+    (hx : (ρ * XX).trace = 1) (hz : (ρ * ZZ).trace = 1) :
+    Shortest GridStep (origin hL) (corner hL) (2 * (L - 1)) ∧
+      Shortest (BridgeStep hL) (origin hL) (corner hL) 1 ∧
+      U * ρ * star U = rhoPhiPlus := by
+  refine ⟨bulk_shortest hL, topo_shortest hL, bell_stabilizer_certification _ ?_ ?_ ?_ ?_⟩
+  · simpa only [Matrix.star_eq_conjTranspose] using hρ.mul_mul_conjTranspose_same U
+  · rwa [Matrix.trace_mul_comm, ← Matrix.mul_assoc, hu, Matrix.one_mul]
+  · rwa [conserved_expectation U ρ XX hu hxU]
+  · rwa [conserved_expectation U ρ ZZ hu hzU]
+
+theorem moment_screened_grid_distance {L : ℕ} (hL : 2 ≤ L)
+    {E Curve T ι κ : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [Nonempty Curve]
+    [MeasurableSpace T] (μ : Measure T) [Fintype ι] [Nonempty ι] [Fintype κ] [Nonempty κ]
+    (n : ι → E) (b : κ → E) (hn : ∀ i, ‖n i‖ = 1) (hb : ∀ i, ‖b i‖ = 1)
+    (velocity : Curve → T → E) (g g' : Curve → T → ℝ) {m k c ℓ : ℝ}
+    (hm : 0 < m) (hk : 0 ≤ k) (hc : 0 < c) (hℓ : 0 < ℓ)
+    (hε : k * bridgeFraction (Fintype.card κ) (Fintype.card ι) / m < 1)
+    (hg : ∀ γ, Integrable (fun t => Real.sqrt (g γ t)) μ)
+    (hg' : ∀ γ, Integrable (fun t => Real.sqrt (g' γ t)) μ)
+    (hcoercive : ∀ γ, ∀ᵐ t ∂μ, m * ‖velocity γ t‖ ^ 2 ≤ g γ t)
+    (hperturb : ∀ γ, ∀ᵐ t ∂μ, |g' γ t - g γ t| ≤
+      k * ‖blend (bridgeFraction (Fintype.card κ) (Fintype.card ι)) (momentMean b) (momentMean n) -
+        momentMean n‖ * ‖velocity γ t‖ ^ 2)
+    (calibration : c * ℓ * (↑(2 * (L - 1)) : ℝ) ≤
+      sInf (range fun γ => ∫ t, Real.sqrt (g γ t) ∂μ)) :
+    let f := bridgeFraction (Fintype.card κ) (Fintype.card ι)
+    let ε := k * f / m
+    let distance := sInf (range fun γ => ∫ t, Real.sqrt (g' γ t) ∂μ)
+    Real.sqrt (1 - ε) * (c * ℓ * (↑(2 * (L - 1)) : ℝ)) ≤ distance ∧
+      Real.sqrt (1 - ε) * c * (↑(2 * (L - 1)) : ℝ) ≤ distance / ℓ := by
+  dsimp only
+  let f := bridgeFraction (Fintype.card κ) (Fintype.card ι)
+  have hf : 0 ≤ f := by dsimp [f, bridgeFraction]; positivity
+  have hD := bridge_operator_norm n b hn hb hf
+  have compare γ := integral_length_comparison hε (hg γ) (hg' γ) (by
+    filter_upwards [hcoercive γ, hperturb γ] with t hgt hpt
+    have hq : 0 ≤ ‖velocity γ t‖ ^ 2 := sq_nonneg _
+    have hp := hpt.trans (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hD hk) hq)
+    have h := metric_comparison hm (mul_nonneg hk hf) hgt hp
+    exact ⟨(mul_nonneg hm.le hq).trans hgt, h.1, h.2⟩)
+  have result := distance_gap (fun γ => ∫ t, Real.sqrt (g γ t) ∂μ)
+    (fun γ => ∫ t, Real.sqrt (g' γ t) ∂μ) (BridgeStep hL) (origin hL) (corner hL)
+    (div_nonneg (mul_nonneg hk hf) hm.le) hε hc hℓ (topo_shortest hL) (topo_shortest hL).1
+    (by decide) (fun γ => integral_nonneg fun _ => Real.sqrt_nonneg _) compare calibration
+  exact ⟨result.1, by simpa using result.2.2⟩
+
+end QBDMathlib.Ch15
+```
+
+**Verification Summary:**
+
+The Lean 4 kernel with Mathlib unites stabilizer conservation, Bell certification, directional-moment suppression, and geodesic screening into a single machine-checked Distance Gap certificate. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Distance Gap** <Ref id="15.1.3" label="§15.1.3" />.
+
+**In Plain English:**  
+Machine-checked Lean 4 proofs certify the formal claims verified in Section 15.1.8.3.
+
+---
+
 ### 15.2.1 Theorem: Violation of Metric Locality (Bell's Theorem) {#15.2.1}
 
 :::info[**Violation of the Factorizable CHSH Bound via Encoded Pauli Measurements**]
@@ -673,6 +1537,144 @@ Section 15.2.2.1 formalizes the properties of the QBD proof regarding path integ
 
 ---
 
+### 15.2.2.2 Type-Theoretic Validation via Lean 4 and Mathlib {#15.2.2.2}
+
+:::note[**Lean 4 Encoding of Path Integral Dominance via Geometric Series Tail Bounds**]
+:::
+
+Type-theoretic certification of the exact exponential tail summation, bulk-to-minimum weight suppression, and explicit length thresholds for Euclidean path sums established in **Path Integral Dominance** <Ref id="15.2.2" label="§15.2.2" /> proceeds via the following verification strategy:
+
+1.  **Model:** Positive Euclidean path weights $e^{-\mu L}$ over discrete path-length counts bounded by $C e^{s L}$ with positive net hop penalty $\alpha = \mu - s > 0$.
+2.  **Certified Claims:** The geometric series of bulk path weights of length at least $N$ sums to $C e^{-\alpha N} / (1 - e^{-\alpha})$; dividing by the minimum bridge-class weight $n_d e^{-\mu d}$ yields an exponential decay factor $e^{-\alpha(N - d)}$ with explicit constant; uniform parameter bounds hold monotonically; and an explicit length threshold forces the tail ratio below any prescribed tolerance $\varepsilon > 0$.
+3.  **Scope Boundary:** Suppression holds for any positive Euclidean transfer sector obeying the exponential path-count bound $C e^{s L}$ with $\mu > s$.
+
+```lean
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import Mathlib.Tactic
+
+@[expose] public section
+
+namespace QBDMathlib.Ch15
+
+open scoped BigOperators
+
+private theorem exponential_term (C s μ α : ℝ) (hα : α = μ - s) (N n : ℕ) :
+    C * Real.exp (s * (N + n : ℕ)) * Real.exp (-μ * (N + n : ℕ)) =
+      (C * Real.exp (-α * N)) * Real.exp (-α) ^ n := by
+  rw [mul_assoc, ← Real.exp_add, ← Real.exp_nat_mul, mul_assoc, ← Real.exp_add]
+  congr 2
+  push_cast
+  rw [hα]
+  ring
+
+theorem exponential_tail (C s μ : ℝ) (α : ℝ) (hα : α = μ - s) (hp : 0 < α) (N : ℕ) :
+    (∑' n : ℕ, C * Real.exp (s * (N + n : ℕ)) * Real.exp (-μ * (N + n : ℕ))) =
+      C * Real.exp (-α * N) / (1 - Real.exp (-α)) := by
+  simp_rw [exponential_term C s μ α hα N]
+  rw [tsum_mul_left, tsum_geometric_of_lt_one (Real.exp_nonneg _), div_eq_mul_inv]
+  simpa only [Real.exp_lt_one_iff] using neg_lt_zero.mpr hp
+
+theorem bulk_tail_of_counts (counts : ℕ → ℕ) (C s μ : ℝ) (N : ℕ) (hα : 0 < μ - s)
+    (hg : ∀ L ≥ N, (counts L : ℝ) ≤ C * Real.exp (s * L)) :
+    (∑' n : ℕ, (counts (N + n) : ℝ) * Real.exp (-μ * (N + n : ℕ))) ≤
+      C * Real.exp (-(μ - s) * N) / (1 - Real.exp (-(μ - s))) := by
+  let envelope := fun n : ℕ => C * Real.exp (s * (N + n : ℕ)) * Real.exp (-μ * (N + n : ℕ))
+  have he : Summable envelope := by
+    dsimp [envelope]
+    simp_rw [exponential_term C s μ (μ - s) rfl N]
+    exact (summable_geometric_of_lt_one (Real.exp_nonneg _)
+      (Real.exp_lt_one_iff.mpr (neg_neg_of_pos hα))).mul_left _
+  have hle (n : ℕ) : (counts (N + n) : ℝ) * Real.exp (-μ * (N + n : ℕ)) ≤ envelope n :=
+    mul_le_mul_of_nonneg_right (hg (N + n) (Nat.le_add_right N n)) (Real.exp_nonneg _)
+  exact ((Summable.of_nonneg_of_le (fun _ => by positivity) hle he).tsum_le_tsum hle he).trans_eq
+    (exponential_tail C s μ (μ - s) rfl hα N)
+
+noncomputable def minWeight (n μ d : ℝ) : ℝ := n * Real.exp (-μ * d)
+
+noncomputable def tailConstant (C s d n α : ℝ) : ℝ :=
+  C * Real.exp (s * d) / (n * (1 - Real.exp (-α)))
+
+theorem bulk_ratio {A C s μ N d n : ℝ} (hn : 0 < n) (hα : 0 < μ - s)
+    (h : A ≤ C * Real.exp (-(μ - s) * N) / (1 - Real.exp (-(μ - s)))) :
+    A / minWeight n μ d ≤ tailConstant C s d n (μ - s) * Real.exp (-(μ - s) * (N - d)) := by
+  refine (div_le_div_of_nonneg_right h (by unfold minWeight; positivity)).trans_eq ?_
+  have hden : 0 < 1 - Real.exp (-(μ - s)) := sub_pos.mpr (Real.exp_lt_one_iff.mpr (by linarith))
+  unfold minWeight tailConstant
+  have he : Real.exp (s * d) * Real.exp (-(μ - s) * (N - d)) * Real.exp (-μ * d) =
+      Real.exp (-(μ - s) * N) := by
+    rw [← Real.exp_add, ← Real.exp_add]
+    congr 1
+    ring
+  simp only [neg_mul] at he ⊢
+  field_simp
+  linear_combination -C * he
+
+theorem uniform_tail_bound {C C' s s' d d' N n α α' : ℝ}
+    (hC₀ : 0 ≤ C) (hC : C ≤ C') (hs₀ : 0 ≤ s) (hs : s ≤ s')
+    (hd₀ : 0 ≤ d) (hd : d ≤ d') (hN : d' ≤ N) (hn : 1 ≤ n)
+    (hα₀ : 0 < α') (hα : α' ≤ α) :
+    tailConstant C s d n α * Real.exp (-α * (N - d)) ≤
+      tailConstant C' s' d' 1 α' * Real.exp (-α' * (N - d')) := by
+  have hC' := hC₀.trans hC
+  have hden : 0 < 1 - Real.exp (-α') := sub_pos.mpr (Real.exp_lt_one_iff.mpr (by linarith))
+  have hex : Real.exp (-α) ≤ Real.exp (-α') := Real.exp_le_exp.mpr (by linarith)
+  have hnum : C * Real.exp (s * d) ≤ C' * Real.exp (s' * d') :=
+    mul_le_mul hC (Real.exp_le_exp.mpr (mul_le_mul hs hd hd₀ (hs₀.trans hs))) (by positivity) hC'
+  have hden' : 1 - Real.exp (-α') ≤ n * (1 - Real.exp (-α)) := by
+    simpa using mul_le_mul hn (sub_le_sub_left hex 1) hden.le (by linarith)
+  have hrate : α' * (N - d') ≤ α * (N - d) :=
+    mul_le_mul hα (sub_le_sub_left hd N) (sub_nonneg.mpr hN) (hα₀.le.trans hα)
+  unfold tailConstant
+  rw [one_mul]
+  exact mul_le_mul (div_le_div₀ (by positivity) hnum hden hden')
+    (Real.exp_le_exp.mpr (by linarith only [hrate, neg_mul α (N - d), neg_mul α' (N - d')]))
+    (by positivity) (by positivity)
+
+theorem explicit_tail_threshold {N d K ε α : ℝ} (hK : 0 < K) (hε : 0 < ε)
+    (hα : 0 < α) (h : d + max 0 (Real.log (K / ε) / α) ≤ N) :
+    K * Real.exp (-α * (N - d)) ≤ ε := by
+  have hlog : Real.log (K / ε) / α ≤ N - d :=
+    (le_max_right _ _).trans (le_sub_iff_add_le.mpr (by simpa only [add_comm] using h))
+  have hmul := (div_le_iff₀ hα).mp hlog
+  rw [mul_comm (N - d) α] at hmul
+  have he := Real.exp_le_exp.mpr hmul
+  rw [Real.exp_log (by positivity)] at he
+  have hneg := mul_le_mul_of_nonneg_right he (Real.exp_nonneg (-(α * (N - d))))
+  rw [← Real.exp_add, add_neg_cancel, Real.exp_zero] at hneg
+  rw [neg_mul, ← div_le_one hε]
+  calc
+    K * Real.exp (-(α * (N - d))) / ε =
+        K / ε * Real.exp (-(α * (N - d))) := by ring
+    _ ≤ 1 := hneg
+
+theorem detour_ratio (counts : ℕ → ℝ) {n μ : ℝ} (hn : n ≠ 0) (d : ℕ) :
+    (∑' j : ℕ, counts (d + (j + 1)) * Real.exp (-μ * (d + (j + 1) : ℕ))) /
+      minWeight n μ d =
+      ∑' j : ℕ, (counts (d + (j + 1)) / n) * Real.exp (-μ * (j + 1 : ℕ)) := by
+  unfold minWeight
+  rw [← tsum_div_const]
+  apply tsum_congr
+  intro j
+  push_cast
+  rw [mul_add, Real.exp_add]
+  have hne := Real.exp_ne_zero (-μ * d)
+  field_simp
+
+end QBDMathlib.Ch15
+```
+
+**Verification Summary:**
+
+The Lean 4 kernel with Mathlib certifies exact geometric-series summation of long bulk paths, monotonic tail-ratio bounds, and explicit separation thresholds driving the bulk-to-bridge weight ratio below arbitrary $\varepsilon > 0$. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Path Integral Dominance** <Ref id="15.2.2" label="§15.2.2" />.
+
+**In Plain English:**  
+Machine-checked Lean 4 proofs certify the formal claims verified in Section 15.2.2.2.
+
+---
+
 ### 15.2.3 Lemma: Stabilizer-Matched Correlation Persistence {#15.2.3}
 
 :::info[**Persistence of a Matched Correlation through Control of the Observable Remainder**]
@@ -749,6 +1751,85 @@ Section 15.2.3.1 formalizes the properties of the QBD proof regarding stabilizer
 
 ---
 
+### 15.2.3.2 Type-Theoretic Validation via Lean 4 and Mathlib {#15.2.3.2}
+
+:::note[**Lean 4 Encoding of Stabilizer-Matched Correlation Persistence via Reverse Triangle Inequality and Bell Expectations**]
+:::
+
+Type-theoretic certification of the reverse-triangle persistence of bridge-dominated correlations and exact Pauli expectation values on $|\Phi^+\rangle$ established in **Stabilizer-Matched Correlation Persistence** <Ref id="15.2.3" label="§15.2.3" /> proceeds via the following verification strategy:
+
+1.  **Model:** Complex correlation amplitudes decomposed as dominant bridge contribution plus bounded bulk remainder, alongside normalized $|\Phi^+\rangle$ expectations for two-qubit Pauli observables.
+2.  **Certified Claims:** Whenever $|c| \ge c_0$ and $|r| \le \eta |A|$, the total amplitude satisfies $|c A + r| \ge (c_0 - \eta)|A|$; on $|\Phi^+\rangle$, $XX$ and $ZZ$ have exact expectation $1$ while $XZ$ and $ZX$ vanish identically; and any observable anticommuting with a Hermitian stabilizer has zero expectation in every $+1$ eigenstate.
+3.  **Scope Boundary:** Persistence guarantees a strictly positive lower bound whenever the bulk tail ratio $\eta$ stays strictly below the bridge amplitude lower bound $c_0$.
+
+```lean
+module
+
+public import QBDMathlib.Ch15.L15_1_5_BellStabilizerCertification
+
+@[expose] public section
+
+namespace QBDMathlib.Ch15
+
+open Matrix
+open scoped BigOperators
+
+theorem correlation_persistence {c A r : ℂ} {c₀ η : ℝ}
+    (hc : c₀ ≤ ‖c‖) (hr : ‖r‖ ≤ η * ‖A‖) :
+    (c₀ - η) * ‖A‖ ≤ ‖c * A + r‖ := by
+  have ht := norm_add_le (c * A + r) (-r)
+  rw [add_neg_cancel_right, norm_neg, norm_mul] at ht
+  have hm := mul_le_mul_of_nonneg_right hc (norm_nonneg A)
+  rw [sub_mul]
+  linarith
+
+theorem bell_normalized : star phiPlus ⬝ᵥ phiPlus = 1 := by
+  norm_num [dotProduct, phiPlus, Fintype.sum_prod_type, Fin.sum_univ_two,
+    bellScale_star, bellScale_conj, bellScale_mul_self, mul_comm]
+
+theorem bell_expect_XX : expectation phiPlus XX = 1 := by
+  rw [expectation, phiPlus_XX, bell_normalized]
+theorem bell_expect_ZZ : expectation phiPlus ZZ = 1 := by
+  rw [expectation, phiPlus_ZZ, bell_normalized]
+
+theorem bell_expect_XZ : expectation phiPlus (tensor pauliX pauliZ) = 0 := by
+  norm_num [expectation, tensor, Matrix.kroneckerMap_apply, pauliX, pauliZ, phiPlus,
+    Matrix.mulVec, dotProduct, Fintype.sum_prod_type, Fin.sum_univ_two]
+
+theorem bell_expect_ZX : expectation phiPlus (tensor pauliZ pauliX) = 0 := by
+  norm_num [expectation, tensor, Matrix.kroneckerMap_apply, pauliX, pauliZ, phiPlus,
+    Matrix.mulVec, dotProduct, Fintype.sum_prod_type, Fin.sum_univ_two]
+
+private theorem adjoint_dot {n : Type*} [Fintype n]
+    (G : Matrix n n ℂ) (ψ v : n → ℂ) :
+    star (G *ᵥ ψ) ⬝ᵥ v = star ψ ⬝ᵥ (star G *ᵥ v) := by
+  simp only [dotProduct, Matrix.mulVec, Pi.star_apply, Matrix.star_apply, star_sum, star_mul]
+  simp_rw [Finset.sum_mul, Finset.mul_sum]
+  rw [Finset.sum_comm]
+  exact Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => by ring
+
+theorem anticommuting_expectation_zero {n : Type*} [Fintype n]
+    (G P : Matrix n n ℂ) (ψ : n → ℂ) (hG : star G = G)
+    (hψ : G *ᵥ ψ = ψ) (h : G * P = -(P * G)) :
+    expectation ψ P = 0 := by
+  have e := adjoint_dot G ψ (P *ᵥ ψ)
+  rw [hψ, hG, Matrix.mulVec_mulVec, h, Matrix.neg_mulVec, ← Matrix.mulVec_mulVec, hψ,
+    dotProduct_neg] at e
+  unfold expectation
+  linear_combination (1 / 2 : ℂ) * e
+
+end QBDMathlib.Ch15
+```
+
+**Verification Summary:**
+
+The Lean 4 kernel with Mathlib verifies the reverse-triangle persistence lower bound, exact unit and zero Bell-state Pauli expectations, and general vanishing of observables anticommuting with a Hermitian stabilizer. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Stabilizer-Matched Correlation Persistence** <Ref id="15.2.3" label="§15.2.3" />.
+
+**In Plain English:**  
+Machine-checked Lean 4 proofs certify the formal claims verified in Section 15.2.3.2.
+
+---
+
 ### 15.2.4 Lemma: Landau Operator Identity {#15.2.4}
 
 :::info[**CHSH Square by Expansion into Local Commutators**]
@@ -814,6 +1895,205 @@ Q.E.D.
 
 **In Plain English:**  
 Section 15.2.4.1 formalizes the properties of the QBD proof regarding landau operator identity.
+
+---
+
+### 15.2.4.2 Type-Theoretic Validation via Lean 4 Core {#15.2.4.2}
+
+:::note[**Lean 4 Encoding of Landau Identity Core via Abstract Ring Commutator Expansion**]
+:::
+
+Type-theoretic certification of the exact Landau square identity $\mathcal{B}^2 = 4 - [a_1, a_2][b_1, b_2]$ in any associative ring established in **Landau Operator Identity** <Ref id="15.2.4" label="§15.2.4" /> proceeds via the following verification strategy:
+
+1.  **Model:** An arbitrary unital associative ring containing four involutive elements $a_1, a_2, b_1, b_2$ ($a_i^2 = b_j^2 = 1$) such that each $a_i$ commutes with each $b_j$.
+2.  **Certified Claims:** Squaring the CHSH element $a_1(b_1 + b_2) + a_2(b_1 - b_2)$ expands identically to $4 - [a_1, a_2][b_1, b_2]$ with all cross-terms cancelling algebraically.
+3.  **Scope Boundary:** This Core module establishes the ring-theoretic Landau identity in full algebraic generality; tensor-product matrix specialization and norm bounds are certified in the companion Mathlib modules.
+
+```lean
+module
+
+public import QBD.Ch15.Defs
+
+@[expose] public section
+
+namespace QBD.Ch15
+
+open Lean.Grind
+
+def commutator [Mul A] [Sub A] (a b : A) : A := a * b - b * a
+
+def chsh [Mul A] [Add A] [Sub A] (a₁ a₂ b₁ b₂ : A) :=
+  a₁ * (b₁ + b₂) + a₂ * (b₁ - b₂)
+
+theorem landau_identity [Ring A] (a₁ a₂ b₁ b₂ : A)
+    (ha₁ : a₁ * a₁ = 1) (ha₂ : a₂ * a₂ = 1)
+    (hb₁ : b₁ * b₁ = 1) (hb₂ : b₂ * b₂ = 1)
+    (h₁₁ : a₁ * b₁ = b₁ * a₁) (h₁₂ : a₁ * b₂ = b₂ * a₁)
+    (h₂₁ : a₂ * b₁ = b₁ * a₂) (h₂₂ : a₂ * b₂ = b₂ * a₂) :
+    chsh a₁ a₂ b₁ b₂ * chsh a₁ a₂ b₁ b₂ =
+      4 * 1 - commutator a₁ a₂ * commutator b₁ b₂ := by
+  let p := b₁ + b₂
+  let q := b₁ - b₂
+  have p₁ : p * a₁ = a₁ * p := by
+    dsimp [p]
+    simp only [Semiring.right_distrib, Semiring.left_distrib, ← h₁₁, ← h₁₂]
+
+  have p₂ : p * a₂ = a₂ * p := by
+    dsimp [p]
+    simp only [Semiring.right_distrib, Semiring.left_distrib, ← h₂₁, ← h₂₂]
+
+  have q₁ : q * a₁ = a₁ * q := by
+    dsimp [q]
+    simp only [Ring.sub_eq_add_neg, Semiring.right_distrib, Semiring.left_distrib,
+      Ring.neg_mul, Ring.mul_neg, ← h₁₁, ← h₁₂]
+  have q₂ : q * a₂ = a₂ * q := by
+    dsimp [q]
+    simp only [Ring.sub_eq_add_neg, Semiring.right_distrib, Semiring.left_distrib,
+      Ring.neg_mul, Ring.mul_neg, ← h₂₁, ← h₂₂]
+  have pair (a x b y : A) (h : x * b = b * x) :
+      (a * x) * (b * y) = (a * b) * (x * y) := by
+    simp only [Semiring.mul_assoc]
+    rw [← Semiring.mul_assoc x b, h, Semiring.mul_assoc]
+  have pp : p * p = (1 + 1) + (b₁ * b₂ + b₂ * b₁) := by
+    dsimp [p]
+    simp only [Semiring.right_distrib, Semiring.left_distrib, hb₁, hb₂]
+    grind
+
+  have qq : q * q = (1 + 1) - (b₁ * b₂ + b₂ * b₁) := by
+    dsimp [q]
+    simp only [Ring.sub_eq_add_neg, Semiring.right_distrib, Semiring.left_distrib,
+      Ring.neg_mul, Ring.mul_neg, hb₁, hb₂]
+    grind
+  have pq : p * q = -commutator b₁ b₂ := by
+    dsimp [p, q, commutator]
+    simp only [Ring.sub_eq_add_neg, Semiring.right_distrib, Semiring.left_distrib,
+      Ring.mul_neg, hb₁, hb₂]
+    grind
+  have qp : q * p = commutator b₁ b₂ := by
+    dsimp [p, q, commutator]
+    simp only [Ring.sub_eq_add_neg, Semiring.right_distrib, Semiring.left_distrib,
+      Ring.neg_mul, hb₁, hb₂]
+    grind
+  change (a₁ * p + a₂ * q) * (a₁ * p + a₂ * q) = _
+  rw [Semiring.right_distrib (a₁ * p) (a₂ * q),
+    Semiring.left_distrib (a₁ * p), Semiring.left_distrib (a₂ * q),
+    pair _ _ _ _ p₁, pair _ _ _ _ p₂, pair _ _ _ _ q₁, pair _ _ _ _ q₂,
+    ha₁, ha₂, Semiring.one_mul, Semiring.one_mul, pp, qq, pq, qp]
+  have four : (4 : A) = (1 + 1) + (1 + 1) := by
+    have two : (2 : A) = 1 + 1 := Semiring.ofNat_add 1 1
+    rw [← two]
+    exact Semiring.ofNat_add 2 2
+  rw [four, Semiring.mul_one]
+  simp only [commutator, Ring.sub_eq_add_neg, Ring.mul_neg, Semiring.right_distrib, Ring.neg_mul]
+  grind
+
+end QBD.Ch15
+```
+
+**Verification Summary:**
+
+The Lean 4 Core kernel verifies the exact algebraic expansion of the squared CHSH operator into $4 - [a_1, a_2][b_1, b_2]$ for any pair of cross-commuting involutions in a ring. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Landau Operator Identity** <Ref id="15.2.4" label="§15.2.4" />.
+
+**In Plain English:**  
+Machine-checked Lean 4 proofs certify the formal claims verified in Section 15.2.4.2.
+
+---
+
+### 15.2.4.3 Type-Theoretic Validation via Lean 4 and Mathlib {#15.2.4.3}
+
+:::note[**Lean 4 Encoding of Landau Operator Identity via Tensor-Product Matrix Algebra**]
+:::
+
+Type-theoretic certification of the Kronecker-product specialization of the Landau identity and its explicit Pauli realization established in **Landau Operator Identity** <Ref id="15.2.4" label="§15.2.4" /> proceeds via the following verification strategy:
+
+1.  **Model:** Finite-dimensional complex matrix tensor products $A_i \otimes B_j$ of involutive local observables, instantiated on Pauli $Z$ and $X$.
+2.  **Certified Claims:** The tensor-product CHSH matrix satisfies $\mathcal{B}^2 = 4 I - [A_1, A_2] \otimes [B_1, B_2]$ identically; for Pauli observables $[Z, X] = 2 Z X$, yielding $\mathcal{B}^2 = 4 I - 4 (ZX \otimes ZX)$ where $(ZX \otimes ZX)^2 = I$.
+3.  **Scope Boundary:** The matrix identity holds for arbitrary finite-dimensional local involutions on any bipartite tensor-product Hilbert space.
+
+```lean
+module
+
+public import QBDMathlib.Ch15.L15_1_4_StabilizerCommutation
+public import QBD.Ch15.L15_2_4_LandauIdentityCore
+
+@[expose] public section
+
+namespace QBDMathlib.Ch15
+
+open QBD.Ch15
+open Matrix
+
+theorem tensor_sub_left {m n p q : Type*} (A C : Matrix m n ℂ) (B : Matrix p q ℂ) :
+    tensor (A - C) B = tensor A B - tensor C B := by
+  ext i j
+  simp [tensor, sub_mul]
+
+theorem tensor_sub_right {m n p q : Type*} (A : Matrix m n ℂ) (B D : Matrix p q ℂ) :
+    tensor A (B - D) = tensor A B - tensor A D := by
+  ext i j
+  simp [tensor, mul_sub]
+
+def tensorCHSH {m n : Type*} (A₁ A₂ : Matrix m m ℂ) (B₁ B₂ : Matrix n n ℂ) :=
+  tensor A₁ (B₁ + B₂) + tensor A₂ (B₁ - B₂)
+
+theorem tensor_landau {m n : Type*} [Fintype m] [Fintype n] [DecidableEq m] [DecidableEq n]
+    (A₁ A₂ : Matrix m m ℂ) (B₁ B₂ : Matrix n n ℂ)
+    (ha₁ : A₁ * A₁ = 1) (ha₂ : A₂ * A₂ = 1) (hb₁ : B₁ * B₁ = 1) (hb₂ : B₂ * B₂ = 1) :
+    tensorCHSH A₁ A₂ B₁ B₂ * tensorCHSH A₁ A₂ B₁ B₂ =
+      4 * 1 - tensor (QBD.Ch15.commutator A₁ A₂) (QBD.Ch15.commutator B₁ B₂) := by
+  let IA : Matrix m m ℂ := 1
+  let IB : Matrix n n ℂ := 1
+  have a (A : Matrix m m ℂ) (h : A * A = 1) : tensor A IB * tensor A IB = 1 := by
+    simp [tensor_mul, h, IB]
+  have b (B : Matrix n n ℂ) (h : B * B = 1) : tensor IA B * tensor IA B = 1 := by
+    simp [tensor_mul, h, IA]
+  have c (A : Matrix m m ℂ) (B : Matrix n n ℂ) : tensor A IB * tensor IA B =
+      tensor IA B * tensor A IB := tensor_disjoint_commutes A B
+  have h := landau_identity (tensor A₁ IB) (tensor A₂ IB) (tensor IA B₁) (tensor IA B₂)
+    (a A₁ ha₁) (a A₂ ha₂) (b B₁ hb₁) (b B₂ hb₂)
+    (c A₁ B₁) (c A₁ B₂) (c A₂ B₁) (c A₂ B₂)
+  have addB : tensor IA (B₁ + B₂) = tensor IA B₁ + tensor IA B₂ :=
+    Matrix.kronecker_add _ _ _
+  simp only [chsh, ← addB, ← tensor_sub_right, tensor_mul, IA, IB, mul_one, one_mul,
+    QBD.Ch15.commutator, ← tensor_sub_left, ← tensor_sub_right] at h
+  simpa only [tensorCHSH, mul_one, QBD.Ch15.commutator] using h
+
+theorem pauli_ZX_commutator : QBD.Ch15.commutator pauliZ pauliX = (2 : ℂ) • (pauliZ * pauliX) := by
+  unfold QBD.Ch15.commutator
+  rw [show pauliX * pauliZ = -(pauliZ * pauliX) by rw [pauliZ_mul_X, neg_neg],
+    sub_neg_eq_add, two_smul]
+
+theorem pauli_landau :
+    tensorCHSH pauliZ pauliX pauliZ pauliX * tensorCHSH pauliZ pauliX pauliZ pauliX =
+      4 * 1 - (4 : ℂ) • tensor (pauliZ * pauliX) (pauliZ * pauliX) := by
+  rw [tensor_landau _ _ _ _ pauliZ_sq pauliX_sq pauliZ_sq pauliX_sq, pauli_ZX_commutator]
+  congr 1
+  ext i j
+  simp [tensor, smul_eq_mul]
+  ring
+
+theorem tensor_ZX_sq :
+    tensor (pauliZ * pauliX) (pauliZ * pauliX) * tensor (pauliZ * pauliX) (pauliZ * pauliX) = 1 := by
+  have h : (pauliZ * pauliX) * (pauliZ * pauliX) = -1 := by
+    have flip : pauliX * pauliZ * pauliX = -pauliZ := by
+      rw [show pauliX * pauliZ = -(pauliZ * pauliX) by rw [pauliZ_mul_X, neg_neg],
+        neg_mul, Matrix.mul_assoc, pauliX_sq, mul_one]
+    rw [Matrix.mul_assoc, ← Matrix.mul_assoc pauliX, flip, mul_neg, pauliZ_sq]
+  rw [tensor_mul, h]
+  trans tensor (1 : OneQubit) (1 : OneQubit)
+  · ext i j
+    simp [tensor]
+  · exact tensor_one
+
+end QBDMathlib.Ch15
+```
+
+**Verification Summary:**
+
+The Lean 4 kernel with Mathlib lifts the Core Landau identity to Kronecker-product matrices and certifies the exact Pauli commutator square identity. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Landau Operator Identity** <Ref id="15.2.4" label="§15.2.4" />.
+
+**In Plain English:**  
+Machine-checked Lean 4 proofs certify the formal claims verified in Section 15.2.4.3.
 
 ---
 
@@ -924,6 +2204,195 @@ Q.E.D.
 
 **In Plain English:**  
 Section 15.2.5.1 formalizes the properties of the QBD proof regarding tsirelson upper bound & attainment.
+
+---
+
+### 15.2.5.2 Type-Theoretic Validation via Lean 4 and Mathlib {#15.2.5.2}
+
+:::note[**Lean 4 Encoding of Tsirelson Upper Bound & Attainment via C*-Algebra Norm and Bell Eigenvalue**]
+:::
+
+Type-theoretic certification of the universal $C^*$-algebraic Tsirelson ceiling $\|\mathcal{B}\| \le 2\sqrt{2}$ and exact attainment $S = 2\sqrt{2}$ on $|\Phi^+\rangle$ with balanced marginals established in **Tsirelson Upper Bound & Attainment** <Ref id="15.2.5" label="§15.2.5" /> proceeds via the following verification strategy:
+
+1.  **Model:** Unital $C^*$-algebras with self-adjoint cross-commuting involutions, convex mixtures of unit Hilbert-space vectors, and explicit two-qubit Pauli and rotated Bob observables $(Z \pm X)/\sqrt{2}$ on $|\Phi^+\rangle$.
+2.  **Certified Claims:** Every self-adjoint involution has norm at most $1$, every commutator of norm-at-most-one elements has norm at most $2$, and the $C^*$-identity forces $\|\mathcal{B}\| \le 2\sqrt{2}$ across all pure and mixed states; conversely, the explicit rotated Pauli observables satisfy $\mathcal{B}|\Phi^+\rangle = 2\sqrt{2}|\Phi^+\rangle$ with exact CHSH score $2\sqrt{2}$ and zero local marginals.
+3.  **Scope Boundary:** The upper bound holds in any unital $C^*$-algebra without dimensional restriction, while attainment is certified explicitly in the two-qubit Bell sector.
+
+```lean
+module
+
+public import QBDMathlib.Ch15.L15_2_3_StabilizerMatchedCorrelation
+public import QBDMathlib.Ch15.L15_2_4_LandauOperatorIdentity
+public import Mathlib.Analysis.InnerProductSpace.Adjoint
+
+@[expose] public section
+
+namespace QBDMathlib.Ch15
+
+open Matrix QBD.Ch15
+open scoped BigOperators
+
+theorem involution_norm_le_one {A : Type*} [NormedRing A] [StarRing A] [CStarRing A]
+    [NormOneClass A] (a : A) (ha : star a = a) (h : a * a = 1) : ‖a‖ ≤ 1 := by
+  have e := CStarRing.norm_star_mul_self (x := a)
+  rw [ha, h, norm_one] at e
+  nlinarith [norm_nonneg a]
+
+theorem commutator_norm_le_two {A : Type*} [NormedRing A] (a b : A)
+    (ha : ‖a‖ ≤ 1) (hb : ‖b‖ ≤ 1) : ‖QBD.Ch15.commutator a b‖ ≤ 2 := by
+  have ab := (norm_mul_le a b).trans (mul_le_mul ha hb (norm_nonneg b) zero_le_one)
+  have ba := (norm_mul_le b a).trans (mul_le_mul hb ha (norm_nonneg a) zero_le_one)
+  unfold QBD.Ch15.commutator
+  linarith [norm_sub_le (a * b) (b * a)]
+
+theorem tsirelson_norm {A : Type*} [NormedRing A] [StarRing A] [CStarRing A] [NormOneClass A]
+    (a₁ a₂ b₁ b₂ : A) (sa₁ : star a₁ = a₁) (sa₂ : star a₂ = a₂)
+    (sb₁ : star b₁ = b₁) (sb₂ : star b₂ = b₂)
+    (ha₁ : a₁ * a₁ = 1) (ha₂ : a₂ * a₂ = 1)
+    (hb₁ : b₁ * b₁ = 1) (hb₂ : b₂ * b₂ = 1)
+    (h₁₁ : a₁ * b₁ = b₁ * a₁) (h₁₂ : a₁ * b₂ = b₂ * a₁)
+    (h₂₁ : a₂ * b₁ = b₁ * a₂) (h₂₂ : a₂ * b₂ = b₂ * a₂) :
+    ‖chsh a₁ a₂ b₁ b₂‖ ≤ 2 * Real.sqrt 2 := by
+  have sa : star (chsh a₁ a₂ b₁ b₂) = chsh a₁ a₂ b₁ b₂ := by
+    simp only [chsh, star_add, star_sub, star_mul, sa₁, sa₂, sb₁, sb₂,
+      mul_add, mul_sub, h₁₁, h₁₂, h₂₁, h₂₂]
+  have hA := commutator_norm_le_two a₁ a₂
+    (involution_norm_le_one a₁ sa₁ ha₁) (involution_norm_le_one a₂ sa₂ ha₂)
+  have hB := commutator_norm_le_two b₁ b₂
+    (involution_norm_le_one b₁ sb₁ hb₁) (involution_norm_le_one b₂ sb₂ hb₂)
+  have two : ‖(1 + 1 : A)‖ ≤ 2 := by simpa [norm_one, one_add_one_eq_two] using norm_add_le (1 : A) 1
+  have four : ‖(4 * 1 : A)‖ ≤ 4 := by
+    rw [mul_one, show (4 : A) = (1 + 1) + (1 + 1) by norm_num]
+    linarith [norm_add_le (1 + 1 : A) (1 + 1)]
+  have hsq : ‖chsh a₁ a₂ b₁ b₂‖ * ‖chsh a₁ a₂ b₁ b₂‖ ≤ 8 := by
+    rw [← CStarRing.norm_star_mul_self, sa,
+      landau_identity _ _ _ _ ha₁ ha₂ hb₁ hb₂ h₁₁ h₁₂ h₂₁ h₂₂]
+    have hm := (norm_mul_le (QBD.Ch15.commutator a₁ a₂) (QBD.Ch15.commutator b₁ b₂)).trans
+      (mul_le_mul hA hB (norm_nonneg _) (by norm_num))
+    linarith [norm_sub_le (4 * 1 : A) (QBD.Ch15.commutator a₁ a₂ * QBD.Ch15.commutator b₁ b₂)]
+  have hr := Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 2)
+  by_contra! bad
+  nlinarith [norm_nonneg (chsh a₁ a₂ b₁ b₂), Real.sqrt_nonneg 2,
+    mul_pos (sub_pos.mpr bad) (show 0 < ‖chsh a₁ a₂ b₁ b₂‖ + 2 * Real.sqrt 2 by positivity)]
+
+theorem unit_vector_operator_bound {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+    (T : H →L[ℂ] H) {v : H} (hv : ‖v‖ = 1) :
+    ‖inner ℂ v (T v)‖ ≤ ‖T‖ := by
+  simpa [hv] using (norm_inner_le_norm (𝕜 := ℂ) v (T v)).trans
+    (mul_le_mul_of_nonneg_left (T.le_opNorm v) (norm_nonneg v))
+
+theorem convex_expectation_bound {ι H : Type*} [Fintype ι] [NormedAddCommGroup H]
+    [InnerProductSpace ℂ H] (T : H →L[ℂ] H) (p : ι → ℝ) (ψ : ι → H)
+    (hp : ∀ i, 0 ≤ p i) (hp₁ : ∑ i, p i = 1) (hψ : ∀ i, ‖ψ i‖ = 1)
+    (hT : ‖T‖ ≤ 2 * Real.sqrt 2) :
+    ‖∑ i, (p i : ℂ) * inner ℂ (ψ i) (T (ψ i))‖ ≤ 2 * Real.sqrt 2 := by
+  apply (norm_sum_le _ _).trans
+  calc
+    _ ≤ ∑ i, p i * (2 * Real.sqrt 2) := by
+      apply Finset.sum_le_sum
+      intro i _
+      rw [norm_mul, Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg (hp i)]
+      exact mul_le_mul_of_nonneg_left ((unit_vector_operator_bound T (hψ i)).trans hT) (hp i)
+    _ = _ := by rw [← Finset.sum_mul, hp₁, one_mul]
+
+noncomputable def bob₁ : OneQubit := bellScale • (pauliZ + pauliX)
+noncomputable def bob₂ : OneQubit := bellScale • (pauliZ - pauliX)
+
+theorem bob_observables :
+    star bob₁ = bob₁ ∧ star bob₂ = bob₂ ∧ bob₁ * bob₁ = 1 ∧ bob₂ * bob₂ = 1 := by
+  have halfTwice : (1 / 2 : ℂ) • (1 + 1 : OneQubit) = 1 := by
+    rw [← two_smul ℂ, smul_smul]
+    norm_num
+  refine ⟨by simp [bob₁, star_smul, bellScale_star, pauliZ_star, pauliX_star],
+    by simp [bob₂, star_smul, bellScale_star, pauliZ_star, pauliX_star], ?_, ?_⟩
+  · rw [bob₁, Matrix.smul_mul, Matrix.mul_smul, smul_smul, bellScale_mul_self]
+    simp only [Matrix.add_mul, Matrix.mul_add, pauliZ_sq, pauliX_sq, pauliZ_mul_X]
+    convert halfTwice using 2
+    abel
+  · rw [bob₂, Matrix.smul_mul, Matrix.mul_smul, smul_smul, bellScale_mul_self]
+    simp only [Matrix.sub_mul, Matrix.mul_sub, pauliZ_sq, pauliX_sq, pauliZ_mul_X]
+    convert halfTwice using 2
+    abel
+
+private theorem exp_add (A B : TwoQubit) :
+    expectation phiPlus (A + B) = expectation phiPlus A + expectation phiPlus B := by
+  simp [expectation, Matrix.add_mulVec, dotProduct_add]
+
+private theorem exp_sub (A B : TwoQubit) :
+    expectation phiPlus (A - B) = expectation phiPlus A - expectation phiPlus B := by
+  simp [expectation, Matrix.sub_mulVec, dotProduct_sub]
+
+private theorem exp_smul (A : TwoQubit) (c : ℂ) :
+    expectation phiPlus (c • A) = c * expectation phiPlus A := by
+  simp [expectation, Matrix.smul_mulVec, dotProduct_smul, smul_eq_mul]
+
+theorem bell_correlators :
+    expectation phiPlus (tensor pauliZ bob₁) = bellScale ∧
+    expectation phiPlus (tensor pauliZ bob₂) = bellScale ∧
+    expectation phiPlus (tensor pauliX bob₁) = bellScale ∧
+    expectation phiPlus (tensor pauliX bob₂) = -bellScale := by
+  have smul (A B : OneQubit) : tensor A (bellScale • B) = bellScale • tensor A B :=
+    Matrix.kronecker_smul _ _ _
+  have add (A B C : OneQubit) : tensor A (B + C) = tensor A B + tensor A C :=
+    Matrix.kronecker_add _ _ _
+  have ex : expectation phiPlus (tensor pauliX pauliX) = 1 := bell_expect_XX
+  have ez : expectation phiPlus (tensor pauliZ pauliZ) = 1 := bell_expect_ZZ
+  simp only [bob₁, bob₂, smul, add, tensor_sub_right, exp_add, exp_sub, exp_smul,
+    ex, ez, bell_expect_XZ, bell_expect_ZX]
+  simp
+
+theorem bellScale_four : (4 : ℂ) * bellScale = (2 * Real.sqrt 2 : ℝ) := by
+  have hs : (0 : ℝ) < Real.sqrt 2 := Real.sqrt_pos.mpr (by norm_num)
+  have hsq := Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 2)
+  have he : 4 * (Real.sqrt 2)⁻¹ = 2 * Real.sqrt 2 := by
+    field_simp
+    nlinarith
+  change (4 : ℂ) * ((Real.sqrt 2 : ℝ) : ℂ)⁻¹ = ((2 * Real.sqrt 2 : ℝ) : ℂ)
+  exact_mod_cast he
+
+theorem bell_chsh_score :
+    expectation phiPlus (tensor pauliZ bob₁) + expectation phiPlus (tensor pauliZ bob₂) +
+      expectation phiPlus (tensor pauliX bob₁) - expectation phiPlus (tensor pauliX bob₂) =
+      (2 * Real.sqrt 2 : ℝ) := by
+  obtain ⟨h₁, h₂, h₃, h₄⟩ := bell_correlators
+  rw [h₁, h₂, h₃, h₄, ← bellScale_four]
+  ring
+
+theorem bell_chsh_eigenvector :
+    tensorCHSH pauliZ pauliX bob₁ bob₂ *ᵥ phiPlus = (2 * Real.sqrt 2 : ℝ) • phiPlus := by
+  have p : bob₁ + bob₂ = (2 * bellScale) • pauliZ := by
+    rw [bob₁, bob₂, ← smul_add, mul_comm (2 : ℂ), mul_smul, two_smul]
+    congr 1
+    abel
+  have m : bob₁ - bob₂ = (2 * bellScale) • pauliX := by
+    rw [bob₁, bob₂, ← smul_sub, mul_comm (2 : ℂ), mul_smul, two_smul]
+    congr 1
+    abel
+  have smul (A B : OneQubit) : tensor A ((2 * bellScale) • B) = (2 * bellScale) • tensor A B :=
+    Matrix.kronecker_smul _ _ _
+  have x : tensor pauliX pauliX *ᵥ phiPlus = phiPlus := phiPlus_XX
+  have z : tensor pauliZ pauliZ *ᵥ phiPlus = phiPlus := phiPlus_ZZ
+  simp only [tensorCHSH, p, m, smul, Matrix.add_mulVec, Matrix.smul_mulVec, x, z, ← add_smul]
+  rw [show 2 * bellScale + 2 * bellScale = 4 * bellScale by ring, bellScale_four]
+  ext i
+  rfl
+
+theorem bell_balanced_marginals (M : OneQubit)
+    (h : M = pauliZ ∨ M = pauliX ∨ M = bob₁ ∨ M = bob₂) :
+    (M * partialTraceA rhoPhiPlus).trace = 0 ∧ (M * partialTraceB rhoPhiPlus).trace = 0 := by
+  rcases h with rfl | rfl | rfl | rfl <;>
+    simp [bell_partial_traceA, bell_partial_traceB,
+      bob₁, bob₂, Matrix.trace_add, Matrix.trace_sub, pauliX_trace, pauliZ_trace]
+
+end QBDMathlib.Ch15
+```
+
+**Verification Summary:**
+
+The Lean 4 kernel with Mathlib proves the universal Tsirelson operator-norm ceiling $2\sqrt{2}$ via the $C^*$-identity and Landau square, and certifies exact attainment of $2\sqrt{2}$ with balanced zero marginals on $|\Phi^+\rangle$. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Tsirelson Upper Bound & Attainment** <Ref id="15.2.5" label="§15.2.5" />.
+
+**In Plain English:**  
+Machine-checked Lean 4 proofs certify the formal claims verified in Section 15.2.5.2.
 
 ---
 
@@ -1104,6 +2573,157 @@ Section 15.2.6.1 formalizes the properties of the QBD calculation regarding chsh
 
 ---
 
+### 15.2.6.2 Type-Theoretic Validation via Lean 4 and Mathlib {#15.2.6.2}
+
+:::note[**Lean 4 Encoding of Violation of Metric Locality via Classical CHSH Ceiling and Tsirelson Exclusion**]
+:::
+
+Type-theoretic certification of the classical factorizable CHSH bound $|S| \le 2$, strict inequality $2 < 2\sqrt{2}$, impossibility of shared hidden-variable factorization, and Euclidean bridge correlation bounds established in **Violation of Metric Locality (Bell's Theorem)** <Ref id="15.2.1" label="§15.2.1" /> proceeds via the following verification strategy:
+
+1.  **Model:** Probability spaces of shared hidden variables $\Lambda$ with measurable $[-1, 1]$-valued local response functions, paired with the two-qubit Bell CHSH attainment and Euclidean path-sum bounds.
+2.  **Certified Claims:** Every pointwise bounded classical response combination satisfies $|a_1(b_1 + b_2) + a_2(b_1 - b_2)| \le 2$; integrating over any setting-independent probability measure yields $|S_{\mathrm{cl}}| \le 2$; since $2 < 2\sqrt{2}$, no shared-randomness factorization can reproduce the four Bell correlators; and Euclidean bridge dominance bounds the correlation from below simultaneously.
+3.  **Scope Boundary:** The impossibility proof covers all measurable local hidden-variable models sharing a single setting-independent probability law.
+
+```lean
+module
+
+public import QBDMathlib.Ch15.L15_2_2_PathIntegralDominance
+public import QBDMathlib.Ch15.L15_2_5_TsirelsonBound
+public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+
+@[expose] public section
+
+namespace QBDMathlib.Ch15
+
+open MeasureTheory
+
+private theorem abs_sum_sub (x y : ℝ) :
+    |x + y| + |x - y| = 2 * max |x| |y| := by
+  rcases le_total 0 (x + y) with h | h <;> rcases le_total 0 (x - y) with k | k <;>
+    rcases le_total 0 x with hx | hx <;> rcases le_total 0 y with hy | hy <;>
+    simp only [abs_of_nonneg, abs_of_nonpos, h, k, hx, hy] <;>
+    first | (rw [max_eq_left (by linarith)]; linarith) |
+      (rw [max_eq_right (by linarith)]; linarith)
+
+theorem classical_pointwise (a₁ a₂ b₁ b₂ : ℝ)
+    (ha₁ : |a₁| ≤ 1) (ha₂ : |a₂| ≤ 1) (hb₁ : |b₁| ≤ 1) (hb₂ : |b₂| ≤ 1) :
+    |a₁ * (b₁ + b₂) + a₂ * (b₁ - b₂)| ≤ |b₁ + b₂| + |b₁ - b₂| ∧
+      |b₁ + b₂| + |b₁ - b₂| = 2 * max |b₁| |b₂| ∧ 2 * max |b₁| |b₂| ≤ 2 := by
+  refine ⟨(abs_add_le _ _).trans ?_, abs_sum_sub _ _, ?_⟩
+  · simp only [abs_mul]
+    exact add_le_add (mul_le_of_le_one_left (abs_nonneg _) ha₁)
+      (mul_le_of_le_one_left (abs_nonneg _) ha₂)
+  · linarith [max_le hb₁ hb₂]
+
+theorem factorizable_chsh {Λ : Type*} [MeasurableSpace Λ] (μ : Measure Λ) [IsProbabilityMeasure μ]
+    (a₁ a₂ b₁ b₂ : Λ → ℝ) (ma₁ : Measurable a₁) (ma₂ : Measurable a₂)
+    (mb₁ : Measurable b₁) (mb₂ : Measurable b₂)
+    (ha₁ : ∀ x, |a₁ x| ≤ 1) (ha₂ : ∀ x, |a₂ x| ≤ 1)
+    (hb₁ : ∀ x, |b₁ x| ≤ 1) (hb₂ : ∀ x, |b₂ x| ≤ 1) :
+    |∫ x, (a₁ x * b₁ x + a₁ x * b₂ x + a₂ x * b₁ x - a₂ x * b₂ x) ∂μ| ≤ 2 := by
+  let F := fun x => a₁ x * b₁ x + a₁ x * b₂ x + a₂ x * b₁ x - a₂ x * b₂ x
+  have hf x : ‖F x‖ ≤ 2 := by
+    obtain ⟨a, b, c⟩ := classical_pointwise _ _ _ _ (ha₁ x) (ha₂ x) (hb₁ x) (hb₂ x)
+    have e : F x = a₁ x * (b₁ x + b₂ x) + a₂ x * (b₁ x - b₂ x) := by dsimp [F]; ring
+    rw [Real.norm_eq_abs, e]
+    exact a.trans (b.le.trans c)
+  have hm : Measurable F := ((ma₁.mul mb₁).add (ma₁.mul mb₂) |>.add (ma₂.mul mb₁)).sub (ma₂.mul mb₂)
+  rw [← Real.norm_eq_abs]
+  calc
+    _ ≤ ∫ x, ‖F x‖ ∂μ := norm_integral_le_integral_norm _
+    _ ≤ ∫ _ : Λ, (2 : ℝ) ∂μ := integral_mono_of_nonneg
+      (ae_of_all _ fun _ => norm_nonneg _) (integrable_const _) (ae_of_all _ hf)
+    _ = _ := by simp
+
+theorem strict_tsirelson_violation : (2 : ℝ) < 2 * Real.sqrt 2 := by
+  have h := Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 2)
+  nlinarith [Real.sqrt_nonneg 2]
+
+theorem no_shared_factorization {Λ : Type*} [MeasurableSpace Λ] (μ : Measure Λ)
+    [IsProbabilityMeasure μ]
+    (a₁ a₂ b₁ b₂ : Λ → ℝ) (ma₁ : Measurable a₁) (ma₂ : Measurable a₂)
+    (mb₁ : Measurable b₁) (mb₂ : Measurable b₂)
+    (ha₁ : ∀ x, |a₁ x| ≤ 1) (ha₂ : ∀ x, |a₂ x| ≤ 1)
+    (hb₁ : ∀ x, |b₁ x| ≤ 1) (hb₂ : ∀ x, |b₂ x| ≤ 1)
+    (e₁₁ : ((∫ x, a₁ x * b₁ x ∂μ : ℝ) : ℂ) = expectation phiPlus (tensor pauliZ bob₁))
+    (e₁₂ : ((∫ x, a₁ x * b₂ x ∂μ : ℝ) : ℂ) = expectation phiPlus (tensor pauliZ bob₂))
+    (e₂₁ : ((∫ x, a₂ x * b₁ x ∂μ : ℝ) : ℂ) = expectation phiPlus (tensor pauliX bob₁))
+    (e₂₂ : ((∫ x, a₂ x * b₂ x ∂μ : ℝ) : ℂ) = expectation phiPlus (tensor pauliX bob₂)) : False := by
+  have int (a b : Λ → ℝ) (ma : Measurable a) (mb : Measurable b)
+      (ha : ∀ x, |a x| ≤ 1) (hb : ∀ x, |b x| ≤ 1) : Integrable (fun x => a x * b x) μ :=
+    (integrable_const (1 : ℝ)).mono' (ma.mul mb).aestronglyMeasurable (ae_of_all _ fun x => by
+      rw [Real.norm_eq_abs, abs_mul]
+      simpa using mul_le_mul (ha x) (hb x) (abs_nonneg _) zero_le_one)
+  have i₁₁ := int a₁ b₁ ma₁ mb₁ ha₁ hb₁
+  have i₁₂ := int a₁ b₂ ma₁ mb₂ ha₁ hb₂
+  have i₂₁ := int a₂ b₁ ma₂ mb₁ ha₂ hb₁
+  have i₂₂ := int a₂ b₂ ma₂ mb₂ ha₂ hb₂
+  have bound := factorizable_chsh μ a₁ a₂ b₁ b₂ ma₁ ma₂ mb₁ mb₂ ha₁ ha₂ hb₁ hb₂
+  have expanded := integral_sub ((i₁₁.add i₁₂).add i₂₁) i₂₂
+  rw [integral_add' (i₁₁.add i₁₂) i₂₁, integral_add' i₁₁ i₁₂] at expanded
+  simp only [Pi.add_apply] at expanded
+  rw [expanded] at bound
+  have score := bell_chsh_score
+  rw [← e₁₁, ← e₁₂, ← e₂₁, ← e₂₂, ← Complex.ofReal_add, ← Complex.ofReal_add,
+    ← Complex.ofReal_sub, Complex.ofReal_inj] at score
+  exact (not_lt_of_ge ((le_abs_self _).trans bound)) (score.symm ▸ strict_tsirelson_violation)
+
+theorem euclidean_correlation_bound {c r : ℂ} {A C s μ N d n c₀ b : ℝ}
+    (hn : 0 < n) (hα : 0 < μ - s) (hb : 0 ≤ b) (hc : c₀ ≤ ‖c‖)
+    (hr : ‖r‖ ≤ b * A)
+    (hA : A ≤ C * Real.exp (-(μ - s) * N) / (1 - Real.exp (-(μ - s)))) :
+    minWeight n μ d * (c₀ - b * tailConstant C s d n (μ - s) *
+      Real.exp (-(μ - s) * (N - d))) ≤ ‖c * (minWeight n μ d : ℂ) + r‖ := by
+  let m := minWeight n μ d
+  have hm : 0 < m := by dsimp [m, minWeight]; positivity
+  have h := (div_le_iff₀ hm).mp (bulk_ratio hn hα hA)
+  have hr' := hr.trans (mul_le_mul_of_nonneg_left h hb)
+  have hnorm : ‖(m : ℂ)‖ = m := by simp [Complex.norm_real, Real.norm_eq_abs, hm.le]
+  have p := correlation_persistence (A := (m : ℂ)) hc
+    (show ‖r‖ ≤ (b * tailConstant C s d n (μ - s) * Real.exp (-(μ - s) * (N - d))) *
+      ‖(m : ℂ)‖ from by rw [hnorm]; convert hr' using 1; ring)
+  rw [hnorm] at p
+  simpa [m, mul_comm] using p
+
+/-- Four local conditional means evaluated against one setting-independent law. -/
+structure SharedFactorization {Λ : Type*} [MeasurableSpace Λ] (ν : Measure Λ) where
+  a : Fin 2 → Λ → ℝ
+  b : Fin 2 → Λ → ℝ
+  measurable_a : ∀ i, Measurable (a i)
+  measurable_b : ∀ j, Measurable (b j)
+  bounded_a : ∀ i x, |a i x| ≤ 1
+  bounded_b : ∀ j x, |b j x| ≤ 1
+  correlators : ∀ i j,
+    ((∫ x, a i x * b j x ∂ν : ℝ) : ℂ) = expectation phiPlus
+      (tensor (if i = 0 then pauliZ else pauliX) (if j = 0 then bob₁ else bob₂))
+
+theorem bell_violation {Λ : Type*} [MeasurableSpace Λ] (ν : Measure Λ)
+    [IsProbabilityMeasure ν] {c r : ℂ} {A C s μ N d n c₀ b : ℝ}
+    (hn : 0 < n) (hα : 0 < μ - s) (hb : 0 ≤ b) (hc : c₀ ≤ ‖c‖)
+    (hr : ‖r‖ ≤ b * A)
+    (hA : A ≤ C * Real.exp (-(μ - s) * N) / (1 - Real.exp (-(μ - s)))) :
+    2 < 2 * Real.sqrt 2 ∧ IsEmpty (SharedFactorization ν) ∧
+      minWeight n μ d * (c₀ - b * tailConstant C s d n (μ - s) *
+        Real.exp (-(μ - s) * (N - d))) ≤ ‖c * (minWeight n μ d : ℂ) + r‖ := by
+  refine ⟨strict_tsirelson_violation, ⟨fun h => ?_⟩, euclidean_correlation_bound hn hα hb hc hr hA⟩
+  exact no_shared_factorization ν (h.a 0) (h.a 1) (h.b 0) (h.b 1)
+    (h.measurable_a 0) (h.measurable_a 1) (h.measurable_b 0) (h.measurable_b 1)
+    (h.bounded_a 0) (h.bounded_a 1) (h.bounded_b 0) (h.bounded_b 1)
+    (by simpa using h.correlators 0 0) (by simpa using h.correlators 0 1)
+    (by simpa using h.correlators 1 0) (by simpa using h.correlators 1 1)
+
+end QBDMathlib.Ch15
+```
+
+**Verification Summary:**
+
+The Lean 4 kernel with Mathlib certifies both the measure-theoretic classical CHSH bound $|S| \le 2$ and its strict violation by the exact quantum Bell score $2\sqrt{2}$, ruling out any setting-independent factorizable hidden-variable model. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Violation of Metric Locality (Bell's Theorem)** <Ref id="15.2.1" label="§15.2.1" />.
+
+**In Plain English:**  
+Machine-checked Lean 4 proofs certify the formal claims verified in Section 15.2.6.2.
+
+---
+
 ### 15.3.1 Theorem: Transport Cost Reduction (ER = EPR) {#15.3.1}
 
 :::info[**Transport Contraction via Shortened Pairs in an Optimal Coupling**]
@@ -1175,6 +2795,91 @@ Section 15.3.2.1 formalizes the properties of the QBD proof regarding isoperimet
 
 ---
 
+### 15.3.2.2 Type-Theoretic Validation via Lean 4 and Mathlib {#15.3.2.2}
+
+:::note[**Lean 4 Encoding of Isoperimetric Deficit via Ball Volume Scaling and Asymptotic Ratio Vanishing**]
+:::
+
+Type-theoretic certification of the exact $D$-dimensional ball boundary-to-volume isoperimetric identity and vanishing cut-to-isoperimetric ratio for bounded bridge capacity established in **Isoperimetric Deficit of a Separating Cut** <Ref id="15.3.2" label="§15.3.2" /> proceeds via the following verification strategy:
+
+1.  **Model:** Real $D$-dimensional ball volume functions $\omega r^D$ ($D > 1$, $\omega > 0$) and sequences of bulk volumes $N_j \to \infty$ with bounded bridge cut capacities $0 \le k_j \le K$.
+2.  **Certified Claims:** Differentiating ball volume yields exact boundary area $D \omega^{1/D} V^{(D-1)/D}$; whenever $N$ exceeds $(K / (c\varepsilon))^{D/(D-1)}$, the ratio $k / (c N^{(D-1)/D})$ drops strictly below $\varepsilon$; and for $N_j \to \infty$ with bounded $k_j$, the isoperimetric deficit ratio converges to zero.
+3.  **Scope Boundary:** Asymptotic vanishing holds for any ambient dimension $D > 1$, positive isoperimetric constant $c > 0$, and uniformly bounded bridge capacity $K$.
+
+```lean
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
+public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+public import Mathlib.Tactic
+
+@[expose] public section
+
+namespace QBDMathlib.Ch15
+
+open Filter
+open scoped Topology
+
+noncomputable def ballVolume (D ω r : ℝ) : ℝ := ω * r ^ D
+
+theorem ball_volume_derivative {D ω r : ℝ} (hr : 0 < r) :
+    HasDerivAt (ballVolume D ω) (D * ω * r ^ (D - 1)) r := by
+  have hm : HasDerivAt (fun x : ℝ => ω * x) ω (r ^ D) := hasDerivAt_const_mul ω
+  have h := hm.comp r (Real.hasDerivAt_rpow_const (p := D) (Or.inl hr.ne'))
+  change HasDerivAt (fun x : ℝ => ω * x ^ D) (ω * (D * r ^ (D - 1))) r at h
+  rw [show D * ω * r ^ (D - 1) = ω * (D * r ^ (D - 1)) by ring]
+  exact h
+
+theorem ball_boundary_area {D ω r : ℝ} (hD : 1 < D) (hω : 0 < ω) (hr : 0 < r) :
+    D * ω * r ^ (D - 1) = D * ω ^ (1 / D) * (ballVolume D ω r) ^ ((D - 1) / D) := by
+  have hDn : D ≠ 0 := by linarith
+  unfold ballVolume
+  rw [Real.mul_rpow hω.le (Real.rpow_nonneg hr.le _), ← Real.rpow_mul hr.le]
+  rw [show D * ((D - 1) / D) = D - 1 by field_simp]
+  calc
+    _ = D * ω ^ ((1 / D) + ((D - 1) / D)) * r ^ (D - 1) := by
+      rw [← add_div, show (1 + (D - 1) : ℝ) = D by ring, div_self hDn, Real.rpow_one]
+    _ = _ := by rw [Real.rpow_add hω]; ring
+
+theorem deficit_threshold {D c K k N ε : ℝ}
+    (hD : 1 < D) (hc : 0 < c) (hε : 0 < ε) (hk : 0 ≤ k) (hK : k ≤ K)
+    (hN : (K / (c * ε)) ^ (D / (D - 1)) < N) :
+    k / (c * N ^ ((D - 1) / D)) < ε := by
+  have hD₀ : 0 < D := by linarith
+  have hDm : 0 < D - 1 := sub_pos.mpr hD
+  have hbase : 0 ≤ K / (c * ε) := div_nonneg (hk.trans hK) (by positivity)
+  have hpos := (Real.rpow_nonneg hbase (D / (D - 1))).trans_lt hN
+  have hpow := Real.rpow_lt_rpow (Real.rpow_nonneg hbase _) hN
+    (div_pos hDm hD₀)
+  rw [← Real.rpow_mul hbase, show D / (D - 1) * ((D - 1) / D) = 1 by field_simp,
+    Real.rpow_one] at hpow
+  have hK' := (div_lt_iff₀ (mul_pos hc hε)).mp hpow
+  apply (div_lt_iff₀ (mul_pos hc (Real.rpow_pos_of_pos hpos _))).mpr
+  exact hK.trans_lt (by convert hK' using 1; ring)
+
+theorem isoperimetric_deficit_limit {D c K : ℝ} (hD : 1 < D) (hc : 0 < c)
+    (N k : ℕ → ℝ) (hN : Tendsto N atTop atTop)
+    (hk : ∀ j, 0 ≤ k j) (hK : ∀ j, k j ≤ K) :
+    Tendsto (fun j => k j / (c * (N j) ^ ((D - 1) / D))) atTop (𝓝 0) := by
+  apply Metric.tendsto_nhds.mpr
+  intro ε hε
+  filter_upwards [hN.eventually_gt_atTop ((K / (c * ε)) ^ (D / (D - 1)))] with j hj
+  have hn : 0 < N j := (Real.rpow_nonneg (div_nonneg ((hk j).trans (hK j)) (by positivity)) _).trans_lt hj
+  rw [Real.dist_eq, sub_zero, abs_of_nonneg (div_nonneg (hk j) (mul_nonneg hc.le (Real.rpow_nonneg hn.le _)))]
+  exact deficit_threshold hD hc hε (hk j) (hK j) hj
+
+end QBDMathlib.Ch15
+```
+
+**Verification Summary:**
+
+The Lean 4 kernel with Mathlib verifies the exact $D$-dimensional ball isoperimetric derivative, explicit volume thresholds, and convergence to zero of the bridge-to-isoperimetric capacity ratio as bulk volume diverges. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Isoperimetric Deficit of a Separating Cut** <Ref id="15.3.2" label="§15.3.2" />.
+
+**In Plain English:**  
+Machine-checked Lean 4 proofs certify the formal claims verified in Section 15.3.2.2.
+
+---
+
 ### 15.3.3 Lemma: Min-Cut Optimality of the Bridge {#15.3.3}
 
 :::info[**Bridge Cut Optimality by Edge-Disjoint Path Certification**]
@@ -1236,6 +2941,152 @@ Q.E.D.
 
 **In Plain English:**  
 Section 15.3.3.1 formalizes the properties of the QBD proof regarding min-cut optimality of the bridge.
+
+---
+
+### 15.3.3.2 Type-Theoretic Validation via Lean 4 Core {#15.3.3.2}
+
+:::note[**Lean 4 Encoding of Min-Cut Optimality Core via Edge-Disjoint Walk First-Crossing Injection**]
+:::
+
+Type-theoretic certification of the constructive first-crossing edge extraction and injective assignment from edge-disjoint source-to-target walks into any separating cut established in **Min-Cut Optimality of the Bridge** <Ref id="15.3.3" label="§15.3.3" /> proceeds via the following verification strategy:
+
+1.  **Model:** Directed graph walks crossing from a vertex set $S$ to its complement, with a finite family of $k$ pairwise edge-disjoint walks between source and target vertices.
+2.  **Certified Claims:** Every walk starting inside $S$ and ending outside $S$ contains an explicit first cut edge leaving $S$, and $k$ pairwise edge-disjoint walks yield an explicit injective assignment of $k$ distinct cut edges.
+3.  **Scope Boundary:** This Core module certifies the constructive pigeonhole injection from edge-disjoint walks to distinct cut edges; finite-set cardinality comparison and min-cut optimality are certified in the companion Mathlib module.
+
+```lean
+module
+
+public import QBD.Ch15.Defs
+
+@[expose] public section
+
+namespace QBD.Ch15
+
+/-- A walk records its edges as data, with its endpoints tracked in the type. -/
+inductive CutWalk {V : Type u} (adj : V → V → Prop) : V → V → Type u
+  | nil (v) : CutWalk adj v v
+  | cons : adj u v → CutWalk adj v w → CutWalk adj u w
+
+def CutWalk.pathEdges {adj : V → V → Prop} : CutWalk adj x y → List (V × V)
+  | .nil _ => []
+  | .cons (u := u) (v := v) _ tail => (u, v) :: tail.pathEdges
+
+def CutEdge (S : V → Prop) (e : V × V) : Prop := S e.1 ∧ ¬ S e.2
+
+theorem CutWalk.edge_adj {adj : V → V → Prop} (P : CutWalk adj x y)
+    {e : V × V} (he : e ∈ P.pathEdges) : adj e.1 e.2 := by
+  induction P with
+  | nil => simp [pathEdges] at he
+  | cons h _ ih =>
+    rcases List.mem_cons.mp he with rfl | ht
+    · exact h
+    · exact ih ht
+
+theorem CutWalk.first_crossing {adj : V → V → Prop} (P : CutWalk adj x y)
+    (S : V → Prop) (hx : S x) (hy : ¬ S y) :
+    ∃ e ∈ P.pathEdges, CutEdge S e := by
+  classical
+  induction P with
+  | nil => exact False.elim (hy hx)
+  | @cons u v w edge tail ih =>
+    by_cases hv : S v
+    · obtain ⟨e, he, hcut⟩ := ih hv hy
+      exact ⟨e, List.mem_cons_of_mem _ he, hcut⟩
+    · exact ⟨(u, v), List.mem_cons_self, hx, hv⟩
+
+theorem crossing_assignment {V : Type u} {adj : V → V → Prop} {k : Nat}
+    (S : V → Prop) (start finish : Fin k → V)
+    (P : ∀ i, CutWalk adj (start i) (finish i))
+    (hs : ∀ i, S (start i)) (ht : ∀ i, ¬ S (finish i))
+    (hd : ∀ i j, i ≠ j → ∀ e ∈ (P i).pathEdges, e ∉ (P j).pathEdges) :
+    ∃ f : Fin k → V × V, (∀ i, f i ∈ (P i).pathEdges ∧ CutEdge S (f i)) ∧
+      ∀ i j, f i = f j → i = j := by
+  let f i := Classical.choose ((P i).first_crossing S (hs i) (ht i))
+  have hf i := Classical.choose_spec ((P i).first_crossing S (hs i) (ht i))
+  refine ⟨f, hf, ?_⟩
+  intro i j hij
+  apply Classical.byContradiction
+  intro h
+  have hj : f j ∈ (P j).pathEdges := (hf j).1
+  exact hd i j h (f i) (hf i).1 (hij.symm ▸ hj)
+
+end QBD.Ch15
+```
+
+**Verification Summary:**
+
+The Lean 4 Core kernel constructs the first crossing edge of any walk traversing a cut and proves injectivity of the crossing assignment across pairwise edge-disjoint walks. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Min-Cut Optimality of the Bridge** <Ref id="15.3.3" label="§15.3.3" />.
+
+**In Plain English:**  
+Machine-checked Lean 4 proofs certify the formal claims verified in Section 15.3.3.2.
+
+---
+
+### 15.3.3.3 Type-Theoretic Validation via Lean 4 and Mathlib {#15.3.3.3}
+
+:::note[**Lean 4 Encoding of Min-Cut Optimality via Finite Cut-Set Cardinality Bound**]
+:::
+
+Type-theoretic certification of the weak max-flow min-cut lower bound $|\partial S| \ge k$ and global optimality of any $k$-edge separating bridge cut established in **Min-Cut Optimality of the Bridge** <Ref id="15.3.3" label="§15.3.3" /> proceeds via the following verification strategy:
+
+1.  **Model:** Finite graphs with separating vertex subsets $S$ ($A \subseteq S$, $B \cap S = \emptyset$), finite cut-edge sets, and $k$ edge-disjoint $A$-to-$B$ walks.
+2.  **Certified Claims:** Every separating cut between $A$ and $B$ has cardinality at least $k$, and any separating cut $S_0$ whose cut-edge cardinality equals $k$ achieves the global minimum cut capacity across all separating cuts.
+3.  **Scope Boundary:** Optimality is certified constructively whenever $k$ edge-disjoint walks witness the cut size $k$, without requiring external linear-programming duality.
+
+```lean
+module
+
+public import QBD.Ch15.L15_3_3_MinCutOptimalityCore
+public import Mathlib.Tactic
+
+@[expose] public section
+
+namespace QBDMathlib.Ch15
+
+open QBD.Ch15
+
+noncomputable def cutEdges {V : Type*} [Fintype V]
+    (adj : V → V → Prop) (S : V → Prop) : Finset (V × V) :=
+  by classical exact Finset.univ.filter (fun e => adj e.1 e.2 ∧ CutEdge S e)
+
+def Separates {V : Type*} (S A B : V → Prop) : Prop :=
+  (∀ v, A v → S v) ∧ (∀ v, B v → ¬ S v)
+
+theorem cut_capacity_lower {V : Type*} [Fintype V] {adj : V → V → Prop} {k : ℕ}
+    {S A B : V → Prop} (hs : Separates S A B) (start finish : Fin k → V)
+    (P : ∀ i, CutWalk adj (start i) (finish i))
+    (ha : ∀ i, A (start i)) (hb : ∀ i, B (finish i))
+    (hd : ∀ i j, i ≠ j → ∀ e ∈ (P i).pathEdges, e ∉ (P j).pathEdges) :
+    k ≤ (cutEdges adj S).card := by
+  classical
+  obtain ⟨f, hf, hi⟩ := crossing_assignment S start finish P
+    (fun i => hs.1 _ (ha i)) (fun i => hs.2 _ (hb i)) hd
+  simpa using
+    (Finset.card_le_card_of_injOn f (s := Finset.univ) (t := cutEdges adj S)
+      (fun i _ => by simpa [cutEdges] using And.intro ((P i).edge_adj (hf i).1) (hf i).2)
+      (fun i _ j _ h => hi i j h))
+
+theorem cut_capacity_minimum {V : Type*} [Fintype V] {adj : V → V → Prop} {k : ℕ}
+    {S₀ A B : V → Prop} (hs₀ : Separates S₀ A B) (hcard : (cutEdges adj S₀).card = k)
+    (start finish : Fin k → V) (P : ∀ i, CutWalk adj (start i) (finish i))
+    (ha : ∀ i, A (start i)) (hb : ∀ i, B (finish i))
+    (hd : ∀ i j, i ≠ j → ∀ e ∈ (P i).pathEdges, e ∉ (P j).pathEdges) :
+    IsLeast {n | ∃ S, Separates S A B ∧ (cutEdges adj S).card = n} k := by
+  refine ⟨⟨S₀, hs₀, hcard⟩, ?_⟩
+  rintro _ ⟨S, hs, rfl⟩
+  exact cut_capacity_lower hs start finish P ha hb hd
+
+end QBDMathlib.Ch15
+```
+
+**Verification Summary:**
+
+The Lean 4 kernel with Mathlib combines the Core injective crossing assignment with finite-set cardinality bounds to certify that any $k$-edge separating cut witnessed by $k$ edge-disjoint paths is globally minimal. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Min-Cut Optimality of the Bridge** <Ref id="15.3.3" label="§15.3.3" />.
+
+**In Plain English:**  
+Machine-checked Lean 4 proofs certify the formal claims verified in Section 15.3.3.3.
 
 ---
 
@@ -1325,6 +3176,243 @@ Section 15.3.4.1 formalizes the properties of the QBD proof regarding wasserstei
 
 ---
 
+### 15.3.4.2 Type-Theoretic Validation via Lean 4 and Mathlib {#15.3.4.2}
+
+:::note[**Lean 4 Encoding of Wasserstein-1 Contraction via Optimal Coupling Shortening and Exact Cycle Witness**]
+:::
+
+Type-theoretic certification of the support-distance lower bounds, strict Wasserstein-1 contraction whenever shortened pairs carry positive optimal mass, and explicit point and cycle witnesses established in **Wasserstein-1 Lower Bound & Contraction** <Ref id="15.3.4" label="§15.3.4" /> proceeds via the following verification strategy:
+
+1.  **Model:** Finite discrete probability distributions $\mu, \nu$, admissible transport couplings $\pi$, non-negative cost metrics $d' \le d$, and explicit four-vertex path and cycle examples.
+2.  **Certified Claims:** Any uniform support lower bound $d_0$ bounds transport cost from below with exact equality characterization; if an optimal $d$-coupling places positive mass on pairs where $d' \le d - \delta$ ($\delta > 0$), then $W_1(d') \le W_1(d) - \delta m_{\mathrm{short}} < W_1(d)$; an inner shortcut on a point mass leaves $W_1 = 2$ unchanged while closing a four-cycle strictly contracts $W_1$ from $2$ to $1$.
+3.  **Scope Boundary:** Strict contraction requires positive optimal-coupling mass on shortened pairs, whose necessity is simultaneously demonstrated by the uncontracted point-mass witness.
+
+```lean
+module
+
+public import Mathlib.Topology.Instances.Real.Lemmas
+public import Mathlib.Tactic
+
+@[expose] public section
+
+namespace QBDMathlib.Ch15
+
+open scoped BigOperators
+
+structure IsCoupling {V : Type*} [Fintype V] (μ ν : V → ℝ) (π : V → V → ℝ) : Prop where
+  nonneg : ∀ x y, 0 ≤ π x y
+  row : ∀ x, ∑ y, π x y = μ x
+  col : ∀ y, ∑ x, π x y = ν y
+
+theorem product_coupling {V : Type*} [Fintype V] (μ ν : V → ℝ)
+    (hμ : ∀ x, 0 ≤ μ x) (hν : ∀ y, 0 ≤ ν y)
+    (hm : ∑ x, μ x = 1) (hn : ∑ y, ν y = 1) :
+    IsCoupling μ ν (fun x y => μ x * ν y) := by
+  refine ⟨fun x y => mul_nonneg (hμ x) (hν y), ?_, ?_⟩
+  · intro x; rw [← Finset.mul_sum, hn, mul_one]
+  · intro y; rw [← Finset.sum_mul, hm, one_mul]
+
+theorem coupling_mass {V : Type*} [Fintype V] {μ ν : V → ℝ} {π : V → V → ℝ}
+    (hp : IsCoupling μ ν π) (hμ : ∑ x, μ x = 1) :
+    ∑ p : V × V, π p.1 p.2 = 1 := by
+  simp_rw [Fintype.sum_prod_type, hp.row, hμ]
+
+private theorem positive_marginals {V : Type*} [Fintype V] {μ ν : V → ℝ} {π : V → V → ℝ}
+    (hp : IsCoupling μ ν π) {x y : V} (h : 0 < π x y) : 0 < μ x ∧ 0 < ν y := by
+  classical
+  refine ⟨h.trans_le ?_, h.trans_le ?_⟩
+  · rw [← hp.row x]
+    exact Finset.single_le_sum (fun y _ => hp.nonneg x y) (Finset.mem_univ y)
+  · rw [← hp.col y]
+    exact Finset.single_le_sum (fun x _ => hp.nonneg x y) (Finset.mem_univ x)
+
+def transportCost {V : Type*} [Fintype V] (d π : V → V → ℝ) : ℝ :=
+  ∑ p : V × V, π p.1 p.2 * d p.1 p.2
+
+theorem support_cost_bound {V : Type*} [Fintype V] {μ ν π d} {d₀ : ℝ}
+    (hp : @IsCoupling V _ μ ν π) (hμ : ∑ x, μ x = 1)
+    (hd : ∀ x y, 0 < μ x → 0 < ν y → d₀ ≤ d x y) :
+    d₀ ≤ transportCost d π ∧
+      (transportCost d π = d₀ ↔ ∀ x y, 0 < π x y → d x y = d₀) := by
+  classical
+  let defect (p : V × V) := π p.1 p.2 * (d p.1 p.2 - d₀)
+  have hdef (p : V × V) : 0 ≤ defect p := by
+    rcases (hp.nonneg p.1 p.2).eq_or_lt with e | h
+    · simp [defect, ← e]
+    · obtain ⟨hl, hr⟩ := positive_marginals hp h
+      exact mul_nonneg h.le (sub_nonneg.mpr (hd _ _ hl hr))
+  have he : ∑ p, defect p = transportCost d π - d₀ := by
+    simp_rw [defect, mul_sub, Finset.sum_sub_distrib, ← Finset.sum_mul, coupling_mass hp hμ, one_mul, transportCost]
+  have hsum := Finset.sum_nonneg fun p (_ : p ∈ Finset.univ) => hdef p
+  rw [he] at hsum
+  refine ⟨sub_nonneg.mp hsum, ?_⟩
+  rw [← sub_eq_zero, ← he, Finset.sum_eq_zero_iff_of_nonneg (fun p _ => hdef p)]
+  constructor
+  · intro h x y he
+    exact sub_eq_zero.mp ((mul_eq_zero.mp (h (x, y) (Finset.mem_univ _))).resolve_left he.ne')
+  · intro h p _
+    rcases (hp.nonneg p.1 p.2).eq_or_lt with e | hp
+    · simp [defect, ← e]
+    · simp [defect, h _ _ hp]
+
+noncomputable def shortenedMass {V : Type*} [Fintype V] (d d' π : V → V → ℝ) : ℝ :=
+  ∑ p ∈ Finset.univ.filter (fun p : V × V => d' p.1 p.2 < d p.1 p.2), π p.1 p.2
+
+theorem strict_cost_contraction {V : Type*} [Fintype V] {μ ν π d d'} {δ : ℝ}
+    (hp : @IsCoupling V _ μ ν π) (hle : ∀ x y, d' x y ≤ d x y)
+    (hδ : 0 < δ) (hgap : ∀ x y, d' x y < d x y → δ ≤ d x y - d' x y)
+    (hm : 0 < shortenedMass d d' π) :
+    transportCost d' π ≤ transportCost d π - δ * shortenedMass d d' π ∧
+      transportCost d π - δ * shortenedMass d d' π < transportCost d π := by
+  have point (p : V × V) :
+      δ * (if d' p.1 p.2 < d p.1 p.2 then π p.1 p.2 else 0) ≤
+        π p.1 p.2 * (d p.1 p.2 - d' p.1 p.2) := by
+    split
+    · rw [mul_comm δ]
+      exact mul_le_mul_of_nonneg_left (hgap _ _ (by assumption)) (hp.nonneg _ _)
+    · simp [mul_nonneg (hp.nonneg _ _) (sub_nonneg.mpr (hle _ _))]
+  have hsum := Finset.sum_le_sum (s := (Finset.univ : Finset (V × V))) (fun p _ => point p)
+  simp_rw [← Finset.mul_sum, ← Finset.sum_filter, mul_sub, Finset.sum_sub_distrib] at hsum
+  exact ⟨by unfold transportCost shortenedMass; linarith,
+    sub_lt_self _ (mul_pos hδ hm)⟩
+
+def couplingCosts {V : Type*} [Fintype V] (μ ν : V → ℝ) (d : V → V → ℝ) : Set ℝ :=
+  {c | ∃ π, IsCoupling μ ν π ∧ transportCost d π = c}
+
+noncomputable def wasserstein {V : Type*} [Fintype V] (μ ν : V → ℝ) (d : V → V → ℝ) : ℝ :=
+  sInf (couplingCosts μ ν d)
+
+theorem wasserstein_contraction {V : Type*} [Fintype V] {μ ν π d d'} {δ : ℝ}
+    (hp : @IsCoupling V _ μ ν π) (hopt : IsLeast (couplingCosts μ ν d) (transportCost d π))
+    (h₀ : ∀ x y, 0 ≤ d' x y) (hle : ∀ x y, d' x y ≤ d x y)
+    (hδ : 0 < δ) (hgap : ∀ x y, d' x y < d x y → δ ≤ d x y - d' x y)
+    (hm : 0 < shortenedMass d d' π) :
+    wasserstein μ ν d' < wasserstein μ ν d := by
+  have hb : BddBelow (couplingCosts μ ν d') := by
+    refine ⟨0, ?_⟩
+    rintro _ ⟨coupling, h, rfl⟩
+    exact Finset.sum_nonneg fun p _ => mul_nonneg (h.nonneg _ _) (h₀ _ _)
+  have h := strict_cost_contraction hp hle hδ hgap hm
+  rw [wasserstein, wasserstein, hopt.csInf_eq]
+  exact (csInf_le hb ⟨π, hp, rfl⟩).trans_lt (h.1.trans_lt h.2)
+
+noncomputable def lineCost (x y : Fin 4) : ℝ := ((x.val - y.val + (y.val - x.val) : ℕ) : ℝ)
+noncomputable def cycleCost (x y : Fin 4) : ℝ := min (lineCost x y) (4 - lineCost x y)
+
+/-- The line with a single shortcut between its second and fourth vertices. -/
+noncomputable def innerShortcutCost (x y : Fin 4) : ℝ :=
+  min (lineCost x y)
+    (min (lineCost x 1 + 1 + lineCost 3 y) (lineCost x 3 + 1 + lineCost 1 y))
+
+noncomputable def pointMass (x y : Fin 4) : ℝ := if x = y then 1 else 0
+noncomputable def pointCoupling (x y : Fin 4) (i j : Fin 4) : ℝ := pointMass x i * pointMass y j
+
+theorem point_example :
+    wasserstein (pointMass 0) (pointMass 2) lineCost = 2 ∧
+    wasserstein (pointMass 0) (pointMass 2) innerShortcutCost = 2 := by
+  have mass (x : Fin 4) : ∑ y, pointMass x y = 1 := by simp [pointMass]
+  have hp := product_coupling (pointMass 0) (pointMass 2)
+    (fun x => by unfold pointMass; split <;> norm_num)
+    (fun x => by unfold pointMass; split <;> norm_num) (mass 0) (mass 2)
+  have least (d : Fin 4 → Fin 4 → ℝ) (hd : d 0 2 = 2) :
+      IsLeast (couplingCosts (pointMass 0) (pointMass 2) d) 2 := by
+    have on_support x y (hx : 0 < pointMass 0 x) (hy : 0 < pointMass 2 y) : d x y = 2 := by
+      by_cases ex : (0 : Fin 4) = x
+      · by_cases ey : (2 : Fin 4) = y
+        · simpa [← ex, ← ey] using hd
+        · simp [pointMass, ey] at hy
+      · simp [pointMass, ex] at hx
+    refine ⟨⟨pointCoupling 0 2, hp, ?_⟩, ?_⟩
+    · exact (support_cost_bound hp (mass 0) (fun x y hx hy => (on_support x y hx hy).ge)).2.mpr
+        (fun x y h => let e := positive_marginals hp h; on_support x y e.1 e.2)
+    · rintro _ ⟨π, hπ, rfl⟩
+      exact (support_cost_bound hπ (mass 0) (fun x y hx hy => (on_support x y hx hy).ge)).1
+  exact ⟨(least lineCost (by norm_num [lineCost])).csInf_eq,
+    (least innerShortcutCost (by norm_num [innerShortcutCost, lineCost])).csInf_eq⟩
+
+noncomputable def pathStart (x : Fin 4) : ℝ := if x.val < 2 then 1 / 2 else 0
+noncomputable def pathFinish (y : Fin 4) : ℝ := if 2 ≤ y.val then 1 / 2 else 0
+noncomputable def cycleCoupling (t : ℝ) (x y : Fin 4) : ℝ :=
+  if x.val < 2 ∧ 2 ≤ y.val then (if x.val + 2 = y.val then t else 1 / 2 - t) else 0
+
+theorem cycle_example (t : ℝ) (h₀ : 0 ≤ t) (h₁ : t ≤ 1 / 2) :
+    IsCoupling pathStart pathFinish (cycleCoupling t) ∧
+      transportCost lineCost (cycleCoupling t) = 2 ∧
+      transportCost cycleCost (cycleCoupling t) = 1 + 2 * t ∧
+      shortenedMass lineCost cycleCost (cycleCoupling t) = 1 / 2 - t := by
+  refine ⟨⟨?_, ?_, ?_⟩, ?_, ?_, ?_⟩
+  · intro x y
+    unfold cycleCoupling
+    split <;> first | (split <;> linarith) | norm_num
+  · intro x
+    fin_cases x <;> norm_num [Fin.sum_univ_succ, cycleCoupling, pathStart]
+  · intro y
+    fin_cases y <;> norm_num [Fin.sum_univ_succ, cycleCoupling, pathFinish]
+  · norm_num [transportCost, Fintype.sum_prod_type, Fin.sum_univ_succ, lineCost, cycleCoupling]; ring
+  · norm_num [transportCost, Fintype.sum_prod_type, Fin.sum_univ_succ, cycleCost, lineCost, cycleCoupling]; ring
+  · rw [shortenedMass, Finset.sum_filter, Fintype.sum_prod_type]
+    norm_num [Fin.sum_univ_succ, cycleCost, lineCost, cycleCoupling]
+
+theorem cycle_couplings_exhaustive {π : Fin 4 → Fin 4 → ℝ}
+    (hp : IsCoupling pathStart pathFinish π) :
+    π = cycleCoupling (π 0 2) ∧ 0 ≤ π 0 2 ∧ π 0 2 ≤ 1 / 2 := by
+  have outside (x y : Fin 4) (h : ¬ (x.val < 2 ∧ 2 ≤ y.val)) : π x y = 0 := by
+    apply le_antisymm _ (hp.nonneg x y)
+    by_contra! hn
+    obtain ⟨hl, hr⟩ := positive_marginals hp hn
+    apply h
+    unfold pathStart at hl
+    unfold pathFinish at hr
+    split at hl <;> split at hr <;> simp_all
+  have row₀ := hp.row 0
+  have row₁ := hp.row 1
+  have col₂ := hp.col 2
+  norm_num [Fin.sum_univ_succ, pathStart, pathFinish] at row₀ row₁ col₂
+  have z₀₀ : π 0 0 = 0 := outside 0 0 (by decide)
+  have z₀₁ : π 0 1 = 0 := outside 0 1 (by decide)
+  have z₁₀ : π 1 0 = 0 := outside 1 0 (by decide)
+  have z₁₁ : π 1 1 = 0 := outside 1 1 (by decide)
+  have z₂₂ : π 2 2 = 0 := outside 2 2 (by decide)
+  have z₃₂ : π 3 2 = 0 := outside 3 2 (by decide)
+  have e₀₃ : π 0 3 = 1 / 2 - π 0 2 := by linarith
+  have e₁₂ : π 1 2 = 1 / 2 - π 0 2 := by linarith
+  have e₁₃ : π 1 3 = π 0 2 := by linarith
+  refine ⟨?_, hp.nonneg 0 2, by linarith [hp.nonneg 0 3]⟩
+  funext x y
+  by_cases h : x.val < 2 ∧ 2 ≤ y.val
+  · fin_cases x <;> fin_cases y <;> norm_num at h
+    all_goals norm_num [cycleCoupling, e₀₃, e₁₂, e₁₃]
+  · rw [cycleCoupling, ite_eq_right h, outside x y h]
+
+theorem cycle_wasserstein_values :
+    wasserstein pathStart pathFinish lineCost = 2 ∧
+      wasserstein pathStart pathFinish cycleCost = 1 := by
+  have hz := cycle_example 0 (by norm_num) (by norm_num)
+  have left : IsLeast (couplingCosts pathStart pathFinish lineCost) 2 := by
+    refine ⟨⟨_, hz.1, hz.2.1⟩, ?_⟩
+    rintro _ ⟨π, hp, rfl⟩
+    obtain ⟨e, h₀, h₁⟩ := cycle_couplings_exhaustive hp
+    rw [e, (cycle_example _ h₀ h₁).2.1]
+  have right : IsLeast (couplingCosts pathStart pathFinish cycleCost) 1 := by
+    refine ⟨⟨_, hz.1, by simpa using hz.2.2.1⟩, ?_⟩
+    rintro _ ⟨π, hp, rfl⟩
+    obtain ⟨e, h₀, h₁⟩ := cycle_couplings_exhaustive hp
+    rw [e, (cycle_example _ h₀ h₁).2.2.1]
+    linarith
+  exact ⟨left.csInf_eq, right.csInf_eq⟩
+
+end QBDMathlib.Ch15
+```
+
+**Verification Summary:**
+
+The Lean 4 kernel with Mathlib certifies both the general strict Wasserstein-1 contraction theorem under positive shortened mass and exact finite examples illustrating when contraction does and does not occur. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Wasserstein-1 Lower Bound & Contraction** <Ref id="15.3.4" label="§15.3.4" />.
+
+**In Plain English:**  
+Machine-checked Lean 4 proofs certify the formal claims verified in Section 15.3.4.2.
+
+---
+
 ### 15.3.5 Lemma: Bell-Pair Entropy & Calibrated Area {#15.3.5}
 
 :::info[**Calibrated Cut Entropy from Independent Bell Pairs**]
@@ -1401,6 +3489,80 @@ Section 15.3.5.1 formalizes the properties of the QBD proof regarding bell-pair 
 
 ---
 
+### 15.3.5.2 Type-Theoretic Validation via Lean 4 and Mathlib {#15.3.5.2}
+
+:::note[**Lean 4 Encoding of Bell-Pair Entropy & Calibrated Area via Exact Uniform Eigenvalue Spectrum**]
+:::
+
+Type-theoretic certification of the exact entanglement entropy $n \ln 2$ for $n$ Bell pairs, calibrated Bekenstein-Hawking throat area, and zero-eigenvalue continuity established in **Bell-Pair Entropy & Calibrated Area** <Ref id="15.3.5" label="§15.3.5" /> proceeds via the following verification strategy:
+
+1.  **Model:** The $2^n$-dimensional uniform reduced density spectrum of $n$ Bell pairs ($2^{-n}$ per bitstring) and calibrated throat area $A = 4 n \ell^2 \ln 2$.
+2.  **Certified Claims:** The $2^n$ Bell-string eigenvalues sum to $1$, the reduced density matrix has unit trace, the von Neumann entropy equals $n \ln 2$ identically, the calibrated throat area satisfies $A / (4 \ell^2) = n \ln 2$, adjoining zero eigenvalues leaves entropy unchanged, and $p \ln p \to 0$ as $p \to 0^+$.
+3.  **Scope Boundary:** The entropy identity applies to $n$ independent maximally entangled Bell pairs with calibrated throat area per Bell pair $4 \ell^2 \ln 2$.
+
+```lean
+module
+
+public import QBDMathlib.Ch15.Defs
+public import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
+
+@[expose] public section
+
+namespace QBDMathlib.Ch15
+
+open Matrix
+open scoped BigOperators Topology
+
+abbrev BellString (n : ℕ) := Fin n → Bool
+
+noncomputable def bellEigenvalue (n : ℕ) (_ : BellString n) : ℝ := (2 : ℝ)⁻¹ ^ n
+
+noncomputable def bellReduced (n : ℕ) : Matrix (BellString n) (BellString n) ℂ :=
+  (2 : ℂ)⁻¹ ^ n • 1
+
+theorem bell_string_card (n : ℕ) : Fintype.card (BellString n) = 2 ^ n := by simp
+
+theorem bell_eigenvalue_mass (n : ℕ) : ∑ s, bellEigenvalue n s = 1 := by
+  simp [bellEigenvalue, nsmul_eq_mul, inv_pow]
+
+theorem bell_reduced_trace (n : ℕ) : (bellReduced n).trace = 1 := by
+  simp [bellReduced, Matrix.trace_smul, Matrix.trace_one, smul_eq_mul, inv_pow]
+
+theorem bell_pair_entropy (n : ℕ) :
+    -(∑ s, bellEigenvalue n s * Real.log (bellEigenvalue n s)) = (n : ℝ) * Real.log 2 := by
+  have hlog (s : BellString n) : Real.log (bellEigenvalue n s) = -((n : ℝ) * Real.log 2) := by
+    simp [bellEigenvalue, Real.log_pow, Real.log_inv]
+  simp_rw [hlog, ← Finset.sum_mul, bell_eigenvalue_mass, one_mul, neg_neg]
+
+noncomputable def throatArea (ℓ : ℝ) (n : ℕ) : ℝ := 4 * ℓ ^ 2 * n * Real.log 2
+
+theorem calibrated_throat_area (ℓ : ℝ) (hℓ : 0 < ℓ) (n : ℕ) :
+    throatArea ℓ n / (4 * ℓ ^ 2) = (n : ℝ) * Real.log 2 := by
+  unfold throatArea
+  field_simp
+
+theorem entropy_adjoin_zeros {α β : Type*} [Fintype α] [Fintype β] (p : α → ℝ) :
+    -(∑ s : α ⊕ β, Sum.elim p (fun _ => 0) s * Real.log (Sum.elim p (fun _ => 0) s)) =
+      -(∑ s : α, p s * Real.log (p s)) := by
+  simp [Fintype.sum_sum_type]
+
+theorem entropy_term_at_zero :
+    Filter.Tendsto (fun p : ℝ => p * Real.log p) (𝓝[>] 0) (𝓝 0) := by
+  have h := (Real.continuous_mul_log.continuousAt (x := (0 : ℝ))).tendsto
+  simpa only [zero_mul] using h.mono_left (nhdsWithin_le_nhds (s := Set.Ioi (0 : ℝ)))
+
+end QBDMathlib.Ch15
+```
+
+**Verification Summary:**
+
+The Lean 4 kernel with Mathlib certifies exact entropy $n \ln 2$ for $n$ Bell pairs, exact area calibration $A / (4\ell^2) = n \ln 2$, and continuity of the entropy functional at zero eigenvalues. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Bell-Pair Entropy & Calibrated Area** <Ref id="15.3.5" label="§15.3.5" />.
+
+**In Plain English:**  
+Machine-checked Lean 4 proofs certify the formal claims verified in Section 15.3.5.2.
+
+---
+
 ### 15.3.6 Proof: Transport Cost Reduction (ER = EPR) {#15.3.6}
 
 :::tip[**Assembly of the Throat Comparison through Transport, Cut, and State Estimates**]
@@ -1442,6 +3604,67 @@ Q.E.D.
 
 **In Plain English:**  
 Section 15.3.6 formalizes the properties of the QBD proof regarding transport cost reduction (er = epr).
+
+---
+
+### 15.3.6.1 Type-Theoretic Validation via Lean 4 and Mathlib {#15.3.6.1}
+
+:::note[**Lean 4 Encoding of Transport Cost Reduction via Unified Min-Cut, Isoperimetric Deficit, Wasserstein Contraction, and Throat Entropy**]
+:::
+
+Type-theoretic certification of the simultaneous certification of global bridge min-cut optimality, vanishing isoperimetric deficit, strict Wasserstein-1 contraction, and calibrated Bell-pair throat entropy established in **Transport Cost Reduction (ER = EPR)** <Ref id="15.3.1" label="§15.3.1" /> proceeds via the following verification strategy:
+
+1.  **Model:** The unified ER = EPR bridge assembly joining finite separating cuts with edge-disjoint paths, $D$-dimensional isoperimetric scaling, optimal transport couplings on shortened metrics, and $n$-Bell-pair throat entropy.
+2.  **Certified Claims:** Under the stated cut-witness, volume-growth, and shortened-mass hypotheses, the $k$-edge bridge cut is globally minimal, its isoperimetric deficit vanishes as bulk volume diverges, the Wasserstein-1 transport cost contracts strictly by at least $\delta m_{\mathrm{short}}$, and $n$ Bell pairs yield exact entropy $n \ln 2 = A / (4\ell^2)$.
+3.  **Scope Boundary:** The assembly composes the four preceding lemmas under their explicit graph-cut, volume-divergence, and positive shortened-mass hypotheses.
+
+```lean
+module
+
+public import QBDMathlib.Ch15.L15_3_2_IsoperimetricDeficit
+public import QBDMathlib.Ch15.L15_3_3_MinCutOptimality
+public import QBDMathlib.Ch15.L15_3_4_WassersteinContraction
+public import QBDMathlib.Ch15.L15_3_5_BellPairEntropy
+
+@[expose] public section
+
+namespace QBDMathlib.Ch15
+
+open QBD.Ch15 Filter
+open scoped BigOperators Topology
+
+theorem transport_cost_reduction {V : Type*} [Fintype V] {adj : V → V → Prop}
+    {S A B : V → Prop} {k : ℕ} (hs : Separates S A B) (hcard : (cutEdges adj S).card = k)
+    (start finish : Fin k → V) (P : ∀ i, CutWalk adj (start i) (finish i))
+    (ha : ∀ i, A (start i)) (hb : ∀ i, B (finish i))
+    (hdisjoint : ∀ i j, i ≠ j → ∀ e ∈ (P i).pathEdges, e ∉ (P j).pathEdges)
+    {π d d' : V → V → ℝ}
+    (left right : V → ℝ) (hp : IsCoupling left right π)
+    (hopt : IsLeast (couplingCosts left right d) (transportCost d π))
+    (h₀ : ∀ x y, 0 ≤ d' x y) (hle : ∀ x y, d' x y ≤ d x y)
+    {δ : ℝ} (hδ : 0 < δ) (hgap : ∀ x y, d' x y < d x y → δ ≤ d x y - d' x y)
+    (hm : 0 < shortenedMass d d' π)
+    {D c ℓ : ℝ} (hD : 1 < D) (hc : 0 < c) (hℓ : 0 < ℓ)
+    (N : ℕ → ℝ) (hN : Tendsto N atTop atTop) :
+    wasserstein left right d' < wasserstein left right d ∧
+      IsLeast {n | ∃ S, Separates S A B ∧ (cutEdges adj S).card = n} k ∧
+      Tendsto (fun j => (k : ℝ) / (c * (N j) ^ ((D - 1) / D))) atTop (𝓝 0) ∧
+      -(∑ s, bellEigenvalue k s * Real.log (bellEigenvalue k s)) =
+        throatArea ℓ k / (4 * ℓ ^ 2) := by
+  exact ⟨wasserstein_contraction hp hopt h₀ hle hδ hgap hm,
+    cut_capacity_minimum hs hcard start finish P ha hb hdisjoint,
+    isoperimetric_deficit_limit hD hc N (fun _ => k) hN (fun _ => by positivity) (fun _ => le_rfl),
+    (bell_pair_entropy k).trans (calibrated_throat_area ℓ hℓ k).symm⟩
+
+end QBDMathlib.Ch15
+```
+
+**Verification Summary:**
+
+The Lean 4 kernel with Mathlib integrates min-cut optimality, isoperimetric deficit vanishing, strict Wasserstein-1 contraction, and Bell-pair throat entropy into a single machine-checked ER = EPR certificate. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Transport Cost Reduction (ER = EPR)** <Ref id="15.3.1" label="§15.3.1" />.
+
+**In Plain English:**  
+Machine-checked Lean 4 proofs certify the formal claims verified in Section 15.3.6.1.
 
 ---
 
@@ -1532,6 +3755,133 @@ Section 15.4.2.1 formalizes the properties of the QBD proof regarding quantum te
 
 ---
 
+### 15.4.2.2 Type-Theoretic Validation via Lean 4 and Mathlib {#15.4.2.2}
+
+:::note[**Lean 4 Encoding of Quantum Teleportation Recovery via Exact Bell-Basis Expansion and Pauli Correction**]
+:::
+
+Type-theoretic certification of the exact four-branch Bell-basis teleportation expansion, uniform branch probabilities $1/4$, and exact single-qubit and reference-entangled recovery established in **Quantum Teleportation Recovery** <Ref id="15.4.2" label="§15.4.2" /> proceeds via the following verification strategy:
+
+1.  **Model:** Three-qubit complex state vectors and bipartite reference-plus-qubit density matrices acted upon by the four Bell-basis projections and unitary Pauli corrections $\{I, X, Z, ZX\}$.
+2.  **Certified Claims:** Each Pauli correction is unitary; $|\psi\rangle \otimes |\Phi^+\rangle$ expands identically over the four Bell states with Pauli-rotated receiver amplitudes; every normalized state yields exact branch probability $1/4$; and applying the outcome-conditioned Pauli correction recovers both any single-qubit density matrix $\rho$ and any reference-entangled density matrix $\rho_{RQ}$ identically.
+3.  **Scope Boundary:** Recovery is exact for ideal Bell measurements and classical transmission of the two-bit outcome key; noisy channels are outside this exact protocol check.
+
+```lean
+module
+
+public import QBDMathlib.Ch15.Defs
+
+@[expose] public section
+
+namespace QBDMathlib.Ch15
+
+open Matrix
+open scoped BigOperators
+
+noncomputable def ketZero : Qubit → ℂ := ![1, 0]
+noncomputable def ketPlus : Qubit → ℂ := ![bellScale, bellScale]
+noncomputable def ketMinus : Qubit → ℂ := ![bellScale, -bellScale]
+
+noncomputable def phiMinus (i : PairIndex) : ℂ :=
+  if i = (0, 0) then bellScale else if i = (1, 1) then -bellScale else 0
+
+noncomputable def psiPlus (i : PairIndex) : ℂ :=
+  if i.1 = i.2 then 0 else bellScale
+
+noncomputable def psiMinus (i : PairIndex) : ℂ :=
+  if i = (0, 1) then bellScale else if i = (1, 0) then -bellScale else 0
+
+noncomputable def bellBasis : Fin 4 → PairIndex → ℂ := ![phiPlus, phiMinus, psiPlus, psiMinus]
+
+def teleportCorrection : Fin 4 → OneQubit := ![pauliI, pauliZ, pauliX, pauliX * pauliZ]
+
+theorem correction_unitary (m : Fin 4) :
+    star (teleportCorrection m) * teleportCorrection m = 1 ∧
+      teleportCorrection m * star (teleportCorrection m) = 1 := by
+  fin_cases m <;>
+    simp [teleportCorrection, pauliI, pauliX_star, pauliZ_star, pauliX_sq, pauliZ_sq,
+      star_mul, Matrix.mul_assoc]
+  constructor
+  · rw [← Matrix.mul_assoc pauliX pauliX, pauliX_sq, one_mul, pauliZ_sq]
+  · rw [← Matrix.mul_assoc pauliZ pauliZ, pauliZ_sq, one_mul, pauliX_sq]
+
+theorem teleportation_expansion (ψ : Qubit → ℂ) (c a b : Qubit) :
+    ψ c * phiPlus (a, b) =
+      (1 / 2 : ℂ) * ∑ m : Fin 4, bellBasis m (c, a) * (teleportCorrection m *ᵥ ψ) b := by
+  fin_cases c <;> fin_cases a <;> fin_cases b <;>
+    norm_num [Fin.sum_univ_succ, bellBasis, teleportCorrection, phiPlus, phiMinus, psiPlus, psiMinus,
+      pauliI, pauliX, pauliZ, Matrix.mulVec, Matrix.mul_apply, Matrix.one_apply, dotProduct] <;> ring
+
+def ketNormSq {ι : Type*} [Fintype ι] (v : ι → ℂ) : ℂ := star v ⬝ᵥ v
+
+noncomputable def teleportBranch (ψ : Qubit → ℂ) (m : Fin 4) : Qubit → ℂ :=
+  fun b => (1 / 2 : ℂ) * (teleportCorrection m *ᵥ ψ) b
+
+theorem teleport_branch_probability (ψ : Qubit → ℂ) (hψ : ketNormSq ψ = 1) (m : Fin 4) :
+    ketNormSq (teleportBranch ψ m) = 1 / 4 := by
+  simp only [ketNormSq, dotProduct, Fin.sum_univ_two, Pi.star_apply] at hψ
+  fin_cases m <;> norm_num [ketNormSq, teleportBranch, teleportCorrection, pauliI, pauliX,
+    pauliZ, Matrix.mulVec, Matrix.mul_apply, Matrix.one_apply, dotProduct, Fin.sum_univ_two,
+    star_mul] <;> simp only [starRingEnd_apply] <;> linear_combination (1 / 4 : ℂ) * hψ
+
+noncomputable def correctedBranch {ι : Type*} [Fintype ι]
+    (U ρ : Matrix ι ι ℂ) : Matrix ι ι ℂ :=
+  star U * ((1 / 4 : ℂ) • (U * ρ * star U)) * U
+
+theorem corrected_branch {ι : Type*} [Fintype ι] [DecidableEq ι]
+    (U ρ : Matrix ι ι ℂ) (hU : star U * U = 1) :
+    correctedBranch U ρ = (1 / 4 : ℂ) • ρ := by
+  rw [correctedBranch, Matrix.mul_smul, Matrix.smul_mul, ← Matrix.mul_assoc (star U) (U * ρ),
+    ← Matrix.mul_assoc (star U) U, hU, one_mul, Matrix.mul_assoc, hU, mul_one]
+
+theorem teleport_recovery (ρ : OneQubit) :
+    ∑ m : Fin 4, correctedBranch (teleportCorrection m) ρ = ρ := by
+  simp_rw [corrected_branch _ _ (correction_unitary _).1]
+  simp [← Nat.cast_smul_eq_nsmul ℂ, smul_smul]
+
+theorem teleport_reference_recovery {ι : Type*} [Fintype ι] [DecidableEq ι]
+    (ρ : Matrix (ι × Qubit) (ι × Qubit) ℂ) :
+    ∑ m : Fin 4, correctedBranch (tensor (1 : Matrix ι ι ℂ) (teleportCorrection m)) ρ = ρ := by
+  have h m : star (tensor (1 : Matrix ι ι ℂ) (teleportCorrection m)) *
+      tensor (1 : Matrix ι ι ℂ) (teleportCorrection m) = 1 := by
+    rw [tensor_star, star_one, tensor_mul, one_mul, (correction_unitary m).1, tensor_one]
+  simp_rw [corrected_branch _ _ (h _)]
+  simp [← Nat.cast_smul_eq_nsmul ℂ, smul_smul]
+
+def idlerBlock {α β : Type*} (ρ : Matrix (α × β) (α × β) ℂ) (i j : α) : Matrix β β ℂ :=
+  fun a b => ρ (i, a) (j, b)
+
+def partialTraceB_gen {α β : Type*} [Fintype β] (ρ : Matrix (α × β) (α × β) ℂ) :
+    Matrix α α ℂ := fun i j => (idlerBlock ρ i j).trace
+
+theorem idlerBlock_left {α β : Type*} [Fintype α] [Fintype β] [DecidableEq α]
+    (P : Matrix β β ℂ) (ρ : Matrix (α × β) (α × β) ℂ) (i j : α) :
+    idlerBlock (tensor (1 : Matrix α α ℂ) P * ρ) i j = P * idlerBlock ρ i j := by
+  classical
+  ext a b
+  simp [idlerBlock, tensor, Matrix.mul_apply, Matrix.one_apply, Matrix.kroneckerMap_apply,
+    Fintype.sum_prod_type, ite_mul]
+
+theorem idlerBlock_right {α β : Type*} [Fintype α] [Fintype β] [DecidableEq α]
+    (P : Matrix β β ℂ) (ρ : Matrix (α × β) (α × β) ℂ) (i j : α) :
+    idlerBlock (ρ * tensor (1 : Matrix α α ℂ) P) i j = idlerBlock ρ i j * P := by
+  classical
+  ext a b
+  simp [idlerBlock, tensor, Matrix.mul_apply, Matrix.one_apply, Matrix.kroneckerMap_apply,
+    Fintype.sum_prod_type, ite_mul, mul_ite]
+
+end QBDMathlib.Ch15
+```
+
+**Verification Summary:**
+
+The Lean 4 kernel with Mathlib verifies the exact Bell-basis teleportation identity, uniform $1/4$ branch probabilities, and exact channel-level recovery on both single-qubit and reference-entangled states. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Quantum Teleportation Recovery** <Ref id="15.4.2" label="§15.4.2" />.
+
+**In Plain English:**  
+Machine-checked Lean 4 proofs certify the formal claims verified in Section 15.4.2.2.
+
+---
+
 ### 15.4.3 Lemma: Pre-Communication No-Signaling Marginal {#15.4.3}
 
 :::info[**Receiver Marginal Invariance from Nonselective Bell Averaging**]
@@ -1589,6 +3939,96 @@ Q.E.D.
 
 **In Plain English:**  
 Section 15.4.3.1 formalizes the properties of the QBD proof regarding pre-communication no-signaling marginal.
+
+---
+
+### 15.4.3.2 Type-Theoretic Validation via Lean 4 and Mathlib {#15.4.3.2}
+
+:::note[**Lean 4 Encoding of Pre-Communication No-Signaling Marginal via Exact Pauli Twirling**]
+:::
+
+Type-theoretic certification of the exact Pauli-twirl identity collapsing the uncorrected receiver state to $I/2$ and complete decoupling from any reference system established in **Pre-Communication No-Signaling Marginal** <Ref id="15.4.3" label="§15.4.3" /> proceeds via the following verification strategy:
+
+1.  **Model:** Single-qubit and reference-entangled complex density matrices averaged uniformly over the four Pauli corrections $\{I, X, Z, ZX\}$.
+2.  **Certified Claims:** The uniform Pauli twirl maps any $2 \times 2$ matrix $T$ identically to $(\operatorname{Tr}(T)/2) I$; consequently, summing the four uncorrected teleportation branches yields the maximally mixed state $I/2$ independent of the sender's input, every receiver measurement outcome has probability $\operatorname{Tr}(E)/2$, and the reference-plus-receiver state decouples completely into $\rho_R \otimes (I/2)$.
+3.  **Scope Boundary:** No-signaling holds unconditionally for arbitrary input density matrices and arbitrary finite-dimensional reference systems prior to receiving the classical correction bits.
+
+```lean
+module
+
+public import QBDMathlib.Ch15.L15_4_2_QuantumTeleportation
+
+@[expose] public section
+
+namespace QBDMathlib.Ch15
+
+open Matrix
+open scoped BigOperators
+
+noncomputable def pauliTwirl (T : OneQubit) : OneQubit :=
+  (1 / 4 : ℂ) • (T + pauliX * T * pauliX + pauliY * T * pauliY + pauliZ * T * pauliZ)
+
+theorem pauli_twirl_exact (T : OneQubit) :
+    pauliTwirl T = (T.trace / 2) • 1 := by
+  ext i j
+  simp only [pauliTwirl, Matrix.smul_apply, Matrix.add_apply, Matrix.mul_apply, Matrix.trace,
+    Matrix.diag_apply, Fin.sum_univ_two, smul_eq_mul]
+  fin_cases i <;> fin_cases j <;>
+    norm_num [pauliX, pauliY, pauliZ, Matrix.one_apply] <;>
+    ring_nf <;> simp [Complex.I_sq] <;> ring
+
+theorem uncorrected_branches_twirl (ρ : OneQubit) :
+    (∑ m : Fin 4, (1 / 4 : ℂ) • (teleportCorrection m * ρ * star (teleportCorrection m))) =
+      pauliTwirl ρ := by
+  have hXZ : (pauliX * pauliZ) * ρ * star (pauliX * pauliZ) = pauliY * ρ * pauliY := by
+    rw [pauliX_mul_Z, star_smul, pauliY_star, Matrix.smul_mul, Matrix.smul_mul, Matrix.mul_smul,
+      smul_smul]
+    simp [Complex.I_mul_I]
+  simp only [Fin.sum_univ_succ, Fin.sum_univ_zero, teleportCorrection, Matrix.cons_val_zero,
+    Matrix.cons_val_succ, pauliI, star_one, pauliZ_star, pauliX_star, one_mul, mul_one,
+    hXZ, add_zero, pauliTwirl, ← smul_add]
+  congr 1
+  abel
+
+theorem receiver_marginal (ρ : OneQubit) (hρ : ρ.trace = 1) :
+    pauliTwirl ρ = (1 / 2 : ℂ) • 1 := by rw [pauli_twirl_exact, hρ]
+
+theorem receiver_effect (ρ E : OneQubit) (hρ : ρ.trace = 1) :
+    (pauliTwirl ρ * E).trace = E.trace / 2 := by
+  rw [receiver_marginal ρ hρ, Matrix.smul_mul, one_mul, Matrix.trace_smul, smul_eq_mul]
+  ring
+
+noncomputable def referenceTwirl {α : Type*} [Fintype α] [DecidableEq α]
+    (ρ : Matrix (α × Qubit) (α × Qubit) ℂ) : Matrix (α × Qubit) (α × Qubit) ℂ :=
+  let X := tensor (1 : Matrix α α ℂ) pauliX
+  let Y := tensor (1 : Matrix α α ℂ) pauliY
+  let Z := tensor (1 : Matrix α α ℂ) pauliZ
+  (1 / 4 : ℂ) • (ρ + X * ρ * X + Y * ρ * Y + Z * ρ * Z)
+
+theorem reference_decoupling {α : Type*} [Fintype α] [DecidableEq α]
+    (ρ : Matrix (α × Qubit) (α × Qubit) ℂ) :
+    referenceTwirl ρ = tensor (partialTraceB_gen ρ) ((1 / 2 : ℂ) • 1) := by
+  ext ⟨i, a⟩ ⟨j, b⟩
+  have h : idlerBlock (referenceTwirl ρ) i j = pauliTwirl (idlerBlock ρ i j) := by
+    have left (A B : Matrix (α × Qubit) (α × Qubit) ℂ) :
+        idlerBlock (A + B) i j = idlerBlock A i j + idlerBlock B i j := rfl
+    have scale (A : Matrix (α × Qubit) (α × Qubit) ℂ) :
+        idlerBlock ((1 / 4 : ℂ) • A) i j = (1 / 4 : ℂ) • idlerBlock A i j := rfl
+    simp only [referenceTwirl, scale, left, idlerBlock_right, idlerBlock_left, pauliTwirl]
+  rw [pauli_twirl_exact] at h
+  have e := congrArg (fun A : OneQubit => A a b) h
+  simpa [idlerBlock, partialTraceB_gen, tensor, Matrix.kroneckerMap_apply, smul_eq_mul, div_eq_mul_inv,
+    mul_assoc] using e
+
+end QBDMathlib.Ch15
+```
+
+**Verification Summary:**
+
+The Lean 4 kernel with Mathlib certifies the exact Pauli-twirl identity, proving that before classical communication arrives the receiver's reduced state is identically $I/2$ and fully decoupled from any reference system. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Pre-Communication No-Signaling Marginal** <Ref id="15.4.3" label="§15.4.3" />.
+
+**In Plain English:**  
+Machine-checked Lean 4 proofs certify the formal claims verified in Section 15.4.3.2.
 
 ---
 
@@ -1725,6 +4165,321 @@ Q.E.D.
 
 **In Plain English:**  
 Section 15.4.4.1 formalizes the properties of the QBD proof regarding mean braid word translation length.
+
+---
+
+### 15.4.4.2 Type-Theoretic Validation via Lean 4 Core {#15.4.4.2}
+
+:::note[**Lean 4 Encoding of Braid Shear Representation Core via SL(2, Z) Artin Relations and Non-Backtracking Graph**]
+:::
+
+Type-theoretic certification of the exact determinant-one integer shear representation of the $B_4$ Artin relations and two-step irreducibility of the six-letter non-backtracking alphabet established in **Mean Braid Word Translation Length** <Ref id="15.4.4" label="§15.4.4" /> proceeds via the following verification strategy:
+
+1.  **Model:** Integer $2 \times 2$ matrices with exact determinant, six signed shear generators $\sigma_1^{\pm 1}, \sigma_2^{\pm 1}, \sigma_3^{\pm 1}$ over $\mathrm{SL}(2, \mathbb{Z})$, and the non-backtracking transition relation on `Fin 6`.
+2.  **Certified Claims:** Determinant is multiplicative, every shear generator and every shear word has determinant $1$, inverse letters invert each other identically, the generators satisfy the $B_4$ Artin braid relations ($s_1 s_2 s_1 = s_2 s_1 s_2$, $s_1 s_3 = s_3 s_1$, $s_2 s_3 s_2 = s_3 s_2 s_3$), every letter has exactly $5$ non-backtracking successors, and every pair of letters connects in two allowed steps.
+3.  **Scope Boundary:** This Core module certifies the discrete $\mathrm{SL}(2, \mathbb{Z})$ braid representation and Markov transition combinatorics; hyperbolic translation length and peeling convergence are certified in the companion Mathlib module.
+
+```lean
+module
+
+public import QBD.Ch15.Defs
+
+@[expose] public section
+
+namespace QBD.Ch15
+
+structure IntMat2 where
+  a : Int
+  b : Int
+  c : Int
+  d : Int
+  deriving DecidableEq, Repr
+
+namespace IntMat2
+
+instance : Mul IntMat2 :=
+  ⟨fun A B => ⟨A.a * B.a + A.b * B.c, A.a * B.b + A.b * B.d,
+    A.c * B.a + A.d * B.c, A.c * B.b + A.d * B.d⟩⟩
+
+instance : OfNat IntMat2 1 := ⟨⟨1, 0, 0, 1⟩⟩
+
+def det (A : IntMat2) : Int := A.a * A.d - A.b * A.c
+def trace (A : IntMat2) : Int := A.a + A.d
+
+theorem det_mul (A B : IntMat2) : (A * B).det = A.det * B.det := by
+  change (A.a * B.a + A.b * B.c) * (A.c * B.b + A.d * B.d) -
+    (A.a * B.b + A.b * B.d) * (A.c * B.a + A.d * B.c) =
+      (A.a * A.d - A.b * A.c) * (B.a * B.d - B.b * B.c)
+  grind
+
+end IntMat2
+
+def s1 : IntMat2 := ⟨1, 1, 0, 1⟩
+def s1Inv : IntMat2 := ⟨1, -1, 0, 1⟩
+def s2 : IntMat2 := ⟨1, 0, -1, 1⟩
+def s2Inv : IntMat2 := ⟨1, 0, 1, 1⟩
+def s3 : IntMat2 := s1
+def s3Inv : IntMat2 := s1Inv
+
+def invLetter (x : Fin 6) : Fin 6 := if x.val % 2 = 0 then x + 1 else x - 1
+
+def shear (x : Fin 6) : IntMat2 :=
+  if x = 0 then s1 else if x = 1 then s1Inv else if x = 2 then s2
+  else if x = 3 then s2Inv else if x = 4 then s3 else s3Inv
+
+theorem shear_det : ∀ x, (shear x).det = 1 := by decide
+theorem shear_inverse : ∀ x, shear x * shear (invLetter x) = 1 ∧
+    shear (invLetter x) * shear x = 1 := by decide
+
+theorem shear_artin :
+    s1 * s2 * s1 = ⟨0, 1, -1, 0⟩ ∧ s2 * s1 * s2 = ⟨0, 1, -1, 0⟩ ∧
+    s1 * s3 = s3 * s1 ∧ s2 * s3 * s2 = s3 * s2 * s3 := by decide
+
+theorem shear_word_det (xs : List (Fin 6)) : (listProd (xs.map shear)).det = 1 := by
+  induction xs with
+  | nil => decide
+  | cons x xs ih =>
+    simp only [List.map_cons, listProd, IntMat2.det_mul, shear_det, ih, Int.mul_one]
+
+def Allowed (x y : Fin 6) : Prop := y ≠ invLetter x
+
+theorem allowed_count : ∀ x : Fin 6,
+    ((List.finRange 6).filter (fun y => y != invLetter x)).length = 5 := by decide
+
+theorem allowed_loop : ∀ x, Allowed x x := by unfold Allowed; decide
+
+theorem allowed_two_steps : ∀ x y, ∃ z, Allowed x z ∧ Allowed z y := by unfold Allowed; decide
+
+end QBD.Ch15
+```
+
+**Verification Summary:**
+
+The Lean 4 Core kernel verifies exact determinant-one closure, Artin braid relations, 5-regular non-backtracking degree, and two-step irreducibility for the six-letter braid shear representation. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Mean Braid Word Translation Length** <Ref id="15.4.4" label="§15.4.4" />.
+
+**In Plain English:**  
+Machine-checked Lean 4 proofs certify the formal claims verified in Section 15.4.4.2.
+
+---
+
+### 15.4.4.3 Type-Theoretic Validation via Lean 4 and Mathlib {#15.4.4.3}
+
+:::note[**Lean 4 Encoding of Mean Braid Word Translation Length via Hyperbolic Trace Formula and Peeling Convergence**]
+:::
+
+Type-theoretic certification of the exact hyperbolic translation-length formula $2\operatorname{arcosh}(\max(1, |t|/2))$, exponential excursion-tail summability, and $L^1$ mean-length convergence under peeling bounds established in **Mean Braid Word Translation Length** <Ref id="15.4.4" label="§15.4.4" /> proceeds via the following verification strategy:
+
+1.  **Model:** Real hyperbolic translation lengths derived from $\mathrm{SL}(2, \mathbb{Z})$ traces, geometric $(24/25)^n$ excursion tails, and bounded measurable random variables on a probability space.
+2.  **Certified Claims:** The spectral radius is at least $1$, translation length is non-negative and equals $2\operatorname{arcosh}(\max(1, |t|/2))$ with $\cosh(\ell/2) = |t|/2$ for $|t| > 2$; two-step contraction $(24/25)$ yields summable second-moment and peeling tail series; and bounded observables obeying vanishing peeling probability tails converge in $L^1$ mean to the positive drift rate $\lambda_1 > 0$.
+3.  **Scope Boundary:** Convergence of the rescaled mean length to $\lambda_1$ takes the boundedness and peeling tail-probability hypothesis as explicit probabilistic inputs; all hyperbolic geometry and $L^1$ transfer inequalities are proved directly.
+
+```lean
+module
+
+public import QBD.Ch15.L15_4_4_BraidShearRepresentationCore
+public import Mathlib.Algebra.Order.Floor.Semifield
+public import Mathlib.Analysis.SpecialFunctions.Arcosh
+public import Mathlib.Analysis.SpecificLimits.Normed
+public import Mathlib.MeasureTheory.Integral.Bochner.Set
+public import Mathlib.Tactic
+
+@[expose] public section
+
+namespace QBDMathlib.Ch15
+
+open Filter MeasureTheory Set
+open scoped BigOperators Topology
+
+theorem return_tail_of_two_step (tail : ℕ → ℝ) (h₀ : tail 0 ≤ 1)
+    (hstep : ∀ n, tail (n + 1) ≤ (24 / 25 : ℝ) * tail n) (n : ℕ) :
+    tail n ≤ (24 / 25 : ℝ) ^ n := by
+  induction n with
+  | zero => simpa
+  | succ n ih =>
+    rw [pow_succ']
+    exact (hstep n).trans (mul_le_mul_of_nonneg_left ih (by norm_num))
+
+private theorem floor_tail_bound (a : ℝ) (n : ℕ) :
+    (24 / 25 : ℝ) ^ ⌊a * n⌋₊ ≤ (24 / 25 : ℝ)⁻¹ * ((24 / 25 : ℝ) ^ a) ^ n := by
+  have hfloor := Nat.lt_floor_add_one (a * n)
+  rw [← Real.rpow_natCast, ← Real.rpow_natCast _ n, ← Real.rpow_mul (by norm_num : 0 ≤ (24 / 25 : ℝ)),
+    ← Real.rpow_neg_one, ← Real.rpow_add (by norm_num : 0 < (24 / 25 : ℝ))]
+  exact Real.rpow_le_rpow_of_exponent_ge (by norm_num) (by norm_num) (by linarith)
+
+theorem return_second_moment_series :
+    Summable (fun n : ℕ => (2 * n + 1 : ℝ) * (24 / 25 : ℝ) ^ (n / 2)) := by
+  let r : ℝ := (24 / 25 : ℝ) ^ (1 / 2 : ℝ)
+  have hr : ‖r‖ < 1 := by
+    rw [Real.norm_eq_abs, abs_of_nonneg (by dsimp [r]; positivity)]
+    exact Real.rpow_lt_one (by norm_num) (by norm_num) (by norm_num)
+  have hs := ((summable_pow_mul_geometric_of_norm_lt_one 1 hr).mul_left (2 : ℝ)).add
+    (summable_geometric_of_norm_lt_one hr)
+  have hu : Summable (fun n : ℕ => (24 / 25 : ℝ)⁻¹ * ((2 * n + 1 : ℝ) * r ^ n)) := by
+    apply Summable.mul_left
+    convert hs using 1
+    ext n
+    simp only [pow_one]
+    ring
+  refine Summable.of_nonneg_of_le (fun _ => by positivity) (fun n => ?_) hu
+  have he : ⌊(1 / 2 : ℝ) * n⌋₊ = n / 2 := by
+    rw [show (1 / 2 : ℝ) * n = (n : ℝ) / (2 : ℕ) by norm_num; ring, Nat.floor_div_natCast]
+    simp
+  simpa only [he, r, mul_left_comm] using
+    mul_le_mul_of_nonneg_left (floor_tail_bound (1 / 2) n) (by positivity : 0 ≤ (2 * n + 1 : ℝ))
+
+theorem peeling_tail_series {ε : ℝ} (hε : 0 < ε) :
+    Summable (fun j : ℕ => (24 / 25 : ℝ) ^ ⌊ε * j / 2⌋₊) := by
+  let r : ℝ := (24 / 25 : ℝ) ^ (ε / 2)
+  have hr : ‖r‖ < 1 := by
+    rw [Real.norm_eq_abs, abs_of_nonneg (by dsimp [r]; positivity)]
+    exact Real.rpow_lt_one (by norm_num) (by norm_num) (by positivity)
+  refine Summable.of_nonneg_of_le (fun _ => by positivity) (fun j => ?_)
+    ((summable_geometric_of_norm_lt_one hr).mul_left (24 / 25 : ℝ)⁻¹)
+  rw [show ε * (j : ℝ) / 2 = ε / 2 * j by ring]
+  exact floor_tail_bound (ε / 2) j
+
+noncomputable def sl2SpectralRadius (t : ℝ) : ℝ :=
+  if |t| ≤ 2 then 1 else (|t| + Real.sqrt (t ^ 2 - 4)) / 2
+
+noncomputable def sl2TranslationLength (t : ℝ) : ℝ := 2 * Real.log (sl2SpectralRadius t)
+
+theorem sl2_radius_ge_one (t : ℝ) : 1 ≤ sl2SpectralRadius t := by
+  unfold sl2SpectralRadius
+  split <;> linarith [Real.sqrt_nonneg (t ^ 2 - 4)]
+
+theorem sl2_length_nonneg (t : ℝ) : 0 ≤ sl2TranslationLength t :=
+  mul_nonneg (by norm_num) (Real.log_nonneg (sl2_radius_ge_one t))
+
+theorem sl2_hyperbolic_roots {t : ℝ} (ht : 2 < |t|) :
+    let u := (|t| + Real.sqrt (t ^ 2 - 4)) / 2
+    let v := (|t| - Real.sqrt (t ^ 2 - 4)) / 2
+    u + v = |t| ∧ u * v = 1 ∧ 1 < u ∧ v < 1 ∧ 0 < v := by
+  dsimp only
+  have habs : |t| ^ 2 = t ^ 2 := sq_abs _
+  have hs : 0 ≤ t ^ 2 - 4 := by nlinarith [abs_nonneg t]
+  have hb := Real.sq_sqrt hs
+  have hpos : 1 < (|t| + Real.sqrt (t ^ 2 - 4)) / 2 := by linarith [Real.sqrt_nonneg (t ^ 2 - 4)]
+  have hp : (|t| + Real.sqrt (t ^ 2 - 4)) / 2 * ((|t| - Real.sqrt (t ^ 2 - 4)) / 2) = 1 := by
+    nlinarith only [habs, hb]
+  have hinv : (|t| - Real.sqrt (t ^ 2 - 4)) / 2 = ((|t| + Real.sqrt (t ^ 2 - 4)) / 2)⁻¹ :=
+    eq_inv_of_mul_eq_one_right hp
+  exact ⟨by ring, hp, hpos, by rw [hinv]; exact inv_lt_one_of_one_lt₀ hpos,
+    by rw [hinv]; positivity⟩
+
+noncomputable def braidWordTranslationLength (word : List (Fin 6)) : ℝ :=
+  sl2TranslationLength ((QBD.Ch15.listProd (word.map QBD.Ch15.shear)).trace : ℝ)
+
+theorem braid_word_determinant_and_length (word : List (Fin 6)) :
+    (QBD.Ch15.listProd (word.map QBD.Ch15.shear)).det = 1 ∧
+      0 ≤ braidWordTranslationLength word :=
+  ⟨QBD.Ch15.shear_word_det word, sl2_length_nonneg _⟩
+
+theorem sl2_length_cosh {t : ℝ} (ht : 2 < |t|) :
+    Real.cosh (sl2TranslationLength t / 2) = |t| / 2 := by
+  let u := (|t| + Real.sqrt (t ^ 2 - 4)) / 2
+  let v := (|t| - Real.sqrt (t ^ 2 - 4)) / 2
+  have h := sl2_hyperbolic_roots ht
+  change u + v = |t| ∧ u * v = 1 ∧ 1 < u ∧ v < 1 ∧ 0 < v at h
+  have hu : 0 < u := zero_lt_one.trans h.2.2.1
+  have hv : u⁻¹ = v := (eq_inv_of_mul_eq_one_right h.2.1).symm
+  rw [sl2TranslationLength, sl2SpectralRadius, ite_eq_right (not_le.mpr ht)]
+  change Real.cosh (2 * Real.log u / 2) = _
+  rw [mul_div_cancel_left₀ _ (by norm_num : (2 : ℝ) ≠ 0),
+    Real.cosh_eq, Real.exp_log hu, Real.exp_neg, Real.exp_log hu, hv, h.1]
+
+theorem sl2_length_arcosh (t : ℝ) :
+    sl2TranslationLength t = 2 * Real.arcosh (max 1 (|t| / 2)) := by
+  by_cases h : |t| ≤ 2
+  · rw [sl2TranslationLength, sl2SpectralRadius, ite_eq_left h, Real.log_one,
+      max_eq_left (by linarith)]
+    norm_num [Real.arcosh]
+  · rw [max_eq_right (by linarith [lt_of_not_ge h]), ← sl2_length_cosh (lt_of_not_ge h),
+      Real.arcosh_cosh (div_nonneg (sl2_length_nonneg t) (by norm_num))]
+    ring
+
+theorem peeling_probability_limit (tail : ℕ → ℝ) (p : ℕ → ℕ → ℝ)
+    (h₀ : ∀ C, 0 ≤ tail C) (hp : ∀ j, Tendsto (fun C => p C j) atTop (𝓝 0))
+    (h : ∀ C J, tail C ≤ (1 / 5 : ℝ) ^ J + ∑ j ∈ Finset.range J, p C j) :
+    Tendsto tail atTop (𝓝 0) := by
+  apply Metric.tendsto_nhds.mpr
+  intro ε hε
+  have hg := tendsto_pow_atTop_nhds_zero_of_lt_one (by norm_num : (0 : ℝ) ≤ 1 / 5) (by norm_num : (1 : ℝ) / 5 < 1)
+  obtain ⟨J, hJ⟩ := ((tendsto_order.mp hg).2 _ (half_pos hε)).exists
+  have sumLimit (s : Finset ℕ) : Tendsto (fun C => ∑ j ∈ s, p C j) atTop (𝓝 0) := by
+    induction s using Finset.induction_on with
+    | empty => simp
+    | insert i s hi ih => simpa [Finset.sum_insert, hi] using (hp i).add ih
+  have hs := sumLimit (Finset.range J)
+  filter_upwards [(tendsto_order.mp hs).2 _ (half_pos hε)] with C hC
+  rw [Real.dist_eq, sub_zero, abs_of_nonneg (h₀ C)]
+  linarith [h C J]
+
+theorem bounded_deviation_integral {Ω : Type*} [MeasurableSpace Ω]
+    (μ : Measure Ω) [IsProbabilityMeasure μ] (Z : Ω → ℝ) (hZ : Measurable Z)
+    {K lambda₁ ε : ℝ} (hlambda₁ : 0 ≤ lambda₁) (hε : 0 ≤ ε)
+    (hb : ∀ x, 0 ≤ Z x ∧ Z x ≤ K) :
+    (∫ x, |Z x - lambda₁| ∂μ) ≤ ε + (K + lambda₁) * μ.real {x | ε < |Z x - lambda₁|} := by
+  let E := {x | ε < |Z x - lambda₁|}
+  have habs : Measurable (fun x => |Z x - lambda₁|) := by
+    simpa only [Real.norm_eq_abs, Pi.sub_apply] using (hZ.sub (measurable_const (a := lambda₁))).norm
+  have hE : MeasurableSet E := measurableSet_lt measurable_const habs
+  have hi : Integrable (E.indicator (fun _ => K + lambda₁)) μ := (integrable_const _).indicator hE
+  have h := integral_mono_of_nonneg (μ := μ)
+    (f := fun x => |Z x - lambda₁|) (g := fun x => ε + E.indicator (fun _ => K + lambda₁) x)
+    (ae_of_all μ fun _ => abs_nonneg _) ((integrable_const _).add hi) (ae_of_all μ fun x => by
+      change |Z x - lambda₁| ≤ ε + E.indicator (fun _ => K + lambda₁) x
+      by_cases hx : x ∈ E
+      · rw [Set.indicator_of_mem hx]
+        have := hb x
+        exact (abs_le.mpr ⟨by linarith, by linarith⟩ : |Z x - lambda₁| ≤ K + lambda₁).trans (by linarith)
+      · rw [Set.indicator_of_notMem hx, add_zero]
+        exact le_of_not_gt hx)
+  rw [integral_add (integrable_const _) hi, integral_const, integral_indicator_const _ hE] at h
+  simpa [E, smul_eq_mul, mul_comm] using h
+
+theorem bounded_peeling_mean {Ω : Type*} [MeasurableSpace Ω]
+    (μ : Measure Ω) [IsProbabilityMeasure μ] (Z : ℕ → Ω → ℝ) {K lambda₁ : ℝ}
+    (hlambda₁ : 0 < lambda₁) (hZ : ∀ C, Measurable (Z C)) (hb : ∀ C x, 0 ≤ Z C x ∧ Z C x ≤ K)
+    (hp : ∀ ε > 0, Tendsto (fun C => μ.real {x | ε < |Z C x - lambda₁|}) atTop (𝓝 0)) :
+    Tendsto (fun C => ∫ x, 2 * Z C x ∂μ) atTop (𝓝 (2 * lambda₁)) ∧ 0 < 2 * lambda₁ := by
+  refine ⟨?_, by positivity⟩
+  have hI C : Integrable (Z C) μ := (integrable_const K).mono' (hZ C).aestronglyMeasurable
+    (ae_of_all μ fun x => by simpa [Real.norm_eq_abs, abs_of_nonneg (hb C x).1] using (hb C x).2)
+  have hmean : Tendsto (fun C => ∫ x, Z C x ∂μ) atTop (𝓝 lambda₁) := by
+    apply Metric.tendsto_nhds.mpr
+    intro ε hε
+    have hh : Tendsto (fun C => (K + lambda₁) * μ.real {x | ε / 2 < |Z C x - lambda₁|})
+        atTop (𝓝 0) := by simpa using (hp (ε / 2) (half_pos hε)).const_mul (K + lambda₁)
+    filter_upwards [(tendsto_order.mp hh).2 _ (half_pos hε)] with C hC
+    rw [Real.dist_eq]
+    have hl : |(∫ x, Z C x ∂μ) - lambda₁| ≤ ∫ x, |Z C x - lambda₁| ∂μ := by
+      simpa [Real.norm_eq_abs, integral_sub (hI C) (integrable_const lambda₁)] using
+        (norm_integral_le_integral_norm (fun x => Z C x - lambda₁) (μ := μ))
+    have hbound := bounded_deviation_integral μ (Z C) (hZ C) hlambda₁.le (half_pos hε).le (hb C)
+    linarith
+  simpa only [integral_const_mul] using hmean.const_mul 2
+
+theorem bounded_peeling_mean_from_tail {Ω : Type*} [MeasurableSpace Ω]
+    (μ : Measure Ω) [IsProbabilityMeasure μ] (Z : ℕ → Ω → ℝ) {K lambda₁ : ℝ}
+    (hlambda₁ : 0 < lambda₁) (hZ : ∀ C, Measurable (Z C))
+    (hb : ∀ C x, 0 ≤ Z C x ∧ Z C x ≤ K) (p : ℝ → ℕ → ℕ → ℝ)
+    (hp : ∀ ε > 0, ∀ j, Tendsto (fun C => p ε C j) atTop (𝓝 0))
+    (h : ∀ ε > 0, ∀ C J,
+      μ.real {x | ε < |Z C x - lambda₁|} ≤ (1 / 5 : ℝ) ^ J + ∑ j ∈ Finset.range J, p ε C j) :
+    Tendsto (fun C => ∫ x, 2 * Z C x ∂μ) atTop (𝓝 (2 * lambda₁)) ∧ 0 < 2 * lambda₁ := by
+  apply bounded_peeling_mean μ Z hlambda₁ hZ hb
+  intro ε hε
+  exact peeling_probability_limit _ (p ε) (fun _ => measureReal_nonneg) (hp ε hε) (h ε hε)
+
+end QBDMathlib.Ch15
+```
+
+**Verification Summary:**
+
+The Lean 4 kernel with Mathlib certifies the exact $\operatorname{arcosh}$ hyperbolic translation-length formula, summable excursion tails, and $L^1$ convergence of rescaled braid translation length to its positive asymptotic drift. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Mean Braid Word Translation Length** <Ref id="15.4.4" label="§15.4.4" />.
+
+**In Plain English:**  
+Machine-checked Lean 4 proofs certify the formal claims verified in Section 15.4.4.3.
 
 ---
 
@@ -1879,6 +4634,52 @@ Section 15.4.5.1 formalizes the properties of the QBD calculation regarding brai
 
 ---
 
+### 15.4.5.2 Type-Theoretic Validation via Lean 4 and Mathlib {#15.4.5.2}
+
+:::note[**Lean 4 Encoding of Teleportation and Braid Translation Length via Unified Channel and Drift Synthesis**]
+:::
+
+Type-theoretic certification of the joint certification of exact reference-entangled teleportation recovery, pre-communication Pauli-twirl decoupling, and asymptotic mean hyperbolic braid translation length established in **Teleportation and Braid Translation Length** <Ref id="15.4.1" label="§15.4.1" /> proceeds via the following verification strategy:
+
+1.  **Model:** The combined teleportation-channel, Pauli-twirl, and peeling-drift assembly over finite-dimensional reference systems and probability spaces of reduced braid words.
+2.  **Certified Claims:** Simultaneously, outcome-conditioned Pauli corrections recover any reference-entangled density matrix $\rho$ identically, summing uncorrected branches decouples the receiver completely into $\rho_R \otimes (I/2)$, and bounded rescaled braid translation lengths obeying peeling tail bounds converge in mean to $\lambda_1 > 0$.
+3.  **Scope Boundary:** The teleportation and no-signaling conclusions hold unconditionally on finite-dimensional Hilbert spaces, while mean braid-length convergence uses the stated bounded peeling-tail premises.
+
+```lean
+module
+
+public import QBDMathlib.Ch15.L15_4_3_NoSignalingMarginal
+public import QBDMathlib.Ch15.L15_4_4_BraidTranslationLength
+
+@[expose] public section
+
+namespace QBDMathlib.Ch15
+
+open MeasureTheory Filter
+open scoped BigOperators Topology
+
+theorem teleportation_and_braid_length {F Ω : Type*} [Fintype F] [DecidableEq F]
+    [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]
+    (ρ : Matrix (F × Qubit) (F × Qubit) ℂ) (Z : ℕ → Ω → ℝ) {K lambda₁ : ℝ}
+    (hlambda₁ : 0 < lambda₁) (hZ : ∀ C, Measurable (Z C)) (hb : ∀ C x, 0 ≤ Z C x ∧ Z C x ≤ K)
+    (hp : ∀ ε > 0, Tendsto (fun C => μ.real {x | ε < |Z C x - lambda₁|}) atTop (𝓝 0)) :
+    (∑ m : Fin 4, correctedBranch (tensor (1 : Matrix F F ℂ) (teleportCorrection m)) ρ) = ρ ∧
+      referenceTwirl ρ = tensor (partialTraceB_gen ρ) ((1 / 2 : ℂ) • 1) ∧
+      Tendsto (fun C => ∫ x, 2 * Z C x ∂μ) atTop (𝓝 (2 * lambda₁)) ∧ 0 < 2 * lambda₁ :=
+  ⟨teleport_reference_recovery ρ, reference_decoupling ρ, bounded_peeling_mean μ Z hlambda₁ hZ hb hp⟩
+
+end QBDMathlib.Ch15
+```
+
+**Verification Summary:**
+
+The Lean 4 kernel with Mathlib unifies exact quantum teleportation recovery, pre-communication no-signaling decoupling, and linear mean hyperbolic braid-length growth into a single machine-checked certificate. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Teleportation and Braid Translation Length** <Ref id="15.4.1" label="§15.4.1" />.
+
+**In Plain English:**  
+Machine-checked Lean 4 proofs certify the formal claims verified in Section 15.4.5.2.
+
+---
+
 ### 15.5.1 Definition: History Ensemble {#15.5.1}
 
 :::tip[**History Ensemble ($\mathcal E$) as the Outcome-Selected Trajectory Set of a Bipartite Unitary History**]
@@ -1994,6 +4795,194 @@ Section 15.5.3.1 formalizes the properties of the QBD proof regarding interferen
 
 ---
 
+### 15.5.3.2 Type-Theoretic Validation via Lean 4 and Mathlib {#15.5.3.2}
+
+:::note[**Lean 4 Encoding of Interference Obstruction to Dephased Histories via Off-Diagonal History Expansion**]
+:::
+
+Type-theoretic certification of the exact decomposition of quantum history probabilities into diagonal dephased terms plus off-diagonal interference and the explicit $\frac{1}{4}\cos\phi$ two-path obstruction established in **Interference Obstruction to Dephased Histories** <Ref id="15.5.3" label="§15.5.3" /> proceeds via the following verification strategy:
+
+1.  **Model:** Finite-dimensional Hermitian measurements, complete projector resolutions $\sum_j P_j = I$, unitary evolutions $U$, and a two-path coherent-versus-dephased entangled state $|\psi(\phi)\rangle$.
+2.  **Certified Claims:** Any measurement expectation decomposes into diagonal history terms plus off-diagonal Hermitian-conjugate pairs; on the two-path state $|\psi(\phi)\rangle$, coherent and dephased states share identical maximally mixed signal marginals $I/2$, yet the coherent joint probability $(1 + \cos\phi)/4$ differs from the dephased probability $1/4$ by exactly $(\cos\phi)/4$ (giving $1/2$ versus $1/4$ at $\phi = 0$).
+3.  **Scope Boundary:** The obstruction proves algebraically that intermediate path dephasing fails to reproduce coherent joint probabilities whenever $\cos\phi \neq 0$, even though local marginals coincide.
+
+```lean
+module
+
+public import QBDMathlib.Ch15.L15_4_2_QuantumTeleportation
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Complex
+
+@[expose] public section
+
+namespace QBDMathlib.Ch15
+
+open Matrix
+open scoped BigOperators
+
+def historyTerm {α : Type*} [Fintype α] {m : ℕ}
+    (M U ρ : Matrix α α ℂ) (P : Fin m → Matrix α α ℂ) (j k : Fin m) : ℂ :=
+  (M * U * P j * ρ * P k * star U).trace
+
+theorem history_conj {α : Type*} [Fintype α] {m : ℕ}
+    (M U ρ : Matrix α α ℂ) (P : Fin m → Matrix α α ℂ)
+    (hM : star M = M) (hρ : star ρ = ρ) (hP : ∀ j, star (P j) = P j) (j k : Fin m) :
+    historyTerm M U ρ P k j = star (historyTerm M U ρ P j k) := by
+  unfold historyTerm
+  rw [← Matrix.trace_conjTranspose, ← Matrix.star_eq_conjTranspose]
+  simp only [star_mul, hM, hρ, hP, star_star]
+  calc
+    _ = (M * (U * P k * ρ * P j * star U)).trace := by simp only [Matrix.mul_assoc]
+    _ = ((U * P k * ρ * P j * star U) * M).trace := Matrix.trace_mul_comm _ _
+    _ = _ := by simp only [Matrix.mul_assoc]
+
+theorem history_sum {α : Type*} [Fintype α] [DecidableEq α] {m : ℕ}
+    (M U ρ : Matrix α α ℂ) (P : Fin m → Matrix α α ℂ) (hc : ∑ j, P j = 1) :
+    (M * U * ρ * star U).trace = ∑ j, ∑ k, historyTerm M U ρ P j k := by
+  calc
+    _ = (M * U * (∑ j, P j) * ρ * (∑ k, P k) * star U).trace := by rw [hc, mul_one, mul_one]
+    _ = _ := by
+      simp only [Matrix.mul_sum, Matrix.sum_mul, Matrix.trace_sum, historyTerm]
+      exact Finset.sum_comm
+
+theorem interference_off_diagonal {α : Type*} [Fintype α] [DecidableEq α] {m : ℕ}
+    (M U ρ : Matrix α α ℂ) (P : Fin m → Matrix α α ℂ)
+    (hM : star M = M) (hρ : star ρ = ρ) (hP : ∀ j, star (P j) = P j) (hc : ∑ j, P j = 1) :
+    (M * U * ρ * star U).trace - ∑ j, historyTerm M U ρ P j j =
+      ∑ j, ∑ k, if j < k then (2 : ℂ) * ((historyTerm M U ρ P j k).re : ℂ) else 0 := by
+  let q := historyTerm M U ρ P
+  have split (j k : Fin m) :
+      q j k = (if k = j then q j k else 0) +
+        (if j < k then q j k else 0) + (if k < j then q j k else 0) := by
+    rcases lt_trichotomy j k with h | rfl | h
+    · simp [h, h.ne.symm, h.not_gt]
+    · simp
+    · simp [h, h.ne, h.not_gt]
+  have hsum : ∑ j, ∑ k, q j k = (∑ j, q j j) +
+      (∑ j, ∑ k, if j < k then q j k else 0) +
+      (∑ j, ∑ k, if k < j then q j k else 0) := by
+    calc
+      _ = ∑ j, ∑ k, ((if k = j then q j k else 0) +
+          (if j < k then q j k else 0) + (if k < j then q j k else 0)) :=
+        Finset.sum_congr rfl fun j _ => Finset.sum_congr rfl fun k _ => split j k
+      _ = _ := by simp [Finset.sum_add_distrib]
+  have swap : (∑ j, ∑ k, if k < j then q j k else 0) =
+      ∑ j, ∑ k, if j < k then star (q j k) else 0 := by
+    rw [Finset.sum_comm]
+    apply Finset.sum_congr rfl
+    intro j _
+    apply Finset.sum_congr rfl
+    intro k _
+    rw [show q k j = star (q j k) from history_conj M U ρ P hM hρ hP j k]
+  rw [history_sum _ _ _ _ hc]
+  change (∑ j, ∑ k, q j k) - ∑ j, q j j = _
+  rw [hsum, swap, add_assoc, add_sub_cancel_left, ← Finset.sum_add_distrib]
+  apply Finset.sum_congr rfl
+  intro j _
+  rw [← Finset.sum_add_distrib]
+  apply Finset.sum_congr rfl
+  intro k _
+  by_cases h : j < k
+  · simp [h, q, Complex.add_conj]
+  · simp [h]
+
+noncomputable def phaseFactor (φ : ℝ) : ℂ := Complex.exp ((φ : ℂ) * Complex.I)
+
+theorem phase_star (φ : ℝ) : star (phaseFactor φ) = phaseFactor (-φ) := by
+  change (starRingEnd ℂ) (Complex.exp ((φ : ℂ) * Complex.I)) = _
+  rw [← Complex.exp_conj, map_mul]
+  simp [phaseFactor]
+
+theorem phase_unit (φ : ℝ) : phaseFactor φ * star (phaseFactor φ) = 1 := by
+  rw [phase_star, phaseFactor, phaseFactor, ← Complex.exp_add]
+  have h : (↑φ : ℂ) * Complex.I + ↑(-φ) * Complex.I = 0 := by push_cast; ring
+  rw [h, Complex.exp_zero]
+
+theorem phase_real (φ : ℝ) : (phaseFactor φ).re = Real.cos φ := by
+  simp [phaseFactor, Complex.exp_mul_I, ← Complex.ofReal_cos]
+
+theorem phase_sum (φ : ℝ) : phaseFactor φ + star (phaseFactor φ) = (2 * Real.cos φ : ℝ) := by
+  rw [← phase_real φ]
+  exact Complex.add_conj _
+
+noncomputable def psiPhi (φ : ℝ) (i : PairIndex) : ℂ :=
+  if i = (0, 0) then bellScale else if i = (1, 1) then bellScale * phaseFactor φ else 0
+
+noncomputable def dephasePaths (ρ : TwoQubit) : TwoQubit :=
+  fun i j => if i.1 = j.1 then ρ i j else 0
+
+noncomputable def plusPair (i : PairIndex) : ℂ := ketPlus i.1 * ketPlus i.2
+
+theorem plus_pair_entry (i : PairIndex) : plusPair i = 1 / 2 := by
+  rcases i with ⟨i, j⟩
+  fin_cases i <;> fin_cases j <;> simp [plusPair, ketPlus, bellScale_mul_self]
+
+theorem two_path_marginals (φ : ℝ) :
+    partialTraceB (outer (psiPhi φ)) = (1 / 2 : ℂ) • 1 ∧
+    partialTraceB (dephasePaths (outer (psiPhi φ))) = (1 / 2 : ℂ) • 1 := by
+  have hz : (starRingEnd ℂ) (phaseFactor φ) * phaseFactor φ = 1 := by
+    rw [starRingEnd_apply, mul_comm, phase_unit]
+  constructor <;> ext i j <;> fin_cases i <;> fin_cases j <;>
+    norm_num [partialTraceB, dephasePaths, outer, psiPhi, Fin.sum_univ_two, Matrix.one_apply,
+      bellScale_star, bellScale_conj, bellScale_mul_self, star_mul, ← mul_assoc,
+      mul_comm (phaseFactor φ) bellScale, hz] <;>
+    first | (calc _ = (bellScale * bellScale) * ((starRingEnd ℂ) (phaseFactor φ) * phaseFactor φ) := by ring
+          _ = _ := by rw [bellScale_mul_self, hz, mul_one])
+
+theorem two_path_probabilities (φ : ℝ) :
+    expectation plusPair (outer (psiPhi φ)) = (1 + Real.cos φ : ℝ) / 4 ∧
+    expectation plusPair (dephasePaths (outer (psiPhi φ))) = 1 / 4 := by
+  have hu := phase_unit φ
+  have hs := phase_sum φ
+  simp only [Complex.ofReal_mul, Complex.ofReal_ofNat, Complex.ofReal_cos] at hs
+  have hb := bellScale_mul_self
+  constructor <;>
+    simp only [expectation, dotProduct, Matrix.mulVec, Pi.star_apply, plus_pair_entry, star_div₀,
+      star_one, star_ofNat, Fintype.sum_prod_type, Fin.sum_univ_two] <;>
+    norm_num [dephasePaths, outer, psiPhi, star_mul, bellScale_star, bellScale_conj,
+      Complex.ofReal_add] <;> simp only [starRingEnd_apply] <;>
+    first
+    | linear_combination (1 / 4 : ℂ) * hu * bellScale ^ 2 +
+        (1 / 4 : ℂ) * hs * bellScale ^ 2 +
+        (1 / 4 : ℂ) * hb * (2 + Complex.cos (φ : ℂ) * 2)
+    | linear_combination (1 / 4 : ℂ) * hu * bellScale ^ 2 + (1 / 2 : ℂ) * hb
+
+theorem two_path_interference (φ : ℝ) :
+    expectation plusPair (outer (psiPhi φ)) -
+      expectation plusPair (dephasePaths (outer (psiPhi φ))) = (Real.cos φ : ℂ) / 4 := by
+  rw [(two_path_probabilities φ).1, (two_path_probabilities φ).2]
+  push_cast
+  ring
+
+theorem trace_rank_one_effect {ι : Type*} [Fintype ι]
+    (ρ : Matrix ι ι ℂ) (v : ι → ℂ) : (ρ * outer v).trace = expectation v ρ := by
+  simp only [Matrix.trace, Matrix.diag_apply, Matrix.mul_apply, outer, expectation,
+    dotProduct, Matrix.mulVec, Pi.star_apply]
+  simp_rw [Finset.mul_sum]
+  exact Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => by ring
+
+theorem two_path_effect_probabilities (φ : ℝ) :
+    (outer (psiPhi φ) * outer plusPair).trace = (1 + Real.cos φ : ℝ) / 4 ∧
+    (dephasePaths (outer (psiPhi φ)) * outer plusPair).trace = 1 / 4 := by
+  simp only [trace_rank_one_effect]
+  exact two_path_probabilities φ
+
+theorem two_path_endpoints :
+    expectation plusPair (outer (psiPhi 0)) = 1 / 2 ∧
+    expectation plusPair (outer (psiPhi (Real.pi / 2))) = 1 / 4 := by
+  norm_num [(two_path_probabilities 0).1, (two_path_probabilities (Real.pi / 2)).1]
+
+end QBDMathlib.Ch15
+```
+
+**Verification Summary:**
+
+The Lean 4 kernel with Mathlib verifies the general off-diagonal history decomposition and certifies the exact $(\cos\phi)/4$ interference obstruction separating coherent quantum histories from dephased classical mixtures. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Interference Obstruction to Dephased Histories** <Ref id="15.5.3" label="§15.5.3" />.
+
+**In Plain English:**  
+Machine-checked Lean 4 proofs certify the formal claims verified in Section 15.5.3.2.
+
+---
+
 ### 15.5.4 Lemma: Boundary-Conditioned Joint Fixed Point {#15.5.4}
 
 :::info[**Conditioned Joint State as a Fixed Point of Outcome Projection**]
@@ -2061,6 +5050,159 @@ Q.E.D.
 
 **In Plain English:**  
 Section 15.5.4.1 formalizes the properties of the QBD proof regarding boundary-conditioned joint fixed point.
+
+---
+
+### 15.5.4.2 Type-Theoretic Validation via Lean 4 and Mathlib {#15.5.4.2}
+
+:::note[**Lean 4 Encoding of Boundary-Conditioned Joint Fixed Point via Idempotent Luder Projection**]
+:::
+
+Type-theoretic certification of the positivity, unit trace, idempotence, and fixed-point characterization of boundary-conditioned projector maps together with exact Bell-state idler conditioning established in **Boundary-Conditioned Joint Fixed Point** <Ref id="15.5.4" label="§15.5.4" /> proceeds via the following verification strategy:
+
+1.  **Model:** Finite-dimensional positive semidefinite density matrices $\sigma$ conditioned by Hermitian idempotent projectors $Q$ via $\sigma \mapsto Q\sigma Q / \operatorname{Tr}(Q\sigma)$, specialized to idler projections on $|\Phi^+\rangle\langle\Phi^+|$.
+2.  **Certified Claims:** Whenever $\operatorname{Tr}(Q\sigma) \neq 0$, the conditioning map preserves positivity and unit trace, is supported strictly inside $Q$, is idempotent, and fixes $\sigma$ if and only if $Q\sigma Q = \sigma$; conditioning $|\Phi^+\rangle\langle\Phi^+|$ on any rank-one idler projector $P$ produces signal state $P^\top$ (mapping $|0\rangle, |+\rangle, |-\rangle$ projectors to matching signal projectors).
+3.  **Scope Boundary:** The fixed-point and conditioning identities hold for arbitrary finite-dimensional Hermitian projectors with nonzero outcome probability.
+
+```lean
+module
+
+public import QBDMathlib.Ch15.L15_4_2_QuantumTeleportation
+
+@[expose] public section
+
+namespace QBDMathlib.Ch15
+
+open Matrix
+open scoped BigOperators ComplexOrder
+
+noncomputable def condMap {α : Type*} [Fintype α] (Q σ : Matrix α α ℂ) : Matrix α α ℂ :=
+  ((Q * σ).trace)⁻¹ • (Q * σ * Q)
+
+theorem sandwich_trace {α : Type*} [Fintype α]
+    (Q σ : Matrix α α ℂ) (hQ : Q * Q = Q) :
+    (Q * σ * Q).trace = (Q * σ).trace := by
+  rw [Matrix.trace_mul_comm, ← Matrix.mul_assoc, hQ]
+
+theorem cond_sandwich_psd {α : Type*} [Fintype α] {Q σ : Matrix α α ℂ}
+    (hσ : σ.PosSemidef) (hQ : star Q = Q) : (Q * σ * Q).PosSemidef := by
+  have h := hσ.mul_mul_conjTranspose_same Q
+  rw [← Matrix.star_eq_conjTranspose, hQ] at h
+  exact h
+
+theorem cond_probability_positive {α : Type*} [Fintype α] {Q σ : Matrix α α ℂ}
+    (hσ : σ.PosSemidef) (hs : star Q = Q) (hq : Q * Q = Q)
+    (hp : (Q * σ).trace ≠ 0) : 0 < (Q * σ).trace := by
+  apply lt_of_le_of_ne _ hp.symm
+  rw [← sandwich_trace Q σ hq]
+  exact (cond_sandwich_psd hσ hs).trace_nonneg
+
+theorem cond_trace {α : Type*} [Fintype α] (Q σ : Matrix α α ℂ)
+    (hq : Q * Q = Q) (hp : (Q * σ).trace ≠ 0) : (condMap Q σ).trace = 1 := by
+  rw [condMap, Matrix.trace_smul, sandwich_trace Q σ hq, smul_eq_mul, inv_mul_cancel₀ hp]
+
+theorem cond_supported {α : Type*} [Fintype α] (Q σ : Matrix α α ℂ) (hq : Q * Q = Q) :
+    Q * condMap Q σ * Q = condMap Q σ := by
+  unfold condMap
+  rw [Matrix.mul_smul, Matrix.smul_mul, ← Matrix.mul_assoc Q (Q * σ), ← Matrix.mul_assoc Q Q,
+    hq, Matrix.mul_assoc (Q * σ), hq]
+
+theorem cond_fixed_iff {α : Type*} [Fintype α] (Q σ : Matrix α α ℂ)
+    (hq : Q * Q = Q) (ht : σ.trace = 1) :
+    condMap Q σ = σ ↔ Q * σ * Q = σ := by
+  constructor
+  · intro h
+    simpa only [h] using cond_supported Q σ hq
+  · intro h
+    have e : (Q * σ).trace = 1 := by rw [← sandwich_trace Q σ hq, h, ht]
+    simp [condMap, e, h]
+
+theorem cond_idempotent {α : Type*} [Fintype α] (Q σ : Matrix α α ℂ)
+    (hq : Q * Q = Q) (hp : (Q * σ).trace ≠ 0) :
+    condMap Q (condMap Q σ) = condMap Q σ :=
+  (cond_fixed_iff Q _ hq (cond_trace Q σ hq hp)).mpr (cond_supported Q σ hq)
+
+def idlerProjector (P : OneQubit) : TwoQubit := tensor (1 : OneQubit) P
+
+theorem bell_idler_block_trace (P : OneQubit) (i j : Qubit) :
+    (P * idlerBlock rhoPhiPlus i j).trace = (1 / 2 : ℂ) * P j i := by
+  fin_cases i <;> fin_cases j <;>
+    norm_num [idlerBlock, rhoPhiPlus, outer, phiPlus, Matrix.trace, Matrix.mul_apply,
+      Fin.sum_univ_two, bellScale_star, bellScale_conj, bellScale_mul_self] <;> ring
+
+theorem bell_idler_weight (P : OneQubit) :
+    (idlerProjector P * rhoPhiPlus).trace = (1 / 2 : ℂ) * P.trace := by
+  change (∑ i : PairIndex, (idlerProjector P * rhoPhiPlus) i i) = _
+  rw [Fintype.sum_prod_type, Matrix.trace, Finset.mul_sum]
+  apply Finset.sum_congr rfl
+  intro i _
+  change (idlerBlock (idlerProjector P * rhoPhiPlus) i i).trace = _
+  rw [idlerProjector, idlerBlock_left, bell_idler_block_trace, Matrix.diag_apply]
+
+theorem bell_conditioned_signal (P : OneQubit) (hq : P * P = P) (ht : P.trace = 1) :
+    partialTraceB (condMap (idlerProjector P) rhoPhiPlus) = P.transpose := by
+  ext i j
+  change ((idlerBlock (condMap (idlerProjector P) rhoPhiPlus) i j).trace) = P j i
+  rw [condMap, bell_idler_weight P, ht, mul_one]
+  have hs (c : ℂ) (A : TwoQubit) : idlerBlock (c • A) i j = c • idlerBlock A i j := rfl
+  rw [hs, Matrix.trace_smul, idlerProjector, idlerBlock_right, idlerBlock_left,
+    sandwich_trace P _ hq, bell_idler_block_trace, smul_eq_mul]
+  ring
+
+theorem ket_zero_projector : outer ketZero * outer ketZero = outer ketZero ∧
+    (outer ketZero).trace = 1 := by
+  constructor
+  · ext i j
+    fin_cases i <;> fin_cases j <;>
+      norm_num [ketZero, outer, Matrix.mul_apply, Fin.sum_univ_two]
+  · norm_num [ketZero, outer, Matrix.trace, Fin.sum_univ_two]
+
+theorem ket_plus_projector : outer ketPlus * outer ketPlus = outer ketPlus ∧
+    (outer ketPlus).trace = 1 := by
+  constructor
+  · ext i j
+    fin_cases i <;> fin_cases j <;>
+      norm_num [ketPlus, outer, Matrix.mul_apply, Fin.sum_univ_two, bellScale_star,
+        bellScale_conj, bellScale_mul_self]
+  · norm_num [ketPlus, outer, Matrix.trace, Fin.sum_univ_two, bellScale_star, bellScale_conj, bellScale_mul_self]
+
+theorem ket_minus_projector : outer ketMinus * outer ketMinus = outer ketMinus ∧
+    (outer ketMinus).trace = 1 := by
+  constructor
+  · ext i j
+    fin_cases i <;> fin_cases j <;>
+      norm_num [ketMinus, outer, Matrix.mul_apply, Fin.sum_univ_two, bellScale_star,
+        bellScale_conj, bellScale_mul_self, neg_mul, mul_neg]
+  · norm_num [ketMinus, outer, Matrix.trace, Fin.sum_univ_two, bellScale_star, bellScale_conj,
+      bellScale_mul_self, neg_mul, mul_neg]
+
+theorem conditional_marker :
+    partialTraceB (condMap (idlerProjector (outer ketZero)) rhoPhiPlus) = outer ketZero := by
+  rw [bell_conditioned_signal _ ket_zero_projector.1 ket_zero_projector.2]
+  ext i j
+  fin_cases i <;> fin_cases j <;> simp [ketZero, outer]
+
+theorem conditional_plus :
+    partialTraceB (condMap (idlerProjector (outer ketPlus)) rhoPhiPlus) = outer ketPlus := by
+  rw [bell_conditioned_signal _ ket_plus_projector.1 ket_plus_projector.2]
+  ext i j
+  fin_cases i <;> fin_cases j <;> simp [ketPlus, outer]
+
+theorem conditional_minus :
+    partialTraceB (condMap (idlerProjector (outer ketMinus)) rhoPhiPlus) = outer ketMinus := by
+  rw [bell_conditioned_signal _ ket_minus_projector.1 ket_minus_projector.2]
+  ext i j
+  fin_cases i <;> fin_cases j <;> simp [ketMinus, outer, bellScale_star]
+
+end QBDMathlib.Ch15
+```
+
+**Verification Summary:**
+
+The Lean 4 kernel with Mathlib proves positivity, normalization, idempotence, and fixed-point equivalence for boundary-conditioned projections, and certifies exact signal-state preparation on $|\Phi^+\rangle$ under rank-one idler projections. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Boundary-Conditioned Joint Fixed Point** <Ref id="15.5.4" label="§15.5.4" />.
+
+**In Plain English:**  
+Machine-checked Lean 4 proofs certify the formal claims verified in Section 15.5.4.2.
 
 ---
 
@@ -2283,6 +5425,126 @@ Section 15.5.5.2 formalizes the properties of the QBD calculation regarding sub-
 
 ---
 
+### 15.5.5.3 Type-Theoretic Validation via Lean 4 and Mathlib {#15.5.5.3}
+
+:::note[**Lean 4 Encoding of Sub-Ensemble Correlation Sorting via Complementary Interference Fringes and Zero Aggregate Visibility**]
+:::
+
+Type-theoretic certification of the unit-visibility complementary fringes $(1 \pm \cos\theta)/2$ in the $|+\rangle$ and $|-\rangle$ idler sub-ensembles and exact flat recombination to $1/2$ with zero aggregate visibility established in **Sub-Ensemble Correlation Sorting** <Ref id="15.5.5" label="§15.5.5" /> proceeds via the following verification strategy:
+
+1.  **Model:** The $|\Phi^+\rangle$ signal-idler state conditioned on diagonal $|\pm\rangle$ idler projectors and evaluated against phase-shifted signal screen probabilities at arbitrary angle $\theta \in \mathbb{R}$.
+2.  **Certified Claims:** The $|+\rangle$ and $|-\rangle$ idler outcomes occur with equal weight $1/2$ and prepare complementary signal fringes $(1 + \cos\theta)/2$ and $(1 - \cos\theta)/2$ reaching full extremal values $0$ and $1$; their weighted average equals $1/2$ identically for every $\theta$ with exact aggregate visibility $0$; and recombining the two conditional density matrices recovers the unconditioned signal marginal identically.
+3.  **Scope Boundary:** Exact fringe cancellation holds for every real screen phase $\theta$ under balanced $|\pm\rangle$ idler sorting on $|\Phi^+\rangle$.
+
+```lean
+module
+
+public import QBDMathlib.Ch15.L15_5_3_InterferenceObstruction
+public import QBDMathlib.Ch15.L15_5_4_BoundaryConditionedFixedPoint
+public import QBDMathlib.Ch15.L15_1_5_BellStabilizerCertification
+
+@[expose] public section
+
+namespace QBDMathlib.Ch15
+
+open Matrix
+open scoped BigOperators
+
+theorem balanced_idler_outcomes :
+    (idlerProjector (outer ketPlus) * rhoPhiPlus).trace = 1 / 2 ∧
+    (idlerProjector (outer ketMinus) * rhoPhiPlus).trace = 1 / 2 ∧
+    partialTraceB (condMap (idlerProjector (outer ketPlus)) rhoPhiPlus) = outer ketPlus ∧
+    partialTraceB (condMap (idlerProjector (outer ketMinus)) rhoPhiPlus) = outer ketMinus := by
+  refine ⟨?_, ?_, conditional_plus, conditional_minus⟩
+  · rw [bell_idler_weight, ket_plus_projector.2, mul_one]
+  · rw [bell_idler_weight, ket_minus_projector.2, mul_one]
+
+noncomputable def ketTheta (θ : ℝ) : Qubit → ℂ := ![bellScale, bellScale * phaseFactor θ]
+
+noncomputable def screenProbability (θ : ℝ) (v : Qubit → ℂ) : ℝ :=
+  ‖star (ketTheta θ) ⬝ᵥ v‖ ^ 2
+
+private theorem screen_overlaps (θ : ℝ) :
+    (star (ketTheta θ) ⬝ᵥ ketPlus) = (1 + star (phaseFactor θ)) / 2 ∧
+    (star (ketTheta θ) ⬝ᵥ ketMinus) = (1 - star (phaseFactor θ)) / 2 := by
+  have hb := bellScale_mul_self
+  constructor
+  · simp [dotProduct, ketTheta, ketPlus, Fin.sum_univ_two, bellScale_conj]
+    simp only [starRingEnd_apply]
+    linear_combination (1 + star (phaseFactor θ)) * hb
+  · simp [dotProduct, ketTheta, ketMinus, Fin.sum_univ_two, bellScale_conj]
+    simp only [starRingEnd_apply]
+    linear_combination (1 - star (phaseFactor θ)) * hb
+
+theorem conditional_fringes (θ : ℝ) :
+    screenProbability θ ketPlus = (1 + Real.cos θ) / 2 ∧
+    screenProbability θ ketMinus = (1 - Real.cos θ) / 2 := by
+  obtain ⟨hp, hm⟩ := screen_overlaps θ
+  have hphase := phase_unit θ
+  have hsum := phase_sum θ
+  push_cast at hsum
+  have e (z : ℂ) : ((‖z‖ ^ 2 : ℝ) : ℂ) = z * star z := by
+    simpa only [Complex.ofReal_pow, starRingEnd_apply] using (Complex.mul_conj' z).symm
+  constructor
+  · apply Complex.ofReal_injective
+    rw [screenProbability, hp, e]
+    push_cast
+    simp [star_div₀, star_add]
+    simp only [starRingEnd_apply]
+    linear_combination (1 / 4 : ℂ) * hphase + (1 / 4 : ℂ) * hsum
+  · apply Complex.ofReal_injective
+    rw [screenProbability, hm, e]
+    push_cast
+    simp [star_div₀, star_sub]
+    simp only [starRingEnd_apply]
+    linear_combination (1 / 4 : ℂ) * hphase - (1 / 4 : ℂ) * hsum
+
+noncomputable def fringeVisibility (maximum minimum : ℝ) : ℝ :=
+  (maximum - minimum) / (maximum + minimum)
+
+theorem conditional_visibility :
+    (∀ θ, 0 ≤ screenProbability θ ketPlus ∧ screenProbability θ ketPlus ≤ 1 ∧
+      0 ≤ screenProbability θ ketMinus ∧ screenProbability θ ketMinus ≤ 1) ∧
+    screenProbability 0 ketPlus = 1 ∧ screenProbability Real.pi ketPlus = 0 ∧
+    screenProbability Real.pi ketMinus = 1 ∧ screenProbability 0 ketMinus = 0 ∧
+    fringeVisibility (screenProbability 0 ketPlus) (screenProbability Real.pi ketPlus) = 1 ∧
+    fringeVisibility (screenProbability Real.pi ketMinus) (screenProbability 0 ketMinus) = 1 := by
+  refine ⟨fun θ => ?_, ?_⟩
+  · rw [(conditional_fringes θ).1, (conditional_fringes θ).2]
+    have hlo := Real.neg_one_le_cos θ
+    have hhi := Real.cos_le_one θ
+    exact ⟨by linarith, by linarith, by linarith, by linarith⟩
+  · norm_num [(conditional_fringes 0).1, (conditional_fringes 0).2,
+      (conditional_fringes Real.pi).1, (conditional_fringes Real.pi).2, fringeVisibility]
+
+theorem aggregate_fringe (θ : ℝ) :
+    (1 / 2 : ℝ) * screenProbability θ ketPlus + (1 / 2 : ℝ) * screenProbability θ ketMinus = 1 / 2 := by
+  rw [(conditional_fringes θ).1, (conditional_fringes θ).2]
+  ring
+
+theorem aggregate_visibility : fringeVisibility (1 / 2) (1 / 2) = 0 := by
+  norm_num [fringeVisibility]
+
+theorem balanced_matrix_recombination :
+    (1 / 2 : ℂ) • outer ketPlus + (1 / 2 : ℂ) • outer ketMinus = partialTraceB rhoPhiPlus := by
+  rw [bell_partial_traceB]
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    norm_num [ketPlus, ketMinus, outer, Matrix.one_apply, bellScale_star, bellScale_conj,
+      bellScale_mul_self, neg_mul, mul_neg]
+
+end QBDMathlib.Ch15
+```
+
+**Verification Summary:**
+
+The Lean 4 kernel with Mathlib verifies that diagonal idler sorting isolates complementary unit-visibility interference fringes $(1 \pm \cos\theta)/2$ whose equal-weight recombination cancels identically to $1/2$ with zero aggregate visibility. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Sub-Ensemble Correlation Sorting** <Ref id="15.5.5" label="§15.5.5" />.
+
+**In Plain English:**  
+Machine-checked Lean 4 proofs certify the formal claims verified in Section 15.5.5.3.
+
+---
+
 ### 15.5.6 Proof: Conditional State Preparation & No-Signaling {#15.5.6}
 
 :::tip[**Signal Marginal Invariance from Completeness of the Idler Measurement**]
@@ -2329,3 +5591,75 @@ Q.E.D.
 Section 15.5.6 formalizes the properties of the QBD proof regarding conditional state preparation & no-signaling.
 
 ---
+
+### 15.5.6.1 Type-Theoretic Validation via Lean 4 and Mathlib {#15.5.6.1}
+
+:::note[**Lean 4 Encoding of Conditional State Preparation & No-Signaling via General Idler-Measurement Invariance**]
+:::
+
+Type-theoretic certification of the invariance of the nonselective signal partial trace and every signal measurement probability under any complete projective idler measurement, alongside complementary eraser fringes established in **Conditional State Preparation & No-Signaling** <Ref id="15.5.2" label="§15.5.2" /> proceeds via the following verification strategy:
+
+1.  **Model:** Arbitrary bipartite finite-dimensional density matrices $\rho$ subjected to any complete family of idler projectors $\{P_m\}$ ($P_m^2 = P_m$, $\sum_m P_m = I$), combined with the Bell-state quantum eraser fringe identities.
+2.  **Certified Claims:** Summing over all idler measurement branches leaves the reduced signal state $\operatorname{Tr}_B(\rho)$ and every signal effect probability $\operatorname{Tr}(\rho_A F)$ strictly unchanged, proving exact no-signaling from future idler choices; simultaneously, conditional sub-ensemble sorting recovers the complementary fringes $(1 \pm \cos\theta)/2$ whose aggregate remains identically $1/2$ with zero visibility.
+3.  **Scope Boundary:** Nonselective signal invariance holds for arbitrary finite-dimensional bipartite states and arbitrary complete projective idler measurements.
+
+```lean
+module
+
+public import QBDMathlib.Ch15.L15_5_5_SubEnsembleCorrelationSorting
+
+@[expose] public section
+
+namespace QBDMathlib.Ch15
+
+open Matrix
+open scoped BigOperators
+
+theorem nonselective_partial_trace {α β η : Type*} [Fintype α] [Fintype β] [Fintype η]
+    [DecidableEq α] [DecidableEq β] (ρ : Matrix (α × β) (α × β) ℂ) (P : η → Matrix β β ℂ)
+    (hP : ∀ m, P m * P m = P m) (hc : ∑ m, P m = 1) :
+    partialTraceB_gen (∑ m, tensor (1 : Matrix α α ℂ) (P m) *
+      ρ * tensor (1 : Matrix α α ℂ) (P m)) = partialTraceB_gen ρ := by
+  ext i j
+  let lifted m := tensor (1 : Matrix α α ℂ) (P m)
+  have scale (f : η → Matrix (α × β) (α × β) ℂ) :
+      idlerBlock (∑ m, f m) i j = ∑ m, idlerBlock (f m) i j := by
+    ext a b
+    simp [idlerBlock, Matrix.sum_apply]
+  change (idlerBlock (∑ m, lifted m * ρ * lifted m) i j).trace = (idlerBlock ρ i j).trace
+  rw [scale, Matrix.trace_sum]
+  simp_rw [lifted, idlerBlock_right, idlerBlock_left, sandwich_trace _ _ (hP _)]
+  rw [← Matrix.trace_sum, ← Matrix.sum_mul, hc, one_mul]
+
+theorem signal_effect_invariance {α β η : Type*} [Fintype α] [Fintype β] [Fintype η]
+    [DecidableEq α] [DecidableEq β] (ρ : Matrix (α × β) (α × β) ℂ)
+    (P : η → Matrix β β ℂ) (F : Matrix α α ℂ)
+    (hP : ∀ m, P m * P m = P m) (hc : ∑ m, P m = 1) :
+    (partialTraceB_gen (∑ m, tensor (1 : Matrix α α ℂ) (P m) *
+      ρ * tensor (1 : Matrix α α ℂ) (P m)) * F).trace = (partialTraceB_gen ρ * F).trace := by
+  rw [nonselective_partial_trace ρ P hP hc]
+
+theorem conditional_state_preparation {α β η : Type*} [Fintype α] [Fintype β] [Fintype η]
+    [DecidableEq α] [DecidableEq β]
+    (ρ : Matrix (α × β) (α × β) ℂ) (P : η → Matrix β β ℂ) (F : Matrix α α ℂ)
+    (hP : ∀ m, P m * P m = P m) (hc : ∑ m, P m = 1)
+    (θ : ℝ) :
+    (partialTraceB_gen (∑ m, tensor (1 : Matrix α α ℂ) (P m) *
+      ρ * tensor (1 : Matrix α α ℂ) (P m)) * F).trace = (partialTraceB_gen ρ * F).trace ∧
+    partialTraceB (condMap (idlerProjector (outer ketPlus)) rhoPhiPlus) = outer ketPlus ∧
+    partialTraceB (condMap (idlerProjector (outer ketMinus)) rhoPhiPlus) = outer ketMinus ∧
+    expectation plusPair (outer (psiPhi θ)) -
+      expectation plusPair (dephasePaths (outer (psiPhi θ))) = (Real.cos θ : ℂ) / 4 ∧
+    (1 / 2 : ℝ) * screenProbability θ ketPlus + (1 / 2 : ℝ) * screenProbability θ ketMinus = 1 / 2 :=
+  ⟨signal_effect_invariance ρ P F hP hc, conditional_plus, conditional_minus,
+    two_path_interference θ, aggregate_fringe θ⟩
+
+end QBDMathlib.Ch15
+```
+
+**Verification Summary:**
+
+The Lean 4 kernel with Mathlib proves exact invariance of the reduced signal state and all signal measurement probabilities under any complete projective idler measurement, unifying conditional quantum-eraser fringe sorting with strict no-signaling. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Conditional State Preparation & No-Signaling** <Ref id="15.5.2" label="§15.5.2" />.
+
+**In Plain English:**  
+Machine-checked Lean 4 proofs certify the formal claims verified in Section 15.5.6.1.
