@@ -1,4 +1,8 @@
 import QBDMathlib.Ch09.Defs
+import QBDMathlib.Ch09.L9_1_2_RankConditions
+import QBDMathlib.Ch09.L9_1_3_LowerRankExclusion
+import QBDMathlib.Ch09.L9_1_4_CandidateElimination
+import QBDMathlib.Ch09.T9_1_1_MinimalGUTUniqueness
 import QBDMathlib.Ch09.L9_2_10_EncodedControlCorrespondence
 import QBDMathlib.Ch09.L9_2_11_ClosedLieAlgebra
 import QBDMathlib.Ch09.L9_2_12_AntiFundamentalMultiplet

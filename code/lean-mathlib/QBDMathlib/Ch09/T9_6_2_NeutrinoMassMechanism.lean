@@ -10,6 +10,42 @@ namespace QBDMathlib.Ch09
 noncomputable section
 
 open QBD.Ch09
+open scoped Matrix BigOperators
+
+def casimir {ι : Type*} [Fintype ι] {n : ℕ} (T : ι → Matrix (Fin n) (Fin n) ℂ) :
+    Matrix (Fin n) (Fin n) ℂ := ∑ a, T a * T a
+
+theorem casimir_quadratic_form {ι : Type*} [Fintype ι] {n : ℕ}
+    (T : ι → Matrix (Fin n) (Fin n) ℂ) (hT : ∀ a, (T a).conjTranspose = T a)
+    (s : Fin n → ℂ) :
+    (star s ⬝ᵥ (casimir T *ᵥ s)).re = ∑ a, ∑ i, Complex.normSq ((T a *ᵥ s) i) := by
+  rw [casimir, Matrix.sum_mulVec, dotProduct_sum, Complex.re_sum]
+  apply Finset.sum_congr rfl
+  intro a _
+  have hstar : star (T a *ᵥ s) = star s ᵥ* T a := by rw [Matrix.star_mulVec, hT a]
+  rw [← Matrix.mulVec_mulVec, Matrix.dotProduct_mulVec, ← hstar, dotProduct, Complex.re_sum]
+  apply Finset.sum_congr rfl
+  intro i _
+  simp [← Complex.normSq_eq_conj_mul_self]
+
+theorem gauge_singlet_iff_casimir_zero {ι : Type*} [Fintype ι] {n : ℕ}
+    (T : ι → Matrix (Fin n) (Fin n) ℂ) (hT : ∀ a, (T a).conjTranspose = T a)
+    (s : Fin n → ℂ) :
+    (∀ a, T a *ᵥ s = 0) ↔ casimir T *ᵥ s = 0 := by
+  constructor
+  · intro h
+    simp [casimir, Matrix.sum_mulVec, ← Matrix.mulVec_mulVec, h]
+  · intro h a
+    have hz : ∑ a, ∑ i, Complex.normSq ((T a *ᵥ s) i) = 0 := by
+      rw [← casimir_quadratic_form T hT s, h]
+      simp
+    have ha := (Finset.sum_eq_zero_iff_of_nonneg
+      (fun a _ => Finset.sum_nonneg (fun i _ => Complex.normSq_nonneg ((T a *ᵥ s) i)))).mp
+      hz a (Finset.mem_univ a)
+    funext i
+    exact Complex.normSq_eq_zero.mp
+      ((Finset.sum_eq_zero_iff_of_nonneg (fun i _ => Complex.normSq_nonneg ((T a *ᵥ s) i))).mp
+        ha i (Finset.mem_univ i))
 
 def matchedHeavyMass : ℝ := 2.36 * 10 ^ 16
 

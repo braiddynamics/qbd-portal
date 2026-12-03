@@ -2,32 +2,6 @@ import Std
 
 namespace QBD.Ch09
 
-inductive SimpleLieType where
-  | A (n : Nat) (valid : 1 ≤ n)
-  | B (n : Nat) (valid : 2 ≤ n)
-  | C (n : Nat) (valid : 2 ≤ n)
-  | D (n : Nat) (valid : 4 ≤ n)
-  | G₂ | F₄ | E₆ | E₇ | E₈
-  deriving DecidableEq
-
-def SimpleLieType.rank : SimpleLieType → Nat
-  | .A n _ | .B n _ | .C n _ | .D n _ => n
-  | .G₂ => 2
-  | .F₄ => 4
-  | .E₆ => 6
-  | .E₇ => 7
-  | .E₈ => 8
-
-/-- The highest-weight duality classification for the compact simple types.
-The two rank-two labels B₂ and C₂ describe isomorphic Lie algebras. -/
-def SimpleLieType.hasComplexIrrep : SimpleLieType → Bool
-  | .A n _ => 2 ≤ n
-  | .D n _ => n % 2 == 1
-  | .E₆ => true
-  | _ => false
-
-def A₄ : SimpleLieType := .A 4 (by decide)
-
 abbrev Generator := Fin 4
 abbrev BraidWord := List (Generator × Bool)
 

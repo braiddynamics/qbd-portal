@@ -2,6 +2,15 @@ import QBD.Ch09.Defs
 
 namespace QBD.Ch09
 
+theorem quadratic_torsional_cost (k : Int) (hk : k ≠ 0) :
+    0 < k * k + (-k) * (-k) ∧ k * k + (-k) * (-k) = 2 * (k * k) := by
+  have hp : 0 < k * k := by
+    rcases Int.lt_or_gt_of_ne hk with h | h
+    · exact Int.mul_pos_of_neg_of_neg h h
+    · exact Int.mul_pos h h
+  simp only [Int.neg_mul, Int.mul_neg, Int.neg_neg]
+  omega
+
 theorem neutral_permutation_fixed (w₁ w₂ w₃ : Int) (h₁₂ : w₁ = w₂) (h₂₃ : w₂ = w₃)
     (neutral : w₁ + w₂ + w₃ = 0) : w₁ = 0 ∧ w₂ = 0 ∧ w₃ = 0 := by omega
 

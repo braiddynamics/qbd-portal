@@ -3,6 +3,7 @@ module
 public import QBDMathlib.Ch09.L9_4_3_InteractionVertex
 public import QBDMathlib.Ch09.L9_4_4_FragmentationTunneling
 public import QBDMathlib.Ch09.L9_2_11_ClosedLieAlgebra
+public import QBDMathlib.Ch09.L9_2_13_AntisymmetricMultiplet
 public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 
@@ -35,6 +36,27 @@ def leptoquarkSubspace : Submodule ℝ M5 := supportedSu5 fun i j => sectorTag i
 
 def leptoquarkMatrix (B : Matrix Color Weak ℂ) : M5 :=
   Matrix.reindex sectorIndex sectorIndex (Matrix.fromBlocks 0 B (-B.conjTranspose) 0)
+
+def upperBlock (B : Matrix Color Weak ℂ) : M5 :=
+  Matrix.reindex sectorIndex sectorIndex (Matrix.fromBlocks 0 B 0 0)
+
+def lowerBlock (B : Matrix Color Weak ℂ) : M5 :=
+  Matrix.reindex sectorIndex sectorIndex (Matrix.fromBlocks 0 0 (-B.conjTranspose) 0)
+
+theorem leptoquark_hypercharge_commutator (B : Matrix Color Weak ℂ) :
+    ⁅hypercharge, upperBlock B⁆ = (-5 / 6 : ℂ) • upperBlock B ∧
+    ⁅hypercharge, lowerBlock B⁆ = (5 / 6 : ℂ) • lowerBlock B := by
+  change (_ * _ - _ * _ = _) ∧ (_ * _ - _ * _ = _)
+  rw [← hypercharge_reindex]
+  simp only [upperBlock, lowerBlock, ← Matrix.coe_reindexLinearEquiv (R := ℂ) (A := ℂ)]
+  constructor <;>
+    rw [Matrix.reindexLinearEquiv_mul, Matrix.reindexLinearEquiv_mul, ← map_sub, ← map_smul] <;>
+    apply congrArg (Matrix.reindexLinearEquiv ℂ ℂ sectorIndex sectorIndex) <;>
+    simp only [hyperchargeBlockDiagonal, Matrix.fromBlocks_multiply, sub_eq_add_neg,
+      Matrix.fromBlocks_neg, Matrix.fromBlocks_add, Matrix.fromBlocks_smul, Matrix.smul_mul,
+      Matrix.mul_smul, Matrix.one_mul, Matrix.mul_one, Matrix.mul_zero, Matrix.zero_mul,
+      smul_zero, zero_add, add_zero, neg_zero, ← neg_smul, ← add_smul] <;>
+    norm_num
 
 theorem leptoquarkMatrix_mem (B : Matrix Color Weak ℂ) :
     leptoquarkMatrix B ∈ leptoquarkSubspace := by

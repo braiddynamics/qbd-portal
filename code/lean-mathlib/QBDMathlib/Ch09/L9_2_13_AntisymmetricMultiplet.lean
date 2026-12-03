@@ -1,6 +1,7 @@
 module
 
 public import QBDMathlib.Ch09.L9_2_12_AntiFundamentalMultiplet
+public import QBDMathlib.Ch09.L9_4_3_InteractionVertex
 
 @[expose] public section
 
@@ -148,7 +149,7 @@ private theorem extAction_sub (T U : M5) (D : Skew5) :
   simp only [extAction_val, Submodule.coe_sub, Matrix.transpose_sub]
   noncomm_ring
 
-private theorem imaginary_diagonal_mem (d : Fin 5 → ℝ) (hd : ∑ i, d i = 0) :
+theorem imaginary_diagonal_mem (d : Fin 5 → ℝ) (hd : ∑ i, d i = 0) :
     Matrix.diagonal (fun i => Complex.I * (d i : ℂ)) ∈ su5 := by
   constructor
   · ext i j
@@ -306,6 +307,62 @@ theorem exterior_blocks (C : Matrix Color Color ℂ) (L : Matrix Weak Weak ℂ)
         (-(C * Q + Q * L.transpose).transpose) (L * S + S * L.transpose) := by
   simp [Matrix.fromBlocks_transpose, Matrix.fromBlocks_multiply, Matrix.fromBlocks_add,
     Matrix.transpose_add, Matrix.transpose_mul, add_comm]
+
+def hyperchargeBlockDiagonal : Matrix StandardModelIndex StandardModelIndex ℂ :=
+  Matrix.fromBlocks ((-1 / 3 : ℂ) • (1 : Matrix Color Color ℂ)) 0 0
+    ((1 / 2 : ℂ) • (1 : Matrix Weak Weak ℂ))
+
+theorem hypercharge_reindex :
+    Matrix.reindex sectorIndex sectorIndex hyperchargeBlockDiagonal = hypercharge := by
+  have hc (i : Color) : (sectorIndex (.inl i)).val < 3 := i.isLt
+  have hw (i : Weak) : ¬ (sectorIndex (.inr i)).val < 3 := by
+    change ¬ 3 + i.val < 3
+    omega
+  ext i j
+  obtain ⟨i, rfl⟩ := sectorIndex.surjective i
+  obtain ⟨j, rfl⟩ := sectorIndex.surjective j
+  cases i <;> cases j <;>
+    simp [hyperchargeBlockDiagonal, hypercharge, Matrix.reindex_apply, Matrix.submatrix_apply,
+      Matrix.diagonal_apply, Matrix.one_apply, hc, hw]
+
+/-- The `uᶜ`, `Q_L`, and `eᶜ` exterior blocks have charges −2/3, 1/6, and 1. -/
+theorem exterior_hypercharge_blocks (D : Skew5) (P : Matrix Color Color ℂ)
+    (Q : Matrix Color Weak ℂ) (S : Matrix Weak Weak ℂ)
+    (hD : D.val = Matrix.reindex sectorIndex sectorIndex (Matrix.fromBlocks P Q (-Q.transpose) S)) :
+    (extAction hypercharge D).val = Matrix.reindex sectorIndex sectorIndex
+      (Matrix.fromBlocks ((-2 / 3 : ℂ) • P) ((1 / 6 : ℂ) • Q)
+        (-((1 / 6 : ℂ) • Q).transpose) S) := by
+  rw [extAction_val, ← hypercharge_reindex, hD, Matrix.transpose_reindex]
+  simp only [← Matrix.coe_reindexLinearEquiv (R := ℂ) (A := ℂ)]
+  rw [Matrix.reindexLinearEquiv_mul, Matrix.reindexLinearEquiv_mul, ← map_add]
+  apply congrArg (Matrix.reindexLinearEquiv ℂ ℂ sectorIndex sectorIndex)
+  rw [hyperchargeBlockDiagonal, exterior_blocks]
+  simp only [Matrix.transpose_smul, Matrix.transpose_one, Matrix.smul_mul, Matrix.mul_smul,
+    Matrix.one_mul, Matrix.mul_one, ← add_smul]
+  norm_num
+
+theorem exterior_diagonal_apply (a : Fin 5 → ℂ) (D : Skew5) (i j : Fin 5) :
+    (extAction (Matrix.diagonal a) D).val i j = (a i + a j) * D.val i j := by
+  simp [Matrix.diagonal_mul, Matrix.mul_diagonal, add_mul, mul_comm]
+
+theorem exterior_diagonal_matrix (a : Fin 5 → ℂ) :
+    LinearMap.toMatrix exteriorBasis exteriorBasis (extAction (Matrix.diagonal a)) =
+      Matrix.diagonal (fun p : Pair5 => a p.val.1 + a p.val.2) := by
+  ext p q
+  rw [LinearMap.toMatrix_apply]
+  have h : extAction (Matrix.diagonal a) (exteriorBasis q) =
+      (a q.val.1 + a q.val.2) • exteriorBasis q := by
+    apply skewCoordinates.injective
+    funext r
+    change (extAction (Matrix.diagonal a) (exteriorBasis q)).val r.val.1 r.val.2 =
+      ((a q.val.1 + a q.val.2) • skewCoordinates (exteriorBasis q)) r
+    rw [exterior_diagonal_apply]
+    change (a r.val.1 + a r.val.2) * skewCoordinates (exteriorBasis q) r = _
+    simp only [exteriorBasis, Basis.map_apply, LinearEquiv.apply_symm_apply,
+      Pi.basisFun_apply, Pi.smul_apply, smul_eq_mul]
+    by_cases hr : r = q <;> simp [hr]
+  rw [h, map_smul, Basis.repr_self]
+  by_cases hp : p = q <;> simp [hp]
 
 /-- Coordinates of the determinant pairing of the color exterior square with
 the color fundamental. In these coordinates the action is the dual. -/
