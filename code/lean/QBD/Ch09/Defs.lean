@@ -75,4 +75,24 @@ def rungSign (m : Fin 8) : Rat := bitSign (referenceBit m)
 def signedCheck (r : Fin 5) (m : Fin 7) (w : RungWord) : Rat :=
   rungSign 0 * rungSign m.succ * bitSign (w r 0) * bitSign (w r m.succ)
 
+/-- Two segment writhe triples and the local complexity of their fold. -/
+structure FoldedBraid where
+  plusSeg : Fin 3 → Int
+  minusSeg : Fin 3 → Int
+  foldComplexity : Nat
+
+def FoldedBraid.netWrithe (b : FoldedBraid) : Int :=
+  (b.plusSeg 0 + b.plusSeg 1 + b.plusSeg 2) + (b.minusSeg 0 + b.minusSeg 1 + b.minusSeg 2)
+
+def FoldedBraid.isNeutral (b : FoldedBraid) : Prop := b.netWrithe = 0
+
+def FoldedBraid.isColorSinglet (b : FoldedBraid) : Prop :=
+  (b.plusSeg 0 = b.plusSeg 1 ∧ b.plusSeg 1 = b.plusSeg 2) ∧
+    (b.minusSeg 0 = b.minusSeg 1 ∧ b.minusSeg 1 = b.minusSeg 2)
+
+def FoldedBraid.isNontrivial (b : FoldedBraid) : Prop := 0 < b.foldComplexity
+
+def FoldedBraid.modeledMass (b : FoldedBraid) (massPerUnit : Nat) : Nat :=
+  massPerUnit * b.foldComplexity
+
 end QBD.Ch09

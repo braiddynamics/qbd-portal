@@ -6666,14 +6666,30 @@ The **Folded Topology** representing the neutrino is topologically defined as a 
 2.  **Color Singlet:** Invariance under color permutations.
 3.  **Non-Triviality:** Existence of non-zero local complexity at the fold vertex, enabling non-zero mass generation.
 
-The excerpt verifies writhe cancellation and positive modeled mass given opposite writhes and positive fold cost. The folded graph, color action on it, and minimality have no corresponding Lean definition.
+**Lean 4 (`QBD.Ch09.Defs`):**
 
-**Lean 4 (`QBD.Ch09.L9_6_3_NeutralityVerification`):**
+Lean models two segment writhe triples, neutrality by total writhe, color-singlet invariance by equality within each triple, and positive fold complexity with proportional modeled mass, while uniqueness of the full graph fold remains outside this finite algebraic model.
+
 ```lean
-theorem folded_writhe_and_mass (wPlus wMinus : Int) (foldCost massPerUnit : Nat)
-    (opposite : wMinus = -wPlus) (hFold : 0 < foldCost) (hMass : 0 < massPerUnit) :
-    wPlus + wMinus = 0 ∧ 0 < massPerUnit * foldCost :=
-  ⟨by omega, Nat.mul_pos hMass hFold⟩
+/-- Two segment writhe triples and the local complexity of their fold. -/
+structure FoldedBraid where
+  plusSeg : Fin 3 → Int
+  minusSeg : Fin 3 → Int
+  foldComplexity : Nat
+
+def FoldedBraid.netWrithe (b : FoldedBraid) : Int :=
+  (b.plusSeg 0 + b.plusSeg 1 + b.plusSeg 2) + (b.minusSeg 0 + b.minusSeg 1 + b.minusSeg 2)
+
+def FoldedBraid.isNeutral (b : FoldedBraid) : Prop := b.netWrithe = 0
+
+def FoldedBraid.isColorSinglet (b : FoldedBraid) : Prop :=
+  (b.plusSeg 0 = b.plusSeg 1 ∧ b.plusSeg 1 = b.plusSeg 2) ∧
+    (b.minusSeg 0 = b.minusSeg 1 ∧ b.minusSeg 1 = b.minusSeg 2)
+
+def FoldedBraid.isNontrivial (b : FoldedBraid) : Prop := 0 < b.foldComplexity
+
+def FoldedBraid.modeledMass (b : FoldedBraid) (massPerUnit : Nat) : Nat :=
+  massPerUnit * b.foldComplexity
 ```
 
 **In Plain English:**  
@@ -6767,7 +6783,7 @@ Type-theoretic certification of the permutation-fixed electrical neutrality and 
 3.  **Scope Boundary:** Neutrality is certified for the discrete permutation-fixed zero-writhe configuration. Dynamical seesaw eigenvalue diagonalization is certified separately in the subsequent Mathlib module.
 
 ```lean
-import Std
+import QBD.Ch09.Defs
 
 namespace QBD.Ch09
 
@@ -6779,12 +6795,36 @@ theorem folded_writhe_and_mass (wPlus wMinus : Int) (foldCost massPerUnit : Nat)
     wPlus + wMinus = 0 ∧ 0 < massPerUnit * foldCost :=
   ⟨by omega, Nat.mul_pos hMass hFold⟩
 
+theorem foldedBraid_opposite_neutral_singlet_massive (b : FoldedBraid) (massPerUnit : Nat)
+    (opposite : ∀ i, b.minusSeg i = -b.plusSeg i)
+    (uniform : b.plusSeg 0 = b.plusSeg 1 ∧ b.plusSeg 1 = b.plusSeg 2)
+    (hFold : b.isNontrivial) (hMass : 0 < massPerUnit) :
+    b.isNeutral ∧ b.isColorSinglet ∧ 0 < b.modeledMass massPerUnit := by
+  refine ⟨?_, ?_, Nat.mul_pos hMass hFold⟩
+  · unfold FoldedBraid.isNeutral FoldedBraid.netWrithe
+    simp only [opposite]
+    omega
+  · unfold FoldedBraid.isColorSinglet
+    simp only [opposite, Int.neg_inj]
+    exact ⟨uniform, uniform⟩
+
+theorem foldedBraid_minimal_complexity (b : FoldedBraid) (hFold : b.isNontrivial) :
+    1 ≤ b.foldComplexity := hFold
+
+theorem foldedBraid_minimal_witness :
+    ∃ b : FoldedBraid, b.foldComplexity = 1 ∧ b.isNeutral ∧ b.isColorSinglet ∧ b.isNontrivial := by
+  let b : FoldedBraid := ⟨fun _ => 1, fun _ => -1, 1⟩
+  have hFold : b.isNontrivial := Nat.zero_lt_one
+  obtain ⟨hNeutral, hSinglet, _⟩ :=
+    foldedBraid_opposite_neutral_singlet_massive b 1 (fun _ => rfl) ⟨rfl, rfl⟩ hFold (by decide)
+  exact ⟨b, rfl, hNeutral, hSinglet, hFold⟩
+
 end QBD.Ch09
 ```
 
 **Verification Summary:**
 
-The machine-checked proofs confirm $S_3$-permutation invariance of the neutral zero-writhe triple and exact zero total writhe with positive folded complexity. Seesaw mass-matrix diagonalization is certified separately via Mathlib. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the neutrality claims of **Neutrality Verification** <Ref id="9.6.3" label="§9.6.3" />.
+The proofs establish neutrality, color-singlet labels, and positive modeled mass for opposite segment triples with uniform entries and positive fold cost and mass per unit, and exhibit a neutral, color-singlet fold attaining the minimum positive complexity of one. The machine-checked proofs confirm $S_3$-permutation invariance of the neutral zero-writhe triple and exact zero total writhe with positive folded complexity. Seesaw mass-matrix diagonalization is certified separately via Mathlib. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the neutrality claims of **Neutrality Verification** <Ref id="9.6.3" label="§9.6.3" />.
 
 **In Plain English:**  
 Section 9.6.3.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.

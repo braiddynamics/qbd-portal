@@ -71,4 +71,45 @@ theorem normalizable_traceless_stress_limit {R G : ℝ} (hR : 0 < R) (d h η : �
   simpa using normalizable_stress_limit hR d h 0 η g g' q r₁ r₂ hg hg'
     (fun z hz => by simpa using hq z hz) hr₁ hr₂
 
+theorem scalar_source_extraction (s : AsymptoticScalarData) :
+    Tendsto (fun z => z ^ (s.Δ - s.d) * s.field z) (𝓝[>] 0) (𝓝 s.φ₀) := by
+  have hgap : 0 < 2 * s.Δ - s.d := by linarith [s.aboveBreitenlohner]
+  have hpow : Tendsto (fun z : ℝ => z ^ (2 * s.Δ - s.d)) (𝓝[>] 0) (𝓝 0) := by
+    have hc := Real.continuousAt_rpow_const 0 (2 * s.Δ - s.d) (Or.inr hgap.le)
+    simpa only [Real.zero_rpow hgap.ne'] using hc.continuousWithinAt.tendsto
+  have hsum : Tendsto (fun z : ℝ => s.φ₀ + z ^ (2 * s.Δ - s.d) * s.φNorm +
+      z ^ (2 * s.Δ - s.d) * (s.remainder z / z ^ s.Δ)) (𝓝[>] 0) (𝓝 s.φ₀) := by
+    simpa only [zero_mul, add_zero] using
+      ((hpow.mul_const s.φNorm).const_add s.φ₀).add (hpow.mul s.remainder_little_o)
+  apply hsum.congr'
+  filter_upwards [self_mem_nhdsWithin (a := (0 : ℝ)) (s := Ioi 0)] with z hz
+  have hz' : 0 < z := hz
+  have hsource : z ^ (s.Δ - s.d) * z ^ (s.d - s.Δ) = 1 := by
+    rw [← Real.rpow_add hz', show s.Δ - s.d + (s.d - s.Δ) = 0 by ring, Real.rpow_zero]
+  have hnorm : z ^ (s.Δ - s.d) * z ^ s.Δ = z ^ (2 * s.Δ - s.d) := by
+    rw [← Real.rpow_add hz', show s.Δ - s.d + s.Δ = 2 * s.Δ - s.d by ring]
+  have hrem : z ^ (2 * s.Δ - s.d) * (s.remainder z / z ^ s.Δ) =
+      z ^ (s.Δ - s.d) * s.remainder z := by
+    rw [← hnorm]
+    field_simp [(Real.rpow_pos_of_pos hz' s.Δ).ne']
+  rw [s.expansion z hz', hrem, mul_add, mul_add, ← mul_assoc, hsource, one_mul, ← mul_assoc, hnorm]
+
+theorem scalar_response_extraction (s : AsymptoticScalarData) (hsource : s.φ₀ = 0) :
+    Tendsto (fun z => z ^ (-s.Δ) * s.field z) (𝓝[>] 0) (𝓝 s.φNorm) := by
+  have hsum : Tendsto (fun z => s.φNorm + s.remainder z / z ^ s.Δ)
+      (𝓝[>] 0) (𝓝 s.φNorm) := by
+    simpa only [add_zero] using s.remainder_little_o.const_add s.φNorm
+  apply hsum.congr'
+  filter_upwards [self_mem_nhdsWithin (a := (0 : ℝ)) (s := Ioi 0)] with z hz
+  have hz' : 0 < z := hz
+  rw [s.expansion z hz', hsource, mul_zero, zero_add, Real.rpow_neg hz'.le]
+  field_simp [(Real.rpow_pos_of_pos hz' s.Δ).ne']
+
+theorem feffermanGraham_stress_limit (fg : FeffermanGrahamData) :
+    Tendsto (fun z : ℝ => (fg.R / z) ^ (fg.d - 2) * (1 / (8 * Real.pi * fg.G)) *
+      (fg.R / (2 * z)) * (fg.g' z - fg.q z * fg.g z)) (𝓝[>] 0)
+      (𝓝 (fg.d * fg.R ^ (fg.d - 1) / (16 * Real.pi * fg.G) * (fg.h - fg.η * fg.trh))) :=
+  normalizable_stress_limit fg.hR fg.d fg.h fg.trh fg.η fg.g fg.g' fg.q fg.r₁ fg.r₂
+    fg.hg fg.hg' fg.hq fg.hr₁ fg.hr₂
+
 end QBDMathlib.Ch16
