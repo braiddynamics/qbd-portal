@@ -2080,7 +2080,7 @@ A vanishing linear combination of ordered Clifford monomials therefore sends $1$
 
 **II. Real Clifford Classification**
 
-The real Clifford algebra classification gives the following list for indices $j=0,\ldots,8$ <Cite id="A.11" label="(Atiyah et al., 1964)" />.
+The real Clifford algebra classification gives the following list for indices $j=0,\ldots,8$ <Cite id="A.13" label="(Atiyah et al., 1964)" />.
 
 | $j$ | $Cl_{0,j}$ | $\dim_{\mathbb R}S_{\min}$ |
 | ---: | --- | ---: |
@@ -2759,7 +2759,7 @@ The commuting pair contributes $11$ and the independent reparametrization ghosts
 
 **II. Decomposition of the Charge**
 
-Plane conformal normal ordering is used, with $G_m(z)G_m(w)\sim 2c_{\mathrm{mat}}/(3u^3)+2T_m(w)/u$ for the matter supercurrent $G_m$. In this normalization the standard RNS BRST charge has the decomposition below, with $\oint$ including the factor $1/(2\pi\mathrm{i})$, $T_* =T_m+T_{\beta\gamma}$ and $F=:\gamma^2:$ <Cite id="A.41" label="(Friedan et al., 1986)" />.
+Plane conformal normal ordering is used, with $G_m(z)G_m(w)\sim 2c_{\mathrm{mat}}/(3u^3)+2T_m(w)/u$ for the matter supercurrent $G_m$. In this normalization the standard RNS BRST charge has the decomposition below, with $\oint$ including the factor $1/(2\pi\mathrm{i})$, $T_* =T_m+T_{\beta\gamma}$ and $F=:\gamma^2:$ <Cite id="A.47" label="(Friedan et al., 1986)" />.
 
 $$
 A=\oint\bigl(cT_*+:bc\partial c:\bigr),\qquad
@@ -3964,7 +3964,7 @@ Hence the two lattices coincide.
 
 **III. Rank-Sixteen Root Count**
 
-For an even unimodular lattice of rank sixteen, $\langle v,v\rangle/2\in\mathbb Z$ gives invariance under $\tau\mapsto\tau+1$. The Gaussian bound on $\operatorname{Im}\tau\ge y_0>0$ gives uniform convergence there, so the theta function is holomorphic in the upper half-plane. Its nonnegative integral exponents give holomorphy at the cusp and constant term one. Under inversion the assumed factor $(-\mathrm{i}\tau)^8$ equals $\tau^8$. These two transformations generate the full modular group, giving weight eight. The valence formula bounds the cusp order of a nonzero holomorphic modular form of weight $k$ by $k/12$, since the other orders are nonnegative <Cite id="A.109" label="(Serre, 1973)" />. The difference $\Theta_\Gamma-E_4^2$ has weight eight and vanishing constant term. If nonzero it would have cusp order at least one, in conflict with $8/12<1$. Thus $\Theta_\Gamma=E_4^2$. The expansion $E_4=1+240\sum_{n\ge1}(\sum_{d\mid n}d^3)q^n$ gives coefficient $240\cdot1^3$ at $q=e^{2\pi\mathrm{i}\tau}$, and hence
+For an even unimodular lattice of rank sixteen, $\langle v,v\rangle/2\in\mathbb Z$ gives invariance under $\tau\mapsto\tau+1$. The Gaussian bound on $\operatorname{Im}\tau\ge y_0>0$ gives uniform convergence there, so the theta function is holomorphic in the upper half-plane. Its nonnegative integral exponents give holomorphy at the cusp and constant term one. Under inversion the assumed factor $(-\mathrm{i}\tau)^8$ equals $\tau^8$. These two transformations generate the full modular group, giving weight eight. The valence formula bounds the cusp order of a nonzero holomorphic modular form of weight $k$ by $k/12$, since the other orders are nonnegative <Cite id="A.121" label="(Serre, 1973)" />. The difference $\Theta_\Gamma-E_4^2$ has weight eight and vanishing constant term. If nonzero it would have cusp order at least one, in conflict with $8/12<1$. Thus $\Theta_\Gamma=E_4^2$. The expansion $E_4=1+240\sum_{n\ge1}(\sum_{d\mid n}d^3)q^n$ gives coefficient $240\cdot1^3$ at $q=e^{2\pi\mathrm{i}\tau}$, and hence
 
 $$
 \Theta_\Gamma=(1+240q+O(q^2))^2=1+2(240)q+O(q^2)=1+480q+O(q^2).
@@ -4349,7 +4349,7 @@ Every $u_i\in\Gamma_i$ lies in $\Gamma$ via the inclusion, so evenness gives $\l
 
 **II. Norm-Two Roots in Each Factor**
 
-Poisson summation and evenness give a holomorphic theta series of weight $8/2=4$ with constant term one. The difference from the normalized $E_4$ would be a cusp form of weight four, and the valence bound gives cusp order at most $4/12<1$ for a nonzero form <Cite id="A.109" label="(Serre, 1973)" />. Thus
+Poisson summation and evenness give a holomorphic theta series of weight $8/2=4$ with constant term one. The difference from the normalized $E_4$ would be a cusp form of weight four, and the valence bound gives cusp order at most $4/12<1$ for a nonzero form <Cite id="A.121" label="(Serre, 1973)" />. Thus
 
 $$
 \Theta_{\Gamma_i}=E_4=1+240q+O(q^2),\qquad
@@ -4729,7 +4729,7 @@ $$
 
 **III. Modular Form Identification**
 
-Poisson covariance and evenness make the resulting series a holomorphic weight-four form with constant term one. The valence formula forbids a nonzero weight-four cusp form because $1>4/12$, so subtraction of the constant-normalized $E_4$ gives zero <Cite id="A.109" label="(Serre, 1973)" />.
+Poisson covariance and evenness make the resulting series a holomorphic weight-four form with constant term one. The valence formula forbids a nonzero weight-four cusp form because $1>4/12$, so subtraction of the constant-normalized $E_4$ gives zero <Cite id="A.121" label="(Serre, 1973)" />.
 
 **IV. Theta Identity**
 
@@ -5079,7 +5079,7 @@ $$
 \overline{\frac{\theta_3(\tau)^4-\theta_4(\tau)^4-\theta_2(\tau)^4}{2\eta(\tau)^{12}}} .
 $$
 
-The factor $(\operatorname{Im}\tau)^{-4}$ comes from eight noncompact Gaussian integrations, each proportional to $(\operatorname{Im}\tau)^{-1/2}$. The left denominator counts 16 internal plus eight transverse oscillators. The right denominator has eight from the transverse bosons and four from the eight real fermions paired into four complex fermions. The three numerator terms and their signs are the specified right GSO vacuum sum <Cite id="A.53" label="(Gross et al., 1985)" />.
+The factor $(\operatorname{Im}\tau)^{-4}$ comes from eight noncompact Gaussian integrations, each proportional to $(\operatorname{Im}\tau)^{-1/2}$. The left denominator counts 16 internal plus eight transverse oscillators. The right denominator has eight from the transverse bosons and four from the eight real fermions paired into four complex fermions. The three numerator terms and their signs are the specified right GSO vacuum sum <Cite id="A.60" label="(Gross et al., 1985)" />.
 
 **III. Modular Translation**
 
@@ -5538,7 +5538,7 @@ $$
 \end{aligned}
 $$
 
-If the resulting local quantum variation is $\kappa\int X_2^{(1)}\wedge X_8$ in the matched convention, the transform $\delta B=X_2^{(1)}$ gives $\delta[-\kappa\int B\wedge X_8]=-\kappa\int X_2^{(1)}\wedge X_8$ because $\delta X_8=0$. The sum is zero pointwise at the level of the ten-form integrands. The common coefficient is fixed by the normalized factorization and local descent <Cite id="A.51" label="(Green & Schwarz, 1984)" />.
+If the resulting local quantum variation is $\kappa\int X_2^{(1)}\wedge X_8$ in the matched convention, the transform $\delta B=X_2^{(1)}$ gives $\delta[-\kappa\int B\wedge X_8]=-\kappa\int X_2^{(1)}\wedge X_8$ because $\delta X_8=0$. The sum is zero pointwise at the level of the ten-form integrands. The common coefficient is fixed by the normalized factorization and local descent <Cite id="A.58" label="(Green & Schwarz, 1984)" />.
 
 **IV. Local Descent Cancellation**
 
@@ -5778,7 +5778,7 @@ $$
 
 Conversely the six residues $t=\pi j/3$ for $j=0,\ldots,5$ produce six kernel elements. They are powers of the $j=1$ element and distinct by their circle coordinates. To see surjectivity, take any $(U_3,U_2)$ with $\det U_3\det U_2=1$. For $t$ satisfying $e^{-6it}=\det U_3$, define $A=e^{2it}U_3$ and $B=e^{-3it}U_2$. Their determinants satisfy $\det A=e^{6it}\det U_3=1$ and $\det B=e^{-6it}\det U_2=1$. Thus $(U_3,U_2)$ is in the image.
 
-The adjoint branching contains equal formal multiplicities of each conjugate pair. Net four-dimensional chirality requires the difference of zero-mode multiplicities of the compactification Dirac operator or the specified projection. For a twisted Dirac operator on a compact smooth spin six-manifold this difference is $\operatorname{ind}D_E=\int[\widehat A(TX)\operatorname{ch}(E)]_6$, depending on the chosen bundle. It is not a count of summands in the unprojected adjoint <Cite id="A.25" label="(Candelas et al., 1985)" />.
+The adjoint branching contains equal formal multiplicities of each conjugate pair. Net four-dimensional chirality requires the difference of zero-mode multiplicities of the compactification Dirac operator or the specified projection. For a twisted Dirac operator on a compact smooth spin six-manifold this difference is $\operatorname{ind}D_E=\int[\widehat A(TX)\operatorname{ch}(E)]_6$, depending on the chosen bundle. It is not a count of summands in the unprojected adjoint <Cite id="A.29" label="(Candelas et al., 1985)" />.
 
 **IV. Exceptional Embedding**
 

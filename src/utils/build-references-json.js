@@ -16,7 +16,7 @@ const sections = content.split(/\n---\r?\n/);
 const hPat = /^###\s+\d+\.\s+\*\*(.*?)\*\*\s+\{#(A\.\d+)\}/m;
 const titlePat = /^\*\*["“](.*?)["”]\*\*/m;
 const pubPat = /^\s*-\s+\*(.*?)\*/m;
-const linkPat = /^\s*\*\s+\*\*Link:\*\*\s+\[?(https?:\/\/[^\s\]\)]+)/m;
+const linkPat = /^\s*\*\s+\*\*Link:\*\*[ \t]*(?:\[[^\]\r\n]*\]\((https?:\/\/\S+)\)|(https?:\/\/\S+))(?=\s|$)/m;
 const overviewPat = /\*\*Overview:\*\*\s*\r?\n([\s\S]*?)(?=\r?\n\s*\*\*Relevance|$)/;
 const relevancePat = /\*\*Relevance to QBD:\*\*\s*\r?\n([\s\S]*)$/;
 
@@ -36,7 +36,7 @@ for (const section of sections) {
   const publication = mp ? mp[1].trim() : undefined;
 
   const ml = linkPat.exec(section);
-  const url = ml ? ml[1].trim() : '';
+  const url = ml ? ml[1] ?? ml[2] : '';
 
   const mo = overviewPat.exec(section);
   const overview = mo ? mo[1].replace(/\s+/g, ' ').trim() : '';

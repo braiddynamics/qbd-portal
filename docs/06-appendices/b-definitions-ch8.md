@@ -5205,7 +5205,7 @@ For the common unified coupling $g_U$, matching $g_1 T_Y=g'Y$ gives $g'=\sqrt{3/
 
 **IV. One-loop benchmark at fixed spectrum**
 
-As a separate comparison, take one-loop Standard Model coefficients $b_1=41/10$, $b_2=-19/6$ in unified hypercharge normalization and omit thresholds. Here $b_1=(3/5)b_Y$ for the [one-loop Standard Model coefficients](https://link.springer.com/article/10.1140/epjc/s10052-019-6878-1). Write $L=\ln(M_U/M_Z)$ and $\alpha_i=g_i^2/(4\pi)$. Integrating $\mathrm d(\alpha_i^{-1})/\mathrm d\ln\mu=-b_i/(2\pi)$ gives
+As a separate comparison, take one-loop Standard Model coefficients $b_1=41/10$, $b_2=-19/6$ in unified hypercharge normalization and omit thresholds. Equation (4) of Schwichtenberg <Cite id="A.120" label="(Schwichtenberg, 2019)" /> gives $b_Y=41/6$ and $b_2=-19/6$, with $b_1=(3/5)b_Y$ in the unified normalization. Write $L=\ln(M_U/M_Z)$ and $\alpha_i=g_i^2/(4\pi)$. Integrating $\mathrm d(\alpha_i^{-1})/\mathrm d\ln\mu=-b_i/(2\pi)$ gives
 
 $$
 \alpha_i^{-1}(M_Z)=\alpha_U^{-1}+\frac{b_iL}{2\pi},\qquad

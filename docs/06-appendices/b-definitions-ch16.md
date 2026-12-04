@@ -3031,7 +3031,7 @@ As $r\to\infty$, $1/f=r^{-2}(1-r^{-2})^{-1}=r^{-2}(1+O(r^{-2}))$. For $F\sim r^{
 
 **III. Evaluation of the Retained Modes**
 
-For retained modes $f_j$ with coefficients $c_j$, the bulk value is $\sum_j c_j f_j(v)$ and $B_{ij}=\lim_{r\to\infty}r^{\Delta_\Phi} f_j(r,x_i)$ at boundary spacetime samples $x_i\in D[A]$. These define $u_j(v)=f_j(v)$ and $b=Bc$. Infinite-mode smearing requires a specified prescription and additional control <Cite id="A.55" label="(Hamilton et al., 2006)" />. Evanescent-mode limitations are analyzed separately <Cite id="A.101" label="(Rey & Rosenhaus, 2014)" />.
+For retained modes $f_j$ with coefficients $c_j$, the bulk value is $\sum_j c_j f_j(v)$ and $B_{ij}=\lim_{r\to\infty}r^{\Delta_\Phi} f_j(r,x_i)$ at boundary spacetime samples $x_i\in D[A]$. These define $u_j(v)=f_j(v)$ and $b=Bc$. Infinite-mode smearing requires a specified prescription and additional control <Cite id="A.62" label="(Hamilton et al., 2006)" />. Evanescent-mode limitations are analyzed separately <Cite id="A.112" label="(Rey & Rosenhaus, 2014)" />.
 
 **IV. Common Mode Coefficients**
 
@@ -4718,7 +4718,7 @@ Its leading coefficient cancels the residual above. This calculation at weight t
 
 **III. General Divergent Weights and Finite Scheme Terms**
 
-The general Einstein subtraction theorem constructs the higher intrinsic local densities from the Fefferman-Graham recursion on an asymptotically locally AdS Einstein expansion <Cite id="A.32" label="(de Haro et al., 2001)" />. Its hypotheses here are the local Einstein asymptotics, the fixed boundary sources, and a fixed infrared cutoff. The origin of the divergent orders can be seen directly. A normalizable coefficient first enters $g(z)$ at order $z^d$. The terms containing a new coefficient $H$ at $z^n$ in the tangential radial evolution equation are the linear terms $zg''-(d-1)g'-\operatorname{tr}(g^{-1}g')g$. The two tangential derivatives in the term $2z\operatorname{Ric}[g]$ first act on $H$ at order $z^{n+1}$. The terms quadratic in $g'$ at order $z^{n-1}$ involve only earlier powers. For the new coefficient the three linear terms yield
+The general Einstein subtraction theorem constructs the higher intrinsic local densities from the Fefferman-Graham recursion on an asymptotically locally AdS Einstein expansion <Cite id="A.37" label="(de Haro et al., 2001)" />. Its hypotheses here are the local Einstein asymptotics, the fixed boundary sources, and a fixed infrared cutoff. The origin of the divergent orders can be seen directly. A normalizable coefficient first enters $g(z)$ at order $z^d$. The terms containing a new coefficient $H$ at $z^n$ in the tangential radial evolution equation are the linear terms $zg''-(d-1)g'-\operatorname{tr}(g^{-1}g')g$. The two tangential derivatives in the term $2z\operatorname{Ric}[g]$ first act on $H$ at order $z^{n+1}$. The terms quadratic in $g'$ at order $z^{n-1}$ involve only earlier powers. For the new coefficient the three linear terms yield
 
 $$
 \begin{aligned}
@@ -4934,7 +4934,7 @@ $$
 
 The assumed trace condition drops the second term. Linearized intrinsic-curvature terms at fixed flat source contain tangential derivatives of the normalizable perturbation and at least two additional powers of $z$ after this rescaling, so they vanish in the limit for the smooth asymptotic data.
 
-The trace and divergence conditions on $g_{(d)}$ are asymptotic data here. In the source and response convention of **Boundary Operator-Bulk Field Correspondence** <Ref id="16.5.1" label="§16.5.1" />, the varied coefficient is $g_{(d)}$ while the source is held fixed. Curved sources can contribute local stress terms, including scheme and anomaly terms <Cite id="A.32" label="(de Haro et al., 2001)" />.
+The trace and divergence conditions on $g_{(d)}$ are asymptotic data here. In the source and response convention of **Boundary Operator-Bulk Field Correspondence** <Ref id="16.5.1" label="§16.5.1" />, the varied coefficient is $g_{(d)}$ while the source is held fixed. Curved sources can contribute local stress terms, including scheme and anomaly terms <Cite id="A.37" label="(de Haro et al., 2001)" />.
 
 **IV. Normalizable Stress Coefficient**
 
@@ -5124,7 +5124,7 @@ $$
 \xi=\frac{\pi}{R_A}\bigl[(R_A^2-t^2-z^2-|x-x_0|^2)\partial_t-2t(z\partial_z+(x-x_0)^i\partial_i)\bigr].
 $$
 
-At $z=0,t=0$ only $\xi^t=\pi(R_A^2-|x-x_0|^2)/R_A$ remains. The fixed-source charge dictionary gives its variation as $\int_A\xi^t\,\delta T_{tt}\,\mathrm{d}^{d-1}x=\delta\langle H_A\rangle$ <Cite id="A.40" label="(Faulkner et al., 2014)" />.
+At $z=0,t=0$ only $\xi^t=\pi(R_A^2-|x-x_0|^2)/R_A$ remains. The fixed-source charge dictionary gives its variation as $\int_A\xi^t\,\delta T_{tt}\,\mathrm{d}^{d-1}x=\delta\langle H_A\rangle$ <Cite id="A.46" label="(Faulkner et al., 2014)" />.
 
 **III. Bifurcation Normalization and Stokes**
 
@@ -5329,7 +5329,7 @@ $$
 \int q^j\,\mathrm{d}\mu_x(q)=\int_0^\infty e^{-(j+1)z^2}f(x,z)\,\mathrm{d}z=0,\qquad j=0,1,\ldots .
 $$
 
-For each continuous $g$ on $[0,1]$ let $p_n$ be polynomials tending to $g$ uniformly. The moments give $\int p_n\,\mathrm{d}\mu_x=0$, and $|\int(g-p_n)\,\mathrm{d}\mu_x|\le\|g-p_n\|_\infty|\mu_x|([0,1])\to0$. Thus $\mu_x$ is the zero finite measure. The map $z\mapsto e^{-z^2}$ is one-to-one on $(0,\infty)$ with continuous inverse on $(0,1)$, so the original measure $e^{-z^2}f(x,z)\,\mathrm{d}z$ vanishes. Its prefactor is positive. Hence $f=0$ almost everywhere, and smoothness makes it zero at each bulk point. On the broader admitted class, the hemisphere and vertical hyperplane integrals collectively give the full totally geodesic hyperbolic transform of $\delta E_{tt}$. Its injectivity is used on that class under the stated falloff and continuity hypotheses <Cite id="A.40" label="(Faulkner et al., 2014)" />.
+For each continuous $g$ on $[0,1]$ let $p_n$ be polynomials tending to $g$ uniformly. The moments give $\int p_n\,\mathrm{d}\mu_x=0$, and $|\int(g-p_n)\,\mathrm{d}\mu_x|\le\|g-p_n\|_\infty|\mu_x|([0,1])\to0$. Thus $\mu_x$ is the zero finite measure. The map $z\mapsto e^{-z^2}$ is one-to-one on $(0,\infty)$ with continuous inverse on $(0,1)$, so the original measure $e^{-z^2}f(x,z)\,\mathrm{d}z$ vanishes. Its prefactor is positive. Hence $f=0$ almost everywhere, and smoothness makes it zero at each bulk point. On the broader admitted class, the hemisphere and vertical hyperplane integrals collectively give the full totally geodesic hyperbolic transform of $\delta E_{tt}$. Its injectivity is used on that class under the stated falloff and continuity hypotheses <Cite id="A.46" label="(Faulkner et al., 2014)" />.
 
 **IV. Tangential Tensor Polarization**
 
