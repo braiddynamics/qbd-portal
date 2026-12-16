@@ -3289,7 +3289,7 @@ end QBD.Ch04
 Kernel evaluation certifies that closing the open three-vertex path into a directed triad doubles the exact count of nontrivial simple directed paths from $3$ to $6$. Real-valued logarithmic entropy calculations using these counts are certified in the companion Mathlib validation. The Lean 4 kernel accepts the closed proof term using only standard axioms, certifying the combinatorial count foundation of **Entropy of Closure** <Ref id="4.4.3" label="§4.4.3" />.
 
 **In Plain English:**  
-Lean 4 Core verification of exact three-vertex open and closed triad path counts (3 and 6).
+Section 4.4.3.3 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -3351,7 +3351,7 @@ end QBDMathlib.Ch04
 The machine-checked proofs derive the exact logarithmic closure entropy directly from uniform probability laws on finite pre- and post-closure supports. Nonequilibrium non-uniform distributions remain outside this uniform-law module. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying the closure-entropy claims of **Entropy of Closure** <Ref id="4.4.3" label="§4.4.3" />.
 
 **In Plain English:**  
-Section 4.4.3.3 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
+Section 4.4.3.4 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -3593,7 +3593,7 @@ end QBD.Ch04
 The machine-checked proofs confirm the six-port triad capacity, the binary permittivity scale $2^6 = 64$, and exact vanishing of the composed simplicial boundary operator $\partial_1 \circ \partial_2 = 0$ on arbitrary finite integer 2-chains. Real-valued self-energy expressions are certified in the companion Mathlib validation. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the combinatorial and homological structure of **Geometric Self-Energy** <Ref id="4.4.5" label="§4.4.5" />.
 
 **In Plain English:**  
-Lean 4 Core verification of six triad interaction ports, permittivity scale 64, and simplicial boundary closure.
+Section 4.4.5.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -3643,7 +3643,7 @@ end QBDMathlib.Ch04
 The machine-checked proofs establish the geometric self-energy formula directly from independent product closure laws. Correlated multi-cycle interactions remain outside this independent-law module. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying the self-energy claims of **Geometric Self-Energy** <Ref id="4.4.5" label="§4.4.5" />.
 
 **In Plain English:**  
-Section 4.4.5.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
+Section 4.4.5.3 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -4575,7 +4575,7 @@ end QBD.Ch04
 Kernel evaluation confirms that each vertex of an isolated three-cycle carries unit cycle participation and that subtracting the unit offset leaves an exact deletion self-stress of $2$. Real-valued deletion probabilities using this discrete self-stress are certified in the companion Mathlib validation. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the discrete stress count of **Deletion Probability** <Ref id="4.5.7" label="§4.5.7" />.
 
 **In Plain English:**  
-Lean 4 Core verification of unit vertex participation and exact self-stress 2 on an isolated three-cycle.
+Section 4.5.7.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -4645,7 +4645,7 @@ end QBDMathlib.Ch04
 The machine-checked proofs establish the baseline deletion probability, unit-interval bounds, exact catalytic deletion-to-addition ratio, and normalization of the four-outcome triangle deletion law. Shared-edge overlap between distinct triangles is resolved separately in the synchronous tick kernel. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying the deletion-law claims of **Deletion Probability** <Ref id="4.5.7" label="§4.5.7" />.
 
 **In Plain English:**  
-Section 4.5.7.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
+Section 4.5.7.3 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 

@@ -336,9 +336,9 @@ Section 10.1.4.1 formalizes the properties of the QBD proof regarding topologica
 
 Type-theoretic certification of the permutation-orbit separation and sector orthogonality between the symmetric and asymmetric logical writhe triples established in **Topological Distinctness** <Ref id="10.1.4" label="§10.1.4" /> proceeds via the following verification strategy:
 
-1.  **Model:** Integer writhe triples for the three ribbons acted upon by the six-element symmetric group of ribbon permutations, with total writhe and electric charge invariants.
-2.  **Certified Claims:** Both logical states carry total writhe $-3$ and electric charge $-1$, the symmetric state is fixed by every ribbon permutation while the asymmetric state is not, their permutation orbits are strictly disjoint, and any orbit-respecting inner product assigns zero overlap between them.
-3.  **Scope Boundary:** Ambient-isotopy invariance is modeled through the premise that isotopies can alter writhe labels only by ribbon permutations, and inner-product orthogonality is conditional on orbit compatibility.
+1.  **Model:** Integer writhe triples for the three ribbons with a permutation action, total writhe, electric charge, and squared writhe norm.
+2.  **Certified Claims:** At total writhe $-3$, the unique minimum of the squared norm is $3$, attained by the unique permutation-fixed triple. Among the remaining triples, the minimum is $5$ and is attained exactly on the orbit of $(-2,-1,0)$. The logical orbits are disjoint and orthogonal for any orbit-respecting inner product.
+3.  **Scope Boundary:** The minima range over all integer triples of charge $-1$. The isotopy interpretation uses the premise that an isotopy can change labels only by ribbon permutations, and orthogonality uses orbit compatibility.
 
 ```lean
 module
@@ -399,6 +399,141 @@ theorem logical_sectors_orthogonal {State Scalar : Type} (inner : State → Stat
   apply respect
   rw [hu, hv]
   exact distinct_permutation_orbits
+
+def writheNormSq (w : WritheTriple) : Int :=
+  w.1 * w.1 + w.2.1 * w.2.1 + w.2.2 * w.2.2
+
+theorem writhe_norm_sq_identity (w : WritheTriple) :
+    3 * writheNormSq w = totalWrithe w * totalWrithe w +
+      (w.1 - w.2.1) ^ 2 + (w.2.1 - w.2.2) ^ 2 + (w.2.2 - w.1) ^ 2 := by
+  unfold writheNormSq totalWrithe
+  grind
+
+private def positions (a b c i : Fin 3) : Fin 3 :=
+  if i = 0 then a else if i = 1 then b else c
+
+private def permOf (a b c x y z : Fin 3)
+    (left : ∀ i, positions a b c (positions x y z i) = i)
+    (right : ∀ i, positions x y z (positions a b c i) = i) : RibbonPerm :=
+  ⟨positions x y z, positions a b c, left, right⟩
+
+private theorem int_square_nonneg (x : Int) : 0 ≤ x * x := by
+  by_cases hx : 0 ≤ x
+  · exact Int.mul_nonneg hx hx
+  · exact Int.mul_nonneg_of_nonpos_of_nonpos (by omega) (by omega)
+
+theorem wZero_unique_minimal_charge_minus_one (w : WritheTriple) (h : totalWrithe w = -3) :
+    3 ≤ writheNormSq w ∧ (writheNormSq w = 3 ↔ w = wZero) ∧
+      ((∀ p : RibbonPerm, p.act w = w) ↔ w = wZero) := by
+  have identity := writhe_norm_sq_identity w
+  rw [h] at identity
+  have square (x : Int) : 0 ≤ x ^ 2 := by
+    simpa [Int.pow_succ] using int_square_nonneg x
+  have h₁ := square (w.1 - w.2.1)
+  have h₂ := square (w.2.1 - w.2.2)
+  have h₃ := square (w.2.2 - w.1)
+  have equalCoords (hab : w.1 = w.2.1) (hbc : w.2.1 = w.2.2) : w = wZero := by
+    rcases w with ⟨a, b, c⟩
+    simp only [totalWrithe] at h
+    change a = b at hab
+    change b = c at hbc
+    have ha : a = -1 := by omega
+    have hb : b = -1 := by omega
+    have hc : c = -1 := by omega
+    simp [wZero, ha, hb, hc]
+  refine ⟨by omega, ?_, ?_⟩
+  · constructor
+    · intro hn
+      apply equalCoords
+      · have hz : (w.1 - w.2.1) ^ 2 = 0 := by omega
+        have hm : (w.1 - w.2.1) * (w.1 - w.2.1) = 0 := by
+          simpa [Int.pow_succ] using hz
+        rcases Int.mul_eq_zero.mp hm with hz | hz <;> omega
+      · have hz : (w.2.1 - w.2.2) ^ 2 = 0 := by omega
+        have hm : (w.2.1 - w.2.2) * (w.2.1 - w.2.2) = 0 := by
+          simpa [Int.pow_succ] using hz
+        rcases Int.mul_eq_zero.mp hm with hz | hz <;> omega
+    · rintro rfl
+      decide
+  · constructor
+    · intro fixed
+      have hab := congrArg Prod.fst (fixed (permOf 1 0 2 1 0 2 (by decide) (by decide)))
+      have hbc := congrArg (fun v : WritheTriple => v.2.1)
+        (fixed (permOf 0 2 1 0 2 1 (by decide) (by decide)))
+      exact equalCoords hab.symm hbc.symm
+    · rintro rfl p
+      exact wZero_invariant p
+
+private theorem shifted_sq (w : WritheTriple) (h : totalWrithe w = -3) :
+    (w.1 + 1) * (w.1 + 1) + (w.2.1 + 1) * (w.2.1 + 1) +
+      (w.2.2 + 1) * (w.2.2 + 1) = writheNormSq w - 3 := by
+  unfold totalWrithe at h
+  unfold writheNormSq
+  grind
+
+private theorem small_shifted_coord (x : Int) (h : (x + 1) * (x + 1) ≤ 2) :
+    x = -2 ∨ x = -1 ∨ x = 0 := by
+  have lower : -2 ≤ x := by
+    by_cases hx : -2 ≤ x
+    · exact hx
+    · have hm := Int.mul_nonneg (show 0 ≤ -x - 3 by omega) (show 0 ≤ 1 - x by omega)
+      have he : (-x - 3) * (1 - x) = (x + 1) * (x + 1) - 4 := by grind
+      omega
+  have upper : x ≤ 0 := by
+    by_cases hx : x ≤ 0
+    · exact hx
+    · have hm := Int.mul_nonneg (show 0 ≤ x - 1 by omega) (show 0 ≤ x + 3 by omega)
+      have he : (x - 1) * (x + 3) = (x + 1) * (x + 1) - 4 := by grind
+      omega
+  omega
+
+private theorem small_asymmetric_orbit (w : WritheTriple) (h : totalWrithe w = -3)
+    (hne : w ≠ wZero) (hle : writheNormSq w ≤ 5) : ∃ p : RibbonPerm, p.act wOne = w := by
+  have hs := shifted_sq w h
+  rcases w with ⟨a, b, c⟩
+  simp only [totalWrithe] at h
+  change (a + 1) * (a + 1) + (b + 1) * (b + 1) + (c + 1) * (c + 1) =
+    writheNormSq (a, b, c) - 3 at hs
+  have ha := int_square_nonneg (a + 1)
+  have hb := int_square_nonneg (b + 1)
+  have hc := int_square_nonneg (c + 1)
+  have ca := small_shifted_coord a (by omega)
+  have cb := small_shifted_coord b (by omega)
+  have cc := small_shifted_coord c (by omega)
+  rcases ca with rfl | rfl | rfl <;> rcases cb with rfl | rfl | rfl <;>
+    rcases cc with rfl | rfl | rfl <;> try omega
+  · exact ⟨permOf 0 1 2 0 1 2 (by decide) (by decide), rfl⟩
+  · exact ⟨permOf 0 2 1 0 2 1 (by decide) (by decide), rfl⟩
+  · exact ⟨permOf 1 0 2 1 0 2 (by decide) (by decide), rfl⟩
+  · change wZero ≠ wZero at hne
+    exact (hne rfl).elim
+  · exact ⟨permOf 1 2 0 2 0 1 (by decide) (by decide), rfl⟩
+  · exact ⟨permOf 2 0 1 1 2 0 (by decide) (by decide), rfl⟩
+  · exact ⟨permOf 2 1 0 2 1 0 (by decide) (by decide), rfl⟩
+
+private theorem wOne_orbit_norm (p : RibbonPerm) : writheNormSq (p.act wOne) = 5 := by
+  have inj {i j} (h : p.invFun i = p.invFun j) : i = j := by
+    simpa only [p.right_inv] using congrArg p.toFun h
+  have h01 : p.invFun 0 ≠ p.invFun 1 := fun h => by cases inj h
+  have h02 : p.invFun 0 ≠ p.invFun 2 := fun h => by cases inj h
+  have h12 : p.invFun 1 ≠ p.invFun 2 := fun h => by cases inj h
+  have fin (i : Fin 3) : i = 0 ∨ i = 1 ∨ i = 2 := by omega
+  rcases fin (p.invFun 0) with h₀ | h₀ | h₀ <;>
+    rcases fin (p.invFun 1) with h₁ | h₁ | h₁ <;>
+    rcases fin (p.invFun 2) with h₂ | h₂ | h₂ <;>
+    simp_all [writheNormSq, RibbonPerm.act, writheAt, wOne] <;> decide
+
+theorem wOne_orbit_unique_minimal_asymmetric (w : WritheTriple) (h : totalWrithe w = -3)
+    (hne : w ≠ wZero) :
+    5 ≤ writheNormSq w ∧ (writheNormSq w = 5 ↔ ∃ p : RibbonPerm, p.act wOne = w) := by
+  have orbitNorm : (∃ p : RibbonPerm, p.act wOne = w) → writheNormSq w = 5 := by
+    rintro ⟨p, rfl⟩
+    exact wOne_orbit_norm p
+  refine ⟨?_, fun hn => small_asymmetric_orbit w h hne (by omega), orbitNorm⟩
+  by_cases hle : writheNormSq w ≤ 5
+  · rw [orbitNorm (small_asymmetric_orbit w h hne hle)]
+    exact Int.le_refl _
+  · omega
 
 end QBD.Ch10
 ```
@@ -1985,9 +2120,9 @@ Section 10.2.9.1 formalizes the properties of the QBD calculation regarding stab
 
 Type-theoretic certification of the abelian signed Pauli stabilizer group and full single-error localization for the braid code established in **Braid Code Consistency** <Ref id="10.2.2" label="§10.2.2" /> proceeds via the following verification strategy:
 
-1.  **Model:** A signed Pauli group over a finite edge set equipped with fourth-root-of-unity phases, generated by the combined geometric cycle, ribbon plaquette, and vertex star checks.
-2.  **Certified Claims:** The signed Pauli multiplication obeys full group laws, pairwise symplectic commutation implies that the entire generated signed stabilizer subgroup is abelian, and under even cycle-star overlaps with nonzero distinct incidence columns, all braid checks commute while single bit-flip, internal-rung, and phase errors are uniquely localized.
-3.  **Scope Boundary:** Even cycle-star overlap and incidence-column nondegeneracy are explicit hypotheses on the underlying graph and cycle basis; physical dynamical stabilization of the codespace is addressed in the fault-tolerance section.
+1.  **Model:** Real signed Pauli operators on a finite edge set, generated by pure-$Z$ cycle and plaquette checks and pure-$X$ vertex star checks.
+2.  **Certified Claims:** Pairwise symplectic commutation makes the generated signed checks abelian. With even cycle-star overlaps, the all-$+1$ generators produce only phase-zero elements, so the stabilizer excludes $-I$. With nonzero, distinct incidence columns, syndromes localize single bit flips, internal-rung frays, and single-edge phase errors.
+3.  **Scope Boundary:** The phase-zero conclusion uses the all-$+1$ assignment. Commutativity holds for arbitrary sign assignments. The overlap and incidence conditions are hypotheses on the input data.
 
 ```lean
 module
@@ -2187,6 +2322,63 @@ theorem braid_checks_pairwise [DecidableEq V] (G : SimpleGraph V n)
   · rw [pauliCommutes, symplectic_symm]
     exact mixed j u
   · exact vertex_commute G u v
+
+theorem braid_stabilizer_phase_false [DecidableEq V] (G : SimpleGraph V n)
+    (H : CycleIncidence m n) (plaquette : R → RibbonPlaquette G)
+    (even : ∀ i v, overlapSize (H i) (G.star v) % 2 = 0)
+    {a : SignedPauli n}
+    (ha : GeneratedSignedChecks (fun j => ⟨braidChecks G H plaquette j, false⟩) a) :
+    a.phase = false := by
+  let xChecks := fun v => braidChecks G H plaquette (.inr v)
+  let zChecks := fun (i : Fin m ⊕ R) => braidChecks G H plaquette (.inl i)
+  have generators (i : Fin m ⊕ R) (v : V) :
+      crossingPhase (zChecks i) (xChecks v) = false := by
+    have h := braid_checks_pairwise G H plaquette even (.inl i) (.inr v)
+    cases i <;>
+      simpa [pauliCommutes, symplecticInner, crossingPhase, braidChecks, xChecks, zChecks,
+        pureZ, SimpleGraph.vertexCheck, pureX] using h
+  have crossZero {z x : PauliOp n}
+      (hz : GeneratedChecks zChecks z) (hx : GeneratedChecks xChecks x) :
+      crossingPhase z x = false := by
+    have crossGenerator (i : Fin m ⊕ R) :
+        crossingPhase (zChecks i) x = false := by
+      induction hx with
+      | identity => simp [crossingPhase, pauliIdentity, pureX]
+      | generator v => exact generators i v
+      | product _ _ ha hb => simp [crossing_add_right, ha, hb]
+    induction hz with
+    | identity => simp [crossingPhase, pauliIdentity, pureX]
+    | generator i => exact crossGenerator i
+    | product _ _ ha hb => simp [crossing_add_left, ha, hb]
+  have invariant {p : SignedPauli n}
+      (hp : GeneratedSignedChecks (fun j => ⟨braidChecks G H plaquette j, false⟩) p) :
+      GeneratedChecks xChecks (pureX p.support.1) ∧
+        GeneratedChecks zChecks (pureZ p.support.2) ∧ p.phase = false := by
+    induction hp with
+    | identity => exact ⟨.identity, .identity, rfl⟩
+    | generator j =>
+      rcases j with (i | r) | v
+      · exact ⟨.identity, GeneratedChecks.generator (checks := zChecks) (.inl i), rfl⟩
+      · exact ⟨.identity, GeneratedChecks.generator (checks := zChecks) (.inr r), rfl⟩
+      · exact ⟨.generator v, .identity, rfl⟩
+    | product _ _ h₁ h₂ =>
+      obtain ⟨hx₁, hz₁, hp₁⟩ := h₁
+      obtain ⟨hx₂, hz₂, hp₂⟩ := h₂
+      refine ⟨.product hx₁ hx₂, .product hz₁ hz₂, ?_⟩
+      simpa [SignedPauli.mul, hp₁, hp₂, crossingPhase, pureZ, pureX] using crossZero hz₁ hx₂
+    | inverse _ h =>
+      obtain ⟨hx, hz, hp⟩ := h
+      refine ⟨hx, hz, ?_⟩
+      simpa [SignedPauli.inv, hp, crossingPhase, pureZ, pureX] using crossZero hz hx
+  exact (invariant ha).2.2
+
+theorem neg_identity_not_in_braid_stabilizer [DecidableEq V] (G : SimpleGraph V n)
+    (H : CycleIncidence m n) (plaquette : R → RibbonPlaquette G)
+    (even : ∀ i v, overlapSize (H i) (G.star v) % 2 = 0) :
+    ¬ GeneratedSignedChecks (fun j => ⟨braidChecks G H plaquette j, false⟩)
+      ⟨pauliIdentity, true⟩ := by
+  intro h
+  cases braid_stabilizer_phase_false G H plaquette even h
 
 def BraidCodeConsistent [DecidableEq V] (G : SimpleGraph V n)
     (H : CycleIncidence m n) (plaquette : Fin (k + 1) → RibbonPlaquette G)
@@ -4300,14 +4492,15 @@ Section 10.6.3.1 formalizes the properties of the QBD proof regarding topologica
 
 Type-theoretic certification of the quadratic writhe-energy degeneracy and equal Gibbs population weights between the two logical states established in **Topological Degeneracy** <Ref id="10.6.3" label="§10.6.3" /> proceeds via the following verification strategy:
 
-1.  **Model:** A quadratic writhe-energy functional balancing squared ribbon writhes against a compensating offset, paired with the two-state Gibbs probability distribution at inverse temperature $\beta$.
-2.  **Certified Claims:** At the compensated operating point, the symmetric and asymmetric logical writhe triples have identical quadratic energy, forcing both two-state Gibbs weights to equal $1/2$ for every inverse temperature $\beta$.
-3.  **Scope Boundary:** Exact degeneracy depends on the specified compensating offset parameter; detuning away from that operating point biases the Gibbs weights smoothly.
+1.  **Model:** A compensated quadratic writhe-energy functional, two-state Gibbs probabilities, and $2 \times 2$ logical density matrices for the thermal ensemble and the coherent plus state.
+2.  **Certified Claims:** At the compensated operating point the energies agree, giving both Gibbs weights $1/2$ for every inverse temperature. The thermal and plus densities have purities $1/2$ and $1$, respectively. Every logical unitary fixes the thermal density under conjugation.
+3.  **Scope Boundary:** The equal-weight conclusion uses the specified energy offset. The purity and invariance statements are exact identities on the two-dimensional logical space.
 
 ```lean
 module
 
 public import QBD.Ch10.Defs
+public import QBDMathlib.Ch10.Defs
 public import QBDMathlib.Ch10.L10_6_2_TemperatureControl
 
 @[expose] public section
@@ -4339,6 +4532,33 @@ theorem logical_writhe_gibbs (base coupling β : ℝ) :
     gibbsPair β (quadraticWritheEnergy base coupling wOne 2)
       (quadraticWritheEnergy base coupling wZero 0) = 1 / 2 :=
   gibbs_equal_weights β _ _ (logical_writhe_degenerate base coupling)
+
+def thermalDensity : LogicalMatrix := (1 / 2 : ℂ) • (1 : LogicalMatrix)
+
+def plusDensity : LogicalMatrix := (1 / 2 : ℂ) • !![1, 1; 1, 1]
+
+theorem thermal_density_purity : (thermalDensity * thermalDensity).trace = 1 / 2 := by
+  norm_num [thermalDensity, Matrix.trace, Matrix.diag, Matrix.mul_apply, Matrix.smul_apply,
+    Fin.sum_univ_two, Matrix.one_apply]
+
+theorem plus_density_purity : (plusDensity * plusDensity).trace = 1 := by
+  norm_num [plusDensity, Matrix.trace, Matrix.diag, Matrix.mul_apply, Matrix.smul_apply,
+    Fin.sum_univ_two]
+
+theorem thermal_density_ne_plus_density : thermalDensity ≠ plusDensity := by
+  intro h
+  have hp := thermal_density_purity
+  rw [h, plus_density_purity] at hp
+  norm_num at hp
+
+theorem thermal_density_unitary_invariant (U : LogicalMatrix) (hU : U * U.conjTranspose = 1) :
+    U * thermalDensity * U.conjTranspose = thermalDensity := by
+  rw [thermalDensity, Matrix.mul_smul, Matrix.mul_one, Matrix.smul_mul, hU]
+
+theorem unitary_thermal_density_ne_plus_density (U : LogicalMatrix)
+    (hU : U * U.conjTranspose = 1) : U * thermalDensity * U.conjTranspose ≠ plusDensity := by
+  rw [thermal_density_unitary_invariant U hU]
+  exact thermal_density_ne_plus_density
 
 end
 end QBDMathlib.Ch10
@@ -5180,9 +5400,9 @@ Section 10.8.3.1 formalizes the properties of the QBD proof regarding ribbon cat
 
 Type-theoretic certification of the presented collared-ribbon diagram syntax, boundary typing, snake routing, and quotient category laws established in **Ribbon Category** <Ref id="10.8.3" label="§10.8.3" /> proceeds via the following verification strategy:
 
-1.  **Model:** Oriented strand words, collared diagram terms with explicit source-target boundary judgments, nested cup-cap snake routings, and a setoid quotient by ribbon deformation relations.
-2.  **Certified Claims:** Dual words reverse-complement cleanly under concatenation, nested cups and caps satisfy exact boundary typing and snake-routing invariants, sweep crossing pairs decompose cleanly across block splits, and composition in the quotient diagram category is associative with left and right identities.
-3.  **Scope Boundary:** Ribbon isotopy is formalized as a quotient by the explicitly presented deformation generators rather than via continuous three-dimensional topological embeddings.
+1.  **Model:** Oriented strand words and collared diagrams with boundary judgments, a deformation quotient, and integer charges on words and diagrams.
+2.  **Certified Claims:** Nested cups and caps have the prescribed boundaries, snake routings and crossing schedules satisfy their indexing laws, and quotient composition obeys the category laws. Word charge is conserved across every typed boundary. Framing charge is additive under stacking and juxtaposition, is preserved by every generating move, and descends to the quotient.
+3.  **Scope Boundary:** The invariant is defined for the presented deformation quotient. The presentation models ribbon isotopy through its generating moves.
 
 ```lean
 module
@@ -5199,6 +5419,23 @@ def dualWord (a : Word) : Word := a.reverse.map (! ·)
 
 theorem dual_append (a b : Word) : dualWord (a ++ b) = dualWord b ++ dualWord a := by
   simp [dualWord, List.reverse_append]
+
+def netCharge : Word → Int
+  | [] => 0
+  | b :: a => (if b then 1 else -1) + netCharge a
+
+theorem netCharge_append (a b : Word) : netCharge (a ++ b) = netCharge a + netCharge b := by
+  induction a with
+  | nil => simp [netCharge]
+  | cons x a ih => simp [netCharge, ih, Int.add_assoc]
+
+theorem netCharge_dual (a : Word) : netCharge (dualWord a) = -netCharge a := by
+  induction a with
+  | nil => rfl
+  | cons b a ih =>
+    change netCharge (dualWord ([b] ++ a)) = _
+    rw [dual_append, netCharge_append, ih]
+    cases b <;> simp [dualWord, netCharge] <;> omega
 
 /-- Collared diagram syntax. The two Boolean directions on a crossing or rotation
 choose the positive motion and its retracing. -/
@@ -5219,6 +5456,22 @@ inductive Boundary : Diagram → Word → Word → Prop
   | cup (a : Bool) : Boundary (.cup a) [] [a, !a]
   | cap (a : Bool) : Boundary (.cap a) [!a, a] []
   | rotate (positive : Bool) (a : Word) : Boundary (.rotate positive a) a a
+
+theorem Boundary.netCharge_eq (h : Boundary f a b) : netCharge a = netCharge b := by
+  induction h with
+  | straight | rotate => rfl
+  | stack _ _ hf hg => exact hf.trans hg
+  | beside _ _ hf hg => simp [netCharge_append, hf, hg]
+  | cross => simp [netCharge_append, Int.add_comm]
+  | cup b | cap b => cases b <;> decide
+
+def framingCharge : Diagram → Int
+  | .straight | .cup _ | .cap _ => 0
+  | .stack f g | .beside f g => framingCharge f + framingCharge g
+  | .cross over a b =>
+    if over then netCharge a * netCharge b else -(netCharge a * netCharge b)
+  | .rotate positive a =>
+    if positive then netCharge a * netCharge a else -(netCharge a * netCharge a)
 
 def cups : Word → Diagram
   | [] => .straight
@@ -5329,6 +5582,37 @@ inductive Move : Diagram → Diagram → Prop
       Move (.stack (.stack (.beside .straight (cups a)) (.beside .straight (.beside (.rotate true a) .straight)))
         (.beside (nestedCap a) .straight)) (.rotate true (dualWord a))
 
+private theorem framingCharge_cups (a : Word) : framingCharge (cups a) = 0 := by
+  induction a with
+  | nil => rfl
+  | cons b a ih => simp [cups, framingCharge, ih]
+
+private theorem framingCharge_caps (a : Word) : framingCharge (caps a) = 0 := by
+  induction a with
+  | nil => rfl
+  | cons b a ih => simp [caps, framingCharge, ih]
+
+theorem framingCharge_move (h : Move f g) : framingCharge f = framingCharge g := by
+  cases h with
+  | emptyBelow | emptyAbove | straightStrips | emptyRotation =>
+    simp [framingCharge, netCharge]
+  | shiftStack | alignSeams | regroupStrips =>
+    simp [framingCharge, Int.add_assoc, Int.add_left_comm]
+  | exchangeRetrace over a b =>
+    cases over <;> simp [framingCharge, Int.mul_comm] <;> omega
+  | slideExchange hf hg =>
+    simp [framingCharge, hf.netCharge_eq, hg.netCharge_eq, Int.add_assoc, Int.add_comm]
+  | sweepRight => simp [framingCharge, netCharge_append, Int.mul_add]
+  | sweepLeft => simp [framingCharge, netCharge_append, Int.add_mul, Int.add_comm]
+  | planarSlide | planarSlideDual =>
+    simp [framingCharge, framingCharge_cups, nestedCap, framingCharge_caps]
+  | rotationRetrace positive a => cases positive <;> simp [framingCharge] <;> omega
+  | slideRotation hf => simp [framingCharge, hf.netCharge_eq, Int.add_comm]
+  | splitRotation => simp [framingCharge, netCharge_append]; grind
+  | turnRotation =>
+    simp [framingCharge, framingCharge_cups, nestedCap, framingCharge_caps, netCharge_dual]
+    grind
+
 /-- Close elementary moves under placement in a larger diagram and under reversal
 and concatenation of deformation sequences. -/
 inductive Deforms : Diagram → Diagram → Prop
@@ -5339,10 +5623,21 @@ inductive Deforms : Diagram → Diagram → Prop
   | stack : Deforms f f' → Deforms g g' → Deforms (.stack f g) (.stack f' g')
   | beside : Deforms f f' → Deforms g g' → Deforms (.beside f g) (.beside f' g')
 
+theorem framingCharge_deforms (h : Deforms f g) : framingCharge f = framingCharge g := by
+  induction h with
+  | move h => exact framingCharge_move h
+  | refl => rfl
+  | symm _ ih => exact ih.symm
+  | trans _ _ hf hg => exact hf.trans hg
+  | stack _ _ hf hg | beside _ _ hf hg => simp [framingCharge, hf, hg]
+
 def diagramSetoid : Setoid Diagram :=
   ⟨Deforms, Deforms.refl, Deforms.symm, Deforms.trans⟩
 
 abbrev DiagramClass := Quotient diagramSetoid
+
+def classFramingCharge : DiagramClass → Int :=
+  Quotient.lift framingCharge (fun _ _ h => framingCharge_deforms h)
 
 theorem deform_eq {f g : Diagram} (h : Deforms f g) :
     (Quotient.mk diagramSetoid f : DiagramClass) = Quotient.mk diagramSetoid g :=
@@ -5363,6 +5658,14 @@ def stackClass : DiagramClass → DiagramClass → DiagramClass :=
 def besideClass : DiagramClass → DiagramClass → DiagramClass :=
   Quotient.lift₂ (fun a b => Quotient.mk diagramSetoid (.beside a b))
     (fun _ _ _ _ ha hb => deform_eq (Deforms.beside ha hb))
+
+theorem classFramingCharge_stack (f g : DiagramClass) :
+    classFramingCharge (stackClass f g) = classFramingCharge f + classFramingCharge g :=
+  Quotient.inductionOn₂ f g (fun _ _ => rfl)
+
+theorem classFramingCharge_beside (f g : DiagramClass) :
+    classFramingCharge (besideClass f g) = classFramingCharge f + classFramingCharge g :=
+  Quotient.inductionOn₂ f g (fun _ _ => rfl)
 
 /-- Vertical composition is written in order of traversal, lower then upper. -/
 def comp (f : Hom a b) (g : Hom b c) : Hom a c :=
@@ -5956,9 +6259,9 @@ Section 10.8.7.1 formalizes the properties of the QBD proof regarding twist stru
 
 Type-theoretic certification of the invertible ribbon twist, naturality, unit normalization, balancing relation, and duality compatibility established in **Twist Structure** <Ref id="10.8.7" label="§10.8.7" /> proceeds via the following verification strategy:
 
-1.  **Model:** Full-rotation twist morphisms and dual endomorphisms in the braided rigid collared-ribbon quotient category.
-2.  **Certified Claims:** The twist is invertible and natural, acts as the identity on the empty strand word, satisfies the balancing law relating the composite twist to individual twists and double braiding, and commutes with taking duals.
-3.  **Scope Boundary:** The balancing and duality laws hold abstractly in the ribbon quotient category; assigning the specific $\pi/4$ logical phase to a physical twist is certified in the Mathlib $T$-gate module.
+1.  **Model:** Full-rotation twist morphisms and dual endomorphisms in the collared-ribbon quotient, with integer framing charge on diagram classes.
+2.  **Certified Claims:** Twists are invertible, natural, trivial on the unit object, balanced, and compatible with duality. Framing charge distinguishes the positive twist from the identity on one positively oriented strand, and the positive crossing from its inverse on two such strands.
+3.  **Scope Boundary:** The distinctions concern the presented ribbon quotient. The calibrated $\pi/4$ logical phase is addressed in the Mathlib $T$-gate module.
 
 ```lean
 module
@@ -6006,6 +6309,16 @@ theorem twist_dual (a : Word) : twist (dualWord a) = dualEndomorphism (twist a) 
   exact .symm <| .trans (.move (.emptyAbove _)) <| .trans
     (.stack (.trans (.move (.emptyAbove _)) (.stack (.move (.emptyBelow _)) (.refl _))) (.refl _))
     (.move (.turnRotation a))
+
+theorem twist_nontrivial : twist [true] ≠ id [true] := by
+  intro h
+  have charge := congrArg (fun f : Hom [true] [true] => classFramingCharge f.val) h
+  exact (by decide : (1 : Int) ≠ 0) charge
+
+theorem braid_not_inverse : braid [true] [true] ≠ inverseBraid [true] [true] := by
+  intro h
+  have charge := congrArg (fun f : Hom [true, true] [true, true] => classFramingCharge f.val) h
+  exact (by decide : (1 : Int) ≠ -1) charge
 
 end QBD.Ch10.Ribbon
 ```
@@ -6152,9 +6465,9 @@ Section 10.8.8.1 formalizes the properties of the QBD proof regarding gate set u
 
 Type-theoretic certification of the non-Clifford $T$-gate identity, its algebraic powers, and the infinite-order irrational-angle $HT$ rotation established in **Gate Set Universality** <Ref id="10.8.8" label="§10.8.8" /> proceeds via the following verification strategy:
 
-1.  **Model:** The $2 \times 2$ phase gate $T = \mathrm{diag}(1, e^{i\pi/4})$, its square $S = T^2$, and the determinant-one normalized word built from $H$ and $T$.
-2.  **Certified Claims:** $T$ equals the color holonomy at $\pi/4$, is unitary with $T^2 = S$, $S^2 = Z$, $T^4 = Z$, and $T^8 = I$; conjugating $\sigma_X$ by $T$ yields $(\sigma_X + \sigma_Y)/\sqrt{2}$, proving $T$ is non-Clifford; and the normalized $HT$ rotation has trace $1 + 1/\sqrt{2}$, which is non-integral over $\mathbb{Z}$, excludes every rational multiple of $\pi$, and therefore has infinite multiplicative order.
-3.  **Scope Boundary:** This module certifies single-qubit non-Cliffordness and infinite-order rotation; full multi-qubit density and Solovay-Kitaev compilation rates are certified in **Group Closure** <Ref id="10.9.1" label="§10.9.1" />.
+1.  **Model:** The phase gate $T = \mathrm{diag}(1,e^{i\pi/4})$, its Clifford square $S$, and determinant-one normalizations of Hadamard and $T$ in the topological matrix group $SU(2)$.
+2.  **Certified Claims:** The gate $T$ is unitary and non-Clifford, with the stated exact powers. The normalized two-gate word has infinite order. In its eigenbasis the closed subgroup contains the full diagonal circle and a conjugated circle with a nonzero off-diagonal entry. Their products yield all of $SU(2)$, so the normalized Hadamard and $T$ generate a dense subgroup.
+3.  **Scope Boundary:** The density theorem concerns a single qubit and uses the topology inherited from complex matrices. The addressed-register transfer uses continuous single-site embeddings and a full-register generation hypothesis.
 
 ```lean
 module
@@ -6164,6 +6477,11 @@ public import Mathlib.LinearAlgebra.Matrix.Charpoly.Eigs
 public import Mathlib.Analysis.Complex.Polynomial.Basic
 public import Mathlib.FieldTheory.IsAlgClosed.Spectrum
 public import Mathlib.NumberTheory.Niven
+public import Mathlib.LinearAlgebra.UnitaryGroup
+public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+public import Mathlib.Topology.Instances.AddCircle.DenseSubgroup
+public import Mathlib.Topology.Algebra.Group.ClosedSubgroup
+public import Mathlib.Topology.Algebra.OpenSubgroup
 
 @[expose] public section
 
@@ -6346,6 +6664,524 @@ theorem ht_trace_not_rational_angle (q : ℚ) :
     htRotation.trace ≠ 2 * Complex.cos (q * Real.pi) := by
   intro h
   exact ht_trace_not_integral (h.symm ▸ Complex.isIntegral_two_mul_cos_rat_mul_pi q)
+
+open scoped ComplexConjugate
+
+abbrev SU2 := Matrix.specialUnitaryGroup (Fin 2) ℂ
+
+instance : IsTopologicalGroup SU2 where
+  continuous_mul := Continuous.subtype_mk
+    (continuous_subtype_val.comp continuous_fst |>.mul
+      (continuous_subtype_val.comp continuous_snd)) _
+  continuous_inv := Continuous.subtype_mk
+    continuous_subtype_val.matrix_conjTranspose _
+
+private def su2Matrix (a b : ℂ) : LogicalMatrix := !![a, -conj b; b, conj a]
+
+private theorem su2Matrix_mem {a b : ℂ} (h : normSq a + normSq b = 1) :
+    su2Matrix a b ∈ Matrix.specialUnitaryGroup (Fin 2) ℂ := by
+  have hab : (normSq a : ℂ) + normSq b = 1 := by exact_mod_cast h
+  simp only [← Complex.mul_conj] at hab
+  rw [Matrix.mem_specialUnitaryGroup_iff, Matrix.mem_unitaryGroup_iff]
+  refine ⟨?_, ?_⟩
+  · ext i j
+    fin_cases i <;> fin_cases j <;>
+      simp [su2Matrix, Matrix.star_eq_conjTranspose, Matrix.mul_apply, Fin.sum_univ_two]
+    · rw [mul_comm (conj b) b]
+      exact hab
+    · ring
+    · ring
+    · rw [mul_comm (conj a) a, add_comm]
+      exact hab
+  · rw [Matrix.det_fin_two]
+    simp [su2Matrix]
+    linear_combination hab
+
+private def su2OfPair (a b : ℂ) (h : normSq a + normSq b = 1) : SU2 :=
+  ⟨su2Matrix a b, su2Matrix_mem h⟩
+
+private theorem su2_form (U : SU2) :
+    (U : LogicalMatrix) = su2Matrix (U.1 0 0) (U.1 1 0) := by
+  let A : LogicalMatrix := U.1
+  obtain ⟨hu, hd⟩ := Matrix.mem_specialUnitaryGroup_iff.mp U.2
+  have inv := Matrix.mem_unitaryGroup_iff.mp hu
+  have adj : A * A.adjugate = 1 := by rw [Matrix.mul_adjugate, hd, one_smul]
+  have e : star A = A.adjugate := by
+    rw [← one_mul (star A), ← mul_eq_one_comm.mp adj, mul_assoc, inv, mul_one]
+  rw [Matrix.adjugate_fin_two] at e
+  have diag := congrArg (fun M : LogicalMatrix => M 0 0) e
+  have off := congrArg (fun M : LogicalMatrix => M 0 1) e
+  change conj (A 0 0) = A 1 1 at diag
+  change conj (A 1 0) = -A 0 1 at off
+  change A = su2Matrix (A 0 0) (A 1 0)
+  ext i j
+  fin_cases i <;> fin_cases j <;> simp [su2Matrix, ← diag, off]
+
+private theorem su2_normSq (U : SU2) : normSq (U.1 0 0) + normSq (U.1 1 0) = 1 := by
+  have hd := (Matrix.mem_specialUnitaryGroup_iff.mp U.2).2
+  change (U : LogicalMatrix).det = 1 at hd
+  rw [su2_form U, Matrix.det_fin_two] at hd
+  simp [su2Matrix] at hd
+  exact_mod_cast (show ((normSq (U.1 0 0) : ℝ) : ℂ) + normSq (U.1 1 0) = 1 by
+    simp only [← Complex.mul_conj]
+    linear_combination hd)
+
+private theorem su2_ext {U V : SU2} (ha : U.1 0 0 = V.1 0 0) (hb : U.1 1 0 = V.1 1 0) :
+    U = V := by
+  apply Subtype.ext
+  exact (su2_form U).trans ((congrArg₂ su2Matrix ha hb).trans (su2_form V).symm)
+
+private def su2Diagonal : Circle →* SU2 where
+  toFun z := su2OfPair z 0 (by simp)
+  map_one' := su2_ext (by simp [su2OfPair, su2Matrix]) (by simp [su2OfPair, su2Matrix])
+  map_mul' z w := by
+    apply su2_ext
+    · simp [su2OfPair, su2Matrix]
+    · simp [su2OfPair, su2Matrix]
+
+private theorem su2Diagonal_val (z : Circle) :
+    (su2Diagonal z).1 = su2Matrix (z : ℂ) 0 := rfl
+
+private theorem continuous_su2Diagonal : Continuous su2Diagonal := by
+  apply Continuous.subtype_mk
+  apply continuous_matrix
+  intro i j
+  fin_cases i <;> fin_cases j <;> simp [su2Matrix] <;> fun_prop
+
+private theorem continuous_su2_entry (i j : Fin 2) : Continuous (fun U : SU2 => U.1 i j) :=
+  continuous_subtype_val.matrix_elem i j
+
+private theorem diagonal_of_lowerLeft_zero (U : SU2) (h : U.1 1 0 = 0) :
+    ∃ z : Circle, U = su2Diagonal z := by
+  have hn := su2_normSq U
+  rw [h, map_zero, add_zero] at hn
+  let z : Circle := ⟨U.1 0 0, mem_sphere_zero_iff_norm.mpr
+    (by rw [Complex.norm_def, hn, Real.sqrt_one])⟩
+  exact ⟨z, su2_ext rfl h⟩
+
+def normalizedH : LogicalMatrix := (-I) • hadamard
+
+def su2H : SU2 := ⟨normalizedH, by
+  have hs : conj invSqrtTwo = invSqrtTwo := by simp [invSqrtTwo]
+  rw [Matrix.mem_specialUnitaryGroup_iff]
+  have hm : normalizedH = su2Matrix (-I * invSqrtTwo) (-I * invSqrtTwo) := by
+    ext i j
+    fin_cases i <;> fin_cases j <;> simp [normalizedH, hadamard, su2Matrix, hs]
+  rw [← Matrix.mem_specialUnitaryGroup_iff, hm]
+  apply su2Matrix_mem
+  have hn : normSq invSqrtTwo = 1 / 2 := by
+    apply Complex.ofReal_injective
+    push_cast
+    rw [← Complex.mul_conj, hs, ← pow_two, invSqrtTwo_square]
+  norm_num [Complex.normSq_mul, hn]⟩
+
+private def tPhase : Circle := Circle.exp (-(Real.pi / 8))
+
+private theorem tPhase_val : (tPhase : ℂ) = Complex.exp (-(((Real.pi / 8 : ℝ) : ℂ) * I)) := by
+  simp only [tPhase, Circle.coe_exp, Complex.ofReal_neg, neg_mul]
+
+private theorem normalizedT_matrix : normalizedT = su2Matrix (tPhase : ℂ) 0 := by
+  have h : conj (tPhase : ℂ) = (tPhase : ℂ) * Complex.exp (((Real.pi / 4 : ℝ) : ℂ) * I) := by
+    rw [← Circle.coe_inv_eq_conj, tPhase, ← Circle.exp_neg]
+    simp only [Circle.coe_exp, neg_neg, ← Complex.exp_add, Complex.ofReal_neg]
+    congr 1
+    push_cast
+    ring
+  rw [normalizedT, ← tPhase_val, gateT]
+  ext i j
+  fin_cases i <;> fin_cases j
+  · simp [su2Matrix, phaseGate]
+  · simp [su2Matrix, phaseGate]
+  · simp [su2Matrix, phaseGate]
+  · exact h.symm
+
+def su2T : SU2 := ⟨normalizedT, by
+  rw [normalizedT_matrix]
+  exact su2Matrix_mem (by simp)⟩
+
+theorem su2T_val : (su2T : LogicalMatrix) = normalizedT := rfl
+
+private theorem su2T_eq_diagonal : su2T = su2Diagonal tPhase :=
+  Subtype.ext normalizedT_matrix
+
+private theorem su2_diagonalize (U : SU2) :
+    ∃ V : SU2, ∃ z : Circle, U = V * su2Diagonal z * V⁻¹ := by
+  by_cases hb : U.1 1 0 = 0
+  · obtain ⟨z, hz⟩ := diagonal_of_lowerLeft_zero U hb
+    exact ⟨1, z, by simpa⟩
+  let a := U.1 0 0
+  let b := U.1 1 0
+  let r := Real.sqrt (a.im ^ 2 + normSq b)
+  let eigenvalue : ℂ := (a.re : ℂ) + (r : ℂ) * I
+  have hr : r ^ 2 = a.im ^ 2 + normSq b :=
+    Real.sq_sqrt (add_nonneg (sq_nonneg _) (Complex.normSq_nonneg _))
+  have hn := su2_normSq U
+  change normSq a + normSq b = 1 at hn
+  have heigenvalue : normSq eigenvalue = 1 := by
+    rw [show normSq eigenvalue = a.re ^ 2 + r ^ 2 by simp [eigenvalue, Complex.normSq_apply, pow_two]]
+    rw [hr]
+    rw [Complex.normSq_apply a] at hn
+    simpa only [pow_two, add_assoc] using hn
+  let z : Circle := ⟨eigenvalue, mem_sphere_zero_iff_norm.mpr
+    (by rw [Complex.norm_def, heigenvalue, Real.sqrt_one])⟩
+  let c := eigenvalue - conj a
+  let s := Real.sqrt (normSq c + normSq b)
+  have hcs : 0 < normSq c + normSq b :=
+    add_pos_of_nonneg_of_pos (Complex.normSq_nonneg _) (Complex.normSq_pos.2 hb)
+  have hcol : normSq (c / (s : ℂ)) + normSq (b / (s : ℂ)) = 1 := by
+    rw [map_div₀, map_div₀, ← add_div, Complex.normSq_ofReal,
+      ← pow_two, Real.sq_sqrt hcs.le, div_self hcs.ne']
+  let V := su2OfPair (c / (s : ℂ)) (b / (s : ℂ)) hcol
+  refine ⟨V, z, ?_⟩
+  apply eq_mul_inv_of_mul_eq
+  apply su2_ext
+  · have he : (a - eigenvalue) * c = conj b * b := by
+      have ea : a = (a.re : ℂ) + (a.im : ℂ) * I := (Complex.re_add_im a).symm
+      have ec : conj a = (a.re : ℂ) - (a.im : ℂ) * I := by
+        apply Complex.ext <;> simp [Complex.mul_re, Complex.mul_im]
+      have hd : a - eigenvalue = ((a.im : ℂ) - (r : ℂ)) * I := by
+        calc
+          _ = ((a.re : ℂ) + (a.im : ℂ) * I) - eigenvalue := congrArg (· - eigenvalue) ea
+          _ = _ := by dsimp [eigenvalue]; ring
+      have hc : c = ((r : ℂ) + (a.im : ℂ)) * I := by
+        change eigenvalue - conj a = _
+        rw [ec]
+        dsimp [eigenvalue]
+        ring
+      have ht : ((r : ℂ) ^ 2) = (a.im : ℂ) ^ 2 + normSq b := by exact_mod_cast hr
+      rw [Complex.normSq_eq_conj_mul_self] at ht
+      have hi : I ^ 2 = -1 := by simp [pow_two, Complex.I_mul_I]
+      rw [hd, hc]
+      linear_combination -(I ^ 2) * ht - (conj b * b) * hi
+    change ((U : LogicalMatrix) * su2Matrix (c / (s : ℂ)) (b / (s : ℂ))) 0 0 =
+      (su2Matrix (c / (s : ℂ)) (b / (s : ℂ)) * su2Matrix eigenvalue 0) 0 0
+    have hU : U.1 = su2Matrix a b := su2_form U
+    rw [hU]
+    simp [su2Matrix, Matrix.mul_apply, Fin.sum_univ_two]
+    have he' : a * c - conj b * b = c * eigenvalue := by linear_combination he
+    calc
+      _ = (a * c - conj b * b) / (s : ℂ) := by ring
+      _ = _ := by rw [he']; ring
+  · change ((U : LogicalMatrix) * su2Matrix (c / (s : ℂ)) (b / (s : ℂ))) 1 0 =
+      (su2Matrix (c / (s : ℂ)) (b / (s : ℂ)) * su2Matrix eigenvalue 0) 1 0
+    have hU : U.1 = su2Matrix a b := su2_form U
+    rw [hU]
+    simp [su2Matrix, Matrix.mul_apply, Fin.sum_univ_two, c]
+    ring
+
+private theorem denseRange_circle_zpow (z : Circle)
+    (hinf : ∀ n : ℕ, 0 < n → z ^ n ≠ 1) : DenseRange (fun k : ℤ => z ^ k) := by
+  let : Fact (0 < 2 * Real.pi) := ⟨by positivity⟩
+  let e := AddCircle.homeomorphCircle (T := 2 * Real.pi) (by positivity)
+  let u := e.symm z
+  have hmap (v : AddCircle (2 * Real.pi)) : e v = AddCircle.toCircle v :=
+    AddCircle.homeomorphCircle_apply _ v
+  have hz : AddCircle.toCircle u = z := (hmap u).symm.trans (e.apply_symm_apply z)
+  have hu : addOrderOf u = 0 := addOrderOf_eq_zero_iff'.2 fun n hn h => hinf n hn (by
+    rw [← hz, ← AddCircle.toCircle_nsmul, h, AddCircle.toCircle_zero])
+  have hd := (AddCircle.denseRange_zsmul_iff (a := u)).2 hu
+  have hd' := e.surjective.denseRange.comp hd e.continuous
+  convert hd' using 1
+  funext k
+  change z ^ k = e (k • u)
+  rw [hmap, AddCircle.toCircle_zsmul, hz]
+
+private theorem diagonal_mem_of_infinite_order (K : Subgroup SU2)
+    (hK : IsClosed (K : Set SU2)) (z : Circle) (hz : su2Diagonal z ∈ K)
+    (hinf : ∀ n : ℕ, 0 < n → z ^ n ≠ 1) (w : Circle) : su2Diagonal w ∈ K := by
+  exact closure_minimal
+    (show Set.range (fun k : ℤ => z ^ k) ⊆ su2Diagonal ⁻¹' (K : Set SU2) from by
+      rintro _ ⟨k, rfl⟩
+      change su2Diagonal (z ^ k) ∈ K
+      rw [map_zpow]
+      exact K.zpow_mem hz k)
+    (hK.preimage continuous_su2Diagonal) (denseRange_circle_zpow z hinf w)
+
+private theorem diagonal_sandwich (l r : Circle) (U : SU2) :
+    (su2Diagonal l * U * su2Diagonal r).1 0 0 = (l : ℂ) * (r : ℂ) * U.1 0 0 ∧
+    (su2Diagonal l * U * su2Diagonal r).1 1 0 =
+      conj (l : ℂ) * (r : ℂ) * U.1 1 0 := by
+  change ((su2Diagonal l).1 * U.1 * (su2Diagonal r).1) 0 0 = _ ∧
+    ((su2Diagonal l).1 * U.1 * (su2Diagonal r).1) 1 0 = _
+  constructor <;>
+    simp [su2Diagonal_val, su2Matrix, Matrix.mul_apply, Matrix.vecMul, dotProduct,
+      Fin.sum_univ_two] <;> ring
+
+private def su2RealRotation (t : ℝ) : SU2 :=
+  su2OfPair (↑(Real.cos t)) (↑(Real.sin t)) (by
+    simpa only [Complex.normSq_ofReal, pow_two] using Real.cos_sq_add_sin_sq t)
+
+private theorem su2RealRotation_zero : su2RealRotation 0 = 1 := by
+  apply su2_ext <;> simp [su2RealRotation, su2OfPair, su2Matrix]
+
+private theorem su2RealRotation_add (s t : ℝ) :
+    su2RealRotation (s + t) = su2RealRotation s * su2RealRotation t := by
+  apply su2_ext
+  · change (↑(Real.cos (s + t)) : ℂ) =
+      (su2Matrix (↑(Real.cos s)) (↑(Real.sin s)) *
+        su2Matrix (↑(Real.cos t)) (↑(Real.sin t))) 0 0
+    simp [su2Matrix, Matrix.mul_apply, Fin.sum_univ_two, Real.cos_add, sub_eq_add_neg,
+      -Complex.ofReal_cos, -Complex.ofReal_sin]
+  · change (↑(Real.sin (s + t)) : ℂ) =
+      (su2Matrix (↑(Real.cos s)) (↑(Real.sin s)) *
+        su2Matrix (↑(Real.cos t)) (↑(Real.sin t))) 1 0
+    simp [su2Matrix, Matrix.mul_apply, Fin.sum_univ_two, Real.sin_add, mul_comm,
+      -Complex.ofReal_cos, -Complex.ofReal_sin]
+
+private theorem continuous_su2RealRotation : Continuous su2RealRotation := by
+  apply Continuous.subtype_mk
+  apply continuous_matrix
+  intro i j
+  change Continuous (fun t : ℝ => su2Matrix (↑(Real.cos t)) (↑(Real.sin t)) i j)
+  fin_cases i <;> fin_cases j <;> simp [su2Matrix] <;> fun_prop
+
+/-- With the diagonal circle available, the modulus of the lower-left entry
+determines membership in the subgroup. The other modulus follows from unitarity. -/
+private theorem su2_mem_of_norm_eq (K : Subgroup SU2) (hD : ∀ z, su2Diagonal z ∈ K)
+    {U V : SU2} (hV : V ∈ K) (h : ‖U.1 1 0‖ = ‖V.1 1 0‖) : U ∈ K := by
+  have h0 : ‖U.1 0 0‖ = ‖V.1 0 0‖ := by
+    have hu := su2_normSq U
+    have hv := su2_normSq V
+    simp only [Complex.normSq_eq_norm_sq, h] at hu hv
+    exact (sq_eq_sq₀ (norm_nonneg _) (norm_nonneg _)).mp (by linarith)
+  let α := Complex.arg (U.1 0 0) - Complex.arg (V.1 0 0)
+  let β := Complex.arg (U.1 1 0) - Complex.arg (V.1 1 0)
+  let l := Circle.exp ((α - β) / 2)
+  let r := Circle.exp ((α + β) / 2)
+  have phase (x y : ℂ) (hn : ‖x‖ = ‖y‖) :
+      (Circle.exp (arg x - arg y) : ℂ) * y = x := by
+    calc
+      _ = (Circle.exp (arg x - arg y) : ℂ) * (↑‖y‖ * Complex.exp (arg y * I)) :=
+        congrArg (_ * ·) (Complex.norm_mul_exp_arg_mul_I y).symm
+      _ = x := by
+        rw [← mul_assoc, mul_comm (↑(Circle.exp _) : ℂ), mul_assoc, Circle.coe_exp]
+        rw [← Complex.exp_add, show (↑(arg x - arg y) : ℂ) * I + (arg y : ℂ) * I =
+          (arg x : ℂ) * I by push_cast; ring, ← hn, Complex.norm_mul_exp_arg_mul_I]
+  have he := diagonal_sandwich l r V
+  have hlr : l * r = Circle.exp α := by
+    rw [← Circle.exp_add]
+    congr 1
+    ring
+  have hlr' : l⁻¹ * r = Circle.exp β := by
+    rw [← Circle.exp_neg, ← Circle.exp_add]
+    congr 1
+    ring
+  have hv : su2Diagonal l * V * su2Diagonal r = U := by
+    apply su2_ext
+    · rw [he.1, ← Circle.coe_mul, hlr]
+      exact phase _ _ h0
+    · rw [he.2, ← Circle.coe_inv_eq_conj, ← Circle.coe_mul, hlr']
+      exact phase _ _ h
+  rw [← hv]
+  exact K.mul_mem (K.mul_mem (hD l) hV) (hD r)
+
+private theorem su2_eq_top_of_path (K : Subgroup SU2) (hK : IsClosed (K : Set SU2))
+    (hD : ∀ z, su2Diagonal z ∈ K) (p : ℝ → SU2) (hp : Continuous p)
+    (hpK : ∀ t, p t ∈ K) (hp0 : p 0 = 1) (t₀ : ℝ) (ht₀ : (p t₀).1 1 0 ≠ 0) :
+    K = ⊤ := by
+  let f := fun t => ‖(p t).1 1 0‖
+  have hf : Continuous f := ((continuous_su2_entry 1 0).comp hp).norm
+  have hf0 : f 0 = 0 := by simp [f, hp0]
+  have hδ : 0 < f t₀ := norm_pos_iff.mpr ht₀
+  let A : AddSubgroup ℝ :=
+    { carrier := su2RealRotation ⁻¹' (K : Set SU2)
+      zero_mem' := by change su2RealRotation 0 ∈ K; rw [su2RealRotation_zero]; exact K.one_mem
+      add_mem' := fun {s t} hs ht => by
+        change su2RealRotation (s + t) ∈ K
+        rw [su2RealRotation_add]
+        exact K.mul_mem hs ht
+      neg_mem' := fun {t} ht => by
+        change su2RealRotation (-t) ∈ K
+        have h : su2RealRotation (-t) * su2RealRotation t = 1 := by
+          rw [← su2RealRotation_add, neg_add_cancel, su2RealRotation_zero]
+        rw [eq_inv_of_mul_eq_one_left h]
+        exact K.inv_mem ht }
+  have hAclosed : IsClosed (A : Set ℝ) := hK.preimage continuous_su2RealRotation
+  have hAopen : IsOpen (A : Set ℝ) := by
+    apply A.isOpen_of_mem_nhds (g := 0)
+    let g := fun t => ‖(su2RealRotation t).1 1 0‖
+    have hg : Continuous g := ((continuous_su2_entry 1 0).comp continuous_su2RealRotation).norm
+    have hg0 : g 0 = 0 := by simp [g, su2RealRotation_zero]
+    have hn := hg.continuousAt.preimage_mem_nhds (Iio_mem_nhds (hg0 ▸ hδ))
+    apply Filter.mem_of_superset hn
+    intro t ht
+    have ht' : g t ∈ Set.Icc (f 0) (f t₀) := ⟨by rw [hf0]; exact norm_nonneg _, le_of_lt ht⟩
+    obtain ⟨s, hs⟩ := intermediate_value_univ 0 t₀ hf ht'
+    exact su2_mem_of_norm_eq K hD (hpK s) hs.symm
+  have hA := IsClopen.eq_univ ⟨hAclosed, hAopen⟩ ⟨0, A.zero_mem⟩
+  apply eq_top_iff.mpr
+  intro U _
+  have hn : ‖U.1 1 0‖ ≤ 1 := by
+    have hu := su2_normSq U
+    rw [Complex.normSq_eq_norm_sq (U.1 1 0)] at hu
+    have hp := Complex.normSq_nonneg (U.1 0 0)
+    nlinarith [norm_nonneg (U.1 1 0)]
+  let t := Real.arcsin ‖U.1 1 0‖
+  have hsin : Real.sin t = ‖U.1 1 0‖ :=
+    Real.sin_arcsin (by linarith [norm_nonneg (U.1 1 0)]) hn
+  have ht : su2RealRotation t ∈ K := show t ∈ (A : Set ℝ) from hA.symm ▸ Set.mem_univ t
+  apply su2_mem_of_norm_eq K hD ht
+  change ‖U.1 1 0‖ = ‖(Real.sin t : ℂ)‖
+  rw [hsin, Complex.norm_real, Real.norm_of_nonneg (norm_nonneg _)]
+
+private def htSU2 : SU2 := su2T * su2H * su2T * su2H
+
+private theorem htSU2_val : htSU2.1 = -htRotation := by
+  change normalizedT * normalizedH * normalizedT * normalizedH = _
+  simp only [normalizedH, Matrix.mul_smul, Matrix.smul_mul, smul_smul]
+  rw [show (-I : ℂ) * (-I) = -1 by simp [Complex.I_mul_I], neg_one_smul]
+  rfl
+
+private theorem htSU2_infinite_order (n : ℕ) (hn : 0 < n) : htSU2 ^ n ≠ 1 := by
+  intro h
+  have hm : htSU2.1 ^ n = 1 := congrArg Subtype.val h
+  have hi := finite_order_trace_integral _ hn hm
+  rw [htSU2_val, Matrix.trace_neg] at hi
+  exact ht_trace_not_integral (by simpa using hi.neg)
+
+private theorem htSU2_column :
+    htSU2.1 0 0 = -(1 + conj (invSqrtTwo * (1 + I))) / 2 ∧
+    htSU2.1 1 0 = (invSqrtTwo * (1 + I) - 1) / 2 := by
+  let z : ℂ := (tPhase : ℂ)
+  have hz : z * conj z = 1 := by rw [Complex.mul_conj]; simp [z]
+  have hz₂ : z ^ 2 = conj (invSqrtTwo * (1 + I)) := by
+    rw [← exp_pi_quarter]
+    rw [show z = _ from tPhase_val]
+    rw [← Complex.exp_nat_mul, ← Complex.exp_conj, map_mul, Complex.conj_ofReal, Complex.conj_I]
+    congr 1
+    push_cast
+    ring
+  have hcz₂ : conj z ^ 2 = invSqrtTwo * (1 + I) := by
+    simpa only [map_pow, Complex.conj_conj] using congrArg (starRingEnd ℂ) hz₂
+  have hmul : htRotation = su2Matrix z 0 * hadamard * su2Matrix z 0 * hadamard := by
+    simp only [htRotation, normalizedT_matrix, z]
+  have h00 : (-htRotation) 0 0 = -(invSqrtTwo ^ 2 * (z ^ 2 + z * conj z)) := by
+    rw [hmul]
+    simp [su2Matrix, hadamard]
+    ring
+  have h10 : (-htRotation) 1 0 = invSqrtTwo ^ 2 * (conj z ^ 2 - z * conj z) := by
+    rw [hmul]
+    simp [su2Matrix, hadamard]
+    ring
+  rw [htSU2_val, h00, h10, invSqrtTwo_square, hz, hz₂, hcz₂]
+  constructor <;> ring
+
+private def quarterZ : SU2 := su2Diagonal (Circle.exp (-(Real.pi / 2)))
+
+private theorem su2T_fourth : su2T ^ 4 = quarterZ := by
+  rw [su2T_eq_diagonal, ← map_pow, quarterZ, tPhase, ← Circle.exp_nsmul]
+  rw [show (4 : ℕ) • (-(Real.pi / 8)) = -(Real.pi / 2) by rw [nsmul_eq_mul]; push_cast; ring]
+
+private theorem htSU2_conjugate_not_commute :
+    htSU2 * (quarterZ * htSU2 * quarterZ⁻¹) ≠ (quarterZ * htSU2 * quarterZ⁻¹) * htSU2 := by
+  let U := htSU2
+  let a := U.1 0 0
+  let b := U.1 1 0
+  have hs : (0 : ℝ) < (Real.sqrt 2)⁻¹ := by positivity
+  have hre : invSqrtTwo.re = (Real.sqrt 2)⁻¹ := Complex.ofReal_re _
+  have him : invSqrtTwo.im = 0 := Complex.ofReal_im _
+  have hhalf : (2 : ℂ)⁻¹ = (↑(1 / 2 : ℝ) : ℂ) := by norm_num
+  have ha : a.im = (Real.sqrt 2)⁻¹ / 2 := by
+    change (htSU2.1 0 0).im = _
+    rw [htSU2_column.1]
+    simp only [div_eq_mul_inv, hhalf, Complex.mul_im, Complex.ofReal_im, Complex.ofReal_re,
+      Complex.I_re, Complex.I_im, Complex.one_re, Complex.one_im, Complex.add_im,
+      Complex.add_re, Complex.conj_im, Complex.neg_im, hre, him]
+    ring
+  have hb : b.im = (Real.sqrt 2)⁻¹ / 2 := by
+    change (htSU2.1 1 0).im = _
+    rw [htSU2_column.2]
+    simp only [div_eq_mul_inv, hhalf, Complex.mul_im, Complex.ofReal_im, Complex.ofReal_re,
+      Complex.I_re, Complex.I_im, Complex.one_re, Complex.one_im, Complex.add_im,
+      Complex.add_re, Complex.sub_im, hre, him]
+    ring
+  have ha' : a ≠ conj a := by
+    intro h
+    have hi := congrArg Complex.im h
+    simp only [Complex.conj_im, ha] at hi
+    linarith
+  have hb' : b ≠ 0 := by
+    intro h
+    have hi := congrArg Complex.im h
+    simp only [Complex.zero_im, hb] at hi
+    linarith
+  have hz : (Circle.exp (-(Real.pi / 2)) : ℂ) = -I := by
+    rw [Circle.coe_exp, Complex.ofReal_neg, neg_mul, Complex.exp_neg]
+    simp [Complex.exp_pi_div_two_mul_I, Complex.inv_I]
+  have hZ : quarterZ.1 = su2Matrix (-I) 0 := by
+    change su2Matrix (Circle.exp (-(Real.pi / 2)) : ℂ) 0 = _
+    rw [hz]
+  have hZi : (quarterZ⁻¹).1 = su2Matrix I 0 := by
+    change (quarterZ.1).conjTranspose = _
+    rw [hZ]
+    ext i j
+    fin_cases i <;> fin_cases j <;> simp [su2Matrix]
+  have hU : U.1 = su2Matrix a b := su2_form U
+  have hC : (quarterZ * U * quarterZ⁻¹).1 = su2Matrix a (-b) := by
+    change quarterZ.1 * U.1 * (quarterZ⁻¹).1 = _
+    rw [hZ, hZi, hU]
+    ext i j
+    fin_cases i <;> fin_cases j <;>
+      simp [su2Matrix, Matrix.mul_apply, Fin.sum_univ_two] <;>
+      ring_nf <;> simp [Complex.I_sq]
+  intro h
+  change U * (quarterZ * U * quarterZ⁻¹) = (quarterZ * U * quarterZ⁻¹) * U at h
+  have he := congrArg (fun W : SU2 => W.1 1 0) h
+  change (U.1 * (quarterZ * U * quarterZ⁻¹).1) 1 0 =
+    ((quarterZ * U * quarterZ⁻¹).1 * U.1) 1 0 at he
+  rw [hU, hC] at he
+  simp [su2Matrix, Matrix.mul_apply, Fin.sum_univ_two] at he
+  apply (mul_ne_zero (mul_ne_zero (by norm_num : (2 : ℂ) ≠ 0) hb') (sub_ne_zero.mpr ha'))
+  linear_combination he
+
+theorem su2_ht_dense : Dense (Subgroup.closure {su2H, su2T} : Set SU2) := by
+  let G := Subgroup.closure ({su2H, su2T} : Set SU2)
+  let K := G.topologicalClosure
+  have hH : su2H ∈ K := G.le_topologicalClosure (Subgroup.subset_closure (by simp))
+  have hT : su2T ∈ K := G.le_topologicalClosure (Subgroup.subset_closure (by simp))
+  have hg : htSU2 ∈ K := K.mul_mem (K.mul_mem (K.mul_mem hT hH) hT) hH
+  obtain ⟨V, z, hV⟩ := su2_diagonalize htSU2
+  let e := MulAut.conj V
+  have he (U : SU2) : e U = V * U * V⁻¹ := rfl
+  have hec : Continuous e := by
+    change Continuous (fun U : SU2 => V * U * V⁻¹)
+    fun_prop
+  let L := K.comap e.toMonoidHom
+  have hLc : IsClosed (L : Set SU2) := G.isClosed_topologicalClosure.preimage hec
+  have hd : su2Diagonal z ∈ L := by
+    change e (su2Diagonal z) ∈ K
+    rwa [he, ← hV]
+  have hz (n : ℕ) (hn : 0 < n) : z ^ n ≠ 1 := by
+    intro hf
+    apply htSU2_infinite_order n hn
+    rw [show htSU2 = e (su2Diagonal z) from hV, ← map_pow, ← map_pow, hf, map_one, map_one]
+  have hD := diagonal_mem_of_infinite_order L hLc z hd hz
+  let Q := e.symm quarterZ
+  have hQ : Q ∈ L := by
+    change e (e.symm quarterZ) ∈ K
+    rw [e.apply_symm_apply, ← su2T_fourth]
+    exact K.pow_mem hT _
+  let p := fun t : ℝ => Q * su2Diagonal (Circle.exp t) * Q⁻¹
+  have hp : Continuous p :=
+    (continuous_const.mul (continuous_su2Diagonal.comp Circle.exp.continuous)).mul continuous_const
+  have hpL (t : ℝ) : p t ∈ L := L.mul_mem (L.mul_mem hQ (hD _)) (L.inv_mem hQ)
+  have hp0 : p 0 = 1 := by simp [p]
+  obtain ⟨t, ht⟩ := Circle.exp_surjective z
+  have hpt : (p t).1 1 0 ≠ 0 := by
+    intro h
+    obtain ⟨w, hw⟩ := diagonal_of_lowerLeft_zero (p t) h
+    have hc : su2Diagonal z * p t = p t * su2Diagonal z := by
+      rw [hw, ← map_mul, ← map_mul, mul_comm]
+    have hm := congrArg e hc
+    have hg' : e (su2Diagonal z) = htSU2 := hV.symm
+    have hq' : e Q = quarterZ := e.apply_symm_apply _
+    simp only [p, map_mul, map_inv, ht, hg', hq'] at hm
+    exact htSU2_conjugate_not_commute hm
+  have hL := su2_eq_top_of_path L hLc hD p hp hpL hp0 t hpt
+  intro U
+  have hmem : e.symm U ∈ L := hL.symm ▸ Subgroup.mem_top _
+  change e (e.symm U) ∈ K at hmem
+  rwa [e.apply_symm_apply] at hmem
 
 end
 end QBDMathlib.Ch10
@@ -6779,9 +7615,9 @@ Section 10.9.2.1 formalizes the properties of the QBD proof regarding clifford g
 
 Type-theoretic certification of the exact Clifford-generator identities and the Hadamard-conjugated $CZ$-to-$\mathrm{CNOT}$ conversion established in **Clifford Generation** <Ref id="10.9.2" label="§10.9.2" /> proceeds via the following verification strategy:
 
-1.  **Model:** Explicit $2 \times 2$ single-qubit gates ($H$, $T$, $S$, $\sigma_X$, $\sigma_Y$, $\sigma_Z$) and $4 \times 4$ two-qubit matrices ($CZ$ and $\mathrm{CNOT}$) over $\mathbb{C}$.
-2.  **Certified Claims:** The generators satisfy $T^2 = S$, $S^2 = \sigma_Z$, $H \sigma_Z H = \sigma_X$, $S \sigma_X S^\dagger = \sigma_Y$, and $S^\dagger = S^3$; $CZ$ decomposes in projector-block form; conjugating $CZ$ by $I \otimes H$ yields $\mathrm{CNOT}$ identically; and $\mathrm{CNOT}$ executes the exact controlled-bit-flip action on all four computational basis states.
-3.  **Scope Boundary:** The formalization certifies exact finite-dimensional matrix generation of the standard Clifford generators and $\mathrm{CNOT}$ from the admitted gate set; circuit-depth optimization for arbitrary Clifford elements is outside scope.
+1.  **Model:** Explicit complex matrices for the single-qubit generators, $CZ$, $\mathrm{CNOT}$, and $\mathrm{SWAP}$, with a general block matrix on $\mathbb{C}^2 \otimes \mathbb{C}^m$.
+2.  **Certified Claims:** The matrix identities include the Pauli conjugations by $H$ and $S$ and all four single-site $X$ and $Z$ conjugations by $\mathrm{CNOT}$. Target Hadamards transform $CZ$ into $\mathrm{CNOT}$, and the three-$\mathrm{CNOT}$ circuit swaps the basis labels. A matrix commuting with both first-site Pauli operators has the form $I \otimes A$, with a scalar identity in the single-qubit case.
+3.  **Scope Boundary:** The conjugation and exchange identities are exact finite-dimensional matrix statements. The block commutant result holds for any finite second factor.
 
 ```lean
 module
@@ -6828,6 +7664,114 @@ theorem cnot_basis (a b : Fin 2) :
   fin_cases a <;> fin_cases b <;> fin_cases i <;> fin_cases j <;>
     norm_num [CNOT, pointerUnitary, twoBasis, cnotTarget, P₀, P₁, σX, Matrix.mulVec,
       dotProduct, Fintype.sum_prod_type, Fin.sum_univ_two, Matrix.one_apply]
+
+theorem hadamard_conjugates_y : hadamard * σY * hadamard = -σY := by
+  rw [hadamard, Matrix.smul_mul, Matrix.smul_mul, Matrix.mul_smul, smul_smul,
+    ← pow_two, invSqrtTwo_square]
+  ext i j
+  fin_cases i <;> fin_cases j <;> norm_num [σY, Matrix.mul_apply, Fin.sum_univ_two] <;> ring
+
+theorem gate_s_conjugates_y : gateS * σY * gateS.conjTranspose = -σX := by
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    simp [gateS, phaseGate, σX, σY, Matrix.mul_apply, Fin.sum_univ_two, Complex.I_mul_I]
+
+theorem gate_s_conjugates_z : gateS * σZ * gateS.conjTranspose = σZ := by
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    simp [gateS, phaseGate, σZ, Matrix.mul_apply, Fin.sum_univ_two, Complex.I_mul_I]
+
+theorem cnot_adjoint : CNOT.conjTranspose = CNOT := by
+  ext ⟨a, b⟩ ⟨c, d⟩
+  fin_cases a <;> fin_cases b <;> fin_cases c <;> fin_cases d <;>
+    simp [CNOT, pointerUnitary, P₀, P₁, σX]
+
+theorem cnot_square : CNOT * CNOT = 1 := by
+  have h : CNOT * CNOT.conjTranspose = 1 := pointer_is_unitary.2
+  rwa [cnot_adjoint] at h
+
+private theorem cnot_conjugates_of_intertwines {A B : PointerMatrix}
+    (h : CNOT * A = B * CNOT) : CNOT * A * CNOT = B := by
+  rw [h, Matrix.mul_assoc, cnot_square, Matrix.mul_one]
+
+theorem cnot_conjugates_x_first :
+    CNOT * (σX ⊗ₖ (1 : LogicalMatrix)) * CNOT = σX ⊗ₖ σX := by
+  apply cnot_conjugates_of_intertwines
+  ext ⟨a, b⟩ ⟨c, d⟩
+  fin_cases a <;> fin_cases b <;> fin_cases c <;> fin_cases d <;>
+    norm_num [CNOT, pointerUnitary, P₀, P₁, σX, Matrix.mul_apply,
+      Fintype.sum_prod_type, Fin.sum_univ_two, Matrix.one_apply]
+
+theorem cnot_conjugates_x_second :
+    CNOT * ((1 : LogicalMatrix) ⊗ₖ σX) * CNOT = (1 : LogicalMatrix) ⊗ₖ σX := by
+  apply cnot_conjugates_of_intertwines
+  ext ⟨a, b⟩ ⟨c, d⟩
+  fin_cases a <;> fin_cases b <;> fin_cases c <;> fin_cases d <;>
+    norm_num [CNOT, pointerUnitary, P₀, P₁, σX, Matrix.mul_apply,
+      Fintype.sum_prod_type, Fin.sum_univ_two, Matrix.one_apply]
+
+theorem cnot_conjugates_z_first :
+    CNOT * (σZ ⊗ₖ (1 : LogicalMatrix)) * CNOT = σZ ⊗ₖ (1 : LogicalMatrix) := by
+  apply cnot_conjugates_of_intertwines
+  ext ⟨a, b⟩ ⟨c, d⟩
+  fin_cases a <;> fin_cases b <;> fin_cases c <;> fin_cases d <;>
+    norm_num [CNOT, pointerUnitary, P₀, P₁, σX, σZ, Matrix.mul_apply,
+      Fintype.sum_prod_type, Fin.sum_univ_two, Matrix.one_apply]
+
+theorem cnot_conjugates_z_second :
+    CNOT * ((1 : LogicalMatrix) ⊗ₖ σZ) * CNOT = σZ ⊗ₖ σZ := by
+  apply cnot_conjugates_of_intertwines
+  ext ⟨a, b⟩ ⟨c, d⟩
+  fin_cases a <;> fin_cases b <;> fin_cases c <;> fin_cases d <;>
+    norm_num [CNOT, pointerUnitary, P₀, P₁, σX, σZ, Matrix.mul_apply,
+      Fintype.sum_prod_type, Fin.sum_univ_two, Matrix.one_apply]
+
+def CNOT₂₁ : PointerMatrix := (1 : LogicalMatrix) ⊗ₖ P₀ + σX ⊗ₖ P₁
+
+def SWAP : PointerMatrix := CNOT * CNOT₂₁ * CNOT
+
+theorem cnot₂₁_basis (a b : Fin 2) :
+    CNOT₂₁ *ᵥ twoBasis a b = twoBasis (cnotTarget b a) b := by
+  funext ⟨i, j⟩
+  fin_cases a <;> fin_cases b <;> fin_cases i <;> fin_cases j <;>
+    norm_num [CNOT₂₁, twoBasis, cnotTarget, P₀, P₁, σX, Matrix.mulVec,
+      dotProduct, Fintype.sum_prod_type, Fin.sum_univ_two, Matrix.one_apply]
+
+theorem swap_basis (a b : Fin 2) : SWAP *ᵥ twoBasis a b = twoBasis b a := by
+  rw [SWAP, ← Matrix.mulVec_mulVec, ← Matrix.mulVec_mulVec, cnot_basis, cnot₂₁_basis,
+    cnot_basis]
+  fin_cases a <;> fin_cases b <;> rfl
+
+theorem logical_block_schur (W : LogicalMatrix)
+    (hZ : W * σZ = σZ * W) (hX : W * σX = σX * W) :
+    ∃ c : ℂ, W = c • (1 : LogicalMatrix) := by
+  have z01 := congrArg (fun M : LogicalMatrix => M 0 1) hZ
+  have z10 := congrArg (fun M : LogicalMatrix => M 1 0) hZ
+  have x01 := congrArg (fun M : LogicalMatrix => M 0 1) hX
+  simp [Matrix.mul_apply, Fin.sum_univ_two, σZ, σX] at z01 z10 x01
+  refine ⟨W 0 0, ?_⟩
+  ext i j
+  fin_cases i <;> fin_cases j <;> simp
+  · linear_combination -z01 / 2
+  · linear_combination z10 / 2
+  · exact x01.symm
+
+theorem block_schur {m : ℕ} (W : Matrix (Fin 2 × Fin m) (Fin 2 × Fin m) ℂ)
+    (hZ : W * (σZ ⊗ₖ (1 : Matrix (Fin m) (Fin m) ℂ)) = (σZ ⊗ₖ 1) * W)
+    (hX : W * (σX ⊗ₖ (1 : Matrix (Fin m) (Fin m) ℂ)) = (σX ⊗ₖ 1) * W) :
+    ∃ A : Matrix (Fin m) (Fin m) ℂ, W = (1 : LogicalMatrix) ⊗ₖ A := by
+  refine ⟨fun i j => W (0, i) (0, j), ?_⟩
+  ext ⟨a, i⟩ ⟨b, j⟩
+  have z01 := congrArg (fun M : Matrix _ _ ℂ => M (0, i) (1, j)) hZ
+  have z10 := congrArg (fun M : Matrix _ _ ℂ => M (1, i) (0, j)) hZ
+  have x01 := congrArg (fun M : Matrix _ _ ℂ => M (0, i) (1, j)) hX
+  simp [Matrix.mul_apply, Fintype.sum_prod_type, Fin.sum_univ_two, Matrix.one_apply,
+    σZ, σX, mul_ite, ite_mul, eq_comm] at z01 z10 x01
+  change W (a, i) (b, j) = (1 : LogicalMatrix) a b * W (0, i) (0, j)
+  fin_cases a <;> fin_cases b <;> simp
+  · linear_combination z01 / 2
+  · linear_combination z10 / 2
+  · exact x01.symm
 
 theorem clifford_generation :
     gateT ^ 2 = gateS ∧ gateS ^ 2 = σZ ∧ hadamard * σZ * hadamard = σX ∧
@@ -7407,9 +8351,9 @@ Section 10.9.4.1 formalizes the properties of the QBD calculation regarding solo
 
 Type-theoretic certification of the topological register-density transfer and the complete Solovay-Kitaev universality assembly established in **Group Closure** <Ref id="10.9.1" label="§10.9.1" /> proceeds via the following verification strategy:
 
-1.  **Model:** Abstract topological groups with continuous addressed single-site embeddings and entanglers, combined with the exact Clifford-generation identities, non-Clifford $T$ and $HT$ certificates, and Solovay-Kitaev compilation bounds.
-2.  **Certified Claims:** Whenever addressed single-site subgroups and entanglers generate a topological register group and admitted local gates are dense in the single-site group, the addressed admitted gates and entanglers generate a dense subgroup of the entire register; simultaneously, Clifford generation, $CZ$-to-$\mathrm{CNOT}$ conversion, non-Clifford infinite-order $HT$ rotation, and the Solovay-Kitaev polylogarithmic bound with $3.96 < c < 3.98$ all hold.
-3.  **Scope Boundary:** Single-site density of the local gate subgroup and full-register generation by all single-site unitaries plus entanglers are supplied as topological-group hypotheses to the register-density transfer.
+1.  **Model:** A topological register group with continuous single-site embeddings and entanglers. The concrete local gate set consists of determinant-one Hadamard and $T$ on $SU(2)$.
+2.  **Certified Claims:** The abstract transfer lifts local density to register density under full-register generation. The $SU(2)$ corollary supplies local density by the normalized Hadamard and $T$ theorem. The module also certifies the primitive identities and the Solovay-Kitaev bound with $3.96 < c < 3.98$.
+3.  **Scope Boundary:** The $SU(2)$ corollary assumes that all addressed single-site $SU(2)$ gates and the chosen entanglers generate the register. The compilation bound uses the supplied error and gate-count recursions.
 
 ```lean
 module
@@ -7453,6 +8397,17 @@ theorem dense_addressed_gate_closure {Local Register Site : Type*} [Group Local]
         (address i) ⁻¹' (K.topologicalClosure : Set Register) from incl)
       (K.isClosed_topologicalClosure.preimage (continuousAddress i)) (localDense g)
   · exact Subgroup.le_topologicalClosure _ (Subgroup.subset_closure (Or.inr hu))
+
+theorem su2_ht_register_closure {Register Site : Type*} [Group Register]
+    [TopologicalSpace Register] [IsTopologicalGroup Register] (entanglers : Set Register)
+    (address : Site → SU2 →* Register) (continuousAddress : ∀ i, Continuous (address i))
+    (registerGenerates : Subgroup.closure
+      ({u | ∃ i g, u = address i g} ∪ entanglers) = ⊤) :
+    (Subgroup.closure
+      ({u | ∃ i g, g ∈ ({su2H, su2T} : Set SU2) ∧ u = address i g} ∪
+        entanglers)).topologicalClosure = ⊤ :=
+  dense_addressed_gate_closure {su2H, su2T} entanglers address continuousAddress
+    su2_ht_dense registerGenerates
 
 /-- The exact primitive identities, infinite order, and fixed-register
 Solovay–Kitaev refinement bounds for a supplied recursion. -/

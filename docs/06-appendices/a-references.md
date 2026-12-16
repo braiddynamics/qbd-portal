@@ -41,7 +41,7 @@ Within Quantum Braid Dynamics, this algebraic mapping is pivotal for formalizing
 Gives the ten-dimensional polynomial and analyzes the obstruction in theories with Abelian gauge factors.
 
 **Relevance to QBD:**
-Section 17.5.2 uses the paper's trace normalization and restricts the cancellation to the represented semisimple examples.
+Section 18.5.2 uses the paper's trace normalization and restricts the cancellation to the represented semisimple examples.
 
 ---
 
@@ -176,7 +176,7 @@ Ashtekar variables provide the direct inspiration for how spatial geometry can b
 Classifies real Clifford modules and establishes the periodicity of their types.
 
 **Relevance to QBD:**
-Section 17.3.2 uses the algebra types and works out the resulting real module dimensions.
+Section 18.3.2 uses the algebra types and works out the resulting real module dimensions.
 
 ---
 
@@ -391,7 +391,7 @@ This variational analysis is decisive for the continuum limit of the discrete fi
 Relates compactification geometry and gauge data to the chiral four-dimensional spectrum.
 
 **Relevance to QBD:**
-Section 17.5.3 distinguishes decomposing the ten-dimensional adjoint from evaluating the chiral index of a compactification.
+Section 18.5.3 distinguishes decomposing the ten-dimensional adjoint from evaluating the chiral index of a compactification.
 
 ---
 
@@ -637,7 +637,7 @@ Sections 16.5.5–16.5.7 use the off-shell charge identity and give the ball, bo
 Constructs the covariant BRST quantization of the RNS superstring.
 
 **Relevance to QBD:**
-Section 17.3.5 uses the RNS ghost complex and its standard sector ordering.
+Section 18.3.5 uses the RNS ghost complex and its standard sector ordering.
 
 ---
 
@@ -788,7 +788,7 @@ The stabilizer formalism is the leading tool used to protect the topological gra
 Introduces anomaly cancellation by a transforming two-form coupled to an eight-form.
 
 **Relevance to QBD:**
-Section 17.5.2 computes the descent variation in the calibrated trace convention.
+Section 18.5.2 computes the descent variation in the calibrated trace convention.
 
 ---
 
@@ -816,7 +816,7 @@ Chapter 5 uses Gromov's uniform covering-number precompactness theorem as the me
 Introduces the heterotic construction from different left- and right-moving worldsheet sectors.
 
 **Relevance to QBD:**
-Section 17.4.8 specifies the corresponding chiral torus trace for the genus-one comparison.
+Section 18.4.8 specifies the corresponding chiral torus trace for the genus-one comparison.
 
 ---
 
@@ -829,7 +829,7 @@ Section 17.4.8 specifies the corresponding chiral torus trace for the genus-one 
 Gukov, Takayanagi, and Toumbas analyze the properties of two-dimensional string theory in the presence of background fluxes. They focus on how these backgrounds affect the compactification geometry, demonstrating that non-trivial topological configurations generate stable, localized energy density within the compactified space.
 
 **Relevance to QBD:**
-This string-theoretic analysis provides the conceptual backing for the compactification models developed in Chapter 17. In QBD, the compactification of the causal graph along a toroidal boundary is shown to yield localized topological invariants. Gukov's results supply the physical precedent for how background fluxes stabilize these compactified geometries, ensuring the stability of emergent physical coordinates.
+This string-theoretic analysis provides the conceptual backing for the compactification models developed in Chapter 18. In QBD, the compactification of the causal graph along a toroidal boundary is shown to yield localized topological invariants. Gukov's results supply the physical precedent for how background fluxes stabilize these compactified geometries, ensuring the stability of emergent physical coordinates.
 
 ---
 
@@ -1252,7 +1252,7 @@ This reference is necessary for the logical and model-theoretic analyses conduct
 Discusses the momentum and winding of the thermal scalar in perturbative string backgrounds.
 
 **Relevance to QBD:**
-Section 17.2.5 uses the flat heterotic thermal sector to distinguish its winding threshold from spatial T-duality.
+Section 18.2.5 uses the flat heterotic thermal sector to distinguish its winding threshold from spatial T-duality.
 
 ---
 
@@ -1644,7 +1644,7 @@ Chapter 8 uses the one-loop Standard Model coefficients in Eq. (4) for an extern
 Develops the arithmetic of quadratic lattices and the associated modular forms and theta series.
 
 **Relevance to QBD:**
-Sections 17.4.4–17.4.6 apply the low-rank theta-series and modular weight results to the stated lattice comparison.
+Sections 18.4.4–17.4.6 apply the low-rank theta-series and modular weight results to the stated lattice comparison.
 
 ---
 

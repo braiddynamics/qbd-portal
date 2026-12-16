@@ -3056,7 +3056,7 @@ Section 5.3.3 formalizes the properties of the QBD calculation regarding phase s
 :::note[**Verification of Constitutive Scales via Non-Perturbative Phase Boundaries**]
 :::
 
-Algorithmic verification of the theoretical prior coordinates established by **Viability Channel** <Ref id="5.3.4" label="§5.3.4" /> and **Phase Space Sweep** <Ref id="5.3.3" label="§5.3.3" /> is based on the following protocols:
+Algorithmic verification of the theoretical prior coordinates established by **Master Equation** <Ref id="5.2" label="§5.2" /> and **Phase Space Sweep** <Ref id="5.3.3" label="§5.3.3" /> is based on the following protocols:
 
 1.  **Analytical Invariant Synthesis:** The evaluation computes the microscopic constants anchored to the canonical reference priors: base conversion modulus $\beta_c = \ln 2$, thermodynamic friction $\mu_0 = 1/\sqrt{2\pi}$, catalytic defect relaxation $\lambda_0 = e - 1$, elementary geometric quantum energy $\varepsilon_0 = \frac{\ln 2}{3}$, and driven cosmological flux $\Lambda_0 = 2^{-6}$.
 2.  **Three-Regime Scalar Root Classification:** The solver evaluates the critical unpumped barrier $\rho_c = \frac{1}{24 - 6e} \approx 0.130034$, the saddle-node limit $\mu_{\mathrm{crit}} = \frac{(9 - 3\lambda_0)^2}{108} \approx 0.136900$, the negative homogeneous discriminant $\Delta(\mu_0, \lambda_0) \approx -28.300553$, and all positive fixed points and linearized Jacobians across the driven undamped, unpumped symmetric, driven symmetric, and unit-offset closures.

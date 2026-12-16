@@ -188,7 +188,7 @@ end QBD.Ch16
 The Lean 4 Core kernel proves constructively by induction on layer depth that finite compositions of isometric adjoint pairs remain isometric and induce exact range projectors. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Coarse-to-Fine Isometric Encoding** <Ref id="16.1.3" label="§16.1.3" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 16.1.3.2.
+Section 16.1.3.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -309,7 +309,7 @@ end QBDMathlib.Ch16
 The Lean 4 kernel with Mathlib verifies that sequential products, Kronecker products, and arbitrary $n$-layer compositions of finite-dimensional complex isometries remain strictly isometric. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Coarse-to-Fine Isometric Encoding** <Ref id="16.1.3" label="§16.1.3" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 16.1.3.3.
+Section 16.1.3.3 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -530,7 +530,7 @@ end QBDMathlib.Ch16
 The Lean 4 kernel with Mathlib certifies the sharp $\ln r$ entropy ceiling, the $q \ln \chi$ bond-cut capacity bound, and the exact linear-algebraic rank bound $\operatorname{rank}(\rho_A) \le D$ for any $D$-term bipartite expansion. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Schmidt Rank Capacity Bound** <Ref id="16.1.4" label="§16.1.4" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 16.1.4.2.
+Section 16.1.4.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -845,7 +845,7 @@ end QBDMathlib.Ch16
 The Lean 4 kernel with Mathlib proves that factored isometric encodings preserve the bulk logical spectrum while adding exactly $\ln D$ from the cut entanglement, certifying the exact code-model entropy identity $S(\rho_A) = S(\rho_L) + \ln D$. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Code-Model Entropy Identity** <Ref id="16.1.5" label="§16.1.5" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 16.1.5.2.
+Section 16.1.5.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -1180,7 +1180,7 @@ end QBDMathlib.Ch16
 The Lean 4 kernel with Mathlib certifies the hyperboloid geodesic distance formula, sharp large-separation logarithmic error bounds, and strict convexity with unique minimum for the dyadic MERA cut cost. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **AdS Geodesic & Dyadic MERA Scaling** <Ref id="16.1.6" label="§16.1.6" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 16.1.6.2.
+Section 16.1.6.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -1437,7 +1437,7 @@ end QBD.Ch16
 The Lean 4 Core kernel proves constructively that closed walks cross a cut an even number of times and that a dual subgraph with exactly two odd-degree boundary endpoints must contain a connecting dual path between them. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Planar-Dual Cut Equivalence** <Ref id="16.1.7" label="§16.1.7" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 16.1.7.2.
+Section 16.1.7.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -1507,7 +1507,7 @@ end QBDMathlib.Ch16
 The Lean 4 kernel with Mathlib proves exact equality between primal cut infima and dual path infima under mutual domination and certifies convergence of calibrated dual lengths to continuum geodesic distance. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Planar-Dual Cut Equivalence** <Ref id="16.1.7" label="§16.1.7" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 16.1.7.3.
+Section 16.1.7.3 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -1812,7 +1812,7 @@ end QBDMathlib.Ch16
 The Lean 4 kernel with Mathlib unites isometric encoding, Schmidt capacity, code-model entropy, AdS geodesic scaling, and planar-dual cuts into a single machine-checked Ryu-Takayanagi certificate. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Ryu-Takayanagi Correspondence** <Ref id="16.1.2" label="§16.1.2" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 16.1.8.2.
+Section 16.1.8.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -2027,7 +2027,7 @@ end QBDMathlib.Ch16
 The Lean 4 kernel with Mathlib certifies both exact hard-cutoff vanishing at $\rho_{\max}$ and strict left-limit vanishing of pole-suppressed addition rates as density approaches the incompressibility ceiling. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Vacuum Incompressibility at Critical Density** <Ref id="16.2.3" label="§16.2.3" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 16.2.3.2.
+Section 16.2.3.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -2157,7 +2157,7 @@ end QBDMathlib.Ch16
 The Lean 4 kernel with Mathlib verifies canonical signed-flux splitting, Bochner-integral flux decomposition, and exact integrated entropy balance across moving horizon shells. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Boundary Shell Entropy Balance** <Ref id="16.2.4" label="§16.2.4" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 16.2.4.2.
+Section 16.2.4.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -2336,7 +2336,7 @@ end QBDMathlib.Ch16
 The Lean 4 kernel with Mathlib certifies the exact normal-offset collar Jacobian integral, exact spherical shell volume, sharp $O(K h^2)$ curvature error bounds, and the shell entropy density capacity cap. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Shell Volume & Area Capacity** <Ref id="16.2.5" label="§16.2.5" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 16.2.5.2.
+Section 16.2.5.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -2441,7 +2441,7 @@ end QBD.Ch16
 The Lean 4 Core kernel proves constructively that every closed triangulated sphere satisfies $3 F = 2 E$, has an even number of triangular faces, and obeys $V = F / 2 + 2$. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Geometric Tiling Factor of Trapped Surfaces** <Ref id="16.2.6" label="§16.2.6" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 16.2.6.2.
+Section 16.2.6.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -2489,7 +2489,7 @@ end QBDMathlib.Ch16
 The Lean 4 kernel with Mathlib verifies quadratic cross-product area dilation in $\mathbb{R}^3$ and certifies that the calibrated face-entropy-to-Planck-area ratio equals $1/4$ identically. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Geometric Tiling Factor of Trapped Surfaces** <Ref id="16.2.6" label="§16.2.6" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 16.2.6.3.
+Section 16.2.6.3 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -2618,7 +2618,7 @@ end QBDMathlib.Ch16
 The Lean 4 kernel with Mathlib certifies that $N$ calibrated binary horizon plaquettes carry exact entropy $N \ln 2 = A / (4 \ell^2)$ and verifies asymptotic convergence of the triangle-to-face count ratio to $4 \ln 2$. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Calibrated Horizon Plaquette Entropy** <Ref id="16.2.7" label="§16.2.7" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 16.2.7.2.
+Section 16.2.7.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -2918,7 +2918,7 @@ end QBDMathlib.Ch16
 The Lean 4 kernel with Mathlib combines binary plaquette capacity with moving-shell entropy balance to certify the exact $A / (4 \ell^2)$ horizon entropy ceiling and its integrated dynamical flux bound. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Horizon Entropy Bound** <Ref id="16.2.2" label="§16.2.2" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 16.2.8.2.
+Section 16.2.8.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -3131,7 +3131,7 @@ end QBDMathlib.Ch16
 The Lean 4 kernel with Mathlib verifies the exact AdS-Rindler radial Klein-Gordon identity, solves the normalizable indicial equation for $\Delta_+$, and certifies exact linearity of asymptotic boundary-data extraction. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **AdS-Rindler Normalizable Mode Decomposition** <Ref id="16.3.3" label="§16.3.3" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 16.3.3.2.
+Section 16.3.3.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -3507,7 +3507,7 @@ end QBDMathlib.Ch16
 The Lean 4 kernel with Mathlib certifies the exact nullspace-orthogonality criterion for finite-mode boundary reconstruction, exact Moore-Penrose decoding, and the sharp $1/\sigma_{\min}$ noise-stability bound. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Finite-Mode Inversion & Stability** <Ref id="16.3.4" label="§16.3.4" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 16.3.4.2.
+Section 16.3.4.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -3770,7 +3770,7 @@ end QBDMathlib.Ch16
 The Lean 4 kernel with Mathlib combines AdS-Rindler asymptotic mode limits with Moore-Penrose pseudoinverse stability to certify exact finite-mode causal-wedge reconstruction and explicit noise-amplification control. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Causal-Wedge Free-Scalar Reconstruction** <Ref id="16.3.2" label="§16.3.2" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 16.3.5.2.
+Section 16.3.5.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -4072,7 +4072,7 @@ end QBDMathlib.Ch16
 The Lean 4 kernel with Mathlib proves that pulling any complementary boundary operator back through the factored cut encoder acts strictly as the identity on the protected bulk wedge algebra and therefore commutes with all wedge observables. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Complement Erasure Decoupling** <Ref id="16.4.3" label="§16.4.3" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 16.4.3.2.
+Section 16.4.3.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -4223,7 +4223,7 @@ end QBD.Ch16
 The Lean 4 Core kernel verifies constructively that isometric operator pushing intertwines the encoding map, preserves operator products on the codespace, and composes associatively. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Wedge Operator Pushing & Recovery** <Ref id="16.4.4" label="§16.4.4" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 16.4.4.2.
+Section 16.4.4.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -4336,7 +4336,7 @@ end QBDMathlib.Ch16
 The Lean 4 kernel with Mathlib certifies exact subregion-supported operator pushing, Kraus completeness, trace preservation, and exact bulk-state restoration after complete erasure of the complementary boundary region. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Wedge Operator Pushing & Recovery** <Ref id="16.4.4" label="§16.4.4" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 16.4.4.3.
+Section 16.4.4.3 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -4526,7 +4526,7 @@ end QBDMathlib.Ch16
 The Lean 4 kernel with Mathlib unifies complement decoupling, wedge operator pushing, and reference-entangled erasure recovery into a complete machine-checked certificate for subregion-subregion duality. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Subregion-Subregion Duality** <Ref id="16.4.2" label="§16.4.2" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 16.4.5.1.
+Section 16.4.5.1 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -4808,7 +4808,7 @@ end QBD.Ch16
 The Lean 4 Core kernel proves constructively that the Fefferman-Graham indicial multipliers never vanish for $0 < n < d$ and eliminates all sub-leading odd expansion orders by strong induction. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Holographic Renormalization Subtraction** <Ref id="16.5.3" label="§16.5.3" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 16.5.3.2.
+Section 16.5.3.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -4878,7 +4878,7 @@ end QBDMathlib.Ch16
 The Lean 4 kernel with Mathlib verifies exact algebraic cancellation of both leading volume and sub-leading curvature divergences and evaluates the regulated radial power and logarithmic integrals symbolically. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Holographic Renormalization Subtraction** <Ref id="16.5.3" label="§16.5.3" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 16.5.3.3.
+Section 16.5.3.3 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -5081,7 +5081,7 @@ end QBDMathlib.Ch16
 The proofs extract the leading scalar source and the response at zero source from the two-power expansion and obtain the componentwise Fefferman-Graham stress limit from the normalizable metric data. The Lean 4 kernel with Mathlib certifies the volume-subtracted Brown-York algebraic identity and proves exact convergence of the regulated stress tensor to its finite normalizable boundary limit as $z \to 0^+$. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Holographic Stress Tensor** <Ref id="16.5.4" label="§16.5.4" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 16.5.4.2.
+Section 16.5.4.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -5265,7 +5265,7 @@ end QBDMathlib.Ch16
 The Lean 4 kernel with Mathlib certifies the conformal ball Killing-vector boundary values, hemisphere vanishing, normal surface-gravity derivative, and exact equivalence between the holographic entanglement first law and vanishing of the bulk Noether integral. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Wald Stokes Identity** <Ref id="16.5.5" label="§16.5.5" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 16.5.5.2.
+Section 16.5.5.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -5538,7 +5538,7 @@ end QBDMathlib.Ch16
 The Lean 4 kernel with Mathlib certifies ball-integral Radon injectivity, continuous polynomial moment uniqueness, and full boost-polarization recovery of symmetric tensors from timelike contractions. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Radon Injectivity & Boost Polarization** <Ref id="16.5.6" label="§16.5.6" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 16.5.6.2.
+Section 16.5.6.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -5692,7 +5692,7 @@ end QBDMathlib.Ch16
 The Lean 4 kernel with Mathlib proves that rescaled boundary decay $z^{-p} f(z) \to 0$ forces every radial constraint solution to vanish identically on $z > 0$, while certifying $z^p$ as an explicit counterexample to unscaled decay. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Radial Constraint Elimination** <Ref id="16.5.7" label="§16.5.7" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 16.5.7.2.
+Section 16.5.7.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -5977,4 +5977,798 @@ end QBDMathlib.Ch16
 The Lean 4 kernel with Mathlib unites holographic renormalization, stress-tensor extraction, Wald-Stokes equivalence, Radon-boost polarization, and radial constraint elimination into a single machine-checked certificate for the First Law of Holographic Entanglement. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **First Law of Holographic Entanglement** <Ref id="16.5.2" label="§16.5.2" />.
 
 **In Plain English:**  
-Machine-checked Lean 4 proofs certify the formal claims verified in Section 16.5.8.2.
+Section 16.5.8.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
+
+---
+
+### 16.6.1 Definition: Sourced Residual {#16.6.1}
+
+:::tip[**Sourced Residual via Oriented Charges and Corrected Entropy**]
+:::
+
+[todo]
+
+**In Plain English:**  
+Section 16.6.1 formalizes the properties of the QBD definition regarding sourced residual.
+
+---
+
+### 16.6.2 Theorem: Sourced First-Law Equivalence {#16.6.2}
+
+:::info[**Sourced First-Law Equivalence from Residual Reconstruction**]
+:::
+
+[todo]
+
+**In Plain English:**  
+Section 16.6.2 formalizes the properties of the QBD theorem regarding sourced first-law equivalence.
+
+---
+
+### 16.6.3 Lemma: Volume Form on the Slice {#16.6.3}
+
+:::info[**Volume Form on the Slice from Pullback along the Future Normal**]
+:::
+
+[todo]
+
+**In Plain English:**  
+Section 16.6.3 formalizes the properties of the QBD lemma regarding volume form on the slice.
+
+---
+
+### 16.6.3.1 Proof: Volume Form on the Slice {#16.6.3.1}
+
+:::tip[**Derivation of Volume Form on the Slice via Pullback along the Future Normal**]
+:::
+
+[todo]
+
+**In Plain English:**  
+Section 16.6.3.1 formalizes the properties of the QBD proof regarding volume form on the slice.
+
+---
+
+### 16.6.3.2 Type-Theoretic Validation via Lean 4 and Mathlib {#16.6.3.2}
+
+:::note[**Formalization of Volume Form on the Slice via Lean 4**]
+:::
+
+[todo]
+
+**In Plain English:**  
+Section 16.6.3.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
+
+---
+
+### 16.6.4 Lemma: Oriented Charge Identity {#16.6.4}
+
+:::info[**Oriented Charge Identity from Matched Boundary Charges**]
+:::
+
+[todo]
+
+**In Plain English:**  
+Section 16.6.4 formalizes the properties of the QBD lemma regarding oriented charge identity.
+
+---
+
+### 16.6.4.1 Proof: Oriented Charge Identity {#16.6.4.1}
+
+:::tip[**Derivation of Oriented Charge Identity via Matched Boundary Charges**]
+:::
+
+[todo]
+
+**In Plain English:**  
+Section 16.6.4.1 formalizes the properties of the QBD proof regarding oriented charge identity.
+
+---
+
+### 16.6.4.2 Type-Theoretic Validation via Lean 4 and Mathlib {#16.6.4.2}
+
+:::note[**Formalization of Oriented Charge Identity via Lean 4**]
+:::
+
+[todo]
+
+**In Plain English:**  
+Section 16.6.4.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
+
+---
+
+### 16.6.5 Lemma: Corrected Entropy Defect {#16.6.5}
+
+:::info[**Corrected Entropy Defect from Bulk Modular Energy Subtraction**]
+:::
+
+[todo]
+
+**In Plain English:**  
+Section 16.6.5 formalizes the properties of the QBD lemma regarding corrected entropy defect.
+
+---
+
+### 16.6.5.1 Proof: Corrected Entropy Defect {#16.6.5.1}
+
+:::tip[**Derivation of Corrected Entropy Defect via Bulk Modular Energy Subtraction**]
+:::
+
+[todo]
+
+**In Plain English:**  
+Section 16.6.5.1 formalizes the properties of the QBD proof regarding corrected entropy defect.
+
+---
+
+### 16.6.5.2 Type-Theoretic Validation via Lean 4 and Mathlib {#16.6.5.2}
+
+:::note[**Formalization of Corrected Entropy Defect via Lean 4**]
+:::
+
+[todo]
+
+**In Plain English:**  
+Section 16.6.5.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
+
+---
+
+### 16.6.6 Lemma: Tangential Contractions {#16.6.6}
+
+:::info[**Tangential Contractions from Ball Transform Injectivity**]
+:::
+
+[todo]
+
+**In Plain English:**  
+Section 16.6.6 formalizes the properties of the QBD lemma regarding tangential contractions.
+
+---
+
+### 16.6.6.1 Proof: Tangential Contractions {#16.6.6.1}
+
+:::tip[**Derivation of Tangential Contractions via Ball Transform Injectivity**]
+:::
+
+[todo]
+
+**In Plain English:**  
+Section 16.6.6.1 formalizes the properties of the QBD proof regarding tangential contractions.
+
+---
+
+### 16.6.6.2 Type-Theoretic Validation via Lean 4 and Mathlib {#16.6.6.2}
+
+:::note[**Formalization of Tangential Contractions via Lean 4**]
+:::
+
+[todo]
+
+**In Plain English:**  
+Section 16.6.6.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
+
+---
+
+### 16.6.7 Lemma: Tangential Residual {#16.6.7}
+
+:::info[**Tangential Residual from Frame Polarization**]
+:::
+
+[todo]
+
+**In Plain English:**  
+Section 16.6.7 formalizes the properties of the QBD lemma regarding tangential residual.
+
+---
+
+### 16.6.7.1 Proof: Tangential Residual {#16.6.7.1}
+
+:::tip[**Derivation of Tangential Residual via Frame Polarization**]
+:::
+
+[todo]
+
+**In Plain English:**  
+Section 16.6.7.1 formalizes the properties of the QBD proof regarding tangential residual.
+
+---
+
+### 16.6.7.2 Type-Theoretic Validation via Lean 4 and Mathlib {#16.6.7.2}
+
+:::note[**Formalization of Tangential Residual via Lean 4**]
+:::
+
+[todo]
+
+**In Plain English:**  
+Section 16.6.7.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
+
+---
+
+### 16.6.8 Lemma: Residual Conservation {#16.6.8}
+
+:::info[**Residual Conservation from Linearized Bianchi Identity**]
+:::
+
+[todo]
+
+**In Plain English:**  
+Section 16.6.8 formalizes the properties of the QBD lemma regarding residual conservation.
+
+---
+
+### 16.6.8.1 Proof: Residual Conservation {#16.6.8.1}
+
+:::tip[**Derivation of Residual Conservation via Linearized Bianchi Identity**]
+:::
+
+[todo]
+
+**In Plain English:**  
+Section 16.6.8.1 formalizes the properties of the QBD proof regarding residual conservation.
+
+---
+
+### 16.6.8.2 Type-Theoretic Validation via Lean 4 and Mathlib {#16.6.8.2}
+
+:::note[**Formalization of Residual Conservation via Lean 4**]
+:::
+
+[todo]
+
+**In Plain English:**  
+Section 16.6.8.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
+
+---
+
+### 16.6.9 Lemma: Mixed Radial Components {#16.6.9}
+
+:::info[**Mixed Radial Components from Rescaled Mixed Boundary Limit**]
+:::
+
+[todo]
+
+**In Plain English:**  
+Section 16.6.9 formalizes the properties of the QBD lemma regarding mixed radial components.
+
+---
+
+### 16.6.9.1 Proof: Mixed Radial Components {#16.6.9.1}
+
+:::tip[**Derivation of Mixed Radial Components via Rescaled Mixed Boundary Limit**]
+:::
+
+[todo]
+
+**In Plain English:**  
+Section 16.6.9.1 formalizes the properties of the QBD proof regarding mixed radial components.
+
+---
+
+### 16.6.9.2 Type-Theoretic Validation via Lean 4 and Mathlib {#16.6.9.2}
+
+:::note[**Formalization of Mixed Radial Components via Lean 4**]
+:::
+
+[todo]
+
+**In Plain English:**  
+Section 16.6.9.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
+
+---
+
+### 16.6.10 Lemma: Normal Radial Component {#16.6.10}
+
+:::info[**Normal Radial Component from Rescaled Normal Boundary Limit**]
+:::
+
+[todo]
+
+**In Plain English:**  
+Section 16.6.10 formalizes the properties of the QBD lemma regarding normal radial component.
+
+---
+
+### 16.6.10.1 Proof: Normal Radial Component {#16.6.10.1}
+
+:::tip[**Derivation of Normal Radial Component via Rescaled Normal Boundary Limit**]
+:::
+
+[todo]
+
+**In Plain English:**  
+Section 16.6.10.1 formalizes the properties of the QBD proof regarding normal radial component.
+
+---
+
+### 16.6.10.2 Type-Theoretic Validation via Lean 4 and Mathlib {#16.6.10.2}
+
+:::note[**Formalization of Normal Radial Component via Lean 4**]
+:::
+
+[todo]
+
+**In Plain English:**  
+Section 16.6.10.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
+
+---
+
+### 16.6.11 Proof: Sourced First-Law Equivalence {#16.6.11}
+
+:::tip[**Derivation of Sourced First-Law Equivalence via Residual Reconstruction**]
+:::
+
+[todo]
+
+**In Plain English:**  
+Section 16.6.11 formalizes the properties of the QBD proof regarding sourced first-law equivalence.
+
+---
+
+### 16.6.11.2 Type-Theoretic Validation via Lean 4 and Mathlib {#16.6.11.2}
+
+:::note[**Formalization of Sourced First-Law Equivalence via Lean 4**]
+:::
+
+[todo]
+
+**In Plain English:**  
+Section 16.6.11.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
+
+---
+
+### 16.7.1 Definition: Recorded Cut Sectors {#16.7.1}
+
+:::tip[**Recorded Cut Sectors via Orthogonal Ranges and Fixed Ancillas**]
+:::
+
+[todo]
+
+**In Plain English:**  
+Section 16.7.1 formalizes the properties of the QBD definition regarding recorded cut sectors.
+
+---
+
+### 16.7.2 Theorem: Recorded-Sector Entropy {#16.7.2}
+
+:::info[**Recorded-Sector Entropy from Orthogonal Block Reduction**]
+:::
+
+[todo]
+
+**In Plain English:**  
+Section 16.7.2 formalizes the properties of the QBD theorem regarding recorded-sector entropy.
+
+---
+
+### 16.7.3 Lemma: Assembled Isometry {#16.7.3}
+
+:::info[**Assembled Isometry from Orthogonality of Retained Ranges**]
+:::
+
+[todo]
+
+**In Plain English:**  
+Section 16.7.3 formalizes the properties of the QBD lemma regarding assembled isometry.
+
+---
+
+### 16.7.3.1 Proof: Assembled Isometry {#16.7.3.1}
+
+:::tip[**Derivation of Assembled Isometry via Orthogonality of Retained Ranges**]
+:::
+
+[todo]
+
+**In Plain English:**  
+Section 16.7.3.1 formalizes the properties of the QBD proof regarding assembled isometry.
+
+---
+
+### 16.7.3.2 Type-Theoretic Validation via Lean 4 and Mathlib {#16.7.3.2}
+
+:::note[**Formalization of Assembled Isometry via Lean 4**]
+:::
+
+[todo]
+
+**In Plain English:**  
+Section 16.7.3.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
+
+---
+
+### 16.7.4 Lemma: Cross-Sector Cancellation {#16.7.4}
+
+:::info[**Cross-Sector Cancellation from Orthogonality on the Erased Side**]
+:::
+
+[todo]
+
+**In Plain English:**  
+Section 16.7.4 formalizes the properties of the QBD lemma regarding cross-sector cancellation.
+
+---
+
+### 16.7.4.1 Proof: Cross-Sector Cancellation {#16.7.4.1}
+
+:::tip[**Derivation of Cross-Sector Cancellation via Orthogonality on the Erased Side**]
+:::
+
+[todo]
+
+**In Plain English:**  
+Section 16.7.4.1 formalizes the properties of the QBD proof regarding cross-sector cancellation.
+
+---
+
+### 16.7.4.2 Type-Theoretic Validation via Lean 4 and Mathlib {#16.7.4.2}
+
+:::note[**Formalization of Cross-Sector Cancellation via Lean 4**]
+:::
+
+[todo]
+
+**In Plain English:**  
+Section 16.7.4.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
+
+---
+
+### 16.7.5 Lemma: Retained Block Spectrum {#16.7.5}
+
+:::info[**Retained Block Spectrum from Logical and Ancillary Eigenvalues**]
+:::
+
+[todo]
+
+**In Plain English:**  
+Section 16.7.5 formalizes the properties of the QBD lemma regarding retained block spectrum.
+
+---
+
+### 16.7.5.1 Proof: Retained Block Spectrum {#16.7.5.1}
+
+:::tip[**Derivation of Retained Block Spectrum via Logical and Ancillary Eigenvalues**]
+:::
+
+[todo]
+
+**In Plain English:**  
+Section 16.7.5.1 formalizes the properties of the QBD proof regarding retained block spectrum.
+
+---
+
+### 16.7.5.2 Type-Theoretic Validation via Lean 4 and Mathlib {#16.7.5.2}
+
+:::note[**Formalization of Retained Block Spectrum via Lean 4**]
+:::
+
+[todo]
+
+**In Plain English:**  
+Section 16.7.5.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
+
+---
+
+### 16.7.6 Lemma: Product Entropy {#16.7.6}
+
+:::info[**Product Entropy from Normalization of Both Spectra**]
+:::
+
+[todo]
+
+**In Plain English:**  
+Section 16.7.6 formalizes the properties of the QBD lemma regarding product entropy.
+
+---
+
+### 16.7.6.1 Proof: Product Entropy {#16.7.6.1}
+
+:::tip[**Derivation of Product Entropy via Normalization of Both Spectra**]
+:::
+
+[todo]
+
+**In Plain English:**  
+Section 16.7.6.1 formalizes the properties of the QBD proof regarding product entropy.
+
+---
+
+### 16.7.6.2 Type-Theoretic Validation via Lean 4 and Mathlib {#16.7.6.2}
+
+:::note[**Formalization of Product Entropy via Lean 4**]
+:::
+
+[todo]
+
+**In Plain English:**  
+Section 16.7.6.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
+
+---
+
+### 16.7.7 Lemma: Orthogonal Mixture Entropy {#16.7.7}
+
+:::info[**Orthogonal Mixture Entropy from Separation of Label and Block Weights**]
+:::
+
+[todo]
+
+**In Plain English:**  
+Section 16.7.7 formalizes the properties of the QBD lemma regarding orthogonal mixture entropy.
+
+---
+
+### 16.7.7.1 Proof: Orthogonal Mixture Entropy {#16.7.7.1}
+
+:::tip[**Derivation of Orthogonal Mixture Entropy via Separation of Label and Block Weights**]
+:::
+
+[todo]
+
+**In Plain English:**  
+Section 16.7.7.1 formalizes the properties of the QBD proof regarding orthogonal mixture entropy.
+
+---
+
+### 16.7.7.2 Type-Theoretic Validation via Lean 4 and Mathlib {#16.7.7.2}
+
+:::note[**Formalization of Orthogonal Mixture Entropy via Lean 4**]
+:::
+
+[todo]
+
+**In Plain English:**  
+Section 16.7.7.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
+
+---
+
+### 16.7.8 Proof: Recorded-Sector Entropy {#16.7.8}
+
+:::tip[**Derivation of Recorded-Sector Entropy via Orthogonal Block Reduction**]
+:::
+
+[todo]
+
+**In Plain English:**  
+Section 16.7.8 formalizes the properties of the QBD proof regarding recorded-sector entropy.
+
+---
+
+### 16.7.8.2 Type-Theoretic Validation via Lean 4 and Mathlib {#16.7.8.2}
+
+:::note[**Formalization of Recorded-Sector Entropy via Lean 4**]
+:::
+
+[todo]
+
+**In Plain English:**  
+Section 16.7.8.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
+
+---
+
+### 16.8.1 Definition: Sector Decoder {#16.8.1}
+
+:::tip[**Sector Decoder via Compression and Ancillary Trace**]
+:::
+
+[todo]
+
+**In Plain English:**  
+Section 16.8.1 formalizes the properties of the QBD definition regarding sector decoder.
+
+---
+
+### 16.8.2 Theorem: Sectorwise Complementary Recovery {#16.8.2}
+
+:::info[**Sectorwise Complementary Recovery from Complementary Block Algebras**]
+:::
+
+[todo]
+
+**In Plain English:**  
+Section 16.8.2 formalizes the properties of the QBD theorem regarding sectorwise complementary recovery.
+
+---
+
+### 16.8.3 Lemma: Isometric Inversion {#16.8.3}
+
+:::info[**Isometric Inversion from Compression to the Retained Image**]
+:::
+
+[todo]
+
+**In Plain English:**  
+Section 16.8.3 formalizes the properties of the QBD lemma regarding isometric inversion.
+
+---
+
+### 16.8.3.1 Proof: Isometric Inversion {#16.8.3.1}
+
+:::tip[**Derivation of Isometric Inversion via Compression to the Retained Image**]
+:::
+
+[todo]
+
+**In Plain English:**  
+Section 16.8.3.1 formalizes the properties of the QBD proof regarding isometric inversion.
+
+---
+
+### 16.8.3.2 Type-Theoretic Validation via Lean 4 and Mathlib {#16.8.3.2}
+
+:::note[**Formalization of Isometric Inversion via Lean 4**]
+:::
+
+[todo]
+
+**In Plain English:**  
+Section 16.8.3.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
+
+---
+
+### 16.8.4 Lemma: Reference Marginal {#16.8.4}
+
+:::info[**Reference Marginal from Trace of the Normalized Ancilla**]
+:::
+
+[todo]
+
+**In Plain English:**  
+Section 16.8.4 formalizes the properties of the QBD lemma regarding reference marginal.
+
+---
+
+### 16.8.4.1 Proof: Reference Marginal {#16.8.4.1}
+
+:::tip[**Derivation of Reference Marginal via Trace of the Normalized Ancilla**]
+:::
+
+[todo]
+
+**In Plain English:**  
+Section 16.8.4.1 formalizes the properties of the QBD proof regarding reference marginal.
+
+---
+
+### 16.8.4.2 Type-Theoretic Validation via Lean 4 and Mathlib {#16.8.4.2}
+
+:::note[**Formalization of Reference Marginal via Lean 4**]
+:::
+
+[todo]
+
+**In Plain English:**  
+Section 16.8.4.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
+
+---
+
+### 16.8.5 Lemma: Successful Decoder Effect {#16.8.5}
+
+:::info[**Successful Decoder Effect from Sum of Kraus Effects**]
+:::
+
+[todo]
+
+**In Plain English:**  
+Section 16.8.5 formalizes the properties of the QBD lemma regarding successful decoder effect.
+
+---
+
+### 16.8.5.1 Proof: Successful Decoder Effect {#16.8.5.1}
+
+:::tip[**Derivation of Successful Decoder Effect via Sum of Kraus Effects**]
+:::
+
+[todo]
+
+**In Plain English:**  
+Section 16.8.5.1 formalizes the properties of the QBD proof regarding successful decoder effect.
+
+---
+
+### 16.8.5.2 Type-Theoretic Validation via Lean 4 and Mathlib {#16.8.5.2}
+
+:::note[**Formalization of Successful Decoder Effect via Lean 4**]
+:::
+
+[todo]
+
+**In Plain English:**  
+Section 16.8.5.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
+
+---
+
+### 16.8.6 Lemma: Decoder Completion {#16.8.6}
+
+:::info[**Decoder Completion from Replacement on the Orthogonal Complement**]
+:::
+
+[todo]
+
+**In Plain English:**  
+Section 16.8.6 formalizes the properties of the QBD lemma regarding decoder completion.
+
+---
+
+### 16.8.6.1 Proof: Decoder Completion {#16.8.6.1}
+
+:::tip[**Derivation of Decoder Completion via Replacement on the Orthogonal Complement**]
+:::
+
+[todo]
+
+**In Plain English:**  
+Section 16.8.6.1 formalizes the properties of the QBD proof regarding decoder completion.
+
+---
+
+### 16.8.6.2 Type-Theoretic Validation via Lean 4 and Mathlib {#16.8.6.2}
+
+:::note[**Formalization of Decoder Completion via Lean 4**]
+:::
+
+[todo]
+
+**In Plain English:**  
+Section 16.8.6.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
+
+---
+
+### 16.8.7 Lemma: Mutual Commutants {#16.8.7}
+
+:::info[**Mutual Commutants from Blockwise Tensor Factors**]
+:::
+
+[todo]
+
+**In Plain English:**  
+Section 16.8.7 formalizes the properties of the QBD lemma regarding mutual commutants.
+
+---
+
+### 16.8.7.1 Proof: Mutual Commutants {#16.8.7.1}
+
+:::tip[**Derivation of Mutual Commutants via Blockwise Tensor Factors**]
+:::
+
+[todo]
+
+**In Plain English:**  
+Section 16.8.7.1 formalizes the properties of the QBD proof regarding mutual commutants.
+
+---
+
+### 16.8.7.2 Type-Theoretic Validation via Lean 4 and Mathlib {#16.8.7.2}
+
+:::note[**Formalization of Mutual Commutants via Lean 4**]
+:::
+
+[todo]
+
+**In Plain English:**  
+Section 16.8.7.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
+
+---
+
+### 16.8.8 Proof: Sectorwise Complementary Recovery {#16.8.8}
+
+:::tip[**Derivation of Sectorwise Complementary Recovery via Complementary Block Algebras**]
+:::
+
+[todo]
+
+**In Plain English:**  
+Section 16.8.8 formalizes the properties of the QBD proof regarding sectorwise complementary recovery.
+
+---
+
+### 16.8.8.2 Type-Theoretic Validation via Lean 4 and Mathlib {#16.8.8.2}
+
+:::note[**Formalization of Sectorwise Complementary Recovery via Lean 4**]
+:::
+
+[todo]
+
+**In Plain English:**  
+Section 16.8.8.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
+
+---
