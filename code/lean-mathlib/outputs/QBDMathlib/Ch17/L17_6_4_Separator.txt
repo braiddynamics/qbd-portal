@@ -1,0 +1,21 @@
+Node : Type
+'QBDMathlib.Ch17.Marked.Node' does not depend on any axioms
+side : Region → Bool → Node → Bool
+'QBDMathlib.Ch17.Marked.side' does not depend on any axioms
+Removal : ℕ → Type
+'QBDMathlib.Ch17.Marked.Removal' depends on axioms: [propext, Quot.sound]
+@cost : {n : ℕ} → Removal n → ℕ
+'QBDMathlib.Ch17.Marked.cost' depends on axioms: [propext, Quot.sound]
+@Link : {n : ℕ} → Removal n → Node → Node → Prop
+'QBDMathlib.Ch17.Marked.Link' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Adj : {n : ℕ} → Removal n → Node → Node → Prop
+'QBDMathlib.Ch17.Marked.Adj' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Separates : {n : ℕ} → Region → Removal n → Prop
+'QBDMathlib.Ch17.Marked.Separates' depends on axioms: [propext, Classical.choice, Quot.sound]
+@whole : ∀ {n : ℕ} {r : Region} {s : Removal n}, Separates r s → s.yu = Finset.univ ∨ s.uw = Finset.univ
+'QBDMathlib.Ch17.Marked.whole' depends on axioms: [propext, Classical.choice, Quot.sound]
+@compulsory : ∀ {n : ℕ} {r : Region} {s : Removal n}, Separates r s → k r ≤ s.xy.toNat
+'QBDMathlib.Ch17.Marked.compulsory' depends on axioms: [propext, Classical.choice, Quot.sound]
+@coloring : ∀ {n : ℕ} {r : Region} {s : Removal n} (t : Bool),
+  (∀ (x y : Node), Link s x y → side r t x = side r t y) → Separates r s
+'QBDMathlib.Ch17.Marked.coloring' depends on axioms: [propext, Classical.choice, Quot.sound]

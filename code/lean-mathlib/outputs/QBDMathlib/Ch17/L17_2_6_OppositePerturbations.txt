@@ -1,0 +1,10 @@
+QBDMathlib.Ch17.L17_2_6_OppositePerturbations
+QBDMathlib.Ch17.exchange.{u_1} {G : Type u_1} [DecidableEq G] (i j : G) : Operator G
+'QBDMathlib.Ch17.exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.perturbed.{u_1, u_2} {G : Type u_1} {Y : Type u_2} [Fintype Y] [DecidableEq G] (P : Table G Y) (i j : G)
+  [DecidableEq Y] (y w : Y) (t : ℝ) (z : Y) : Operator G
+'QBDMathlib.Ch17.perturbed' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.opposite_perturbations.{u_1, u_2} {G : Type u_1} {Y : Type u_2} [Fintype Y] [DecidableEq G]
+  [DecidableEq Y] {P : Table G Y} {i j : G} {y w : Y} (hij : i ≠ j) (hyw : y ≠ w) (hy : Shared P i j y)
+  (hw : Shared P i j w) : ∃ t, 0 < t ∧ IsMeasurement P (perturbed P i j y w t)
+'QBDMathlib.Ch17.opposite_perturbations' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,15 @@
+QBDMathlib.Ch17.L17_4_4_InitialDerivative
+QBDMathlib.Ch17.evolution_unitary.{u_1} {D : Type u_1} [Fintype D] [DecidableEq D] {H : Operator D}
+  (h : Matrix.IsHermitian H) (t : ℝ) : evolution H t ∈ unitary (Operator D)
+'QBDMathlib.Ch17.evolution_unitary' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.evolved_derivative.{u_1} {D : Type u_1} [Fintype D] [DecidableEq D] {H : Operator D}
+  (h : Matrix.IsHermitian H) (K : Operator D) : HasDerivAt (evolved H K) (rate H K) 0
+'QBDMathlib.Ch17.evolved_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.initial_derivative.{u_1} {D : Type u_1} [Fintype D] [DecidableEq D] {H : Operator D}
+  (h : Matrix.IsHermitian H) (K ρ : Operator D) : initialMean H K ρ = (ρ * rate H K).trace
+'QBDMathlib.Ch17.initial_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.rate_zero_iff.{u_1} {D : Type u_1} [Fintype D] {H K : Operator D} : rate H K = 0 ↔ Commute H K
+'QBDMathlib.Ch17.rate_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.rate_hermitian.{u_1} {D : Type u_1} [Fintype D] {H K : Operator D} (h : Matrix.IsHermitian H)
+  (k : Matrix.IsHermitian K) : (rate H K).IsHermitian
+'QBDMathlib.Ch17.rate_hermitian' depends on axioms: [propext, Classical.choice, Quot.sound]

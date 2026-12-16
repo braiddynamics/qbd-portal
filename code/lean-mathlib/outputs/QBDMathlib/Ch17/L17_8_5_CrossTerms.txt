@@ -1,0 +1,20 @@
+lake --no-cache env lean ../../research/holographic-dynamics/04-evidence/stage-1/17.8/Audit.lean
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+QBDMathlib.Ch17.Decoded.Block {H K L : Type} [Fintype H] [Fintype K] [Fintype L] [DecidableEq H] [DecidableEq K]
+  [DecidableEq L] {A : Type} [CStarAlgebra A] (D : Op H →ₗ[ℂ] Op K) (V : Matrix H L ℂ) (out : A →⋆ₐ[ℂ] Op K)
+  (rep : A →⋆ₐ[ℂ] Op L) (pull : A →ₗ[ℂ] Op H) : Prop
+'QBDMathlib.Ch17.Decoded.Block' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Decoded.reduces {H K L : Type} [Fintype H] [Fintype K] [Fintype L] [DecidableEq H] [DecidableEq K]
+  [DecidableEq L] {A : Type} [CStarAlgebra A] {D : Op H →ₗ[ℂ] Op K} {V : Matrix H L ℂ} {out : A →⋆ₐ[ℂ] Op K}
+  {rep : A →⋆ₐ[ℂ] Op L} {pull : A →ₗ[ℂ] Op H} (r : Block D V out rep pull) (a : A) :
+  pull a * (V * V.conjTranspose) = V * V.conjTranspose * pull a
+'QBDMathlib.Ch17.Decoded.reduces' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Decoded.crossTerms {H K L : Type} [Fintype H] [Fintype K] [Fintype L] [DecidableEq H] [DecidableEq K]
+  [DecidableEq L] {A : Type} [CStarAlgebra A] {D : Op H →ₗ[ℂ] Op K} {V : Matrix H L ℂ} {out : A →⋆ₐ[ℂ] Op K}
+  {rep : A →⋆ₐ[ℂ] Op L} {pull : A →ₗ[ℂ] Op H} (r : Block D V out rep pull) (X : Op H) :
+  D (V * V.conjTranspose * X) = D (X * (V * V.conjTranspose))
+'QBDMathlib.Ch17.Decoded.crossTerms' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Decoded.offDiagonal {H K : Type} [Fintype H] [DecidableEq H] {D : Op H →ₗ[ℂ] Op K} {P : Op H}
+  (p : Projection P) (slide : ∀ (Z : Op H), D (P * Z) = D (Z * P)) (X : Op H) :
+  D (P * X * (1 - P)) = 0 ∧ D ((1 - P) * X * P) = 0
+'QBDMathlib.Ch17.Decoded.offDiagonal' depends on axioms: [propext, Classical.choice, Quot.sound]

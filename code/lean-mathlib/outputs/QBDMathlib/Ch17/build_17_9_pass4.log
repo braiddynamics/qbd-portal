@@ -1,0 +1,34 @@
+lake --no-cache build QBDMathlib.Ch17.L17_9_5_Ancillary
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+⚠ [6938/6941] Replayed QBDMathlib.Ch17.L17_9_3_FineEntropy
+warning: QBDMathlib/Ch17/L17_9_3_FineEntropy.lean:28:48: This simp argument is unused:
+  Fintype.sum_option
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [e, shannonEntropy, Fintype.sum_sum_type, weight, a, b, J, binary]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+✖ [6940/6941] Building QBDMathlib.Ch17.L17_9_5_Ancillary (15s)
+trace: .> LEAN_PATH=D:\lean\packages\v4.36.0\Cli\.lake\build\lib\lean;D:\lean\packages\v4.36.0\batteries\.lake\build\lib\lean;D:\lean\packages\v4.36.0\Qq\.lake\build\lib\lean;D:\lean\packages\v4.36.0\aesop\.lake\build\lib\lean;D:\lean\packages\v4.36.0\proofwidgets\.lake\build\lib\lean;D:\lean\packages\v4.36.0\importGraph\.lake\build\lib\lean;D:\lean\packages\v4.36.0\LeanSearchClient\.lake\build\lib\lean;D:\lean\packages\v4.36.0\plausible\.lake\build\lib\lean;D:\lean\packages\v4.36.0\mathlib\.lake\build\lib\lean;C:\braid-dynamics\qbd-portal\code\lean\.lake\build\lib\lean;C:\braid-dynamics\qbd-portal\code\lean-mathlib\.lake\build\lib\lean d:\lean\elan\toolchains\leanprover--lean4---v4.36.0\bin\lean.exe C:\braid-dynamics\qbd-portal\code\lean-mathlib\QBDMathlib\Ch17\L17_9_5_Ancillary.lean -o C:\braid-dynamics\qbd-portal\code\lean-mathlib\.lake\build\lib\lean\QBDMathlib\Ch17\L17_9_5_Ancillary.olean -i C:\braid-dynamics\qbd-portal\code\lean-mathlib\.lake\build\lib\lean\QBDMathlib\Ch17\L17_9_5_Ancillary.ilean -c C:\braid-dynamics\qbd-portal\code\lean-mathlib\.lake\build\ir\QBDMathlib\Ch17\L17_9_5_Ancillary.c --setup C:\braid-dynamics\qbd-portal\code\lean-mathlib\.lake\build\ir\QBDMathlib\Ch17\L17_9_5_Ancillary.setup.json --json
+error: QBDMathlib/Ch17/L17_9_5_Ancillary.lean:27:6: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∑ s, fine q ?m.41 s * (↑(k r + 1 + (closed s.1).toNat) * bitCost)
+in the target expression
+  ∑ x, fine q (record loc) x * (↑(lanes r x.1) * bitCost) - (↑(k r) + 2) * bitCost = -q * bitCost
+
+q : ℝ
+loc : Holder
+r : Region
+⊢ ∑ x, fine q (record loc) x * (↑(lanes r x.1) * bitCost) - (↑(k r) + 2) * bitCost = -q * bitCost
+error: QBDMathlib/Ch17/L17_9_5_Ancillary.lean:34:6: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∑ s, fine q ?m.39 s * (↑(k r + 1 + (closed s.1).toNat) * γ)
+in the target expression
+  ∑ s, fine q (record loc) s * (↑(lanes r s.1) * γ) - (↑(k r) + 2) * γ = -γ * q
+
+q γ : ℝ
+loc : Holder
+r : Region
+⊢ ∑ s, fine q (record loc) s * (↑(lanes r s.1) * γ) - (↑(k r) + 2) * γ = -γ * q
+Some required targets logged failures:
+- QBDMathlib.Ch17.L17_9_5_Ancillary
+error: build failed
+exit 1

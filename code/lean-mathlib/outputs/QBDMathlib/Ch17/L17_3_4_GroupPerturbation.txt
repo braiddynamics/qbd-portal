@@ -1,0 +1,12 @@
+QBDMathlib.Ch17.L17_3_4_GroupPerturbation
+QBDMathlib.Ch17.group_perturbation.{u_1, u_2} {G : Type u_1} {B : Type u_2} [Fintype G] [DecidableEq G] [DecidableEq B]
+  {P : Table G G} {g : G → B} {i j y w : G} (hij : i ≠ j) (hd : g y ≠ g w) (hy : Shared P i j y) (hw : Shared P i j w) :
+  ∃ Φ Ψ,
+    Calibrated P Φ ∧
+      Calibrated P Ψ ∧
+        IsDensity (equalPair i j) ∧
+          groupMass g (Φ.map (equalPair i j)) (g y) ≠ groupMass g (Ψ.map (equalPair i j)) (g y)
+'QBDMathlib.Ch17.group_perturbation' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.agreement_overlap.{u_1, u_2} {G : Type u_1} {B : Type u_2} [Fintype G] [DecidableEq G] [DecidableEq B]
+  {P : Table G G} {g : G → B} (h : GroupAgreement P g) : GroupOverlap P g
+'QBDMathlib.Ch17.agreement_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]

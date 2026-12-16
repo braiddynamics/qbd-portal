@@ -1,0 +1,88 @@
+lake --no-cache build QBDMathlib.Ch17.L17_9_4_History
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+⚠ [6938/6941] Replayed QBDMathlib.Ch17.L17_9_3_FineEntropy
+warning: QBDMathlib/Ch17/L17_9_3_FineEntropy.lean:28:48: This simp argument is unused:
+  Fintype.sum_option
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [e, shannonEntropy, Fintype.sum_sum_type, weight, a, b, J, binary]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+✖ [6940/6941] Building QBDMathlib.Ch17.L17_9_4_History (17s)
+trace: .> LEAN_PATH=D:\lean\packages\v4.36.0\Cli\.lake\build\lib\lean;D:\lean\packages\v4.36.0\batteries\.lake\build\lib\lean;D:\lean\packages\v4.36.0\Qq\.lake\build\lib\lean;D:\lean\packages\v4.36.0\aesop\.lake\build\lib\lean;D:\lean\packages\v4.36.0\proofwidgets\.lake\build\lib\lean;D:\lean\packages\v4.36.0\importGraph\.lake\build\lib\lean;D:\lean\packages\v4.36.0\LeanSearchClient\.lake\build\lib\lean;D:\lean\packages\v4.36.0\plausible\.lake\build\lib\lean;D:\lean\packages\v4.36.0\mathlib\.lake\build\lib\lean;C:\braid-dynamics\qbd-portal\code\lean\.lake\build\lib\lean;C:\braid-dynamics\qbd-portal\code\lean-mathlib\.lake\build\lib\lean d:\lean\elan\toolchains\leanprover--lean4---v4.36.0\bin\lean.exe C:\braid-dynamics\qbd-portal\code\lean-mathlib\QBDMathlib\Ch17\L17_9_4_History.lean -o C:\braid-dynamics\qbd-portal\code\lean-mathlib\.lake\build\lib\lean\QBDMathlib\Ch17\L17_9_4_History.olean -i C:\braid-dynamics\qbd-portal\code\lean-mathlib\.lake\build\lib\lean\QBDMathlib\Ch17\L17_9_4_History.ilean -c C:\braid-dynamics\qbd-portal\code\lean-mathlib\.lake\build\ir\QBDMathlib\Ch17\L17_9_4_History.c --setup C:\braid-dynamics\qbd-portal\code\lean-mathlib\.lake\build\ir\QBDMathlib\Ch17\L17_9_4_History.setup.json --json
+error: QBDMathlib/Ch17/L17_9_4_History.lean:42:52: Function expected at
+  eq_comm
+but this term has type
+  ?m.145 = ?m.146 ↔ ?m.146 = ?m.145
+
+Note: Expected a function because this term is being applied to the argument
+  (env loc false j.1.1)
+error: QBDMathlib/Ch17/L17_9_4_History.lean:42:4: unsolved goals
+q : ℝ
+h₀ : 0 ≤ q
+h₁ : q ≤ 1
+loc : Holder
+X : Op Payload
+hx : PosSemidef X
+M : Matrix (Label × Payload × Input × Label) (Label × Payload × Input × Label) ℂ :=
+  U h₀ h₁ loc * pin none X * (U h₀ h₁ loc)ᴴ
+f : Tag × Payload → Target := fun i => path i.1.1 i.2
+P : History → Tag × Payload → Prop := fun e i => i.1 = tag loc false i.1.1 ∧ env loc false i.1.1 = e
+hm : M.PosSemidef
+i j : Tag × Payload
+⊢ (if i.1 = tag loc false i.1.1 ∧ j.1 = tag loc false j.1.1 ∧ env loc false i.1.1 = env loc false j.1.1 then
+      (U h₀ h₁ loc * pin none X * (U h₀ h₁ loc)ᴴ) (path i.1.1 i.2) (path j.1.1 j.2)
+    else 0) =
+    if i.1 = tag loc false i.1.1 ∧ j.1 = tag loc false j.1.1 ∧ env loc false j.1.1 = env loc false i.1.1 then
+      (U h₀ h₁ loc * pin none X * (U h₀ h₁ loc)ᴴ) (path i.1.1 i.2) (path j.1.1 j.2)
+    else 0
+warning: QBDMathlib/Ch17/L17_9_4_History.lean:42:34: This simp argument is unused:
+  true_and
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [tick, layer, P, f, M, and_true, eq_comm (env loc false j.1.1)]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: QBDMathlib/Ch17/L17_9_4_History.lean:58:2: unsolved goals
+case neg
+q : ℝ
+h₀ : 0 ≤ q
+h₁ : q ≤ 1
+loc : Holder
+X : Op Payload
+y : Label
+h : History
+he : ¬h = record loc y
+i j : Payload
+hn : (y, h) ≠ tag loc false y
+⊢ submatrix
+      (fun i j =>
+        if i.1 = tag loc false i.1.1 ∧ j.1 = tag loc false j.1.1 ∧ env loc false i.1.1 = env loc false j.1.1 then
+          (U h₀ h₁ loc * pin none X * (U h₀ h₁ loc)ᴴ) (path i.1.1 i.2) (path j.1.1 j.2)
+        else 0)
+      (Prod.mk (y, h)) (Prod.mk (y, h)) i j =
+    0
+warning: QBDMathlib/Ch17/L17_9_4_History.lean:60:27: This simp argument is unused:
+  hn
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [block, tick, layer, fine, he]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: QBDMathlib/Ch17/L17_9_4_History.lean:66:2: unsolved goals
+case inl.none
+X : Op Payload
+i j : Payload
+h : History
+⊢ (if h = (0, none) then X i j else 0) = ↑(if h = (0, none) then 1 else 0) * X i j
+warning: QBDMathlib/Ch17/L17_9_4_History.lean:66:62: This simp argument is unused:
+  ite_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [block, initial, pin, fine, blank, weight, a, b]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Some required targets logged failures:
+- QBDMathlib.Ch17.L17_9_4_History
+error: build failed
+exit 1

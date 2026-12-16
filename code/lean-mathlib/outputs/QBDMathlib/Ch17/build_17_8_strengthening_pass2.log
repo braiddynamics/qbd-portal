@@ -1,0 +1,29 @@
+lake --no-cache build QBDMathlib.Ch17.DecoderContraction
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+✖ [6390/6391] Building QBDMathlib.Ch17.DecoderContraction (24s)
+trace: .> LEAN_PATH=D:\lean\packages\v4.36.0\Cli\.lake\build\lib\lean;D:\lean\packages\v4.36.0\batteries\.lake\build\lib\lean;D:\lean\packages\v4.36.0\Qq\.lake\build\lib\lean;D:\lean\packages\v4.36.0\aesop\.lake\build\lib\lean;D:\lean\packages\v4.36.0\proofwidgets\.lake\build\lib\lean;D:\lean\packages\v4.36.0\importGraph\.lake\build\lib\lean;D:\lean\packages\v4.36.0\LeanSearchClient\.lake\build\lib\lean;D:\lean\packages\v4.36.0\plausible\.lake\build\lib\lean;D:\lean\packages\v4.36.0\mathlib\.lake\build\lib\lean;C:\braid-dynamics\qbd-portal\code\lean\.lake\build\lib\lean;C:\braid-dynamics\qbd-portal\code\lean-mathlib\.lake\build\lib\lean d:\lean\elan\toolchains\leanprover--lean4---v4.36.0\bin\lean.exe C:\braid-dynamics\qbd-portal\code\lean-mathlib\QBDMathlib\Ch17\DecoderContraction.lean -o C:\braid-dynamics\qbd-portal\code\lean-mathlib\.lake\build\lib\lean\QBDMathlib\Ch17\DecoderContraction.olean -i C:\braid-dynamics\qbd-portal\code\lean-mathlib\.lake\build\lib\lean\QBDMathlib\Ch17\DecoderContraction.ilean -c C:\braid-dynamics\qbd-portal\code\lean-mathlib\.lake\build\ir\QBDMathlib\Ch17\DecoderContraction.c --setup C:\braid-dynamics\qbd-portal\code\lean-mathlib\.lake\build\ir\QBDMathlib\Ch17\DecoderContraction.setup.json --json
+error: QBDMathlib/Ch17/DecoderContraction.lean:22:0: cannot omit referenced section variable `inst✝¹`
+warning: QBDMathlib/Ch17/DecoderContraction.lean:33:6: declaration uses `sorry`
+warning: QBDMathlib/Ch17/DecoderContraction.lean:33:19: Variable name `d` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _d
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: QBDMathlib/Ch17/DecoderContraction.lean:36:2: Unused tactic linter: `rw [trace_duality, one_mul, one_mul, d.tp]` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+error: QBDMathlib/Ch17/DecoderContraction.lean:49:0: cannot omit referenced section variable `inst✝¹`
+warning: QBDMathlib/Ch17/DecoderContraction.lean:97:0: automatically included section variable(s) unused in theorem `QBDMathlib.Ch17.Decoded.phase_adjoint`:
+  [Fintype H]
+  [DecidableEq H]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype H] [DecidableEq H] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: QBDMathlib/Ch17/DecoderContraction.lean:128:8: declaration uses `sorry`
+warning: QBDMathlib/Ch17/DecoderContraction.lean:151:8: declaration uses `sorry`
+Some required targets logged failures:
+- QBDMathlib.Ch17.DecoderContraction
+error: build failed
+exit 1

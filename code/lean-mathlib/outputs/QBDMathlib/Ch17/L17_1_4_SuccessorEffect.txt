@@ -1,0 +1,17 @@
+@effect_block : ∀ {G : Type u_1} {Y : Type u_2} {D : Type u_3} {H : Type u_4} [inst : Fintype Y] [inst_1 : Fintype D]
+  [inst_2 : Fintype H] [inst_3 : DecidableEq Y] [inst_4 : DecidableEq D] [inst_5 : DecidableEq H] (B : Branches G Y D H)
+  (y : Y) (g' g : G), inputBlock (effect B y) g' g = (B y g').conjTranspose * B y g
+'QBDMathlib.Ch17.effect_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+@successor_effect : ∀ {G : Type u_1} {Y : Type u_2} {D : Type u_3} {H : Type u_4} [inst : Fintype Y]
+  [inst_1 : Fintype D] [inst_2 : Fintype H] [inst_3 : DecidableEq Y] [inst_4 : DecidableEq D] [inst_5 : DecidableEq H]
+  (B : Branches G Y D H) (y : Y) (g : G), inputBlock (effect B y) g g = (B y g).conjTranspose * B y g
+'QBDMathlib.Ch17.successor_effect' depends on axioms: [propext, Classical.choice, Quot.sound]
+@branch_born : ∀ {G : Type u_1} {Y : Type u_2} {D : Type u_3} {H : Type u_4} [inst : Fintype D] [inst_1 : Fintype H]
+  [inst_2 : DecidableEq D] [DecidableEq H] (B : Branches G Y D H) (g : G) (y : Y) (ψ : EuclideanSpace ℂ D),
+  inner ℂ ((Matrix.toEuclideanLin ((B y g).conjTranspose * B y g)) ψ) ψ = ↑(probability B g y ψ)
+'QBDMathlib.Ch17.branch_born' depends on axioms: [propext, Classical.choice, Quot.sound]
+@effect_probability : ∀ {G : Type u_1} {Y : Type u_2} {D : Type u_3} {H : Type u_4} [inst : Fintype Y]
+  [inst_1 : Fintype D] [inst_2 : Fintype H] [inst_3 : DecidableEq Y] [inst_4 : DecidableEq D] [inst_5 : DecidableEq H]
+  (B : Branches G Y D H) (g : G) (y : Y) (ψ : EuclideanSpace ℂ D),
+  inner ℂ ((Matrix.toEuclideanLin (inputBlock (effect B y) g g)) ψ) ψ = ↑(probability B g y ψ)
+'QBDMathlib.Ch17.effect_probability' depends on axioms: [propext, Classical.choice, Quot.sound]

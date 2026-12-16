@@ -1,0 +1,338 @@
+lake --no-cache env lean C:\braid-dynamics\qbd-portal\research\holographic-dynamics\04-evidence\stage-1\17.5/Audit.lean
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+BEGIN OffsetWitnessDefs
+QBDMathlib.Ch17.Offset.Bit : Type
+'QBDMathlib.Ch17.Offset.Bit' does not depend on any axioms
+QBDMathlib.Ch17.Offset.Leg : Type
+'QBDMathlib.Ch17.Offset.Leg' does not depend on any axioms
+QBDMathlib.Ch17.Offset.Raw : Type
+'QBDMathlib.Ch17.Offset.Raw' does not depend on any axioms
+QBDMathlib.Ch17.Offset.Half : Type
+'QBDMathlib.Ch17.Offset.Half' does not depend on any axioms
+QBDMathlib.Ch17.Offset.Quad : Type
+'QBDMathlib.Ch17.Offset.Quad' does not depend on any axioms
+QBDMathlib.Ch17.Offset.Site : Type
+'QBDMathlib.Ch17.Offset.Site' does not depend on any axioms
+QBDMathlib.Ch17.Offset.Side : Type
+'QBDMathlib.Ch17.Offset.Side' does not depend on any axioms
+QBDMathlib.Ch17.Offset.World : Type
+'QBDMathlib.Ch17.Offset.World' does not depend on any axioms
+QBDMathlib.Ch17.Offset.turn {α : Type} (x : (α × α) × α × α) : (α × α) × α × α
+'QBDMathlib.Ch17.Offset.turn' does not depend on any axioms
+QBDMathlib.Ch17.Offset.order {α : Type} (b : Bool) : (α × α) × α × α ≃ (α × α) × α × α
+'QBDMathlib.Ch17.Offset.order' does not depend on any axioms
+QBDMathlib.Ch17.Offset.r : ℂ
+'QBDMathlib.Ch17.Offset.r' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Offset.sign (s : Bit) : ℂ
+'QBDMathlib.Ch17.Offset.sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Offset.basis (b : Bool) : QBDMathlib.Ch16.Cut.Op Bit
+'QBDMathlib.Ch17.Offset.basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Offset.raw : Matrix Quad Bit ℂ
+'QBDMathlib.Ch17.Offset.raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Offset.Slots : Bool → Bit → Type
+'QBDMathlib.Ch17.Offset.Slots' does not depend on any axioms
+QBDMathlib.Ch17.Offset.pt (t : Bit) (l : Leg) : Half
+'QBDMathlib.Ch17.Offset.pt' does not depend on any axioms
+QBDMathlib.Ch17.Offset.flipLeg (d : Bool) (l : Leg) : Bit × Bit
+'QBDMathlib.Ch17.Offset.flipLeg' does not depend on any axioms
+QBDMathlib.Ch17.Offset.mode (d b s : Bool) : Matrix Half (Slots b s) ℂ
+'QBDMathlib.Ch17.Offset.mode' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Offset.rr : r * r = 1 / 2
+'QBDMathlib.Ch17.Offset.rr' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Offset.star_r : star r = r
+'QBDMathlib.Ch17.Offset.star_r' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Offset.unitBasis (b : Bool) : Matrix.conjTranspose (basis b) * basis b = 1
+'QBDMathlib.Ch17.Offset.unitBasis' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Offset.basisStar (b : Bool) : Matrix.conjTranspose (basis b) = basis b
+'QBDMathlib.Ch17.Offset.basisStar' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Offset.basisMul (b f : Bool) : basis f * basis b = basis (b ^^ f)
+'QBDMathlib.Ch17.Offset.basisMul' depends on axioms: [propext, Classical.choice, Quot.sound]
+BEGIN L17_5_3_ParitySupports
+QBDMathlib.Ch17.Offset.pick (a : Half) (f : Half → ℂ) : ∑ x, δ x a * f x = f a
+'QBDMathlib.Ch17.Offset.pick' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Offset.starDelta (x y : Half) : star (δ x y) = δ x y
+'QBDMathlib.Ch17.Offset.starDelta' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Offset.dotPair (a b : Half) (z : ℂ) (f : Half → ℂ) :
+  ∑ x, star (r * (δ x a + z * δ x b)) * f x = r * (f a + star z * f b)
+'QBDMathlib.Ch17.Offset.dotPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Offset.dotBell (d : Bool) (i : Slots false false) (f : Half → ℂ) :
+  ∑ x, star (mode d false false x i) * f x = r * (f (pt i (false, false)) + f (pt i (true, true)))
+'QBDMathlib.Ch17.Offset.dotBell' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Offset.paritySupports (d : Bool) : (mode d false false).conjTranspose * mode d false true = 0
+'QBDMathlib.Ch17.Offset.paritySupports' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Offset.compIso (d s : Bool) : (mode d false s).conjTranspose * mode d false s = 1
+'QBDMathlib.Ch17.Offset.compIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+BEGIN L17_5_4_ComputationalRanks
+QBDMathlib.Ch17.Offset.rankN (b s : Bool) : ℕ
+'QBDMathlib.Ch17.Offset.rankN' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Offset.slotCount (b s : Bool) : rankN b s = if b = true then 4 else if s = true then 8 else 2
+'QBDMathlib.Ch17.Offset.slotCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Offset.term (b s : Bool) (q : Quad) (k : Slots b s) : ℂ
+'QBDMathlib.Ch17.Offset.term' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Offset.flat (b s : Bool) : ℂ
+'QBDMathlib.Ch17.Offset.flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Offset.flatValue (b s : Bool) : flat b s = if b = true then 1 / 2 else if s = true then r / 2 else r
+'QBDMathlib.Ch17.Offset.flatValue' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Offset.bellEntry (x y a b t : Bit) :
+  mode false false false ((x, a), y, b) t = if x = t ∧ y = t ∧ a = b then r else 0
+'QBDMathlib.Ch17.Offset.bellEntry' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Offset.collapse (b s : Bool) (i : Slots b s) (f : Slots b s → ℂ)
+  (h : ∀ (j : Slots b s), j ≠ i → f j = 0) : ∑ k, f k = f i
+'QBDMathlib.Ch17.Offset.collapse' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Offset.computationalRanks (s : Bool) (q : Quad) : raw q s = ∑ k, flat false s * term false s q k
+'QBDMathlib.Ch17.Offset.computationalRanks' depends on axioms: [propext, Classical.choice, Quot.sound]
+BEGIN L17_5_5_LocalInvolution
+QBDMathlib.Ch17.Offset.invol (x : Half) : Half
+'QBDMathlib.Ch17.Offset.invol' does not depend on any axioms
+QBDMathlib.Ch17.Offset.involSquare : Function.Involutive invol
+'QBDMathlib.Ch17.Offset.involSquare' depends on axioms: [propext]
+QBDMathlib.Ch17.Offset.localInvolution (d s : Bool) (x : Half) (l : Slots true s) :
+  mode d true s (invol x) l = sign s * mode d true s x l
+'QBDMathlib.Ch17.Offset.localInvolution' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Offset.conjGram (d s t : Bool) (i : Slots true s) (j : Slots true t) :
+  ((mode d true s).conjTranspose * mode d true t) i j = if s = t ∧ i = j then 1 else 0
+'QBDMathlib.Ch17.Offset.conjGram' depends on axioms: [propext, Classical.choice, Quot.sound]
+BEGIN L17_5_6_ConjugateRanks
+QBDMathlib.Ch17.Offset.modeIso (d b s : Bool) : (mode d b s).conjTranspose * mode d b s = 1
+'QBDMathlib.Ch17.Offset.modeIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Offset.modeOrth (d b s t : Bool) (h : s ≠ t) : (mode d b s).conjTranspose * mode d b t = 0
+'QBDMathlib.Ch17.Offset.modeOrth' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Offset.conjugateRanks (s : Bool) (q : Quad) :
+  (raw * basis true) (turn q) s = ∑ k, flat true s * term true s q k
+'QBDMathlib.Ch17.Offset.conjugateRanks' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Offset.expansion (b s : Bool) (q : Quad) :
+  (raw * basis b) ((order b) q) s = ∑ k, flat b s * term b s q k
+'QBDMathlib.Ch17.Offset.expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Offset.schmidtSpectrum {A I : Type} [Fintype A] [DecidableEq A] [Fintype I] [DecidableEq I]
+  (W V : Matrix A I ℂ) (hw : W.conjTranspose * W = 1) (hv : V.conjTranspose * V = 1) (q : I → ℝ)
+  (hq : ∀ (i : I), 0 ≤ q i) (ψ : A → A → ℂ) (he : ∀ (a b : A), ψ a b = ∑ i, ↑√(q i) * W a i * V b i) :
+  (Matrix.of fun a b => ∑ z, star (ψ b z) * ψ a z).charpoly =
+    Polynomial.X ^ (Fintype.card A - Fintype.card I) * ∏ i, (Polynomial.X - Polynomial.C ↑(q i))
+'QBDMathlib.Ch17.Offset.schmidtSpectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Offset.rawSide (d b s : Bool) (a z : Half) : ℂ
+'QBDMathlib.Ch17.Offset.rawSide' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Offset.flatSpectrum (d b s : Bool) :
+  (Matrix.of fun a c => ∑ z, star (rawSide d b s c z) * rawSide d b s a z).charpoly =
+    Polynomial.X ^ (Fintype.card Half - rankN b s) * ∏ _i, (Polynomial.X - Polynomial.C ↑(1 / ↑(rankN b s)))
+'QBDMathlib.Ch17.Offset.flatSpectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+BEGIN L17_5_7_FlaggedIsometry
+QBDMathlib.Ch17.Offset.mark (f : Bool) (x : Half) : Side
+'QBDMathlib.Ch17.Offset.mark' does not depend on any axioms
+QBDMathlib.Ch17.Offset.drop (x : Side) : Half
+'QBDMathlib.Ch17.Offset.drop' does not depend on any axioms
+QBDMathlib.Ch17.Offset.flags (x : Side) : Bit × Bit
+'QBDMathlib.Ch17.Offset.flags' does not depend on any axioms
+QBDMathlib.Ch17.Offset.incl (f : Bool) : Matrix Side Half ℂ
+'QBDMathlib.Ch17.Offset.incl' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Offset.inclGram (f g : Bool) : (incl f).conjTranspose * incl g = if f = g then 1 else 0
+'QBDMathlib.Ch17.Offset.inclGram' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Offset.Index (b s : Bool) : Type
+'QBDMathlib.Ch17.Offset.Index' does not depend on any axioms
+QBDMathlib.Ch17.Offset.frame (d b s : Bool) : Matrix Side (Index b s) ℂ
+'QBDMathlib.Ch17.Offset.frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Offset.frameGram (d b s t : Bool) (i : Index b s) (j : Index b t) :
+  ((frame d b s).conjTranspose * frame d b t) i j = if s = t ∧ i ≍ j then 1 else 0
+'QBDMathlib.Ch17.Offset.frameGram' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Offset.prob (p : ℝ) (f : Bool) : ℝ
+'QBDMathlib.Ch17.Offset.prob' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Offset.spectrum (p : ℝ) (b s : Bool) (i : Index b s) : ℝ
+'QBDMathlib.Ch17.Offset.spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Offset.spectrumNorm (p : ℝ) (b s : Bool) : ∑ i, QBDMathlib.Ch17.Offset.spectrum p b s i = 1
+'QBDMathlib.Ch17.Offset.spectrumNorm' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Offset.Weight : Type
+'QBDMathlib.Ch17.Offset.Weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Offset.probNN (p : Weight) (f : Bool) : 0 ≤ prob p.val f
+'QBDMathlib.Ch17.Offset.probNN' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Offset.idx (b s : Bool) : Fin (Fintype.card (Index b s)) ≃ Index b s
+'QBDMathlib.Ch17.Offset.idx' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Offset.col (d b s : Bool) : Matrix Side (Fin 1 × Fin (Fintype.card (Index b s))) ℂ
+'QBDMathlib.Ch17.Offset.col' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Offset.colIso (d b s : Bool) : (col d b s).conjTranspose * col d b s = 1
+'QBDMathlib.Ch17.Offset.colIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Offset.colOrth (d b s t : Bool) (h : s ≠ t) : (col d b s).conjTranspose * col d b t = 0
+'QBDMathlib.Ch17.Offset.colOrth' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Offset.model (p : Weight) (b : Bool) : QBDMathlib.Ch16.Cut.Code Bit Side Side
+'QBDMathlib.Ch17.Offset.model' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Offset.label (p : Weight) (b : Bool) : Bit ≃ QBDMathlib.Ch16.Cut.Logical (model p b)
+'QBDMathlib.Ch17.Offset.label' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Offset.coordinates (p : Weight) (b : Bool) : Matrix World Bit ℂ
+'QBDMathlib.Ch17.Offset.coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Offset.physical (p : Weight) : Matrix World Bit ℂ
+'QBDMathlib.Ch17.Offset.physical' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Offset.flaggedIsometry (p : Weight) : (physical p).conjTranspose * physical p = 1
+'QBDMathlib.Ch17.Offset.flaggedIsometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+BEGIN L17_5_8_SpectralExchange
+QBDMathlib.Ch17.Offset.erase (q : World) : Quad
+'QBDMathlib.Ch17.Offset.erase' does not depend on any axioms
+QBDMathlib.Ch17.Offset.hasFlag (q : World) (f : Bool) : Prop
+'QBDMathlib.Ch17.Offset.hasFlag' does not depend on any axioms
+QBDMathlib.Ch17.Offset.branch (p : Weight) (f : Bool) : Matrix World Bit ℂ
+'QBDMathlib.Ch17.Offset.branch' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Offset.frameValue (d b s f : Bool) (k : Slots (b ^^ f) s) (a : Side) :
+  frame d b s a ⟨f, k⟩ = if flags a = (f, f) then mode d (b ^^ f) s (drop a) k else 0
+'QBDMathlib.Ch17.Offset.frameValue' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Offset.ampSplit (p : Weight) (b s f : Bool) (k : Slots (b ^^ f) s) :
+  ↑√(QBDMathlib.Ch17.Offset.spectrum p.val b s ⟨f, k⟩) = ↑√(prob p.val f) * flat (b ^^ f) s
+'QBDMathlib.Ch17.Offset.ampSplit' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Offset.shifted (b : Bool) (q : World) : erase ((order b) q) = (order b) (erase q)
+'QBDMathlib.Ch17.Offset.shifted' depends on axioms: [Quot.sound]
+QBDMathlib.Ch17.Offset.hasShift (b f : Bool) (q : World) : hasFlag ((order b) q) f ↔ hasFlag q f
+'QBDMathlib.Ch17.Offset.hasShift' depends on axioms: [propext, Quot.sound]
+QBDMathlib.Ch17.Offset.branchExpansion (p : Weight) (b s f : Bool) (q : World) :
+  (branch p f * basis b) ((order b) q) s =
+    ∑ k, ↑√(QBDMathlib.Ch17.Offset.spectrum p.val b s ⟨f, k⟩) * frame false b s q.1 ⟨f, k⟩ * frame true b s q.2 ⟨f, k⟩
+'QBDMathlib.Ch17.Offset.branchExpansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Offset.fromBranches (p : Weight) (b : Bool) :
+  coordinates p b = ((branch p true + branch p false) * basis b).submatrix ⇑(order b) ⇑(Equiv.refl Bit)
+'QBDMathlib.Ch17.Offset.fromBranches' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Offset.coherent (p : Weight) : physical p = branch p true + branch p false
+'QBDMathlib.Ch17.Offset.coherent' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Offset.spectralExchange (p : Weight) (b : Bool) :
+  coordinates p b = (physical p * basis b).submatrix ⇑(order b) ⇑(Equiv.refl Bit)
+'QBDMathlib.Ch17.Offset.spectralExchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Offset.sector (p : Weight) (d b s : Bool) (a z : Side) : ℂ
+'QBDMathlib.Ch17.Offset.sector' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Offset.flaggedSpectrum (p : Weight) (d b s : Bool) :
+  (Matrix.of fun a c => ∑ z, star (sector p d b s c z) * sector p d b s a z).charpoly =
+    Polynomial.X ^ (Fintype.card Side - Fintype.card (Index b s)) *
+      ∏ i, (Polynomial.X - Polynomial.C ↑(QBDMathlib.Ch17.Offset.spectrum p.val b s i))
+'QBDMathlib.Ch17.Offset.flaggedSpectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Offset.spectrumPositive (p : Weight) (lo : 0 < p.val) (hi : p.val < 1) (b s : Bool) (i : Index b s) :
+  0 < QBDMathlib.Ch17.Offset.spectrum p.val b s i
+'QBDMathlib.Ch17.Offset.spectrumPositive' depends on axioms: [propext, Classical.choice, Quot.sound]
+BEGIN L17_5_9_ReferenceRecovery
+QBDMathlib.Ch17.Offset.pointA (p : Weight) (b : Bool) : QBDMathlib.Ch16.Cut.Data (model p b)
+'QBDMathlib.Ch17.Offset.pointA' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Offset.pointB (p : Weight) (b : Bool) :
+  QBDMathlib.Ch16.Cut.Data (QBDMathlib.Ch16.Cut.exchange (model p b))
+'QBDMathlib.Ch17.Offset.pointB' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Offset.referenceRecovery.{u_1} (p : Weight) (b : Bool) {F : Type u_1} [Fintype F] [DecidableEq F]
+  (ρ : QBDMathlib.Ch16.Cut.Op (F × QBDMathlib.Ch16.Cut.Logical (model p b))) (s : Bool) (f g : F) :
+  let c := model p b;
+  have a := 0;
+  have j := 0;
+  have u := ρ (f, (label p b) s) (g, (label p b) s);
+  (QBDMathlib.Ch16.Cut.liftRef (QBDMathlib.Ch16.Cut.decode c (pointA p b) s) (QBDMathlib.Ch16.Cut.sideA c ρ) (f, a)
+        (g, a),
+      QBDMathlib.Ch16.Cut.liftRef (QBDMathlib.Ch16.Cut.decode (QBDMathlib.Ch16.Cut.exchange c) (pointB p b) s)
+        (QBDMathlib.Ch16.Cut.sideB c ρ) (f, j) (g, j)) =
+    (u, u)
+'QBDMathlib.Ch17.Offset.referenceRecovery' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Offset.both (p : Weight) (b d : Bool) : QBDMathlib.Ch16.Cut.Code Bit Side Side
+'QBDMathlib.Ch17.Offset.both' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Offset.fallbackPoint (p : Weight) (b d : Bool) : QBDMathlib.Ch16.Cut.Data (both p b d)
+'QBDMathlib.Ch17.Offset.fallbackPoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Offset.channelTP (p : Weight) (b d : Bool) (X : QBDMathlib.Ch16.Cut.Op Side) :
+  ∑ s, Matrix.trace ((QBDMathlib.Ch16.Cut.decode (both p b d) (fallbackPoint p b d) s) X) = Matrix.trace X
+'QBDMathlib.Ch17.Offset.channelTP' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Offset.channelCP.{u_1} (p : Weight) (b d : Bool) {F : Type u_1} [Fintype F]
+  (X : QBDMathlib.Ch16.Cut.Op (F × Side)) (h : Matrix.PosSemidef X) (s : Bool) :
+  Matrix.PosSemidef (QBDMathlib.Ch16.Cut.liftRef (QBDMathlib.Ch16.Cut.decode (both p b d) (fallbackPoint p b d) s) X)
+'QBDMathlib.Ch17.Offset.channelCP' depends on axioms: [propext, Classical.choice, Quot.sound]
+BEGIN L17_5_10_FirstOffset
+QBDMathlib.Ch17.Offset.binary (p : ℝ) : ℝ
+'QBDMathlib.Ch17.Offset.binary' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Offset.tilt (p : ℝ) (b : Bool) : ℝ
+'QBDMathlib.Ch17.Offset.tilt' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Offset.rowLog (x n : ℝ) (hn : 0 < n) : n * (x / n * Real.log (x / n)) = x * Real.log x - x * Real.log n
+'QBDMathlib.Ch17.Offset.rowLog' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Offset.conditional (p : Weight) (b s : Bool) :
+  QBDMathlib.Ch16.shannonEntropy ((model p b).μ s) =
+    binary p.val + 2 * Real.log 2 - (if s = true then -1 else 1) * tilt p.val b * Real.log 2
+'QBDMathlib.Ch17.Offset.conditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Offset.observableIn (b : Bool) (v : Bit → ℂ) : QBDMathlib.Ch16.Cut.Op Bit
+'QBDMathlib.Ch17.Offset.observableIn' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Offset.K (p : Weight) (b : Bool) : QBDMathlib.Ch16.Cut.Op Bit
+'QBDMathlib.Ch17.Offset.K' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Offset.algebra (b : Bool) : Set (QBDMathlib.Ch16.Cut.Op Bit)
+'QBDMathlib.Ch17.Offset.algebra' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Offset.rotateMul (b : Bool) (A B : QBDMathlib.Ch16.Cut.Op Bit) :
+  Matrix.conjTranspose (basis b) * A * basis b * (Matrix.conjTranspose (basis b) * B * basis b) =
+    Matrix.conjTranspose (basis b) * (A * B) * basis b
+'QBDMathlib.Ch17.Offset.rotateMul' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Offset.readObservable (b : Bool) (v : Bit → ℂ) :
+  Matrix.conjTranspose (basis b) * observableIn b v * basis b = Matrix.diagonal v
+'QBDMathlib.Ch17.Offset.readObservable' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Offset.maximal (b : Bool) : QBDMathlib.Ch16.Cut.commutant (algebra b) = algebra b
+'QBDMathlib.Ch17.Offset.maximal' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Offset.central (p : Weight) (b : Bool) : K p b ∈ algebra b ∩ QBDMathlib.Ch16.Cut.commutant (algebra b)
+'QBDMathlib.Ch17.Offset.central' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Offset.Zlog : QBDMathlib.Ch16.Cut.Op Bit
+'QBDMathlib.Ch17.Offset.Zlog' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Offset.Xlog : QBDMathlib.Ch16.Cut.Op Bit
+'QBDMathlib.Ch17.Offset.Xlog' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Offset.centerTerm (p : Weight) : ℂ
+'QBDMathlib.Ch17.Offset.centerTerm' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Offset.gap (p : Weight) (b : Bool) : ℂ
+'QBDMathlib.Ch17.Offset.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Offset.singletonEntropy (c : QBDMathlib.Ch16.Cut.Code Bit Side Side) (h : ∀ (s : Bit), c.l s = 1)
+  (ρ : QBDMathlib.Ch16.Cut.Op (QBDMathlib.Ch16.Cut.Logical c)) (hp : Matrix.PosSemidef ρ) (s : Bit) :
+  QBDMathlib.Ch16.Cut.dataEntropy c ρ s = 0
+'QBDMathlib.Ch17.Offset.singletonEntropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Offset.offsetCoordinates (p : Weight) (b : Bool) :
+  basis b * Matrix.submatrix (QBDMathlib.Ch16.Cut.offset (model p b)) ⇑(label p b) ⇑(label p b) *
+      Matrix.conjTranspose (basis b) =
+    K p b
+'QBDMathlib.Ch17.Offset.offsetCoordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Offset.physicalEntropy (p : Weight) (b d : Bool)
+  (ρ : QBDMathlib.Ch16.Cut.Op (QBDMathlib.Ch16.Cut.Logical (both p b d)))
+  (h : Matrix.PosSemidef ρ ∧ Matrix.trace ρ = 1) :
+  QBDMathlib.Ch16.vonNeumannEntropy (QBDMathlib.Ch16.Cut.retained (both p b d) ρ) =
+    QBDMathlib.Ch16.shannonEntropy (QBDMathlib.Ch16.Cut.mass (both p b d) ρ) +
+      (ρ * QBDMathlib.Ch16.Cut.offset (both p b d)).trace.re
+'QBDMathlib.Ch17.Offset.physicalEntropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Offset.firstOffset (p : Weight) : K p false = centerTerm p • 1 - gap p false • Zlog
+'QBDMathlib.Ch17.Offset.firstOffset' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Offset.expectation (p : Weight) (b : Bool)
+  (ρ : QBDMathlib.Ch16.Cut.Op (QBDMathlib.Ch16.Cut.Logical (model p b))) :
+  (basis b * Matrix.submatrix ρ ⇑(label p b) ⇑(label p b) * Matrix.conjTranspose (basis b) * K p b).trace =
+    (ρ * QBDMathlib.Ch16.Cut.offset (model p b)).trace
+'QBDMathlib.Ch17.Offset.expectation' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Offset.entropyIdentity (p : Weight) (b : Bool)
+  (ρ : QBDMathlib.Ch16.Cut.Op (QBDMathlib.Ch16.Cut.Logical (model p b)))
+  (h : Matrix.PosSemidef ρ ∧ Matrix.trace ρ = 1) :
+  QBDMathlib.Ch16.vonNeumannEntropy (QBDMathlib.Ch16.Cut.retained (model p b) ρ) =
+    QBDMathlib.Ch16.shannonEntropy (QBDMathlib.Ch16.Cut.mass (model p b) ρ) +
+      (basis b * Matrix.submatrix ρ ⇑(label p b) ⇑(label p b) * Matrix.conjTranspose (basis b) * K p b).trace.re
+'QBDMathlib.Ch17.Offset.entropyIdentity' depends on axioms: [propext, Classical.choice, Quot.sound]
+BEGIN L17_5_11_SecondOffset
+QBDMathlib.Ch17.Offset.secondOffset (p : Weight) : K p true = centerTerm p • 1 - gap p true • Xlog
+'QBDMathlib.Ch17.Offset.secondOffset' depends on axioms: [propext, Classical.choice, Quot.sound]
+BEGIN T17_5_2_NoncommutingCentralOffsets
+QBDMathlib.Ch17.Offset.iY : QBDMathlib.Ch16.Cut.Op Bit
+'QBDMathlib.Ch17.Offset.iY' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Offset.coeff (p : ℝ) : ℝ
+'QBDMathlib.Ch17.Offset.coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Offset.bracket (p : Weight) : K p false * K p true - K p true * K p false = ↑(coeff p.val) • iY
+'QBDMathlib.Ch17.Offset.bracket' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Offset.interior (p : Weight) (lo : 0 < p.val) (hi : p.val < 1) :
+  K p false * K p true - K p true * K p false ≠ 0
+'QBDMathlib.Ch17.Offset.interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Offset.third : coeff (1 / 3) = 4 / 9 * Real.log 2 ^ 2
+'QBDMathlib.Ch17.Offset.third' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Offset.endpoint (p : Weight) (b : Bool) (h : tilt p.val b = 0) : K p b = centerTerm p • 1
+'QBDMathlib.Ch17.Offset.endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Offset.noncommutingCentralOffsets (p : Weight) (lo : 0 < p.val) (hi : p.val < 1) :
+  ∃ E,
+    E.conjTranspose * E = 1 ∧
+      (∀ (b : Bool), coordinates p b = (E * basis b).submatrix ⇑(order b) ⇑(Equiv.refl Bit)) ∧
+        (∀ (b : Bool) (F : Type) [inst : Fintype F] [inst_1 : DecidableEq F]
+            (ρ : QBDMathlib.Ch16.Cut.Op (F × QBDMathlib.Ch16.Cut.Logical (model p b))) (s : Bit) (f g : F),
+            let c := model p b;
+            have a := 0;
+            have j := 0;
+            have u := ρ (f, (label p b) s) (g, (label p b) s);
+            (QBDMathlib.Ch16.Cut.liftRef (QBDMathlib.Ch16.Cut.decode c (pointA p b) s) (QBDMathlib.Ch16.Cut.sideA c ρ)
+                  (f, a) (g, a),
+                QBDMathlib.Ch16.Cut.liftRef (QBDMathlib.Ch16.Cut.decode (QBDMathlib.Ch16.Cut.exchange c) (pointB p b) s)
+                  (QBDMathlib.Ch16.Cut.sideB c ρ) (f, j) (g, j)) =
+              (u, u)) ∧
+          (∀ (b : Bool), K p b ∈ algebra b ∩ QBDMathlib.Ch16.Cut.commutant (algebra b)) ∧
+            (∀ (b : Bool),
+                basis b * Matrix.submatrix (QBDMathlib.Ch16.Cut.offset (model p b)) ⇑(label p b) ⇑(label p b) *
+                    Matrix.conjTranspose (basis b) =
+                  K p b) ∧
+              K p false * K p true - K p true * K p false = ↑(coeff p.val) • iY ∧
+                K p false * K p true - K p true * K p false ≠ 0
+'QBDMathlib.Ch17.Offset.noncommutingCentralOffsets' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0

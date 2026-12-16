@@ -1,0 +1,173 @@
+lake --no-cache env lean ../../research/holographic-dynamics/04-evidence/stage-1/17.8/Audit.lean
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+BEGIN DecodedErrorDefs
+QBDMathlib.Ch17.Decoded.Op (I : Type) : Type
+'QBDMathlib.Ch17.Decoded.Op' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Decoded.tr {H : Type} [Fintype H] (X : Op H) : ℝ
+'QBDMathlib.Ch17.Decoded.tr' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Decoded.State {H : Type} [Fintype H] (X : Op H) : Prop
+'QBDMathlib.Ch17.Decoded.State' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Decoded.Projection {H : Type} [Fintype H] (P : Op H) : Prop
+'QBDMathlib.Ch17.Decoded.Projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Decoded.cut {H : Type} [Fintype H] (P X : Op H) : Matrix H H ℂ
+'QBDMathlib.Ch17.Decoded.cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Decoded.leak {H : Type} [Fintype H] (P X : Op H) : ℝ
+'QBDMathlib.Ch17.Decoded.leak' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Decoded.gentle (e : ℝ) : ℝ
+'QBDMathlib.Ch17.Decoded.gentle' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Decoded.tn {H : Type} [Fintype H] [DecidableEq H] (X : Op H) : ℝ
+'QBDMathlib.Ch17.Decoded.tn' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Decoded.PTP {H K : Type} [Fintype H] [Fintype K] (D : Op H →ₗ[ℂ] Op K) : Prop
+'QBDMathlib.Ch17.Decoded.PTP' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Decoded.delta {H K : Type} [Fintype H] [Fintype K] [DecidableEq K] (D : Op H →ₗ[ℂ] Op K)
+  (P X Y : Op H) : ℝ
+'QBDMathlib.Ch17.Decoded.delta' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Decoded.cut_pos {H : Type} [Fintype H] {P X : Op H} (p : Projection P) (x : Matrix.PosSemidef X) :
+  (cut P X).PosSemidef
+'QBDMathlib.Ch17.Decoded.cut_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Decoded.cut_trace {H : Type} [Fintype H] {P : Op H} (p : Projection P) (X : Op H) :
+  (cut P X).trace = (P * X).trace
+'QBDMathlib.Ch17.Decoded.cut_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Decoded.complement {H : Type} [Fintype H] [DecidableEq H] {P : Op H} (p : Projection P) :
+  Projection (1 - P)
+'QBDMathlib.Ch17.Decoded.complement' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Decoded.escaped_trace {H : Type} [Fintype H] [DecidableEq H] {P X : Op H} (p : Projection P)
+  (x : State X) : tr (cut (1 - P) X) = leak P X
+'QBDMathlib.Ch17.Decoded.escaped_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Decoded.tr_pos {H : Type} [Fintype H] {X : Op H} (x : Matrix.PosSemidef X) : 0 ≤ tr X
+'QBDMathlib.Ch17.Decoded.tr_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Decoded.leakage {H : Type} [Fintype H] [DecidableEq H] {P X : Op H} (p : Projection P) (x : State X) :
+  leak P X ∈ Set.Icc 0 1
+'QBDMathlib.Ch17.Decoded.leakage' depends on axioms: [propext, Classical.choice, Quot.sound]
+BEGIN L17_8_3_Compression
+QBDMathlib.Ch17.Decoded.Restriction {H K L : Type} [Fintype H] [Fintype K] [Fintype L] [DecidableEq K] [DecidableEq L]
+  {A : Type} [CStarAlgebra A] (D : Op H →ₗ[ℂ] Op K) (V : Matrix H L ℂ) (out : A →⋆ₐ[ℂ] Op K) (rep : A →⋆ₐ[ℂ] Op L)
+  (pull : A →ₗ[ℂ] Op H) : Prop
+'QBDMathlib.Ch17.Decoded.Restriction' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Decoded.compression {H K L : Type} [Fintype H] [Fintype K] [Fintype L] [DecidableEq K] [DecidableEq L]
+  {A : Type} [CStarAlgebra A] {D : Op H →ₗ[ℂ] Op K} {V : Matrix H L ℂ} {out : A →⋆ₐ[ℂ] Op K} {rep : A →⋆ₐ[ℂ] Op L}
+  {pull : A →ₗ[ℂ] Op H} (r : Restriction D V out rep pull) (a : A) : V.conjTranspose * pull a * V = rep a
+'QBDMathlib.Ch17.Decoded.compression' depends on axioms: [propext, Classical.choice, Quot.sound]
+BEGIN L17_8_4_Rigidity
+QBDMathlib.Ch17.Decoded.intertwine {H L : Type} [Fintype H] [Fintype L] [DecidableEq H] [DecidableEq L]
+  (V : Matrix H L ℂ) (iso : V.conjTranspose * V = 1) (X : Op H) (bound : (1 - Matrix.conjTranspose X * X).PosSemidef)
+  (U : Op L) (u : Matrix.conjTranspose U * U = 1) (eq : V.conjTranspose * X * V = U) : X * V = V * U
+'QBDMathlib.Ch17.Decoded.intertwine' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Decoded.rigidity {H L : Type} [Fintype H] [Fintype L] [DecidableEq H] [DecidableEq L] (V : Matrix H L ℂ)
+  (iso : V.conjTranspose * V = 1) (X : Op H) (b : (1 - Matrix.conjTranspose X * X).PosSemidef)
+  (c : Matrix.PosSemidef (1 - X * Matrix.conjTranspose X)) (U : Op L) (u : U ∈ unitary (Op L))
+  (eq : V.conjTranspose * X * V = U) : X * (V * V.conjTranspose) = V * V.conjTranspose * X
+'QBDMathlib.Ch17.Decoded.rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Decoded.dilation_bound {H L : Type} [Fintype H] [Fintype L] [DecidableEq H] [DecidableEq L]
+  (W : Matrix L H ℂ) (iso : W.conjTranspose * W = 1) (U : Op L) (u : Matrix.conjTranspose U * U = 1) :
+  (1 - (W.conjTranspose * U * W).conjTranspose * (W.conjTranspose * U * W)).PosSemidef
+'QBDMathlib.Ch17.Decoded.dilation_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Decoded.dilation_bounds {H L : Type} [Fintype H] [Fintype L] [DecidableEq H] [DecidableEq L]
+  (W : Matrix L H ℂ) (iso : W.conjTranspose * W = 1) (U : Op L) (u : U ∈ unitary (Op L)) :
+  (1 - (W.conjTranspose * U * W).conjTranspose * (W.conjTranspose * U * W)).PosSemidef ∧
+    (1 - W.conjTranspose * U * W * (W.conjTranspose * U * W).conjTranspose).PosSemidef
+'QBDMathlib.Ch17.Decoded.dilation_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+BEGIN L17_8_5_CrossTerms
+QBDMathlib.Ch17.Decoded.Block {H K L : Type} [Fintype H] [Fintype K] [Fintype L] [DecidableEq H] [DecidableEq K]
+  [DecidableEq L] {A : Type} [CStarAlgebra A] (D : Op H →ₗ[ℂ] Op K) (V : Matrix H L ℂ) (out : A →⋆ₐ[ℂ] Op K)
+  (rep : A →⋆ₐ[ℂ] Op L) (pull : A →ₗ[ℂ] Op H) : Prop
+'QBDMathlib.Ch17.Decoded.Block' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Decoded.reduces {H K L : Type} [Fintype H] [Fintype K] [Fintype L] [DecidableEq H] [DecidableEq K]
+  [DecidableEq L] {A : Type} [CStarAlgebra A] {D : Op H →ₗ[ℂ] Op K} {V : Matrix H L ℂ} {out : A →⋆ₐ[ℂ] Op K}
+  {rep : A →⋆ₐ[ℂ] Op L} {pull : A →ₗ[ℂ] Op H} (r : Block D V out rep pull) (a : A) :
+  pull a * (V * V.conjTranspose) = V * V.conjTranspose * pull a
+'QBDMathlib.Ch17.Decoded.reduces' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Decoded.crossTerms {H K L : Type} [Fintype H] [Fintype K] [Fintype L] [DecidableEq H] [DecidableEq K]
+  [DecidableEq L] {A : Type} [CStarAlgebra A] {D : Op H →ₗ[ℂ] Op K} {V : Matrix H L ℂ} {out : A →⋆ₐ[ℂ] Op K}
+  {rep : A →⋆ₐ[ℂ] Op L} {pull : A →ₗ[ℂ] Op H} (r : Block D V out rep pull) (X : Op H) :
+  D (V * V.conjTranspose * X) = D (X * (V * V.conjTranspose))
+'QBDMathlib.Ch17.Decoded.crossTerms' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Decoded.offDiagonal {H K : Type} [Fintype H] [DecidableEq H] {D : Op H →ₗ[ℂ] Op K} {P : Op H}
+  (p : Projection P) (slide : ∀ (Z : Op H), D (P * Z) = D (Z * P)) (X : Op H) :
+  D (P * X * (1 - P)) = 0 ∧ D ((1 - P) * X * P) = 0
+'QBDMathlib.Ch17.Decoded.offDiagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+BEGIN L17_8_6_Escape
+QBDMathlib.Ch17.Decoded.imageProjection {H L : Type} [Fintype H] [Fintype L] [DecidableEq L] (V : Matrix H L ℂ)
+  (iso : V.conjTranspose * V = 1) : Projection (V * V.conjTranspose)
+'QBDMathlib.Ch17.Decoded.imageProjection' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Decoded.escape {H K : Type} [Fintype H] [Fintype K] [DecidableEq H] {D : Op H →ₗ[ℂ] Op K} (d : PTP D)
+  {P X : Op H} (p : Projection P) (x : State X) (slide : ∀ (Z : Op H), D (P * Z) = D (Z * P)) :
+  Matrix.PosSemidef (D X - D (cut P X)) ∧ tr (D X - D (cut P X)) = leak P X
+'QBDMathlib.Ch17.Decoded.escape' depends on axioms: [propext, Classical.choice, Quot.sound]
+BEGIN L17_8_7_PureProjection
+QBDMathlib.Ch17.Decoded.tr_aut {H : Type} [Fintype H] [DecidableEq H] (U : ↥(unitary (Op H))) (X : Op H) :
+  tr (((Unitary.conjStarAlgAut ℂ (Op H)) U) X) = tr X
+'QBDMathlib.Ch17.Decoded.tr_aut' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Decoded.spectral_norm {H : Type} [Fintype H] [DecidableEq H] {X : Op H} (h : Matrix.IsHermitian X)
+  (e : ℝ) (he : 0 ≤ e) (le : e ≤ 1) (ht : tr X = e) (hs : tr (X * X) = 2 * e - e ^ 2)
+  (hc : X * X * X = ↑e • (X * X) + ↑(e * (1 - e)) • X) : tn X = gentle e
+'QBDMathlib.Ch17.Decoded.spectral_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Decoded.pure_algebra {H : Type} [Fintype H] {X : Op H} (pure : ∃ v, X = Matrix.vecMulVec v (star v))
+  (B : Op H) : X * B * X = (B * X).trace • X
+'QBDMathlib.Ch17.Decoded.pure_algebra' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Decoded.pureProjection {H : Type} [Fintype H] [DecidableEq H] {X P : Op H} (p : Projection P)
+  (x : State X) (pure : ∃ v, X = Matrix.vecMulVec v (star v)) : tn (X - cut P X) = gentle (leak P X)
+'QBDMathlib.Ch17.Decoded.pureProjection' depends on axioms: [propext, Classical.choice, Quot.sound]
+BEGIN L17_8_8_Discard
+QBDMathlib.Ch17.Decoded.aut_pos {H : Type} [Fintype H] [DecidableEq H] (U : ↥(unitary (Op H))) {X : Op H}
+  (x : Matrix.PosSemidef X) : Matrix.PosSemidef (((Unitary.conjStarAlgAut ℂ (Op H)) U) X)
+'QBDMathlib.Ch17.Decoded.aut_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Decoded.tn_upper {H : Type} [Fintype H] [DecidableEq H] {X Y : Op H} (x : Matrix.PosSemidef X)
+  (y : Matrix.PosSemidef Y) : tn (X - Y) ≤ tr X + tr Y
+'QBDMathlib.Ch17.Decoded.tn_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Decoded.split_norm {H : Type} [Fintype H] [DecidableEq H] {X : Op H} (h : Matrix.IsHermitian X) :
+  ∃ B C, Matrix.PosSemidef B ∧ Matrix.PosSemidef C ∧ X = B - C ∧ tn X = tr B + tr C
+'QBDMathlib.Ch17.Decoded.split_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Decoded.triangle {H : Type} [Fintype H] [DecidableEq H] {X Y : Op H} (x : Matrix.IsHermitian X)
+  (y : Matrix.IsHermitian Y) : tn (X + Y) ≤ tn X + tn Y
+'QBDMathlib.Ch17.Decoded.triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Decoded.contract {H K : Type} [Fintype H] [Fintype K] [DecidableEq H] [DecidableEq K]
+  {D : Op H →ₗ[ℂ] Op K} (d : PTP D) {X : Op H} (x : Matrix.IsHermitian X) : tn (D X) ≤ tn X
+'QBDMathlib.Ch17.Decoded.contract' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Decoded.discard (F H : Type) [Fintype F] : Op (F × H) →ₗ[ℂ] Op H
+'QBDMathlib.Ch17.Decoded.discard' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Decoded.discard_ptp {H : Type} [Fintype H] (F : Type) [Fintype F] :
+  PTP (QBDMathlib.Ch17.Decoded.discard F H)
+'QBDMathlib.Ch17.Decoded.discard_ptp' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Decoded.extend_projection {H : Type} [Fintype H] (F : Type) [Fintype F] [DecidableEq F] {P : Op H}
+  (p : Projection P) : Projection (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) 1 P)
+'QBDMathlib.Ch17.Decoded.extend_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Decoded.discard_cut {H : Type} [Fintype H] {F : Type} [Fintype F] [DecidableEq F] (P : Op H)
+  (X : Op (F × H)) :
+  (QBDMathlib.Ch17.Decoded.discard F H) (cut (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) 1 P) X) =
+    cut P ((QBDMathlib.Ch17.Decoded.discard F H) X)
+'QBDMathlib.Ch17.Decoded.discard_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Decoded.discardDecode {H K : Type} [Fintype H] [Fintype K] [DecidableEq H] [DecidableEq K] {F : Type}
+  [Fintype F] [DecidableEq F] {D : Op H →ₗ[ℂ] Op K} (d : PTP D) {P : Op H} (p : Projection P) {Z : Op (F × H)}
+  (z : Matrix.PosSemidef Z) :
+  tn (D ((QBDMathlib.Ch17.Decoded.discard F H) Z) - D (cut P ((QBDMathlib.Ch17.Decoded.discard F H) Z))) ≤
+    tn (Z - cut (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) 1 P) Z)
+'QBDMathlib.Ch17.Decoded.discardDecode' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Decoded.generalProjection {H K : Type} [Fintype H] [Fintype K] [DecidableEq H] [DecidableEq K]
+  {D : Op H →ₗ[ℂ] Op K} (d : PTP D) {X P : Op H} (p : Projection P) (x : State X) :
+  tn (D X - D (cut P X)) ≤ gentle (leak P X)
+'QBDMathlib.Ch17.Decoded.generalProjection' depends on axioms: [propext, Classical.choice, Quot.sound]
+BEGIN T17_8_2_DecodedErrorBound
+QBDMathlib.Ch17.Decoded.trace_defect {H : Type} [Fintype H] [DecidableEq H] {Z : Op H} (z : Matrix.IsHermitian Z) :
+  -tr Z ≤ tn Z
+'QBDMathlib.Ch17.Decoded.trace_defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Decoded.delta_ge {H K : Type} [Fintype H] [Fintype K] [DecidableEq K] {D : Op H →ₗ[ℂ] Op K}
+  {P X Y : Op H} (d : PTP D) (p : Projection P) (x : State X) (y : State Y) : leak P X ≤ delta D P X Y
+'QBDMathlib.Ch17.Decoded.delta_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Decoded.compare {H K : Type} [Fintype H] [Fintype K] [DecidableEq K] {D : Op H →ₗ[ℂ] Op K}
+  {P X Y : Op H} (d : PTP D) (p : Projection P) (x : State X) (y : State Y) (b : ℝ) (h : tn (D X - D (cut P X)) ≤ b) :
+  tn (D X - D Y) ≤ min 2 (b + delta D P X Y)
+'QBDMathlib.Ch17.Decoded.compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Decoded.decodedGeneral {H K : Type} [Fintype H] [Fintype K] [DecidableEq H] [DecidableEq K]
+  {D : Op H →ₗ[ℂ] Op K} {P X Y : Op H} (d : PTP D) (p : Projection P) (x : State X) (y : State Y) :
+  tn (D X - D Y) ≤ min 2 (gentle (leak P X) + delta D P X Y)
+'QBDMathlib.Ch17.Decoded.decodedGeneral' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Decoded.decodedErrorBound {H K L : Type} [Fintype H] [Fintype K] [Fintype L] [DecidableEq H]
+  [DecidableEq K] [DecidableEq L] {D : Op H →ₗ[ℂ] Op K} {X Y : Op H} {A : Type} [CStarAlgebra A] {V : Matrix H L ℂ}
+  {out : A →⋆ₐ[ℂ] Op K} {rep : A →⋆ₐ[ℂ] Op L} {pull : A →ₗ[ℂ] Op H} (d : PTP D) (r : Block D V out rep pull)
+  (x : State X) (y : State Y) :
+  tn (D X - D Y) ≤ min 2 (leak (V * V.conjTranspose) X + delta D (V * V.conjTranspose) X Y)
+'QBDMathlib.Ch17.Decoded.decodedErrorBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Decoded.ceiling {e t : ℝ} (h : t ≤ e) : gentle t ≤ gentle (min e (2 / 3))
+'QBDMathlib.Ch17.Decoded.ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0

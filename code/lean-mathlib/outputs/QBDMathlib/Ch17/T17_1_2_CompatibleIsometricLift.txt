@@ -1,0 +1,79 @@
+@compatible_isometric_lift : ∀ {G : Type u_1} {Y : Type u_2} {D : Type u_3} {H : Type u_4} [inst : Fintype Y]
+  [inst_1 : Fintype D] [inst_2 : Fintype H] [inst_3 : DecidableEq G] [DecidableEq Y] [inst_5 : DecidableEq D]
+  [DecidableEq H] (P : Table G Y) (B : Branches G Y D H), Compatible P B ↔ GramLaw B ∧ WeightLaw P B
+'QBDMathlib.Ch17.compatible_isometric_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+@event_compatibility : ∀ {G : Type u_1} {Y : Type u_2} {D : Type u_3} {H : Type u_4} [inst : Fintype Y]
+  [inst_1 : Fintype D] [inst_2 : Fintype H] [inst_3 : DecidableEq G] [inst_4 : DecidableEq Y] [inst_5 : DecidableEq D]
+  [DecidableEq H] {Edge : Type u_5} {Ξ : Type u_6} (P : Table G Y) (e : Events G Y Edge Ξ D H),
+  Compatible P e.branches ↔ GramLaw e.branches ∧ WeightLaw P e.branches
+'QBDMathlib.Ch17.event_compatibility' depends on axioms: [propext, Classical.choice, Quot.sound]
+@eventMass : {G : Type u_1} →
+  {Y : Type u_2} → [DecidableEq Y] → {Edge : Type u_3} → {Ξ : Type u_4} → Layer G Y Edge Ξ → (G → Ξ → ℂ) → G → Y → ℝ
+'QBDMathlib.Ch17.eventMass' depends on axioms: [propext, Classical.choice, Quot.sound]
+@eventTable : {G : Type u_1} →
+  {Y : Type u_2} →
+    [inst : Fintype Y] →
+      [DecidableEq Y] →
+        {Edge : Type u_3} →
+          {Ξ : Type u_4} →
+            (L : Layer G Y Edge Ξ) →
+              (a : G → Ξ → ℂ) → (∀ (g : G), ∑ ξ ∈ L.accepted g, Complex.normSq (a g ξ) = 1) → Table G Y
+'QBDMathlib.Ch17.eventTable' depends on axioms: [propext, Classical.choice, Quot.sound]
+@spectator : {G : Type u_1} →
+  {Y : Type u_2} →
+    {D : Type u_3} →
+      [DecidableEq G] →
+        [DecidableEq D] →
+          {Edge : Type u_4} →
+            {Ξ : Type u_5} → [DecidableEq Ξ] → Layer G Y Edge Ξ → (G → Ξ → ℂ) → Holder → Events G Y Edge Ξ D (G × Ξ)
+'QBDMathlib.Ch17.spectator' depends on axioms: [propext, Classical.choice, Quot.sound]
+@spectator_entry : ∀ {G : Type u_1} {Y : Type u_2} {D : Type u_3} [inst : DecidableEq G] [inst_1 : DecidableEq Y]
+  [inst_2 : DecidableEq D] {Edge : Type u_4} {Ξ : Type u_5} [inst_3 : DecidableEq Ξ] (L : Layer G Y Edge Ξ)
+  (a : G → Ξ → ℂ) (loc : Holder) (y : Y) (g t : G) (i j : D) (ξ : Ξ),
+  (spectator L a loc).branches y g (i, t, ξ) j = if t = g ∧ ξ ∈ L.accepted g ∧ L.next g ξ = y ∧ i = j then a g ξ else 0
+'QBDMathlib.Ch17.spectator_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+@spectator_gram : ∀ {G : Type u_1} {Y : Type u_2} {D : Type u_3} [inst : Fintype D] [inst_1 : DecidableEq G]
+  [inst_2 : DecidableEq Y] [inst_3 : DecidableEq D] {Edge : Type u_4} {Ξ : Type u_5} [inst_4 : Fintype Ξ]
+  [inst_5 : DecidableEq Ξ] (L : Layer G Y Edge Ξ) (a : G → Ξ → ℂ) [inst_6 : Fintype G] (loc : Holder) (y : Y)
+  (g' g : G),
+  ((spectator L a loc).branches y g').conjTranspose * (spectator L a loc).branches y g =
+    if g' = g then ↑(eventMass L a g y) • 1 else 0
+'QBDMathlib.Ch17.spectator_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+@spectator_compatible : ∀ {G : Type u_1} {Y : Type u_2} {D : Type u_3} [inst : Fintype Y] [inst_1 : Fintype D]
+  [inst_2 : DecidableEq G] [inst_3 : DecidableEq Y] [inst_4 : DecidableEq D] {Edge : Type u_4} {Ξ : Type u_5}
+  [inst_5 : Fintype Ξ] [inst_6 : DecidableEq Ξ] (L : Layer G Y Edge Ξ) (a : G → Ξ → ℂ) [inst_7 : Fintype G]
+  (loc : Holder) (hn : ∀ (g : G), ∑ ξ ∈ L.accepted g, Complex.normSq (a g ξ) = 1),
+  Compatible (eventTable L a hn) (spectator L a loc).branches
+'QBDMathlib.Ch17.spectator_compatible' depends on axioms: [propext, Classical.choice, Quot.sound]
+@tableEvents : {G : Type u_1} →
+  {Y : Type u_2} →
+    {D : Type u_3} →
+      [inst : Fintype Y] →
+        [DecidableEq G] →
+          [DecidableEq Y] →
+            [DecidableEq D] →
+              {Edge : Type u_4} → Table G Y → (G → Edge → Option ℕ) → Holder → Events G Y Edge Y D (G × Y)
+'QBDMathlib.Ch17.tableEvents' depends on axioms: [propext, Classical.choice, Quot.sound]
+@table_lift : ∀ {G : Type u_1} {Y : Type u_2} {D : Type u_3} [inst : Fintype Y] [inst_1 : Fintype D]
+  [inst_2 : DecidableEq G] [inst_3 : DecidableEq Y] [inst_4 : DecidableEq D] [inst_5 : Fintype G] {Edge : Type u_4}
+  (P : Table G Y) (height : G → Edge → Option ℕ) (loc : Holder), Compatible P (tableEvents P height loc).branches
+'QBDMathlib.Ch17.table_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+@fine_effect_iff : ∀ {G : Type u_1} {Y : Type u_2} {H : Type u_3} [inst : Fintype Y] [inst_1 : Fintype H]
+  [inst_2 : DecidableEq Y] [inst_3 : DecidableEq H] (P : Table G Y) (B : Branches G Y Unit H),
+  WeightLaw P B ↔ ∀ (g : G) (y : Y), fineEffect B y g g = ↑(P.p g y)
+'QBDMathlib.Ch17.fine_effect_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@channel_calibration_iff : ∀ {G : Type u_1} {Y : Type u_2} [inst : Fintype Y] [inst_1 : DecidableEq G]
+  [inst_2 : Fintype G] (P : Table G Y) (Φ : Channel G Y),
+  Calibrated P Φ ↔ ∀ (g : G) (y : Y), channelEffect Φ y g g = ↑(P.p g y)
+'QBDMathlib.Ch17.channel_calibration_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@channel_population : ∀ {G : Type u_1} {Y : Type u_2} [inst : Fintype Y] [inst_1 : DecidableEq G] [inst_2 : Fintype G]
+  (Φ : Channel G Y) (ρ : Operator G) (y : Y), Φ.map ρ y y = (ρ * channelEffect Φ y).trace
+'QBDMathlib.Ch17.channel_population' depends on axioms: [propext, Classical.choice, Quot.sound]
+@fine_effect_positive : ∀ {G : Type u_1} {Y : Type u_2} {H : Type u_3} [inst : Fintype Y] [inst_1 : Fintype H]
+  [inst_2 : DecidableEq Y] [inst_3 : DecidableEq H] (B : Branches G Y Unit H) (y : Y),
+  Matrix.PosSemidef (fineEffect B y)
+'QBDMathlib.Ch17.fine_effect_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+@fine_effect_complete : ∀ {G : Type u_1} {Y : Type u_2} {H : Type u_3} [inst : Fintype Y] [inst_1 : Fintype H]
+  [inst_2 : DecidableEq G] [inst_3 : DecidableEq Y] [inst_4 : DecidableEq H] (B : Branches G Y Unit H),
+  GramLaw B → ∑ y, fineEffect B y = 1
+'QBDMathlib.Ch17.fine_effect_complete' depends on axioms: [propext, Classical.choice, Quot.sound]

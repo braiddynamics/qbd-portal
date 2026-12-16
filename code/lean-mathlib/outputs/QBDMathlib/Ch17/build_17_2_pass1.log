@@ -1,0 +1,7 @@
+lake --no-cache build QBDMathlib.Ch17.PopulationDefs QBDMathlib.Ch17.L17_2_3_ChannelMeasurement QBDMathlib.Ch17.L17_2_4_ZeroDiagonal QBDMathlib.Ch17.L17_2_5_SingleOverlap QBDMathlib.Ch17.L17_2_6_OppositePerturbations QBDMathlib.Ch17.L17_2_7_MeasurePrepare QBDMathlib.Ch17.L17_2_8_Superposition QBDMathlib.Ch17.T17_2_2_PopulationDeterminacy
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+✔ [5664/5671] Built QBDMathlib.Ch17.L17_2_7_MeasurePrepare (12s)
+✔ [5666/5671] Built QBDMathlib.Ch17.L17_2_6_OppositePerturbations (22s)
+✔ [5668/5671] Built QBDMathlib.Ch17.L17_2_8_Superposition (11s)
+Build completed successfully (5671 jobs).
+exit 0

@@ -1,0 +1,28 @@
+lake --no-cache env lean ../../research/holographic-dynamics/04-evidence/stage-1/17.8-relay/Audit.lean
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+QBDMathlib.Ch17.Relay.Noise.Slots {S A B : Type} [Fintype A] [Fintype B] (c : Code S A B) (F : Type) (s : S) : Type
+'QBDMathlib.Ch17.Relay.Noise.Slots' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Relay.Noise.Output {S A B : Type} [Fintype A] [Fintype B] (c : Code S A B) (F : Type) : Type
+'QBDMathlib.Ch17.Relay.Noise.Output' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Relay.Noise.Tests {S A B : Type} [Fintype A] [Fintype B] (c : Code S A B) (F : Type) : Type
+'QBDMathlib.Ch17.Relay.Noise.Tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Relay.Noise.Domain {S A B : Type} [Fintype A] [Fintype B] (c : Code S A B) (F : Type) : Type
+'QBDMathlib.Ch17.Relay.Noise.Domain' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Relay.Noise.pack {S A B : Type} [Fintype A] [Fintype B] (c : Code S A B) (F : Type) :
+  Domain c F ≃ F × Logical c
+'QBDMathlib.Ch17.Relay.Noise.pack' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Relay.Noise.includeBlocks {S A B : Type} [Fintype S] [DecidableEq S] [Fintype A] [Fintype B]
+  (c : Code S A B) (F : Type) [Fintype F] [DecidableEq F] : Tests c F →⋆ₐ[ℂ] Op (Output c F)
+'QBDMathlib.Ch17.Relay.Noise.includeBlocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Relay.Noise.represent {S A B : Type} [Fintype S] [DecidableEq S] [Fintype A] [Fintype B]
+  (c : Code S A B) (F : Type) [Fintype F] [DecidableEq F] : Tests c F →⋆ₐ[ℂ] Op (Domain c F)
+'QBDMathlib.Ch17.Relay.Noise.represent' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Relay.Noise.blocks_pos {S A B : Type} [Fintype S] [DecidableEq S] [Fintype A] [Fintype B]
+  (c : Code S A B) (F : Type) [Fintype F] [DecidableEq F] (a : Tests c F) (h : ∀ (s : S), Matrix.PosSemidef (a s)) :
+  Matrix.PosSemidef ((includeBlocks c F) a)
+'QBDMathlib.Ch17.Relay.Noise.blocks_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Relay.Noise.test_pair {S A B : Type} [Fintype S] [DecidableEq S] [Fintype A] [Fintype B]
+  (c : Code S A B) (F : Type) [Fintype F] [DecidableEq F] (a : Tests c F) (Z : Op (Domain c F)) (M : Tests c F)
+  (h : ∀ (s : S) (i k : Slots c F s), M s i k = ∑ j, Z ⟨s, (i, j)⟩ ⟨s, (k, j)⟩) :
+  ((includeBlocks c F) a * (includeBlocks c F) M).trace = ((represent c F) a * Z).trace
+'QBDMathlib.Ch17.Relay.Noise.test_pair' depends on axioms: [propext, Classical.choice, Quot.sound]

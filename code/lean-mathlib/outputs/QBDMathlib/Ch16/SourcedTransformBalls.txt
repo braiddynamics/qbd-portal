@@ -1,0 +1,23 @@
+Space : ℕ → Type
+'QBDMathlib.Ch16.Sourced.Balls.Space' depends on axioms: [propext, Classical.choice, Quot.sound]
+Half : ℕ → Type
+'QBDMathlib.Ch16.Sourced.Balls.Half' depends on axioms: [propext, Classical.choice, Quot.sound]
+@square : {n : ℕ} → Space n → Half n → ℝ
+'QBDMathlib.Ch16.Sourced.Balls.square' depends on axioms: [propext, Classical.choice, Quot.sound]
+@square_pos : ∀ {n : ℕ} (c : Space n) (p : Half n), 0 < square c p
+'QBDMathlib.Ch16.Sourced.Balls.square_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+@square_continuous : ∀ {n : ℕ} (c : Space n), Continuous (square c)
+'QBDMathlib.Ch16.Sourced.Balls.square_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ramp : {n : ℕ} → Space n → ℝ → Half n → ℝ
+'QBDMathlib.Ch16.Sourced.Balls.ramp' depends on axioms: [propext, Classical.choice, Quot.sound]
+@weighted : {n : ℕ} → MeasureTheory.Measure (Half n) → (Half n → ℝ) → Space n → ℝ → ℝ
+'QBDMathlib.Ch16.Sourced.Balls.weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+@disk : {n : ℕ} → Space n → ℝ → Set (Half n)
+'QBDMathlib.Ch16.Sourced.Balls.disk' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ramp_integrable : ∀ {n : ℕ} {μ : MeasureTheory.Measure (Half n)} {f : Half n → ℝ},
+  MeasureTheory.Integrable f μ → ∀ (c : Space n) (t : ℝ), MeasureTheory.Integrable (fun p => ramp c t p * f p) μ
+'QBDMathlib.Ch16.Sourced.Balls.ramp_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+@unweighted : ∀ {n : ℕ} {μ : MeasureTheory.Measure (Half n)} {f : Half n → ℝ},
+  MeasureTheory.Integrable f μ →
+    ∀ (c : Space n), (∀ t > 0, weighted μ f c t = 0) → ∀ (t : ℝ), ∫ (p : Half n) in disk c t, f p ∂μ = 0
+'QBDMathlib.Ch16.Sourced.Balls.unweighted' depends on axioms: [propext, Classical.choice, Quot.sound]

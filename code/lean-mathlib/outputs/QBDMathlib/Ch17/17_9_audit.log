@@ -1,0 +1,253 @@
+lake --no-cache env lean C:\braid-dynamics\qbd-portal\research\holographic-dynamics\04-evidence\stage-1\17.9\Check.lean
+"==RelayEntropyDefs=="
+bitCost : ℝ
+'QBDMathlib.Ch17.Relay.Entropy.bitCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+binary : ℝ → ℝ
+'QBDMathlib.Ch17.Relay.Entropy.binary' depends on axioms: [propext, Classical.choice, Quot.sound]
+J : ℝ → ℝ
+'QBDMathlib.Ch17.Relay.Entropy.J' depends on axioms: [propext, Classical.choice, Quot.sound]
+eta : QBDMathlib.Ch17.Marked.Region → ℝ
+'QBDMathlib.Ch17.Relay.Entropy.eta' depends on axioms: [propext, Classical.choice, Quot.sound]
+fine : ℝ → (QBDMathlib.Ch17.Marked.Label → QBDMathlib.Ch17.Marked.History) → QBDMathlib.Ch17.Relay.Tag → ℝ
+'QBDMathlib.Ch17.Relay.Entropy.fine' depends on axioms: [propext, Classical.choice, Quot.sound]
+blank : QBDMathlib.Ch17.Marked.Label → QBDMathlib.Ch17.Marked.History
+'QBDMathlib.Ch17.Relay.Entropy.blank' depends on axioms: [propext]
+record : QBDMathlib.Ch17.Holder → QBDMathlib.Ch17.Marked.Label → QBDMathlib.Ch17.Marked.History
+'QBDMathlib.Ch17.Relay.Entropy.record' depends on axioms: [propext]
+@forget : {F I : Type} → [Fintype F] → QBDMathlib.Ch16.Cut.Op (F × I) → QBDMathlib.Ch16.Cut.Op I
+'QBDMathlib.Ch17.Relay.Entropy.forget' depends on axioms: [propext, Classical.choice, Quot.sound]
+@pin : {I : Type} →
+  [DecidableEq I] →
+    I →
+      QBDMathlib.Ch16.Cut.Op QBDMathlib.Ch17.Relay.Payload → QBDMathlib.Ch16.Cut.Op (I × QBDMathlib.Ch17.Relay.Payload)
+'QBDMathlib.Ch17.Relay.Entropy.pin' depends on axioms: [propext, Classical.choice, Quot.sound]
+initial : QBDMathlib.Ch16.Cut.Op QBDMathlib.Ch17.Relay.Payload → QBDMathlib.Ch17.Relay.State
+'QBDMathlib.Ch17.Relay.Entropy.initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+@tick : {q : ℝ} →
+  0 ≤ q →
+    q ≤ 1 → QBDMathlib.Ch17.Holder → QBDMathlib.Ch16.Cut.Op QBDMathlib.Ch17.Relay.Payload → QBDMathlib.Ch17.Relay.State
+'QBDMathlib.Ch17.Relay.Entropy.tick' depends on axioms: [propext, Classical.choice, Quot.sound]
+regional : QBDMathlib.Ch17.Marked.Region → QBDMathlib.Ch17.Relay.State → ℝ
+'QBDMathlib.Ch17.Relay.Entropy.regional' depends on axioms: [propext, Classical.choice, Quot.sound]
+@change : {q : ℝ} →
+  0 ≤ q →
+    q ≤ 1 →
+      QBDMathlib.Ch17.Holder → QBDMathlib.Ch17.Marked.Region → QBDMathlib.Ch16.Cut.Op QBDMathlib.Ch17.Relay.Payload → ℝ
+'QBDMathlib.Ch17.Relay.Entropy.change' depends on axioms: [propext, Classical.choice, Quot.sound]
+dataS : QBDMathlib.Ch17.Marked.Region → QBDMathlib.Ch16.Cut.Op QBDMathlib.Ch17.Relay.Payload → Bool → ℝ
+'QBDMathlib.Ch17.Relay.Entropy.dataS' depends on axioms: [propext, Classical.choice, Quot.sound]
+conditional : QBDMathlib.Ch17.Marked.Region → QBDMathlib.Ch16.Cut.Op QBDMathlib.Ch17.Relay.Payload → ℝ
+'QBDMathlib.Ch17.Relay.Entropy.conditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+"==L17_9_3_FineEntropy=="
+average : ∀ (q : ℝ) (h : QBDMathlib.Ch17.Marked.Label → QBDMathlib.Ch17.Marked.History) (f : Bool → ℝ),
+  ∑ s, fine q h s * f (QBDMathlib.Ch17.Marked.closed s.1) = (1 - q) * f true + q * f false
+'QBDMathlib.Ch17.Relay.Entropy.average' depends on axioms: [propext, Classical.choice, Quot.sound]
+total : ∀ (q : ℝ) (h : QBDMathlib.Ch17.Marked.Label → QBDMathlib.Ch17.Marked.History), ∑ s, fine q h s = 1
+'QBDMathlib.Ch17.Relay.Entropy.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+history_eq : ∀ (q : ℝ) (h : QBDMathlib.Ch17.Marked.Label → QBDMathlib.Ch17.Marked.History),
+  QBDMathlib.Ch16.shannonEntropy (fine q h) = QBDMathlib.Ch16.shannonEntropy (QBDMathlib.Ch17.Marked.weight q none)
+'QBDMathlib.Ch17.Relay.Entropy.history_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+fine_entropy : ∀ (q : ℝ) (h : QBDMathlib.Ch17.Marked.Label → QBDMathlib.Ch17.Marked.History),
+  QBDMathlib.Ch16.shannonEntropy (fine q h) = J q
+'QBDMathlib.Ch17.Relay.Entropy.fine_entropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+"==L17_9_4_History=="
+history_zero : ∀ (q : ℝ) (loc : QBDMathlib.Ch17.Holder),
+  QBDMathlib.Ch16.shannonEntropy (fine q (record loc)) -
+      QBDMathlib.Ch16.shannonEntropy (QBDMathlib.Ch17.Marked.weight q none) =
+    0
+'QBDMathlib.Ch17.Relay.Entropy.history_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+@mask : ∀ {I : Type} [Fintype I] [DecidableEq I] {X : QBDMathlib.Ch16.Cut.Op I},
+  Matrix.PosSemidef X →
+    ∀ (P : I → Prop) [inst : DecidablePred P],
+      Matrix.PosSemidef
+        (have this := fun i j => if P i ∧ P j then X i j else 0;
+        this)
+'QBDMathlib.Ch17.Relay.Entropy.mask' depends on axioms: [propext, Classical.choice, Quot.sound]
+@pin_psd : ∀ {I : Type} [Fintype I] [inst : DecidableEq I] (i : I)
+  {X : QBDMathlib.Ch16.Cut.Op QBDMathlib.Ch17.Relay.Payload}, Matrix.PosSemidef X → Matrix.PosSemidef (pin i X)
+'QBDMathlib.Ch17.Relay.Entropy.pin_psd' depends on axioms: [propext, Classical.choice, Quot.sound]
+@tick_psd : ∀ {q : ℝ} (h₀ : 0 ≤ q) (h₁ : q ≤ 1) (loc : QBDMathlib.Ch17.Holder)
+  {X : QBDMathlib.Ch16.Cut.Op QBDMathlib.Ch17.Relay.Payload}, Matrix.PosSemidef X → Matrix.PosSemidef (tick h₀ h₁ loc X)
+'QBDMathlib.Ch17.Relay.Entropy.tick_psd' depends on axioms: [propext, Classical.choice, Quot.sound]
+@tick_block : ∀ {q : ℝ} (h₀ : 0 ≤ q) (h₁ : q ≤ 1) (loc : QBDMathlib.Ch17.Holder)
+  (X : QBDMathlib.Ch16.Cut.Op QBDMathlib.Ch17.Relay.Payload) (s : QBDMathlib.Ch17.Relay.Tag),
+  QBDMathlib.Ch17.Relay.block (tick h₀ h₁ loc X) s = ↑(fine q (record loc) s) • X
+'QBDMathlib.Ch17.Relay.Entropy.tick_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+initial_block : ∀ (X : QBDMathlib.Ch16.Cut.Op QBDMathlib.Ch17.Relay.Payload) (s : QBDMathlib.Ch17.Relay.Tag),
+  QBDMathlib.Ch17.Relay.block (initial X) s = ↑(fine 0 blank s) • X
+'QBDMathlib.Ch17.Relay.Entropy.initial_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+@forget_density : ∀ {F I : Type} [inst : Fintype F] [inst_1 : Fintype I] {X : QBDMathlib.Ch16.Cut.Op (F × I)},
+  Matrix.PosSemidef X ∧ Matrix.trace X = 1 → Matrix.PosSemidef (forget X) ∧ Matrix.trace (forget X) = 1
+'QBDMathlib.Ch17.Relay.Entropy.forget_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+@state_trace : ∀ {X : QBDMathlib.Ch16.Cut.Op QBDMathlib.Ch17.Relay.Payload},
+  Matrix.trace X = 1 →
+    ∀ {Z : QBDMathlib.Ch17.Relay.State} {p : ℝ} {h : QBDMathlib.Ch17.Marked.Label → QBDMathlib.Ch17.Marked.History},
+      (∀ (s : QBDMathlib.Ch17.Relay.Tag), QBDMathlib.Ch17.Relay.block Z s = ↑(fine p h s) • X) → Matrix.trace Z = 1
+'QBDMathlib.Ch17.Relay.Entropy.state_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+"==L17_9_5_Ancillary=="
+flat : ∀ (r : QBDMathlib.Ch17.Marked.Region) (s : QBDMathlib.Ch17.Relay.Tag),
+  QBDMathlib.Ch16.shannonEntropy ((QBDMathlib.Ch17.Relay.code (QBDMathlib.Ch17.Relay.crossing r)).μ s) =
+    ↑(QBDMathlib.Ch17.Marked.lanes r s.1) * bitCost
+'QBDMathlib.Ch17.Relay.Entropy.flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+ancillary : ∀ (q : ℝ) (loc : QBDMathlib.Ch17.Holder) (r : QBDMathlib.Ch17.Marked.Region),
+  ∑ s,
+        fine q (record loc) s *
+          QBDMathlib.Ch16.shannonEntropy ((QBDMathlib.Ch17.Relay.code (QBDMathlib.Ch17.Relay.crossing r)).μ s) -
+      (↑(QBDMathlib.Ch17.Marked.k r) + 2) * bitCost =
+    -q * bitCost
+'QBDMathlib.Ch17.Relay.Entropy.ancillary' depends on axioms: [propext, Classical.choice, Quot.sound]
+area : ∀ (q γ : ℝ) (loc : QBDMathlib.Ch17.Holder) (r : QBDMathlib.Ch17.Marked.Region),
+  ∑ s, fine q (record loc) s * (↑(QBDMathlib.Ch17.Marked.lanes r s.1) * γ) - (↑(QBDMathlib.Ch17.Marked.k r) + 2) * γ =
+    -γ * q
+'QBDMathlib.Ch17.Relay.Entropy.area' depends on axioms: [propext, Classical.choice, Quot.sound]
+"==RelayEntropyProduct=="
+@trace_perm : ∀ {I K : Type} [inst : Fintype I] [inst_1 : Fintype K] (e : K ≃ I) (X : QBDMathlib.Ch16.Cut.Op I),
+  (Matrix.submatrix X ⇑e ⇑e).trace = Matrix.trace X
+'QBDMathlib.Ch17.Relay.Entropy.trace_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+@entropy_perm : ∀ {I K : Type} [inst : Fintype I] [inst_1 : Fintype K] [inst_2 : DecidableEq I] [inst_3 : DecidableEq K]
+  (e : K ≃ I) (X : QBDMathlib.Ch16.Cut.Op I),
+  QBDMathlib.Ch16.vonNeumannEntropy (Matrix.submatrix X ⇑e ⇑e) = QBDMathlib.Ch16.vonNeumannEntropy X
+'QBDMathlib.Ch17.Relay.Entropy.entropy_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+@diagonal_S : ∀ {I : Type} [inst : Fintype I] [inst_1 : DecidableEq I] (V : QBDMathlib.Ch16.Cut.Op I),
+  Matrix.conjTranspose V * V = 1 →
+    ∀ (p : I → ℝ),
+      ∑ i, p i = 1 →
+        QBDMathlib.Ch16.vonNeumannEntropy ((V * Matrix.diagonal fun i => ↑(p i)) * Matrix.conjTranspose V) =
+          QBDMathlib.Ch16.shannonEntropy p
+'QBDMathlib.Ch17.Relay.Entropy.diagonal_S' depends on axioms: [propext, Classical.choice, Quot.sound]
+@eig_sum : ∀ {I : Type} [inst : Fintype I] [inst_1 : DecidableEq I] {X : QBDMathlib.Ch16.Cut.Op I}
+  (hx : Matrix.IsHermitian X), Matrix.trace X = 1 → ∑ i, hx.eigenvalues i = 1
+'QBDMathlib.Ch17.Relay.Entropy.eig_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+@additive : ∀ {I K : Type} [inst : Fintype I] [inst_1 : Fintype K] [inst_2 : DecidableEq I] [inst_3 : DecidableEq K]
+  {X : QBDMathlib.Ch16.Cut.Op I} {Y : QBDMathlib.Ch16.Cut.Op K},
+  Matrix.IsHermitian X →
+    Matrix.IsHermitian Y →
+      Matrix.trace X = 1 →
+        Matrix.trace Y = 1 →
+          QBDMathlib.Ch16.vonNeumannEntropy (QBDMathlib.Ch16.tensor X Y) =
+            QBDMathlib.Ch16.vonNeumannEntropy X + QBDMathlib.Ch16.vonNeumannEntropy Y
+'QBDMathlib.Ch17.Relay.Entropy.additive' depends on axioms: [propext, Classical.choice, Quot.sound]
+"==L17_9_6_Matter=="
+anchorOrder : Bool → Bool → QBDMathlib.Ch17.Relay.Anchors ≃ QBDMathlib.Ch17.Relay.Anchors
+'QBDMathlib.Ch17.Relay.Entropy.anchorOrder' depends on axioms: [Quot.sound]
+localD : Bool →
+  Bool → QBDMathlib.Ch16.Cut.Op QBDMathlib.Ch17.Relay.Anchors → QBDMathlib.Ch16.Cut.Op QBDMathlib.Ch17.Relay.Pair
+'QBDMathlib.Ch17.Relay.Entropy.localD' depends on axioms: [propext, Classical.choice, Quot.sound]
+dropUnit : QBDMathlib.Ch17.Relay.DL false ≃ QBDMathlib.Ch17.Relay.Pair
+'QBDMathlib.Ch17.Relay.Entropy.dropUnit' depends on axioms: [propext]
+@local_density : ∀ {A : QBDMathlib.Ch16.Cut.Op QBDMathlib.Ch17.Relay.Anchors} (b y : Bool),
+  QBDMathlib.Ch17.IsDensity A → QBDMathlib.Ch17.IsDensity (localD b y A)
+'QBDMathlib.Ch17.Relay.Entropy.local_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+@y_joint : ∀ {A : QBDMathlib.Ch16.Cut.Op QBDMathlib.Ch17.Relay.Anchors}
+  {Q : QBDMathlib.Ch16.Cut.Op QBDMathlib.Ch17.Relay.Bit} (b : Bool),
+  QBDMathlib.Ch17.Relay.yData b true (QBDMathlib.Ch16.tensor A Q) = QBDMathlib.Ch16.tensor (localD b true A) Q
+'QBDMathlib.Ch17.Relay.Entropy.y_joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+@w_joint : ∀ {A : QBDMathlib.Ch16.Cut.Op QBDMathlib.Ch17.Relay.Anchors}
+  {Q : QBDMathlib.Ch16.Cut.Op QBDMathlib.Ch17.Relay.Bit} (b : Bool),
+  QBDMathlib.Ch17.Relay.wData b false (QBDMathlib.Ch16.tensor A Q) = QBDMathlib.Ch16.tensor (localD b false A) Q
+'QBDMathlib.Ch17.Relay.Entropy.w_joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+@y_alone : ∀ {A : QBDMathlib.Ch16.Cut.Op QBDMathlib.Ch17.Relay.Anchors}
+  {Q : QBDMathlib.Ch16.Cut.Op QBDMathlib.Ch17.Relay.Bit} (b : Bool),
+  Matrix.trace Q = 1 →
+    QBDMathlib.Ch17.Relay.yData b false (QBDMathlib.Ch16.tensor A Q) =
+      Matrix.submatrix (localD b true A) ⇑dropUnit ⇑dropUnit
+'QBDMathlib.Ch17.Relay.Entropy.y_alone' depends on axioms: [propext, Classical.choice, Quot.sound]
+@w_alone : ∀ {A : QBDMathlib.Ch16.Cut.Op QBDMathlib.Ch17.Relay.Anchors}
+  {Q : QBDMathlib.Ch16.Cut.Op QBDMathlib.Ch17.Relay.Bit} (b : Bool),
+  Matrix.trace Q = 1 →
+    QBDMathlib.Ch17.Relay.wData b true (QBDMathlib.Ch16.tensor A Q) =
+      Matrix.submatrix (localD b false A) ⇑dropUnit ⇑dropUnit
+'QBDMathlib.Ch17.Relay.Entropy.w_alone' depends on axioms: [propext, Classical.choice, Quot.sound]
+@independent : ∀ {A : QBDMathlib.Ch16.Cut.Op QBDMathlib.Ch17.Relay.Anchors}
+  {Q : QBDMathlib.Ch16.Cut.Op QBDMathlib.Ch17.Relay.Bit} (r : QBDMathlib.Ch17.Marked.Region),
+  QBDMathlib.Ch17.IsDensity A →
+    QBDMathlib.Ch17.IsDensity Q → conditional r (QBDMathlib.Ch16.tensor A Q) = QBDMathlib.Ch16.vonNeumannEntropy Q
+'QBDMathlib.Ch17.Relay.Entropy.independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+common : ∀ (q : ℝ) (r : QBDMathlib.Ch17.Marked.Region) (X : QBDMathlib.Ch16.Cut.Op QBDMathlib.Ch17.Relay.Payload),
+  (1 - q) * dataS r X true + q * dataS r X false - dataS r X true = eta r * q * conditional r X
+'QBDMathlib.Ch17.Relay.Entropy.common' depends on axioms: [propext, Classical.choice, Quot.sound]
+@matter : ∀ {A : QBDMathlib.Ch16.Cut.Op QBDMathlib.Ch17.Relay.Anchors}
+  {Q : QBDMathlib.Ch16.Cut.Op QBDMathlib.Ch17.Relay.Bit} (q : ℝ) (r : QBDMathlib.Ch17.Marked.Region),
+  QBDMathlib.Ch17.IsDensity A →
+    QBDMathlib.Ch17.IsDensity Q →
+      (1 - q) * dataS r (QBDMathlib.Ch16.tensor A Q) true + q * dataS r (QBDMathlib.Ch16.tensor A Q) false -
+          dataS r (QBDMathlib.Ch16.tensor A Q) true =
+        eta r * q * QBDMathlib.Ch16.vonNeumannEntropy Q
+'QBDMathlib.Ch17.Relay.Entropy.matter' depends on axioms: [propext, Classical.choice, Quot.sound]
+"==T17_9_2_FirstTickEntropyBalance=="
+@conditional_balance : ∀ {q : ℝ} (h₀ : 0 ≤ q) (h₁ : q ≤ 1) (loc : QBDMathlib.Ch17.Holder)
+  (r : QBDMathlib.Ch17.Marked.Region) {X : QBDMathlib.Ch16.Cut.Op QBDMathlib.Ch17.Relay.Payload},
+  QBDMathlib.Ch17.IsDensity X → change h₀ h₁ loc r X = J q - q * bitCost + eta r * q * conditional r X
+'QBDMathlib.Ch17.Relay.Entropy.conditional_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+@reference_balance : ∀ {q : ℝ} (h₀ : 0 ≤ q) (h₁ : q ≤ 1) (loc : QBDMathlib.Ch17.Holder)
+  (r : QBDMathlib.Ch17.Marked.Region) {F : Type} [inst : Fintype F]
+  {X : QBDMathlib.Ch16.Cut.Op (F × QBDMathlib.Ch17.Relay.Payload)},
+  QBDMathlib.Ch17.IsDensity X → change h₀ h₁ loc r (forget X) = J q - q * bitCost + eta r * q * conditional r (forget X)
+'QBDMathlib.Ch17.Relay.Entropy.reference_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+@firstTickEntropyBalance : ∀ {q : ℝ} (h₀ : 0 ≤ q) (h₁ : q ≤ 1) (loc : QBDMathlib.Ch17.Holder)
+  (r : QBDMathlib.Ch17.Marked.Region) {F : Type} [inst : Fintype F]
+  {A : QBDMathlib.Ch16.Cut.Op QBDMathlib.Ch17.Relay.Anchors}
+  {R : QBDMathlib.Ch16.Cut.Op (F × QBDMathlib.Ch17.Relay.Bit)},
+  QBDMathlib.Ch17.IsDensity A →
+    QBDMathlib.Ch17.IsDensity R →
+      change h₀ h₁ loc r (QBDMathlib.Ch16.tensor A (forget R)) =
+        J q - q * bitCost + eta r * q * QBDMathlib.Ch16.vonNeumannEntropy (forget R)
+'QBDMathlib.Ch17.Relay.Entropy.firstTickEntropyBalance' depends on axioms: [propext, Classical.choice, Quot.sound]
+@trace_product : ∀ {F : Type} [inst : Fintype F] (A : QBDMathlib.Ch16.Cut.Op QBDMathlib.Ch17.Relay.Anchors)
+  (R : QBDMathlib.Ch16.Cut.Op (F × QBDMathlib.Ch17.Relay.Bit)),
+  forget
+      (have this := fun i j => A i.2.1 j.2.1 * R (i.1, i.2.2) (j.1, j.2.2);
+      this) =
+    QBDMathlib.Ch16.tensor A (forget R)
+'QBDMathlib.Ch17.Relay.Entropy.trace_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+@forget_step : ∀ {q : ℝ} (h₀ : 0 ≤ q) (h₁ : q ≤ 1) (loc : QBDMathlib.Ch17.Holder) {F : Type} [inst : Fintype F]
+  (X : QBDMathlib.Ch16.Cut.Op (F × QBDMathlib.Ch17.Relay.Source)),
+  forget (QBDMathlib.Ch17.Relay.step h₀ h₁ loc false X) = QBDMathlib.Ch17.Relay.layer h₀ h₁ loc false (forget X)
+'QBDMathlib.Ch17.Relay.Entropy.forget_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+"==RelayEntropyRegional=="
+@evaluate : ∀ {A B : Type} [inst : Fintype A] [inst_1 : Fintype B] [inst_2 : DecidableEq A]
+  (c : QBDMathlib.Ch16.Cut.Code QBDMathlib.Ch17.Relay.Tag A B)
+  {ρ : QBDMathlib.Ch16.Cut.Op (QBDMathlib.Ch16.Cut.Logical c)},
+  Matrix.PosSemidef ρ ∧ Matrix.trace ρ = 1 →
+    ∀ (p : QBDMathlib.Ch17.Relay.Tag → ℝ) (d : Bool → ℝ) (r : QBDMathlib.Ch17.Marked.Region),
+      (∀ (s : QBDMathlib.Ch17.Relay.Tag),
+          QBDMathlib.Ch16.shannonEntropy (c.μ s) = ↑(QBDMathlib.Ch17.Marked.lanes r s.1) * bitCost) →
+        (∀ (s : QBDMathlib.Ch17.Relay.Tag),
+            ∃ N,
+              QBDMathlib.Ch16.Cut.marginal c ρ s = ↑(p s) • N ∧
+                Matrix.trace N = 1 ∧ QBDMathlib.Ch16.vonNeumannEntropy N = d (QBDMathlib.Ch17.Marked.closed s.1)) →
+          QBDMathlib.Ch16.vonNeumannEntropy (QBDMathlib.Ch16.Cut.retained c ρ) =
+            QBDMathlib.Ch16.shannonEntropy p + ∑ s, p s * d (QBDMathlib.Ch17.Marked.closed s.1) +
+              ∑ s, p s * (↑(QBDMathlib.Ch17.Marked.lanes r s.1) * bitCost)
+'QBDMathlib.Ch17.Relay.Entropy.evaluate' depends on axioms: [propext, Classical.choice, Quot.sound]
+y_trace : ∀ (b c : Bool) (X : QBDMathlib.Ch16.Cut.Op QBDMathlib.Ch17.Relay.Payload),
+  Matrix.trace (QBDMathlib.Ch17.Relay.yData b c X) = Matrix.trace X
+'QBDMathlib.Ch17.Relay.Entropy.y_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+w_trace : ∀ (b c : Bool) (X : QBDMathlib.Ch16.Cut.Op QBDMathlib.Ch17.Relay.Payload),
+  Matrix.trace (QBDMathlib.Ch17.Relay.wData b c X) = Matrix.trace X
+'QBDMathlib.Ch17.Relay.Entropy.w_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+regional_eval : ∀ (r : QBDMathlib.Ch17.Marked.Region) {X : QBDMathlib.Ch16.Cut.Op QBDMathlib.Ch17.Relay.Payload},
+  Matrix.trace X = 1 →
+    ∀ {Z : QBDMathlib.Ch17.Relay.State},
+      Matrix.PosSemidef Z →
+        ∀ {p : ℝ} {h : QBDMathlib.Ch17.Marked.Label → QBDMathlib.Ch17.Marked.History},
+          (∀ (s : QBDMathlib.Ch17.Relay.Tag), QBDMathlib.Ch17.Relay.block Z s = ↑(fine p h s) • X) →
+            regional r Z =
+              J p + ((1 - p) * dataS r X true + p * dataS r X false) +
+                ∑ s, fine p h s * (↑(QBDMathlib.Ch17.Marked.lanes r s.1) * bitCost)
+'QBDMathlib.Ch17.Relay.Entropy.regional_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+"==RelayEntropyCrossing=="
+response : ℝ → ℝ
+'QBDMathlib.Ch17.Relay.Entropy.response' depends on axioms: [propext, Classical.choice, Quot.sound]
+response_eq : ∀ (x : ℝ), response x = Real.binEntropy x + x * (Real.log 3 - 2 * Real.log 2)
+'QBDMathlib.Ch17.Relay.Entropy.response_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Relay.Entropy.half_pos : 0 < response (1 / 2)
+'QBDMathlib.Ch17.Relay.Entropy.half_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+one_neg : response 1 < 0
+'QBDMathlib.Ch17.Relay.Entropy.one_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+@below_root : ∀ {x y : ℝ}, 0 < x → x < y → y ≤ 1 → response y = 0 → 0 < response x
+'QBDMathlib.Ch17.Relay.Entropy.below_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+unique_crossing : ∃! x, x ∈ Set.Ioo 0 1 ∧ response x = 0
+'QBDMathlib.Ch17.Relay.Entropy.unique_crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+exit 0

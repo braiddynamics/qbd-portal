@@ -1,0 +1,3 @@
+@residual_conservation : ∀ {d : ℕ} {X : Type u_1} {C : Type u_2} [inst : MeasurableSpace X] {P : Data d X C}
+  {D : Divergence d X}, Conservation P D → D (E P) = 0
+'QBDMathlib.Ch16.Sourced.residual_conservation' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,64 @@
+Code : Type u_1 → (A : Type u_2) → (B : Type u_3) → [Fintype A] → [Fintype B] → Type (max (max u_1 u_2) u_3)
+'QBDMathlib.Ch16.Cut.Code' depends on axioms: [propext, Classical.choice, Quot.sound]
+@L : {S : Type u_1} →
+  {A : Type u_2} → {B : Type u_3} → [inst : Fintype A] → [inst_1 : Fintype B] → Code S A B → S → Type
+'QBDMathlib.Ch16.Cut.L' depends on axioms: [propext, Classical.choice, Quot.sound]
+@R : {S : Type u_1} →
+  {A : Type u_2} → {B : Type u_3} → [inst : Fintype A] → [inst_1 : Fintype B] → Code S A B → S → Type
+'QBDMathlib.Ch16.Cut.R' depends on axioms: [propext, Classical.choice, Quot.sound]
+@D : {S : Type u_1} →
+  {A : Type u_2} → {B : Type u_3} → [inst : Fintype A] → [inst_1 : Fintype B] → Code S A B → S → Type
+'QBDMathlib.Ch16.Cut.D' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Logical : {S : Type u_1} →
+  {A : Type u_2} → {B : Type u_3} → [inst : Fintype A] → [inst_1 : Fintype B] → Code S A B → Type u_1
+'QBDMathlib.Ch16.Cut.Logical' depends on axioms: [propext, Classical.choice, Quot.sound]
+Op : Type u_1 → Type u_1
+'QBDMathlib.Ch16.Cut.Op' depends on axioms: [propext, Classical.choice, Quot.sound]
+@leftRange : {S : Type u_1} →
+  {A : Type u_2} → {B : Type u_3} → [inst : Fintype A] → [inst_1 : Fintype B] → Code S A B → S → Matrix A A ℂ
+'QBDMathlib.Ch16.Cut.leftRange' depends on axioms: [propext, Classical.choice, Quot.sound]
+@rightRange : {S : Type u_1} →
+  {A : Type u_2} → {B : Type u_3} → [inst : Fintype A] → [inst_1 : Fintype B] → Code S A B → S → Matrix B B ℂ
+'QBDMathlib.Ch16.Cut.rightRange' depends on axioms: [propext, Classical.choice, Quot.sound]
+@amp : {S : Type u_1} →
+  {A : Type u_2} → {B : Type u_3} → [inst : Fintype A] → [inst_1 : Fintype B] → (c : Code S A B) → (s : S) → D c s → ℂ
+'QBDMathlib.Ch16.Cut.amp' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ancilla : {S : Type u_1} →
+  {A : Type u_2} → {B : Type u_3} → [inst : Fintype A] → [inst_1 : Fintype B] → (c : Code S A B) → (s : S) → Op (D c s)
+'QBDMathlib.Ch16.Cut.ancilla' depends on axioms: [propext, Classical.choice, Quot.sound]
+@encoder : {S : Type u_1} →
+  {A : Type u_2} →
+    {B : Type u_3} → [inst : Fintype A] → [inst_1 : Fintype B] → (c : Code S A B) → Matrix (A × B) (Logical c) ℂ
+'QBDMathlib.Ch16.Cut.encoder' depends on axioms: [propext, Classical.choice, Quot.sound]
+@retained : {S : Type u_1} →
+  {A : Type u_2} →
+    {B : Type u_3} → [Fintype S] → [inst : Fintype A] → [inst_1 : Fintype B] → (c : Code S A B) → Op (Logical c) → Op A
+'QBDMathlib.Ch16.Cut.retained' depends on axioms: [propext, Classical.choice, Quot.sound]
+@marginal : {S : Type u_1} →
+  {A : Type u_2} →
+    {B : Type u_3} →
+      [inst : Fintype A] → [inst_1 : Fintype B] → (c : Code S A B) → Op (Logical c) → (s : S) → Op (L c s)
+'QBDMathlib.Ch16.Cut.marginal' depends on axioms: [propext, Classical.choice, Quot.sound]
+@mass : {S : Type u_1} →
+  {A : Type u_2} →
+    {B : Type u_3} → [inst : Fintype A] → [inst_1 : Fintype B] → (c : Code S A B) → Op (Logical c) → S → ℝ
+'QBDMathlib.Ch16.Cut.mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+@normalized : {S : Type u_1} →
+  {A : Type u_2} →
+    {B : Type u_3} →
+      [inst : Fintype A] →
+        [inst_1 : Fintype B] → (c : Code S A B) → (ρ : Op (Logical c)) → (s : S) → 0 < mass c ρ s → Op (L c s)
+'QBDMathlib.Ch16.Cut.normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+@dataEntropy : {S : Type u_1} →
+  {A : Type u_2} →
+    {B : Type u_3} → [inst : Fintype A] → [inst_1 : Fintype B] → (c : Code S A B) → Op (Logical c) → S → ℝ
+'QBDMathlib.Ch16.Cut.dataEntropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+@sectorProjection : {S : Type u_1} →
+  {A : Type u_2} →
+    {B : Type u_3} → [DecidableEq S] → [inst : Fintype A] → [inst_1 : Fintype B] → (c : Code S A B) → S → Op (Logical c)
+'QBDMathlib.Ch16.Cut.sectorProjection' depends on axioms: [propext, Classical.choice, Quot.sound]
+@offset : {S : Type u_1} →
+  {A : Type u_2} →
+    {B : Type u_3} →
+      [Fintype S] → [DecidableEq S] → [inst : Fintype A] → [inst_1 : Fintype B] → (c : Code S A B) → Op (Logical c)
+'QBDMathlib.Ch16.Cut.offset' depends on axioms: [propext, Classical.choice, Quot.sound]

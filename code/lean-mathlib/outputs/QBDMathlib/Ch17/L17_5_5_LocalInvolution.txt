@@ -1,0 +1,11 @@
+QBDMathlib.Ch17.L17_5_5_LocalInvolution
+QBDMathlib.Ch17.Offset.invol (x : Half) : Half
+'QBDMathlib.Ch17.Offset.invol' does not depend on any axioms
+QBDMathlib.Ch17.Offset.involSquare : Function.Involutive invol
+'QBDMathlib.Ch17.Offset.involSquare' depends on axioms: [propext]
+QBDMathlib.Ch17.Offset.localInvolution (d s : Bool) (x : Half) (l : Slots true s) :
+  mode d true s (invol x) l = sign s * mode d true s x l
+'QBDMathlib.Ch17.Offset.localInvolution' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Offset.conjGram (d s t : Bool) (i : Slots true s) (j : Slots true t) :
+  ((mode d true s).conjTranspose * mode d true t) i j = if s = t ∧ i = j then 1 else 0
+'QBDMathlib.Ch17.Offset.conjGram' depends on axioms: [propext, Classical.choice, Quot.sound]

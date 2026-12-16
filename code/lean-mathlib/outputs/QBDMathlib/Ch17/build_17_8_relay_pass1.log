@@ -1,0 +1,64 @@
+lake --no-cache build QBDMathlib.Ch17.RelayDecoderBlocks
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+✖ [7570/7571] Building QBDMathlib.Ch17.RelayDecoderBlocks (19s)
+trace: .> LEAN_PATH=D:\lean\packages\v4.36.0\Cli\.lake\build\lib\lean;D:\lean\packages\v4.36.0\batteries\.lake\build\lib\lean;D:\lean\packages\v4.36.0\Qq\.lake\build\lib\lean;D:\lean\packages\v4.36.0\aesop\.lake\build\lib\lean;D:\lean\packages\v4.36.0\proofwidgets\.lake\build\lib\lean;D:\lean\packages\v4.36.0\importGraph\.lake\build\lib\lean;D:\lean\packages\v4.36.0\LeanSearchClient\.lake\build\lib\lean;D:\lean\packages\v4.36.0\plausible\.lake\build\lib\lean;D:\lean\packages\v4.36.0\mathlib\.lake\build\lib\lean;C:\braid-dynamics\qbd-portal\code\lean\.lake\build\lib\lean;C:\braid-dynamics\qbd-portal\code\lean-mathlib\.lake\build\lib\lean d:\lean\elan\toolchains\leanprover--lean4---v4.36.0\bin\lean.exe C:\braid-dynamics\qbd-portal\code\lean-mathlib\QBDMathlib\Ch17\RelayDecoderBlocks.lean -o C:\braid-dynamics\qbd-portal\code\lean-mathlib\.lake\build\lib\lean\QBDMathlib\Ch17\RelayDecoderBlocks.olean -i C:\braid-dynamics\qbd-portal\code\lean-mathlib\.lake\build\lib\lean\QBDMathlib\Ch17\RelayDecoderBlocks.ilean -c C:\braid-dynamics\qbd-portal\code\lean-mathlib\.lake\build\ir\QBDMathlib\Ch17\RelayDecoderBlocks.c --setup C:\braid-dynamics\qbd-portal\code\lean-mathlib\.lake\build\ir\QBDMathlib\Ch17\RelayDecoderBlocks.setup.json --json
+error: QBDMathlib/Ch17/RelayDecoderBlocks.lean:38:15: unsolved goals
+S A B : Type
+inst✝⁵ : Fintype S
+inst✝⁴ : DecidableEq S
+inst✝³ : Fintype A
+inst✝² : Fintype B
+c : Code S A B
+F : Type
+inst✝¹ : Fintype F
+inst✝ : DecidableEq F
+⊢ (blockDiagonal' fun s => 0) = 0
+error: QBDMathlib/Ch17/RelayDecoderBlocks.lean:60:55: Unknown identifier `CFC.sqrt_mul_sqrt`
+error: QBDMathlib/Ch17/RelayDecoderBlocks.lean:86:44: Function expected at
+  Matrix.mul_apply
+but this term has type
+  (?m.370 * ?m.371) ?m.372 ?m.373 = ∑ j, ?m.370 ?m.372 j * ?m.371 j ?m.373
+
+Note: Expected a function because this term is being applied to the argument
+  (a s)
+error: QBDMathlib/Ch17/RelayDecoderBlocks.lean:66:87: unsolved goals
+S A B : Type
+inst✝⁵ : Fintype S
+inst✝⁴ : DecidableEq S
+inst✝³ : Fintype A
+inst✝² : Fintype B
+c : Code S A B
+F : Type
+inst✝¹ : Fintype F
+inst✝ : DecidableEq F
+a : Tests c F
+Z : Op (Domain c F)
+M : Tests c F
+h : ∀ (s : S) (i k : Slots c F s), M s i k = ∑ j, Z ⟨s, (i, j)⟩ ⟨s, (k, j)⟩
+s : S
+a✝¹ : s ∈ Finset.univ
+i : Slots c F s
+a✝ : i ∈ Finset.univ
+row :
+  ∀ (j : R c s),
+    ((blockDiagonal' fun t => kroneckerMap (fun x1 x2 => x1 * x2) (a t) 1) * Z) ⟨s, (i, j)⟩ ⟨s, (i, j)⟩ =
+      ∑ k, a s i k * Z ⟨s, (k, j)⟩ ⟨s, (i, j)⟩
+⊢ (a s * M s) i i = ∑ y, ∑ x, a s i y * Z ⟨s, (y, x)⟩ ⟨s, (i, x)⟩
+warning: QBDMathlib/Ch17/RelayDecoderBlocks.lean:86:68: This simp argument is unused:
+  h
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [diag_apply, row, Pi.mul_apply, Matrix.mul_apply (a s), Finset.mul_sum]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QBDMathlib/Ch17/RelayDecoderBlocks.lean:86:71: This simp argument is unused:
+  Finset.mul_sum
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [diag_apply, row, Pi.mul_apply, Matrix.mul_apply (a s), h]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Some required targets logged failures:
+- QBDMathlib.Ch17.RelayDecoderBlocks
+error: build failed
+exit 1

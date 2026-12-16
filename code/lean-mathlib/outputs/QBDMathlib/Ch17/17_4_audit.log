@@ -1,0 +1,98 @@
+lake --no-cache env lean C:\braid-dynamics\qbd-portal\research\holographic-dynamics\04-evidence\stage-1\17.4/Audit.lean
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+BEGIN AccessibleRateDefs
+QBDMathlib.Ch17.RayState.{u_1} {D : Type u_1} [Fintype D] (ρ : Operator D) : Prop
+'QBDMathlib.Ch17.RayState' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.AgreeOn.{u_1} {D : Type u_1} [Fintype D] (S : Set (Operator D)) (ρ σ : Operator D) : Prop
+'QBDMathlib.Ch17.AgreeOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Predicts.{u_1} {D : Type u_1} [Fintype D] (P : Operator D → Prop) (S : Set (Operator D))
+  (f : Operator D → ℂ) : Prop
+'QBDMathlib.Ch17.Predicts' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.evolution.{u_1} {D : Type u_1} [Fintype D] [DecidableEq D] (H : Operator D) (t : ℝ) : Operator D
+'QBDMathlib.Ch17.evolution' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.evolved.{u_1} {D : Type u_1} [Fintype D] [DecidableEq D] (H K : Operator D) (t : ℝ) : Matrix D D ℂ
+'QBDMathlib.Ch17.evolved' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.rate.{u_1} {D : Type u_1} [Fintype D] (H K : Operator D) : Matrix D D ℂ
+'QBDMathlib.Ch17.rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.initialMean.{u_1} {D : Type u_1} [Fintype D] [DecidableEq D] (H K ρ : Operator D) : ℂ
+'QBDMathlib.Ch17.initialMean' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.ray_density.{u_1} {D : Type u_1} [Fintype D] {ρ : Operator D} (h : RayState ρ) : IsDensity ρ
+'QBDMathlib.Ch17.ray_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+BEGIN L17_4_3_PureRestriction
+QBDMathlib.Ch17.finite_bicommutation.{u_1} {D : Type u_1} [Fintype D] [DecidableEq D]
+  {M : StarSubalgebra ℂ (Operator D)} {A : Operator D} (h : ∀ (T : Operator D), (∀ B ∈ M, Commute B T) → Commute A T) :
+  A ∈ M
+'QBDMathlib.Ch17.finite_bicommutation' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.ray_conjugate.{u_1} {D : Type u_1} [Fintype D] {ρ U : Operator D} (h : RayState ρ)
+  (hu : Matrix.conjTranspose U * U * ρ = ρ) : RayState (U * ρ * Matrix.conjTranspose U)
+'QBDMathlib.Ch17.ray_conjugate' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.orbit_invariance.{u_1} {D : Type u_1} [Fintype D] [DecidableEq D] {A : Operator D}
+  (ha : Matrix.IsHermitian A) {U : Operator D}
+  (p : ∀ (ρ : Operator D), RayState ρ → (U * ρ * Matrix.conjTranspose U * A).trace = (ρ * A).trace) :
+  Matrix.conjTranspose U * A * U = A
+'QBDMathlib.Ch17.orbit_invariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.ray_invariance.{u_1} {D : Type u_1} [Fintype D] [DecidableEq D] {A : Operator D} {S : Set (Operator D)}
+  (ha : Matrix.IsHermitian A) (p : Predicts RayState S fun ρ => (ρ * A).trace) {U : Operator D}
+  (hu : U ∈ unitary (Operator D)) (hc : ∀ B ∈ S, Commute U B) : Matrix.conjTranspose U * A * U = A
+'QBDMathlib.Ch17.ray_invariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.predicts_commutes.{u_1} {D : Type u_1} [Fintype D] [DecidableEq D] {A : Operator D}
+  {S : Set (Operator D)} (ha : Matrix.IsHermitian A) (p : Predicts RayState S fun ρ => (ρ * A).trace) {T : Operator D}
+  (ht : Matrix.IsHermitian T) (hc : ∀ B ∈ S, Commute T B) : Commute T A
+'QBDMathlib.Ch17.predicts_commutes' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.pure_restriction.{u_1} {D : Type u_1} [Fintype D] [DecidableEq D] {M : StarSubalgebra ℂ (Operator D)}
+  {A : Operator D} (ha : Matrix.IsHermitian A) (p : Predicts RayState ↑M fun ρ => (ρ * A).trace) : A ∈ M
+'QBDMathlib.Ch17.pure_restriction' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.discrete_pullback.{u_1} {D : Type u_1} [Fintype D] [DecidableEq D] {M : StarSubalgebra ℂ (Operator D)}
+  {A : Operator D} {Φ : Operator D → Operator D} {K : Operator D} (ha : Matrix.IsHermitian A)
+  (adj : ∀ (ρ : Operator D), (Φ ρ * K).trace = (ρ * A).trace) : (Predicts IsDensity ↑M fun ρ => (Φ ρ * K).trace) ↔ A ∈ M
+'QBDMathlib.Ch17.discrete_pullback' depends on axioms: [propext, Classical.choice, Quot.sound]
+BEGIN L17_4_4_InitialDerivative
+QBDMathlib.Ch17.evolution_unitary.{u_1} {D : Type u_1} [Fintype D] [DecidableEq D] {H : Operator D}
+  (h : Matrix.IsHermitian H) (t : ℝ) : evolution H t ∈ unitary (Operator D)
+'QBDMathlib.Ch17.evolution_unitary' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.evolved_derivative.{u_1} {D : Type u_1} [Fintype D] [DecidableEq D] {H : Operator D}
+  (h : Matrix.IsHermitian H) (K : Operator D) : HasDerivAt (evolved H K) (rate H K) 0
+'QBDMathlib.Ch17.evolved_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.initial_derivative.{u_1} {D : Type u_1} [Fintype D] [DecidableEq D] {H : Operator D}
+  (h : Matrix.IsHermitian H) (K ρ : Operator D) : initialMean H K ρ = (ρ * rate H K).trace
+'QBDMathlib.Ch17.initial_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.rate_zero_iff.{u_1} {D : Type u_1} [Fintype D] {H K : Operator D} : rate H K = 0 ↔ Commute H K
+'QBDMathlib.Ch17.rate_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.rate_hermitian.{u_1} {D : Type u_1} [Fintype D] {H K : Operator D} (h : Matrix.IsHermitian H)
+  (k : Matrix.IsHermitian K) : (rate H K).IsHermitian
+'QBDMathlib.Ch17.rate_hermitian' depends on axioms: [propext, Classical.choice, Quot.sound]
+BEGIN L17_4_5_TraceOrthogonality
+QBDMathlib.Ch17.trace_orthogonality.{u_1} {D : Type u_1} [Fintype D] {K B : Operator D} (H : Operator D)
+  (h : Commute K (Matrix.conjTranspose B)) : (Matrix.conjTranspose B * rate H K).trace = 0
+'QBDMathlib.Ch17.trace_orthogonality' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.rate_vanishes.{u_1} {D : Type u_1} [Fintype D] {H K : Operator D}
+  (h : Commute K (rate H K).conjTranspose) : rate H K = 0
+'QBDMathlib.Ch17.rate_vanishes' depends on axioms: [propext, Classical.choice, Quot.sound]
+BEGIN L17_4_6_ExponentialConservation
+QBDMathlib.Ch17.commutes_evolution.{u_1} {D : Type u_1} [Fintype D] [DecidableEq D] {H B : Operator D} (h : Commute H B)
+  (t : ℝ) : Commute (evolution H t) B
+'QBDMathlib.Ch17.commutes_evolution' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.exponential_conservation.{u_1} {D : Type u_1} [Fintype D] [DecidableEq D] {H K : Operator D}
+  (h : Matrix.IsHermitian H) (c : Commute H K) (t : ℝ) : evolved H K t = K
+'QBDMathlib.Ch17.exponential_conservation' depends on axioms: [propext, Classical.choice, Quot.sound]
+BEGIN T17_4_2_PredictableCentralRate
+QBDMathlib.Ch17.rate_membership.{u_1} {D : Type u_1} [Fintype D] [DecidableEq D] {H K : Operator D}
+  {M : StarSubalgebra ℂ (Operator D)} (h : Matrix.IsHermitian H) (k : Matrix.IsHermitian K)
+  (p : Predicts RayState (↑M) (initialMean H K)) : rate H K ∈ M
+'QBDMathlib.Ch17.rate_membership' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.predictable_central_rate.{u_1} {D : Type u_1} [Fintype D] [DecidableEq D] {H K : Operator D}
+  {M : StarSubalgebra ℂ (Operator D)} (h : Matrix.IsHermitian H) (k : Matrix.IsHermitian K) (c : ∀ B ∈ M, Commute K B)
+  (p : Predicts IsDensity (↑M) (initialMean H K)) (t : ℝ) : evolved H K t = K
+'QBDMathlib.Ch17.predictable_central_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.predictable_pure_rate.{u_1} {D : Type u_1} [Fintype D] [DecidableEq D] {H K : Operator D}
+  {S : Set (Operator D)} (h : Matrix.IsHermitian H) (k : Matrix.IsHermitian K) (c : ∀ B ∈ S, Commute K B)
+  (p : Predicts RayState S (initialMean H K)) (t : ℝ) : evolved H K t = K
+'QBDMathlib.Ch17.predictable_pure_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.orbit_rate_conservation.{u_1} {D : Type u_1} [Fintype D] [DecidableEq D] {H K : Operator D}
+  (h : Matrix.IsHermitian H) (k : Matrix.IsHermitian K)
+  (p :
+    ∀ (t : ℝ) (ρ : Operator D),
+      RayState ρ → initialMean H K (evolution K t * ρ * Matrix.conjTranspose (evolution K t)) = initialMean H K ρ)
+  (t : ℝ) : evolved H K t = K
+'QBDMathlib.Ch17.orbit_rate_conservation' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0

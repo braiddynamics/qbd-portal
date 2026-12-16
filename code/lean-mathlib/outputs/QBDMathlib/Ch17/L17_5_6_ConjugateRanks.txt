@@ -1,0 +1,23 @@
+QBDMathlib.Ch17.L17_5_6_ConjugateRanks
+QBDMathlib.Ch17.Offset.modeIso (d b s : Bool) : (mode d b s).conjTranspose * mode d b s = 1
+'QBDMathlib.Ch17.Offset.modeIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Offset.modeOrth (d b s t : Bool) (h : s ≠ t) : (mode d b s).conjTranspose * mode d b t = 0
+'QBDMathlib.Ch17.Offset.modeOrth' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Offset.conjugateRanks (s : Bool) (q : Quad) :
+  (raw * basis true) (turn q) s = ∑ k, flat true s * term true s q k
+'QBDMathlib.Ch17.Offset.conjugateRanks' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Offset.expansion (b s : Bool) (q : Quad) :
+  (raw * basis b) ((order b) q) s = ∑ k, flat b s * term b s q k
+'QBDMathlib.Ch17.Offset.expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Offset.schmidtSpectrum {A I : Type} [Fintype A] [DecidableEq A] [Fintype I] [DecidableEq I]
+  (W V : Matrix A I ℂ) (hw : W.conjTranspose * W = 1) (hv : V.conjTranspose * V = 1) (q : I → ℝ)
+  (hq : ∀ (i : I), 0 ≤ q i) (ψ : A → A → ℂ) (he : ∀ (a b : A), ψ a b = ∑ i, ↑√(q i) * W a i * V b i) :
+  (Matrix.of fun a b => ∑ z, star (ψ b z) * ψ a z).charpoly =
+    Polynomial.X ^ (Fintype.card A - Fintype.card I) * ∏ i, (Polynomial.X - Polynomial.C ↑(q i))
+'QBDMathlib.Ch17.Offset.schmidtSpectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Offset.rawSide (d b s : Bool) (a z : Half) : ℂ
+'QBDMathlib.Ch17.Offset.rawSide' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Offset.flatSpectrum (d b s : Bool) :
+  (Matrix.of fun a c => ∑ z, star (rawSide d b s c z) * rawSide d b s a z).charpoly =
+    Polynomial.X ^ (Fintype.card Half - rankN b s) * ∏ _i, (Polynomial.X - Polynomial.C ↑(1 / ↑(rankN b s)))
+'QBDMathlib.Ch17.Offset.flatSpectrum' depends on axioms: [propext, Classical.choice, Quot.sound]

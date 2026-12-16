@@ -1,0 +1,10 @@
+QBDMathlib.Ch17.L17_2_3_ChannelMeasurement
+QBDMathlib.Ch17.channel_effect_positive.{u_1, u_2} {G : Type u_1} {Y : Type u_2} [Fintype G] [Fintype Y] [DecidableEq G]
+  (Φ : Channel G Y) (y : Y) : Matrix.PosSemidef (channelEffect Φ y)
+'QBDMathlib.Ch17.channel_effect_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.channel_effect_complete.{u_1, u_2} {G : Type u_1} {Y : Type u_2} [Fintype G] [Fintype Y] [DecidableEq G]
+  (Φ : Channel G Y) : ∑ y, channelEffect Φ y = 1
+'QBDMathlib.Ch17.channel_effect_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.channel_measurement.{u_1, u_2} {G : Type u_1} {Y : Type u_2} [Fintype G] [Fintype Y] [DecidableEq G]
+  {P : Table G Y} {Φ : Channel G Y} (h : Calibrated P Φ) : IsMeasurement P (channelEffect Φ)
+'QBDMathlib.Ch17.channel_measurement' depends on axioms: [propext, Classical.choice, Quot.sound]

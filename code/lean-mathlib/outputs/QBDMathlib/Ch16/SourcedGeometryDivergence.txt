@@ -1,0 +1,33 @@
+Components : ℕ → Type
+'QBDMathlib.Ch16.Sourced.Geometry.Components' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QBDMathlib.Ch16.Sourced.Geometry.Symmetric : {d : ℕ} → Tensor d → Prop
+'QBDMathlib.Ch16.Sourced.Geometry.Symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Regular : {d : ℕ} → Tensor d → Prop
+'QBDMathlib.Ch16.Sourced.Geometry.Regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+@pack : {d : ℕ} → Chart d → Tensor d → Components d
+'QBDMathlib.Ch16.Sourced.Geometry.pack' depends on axioms: [propext, Classical.choice, Quot.sound]
+@up : {d : ℕ} → Chart d → Components d → Tensor d
+'QBDMathlib.Ch16.Sourced.Geometry.up' depends on axioms: [propext, Classical.choice, Quot.sound]
+@raise_index : ∀ {d : ℕ} (q : Chart d) {U : Tensor d},
+  QBDMathlib.Ch16.Sourced.Geometry.Symmetric U →
+    ∀ (a b : Idx d) (x : Point d) {z : ℝ}, 0 < z → up q (pack q U) a b x z = ∑ e, inverse q a e z * U e b x z
+'QBDMathlib.Ch16.Sourced.Geometry.raise_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+@raised_regular : ∀ {d : ℕ} (q : Chart d) {U : Tensor d},
+  QBDMathlib.Ch16.Sourced.Geometry.Symmetric U → Regular U → Regular (up q (pack q U))
+'QBDMathlib.Ch16.Sourced.Geometry.raised_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+@up_sub : ∀ {d : ℕ} (q : Chart d) (M N : Components d) (k : ℝ), up q (M - k • N) = up q M - k • up q N
+'QBDMathlib.Ch16.Sourced.Geometry.up_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+@regular_sub : ∀ {d : ℕ} {U V : Tensor d}, Regular U → Regular V → ∀ (k : ℝ), Regular (U - k • V)
+'QBDMathlib.Ch16.Sourced.Geometry.regular_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+@contracted : {d : ℕ} → Chart d → Tensor d → Point d → ℝ → Idx d → ℝ
+'QBDMathlib.Ch16.Sourced.Geometry.contracted' depends on axioms: [propext, Classical.choice, Quot.sound]
+@covariantDerivative : {d : ℕ} → Chart d → Tensor d → Point d → ℝ → Idx d → Idx d → Idx d → ℝ
+'QBDMathlib.Ch16.Sourced.Geometry.covariantDerivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+@divergence_contraction : ∀ {d : ℕ} (q : Chart d) (U : Tensor d) (x : Point d) (z : ℝ) (b : Idx d),
+  ∑ a, covariantDerivative q U x z a a b = contracted q U x z b
+'QBDMathlib.Ch16.Sourced.Geometry.divergence_contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+@divergence : {d : ℕ} → Chart d → QBDMathlib.Ch16.Sourced.Divergence d (Point d)
+'QBDMathlib.Ch16.Sourced.Geometry.divergence' depends on axioms: [propext, Classical.choice, Quot.sound]
+@divergence_sub : ∀ {d : ℕ} (q : Chart d) {M N : Components d},
+  Regular (up q M) → Regular (up q N) → ∀ (k : ℝ), divergence q (M - k • N) = divergence q M - k • divergence q N
+'QBDMathlib.Ch16.Sourced.Geometry.divergence_sub' depends on axioms: [propext, Classical.choice, Quot.sound]

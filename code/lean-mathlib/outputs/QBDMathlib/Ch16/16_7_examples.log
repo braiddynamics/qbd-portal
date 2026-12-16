@@ -1,0 +1,6 @@
+NumPy 2.3.3 rank-two offsets (nats) 0.5623351446188083 0.6931471805599453
+Coherent phases 1, -1, i, exp(0.47i), masses (1/2,1/2,0), S(A) 1.667461933429295
+Full-rank complex mixed input S(A) 1.782700081935896
+Fixed encoder offsets for mass entirely in sector 0 or 1 0.5623351446188083 0.6931471805599453
+All spectrum, entropy, isometry and phase checks passed at absolute tolerance 1e-12
+exit 0

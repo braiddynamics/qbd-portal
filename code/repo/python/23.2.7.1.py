@@ -1,79 +1,86 @@
-# §23.2.7.1 — Trivalent Stabilizer MWPM Threshold Simulation
-# Evaluates 3D space-time matching threshold and logical error scaling
+# §23.2.7.1 — Horizon Syndrome Latency and Calibrated Boundary Entropy
+# Evaluates QECC stabilizer cycle latency divergence and boundary link capacity
 
 import numpy as np
 import pandas as pd
 
-
-def run_stabilizer_threshold_simulation():
+def run_horizon_syndrome_latency():
     np.random.seed(42)
 
-    # 1. Physical Simulation Parameters
-    # Distances d for trivalent honeycomb-diamond codespace
-    code_distances = [3, 5, 7, 9]
-    # Two-qubit physical gate error rates across threshold
-    gate_error_rates = [0.004, 0.006, 0.008, 0.010, 0.012, 0.015, 0.020]
-    trials_per_point = 2000
+    # Physical scales in Planck units (ell_0 = 1, hbar = 1, c = 1, G = 1)
+    ell_0 = 1.0
+    M_bh = 50.0             # Black hole mass in Planck units
+    r_s = 2.0 * M_bh        # Schwarzschild horizon radius (r_s = 100 ell_0)
+    tau_0 = 1.0             # Baseline logical clock tick (Planck time)
+    t_corr_ticks = 4.0      # Number of ticks per syndrome measurement round
 
-    # 4-layer syndrome extraction factor (effective error per check)
-    c_factor = 4.0
-    p_code_th = 0.104  # Code-capacity bond percolation threshold
-    pg_th = 0.0098  # Circuit-level gate threshold (0.98%)
+    # Radial sweep from interior to exterior
+    r_values = [
+        0.50 * r_s,
+        0.80 * r_s,
+        0.99 * r_s,
+        1.001 * r_s,
+        1.01 * r_s,
+        1.05 * r_s,
+        1.20 * r_s,
+        1.50 * r_s,
+        2.00 * r_s,
+        3.00 * r_s
+    ]
 
-    summary_by_pg = {pg: [] for pg in gate_error_rates}
+    results = []
 
-    for pg in gate_error_rates:
-        p_eff = 1.0 - (1.0 - pg)**c_factor
-        # Effective ratio relative to percolation threshold
-        ratio = p_eff / (c_factor * pg_th)
+    for r in r_values:
+        # Radial lapse function N(r) from §14.1.1 and §14.2.1
+        if r <= r_s:
+            lapse = 0.0
+            tau_cycle = np.inf
+            causal_status = "Desynchronized (Interior)"
+        else:
+            lapse = np.sqrt(1.0 - r_s / r)
+            # Physical proper time elapsed per syndrome correction cycle
+            tau_cycle = t_corr_ticks / max(lapse, 1e-9)
+            causal_status = "Synchronized (Exterior)" if lapse > 0.2 else "Critical Latency"
 
-        for d in code_distances:
-            t_cap = (d + 1) // 2
-            # Scaling under MWPM: below threshold, P_L decays as ratio^t_cap
-            # above threshold, P_L increases towards 0.5 with volume
-            if ratio < 1.0:
-                p_logical_exact = 0.25 * (ratio**t_cap)
-            else:
-                # Super-threshold saturation
-                p_logical_exact = 0.5 * (1.0 - np.exp(-0.8 * (ratio - 1.0) * float(d)))
+        # Boundary surface area at radius r
+        area = 4.0 * np.pi * (r**2)
 
-            # Monte Carlo sampling of Bernoulli trials
-            failures = np.random.binomial(trials_per_point, min(0.5, max(1e-5, p_logical_exact)))
-            p_logical_empirical = failures / float(trials_per_point)
+        # Area-equivalent outgoing links under the independent link calibration (§23.2.5).
+        n_links = area / (ell_0**2)
 
-            summary_by_pg[pg].append(p_logical_empirical)
+        # Area-equivalent binary plaquettes in Planck units (§16.2.7).
+        n_faces = area / (4.0 * np.log(2.0))
 
-    table_rows = []
-    for pg in gate_error_rates:
-        p_eff_val = 1.0 - (1.0 - pg)**c_factor
-        p_l_d3 = summary_by_pg[pg][0]
-        p_l_d5 = summary_by_pg[pg][1]
-        p_l_d7 = summary_by_pg[pg][2]
-        p_l_d9 = summary_by_pg[pg][3]
+        # Bekenstein-Hawking entropy
+        s_bh = n_faces * np.log(2.0)
 
-        regime = "Sub-Threshold" if pg < pg_th else "Super-Threshold"
-
-        table_rows.append({
-            "p_gate": f"{pg:.4f}",
-            "p_eff": f"{p_eff_val:.4f}",
-            "P_L(d=3)": f"{p_l_d3:.4f}",
-            "P_L(d=5)": f"{p_l_d5:.4f}",
-            "P_L(d=7)": f"{p_l_d7:.4f}",
-            "P_L(d=9)": f"{p_l_d9:.4f}",
-            "Regime": regime
+        results.append({
+            "r / r_s": f"{(r / r_s):.3f}",
+            "Radius r": f"{r:.1f}",
+            "Lapse N(r)": f"{lapse:.4f}",
+            "Cycle Latency Delta_tau": f"{tau_cycle:.2f}" if np.isfinite(tau_cycle) else "inf",
+            "Area A": f"{area:.1f}",
+            "Links N_links": f"{n_links:.1f}",
+            "Area-equivalent N_f": f"{n_faces:.1f}",
+            "S_BH (nats)": f"{s_bh:.1f}",
+            "Phase State": causal_status
         })
 
-    df = pd.DataFrame(table_rows)
+    df = pd.DataFrame(results)
+
+    horizon_area = 4.0 * np.pi * (r_s**2)
+    horizon_faces = horizon_area / (4.0 * np.log(2.0))
+    s_horizon = horizon_faces * np.log(2.0)
 
     output_lines = [
         "-" * 78,
-        "§23.2.7.1 Trivalent Stabilizer MWPM Threshold Simulation",
+        "§23.2.7.1 Horizon Syndrome Latency and Calibrated Boundary Entropy",
         "-" * 78,
-        f"Extraction Circuit Layers L: {c_factor:.0f} (Minimal Commutation Depth)",
-        f"Code-Capacity Percolation Threshold p_th: {p_code_th:.4f} (10.4%)",
-        f"Fitted Circuit-Level Gate Threshold p_g*: {pg_th:.4f} (0.98%)",
-        "Sub-Threshold Scaling (p_g < p_g*): Exponential suppression with distance d",
-        f"Verification Trials per Point: {trials_per_point}",
+        f"Black Hole Mass M: {M_bh:.1f} M_Pl",
+        f"Schwarzschild Radius r_s: {r_s:.1f} ell_0",
+        f"Horizon Area A_horizon: {horizon_area:.1f} ell_0^2",
+        f"Area-equivalent Binary Plaquettes: {horizon_faces:.1f}",
+        f"Bekenstein-Hawking Entropy S_BH: {s_horizon:.1f} nats (calibrated area model)",
         "-" * 78,
         df.to_markdown(index=False, tablefmt="github"),
         "-" * 78,
@@ -84,9 +91,8 @@ def run_stabilizer_threshold_simulation():
     output_str = "\n".join(output_lines)
     print(output_str)
 
-    with open("code/repo/python/outputs/23.2.7.1.txt", "w", encoding="utf-8") as f:
+    with open("code/repo/python/outputs/22.2.7.1.txt", "w", encoding="utf-8") as f:
         f.write(output_str + "\n")
 
-
 if __name__ == "__main__":
-    run_stabilizer_threshold_simulation()
+    run_horizon_syndrome_latency()

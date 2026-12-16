@@ -1,0 +1,59 @@
+lake --no-cache build QBDMathlib.Ch17.RelayDecoderBlocks QBDMathlib.Ch17.RelayDecoder
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+✔ [7570/7573] Built QBDMathlib.Ch17.RelayDecoderBlocks (12s)
+✖ [7572/7573] Building QBDMathlib.Ch17.RelayDecoder (14s)
+trace: .> LEAN_PATH=D:\lean\packages\v4.36.0\Cli\.lake\build\lib\lean;D:\lean\packages\v4.36.0\batteries\.lake\build\lib\lean;D:\lean\packages\v4.36.0\Qq\.lake\build\lib\lean;D:\lean\packages\v4.36.0\aesop\.lake\build\lib\lean;D:\lean\packages\v4.36.0\proofwidgets\.lake\build\lib\lean;D:\lean\packages\v4.36.0\importGraph\.lake\build\lib\lean;D:\lean\packages\v4.36.0\LeanSearchClient\.lake\build\lib\lean;D:\lean\packages\v4.36.0\plausible\.lake\build\lib\lean;D:\lean\packages\v4.36.0\mathlib\.lake\build\lib\lean;C:\braid-dynamics\qbd-portal\code\lean\.lake\build\lib\lean;C:\braid-dynamics\qbd-portal\code\lean-mathlib\.lake\build\lib\lean d:\lean\elan\toolchains\leanprover--lean4---v4.36.0\bin\lean.exe C:\braid-dynamics\qbd-portal\code\lean-mathlib\QBDMathlib\Ch17\RelayDecoder.lean -o C:\braid-dynamics\qbd-portal\code\lean-mathlib\.lake\build\lib\lean\QBDMathlib\Ch17\RelayDecoder.olean -i C:\braid-dynamics\qbd-portal\code\lean-mathlib\.lake\build\lib\lean\QBDMathlib\Ch17\RelayDecoder.ilean -c C:\braid-dynamics\qbd-portal\code\lean-mathlib\.lake\build\ir\QBDMathlib\Ch17\RelayDecoder.c --setup C:\braid-dynamics\qbd-portal\code\lean-mathlib\.lake\build\ir\QBDMathlib\Ch17\RelayDecoder.setup.json --json
+error: QBDMathlib/Ch17/RelayDecoder.lean:42:19: unsolved goals
+S A B : Type
+inst✝⁷ : Fintype S
+inst✝⁶ : DecidableEq S
+inst✝⁵ : Fintype A
+inst✝⁴ : Fintype B
+c : Code S A B
+F : Type
+inst✝³ : Fintype F
+inst✝² : DecidableEq F
+J : Type
+inst✝¹ : Fintype J
+e : J ≃ A × B
+inst✝ : DecidableEq A
+p : Data c
+z : ℂ
+X : Op (F × J)
+s : S
+i j : Slots c F s
+⊢ (decode c p s)
+      (submatrix (∑ b, z • submatrix X (fun x => (x.1, e.symm (x.2, b))) fun x => (x.1, e.symm (x.2, b))) (Prod.mk i.1)
+        (Prod.mk j.1))
+      i.2 j.2 =
+    z *
+      (decode c p s)
+        (submatrix (∑ b, submatrix X (fun x => (x.1, e.symm (x.2, b))) fun x => (x.1, e.symm (x.2, b))) (Prod.mk i.1)
+          (Prod.mk j.1))
+        i.2 j.2
+warning: QBDMathlib/Ch17/RelayDecoder.lean:48:50: This simp argument is unused:
+  Finset.smul_sum
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [pieces, liftRef, erase, submatrix_smul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QBDMathlib/Ch17/RelayDecoder.lean:71:0: automatically included section variable(s) unused in theorem `QBDMathlib.Ch17.Relay.Noise.encode_coords`:
+  [DecidableEq S]
+  [Fintype J]
+  [DecidableEq A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq S] [Fintype J] [DecidableEq A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: QBDMathlib/Ch17/RelayDecoder.lean:95:0: automatically included section variable(s) unused in theorem `QBDMathlib.Ch17.Relay.Noise.embed_iso`:
+  [Fintype S]
+  [DecidableEq A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype S] [DecidableEq A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Some required targets logged failures:
+- QBDMathlib.Ch17.RelayDecoder
+error: build failed
+exit 1

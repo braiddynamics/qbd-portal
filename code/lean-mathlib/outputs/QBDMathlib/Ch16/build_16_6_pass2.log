@@ -1,0 +1,14 @@
+lake --no-cache build QBDMathlib.Ch16.SourcedFirstLawDefs QBDMathlib.Ch16.L16_6_3_NormalPullback QBDMathlib.Ch16.L16_6_4_OrientedChargeIdentity QBDMathlib.Ch16.L16_6_5_CorrectedEntropyDefect QBDMathlib.Ch16.L16_6_6_TangentialContractions QBDMathlib.Ch16.L16_6_7_TangentialResidual QBDMathlib.Ch16.L16_6_8_ResidualConservation QBDMathlib.Ch16.L16_6_9_MixedRadialComponents QBDMathlib.Ch16.L16_6_10_NormalRadialComponent QBDMathlib.Ch16.T16_6_2_SourcedFirstLawEquivalence
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+✔ [7278/7297] Built QBDMathlib.Ch16.SourcedFirstLawDefs (11s)
+✔ [7280/7297] Built QBDMathlib.Ch16.L16_6_9_MixedRadialComponents (19s)
+✔ [7282/7297] Built QBDMathlib.Ch16.L16_6_8_ResidualConservation (19s)
+✔ [7284/7297] Built QBDMathlib.Ch16.L16_6_10_NormalRadialComponent (19s)
+✔ [7286/7297] Built QBDMathlib.Ch16.L16_6_3_NormalPullback (20s)
+✔ [7288/7297] Built QBDMathlib.Ch16.L16_6_4_OrientedChargeIdentity (18s)
+✔ [7290/7297] Built QBDMathlib.Ch16.L16_6_5_CorrectedEntropyDefect (13s)
+✔ [7292/7297] Built QBDMathlib.Ch16.L16_6_6_TangentialContractions (13s)
+✔ [7294/7297] Built QBDMathlib.Ch16.L16_6_7_TangentialResidual (13s)
+✔ [7296/7297] Built QBDMathlib.Ch16.T16_6_2_SourcedFirstLawEquivalence (15s)
+Build completed successfully (7297 jobs).
+exit 0

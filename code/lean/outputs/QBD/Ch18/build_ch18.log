@@ -1,0 +1,7 @@
+﻿Command: D:\lean\elan\bin\lake.exe build QBD.Ch18
+Cwd: code/lean
+Target: QBD.Ch18
+ExitStatus: 0
+Note: Cached Lake build after Ch17 -> Ch18 migration
+---
+Build completed successfully (19 jobs).

@@ -1,0 +1,35 @@
+@Code.W : {S : Type u_1} →
+  {A : Type u_2} →
+    {B : Type u_3} →
+      [inst : Fintype A] →
+        [inst_1 : Fintype B] → (self : Code S A B) → (s : S) → Matrix A (Fin (self.l s) × Fin (self.d s)) ℂ
+@Code.V : {S : Type u_1} →
+  {A : Type u_2} →
+    {B : Type u_3} →
+      [inst : Fintype A] →
+        [inst_1 : Fintype B] → (self : Code S A B) → (s : S) → Matrix B (Fin (self.r s) × Fin (self.d s)) ℂ
+@Code.leftOrth : ∀ {S : Type u_1} {A : Type u_2} {B : Type u_3} [inst : Fintype A] [inst_1 : Fintype B]
+  (self : Code S A B) (s t : S), s ≠ t → (self.W s)ᴴ * self.W t = 0
+@Code.rightOrth : ∀ {S : Type u_1} {A : Type u_2} {B : Type u_3} [inst : Fintype A] [inst_1 : Fintype B]
+  (self : Code S A B) (s t : S), s ≠ t → (self.V s)ᴴ * self.V t = 0
+@leftRange : {S : Type u_1} →
+  {A : Type u_2} → {B : Type u_3} → [inst : Fintype A] → [inst_1 : Fintype B] → Code S A B → S → Matrix A A ℂ
+@rightRange : {S : Type u_1} →
+  {A : Type u_2} → {B : Type u_3} → [inst : Fintype A] → [inst_1 : Fintype B] → Code S A B → S → Matrix B B ℂ
+@ancilla : {S : Type u_1} →
+  {A : Type u_2} → {B : Type u_3} → [inst : Fintype A] → [inst_1 : Fintype B] → (c : Code S A B) → (s : S) → Op (D c s)
+@mass : {S : Type u_1} →
+  {A : Type u_2} →
+    {B : Type u_3} → [inst : Fintype A] → [inst_1 : Fintype B] → (c : Code S A B) → Op (Logical c) → S → ℝ
+@cross_erasure : ∀ {S : Type u_1} {A : Type u_2} {B : Type u_3} [inst : Fintype A] [inst_1 : Fintype B] (c : Code S A B)
+  (a b : A) (x y : Logical c), x.fst ≠ y.fst → unitEntry c a b x y = 0
+@block_reduction : ∀ {S : Type u_1} {A : Type u_2} {B : Type u_3} [inst : Fintype S] [inst_1 : Fintype A]
+  [inst_2 : Fintype B] (c : Code S A B) (ρ : Op (Logical c)),
+  retained c ρ = ∑ s, c.W s * (marginal c ρ s ⊗ₘ ancilla c s) * (c.W s)ᴴ
+@reference_reduction : ∀ {S : Type u_5} {A : Type u_6} {B : Type u_7} {F : Type u_8} [inst : Fintype S]
+  [inst_1 : Fintype A] [inst_2 : Fintype B] [inst_3 : Fintype F] [inst_4 : DecidableEq F] (c : Code S A B)
+  (ρ : Op (F × Logical c)) (f g : F) (a b : A),
+  ∑ z, ((1 ⊗ₘ encoder c) * ρ * (1 ⊗ₘ encoder c)ᴴ) (f, a, z) (g, b, z) =
+    (∑ s, c.W s * (marginal c (submatrix ρ (Prod.mk f) (Prod.mk g)) s ⊗ₘ ancilla c s) * (c.W s)ᴴ) a b
+'reference_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0

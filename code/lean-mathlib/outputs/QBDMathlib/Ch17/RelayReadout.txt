@@ -1,0 +1,52 @@
+Lean 4.36.0 | lake --no-cache env lean ../../research/holographic-dynamics/04-evidence/stage-1/Wave5.lean
+@Relay.sectorwiseTransferOfLogicalAccess : ∀ {F : Type} [inst : Fintype F] [inst_1 : DecidableEq F] {q : ℝ} (h₀ : 0 ≤ q)
+  (h₁ : q ≤ 1) (loc : Holder) (second : Bool) (r : Marked.Region)
+  (p : QBDMathlib.Ch16.Cut.Data (Relay.code (Relay.crossing r)))
+  (t : QBDMathlib.Ch16.Cut.Data (QBDMathlib.Ch16.Cut.exchange (Relay.code (Relay.crossing r))))
+  (X : QBDMathlib.Ch16.Cut.Op (F × Relay.Source)) (f g : F) (x : Marked.Input) (y : Marked.Label),
+  0 < Marked.weight q x y →
+    Relay.read (Relay.crossing r) p t (Relay.step h₀ h₁ loc second X) (Relay.tag loc second y) f g =
+      ↑(Marked.weight q x y) • Relay.fq (Matrix.submatrix X (fun d => (f, x, d)) fun d => (g, x, d))
+@Decoded.decodedErrorBoundForward : ∀ {H K L : Type} [inst : Fintype H] [inst_1 : Fintype K] [inst_2 : Fintype L]
+  [DecidableEq H] [inst_4 : DecidableEq K] [inst_5 : DecidableEq L] {D : Decoded.Op H →ₗ[ℂ] Decoded.Op K} {A : Type}
+  [inst_6 : CStarAlgebra A] {V : Matrix H L ℂ} {out : A →⋆ₐ[ℂ] Decoded.Op K} {rep : A →⋆ₐ[ℂ] Decoded.Op L}
+  {X Y : Decoded.Op H},
+  Decoded.PTP D →
+    V.conjTranspose * V = 1 →
+      (∀ (a : A) (Z : Decoded.Op L), (out a * D (V * Z * V.conjTranspose)).trace = (rep a * Z).trace) →
+        (∀ (Z : Decoded.Op H), ∃ a, D Z = out a) →
+          Decoded.State X →
+            Decoded.State Y →
+              Decoded.tn (D X - D Y) ≤
+                min 2 (Decoded.leak (V * V.conjTranspose) X + Decoded.delta D (V * V.conjTranspose) X Y)
+'QBDMathlib.Ch17.Relay.terminal_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch17.Relay.amplified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch17.Relay.opposite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch17.Relay.sectorwiseTransferOfLogicalAccess' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch17.Relay.success_masses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch17.Relay.realized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch17.Decoded.adjoint_contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch17.Decoded.block_of_forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch17.Decoded.decodedErrorBoundForward' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Relay.readout_all_weights : ∀ {F : Type} [inst : Fintype F] [inst_1 : DecidableEq F] {q : ℝ} (h₀ : 0 ≤ q) (h₁ : q ≤ 1)
+  (loc : Holder) (second : Bool) (r : Marked.Region) (p : QBDMathlib.Ch16.Cut.Data (Relay.code (Relay.crossing r)))
+  (t : QBDMathlib.Ch16.Cut.Data (QBDMathlib.Ch16.Cut.exchange (Relay.code (Relay.crossing r))))
+  (X : QBDMathlib.Ch16.Cut.Op (F × Relay.Source)) (f g : F) (y : Marked.Label),
+  Relay.read (Relay.crossing r) p t (Relay.step h₀ h₁ loc second X) (Relay.tag loc second y) f g =
+    ↑(Marked.weight q (Relay.predLabel y) y) •
+      Relay.fq (Matrix.submatrix X (fun d => (f, Relay.predLabel y, d)) fun d => (g, Relay.predLabel y, d))
+'QBDMathlib.Ch17.Relay.readout_all_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Decoded.decodedErrorBoundExact : ∀ {H K L : Type} [inst : Fintype H] [inst_1 : Fintype K] [inst_2 : Fintype L]
+  [DecidableEq H] [inst_4 : DecidableEq K] [inst_5 : DecidableEq L] {D : Decoded.Op H →ₗ[ℂ] Decoded.Op K} {A : Type}
+  [inst_6 : CStarAlgebra A] {V : Matrix H L ℂ} {out : A →⋆ₐ[ℂ] Decoded.Op K} {rep : A →⋆ₐ[ℂ] Decoded.Op L}
+  {X Y : Decoded.Op H},
+  Decoded.PTP D →
+    (∀ (a : A) (Z : Decoded.Op L), (out a * D (V * Z * V.conjTranspose)).trace = (rep a * Z).trace) →
+      (∀ (Z : Decoded.Op H), ∃ a, D Z = out a) →
+        Decoded.State X →
+          Decoded.State Y →
+            Decoded.tn (D X - D Y) ≤
+              min 2 (Decoded.leak (V * V.conjTranspose) X + Decoded.delta D (V * V.conjTranspose) X Y)
+'QBDMathlib.Ch17.Decoded.isometry_of_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch17.Decoded.decodedErrorBoundExact' depends on axioms: [propext, Classical.choice, Quot.sound]
+ExitStatus: 0

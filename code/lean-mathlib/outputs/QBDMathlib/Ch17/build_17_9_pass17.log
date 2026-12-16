@@ -1,0 +1,12 @@
+lake --no-cache build QBDMathlib.Ch17.T17_9_2_FirstTickEntropyBalance
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+⚠ [6950/6951] Built QBDMathlib.Ch17.T17_9_2_FirstTickEntropyBalance (19s)
+warning: QBDMathlib/Ch17/T17_9_2_FirstTickEntropyBalance.lean:64:18: This simp argument is unused:
+  Matrix.sum_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Build completed successfully (6951 jobs).
+exit 0

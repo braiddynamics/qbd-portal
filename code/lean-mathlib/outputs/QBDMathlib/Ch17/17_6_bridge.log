@@ -1,0 +1,38 @@
+lake --no-cache env lean -j1 Bridge.lean
+returnSite : (e : Slot) → QBD.Ch04.AdditionSite (graph (some e))
+'QBDMathlib.Ch17.Marked.returnSite' depends on axioms: [propext, Classical.choice, Quot.sound]
+only_return : ∀ (e : Slot) (x : QBD.Ch04.AdditionSite (graph (some e))), x = returnSite e
+'QBDMathlib.Ch17.Marked.only_return' depends on axioms: [propext, Classical.choice, Quot.sound]
+no_triangle : ∀ (e : Slot) (x : QBD.Ch04.TriangleSite (graph (some e))), False
+'QBDMathlib.Ch17.Marked.no_triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+restore : (e : Slot) → QBD.Ch04.FrozenTickOutcome (graph (some e))
+'QBDMathlib.Ch17.Marked.restore' depends on axioms: [propext]
+@restoration : ∀ {μ l : ℝ} (hm : 0 ≤ μ) (hl : 0 ≤ l) (e : Slot),
+  (QBDMathlib.Ch04.frozenTickLaw (graph (some e)) μ l hm hl).weight (restore e) = 1
+'QBDMathlib.Ch17.Marked.restoration' depends on axioms: [propext, Classical.choice, Quot.sound]
+retained : ∀ (e : Slot) (p : QBD.Edge Slot),
+  QBD.Ch04.retainedAdditions (QBD.Ch04.frozenAdditions (graph (some e)) (restore e)) p ↔ edge e = p
+'QBDMathlib.Ch17.Marked.retained' depends on axioms: [propext, Classical.choice, Quot.sound]
+born : ∀ (e i : Slot),
+  (QBD.Ch04.realizeFrozenTick (graph (some e)) (restore e)).H Bool (edge i) = if e = i then 1 else 0
+'QBDMathlib.Ch17.Marked.born' depends on axioms: [propext, Classical.choice, Quot.sound]
+restored_edges : ∀ (e : Slot), (QBD.Ch04.realizeFrozenTick (graph (some e)) (restore e)).E Bool = (graph none).E Bool
+'QBDMathlib.Ch17.Marked.restored_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+accepted_bounds : ∀ (μ : ℝ) {l : ℝ}, 0 ≤ l → 0 < acceptedQ μ l ∧ acceptedQ μ l ≤ 1
+'QBDMathlib.Ch17.Marked.accepted_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+@restoration_row : ∀ {μ l : ℝ} (hm : 0 ≤ μ) (hl : 0 ≤ l) (e : Slot),
+  (QBDMathlib.Ch04.frozenTickLaw (graph (some e)) μ l hm hl).weight (restore e) =
+    weight (acceptedQ μ l) (some e) (Sum.inr e)
+'QBDMathlib.Ch17.Marked.restoration_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+joint_birth : ∀ (q : ℝ) (e : Slot), joint q (some e) (Sum.inr e) = b q
+'QBDMathlib.Ch17.Marked.joint_birth' depends on axioms: [propext, Classical.choice, Quot.sound]
+second_split : ∀ (q : ℝ) (j : Input), joint q none (Sum.inl j) = a q * if j = none then a q else b q
+'QBDMathlib.Ch17.Marked.second_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+birth_time : ∀ (S : QBD.Ch01.CausalGraphSubstrate 3) (e : Slot),
+  S.tick = 1 →
+    (QBD.Ch04.evolveSubstrate S (QBD.Ch04.frozenAdditions (graph (some e)) (restore e))
+            (QBD.Ch04.frozenDeletions (graph (some e)) (restore e))).activeBirth
+        (edge e) =
+      2
+'QBDMathlib.Ch17.Marked.birth_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0

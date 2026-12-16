@@ -1,0 +1,31 @@
+lake --no-cache build QBDMathlib.Ch17.RelayDecoder
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+✖ [7572/7573] Building QBDMathlib.Ch17.RelayDecoder (11s)
+trace: .> LEAN_PATH=D:\lean\packages\v4.36.0\Cli\.lake\build\lib\lean;D:\lean\packages\v4.36.0\batteries\.lake\build\lib\lean;D:\lean\packages\v4.36.0\Qq\.lake\build\lib\lean;D:\lean\packages\v4.36.0\aesop\.lake\build\lib\lean;D:\lean\packages\v4.36.0\proofwidgets\.lake\build\lib\lean;D:\lean\packages\v4.36.0\importGraph\.lake\build\lib\lean;D:\lean\packages\v4.36.0\LeanSearchClient\.lake\build\lib\lean;D:\lean\packages\v4.36.0\plausible\.lake\build\lib\lean;D:\lean\packages\v4.36.0\mathlib\.lake\build\lib\lean;C:\braid-dynamics\qbd-portal\code\lean\.lake\build\lib\lean;C:\braid-dynamics\qbd-portal\code\lean-mathlib\.lake\build\lib\lean d:\lean\elan\toolchains\leanprover--lean4---v4.36.0\bin\lean.exe C:\braid-dynamics\qbd-portal\code\lean-mathlib\QBDMathlib\Ch17\RelayDecoder.lean -o C:\braid-dynamics\qbd-portal\code\lean-mathlib\.lake\build\lib\lean\QBDMathlib\Ch17\RelayDecoder.olean -i C:\braid-dynamics\qbd-portal\code\lean-mathlib\.lake\build\lib\lean\QBDMathlib\Ch17\RelayDecoder.ilean -c C:\braid-dynamics\qbd-portal\code\lean-mathlib\.lake\build\ir\QBDMathlib\Ch17\RelayDecoder.c --setup C:\braid-dynamics\qbd-portal\code\lean-mathlib\.lake\build\ir\QBDMathlib\Ch17\RelayDecoder.setup.json --json
+warning: QBDMathlib/Ch17/RelayDecoder.lean:81:0: automatically included section variable(s) unused in theorem `QBDMathlib.Ch17.Relay.Noise.erasure_encoded`:
+  [DecidableEq S]
+  [Fintype J]
+  [DecidableEq A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq S] [Fintype J] [DecidableEq A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+error: QBDMathlib/Ch17/RelayDecoder.lean:116:46: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  U * Uᴴ * U
+in the target expression
+  U * Uᴴ * (U * Z) * Uᴴ * U * Uᴴ = U * Z * Uᴴ
+
+J : Type
+inst✝² : Fintype J
+N : Type
+inst✝¹ : Fintype N
+inst✝ : DecidableEq N
+U : Matrix J N ℂ
+i : Uᴴ * U = 1
+Z : Op N
+h : U * Uᴴ * U = U
+⊢ U * Uᴴ * (U * Z) * Uᴴ * U * Uᴴ = U * Z * Uᴴ
+Some required targets logged failures:
+- QBDMathlib.Ch17.RelayDecoder
+error: build failed
+exit 1

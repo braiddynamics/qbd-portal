@@ -1,0 +1,5 @@
+lake --no-cache build QBDMathlib.Ch17.RelayEntropyProduct
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+✔ [6938/6939] Built QBDMathlib.Ch17.RelayEntropyProduct (20s)
+Build completed successfully (6939 jobs).
+exit 0

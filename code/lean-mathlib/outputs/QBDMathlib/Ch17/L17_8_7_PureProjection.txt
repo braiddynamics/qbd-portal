@@ -1,0 +1,15 @@
+lake --no-cache env lean ../../research/holographic-dynamics/04-evidence/stage-1/17.8/Audit.lean
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+QBDMathlib.Ch17.Decoded.tr_aut {H : Type} [Fintype H] [DecidableEq H] (U : ↥(unitary (Op H))) (X : Op H) :
+  tr (((Unitary.conjStarAlgAut ℂ (Op H)) U) X) = tr X
+'QBDMathlib.Ch17.Decoded.tr_aut' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Decoded.spectral_norm {H : Type} [Fintype H] [DecidableEq H] {X : Op H} (h : Matrix.IsHermitian X)
+  (e : ℝ) (he : 0 ≤ e) (le : e ≤ 1) (ht : tr X = e) (hs : tr (X * X) = 2 * e - e ^ 2)
+  (hc : X * X * X = ↑e • (X * X) + ↑(e * (1 - e)) • X) : tn X = gentle e
+'QBDMathlib.Ch17.Decoded.spectral_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Decoded.pure_algebra {H : Type} [Fintype H] {X : Op H} (pure : ∃ v, X = Matrix.vecMulVec v (star v))
+  (B : Op H) : X * B * X = (B * X).trace • X
+'QBDMathlib.Ch17.Decoded.pure_algebra' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Decoded.pureProjection {H : Type} [Fintype H] [DecidableEq H] {X P : Op H} (p : Projection P)
+  (x : State X) (pure : ∃ v, X = Matrix.vecMulVec v (star v)) : tn (X - cut P X) = gentle (leak P X)
+'QBDMathlib.Ch17.Decoded.pureProjection' depends on axioms: [propext, Classical.choice, Quot.sound]

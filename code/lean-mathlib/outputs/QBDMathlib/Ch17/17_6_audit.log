@@ -1,0 +1,240 @@
+lake --no-cache env lean C:\braid-dynamics\qbd-portal\research\holographic-dynamics\04-evidence\stage-1\17.6\Check.lean
+"==MarkedNetworkDefs=="
+Slot : Type
+'QBDMathlib.Ch17.Marked.Slot' does not depend on any axioms
+Input : Type
+'QBDMathlib.Ch17.Marked.Input' does not depend on any axioms
+Label : Type
+'QBDMathlib.Ch17.Marked.Label' does not depend on any axioms
+History : Type
+'QBDMathlib.Ch17.Marked.History' does not depend on any axioms
+closed : Label → Bool
+'QBDMathlib.Ch17.Marked.closed' depends on axioms: [propext]
+height : Label → Slot → Option ℕ
+'QBDMathlib.Ch17.Marked.height' does not depend on any axioms
+firstHistory : Input → History
+'QBDMathlib.Ch17.Marked.firstHistory' depends on axioms: [propext]
+secondHistory : Label → History
+'QBDMathlib.Ch17.Marked.secondHistory' depends on axioms: [propext]
+visible : QBDMathlib.Ch17.Holder → Label → History → Label × History
+'QBDMathlib.Ch17.Marked.visible' depends on axioms: [propext]
+Region : Type
+'QBDMathlib.Ch17.Marked.Region' does not depend on any axioms
+k : Region → ℕ
+'QBDMathlib.Ch17.Marked.k' does not depend on any axioms
+lanes : Region → Label → ℕ
+'QBDMathlib.Ch17.Marked.lanes' depends on axioms: [propext]
+a : ℝ → ℝ
+'QBDMathlib.Ch17.Marked.a' depends on axioms: [propext, Classical.choice, Quot.sound]
+b : ℝ → ℝ
+'QBDMathlib.Ch17.Marked.b' depends on axioms: [propext, Classical.choice, Quot.sound]
+weight : ℝ → Input → Label → ℝ
+'QBDMathlib.Ch17.Marked.weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+joint : ℝ → Input → Label → ℝ
+'QBDMathlib.Ch17.Marked.joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+"==L17_6_3_MarkedCycle=="
+@cycleBit : {V : Type u_1} → (V → V → Bool) → (Slot → V) → Bool
+'QBDMathlib.Ch17.Marked.cycleBit' depends on axioms: [propext]
+@transported : ∀ {V : Type u_1} {W : Type u_2} (f : V ≃ W) (E : V → V → Bool) (m : Slot → V),
+  cycleBit (fun x y => E (f.symm x) (f.symm y)) (⇑f ∘ m) = cycleBit E m
+'QBDMathlib.Ch17.Marked.transported' depends on axioms: [propext, Quot.sound]
+active : Label → Slot → Slot → Bool
+'QBDMathlib.Ch17.Marked.active' depends on axioms: [propext]
+snapshot_bit : ∀ (g : Label), cycleBit (active g) id = closed g
+'QBDMathlib.Ch17.Marked.snapshot_bit' depends on axioms: [propext, Classical.choice, Quot.sound]
+"==L17_6_4_Separator=="
+Node : Type
+'QBDMathlib.Ch17.Marked.Node' does not depend on any axioms
+side : Region → Bool → Node → Bool
+'QBDMathlib.Ch17.Marked.side' does not depend on any axioms
+Removal : ℕ → Type
+'QBDMathlib.Ch17.Marked.Removal' depends on axioms: [propext, Quot.sound]
+@cost : {n : ℕ} → Removal n → ℕ
+'QBDMathlib.Ch17.Marked.cost' depends on axioms: [propext, Quot.sound]
+@Link : {n : ℕ} → Removal n → Node → Node → Prop
+'QBDMathlib.Ch17.Marked.Link' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Adj : {n : ℕ} → Removal n → Node → Node → Prop
+'QBDMathlib.Ch17.Marked.Adj' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Separates : {n : ℕ} → Region → Removal n → Prop
+'QBDMathlib.Ch17.Marked.Separates' depends on axioms: [propext, Classical.choice, Quot.sound]
+@whole : ∀ {n : ℕ} {r : Region} {s : Removal n}, Separates r s → s.yu = Finset.univ ∨ s.uw = Finset.univ
+'QBDMathlib.Ch17.Marked.whole' depends on axioms: [propext, Classical.choice, Quot.sound]
+@compulsory : ∀ {n : ℕ} {r : Region} {s : Removal n}, Separates r s → k r ≤ s.xy.toNat
+'QBDMathlib.Ch17.Marked.compulsory' depends on axioms: [propext, Classical.choice, Quot.sound]
+@coloring : ∀ {n : ℕ} {r : Region} {s : Removal n} (t : Bool),
+  (∀ (x y : Node), Link s x y → side r t x = side r t y) → Separates r s
+'QBDMathlib.Ch17.Marked.coloring' depends on axioms: [propext, Classical.choice, Quot.sound]
+"==L17_6_5_EnabledMinimum=="
+candidate : (n : ℕ) → Region → Bool → Removal n
+'QBDMathlib.Ch17.Marked.candidate' depends on axioms: [propext, Classical.choice, Quot.sound]
+feasible : ∀ (n : ℕ) (r : Region) (t : Bool), Separates r (candidate n r t)
+'QBDMathlib.Ch17.Marked.feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+price : ∀ (n : ℕ) (r : Region) (t : Bool), cost (candidate n r t) = k r + if t = true then 2 else n
+'QBDMathlib.Ch17.Marked.price' depends on axioms: [propext, Classical.choice, Quot.sound]
+minimum : ∀ (n : ℕ) (r : Region), IsLeast (cost '' {s | Separates r s}) (k r + min n 2)
+'QBDMathlib.Ch17.Marked.minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+enabled : Label → ℕ
+'QBDMathlib.Ch17.Marked.enabled' depends on axioms: [propext]
+enabled_minimum : ∀ (r : Region) (g : Label), IsLeast (cost '' {s | Separates r s}) (lanes r g)
+'QBDMathlib.Ch17.Marked.enabled_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+strict_switch : ∀ (r : Region) (g : Label),
+  cost (candidate (enabled g) r (closed g)) < cost (candidate (enabled g) r !closed g)
+'QBDMathlib.Ch17.Marked.strict_switch' depends on axioms: [propext, Classical.choice, Quot.sound]
+rival_tie : ∀ (r : Region), cost (candidate 2 r false) = cost (candidate 2 r true)
+'QBDMathlib.Ch17.Marked.rival_tie' depends on axioms: [propext, Classical.choice, Quot.sound]
+"==L17_6_6_RecordCost=="
+installedRecords : Region → Bool → QBDMathlib.Ch17.Holder → ℝ
+'QBDMathlib.Ch17.Marked.installedRecords' depends on axioms: [propext, Classical.choice, Quot.sound]
+record_cost : ∀ (r : Region) (t : Bool) (loc : QBDMathlib.Ch17.Holder), installedRecords r t loc = Real.log 84
+'QBDMathlib.Ch17.Marked.record_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+"==L17_6_7_TriangleRow=="
+graph : Input → QBD.TimestampedGraph Slot
+'QBDMathlib.Ch17.Marked.graph' depends on axioms: [propext]
+edge : Slot → QBD.Edge Slot
+'QBDMathlib.Ch17.Marked.edge' depends on axioms: [propext]
+triangle : QBD.Ch04.TriangleSite (graph none)
+'QBDMathlib.Ch17.Marked.triangle' depends on axioms: [propext]
+only_triangle : ∀ (c : QBD.Ch04.TriangleSite (graph none)), c = triangle
+'QBDMathlib.Ch17.Marked.only_triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+no_addition : ∀ (a' : QBD.Ch04.AdditionSite (graph none)), False
+'QBDMathlib.Ch17.Marked.no_addition' depends on axioms: [propext, Classical.choice, Quot.sound]
+acceptedQ : ℝ → ℝ → ℝ
+'QBDMathlib.Ch17.Marked.acceptedQ' depends on axioms: [propext, Classical.choice, Quot.sound]
+stress_two : QBD.Ch04.deletionStress (graph none) 0 1 2 = 2
+'QBDMathlib.Ch17.Marked.stress_two' depends on axioms: [propext]
+selection : Input → QBD.Ch04.FrozenTickOutcome (graph none)
+'QBDMathlib.Ch17.Marked.selection' depends on axioms: [propext]
+exhaustive : ∀ (ξ : QBD.Ch04.FrozenTickOutcome (graph none)), ξ = selection (ξ.2 triangle)
+'QBDMathlib.Ch17.Marked.exhaustive' depends on axioms: [propext, Classical.choice, Quot.sound]
+@triangle_row : ∀ {μ l : ℝ} (hm : 0 ≤ μ) (hl : 0 ≤ l) (j : Input),
+  (QBDMathlib.Ch04.frozenTickLaw (graph none) μ l hm hl).weight (selection j) = weight (acceptedQ μ l) none (Sum.inl j)
+'QBDMathlib.Ch17.Marked.triangle_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+purge : ∀ (j : Input) (e : QBD.Edge Slot),
+  QBD.Ch04.frozenDeletions (graph none) (selection j) e ↔ ∃ i, j = some i ∧ edge i = e
+'QBDMathlib.Ch17.Marked.purge' depends on axioms: [propext, Classical.choice, Quot.sound]
+realized_input : ∀ (j : Input), QBD.Ch04.realizeFrozenTick (graph none) (selection j) = graph j
+'QBDMathlib.Ch17.Marked.realized_input' depends on axioms: [propext, Classical.choice, Quot.sound]
+"==L17_6_8_Restoration=="
+returnSite : (e : Slot) → QBD.Ch04.AdditionSite (graph (some e))
+'QBDMathlib.Ch17.Marked.returnSite' depends on axioms: [propext, Classical.choice, Quot.sound]
+only_return : ∀ (e : Slot) (x : QBD.Ch04.AdditionSite (graph (some e))), x = returnSite e
+'QBDMathlib.Ch17.Marked.only_return' depends on axioms: [propext, Classical.choice, Quot.sound]
+no_triangle : ∀ (e : Slot) (x : QBD.Ch04.TriangleSite (graph (some e))), False
+'QBDMathlib.Ch17.Marked.no_triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+restore : (e : Slot) → QBD.Ch04.FrozenTickOutcome (graph (some e))
+'QBDMathlib.Ch17.Marked.restore' depends on axioms: [propext]
+@restoration : ∀ {μ l : ℝ} (hm : 0 ≤ μ) (hl : 0 ≤ l) (e : Slot),
+  (QBDMathlib.Ch04.frozenTickLaw (graph (some e)) μ l hm hl).weight (restore e) = 1
+'QBDMathlib.Ch17.Marked.restoration' depends on axioms: [propext, Classical.choice, Quot.sound]
+retained : ∀ (e : Slot) (p : QBD.Edge Slot),
+  QBD.Ch04.retainedAdditions (QBD.Ch04.frozenAdditions (graph (some e)) (restore e)) p ↔ edge e = p
+'QBDMathlib.Ch17.Marked.retained' depends on axioms: [propext, Classical.choice, Quot.sound]
+born : ∀ (e i : Slot),
+  (QBD.Ch04.realizeFrozenTick (graph (some e)) (restore e)).H Bool (edge i) = if e = i then 1 else 0
+'QBDMathlib.Ch17.Marked.born' depends on axioms: [propext, Classical.choice, Quot.sound]
+restored_edges : ∀ (e : Slot), (QBD.Ch04.realizeFrozenTick (graph (some e)) (restore e)).E Bool = (graph none).E Bool
+'QBDMathlib.Ch17.Marked.restored_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+accepted_bounds : ∀ (μ : ℝ) {l : ℝ}, 0 ≤ l → 0 < acceptedQ μ l ∧ acceptedQ μ l ≤ 1
+'QBDMathlib.Ch17.Marked.accepted_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+@restoration_row : ∀ {μ l : ℝ} (hm : 0 ≤ μ) (hl : 0 ≤ l) (e : Slot),
+  (QBDMathlib.Ch04.frozenTickLaw (graph (some e)) μ l hm hl).weight (restore e) =
+    weight (acceptedQ μ l) (some e) (Sum.inr e)
+'QBDMathlib.Ch17.Marked.restoration_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+joint_birth : ∀ (q : ℝ) (e : Slot), joint q (some e) (Sum.inr e) = b q
+'QBDMathlib.Ch17.Marked.joint_birth' depends on axioms: [propext, Classical.choice, Quot.sound]
+second_split : ∀ (q : ℝ) (j : Input), joint q none (Sum.inl j) = a q * if j = none then a q else b q
+'QBDMathlib.Ch17.Marked.second_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+birth_time : ∀ (S : QBD.Ch01.CausalGraphSubstrate 3) (e : Slot),
+  S.tick = 1 →
+    (QBD.Ch04.evolveSubstrate S (QBD.Ch04.frozenAdditions (graph (some e)) (restore e))
+            (QBD.Ch04.frozenDeletions (graph (some e)) (restore e))).activeBirth
+        (edge e) =
+      2
+'QBDMathlib.Ch17.Marked.birth_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+"==L17_6_9_ClosedPullback=="
+@kernel : {q : ℝ} → 0 ≤ q → q ≤ 1 → QBDMathlib.Ch17.Table Input Label
+'QBDMathlib.Ch17.Marked.kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+@lift : {q : ℝ} →
+  0 ≤ q →
+    q ≤ 1 →
+      (D : Type u_1) →
+        [DecidableEq D] → QBDMathlib.Ch17.Holder → QBDMathlib.Ch17.Events Input Label Slot Label D (Input × Label)
+'QBDMathlib.Ch17.Marked.lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+@protected_lift : ∀ {q : ℝ} (h₀ : 0 ≤ q) (h₁ : q ≤ 1) (D : Type u_1) [inst : Fintype D] [inst_1 : DecidableEq D]
+  (loc : QBDMathlib.Ch17.Holder), QBDMathlib.Ch17.Compatible (kernel h₀ h₁) (lift h₀ h₁ D loc).branches
+'QBDMathlib.Ch17.Marked.protected_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+sector : (D : Type u_1) → [DecidableEq D] → Bool → QBDMathlib.Ch17.Operator (Input × D)
+'QBDMathlib.Ch17.Marked.sector' depends on axioms: [propext, Classical.choice, Quot.sound]
+@pull : {q : ℝ} →
+  0 ≤ q →
+    q ≤ 1 →
+      (D : Type u_1) →
+        [Fintype D] → [DecidableEq D] → QBDMathlib.Ch17.Holder → (Label → ℂ) → QBDMathlib.Ch17.Operator (Input × D)
+'QBDMathlib.Ch17.Marked.pull' depends on axioms: [propext, Classical.choice, Quot.sound]
+@pull_entry : ∀ {q : ℝ} (h₀ : 0 ≤ q) (h₁ : q ≤ 1) (D : Type u_1) [inst : Fintype D] [inst_1 : DecidableEq D]
+  (loc : QBDMathlib.Ch17.Holder) (f : Label → ℂ) (x z : Input × D),
+  pull h₀ h₁ D loc f x z = if x = z then ∑ y, f y * ↑(weight q x.1 y) else 0
+'QBDMathlib.Ch17.Marked.pull_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+indicator : Label → ℂ
+'QBDMathlib.Ch17.Marked.indicator' depends on axioms: [propext, Classical.choice, Quot.sound]
+@closed_pullback : ∀ {q : ℝ} (h₀ : 0 ≤ q) (h₁ : q ≤ 1) (D : Type u_1) [inst : Fintype D] [inst_1 : DecidableEq D]
+  (loc : QBDMathlib.Ch17.Holder), pull h₀ h₁ D loc indicator = (1 - ↑q) • sector D true + sector D false
+'QBDMathlib.Ch17.Marked.closed_pullback' depends on axioms: [propext, Classical.choice, Quot.sound]
+"==T17_6_2_PredictableMovingMinimum=="
+current : (D : Type u_1) → [DecidableEq D] → Region → QBDMathlib.Ch17.Operator (Input × D)
+'QBDMathlib.Ch17.Marked.current' depends on axioms: [propext, Classical.choice, Quot.sound]
+@next_count : ∀ {q : ℝ} (h₀ : 0 ≤ q) (h₁ : q ≤ 1) (D : Type u_1) [inst : Fintype D] [inst_1 : DecidableEq D]
+  (loc : QBDMathlib.Ch17.Holder) (r : Region),
+  (pull h₀ h₁ D loc fun y => ↑(lanes r y)) = (↑(k r) + 1) • 1 + pull h₀ h₁ D loc indicator
+'QBDMathlib.Ch17.Marked.next_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+@predictable_moving_minimum : ∀ {q : ℝ} (h₀ : 0 ≤ q) (h₁ : q ≤ 1) (D : Type u_1) [inst : Fintype D]
+  [inst_1 : DecidableEq D] (loc : QBDMathlib.Ch17.Holder) (r : Region),
+  (pull h₀ h₁ D loc fun y => ↑(lanes r y)) - current D r = -↑q • sector D true + sector D false
+'QBDMathlib.Ch17.Marked.predictable_moving_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+readClosed : Region → QBDMathlib.Ch17.Holder → Input → Bool
+'QBDMathlib.Ch17.Marked.readClosed' depends on axioms: [propext]
+tag : (D : Type u_1) → [DecidableEq D] → Region → QBDMathlib.Ch17.Holder → Bool → QBDMathlib.Ch17.Operator (Input × D)
+'QBDMathlib.Ch17.Marked.tag' depends on axioms: [propext, Classical.choice, Quot.sound]
+read_tag : ∀ (D : Type u_1) [inst : DecidableEq D] (r : Region) (loc : QBDMathlib.Ch17.Holder) (c : Bool),
+  tag D r loc c = sector D c
+'QBDMathlib.Ch17.Marked.read_tag' depends on axioms: [propext, Classical.choice, Quot.sound]
+@central_step : ∀ {q : ℝ} (h₀ : 0 ≤ q) (h₁ : q ≤ 1) (D : Type u_1) [inst : Fintype D] [inst_1 : DecidableEq D]
+  (M : StarSubalgebra ℂ (QBDMathlib.Ch17.Operator (Input × D))) (loc : QBDMathlib.Ch17.Holder) (r s : Region),
+  (∀ (c : Bool), tag D r loc c ∈ M) →
+    (∀ (c : Bool), ∀ B ∈ M, Commute (tag D s loc c) B) →
+      have A := (pull h₀ h₁ D loc fun y => ↑(lanes r y)) - current D r;
+      A ∈ M ∧ ∀ B ∈ M, Commute A B
+'QBDMathlib.Ch17.Marked.central_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+coarse : Label → Input
+'QBDMathlib.Ch17.Marked.coarse' does not depend on any axioms
+@readout : {q : ℝ} →
+  0 ≤ q →
+    q ≤ 1 →
+      (D : Type u_1) →
+        [Fintype D] →
+          [DecidableEq D] →
+            QBDMathlib.Ch17.Holder → D → QBDMathlib.Ch17.Operator (Input × D) → Matrix (Input × D) (Input × D) ℂ
+'QBDMathlib.Ch17.Marked.readout' depends on axioms: [propext, Classical.choice, Quot.sound]
+@trace_identity : ∀ {q : ℝ} (h₀ : 0 ≤ q) (h₁ : q ≤ 1) (D : Type u_1) [inst : Fintype D] [inst_1 : DecidableEq D]
+  (loc : QBDMathlib.Ch17.Holder) (d : D) (r : Region) (ρ : QBDMathlib.Ch17.Operator (Input × D)),
+  (readout h₀ h₁ D loc d ρ * current D r).trace = (ρ * pull h₀ h₁ D loc fun y => ↑(lanes r y)).trace
+'QBDMathlib.Ch17.Marked.trace_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+@discrete_test : ∀ {q : ℝ} (h₀ : 0 ≤ q) (h₁ : q ≤ 1) (D : Type u_1) [inst : Fintype D] [inst_1 : DecidableEq D]
+  (M : StarSubalgebra ℂ (QBDMathlib.Ch17.Operator (Input × D))) (loc : QBDMathlib.Ch17.Holder) (d : D) (r : Region),
+  (QBDMathlib.Ch17.Predicts QBDMathlib.Ch17.IsDensity ↑M fun ρ => (readout h₀ h₁ D loc d ρ * current D r).trace) ↔
+    (pull h₀ h₁ D loc fun y => ↑(lanes r y)) ∈ M
+'QBDMathlib.Ch17.Marked.discrete_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+@seed_step : ∀ {q : ℝ} (h₀ : 0 ≤ q) (h₁ : q ≤ 1) (D : Type u_1) [inst : Fintype D] [inst_1 : DecidableEq D]
+  (loc : QBDMathlib.Ch17.Holder) (r : Region),
+  QBDMathlib.Ch17.inputBlock ((pull h₀ h₁ D loc fun y => ↑(lanes r y)) - current D r) none none = -↑q • 1
+'QBDMathlib.Ch17.Marked.seed_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+localBlocks : (L : Type u_1) →
+  (R : Type u_2) → [DecidableEq R] → Region → QBDMathlib.Ch17.Holder → QBDMathlib.Ch17.Operator (Input × L × R) → Prop
+'QBDMathlib.Ch17.Marked.localBlocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+@block_center : ∀ {q : ℝ} (h₀ : 0 ≤ q) (h₁ : q ≤ 1) (L : Type u_1) (R : Type u_2) [inst : DecidableEq L]
+  [inst_1 : DecidableEq R] [inst_2 : Fintype L] [inst_3 : Fintype R] (loc : QBDMathlib.Ch17.Holder) (r : Region),
+  have A := (pull h₀ h₁ (L × R) loc fun y => ↑(lanes r y)) - current (L × R) r;
+  localBlocks L R r loc A ∧ ∀ (B : QBDMathlib.Ch17.Operator (Input × L × R)), localBlocks L R r loc B → Commute A B
+'QBDMathlib.Ch17.Marked.block_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+exit 0

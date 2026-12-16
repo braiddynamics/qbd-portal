@@ -1,0 +1,88 @@
+leading_volume_cancellation : ∀ (d : ℝ), leadingGravityDivergence d = 0
+@subleading_curvature_cancellation : ∀ {d : ℝ},
+  2 < d →
+    ∀ (R₀ : ℝ),
+      have a₂ := -R₀ / (4 * (d - 1));
+      -d * a₂ / (d - 2) + (d - 2) * a₂ - (d - 1) * a₂ - R₀ / (2 * (d - 2)) = 0
+feffermanGraham_stress_limit : ∀ (fg : FeffermanGrahamData),
+  Filter.Tendsto
+    (fun z => (fg.R / z) ^ (fg.d - 2) * (1 / (8 * Real.pi * fg.G)) * (fg.R / (2 * z)) * (fg.g' z - fg.q z * fg.g z))
+    (nhdsWithin 0 (Set.Ioi 0)) (nhds (fg.d * fg.R ^ (fg.d - 1) / (16 * Real.pi * fg.G) * (fg.h - fg.η * fg.trh)))
+wald_area_charge : ∀ (G δA : ℝ), 2 * Real.pi / (8 * Real.pi * G) * δA = δA / (4 * G)
+@wald_stokes : ∀ {X : Type u_1} [inst : MeasurableSpace X] (μ : MeasureTheory.Measure X) (δS δH : ℝ)
+  (dχ density : X → ℝ),
+  δH - δS = ∫ (x : X), dχ x ∂μ → (∀ (x : X), dχ x = -2 * density x) → δS - δH = 2 * ∫ (x : X), density x ∂μ
+@wald_stokes_first_law_iff : ∀ {X : Type u_1} [inst : MeasurableSpace X] (μ : MeasureTheory.Measure X) (δS δH : ℝ)
+  (dχ density : X → ℝ),
+  δH - δS = ∫ (x : X), dχ x ∂μ → (∀ (x : X), dχ x = -2 * density x) → (δS = δH ↔ ∫ (x : X), density x ∂μ = 0)
+@vanishing_ball_integrals : ∀ {g : ℝ → ℝ},
+  Continuous g → (∀ R > 0, ∫ (r : ℝ) in 0..R, (R ^ 2 - r ^ 2) * g r = 0) → ∀ R > 0, ∫ (r : ℝ) in 0..R, g r = 0 ∧ g R = 0
+@boost_polarization : ∀ {d : ℕ} (t : Fin d) (T : Matrix (Fin d) (Fin d) ℝ),
+  T.transpose = T →
+    ∀ {v w : ℝ},
+      0 < v →
+        0 < w →
+          boostQuadratic T (boostBasis t 1) = 0 →
+            (∀ (i : Fin d), i ≠ t → boostQuadratic T (boostBasis t 1 + boostBasis i v) = 0) →
+              (∀ (i : Fin d), i ≠ t → boostQuadratic T (boostBasis t 1 + boostBasis i (-v)) = 0) →
+                (∀ (i j : Fin d),
+                    i ≠ t → j ≠ t → i ≠ j → boostQuadratic T (boostBasis t 1 + (boostBasis i w + boostBasis j w)) = 0) →
+                  T = 0
+radial_constraint_vanishes : ∀ (f : ℝ → ℝ) (p : ℝ),
+  (∀ z > 0, DifferentiableAt ℝ f z) →
+    (∀ z > 0, deriv f z - p / z * f z = 0) →
+      Filter.Tendsto (fun z => z ^ (-p) * f z) (nhdsWithin 0 (Set.Ioi 0)) (nhds 0) → ∀ z > 0, f z = 0
+@unscaled_decay_counterexample : ∀ {p : ℝ},
+  0 < p →
+    (∀ (z : ℝ), 0 < z → deriv (fun x => x ^ p) z - p / z * z ^ p = 0) ∧
+      Filter.Tendsto (fun z => z ^ p) (nhdsWithin 0 (Set.Ioi 0)) (nhds 0) ∧
+        ∀ (z : ℝ), 0 < z → 0 < z ^ p ∧ z ^ (-p) * z ^ p = 1
+@first_law_iff_linearized_einstein : ∀ {X : Type u_1} {C : Type u_2} [inst : MeasurableSpace X] {n : ℕ} (t : Fin n)
+  (d R trh : ℝ) (divh dtrh : Fin n → ℝ),
+  (∀ (i : Fin n), divh i = 0) →
+    (∀ (i : Fin n), dtrh i = 0) →
+      trh = 0 →
+        ∀ (T : X → Matrix (Fin n) (Fin n) ℝ),
+          (∀ (x : X), (T x).transpose = T x) →
+            ∀ (mixed : Fin n → X → ℝ → ℝ) (normal : X → ℝ → ℝ) (frames : Set (Fin n → ℝ)),
+              boostBasis t 1 ∈ frames →
+                (∀ (i : Fin n), i ≠ t → boostBasis t 1 + boostBasis i (1 / 2) ∈ frames) →
+                  (∀ (i : Fin n), i ≠ t → boostBasis t 1 + boostBasis i (-(1 / 2)) ∈ frames) →
+                    (∀ (i j : Fin n),
+                        i ≠ t →
+                          j ≠ t → i ≠ j → boostBasis t 1 + (boostBasis i (1 / 2) + boostBasis j (1 / 2)) ∈ frames) →
+                      ∀ (δS δH : (Fin n → ℝ) → C → ℝ → ℝ) (μ : C → ℝ → MeasureTheory.Measure X) (weight : C → ℝ → X → ℝ)
+                        (dχ : (Fin n → ℝ) → C → ℝ → X → ℝ) (shell : (Fin n → ℝ) → C → ℝ → ℝ),
+                        (∀ (u : Fin n → ℝ) (c : C), Continuous (shell u c)) →
+                          (∀ (u : Fin n → ℝ) (c : C) (a : ℝ),
+                              0 < a → δH u c a - δS u c a = ∫ (x : X), dχ u c a x ∂μ c a) →
+                            (∀ (u : Fin n → ℝ) (c : C) (a : ℝ) (x : X),
+                                dχ u c a x = -2 * (weight c a x * boostQuadratic (T x) u)) →
+                              (∀ (u : Fin n → ℝ) (c : C) (a : ℝ),
+                                  0 < a →
+                                    ∫ (x : X), weight c a x * boostQuadratic (T x) u ∂μ c a =
+                                      ∫ (r : ℝ) in 0..a, (a ^ 2 - r ^ 2) * shell u c r) →
+                                (∀ u ∈ frames,
+                                    (∀ (c : C) (a : ℝ), 0 < a → shell u c a = 0) →
+                                      ∀ (x : X), boostQuadratic (T x) u = 0) →
+                                  (∀ (i : Fin n) (x : X) (z : ℝ), 0 < z → DifferentiableAt ℝ (mixed i x) z) →
+                                    (∀ (x : X) (z : ℝ), 0 < z → DifferentiableAt ℝ (normal x) z) →
+                                      ((∀ (x : X), T x = 0) →
+                                          ∀ (i : Fin n) (x : X) (z : ℝ),
+                                            0 < z → deriv (mixed i x) z - (d + 1) / z * mixed i x z = 0) →
+                                        ((∀ (x : X), T x = 0) →
+                                            (∀ (i : Fin n) (x : X) (z : ℝ), 0 < z → mixed i x z = 0) →
+                                              ∀ (x : X) (z : ℝ), 0 < z → deriv (normal x) z - d / z * normal x z = 0) →
+                                          (∀ (i : Fin n) (x : X),
+                                              Filter.Tendsto (fun z => z ^ (-(d + 1)) * mixed i x z)
+                                                (nhdsWithin 0 (Set.Ioi 0))
+                                                (nhds (d / (2 * R ^ 2) * (divh i - dtrh i)))) →
+                                            (∀ (x : X),
+                                                Filter.Tendsto (fun z => z ^ (-d) * normal x z)
+                                                  (nhdsWithin 0 (Set.Ioi 0))
+                                                  (nhds (-(d * (d - 1) / (2 * R ^ 2)) * trh))) →
+                                              ((∀ u ∈ frames, ∀ (c : C) (a : ℝ), 0 < a → δS u c a = δH u c a) ↔
+                                                (∀ (x : X), T x = 0) ∧
+                                                  (∀ (i : Fin n) (x : X) (z : ℝ), 0 < z → mixed i x z = 0) ∧
+                                                    ∀ (x : X) (z : ℝ), 0 < z → normal x z = 0)
+exit 0

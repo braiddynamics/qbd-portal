@@ -1,0 +1,46 @@
+@tangent_derivative : ∀ {d : ℕ} (f : QBDMathlib.Ch16.Sourced.Geometry.Field d) (z : ℝ),
+  (∀ (x : Point d), f x z = 0) → ∀ (i : Fin d) (x : Point d), diff (some i) f x z = 0
+'QBDMathlib.Ch16.Sourced.Geometry.tangent_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+@mixed_correction : ∀ {d : ℕ} (q : Chart d) (U : Tensor d) (i : Fin d) (x : Point d) {z : ℝ},
+  0 < z →
+    ∑ a, ∑ e, gamma q x z e a (some i) * U a e x z = -1 / z * U none (some i) x z + sgn q i / z * U (some i) none x z
+'QBDMathlib.Ch16.Sourced.Geometry.mixed_correction' depends on axioms: [propext, Classical.choice, Quot.sound]
+@mixed_cancel : ∀ {d : ℕ} (q : Chart d) (M : Components d) (i : Fin d) (x : Point d) {z : ℝ},
+  0 < z → ∑ a, ∑ e, gamma q x z e a (some i) * up q M a e x z = 0
+'QBDMathlib.Ch16.Sourced.Geometry.mixed_cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+@normal_correction : ∀ {d : ℕ} (q : Chart d) (U : Tensor d) (x : Point d) {z : ℝ},
+  0 < z → ∑ a, ∑ e, gamma q x z e a none * U a e x z = -1 / z * U none none x z + ∑ i, -1 / z * U (some i) (some i) x z
+'QBDMathlib.Ch16.Sourced.Geometry.normal_correction' depends on axioms: [propext, Classical.choice, Quot.sound]
+@contracted_eq : ∀ {d : ℕ} (q : Chart d) (U : Tensor d) (x : Point d) {z : ℝ},
+  0 < z →
+    ∀ (b : Idx d),
+      contracted q U x z b =
+        deriv (U none b x) z + ∑ i, diff (some i) (U (some i) b) x z - (↑d + 1) / z * U none b x z -
+          ∑ a, ∑ e, gamma q x z e a b * U a e x z
+'QBDMathlib.Ch16.Sourced.Geometry.contracted_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@component_zero : ∀ {d : ℕ} (q : Chart d) {C : Type u_1} {P : QBDMathlib.Ch16.Sourced.Data d (Point d) C},
+  divergence q (QBDMathlib.Ch16.Sourced.E P) = 0 →
+    ∀ (x : Point d) {z : ℝ}, 0 < z → ∀ (b : Idx d), contracted q (up q (QBDMathlib.Ch16.Sourced.E P)) x z b = 0
+'QBDMathlib.Ch16.Sourced.Geometry.component_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+@mixed_reduce : ∀ {d : ℕ} (q : Chart d) {C : Type u_1} {P : QBDMathlib.Ch16.Sourced.Data d (Point d) C},
+  divergence q (QBDMathlib.Ch16.Sourced.E P) = 0 →
+    QBDMathlib.Ch16.Sourced.Tangential P →
+      ∀ (i : Fin d) (x : Point d) (z : ℝ),
+        0 < z →
+          deriv ((QBDMathlib.Ch16.Sourced.E P).2.1 i x) z - (↑d + 1) / z * (QBDMathlib.Ch16.Sourced.E P).2.1 i x z = 0
+'QBDMathlib.Ch16.Sourced.Geometry.mixed_reduce' depends on axioms: [propext, Classical.choice, Quot.sound]
+@normal_reduce : ∀ {d : ℕ} (q : Chart d) {C : Type u_1} {P : QBDMathlib.Ch16.Sourced.Data d (Point d) C},
+  divergence q (QBDMathlib.Ch16.Sourced.E P) = 0 →
+    QBDMathlib.Ch16.Sourced.Tangential P →
+      QBDMathlib.Ch16.Sourced.Mixed P →
+        ∀ (x : Point d) (z : ℝ),
+          0 < z → deriv ((QBDMathlib.Ch16.Sourced.E P).2.2 x) z - ↑d / z * (QBDMathlib.Ch16.Sourced.E P).2.2 x z = 0
+'QBDMathlib.Ch16.Sourced.Geometry.normal_reduce' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Falloff : {d : ℕ} → {C : Type u_1} → QBDMathlib.Ch16.Sourced.Data d (Point d) C → Prop
+'QBDMathlib.Ch16.Sourced.Geometry.Falloff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@mixed_data : ∀ {d : ℕ} (q : Chart d) {C : Type u_1} {P : QBDMathlib.Ch16.Sourced.Data d (Point d) C},
+  Regular (up q (QBDMathlib.Ch16.Sourced.E P)) → Falloff P → QBDMathlib.Ch16.Sourced.MixedData P (divergence q)
+'QBDMathlib.Ch16.Sourced.Geometry.mixed_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+@normal_data : ∀ {d : ℕ} (q : Chart d) {C : Type u_1} {P : QBDMathlib.Ch16.Sourced.Data d (Point d) C},
+  Regular (up q (QBDMathlib.Ch16.Sourced.E P)) → Falloff P → QBDMathlib.Ch16.Sourced.NormalData P (divergence q)
+'QBDMathlib.Ch16.Sourced.Geometry.normal_data' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,13 @@
+lake --no-cache build QBDMathlib.Ch17.RelayEntropyDefs QBDMathlib.Ch17.L17_9_3_FineEntropy QBDMathlib.Ch17.L17_9_4_History QBDMathlib.Ch17.L17_9_5_Ancillary QBDMathlib.Ch17.RelayEntropyProduct QBDMathlib.Ch17.L17_9_6_Matter QBDMathlib.Ch17.T17_9_2_FirstTickEntropyBalance QBDMathlib.Ch17.RelayEntropyRegional
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+✖ [6948/6951] Building QBDMathlib.Ch17.RelayEntropyRegional (18s)
+trace: .> LEAN_PATH=D:\lean\packages\v4.36.0\Cli\.lake\build\lib\lean;D:\lean\packages\v4.36.0\batteries\.lake\build\lib\lean;D:\lean\packages\v4.36.0\Qq\.lake\build\lib\lean;D:\lean\packages\v4.36.0\aesop\.lake\build\lib\lean;D:\lean\packages\v4.36.0\proofwidgets\.lake\build\lib\lean;D:\lean\packages\v4.36.0\importGraph\.lake\build\lib\lean;D:\lean\packages\v4.36.0\LeanSearchClient\.lake\build\lib\lean;D:\lean\packages\v4.36.0\plausible\.lake\build\lib\lean;D:\lean\packages\v4.36.0\mathlib\.lake\build\lib\lean;C:\braid-dynamics\qbd-portal\code\lean\.lake\build\lib\lean;C:\braid-dynamics\qbd-portal\code\lean-mathlib\.lake\build\lib\lean d:\lean\elan\toolchains\leanprover--lean4---v4.36.0\bin\lean.exe C:\braid-dynamics\qbd-portal\code\lean-mathlib\QBDMathlib\Ch17\RelayEntropyRegional.lean -o C:\braid-dynamics\qbd-portal\code\lean-mathlib\.lake\build\lib\lean\QBDMathlib\Ch17\RelayEntropyRegional.olean -i C:\braid-dynamics\qbd-portal\code\lean-mathlib\.lake\build\lib\lean\QBDMathlib\Ch17\RelayEntropyRegional.ilean -c C:\braid-dynamics\qbd-portal\code\lean-mathlib\.lake\build\ir\QBDMathlib\Ch17\RelayEntropyRegional.c --setup C:\braid-dynamics\qbd-portal\code\lean-mathlib\.lake\build\ir\QBDMathlib\Ch17\RelayEntropyRegional.setup.json --json
+error: QBDMathlib/Ch17/RelayEntropyRegional.lean:44:81: unsolved goals
+b c : Bool
+X : Op Payload
+⊢ ∑ y, ∑ x, ∑ k, X ((parts b c).symm (k, x, y)) ((parts b c).symm (k, x, y)) =
+    ∑ i, X ((parts b c).symm i) ((parts b c).symm i)
+Some required targets logged failures:
+- QBDMathlib.Ch17.RelayEntropyRegional
+error: build failed
+exit 1

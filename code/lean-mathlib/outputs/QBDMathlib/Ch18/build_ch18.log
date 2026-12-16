@@ -1,0 +1,7 @@
+﻿Command: D:\lean\elan\bin\lake.exe build QBDMathlib.Ch18
+Cwd: code/lean-mathlib
+Target: QBDMathlib.Ch18
+ExitStatus: 0
+Note: Cached Lake build after Ch17 -> Ch18 migration
+---
+Build completed successfully (7814 jobs).

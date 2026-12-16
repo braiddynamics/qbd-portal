@@ -1,0 +1,8 @@
+python ../../research/holographic-dynamics/04-evidence/stage-1/16.8/FourRegions.py
+Python 3.13.1
+XY phase erased, all reference entries match, negative partial transpose in E,C, reject rank 48
+XY off-image replacement verified
+ZW phase erased, all reference entries match, negative partial transpose in E,C, reject rank 0
+YZ phase erased, all reference entries match, negative partial transpose in E,C, reject rank 0
+WX phase erased, all reference entries match, negative partial transpose in E,C, reject rank 0
+exit 0

@@ -1,0 +1,6 @@
+@tangential_contractions : ∀ {d : ℕ} {X : Type u_1} {C : Type u_2} [inst : MeasurableSpace X] {P : Data d X C}
+  (q : Comparison P) (r : Transform P),
+  FirstLaw P →
+    ∀ (u : Frame d) (τ : ℝ),
+      P.admitted u τ → ∀ (p : Event X), P.time u p.1 = τ → QBDMathlib.Ch16.boostQuadratic ((E P).1 p) u = 0
+'QBDMathlib.Ch16.Sourced.tangential_contractions' depends on axioms: [propext, Classical.choice, Quot.sound]

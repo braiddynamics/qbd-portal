@@ -1,0 +1,51 @@
+lake --no-cache env lean ../../research/holographic-dynamics/04-evidence/stage-1/17.8-strengthening/Audit.lean
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+QBDMathlib.Ch17.Decoded.decodedErrorBound {H K L : Type} [Fintype H] [Fintype K] [Fintype L] [DecidableEq H]
+  [DecidableEq K] [DecidableEq L] {D : Op H →ₗ[ℂ] Op K} {X Y : Op H} {A : Type} [CStarAlgebra A] {V : Matrix H L ℂ}
+  {out : A →⋆ₐ[ℂ] Op K} {rep : A →⋆ₐ[ℂ] Op L} {pull : A →ₗ[ℂ] Op H} (d : PTP D) (r : Block D V out rep pull)
+  (x : State X) (y : State Y) : tn (D X - D Y) ≤ min 2 (leak (V * Vᴴ) X + delta D (V * Vᴴ) X Y)
+QBDMathlib.Ch17.Decoded.traceAdjoint {H K : Type} [Fintype K] [DecidableEq H] [DecidableEq K] (D : Op H →ₗ[ℂ] Op K) :
+  Op K →ₗ[ℂ] Op H
+'QBDMathlib.Ch17.Decoded.traceAdjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Decoded.trace_duality {H K : Type} [Fintype H] [Fintype K] [DecidableEq H] [DecidableEq K]
+  (D : Op H →ₗ[ℂ] Op K) (B : Op K) (X : Op H) : ((traceAdjoint D) B * X).trace = (B * D X).trace
+'QBDMathlib.Ch17.Decoded.trace_duality' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Decoded.adjoint_one {H K : Type} [Fintype H] [Fintype K] [DecidableEq H] [DecidableEq K]
+  {D : Op H →ₗ[ℂ] Op K} (d : PTP D) : (traceAdjoint D) 1 = 1
+'QBDMathlib.Ch17.Decoded.adjoint_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Decoded.positive_pairing {H : Type} [Fintype H] {B C : Op H} (b : PosSemidef B) (c : PosSemidef C) :
+  0 ≤ (B * C).trace
+'QBDMathlib.Ch17.Decoded.positive_pairing' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Decoded.adjoint_positive {H K : Type} [Fintype H] [Fintype K] [DecidableEq H] [DecidableEq K]
+  {D : Op H →ₗ[ℂ] Op K} (d : PTP D) {B : Op K} (b : PosSemidef B) : PosSemidef ((traceAdjoint D) B)
+'QBDMathlib.Ch17.Decoded.adjoint_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Decoded.unitary_spectral_sum {K : Type} [Fintype K] [DecidableEq K] {U : Op K}
+  (u : U ∈ unitary (Op K)) :
+  ∃ s E, (∀ z ∈ s, z ∈ unitary ℂ) ∧ (∀ z ∈ s, PosSemidef (E z)) ∧ ∑ z ∈ s, E z = 1 ∧ ∑ z ∈ s, z • E z = U
+'QBDMathlib.Ch17.Decoded.unitary_spectral_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Decoded.phase_adjoint {H ι : Type} (s : Finset ι) (F : ι → Op H) (w : ι → ℂ)
+  (pos : ∀ i ∈ s, PosSemidef (F i)) : (∑ i ∈ s, w i • F i)ᴴ = ∑ i ∈ s, star (w i) • F i
+'QBDMathlib.Ch17.Decoded.phase_adjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Decoded.phase_contraction {H : Type} [Fintype H] [DecidableEq H] {ι : Type} (s : Finset ι)
+  (F : ι → Op H) (w : ι → ℂ) (pos : ∀ i ∈ s, PosSemidef (F i)) (total : ∑ i ∈ s, F i = 1)
+  (phase : ∀ i ∈ s, w i ∈ unitary ℂ) (T : Op H) (ht : ∑ i ∈ s, w i • F i = T) : (1 - Tᴴ * T).PosSemidef
+'QBDMathlib.Ch17.Decoded.phase_contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Decoded.adjoint_contraction {H K : Type} [Fintype H] [Fintype K] [DecidableEq H] [DecidableEq K]
+  {D : Op H →ₗ[ℂ] Op K} (d : PTP D) {U : Op K} (u : U ∈ unitary (Op K)) :
+  (1 - ((traceAdjoint D) U)ᴴ * (traceAdjoint D) U).PosSemidef ∧
+    PosSemidef (1 - (traceAdjoint D) U * ((traceAdjoint D) U)ᴴ)
+'QBDMathlib.Ch17.Decoded.adjoint_contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Decoded.block_of_forward {H K L : Type} [Fintype H] [Fintype K] [Fintype L] [DecidableEq H]
+  [DecidableEq K] [DecidableEq L] {D : Op H →ₗ[ℂ] Op K} {A : Type} [CStarAlgebra A] {V : Matrix H L ℂ}
+  {out : A →⋆ₐ[ℂ] Op K} {rep : A →⋆ₐ[ℂ] Op L} (d : PTP D) (iso : Vᴴ * V = 1)
+  (exactOn : ∀ (a : A) (Z : Op L), (out a * D (V * Z * Vᴴ)).trace = (rep a * Z).trace)
+  (blocks : ∀ (X : Op H), ∃ a, D X = out a) : Block D V out rep (traceAdjoint D ∘ₗ (↑out).toLinearMap)
+'QBDMathlib.Ch17.Decoded.block_of_forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Decoded.decodedErrorBoundForward {H K L : Type} [Fintype H] [Fintype K] [Fintype L] [DecidableEq H]
+  [DecidableEq K] [DecidableEq L] {D : Op H →ₗ[ℂ] Op K} {A : Type} [CStarAlgebra A] {V : Matrix H L ℂ}
+  {out : A →⋆ₐ[ℂ] Op K} {rep : A →⋆ₐ[ℂ] Op L} {X Y : Op H} (d : PTP D) (iso : Vᴴ * V = 1)
+  (exactOn : ∀ (a : A) (Z : Op L), (out a * D (V * Z * Vᴴ)).trace = (rep a * Z).trace)
+  (blocks : ∀ (Z : Op H), ∃ a, D Z = out a) (x : State X) (y : State Y) :
+  tn (D X - D Y) ≤ min 2 (leak (V * Vᴴ) X + delta D (V * Vᴴ) X Y)
+'QBDMathlib.Ch17.Decoded.decodedErrorBoundForward' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0

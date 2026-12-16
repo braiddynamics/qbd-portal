@@ -1,0 +1,165 @@
+@@SourcedTransformBalls
+Space : ℕ → Type
+'QBDMathlib.Ch16.Sourced.Balls.Space' depends on axioms: [propext, Classical.choice, Quot.sound]
+Half : ℕ → Type
+'QBDMathlib.Ch16.Sourced.Balls.Half' depends on axioms: [propext, Classical.choice, Quot.sound]
+@square : {n : ℕ} → Space n → Half n → ℝ
+'QBDMathlib.Ch16.Sourced.Balls.square' depends on axioms: [propext, Classical.choice, Quot.sound]
+@square_pos : ∀ {n : ℕ} (c : Space n) (p : Half n), 0 < square c p
+'QBDMathlib.Ch16.Sourced.Balls.square_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+@square_continuous : ∀ {n : ℕ} (c : Space n), Continuous (square c)
+'QBDMathlib.Ch16.Sourced.Balls.square_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ramp : {n : ℕ} → Space n → ℝ → Half n → ℝ
+'QBDMathlib.Ch16.Sourced.Balls.ramp' depends on axioms: [propext, Classical.choice, Quot.sound]
+@weighted : {n : ℕ} → MeasureTheory.Measure (Half n) → (Half n → ℝ) → Space n → ℝ → ℝ
+'QBDMathlib.Ch16.Sourced.Balls.weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+@disk : {n : ℕ} → Space n → ℝ → Set (Half n)
+'QBDMathlib.Ch16.Sourced.Balls.disk' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ramp_integrable : ∀ {n : ℕ} {μ : MeasureTheory.Measure (Half n)} {f : Half n → ℝ},
+  MeasureTheory.Integrable f μ → ∀ (c : Space n) (t : ℝ), MeasureTheory.Integrable (fun p => ramp c t p * f p) μ
+'QBDMathlib.Ch16.Sourced.Balls.ramp_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+@unweighted : ∀ {n : ℕ} {μ : MeasureTheory.Measure (Half n)} {f : Half n → ℝ},
+  MeasureTheory.Integrable f μ →
+    ∀ (c : Space n), (∀ t > 0, weighted μ f c t = 0) → ∀ (t : ℝ), ∫ (p : Half n) in disk c t, f p ∂μ = 0
+'QBDMathlib.Ch16.Sourced.Balls.unweighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+@@SourcedTransformGaussian
+@part : {n : ℕ} → MeasureTheory.Measure (Half n) → (Half n → ℝ) → MeasureTheory.Measure (Half n)
+'QBDMathlib.Ch16.Sourced.Balls.part' depends on axioms: [propext, Classical.choice, Quot.sound]
+@part_finite : ∀ {n : ℕ} {μ : MeasureTheory.Measure (Half n)} {f : Half n → ℝ},
+  MeasureTheory.Integrable f μ → MeasureTheory.IsFiniteMeasure (part μ f)
+'QBDMathlib.Ch16.Sourced.Balls.part_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+@distance_law : ∀ {n : ℕ} {μ : MeasureTheory.Measure (Half n)} {f : Half n → ℝ},
+  MeasureTheory.Integrable f μ →
+    ∀ (c : Space n),
+      (∀ t > 0, weighted μ f c t = 0) →
+        MeasureTheory.Measure.map (square c) (part μ f) = MeasureTheory.Measure.map (square c) (part μ (-f))
+'QBDMathlib.Ch16.Sourced.Balls.distance_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+@gaussian_eq : ∀ {n : ℕ} {ν ν' : MeasureTheory.Measure (Half n)} (c : Space n) (s : ℝ),
+  MeasureTheory.Measure.map (square c) ν = MeasureTheory.Measure.map (square c) ν' →
+    ∫ (p : Half n), Real.exp (-s * square c p) ∂ν = ∫ (p : Half n), Real.exp (-s * square c p) ∂ν'
+'QBDMathlib.Ch16.Sourced.Balls.gaussian_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@exp_bound : ∀ {n : ℕ} (c : Space n) {s : ℝ}, 0 ≤ s → ∀ (p : Half n), ‖Real.exp (-s * square c p)‖ ≤ 1
+'QBDMathlib.Ch16.Sourced.Balls.exp_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@gaussian_zero : ∀ {n : ℕ} {μ : MeasureTheory.Measure (Half n)} {f : Half n → ℝ},
+  MeasureTheory.Integrable f μ →
+    ∀ (c : Space n),
+      (∀ t > 0, weighted μ f c t = 0) → ∀ {s : ℝ}, 0 ≤ s → ∫ (p : Half n), Real.exp (-s * square c p) * f p ∂μ = 0
+'QBDMathlib.Ch16.Sourced.Balls.gaussian_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+@@SourcedTransformSeparation
+@kernel : {n : ℕ} → Space n → (s : ℝ) → 0 ≤ s → BoundedContinuousFunction (Half n) ℝ
+'QBDMathlib.Ch16.Sourced.Balls.kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+@kernel_apply : ∀ {n : ℕ} (c : Space n) (s : ℝ) (hs : 0 ≤ s) (p : Half n),
+  (kernel c s hs) p = Real.exp (-s * square c p)
+'QBDMathlib.Ch16.Sourced.Balls.kernel_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+@kernel_zero : ∀ {n : ℕ} (c : Space n), kernel c 0 ⋯ = 1
+'QBDMathlib.Ch16.Sourced.Balls.kernel_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+generators : (n : ℕ) → Set (BoundedContinuousFunction (Half n) ℝ)
+'QBDMathlib.Ch16.Sourced.Balls.generators' depends on axioms: [propext, Classical.choice, Quot.sound]
+tests : (n : ℕ) → Submodule ℝ (BoundedContinuousFunction (Half n) ℝ)
+'QBDMathlib.Ch16.Sourced.Balls.tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+@kernel_mem : ∀ {n : ℕ} (c : Space n) (s : ℝ) (hs : 0 ≤ s), kernel c s hs ∈ tests n
+'QBDMathlib.Ch16.Sourced.Balls.kernel_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+@kernel_product : ∀ {n : ℕ} (a b : Space n) (s t : ℝ) (hs : 0 ≤ s) (ht : 0 ≤ t), kernel a s hs * kernel b t ht ∈ tests n
+'QBDMathlib.Ch16.Sourced.Balls.kernel_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+gaussianAlgebra : (n : ℕ) → StarSubalgebra ℝ (BoundedContinuousFunction (Half n) ℝ)
+'QBDMathlib.Ch16.Sourced.Balls.gaussianAlgebra' depends on axioms: [propext, Classical.choice, Quot.sound]
+@square_separates : ∀ {n : ℕ} {p q : Half n}, (∀ (c : Space n), square c p = square c q) → p = q
+'QBDMathlib.Ch16.Sourced.Balls.square_separates' depends on axioms: [propext, Classical.choice, Quot.sound]
+gaussian_separates : ∀ (n : ℕ),
+  (StarSubalgebra.map (BoundedContinuousFunction.toContinuousMapStarₐ ℝ) (gaussianAlgebra n)).SeparatesPoints
+'QBDMathlib.Ch16.Sourced.Balls.gaussian_separates' depends on axioms: [propext, Classical.choice, Quot.sound]
+@measures_equal : ∀ {n : ℕ} {ν ν' : MeasureTheory.Measure (Half n)} [MeasureTheory.IsFiniteMeasure ν]
+  [MeasureTheory.IsFiniteMeasure ν'],
+  (∀ (c : Space n), MeasureTheory.Measure.map (square c) ν = MeasureTheory.Measure.map (square c) ν') → ν = ν'
+'QBDMathlib.Ch16.Sourced.Balls.measures_equal' depends on axioms: [propext, Classical.choice, Quot.sound]
+@@SourcedTransformDensity
+dxz : (n : ℕ) → MeasureTheory.Measure (Half n)
+'QBDMathlib.Ch16.Sourced.Balls.dxz' depends on axioms: [propext, Classical.choice, Quot.sound]
+open_chart : ∀ (n : ℕ), Topology.IsOpenEmbedding (Prod.map id Subtype.val)
+'QBDMathlib.Ch16.Sourced.Balls.open_chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+dxz_positive : ∀ (n : ℕ), (dxz n).IsOpenPosMeasure
+'QBDMathlib.Ch16.Sourced.Balls.dxz_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+dxz_compact : ∀ (n : ℕ), MeasureTheory.IsFiniteMeasureOnCompacts (dxz n)
+'QBDMathlib.Ch16.Sourced.Balls.dxz_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ae_zero : ∀ {n : ℕ} {μ : MeasureTheory.Measure (Half n)} {f : Half n → ℝ},
+  MeasureTheory.Integrable f μ → (∀ (c : Space n) (t : ℝ), 0 < t → weighted μ f c t = 0) → f =ᵐ[μ] 0
+'QBDMathlib.Ch16.Sourced.Balls.ae_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+@recover : ∀ {n : ℕ} {μ : MeasureTheory.Measure (Half n)} {f : Half n → ℝ} [μ.IsOpenPosMeasure],
+  Continuous f → MeasureTheory.Integrable f μ → (∀ (c : Space n) (t : ℝ), 0 < t → weighted μ f c t = 0) → f = 0
+'QBDMathlib.Ch16.Sourced.Balls.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+@injective : ∀ {n : ℕ} {f g : Half n → ℝ},
+  Continuous f →
+    MeasureTheory.Integrable f (dxz n) →
+      Continuous g →
+        MeasureTheory.Integrable g (dxz n) →
+          (∀ (c : Space n) (t : ℝ), 0 < t → weighted (dxz n) f c t = weighted (dxz n) g c t) → f = g
+'QBDMathlib.Ch16.Sourced.Balls.injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+@@SourcedTransformSlice
+Centers : ℕ → Type
+'QBDMathlib.Ch16.Sourced.Balls.Centers' depends on axioms: [propext, Classical.choice, Quot.sound]
+Domain : ℕ → Type
+'QBDMathlib.Ch16.Sourced.Balls.Domain' depends on axioms: [propext, Classical.choice, Quot.sound]
+@radialWeight : {n : ℕ} → Half n → ℝ
+'QBDMathlib.Ch16.Sourced.Balls.radialWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+@tested : {d : ℕ} →
+  {X : Type u_1} →
+    [inst : MeasurableSpace X] →
+      QBDMathlib.Ch16.Sourced.Data d X (Centers d) →
+        QBDMathlib.Ch16.Sourced.Frame d → (Domain d → QBDMathlib.Ch16.Sourced.Event X) → Domain d → ℝ
+'QBDMathlib.Ch16.Sourced.Balls.tested' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Slices : {d : ℕ} →
+  {X : Type u_1} → [inst : MeasurableSpace X] → QBDMathlib.Ch16.Sourced.Data d X (Centers d) → Type u_1
+'QBDMathlib.Ch16.Sourced.Balls.Slices' depends on axioms: [propext, Classical.choice, Quot.sound]
+@residual_integrable : ∀ {d : ℕ} {X : Type u_1} [inst : MeasurableSpace X]
+  {P : QBDMathlib.Ch16.Sourced.Data d X (Centers d)} (q : QBDMathlib.Ch16.Sourced.Comparison P)
+  {b : QBDMathlib.Ch16.Sourced.Ball d (Centers d)},
+  QBDMathlib.Ch16.Sourced.Test P b →
+    MeasureTheory.Integrable (QBDMathlib.Ch16.Sourced.density P (QBDMathlib.Ch16.Sourced.E P) b) (P.μ b)
+'QBDMathlib.Ch16.Sourced.Balls.residual_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+@flux_formula : ∀ {d : ℕ} {X : Type u_1} [inst : MeasurableSpace X] {P : QBDMathlib.Ch16.Sourced.Data d X (Centers d)}
+  (s : Slices P) (q : QBDMathlib.Ch16.Sourced.Comparison P) {b : QBDMathlib.Ch16.Sourced.Ball d (Centers d)},
+  QBDMathlib.Ch16.Sourced.Test P b →
+    QBDMathlib.Ch16.Sourced.B P (QBDMathlib.Ch16.Sourced.E P) b =
+      s.scale b * weighted (dxz (d - 1)) (tested P b.1 (s.chart b.1 b.2.1)) b.2.2.1 (↑b.2.2.2 ^ 2)
+'QBDMathlib.Ch16.Sourced.Balls.flux_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+@contractions_of_balls : ∀ {d : ℕ} {X : Type u_1} [inst : MeasurableSpace X]
+  {P : QBDMathlib.Ch16.Sourced.Data d X (Centers d)} (s : Slices P) {u : QBDMathlib.Ch16.Sourced.Frame d} {τ : ℝ},
+  P.admitted u τ →
+    (∀ (c : Space (d - 1)) (t : ℝ), 0 < t → weighted (dxz (d - 1)) (tested P u (s.chart u τ)) c t = 0) →
+      ∀ (e : QBDMathlib.Ch16.Sourced.Event X),
+        P.time u e.1 = τ → QBDMathlib.Ch16.boostQuadratic ((QBDMathlib.Ch16.Sourced.E P).1 e) u = 0
+'QBDMathlib.Ch16.Sourced.Balls.contractions_of_balls' depends on axioms: [propext, Classical.choice, Quot.sound]
+@tested_zero : ∀ {d : ℕ} {X : Type u_1} [inst : MeasurableSpace X] {P : QBDMathlib.Ch16.Sourced.Data d X (Centers d)}
+  (s : Slices P) (q : QBDMathlib.Ch16.Sourced.Comparison P),
+  QBDMathlib.Ch16.Sourced.FirstLaw P →
+    ∀ (u : QBDMathlib.Ch16.Sourced.Frame d) (τ : ℝ),
+      P.admitted u τ →
+        ∀ (e : QBDMathlib.Ch16.Sourced.Event X),
+          P.time u e.1 = τ → QBDMathlib.Ch16.boostQuadratic ((QBDMathlib.Ch16.Sourced.E P).1 e) u = 0
+'QBDMathlib.Ch16.Sourced.Balls.tested_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+@@SourcedTransform
+@Shells : {d : ℕ} →
+  {X : Type u_1} → [inst : MeasurableSpace X] → {P : QBDMathlib.Ch16.Sourced.Data d X (Centers d)} → Slices P → Type
+'QBDMathlib.Ch16.Sourced.Balls.Shells' depends on axioms: [propext, Classical.choice, Quot.sound]
+@shell_injective : ∀ {d : ℕ} {X : Type u_1} [inst : MeasurableSpace X]
+  {P : QBDMathlib.Ch16.Sourced.Data d X (Centers d)} {s : Slices P} (a : Shells s) (u : QBDMathlib.Ch16.Sourced.Frame d)
+  (τ : ℝ),
+  P.admitted u τ →
+    (∀ (c : Centers d) (R : ℝ), 0 < R → a.shell u τ c R = 0) →
+      ∀ (e : QBDMathlib.Ch16.Sourced.Event X),
+        P.time u e.1 = τ → QBDMathlib.Ch16.boostQuadratic ((QBDMathlib.Ch16.Sourced.E P).1 e) u = 0
+'QBDMathlib.Ch16.Sourced.Balls.shell_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+@toTransform : {d : ℕ} →
+  {X : Type u_1} →
+    [inst : MeasurableSpace X] →
+      {P : QBDMathlib.Ch16.Sourced.Data d X (Centers d)} →
+        QBDMathlib.Ch16.Sourced.Comparison P → (s : Slices P) → Shells s → QBDMathlib.Ch16.Sourced.Transform P
+'QBDMathlib.Ch16.Sourced.Balls.toTransform' depends on axioms: [propext, Classical.choice, Quot.sound]
+@integrable_first_law : ∀ {d : ℕ} {X : Type u_1} [inst : MeasurableSpace X]
+  {P : QBDMathlib.Ch16.Sourced.Data d X (Centers d)} (q : QBDMathlib.Ch16.Sourced.Comparison P) (s : Slices P)
+  (f : QBDMathlib.Ch16.Sourced.Coverage P) {D : QBDMathlib.Ch16.Sourced.Divergence d X},
+  QBDMathlib.Ch16.Sourced.Conservation P D →
+    QBDMathlib.Ch16.Sourced.MixedData P D →
+      QBDMathlib.Ch16.Sourced.NormalData P D → (QBDMathlib.Ch16.Sourced.FirstLaw P ↔ QBDMathlib.Ch16.Sourced.Vanishes P)
+'QBDMathlib.Ch16.Sourced.Balls.integrable_first_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0

@@ -1,0 +1,49 @@
+@Sources : {d : ℕ} → {C : Type u_1} → Chart d → QBDMathlib.Ch16.Sourced.Data d (Point d) C → Type
+'QBDMathlib.Ch16.Sourced.Geometry.Sources' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Directions : {d : ℕ} → {C : Type u_1} → Chart d → QBDMathlib.Ch16.Sourced.Data d (Point d) C → Prop
+'QBDMathlib.Ch16.Sourced.Geometry.Directions' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Sources.residual : {d : ℕ} →
+  {C : Type u_1} → {P : QBDMathlib.Ch16.Sourced.Data d (Point d) C} → {q : Chart d} → Sources q P → Tensor d
+'QBDMathlib.Ch16.Sourced.Geometry.Sources.residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+@packed_residual : ∀ {d : ℕ} {C : Type u_1} {P : QBDMathlib.Ch16.Sourced.Data d (Point d) C} {q : Chart d}
+  (s : Sources q P), QBDMathlib.Ch16.Sourced.E P = pack q s.residual
+'QBDMathlib.Ch16.Sourced.Geometry.packed_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+@residual_symmetry : ∀ {d : ℕ} {C : Type u_1} {P : QBDMathlib.Ch16.Sourced.Data d (Point d) C} {q : Chart d}
+  (s : Sources q P), QBDMathlib.Ch16.Sourced.Geometry.Symmetric s.residual
+'QBDMathlib.Ch16.Sourced.Geometry.residual_symmetry' depends on axioms: [propext, Classical.choice, Quot.sound]
+@chart_coverage : ∀ {d : ℕ} {C : Type u_1} {P : QBDMathlib.Ch16.Sourced.Data d (Point d) C} {q : Chart d}
+  (s : Sources q P), Directions q P → Nonempty (QBDMathlib.Ch16.Sourced.Coverage P)
+'QBDMathlib.Ch16.Sourced.Geometry.chart_coverage' depends on axioms: [propext, Classical.choice, Quot.sound]
+@chart_conservation : ∀ {d : ℕ} {C : Type u_1} {P : QBDMathlib.Ch16.Sourced.Data d (Point d) C} {q : Chart d}
+  (s : Sources q P), QBDMathlib.Ch16.Sourced.Conservation P (divergence q)
+'QBDMathlib.Ch16.Sourced.Geometry.chart_conservation' depends on axioms: [propext, Classical.choice, Quot.sound]
+@residual_regular : ∀ {d : ℕ} {C : Type u_1} {P : QBDMathlib.Ch16.Sourced.Data d (Point d) C} {q : Chart d}
+  (s : Sources q P), Regular (up q (QBDMathlib.Ch16.Sourced.E P))
+'QBDMathlib.Ch16.Sourced.Geometry.residual_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+@chart_forward : ∀ {d : ℕ} {C : Type u_1} {P : QBDMathlib.Ch16.Sourced.Data d (Point d) C} {q : Chart d}
+  (s : Sources q P) (m : Dictionaries P),
+  Matched P →
+    ∀ (r : QBDMathlib.Ch16.Sourced.Transform P),
+      Directions q P → Falloff P → QBDMathlib.Ch16.Sourced.FirstLaw P → QBDMathlib.Ch16.Sourced.Vanishes P
+'QBDMathlib.Ch16.Sourced.Geometry.chart_forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+@chart_equivalence : ∀ {d : ℕ} {C : Type u_1} {P : QBDMathlib.Ch16.Sourced.Data d (Point d) C} {q : Chart d}
+  (s : Sources q P) (m : Dictionaries P),
+  Matched P →
+    ∀ (r : QBDMathlib.Ch16.Sourced.Transform P),
+      Directions q P → Falloff P → (QBDMathlib.Ch16.Sourced.FirstLaw P ↔ QBDMathlib.Ch16.Sourced.Vanishes P)
+'QBDMathlib.Ch16.Sourced.Geometry.chart_equivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CovariantZero : {d : ℕ} →
+  {C : Type u_1} → {P : QBDMathlib.Ch16.Sourced.Data d (Point d) C} → {q : Chart d} → Sources q P → Prop
+'QBDMathlib.Ch16.Sourced.Geometry.CovariantZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+@covariant_forward : ∀ {d : ℕ} {C : Type u_1} {P : QBDMathlib.Ch16.Sourced.Data d (Point d) C} {q : Chart d}
+  (s : Sources q P), QBDMathlib.Ch16.Sourced.Vanishes P → CovariantZero s
+'QBDMathlib.Ch16.Sourced.Geometry.covariant_forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+@covariant_reverse : ∀ {d : ℕ} {C : Type u_1} {P : QBDMathlib.Ch16.Sourced.Data d (Point d) C} {q : Chart d}
+  (s : Sources q P) (m : Dictionaries P), Matched P → CovariantZero s → QBDMathlib.Ch16.Sourced.FirstLaw P
+'QBDMathlib.Ch16.Sourced.Geometry.covariant_reverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+@poincare_first_law : ∀ {d : ℕ} {C : Type u_1} {P : QBDMathlib.Ch16.Sourced.Data d (Point d) C} {q : Chart d}
+  (s : Sources q P) (m : Dictionaries P),
+  Matched P →
+    ∀ (r : QBDMathlib.Ch16.Sourced.Transform P),
+      Directions q P → Falloff P → (QBDMathlib.Ch16.Sourced.FirstLaw P ↔ CovariantZero s)
+'QBDMathlib.Ch16.Sourced.Geometry.poincare_first_law' depends on axioms: [propext, Classical.choice, Quot.sound]

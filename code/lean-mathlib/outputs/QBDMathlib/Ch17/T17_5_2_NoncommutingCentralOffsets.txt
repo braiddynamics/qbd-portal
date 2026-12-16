@@ -1,0 +1,37 @@
+QBDMathlib.Ch17.T17_5_2_NoncommutingCentralOffsets
+QBDMathlib.Ch17.Offset.iY : QBDMathlib.Ch16.Cut.Op Bit
+'QBDMathlib.Ch17.Offset.iY' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Offset.coeff (p : ℝ) : ℝ
+'QBDMathlib.Ch17.Offset.coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Offset.bracket (p : Weight) : K p false * K p true - K p true * K p false = ↑(coeff p.val) • iY
+'QBDMathlib.Ch17.Offset.bracket' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Offset.interior (p : Weight) (lo : 0 < p.val) (hi : p.val < 1) :
+  K p false * K p true - K p true * K p false ≠ 0
+'QBDMathlib.Ch17.Offset.interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Offset.third : coeff (1 / 3) = 4 / 9 * Real.log 2 ^ 2
+'QBDMathlib.Ch17.Offset.third' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Offset.endpoint (p : Weight) (b : Bool) (h : tilt p.val b = 0) : K p b = centerTerm p • 1
+'QBDMathlib.Ch17.Offset.endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Offset.noncommutingCentralOffsets (p : Weight) (lo : 0 < p.val) (hi : p.val < 1) :
+  ∃ E,
+    E.conjTranspose * E = 1 ∧
+      (∀ (b : Bool), coordinates p b = (E * basis b).submatrix ⇑(order b) ⇑(Equiv.refl Bit)) ∧
+        (∀ (b : Bool) (F : Type) [inst : Fintype F] [inst_1 : DecidableEq F]
+            (ρ : QBDMathlib.Ch16.Cut.Op (F × QBDMathlib.Ch16.Cut.Logical (model p b))) (s : Bit) (f g : F),
+            let c := model p b;
+            have a := 0;
+            have j := 0;
+            have u := ρ (f, (label p b) s) (g, (label p b) s);
+            (QBDMathlib.Ch16.Cut.liftRef (QBDMathlib.Ch16.Cut.decode c (pointA p b) s) (QBDMathlib.Ch16.Cut.sideA c ρ)
+                  (f, a) (g, a),
+                QBDMathlib.Ch16.Cut.liftRef (QBDMathlib.Ch16.Cut.decode (QBDMathlib.Ch16.Cut.exchange c) (pointB p b) s)
+                  (QBDMathlib.Ch16.Cut.sideB c ρ) (f, j) (g, j)) =
+              (u, u)) ∧
+          (∀ (b : Bool), K p b ∈ algebra b ∩ QBDMathlib.Ch16.Cut.commutant (algebra b)) ∧
+            (∀ (b : Bool),
+                basis b * Matrix.submatrix (QBDMathlib.Ch16.Cut.offset (model p b)) ⇑(label p b) ⇑(label p b) *
+                    Matrix.conjTranspose (basis b) =
+                  K p b) ∧
+              K p false * K p true - K p true * K p false = ↑(coeff p.val) • iY ∧
+                K p false * K p true - K p true * K p false ≠ 0
+'QBDMathlib.Ch17.Offset.noncommutingCentralOffsets' depends on axioms: [propext, Classical.choice, Quot.sound]

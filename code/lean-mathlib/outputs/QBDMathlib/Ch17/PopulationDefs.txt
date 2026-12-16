@@ -1,0 +1,19 @@
+QBDMathlib.Ch17.PopulationDefs
+QBDMathlib.Ch17.IsDensity.{u_1} {G : Type u_1} [Fintype G] (ρ : Operator G) : Prop
+'QBDMathlib.Ch17.IsDensity' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.PopulationDetermined.{u_1, u_2} {G : Type u_1} {Y : Type u_2} [Fintype G] [Fintype Y] [DecidableEq G]
+  (P : Table G Y) : Prop
+'QBDMathlib.Ch17.PopulationDetermined' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Shared.{u_1, u_2} {G : Type u_1} {Y : Type u_2} [Fintype Y] (P : Table G Y) (i j : G) (y : Y) : Prop
+'QBDMathlib.Ch17.Shared' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.SingleOverlap.{u_1, u_2} {G : Type u_1} {Y : Type u_2} [Fintype Y] (P : Table G Y) : Prop
+'QBDMathlib.Ch17.SingleOverlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.IsMeasurement.{u_1, u_2} {G : Type u_1} {Y : Type u_2} [Fintype Y] [DecidableEq G] (P : Table G Y)
+  (E : Y → Operator G) : Prop
+'QBDMathlib.Ch17.IsMeasurement' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.populationDiagonal.{u_1, u_2} {G : Type u_1} {Y : Type u_2} [Fintype Y] [DecidableEq G] (P : Table G Y)
+  (y : Y) : Operator G
+'QBDMathlib.Ch17.populationDiagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.diagonal_measurement.{u_1, u_2} {G : Type u_1} {Y : Type u_2} [Fintype Y] [DecidableEq G]
+  (P : Table G Y) : IsMeasurement P (populationDiagonal P)
+'QBDMathlib.Ch17.diagonal_measurement' depends on axioms: [propext, Classical.choice, Quot.sound]

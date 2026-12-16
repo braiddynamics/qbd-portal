@@ -1,0 +1,23 @@
+Lean 4.36.0 | lake --no-cache env lean ../../research/holographic-dynamics/04-evidence/stage-1/Wave3.lean
+@grouped_population_total : ∀ {G : Type u_1} {B : Type u_2} [inst : Fintype G] [inst_1 : Fintype B]
+  [inst_2 : DecidableEq G] [inst_3 : DecidableEq B] (P : Table G G) (g : G → B),
+  GroupPrediction P g ↔ GroupOverlap P g ∧ EqualGroupRows P g
+@grouped_matrix_total : ∀ {G : Type u_1} {B : Type u_2} [inst : Fintype G] [inst_1 : Fintype B] [inst_2 : DecidableEq G]
+  [inst_3 : DecidableEq B] (P : Table G G) (g : G → B),
+  GroupPrediction P g ↔ GroupOverlap P g ∧ ∃ Q, Matrix.of P.p * aggregation g = aggregation g * Matrix.of Q.p
+@predictable_pure_rate : ∀ {D : Type u_1} [inst : Fintype D] [inst_1 : DecidableEq D] {H K : Operator D}
+  {S : Set (Operator D)},
+  Matrix.IsHermitian H →
+    Matrix.IsHermitian K → (∀ B ∈ S, Commute K B) → Predicts RayState S (initialMean H K) → ∀ (t : ℝ), evolved H K t = K
+'QBDMathlib.Ch17.grouped_population_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch17.grouped_matrix_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch17.pure_restriction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch17.predictable_central_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch17.predictable_pure_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch17.orbit_rate_conservation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch17.Offset.noncommutingCentralOffsets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch17.Offset.flaggedSpectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch17.Offset.entropyIdentity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch17.Offset.channelCP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBDMathlib.Ch17.Offset.channelTP' depends on axioms: [propext, Classical.choice, Quot.sound]
+ExitStatus: 0

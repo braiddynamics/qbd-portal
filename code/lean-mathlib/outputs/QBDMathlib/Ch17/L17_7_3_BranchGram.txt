@@ -1,0 +1,23 @@
+pad_inj : ∀ (b : Bool), Function.Injective (pad b)
+'QBDMathlib.Ch17.Relay.pad_inj' does not depend on any axioms
+y_inj : ∀ (b c : Bool) {s t : Tag} {d e : DL c} {k l : KL b c} {i j : O !b},
+  yPort b c s d k i = yPort b c t e l j → s = t ∧ d = e ∧ k = l ∧ i = j
+'QBDMathlib.Ch17.Relay.y_inj' depends on axioms: [propext, Quot.sound]
+w_inj : ∀ (b c : Bool) {s t : Tag} {d e : DL !c} {k l : KL b c},
+  wPort b c s d k = wPort b c t e l → s = t ∧ d = e ∧ k = l
+'QBDMathlib.Ch17.Relay.w_inj' depends on axioms: [propext]
+scale_sq : ∀ (n : ℕ), (starRingEnd ℂ) (scale n) * scale n = (↑n)⁻¹
+'QBDMathlib.Ch17.Relay.scale_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@frame : ∀ {A I J T : Type} [inst : Fintype A] [inst_1 : DecidableEq A] [inst_2 : DecidableEq I] [inst_3 : Fintype J]
+  [Nonempty J] [inst_5 : DecidableEq T] (p : T → I → J → A),
+  (∀ (s t : T) (x y : I) (i j : J), p s x i = p t y j → s = t ∧ x = y ∧ i = j) →
+    ∀ (s t : T) (x y : I),
+      ∑ z, star (∑ i, scale (Fintype.card J) * ket z (p s x i)) * ∑ j, scale (Fintype.card J) * ket z (p t y j) =
+        if s = t ∧ x = y then 1 else 0
+'QBDMathlib.Ch17.Relay.frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+left_gram : ∀ (b c : Bool) (s t : Tag) (x y : Fin (num c) × Fin (rankBell b c)),
+  ((left b s c).conjTranspose * left b t c) x y = if s = t ∧ x = y then 1 else 0
+'QBDMathlib.Ch17.Relay.left_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+right_gram : ∀ (b c : Bool) (s t : Tag) (x y : Fin (num !c) × Fin (rankBell b c)),
+  ((right b s c).conjTranspose * right b t c) x y = if s = t ∧ x = y then 1 else 0
+'QBDMathlib.Ch17.Relay.right_gram' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,24 @@
+@Shells : {d : ℕ} →
+  {X : Type u_1} → [inst : MeasurableSpace X] → {P : QBDMathlib.Ch16.Sourced.Data d X (Centers d)} → Slices P → Type
+'QBDMathlib.Ch16.Sourced.Balls.Shells' depends on axioms: [propext, Classical.choice, Quot.sound]
+@shell_injective : ∀ {d : ℕ} {X : Type u_1} [inst : MeasurableSpace X]
+  {P : QBDMathlib.Ch16.Sourced.Data d X (Centers d)} {s : Slices P} (a : Shells s) (u : QBDMathlib.Ch16.Sourced.Frame d)
+  (τ : ℝ),
+  P.admitted u τ →
+    (∀ (c : Centers d) (R : ℝ), 0 < R → a.shell u τ c R = 0) →
+      ∀ (e : QBDMathlib.Ch16.Sourced.Event X),
+        P.time u e.1 = τ → QBDMathlib.Ch16.boostQuadratic ((QBDMathlib.Ch16.Sourced.E P).1 e) u = 0
+'QBDMathlib.Ch16.Sourced.Balls.shell_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+@toTransform : {d : ℕ} →
+  {X : Type u_1} →
+    [inst : MeasurableSpace X] →
+      {P : QBDMathlib.Ch16.Sourced.Data d X (Centers d)} →
+        QBDMathlib.Ch16.Sourced.Comparison P → (s : Slices P) → Shells s → QBDMathlib.Ch16.Sourced.Transform P
+'QBDMathlib.Ch16.Sourced.Balls.toTransform' depends on axioms: [propext, Classical.choice, Quot.sound]
+@integrable_first_law : ∀ {d : ℕ} {X : Type u_1} [inst : MeasurableSpace X]
+  {P : QBDMathlib.Ch16.Sourced.Data d X (Centers d)} (q : QBDMathlib.Ch16.Sourced.Comparison P) (s : Slices P)
+  (f : QBDMathlib.Ch16.Sourced.Coverage P) {D : QBDMathlib.Ch16.Sourced.Divergence d X},
+  QBDMathlib.Ch16.Sourced.Conservation P D →
+    QBDMathlib.Ch16.Sourced.MixedData P D →
+      QBDMathlib.Ch16.Sourced.NormalData P D → (QBDMathlib.Ch16.Sourced.FirstLaw P ↔ QBDMathlib.Ch16.Sourced.Vanishes P)
+'QBDMathlib.Ch16.Sourced.Balls.integrable_first_law' depends on axioms: [propext, Classical.choice, Quot.sound]

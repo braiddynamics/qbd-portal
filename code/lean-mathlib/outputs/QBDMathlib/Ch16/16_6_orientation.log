@@ -1,0 +1,31 @@
+1. Linearized geometric Einstein tensor delta E^geom_{tt}:
+   delta E^geom_{tt} = -10*b*z**3
+   Check b=0 (pure normalizable mode): delta E^geom_{tt} = 0  [PASS]
+
+2. Bulk integral +(1/(8 pi G_N)) int_{Sigma_A} xi^a u^b delta E^geom_{ab} dvol_{Sigma_A}:
+   I_bulk = -5*pi*R**2*R_A**5*b/(48*G_N)
+
+3. Boundary modular energy variation delta <H_A>:
+   delta <H_A> = 3*pi*R**2*R_A**3*a/(32*G_N)
+
+4. Gravitational entropy variation delta Area(gamma_A) / (4 G_N):
+   delta S_grav = pi*R**2*R_A**3*(10*R_A**2*b + 9*a)/(96*G_N)
+
+5. Oriented Wald-Stokes identity check:
+   delta <H_A> - delta S_grav = -5*pi*R**2*R_A**5*b/(48*G_N)
+   I_bulk                     = -5*pi*R**2*R_A**5*b/(48*G_N)
+   Difference (LHS - RHS)     = 0
+   EXACT MATCH: delta <H_A> - delta Area/(4 G_N) = +(1/(8 pi G_N)) int xi^a u^b delta E^geom_{ab} dvol  [PASS]
+
+6. Positive local energy test:
+   delta E^geom_{tt} = -10*b*z**3
+   delta E^geom_{tt} / (b z^3) = -10
+   Setting b = -1 gives delta E^geom_{tt} > 0 everywhere in Sigma_A.
+   Then delta <H_A> - delta S_grav = I_bulk = 5*pi/48 = 0.327249 > 0  [PASS]
+
+7. Vacuum reduction (b = 0, delta E^geom = 0, a != 0):
+   delta <H_A> = 3*pi*R**2*R_A**3*a/(32*G_N)
+   delta S_grav = 3*pi*R**2*R_A**3*a/(32*G_N)
+   delta <H_A> - delta S_grav = 0
+   Vacuum first law holds identically for arbitrary normalizable mode a  [PASS]
+exit 0

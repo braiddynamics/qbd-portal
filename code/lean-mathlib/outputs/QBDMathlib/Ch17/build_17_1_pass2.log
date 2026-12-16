@@ -1,0 +1,4 @@
+lake --no-cache build QBDMathlib.Ch17.BranchCompatibilityDefs QBDMathlib.Ch17.L17_1_3_InputGramBlocks QBDMathlib.Ch17.L17_1_4_SuccessorEffect QBDMathlib.Ch17.L17_1_5_HermitianDetermination QBDMathlib.Ch17.T17_1_2_CompatibleIsometricLift
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Build completed successfully (5513 jobs).
+exit 0

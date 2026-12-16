@@ -1,0 +1,19 @@
+lake --no-cache build QBDMathlib.Ch16.SourcedFirstLawDefs QBDMathlib.Ch16.L16_6_3_NormalPullback QBDMathlib.Ch16.L16_6_4_OrientedChargeIdentity QBDMathlib.Ch16.L16_6_5_CorrectedEntropyDefect QBDMathlib.Ch16.L16_6_6_TangentialContractions QBDMathlib.Ch16.L16_6_7_TangentialResidual QBDMathlib.Ch16.L16_6_8_ResidualConservation QBDMathlib.Ch16.L16_6_9_MixedRadialComponents QBDMathlib.Ch16.L16_6_10_NormalRadialComponent QBDMathlib.Ch16.T16_6_2_SourcedFirstLawEquivalence
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+✔ [7280/7297] Built QBDMathlib.Ch16.L16_6_9_MixedRadialComponents (16s)
+✔ [7282/7297] Built QBDMathlib.Ch16.L16_6_8_ResidualConservation (16s)
+✔ [7284/7297] Built QBDMathlib.Ch16.L16_6_10_NormalRadialComponent (16s)
+✔ [7286/7297] Built QBDMathlib.Ch16.L16_6_3_NormalPullback (16s)
+⚠ [7288/7297] Built QBDMathlib.Ch16.L16_6_4_OrientedChargeIdentity (17s)
+warning: QBDMathlib/Ch16/L16_6_4_OrientedChargeIdentity.lean:33:2: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QBDMathlib/Ch16/L16_6_4_OrientedChargeIdentity.lean:33:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+✔ [7290/7297] Built QBDMathlib.Ch16.L16_6_5_CorrectedEntropyDefect (13s)
+✔ [7292/7297] Built QBDMathlib.Ch16.L16_6_6_TangentialContractions (12s)
+✔ [7294/7297] Built QBDMathlib.Ch16.L16_6_7_TangentialResidual (12s)
+✔ [7296/7297] Built QBDMathlib.Ch16.T16_6_2_SourcedFirstLawEquivalence (12s)
+Build completed successfully (7297 jobs).
+exit 0

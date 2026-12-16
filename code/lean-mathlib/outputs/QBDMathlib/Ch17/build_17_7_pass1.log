@@ -1,0 +1,85 @@
+lake --no-cache build QBDMathlib.Ch17.RelayDefs QBDMathlib.Ch17.L17_7_3_BranchGram QBDMathlib.Ch17.L17_7_4_JointEncoder QBDMathlib.Ch17.L17_7_5_SpareLane QBDMathlib.Ch17.L17_7_6_SerialRecord QBDMathlib.Ch17.L17_7_7_HolderRecovery QBDMathlib.Ch17.L17_7_8_OppositeErasure QBDMathlib.Ch17.L17_7_9_ProtectedBlock QBDMathlib.Ch17.T17_7_2_SectorwiseTransferOfLogicalAccess
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+✔ [6894/6903] Built QBDMathlib.Ch17.L17_7_4_JointEncoder (28s)
+✖ [6896/6903] Building QBDMathlib.Ch17.L17_7_7_HolderRecovery (27s)
+trace: .> LEAN_PATH=D:\lean\packages\v4.36.0\Cli\.lake\build\lib\lean;D:\lean\packages\v4.36.0\batteries\.lake\build\lib\lean;D:\lean\packages\v4.36.0\Qq\.lake\build\lib\lean;D:\lean\packages\v4.36.0\aesop\.lake\build\lib\lean;D:\lean\packages\v4.36.0\proofwidgets\.lake\build\lib\lean;D:\lean\packages\v4.36.0\importGraph\.lake\build\lib\lean;D:\lean\packages\v4.36.0\LeanSearchClient\.lake\build\lib\lean;D:\lean\packages\v4.36.0\plausible\.lake\build\lib\lean;D:\lean\packages\v4.36.0\mathlib\.lake\build\lib\lean;C:\braid-dynamics\qbd-portal\code\lean\.lake\build\lib\lean;C:\braid-dynamics\qbd-portal\code\lean-mathlib\.lake\build\lib\lean d:\lean\elan\toolchains\leanprover--lean4---v4.36.0\bin\lean.exe C:\braid-dynamics\qbd-portal\code\lean-mathlib\QBDMathlib\Ch17\L17_7_7_HolderRecovery.lean -o C:\braid-dynamics\qbd-portal\code\lean-mathlib\.lake\build\lib\lean\QBDMathlib\Ch17\L17_7_7_HolderRecovery.olean -i C:\braid-dynamics\qbd-portal\code\lean-mathlib\.lake\build\lib\lean\QBDMathlib\Ch17\L17_7_7_HolderRecovery.ilean -c C:\braid-dynamics\qbd-portal\code\lean-mathlib\.lake\build\ir\QBDMathlib\Ch17\L17_7_7_HolderRecovery.c --setup C:\braid-dynamics\qbd-portal\code\lean-mathlib\.lake\build\ir\QBDMathlib\Ch17\L17_7_7_HolderRecovery.setup.json --json
+error: QBDMathlib/Ch17/L17_7_7_HolderRecovery.lean:42:2: Tactic `apply` failed: could not unify the conclusion of `@Finset.sum_comm`
+  ∑ x ∈ ?s, ∑ y ∈ ?t, ?f x y = ∑ y ∈ ?t, ∑ x ∈ ?s, ?f x y
+with the goal
+  X ((order b).symm ((0, 0), 0, 0), u) ((order b).symm ((0, 0), 0, 0), v) +
+            X ((order b).symm ((0, 1), 0, 0), u) ((order b).symm ((0, 1), 0, 0), v) +
+          (X ((order b).symm ((1, 0), 0, 0), u) ((order b).symm ((1, 0), 0, 0), v) +
+            X ((order b).symm ((1, 1), 0, 0), u) ((order b).symm ((1, 1), 0, 0), v)) +
+        (X ((order b).symm ((0, 0), 0, 1), u) ((order b).symm ((0, 0), 0, 1), v) +
+            X ((order b).symm ((0, 1), 0, 1), u) ((order b).symm ((0, 1), 0, 1), v) +
+          (X ((order b).symm ((1, 0), 0, 1), u) ((order b).symm ((1, 0), 0, 1), v) +
+            X ((order b).symm ((1, 1), 0, 1), u) ((order b).symm ((1, 1), 0, 1), v))) +
+      (X ((order b).symm ((0, 0), 1, 0), u) ((order b).symm ((0, 0), 1, 0), v) +
+            X ((order b).symm ((0, 1), 1, 0), u) ((order b).symm ((0, 1), 1, 0), v) +
+          (X ((order b).symm ((1, 0), 1, 0), u) ((order b).symm ((1, 0), 1, 0), v) +
+            X ((order b).symm ((1, 1), 1, 0), u) ((order b).symm ((1, 1), 1, 0), v)) +
+        (X ((order b).symm ((0, 0), 1, 1), u) ((order b).symm ((0, 0), 1, 1), v) +
+            X ((order b).symm ((0, 1), 1, 1), u) ((order b).symm ((0, 1), 1, 1), v) +
+          (X ((order b).symm ((1, 0), 1, 1), u) ((order b).symm ((1, 0), 1, 1), v) +
+            X ((order b).symm ((1, 1), 1, 1), u) ((order b).symm ((1, 1), 1, 1), v)))) =
+    X ((order b).symm ((0, 0), 0, 0), u) ((order b).symm ((0, 0), 0, 0), v) +
+            X ((order b).symm ((0, 0), 0, 1), u) ((order b).symm ((0, 0), 0, 1), v) +
+          (X ((order b).symm ((0, 0), 1, 0), u) ((order b).symm ((0, 0), 1, 0), v) +
+            X ((order b).symm ((0, 0), 1, 1), u) ((order b).symm ((0, 0), 1, 1), v)) +
+        (X ((order b).symm ((0, 1), 0, 0), u) ((order b).symm ((0, 1), 0, 0), v) +
+            X ((order b).symm ((0, 1), 0, 1), u) ((order b).symm ((0, 1), 0, 1), v) +
+          (X ((order b).symm ((0, 1), 1, 0), u) ((order b).symm ((0, 1), 1, 0), v) +
+            X ((order b).symm ((0, 1), 1, 1), u) ((order b).symm ((0, 1), 1, 1), v))) +
+      (X ((order b).symm ((1, 0), 0, 0), u) ((order b).symm ((1, 0), 0, 0), v) +
+            X ((order b).symm ((1, 0), 0, 1), u) ((order b).symm ((1, 0), 0, 1), v) +
+          (X ((order b).symm ((1, 0), 1, 0), u) ((order b).symm ((1, 0), 1, 0), v) +
+            X ((order b).symm ((1, 0), 1, 1), u) ((order b).symm ((1, 0), 1, 1), v)) +
+        (X ((order b).symm ((1, 1), 0, 0), u) ((order b).symm ((1, 1), 0, 0), v) +
+            X ((order b).symm ((1, 1), 0, 1), u) ((order b).symm ((1, 1), 0, 1), v) +
+          (X ((order b).symm ((1, 1), 1, 0), u) ((order b).symm ((1, 1), 1, 0), v) +
+            X ((order b).symm ((1, 1), 1, 1), u) ((order b).symm ((1, 1), 1, 1), v))))
+
+Note: The full type of `@Finset.sum_comm` is
+  ∀ {α : Type ?u.33} {β : Type ?u.32} {γ : Type ?u.31} [inst : AddCommMonoid β] {s : Finset γ} {t : Finset α}
+    {f : γ → α → β}, ∑ x ∈ s, ∑ y ∈ t, f x y = ∑ y ∈ t, ∑ x ∈ s, f x y
+
+case false
+b : Bool
+X : Op Payload
+u v : Bit
+⊢ X ((order b).symm ((0, 0), 0, 0), u) ((order b).symm ((0, 0), 0, 0), v) +
+            X ((order b).symm ((0, 1), 0, 0), u) ((order b).symm ((0, 1), 0, 0), v) +
+          (X ((order b).symm ((1, 0), 0, 0), u) ((order b).symm ((1, 0), 0, 0), v) +
+            X ((order b).symm ((1, 1), 0, 0), u) ((order b).symm ((1, 1), 0, 0), v)) +
+        (X ((order b).symm ((0, 0), 0, 1), u) ((order b).symm ((0, 0), 0, 1), v) +
+            X ((order b).symm ((0, 1), 0, 1), u) ((order b).symm ((0, 1), 0, 1), v) +
+          (X ((order b).symm ((1, 0), 0, 1), u) ((order b).symm ((1, 0), 0, 1), v) +
+            X ((order b).symm ((1, 1), 0, 1), u) ((order b).symm ((1, 1), 0, 1), v))) +
+      (X ((order b).symm ((0, 0), 1, 0), u) ((order b).symm ((0, 0), 1, 0), v) +
+            X ((order b).symm ((0, 1), 1, 0), u) ((order b).symm ((0, 1), 1, 0), v) +
+          (X ((order b).symm ((1, 0), 1, 0), u) ((order b).symm ((1, 0), 1, 0), v) +
+            X ((order b).symm ((1, 1), 1, 0), u) ((order b).symm ((1, 1), 1, 0), v)) +
+        (X ((order b).symm ((0, 0), 1, 1), u) ((order b).symm ((0, 0), 1, 1), v) +
+            X ((order b).symm ((0, 1), 1, 1), u) ((order b).symm ((0, 1), 1, 1), v) +
+          (X ((order b).symm ((1, 0), 1, 1), u) ((order b).symm ((1, 0), 1, 1), v) +
+            X ((order b).symm ((1, 1), 1, 1), u) ((order b).symm ((1, 1), 1, 1), v)))) =
+    X ((order b).symm ((0, 0), 0, 0), u) ((order b).symm ((0, 0), 0, 0), v) +
+            X ((order b).symm ((0, 0), 0, 1), u) ((order b).symm ((0, 0), 0, 1), v) +
+          (X ((order b).symm ((0, 0), 1, 0), u) ((order b).symm ((0, 0), 1, 0), v) +
+            X ((order b).symm ((0, 0), 1, 1), u) ((order b).symm ((0, 0), 1, 1), v)) +
+        (X ((order b).symm ((0, 1), 0, 0), u) ((order b).symm ((0, 1), 0, 0), v) +
+            X ((order b).symm ((0, 1), 0, 1), u) ((order b).symm ((0, 1), 0, 1), v) +
+          (X ((order b).symm ((0, 1), 1, 0), u) ((order b).symm ((0, 1), 1, 0), v) +
+            X ((order b).symm ((0, 1), 1, 1), u) ((order b).symm ((0, 1), 1, 1), v))) +
+      (X ((order b).symm ((1, 0), 0, 0), u) ((order b).symm ((1, 0), 0, 0), v) +
+            X ((order b).symm ((1, 0), 0, 1), u) ((order b).symm ((1, 0), 0, 1), v) +
+          (X ((order b).symm ((1, 0), 1, 0), u) ((order b).symm ((1, 0), 1, 0), v) +
+            X ((order b).symm ((1, 0), 1, 1), u) ((order b).symm ((1, 0), 1, 1), v)) +
+        (X ((order b).symm ((1, 1), 0, 0), u) ((order b).symm ((1, 1), 0, 0), v) +
+            X ((order b).symm ((1, 1), 0, 1), u) ((order b).symm ((1, 1), 0, 1), v) +
+          (X ((order b).symm ((1, 1), 1, 0), u) ((order b).symm ((1, 1), 1, 0), v) +
+            X ((order b).symm ((1, 1), 1, 1), u) ((order b).symm ((1, 1), 1, 1), v))))
+Some required targets logged failures:
+- QBDMathlib.Ch17.L17_7_7_HolderRecovery
+error: build failed
+exit 1

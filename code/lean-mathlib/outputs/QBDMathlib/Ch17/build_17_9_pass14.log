@@ -1,0 +1,34 @@
+lake --no-cache build QBDMathlib.Ch17.RelayEntropyDefs QBDMathlib.Ch17.L17_9_3_FineEntropy QBDMathlib.Ch17.L17_9_4_History QBDMathlib.Ch17.L17_9_5_Ancillary QBDMathlib.Ch17.RelayEntropyProduct QBDMathlib.Ch17.L17_9_6_Matter QBDMathlib.Ch17.T17_9_2_FirstTickEntropyBalance QBDMathlib.Ch17.RelayEntropyRegional
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+✔ [6948/6951] Built QBDMathlib.Ch17.RelayEntropyRegional (18s)
+✖ [6950/6951] Building QBDMathlib.Ch17.T17_9_2_FirstTickEntropyBalance (20s)
+trace: .> LEAN_PATH=D:\lean\packages\v4.36.0\Cli\.lake\build\lib\lean;D:\lean\packages\v4.36.0\batteries\.lake\build\lib\lean;D:\lean\packages\v4.36.0\Qq\.lake\build\lib\lean;D:\lean\packages\v4.36.0\aesop\.lake\build\lib\lean;D:\lean\packages\v4.36.0\proofwidgets\.lake\build\lib\lean;D:\lean\packages\v4.36.0\importGraph\.lake\build\lib\lean;D:\lean\packages\v4.36.0\LeanSearchClient\.lake\build\lib\lean;D:\lean\packages\v4.36.0\plausible\.lake\build\lib\lean;D:\lean\packages\v4.36.0\mathlib\.lake\build\lib\lean;C:\braid-dynamics\qbd-portal\code\lean\.lake\build\lib\lean;C:\braid-dynamics\qbd-portal\code\lean-mathlib\.lake\build\lib\lean d:\lean\elan\toolchains\leanprover--lean4---v4.36.0\bin\lean.exe C:\braid-dynamics\qbd-portal\code\lean-mathlib\QBDMathlib\Ch17\T17_9_2_FirstTickEntropyBalance.lean -o C:\braid-dynamics\qbd-portal\code\lean-mathlib\.lake\build\lib\lean\QBDMathlib\Ch17\T17_9_2_FirstTickEntropyBalance.olean -i C:\braid-dynamics\qbd-portal\code\lean-mathlib\.lake\build\lib\lean\QBDMathlib\Ch17\T17_9_2_FirstTickEntropyBalance.ilean -c C:\braid-dynamics\qbd-portal\code\lean-mathlib\.lake\build\ir\QBDMathlib\Ch17\T17_9_2_FirstTickEntropyBalance.c --setup C:\braid-dynamics\qbd-portal\code\lean-mathlib\.lake\build\ir\QBDMathlib\Ch17\T17_9_2_FirstTickEntropyBalance.setup.json --json
+error: QBDMathlib/Ch17/T17_9_2_FirstTickEntropyBalance.lean:18:70: Application type mismatch: The argument
+  initial_block X
+has type
+  ∀ (s : Tag), block (initial X) s = ↑(fine 0 blank s) • X
+but is expected to have type
+  ∀ (s : Tag), block (pin (?m.44, 0, none) X) s = ↑(fine ?m.53 ?m.54 s) • X
+in the application
+  regional_eval r hx.right (pin_psd (?m.44, 0, none) hx.left) (initial_block X)
+error: QBDMathlib/Ch17/T17_9_2_FirstTickEntropyBalance.lean:17:72: unsolved goals
+q : ℝ
+h₀ : 0 ≤ q
+h₁ : q ≤ 1
+loc : Holder
+r : Region
+X : Op Payload
+hx : IsDensity X
+⊢ change h₀ h₁ loc r X = J q - q * bitCost + eta r * q * conditional r X
+error: QBDMathlib/Ch17/T17_9_2_FirstTickEntropyBalance.lean:53:68: unsolved goals
+F : Type
+inst✝ : Fintype F
+A : Op Anchors
+R : Op (F × Bit)
+i j : Payload
+⊢ ∑ c, submatrix (fun i j => A i.2.1 j.2.1 * R (i.1, i.2.2) (j.1, j.2.2)) (Prod.mk c) (Prod.mk c) i j =
+    ∑ i_1, A i.1 j.1 * R (i_1, i.2) (i_1, j.2)
+Some required targets logged failures:
+- QBDMathlib.Ch17.T17_9_2_FirstTickEntropyBalance
+error: build failed
+exit 1

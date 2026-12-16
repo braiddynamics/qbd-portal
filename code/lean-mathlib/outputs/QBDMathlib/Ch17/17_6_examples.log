@@ -1,0 +1,6 @@
+python -B C:\braid-dynamics\qbd-portal\research\holographic-dynamics\04-evidence\stage-1\17.6\checks.py
+q=0, first step 0, second step 0, all 88 rows passed
+q=2/5, first step -2/5, second step 4/25, all 88 rows passed
+q=1, first step -1, second step 1, all 88 rows passed
+
+exit 0

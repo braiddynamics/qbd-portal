@@ -1,0 +1,107 @@
+@@SourcedFirstLawDefs
+Slice : ℕ → Type
+'QBDMathlib.Ch16.Sourced.Slice' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frame : ℕ → Type
+'QBDMathlib.Ch16.Sourced.Frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+Event : Type u_1 → Type u_1
+'QBDMathlib.Ch16.Sourced.Event' depends on axioms: [propext, Classical.choice, Quot.sound]
+Blocks : ℕ → Type u_1 → Type u_1
+'QBDMathlib.Ch16.Sourced.Blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ball : ℕ → Type u_1 → Type u_1
+'QBDMathlib.Ch16.Sourced.Ball' depends on axioms: [propext, Classical.choice, Quot.sound]
+Data : ℕ → (X : Type u_1) → Type u_2 → [MeasurableSpace X] → Type (max u_1 u_2)
+'QBDMathlib.Ch16.Sourced.Data' depends on axioms: [propext, Classical.choice, Quot.sound]
+@k : {d : ℕ} → {X : Type u_1} → {C : Type u_2} → [inst : MeasurableSpace X] → Data d X C → ℝ
+'QBDMathlib.Ch16.Sourced.k' depends on axioms: [propext, Classical.choice, Quot.sound]
+@E : {d : ℕ} → {X : Type u_1} → {C : Type u_2} → [inst : MeasurableSpace X] → Data d X C → Blocks d X
+'QBDMathlib.Ch16.Sourced.E' depends on axioms: [propext, Classical.choice, Quot.sound]
+@a : {d : ℕ} → {X : Type u_1} → {C : Type u_2} → [inst : MeasurableSpace X] → Data d X C → Ball d C → ℝ
+'QBDMathlib.Ch16.Sourced.a' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Test : {d : ℕ} → {X : Type u_1} → {C : Type u_2} → [inst : MeasurableSpace X] → Data d X C → Ball d C → Prop
+'QBDMathlib.Ch16.Sourced.Test' depends on axioms: [propext, Classical.choice, Quot.sound]
+@density : {d : ℕ} →
+  {X : Type u_1} → {C : Type u_2} → [inst : MeasurableSpace X] → Data d X C → Blocks d X → Ball d C → Event X → ℝ
+'QBDMathlib.Ch16.Sourced.density' depends on axioms: [propext, Classical.choice, Quot.sound]
+@B : {d : ℕ} → {X : Type u_1} → {C : Type u_2} → [inst : MeasurableSpace X] → Data d X C → Blocks d X → Ball d C → ℝ
+'QBDMathlib.Ch16.Sourced.B' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FirstLaw : {d : ℕ} → {X : Type u_1} → {C : Type u_2} → [inst : MeasurableSpace X] → Data d X C → Prop
+'QBDMathlib.Ch16.Sourced.FirstLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Tangential : {d : ℕ} → {X : Type u_1} → {C : Type u_2} → [inst : MeasurableSpace X] → Data d X C → Prop
+'QBDMathlib.Ch16.Sourced.Tangential' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Mixed : {d : ℕ} → {X : Type u_1} → {C : Type u_2} → [inst : MeasurableSpace X] → Data d X C → Prop
+'QBDMathlib.Ch16.Sourced.Mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QBDMathlib.Ch16.Sourced.Normal : {d : ℕ} →
+  {X : Type u_1} → {C : Type u_2} → [inst : MeasurableSpace X] → Data d X C → Prop
+'QBDMathlib.Ch16.Sourced.Normal' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Vanishes : {d : ℕ} → {X : Type u_1} → {C : Type u_2} → [inst : MeasurableSpace X] → Data d X C → Prop
+'QBDMathlib.Ch16.Sourced.Vanishes' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Charge : {d : ℕ} → {X : Type u_1} → {C : Type u_2} → [inst : MeasurableSpace X] → Data d X C → Ball d C → Type u_1
+'QBDMathlib.Ch16.Sourced.Charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Comparison : {d : ℕ} → {X : Type u_1} → {C : Type u_2} → [inst : MeasurableSpace X] → Data d X C → Type (max u_1 u_2)
+'QBDMathlib.Ch16.Sourced.Comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Transform : {d : ℕ} → {X : Type u_1} → {C : Type u_2} → [inst : MeasurableSpace X] → Data d X C → Type u_2
+'QBDMathlib.Ch16.Sourced.Transform' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Through : {d : ℕ} → {X : Type u_1} → {C : Type u_2} → [inst : MeasurableSpace X] → Data d X C → X → Frame d → Prop
+'QBDMathlib.Ch16.Sourced.Through' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Coverage : {d : ℕ} → {X : Type u_1} → {C : Type u_2} → [inst : MeasurableSpace X] → Data d X C → Type
+'QBDMathlib.Ch16.Sourced.Coverage' depends on axioms: [propext, Classical.choice, Quot.sound]
+Divergence : ℕ → Type u_1 → Type u_1
+'QBDMathlib.Ch16.Sourced.Divergence' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Conservation : {d : ℕ} →
+  {X : Type u_1} → {C : Type u_2} → [inst : MeasurableSpace X] → Data d X C → Divergence d X → Prop
+'QBDMathlib.Ch16.Sourced.Conservation' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MixedData : {d : ℕ} → {X : Type u_1} → {C : Type u_2} → [inst : MeasurableSpace X] → Data d X C → Divergence d X → Prop
+'QBDMathlib.Ch16.Sourced.MixedData' depends on axioms: [propext, Classical.choice, Quot.sound]
+@NormalData : {d : ℕ} →
+  {X : Type u_1} → {C : Type u_2} → [inst : MeasurableSpace X] → Data d X C → Divergence d X → Prop
+'QBDMathlib.Ch16.Sourced.NormalData' depends on axioms: [propext, Classical.choice, Quot.sound]
+@@L16_6_3_NormalPullback
+@normal_pullback : ∀ {d : ℕ} (s : Slice d) (v : Fin (d + 1) → ℝ), s.pull v = -(s.g v) s.u * s.pull s.u
+'QBDMathlib.Ch16.Sourced.normal_pullback' depends on axioms: [propext, Classical.choice, Quot.sound]
+@@L16_6_4_OrientedChargeIdentity
+@oriented_charge_identity : ∀ {d : ℕ} {X : Type u_1} {C : Type u_2} [inst : MeasurableSpace X] {P : Data d X C}
+  {b : Ball d C} (q : Charge P b), P.h b - a P b = B P P.F b / k P
+'QBDMathlib.Ch16.Sourced.oriented_charge_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+@@L16_6_5_CorrectedEntropyDefect
+@corrected_entropy_defect : ∀ {d : ℕ} {X : Type u_1} {C : Type u_2} [inst : MeasurableSpace X] {P : Data d X C}
+  (q : Comparison P) {b : Ball d C}, Test P b → P.h b - P.entropy b = B P (E P) b / k P
+'QBDMathlib.Ch16.Sourced.corrected_entropy_defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+@@L16_6_6_TangentialContractions
+@tangential_contractions : ∀ {d : ℕ} {X : Type u_1} {C : Type u_2} [inst : MeasurableSpace X] {P : Data d X C}
+  (q : Comparison P) (r : Transform P),
+  FirstLaw P →
+    ∀ (u : Frame d) (τ : ℝ),
+      P.admitted u τ → ∀ (p : Event X), P.time u p.1 = τ → QBDMathlib.Ch16.boostQuadratic ((E P).1 p) u = 0
+'QBDMathlib.Ch16.Sourced.tangential_contractions' depends on axioms: [propext, Classical.choice, Quot.sound]
+@@L16_6_7_TangentialResidual
+@tangential_residual : ∀ {d : ℕ} {X : Type u_1} {C : Type u_2} [inst : MeasurableSpace X] {P : Data d X C}
+  (f : Coverage P),
+  (∀ (u : Frame d) (τ : ℝ),
+      P.admitted u τ → ∀ (p : Event X), P.time u p.1 = τ → QBDMathlib.Ch16.boostQuadratic ((E P).1 p) u = 0) →
+    Tangential P
+'QBDMathlib.Ch16.Sourced.tangential_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+@@L16_6_8_ResidualConservation
+@residual_conservation : ∀ {d : ℕ} {X : Type u_1} {C : Type u_2} [inst : MeasurableSpace X] {P : Data d X C}
+  {D : Divergence d X}, Conservation P D → D (E P) = 0
+'QBDMathlib.Ch16.Sourced.residual_conservation' depends on axioms: [propext, Classical.choice, Quot.sound]
+@@L16_6_9_MixedRadialComponents
+@mixed_radial_components : ∀ {d : ℕ} {X : Type u_1} {C : Type u_2} [inst : MeasurableSpace X] {P : Data d X C}
+  {D : Divergence d X}, MixedData P D → D (E P) = 0 → Tangential P → Mixed P
+'QBDMathlib.Ch16.Sourced.mixed_radial_components' depends on axioms: [propext, Classical.choice, Quot.sound]
+@@L16_6_10_NormalRadialComponent
+@normal_radial_component : ∀ {d : ℕ} {X : Type u_1} {C : Type u_2} [inst : MeasurableSpace X] {P : Data d X C}
+  {D : Divergence d X}, NormalData P D → D (E P) = 0 → Tangential P → Mixed P → QBDMathlib.Ch16.Sourced.Normal P
+'QBDMathlib.Ch16.Sourced.normal_radial_component' depends on axioms: [propext, Classical.choice, Quot.sound]
+@@T16_6_2_SourcedFirstLawEquivalence
+@sourced_forward : ∀ {d : ℕ} {X : Type u_1} {C : Type u_2} [inst : MeasurableSpace X] {P : Data d X C}
+  (q : Comparison P) (r : Transform P) (f : Coverage P) {D : Divergence d X},
+  Conservation P D → MixedData P D → NormalData P D → FirstLaw P → Vanishes P
+'QBDMathlib.Ch16.Sourced.sourced_forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+@sourced_reverse : ∀ {d : ℕ} {X : Type u_1} {C : Type u_2} [inst : MeasurableSpace X] {P : Data d X C}
+  (q : Comparison P), Vanishes P → FirstLaw P
+'QBDMathlib.Ch16.Sourced.sourced_reverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+@sourced_first_law_equivalence : ∀ {d : ℕ} {X : Type u_1} {C : Type u_2} [inst : MeasurableSpace X] {P : Data d X C}
+  (q : Comparison P) (r : Transform P) (f : Coverage P) {D : Divergence d X},
+  Conservation P D → MixedData P D → NormalData P D → (FirstLaw P ↔ Vanishes P)
+'QBDMathlib.Ch16.Sourced.sourced_first_law_equivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0

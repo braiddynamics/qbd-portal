@@ -1,0 +1,9 @@
+lake --no-cache build QBDMathlib.Ch16.SectorRecoveryDefs QBDMathlib.Ch16.L16_8_3_Compression QBDMathlib.Ch16.L16_8_4_AncillaTrace QBDMathlib.Ch16.L16_8_5_SuccessEffect QBDMathlib.Ch16.L16_8_6_Replacement
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+✔ [6852/6861] Built QBDMathlib.Ch16.SectorRecoveryDefs (15s)
+✔ [6854/6861] Built QBDMathlib.Ch16.L16_8_3_Compression (18s)
+✔ [6856/6861] Built QBDMathlib.Ch16.L16_8_4_AncillaTrace (16s)
+✔ [6858/6861] Built QBDMathlib.Ch16.L16_8_5_SuccessEffect (13s)
+✔ [6860/6861] Built QBDMathlib.Ch16.L16_8_6_Replacement (13s)
+Build completed successfully (6861 jobs).
+exit 0

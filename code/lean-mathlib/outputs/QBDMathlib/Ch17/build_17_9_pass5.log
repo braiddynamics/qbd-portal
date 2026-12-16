@@ -1,0 +1,42 @@
+lake --no-cache build QBDMathlib.Ch17.RelayEntropyProduct
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+✖ [6938/6939] Building QBDMathlib.Ch17.RelayEntropyProduct (20s)
+trace: .> LEAN_PATH=D:\lean\packages\v4.36.0\Cli\.lake\build\lib\lean;D:\lean\packages\v4.36.0\batteries\.lake\build\lib\lean;D:\lean\packages\v4.36.0\Qq\.lake\build\lib\lean;D:\lean\packages\v4.36.0\aesop\.lake\build\lib\lean;D:\lean\packages\v4.36.0\proofwidgets\.lake\build\lib\lean;D:\lean\packages\v4.36.0\importGraph\.lake\build\lib\lean;D:\lean\packages\v4.36.0\LeanSearchClient\.lake\build\lib\lean;D:\lean\packages\v4.36.0\plausible\.lake\build\lib\lean;D:\lean\packages\v4.36.0\mathlib\.lake\build\lib\lean;C:\braid-dynamics\qbd-portal\code\lean\.lake\build\lib\lean;C:\braid-dynamics\qbd-portal\code\lean-mathlib\.lake\build\lib\lean d:\lean\elan\toolchains\leanprover--lean4---v4.36.0\bin\lean.exe C:\braid-dynamics\qbd-portal\code\lean-mathlib\QBDMathlib\Ch17\RelayEntropyProduct.lean -o C:\braid-dynamics\qbd-portal\code\lean-mathlib\.lake\build\lib\lean\QBDMathlib\Ch17\RelayEntropyProduct.olean -i C:\braid-dynamics\qbd-portal\code\lean-mathlib\.lake\build\lib\lean\QBDMathlib\Ch17\RelayEntropyProduct.ilean -c C:\braid-dynamics\qbd-portal\code\lean-mathlib\.lake\build\ir\QBDMathlib\Ch17\RelayEntropyProduct.c --setup C:\braid-dynamics\qbd-portal\code\lean-mathlib\.lake\build\ir\QBDMathlib\Ch17\RelayEntropyProduct.setup.json --json
+error: QBDMathlib/Ch17/RelayEntropyProduct.lean:34:46: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∑ i, ↑(hx.eigenvalues i)
+in the target expression
+  ∑ i, ↑(hx.eigenvalues i) = 1
+
+I : Type
+inst✝¹ : Fintype I
+inst✝ : DecidableEq I
+X : Op I
+hx : IsHermitian X
+ht : trace X = 1
+⊢ ∑ i, ↑(hx.eigenvalues i) = 1
+error: QBDMathlib/Ch17/RelayEntropyProduct.lean:49:10: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  kroneckerMap (fun x1 x2 => x1 * x2) (diagonal ?a) (diagonal ?b)
+in the target expression
+  (diagonal fun i => ↑(p i)) = (diagonal fun i => ↑(hx.eigenvalues i)) ⊗ₘ diagonal fun i => ↑(hy.eigenvalues i)
+
+I K : Type
+inst✝³ : Fintype I
+inst✝² : Fintype K
+inst✝¹ : DecidableEq I
+inst✝ : DecidableEq K
+X : Op I
+Y : Op K
+hx : IsHermitian X
+hy : IsHermitian Y
+tx : trace X = 1
+ty : trace Y = 1
+A : Op I := ↑hx.eigenvectorUnitary
+B : Op K := ↑hy.eigenvectorUnitary
+p : I × K → ℝ := fun i => hx.eigenvalues i.1 * hy.eigenvalues i.2
+ax : X = (A * diagonal fun i => ↑(hx.eigenvalues i)) * Aᴴ
+ay : Y = (B * diagonal fun i => ↑(hy.eigenvalues i)) * Bᴴ
+⊢ (diagonal fun i => ↑(p i)) = (diagonal fun i => ↑(hx.eigenvalues i)) ⊗ₘ diagonal fun i => ↑(hy.eigenvalues i)
+Some required targets logged failures:
+- QBDMathlib.Ch17.RelayEntropyProduct
+error: build failed
+exit 1

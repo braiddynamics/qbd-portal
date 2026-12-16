@@ -1,0 +1,78 @@
+lake --no-cache build QBDMathlib.Ch17.RelayDecoderBlocks QBDMathlib.Ch17.RelayDecoder QBDMathlib.Ch17.RelayErrorBound
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+✔ [7572/7575] Built QBDMathlib.Ch17.RelayDecoder (11s)
+✖ [7574/7575] Building QBDMathlib.Ch17.RelayErrorBound (16s)
+trace: .> LEAN_PATH=D:\lean\packages\v4.36.0\Cli\.lake\build\lib\lean;D:\lean\packages\v4.36.0\batteries\.lake\build\lib\lean;D:\lean\packages\v4.36.0\Qq\.lake\build\lib\lean;D:\lean\packages\v4.36.0\aesop\.lake\build\lib\lean;D:\lean\packages\v4.36.0\proofwidgets\.lake\build\lib\lean;D:\lean\packages\v4.36.0\importGraph\.lake\build\lib\lean;D:\lean\packages\v4.36.0\LeanSearchClient\.lake\build\lib\lean;D:\lean\packages\v4.36.0\plausible\.lake\build\lib\lean;D:\lean\packages\v4.36.0\mathlib\.lake\build\lib\lean;C:\braid-dynamics\qbd-portal\code\lean\.lake\build\lib\lean;C:\braid-dynamics\qbd-portal\code\lean-mathlib\.lake\build\lib\lean d:\lean\elan\toolchains\leanprover--lean4---v4.36.0\bin\lean.exe C:\braid-dynamics\qbd-portal\code\lean-mathlib\QBDMathlib\Ch17\RelayErrorBound.lean -o C:\braid-dynamics\qbd-portal\code\lean-mathlib\.lake\build\lib\lean\QBDMathlib\Ch17\RelayErrorBound.olean -i C:\braid-dynamics\qbd-portal\code\lean-mathlib\.lake\build\lib\lean\QBDMathlib\Ch17\RelayErrorBound.ilean -c C:\braid-dynamics\qbd-portal\code\lean-mathlib\.lake\build\ir\QBDMathlib\Ch17\RelayErrorBound.c --setup C:\braid-dynamics\qbd-portal\code\lean-mathlib\.lake\build\ir\QBDMathlib\Ch17\RelayErrorBound.setup.json --json
+warning: QBDMathlib/Ch17/RelayErrorBound.lean:91:0: automatically included section variable(s) unused in theorem `QBDMathlib.Ch17.Relay.Noise.column_iso`:
+  [Fintype S]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype S] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: QBDMathlib/Ch17/RelayErrorBound.lean:132:0: automatically included section variable(s) unused in theorem `QBDMathlib.Ch17.Relay.Noise.reference_projector`:
+  [DecidableEq S]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq S] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+error: QBDMathlib/Ch17/RelayErrorBound.lean:140:76: unsolved goals
+case retained
+a : Sum.inl none = Sum.inl none
+h : (Sum.inl none, 1, none) = { toFun := fun x => (Sum.inl none, 0, some 0), inj' := ⋯ } ()
+⊢ False
+
+case environment
+a : Sum.inl none = Sum.inl none
+h : (Sum.inl none, 0, none) = { toFun := fun x => (Sum.inl none, 0, some 0), inj' := ⋯ } ()
+⊢ False
+error: QBDMathlib/Ch17/RelayErrorBound.lean:146:78: unsolved goals
+case retained
+h :
+  { toFun := tag Holder.retained true, inj' := ⋯ } (Sum.inl none) =
+    { toFun := fun x => (Sum.inl none, 0, some 0), inj' := ⋯ } ()
+⊢ False
+
+case environment
+h :
+  { toFun := tag Holder.environment true, inj' := ⋯ } (Sum.inl none) =
+    { toFun := fun x => (Sum.inl none, 0, some 0), inj' := ⋯ } ()
+⊢ False
+warning: QBDMathlib/Ch17/RelayErrorBound.lean:150:39: This simp argument is unused:
+  tag
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [second, illegal, visible, history, secondHistory] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QBDMathlib/Ch17/RelayErrorBound.lean:150:44: This simp argument is unused:
+  visible
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [second, illegal, tag, history, secondHistory] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QBDMathlib/Ch17/RelayErrorBound.lean:150:53: This simp argument is unused:
+  history
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [second, illegal, tag, visible, secondHistory] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QBDMathlib/Ch17/RelayErrorBound.lean:150:62: This simp argument is unused:
+  secondHistory
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [second, illegal, tag, visible, history] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QBDMathlib/Ch17/RelayErrorBound.lean:177:0: automatically included section variable(s) unused in theorem `QBDMathlib.Ch17.Relay.Noise.output_sizes`:
+  [DecidableEq S]
+  [DecidableEq F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq S] [DecidableEq F] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Some required targets logged failures:
+- QBDMathlib.Ch17.RelayErrorBound
+error: build failed
+exit 1

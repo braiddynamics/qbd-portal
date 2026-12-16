@@ -1,0 +1,46 @@
+lake --no-cache build QBDMathlib.Ch17.DecoderContraction
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+✖ [6390/6391] Building QBDMathlib.Ch17.DecoderContraction (26s)
+trace: .> LEAN_PATH=D:\lean\packages\v4.36.0\Cli\.lake\build\lib\lean;D:\lean\packages\v4.36.0\batteries\.lake\build\lib\lean;D:\lean\packages\v4.36.0\Qq\.lake\build\lib\lean;D:\lean\packages\v4.36.0\aesop\.lake\build\lib\lean;D:\lean\packages\v4.36.0\proofwidgets\.lake\build\lib\lean;D:\lean\packages\v4.36.0\importGraph\.lake\build\lib\lean;D:\lean\packages\v4.36.0\LeanSearchClient\.lake\build\lib\lean;D:\lean\packages\v4.36.0\plausible\.lake\build\lib\lean;D:\lean\packages\v4.36.0\mathlib\.lake\build\lib\lean;C:\braid-dynamics\qbd-portal\code\lean\.lake\build\lib\lean;C:\braid-dynamics\qbd-portal\code\lean-mathlib\.lake\build\lib\lean d:\lean\elan\toolchains\leanprover--lean4---v4.36.0\bin\lean.exe C:\braid-dynamics\qbd-portal\code\lean-mathlib\QBDMathlib\Ch17\DecoderContraction.lean -o C:\braid-dynamics\qbd-portal\code\lean-mathlib\.lake\build\lib\lean\QBDMathlib\Ch17\DecoderContraction.olean -i C:\braid-dynamics\qbd-portal\code\lean-mathlib\.lake\build\lib\lean\QBDMathlib\Ch17\DecoderContraction.ilean -c C:\braid-dynamics\qbd-portal\code\lean-mathlib\.lake\build\ir\QBDMathlib\Ch17\DecoderContraction.c --setup C:\braid-dynamics\qbd-portal\code\lean-mathlib\.lake\build\ir\QBDMathlib\Ch17\DecoderContraction.setup.json --json
+warning: QBDMathlib/Ch17/DecoderContraction.lean:19:33: This simp argument is unused:
+  Matrix.smul_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: QBDMathlib/Ch17/DecoderContraction.lean:22:0: cannot omit referenced section variable `inst✝¹`
+warning: QBDMathlib/Ch17/DecoderContraction.lean:33:6: declaration uses `sorry`
+warning: QBDMathlib/Ch17/DecoderContraction.lean:33:19: Variable name `d` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _d
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: QBDMathlib/Ch17/DecoderContraction.lean:36:2: Unused tactic linter: `rw [trace_duality, one_mul, one_mul, d.tp]` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+error: QBDMathlib/Ch17/DecoderContraction.lean:49:0: cannot omit referenced section variable `inst✝¹`
+error: QBDMathlib/Ch17/DecoderContraction.lean:82:8: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  cfc (f z) U
+in the target expression
+  PosSemidef ((fun z => cfc (f z) U) z)
+
+case refine_1
+K : Type
+inst✝¹ : Fintype K
+inst✝ : DecidableEq K
+U : Op K
+u : U ∈ unitary (Op K)
+hu : IsStarNormal U
+fin : (spectrum ℂ U).Finite
+s : Finset ℂ := fin.toFinset
+f : ℂ → ℂ → ℂ := fun z x => if z = x then 1 else 0
+z : ℂ
+a✝ : z ∈ s
+a : star (cfc (f z) U) * cfc (f z) U = cfc (f z) U
+⊢ PosSemidef ((fun z => cfc (f z) U) z)
+Some required targets logged failures:
+- QBDMathlib.Ch17.DecoderContraction
+error: build failed
+exit 1

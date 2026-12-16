@@ -1,0 +1,99 @@
+lake --no-cache build QBDMathlib.Ch17.RelayDecoderBlocks QBDMathlib.Ch17.RelayDecoder QBDMathlib.Ch17.RelayErrorBound
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+✖ [7574/7575] Building QBDMathlib.Ch17.RelayErrorBound (16s)
+trace: .> LEAN_PATH=D:\lean\packages\v4.36.0\Cli\.lake\build\lib\lean;D:\lean\packages\v4.36.0\batteries\.lake\build\lib\lean;D:\lean\packages\v4.36.0\Qq\.lake\build\lib\lean;D:\lean\packages\v4.36.0\aesop\.lake\build\lib\lean;D:\lean\packages\v4.36.0\proofwidgets\.lake\build\lib\lean;D:\lean\packages\v4.36.0\importGraph\.lake\build\lib\lean;D:\lean\packages\v4.36.0\LeanSearchClient\.lake\build\lib\lean;D:\lean\packages\v4.36.0\plausible\.lake\build\lib\lean;D:\lean\packages\v4.36.0\mathlib\.lake\build\lib\lean;C:\braid-dynamics\qbd-portal\code\lean\.lake\build\lib\lean;C:\braid-dynamics\qbd-portal\code\lean-mathlib\.lake\build\lib\lean d:\lean\elan\toolchains\leanprover--lean4---v4.36.0\bin\lean.exe C:\braid-dynamics\qbd-portal\code\lean-mathlib\QBDMathlib\Ch17\RelayErrorBound.lean -o C:\braid-dynamics\qbd-portal\code\lean-mathlib\.lake\build\lib\lean\QBDMathlib\Ch17\RelayErrorBound.olean -i C:\braid-dynamics\qbd-portal\code\lean-mathlib\.lake\build\lib\lean\QBDMathlib\Ch17\RelayErrorBound.ilean -c C:\braid-dynamics\qbd-portal\code\lean-mathlib\.lake\build\ir\QBDMathlib\Ch17\RelayErrorBound.c --setup C:\braid-dynamics\qbd-portal\code\lean-mathlib\.lake\build\ir\QBDMathlib\Ch17\RelayErrorBound.setup.json --json
+warning: QBDMathlib/Ch17/RelayErrorBound.lean:100:0: automatically included section variable(s) unused in theorem `QBDMathlib.Ch17.Relay.Noise.raw_iso`:
+  [Fintype S]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype S] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+error: QBDMathlib/Ch17/RelayErrorBound.lean:162:6: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?L * (?M * ?N)
+in the target expression
+  ((code b).W (t i))ᴴ * ((code b).W u * M) = 0
+
+S : Type
+t : S ↪ Tag
+b : Bool
+inst✝¹ : Fintype S
+inst✝ : DecidableEq S
+u : Tag
+h : ∀ (i : S), t i ≠ u
+M : Matrix (L (code b) u × D (code b) u) (Y b) ℂ
+p : Data (selected t b)
+s i : S
+⊢ ((code b).W (t i))ᴴ * ((code b).W u * M) = 0
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    instHMulOfFintypeOfMulOfAddCommMonoid
+  has type
+    HMul (Matrix (Fin ((selected t b).l i) × Fin ((selected t b).d i)) (Y b) ℂ) (Matrix (Y b) (Y b) ℂ)
+      (Matrix (Fin ((selected t b).l i) × Fin ((selected t b).d i)) (Y b) ℂ)
+  but is expected to have type
+    HMul (Matrix (Fin ((code b).l (t i)) × Fin ((code b).d (t i))) (Y b) ℂ) (Op (Y b))
+      (Matrix (Fin ((code b).l (t i)) × Fin ((code b).d (t i))) (Y b) ℂ)
+  in the application
+    @HMul.hMul (Matrix (Fin ((code b).l (t i)) × Fin ((code b).d (t i))) (Y b) ℂ) (Op (Y b))
+      (Matrix (Fin ((code b).l (t i)) × Fin ((code b).d (t i))) (Y b) ℂ) instHMulOfFintypeOfMulOfAddCommMonoid
+error: QBDMathlib/Ch17/RelayErrorBound.lean:172:6: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?L * (?M * ?N)
+in the target expression
+  ((code b).V (t i))ᴴ * ((code b).V u * M) = 0
+
+S : Type
+t : S ↪ Tag
+b : Bool
+inst✝¹ : Fintype S
+inst✝ : DecidableEq S
+u : Tag
+h : ∀ (i : S), t i ≠ u
+M : Matrix (R (code b) u × D (code b) u) (W b) ℂ
+p : Data (exchange (selected t b))
+s i : S
+⊢ ((code b).V (t i))ᴴ * ((code b).V u * M) = 0
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    instHMulOfFintypeOfMulOfAddCommMonoid
+  has type
+    HMul (Matrix (Fin ((exchange (selected t b)).l i) × Fin ((exchange (selected t b)).d i)) (W b) ℂ)
+      (Matrix (W b) (W b) ℂ)
+      (Matrix (Fin ((exchange (selected t b)).l i) × Fin ((exchange (selected t b)).d i)) (W b) ℂ)
+  but is expected to have type
+    HMul (Matrix (Fin ((code b).r (t i)) × Fin ((code b).d (t i))) (W b) ℂ) (Op (W b))
+      (Matrix (Fin ((code b).r (t i)) × Fin ((code b).d (t i))) (W b) ℂ)
+  in the application
+    @HMul.hMul (Matrix (Fin ((code b).r (t i)) × Fin ((code b).d (t i))) (W b) ℂ) (Op (W b))
+      (Matrix (Fin ((code b).r (t i)) × Fin ((code b).d (t i))) (W b) ℂ) instHMulOfFintypeOfMulOfAddCommMonoid
+error: QBDMathlib/Ch17/RelayErrorBound.lean:181:42: Type mismatch
+  this
+has type
+  Eq.{1} none (some 0)
+but is expected to have type
+  Eq.{?u.46 + 2} ?m.66 ?m.68
+error: QBDMathlib/Ch17/RelayErrorBound.lean:181:42: Type mismatch
+  this
+has type
+  Eq.{1} none (some 0)
+but is expected to have type
+  Eq.{?u.46 + 2} ?m.66 ?m.68
+error: QBDMathlib/Ch17/RelayErrorBound.lean:188:42: Type mismatch
+  this
+has type
+  Eq.{1} none (some 0)
+but is expected to have type
+  Eq.{?u.41 + 2} ?m.57 ?m.59
+error: QBDMathlib/Ch17/RelayErrorBound.lean:188:42: Type mismatch
+  this
+has type
+  Eq.{1} none (some 0)
+but is expected to have type
+  Eq.{?u.41 + 2} ?m.57 ?m.59
+Some required targets logged failures:
+- QBDMathlib.Ch17.RelayErrorBound
+error: build failed
+exit 1

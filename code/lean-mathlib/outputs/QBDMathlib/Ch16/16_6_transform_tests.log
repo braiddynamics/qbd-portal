@@ -1,0 +1,12 @@
+@nontrivial_class : ∀ {n : ℕ} (p : Half n),
+  ∃ f,
+    Continuous f ∧
+      Integrable f (dxz n) ∧ f p = 1 ∧ (∀ (x : Half n), f x ∈ Icc 0 1) ∧ ∃ c t, 0 < t ∧ weighted (dxz n) f c t ≠ 0
+'nontrivial_class' depends on axioms: [propext, Classical.choice, Quot.sound]
+ads4_example :
+  ∃ f,
+    Continuous f ∧
+      Integrable f (dxz 2) ∧
+        f (0, ⟨1, ⋯⟩) = 1 ∧ (∀ (x : Half 2), f x ∈ Icc 0 1) ∧ ∃ c t, 0 < t ∧ weighted (dxz 2) f c t ≠ 0
+'ads4_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0

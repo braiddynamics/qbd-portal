@@ -1,0 +1,20 @@
+@mass_sum : ∀ {S : Type u_1} {A : Type u_2} {B : Type u_3} [inst : Fintype S] [inst_1 : Fintype A] [inst_2 : Fintype B]
+  (c : Code S A B) {ρ : Op (Logical c)}, Matrix.trace ρ = 1 → ∑ s, mass c ρ s = 1
+'QBDMathlib.Ch16.Cut.mass_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+@offset_trace : ∀ {S : Type u_1} {A : Type u_2} {B : Type u_3} [inst : Fintype S] [inst_1 : DecidableEq S]
+  [inst_2 : Fintype A] [inst_3 : Fintype B] (c : Code S A B) (ρ : Op (Logical c)),
+  (ρ * offset c).trace.re = ∑ s, mass c ρ s * QBDMathlib.Ch16.shannonEntropy (c.μ s)
+'QBDMathlib.Ch16.Cut.offset_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+@recorded_sector_entropy : ∀ {S : Type u_1} {A : Type u_2} {B : Type u_3} [inst : Fintype S] [inst_1 : DecidableEq S]
+  [inst_2 : Fintype A] [inst_3 : Fintype B] (c : Code S A B) {ρ : Op (Logical c)} [inst_4 : DecidableEq A],
+  Matrix.PosSemidef ρ ∧ Matrix.trace ρ = 1 →
+    QBDMathlib.Ch16.vonNeumannEntropy (retained c ρ) =
+      QBDMathlib.Ch16.shannonEntropy (mass c ρ) + ∑ s, mass c ρ s * dataEntropy c ρ s + (ρ * offset c).trace.re
+'QBDMathlib.Ch16.Cut.recorded_sector_entropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+@flat_bell : ∀ {S : Type u_1} {A : Type u_2} {B : Type u_3} [inst : Fintype S] [DecidableEq S] [inst_2 : Fintype A]
+  [inst_3 : Fintype B] (c : Code S A B) {ρ : Op (Logical c)} [inst_4 : DecidableEq A] [inst_5 : Unique S],
+  Matrix.PosSemidef ρ ∧ Matrix.trace ρ = 1 →
+    (∀ (k : Fin (c.d default)), c.μ default k = (↑(c.d default))⁻¹) →
+      QBDMathlib.Ch16.vonNeumannEntropy (retained c ρ) =
+        QBDMathlib.Ch16.vonNeumannEntropy (marginal c ρ default) + Real.log ↑(c.d default)
+'QBDMathlib.Ch16.Cut.flat_bell' depends on axioms: [propext, Classical.choice, Quot.sound]

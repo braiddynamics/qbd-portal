@@ -1,21 +1,28 @@
 ------------------------------------------------------------------------------
-§21.3.5.2 Super-GZK Relic Propagation Profile & Attenuation Spectrum
+§21.3.5.2 Two-Fluid Post-Recombination Baryon Infall Catch-Up Simulation
 ------------------------------------------------------------------------------
-CMB Bath Temperature: 2.7255 K
-Injection Energy E0: 1.50e+20 eV (150 EeV, Lorentz gamma = 2.98e+10)
-Proton Delta(1232) Photopion Threshold: ~5.0e19 eV
-B4 Relic Gauge Cross-Section: 0.000 mb (Electromagnetically Sterile)
-Atmospheric Interaction: sqrt(s) = 2049.4 TeV, sigma_geom = 34.6 mb, Multiplicity = 207 hadrons
+Cosmology: Omega_m = 0.3138 (Omega_b = 0.0493, Omega_c = 0.2645), Omega_Lambda = 0.6862
+Initial Decoupling Epoch: z_* = 1090.0, a_* = 9.16590e-04
+Initial Amplitude Offset: delta_b(a_*) / delta_c(a_*) = 0.0100 (1.00% baryonic seed)
 ------------------------------------------------------------------------------
-|   Distance (Mpc) |   Proton E(d) [eV] |   Proton E/E0 |   B4 Relic E(d) [eV] |   B4 Relic E/E0 | GZK Cutoff State   |
-|------------------|--------------------|---------------|----------------------|-----------------|--------------------|
-|               10 |           1.04e+20 |        0.6966 |              1.5e+20 |               1 | Damped             |
-|               25 |           6.96e+19 |        0.4641 |              1.5e+20 |               1 | Attenuated         |
-|               50 |           4.05e+19 |        0.2698 |              1.5e+20 |               1 | Attenuated         |
-|              100 |           2.88e+19 |        0.1917 |              1.5e+20 |               1 | Attenuated         |
-|              200 |           2.6e+19  |        0.1735 |              1.5e+20 |               1 | Attenuated         |
-|              500 |           1.93e+19 |        0.1285 |              1.5e+20 |               1 | Attenuated         |
-|             1000 |           1.17e+19 |        0.0779 |              1.5e+20 |               1 | Attenuated         |
+|   Redshift (z) |   Scale Factor (a) |   delta_c (ODE) |   delta_b (ODE) |   ODE Ratio |   Analytic Ratio | Catch-Up (%)   |
+|----------------|--------------------|-----------------|-----------------|-------------|------------------|----------------|
+|         1090   |         0.00091659 |      0.001      |     1e-05       |     0.01    |          0       | 1.00%          |
+|          500.5 |         0.00199394 |      0.00209258 |     0.000458582 |     0.21915 |          0.24427 | 21.91%         |
+|          199.4 |         0.00498959 |      0.00492867 |     0.00279587  |     0.56727 |          0.60637 | 56.73%         |
+|           99.9 |         0.00990991 |      0.00949751 |     0.00711576  |     0.74922 |          0.77878 | 74.92%         |
+|           50.2 |         0.0195449  |      0.0183952  |     0.0158383   |     0.861   |          0.87962 | 86.10%         |
+|           20   |         0.047558   |      0.0442073  |     0.041495    |     0.93865 |          0.94753 | 93.86%         |
+|           10   |         0.0912061  |      0.0843796  |     0.0815901   |     0.96694 |          0.97187 | 96.69%         |
+|            5   |         0.166548   |      0.153494   |     0.150653    |     0.98149 |          0.98431 | 98.15%         |
+|            2   |         0.333107   |      0.302777   |     0.299893    |     0.99047 |          0.99203 | 99.05%         |
+|            1   |         0.499982   |      0.440408   |     0.437505    |     0.99341 |          0.99466 | 99.34%         |
+|            0   |         1          |      0.725102   |     0.722181    |     0.99597 |          0.99731 | 99.60%         |
+------------------------------------------------------------------------------
+1. Decoupling Disparity:  Baryons start at 1.00% of dark matter amplitude due to acoustic radiation pressure.
+2. Rapid Gravitational Infall: By z = 200, delta_b reaches 56.73% of dark matter overdensity.
+3. Cosmic Dawn Catch-Up:  By z = 10.0 (first JWST galaxies), ODE ratio = 0.96694 (Analytic: 0.9718, >96% locked).
+4. Modern Epoch Locking:  By z = 0.0, ODE ratio = 0.99597 (Analytic: 0.9973, 99.60% identical clustering).
 ------------------------------------------------------------------------------
 status: pass
 ------------------------------------------------------------------------------

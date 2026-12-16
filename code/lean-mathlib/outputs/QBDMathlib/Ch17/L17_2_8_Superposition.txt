@@ -1,0 +1,13 @@
+QBDMathlib.Ch17.L17_2_8_Superposition
+QBDMathlib.Ch17.equalPair.{u_1} {G : Type u_1} [DecidableEq G] (i j : G) : Operator G
+'QBDMathlib.Ch17.equalPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.equal_pair_density.{u_1} {G : Type u_1} [Fintype G] [DecidableEq G] {i j : G} (hij : i ≠ j) :
+  IsDensity (equalPair i j)
+'QBDMathlib.Ch17.equal_pair_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.equal_pair_exchange.{u_1} {G : Type u_1} [Fintype G] [DecidableEq G] {i j : G} (hij : i ≠ j) :
+  (equalPair i j * exchange i j).trace = 1
+'QBDMathlib.Ch17.equal_pair_exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.superposition_shift.{u_1, u_2} {G : Type u_1} {Y : Type u_2} [Fintype G] [Fintype Y] [DecidableEq G]
+  [DecidableEq Y] (P : Table G Y) {i j : G} {y w : Y} (hij : i ≠ j) (hyw : y ≠ w) (t : ℝ) :
+  (equalPair i j * perturbed P i j y w t y).trace = (equalPair i j * populationDiagonal P y).trace + ↑t
+'QBDMathlib.Ch17.superposition_shift' depends on axioms: [propext, Classical.choice, Quot.sound]

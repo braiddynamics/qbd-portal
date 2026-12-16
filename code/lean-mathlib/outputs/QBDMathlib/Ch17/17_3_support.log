@@ -1,0 +1,8 @@
+python -X utf8 C:\braid-dynamics\qbd-portal\research\holographic-dynamics\04-evidence\stage-1\17.3/support.py
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Plus input: (1/2,1/2,0) -> (3/4,1/4,0), grouped (1,0) for both.
+Diagonal measure-prepare: basis 0 and 1 start together, outputs (1,0) and (0,1).
+Singleton groups: cyclic K passes, K^2 has full support and fails.
+Fine calibration forces grouped closure. Grouped-only tests allow ambiguity.
+Initialized clock: identity on tick one, bit flip by tick two.
+exit 0

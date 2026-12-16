@@ -1,0 +1,27 @@
+lake --no-cache build QBDMathlib.Ch17.RelayEntropyDefs QBDMathlib.Ch17.L17_9_3_FineEntropy QBDMathlib.Ch17.L17_9_4_History QBDMathlib.Ch17.L17_9_5_Ancillary QBDMathlib.Ch17.RelayEntropyProduct QBDMathlib.Ch17.L17_9_6_Matter QBDMathlib.Ch17.T17_9_2_FirstTickEntropyBalance QBDMathlib.Ch17.RelayEntropyRegional
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+✖ [6950/6951] Building QBDMathlib.Ch17.T17_9_2_FirstTickEntropyBalance (18s)
+trace: .> LEAN_PATH=D:\lean\packages\v4.36.0\Cli\.lake\build\lib\lean;D:\lean\packages\v4.36.0\batteries\.lake\build\lib\lean;D:\lean\packages\v4.36.0\Qq\.lake\build\lib\lean;D:\lean\packages\v4.36.0\aesop\.lake\build\lib\lean;D:\lean\packages\v4.36.0\proofwidgets\.lake\build\lib\lean;D:\lean\packages\v4.36.0\importGraph\.lake\build\lib\lean;D:\lean\packages\v4.36.0\LeanSearchClient\.lake\build\lib\lean;D:\lean\packages\v4.36.0\plausible\.lake\build\lib\lean;D:\lean\packages\v4.36.0\mathlib\.lake\build\lib\lean;C:\braid-dynamics\qbd-portal\code\lean\.lake\build\lib\lean;C:\braid-dynamics\qbd-portal\code\lean-mathlib\.lake\build\lib\lean d:\lean\elan\toolchains\leanprover--lean4---v4.36.0\bin\lean.exe C:\braid-dynamics\qbd-portal\code\lean-mathlib\QBDMathlib\Ch17\T17_9_2_FirstTickEntropyBalance.lean -o C:\braid-dynamics\qbd-portal\code\lean-mathlib\.lake\build\lib\lean\QBDMathlib\Ch17\T17_9_2_FirstTickEntropyBalance.olean -i C:\braid-dynamics\qbd-portal\code\lean-mathlib\.lake\build\lib\lean\QBDMathlib\Ch17\T17_9_2_FirstTickEntropyBalance.ilean -c C:\braid-dynamics\qbd-portal\code\lean-mathlib\.lake\build\ir\QBDMathlib\Ch17\T17_9_2_FirstTickEntropyBalance.c --setup C:\braid-dynamics\qbd-portal\code\lean-mathlib\.lake\build\ir\QBDMathlib\Ch17\T17_9_2_FirstTickEntropyBalance.setup.json --json
+info: QBDMathlib/Ch17/T17_9_2_FirstTickEntropyBalance.lean:25:4: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+error: QBDMathlib/Ch17/T17_9_2_FirstTickEntropyBalance.lean:21:31: unsolved goals
+q : ℝ
+h₀ : 0 ≤ q
+h₁ : q ≤ 1
+loc : Holder
+r : Region
+X : Op Payload
+hx : IsDensity X
+hi :
+  regional r (initial X) =
+    J 0 + ((1 - 0) * dataS r X true + 0 * dataS r X false) + ∑ s, fine 0 blank s * (↑(lanes r s.1) * bitCost)
+hj : J 0 = 0
+⊢ True ∨ bitCost = 0
+Some required targets logged failures:
+- QBDMathlib.Ch17.T17_9_2_FirstTickEntropyBalance
+error: build failed
+exit 1

@@ -1,0 +1,11 @@
+lake --no-cache build QBDMathlib.Ch16.SectorRecoveryDefs QBDMathlib.Ch16.L16_8_3_Compression QBDMathlib.Ch16.L16_8_4_AncillaTrace QBDMathlib.Ch16.L16_8_5_SuccessEffect QBDMathlib.Ch16.L16_8_6_Replacement QBDMathlib.Ch16.L16_8_7_MutualCommutants QBDMathlib.Ch16.T16_8_2_SectorwiseComplementaryRecovery
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+✔ [6852/6865] Built QBDMathlib.Ch16.SectorRecoveryDefs (13s)
+✔ [6854/6865] Built QBDMathlib.Ch16.L16_8_7_MutualCommutants (15s)
+✔ [6856/6865] Built QBDMathlib.Ch16.L16_8_3_Compression (16s)
+✔ [6858/6865] Built QBDMathlib.Ch16.L16_8_4_AncillaTrace (13s)
+✔ [6860/6865] Built QBDMathlib.Ch16.L16_8_5_SuccessEffect (12s)
+✔ [6862/6865] Built QBDMathlib.Ch16.L16_8_6_Replacement (14s)
+✔ [6864/6865] Built QBDMathlib.Ch16.T16_8_2_SectorwiseComplementaryRecovery (13s)
+Build completed successfully (6865 jobs).
+exit 0

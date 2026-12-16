@@ -1,0 +1,12 @@
+@orthogonal_mixture : ∀ {S : Type u_1} {A : Type u_2} [inst : Fintype S] [DecidableEq S] [inst_2 : Fintype A]
+  {I : S → Type u_3} [inst_3 : (s : S) → Fintype (I s)] [inst_4 : (s : S) → DecidableEq (I s)] [inst_5 : DecidableEq A]
+  (W : (s : S) → Matrix A (I s) ℂ),
+  (∀ (s : S), (W s).conjTranspose * W s = 1) →
+    (∀ (s t : S), s ≠ t → (W s).conjTranspose * W t = 0) →
+      ∀ (p : S → ℝ) (q : (s : S) → I s → ℝ),
+        (∀ (s : S), 0 ≤ p s) →
+          (∀ (s : S), 0 < p s → ∑ i, q s i = 1) →
+            QBDMathlib.Ch16.vonNeumannEntropy
+                (∑ s, ↑(p s) • ((W s * Matrix.diagonal fun i => ↑(q s i)) * (W s).conjTranspose)) =
+              QBDMathlib.Ch16.shannonEntropy p + ∑ s, p s * QBDMathlib.Ch16.shannonEntropy (q s)
+'QBDMathlib.Ch16.Cut.orthogonal_mixture' depends on axioms: [propext, Classical.choice, Quot.sound]

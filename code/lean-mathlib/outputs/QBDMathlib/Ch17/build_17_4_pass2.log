@@ -1,0 +1,4 @@
+lake --no-cache build QBDMathlib.Ch17.AccessibleRateDefs QBDMathlib.Ch17.L17_4_3_PureRestriction QBDMathlib.Ch17.L17_4_4_InitialDerivative QBDMathlib.Ch17.L17_4_5_TraceOrthogonality QBDMathlib.Ch17.L17_4_6_ExponentialConservation QBDMathlib.Ch17.T17_4_2_PredictableCentralRate
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Build completed successfully (5553 jobs).
+exit 0

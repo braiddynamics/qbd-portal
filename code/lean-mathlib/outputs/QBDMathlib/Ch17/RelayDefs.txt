@@ -1,0 +1,54 @@
+Bit : Type
+'QBDMathlib.Ch17.Relay.Bit' does not depend on any axioms
+Pair : Type
+'QBDMathlib.Ch17.Relay.Pair' does not depend on any axioms
+Anchors : Type
+'QBDMathlib.Ch17.Relay.Anchors' does not depend on any axioms
+Payload : Type
+'QBDMathlib.Ch17.Relay.Payload' does not depend on any axioms
+Tag : Type
+'QBDMathlib.Ch17.Relay.Tag' does not depend on any axioms
+O : Bool → Type
+'QBDMathlib.Ch17.Relay.O' does not depend on any axioms
+pad : (b : Bool) → O b → Bit
+'QBDMathlib.Ch17.Relay.pad' does not depend on any axioms
+splitBit : (b : Bool) → Bit ≃ O b × O !b
+'QBDMathlib.Ch17.Relay.splitBit' depends on axioms: [propext]
+order : Bool → Anchors ≃ Anchors
+'QBDMathlib.Ch17.Relay.order' does not depend on any axioms
+Y : Bool → Type
+'QBDMathlib.Ch17.Relay.Y' does not depend on any axioms
+W : Bool → Type
+'QBDMathlib.Ch17.Relay.W' does not depend on any axioms
+Boundary : Type
+'QBDMathlib.Ch17.Relay.Boundary' does not depend on any axioms
+KL : Bool → Bool → Type
+'QBDMathlib.Ch17.Relay.KL' does not depend on any axioms
+DL : Bool → Type
+'QBDMathlib.Ch17.Relay.DL' does not depend on any axioms
+num : Bool → ℕ
+'QBDMathlib.Ch17.Relay.num' depends on axioms: [propext, Classical.choice, Quot.sound]
+rankBell : Bool → Bool → ℕ
+'QBDMathlib.Ch17.Relay.rankBell' depends on axioms: [propext, Classical.choice, Quot.sound]
+dl : (c : Bool) → Fin (num c) ≃ DL c
+'QBDMathlib.Ch17.Relay.dl' depends on axioms: [propext, Classical.choice, Quot.sound]
+kl : (b c : Bool) → Fin (rankBell b c) ≃ KL b c
+'QBDMathlib.Ch17.Relay.kl' depends on axioms: [propext, Classical.choice, Quot.sound]
+scale : ℕ → ℂ
+'QBDMathlib.Ch17.Relay.scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+yPort : (b c : Bool) → Tag → DL c → KL b c → O !b → Y b
+'QBDMathlib.Ch17.Relay.yPort' depends on axioms: [propext, Quot.sound]
+wPort : (b c : Bool) → Tag → DL !c → KL b c → W b
+'QBDMathlib.Ch17.Relay.wPort' does not depend on any axioms
+@ket : {A : Type} → [DecidableEq A] → A → A → ℂ
+'QBDMathlib.Ch17.Relay.ket' depends on axioms: [propext, Classical.choice, Quot.sound]
+left : (b : Bool) → Tag → (c : Bool) → Matrix (Y b) (Fin (num c) × Fin (rankBell b c)) ℂ
+'QBDMathlib.Ch17.Relay.left' depends on axioms: [propext, Classical.choice, Quot.sound]
+right : (b : Bool) → Tag → (c : Bool) → Matrix (W b) (Fin (num !c) × Fin (rankBell b c)) ℂ
+'QBDMathlib.Ch17.Relay.right' depends on axioms: [propext, Classical.choice, Quot.sound]
+crossing : QBDMathlib.Ch17.Marked.Region → Bool
+'QBDMathlib.Ch17.Relay.crossing' does not depend on any axioms
+onY : QBDMathlib.Ch17.Marked.Region → Bool
+'QBDMathlib.Ch17.Relay.onY' depends on axioms: [propext]
+holds : QBDMathlib.Ch17.Marked.Region → QBDMathlib.Ch17.Marked.Label → Bool
+'QBDMathlib.Ch17.Relay.holds' depends on axioms: [propext]

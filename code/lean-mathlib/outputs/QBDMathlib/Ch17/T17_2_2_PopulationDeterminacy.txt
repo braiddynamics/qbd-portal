@@ -1,0 +1,9 @@
+QBDMathlib.Ch17.T17_2_2_PopulationDeterminacy
+QBDMathlib.Ch17.two_shared_witness.{u_1, u_2} {G : Type u_1} {Y : Type u_2} [Fintype G] [Fintype Y] [DecidableEq G]
+  {P : Table G Y} {i j : G} {y w : Y} (hij : i ≠ j) (hyw : y ≠ w) (hy : Shared P i j y) (hw : Shared P i j w) :
+  ∃ Φ Ψ,
+    Calibrated P Φ ∧ Calibrated P Ψ ∧ IsDensity (equalPair i j) ∧ Φ.map (equalPair i j) y y ≠ Ψ.map (equalPair i j) y y
+'QBDMathlib.Ch17.two_shared_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.population_determinacy.{u_1, u_2} {G : Type u_1} {Y : Type u_2} [Fintype G] [Fintype Y] [DecidableEq G]
+  (P : Table G Y) : PopulationDetermined P ↔ SingleOverlap P
+'QBDMathlib.Ch17.population_determinacy' depends on axioms: [propext, Classical.choice, Quot.sound]

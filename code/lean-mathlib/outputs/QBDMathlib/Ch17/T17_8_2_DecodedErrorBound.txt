@@ -1,0 +1,24 @@
+lake --no-cache env lean ../../research/holographic-dynamics/04-evidence/stage-1/17.8/Audit.lean
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+QBDMathlib.Ch17.Decoded.trace_defect {H : Type} [Fintype H] [DecidableEq H] {Z : Op H} (z : Matrix.IsHermitian Z) :
+  -tr Z ≤ tn Z
+'QBDMathlib.Ch17.Decoded.trace_defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Decoded.delta_ge {H K : Type} [Fintype H] [Fintype K] [DecidableEq K] {D : Op H →ₗ[ℂ] Op K}
+  {P X Y : Op H} (d : PTP D) (p : Projection P) (x : State X) (y : State Y) : leak P X ≤ delta D P X Y
+'QBDMathlib.Ch17.Decoded.delta_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Decoded.compare {H K : Type} [Fintype H] [Fintype K] [DecidableEq K] {D : Op H →ₗ[ℂ] Op K}
+  {P X Y : Op H} (d : PTP D) (p : Projection P) (x : State X) (y : State Y) (b : ℝ) (h : tn (D X - D (cut P X)) ≤ b) :
+  tn (D X - D Y) ≤ min 2 (b + delta D P X Y)
+'QBDMathlib.Ch17.Decoded.compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Decoded.decodedGeneral {H K : Type} [Fintype H] [Fintype K] [DecidableEq H] [DecidableEq K]
+  {D : Op H →ₗ[ℂ] Op K} {P X Y : Op H} (d : PTP D) (p : Projection P) (x : State X) (y : State Y) :
+  tn (D X - D Y) ≤ min 2 (gentle (leak P X) + delta D P X Y)
+'QBDMathlib.Ch17.Decoded.decodedGeneral' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Decoded.decodedErrorBound {H K L : Type} [Fintype H] [Fintype K] [Fintype L] [DecidableEq H]
+  [DecidableEq K] [DecidableEq L] {D : Op H →ₗ[ℂ] Op K} {X Y : Op H} {A : Type} [CStarAlgebra A] {V : Matrix H L ℂ}
+  {out : A →⋆ₐ[ℂ] Op K} {rep : A →⋆ₐ[ℂ] Op L} {pull : A →ₗ[ℂ] Op H} (d : PTP D) (r : Block D V out rep pull)
+  (x : State X) (y : State Y) :
+  tn (D X - D Y) ≤ min 2 (leak (V * V.conjTranspose) X + delta D (V * V.conjTranspose) X Y)
+'QBDMathlib.Ch17.Decoded.decodedErrorBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Decoded.ceiling {e t : ℝ} (h : t ≤ e) : gentle t ≤ gentle (min e (2 / 3))
+'QBDMathlib.Ch17.Decoded.ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]

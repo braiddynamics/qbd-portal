@@ -1,0 +1,9 @@
+QBDMathlib.Ch17.L17_3_3_GroupCancellation
+QBDMathlib.Ch17.group_cancellation.{u_1, u_2} {G : Type u_1} {B : Type u_2} [Fintype G] [DecidableEq G] [DecidableEq B]
+  {P : Table G G} {g : G → B} {E : G → Operator G} (h : IsMeasurement P E) (hs : GroupOverlap P g) (b : B) :
+  ∑ y with g y = b, E y = Matrix.diagonal fun i => ↑(groupRow P g i b)
+'QBDMathlib.Ch17.group_cancellation' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.forced_group_mass.{u_1, u_2} {G : Type u_1} {B : Type u_2} [Fintype G] [DecidableEq G] [DecidableEq B]
+  {P : Table G G} {g : G → B} {Φ : Channel G G} (h : Calibrated P Φ) (hs : GroupOverlap P g) (ρ : Operator G) (b : B) :
+  groupMass g (Φ.map ρ) b = ∑ i, ρ i i * ↑(groupRow P g i b)
+'QBDMathlib.Ch17.forced_group_mass' depends on axioms: [propext, Classical.choice, Quot.sound]

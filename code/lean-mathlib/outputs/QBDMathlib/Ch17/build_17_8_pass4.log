@@ -1,0 +1,5 @@
+lake --no-cache build QBDMathlib.Ch17.DecodedErrorDefs QBDMathlib.Ch17.L17_8_3_Compression QBDMathlib.Ch17.L17_8_4_Rigidity QBDMathlib.Ch17.L17_8_5_CrossTerms QBDMathlib.Ch17.L17_8_6_Escape QBDMathlib.Ch17.L17_8_7_PureProjection QBDMathlib.Ch17.L17_8_8_Discard QBDMathlib.Ch17.T17_8_2_DecodedErrorBound
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+✔ [6388/6389] Built QBDMathlib.Ch17.T17_8_2_DecodedErrorBound (47s)
+Build completed successfully (6389 jobs).
+exit 0

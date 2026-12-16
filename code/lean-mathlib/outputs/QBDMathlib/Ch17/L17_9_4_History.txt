@@ -1,0 +1,33 @@
+history_zero : ∀ (q : ℝ) (loc : QBDMathlib.Ch17.Holder),
+  QBDMathlib.Ch16.shannonEntropy (fine q (record loc)) -
+      QBDMathlib.Ch16.shannonEntropy (QBDMathlib.Ch17.Marked.weight q none) =
+    0
+'QBDMathlib.Ch17.Relay.Entropy.history_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+@mask : ∀ {I : Type} [Fintype I] [DecidableEq I] {X : QBDMathlib.Ch16.Cut.Op I},
+  Matrix.PosSemidef X →
+    ∀ (P : I → Prop) [inst : DecidablePred P],
+      Matrix.PosSemidef
+        (have this := fun i j => if P i ∧ P j then X i j else 0;
+        this)
+'QBDMathlib.Ch17.Relay.Entropy.mask' depends on axioms: [propext, Classical.choice, Quot.sound]
+@pin_psd : ∀ {I : Type} [Fintype I] [inst : DecidableEq I] (i : I)
+  {X : QBDMathlib.Ch16.Cut.Op QBDMathlib.Ch17.Relay.Payload}, Matrix.PosSemidef X → Matrix.PosSemidef (pin i X)
+'QBDMathlib.Ch17.Relay.Entropy.pin_psd' depends on axioms: [propext, Classical.choice, Quot.sound]
+@tick_psd : ∀ {q : ℝ} (h₀ : 0 ≤ q) (h₁ : q ≤ 1) (loc : QBDMathlib.Ch17.Holder)
+  {X : QBDMathlib.Ch16.Cut.Op QBDMathlib.Ch17.Relay.Payload}, Matrix.PosSemidef X → Matrix.PosSemidef (tick h₀ h₁ loc X)
+'QBDMathlib.Ch17.Relay.Entropy.tick_psd' depends on axioms: [propext, Classical.choice, Quot.sound]
+@tick_block : ∀ {q : ℝ} (h₀ : 0 ≤ q) (h₁ : q ≤ 1) (loc : QBDMathlib.Ch17.Holder)
+  (X : QBDMathlib.Ch16.Cut.Op QBDMathlib.Ch17.Relay.Payload) (s : QBDMathlib.Ch17.Relay.Tag),
+  QBDMathlib.Ch17.Relay.block (tick h₀ h₁ loc X) s = ↑(fine q (record loc) s) • X
+'QBDMathlib.Ch17.Relay.Entropy.tick_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+initial_block : ∀ (X : QBDMathlib.Ch16.Cut.Op QBDMathlib.Ch17.Relay.Payload) (s : QBDMathlib.Ch17.Relay.Tag),
+  QBDMathlib.Ch17.Relay.block (initial X) s = ↑(fine 0 blank s) • X
+'QBDMathlib.Ch17.Relay.Entropy.initial_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+@forget_density : ∀ {F I : Type} [inst : Fintype F] [inst_1 : Fintype I] {X : QBDMathlib.Ch16.Cut.Op (F × I)},
+  Matrix.PosSemidef X ∧ Matrix.trace X = 1 → Matrix.PosSemidef (forget X) ∧ Matrix.trace (forget X) = 1
+'QBDMathlib.Ch17.Relay.Entropy.forget_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+@state_trace : ∀ {X : QBDMathlib.Ch16.Cut.Op QBDMathlib.Ch17.Relay.Payload},
+  Matrix.trace X = 1 →
+    ∀ {Z : QBDMathlib.Ch17.Relay.State} {p : ℝ} {h : QBDMathlib.Ch17.Marked.Label → QBDMathlib.Ch17.Marked.History},
+      (∀ (s : QBDMathlib.Ch17.Relay.Tag), QBDMathlib.Ch17.Relay.block Z s = ↑(fine p h s) • X) → Matrix.trace Z = 1
+'QBDMathlib.Ch17.Relay.Entropy.state_trace' depends on axioms: [propext, Classical.choice, Quot.sound]

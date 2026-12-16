@@ -1,0 +1,7 @@
+lake --no-cache build QBDMathlib.Ch16.CutSectorDefs QBDMathlib.Ch16.L16_7_3_EncoderIsometry QBDMathlib.Ch16.L16_7_4_SectorErasure QBDMathlib.Ch16.L16_7_5_BlockSpectrum QBDMathlib.Ch16.L16_7_6_ProductEntropy QBDMathlib.Ch16.L16_7_7_OrthogonalMixture QBDMathlib.Ch16.T16_7_2_RecordedSectorEntropy
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+✔ [6854/6859] Built QBDMathlib.Ch16.L16_7_5_BlockSpectrum (11s)
+✔ [6856/6859] Built QBDMathlib.Ch16.L16_7_7_OrthogonalMixture (14s)
+✔ [6858/6859] Built QBDMathlib.Ch16.T16_7_2_RecordedSectorEntropy (15s)
+Build completed successfully (6859 jobs).
+exit 0

@@ -1,0 +1,111 @@
+lake --no-cache env lean C:\braid-dynamics\qbd-portal\research\holographic-dynamics\04-evidence\stage-1\17.3/Audit.lean
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+BEGIN GroupedPopulationDefs
+QBDMathlib.Ch17.groupMass.{u_1, u_2} {G : Type u_1} {B : Type u_2} [Fintype G] [DecidableEq B] (g : G → B)
+  (ρ : Operator G) (b : B) : ℂ
+'QBDMathlib.Ch17.groupMass' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.groupRow.{u_1, u_2} {G : Type u_1} {B : Type u_2} [Fintype G] [DecidableEq B] (P : Table G G)
+  (g : G → B) (i : G) (b : B) : ℝ
+'QBDMathlib.Ch17.groupRow' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.GroupOverlap.{u_1, u_2} {G : Type u_1} {B : Type u_2} [Fintype G] (P : Table G G) (g : G → B) : Prop
+'QBDMathlib.Ch17.GroupOverlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.EqualGroupRows.{u_1, u_2} {G : Type u_1} {B : Type u_2} [Fintype G] [DecidableEq B] (P : Table G G)
+  (g : G → B) : Prop
+'QBDMathlib.Ch17.EqualGroupRows' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.aggregation.{u_1, u_2} {G : Type u_1} {B : Type u_2} [DecidableEq B] (g : G → B) : Matrix G B ℝ
+'QBDMathlib.Ch17.aggregation' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.groupKernel.{u_2} {B : Type u_2} [Fintype B] (Q : Table B B) : Matrix B B ℂ
+'QBDMathlib.Ch17.groupKernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.TestedStep.{u_1} {G : Type u_1} [Fintype G] [DecidableEq G] (P : Table G G) : Type u_1
+'QBDMathlib.Ch17.TestedStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.evolve.{u_1} {G : Type u_1} [Fintype G] [DecidableEq G] {P : Table G G} (xs : List (TestedStep P))
+  (ρ : Operator G) : Operator G
+'QBDMathlib.Ch17.evolve' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.GroupPrediction.{u_1, u_2} {G : Type u_1} {B : Type u_2} [Fintype G] [Fintype B] [DecidableEq G]
+  [DecidableEq B] (P : Table G G) (g : G → B) : Prop
+'QBDMathlib.Ch17.GroupPrediction' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.GroupAgreement.{u_1, u_2} {G : Type u_1} {B : Type u_2} [Fintype G] [DecidableEq G] [DecidableEq B]
+  (P : Table G G) (g : G → B) : Prop
+'QBDMathlib.Ch17.GroupAgreement' depends on axioms: [propext, Classical.choice, Quot.sound]
+BEGIN L17_3_3_GroupCancellation
+QBDMathlib.Ch17.group_cancellation.{u_1, u_2} {G : Type u_1} {B : Type u_2} [Fintype G] [DecidableEq G] [DecidableEq B]
+  {P : Table G G} {g : G → B} {E : G → Operator G} (h : IsMeasurement P E) (hs : GroupOverlap P g) (b : B) :
+  ∑ y with g y = b, E y = Matrix.diagonal fun i => ↑(groupRow P g i b)
+'QBDMathlib.Ch17.group_cancellation' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.forced_group_mass.{u_1, u_2} {G : Type u_1} {B : Type u_2} [Fintype G] [DecidableEq G] [DecidableEq B]
+  {P : Table G G} {g : G → B} {Φ : Channel G G} (h : Calibrated P Φ) (hs : GroupOverlap P g) (ρ : Operator G) (b : B) :
+  groupMass g (Φ.map ρ) b = ∑ i, ρ i i * ↑(groupRow P g i b)
+'QBDMathlib.Ch17.forced_group_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+BEGIN L17_3_4_GroupPerturbation
+QBDMathlib.Ch17.group_perturbation.{u_1, u_2} {G : Type u_1} {B : Type u_2} [Fintype G] [DecidableEq G] [DecidableEq B]
+  {P : Table G G} {g : G → B} {i j y w : G} (hij : i ≠ j) (hd : g y ≠ g w) (hy : Shared P i j y) (hw : Shared P i j w) :
+  ∃ Φ Ψ,
+    Calibrated P Φ ∧
+      Calibrated P Ψ ∧
+        IsDensity (equalPair i j) ∧
+          groupMass g (Φ.map (equalPair i j)) (g y) ≠ groupMass g (Ψ.map (equalPair i j)) (g y)
+'QBDMathlib.Ch17.group_perturbation' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.agreement_overlap.{u_1, u_2} {G : Type u_1} {B : Type u_2} [Fintype G] [DecidableEq G] [DecidableEq B]
+  {P : Table G G} {g : G → B} (h : GroupAgreement P g) : GroupOverlap P g
+'QBDMathlib.Ch17.agreement_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+BEGIN L17_3_5_GroupRows
+QBDMathlib.Ch17.basis_group_mass.{u_1, u_2} {G : Type u_1} {B : Type u_2} [Fintype G] [DecidableEq G] [DecidableEq B]
+  (g : G → B) (i : G) (b : B) : groupMass g (Matrix.single i i 1) b = if g i = b then 1 else 0
+'QBDMathlib.Ch17.basis_group_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.basis_is_density.{u_1} {G : Type u_1} [Fintype G] [DecidableEq G] (i : G) :
+  IsDensity (Matrix.single i i 1)
+'QBDMathlib.Ch17.basis_is_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.agreement_rows.{u_1, u_2} {G : Type u_1} {B : Type u_2} [Fintype G] [DecidableEq G] [DecidableEq B]
+  {P : Table G G} {g : G → B} (h : GroupAgreement P g) : EqualGroupRows P g
+'QBDMathlib.Ch17.agreement_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+BEGIN L17_3_6_GroupFactor
+QBDMathlib.Ch17.group_row_normalized.{u_1, u_2} {G : Type u_1} {B : Type u_2} [Fintype G] [Fintype B] [DecidableEq B]
+  (P : Table G G) (g : G → B) (i : G) : ∑ b, groupRow P g i b = 1
+'QBDMathlib.Ch17.group_row_normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.group_intertwining.{u_1, u_2} {G : Type u_1} {B : Type u_2} [Fintype G] [Fintype B] [DecidableEq B]
+  (P : Table G G) (g : G → B) (Q : Table B B) :
+  Matrix.of P.p * aggregation g = aggregation g * Matrix.of Q.p ↔ ∀ (i : G) (b : B), groupRow P g i b = Q.p (g i) b
+'QBDMathlib.Ch17.group_intertwining' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.group_factor.{u_1, u_2} {G : Type u_1} {B : Type u_2} [Fintype G] [Fintype B] [DecidableEq B]
+  {P : Table G G} {g : G → B} (hg : Function.Surjective g) (hr : EqualGroupRows P g) :
+  ∃ Q, Matrix.of P.p * aggregation g = aggregation g * Matrix.of Q.p
+'QBDMathlib.Ch17.group_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.grouped_pullback.{u_1, u_2} {G : Type u_1} {B : Type u_2} [Fintype G] [Fintype B] [DecidableEq G]
+  [DecidableEq B] {P : Table G G} {g : G → B} {Q : Table B B} (hs : GroupOverlap P g)
+  (he : Matrix.of P.p * aggregation g = aggregation g * Matrix.of Q.p) {Φ : Channel G G} (h : Calibrated P Φ)
+  (ρ : Operator G) : groupMass g (Φ.map ρ) = Matrix.vecMul (groupMass g ρ) (groupKernel Q)
+'QBDMathlib.Ch17.grouped_pullback' depends on axioms: [propext, Classical.choice, Quot.sound]
+BEGIN L17_3_7_GroupComposition
+QBDMathlib.Ch17.group_composition.{u_1, u_2} {G : Type u_1} {B : Type u_2} [Fintype G] [Fintype B] [DecidableEq B]
+  {g : G → B} {F H : Operator G → Operator G} {M N : Matrix B B ℂ}
+  (hf : ∀ (ρ : Operator G), groupMass g (F ρ) = Matrix.vecMul (groupMass g ρ) M)
+  (hh : ∀ (ρ : Operator G), groupMass g (H ρ) = Matrix.vecMul (groupMass g ρ) N) (ρ : Operator G) :
+  groupMass g (H (F ρ)) = Matrix.vecMul (groupMass g ρ) (M * N)
+'QBDMathlib.Ch17.group_composition' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.group_iteration.{u_1, u_2} {G : Type u_1} {B : Type u_2} [Fintype G] [Fintype B] [DecidableEq G]
+  [DecidableEq B] {P : Table G G} {g : G → B} {M : Matrix B B ℂ}
+  (h : ∀ (Φ : TestedStep P) (ρ : Operator G), groupMass g ((↑Φ).map ρ) = Matrix.vecMul (groupMass g ρ) M)
+  (xs : List (TestedStep P)) (ρ : Operator G) :
+  groupMass g (evolve xs ρ) = Matrix.vecMul (groupMass g ρ) (M ^ xs.length)
+'QBDMathlib.Ch17.group_iteration' depends on axioms: [propext, Classical.choice, Quot.sound]
+BEGIN T17_3_2_GroupedPopulationClosure
+QBDMathlib.Ch17.prediction_agreement.{u_1, u_2} {G : Type u_1} {B : Type u_2} [Fintype G] [Fintype B] [DecidableEq G]
+  [DecidableEq B] {P : Table G G} {g : G → B} (h : GroupPrediction P g) : GroupAgreement P g
+'QBDMathlib.Ch17.prediction_agreement' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.prediction_of_factor.{u_1, u_2} {G : Type u_1} {B : Type u_2} [Fintype G] [Fintype B] [DecidableEq G]
+  [DecidableEq B] {P : Table G G} {g : G → B} {Q : Table B B} (hs : GroupOverlap P g)
+  (he : Matrix.of P.p * aggregation g = aggregation g * Matrix.of Q.p) : GroupPrediction P g
+'QBDMathlib.Ch17.prediction_of_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.prediction_of_rows.{u_1, u_2} {G : Type u_1} {B : Type u_2} [Fintype G] [Fintype B] [DecidableEq G]
+  [DecidableEq B] {P : Table G G} {g : G → B} (hg : Function.Surjective g) (hs : GroupOverlap P g)
+  (hr : EqualGroupRows P g) : GroupPrediction P g
+'QBDMathlib.Ch17.prediction_of_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.grouped_population_closure.{u_1, u_2} {G : Type u_1} {B : Type u_2} [Fintype G] [Fintype B]
+  [DecidableEq G] [DecidableEq B] (P : Table G G) {g : G → B} (hg : Function.Surjective g) :
+  GroupPrediction P g ↔ GroupOverlap P g ∧ EqualGroupRows P g
+'QBDMathlib.Ch17.grouped_population_closure' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.grouped_population_matrix.{u_1, u_2} {G : Type u_1} {B : Type u_2} [Fintype G] [Fintype B]
+  [DecidableEq G] [DecidableEq B] (P : Table G G) {g : G → B} (hg : Function.Surjective g) :
+  GroupPrediction P g ↔ GroupOverlap P g ∧ ∃ Q, Matrix.of P.p * aggregation g = aggregation g * Matrix.of Q.p
+'QBDMathlib.Ch17.grouped_population_matrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0

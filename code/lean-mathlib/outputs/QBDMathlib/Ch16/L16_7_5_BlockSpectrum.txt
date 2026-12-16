@@ -1,0 +1,75 @@
+@marginal_psd : ∀ {S : Type u_1} {A : Type u_2} {B : Type u_3} [inst : Fintype A] [inst_1 : Fintype B] (c : Code S A B)
+  {ρ : Op (Logical c)}, Matrix.PosSemidef ρ → ∀ (s : S), Matrix.PosSemidef (marginal c ρ s)
+'QBDMathlib.Ch16.Cut.marginal_psd' depends on axioms: [propext, Classical.choice, Quot.sound]
+@trace_mass : ∀ {S : Type u_1} {A : Type u_2} {B : Type u_3} [inst : Fintype A] [inst_1 : Fintype B] (c : Code S A B)
+  {ρ : Op (Logical c)}, Matrix.PosSemidef ρ → ∀ (s : S), Matrix.trace (marginal c ρ s) = ↑(mass c ρ s)
+'QBDMathlib.Ch16.Cut.trace_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+@mass_nonneg : ∀ {S : Type u_1} {A : Type u_2} {B : Type u_3} [inst : Fintype A] [inst_1 : Fintype B] (c : Code S A B)
+  {ρ : Op (Logical c)}, Matrix.PosSemidef ρ → ∀ (s : S), 0 ≤ mass c ρ s
+'QBDMathlib.Ch16.Cut.mass_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+@base : {S : Type u_1} →
+  {A : Type u_2} →
+    {B : Type u_3} →
+      [inst : Fintype A] → [inst_1 : Fintype B] → (c : Code S A B) → Op (Logical c) → (s : S) → Op (L c s)
+'QBDMathlib.Ch16.Cut.base' depends on axioms: [propext, Classical.choice, Quot.sound]
+@base_psd : ∀ {S : Type u_1} {A : Type u_2} {B : Type u_3} [inst : Fintype A] [inst_1 : Fintype B] (c : Code S A B)
+  {ρ : Op (Logical c)}, Matrix.PosSemidef ρ → ∀ (s : S), Matrix.PosSemidef (base c ρ s)
+'QBDMathlib.Ch16.Cut.base_psd' depends on axioms: [propext, Classical.choice, Quot.sound]
+@rescale : ∀ {S : Type u_1} {A : Type u_2} {B : Type u_3} [inst : Fintype A] [inst_1 : Fintype B] (c : Code S A B)
+  {ρ : Op (Logical c)}, Matrix.PosSemidef ρ → ∀ (s : S), ↑(mass c ρ s) • base c ρ s = marginal c ρ s
+'QBDMathlib.Ch16.Cut.rescale' depends on axioms: [propext, Classical.choice, Quot.sound]
+@logicalWeights : {S : Type u_1} →
+  {A : Type u_2} →
+    {B : Type u_3} →
+      [inst : Fintype A] →
+        [inst_1 : Fintype B] → (c : Code S A B) → {ρ : Op (Logical c)} → Matrix.PosSemidef ρ → (s : S) → L c s → ℝ
+'QBDMathlib.Ch16.Cut.logicalWeights' depends on axioms: [propext, Classical.choice, Quot.sound]
+@U : {S : Type u_1} →
+  {A : Type u_2} →
+    {B : Type u_3} →
+      [inst : Fintype A] →
+        [inst_1 : Fintype B] → (c : Code S A B) → {ρ : Op (Logical c)} → Matrix.PosSemidef ρ → (s : S) → Op (L c s)
+'QBDMathlib.Ch16.Cut.U' depends on axioms: [propext, Classical.choice, Quot.sound]
+@modes : {S : Type u_1} →
+  {A : Type u_2} →
+    {B : Type u_3} →
+      [inst : Fintype A] →
+        [inst_1 : Fintype B] →
+          (c : Code S A B) → {ρ : Op (Logical c)} → Matrix.PosSemidef ρ → (s : S) → Matrix A (L c s × D c s) ℂ
+'QBDMathlib.Ch16.Cut.modes' depends on axioms: [propext, Classical.choice, Quot.sound]
+@weights : {S : Type u_1} →
+  {A : Type u_2} →
+    {B : Type u_3} →
+      [inst : Fintype A] →
+        [inst_1 : Fintype B] →
+          (c : Code S A B) → {ρ : Op (Logical c)} → Matrix.PosSemidef ρ → (s : S) → L c s × D c s → ℝ
+'QBDMathlib.Ch16.Cut.weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+@logical_sum : ∀ {S : Type u_1} {A : Type u_2} {B : Type u_3} [inst : Fintype A] [inst_1 : Fintype B] (c : Code S A B)
+  {ρ : Op (Logical c)} (h : Matrix.PosSemidef ρ) (s : S), 0 < mass c ρ s → ∑ i, logicalWeights c h s i = 1
+'QBDMathlib.Ch16.Cut.logical_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+@modes_iso : ∀ {S : Type u_1} {A : Type u_2} {B : Type u_3} [inst : Fintype A] [inst_1 : Fintype B] (c : Code S A B)
+  {ρ : Op (Logical c)} (h : Matrix.PosSemidef ρ) (s : S), (modes c h s).conjTranspose * modes c h s = 1
+'QBDMathlib.Ch16.Cut.modes_iso' depends on axioms: [propext, Classical.choice, Quot.sound]
+@modes_orth : ∀ {S : Type u_1} {A : Type u_2} {B : Type u_3} [inst : Fintype A] [inst_1 : Fintype B] (c : Code S A B)
+  {ρ : Op (Logical c)} (h : Matrix.PosSemidef ρ) (s t : S), s ≠ t → (modes c h s).conjTranspose * modes c h t = 0
+'QBDMathlib.Ch16.Cut.modes_orth' depends on axioms: [propext, Classical.choice, Quot.sound]
+@block_diagonal : ∀ {S : Type u_1} {A : Type u_2} {B : Type u_3} [inst : Fintype A] [inst_1 : Fintype B]
+  (c : Code S A B) {ρ : Op (Logical c)} (h : Matrix.PosSemidef ρ) (s : S),
+  c.W s * QBDMathlib.Ch16.tensor (base c ρ s) (ancilla c s) * (c.W s).conjTranspose =
+    (modes c h s * Matrix.diagonal fun x => ↑(weights c h s x)) * (modes c h s).conjTranspose
+'QBDMathlib.Ch16.Cut.block_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+@iso_card : ∀ {A : Type u_1} [inst : Fintype A] {I : Type u_2} [inst_1 : Fintype I] [inst_2 : DecidableEq I]
+  (W : Matrix A I ℂ), W.conjTranspose * W = 1 → Fintype.card I ≤ Fintype.card A
+'QBDMathlib.Ch16.Cut.iso_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+@retained_sector : ∀ {S : Type u_1} {A : Type u_2} {B : Type u_3} [inst : Fintype S] [inst_1 : Fintype A]
+  [inst_2 : Fintype B] (c : Code S A B) (ρ : Op (Logical c)) (s : S),
+  leftRange c s * retained c ρ * leftRange c s =
+    c.W s * QBDMathlib.Ch16.tensor (marginal c ρ s) (ancilla c s) * (c.W s).conjTranspose
+'QBDMathlib.Ch16.Cut.retained_sector' depends on axioms: [propext, Classical.choice, Quot.sound]
+@block_spectrum : ∀ {S : Type u_1} {A : Type u_2} {B : Type u_3} [inst : Fintype S] [inst_1 : Fintype A]
+  [inst_2 : Fintype B] (c : Code S A B) {ρ : Op (Logical c)} [inst_3 : DecidableEq A] (h : Matrix.PosSemidef ρ) (s : S),
+  0 < mass c ρ s →
+    ((↑(mass c ρ s))⁻¹ • (leftRange c s * retained c ρ * leftRange c s)).charpoly =
+      Polynomial.X ^ (Fintype.card A - Fintype.card (L c s × D c s)) *
+        ∏ x, (Polynomial.X - Polynomial.C ↑(weights c h s x))
+'QBDMathlib.Ch16.Cut.block_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]

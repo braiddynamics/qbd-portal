@@ -1,0 +1,5 @@
+lake --no-cache build QBDMathlib.Ch16.SourcedTransformBalls QBDMathlib.Ch16.SourcedTransformGaussian QBDMathlib.Ch16.SourcedTransformSeparation QBDMathlib.Ch16.SourcedTransformDensity QBDMathlib.Ch16.SourcedTransformSlice QBDMathlib.Ch16.SourcedTransform
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+✔ [7394/7395] Built QBDMathlib.Ch16.SourcedTransform (10s)
+Build completed successfully (7395 jobs).
+exit 0

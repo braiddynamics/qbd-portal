@@ -1,0 +1,21 @@
+dxz : (n : ℕ) → MeasureTheory.Measure (Half n)
+'QBDMathlib.Ch16.Sourced.Balls.dxz' depends on axioms: [propext, Classical.choice, Quot.sound]
+open_chart : ∀ (n : ℕ), Topology.IsOpenEmbedding (Prod.map id Subtype.val)
+'QBDMathlib.Ch16.Sourced.Balls.open_chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+dxz_positive : ∀ (n : ℕ), (dxz n).IsOpenPosMeasure
+'QBDMathlib.Ch16.Sourced.Balls.dxz_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+dxz_compact : ∀ (n : ℕ), MeasureTheory.IsFiniteMeasureOnCompacts (dxz n)
+'QBDMathlib.Ch16.Sourced.Balls.dxz_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ae_zero : ∀ {n : ℕ} {μ : MeasureTheory.Measure (Half n)} {f : Half n → ℝ},
+  MeasureTheory.Integrable f μ → (∀ (c : Space n) (t : ℝ), 0 < t → weighted μ f c t = 0) → f =ᵐ[μ] 0
+'QBDMathlib.Ch16.Sourced.Balls.ae_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+@recover : ∀ {n : ℕ} {μ : MeasureTheory.Measure (Half n)} {f : Half n → ℝ} [μ.IsOpenPosMeasure],
+  Continuous f → MeasureTheory.Integrable f μ → (∀ (c : Space n) (t : ℝ), 0 < t → weighted μ f c t = 0) → f = 0
+'QBDMathlib.Ch16.Sourced.Balls.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+@injective : ∀ {n : ℕ} {f g : Half n → ℝ},
+  Continuous f →
+    MeasureTheory.Integrable f (dxz n) →
+      Continuous g →
+        MeasureTheory.Integrable g (dxz n) →
+          (∀ (c : Space n) (t : ℝ), 0 < t → weighted (dxz n) f c t = weighted (dxz n) g c t) → f = g
+'QBDMathlib.Ch16.Sourced.Balls.injective' depends on axioms: [propext, Classical.choice, Quot.sound]

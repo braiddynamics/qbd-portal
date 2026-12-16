@@ -1,0 +1,12 @@
+lake --no-cache build QBDMathlib.Ch17.L17_9_3_FineEntropy
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+⚠ [6938/6939] Built QBDMathlib.Ch17.L17_9_3_FineEntropy (23s)
+warning: QBDMathlib/Ch17/L17_9_3_FineEntropy.lean:28:48: This simp argument is unused:
+  Fintype.sum_option
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [e, shannonEntropy, Fintype.sum_sum_type, weight, a, b, J, binary]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Build completed successfully (6939 jobs).
+exit 0

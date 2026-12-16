@@ -1,0 +1,4 @@
+lake --no-cache build QBDMathlib.Ch17.OffsetWitnessDefs QBDMathlib.Ch17.L17_5_3_ParitySupports QBDMathlib.Ch17.L17_5_4_ComputationalRanks QBDMathlib.Ch17.L17_5_5_LocalInvolution QBDMathlib.Ch17.L17_5_6_ConjugateRanks QBDMathlib.Ch17.L17_5_7_FlaggedIsometry QBDMathlib.Ch17.L17_5_8_SpectralExchange QBDMathlib.Ch17.L17_5_9_ReferenceRecovery QBDMathlib.Ch17.L17_5_10_FirstOffset QBDMathlib.Ch17.L17_5_11_SecondOffset QBDMathlib.Ch17.T17_5_2_NoncommutingCentralOffsets
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Build completed successfully (6895 jobs).
+exit 0

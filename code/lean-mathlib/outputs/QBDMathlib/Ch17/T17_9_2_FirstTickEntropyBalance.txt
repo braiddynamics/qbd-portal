@@ -1,0 +1,29 @@
+@conditional_balance : ∀ {q : ℝ} (h₀ : 0 ≤ q) (h₁ : q ≤ 1) (loc : QBDMathlib.Ch17.Holder)
+  (r : QBDMathlib.Ch17.Marked.Region) {X : QBDMathlib.Ch16.Cut.Op QBDMathlib.Ch17.Relay.Payload},
+  QBDMathlib.Ch17.IsDensity X → change h₀ h₁ loc r X = J q - q * bitCost + eta r * q * conditional r X
+'QBDMathlib.Ch17.Relay.Entropy.conditional_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+@reference_balance : ∀ {q : ℝ} (h₀ : 0 ≤ q) (h₁ : q ≤ 1) (loc : QBDMathlib.Ch17.Holder)
+  (r : QBDMathlib.Ch17.Marked.Region) {F : Type} [inst : Fintype F]
+  {X : QBDMathlib.Ch16.Cut.Op (F × QBDMathlib.Ch17.Relay.Payload)},
+  QBDMathlib.Ch17.IsDensity X → change h₀ h₁ loc r (forget X) = J q - q * bitCost + eta r * q * conditional r (forget X)
+'QBDMathlib.Ch17.Relay.Entropy.reference_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+@firstTickEntropyBalance : ∀ {q : ℝ} (h₀ : 0 ≤ q) (h₁ : q ≤ 1) (loc : QBDMathlib.Ch17.Holder)
+  (r : QBDMathlib.Ch17.Marked.Region) {F : Type} [inst : Fintype F]
+  {A : QBDMathlib.Ch16.Cut.Op QBDMathlib.Ch17.Relay.Anchors}
+  {R : QBDMathlib.Ch16.Cut.Op (F × QBDMathlib.Ch17.Relay.Bit)},
+  QBDMathlib.Ch17.IsDensity A →
+    QBDMathlib.Ch17.IsDensity R →
+      change h₀ h₁ loc r (QBDMathlib.Ch16.tensor A (forget R)) =
+        J q - q * bitCost + eta r * q * QBDMathlib.Ch16.vonNeumannEntropy (forget R)
+'QBDMathlib.Ch17.Relay.Entropy.firstTickEntropyBalance' depends on axioms: [propext, Classical.choice, Quot.sound]
+@trace_product : ∀ {F : Type} [inst : Fintype F] (A : QBDMathlib.Ch16.Cut.Op QBDMathlib.Ch17.Relay.Anchors)
+  (R : QBDMathlib.Ch16.Cut.Op (F × QBDMathlib.Ch17.Relay.Bit)),
+  forget
+      (have this := fun i j => A i.2.1 j.2.1 * R (i.1, i.2.2) (j.1, j.2.2);
+      this) =
+    QBDMathlib.Ch16.tensor A (forget R)
+'QBDMathlib.Ch17.Relay.Entropy.trace_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+@forget_step : ∀ {q : ℝ} (h₀ : 0 ≤ q) (h₁ : q ≤ 1) (loc : QBDMathlib.Ch17.Holder) {F : Type} [inst : Fintype F]
+  (X : QBDMathlib.Ch16.Cut.Op (F × QBDMathlib.Ch17.Relay.Source)),
+  forget (QBDMathlib.Ch17.Relay.step h₀ h₁ loc false X) = QBDMathlib.Ch17.Relay.layer h₀ h₁ loc false (forget X)
+'QBDMathlib.Ch17.Relay.Entropy.forget_step' depends on axioms: [propext, Classical.choice, Quot.sound]

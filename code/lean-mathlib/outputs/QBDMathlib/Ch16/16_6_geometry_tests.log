@@ -1,0 +1,6 @@
+'time_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'space_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'point_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'unscaled_modes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'correction_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0

@@ -1,0 +1,132 @@
+lake --no-cache build QBDMathlib.Ch17.L17_9_6_Matter
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+✖ [6944/6945] Building QBDMathlib.Ch17.L17_9_6_Matter (17s)
+trace: .> LEAN_PATH=D:\lean\packages\v4.36.0\Cli\.lake\build\lib\lean;D:\lean\packages\v4.36.0\batteries\.lake\build\lib\lean;D:\lean\packages\v4.36.0\Qq\.lake\build\lib\lean;D:\lean\packages\v4.36.0\aesop\.lake\build\lib\lean;D:\lean\packages\v4.36.0\proofwidgets\.lake\build\lib\lean;D:\lean\packages\v4.36.0\importGraph\.lake\build\lib\lean;D:\lean\packages\v4.36.0\LeanSearchClient\.lake\build\lib\lean;D:\lean\packages\v4.36.0\plausible\.lake\build\lib\lean;D:\lean\packages\v4.36.0\mathlib\.lake\build\lib\lean;C:\braid-dynamics\qbd-portal\code\lean\.lake\build\lib\lean;C:\braid-dynamics\qbd-portal\code\lean-mathlib\.lake\build\lib\lean d:\lean\elan\toolchains\leanprover--lean4---v4.36.0\bin\lean.exe C:\braid-dynamics\qbd-portal\code\lean-mathlib\QBDMathlib\Ch17\L17_9_6_Matter.lean -o C:\braid-dynamics\qbd-portal\code\lean-mathlib\.lake\build\lib\lean\QBDMathlib\Ch17\L17_9_6_Matter.olean -i C:\braid-dynamics\qbd-portal\code\lean-mathlib\.lake\build\lib\lean\QBDMathlib\Ch17\L17_9_6_Matter.ilean -c C:\braid-dynamics\qbd-portal\code\lean-mathlib\.lake\build\ir\QBDMathlib\Ch17\L17_9_6_Matter.c --setup C:\braid-dynamics\qbd-portal\code\lean-mathlib\.lake\build\ir\QBDMathlib\Ch17\L17_9_6_Matter.setup.json --json
+error: QBDMathlib/Ch17/L17_9_6_Matter.lean:31:52: unsolved goals
+A : Op Anchors
+Q : Op Bit
+b : Bool
+i j : DL true
+⊢ A ((order b).symm (i.1, 0, 0)) ((order b).symm (j.1, 0, 0)) * Q i.2 j.2 +
+        A ((order b).symm (i.1, 0, 1)) ((order b).symm (j.1, 0, 1)) * Q i.2 j.2 +
+      (A ((order b).symm (i.1, 1, 0)) ((order b).symm (j.1, 1, 0)) * Q i.2 j.2 +
+        A ((order b).symm (i.1, 1, 1)) ((order b).symm (j.1, 1, 1)) * Q i.2 j.2) =
+    (A ((order b).symm (i.1, 0, 0)) ((order b).symm (j.1, 0, 0)) +
+          A ((order b).symm (i.1, 0, 1)) ((order b).symm (j.1, 0, 1)) +
+        (A ((order b).symm (i.1, 1, 0)) ((order b).symm (j.1, 1, 0)) +
+          A ((order b).symm (i.1, 1, 1)) ((order b).symm (j.1, 1, 1)))) *
+      Q i.2 j.2
+warning: QBDMathlib/Ch17/L17_9_6_Matter.lean:34:30: This simp argument is unused:
+  Matrix.sum_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [yData, parts, splitBit, localD, forget, anchorOrder, Fintype.sum_prod_type, O, tensor,
+    kroneckerMap_apply, Finset.sum_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QBDMathlib/Ch17/L17_9_6_Matter.lean:34:47: This simp argument is unused:
+  Finset.sum_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [yData, parts, splitBit, localD, forget, anchorOrder, Fintype.sum_prod_type, O, tensor,
+    kroneckerMap_apply, Matrix.sum_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: QBDMathlib/Ch17/L17_9_6_Matter.lean:37:54: unsolved goals
+A : Op Anchors
+Q : Op Bit
+b : Bool
+i j : DL !false
+⊢ A ((order b).symm ((0, 0), i.1)) ((order b).symm ((0, 0), j.1)) * Q i.2 j.2 +
+        A ((order b).symm ((0, 1), i.1)) ((order b).symm ((0, 1), j.1)) * Q i.2 j.2 +
+      (A ((order b).symm ((1, 0), i.1)) ((order b).symm ((1, 0), j.1)) * Q i.2 j.2 +
+        A ((order b).symm ((1, 1), i.1)) ((order b).symm ((1, 1), j.1)) * Q i.2 j.2) =
+    (A ((order b).symm ((0, 0), i.1)) ((order b).symm ((0, 0), j.1)) +
+          A ((order b).symm ((0, 1), i.1)) ((order b).symm ((0, 1), j.1)) +
+        (A ((order b).symm ((1, 0), i.1)) ((order b).symm ((1, 0), j.1)) +
+          A ((order b).symm ((1, 1), i.1)) ((order b).symm ((1, 1), j.1)))) *
+      Q i.2 j.2
+warning: QBDMathlib/Ch17/L17_9_6_Matter.lean:40:30: This simp argument is unused:
+  Matrix.sum_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [wData, parts, splitBit, localD, forget, anchorOrder, Fintype.sum_prod_type, O, tensor,
+    kroneckerMap_apply, Finset.sum_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QBDMathlib/Ch17/L17_9_6_Matter.lean:40:47: This simp argument is unused:
+  Finset.sum_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [wData, parts, splitBit, localD, forget, anchorOrder, Fintype.sum_prod_type, O, tensor,
+    kroneckerMap_apply, Matrix.sum_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QBDMathlib/Ch17/L17_9_6_Matter.lean:46:30: This simp argument is unused:
+  Matrix.sum_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [yData, parts, splitBit, localD, forget, anchorOrder, Fintype.sum_prod_type, O, tensor,
+    kroneckerMap_apply, dropUnit, ← Finset.mul_sum, show ∑ i : Fin 2, Q i i = 1 from ht]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QBDMathlib/Ch17/L17_9_6_Matter.lean:53:30: This simp argument is unused:
+  Matrix.sum_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [wData, parts, splitBit, localD, forget, anchorOrder, Fintype.sum_prod_type, O, tensor,
+    kroneckerMap_apply, dropUnit, ← Finset.mul_sum, show ∑ i : Fin 2, Q i i = 1 from ht]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: QBDMathlib/Ch17/L17_9_6_Matter.lean:57:52: unsolved goals
+case false
+A : Op Anchors
+Q : Op Bit
+r : Region
+ha : IsDensity A
+hq : IsDensity Q
+hd : IsDensity (localD (crossing r) false A)
+he : onY r = false
+⊢ vonNeumannEntropy (localD (crossing r) false A) + vonNeumannEntropy Q -
+      vonNeumannEntropy (wData (crossing r) (!false) (A ⊗ₘ Q)) =
+    vonNeumannEntropy Q
+
+case true
+A : Op Anchors
+Q : Op Bit
+r : Region
+ha : IsDensity A
+hq : IsDensity Q
+hd : IsDensity (localD (crossing r) true A)
+he : onY r = true
+⊢ vonNeumannEntropy (localD (crossing r) true A) + vonNeumannEntropy Q -
+      vonNeumannEntropy (yData (crossing r) (!true) (A ⊗ₘ Q)) =
+    vonNeumannEntropy Q
+warning: QBDMathlib/Ch17/L17_9_6_Matter.lean:61:15: This simp argument is unused:
+  Bool.not_false
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Bool.not_true, ite_true, Bool.false_eq_true, ite_false, y_joint, w_joint, y_alone _ hq.2,
+    w_alone _ hq.2, entropy_perm, additive hd.1.isHermitian hq.1.isHermitian hd.2 hq.2, add_sub_cancel_left]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QBDMathlib/Ch17/L17_9_6_Matter.lean:61:30: This simp argument is unused:
+  Bool.not_true
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Bool.not_false, ite_true, Bool.false_eq_true, ite_false, y_joint, w_joint, y_alone _ hq.2,
+    w_alone _ hq.2, entropy_perm, additive hd.1.isHermitian hq.1.isHermitian hd.2 hq.2, add_sub_cancel_left]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QBDMathlib/Ch17/L17_9_6_Matter.lean:63:59: This simp argument is unused:
+  add_sub_cancel_left
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Bool.not_false, Bool.not_true, ite_true, Bool.false_eq_true, ite_false, y_joint, w_joint,
+    y_alone _ hq.2, w_alone _ hq.2, entropy_perm, additive hd.1.isHermitian hq.1.isHermitian hd.2 hq.2]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Some required targets logged failures:
+- QBDMathlib.Ch17.L17_9_6_Matter
+error: build failed
+exit 1

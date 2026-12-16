@@ -1,0 +1,26 @@
+@trace_perm : ∀ {I K : Type} [inst : Fintype I] [inst_1 : Fintype K] (e : K ≃ I) (X : QBDMathlib.Ch16.Cut.Op I),
+  (Matrix.submatrix X ⇑e ⇑e).trace = Matrix.trace X
+'QBDMathlib.Ch17.Relay.Entropy.trace_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+@entropy_perm : ∀ {I K : Type} [inst : Fintype I] [inst_1 : Fintype K] [inst_2 : DecidableEq I] [inst_3 : DecidableEq K]
+  (e : K ≃ I) (X : QBDMathlib.Ch16.Cut.Op I),
+  QBDMathlib.Ch16.vonNeumannEntropy (Matrix.submatrix X ⇑e ⇑e) = QBDMathlib.Ch16.vonNeumannEntropy X
+'QBDMathlib.Ch17.Relay.Entropy.entropy_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+@diagonal_S : ∀ {I : Type} [inst : Fintype I] [inst_1 : DecidableEq I] (V : QBDMathlib.Ch16.Cut.Op I),
+  Matrix.conjTranspose V * V = 1 →
+    ∀ (p : I → ℝ),
+      ∑ i, p i = 1 →
+        QBDMathlib.Ch16.vonNeumannEntropy ((V * Matrix.diagonal fun i => ↑(p i)) * Matrix.conjTranspose V) =
+          QBDMathlib.Ch16.shannonEntropy p
+'QBDMathlib.Ch17.Relay.Entropy.diagonal_S' depends on axioms: [propext, Classical.choice, Quot.sound]
+@eig_sum : ∀ {I : Type} [inst : Fintype I] [inst_1 : DecidableEq I] {X : QBDMathlib.Ch16.Cut.Op I}
+  (hx : Matrix.IsHermitian X), Matrix.trace X = 1 → ∑ i, hx.eigenvalues i = 1
+'QBDMathlib.Ch17.Relay.Entropy.eig_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+@additive : ∀ {I K : Type} [inst : Fintype I] [inst_1 : Fintype K] [inst_2 : DecidableEq I] [inst_3 : DecidableEq K]
+  {X : QBDMathlib.Ch16.Cut.Op I} {Y : QBDMathlib.Ch16.Cut.Op K},
+  Matrix.IsHermitian X →
+    Matrix.IsHermitian Y →
+      Matrix.trace X = 1 →
+        Matrix.trace Y = 1 →
+          QBDMathlib.Ch16.vonNeumannEntropy (QBDMathlib.Ch16.tensor X Y) =
+            QBDMathlib.Ch16.vonNeumannEntropy X + QBDMathlib.Ch16.vonNeumannEntropy Y
+'QBDMathlib.Ch17.Relay.Entropy.additive' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,26 @@
+@kernel : {n : ℕ} → Space n → (s : ℝ) → 0 ≤ s → BoundedContinuousFunction (Half n) ℝ
+'QBDMathlib.Ch16.Sourced.Balls.kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+@kernel_apply : ∀ {n : ℕ} (c : Space n) (s : ℝ) (hs : 0 ≤ s) (p : Half n),
+  (kernel c s hs) p = Real.exp (-s * square c p)
+'QBDMathlib.Ch16.Sourced.Balls.kernel_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+@kernel_zero : ∀ {n : ℕ} (c : Space n), kernel c 0 ⋯ = 1
+'QBDMathlib.Ch16.Sourced.Balls.kernel_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+generators : (n : ℕ) → Set (BoundedContinuousFunction (Half n) ℝ)
+'QBDMathlib.Ch16.Sourced.Balls.generators' depends on axioms: [propext, Classical.choice, Quot.sound]
+tests : (n : ℕ) → Submodule ℝ (BoundedContinuousFunction (Half n) ℝ)
+'QBDMathlib.Ch16.Sourced.Balls.tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+@kernel_mem : ∀ {n : ℕ} (c : Space n) (s : ℝ) (hs : 0 ≤ s), kernel c s hs ∈ tests n
+'QBDMathlib.Ch16.Sourced.Balls.kernel_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+@kernel_product : ∀ {n : ℕ} (a b : Space n) (s t : ℝ) (hs : 0 ≤ s) (ht : 0 ≤ t), kernel a s hs * kernel b t ht ∈ tests n
+'QBDMathlib.Ch16.Sourced.Balls.kernel_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+gaussianAlgebra : (n : ℕ) → StarSubalgebra ℝ (BoundedContinuousFunction (Half n) ℝ)
+'QBDMathlib.Ch16.Sourced.Balls.gaussianAlgebra' depends on axioms: [propext, Classical.choice, Quot.sound]
+@square_separates : ∀ {n : ℕ} {p q : Half n}, (∀ (c : Space n), square c p = square c q) → p = q
+'QBDMathlib.Ch16.Sourced.Balls.square_separates' depends on axioms: [propext, Classical.choice, Quot.sound]
+gaussian_separates : ∀ (n : ℕ),
+  (StarSubalgebra.map (BoundedContinuousFunction.toContinuousMapStarₐ ℝ) (gaussianAlgebra n)).SeparatesPoints
+'QBDMathlib.Ch16.Sourced.Balls.gaussian_separates' depends on axioms: [propext, Classical.choice, Quot.sound]
+@measures_equal : ∀ {n : ℕ} {ν ν' : MeasureTheory.Measure (Half n)} [MeasureTheory.IsFiniteMeasure ν]
+  [MeasureTheory.IsFiniteMeasure ν'],
+  (∀ (c : Space n), MeasureTheory.Measure.map (square c) ν = MeasureTheory.Measure.map (square c) ν') → ν = ν'
+'QBDMathlib.Ch16.Sourced.Balls.measures_equal' depends on axioms: [propext, Classical.choice, Quot.sound]

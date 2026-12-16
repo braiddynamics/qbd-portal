@@ -1,0 +1,37 @@
+different : ∀ (b c d : Bool) (s t : Tag),
+  s ≠ t → (left b s c).conjTranspose * left b t d = 0 ∧ (right b s c).conjTranspose * right b t d = 0
+'QBDMathlib.Ch17.Relay.different' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Relay.code : (b : Bool) → Code Tag (Y b) (W b)
+'QBDMathlib.Ch17.Relay.code' depends on axioms: [propext, Classical.choice, Quot.sound]
+parts : Bool → (c : Bool) → Payload ≃ DL c × DL !c
+'QBDMathlib.Ch17.Relay.parts' depends on axioms: [propext, Quot.sound]
+logical : (b : Bool) → Tag × Payload ≃ Logical (QBDMathlib.Ch17.Relay.code b)
+'QBDMathlib.Ch17.Relay.logical' depends on axioms: [propext, Classical.choice, Quot.sound]
+Raw : Type
+'QBDMathlib.Ch17.Relay.Raw' does not depend on any axioms
+regroup : (b : Bool) → Raw ≃ Y b × W b
+'QBDMathlib.Ch17.Relay.regroup' depends on axioms: [propext, Quot.sound]
+Bell : Bool → Type
+'QBDMathlib.Ch17.Relay.Bell' does not depend on any axioms
+indices : (b c : Bool) → Fin (rankBell b c) × O !b ≃ Bell c
+'QBDMathlib.Ch17.Relay.indices' depends on axioms: [propext, Classical.choice, Quot.sound]
+route : Tag → Payload → (c : Bool) → Bell c → Raw
+'QBDMathlib.Ch17.Relay.route' depends on axioms: [propext, Quot.sound]
+V : Matrix Raw (Tag × Payload) ℂ
+'QBDMathlib.Ch17.Relay.V' depends on axioms: [propext, Classical.choice, Quot.sound]
+scale_mul : ∀ (n m : ℕ), scale n * scale m = scale (n * m)
+'QBDMathlib.Ch17.Relay.scale_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+port_eq : ∀ (b c : Bool) (s : Tag) (p : Payload) (j : Fin (rankBell b c)) (i : O !b),
+  (regroup b) (route s p c ((indices b c) (j, i))) =
+    (yPort b c s ((parts b c) p).1 ((kl b c) j) i, wPort b c s ((parts b c) p).2 ((kl b c) j))
+'QBDMathlib.Ch17.Relay.port_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+pair_ket : ∀ (b : Bool) (z v : Raw),
+  ket ((regroup b) z).1 ((regroup b) v).1 * ket ((regroup b) z).2 ((regroup b) v).2 = ket z v
+'QBDMathlib.Ch17.Relay.pair_ket' depends on axioms: [propext, Classical.choice, Quot.sound]
+factor : ∀ (b : Bool) (z : Raw) (s : Tag) (p : Payload),
+  encoder (QBDMathlib.Ch17.Relay.code b) ((regroup b) z) ((logical b) (s, p)) = V z (s, p)
+'QBDMathlib.Ch17.Relay.factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+joint_isometry : V.conjTranspose * V = 1
+'QBDMathlib.Ch17.Relay.joint_isometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+branch_gram : ∀ (s : Tag), (V.submatrix id (Prod.mk s)).conjTranspose * V.submatrix id (Prod.mk s) = 1
+'QBDMathlib.Ch17.Relay.branch_gram' depends on axioms: [propext, Classical.choice, Quot.sound]

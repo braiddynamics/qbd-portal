@@ -1,0 +1,3 @@
+@oriented_charge_identity : ∀ {d : ℕ} {X : Type u_1} {C : Type u_2} [inst : MeasurableSpace X] {P : Data d X C}
+  {b : Ball d C} (q : Charge P b), P.h b - a P b = B P P.F b / k P
+'QBDMathlib.Ch16.Sourced.oriented_charge_identity' depends on axioms: [propext, Classical.choice, Quot.sound]

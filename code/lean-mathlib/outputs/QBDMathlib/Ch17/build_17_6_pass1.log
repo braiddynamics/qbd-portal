@@ -1,0 +1,152 @@
+lake --no-cache build QBDMathlib.Ch17.MarkedNetworkDefs QBDMathlib.Ch17.L17_6_3_MarkedCycle QBDMathlib.Ch17.L17_6_4_Separator QBDMathlib.Ch17.L17_6_5_EnabledMinimum QBDMathlib.Ch17.L17_6_6_RecordCost QBDMathlib.Ch17.L17_6_7_TriangleRow QBDMathlib.Ch17.L17_6_8_Restoration QBDMathlib.Ch17.L17_6_9_ClosedPullback QBDMathlib.Ch17.T17_6_2_PredictableMovingMinimum
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+ℹ [5536/5556] Replayed QBD.Ch01.L1_3_5_FiniteInformationSubstrate
+info: QBD/Ch01/L1_3_5_FiniteInformationSubstrate.lean:327:0: 'QBD.Ch01.support_product_bound' depends on axioms: [propext, Quot.sound]
+info: QBD/Ch01/L1_3_5_FiniteInformationSubstrate.lean:328:0: 'QBD.Ch01.substrate_horizon_bound' depends on axioms: [propext, Quot.sound]
+info: QBD/Ch01/L1_3_5_FiniteInformationSubstrate.lean:329:0: 'QBD.Ch01.graph_trial_exponent_horizon_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [5538/5556] Replayed QBD.Ch01.L1_5_5_RelationalVertexEmergence
+info: QBD/Ch01/L1_5_5_RelationalVertexEmergence.lean:306:0: 'QBD.Ch01.ambient_vertex_set_invariant' depends on axioms: [propext, Quot.sound]
+info: QBD/Ch01/L1_5_5_RelationalVertexEmergence.lean:307:0: 'QBD.Ch01.vacuum_trace_preserves_causality' depends on axioms: [propext]
+info: QBD/Ch01/L1_5_5_RelationalVertexEmergence.lean:308:0: 'QBD.Ch01.dynamic_edit_preserves_carrier' depends on axioms: [propext, Quot.sound]
+info: QBD/Ch01/L1_5_5_RelationalVertexEmergence.lean:309:0: 'QBD.Ch01.dynamic_trace_preserves_carrier' depends on axioms: [propext, Quot.sound]
+⚠ [5560/5598] Replayed QBDMathlib.Core.Entropy
+warning: QBDMathlib\Core\Entropy.lean: imports `Mathlib.Analysis.SpecialFunctions.Log.Base` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [5561/5598] Ran QBDMathlib.Core.Entropy:irArts
+warning: QBDMathlib\Core\Entropy.lean: imports `Mathlib.Analysis.SpecialFunctions.Log.Base` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [5562/5598] Replayed QBDMathlib.Ch04.Defs
+warning: QBDMathlib\Ch04\Defs.lean: imports `Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: QBDMathlib\Ch04\Defs.lean: imports `Mathlib.LinearAlgebra.Matrix.Notation` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [5563/5598] Ran QBDMathlib.Ch04.Defs:irArts
+warning: QBDMathlib\Ch04\Defs.lean: imports `Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: QBDMathlib\Ch04\Defs.lean: imports `Mathlib.LinearAlgebra.Matrix.Notation` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+ℹ [5592/5658] Replayed QBD.Ch04.L4_4_3_ClosurePathCounts
+info: QBD/Ch04/L4_4_3_ClosurePathCounts.lean:20:0: 'QBD.Ch04.closure_path_counts' depends on axioms: [propext]
+ℹ [5594/5658] Replayed QBD.Ch04.L4_5_7_IsolatedCycleStress
+info: QBD/Ch04/L4_5_7_IsolatedCycleStress.lean:19:0: 'QBD.Ch04.canonical_triad_vertex_participation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: QBD/Ch04/L4_5_7_IsolatedCycleStress.lean:20:0: 'QBD.Ch04.isolated_3cycle_self_stress_eq_two' depends on axioms: [propext]
+⚠ [5596/5658] Replayed QBDMathlib.Ch04.L4_6_3_EuclideanTransitionMeasure
+warning: QBDMathlib\Ch04\L4_6_3_EuclideanTransitionMeasure.lean: imports `Mathlib.Data.Fintype.Pi` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: QBDMathlib/Ch04/L4_6_3_EuclideanTransitionMeasure.lean:35:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+info: QBDMathlib/Ch04/L4_6_3_EuclideanTransitionMeasure.lean:90:0: 'QBDMathlib.Ch04.independentLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: QBDMathlib/Ch04/L4_6_3_EuclideanTransitionMeasure.lean:91:0: 'QBDMathlib.Ch04.pushforward_normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: QBDMathlib/Ch04/L4_6_3_EuclideanTransitionMeasure.lean:92:0: 'QBDMathlib.Ch04.pushforward_nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: QBDMathlib/Ch04/L4_6_3_EuclideanTransitionMeasure.lean:93:0: 'QBDMathlib.Ch04.euclidean_action_additive' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: QBDMathlib/Ch04/L4_6_3_EuclideanTransitionMeasure.lean:94:0: 'QBDMathlib.Ch04.pushforward_eq_one_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [5597/5658] Ran QBDMathlib.Ch04.L4_6_3_EuclideanTransitionMeasure:irArts
+warning: QBDMathlib\Ch04\L4_6_3_EuclideanTransitionMeasure.lean: imports `Mathlib.Data.Fintype.Pi` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+ℹ [5598/5658] Replayed QBD.Ch04.FrozenTick
+info: QBD/Ch04/FrozenTick.lean:60:0: 'QBD.Ch04.frozen_additions_absent' depends on axioms: [propext]
+info: QBD/Ch04/FrozenTick.lean:61:0: 'QBD.Ch04.triangle_coordinate_present' depends on axioms: [propext, Quot.sound]
+info: QBD/Ch04/FrozenTick.lean:62:0: 'QBD.Ch04.frozen_deletions_present' depends on axioms: [propext, Quot.sound]
+⚠ [5600/5658] Replayed QBD.Ch04.L4_6_6_ExactUnpumpedQuiescence
+warning: QBD/Ch04/L4_6_6_ExactUnpumpedQuiescence.lean:28:17: Variable name `c` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: QBD/Ch04/L4_6_6_ExactUnpumpedQuiescence.lean:29:23: Variable name `c` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: QBD/Ch04/L4_6_6_ExactUnpumpedQuiescence.lean:32:10: Variable name `c` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+info: QBD/Ch04/L4_6_6_ExactUnpumpedQuiescence.lean:53:0: 'QBD.Ch04.evolution_edges_fixed_iff' depends on axioms: [propext]
+info: QBD/Ch04/L4_6_6_ExactUnpumpedQuiescence.lean:54:0: 'QBD.Ch04.exact_unpumped_quiescence' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [5602/5658] Replayed QBD.Ch04.L4_6_8_CommonHeightShiftEquivariance
+warning: QBD/Ch04/L4_6_8_CommonHeightShiftEquivariance.lean:62:37: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: QBD/Ch04/L4_6_8_CommonHeightShiftEquivariance.lean:62:51: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: QBD/Ch04/L4_6_8_CommonHeightShiftEquivariance.lean:62:63: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: QBD/Ch04/L4_6_8_CommonHeightShiftEquivariance.lean:76:10: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+info: QBD/Ch04/L4_6_8_CommonHeightShiftEquivariance.lean:87:0: 'QBD.Ch04.active_comparisons_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: QBD/Ch04/L4_6_8_CommonHeightShiftEquivariance.lean:88:0: 'QBD.Ch04.new_height_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: QBD/Ch04/L4_6_8_CommonHeightShiftEquivariance.lean:89:0: 'QBD.Ch04.evolution_height_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: QBD/Ch04/L4_6_8_CommonHeightShiftEquivariance.lean:90:0: 'QBD.Ch04.bounded_shift_representative' depends on axioms: [propext, Quot.sound]
+ℹ [5606/5658] Replayed QBD.Ch02.L2_6_2_EffectiveInfluence
+info: QBD/Ch02/L2_6_2_EffectiveInfluence.lean:137:0: 'QBD.Ch02.mediated_irreflexive' depends on axioms: [propext, Quot.sound]
+info: QBD/Ch02/L2_6_2_EffectiveInfluence.lean:138:0: 'QBD.Ch02.mediated_interior_split' depends on axioms: [propext, Quot.sound]
+info: QBD/Ch02/L2_6_2_EffectiveInfluence.lean:139:0: 'QBD.Ch02.mediated_split_at' depends on axioms: [propext, Quot.sound]
+info: QBD/Ch02/L2_6_2_EffectiveInfluence.lean:140:0: 'QBD.Ch02.mediated_strict_join' depends on axioms: [propext, Quot.sound]
+ℹ [5619/5688] Replayed QBD.Ch02.L2_6_7_LeastConstructiveCountermodel
+info: QBD/Ch02/L2_6_7_LeastConstructiveCountermodel.lean:400:0: 'QBD.Ch02.triangle_mediated_acyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: QBD/Ch02/L2_6_7_LeastConstructiveCountermodel.lean:401:0: 'QBD.Ch02.three_vertex_axiom1_acyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: QBD/Ch02/L2_6_7_LeastConstructiveCountermodel.lean:402:0: 'QBD.Ch02.four_vertex_static_acyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: QBD/Ch02/L2_6_7_LeastConstructiveCountermodel.lean:403:0: 'QBD.Ch02.constructive_four_countermodel' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: QBD/Ch02/L2_6_7_LeastConstructiveCountermodel.lean:404:0: 'QBD.Ch02.least_constructive_countermodel' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [5677/5688] Replayed QBDMathlib.Ch04.L4_4_2_InformationModulus
+warning: QBDMathlib\Ch04\L4_4_2_InformationModulus.lean: imports `Mathlib.Analysis.SpecialFunctions.BinaryEntropy` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: QBDMathlib/Ch04/L4_4_2_InformationModulus.lean:18:2: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QBDMathlib/Ch04/L4_4_2_InformationModulus.lean:18:6: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QBDMathlib/Ch04/L4_4_2_InformationModulus.lean:18:6: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: QBDMathlib/Ch04/L4_4_2_InformationModulus.lean:39:2: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QBDMathlib/Ch04/L4_4_2_InformationModulus.lean:39:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+info: QBDMathlib/Ch04/L4_4_2_InformationModulus.lean:86:0: 'QBDMathlib.Ch04.bit_nat_modulus' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: QBDMathlib/Ch04/L4_4_2_InformationModulus.lean:87:0: 'QBDMathlib.Ch04.permutation_invariance_uniquely_determines_prior' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: QBDMathlib/Ch04/L4_4_2_InformationModulus.lean:88:0: 'QBDMathlib.Ch04.binary_maxent_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: QBDMathlib/Ch04/L4_4_2_InformationModulus.lean:89:0: 'QBDMathlib.Ch04.zero_energy_temperature_cancels' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: QBDMathlib/Ch04/L4_4_2_InformationModulus.lean:90:0: 'QBDMathlib.Ch04.degenerate_gibbs_law_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [5678/5688] Ran QBDMathlib.Ch04.L4_4_2_InformationModulus:irArts
+warning: QBDMathlib\Ch04\L4_4_2_InformationModulus.lean: imports `Mathlib.Analysis.SpecialFunctions.BinaryEntropy` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+ℹ [5679/5688] Replayed QBDMathlib.Ch04.L4_5_6_AdditionProbability
+info: QBDMathlib/Ch04/L4_5_6_AdditionProbability.lean:27:0: 'QBDMathlib.Ch04.barrierless_addition' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: QBDMathlib/Ch04/L4_5_6_AdditionProbability.lean:28:0: 'QBDMathlib.Ch04.addition_baseline' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: QBDMathlib/Ch04/L4_5_6_AdditionProbability.lean:29:0: 'QBDMathlib.Ch04.addition_probability_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [5681/5688] Replayed QBDMathlib.Ch04.L4_5_7_DeletionProbability
+warning: QBDMathlib\Ch04\L4_5_7_DeletionProbability.lean: imports `Mathlib.Algebra.BigOperators.Option` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: QBDMathlib/Ch04/L4_5_7_DeletionProbability.lean:31:4: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QBDMathlib/Ch04/L4_5_7_DeletionProbability.lean:31:8: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QBDMathlib/Ch04/L4_5_7_DeletionProbability.lean:31:8: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+info: QBDMathlib/Ch04/L4_5_7_DeletionProbability.lean:44:0: 'QBDMathlib.Ch04.deletion_baseline' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: QBDMathlib/Ch04/L4_5_7_DeletionProbability.lean:45:0: 'QBDMathlib.Ch04.deletion_probability_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: QBDMathlib/Ch04/L4_5_7_DeletionProbability.lean:46:0: 'QBDMathlib.Ch04.deletion_to_addition_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: QBDMathlib/Ch04/L4_5_7_DeletionProbability.lean:47:0: 'QBDMathlib.Ch04.triangle_deletion_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [5682/5688] Ran QBDMathlib.Ch04.L4_5_7_DeletionProbability:irArts
+warning: QBDMathlib\Ch04\L4_5_7_DeletionProbability.lean: imports `Mathlib.Algebra.BigOperators.Option` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+ℹ [5683/5688] Replayed QBDMathlib.Ch04.FrozenTickKernel
+info: QBDMathlib/Ch04/FrozenTickKernel.lean:235:0: 'QBDMathlib.Ch04.frozen_site_trial_weights_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: QBDMathlib/Ch04/FrozenTickKernel.lean:236:0: 'QBDMathlib.Ch04.frozenTickKernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: QBDMathlib/Ch04/FrozenTickKernel.lean:237:0: 'QBDMathlib.Ch04.frozen_tick_kernel_normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: QBDMathlib/Ch04/FrozenTickKernel.lean:238:0: 'QBDMathlib.Ch04.finite_kernel_quiescent' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: QBDMathlib/Ch04/FrozenTickKernel.lean:239:0: 'QBDMathlib.Ch04.frozen_tick_kernel_quiescent' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [5687/5688] Built QBDMathlib.Ch17.L17_6_8_Restoration (20s)
+Build completed successfully (5688 jobs).
+exit 0

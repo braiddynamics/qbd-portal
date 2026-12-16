@@ -1,0 +1,6 @@
+lake --no-cache build QBDMathlib.Ch17.RelayEntropyDefs QBDMathlib.Ch17.L17_9_3_FineEntropy QBDMathlib.Ch17.L17_9_4_History QBDMathlib.Ch17.L17_9_5_Ancillary QBDMathlib.Ch17.RelayEntropyProduct QBDMathlib.Ch17.L17_9_6_Matter QBDMathlib.Ch17.T17_9_2_FirstTickEntropyBalance QBDMathlib.Ch17.RelayEntropyRegional QBDMathlib.Ch17.RelayEntropyCrossing
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+✔ [7010/7013] Built QBDMathlib.Ch17.T17_9_2_FirstTickEntropyBalance (18s)
+✔ [7012/7013] Built QBDMathlib.Ch17.RelayEntropyCrossing (18s)
+Build completed successfully (7013 jobs).
+exit 0

@@ -1,0 +1,4 @@
+lake --no-cache build QBDMathlib.Ch17.GroupedPopulationDefs QBDMathlib.Ch17.L17_3_3_GroupCancellation QBDMathlib.Ch17.L17_3_4_GroupPerturbation QBDMathlib.Ch17.L17_3_5_GroupRows QBDMathlib.Ch17.L17_3_6_GroupFactor QBDMathlib.Ch17.L17_3_7_GroupComposition QBDMathlib.Ch17.T17_3_2_GroupedPopulationClosure
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Build completed successfully (5685 jobs).
+exit 0

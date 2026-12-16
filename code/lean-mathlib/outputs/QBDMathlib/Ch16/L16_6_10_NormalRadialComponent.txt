@@ -1,0 +1,3 @@
+@normal_radial_component : ∀ {d : ℕ} {X : Type u_1} {C : Type u_2} [inst : MeasurableSpace X] {P : Data d X C}
+  {D : Divergence d X}, NormalData P D → D (E P) = 0 → Tangential P → Mixed P → QBDMathlib.Ch16.Sourced.Normal P
+'QBDMathlib.Ch16.Sourced.normal_radial_component' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,5 @@
+lake --no-cache build QBDMathlib.Ch17.T17_6_2_PredictableMovingMinimum
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+✔ [5560/5561] Built QBDMathlib.Ch17.T17_6_2_PredictableMovingMinimum (18s)
+Build completed successfully (5561 jobs).
+exit 0

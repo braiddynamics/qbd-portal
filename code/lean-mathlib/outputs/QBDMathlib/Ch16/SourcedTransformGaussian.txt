@@ -1,0 +1,22 @@
+@part : {n : ℕ} → MeasureTheory.Measure (Half n) → (Half n → ℝ) → MeasureTheory.Measure (Half n)
+'QBDMathlib.Ch16.Sourced.Balls.part' depends on axioms: [propext, Classical.choice, Quot.sound]
+@part_finite : ∀ {n : ℕ} {μ : MeasureTheory.Measure (Half n)} {f : Half n → ℝ},
+  MeasureTheory.Integrable f μ → MeasureTheory.IsFiniteMeasure (part μ f)
+'QBDMathlib.Ch16.Sourced.Balls.part_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+@distance_law : ∀ {n : ℕ} {μ : MeasureTheory.Measure (Half n)} {f : Half n → ℝ},
+  MeasureTheory.Integrable f μ →
+    ∀ (c : Space n),
+      (∀ t > 0, weighted μ f c t = 0) →
+        MeasureTheory.Measure.map (square c) (part μ f) = MeasureTheory.Measure.map (square c) (part μ (-f))
+'QBDMathlib.Ch16.Sourced.Balls.distance_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+@gaussian_eq : ∀ {n : ℕ} {ν ν' : MeasureTheory.Measure (Half n)} (c : Space n) (s : ℝ),
+  MeasureTheory.Measure.map (square c) ν = MeasureTheory.Measure.map (square c) ν' →
+    ∫ (p : Half n), Real.exp (-s * square c p) ∂ν = ∫ (p : Half n), Real.exp (-s * square c p) ∂ν'
+'QBDMathlib.Ch16.Sourced.Balls.gaussian_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@exp_bound : ∀ {n : ℕ} (c : Space n) {s : ℝ}, 0 ≤ s → ∀ (p : Half n), ‖Real.exp (-s * square c p)‖ ≤ 1
+'QBDMathlib.Ch16.Sourced.Balls.exp_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@gaussian_zero : ∀ {n : ℕ} {μ : MeasureTheory.Measure (Half n)} {f : Half n → ℝ},
+  MeasureTheory.Integrable f μ →
+    ∀ (c : Space n),
+      (∀ t > 0, weighted μ f c t = 0) → ∀ {s : ℝ}, 0 ≤ s → ∫ (p : Half n), Real.exp (-s * square c p) * f p ∂μ = 0
+'QBDMathlib.Ch16.Sourced.Balls.gaussian_zero' depends on axioms: [propext, Classical.choice, Quot.sound]

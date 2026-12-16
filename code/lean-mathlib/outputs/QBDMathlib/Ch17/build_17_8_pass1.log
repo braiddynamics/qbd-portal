@@ -1,0 +1,22 @@
+lake --no-cache build QBDMathlib.Ch17.DecodedErrorDefs QBDMathlib.Ch17.L17_8_3_Compression QBDMathlib.Ch17.L17_8_4_Rigidity QBDMathlib.Ch17.L17_8_5_CrossTerms QBDMathlib.Ch17.L17_8_6_Escape QBDMathlib.Ch17.L17_8_7_PureProjection QBDMathlib.Ch17.L17_8_8_Discard QBDMathlib.Ch17.T17_8_2_DecodedErrorBound
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+✔ [6374/6389] Built QBDMathlib.Ch17.DecodedErrorDefs (17s)
+✔ [6376/6389] Built QBDMathlib.Ch17.L17_8_3_Compression (22s)
+✔ [6378/6389] Built QBDMathlib.Ch17.L17_8_4_Rigidity (29s)
+✔ [6380/6389] Built QBDMathlib.Ch17.L17_8_7_PureProjection (29s)
+⚠ [6382/6389] Built QBDMathlib.Ch17.L17_8_5_CrossTerms (20s)
+warning: QBDMathlib/Ch17/L17_8_5_CrossTerms.lean:59:0: automatically included section variable(s) unused in theorem `QBDMathlib.Ch17.Decoded.offDiagonal`:
+  [Fintype K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+✔ [6384/6389] Built QBDMathlib.Ch17.L17_8_8_Discard (21s)
+✔ [6386/6389] Built QBDMathlib.Ch17.L17_8_6_Escape (23s)
+✖ [6388/6389] Building QBDMathlib.Ch17.T17_8_2_DecodedErrorBound (1.8s)
+trace: .> LEAN_PATH=D:\lean\packages\v4.36.0\Cli\.lake\build\lib\lean;D:\lean\packages\v4.36.0\batteries\.lake\build\lib\lean;D:\lean\packages\v4.36.0\Qq\.lake\build\lib\lean;D:\lean\packages\v4.36.0\aesop\.lake\build\lib\lean;D:\lean\packages\v4.36.0\proofwidgets\.lake\build\lib\lean;D:\lean\packages\v4.36.0\importGraph\.lake\build\lib\lean;D:\lean\packages\v4.36.0\LeanSearchClient\.lake\build\lib\lean;D:\lean\packages\v4.36.0\plausible\.lake\build\lib\lean;D:\lean\packages\v4.36.0\mathlib\.lake\build\lib\lean;C:\braid-dynamics\qbd-portal\code\lean\.lake\build\lib\lean;C:\braid-dynamics\qbd-portal\code\lean-mathlib\.lake\build\lib\lean d:\lean\elan\toolchains\leanprover--lean4---v4.36.0\bin\lean.exe C:\braid-dynamics\qbd-portal\code\lean-mathlib\QBDMathlib\Ch17\T17_8_2_DecodedErrorBound.lean -o C:\braid-dynamics\qbd-portal\code\lean-mathlib\.lake\build\lib\lean\QBDMathlib\Ch17\T17_8_2_DecodedErrorBound.olean -i C:\braid-dynamics\qbd-portal\code\lean-mathlib\.lake\build\lib\lean\QBDMathlib\Ch17\T17_8_2_DecodedErrorBound.ilean -c C:\braid-dynamics\qbd-portal\code\lean-mathlib\.lake\build\ir\QBDMathlib\Ch17\T17_8_2_DecodedErrorBound.c --setup C:\braid-dynamics\qbd-portal\code\lean-mathlib\.lake\build\ir\QBDMathlib\Ch17\T17_8_2_DecodedErrorBound.setup.json --json
+error: QBDMathlib/Ch17/T17_8_2_DecodedErrorBound.lean:1:0: failed to open file 'C:\braid-dynamics\qbd-portal\code\lean-mathlib\.lake\build\lib\lean\QBDMathlib\Ch17\L17_8_5_CrossTerms.olean': 2
+Some required targets logged failures:
+- QBDMathlib.Ch17.T17_8_2_DecodedErrorBound
+error: build failed
+exit 1

@@ -1,0 +1,27 @@
+lake --no-cache build QBDMathlib.Ch17.RelayDefs QBDMathlib.Ch17.L17_7_3_BranchGram QBDMathlib.Ch17.L17_7_4_JointEncoder QBDMathlib.Ch17.L17_7_5_SpareLane QBDMathlib.Ch17.L17_7_6_SerialRecord QBDMathlib.Ch17.L17_7_7_HolderRecovery QBDMathlib.Ch17.L17_7_8_OppositeErasure QBDMathlib.Ch17.L17_7_9_ProtectedBlock QBDMathlib.Ch17.T17_7_2_SectorwiseTransferOfLogicalAccess
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+✔ [6896/6903] Built QBDMathlib.Ch17.L17_7_7_HolderRecovery (30s)
+✔ [6898/6903] Built QBDMathlib.Ch17.L17_7_9_ProtectedBlock (25s)
+✔ [6900/6903] Built QBDMathlib.Ch17.L17_7_8_OppositeErasure (27s)
+✖ [6902/6903] Building QBDMathlib.Ch17.T17_7_2_SectorwiseTransferOfLogicalAccess (32s)
+trace: .> LEAN_PATH=D:\lean\packages\v4.36.0\Cli\.lake\build\lib\lean;D:\lean\packages\v4.36.0\batteries\.lake\build\lib\lean;D:\lean\packages\v4.36.0\Qq\.lake\build\lib\lean;D:\lean\packages\v4.36.0\aesop\.lake\build\lib\lean;D:\lean\packages\v4.36.0\proofwidgets\.lake\build\lib\lean;D:\lean\packages\v4.36.0\importGraph\.lake\build\lib\lean;D:\lean\packages\v4.36.0\LeanSearchClient\.lake\build\lib\lean;D:\lean\packages\v4.36.0\plausible\.lake\build\lib\lean;D:\lean\packages\v4.36.0\mathlib\.lake\build\lib\lean;C:\braid-dynamics\qbd-portal\code\lean\.lake\build\lib\lean;C:\braid-dynamics\qbd-portal\code\lean-mathlib\.lake\build\lib\lean d:\lean\elan\toolchains\leanprover--lean4---v4.36.0\bin\lean.exe C:\braid-dynamics\qbd-portal\code\lean-mathlib\QBDMathlib\Ch17\T17_7_2_SectorwiseTransferOfLogicalAccess.lean -o C:\braid-dynamics\qbd-portal\code\lean-mathlib\.lake\build\lib\lean\QBDMathlib\Ch17\T17_7_2_SectorwiseTransferOfLogicalAccess.olean -i C:\braid-dynamics\qbd-portal\code\lean-mathlib\.lake\build\lib\lean\QBDMathlib\Ch17\T17_7_2_SectorwiseTransferOfLogicalAccess.ilean -c C:\braid-dynamics\qbd-portal\code\lean-mathlib\.lake\build\ir\QBDMathlib\Ch17\T17_7_2_SectorwiseTransferOfLogicalAccess.c --setup C:\braid-dynamics\qbd-portal\code\lean-mathlib\.lake\build\ir\QBDMathlib\Ch17\T17_7_2_SectorwiseTransferOfLogicalAccess.setup.json --json
+error: QBDMathlib/Ch17/T17_7_2_SectorwiseTransferOfLogicalAccess.lean:78:71: failed to synthesize instance of type class
+  OfNat (Matrix (F × Tag × Payload) (F × Tag × Payload) ℂ) 1
+numerals are polymorphic in Lean, but the numeral `1` cannot be used in a context where the expected type is
+  Matrix (F × Tag × Payload) (F × Tag × Payload) ℂ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: QBDMathlib/Ch17/T17_7_2_SectorwiseTransferOfLogicalAccess.lean:79:6: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (kroneckerMap (fun x1 x2 => x1 * x2) ?x ?y)ᴴ
+in the target expression
+  (kronecker 1 V)ᴴ * kronecker 1 V = 1
+
+F : Type
+inst✝¹ : Fintype F
+inst✝ : DecidableEq F
+⊢ (kronecker 1 V)ᴴ * kronecker 1 V = 1
+Some required targets logged failures:
+- QBDMathlib.Ch17.T17_7_2_SectorwiseTransferOfLogicalAccess
+error: build failed
+exit 1

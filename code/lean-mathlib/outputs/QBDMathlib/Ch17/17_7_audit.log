@@ -1,0 +1,331 @@
+lake --no-cache env lean C:\braid-dynamics\qbd-portal\research\holographic-dynamics\04-evidence\stage-1\17.7\Check.lean
+V : Matrix Raw (Tag × Payload) ℂ
+QBDMathlib.Ch17.Relay.code : (b : Bool) → Code Tag (Y b) (W b)
+@decode_formula : ∀ {S : Type u_1} {A : Type u_2} {B : Type u_3} [inst : Fintype S] [inst_1 : Fintype A]
+  [inst_2 : Fintype B] (c : Code S A B) [inst_3 : DecidableEq S] [inst_4 : DecidableEq A] (p : Data c) (X : Op A)
+  (s : S), (decode c p s) X = strip c X s + (reject c * X).trace • fallback c p s
+@decode_cp : ∀ {S : Type u_1} {A : Type u_2} {B : Type u_3} [inst : Fintype S] [inst_1 : Fintype A] [inst_2 : Fintype B]
+  (c : Code S A B) [inst_3 : DecidableEq S] [inst_4 : DecidableEq A] (p : Data c) {F : Type u_4} [Fintype F]
+  (X : Op (F × A)), Matrix.PosSemidef X → ∀ (s : S), Matrix.PosSemidef (liftRef (decode c p s) X)
+@decode_tp : ∀ {S : Type u_1} {A : Type u_2} {B : Type u_3} [inst : Fintype S] [inst_1 : Fintype A] [inst_2 : Fintype B]
+  (c : Code S A B) [inst_3 : DecidableEq S] [inst_4 : DecidableEq A] (p : Data c) (X : Op A),
+  ∑ s, Matrix.trace ((decode c p s) X) = Matrix.trace X
+@block_reduction : ∀ {S : Type u_1} {A : Type u_2} {B : Type u_3} [inst : Fintype S] [inst_1 : Fintype A]
+  [inst_2 : Fintype B] (c : Code S A B) (ρ : Op (Logical c)),
+  retained c ρ = ∑ s, c.W s * QBDMathlib.Ch16.tensor (marginal c ρ s) (ancilla c s) * (c.W s).conjTranspose
+@cross_erasure : ∀ {S : Type u_1} {A : Type u_2} {B : Type u_3} [inst : Fintype A] [inst_1 : Fintype B] (c : Code S A B)
+  (a b : A) (x y : Logical c), x.fst ≠ y.fst → unitEntry c a b x y = 0
+@sectorwiseComplementaryRecovery : ∀ {S : Type u_1} {A : Type u_2} {B : Type u_3} [inst : Fintype S]
+  [inst_1 : Fintype A] [inst_2 : Fintype B] (c : Code S A B) {F : Type u_4} [inst_3 : Fintype F]
+  [inst_4 : DecidableEq F] [inst_5 : DecidableEq S] [inst_6 : DecidableEq A] [inst_7 : DecidableEq B] (p : Data c)
+  (q : Data (exchange c)) (ρ : Op (F × Logical c)) (s : S) (f g : F),
+  (Matrix.submatrix (liftRef (decode c p s) (sideA c ρ)) (Prod.mk f) (Prod.mk g),
+      Matrix.submatrix (liftRef (decode (exchange c) q s) (sideB c ρ)) (Prod.mk f) (Prod.mk g)) =
+    (marginal c (Matrix.submatrix ρ (Prod.mk f) (Prod.mk g)) s,
+      marginal (exchange c) (flipOp c (Matrix.submatrix ρ (Prod.mk f) (Prod.mk g))) s)
+"==RelayDefs=="
+Bit : Type
+'QBDMathlib.Ch17.Relay.Bit' does not depend on any axioms
+Pair : Type
+'QBDMathlib.Ch17.Relay.Pair' does not depend on any axioms
+Anchors : Type
+'QBDMathlib.Ch17.Relay.Anchors' does not depend on any axioms
+Payload : Type
+'QBDMathlib.Ch17.Relay.Payload' does not depend on any axioms
+Tag : Type
+'QBDMathlib.Ch17.Relay.Tag' does not depend on any axioms
+O : Bool → Type
+'QBDMathlib.Ch17.Relay.O' does not depend on any axioms
+pad : (b : Bool) → O b → Bit
+'QBDMathlib.Ch17.Relay.pad' does not depend on any axioms
+splitBit : (b : Bool) → Bit ≃ O b × O !b
+'QBDMathlib.Ch17.Relay.splitBit' depends on axioms: [propext]
+order : Bool → Anchors ≃ Anchors
+'QBDMathlib.Ch17.Relay.order' does not depend on any axioms
+Y : Bool → Type
+'QBDMathlib.Ch17.Relay.Y' does not depend on any axioms
+W : Bool → Type
+'QBDMathlib.Ch17.Relay.W' does not depend on any axioms
+Boundary : Type
+'QBDMathlib.Ch17.Relay.Boundary' does not depend on any axioms
+KL : Bool → Bool → Type
+'QBDMathlib.Ch17.Relay.KL' does not depend on any axioms
+DL : Bool → Type
+'QBDMathlib.Ch17.Relay.DL' does not depend on any axioms
+num : Bool → ℕ
+'QBDMathlib.Ch17.Relay.num' depends on axioms: [propext, Classical.choice, Quot.sound]
+rankBell : Bool → Bool → ℕ
+'QBDMathlib.Ch17.Relay.rankBell' depends on axioms: [propext, Classical.choice, Quot.sound]
+dl : (c : Bool) → Fin (num c) ≃ DL c
+'QBDMathlib.Ch17.Relay.dl' depends on axioms: [propext, Classical.choice, Quot.sound]
+kl : (b c : Bool) → Fin (rankBell b c) ≃ KL b c
+'QBDMathlib.Ch17.Relay.kl' depends on axioms: [propext, Classical.choice, Quot.sound]
+scale : ℕ → ℂ
+'QBDMathlib.Ch17.Relay.scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+yPort : (b c : Bool) → Tag → DL c → KL b c → O !b → Y b
+'QBDMathlib.Ch17.Relay.yPort' depends on axioms: [propext, Quot.sound]
+wPort : (b c : Bool) → Tag → DL !c → KL b c → W b
+'QBDMathlib.Ch17.Relay.wPort' does not depend on any axioms
+@ket : {A : Type} → [DecidableEq A] → A → A → ℂ
+'QBDMathlib.Ch17.Relay.ket' depends on axioms: [propext, Classical.choice, Quot.sound]
+left : (b : Bool) → Tag → (c : Bool) → Matrix (Y b) (Fin (num c) × Fin (rankBell b c)) ℂ
+'QBDMathlib.Ch17.Relay.left' depends on axioms: [propext, Classical.choice, Quot.sound]
+right : (b : Bool) → Tag → (c : Bool) → Matrix (W b) (Fin (num !c) × Fin (rankBell b c)) ℂ
+'QBDMathlib.Ch17.Relay.right' depends on axioms: [propext, Classical.choice, Quot.sound]
+crossing : QBDMathlib.Ch17.Marked.Region → Bool
+'QBDMathlib.Ch17.Relay.crossing' does not depend on any axioms
+onY : QBDMathlib.Ch17.Marked.Region → Bool
+'QBDMathlib.Ch17.Relay.onY' depends on axioms: [propext]
+holds : QBDMathlib.Ch17.Marked.Region → QBDMathlib.Ch17.Marked.Label → Bool
+'QBDMathlib.Ch17.Relay.holds' depends on axioms: [propext]
+"==L17_7_3_BranchGram=="
+pad_inj : ∀ (b : Bool), Function.Injective (pad b)
+'QBDMathlib.Ch17.Relay.pad_inj' does not depend on any axioms
+y_inj : ∀ (b c : Bool) {s t : Tag} {d e : DL c} {k l : KL b c} {i j : O !b},
+  yPort b c s d k i = yPort b c t e l j → s = t ∧ d = e ∧ k = l ∧ i = j
+'QBDMathlib.Ch17.Relay.y_inj' depends on axioms: [propext, Quot.sound]
+w_inj : ∀ (b c : Bool) {s t : Tag} {d e : DL !c} {k l : KL b c},
+  wPort b c s d k = wPort b c t e l → s = t ∧ d = e ∧ k = l
+'QBDMathlib.Ch17.Relay.w_inj' depends on axioms: [propext]
+scale_sq : ∀ (n : ℕ), (starRingEnd ℂ) (scale n) * scale n = (↑n)⁻¹
+'QBDMathlib.Ch17.Relay.scale_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@frame : ∀ {A I J T : Type} [inst : Fintype A] [inst_1 : DecidableEq A] [inst_2 : DecidableEq I] [inst_3 : Fintype J]
+  [Nonempty J] [inst_5 : DecidableEq T] (p : T → I → J → A),
+  (∀ (s t : T) (x y : I) (i j : J), p s x i = p t y j → s = t ∧ x = y ∧ i = j) →
+    ∀ (s t : T) (x y : I),
+      ∑ z, star (∑ i, scale (Fintype.card J) * ket z (p s x i)) * ∑ j, scale (Fintype.card J) * ket z (p t y j) =
+        if s = t ∧ x = y then 1 else 0
+'QBDMathlib.Ch17.Relay.frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+left_gram : ∀ (b c : Bool) (s t : Tag) (x y : Fin (num c) × Fin (rankBell b c)),
+  ((left b s c).conjTranspose * left b t c) x y = if s = t ∧ x = y then 1 else 0
+'QBDMathlib.Ch17.Relay.left_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+right_gram : ∀ (b c : Bool) (s t : Tag) (x y : Fin (num !c) × Fin (rankBell b c)),
+  ((right b s c).conjTranspose * right b t c) x y = if s = t ∧ x = y then 1 else 0
+'QBDMathlib.Ch17.Relay.right_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+"==L17_7_4_JointEncoder=="
+different : ∀ (b c d : Bool) (s t : Tag),
+  s ≠ t → (left b s c).conjTranspose * left b t d = 0 ∧ (right b s c).conjTranspose * right b t d = 0
+'QBDMathlib.Ch17.Relay.different' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Relay.code : (b : Bool) → Code Tag (Y b) (W b)
+'QBDMathlib.Ch17.Relay.code' depends on axioms: [propext, Classical.choice, Quot.sound]
+parts : Bool → (c : Bool) → Payload ≃ DL c × DL !c
+'QBDMathlib.Ch17.Relay.parts' depends on axioms: [propext, Quot.sound]
+logical : (b : Bool) → Tag × Payload ≃ Logical (QBDMathlib.Ch17.Relay.code b)
+'QBDMathlib.Ch17.Relay.logical' depends on axioms: [propext, Classical.choice, Quot.sound]
+Raw : Type
+'QBDMathlib.Ch17.Relay.Raw' does not depend on any axioms
+regroup : (b : Bool) → Raw ≃ Y b × W b
+'QBDMathlib.Ch17.Relay.regroup' depends on axioms: [propext, Quot.sound]
+Bell : Bool → Type
+'QBDMathlib.Ch17.Relay.Bell' does not depend on any axioms
+indices : (b c : Bool) → Fin (rankBell b c) × O !b ≃ Bell c
+'QBDMathlib.Ch17.Relay.indices' depends on axioms: [propext, Classical.choice, Quot.sound]
+route : Tag → Payload → (c : Bool) → Bell c → Raw
+'QBDMathlib.Ch17.Relay.route' depends on axioms: [propext, Quot.sound]
+V : Matrix Raw (Tag × Payload) ℂ
+'QBDMathlib.Ch17.Relay.V' depends on axioms: [propext, Classical.choice, Quot.sound]
+scale_mul : ∀ (n m : ℕ), scale n * scale m = scale (n * m)
+'QBDMathlib.Ch17.Relay.scale_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+port_eq : ∀ (b c : Bool) (s : Tag) (p : Payload) (j : Fin (rankBell b c)) (i : O !b),
+  (regroup b) (route s p c ((indices b c) (j, i))) =
+    (yPort b c s ((parts b c) p).1 ((kl b c) j) i, wPort b c s ((parts b c) p).2 ((kl b c) j))
+'QBDMathlib.Ch17.Relay.port_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+pair_ket : ∀ (b : Bool) (z v : Raw),
+  ket ((regroup b) z).1 ((regroup b) v).1 * ket ((regroup b) z).2 ((regroup b) v).2 = ket z v
+'QBDMathlib.Ch17.Relay.pair_ket' depends on axioms: [propext, Classical.choice, Quot.sound]
+factor : ∀ (b : Bool) (z : Raw) (s : Tag) (p : Payload),
+  encoder (QBDMathlib.Ch17.Relay.code b) ((regroup b) z) ((logical b) (s, p)) = V z (s, p)
+'QBDMathlib.Ch17.Relay.factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+joint_isometry : V.conjTranspose * V = 1
+'QBDMathlib.Ch17.Relay.joint_isometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+branch_gram : ∀ (s : Tag), (V.submatrix id (Prod.mk s)).conjTranspose * V.submatrix id (Prod.mk s) = 1
+'QBDMathlib.Ch17.Relay.branch_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+"==L17_7_5_SpareLane=="
+directions : QBDMathlib.Ch17.Marked.Label → ℕ × ℕ × ℕ
+'QBDMathlib.Ch17.Relay.directions' depends on axioms: [propext]
+spare : ∀ (g : QBDMathlib.Ch17.Marked.Label),
+  (directions g).1 + (directions g).2.1 = QBDMathlib.Ch17.Marked.enabled g ∧
+    (directions g).2.2 = 2 ∧
+      (if QBDMathlib.Ch17.Marked.closed g = true then QBDMathlib.Ch17.Marked.enabled g else 2) =
+        min (QBDMathlib.Ch17.Marked.enabled g) 2 + 1
+'QBDMathlib.Ch17.Relay.spare' depends on axioms: [propext]
+forward_obstruction : ∀ (g : QBDMathlib.Ch17.Marked.Label),
+  QBDMathlib.Ch17.Marked.closed g = true → (directions g).2.1 ≠ 0
+'QBDMathlib.Ch17.Relay.forward_obstruction' depends on axioms: [propext]
+match_minimum : ∀ (r : QBDMathlib.Ch17.Marked.Region) (g : QBDMathlib.Ch17.Marked.Label),
+  QBDMathlib.Ch17.Marked.cost
+      (QBDMathlib.Ch17.Marked.candidate (QBDMathlib.Ch17.Marked.enabled g) r (onY r == holds r g)) <
+    QBDMathlib.Ch17.Marked.cost
+      (QBDMathlib.Ch17.Marked.candidate (QBDMathlib.Ch17.Marked.enabled g) r !onY r == holds r g)
+'QBDMathlib.Ch17.Relay.match_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+"==L17_7_6_SerialRecord=="
+hops : QBDMathlib.Ch17.Marked.Region → Bool → ℕ
+'QBDMathlib.Ch17.Relay.hops' depends on axioms: [propext]
+one_crossing : ∀ (r : QBDMathlib.Ch17.Marked.Region) (t : Bool), hops r t = 1
+'QBDMathlib.Ch17.Relay.one_crossing' depends on axioms: [propext]
+serial_cost : ∀ (r : QBDMathlib.Ch17.Marked.Region) (t : Bool) (loc : QBDMathlib.Ch17.Holder),
+  Real.log
+      (↑(Fintype.card QBDMathlib.Ch17.Marked.Label) ^ hops r t * ↑(Fintype.card (Fin 3)) *
+        ↑(Fintype.card QBDMathlib.Ch17.Marked.Input)) =
+    QBDMathlib.Ch17.Marked.installedRecords r t loc
+'QBDMathlib.Ch17.Relay.serial_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+transmissions : QBDMathlib.Ch17.Holder → ℝ
+'QBDMathlib.Ch17.Relay.transmissions' depends on axioms: [propext, Classical.choice, Quot.sound]
+distributed_cost : transmissions QBDMathlib.Ch17.Holder.retained = Real.log 7 + Real.log 84
+'QBDMathlib.Ch17.Relay.distributed_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+"==L17_7_7_HolderRecovery=="
+State : Type
+'QBDMathlib.Ch17.Relay.State' depends on axioms: [propext, Classical.choice, Quot.sound]
+block : State → Tag → Matrix Payload Payload ℂ
+'QBDMathlib.Ch17.Relay.block' depends on axioms: [propext, Classical.choice, Quot.sound]
+fq : Op Payload → Op Bit
+'QBDMathlib.Ch17.Relay.fq' depends on axioms: [propext, Classical.choice, Quot.sound]
+pack : (b : Bool) → State → Matrix (Logical (QBDMathlib.Ch17.Relay.code b)) (Logical (QBDMathlib.Ch17.Relay.code b)) ℂ
+'QBDMathlib.Ch17.Relay.pack' depends on axioms: [propext, Classical.choice, Quot.sound]
+yData : Bool → (c : Bool) → Op Payload → Op (DL c)
+'QBDMathlib.Ch17.Relay.yData' depends on axioms: [propext, Classical.choice, Quot.sound]
+wData : Bool → (c : Bool) → Op Payload → Op (DL !c)
+'QBDMathlib.Ch17.Relay.wData' depends on axioms: [propext, Classical.choice, Quot.sound]
+y_slice : ∀ (b : Bool) (X : State) (s : Tag) (i j : L (QBDMathlib.Ch17.Relay.code b) s),
+  marginal (QBDMathlib.Ch17.Relay.code b) (pack b X) s i j =
+    yData b (QBDMathlib.Ch17.Marked.closed s.1) (block X s) ((dl (QBDMathlib.Ch17.Marked.closed s.1)) i)
+      ((dl (QBDMathlib.Ch17.Marked.closed s.1)) j)
+'QBDMathlib.Ch17.Relay.y_slice' depends on axioms: [propext, Classical.choice, Quot.sound]
+w_slice : ∀ (b : Bool) (X : State) (s : Tag) (i j : R (QBDMathlib.Ch17.Relay.code b) s),
+  marginal (exchange (QBDMathlib.Ch17.Relay.code b)) (flipOp (QBDMathlib.Ch17.Relay.code b) (pack b X)) s i j =
+    wData b (QBDMathlib.Ch17.Marked.closed s.1) (block X s) ((dl !QBDMathlib.Ch17.Marked.closed s.1) i)
+      ((dl !QBDMathlib.Ch17.Marked.closed s.1) j)
+'QBDMathlib.Ch17.Relay.w_slice' depends on axioms: [propext, Classical.choice, Quot.sound]
+extract : (c : Bool) → Op (DL c) → Op (DL !c) → Op Bit
+'QBDMathlib.Ch17.Relay.extract' depends on axioms: [propext, Classical.choice, Quot.sound]
+trace_anchors : ∀ (b c : Bool) (X : Op Payload), extract c (yData b c X) (wData b c X) = fq X
+'QBDMathlib.Ch17.Relay.trace_anchors' depends on axioms: [propext, Classical.choice, Quot.sound]
+unpack : (c : Bool) → Op (Fin (num c)) → Matrix (DL c) (DL c) ℂ
+'QBDMathlib.Ch17.Relay.unpack' depends on axioms: [propext, Classical.choice, Quot.sound]
+@packRef : {F : Type} →
+  (b : Bool) →
+    Op (F × Tag × Payload) →
+      Matrix (F × Logical (QBDMathlib.Ch17.Relay.code b)) (F × Logical (QBDMathlib.Ch17.Relay.code b)) ℂ
+'QBDMathlib.Ch17.Relay.packRef' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QBDMathlib.Ch17.Relay.read : {F : Type} →
+  [Fintype F] →
+    [DecidableEq F] →
+      (b : Bool) →
+        Data (QBDMathlib.Ch17.Relay.code b) →
+          Data (exchange (QBDMathlib.Ch17.Relay.code b)) → Op (F × Tag × Payload) → Tag → F → F → Op Bit
+'QBDMathlib.Ch17.Relay.read' depends on axioms: [propext, Classical.choice, Quot.sound]
+@recovery : ∀ {F : Type} [inst : Fintype F] [inst_1 : DecidableEq F] (b : Bool)
+  (p : Data (QBDMathlib.Ch17.Relay.code b)) (q : Data (exchange (QBDMathlib.Ch17.Relay.code b)))
+  (ρ : Op (F × Tag × Payload)) (s : Tag) (f g : F),
+  QBDMathlib.Ch17.Relay.read b p q ρ s f g = fq (block (Matrix.submatrix ρ (Prod.mk f) (Prod.mk g)) s)
+'QBDMathlib.Ch17.Relay.recovery' depends on axioms: [propext, Classical.choice, Quot.sound]
+dimensions : ∀ (b c : Bool), (num c = if c = true then 8 else 4) ∧ rankBell b c = 2 ^ (b.toNat + 1 + c.toNat)
+'QBDMathlib.Ch17.Relay.dimensions' depends on axioms: [propext, Classical.choice, Quot.sound]
+sector_count : Fintype.card Tag = 84 ∧ Fintype.card Payload = 32
+'QBDMathlib.Ch17.Relay.sector_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+"==L17_7_8_OppositeErasure=="
+forget : Op Payload → Op Anchors
+'QBDMathlib.Ch17.Relay.forget' depends on axioms: [propext, Classical.choice, Quot.sound]
+no_copy : ∀ (b c : Bool) (X Z : Op Payload),
+  forget X = forget Z → if c = true then wData b c X = wData b c Z else yData b c X = yData b c Z
+'QBDMathlib.Ch17.Relay.no_copy' depends on axioms: [propext, Classical.choice, Quot.sound]
+@piece : {A B : Type} →
+  [inst : Fintype A] → [inst_1 : Fintype B] → (C : Code Tag A B) → Op (Logical C) → Tag → Matrix A A ℂ
+'QBDMathlib.Ch17.Relay.piece' depends on axioms: [propext, Classical.choice, Quot.sound]
+opposite : ∀ (b : Bool) (X Z : State) (s : Tag),
+  forget (block X s) = forget (block Z s) →
+    if QBDMathlib.Ch17.Marked.closed s.1 = true then
+      piece (exchange (QBDMathlib.Ch17.Relay.code b)) (flipOp (QBDMathlib.Ch17.Relay.code b) (pack b X)) s =
+        piece (exchange (QBDMathlib.Ch17.Relay.code b)) (flipOp (QBDMathlib.Ch17.Relay.code b) (pack b Z)) s
+    else piece (QBDMathlib.Ch17.Relay.code b) (pack b X) s = piece (QBDMathlib.Ch17.Relay.code b) (pack b Z) s
+'QBDMathlib.Ch17.Relay.opposite' depends on axioms: [propext, Classical.choice, Quot.sound]
+"==L17_7_9_ProtectedBlock=="
+predLabel : QBDMathlib.Ch17.Marked.Label → QBDMathlib.Ch17.Marked.Input
+'QBDMathlib.Ch17.Relay.predLabel' does not depend on any axioms
+history : Bool → QBDMathlib.Ch17.Marked.Label → QBDMathlib.Ch17.Marked.History
+'QBDMathlib.Ch17.Relay.history' depends on axioms: [propext]
+tag : QBDMathlib.Ch17.Holder →
+  Bool → QBDMathlib.Ch17.Marked.Label → QBDMathlib.Ch17.Marked.Label × QBDMathlib.Ch17.Marked.History
+'QBDMathlib.Ch17.Relay.tag' depends on axioms: [propext]
+env : QBDMathlib.Ch17.Holder → Bool → QBDMathlib.Ch17.Marked.Label → QBDMathlib.Ch17.Marked.History
+'QBDMathlib.Ch17.Relay.env' depends on axioms: [propext]
+predecessor : ∀ (q : ℝ) (g : QBDMathlib.Ch17.Marked.Input) (y : QBDMathlib.Ch17.Marked.Label),
+  QBDMathlib.Ch17.Marked.weight q g y ≠ 0 → predLabel y = g
+'QBDMathlib.Ch17.Relay.predecessor' depends on axioms: [propext, Classical.choice, Quot.sound]
+Source : Type
+'QBDMathlib.Ch17.Relay.Source' does not depend on any axioms
+Target : Type
+'QBDMathlib.Ch17.Relay.Target' does not depend on any axioms
+path : QBDMathlib.Ch17.Marked.Label → Payload → Target
+'QBDMathlib.Ch17.Relay.path' does not depend on any axioms
+@U : {q : ℝ} →
+  0 ≤ q →
+    q ≤ 1 →
+      QBDMathlib.Ch17.Holder →
+        Matrix (QBDMathlib.Ch17.Marked.Label × Payload × QBDMathlib.Ch17.Marked.Input × QBDMathlib.Ch17.Marked.Label)
+          (QBDMathlib.Ch17.Marked.Input × Payload) ℂ
+'QBDMathlib.Ch17.Relay.U' depends on axioms: [propext, Classical.choice, Quot.sound]
+@row : ∀ {q : ℝ} (h₀ : 0 ≤ q) (h₁ : q ≤ 1) (loc : QBDMathlib.Ch17.Holder) (y : QBDMathlib.Ch17.Marked.Label)
+  (p : Payload) (x : Source),
+  U h₀ h₁ loc (path y p) x = if (predLabel y, p) = x then ↑√(QBDMathlib.Ch17.Marked.weight q (predLabel y) y) else 0
+'QBDMathlib.Ch17.Relay.row' depends on axioms: [propext, Classical.choice, Quot.sound]
+@layer : {q : ℝ} → 0 ≤ q → q ≤ 1 → QBDMathlib.Ch17.Holder → Bool → Op Source → State
+'QBDMathlib.Ch17.Relay.layer' depends on axioms: [propext, Classical.choice, Quot.sound]
+@weighted : ∀ {q : ℝ} (h₀ : 0 ≤ q) (h₁ : q ≤ 1) (loc : QBDMathlib.Ch17.Holder) (second : Bool) (X : Op Source)
+  (y : QBDMathlib.Ch17.Marked.Label),
+  block (layer h₀ h₁ loc second X) (tag loc second y) =
+    ↑(QBDMathlib.Ch17.Marked.weight q (predLabel y) y) •
+      Matrix.submatrix X (Prod.mk (predLabel y)) (Prod.mk (predLabel y))
+'QBDMathlib.Ch17.Relay.weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+@protected_block : ∀ {q : ℝ} (h₀ : 0 ≤ q) (h₁ : q ≤ 1) (loc : QBDMathlib.Ch17.Holder) (second : Bool) (X : Op Source)
+  (y : QBDMathlib.Ch17.Marked.Label),
+  fq (block (layer h₀ h₁ loc second X) (tag loc second y)) =
+    ↑(QBDMathlib.Ch17.Marked.weight q (predLabel y) y) •
+      fq (Matrix.submatrix X (Prod.mk (predLabel y)) (Prod.mk (predLabel y)))
+'QBDMathlib.Ch17.Relay.protected_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+"==T17_7_2_SectorwiseTransferOfLogicalAccess=="
+@step : {F : Type} → {q : ℝ} → 0 ≤ q → q ≤ 1 → QBDMathlib.Ch17.Holder → Bool → Op (F × Source) → Op (F × Tag × Payload)
+'QBDMathlib.Ch17.Relay.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+@sectorwiseTransferOfLogicalAccess : ∀ {F : Type} [inst : Fintype F] [inst_1 : DecidableEq F] {q : ℝ} (h₀ : 0 ≤ q)
+  (h₁ : q ≤ 1) (loc : QBDMathlib.Ch17.Holder) (second : Bool) (r : QBDMathlib.Ch17.Marked.Region)
+  (p : Data (QBDMathlib.Ch17.Relay.code (crossing r))) (t : Data (exchange (QBDMathlib.Ch17.Relay.code (crossing r))))
+  (X : Op (F × Source)) (f g : F) (x : QBDMathlib.Ch17.Marked.Input) (y : QBDMathlib.Ch17.Marked.Label),
+  0 < QBDMathlib.Ch17.Marked.weight q x y →
+    QBDMathlib.Ch17.Relay.read (crossing r) p t (step h₀ h₁ loc second X) (tag loc second y) f g =
+      ↑(QBDMathlib.Ch17.Marked.weight q x y) • fq (Matrix.submatrix X (fun d => (f, x, d)) fun d => (g, x, d))
+'QBDMathlib.Ch17.Relay.sectorwiseTransferOfLogicalAccess' depends on axioms: [propext, Classical.choice, Quot.sound]
+access_table : ∀ (r : QBDMathlib.Ch17.Marked.Region) (e : QBDMathlib.Ch17.Marked.Slot),
+  (holds r (Sum.inl none), holds r (Sum.inl (some e)), holds r (Sum.inr e)) = (onY r, !onY r, onY r)
+'QBDMathlib.Ch17.Relay.access_table' depends on axioms: [propext]
+realized : ∀ (r : QBDMathlib.Ch17.Marked.Region) (q : ℝ) (x : QBDMathlib.Ch17.Marked.Input)
+  (y : QBDMathlib.Ch17.Marked.Label),
+  0 < QBDMathlib.Ch17.Marked.weight q x y →
+    holds r y = if y = Sum.inl none then holds r (Sum.inl x) else !holds r (Sum.inl x)
+'QBDMathlib.Ch17.Relay.realized' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Relay.success : (QBDMathlib.Ch17.Marked.Label → ℝ) → ℝ
+'QBDMathlib.Ch17.Relay.success' depends on axioms: [propext, Classical.choice, Quot.sound]
+success_masses : ∀ (q : ℝ),
+  (QBDMathlib.Ch17.Relay.success fun y => if y = Sum.inl none then 1 else 0,
+      QBDMathlib.Ch17.Relay.success (QBDMathlib.Ch17.Marked.weight q none),
+      QBDMathlib.Ch17.Relay.success fun y => QBDMathlib.Ch17.Marked.joint q (predLabel y) y) =
+    (1, 1 - q, 1 - q + q ^ 2)
+'QBDMathlib.Ch17.Relay.success_masses' depends on axioms: [propext, Classical.choice, Quot.sound]
+second_block : ∀ (q : ℝ) (x : QBDMathlib.Ch17.Marked.Input) (y : QBDMathlib.Ch17.Marked.Label) (B : Op Bit),
+  ↑(QBDMathlib.Ch17.Marked.weight q x y) • ↑(QBDMathlib.Ch17.Marked.weight q none (Sum.inl x)) • B =
+    ↑(QBDMathlib.Ch17.Marked.joint q x y) • B
+'QBDMathlib.Ch17.Relay.second_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+swapXZ : Raw ≃ Raw
+'QBDMathlib.Ch17.Relay.swapXZ' does not depend on any axioms
+terminals : (b : Bool) → Raw ≃ Y b × W b
+'QBDMathlib.Ch17.Relay.terminals' depends on axioms: [propext, Quot.sound]
+terminal_factor : ∀ (b : Bool) (z : Raw) (s : Tag) (p : Payload),
+  encoder (QBDMathlib.Ch17.Relay.code b) ((terminals b) z) ((logical b) (s, p)) = V z (s, p)
+'QBDMathlib.Ch17.Relay.terminal_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+amplified : ∀ (F : Type) [inst : Fintype F] [inst_1 : DecidableEq F],
+  (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) 1 V).conjTranspose * Matrix.kroneckerMap (fun x1 x2 => x1 * x2) 1 V = 1
+'QBDMathlib.Ch17.Relay.amplified' depends on axioms: [propext, Classical.choice, Quot.sound]
+@used_rows : ∀ {q : ℝ} (h₀ : 0 ≤ q) (h₁ : q ≤ 1) (loc : QBDMathlib.Ch17.Holder) (z : Target) (x : Source),
+  U h₀ h₁ loc z x ≠ 0 → z = path z.1 z.2.1
+'QBDMathlib.Ch17.Relay.used_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+exit 0

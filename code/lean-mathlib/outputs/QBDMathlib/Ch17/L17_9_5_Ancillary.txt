@@ -1,0 +1,15 @@
+flat : ∀ (r : QBDMathlib.Ch17.Marked.Region) (s : QBDMathlib.Ch17.Relay.Tag),
+  QBDMathlib.Ch16.shannonEntropy ((QBDMathlib.Ch17.Relay.code (QBDMathlib.Ch17.Relay.crossing r)).μ s) =
+    ↑(QBDMathlib.Ch17.Marked.lanes r s.1) * bitCost
+'QBDMathlib.Ch17.Relay.Entropy.flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+ancillary : ∀ (q : ℝ) (loc : QBDMathlib.Ch17.Holder) (r : QBDMathlib.Ch17.Marked.Region),
+  ∑ s,
+        fine q (record loc) s *
+          QBDMathlib.Ch16.shannonEntropy ((QBDMathlib.Ch17.Relay.code (QBDMathlib.Ch17.Relay.crossing r)).μ s) -
+      (↑(QBDMathlib.Ch17.Marked.k r) + 2) * bitCost =
+    -q * bitCost
+'QBDMathlib.Ch17.Relay.Entropy.ancillary' depends on axioms: [propext, Classical.choice, Quot.sound]
+area : ∀ (q γ : ℝ) (loc : QBDMathlib.Ch17.Holder) (r : QBDMathlib.Ch17.Marked.Region),
+  ∑ s, fine q (record loc) s * (↑(QBDMathlib.Ch17.Marked.lanes r s.1) * γ) - (↑(QBDMathlib.Ch17.Marked.k r) + 2) * γ =
+    -γ * q
+'QBDMathlib.Ch17.Relay.Entropy.area' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,11 @@
+lake --no-cache env lean ../../research/holographic-dynamics/04-evidence/stage-1/16.8/Audit.lean (Lean 4.36.0, exit 0)
+@QBDMathlib.Ch16.Cut.strip_retained : ∀ {S : Type u_1} {A : Type u_2} {B : Type u_3} [inst : Fintype S]
+  [inst_1 : Fintype A] [inst_2 : Fintype B] (c : QBDMathlib.Ch16.Cut.Code S A B)
+  (ρ : QBDMathlib.Ch16.Cut.Op (QBDMathlib.Ch16.Cut.Logical c)) (s : S),
+  QBDMathlib.Ch16.Cut.strip c (QBDMathlib.Ch16.Cut.retained c ρ) s = QBDMathlib.Ch16.Cut.marginal c ρ s
+'QBDMathlib.Ch16.Cut.strip_retained' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QBDMathlib.Ch16.Cut.success_map : ∀ {S : Type u_1} {A : Type u_2} {B : Type u_3} [inst : Fintype A]
+  [inst_1 : Fintype B] (c : QBDMathlib.Ch16.Cut.Code S A B) (X : QBDMathlib.Ch16.Cut.Op A) (s : S),
+  ∑ k, QBDMathlib.Ch16.Cut.success c s k * X * (QBDMathlib.Ch16.Cut.success c s k).conjTranspose =
+    QBDMathlib.Ch16.Cut.strip c X s
+'QBDMathlib.Ch16.Cut.success_map' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,253 @@
+lake --no-cache env lean ../../research/holographic-dynamics/04-evidence/stage-1/17.8-relay/Audit.lean
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+BEGIN RelayDecoderBlocks
+QBDMathlib.Ch17.Relay.Noise.Slots {S A B : Type} [Fintype A] [Fintype B] (c : Code S A B) (F : Type) (s : S) : Type
+'QBDMathlib.Ch17.Relay.Noise.Slots' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Relay.Noise.Output {S A B : Type} [Fintype A] [Fintype B] (c : Code S A B) (F : Type) : Type
+'QBDMathlib.Ch17.Relay.Noise.Output' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Relay.Noise.Tests {S A B : Type} [Fintype A] [Fintype B] (c : Code S A B) (F : Type) : Type
+'QBDMathlib.Ch17.Relay.Noise.Tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Relay.Noise.Domain {S A B : Type} [Fintype A] [Fintype B] (c : Code S A B) (F : Type) : Type
+'QBDMathlib.Ch17.Relay.Noise.Domain' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Relay.Noise.pack {S A B : Type} [Fintype A] [Fintype B] (c : Code S A B) (F : Type) :
+  Domain c F ≃ F × Logical c
+'QBDMathlib.Ch17.Relay.Noise.pack' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Relay.Noise.includeBlocks {S A B : Type} [Fintype S] [DecidableEq S] [Fintype A] [Fintype B]
+  (c : Code S A B) (F : Type) [Fintype F] [DecidableEq F] : Tests c F →⋆ₐ[ℂ] Op (Output c F)
+'QBDMathlib.Ch17.Relay.Noise.includeBlocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Relay.Noise.represent {S A B : Type} [Fintype S] [DecidableEq S] [Fintype A] [Fintype B]
+  (c : Code S A B) (F : Type) [Fintype F] [DecidableEq F] : Tests c F →⋆ₐ[ℂ] Op (Domain c F)
+'QBDMathlib.Ch17.Relay.Noise.represent' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Relay.Noise.blocks_pos {S A B : Type} [Fintype S] [DecidableEq S] [Fintype A] [Fintype B]
+  (c : Code S A B) (F : Type) [Fintype F] [DecidableEq F] (a : Tests c F) (h : ∀ (s : S), Matrix.PosSemidef (a s)) :
+  Matrix.PosSemidef ((includeBlocks c F) a)
+'QBDMathlib.Ch17.Relay.Noise.blocks_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Relay.Noise.test_pair {S A B : Type} [Fintype S] [DecidableEq S] [Fintype A] [Fintype B]
+  (c : Code S A B) (F : Type) [Fintype F] [DecidableEq F] (a : Tests c F) (Z : Op (Domain c F)) (M : Tests c F)
+  (h : ∀ (s : S) (i k : Slots c F s), M s i k = ∑ j, Z ⟨s, (i, j)⟩ ⟨s, (k, j)⟩) :
+  ((includeBlocks c F) a * (includeBlocks c F) M).trace = ((represent c F) a * Z).trace
+'QBDMathlib.Ch17.Relay.Noise.test_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+BEGIN RelayDecoder
+QBDMathlib.Ch17.Relay.Noise.coords {A B : Type} (F : Type) {J : Type} (e : J ≃ A × B) : F × J ≃ F × A × B
+'QBDMathlib.Ch17.Relay.Noise.coords' depends on axioms: [propext, Quot.sound]
+QBDMathlib.Ch17.Relay.Noise.erase {A B : Type} [Fintype B] (F : Type) {J : Type} (e : J ≃ A × B) (X : Op (F × J)) :
+  Op (F × A)
+'QBDMathlib.Ch17.Relay.Noise.erase' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Relay.Noise.erase_tp {A B : Type} [Fintype A] [Fintype B] (F : Type) [Fintype F] {J : Type} [Fintype J]
+  (e : J ≃ A × B) (X : Op (F × J)) : Matrix.trace (erase F e X) = Matrix.trace X
+'QBDMathlib.Ch17.Relay.Noise.erase_tp' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Relay.Noise.pieces {S A B : Type} [Fintype S] [DecidableEq S] [Fintype A] [Fintype B] (c : Code S A B)
+  (F : Type) {J : Type} (e : J ≃ A × B) [DecidableEq A] (p : Data c) (X : Op (F × J)) : Tests c F
+'QBDMathlib.Ch17.Relay.Noise.pieces' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Relay.Noise.channel {S A B : Type} [Fintype S] [DecidableEq S] [Fintype A] [Fintype B] (c : Code S A B)
+  (F : Type) [Fintype F] [DecidableEq F] {J : Type} (e : J ≃ A × B) [DecidableEq A] (p : Data c) :
+  Op (F × J) →ₗ[ℂ] Op (Output c F)
+'QBDMathlib.Ch17.Relay.Noise.channel' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Relay.Noise.channel_ptp {S A B : Type} [Fintype S] [DecidableEq S] [Fintype A] [Fintype B]
+  (c : Code S A B) (F : Type) [Fintype F] [DecidableEq F] {J : Type} [Fintype J] (e : J ≃ A × B) [DecidableEq A]
+  (p : Data c) : Decoded.PTP (channel c F e p)
+'QBDMathlib.Ch17.Relay.Noise.channel_ptp' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Relay.Noise.embed {S A B : Type} [Fintype A] [Fintype B] (c : Code S A B) (F : Type) [DecidableEq F]
+  {J : Type} (e : J ≃ A × B) : Matrix (F × J) (Domain c F) ℂ
+'QBDMathlib.Ch17.Relay.Noise.embed' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Relay.Noise.unpack {S A B : Type} [Fintype A] [Fintype B] (c : Code S A B) (F : Type)
+  (Z : Op (Domain c F)) : Matrix (F × Logical c) (F × Logical c) ℂ
+'QBDMathlib.Ch17.Relay.Noise.unpack' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Relay.Noise.encode_coords {S A B : Type} [Fintype S] [Fintype A] [Fintype B] (c : Code S A B) (F : Type)
+  [Fintype F] [DecidableEq F] {J : Type} (e : J ≃ A × B) (Z : Op (Domain c F)) :
+  embed c F e * Z * (embed c F e).conjTranspose =
+    (QBDMathlib.Ch16.Cut.joint c (unpack c F Z)).submatrix ⇑(coords F e) ⇑(coords F e)
+'QBDMathlib.Ch17.Relay.Noise.encode_coords' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Relay.Noise.erasure_encoded {S A B : Type} [Fintype S] [Fintype A] [Fintype B] (c : Code S A B)
+  (F : Type) [Fintype F] [DecidableEq F] {J : Type} (e : J ≃ A × B) (Z : Op (Domain c F)) :
+  erase F e (embed c F e * Z * (embed c F e).conjTranspose) = sideA c (unpack c F Z)
+'QBDMathlib.Ch17.Relay.Noise.erasure_encoded' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Relay.Noise.exact_pair {S A B : Type} [Fintype S] [DecidableEq S] [Fintype A] [Fintype B]
+  (c : Code S A B) (F : Type) [Fintype F] [DecidableEq F] {J : Type} (e : J ≃ A × B) [DecidableEq A] (p : Data c)
+  (a : Tests c F) (Z : Op (Domain c F)) :
+  ((includeBlocks c F) a * (channel c F e p) (embed c F e * Z * (embed c F e).conjTranspose)).trace =
+    ((represent c F) a * Z).trace
+'QBDMathlib.Ch17.Relay.Noise.exact_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Relay.Noise.embed_iso {S A B : Type} [DecidableEq S] [Fintype A] [Fintype B] (c : Code S A B) (F : Type)
+  [Fintype F] [DecidableEq F] {J : Type} [Fintype J] (e : J ≃ A × B) : (embed c F e).conjTranspose * embed c F e = 1
+'QBDMathlib.Ch17.Relay.Noise.embed_iso' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Relay.Noise.ideal_state {J : Type} [Fintype J] {N : Type} [Fintype N] [DecidableEq N] {U : Matrix J N ℂ}
+  (i : U.conjTranspose * U = 1) {Z : Op N} (z : Decoded.State Z) : Decoded.State (U * Z * U.conjTranspose)
+'QBDMathlib.Ch17.Relay.Noise.ideal_state' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Relay.Noise.ideal_support {J : Type} [Fintype J] {N : Type} [Fintype N] [DecidableEq N]
+  {U : Matrix J N ℂ} (i : U.conjTranspose * U = 1) (Z : Op N) :
+  Decoded.cut (U * U.conjTranspose) (U * Z * U.conjTranspose) = U * Z * U.conjTranspose
+'QBDMathlib.Ch17.Relay.Noise.ideal_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Relay.Noise.reindexed_error {S A B : Type} [Fintype S] [DecidableEq S] [Fintype A] [Fintype B]
+  (c : Code S A B) (F : Type) [Fintype F] [DecidableEq F] {J : Type} [Fintype J] (e : J ≃ A × B) [DecidableEq A]
+  (p : Data c) [DecidableEq J] {N : Type} [Fintype N] [DecidableEq N] (q : N ≃ Domain c F) {U : Matrix (F × J) N ℂ}
+  (eq : (embed c F e).submatrix id ⇑q = U) {X : Op (F × J)} {Z : Op N} (x : Decoded.State X) (z : Decoded.State Z) :
+  Decoded.tn ((channel c F e p) X - (channel c F e p) (U * Z * U.conjTranspose)) ≤
+    min 2
+      (Decoded.leak (U * U.conjTranspose) X +
+        Decoded.delta (channel c F e p) (U * U.conjTranspose) X (U * Z * U.conjTranspose))
+'QBDMathlib.Ch17.Relay.Noise.reindexed_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+BEGIN RelayErrorBound
+QBDMathlib.Ch17.Relay.Noise.full : Relay.Tag ↪ Relay.Tag
+'QBDMathlib.Ch17.Relay.Noise.full' does not depend on any axioms
+QBDMathlib.Ch17.Relay.Noise.first (loc : Holder) : Input ↪ Relay.Tag
+'QBDMathlib.Ch17.Relay.Noise.first' depends on axioms: [propext]
+QBDMathlib.Ch17.Relay.Noise.second (loc : Holder) : Label ↪ Relay.Tag
+'QBDMathlib.Ch17.Relay.Noise.second' depends on axioms: [propext]
+QBDMathlib.Ch17.Relay.Noise.selected {S : Type} (t : S ↪ Relay.Tag) (b : Bool) : Code S (Relay.Y b) (Relay.W b)
+'QBDMathlib.Ch17.Relay.Noise.selected' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Relay.Noise.labels {S : Type} (t : S ↪ Relay.Tag) (b : Bool) :
+  S × Relay.Payload ≃ Logical (selected t b)
+'QBDMathlib.Ch17.Relay.Noise.labels' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Relay.Noise.yFallback {S : Type} (t : S ↪ Relay.Tag) (b : Bool) (s : S) : Data (selected t b)
+'QBDMathlib.Ch17.Relay.Noise.yFallback' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Relay.Noise.wFallback {S : Type} (t : S ↪ Relay.Tag) (b : Bool) (s : S) : Data (exchange (selected t b))
+'QBDMathlib.Ch17.Relay.Noise.wFallback' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Relay.Noise.swapTerm (b : Bool) : Relay.Raw ≃ Relay.W b × Relay.Y b
+'QBDMathlib.Ch17.Relay.Noise.swapTerm' depends on axioms: [propext, Quot.sound]
+QBDMathlib.Ch17.Relay.Noise.columns {S : Type} (t : S ↪ Relay.Tag) : Matrix Relay.Raw (S × Relay.Payload) ℂ
+'QBDMathlib.Ch17.Relay.Noise.columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Relay.Noise.column_y {S : Type} (t : S ↪ Relay.Tag) (b : Bool) (z : Relay.Raw) (x : S × Relay.Payload) :
+  encoder (selected t b) ((Relay.terminals b) z) ((labels t b) x) = columns t z x
+'QBDMathlib.Ch17.Relay.Noise.column_y' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Relay.Noise.column_w {S : Type} (t : S ↪ Relay.Tag) (b : Bool) (z : Relay.Raw) (x : S × Relay.Payload) :
+  encoder (exchange (selected t b)) ((swapTerm b) z) ((flipLogical (selected t b)).symm ((labels t b) x)) =
+    columns t z x
+'QBDMathlib.Ch17.Relay.Noise.column_w' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Relay.Noise.rawAmp {S : Type} (t : S ↪ Relay.Tag) (F : Type) [DecidableEq F] :
+  Matrix (F × Relay.Raw) (F × S × Relay.Payload) ℂ
+'QBDMathlib.Ch17.Relay.Noise.rawAmp' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Relay.Noise.projector {S : Type} (t : S ↪ Relay.Tag) [Fintype S] (F : Type) [Fintype F]
+  [DecidableEq F] : Matrix (F × Relay.Raw) (F × Relay.Raw) ℂ
+'QBDMathlib.Ch17.Relay.Noise.projector' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Relay.Noise.yIndex {S : Type} (t : S ↪ Relay.Tag) (b : Bool) (F : Type) :
+  F × S × Relay.Payload ≃ Domain (selected t b) F
+'QBDMathlib.Ch17.Relay.Noise.yIndex' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Relay.Noise.wIndex {S : Type} (t : S ↪ Relay.Tag) (b : Bool) (F : Type) :
+  F × S × Relay.Payload ≃ Domain (exchange (selected t b)) F
+'QBDMathlib.Ch17.Relay.Noise.wIndex' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Relay.Noise.common_y {S : Type} (t : S ↪ Relay.Tag) (b : Bool) (F : Type) [DecidableEq F] :
+  (embed (selected t b) F (Relay.terminals b)).submatrix id ⇑(yIndex t b F) = rawAmp t F
+'QBDMathlib.Ch17.Relay.Noise.common_y' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Relay.Noise.common_w {S : Type} (t : S ↪ Relay.Tag) (b : Bool) (F : Type) [DecidableEq F] :
+  (embed (exchange (selected t b)) F (swapTerm b)).submatrix id ⇑(wIndex t b F) = rawAmp t F
+'QBDMathlib.Ch17.Relay.Noise.common_w' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Relay.Noise.column_iso {S : Type} (t : S ↪ Relay.Tag) [DecidableEq S] :
+  (columns t).conjTranspose * columns t = 1
+'QBDMathlib.Ch17.Relay.Noise.column_iso' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Relay.Noise.raw_iso {S : Type} (t : S ↪ Relay.Tag) [DecidableEq S] (F : Type) [Fintype F]
+  [DecidableEq F] : (rawAmp t F).conjTranspose * rawAmp t F = 1
+'QBDMathlib.Ch17.Relay.Noise.raw_iso' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Relay.Noise.ideal {S : Type} (t : S ↪ Relay.Tag) [Fintype S] (F : Type) [Fintype F] [DecidableEq F]
+  (Z : Op (F × S × Relay.Payload)) : Matrix (F × Relay.Raw) (F × Relay.Raw) ℂ
+'QBDMathlib.Ch17.Relay.Noise.ideal' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Relay.Noise.supported {S : Type} (t : S ↪ Relay.Tag) [Fintype S] [DecidableEq S] (F : Type) [Fintype F]
+  [DecidableEq F] (Z : Op (F × S × Relay.Payload)) : Decoded.cut (projector t F) (ideal t F Z) = ideal t F Z
+'QBDMathlib.Ch17.Relay.Noise.supported' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Relay.Noise.yChannel {S : Type} (t : S ↪ Relay.Tag) (b : Bool) [Fintype S] [DecidableEq S] (F : Type)
+  [Fintype F] [DecidableEq F] (s : S) : Op (F × Relay.Raw) →ₗ[ℂ] Op (Output (selected t b) F)
+'QBDMathlib.Ch17.Relay.Noise.yChannel' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Relay.Noise.wChannel {S : Type} (t : S ↪ Relay.Tag) (b : Bool) [Fintype S] [DecidableEq S] (F : Type)
+  [Fintype F] [DecidableEq F] (s : S) : Op (F × Relay.Raw) →ₗ[ℂ] Op (Output (exchange (selected t b)) F)
+'QBDMathlib.Ch17.Relay.Noise.wChannel' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Relay.Noise.relayY {S : Type} (t : S ↪ Relay.Tag) (b : Bool) [Fintype S] [DecidableEq S] {F : Type}
+  [Fintype F] [DecidableEq F] {X : Op (F × Relay.Raw)} {Z : Op (F × S × Relay.Payload)} (s : S) (x : Decoded.State X)
+  (z : Decoded.State Z) :
+  Decoded.tn ((yChannel t b F s) X - (yChannel t b F s) (ideal t F Z)) ≤
+    min 2 (Decoded.leak (projector t F) X + Decoded.delta (yChannel t b F s) (projector t F) X (ideal t F Z))
+'QBDMathlib.Ch17.Relay.Noise.relayY' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Relay.Noise.relayW {S : Type} (t : S ↪ Relay.Tag) (b : Bool) [Fintype S] [DecidableEq S] {F : Type}
+  [Fintype F] [DecidableEq F] {X : Op (F × Relay.Raw)} {Z : Op (F × S × Relay.Payload)} (s : S) (x : Decoded.State X)
+  (z : Decoded.State Z) :
+  Decoded.tn ((wChannel t b F s) X - (wChannel t b F s) (ideal t F Z)) ≤
+    min 2 (Decoded.leak (projector t F) X + Decoded.delta (wChannel t b F s) (projector t F) X (ideal t F Z))
+'QBDMathlib.Ch17.Relay.Noise.relayW' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Relay.Noise.joint_projection {S : Type} (t : S ↪ Relay.Tag) [Fintype S] [DecidableEq S] (F : Type)
+  [Fintype F] [DecidableEq F] : Decoded.Projection (projector t F)
+'QBDMathlib.Ch17.Relay.Noise.joint_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Relay.Noise.reference_projector {S : Type} (t : S ↪ Relay.Tag) [Fintype S] (F : Type) [Fintype F]
+  [DecidableEq F] : projector t F = Matrix.kroneckerMap (fun x1 x2 => x1 * x2) 1 (columns t * (columns t).conjTranspose)
+'QBDMathlib.Ch17.Relay.Noise.reference_projector' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Relay.Noise.rejected_slice {S : Type} [Fintype S] [DecidableEq S] {A B : Type} [Fintype A] [Fintype B]
+  [DecidableEq A] (c : Code S A B) (p : Data c) (X : Op A) (h : ∀ (s : S), (c.W s).conjTranspose * X = 0) (s : S) :
+  (decode c p s) X = Matrix.trace X • fallback c p s
+'QBDMathlib.Ch17.Relay.Noise.rejected_slice' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Relay.Noise.orth_product {I J K : Type} [Fintype I] [Fintype J] {A : Matrix K I ℂ} {B : Matrix I J ℂ}
+  (h : A * B = 0) (M : Matrix J I ℂ) : A * (B * M) = 0
+'QBDMathlib.Ch17.Relay.Noise.orth_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Relay.Noise.excluded_y {S : Type} (t : S ↪ Relay.Tag) (b : Bool) [Fintype S] [DecidableEq S]
+  (u : Relay.Tag) (h : ∀ (i : S), t i ≠ u) (M : Matrix (L (Relay.code b) u × D (Relay.code b) u) (Relay.Y b) ℂ)
+  (p : Data (selected t b)) (s : S) :
+  (decode (selected t b) p s) ((Relay.code b).W u * M) = ((Relay.code b).W u * M).trace • fallback (selected t b) p s
+'QBDMathlib.Ch17.Relay.Noise.excluded_y' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Relay.Noise.excluded_w {S : Type} (t : S ↪ Relay.Tag) (b : Bool) [Fintype S] [DecidableEq S]
+  (u : Relay.Tag) (h : ∀ (i : S), t i ≠ u) (M : Matrix (R (Relay.code b) u × D (Relay.code b) u) (Relay.W b) ℂ)
+  (p : Data (exchange (selected t b))) (s : S) :
+  (decode (exchange (selected t b)) p s) ((Relay.code b).V u * M) =
+    ((Relay.code b).V u * M).trace • fallback (exchange (selected t b)) p s
+'QBDMathlib.Ch17.Relay.Noise.excluded_w' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Relay.Noise.illegal : Unit ↪ Relay.Tag
+'QBDMathlib.Ch17.Relay.Noise.illegal' depends on axioms: [propext]
+QBDMathlib.Ch17.Relay.Noise.misses_first (loc : Holder) (x : Input) : (first loc) x ≠ illegal ()
+'QBDMathlib.Ch17.Relay.Noise.misses_first' depends on axioms: [propext]
+QBDMathlib.Ch17.Relay.Noise.misses_second (loc : Holder) (x : Label) : (second loc) x ≠ illegal ()
+'QBDMathlib.Ch17.Relay.Noise.misses_second' depends on axioms: [propext]
+QBDMathlib.Ch17.Relay.Noise.outside {S : Type} (t : S ↪ Relay.Tag) [Fintype S] (F : Type) [Fintype F] [DecidableEq F]
+  (h : ∀ (s : S), t s ≠ illegal ()) : projector t F * rawAmp illegal F = 0
+'QBDMathlib.Ch17.Relay.Noise.outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Relay.Noise.inside (F : Type) [Fintype F] [DecidableEq F] :
+  projector full F * rawAmp illegal F = rawAmp illegal F
+'QBDMathlib.Ch17.Relay.Noise.inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Relay.Noise.counts {S : Type} (t : S ↪ Relay.Tag) [Fintype S] : ℕ × ℕ
+'QBDMathlib.Ch17.Relay.Noise.counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Relay.Noise.output_sizes {S : Type} (t : S ↪ Relay.Tag) (b : Bool) [Fintype S] (F : Type) [Fintype F] :
+  (Fintype.card (Output (selected t b) F), Fintype.card (Output (exchange (selected t b)) F)) =
+    (Fintype.card F * (counts t).1, Fintype.card F * (counts t).2)
+'QBDMathlib.Ch17.Relay.Noise.output_sizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Relay.Noise.full_sizes : counts full = (528, 480)
+'QBDMathlib.Ch17.Relay.Noise.full_sizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Relay.Noise.first_sizes (loc : Holder) : counts (first loc) = (20, 28)
+'QBDMathlib.Ch17.Relay.Noise.first_sizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Relay.Noise.second_sizes (loc : Holder) : counts (second loc) = (44, 40)
+'QBDMathlib.Ch17.Relay.Noise.second_sizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+BEGIN Applications
+relayY full b (Sum.inl none, 0, none) x
+  z : Decoded.tn
+    ((yChannel full b F (Sum.inl none, 0, none)) X - (yChannel full b F (Sum.inl none, 0, none)) (ideal full F Z)) ≤
+  min 2
+    (Decoded.leak (projector full F) X +
+      Decoded.delta (yChannel full b F (Sum.inl none, 0, none)) (projector full F) X (ideal full F Z))
+relayW full b (Sum.inl none, 0, none) x
+  z : Decoded.tn
+    ((wChannel full b F (Sum.inl none, 0, none)) X - (wChannel full b F (Sum.inl none, 0, none)) (ideal full F Z)) ≤
+  min 2
+    (Decoded.leak (projector full F) X +
+      Decoded.delta (wChannel full b F (Sum.inl none, 0, none)) (projector full F) X (ideal full F Z))
+relayY (first loc) b none x
+  z₁ : Decoded.tn ((yChannel (first loc) b F none) X - (yChannel (first loc) b F none) (ideal (first loc) F Z₁)) ≤
+  min 2
+    (Decoded.leak (projector (first loc) F) X +
+      Decoded.delta (yChannel (first loc) b F none) (projector (first loc) F) X (ideal (first loc) F Z₁))
+relayW (first loc) b none x
+  z₁ : Decoded.tn ((wChannel (first loc) b F none) X - (wChannel (first loc) b F none) (ideal (first loc) F Z₁)) ≤
+  min 2
+    (Decoded.leak (projector (first loc) F) X +
+      Decoded.delta (wChannel (first loc) b F none) (projector (first loc) F) X (ideal (first loc) F Z₁))
+relayY (second loc) b (Sum.inl none) x
+  z₂ : Decoded.tn
+    ((yChannel (second loc) b F (Sum.inl none)) X -
+      (yChannel (second loc) b F (Sum.inl none)) (ideal (second loc) F Z₂)) ≤
+  min 2
+    (Decoded.leak (projector (second loc) F) X +
+      Decoded.delta (yChannel (second loc) b F (Sum.inl none)) (projector (second loc) F) X (ideal (second loc) F Z₂))
+relayW (second loc) b (Sum.inl none) x
+  z₂ : Decoded.tn
+    ((wChannel (second loc) b F (Sum.inl none)) X -
+      (wChannel (second loc) b F (Sum.inl none)) (ideal (second loc) F Z₂)) ≤
+  min 2
+    (Decoded.leak (projector (second loc) F) X +
+      Decoded.delta (wChannel (second loc) b F (Sum.inl none)) (projector (second loc) F) X (ideal (second loc) F Z₂))
+outside (first loc) F (misses_first loc) : projector (first loc) F * rawAmp illegal F = 0
+outside (second loc) F (misses_second loc) : projector (second loc) F * rawAmp illegal F = 0
+inside F : projector full F * rawAmp illegal F = rawAmp illegal F
+exit 0

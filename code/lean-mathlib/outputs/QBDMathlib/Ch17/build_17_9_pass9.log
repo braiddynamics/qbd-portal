@@ -1,0 +1,151 @@
+lake --no-cache build QBDMathlib.Ch17.RelayEntropyRegional
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+✖ [6946/6947] Building QBDMathlib.Ch17.RelayEntropyRegional (20s)
+trace: .> LEAN_PATH=D:\lean\packages\v4.36.0\Cli\.lake\build\lib\lean;D:\lean\packages\v4.36.0\batteries\.lake\build\lib\lean;D:\lean\packages\v4.36.0\Qq\.lake\build\lib\lean;D:\lean\packages\v4.36.0\aesop\.lake\build\lib\lean;D:\lean\packages\v4.36.0\proofwidgets\.lake\build\lib\lean;D:\lean\packages\v4.36.0\importGraph\.lake\build\lib\lean;D:\lean\packages\v4.36.0\LeanSearchClient\.lake\build\lib\lean;D:\lean\packages\v4.36.0\plausible\.lake\build\lib\lean;D:\lean\packages\v4.36.0\mathlib\.lake\build\lib\lean;C:\braid-dynamics\qbd-portal\code\lean\.lake\build\lib\lean;C:\braid-dynamics\qbd-portal\code\lean-mathlib\.lake\build\lib\lean d:\lean\elan\toolchains\leanprover--lean4---v4.36.0\bin\lean.exe C:\braid-dynamics\qbd-portal\code\lean-mathlib\QBDMathlib\Ch17\RelayEntropyRegional.lean -o C:\braid-dynamics\qbd-portal\code\lean-mathlib\.lake\build\lib\lean\QBDMathlib\Ch17\RelayEntropyRegional.olean -i C:\braid-dynamics\qbd-portal\code\lean-mathlib\.lake\build\lib\lean\QBDMathlib\Ch17\RelayEntropyRegional.ilean -c C:\braid-dynamics\qbd-portal\code\lean-mathlib\.lake\build\ir\QBDMathlib\Ch17\RelayEntropyRegional.c --setup C:\braid-dynamics\qbd-portal\code\lean-mathlib\.lake\build\ir\QBDMathlib\Ch17\RelayEntropyRegional.setup.json --json
+warning: QBDMathlib/Ch17/RelayEntropyRegional.lean:37:18: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+error: QBDMathlib/Ch17/RelayEntropyRegional.lean:47:8: typeclass instance problem is stuck
+  AddCommMonoid ?m.20
+
+Note: Lean will not try to resolve this typeclass instance problem because the type argument to `AddCommMonoid` is a metavariable. This argument must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+error: QBDMathlib/Ch17/RelayEntropyRegional.lean:66:4: unsolved goals
+case isTrue.refine_1
+r : Region
+X : Op Payload
+ht : trace X = 1
+Z : State
+hz : PosSemidef Z
+p : ℝ
+h : Label → History
+hb : ∀ (s : Tag), block Z s = ↑(fine p h s) • X
+b : Bool := crossing r
+hp : (pack b Z).PosSemidef ∧ (pack b Z).trace = 1
+hy : onY r = true
+s : Tag
+c : Bool := closed s.1
+i j : L (code b) s
+⊢ ∑ x,
+      ↑(fine p h s) *
+        X ((parts b (closed s.1)).symm ((dl (closed s.1)) i, x))
+          ((parts b (closed s.1)).symm ((dl (closed s.1)) j, x)) =
+    ↑(fine p h s) * submatrix (yData b (closed s.1) X) (⇑(dl (closed s.1))) (⇑(dl (closed s.1))) i j
+error: QBDMathlib/Ch17/RelayEntropyRegional.lean:70:10: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  vonNeumannEntropy (submatrix ?X ⇑?e ⇑?e)
+in the target expression
+  vonNeumannEntropy (submatrix (yData b c X) ⇑(dl c) ⇑(dl c)) = dataS r X (closed s.1)
+
+case isTrue.refine_3
+r : Region
+X : Op Payload
+ht : trace X = 1
+Z : State
+hz : PosSemidef Z
+p : ℝ
+h : Label → History
+hb : ∀ (s : Tag), block Z s = ↑(fine p h s) • X
+b : Bool := crossing r
+hp : (pack b Z).PosSemidef ∧ (pack b Z).trace = 1
+hy : onY r = true
+s : Tag
+c : Bool := closed s.1
+⊢ vonNeumannEntropy (submatrix (yData b c X) ⇑(dl c) ⇑(dl c)) = dataS r X (closed s.1)
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    ⇑(dl c)
+  has type
+    Fin (num c) → DL c
+  but is expected to have type
+    L (code b) s → DL c
+  in the application
+    submatrix (yData b c X) ⇑(dl c)
+error: QBDMathlib/Ch17/RelayEntropyRegional.lean:80:4: unsolved goals
+case isFalse.refine_1
+r : Region
+X : Op Payload
+ht : trace X = 1
+Z : State
+hz : PosSemidef Z
+p : ℝ
+h : Label → History
+hb : ∀ (s : Tag), block Z s = ↑(fine p h s) • X
+b : Bool := crossing r
+hp : (pack b Z).PosSemidef ∧ (pack b Z).trace = 1
+hy : ¬onY r = true
+hw : (flipOp (code b) (pack b Z)).PosSemidef ∧ (flipOp (code b) (pack b Z)).trace = 1
+s : Tag
+c : Bool := closed s.1
+i j : L (exchange (code b)) s
+⊢ ∑ x,
+      ↑(fine p h s) *
+        X ((parts b (closed s.1)).symm (x, (dl !closed s.1) i)) ((parts b (closed s.1)).symm (x, (dl !closed s.1) j)) =
+    ↑(fine p h s) * submatrix (wData b (closed s.1) X) (⇑(dl !closed s.1)) (⇑(dl !closed s.1)) i j
+error: QBDMathlib/Ch17/RelayEntropyRegional.lean:84:10: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  vonNeumannEntropy (submatrix ?X ⇑?e ⇑?e)
+in the target expression
+  vonNeumannEntropy (submatrix (wData b c X) ⇑(dl !c) ⇑(dl !c)) = dataS r X (closed s.1)
+
+case isFalse.refine_3
+r : Region
+X : Op Payload
+ht : trace X = 1
+Z : State
+hz : PosSemidef Z
+p : ℝ
+h : Label → History
+hb : ∀ (s : Tag), block Z s = ↑(fine p h s) • X
+b : Bool := crossing r
+hp : (pack b Z).PosSemidef ∧ (pack b Z).trace = 1
+hy : ¬onY r = true
+hw : (flipOp (code b) (pack b Z)).PosSemidef ∧ (flipOp (code b) (pack b Z)).trace = 1
+s : Tag
+c : Bool := closed s.1
+⊢ vonNeumannEntropy (submatrix (wData b c X) ⇑(dl !c) ⇑(dl !c)) = dataS r X (closed s.1)
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    ⇑(dl !c)
+  has type
+    Fin (num !c) → DL !c
+  but is expected to have type
+    L (exchange (code b)) s → DL !c
+  in the application
+    submatrix (wData b c X) ⇑(dl !c)
+warning: QBDMathlib/Ch17/RelayEntropyRegional.lean:68:18: This simp argument is unused:
+  Matrix.submatrix_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [yData, Finset.mul_sum, c]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QBDMathlib/Ch17/RelayEntropyRegional.lean:68:41: This simp argument is unused:
+  Finset.mul_sum
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [yData, Matrix.submatrix_apply, c]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QBDMathlib/Ch17/RelayEntropyRegional.lean:82:18: This simp argument is unused:
+  Matrix.submatrix_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [wData, Finset.mul_sum, c]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QBDMathlib/Ch17/RelayEntropyRegional.lean:82:41: This simp argument is unused:
+  Finset.mul_sum
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [wData, Matrix.submatrix_apply, c]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Some required targets logged failures:
+- QBDMathlib.Ch17.RelayEntropyRegional
+error: build failed
+exit 1

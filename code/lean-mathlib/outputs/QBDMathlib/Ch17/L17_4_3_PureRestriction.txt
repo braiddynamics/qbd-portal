@@ -1,0 +1,28 @@
+QBDMathlib.Ch17.L17_4_3_PureRestriction
+QBDMathlib.Ch17.finite_bicommutation.{u_1} {D : Type u_1} [Fintype D] [DecidableEq D]
+  {M : StarSubalgebra ℂ (Operator D)} {A : Operator D} (h : ∀ (T : Operator D), (∀ B ∈ M, Commute B T) → Commute A T) :
+  A ∈ M
+'QBDMathlib.Ch17.finite_bicommutation' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.ray_conjugate.{u_1} {D : Type u_1} [Fintype D] {ρ U : Operator D} (h : RayState ρ)
+  (hu : Matrix.conjTranspose U * U * ρ = ρ) : RayState (U * ρ * Matrix.conjTranspose U)
+'QBDMathlib.Ch17.ray_conjugate' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.orbit_invariance.{u_1} {D : Type u_1} [Fintype D] [DecidableEq D] {A : Operator D}
+  (ha : Matrix.IsHermitian A) {U : Operator D}
+  (p : ∀ (ρ : Operator D), RayState ρ → (U * ρ * Matrix.conjTranspose U * A).trace = (ρ * A).trace) :
+  Matrix.conjTranspose U * A * U = A
+'QBDMathlib.Ch17.orbit_invariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.ray_invariance.{u_1} {D : Type u_1} [Fintype D] [DecidableEq D] {A : Operator D} {S : Set (Operator D)}
+  (ha : Matrix.IsHermitian A) (p : Predicts RayState S fun ρ => (ρ * A).trace) {U : Operator D}
+  (hu : U ∈ unitary (Operator D)) (hc : ∀ B ∈ S, Commute U B) : Matrix.conjTranspose U * A * U = A
+'QBDMathlib.Ch17.ray_invariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.predicts_commutes.{u_1} {D : Type u_1} [Fintype D] [DecidableEq D] {A : Operator D}
+  {S : Set (Operator D)} (ha : Matrix.IsHermitian A) (p : Predicts RayState S fun ρ => (ρ * A).trace) {T : Operator D}
+  (ht : Matrix.IsHermitian T) (hc : ∀ B ∈ S, Commute T B) : Commute T A
+'QBDMathlib.Ch17.predicts_commutes' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.pure_restriction.{u_1} {D : Type u_1} [Fintype D] [DecidableEq D] {M : StarSubalgebra ℂ (Operator D)}
+  {A : Operator D} (ha : Matrix.IsHermitian A) (p : Predicts RayState ↑M fun ρ => (ρ * A).trace) : A ∈ M
+'QBDMathlib.Ch17.pure_restriction' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.discrete_pullback.{u_1} {D : Type u_1} [Fintype D] [DecidableEq D] {M : StarSubalgebra ℂ (Operator D)}
+  {A : Operator D} {Φ : Operator D → Operator D} {K : Operator D} (ha : Matrix.IsHermitian A)
+  (adj : ∀ (ρ : Operator D), (Φ ρ * K).trace = (ρ * A).trace) : (Predicts IsDensity ↑M fun ρ => (Φ ρ * K).trace) ↔ A ∈ M
+'QBDMathlib.Ch17.discrete_pullback' depends on axioms: [propext, Classical.choice, Quot.sound]

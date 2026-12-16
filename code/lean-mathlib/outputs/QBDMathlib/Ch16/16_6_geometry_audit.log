@@ -1,0 +1,265 @@
+@@SourcedGeometryMetric
+Idx : ℕ → Type
+'QBDMathlib.Ch16.Sourced.Geometry.Idx' does not depend on any axioms
+Point : ℕ → Type
+'QBDMathlib.Ch16.Sourced.Geometry.Point' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch16.Sourced.Geometry.Field : ℕ → Type
+'QBDMathlib.Ch16.Sourced.Geometry.Field' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tensor : ℕ → Type
+'QBDMathlib.Ch16.Sourced.Geometry.Tensor' depends on axioms: [propext, Classical.choice, Quot.sound]
+Chart : ℕ → Type
+'QBDMathlib.Ch16.Sourced.Geometry.Chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+@sgn : {d : ℕ} → Chart d → Fin d → ℝ
+'QBDMathlib.Ch16.Sourced.Geometry.sgn' depends on axioms: [propext, Classical.choice, Quot.sound]
+@signature : {d : ℕ} → Chart d → Idx d → ℝ
+'QBDMathlib.Ch16.Sourced.Geometry.signature' depends on axioms: [propext, Classical.choice, Quot.sound]
+@sign_sq : ∀ {d : ℕ} (q : Chart d) (i : Idx d), signature q i * signature q i = 1
+'QBDMathlib.Ch16.Sourced.Geometry.sign_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@metric : {d : ℕ} → Chart d → Idx d → Idx d → QBDMathlib.Ch16.Sourced.Geometry.Field d
+'QBDMathlib.Ch16.Sourced.Geometry.metric' depends on axioms: [propext, Classical.choice, Quot.sound]
+@factor : {d : ℕ} → Chart d → Idx d → ℝ → ℝ
+'QBDMathlib.Ch16.Sourced.Geometry.factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+@inverse : {d : ℕ} → Chart d → Idx d → Idx d → ℝ → ℝ
+'QBDMathlib.Ch16.Sourced.Geometry.inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+@inverse_metric : ∀ {d : ℕ} (q : Chart d) (x : Point d) {z : ℝ},
+  0 < z → ∀ (i j : Idx d), ∑ k, inverse q i k z * metric q k j x z = if i = j then 1 else 0
+'QBDMathlib.Ch16.Sourced.Geometry.inverse_metric' depends on axioms: [propext, Classical.choice, Quot.sound]
+@line : {d : ℕ} → Idx d → QBDMathlib.Ch16.Sourced.Geometry.Field d → Point d → ℝ → ℝ → ℝ
+'QBDMathlib.Ch16.Sourced.Geometry.line' depends on axioms: [propext, Classical.choice, Quot.sound]
+@atCoord : {d : ℕ} → Idx d → Point d → ℝ → ℝ
+'QBDMathlib.Ch16.Sourced.Geometry.atCoord' depends on axioms: [propext, Classical.choice, Quot.sound]
+@diff : {d : ℕ} → Idx d → QBDMathlib.Ch16.Sourced.Geometry.Field d → Point d → ℝ → ℝ
+'QBDMathlib.Ch16.Sourced.Geometry.diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@metric_diff : ∀ {d : ℕ} (q : Chart d) (i j k : Idx d) (x : Point d) {z : ℝ},
+  0 < z → diff i (metric q j k) x z = if i = none ∧ j = k then -2 * q.R ^ 2 * signature q j / z ^ 3 else 0
+'QBDMathlib.Ch16.Sourced.Geometry.metric_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@gamma : {d : ℕ} → Chart d → Point d → ℝ → Idx d → Idx d → Idx d → ℝ
+'QBDMathlib.Ch16.Sourced.Geometry.gamma' depends on axioms: [propext, Classical.choice, Quot.sound]
+@coefficients : {d : ℕ} → Chart d → ℝ → Idx d → Idx d → Idx d → ℝ
+'QBDMathlib.Ch16.Sourced.Geometry.coefficients' depends on axioms: [propext, Classical.choice, Quot.sound]
+@christoffel : ∀ {d : ℕ} (q : Chart d) (x : Point d) {z : ℝ},
+  0 < z → ∀ (a b c : Idx d), gamma q x z a b c = coefficients q z a b c
+'QBDMathlib.Ch16.Sourced.Geometry.christoffel' depends on axioms: [propext, Classical.choice, Quot.sound]
+@connection_trace : ∀ {d : ℕ} (q : Chart d) (x : Point d) {z : ℝ},
+  0 < z → ∀ (b : Idx d), ∑ a, gamma q x z a a b = if b = none then -(↑d + 1) / z else 0
+'QBDMathlib.Ch16.Sourced.Geometry.connection_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+@@SourcedGeometryDivergence
+Components : ℕ → Type
+'QBDMathlib.Ch16.Sourced.Geometry.Components' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QBDMathlib.Ch16.Sourced.Geometry.Symmetric : {d : ℕ} → Tensor d → Prop
+'QBDMathlib.Ch16.Sourced.Geometry.Symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Regular : {d : ℕ} → Tensor d → Prop
+'QBDMathlib.Ch16.Sourced.Geometry.Regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+@pack : {d : ℕ} → Chart d → Tensor d → Components d
+'QBDMathlib.Ch16.Sourced.Geometry.pack' depends on axioms: [propext, Classical.choice, Quot.sound]
+@up : {d : ℕ} → Chart d → Components d → Tensor d
+'QBDMathlib.Ch16.Sourced.Geometry.up' depends on axioms: [propext, Classical.choice, Quot.sound]
+@raise_index : ∀ {d : ℕ} (q : Chart d) {U : Tensor d},
+  QBDMathlib.Ch16.Sourced.Geometry.Symmetric U →
+    ∀ (a b : Idx d) (x : Point d) {z : ℝ}, 0 < z → up q (pack q U) a b x z = ∑ e, inverse q a e z * U e b x z
+'QBDMathlib.Ch16.Sourced.Geometry.raise_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+@raised_regular : ∀ {d : ℕ} (q : Chart d) {U : Tensor d},
+  QBDMathlib.Ch16.Sourced.Geometry.Symmetric U → Regular U → Regular (up q (pack q U))
+'QBDMathlib.Ch16.Sourced.Geometry.raised_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+@up_sub : ∀ {d : ℕ} (q : Chart d) (M N : Components d) (k : ℝ), up q (M - k • N) = up q M - k • up q N
+'QBDMathlib.Ch16.Sourced.Geometry.up_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+@regular_sub : ∀ {d : ℕ} {U V : Tensor d}, Regular U → Regular V → ∀ (k : ℝ), Regular (U - k • V)
+'QBDMathlib.Ch16.Sourced.Geometry.regular_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+@contracted : {d : ℕ} → Chart d → Tensor d → Point d → ℝ → Idx d → ℝ
+'QBDMathlib.Ch16.Sourced.Geometry.contracted' depends on axioms: [propext, Classical.choice, Quot.sound]
+@covariantDerivative : {d : ℕ} → Chart d → Tensor d → Point d → ℝ → Idx d → Idx d → Idx d → ℝ
+'QBDMathlib.Ch16.Sourced.Geometry.covariantDerivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+@divergence_contraction : ∀ {d : ℕ} (q : Chart d) (U : Tensor d) (x : Point d) (z : ℝ) (b : Idx d),
+  ∑ a, covariantDerivative q U x z a a b = contracted q U x z b
+'QBDMathlib.Ch16.Sourced.Geometry.divergence_contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+@divergence : {d : ℕ} → Chart d → QBDMathlib.Ch16.Sourced.Divergence d (Point d)
+'QBDMathlib.Ch16.Sourced.Geometry.divergence' depends on axioms: [propext, Classical.choice, Quot.sound]
+@divergence_sub : ∀ {d : ℕ} (q : Chart d) {M N : Components d},
+  Regular (up q M) → Regular (up q N) → ∀ (k : ℝ), divergence q (M - k • N) = divergence q M - k • divergence q N
+'QBDMathlib.Ch16.Sourced.Geometry.divergence_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+@@SourcedGeometryRadial
+@tangent_derivative : ∀ {d : ℕ} (f : QBDMathlib.Ch16.Sourced.Geometry.Field d) (z : ℝ),
+  (∀ (x : Point d), f x z = 0) → ∀ (i : Fin d) (x : Point d), diff (some i) f x z = 0
+'QBDMathlib.Ch16.Sourced.Geometry.tangent_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+@mixed_correction : ∀ {d : ℕ} (q : Chart d) (U : Tensor d) (i : Fin d) (x : Point d) {z : ℝ},
+  0 < z →
+    ∑ a, ∑ e, gamma q x z e a (some i) * U a e x z = -1 / z * U none (some i) x z + sgn q i / z * U (some i) none x z
+'QBDMathlib.Ch16.Sourced.Geometry.mixed_correction' depends on axioms: [propext, Classical.choice, Quot.sound]
+@mixed_cancel : ∀ {d : ℕ} (q : Chart d) (M : Components d) (i : Fin d) (x : Point d) {z : ℝ},
+  0 < z → ∑ a, ∑ e, gamma q x z e a (some i) * up q M a e x z = 0
+'QBDMathlib.Ch16.Sourced.Geometry.mixed_cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+@normal_correction : ∀ {d : ℕ} (q : Chart d) (U : Tensor d) (x : Point d) {z : ℝ},
+  0 < z → ∑ a, ∑ e, gamma q x z e a none * U a e x z = -1 / z * U none none x z + ∑ i, -1 / z * U (some i) (some i) x z
+'QBDMathlib.Ch16.Sourced.Geometry.normal_correction' depends on axioms: [propext, Classical.choice, Quot.sound]
+@contracted_eq : ∀ {d : ℕ} (q : Chart d) (U : Tensor d) (x : Point d) {z : ℝ},
+  0 < z →
+    ∀ (b : Idx d),
+      contracted q U x z b =
+        deriv (U none b x) z + ∑ i, diff (some i) (U (some i) b) x z - (↑d + 1) / z * U none b x z -
+          ∑ a, ∑ e, gamma q x z e a b * U a e x z
+'QBDMathlib.Ch16.Sourced.Geometry.contracted_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@component_zero : ∀ {d : ℕ} (q : Chart d) {C : Type u_1} {P : QBDMathlib.Ch16.Sourced.Data d (Point d) C},
+  divergence q (QBDMathlib.Ch16.Sourced.E P) = 0 →
+    ∀ (x : Point d) {z : ℝ}, 0 < z → ∀ (b : Idx d), contracted q (up q (QBDMathlib.Ch16.Sourced.E P)) x z b = 0
+'QBDMathlib.Ch16.Sourced.Geometry.component_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+@mixed_reduce : ∀ {d : ℕ} (q : Chart d) {C : Type u_1} {P : QBDMathlib.Ch16.Sourced.Data d (Point d) C},
+  divergence q (QBDMathlib.Ch16.Sourced.E P) = 0 →
+    QBDMathlib.Ch16.Sourced.Tangential P →
+      ∀ (i : Fin d) (x : Point d) (z : ℝ),
+        0 < z →
+          deriv ((QBDMathlib.Ch16.Sourced.E P).2.1 i x) z - (↑d + 1) / z * (QBDMathlib.Ch16.Sourced.E P).2.1 i x z = 0
+'QBDMathlib.Ch16.Sourced.Geometry.mixed_reduce' depends on axioms: [propext, Classical.choice, Quot.sound]
+@normal_reduce : ∀ {d : ℕ} (q : Chart d) {C : Type u_1} {P : QBDMathlib.Ch16.Sourced.Data d (Point d) C},
+  divergence q (QBDMathlib.Ch16.Sourced.E P) = 0 →
+    QBDMathlib.Ch16.Sourced.Tangential P →
+      QBDMathlib.Ch16.Sourced.Mixed P →
+        ∀ (x : Point d) (z : ℝ),
+          0 < z → deriv ((QBDMathlib.Ch16.Sourced.E P).2.2 x) z - ↑d / z * (QBDMathlib.Ch16.Sourced.E P).2.2 x z = 0
+'QBDMathlib.Ch16.Sourced.Geometry.normal_reduce' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Falloff : {d : ℕ} → {C : Type u_1} → QBDMathlib.Ch16.Sourced.Data d (Point d) C → Prop
+'QBDMathlib.Ch16.Sourced.Geometry.Falloff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@mixed_data : ∀ {d : ℕ} (q : Chart d) {C : Type u_1} {P : QBDMathlib.Ch16.Sourced.Data d (Point d) C},
+  Regular (up q (QBDMathlib.Ch16.Sourced.E P)) → Falloff P → QBDMathlib.Ch16.Sourced.MixedData P (divergence q)
+'QBDMathlib.Ch16.Sourced.Geometry.mixed_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+@normal_data : ∀ {d : ℕ} (q : Chart d) {C : Type u_1} {P : QBDMathlib.Ch16.Sourced.Data d (Point d) C},
+  Regular (up q (QBDMathlib.Ch16.Sourced.E P)) → Falloff P → QBDMathlib.Ch16.Sourced.NormalData P (divergence q)
+'QBDMathlib.Ch16.Sourced.Geometry.normal_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+@@SourcedGeometryVolume
+Ambient : ℕ → Type
+'QBDMathlib.Ch16.Sourced.Geometry.Ambient' depends on axioms: [propext, Classical.choice, Quot.sound]
+Plane : ℕ → Type
+'QBDMathlib.Ch16.Sourced.Geometry.Plane' does not depend on any axioms
+@pull : {d : ℕ} → Plane d → Ambient d →ₗ[ℝ] ℝ
+'QBDMathlib.Ch16.Sourced.Geometry.pull' depends on axioms: [propext, Classical.choice, Quot.sound]
+@tangent_column : ∀ {d : ℕ} (p : Plane d) (i : Fin d), (pull p) (p.basis i.succ) = 0
+'QBDMathlib.Ch16.Sourced.Geometry.tangent_column' depends on axioms: [propext, Classical.choice, Quot.sound]
+@contraction : ∀ {d : ℕ} (p : Plane d) (v : Ambient d), (pull p) v = -(p.g v) (p.basis 0) * (pull p) (p.basis 0)
+'QBDMathlib.Ch16.Sourced.Geometry.contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+@tangent_annihilation : ∀ {d : ℕ} (p : Plane d) (v : Ambient d), (p.g v) (p.basis 0) = 0 → (pull p) v = 0
+'QBDMathlib.Ch16.Sourced.Geometry.tangent_annihilation' depends on axioms: [propext, Classical.choice, Quot.sound]
+@normalized_contraction : ∀ {d : ℕ} (p : Plane d),
+  (pull p) (p.basis 0) ≠ 0 → ∀ (v : Ambient d), (pull p) v / (pull p) (p.basis 0) = -(p.g v) (p.basis 0)
+'QBDMathlib.Ch16.Sourced.Geometry.normalized_contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Oriented : {d : ℕ} → Plane d → Prop
+'QBDMathlib.Ch16.Sourced.Geometry.Oriented' depends on axioms: [propext, Classical.choice, Quot.sound]
+@asSlice : {d : ℕ} → (p : Plane d) → Oriented p → QBDMathlib.Ch16.Sourced.Slice d
+'QBDMathlib.Ch16.Sourced.Geometry.asSlice' depends on axioms: [propext, Classical.choice, Quot.sound]
+@@SourcedGeometryDefect
+@LocalCharge : {d : ℕ} →
+  {X : Type u_1} →
+    {C : Type u_2} →
+      [inst : MeasurableSpace X] → QBDMathlib.Ch16.Sourced.Data d X C → QBDMathlib.Ch16.Sourced.Ball d C → Type u_1
+'QBDMathlib.Ch16.Sourced.Geometry.LocalCharge' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Dictionaries : {d : ℕ} →
+  {X : Type u_1} → {C : Type u_2} → [inst : MeasurableSpace X] → QBDMathlib.Ch16.Sourced.Data d X C → Type (max u_1 u_2)
+'QBDMathlib.Ch16.Sourced.Geometry.Dictionaries' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LocalCharge.toCharge : {d : ℕ} →
+  {X : Type u_1} →
+    {C : Type u_2} →
+      [inst : MeasurableSpace X] →
+        {P : QBDMathlib.Ch16.Sourced.Data d X C} →
+          {b : QBDMathlib.Ch16.Sourced.Ball d C} → LocalCharge P b → QBDMathlib.Ch16.Sourced.Charge P b
+'QBDMathlib.Ch16.Sourced.Geometry.LocalCharge.toCharge' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Matched : {d : ℕ} →
+  {X : Type u_1} → {C : Type u_2} → [inst : MeasurableSpace X] → QBDMathlib.Ch16.Sourced.Data d X C → Prop
+'QBDMathlib.Ch16.Sourced.Geometry.Matched' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Dictionaries.matching : {d : ℕ} →
+  {X : Type u_1} →
+    {C : Type u_2} →
+      [inst : MeasurableSpace X] →
+        {P : QBDMathlib.Ch16.Sourced.Data d X C} → Dictionaries P → Matched P → QBDMathlib.Ch16.Sourced.Comparison P
+'QBDMathlib.Ch16.Sourced.Geometry.Dictionaries.matching' depends on axioms: [propext, Classical.choice, Quot.sound]
+@residual_flux : ∀ {d : ℕ} {X : Type u_1} {C : Type u_2} [inst : MeasurableSpace X]
+  {P : QBDMathlib.Ch16.Sourced.Data d X C} {b : QBDMathlib.Ch16.Sourced.Ball d C},
+  MeasureTheory.Integrable (QBDMathlib.Ch16.Sourced.density P P.F b) (P.μ b) →
+    MeasureTheory.Integrable (QBDMathlib.Ch16.Sourced.density P P.T b) (P.μ b) →
+      QBDMathlib.Ch16.Sourced.B P (QBDMathlib.Ch16.Sourced.E P) b =
+        QBDMathlib.Ch16.Sourced.B P P.F b - QBDMathlib.Ch16.Sourced.k P * QBDMathlib.Ch16.Sourced.B P P.T b
+'QBDMathlib.Ch16.Sourced.Geometry.residual_flux' depends on axioms: [propext, Classical.choice, Quot.sound]
+@unmatched_defect : ∀ {d : ℕ} {X : Type u_1} {C : Type u_2} [inst : MeasurableSpace X]
+  {P : QBDMathlib.Ch16.Sourced.Data d X C} {b : QBDMathlib.Ch16.Sourced.Ball d C} (m : Dictionaries P),
+  QBDMathlib.Ch16.Sourced.Test P b →
+    P.h b - P.entropy b =
+      QBDMathlib.Ch16.Sourced.B P (QBDMathlib.Ch16.Sourced.E P) b / QBDMathlib.Ch16.Sourced.k P - P.extra b
+'QBDMathlib.Ch16.Sourced.Geometry.unmatched_defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+@matched_defect : ∀ {d : ℕ} {X : Type u_1} {C : Type u_2} [inst : MeasurableSpace X]
+  {P : QBDMathlib.Ch16.Sourced.Data d X C} {b : QBDMathlib.Ch16.Sourced.Ball d C} (m : Dictionaries P),
+  QBDMathlib.Ch16.Sourced.Test P b →
+    P.extra b = 0 →
+      P.h b - P.entropy b = QBDMathlib.Ch16.Sourced.B P (QBDMathlib.Ch16.Sourced.E P) b / QBDMathlib.Ch16.Sourced.k P
+'QBDMathlib.Ch16.Sourced.Geometry.matched_defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+@law_iff_flux : ∀ {d : ℕ} {X : Type u_1} {C : Type u_2} [inst : MeasurableSpace X]
+  {P : QBDMathlib.Ch16.Sourced.Data d X C} (m : Dictionaries P),
+  QBDMathlib.Ch16.Sourced.FirstLaw P ↔
+    ∀ (b : QBDMathlib.Ch16.Sourced.Ball d C),
+      QBDMathlib.Ch16.Sourced.Test P b →
+        QBDMathlib.Ch16.Sourced.B P (QBDMathlib.Ch16.Sourced.E P) b = QBDMathlib.Ch16.Sourced.k P * P.extra b
+'QBDMathlib.Ch16.Sourced.Geometry.law_iff_flux' depends on axioms: [propext, Classical.choice, Quot.sound]
+@tangential_flux_zero : ∀ {d : ℕ} {X : Type u_1} {C : Type u_2} [inst : MeasurableSpace X]
+  {P : QBDMathlib.Ch16.Sourced.Data d X C},
+  QBDMathlib.Ch16.Sourced.Tangential P →
+    ∀ (b : QBDMathlib.Ch16.Sourced.Ball d C), QBDMathlib.Ch16.Sourced.B P (QBDMathlib.Ch16.Sourced.E P) b = 0
+'QBDMathlib.Ch16.Sourced.Geometry.tangential_flux_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+@law_iff_matched : ∀ {d : ℕ} {X : Type u_1} {C : Type u_2} [inst : MeasurableSpace X]
+  {P : QBDMathlib.Ch16.Sourced.Data d X C} (m : Dictionaries P),
+  QBDMathlib.Ch16.Sourced.Tangential P → (QBDMathlib.Ch16.Sourced.FirstLaw P ↔ Matched P)
+'QBDMathlib.Ch16.Sourced.Geometry.law_iff_matched' depends on axioms: [propext, Classical.choice, Quot.sound]
+@tangential_reverse : ∀ {d : ℕ} {X : Type u_1} {C : Type u_2} [inst : MeasurableSpace X]
+  {P : QBDMathlib.Ch16.Sourced.Data d X C} (m : Dictionaries P),
+  Matched P → QBDMathlib.Ch16.Sourced.Tangential P → QBDMathlib.Ch16.Sourced.FirstLaw P
+'QBDMathlib.Ch16.Sourced.Geometry.tangential_reverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+@comparison_reverse : ∀ {d : ℕ} {X : Type u_1} {C : Type u_2} [inst : MeasurableSpace X]
+  {P : QBDMathlib.Ch16.Sourced.Data d X C} (m : QBDMathlib.Ch16.Sourced.Comparison P),
+  QBDMathlib.Ch16.Sourced.Tangential P → QBDMathlib.Ch16.Sourced.FirstLaw P
+'QBDMathlib.Ch16.Sourced.Geometry.comparison_reverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+@@SourcedGeometry
+@Sources : {d : ℕ} → {C : Type u_1} → Chart d → QBDMathlib.Ch16.Sourced.Data d (Point d) C → Type
+'QBDMathlib.Ch16.Sourced.Geometry.Sources' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Directions : {d : ℕ} → {C : Type u_1} → Chart d → QBDMathlib.Ch16.Sourced.Data d (Point d) C → Prop
+'QBDMathlib.Ch16.Sourced.Geometry.Directions' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Sources.residual : {d : ℕ} →
+  {C : Type u_1} → {P : QBDMathlib.Ch16.Sourced.Data d (Point d) C} → {q : Chart d} → Sources q P → Tensor d
+'QBDMathlib.Ch16.Sourced.Geometry.Sources.residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+@packed_residual : ∀ {d : ℕ} {C : Type u_1} {P : QBDMathlib.Ch16.Sourced.Data d (Point d) C} {q : Chart d}
+  (s : Sources q P), QBDMathlib.Ch16.Sourced.E P = pack q s.residual
+'QBDMathlib.Ch16.Sourced.Geometry.packed_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+@residual_symmetry : ∀ {d : ℕ} {C : Type u_1} {P : QBDMathlib.Ch16.Sourced.Data d (Point d) C} {q : Chart d}
+  (s : Sources q P), QBDMathlib.Ch16.Sourced.Geometry.Symmetric s.residual
+'QBDMathlib.Ch16.Sourced.Geometry.residual_symmetry' depends on axioms: [propext, Classical.choice, Quot.sound]
+@chart_coverage : ∀ {d : ℕ} {C : Type u_1} {P : QBDMathlib.Ch16.Sourced.Data d (Point d) C} {q : Chart d}
+  (s : Sources q P), Directions q P → Nonempty (QBDMathlib.Ch16.Sourced.Coverage P)
+'QBDMathlib.Ch16.Sourced.Geometry.chart_coverage' depends on axioms: [propext, Classical.choice, Quot.sound]
+@chart_conservation : ∀ {d : ℕ} {C : Type u_1} {P : QBDMathlib.Ch16.Sourced.Data d (Point d) C} {q : Chart d}
+  (s : Sources q P), QBDMathlib.Ch16.Sourced.Conservation P (divergence q)
+'QBDMathlib.Ch16.Sourced.Geometry.chart_conservation' depends on axioms: [propext, Classical.choice, Quot.sound]
+@residual_regular : ∀ {d : ℕ} {C : Type u_1} {P : QBDMathlib.Ch16.Sourced.Data d (Point d) C} {q : Chart d}
+  (s : Sources q P), Regular (up q (QBDMathlib.Ch16.Sourced.E P))
+'QBDMathlib.Ch16.Sourced.Geometry.residual_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+@chart_forward : ∀ {d : ℕ} {C : Type u_1} {P : QBDMathlib.Ch16.Sourced.Data d (Point d) C} {q : Chart d}
+  (s : Sources q P) (m : Dictionaries P),
+  Matched P →
+    ∀ (r : QBDMathlib.Ch16.Sourced.Transform P),
+      Directions q P → Falloff P → QBDMathlib.Ch16.Sourced.FirstLaw P → QBDMathlib.Ch16.Sourced.Vanishes P
+'QBDMathlib.Ch16.Sourced.Geometry.chart_forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+@chart_equivalence : ∀ {d : ℕ} {C : Type u_1} {P : QBDMathlib.Ch16.Sourced.Data d (Point d) C} {q : Chart d}
+  (s : Sources q P) (m : Dictionaries P),
+  Matched P →
+    ∀ (r : QBDMathlib.Ch16.Sourced.Transform P),
+      Directions q P → Falloff P → (QBDMathlib.Ch16.Sourced.FirstLaw P ↔ QBDMathlib.Ch16.Sourced.Vanishes P)
+'QBDMathlib.Ch16.Sourced.Geometry.chart_equivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CovariantZero : {d : ℕ} →
+  {C : Type u_1} → {P : QBDMathlib.Ch16.Sourced.Data d (Point d) C} → {q : Chart d} → Sources q P → Prop
+'QBDMathlib.Ch16.Sourced.Geometry.CovariantZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+@covariant_forward : ∀ {d : ℕ} {C : Type u_1} {P : QBDMathlib.Ch16.Sourced.Data d (Point d) C} {q : Chart d}
+  (s : Sources q P), QBDMathlib.Ch16.Sourced.Vanishes P → CovariantZero s
+'QBDMathlib.Ch16.Sourced.Geometry.covariant_forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+@covariant_reverse : ∀ {d : ℕ} {C : Type u_1} {P : QBDMathlib.Ch16.Sourced.Data d (Point d) C} {q : Chart d}
+  (s : Sources q P) (m : Dictionaries P), Matched P → CovariantZero s → QBDMathlib.Ch16.Sourced.FirstLaw P
+'QBDMathlib.Ch16.Sourced.Geometry.covariant_reverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+@poincare_first_law : ∀ {d : ℕ} {C : Type u_1} {P : QBDMathlib.Ch16.Sourced.Data d (Point d) C} {q : Chart d}
+  (s : Sources q P) (m : Dictionaries P),
+  Matched P →
+    ∀ (r : QBDMathlib.Ch16.Sourced.Transform P),
+      Directions q P → Falloff P → (QBDMathlib.Ch16.Sourced.FirstLaw P ↔ CovariantZero s)
+'QBDMathlib.Ch16.Sourced.Geometry.poincare_first_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
