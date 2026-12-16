@@ -1,0 +1,18 @@
+QBDMathlib.Ch17.AccessibleRateDefs
+QBDMathlib.Ch17.RayState.{u_1} {D : Type u_1} [Fintype D] (ρ : Operator D) : Prop
+'QBDMathlib.Ch17.RayState' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.AgreeOn.{u_1} {D : Type u_1} [Fintype D] (S : Set (Operator D)) (ρ σ : Operator D) : Prop
+'QBDMathlib.Ch17.AgreeOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Predicts.{u_1} {D : Type u_1} [Fintype D] (P : Operator D → Prop) (S : Set (Operator D))
+  (f : Operator D → ℂ) : Prop
+'QBDMathlib.Ch17.Predicts' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.evolution.{u_1} {D : Type u_1} [Fintype D] [DecidableEq D] (H : Operator D) (t : ℝ) : Operator D
+'QBDMathlib.Ch17.evolution' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.evolved.{u_1} {D : Type u_1} [Fintype D] [DecidableEq D] (H K : Operator D) (t : ℝ) : Matrix D D ℂ
+'QBDMathlib.Ch17.evolved' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.rate.{u_1} {D : Type u_1} [Fintype D] (H K : Operator D) : Matrix D D ℂ
+'QBDMathlib.Ch17.rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.initialMean.{u_1} {D : Type u_1} [Fintype D] [DecidableEq D] (H K ρ : Operator D) : ℂ
+'QBDMathlib.Ch17.initialMean' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.ray_density.{u_1} {D : Type u_1} [Fintype D] {ρ : Operator D} (h : RayState ρ) : IsDensity ρ
+'QBDMathlib.Ch17.ray_density' depends on axioms: [propext, Classical.choice, Quot.sound]

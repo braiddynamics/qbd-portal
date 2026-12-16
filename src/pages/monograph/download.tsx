@@ -193,9 +193,9 @@ export default function DownloadPage() {
                       <p style={{ fontSize: '0.9rem', color: 'var(--ifm-color-emphasis-600)', lineHeight: '1.4', margin: '0 0 1rem 0' }}>
                         {part.part_number === 1 && "Chapters 1–5: Establishing spacetime substrates, topological causal axioms, and quantum equilibrium."}
                         {part.part_number === 2 && "Chapters 6–10: Formulating particle generations, gauge symmetries, and topological quantum computation."}
-                        {part.part_number === 3 && "Chapters 11–17: Unifying continuous Einstein field equations, Lorentzian time, and holographic entanglements."}
-                        {part.part_number === 4 && "Chapters 18–22: Numerical inflationary metrics, Big Bang nucleosynthesis, and dark sector lattice defects."}
-                        {part.part_number === 5 && "Chapters 23–25: Exploring multiverse thermodynamics and cosmological selection criteria."}
+                        {part.part_number === 3 && "Chapters 11–18: Unifying continuous Einstein field equations, Lorentzian time, holographic entanglements, and boundary decoding."}
+                        {part.part_number === 4 && "Chapters 19–23: Numerical inflationary metrics, Big Bang nucleosynthesis, and dark sector lattice defects."}
+                        {part.part_number === 5 && "Chapters 24–26: Exploring operational verification, non-perturbative foundations, and architectural synthesis."}
                         {part.part_number === 6 && "Appendices: Citation libraries, simulation models, and the mathematical notation catalog."}
                       </p>
                       

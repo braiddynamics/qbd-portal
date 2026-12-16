@@ -1,0 +1,55 @@
+current : (D : Type u_1) → [DecidableEq D] → Region → QBDMathlib.Ch17.Operator (Input × D)
+'QBDMathlib.Ch17.Marked.current' depends on axioms: [propext, Classical.choice, Quot.sound]
+@next_count : ∀ {q : ℝ} (h₀ : 0 ≤ q) (h₁ : q ≤ 1) (D : Type u_1) [inst : Fintype D] [inst_1 : DecidableEq D]
+  (loc : QBDMathlib.Ch17.Holder) (r : Region),
+  (pull h₀ h₁ D loc fun y => ↑(lanes r y)) = (↑(k r) + 1) • 1 + pull h₀ h₁ D loc indicator
+'QBDMathlib.Ch17.Marked.next_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+@predictable_moving_minimum : ∀ {q : ℝ} (h₀ : 0 ≤ q) (h₁ : q ≤ 1) (D : Type u_1) [inst : Fintype D]
+  [inst_1 : DecidableEq D] (loc : QBDMathlib.Ch17.Holder) (r : Region),
+  (pull h₀ h₁ D loc fun y => ↑(lanes r y)) - current D r = -↑q • sector D true + sector D false
+'QBDMathlib.Ch17.Marked.predictable_moving_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+readClosed : Region → QBDMathlib.Ch17.Holder → Input → Bool
+'QBDMathlib.Ch17.Marked.readClosed' depends on axioms: [propext]
+tag : (D : Type u_1) → [DecidableEq D] → Region → QBDMathlib.Ch17.Holder → Bool → QBDMathlib.Ch17.Operator (Input × D)
+'QBDMathlib.Ch17.Marked.tag' depends on axioms: [propext, Classical.choice, Quot.sound]
+read_tag : ∀ (D : Type u_1) [inst : DecidableEq D] (r : Region) (loc : QBDMathlib.Ch17.Holder) (c : Bool),
+  tag D r loc c = sector D c
+'QBDMathlib.Ch17.Marked.read_tag' depends on axioms: [propext, Classical.choice, Quot.sound]
+@central_step : ∀ {q : ℝ} (h₀ : 0 ≤ q) (h₁ : q ≤ 1) (D : Type u_1) [inst : Fintype D] [inst_1 : DecidableEq D]
+  (M : StarSubalgebra ℂ (QBDMathlib.Ch17.Operator (Input × D))) (loc : QBDMathlib.Ch17.Holder) (r s : Region),
+  (∀ (c : Bool), tag D r loc c ∈ M) →
+    (∀ (c : Bool), ∀ B ∈ M, Commute (tag D s loc c) B) →
+      have A := (pull h₀ h₁ D loc fun y => ↑(lanes r y)) - current D r;
+      A ∈ M ∧ ∀ B ∈ M, Commute A B
+'QBDMathlib.Ch17.Marked.central_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+coarse : Label → Input
+'QBDMathlib.Ch17.Marked.coarse' does not depend on any axioms
+@readout : {q : ℝ} →
+  0 ≤ q →
+    q ≤ 1 →
+      (D : Type u_1) →
+        [Fintype D] →
+          [DecidableEq D] →
+            QBDMathlib.Ch17.Holder → D → QBDMathlib.Ch17.Operator (Input × D) → Matrix (Input × D) (Input × D) ℂ
+'QBDMathlib.Ch17.Marked.readout' depends on axioms: [propext, Classical.choice, Quot.sound]
+@trace_identity : ∀ {q : ℝ} (h₀ : 0 ≤ q) (h₁ : q ≤ 1) (D : Type u_1) [inst : Fintype D] [inst_1 : DecidableEq D]
+  (loc : QBDMathlib.Ch17.Holder) (d : D) (r : Region) (ρ : QBDMathlib.Ch17.Operator (Input × D)),
+  (readout h₀ h₁ D loc d ρ * current D r).trace = (ρ * pull h₀ h₁ D loc fun y => ↑(lanes r y)).trace
+'QBDMathlib.Ch17.Marked.trace_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+@discrete_test : ∀ {q : ℝ} (h₀ : 0 ≤ q) (h₁ : q ≤ 1) (D : Type u_1) [inst : Fintype D] [inst_1 : DecidableEq D]
+  (M : StarSubalgebra ℂ (QBDMathlib.Ch17.Operator (Input × D))) (loc : QBDMathlib.Ch17.Holder) (d : D) (r : Region),
+  (QBDMathlib.Ch17.Predicts QBDMathlib.Ch17.IsDensity ↑M fun ρ => (readout h₀ h₁ D loc d ρ * current D r).trace) ↔
+    (pull h₀ h₁ D loc fun y => ↑(lanes r y)) ∈ M
+'QBDMathlib.Ch17.Marked.discrete_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+@seed_step : ∀ {q : ℝ} (h₀ : 0 ≤ q) (h₁ : q ≤ 1) (D : Type u_1) [inst : Fintype D] [inst_1 : DecidableEq D]
+  (loc : QBDMathlib.Ch17.Holder) (r : Region),
+  QBDMathlib.Ch17.inputBlock ((pull h₀ h₁ D loc fun y => ↑(lanes r y)) - current D r) none none = -↑q • 1
+'QBDMathlib.Ch17.Marked.seed_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+localBlocks : (L : Type u_1) →
+  (R : Type u_2) → [DecidableEq R] → Region → QBDMathlib.Ch17.Holder → QBDMathlib.Ch17.Operator (Input × L × R) → Prop
+'QBDMathlib.Ch17.Marked.localBlocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+@block_center : ∀ {q : ℝ} (h₀ : 0 ≤ q) (h₁ : q ≤ 1) (L : Type u_1) (R : Type u_2) [inst : DecidableEq L]
+  [inst_1 : DecidableEq R] [inst_2 : Fintype L] [inst_3 : Fintype R] (loc : QBDMathlib.Ch17.Holder) (r : Region),
+  have A := (pull h₀ h₁ (L × R) loc fun y => ↑(lanes r y)) - current (L × R) r;
+  localBlocks L R r loc A ∧ ∀ (B : QBDMathlib.Ch17.Operator (Input × L × R)), localBlocks L R r loc B → Commute A B
+'QBDMathlib.Ch17.Marked.block_center' depends on axioms: [propext, Classical.choice, Quot.sound]

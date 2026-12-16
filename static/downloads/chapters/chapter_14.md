@@ -3529,7 +3529,7 @@ Q.E.D.
 :::note[**Verification of Microcausality and Commutator Vanishing via DAG Path Connectivity**]
 :::
 
-Verification of the spacelike commutator vanishing established by **Microcausality** <Ref id="14.3.6" label="§14.3.6" /> is based on the coordinate bounds verified in **Poincaré Covariance** <Ref id="14.3.3" label="§14.3.3" />. This verification utilizes the following protocols:
+Verification of the spacelike commutator vanishing established by **Microcausality** <Ref id="14.3.6.1" label="§14.3.6.1" /> is based on the coordinate bounds verified in **Poincaré Covariance** <Ref id="14.3.3" label="§14.3.3" />. This verification utilizes the following protocols is based on the following protocols:
 
 1.  **Causal Connectivity Matrix Assembly:** The algorithm maps the causal structure of a spacetime patch using a directed acyclic graph representing local relations.
 2.  **Spacelike Separation Check:** The protocol determines the pairwise causal connectivity to identify all pairs of causally disconnected nodes.
@@ -4638,11 +4638,11 @@ The Lean 4 kernel with Mathlib certifies the full matrix resolvent trace identit
 :::info[**From Clausius Spacetime Heat to Quantum Informational Entanglement Equilibrium**]
 :::
 
-In the local horizon comparison of <Cite id="A.61" label="(Jacobson, 1995)" />, reversible boost energy crosses an equilibrium Rindler horizon and obeys $\delta Q=T_U\delta S$ with the area entropy. The temperature refers to the accelerated observer and the represented vacuum state on the wedge. The comparison uses the same choice of boost normalization for the energy and temperature.
+In the local horizon comparison of <Cite id="A.68" label="(Jacobson, 1995)" />, reversible boost energy crosses an equilibrium Rindler horizon and obeys $\delta Q=T_U\delta S$ with the area entropy. The temperature refers to the accelerated observer and the represented vacuum state on the wedge. The comparison uses the same choice of boost normalization for the energy and temperature.
 
 For proper acceleration $\alpha_{\mathrm{acc}}$, the Euclidean normal plane has metric $\mathrm d\rho^2+\rho^2(\alpha_{\mathrm{acc}}/c)^2\mathrm d\tau_E^2$. The polar angle $\alpha_{\mathrm{acc}}\tau_E/c$ has period $2\pi$ for a regular origin, giving a proper-time period $2\pi c/\alpha_{\mathrm{acc}}$. With the vacuum wedge algebra and its boost modular flow, the thermal interpretation identifies that period with $\hbar/(k_BT_U)$. This gives $T_U=\hbar\alpha_{\mathrm{acc}}/(2\pi c k_B)$.
 
-With matching orientation and normalization, the boost heat divided by $k_BT_U$ is the dimensionless modular energy variation in that comparison. The entanglement-equilibrium argument of <Cite id="A.62" label="(Jacobson, 2016)" /> uses the modular first law and separately imposes stationarity of total entropy at fixed volume. This is the route used in **Einstein Field Equations** <Ref id="14.4.5" label="§14.4.5" />. The stress kernel still requires identification of the represented modular flow.
+With matching orientation and normalization, the boost heat divided by $k_BT_U$ is the dimensionless modular energy variation in that comparison. The entanglement-equilibrium argument of <Cite id="A.69" label="(Jacobson, 2016)" /> uses the modular first law and separately imposes stationarity of total entropy at fixed volume. This is the route used in **Einstein Field Equations** <Ref id="14.4.5" label="§14.4.5" />. The stress kernel still requires identification of the represented modular flow.
 
 The dimensionless entropy $s_3=1/4$ per pierced cycle is an input to the benchmark cut normalization. The quarter in the area law is entropy per unit Planck area. Comparing these numbers requires a map between the counted objects and the area, as well as a reduced state if the microscopic entropy weight is to be calculated.
 
@@ -5726,7 +5726,7 @@ The proof proceeds by sequential deduction through the complete five-stage deriv
 ### Phase IV: Stress-Energy Dynamics & Bianchi Closure (Chapter 13)
 - **Discrete Stress-Energy Tensor**: Complexity flux matrix $T_{ab}$ represents matter-energy distribution (**Discrete Stress-Energy Tensor** <Ref id="13.1.1" label="§13.1.1" />).
 - **Equilibrium Invariance**: Vacuum state stationarity under topological rewrites (**Global Stationarity** <Ref id="13.1.3" label="§13.1.3" />).
-- **Detailed Balance**: Vanishing directional flux divergence $\sum_b T_{ab} = 0$ (**Flux Separation (Detailed Balance)** <Ref id="13.1.4" label="§13.1.4" />).
+- **Stationary Slot Flux**: Vanishing directional flux divergence $\sum_b T_{ab} = 0$ (**Stationary Slot Flux** <Ref id="13.1.4" label="§13.1.4" />).
 - **Tensorial Coarse-Graining**: Spatial averaging $\mathcal{A}_R$ maps discrete flux $T_{ab}$ to continuous energy-momentum tensor $T_{\mu\nu}$ while suppressing off-diagonal discretization noise (**Discrete Stress-Energy Continuum Limit** <Ref id="13.1.5" label="§13.1.5" />).
 - **Discrete Einstein Tensor**: Trace-reversed curvature tensor $\mathcal{G}_{ab} = \frac{1}{2} K(a,b)$ (**Discrete Einstein Tensor** <Ref id="13.2.1" label="§13.2.1" />).
 - **Action Stationarity**: An invariant graph law gives zero mean action increment (**Variational Action Principle** <Ref id="13.2.3" label="§13.2.3" />).

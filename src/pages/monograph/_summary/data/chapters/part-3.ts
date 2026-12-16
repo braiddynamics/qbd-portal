@@ -12,8 +12,8 @@ export const part3Chapters: ChapterData[] = [
     executiveEvaluation: "Defines discrete analogues of differential forms, connections, and curvatures directly on coordinate-free relational network graphs.",
     breakdowns: [
       {
-        title: "11.1 Theorem: The Continuum Limit",
-        content: "Formulates discrete exterior calculus on graphs, defining discrete differential forms and exterior derivatives that satisfy $d^2 = 0$."
+        title: "11.1 Causal Curvature",
+        content: "Defines discrete causal curvature and the GHW metric on relational posets, linking localized 3-cycle topology to intrinsic curvature."
       },
       {
         title: "11.2 Causal Geometry Construction",
@@ -22,6 +22,10 @@ export const part3Chapters: ChapterData[] = [
       {
         title: "11.3 Monotonicity Theorem",
         content: "Proves the Monotonicity Theorem, showing that parallel transport along causal loops preserves topological invariants."
+      },
+      {
+        title: "11.4 Formal Synthesis",
+        content: "Synthesizes the GHW metric, causal Ollivier-Ricci curvature, and monotonicity results into a discrete differential geometry."
       }
     ],
     specialists: [
@@ -77,6 +81,10 @@ export const part3Chapters: ChapterData[] = [
       {
         title: "12.3 Causal Geometry",
         content: "Validates that emergent causal geometry satisfies classical general relativity in the thermodynamic limit."
+      },
+      {
+        title: "12.4 Formal Synthesis",
+        content: "Synthesizes spectral embedding, tensorial coarse-graining, and Gromov-Hausdorff-Prokhorov convergence to a smooth manifold."
       }
     ],
     specialists: [
@@ -138,6 +146,10 @@ export const part3Chapters: ChapterData[] = [
       {
         title: "13.3 Geometric Conservation",
         content: "Establishes the geometric conservation law, proving that the discrete Bianchi identity is satisfied strictly by the poset."
+      },
+      {
+        title: "13.4 Formal Synthesis",
+        content: "Synthesizes the discrete stress-energy tensor, variational field equations, and discrete Bianchi conservation."
       }
     ],
     specialists: [
@@ -195,12 +207,16 @@ export const part3Chapters: ChapterData[] = [
         content: "Lays down the field axiomatics for continuous matter, mapping quantum fields to discrete network stress densities."
       },
       {
-        title: "14.4 Section: Gravity from Entanglement Thermodynamics",
-        content: "Derives general relativity from entanglement thermodynamics, bridging poset dynamics with Jacobson's gravity."
+        title: "14.4 Section: Gravity from Entanglement Equilibrium & Induced Elasticity",
+        content: "Derives the continuum Einstein Field Equations from entanglement equilibrium and induced spacetime elasticity."
       },
       {
         title: "14.5 Theorem: The Continuum Limit",
         content: "Proves that the macroscopic continuum limit of the causal set reproduces curved Lorentzian spacetime."
+      },
+      {
+        title: "14.6 Formal Synthesis",
+        content: "Synthesizes 3+1 ADM time recovery, geodesic motion, field axiomatics, and entanglement-equilibrium gravity into Lorentzian reality."
       }
     ],
     specialists: [
@@ -258,8 +274,16 @@ export const part3Chapters: ChapterData[] = [
         content: "Formulates the ER = EPR conjecture on graphs, proving that entangled event clusters are connected by topological wormholes."
       },
       {
-        title: "15.4 Quantum Eraser (Temporal Non-Locality)",
+        title: "15.4 Teleportation and Braid Translation Length",
+        content: "Analyzes quantum teleportation across EPR links and bounds operational signaling via braid translation length."
+      },
+      {
+        title: "15.5 Quantum Eraser (Temporal Non-Locality)",
         content: "Models the quantum eraser effect, explaining temporal non-locality as a consequence of post-selected poset paths."
+      },
+      {
+        title: "15.6 Formal Synthesis",
+        content: "Synthesizes the bi-metric structure, Bell violations, ER=EPR wormholes, teleportation bounds, and quantum eraser post-selection."
       }
     ],
     specialists: [
@@ -312,6 +336,34 @@ export const part3Chapters: ChapterData[] = [
       {
         title: "16.2 Bekenstein Bound (Thermodynamic Limits)",
         content: "Derives the Bekenstein entropy bound, proving that boundary information capacities constrain bulk geometry."
+      },
+      {
+        title: "16.3 Causal-Wedge Free-Scalar Reconstruction (AdS-Rindler HKLL)",
+        content: "Constructs bulk free-scalar operators from boundary time-band observables via AdS-Rindler HKLL smearing."
+      },
+      {
+        title: "16.4 Entanglement Wedge Reconstruction (Quantum Error Correction)",
+        content: "Formulates entanglement-wedge reconstruction as quantum error correction for bulk operators behind causal horizons."
+      },
+      {
+        title: "16.5 Holographic RG Flow & Bulk Gravity (AdS/CFT Dictionary)",
+        content: "Connects boundary entanglement renormalization to bulk gravitational equations via the holographic dictionary."
+      },
+      {
+        title: "16.6 Sourced Holographic First Law",
+        content: "Pairs oriented off-shell charge balance with bulk modular entropy to derive the sourced linearized gravitational field equations."
+      },
+      {
+        title: "16.7 Recorded Sectors and Entropy",
+        content: "Analyzes finite quantum codes with shared sector records across a cut, distinguishing coherent superpositions from mixtures."
+      },
+      {
+        title: "16.8 Complementary Recovery with Sector Records",
+        content: "Establishes complementary logical recovery criteria in finite codes carrying classical sector records."
+      },
+      {
+        title: "16.9 Formal Synthesis",
+        content: "Synthesizes static holographic regimes, tensor-network cut bounds, continuum first laws, and recorded-sector recovery."
       }
     ],
     specialists: [
@@ -349,6 +401,67 @@ export const part3Chapters: ChapterData[] = [
   {
     num: 17,
     part: "Part III: Emergent Reality (The Stage)",
+    title: "Boundary Prediction & Recovery",
+    taxonomy: "Decoding",
+    status: "Skeleton",
+    leanProofs: 0,
+    pythonSims: 0,
+    executiveEvaluation: "[todo]",
+    breakdowns: [
+      {
+        title: "17.1 Quantum Records of Graph Updates",
+        content: "[todo]"
+      },
+      {
+        title: "17.2 Population Prediction from Transition Data",
+        content: "Analyzes CPTP channel ambiguities when predicting population dynamics from finite row-stochastic transition tables."
+      },
+      {
+        title: "17.3 Grouped and Repeated Predictions",
+        content: "Studies coarse-grained boundary predictions under partition maps and repeated transition measurements."
+      },
+      {
+        title: "17.4 Accessible Rates and Conservation",
+        content: "Derives accessible dynamical rates and conservation laws on the center of a retained boundary subalgebra."
+      },
+      {
+        title: "17.5 Incompatible Entropy Offsets",
+        content: "Examines incompatibilities among ancillary entropy offsets across distinct recorded boundary cuts."
+      },
+      {
+        title: "17.6 Enabled Separators on a Marked Network",
+        content: "Evaluates minimum enabled cut capacities on marked triangle networks with capacity-constrained bundles."
+      },
+      {
+        title: "17.7 Logical Access across a Moving Cut",
+        content: "Determines where an encoded logical qubit can be decoded as the minimum enabled separator shifts across a marked network."
+      },
+      {
+        title: "17.8 Recovery in the Presence of Leakage",
+        content: "Bounds logical decoding fidelity when physical noise induces leakage across recorded sector weights."
+      },
+      {
+        title: "17.9 Entropy and Geometric Response",
+        content: "Relates realized edge deletions and lane-capacity shifts to mean boundary area and entropy response."
+      },
+      {
+        title: "17.10 Formal Synthesis",
+        content: "[todo]"
+      }
+    ],
+    specialists: [],
+    analogy: "[todo]",
+    link: "/monograph/stage/decoding/17.1",
+    style: "A",
+    definitions: [],
+    historicalCallout: {
+      title: "Boundary Prediction & Recovery",
+      text: "[todo]"
+    }
+  },
+  {
+    num: 18,
+    part: "Part III: Emergent Reality (The Stage)",
     title: "String Limit",
     taxonomy: "Worldsheets",
     status: "Theoretical Model",
@@ -357,20 +470,28 @@ export const part3Chapters: ChapterData[] = [
     executiveEvaluation: "Shows that emergent 1D braided strings sweep out 2D worldsheet manifolds in the continuum limit, bridging QBD with Nambu-Goto string action approximations.",
     breakdowns: [
       {
-        title: "17.1 Discrete Worldsheet (Braid Isomorphism)",
+        title: "18.1 Discrete Worldsheet (Braid Isomorphism)",
         content: "Shows that emergent 1D braided strings sweep out 2D worldsheet manifolds in the continuous limit."
       },
       {
-        title: "17.2 T-Duality and Spectrum",
+        title: "18.2 T-Duality and Spectrum",
         content: "Derives T-duality and compactification spectra from the discrete topological boundaries of compactified graph dimensions."
       },
       {
-        title: "17.3 Critical Dimension (D=26)",
-        content: "Calculates the critical dimension ($D=26$) strictly from the anomaly-free partition functions of discrete worldsheets."
+        title: "18.3 Critical Dimension (D=26 & D=10)",
+        content: "Calculates the critical dimensions ($D=26$ bosonic and $D=10$ superstring) from anomaly-free worldsheet partition functions."
       },
       {
-        title: "17.4 Heterotic Unification (E8 x E8)",
-        content: "Models heterotic unification ($E_8 \times E_8$) as symmetric swap configurations of twenty-six dimensional lattices."
+        title: "18.4 Heterotic Lattice & Genus-One Modular Consistency (E8 x E8)",
+        content: "Derives heterotic $E_8 \\times E_8$ lattice structure from left-right mode mismatch and genus-one modular invariance."
+      },
+      {
+        title: "18.5 Anomaly Cancellation & Standard Model Embedding",
+        content: "Demonstrates gravitational and gauge anomaly cancellation in ten dimensions and embeds Standard Model sectors."
+      },
+      {
+        title: "18.6 Formal Synthesis",
+        content: "Synthesizes discrete worldsheets, T-duality, critical dimensions, heterotic modular consistency, and anomaly cancellation."
       }
     ],
     specialists: [
@@ -388,7 +509,7 @@ export const part3Chapters: ChapterData[] = [
       }
     ],
     analogy: "A vibrating guitar string. As a knotted braid propagates through the network, its motion forms a 2D ribbon surface, exactly matching the mathematics of strings moving through spacetime.",
-    link: "/monograph/stage/worldsheets/17.1",
+    link: "/monograph/stage/worldsheets/18.1",
     style: "B",
     definitions: [
       {

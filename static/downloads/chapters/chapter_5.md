@@ -304,7 +304,7 @@ The machine-checked proof establishes the finite Pinsker inequality linking regi
 :::info[**Total Correlation and the Conditioned Graph Law**]
 :::
 
-Total correlation <Cite id="A.124" label="(Watanabe, 1960)" /> compares the full block law with the product of all its marginals, and Pinsker's inequality <Cite id="A.100" label="(Pinsker, 1964)" /> bounds the total-variation error in using that product law for events on the entire encoded configuration. A set of pairwise estimates can describe dependence between individual blocks while leaving higher-order dependence in the joint distribution.
+Total correlation <Cite id="A.139" label="(Watanabe, 1960)" /> compares the full block law with the product of all its marginals, and Pinsker's inequality <Cite id="A.110" label="(Pinsker, 1964)" /> bounds the total-variation error in using that product law for events on the entire encoded configuration. A set of pairwise estimates can describe dependence between individual blocks while leaving higher-order dependence in the joint distribution.
 
 The extensive entropy calculation asks for a weaker scale-specific estimate. Total correlation may grow with the number of blocks and still be subextensive relative to the number of vertices. This suffices for the entropy per vertex even when the total variation distance from a product fails to vanish. Applying either estimate to the conditioned graph law requires a justified block representation and control of its joint dependence. The relative entropy identity uses the joint law and each of its marginal laws.
 
@@ -1317,7 +1317,7 @@ Computational verification of the quadratic precursor scaling relation establish
 
 1.  **Ensemble Initialization:** The algorithm generates paired directed and undirected ensembles across varying 3-cycle counts to model different density regimes and test the factor-of-two orientation convention.
 2.  **Open Path Enumeration:** The protocol counts both compliant directed open **2-paths** ($u \to v \to w$, $u \neq w$, with return chord $(w, u)$ absent) and undirected open 2-paths ($u - v - w$ with edge $(u, w)$ absent).
-3.  **Power-Law Fitting:** The metric fits both path densities as functions of cycle density $\rho$ to $y = a \cdot x^b$, verifying the directed amplitude $a \approx 9.0$ alongside the quadratic exponent $b \approx 2.0$ (contrasted with the undirected amplitude $a \approx 18.0$).
+3.  **Power-Law Fitting:** The metric fits both path densities against cycle density $\rho$ to $y = a \cdot x^b$, verifying the directed amplitude $a \approx 9.0$ alongside the quadratic exponent $b \approx 2.0$ (contrasted with the undirected amplitude $a \approx 18.0$).
 
 ```python
 import networkx as nx
@@ -1823,11 +1823,11 @@ Q.E.D.
 :::note[**Computational Verification of Catalytic Stress Deletion through Local Stress**]
 :::
 
-Computational verification of the damped deletion expansion established in (**Entropic & Catalytic Decay ($J_{out}$)** <Ref id="5.2.6.1" label="§5.2.6.1" />) uses the distinct baseline closure (**Thermodynamic Fluxes** <Ref id="5.2.1" label="§5.2.1" />) through the following protocols:
+Computational verification of the damped deletion expansion established in (**Entropic & Catalytic Decay ($J_{out}$)** <Ref id="5.2.6.1" label="§5.2.6.1" />) uses the distinct baseline closure (**Thermodynamic Fluxes** <Ref id="5.2.1" label="§5.2.1" />) is based on the following protocols:
 
-1. **Coefficient Construction:** The retained linear, quadratic and cubic coefficients include every damping contribution.
-2. **Small-Density Evaluation:** The exact unsaturated scalar flux is compared with its cubic expansion at successively halved densities.
-3. **Baseline Separation:** The audit records the quadratic coefficient of the separate undamped baseline for comparison.
+1.  **Coefficient Construction:** The retained linear, quadratic and cubic coefficients include every damping contribution.
+2.  **Small-Density Evaluation:** The exact unsaturated scalar flux is compared with its cubic expansion at successively halved densities.
+3.  **Baseline Separation:** The audit records the quadratic coefficient of the separate undamped baseline for comparison.
 
 ```python
 import math
@@ -2348,7 +2348,7 @@ The machine-checked proofs define the explicit birth-death jump generator and es
 :::info[**Continuum Limit of Discrete Markov Jump Dynamics as Asymptotic Approximation**]
 :::
 
-The system-size identity concerns the auxiliary continuous-time jump process whose jump sizes and rates are prescribed explicitly, following the standard Kramers-Moyal and van Kampen system-size expansion <Cite id="A.120" label="(van Kampen, 1992)" /> and Pawula's truncation theorem <Cite id="A.97" label="(Pawula, 1967)" />. Its first jump moment is the drift, its second moment determines the leading fluctuation scale, and higher moments carry the stated powers of inverse system size. Both the jump normalization and the rate clock enter these powers, so a change of clock must be accompanied by a change of rates.
+The system-size identity concerns the auxiliary continuous-time jump process whose jump sizes and rates are prescribed explicitly, following the standard Kramers-Moyal and van Kampen system-size expansion <Cite id="A.135" label="(van Kampen, 1992)" /> and Pawula's truncation theorem <Cite id="A.107" label="(Pawula, 1967)" />. Its first jump moment is the drift, its second moment determines the leading fluctuation scale, and higher moments carry the stated powers of inverse system size. Both the jump normalization and the rate clock enter these powers, so a change of clock must be accompanied by a change of rates.
 
 Identifying this auxiliary process with the parallel graph scheduler would require additional control of simultaneous changes, conditional moments and correlation errors. The moment calculation does not supply that convergence theorem. Likewise, a cubic term from expanding the chosen creation flux is an analytic property of that closure, rather than an independent proof of macroscopic sparseness. The exact identities remain valid for their specified process while the physical continuum limit remains a distinct obligation.
 
@@ -2954,7 +2954,7 @@ The analytical formulation in the **Master Equation** <Ref id="5.2" label="§5.2
 :::note[**Algorithmic Sweep of Phase Space through Parallel Execution**]
 :::
 
-Computational verification of the phase space trajectories established by the **Master Equation** <Ref id="5.2" label="§5.2" /> is based on the following protocols:
+Computational verification of the phase space trajectories established by **Macroscopic Evolution** <Ref id="5.2.9" label="§5.2.9" /> is based on the following protocols:
 
 1.  **Substrate Initialization:** Each realization constructs an $N=100$ rooted Bethe DAG fragment ($b=2$, initial causal edge heights $H=0$) and injects a single root-to-grandchild closing arc seeding one localized 3-cycle defect at $H=1$.
 2.  **Four-Step Parallel Update:** At each discrete logical tick, the scheduler applies the **Awareness Comonad** <Ref id="4.3.11" label="§4.3.11" /> across PUC-legal and bounded-horizon AEC-compliant open 2-paths alongside directed 3-cycles, draws independent addition ($P_{\mathrm{acc}} = e^{-\mu s_{\mathrm{add}}}$) and deletion ($Q_{\mathrm{del}} = \min\{1, \tfrac{1}{2}(1 + \lambda s_{\mathrm{del}})e^{-\mu s_{\mathrm{del}}}\}$) trials from pre-tick vertex cycle stress, applies reciprocal addition filtering, and purges selected deletion arcs.
@@ -3253,7 +3253,7 @@ These three empirical boundaries delineate the active simulation corridor across
 :::note[**Verification of Constitutive Scales via Non-Perturbative Phase Boundaries**]
 :::
 
-Algorithmic verification of the theoretical prior coordinates established by **Master Equation** <Ref id="5.2" label="§5.2" /> and **Phase Space Sweep** <Ref id="5.3.3" label="§5.3.3" /> is based on the following protocols:
+Algorithmic verification of the theoretical prior coordinates established by **Macroscopic Evolution** <Ref id="5.2.9" label="§5.2.9" /> and **Phase Space Sweep** <Ref id="5.3.3" label="§5.3.3" /> is based on the following protocols:
 
 1.  **Analytical Invariant Synthesis:** The evaluation computes the microscopic constants anchored to the canonical reference priors: base conversion modulus $\beta_c = \ln 2$, thermodynamic friction $\mu_0 = 1/\sqrt{2\pi}$, catalytic defect relaxation $\lambda_0 = e - 1$, elementary geometric quantum energy $\varepsilon_0 = \frac{\ln 2}{3}$, and driven cosmological flux $\Lambda_0 = 2^{-6}$.
 2.  **Three-Regime Scalar Root Classification:** The solver evaluates the critical unpumped barrier $\rho_c = \frac{1}{24 - 6e} \approx 0.130034$, the saddle-node limit $\mu_{\mathrm{crit}} = \frac{(9 - 3\lambda_0)^2}{108} \approx 0.136900$, the negative homogeneous discriminant $\Delta(\mu_0, \lambda_0) \approx -28.300553$, and all positive fixed points and linearized Jacobians across the driven undamped, unpumped symmetric, driven symmetric, and unit-offset closures.
@@ -3405,7 +3405,7 @@ Regime check: scalar drive stable (J < 0); empirically clustered tree rate in we
 ```
 
 **Conclusion:**
-The numerical evaluation establishes the quantitative separation between the driven continuum attractor ($\rho^* = 0.037061$, $J = -0.332922$), the symmetric-damping nucleation barrier ($\rho_c = 0.130034$, splitting under $\Lambda_0 = 2^{-6}$ into conjugate fixed points $0.052225$ and $0.077809$), and the unpumped undamped mean-field extinction ($\Delta = -28.300553 < 0$). Relative to the two-threshold contact process on binary trees <Cite id="A.98" label="(Pemantle, 1992)" /> <Cite id="A.75" label="(Liggett, 1996)" />, the bare tree branching parameter $\hat{\lambda} = 0.286380$ lies below $\lambda_{c1} = 0.353553$ and enters the weak-survival interval $[\lambda_{c1}, \lambda_{c2}) = [0.353553, 0.750000)$ only when multiplied by the empirical clustering factor $1 + \kappa_{\mathrm{clust}} = 1.55$ ($\hat{\lambda}_{\mathrm{eff}} = 0.443889$), framing this placement as an empirical correspondence rather than a first-principles derivation.
+The numerical evaluation establishes the quantitative separation between the driven continuum attractor ($\rho^* = 0.037061$, $J = -0.332922$), the symmetric-damping nucleation barrier ($\rho_c = 0.130034$, splitting under $\Lambda_0 = 2^{-6}$ into conjugate fixed points $0.052225$ and $0.077809$), and the unpumped undamped mean-field extinction ($\Delta = -28.300553 < 0$). Relative to the two-threshold contact process on binary trees <Cite id="A.108" label="(Pemantle, 1992)" /> <Cite id="A.83" label="(Liggett, 1996)" />, the bare tree branching parameter $\hat{\lambda} = 0.286380$ lies below $\lambda_{c1} = 0.353553$ and enters the weak-survival interval $[\lambda_{c1}, \lambda_{c2}) = [0.353553, 0.750000)$ only when multiplied by the empirical clustering factor $1 + \kappa_{\mathrm{clust}} = 1.55$ ($\hat{\lambda}_{\mathrm{eff}} = 0.443889$), framing this placement as an empirical correspondence rather than a first-principles derivation.
 
 ### 5.3.4.2 Commentary: Robustness and Fine-Tuning {#5.3.4.2}
 
@@ -3511,7 +3511,7 @@ def TranscendentalBalance (drive friction catalysis density : ℝ) : Prop :=
 :::info[**Geometry of Saturation**]
 :::
 
-This equation encapsulates the nonlinear interplay between the four dominant forces of the vacuum: **Ignition ($\Lambda$)**, **Autocatalysis ($9\rho^2$)**, **Friction ($e^{-6\mu\rho}$)**, and **Catalytic Decay ($\lambda_{cat}$)**. It serves as the master balance sheet for the economy of spacetime relations. This balance is reminiscent of the detailed balance conditions found in equilibrium statistical mechanics, but applied here to a non-equilibrium steady state of graph evolution. The resulting transcendental equation is structurally similar to those governing phase transitions in mean-field theories, such as the Curie-Weiss law for magnetism or the van der Waals equation for fluids, as detailed in standard texts like <Cite id="A.92" label="(Padmanabhan, 2009)" /> in the context of gravitational thermodynamics.
+This equation encapsulates the nonlinear interplay between the four dominant forces of the vacuum: **Ignition ($\Lambda$)**, **Autocatalysis ($9\rho^2$)**, **Friction ($e^{-6\mu\rho}$)**, and **Catalytic Decay ($\lambda_{cat}$)**. It serves as the master balance sheet for the economy of spacetime relations. This balance is reminiscent of the detailed balance conditions found in equilibrium statistical mechanics, but applied here to a non-equilibrium steady state of graph evolution. The resulting transcendental equation is structurally similar to those governing phase transitions in mean-field theories, such as the Curie-Weiss law for magnetism or the van der Waals equation for fluids, as detailed in standard texts like <Cite id="A.102" label="(Padmanabhan, 2009)" /> in the context of gravitational thermodynamics.
 
 The equation represents the intersection of two distinct geometric curves:
 
@@ -3975,11 +3975,11 @@ Q.E.D.
 :::note[**Evaluation of the Catalytic Interval via Reference Endpoints**]
 :::
 
-Computational verification of the conditional catalytic interval established in (**Catalysis Bounds** <Ref id="5.4.4.1" label="§5.4.4.1" />) uses the affine reference convention (**Catalysis Coefficient** <Ref id="4.4.6" label="§4.4.6" />) through the following protocols:
+Computational verification of the conditional catalytic interval established in (**Catalysis Bounds** <Ref id="5.4.4.1" label="§5.4.4.1" />) uses the affine reference convention (**Catalysis Coefficient** <Ref id="4.4.6" label="§4.4.6" />) is based on the following protocols:
 
-1. **Reference Interval:** Dimensionless activation entropies cover the prescribed interval from zero to one.
-2. **Coefficient Evaluation:** The catalytic coefficient is evaluated as the activation exponential minus one.
-3. **Endpoint and Bound Checks:** The audit checks monotonicity, the exact reference endpoint and the stated upper bound.
+1.  **Reference Interval:** Dimensionless activation entropies cover the prescribed interval from zero to one.
+2.  **Coefficient Evaluation:** The catalytic coefficient is evaluated as the activation exponential minus one.
+3.  **Endpoint and Bound Checks:** The audit checks monotonicity, the exact reference endpoint and the stated upper bound.
 
 ```python
 import math
@@ -4403,7 +4403,7 @@ Q.E.D.
 :::note[**Verification of Proposal Locality via Horizon Confinement**]
 :::
 
-Computational evaluation of the microscopic proposal metric distance established by **Strict Locality** <Ref id="5.5.2" label="§5.5.2" /> and **Iid Diamond Count Concentration** <Ref id="5.5.10" label="§5.5.10" /> is based on the following protocols:
+Computational evaluation of the microscopic proposal metric distance established by **Strict Locality** <Ref id="5.5.2.1" label="§5.5.2.1" /> and **Iid Diamond Count Concentration** <Ref id="5.5.10" label="§5.5.10" /> is based on the following protocols:
 
 1.  **Compliant Proposal Discovery:** The algorithm evaluates candidate addition sites $(v, w, u)$ satisfying the Principle of Unique Causality (PUC) on directed causal graphs.
 2.  **Undirected Metric Evaluation:** For every proposal targeting candidate edge $(u, v)$, the script computes the undirected shortest-path metric distance $\bar{d}(u, v)$ across the existing substrate.
@@ -5470,9 +5470,9 @@ The machine-checked proof confirms that unit edge length, probability normalizat
 :::info[**Prevention of Geometric Singularities through Bounded Neighborhood Overlap**]
 :::
 
-This bound is the safeguard against geometric pathology. It ensures that the graph does not contain "curvature singularities" where the local geometry becomes infinitely crumpled or torn. In the discrete context, curvature is defined by the overlap of neighborhoods via the Wasserstein distance, a definition that aligns with the Ollivier-Ricci curvature, a discrete analog of Ricci curvature for metric spaces and graphs developed by <Cite id="A.89" label="(Ollivier, 2009)" />. Ollivier demonstrated that this curvature measure captures the essential geometric properties of the space, such as volume growth and spectral gap, and is robust for discrete structures.
+This bound is the safeguard against geometric pathology. It ensures that the graph does not contain "curvature singularities" where the local geometry becomes infinitely crumpled or torn. In the discrete context, curvature is defined by the overlap of neighborhoods via the Wasserstein distance, a definition that aligns with the Ollivier-Ricci curvature, a discrete analog of Ricci curvature for metric spaces and graphs developed by <Cite id="A.99" label="(Ollivier, 2009)" />. Ollivier demonstrated that this curvature measure captures the essential geometric properties of the space, such as volume growth and spectral gap, and is robust for discrete structures.
 
-The discrete bound $|\kappa(u, v)| \le 2$ holds on every unweighted graph equipped with one-hop transport measures, including exponentially expanding trees that fail metric precompactness. Accordingly, **Uniform Curvature Bound** <Ref id="5.5.6" label="§5.5.6" /> does not by itself guarantee a synthetic continuum lower Ricci curvature bound $\mathrm{CD}(K, N)$ in the optimal-transport sense <Cite id="A.78" label="(Lott & Villani, 2009)" /> <Cite id="A.115" label="(Sturm, 2006)" />, nor does it directly invoke smooth Riemannian precompactness <Cite id="A.27" label="(Cheeger, Colding, & Tian, 1997)" />. Recovering a finite continuum lower Ricci curvature bound $K$ under metric mesh rescaling $a \to 0$ requires the discrete one-hop curvature to satisfy $\kappa(u, v) \ge K a^2 = O(a^2)$, which is a separate dynamical scaling requirement beyond the unweighted $O(1)$ transport diameter bound proved here.
+The discrete bound $|\kappa(u, v)| \le 2$ holds on every unweighted graph equipped with one-hop transport measures, including exponentially expanding trees that fail metric precompactness. Accordingly, **Uniform Curvature Bound** <Ref id="5.5.6" label="§5.5.6" /> does not by itself guarantee a synthetic continuum lower Ricci curvature bound $\mathrm{CD}(K, N)$ in the optimal-transport sense <Cite id="A.87" label="(Lott & Villani, 2009)" /> <Cite id="A.129" label="(Sturm, 2006)" />, nor does it directly invoke smooth Riemannian precompactness <Cite id="A.31" label="(Cheeger, Colding, & Tian, 1997)" />. Recovering a finite continuum lower Ricci curvature bound $K$ under metric mesh rescaling $a \to 0$ requires the discrete one-hop curvature to satisfy $\kappa(u, v) \ge K a^2 = O(a^2)$, which is a separate dynamical scaling requirement beyond the unweighted $O(1)$ transport diameter bound proved here.
 
 The bound follows from unit edge length, probability normalization and one-hop support. It does not require a hard maximum degree or a claim about the stochastic ensemble's correlation length. Different weighted, directed or nonlocal transport definitions need their own version of the estimate. A uniform curvature bound is one geometric control, but it does not by itself establish metric compactness, Ahlfors regularity, a manifold limit or a Lorentzian signature.
 
@@ -6099,7 +6099,7 @@ The machine-checked proofs confirm that two-sided power-law ball-growth bounds s
 :::info[**Infrared Quartic Marginality and Discrete Ball Growth**]
 :::
 
-The renormalization-group argument motivates the four-dimensional specialization through the canonical scaling of a scalar effective action. The homogeneous cycle-density drift gives the local reaction term of a proposed continuum description (**Macroscopic Evolution** <Ref id="5.2.2" label="§5.2.2" />). A reaction-diffusion model would also specify spatial transport and noise. The following power counting concerns the static scalar action under the hypothesis that it describes the relevant infrared sector <Cite id="A.127" label="(Wilson, 1975)" />.
+The renormalization-group argument motivates the four-dimensional specialization through the canonical scaling of a scalar effective action. The homogeneous cycle-density drift gives the local reaction term of a proposed continuum description (**Macroscopic Evolution** <Ref id="5.2.2" label="§5.2.2" />). A reaction-diffusion model would also specify spatial transport and noise. The following power counting concerns the static scalar action under the hypothesis that it describes the relevant infrared sector <Cite id="A.144" label="(Wilson, 1975)" />.
 
 The power counting isolates the gradient and quartic terms of a scalar field in $d$ effective dimensions. The gradient term gives the Gaussian normalization that fixes how the field amplitude changes with length. The quartic term measures the interaction strength relative to that normalization.
 
@@ -6137,7 +6137,7 @@ $$
 
 The canonical quartic perturbation grows under length rescaling for $d<4$, decays for $d>4$, and is marginal at $d_c=4$. The nonlinear flow determines the behavior of the marginal coupling for a specified effective theory. To use this calculation for QBD, the continuum description must identify the infrared action, establish which scaling the ensemble realizes, and relate that scaling to graph-ball volumes. The resulting four-dimensional interpretation is the infrared scaling hypothesis.
 
-The finite-scale spectral picture concerns diffusion on the discrete substrate. Its tree-like values near $d_s=1$ and the reported active-foam range $d_s\approx 2.1\text{--}2.6$ concern a different observable and scale from the proposed infrared quartic growth. Such a separation of scales motivates testing a dimension flow <Cite id="A.26" label="(Carlip, 2009)" />. The return-probability criterion is developed separately (**Spectral Dimension Convergence** <Ref id="18.3.5" label="§18.3.5" />).
+The finite-scale spectral picture concerns diffusion on the discrete substrate. Its tree-like values near $d_s=1$ and the reported active-foam range $d_s\approx 2.1\text{--}2.6$ concern a different observable and scale from the proposed infrared quartic growth. Such a separation of scales motivates testing a dimension flow <Cite id="A.30" label="(Carlip, 2009)" />. The return-probability criterion is developed separately (**Spectral Dimension Convergence** <Ref id="19.3.5" label="§19.3.5" />).
 
 Two-sided growth bounds compare rescaled counting mass with a power of the metric radius. The exponent in the statement is supplied by the discrete growth premise. Passing from integer radii to rescaled radii only changes the constants, because a radius at least one lattice step can be rounded down by at most a factor of two.
 
@@ -6152,7 +6152,7 @@ c(r/2)^4
 \qquad c(r/2)^4=2^{-4}c r^4 .
 $$
 
-This specialization supplies the rescaling step for the growth premise used in **Combinatorial Reifenberg Flatness** <Ref id="11.2.8" label="§11.2.8" />. The proposed shell mechanism is developed in **Ahlfors Regularity Bounds** <Ref id="18.3.4" label="§18.3.4" />. If the discrete shells $S_j=B_j(x)\setminus B_{j-1}(x)$ obey uniform bounds $c_s j^3\le |S_j|\le C_s j^3$, summing their counts supplies the fourth-power input. The sum follows by telescoping the squared triangular numbers.
+This specialization supplies the rescaling step for the growth premise used in **Combinatorial Reifenberg Flatness** <Ref id="11.2.8" label="§11.2.8" />. The proposed shell mechanism is developed in **Ahlfors Regularity Bounds** <Ref id="19.3.4" label="§19.3.4" />. If the discrete shells $S_j=B_j(x)\setminus B_{j-1}(x)$ obey uniform bounds $c_s j^3\le |S_j|\le C_s j^3$, summing their counts supplies the fourth-power input. The sum follows by telescoping the squared triangular numbers.
 
 $$
 \begin{aligned}
@@ -6632,7 +6632,7 @@ The machine-checked proofs certify both Hoeffding concentration and the exact-va
 
 A fixed diamond has a deterministic volume and uses every sampled point as a trial. A diamond whose endpoints are sampled uses a conditional law. Once the two endpoint locations are fixed, the remaining points still have the original independent law, and the endpoints are excluded from the open interval count.
 
-The two normalizations follow from these trial counts, with exponential relative-error control supplied by the two-sided binomial Bernstein bound <Cite id="A.19" label="(Bernstein, 1924)" />. They describe a sprinkling experiment on a space where a volume measure is already given. A QBD reconstruction must supply a relationship between its graph order intervals and the proposed continuum volumes, along with a convergence regime. The Myrheim-Meyer dimension estimator <Cite id="A.88" label="(Myrheim, 1978)" /> <Cite id="A.85" label="(Meyer, 1988)" /> in the calculation illustrates a separate statistic for interval data. The volume threshold excludes intervals whose expected count is too small for relative concentration. The downstream order and volume question is developed in **Causal Isomorphism** <Ref id="14.2.4" label="§14.2.4" />. The corresponding null boundary is treated in **Coincidence of Null Cones** <Ref id="14.2.5" label="§14.2.5" />.
+The two normalizations follow from these trial counts, with exponential relative-error control supplied by the two-sided binomial Bernstein bound <Cite id="A.21" label="(Bernstein, 1924)" />. They describe a sprinkling experiment on a space where a volume measure is already given. A QBD reconstruction must supply a relationship between its graph order intervals and the proposed continuum volumes, along with a convergence regime. The Myrheim-Meyer dimension estimator <Cite id="A.98" label="(Myrheim, 1978)" /> <Cite id="A.94" label="(Meyer, 1988)" /> in the calculation illustrates a separate statistic for interval data. The volume threshold excludes intervals whose expected count is too small for relative concentration. The downstream order and volume question is developed in **Causal Isomorphism** <Ref id="14.2.4" label="§14.2.4" />. The corresponding null boundary is treated in **Coincidence of Null Cones** <Ref id="14.2.5" label="§14.2.5" />.
 
 ---
 
@@ -6649,11 +6649,11 @@ $$
 \frac{M}{c(\epsilon/3)^d}.
 $$
 
-The finitely many earlier finite spaces have finite covering numbers. Together with the diameter bound this yields uniform metric total boundedness and Gromov precompactness <Cite id="A.52" label="(Gromov, 1981)" />.
+The finitely many earlier finite spaces have finite covering numbers. Together with the diameter bound this yields uniform metric total boundedness and Gromov precompactness <Cite id="A.59" label="(Gromov, 1981)" />.
 
 **II. Measured Subsequences**
 
-Along a Gromov-Hausdorff convergent subsequence, embed the spaces and their limit in a common compact metric space with Hausdorff convergence <Cite id="A.43" label="(Fukaya, 1987)" />. The uniform total mass bound gives a further weakly convergent measure subsequence. The limiting measure $\mu$ is supported on the metric limit $X$, since each closed subset a positive distance from $X$ has a neighborhood with zero mass for all sufficiently large indices.
+Along a Gromov-Hausdorff convergent subsequence, embed the spaces and their limit in a common compact metric space with Hausdorff convergence <Cite id="A.49" label="(Fukaya, 1987)" />. The uniform total mass bound gives a further weakly convergent measure subsequence. The limiting measure $\mu$ is supported on the metric limit $X$, since each closed subset a positive distance from $X$ has a neighborhood with zero mass for all sufficiently large indices.
 
 **III. Limit Ball Bounds**
 
@@ -7061,7 +7061,7 @@ This seminal work in discrete quantum gravity provides vital conceptual backing 
 
 ---
 
-### 19. **Bernstein, S. N. (1924).** {#A.19}
+### 21. **Bernstein, S. N. (1924).** {#A.21}
 **"On a modification of Chebyshev's inequality and of the error formula of Laplace"**
 - *Annals of the Scientific Research Institute of Mathematics in Kharkov, 1(4), 38–39*
     * **Link:** [https://doi.org/10.1007/978-3-642-20907-9](https://doi.org/10.1007/978-3-642-20907-9)
@@ -7075,7 +7075,7 @@ Chapter 5 derives and applies the two-sided binomial Bernstein bound to control 
 
 ---
 
-### 20. **Bollobás, B. (2001).** {#A.20}
+### 22. **Bollobás, B. (2001).** {#A.22}
 **"Random Graphs (2nd ed.)"**
     * **Link:** [https://doi.org/10.1017/CBO9780511814068](https://doi.org/10.1017/CBO9780511814068)
 
@@ -7088,7 +7088,7 @@ This reference is integral to the random graph audits conducted in Chapter 5. To
 
 ---
 
-### 26. **Carlip, S. (2009).** {#A.26}
+### 30. **Carlip, S. (2009).** {#A.30}
 **"Spontaneous dimensional reduction in short-distance quantum gravity?"**
 - *AIP Conference Proceedings*, 1196(1), 72–78.
     * **Link:** [https://doi.org/10.1063/1.3284402](https://doi.org/10.1063/1.3284402)
@@ -7102,7 +7102,7 @@ Carlip's phenomenological synthesis provides key context for the spectral dimens
 
 ---
 
-### 27. **Cheeger, J., Colding, T. H., & Tian, G. (1997).** {#A.27}
+### 31. **Cheeger, J., Colding, T. H., & Tian, G. (1997).** {#A.31}
 **"On the singularities of spaces with bounded Ricci curvature"**
     * **Link:** [https://www.semanticscholar.org/paper/On-the-singularities-of-spaces-with-bounded-Ricci-Cheeger-Colding/9b384c019d715a63e6a34b2296412c3e4c4ded84](https://www.semanticscholar.org/paper/On-the-singularities-of-spaces-with-bounded-Ricci-Cheeger-Colding/9b384c019d715a63e6a34b2296412c3e4c4ded84)
 
@@ -7115,7 +7115,7 @@ In Chapter 13, we must analyze the singular behavior of the discrete geometry wh
 
 ---
 
-### 43. **Fukaya, K. (1987).** {#A.43}
+### 49. **Fukaya, K. (1987).** {#A.49}
 **"Collapsing of Riemannian manifolds and eigenvalues of Laplace operator"**
 - *Inventiones mathematicae, 87(3), 517–547*
     * **Link:** [https://doi.org/10.1007/BF01389241](https://doi.org/10.1007/BF01389241)
@@ -7129,7 +7129,7 @@ Chapter 5 proves conditional measured Gromov-Hausdorff precompactness for rescal
 
 ---
 
-### 52. **Gromov, M. (1981).** {#A.52}
+### 59. **Gromov, M. (1981).** {#A.59}
 **"Structures métriques pour les variétés riemanniennes"**
 - *CEDIC/Fernand Nathan*
     * **Link:** [https://doi.org/10.1007/978-0-8176-4583-0](https://doi.org/10.1007/978-0-8176-4583-0)
@@ -7143,7 +7143,7 @@ Chapter 5 uses Gromov's uniform covering-number precompactness theorem as the me
 
 ---
 
-### 75. **Liggett, T. M. (1996).** {#A.75}
+### 83. **Liggett, T. M. (1996).** {#A.83}
 **"Multiple transition points for the contact process on the binary tree"**
 - *Annals of Probability, 24(4), 1675–1710*
     * **Link:** [https://doi.org/10.1214/aop/1041903202](https://doi.org/10.1214/aop/1041903202)
@@ -7157,7 +7157,7 @@ Chapter 5 uses the Pemantle-Liggett two-threshold contact-process window on bina
 
 ---
 
-### 76. **Liggett, T. M. (1999).** {#A.76}
+### 84. **Liggett, T. M. (1999).** {#A.84}
 **"Stochastic Interacting Systems: Contact, Voter and Exclusion Processes"**
 - *Springer-Verlag Berlin Heidelberg*
     * **Link:** [https://doi.org/10.1007/978-3-662-03990-8](https://doi.org/10.1007/978-3-662-03990-8)
@@ -7171,7 +7171,7 @@ Liggett's rigorous results on survival regimes and quasi-stationary distribution
 
 ---
 
-### 78. **Lott, J., & Villani, C. (2009).** {#A.78}
+### 87. **Lott, J., & Villani, C. (2009).** {#A.87}
 **"Ricci curvature for metric-measure spaces via optimal transport"**
 - *Annals of Mathematics, 169(3), 903–991*
     * **Link:** [https://doi.org/10.4007/annals.2009.169.903](https://doi.org/10.4007/annals.2009.169.903)
@@ -7185,7 +7185,7 @@ Chapter 5 contrasts the unrescaled one-hop discrete Ollivier-Ricci bound with sy
 
 ---
 
-### 85. **Meyer, D. A. (1988).** {#A.85}
+### 94. **Meyer, D. A. (1988).** {#A.94}
 **"The Dimension of Causal Sets"**
 - *Ph.D. Thesis, Massachusetts Institute of Technology*
     * **Link:** [https://dspace.mit.edu/handle/1721.1/14328](https://dspace.mit.edu/handle/1721.1/14328)
@@ -7199,7 +7199,7 @@ Chapter 5 numerically inverts the Myrheim-Meyer gamma calibration in Section 5.5
 
 ---
 
-### 88. **Myrheim, J. (1978).** {#A.88}
+### 98. **Myrheim, J. (1978).** {#A.98}
 **"Statistical Geometry"**
 - *CERN Preprint TH-2538*
     * **Link:** [https://cds.cern.ch/record/293594](https://cds.cern.ch/record/293594)
@@ -7213,7 +7213,7 @@ Chapter 5 cites Myrheim's causal-interval dimension calibration in Section 5.5.1
 
 ---
 
-### 89. **Ollivier, Y. (2009).** {#A.89}
+### 99. **Ollivier, Y. (2009).** {#A.99}
 **"Ricci curvature of Markov chains on metric spaces"**
     * **Link:** [https://arxiv.org/pdf/math/0701886](https://arxiv.org/pdf/math/0701886)
 
@@ -7226,7 +7226,7 @@ Ollivier's metric curvature is the direct tool used to formulate the discrete fi
 
 ---
 
-### 92. **Padmanabhan, T. (2009).** {#A.92}
+### 102. **Padmanabhan, T. (2009).** {#A.102}
 **"Thermodynamical Aspects of Gravity: New Insights"**
     * **Link:** [https://arxiv.org/abs/0911.5004](https://arxiv.org/abs/0911.5004)
 
@@ -7239,7 +7239,7 @@ Padmanabhan's thermodynamic analysis is a central conceptual foundation for the 
 
 ---
 
-### 97. **Pawula, R. F. (1967).** {#A.97}
+### 107. **Pawula, R. F. (1967).** {#A.107}
 **"Approximation of the Linear Boltzmann Equation by the Fokker-Planck Equation"**
 - *Physical Review, 162(1), 186–188*
     * **Link:** [https://doi.org/10.1103/PhysRev.162.186](https://doi.org/10.1103/PhysRev.162.186)
@@ -7253,7 +7253,7 @@ Chapter 5 references Pawula's theorem when auditing finite-volume jump cumulants
 
 ---
 
-### 98. **Pemantle, R. (1992).** {#A.98}
+### 108. **Pemantle, R. (1992).** {#A.108}
 **"The contact process on trees"**
 - *Annals of Probability*, 20(4), 2089–2116.
     * **Link:** [https://doi.org/10.1214/aop/1176989541](https://doi.org/10.1214/aop/1176989541)
@@ -7267,7 +7267,7 @@ This two-threshold theorem provides the rigorous mathematical foundation for res
 
 ---
 
-### 100. **Pinsker, M. S. (1964).** {#A.100}
+### 110. **Pinsker, M. S. (1964).** {#A.110}
 **"Information and Information Stability of Random Variables and Processes"**
 - *Holden-Day*
     * **Link:** [https://www.worldcat.org/oclc/532831](https://www.worldcat.org/oclc/532831)
@@ -7281,7 +7281,7 @@ Chapter 5 proves and machine-checks the finite Pinsker inequality in Section 5.1
 
 ---
 
-### 115. **Sturm, K.-T. (2006).** {#A.115}
+### 129. **Sturm, K.-T. (2006).** {#A.129}
 **"On the geometry of metric measure spaces. I"**
 - *Acta Mathematica, 196(1), 65–131*
     * **Link:** [https://doi.org/10.1007/s11511-006-0002-8](https://doi.org/10.1007/s11511-006-0002-8)
@@ -7295,7 +7295,7 @@ Chapter 5 cites Sturm alongside Lott and Villani in Section 5.5.6.3 to distingui
 
 ---
 
-### 120. **van Kampen, N. G. (1992).** {#A.120}
+### 135. **van Kampen, N. G. (1992).** {#A.135}
 **"Stochastic Processes in Physics and Chemistry (2nd ed.)"**
 - *North-Holland*
     * **Link:** [https://books.google.com/books?id=N6II-6HlPxEC](https://books.google.com/books?id=N6II-6HlPxEC)
@@ -7309,7 +7309,7 @@ This textbook is the direct reference for the stochastic master equations formul
 
 ---
 
-### 124. **Watanabe, S. (1960).** {#A.124}
+### 139. **Watanabe, S. (1960).** {#A.139}
 **"Information Theoretical Analysis of Multivariate Correlation"**
 - *IBM Journal of Research and Development, 4(1), 66–82*
     * **Link:** [https://doi.org/10.1147/rd.41.0066](https://doi.org/10.1147/rd.41.0066)
@@ -7323,7 +7323,7 @@ Chapter 5 uses Watanabe's total correlation identity TC(P) = sum_i H(P_i) - H(P)
 
 ---
 
-### 127. **Wilson, K. G. (1975).** {#A.127}
+### 144. **Wilson, K. G. (1975).** {#A.144}
 **"The renormalization group: Critical phenomena and the Kondo problem"**
     * **Link:** [https://journals.aps.org/rmp/abstract/10.1103/RevModPhys.47.773](https://journals.aps.org/rmp/abstract/10.1103/RevModPhys.47.773)
 

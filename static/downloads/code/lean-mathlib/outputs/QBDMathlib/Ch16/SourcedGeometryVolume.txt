@@ -1,0 +1,19 @@
+Ambient : ℕ → Type
+'QBDMathlib.Ch16.Sourced.Geometry.Ambient' depends on axioms: [propext, Classical.choice, Quot.sound]
+Plane : ℕ → Type
+'QBDMathlib.Ch16.Sourced.Geometry.Plane' does not depend on any axioms
+@pull : {d : ℕ} → Plane d → Ambient d →ₗ[ℝ] ℝ
+'QBDMathlib.Ch16.Sourced.Geometry.pull' depends on axioms: [propext, Classical.choice, Quot.sound]
+@tangent_column : ∀ {d : ℕ} (p : Plane d) (i : Fin d), (pull p) (p.basis i.succ) = 0
+'QBDMathlib.Ch16.Sourced.Geometry.tangent_column' depends on axioms: [propext, Classical.choice, Quot.sound]
+@contraction : ∀ {d : ℕ} (p : Plane d) (v : Ambient d), (pull p) v = -(p.g v) (p.basis 0) * (pull p) (p.basis 0)
+'QBDMathlib.Ch16.Sourced.Geometry.contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+@tangent_annihilation : ∀ {d : ℕ} (p : Plane d) (v : Ambient d), (p.g v) (p.basis 0) = 0 → (pull p) v = 0
+'QBDMathlib.Ch16.Sourced.Geometry.tangent_annihilation' depends on axioms: [propext, Classical.choice, Quot.sound]
+@normalized_contraction : ∀ {d : ℕ} (p : Plane d),
+  (pull p) (p.basis 0) ≠ 0 → ∀ (v : Ambient d), (pull p) v / (pull p) (p.basis 0) = -(p.g v) (p.basis 0)
+'QBDMathlib.Ch16.Sourced.Geometry.normalized_contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Oriented : {d : ℕ} → Plane d → Prop
+'QBDMathlib.Ch16.Sourced.Geometry.Oriented' depends on axioms: [propext, Classical.choice, Quot.sound]
+@asSlice : {d : ℕ} → (p : Plane d) → Oriented p → QBDMathlib.Ch16.Sourced.Slice d
+'QBDMathlib.Ch16.Sourced.Geometry.asSlice' depends on axioms: [propext, Classical.choice, Quot.sound]

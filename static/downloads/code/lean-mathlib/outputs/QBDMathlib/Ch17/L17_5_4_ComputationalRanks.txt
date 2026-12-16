@@ -1,0 +1,19 @@
+QBDMathlib.Ch17.L17_5_4_ComputationalRanks
+QBDMathlib.Ch17.Offset.rankN (b s : Bool) : ℕ
+'QBDMathlib.Ch17.Offset.rankN' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Offset.slotCount (b s : Bool) : rankN b s = if b = true then 4 else if s = true then 8 else 2
+'QBDMathlib.Ch17.Offset.slotCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Offset.term (b s : Bool) (q : Quad) (k : Slots b s) : ℂ
+'QBDMathlib.Ch17.Offset.term' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Offset.flat (b s : Bool) : ℂ
+'QBDMathlib.Ch17.Offset.flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Offset.flatValue (b s : Bool) : flat b s = if b = true then 1 / 2 else if s = true then r / 2 else r
+'QBDMathlib.Ch17.Offset.flatValue' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Offset.bellEntry (x y a b t : Bit) :
+  mode false false false ((x, a), y, b) t = if x = t ∧ y = t ∧ a = b then r else 0
+'QBDMathlib.Ch17.Offset.bellEntry' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Offset.collapse (b s : Bool) (i : Slots b s) (f : Slots b s → ℂ)
+  (h : ∀ (j : Slots b s), j ≠ i → f j = 0) : ∑ k, f k = f i
+'QBDMathlib.Ch17.Offset.collapse' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Offset.computationalRanks (s : Bool) (q : Quad) : raw q s = ∑ k, flat false s * term false s q k
+'QBDMathlib.Ch17.Offset.computationalRanks' depends on axioms: [propext, Classical.choice, Quot.sound]

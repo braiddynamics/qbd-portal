@@ -1,0 +1,20 @@
+QBDMathlib.Ch17.T17_4_2_PredictableCentralRate
+QBDMathlib.Ch17.rate_membership.{u_1} {D : Type u_1} [Fintype D] [DecidableEq D] {H K : Operator D}
+  {M : StarSubalgebra ℂ (Operator D)} (h : Matrix.IsHermitian H) (k : Matrix.IsHermitian K)
+  (p : Predicts RayState (↑M) (initialMean H K)) : rate H K ∈ M
+'QBDMathlib.Ch17.rate_membership' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.predictable_central_rate.{u_1} {D : Type u_1} [Fintype D] [DecidableEq D] {H K : Operator D}
+  {M : StarSubalgebra ℂ (Operator D)} (h : Matrix.IsHermitian H) (k : Matrix.IsHermitian K) (c : ∀ B ∈ M, Commute K B)
+  (p : Predicts IsDensity (↑M) (initialMean H K)) (t : ℝ) : evolved H K t = K
+'QBDMathlib.Ch17.predictable_central_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.predictable_pure_rate.{u_1} {D : Type u_1} [Fintype D] [DecidableEq D] {H K : Operator D}
+  {S : Set (Operator D)} (h : Matrix.IsHermitian H) (k : Matrix.IsHermitian K) (c : ∀ B ∈ S, Commute K B)
+  (p : Predicts RayState S (initialMean H K)) (t : ℝ) : evolved H K t = K
+'QBDMathlib.Ch17.predictable_pure_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.orbit_rate_conservation.{u_1} {D : Type u_1} [Fintype D] [DecidableEq D] {H K : Operator D}
+  (h : Matrix.IsHermitian H) (k : Matrix.IsHermitian K)
+  (p :
+    ∀ (t : ℝ) (ρ : Operator D),
+      RayState ρ → initialMean H K (evolution K t * ρ * Matrix.conjTranspose (evolution K t)) = initialMean H K ρ)
+  (t : ℝ) : evolved H K t = K
+'QBDMathlib.Ch17.orbit_rate_conservation' depends on axioms: [propext, Classical.choice, Quot.sound]

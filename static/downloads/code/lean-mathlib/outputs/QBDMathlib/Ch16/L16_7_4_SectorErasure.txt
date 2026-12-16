@@ -1,0 +1,15 @@
+@unitEntry : {S : Type u_1} →
+  {A : Type u_2} →
+    {B : Type u_3} → [inst : Fintype A] → [inst_1 : Fintype B] → (c : Code S A B) → A → A → Logical c → Logical c → ℂ
+'QBDMathlib.Ch16.Cut.unitEntry' depends on axioms: [propext, Classical.choice, Quot.sound]
+@cross_erasure : ∀ {S : Type u_1} {A : Type u_2} {B : Type u_3} [inst : Fintype A] [inst_1 : Fintype B] (c : Code S A B)
+  (a b : A) (x y : Logical c), x.fst ≠ y.fst → unitEntry c a b x y = 0
+'QBDMathlib.Ch16.Cut.cross_erasure' depends on axioms: [propext, Classical.choice, Quot.sound]
+@retained_entries : ∀ {S : Type u_1} {A : Type u_2} {B : Type u_3} [inst : Fintype S] [inst_1 : Fintype A]
+  [inst_2 : Fintype B] (c : Code S A B) (ρ : Op (Logical c)) (a b : A),
+  retained c ρ a b = ∑ y, ∑ x, ρ x y * unitEntry c a b x y
+'QBDMathlib.Ch16.Cut.retained_entries' depends on axioms: [propext, Classical.choice, Quot.sound]
+@block_reduction : ∀ {S : Type u_1} {A : Type u_2} {B : Type u_3} [inst : Fintype S] [inst_1 : Fintype A]
+  [inst_2 : Fintype B] (c : Code S A B) (ρ : Op (Logical c)),
+  retained c ρ = ∑ s, c.W s * QBDMathlib.Ch16.tensor (marginal c ρ s) (ancilla c s) * (c.W s).conjTranspose
+'QBDMathlib.Ch16.Cut.block_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]

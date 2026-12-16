@@ -1,0 +1,4 @@
+installedRecords : Region → Bool → QBDMathlib.Ch17.Holder → ℝ
+'QBDMathlib.Ch17.Marked.installedRecords' depends on axioms: [propext, Classical.choice, Quot.sound]
+record_cost : ∀ (r : Region) (t : Bool) (loc : QBDMathlib.Ch17.Holder), installedRecords r t loc = Real.log 84
+'QBDMathlib.Ch17.Marked.record_cost' depends on axioms: [propext, Classical.choice, Quot.sound]

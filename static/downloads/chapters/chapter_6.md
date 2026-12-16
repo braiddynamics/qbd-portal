@@ -98,7 +98,7 @@ def LocalReducibility [DecidableEq V] {I : Type}
 :::info[**Structural Instability of Trivial Knots driven by Vacuum Fluctuations**]
 :::
 
-The formal definition of local reducibility establishes a direct correspondence between topological triviality and thermodynamic instability. In the context of the Causal Graph, a structure lacking a fundamental topological lock, such as a non-trivial knot invariant, presents no barrier to the vacuum's inherent drive toward simplification. This vulnerability is akin to the decay of unstable states in quantum systems, where the absence of a selection rule (conservation law) permits rapid transition to a lower energy configuration. The ambient thermal noise, manifested as the stochastic application of the rewrite rule $\mathcal{R}$, continuously explores the local phase space of the graph, similar to the thermal agitation modeled in <Cite id="A.120" label="(van Kampen, 1992)" /> for chemical reactions.
+The formal definition of local reducibility establishes a direct correspondence between topological triviality and thermodynamic instability. In the context of the Causal Graph, a structure lacking a fundamental topological lock, such as a non-trivial knot invariant, presents no barrier to the vacuum's inherent drive toward simplification. This vulnerability is akin to the decay of unstable states in quantum systems, where the absence of a selection rule (conservation law) permits rapid transition to a lower energy configuration. The ambient thermal noise, manifested as the stochastic application of the rewrite rule $\mathcal{R}$, continuously explores the local phase space of the graph, similar to the thermal agitation modeled in <Cite id="A.135" label="(van Kampen, 1992)" /> for chemical reactions.
 
 If a subgraph admits a sequence of local operations that reduces its complexity without requiring a coordinated global rearrangement, the system inevitably traverses this path due to the overwhelming statistical weight of the vacuum state. One may conceptualize this vulnerability through the mechanics of a "slip-knot." While a slip-knot may momentarily appear complex and localized, it lacks the essential entanglement required to resist deformation. A series of uncoordinated local perturbations, analogous to the random fluctuations of the rewrite rule, suffices to unravel the structure completely. The condition of reducibility implies that the transformation from the excited state to the vacuum state proceeds monotonically downward in the complexity landscape. No energy barrier or "activation energy" exists to halt the dissolution. Consequently, any topological fluctuation that fails to achieve a prime, irreducible configuration functions merely as a transient resonance; the vacuum "digests" these trivial excitations, returning the local geometry to the sparse equilibrium of the background. Persistence, therefore, demands an architecture that local operations cannot dismantle.
 
@@ -672,7 +672,7 @@ The machine-checked proofs establish Type I triviality, Type III Artin-relation 
 :::info[**Graph-Legal Reduction and the Diagram-to-Graph Lift**]
 :::
 
-Ambient isotopy to the unknot supplies the diagram-level setting. The Jones polynomial value one is a consequence of that isotopy. Reidemeister's theorem supplies a finite diagram-level word, and hard unknot diagrams can require an initial increase in crossings. The graph calculation instead counts elementary tasks in a supplied certified realization, with legality checked on each intermediate graph. [Hard diagrams of the unknot](https://wrap.warwick.ac.uk/id/eprint/173632/)
+Ambient isotopy to the unknot supplies the diagram-level setting. The Jones polynomial value one is a consequence of that isotopy. Reidemeister's theorem supplies a finite diagram-level word, and hard unknot diagrams can require an increase in crossings before simplification <Cite id="A.27" label="(Burton et al., 2024)" />. The graph calculation instead counts elementary tasks in a supplied certified realization, with legality checked on each intermediate graph.
 
 The separate graph problem is to lift an abstract diagram word to graph tasks that satisfy the PUC conditions at every step and to identify the resulting terminal graph. The adjacent Lean block certifies particular braid identities and the strict decrease for a present-edge deletion. The calculation gives representative graph reductions. A general lift to disjoint triangles and the physical acceptance rates of such a sequence require additional arguments.
 
@@ -1221,7 +1221,7 @@ The machine-checked proof bounds the cumulative acceptance product of any prescr
 :::info[**Preservation of global structure via protected local dynamics**]
 :::
 
-Sector separation is exact for the protected family (**Topological Barrier** <Ref id="6.1.5" label="§6.1.5" />). The relevant invariant is a global property of a closed embedded knot or link. For example, two disjoint closed components preserve their Gauss linking number throughout an intersection-free deformation. A diagrammatic writhe is sensitive to a Type I move, so a writhe-based argument needs a specified framing or a restricted move family that preserves the chosen quantity. This use of global observables accords with the treatment of knot invariants in <Cite id="A.128" label="(Witten, 1989)" />.
+Sector separation is exact for the protected family (**Topological Barrier** <Ref id="6.1.5" label="§6.1.5" />). The relevant invariant is a global property of a closed embedded knot or link. For example, two disjoint closed components preserve their Gauss linking number throughout an intersection-free deformation. A diagrammatic writhe is sensitive to a Type I move, so a writhe-based argument needs a specified framing or a restricted move family that preserves the chosen quantity. This use of global observables accords with the treatment of knot invariants in <Cite id="A.145" label="(Witten, 1989)" />.
 
 A topology-changing graph path requires a separate admission argument. The exact edge balance applies to a supplied legal sequence (**Reducibility of Trivial Topologies** <Ref id="6.1.3" label="§6.1.3" />). The path bound here also starts from a supplied sequence and quantifies the probability of its prescribed steps. Turning it into a decay-rate estimate would require control of the number and weights of competing paths, as well as a microscopic estimate of the accumulated cost for each.
 
@@ -1852,7 +1852,7 @@ THE DECAY OF A SINGLE RIBBON (Type II Move)
 
 The **Exclusion of Single-Ribbon (n=1)** <Ref id="6.2.4" label="§6.2.4" /> separates the absence of inter-strand braiding from the dynamics of framing. The worked cost model assigns two supporting cycles to the first twist and then charges a linear marginal cost for each further twist. The cost therefore decreases when the count decreases. A Type II move lowers the number of marked crossings by cancelling a pair of opposite signs while leaving their net signed contribution unchanged.
 
-For a single ribbon with residual signed twist, the relaxation channel must include an admitted boundary release or another explicitly registered change of framing. In the graph model, such a path must also pass the elementary task legality checks at every step. The contrast with an inter-strand braid is the absence of a mutual braid obstruction, while fixed-boundary framing can still obstruct the proposed release. The same distinction between local errors and protected braid data motivates the comparison with <Cite id="A.67" label="(Kitaev, 2003)" />.
+For a single ribbon with residual signed twist, the relaxation channel must include an admitted boundary release or another explicitly registered change of framing. In the graph model, such a path must also pass the elementary task legality checks at every step. The contrast with an inter-strand braid is the absence of a mutual braid obstruction, while fixed-boundary framing can still obstruct the proposed release. The same distinction between local errors and protected braid data motivates the comparison with <Cite id="A.74" label="(Kitaev, 2003)" />.
 
 ---
 
@@ -2277,7 +2277,7 @@ Results (normalized to n=3):
 ```
 
 **Conclusion:**
-For the assigned unit cost and $\beta_c=\ln 2$, the model computes the ratio $P_n/P_3=e^{-(n-3)/\beta_c}$. The three-ribbon row is the normalization reference. The ratios are approximately $0.236$ for $n=4$, $0.0558$ for $n=5$, and $0.000737$ for $n=8$, corresponding to the tabulated suppression factors. These numbers are a comparison at the supplied costs and equal weights per modeled label. Physical formation abundances would also depend on the costs and multiplicities of the admitted graph states (**Exclusion of Higher Order Configurations (n > 3)** <Ref id="6.2.6.1" label="§6.2.6.1" />).
+For the assigned unit cost and $\beta_c=\ln 2$, the model computes the ratio $P_n/P_3=e^{-(n-3)/\beta_c}$. The three-ribbon row is the normalization reference. The ratios are approximately $0.236$ for $n=4$, $0.0558$ for $n=5$, and $0.000737$ for $n=8$, corresponding to the tabulated suppression factors. These numbers are a comparison at the supplied costs and equal weights per modeled label. Physical formation abundances would also depend on the costs and multiplicities of the admitted graph states (**Exclusion of Higher Order Configurations (n > 3)** <Ref id="6.2.6.1" label="§6.2.6.1" />). The numerical results validate the derivation in the Proof.
 
 ### 6.2.6.3 Type-Theoretic Validation via Lean 4 and Mathlib {#6.2.6.3}
 
@@ -2353,7 +2353,7 @@ The machine-checked proofs certify the Boltzmann-weight ratio, establish strict 
 
 The two worked comparisons use different cost models. The crossing-cost benchmark treats the stated gap as input, while **Entropic Exclusion Simulation** <Ref id="6.2.6.2" label="§6.2.6.2" /> assigns one unit of cost per additional ribbon. In the latter case the ratios are about $23.6\%$ at four ribbons, one in $18$ at five ribbons, and one in $1357$ at eight ribbons. These are equilibrium weights relative to the tripartite reference under that assignment. For unequal multiplicities the proof gives an explicit degeneracy factor multiplying the same exponential.
 
-A physical prediction needs the gap and multiplicity for the specified graph sector. A braid presentation can include spectator strands, so the ribbon count used in a model is separate from the minimum braid index of a knot. The degree-four rank test also concerns the proposed continuous control algebra, with the degree-five construction subject to its own representation premises. For a distinct out-of-equilibrium comparison, **Primordial Defect Equipartition Parity** <Ref id="21.1.6" label="§21.1.6" /> studies initial freeze-out in the domain boundary model.
+A physical prediction needs the gap and multiplicity for the specified graph sector. A braid presentation can include spectator strands, so the ribbon count used in a model is separate from the minimum braid index of a knot. The degree-four rank test also concerns the proposed continuous control algebra, with the degree-five construction subject to its own representation premises. For a distinct out-of-equilibrium comparison, **Primordial Defect Equipartition Parity** <Ref id="22.1.6" label="§22.1.6" /> studies initial freeze-out in the domain boundary model.
 
 ---
 
@@ -2760,7 +2760,7 @@ The machine-checked proofs establish existence of minimal-crossing Artin diagram
 
 The fixed net cycle increment in **Linear Scaling of Crossings** <Ref id="6.3.4" label="§6.3.4" /> is a construction premise. For example, a sequence with disjoint cycle increments of equal size and no removed cycles has exactly that property. The decay of statistical correlations discussed in **Spatial Cluster Decomposition** <Ref id="5.1.2" label="§5.1.2" /> motivates using separated crossing neighborhoods. An exact cycle count still depends on the increments in the graph history.
 
-Diagram minimality supplies a second input. A connected reduced alternating closure diagram is one way to certify it. When concatenating crossing blocks, it is the resulting diagram that must satisfy the minimality criterion. The distinction matters for the mass comparison in **Mass as Informational Inertia** <Ref id="7.4.1" label="§7.4.1" />, where the proportionality measures the excess cycle cost in this specified family. [Murasugi’s proof of the crossing-number theorem](https://www.maths.ed.ac.uk/~v1ranick/papers/murasugijones.pdf)
+Diagram minimality supplies a second input. A connected reduced alternating closure diagram is one way to certify it <Cite id="A.97" label="(Murasugi, 1987)" />. When concatenating crossing blocks, it is the resulting diagram that must satisfy the minimality criterion. A per-block diagram check leaves open cancellations at the joins. The distinction matters for the mass comparison in **Mass as Informational Inertia** <Ref id="7.4.1" label="§7.4.1" />, where the proportionality measures the excess cycle cost in this specified family.
 
 ---
 
@@ -3596,7 +3596,7 @@ Q.E.D.
 :::note[**Finite-run comparison via a visibility cutoff and biased steps**]
 :::
 
-The example illustrates a stochastic navigation rule with a fixed visibility cutoff, alongside the separate support bound in **Local Horizon** <Ref id="6.4.3.1" label="§6.4.3.1" />. It uses the following protocols:
+The example illustrates a stochastic navigation rule with a fixed visibility cutoff, alongside the separate support bound in **Local Horizon** <Ref id="6.4.3.1" label="§6.4.3.1" />. It is based on the following protocols:
 
 1.  **Space Definition:** The algorithm tracks a one-dimensional progress coordinate reflected at zero. Outside the visibility cutoff it advances with probability $1/3$ and attempts to retreat with probability $2/3$.
 2.  **Agent Logic:** The protocol defines two traversal agents: a Local Agent that selects moves stochastically based on a limited horizon radius $R$, and a Global Agent that selects the optimal path to the solution state.
@@ -3706,7 +3706,7 @@ Final Progress:             2/50
 ```
 
 **Conclusion:**
-The directed comparison reaches the target in 50 steps. With the reported seed, the local walker ends at $2/50$ after 20,000 steps without reaching the exit. Outside visibility and away from the reflecting boundary, its mean step is $(1/3)(+1)+(2/3)(-1)=-1/3$. This finite-run example illustrates the assigned bias. The model still permits escape, since 45 consecutive advances from zero would bring the exit into view and the remaining five steps would be directed. A bound on escape through the modeled paths would require their probabilities and a separate path-count estimate (**Global Unwinding Barrier** <Ref id="6.4.4" label="§6.4.4" />).
+The directed comparison reaches the target in 50 steps. With the reported seed, the local walker ends at $2/50$ after 20,000 steps without reaching the exit. Outside visibility and away from the reflecting boundary, its mean step is $(1/3)(+1)+(2/3)(-1)=-1/3$. This finite-run example illustrates the assigned bias. The model still permits escape, since 45 consecutive advances from zero would bring the exit into view and the remaining five steps would be directed. A bound on escape through the modeled paths would require their probabilities and a separate path-count estimate (**Global Unwinding Barrier** <Ref id="6.4.4" label="§6.4.4" />). The numerical results validate the derivation in the Proof.
 
 ### 6.4.3.3 Type-Theoretic Validation via Lean 4 Core {#6.4.3.3}
 
@@ -4367,7 +4367,21 @@ Within Quantum Braid Dynamics, this algebraic mapping is pivotal for formalizing
 
 ---
 
-### 65. **Jones, V. F. R. (1985).** {#A.65}
+### 27. **Burton, B. A., Chang, H.-C., Löffler, M., Maria, C., de Mesmay, A., Schleimer, S., Sedgwick, E., & Spreer, J. (2024).** {#A.27}
+**"Hard diagrams of the unknot"**
+- *Experimental Mathematics, 33(3), 482–500*
+    * **Link:** [https://wrap.warwick.ac.uk/id/eprint/173632/](https://wrap.warwick.ac.uk/id/eprint/173632/)
+
+
+**Overview:**
+Exhibits unknot diagrams whose simplification by Reidemeister moves requires additional crossings.
+
+**Relevance to QBD:**
+Chapter 6 uses these examples to distinguish isotopy from the cost of a given realization.
+
+---
+
+### 72. **Jones, V. F. R. (1985).** {#A.72}
 **"A polynomial invariant for knots via a von Neumann algebra"**
     * **Link:** [https://www.ams.org/bull/1985-12-01/S0273-0979-1985-15304-2/](https://www.ams.org/bull/1985-12-01/S0273-0979-1985-15304-2/)
 
@@ -4380,7 +4394,7 @@ The Jones polynomial is the direct topological invariant used to protect the par
 
 ---
 
-### 67. **Kitaev, A. Y. (2003).** {#A.67}
+### 74. **Kitaev, A. Y. (2003).** {#A.74}
 **"Fault-tolerant quantum computation by anyons"**
     * **Link:** [https://arxiv.org/abs/quant-ph/9707021](https://arxiv.org/abs/quant-ph/9707021)
 
@@ -4393,7 +4407,21 @@ Kitaev's toric code is the foremost conceptual model for the stabilizer-protecte
 
 ---
 
-### 120. **van Kampen, N. G. (1992).** {#A.120}
+### 97. **Murasugi, K. (1987).** {#A.97}
+**"Jones polynomials and classical conjectures in knot theory"**
+- *Topology, 26(2), 187–194, doi:10.1016/0040-9383(87)90058-9*
+    * **Link:** [https://webhomes.maths.ed.ac.uk/~v1ranick/papers/murasugijones.pdf](https://webhomes.maths.ed.ac.uk/~v1ranick/papers/murasugijones.pdf)
+
+
+**Overview:**
+Relates the span of the Jones polynomial to crossing number and proves minimality results for alternating diagrams.
+
+**Relevance to QBD:**
+Chapter 6 uses the result to identify a sufficient condition for diagram minimality.
+
+---
+
+### 135. **van Kampen, N. G. (1992).** {#A.135}
 **"Stochastic Processes in Physics and Chemistry (2nd ed.)"**
 - *North-Holland*
     * **Link:** [https://books.google.com/books?id=N6II-6HlPxEC](https://books.google.com/books?id=N6II-6HlPxEC)
@@ -4407,7 +4435,7 @@ This textbook is the direct reference for the stochastic master equations formul
 
 ---
 
-### 128. **Witten, E. (1989).** {#A.128}
+### 145. **Witten, E. (1989).** {#A.145}
 **"Quantum Field Theory and the Jones Polynomial"**
     * **Link:** [https://projecteuclid.org/journals/communications-in-mathematical-physics/volume-121/issue-3/Quantum-field-theory-and-the-Jones-polynomial/cmp/1104178138.full](https://projecteuclid.org/journals/communications-in-mathematical-physics/volume-121/issue-3/Quantum-field-theory-and-the-Jones-polynomial/cmp/1104178138.full)
 

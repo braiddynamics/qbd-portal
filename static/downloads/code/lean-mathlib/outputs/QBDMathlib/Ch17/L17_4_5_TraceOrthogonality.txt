@@ -1,0 +1,7 @@
+QBDMathlib.Ch17.L17_4_5_TraceOrthogonality
+QBDMathlib.Ch17.trace_orthogonality.{u_1} {D : Type u_1} [Fintype D] {K B : Operator D} (H : Operator D)
+  (h : Commute K (Matrix.conjTranspose B)) : (Matrix.conjTranspose B * rate H K).trace = 0
+'QBDMathlib.Ch17.trace_orthogonality' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.rate_vanishes.{u_1} {D : Type u_1} [Fintype D] {H K : Operator D}
+  (h : Commute K (rate H K).conjTranspose) : rate H K = 0
+'QBDMathlib.Ch17.rate_vanishes' depends on axioms: [propext, Classical.choice, Quot.sound]

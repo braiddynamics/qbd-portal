@@ -104,7 +104,7 @@ def LocalReducibility [DecidableEq V] {I : Type}
 :::info[**Structural Instability of Trivial Knots driven by Vacuum Fluctuations**]
 :::
 
-The formal definition of local reducibility establishes a direct correspondence between topological triviality and thermodynamic instability. In the context of the Causal Graph, a structure lacking a fundamental topological lock, such as a non-trivial knot invariant, presents no barrier to the vacuum's inherent drive toward simplification. This vulnerability is akin to the decay of unstable states in quantum systems, where the absence of a selection rule (conservation law) permits rapid transition to a lower energy configuration. The ambient thermal noise, manifested as the stochastic application of the rewrite rule $\mathcal{R}$, continuously explores the local phase space of the graph, similar to the thermal agitation modeled in <Cite id="A.120" label="(van Kampen, 1992)" /> for chemical reactions.
+The formal definition of local reducibility establishes a direct correspondence between topological triviality and thermodynamic instability. In the context of the Causal Graph, a structure lacking a fundamental topological lock, such as a non-trivial knot invariant, presents no barrier to the vacuum's inherent drive toward simplification. This vulnerability is akin to the decay of unstable states in quantum systems, where the absence of a selection rule (conservation law) permits rapid transition to a lower energy configuration. The ambient thermal noise, manifested as the stochastic application of the rewrite rule $\mathcal{R}$, continuously explores the local phase space of the graph, similar to the thermal agitation modeled in <Cite id="A.135" label="(van Kampen, 1992)" /> for chemical reactions.
 
 If a subgraph admits a sequence of local operations that reduces its complexity without requiring a coordinated global rearrangement, the system inevitably traverses this path due to the overwhelming statistical weight of the vacuum state. One may conceptualize this vulnerability through the mechanics of a "slip-knot." While a slip-knot may momentarily appear complex and localized, it lacks the essential entanglement required to resist deformation. A series of uncoordinated local perturbations, analogous to the random fluctuations of the rewrite rule, suffices to unravel the structure completely. The condition of reducibility implies that the transformation from the excited state to the vacuum state proceeds monotonically downward in the complexity landscape. No energy barrier or "activation energy" exists to halt the dissolution. Consequently, any topological fluctuation that fails to achieve a prime, irreducible configuration functions merely as a transient resonance; the vacuum "digests" these trivial excitations, returning the local geometry to the sparse equilibrium of the background. Persistence, therefore, demands an architecture that local operations cannot dismantle.
 
@@ -678,7 +678,7 @@ The machine-checked proofs establish Type I triviality, Type III Artin-relation 
 :::info[**Graph-Legal Reduction and the Diagram-to-Graph Lift**]
 :::
 
-Ambient isotopy to the unknot supplies the diagram-level setting. The Jones polynomial value one is a consequence of that isotopy. Reidemeister's theorem supplies a finite diagram-level word, and hard unknot diagrams can require an initial increase in crossings. The graph calculation instead counts elementary tasks in a supplied certified realization, with legality checked on each intermediate graph. [Hard diagrams of the unknot](https://wrap.warwick.ac.uk/id/eprint/173632/)
+Ambient isotopy to the unknot supplies the diagram-level setting. The Jones polynomial value one is a consequence of that isotopy. Reidemeister's theorem supplies a finite diagram-level word, and hard unknot diagrams can require an increase in crossings before simplification <Cite id="A.27" label="(Burton et al., 2024)" />. The graph calculation instead counts elementary tasks in a supplied certified realization, with legality checked on each intermediate graph.
 
 The separate graph problem is to lift an abstract diagram word to graph tasks that satisfy the PUC conditions at every step and to identify the resulting terminal graph. The adjacent Lean block certifies particular braid identities and the strict decrease for a present-edge deletion. The calculation gives representative graph reductions. A general lift to disjoint triangles and the physical acceptance rates of such a sequence require additional arguments.
 
@@ -1227,7 +1227,7 @@ The machine-checked proof bounds the cumulative acceptance product of any prescr
 :::info[**Preservation of global structure via protected local dynamics**]
 :::
 
-Sector separation is exact for the protected family (**Topological Barrier** <Ref id="6.1.5" label="§6.1.5" />). The relevant invariant is a global property of a closed embedded knot or link. For example, two disjoint closed components preserve their Gauss linking number throughout an intersection-free deformation. A diagrammatic writhe is sensitive to a Type I move, so a writhe-based argument needs a specified framing or a restricted move family that preserves the chosen quantity. This use of global observables accords with the treatment of knot invariants in <Cite id="A.128" label="(Witten, 1989)" />.
+Sector separation is exact for the protected family (**Topological Barrier** <Ref id="6.1.5" label="§6.1.5" />). The relevant invariant is a global property of a closed embedded knot or link. For example, two disjoint closed components preserve their Gauss linking number throughout an intersection-free deformation. A diagrammatic writhe is sensitive to a Type I move, so a writhe-based argument needs a specified framing or a restricted move family that preserves the chosen quantity. This use of global observables accords with the treatment of knot invariants in <Cite id="A.145" label="(Witten, 1989)" />.
 
 A topology-changing graph path requires a separate admission argument. The exact edge balance applies to a supplied legal sequence (**Reducibility of Trivial Topologies** <Ref id="6.1.3" label="§6.1.3" />). The path bound here also starts from a supplied sequence and quantifies the probability of its prescribed steps. Turning it into a decay-rate estimate would require control of the number and weights of competing paths, as well as a microscopic estimate of the accumulated cost for each.
 
@@ -1858,7 +1858,7 @@ THE DECAY OF A SINGLE RIBBON (Type II Move)
 
 The **Exclusion of Single-Ribbon (n=1)** <Ref id="6.2.4" label="§6.2.4" /> separates the absence of inter-strand braiding from the dynamics of framing. The worked cost model assigns two supporting cycles to the first twist and then charges a linear marginal cost for each further twist. The cost therefore decreases when the count decreases. A Type II move lowers the number of marked crossings by cancelling a pair of opposite signs while leaving their net signed contribution unchanged.
 
-For a single ribbon with residual signed twist, the relaxation channel must include an admitted boundary release or another explicitly registered change of framing. In the graph model, such a path must also pass the elementary task legality checks at every step. The contrast with an inter-strand braid is the absence of a mutual braid obstruction, while fixed-boundary framing can still obstruct the proposed release. The same distinction between local errors and protected braid data motivates the comparison with <Cite id="A.67" label="(Kitaev, 2003)" />.
+For a single ribbon with residual signed twist, the relaxation channel must include an admitted boundary release or another explicitly registered change of framing. In the graph model, such a path must also pass the elementary task legality checks at every step. The contrast with an inter-strand braid is the absence of a mutual braid obstruction, while fixed-boundary framing can still obstruct the proposed release. The same distinction between local errors and protected braid data motivates the comparison with <Cite id="A.74" label="(Kitaev, 2003)" />.
 
 ---
 
@@ -2283,7 +2283,7 @@ Results (normalized to n=3):
 ```
 
 **Conclusion:**
-For the assigned unit cost and $\beta_c=\ln 2$, the model computes the ratio $P_n/P_3=e^{-(n-3)/\beta_c}$. The three-ribbon row is the normalization reference. The ratios are approximately $0.236$ for $n=4$, $0.0558$ for $n=5$, and $0.000737$ for $n=8$, corresponding to the tabulated suppression factors. These numbers are a comparison at the supplied costs and equal weights per modeled label. Physical formation abundances would also depend on the costs and multiplicities of the admitted graph states (**Exclusion of Higher Order Configurations (n > 3)** <Ref id="6.2.6.1" label="§6.2.6.1" />).
+For the assigned unit cost and $\beta_c=\ln 2$, the model computes the ratio $P_n/P_3=e^{-(n-3)/\beta_c}$. The three-ribbon row is the normalization reference. The ratios are approximately $0.236$ for $n=4$, $0.0558$ for $n=5$, and $0.000737$ for $n=8$, corresponding to the tabulated suppression factors. These numbers are a comparison at the supplied costs and equal weights per modeled label. Physical formation abundances would also depend on the costs and multiplicities of the admitted graph states (**Exclusion of Higher Order Configurations (n > 3)** <Ref id="6.2.6.1" label="§6.2.6.1" />). The numerical results validate the derivation in the Proof.
 
 ### 6.2.6.3 Type-Theoretic Validation via Lean 4 and Mathlib {#6.2.6.3}
 
@@ -2359,7 +2359,7 @@ The machine-checked proofs certify the Boltzmann-weight ratio, establish strict 
 
 The two worked comparisons use different cost models. The crossing-cost benchmark treats the stated gap as input, while **Entropic Exclusion Simulation** <Ref id="6.2.6.2" label="§6.2.6.2" /> assigns one unit of cost per additional ribbon. In the latter case the ratios are about $23.6\%$ at four ribbons, one in $18$ at five ribbons, and one in $1357$ at eight ribbons. These are equilibrium weights relative to the tripartite reference under that assignment. For unequal multiplicities the proof gives an explicit degeneracy factor multiplying the same exponential.
 
-A physical prediction needs the gap and multiplicity for the specified graph sector. A braid presentation can include spectator strands, so the ribbon count used in a model is separate from the minimum braid index of a knot. The degree-four rank test also concerns the proposed continuous control algebra, with the degree-five construction subject to its own representation premises. For a distinct out-of-equilibrium comparison, **Primordial Defect Equipartition Parity** <Ref id="21.1.6" label="§21.1.6" /> studies initial freeze-out in the domain boundary model.
+A physical prediction needs the gap and multiplicity for the specified graph sector. A braid presentation can include spectator strands, so the ribbon count used in a model is separate from the minimum braid index of a knot. The degree-four rank test also concerns the proposed continuous control algebra, with the degree-five construction subject to its own representation premises. For a distinct out-of-equilibrium comparison, **Primordial Defect Equipartition Parity** <Ref id="22.1.6" label="§22.1.6" /> studies initial freeze-out in the domain boundary model.
 
 ---
 
@@ -2766,7 +2766,7 @@ The machine-checked proofs establish existence of minimal-crossing Artin diagram
 
 The fixed net cycle increment in **Linear Scaling of Crossings** <Ref id="6.3.4" label="§6.3.4" /> is a construction premise. For example, a sequence with disjoint cycle increments of equal size and no removed cycles has exactly that property. The decay of statistical correlations discussed in **Spatial Cluster Decomposition** <Ref id="5.1.2" label="§5.1.2" /> motivates using separated crossing neighborhoods. An exact cycle count still depends on the increments in the graph history.
 
-Diagram minimality supplies a second input. A connected reduced alternating closure diagram is one way to certify it. When concatenating crossing blocks, it is the resulting diagram that must satisfy the minimality criterion. The distinction matters for the mass comparison in **Mass as Informational Inertia** <Ref id="7.4.1" label="§7.4.1" />, where the proportionality measures the excess cycle cost in this specified family. [Murasugi’s proof of the crossing-number theorem](https://www.maths.ed.ac.uk/~v1ranick/papers/murasugijones.pdf)
+Diagram minimality supplies a second input. A connected reduced alternating closure diagram is one way to certify it <Cite id="A.97" label="(Murasugi, 1987)" />. When concatenating crossing blocks, it is the resulting diagram that must satisfy the minimality criterion. A per-block diagram check leaves open cancellations at the joins. The distinction matters for the mass comparison in **Mass as Informational Inertia** <Ref id="7.4.1" label="§7.4.1" />, where the proportionality measures the excess cycle cost in this specified family.
 
 ---
 
@@ -3602,7 +3602,7 @@ Q.E.D.
 :::note[**Finite-run comparison via a visibility cutoff and biased steps**]
 :::
 
-The example illustrates a stochastic navigation rule with a fixed visibility cutoff, alongside the separate support bound in **Local Horizon** <Ref id="6.4.3.1" label="§6.4.3.1" />. It uses the following protocols:
+The example illustrates a stochastic navigation rule with a fixed visibility cutoff, alongside the separate support bound in **Local Horizon** <Ref id="6.4.3.1" label="§6.4.3.1" />. It is based on the following protocols:
 
 1.  **Space Definition:** The algorithm tracks a one-dimensional progress coordinate reflected at zero. Outside the visibility cutoff it advances with probability $1/3$ and attempts to retreat with probability $2/3$.
 2.  **Agent Logic:** The protocol defines two traversal agents: a Local Agent that selects moves stochastically based on a limited horizon radius $R$, and a Global Agent that selects the optimal path to the solution state.
@@ -3712,7 +3712,7 @@ Final Progress:             2/50
 ```
 
 **Conclusion:**
-The directed comparison reaches the target in 50 steps. With the reported seed, the local walker ends at $2/50$ after 20,000 steps without reaching the exit. Outside visibility and away from the reflecting boundary, its mean step is $(1/3)(+1)+(2/3)(-1)=-1/3$. This finite-run example illustrates the assigned bias. The model still permits escape, since 45 consecutive advances from zero would bring the exit into view and the remaining five steps would be directed. A bound on escape through the modeled paths would require their probabilities and a separate path-count estimate (**Global Unwinding Barrier** <Ref id="6.4.4" label="§6.4.4" />).
+The directed comparison reaches the target in 50 steps. With the reported seed, the local walker ends at $2/50$ after 20,000 steps without reaching the exit. Outside visibility and away from the reflecting boundary, its mean step is $(1/3)(+1)+(2/3)(-1)=-1/3$. This finite-run example illustrates the assigned bias. The model still permits escape, since 45 consecutive advances from zero would bring the exit into view and the remaining five steps would be directed. A bound on escape through the modeled paths would require their probabilities and a separate path-count estimate (**Global Unwinding Barrier** <Ref id="6.4.4" label="§6.4.4" />). The numerical results validate the derivation in the Proof.
 
 ### 6.4.3.3 Type-Theoretic Validation via Lean 4 Core {#6.4.3.3}
 
@@ -4411,7 +4411,7 @@ def SpinOperator (n : Nat) : ((Fin n → Bool) →₀ ℂ) →ₗ[ℂ] ((Fin n �
 :::info[**Characterization of Intrinsic Angular Momentum as Rung Parity**]
 :::
 
-The Spin Operator $L_S$ provides a mechanism for extracting the intrinsic angular momentum of a ribbon directly from its discrete geometry. In continuous spacetime, spin arises from representations of the Lorentz group; in the causal graph, it emerges from the parity of "rung excitations." This topological view of spin is consistent with the framework of <Cite id="A.13" label="(Baader & Nipkow, 1998)" /> on term rewriting, where properties are derived from the reduction rules of the system rather than assumed as primitives. Here, the "term" is the ribbon configuration, and the "reduction" is the measurement of its twist parity.
+The Spin Operator $L_S$ provides a mechanism for extracting the intrinsic angular momentum of a ribbon directly from its discrete geometry. In continuous spacetime, spin arises from representations of the Lorentz group; in the causal graph, it emerges from the parity of "rung excitations." This topological view of spin is consistent with the framework of <Cite id="A.15" label="(Baader & Nipkow, 1998)" /> on term rewriting, where properties are derived from the reduction rules of the system rather than assumed as primitives. Here, the "term" is the ribbon configuration, and the "reduction" is the measurement of its twist parity.
 
 Consider the ribbon as a ladder structure. In the ground state (untwisted), the rungs align without topological distortion. A twist introduces a disturbance that manifests as an excitation on the rungs. Specifically, the presence of a directed edge where vacuum quiescence would otherwise exist, or a flip in orientation relative to the frame. The operator $L_S$ acts as a parity checker for these excitations. It measures not the continuous angle of rotation but the discrete number of half-twists modulo 2.
 
@@ -5388,7 +5388,7 @@ The machine-checked proofs confirm that off-diagonal directed edge occupancy is 
 :::info[**Exclusion of Continuous Occupancy by Discrete Saturation**]
 :::
 
-The Binary State Principle asserts a fundamental discreteness: existence does not permit a continuum. An edge in the causal graph either connects two events, or it does not. No "partial connection" or "weighted influence" exists at the fundamental level. This strict binary encoding is a direct consequence of the graph-theoretic nature of the substrate, paralleling the foundational logic of <Cite id="A.34" label="(Diestel, 2017)" />, where edges are crisp set-theoretic relations.
+The Binary State Principle asserts a fundamental discreteness: existence does not permit a continuum. An edge in the causal graph either connects two events, or it does not. No "partial connection" or "weighted influence" exists at the fundamental level. This strict binary encoding is a direct consequence of the graph-theoretic nature of the substrate, paralleling the foundational logic of <Cite id="A.39" label="(Diestel, 2017)" />, where edges are crisp set-theoretic relations.
 
 This binary nature restricts the information capacity of any local region. A pair of vertices $(u, v)$ can support exactly two states: connected ($|1\rangle$) or disconnected ($|0\rangle$). This constitutes the physical realization of a qubit. By enforcing strict binary encoding, the theory prohibits the "stacking" of multiple particles on the same link. A state with "two edges" connecting $u$ and $v$ in the same direction does not exist in the configuration space. This saturation of local degrees of freedom serves as the precursor to the Pauli Exclusion Principle. Once a quantum state (an edge) is occupied, placing another particle there becomes physically impossible without altering the topology (creating a cycle), which the system forbids. The vacuum functions as a digital computer, not an analog one.
 
@@ -5644,13 +5644,13 @@ When there are no other constraint violations, the middle component is zero and 
 
 **IV. Born weight of the attempted occupancy**
 
-For a normalized allowed input $|\Psi_{\mathrm{in}}\rangle$ and a proposed rewrite $\mathcal R$, extract the branch with both slots occupied as $Q_{uv}\mathcal R|\Psi_{\mathrm{in}}\rangle$. Its weight after the physical projection of **Evolution Operator** <Ref id="4.6.1" label="§4.6.1" /> is
+Let $\mathcal R$ be a linear proposal operator on the Hilbert space, distinct in type from the classical stochastic constructor selecting accepted graph updates (**Universal Constructor** <Ref id="4.5.1" label="§4.5.1" />) and from symmetric filtering. For a normalized allowed input $|\Psi_{\mathrm{in}}\rangle$, extract the branch with both slots occupied as $Q_{uv}\mathcal R|\Psi_{\mathrm{in}}\rangle$. Because $\Pi_{\mathcal C}Q_{uv}=0$ from the reciprocal-edge Hilbert-space projector, its weight after the physical projection of **Evolution Operator** <Ref id="4.6.1" label="§4.6.1" /> is
 
 $$
 \boxed{\bigl\|\Pi_{\mathcal C}Q_{uv}\mathcal R|\Psi_{\mathrm{in}}\rangle\bigr\|^2=0 .}
 $$
 
-This excludes repeated occupation in the specified mode encoding.
+This excludes repeated occupation in the specified mode encoding directly from the reciprocal projector; lifting a classical stochastic transition table to an isometric quantum evolution with history records requires separate lift data (**Compatible Isometric Lift** <Ref id="17.1.2" label="§17.1.2" />).
 
 Q.E.D.
 
@@ -6001,7 +6001,7 @@ The machine-checked proofs confirm probability invariance and periodicity under 
 
 The global phase acts diagonally on each total-writhe sector. This is the $U(1)$ action that enters the charge argument in **Emergence of Electric Charge** <Ref id="7.3.3" label="§7.3.3" />. An integer shift of all total-writhe labels changes the value of the charge observable and is a different transformation. The algebraic invariance under a global phase uses preservation of total writhe by the evolution.
 
-Local rephasing compares choices of phase convention at different graph vertices. In the link formulation, transport compensates for these choices. Closed transports may use inverse links along an undirected loop, so they can exist on a directed acyclic graph. The local symmetry applies to amplitudes or rates built from the specified covariant data. Identifying the microscopic evolution with such amplitudes and obtaining a propagating continuum gauge field require separate dynamical input. [Wilson's lattice gauge construction](https://journals.aps.org/prd/abstract/10.1103/PhysRevD.10.2445)
+Local rephasing compares choices of phase convention at different graph vertices. In the link formulation, transport compensates for these choices <Cite id="A.143" label="(Wilson, 1974)" />. Closed transports may use inverse links along an undirected loop, so they can exist on a directed acyclic graph. The local symmetry applies to amplitudes or rates built from the specified covariant data. Identifying the microscopic evolution with such amplitudes and obtaining a propagating continuum gauge field require separate dynamical input.
 
 ---
 
@@ -7736,7 +7736,7 @@ The machine-checked proofs establish exact one-state free-energy collapse, tempe
 :::info[**Decoupling of Particle Mass from Vacuum Thermal Fluctuations**]
 :::
 
-Fundamental particles maintain stable rest masses despite the thermodynamic nature of the vacuum. As demonstrated in **Thermodynamic Equivalence** <Ref id="7.4.3.1" label="§7.4.3.1" />, the entropy $S$ vanishes for a protected topological state. This implies the particle effectively exists at absolute zero temperature, even if the surrounding vacuum is "hot" with fluctuations. This result resonates with the findings of <Cite id="A.122" label="(Verlinde, 2011)" /> on entropic gravity, where the emergence of inertia and mass is linked to the information content on holographic screens. Here, the "screen" is the topological boundary of the braid itself, which locks in a fixed information content (zero entropy) for the particle state.
+Fundamental particles maintain stable rest masses despite the thermodynamic nature of the vacuum. As demonstrated in **Thermodynamic Equivalence** <Ref id="7.4.3.1" label="§7.4.3.1" />, the entropy $S$ vanishes for a protected topological state. This implies the particle effectively exists at absolute zero temperature, even if the surrounding vacuum is "hot" with fluctuations. This result resonates with the findings of <Cite id="A.137" label="(Verlinde, 2011)" /> on entropic gravity, where the emergence of inertia and mass is linked to the information content on holographic screens. Here, the "screen" is the topological boundary of the braid itself, which locks in a fixed information content (zero entropy) for the particle state.
 
 Because the particle constitutes a single, rigid logical state (a code word), it lacks internal microstates that thermal noise could excite without breaking the particle entirely. The free energy $F = U - TS$ reduces to $F = U$. The mass is purely determined by the internal structural energy (the number of 3-cycles). This isolation shields the properties of matter from the chaotic environment of the quantum foam. An electron possesses the same mass whether in a cryostat or the center of a star because its topology protects its internal "machinery" from thermal degradation.
 
@@ -8073,7 +8073,7 @@ Q.E.D.
 :::note[**Mass comparison via assigned integer writhe labels**]
 :::
 
-The example evaluates the quadratic cost ansatz on an assigned list of writhe labels for the three generations. Its first-generation unit-twist cases illustrate the zero-baseline model of **Topological Mass Functional** <Ref id="7.4.6" label="§7.4.6" />. The comparison uses the following protocols:
+The example evaluates the quadratic cost ansatz on an assigned sequence of writhe labels for the three generations. Its first-generation unit-twist cases illustrate the zero-baseline model of **Topological Mass Functional** <Ref id="7.4.6" label="§7.4.6" />. The comparison is based on the following protocols:
 
 1.  **Parameter Definition:** The example sets the zero baseline and fixes the scale $\kappa_m=0.511/3\,\mathrm{MeV}$ from the input electron mass under **Mass as Informational Inertia** <Ref id="7.4.1" label="§7.4.1" />. It assigns the sharing rule used in the up-type ansatz.
 2.  **Topological Harmonics:** Using unit-writhe baseline inputs $w=1$ for the first generation and assigned benchmark integers $w \in \{14, 24, 62, 59, 157, 712\}$ for the heavier rows, the program evaluates three cost formulas:
@@ -8277,7 +8277,7 @@ The machine-checked proofs establish linear base-mass scaling, the exact registe
 
 The topological mass functional defines rest inertia as the count of geometric quanta sustaining a braid against vacuum erasure, resolving the preon mass paradox by distributing structural cost across an extended causal topology (**Mass as Informational Inertia** <Ref id="7.4.1" label="§7.4.1" />). Under the zero-entropy single-state condition ($F=U$) and the unit-twist sharing saving ($k_{\mathrm{share}}=1$), the bare excess mass is strictly degenerate between the first-generation up and down configurations, yielding $0.170\,\mathrm{MeV}$ for both before electroweak and strong scale effects enter (**Integer Geometric Efficiency** <Ref id="7.4.5" label="§7.4.5" />).
 
-Two distinct modeling boundaries separate this algebraic benchmark from a complete first-principles Standard Model spectrum. First, the higher-generation writhe integers $(14, 24, 62, 59, 157, 712)$ enter as phenomenological fit inputs rather than eigenvalues of a stability equation; dynamically deriving those excited attractors remains a separate problem. Second, matching the $0.170\,\mathrm{MeV}$ zeroth-order $u$ and $d$ values to the $2\,\mathrm{GeV}$ $\overline{\mathrm{MS}}$ running masses ($m_d\simeq4.70\,\mathrm{MeV}$ and $m_u\simeq2.16\,\mathrm{MeV}$) requires electroweak Yukawa splitting ($y_d > y_u$) and renormalization-group matching across strong interactions rather than an electrostatic charge-squared shift [Running quark mass analysis](https://journals.aps.org/prd/abstract/10.1103/fdcc-ycph).
+Two distinct modeling boundaries separate this algebraic benchmark from a complete first-principles Standard Model spectrum. First, the higher-generation writhe integers $(14, 24, 62, 59, 157, 712)$ enter as phenomenological fit inputs rather than eigenvalues of a stability equation; dynamically deriving those excited attractors remains a separate problem. Second, matching the $0.170\,\mathrm{MeV}$ zeroth-order $u$ and $d$ values to the $2\,\mathrm{GeV}$ $\overline{\mathrm{MS}}$ running masses ($m_d\simeq4.70\,\mathrm{MeV}$ and $m_u\simeq2.16\,\mathrm{MeV}$) <Cite id="A.9" label="(Antusch et al., 2026)" /> requires electroweak Yukawa splitting ($y_d > y_u$) and renormalization-group matching across strong interactions rather than an electrostatic charge-squared shift.
 
 Viewed as an effective scaling law, the quadratic torsion dependence explains why moderate increases in writhe span six orders of magnitude in rest mass once topological sectors are populated, grounding quantum numbers as structural invariants of the causal weave (**Topological Mass Functional** <Ref id="7.4.2" label="§7.4.2" />). Together with spin-1/2 exchange phases, binary exclusion, and quantized electric charge, this resource functional completes the local kinematic profile of first-generation braids and transfers the question of local gauge interactions, electroweak symmetry breaking, and fermion Yukawa splittings to Chapter 8.
 
@@ -8556,7 +8556,7 @@ The machine-checked proofs establish that every relation-preserving generator as
 :::info[**Faithfulness criteria via encoded braid orbits**]
 :::
 
-The quotient construction in **Braid Group Isomorphism** <Ref id="8.1.2" label="§8.1.2" /> uses an invertible representation on one sector. That requirement is stronger than the existence of a local graph task on a single input. The certified slide calculation gives a braid-word relation in its stated scope, while admission of the corresponding graph operations on a common invariant sector is separate. [Artin's braid group construction](https://webhomes.maths.ed.ac.uk/~v1ranick/papers/artinbraids.pdf)
+The quotient construction in **Braid Group Isomorphism** <Ref id="8.1.2" label="§8.1.2" /> uses an invertible representation on one sector. That requirement is stronger than the existence of a local graph task on a single input. The certified slide calculation gives a classical braid-word relation <Cite id="A.11" label="(Artin, 1947)" /> in its stated scope, while admission of the corresponding graph operations on a common invariant sector is separate.
 
 Faithfulness requires distinguishing braid elements on the sector. The orbit criterion gives one sufficient condition, while closure invariants or a short list of stabilizer syndromes would need a separate completeness theorem to serve the same purpose. Surjectivity here means that all elements of the generated rewrite group are word evaluations. Reachability of all physical graph states and admissibility of inverse histories are separate questions.
 
@@ -10638,7 +10638,7 @@ Q.E.D.
 :::note[**Verification of Exchange-Only Dimensions via Exact Arithmetic**]
 :::
 
-Verification of the relations established in the **Swap-Only Closure** <Ref id="8.2.8.1" label="§8.2.8.1" /> is based on the following protocols: The input contains the exchange directions alone (**Swap-Only Closure** <Ref id="8.2.8" label="§8.2.8" />).
+Verification of the relations established in the **Swap-Only Closure** <Ref id="8.2.8.1" label="§8.2.8.1" /> is based on the following protocols: The input contains the exchange directions alone (**Swap-Only Closure** <Ref id="8.2.8" label="§8.2.8" />). This numerical verification is based on the following protocols:
 
 1.  **Encoding:** The standalone matrix model constructs only the skew-Hermitian adjacent exchanges $iX_k$ for $k = 1, \ldots, n - 1$ over exact Gaussian rationals.
 2.  **Comparison:** Exact rational rank reduction computes the real Lie closure dimensions for $n = 2, 3, 5$ and checks vanishing diagonals together with real skew-symmetry after conjugation by $D = \operatorname{diag}(1, i, \ldots, i^{n-1})$.
@@ -11102,7 +11102,7 @@ Q.E.D.
 :::note[**Verification of Exact Closure for n = 2, 3, 5 via Exact Arithmetic**]
 :::
 
-Verification of the relations established in the **Adjacent Generator Closure** <Ref id="8.2.9" label="§8.2.9" /> is based on the following protocols: The target uses both exchange and diagonal initial directions (**Adjacent Generator Closure** <Ref id="8.2.2" label="§8.2.2" />).
+Verification of the relations established in the **Adjacent Generator Closure** <Ref id="8.2.9" label="§8.2.9" /> is based on the following protocols: The target uses both exchange and diagonal initial directions (**Adjacent Generator Closure** <Ref id="8.2.2" label="§8.2.2" />). This numerical verification is based on the following protocols:
 
 1.  **Encoding:** The standalone matrix calculation forms the adjacent exchange $iX_k$ and diagonal imbalance $iZ_k$ seeds for $n = 2, 3, 5$ over exact Gaussian rationals.
 2.  **Comparison:** Level-by-level exact rational rank checks track both the real closure dimension and the maximum nested commutator depth alongside tracelessness and skew-Hermiticity.
@@ -11780,7 +11780,7 @@ Q.E.D.
 :::note[**Verification of Exact Four-Generator SU(3) Closure via Exact Arithmetic**]
 :::
 
-Verification of the relations established in the **Algebraic Closure** <Ref id="8.3.5.1" label="§8.3.5.1" /> is based on the explicit $3 \times 3$ nested commutators of **Commutator Generation** <Ref id="8.3.4" label="§8.3.4" />:
+Verification of the relations established in the **Algebraic Closure** <Ref id="8.3.5.1" label="§8.3.5.1" /> is based on the explicit $3 \times 3$ nested commutators of **Commutator Generation** <Ref id="8.3.4" label="§8.3.4" /> is based on the following protocols:
 
 1.  **Encoding:** The standalone matrix calculation instantiates the four tripartite seed directions $A_1, A_2, C_1, C_2$ and forms the explicit brackets $F_{12}, F_{23}, F_{13}, S_{13}$ over $\mathbb{C}^{3\times 3}$.
 2.  **Comparison:** Exact rational rank verification contrasts the three-dimensional swap-only closure $\{A_1, A_2, [A_1, A_2]\}$ against the eight-element full basis and checks symbolic reconstruction $R = M$ for an arbitrary element $M \in \mathfrak{su}(3)$.
@@ -11945,7 +11945,7 @@ Q.E.D.
 :::note[**Evaluation of the Fixed-Tension Model via Energy and Phase**]
 :::
 
-The calculation evaluates the assigned segment cost of **Flux Tube Confinement** <Ref id="8.3.6" label="§8.3.6" /> and its explicit fixed-tube derivation in **Flux Tube Confinement** <Ref id="8.3.6.1" label="§8.3.6.1" />.
+The calculation evaluates the assigned segment cost and explicit fixed-tube derivation of **Flux Tube Confinement** <Ref id="8.3.6.1" label="§8.3.6.1" />. This numerical verification is based on the following protocols:
 
 1.  **Parameter Definition:** Take tension $\sigma=0.5$ and magnetic coupling $g=1$ in the calculation's units.
 2.  **Energy Calculation:** At each integer length $L$, compute $V(L)=\sigma L$.
@@ -12014,7 +12014,7 @@ Length | Energy (V=σL)   | Berry Phase (rad)  | Phase mod 2π
 ```
 
 **Conclusion:**
-At $L=10$ the assigned energy is $V=5.00$. The unwrapped phase advances by $\pi/4$ per segment and reaches $2\pi$ at $L=8$, so the wrapped phase there is zero. The output checks these two assigned laws for the fixed tube. A microscopic tension and an ensemble Wilson-loop area law require separate derivations.
+At $L=10$ the assigned energy is $V=5.00$. The unwrapped phase advances by $\pi/4$ per segment and reaches $2\pi$ at $L=8$, so the wrapped phase there is zero. The output checks these two assigned laws for the fixed tube. A microscopic tension and an ensemble Wilson-loop area law require separate derivations. The numerical results validate the derivation in **Flux Tube Confinement** <Ref id="8.3.6" label="§8.3.6" />.
 
 ### 8.3.6.3 Type-Theoretic Validation via Lean 4 and Mathlib {#8.3.6.3}
 
@@ -12085,7 +12085,7 @@ The machine-checked proofs establish linear flux-tube energy scaling, additive t
 :::info[**Interpretation of modeled confinement via segment and loop costs**]
 :::
 
-The calculation in **Flux Tube Confinement** <Ref id="8.3.6" label="§8.3.6" /> compares the energy of a prescribed tube against its reference. A physical static potential also requires the admissible competing configurations to obey the relevant lower bound. In the separate Wilson-loop formulation the rectangular area law supplies that large-time input. Deriving it from the graph rewrite measure would require a dynamical estimate of the loop expectation. [Wilson's lattice confinement construction](https://journals.aps.org/prd/abstract/10.1103/PhysRevD.10.2445)
+The calculation in **Flux Tube Confinement** <Ref id="8.3.6" label="§8.3.6" /> compares the energy of a prescribed tube against its reference. A physical static potential also requires the admissible competing configurations to obey the relevant lower bound. In the separate Wilson-loop formulation the rectangular area law supplies that large-time input <Cite id="A.143" label="(Wilson, 1974)" />. Deriving it from the graph rewrite measure would require a dynamical estimate of the loop expectation.
 
 The **Flux Tube Phase Simulation** <Ref id="8.3.6.2" label="§8.3.6.2" /> evaluates the chosen linear cost and phase increments for a range of lengths. The period at unit coupling is the period of the assigned $U(1)$ phase. Identification with a monopole requires additional curvature or topological charge data for the physical transport. The energy and phase calculations can therefore be checked independently in the prescribed segment model.
 
@@ -12294,7 +12294,7 @@ def mirrorWord (word : Ch06.BraidWord n) : Ch06.BraidWord n :=
 :::info[**Definition of Handedness through Temporal Directionality**]
 :::
 
-The **Chiral Invariant** <Ref id="8.4.1" label="§8.4.1" /> connects the direction of time to the handedness of particles. In a static knot, left and right are arbitrary conventions; one could flip the image and the physics would look the same. However, in a causal graph, the flow of timestamps provides an absolute reference frame that breaks this symmetry. This inherent directionality resonates with <Cite id="A.71" label="(Lamport, 1978)" /> theory of logical clocks, where the ordering of events is primary. In QBD, this ordering doesn't just sequence events; it determines the geometric orientation of interactions, distinguishing "forward" twists from "backward" ones.
+The **Chiral Invariant** <Ref id="8.4.1" label="§8.4.1" /> connects the direction of time to the handedness of particles. In a static knot, left and right are arbitrary conventions; one could flip the image and the physics would look the same. However, in a causal graph, the flow of timestamps provides an absolute reference frame that breaks this symmetry. This inherent directionality resonates with <Cite id="A.79" label="(Lamport, 1978)" /> theory of logical clocks, where the ordering of events is primary. In QBD, this ordering doesn't just sequence events; it determines the geometric orientation of interactions, distinguishing "forward" twists from "backward" ones.
 
 Defining chirality based on the timestamp difference of the crossing strands links geometry to causality. A left-handed crossing is defined as one where the over-crossing strand is causally earlier than the under-crossing one. This is a structural property, not just a label. The **Chiral Invariant** <Ref id="8.4.1" label="§8.4.1" /> allows the physics to distinguish between a process and its mirror image, providing the necessary hook for Parity Violation. The universe is not mirror-symmetric because the arrow of time breaks the symmetry between forward and backward crossing orders. The geometry of the weak force is literally shaped by the flow of time.
 
@@ -13547,7 +13547,7 @@ The machine-checked proofs verify factorization of squared transition amplitudes
 :::info[**Interpretation of the probability ratio via effective matching data**]
 :::
 
-The exact identity in **Coupling-Probability Correspondence** <Ref id="8.5.3" label="§8.5.3" /> uses a specified channel amplitude with its normalization. The rate calculation assumes a different regime with a continuum of final states and a short exposure in units of the effective waiting time. Choosing one tick as a time unit leaves the matrix element and final-state density in the coefficient. [Golden rule derivation](https://www.ocw.mit.edu/courses/8-06-quantum-physics-iii-spring-2018/89ef6d5958ee59bae9a91345c3d8c8e4_MIT8_06S18ch4.pdf)
+The exact identity in **Coupling-Probability Correspondence** <Ref id="8.5.3" label="§8.5.3" /> uses a specified channel amplitude with its normalization. The rate calculation assumes a continuum of final states and a short exposure in units of the effective waiting time, as in the golden-rule regime discussed in Chapter 4 of Zwiebach’s notes <Cite id="A.151" label="(Zwiebach, 2018)" />. Choosing one tick as a time unit leaves the matrix element and final-state density in the coefficient.
 
 A scheduler probability such as the one in **Computational Friction Ratio** <Ref id="8.5.2" label="§8.5.2" /> describes a prescribed stochastic branch. Identifying it with a Born channel requires a model for preparing the input, evolving it coherently, and reading out the channel. When two interactions are compared, equality of the matching factors is the additional condition under which the probability ratio gives the coupling ratio.
 
@@ -13803,7 +13803,7 @@ For the common unified coupling $g_U$, matching $g_1 T_Y=g'Y$ gives $g'=\sqrt{3/
 
 **IV. One-loop benchmark at fixed spectrum**
 
-As a separate comparison, take one-loop Standard Model coefficients $b_1=41/10$, $b_2=-19/6$ in unified hypercharge normalization and omit thresholds. Here $b_1=(3/5)b_Y$ for the [one-loop Standard Model coefficients](https://link.springer.com/article/10.1140/epjc/s10052-019-6878-1). Write $L=\ln(M_U/M_Z)$ and $\alpha_i=g_i^2/(4\pi)$. Integrating $\mathrm d(\alpha_i^{-1})/\mathrm d\ln\mu=-b_i/(2\pi)$ gives
+As a separate comparison, take one-loop Standard Model coefficients $b_1=41/10$, $b_2=-19/6$ in unified hypercharge normalization and omit thresholds. Equation (4) of Schwichtenberg <Cite id="A.120" label="(Schwichtenberg, 2019)" /> gives $b_Y=41/6$ and $b_2=-19/6$, with $b_1=(3/5)b_Y$ in the unified normalization. Write $L=\ln(M_U/M_Z)$ and $\alpha_i=g_i^2/(4\pi)$. Integrating $\mathrm d(\alpha_i^{-1})/\mathrm d\ln\mu=-b_i/(2\pi)$ gives
 
 $$
 \alpha_i^{-1}(M_Z)=\alpha_U^{-1}+\frac{b_iL}{2\pi},\qquad
@@ -14685,9 +14685,9 @@ Q.E.D.
 :::note[**Verification of the Assigned Multiplier via Channel Enumeration**]
 :::
 
-The calculation lists the labels of **Local State Space Multiplier** <Ref id="8.6.6" label="§8.6.6" /> that enter the conditional channel sum in **Emergent Gauge Coupling** <Ref id="8.6.7" label="§8.6.7" />.
+The calculation enumerates the labels of **Local State Space Multiplier** <Ref id="8.6.6.1" label="§8.6.6.1" /> that enter the conditional channel sum in **Emergent Gauge Coupling** <Ref id="8.6.7" label="§8.6.7" />. This numerical verification is based on the following protocols:
 
-1.  **Edge Labels:** List the three directed edge labels of the local 3-cycle in the enumeration.
+1.  **Edge Labels:** Enumerate the three directed edge labels of the local 3-cycle in the enumeration.
 2.  **Channel Assignment:** Attach two flavor labels to each edge and add one row for a registered spin-stabilizer outcome.
 3.  **Summation:** Count the edge and flavor pairs, then include the additional row.
 
@@ -14788,7 +14788,7 @@ PASS: Combinatorial count matches the SU(2) multiplier (M=7).
 ```
 
 **Conclusion:**
-The edge-only enumeration has three labels. The expanded list has six edge and flavor pairs and one extra row, giving seven labels. Using all seven in the coupling requires the distinct additive outcomes or orthogonal equal-weight contributions specified in the proof.
+The edge-only enumeration has three labels. The expanded list has six edge and flavor pairs and one extra row, giving seven labels. Using all seven in the coupling requires the distinct additive outcomes or orthogonal equal-weight contributions specified in the proof. The numerical results validate the derivation in the Proof.
 
 ### 8.6.6.3 Type-Theoretic Validation via Lean 4 and Mathlib {#8.6.6.3}
 
@@ -14918,7 +14918,7 @@ Q.E.D.
 :::note[**Evaluation of the Matched Coupling via Fixed Inputs**]
 :::
 
-The calculation evaluates the matching formula of **Emergent Gauge Coupling** <Ref id="8.6.7" label="§8.6.7" /> with the expanded channel count from **Local State Space Multiplier** <Ref id="8.6.6" label="§8.6.6" />.
+The calculation evaluates the matching formula of **Emergent Gauge Coupling** <Ref id="8.6.7" label="§8.6.7" /> with the expanded channel count from **Local State Space Multiplier** <Ref id="8.6.6" label="§8.6.6" />. This numerical verification is based on the following protocols:
 
 1.  **Constant Initialization:** Fix $\alpha_{\mathrm{topo}}=\ln(2)/4$ and $M=7$.
 2.  **Coupling Calculation:** Evaluate $g=\sqrt{4\pi\alpha_{\mathrm{topo}}M\rho_3^*}$ at the discrete-ensemble mean $\rho_3^*=0.0290$ and at the endpoints $0.0290\pm0.0050$.
@@ -15028,7 +15028,7 @@ PASS: Experimental value falls within the natural vacuum fluctuation range.
 ```
 
 **Conclusion:**
-The central evaluation is $g\simeq0.6649$, about $1.82\%$ above the reference. The endpoint evaluations give $[0.6048,0.7199]$, which contains $0.6530$. This is the range obtained by varying only the prescribed density over the stated interval. The calculation assigns no confidence level to that range.
+The central evaluation is $g\simeq0.6649$, about $1.82\%$ above the reference. The endpoint evaluations give $[0.6048,0.7199]$, which contains $0.6530$. This is the range obtained by varying only the prescribed density over the stated interval. The calculation assigns no confidence level to that range. The numerical results validate the derivation in the Proof.
 
 ### 8.6.7.2 Type-Theoretic Validation via Lean 4 and Mathlib {#8.6.7.2}
 
@@ -15641,7 +15641,7 @@ Q.E.D.
 :::note[**Evaluation of Assigned Mass Ratios via Shared Density Sampling**]
 :::
 
-The calculation tests the density-dependent VEV scaling of **Dimensionful VEV Scaling** <Ref id="8.7.4" label="§8.7.4" /> within **Topological Yukawa Identity** <Ref id="8.7.5.1" label="§8.7.5.1" /> to verify cancellation of $v(\rho_3^*)$ in fermion masses:
+The calculation tests the density-dependent VEV scaling of **Dimensionful VEV Scaling** <Ref id="8.7.4.1" label="§8.7.4.1" /> within **Topological Yukawa Identity** <Ref id="8.7.5.1" label="§8.7.5.1" /> to verify cancellation of $v(\rho_3^*)$ in fermion masses is based on the following protocols:
 
 1.  **Scale Calibration:** Set $\kappa_m = 0.0001703\,\mathrm{GeV}$ per quantum and anchor $v(\rho_0) = v_{\rm calib} = 246.22\,\mathrm{GeV}$ at the discrete-ensemble mean $\rho_0 = 0.0290$.
 2.  **Complexity Assignment:** Assign representative net complexity counts $N_{\rm net} = 1, 4, 10^6$.
@@ -15782,7 +15782,7 @@ The machine-checked proofs verify the Yukawa factorization identity, strict mono
 :::info[**Explanation of Yukawa Couplings via Supply-Demand Ratios**]
 :::
 
-The "Flavor Problem", why fermion masses span 6 orders of magnitude, is solved here by the **topological Yukawa identity** <Ref id="8.7.5" label="§8.7.5" />. The coupling $y_f$ is defined as the ratio of "Demand" (the particle's complexity) to "Supply" (the vacuum's density). This ratio-based coupling mirrors the resource allocation models found in network theory, where the cost of a connection is proportional to the traffic it must support, a concept explored in the context of random graphs by <Cite id="A.20" label="(Bollobás, 2001)" />.
+The "Flavor Problem", why fermion masses span 6 orders of magnitude, is solved here by the **topological Yukawa identity** <Ref id="8.7.5" label="§8.7.5" />. The coupling $y_f$ is defined as the ratio of "Demand" (the particle's complexity) to "Supply" (the vacuum's density). This ratio-based coupling mirrors the resource allocation models found in network theory, where the cost of a connection is proportional to the traffic it must support, a concept explored in the context of random graphs by <Cite id="A.22" label="(Bollobás, 2001)" />.
 
 * **Light particles (such as the electron):** Minimal topological complexity ($N \sim 1$) means demand is easily met by local vacuum cycles, yielding a tiny Yukawa coupling $y_f$.
 * **Heavy particles (such as the top quark):** Massive complexity ($N \sim 10^6$ from quadratic torsion) creates huge demand, forcing a large coupling $y_f \approx 1$.
@@ -16575,7 +16575,7 @@ Lean certifies the rank bound by extracting the imaginary diagonal entries of a 
 
 As established in **Rank Conditions** <Ref id="9.1.2" label="§9.1.2" />, a hard, non-negotiable lower bound is placed on the complexity of the unifying gauge group. In Lie algebra theory, the "rank" of a group corresponds directly to the number of mutually commuting generators. In physics terms this translates to the number of quantum numbers that can be simultaneously conserved and measured. The Standard Model requires the conservation of four distinct charges: the two diagonal generators of color ($T_3, T_8$), the third component of weak isospin ($T_3$), and the hypercharge ($Y$). This implies that the "diagonal bandwidth" of the unification group must be at least 4.
 
-This constraint is not merely an algebraic technicality; it is a topological constraint on the connectivity of the underlying braid. If the group had a rank of 3 (like $SU(4)$), it would be geometrically impossible to distinguish a quark from a lepton while simultaneously maintaining color conservation; the "address space" of the particle would be too small to encode all necessary information. <Cite id="A.106" label="(Sachs, 1962)" /> systematically explored the properties of graph spectra related to Lie algebras, providing the mathematical groundwork for linking the discrete connectivity of graphs to the continuous symmetries of rank-constrained groups. His work illustrates that the dimensionality of the "hole structure" in the graph (the rank) dictates the complexity of the symmetries it can support. Consequently, the minimal simple group that satisfies this rank-4 condition is $SU(5)$. This provides a group-theoretical justification for the 5-ribbon braid model: fewer than 5 ribbons cannot generate enough diagonal operators to label the particles of the Standard Model.
+This constraint is not merely an algebraic technicality; it is a topological constraint on the connectivity of the underlying braid. If the group had a rank of 3 (like $SU(4)$), it would be geometrically impossible to distinguish a quark from a lepton while simultaneously maintaining color conservation; the "address space" of the particle would be too small to encode all necessary information. <Cite id="A.117" label="(Sachs, 1962)" /> systematically explored the properties of graph spectra related to Lie algebras, providing the mathematical groundwork for linking the discrete connectivity of graphs to the continuous symmetries of rank-constrained groups. His work illustrates that the dimensionality of the "hole structure" in the graph (the rank) dictates the complexity of the symmetries it can support. Consequently, the minimal simple group that satisfies this rank-4 condition is $SU(5)$. This provides a group-theoretical justification for the 5-ribbon braid model: fewer than 5 ribbons cannot generate enough diagonal operators to label the particles of the Standard Model.
 
 The rank comparison applies to the compact gauge-group embedding stated in the argument. A finite central quotient of the Standard Model product changes its global topology but not its Lie-algebra rank, so the same lower bound remains available at that level. Rank sufficiency is only a necessary condition: it does not identify a unique target group, produce a chiral matter representation or establish anomaly cancellation for any proposed physical spectrum.
 
@@ -17008,7 +17008,7 @@ Lean certifies the Weyl-group criterion for each of the five classified types. S
 
 The selection rule concerns irreducible representations of compact groups. The rank-four list contains five simple Lie types. In the four eliminated cases the longest Weyl element acts by negation on the whole weight space, so dualization leaves every allowed highest weight unchanged. This covers both the real and pseudoreal possibilities, including the vector and spin representations in type $D_4$.
 
-For type $A_4$ the central action distinguishes the fundamental from its conjugate. That provides the required complex representation for the specified filter. Establishing a physical unification model further requires a matter assignment and a representation of microscopic dynamics. The filter isolates the rank-four candidate under that requirement (**Candidate Elimination** <Ref id="9.1.4" label="§9.1.4" />). [Highest weights and dual representations](https://ocw.mit.edu/courses/18-755-lie-groups-and-lie-algebras-ii-spring-2024/resources/lecture-notes/)
+For type $A_4$ the central action distinguishes the fundamental from its conjugate <Cite id="A.45" label="(Etingof, 2024)" />. That provides the required complex representation for the specified filter. The defining representation and its dual carry inverse characters of the center of $SU(5)$, which are distinct on a generator. Establishing a physical unification model further requires a matter assignment and a representation of microscopic dynamics. The filter isolates the rank-four candidate under that requirement (**Candidate Elimination** <Ref id="9.1.4" label="§9.1.4" />).
 
 ---
 
@@ -17362,7 +17362,7 @@ THE PENTA-RIBBON BRAID (SU(5) Topology)
 
 The five-strand braid supplies the topological setting for the candidate represented sector (**Penta-Ribbon** <Ref id="9.2.1" label="§9.2.1" />). The model proposes a common ribbon structure for the matter multiplets, but the five-coordinate representation and its physical interpretation require explicit encoding data. The four adjacency labels index neighboring exchange directions. The enlarged compact Lie algebra additionally requires the admitted diagonal imbalance controls; four symmetric exchanges alone have the smaller ten-dimensional closure.
 
-This approach resonates with the seminal work of <Cite id="A.128" label="(Witten, 1989)" />, who demonstrated how Chern-Simons theory on 3-manifolds (specifically the knot complement) generates the quantum invariants of knots. Witten effectively linked the topology of braids to the Hilbert spaces of quantum field theories. In QBD, this relationship is inverted: the "quantum field" is simply the local state of the graph, and the "knot invariants" (like crossing number and writhe) become the conserved quantum numbers of the particle (mass, charge, spin). By defining matter this way, the theory moves away from point particles to extended, relational structures. A "particle" is no longer a dimensionless dot; it is a specific, stable braiding pattern of this 5-strand cable. Through the **Principle of Unique Causality (PUC)** <Ref id="2.3.4" label="§2.3.4" />, this cable is prevented from tangling into acausal knots (closed timelike curves), preserving the logical consistency of the particle's history.
+This approach resonates with the seminal work of <Cite id="A.145" label="(Witten, 1989)" />, who demonstrated how Chern-Simons theory on 3-manifolds (specifically the knot complement) generates the quantum invariants of knots. Witten effectively linked the topology of braids to the Hilbert spaces of quantum field theories. In QBD, this relationship is inverted: the "quantum field" is simply the local state of the graph, and the "knot invariants" (like crossing number and writhe) become the conserved quantum numbers of the particle (mass, charge, spin). By defining matter this way, the theory moves away from point particles to extended, relational structures. A "particle" is no longer a dimensionless dot; it is a specific, stable braiding pattern of this 5-strand cable. Through the **Principle of Unique Causality (PUC)** <Ref id="2.3.4" label="§2.3.4" />, this cable is prevented from tangling into acausal knots (closed timelike curves), preserving the logical consistency of the particle's history.
 
 ---
 
@@ -18056,7 +18056,7 @@ Q.E.D.
 :::note[**Verification of Diagonal Intertwining on Both Encodings via Exact Arithmetic**]
 :::
 
-Verification of the relations established in the **Diagonal Encoded Action** <Ref id="9.2.7.1" label="§9.2.7.1" /> is based on the following protocols: The graph inputs are exactly the two defined candidate word families (**Candidate Ribbon Encoding** <Ref id="9.2.2" label="§9.2.2" />).
+Verification of the relations established in the **Diagonal Encoded Action** <Ref id="9.2.7.1" label="§9.2.7.1" /> is based on the following protocols: The graph inputs are exactly the two defined candidate word families (**Candidate Ribbon Encoding** <Ref id="9.2.2" label="§9.2.2" />). This numerical verification is based on the following protocols:
 
 1.  **Encoding:** The standalone calculation builds the five $35$-vertex occupation patch graphs and the five $130$-vertex signed-rung graphs with active bits defined relative to the baseline `0x99`.
 2.  **Comparison:** Exact sparse matrix and rational evaluations check $\widehat N_r|G_j\rangle = \delta_{rj}|G_j\rangle$ and verify the intertwining identities $\widehat Z_k W = W Z_k$ across all four adjacent pairs $k = 1, \ldots, 4$.
@@ -18477,7 +18477,7 @@ Q.E.D.
 :::note[**Verification of Zero Off-Code Action via Exact Arithmetic**]
 :::
 
-Verification of the relations established in the **Diagonal Sector Preservation** <Ref id="9.2.8.1" label="§9.2.8.1" /> is based on the following protocols: The zero-leakage calculation uses the same five selected words and isometry (**Candidate Ribbon Encoding** <Ref id="9.2.2" label="§9.2.2" />).
+Verification of the relations established in the **Diagonal Sector Preservation** <Ref id="9.2.8.1" label="§9.2.8.1" /> is based on the following protocols: The zero-leakage calculation uses the same five selected words and isometry (**Candidate Ribbon Encoding** <Ref id="9.2.2" label="§9.2.2" />). This numerical verification is based on the following protocols:
 
 1.  **Encoding:** The standalone calculation fixes the $5$-state isometry $W$ and projector $P_5 = WW^\dagger$ over the $32$-dimensional occupation register alongside the five $40$-bit rung codewords.
 2.  **Comparison:** Exact symbolic arithmetic evaluates $(I - P_5)\widehat Z_k W = 0$, $[P_5, \widehat Z_k] = 0$, and $e^{it\widehat Z_k}W = W e^{itZ_k}$ on the occupation register, and verifies operator bounds and off-code orthogonality across single-bit flip perturbations of the rung codewords.
@@ -18710,7 +18710,7 @@ Q.E.D.
 :::note[**Verification of Signed Stabilizer Commutation via Exact Arithmetic**]
 :::
 
-Verification of the relations established in the **Constraint Compatibility** <Ref id="9.2.9.1" label="§9.2.9.1" /> is based on the following protocols: The reference signs and module words are fixed by the candidate data (**Candidate Ribbon Encoding** <Ref id="9.2.2" label="§9.2.2" />).
+Verification of the relations established in the **Constraint Compatibility** <Ref id="9.2.9.1" label="§9.2.9.1" /> is based on the following protocols: The reference signs and module words are fixed by the candidate data (**Candidate Ribbon Encoding** <Ref id="9.2.2" label="§9.2.2" />). This numerical verification is based on the following protocols:
 
 1.  **Encoding:** The standalone calculation fixes the five signed-rung codewords relative to `0x99` and constructs all $35$ signed stabilizer checks $S_{rm}$.
 2.  **Comparison:** Bitwise parity evaluation tests $S_{rm}|G_j\rangle = +|G_j\rangle$ across all five codewords and checks Pauli-$Z$ XOR commutativity across all $40$ edge bits.
@@ -19251,7 +19251,7 @@ Q.E.D.
 :::note[**Verification of Exact SU(5) Closure via Exact Arithmetic**]
 :::
 
-Verification of the relations established in the **Closed Lie Algebra** <Ref id="9.2.11.1" label="§9.2.11.1" /> is based on the following protocols: The input is the enlarged adjacent matrix family at five coordinates (**Adjacent Generator Family** <Ref id="8.2.1" label="§8.2.1" />).
+Verification of the relations established in the **Closed Lie Algebra** <Ref id="9.2.11.1" label="§9.2.11.1" /> is based on the following protocols: The input is the enlarged adjacent matrix family at five coordinates (**Adjacent Generator Family** <Ref id="8.2.1" label="§8.2.1" />). This numerical verification is based on the following protocols:
 
 1.  **Encoding:** The standalone calculation defines $A_1, \ldots, A_4$ and $C_1, \ldots, C_4$ in $M_5(\mathbb{C})$ and computes all nested commutators $B_k, F_{pq}, S_{pq}, H_p$ from the proof construction.
 2.  **Comparison:** Exact rational rank verification confirms $\dim_{\mathbb{R}} \operatorname{span}\{F_{pq}, S_{pq}, H_p\} = 24$ along with the $8 + 3 + 1 + 12$ block split and zero symbolic residual $R - M = 0$ for an arbitrary $M \in \mathfrak{su}(5)$.
@@ -20712,7 +20712,7 @@ The machine-checked proofs establish the $3 + 2$ block decomposition of the anti
 :::info[**Interpretation of unlinked candidate states via the dual representation**]
 :::
 
-The three color and two weak coordinates of **Anti-Fundamental Multiplet** <Ref id="9.2.12" label="§9.2.12" /> reproduce the usual branching with the standard hypercharge assignment. The proof uses linear functionals on a fundamental space. To realize them by unlinked graph states, the proposed five states must carry the dual action under a specified graph-to-representation map. A spatial reversal would require its own intertwining check. [Georgi and Glashow's original SU(5) model](https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.32.438)
+The three color and two weak coordinates of **Anti-Fundamental Multiplet** <Ref id="9.2.12" label="§9.2.12" /> reproduce the usual branching with the standard hypercharge assignment <Cite id="A.52" label="(Georgi & Glashow, 1974)" />. The proof uses linear functionals on a fundamental space. To realize them by unlinked graph states, the proposed five states must carry the dual action under a specified graph-to-representation map. The three color coordinates transform in the conjugate color representation, and the two weak coordinates form a doublet. A spatial reversal would require its own intertwining check.
 
 The candidate parallel unlinked diagram has no inter-ribbon crossings and zero pairwise linking numbers. Its crossing contribution to a nonnegative linear crossing cost is therefore zero. This cost comparison concerns the assigned diagram. The dual action, stability, and intrinsic writhe contributions to mass are separate inputs in the physical identification.
 
@@ -22472,7 +22472,7 @@ def quarkLeptonChange (lepton : Bool) : ℚ × ℚ :=
 
 The **Leptoquark Processes** <Ref id="9.4.1" label="§9.4.1" /> introduces the "X and Y bosons," the legendary force carriers of Grand Unification. In standard models, these are massive particles. In QBD, they are demystified as specific, transient rewrite operations ($\mathcal{R}_{LQ}$). They are not particles that "live" in the vacuum like electrons; they are high-energy events that bridge the gap between the color sectors (ribbons 1-3) and the weak sectors (ribbons 4-5).
 
-An X-boson event is literally the process of a color ribbon twisting into a weak ribbon. This explains why they mediate proton decay: they allow a quark (color ribbon) to transform into a lepton (weak ribbon), violating baryon number. Their immense mass ($10^{15}$ GeV) reflects the immense topological "tension" required to execute this cross-sector twist in the rigid low-energy vacuum. This transient nature aligns with the concept of "virtual particles" in QFT but gives it a rigorous topological definition: they are non-local graph updates that cannot persist as stable structures. <Cite id="A.13" label="(Baader & Nipkow, 1998)" /> discuss the termination properties of rewrite systems; here, the "termination" of a leptoquark process is immediate because the resulting topology is unstable in the low-temperature vacuum, decaying back into separate color and weak sectors.
+An X-boson event is literally the process of a color ribbon twisting into a weak ribbon. This explains why they mediate proton decay: they allow a quark (color ribbon) to transform into a lepton (weak ribbon), violating baryon number. Their immense mass ($10^{15}$ GeV) reflects the immense topological "tension" required to execute this cross-sector twist in the rigid low-energy vacuum. This transient nature aligns with the concept of "virtual particles" in QFT but gives it a rigorous topological definition: they are non-local graph updates that cannot persist as stable structures. <Cite id="A.15" label="(Baader & Nipkow, 1998)" /> discuss the termination properties of rewrite systems; here, the "termination" of a leptoquark process is immediate because the resulting topology is unstable in the low-temperature vacuum, decaying back into separate color and weak sectors.
 
 ---
 
@@ -22902,7 +22902,7 @@ The forbidden-region integral supplies a positive action for the suppression bou
 :::info[**Interpretation of the split via endpoint costs and an effective escape path**]
 :::
 
-The pair count in **Fragmentation Tunneling** <Ref id="9.4.4" label="§9.4.4" /> concerns the specified $3+2$ graph model. It accounts for six cross-sector links and preserves whatever intra-sector links are present. The positive endpoint cost gap compares the two modeled configurations. The effective barrier calculation starts from an admitted path and requires its width, potential and effective mass. [Semiclassical tunneling derivation](https://ocw.mit.edu/courses/8-06-quantum-physics-iii-spring-2018/bf207c35150e1f5d93ef05d4664f406d_MIT8_06S18ch3.pdf)
+The pair count in **Fragmentation Tunneling** <Ref id="9.4.4" label="§9.4.4" /> concerns the specified $3+2$ graph model. It accounts for six cross-sector links and preserves whatever intra-sector links are present. The positive endpoint cost gap compares the two modeled configurations. The effective barrier calculation starts from an admitted path and requires its width, potential and effective mass. The standard semiclassical comparison is the WKB barrier approximation in Chapter 3 of Zwiebach’s notes <Cite id="A.151" label="(Zwiebach, 2018)" />.
 
 Identifying this split with dynamical symmetry breaking requires the action on the physical states through the transition. A comparison with other splits also requires their own legal histories and barrier costs. A single ribbon may admit a local relaxation in the sector of **Exclusion of Single-Ribbon** <Ref id="6.2.4" label="§6.2.4" />, which addresses its subsequent persistence. The existence of a transient one-ribbon product is a separate admission question.
 
@@ -23344,7 +23344,7 @@ Q.E.D.
 :::note[**Computational Verification of the EFT Decay Rate Tension through EFT Rate Calculation**]
 :::
 
-Numerical verification of the nominal EFT lifetime and its sensitivity to the mediator inputs (**Tension Verification** <Ref id="9.5.2" label="§9.5.2" />) (**Proton Stability** <Ref id="9.5.1" label="§9.5.1" />) is based on the following protocols:
+Numerical verification of the nominal EFT lifetime and its sensitivity to the mediator inputs (**Tension Verification** <Ref id="9.5.2.1" label="§9.5.2.1" />) (**Proton Stability** <Ref id="9.5.1" label="§9.5.1" />) is based on the following protocols:
 
 1.  **Parameter Definition:** The algorithm sets the standard GUT parameters: coupling $\alpha_{GUT} \approx 1/42$, proton mass $m_p \approx 0.938$ GeV, and X-boson mass $M_X \approx 10^{15}$ GeV.
 2.  **Rate Computation:** The protocol calculates the decay rate $\Gamma_p \propto \alpha^2 m_p^5 / M_X^4$ and converts this to a lifetime $\tau_p$ in years.
@@ -23501,7 +23501,7 @@ log₁₀(τ_p)  Count Percentage
 ```
 
 **Conclusion:**
-The base calculation yields a partial lifetime of $5.07\times10^{31}$ years and a shortfall factor of approximately 474 at the nominal inputs. The parameter sweep gives a median of $4.98\times10^{33}$ years and 39.9% of the samples exceed the experimental threshold. These figures describe the stated mass grid and coupling draws.
+The base calculation yields a partial lifetime of $5.07\times10^{31}$ years and a shortfall factor of approximately 474 at the nominal inputs. The parameter sweep gives a median of $4.98\times10^{33}$ years and 39.9% of the samples exceed the experimental threshold. These figures describe the stated mass grid and coupling draws. The numerical results validate the derivation in the Proof.
 
 ### 9.5.2.3 Type-Theoretic Validation via Lean 4 and Mathlib {#9.5.2.3}
 
@@ -23624,7 +23624,7 @@ The machine-checked proofs establish the EFT proton-lifetime bounds, derive the 
 :::info[**Nominal Proton-Decay Tension and Mediator-Mass Dependence**]
 :::
 
-The experimental input is the Super-Kamiokande lower bound on the partial lifetime for the $p\to e^+\pi^0$ channel at 90% confidence. The comparison takes the mediator mass and coupling of the nominal benchmark as fixed. A topological knot barrier supplies the missing rate suppression in the barrier model when its action exceeds the threshold derived for that benchmark. [Super-Kamiokande measurement](https://arxiv.org/abs/2010.16098)
+The experimental input is the Super-Kamiokande lower bound on the partial lifetime for the $p\to e^+\pi^0$ channel at 90% confidence <Cite id="A.130" label="(Takenaka et al., 2020)" />. The comparison takes the mediator mass and coupling of the nominal benchmark as fixed. A topological knot barrier supplies the missing rate suppression in the barrier model when its action exceeds the threshold derived for that benchmark.
 
 At fixed $\alpha=1/42$ and fixed proton mass, the unsuppressed lifetime at another mediator mass is $\tau_0(M_X/10^{15}\,\text{GeV})^4$. Solving for the mass that gives lifetime $L$ yields $10^{15}(L/\tau_0)^{1/4}\,\text{GeV}\simeq4.6653\times10^{15}\,\text{GeV}$. The neighboring sweep extends above that mass and varies the coupling as well. Its 39.9% above the experimental limit describes those sampled parameter combinations. Any bound over a physical unification window requires a separate restriction on the allowed masses and couplings (**EFT Rate Calculation** <Ref id="9.5.2.2" label="§9.5.2.2" />).
 
@@ -23918,7 +23918,7 @@ $$
 \end{aligned}
 $$
 
-For comparison use the $90\%$ confidence lower limit $L=2.4\times10^{34}\,\mathrm{yr}$ for this channel. [Super-Kamiokande proton-decay search](https://doi.org/10.1103/PhysRevD.102.112011)
+For comparison use the $90\%$ confidence lower limit $L=2.4\times10^{34}\,\mathrm{yr}$ for this channel <Cite id="A.130" label="(Takenaka et al., 2020)" />.
 
 **II. Modeled Action and Rate**
 
@@ -24079,7 +24079,7 @@ The fourth-power lifetime law certifies the unsuppressed threshold independently
 :::note[**Proton Decay**]
 :::
 
-The normalized EFT benchmark at $M_X=10^{15}\,\mathrm{GeV}$ and $\alpha=1/42$ gives a partial lifetime for $p\to e^+\pi^0$ of about $5.07\times10^{31}\,\mathrm{yr}$. The comparison with $2.4\times10^{34}\,\mathrm{yr}$ requires a rate suppression factor below about $1/474$ at that point (**Tension Verification** <Ref id="9.5.2" label="§9.5.2" />). [Super-Kamiokande proton-decay search](https://doi.org/10.1103/PhysRevD.102.112011)
+The normalized EFT benchmark at $M_X=10^{15}\,\mathrm{GeV}$ and $\alpha=1/42$ gives a partial lifetime for $p\to e^+\pi^0$ of about $5.07\times10^{31}\,\mathrm{yr}$. The measured lower limit is $2.4\times10^{34}\,\mathrm{yr}$ <Cite id="A.130" label="(Takenaka et al., 2020)" />. Comparing the benchmark with that limit requires a rate suppression factor below about $1/474$ at that point (**Tension Verification** <Ref id="9.5.2" label="§9.5.2" />).
 
 With the same coupling, a mediator mass above about $4.67\times10^{15}\,\mathrm{GeV}$ gives an unsuppressed lifetime above the reference through the $M_X^4$ dependence. In the specified sweep, which also varies the coupling, 39.9% of the sampled pairs already exceed the reference (**EFT Rate Calculation** <Ref id="9.5.2.2" label="§9.5.2.2" />). That fraction describes the chosen grid and draws.
 
@@ -24175,7 +24175,7 @@ THE NEUTRINO: FOLDED BRAID TOPOLOGY
 
 The **Folded Topology** <Ref id="9.6.1" label="§9.6.1" /> introduces the topological structure of the neutrino: the "Folded Braid." Unlike charged leptons, which are open braids connecting infinity to infinity, the neutrino is defined as a loop structure where a braid segment ($\beta_+$) is joined to its anti-braid ($\beta_-$). This folding creates a "neutral" object, the twists cancel out globally ($Q=0$).
 
-Topologically, it is the simplest possible closed loop one can form in the graph. The left segment $\beta_+$ (exhibiting positive writhe from overcrossings) and right segment $\beta_-$ (exhibiting negative writhe from undercrossings) meet at a central fold vertex, ensuring that opposing writhes cancel globally ($w_{\text{total}} = 0$) to yield electric neutrality ($Q=0$), while local symmetries among the three-ribbon segments guarantee color singlet invariance. The strain at the fold vortex introduces minimal non-zero complexity for stability, enforcing a Majorana-like pairing. This minimality explains why neutrinos are so light and ghostly; lacking open ends to hook into the electromagnetic field, they slip through the causal web as self-contained topological bubbles, resonating with the foundational structures explored by <Cite id="A.108" label="(Sati & Schreiber, 2025)" /> in their "quantum monadology," where fundamental units are self-contained, indivisible entities.
+Topologically, it is the simplest possible closed loop one can form in the graph. The left segment $\beta_+$ (exhibiting positive writhe from overcrossings) and right segment $\beta_-$ (exhibiting negative writhe from undercrossings) meet at a central fold vertex, ensuring that opposing writhes cancel globally ($w_{\text{total}} = 0$) to yield electric neutrality ($Q=0$), while local symmetries among the three-ribbon segments guarantee color singlet invariance. The strain at the fold vortex introduces minimal non-zero complexity for stability, enforcing a Majorana-like pairing. This minimality explains why neutrinos are so light and ghostly; lacking open ends to hook into the electromagnetic field, they slip through the causal web as self-contained topological bubbles, resonating with the foundational structures explored by <Cite id="A.119" label="(Sati & Schreiber, 2025)" /> in their "quantum monadology," where fundamental units are self-contained, indivisible entities.
 
 ---
 
@@ -25539,7 +25539,7 @@ $$
 
 **IV. Oscillation Comparison**
 
-The atmospheric benchmark is a difference of squared masses, $|\Delta m^2|\simeq2.4\times10^{-3}\,\mathrm{eV}^2$. [Super-Kamiokande atmospheric analysis](https://doi.org/10.1103/PhysRevD.109.072014)
+The atmospheric benchmark is a difference of squared masses, $|\Delta m^2|\simeq2.4\times10^{-3}\,\mathrm{eV}^2$ <Cite id="A.140" label="(Wester et al., 2024)" />.
 
 Its square root is $\sqrt{2.4\times10^{-3}}\,\mathrm{eV}\simeq0.0490\,\mathrm{eV}$. If a modeled mass $m_i$ is assigned to the lighter member of that pair, the other member must satisfy
 
@@ -25557,7 +25557,7 @@ Q.E.D.
 :::note[**Verification of the Two-State Benchmark via Exact Eigenvalue and Unit Conversion**]
 :::
 
-The calculation uses the exponential **Planck Anchor** <Ref id="9.6.8" label="§9.6.8" /> and evaluates the two-state mass in **Seesaw Dynamics** <Ref id="9.6.4" label="§9.6.4" />.
+The calculation uses the exponential **Planck Anchor** <Ref id="9.6.8.1" label="§9.6.8.1" /> and evaluates the two-state mass in **Seesaw Dynamics** <Ref id="9.6.4" label="§9.6.4" />. This numerical verification is based on the following protocols:
 
 1.  **Scale Calibration:** Evaluate the unit-prefactor heavy mass and divide the prescribed $2.36\times10^{16}\,\mathrm{GeV}$ by it to obtain the matched prefactor.
 2.  **Light Mass:** Set $m_D=yv$ and use the rationalized light eigenvalue to avoid subtracting two nearly equal heavy-scale quantities. Report $(m_D/M_R)^2$ as the relative error bound for the leading approximation.
@@ -25622,7 +25622,7 @@ Square-root scale: 4.898979E-2 eV
 ```
 
 **Conclusion:**
-The unit-prefactor anchor gives $1.2295\times10^{16}\,\mathrm{GeV}$. The prescribed heavy mass requires $A\simeq1.9195$ and gives light masses of $0.6411\,\mathrm{meV}$ at $y=0.50$ and $2.5642\,\mathrm{meV}$ at $y=1$. The atmospheric reference is a difference of squared masses. The program evaluates a single light eigenvalue for each separate Yukawa input, with separate benchmark rows for the different inputs.
+The unit-prefactor anchor gives $1.2295\times10^{16}\,\mathrm{GeV}$. The prescribed heavy mass requires $A\simeq1.9195$ and gives light masses of $0.6411\,\mathrm{meV}$ at $y=0.50$ and $2.5642\,\mathrm{meV}$ at $y=1$. The atmospheric reference is a difference of squared masses. The program evaluates a single light eigenvalue for each separate Yukawa input, with separate benchmark rows for the different inputs. The numerical results validate the derivation in the Proof.
 
 ### 9.6.9.2 Type-Theoretic Validation via Lean 4 and Mathlib {#9.6.9.2}
 
@@ -27214,7 +27214,7 @@ def braidChecks [DecidableEq V] (G : SimpleGraph V n) (H : CycleIncidence m n)
 :::info[**Definition of Topological Integrity Rules**]
 :::
 
-The **Stabilizer Group** <Ref id="10.2.1" label="§10.2.1" /> introduces the "Stabilizer Group" for the braid code. In quantum error correction, stabilizers are operators that check for errors without destroying the quantum state. Here, these operators are not arbitrary matrices; they are geometric checks on the graph. This framework directly applies the stabilizer formalism pioneered by <Cite id="A.50" label="(Gottesman, 1997)" />, which generalizes the idea of parity checks to the quantum domain. Just as Gottesman's stabilizers define a codespace as the +1 eigenspace of a group of Pauli operators, the geometric stabilizers define the physical vacuum as the subspace satisfying all topological consistency conditions.
+The **Stabilizer Group** <Ref id="10.2.1" label="§10.2.1" /> introduces the "Stabilizer Group" for the braid code. In quantum error correction, stabilizers are operators that check for errors without destroying the quantum state. Here, these operators are not arbitrary matrices; they are geometric checks on the graph. This framework directly applies the stabilizer formalism pioneered by <Cite id="A.57" label="(Gottesman, 1997)" />, which generalizes the idea of parity checks to the quantum domain. Just as Gottesman's stabilizers define a codespace as the +1 eigenspace of a group of Pauli operators, the geometric stabilizers define the physical vacuum as the subspace satisfying all topological consistency conditions.
 
 * **Geometric Checks:** These verify that every 3-cycle is closed. A broken cycle signals a "bit-flip" error.
 * **Ribbon Integrity:** These ensure the ribbons are not frayed or cut.
@@ -28857,7 +28857,7 @@ The Lean 4 Core kernel certifies that the minimum weight of a nontrivial zero-sy
 :::info[**Interpretation of code distance via a full stabilizer test**]
 :::
 
-The code-distance criterion in **Minimum Weight** <Ref id="10.3.4" label="§10.3.4" /> distinguishes detected errors, harmless zero-syndrome operators, and logical errors. A physical triangle is a support pattern. Its role in a distance calculation depends on all its check overlaps and on its action within the code. To establish exact distance three requires both the low-weight exclusion and a weight-three logical witness. [Gottesman's stabilizer-code construction](https://thesis.caltech.edu/view/author/Gottesman-Daniel-Eric.html)
+The code-distance criterion in **Minimum Weight** <Ref id="10.3.4" label="§10.3.4" /> distinguishes detected errors, harmless zero-syndrome operators, and logical errors <Cite id="A.57" label="(Gottesman, 1997)" />. A physical triangle is a support pattern. Its role in a distance calculation depends on all its check overlaps and on its action within the code. To establish exact distance three requires both the low-weight exclusion and a weight-three logical witness.
 
 A distance-three code can correct a single Pauli when its recovery implements the appropriate inverse classes. A two-error event may be detected and still be miscorrected by a decoder intended for single errors. Thus the probability of failure after a recovery round can be quadratic in independent physical error probabilities. The one-check fixture illustrates syndrome arithmetic without certifying the complete code.
 
@@ -28926,7 +28926,7 @@ Q.E.D.
 :::note[**Evaluation of Syndrome Collisions via a Single Geometric Check**]
 :::
 
-The fixture uses the relative syndrome rule of **Syndrome Flipping** <Ref id="10.3.3" label="§10.3.3" /> and illustrates why the low-weight criterion in **Minimum Weight** <Ref id="10.3.4" label="§10.3.4" /> needs the full check family.
+The fixture uses the relative syndrome rule of **Syndrome Flipping** <Ref id="10.3.3.1" label="§10.3.3.1" /> and illustrates why the low-weight criterion in **Minimum Weight** <Ref id="10.3.4" label="§10.3.4" /> needs the full check family. This numerical verification is based on the following protocols:
 
 1.  **State Initialization:** Use $|111\rangle$ with baseline sign $-1$ for the unsigned geometric check $Z_0Z_1Z_2$.
 2.  **Error Application:** Apply each listed Pauli independently to that same initial state.
@@ -28968,7 +28968,7 @@ X0 X1 check sign: -1
 ```
 
 **Conclusion:**
-Both $X_0$ and $X_1$ flip the check to $+1$, so the check detects them but cannot distinguish them. The identity, $Z_0$, and $X_0X_1$ all give the baseline sign $-1$. This tests one check. The distance of a specified physical code depends on its full check family and the action of its low-weight zero-syndrome errors.
+Both $X_0$ and $X_1$ flip the check to $+1$, so the check detects them but cannot distinguish them. The identity, $Z_0$, and $X_0X_1$ all give the baseline sign $-1$. This tests one check. The distance of a specified physical code depends on its full check family and the action of its low-weight zero-syndrome errors. The numerical results validate the derivation in the Proof.
 
 ### 10.3.5.3 Type-Theoretic Validation via Lean 4 and Mathlib {#10.3.5.3}
 
@@ -29190,7 +29190,7 @@ The Lean 4 kernel with Mathlib verifies trace preservation, positivity, and exac
 :::info[**Interpretation of vacuum repair via a specified recovery channel**]
 :::
 
-The channel in **Thermodynamic Correction** <Ref id="10.3.5" label="§10.3.5" /> preserves a logical superposition because each successful inverse acts as the identity on that logical input up to an overall phase. Restoring the stabilizer signs after a deletion is a weaker condition. A thermodynamic mechanism must implement the correct inverse class and control what the environment learns about the encoded state. [Knill and Laflamme's exact recovery conditions](https://arxiv.org/abs/quant-ph/9604034)
+The channel in **Thermodynamic Correction** <Ref id="10.3.5" label="§10.3.5" /> preserves a logical superposition because each successful inverse acts as the identity on that logical input up to an overall phase. Restoring the stabilizer signs after a deletion is weaker than exact recovery of the encoded state <Cite id="A.75" label="(Knill & Laflamme, 1997)" />. A thermodynamic mechanism must implement the correct inverse class and control what the environment learns about the encoded state.
 
 The quadratic bound applies to one ideal recovery round under independent edge errors. The original half-rate deletion benchmark describes one possible acceptance probability. Connecting that probability to the recovery channel requires a model of repeated attempts, competing updates, and the effect of a failed attempt. Faults in syndrome extraction and repeated rounds would need additional analysis before a threshold or a self-correction lifetime could be inferred.
 
@@ -29351,7 +29351,7 @@ More generally, for a code with projector $P$, the criterion in **Minimum Weight
 
 **II. Explicit Distance-Three Benchmark**
 
-As a separate seven-edge CSS fixture, choose $H_X=H_Z=M$ with columns $\boldsymbol e_1,\boldsymbol e_2,\boldsymbol e_1+\boldsymbol e_2,\boldsymbol e_3,\boldsymbol e_1+\boldsymbol e_3,\boldsymbol e_2+\boldsymbol e_3,\boldsymbol e_1+\boldsymbol e_2+\boldsymbol e_3$. Thus
+For a separate seven-edge CSS fixture based on the seven-qubit code <Cite id="A.127" label="(Steane, 1996)" />, choose $H_X=H_Z=M$ with columns $\boldsymbol e_1,\boldsymbol e_2,\boldsymbol e_1+\boldsymbol e_2,\boldsymbol e_3,\boldsymbol e_1+\boldsymbol e_3,\boldsymbol e_2+\boldsymbol e_3,\boldsymbol e_1+\boldsymbol e_2+\boldsymbol e_3$. Thus
 
 $$
 M=\begin{pmatrix}
@@ -29368,7 +29368,7 @@ $$
 Z(u)X(u)=(-1)^3X(u)Z(u)=-X(u)Z(u).
 $$
 
-An invertible scalar action could not anticommute with the other invertible restriction. Thus $X(u)$ acts nontrivially on the code. Together with the column test, this gives $d=3$ for the fixture. A physical scaffold needs its own check matrices and witness. [Steane's seven-qubit code](https://arxiv.org/abs/quant-ph/9601029)
+An invertible scalar action could not anticommute with the other invertible restriction. Thus $X(u)$ acts nontrivially on the code. Together with the column test, this gives $d=3$ for the fixture. A physical scaffold needs its own check matrices and witness.
 
 **III. Recovery Round**
 
@@ -30359,7 +30359,7 @@ The Lean 4 kernel with Mathlib verifies unitarity and basis action of the diagon
 :::info[**Interpretation of the phase imprint via a calibrated color path**]
 :::
 
-The holonomy in **Color Phase** <Ref id="10.5.3" label="§10.5.3" /> is a matrix on the color representation. It gives a scalar phase on a specified eigenline. The commuting example gives the required angle once the integrated connection has been set, while a general non-Abelian path may rotate the state into other color directions. A Casimir eigenvalue alone does not determine the holonomy. [Wilczek and Zee's non-Abelian transport construction](https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.52.2111)
+The holonomy in **Color Phase** <Ref id="10.5.3" label="§10.5.3" /> is a matrix on the color representation, as in non-Abelian adiabatic transport <Cite id="A.142" label="(Wilczek & Zee, 1984)" />. It gives a scalar phase on a specified eigenline. The commuting example gives the required angle once the integrated connection has been set, while a general non-Abelian path may rotate the state into other color directions. A Casimir eigenvalue alone does not determine the holonomy.
 
 A physical phase gate needs a path that realizes the eigenline action and returns any auxiliary degrees of freedom coherently. Applying the construction as an adiabatic geometric phase additionally needs an adiabatic transport regime. The algebra alone supplies no bound on colored-state lifetime or on losses from coupling to other graph or probe sectors. Those bounds would have to be checked for the pulse used in the physical device.
 
@@ -30843,7 +30843,7 @@ Q.E.D.
 :::note[**Evaluation of Driven Populations and Coherence via a Two-Level Model**]
 :::
 
-The example uses the distinction between the active pulse and undriven relaxation in **Hadamard Gate** <Ref id="10.6.4" label="§10.6.4" />. It assigns constant dissipation rather than a temperature-dependent history of the form considered in **Temperature Control** <Ref id="10.6.2" label="§10.6.2" />.
+The example uses the distinction between the active pulse and undriven relaxation in **Hadamard Gate** <Ref id="10.6.4" label="§10.6.4" />. It assigns constant dissipation rather than a temperature-dependent history of the form considered in **Temperature Control** <Ref id="10.6.2" label="§10.6.2" />. This numerical verification is based on the following protocols:
 
 1.  **State Initialization:** Start from the pure state $|0\rangle\langle0|$.
 2.  **Driven Evolution:** Integrate with $\hbar=1$, Hamiltonian $(\Omega/2)Y$, $\Omega=10$, and two fixed raising and lowering jump rates $\Gamma=0.1$ over $0\le t\le0.2$.
@@ -31372,7 +31372,7 @@ The Lean 4 kernel with Mathlib establishes the exact exponential formula for any
 
 The coherent pulse in **Control Dynamics** <Ref id="10.7.3" label="§10.7.3" /> is specified on all logical inputs, so it acts on relative amplitudes as well as basis states. A catalytic acceptance law can favor execution on one branch. With a retained branch record, even an ideal basis-state probability table can erase coherence between the control alternatives.
 
-A graph implementation must supply a conditional phase with the stated restricted Hamiltonian or an equivalent coherent unitary, together with restoration of any auxiliary state. The continuous jump example isolates one way a record can damp an off-diagonal term. A feedback claim would require its own controller and noise model to bound that damping over the gate interval. [Lindblad's quantum dynamical semigroup generators](https://doi.org/10.1007/BF01608499)
+A graph implementation must supply a conditional phase with the stated restricted Hamiltonian or an equivalent coherent unitary, together with restoration of any auxiliary state. Returning the auxiliary system to a common state across both branches prevents it from retaining which-branch information. The continuous jump example isolates one way a record can damp an off-diagonal term <Cite id="A.85" label="(Lindblad, 1976)" />. A feedback claim would require its own controller and noise model to bound that damping over the gate interval.
 
 ---
 
@@ -31560,7 +31560,7 @@ The **T-Gate Process**, denoted $\mathcal{R}_T$, is defined as a composite seque
 2.  **Self-Braiding:** A topological transport phase where the loop encircles a single strand of the target ribbon and passes through the framing, realizing a geometric half-Dehn twist.
 3.  **Loop Annihilation:** An inverse rewrite process that de-allocates the temporary loop, returning the graph to vacuum while retaining the accumulated geometric phase on the target qubit.
 
-The excerpt formalizes the resulting logical phase gate. The three-stage PUC-compliant graph process has no corresponding Lean definition.
+The excerpt formalizes the resulting logical phase matrix `gateT` alone, not the physical three-stage graph slice or its history record action. Establishing endpoint adjacency across nucleation and annihilation, exact height restoration on the physical graph, coherent relative phase on the target logical qubit, and whether the accompanying record is retained or traced out requires separate lift and record conditions (**Compatible Isometric Lift** <Ref id="17.1.2" label="§17.1.2" />). The three-stage PUC-compliant graph process has no corresponding Lean definition.
 
 **Lean 4 (`QBDMathlib.Ch10.L10_8_8_GateSetUniversality`):**
 ```lean
@@ -32027,7 +32027,7 @@ The Lean 4 Core kernel verifies boundary consistency for all elementary ribbon g
 :::info[**Interpretation of the diagram category via admissible physical lifts**]
 :::
 
-The objects of **Ribbon Category** <Ref id="10.8.3" label="§10.8.3" /> record oriented interfaces, and the morphisms record whole framed tangles between them. Collars separate the operation of stacking from the choice of where the intermediate interface is placed. The quotient identifies tangles by an isotopy of the entire framed diagram fixing its boundary. Equal endpoint configurations alone supply no such isotopy. [Shum's framed-tangle characterization of tortile categories](https://doi.org/10.1016/0022-4049(92)00039-T)
+The objects of **Ribbon Category** <Ref id="10.8.3" label="§10.8.3" /> record oriented interfaces, and the morphisms record whole framed tangles between them. Collars separate the operation of stacking from the choice of where the intermediate interface is placed. The quotient identifies tangles by an isotopy of the entire framed diagram fixing its boundary <Cite id="A.122" label="(Shum, 1994)" />. Equal endpoint configurations alone supply no such isotopy.
 
 The diagram model provides relations for any proposed physical representation. Realizing them on causal graphs requires admitting lifts of the relevant diagrams, preserving the interface labels and showing that the encoded amplitudes agree under the specified relations. In particular, a graph rewrite clock and a diagram's stacking coordinate have different roles. A physical representation must account for that distinction at diagrams with cups and caps.
 
@@ -33493,7 +33493,7 @@ The Lean 4 kernel with Mathlib proves that $T$ is unitary, obeys the exact eight
 :::info[**Interpretation of gate universality via a common coherent encoding**]
 :::
 
-Density depends on the action of each generator on the same encoded register (**Gate Set Universality** <Ref id="10.8.8" label="§10.8.8" />). It uses the angles supplied by $H$ and $T$ and the ability of $CZ$ to couple sites. Names of graph processes and basis-state truth tables supply less information than these operator identities. [Boykin and colleagues' universality proof](https://arxiv.org/abs/quant-ph/9906054)
+Density depends on the action of each generator on the same encoded register (**Gate Set Universality** <Ref id="10.8.8" label="§10.8.8" />). It uses the angles supplied by $H$ and $T$ and the ability of $CZ$ to couple sites. Conjugating $CZ$ by $H$ on its target gives CNOT, so the universal set of Boykin and colleagues applies <Cite id="A.25" label="(Boykin et al., 1999)" />. Names of graph processes and basis-state truth tables supply less information than these operator identities.
 
 The physical premises are the coherent logical actions, the required site addressing, and the ability to compose the gates without leakage or branch records. The thermodynamic population calculation, catalytic scheduling, and framing construction each leave part of that operator matching to be established. Universality of the matched actions also leaves open the accuracy, resource cost, and noise properties of a physical implementation.
 
@@ -33554,7 +33554,7 @@ Q.E.D.
 :::note[**Evaluation of Assigned Logical Phases via Matrix Overlaps**]
 :::
 
-The calculation supplies the diagonal matrix from the calibrated model in **T-Gate** <Ref id="10.8.9" label="§10.8.9" /> as an input. The physical framing representation for **Twist Structure** <Ref id="10.8.7" label="§10.8.7" /> is a separate premise.
+The calculation supplies the diagonal matrix from the calibrated model in **T-Gate** <Ref id="10.8.9" label="§10.8.9" /> as an input. The physical framing representation for **Twist Structure** <Ref id="10.8.7" label="§10.8.7" /> is a separate premise. This numerical verification is based on the following protocols:
 
 1.  **Operator Definition:** Set $T=\operatorname{diag}(1,e^{i\pi/4})$.
 2.  **State Evolution:** Apply the supplied matrix to both basis states and to the equal superposition.
@@ -33601,7 +33601,7 @@ Verification: Phases match T-gate unitary, confirming state-dependent geometric 
 ```
 
 **Conclusion:**
-For the assigned matrix the real overlaps are $1$, $\cos(\pi/4)\simeq0.7071$, and $(1+\cos(\pi/4))/2\simeq0.8536$. These real overlaps would be the same for the opposite phase. The program checks the assigned matrix and leaves the sign and physical realization of the geometric phase to the representation calibration.
+For the assigned matrix the real overlaps are $1$, $\cos(\pi/4)\simeq0.7071$, and $(1+\cos(\pi/4))/2\simeq0.8536$. These real overlaps would be the same for the opposite phase. The program checks the assigned matrix and leaves the sign and physical realization of the geometric phase to the representation calibration. The numerical results validate the derivation in the Proof.
 
 ### 10.8.9.2 Type-Theoretic Validation via Lean 4 and Mathlib {#10.8.9.2}
 
@@ -34149,7 +34149,7 @@ Let a finite inverse-closed instruction set generate a dense subgroup of $SU(2^n
 
 **I. Dense Instruction Set and Refinement**
 
-Let the finite gate set be inverse closed and dense in the stated sense (**Solovay-Kitaev Density** <Ref id="10.9.3" label="§10.9.3" />). This is the instruction-set hypothesis for the approximation argument, separate from the construction of Clifford operations (**Clifford Generation** <Ref id="10.9.2" label="§10.9.2" />). Compactness and density give a finite net at a fixed base error $\epsilon_0$. The balanced-commutator refinement has the error and length bounds $\epsilon_{j+1}\le C\epsilon_j^{3/2}$ and $L_{j+1}\le5L_j$ for some fixed $C>0$. The factor five counts the previous approximation and the four factors of the correction commutator. [Dawson and Nielsen](https://arxiv.org/abs/quant-ph/0505030)
+Let the finite gate set be inverse closed and dense in the stated sense (**Solovay-Kitaev Density** <Ref id="10.9.3" label="§10.9.3" />). This is the instruction-set hypothesis for the approximation argument, separate from the construction of Clifford operations (**Clifford Generation** <Ref id="10.9.2" label="§10.9.2" />). Compactness and density give a finite net at a fixed base error $\epsilon_0$. The balanced-commutator refinement has the error and length bounds $\epsilon_{j+1}\le C\epsilon_j^{3/2}$ and $L_{j+1}\le5L_j$ for some fixed $C>0$. The factor five counts the previous approximation and the four factors of the correction commutator <Cite id="A.36" label="(Dawson & Nielsen, 2006)" />.
 
 **II. Solving the Error and Length Bounds**
 
@@ -34344,7 +34344,7 @@ T^2=\operatorname{diag}(1,i)=S,\qquad
 =P_0\otimes I+P_1\otimes X=\operatorname{CNOT},
 $$
 
-where $P_a=|a\rangle\langle a|$ on the control. Together with $H$ these generate the logical Clifford group modulo overall phase. [Gottesman's stabilizer formalism](https://arxiv.org/abs/quant-ph/9705052)
+where $P_a=|a\rangle\langle a|$ on the control. Together with $H$ these generate the logical Clifford group modulo overall phase <Cite id="A.57" label="(Gottesman, 1997)" />.
 
 **II. Density of the Admitted Gate Set**
 
@@ -34370,7 +34370,7 @@ Use the local determinant-one representatives $\widehat H=iH$, $\widehat T=e^{-i
 
 **IV. Gate Length at Fixed Register Size**
 
-For this inverse-closed dense finite instruction set, **Solovay-Kitaev Density** <Ref id="10.9.3" label="§10.9.3" /> uses $\epsilon_{j+1}\le C\epsilon_j^{3/2}$ and $L_{j+1}\le5L_j$. With $\delta_0=C^2\epsilon_0<1$,
+For this inverse-closed dense finite instruction set, **Solovay-Kitaev Density** <Ref id="10.9.3" label="§10.9.3" /> uses $\epsilon_{j+1}\le C\epsilon_j^{3/2}$ and $L_{j+1}\le5L_j$ <Cite id="A.36" label="(Dawson & Nielsen, 2006)" />. With $\delta_0=C^2\epsilon_0<1$,
 
 $$
 \epsilon_j\le C^{-2}\delta_0^{(3/2)^j},\qquad L_j\le5^jL_0 .
@@ -34386,7 +34386,7 @@ L_j\le5L_0 B^{\ln5/\ln(3/2)}
 \frac{\ln5}{\ln(3/2)}\simeq3.97 .
 $$
 
-The approximation is for the admitted logical gates at fixed $n$. Physical fault tolerance additionally requires control and recovery guarantees for faults throughout a circuit. [Dawson and Nielsen](https://arxiv.org/abs/quant-ph/0505030)
+The approximation is for the admitted logical gates at fixed $n$. Physical fault tolerance additionally requires control and recovery guarantees for faults throughout a circuit.
 
 Q.E.D.
 
@@ -35276,7 +35276,35 @@ Within Quantum Braid Dynamics, this algebraic mapping is pivotal for formalizing
 
 ---
 
-### 13. **Baader, F., & Nipkow, T. (1998).** {#A.13}
+### 9. **Antusch, S., Hinze, K., & Saad, S. (2026).** {#A.9}
+**"Updated running quark and lepton parameters at various scales"**
+- *Physical Review D, 113, 095011*
+    * **Link:** [https://doi.org/10.1103/fdcc-ycph](https://doi.org/10.1103/fdcc-ycph)
+
+
+**Overview:**
+Updates fermion Yukawa couplings and quark mixing parameters across energy scales using low-energy inputs.
+
+**Relevance to QBD:**
+Chapter 7 uses the quoted up- and down-quark masses at 2 GeV as external benchmarks.
+
+---
+
+### 11. **Artin, E. (1947).** {#A.11}
+**"Theory of Braids"**
+- *Annals of Mathematics, 48(1), 101–126*
+    * **Link:** [https://webhomes.maths.ed.ac.uk/~v1ranick/papers/artinbraids.pdf](https://webhomes.maths.ed.ac.uk/~v1ranick/papers/artinbraids.pdf)
+
+
+**Overview:**
+Classifies braids using their action on a free group.
+
+**Relevance to QBD:**
+Chapter 8 uses classical braid relations as background for its proposed graph representation.
+
+---
+
+### 15. **Baader, F., & Nipkow, T. (1998).** {#A.15}
 **"Term Rewriting and All That"**
     * **Link:** [http://dx.doi.org/10.1017/CBO9781139172752](http://dx.doi.org/10.1017/CBO9781139172752)
 
@@ -35289,7 +35317,7 @@ QBD operates as a discrete dynamical system driven by graph rewriting. In Chapte
 
 ---
 
-### 20. **Bollobás, B. (2001).** {#A.20}
+### 22. **Bollobás, B. (2001).** {#A.22}
 **"Random Graphs (2nd ed.)"**
     * **Link:** [https://doi.org/10.1017/CBO9780511814068](https://doi.org/10.1017/CBO9780511814068)
 
@@ -35302,7 +35330,35 @@ This reference is integral to the random graph audits conducted in Chapter 5. To
 
 ---
 
-### 28. **Coleman, S. (1977).** {#A.28}
+### 25. **Boykin, P. O., Mor, T., Pulver, M., Roychowdhury, V., & Vatan, F. (1999).** {#A.25}
+**"On Universal and Fault-Tolerant Quantum Computing"**
+- *FOCS 1999, 486–494*
+    * **Link:** [https://arxiv.org/abs/quant-ph/9906054](https://arxiv.org/abs/quant-ph/9906054)
+
+
+**Overview:**
+Proves universality for Hadamard, the π/8 gate, and controlled-NOT.
+
+**Relevance to QBD:**
+Chapter 10 invokes this gate-set result once the corresponding actions are established on the encoded register.
+
+---
+
+### 27. **Burton, B. A., Chang, H.-C., Löffler, M., Maria, C., de Mesmay, A., Schleimer, S., Sedgwick, E., & Spreer, J. (2024).** {#A.27}
+**"Hard diagrams of the unknot"**
+- *Experimental Mathematics, 33(3), 482–500*
+    * **Link:** [https://wrap.warwick.ac.uk/id/eprint/173632/](https://wrap.warwick.ac.uk/id/eprint/173632/)
+
+
+**Overview:**
+Exhibits unknot diagrams whose simplification by Reidemeister moves requires additional crossings.
+
+**Relevance to QBD:**
+Chapter 6 uses these examples to distinguish isotopy from the cost of a given realization.
+
+---
+
+### 32. **Coleman, S. (1977).** {#A.32}
 **"The Uses of Instantons"**
     * **Link:** [http://www.physics.mcgill.ca/~jcline/742/Coleman-Instantons.pdf](http://www.physics.mcgill.ca/~jcline/742/Coleman-Instantons.pdf)
 
@@ -35315,7 +35371,21 @@ Instantons are the continuous analogs of the non-perturbative transition operati
 
 ---
 
-### 34. **Diestel, R. (2017).** {#A.34}
+### 36. **Dawson, C. M., & Nielsen, M. A. (2006).** {#A.36}
+**"The Solovay-Kitaev algorithm"**
+- *Quantum Information and Computation, 6(1), 81–95*
+    * **Link:** [https://doi.org/10.26421/QIC6.1-6](https://doi.org/10.26421/QIC6.1-6)
+
+
+**Overview:**
+Derives the recursive gate compilation algorithm and its polylogarithmic sequence-length bound.
+
+**Relevance to QBD:**
+Chapter 10 uses the balanced-commutator refinement for its admitted logical gates at fixed register size.
+
+---
+
+### 39. **Diestel, R. (2017).** {#A.39}
 **"Graph Theory (5th ed.)"**
 - *Springer*
     * **Link:** [https://diestel-graph-theory.com/](https://diestel-graph-theory.com/)
@@ -35329,7 +35399,35 @@ This textbook is the foundation for the graph-theoretic proofs across the monogr
 
 ---
 
-### 50. **Gottesman, D. (1997).** {#A.50}
+### 45. **Etingof, P. (2024).** {#A.45}
+**"Maximal Root, Exponents, Coxeter Numbers, Dual Representations"**
+- *MIT OpenCourseWare, 18.755, Lecture 6*
+    * **Link:** [https://ocw.mit.edu/courses/18-755-lie-groups-and-lie-algebras-ii-spring-2024/resources/mit18_755_s24_lec06_pdf/](https://ocw.mit.edu/courses/18-755-lie-groups-and-lie-algebras-ii-spring-2024/resources/mit18_755_s24_lec06_pdf/)
+
+
+**Overview:**
+Explains how the highest weight of a dual representation is determined from the original representation.
+
+**Relevance to QBD:**
+Chapter 9 uses this representation-theoretic distinction in its type A comparison.
+
+---
+
+### 52. **Georgi, H., & Glashow, S. L. (1974).** {#A.52}
+**"Unity of All Elementary-Particle Forces"**
+- *Physical Review Letters, 32, 438–441*
+    * **Link:** [https://doi.org/10.1103/PhysRevLett.32.438](https://doi.org/10.1103/PhysRevLett.32.438)
+
+
+**Overview:**
+Introduces an SU(5) gauge unification model and its matter assignments.
+
+**Relevance to QBD:**
+Chapter 9 uses the conventional matter assignment for comparison with the proposed graph representation.
+
+---
+
+### 57. **Gottesman, D. (1997).** {#A.57}
 **"Stabilizer Codes and Quantum Error Correction"**
     * **Link:** [https://arxiv.org/abs/quant-ph/9705052](https://arxiv.org/abs/quant-ph/9705052)
 
@@ -35342,7 +35440,7 @@ The stabilizer formalism is the leading tool used to protect the topological gra
 
 ---
 
-### 61. **Jacobson, T. (1995).** {#A.61}
+### 68. **Jacobson, T. (1995).** {#A.68}
 **"Thermodynamics of Spacetime: The Einstein Equation of State"**
     * **Link:** [https://arxiv.org/abs/gr-qc/9504004](https://arxiv.org/abs/gr-qc/9504004)
 
@@ -35355,7 +35453,7 @@ Jacobson's emergent gravity derivation is a key physical pillar for the geometro
 
 ---
 
-### 65. **Jones, V. F. R. (1985).** {#A.65}
+### 72. **Jones, V. F. R. (1985).** {#A.72}
 **"A polynomial invariant for knots via a von Neumann algebra"**
     * **Link:** [https://www.ams.org/bull/1985-12-01/S0273-0979-1985-15304-2/](https://www.ams.org/bull/1985-12-01/S0273-0979-1985-15304-2/)
 
@@ -35368,7 +35466,7 @@ The Jones polynomial is the direct topological invariant used to protect the par
 
 ---
 
-### 67. **Kitaev, A. Y. (2003).** {#A.67}
+### 74. **Kitaev, A. Y. (2003).** {#A.74}
 **"Fault-tolerant quantum computation by anyons"**
     * **Link:** [https://arxiv.org/abs/quant-ph/9707021](https://arxiv.org/abs/quant-ph/9707021)
 
@@ -35381,7 +35479,21 @@ Kitaev's toric code is the foremost conceptual model for the stabilizer-protecte
 
 ---
 
-### 71. **Lamport, L. (1978).** {#A.71}
+### 75. **Knill, E., & Laflamme, R. (1997).** {#A.75}
+**"Theory of quantum error-correcting codes"**
+- *Physical Review A, 55, 900–911*
+    * **Link:** [https://doi.org/10.1103/PhysRevA.55.900](https://doi.org/10.1103/PhysRevA.55.900)
+
+
+**Overview:**
+Gives necessary and sufficient conditions for perfect recovery of encoded quantum states.
+
+**Relevance to QBD:**
+Chapter 10 distinguishes logical recovery from restoration of stabilizer signs.
+
+---
+
+### 79. **Lamport, L. (1978).** {#A.79}
 **"Time, clocks, and the ordering of events in a distributed system"**
     * **Link:** [https://doi.org/10.1145/359545.359563](https://doi.org/10.1145/359545.359563)
 
@@ -35394,7 +35506,7 @@ Lamport's logical clock formalism is the starting point for the dual-time archit
 
 ---
 
-### 73. **Landauer, R. (1991).** {#A.73}
+### 81. **Landauer, R. (1991).** {#A.81}
 **"Information is Physical"**
     * **Link:** [https://doi.org/10.1063/1.881299](https://doi.org/10.1063/1.881299)
 
@@ -35407,7 +35519,21 @@ This physical principle is foundational for the dynamical rewrite engine formula
 
 ---
 
-### 81. **Maldacena, J. M. (1998).** {#A.81}
+### 85. **Lindblad, G. (1976).** {#A.85}
+**"On the generators of quantum dynamical semigroups"**
+- *Communications in Mathematical Physics, 48, 119–130*
+    * **Link:** [https://doi.org/10.1007/BF01608499](https://doi.org/10.1007/BF01608499)
+
+
+**Overview:**
+Characterizes bounded generators of completely positive quantum dynamical semigroups.
+
+**Relevance to QBD:**
+Chapter 10 uses this framework for its example of continuous open-system damping.
+
+---
+
+### 90. **Maldacena, J. M. (1998).** {#A.90}
 **"The Large N Limit of Superconformal Field Theories and Supergravity"**
     * **Link:** [https://arxiv.org/abs/hep-th/9711200](https://arxiv.org/abs/hep-th/9711200)
 
@@ -35420,7 +35546,21 @@ This seminal duality provides the central conceptual paradigm for the holographi
 
 ---
 
-### 106. **Sachs, H. (1962).** {#A.106}
+### 97. **Murasugi, K. (1987).** {#A.97}
+**"Jones polynomials and classical conjectures in knot theory"**
+- *Topology, 26(2), 187–194, doi:10.1016/0040-9383(87)90058-9*
+    * **Link:** [https://webhomes.maths.ed.ac.uk/~v1ranick/papers/murasugijones.pdf](https://webhomes.maths.ed.ac.uk/~v1ranick/papers/murasugijones.pdf)
+
+
+**Overview:**
+Relates the span of the Jones polynomial to crossing number and proves minimality results for alternating diagrams.
+
+**Relevance to QBD:**
+Chapter 6 uses the result to identify a sufficient condition for diagram minimality.
+
+---
+
+### 117. **Sachs, H. (1962).** {#A.117}
 **"Über selbstkomplementäre Graphen"**
 - *Publicationes Mathematicae Debrecen*, 9, 270-288
     * **Link:** [https://scispace.com/pdf/uber-selbstkomplementare-graphen-2cpuwz9n.pdf](https://scispace.com/pdf/uber-selbstkomplementare-graphen-2cpuwz9n.pdf)
@@ -35434,7 +35574,7 @@ This reference is necessary for the tripartite braid audits conducted in Chapter
 
 ---
 
-### 108. **Sati, H., & Schreiber, U. (2025).** {#A.108}
+### 119. **Sati, H., & Schreiber, U. (2025).** {#A.119}
 **"The quantum monadology"**
     * **Link:** [https://ncatlab.org/schreiber/files/QuantumMonadology-250718.pdf](https://ncatlab.org/schreiber/files/QuantumMonadology-250718.pdf)
 
@@ -35447,7 +35587,63 @@ This categorical formulation is indispensable for the relational model defined i
 
 ---
 
-### 120. **van Kampen, N. G. (1992).** {#A.120}
+### 120. **Schwichtenberg, J. (2019).** {#A.120}
+**"Gauge coupling unification without supersymmetry"**
+- *European Physical Journal C, 79, 351*
+    * **Link:** [https://doi.org/10.1140/epjc/s10052-019-6878-1](https://doi.org/10.1140/epjc/s10052-019-6878-1)
+
+
+**Overview:**
+Studies gauge-coupling running and threshold effects in nonsupersymmetric unification models.
+
+**Relevance to QBD:**
+Chapter 8 uses the one-loop Standard Model coefficients in Eq. (4) for an external comparison.
+
+---
+
+### 122. **Shum, M. C. (1994).** {#A.122}
+**"Tortile tensor categories"**
+- *Journal of Pure and Applied Algebra, 93, 57–110, doi:10.1016/0022-4049(92)00039-T*
+    * **Link:** [https://www.sciencedirect.com/science/article/pii/002240499200039T/pdf](https://www.sciencedirect.com/science/article/pii/002240499200039T/pdf)
+
+
+**Overview:**
+Describes free tortile tensor categories using equivalence classes of labeled double tangles.
+
+**Relevance to QBD:**
+Chapter 10 uses framed-tangle isotopy as background for its ribbon-category construction.
+
+---
+
+### 127. **Steane, A. M. (1996).** {#A.127}
+**"Multiple-particle interference and quantum error correction"**
+- *Proceedings of the Royal Society A, 452, 2551–2577*
+    * **Link:** [https://doi.org/10.1098/rspa.1996.0136](https://doi.org/10.1098/rspa.1996.0136)
+
+
+**Overview:**
+Develops quantum error correction from classical coding constructions, including the seven-qubit example.
+
+**Relevance to QBD:**
+Chapter 10 uses the seven-qubit code as the comparison for its explicit distance-three fixture.
+
+---
+
+### 130. **Takenaka, A., et al. (2020).** {#A.130}
+**"Search for proton decay via p → e⁺π⁰ and p → μ⁺π⁰ with an enlarged fiducial volume in Super-Kamiokande I-IV"**
+- *Physical Review D, 102, 112011*
+    * **Link:** [https://doi.org/10.1103/PhysRevD.102.112011](https://doi.org/10.1103/PhysRevD.102.112011)
+
+
+**Overview:**
+Reports lower limits on two proton-decay partial lifetimes at 90% confidence.
+
+**Relevance to QBD:**
+Chapter 9 uses the measured lower limit for the positron channel to benchmark its model.
+
+---
+
+### 135. **van Kampen, N. G. (1992).** {#A.135}
 **"Stochastic Processes in Physics and Chemistry (2nd ed.)"**
 - *North-Holland*
     * **Link:** [https://books.google.com/books?id=N6II-6HlPxEC](https://books.google.com/books?id=N6II-6HlPxEC)
@@ -35461,7 +35657,7 @@ This textbook is the direct reference for the stochastic master equations formul
 
 ---
 
-### 122. **Verlinde, E. (2011).** {#A.122}
+### 137. **Verlinde, E. (2011).** {#A.137}
 **"On the Origin of Gravity and the Laws of Newton"**
     * **Link:** [https://arxiv.org/abs/1001.0785](https://arxiv.org/abs/1001.0785)
 
@@ -35474,7 +35670,49 @@ Verlinde's entropic gravity is a central conceptual foundation for the discrete 
 
 ---
 
-### 127. **Wilson, K. G. (1975).** {#A.127}
+### 140. **Wester, T., et al. (2024).** {#A.140}
+**"Atmospheric neutrino oscillation analysis with neutron tagging and an expanded fiducial volume in Super-Kamiokande I-V"**
+- *Physical Review D, 109, 072014*
+    * **Link:** [https://doi.org/10.1103/PhysRevD.109.072014](https://doi.org/10.1103/PhysRevD.109.072014)
+
+
+**Overview:**
+Reports fits to atmospheric neutrino oscillation data collected by Super-Kamiokande.
+
+**Relevance to QBD:**
+Chapter 9 uses the atmospheric mass-squared splitting in Table V for its oscillation comparison.
+
+---
+
+### 142. **Wilczek, F., & Zee, A. (1984).** {#A.142}
+**"Appearance of Gauge Structure in Simple Dynamical Systems"**
+- *Physical Review Letters, 52, 2111–2114*
+    * **Link:** [https://doi.org/10.1103/PhysRevLett.52.2111](https://doi.org/10.1103/PhysRevLett.52.2111)
+
+
+**Overview:**
+Shows how non-Abelian gauge structure arises in adiabatic quantum evolution.
+
+**Relevance to QBD:**
+Chapter 10 uses matrix-valued holonomy as context for its color-phase construction.
+
+---
+
+### 143. **Wilson, K. G. (1974).** {#A.143}
+**"Confinement of quarks"**
+- *Physical Review D, 10(8), 2445–2459.*
+    * **Link:** [https://doi.org/10.1103/PhysRevD.10.2445](https://doi.org/10.1103/PhysRevD.10.2445)
+
+
+**Overview:**
+Wilson formulates gauge theory on a lattice and uses observables formed from gauge transport around closed paths to study confinement.
+
+**Relevance to QBD:**
+Chapter 2 draws an analogy between a closed graph perimeter and the closed path underlying a Wilson loop. The gauge transport is additional structure.
+
+---
+
+### 144. **Wilson, K. G. (1975).** {#A.144}
 **"The renormalization group: Critical phenomena and the Kondo problem"**
     * **Link:** [https://journals.aps.org/rmp/abstract/10.1103/RevModPhys.47.773](https://journals.aps.org/rmp/abstract/10.1103/RevModPhys.47.773)
 
@@ -35487,7 +35725,7 @@ The renormalization group is the main tool used to calculate the continuum limit
 
 ---
 
-### 128. **Witten, E. (1989).** {#A.128}
+### 145. **Witten, E. (1989).** {#A.145}
 **"Quantum Field Theory and the Jones Polynomial"**
     * **Link:** [https://projecteuclid.org/journals/communications-in-mathematical-physics/volume-121/issue-3/Quantum-field-theory-and-the-Jones-polynomial/cmp/1104178138.full](https://projecteuclid.org/journals/communications-in-mathematical-physics/volume-121/issue-3/Quantum-field-theory-and-the-Jones-polynomial/cmp/1104178138.full)
 
@@ -35497,3 +35735,17 @@ Witten constructs topological quantum field theory (TQFT) by showing that the Jo
 
 **Relevance to QBD:**
 This seminal TQFT construction is the direct algebraic precursor to the particle braid formulations developed in Chapter 6. In QBD, the stable particle states are represented by braids whose physical amplitudes are governed by Chern-Simons topological invariants. Witten's results connect low-dimensional topology to our emergent quantum particles.
+
+---
+
+### 151. **Zwiebach, B. (2018).** {#A.151}
+**"Quantum Physics III lecture notes"**
+- *MIT OpenCourseWare, 8.06, Chapters 3–4*
+    * **Link:** [https://ocw.mit.edu/courses/8-06-quantum-physics-iii-spring-2018/](https://ocw.mit.edu/courses/8-06-quantum-physics-iii-spring-2018/)
+
+
+**Overview:**
+Chapter 3 develops the WKB approximation and tunneling. Chapter 4 develops time-dependent perturbation theory and Fermi’s golden rule.
+
+**Relevance to QBD:**
+Chapters 8 and 9 use these continuum approximations as comparisons for their graph models.

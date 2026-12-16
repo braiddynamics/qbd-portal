@@ -1,0 +1,10 @@
+QBDMathlib.Ch17.L17_3_5_GroupRows
+QBDMathlib.Ch17.basis_group_mass.{u_1, u_2} {G : Type u_1} {B : Type u_2} [Fintype G] [DecidableEq G] [DecidableEq B]
+  (g : G → B) (i : G) (b : B) : groupMass g (Matrix.single i i 1) b = if g i = b then 1 else 0
+'QBDMathlib.Ch17.basis_group_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.basis_is_density.{u_1} {G : Type u_1} [Fintype G] [DecidableEq G] (i : G) :
+  IsDensity (Matrix.single i i 1)
+'QBDMathlib.Ch17.basis_is_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.agreement_rows.{u_1, u_2} {G : Type u_1} {B : Type u_2} [Fintype G] [DecidableEq G] [DecidableEq B]
+  {P : Table G G} {g : G → B} (h : GroupAgreement P g) : EqualGroupRows P g
+'QBDMathlib.Ch17.agreement_rows' depends on axioms: [propext, Classical.choice, Quot.sound]

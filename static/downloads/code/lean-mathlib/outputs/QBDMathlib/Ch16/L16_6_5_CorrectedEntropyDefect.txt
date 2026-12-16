@@ -1,0 +1,3 @@
+@corrected_entropy_defect : ∀ {d : ℕ} {X : Type u_1} {C : Type u_2} [inst : MeasurableSpace X] {P : Data d X C}
+  (q : Comparison P) {b : Ball d C}, Test P b → P.h b - P.entropy b = B P (E P) b / k P
+'QBDMathlib.Ch16.Sourced.corrected_entropy_defect' depends on axioms: [propext, Classical.choice, Quot.sound]

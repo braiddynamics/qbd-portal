@@ -1,0 +1,12 @@
+@amplitude_sq : ∀ {S : Type u_1} {A : Type u_2} {B : Type u_3} [inst : Fintype A] [inst_1 : Fintype B] (c : Code S A B)
+  (s : S) (k : D c s), star (amp c s k) * amp c s k = ↑(c.μ s k)
+'QBDMathlib.Ch16.Cut.amplitude_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@contract : ∀ {A : Type u_1} [inst : Fintype A] {I : Type u_2} {J : Type u_3} {K : Type u_4} {M : Type u_5}
+  [inst_1 : Fintype I] [inst_2 : Fintype J] (U : Matrix A K ℂ) (V : Matrix A M ℂ) (i : I → K) (j : J → M) (u : I → ℂ)
+  (v : J → ℂ),
+  ∑ a, star (∑ k, u k * U a (i k)) * ∑ l, v l * V a (j l) =
+    ∑ k, ∑ l, star (u k) * v l * (U.conjTranspose * V) (i k) (j l)
+'QBDMathlib.Ch16.Cut.contract' depends on axioms: [propext, Classical.choice, Quot.sound]
+@encoder_isometry : ∀ {S : Type u_1} {A : Type u_2} {B : Type u_3} [inst : DecidableEq S] [inst_1 : Fintype A]
+  [inst_2 : Fintype B] (c : Code S A B), (encoder c).conjTranspose * encoder c = 1
+'QBDMathlib.Ch16.Cut.encoder_isometry' depends on axioms: [propext, Classical.choice, Quot.sound]

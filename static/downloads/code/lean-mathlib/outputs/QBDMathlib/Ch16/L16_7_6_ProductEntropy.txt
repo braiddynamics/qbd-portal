@@ -1,0 +1,8 @@
+log_product : ∀ (x y : ℝ), x * y * Real.log (x * y) = y * (x * Real.log x) + x * (y * Real.log y)
+'QBDMathlib.Ch16.Cut.log_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+@product_entropy : ∀ {A : Type u_1} {B : Type u_2} [inst : Fintype A] [inst_1 : Fintype B] (p : A → ℝ) (q : B → ℝ),
+  ∑ i, p i = 1 →
+    ∑ j, q j = 1 →
+      (QBDMathlib.Ch16.shannonEntropy fun x => p x.1 * q x.2) =
+        QBDMathlib.Ch16.shannonEntropy p + QBDMathlib.Ch16.shannonEntropy q
+'QBDMathlib.Ch16.Cut.product_entropy' depends on axioms: [propext, Classical.choice, Quot.sound]

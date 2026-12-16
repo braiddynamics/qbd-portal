@@ -1,0 +1,40 @@
+lake --no-cache env lean ../../research/holographic-dynamics/04-evidence/stage-1/17.8/Audit.lean
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+QBDMathlib.Ch17.Decoded.aut_pos {H : Type} [Fintype H] [DecidableEq H] (U : ↥(unitary (Op H))) {X : Op H}
+  (x : Matrix.PosSemidef X) : Matrix.PosSemidef (((Unitary.conjStarAlgAut ℂ (Op H)) U) X)
+'QBDMathlib.Ch17.Decoded.aut_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Decoded.tn_upper {H : Type} [Fintype H] [DecidableEq H] {X Y : Op H} (x : Matrix.PosSemidef X)
+  (y : Matrix.PosSemidef Y) : tn (X - Y) ≤ tr X + tr Y
+'QBDMathlib.Ch17.Decoded.tn_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Decoded.split_norm {H : Type} [Fintype H] [DecidableEq H] {X : Op H} (h : Matrix.IsHermitian X) :
+  ∃ B C, Matrix.PosSemidef B ∧ Matrix.PosSemidef C ∧ X = B - C ∧ tn X = tr B + tr C
+'QBDMathlib.Ch17.Decoded.split_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Decoded.triangle {H : Type} [Fintype H] [DecidableEq H] {X Y : Op H} (x : Matrix.IsHermitian X)
+  (y : Matrix.IsHermitian Y) : tn (X + Y) ≤ tn X + tn Y
+'QBDMathlib.Ch17.Decoded.triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Decoded.contract {H K : Type} [Fintype H] [Fintype K] [DecidableEq H] [DecidableEq K]
+  {D : Op H →ₗ[ℂ] Op K} (d : PTP D) {X : Op H} (x : Matrix.IsHermitian X) : tn (D X) ≤ tn X
+'QBDMathlib.Ch17.Decoded.contract' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Decoded.discard (F H : Type) [Fintype F] : Op (F × H) →ₗ[ℂ] Op H
+'QBDMathlib.Ch17.Decoded.discard' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Decoded.discard_ptp {H : Type} [Fintype H] (F : Type) [Fintype F] :
+  PTP (QBDMathlib.Ch17.Decoded.discard F H)
+'QBDMathlib.Ch17.Decoded.discard_ptp' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Decoded.extend_projection {H : Type} [Fintype H] (F : Type) [Fintype F] [DecidableEq F] {P : Op H}
+  (p : Projection P) : Projection (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) 1 P)
+'QBDMathlib.Ch17.Decoded.extend_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Decoded.discard_cut {H : Type} [Fintype H] {F : Type} [Fintype F] [DecidableEq F] (P : Op H)
+  (X : Op (F × H)) :
+  (QBDMathlib.Ch17.Decoded.discard F H) (cut (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) 1 P) X) =
+    cut P ((QBDMathlib.Ch17.Decoded.discard F H) X)
+'QBDMathlib.Ch17.Decoded.discard_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Decoded.discardDecode {H K : Type} [Fintype H] [Fintype K] [DecidableEq H] [DecidableEq K] {F : Type}
+  [Fintype F] [DecidableEq F] {D : Op H →ₗ[ℂ] Op K} (d : PTP D) {P : Op H} (p : Projection P) {Z : Op (F × H)}
+  (z : Matrix.PosSemidef Z) :
+  tn (D ((QBDMathlib.Ch17.Decoded.discard F H) Z) - D (cut P ((QBDMathlib.Ch17.Decoded.discard F H) Z))) ≤
+    tn (Z - cut (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) 1 P) Z)
+'QBDMathlib.Ch17.Decoded.discardDecode' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Decoded.generalProjection {H K : Type} [Fintype H] [Fintype K] [DecidableEq H] [DecidableEq K]
+  {D : Op H →ₗ[ℂ] Op K} (d : PTP D) {X P : Op H} (p : Projection P) (x : State X) :
+  tn (D X - D (cut P X)) ≤ gentle (leak P X)
+'QBDMathlib.Ch17.Decoded.generalProjection' depends on axioms: [propext, Classical.choice, Quot.sound]

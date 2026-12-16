@@ -4366,9 +4366,9 @@ $$
 \le K^2\sum_{n\ge0}(2n+1)(24/25)^{\lfloor n/2\rfloor}<\infty .
 $$
 
-Products are in word order. The return $a\to a$ contributes $M_a$ to the support with probability $1/5$. For $b$ with the other shear direction, $a\to b\to a$ contributes $M_bM_a$ with probability $1/25$. In the generated group $(M_bM_a)M_a^{-1}=M_b$. For $U^{\pm1}$ the affine coordinate $x/y$ on $y\ne0$ changes by $\pm 1$, and for $V^{\pm1}$ the coordinate $y/x$ on $x\ne0$ changes by $\mp1$. In particular, a nonempty finite invariant set would have to consist of points on both fixed lines, which are distinct. Also $\|U^n(0,1)^{\mathsf T}\|=\sqrt{1+n^2}$, so the generated group is noncompact. The logarithmic moment estimate above gives the integrability required by Furstenberg's determinant-one positivity criterion <Cite id="A.44" label="(Furstenberg, 1963)" />.
+Products are in word order. The return $a\to a$ contributes $M_a$ to the support with probability $1/5$. For $b$ with the other shear direction, $a\to b\to a$ contributes $M_bM_a$ with probability $1/25$. In the generated group $(M_bM_a)M_a^{-1}=M_b$. For $U^{\pm1}$ the affine coordinate $x/y$ on $y\ne0$ changes by $\pm 1$, and for $V^{\pm1}$ the coordinate $y/x$ on $x\ne0$ changes by $\mp1$. In particular, a nonempty finite invariant set would have to consist of points on both fixed lines, which are distinct. Also $\|U^n(0,1)^{\mathsf T}\|=\sqrt{1+n^2}$, so the generated group is noncompact. The logarithmic moment estimate above gives the integrability required by Furstenberg's determinant-one positivity criterion <Cite id="A.50" label="(Furstenberg, 1963)" />.
 
-Let $\Lambda$ denote the excursion norm exponent. The spectral-radius strong law applies to the i.i.d. invertible matrices with finite $\mathbb E(\log\max\{\|Y_1\|,\|Y_1^{-1}\|\})^2$ established above <Cite id="A.9" label="(Aoun & Sert, 2021)" />. In word order this is the right product. In the left-product formulation the transposed walk has product $Y_j^{\mathsf T}\cdots Y_1^{\mathsf T}=(Y_1\cdots Y_j)^{\mathsf T}$, which has the same spectral radius and Euclidean operator norm. Thus both $\log\rho(M_{\tau_j})/j$ and $\log\|M_{\tau_j}\|/j$ converge almost surely to $\Lambda$. The length law gives $\tau_j/j\to\mathbb E T_1\in[1,\infty)$, so dividing the former two limits by the length limit gives $\lambda_1=\Lambda/\mathbb E T_1>0$. For the norm between returns, multiplication by the unfinished block changes $\log\|M\|$ by at most $K T_{j+1}$, bounding both directions with the block and its inverse. The same tail bound at each return gives a geometrically summable series for each $\varepsilon>0$:
+Let $\Lambda$ denote the excursion norm exponent. The spectral-radius strong law applies to the i.i.d. invertible matrices with finite $\mathbb E(\log\max\{\|Y_1\|,\|Y_1^{-1}\|\})^2$ established above <Cite id="A.10" label="(Aoun & Sert, 2021)" />. In word order this is the right product. In the left-product formulation the transposed walk has product $Y_j^{\mathsf T}\cdots Y_1^{\mathsf T}=(Y_1\cdots Y_j)^{\mathsf T}$, which has the same spectral radius and Euclidean operator norm. Thus both $\log\rho(M_{\tau_j})/j$ and $\log\|M_{\tau_j}\|/j$ converge almost surely to $\Lambda$. The length law gives $\tau_j/j\to\mathbb E T_1\in[1,\infty)$, so dividing the former two limits by the length limit gives $\lambda_1=\Lambda/\mathbb E T_1>0$. For the norm between returns, multiplication by the unfinished block changes $\log\|M\|$ by at most $K T_{j+1}$, bounding both directions with the block and its inverse. The same tail bound at each return gives a geometrically summable series for each $\varepsilon>0$:
 
 $$
 \sum_{j\ge1}\mathbb P(T_{j+1}>\varepsilon j)
@@ -6054,7 +6054,7 @@ The causal network stands revealed as a dual-layered stage in which smooth bulk 
 \newpage
 # References
 
-### 9. **Aoun, R., & Sert, Ç. (2021).** {#A.9}
+### 10. **Aoun, R., & Sert, Ç. (2021).** {#A.10}
 **"Law of large numbers for the spectral radius of random matrix products"**
 - *arXiv:1908.07469, version 3.*
     * **Link:** [https://arxiv.org/abs/1908.07469](https://arxiv.org/abs/1908.07469)
@@ -6068,7 +6068,7 @@ The strong law applies to the independent excursions in the reduced-word compari
 
 ---
 
-### 44. **Furstenberg, H. (1963).** {#A.44}
+### 50. **Furstenberg, H. (1963).** {#A.50}
 **"Noncommuting random products"**
 - *Transactions of the American Mathematical Society, 108, 377–428.*
     * **Link:** [https://doi.org/10.1090/S0002-9947-1963-0171311-4](https://doi.org/10.1090/S0002-9947-1963-0171311-4)

@@ -1,0 +1,9 @@
+lake --no-cache env lean ../../research/holographic-dynamics/04-evidence/stage-1/17.8/Audit.lean
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+QBDMathlib.Ch17.Decoded.imageProjection {H L : Type} [Fintype H] [Fintype L] [DecidableEq L] (V : Matrix H L ℂ)
+  (iso : V.conjTranspose * V = 1) : Projection (V * V.conjTranspose)
+'QBDMathlib.Ch17.Decoded.imageProjection' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Decoded.escape {H K : Type} [Fintype H] [Fintype K] [DecidableEq H] {D : Op H →ₗ[ℂ] Op K} (d : PTP D)
+  {P X : Op H} (p : Projection P) (x : State X) (slide : ∀ (Z : Op H), D (P * Z) = D (Z * P)) :
+  Matrix.PosSemidef (D X - D (cut P X)) ∧ tr (D X - D (cut P X)) = leak P X
+'QBDMathlib.Ch17.Decoded.escape' depends on axioms: [propext, Classical.choice, Quot.sound]

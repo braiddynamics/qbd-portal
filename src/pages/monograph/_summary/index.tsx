@@ -284,7 +284,7 @@ export default function MonographSummary() {
   return (
 <Layout
       title="QBD Summary Atlas: The Source Code of Cosmic Evolution"
-      description="Mapping a Fault-Tolerant, Self-Compiling Universe. This interactive atlas decomposes the 25-chapter mechanics of a background-independent cosmos. Discover a framework where local network rewrites act as universal quantum gates, the vacuum executes a self-repairing stabilizer code, and gravity emerges naturally as the entropic drag of information processing.">
+      description="Mapping a Fault-Tolerant, Self-Compiling Universe. This interactive atlas decomposes the 26-chapter mechanics of a background-independent cosmos. Discover a framework where local network rewrites act as universal quantum gates, the vacuum executes a self-repairing stabilizer code, and gravity emerges naturally as the entropic drag of information processing.">
       
       <Head>
         <meta name="robots" content="index, follow" />

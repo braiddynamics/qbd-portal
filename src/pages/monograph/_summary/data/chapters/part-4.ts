@@ -2,7 +2,7 @@ import { ChapterData } from '../../types';
 
 export const part4Chapters: ChapterData[] = [
   {
-    num: 18,
+    num: 19,
     part: "Part IV: Phenomenological Consequences (The Output)",
     title: "Big Kindling",
     taxonomy: "Inflation",
@@ -12,24 +12,28 @@ export const part4Chapters: ChapterData[] = [
     executiveEvaluation: "Early inflation is simulated as a rapid branching process of the pre-geometric causal set network, driven by comonadic write self-reinforcement.",
     breakdowns: [
       {
-        title: "18.1 Primordial Ignition",
+        title: "19.1 Primordial Ignition",
         content: "Models the ignition of inflation as an autocatalytic branching process of poset nodes driven by comonadic write feedback."
       },
       {
-        title: "18.2 Scaling Relation",
+        title: "19.2 Scaling Relation",
         content: "Derives the inflationary scaling relation, showing that early information growth satisfies holographic bounds."
       },
       {
-        title: "18.3 Autocatalytic Growth",
+        title: "19.3 Autocatalytic Growth",
         content: "Simulates the de Sitter phase, demonstrating that rapid parallel updates yield an emergent de Sitter metric."
       },
       {
-        title: "18.4 Primordial Fluctuations",
+        title: "19.4 Primordial Fluctuations",
         content: "Derives primordial stress fluctuations, matching CMB observations without needing quantum inflaton fields."
       },
       {
-        title: "18.5 Cosmic Equilibrium",
+        title: "19.5 Cosmic Equilibrium",
         content: "Analyzes the transition to cosmic equilibrium, showing how the inflationary phase decelerates as update rates stabilize."
+      },
+      {
+        title: "19.6 Formal Synthesis",
+        content: "Synthesizes primordial ignition, inflationary scaling, autocatalytic de Sitter growth, and stabilization into a flat 4D manifold."
       }
     ],
     specialists: [
@@ -47,7 +51,7 @@ export const part4Chapters: ChapterData[] = [
       }
     ],
     analogy: "Blowing bubbles in soapy water: a single tiny bubble rapidly divides and branches into a massive, interconnected cluster of bubbles, creating spatial volume almost instantly.",
-    link: "/monograph/output/inflation/18.1",
+    link: "/monograph/output/inflation/19.1",
     style: "C",
     image: {
       src: "/img/vacuum_stabilizer_code.png",
@@ -71,7 +75,7 @@ export const part4Chapters: ChapterData[] = [
     }
   },
   {
-    num: 19,
+    num: 20,
     part: "Part IV: Phenomenological Consequences (The Output)",
     title: "Hot Universe",
     taxonomy: "Nucleosynthesis",
@@ -81,23 +85,23 @@ export const part4Chapters: ChapterData[] = [
     executiveEvaluation: "Primordial matter abundance and baryogenesis are computed directly from the topological decay rewrites of heavy pre-geometric braid defects.",
     breakdowns: [
       {
-        title: "19.1 Reheating Phase",
+        title: "20.1 Reheating Phase",
         content: "Simulates the reheating phase, showing how pre-geometric kinetic energy is released as topological heat during deceleration."
       },
       {
-        title: "19.2 Baryogenesis",
+        title: "20.2 Baryogenesis",
         content: "Derives baryogenesis directly from the chirality bias of local braid swap transitions during geometerogenesis."
       },
       {
-        title: "19.3 Hadron Mass Splitting",
+        title: "20.3 Hadron Mass Splitting",
         content: "Calculates hadron mass splitting from the topological complexity differences of tripartite braid generations."
       },
       {
-        title: "19.4 Primordial Nucleosynthesis",
+        title: "20.4 Primordial Nucleosynthesis",
         content: "Derives primordial nucleosynthesis abundances, matching observational bounds strictly from topological decay ratios."
       },
       {
-        title: "19.5 Formal Synthesis",
+        title: "20.5 Formal Synthesis",
         content: "Synthesizes primordial matter abundance and nucleosynthesis into a unified closing ledger and table of symbols."
       }
     ],
@@ -116,7 +120,7 @@ export const part4Chapters: ChapterData[] = [
       }
     ],
     analogy: "Cooking soup: as the hot liquid cools, fat droplets naturally group together and form solid, distinct globules. The early universe cooling lets energy settle into stable particle braids.",
-    link: "/monograph/output/nucleosynthesis/19.1",
+    link: "/monograph/output/nucleosynthesis/20.1",
     style: "D",
     definitions: [
       {
@@ -134,7 +138,7 @@ export const part4Chapters: ChapterData[] = [
     }
   },
   {
-    num: 20,
+    num: 21,
     part: "Part IV: Phenomenological Consequences (The Output)",
     title: "Structured Universe",
     taxonomy: "Cosmic Web",
@@ -144,31 +148,31 @@ export const part4Chapters: ChapterData[] = [
     executiveEvaluation: "Cosmic filament structures and void regions emerge naturally as thermodynamic graph cluster networks of the pre-geometric event lattice.",
     breakdowns: [
       {
-        title: "20.1 Primordial Plasma",
+        title: "21.1 Primordial Plasma",
         content: "Models the primordial plasma, showing how high-temperature networks behave like a fluid of decoupled event clusters."
       },
       {
-        title: "20.2 Acoustic Oscillations and Angular Power Spectrum",
+        title: "21.2 Acoustic Oscillations and Angular Power Spectrum",
         content: "Simulates acoustic oscillations, proving that stress-erasure cycles generate density waves matching baryon acoustic oscillations."
       },
       {
-        title: "20.3 Dark Matter Scaffolding and Baryonic Catch-Up",
+        title: "21.3 Dark Matter Scaffolding and Baryonic Catch-Up",
         content: "Derives linear matter density growth and baryonic infall into cold dark matter potential wells."
       },
       {
-        title: "20.4 Non-Linear Collapse and The Cosmic Web",
+        title: "21.4 Non-Linear Collapse and The Cosmic Web",
         content: "Formulates anisotropic caustic collapse and sequential dimensional reduction of large-scale structures."
       },
       {
-        title: "20.5 Void Dynamics and Vacuum Relaxation",
+        title: "21.5 Void Dynamics and Vacuum Relaxation",
         content: "Analyzes cosmic void expansion, unpinned 3-cycle creation currents, and vacuum attractor relaxation."
       },
       {
-        title: "20.6 Matter Power Spectrum and Observational Tests",
+        title: "21.6 Matter Power Spectrum and Observational Tests",
         content: "Evolves the non-linear matter power spectrum, matching BAO standard ruler and Lyman-alpha forest constraints."
       },
       {
-        title: "20.7 Formal Synthesis",
+        title: "21.7 Formal Synthesis",
         content: "Synthesizes cosmological structure formation and cosmic web dynamics into a unified closing ledger and symbol table."
       }
     ],
@@ -187,7 +191,7 @@ export const part4Chapters: ChapterData[] = [
       }
     ],
     analogy: "Water droplets condensing on a windowpane. Random updates pull connections together into dense droplets (galaxies) while leaving dry, empty spaces (cosmic voids) in between.",
-    link: "/monograph/output/web/20.1",
+    link: "/monograph/output/web/21.1",
     style: "E",
     sandbox: "timeline",
     definitions: [
@@ -206,7 +210,7 @@ export const part4Chapters: ChapterData[] = [
     }
   },
   {
-    num: 21,
+    num: 22,
     part: "Part IV: Phenomenological Consequences (The Output)",
     title: "Dark Sector",
     taxonomy: "Relics",
@@ -216,20 +220,24 @@ export const part4Chapters: ChapterData[] = [
     executiveEvaluation: "Vacuum vacancy defects ('ash') left behind during geometerogenesis are shown to possess energy-momentum equivalents, modeling dark matter and energy.",
     breakdowns: [
       {
-        title: "21.1 Dark Matter",
+        title: "22.1 Dark Matter",
         content: "Identifies dark matter as stable, non-braided topological relics ('ash') left behind during geometerogenesis."
       },
       {
-        title: "21.2 Dark Energy",
+        title: "22.2 Dark Energy",
         content: "Models dark energy as a vacuum relic defect pressure, matching cosmological constant expansion rates."
       },
       {
-        title: "21.3 GZK Anomaly Resolution",
+        title: "22.3 GZK Anomaly Resolution",
         content: "Resolves the GZK anomaly, showing that discrete lattice constraints naturally modify high-energy dispersion relations."
       },
       {
-        title: "21.4 Cosmic Coincidence",
+        title: "22.4 Cosmic Coincidence",
         content: "Explains the cosmic coincidence problem, deriving dark sector energy densities from network age constraints."
+      },
+      {
+        title: "22.5 Formal Synthesis",
+        content: "Synthesizes homological stability of 4-strand dark relics, vacuum relic pressure, GZK dispersion, and cosmic coincidence."
       }
     ],
     specialists: [
@@ -247,7 +255,7 @@ export const part4Chapters: ChapterData[] = [
       }
     ],
     analogy: "Missing bricks in a brick wall. The empty spaces do not contain any braided matter, but they still alter the structural balance and weight distribution of the wall, creating gravitational pull.",
-    link: "/monograph/output/relics/21.1",
+    link: "/monograph/output/relics/22.1",
     style: "A",
     definitions: [
       {
@@ -265,7 +273,7 @@ export const part4Chapters: ChapterData[] = [
     }
   },
   {
-    num: 22,
+    num: 23,
     part: "Part IV: Phenomenological Consequences (The Output)",
     title: "Singularities & Condensates",
     taxonomy: "Extremes",
@@ -275,31 +283,31 @@ export const part4Chapters: ChapterData[] = [
     executiveEvaluation: "Gravitational singularities are resolved as maximum-density graph condensates, where topological quantization bounds prevent infinite compression.",
     breakdowns: [
       {
-        title: "22.1 Saturated Core States",
+        title: "23.1 Saturated Core States",
         content: "Proves that steric exponential damping of graph rewrite rates enforces a critical density fixed point, eliminating infinite-density gravitational singularities."
       },
       {
-        title: "22.2 Desynchronization Horizons",
+        title: "23.2 Desynchronization Horizons",
         content: "Derives the Bekenstein-Hawking area-entropy equivalence from boundary-crossing causal links and holographic plaquette cycle projection."
       },
       {
-        title: "22.3 Unitary Evaporation",
+        title: "23.3 Unitary Evaporation",
         content: "Demonstrates unitary black hole evaporation via discrete path-sum instantons and Ryu-Takayanagi island min-cut transition, recovering a pure state."
       },
       {
-        title: "22.4 Relativistic Degenerate Matter",
+        title: "23.4 Relativistic Degenerate Matter",
         content: "Calculates the relativistic TOV collapse threshold and discrete hydrostatic equilibrium from tripartite ribbon repulsion."
       },
       {
-        title: "22.5 Macroscopic Braid Condensates",
+        title: "23.5 Macroscopic Braid Condensates",
         content: "Formulates fault-tolerant zero-resistance transport in macroscopic braid condensates through comonadic error-filtering projections."
       },
       {
-        title: "22.6 Topological Meissner Effect",
+        title: "23.6 Topological Meissner Effect",
         content: "Derives London constitutive equations, exponential magnetic screening, and homological fluxoid quantization on discrete graph ribbons."
       },
       {
-        title: "22.7 Formal Synthesis",
+        title: "23.7 Formal Synthesis",
         content: "Synthesizes singularity resolution, unitary horizon evaporation, degenerate matter thresholds, and macroscopic superconductivity into a unified symbol ledger."
       }
     ],
@@ -318,7 +326,7 @@ export const part4Chapters: ChapterData[] = [
       }
     ],
     analogy: "A highway junction at rush hour. Rather than space collapsing into an infinite, impossible point of density, the connections reach a maximum limit where traffic stops, preventing infinities.",
-    link: "/monograph/output/extremes/22.1",
+    link: "/monograph/output/extremes/23.1",
     style: "B",
     definitions: [
       {

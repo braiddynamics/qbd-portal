@@ -1,0 +1,17 @@
+candidate : (n : ℕ) → Region → Bool → Removal n
+'QBDMathlib.Ch17.Marked.candidate' depends on axioms: [propext, Classical.choice, Quot.sound]
+feasible : ∀ (n : ℕ) (r : Region) (t : Bool), Separates r (candidate n r t)
+'QBDMathlib.Ch17.Marked.feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+price : ∀ (n : ℕ) (r : Region) (t : Bool), cost (candidate n r t) = k r + if t = true then 2 else n
+'QBDMathlib.Ch17.Marked.price' depends on axioms: [propext, Classical.choice, Quot.sound]
+minimum : ∀ (n : ℕ) (r : Region), IsLeast (cost '' {s | Separates r s}) (k r + min n 2)
+'QBDMathlib.Ch17.Marked.minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+enabled : Label → ℕ
+'QBDMathlib.Ch17.Marked.enabled' depends on axioms: [propext]
+enabled_minimum : ∀ (r : Region) (g : Label), IsLeast (cost '' {s | Separates r s}) (lanes r g)
+'QBDMathlib.Ch17.Marked.enabled_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+strict_switch : ∀ (r : Region) (g : Label),
+  cost (candidate (enabled g) r (closed g)) < cost (candidate (enabled g) r !closed g)
+'QBDMathlib.Ch17.Marked.strict_switch' depends on axioms: [propext, Classical.choice, Quot.sound]
+rival_tie : ∀ (r : Region), cost (candidate 2 r false) = cost (candidate 2 r true)
+'QBDMathlib.Ch17.Marked.rival_tie' depends on axioms: [propext, Classical.choice, Quot.sound]

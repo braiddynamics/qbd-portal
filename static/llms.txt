@@ -9,7 +9,7 @@
 ---
 
 ## 1. Standalone Research Papers & Preprints Archive
-Independent academic manuscripts, formal critiques, and computational replication packages (distinct publications from the 25-chapter monograph):
+Independent academic manuscripts, formal critiques, and computational replication packages (distinct publications from the 26-chapter monograph):
 
 - [Research Papers Repository Hub](https://braiddynamics.com/papers): Web archive with interactive readers, BibTeX citations, and replication packages (sorted by publishing date).
 - [Vacuum Phase & Quasi-Stationary Distributions (Preprint v1.0.0, August 24, 2026)](https://braiddynamics.com/papers/vacuum-phase)
@@ -29,30 +29,30 @@ Independent academic manuscripts, formal critiques, and computational replicatio
 
 ---
 
-## 2. The Monograph (25 Chapters)
+## 2. The Monograph (26 Chapters)
 The comprehensive theoretical physics treatise *Quantum Braid Dynamics: A Computational Process*:
 
 - [Monograph Web Reader](https://braiddynamics.com/monograph): Full book table of contents and online chapters.
-- [Complete Monograph (Markdown, ~2.87M tokens)](https://braiddynamics.com/downloads/qbd_monograph_complete.md)
-- [Complete Monograph (Structured JSON, ~3.06M tokens)](https://braiddynamics.com/downloads/qbd_monograph_complete.json)
-- [Individual Chapter Pattern (Markdown)](https://braiddynamics.com/downloads/chapters/chapter_N.md): Replace `N` with chapter number (1 to 25).
-- [Individual Chapter Pattern (JSON)](https://braiddynamics.com/downloads/chapters/chapter_N.json): Replace `N` with chapter number (1 to 25).
+- [Complete Monograph (Markdown, ~3.22M tokens)](https://braiddynamics.com/downloads/qbd_monograph_complete.md)
+- [Complete Monograph (Structured JSON, ~3.42M tokens)](https://braiddynamics.com/downloads/qbd_monograph_complete.json)
+- [Individual Chapter Pattern (Markdown)](https://braiddynamics.com/downloads/chapters/chapter_N.md): Replace `N` with chapter number (1 to 26).
+- [Individual Chapter Pattern (JSON)](https://braiddynamics.com/downloads/chapters/chapter_N.json): Replace `N` with chapter number (1 to 26).
 
 ### Monograph Structure
 - Part 1: The Foundational Principles (Chapters 1–5): Substrate ontology, axioms, object model, dynamics, geometrogenesis.
 - Part 2: Topological Nature of Matter (Chapters 6–10): Tripartite braids, quantum numbers, gauge symmetries, generations, quantum universality.
-- Part 3: Emergent Reality (Chapters 11–17): Discrete differential geometry, Einstein equations, continuum limit, Lorentzian time, ER=EPR, holography.
-- Part 4: Phenomenological Consequences (Chapters 18–22): Big Kindling / inflation, nucleosynthesis, cosmic web, dark sector relics, singularities & condensates.
-- Part 5: Applications and Synthesis (Chapters 23–25): Operational verification / laboratory probes, non-perturbative foundations & the Yang-Mills mass gap, architectural synthesis of the self-observing cosmos.
+- Part 3: Emergent Reality (Chapters 11–18): Discrete differential geometry, Einstein equations, continuum limit, Lorentzian time, ER=EPR, holography, boundary decoding, string limit.
+- Part 4: Phenomenological Consequences (Chapters 19–23): Big Kindling / inflation, nucleosynthesis, cosmic web, dark sector relics, singularities & condensates.
+- Part 5: Applications and Synthesis (Chapters 24–26): Operational verification / laboratory probes, non-perturbative foundations & the Yang-Mills mass gap, architectural synthesis of the self-observing cosmos.
 - Part 6: Appendices (A–C): External references cited, Python simulation models, and comprehensive notation & symbol table.
 
 ---
 
 ## 3. Mathematical Validation & Code
-- [QBD Core Lean 4 Library (ZIP)](https://braiddynamics.com/downloads/code/qbd_lean_core.zip): 236 zero-dependency Lean 4.36.0 Core modules formally verifying Chapters 1–17 (Parts 1–3).
-- [QBDMathlib Analytic Library (ZIP)](https://braiddynamics.com/downloads/code/qbd_lean_mathlib.zip): 319 Mathlib v4.36.0 modules for Chapters 1–17 (Parts 1–3).
+- [QBD Core Lean 4 Library (ZIP)](https://braiddynamics.com/downloads/code/qbd_lean_core.zip): 236 zero-dependency Lean 4.36.0 Core modules formally verifying Chapters 1–18 (Parts 1–3).
+- [QBDMathlib Analytic Library (ZIP)](https://braiddynamics.com/downloads/code/qbd_lean_mathlib.zip): 436 Mathlib v4.36.0 modules for Chapters 1–18 (Parts 1–3).
 - [Python Simulation Model](https://braiddynamics.com/downloads/code/model/): NumPy & NetworkX implementation of QBD graph dynamics.
-- [Terminology Glossary (JSON)](https://braiddynamics.com/data/definitions.json): 2,070 definitions across all 25 chapters covering physical, mathematical, and algorithmic terms.
+- [Terminology Glossary (JSON)](https://braiddynamics.com/data/definitions.json): 2,338 definitions across all 26 chapters covering physical, mathematical, and algorithmic terms.
 
 ---
 

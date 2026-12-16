@@ -1,0 +1,32 @@
+Slot : Type
+'QBDMathlib.Ch17.Marked.Slot' does not depend on any axioms
+Input : Type
+'QBDMathlib.Ch17.Marked.Input' does not depend on any axioms
+Label : Type
+'QBDMathlib.Ch17.Marked.Label' does not depend on any axioms
+History : Type
+'QBDMathlib.Ch17.Marked.History' does not depend on any axioms
+closed : Label → Bool
+'QBDMathlib.Ch17.Marked.closed' depends on axioms: [propext]
+height : Label → Slot → Option ℕ
+'QBDMathlib.Ch17.Marked.height' does not depend on any axioms
+firstHistory : Input → History
+'QBDMathlib.Ch17.Marked.firstHistory' depends on axioms: [propext]
+secondHistory : Label → History
+'QBDMathlib.Ch17.Marked.secondHistory' depends on axioms: [propext]
+visible : QBDMathlib.Ch17.Holder → Label → History → Label × History
+'QBDMathlib.Ch17.Marked.visible' depends on axioms: [propext]
+Region : Type
+'QBDMathlib.Ch17.Marked.Region' does not depend on any axioms
+k : Region → ℕ
+'QBDMathlib.Ch17.Marked.k' does not depend on any axioms
+lanes : Region → Label → ℕ
+'QBDMathlib.Ch17.Marked.lanes' depends on axioms: [propext]
+a : ℝ → ℝ
+'QBDMathlib.Ch17.Marked.a' depends on axioms: [propext, Classical.choice, Quot.sound]
+b : ℝ → ℝ
+'QBDMathlib.Ch17.Marked.b' depends on axioms: [propext, Classical.choice, Quot.sound]
+weight : ℝ → Input → Label → ℝ
+'QBDMathlib.Ch17.Marked.weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+joint : ℝ → Input → Label → ℝ
+'QBDMathlib.Ch17.Marked.joint' depends on axioms: [propext, Classical.choice, Quot.sound]

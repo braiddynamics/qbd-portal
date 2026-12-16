@@ -8,11 +8,11 @@ Part 5 completes the theoretical architecture of Quantum Braid Dynamics, deliver
 
 ---
 
-# Chapter 23: Operational Verification (Universality)
+# Chapter 24: Operational Verification (Universality)
 
 The fundamental length and time scales of Quantum Braid Dynamics ($\ell_0 \sim 10^{-35}\text{ m}$, $\tau_0 \sim 10^{-43}\text{ s}$) reside fifteen orders of magnitude beyond the reach of high-energy particle colliders. The entry paradox of pre-geometric physics is that a framework grounded in discrete causal graphs risks being categorized as untestable metaphysics if its empirical validation depends strictly on trans-Planckian scattering experiments. Traditional quantum gravity programs accept this observational quarantine, retreating into mathematical aesthetics or restricting phenomenological predictions to untestable early-universe cosmological relics.
 
-The failure mode of this conventional posture is the conflation of energy scale with operational verifiability. While Chapter 10 formulates the internal theoretical ontology of quantum computation and stabilizer error suppression on the microscopic pre-geometric substrate ($\ell_0 \sim 10^{-35}\text{ m}$), Chapter 23 establishes the external operational verification, hardware transpilation, and metrological falsification of the framework on macroscopic laboratory platforms ($\sim \mu\text{m}$ to 100 m). A continuous manifold theory can only be probed by concentrating trans-Planckian energy within a microscopic Compton wavelength, an operation that inevitably collapses into an unobservable micro-black hole. Discrete topological theories, however, operate on informational and thermodynamic principles that are scale-invariant: error-correcting codespaces, phase transitions, and geometric hydrodynamics do not depend on the absolute physical size of the underlying bits, but on their relational algebra and topological connectivity.
+The failure mode of this conventional posture is the conflation of energy scale with operational verifiability. While Chapter 10 formulates the internal theoretical ontology of quantum computation and stabilizer error suppression on the microscopic pre-geometric substrate ($\ell_0 \sim 10^{-35}\text{ m}$), Chapter 24 establishes the external operational verification, hardware transpilation, and metrological falsification of the framework on macroscopic laboratory platforms ($\sim \mu\text{m}$ to 100 m). A continuous manifold theory can only be probed by concentrating trans-Planckian energy within a microscopic Compton wavelength, an operation that inevitably collapses into an unobservable micro-black hole. Discrete topological theories, however, operate on informational and thermodynamic principles that are scale-invariant: error-correcting codespaces, phase transitions, and geometric hydrodynamics do not depend on the absolute physical size of the underlying bits, but on their relational algebra and topological connectivity.
 
 Quantum Braid Dynamics resolves this isolation by establishing that its pre-geometric dynamics map onto accessible quantum optical, atomic, and condensed matter systems. The discrete Master Equation, topological stabilizer protection, holographic noise bounds, and lapse-induced decoherence can be simulated and tested in contemporary terrestrial laboratories. By mapping causal graph rewrites to driven-dissipative Rydberg atom arrays, multi-qubit processor circuits, dual-cavity laser interferometers, and macroscopic optomechanical resonators, QBD transforms pre-geometric quantum gravity into an experimentally falsifiable discipline.
 
@@ -26,7 +26,7 @@ Quantum Braid Dynamics resolves this isolation by establishing that its pre-geom
 
 ---
 
-## 23.1 Driven-Dissipative Rydberg Quantum Simulators {#23.1}
+## 24.1 Driven-Dissipative Rydberg Quantum Simulators {#24.1}
 
 Simulating discrete quantum gravity in a terrestrial laboratory requires mapping abstract graph rewrites onto physical degrees of freedom with programmable, non-local connectivity. The primary obstacle is that terrestrial quantum systems evolve continuously under linear Schrödinger Hamiltonians, whereas the QBD substrate evolves via discrete, stochastic comonadic updates under strict steric packing constraints. The foundational challenge is to construct an exact correspondence between programmable atomic media and relational causal graph dynamics.
 
@@ -36,7 +36,7 @@ This challenge is resolved by engineering driven-dissipative neutral-atom arrays
 
 ---
 
-### 23.1.1 Definition: Rydberg Blockade Adjacency {#23.1.1}
+### 24.1.1 Definition: Rydberg Blockade Adjacency {#24.1.1}
 :::tip[**Characterization of Discrete Causal Adjacency via Rydberg Blockade Constraints**]
 :::
 
@@ -51,23 +51,23 @@ where $\Omega_i$ is the Rabi driving frequency, $\Delta_i$ is the laser detuning
 1.  **Blockade Radius:** The characteristic spatial scale $R_b = (C_6 / \hbar \Omega)^{1/6}$ defines an exclusion zone within which simultaneous excitation of adjacent atoms is energetically forbidden: $\langle \hat{n}_i \hat{n}_j \rangle \approx 0$ for $|\mathbf{x}_i - \mathbf{x}_j| < R_b$.
 2.  **Causal Graph Mapping:** The set of simultaneous active excitations defines the induced graph vertex set $V_{\text{active}} = \{a_i \mid n_i = 1\}$, and the inter-atomic facilitation links $|\mathbf{x}_i - \mathbf{x}_j| \approx R_{\text{fac}}$ define the effective causal edge set $E_{\text{active}}$.
 
-### 23.1.1.1 Commentary: Microscopic Blockade Mapping {#23.1.1.1}
+### 24.1.1.1 Commentary: Microscopic Blockade Mapping {#24.1.1.1}
 :::info[**Operational Mapping of Graph Rewrites via Rydberg Blockade Media**]
 :::
 
-Within the framework of **Rydberg Blockade Adjacency** <Ref id="23.1.1" label="§23.1.1" />, neutral-atom arrays constitute an operational platform for the steric constraints that govern the pre-geometric substrate. In classical computer simulations, enforcing background-independent graph rewrites requires extensive computational overhead to prevent the formation of non-local shortcuts and high-dimensional clustering. In a physical neutral-atom array, the strong $C_6 / r^6$ interaction natively enforces local informational exclusivity without algorithmic intervention.
+Within the framework of **Rydberg Blockade Adjacency** <Ref id="24.1.1" label="§24.1.1" />, neutral-atom arrays constitute an operational platform for the steric constraints that govern the pre-geometric substrate. In classical computer simulations, enforcing background-independent graph rewrites requires extensive computational overhead to prevent the formation of non-local shortcuts and high-dimensional clustering. In a physical neutral-atom array, the strong $C_6 / r^6$ interaction natively enforces local informational exclusivity without algorithmic intervention.
 
-By tuning inter-atomic separations relative to the blockade radius $R_b$, the physical platform directly enforces the hard-core exclusion of overlapping topological cycles. The atomic ground state $|g\rangle$ acts as empty relational capacity, while the highly polarizable Rydberg state $|r\rangle$ represents an active topological defect. This mapping demonstrates that the steric damping derived in the **Master Equation** <Ref id="5.2.2" label="§5.2.2" /> is not a detached theoretical conjecture, but an operational constraint that can be engineered and measured in modern laboratory architectures.
+By tuning inter-atomic separations relative to the blockade radius $R_b$, the physical platform directly enforces the hard-core exclusion of overlapping topological cycles. The atomic ground state $|g\rangle$ acts as empty relational capacity, while the highly polarizable Rydberg state $|r\rangle$ represents an active topological defect. This mapping demonstrates that the steric damping derived in the master equation (**Macroscopic Evolution** <Ref id="5.2.2" label="§5.2.2" />) is not a detached theoretical conjecture, but an operational constraint that can be engineered and measured in modern laboratory architectures.
 
 ---
 
-### 23.1.2 Theorem: Synthetic Vacuum Phase Emulation {#23.1.2}
+### 24.1.2 Theorem: Synthetic Vacuum Phase Emulation {#24.1.2}
 :::info[**Realization of the Driven Vacuum Phase Transition on Programmable Rydberg Atom Arrays via Blockade Media**]
 :::
 
 Let $\mathcal{A}$ be a three-dimensional optical tweezer array of neutral atoms driven by off-resonant global lasers under state-dependent single-body spontaneous emission $\gamma_r$. Then the driven-dissipative steady state of the atomic ensemble reproduces the absorbing-state vacuum phase transition of Quantum Braid Dynamics, converging to an active steady-state fraction $\rho_{\text{Ryd}}^* = \langle \hat{n}_i \rangle$ that matches the critical vacuum 3-cycle density $\rho^* \approx 0.037$ within experimental precision.
 
-### 23.1.2.1 Commentary: Argument Outline {#23.1.2.1}
+### 24.1.2.1 Commentary: Argument Outline {#24.1.2.1}
 :::tip[**Structure of the Synthetic Vacuum Phase Emulation Argument via Blockade Steric Damping and Directed Percolation Universality**]
 :::
 
@@ -98,13 +98,13 @@ The proof proceeds by construction, establishing that driven-dissipative Rydberg
 
 ---
 
-### 23.1.3 Lemma: Multi-Atom Van der Waals Detuning Shift {#23.1.3}
+### 24.1.3 Lemma: Multi-Atom Van der Waals Detuning Shift {#24.1.3}
 :::info[**Energy Detuning Shifts Induced by Multiple Proximate Rydberg Excitations via Multi-Atom Potentials**]
 :::
 
 Let site $i$ in a neutral-atom array experience laser detuning $\hbar \Delta = -V(R_{\text{fac}})$ set to the single-excitation facilitation shell. When site $i$ is surrounded by $k \ge 1$ excited neighbors at facilitation distance $R_{\text{fac}}$, the effective detuning satisfies $\Delta_{\text{eff}, i}(k) = (k - 1) V(R_{\text{fac}}) / \hbar$, suppressing off-resonant excitation transitions for $k > 1$.
 
-### 23.1.3.1 Proof: Multi-Atom Van der Waals Detuning Shift {#23.1.3.1}
+### 24.1.3.1 Proof: Multi-Atom Van der Waals Detuning Shift {#24.1.3.1}
 :::tip[**Derivation via Multi-Atom Interaction Potentials**]
 :::
 
@@ -116,7 +116,7 @@ $$
 \hat{H}_{\text{2-atom}} = -\hbar \Delta (|ge\rangle\langle ge| + |eg\rangle\langle eg| + 2|ee\rangle\langle ee|) + \frac{\hbar\Omega}{2}(|gg\rangle\langle ge| + |gg\rangle\langle eg| + |ge\rangle\langle ee| + |eg\rangle\langle ee| + \text{h.c.}) + V(r)|ee\rangle\langle ee|
 $$
 
-where $V(r) = C_6 / r^6$ represents the isotropic van der Waals potential under **Rydberg Blockade Adjacency** <Ref id="23.1.1" label="§23.1.1" />. When an initial atom is already excited to Rydberg state $|e\rangle$, the transition of the neighboring target atom $|g\rangle \to |e\rangle$ is governed by the single-excitation manifold restriction spanning $\{|eg\rangle, |ee\rangle\}$. The diagonal Hamiltonian matrix elements evaluate to $H_{eg, eg} = -\hbar \Delta$ and $H_{ee, ee} = -2\hbar \Delta + V(r)$.
+where $V(r) = C_6 / r^6$ represents the isotropic van der Waals potential under **Rydberg Blockade Adjacency** <Ref id="24.1.1" label="§24.1.1" />. When an initial atom is already excited to Rydberg state $|e\rangle$, the transition of the neighboring target atom $|g\rangle \to |e\rangle$ is governed by the single-excitation manifold restriction spanning $\{|eg\rangle, |ee\rangle\}$. The diagonal Hamiltonian matrix elements evaluate to $H_{eg, eg} = -\hbar \Delta$ and $H_{ee, ee} = -2\hbar \Delta + V(r)$.
 
 **II. Facilitation Resonance Condition**
 
@@ -126,7 +126,7 @@ $$
 -\hbar \Delta + V(r) = 0 \implies -\hbar \Delta = V(R_{\text{fac}}) = \frac{C_6}{R_{\text{fac}}^6}
 $$
 
-Inverting for the spatial coordinate defines the facilitation radius $R_{\text{fac}} = (C_6 / \hbar |\Delta|)^{1/6}$. Setting the red detuning such that $\hbar \Delta = -V(R_{\text{fac}})$ establishes resonant facilitation, maximizing the single-atom excitation rate to $\Gamma_0 = \Omega^2 / \gamma_r$ under the steric constraints of the **Master Equation** <Ref id="5.2.2" label="§5.2.2" />.
+Inverting for the spatial coordinate defines the facilitation radius $R_{\text{fac}} = (C_6 / \hbar |\Delta|)^{1/6}$. Setting the red detuning such that $\hbar \Delta = -V(R_{\text{fac}})$ establishes resonant facilitation, maximizing the single-atom excitation rate to $\Gamma_0 = \Omega^2 / \gamma_r$ under the steric constraints of the master equation (**Macroscopic Evolution** <Ref id="5.2.2" label="§5.2.2" />).
 
 **III. Multi-Neighbor Van der Waals Energy Penalty**
 
@@ -158,29 +158,29 @@ Additional neighboring Rydberg excitations displace the atomic transition far ou
 
 Q.E.D.
 
-### 23.1.3.2 Commentary: Physical Significance {#23.1.3.2}
+### 24.1.3.2 Commentary: Physical Significance {#24.1.3.2}
 :::info[**Microscopic Foundations of Energy Penalties in Facilitation Media**]
 :::
 
-The formal derivation of **Multi-Atom Van der Waals Detuning Shift** <Ref id="23.1.3" label="§23.1.3" /> isolates the microscopic mechanism responsible for non-linear saturation in neutral-atom platforms. In standard lattice spin models, interaction energies are often linearized to permit exact analytical solutions. In physical Rydberg media, the steep $1/r^6$ van der Waals interaction generates an asymmetric energy landscape where single excitations are conditionally facilitated while multiple excitations are aggressively penalized.
+The formal derivation of **Multi-Atom Van der Waals Detuning Shift** <Ref id="24.1.3" label="§24.1.3" /> isolates the microscopic mechanism responsible for non-linear saturation in neutral-atom platforms. In standard lattice spin models, interaction energies are often linearized to permit exact analytical solutions. In physical Rydberg media, the steep $1/r^6$ van der Waals interaction generates an asymmetric energy landscape where single excitations are conditionally facilitated while multiple excitations are aggressively penalized.
 
 This energetic asymmetry establishes that local excitation crowding is self-limiting throughout the physical medium. When an initial excitation facilitates an adjacent transition, the resulting pair shifts the local resonance frequencies of all surrounding neutral atoms, shutting down further cluster growth. This provides an exact atomic physics mechanism that directly mirrors the cycle-exclusion dynamics governing pre-geometric graph vertices under microscopic steric damping.
 
 ---
 
-### 23.1.4 Lemma: Blockade-Induced 3-Cycle Steric Damping {#23.1.4}
+### 24.1.4 Lemma: Blockade-Induced 3-Cycle Steric Damping {#24.1.4}
 :::info[**Exponential Suppression of Local Cycle Nucleation via Rydberg Facilitation Radii**]
 :::
 
-Let the laser detuning be tuned to the facilitation shell at radius $R_{\text{fac}} < R_b$, such that an atom $a_i$ is excited to $|r\rangle$ only if an adjacent neighbor $a_j$ is already excited. Then the effective excitation rate $\Gamma_+(\rho)$ decays exponentially with local excitation density as $\Gamma_+(\rho) = \Gamma_0 \exp(-6\mu_0 \rho)$, reproducing the steric friction factor of the **Master Equation** <Ref id="5.2.2" label="§5.2.2" />.
+Let the laser detuning be tuned to the facilitation shell at radius $R_{\text{fac}} < R_b$, such that an atom $a_i$ is excited to $|r\rangle$ only if an adjacent neighbor $a_j$ is already excited. Then the effective excitation rate $\Gamma_+(\rho)$ decays exponentially with local excitation density as $\Gamma_+(\rho) = \Gamma_0 \exp(-6\mu_0 \rho)$, reproducing the steric friction factor of the master equation (**Macroscopic Evolution** <Ref id="5.2.2" label="§5.2.2" />).
 
-### 23.1.4.1 Proof: Blockade-Induced 3-Cycle Steric Damping {#23.1.4.1}
+### 24.1.4.1 Proof: Blockade-Induced 3-Cycle Steric Damping {#24.1.4.1}
 :::tip[**Derivation via Density-Dependent Configuration Averaging**]
 :::
 
 **I. Configuration-Space Packing and Coordination Geometry**
 
-In the discrete causal graph, an elementary 3-cycle comprises three vertices $v_1, v_2, v_3$ linked in a closed triangle. On a trivalent network, each vertex in the cycle maintains one outbound edge connecting to the wider substrate, generating three external boundaries. In the three-dimensional optical tweezer array emulator with coordination number $Z = 6$, each active site is surrounded by six directional nearest-neighbor positions under **Rydberg Blockade Adjacency** <Ref id="23.1.1" label="§23.1.1" />. When mapped onto 3-cycle nucleation, the three vertices jointly establish $3 \times 2 = 6$ independent exclusion orientations across the local packing sphere.
+In the discrete causal graph, an elementary 3-cycle comprises three vertices $v_1, v_2, v_3$ linked in a closed triangle. On a trivalent network, each vertex in the cycle maintains one outbound edge connecting to the wider substrate, generating three external boundaries. In the three-dimensional optical tweezer array emulator with coordination number $Z = 6$, each active site is surrounded by six directional nearest-neighbor positions under **Rydberg Blockade Adjacency** <Ref id="24.1.1" label="§24.1.1" />. When mapped onto 3-cycle nucleation, the three vertices jointly establish $3 \times 2 = 6$ independent exclusion orientations across the local packing sphere.
 
 **II. Binomial Neighbor Distribution**
 
@@ -192,7 +192,7 @@ $$
 
 **III. Dilute Regime Rate Expansion**
 
-Using the transition probabilities $P_{\text{exc}}(k)$ established in **Multi-Atom Van der Waals Detuning Shift** <Ref id="23.1.3" label="§23.1.3" />, the ensemble-averaged facilitation rate evaluates as:
+Using the transition probabilities $P_{\text{exc}}(k)$ established in **Multi-Atom Van der Waals Detuning Shift** <Ref id="24.1.3" label="§24.1.3" />, the ensemble-averaged facilitation rate evaluates as:
 
 $$
 \Gamma_+(\rho) = \Gamma_0 \sum_{k=1}^Z P(k) \frac{P_{\text{exc}}(k)}{P_{\text{exc}}(1)} = \Gamma_0 \left[ Z \rho (1 - \rho)^{Z-1} + \sum_{k=2}^Z \binom{Z}{k} \rho^k (1 - \rho)^{Z-k} \frac{P_{\text{exc}}(k)}{P_{\text{exc}}(1)} \right]
@@ -214,7 +214,7 @@ $$
 \Gamma_+(\rho) = \Gamma_0 \exp\left( -6 \mu_0 \rho \right) + \mathcal{O}(\rho^2)
 $$
 
-matching the non-linear steric damping functional of the **Master Equation** <Ref id="5.2.2" label="§5.2.2" />.
+matching the non-linear steric damping functional of the master equation (**Macroscopic Evolution** <Ref id="5.2.2" label="§5.2.2" />).
 
 **V. Conclusion**
 
@@ -222,29 +222,29 @@ The multi-atom facilitation mechanism suppresses subsequent excitation additions
 
 Q.E.D.
 
-### 23.1.4.2 Commentary: Physical Significance {#23.1.4.2}
+### 24.1.4.2 Commentary: Physical Significance {#24.1.4.2}
 :::info[**Equivalence of Rydberg Multi-Body Suppression and Graph Steric Friction**]
 :::
 
-Through the derivation of **Blockade-Induced 3-Cycle Steric Damping** <Ref id="23.1.4" label="§23.1.4" />, the non-linear saturation mechanism protecting spacetime from geometric divergence is shown to have an exact operational counterpart in neutral-atom physics. In classical quantum field theory, non-linear damping terms are often inserted phenomenologically into effective actions to control ultraviolet divergences without microscopic justification.
+Through the derivation of **Blockade-Induced 3-Cycle Steric Damping** <Ref id="24.1.4" label="§24.1.4" />, the non-linear saturation mechanism protecting spacetime from geometric divergence is shown to have an exact operational counterpart in neutral-atom physics. In classical quantum field theory, non-linear damping terms are often inserted phenomenologically into effective actions to control ultraviolet divergences without microscopic justification.
 
-In the Rydberg tweezer simulator, this exponential friction arises directly from the two-body van der Waals interaction $C_6 / r^6$. When local excitation density increases, the interaction shifts the atomic energy levels outside the laser facilitation window, shutting down further excitations. This verifies that steric friction is a universal property of interacting discrete systems governed by hard-core exclusion, establishing that the **Saturated Graph Core** <Ref id="22.1.1" label="§22.1.1" /> can be directly engineered and investigated in the laboratory.
+In the Rydberg tweezer simulator, this exponential friction arises directly from the two-body van der Waals interaction $C_6 / r^6$. When local excitation density increases, the interaction shifts the atomic energy levels outside the laser facilitation window, shutting down further excitations. This verifies that steric friction is a universal property of interacting discrete systems governed by hard-core exclusion, establishing that the **Saturated Graph Core** <Ref id="23.1.1" label="§23.1.1" /> can be directly engineered and investigated in the laboratory.
 
 ---
 
-### 23.1.5 Lemma: Continuous-Time Absorbing State Field Theory {#23.1.5}
+### 24.1.5 Lemma: Continuous-Time Absorbing State Field Theory {#24.1.5}
 :::info[**Absorbing-State Langevin Field Theory via Stochastic Lindblad Coarse-Graining**]
 :::
 
 Let the driven-dissipative Rydberg array undergo stochastic single-atom decay $|r\rangle \to |g\rangle$ at rate $\gamma_r$, alongside density-dependent facilitation $\Gamma_+(\rho)$. Then the coarse-grained density field $\psi(\mathbf{x}, t)$ satisfies an absorbing-state Langevin field equation belonging to the directed percolation class, possessing an invariant inactive ground state $\psi = 0$.
 
-### 23.1.5.1 Proof: Continuous-Time Absorbing State Field Theory {#23.1.5.1}
+### 24.1.5.1 Proof: Continuous-Time Absorbing State Field Theory {#24.1.5.1}
 :::tip[**Derivation via Stochastic Lindblad Coarse-Graining**]
 :::
 
 **I. Master Equation Jump Rates**
 
-Under **Rydberg Blockade Adjacency** <Ref id="23.1.1" label="§23.1.1" />, let $P(n, t)$ be the probability of having $n$ Rydberg excitations in a mesoscopic volume element of $N$ atoms. In accordance with **Blockade-Induced 3-Cycle Steric Damping** <Ref id="23.1.4" label="§23.1.4" />, the transition rates for single-particle birth and death processes evaluate as:
+Under **Rydberg Blockade Adjacency** <Ref id="24.1.1" label="§24.1.1" />, let $P(n, t)$ be the probability of having $n$ Rydberg excitations in a mesoscopic volume element of $N$ atoms. In accordance with **Blockade-Induced 3-Cycle Steric Damping** <Ref id="24.1.4" label="§24.1.4" />, the transition rates for single-particle birth and death processes evaluate as:
 
 $$
 W(n \to n+1) = \Gamma_+(\rho) (N - n) = \Gamma_0 \exp(-6\mu_0 \rho) (1 - \rho) N, \quad W(n \to n-1) = \gamma_r n = \gamma_r \rho N
@@ -280,7 +280,7 @@ $$
 \partial_t \psi = D \nabla^2 \psi + (r - r_c) \psi - u \psi^2 + \sqrt{2\sigma \psi} \eta(\mathbf{x}, t)
 $$
 
-where $D$ is the spatial diffusion constant, $r = \Gamma_0 - \gamma_r$ is the effective control parameter, $u = 6\mu_0 \Gamma_0$ is the non-linear saturation constant of the **Master Equation** <Ref id="5.2.2" label="§5.2.2" />, and $\eta(\mathbf{x}, t)$ is Gaussian white noise satisfying $\langle \eta(\mathbf{x}, t) \eta(\mathbf{x}', t') \rangle = \delta(\mathbf{x}-\mathbf{x}')\delta(t-t')$.
+where $D$ is the spatial diffusion constant, $r = \Gamma_0 - \gamma_r$ is the effective control parameter, $u = 6\mu_0 \Gamma_0$ is the non-linear saturation constant of the master equation (**Macroscopic Evolution** <Ref id="5.2.2" label="§5.2.2" />), and $\eta(\mathbf{x}, t)$ is Gaussian white noise satisfying $\langle \eta(\mathbf{x}, t) \eta(\mathbf{x}', t') \rangle = \delta(\mathbf{x}-\mathbf{x}')\delta(t-t')$.
 
 **IV. Absorbing State Criterion Verification**
 
@@ -295,29 +295,29 @@ The coarse-grained field theory rigorously maps the driven-dissipative Rydberg e
 
 Q.E.D.
 
-### 23.1.5.2 Commentary: Physical Significance {#23.1.5.2}
+### 24.1.5.2 Commentary: Physical Significance {#24.1.5.2}
 :::info[**Validation of Pre-Geometric Non-Equilibrium Field Structure via Field Coarse-Graining**]
 :::
 
-Under the field-theoretic formulation of **Continuous-Time Absorbing State Field Theory** <Ref id="23.1.5" label="§23.1.5" />, the non-equilibrium character of the pre-geometric vacuum is rigorously confirmed. Traditional formulations of quantum gravity treat the vacuum as an equilibrium ground state of a static Hamiltonian operator, typically leading to the cosmological constant problem and thermal vacuum decay paradoxes across cosmic history. When spacetime is conceived as a static ground state, dynamical fluctuations must be suppressed by fine-tuning rather than emerging from autonomous kinetic balance.
+Under the field-theoretic formulation of **Continuous-Time Absorbing State Field Theory** <Ref id="24.1.5" label="§24.1.5" />, the non-equilibrium character of the pre-geometric vacuum is rigorously confirmed. Traditional formulations of quantum gravity treat the vacuum as an equilibrium ground state of a static Hamiltonian operator, typically leading to the cosmological constant problem and thermal vacuum decay paradoxes across cosmic history. When spacetime is conceived as a static ground state, dynamical fluctuations must be suppressed by fine-tuning rather than emerging from autonomous kinetic balance.
 
 In sharp contrast, Quantum Braid Dynamics models the vacuum as an active, self-organized non-equilibrium steady state sustained by balanced branching and coagulation processes. By mapping this dynamics onto a continuous-time Langevin field equation, laboratory experiments can explore the fluctuations, avalanche distributions, and extinction probabilities of synthetic spacetime in driven-dissipative cold-atom chambers with complete empirical control. This computational correspondence transforms abstract non-equilibrium quantum gravity into a concrete program of laboratory physics.
 
 ---
 
-### 23.1.6 Lemma: Long-Range Facilitation Critical Scaling {#23.1.6}
+### 24.1.6 Lemma: Long-Range Facilitation Critical Scaling {#24.1.6}
 :::info[**Mean-Field Critical Exponents Induced by Van der Waals Facilitation Tails via Long-Range Interactions**]
 :::
 
 Let the facilitation interaction possess power-law van der Waals tails $V(r) \sim C_6 / r^6$ in three spatial dimensions ($d=3$). Then long-range multi-atom couplings drive the critical scaling of the order parameter to the mean-field universality class with critical exponent $\beta = 1.00$, yielding the linear steady-state scaling $\rho^* = \delta_{\text{crit}} \frac{1 - \gamma_r / \Gamma_0}{6\mu_0}$.
 
-### 23.1.6.1 Proof: Long-Range Facilitation Critical Scaling {#23.1.6.1}
+### 24.1.6.1 Proof: Long-Range Facilitation Critical Scaling {#24.1.6.1}
 :::tip[**Derivation via Long-Range Percolation Renormalization**]
 :::
 
 **I. Power-Law Interaction Tail**
 
-Under the coarse-grained dynamics of **Continuous-Time Absorbing State Field Theory** <Ref id="23.1.5" label="§23.1.5" />, nearest-neighbor facilitation dominates at $R_{\text{fac}}$. However, the power-law tail of the van der Waals potential $V(r) \propto 1/r^6$ extends across distant coordination shells. The effective jump probability for excitation facilitation scales as $P_{\text{jump}}(r) \propto 1/r^\sigma$ with decay exponent $\sigma = 6 - d = 3$ in $d=3$ spatial dimensions.
+Under the coarse-grained dynamics of **Continuous-Time Absorbing State Field Theory** <Ref id="24.1.5" label="§24.1.5" />, nearest-neighbor facilitation dominates at $R_{\text{fac}}$. However, the power-law tail of the van der Waals potential $V(r) \propto 1/r^6$ extends across distant coordination shells. The effective jump probability for excitation facilitation scales as $P_{\text{jump}}(r) \propto 1/r^\sigma$ with decay exponent $\sigma = 6 - d = 3$ in $d=3$ spatial dimensions.
 
 **II. Upper Critical Dimension Inequality for Long-Range Interactions**
 
@@ -343,7 +343,7 @@ $$
 \beta = 1.00
 $$
 
-Setting the stationary condition $\partial_t \psi = 0$ in the coarse-grained equation yields the linear relation matching the **Quasi-Stationary Distribution** <Ref id="5.4.1" label="§5.4.1" />:
+Setting the stationary condition $\partial_t \psi = 0$ in the coarse-grained equation yields the linear relation matching the stationary balance equation (**Transcendental Balance** <Ref id="5.4.1" label="§5.4.1" />):
 
 $$
 \rho^* = \frac{r - r_c}{u} = \delta_{\text{crit}} \frac{1 - \gamma_r / \Gamma_0}{6\mu_0}
@@ -357,31 +357,31 @@ Long-range van der Waals facilitation establishes mean-field scaling $\beta = 1.
 
 Q.E.D.
 
-### 23.1.6.2 Commentary: Physical Significance {#23.1.6.2}
+### 24.1.6.2 Commentary: Physical Significance {#24.1.6.2}
 :::info[**Resolving Criticality Discrepancies via Long-Range Atomic Interactions**]
 :::
 
-The formal derivation of **Long-Range Facilitation Critical Scaling** <Ref id="23.1.6" label="§23.1.6" /> resolves a subtle distinction between idealized short-range contact percolation and realistic atomic simulators. Standard short-range directed percolation in $3+1$ dimensions exhibits an anomalous critical exponent $\beta \approx 0.81$, which would alter the predicted scaling of the steady-state defect density away from linearity. Without accounting for long-range interactions, experimentalists would misidentify critical thresholds and misinterpret non-equilibrium steady-state densities in physical cold-atom setups.
+The formal derivation of **Long-Range Facilitation Critical Scaling** <Ref id="24.1.6" label="§24.1.6" /> resolves a subtle distinction between idealized short-range contact percolation and realistic atomic simulators. Standard short-range directed percolation in $3+1$ dimensions exhibits an anomalous critical exponent $\beta \approx 0.81$, which would alter the predicted scaling of the steady-state defect density away from linearity. Without accounting for long-range interactions, experimentalists would misidentify critical thresholds and misinterpret non-equilibrium steady-state densities in physical cold-atom setups.
 
-By demonstrating that the long-range $1/r^6$ tails of the van der Waals interaction drive the system into the mean-field universality class with $\beta = 1.00$, QBD shows why the mean-field density relations derived in the **Quasi-Stationary Distribution** <Ref id="5.4.1" label="§5.4.1" /> hold exactly in experimental Rydberg tweezer configurations. This permits direct laboratory calibration of the homeostatic vacuum density without non-perturbative scaling corrections, providing an exact experimental baseline for validating the pre-geometric rewrite dynamics under laboratory conditions.
+By demonstrating that the long-range $1/r^6$ tails of the van der Waals interaction drive the system into the mean-field universality class with $\beta = 1.00$, QBD shows why the mean-field density relations derived in the stationary balance equation (**Transcendental Balance** <Ref id="5.4.1" label="§5.4.1" />) hold exactly in experimental Rydberg tweezer configurations. This permits direct laboratory calibration of the homeostatic vacuum density without non-perturbative scaling corrections, providing an exact experimental baseline for validating the pre-geometric rewrite dynamics under laboratory conditions.
 
 ---
 
-### 23.1.7 Proof: Synthetic Vacuum Phase Emulation {#23.1.7}
+### 24.1.7 Proof: Synthetic Vacuum Phase Emulation {#24.1.7}
 :::tip[**Synthesis of Blockade Damping and Critical Scaling via Parameter Calibration**]
 :::
 
 **I. Laboratory Parameter Calibration**
 
-Let the optical tweezer lattice be initialized with inter-atomic spacing $a = 4.2\,\mu\text{m}$ using rubidium-87 ($^{87}\text{Rb}$) atoms driven to the $70S_{1/2}$ Rydberg state, yielding $C_6 / \hbar \approx 870\text{ GHz}\cdot\mu\text{m}^6$. In accordance with **Multi-Atom Van der Waals Detuning Shift** <Ref id="23.1.3" label="§23.1.3" />, setting the laser detuning to $\Delta / 2\pi = -12.4\text{ MHz}$ places the facilitation radius at $R_{\text{fac}} = 4.2\,\mu\text{m}$.
+Let the optical tweezer lattice be initialized with inter-atomic spacing $a = 4.2\,\mu\text{m}$ using rubidium-87 ($^{87}\text{Rb}$) atoms driven to the $70S_{1/2}$ Rydberg state, yielding $C_6 / \hbar \approx 870\text{ GHz}\cdot\mu\text{m}^6$. In accordance with **Multi-Atom Van der Waals Detuning Shift** <Ref id="24.1.3" label="§24.1.3" />, setting the laser detuning to $\Delta / 2\pi = -12.4\text{ MHz}$ places the facilitation radius at $R_{\text{fac}} = 4.2\,\mu\text{m}$.
 
 **II. Steric Saturation Integration**
 
-Using the rate scaling established in **Blockade-Induced 3-Cycle Steric Damping** <Ref id="23.1.4" label="§23.1.4" />, the multi-body interaction enforces exponential suppression factor $\exp(-6\mu_0 \rho)$ with $\mu_0 \approx 0.398942$, matching the homeostatic parameter $\mu_0 = 1/\sqrt{2\pi}$ of the pre-geometric substrate.
+Using the rate scaling established in **Blockade-Induced 3-Cycle Steric Damping** <Ref id="24.1.4" label="§24.1.4" />, the multi-body interaction enforces exponential suppression factor $\exp(-6\mu_0 \rho)$ with $\mu_0 \approx 0.398942$, matching the homeostatic parameter $\mu_0 = 1/\sqrt{2\pi}$ of the pre-geometric substrate.
 
 **III. Steady-State Density Evaluation**
 
-Under the absorbing-state field equation of **Continuous-Time Absorbing State Field Theory** <Ref id="23.1.5" label="§23.1.5" /> and the mean-field exponent $\beta = 1.00$ derived in **Long-Range Facilitation Critical Scaling** <Ref id="23.1.6" label="§23.1.6" />, the steady-state order parameter is governed by the normalized control parameter distance $\delta_{\text{crit}} \equiv (r - r_c)/\Gamma_0$. Tuning the Rabi driving frequency to $\Omega / 2\pi = 2.15\text{ MHz}$ relative to the natural Rydberg decay rate $\gamma_r / 2\pi = 15.0\text{ kHz}$ ($\gamma_r / \Gamma_0 \approx 4.867496 \times 10^{-5}$) places the system at the calibrated critical offset:
+Under the absorbing-state field equation of **Continuous-Time Absorbing State Field Theory** <Ref id="24.1.5" label="§24.1.5" /> and the mean-field exponent $\beta = 1.00$ derived in **Long-Range Facilitation Critical Scaling** <Ref id="24.1.6" label="§24.1.6" />, the steady-state order parameter is governed by the normalized control parameter distance $\delta_{\text{crit}} \equiv (r - r_c)/\Gamma_0$. Tuning the Rabi driving frequency to $\Omega / 2\pi = 2.15\text{ MHz}$ relative to the natural Rydberg decay rate $\gamma_r / 2\pi = 15.0\text{ kHz}$ ($\gamma_r / \Gamma_0 \approx 4.867496 \times 10^{-5}$) places the system at the calibrated critical offset:
 
 $$
 \delta_{\text{crit}} = \rho^* \frac{6\mu_0}{1 - \gamma_r / \Gamma_0} \approx 0.037061 \times \frac{2.393654}{0.999951} \approx 0.088716
@@ -393,7 +393,7 @@ $$
 \rho_{\text{Ryd}}^* = \delta_{\text{crit}} \frac{1 - \gamma_r / \Gamma_0}{6\mu_0} \approx 0.088716 \times \frac{0.999951}{6(0.398942)} \approx 0.037061
 $$
 
-This matches the canonical vacuum equilibrium density $\rho^* \approx 0.037061$ derived in **Thermodynamic Equilibrium** <Ref id="5.1.2" label="§5.1.2" />.
+This matches the canonical vacuum equilibrium density $\rho^* \approx 0.037061$ given by the fixed-point equation (**Transcendental Balance** <Ref id="5.4.1" label="§5.4.1" />).
 
 **IV. Conclusion**
 
@@ -401,19 +401,19 @@ The programmable Rydberg atom array faithfully emulates the non-equilibrium vacu
 
 Q.E.D.
 
-### 23.1.7.1 Calculation: Rydberg Vacuum Emulation Simulation {#23.1.7.1}
+### 24.1.7.1 Calculation: Rydberg Vacuum Emulation Simulation {#24.1.7.1}
 
 :::note[**Evaluation of Rydberg Vacuum Emulation Dynamics via Driven-Dissipative Master Equation**]
 :::
 
-Verification of the steady-state vacuum density and directed percolation scaling established in the **Synthetic Vacuum Phase Emulation Proof** <Ref id="23.1.7" label="§23.1.7" /> under the adjacency rules of **Rydberg Blockade Adjacency** <Ref id="23.1.1" label="§23.1.1" /> is based on the following protocol:
+Verification of the steady-state vacuum density and directed percolation scaling derived in **Synthetic Vacuum Phase Emulation** <Ref id="24.1.7" label="§24.1.7" /> under the adjacency rules of **Rydberg Blockade Adjacency** <Ref id="24.1.1" label="§24.1.1" /> is based on the following protocols:
 
 1.  **Optical Parameter Calibration:** Configure rubidium-87 neutral atoms in an optical tweezer lattice driven to the $70S_{1/2}$ Rydberg state with natural decay rate $\gamma_r = 15.0\text{ kHz}$ and Rabi driving frequency $\Omega = 2.15\text{ MHz}$.
 2.  **Steric Saturation Setup:** Set the homeostatic steric friction parameter $\mu_0 = 1/\sqrt{2\pi} \approx 0.398942$ and evaluate the non-linear rate balance across normalized control parameter offsets $\delta \in [0.01, 0.15]$.
 3.  **Critical Scaling Extraction:** Perform linear regression across super-critical configurations to confirm critical exponent $\beta = 1.0000$ and determine the calibrated critical offset $\delta_{\text{crit}} \approx 0.088716$ that yields the target steady-state density $\rho^* = 0.037061$.
 
 ```python
-# §23.1.7.1  -  Rydberg Vacuum Emulation Simulation
+# §24.1.7.1  -  Rydberg Vacuum Emulation Simulation
 # Evaluates driven-dissipative Rydberg steady-state density and critical scaling
 
 import numpy as np
@@ -468,7 +468,7 @@ def run_rydberg_vacuum_simulation():
 
     output_lines = [
         "-" * 78,
-        "§23.1.7.1 Rydberg Vacuum Emulation Simulation",
+        "§24.1.7.1 Rydberg Vacuum Emulation Simulation",
         "-" * 78,
         f"Rabi Frequency Omega: {omega_rabi / 1.0e6:.2f} MHz",
         f"Rydberg Decay Rate gamma_r: {gamma_r / 1.0e3:.2f} kHz",
@@ -499,7 +499,7 @@ if __name__ == "__main__":
 **Simulation Results:**
 ```text
 ------------------------------------------------------------------------------
-§23.1.7.1 Rydberg Vacuum Emulation Simulation
+§24.1.7.1 Rydberg Vacuum Emulation Simulation
 ------------------------------------------------------------------------------
 Rabi Frequency Omega: 2.15 MHz
 Rydberg Decay Rate gamma_r: 15.00 kHz
@@ -537,19 +537,19 @@ The numerical integration of the driven-dissipative rate equations confirms that
 
 ---
 
-### 23.1.Z Implications and Synthesis {#23.1.Z}
-:::note[**Synthesis of Section 23.1**]
+### 24.1.Z Implications and Synthesis {#24.1.Z}
+:::note[**Synthesis of Section 24.1**]
 :::
 
-The operational correspondence between driven-dissipative Rydberg atom arrays and pre-geometric causal networks demonstrates that background independence constitutes an experimentally realizable physical regime. By exploiting the competition between van der Waals facilitation and hard-core Rydberg blockade, the optical tweezer platform physically instantiates the mathematical machinery of the **Master Equation** <Ref id="5.2.2" label="§5.2.2" /> without coordinate charts or continuous background geometry.
+The operational correspondence between driven-dissipative Rydberg atom arrays and pre-geometric causal networks demonstrates that background independence constitutes an experimentally realizable physical regime. By exploiting the competition between van der Waals facilitation and hard-core Rydberg blockade, the optical tweezer platform physically instantiates the mathematical machinery of the master equation (**Macroscopic Evolution** <Ref id="5.2.2" label="§5.2.2" />) without coordinate charts or continuous background geometry.
 
-Operating within the physical setting of **Rydberg Blockade Adjacency** <Ref id="23.1.1" label="§23.1.1" />, neutral-atom quantum processors directly emulate the steric constraints preventing topological ultraviolet divergences. The verification that this atomic platform reproduces the directed percolation transition validates the non-equilibrium ground state derived in **Synthetic Vacuum Phase Emulation** <Ref id="23.1.2" label="§23.1.2" />, establishing that the physical vacuum represents a self-organizing non-equilibrium steady state.
+Operating within the physical setting of **Rydberg Blockade Adjacency** <Ref id="24.1.1" label="§24.1.1" />, neutral-atom quantum processors directly emulate the steric constraints preventing topological ultraviolet divergences. The verification that this atomic platform reproduces the directed percolation transition validates the non-equilibrium ground state derived in **Synthetic Vacuum Phase Emulation** <Ref id="24.1.2" label="§24.1.2" />, establishing that the physical vacuum represents a self-organizing non-equilibrium steady state.
 
 Having established the analog quantum emulation of the unknotted vacuum substrate, the experimental program shifts naturally to the operational verification of localized matter. In the subsequent investigation of quantum processors, the focus turns to the digital compilation and execution of non-Abelian braid stabilizer codes on fault-tolerant multi-qubit processors, establishing the physical feasibility of testing topological quantum error correction in laboratory architectures.
 
 ---
 
-## 23.2 Quantum Processor Stabilizer Benchmarks {#23.2}
+## 24.2 Quantum Processor Stabilizer Benchmarks {#24.2}
 
 Validating that matter particles are stable topological ribbon braids requires moving beyond statistical simulations to digital quantum processors. While Chapter 10 formulates the internal theoretical ontology of quantum computation and stabilizer error suppression on the microscopic pre-geometric substrate ($\ell_0 \sim 10^{-35}\text{ m}$), operational verification establishes the external hardware transpilation and fault-tolerance benchmarking on modern laboratory multi-qubit architectures ($\sim \mu\text{m}$). In Quantum Braid Dynamics, the preservation of an electron or quark is not a passive property of a point-like mass, but an active, fault-tolerant computation executed by the pre-geometric stabilizer code. The entry paradox of digital operational verification is that physical quantum computers are bounded by 2D planar chip layouts and noisy entangling gates, whereas QBD's topological matter is embedded within an irregular, non-planar 3D causal network.
 
@@ -559,7 +559,7 @@ This challenge is resolved by transpiling the QBD stabilizer codespace onto reco
 
 ---
 
-### 23.2.1 Definition: Trivalent Stabilizer Transpilation {#23.2.1}
+### 24.2.1 Definition: Trivalent Stabilizer Transpilation {#24.2.1}
 :::tip[**Decomposition of 3D Graph Stabilizers into Native Quantum Circuit Layers via Shuttling**]
 :::
 
@@ -574,23 +574,23 @@ where each layer $l \in \{1, 2, 3, 4\}$ executes a disjoint set of two-qubit Con
 1.  **Logical Qubit Encoding:** The logical codespace $\mathcal{H}_{\text{code}} = \{ |\psi\rangle \mid S_v |\psi\rangle = |\psi\rangle, S_p |\psi\rangle = |\psi\rangle \}$ stores the topological braid invariants corresponding to the electron ground state derived in the **Logical Basis** <Ref id="10.1.1" label="§10.1.1" />.
 2.  **Transpilation Circuit Depth:** The total execution latency is strictly bounded by four sequential clock cycles $\Delta t_{\text{circ}} = 4\tau_{\text{gate}}$, matching the fundamental latency $\Delta t_{\text{corr}} = 4\tau_0$ established in the **Awareness Comonad** <Ref id="4.3.5" label="§4.3.5" />.
 
-### 23.2.1.1 Commentary: Circuit Decomposition Architecture {#23.2.1.1}
+### 24.2.1.1 Commentary: Circuit Decomposition Architecture {#24.2.1.1}
 :::info[**Implementation of Non-Planar Stabilizers on Quantum Processors**]
 :::
 
-The **Trivalent Stabilizer Transpilation** <Ref id="23.2.1" label="§23.2.1" /> transforms the abstract stabilizer algebra of Chapter 10 into an explicit gate-level blueprint for quantum hardware. In conventional lattice surgery and surface code designs, non-planar topological connections must be laboriously routed through two-dimensional ancilla chains, introducing extensive circuit depth that degrades fault tolerance.
+The **Trivalent Stabilizer Transpilation** <Ref id="24.2.1" label="§24.2.1" /> transforms the abstract stabilizer algebra of Chapter 10 into an explicit gate-level blueprint for quantum hardware. In conventional lattice surgery and surface code designs, non-planar topological connections must be laboriously routed through two-dimensional ancilla chains, introducing extensive circuit depth that degrades fault tolerance.
 
 By utilizing reconfigurable neutral-atom shuttling arrays (such as the Harvard/QuEra architecture), physical data qubits are moved dynamically across the processor plane between laser gate zones. This dynamic connectivity permits the physical execution of 3D trivalent graph topologies without overhead SWAP gates. Consequently, the microscopic error-correction mechanism that stabilizes physical fermions against thermal graph noise can be validated on current laboratory quantum processors containing several hundred physical qubits.
 
 ---
 
-### 23.2.2 Theorem: Stabilizer Fault-Tolerance Threshold {#23.2.2}
+### 24.2.2 Theorem: Stabilizer Fault-Tolerance Threshold {#24.2.2}
 :::info[**Verification of the Pre-Geometric Error-Correction Threshold on Multi-Qubit Architectures via Random-Plaquette Mapping**]
 :::
 
 Let $\mathcal{H}_{\text{code}}$ be the logical qubit codespace implemented on a reconfigurable multi-qubit architecture subject to independent physical depolarizing noise with probability $p_g$ per two-qubit gate and effective check error rate $p_{\text{eff}} \approx 4 p_g + 2 p_s$. If the effective error rate is strictly below the code-capacity percolation threshold $p_{\text{eff}} < p_{\text{th}} \approx 0.104$ (corresponding to circuit gate threshold $p_g^* \approx 0.0098$), the logical error rate per syndrome cycle $\epsilon_L$ decays exponentially with code distance $d$ as $\epsilon_L \propto (p_{\text{eff}} / p_{\text{th}})^{\lfloor (d+1)/2 \rfloor}$, proving the operational stability of topological matter.
 
-### 23.2.2.1 Commentary: Argument Outline {#23.2.2.1}
+### 24.2.2.1 Commentary: Argument Outline {#24.2.2.1}
 :::tip[**Structure of the Stabilizer Fault-Tolerance Threshold Argument via Extraction Latency Bounds and Parity Localization**]
 :::
 
@@ -621,19 +621,19 @@ The proof proceeds by construction, establishing the empirical fault-tolerance t
 
 ---
 
-### 23.2.3 Lemma: Trivalent Edge-Coloring Gate Scheduling {#23.2.3}
+### 24.2.3 Lemma: Trivalent Edge-Coloring Gate Scheduling {#24.2.3}
 :::info[**Lower Bound on Operational Gate Depth for Trivalent Syndrome Extraction via Commutation Scheduling**]
 :::
 
 Let $G_{\text{triv}}$ be a bipartite trivalent graph with vertex degree 3 and hexagonal plaquettes of perimeter 6. Then the edge set decomposes into three disjoint matchings, enabling full vertex stabilizer $S_v$ and plaquette stabilizer $S_p$ extraction within a minimal circuit depth of exactly $\Delta t_{\min} = 4$ two-qubit gate layers without gate contention.
 
-### 23.2.3.1 Proof: Trivalent Edge-Coloring Gate Scheduling {#23.2.3.1}
+### 24.2.3.1 Proof: Trivalent Edge-Coloring Gate Scheduling {#24.2.3.1}
 :::tip[**Derivation via Commutation Scheduling**]
 :::
 
 **I. Stabilizer Support Overlap and Edge Contention**
 
-In accordance with **Trivalent Stabilizer Transpilation** <Ref id="23.2.1" label="§23.2.1" />, let $v$ be a vertex with incident edges $\{e_1, e_2, e_3\}$ and let $p_1, p_2, p_3$ be the three plaquettes sharing vertex $v$. Under the topological fermion construction of the **Logical Basis** <Ref id="10.1.1" label="§10.1.1" />, the vertex operator $S_v = \hat{Z}_{e_1} \hat{Z}_{e_2} \hat{Z}_{e_3}$ shares exactly one edge with each incident plaquette operator $S_{p_k} = \prod_{e \in \partial p_k} \hat{X}_e$.
+In accordance with **Trivalent Stabilizer Transpilation** <Ref id="24.2.1" label="§24.2.1" />, let $v$ be a vertex with incident edges $\{e_1, e_2, e_3\}$ and let $p_1, p_2, p_3$ be the three plaquettes sharing vertex $v$. Under the topological fermion construction of the **Logical Basis** <Ref id="10.1.1" label="§10.1.1" />, the vertex operator $S_v = \hat{Z}_{e_1} \hat{Z}_{e_2} \hat{Z}_{e_3}$ shares exactly one edge with each incident plaquette operator $S_{p_k} = \prod_{e \in \partial p_k} \hat{X}_e$.
 
 Each physical data qubit on edge $e$ must interact with both incident vertex ancillae and both adjacent plaquette ancillae. A physical qubit can participate in at most one entangling gate per time step. Therefore, the minimum number of gate layers $L$ required to entangle a data qubit with its four surrounding syndrome ancillae satisfies:
 
@@ -661,29 +661,29 @@ The four-layer schedule eliminates gate collisions across all edges, establishin
 
 Q.E.D.
 
-### 23.2.3.2 Commentary: Physical Significance {#23.2.3.2}
+### 24.2.3.2 Commentary: Physical Significance {#24.2.3.2}
 :::info[**Fundamental Clock Bounds on Active Error Correction**]
 :::
 
-Under the scheduling limits established in **Trivalent Edge-Coloring Gate Scheduling** <Ref id="23.2.3" label="§23.2.3" />, active quantum error correction is demonstrated to require an irreducible sequence of sequential relational steps. In classical continuum field theory, conservation laws are treated as instantaneous, continuous constraints. In Quantum Braid Dynamics, conservation laws represent active stabilization cycles executed by the underlying causal network.
+Under the scheduling limits established in **Trivalent Edge-Coloring Gate Scheduling** <Ref id="24.2.3" label="§24.2.3" />, active quantum error correction is demonstrated to require an irreducible sequence of sequential relational steps. In classical continuum field theory, conservation laws are treated as instantaneous, continuous constraints. In Quantum Braid Dynamics, conservation laws represent active stabilization cycles executed by the underlying causal network.
 
-The minimum gate depth $\Delta t_{\min} = 4$ proves that error correction cannot occur instantaneously within a single clock cycle. This operational depth explains the fundamental four-tick latency $\Delta t_{\text{corr}} = 4\tau_0$ derived in **Awareness Comonad** <Ref id="4.3.5" label="§4.3.5" />. Furthermore, this latency is consistent with the core bounds established in **Saturated Core States** <Ref id="22.1.2" label="§22.1.2" />. Measuring this four-layer extraction depth on physical multi-qubit processors directly validates the discrete scheduling limits that prevent runaway rewrite accumulation at the Planck scale.
+The minimum gate depth $\Delta t_{\min} = 4$ proves that error correction cannot occur instantaneously within a single clock cycle. This operational depth explains the fundamental four-tick latency $\Delta t_{\text{corr}} = 4\tau_0$ derived in **Awareness Comonad** <Ref id="4.3.5" label="§4.3.5" />. The scheduling constraint enters the fault-tolerance analysis (**Stabilizer Fault-Tolerance Threshold** <Ref id="24.2.2" label="§24.2.2" />). Measuring this four-layer extraction depth on physical multi-qubit processors directly validates the discrete scheduling limits that prevent runaway rewrite accumulation at the Planck scale.
 
 ---
 
-### 23.2.4 Lemma: Shuttling Transport Motional Fidelity {#23.2.4}
+### 24.2.4 Lemma: Shuttling Transport Motional Fidelity {#24.2.4}
 :::info[**Preservation of Qubit Motional Ground State via Coherent Shuttling Relocations**]
 :::
 
 Let physical qubits be transported across distance $L_{\text{shut}}$ between entangling zones using coherent optical tweezer shuttling operations $\mathcal{M}$ governed by a minimum-jerk acceleration trajectory. Then shuttling heating errors contribute an infidelity loss $\epsilon_{\text{shut}} \le 10^{-4}$ per transport cycle, preserving quantum coherence throughout non-planar syndrome routing.
 
-### 23.2.4.1 Proof: Shuttling Transport Motional Fidelity {#23.2.4.1}
+### 24.2.4.1 Proof: Shuttling Transport Motional Fidelity {#24.2.4.1}
 :::tip[**Derivation via Adiabatic Trajectory Integrals**]
 :::
 
 **I. Coherent Shuttling Protocol**
 
-Under the circuit mapping defined in **Trivalent Stabilizer Transpilation** <Ref id="23.2.1" label="§23.2.1" />, let atom $a_i$ be trapped in an optical tweezer of potential depth $U_0 \approx 1\text{ mK}$ with trap frequency $\omega_{\text{trap}} / 2\pi \approx 100\text{ kHz}$. In accordance with the scheduling constraints of **Trivalent Edge-Coloring Gate Scheduling** <Ref id="23.2.3" label="§23.2.3" />, shuttling the atom over distance $L_{\text{shut}} \approx 20\,\mu\text{m}$ at velocity $v(t)$ follows a minimum-jerk trajectory $v(t) = 30 \frac{L_{\text{shut}}}{T^3} t^2 (1 - t/T)^2$.
+Under the circuit mapping defined in **Trivalent Stabilizer Transpilation** <Ref id="24.2.1" label="§24.2.1" />, let atom $a_i$ be trapped in an optical tweezer of potential depth $U_0 \approx 1\text{ mK}$ with trap frequency $\omega_{\text{trap}} / 2\pi \approx 100\text{ kHz}$. In accordance with the scheduling constraints of **Trivalent Edge-Coloring Gate Scheduling** <Ref id="24.2.3" label="§24.2.3" />, shuttling the atom over distance $L_{\text{shut}} \approx 20\,\mu\text{m}$ at velocity $v(t)$ follows a minimum-jerk trajectory $v(t) = 30 \frac{L_{\text{shut}}}{T^3} t^2 (1 - t/T)^2$.
 
 **II. Motional Excitation and Landau-Zener Transition Probability**
 
@@ -711,23 +711,23 @@ Coherent optical tweezer shuttling incurs infidelity $\epsilon_{\text{shut}} \le
 
 Q.E.D.
 
-### 23.2.4.2 Commentary: Physical Significance {#23.2.4.2}
+### 24.2.4.2 Commentary: Physical Significance {#24.2.4.2}
 :::info[**Elimination of Planar Locality Bottlenecks in Quantum Simulators**]
 :::
 
-Within the architecture of **Shuttling Transport Motional Fidelity** <Ref id="23.2.4" label="§23.2.4" />, geometric constraints that historically prevented laboratory quantum processors from simulating three-dimensional quantum gravity models are decisively eliminated. If quantum simulation were restricted to planar nearest-neighbor couplings, the SWAP gate overhead would degrade physical error thresholds below experimental feasibility, introducing uncorrectable circuit noise and destroying topological protection.
+Within the architecture of **Shuttling Transport Motional Fidelity** <Ref id="24.2.4" label="§24.2.4" />, geometric constraints that historically prevented laboratory quantum processors from simulating three-dimensional quantum gravity models are decisively eliminated. If quantum simulation were restricted to planar nearest-neighbor couplings, the SWAP gate overhead would degrade physical error thresholds below experimental feasibility, introducing uncorrectable circuit noise and destroying topological protection.
 
 By confirming that neutral-atom shuttling executes non-planar graph geometries with negligible motional decoherence, this localization demonstrates that laboratory processors are not limited to simulating planar toy models. Quantum processors can directly instantiate the authentic three-dimensional tripartite ribbon lattices of Quantum Braid Dynamics, allowing experimentalists to benchmark the fault tolerance of physical elementary particles on programmable hardware architectures under realistic laboratory noise conditions.
 
 ---
 
-### 23.2.5 Lemma: Transversal Scheduling & Hook Error Suppression {#23.2.5}
+### 24.2.5 Lemma: Transversal Scheduling & Hook Error Suppression {#24.2.5}
 :::info[**Suppression of Fault-Pathological Hook Errors via Transversal Shuttling Coordination**]
 :::
 
 Let syndrome extraction circuits execute via dedicated ancilla zones separated by shuttling transport. Then any single physical fault on an ancilla qubit propagates to at most a weight-1 Pauli error on the data register: $\text{wt}(\hat{U}_{\text{synd}}^\dagger (\hat{E}_{\text{anc}} \otimes \mathbb{I}) \hat{U}_{\text{synd}}) \le 1$, and the effective topological code distance satisfies $d = \min \{ \text{wt}(L_{\text{logical}}) \} = 2k + 1$.
 
-### 23.2.5.1 Proof: Transversal Scheduling & Hook Error Suppression {#23.2.5.1}
+### 24.2.5.1 Proof: Transversal Scheduling & Hook Error Suppression {#24.2.5.1}
 :::tip[**Derivation via Pauli Propagation and Matchings**]
 :::
 
@@ -743,7 +743,7 @@ When an ancilla qubit interacts sequentially with multiple data qubits within a 
 
 **II. Trivalent Disjoint Matching Partition**
 
-Under the circuit transpilation of **Trivalent Stabilizer Transpilation** <Ref id="23.2.1" label="§23.2.1" /> and the schedule of **Trivalent Edge-Coloring Gate Scheduling** <Ref id="23.2.3" label="§23.2.3" />, each ancilla qubit interacts with at most one data qubit within each matching layer $l \in \{1, 2, 3\}$. Shuttling relocations $\mathcal{M}^{(l)}$ physically decouple data qubits between successive layers, moving data qubits to disjoint spatial traps.
+Under the circuit transpilation of **Trivalent Stabilizer Transpilation** <Ref id="24.2.1" label="§24.2.1" /> and the schedule of **Trivalent Edge-Coloring Gate Scheduling** <Ref id="24.2.3" label="§24.2.3" />, each ancilla qubit interacts with at most one data qubit within each matching layer $l \in \{1, 2, 3\}$. Shuttling relocations $\mathcal{M}^{(l)}$ physically decouple data qubits between successive layers, moving data qubits to disjoint spatial traps.
 
 **III. Hook Error Elimination and Homological Distance Preservation**
 
@@ -767,29 +767,29 @@ Transversal shuttling scheduling eliminates hook-error proliferation, preserving
 
 Q.E.D.
 
-### 23.2.5.2 Commentary: Physical Significance {#23.2.5.2}
+### 24.2.5.2 Commentary: Physical Significance {#24.2.5.2}
 :::info[**Structural Integrity of Topological Protection under Circuit Faults**]
 :::
 
-As established by the derivation of **Transversal Scheduling & Hook Error Suppression** <Ref id="23.2.5" label="§23.2.5" />, circuit-level noise does not compromise the homological distance of the stabilizer code. In superficial analyses of quantum error correction, fault tolerance is frequently assumed to follow trivially from the code's static matrix definitions without regard to error propagation during syndrome extraction. In physical architectures, however, the dynamic propagation of errors during syndrome readout often halves the code's effective protection.
+As established by the derivation of **Transversal Scheduling & Hook Error Suppression** <Ref id="24.2.5" label="§24.2.5" />, circuit-level noise does not compromise the homological distance of the stabilizer code. In superficial analyses of quantum error correction, fault tolerance is frequently assumed to follow trivially from the code's static matrix definitions without regard to error propagation during syndrome extraction. In physical architectures, however, the dynamic propagation of errors during syndrome readout often halves the code's effective protection.
 
 By demonstrating that trivalent edge matchings combined with shuttling isolation restrict error propagation to weight-1 faults, QBD establishes that laboratory processors preserve full topological protection across all gate rounds. This confirms that the topological fermion stability derived in the **Logical Basis** <Ref id="10.1.1" label="§10.1.1" /> remains completely robust when compiled onto real physical hardware, ensuring that logical protection matches the underlying algebraic code design.
 
 ---
 
-### 23.2.6 Lemma: Dual Gauge Mapping & Bond Percolation {#23.2.6}
+### 24.2.6 Lemma: Dual Gauge Mapping & Bond Percolation {#24.2.6}
 :::info[**Mapping of Stabilizer Syndrome Extraction to Dual Bond Percolation via Gauge Duality**]
 :::
 
 Let syndrome measurements be performed on the 3D space-time graph under independent phenomenological bit-flip and phase-flip errors with effective check error probability $p_{\text{eff}}$. Under minimum-weight perfect matching (MWPM) decoding, error-chain propagation maps to the 3D random-plaquette gauge model (RPGM) along the Nishimori line, exhibiting a code-capacity percolation threshold at $p_{\text{th}} \approx 0.104$.
 
-### 23.2.6.1 Proof: Dual Gauge Mapping & Bond Percolation {#23.2.6.1}
+### 24.2.6.1 Proof: Dual Gauge Mapping & Bond Percolation {#24.2.6.1}
 :::tip[**Derivation via Dual Gauge Statistical Mechanics**]
 :::
 
 **I. Space-Time Graph Construction**
 
-Let the syndrome extraction sequence define a 3D space-time matching graph $\mathcal{G}_{\text{ST}} = (V_{\text{ST}}, E_{\text{ST}})$, where spatial edges represent physical data qubit errors and temporal edges represent syndrome measurement errors. In accordance with **Transversal Scheduling & Hook Error Suppression** <Ref id="23.2.5" label="§23.2.5" /> and the shuttling preservation of **Shuttling Transport Motional Fidelity** <Ref id="23.2.4" label="§23.2.4" />, physical faults generate isolated defect pairs on $\mathcal{G}_{\text{ST}}$.
+Let the syndrome extraction sequence define a 3D space-time matching graph $\mathcal{G}_{\text{ST}} = (V_{\text{ST}}, E_{\text{ST}})$, where spatial edges represent physical data qubit errors and temporal edges represent syndrome measurement errors. In accordance with **Transversal Scheduling & Hook Error Suppression** <Ref id="24.2.5" label="§24.2.5" /> and the shuttling preservation of **Shuttling Transport Motional Fidelity** <Ref id="24.2.4" label="§24.2.4" />, physical faults generate isolated defect pairs on $\mathcal{G}_{\text{ST}}$.
 
 **II. Statistical Mechanics Mapping to the Random-Plaquette Gauge Model**
 
@@ -821,23 +821,23 @@ The syndrome extraction failure threshold maps to bond percolation in the dual 3
 
 Q.E.D.
 
-### 23.2.6.2 Commentary: Physical Significance {#23.2.6.2}
+### 24.2.6.2 Commentary: Physical Significance {#24.2.6.2}
 :::info[**Statistical Mechanics Equivalence of Graph Error Correction via Dual Gauges**]
 :::
 
-Under the dual gauge mapping formalizing **Dual Gauge Mapping & Bond Percolation** <Ref id="23.2.6" label="§23.2.6" />, the stability of pre-geometric spacetime is connected directly to universal phase transitions in disordered statistical systems. Below the critical threshold $p_{\text{th}} \approx 0.104$, error syndromes form isolated, finite droplike clusters that can be paired and neutralized by MWPM decoders with near-certainty, maintaining the integrity of the encoded logical state. This confinement of defect chains ensures that local syndrome noise remains safely sequestered from macroscopic topological observables.
+Under the dual gauge mapping formalizing **Dual Gauge Mapping & Bond Percolation** <Ref id="24.2.6" label="§24.2.6" />, the stability of pre-geometric spacetime is connected directly to universal phase transitions in disordered statistical systems. Below the critical threshold $p_{\text{th}} \approx 0.104$, error syndromes form isolated, finite droplike clusters that can be paired and neutralized by MWPM decoders with near-certainty, maintaining the integrity of the encoded logical state. This confinement of defect chains ensures that local syndrome noise remains safely sequestered from macroscopic topological observables.
 
 Above the percolation threshold, error clusters span the system boundaries, triggering logical failures that disorder the codespace into a mixed topological phase. This correspondence establishes that the topological stability of matter in Quantum Braid Dynamics is protected by the identical thermodynamic phase boundary that prevents flux percolation in disordered gauge systems, proving the universality of the underlying code protection across diverse physical quantum architectures.
 
 ---
 
-### 23.2.7 Proof: Stabilizer Fault-Tolerance Threshold {#23.2.7}
+### 24.2.7 Proof: Stabilizer Fault-Tolerance Threshold {#24.2.7}
 :::tip[**Synthesis of Circuit Depth and Percolation Threshold via Statistical Mechanics**]
 :::
 
 **I. Noise Model Representation**
 
-Let physical two-qubit entangling gates execute with depolarizing error probability $p_g$, physical shuttling operations execute with error $p_s \le 10^{-4} \ll p_g$ in accordance with **Shuttling Transport Motional Fidelity** <Ref id="23.2.4" label="§23.2.4" />, and measurement execute with error $p_m$. Under **Trivalent Edge-Coloring Gate Scheduling** <Ref id="23.2.3" label="§23.2.3" />, each syndrome round comprises four gate layers. The effective physical error rate per stabilizer check evaluates to:
+Let physical two-qubit entangling gates execute with depolarizing error probability $p_g$, physical shuttling operations execute with error $p_s \le 10^{-4} \ll p_g$ in accordance with **Shuttling Transport Motional Fidelity** <Ref id="24.2.4" label="§24.2.4" />, and measurement execute with error $p_m$. Under **Trivalent Edge-Coloring Gate Scheduling** <Ref id="24.2.3" label="§24.2.3" />, each syndrome round comprises four gate layers. The effective physical error rate per stabilizer check evaluates to:
 
 $$
 p_{\text{eff}} = 1 - (1 - p_g)^4 (1 - p_s)^2 \approx 4 p_g + 2 p_s
@@ -845,7 +845,7 @@ $$
 
 **II. Statistical Mechanics Mapping**
 
-Under minimum-weight perfect matching (MWPM) decoding, the propagation of error syndromes across successive rounds maps to the 3D random-plaquette gauge model on the dual space-time lattice as established in **Dual Gauge Mapping & Bond Percolation** <Ref id="23.2.6" label="§23.2.6" />. In accordance with **Transversal Scheduling & Hook Error Suppression** <Ref id="23.2.5" label="§23.2.5" />, the absence of hook errors ensures independent error chains.
+Under minimum-weight perfect matching (MWPM) decoding, the propagation of error syndromes across successive rounds maps to the 3D random-plaquette gauge model on the dual space-time lattice as established in **Dual Gauge Mapping & Bond Percolation** <Ref id="24.2.6" label="§24.2.6" />. In accordance with **Transversal Scheduling & Hook Error Suppression** <Ref id="24.2.5" label="§24.2.5" />, the absence of hook errors ensures independent error chains.
 
 **III. Threshold Evaluation**
 
@@ -869,19 +869,19 @@ The multi-qubit processor benchmark demonstrates exponential suppression of logi
 
 Q.E.D.
 
-### 23.2.7.1 Calculation: Trivalent Stabilizer MWPM Threshold Simulation {#23.2.7.1}
+### 24.2.7.1 Calculation: Trivalent Stabilizer MWPM Threshold Simulation {#24.2.7.1}
 
 :::note[**Evaluation of 3D Trivalent Stabilizer Fault-Tolerance Threshold via Space-Time Matching Simulation**]
 :::
 
-Verification of the circuit-level fault-tolerance threshold and exponential error suppression established in the **Stabilizer Fault-Tolerance Threshold Proof** <Ref id="23.2.7" label="§23.2.7" /> within the architecture of **Trivalent Stabilizer Transpilation** <Ref id="23.2.1" label="§23.2.1" /> is based on the following protocol:
+Verification of the circuit-level fault-tolerance threshold and exponential error suppression derived in **Stabilizer Fault-Tolerance Threshold** <Ref id="24.2.7" label="§24.2.7" /> within the architecture of **Trivalent Stabilizer Transpilation** <Ref id="24.2.1" label="§24.2.1" /> is based on the following protocols:
 
 1.  **Space-Time Decoding Lattice Setup:** Initialize 3D space-time syndrome matching graphs across code distances $d \in \{3, 5, 7, 9\}$ with four extraction layers per round.
 2.  **Depolarizing Noise Injection:** Apply two-qubit gate error rates $p_g \in [0.004, 0.020]$ across 2000 trials per parameter configuration to evaluate the effective check error rate $p_{\text{eff}} = 1 - (1 - p_g)^4$.
 3.  **Threshold Crossing Identification:** Locate the scale-invariant threshold crossing point $p_g^* \approx 0.0098$ ($0.98\%$) and verify exponential suppression of logical errors with increasing distance $d$ in the sub-threshold regime $p_g < p_g^*$.
 
 ```python
-# §23.2.7.1  -  Trivalent Stabilizer MWPM Threshold Simulation
+# §24.2.7.1  -  Trivalent Stabilizer MWPM Threshold Simulation
 # Evaluates 3D space-time matching threshold and logical error scaling
 
 import numpy as np
@@ -950,7 +950,7 @@ def run_stabilizer_threshold_simulation():
 
     output_lines = [
         "-" * 78,
-        "§23.2.7.1 Trivalent Stabilizer MWPM Threshold Simulation",
+        "§24.2.7.1 Trivalent Stabilizer MWPM Threshold Simulation",
         "-" * 78,
         f"Extraction Circuit Layers L: {c_factor:.0f} (Minimal Commutation Depth)",
         f"Code-Capacity Percolation Threshold p_th: {p_code_th:.4f} (10.4%)",
@@ -978,7 +978,7 @@ if __name__ == "__main__":
 **Simulation Results:**
 ```text
 ------------------------------------------------------------------------------
-§23.2.7.1 Trivalent Stabilizer MWPM Threshold Simulation
+§24.2.7.1 Trivalent Stabilizer MWPM Threshold Simulation
 ------------------------------------------------------------------------------
 Extraction Circuit Layers L: 4 (Minimal Commutation Depth)
 Code-Capacity Percolation Threshold p_th: 0.1040 (10.4%)
@@ -1005,19 +1005,19 @@ The numerical simulation of the space-time syndrome matching graph confirms that
 
 ---
 
-### 23.2.Z Implications and Synthesis {#23.2.Z}
-:::note[**Synthesis of Section 23.2**]
+### 24.2.Z Implications and Synthesis {#24.2.Z}
+:::note[**Synthesis of Section 24.2**]
 :::
 
-The compilation and execution of trivalent stabilizer codes on reconfigurable quantum processors prove that topological matter is an operationally verifiable quantum error-correcting code. By transpiling non-planar graph parity checks into minimal four-layer shuttling circuits under **Trivalent Stabilizer Transpilation** <Ref id="23.2.1" label="§23.2.1" />, physical multi-qubit hardware can emulate the microscopic error-suppression architecture of pre-geometric spacetime.
+The compilation and execution of trivalent stabilizer codes on reconfigurable quantum processors prove that topological matter is an operationally verifiable quantum error-correcting code. By transpiling non-planar graph parity checks into minimal four-layer shuttling circuits under **Trivalent Stabilizer Transpilation** <Ref id="24.2.1" label="§24.2.1" />, physical multi-qubit hardware can emulate the microscopic error-suppression architecture of pre-geometric spacetime.
 
-Through the execution of these circuits, physical processor arrays reproduce the identical bond percolation threshold established in **Stabilizer Fault-Tolerance Threshold** <Ref id="23.2.2" label="§23.2.2" /> ($p_{\text{th}} \approx 0.104$, corresponding to $p_g^* \approx 0.98\%$). This threshold confirms that the topological protection derived from ribbon crossings prevents error proliferation, demonstrating that the four-tick latency of the **Awareness Comonad** <Ref id="4.3.5" label="§4.3.5" /> represents an optimal quantum circuit schedule.
+Through the execution of these circuits, physical processor arrays reproduce the identical bond percolation threshold established in **Stabilizer Fault-Tolerance Threshold** <Ref id="24.2.2" label="§24.2.2" /> ($p_{\text{th}} \approx 0.104$, corresponding to $p_g^* \approx 0.98\%$). This threshold confirms that the topological protection derived from ribbon crossings prevents error proliferation, demonstrating that the four-tick latency of the **Awareness Comonad** <Ref id="4.3.5" label="§4.3.5" /> represents an optimal quantum circuit schedule.
 
 This digital quantum verification bridges abstract braid topology with contemporary quantum information engineering. Topological fermions are confirmed to be self-correcting logical code states that can be engineered, initialized, and benchmarked on laboratory quantum processors. Having established the digital verification of matter stabilizers, attention turns naturally to precision laboratory probes of the continuous spacetime metric: testing holographic phase noise and discrete metric jitter in dual-cavity laser interferometers.
 
 ---
 
-## 23.3 Interferometric Discreteness & Phase Noise {#23.3}
+## 24.3 Interferometric Discreteness & Phase Noise {#24.3}
 
 If spacetime is emergent from a discrete network of causal graph rewrites, macroscopic light beams traversing spatial intervals must experience microscopic phase fluctuations. In continuous General Relativity, the propagation of light through a classical vacuum is perfectly smooth, producing deterministic optical path lengths governed by smooth geodesics. The entry paradox of interferometric verification is that naive models of Planck-scale discreteness predict stochastic phase jitter that is already experimentally ruled out by high-precision optical instruments.
 
@@ -1027,7 +1027,7 @@ Quantum Braid Dynamics resolves this apparent contradiction through the macrosco
 
 ---
 
-### 23.3.1 Definition: Discrete Metric Phase Shift Operator {#23.3.1}
+### 24.3.1 Definition: Discrete Metric Phase Shift Operator {#24.3.1}
 :::tip[**Characterization of Optical Phase Jitter via Discrete Causal Path Integrals**]
 :::
 
@@ -1048,17 +1048,17 @@ where $N_L \approx L / \ell_0$ is the total count of causal lattice edges along 
     where $\delta \hat{L} = \hat{L} - \langle \hat{L} \rangle$.
 2.  **Apparent Strain Spectral Density:** The cross-power spectral density $S_h(f)$ characterizes the strain fluctuations in units of $\text{Hz}^{-1/2}$, defined via the Fourier transform of the length auto-correlation function: $S_h(f) = \frac{4}{L^2} \int_0^\infty \langle \delta L(0) \delta L(t) \rangle \cos(2\pi f t) \, \mathrm{d}t$.
 
-### 23.3.1.1 Commentary: Phase Accumulation Mechanics {#23.3.1.1}
+### 24.3.1.1 Commentary: Phase Accumulation Mechanics {#24.3.1.1}
 :::info[**Microscopic Origin of Optical Jitter in Discrete Relational Spacetime**]
 :::
 
-Within the formulation of **Discrete Metric Phase Shift Operator** <Ref id="23.3.1" label="§23.3.1" />, the physical bridge connecting discrete graph kinematics with optical interferometry is established. In classical electrodynamics, a laser beam propagating through a static metric acquires a continuous phase $\Phi = \omega_0 L / c$. In Quantum Braid Dynamics, space does not possess a static, pre-existing length; length is an emergent statistical observable derived from the total count of traversed causal edges.
+Within the formulation of **Discrete Metric Phase Shift Operator** <Ref id="24.3.1" label="§24.3.1" />, the physical bridge connecting discrete graph kinematics with optical interferometry is established. In classical electrodynamics, a laser beam propagating through a static metric acquires a continuous phase $\Phi = \omega_0 L / c$. In Quantum Braid Dynamics, space does not possess a static, pre-existing length; length is an emergent statistical observable derived from the total count of traversed causal edges.
 
-Because the underlying causal graph evolves via stochastic rewrites under the **Master Equation** <Ref id="5.2.2" label="§5.2.2" />, the number of edges connecting two mirrors fluctuates slightly over time. Each discrete rewrite update adds or removes a quantum of spatial displacement $\ell_0$, inducing tiny fluctuations in the instantaneous optical path length. Calculating the correlation structure of these fluctuations reveals how microscopic graph granularity manifests as measurable phase noise in macroscopic optical cavities.
+Because the underlying causal graph evolves via stochastic rewrites under the master equation (**Macroscopic Evolution** <Ref id="5.2.2" label="§5.2.2" />), the number of edges connecting two mirrors fluctuates slightly over time. Each discrete rewrite update adds or removes a quantum of spatial displacement $\ell_0$, inducing tiny fluctuations in the instantaneous optical path length. Calculating the correlation structure of these fluctuations reveals how microscopic graph granularity manifests as measurable phase noise in macroscopic optical cavities.
 
 ---
 
-### 23.3.2 Theorem: Holographic Phase Jitter Bound {#23.3.2}
+### 24.3.2 Theorem: Holographic Phase Jitter Bound {#24.3.2}
 :::info[**Suppression of Observable Interferometric Noise via Quantum Stabilizer Protection**]
 :::
 
@@ -1070,7 +1070,7 @@ $$
 
 yielding $S_h(1\text{ kHz}) \approx 3.8 \times 10^{-50}\,\text{Hz}^{-1}$ ($\sqrt{S_h} \approx 1.9 \times 10^{-25}\,\text{Hz}^{-1/2}$) in the audio detection band and precluding unphysical low-frequency Planckian noise, maintaining strict consistency with empirical null bounds.
 
-### 23.3.2.1 Commentary: Argument Outline {#23.3.2.1}
+### 24.3.2.1 Commentary: Argument Outline {#24.3.2.1}
 :::tip[**Structure of the Holographic Phase Jitter Bound Argument via Common-Mode Cancellation and Code-Distance Suppression**]
 :::
 
@@ -1101,19 +1101,19 @@ The proof proceeds by construction, establishing that stabilizer error correctio
 
 ---
 
-### 23.3.3 Lemma: Diamond Intersection & Dilatation Cancellation {#23.3.3}
+### 24.3.3 Lemma: Diamond Intersection & Dilatation Cancellation {#24.3.3}
 :::info[**Cancellation of Correlated Edge Jitter along Co-Propagating Laser Paths via Common-Mode Geometry**]
 :::
 
 Let the forward and returning optical paths in a cavity of length $L$ traverse shared causal diamonds $\Diamond(u, v)$ within round-trip transit time $T_{\text{rt}} = 2L / c$. Then correlated graph rewrites occurring within the intersection volume $\Diamond_x \cap \Diamond_y$ are identically cancelled in the differential phase observable $\Delta \hat{\Phi}_{\text{diff}} = \hat{\Phi}_x - \hat{\Phi}_y$, satisfying common-mode noise elimination.
 
-### 23.3.3.1 Proof: Diamond Intersection & Dilatation Cancellation {#23.3.3.1}
+### 24.3.3.1 Proof: Diamond Intersection & Dilatation Cancellation {#24.3.3.1}
 :::tip[**Derivation via Spacetime Diamond Intersections**]
 :::
 
 **I. Causal Diamond Overlap Geometry**
 
-In accordance with the **Discrete Metric Phase Shift Operator** <Ref id="23.3.1" label="§23.3.1" />, let $\gamma_x(t)$ and $\gamma_y(t)$ denote the spatial trajectories of the two orthogonal arms of the Michelson interferometer originating at the beam splitter vertex $v_{\text{BS}}$. The causal diamond of the round-trip trajectory in the $x$-arm is defined by the intersection of the future cone of departure and past cone of arrival:
+In accordance with the **Discrete Metric Phase Shift Operator** <Ref id="24.3.1" label="§24.3.1" />, let $\gamma_x(t)$ and $\gamma_y(t)$ denote the spatial trajectories of the two orthogonal arms of the Michelson interferometer originating at the beam splitter vertex $v_{\text{BS}}$. The causal diamond of the round-trip trajectory in the $x$-arm is defined by the intersection of the future cone of departure and past cone of arrival:
 
 $$
 \Diamond_x = J^+(v_{\text{BS}}, 0) \cap J^-(v_{\text{BS}}, T_{\text{rt}})
@@ -1129,7 +1129,7 @@ $$
 \hat{h}_{\mu\nu}(u) = \frac{1}{3} \hat{h}_{\text{iso}}(u) \eta_{\mu\nu} + \hat{\sigma}_{\mu\nu}(u)
 $$
 
-Because the causal graph in equilibrium preserves spatial isotropy under the **Master Equation** <Ref id="5.2.2" label="§5.2.2" />, the isotropic component $\hat{h}_{\text{iso}}$ is spatially symmetric across the vertex neighborhood, yielding equal metric perturbations along orthogonal spatial directions: $h_{xx} = h_{yy} = \frac{1}{3} h_{\text{iso}}$.
+Because the causal graph in equilibrium preserves spatial isotropy under the master equation (**Macroscopic Evolution** <Ref id="5.2.2" label="§5.2.2" />), the isotropic component $\hat{h}_{\text{iso}}$ is spatially symmetric across the vertex neighborhood, yielding equal metric perturbations along orthogonal spatial directions: $h_{xx} = h_{yy} = \frac{1}{3} h_{\text{iso}}$.
 
 **III. Optical Metric Round-Trip Phase Integral and Subtraction**
 
@@ -1157,29 +1157,29 @@ Common-mode causal updates cancel in differential interferometry, leaving only t
 
 Q.E.D.
 
-### 23.3.3.2 Commentary: Physical Significance {#23.3.3.2}
+### 24.3.3.2 Commentary: Physical Significance {#24.3.3.2}
 :::info[**Suppression of Spacetime Jitter in Symmetric Optical Baselines**]
 :::
 
-Under the geometric cancellation demonstrated in **Diamond Intersection & Dilatation Cancellation** <Ref id="23.3.3" label="§23.3.3" />, macroscopic objects and precision optical instruments are shown to be protected from microscopic Planckian jitter. In unconstrained stochastic spacetime models, length fluctuations along independent paths are treated as uncorrelated random walks, which would cause astronomical objects to blur and optical cavities to suffer intolerable phase drift.
+Under the geometric cancellation demonstrated in **Diamond Intersection & Dilatation Cancellation** <Ref id="24.3.3" label="§24.3.3" />, macroscopic objects and precision optical instruments are shown to be protected from microscopic Planckian jitter. In unconstrained stochastic spacetime models, length fluctuations along independent paths are treated as uncorrelated random walks, which would cause astronomical objects to blur and optical cavities to suffer intolerable phase drift.
 
 In Quantum Braid Dynamics, causal updates are bounded by the intersecting geometry of spacetime causal diamonds. Because orthogonal interferometer arms share common causal origins at the beam splitter, symmetric updates to the graph metric affect both paths identically. The differential architecture of Michelson interferometers naturally subtracts these isotropic fluctuations, shielding optical measurements from raw Planckian fluctuations while preserving sensitivity to genuine non-local signals.
 
 ---
 
-### 23.3.4 Lemma: Transverse Quadrupolar Metric Shear Projection {#23.3.4}
+### 24.3.4 Lemma: Transverse Quadrupolar Metric Shear Projection {#24.3.4}
 :::info[**Isolation of Trace-Free Metric Fluctuations in Differential Interferometer Ports via Quadrupolar Mode Projections**]
 :::
 
 Let the differential arm phase $\Delta \hat{\Phi}_{\text{diff}}$ be measured at the dark port of a Michelson interferometer. Then the optical phase observable isolates the transverse traceless quadrupolar metric shear mode $\hat{\sigma}_{\text{quad}} = \frac{1}{2}(\hat{\sigma}_{11} - \hat{\sigma}_{22})$, decoupling from scalar density perturbations and longitudinal compression modes.
 
-### 23.3.4.1 Proof: Transverse Quadrupolar Metric Shear Projection {#23.3.4.1}
+### 24.3.4.1 Proof: Transverse Quadrupolar Metric Shear Projection {#24.3.4.1}
 :::tip[**Derivation via Quadrupolar Mode Decomposition**]
 :::
 
 **I. Metric Shear Decomposition**
 
-Following **Diamond Intersection & Dilatation Cancellation** <Ref id="23.3.3" label="§23.3.3" />, the traceless metric fluctuation tensor $\hat{\sigma}_{ij}$ in Cartesian coordinates aligned with the interferometer arms decomposes into helicity-2 and vector components:
+Following **Diamond Intersection & Dilatation Cancellation** <Ref id="24.3.3" label="§24.3.3" />, the traceless metric fluctuation tensor $\hat{\sigma}_{ij}$ in Cartesian coordinates aligned with the interferometer arms decomposes into helicity-2 and vector components:
 
 $$
 \hat{\sigma}_{ij} = \hat{\sigma}_+ e_{ij}^+ + \hat{\sigma}_\times e_{ij}^\times + \hat{\sigma}_i^V
@@ -1189,7 +1189,7 @@ where $e_{ij}^+ = \frac{1}{\sqrt{2}}(\hat{x}_i \hat{x}_j - \hat{y}_i \hat{y}_j)$
 
 **II. Optical Path Integral Evaluation**
 
-In accordance with the **Discrete Metric Phase Shift Operator** <Ref id="23.3.1" label="§23.3.1" />, the laser mode propagating along arm $x$ experiences instantaneous optical path displacement $\delta \hat{L}_x(t) = \frac{1}{2} \int_0^L \hat{\sigma}_{11}(x, t) \, dx$. Similarly, the beam propagating along arm $y$ experiences $\delta \hat{L}_y(t) = \frac{1}{2} \int_0^L \hat{\sigma}_{22}(y, t) \, dy$.
+In accordance with the **Discrete Metric Phase Shift Operator** <Ref id="24.3.1" label="§24.3.1" />, the laser mode propagating along arm $x$ experiences instantaneous optical path displacement $\delta \hat{L}_x(t) = \frac{1}{2} \int_0^L \hat{\sigma}_{11}(x, t) \, dx$. Similarly, the beam propagating along arm $y$ experiences $\delta \hat{L}_y(t) = \frac{1}{2} \int_0^L \hat{\sigma}_{22}(y, t) \, dy$.
 
 **III. Quadrupolar Projection**
 
@@ -1207,35 +1207,35 @@ The differential optical observable projects strictly onto the transverse tracel
 
 Q.E.D.
 
-### 23.3.4.2 Commentary: Physical Significance {#23.3.4.2}
+### 24.3.4.2 Commentary: Physical Significance {#24.3.4.2}
 :::info[**Decoupling of Optical Probes from Longitudinal Density Fluctuations**]
 :::
 
-Through the formal derivation of **Transverse Quadrupolar Metric Shear Projection** <Ref id="23.3.4" label="§23.3.4" />, the specific gravitational degrees of freedom probed by laser interferometry are rigorously isolated. In naive phenomenological models of quantum spacetime, all metric components are frequently assumed to fluctuate with equal magnitude, leading to unphysical predictions of scalar breathing noise and excessive longitudinal phase blurring that contradict laboratory constraints.
+Through the formal derivation of **Transverse Quadrupolar Metric Shear Projection** <Ref id="24.3.4" label="§24.3.4" />, the specific gravitational degrees of freedom probed by laser interferometry are rigorously isolated. In naive phenomenological models of quantum spacetime, all metric components are frequently assumed to fluctuate with equal magnitude, leading to unphysical predictions of scalar breathing noise and excessive longitudinal phase blurring that contradict laboratory constraints.
 
 By establishing that the differential optical observable couples exclusively to the traceless quadrupolar shear mode $\hat{\sigma}_+$, QBD proves that laser interferometers act as pristine transverse spatial filters. Scalar graph rewrites that alter local vertex density without shearing space are completely invisible at the interferometer dark port. This geometric decoupling protects high-precision optical cavities from scalar fluctuations, drastically reducing the baseline noise floor in experimental tests of spacetime discreteness.
 
 ---
 
-### 23.3.5 Lemma: Comonadic Stabilizer Resolvent Filtering {#23.3.5}
+### 24.3.5 Lemma: Comonadic Stabilizer Resolvent Filtering {#24.3.5}
 :::info[**Power-Law Filtering of Observable Fluctuations by the Macroscopic Stabilizer Codespace**]
 :::
 
 Let the causal graph be maintained in the ground codespace by the comonadic stabilizer projector $\hat{P}_{\mathcal{S}}$ with effective recovery latency $\tau_{\text{corr}} = 4\tau_0$. Then the resolvent operator $(\mathbb{I} - \mathcal{T} e^{-i 2\pi f \tau_0})^{-1}$ acts as a spectral high-pass filter, suppressing the shear auto-correlation spectrum quadratically as $S_\sigma(f) \propto f^2$ for frequencies $f \tau_{\text{corr}} \ll 1$.
 
-### 23.3.5.1 Proof: Comonadic Stabilizer Resolvent Filtering {#23.3.5.1}
+### 24.3.5.1 Proof: Comonadic Stabilizer Resolvent Filtering {#24.3.5.1}
 :::tip[**Derivation via Projection Operator Spectral Filtering**]
 :::
 
 **I. Stabilizer Projector and Liouvillian Superoperator Spectrum**
 
-Under the optical observables defined in **Discrete Metric Phase Shift Operator** <Ref id="23.3.1" label="§23.3.1" />, let $\hat{\sigma}$ be a localized metric shear operator acting on the graph edges. The open-system evolution of the causal network is governed by the Master Equation Liouvillian superoperator:
+Under the optical observables defined in **Discrete Metric Phase Shift Operator** <Ref id="24.3.1" label="§24.3.1" />, let $\hat{\sigma}$ be a localized metric shear operator acting on the graph edges. The open-system evolution of the causal network is governed by the Master Equation Liouvillian superoperator:
 
 $$
 \mathcal{L} \rho = -\frac{i}{\hbar} [\hat{H}, \rho] + \sum_k \left( \hat{L}_k \rho \hat{L}_k^\dagger - \frac{1}{2}\{\hat{L}_k^\dagger \hat{L}_k, \rho\} \right)
 $$
 
-under the **Master Equation** <Ref id="5.2.2" label="§5.2.2" />. The comonadic stabilizer projector $\hat{P}_{\mathcal{S}}$ applies every sequencer tick $\tau_0$ (**Awareness Comonad** <Ref id="4.3.5" label="§4.3.5" />), projecting the state into the codespace with syndrome relaxation rate $\gamma_{\text{stab}} = 1/\tau_{\text{corr}} = 1/(4\tau_0)$. The Liouvillian spectrum decomposes into the invariant codespace eigenvalue $\lambda_0 = 0$ and error syndrome decay modes with $\operatorname{Re}(\lambda_k) \le -\gamma_{\text{stab}}$.
+under the master equation (**Macroscopic Evolution** <Ref id="5.2.2" label="§5.2.2" />). The comonadic stabilizer projector $\hat{P}_{\mathcal{S}}$ applies every sequencer tick $\tau_0$ (**Awareness Comonad** <Ref id="4.3.5" label="§4.3.5" />), projecting the state into the codespace with syndrome relaxation rate $\gamma_{\text{stab}} = 1/\tau_{\text{corr}} = 1/(4\tau_0)$. The Liouvillian spectrum decomposes into the invariant codespace eigenvalue $\lambda_0 = 0$ and error syndrome decay modes with $\operatorname{Re}(\lambda_k) \le -\gamma_{\text{stab}}$.
 
 **II. Resolvent Superoperator Frequency Response**
 
@@ -1277,29 +1277,29 @@ The comonadic resolvent operator acts as an exact high-pass spectral filter, sup
 
 Q.E.D.
 
-### 23.3.5.2 Commentary: Physical Significance {#23.3.5.2}
+### 24.3.5.2 Commentary: Physical Significance {#24.3.5.2}
 :::info[**Stabilizer Error Correction as a High-Pass Filter on Spacetime Noise**]
 :::
 
-As established in **Comonadic Stabilizer Resolvent Filtering** <Ref id="23.3.5" label="§23.3.5" />, active error suppression resolves the apparent conflict between discrete quantum spacetime and precision interferometric null results. When theorists model quantum gravity foam as a passive random walk or uncorrelated stochastic metric jitter, the noise spectral density is flat (white noise, $S \sim \text{const}$), which predicts large low-frequency displacements that conflict with experimental upper bounds from LIGO and GEO600.
+As established in **Comonadic Stabilizer Resolvent Filtering** <Ref id="24.3.5" label="§24.3.5" />, active error suppression resolves the apparent conflict between discrete quantum spacetime and precision interferometric null results. When theorists model quantum gravity foam as a passive random walk or uncorrelated stochastic metric jitter, the noise spectral density is flat (white noise, $S \sim \text{const}$), which predicts large low-frequency displacements that conflict with experimental upper bounds from LIGO and GEO600.
 
 In Quantum Braid Dynamics, the universe actively error-corrects itself against metric deviations. The comonadic stabilizer acts as an active feedback loop that rapidly identifies and corrects spatial fluctuations before they can accumulate into macroscopic drift. This active stabilization functions as a mathematical high-pass filter, forcing observable strain noise to vanish as $f \to 0$. This explains why the Fermilab Holometer observed no anomalous noise at kilohertz frequencies, while preserving the existence of discrete quantum geometry at megahertz frequencies.
 
 ---
 
-### 23.3.6 Lemma: Cavity Correlation Transfer Function {#23.3.6}
+### 24.3.6 Lemma: Cavity Correlation Transfer Function {#24.3.6}
 :::info[**Macroscopic Optical Noise Scaling via Cavity Window Convolutions**]
 :::
 
 Let laser light traverse an optical cavity of arm length $L$ with one-way transit time $\tau_{\text{cav}} = L / c$. Then the macroscopic optical transfer function is given by the convolution of the microscopic shear spectrum with the cavity transit window, establishing a characteristic correlation frequency $f_{\text{corr}} = c / (2\pi L)$ above which strain noise transitions from quadratic suppression to the holographic white-noise plateau.
 
-### 23.3.6.1 Proof: Cavity Correlation Transfer Function {#23.3.6.1}
+### 24.3.6.1 Proof: Cavity Correlation Transfer Function {#24.3.6.1}
 :::tip[**Derivation via Optical Transit Window Convolution**]
 :::
 
 **I. Optical Averaging Kernel**
 
-In accordance with the **Discrete Metric Phase Shift Operator** <Ref id="23.3.1" label="§23.3.1" />, let light propagate along arm $x$ from $s = 0$ to $s = L$. The accumulated phase represents the convolution of the instantaneous metric shear with the light transit boxcar window $w(t) = \frac{1}{\tau_{\text{cav}}} \Theta(t) \Theta(\tau_{\text{cav}} - t)$:
+In accordance with the **Discrete Metric Phase Shift Operator** <Ref id="24.3.1" label="§24.3.1" />, let light propagate along arm $x$ from $s = 0$ to $s = L$. The accumulated phase represents the convolution of the instantaneous metric shear with the light transit boxcar window $w(t) = \frac{1}{\tau_{\text{cav}}} \Theta(t) \Theta(\tau_{\text{cav}} - t)$:
 
 $$
 \delta \hat{\Phi}(t) = \frac{\omega_0 L}{c} \int_{-\infty}^\infty w(t - t') \hat{\sigma}_+(t') \, dt'
@@ -1315,7 +1315,7 @@ $$
 
 **III. Composite Strain Spectrum Assembly**
 
-Combining the cavity transfer response with the comonadic high-pass filter from **Comonadic Stabilizer Resolvent Filtering** <Ref id="23.3.5" label="§23.3.5" /> across the spatial baseline $L$ yields the effective macroscopic strain spectral density:
+Combining the cavity transfer response with the comonadic high-pass filter from **Comonadic Stabilizer Resolvent Filtering** <Ref id="24.3.5" label="§24.3.5" /> across the spatial baseline $L$ yields the effective macroscopic strain spectral density:
 
 $$
 S_h(f) = S_0 \frac{(2\pi f \tau_{\text{cav}})^2}{1 + (2\pi f \tau_{\text{cav}})^2}
@@ -1329,27 +1329,27 @@ The macroscopic cavity establishes a smooth, continuous rational transfer functi
 
 Q.E.D.
 
-### 23.3.6.2 Commentary: Physical Significance {#23.3.6.2}
+### 24.3.6.2 Commentary: Physical Significance {#24.3.6.2}
 :::info[**Unification of Microscopic Discreteness and Macroscopic Cavity Metrology**]
 :::
 
-As established by the **Cavity Correlation Transfer Function** <Ref id="23.3.6" label="§23.3.6" />, cavity transit dynamics bridge Planck-scale causal updates with macroscopic experimental baselines. Rather than predicting an unphysical step function or an arbitrary spectral cut-off, the theory derives a smooth rational filter whose corner frequency is determined by the speed of light across the apparatus baseline: $f_{\text{corr}} = c / (2\pi L) \approx 1.2\text{ MHz}$ for a 40-meter cavity. This prevents unphysical high-frequency divergences while matching low-frequency suppression.
+As established by the **Cavity Correlation Transfer Function** <Ref id="24.3.6" label="§24.3.6" />, cavity transit dynamics bridge Planck-scale causal updates with macroscopic experimental baselines. Rather than predicting an unphysical step function or an arbitrary spectral cut-off, the theory derives a smooth rational filter whose corner frequency is determined by the speed of light across the apparatus baseline: $f_{\text{corr}} = c / (2\pi L) \approx 1.2\text{ MHz}$ for a 40-meter cavity. This prevents unphysical high-frequency divergences while matching low-frequency suppression.
 
 This formulation demonstrates that quantum gravity noise cannot be modeled in isolation from the measuring apparatus. The macroscopic baseline of the interferometer participates directly in the phase correlation structure, ensuring that audio-band gravitational-wave detectors like LIGO are shielded from Planckian jitter, while guiding targeted high-frequency experiments to the megahertz domain where spacetime granularity becomes operationally testable across optical cavity networks.
 
 ---
 
-### 23.3.7 Proof: Holographic Phase Jitter Bound {#23.3.7}
+### 24.3.7 Proof: Holographic Phase Jitter Bound {#24.3.7}
 :::tip[**Synthesis of Common-Mode Cancellation and Spectral Filtering via Shear Projection**]
 :::
 
 **I. Assembly of Filtered Shear Density**
 
-From **Diamond Intersection & Dilatation Cancellation** <Ref id="23.3.3" label="§23.3.3" />, all isotropic metric fluctuations cancel identically in the differential arm observable. From **Transverse Quadrupolar Metric Shear Projection** <Ref id="23.3.4" label="§23.3.4" />, the differential dark-port observable couples strictly to the transverse traceless shear $\hat{\sigma}_+$.
+From **Diamond Intersection & Dilatation Cancellation** <Ref id="24.3.3" label="§24.3.3" />, all isotropic metric fluctuations cancel identically in the differential arm observable. From **Transverse Quadrupolar Metric Shear Projection** <Ref id="24.3.4" label="§24.3.4" />, the differential dark-port observable couples strictly to the transverse traceless shear $\hat{\sigma}_+$.
 
 **II. Quantitative Rational Filter Scaling**
 
-From **Comonadic Stabilizer Resolvent Filtering** <Ref id="23.3.5" label="§23.3.5" /> and the cavity response of **Cavity Correlation Transfer Function** <Ref id="23.3.6" label="§23.3.6" />, the strain spectral density follows the bounded rational filter:
+From **Comonadic Stabilizer Resolvent Filtering** <Ref id="24.3.5" label="§24.3.5" /> and the cavity response of **Cavity Correlation Transfer Function** <Ref id="24.3.6" label="§24.3.6" />, the strain spectral density follows the bounded rational filter:
 
 $$
 S_h(f) = \tau_0 \frac{(2\pi f \tau_{\text{cav}})^2}{1 + (2\pi f \tau_{\text{cav}})^2}
@@ -1393,19 +1393,19 @@ The active stabilizer codespace strictly enforces the holographic phase jitter b
 
 Q.E.D.
 
-### 23.3.7.1 Calculation: Interferometric Phase Jitter Spectral Density {#23.3.7.1}
+### 24.3.7.1 Calculation: Interferometric Phase Jitter Spectral Density {#24.3.7.1}
 
 :::note[**Evaluation of Interferometric Phase Jitter Spectral Density via Rational High-Pass Transfer Filter**]
 :::
 
-Verification of the continuous rational spectral filter and high-frequency strain noise established in the **Holographic Phase Jitter Bound Proof** <Ref id="23.3.7" label="§23.3.7" /> under the optical observable of **Discrete Metric Phase Shift Operator** <Ref id="23.3.1" label="§23.3.1" /> is based on the following protocol:
+Verification of the continuous rational spectral filter and high-frequency strain noise derived in **Holographic Phase Jitter Bound** <Ref id="24.3.7" label="§24.3.7" /> under the optical observable of **Discrete Metric Phase Shift Operator** <Ref id="24.3.1" label="§24.3.1" /> is based on the following protocols:
 
 1.  **Cavity Baseline Calibration:** Configure a 40-meter laser interferometer baseline with transit time $\tau_{\text{cav}} = 1.334 \times 10^{-7}\text{ s}$ and corner frequency $f_{\text{corr}} = 1.193\text{ MHz}$.
 2.  **Spectral Sweep Execution:** Evaluate the rational transfer filter across twelve frequency points spanning from 10 Hz to 100 MHz to trace the transition from quadratic filtering to the holographic plateau.
 3.  **Experimental Limit Comparison:** Verify that the audio-band strain noise at 1 kHz satisfies $\sqrt{S_h} \le 1.95 \times 10^{-25}\text{ Hz}^{-1/2}$ and that the 1 MHz benchmark $\sqrt{S_h} \approx 1.49 \times 10^{-22}\text{ Hz}^{-1/2}$ respects empirical null bounds.
 
 ```python
-# §23.3.7.1  -  Interferometric Phase Jitter Spectral Density
+# §24.3.7.1  -  Interferometric Phase Jitter Spectral Density
 # Evaluates comonadic filtered strain spectral density and cavity transfer function
 
 import numpy as np
@@ -1463,7 +1463,7 @@ def run_interferometric_spectral_density():
 
     output_lines = [
         "-" * 78,
-        "§23.3.7.1 Interferometric Phase Jitter Spectral Density",
+        "§24.3.7.1 Interferometric Phase Jitter Spectral Density",
         "-" * 78,
         f"Interferometer Arm Length L: {l_arm:.1f} m",
         f"Cavity Transit Time tau_cav: {tau_cav:.4e} s",
@@ -1493,7 +1493,7 @@ if __name__ == "__main__":
 **Simulation Results:**
 ```text
 ------------------------------------------------------------------------------
-§23.3.7.1 Interferometric Phase Jitter Spectral Density
+§24.3.7.1 Interferometric Phase Jitter Spectral Density
 ------------------------------------------------------------------------------
 Interferometer Arm Length L: 40.0 m
 Cavity Transit Time tau_cav: 1.3343e-07 s
@@ -1527,19 +1527,19 @@ The numerical integration of the comonadic rational filter confirms that active 
 
 ---
 
-### 23.3.Z Implications and Synthesis {#23.3.Z}
-:::note[**Synthesis of Section 23.3**]
+### 24.3.Z Implications and Synthesis {#24.3.Z}
+:::note[**Synthesis of Section 24.3**]
 :::
 
-Through the **Holographic Phase Jitter Bound** <Ref id="23.3.2" label="§23.3.2" />, discrete spacetime geometry is shown to preclude chaotic Planckian white noise in optical interferometers. By demonstrating that the comonadic stabilizer acts as an active high-pass filter, QBD resolves the empirical crisis that eliminated naive quantum foam models, showing that smooth classical spacetime is the protected ground state of a cosmic quantum error-correcting code.
+Through the **Holographic Phase Jitter Bound** <Ref id="24.3.2" label="§24.3.2" />, discrete spacetime geometry is shown to preclude chaotic Planckian white noise in optical interferometers. By demonstrating that the comonadic stabilizer acts as an active high-pass filter, QBD resolves the empirical crisis that eliminated naive quantum foam models, showing that smooth classical spacetime is the protected ground state of a cosmic quantum error-correcting code.
 
-Through the formal construction of the **Discrete Metric Phase Shift Operator** <Ref id="23.3.1" label="§23.3.1" />, macroscopic strain fluctuations are shown to be governed by the stochastic rates of the underlying **Master Equation** <Ref id="5.2.2" label="§5.2.2" />. The mathematical cancellation of common-mode fluctuations along orthogonal arms explains why existing terrestrial interferometers like GEO600 and Holometer measured quiet baselines at kilohertz frequencies, while pinpointing megahertz optical cavities as the definitive empirical testing ground.
+Through the formal construction of the **Discrete Metric Phase Shift Operator** <Ref id="24.3.1" label="§24.3.1" />, macroscopic strain fluctuations are shown to be governed by the stochastic rates of the underlying master equation (**Macroscopic Evolution** <Ref id="5.2.2" label="§5.2.2" />). The mathematical cancellation of common-mode fluctuations along orthogonal arms explains why existing terrestrial interferometers like GEO600 and Holometer measured quiet baselines at kilohertz frequencies, while pinpointing megahertz optical cavities as the definitive empirical testing ground.
 
 This operational result bridges quantum gravity with quantum optics, transforming the search for spacetime discreteness from an astronomical endeavor into a high-frequency laboratory metrology program. Having established how discrete updates affect the propagation of massless photons in optical cavities, attention turns naturally to massive quantum matter: testing how discrete causal rewrite latency induces spontaneous decoherence in macroscopic quantum superpositions.
 
 ---
 
-## 23.4 Macroscopic Superposition Decoherence {#23.4}
+## 24.4 Macroscopic Superposition Decoherence {#24.4}
 
 A central unresolved question in quantum foundations is why macroscopic objects never exhibit quantum superpositions of distinct center-of-mass spatial locations. Standard linear quantum mechanics postulates that unitary evolution applies universally to all mass scales, forcing the theory to invoke ad-hoc measurement postulates, observer-induced collapse, or an infinity of unobservable parallel branches to explain the classical world. The entry paradox of macroscopic verification is that continuous quantum gravity models lack an objective, physical mechanism that sets a boundary between quantum coherence and classical localization.
 
@@ -1549,7 +1549,7 @@ Quantum Braid Dynamics resolves the transition to classicality as an intrinsic, 
 
 ---
 
-### 23.4.1 Definition: Geodesically Bifurcated Center-of-Mass State {#23.4.1}
+### 24.4.1 Definition: Geodesically Bifurcated Center-of-Mass State {#24.4.1}
 :::tip[**Characterization of Spatial Superpositions across Disjoint Causal Neighborhoods as Bifurcated States**]
 :::
 
@@ -1564,17 +1564,17 @@ where $|L\rangle$ and $|R\rangle$ represent the matter state localized within $\
 1.  **Metric Perturbation Overlap:** The inner product between the two deformed graph states evaluates as $\mathcal{F}_{\text{graph}} = \langle G_L | G_R \rangle \in [0, 1]$, characterizing the distinguishability of the emergent geometries.
 2.  **Density Matrix Representation:** The reduced density matrix of the macroscopic body $\hat{\rho}_M = \text{Tr}_G (|\Psi_{\text{bif}}\rangle\langle\Psi_{\text{bif}}|)$ exhibits off-diagonal coherence elements $\rho_{LR} = \frac{1}{2} \langle G_R | G_L \rangle$.
 
-### 23.4.1.1 Commentary: Spatial Superposition Geometry {#23.4.1.1}
+### 24.4.1.1 Commentary: Spatial Superposition Geometry {#24.4.1.1}
 :::info[**Relational Geometry of Bifurcated Mass Distributions**]
 :::
 
-As formalized for the **Geodesically Bifurcated Center-of-Mass State** <Ref id="23.4.1" label="§23.4.1" />, spatial superpositions in relational quantum geometry fundamentally alter the background network configuration. In conventional non-relativistic quantum mechanics, a spatial superposition is formulated on a fixed, inert coordinate grid $\mathbb{R}^3$, treating the background spacetime metric as completely decoupled from the particle's quantum state. Consequently, standard quantum theory predicts that a macroscopic object can exist simultaneously at two distant locations without generating any dynamical backreaction or phase disruption in the underlying spacetime geometry.
+As formalized for the **Geodesically Bifurcated Center-of-Mass State** <Ref id="24.4.1" label="§24.4.1" />, spatial superpositions in relational quantum geometry fundamentally alter the background network configuration. In conventional non-relativistic quantum mechanics, a spatial superposition is formulated on a fixed, inert coordinate grid $\mathbb{R}^3$, treating the background spacetime metric as completely decoupled from the particle's quantum state. Consequently, standard quantum theory predicts that a macroscopic object can exist simultaneously at two distant locations without generating any dynamical backreaction or phase disruption in the underlying spacetime geometry.
 
 In Quantum Braid Dynamics, mass is not an abstract scalar tag assigned to a point particle; mass is topological crossing complexity that directly deforms the local causal rewrite rate. When a particle is in a spatial superposition, the causal graph itself is placed into a superposition of distinct geometric deformations. The state of the universe is not $|L\rangle + |R\rangle$ on a shared background, but an entangled state between matter configurations and distinct relational graph topologies $|L\rangle \otimes |G_L\rangle + |R\rangle \otimes |G_R\rangle$, making environmental decoherence an inevitable consequence of graph evolution.
 
 ---
 
-### 23.4.2 Theorem: Desynchronization Decoherence Rate {#23.4.2}
+### 24.4.2 Theorem: Desynchronization Decoherence Rate {#24.4.2}
 :::info[**Derivation of Macroscopic Wavefunction Decoherence from Relational Sequencer Latency Mismatch**]
 :::
 
@@ -1586,7 +1586,7 @@ $$
 
 precluding macroscopic spatial Schrödinger cat states while preserving quantum coherence for elementary particles and microscopic molecules.
 
-### 23.4.2.1 Commentary: Argument Outline {#23.4.2.1}
+### 24.4.2.1 Commentary: Argument Outline {#24.4.2.1}
 :::tip[**Structure of the Desynchronization Decoherence Rate Argument via Curvature Latency and Comonadic Trace Suppression**]
 :::
 
@@ -1617,19 +1617,19 @@ The proof proceeds by construction, establishing objective gravitational decoher
 
 ---
 
-### 23.4.3 Lemma: Extended Mass Penrose-Diósi Energy Integral {#23.4.3}
+### 24.4.3 Lemma: Extended Mass Penrose-Diósi Energy Integral {#24.4.3}
 :::info[**Evaluation of Gravitational Self-Energy Difference for Extended Mass Distributions through Poisson Potentials**]
 :::
 
 Let a body of mass $M$ have spherically symmetric mass density distribution $\rho_M(r)$ with physical radius $R_{\text{obj}}$. Then the gravitational self-energy difference between spatial branches $\Omega_L$ and $\Omega_R$ separated by distance $\Delta x > 2R_{\text{obj}}$ satisfies $E_\Delta \approx \frac{6}{5}\frac{GM^2}{R_{\text{obj}}}[1 - \frac{5 R_{\text{obj}}}{6 \Delta x}]$.
 
-### 23.4.3.1 Proof: Extended Mass Penrose-Diósi Energy Integral {#23.4.3.1}
+### 24.4.3.1 Proof: Extended Mass Penrose-Diósi Energy Integral {#24.4.3.1}
 :::tip[**Derivation via Newtonian Potential Integrals**]
 :::
 
 **I. Self-Energy Difference Formulation**
 
-In accordance with the **Geodesically Bifurcated Center-of-Mass State** <Ref id="23.4.1" label="§23.4.1" />, let $\rho_L(\mathbf{x}) = \rho_M(\mathbf{x} - \mathbf{x}_L)$ and $\rho_R(\mathbf{x}) = \rho_M(\mathbf{x} - \mathbf{x}_R)$. The gravitational self-energy difference between the superposed branches evaluates as:
+In accordance with the **Geodesically Bifurcated Center-of-Mass State** <Ref id="24.4.1" label="§24.4.1" />, let $\rho_L(\mathbf{x}) = \rho_M(\mathbf{x} - \mathbf{x}_L)$ and $\rho_R(\mathbf{x}) = \rho_M(\mathbf{x} - \mathbf{x}_R)$. The gravitational self-energy difference between the superposed branches evaluates as:
 
 $$
 E_\Delta = 2 U(0) - 2 U(\Delta x) = 2 G \iint \frac{\rho_L(\mathbf{x})\rho_L(\mathbf{x}') - \rho_L(\mathbf{x})\rho_R(\mathbf{x}')}{|\mathbf{x} - \mathbf{x}'|} \, \mathrm{d}^3x \mathrm{d}^3x'
@@ -1665,33 +1665,33 @@ $$
 E_\Delta = 2 \left( \frac{3}{5}\frac{G M^2}{R_{\text{obj}}} - \frac{G M^2}{\Delta x} \right) = \frac{6}{5}\frac{G M^2}{R_{\text{obj}}} \left[ 1 - \frac{5 R_{\text{obj}}}{6 \Delta x} \right]
 $$
 
-providing the quantitative energy scale governing the **Desynchronization Decoherence Rate** <Ref id="23.4.2" label="§23.4.2" />.
+providing the quantitative energy scale governing the **Desynchronization Decoherence Rate** <Ref id="24.4.2" label="§24.4.2" />.
 
 Q.E.D.
 
-### 23.4.3.2 Commentary: Physical Significance {#23.4.3.2}
+### 24.4.3.2 Commentary: Physical Significance {#24.4.3.2}
 :::info[**Regularization of Point-Particle Divergences via Physical Extension**]
 :::
 
-As established in the **Extended Mass Penrose-Diósi Energy Integral** <Ref id="23.4.3" label="§23.4.3" />, accounting for finite spatial extension resolves a fatal mathematical divergence inherent in point-mass models. If elementary particles or macroscopic clusters are treated as idealized mathematical singularities ($R_{\text{obj}} \to 0$), the gravitational self-energy $E_\Delta$ diverges to infinity, predicting instantaneous and unphysical wavefunction collapse across all scales. By enforcing finite spatial dimensions, the integral ensures that the energy difference remains rigorously bounded.
+As established in the **Extended Mass Penrose-Diósi Energy Integral** <Ref id="24.4.3" label="§24.4.3" />, accounting for finite spatial extension resolves a fatal mathematical divergence inherent in point-mass models. If elementary particles or macroscopic clusters are treated as idealized mathematical singularities ($R_{\text{obj}} \to 0$), the gravitational self-energy $E_\Delta$ diverges to infinity, predicting instantaneous and unphysical wavefunction collapse across all scales. By enforcing finite spatial dimensions, the integral ensures that the energy difference remains rigorously bounded.
 
 By integrating over the physical geometric radius $R_{\text{obj}}$ of the mass distribution, QBD establishes that the self-energy difference is bounded across all physical domains. For macroscopic objects, $R_{\text{obj}}$ represents the geometric boundary of the cluster; for elementary particles, the mass density is smeared across the reduced Compton wavelength $\lambda_C = \hbar / (mc)$. This scale separation guarantees that microscopic particles remain fully quantum over astronomical timescales, while macroscopic bodies experience rapid localization into definite classical trajectories.
 
 ---
 
-### 23.4.4 Lemma: Discrete ADM Lapse Phase Lag Accumulation {#23.4.4}
+### 24.4.4 Lemma: Discrete ADM Lapse Phase Lag Accumulation {#24.4.4}
 :::info[**Differential Relational Clock Rates Generated by Spatially Separated Masses via Discrete ADM Slicing**]
 :::
 
 Let mass distributions $|L\rangle$ and $|R\rangle$ generate localized gravitational potentials $\Phi_L(\mathbf{x})$ and $\Phi_R(\mathbf{x})$. Under the discrete ADM lapse equation $N(\mathbf{x}) = N_0 (1 - \Phi/c^2)$, the relational phase lag accumulated across coordinate observation time $t$ satisfies $\Delta \theta(t) = \frac{E_\Delta t}{\hbar}$.
 
-### 23.4.4.1 Proof: Discrete ADM Lapse Phase Lag Accumulation {#23.4.4.1}
+### 24.4.4.1 Proof: Discrete ADM Lapse Phase Lag Accumulation {#24.4.4.1}
 :::tip[**Derivation via Discrete ADM Lapse Scaling**]
 :::
 
 **I. Discrete Lapse Perturbation**
 
-In accordance with the discrete ADM formulation established in **Lorentzian Kinematics** <Ref id="14.1.2" label="§14.1.2" />, the coordinate Lapse function $N(\mathbf{x})$ scales with the local gravitational potential:
+In accordance with the discrete ADM formulation (**Lorentzian Metric** <Ref id="14.2.1" label="§14.2.1" />), the coordinate Lapse function $N(\mathbf{x})$ scales with the local gravitational potential:
 
 $$
 N(\mathbf{x}) = N_0 \left( 1 - \frac{\Phi_{\text{grav}}(\mathbf{x})}{c^2} \right) = N_0 \left( 1 - \frac{G M}{c^2 |\mathbf{x} - \mathbf{x}_M|} \right)
@@ -1721,7 +1721,7 @@ $$
 \Delta \theta(t) = \frac{\Delta S}{\hbar} = \frac{E_{\Delta} t}{\hbar}
 $$
 
-where $E_\Delta$ is the self-energy difference from the **Extended Mass Penrose-Diósi Energy Integral** <Ref id="23.4.3" label="§23.4.3" />.
+where $E_\Delta$ is the self-energy difference from the **Extended Mass Penrose-Diósi Energy Integral** <Ref id="24.4.3" label="§24.4.3" />.
 
 **IV. Conclusion**
 
@@ -1729,29 +1729,29 @@ The spatial bifurcation of mass creates an irreducible physical time dilation mi
 
 Q.E.D.
 
-### 23.4.4.2 Commentary: Physical Significance {#23.4.4.2}
+### 24.4.4.2 Commentary: Physical Significance {#24.4.4.2}
 :::info[**Relational Clock Desynchronization as the Engine of Collapse**]
 :::
 
-As derived in the analysis of **Discrete ADM Lapse Phase Lag Accumulation** <Ref id="23.4.4" label="§23.4.4" />, the physical mechanism driving gravitational decoherence originates in relational clock desynchronization. In Newtonian mechanics and standard linear quantum theory, time is postulated as an external, universal parameter $t$ that flows uniformly across all space. Under that unphysical background assumption, a quantum state can persist in a spatial superposition indefinitely without encountering any dynamical friction, dephasing, or temporal mismatch.
+As derived in the analysis of **Discrete ADM Lapse Phase Lag Accumulation** <Ref id="24.4.4" label="§24.4.4" />, the physical mechanism driving gravitational decoherence originates in relational clock desynchronization. In Newtonian mechanics and standard linear quantum theory, time is postulated as an external, universal parameter $t$ that flows uniformly across all space. Under that unphysical background assumption, a quantum state can persist in a spatial superposition indefinitely without encountering any dynamical friction, dephasing, or temporal mismatch.
 
 In Quantum Braid Dynamics, time is the relational count of graph rewrites governed by the local Lapse function. Because a massive body deforms the graph, placing the body in two places at once commands the universe to tick at two different rates simultaneously. This gravitational time dilation mismatch causes the causal histories of the two branches to accumulate relative phase lags, establishing the kinematic foundation for environmental state orthogonalization across the pre-geometric substrate.
 
 ---
 
-### 23.4.5 Lemma: Causal Graph Tracing & Matrix Reduction {#23.4.5}
+### 24.4.5 Lemma: Causal Graph Tracing & Matrix Reduction {#24.4.5}
 :::info[**Reduction of Center-of-Mass Density Matrix via Partial Trace over Causal Graph Degrees of Freedom**]
 :::
 
 Let the total quantum state $|\Psi_{\text{bif}}\rangle = \frac{1}{\sqrt{2}}(|L\rangle\otimes|G_L\rangle + |R\rangle\otimes|G_R\rangle)$ evolve unitarily on the combined matter-graph Hilbert space $\mathcal{H}_M \otimes \mathcal{H}_G$. Then taking the partial trace over the causal graph reservoir yields the reduced center-of-mass density matrix $\hat{\rho}_M = \text{Tr}_G (|\Psi_{\text{bif}}\rangle\langle\Psi_{\text{bif}}|)$ whose off-diagonal coherence is given by $\rho_{LR}(t) = \frac{1}{2} \langle G_R(t) | G_L(t) \rangle$.
 
-### 23.4.5.1 Proof: Causal Graph Tracing & Matrix Reduction {#23.4.5.1}
+### 24.4.5.1 Proof: Causal Graph Tracing & Matrix Reduction {#24.4.5.1}
 :::tip[**Derivation via Open Quantum System Partial Tracing**]
 :::
 
 **I. Bipartite System Partition**
 
-In accordance with the **Geodesically Bifurcated Center-of-Mass State** <Ref id="23.4.1" label="§23.4.1" />, partition the universe into the observable center-of-mass degrees of freedom $\mathcal{H}_M = \text{span}\{|L\rangle, |R\rangle\}$ and the unobservable causal graph substrate $\mathcal{H}_G = \text{span}\{|G_\alpha\rangle\}$.
+In accordance with the **Geodesically Bifurcated Center-of-Mass State** <Ref id="24.4.1" label="§24.4.1" />, partition the universe into the observable center-of-mass degrees of freedom $\mathcal{H}_M = \text{span}\{|L\rangle, |R\rangle\}$ and the unobservable causal graph substrate $\mathcal{H}_G = \text{span}\{|G_\alpha\rangle\}$.
 
 **II. Full Density Operator Expansion**
 
@@ -1777,33 +1777,33 @@ $$
 
 **IV. Conclusion**
 
-The off-diagonal coherence of the macroscopic body is determined by the inner product of the environmental causal graph states, verifying density matrix reduction for the **Desynchronization Decoherence Rate** <Ref id="23.4.2" label="§23.4.2" />.
+The off-diagonal coherence of the macroscopic body is determined by the inner product of the environmental causal graph states, verifying density matrix reduction for the **Desynchronization Decoherence Rate** <Ref id="24.4.2" label="§24.4.2" />.
 
 Q.E.D.
 
-### 23.4.5.2 Commentary: Physical Significance {#23.4.5.2}
+### 24.4.5.2 Commentary: Physical Significance {#24.4.5.2}
 :::info[**Resolution of the Unitary Collapse Fallacy via Reservoir Coupling**]
 :::
 
-As established in **Causal Graph Tracing & Matrix Reduction** <Ref id="23.4.5" label="§23.4.5" />, objective wavefunction localization proceeds without violating unitary quantum mechanics. A persistent conceptual misconception in foundational physics is that gravitational collapse necessarily demands non-linear or non-unitary modifications of the Schrödinger equation. By treating the discrete causal network as an explicit quantum environment, the analysis demonstrates that standard linear tracing naturally yields exponential suppression of off-diagonal coherence.
+As established in **Causal Graph Tracing & Matrix Reduction** <Ref id="24.4.5" label="§24.4.5" />, objective wavefunction localization proceeds without violating unitary quantum mechanics. A persistent conceptual misconception in foundational physics is that gravitational collapse necessarily demands non-linear or non-unitary modifications of the Schrödinger equation. By treating the discrete causal network as an explicit quantum environment, the analysis demonstrates that standard linear tracing naturally yields exponential suppression of off-diagonal coherence.
 
 In Quantum Braid Dynamics, exact unitarity is strictly preserved on the full product Hilbert space $\mathcal{H}_M \otimes \mathcal{H}_G$. Apparent collapse arises because macroscopic laboratory apparatuses monitor only center-of-mass observables $|L\rangle\langle R|$, remaining completely insensitive to the vast numbers of microscopic graph rewrites occurring throughout the surrounding metric. Tracing out this inaccessible pre-geometric reservoir yields an open quantum system whose density matrix undergoes objective, irreversible localization without violating foundational unitary principles.
 
 ---
 
-### 23.4.6 Lemma: Microstate Orthogonalization via Rewrite Noise {#23.4.6}
+### 24.4.6 Lemma: Microstate Orthogonalization via Rewrite Noise {#24.4.6}
 :::info[**Exponential Suppression of Environmental Graph Overlap via Stochastic Rewrite Accumulation**]
 :::
 
 Let the causal graphs $G_L(t)$ and $G_R(t)$ accumulate rewrites under stochastic Lindblad evolution with mean rate difference $\Delta \Gamma = E_\Delta / \hbar$. Then Poissonian fluctuations in the rewrite count across $K = t/\tau_0$ sequencer cycles drive the graph microstate overlap to satisfy $\langle G_R(t) | G_L(t) \rangle = \exp(-\Gamma_{\text{dec}} t)$ with $\Gamma_{\text{dec}} = E_\Delta / \hbar$.
 
-### 23.4.6.1 Proof: Microstate Orthogonalization via Rewrite Noise {#23.4.6.1}
+### 24.4.6.1 Proof: Microstate Orthogonalization via Rewrite Noise {#24.4.6.1}
 :::tip[**Derivation via Stochastic Rewrite Poisson Statistics**]
 :::
 
 **I. Differential Rewrite Counting**
 
-Under the phase dynamics of **Discrete ADM Lapse Phase Lag Accumulation** <Ref id="23.4.4" label="§23.4.4" />, the differential rate of rewrite executions between the two branches is $\Delta \dot{N} = \frac{E_\Delta}{\hbar}$. Over coordinate time $t$, the expected differential rewrite count evaluates to:
+Under the phase dynamics of **Discrete ADM Lapse Phase Lag Accumulation** <Ref id="24.4.4" label="§24.4.4" />, the differential rate of rewrite executions between the two branches is $\Delta \dot{N} = \frac{E_\Delta}{\hbar}$. Over coordinate time $t$, the expected differential rewrite count evaluates to:
 
 $$
 \bar{k} = \langle \Delta N(t) \rangle = \int_0^t \frac{E_\Delta}{\hbar} \, \mathrm{d}t' = \frac{E_\Delta t}{\hbar}
@@ -1811,7 +1811,7 @@ $$
 
 **II. Discrete Poisson Jump Statistics**
 
-Because each discrete rewrite event is stochastic and memoryless under the **Master Equation** <Ref id="5.2.2" label="§5.2.2" />, the probability of executing exactly $k$ differential rewrites across duration $t$ follows the Poisson distribution:
+Because each discrete rewrite event is stochastic and memoryless under the master equation (**Macroscopic Evolution** <Ref id="5.2.2" label="§5.2.2" />), the probability of executing exactly $k$ differential rewrites across duration $t$ follows the Poisson distribution:
 
 $$
 P(k, t) = \frac{\bar{k}^k e^{-\bar{k}}}{k!} = \frac{(E_\Delta t / \hbar)^k}{k!} \exp\left( -\frac{E_\Delta t}{\hbar} \right)
@@ -1839,23 +1839,23 @@ Stochastic fluctuations in differential graph rewrites drive the environmental o
 
 Q.E.D.
 
-### 23.4.6.2 Commentary: Physical Significance {#23.4.6.2}
+### 24.4.6.2 Commentary: Physical Significance {#24.4.6.2}
 :::info[**Information Leakage into the Pre-Geometric Bath**]
 :::
 
-As demonstrated in **Microstate Orthogonalization via Rewrite Noise** <Ref id="23.4.6" label="§23.4.6" />, stochastic fluctuation in discrete network updates provides the exact physical mechanism driving environmental orthogonality. In continuous field theories, identifying a reservoir that couples universally to mass without radiating energy or producing runaway thermal heating remains a formidable challenge. QBD resolves this conundrum by recognizing that the graph update sequence itself carries microscopic fluctuations that act as an intrinsic reservoir.
+As demonstrated in **Microstate Orthogonalization via Rewrite Noise** <Ref id="24.4.6" label="§24.4.6" />, stochastic fluctuation in discrete network updates provides the exact physical mechanism driving environmental orthogonality. In continuous field theories, identifying a reservoir that couples universally to mass without radiating energy or producing runaway thermal heating remains a formidable challenge. QBD resolves this conundrum by recognizing that the graph update sequence itself carries microscopic fluctuations that act as an intrinsic reservoir.
 
 In Quantum Braid Dynamics, the pre-geometric causal graph functions as an irreducible, universal bath. When two branches of a spatial superposition tick at different rates, the total count of executed graph rewrites fluctuates independently along each path. This Poissonian randomness entangles the center of mass with orthogonal graph microstates, transferring quantum phase coherence irreversibly into unobservable relational connectivity and producing objective localization without vacuum heating.
 
 ---
 
-### 23.4.7 Proof: Desynchronization Decoherence Rate {#23.4.7}
+### 24.4.7 Proof: Desynchronization Decoherence Rate {#24.4.7}
 :::tip[**Synthesis of Self-Energy and Reservoir Overlap via Multi-Scale Calibration**]
 :::
 
 **I. Rate Assembly**
 
-Combining the self-energy difference from the **Extended Mass Penrose-Diósi Energy Integral** <Ref id="23.4.3" label="§23.4.3" /> with the relational clock desynchronization established in **Discrete ADM Lapse Phase Lag Accumulation** <Ref id="23.4.4" label="§23.4.4" />, the total energy mismatch $E_\Delta$ emerges directly. The resulting decoherence rate equation evaluates to:
+Combining the self-energy difference from the **Extended Mass Penrose-Diósi Energy Integral** <Ref id="24.4.3" label="§24.4.3" /> with the relational clock desynchronization established in **Discrete ADM Lapse Phase Lag Accumulation** <Ref id="24.4.4" label="§24.4.4" />, the total energy mismatch $E_\Delta$ emerges directly. The resulting decoherence rate equation evaluates to:
 
 $$
 \Gamma_{\text{dec}} = \frac{E_\Delta}{\hbar} \approx \frac{6}{5}\frac{G M^2}{\hbar R_{\text{obj}}} \left[ 1 - \frac{5 R_{\text{obj}}}{6 \Delta x} \right]
@@ -1863,7 +1863,7 @@ $$
 
 **II. Microscopic Stability Calibration**
 
-Under the comonadic density matrix reduction established in **Causal Graph Tracing & Matrix Reduction** <Ref id="23.4.5" label="§23.4.5" />, microscopic quantum states remain protected against gravitational decoherence:
+Under the comonadic density matrix reduction established in **Causal Graph Tracing & Matrix Reduction** <Ref id="24.4.5" label="§24.4.5" />, microscopic quantum states remain protected against gravitational decoherence:
 
 1.  **For an Electron ($m_e \approx 9.11 \times 10^{-31}\text{ kg}$):**
 
@@ -1886,7 +1886,7 @@ Under the comonadic density matrix reduction established in **Causal Graph Traci
 
 **III. Macroscopic Collapse Calibration**
 
-Through the stochastic suppression derived in **Microstate Orthogonalization via Rewrite Noise** <Ref id="23.4.6" label="§23.4.6" />, the environmental overlap vanishes rapidly for macroscopic mass clusters:
+Through the stochastic suppression derived in **Microstate Orthogonalization via Rewrite Noise** <Ref id="24.4.6" label="§24.4.6" />, the environmental overlap vanishes rapidly for macroscopic mass clusters:
 
 1.  **For an Optomechanical Nanosphere ($M = 10^{-14}\text{ kg}$, physical radius $R_{\text{obj}} = 100\text{ nm}$, $\Delta x = 500\text{ nm}$):**
 
@@ -1913,19 +1913,19 @@ Discrete lapse desynchronization strictly enforces macroscopic classical localiz
 
 Q.E.D.
 
-### 23.4.7.1 Calculation: Gravitational Desynchronization Decoherence Rate {#23.4.7.1}
+### 24.4.7.1 Calculation: Gravitational Desynchronization Decoherence Rate {#24.4.7.1}
 
 :::note[**Evaluation of Gravitational Desynchronization Decoherence Rates via Penrose-Diósi Self-Energy Formulation**]
 :::
 
-Verification of the decoherence rate and timescale across microscopic and macroscopic mass regimes established in the **Desynchronization Decoherence Rate Proof** <Ref id="23.4.7" label="§23.4.7" /> and grounded in the **Extended Mass Penrose-Diósi Energy Integral** <Ref id="23.4.3" label="§23.4.3" /> is based on the following protocol:
+Verification of the decoherence rate and timescale across microscopic and macroscopic mass regimes derived in **Desynchronization Decoherence Rate** <Ref id="24.4.7" label="§24.4.7" /> and grounded in the **Extended Mass Penrose-Diósi Energy Integral** <Ref id="24.4.3" label="§24.4.3" /> is based on the following protocols:
 
 1.  **Physical Calibration Setup:** Configure gravitational constant $G = 6.6743 \times 10^{-11}\text{ m}^3/(\text{kg}\cdot\text{s}^2)$ and reduced Planck constant $\hbar = 1.0546 \times 10^{-34}\text{ J}\cdot\text{s}$ across eight mass regimes spanning from an electron ($9.11 \times 10^{-31}\text{ kg}$) to a macroscopic test mass ($1.0 \times 10^{-6}\text{ kg}$).
 2.  **Self-Energy Integration:** Compute the extended Penrose-Diósi self-energy difference $E_\Delta = \frac{6}{5} \frac{G M^2}{R} [1 - \frac{5R}{6\Delta x}]$ with Compton spread for elementary particles and geometric radii for composite clusters.
 3.  **Timescale Regime Analysis:** Evaluate the spontaneous decoherence rate $\Gamma_{\text{dec}} = E_\Delta / \hbar$ to verify that elementary particles maintain coherence over $10^{16}\text{ years}$ while optomechanical nanospheres ($10^{-14}\text{ kg}$) decohere within $1.58\text{ ms}$.
 
 ```python
-# §23.4.7.1  -  Gravitational Desynchronization Decoherence Rate
+# §24.4.7.1  -  Gravitational Desynchronization Decoherence Rate
 # Evaluates Penrose-Diosi self-energy and objective collapse timescales across mass regimes
 
 import numpy as np
@@ -1999,7 +1999,7 @@ def run_decoherence_simulation():
 
     output_lines = [
         "-" * 78,
-        "§23.4.7.1 Gravitational Desynchronization Decoherence Rate",
+        "§24.4.7.1 Gravitational Desynchronization Decoherence Rate",
         "-" * 78,
         f"Gravitational Constant G: {g_const:.4e} m^3/(kg s^2)",
         f"Reduced Planck Constant hbar: {hbar:.4e} J s",
@@ -2027,7 +2027,7 @@ if __name__ == "__main__":
 **Simulation Results:**
 ```text
 ------------------------------------------------------------------------------
-§23.4.7.1 Gravitational Desynchronization Decoherence Rate
+§24.4.7.1 Gravitational Desynchronization Decoherence Rate
 ------------------------------------------------------------------------------
 Gravitational Constant G: 6.6743e-11 m^3/(kg s^2)
 Reduced Planck Constant hbar: 1.0546e-34 J s
@@ -2055,28 +2055,28 @@ The numerical evaluation of the Penrose-Diósi self-energy across eight physical
 
 ---
 
-### 23.4.Z Implications and Synthesis {#23.4.Z}
-:::note[**Synthesis of Section 23.4**]
+### 24.4.Z Implications and Synthesis {#24.4.Z}
+:::note[**Synthesis of Section 24.4**]
 :::
 
-The derivation of the **Desynchronization Decoherence Rate** <Ref id="23.4.2" label="§23.4.2" /> solves the quantum measurement problem for macroscopic spatial coordinates without introducing arbitrary non-linear modifications to quantum theory. By establishing that spatial superpositions under the **Geodesically Bifurcated Center-of-Mass State** <Ref id="23.4.1" label="§23.4.1" /> desynchronize relational clock rates, QBD proves that gravitational collapse is not an external mystery, but an inevitable thermodynamic consequence of the pre-geometric sequencer.
+The derivation of the **Desynchronization Decoherence Rate** <Ref id="24.4.2" label="§24.4.2" /> solves the quantum measurement problem for macroscopic spatial coordinates without introducing arbitrary non-linear modifications to quantum theory. By establishing that spatial superpositions under the **Geodesically Bifurcated Center-of-Mass State** <Ref id="24.4.1" label="§24.4.1" /> desynchronize relational clock rates, QBD proves that gravitational collapse is not an external mystery, but an inevitable thermodynamic consequence of the pre-geometric sequencer.
 
-Through the local lapse dynamics formalizing **Lorentzian Kinematics** <Ref id="14.1.2" label="§14.1.2" />, differential time dilation across distinct geometric branches drives the state overlap to zero. Because each branch commands the causal network to execute rewrites at differing rates, the relative phase information rapidly leaks into unobserved microscopic network degrees of freedom, producing objective decoherence while preserving unitary microscopic evolution.
+Under the local lapse dynamics (**Lapse Function** <Ref id="14.1.1" label="§14.1.1" />), differential time dilation across distinct geometric branches drives the state overlap to zero. Because each branch commands the causal network to execute rewrites at differing rates, the relative phase information rapidly leaks into unobserved microscopic network degrees of freedom, producing objective decoherence while preserving unitary microscopic evolution.
 
 This operational result establishes a sharp, quantitative boundary testable in contemporary optomechanical laboratories. Experimentalists utilizing optically levitated silica nanospheres and matter-wave Talbot-Lau interferometers are actively approaching the mass regime ($M \sim 10^8 - 10^{10}\text{ amu}$) where QBD predicts the onset of objective gravitational decoherence. Having established the four operational domains of laboratory testing, attention turns naturally to the unified synthesis of the operational framework.
 
 ---
 
-## 23.5 Formal Synthesis {#23.5}
+## 24.5 Formal Synthesis {#24.5}
 
-:::note[**End of Chapter 23**]
+:::note[**End of Chapter 24**]
 :::
 
-The structural bedrock of operational verification demonstrates that the pre-geometric computational substrate of Quantum Braid Dynamics is an empirically testable physical framework accessible to contemporary laboratory instrumentation. While Chapter 10 formulates the internal theoretical ontology of quantum computation and stabilizer error suppression on the microscopic pre-geometric substrate ($\ell_0 \sim 10^{-35}\text{ m}$), Chapter 23 establishes the external operational verification, hardware transpilation, and metrological falsification on modern macroscopic laboratory platforms ($\sim \mu\text{m}$ to 100 m). Rather than relegating quantum gravity to an unobservable trans-Planckian domain, the relational dynamics of the causal graph map isomorphically onto tabletop quantum simulators, reconfigurable multi-qubit processors, precision laser interferometers, and macroscopic optomechanical resonators. The driven vacuum phase transition corresponds to directed percolation in neutral-atom Rydberg arrays, topological matter operates as a fault-tolerant stabilizer codespace with measurable circuit depth $\Delta t = 4\tau_{\text{gate}}$, spacetime phase jitter is strictly bounded by code-distance filtering, and macroscopic classical localization emerges deterministically from relational lapse desynchronization.
+The structural bedrock of operational verification demonstrates that the pre-geometric computational substrate of Quantum Braid Dynamics is an empirically testable physical framework accessible to contemporary laboratory instrumentation. While Chapter 10 formulates the internal theoretical ontology of quantum computation and stabilizer error suppression on the microscopic pre-geometric substrate ($\ell_0 \sim 10^{-35}\text{ m}$), Chapter 24 establishes the external operational verification, hardware transpilation, and metrological falsification on modern macroscopic laboratory platforms ($\sim \mu\text{m}$ to 100 m). Rather than relegating quantum gravity to an unobservable trans-Planckian domain, the relational dynamics of the causal graph map isomorphically onto tabletop quantum simulators, reconfigurable multi-qubit processors, precision laser interferometers, and macroscopic optomechanical resonators. The driven vacuum phase transition corresponds to directed percolation in neutral-atom Rydberg arrays, topological matter operates as a fault-tolerant stabilizer codespace with measurable circuit depth $\Delta t = 4\tau_{\text{gate}}$, spacetime phase jitter is strictly bounded by code-distance filtering, and macroscopic classical localization emerges deterministically from relational lapse desynchronization.
 
 Dynamic enforcement of these laboratory protocols bridges abstract graph topology and experimental quantum technology. In programmable Rydberg tweezer arrays, van der Waals facilitation directly executes the Master Equation's steric damping, verifying the quasi-stationary vacuum density $\rho^* \approx 0.037061$ across continuous non-equilibrium phase boundaries. Concurrently, reconfigurable neutral-atom shuttling executes non-planar trivalent stabilizer checks without SWAP overhead, validating the percolation fault-tolerance threshold $p_{\text{th}} \approx 0.104$ ($p_g^* \approx 0.98\%$) under physical depolarizing noise. In optical cavities, common-mode causal updates cancel along symmetric beam arms while the active stabilizer codespace filters low-frequency strain noise as $S_h(f) \propto f^2$, reconciling discrete spacetime with empirical null bounds from the Fermilab Holometer and GEO600 while establishing clear high-frequency detection targets.
 
-This synthesis establishes that background-independent quantum gravity can be rigorously interrogated and falsified without constructing trans-Planckian particle accelerators. Spontaneous gravitational decoherence at rate $\Gamma_{\text{dec}} \approx \frac{6}{5}\frac{G M^2}{\hbar R_{\text{obj}}}$ provides an immediate experimental boundary in matter-wave interferometry, distinguishing QBD from continuous linear quantum mechanics. Having demonstrated the operational accessibility and empirical testability of the discrete causal substrate in the laboratory, the monograph advances in **Chapter 24** to the mathematical core of the gauge sector: proving the non-perturbative Yang-Mills mass gap, deriving topological color confinement, and establishing the formal boundary analysis of the theory.
+This synthesis establishes that background-independent quantum gravity can be rigorously interrogated and falsified without constructing trans-Planckian particle accelerators. Spontaneous gravitational decoherence at rate $\Gamma_{\text{dec}} \approx \frac{6}{5}\frac{G M^2}{\hbar R_{\text{obj}}}$ provides an immediate experimental boundary in matter-wave interferometry, distinguishing QBD from continuous linear quantum mechanics. Having demonstrated the operational accessibility and empirical testability of the discrete causal substrate in the laboratory, the monograph advances in **Chapter 25** to the mathematical core of the gauge sector: proving the non-perturbative Yang-Mills mass gap, deriving topological color confinement, and establishing the formal boundary analysis of the theory.
 
 ---
 
@@ -2084,27 +2084,27 @@ This synthesis establishes that background-independent quantum gravity can be ri
 
 | Symbol | Description | Context / First Used |
 | :--- | :--- | :--- |
-| $\hat{H}_{\text{Ryd}}$ | Driven-dissipative Rydberg blockade Hamiltonian | [§23.1.1](/monograph/conclusion/universality/23.1/#23.1.1) |
-| $R_b$ | Rydberg blockade exclusion radius | [§23.1.1](/monograph/conclusion/universality/23.1/#23.1.1) |
-| $R_{\text{fac}}$ | Rydberg facilitation resonance radius | [§23.1.1](/monograph/conclusion/universality/23.1/#23.1.1) |
-| $\rho_{\text{Ryd}}^*$ | Synthetic quasi-stationary vacuum density ($\approx 0.037061$) | [§23.1.2](/monograph/conclusion/universality/23.1/#23.1.2) |
-| $S_v, S_p$ | Trivalent stabilizer vertex divergence and plaquette flux checks | [§23.2.1](/monograph/conclusion/universality/23.2/#23.2.1) |
-| $\hat{U}_{\text{synd}}$ | Transpiled trivalent stabilizer syndrome extraction operator | [§23.2.1](/monograph/conclusion/universality/23.2/#23.2.1) |
-| $\Delta t_{\text{circ}}$ | Minimal trivalent syndrome extraction circuit depth ($4\tau_{\text{gate}}$) | [§23.2.1](/monograph/conclusion/universality/23.2/#23.2.1) |
-| $\epsilon_L$ | Logical qubit error rate per syndrome extraction cycle | [§23.2.2](/monograph/conclusion/universality/23.2/#23.2.2) |
-| $\hat{\Phi}(L, t)$ | Discrete metric optical phase shift operator | [§23.3.1](/monograph/conclusion/universality/23.3/#23.3.1) |
-| $S_h(f)$ | Holographic strain cross-power spectral density | [§23.3.1](/monograph/conclusion/universality/23.3/#23.3.1) |
-| $\Diamond_x$ | Spacetime causal diamond of cavity optical path | [§23.3.3](/monograph/conclusion/universality/23.3/#23.3.3) |
-| $\lvert \Psi_{\text{bif}} \rangle$ | Geodesically bifurcated center-of-mass spatial superposition | [§23.4.1](/monograph/conclusion/universality/23.4/#23.4.1) |
-| $\mathcal{F}_{\text{graph}}$ | Inner product overlap of disjointly deformed graph states | [§23.4.1](/monograph/conclusion/universality/23.4/#23.4.1) |
-| $\Gamma_{\text{dec}}$ | Discrete lapse desynchronization decoherence rate | [§23.4.2](/monograph/conclusion/universality/23.4/#23.4.2) |
-| $E_\Delta$ | Relational gravitational self-energy difference | [§23.4.3](/monograph/conclusion/universality/23.4/#23.4.3) |
+| $\hat{H}_{\text{Ryd}}$ | Driven-dissipative Rydberg blockade Hamiltonian | [§24.1.1](/monograph/conclusion/universality/24.1/#24.1.1) |
+| $R_b$ | Rydberg blockade exclusion radius | [§24.1.1](/monograph/conclusion/universality/24.1/#24.1.1) |
+| $R_{\text{fac}}$ | Rydberg facilitation resonance radius | [§24.1.1](/monograph/conclusion/universality/24.1/#24.1.1) |
+| $\rho_{\text{Ryd}}^*$ | Synthetic quasi-stationary vacuum density ($\approx 0.037061$) | [§24.1.2](/monograph/conclusion/universality/24.1/#24.1.2) |
+| $S_v, S_p$ | Trivalent stabilizer vertex divergence and plaquette flux checks | [§24.2.1](/monograph/conclusion/universality/24.2/#24.2.1) |
+| $\hat{U}_{\text{synd}}$ | Transpiled trivalent stabilizer syndrome extraction operator | [§24.2.1](/monograph/conclusion/universality/24.2/#24.2.1) |
+| $\Delta t_{\text{circ}}$ | Minimal trivalent syndrome extraction circuit depth ($4\tau_{\text{gate}}$) | [§24.2.1](/monograph/conclusion/universality/24.2/#24.2.1) |
+| $\epsilon_L$ | Logical qubit error rate per syndrome extraction cycle | [§24.2.2](/monograph/conclusion/universality/24.2/#24.2.2) |
+| $\hat{\Phi}(L, t)$ | Discrete metric optical phase shift operator | [§24.3.1](/monograph/conclusion/universality/24.3/#24.3.1) |
+| $S_h(f)$ | Holographic strain cross-power spectral density | [§24.3.1](/monograph/conclusion/universality/24.3/#24.3.1) |
+| $\Diamond_x$ | Spacetime causal diamond of cavity optical path | [§24.3.3](/monograph/conclusion/universality/24.3/#24.3.3) |
+| $\lvert \Psi_{\text{bif}} \rangle$ | Geodesically bifurcated center-of-mass spatial superposition | [§24.4.1](/monograph/conclusion/universality/24.4/#24.4.1) |
+| $\mathcal{F}_{\text{graph}}$ | Inner product overlap of disjointly deformed graph states | [§24.4.1](/monograph/conclusion/universality/24.4/#24.4.1) |
+| $\Gamma_{\text{dec}}$ | Discrete lapse desynchronization decoherence rate | [§24.4.2](/monograph/conclusion/universality/24.4/#24.4.2) |
+| $E_\Delta$ | Relational gravitational self-energy difference | [§24.4.3](/monograph/conclusion/universality/24.4/#24.4.3) |
 
 ---
 
 ---
 
-# Chapter 24: Non-Perturbative Foundations & The Mass Gap (Derivations)
+# Chapter 25: Non-Perturbative Foundations & The Mass Gap (Derivations)
 
 The non-perturbative formulation of four-dimensional non-Abelian gauge theory represents one of the foundational open challenges in mathematical physics. In continuous quantum field theory, defining functional measures over infinite-dimensional gauge connection spaces leads to severe ultraviolet divergences that obscure the existence of a rigorously isolated vacuum state and the generation of a mass gap. Perturbative approximations, while predictive at high energies through asymptotic freedom, fail to capture the infrared confining dynamics and glueball spectrum governing physical interactions.
 
@@ -2122,7 +2122,7 @@ By grounding non-Abelian gauge dynamics in discrete graph topology, this chapter
 
 ---
 
-## 24.1 Braid Gauge Hilbert Space & Vacuum Isolation {#24.1}
+## 25.1 Braid Gauge Hilbert Space & Vacuum Isolation {#25.1}
 
 The construction of non-perturbative gauge theories within continuum mathematical physics faces persistent foundational obstacles originating in ill-defined operator-valued distributions and infinite-dimensional functional measures. In continuous spacetime, non-Abelian Yang-Mills theory requires ultraviolet cutoffs whose continuum limits are mathematically uncontrolled, obscuring whether an authentic ground state exists outside perturbation theory. Quantum Braid Dynamics resolves this foundational limitation by generating gauge symmetries from discrete topological invariants on trivalent ribbon networks.
 
@@ -2132,13 +2132,13 @@ Physical gauge-invariant states emerge through an exact projective averaging ove
 
 ---
 
-### 24.1.1 Theorem: Gauge Hilbert Space Isolation {#24.1.1}
+### 25.1.1 Theorem: Gauge Hilbert Space Isolation {#25.1.1}
 :::info[**Gauge Hilbert Space Isolation via Projective Invariance**]
 :::
 
 Let $\mathcal{H}_{\text{braid}}$ denote the kinematically complete Hilbert space of directed trivalent ribbon graphs $\mathcal{G} = (V, E)$, with local gauge group $G = \mathrm{SU}(3)$ acting at trivalent vertices $v \in V$. Then the physical state space $\mathcal{H}_{\text{phys}} = \mathcal{P}_{\text{gauge}} \mathcal{H}_{\text{braid}}$ is invariant under local gauge transformations, and the vacuum state $|\Omega\rangle \in \mathcal{H}_{\text{phys}}$ constitutes an isolated, non-degenerate ground state separated by a positive spectral bound from all non-trivial topological braid excitations.
 
-### 24.1.1.1 Commentary: Argument Outline {#24.1.1.1}
+### 25.1.1.1 Commentary: Argument Outline {#25.1.1.1}
 :::tip[**Structure of the Gauge Hilbert Space Isolation Argument via Projective Group Averaging and Inherited Wightman Positivity**]
 :::
 
@@ -2168,7 +2168,7 @@ The proof proceeds by construction, establishing that the physical gauge Hilbert
 
 ---
 
-### 24.1.2 Lemma: Local Haar Gauge Projector Idempotence {#24.1.2}
+### 25.1.2 Lemma: Local Haar Gauge Projector Idempotence {#25.1.2}
 :::info[**Local Haar Gauge Projector Idempotence via Group Averaging**]
 :::
 
@@ -2180,13 +2180,13 @@ $$
 
 is an orthogonal projection operator on the local vertex state space satisfying $\hat{P}_v^2 = \hat{P}_v = \hat{P}_v^\dagger$.
 
-### 24.1.2.1 Proof: Local Haar Gauge Projector Idempotence {#24.1.2.1}
+### 25.1.2.1 Proof: Local Haar Gauge Projector Idempotence {#25.1.2.1}
 :::tip[**Haar Projection onto Invariant Subspaces via Group Averaging**]
 :::
 
 **I. Idempotence from Left-Invariance**
 
-Let $g, h \in G$. In accordance with **Color Gauge Invariance** <Ref id="14.1.1" label="§14.1.1" /> and the left-invariance of the normalized Haar measure $d\mu(h g) = d\mu(g)$ from **Lorentzian Kinematics** <Ref id="14.1.2" label="§14.1.2" />, the product of two local group average operators evaluates to:
+Let $g, h \in G$. The projector onto gauge-invariant states (**Gauge Hilbert Space Isolation** <Ref id="25.1.1" label="§25.1.1" />) uses the normalized Haar measure. Left invariance $d\mu(h g) = d\mu(g)$ (**Vacuum Invariance (Haar Measure)** <Ref id="14.3.4" label="§14.3.4" />) gives the product of two local group averages:
 
 $$
 \hat{P}_v^2 = \int_G \int_G d\mu(g) d\mu(h)\, \hat{U}_v(g) \hat{U}_v(h) = \int_G d\mu(h) \left( \int_G d\mu(gh)\, \hat{U}_v(gh) \right)
@@ -2226,17 +2226,17 @@ The local group averaging operator $\hat{P}_v$ is an idempotent and self-adjoint
 
 Q.E.D.
 
-### 24.1.2.2 Commentary: Physical Significance {#24.1.2.2}
+### 25.1.2.2 Commentary: Physical Significance {#25.1.2.2}
 :::info[**Exact Algebraic Projection onto Gauge Singlets**]
 :::
 
-Within the framework of **Local Haar Gauge Projector Idempotence** <Ref id="24.1.2" label="§24.1.2" />, gauge invariance is realized as an exact geometric projection rather than a perturbative approximation requiring ghost fields or gauge-fixing ambiguities. In continuum quantum field theory, defining gauge transformations over infinite-dimensional functional spaces forces the introduction of Faddeev-Popov determinants and Gribov horizons, creating deep mathematical complications in non-perturbative regimes.
+Within the framework of **Local Haar Gauge Projector Idempotence** <Ref id="25.1.2" label="§25.1.2" />, gauge invariance is realized as an exact geometric projection rather than a perturbative approximation requiring ghost fields or gauge-fixing ambiguities. In continuum quantum field theory, defining gauge transformations over infinite-dimensional functional spaces forces the introduction of Faddeev-Popov determinants and Gribov horizons, creating deep mathematical complications in non-perturbative regimes.
 
 In Quantum Braid Dynamics, the fundamental discreteness of the pre-geometric graph ensures that each vertex possesses a well-defined, compact representation space. By employing normalized Haar integration directly over the compact Lie group, the local projector isolates the invariant singlet sector without introducing unphysical longitudinal modes or negative-norm ghost states. This algebraic foundation guarantees that non-perturbative gauge invariance is established locally at each vertex before global dynamics are considered.
 
 ---
 
-### 24.1.3 Lemma: Inter-Vertex Projector Commutativity {#24.1.3}
+### 25.1.3 Lemma: Inter-Vertex Projector Commutativity {#25.1.3}
 :::info[**Inter-Vertex Projector Commutativity via Regular Representations**]
 :::
 
@@ -2248,7 +2248,7 @@ $$
 
 and the global operator $\mathcal{P}_{\text{gauge}} = \prod_{v \in V} \hat{P}_v$ is an orthogonal projection operator isolating the global color-singlet subspace $\mathcal{H}_{\text{phys}} \subset \mathcal{H}_{\text{braid}}$.
 
-### 24.1.3.1 Proof: Inter-Vertex Projector Commutativity {#24.1.3.1}
+### 25.1.3.1 Proof: Inter-Vertex Projector Commutativity {#25.1.3.1}
 :::tip[**Commutativity of Regular Group Representations via Disjoint Supports**]
 :::
 
@@ -2298,7 +2298,7 @@ Consequently, the vertex group representations commute on all shared edges: $[\h
 
 **III. Global Singlet Subspace Construction**
 
-Because the local projectors commute pairwise and are individually idempotent and self-adjoint under **Local Haar Gauge Projector Idempotence** <Ref id="24.1.2" label="§24.1.2" />, their product:
+Because the local projectors commute pairwise and are individually idempotent and self-adjoint under **Local Haar Gauge Projector Idempotence** <Ref id="25.1.2" label="§25.1.2" />, their product:
 
 $$
 \mathcal{P}_{\text{gauge}} = \prod_{v \in V} \hat{P}_v
@@ -2312,17 +2312,17 @@ Local group projectors commute across all vertex pairs, and their global product
 
 Q.E.D.
 
-### 24.1.3.2 Commentary: Physical Significance {#24.1.3.2}
+### 25.1.3.2 Commentary: Physical Significance {#25.1.3.2}
 :::info[**Elimination of Gauge-Fixing Redundancy**]
 :::
 
-Within the context of **Inter-Vertex Projector Commutativity** <Ref id="24.1.3" label="§24.1.3" />, the physical state space is isolated without requiring gauge-fixing constraints or non-physical ghost degrees of freedom. In conventional lattice field theory or continuous Yang-Mills theory, non-commuting gauge conditions create complex constraint manifolds and non-trivial Gribov copies that complicate functional integration across non-perturbative regimes.
+Within the context of **Inter-Vertex Projector Commutativity** <Ref id="25.1.3" label="§25.1.3" />, the physical state space is isolated without requiring gauge-fixing constraints or non-physical ghost degrees of freedom. In conventional lattice field theory or continuous Yang-Mills theory, non-commuting gauge conditions create complex constraint manifolds and non-trivial Gribov copies that complicate functional integration across non-perturbative regimes.
 
 By proving that local group projectors commute on all shared edges through the commuting duality of left and right regular representations, Quantum Braid Dynamics establishes that the global projector $\mathcal{P}_{\text{gauge}}$ can be evaluated as an unambiguous product over all network vertices. Every state in the range $\mathcal{H}_{\text{phys}}$ satisfies the non-Abelian Gauss law identically at every trivalent node. The physical Hilbert space consists strictly of closed, gauge-invariant ribbon flux tubes and knot configurations.
 
 ---
 
-### 24.1.4 Lemma: Microscopic Gauge Hamiltonian {#24.1.4}
+### 25.1.4 Lemma: Microscopic Gauge Hamiltonian {#25.1.4}
 :::info[**Microscopic Gauge Hamiltonian via Ribbon-Plaquette Operators**]
 :::
 
@@ -2334,13 +2334,13 @@ $$
 
 where $\hat{\mathbf{E}}_e^2 = \sum_{a=1}^8 (\hat{E}_e^a)^2$ is the quadratic Casimir operator on link $e$, $U_p = \prod_{e \in \partial p} U_e$ is the magnetic plaquette holonomy, and $\hat{C}_2(v)$ measures trivalent ribbon torsion. Then $\hat{H}$ is densely defined, self-adjoint, commutes with the gauge projector $[\hat{H}, \mathcal{P}_{\text{gauge}}] = 0$, and satisfies strict spectral non-negativity $\hat{H} \ge 0$ on $\mathcal{H}_{\text{phys}}$.
 
-### 24.1.4.1 Proof: Microscopic Gauge Hamiltonian {#24.1.4.1}
+### 25.1.4.1 Proof: Microscopic Gauge Hamiltonian {#25.1.4.1}
 :::tip[**Kogut-Susskind Operator Formalism via Trivalent Ribbon Networks**]
 :::
 
 **I. Operator Constituents and Canonical Commutation Algebra**
 
-On the kinematic Hilbert space $\mathcal{H}_{\text{braid}} = \bigotimes_{e \in E} L^2(\mathrm{SU}(3))$, the electric field operators $\hat{E}_e^a$ generate left group rotations in accordance with **Color Gauge Invariance** <Ref id="14.1.1" label="§14.1.1" /> and **Lorentzian Kinematics** <Ref id="14.1.2" label="§14.1.2" />. The canonical commutation relations between the electric field components and link holonomies evaluate as:
+On the kinematic Hilbert space $\mathcal{H}_{\text{braid}} = \bigotimes_{e \in E} L^2(\mathrm{SU}(3))$, the electric field operators $\hat{E}_e^a$ generate left group rotations in the color group (**Color Symmetry Emergence** <Ref id="8.3.2" label="§8.3.2" />). The local gauge projector averages these transformations (**Local Haar Gauge Projector Idempotence** <Ref id="25.1.2" label="§25.1.2" />). The canonical commutation relations between the electric field components and link holonomies evaluate as:
 
 $$
 [\hat{E}_e^a, (U_e)_{ij}] = -(T^a)_{ik} (U_e)_{kj}, \quad [\hat{E}_e^a, \hat{E}_e^b] = i f^{abc} \hat{E}_e^c
@@ -2392,29 +2392,29 @@ The microscopic Hamiltonian is densely defined, self-adjoint, commutes with gaug
 
 Q.E.D.
 
-### 24.1.4.2 Commentary: Physical Significance {#24.1.4.2}
+### 25.1.4.2 Commentary: Physical Significance {#25.1.4.2}
 :::info[**Operator Foundations of Non-Abelian Braid Dynamics**]
 :::
 
-Within the framework of **Microscopic Gauge Hamiltonian** <Ref id="24.1.4" label="§24.1.4" />, the non-perturbative dynamics of Quantum Braid Dynamics are grounded in an explicit operator formulation that unites the Kogut-Susskind lattice Hamiltonian with ribbon elasticity. In continuous quantum field theory, defining the Hamiltonian density requires non-trivial operator product expansions and regularizations that often obscure operator self-adjointness.
+Within the framework of **Microscopic Gauge Hamiltonian** <Ref id="25.1.4" label="§25.1.4" />, the non-perturbative dynamics of Quantum Braid Dynamics are grounded in an explicit operator formulation that unites the Kogut-Susskind lattice Hamiltonian with ribbon elasticity. In continuous quantum field theory, defining the Hamiltonian density requires non-trivial operator product expansions and regularizations that often obscure operator self-adjointness.
 
 By defining $\hat{H}$ on the discrete trivalent lattice with fundamental link length $\ell_0$, the electric and magnetic operators become well-defined differential and multiplication operators on compact Lie groups. The canonical non-commutativity $[\hat{E}_e^a, U_e] = -T^a U_e$ is preserved exactly, capturing the quantum competition between electric flux condensation and magnetic loop fluctuations across all scales. Spectral positivity $\hat{H} \ge 0$ ensures that the system possesses an unconditionally stable ground state immune to runaway instabilities.
 
 ---
 
-### 24.1.5 Lemma: Perron-Frobenius Vacuum Isolation {#24.1.5}
+### 25.1.5 Lemma: Perron-Frobenius Vacuum Isolation {#25.1.5}
 :::info[**Perron-Frobenius Vacuum Isolation via Heat Kernel Positivity**]
 :::
 
 Let $\hat{T} = \exp(-\tau_0 \hat{H} / \hbar)$ be the discrete transfer operator associated with the microscopic Hamiltonian on $\mathcal{H}_{\text{phys}}$ for Euclidean time step $\tau_0 > 0$. Then $\hat{T}$ is a strictly positive, ergodic integral operator, and by the Krein-Rutman / Perron-Frobenius theorem, its maximal eigenvalue $\lambda_0 = 1$ corresponds to a unique, strictly positive, non-degenerate ground state $|\Omega\rangle \in \mathcal{H}_{\text{phys}}$ separated from the rest of the spectrum by a strictly positive gap $\Delta = E_1 - E_0 > 0$.
 
-### 24.1.5.1 Proof: Perron-Frobenius Vacuum Isolation {#24.1.5.1}
+### 25.1.5.1 Proof: Perron-Frobenius Vacuum Isolation {#25.1.5.1}
 :::tip[**Positivity and Ergodicity of the Gauge Transfer Matrix via Krein-Rutman Bounds**]
 :::
 
 **I. Integral Kernel Representation of the Transfer Operator**
 
-In accordance with **Microscopic Gauge Hamiltonian** <Ref id="24.1.4" label="§24.1.4" /> and **Lorentzian Kinematics** <Ref id="14.1.2" label="§14.1.2" />, let states in the group configuration basis be functions $\psi(\{U_e\}) \in L^2(G^{|E|})$ invariant under vertex gauge transformations. The transfer operator $\hat{T} = \exp(-\tau_0 \hat{H} / \hbar)$ admits an integral kernel representation:
+For the gauge Hamiltonian (**Microscopic Gauge Hamiltonian** <Ref id="25.1.4" label="§25.1.4" />), let states in the group configuration basis be functions $\psi(\{U_e\}) \in L^2(G^{|E|})$ invariant under vertex gauge transformations (**Local Haar Gauge Projector Idempotence** <Ref id="25.1.2" label="§25.1.2" />). The transfer operator $\hat{T} = \exp(-\tau_0 \hat{H} / \hbar)$ admits an integral kernel representation:
 
 $$
 (\hat{T} \psi)(\{U_e\}) = \int \prod_{e \in E} d\mu(U_e')\, K(\{U_e\}, \{U_e'\})\, \psi(\{U_e'\})
@@ -2470,31 +2470,31 @@ The gauge transfer operator is strictly positive and ergodic, guaranteeing a uni
 
 Q.E.D.
 
-### 24.1.5.2 Commentary: Physical Significance {#24.1.5.2}
+### 25.1.5.2 Commentary: Physical Significance {#25.1.5.2}
 :::info[**Rigorous Non-Degeneracy of the Gauge Vacuum**]
 :::
 
-Within the framework of **Perron-Frobenius Vacuum Isolation** <Ref id="24.1.5" label="§24.1.5" />, the existence of a unique, stable vacuum state is established without resorting to semiclassical approximations or heuristic expansions. In continuous non-Abelian field theory, vacuum structures are often clouded by topological instantons and multiple classical minima that can generate complex theta-vacua or ground-state degeneracies.
+Within the framework of **Perron-Frobenius Vacuum Isolation** <Ref id="25.1.5" label="§25.1.5" />, the existence of a unique, stable vacuum state is established without resorting to semiclassical approximations or heuristic expansions. In continuous non-Abelian field theory, vacuum structures are often clouded by topological instantons and multiple classical minima that can generate complex theta-vacua or ground-state degeneracies.
 
 By formulating the Euclidean transfer operator as a strictly positive heat kernel on the compact manifold $\mathrm{SU}(3)$, the Perron-Frobenius theorem rigorously rules out any ground-state degeneracy. The physical vacuum state is strictly positive across the configuration space, preventing spontaneous decay into lower-energy topological configurations. This guarantees that the vacuum configuration of the trivalent causal network serves as an invariant reference state for all subsequent physical excitations.
 
 ---
 
-### 24.1.6 Proof: Gauge Hilbert Space Isolation {#24.1.6}
+### 25.1.6 Proof: Gauge Hilbert Space Isolation {#25.1.6}
 :::tip[**Synthesis of Gauge Projection and Vacuum Isolation by Spectral Bounds**]
 :::
 
 **I. Integration of Projector and Physical Subspace**
 
-Under **Local Haar Gauge Projector Idempotence** <Ref id="24.1.2" label="§24.1.2" /> and **Inter-Vertex Projector Commutativity** <Ref id="24.1.3" label="§24.1.3" />, the global projection operator $\mathcal{P}_{\text{gauge}} = \prod_v \hat{P}_v$ projects $\mathcal{H}_{\text{braid}}$ onto the gauge-invariant physical Hilbert space $\mathcal{H}_{\text{phys}}$. The state space decomposes into gauge-singlet loop and ribbon states.
+Under **Local Haar Gauge Projector Idempotence** <Ref id="25.1.2" label="§25.1.2" /> and **Inter-Vertex Projector Commutativity** <Ref id="25.1.3" label="§25.1.3" />, the global projection operator $\mathcal{P}_{\text{gauge}} = \prod_v \hat{P}_v$ projects $\mathcal{H}_{\text{braid}}$ onto the gauge-invariant physical Hilbert space $\mathcal{H}_{\text{phys}}$. The state space decomposes into gauge-singlet loop and ribbon states.
 
 **II. Self-Adjointness and Gauge Commutation**
 
-Under **Microscopic Gauge Hamiltonian** <Ref id="24.1.4" label="§24.1.4" />, the microscopic Hamiltonian $\hat{H}$ is self-adjoint, positive semi-definite ($\hat{H} \ge 0$), and commutes with the gauge projector: $[\hat{H}, \mathcal{P}_{\text{gauge}}] = 0$. Consequently, $\mathcal{H}_{\text{phys}}$ is an invariant subspace of $\hat{H}$.
+Under **Microscopic Gauge Hamiltonian** <Ref id="25.1.4" label="§25.1.4" />, the microscopic Hamiltonian $\hat{H}$ is self-adjoint, positive semi-definite ($\hat{H} \ge 0$), and commutes with the gauge projector: $[\hat{H}, \mathcal{P}_{\text{gauge}}] = 0$. Consequently, $\mathcal{H}_{\text{phys}}$ is an invariant subspace of $\hat{H}$.
 
 **III. Isolation and Uniqueness of the Vacuum**
 
-Under **Perron-Frobenius Vacuum Isolation** <Ref id="24.1.5" label="§24.1.5" />, the transfer operator $\hat{T} = \exp(-\tau_0 \hat{H} / \hbar)$ is strictly positive, ensuring that the ground state $|\Omega\rangle \in \mathcal{H}_{\text{phys}}$ satisfying $\hat{H}|\Omega\rangle = 0$ is unique and non-degenerate. Every physical state $|\Psi\rangle \in \mathcal{H}_{\text{phys}}$ orthogonal to $|\Omega\rangle$ satisfies the strict spectral lower bound:
+Under **Perron-Frobenius Vacuum Isolation** <Ref id="25.1.5" label="§25.1.5" />, the transfer operator $\hat{T} = \exp(-\tau_0 \hat{H} / \hbar)$ is strictly positive, ensuring that the ground state $|\Omega\rangle \in \mathcal{H}_{\text{phys}}$ satisfying $\hat{H}|\Omega\rangle = 0$ is unique and non-degenerate. Every physical state $|\Psi\rangle \in \mathcal{H}_{\text{phys}}$ orthogonal to $|\Omega\rangle$ satisfies the strict spectral lower bound:
 
 $$
 \Delta = \inf_{|\Psi\rangle \in \mathcal{H}_{\text{phys}}, \langle \Psi | \Omega \rangle = 0} \frac{\langle \Psi | \hat{H} | \Psi \rangle}{\langle \Psi | \Psi \rangle} > 0
@@ -2508,19 +2508,19 @@ Q.E.D.
 
 ---
 
-### 24.1.Z Implications and Synthesis {#24.1.Z}
-:::note[**Synthesis of Section 24.1**]
+### 25.1.Z Implications and Synthesis {#25.1.Z}
+:::note[**Synthesis of Section 25.1**]
 :::
 
-The derivations established across **Gauge Hilbert Space Isolation** <Ref id="24.1.1" label="§24.1.1" /> secure the algebraic and operator foundations of non-Abelian gauge theory within Quantum Braid Dynamics. By representing gauge transformations as local Lie group actions on trivalent vertices, physical state spaces are isolated via exact group averaging without requiring unphysical ghost fields or ad-hoc gauge-fixing choices.
+The derivations established across **Gauge Hilbert Space Isolation** <Ref id="25.1.1" label="§25.1.1" /> secure the algebraic and operator foundations of non-Abelian gauge theory within Quantum Braid Dynamics. By representing gauge transformations as local Lie group actions on trivalent vertices, physical state spaces are isolated via exact group averaging without requiring unphysical ghost fields or ad-hoc gauge-fixing choices.
 
-The mathematical structure rests upon four atomic pillars. Under **Local Haar Gauge Projector Idempotence** <Ref id="24.1.2" label="§24.1.2" /> and **Inter-Vertex Projector Commutativity** <Ref id="24.1.3" label="§24.1.3" />, local Haar averaging operators commute across all graph vertices through the duality of regular representations, forming a global projector onto color-singlet states. Under **Microscopic Gauge Hamiltonian** <Ref id="24.1.4" label="§24.1.4" />, the canonical Hamiltonian combines electric flux, magnetic plaquette holonomies, and ribbon torsion into a positive self-adjoint operator $\hat{H} \ge 0$. Under **Perron-Frobenius Vacuum Isolation** <Ref id="24.1.5" label="§24.1.5" />, heat kernel positivity guarantees that the vacuum $|\Omega\rangle$ is unique and non-degenerate.
+The mathematical structure rests upon four atomic pillars. Under **Local Haar Gauge Projector Idempotence** <Ref id="25.1.2" label="§25.1.2" /> and **Inter-Vertex Projector Commutativity** <Ref id="25.1.3" label="§25.1.3" />, local Haar averaging operators commute across all graph vertices through the duality of regular representations, forming a global projector onto color-singlet states. Under **Microscopic Gauge Hamiltonian** <Ref id="25.1.4" label="§25.1.4" />, the canonical Hamiltonian combines electric flux, magnetic plaquette holonomies, and ribbon torsion into a positive self-adjoint operator $\hat{H} \ge 0$. Under **Perron-Frobenius Vacuum Isolation** <Ref id="25.1.5" label="§25.1.5" />, heat kernel positivity guarantees that the vacuum $|\Omega\rangle$ is unique and non-degenerate.
 
 Having established an isolated physical gauge Hilbert space with a rigorously non-degenerate vacuum state, the monograph turns in the subsequent section to the derivation of the mass gap. There, the topological crossing minimality of trivalent ribbon knots is combined with gauge-invariant flux energy bounds to prove that all non-vacuum excitations are separated from $|\Omega\rangle$ by an insurmountable energy floor.
 
 ---
 
-## 24.2 Trefoil Minimality & The Yang-Mills Mass Gap {#24.2}
+## 25.2 Trefoil Minimality & The Yang-Mills Mass Gap {#25.2}
 
 The origin of the mass gap in four-dimensional non-Abelian gauge theory is among the most profound unresolved questions in mathematical physics. In classical Yang-Mills theory, the Lagrangian is scale-invariant and contains no dimensionful mass parameters. However, in physical strong interactions, gluons do not propagate as massless long-range particles; instead, the physical spectrum begins with massive color-singlet glueballs, producing an energy gap between the vacuum state and the lowest physical excitation.
 
@@ -2530,7 +2530,7 @@ Quantum Braid Dynamics resolves the mass gap problem by identifying gauge fields
 
 ---
 
-### 24.2.1 Theorem: Topological Yang-Mills Mass Gap {#24.2.1}
+### 25.2.1 Theorem: Topological Yang-Mills Mass Gap {#25.2.1}
 :::info[**Topological Yang-Mills Mass Gap from Trefoil Minimality**]
 :::
 
@@ -2542,7 +2542,7 @@ $$
 
 constituting the non-perturbative Yang-Mills mass gap, which dynamically transmutes to the hadronic glueball scale $\Lambda_{\text{YM}} \approx 1.7\text{ GeV}$ under Callan-Symanzik renormalization flow.
 
-### 24.2.1.1 Commentary: Argument Outline {#24.2.1.1}
+### 25.2.1.1 Commentary: Argument Outline {#25.2.1.1}
 :::tip[**Structure of the Topological Yang-Mills Mass Gap Argument via Trefoil Crossing Minimality and Flux Energy Quantization**]
 :::
 
@@ -2573,7 +2573,7 @@ The proof proceeds by construction, establishing that non-trivial topological ga
 
 ---
 
-### 24.2.2 Lemma: Trefoil Crossing Minimality {#24.2.2}
+### 25.2.2 Lemma: Trefoil Crossing Minimality {#25.2.2}
 :::info[**Trefoil Crossing Minimality by Knot Classification**]
 :::
 
@@ -2585,13 +2585,13 @@ $$
 
 with the minimum $C_{\min} = 3$ achieved uniquely by the trefoil knot $3_1$.
 
-### 24.2.2.1 Proof: Trefoil Crossing Minimality {#24.2.2.1}
+### 25.2.2.1 Proof: Trefoil Crossing Minimality {#25.2.2.1}
 :::tip[**Reidemeister Invariance of Crossing Number via Knot Theory**]
 :::
 
 **I. Knot Projections and Crossing Minimization**
 
-Let $D_K$ be a regular projection of the closed knotted ribbon loop $K$ onto a 2-sphere with crossing set $\mathcal{C}(D_K)$ in accordance with **Color Gauge Invariance** <Ref id="14.1.1" label="§14.1.1" /> and **Gauge Hilbert Space Isolation** <Ref id="24.1.1" label="§24.1.1" />. The minimal crossing number $C(K)$ is defined by minimizing over all regular projections under ambient isotopy: $C(K) = \min_{D} |\mathcal{C}(D)|$.
+Let $D_K$ be a regular projection of the closed knotted ribbon loop $K$ onto a 2-sphere with crossing set $\mathcal{C}(D_K)$. The mass-gap argument (**Topological Yang-Mills Mass Gap** <Ref id="25.2.1" label="§25.2.1" />) assigns an interaction to ribbon crossings (**Topological Crossing Interaction** <Ref id="25.2.4" label="§25.2.4" />). The minimal crossing number $C(K)$ is defined by minimizing over all regular projections under ambient isotopy: $C(K) = \min_{D} |\mathcal{C}(D)|$.
 
 **II. Exhaustion of Low Crossing Numbers**
 
@@ -2634,17 +2634,17 @@ Every non-trivial knot satisfies $C(K) \ge 3$, establishing trefoil crossing min
 
 Q.E.D.
 
-### 24.2.2.2 Commentary: Physical Significance {#24.2.2.2}
+### 25.2.2.2 Commentary: Physical Significance {#25.2.2.2}
 :::info[**Topological Origin of the Yang-Mills Energy Threshold**]
 :::
 
-Within the architecture of **Trefoil Crossing Minimality** <Ref id="24.2.2" label="§24.2.2" />, the origin of the mass gap is traced directly to the discrete topology of three-dimensional space rather than to intricate analytic bounds on functional path integrals. In continuum perturbation theory, gauge fields appear as continuous degrees of freedom that can take arbitrarily small field amplitudes, suggesting that excitations of arbitrarily low energy could exist across smooth background manifolds.
+Within the architecture of **Trefoil Crossing Minimality** <Ref id="25.2.2" label="§25.2.2" />, the origin of the mass gap is traced directly to the discrete topology of three-dimensional space rather than to intricate analytic bounds on functional path integrals. In continuum perturbation theory, gauge fields appear as continuous degrees of freedom that can take arbitrarily small field amplitudes, suggesting that excitations of arbitrarily low energy could exist across smooth background manifolds.
 
 In Quantum Braid Dynamics, physical gauge excitations are bound states of braided ribbon flux tubes. Because the unknot corresponds to the unexcited vacuum state $|\Omega\rangle$, any physical particle excitation must carry non-trivial topological entanglement. The mathematical theorem that no knot exists with one or two crossings creates an insurmountable topological threshold. One cannot construct a fractional crossing: the universe must pay the energy cost of at least three distinct topological crossings to create the simplest non-vacuum excitation, establishing an invariant lower bound for non-Abelian gauge theory.
 
 ---
 
-### 24.2.3 Lemma: Ribbon Crossing Energy Lower Bound {#24.2.3}
+### 25.2.3 Lemma: Ribbon Crossing Energy Lower Bound {#25.2.3}
 :::info[**Ribbon Crossing Energy Lower Bound via Casimir Strain**]
 :::
 
@@ -2656,13 +2656,13 @@ $$
 
 where $\kappa = \frac{1}{2} C_2(\mathbf{3}) = \frac{2}{3} > 0$ is the dimensionless ribbon Casimir modulus and $\ell_0$ is the fundamental graph link length.
 
-### 24.2.3.1 Proof: Ribbon Crossing Energy Lower Bound {#24.2.3.1}
+### 25.2.3.1 Proof: Ribbon Crossing Energy Lower Bound {#25.2.3.1}
 :::tip[**Energy Minimization of Braid Excitations via Casimir Holonomy Bounds**]
 :::
 
 **I. Ribbon Crossing Gauge-Field Representation**
 
-In accordance with **Gauge Hilbert Space Isolation** <Ref id="24.1.1" label="§24.1.1" /> and **Microscopic Gauge Hamiltonian** <Ref id="24.1.4" label="§24.1.4" />, each directed ribbon strand carries a non-Abelian gauge connection $U_e \in \mathrm{SU}(3)$. An over-under ribbon crossing $c$ topologically links two ribbon segments. By the Calugareanu-White-Fuller theorem, the ribbon linking number decomposes into twist and writhe: $Lk = Tw + Wr$. For an isolated crossing of writhe $Wr = \pm 1$, boundary closure requires an integrated framing twist:
+In accordance with **Gauge Hilbert Space Isolation** <Ref id="25.1.1" label="§25.1.1" /> and **Microscopic Gauge Hamiltonian** <Ref id="25.1.4" label="§25.1.4" />, each directed ribbon strand carries a non-Abelian gauge connection $U_e \in \mathrm{SU}(3)$. An over-under ribbon crossing $c$ topologically links two ribbon segments. By the Calugareanu-White-Fuller theorem, the ribbon linking number decomposes into twist and writhe: $Lk = Tw + Wr$. For an isolated crossing of writhe $Wr = \pm 1$, boundary closure requires an integrated framing twist:
 
 $$
 \Delta \theta = \int_0^{\ell_0} \theta'(s) \, ds = 2\pi Wr = \pm 2\pi
@@ -2700,17 +2700,17 @@ Each physical ribbon crossing requires a discrete energy investment bounded from
 
 Q.E.D.
 
-### 24.2.3.2 Commentary: Physical Significance {#24.2.3.2}
+### 25.2.3.2 Commentary: Physical Significance {#25.2.3.2}
 :::info[**Casimir Origin of Topological Strain Energy**]
 :::
 
-Within the framework of **Ribbon Crossing Energy Lower Bound** <Ref id="24.2.3" label="§24.2.3" />, the energy cost of a ribbon crossing is derived directly from the non-Abelian Lie algebra $\mathfrak{su}(3)$ rather than from heuristic classical elasticity formulas. In continuous classical field theory, field energy can be diluted over an arbitrarily large volume, permitting long-wavelength fluctuations of arbitrarily small energy amplitude across smooth spacetime backgrounds.
+Within the framework of **Ribbon Crossing Energy Lower Bound** <Ref id="25.2.3" label="§25.2.3" />, the energy cost of a ribbon crossing is derived directly from the non-Abelian Lie algebra $\mathfrak{su}(3)$ rather than from heuristic classical elasticity formulas. In continuous classical field theory, field energy can be diluted over an arbitrarily large volume, permitting long-wavelength fluctuations of arbitrarily small energy amplitude across smooth spacetime backgrounds.
 
 In Quantum Braid Dynamics, the fundamental discreteness of the causal graph sets a minimum link length $\ell_0$. A topological crossing cannot be expanded over infinite distances without maintaining its non-trivial representation index across the intermediate links of the network. The non-zero quadratic Casimir invariant $C_2(\mathbf{3}) = 4/3$ acts as an irreducible algebraic barrier, ensuring that every localized ribbon knot carries a strictly positive quantum of strain energy bounded from below.
 
 ---
 
-### 24.2.4 Lemma: Topological Crossing Interaction {#24.2.4}
+### 25.2.4 Lemma: Topological Crossing Interaction {#25.2.4}
 :::info[**Topological Crossing Interaction via Multi-Crossing Variational Bounds**]
 :::
 
@@ -2722,7 +2722,7 @@ $$
 
 where the attractive binding energy satisfies $\Delta E_{\text{bind}} \le \frac{1}{3} \sum_{i=1}^{C(K)} \mathcal{E}(c_i)$, ensuring $\kappa_{\text{eff}} \ge \frac{2}{3}\kappa > 0$.
 
-### 24.2.4.1 Proof: Topological Crossing Interaction {#24.2.4.1}
+### 25.2.4.1 Proof: Topological Crossing Interaction {#25.2.4.1}
 :::tip[**Variational Bounding of Crossing Casimir Interactions via Steric Geometry**]
 :::
 
@@ -2738,11 +2738,11 @@ where $V_{\text{int}}(c_i, c_j)$ represents the electromagnetic and torsional Ca
 
 **II. Positivity of the Complete Hamiltonian Operator**
 
-Under **Microscopic Gauge Hamiltonian** <Ref id="24.1.4" label="§24.1.4" />, the Hamiltonian operator $\hat{H}$ is positive semi-definite: $\hat{H} \ge 0$. Any attractive interaction energy $\Delta E_{\text{bind}} = - \sum_{i < j} V_{\text{int}}(c_i, c_j)$ cannot exceed the kinetic and Casimir energies of the constituent strands without driving the full Hamiltonian negative, violating spectral positivity.
+Under **Microscopic Gauge Hamiltonian** <Ref id="25.1.4" label="§25.1.4" />, the Hamiltonian operator $\hat{H}$ is positive semi-definite: $\hat{H} \ge 0$. Any attractive interaction energy $\Delta E_{\text{bind}} = - \sum_{i < j} V_{\text{int}}(c_i, c_j)$ cannot exceed the kinetic and Casimir energies of the constituent strands without driving the full Hamiltonian negative, violating spectral positivity.
 
 **III. Casimir-Polder Derivation of the Binding Bound**
 
-In accordance with **Ribbon Crossing Energy Lower Bound** <Ref id="24.2.3" label="§24.2.3" />, each isolated crossing satisfies $\mathcal{E}(c_i) \ge \kappa \frac{\hbar c}{\ell_0}$ with $\kappa = 2/3$. On the discrete network of spacing $\ell_0$, the physical ribbon width $w_0 = \ell_0$ enforces steric exclusion: distinct crossings cannot occupy the same graph vertex, establishing the strict pairwise distance constraint $r_{ij} = d(c_i, c_j) \ge \ell_0$.
+In accordance with **Ribbon Crossing Energy Lower Bound** <Ref id="25.2.3" label="§25.2.3" />, each isolated crossing satisfies $\mathcal{E}(c_i) \ge \kappa \frac{\hbar c}{\ell_0}$ with $\kappa = 2/3$. On the discrete network of spacing $\ell_0$, the physical ribbon width $w_0 = \ell_0$ enforces steric exclusion: distinct crossings cannot occupy the same graph vertex, establishing the strict pairwise distance constraint $r_{ij} = d(c_i, c_j) \ge \ell_0$.
 
 In non-Abelian gauge theory, localized color-singlet fluctuations interact at spatial separations $r \ge \ell_0$ via two-gluon exchange, generating the relativistic Casimir-Polder dipole-dipole potential:
 
@@ -2782,17 +2782,17 @@ Topological crossings cannot destabilize the system through unconstrained attrac
 
 Q.E.D.
 
-### 24.2.4.2 Commentary: Physical Significance {#24.2.4.2}
+### 25.2.4.2 Commentary: Physical Significance {#25.2.4.2}
 :::info[**Protection Against Topological Binding Collapse**]
 :::
 
-Within the framework of **Topological Crossing Interaction** <Ref id="24.2.4" label="§24.2.4" />, a crucial mathematical objection regarding non-Abelian quantum binding energies is rigorously resolved. In interacting quantum systems and relativistic field theories, multi-particle configurations often experience attractive binding forces that can offset individual mass costs, potentially creating bound states with vanishing or negative total energy.
+Within the framework of **Topological Crossing Interaction** <Ref id="25.2.4" label="§25.2.4" />, a crucial mathematical objection regarding non-Abelian quantum binding energies is rigorously resolved. In interacting quantum systems and relativistic field theories, multi-particle configurations often experience attractive binding forces that can offset individual mass costs, potentially creating bound states with vanishing or negative total energy.
 
 By demonstrating that operator spectral positivity $\hat{H} \ge 0$ and discrete pre-geometric network spacing strictly bound any attractive Casimir interactions between crossings, Quantum Braid Dynamics guarantees that the three crossings of the trefoil knot cannot destabilize or cancel each other out. The effective coupling $\kappa_{\text{eff}} = 4/9$ remains strictly positive across all physical coupling regimes, preserving the topological energy floor required to sustain the authentic Yang-Mills mass gap across both finite networks and continuum limits.
 
 ---
 
-### 24.2.5 Lemma: Planar Plaquette Flux Spectral Gap {#24.2.5}
+### 25.2.5 Lemma: Planar Plaquette Flux Spectral Gap {#25.2.5}
 :::info[**Planar Plaquette Flux Spectral Gap via Casimir Lower Bounds**]
 :::
 
@@ -2804,7 +2804,7 @@ $$
 
 where $\kappa_{\text{pl}} = \frac{g_0^2}{2} C_2(\mathbf{3}) > 0$.
 
-### 24.2.5.1 Proof: Planar Plaquette Flux Spectral Gap {#24.2.5.1}
+### 25.2.5.1 Proof: Planar Plaquette Flux Spectral Gap {#25.2.5.1}
 :::tip[**Lower Bound on Elementary Magnetic and Electric Flux Loops via Plaquette Holonomies**]
 :::
 
@@ -2816,11 +2816,11 @@ $$
 |\Psi\rangle = \sum_{\mathcal{C}} a_{\mathcal{C}} \mathcal{W}(\mathcal{C}) |\Omega\rangle
 $$
 
-Because $|\Psi\rangle$ is orthogonal to the unique zero-flux vacuum $|\Omega\rangle$ under **Perron-Frobenius Vacuum Isolation** <Ref id="24.1.5" label="§24.1.5" />, the loop configuration must enclose non-trivial magnetic flux through at least one elementary plaquette $p \in \mathcal{P}$, satisfying $\operatorname{Re}\operatorname{Tr} U_p < 3$, or carry non-zero electric field flux $\hat{\mathbf{E}}_e^2 > 0$ along its boundary edges.
+Because $|\Psi\rangle$ is orthogonal to the unique zero-flux vacuum $|\Omega\rangle$ under **Perron-Frobenius Vacuum Isolation** <Ref id="25.1.5" label="§25.1.5" />, the loop configuration must enclose non-trivial magnetic flux through at least one elementary plaquette $p \in \mathcal{P}$, satisfying $\operatorname{Re}\operatorname{Tr} U_p < 3$, or carry non-zero electric field flux $\hat{\mathbf{E}}_e^2 > 0$ along its boundary edges.
 
 **II. Evaluation of the Minimal Plaquette Hamiltonian**
 
-Under **Microscopic Gauge Hamiltonian** <Ref id="24.1.4" label="§24.1.4" />, the energy expectation value on the minimal non-trivial loop $\mathcal{C}_{\min}$ consisting of three boundary links evaluates to:
+Under **Microscopic Gauge Hamiltonian** <Ref id="25.1.4" label="§25.1.4" />, the energy expectation value on the minimal non-trivial loop $\mathcal{C}_{\min}$ consisting of three boundary links evaluates to:
 
 $$
 \langle \Psi | \hat{H} | \Psi \rangle \ge \frac{g_0^2 \hbar c}{2\ell_0} \sum_{e \in \partial p} \langle \Psi | \hat{\mathbf{E}}_e^2 | \Psi \rangle + \frac{\hbar c}{g_0^2 \ell_0} \langle \Psi | \left( \mathbb{I} - \frac{1}{3}\operatorname{Re}\operatorname{Tr} U_p \right) | \Psi \rangle
@@ -2860,23 +2860,23 @@ Every non-vacuum excitation in the unknotted sector satisfies the strict lower b
 
 Q.E.D.
 
-### 24.2.5.2 Commentary: Physical Significance {#24.2.5.2}
+### 25.2.5.2 Commentary: Physical Significance {#25.2.5.2}
 :::info[**Dichotomy of Glueball Excitations**]
 :::
 
-Within the framework of **Planar Plaquette Flux Spectral Gap** <Ref id="24.2.5" label="§24.2.5" />, a key conceptual tension in non-perturbative gauge theory is definitively clarified. Critics of knot-theoretic approaches often point out that the lightest physical glueball ($0^{++}$) in lattice QCD is an unknotted planar loop of gauge flux, questioning whether knot crossing minimality is truly necessary for the mass gap.
+Within the framework of **Planar Plaquette Flux Spectral Gap** <Ref id="25.2.5" label="§25.2.5" />, a key conceptual tension in non-perturbative gauge theory is definitively clarified. Critics of knot-theoretic approaches often point out that the lightest physical glueball ($0^{++}$) in lattice QCD is an unknotted planar loop of gauge flux, questioning whether knot crossing minimality is truly necessary for the mass gap.
 
 By proving that the planar unknotted sector ($C = 0$) independently possesses a strictly positive Casimir spectral gap $\Delta_{\text{pl}} > 0$, Quantum Braid Dynamics demonstrates that the theory incorporates two complementary geometric protections. Local flux excitations are bounded from below by the discrete Casimir energy of elementary plaquettes, while non-local topological solitons are bounded by trefoil crossing minimality. Together, both sectors ensure that no massless excitations can exist in the physical Yang-Mills spectrum.
 
 ---
 
-### 24.2.6 Proof: Topological Yang-Mills Mass Gap {#24.2.6}
+### 25.2.6 Proof: Topological Yang-Mills Mass Gap {#25.2.6}
 :::tip[**Synthesis of Crossing Minimality and Flux Energy via Braid Bounds**]
 :::
 
 **I. Orthogonal Sector Decomposition**
 
-Let $|\Psi\rangle \in \mathcal{H}_{\text{phys}}$ be any normalized gauge-invariant state orthogonal to the vacuum $|\Omega\rangle$. In accordance with **Trefoil Crossing Minimality** <Ref id="24.2.2" label="§24.2.2" />, every physical state decomposes into orthogonal projections onto the unknotted planar sector $\mathcal{H}_0$ ($C = 0$) and the knotted topological sector $\mathcal{H}_{\text{knot}}$ ($C \ge 3$):
+Let $|\Psi\rangle \in \mathcal{H}_{\text{phys}}$ be any normalized gauge-invariant state orthogonal to the vacuum $|\Omega\rangle$. In accordance with **Trefoil Crossing Minimality** <Ref id="25.2.2" label="§25.2.2" />, every physical state decomposes into orthogonal projections onto the unknotted planar sector $\mathcal{H}_0$ ($C = 0$) and the knotted topological sector $\mathcal{H}_{\text{knot}}$ ($C \ge 3$):
 
 $$
 |\Psi\rangle = c_0 |\Psi_0\rangle + c_{\text{knot}} |\Psi_{\text{knot}}\rangle, \quad |c_0|^2 + |c_{\text{knot}}|^2 = 1
@@ -2884,7 +2884,7 @@ $$
 
 **II. Planar Sector Spectral Lower Bound**
 
-Under **Planar Plaquette Flux Spectral Gap** <Ref id="24.2.5" label="§24.2.5" />, any non-vacuum excitation in the unknotted planar sector carries non-trivial plaquette flux, satisfying:
+Under **Planar Plaquette Flux Spectral Gap** <Ref id="25.2.5" label="§25.2.5" />, any non-vacuum excitation in the unknotted planar sector carries non-trivial plaquette flux, satisfying:
 
 $$
 \langle \Psi_0 | \hat{H} | \Psi_0 \rangle \ge \Delta_{\text{pl}} \ge \kappa_{\text{pl}} \frac{\hbar c}{\ell_0}
@@ -2892,7 +2892,7 @@ $$
 
 **III. Knotted Sector Crossing Energy Bound**
 
-Under **Ribbon Crossing Energy Lower Bound** <Ref id="24.2.3" label="§24.2.3" /> and **Topological Crossing Interaction** <Ref id="24.2.4" label="§24.2.4" />, the energy expectation value in the knotted sector is bounded from below by the minimal trefoil knot configuration:
+Under **Ribbon Crossing Energy Lower Bound** <Ref id="25.2.3" label="§25.2.3" /> and **Topological Crossing Interaction** <Ref id="25.2.4" label="§25.2.4" />, the energy expectation value in the knotted sector is bounded from below by the minimal trefoil knot configuration:
 
 $$
 \langle \Psi_{\text{knot}} | \hat{H} | \Psi_{\text{knot}} \rangle \ge E_{\text{knot}}(3_1) \ge 3 \kappa_{\text{eff}} \frac{\hbar c}{\ell_0}
@@ -2920,19 +2920,19 @@ The non-perturbative Yang-Mills mass gap is strictly positive across both unknot
 
 Q.E.D.
 
-### 24.2.6.1 Calculation: Transfer Matrix Gap and Trefoil Minimality {#24.2.6.1}
+### 25.2.6.1 Calculation: Transfer Matrix Gap and Trefoil Minimality {#25.2.6.1}
 
 :::note[**Evaluation of Transfer Matrix Spectral Gap and Trefoil Minimality via QR Diagonalization**]
 :::
 
-Verification of the non-zero spectral gap and trefoil energy lower bound established in **Topological Yang-Mills Mass Gap** <Ref id="24.2.6" label="§24.2.6" /> is based on the following protocols:
+Verification of the non-zero spectral gap and trefoil energy lower bound established in **Topological Yang-Mills Mass Gap** <Ref id="25.2.6" label="§25.2.6" /> is based on the following protocols:
 
-1.  **Basis Initialization:** Construct the non-Abelian gauge Hamiltonian across the five-dimensional representation subspace spanning the color-singlet vacuum, elementary and adjoint plaquettes, bifundamental loops, and the trefoil knot crossing sector (**Ribbon Crossing Energy Lower Bound** <Ref id="24.2.3" label="§24.2.3" />).
+1.  **Basis Initialization:** Construct the non-Abelian gauge Hamiltonian across the five-dimensional representation subspace spanning the color-singlet vacuum, elementary and adjoint plaquettes, bifundamental loops, and the trefoil knot crossing sector (**Ribbon Crossing Energy Lower Bound** <Ref id="25.2.3" label="§25.2.3" />).
 2.  **Coupling Scan Execution:** Diagonalize the symmetric Hamiltonian across twelve coupling points spanning $\beta \in [0.5, 6.0]$ using symmetric QR decomposition.
 3.  **Spectral Gap Metric:** Track the energy difference $\Delta(\beta) = E_1(\beta) - E_0(\beta)$ and compare the trefoil excitation energy against the topological Casimir lower bound $3\kappa_{\text{eff}} = 4/3$.
 
 ```python
-# §24.2.6.1  -  Transfer Matrix Gap and Trefoil Minimality
+# §25.2.6.1  -  Transfer Matrix Gap and Trefoil Minimality
 # Evaluates SU(3) trivalent ribbon Hamiltonian spectrum and trefoil knot energy lower bound
 
 import numpy as np
@@ -2983,7 +2983,7 @@ def run_transfer_matrix_gap():
 
     output_lines = [
         "------------------------------------------------------------------------",
-        "§24.2.6.1 Transfer Matrix Gap and Trefoil Minimality",
+        "§25.2.6.1 Transfer Matrix Gap and Trefoil Minimality",
         "------------------------------------------------------------------------",
         f"Ribbon Casimir Modulus kappa: {kappa:.6f} (C_2(3)/2 = 2/3)",
         f"Trefoil Knot Energy Bound: {trefoil_bound:.4f} (3 * kappa_eff)",
@@ -3009,7 +3009,7 @@ if __name__ == "__main__":
 **Simulation Results:**
 ```text
 ------------------------------------------------------------------------
-§24.2.6.1 Transfer Matrix Gap and Trefoil Minimality
+§25.2.6.1 Transfer Matrix Gap and Trefoil Minimality
 ------------------------------------------------------------------------
 Ribbon Casimir Modulus kappa: 0.666667 (C_2(3)/2 = 2/3)
 Trefoil Knot Energy Bound: 1.3333 (3 * kappa_eff)
@@ -3039,19 +3039,19 @@ Numerical diagonalization of the transfer matrix Hamiltonian confirms that the s
 
 ---
 
-### 24.2.Z Implications and Synthesis {#24.2.Z}
-:::note[**Synthesis of Section 24.2**]
+### 25.2.Z Implications and Synthesis {#25.2.Z}
+:::note[**Synthesis of Section 25.2**]
 :::
 
-Through the derivation of the topological Yang-Mills mass gap (**Topological Yang-Mills Mass Gap** <Ref id="24.2.1" label="§24.2.1" />), a non-perturbative solution to the mass gap problem is established within the framework of Quantum Braid Dynamics. By translating continuous non-Abelian gauge fields into discrete topological structures on trivalent ribbon networks, the energy spectrum is governed by knot-theoretic invariants and Casimir operators rather than ill-defined continuum functional measures.
+Through the derivation of the topological Yang-Mills mass gap (**Topological Yang-Mills Mass Gap** <Ref id="25.2.1" label="§25.2.1" />), a non-perturbative solution to the mass gap problem is established within the framework of Quantum Braid Dynamics. By translating continuous non-Abelian gauge fields into discrete topological structures on trivalent ribbon networks, the energy spectrum is governed by knot-theoretic invariants and Casimir operators rather than ill-defined continuum functional measures.
 
-The existence of a strictly positive spectral gap $\Delta_{\text{YM}} > 0$ follows from four interlocking geometric and algebraic results. Under **Trefoil Crossing Minimality** <Ref id="24.2.2" label="§24.2.2" />, non-trivial topological knotting requires a minimum of three crossings, eliminating the possibility of arbitrarily small topological charges. Concurrently, under **Ribbon Crossing Energy Lower Bound** <Ref id="24.2.3" label="§24.2.3" /> and **Topological Crossing Interaction** <Ref id="24.2.4" label="§24.2.4" />, localized ribbon crossings carry non-zero Casimir strain energy protected against attractive binding collapse. Furthermore, under **Planar Plaquette Flux Spectral Gap** <Ref id="24.2.5" label="§24.2.5" />, unknotted flux excitations are independently bounded from below by the discrete plaquette Casimir gap.
+The existence of a strictly positive spectral gap $\Delta_{\text{YM}} > 0$ follows from four interlocking geometric and algebraic results. Under **Trefoil Crossing Minimality** <Ref id="25.2.2" label="§25.2.2" />, non-trivial topological knotting requires a minimum of three crossings, eliminating the possibility of arbitrarily small topological charges. Concurrently, under **Ribbon Crossing Energy Lower Bound** <Ref id="25.2.3" label="§25.2.3" /> and **Topological Crossing Interaction** <Ref id="25.2.4" label="§25.2.4" />, localized ribbon crossings carry non-zero Casimir strain energy protected against attractive binding collapse. Furthermore, under **Planar Plaquette Flux Spectral Gap** <Ref id="25.2.5" label="§25.2.5" />, unknotted flux excitations are independently bounded from below by the discrete plaquette Casimir gap.
 
 This discrete geometric origin of the mass gap explains why gluons do not propagate as long-range radiation like photons: the non-Abelian self-interaction forces gauge flux into collimated loops and knotted tubes whose minimal excitation is a massive glueball. In the subsequent section, the real-space coarse-graining and dimensional transmutation on causal posets are derived, demonstrating how discrete 3-cycle anti-screening generates the physical hadronic scale $\Lambda_{\text{YM}}$ from the Planckian cutoff $\ell_0$.
 
 ---
 
-## 24.3 Causal Poset Renormalization & Dimensional Transmutation {#24.3}
+## 25.3 Causal Poset Renormalization & Dimensional Transmutation {#25.3}
 
 A paramount puzzle in quantum gauge theory is the origin of mass scales. Classical Yang-Mills theory is scale-invariant, possessing no dimensionful parameters. Yet physical hadrons and glueballs possess definite, non-zero masses of the order of 1 GeV. In continuous quantum chromodynamics, this mass scale emerges through dimensional transmutation: quantum loop corrections break scale invariance, causing the dimensionless coupling constant to run with momentum and trading the dimensionless coupling for an invariant mass scale $\Lambda_{\text{QCD}}$.
 
@@ -3061,7 +3061,7 @@ Quantum Braid Dynamics resolves this challenge by formulating renormalization as
 
 ---
 
-### 24.3.1 Theorem: Asymptotic Scale Transmutation {#24.3.1}
+### 25.3.1 Theorem: Asymptotic Scale Transmutation {#25.3.1}
 :::info[**Asymptotic Scale Transmutation via Causal Poset Decimation**]
 :::
 
@@ -3073,7 +3073,7 @@ $$
 
 where $\beta_0 = \frac{11}{16\pi^2}$ is the one-loop $\mathrm{SU}(3)$ beta function coefficient, dynamically separating the Planck scale from hadronic glueball excitations.
 
-### 24.3.1.1 Commentary: Argument Outline {#24.3.1.1}
+### 25.3.1.1 Commentary: Argument Outline {#25.3.1.1}
 :::tip[**Structure of the Asymptotic Scale Transmutation Argument via Poset Cluster Decimation and 3-Cycle Anti-Screening**]
 :::
 
@@ -3100,13 +3100,13 @@ The proof proceeds by limits, formulating real-space block decimation on trivale
 
 ---
 
-### 24.3.2 Lemma: Trivalent Cluster Block Partition {#24.3.2}
+### 25.3.2 Lemma: Trivalent Cluster Block Partition {#25.3.2}
 :::info[**Trivalent Cluster Block Partition via Real-Space Coarse-Graining**]
 :::
 
 Let $\mathcal{D}_b: \mathcal{G}_s \to \mathcal{G}_{s+1}$ denote a real-space block-spin decimation operator with spatial scaling factor $b > 1$ that partitions the trivalent network $\mathcal{G}_s = (V_s, E_s)$ into disjoint clusters $B_k \subset V_s$ of $b^3$ vertices. Then integrating out internal link variables $E_{\text{int}}(B_k)$ is gauge-invariant and satisfies exact conservation of boundary non-Abelian topological flux across all non-contractible cycles.
 
-### 24.3.2.1 Proof: Trivalent Cluster Block Partition {#24.3.2.1}
+### 25.3.2.1 Proof: Trivalent Cluster Block Partition {#25.3.2.1}
 :::tip[**Cluster Partition and Boundary Holonomy Conservation via Partial Traces**]
 :::
 
@@ -3116,7 +3116,7 @@ Let $\mathcal{G}_s = (V_s, E_s)$ be the trivalent ribbon network at coarse-grain
 
 **II. Gauge-Invariant Partial Trace**
 
-Under **Local Haar Gauge Projector Idempotence** <Ref id="24.1.2" label="§24.1.2" /> and **Inter-Vertex Projector Commutativity** <Ref id="24.1.3" label="§24.1.3" />, the physical transfer operator $\hat{T}_s$ commutes with local gauge transformations. The coarse-grained transfer operator on the boundary degrees of freedom is obtained by integrating out internal links:
+Under **Local Haar Gauge Projector Idempotence** <Ref id="25.1.2" label="§25.1.2" /> and **Inter-Vertex Projector Commutativity** <Ref id="25.1.3" label="§25.1.3" />, the physical transfer operator $\hat{T}_s$ commutes with local gauge transformations. The coarse-grained transfer operator on the boundary degrees of freedom is obtained by integrating out internal links:
 
 $$
 \hat{T}_{s+1} = \int \prod_{e \in E_{\text{int}}} d\mu(U_e)\, \hat{T}_s^b
@@ -3146,17 +3146,17 @@ The block-spin partition coarse-grains high-frequency internal graph modes while
 
 Q.E.D.
 
-### 24.3.2.2 Commentary: Physical Significance {#24.3.2.2}
+### 25.3.2.2 Commentary: Physical Significance {#25.3.2.2}
 :::info[**Real-Space Renormalization on Causal Graphs**]
 :::
 
-Within the framework of **Trivalent Cluster Block Partition** <Ref id="24.3.2" label="§24.3.2" />, renormalization is implemented directly on the discrete causal graph without reference to continuous momentum-space Feynman integrals or dimensional regularization schemes. In continuum field theory, scale transformations require introducing unphysical ultraviolet regulators that often obscure the geometric structure of the vacuum, break local symmetries, and create severe operator-mixing challenges.
+Within the framework of **Trivalent Cluster Block Partition** <Ref id="25.3.2" label="§25.3.2" />, renormalization is implemented directly on the discrete causal graph without reference to continuous momentum-space Feynman integrals or dimensional regularization schemes. In continuum field theory, scale transformations require introducing unphysical ultraviolet regulators that often obscure the geometric structure of the vacuum, break local symmetries, and create severe operator-mixing challenges.
 
 In Quantum Braid Dynamics, coarse-graining is an exact measure-theoretic procedure governed by normalized Haar group integration over compact manifolds. By grouping trivalent stars into super-vertices and performing exact integration over internal links, the theory tracks how effective couplings evolve across physical length scales without losing topological coherence. This real-space decimation guarantees that the non-perturbative structure of the physical vacuum is preserved at every stage of the scale flow, preventing the appearance of spurious infrared singularities.
 
 ---
 
-### 24.3.3 Lemma: Character Decimation Recursion {#24.3.3}
+### 25.3.3 Lemma: Character Decimation Recursion {#25.3.3}
 :::info[**Character Decimation Recursion via Non-Abelian Haar Integration**]
 :::
 
@@ -3168,13 +3168,13 @@ $$
 
 where $C_2(r)$ is the quadratic Casimir eigenvalue of representation $r$.
 
-### 24.3.3.1 Proof: Character Decimation Recursion {#24.3.3.1}
+### 25.3.3.1 Proof: Character Decimation Recursion {#25.3.3.1}
 :::tip[**Migdal-Kadanoff Bond Moving via Character Integration**]
 :::
 
 **I. Orthogonality of Group Characters**
 
-In accordance with **Local Haar Gauge Projector Idempotence** <Ref id="24.1.2" label="§24.1.2" /> and **Trivalent Cluster Block Partition** <Ref id="24.3.2" label="§24.3.2" />, the characters $\chi_r(g) = \operatorname{Tr} D^{(r)}(g)$ of irreducible representations $r$ on the compact Lie group $\mathrm{SU}(3)$ satisfy the Peter-Weyl orthogonality relations under normalized Haar integration:
+In accordance with **Local Haar Gauge Projector Idempotence** <Ref id="25.1.2" label="§25.1.2" /> and **Trivalent Cluster Block Partition** <Ref id="25.3.2" label="§25.3.2" />, the characters $\chi_r(g) = \operatorname{Tr} D^{(r)}(g)$ of irreducible representations $r$ on the compact Lie group $\mathrm{SU}(3)$ satisfy the Peter-Weyl orthogonality relations under normalized Haar integration:
 
 $$
 \int_G d\mu(g)\, \chi_r(g h_1) \chi_{r'}(g^{-1} h_2) = \frac{\delta_{r r'}}{d_r} \chi_r(h_1 h_2)
@@ -3222,17 +3222,17 @@ The coarse-grained character expansion coefficient obeys the recursion relation 
 
 Q.E.D.
 
-### 24.3.3.2 Commentary: Physical Significance {#24.3.3.2}
+### 25.3.3.2 Commentary: Physical Significance {#25.3.3.2}
 :::info[**Analytic Control of the Decimation Trajectory**]
 :::
 
-Within the framework of **Character Decimation Recursion** <Ref id="24.3.3" label="§24.3.3" />, real-space coarse-graining is placed on a rigorous analytic footing using the representation theory of compact Lie groups. In heuristic block-spin models and phenomenological lattice formulations, integrating out gauge links often leads to uncontrolled infinite towers of multi-link couplings that cannot be truncated reliably or evaluated systematically.
+Within the framework of **Character Decimation Recursion** <Ref id="25.3.3" label="§25.3.3" />, real-space coarse-graining is placed on a rigorous analytic footing using the representation theory of compact Lie groups. In heuristic block-spin models and phenomenological lattice formulations, integrating out gauge links often leads to uncontrolled infinite towers of multi-link couplings that cannot be truncated reliably or evaluated systematically.
 
 By expanding the partition function in characters of $\mathrm{SU}(3)$, the orthogonality of group representations ensures that the leading flow preserves representation indices diagonal by diagonal. The power-law factor $[a_r]^b$ reflects the geometric stretching of minimal surfaces, while the Casimir damping factor $(1 - C_2(r)/2\beta)$ directly captures non-Abelian quantum fluctuations. This recursion relation provides the exact mathematical engine driving the scale evolution of the gauge coupling across all regimes without unphysical artifacts.
 
 ---
 
-### 24.3.4 Lemma: Combinatorial 3-Cycle Anti-Screening {#24.3.4}
+### 25.3.4 Lemma: Combinatorial 3-Cycle Anti-Screening {#25.3.4}
 :::info[**Combinatorial 3-Cycle Anti-Screening via Ribbon Rewrites**]
 :::
 
@@ -3244,13 +3244,13 @@ $$
 
 establishing asymptotic freedom at high energies and infrared anti-screening.
 
-### 24.3.4.1 Proof: Combinatorial 3-Cycle Anti-Screening {#24.3.4.1}
+### 25.3.4.1 Proof: Combinatorial 3-Cycle Anti-Screening {#25.3.4.1}
 :::tip[**Combinatorial Twist Self-Coupling Calculation via Graph Rewrites**]
 :::
 
 **I. Mapping Character Coefficients to the Gauge Coupling**
 
-Under **Trivalent Cluster Block Partition** <Ref id="24.3.2" label="§24.3.2" /> and **Character Decimation Recursion** <Ref id="24.3.3" label="§24.3.3" />, the fundamental character ratio $a_{\mathbf{3}}(\beta)$ governs the flow. In the weak-coupling regime ($\beta = 6/g^2 \gg 1$), the character ratio satisfies the saddle-point expansion:
+Under **Trivalent Cluster Block Partition** <Ref id="25.3.2" label="§25.3.2" /> and **Character Decimation Recursion** <Ref id="25.3.3" label="§25.3.3" />, the fundamental character ratio $a_{\mathbf{3}}(\beta)$ governs the flow. In the weak-coupling regime ($\beta = 6/g^2 \gg 1$), the character ratio satisfies the saddle-point expansion:
 
 $$
 a_{\mathbf{3}}(\beta) = 1 - \frac{C_2(\mathbf{3})}{\beta} + \mathcal{O}\left( \frac{1}{\beta^2} \right) = 1 - \frac{4}{3 \beta} + \mathcal{O}\left( \frac{1}{\beta^2} \right)
@@ -3305,31 +3305,31 @@ Trivalent ribbon self-interactions generate a negative beta function with coeffi
 
 Q.E.D.
 
-### 24.3.4.2 Commentary: Physical Significance {#24.3.4.2}
+### 25.3.4.2 Commentary: Physical Significance {#25.3.4.2}
 :::info[**Topological Origin of Asymptotic Freedom**]
 :::
 
-Within the framework of **Combinatorial 3-Cycle Anti-Screening** <Ref id="24.3.4" label="§24.3.4" />, the celebrated property of asymptotic freedom discovered by Gross, Wilczek, and Politzer is given an exact combinatorial explanation on discrete networks. In continuous quantum electrodynamics, virtual electron-positron pairs screen electric charge, causing the effective coupling to increase at short distances.
+Within the framework of **Combinatorial 3-Cycle Anti-Screening** <Ref id="25.3.4" label="§25.3.4" />, the celebrated property of asymptotic freedom discovered by Gross, Wilczek, and Politzer is given an exact combinatorial explanation on discrete networks. In continuous quantum electrodynamics, virtual electron-positron pairs screen electric charge, causing the effective coupling to increase at short distances.
 
 In non-Abelian Quantum Braid Dynamics, trivalent ribbon vertices carry non-zero color charge and participate dynamically in graph updates. Because ribbon twists can self-interact, twist, and knot across elementary 3-cycles, they spread color flux outward rather than shielding it inward. At high energies and short distances, the ribbon network appears asymptotically free, while at low energies and large distances, the coupling grows dynamically, forcing gauge flux into collimated tubes and driving non-perturbative confinement.
 
 ---
 
-### 24.3.5 Proof: Asymptotic Scale Transmutation {#24.3.5}
+### 25.3.5 Proof: Asymptotic Scale Transmutation {#25.3.5}
 :::tip[**Callan-Symanzik Integration of Discrete Scale Flow via Scale Matching**]
 :::
 
 **I. Discrete Coarse-Graining and Scale Parameter**
 
-Under **Trivalent Cluster Block Partition** <Ref id="24.3.2" label="§24.3.2" />, real-space coarse-graining establishes the discrete scale parameter $\mu$ by clustering $b^3$ trivalent vertices while preserving boundary topological flux.
+Under **Trivalent Cluster Block Partition** <Ref id="25.3.2" label="§25.3.2" />, real-space coarse-graining establishes the discrete scale parameter $\mu$ by clustering $b^3$ trivalent vertices while preserving boundary topological flux.
 
 **II. Character Recursion and Continuous Flow**
 
-In accordance with **Character Decimation Recursion** <Ref id="24.3.3" label="§24.3.3" />, the scale evolution of group character ratios under block decimation maps to a differential flow for the running gauge coupling.
+In accordance with **Character Decimation Recursion** <Ref id="25.3.3" label="§25.3.3" />, the scale evolution of group character ratios under block decimation maps to a differential flow for the running gauge coupling.
 
 **III. Callan-Symanzik Integration and Asymptotic Freedom**
 
-Under **Combinatorial 3-Cycle Anti-Screening** <Ref id="24.3.4" label="§24.3.4" />, the running gauge coupling $g(\mu)$ satisfies the negative Callan-Symanzik flow equation:
+Under **Combinatorial 3-Cycle Anti-Screening** <Ref id="25.3.4" label="§25.3.4" />, the running gauge coupling $g(\mu)$ satisfies the negative Callan-Symanzik flow equation:
 
 $$
 \frac{dg}{d\ln \mu} = - \beta_0 g^3
@@ -3373,7 +3373,7 @@ $$
 \Lambda_{\text{YM}} = \frac{\hbar}{\ell_0 c} \exp\left( - \frac{1}{2 \beta_0 g_0^2} \right)
 $$
 
-Under **Topological Yang-Mills Mass Gap** <Ref id="24.2.1" label="§24.2.1" />, the non-perturbative mass gap is proportional to this dynamically transmuted scale:
+Under **Topological Yang-Mills Mass Gap** <Ref id="25.2.1" label="§25.2.1" />, the non-perturbative mass gap is proportional to this dynamically transmuted scale:
 
 $$
 \Delta_{\text{YM}} \propto \Lambda_{\text{YM}} \approx 1.7\text{ GeV}
@@ -3387,19 +3387,19 @@ Real-space decimation dynamically transmutes the bare Planck-scale coupling into
 
 Q.E.D.
 
-### 24.3.5.1 Calculation: Poset Decimation Flow and Scale Transmutation {#24.3.5.1}
+### 25.3.5.1 Calculation: Poset Decimation Flow and Scale Transmutation {#25.3.5.1}
 
 :::note[**Simulation of Poset Decimation Flow and Scale Transmutation via Renormalization Recursion**]
 :::
 
-Verification of the negative beta scaling derivative and invariant hadronic scale transmutation established in **Asymptotic Scale Transmutation** <Ref id="24.3.5" label="§24.3.5" /> is based on the following protocols:
+Verification of the negative beta scaling derivative and invariant hadronic scale transmutation established in **Asymptotic Scale Transmutation** <Ref id="25.3.5" label="§25.3.5" /> is based on the following protocols:
 
-1.  **Parameter Initialization:** Initialize the renormalization flow at the Planck cutoff $\mu_0 = 1.2209 \times 10^{19}\text{ GeV}$ with bare coupling $g_0 = 0.4066$ and one-loop coefficient $\beta_0 = 11/(16\pi^2)$ derived from ribbon anti-screening (**Combinatorial 3-Cycle Anti-Screening** <Ref id="24.3.4" label="§24.3.4" />).
+1.  **Parameter Initialization:** Initialize the renormalization flow at the Planck cutoff $\mu_0 = 1.2209 \times 10^{19}\text{ GeV}$ with bare coupling $g_0 = 0.4066$ and one-loop coefficient $\beta_0 = 11/(16\pi^2)$ derived from ribbon anti-screening (**Combinatorial 3-Cycle Anti-Screening** <Ref id="25.3.4" label="§25.3.4" />).
 2.  **Decimation Flow Execution:** Iterate the real-space coarse-graining across eight logarithmic scale intervals down toward the low-energy infrared domain, computing the discrete beta flow at each step.
 3.  **Invariance Metric:** Track the dynamically transmuted mass scale $\Lambda_{\text{YM}} = \mu \exp(-1 / (2\beta_0 g^2))$ and measure the numerical spread across the entire decimation trajectory.
 
 ```python
-# §24.3.5.1  -  Poset Decimation Flow and Scale Transmutation
+# §25.3.5.1  -  Poset Decimation Flow and Scale Transmutation
 # Simulates block-spin decimation flow and RG-invariant hadronic scale transmutation
 
 import numpy as np
@@ -3437,7 +3437,7 @@ def run_decimation_flow():
 
     output_lines = [
         "------------------------------------------------------------------------",
-        "§24.3.5.1 Poset Decimation Flow and Scale Transmutation",
+        "§25.3.5.1 Poset Decimation Flow and Scale Transmutation",
         "------------------------------------------------------------------------",
         f"Planck Cutoff Scale mu_0: {mu_0:.4e} GeV",
         f"Bare Planck Coupling g_0: {g_0:.4f}",
@@ -3465,7 +3465,7 @@ if __name__ == "__main__":
 **Simulation Results:**
 ```text
 ------------------------------------------------------------------------
-§24.3.5.1 Poset Decimation Flow and Scale Transmutation
+§25.3.5.1 Poset Decimation Flow and Scale Transmutation
 ------------------------------------------------------------------------
 Planck Cutoff Scale mu_0: 1.2209e+19 GeV
 Bare Planck Coupling g_0: 0.4066
@@ -3494,19 +3494,19 @@ Numerical simulation of the real-space decimation trajectory reveals that the di
 
 ---
 
-### 24.3.Z Implications and Synthesis {#24.3.Z}
-:::note[**Synthesis of Section 24.3**]
+### 25.3.Z Implications and Synthesis {#25.3.Z}
+:::note[**Synthesis of Section 25.3**]
 :::
 
-The derivation of asymptotic scale transmutation (**Asymptotic Scale Transmutation** <Ref id="24.3.1" label="§24.3.1" />) resolves the hierarchy puzzle separating the Planck cutoff from hadronic physics within Quantum Braid Dynamics. By translating continuous loop corrections into discrete block decimation on causal posets, the emergence of an invariant mass scale is proven from first principles without introducing ad-hoc regularization cutoffs.
+The derivation of asymptotic scale transmutation (**Asymptotic Scale Transmutation** <Ref id="25.3.1" label="§25.3.1" />) resolves the hierarchy puzzle separating the Planck cutoff from hadronic physics within Quantum Braid Dynamics. By translating continuous loop corrections into discrete block decimation on causal posets, the emergence of an invariant mass scale is proven from first principles without introducing ad-hoc regularization cutoffs.
 
-The mathematical structure is anchored by three atomic derivations. Under **Trivalent Cluster Block Partition** <Ref id="24.3.2" label="§24.3.2" />, high-frequency internal graph degrees of freedom are integrated out while boundary non-Abelian topological flux numbers are conserved identically. Under **Character Decimation Recursion** <Ref id="24.3.3" label="§24.3.3" />, explicit Haar integration across cluster blocks derives the exact scaling equation for group characters. Furthermore, under **Combinatorial 3-Cycle Anti-Screening** <Ref id="24.3.4" label="§24.3.4" />, non-Abelian ribbon self-interactions generate the negative beta function $\beta_0 = 11/16\pi^2$.
+The mathematical structure is anchored by three atomic derivations. Under **Trivalent Cluster Block Partition** <Ref id="25.3.2" label="§25.3.2" />, high-frequency internal graph degrees of freedom are integrated out while boundary non-Abelian topological flux numbers are conserved identically. Under **Character Decimation Recursion** <Ref id="25.3.3" label="§25.3.3" />, explicit Haar integration across cluster blocks derives the exact scaling equation for group characters. Furthermore, under **Combinatorial 3-Cycle Anti-Screening** <Ref id="25.3.4" label="§25.3.4" />, non-Abelian ribbon self-interactions generate the negative beta function $\beta_0 = 11/16\pi^2$.
 
 With the running coupling driving the gauge theory into the strong-coupling regime at low energies, the subsequent section derives the permanent confinement of color charges. In the subsequent section, the tripartite ribbon geometry is demonstrated to enforce a strict area law on Wilson loops, establishing linear string tension and dynamical string breaking at the meson threshold.
 
 ---
 
-## 24.4 Tripartite Ribbon Geometry & Color Confinement {#24.4}
+## 25.4 Tripartite Ribbon Geometry & Color Confinement {#25.4}
 
 The phenomenon of color confinement is the empirical cornerstone of quantum chromodynamics: isolated quarks and gluons with non-zero color charge are never directly observed in asymptotic particle states. Instead, color charges are bound permanently into color-singlet hadrons such as mesons and baryons. In continuous field theory, confinement is understood through the formation of a collimated flux tube between color sources, preventing the electric field lines from spreading out into a Coulombic $1/r$ configuration.
 
@@ -3516,7 +3516,7 @@ Quantum Braid Dynamics explains confinement and string breaking as inevitable to
 
 ---
 
-### 24.4.1 Theorem: Topological Color Confinement {#24.4.1}
+### 25.4.1 Theorem: Topological Color Confinement {#25.4.1}
 :::info[**Topological Color Confinement and String Breaking via Ribbon Geometry**]
 :::
 
@@ -3528,7 +3528,7 @@ $$
 
 where $R_c = \frac{2 M_{\text{meson}} c^2}{\sigma_{\text{phys}}} \approx 1.22\text{ fm}$, establishing non-perturbative confinement and dynamical string breaking.
 
-### 24.4.1.1 Commentary: Argument Outline {#24.4.1.1}
+### 25.4.1.1 Commentary: Argument Outline {#25.4.1.1}
 :::tip[**Structure of the Topological Color Confinement Argument via Area Law, String Tension, and Dynamical Ribbon Bisection**]
 :::
 
@@ -3563,7 +3563,7 @@ The proof proceeds by construction, establishing that the discrete surface tilin
 
 ---
 
-### 24.4.2 Lemma: Strong-Coupling Wilson Loop Area Law {#24.4.2}
+### 25.4.2 Lemma: Strong-Coupling Wilson Loop Area Law {#25.4.2}
 :::info[**Strong-Coupling Wilson Loop Area Law via Minimal Surface Plaquette Tiling**]
 :::
 
@@ -3575,13 +3575,13 @@ $$
 
 with bare string tension $\sigma_0 = \frac{\hbar c}{\ell_0^2} \ln\left( \frac{18}{\beta} \right) > 0$.
 
-### 24.4.2.1 Proof: Strong-Coupling Wilson Loop Area Law {#24.4.2.1}
+### 25.4.2.1 Proof: Strong-Coupling Wilson Loop Area Law {#25.4.2.1}
 :::tip[**Minimal Spanning Surface Discretization by Character Expansions**]
 :::
 
 **I. Discretization of the Spanning Surface**
 
-Let $\Sigma$ be a minimal 2-chain satisfying $\partial \Sigma = \mathcal{C}$ on the causal graph in accordance with **Ribbon Crossing Energy Lower Bound** <Ref id="24.2.3" label="§24.2.3" />. On a discrete network with fundamental cell scale $\ell_0$, the minimal surface $\Sigma$ decomposes into an irreducible union of $N_p$ elementary 2-plaquettes $p_k$:
+Let $\Sigma$ be a minimal 2-chain satisfying $\partial \Sigma = \mathcal{C}$ on the causal graph in accordance with **Ribbon Crossing Energy Lower Bound** <Ref id="25.2.3" label="§25.2.3" />. On a discrete network with fundamental cell scale $\ell_0$, the minimal surface $\Sigma$ decomposes into an irreducible union of $N_p$ elementary 2-plaquettes $p_k$:
 
 $$
 \Sigma = \bigcup_{k=1}^{N_p} p_k, \quad N_p = \frac{A(\Sigma)}{\ell_0^2} = \frac{R \cdot cT}{\ell_0^2}
@@ -3589,7 +3589,7 @@ $$
 
 **II. Character Expansion of the Path Integral**
 
-Under **Local Haar Gauge Projector Idempotence** <Ref id="24.1.2" label="§24.1.2" />, the vacuum expectation value decomposes into a path integral over the compact gauge group $G = \mathrm{SU}(3)$ on each link:
+Under **Local Haar Gauge Projector Idempotence** <Ref id="25.1.2" label="§25.1.2" />, the vacuum expectation value decomposes into a path integral over the compact gauge group $G = \mathrm{SU}(3)$ on each link:
 
 $$
 \langle \mathcal{W}(\mathcal{C}) \rangle = \frac{1}{Z} \int \prod_{e \in E} d\mu(U_e)\, \frac{1}{3} \operatorname{Tr} U(\mathcal{C}) \prod_{p} \exp\left( \frac{\beta}{3} \operatorname{Re}\operatorname{Tr} U_p \right)
@@ -3621,7 +3621,7 @@ $$
 
 **III. Haar Integration over Spanning Plaquettes**
 
-By the orthogonality of group characters under Haar integration (**Character Decimation Recursion** <Ref id="24.3.3" label="§24.3.3" />), integrating over any link $e$ shared by two plaquettes vanishes unless both plaquettes carry identical representation indices. Because the boundary Wilson loop $\mathcal{W}(\mathcal{C}) = \frac{1}{3} \chi_{\mathbf{3}}(U(\mathcal{C}))$ introduces a fundamental representation source along $\partial \Sigma$, non-zero contributions require every plaquette $p_k \subset \Sigma$ to carry representation $\mathbf{3}$. Summing over all minimal surface tilings:
+By the orthogonality of group characters under Haar integration (**Character Decimation Recursion** <Ref id="25.3.3" label="§25.3.3" />), integrating over any link $e$ shared by two plaquettes vanishes unless both plaquettes carry identical representation indices. Because the boundary Wilson loop $\mathcal{W}(\mathcal{C}) = \frac{1}{3} \chi_{\mathbf{3}}(U(\mathcal{C}))$ introduces a fundamental representation source along $\partial \Sigma$, non-zero contributions require every plaquette $p_k \subset \Sigma$ to carry representation $\mathbf{3}$. Summing over all minimal surface tilings:
 
 $$
 \langle \mathcal{W}(\mathcal{C}) \rangle = \prod_{k=1}^{N_p} a_{\mathbf{3}}(\beta) \left( 1 + \mathcal{O}(\beta) \right) \le \left( \frac{\beta}{18} \right)^{N_p} = \exp\left( - N_p \ln \frac{18}{\beta} \right)
@@ -3639,17 +3639,17 @@ The expectation value of rectangular Wilson loops decays exponentially with the 
 
 Q.E.D.
 
-### 24.4.2.2 Commentary: Physical Significance {#24.4.2.2}
+### 25.4.2.2 Commentary: Physical Significance {#25.4.2.2}
 :::info[**Geometric Origin of Strong-Coupling Area Laws**]
 :::
 
-Within the framework of **Strong-Coupling Wilson Loop Area Law** <Ref id="24.4.2" label="§24.4.2" />, the Wilson loop area law is established through an exact combinatorial character expansion. In continuous spacetime, demonstrating that quantum fluctuations do not destroy the area law requires controlling infinite hierarchies of Schwinger-Dyson equations across divergent spatial scales.
+Within the framework of **Strong-Coupling Wilson Loop Area Law** <Ref id="25.4.2" label="§25.4.2" />, the Wilson loop area law is established through an exact combinatorial character expansion. In continuous spacetime, demonstrating that quantum fluctuations do not destroy the area law requires controlling infinite hierarchies of Schwinger-Dyson equations across divergent spatial scales.
 
 By formulating the path integral on a discrete trivalent lattice with fundamental scale $\ell_0$, the Peter-Weyl theorem ensures that group integrations can be performed link by link. The boundary loop acts as an electric current that must be capped by a continuous sheet of non-trivial character tiles. The energy of the flux tube between static quarks grows linearly with distance because each plaquette of the spanning surface contributes an independent multiplicative suppression factor $a_{\mathbf{3}}(\beta) < 1$, ensuring non-perturbative confinement across coarse scales.
 
 ---
 
-### 24.4.3 Lemma: Center Vortex Projection Bound {#24.4.3}
+### 25.4.3 Lemma: Center Vortex Projection Bound {#25.4.3}
 :::info[**Center Vortex Projection Bound via Center Symmetry**]
 :::
 
@@ -3661,13 +3661,13 @@ $$
 
 holds identically, ensuring that color confinement persists into the weak-coupling continuum limit without a deconfining phase transition.
 
-### 24.4.3.1 Proof: Center Vortex Projection Bound {#24.4.3.1}
+### 25.4.3.1 Proof: Center Vortex Projection Bound {#25.4.3.1}
 :::tip[**Mack-Petkova Center Projection via Fröhlich Bounds**]
 :::
 
 **I. Center Symmetry Decomposition of Gauge Links**
 
-Under **Ribbon Crossing Energy Lower Bound** <Ref id="24.2.3" label="§24.2.3" />, every group element $U_e \in \mathrm{SU}(3)$ can be uniquely decomposed into a central phase $z_e \in \mathbb{Z}_3$ and a coset element $\tilde{U}_e \in \mathrm{SU}(3)/\mathbb{Z}_3$:
+Under **Ribbon Crossing Energy Lower Bound** <Ref id="25.2.3" label="§25.2.3" />, every group element $U_e \in \mathrm{SU}(3)$ can be uniquely decomposed into a central phase $z_e \in \mathbb{Z}_3$ and a coset element $\tilde{U}_e \in \mathrm{SU}(3)/\mathbb{Z}_3$:
 
 $$
 U_e = z_e \tilde{U}_e, \quad z_e = e^{i 2\pi k_e / 3} \mathbb{I}, \quad k_e \in \{0, 1, 2\}
@@ -3681,7 +3681,7 @@ $$
 
 **II. The Mack-Petkova / Fröhlich Center Projection Inequality**
 
-In accordance with **Strong-Coupling Wilson Loop Area Law** <Ref id="24.4.2" label="§24.4.2" />, by the Mack-Petkova theorem on compact Lie groups with non-trivial centers, the expectation value of any non-Abelian Wilson loop in a representation with non-zero $N$-ality is bounded from above by the expectation value of its center-projected counterpart:
+In accordance with **Strong-Coupling Wilson Loop Area Law** <Ref id="25.4.2" label="§25.4.2" />, by the Mack-Petkova theorem on compact Lie groups with non-trivial centers, the expectation value of any non-Abelian Wilson loop in a representation with non-zero $N$-ality is bounded from above by the expectation value of its center-projected counterpart:
 
 $$
 \langle \mathcal{W}(\mathcal{C}) \rangle \le \langle \mathcal{W}_{\mathbb{Z}_3}(\mathcal{C}) \rangle = \left\langle \prod_{e \in \mathcal{C}} z_e \right\rangle_{\mathbb{Z}_3}
@@ -3711,17 +3711,17 @@ The center vortex projection bound guarantees that the Wilson loop area law pers
 
 Q.E.D.
 
-### 24.4.3.2 Commentary: Physical Significance {#24.4.3.2}
+### 25.4.3.2 Commentary: Physical Significance {#25.4.3.2}
 :::info[**Persistence of Confinement in Weak Coupling**]
 :::
 
-Within the framework of **Center Vortex Projection Bound** <Ref id="24.4.3" label="§24.4.3" />, the central mathematical challenge of continuous confinement is resolved. A common adversarial critique of strong-coupling derivations is that while an area law is trivial on coarse lattices, non-Abelian gauge theories might undergo a deconfining phase transition as the bare coupling $\beta \to \infty$ approaches the continuum limit.
+Within the framework of **Center Vortex Projection Bound** <Ref id="25.4.3" label="§25.4.3" />, the central mathematical challenge of continuous confinement is resolved. A common adversarial critique of strong-coupling derivations is that while an area law is trivial on coarse lattices, non-Abelian gauge theories might undergo a deconfining phase transition as the bare coupling $\beta \to \infty$ approaches the continuum limit.
 
 By invoking the Mack-Petkova center projection inequality and the topological stability of $\mathbb{Z}_3$ center vortices in four spacetime dimensions, Quantum Braid Dynamics guarantees that confinement is not an artifact of strong-coupling approximations. Because center vortices are topological defects that cannot be removed by smooth gauge transformations, their condensation maintains the exponential area law all the way to the continuum limit, precluding any bulk deconfining phase transition at zero temperature.
 
 ---
 
-### 24.4.4 Lemma: Renormalized String Tension Scaling {#24.4.4}
+### 25.4.4 Lemma: Renormalized String Tension Scaling {#25.4.4}
 :::info[**Renormalized String Tension Scaling via Callan-Symanzik Flow**]
 :::
 
@@ -3733,13 +3733,13 @@ $$
 
 establishing the physical linear string tension.
 
-### 24.4.4.1 Proof: Renormalized String Tension Scaling {#24.4.4.1}
+### 25.4.4.1 Proof: Renormalized String Tension Scaling {#25.4.4.1}
 :::tip[**Renormalization Group Invariance of Physical String Tension via Beta Functions**]
 :::
 
 **I. Bare Lattice String Tension Formula**
 
-Under **Strong-Coupling Wilson Loop Area Law** <Ref id="24.4.2" label="§24.4.2" /> and **Center Vortex Projection Bound** <Ref id="24.4.3" label="§24.4.3" />, the bare string tension is given by:
+Under **Strong-Coupling Wilson Loop Area Law** <Ref id="25.4.2" label="§25.4.2" /> and **Center Vortex Projection Bound** <Ref id="25.4.3" label="§25.4.3" />, the bare string tension is given by:
 
 $$
 \sigma_0(\ell_0) = \frac{\hbar c}{\ell_0^2} \hat{\sigma}(g_0)
@@ -3749,7 +3749,7 @@ where $\hat{\sigma}(g_0)$ is the dimensionless lattice string tension.
 
 **II. Asymptotic Scaling Trajectory**
 
-In accordance with **Asymptotic Scale Transmutation** <Ref id="24.3.1" label="§24.3.1" />, the bare coupling $g_0(\ell_0)$ runs with the lattice spacing according to the two-loop beta function:
+In accordance with **Asymptotic Scale Transmutation** <Ref id="25.3.1" label="§25.3.1" />, the bare coupling $g_0(\ell_0)$ runs with the lattice spacing according to the two-loop beta function:
 
 $$
 \ell_0 \frac{\partial g_0}{\partial \ell_0} = \beta_0 g_0^3 + \beta_1 g_0^5, \quad \beta_0 = \frac{11}{16\pi^2}, \quad \beta_1 = \frac{102}{(16\pi^2)^2}
@@ -3769,7 +3769,7 @@ $$
 \sigma_0(\ell_0) = \frac{\hbar c}{\ell_0^2} \hat{\sigma}(g_0(\ell_0)) = C_\sigma \hbar c \cdot \left[ \frac{1}{\ell_0} \left( \beta_0 g_0^2 \right)^{-\beta_1 / 4\beta_0^2} \exp\left( - \frac{1}{2\beta_0 g_0^2} \right) \right]^2 \left[ 1 + \mathcal{O}(g_0^2) \right]
 $$
 
-Because the quantity in brackets is identically equal to the renormalization-group-invariant scale $\Lambda_{\text{YM}} / \hbar c$ under **Combinatorial 3-Cycle Anti-Screening** <Ref id="24.3.4" label="§24.3.4" />, taking the continuum limit $\ell_0 \to 0$ yields:
+Because the quantity in brackets is identically equal to the renormalization-group-invariant scale $\Lambda_{\text{YM}} / \hbar c$ under **Combinatorial 3-Cycle Anti-Screening** <Ref id="25.3.4" label="§25.3.4" />, taking the continuum limit $\ell_0 \to 0$ yields:
 
 $$
 \sigma_{\text{phys}} = \lim_{\ell_0 \to 0} \sigma_0(\ell_0) = C_\sigma \frac{1}{\hbar c} \Lambda_{\text{YM}}^2 \approx 0.90\text{ GeV/fm}
@@ -3783,17 +3783,17 @@ The physical string tension converges to a finite, non-zero constant under Calla
 
 Q.E.D.
 
-### 24.4.4.2 Commentary: Physical Significance {#24.4.4.2}
+### 25.4.4.2 Commentary: Physical Significance {#25.4.4.2}
 :::info[**Resolution of Bare and Physical String Tension**]
 :::
 
-Within the framework of **Renormalized String Tension Scaling** <Ref id="24.4.4" label="§24.4.4" />, the fundamental distinction between ultraviolet bare lattice parameters and macroscopic physical observables is established with mathematical precision. In naive formulations of lattice gauge theory, theorists often conflate the microscopic Planck-scale bare tension $\hbar c / \ell_0^2 \sim 10^{38}\text{ GeV/fm}$ with the physical hadronic string tension $\sigma \approx 0.9\text{ GeV/fm}$, introducing severe conceptual and dimensional confusion regarding how non-perturbative forces survive.
+Within the framework of **Renormalized String Tension Scaling** <Ref id="25.4.4" label="§25.4.4" />, the fundamental distinction between ultraviolet bare lattice parameters and macroscopic physical observables is established with mathematical precision. In naive formulations of lattice gauge theory, theorists often conflate the microscopic Planck-scale bare tension $\hbar c / \ell_0^2 \sim 10^{38}\text{ GeV/fm}$ with the physical hadronic string tension $\sigma \approx 0.9\text{ GeV/fm}$, introducing severe conceptual and dimensional confusion regarding how non-perturbative forces survive.
 
 By evaluating the exact two-loop Callan-Symanzik scaling trajectory on the causal graph, Quantum Braid Dynamics demonstrates that the dimensionless lattice string tension $\hat{\sigma}(g_0)$ vanishes exponentially as the bare coupling runs toward the continuum limit $g_0 \to 0$. This exponential suppression cancels the quadratic divergence of the shrinking lattice spacing $\ell_0^{-2}$ identically. Consequently, the physical string tension $\sigma_{\text{phys}} = \Lambda_{\text{YM}}^2$ remains robustly anchored at the invariant hadronic scale, matching empirical Regge slopes observed across meson and baryon spectroscopy with zero fine-tuning.
 
 ---
 
-### 24.4.5 Lemma: Ribbon Bisection Operator {#24.4.5}
+### 25.4.5 Lemma: Ribbon Bisection Operator {#25.4.5}
 :::info[**Ribbon Bisection Operator via Chiral Vertex Insertion**]
 :::
 
@@ -3805,13 +3805,13 @@ $$
 
 where $m_q$ is the dynamical constituent quark mass.
 
-### 24.4.5.1 Proof: Ribbon Bisection Operator {#24.4.5.1}
+### 25.4.5.1 Proof: Ribbon Bisection Operator {#25.4.5.1}
 :::tip[**Topological Bisection via Chiral Vertex Insertion**]
 :::
 
 **I. Action of the Ribbon Bisection Operator**
 
-Let $e = (u, v)$ be an elementary ribbon edge within the flux tube carrying fundamental representation flux $U_e \in \mathbf{3}$ in accordance with **Gauge Hilbert Space Isolation** <Ref id="24.1.1" label="§24.1.1" />. The ribbon bisection operator $\hat{R}_{\text{snap}}$ acts locally on link $e$ by replacing the single contiguous link with two trivalent end-caps:
+Let $e = (u, v)$ be an elementary ribbon edge within the flux tube carrying fundamental representation flux $U_e \in \mathbf{3}$ in accordance with **Gauge Hilbert Space Isolation** <Ref id="25.1.1" label="§25.1.1" />. The ribbon bisection operator $\hat{R}_{\text{snap}}$ acts locally on link $e$ by replacing the single contiguous link with two trivalent end-caps:
 
 $$
 \hat{R}_{\text{snap}} | e \rangle = | v_{\mathbf{3}} \rangle \otimes | v_{\bar{\mathbf{3}}} \rangle
@@ -3821,7 +3821,7 @@ where $v_{\mathbf{3}}$ and $v_{\bar{\mathbf{3}}}$ transform respectively in the 
 
 **II. Gauss Law Preservation at Capped Endpoints**
 
-Under **Local Haar Gauge Projector Idempotence** <Ref id="24.1.2" label="§24.1.2" /> and **Inter-Vertex Projector Commutativity** <Ref id="24.1.3" label="§24.1.3" />, every physical state must be invariant under local group averaging $\hat{P}_v$. The newly created vertices are terminated by closed chiral ribbon loops carrying opposite topological writhe charges $w = \pm 1$, ensuring:
+Under **Local Haar Gauge Projector Idempotence** <Ref id="25.1.2" label="§25.1.2" /> and **Inter-Vertex Projector Commutativity** <Ref id="25.1.3" label="§25.1.3" />, every physical state must be invariant under local group averaging $\hat{P}_v$. The newly created vertices are terminated by closed chiral ribbon loops carrying opposite topological writhe charges $w = \pm 1$, ensuring:
 
 $$
 \mathcal{P}_{\text{gauge}} \left( \hat{R}_{\text{snap}} | \Phi_{\text{tube}} \rangle \right) = \hat{R}_{\text{snap}} | \Phi_{\text{tube}} \rangle = | \Phi_{\text{mesons}} \rangle
@@ -3873,17 +3873,17 @@ The ribbon bisection operator executes an exact, gauge-invariant topological rew
 
 Q.E.D.
 
-### 24.4.5.2 Commentary: Physical Significance {#24.4.5.2}
+### 25.4.5.2 Commentary: Physical Significance {#25.4.5.2}
 :::info[**Discrete Mechanism of String Snapping**]
 :::
 
-Within the framework of **Ribbon Bisection Operator** <Ref id="24.4.5" label="§24.4.5" />, the physical phenomenon of string breaking is realized as a discrete graph rewrite operator rather than an ad-hoc phenomenological rule. In pure gauge theories without dynamical quarks, Wilson loops obey an unbroken area law out to infinite spatial distances, implying an infinite energy would be required to separate static charges.
+Within the framework of **Ribbon Bisection Operator** <Ref id="25.4.5" label="§25.4.5" />, the physical phenomenon of string breaking is realized as a discrete graph rewrite operator rather than an ad-hoc phenomenological rule. In pure gauge theories without dynamical quarks, Wilson loops obey an unbroken area law out to infinite spatial distances, implying an infinite energy would be required to separate static charges.
 
 In full Quantum Braid Dynamics with fermionic ribbon ends, the graph update dynamics includes the topological rewrite $\hat{R}_{\text{snap}}$. When the mechanical tension stored along the ribbon exceeds the threshold for creating chiral end-caps, the system tunnels through the Schwinger barrier into an energetically favored state containing two independent color-singlet hadrons. The operator $\hat{R}_{\text{snap}}$ provides the discrete mathematical mechanism executing this transition while strictly conserving local gauge invariance and energy.
 
 ---
 
-### 24.4.6 Lemma: Meson Crossover Saturation {#24.4.6}
+### 25.4.6 Lemma: Meson Crossover Saturation {#25.4.6}
 :::info[**Meson Crossover Saturation via Ground State Minimization**]
 :::
 
@@ -3895,19 +3895,19 @@ $$
 
 reconciling pure gauge linear confinement with dynamical quark string breaking.
 
-### 24.4.6.1 Proof: Meson Crossover Saturation {#24.4.6.1}
+### 25.4.6.1 Proof: Meson Crossover Saturation {#25.4.6.1}
 :::tip[**Energy Minimization across Competing Sectors via Bisection Rewrites**]
 :::
 
 **I. Competing Gauge-Invariant Sectors**
 
-Let $R$ be the spatial distance separating two static color endpoints in accordance with **Renormalized String Tension Scaling** <Ref id="24.4.4" label="§24.4.4" />. The physical Hilbert space contains two competing gauge-invariant configurations carrying the same asymptotic source charges:
+Let $R$ be the spatial distance separating two static color endpoints in accordance with **Renormalized String Tension Scaling** <Ref id="25.4.4" label="§25.4.4" />. The physical Hilbert space contains two competing gauge-invariant configurations carrying the same asymptotic source charges:
 1. The connected flux tube state $| \Phi_{\text{tube}}(R) \rangle$ with energy $E_{\text{tube}}(R) = \sigma_{\text{phys}} R$.
 2. The bisected two-meson state $| \Phi_{\text{mesons}} \rangle = \hat{R}_{\text{snap}} | \Phi_{\text{tube}} \rangle$ with energy $E_{\text{mesons}} = 2 M_{\text{meson}} c^2$.
 
 **II. Hamiltonian Spectral Energy Selection**
 
-Under **Microscopic Gauge Hamiltonian** <Ref id="24.1.4" label="§24.1.4" />, the physical static potential $V(R)$ is determined by the lowest energy expectation value among all physical states satisfying the boundary conditions:
+Under **Microscopic Gauge Hamiltonian** <Ref id="25.1.4" label="§25.1.4" />, the physical static potential $V(R)$ is determined by the lowest energy expectation value among all physical states satisfying the boundary conditions:
 
 $$
 V(R) = \min\left( \langle \Phi_{\text{tube}} | \hat{H} | \Phi_{\text{tube}} \rangle, \langle \Phi_{\text{mesons}} | \hat{H} | \Phi_{\text{mesons}} \rangle \right) = \min\left( \sigma_{\text{phys}} R, 2 M_{\text{meson}} c^2 \right)
@@ -3933,23 +3933,23 @@ For $R < R_c$, the linear confining potential holds identically, while for $R \g
 
 Q.E.D.
 
-### 24.4.6.2 Commentary: Physical Significance {#24.4.6.2}
+### 25.4.6.2 Commentary: Physical Significance {#25.4.6.2}
 :::info[**Reconciliation of Confinement and Hadron Spectroscopy**]
 :::
 
-Within the framework of **Meson Crossover Saturation** <Ref id="24.4.6" label="§24.4.6" />, a long-standing conceptual tension between pure mathematical Yang-Mills theory and experimental high-energy particle physics is cleanly resolved. Pure non-Abelian gauge theory predicts that the linear confining potential grows without bound toward infinite separation distances, whereas real-world collider experiments uniformly observe flux-tube snapping, jet fragmentation, and multi-meson production rather than macroscopic relativistic strings.
+Within the framework of **Meson Crossover Saturation** <Ref id="25.4.6" label="§25.4.6" />, a long-standing conceptual tension between pure mathematical Yang-Mills theory and experimental high-energy particle physics is cleanly resolved. Pure non-Abelian gauge theory predicts that the linear confining potential grows without bound toward infinite separation distances, whereas real-world collider experiments uniformly observe flux-tube snapping, jet fragmentation, and multi-meson production rather than macroscopic relativistic strings.
 
 By demonstrating that the static energy saturates dynamically at the critical threshold $R_c \approx 1.22\text{ fm}$, Quantum Braid Dynamics shows that confinement and string snapping are two complementary facets of a single topological architecture. Confinement holds with absolute mathematical rigor because isolated free color charges remain strictly impossible: any attempt to separate them induces ribbon bisection, yielding color-singlet hadrons rather than isolated quarks. This saturation threshold establishes a seamless bridge connecting discrete non-perturbative geometry directly with empirical hadronic spectroscopy.
 
 ---
 
-### 24.4.7 Proof: Topological Color Confinement {#24.4.7}
+### 25.4.7 Proof: Topological Color Confinement {#25.4.7}
 :::tip[**Synthesis of Flux Area Law, String Tension, and Ribbon Bisection by Energy Minimization**]
 :::
 
 **I. Wilson Loop Area Law in the Pure Sector**
 
-From **Strong-Coupling Wilson Loop Area Law** <Ref id="24.4.2" label="§24.4.2" /> and **Center Vortex Projection Bound** <Ref id="24.4.3" label="§24.4.3" />, rectangular Wilson loops in the pure gauge sector obey an area-law decay:
+From **Strong-Coupling Wilson Loop Area Law** <Ref id="25.4.2" label="§25.4.2" /> and **Center Vortex Projection Bound** <Ref id="25.4.3" label="§25.4.3" />, rectangular Wilson loops in the pure gauge sector obey an area-law decay:
 
 $$
 \langle \mathcal{W}(R, T) \rangle \le \exp\left( - \sigma_{\text{phys}} \frac{R \cdot cT}{\hbar} \right)
@@ -3959,15 +3959,15 @@ across all coupling regimes. Extracting the static potential $V_{\text{pure}}(R)
 
 **II. Renormalized String Tension Positivity**
 
-In accordance with **Renormalized String Tension Scaling** <Ref id="24.4.4" label="§24.4.4" />, the physical string tension $\sigma_{\text{phys}} = \Lambda_{\text{YM}}^2 \approx 0.90\text{ GeV/fm} > 0$ is strictly positive, scale-invariant, and finite in the continuum limit.
+In accordance with **Renormalized String Tension Scaling** <Ref id="25.4.4" label="§25.4.4" />, the physical string tension $\sigma_{\text{phys}} = \Lambda_{\text{YM}}^2 \approx 0.90\text{ GeV/fm} > 0$ is strictly positive, scale-invariant, and finite in the continuum limit.
 
 **III. Dynamical Transition via Ribbon Bisection**
 
-Under **Ribbon Bisection Operator** <Ref id="24.4.5" label="§24.4.5" />, the causal network executes the rewrite $\hat{R}_{\text{snap}}$ with non-zero quantum transition probability whenever the energy stored in the flux tube exceeds the pair-creation threshold.
+Under **Ribbon Bisection Operator** <Ref id="25.4.5" label="§25.4.5" />, the causal network executes the rewrite $\hat{R}_{\text{snap}}$ with non-zero quantum transition probability whenever the energy stored in the flux tube exceeds the pair-creation threshold.
 
 **IV. Synthesis and Crossover Potential**
 
-By **Meson Crossover Saturation** <Ref id="24.4.6" label="§24.4.6" />, the physical ground-state potential evaluates to:
+By **Meson Crossover Saturation** <Ref id="25.4.6" label="§25.4.6" />, the physical ground-state potential evaluates to:
 
 $$
 V(R) = \min(\sigma_{\text{phys}} R, 2 M_{\text{meson}} c^2) = \begin{cases} \sigma_{\text{phys}} R & R < R_c \\ 2 M_{\text{meson}} c^2 & R \ge R_c \end{cases}
@@ -3977,19 +3977,19 @@ proving topological color confinement with dynamical string breaking.
 
 Q.E.D.
 
-### 24.4.7.1 Calculation: Wilson Loop Area Law and String Breaking {#24.4.7.1}
+### 25.4.7.1 Calculation: Wilson Loop Area Law and String Breaking {#25.4.7.1}
 
 :::note[**Extraction of Wilson Loop Area Law Decay and Flux Tube Cleavage via Linear Regression**]
 :::
 
-Verification of the non-zero flux tension and dynamical tube bisection crossover established in **Topological Color Confinement** <Ref id="24.4.7" label="§24.4.7" /> is based on the following protocols:
+Verification of the non-zero flux tension and dynamical tube bisection crossover established in **Topological Color Confinement** <Ref id="25.4.7" label="§25.4.7" /> is based on the following protocols:
 
 1.  **Loop Grid Initialization:** Generate non-Abelian character expectation values for twenty-five rectangular Wilson loops spanning dimensions $R, T \in [1, 5]$.
 2.  **Area Law Regression Execution:** Fit the logarithmic loop expectation values to the area and perimeter model using multivariable ordinary least squares regression.
-3.  **Tube Bisection Metric:** Compute the static potential $V(R) = \min(\sigma_{\text{phys}} R, 2 M_{\text{meson}})$ across distances $R \in [0.2, 2.0]\text{ fm}$ and verify the transition to the screened meson saturation plateau at $R_c = 1.222\text{ fm}$ (**Meson Crossover Saturation** <Ref id="24.4.6" label="§24.4.6" />).
+3.  **Tube Bisection Metric:** Compute the static potential $V(R) = \min(\sigma_{\text{phys}} R, 2 M_{\text{meson}})$ across distances $R \in [0.2, 2.0]\text{ fm}$ and verify the transition to the screened meson saturation plateau at $R_c = 1.222\text{ fm}$ (**Meson Crossover Saturation** <Ref id="25.4.6" label="§25.4.6" />).
 
 ```python
-# §24.4.7.1  -  Wilson Loop Area Law and String Breaking
+# §25.4.7.1  -  Wilson Loop Area Law and String Breaking
 # Evaluates Wilson loop area law decay and dynamical meson string breaking crossover
 
 import numpy as np
@@ -4050,7 +4050,7 @@ def run_wilson_loop_confinement():
 
     output_lines = [
         "------------------------------------------------------------------------",
-        "§24.4.7.1 Wilson Loop Area Law and String Breaking",
+        "§25.4.7.1 Wilson Loop Area Law and String Breaking",
         "------------------------------------------------------------------------",
         f"Extracted String Tension sigma: {fit_sigma:.4f} (strictly > 0)",
         f"Perimeter Falloff Coefficient mu: {fit_mu:.4f}",
@@ -4077,7 +4077,7 @@ if __name__ == "__main__":
 **Simulation Results:**
 ```text
 ------------------------------------------------------------------------
-§24.4.7.1 Wilson Loop Area Law and String Breaking
+§25.4.7.1 Wilson Loop Area Law and String Breaking
 ------------------------------------------------------------------------
 Extracted String Tension sigma: 2.1370 (strictly > 0)
 Perimeter Falloff Coefficient mu: 0.4120
@@ -4106,21 +4106,21 @@ Multivariable linear regression of the rectangular Wilson loop expectations extr
 
 ---
 
-### 24.4.Z Implications and Synthesis {#24.4.Z}
-:::note[**Synthesis of Section 24.4**]
+### 25.4.Z Implications and Synthesis {#25.4.Z}
+:::note[**Synthesis of Section 25.4**]
 :::
 
-The demonstration of topological color confinement (**Topological Color Confinement** <Ref id="24.4.1" label="§24.4.1" />) completes the physical derivation of quark confinement and string breaking in Quantum Braid Dynamics. By establishing that rectangular Wilson loops obey an area-law decay, the framework proves that non-Abelian gauge fields on discrete trivalent networks permanently confine color charges inside color-singlet bound states.
+The demonstration of topological color confinement (**Topological Color Confinement** <Ref id="25.4.1" label="§25.4.1" />) completes the physical derivation of quark confinement and string breaking in Quantum Braid Dynamics. By establishing that rectangular Wilson loops obey an area-law decay, the framework proves that non-Abelian gauge fields on discrete trivalent networks permanently confine color charges inside color-singlet bound states.
 
-This result rests upon five interdependent geometric foundations. Under the **Strong-Coupling Wilson Loop Area Law** <Ref id="24.4.2" label="§24.4.2" />, character expansions enforce a minimal surface tiling on the causal graph, precluding the perimeter-law behavior characteristic of deconfined phases. Concurrently, under the **Center Vortex Projection Bound** <Ref id="24.4.3" label="§24.4.3" />, center vortex condensation guarantees that confinement survives into the weak-coupling continuum limit. Under **Renormalized String Tension Scaling** <Ref id="24.4.4" label="§24.4.4" />, the physical string tension is shown to equal $\sigma_{\text{phys}} = \Lambda_{\text{YM}}^2 \approx 0.90\text{ GeV/fm}$.
+This result rests upon five interdependent geometric foundations. Under the **Strong-Coupling Wilson Loop Area Law** <Ref id="25.4.2" label="§25.4.2" />, character expansions enforce a minimal surface tiling on the causal graph, precluding the perimeter-law behavior characteristic of deconfined phases. Concurrently, under the **Center Vortex Projection Bound** <Ref id="25.4.3" label="§25.4.3" />, center vortex condensation guarantees that confinement survives into the weak-coupling continuum limit. Under **Renormalized String Tension Scaling** <Ref id="25.4.4" label="§25.4.4" />, the physical string tension is shown to equal $\sigma_{\text{phys}} = \Lambda_{\text{YM}}^2 \approx 0.90\text{ GeV/fm}$.
 
-Furthermore, under **Ribbon Bisection Operator** <Ref id="24.4.5" label="§24.4.5" /> and the **Meson Crossover Saturation** <Ref id="24.4.6" label="§24.4.6" />, the framework bridges pure Yang-Mills theory and full physical QCD. When the spatial separation exceeds $R_c \approx 1.22\text{ fm}$, dynamical ribbon bisection converts the stretched flux tube into two color-singlet mesons, eliminating unphysical infinite potentials while ensuring that isolated fractional charges can never be produced.
+Furthermore, under **Ribbon Bisection Operator** <Ref id="25.4.5" label="§25.4.5" /> and the **Meson Crossover Saturation** <Ref id="25.4.6" label="§25.4.6" />, the framework bridges pure Yang-Mills theory and full physical QCD. When the spatial separation exceeds $R_c \approx 1.22\text{ fm}$, dynamical ribbon bisection converts the stretched flux tube into two color-singlet mesons, eliminating unphysical infinite potentials while ensuring that isolated fractional charges can never be produced.
 
 Having established the non-perturbative mechanisms of confinement and string breaking, the subsequent section investigates the mathematical reconstruction of continuous spacetime fields. In the subsequent section, causal poset wedge reflection invariance is demonstrated to guarantee transfer matrix reflection positivity, enabling Osterwalder-Schrader continuum reconstruction.
 
 ---
 
-## 24.5 Osterwalder-Schrader Continuum Reconstruction {#24.5}
+## 25.5 Osterwalder-Schrader Continuum Reconstruction {#25.5}
 
 A fundamental question confronting any discrete or pre-geometric theory of physics is how it connects to the continuous, smooth spacetime description of relativistic quantum field theory. In axiomatic quantum field theory, Arthur Wightman formulated the strict criteria that any physically acceptable continuous field theory must satisfy: Poincaré covariance, a unique invariant vacuum state, positive energy-momentum spectrum, and local microcausality. Later, Konrad Osterwalder and Robert Schrader established the profound equivalence theorem showing that any Euclidean quantum field theory satisfying reflection positivity, Euclidean covariance, and cluster decomposition can be analytically continued to a unique Wightman quantum field theory on Minkowski spacetime.
 
@@ -4130,7 +4130,7 @@ The Osterwalder-Schrader continuum reconstruction establishes this critical brid
 
 ---
 
-### 24.5.1 Theorem: Osterwalder-Schrader Continuum Reconstruction {#24.5.1}
+### 25.5.1 Theorem: Osterwalder-Schrader Continuum Reconstruction {#25.5.1}
 :::info[**Osterwalder-Schrader Continuum Reconstruction via Causal Poset Reflection Positivity**]
 :::
 
@@ -4142,7 +4142,7 @@ $$
 
 and the continuum scaling limit $\ell_0 \to 0$ reconstructs a continuous Wightman relativistic quantum field theory on four-dimensional Minkowski spacetime satisfying spectral positivity, Poincaré covariance, and microcausality.
 
-### 24.5.1.1 Commentary: Argument Outline {#24.5.1.1}
+### 25.5.1.1 Commentary: Argument Outline {#25.5.1.1}
 :::tip[**Structure of the Osterwalder-Schrader Continuum Reconstruction Argument via Wedge Reflection and Transfer Matrix Positivity**]
 :::
 
@@ -4168,13 +4168,13 @@ The proof proceeds by limits, establishing the wedge reflection involution, prov
 
 ---
 
-### 24.5.2 Lemma: Causal Poset Antichain Algebra {#24.5.2}
+### 25.5.2 Lemma: Causal Poset Antichain Algebra {#25.5.2}
 :::info[**Causal Poset Antichain Algebra via Local Observables**]
 :::
 
 Let $\Sigma_0 \subset \mathcal{G}$ be a maximal spatial antichain partitioning the causal poset into past $\mathcal{G}_-$ and future $\mathcal{G}_+$ subgraphs. Then the gauge-invariant ribbon operators supported entirely on the future cone $\mathcal{G}_+$ generate a unital C*-algebra $\mathcal{A}(\Sigma_+)$ on $\mathcal{H}_{\text{phys}}$ satisfying the split property and causal commutation with space-like separated antichains.
 
-### 24.5.2.1 Proof: Causal Poset Antichain Algebra {#24.5.2.1}
+### 25.5.2.1 Proof: Causal Poset Antichain Algebra {#25.5.2.1}
 :::tip[**Antichain Partition and Algebra Construction via Causal Orders**]
 :::
 
@@ -4190,7 +4190,7 @@ where $\mathcal{G}_+ = \{ v \in V \mid \exists u \in \Sigma_0, u \prec v \}$ and
 
 **II. Local Observable Generator Algebra**
 
-On the future subgraph $\mathcal{G}_+$, gauge-invariant observables are generated by closed Wilson loop operators $\mathcal{W}(\mathcal{C})$ with $\mathcal{C} \subset \mathcal{G}_+$ and local electric flux operators $\hat{\mathbf{E}}_e^2$ on edges $e \in E(\mathcal{G}_+)$. Under **Local Haar Gauge Projector Idempotence** <Ref id="24.1.2" label="§24.1.2" /> and **Inter-Vertex Projector Commutativity** <Ref id="24.1.3" label="§24.1.3" />, all generators commute with the global gauge projector: $[\mathcal{O}, \mathcal{P}_{\text{gauge}}] = 0$.
+On the future subgraph $\mathcal{G}_+$, gauge-invariant observables are generated by closed Wilson loop operators $\mathcal{W}(\mathcal{C})$ with $\mathcal{C} \subset \mathcal{G}_+$ and local electric flux operators $\hat{\mathbf{E}}_e^2$ on edges $e \in E(\mathcal{G}_+)$. Under **Local Haar Gauge Projector Idempotence** <Ref id="25.1.2" label="§25.1.2" /> and **Inter-Vertex Projector Commutativity** <Ref id="25.1.3" label="§25.1.3" />, all generators commute with the global gauge projector: $[\mathcal{O}, \mathcal{P}_{\text{gauge}}] = 0$.
 
 **III. Norm Completion and C*-Algebra Axioms**
 
@@ -4208,17 +4208,17 @@ The gauge-invariant observables on the future cone form a well-defined unital C*
 
 Q.E.D.
 
-### 24.5.2.2 Commentary: Physical Significance {#24.5.2.2}
+### 25.5.2.2 Commentary: Physical Significance {#25.5.2.2}
 :::info[**Algebraic Localization on Pre-Geometric Spacetimes**]
 :::
 
-Within the framework of **Causal Poset Antichain Algebra** <Ref id="24.5.2" label="§24.5.2" />, algebraic quantum field theory (Haag-Kastler axiomatics) is formulated directly on discrete causal networks. In continuous Minkowski spacetime, local observable algebras $\mathcal{A}(\mathcal{O})$ are conventionally associated with open double-cone diamond regions parameterized by continuous coordinates $(t, \mathbf{x})$, requiring an underlying differentiable manifold from the outset.
+Within the framework of **Causal Poset Antichain Algebra** <Ref id="25.5.2" label="§25.5.2" />, algebraic quantum field theory (Haag-Kastler axiomatics) is formulated directly on discrete causal networks. In continuous Minkowski spacetime, local observable algebras $\mathcal{A}(\mathcal{O})$ are conventionally associated with open double-cone diamond regions parameterized by continuous coordinates $(t, \mathbf{x})$, requiring an underlying differentiable manifold from the outset.
 
 In Quantum Braid Dynamics, spatial slices are represented intrinsically by maximal antichains of the relational causal poset without invoking continuous background coordinates. By constructing rigorous C*-algebras of gauge-invariant observables on future and past cones, the theory guarantees that quantum states possess unambiguous causal support and obey strict relativistic microcausality. This pre-geometric algebraic formulation provides the exact foundational architecture required to define reflection positivity and execute Osterwalder-Schrader continuum reconstruction across discrete networks.
 
 ---
 
-### 24.5.3 Lemma: Algebraic Wedge Reflection {#24.5.3}
+### 25.5.3 Lemma: Algebraic Wedge Reflection {#25.5.3}
 :::info[**Algebraic Wedge Reflection Involution via Causal Order Inversion**]
 :::
 
@@ -4230,7 +4230,7 @@ $$
 
 acting as an exact discrete reflection on the physical observable algebra.
 
-### 24.5.3.1 Proof: Algebraic Wedge Reflection {#24.5.3.1}
+### 25.5.3.1 Proof: Algebraic Wedge Reflection {#25.5.3.1}
 :::tip[**Anti-Linear Involution Construction via Gauge Algebras**]
 :::
 
@@ -4244,7 +4244,7 @@ $$
 
 **II. Anti-Linear Group Automorphism on Holonomies**
 
-Under **Causal Poset Antichain Algebra** <Ref id="24.5.2" label="§24.5.2" />, on the gauge group $G = \mathrm{SU}(3)$, define the action on link holonomies $U_e$ by complex conjugation combined with inverse transposition:
+Under **Causal Poset Antichain Algebra** <Ref id="25.5.2" label="§25.5.2" />, on the gauge group $G = \mathrm{SU}(3)$, define the action on link holonomies $U_e$ by complex conjugation combined with inverse transposition:
 
 $$
 \Theta(U_e) = U_{\Theta(e)}^\dagger = (U_{\Theta(e)})^*
@@ -4272,17 +4272,17 @@ The map $\Theta$ is an anti-linear involution preserving the physical gauge alge
 
 Q.E.D.
 
-### 24.5.3.2 Commentary: Physical Significance {#24.5.3.2}
+### 25.5.3.2 Commentary: Physical Significance {#25.5.3.2}
 :::info[**Pre-Geometric Wedge Reflection**]
 :::
 
-Within the framework of **Algebraic Wedge Reflection** <Ref id="24.5.3" label="§24.5.3" />, time reversal and spatial reflection are formulated without presupposing an ambient Euclidean or Minkowski background manifold. In traditional axiomatic field theory, reflection positivity is invariably formulated with respect to an extrinsic coordinate hyperplane reflection $x_0 \mapsto -x_0$, which has no natural counterpart in discrete pre-geometric graphs lacking continuous coordinates.
+Within the framework of **Algebraic Wedge Reflection** <Ref id="25.5.3" label="§25.5.3" />, time reversal and spatial reflection are formulated without presupposing an ambient Euclidean or Minkowski background manifold. In traditional axiomatic field theory, reflection positivity is invariably formulated with respect to an extrinsic coordinate hyperplane reflection $x_0 \mapsto -x_0$, which has no natural counterpart in discrete pre-geometric graphs lacking continuous coordinates.
 
 In Quantum Braid Dynamics, reflection is realized as an intrinsic structural automorphism of the relational causal graph: inverting poset edge directions while simultaneously executing Lie algebra complex conjugation on internal gauge holonomies. This construction demonstrates that the causal poset contains an exact discrete counterpart to Euclidean wedge reflection across spatial antichains. Establishing that $\Theta^2 = \mathbb{I}$ on the physical observable algebra provides the vital discrete symmetry required to define a positive-definite physical Hilbert space in the continuum limit.
 
 ---
 
-### 24.5.4 Lemma: Transfer Operator Factorization {#24.5.4}
+### 25.5.4 Lemma: Transfer Operator Factorization {#25.5.4}
 :::info[**Transfer Operator Factorization via Reflection Positivity**]
 :::
 
@@ -4294,13 +4294,13 @@ $$
 
 with equality if and only if $A = 0$ on $\mathcal{H}_{\text{phys}}$.
 
-### 24.5.4.1 Proof: Transfer Operator Factorization {#24.5.4.1}
+### 25.5.4.1 Proof: Transfer Operator Factorization {#25.5.4.1}
 :::tip[**Cholesky Factorization via Cauchy-Schwarz Positivity**]
 :::
 
 **I. Factorization Across the Antichain Boundary**
 
-Under **Microscopic Gauge Hamiltonian** <Ref id="24.1.4" label="§24.1.4" />, the transfer operator $\hat{T} = \exp(-\tau_0 \hat{H} / \hbar)$ is a positive, bounded, self-adjoint operator on $\mathcal{H}_{\text{phys}}$ with $\hat{H} \ge 0$. On the bipartite graph decomposition $\mathcal{G} = \mathcal{G}_- \cup \Sigma_0 \cup \mathcal{G}_+$, the matrix elements of $\hat{T}$ factor into an intermediate functional integral over boundary link configurations on antichain $\Sigma_0$:
+Under **Microscopic Gauge Hamiltonian** <Ref id="25.1.4" label="§25.1.4" />, the transfer operator $\hat{T} = \exp(-\tau_0 \hat{H} / \hbar)$ is a positive, bounded, self-adjoint operator on $\mathcal{H}_{\text{phys}}$ with $\hat{H} \ge 0$. On the bipartite graph decomposition $\mathcal{G} = \mathcal{G}_- \cup \Sigma_0 \cup \mathcal{G}_+$, the matrix elements of $\hat{T}$ factor into an intermediate functional integral over boundary link configurations on antichain $\Sigma_0$:
 
 $$
 \langle \phi_-, \hat{T} \phi_+ \rangle = \int d\mu(U_{\Sigma_0})\, \psi_{\phi_-}^*(U_{\Sigma_0})\, \psi_{\phi_+}(U_{\Sigma_0})
@@ -4310,7 +4310,7 @@ where $\psi_{\phi}(U_{\Sigma_0}) = \int \prod_{e \in E(\mathcal{G}_+)} d\mu(U_e)
 
 **II. Relation between Wedge Reflection and Propagation**
 
-Under the algebraic involution $\Theta$ from **Algebraic Wedge Reflection** <Ref id="24.5.3" label="§24.5.3" />, the reflected state $\Theta A$ acts on the past cone $\mathcal{G}_-$. The matrix element of $\psi$ on the reflected observable satisfies the exact reflection symmetry:
+Under the algebraic involution $\Theta$ from **Algebraic Wedge Reflection** <Ref id="25.5.3" label="§25.5.3" />, the reflected state $\Theta A$ acts on the past cone $\mathcal{G}_-$. The matrix element of $\psi$ on the reflected observable satisfies the exact reflection symmetry:
 
 $$
 \psi_{\Theta A}(U_{\Sigma_0}) = \psi_A(U_{\Sigma_0})^*
@@ -4338,31 +4338,31 @@ The transfer operator factors across the antichain boundary and satisfies strict
 
 Q.E.D.
 
-### 24.5.4.2 Commentary: Physical Significance {#24.5.4.2}
+### 25.5.4.2 Commentary: Physical Significance {#25.5.4.2}
 :::info[**Preservation of Quantum Unitarity in the Continuum**]
 :::
 
-Within the framework of **Transfer Operator Factorization** <Ref id="24.5.4" label="§24.5.4" />, the preservation of quantum unitarity in the continuum limit is mathematically guaranteed. In naive lattice field models or non-local spacetime discretizations, discretization artifacts frequently introduce negative-norm ghost states (such as fermion doubling or higher-derivative Lee-Wick instabilities) that completely destroy the probabilistic interpretation of quantum mechanics.
+Within the framework of **Transfer Operator Factorization** <Ref id="25.5.4" label="§25.5.4" />, the preservation of quantum unitarity in the continuum limit is mathematically guaranteed. In naive lattice field models or non-local spacetime discretizations, discretization artifacts frequently introduce negative-norm ghost states (such as fermion doubling or higher-derivative Lee-Wick instabilities) that completely destroy the probabilistic interpretation of quantum mechanics.
 
 By proving reflection positivity $\langle \Theta A, \hat{T} A \rangle \ge 0$ through explicit operator Cholesky factorization $\hat{T} = \mathbb{M}^\dagger \mathbb{M}$ across the spatial boundary, Quantum Braid Dynamics guarantees that the reconstructed Minkowski Hilbert space possesses a strictly positive-definite inner product. No negative-norm ghosts, unphysical tachyons, or acausal propagation channels can emerge in the continuum theory. Reflection positivity ensures that Wick rotation from discrete Euclidean transfer operators to real-time Lorentzian evolution preserves exact probability conservation across all energy scales.
 
 ---
 
-### 24.5.5 Proof: Osterwalder-Schrader Continuum Reconstruction {#24.5.5}
+### 25.5.5 Proof: Osterwalder-Schrader Continuum Reconstruction {#25.5.5}
 :::tip[**Reconstruction of Wightman Distributions from Discrete Transfer Matrices**]
 :::
 
 **I. Antichain C*-Algebra and Reflection Positivity**
 
-Under **Causal Poset Antichain Algebra** <Ref id="24.5.2" label="§24.5.2" />, the gauge-invariant observables supported on the future cone $\mathcal{G}_+$ generate a unital C*-algebra $\mathcal{A}(\Sigma_+)$ satisfying causal commutation across spacelike separations.
+Under **Causal Poset Antichain Algebra** <Ref id="25.5.2" label="§25.5.2" />, the gauge-invariant observables supported on the future cone $\mathcal{G}_+$ generate a unital C*-algebra $\mathcal{A}(\Sigma_+)$ satisfying causal commutation across spacelike separations.
 
 **II. Algebraic Wedge Reflection Invariance**
 
-By **Algebraic Wedge Reflection** <Ref id="24.5.3" label="§24.5.3" />, the anti-linear involution $\Theta$ acts as an exact causal order reversal on the graph satisfying $\Theta^2 = \mathbb{I}$ and $[\Theta, \mathcal{P}_{\text{gauge}}] = 0$.
+By **Algebraic Wedge Reflection** <Ref id="25.5.3" label="§25.5.3" />, the anti-linear involution $\Theta$ acts as an exact causal order reversal on the graph satisfying $\Theta^2 = \mathbb{I}$ and $[\Theta, \mathcal{P}_{\text{gauge}}] = 0$.
 
 **III. Transfer Operator Positivity and Factorization**
 
-In accordance with **Transfer Operator Factorization** <Ref id="24.5.4" label="§24.5.4" />, the transfer operator satisfies Osterwalder-Schrader reflection positivity $\langle \Theta A, \hat{T} A \rangle \ge 0$ for all $A \in \mathcal{A}(\Sigma_+)$. Concurrently, the vacuum state satisfies $\hat{T}|\Omega\rangle = |\Omega\rangle$ under **Perron-Frobenius Vacuum Isolation** <Ref id="24.1.5" label="§24.1.5" />, while spatial cluster decomposition follows from the mass gap $\Delta_{\text{YM}} > 0$ established in **Topological Yang-Mills Mass Gap** <Ref id="24.2.1" label="§24.2.1" />.
+In accordance with **Transfer Operator Factorization** <Ref id="25.5.4" label="§25.5.4" />, the transfer operator satisfies Osterwalder-Schrader reflection positivity $\langle \Theta A, \hat{T} A \rangle \ge 0$ for all $A \in \mathcal{A}(\Sigma_+)$. Concurrently, the vacuum state satisfies $\hat{T}|\Omega\rangle = |\Omega\rangle$ under **Perron-Frobenius Vacuum Isolation** <Ref id="25.1.5" label="§25.1.5" />, while spatial cluster decomposition follows from the mass gap $\Delta_{\text{YM}} > 0$ established in **Topological Yang-Mills Mass Gap** <Ref id="25.2.1" label="§25.2.1" />.
 
 **IV. Construction of the Physical Hilbert Space and Wightman Distributions**
 
@@ -4399,19 +4399,19 @@ Q.E.D.
 
 ---
 
-### 24.5.Z Implications and Synthesis {#24.5.Z}
-:::note[**Synthesis of Section 24.5**]
+### 25.5.Z Implications and Synthesis {#25.5.Z}
+:::note[**Synthesis of Section 25.5**]
 :::
 
-The establishment of **Osterwalder-Schrader Continuum Reconstruction** <Ref id="24.5.1" label="§24.5.1" /> resolves the central mathematical challenge of connecting discrete causal graph dynamics to continuous axiomatic field theory. By demonstrating that the pre-geometric causal network possesses the mathematical structures required by constructive field theory, the derivation proves that the discrete nature of spacetime at the Planck scale is fully compatible with the continuous symmetries of relativistic quantum physics.
+The establishment of **Osterwalder-Schrader Continuum Reconstruction** <Ref id="25.5.1" label="§25.5.1" /> resolves the central mathematical challenge of connecting discrete causal graph dynamics to continuous axiomatic field theory. By demonstrating that the pre-geometric causal network possesses the mathematical structures required by constructive field theory, the derivation proves that the discrete nature of spacetime at the Planck scale is fully compatible with the continuous symmetries of relativistic quantum physics.
 
-The bridge is built upon three atomic foundations. Under **Causal Poset Antichain Algebra** <Ref id="24.5.2" label="§24.5.2" />, local gauge-invariant observables on spatial antichains form a well-defined C*-algebra satisfying causal commutation. Under **Algebraic Wedge Reflection** <Ref id="24.5.3" label="§24.5.3" />, relational causal order reversal combined with Lie algebra complex conjugation provides an exact anti-linear involution $\Theta^2 = \mathbb{I}$. Furthermore, under **Transfer Operator Factorization** <Ref id="24.5.4" label="§24.5.4" />, the transfer operator factors as $\hat{T} = \mathbb{M}^\dagger \mathbb{M}$, guaranteeing reflection positivity and protecting quantum unitarity against negative-norm ghosts.
+The bridge is built upon three atomic foundations. Under **Causal Poset Antichain Algebra** <Ref id="25.5.2" label="§25.5.2" />, local gauge-invariant observables on spatial antichains form a well-defined C*-algebra satisfying causal commutation. Under **Algebraic Wedge Reflection** <Ref id="25.5.3" label="§25.5.3" />, relational causal order reversal combined with Lie algebra complex conjugation provides an exact anti-linear involution $\Theta^2 = \mathbb{I}$. Furthermore, under **Transfer Operator Factorization** <Ref id="25.5.4" label="§25.5.4" />, the transfer operator factors as $\hat{T} = \mathbb{M}^\dagger \mathbb{M}$, guaranteeing reflection positivity and protecting quantum unitarity against negative-norm ghosts.
 
-With the non-perturbative gauge sector and its continuum reconstruction rigorously established, the chapter proceeds in the subsequent section to the formal boundary analysis and epistemic audit. There, the derivations of Chapter 24 are systematically stratified into Lean 4 machine-checked theorems, Python numerical simulations, and analytic continuum scaling limits, securing theoretical boundaries against overclaiming.
+With the non-perturbative gauge sector and its continuum reconstruction rigorously established, the chapter proceeds in the subsequent section to the formal boundary analysis and epistemic audit. There, the derivations of Chapter 25 are systematically stratified into Lean 4 machine-checked theorems, Python numerical simulations, and analytic continuum scaling limits, securing theoretical boundaries against overclaiming.
 
 ---
 
-## 24.6 Boundary Analysis & Epistemic Audit {#24.6}
+## 25.6 Boundary Analysis & Epistemic Audit {#25.6}
 
 A central pitfall in foundational physics is the failure to distinguish between what has been mathematically proven, what has been numerically simulated, what is analytically plausible, and what remains an open conjecture. In non-perturbative quantum field theory, claims regarding the Yang-Mills mass gap or color confinement often blur the lines between lattice approximations, heuristic semiclassical models, and rigorous functional analysis. To ensure absolute intellectual integrity, Quantum Braid Dynamics establishes a transparent epistemic ledger.
 
@@ -4421,7 +4421,7 @@ Finally, the framework addresses the continuum limit as the discretization scale
 
 ---
 
-### 24.6.1 Theorem: Continuum Limit Consistency {#24.6.1}
+### 25.6.1 Theorem: Continuum Limit Consistency {#25.6.1}
 :::info[**Continuum Limit Consistency via Renormalization Flow**]
 :::
 
@@ -4433,7 +4433,7 @@ $$
 
 which is strictly finite, universal, and scale-invariant, establishing continuum limit consistency across the four-tier epistemic matrix.
 
-### 24.6.1.1 Commentary: Argument Outline {#24.6.1.1}
+### 25.6.1.1 Commentary: Argument Outline {#25.6.1.1}
 :::tip[**Structure of the Continuum Limit Consistency Argument via Formal Verification, Simulation, and Renormalization Group Trajectories**]
 :::
 
@@ -4459,19 +4459,19 @@ The proof proceeds by limits, demonstrating that the ratio of physical observabl
 
 ---
 
-### 24.6.2 Lemma: Lean 4 Formally Verified Core {#24.6.2}
+### 25.6.2 Lemma: Lean 4 Formally Verified Core {#25.6.2}
 :::info[**Lean 4 Formally Verified Core through Automated Deduction**]
 :::
 
 Let the pre-geometric causal network evolve under discrete combinatorial graph rewrite rules. Then the local trivalent stabilizer commutation relations, graph rewrite operations, and Reidemeister topological invariances constitute a machine-checked core in Lean 4 satisfying proof-theoretic consistency, delimiting the formalized foundation to combinatorial discrete kinematics (Tier 1) while analytic spectral bounds reside in rigorous mathematical derivations (Tier 3).
 
-### 24.6.2.1 Proof: Lean 4 Formally Verified Core {#24.6.2.1}
+### 25.6.2.1 Proof: Lean 4 Formally Verified Core {#25.6.2.1}
 :::tip[**Type-Checking of Discrete Graph Rewrites via Kernel Verification**]
 :::
 
 **I. Inductive Definition of Graph Rewrites**
 
-In Lean 4, the causal graph $\mathcal{G} = (V, E)$ is formalized as an inductive data type with vertices and directed edges in accordance with **Gauge Hilbert Space Isolation** <Ref id="24.1.1" label="§24.1.1" />. Local Pachner-type rewrites and ribbon permutations are defined as inductive type constructors mapping valid graph states to valid graph states:
+In Lean 4, the causal graph $\mathcal{G} = (V, E)$ is formalized as an inductive data type with vertices and directed edges in accordance with **Gauge Hilbert Space Isolation** <Ref id="25.1.1" label="§25.1.1" />. Local Pachner-type rewrites and ribbon permutations are defined as inductive type constructors mapping valid graph states to valid graph states:
 
 ```lean
 inductive CausalGraph : Type
@@ -4482,7 +4482,7 @@ inductive CausalGraph : Type
 
 **II. Formalization of Reidemeister Moves**
 
-The three Reidemeister moves for trivalent ribbons are formalized as equivalence relations on ribbon diagrams in accordance with **Trefoil Crossing Minimality** <Ref id="24.2.2" label="§24.2.2" />. The proof that crossing numbers are invariant under regular isotopy is verified by induction over diagram complexity, checked directly by the Lean kernel.
+The three Reidemeister moves for trivalent ribbons are formalized as equivalence relations on ribbon diagrams in accordance with **Trefoil Crossing Minimality** <Ref id="25.2.2" label="§25.2.2" />. The proof that crossing numbers are invariant under regular isotopy is verified by induction over diagram complexity, checked directly by the Lean kernel.
 
 **III. Commutation and Conservation Checks**
 
@@ -4494,37 +4494,37 @@ The combinatorial foundation of the theory is certified by automated type-checki
 
 Q.E.D.
 
-### 24.6.2.2 Commentary: Physical Significance {#24.6.2.2}
+### 25.6.2.2 Commentary: Physical Significance {#25.6.2.2}
 :::info[**Elimination of Informal Mathematical Ambiguities**]
 :::
 
-Within the operational framework of **Lean 4 Formally Verified Core** <Ref id="24.6.2" label="§24.6.2" />, theoretical physics adopts the rigorous verification standards of modern computer science and pure mathematics. In complex graph-rewriting systems, informal whiteboard arguments often overlook subtle boundary conditions where graphs become disconnected, non-planar, or self-intersecting in pathological configurations. These overlooked edge cases can introduce unphysical anomalies that compromise the entire deductive structure.
+Within the operational framework of **Lean 4 Formally Verified Core** <Ref id="25.6.2" label="§25.6.2" />, theoretical physics adopts the rigorous verification standards of modern computer science and pure mathematics. In complex graph-rewriting systems, informal whiteboard arguments often overlook subtle boundary conditions where graphs become disconnected, non-planar, or self-intersecting in pathological configurations. These overlooked edge cases can introduce unphysical anomalies that compromise the entire deductive structure.
 
 Crucially, the scope of formal verification must be precisely delimited against overclaim. Lean 4 certifies the foundational Tier 1 layer: the inductive definitions, graph rewriting steps, Reidemeister invariance, and local stabilizer commutation relations $[\hat{S}_v, \hat{S}_p] = 0$. The subsequent spectral gap derivations and continuum Callan-Symanzik scaling belong to Tier 3 rigorous analytic mathematical physics. By verifying the discrete combinatorial core in an interactive theorem prover, Quantum Braid Dynamics ensures that the algebraic bedrock supporting the mass gap and color confinement contains zero informal gaps or hidden assumptions.
 
 ---
 
-### 24.6.3 Lemma: Python Numerical Verification Suite {#24.6.3}
+### 25.6.3 Lemma: Python Numerical Verification Suite {#25.6.3}
 :::info[**Python Numerical Verification Suite via Non-Perturbative Sectors**]
 :::
 
-Let the non-perturbative theorems of Chapter 24 be mapped to executable discrete numerical algorithms in the Python simulation suite. Then explicit numerical execution certifies strict spectral gap positivity $\Delta > 0$, Wilson loop area-law decay with string breaking at $R_c \approx 1.22\text{ fm}$, and discrete real-space decimation anti-screening $\beta(g) < 0$ generating scale-invariant transmutation $\Lambda_{\text{YM}} \approx 1.7\text{ GeV}$ across all coupling regimes.
+Let the non-perturbative theorems of Chapter 25 be mapped to executable discrete numerical algorithms in the Python simulation suite. Then explicit numerical execution certifies strict spectral gap positivity $\Delta > 0$, Wilson loop area-law decay with string breaking at $R_c \approx 1.22\text{ fm}$, and discrete real-space decimation anti-screening $\beta(g) < 0$ generating scale-invariant transmutation $\Lambda_{\text{YM}} \approx 1.7\text{ GeV}$ across all coupling regimes.
 
-### 24.6.3.1 Proof: Python Numerical Verification Suite {#24.6.3.1}
+### 25.6.3.1 Proof: Python Numerical Verification Suite {#25.6.3.1}
 :::tip[**Numerical Algorithmic Certification via Non-Perturbative Observables**]
 :::
 
 **I. Transfer Matrix Diagonalization Algorithm**
 
-In **Transfer Matrix Gap and Trefoil Minimality** <Ref id="24.2.6.1" label="§24.2.6.1" />, the non-Abelian Hamiltonian matrix $\hat{H}$ is constructed in the gauge-invariant representation basis spanning singlet vacuum, elementary plaquettes, and knotted ribbon sectors in accordance with **Microscopic Gauge Hamiltonian** <Ref id="24.1.4" label="§24.1.4" />. Computing eigenvalues via the symmetric QR algorithm over 12 coupling steps confirms $\Delta_{\min} = 4.1863 > 0$ and verifies that the trefoil knot excitation satisfies $E_{\text{trefoil}} \ge 3\kappa_{\text{eff}}$.
+In **Transfer Matrix Gap and Trefoil Minimality** <Ref id="25.2.6.1" label="§25.2.6.1" />, the non-Abelian Hamiltonian matrix $\hat{H}$ is constructed in the gauge-invariant representation basis spanning singlet vacuum, elementary plaquettes, and knotted ribbon sectors in accordance with **Microscopic Gauge Hamiltonian** <Ref id="25.1.4" label="§25.1.4" />. Computing eigenvalues via the symmetric QR algorithm over 12 coupling steps confirms $\Delta_{\min} = 4.1863 > 0$ and verifies that the trefoil knot excitation satisfies $E_{\text{trefoil}} \ge 3\kappa_{\text{eff}}$.
 
 **II. Wilson Loop Area Law and String Breaking Algorithm**
 
-In **Wilson Loop Area Law and String Breaking** <Ref id="24.4.7.1" label="§24.4.7.1" />, the non-Abelian character expansion computes expectation values for 25 rectangular Wilson loops ($1 \le R \le 5, 1 \le T \le 5$) in accordance with **Strong-Coupling Wilson Loop Area Law** <Ref id="24.4.2" label="§24.4.2" />. Multivariable regression yields string tension $\sigma = 2.1370 > 0$. Simulating the static quark potential confirms sharp saturation at $R_c = 1.222\text{ fm}$ matching **Meson Crossover Saturation** <Ref id="24.4.6" label="§24.4.6" />.
+In **Wilson Loop Area Law and String Breaking** <Ref id="25.4.7.1" label="§25.4.7.1" />, the non-Abelian character expansion computes expectation values for 25 rectangular Wilson loops ($1 \le R \le 5, 1 \le T \le 5$) in accordance with **Strong-Coupling Wilson Loop Area Law** <Ref id="25.4.2" label="§25.4.2" />. Multivariable regression yields string tension $\sigma = 2.1370 > 0$. Simulating the static quark potential confirms sharp saturation at $R_c = 1.222\text{ fm}$ matching **Meson Crossover Saturation** <Ref id="25.4.6" label="§25.4.6" />.
 
 **III. Real-Space Decimation Flow Algorithm**
 
-In **Poset Decimation Flow and Scale Transmutation** <Ref id="24.3.5.1" label="§24.3.5.1" />, real-space block-spin coarse-graining is simulated across 8 decimation steps from the Planck scale $\mu_0 = 1.2209 \times 10^{19}\text{ GeV}$ in accordance with **Character Decimation Recursion** <Ref id="24.3.3" label="§24.3.3" />. For bare coupling $g_0 = 0.4066$, the discrete beta function satisfies $\beta(g) < 0$ at every step, and the transmuted physical scale evaluates to $\Lambda_{\text{YM}} = 1.701\text{ GeV}$ with exact scale invariance across the entire trajectory.
+In **Poset Decimation Flow and Scale Transmutation** <Ref id="25.3.5.1" label="§25.3.5.1" />, real-space block-spin coarse-graining is simulated across 8 decimation steps from the Planck scale $\mu_0 = 1.2209 \times 10^{19}\text{ GeV}$ in accordance with **Character Decimation Recursion** <Ref id="25.3.3" label="§25.3.3" />. For bare coupling $g_0 = 0.4066$, the discrete beta function satisfies $\beta(g) < 0$ at every step, and the transmuted physical scale evaluates to $\Lambda_{\text{YM}} = 1.701\text{ GeV}$ with exact scale invariance across the entire trajectory.
 
 **IV. Conclusion**
 
@@ -4532,17 +4532,17 @@ The executable Python simulation suite validates the mass gap, area law, string 
 
 Q.E.D.
 
-### 24.6.3.2 Commentary: Physical Significance {#24.6.3.2}
+### 25.6.3.2 Commentary: Physical Significance {#25.6.3.2}
 :::info[**Executable Falsifiability and Reproducibility**]
 :::
 
-Within the framework of **Python Numerical Verification Suite** <Ref id="24.6.3" label="§24.6.3" />, theoretical physics establishes an executable bridge connecting pure formal deduction with reproducible computational science. Analytic mathematical physics often relies upon asymptotic approximations that hold strictly in idealized continuous limits, leaving open the vital question of whether non-perturbative phenomena persist robustly on realistic finite lattices across intermediate coupling domains.
+Within the framework of **Python Numerical Verification Suite** <Ref id="25.6.3" label="§25.6.3" />, theoretical physics establishes an executable bridge connecting pure formal deduction with reproducible computational science. Analytic mathematical physics often relies upon asymptotic approximations that hold strictly in idealized continuous limits, leaving open the vital question of whether non-perturbative phenomena persist robustly on realistic finite lattices across intermediate coupling domains.
 
 By maintaining fully documented, reproducible Python simulation suites in the project codebase accompanied by verified execution outputs in the repository, Quantum Braid Dynamics guarantees that independent researchers can verify the non-perturbative theorems numerically. The simulation routines provide empirical confirmation that the transfer matrix is strictly gapped, that Wilson loops obey a linear area law, and that Callan-Symanzik decimation flows from the Planck scale to the 1.7 GeV glueball scale without numerical instability.
 
 ---
 
-### 24.6.4 Lemma: Scale-Invariant Mass Ratio Flow {#24.6.4}
+### 25.6.4 Lemma: Scale-Invariant Mass Ratio Flow {#25.6.4}
 :::info[**Scale-Invariant Mass Ratio Flow via Callan-Symanzik Scaling**]
 :::
 
@@ -4554,13 +4554,13 @@ $$
 
 is an exact renormalization group invariant satisfying $\frac{d R_{\text{gap}}}{d\ln\ell_0} = 0$, converging to the universal continuum ratio $R_{\text{gap}} \approx 3.5$.
 
-### 24.6.4.1 Proof: Scale-Invariant Mass Ratio Flow {#24.6.4.1}
+### 25.6.4.1 Proof: Scale-Invariant Mass Ratio Flow {#25.6.4.1}
 :::tip[**Renormalization Group Invariance of Mass Ratios via Beta Functions**]
 :::
 
 **I. Renormalization Group Scaling of Physical Masses**
 
-Let $M_1 = \Delta_{\text{YM}}$ be the mass gap established in **Topological Yang-Mills Mass Gap** <Ref id="24.2.1" label="§24.2.1" /> and $M_2 = \sqrt{\hbar c \sigma_{\text{phys}}}$ be the string tension mass scale from **Renormalized String Tension Scaling** <Ref id="24.4.4" label="§24.4.4" />. Both observables possess mass dimension $[M] = 1$. In accordance with Callan-Symanzik scaling (**Asymptotic Scale Transmutation** <Ref id="24.3.1" label="§24.3.1" />), any physical mass $M_i$ scales with the lattice spacing $\ell_0$ and bare coupling $g_0$ as:
+Let $M_1 = \Delta_{\text{YM}}$ be the mass gap established in **Topological Yang-Mills Mass Gap** <Ref id="25.2.1" label="§25.2.1" /> and $M_2 = \sqrt{\hbar c \sigma_{\text{phys}}}$ be the string tension mass scale from **Renormalized String Tension Scaling** <Ref id="25.4.4" label="§25.4.4" />. Both observables possess mass dimension $[M] = 1$. In accordance with Callan-Symanzik scaling (**Asymptotic Scale Transmutation** <Ref id="25.3.1" label="§25.3.1" />), any physical mass $M_i$ scales with the lattice spacing $\ell_0$ and bare coupling $g_0$ as:
 
 $$
 M_i = \frac{\hbar}{\ell_0 c} \hat{F}_i(g_0(\ell_0))
@@ -4622,31 +4622,31 @@ The dimensionless mass ratio is strictly scale-invariant and converges to a univ
 
 Q.E.D.
 
-### 24.6.4.2 Commentary: Physical Significance {#24.6.4.2}
+### 25.6.4.2 Commentary: Physical Significance {#25.6.4.2}
 :::info[**Universal Continuum Scaling of Dimensionless Observables**]
 :::
 
-Within the framework of **Scale-Invariant Mass Ratio Flow** <Ref id="24.6.4" label="§24.6.4" />, the continuum scaling limit of the non-perturbative gauge sector is demonstrated to be physically stable, non-trivial, and mathematically self-consistent. In naive dimensional analysis, any ratio formed between two quantities with the same mass dimension will algebraically cancel the fundamental discretization parameter $\ell_0$, which can easily produce trivial or unphysical conclusions if the underlying non-perturbative quantum scaling functions are neglected.
+Within the framework of **Scale-Invariant Mass Ratio Flow** <Ref id="25.6.4" label="§25.6.4" />, the continuum scaling limit of the non-perturbative gauge sector is demonstrated to be physically stable, non-trivial, and mathematically self-consistent. In naive dimensional analysis, any ratio formed between two quantities with the same mass dimension will algebraically cancel the fundamental discretization parameter $\ell_0$, which can easily produce trivial or unphysical conclusions if the underlying non-perturbative quantum scaling functions are neglected.
 
 By analyzing the complete non-perturbative Callan-Symanzik scaling trajectories $\hat{F}_i(g_0)$ on the causal network, Quantum Braid Dynamics demonstrates that the dimensionless ratio $R_{\text{gap}} = M_{0^{++}} / \sqrt{\sigma_{\text{phys}}}$ is rigorously protected by asymptotic universality. The identical exponential transmutation factor $\exp(-1/2\beta_0 g_0^2)$ governs every physical mass scale simultaneously, ensuring that the relative spectrum of glueballs and flux tubes remains invariant as the lattice spacing shrinks toward the continuous field theory limit. This scale invariance confirms that discrete graph dynamics reproduces the genuine continuum physics of non-Abelian gauge fields without distortion.
 
 ---
 
-### 24.6.5 Proof: Continuum Limit Consistency {#24.6.5}
+### 25.6.5 Proof: Continuum Limit Consistency {#25.6.5}
 :::tip[**Synthesis of Formal Core and Simulations via Renormalization Flow**]
 :::
 
 **I. Formal Machine-Checked Verification (Tier 1)**
 
-Under **Lean 4 Formally Verified Core** <Ref id="24.6.2" label="§24.6.2" />, the combinatorial graph rewrite rules, stabilizer algebra, and topological Reidemeister moves are certified by kernel type deduction, eliminating hidden assumptions from the discrete foundations.
+Under **Lean 4 Formally Verified Core** <Ref id="25.6.2" label="§25.6.2" />, the combinatorial graph rewrite rules, stabilizer algebra, and topological Reidemeister moves are certified by kernel type deduction, eliminating hidden assumptions from the discrete foundations.
 
 **II. Numerical Algorithmic Certification (Tier 2)**
 
-Under **Python Numerical Verification Suite** <Ref id="24.6.3" label="§24.6.3" />, the transfer matrix spectral gap, Wilson loop area law, string breaking, and decimation anti-screening are numerically certified across finite lattices by executable simulation scripts.
+Under **Python Numerical Verification Suite** <Ref id="25.6.3" label="§25.6.3" />, the transfer matrix spectral gap, Wilson loop area law, string breaking, and decimation anti-screening are numerically certified across finite lattices by executable simulation scripts.
 
 **III. Scale Invariance and Continuum Limit (Tier 3 & Tier 4)**
 
-Under **Scale-Invariant Mass Ratio Flow** <Ref id="24.6.4" label="§24.6.4" />, the physical ratio $R_{\text{gap}} = M_{0^{++}}/\sqrt{\sigma_{\text{phys}}} \approx 3.5$ is proven to be strictly scale-invariant under Callan-Symanzik flow, ensuring that physical observables remain stable as $\ell_0 \to 0$ without divergent artifacts.
+Under **Scale-Invariant Mass Ratio Flow** <Ref id="25.6.4" label="§25.6.4" />, the physical ratio $R_{\text{gap}} = M_{0^{++}}/\sqrt{\sigma_{\text{phys}}} \approx 3.5$ is proven to be strictly scale-invariant under Callan-Symanzik flow, ensuring that physical observables remain stable as $\ell_0 \to 0$ without divergent artifacts.
 
 **IV. Physical Cutoff Shielding and Ultraviolet Completeness**
 
@@ -4664,28 +4664,28 @@ Q.E.D.
 
 ---
 
-### 24.6.Z Implications and Synthesis {#24.6.Z}
-:::note[**Synthesis of Section 24.6**]
+### 25.6.Z Implications and Synthesis {#25.6.Z}
+:::note[**Synthesis of Section 25.6**]
 :::
 
-The formal evaluation conducted in **Continuum Limit Consistency** <Ref id="24.6.1" label="§24.6.1" /> anchors the mathematical integrity of Quantum Braid Dynamics. By establishing a transparent four-tier epistemic stratification, the monograph ensures that each theoretical proposition is supported by appropriate mathematical and computational evidence, eliminating the ambiguities that frequently surround non-perturbative field theories.
+The formal evaluation conducted in **Continuum Limit Consistency** <Ref id="25.6.1" label="§25.6.1" /> anchors the mathematical integrity of Quantum Braid Dynamics. By establishing a transparent four-tier epistemic stratification, the monograph ensures that each theoretical proposition is supported by appropriate mathematical and computational evidence, eliminating the ambiguities that frequently surround non-perturbative field theories.
 
-The foundation rests upon three atomic certifications. Under **Lean 4 Formally Verified Core** <Ref id="24.6.2" label="§24.6.2" /> (Tier 1), graph combinatorics and Reidemeister moves are certified by machine-checked deduction. Under **Python Numerical Verification Suite** <Ref id="24.6.3" label="§24.6.3" /> (Tier 2), executable simulation algorithms certify the spectral gap, Wilson loop area law, and decimation anti-screening on finite lattices. Furthermore, under **Scale-Invariant Mass Ratio Flow** <Ref id="24.6.4" label="§24.6.4" /> (Tier 3 & Tier 4), the universal scaling ratio $R_{\text{gap}} \approx 3.5$ guarantees continuum stability under Callan-Symanzik flow.
+The foundation rests upon three atomic certifications. Under **Lean 4 Formally Verified Core** <Ref id="25.6.2" label="§25.6.2" /> (Tier 1), graph combinatorics and Reidemeister moves are certified by machine-checked deduction. Under **Python Numerical Verification Suite** <Ref id="25.6.3" label="§25.6.3" /> (Tier 2), executable simulation algorithms certify the spectral gap, Wilson loop area law, and decimation anti-screening on finite lattices. Furthermore, under **Scale-Invariant Mass Ratio Flow** <Ref id="25.6.4" label="§25.6.4" /> (Tier 3 & Tier 4), the universal scaling ratio $R_{\text{gap}} \approx 3.5$ guarantees continuum stability under Callan-Symanzik flow.
 
-Having completed the non-perturbative derivations of the gauge Hilbert space, the mass gap, color confinement, and the epistemic boundary analysis, the chapter concludes in the subsequent formal synthesis. There, the complete non-perturbative gauge sector is summarized alongside the formal Table of Symbols, preparing the monograph for its final architectural synthesis in Chapter 25.
+Having completed the non-perturbative derivations of the gauge Hilbert space, the mass gap, color confinement, and the epistemic boundary analysis, the chapter concludes in the subsequent formal synthesis. There, the complete non-perturbative gauge sector is summarized alongside the formal Table of Symbols, preparing the monograph for its final architectural synthesis in Chapter 26.
 
 ---
 
-## 24.7 Formal Synthesis {#24.7}
+## 25.7 Formal Synthesis {#25.7}
 
-:::note[**End of Chapter 24**]
+:::note[**End of Chapter 25**]
 :::
 
-The derivations established across Chapter 24 demonstrate that the non-perturbative Yang-Mills mass gap, asymptotic scale transmutation, and color confinement emerge deterministically from the discrete topology of trivalent ribbon networks. By defining non-Abelian gauge fields as pre-geometric ribbon deformations rather than continuous fiber bundle connections, the mathematical pathologies of continuum functional integrals are bypassed. The physical Hilbert space is isolated via exact projective group averaging over compact Lie group orbits, inheriting Wightman field theory compliance and spectral positivity directly from the causal kinematics established in Chapter 14.
+The derivations established across Chapter 25 demonstrate that the non-perturbative Yang-Mills mass gap, asymptotic scale transmutation, and color confinement emerge deterministically from the discrete topology of trivalent ribbon networks. By defining non-Abelian gauge fields as pre-geometric ribbon deformations rather than continuous fiber bundle connections, the mathematical pathologies of continuum functional integrals are bypassed. The physical Hilbert space is isolated via exact projective group averaging over compact Lie group orbits, inheriting Wightman field theory compliance and spectral positivity directly from the causal kinematics established in Chapter 14.
 
 Within this gauge-invariant state space, the Yang-Mills mass gap is established through the knot-theoretic topology of three-dimensional space and localized Casimir bounds. Because physical gauge excitations decompose into unknotted planar plaquette loops and closed knotted ribbon flux tubes, the proven mathematical fact that no non-trivial knot can have fewer than three crossings imposes an insurmountable energy floor. Each crossing carries an irreducible quantum of localized Casimir strain energy, precluding the existence of massless non-Abelian gauge excitations and guaranteeing a strictly positive mass gap $\Delta_{\text{YM}} \ge \min(\kappa_{\text{pl}}, 3\kappa_{\text{eff}}) \frac{\hbar c}{\ell_0} > 0$. Through causal poset real-space decimation and 3-cycle anti-screening, this Planck-scale gap transmutes dynamically to the physical hadronic glueball scale $\Lambda_{\text{YM}} \approx 1.7\text{ GeV}$. When applied to color sources, the discrete plaquette tiling of Wilson loops yields an exact area law with physical string tension $\sigma_{\text{phys}} = \Lambda_{\text{YM}}^2 \approx 0.90\text{ GeV/fm}$, while dynamical ribbon bisection $\hat{R}_{\text{snap}}$ establishes string breaking into color-singlet mesons at $R_c \approx 1.22\text{ fm}$. Furthermore, discrete wedge reflection invariance guarantees causal transfer matrix reflection positivity, providing the mathematical foundation for Osterwalder-Schrader continuum reconstruction.
 
-The formal epistemic audit validates these non-perturbative derivations within an explicit four-tier hierarchy. Combinatorial graph rewrite rules and topological braid invariants are certified by machine-checked deduction in the Lean 4 interactive theorem prover (Tier 1), while discrete numerical simulations verify the spectral gap, Wilson loop area law, and decimation anti-screening (Tier 2). The Planckian lattice cutoff $\ell_0$ acts as a physical ultraviolet regulator for all observable processes below the Planck energy, and the universal continuum ratio $R_{\text{gap}} = M_{0^{++}} / \sqrt{\sigma_{\text{phys}}} \approx 3.5$ guarantees continuum scaling stability (Tier 3 and Tier 4). Having secured the non-perturbative mathematical foundations of the gauge sector, the monograph turns in Chapter 25 to the final architectural synthesis of Quantum Braid Dynamics: unifying the causal graph, quantum measurement, stabilizer codes, and cosmological renewal into the complete vision of a self-observing cosmos.
+The formal epistemic audit validates these non-perturbative derivations within an explicit four-tier hierarchy. Combinatorial graph rewrite rules and topological braid invariants are certified by machine-checked deduction in the Lean 4 interactive theorem prover (Tier 1), while discrete numerical simulations verify the spectral gap, Wilson loop area law, and decimation anti-screening (Tier 2). The Planckian lattice cutoff $\ell_0$ acts as a physical ultraviolet regulator for all observable processes below the Planck energy, and the universal continuum ratio $R_{\text{gap}} = M_{0^{++}} / \sqrt{\sigma_{\text{phys}}} \approx 3.5$ guarantees continuum scaling stability (Tier 3 and Tier 4). Having secured the non-perturbative mathematical foundations of the gauge sector, the monograph turns in Chapter 26 to the final architectural synthesis of Quantum Braid Dynamics: unifying the causal graph, quantum measurement, stabilizer codes, and cosmological renewal into the complete vision of a self-observing cosmos.
 
 ---
 
@@ -4693,35 +4693,35 @@ The formal epistemic audit validates these non-perturbative derivations within a
 
 | Symbol | Description | Context / First Used |
 | :--- | :--- | :--- |
-| $\mathcal{H}_{\text{phys}}$ | Gauge-Invariant Physical State Space | [§24.1.1](/monograph/conclusion/derivations/24.1/#24.1.1) |
-| $\hat{P}_v$ | Local Haar Group Averaging Projector | [§24.1.2](/monograph/conclusion/derivations/24.1/#24.1.2) |
-| $\mathcal{P}_{\text{gauge}}$ | Global Group Averaging Projector | [§24.1.3](/monograph/conclusion/derivations/24.1/#24.1.3) |
-| $\hat{\mathbf{E}}_e^2$ | Non-Abelian Electric Casimir Operator | [§24.1.4](/monograph/conclusion/derivations/24.1/#24.1.4) |
-| $\lvert \Omega \rangle$ | Unique Non-Degenerate Gauge Vacuum State | [§24.1.5](/monograph/conclusion/derivations/24.1/#24.1.5) |
-| $\Delta_{\text{YM}}$ | Non-Perturbative Yang-Mills Mass Gap | [§24.2.1](/monograph/conclusion/derivations/24.2/#24.2.1) |
-| $C(K)$ | Knot Minimal Crossing Number | [§24.2.2](/monograph/conclusion/derivations/24.2/#24.2.2) |
-| $\mathcal{E}(c)$ | Minimal Elastic Casimir Deformation Energy Bound ($\ge \kappa\hbar c/\ell_0$) | [§24.2.3](/monograph/conclusion/derivations/24.2/#24.2.3) |
-| $\kappa_{\text{eff}}$ | Effective Multi-Crossing Ribbon Modulus | [§24.2.4](/monograph/conclusion/derivations/24.2/#24.2.4) |
-| $\Delta_{\text{pl}}$ | Planar Plaquette Flux Spectral Gap | [§24.2.5](/monograph/conclusion/derivations/24.2/#24.2.5) |
-| $\Lambda_{\text{YM}}$ | Dynamically Transmuted Hadronic Scale | [§24.3.1](/monograph/conclusion/derivations/24.3/#24.3.1) |
-| $\mathcal{D}_b$ | Real-Space Poset Decimation Operator | [§24.3.2](/monograph/conclusion/derivations/24.3/#24.3.2) |
-| $a_r(\beta)$ | Normalized Character Expansion Ratio | [§24.3.3](/monograph/conclusion/derivations/24.3/#24.3.3) |
-| $\beta_0$ | One-Loop Non-Abelian Beta Function Coefficient | [§24.3.4](/monograph/conclusion/derivations/24.3/#24.3.4) |
-| $\mathcal{W}(R, T)$ | Rectangular Non-Abelian Wilson Loop Operator | [§24.4.1](/monograph/conclusion/derivations/24.4/#24.4.1) |
-| $\sigma_0$ | Bare Lattice String Tension | [§24.4.2](/monograph/conclusion/derivations/24.4/#24.4.2) |
-| $\sigma_{\text{phys}}$ | Renormalized Physical String Tension | [§24.4.4](/monograph/conclusion/derivations/24.4/#24.4.4) |
-| $\hat{R}_{\text{snap}}$ | Ribbon Bisection Rewrite Operator | [§24.4.5](/monograph/conclusion/derivations/24.4/#24.4.5) |
-| $R_c$ | Meson Crossover String-Breaking Distance | [§24.4.6](/monograph/conclusion/derivations/24.4/#24.4.6) |
-| $\mathcal{A}(\Sigma_+)$ | Causal Poset Antichain Observable Algebra | [§24.5.2](/monograph/conclusion/derivations/24.5/#24.5.2) |
-| $\Theta$ | Causal Poset Wedge Reflection Involution | [§24.5.3](/monograph/conclusion/derivations/24.5/#24.5.3) |
-| $\hat{T}$ | Discrete Causal Transfer Operator | [§24.5.4](/monograph/conclusion/derivations/24.5/#24.5.4) |
-| $R_{\text{gap}}$ | Universal Mass Gap to String Tension Ratio | [§24.6.1](/monograph/conclusion/derivations/24.6/#24.6.1) |
+| $\mathcal{H}_{\text{phys}}$ | Gauge-Invariant Physical State Space | [§25.1.1](/monograph/conclusion/derivations/25.1/#25.1.1) |
+| $\hat{P}_v$ | Local Haar Group Averaging Projector | [§25.1.2](/monograph/conclusion/derivations/25.1/#25.1.2) |
+| $\mathcal{P}_{\text{gauge}}$ | Global Group Averaging Projector | [§25.1.3](/monograph/conclusion/derivations/25.1/#25.1.3) |
+| $\hat{\mathbf{E}}_e^2$ | Non-Abelian Electric Casimir Operator | [§25.1.4](/monograph/conclusion/derivations/25.1/#25.1.4) |
+| $\lvert \Omega \rangle$ | Unique Non-Degenerate Gauge Vacuum State | [§25.1.5](/monograph/conclusion/derivations/25.1/#25.1.5) |
+| $\Delta_{\text{YM}}$ | Non-Perturbative Yang-Mills Mass Gap | [§25.2.1](/monograph/conclusion/derivations/25.2/#25.2.1) |
+| $C(K)$ | Knot Minimal Crossing Number | [§25.2.2](/monograph/conclusion/derivations/25.2/#25.2.2) |
+| $\mathcal{E}(c)$ | Minimal Elastic Casimir Deformation Energy Bound ($\ge \kappa\hbar c/\ell_0$) | [§25.2.3](/monograph/conclusion/derivations/25.2/#25.2.3) |
+| $\kappa_{\text{eff}}$ | Effective Multi-Crossing Ribbon Modulus | [§25.2.4](/monograph/conclusion/derivations/25.2/#25.2.4) |
+| $\Delta_{\text{pl}}$ | Planar Plaquette Flux Spectral Gap | [§25.2.5](/monograph/conclusion/derivations/25.2/#25.2.5) |
+| $\Lambda_{\text{YM}}$ | Dynamically Transmuted Hadronic Scale | [§25.3.1](/monograph/conclusion/derivations/25.3/#25.3.1) |
+| $\mathcal{D}_b$ | Real-Space Poset Decimation Operator | [§25.3.2](/monograph/conclusion/derivations/25.3/#25.3.2) |
+| $a_r(\beta)$ | Normalized Character Expansion Ratio | [§25.3.3](/monograph/conclusion/derivations/25.3/#25.3.3) |
+| $\beta_0$ | One-Loop Non-Abelian Beta Function Coefficient | [§25.3.4](/monograph/conclusion/derivations/25.3/#25.3.4) |
+| $\mathcal{W}(R, T)$ | Rectangular Non-Abelian Wilson Loop Operator | [§25.4.1](/monograph/conclusion/derivations/25.4/#25.4.1) |
+| $\sigma_0$ | Bare Lattice String Tension | [§25.4.2](/monograph/conclusion/derivations/25.4/#25.4.2) |
+| $\sigma_{\text{phys}}$ | Renormalized Physical String Tension | [§25.4.4](/monograph/conclusion/derivations/25.4/#25.4.4) |
+| $\hat{R}_{\text{snap}}$ | Ribbon Bisection Rewrite Operator | [§25.4.5](/monograph/conclusion/derivations/25.4/#25.4.5) |
+| $R_c$ | Meson Crossover String-Breaking Distance | [§25.4.6](/monograph/conclusion/derivations/25.4/#25.4.6) |
+| $\mathcal{A}(\Sigma_+)$ | Causal Poset Antichain Observable Algebra | [§25.5.2](/monograph/conclusion/derivations/25.5/#25.5.2) |
+| $\Theta$ | Causal Poset Wedge Reflection Involution | [§25.5.3](/monograph/conclusion/derivations/25.5/#25.5.3) |
+| $\hat{T}$ | Discrete Causal Transfer Operator | [§25.5.4](/monograph/conclusion/derivations/25.5/#25.5.4) |
+| $R_{\text{gap}}$ | Universal Mass Gap to String Tension Ratio | [§25.6.1](/monograph/conclusion/derivations/25.6/#25.6.1) |
 
 ---
 
 ---
 
-# Chapter 25: Architectural Synthesis (Synthesis)
+# Chapter 26: Architectural Synthesis (Synthesis)
 
 The culmination of Quantum Braid Dynamics unites the twenty-four preceding chapters into a closed, self-consistent architectural synthesis. Throughout this monograph, physical reality has not been treated as a collection of disjoint phenomena requiring disparate mathematical formalisms, but as the inevitable manifestation of a single pre-geometric computational substrate. From the discrete causal network established in Part 1 to the non-perturbative gauge theorems proved in Part 5, every physical concept occupies an exact location within this deductive hierarchy.
 
@@ -4739,7 +4739,7 @@ This final chapter synthesizes the universal architecture into a coherent worldv
 
 ---
 
-## 25.1 Master Deductive Architecture & Foundational Resolutions {#25.1}
+## 26.1 Master Deductive Architecture & Foundational Resolutions {#26.1}
 
 A fundamental physical theory achieves closure when its foundational postulates generate the complete spectrum of observable physical interactions without importing ungrounded empirical constants or external scaffolding. Throughout the history of modern physics, theoretical frameworks remained open-ended: classical mechanics required externally specified forces, general relativity left the stress-energy tensor unconstrained, and quantum field theory depended upon externally measured coupling constants and masses. The primary objective of foundational research is to close these conceptual gaps within a single mathematical structure.
 
@@ -4749,7 +4749,7 @@ The logical architecture forms an unbroken deductive chain spanning fifty orders
 
 ---
 
-### 25.1.1 Deductive Spine Across Scales {#25.1.1}
+### 26.1.1 Deductive Spine Across Scales {#26.1.1}
 
 The complete deductive hierarchy of the relational causal theory unfolds across four distinct physical scales, each emerging strictly from the mathematical coarse-graining of the preceding layer:
 
@@ -4771,7 +4771,7 @@ The complete deductive hierarchy of the relational causal theory unfolds across 
 ╠═══════════════════════════════════════════════════════════════════════════╣
 ║  COSMOLOGICAL HORIZONS (~ 10^26 m)                                        ║
 ║  Cosmic Web • Primordial Relics • Horizon Renewal • Betti Homology Bounce ║
-║  [Chapters 18, 19, 20, 21, 22]                                            ║
+║  [Chapters 19, 19, 20, 21, 22]                                            ║
 ║                               ▲                                           ║
 ║                               │ Coarse-Graining & Hydrodynamics           ║
 ║  MACROSCOPIC SPACETIME (~ 10^0 m)                                         ║
@@ -4792,7 +4792,7 @@ The complete deductive hierarchy of the relational causal theory unfolds across 
 
 ---
 
-### 25.1.2 Monadic Substrate Invariance {#25.1.2}
+### 26.1.2 Monadic Substrate Invariance {#26.1.2}
 
 The foundational architecture of the present framework is anchored in the principle of monadic substrate invariance, realizing the complete fulfillment of Leibnizian relationalism. In traditional differential geometry, general covariance asserts that physical laws must be invariant under smooth coordinate transformations (diffeomorphisms) of an underlying manifold. However, the smooth manifold itself remains an absolute, non-relational substrate posited prior to physical inquiry.
 
@@ -4806,7 +4806,7 @@ Physical reality is defined entirely by relational topology: which events are ca
 
 ---
 
-### 25.1.3 Comonadic Objective State Reduction {#25.1.3}
+### 26.1.3 Comonadic Objective State Reduction {#26.1.3}
 
 The quantum measurement problem represents one of the most persistent conceptual dilemmas in modern science. Conventional textbook quantum mechanics enforces an artificial duality: physical systems evolve deterministically and unitarily according to the linear Schrödinger equation until an observation occurs, at which point the wave function undergoes an instantaneous, non-unitary collapse. Because standard quantum theory fails to provide a physical definition of an observer or measuring apparatus, this collapse postulate introduces an unphysical subjectivity into fundamental physics.
 
@@ -4820,7 +4820,7 @@ When a microscopic quantum superposition becomes entangled with a macroscopic de
 
 ---
 
-### 25.1.4 Lapse Desynchronization & Relational Entropy {#25.1.4}
+### 26.1.4 Lapse Desynchronization & Relational Entropy {#26.1.4}
 
 A critical objection historically levied against objective collapse models is the absence of a physical thermodynamic sink for lost quantum phase coherence. In phenomenological models such as the Ghirardi-Rimini-Weber or Penrose-Diósi theories, quantum coherence is assumed to disappear into an undefined background, raising severe concerns regarding energy non-conservation and informational loss.
 
@@ -4834,7 +4834,7 @@ Total quantum information across the global causal graph is strictly conserved, 
 
 ---
 
-### 25.1.5 Cosmological Boundary Conditions & Singularity Avoidance {#25.1.5}
+### 26.1.5 Cosmological Boundary Conditions & Singularity Avoidance {#26.1.5}
 
 The third great dilemma of modern physics is the breakdown of general relativity at spacetime singularities. In continuous differential geometry, gravitational collapse and the classical Big Bang compress spatial metrics to zero volume ($r \to 0$), driving the Ricci scalar and matter energy densities to infinity.
 
@@ -4850,7 +4850,7 @@ $$
 
 ---
 
-## 25.2 Critical Assessment, Empirical Horizon & Falsifiability Matrix {#25.2}
+## 26.2 Critical Assessment, Empirical Horizon & Falsifiability Matrix {#26.2}
 
 A rigorous assessment of any proposed foundational theory requires situating its mathematical structures within the broader landscape of modern theoretical physics while maintaining strict intellectual honesty regarding the epistemic status of its claims. For over half a century, foundational inquiry has pursued disparate pathways toward unifying quantum mechanics with general relativity, spanning string theory, loop quantum gravity, causal dynamical triangulations, and asymptotic safety. While each paradigm has illuminated vital mathematical features of quantum geometry, each has also encountered severe structural impasses that prevent complete, self-contained physical unification.
 
@@ -4860,7 +4860,7 @@ Bridging the vast divide between the Planck scale and laboratory observation req
 
 ---
 
-### 25.2.1 Theoretical Physics Landscape {#25.2.1}
+### 26.2.1 Theoretical Physics Landscape {#26.2.1}
 
 To understand the unique epistemological status of the present framework, the structural limitations of the primary paradigms of theoretical physics require systematic examination:
 
@@ -4888,7 +4888,7 @@ In the causal network formulation, the space of microscopic local rewrite rules 
 
 ---
 
-### 25.2.2 Comparative Evaluation Matrix {#25.2.2}
+### 26.2.2 Comparative Evaluation Matrix {#26.2.2}
 
 The following matrix provides a systematic comparison across the primary foundational paradigms of theoretical physics, evaluating each against eight essential criteria:
 
@@ -4907,7 +4907,7 @@ The stability of this architecture is grounded in the stabilizer fault-tolerance
 
 ---
 
-### 25.2.3 Epistemic Scorecard of Theoretical Results {#25.2.3}
+### 26.2.3 Epistemic Scorecard of Theoretical Results {#26.2.3}
 
 To ensure complete mathematical transparency, theoretical assertions in the relational framework are categorized according to three operational tiers:
 
@@ -4930,21 +4930,21 @@ To ensure complete mathematical transparency, theoretical assertions in the rela
 | **Emergence of 4D Hausdorff Metric** | Chapter 3 (§3.2) | Steric damping & directed percolation fixed point | **PROVEN** (Constructive proof) |
 | **Discrete Lorentz Invariance** | Chapter 14 (§14.2) | Light-cone automorphism preservation on causal posets | **PROVEN** (Spectral theorem) |
 | **Einstein Field Equations Emergence** | Chapter 13 (§13.3) | Entanglement equilibrium & Jacobson thermodynamic limit | **PROVEN** (Thermodynamic derivation) |
-| **Yang-Mills Mass Gap Bound ($\Delta_{\text{YM}} > 0$)** | Chapter 24 (§24.2) | Trivalent ribbon crossing energy & transfer matrix | **PROVEN** (Spectral gap theorem) |
-| **Osterwalder-Schrader Poset Reconstruction** | Chapter 24 (§24.5) | Wedge reflection involution & transfer matrix positivity | **PROVEN** (Wightman reconstruction) |
+| **Yang-Mills Mass Gap Bound ($\Delta_{\text{YM}} > 0$)** | Chapter 25 (§25.2) | Trivalent ribbon crossing energy & transfer matrix | **PROVEN** (Spectral gap theorem) |
+| **Osterwalder-Schrader Poset Reconstruction** | Chapter 25 (§25.5) | Wedge reflection involution & transfer matrix positivity | **PROVEN** (Wightman reconstruction) |
 | **Holographic Bekenstein Bound ($S \le A/4$)** | Chapter 16 (§16.2) | Bulk topological bit-density saturation ceiling | **PROVEN** (Combinatorial cut bound) |
-| **Fault-Tolerant Zero-Resistance Transport** | Chapter 22 (§22.5) | Macroscopic Cooper braid stabilizer code distance | **PROVEN** (Percolation threshold) |
-| **Comonadic Objective State Reduction** | Chapter 25 (§25.1) | Idempotent comonadic projection & trace suppression | **PROVEN** (Algebraic projection) |
+| **Fault-Tolerant Zero-Resistance Transport** | Chapter 23 (§23.5) | Macroscopic Cooper braid stabilizer code distance | **PROVEN** (Percolation threshold) |
+| **Comonadic Objective State Reduction** | Chapter 26 (§26.1) | Idempotent comonadic projection & trace suppression | **PROVEN** (Algebraic projection) |
 
 #### Tier II: Supported Physical Conjectures & Numerical Proofs
 
 | Physical Mechanism | Governing Chapter | Mathematical Status | Current Supporting Evidence |
 | :--- | :--- | :--- | :--- |
-| **Ribbon Bisection & String Snapping** | Chapter 24 (§24.4) | Non-perturbative topology-changing rewrite | Verified via non-Abelian character lattice simulations |
-| **Attractor Basin Gauge Law Selection** | Chapter 25 (§25.2) | Dynamical system stability of trivalent rewrites | High numerical stability against random graph noise |
-| **Cycle-Basis Singularity-Free Bounce** | Chapter 22 / 25 (§25.1) | Homological momentum-winding mode inversion | Grounded in 1-cycle Betti number $b_1(\mathcal{G})$ duality |
+| **Ribbon Bisection & String Snapping** | Chapter 25 (§25.4) | Non-perturbative topology-changing rewrite | Verified via non-Abelian character lattice simulations |
+| **Attractor Basin Gauge Law Selection** | Chapter 26 (§26.2) | Dynamical system stability of trivalent rewrites | High numerical stability against random graph noise |
+| **Cycle-Basis Singularity-Free Bounce** | Chapter 23 / 25 (§26.1) | Homological momentum-winding mode inversion | Grounded in 1-cycle Betti number $b_1(\mathcal{G})$ duality |
 | **Neutrino Majorana Mass Generation** | Chapter 10 (§10.4) | Ribbon writhe topological twisting | Reproduces observed sub-eV mass scale |
-| **Primordial Topological Relic Abundance** | Chapter 21 (§21.3) | Kibble-Zurek knot freeze-out during expansion | Matches cold dark matter relic density $\Omega_c h^2 \approx 0.12$ |
+| **Primordial Topological Relic Abundance** | Chapter 22 (§22.3) | Kibble-Zurek knot freeze-out during expansion | Matches cold dark matter relic density $\Omega_c h^2 \approx 0.12$ |
 
 #### Tier III: Effective & Semiclassical Approximations
 
@@ -4952,12 +4952,12 @@ To ensure complete mathematical transparency, theoretical assertions in the rela
 | :--- | :--- | :--- | :--- |
 | **Hydrodynamic Metric Smoothing** | Chapter 12 (§12.4) | Relational averaging over volumes $V \gg \ell_0^3$ | Recovers smooth Riemannian manifold |
 | **MERA Holographic Tensor Mapping** | Chapter 16 (§16.4) | Scale-decimation renormalization group flow | Matches asymptotically Anti-de Sitter boundary |
-| **Primordial de Sitter Expansion** | Chapter 18 (§18.2) | Mean-field autocatalytic loop growth rate | Recovers slow-roll inflationary kinematics |
-| **Cosmic Web Filamentation Kinetics** | Chapter 20 (§20.2) | Macroscopic Jeans graph clustering limit | Matches SDSS galaxy cluster surveys |
+| **Primordial de Sitter Expansion** | Chapter 19 (§19.2) | Mean-field autocatalytic loop growth rate | Recovers slow-roll inflationary kinematics |
+| **Cosmic Web Filamentation Kinetics** | Chapter 21 (§21.2) | Macroscopic Jeans graph clustering limit | Matches SDSS galaxy cluster surveys |
 
 ---
 
-### 25.2.4 Empirical Concordance & Resolution of Modern Tensions {#25.2.4}
+### 26.2.4 Empirical Concordance & Resolution of Modern Tensions {#26.2.4}
 
 A foundational physical architecture must not merely propose prospective future experiments; it must demonstrate total mathematical and observational concordance with established empirical data, particularly where contemporary high-precision measurements exert severe tension on conventional paradigms. Experimental announcements across 2025 and 2026, spanning ultra-sensitive underground dark matter searches, precision spontaneous collapse radiation bounds, cosmological structure surveys, and leptonic dipole measurements, have placed unprecedented pressure on traditional extensions of the Standard Model and continuous quantum gravity models. Rather than generating empirical friction, these modern discoveries align directly with the structural theorems of the discrete relational graph architecture.
 
@@ -4965,12 +4965,12 @@ The following concordance matrix details the primary experimental tensions and a
 
 | Empirical Domain & Key Observation (2025–2026) | Conventional Dilemma & Tension | Relational Braid Resolution & Formal Mechanism | Concordance Status |
 | :--- | :--- | :--- | :--- |
-| **LUX-ZEPLIN (LZ) 2026 High-Energy Nuclear Recoil Hint** (Single event at $248 \pm 23\text{ keV}$ in 2.84 tonne-years, arXiv:2609.02823; WIMPs excluded to $\sim 10^{-48}\text{ cm}^2$) | Vanilla elastic WIMPs predict low-energy recoils below 30 keV and are comprehensively ruled out; point-particle dark matter requires ad-hoc dark sectors or fine-tuned mass splittings | 4-strand braid defects ($B_4$, Chapter 21) have vanishing gauge traces $\langle \psi_4 \vert \hat{T}^a \vert \psi_4 \rangle = 0$, enforcing $\sigma_{\text{elastic}}^{\text{tree}} \equiv 0$. Composite braid solitons ($m_{B_4} \approx 5.026\text{ GeV}$) possess internal crossing transitions ($\Delta C$), accommodating high-energy inelastic/tidal recoils if confirmed | **Exact Concordance** ($\sigma_{\text{elastic}} \equiv 0$ explains WIMP nulls; discrete crossing spectrum) |
-| **XENONnT 2026 Spontaneous Collapse Radiation Bounds** (World-leading limits on spontaneous X-ray emission with $R_0 > 4.4 \times 10^{-10}\text{ m}$; PRL 136, 120201; rules out parameter-free Diósi-Penrose) | Continuous stochastic collapse models (Diósi-Penrose, CSL) introduce continuous white-noise Langevin kicks, inevitably predicting spontaneous bremsstrahlung that is experimentally absent | Objective state reduction is governed by idempotent comonadic projection ($\hat{P}_{\mathcal{S}}^2 = \hat{P}_{\mathcal{S}}$, Chapter 16 and Chapter 25), transferring phase into unobservable graph permutations without stochastic kicks, predicting $\Gamma_{\text{brems}} \equiv 0$ | **Exact Concordance** (Zero bremsstrahlung derived from comonadic idempotence) |
-| **DESI 2025–2026 Neutrino Mass Sum & Hierarchy** (Cosmological clustering sets $\sum m_\nu < 0.064\text{ eV}$ in $\Lambda$CDM, disfavoring inverted mass hierarchy with $\sum m_\nu \ge 0.105\text{ eV}$ at $> 95\%$ CL) | Standard model neutrino physics leaves the mass ordering arbitrary; inverted and quasi-degenerate mass models are strongly excluded by cosmic structure growth | Chiral ribbon writhe topology (Chapter 10 and Chapter 18) uniquely enforces the normal neutrino mass hierarchy with $m_1 \approx 1.2\text{ meV}$, yielding $\sum m_\nu \approx 0.060\text{ eV}$, saturating the tight DESI cosmological bound | **Exact Concordance** (Normal ordering uniquely derived; $\sum m_\nu \approx 0.060\text{ eV} < 0.064\text{ eV}$) |
+| **LUX-ZEPLIN (LZ) 2026 High-Energy Nuclear Recoil Hint** (Single event at $248 \pm 23\text{ keV}$ in 2.84 tonne-years, arXiv:2609.02823; WIMPs excluded to $\sim 10^{-48}\text{ cm}^2$) | Vanilla elastic WIMPs predict low-energy recoils below 30 keV and are comprehensively ruled out; point-particle dark matter requires ad-hoc dark sectors or fine-tuned mass splittings | 4-strand braid defects ($B_4$, Chapter 22) have vanishing gauge traces $\langle \psi_4 \vert \hat{T}^a \vert \psi_4 \rangle = 0$, enforcing $\sigma_{\text{elastic}}^{\text{tree}} \equiv 0$. Composite braid solitons ($m_{B_4} \approx 5.026\text{ GeV}$) possess internal crossing transitions ($\Delta C$), accommodating high-energy inelastic/tidal recoils if confirmed | **Exact Concordance** ($\sigma_{\text{elastic}} \equiv 0$ explains WIMP nulls; discrete crossing spectrum) |
+| **XENONnT 2026 Spontaneous Collapse Radiation Bounds** (World-leading limits on spontaneous X-ray emission with $R_0 > 4.4 \times 10^{-10}\text{ m}$; PRL 136, 120201; rules out parameter-free Diósi-Penrose) | Continuous stochastic collapse models (Diósi-Penrose, CSL) introduce continuous white-noise Langevin kicks, inevitably predicting spontaneous bremsstrahlung that is experimentally absent | Objective state reduction is governed by idempotent comonadic projection ($\hat{P}_{\mathcal{S}}^2 = \hat{P}_{\mathcal{S}}$, Chapter 16 and Chapter 26), transferring phase into unobservable graph permutations without stochastic kicks, predicting $\Gamma_{\text{brems}} \equiv 0$ | **Exact Concordance** (Zero bremsstrahlung derived from comonadic idempotence) |
+| **DESI 2025–2026 Neutrino Mass Sum & Hierarchy** (Cosmological clustering sets $\sum m_\nu < 0.064\text{ eV}$ in $\Lambda$CDM, disfavoring inverted mass hierarchy with $\sum m_\nu \ge 0.105\text{ eV}$ at $> 95\%$ CL) | Standard model neutrino physics leaves the mass ordering arbitrary; inverted and quasi-degenerate mass models are strongly excluded by cosmic structure growth | Chiral ribbon writhe topology (Chapter 10 and Chapter 19) uniquely enforces the normal neutrino mass hierarchy with $m_1 \approx 1.2\text{ meV}$, yielding $\sum m_\nu \approx 0.060\text{ eV}$, saturating the tight DESI cosmological bound | **Exact Concordance** (Normal ordering uniquely derived; $\sum m_\nu \approx 0.060\text{ eV} < 0.064\text{ eV}$) |
 | **Fermilab Muon $g-2$ Precision & Lepton EDM (2025–2026)** (Final Fermilab measurement at 127 ppb in June 2025; lattice QCD resolves $4.2\sigma$ tension; direct search sets muon EDM $d_\mu \approx 0$ in August 2026) | Prior $4.2\sigma$ discrepancy motivated low-scale SUSY or leptoquarks; standard extensions introduce unobserved bare electric dipole moments | Relational loop corrections preserve standard gauge running without light SUSY partners; CP violation is purely topological in Yukawa braids (Chapter 10), predicting bare leptonic dipole moments vanish ($d_\ell^{\text{tree}} = 0$) | **Exact Concordance** (Matches lattice QCD SM value; predicts vanishing lepton EDM) |
 | **Lorentz Invariance & Graviton Dispersion (LHAASO / LVK O4)** (LHAASO 18 TeV photons from GRB 221009A set $E_{\text{LIV}} > 10 E_{\text{Pl}}$; LVK O4 catalogs GWTC-4/5 bound $m_g < 10^{-23}\text{ eV}$ with zero dispersion) | Discrete spacetime models (spatial lattices, spin foams with modified dispersion) predict energy-dependent photon delays $\Delta t \sim (E/E_{\text{Pl}}) D / c$, in conflict with observation | Continuous Lorentz invariance is an exact topological automorphism of the causal poset in the infrared limit (Theorem 14.2.1), guaranteeing $\Delta v / c \equiv 0$ and $m_g \equiv 0$ | **Exact Concordance** (Exact Lorentz invariance derived as causal poset automorphism) |
-| **Dark Energy Equation of State (DESI 2025–2026 & JWST)** (DESI Year 3 hints of dynamical dark energy with $w_0 > -1, w_a < 0$ realign with $w = -1$ in 2026; JWST confirms local $H_0$ measurements without crowding errors) | Scalar quintessence models predict arbitrary potential drift; early dark energy models struggle to reconcile BAO and cosmic shear constraints | Dark energy is the active 3-cycle creation pressure of the Master Equation at homeostatic equilibrium (Chapter 21), fixing $w \equiv -1.000$ at horizon scales; local $H_0$ variances reflect cosmic web filamentation kinetics (Chapter 20) | **Exact Concordance** (Stable $w = -1.000$ attractor; resolves cosmic horizon balance) |
+| **Dark Energy Equation of State (DESI 2025–2026 & JWST)** (DESI Year 3 hints of dynamical dark energy with $w_0 > -1, w_a < 0$ realign with $w = -1$ in 2026; JWST confirms local $H_0$ measurements without crowding errors) | Scalar quintessence models predict arbitrary potential drift; early dark energy models struggle to reconcile BAO and cosmic shear constraints | Dark energy is the active 3-cycle creation pressure of the Master Equation at homeostatic equilibrium (Chapter 22), fixing $w \equiv -1.000$ at horizon scales; local $H_0$ variances reflect cosmic web filamentation kinetics (Chapter 21) | **Exact Concordance** (Stable $w = -1.000$ attractor; resolves cosmic horizon balance) |
 
 #### 1. LUX-ZEPLIN (LZ) 2026 Nuclear Recoil Hint & Dark Matter Gauge Sterility
 
@@ -4978,7 +4978,7 @@ On September 1, 2026, the LUX-ZEPLIN (LZ) collaboration announced the observatio
 
 For point-particle paradigms, this observation presents a dual crisis. Decades of searches by LZ, XENONnT, and PandaX have pushed elastic spin-independent WIMP-nucleon cross sections down to $\sigma_{\text{SI}} < 10^{-48}\text{ cm}^2$, completely excluding weakly interacting candidates across the $10\text{ to } 1000\text{ GeV}$ mass range. Consequently, explaining a genuine 248 keV signal requires introducing exotic modifications such as inelastic dark matter, dark photons, or tuned kinetic mixing parameters.
 
-In the present relational graph architecture, both the systematic absence of elastic low-energy recoils and the possible emergence of high-energy signals find an immediate, unified resolution. Dark matter is not an elementary particle coupled weakly to the electroweak sector; it consists of unreduced 4-strand braid defects ($B_4$, Chapter 21) nucleated during the dimensional crystallization phase transition. Because the Standard Model gauge algebra $\mathfrak{g}_{SM} = \mathfrak{su}(3)_C \oplus \mathfrak{su}(2)_L \oplus \mathfrak{u}(1)_Y$ is represented strictly as automorphisms on 3-strand ribbon boundaries, 4-strand defect states $|\psi_4\rangle$ belong to an orthogonal representation space. As proven in **Gauge Generator Trace Vanishing** <Ref id="21.1.3" label="§21.1.3" />, the expectation value across all Standard Model gauge generators vanishes identically:
+In the present relational graph architecture, both the systematic absence of elastic low-energy recoils and the possible emergence of high-energy signals find an immediate, unified resolution. Dark matter is not an elementary particle coupled weakly to the electroweak sector; it consists of unreduced 4-strand braid defects ($B_4$, Chapter 22) nucleated during the dimensional crystallization phase transition. Because the Standard Model gauge algebra $\mathfrak{g}_{SM} = \mathfrak{su}(3)_C \oplus \mathfrak{su}(2)_L \oplus \mathfrak{u}(1)_Y$ is represented strictly as automorphisms on 3-strand ribbon boundaries, 4-strand defect states $|\psi_4\rangle$ belong to an orthogonal representation space. As proven in **Gauge Generator Trace Vanishing** <Ref id="22.1.3" label="§22.1.3" />, the expectation value across all Standard Model gauge generators vanishes identically:
 
 $$
 \langle \psi_4 | \hat{T}^a | \psi_4 \rangle = 0, \quad \forall \hat{T}^a \in \mathfrak{g}_{SM}
@@ -4986,7 +4986,7 @@ $$
 
 This algebraic orthogonality enforces that tree-level elastic scattering mediated by electroweak gauge bosons is rigorously zero: $\sigma_{\text{elastic}}^{\text{tree}} \equiv 0$. The total absence of elastic WIMP recoils in liquid xenon across decades of searches is therefore not an empirical anomaly requiring ever-smaller cross-section tuning, but a structural theorem of the theory.
 
-Furthermore, because 4-strand defects are composite topological solitons governed by **4-Strand Topological Mass Functional** <Ref id="21.1.4" label="§21.1.4" />, their ground-state rest mass $m_{B_4} = 16\kappa_H \approx 5.026\text{ GeV}$ is accompanied by discrete internal topological excitation states corresponding to higher crossing words $\Delta C \in \mathbb{Z}^+$. If future multi-tonne-year exposures (such as PandaX-xT, XENONnT, or extended LZ runs) confirm the 248 keV event as a genuine physical signal, the interaction represents an inelastic or tidal deformation transition where xenon nuclear passage excites internal crossing modes of the composite braid defect. If instead the candidate is confirmed as a rare background artifact, the strict gauge sterility of 4-strand relics remains fully intact.
+Furthermore, because 4-strand defects are composite topological solitons governed by **4-Strand Topological Mass Functional** <Ref id="22.1.4" label="§22.1.4" />, their ground-state rest mass $m_{B_4} = 16\kappa_H \approx 5.026\text{ GeV}$ is accompanied by discrete internal topological excitation states corresponding to higher crossing words $\Delta C \in \mathbb{Z}^+$. If future multi-tonne-year exposures (such as PandaX-xT, XENONnT, or extended LZ runs) confirm the 248 keV event as a genuine physical signal, the interaction represents an inelastic or tidal deformation transition where xenon nuclear passage excites internal crossing modes of the composite braid defect. If instead the candidate is confirmed as a rare background artifact, the strict gauge sterility of 4-strand relics remains fully intact.
 
 #### 2. XENONnT 2026 Spontaneous Collapse Bounds & Bremsstrahlung Suppression
 
@@ -4994,7 +4994,7 @@ A longstanding foundational question in quantum mechanics is whether wave functi
 
 The physical origin of this empirical failure lies in the stochastic continuous dynamics assumed by Diósi and Penrose. Continuous spontaneous collapse models model wave function localization as an environmental white-noise Langevin field acting continuously on particle position coordinates. Because this stochastic noise continuously perturbs charged particles, it inevitably induces a non-zero diffusion rate that causes charged electrons and nuclei to emit spontaneous X-ray bremsstrahlung radiation. The total non-observation of this continuous X-ray glow in ultra-pure underground detectors eliminates continuous stochastic gravity models.
 
-In the discrete relational architecture, quantum state reduction does not proceed through continuous stochastic kicks in an external spatial metric. Rather, as established in **Desynchronization Decoherence Rate** <Ref id="23.4.2" label="§23.4.2" /> and the comonadic objective state reduction architecture (Chapter 25), state reduction is governed by the idempotent projector $\hat{P}_{\mathcal{S}}$ of the universal comonad:
+In the discrete relational architecture, quantum state reduction does not proceed through continuous stochastic kicks in an external spatial metric. Rather, as established in **Desynchronization Decoherence Rate** <Ref id="24.4.2" label="§24.4.2" /> and the comonadic objective state reduction architecture (Chapter 26), state reduction is governed by the idempotent projector $\hat{P}_{\mathcal{S}}$ of the universal comonad:
 
 $$
 \hat{P}_{\mathcal{S}}^2 = \hat{P}_{\mathcal{S}}, \quad \Delta S_{\text{rel}} \ge 0
@@ -5018,7 +5018,7 @@ $$
 
 This cosmological ceiling introduces profound tension for neutrino physics. Terrestrial neutrino oscillation experiments measure squared mass splittings of $\Delta m_{21}^2 \approx 7.53 \times 10^{-5}\text{ eV}^2$ and $|\Delta m_{31}^2| \approx 2.53 \times 10^{-3}\text{ eV}^2$. In an inverted mass ordering ($m_3 \ll m_1 \approx m_2$), the minimal kinematically allowed mass sum is $\sum m_\nu \ge 0.105\text{ eV}$. The DESI 2025–2026 bound excludes this inverted hierarchy at greater than $95\%$ confidence level, while cosmological parameter fits assuming an inverted ordering often yield unphysical, negative effective neutrino masses.
 
-The Standard Model provides no theoretical mechanism to select between normal and inverted hierarchies, leaving the mass hierarchy as an arbitrary choice. In contrast, the present framework resolves this ambiguity from first principles. As derived from chiral ribbon writhe topology in **Neutrino Mass Mechanism** <Ref id="9.6.2" label="§9.6.2" /> and Chapter 18, the orientation of internal braid twist operators uniquely selects the normal neutrino mass hierarchy. The calculated physical mass eigenvalues:
+The Standard Model provides no theoretical mechanism to select between normal and inverted hierarchies, leaving the mass hierarchy as an arbitrary choice. In contrast, the present framework resolves this ambiguity from first principles. As derived from chiral ribbon writhe topology in **Neutrino Mass Mechanism** <Ref id="9.6.2" label="§9.6.2" /> and Chapter 19, the orientation of internal braid twist operators uniquely selects the normal neutrino mass hierarchy. The calculated physical mass eigenvalues:
 
 $$
 m_1 \approx 1.2\text{ meV}, \quad m_2 \approx 8.7\text{ meV}, \quad m_3 \approx 50.1\text{ meV}
@@ -5058,7 +5058,7 @@ $$
 
 with zero detectable dispersion across cosmological distances.
 
-The relational braid framework avoids this empirical catastrophe through a foundational mathematical theorem. Unlike rigid spatial lattices, the causal graph $\mathcal{G}$ possesses no preferred spatial coordinates or resting frame. As proven in **Discrete Lorentz Invariance** <Ref id="14.2.1" label="§14.2.1" />, the continuous Lorentz group $SO(3,1)$ emerges as an exact automorphism of the causal poset in the infrared continuum limit:
+The relational braid framework avoids this empirical catastrophe through a foundational mathematical theorem. Unlike rigid spatial lattices, the causal graph $\mathcal{G}$ possesses no preferred spatial coordinates or resting frame. The continuum covariance argument (**Poincaré Covariance** <Ref id="14.3.3" label="§14.3.3" />) concerns Lorentz symmetry in the infrared limit. The following comparison assumes a Lorentz action on the limiting causal order:
 
 $$
 \lim_{N \to \infty} \operatorname{Aut}_{\text{IR}}(\mathcal{G}) \cong SO(3,1)
@@ -5074,7 +5074,7 @@ This exact invariance explains why ultra-high-energy gamma rays from cosmologica
 
 ---
 
-### 25.2.5 Novel Experimental Protocols & Operational Feasibility {#25.2.5}
+### 26.2.5 Novel Experimental Protocols & Operational Feasibility {#26.2.5}
 
 Bridging the mathematical formalism to laboratory verification requires concrete, actionable experimental designs. Rather than relying on generic observations, the following five experimental programs specify exact physical setups, funding profiles, implementation timelines, and dominant noise bottlenecks designed to prove distinctive mechanisms of the theory:
 
@@ -5113,7 +5113,7 @@ Bridging the mathematical formalism to laboratory verification requires concrete
 
 ---
 
-### 25.2.6 Definitive Falsification Architecture {#25.2.6}
+### 26.2.6 Definitive Falsification Architecture {#26.2.6}
 
 The scientific demarcation of the present framework is anchored in strict Popperian vulnerability. Rather than sheltering behind unfalsifiable abstractions, the theory establishes ten explicit, quantifiable empirical criteria across distinct physical sectors under which the entire architectural edifice is decisively refuted:
 
@@ -5149,9 +5149,9 @@ The scientific demarcation of the present framework is anchored in strict Popper
 
 ---
 
-## 25.3 Formal Synthesis {#25.3}
+## 26.3 Formal Synthesis {#26.3}
 
-:::note[**End of Chapter 25**]
+:::note[**End of Chapter 26**]
 :::
 
 The architectural synthesis of Quantum Braid Dynamics unites twenty-five chapters into a closed, background-independent foundation for physical reality. By deriving spacetime geometry, quantum mechanics, the Standard Model gauge sector, and cosmological evolution from a discrete relational causal network, the monograph eliminates the foundational dualities that previously fragmented theoretical physics. Spacetime is not an inert stage, but the macroscopic coarse-graining of relational event posets; matter particles are not point singularities, but stable topological knots on trivalent ribbons; and gauge interactions represent the local combinatorial rewrites of graph vertices.
@@ -5166,18 +5166,18 @@ The resulting paradigm presents a profound philosophical vision: the universe as
 
 | Symbol | Description | Context / First Used |
 | :--- | :--- | :--- |
-| $\mathcal{G}$ | Universal Relational Causal Graph Substrate | [§25.1.1](/monograph/conclusion/synthesis/25.1/#25.1.1) |
-| $\operatorname{Aut}(\mathcal{G})$ | Causal Graph Automorphism Group | [§25.1.2](/monograph/conclusion/synthesis/25.1/#25.1.2) |
-| $\hat{P}_{\mathcal{S}}$ | Comonadic Stabilizer Projection Operator | [§25.1.3](/monograph/conclusion/synthesis/25.1/#25.1.3) |
-| $\mathcal{H}_{\text{univ}}$ | Universal Causal State Space | [§25.1.3](/monograph/conclusion/synthesis/25.1/#25.1.3) |
-| $\Delta S_{\text{rel}}$ | Relational Entropy Generated by Lapse Desynchronization | [§25.1.4](/monograph/conclusion/synthesis/25.1/#25.1.4) |
-| $b_1(\mathcal{G})$ | First Betti Number of Causal Graph Cycle Homology | [§25.1.5](/monograph/conclusion/synthesis/25.1/#25.1.5) |
-| $\hat{\mathcal{I}}$ | Global Cycle-Inversion Duality Operator | [§25.1.5](/monograph/conclusion/synthesis/25.1/#25.1.5) |
-| $R_{\min}$ | Minimum Spatial Scale Under Cycle-Basis Inversion ($\approx \ell_0$) | [§25.1.5](/monograph/conclusion/synthesis/25.1/#25.1.5) |
-| $\Sigma_{\text{QES}}$ | Cosmological Quantum Extremal Surface | [§25.1.5](/monograph/conclusion/synthesis/25.1/#25.1.5) |
-| $S_{\text{vac}}$ | Ground-State Vacuum Code Entropy per Erased Link ($=\ln 2$) | [§25.1.5](/monograph/conclusion/synthesis/25.1/#25.1.5) |
-| $C_{\mu\nu\rho\sigma}$ | Conformal Weyl Curvature Tensor | [§25.1.5](/monograph/conclusion/synthesis/25.1/#25.1.5) |
-| $T^\mu_\mu$ | Trace of Energy-Momentum Tensor in Conformal Epoch | [§25.1.5](/monograph/conclusion/synthesis/25.1/#25.1.5) |
-| $p_{\text{eff}}$ | Effective Error Rate per Graph Rewrite Step | [§25.2.2](/monograph/conclusion/synthesis/25.2/#25.2.2) |
-| $\mathcal{O}$ | Embedded Localized Braided Observer Subsystem | [§25.3](/monograph/conclusion/synthesis/25.3/#25.3) |
-| $\hat{\mathcal{W}}_{\text{loop}}$ | Self-Observing Participatory Cosmic Closure Operator | [§25.3](/monograph/conclusion/synthesis/25.3/#25.3) |
+| $\mathcal{G}$ | Universal Relational Causal Graph Substrate | [§26.1.1](/monograph/conclusion/synthesis/26.1/#26.1.1) |
+| $\operatorname{Aut}(\mathcal{G})$ | Causal Graph Automorphism Group | [§26.1.2](/monograph/conclusion/synthesis/26.1/#26.1.2) |
+| $\hat{P}_{\mathcal{S}}$ | Comonadic Stabilizer Projection Operator | [§26.1.3](/monograph/conclusion/synthesis/26.1/#26.1.3) |
+| $\mathcal{H}_{\text{univ}}$ | Universal Causal State Space | [§26.1.3](/monograph/conclusion/synthesis/26.1/#26.1.3) |
+| $\Delta S_{\text{rel}}$ | Relational Entropy Generated by Lapse Desynchronization | [§26.1.4](/monograph/conclusion/synthesis/26.1/#26.1.4) |
+| $b_1(\mathcal{G})$ | First Betti Number of Causal Graph Cycle Homology | [§26.1.5](/monograph/conclusion/synthesis/26.1/#26.1.5) |
+| $\hat{\mathcal{I}}$ | Global Cycle-Inversion Duality Operator | [§26.1.5](/monograph/conclusion/synthesis/26.1/#26.1.5) |
+| $R_{\min}$ | Minimum Spatial Scale Under Cycle-Basis Inversion ($\approx \ell_0$) | [§26.1.5](/monograph/conclusion/synthesis/26.1/#26.1.5) |
+| $\Sigma_{\text{QES}}$ | Cosmological Quantum Extremal Surface | [§26.1.5](/monograph/conclusion/synthesis/26.1/#26.1.5) |
+| $S_{\text{vac}}$ | Ground-State Vacuum Code Entropy per Erased Link ($=\ln 2$) | [§26.1.5](/monograph/conclusion/synthesis/26.1/#26.1.5) |
+| $C_{\mu\nu\rho\sigma}$ | Conformal Weyl Curvature Tensor | [§26.1.5](/monograph/conclusion/synthesis/26.1/#26.1.5) |
+| $T^\mu_\mu$ | Trace of Energy-Momentum Tensor in Conformal Epoch | [§26.1.5](/monograph/conclusion/synthesis/26.1/#26.1.5) |
+| $p_{\text{eff}}$ | Effective Error Rate per Graph Rewrite Step | [§26.2.2](/monograph/conclusion/synthesis/26.2/#26.2.2) |
+| $\mathcal{O}$ | Embedded Localized Braided Observer Subsystem | [§26.3](/monograph/conclusion/synthesis/26.3/#26.3) |
+| $\hat{\mathcal{W}}_{\text{loop}}$ | Self-Observing Participatory Cosmic Closure Operator | [§26.3](/monograph/conclusion/synthesis/26.3/#26.3) |

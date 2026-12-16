@@ -1,0 +1,10 @@
+lake --no-cache env lean ../../research/holographic-dynamics/04-evidence/stage-1/17.8/Audit.lean
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+QBDMathlib.Ch17.Decoded.Restriction {H K L : Type} [Fintype H] [Fintype K] [Fintype L] [DecidableEq K] [DecidableEq L]
+  {A : Type} [CStarAlgebra A] (D : Op H →ₗ[ℂ] Op K) (V : Matrix H L ℂ) (out : A →⋆ₐ[ℂ] Op K) (rep : A →⋆ₐ[ℂ] Op L)
+  (pull : A →ₗ[ℂ] Op H) : Prop
+'QBDMathlib.Ch17.Decoded.Restriction' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Decoded.compression {H K L : Type} [Fintype H] [Fintype K] [Fintype L] [DecidableEq K] [DecidableEq L]
+  {A : Type} [CStarAlgebra A] {D : Op H →ₗ[ℂ] Op K} {V : Matrix H L ℂ} {out : A →⋆ₐ[ℂ] Op K} {rep : A →⋆ₐ[ℂ] Op L}
+  {pull : A →ₗ[ℂ] Op H} (r : Restriction D V out rep pull) (a : A) : V.conjTranspose * pull a * V = rep a
+'QBDMathlib.Ch17.Decoded.compression' depends on axioms: [propext, Classical.choice, Quot.sound]

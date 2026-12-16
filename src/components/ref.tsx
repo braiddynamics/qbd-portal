@@ -56,6 +56,9 @@ const getChapterUrl = (file: string | undefined, anchor: string) => {
     .split('/')
     .map(part => part.replace(/^\d+-/, ''))
     .join('/');
+  if (cleanPath === 'stage/holography/16.6') {
+    return `/monograph/stage/holography/16.6-sourced#${anchor}`;
+  }
   return `/monograph/${cleanPath}#${anchor}`;
 };
 

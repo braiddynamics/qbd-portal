@@ -1,0 +1,7 @@
+@hermitian_determination : ∀ {D : Type u_1} [inst : Fintype D] [inst_1 : DecidableEq D] {A B : Operator D},
+  Matrix.IsHermitian A →
+    Matrix.IsHermitian B →
+      (∀ (x : EuclideanSpace ℂ D),
+          ‖x‖ = 1 → (inner ℂ ((Matrix.toEuclideanLin A) x) x).re = (inner ℂ ((Matrix.toEuclideanLin B) x) x).re) →
+        A = B
+'QBDMathlib.Ch17.hermitian_determination' depends on axioms: [propext, Classical.choice, Quot.sound]

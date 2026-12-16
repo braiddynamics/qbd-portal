@@ -8,18 +8,18 @@ Chapter 16: Isomorphism Principle (Holography) establishes the formal equivalenc
 
 # Chapter 16: Isomorphism Principle (Holography)
 
-We confront a striking structural paradox: if the causal graph is built node by node across three-dimensional space, how can its physical information content obey the Holographic Principle and live on a two-dimensional boundary area? Everyday intuition insists that doubling the volume of a room doubles the number of independent states it can hold, yet black hole thermodynamics and holographic gravity tell us something far stranger: the true informational capacity scales with the surface enclosing the room, not the volume inside. We need to uncover the discrete network mechanics that project bulk geometry onto an asymptotic boundary and reveal when interior observables can be recovered from boundary data alone.
+How can degrees of freedom arranged across a three-dimensional bulk be organized, bounded and recovered from a two-dimensional boundary? Three distinct regimes answer different parts of that question, and keeping their assumptions separate is essential. Finite tensor networks and horizon plaquettes establish capacity bounds and calibrated area comparisons; continuum AdS perturbations test whether boundary entanglement thermodynamics matches linearized gravity; and finite recorded-sector codes determine what a retained region actually counts in its entropy and recovers through a fixed decoder.
 
-Continuum formulations of holographic duality, such as AdS/CFT in string theory, give us a remarkably sharp dictionary between bulk gravity and boundary quantum fields, yet they leave the microscopic architecture hidden. Treating the correspondence as a black-box identity does not explain how bulk radial depth emerges from scale-by-scale entanglement, why a graph cut's capacity differs from an actual reduced-state entropy, or why local density saturation alone is not enough to enforce an area-law ceiling. Without explicit isometric maps, error-correcting decoders, and calibrated boundary degrees of freedom, holography remains a list of miraculous coincidences rather than a transparent computational mechanism.
+Treating all three regimes as one undifferentiated dictionary blurs what a fixed network actually proves. Counting virtual bonds across a cut caps Schmidt rank, yet a cut's capacity does not determine actual reduced-state entropy without knowing the state's Schmidt spectrum, and a finite network alone supplies no continuum metric or geodesic length comparison. Conversely, continuum first-law equivalences rely on smooth asymptotic data, fixed boundary sources, matched renormalization schemes and ball coverage across frames. Applying those results to a discrete family requires a separate convergence argument.
 
-We open that black box step by step. First, we construct a coarse-to-fine **Causal Tensor Network** modeled on MERA, proving how isometric cut factorizations and planar-dual path calibrations reproduce the **Ryu-Takayanagi correspondence** between boundary entanglement and bulk extremal length. Next, we analyze vacuum saturation, moving-shell entropy balance, and calibrated binary horizon plaquettes to establish the exact $A/(4\ell_P^2)$ **Horizon Entropy Bound**. We then separate free-scalar reconstruction in the causal wedge from exact operator pushing and erasure recovery in the entanglement wedge, before closing the loop: demonstrating that the **First Law of Holographic Entanglement** across all boundary balls is mathematically equivalent to the linearized bulk Einstein equations.
+We begin by asking when a capacity bound becomes an equality. First, we build a coarse-to-fine causal tensor network, establish finite cut bounds and calibrated horizon ceilings, and contrast causal-wedge mode reconstruction with Bell-code erasure recovery. Next, we prove both the vacuum and sourced continuum holographic first laws equivalent to linearized bulk Einstein equations under explicit asymptotic and coverage hypotheses. Finally, we return to finite codes with orthogonal sector records on both sides of a cut, decomposing regional entropy into label, logical and ancillary pieces and constructing complementary decoders whose accessible algebras form mutual commutants.
 
 :::tip[Preconditions and Goals]
-* Derive the Ryu-Takayanagi area law from isometric cut factorizations and calibrated planar-dual paths.
-* Establish the Bekenstein-Hawking horizon bound from vacuum saturation, shell balance, and binary plaquettes.
-* Characterize exact causal-wedge free-scalar reconstruction and noise stability via AdS-Rindler mode sampling.
-* Prove entanglement-wedge operator pushing and exact quantum error-correction recovery after boundary erasure.
-* Prove the equivalence between the all-ball entanglement first law and the linearized bulk Einstein equations.
+* Derive finite cut bounds and calibrated area comparisons from layered tensor networks and horizon plaquettes.
+* Separate causal-wedge free-scalar reconstruction from Bell-code erasure recovery in the entanglement wedge.
+* Prove the vacuum and sourced holographic first laws equivalent to linearized bulk Einstein equations.
+* Resolve recorded-sector regional entropy into label uncertainty, logical mixing and ancillary offsets.
+* Construct complementary sector decoders whose recovered logical algebras form mutual commutants.
 :::
 
 ---
@@ -626,7 +626,7 @@ The Lean 4 kernel with Mathlib certifies the sharp $\ln r$ entropy ceiling, the 
 
 Bulk spatial surfaces can act as information bottlenecks because fixing every bond index on a cut fixes a list of product contractions between the two sides. The product of the bond dimensions bounds the number of terms available in that list. A boundary subsystem can only have support in the span of the corresponding left contractions, even if many of those vectors are linearly dependent.
 
-A restricted support sets the largest possible entropy when its spectrum is flat. A reduced state can occupy the same Schmidt support with one very small eigenvalue, retaining the rank while carrying substantially less entropy. Logical entanglement across the cut supplies additional Schmidt labels independently of the virtual bonds. This explains why a capacity estimate for a tensor graph requires different assumptions from an exact entropy identity for a specified cut state.
+A restricted support sets the largest possible entropy when its spectrum is flat: for any normalized complex pure state across a bipartition, flattening rank $r$ bounds the von Neumann entropy by $\ln r$, with equality if and only if all $r$ nonzero Schmidt probabilities are equal. The cut bond product bounds $r$ from above only when the stated factorization includes every degree of freedom crossing the cut. Identical ranks can carry markedly different entropies: at rank two, the flat spectrum $(1/2,1/2)$ attains $\ln 2$, whereas $(3/4,1/4)$ retains rank two while carrying strictly smaller entropy. In the same spirit, [Arithmetic Tensor Geometry](https://raw.githubusercontent.com/openai/math/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf) (pp. 3 and 7) separates equal flattening ranks from finer multipartite algebraic restriction and spectral-cost invariants, written there in base-$2$ logarithms ($\log_2$); equal cut ranks do not determine those multipartite costs, and that algebraic comparison supplies neither a physical metric, nor a magic diagnostic, nor a QBD entropy theorem. Logical entanglement across the cut also contributes independent Schmidt labels beyond the virtual bonds, which is why elevating a cut capacity ceiling to an exact entropy identity requires the explicit maximally entangled Bell ancilla assumed next (**Code-Model Entropy Identity** <Ref id="16.1.5" label="§16.1.5" />).
 
 ---
 
@@ -935,9 +935,9 @@ The Lean 4 kernel with Mathlib proves that factored isometric encodings preserve
 :::info[**Additivity of Boundary Entropy from Logical and Ancillary Spectra**]
 :::
 
-Layer-by-layer isometric contractions preserve the singular value spectrum of the state supplied to the two cut maps. A maximally entangled ancillary pair contributes a flat part of that spectrum. Each logical eigenvalue is then split into as many equal pieces as there are cut labels. The entropy of the reduced boundary state consequently contains both the logarithm of the ancillary dimension and the entropy of the logical marginal.
+Layer-by-layer isometric contractions preserve the singular value spectrum of the state supplied to the two cut maps, so the bounded and evaluated quantity is the reduced entropy $S(\rho_A)$ of the retained boundary region $A$. A maximally entangled ancillary pair of rank $D$ contributes a flat factor of that spectrum, splitting each logical eigenvalue into $D$ equal pieces. The total boundary entropy $S(\rho_A) = S(\rho_L) + \ln D$ therefore combines the logical marginal entropy $S(\rho_L)$ with the exact ancillary contribution $\ln D$, rather than bounding either piece in isolation.
 
-A pure logical marginal leaves only the ancillary contribution, which admits an areal interpretation when the bond weight has the stated geometric calibration. Entanglement in the logical input survives the same isometric contraction and contributes a separate term. A weighted cut gives a bound on the support without prescribing its spectrum. In the factored model the ancillary and logical states fix the spectrum of the retained marginal and therefore determine its entropy.
+A pure logical marginal ($S(\rho_L) = 0$) leaves only the ancillary contribution $\ln D$, which admits an areal interpretation when the bond weight has the stated geometric calibration. Entanglement in the logical input survives the same isometric contraction and adds $S(\rho_L)$ on the same minimal cut. A weighted cut bounds the Schmidt support without prescribing its spectrum, whereas the factored Bell model fixes the ancillary spectrum completely; relaxing that flatness to a nonflat fixed ancillary state across orthogonal cut sectors leads directly to the recorded-sector decomposition (**Recorded-Sector Entropy** <Ref id="16.7.2" label="§16.7.2" />).
 
 ---
 
@@ -1626,7 +1626,13 @@ $$
 
 **IV. Entropy-Length Limit**
 
-Along the stipulated sequence $\varepsilon_j\to0$, the entropy and the calibrated extremal length in entropy units differ by a quantity tending to zero.
+Writing $d_j = d_{\mathrm{AdS}}(A_j)$ for the possibly moving continuum target along the sequence, the stipulated calibration $\varepsilon_j \to 0$ implies vanishing value error $|S(A_j) - d_j/(4G_N)| \le \varepsilon_j/(4G_N) \to 0$.
+
+**V. Lattice Scope and Derivative Limitation**
+
+At fixed $G_N > 0$ and $\chi \ge 2$, the bound $|4G_N q_j \ln\chi - d_j| \le \varepsilon_j$ implies $\operatorname{dist}(d_j, 4G_N\ln\chi \cdot \mathbb{N}) \le \varepsilon_j$. Because $4G_N\ln\chi \cdot \mathbb{N}$ is closed and discrete, any convergent finite target $d_j \to d$ must lie on that length lattice, and the integer cut counts $q_j$ eventually stabilize; the case $\chi = 1$ is degenerate, assigning zero calibrated length to every cut.
+
+Vanishing value error does not by itself control first derivatives with respect to a perturbation parameter $\lambda$. As a worked limitation, the oscillatory family $f_j(\lambda) = j^{-1}\sin(j\lambda)$ satisfies $\sup_\lambda |f_j(\lambda)| \le j^{-1} \to 0$ while maintaining $f_j'(0) = 1$ for every $j$. Conversely, rounding $\pi/2 + \lambda/2$ down to the nearest multiple of $1/j$ converges uniformly in value to $\pi/2 + \lambda/2$ with error at most $1/j$, yet is locally constant at $\lambda = 0$ with zero derivative for every $j$. Inferring a variational first law from discrete value estimates therefore requires independent control of subtracted increments beyond value convergence.
 
 Q.E.D.
 
@@ -1889,7 +1895,7 @@ The Lean 4 kernel with Mathlib unites isometric encoding, Schmidt capacity, code
 
 The discrete architecture of the **Causal Tensor Network** <Ref id="16.1.1" label="§16.1.1" /> anchors the **Ryu-Takayanagi Correspondence** <Ref id="16.1.2" label="§16.1.2" /> directly inside linear algebra and hyperbolic graph geometry. Layered composition of unitary disentanglers and isometric tensors preserves bulk logical inner products all the way to the asymptotic boundary, while the **Schmidt Rank Capacity Bound** <Ref id="16.1.4" label="§16.1.4" /> caps the reduced boundary entropy by the logarithm of the virtual bond dimension severed by any cut. Whenever both sides of a minimizing cut act isometrically and share a maximally entangled ancilla, the **Code-Model Entropy Identity** <Ref id="16.1.5" label="§16.1.5" /> elevates that capacity ceiling into an exact area-plus-bulk entropy identity, corroborated by the logarithmic scaling of the dyadic cut-capacity benchmark.
 
-Physically, radial depth in the bulk emerges as renormalization scale rather than an ad hoc extra spatial coordinate. Pairing the dyadic MERA layer spacing of **AdS Geodesic & Dyadic MERA Scaling** <Ref id="16.1.6" label="§16.1.6" /> with the matched-anchor calibration of **Planar-Dual Cut Equivalence** <Ref id="16.1.7" label="§16.1.7" /> translates minimal virtual bond cuts across planar dual faces directly into continuum static $\mathrm{AdS}_3$ geodesic lengths. Keeping cut capacity distinct from cut occupancy clarifies why pure logical marginals saturate the area term alone while mixed bulk states add their own interior entropy on the exact same minimal surface.
+Physically, radial depth in the bulk emerges as renormalization scale rather than an ad hoc extra spatial coordinate. Pairing the dyadic MERA layer spacing of **AdS Geodesic & Dyadic MERA Scaling** <Ref id="16.1.6" label="§16.1.6" /> with the matched-anchor calibration of **Planar-Dual Cut Equivalence** <Ref id="16.1.7" label="§16.1.7" /> translates minimal virtual bond cuts across planar dual faces into continuum static $\mathrm{AdS}_3$ geodesic lengths with vanishing value error, subject to the length-lattice quantization at fixed $G_N$ and $\chi \ge 2$ and without implying convergence of parameter derivatives. Keeping cut capacity distinct from cut occupancy clarifies why pure logical marginals saturate the area term alone while mixed bulk states add their own interior entropy on the exact same minimal surface.
 
 Establishing how a tensor network maps bulk radial depth onto boundary entanglement settles the geometric encoding of a region, yet it does not cap how densely information can be packed inside a gravitating volume. We turn next to the Bekenstein bound, asking how bulk saturation and calibrated horizon plaquettes enforce a finite universal entropy ceiling proportional to horizon area.
 
@@ -2759,7 +2765,7 @@ The Lean 4 kernel with Mathlib certifies that $N$ calibrated binary horizon plaq
 
 The binary model assigns one two-state degree of freedom to each calibrated plaquette. An ensemble uniform over all assignments has entropy proportional to the plaquette count. Restricting the allowed assignments or giving them unequal probabilities lowers the entropy, even with the same tiling. The area relation uses the selected area per plaquette, which is a geometric calibration of the model.
 
-The pierced-cycle prescription assigns area $\ell_P^2$ and entropy $k_B/4$ per cycle (**Sakharov Induced Metric Elasticity (G)** <Ref id="14.4.3" label="§14.4.3" />). The count ratio compares separately calibrated models on a common sequence of horizons. A Bell-pair cut instead counts independent shared pairs with a prescribed joint state. In the binary screen itself, bias can lower the entropy even while the number of allowed strings and the assigned area stay fixed. The upper coefficient measures capacity, with equality requiring the full uniform ensemble.
+The pierced-cycle prescription treats the elastic area normalization as an input, assigning area $\ell_P^2$ and entropy $k_B/4$ per cycle (**Sakharov Induced Metric Elasticity (G)** <Ref id="14.4.3" label="§14.4.3" />). Because $\ln 2$ is irrational, exact finite equality $N_3/4 = N_f\ln 2$ is excluded for nonzero integers $N_3, N_f$; the count ratio therefore compares separately calibrated models only in an asymptotic sequence of horizons on a common area normalization. A Bell-pair cut instead counts independent shared pairs with a prescribed joint state. In the binary screen itself, any bias, correlation, or support restriction strictly lowers the entropy of an actual state while the number of allowed strings and the assigned area stay fixed. The $A/(4\ell_P^2)$ ceiling measures capacity, whereas equality holds only for the full uniform equiprobable ensemble.
 
 ---
 
@@ -3205,7 +3211,7 @@ As $r\to\infty$, $1/f=r^{-2}(1-r^{-2})^{-1}=r^{-2}(1+O(r^{-2}))$. For $F\sim r^{
 
 **III. Evaluation of the Retained Modes**
 
-For retained modes $f_j$ with coefficients $c_j$, the bulk value is $\sum_j c_j f_j(v)$ and $B_{ij}=\lim_{r\to\infty}r^{\Delta_\Phi} f_j(r,x_i)$ at boundary spacetime samples $x_i\in D[A]$. These define $u_j(v)=f_j(v)$ and $b=Bc$. Infinite-mode smearing requires a specified prescription and additional control <Cite id="A.55" label="(Hamilton et al., 2006)" />. Evanescent-mode limitations are analyzed separately <Cite id="A.101" label="(Rey & Rosenhaus, 2014)" />.
+For retained modes $f_j$ with coefficients $c_j$, the bulk value is $\sum_j c_j f_j(v)$ and $B_{ij}=\lim_{r\to\infty}r^{\Delta_\Phi} f_j(r,x_i)$ at boundary spacetime samples $x_i\in D[A]$. These define $u_j(v)=f_j(v)$ and $b=Bc$. Infinite-mode smearing requires a specified prescription and additional control <Cite id="A.62" label="(Hamilton et al., 2006)" />. Evanescent-mode limitations are analyzed separately <Cite id="A.112" label="(Rey & Rosenhaus, 2014)" />.
 
 **IV. Common Mode Coefficients**
 
@@ -3941,7 +3947,7 @@ Formulating bulk field recovery inside **Causal Wedge & Boundary Domain of Depen
 
 Physically, this linear-algebraic criterion exposes both mechanisms that can obstruct classical boundary-to-bulk reconstruction. Any mode combination lying in the nullspace of the boundary samples is strictly invisible from $D[A]$, whereas an evanescent mode with exponentially tiny boundary weight leaves a small singular value that turns formal invertibility into acute sensitivity to measurement noise. The shadow-kernel covariance benchmark demonstrates this cleanly: whenever the retained samples span the target's support, projection recovers the interior value exactly and quantifies its stability margin directly from the singular spectrum.
 
-Causal-wedge sampling characterizes how classical free fields are read out from a boundary time band, yet it stops at the causal horizon and relies on continuous field equations rather than fault-tolerant quantum codes. We turn next to the entanglement wedge, proving how isometric cut factorization protects an entire bulk operator algebra against complete erasure of the complementary boundary.
+Causal-wedge sampling characterizes how classical free fields are read out from a boundary time band, yet it stops at the causal horizon and relies on continuous field equations rather than a finite quantum erasure decoder; no subsequent algebraic recovery result depends on this free-field construction. We turn next to the entanglement wedge, proving how isometric cut factorization protects an entire bulk operator algebra against complete erasure of the complementary boundary.
 
 ---
 
@@ -4360,7 +4366,7 @@ $$
 =W_A(I_L\otimes I_a)W_A^\dagger=P.
 $$
 
-For a fixed output state $\sigma=\sum_j s_j|j\rangle\langle j|$ and an orthonormal basis $(e_\lambda)$ of $\operatorname{ran}(I-P)$, add $N_{j,\lambda}=\sqrt{s_j}|j\rangle\langle e_\lambda|$. The two sums needed for normalization and action are
+For a fixed positive semidefinite, trace-one replacement state $\sigma=\sum_j s_j|j\rangle\langle j|$ (with $s_j\ge 0$ and $\sum_j s_j=1$; a trace-one matrix without positivity does not yield a completely positive channel) and an orthonormal basis $(e_\lambda)$ of $\operatorname{ran}(I-P)$, add $N_{j,\lambda}=\sqrt{s_j}|j\rangle\langle e_\lambda|$. The two sums needed for normalization and action are
 
 $$
 \begin{aligned}
@@ -4572,9 +4578,9 @@ The Lean 4 kernel with Mathlib certifies exact subregion-supported operator push
 :::info[**Extension of Isometric Recovery via Trace-Preserving Channel Completion**]
 :::
 
-On a physical boundary state in the image of the retained isometry, the decoder first applies the isometry's adjoint and then discards the ancillary share. This is the operation suggested by the network diagram. A channel also has to specify a trace-preserving action on inputs that lie outside that image. The extra branch uses the missing trace weight to prepare a fixed logical state.
+On a physical boundary state in the image of the retained isometry, the decoder first applies the isometry's adjoint and then discards the ancillary share. This is the operation suggested by the network diagram. A quantum channel also has to specify a completely positive, trace-preserving action on inputs that lie outside that image. The extra branch uses the missing trace weight to prepare a fixed positive semidefinite, trace-one logical replacement state; a trace-one matrix alone is insufficient to guarantee positivity of the channel.
 
-For an encoded input only the image branch contributes. Its ancillary factor has unit trace, leaving the wedge marginal and preserving any correlations with an external reference. For an arbitrary physical input, weight outside the image instead reaches the designated output through the completion branch. That distinction gives exact erasure recovery on the code space while making the same operation a physical channel on inputs that have already been disturbed.
+For an encoded input only the image branch contributes. Its ancillary factor has unit trace, leaving the wedge marginal and preserving any correlations with an external reference. For an arbitrary physical input, weight outside the image instead reaches the designated replacement output through the completion branch. That distinction gives exact erasure recovery on the single-sector Bell code space while making the same operation a physical channel on disturbed inputs; extending this decoder to multi-sector codes with orthogonal cut records is carried out later in the chapter (**Sectorwise Complementary Recovery** <Ref id="16.8.2" label="§16.8.2" />).
 
 ---
 
@@ -4769,7 +4775,7 @@ In **Subregion-Subregion Duality** <Ref id="16.4.2" label="§16.4.2" />, the ope
 
 Physically, this mechanism explains why bulk locality survives far deeper than the classical causal wedge and why holographic spacetime resists local boundary damage. Even when the entire complementary boundary $A^c$ is erased, the recovery channel acting solely on $A$ restores the logical state of $\mathcal{W}_E(A)$ together with all of its entanglement with any external reference register at unit fidelity. Bulk operators are no longer fragile point-like objects glued to a fixed background; they are redundantly encoded logical observables shielded by the shared entanglement structure across the minimal cut.
 
-Knowing that boundary subregions encode bulk operator algebras fault-tolerantly settles the kinematics of holography, yet it leaves the dynamics of spacetime curvature unexplained. In the final section of this chapter, we derive the dynamical engine of holography, showing that the first law of boundary entanglement across all balls is mathematically equivalent to the linearized bulk Einstein equations.
+Knowing that a single-sector Bell encoding protects a bulk operator algebra against erasure settles the basic kinematics of subregion recovery (a construction generalized to multi-sector cut records in **Sectorwise Complementary Recovery** <Ref id="16.8.2" label="§16.8.2" />), yet it leaves the continuum dynamics of spacetime curvature unexplained. We turn next to the vacuum dynamical engine of holography, proving that the first law of boundary entanglement across all balls is mathematically equivalent to the linearized vacuum bulk Einstein equations.
 
 ---
 
@@ -4872,7 +4878,7 @@ The boundary metric is a separate source, coupled to the stress tensor. Changing
 :::info[**Equivalence of the Entanglement First Law and Linearized Einstein Equations through All-Ball Charge Identities**]
 :::
 
-Suppose a smooth perturbation of pure AdS has fixed flat boundary source and a Fefferman-Graham metric variation $z^d h+o(z^d)$ with differentiated falloff and transverse traceless $h$ (**Boundary Operator-Bulk Field Correspondence** <Ref id="16.5.1" label="§16.5.1" />), admits radius differentiation and either integrability of $z^{1-d}\delta E_{tt}$ or a continuous injective hyperbolic Radon transform of $\delta E_{tt}$ in each Lorentz frame, and uses the dictionaries $\delta T_{ij}=dR^{d-1}h_{ij}/(16\pi G)$ in a fixed subtraction scheme and $\delta S_A=\delta\operatorname{Area}(\gamma_A)/(4G)$. Then $\delta S_A=\delta\langle H_A\rangle$ for every boundary ball $A$ in every Lorentz frame if and only if $\delta E_{ab}=0$, where $H_A$ is the vacuum ball modular Hamiltonian and $E_{ab}$ is the bulk Einstein tensor with the cosmological term included.
+Suppose a smooth perturbation of pure AdS has fixed flat boundary source and a Fefferman-Graham metric variation $z^d h+o(z^d)$ with differentiated falloff and transverse traceless $h$ (**Boundary Operator-Bulk Field Correspondence** <Ref id="16.5.1" label="§16.5.1" />), admits radius differentiation and either integrability of $z^{1-d}\delta E_{tt}$ or a continuous injective hyperbolic Radon transform of $\delta E_{tt}$ on every admitted translated time slice and Lorentz frame, and uses the dictionaries $\delta T_{ij}=dR^{d-1}h_{ij}/(16\pi G)$ in a fixed subtraction scheme, geometric charge $a_A=\delta\operatorname{Area}(\gamma_A)/(4G)$, modular charge $h_A=\delta\langle H_A\rangle$, and vacuum entropy identification $\delta S_A=a_A$. Then $\delta S_A=h_A$ for every boundary ball $A$ on every translated time slice in every Lorentz frame if and only if $\delta E_{ab}=0$, where $H_A$ is the vacuum ball modular Hamiltonian and $E_{ab}$ is the bulk Einstein tensor with the cosmological term included.
 
 ### 16.5.2.1 Commentary: Argument Outline {#16.5.2.1}
 
@@ -5010,7 +5016,7 @@ Its leading coefficient cancels the residual above. This calculation at weight t
 
 **III. General Divergent Weights and Finite Scheme Terms**
 
-The general Einstein subtraction theorem constructs the higher intrinsic local densities from the Fefferman-Graham recursion on an asymptotically locally AdS Einstein expansion <Cite id="A.32" label="(de Haro et al., 2001)" />. Its hypotheses here are the local Einstein asymptotics, the fixed boundary sources, and a fixed infrared cutoff. The origin of the divergent orders can be seen directly. A normalizable coefficient first enters $g(z)$ at order $z^d$. The terms containing a new coefficient $H$ at $z^n$ in the tangential radial evolution equation are the linear terms $zg''-(d-1)g'-\operatorname{tr}(g^{-1}g')g$. The two tangential derivatives in the term $2z\operatorname{Ric}[g]$ first act on $H$ at order $z^{n+1}$. The terms quadratic in $g'$ at order $z^{n-1}$ involve only earlier powers. For the new coefficient the three linear terms yield
+The general Einstein subtraction theorem constructs the higher intrinsic local densities from the Fefferman-Graham recursion on an asymptotically locally AdS Einstein expansion <Cite id="A.37" label="(de Haro et al., 2001)" />. Its hypotheses here are the local Einstein asymptotics, the fixed boundary sources, and a fixed infrared cutoff. The origin of the divergent orders can be seen directly. A normalizable coefficient first enters $g(z)$ at order $z^d$. The terms containing a new coefficient $H$ at $z^n$ in the tangential radial evolution equation are the linear terms $zg''-(d-1)g'-\operatorname{tr}(g^{-1}g')g$. The two tangential derivatives in the term $2z\operatorname{Ric}[g]$ first act on $H$ at order $z^{n+1}$. The terms quadratic in $g'$ at order $z^{n-1}$ involve only earlier powers. For the new coefficient the three linear terms yield
 
 $$
 \begin{aligned}
@@ -5217,7 +5223,7 @@ $$
 
 The assumed trace condition drops the second term. Linearized intrinsic-curvature terms at fixed flat source contain tangential derivatives of the normalizable perturbation and at least two additional powers of $z$ after this rescaling, so they vanish in the limit for the smooth asymptotic data.
 
-The trace and divergence conditions on $g_{(d)}$ are asymptotic data here. In the source and response convention of **Boundary Operator-Bulk Field Correspondence** <Ref id="16.5.1" label="§16.5.1" />, the varied coefficient is $g_{(d)}$ while the source is held fixed. Curved sources can contribute local stress terms, including scheme and anomaly terms <Cite id="A.32" label="(de Haro et al., 2001)" />.
+The trace and divergence conditions on $g_{(d)}$ are asymptotic data here. In the source and response convention of **Boundary Operator-Bulk Field Correspondence** <Ref id="16.5.1" label="§16.5.1" />, the varied coefficient is $g_{(d)}$ while the source is held fixed. Curved sources can contribute local stress terms, including scheme and anomaly terms <Cite id="A.37" label="(de Haro et al., 2001)" />.
 
 **IV. Normalizable Stress Coefficient**
 
@@ -5403,7 +5409,7 @@ $$
 \xi=\frac{\pi}{R_A}\bigl[(R_A^2-t^2-z^2-|x-x_0|^2)\partial_t-2t(z\partial_z+(x-x_0)^i\partial_i)\bigr].
 $$
 
-At $z=0,t=0$ only $\xi^t=\pi(R_A^2-|x-x_0|^2)/R_A$ remains. The fixed-source charge dictionary gives its variation as $\int_A\xi^t\,\delta T_{tt}\,\mathrm{d}^{d-1}x=\delta\langle H_A\rangle$ <Cite id="A.40" label="(Faulkner et al., 2014)" />.
+At $z=0,t=0$ only $\xi^t=\pi(R_A^2-|x-x_0|^2)/R_A$ remains. The fixed-source charge dictionary gives its variation as $\int_A\xi^t\,\delta T_{tt}\,\mathrm{d}^{d-1}x=\delta\langle H_A\rangle$ <Cite id="A.46" label="(Faulkner et al., 2014)" />.
 
 **III. Bifurcation Normalization and Stokes**
 
@@ -5545,7 +5551,7 @@ The Lean 4 kernel with Mathlib certifies the conformal ball Killing-vector bound
 
 The AdS Killing field associated with a ball has a fixed normalization determined by its boundary modular flow. Its value is nonzero in the interior of the spatial bulk region and vanishes on the extremal hemisphere. The Noether-charge variation evaluated on the two boundaries accordingly gives two different quantities, the modular energy variation and the area variation in entropy units.
 
-The Killing vector weights boundary time translations most strongly near the ball center and vanishes at its rim. On the bulk hemisphere the vector vanishes everywhere, and its normal derivative generates the boost that normalizes the area variation. Stokes relates the two evaluations to one weighted bulk constraint. Each ball therefore supplies a single integral. Local tensor recovery uses the family obtained by changing the ball's radius, center, and Lorentz frame.
+The Killing vector weights boundary time translations most strongly near the ball center and vanishes at its rim. On the bulk hemisphere the vector vanishes everywhere, and its normal derivative generates the boost that normalizes the area variation. Stokes relates the two evaluations to one weighted bulk constraint. In signature $(-,+,\ldots,+)$ with future unit normal $u$ and slice orientation $\iota_u\epsilon$, the raised volume form pulls back to $-u^b\,\mathrm{d}\mathrm{vol}$, so the oriented integral $B(U)=\int_{\Sigma_A}\xi_A^a u^b U_{ab}\,\mathrm{d}\mathrm{vol}$ equals $-J(U)=-\int_{\Sigma_A}\xi_A^a U_{ab}\epsilon^b$ and yields $h_A - a_A = B(\delta E)/(8\pi G)$ in the convention used for the sourced extension (**Sourced First-Law Equivalence** <Ref id="16.6.2" label="§16.6.2" />). Each ball therefore supplies a single integral, and local tensor recovery uses the family obtained by varying the ball's radius, center, translated time slice, and Lorentz frame.
 
 ---
 
@@ -5554,7 +5560,7 @@ The Killing vector weights boundary time translations most strongly near the bal
 :::info[**Recovery of Tangential Einstein Components via Radon Data and Boosts**]
 :::
 
-Suppose the ball integrals in **Wald Stokes Identity** <Ref id="16.5.5" label="§16.5.5" /> vanish for all balls and boosted frames, with smooth components and sufficient falloff for radius differentiation and either the integrable weighted density or a continuous injective hyperbolic Radon transform on the admitted class. Then every boundary-tangential component of $\delta E$ is zero pointwise.
+Suppose the ball integrals in **Wald Stokes Identity** <Ref id="16.5.5" label="§16.5.5" /> vanish for all balls on all translated time slices and boosted frames, with smooth components and sufficient falloff for radius differentiation and either the integrable weighted density or a continuous injective hyperbolic Radon transform on the admitted class. Then every boundary-tangential component of $\delta E$ is zero pointwise.
 
 ### 16.5.6.1 Proof: Radon Injectivity & Boost Polarization {#16.5.6.1}
 
@@ -5604,7 +5610,7 @@ $$
 \int q^j\,\mathrm{d}\mu_x(q)=\int_0^\infty e^{-(j+1)z^2}f(x,z)\,\mathrm{d}z=0,\qquad j=0,1,\ldots .
 $$
 
-For each continuous $g$ on $[0,1]$ let $p_n$ be polynomials tending to $g$ uniformly. The moments give $\int p_n\,\mathrm{d}\mu_x=0$, and $|\int(g-p_n)\,\mathrm{d}\mu_x|\le\|g-p_n\|_\infty|\mu_x|([0,1])\to0$. Thus $\mu_x$ is the zero finite measure. The map $z\mapsto e^{-z^2}$ is one-to-one on $(0,\infty)$ with continuous inverse on $(0,1)$, so the original measure $e^{-z^2}f(x,z)\,\mathrm{d}z$ vanishes. Its prefactor is positive. Hence $f=0$ almost everywhere, and smoothness makes it zero at each bulk point. On the broader admitted class, the hemisphere and vertical hyperplane integrals collectively give the full totally geodesic hyperbolic transform of $\delta E_{tt}$. Its injectivity is used on that class under the stated falloff and continuity hypotheses <Cite id="A.40" label="(Faulkner et al., 2014)" />.
+For each continuous $g$ on $[0,1]$ let $p_n$ be polynomials tending to $g$ uniformly. The moments give $\int p_n\,\mathrm{d}\mu_x=0$, and $|\int(g-p_n)\,\mathrm{d}\mu_x|\le\|g-p_n\|_\infty|\mu_x|([0,1])\to0$. Thus $\mu_x$ is the zero finite measure. The map $z\mapsto e^{-z^2}$ is one-to-one on $(0,\infty)$ with continuous inverse on $(0,1)$, so the original measure $e^{-z^2}f(x,z)\,\mathrm{d}z$ vanishes. Its prefactor is positive. Hence $f=0$ almost everywhere, and smoothness makes it zero at each bulk point. On the broader admitted class, the hemisphere and vertical hyperplane integrals collectively give the full totally geodesic hyperbolic transform of $\delta E_{tt}$. Its injectivity is used on that class under the stated falloff and continuity hypotheses <Cite id="A.46" label="(Faulkner et al., 2014)" />.
 
 **IV. Tangential Tensor Polarization**
 
@@ -6249,20 +6255,4663 @@ The five-step derivation of the **First Law of Holographic Entanglement** <Ref i
 
 Inverting that integral identity reveals why boundary entanglement thermodynamics forces local gravitational field equations everywhere in the bulk. Sweeping the boundary ball over all centers, radii, and Lorentz boosts inside **Radon Injectivity & Boost Polarization** <Ref id="16.5.6" label="§16.5.6" /> drives every boundary-tangential component $\delta E_{\mu\nu}$ to zero pointwise without assuming on-shell dynamics in advance. **Radial Constraint Elimination** <Ref id="16.5.7" label="§16.5.7" /> then pairs the linearized radial Bianchi identities with vanishing near-boundary constraint constants to eliminate the remaining radial components $\delta E^z{}_\mu$ and $\delta E^z{}_z$, closing the exact biconditional between the all-ball first law and $\delta E_{ab} = 0$.
 
-The holographic stage now stands complete: boundary entanglement encodes bulk radial depth, caps horizon entropy at $A/(4\ell_P^2)$, shields interior algebras through quantum error correction, and enforces Einstein's linearized field equations dynamically. We turn in Chapter 17 to the localized excitations that move across this emergent stage, tracing how propagating braid histories sweep out relativistic worldsheets and lock onto the heterotic gauge architecture.
+This vacuum equivalence holds under the explicit vacuum dictionary $\delta S_A = \delta\operatorname{Area}(\gamma_A)/(4G)$ and does not automatically cover perturbations carrying interior bulk matter: holding boundary sources fixed is distinct from setting interior bulk stress $\delta T^{\mathrm{bulk}}_{ab}$ to zero. When a normalizable bulk state excites interior stress-energy and adds a bulk entanglement entropy term $\delta S_{\mathrm{bulk}}$, the boundary first law must incorporate that correction to match the sourced linearized field equations. We turn next to the sourced holographic first law, tracking the orientation, bulk modular energy, and conservation hypotheses needed to recover $\delta(G_{ab}+\Lambda g_{ab}) = 8\pi G\,\delta T^{\mathrm{bulk}}_{ab}$.
 
 ---
 
-## 16.6 Formal Synthesis {#16.6}
+## 16.6 Sourced Holographic First Law {#16.6}
+
+In the vacuum comparison, holding boundary sources fixed while equating the area variation $\delta\mathrm{Area}_b/(4G)$ to the boundary modular energy $\delta\langle H_A\rangle$ on every admitted ball forces the vacuum linearized field equation under the stated coverage and boundary conditions. Now allow a smooth linear perturbation to carry nonzero bulk stress $T_{ab} = \delta T^{\mathrm{bulk}}_{ab}$ inside the Poincaré patch while boundary sources remain fixed. The bare area variation can now differ from the boundary modular energy. What corrected boundary entropy relation is equivalent to the sourced linearized field equation $F_{ab} = 8\pi G T_{ab}$ at every interior point?
+
+Keeping boundary sources fixed does not eliminate interior matter, so reusing the vacuum identity without accounting for bulk entanglement leaves a charge defect on balls where the weighted matter integral is nonzero. Including the bulk modular entropy $s_b = B_b(T)$ repairs the balance only if the slice orientation and boundary charge signs match consistently across the Wald-Stokes identity. Even when every tangential ball integral of the residual $E = F - 8\pi G T$ vanishes, an interior radial mode can still decay toward the boundary while escaping every ball test unless rescaled radial boundary limits exclude it.
+
+We isolate the sourced residual directly by pairing the oriented off-shell charge balance with the bulk entropy correction at the same perturbative order and subtraction scheme. Testing the corrected first law across all translated balls and polarizing Lorentz frames eliminates the tangential components of $E$, and linearized Bianchi and matter conservation together with the rescaled radial limits force the remaining components to vanish. The result stands as a continuum equivalence with explicit asymptotic, integrability and coverage hypotheses, separate from any discrete realization.
+
+---
+
+### 16.6.1 Definition: Sourced Residual {#16.6.1}
+
+:::tip[**Sourced Residual via Oriented Charges and Corrected Entropy**]
+:::
+
+The **sourced residual** is the tensor $E$ left by a fixed-source variation of the gravitational and matter fields on the same $(d+1)$-dimensional anti-de Sitter background. Fix $d\ge 3$, signature $(-,+,\ldots,+)$, $G>0$ and units $c=\hbar=k_{\mathrm B}=1$. At one perturbative order and in one subtraction scheme, define
+
+$$
+F_{ab}=\delta(G_{ab}+\Lambda g_{ab}),\qquad
+T_{ab}=\delta T^{\mathrm{bulk}}_{ab},\qquad
+E_{ab}=F_{ab}-8\pi G T_{ab}.
+$$
+
+Here $G_{ab}$ is the Einstein tensor. Vanishing of $E$ requires all tangential, mixed and normal components to vanish at every radial position $z>0$. The radial equations use the raised radial index.
+
+An admitted ball $b$ specifies a frame direction, a translated slice time, a center and a positive radius. Let $\xi_b$ denote its modular flow vector and $u$ the future unit normal to $\Sigma_b$. The normalization is $g(u,u)=-1$. The orientation makes the pullback of $\iota_u\mathrm{vol}$ positive. Because both $\xi_b$ and $u$ have only tangential components (zero radial component) on the equal-time slice $\Sigma_b$, the contraction $U(\xi_b,u)$ probes only the tangential block $U_\parallel$ with tangential indices $i,j$; for a tensor $U$ the weighted integral is
+
+$$
+B_b(U)=\int_{\Sigma_b}\xi_b^i u^j U_{ij}\,\mathrm{d}\mathrm{vol}_{\Sigma_b}.
+$$
+
+The slice measure and weight include the induced volume and frame normalization. For the boundary region $A$ of this ball write
+
+$$
+a_b=\frac{\delta\mathrm{Area}_b}{4G},\qquad
+h_b=\delta\langle H_A\rangle,\qquad
+s_b=\delta S_{\mathrm{bulk},b}.
+$$
+
+The charge data use matched counterterms at both boundaries. At regulator $\epsilon>0$, Stokes' relation and the off-shell charge normalization take the form
+
+$$
+Q_{\mathrm{out}}-Q_{\mathrm{in}}=\int\mathrm{d}\chi
+=-\frac{2J_\epsilon}{16\pi G},\qquad
+(Q_{\mathrm{out}},Q_{\mathrm{in}})\longrightarrow(h_b,a_b)
+\quad(\epsilon\downarrow 0).
+$$
+
+Let $v=(F(\xi_b,\cdot))^\sharp$ and let $\jmath$ include the slice into spacetime. The regulated volume term has the prescribed limit
+
+$$
+\lim_{\epsilon\downarrow 0}J_\epsilon
+=\int_{\Sigma_b}\frac{\jmath^\ast(\iota_v\mathrm{vol})}
+{\jmath^\ast(\iota_u\mathrm{vol})}\,\mathrm{d}\mathrm{vol}_{\Sigma_b}.
+$$
+
+The comparison requires integrable gravitational and matter densities. Its corrected entropy, bulk modular relation and cancellation of remaining terms are separate inputs on each admitted ball,
+
+$$
+\delta S_A=a_b+s_b+e_b,\qquad s_b=B_b(T),\qquad e_b=0.
+$$
+
+The remainder $e_b$ collects any local or quantum contributions left after subtraction. The boundary first law is the condition $h_b=\delta S_A$ on every admitted ball.
+
+**Lean 4 (`QBDMathlib.Ch16.SourcedFirstLawDefs`):**
+
+```lean
+structure Slice (d : ℕ) where
+  g : (Fin (d+1) → ℝ) →ₗ[ℝ] (Fin (d+1) → ℝ) →ₗ[ℝ] ℝ
+  symmetric : ∀ v w, g v w = g w v
+  u : Fin (d+1) → ℝ
+  unit : g u u = -1
+  future : 0 < u 0
+  spacelike : ∀ v, g v u = 0 → v ≠ 0 → 0 < g v v
+  pull : (Fin (d+1) → ℝ) →ₗ[ℝ] ℝ
+  tangent : ∀ v, g v u = 0 → pull v = 0
+  oriented : 0 < pull u
+
+abbrev Frame (d : ℕ) := Fin d → ℝ
+abbrev Event (X : Type*) := X × Set.Ioi (0 : ℝ)
+
+abbrev Blocks (d : ℕ) (X : Type*) :=
+  (Event X → Matrix (Fin d) (Fin d) ℝ) ×
+  (Fin d → X → ℝ → ℝ) × (X → ℝ → ℝ)
+
+abbrev Ball (d : ℕ) (C : Type*) := Frame d × ℝ × C × Set.Ioi (0 : ℝ)
+
+structure Data (d : ℕ) (X C : Type*) [MeasurableSpace X] where
+  dim : 3 ≤ d
+  G : ℝ
+  positive : 0 < G
+  /-- δ(G_ab + Λg_ab) on the common AdS background. -/
+  F : Blocks d X
+  /-- δT_bulk for the same variation, with boundary sources held fixed. -/
+  T : Blocks d X
+  admitted : Frame d → ℝ → Prop
+  time : Frame d → X → ℝ
+  μ : Ball d C → Measure (Event X)
+  onSlice : ∀ b, ∀ᵐ p ∂μ b, time b.1 p.1 = b.2.1
+  weight : Ball d C → Event X → ℝ
+  h : Ball d C → ℝ
+  area : Ball d C → ℝ
+  bulk : Ball d C → ℝ
+  /-- Net remaining local and quantum terms after matched counterterms. -/
+  extra : Ball d C → ℝ
+  entropy : Ball d C → ℝ
+
+def k := 8 * Real.pi * P.G
+def E : Blocks d X := P.F - k P • P.T
+def a (b : Ball d C) := P.area b / (4 * P.G)
+def Test (b : Ball d C) := P.admitted b.1 b.2.1
+def density (U : Blocks d X) (b : Ball d C) (p : Event X) :=
+  P.weight b p * boostQuadratic (U.1 p) b.1
+def B (U : Blocks d X) (b : Ball d C) := ∫ p, density P U b p ∂P.μ b
+def FirstLaw := ∀ b, Test P b → P.h b = P.entropy b
+def Tangential := ∀ p, (E P).1 p = 0
+def Mixed := ∀ i x z, 0 < z → (E P).2.1 i x z = 0
+def Normal := ∀ x z, 0 < z → (E P).2.2 x z = 0
+def Vanishes := Tangential P ∧ Mixed P ∧ Normal P
+
+structure Charge (b : Ball d C) where
+  slice : Event X → Slice d
+  raised : Event X → Fin (d+1) → ℝ
+  pairing : ∀ᵐ p ∂P.μ b, (slice p).g (raised p) (slice p).u = density P P.F b p
+  outer : ℝ → ℝ
+  inner : ℝ → ℝ
+  dχ : ℝ → ℝ
+  J : ℝ → ℝ
+  stokes : ∀ ε > 0, outer ε - inner ε = dχ ε
+  offShell : ∀ ε > 0, dχ ε = -2 * J ε / (16 * Real.pi * P.G)
+  boundary : Tendsto outer (𝓝[>] 0) (𝓝 (P.h b))
+  horizon : Tendsto inner (𝓝[>] 0) (𝓝 (((2 * Real.pi) / (8 * Real.pi * P.G)) * P.area b))
+  pullback : Tendsto J (𝓝[>] 0) (𝓝 (∫ p,
+    (slice p).pull (raised p) / (slice p).pull (slice p).u ∂P.μ b))
+
+structure Comparison where
+  charge : ∀ b, Test P b → Charge P b
+  finiteF : ∀ b, Test P b → Integrable (density P P.F b) (P.μ b)
+  finiteT : ∀ b, Test P b → Integrable (density P P.T b) (P.μ b)
+  corrected : ∀ b, Test P b → P.entropy b = a P b + P.bulk b + P.extra b
+  modular : ∀ b, Test P b → P.bulk b = B P P.T b
+  cancellation : ∀ b, Test P b → P.extra b = 0
+```
+
+### 16.6.1.1 Commentary: Scope of Sourced Residual {#16.6.1.1}
+
+:::info[**Physical Meaning of Sourced Residual through Oriented Charges and Corrected Entropy**]
+:::
+
+The sourced residual $E_{ab} = F_{ab} - 8\pi G T_{ab}$ measures the local failure of the linearized Einstein equation when bulk matter is turned on at fixed boundary sources on a common anti-de Sitter background. The setup holds the background geometry, perturbative order, and holographic subtraction scheme fixed while treating the boundary modular energy $h_b$, the extremal area variation $a_b$, and the bulk entropy variation $s_b$ as separate observable inputs on each admitted ball. Separating these quantities makes explicit how geometric and matter contributions enter the boundary entropy balance before any field equation is imposed.
+
+Isolating the remainder $e_b$ and requiring matched counterterms at both boundaries keeps the equivalence test clean. Without a common subtraction scheme and a vanishing remainder $e_b = 0$, a mismatch between modular energy and corrected boundary entropy could reflect scheme ambiguity or unmodeled quantum corrections rather than a nonzero gravitational residual. Each ball then tests a weighted integral of the residual. Pointwise recovery also requires the family of translated and boosted balls, conservation and the radial boundary conditions.
+
+---
+
+### 16.6.2 Theorem: Sourced First-Law Equivalence {#16.6.2}
+
+:::info[**First-Law Equivalence via Translated Ball Data and Radial Boundary Conditions**]
+:::
+
+Suppose one smooth linear perturbation at fixed boundary sources on the Poincaré patch $\mathcal P=\{(x,z):x\in\mathbb R^d,\ z>0\}$ of $\mathrm{AdS}_{d+1}$, with $d\ge3$ and $G>0$, has symmetric field variations satisfying
+
+$$
+\begin{aligned}
+F_{ab}&=\delta(G_{ab}+\Lambda g_{ab}),\qquad
+T_{ab}=\delta T^{\mathrm{bulk}}_{ab},\qquad E=F-8\pi G T,\\
+\bar\nabla_a F^a{}_b&=\bar\nabla_a T^a{}_b=0,\\
+\lim_{z\downarrow0}z^{-(d+1)}E^z{}_i(x,z)&=0,\qquad
+\lim_{z\downarrow0}z^{-d}E^z{}_z(x,z)=0
+\end{aligned}
+$$
+
+at every fixed $x$ for all tangential indices $i$, where $\bar\nabla$ is the background connection.
+
+Assume that every admitted frame $\eta$ is tested at all translated times, centers and positive radii, that the frames include the rest direction and boosts
+
+$$
+e_t,\qquad e_t\pm\tfrac12 e_i,\qquad
+e_t+\tfrac12 e_i+\tfrac12 e_j
+\quad(i,j\ne t,\ i\ne j),
+$$
+
+that the tangential block $E_\parallel$ gives a continuous integrable density on each full slice in spatial coordinates $(y,z)$ with ball integrals of the form
+
+$$
+\begin{aligned}
+w(y,z)&=z^{1-d}\eta^\top E_\parallel(y,z)\eta,\\
+B_b(E)&=\lambda_b\int_{|y-c|^2+z^2\le r^2}
+(r^2-|y-c|^2-z^2)w(y,z)\,\mathrm{d}y\,\mathrm{d}z,
+\qquad \lambda_b\ne0,
+\end{aligned}
+$$
+
+and that each ball $b$ of center $c$, radius $r$ and boundary region $A$ admits integrable gravitational and matter densities, matched off-shell Stokes data and the following entropy relations at the same order with common counterterms and subtraction prescription (**Sourced Residual** <Ref id="16.6.1" label="§16.6.1" />),
+
+$$
+\begin{aligned}
+h_b&=\delta\langle H_A\rangle,\qquad a_b=\frac{\delta\mathrm{Area}_b}{4G},\\
+\delta S_A&=a_b+s_b+e_b,\qquad s_b=\delta S_{\mathrm{bulk},b}=B_b(T),\qquad e_b=0 .
+\end{aligned}
+$$
+
+Then the boundary first law is equivalent to the sourced linearized field equation,
+
+$$
+\bigl[\forall b,\ h_b=\delta S_A\bigr]
+\quad\Longleftrightarrow\quad
+\bigl[\forall p\in\mathcal P,\ F(p)=8\pi G T(p)\bigr].
+$$
+
+### 16.6.2.1 Commentary: Argument Outline {#16.6.2.1}
+
+:::tip[**Structure of the Sourced First-Law Equivalence Argument via Residual Reconstruction**]
+:::
+
+The proof proceeds by construction, recovering the tangential residual from ball data and fixing its radial components by conservation and scaled boundary conditions, while the converse follows directly from the ball integral.
+
+```text
+• 16.6.2 Theorem Sourced First-Law Equivalence  [by construction]
+│
+├── 16.6.3 Lemma: Volume Form on the Slice
+│   ├── 16.6.3.1 Proof: Volume Form on the Slice
+│   ├── 16.6.3.2 Validation: Lean 4 and Mathlib
+│   └── 16.6.3.3 Commentary: Choice of Slice Orientation
+│
+├── 16.6.4 Lemma: Oriented Charge Identity
+│   ├── 16.6.4.1 Proof: Oriented Charge Identity
+│   ├── 16.6.4.2 Validation: Lean 4 and Mathlib
+│   └── 16.6.4.3 Commentary: Boundary Charge Conventions
+│
+├── 16.6.5 Lemma: Corrected Entropy Defect
+│   ├── 16.6.5.1 Proof: Corrected Entropy Defect
+│   ├── 16.6.5.2 Validation: Lean 4 and Mathlib
+│   └── 16.6.5.3 Commentary: Bulk Entropy Correction
+│
+├── 16.6.6 Lemma: Tangential Contractions
+│   ├── 16.6.6.1 Proof: Tangential Contractions
+│   ├── 16.6.6.2 Validation: Lean 4 and Mathlib
+│   └── 16.6.6.3 Commentary: Coverage of Ball Data
+│
+├── 16.6.7 Lemma: Tangential Residual
+│   ├── 16.6.7.1 Proof: Tangential Residual
+│   ├── 16.6.7.2 Validation: Lean 4 and Mathlib
+│   └── 16.6.7.3 Commentary: Choice of Local Frames
+│
+├── 16.6.8 Lemma: Residual Conservation
+│   ├── 16.6.8.1 Proof: Residual Conservation
+│   ├── 16.6.8.2 Validation: Lean 4 and Mathlib
+│   └── 16.6.8.3 Commentary: Matter Conservation
+│
+├── 16.6.9 Lemma: Mixed Radial Components
+│   ├── 16.6.9.1 Proof: Mixed Radial Components
+│   ├── 16.6.9.2 Validation: Lean 4 and Mathlib
+│   └── 16.6.9.3 Commentary: Mixed Radial Boundary Data
+│
+├── 16.6.10 Lemma: Normal Radial Component
+│   ├── 16.6.10.1 Proof: Normal Radial Component
+│   ├── 16.6.10.2 Validation: Lean 4 and Mathlib
+│   └── 16.6.10.3 Commentary: Normal Boundary Data
+│
+└── 16.6.11 Proof: Sourced First-Law Equivalence
+    ├── 16.6.11.1 Example: Energy Sign and Radial Falloff
+    └── 16.6.11.2 Validation: Lean 4 and Mathlib
+```
+
+---
+
+### 16.6.3 Lemma: Volume Form on the Slice {#16.6.3}
+
+:::info[**Pullback of the Contracted Volume Form from the Normal Component**]
+:::
+
+Let $u$ be the future unit normal to a slice with inclusion $\jmath$, let $g(u,u)=-1$, and let $L(v)=\jmath^\ast(\iota_v\mathrm{vol})$ be linear in $v$ and zero on $u^\perp$. Then for every vector $v$ the pullback satisfies
+
+$$
+L(v)=-g(v,u)L(u).
+$$
+
+### 16.6.3.1 Proof: Volume Form on the Slice {#16.6.3.1}
+
+:::tip[**Normal Component by Orthogonal Decomposition along the Timelike Normal**]
+:::
+
+**I. Tangential Projection**
+
+The negative unit norm fixes the sign of the normal projection (**Sourced Residual** <Ref id="16.6.1" label="§16.6.1" />). Let $w$ denote $v+g(v,u)u$. Bilinearity yields
+
+$$
+g(w,u)=g(v,u)+g(v,u)g(u,u)=g(v,u)-g(v,u)=0.
+$$
+
+Thus $w$ is tangent to the slice.
+
+**II. Evaluation of the Pullback**
+
+The pullback annihilates $w$, so linearity gives
+
+$$
+0=L(w)=L(v)+g(v,u)L(u),\qquad
+L(v)=-g(v,u)L(u).
+$$
+
+**III. Raised Volume Components**
+
+The charge integrand uses the raised volume components $\epsilon^a$ (**Wald Stokes Identity** <Ref id="16.5.5" label="§16.5.5" />). For a covector $\alpha$, contraction with these components means $\alpha_a\epsilon^a=\iota_{\alpha^\sharp}\mathrm{vol}$. Taking $v=\alpha^\sharp$ and $L(u)=\mathrm{d}\mathrm{vol}_\Sigma$ yields
+
+$$
+\alpha_a\jmath^\ast\epsilon^a
+=-g(\alpha^\sharp,u)\,\mathrm{d}\mathrm{vol}_\Sigma
+=-\alpha_a u^a\,\mathrm{d}\mathrm{vol}_\Sigma .
+$$
+
+Testing each coordinate covector gives the same identity in components,
+
+$$
+\jmath^\ast\epsilon^a=-u^a\,\mathrm{d}\mathrm{vol}_\Sigma .
+$$
+
+Q.E.D.
+
+### 16.6.3.2 Type-Theoretic Validation via Lean 4 and Mathlib {#16.6.3.2}
+
+:::note[**Lean 4 Encoding of Volume Form on the Slice via Tangential Projection**]
+:::
+
+Type-theoretic certification of the pulled-back interior product identity $\mathrm{pull}(v) = -g(v,u)\,\mathrm{pull}(u)$ established in **Volume Form on the Slice** <Ref id="16.6.3" label="§16.6.3" /> proceeds via the following verification strategy:
+
+1.  **Model:** The pointwise slice structure from **Sourced Residual** <Ref id="16.6.1" label="§16.6.1" />, consisting of a bilinear form $g$ on $\mathbb{R}^{d+1}$, a unit timelike normal $u$ with $g(u,u)=-1$, and a linear pullback functional $\mathrm{pull}$ vanishing on vectors orthogonal to $u$.
+2.  **Certified Claims:** The certified lemma establishes that for every vector $v\in\mathbb{R}^{d+1}$, the pulled-back interior product satisfies $\mathrm{pull}(v) = -g(v,u)\,\mathrm{pull}(u)$ for **Volume Form on the Slice** <Ref id="16.6.3" label="§16.6.3" />, proved by decomposing $v$ into a $u$-orthogonal component and a scalar multiple of $u$.
+3.  **Scope Boundary:** The exported theorem holds for arbitrary natural dimension $d$ and any vector $v\in\mathbb{R}^{d+1}$ without invoking the $d\ge 3$ bound. The slice structure packages symmetry of $g$, the future-directed sign $u_0>0$, spacelike positivity on the orthogonal complement, and strict positivity $\mathrm{pull}(u)>0$, while the proof invokes only bilinearity of $g$, normalization $g(u,u)=-1$, linearity of the pullback functional, and its vanishing on $u$-orthogonal vectors; strict positivity of $\mathrm{pull}(u)$ is used downstream in **Oriented Charge Identity** <Ref id="16.6.4" label="§16.6.4" />. Smooth manifold orientation, exterior differential-form algebra, and global hypersurface integration lie outside this pointwise linear-algebraic certificate.
+
+```lean
+module
+
+public import QBDMathlib.Ch16.SourcedFirstLawDefs
+
+@[expose] public section
+
+namespace QBDMathlib.Ch16.Sourced
+open Filter MeasureTheory Matrix
+open scoped Topology Interval
+noncomputable section
+
+/-- Test the raised form against an arbitrary covector with metric dual v.
+For dxᵇ this gives −uᵇ times the induced volume. -/
+theorem normal_pullback {d : ℕ} (s : Slice d) (v : Fin (d+1) → ℝ) :
+    s.pull v = -s.g v s.u * s.pull s.u := by
+  have ht : s.g (v + s.g v s.u • s.u) s.u = 0 := by
+    simp [s.unit]
+  have h := s.tangent _ ht
+  rw [map_add, map_smul, smul_eq_mul] at h
+  linarith
+
+end
+end QBDMathlib.Ch16.Sourced
+```
+
+**Verification Summary:**
+
+Pulling back the interior product of any spacetime vector against the slice volume form isolates its normal component with a minus sign dictated by the timelike normalization $g(u,u)=-1$. The identity operates purely at a single tangent space and does not construct differential forms or integrate across a hypersurface. The Lean 4 kernel accepts the closed proof terms using only standard axioms, certifying the logical claims of **Volume Form on the Slice** <Ref id="16.6.3" label="§16.6.3" />.
+
+### 16.6.3.3 Commentary: Choice of Slice Orientation {#16.6.3.3}
+
+:::info[**Sign of the Pulled-Back Volume Form for a Future Unit Normal**]
+:::
+
+On a spacelike slice in Lorentzian signature, the future unit normal $u$ satisfies $g(u, u) = -1$ rather than the positive unit normalization of Euclidean geometry. Any spacetime vector $v$ splits into a part tangent to the slice, which disappears when contracted with the volume form and pulled back, and a normal part proportional to $u$. Because the timelike inner product flips the sign of that normal projection, the pulled-back volume form satisfies $L(v) = -g(v, u) L(u)$ and carries the metric signature directly into the slice integrand.
+
+That minus sign is physically essential rather than a cosmetic convention. Since the slice orientation makes $L(u)$ positive, the ratio $L(v)/L(u)$ evaluates to $-g(v, u)$ and reverses sign relative to a spacelike normal. In the off-shell Stokes relation, this Lorentzian sign cancels the negative prefactor multiplying the regulated volume term $J_\epsilon$ and aligns the bulk flux of the linearized Einstein tensor with the oriented difference between boundary modular energy and horizon area variation. The orientation fixes the order of subtraction without imposing a positivity condition on the result.
+
+---
+
+### 16.6.4 Lemma: Oriented Charge Identity {#16.6.4}
+
+:::info[**Boundary and Horizon Charge Balance from the Oriented Flux Integral**]
+:::
+
+Suppose a ball $b$ has matched regulated charges with $G>0$, raised field $v=F(\xi_b,\cdot)^\sharp$, future unit normal $u$, slice pullback $L(w)=\jmath^\ast(\iota_w\mathrm{vol})$ with $L(u)>0$, and the following relations for $\epsilon>0$ and limits as $\epsilon\downarrow0$,
+
+$$
+\begin{aligned}
+Q_{\mathrm{out}}-Q_{\mathrm{in}}
+&=\int\mathrm{d}\chi=-\frac{2J_\epsilon}{16\pi G},\\
+Q_{\mathrm{out}}&\longrightarrow h_b,\qquad
+Q_{\mathrm{in}}\longrightarrow\frac{2\pi}{8\pi G}\,\delta\mathrm{Area}_b,\\
+J_\epsilon&\longrightarrow
+\int_{\Sigma_b}\frac{L(v)}{L(u)}\,\mathrm{d}\mathrm{vol}_{\Sigma_b}.
+\end{aligned}
+$$
+
+Then the charge difference satisfies
+
+$$
+h_b-a_b=\frac{B_b(F)}{8\pi G},\qquad
+a_b=\frac{\delta\mathrm{Area}_b}{4G}.
+$$
+
+### 16.6.4.1 Proof: Oriented Charge Identity {#16.6.4.1}
+
+:::tip[**Charge Difference by Matching Regulated Limits to the Normal Pullback**]
+:::
+
+**I. Sign of the Volume Term**
+
+The raised field pairs with the normal to give the gravitational density $g(v,u)=\xi_b^i u^j F_{ij}$ almost everywhere on the slice (**Sourced Residual** <Ref id="16.6.1" label="§16.6.1" />). The normal pullback satisfies $L(v)=-g(v,u)L(u)$ (**Volume Form on the Slice** <Ref id="16.6.3" label="§16.6.3" />). Since $L(u)>0$, the prescribed volume limit becomes
+
+$$
+\begin{aligned}
+\lim_{\epsilon\downarrow0}J_\epsilon
+&=\int_{\Sigma_b}\frac{-g(v,u)L(u)}{L(u)}\,\mathrm{d}\mathrm{vol}_{\Sigma_b}\\
+&=-\int_{\Sigma_b}\xi_b^i u^j F_{ij}\,\mathrm{d}\mathrm{vol}_{\Sigma_b}
+=-B_b(F).
+\end{aligned}
+$$
+
+**II. Oriented Boundary Difference**
+
+The boundary orientation subtracts the inner charge from the outer one (**Wald Stokes Identity** <Ref id="16.5.5" label="§16.5.5" />). The horizon coefficient reduces to
+
+$$
+\frac{2\pi}{8\pi G}\,\delta\mathrm{Area}_b
+=\frac{\delta\mathrm{Area}_b}{4G}=a_b.
+$$
+
+Consequently $\lim_{\epsilon\downarrow0}(Q_{\mathrm{out}}-Q_{\mathrm{in}})=h_b-a_b$.
+
+**III. Equality of the Regulated Limits**
+
+For every positive regulator the same difference equals $-2J_\epsilon/(16\pi G)$. Uniqueness of the limit and $G>0$ yield
+
+$$
+h_b-a_b
+=-\frac{2}{16\pi G}\lim_{\epsilon\downarrow0}J_\epsilon
+=\frac{-2(-B_b(F))}{16\pi G}
+=\frac{B_b(F)}{8\pi G}.
+$$
+
+Q.E.D.
+
+### 16.6.4.2 Type-Theoretic Validation via Lean 4 and Mathlib {#16.6.4.2}
+
+:::note[**Lean 4 Encoding of Oriented Charge Identity via Regulated Charge Limits**]
+:::
+
+Type-theoretic certification of the charge-balance identity $h_b - a_b = B_b(F)/(8\pi G)$ established in **Oriented Charge Identity** <Ref id="16.6.4" label="§16.6.4" /> proceeds via the following verification strategy:
+
+1.  **Model:** The sourced perturbation data and regulated charge structure on a ball $b$ from **Sourced Residual** <Ref id="16.6.1" label="§16.6.1" />, supplying boundary and horizon charge limits, the off-shell Stokes relation at regulator $\epsilon>0$, almost-everywhere pairing of the raised vector against the slice normal, and the pullback limit of the volume term $J_\epsilon$.
+2.  **Certified Claims:** The certified lemma establishes the exact charge balance $h_b - a_b = B_b(F)/(8\pi G)$ for **Oriented Charge Identity** <Ref id="16.6.4" label="§16.6.4" /> by applying **Volume Form on the Slice** <Ref id="16.6.3" label="§16.6.3" /> almost everywhere under the slice measure, cancelling the positive slice orientation factor, and equating the two $\epsilon\downarrow 0$ limits.
+3.  **Scope Boundary:** The exported theorem is polymorphic over natural dimension $d$, measurable ray index type $X$, and ball-center type $C$, and requires only a single ball $b$ with its charge record without requiring the ball-admissibility predicate or integrability of $F$ or $T$. The perturbation data structure packages $d\ge 3$, matter stress-tensor data, and slice-support conditions, while the proof invokes only positivity $G>0$, the Wald area-charge normalization, and the regulated charge fields including strict positivity of $\mathrm{pull}(u)$. Constructing the Noether-Wald potential $\chi$, justifying counterterm matching, and proving existence of the $\epsilon\downarrow 0$ limits lie outside this certificate.
+
+```lean
+module
+
+public import QBDMathlib.Ch16.L16_6_3_NormalPullback
+
+@[expose] public section
+
+namespace QBDMathlib.Ch16.Sourced
+open Filter MeasureTheory Matrix
+open scoped Topology Interval
+noncomputable section
+
+variable {d : ℕ} {X C : Type*} [MeasurableSpace X] {P : Data d X C}
+
+theorem oriented_charge_identity {b : Ball d C} (q : Charge P b) :
+    P.h b - a P b = B P P.F b / k P := by
+  have j : Tendsto q.J (𝓝[>] 0) (𝓝 (-B P P.F b)) := by
+    unfold B
+    rw [← integral_neg]
+    convert q.pullback using 2
+    apply integral_congr_ae
+    filter_upwards [q.pairing] with p hp
+    rw [normal_pullback, hp, mul_div_cancel_right₀ _ (q.slice p).oriented.ne']
+  have lhs := q.boundary.sub q.horizon
+  rw [wald_area_charge] at lhs
+  have rhs := ((j.const_mul (-2)).div_const (16 * Real.pi * P.G))
+  have he : P.h b - a P b = -2 * -B P P.F b / (16 * Real.pi * P.G) := by
+    apply tendsto_nhds_unique lhs
+    apply rhs.congr'
+    filter_upwards [self_mem_nhdsWithin (a := (0 : ℝ)) (s := Set.Ioi 0)] with ε hε
+    exact ((q.stokes ε hε).trans (q.offShell ε hε)).symm
+  rw [he, k]
+  field_simp [P.positive.ne', Real.pi_ne_zero]
+  ring
+
+end
+end QBDMathlib.Ch16.Sourced
+```
+
+**Verification Summary:**
+
+The difference between the boundary modular energy variation and the normalized horizon area variation $\delta A/(4G)$ equals the weighted bulk gravitational integral divided by $8\pi G$, with the timelike orientation minus sign cancelling the off-shell sign. The identity takes the regulated Stokes relation and the three $\epsilon\downarrow 0$ limits as inputs rather than deriving them from a covariant Lagrangian. The Lean 4 kernel accepts the closed proof terms using only standard axioms, certifying the logical claims of **Oriented Charge Identity** <Ref id="16.6.4" label="§16.6.4" />.
+
+### 16.6.4.3 Commentary: Boundary Charge Conventions {#16.6.4.3}
+
+:::info[**Matching the Boundary and Bulk Signs in the Off-Shell Identity**]
+:::
+
+The off-shell Stokes relation ties two boundary evaluations of the Noether charge, $Q_{\mathrm{out}}$ at the asymptotic ball and $Q_{\mathrm{in}}$ on the interior extremal hemisphere, to a regulated volume integral over the slice between them. Removing the regulator identifies the outer limit with the boundary modular energy $h_b$ and the inner limit with the horizon area variation $a_b$ in entropy units, while the volume limit supplies the oriented bulk flux of the linearized Einstein tensor $F$.
+
+Matching signs and counterterms across both boundaries isolates $h_b - a_b = B_b(F)/(8\pi G)$ as a purely gravitational balance law before bulk matter entropy enters the accounting. If the outer and inner boundaries used incompatible subtraction schemes or an inconsistent sign for the inner charge, a nonzero difference between $h_b$ and $a_b$ could appear even on a vacuum perturbation with $F = 0$. With matched conventions, any discrepancy between boundary modular energy and geometric area directly measures the weighted bulk integral of $F$ alone.
+
+---
+
+### 16.6.5 Lemma: Corrected Entropy Defect {#16.6.5}
+
+:::info[**Boundary Entropy Defect as a Weighted Integral of the Sourced Residual**]
+:::
+
+Assume $G>0$ and, on each admitted ball $b$, matched oriented charge data, integrable slice densities for $F$ and $T$, and the corrected entropy and bulk modular relations with vanishing combined remainder,
+
+$$
+\delta S_A=a_b+s_b+e_b,\qquad s_b=B_b(T),\qquad e_b=0.
+$$
+
+Then the boundary defect on every such ball satisfies
+
+$$
+h_b-\delta S_A=\frac{B_b(E)}{8\pi G},\qquad E=F-8\pi G T.
+$$
+
+### 16.6.5.1 Proof: Corrected Entropy Defect {#16.6.5.1}
+
+:::tip[**Subtraction of the Bulk Modular Term from the Charge Balance**]
+:::
+
+**I. Integration of the Residual**
+
+Fix an admitted ball $b$. The same slice measure and modular weight enter the two terms of the residual (**Sourced Residual** <Ref id="16.6.1" label="§16.6.1" />). Contracting first and then using integrability of both densities yields
+
+$$
+\begin{aligned}
+\xi_b^i u^j E_{ij}
+&=\xi_b^i u^j F_{ij}-8\pi G\,\xi_b^i u^j T_{ij},\\
+B_b(E)
+&=\int_{\Sigma_b}\bigl(\xi_b^i u^j F_{ij}
+-8\pi G\,\xi_b^i u^j T_{ij}\bigr)\,\mathrm{d}\mathrm{vol}_{\Sigma_b}\\
+&=B_b(F)-8\pi G B_b(T).
+\end{aligned}
+$$
+
+**II. Cancellation of the Combined Remainder**
+
+The cancellation hypothesis concerns the sum $e_b$ of the remaining local and quantum contributions (**Sourced Residual** <Ref id="16.6.1" label="§16.6.1" />). Substituting the bulk modular relation and this single cancellation yields
+
+$$
+\delta S_A-a_b=s_b+e_b=B_b(T)+0=B_b(T).
+$$
+
+**III. Normalized Defect**
+
+The matched charges give $h_b-a_b=B_b(F)/(8\pi G)$ (**Oriented Charge Identity** <Ref id="16.6.4" label="§16.6.4" />). Since $8\pi G>0$, subtracting the entropy correction yields
+
+$$
+\begin{aligned}
+h_b-\delta S_A
+&=(h_b-a_b)-(\delta S_A-a_b)\\
+&=\frac{B_b(F)}{8\pi G}-B_b(T)
+=\frac{B_b(F)-8\pi G B_b(T)}{8\pi G}.
+\end{aligned}
+$$
+
+The integrated residual therefore gives
+
+$$
+\boxed{h_b-\delta S_A=\frac{B_b(E)}{8\pi G}\qquad(b\ \text{admitted})}.
+$$
+
+Q.E.D.
+
+### 16.6.5.2 Type-Theoretic Validation via Lean 4 and Mathlib {#16.6.5.2}
+
+:::note[**Lean 4 Encoding of Corrected Entropy Defect via Linearized Integral Subtraction**]
+:::
+
+Type-theoretic certification of the entropy defect identity $h_b - \delta S_A = B_b(E)/(8\pi G)$ established in **Corrected Entropy Defect** <Ref id="16.6.5" label="§16.6.5" /> proceeds via the following verification strategy:
+
+1.  **Model:** The sourced perturbation data and comparison package from **Sourced Residual** <Ref id="16.6.1" label="§16.6.1" />, pairing gravitational and matter densities $F$ and $T$ with the sourced residual $E = F - 8\pi G T$, integrable slice densities, corrected entropy decomposition, bulk modular relation, and vanishing remainder on admitted balls.
+2.  **Certified Claims:** The certified lemma establishes the entropy defect identity $h_b - \delta S_A = B_b(E)/(8\pi G)$ on every admitted ball $b$ for **Corrected Entropy Defect** <Ref id="16.6.5" label="§16.6.5" /> by combining integral linearity for $E = F - 8\pi G T$ with **Oriented Charge Identity** <Ref id="16.6.4" label="§16.6.4" />.
+3.  **Scope Boundary:** The exported theorem is polymorphic over natural dimension $d$, measurable ray index type $X$, and center type $C$, quantified over any ball $b$ satisfying the admissibility predicate. The proof invokes every field of the comparison package (charge record, integrability of both $F$ and $T$ densities, corrected entropy relation, bulk modular identity, and remainder cancellation) together with $G>0$, while unused fields of the ambient data structure such as $d\ge 3$ and slice support remain packaged. Proving the quantum extremal surface entropy correction or the bulk modular Hamiltonian identity from quantum field theory lies outside this certificate.
+
+```lean
+module
+
+public import QBDMathlib.Ch16.L16_6_4_OrientedChargeIdentity
+
+@[expose] public section
+
+namespace QBDMathlib.Ch16.Sourced
+open Filter MeasureTheory Matrix
+open scoped Topology Interval
+noncomputable section
+
+variable {d : ℕ} {X C : Type*} [MeasurableSpace X] {P : Data d X C}
+
+private theorem residual_integral (q : Comparison P) {b : Ball d C} (hb : Test P b) :
+    B P (E P) b = B P P.F b - k P * B P P.T b := by
+  unfold B
+  rw [← integral_const_mul, ← integral_sub (q.finiteF b hb) ((q.finiteT b hb).const_mul _)]
+  apply integral_congr_ae
+  filter_upwards with p
+  change P.weight b p * boostQuadratic (P.F.1 p - k P • P.T.1 p) b.1 = _
+  simp only [density, boostQuadratic, sub_mulVec, smul_mulVec, dotProduct_sub,
+    dotProduct_smul, smul_eq_mul]
+  ring
+
+theorem corrected_entropy_defect (q : Comparison P) {b : Ball d C} (hb : Test P b) :
+    P.h b - P.entropy b = B P (E P) b / k P := by
+  have hk : 0 < k P := by unfold k; have := P.positive; positivity
+  rw [q.corrected b hb, q.modular b hb, q.cancellation b hb, residual_integral q hb,
+    sub_div, mul_div_cancel_left₀ _ hk.ne', ← oriented_charge_identity (q.charge b hb)]
+  ring
+
+end
+end QBDMathlib.Ch16.Sourced
+```
+
+**Verification Summary:**
+
+Subtracting the corrected entanglement entropy variation from the boundary modular energy variation isolates the weighted bulk integral of the sourced gravitational residual $E = F - 8\pi G T$. The cancellation requires both gravitational and matter densities to be integrable and the combined remainder term $e_b$ to vanish on admitted balls, without requiring individual local or quantum contributions to vanish separately. The Lean 4 kernel accepts the closed proof terms using only standard axioms, certifying the logical claims of **Corrected Entropy Defect** <Ref id="16.6.5" label="§16.6.5" />.
+
+### 16.6.5.3 Commentary: Bulk Entropy Correction {#16.6.5.3}
+
+:::info[**Role of Modular Energy in Isolating the Sourced Residual**]
+:::
+
+For a bulk matter perturbation, the boundary entanglement variation $\delta S_A$ includes the geometric area variation $a_b$, the bulk entropy variation $s_b$ and any remainder $e_b$. Subtracting the corrected entropy from the boundary modular energy shifts the pure gravitational difference $h_b - a_b$ by $-s_b - e_b$. Identifying $s_b$ with the bulk modular integral $B_b(T)$ and setting the remainder $e_b$ to zero merges the matter entropy directly with the gravitational flux inside one linear functional.
+
+This cancellation explains why the boundary first law tests the sourced field equation rather than forcing the bulk to remain empty. Because both $F$ and $T$ enter through the same weighted slice integral $B_b$, the boundary defect $h_b - \delta S_A$ equals $B_b(E)/(8\pi G)$ for the combined residual $E = F - 8\pi G T$. A nonzero matter source is compatible with a vanishing defect whenever $F = 8\pi G T$. With zero remainder, the area and bulk entropy variations then sum to the modular energy variation $h_b$. Only at fixed $h_b$ must a change in one contribution be offset by an equal and opposite change in the other.
+
+---
+
+### 16.6.6 Lemma: Tangential Contractions {#16.6.6}
+
+:::info[**Vanishing Frame Contractions from Ball Data on Admitted Slices**]
+:::
+
+Suppose that for each admitted pair of frame direction and time $(\eta,\tau)$, every center $c$ in the center domain $\mathcal C$ and every positive radius $r$, the ball $b=(\eta,\tau,c,r)$ has matched charge data with $G>0$, integrable gravitational and matter densities, the entropy relations
+
+$$
+\delta S_A=a_b+s_b+e_b,\qquad s_b=B_b(T),\qquad e_b=0,\qquad h_b=\delta S_A,
+$$
+
+and a coarea representation with a continuous shell density $f_{\eta,\tau,c}$ independent of $r$,
+
+$$
+B_b(E)=\lambda_b\int_0^r(r^2-\rho^2)f_{\eta,\tau,c}(\rho)\,\mathrm{d}\rho,
+\qquad\lambda_b\ne0,
+$$
+
+with injectivity on each admitted slice in the form
+
+$$
+\bigl[\forall c\in\mathcal C,\ \forall \rho>0,\ f_{\eta,\tau,c}(\rho)=0\bigr]
+\quad\Longrightarrow\quad
+\bigl[\forall p\text{ on }(\eta,\tau),\ \eta^\top E_\parallel(p)\eta=0\bigr].
+$$
+
+Then the contraction $\eta^\top E_\parallel(p)\eta$ of the tangential block is zero at every event $p$ on every admitted translated slice $(\eta,\tau)$.
+
+### 16.6.6.1 Proof: Tangential Contractions {#16.6.6.1}
+
+:::tip[**Recovery of Slice Densities by Radius Differentiation and Shell Inversion**]
+:::
+
+**I. Removal of the Ball Prefactor**
+
+Fix an admitted pair $(\eta,\tau)$. Here $\eta$ denotes the frame direction written $u$ in the validation. The slice integral uses $u$ for the future unit normal and includes the frame normalization in the weight (**Sourced Residual** <Ref id="16.6.1" label="§16.6.1" />). Fix any $c\in\mathcal C$ and let $f$ denote $f_{\eta,\tau,c}$. For every $r>0$ the charge and entropy comparison expresses the first-law defect as a residual integral (**Corrected Entropy Defect** <Ref id="16.6.5" label="§16.6.5" />). Substitution of the first law and coarea formula gives
+
+$$
+0=h_b-\delta S_A=\frac{B_b(E)}{8\pi G}
+=\frac{\lambda_b}{8\pi G}\int_0^r(r^2-\rho^2)f(\rho)\,\mathrm{d}\rho .
+$$
+
+The prefactor $\lambda_b$ may depend on $r$. Multiplication by $8\pi G/\lambda_b$ at each radius yields an identity on the entire positive interval,
+
+$$
+I(r)=\int_0^r(r^2-\rho^2)f(\rho)\,\mathrm{d}\rho=0\qquad(r>0).
+$$
+
+**II. Recovery of the Shell Density**
+
+Differentiation with respect to the radius removes the quadratic ball weight (**Radon Injectivity & Boost Polarization** <Ref id="16.5.6" label="§16.5.6" />). Let $A(r)=\int_0^r f(\rho)\,\mathrm{d}\rho$ and $C(r)=\int_0^r \rho^2 f(\rho)\,\mathrm{d}\rho$ denote the two primitives. Continuity gives $A'(r)=f(r)$ and $C'(r)=r^2 f(r)$. Hence
+
+$$
+\begin{aligned}
+I(r)&=r^2 A(r)-C(r),\\
+0=I'(r)&=2r A(r)+r^2 f(r)-r^2 f(r)=2r A(r).
+\end{aligned}
+$$
+
+Division by $2r>0$ yields $A(r)=0$ throughout the positive interval. Differentiating this identity gives $f(r)=A'(r)=0$ there.
+
+**III. Injectivity on the Translated Slice**
+
+The center was arbitrary, so the shell data vanish for all centers and positive radii on the fixed slice. The assumed injectivity for this residual yields
+
+$$
+\eta^\top E_\parallel(p)\eta=0
+\qquad\bigl(p=(x,z),\ z>0,\ \mathrm{time}_\eta(x)=\tau\bigr).
+$$
+
+The argument applies to each admitted pair $(\eta,\tau)$.
+
+Q.E.D.
+
+### 16.6.6.2 Type-Theoretic Validation via Lean 4 and Mathlib {#16.6.6.2}
+
+:::note[**Lean 4 Encoding of Tangential Contractions via Ball Transform Injectivity**]
+:::
+
+Type-theoretic certification of the slicewise quadratic contraction vanishing established in **Tangential Contractions** <Ref id="16.6.6" label="§16.6.6" /> proceeds via the following verification strategy:
+
+1.  **Model:** The sourced perturbation data and comparison package from **Sourced Residual** <Ref id="16.6.1" label="§16.6.1" />, augmented by a ball-transform interface encoding a continuous shell density on each admitted slice, a nonzero ball prefactor, a coarea factorization of $B_b(E)$, and slicewise transform injectivity.
+2.  **Certified Claims:** The certified lemma establishes that under the boundary first law $h_b = \delta S_A$ on all admitted balls, the quadratic frame contraction of the tangential residual $E$ vanishes at every bulk event lying on any admitted translated slice $(u,\tau)$ for **Tangential Contractions** <Ref id="16.6.6" label="§16.6.6" />.
+3.  **Scope Boundary:** The exported theorem is polymorphic over natural dimension $d$, measurable ray index type $X$, and center type $C$, taking the comparison package, transform interface, and boundary first law as inputs. The derivation invokes **Corrected Entropy Defect** <Ref id="16.6.5" label="§16.6.5" />, positivity $G>0$, the shell-integral inversion lemma, and all four fields of the transform interface (nonzero prefactor, shell continuity, coarea factorization, and injectivity). The companion Poincaré specialization in `QBDMathlib.Ch16.SourcedPoincare` proves integrable ball inversion directly via weighted balls and Gaussian separation without constructing a shell-coarea formula.
+
+```lean
+module
+
+public import QBDMathlib.Ch16.L16_6_5_CorrectedEntropyDefect
+
+@[expose] public section
+
+namespace QBDMathlib.Ch16.Sourced
+open Filter MeasureTheory Matrix
+open scoped Topology Interval
+noncomputable section
+
+variable {d : ℕ} {X C : Type*} [MeasurableSpace X] {P : Data d X C}
+
+theorem tangential_contractions (q : Comparison P) (r : Transform P) (law : FirstLaw P)
+    (u : Frame d) (τ : ℝ) (hu : P.admitted u τ) (p : Event X) (hp : P.time u p.1 = τ) :
+    boostQuadratic ((E P).1 p) u = 0 := by
+  apply r.injective u τ hu _ p hp
+  intro c R hR
+  refine (vanishing_ball_integrals (r.regular u τ hu c) (fun s hs => ?_) R hR).2
+  let b : Ball d C := (u, τ, c, ⟨s, hs⟩)
+  have hb : Test P b := hu
+  have h := corrected_entropy_defect q hb
+  rw [law b hb, sub_self, r.coarea b hb] at h
+  have hk : 0 < k P := by unfold k; have := P.positive; positivity
+  exact (mul_eq_zero.mp ((div_eq_iff hk.ne').mp h.symm |>.trans (zero_mul _))).resolve_left
+    (r.nonzero b hb)
+
+end
+end QBDMathlib.Ch16.Sourced
+```
+
+**Verification Summary:**
+
+Whenever the boundary first law holds across all admitted balls of varying radii, the continuous shell integral vanishes identically and forces the quadratic contraction of the tangential residual to vanish everywhere on each admitted slice. The deduction relies on the abstract coarea factorization and injectivity hypotheses rather than proving spherical-mean inversion inside the module. The Lean 4 kernel accepts the closed proof terms using only standard axioms, certifying the logical claims of **Tangential Contractions** <Ref id="16.6.6" label="§16.6.6" />.
+
+### 16.6.6.3 Commentary: Coverage of Ball Data {#16.6.6.3}
+
+:::info[**Residual Components Tested by the Admitted Ball Transform**]
+:::
+
+Holding a frame direction $\eta$ and a translated slice time $\tau$ fixed, varying the ball center $c$ and positive radius $r$ sweeps a parabolic-weighted family of integrals across that spacelike slice. Differentiating in radius strips off the $(r^2 - \rho^2)$ weight to recover the shell densities $f_{\eta,\tau,c}(\rho)$, and injectivity of the slice transform converts vanishing shell data into pointwise vanishing of the quadratic contraction $\eta^\top E_\parallel(p)\eta$ at every event on the slice.
+
+What those ball integrals resolve is nevertheless restricted by the slices and directions present in the data. On any single slice $(\eta, \tau)$, the entire family of centers and radii probes only one scalar contraction of the tangential block $E_\parallel$ along the fixed normal $\eta$. Pinning down the full symmetric tangential tensor throughout the patch requires translating slices in time to reach every bulk event and varying the timelike frame so that multiple directions cross each point.
+
+---
+
+### 16.6.7 Lemma: Tangential Residual {#16.6.7}
+
+:::info[**Pointwise Vanishing of the Tangential Block from Frame Contractions**]
+:::
+
+Assume the tangential block $E_\parallel(p)$ is symmetric, $\eta^\top E_\parallel(p)\eta=0$ at every event $p$ on each admitted slice $(\eta,\tau)$, and for a fixed time index $t$ every event lies on admitted slices in the directions
+
+$$
+e_t,\qquad e_t\pm\tfrac12 e_i,\qquad
+e_t+\tfrac12 e_i+\tfrac12 e_j
+\quad(i,j\ne t,\ i\ne j),
+$$
+
+where $e_a$ are the coordinate basis vectors. Then $E_\parallel(p)$ is zero at every event $p$.
+
+### 16.6.7.1 Proof: Tangential Residual {#16.6.7.1}
+
+:::tip[**Tensor Polarization through Opposite and Paired Boosts**]
+:::
+
+**I. Tests through a Common Event**
+
+Fix $p=(x,z)$ with $z>0$. Let $M=E_\parallel(p)$ and $q(\eta)=\eta^\top M\eta$ denote the matrix and its quadratic form at this event. For each required direction $\eta$, coverage admits the slice through $p$ at $\tau=\mathrm{time}_\eta(x)$. The assumed vanishing of the frame contraction therefore gives $q(\eta)=0$ at $p$ (**Tangential Contractions** <Ref id="16.6.6" label="§16.6.6" />). In particular,
+
+$$
+M_{tt}=q(e_t)=0.
+$$
+
+**II. Opposite Single Boosts**
+
+Opposite velocities isolate the odd and even parts of the quadratic form (**Radon Injectivity & Boost Polarization** <Ref id="16.5.6" label="§16.5.6" />). For $i\ne t$, symmetry yields
+
+$$
+\begin{aligned}
+0=q(e_t+\tfrac12 e_i)&=M_{tt}+M_{ti}+\tfrac14 M_{ii},\\
+0=q(e_t-\tfrac12 e_i)&=M_{tt}-M_{ti}+\tfrac14 M_{ii}.
+\end{aligned}
+$$
+
+Subtraction and addition give $2M_{ti}=0$ and $2M_{tt}+\tfrac12 M_{ii}=0$, respectively. Thus $M_{it}=M_{ti}=M_{ii}=0$.
+
+**III. Paired Boosts and the Remaining Entries**
+
+For distinct $i,j\ne t$, the paired direction $\eta=e_t+\tfrac12 e_i+\tfrac12 e_j$ has spatial speed $\sqrt{(1/2)^2+(1/2)^2}=1/\sqrt2$. Its test gives
+
+$$
+\begin{aligned}
+0&=q(e_t+\tfrac12 e_i+\tfrac12 e_j)\\
+&=M_{tt}+M_{ti}+M_{tj}
++\tfrac14 M_{ii}+\tfrac14 M_{jj}+\tfrac12 M_{ij}\\
+&=\tfrac12 M_{ij}.
+\end{aligned}
+$$
+
+Thus $M_{ij}=M_{ji}=0$. The rest, single and paired directions exhaust the entries of the symmetric matrix, so $E_\parallel(p)=0$ at every event.
+
+Q.E.D.
+
+### 16.6.7.2 Type-Theoretic Validation via Lean 4 and Mathlib {#16.6.7.2}
+
+:::note[**Lean 4 Encoding of Tangential Residual via Boost Frame Polarization**]
+:::
+
+Type-theoretic certification of the pointwise tangential residual vanishing established in **Tangential Residual** <Ref id="16.6.7" label="§16.6.7" /> proceeds via the following verification strategy:
+
+1.  **Model:** The sourced perturbation data from **Sourced Residual** <Ref id="16.6.1" label="§16.6.1" /> paired with a frame-coverage structure specifying symmetry of the tangential residual matrix $(E_p)^\top = E_p$, a distinguished timelike index $t$, and admissibility of the rest frame, single-boost frames at velocity $\pm 1/2$, and paired-boost frames with two spatial components of $1/2$ (speed $1/\sqrt 2$) through every ray point $x\in X$.
+2.  **Certified Claims:** The certified lemma establishes that vanishing of all admitted slicewise quadratic contractions implies pointwise vanishing of the full tangential residual matrix $(E_p)_{ij}=0$ at every bulk event $p$ for **Tangential Residual** <Ref id="16.6.7" label="§16.6.7" />, via polarization over the rest, single-boost, and paired-boost frames.
+3.  **Scope Boundary:** The exported theorem is polymorphic over natural dimension $d$, measurable ray index type $X$, and center type $C$, taking only the coverage structure and the slicewise quadratic-vanishing hypothesis without requiring comparison or transform data. All fields of the coverage structure are invoked, while metric signature, gravitational coupling, and radial components of $E$ remain packaged in the ambient data record without being used. Verifying that a specific boundary domain admits all required boosted slices through each bulk point lies outside this algebraic polarization certificate.
+
+```lean
+module
+
+public import QBDMathlib.Ch16.L16_6_6_TangentialContractions
+
+@[expose] public section
+
+namespace QBDMathlib.Ch16.Sourced
+open Filter MeasureTheory Matrix
+open scoped Topology Interval
+noncomputable section
+
+variable {d : ℕ} {X C : Type*} [MeasurableSpace X] {P : Data d X C}
+
+theorem tangential_residual (f : Coverage P)
+    (tested : ∀ u τ, P.admitted u τ → ∀ p : Event X, P.time u p.1 = τ →
+      boostQuadratic ((E P).1 p) u = 0) : Tangential P := by
+  intro p
+  have atPoint (u : Frame d) (hu : Through P p.1 u) := tested u _ hu p rfl
+  exact boost_polarization f.t _ (f.symm p) (v := 1/2) (w := 1/2) (by norm_num) (by norm_num)
+    (atPoint _ (f.rest p.1))
+    (fun i hi => atPoint _ (f.plus p.1 i hi))
+    (fun i hi => atPoint _ (f.minus p.1 i hi))
+    (fun i j hi hj hij => atPoint _ (f.pair p.1 i j hi hj hij))
+
+end
+end QBDMathlib.Ch16.Sourced
+```
+
+**Verification Summary:**
+
+Vanishing of the tested quadratic forms of a symmetric matrix on a rest frame, single subluminal boosts at speed $1/2$, and paired boosts with two spatial components of $1/2$ (speed $1/\sqrt 2$) forces every diagonal and off-diagonal tangential component to zero. The result constrains only the tangential block of the sourced residual and leaves its mixed and normal radial components undetermined. The Lean 4 kernel accepts the closed proof terms using only standard axioms, certifying the logical claims of **Tangential Residual** <Ref id="16.6.7" label="§16.6.7" />.
+
+### 16.6.7.3 Commentary: Choice of Local Frames {#16.6.7.3}
+
+:::info[**Information Gained by Varying the Timelike Direction**]
+:::
+
+At a fixed bulk event $p$, the rest frame $e_t$ supplies only the single time-time entry of the symmetric tangential block $E_\parallel(p)$, leaving every mixed time-space and spatial-spatial component unconstrained. Testing opposite boosts $e_t \pm \frac{1}{2}e_i$ isolates the terms linear in the boost velocity from the diagonal spatial entries, while pairwise boosts $e_t + \frac{1}{2}e_i + \frac{1}{2}e_j$ expose every off-diagonal spatial component through bilinear cross terms.
+
+Polarization thus upgrades a finite set of timelike slices passing through $p$ into complete pointwise control over the tangential block without ever leaving the causal cone of timelike normals. Even this full family of boundary boosts remains confined to directions tangent to the conformal boundary, so no choice of local frame rotates a timelike vector into the radial direction. Determining the mixed and normal radial components therefore requires a separate constraint mechanism beyond ball-transform inversion.
+
+---
+
+### 16.6.8 Lemma: Residual Conservation {#16.6.8}
+
+:::info[**Conservation of the Sourced Residual from the Two Divergence Identities**]
+:::
+
+Suppose the divergence $D$ on tensor blocks obeys the linearized Bianchi identity and matter conservation, with linearity on the indicated combination,
+
+$$
+D(F)=0,\qquad D(T)=0,\qquad
+D(F-8\pi G T)=D(F)-8\pi G\,D(T).
+$$
+
+Then the residual $E=F-8\pi G T$ satisfies $D(E)=0$.
+
+### 16.6.8.1 Proof: Residual Conservation {#16.6.8.1}
+
+:::tip[**Residual Divergence by Linearity in the Gravitational and Matter Terms**]
+:::
+
+**I. The Tensor Combination**
+
+The variations $F_{ab}=\delta(G_{ab}+\Lambda g_{ab})$ and $T_{ab}=\delta T^{\mathrm{bulk}}_{ab}$ refer to the same background and perturbative order (**Sourced Residual** <Ref id="16.6.1" label="§16.6.1" />). The coefficient of $T$ in the residual is the same $-8\pi G$ that appears in its weighted integral (**Corrected Entropy Defect** <Ref id="16.6.5" label="§16.6.5" />). Thus
+
+$$
+E_{ab}=\delta(G_{ab}+\Lambda g_{ab})-8\pi G\,\delta T^{\mathrm{bulk}}_{ab}
+=F_{ab}-8\pi G T_{ab}.
+$$
+
+**II. Linearity on the Residual**
+
+At any event $p$ and component $a$, the assumed divergence rule for this combination yields
+
+$$
+D(E)_a(p)=D(F-8\pi G T)_a(p)=D(F)_a(p)-8\pi G\,D(T)_a(p).
+$$
+
+**III. Conservation at Each Event**
+
+The linearized Bianchi identity sets the first term to zero. Matter conservation then gives
+
+$$
+D(E)_a(p)=-8\pi G\,D(T)_a(p)=-8\pi G\cdot 0=0.
+$$
+
+Since $p$ and $a$ were arbitrary, $D(E)=0$.
+
+Q.E.D.
+
+### 16.6.8.2 Type-Theoretic Validation via Lean 4 and Mathlib {#16.6.8.2}
+
+:::note[**Lean 4 Encoding of Residual Conservation via Linearized Divergence Cancellation**]
+:::
+
+Type-theoretic certification of the residual conservation identity $D(E) = 0$ established in **Residual Conservation** <Ref id="16.6.8" label="§16.6.8" /> proceeds via the following verification strategy:
+
+1.  **Model:** The sourced perturbation data from **Sourced Residual** <Ref id="16.6.1" label="§16.6.1" />, an abstract divergence operator $D$ acting on tensor blocks, and a conservation record packaging linearity of $D$ on $F - 8\pi G T$, the linearized Bianchi identity $D(F)=0$, and matter stress-tensor conservation $D(T)=0$.
+2.  **Certified Claims:** The certified lemma establishes that the sourced residual satisfies $D(E) = 0$ for **Residual Conservation** <Ref id="16.6.8" label="§16.6.8" /> directly from linearity and the separate vanishing of $D(F)$ and $D(T)$.
+3.  **Scope Boundary:** The exported theorem is polymorphic over natural dimension $d$, measurable ray index type $X$, center type $C$, and any divergence operator $D$ on tensor blocks. The proof invokes only the three fields of the conservation record and the definition $E = F - 8\pi G T$, without invoking $d\ge 3$, $G>0$, or any measure-theoretic fields of the ambient data. Deriving the covariant divergence formula on anti-de Sitter space, proving the linearized Bianchi identity from diffeomorphism invariance, and establishing covariant matter conservation lie outside this certificate.
+
+```lean
+module
+
+public import QBDMathlib.Ch16.SourcedFirstLawDefs
+
+@[expose] public section
+
+namespace QBDMathlib.Ch16.Sourced
+open Filter MeasureTheory Matrix
+open scoped Topology Interval
+noncomputable section
+
+variable {d : ℕ} {X C : Type*} [MeasurableSpace X] {P : Data d X C}
+
+theorem residual_conservation {D : Divergence d X} (c : Conservation P D) :
+    D (E P) = 0 := by
+  rw [E, c.linear, c.bianchi, c.matter, smul_zero, sub_zero]
+
+end
+end QBDMathlib.Ch16.Sourced
+```
+
+**Verification Summary:**
+
+Because the linearized Einstein tensor and the matter stress-energy perturbation are each divergence-free and the divergence acts linearly on their difference, the sourced residual is itself conserved. The module verifies only this algebraic cancellation and treats the underlying covariant divergence operator and Bianchi identity as external inputs. The Lean 4 kernel accepts the closed proof terms using only standard axioms, certifying the logical claims of **Residual Conservation** <Ref id="16.6.8" label="§16.6.8" />.
+
+### 16.6.8.3 Commentary: Matter Conservation {#16.6.8.3}
+
+:::info[**Compatibility of the Matter Source with the Linearized Bianchi Identity**]
+:::
+
+The linearized gravitational tensor $F$ is automatically divergence-free by the contracted Bianchi identity, whereas covariant conservation of the matter stress variation $T$ is an independent physical constraint on the matter fields. Because the background divergence $D$ acts linearly on the combination $E = F - 8\pi G T$, the sourced residual satisfies $D(E) = 0$ precisely when the matter source respects the same conservation law on the background geometry.
+
+That compatibility condition is the structural bridge from the tangential block fixed by boundary balls to the radial components invisible to tangential boosts. If bulk matter failed to conserve energy and momentum, the divergence of $E$ would carry an external source capable of supporting nonzero mixed or normal residuals even where every tangential component vanishes. Covariant matter conservation closes the system so that vanishing tangential data force the radial components to obey homogeneous radial equations.
+
+---
+
+### 16.6.9 Lemma: Mixed Radial Components {#16.6.9}
+
+:::info[**Vanishing Mixed Radial Components from the Scaled Boundary Limit**]
+:::
+
+Assume $D(E)=0$ and $E_\parallel=0$, with each mixed component $m_i(z)=E^z{}_i(x,z)$ differentiable for $z>0$ at fixed $x$ and tangential index $i$, and suppose the mixed constraint under these hypotheses reduces to the following radial equation with the stated rescaled limit,
+
+$$
+m_i'(z)-\frac{d+1}{z}m_i(z)=0,\qquad
+\lim_{z\downarrow0}z^{-(d+1)}m_i(z)=0.
+$$
+
+Then $E^z{}_i(x,z)$ is zero for all $i,x$ and $z>0$.
+
+### 16.6.9.1 Proof: Mixed Radial Components {#16.6.9.1}
+
+:::tip[**Solution of the Mixed Radial Constraint via an Integrating Factor**]
+:::
+
+**I. Reduction along a Fixed Ray**
+
+Fix $i$ and $x$. The conservation input is the vanishing of the full divergence $D(E)$ (**Residual Conservation** <Ref id="16.6.8" label="§16.6.8" />). The tangential input sets all entries of $E_\parallel$ to zero (**Tangential Residual** <Ref id="16.6.7" label="§16.6.7" />). With these two inputs the assumed mixed reduction yields
+
+$$
+m_i'(z)=\frac{d+1}{z}m_i(z)\qquad(z>0).
+$$
+
+**II. Constancy of the Rescaled Component**
+
+The integrating factor for exponent $d+1$ is $z^{-(d+1)}$ (**Radial Constraint Elimination** <Ref id="16.5.7" label="§16.5.7" />). For $z>0$, the product rule yields
+
+$$
+\begin{aligned}
+\frac{\mathrm{d}}{\mathrm{d}z}\bigl(z^{-(d+1)}m_i(z)\bigr)
+&=-(d+1)z^{-(d+2)}m_i(z)+z^{-(d+1)}m_i'(z)\\
+&=z^{-(d+1)}\left(m_i'(z)-\frac{d+1}{z}m_i(z)\right)=0.
+\end{aligned}
+$$
+
+The mean value theorem on any interval $[r,s]$ with $0<r<s$ gives equal endpoint values. Thus $z^{-(d+1)}m_i(z)=C_i(x)$ throughout the ray.
+
+**III. Mixed Boundary Constant**
+
+The prescribed limit fixes the constant,
+
+$$
+C_i(x)=\lim_{z\downarrow0}z^{-(d+1)}m_i(z)=0.
+$$
+
+Multiplication by $z^{d+1}$ yields $E^z{}_i(x,z)=z^{d+1}C_i(x)=0$ for every $i,x$ and $z>0$.
+
+Q.E.D.
+
+### 16.6.9.2 Type-Theoretic Validation via Lean 4 and Mathlib {#16.6.9.2}
+
+:::note[**Lean 4 Encoding of Mixed Radial Components via Radial ODE Elimination**]
+:::
+
+Type-theoretic certification of the vanishing of all mixed radial components $E^z{}_i$ established in **Mixed Radial Components** <Ref id="16.6.9" label="§16.6.9" /> proceeds via the following verification strategy:
+
+1.  **Model:** The sourced perturbation data from **Sourced Residual** <Ref id="16.6.1" label="§16.6.1" />, a divergence operator $D$, and a mixed-radial data structure encoding radial differentiability of $E^z{}_i$ for $z>0$, reduction of $D(E)=0$ with vanishing tangential block to $\partial_z E^z{}_i - ((d+1)/z)E^z{}_i = 0$, and the rescaled boundary limit $z^{-(d+1)} E^z{}_i \to 0$ as $z\downarrow 0$.
+2.  **Certified Claims:** The certified lemma establishes that conservation $D(E)=0$ together with vanishing of the tangential residual forces every mixed radial component $E^z{}_i(x,z)$ to vanish for all $z>0$ in **Mixed Radial Components** <Ref id="16.6.9" label="§16.6.9" />.
+3.  **Scope Boundary:** The exported theorem is polymorphic over natural dimension $d$, measurable ray index type $X$, center type $C$, and divergence operator $D$, requiring only the mixed-radial data, residual conservation, and tangential vanishing. All three fields of the mixed-radial structure (differentiability, ODE reduction with exponent $d+1$, and rescaled boundary limit) are invoked via the radial constraint elimination lemma, while ambient metric and ball-comparison fields remain unused. Deriving the AdS Christoffel-symbol reduction of $\nabla_a E^a{}_i = 0$ and verifying the boundary falloff from Fefferman-Graham asymptotics lie outside this module.
+
+```lean
+module
+
+public import QBDMathlib.Ch16.SourcedFirstLawDefs
+
+@[expose] public section
+
+namespace QBDMathlib.Ch16.Sourced
+open Filter MeasureTheory Matrix
+open scoped Topology Interval
+noncomputable section
+
+variable {d : ℕ} {X C : Type*} [MeasurableSpace X] {P : Data d X C}
+
+theorem mixed_radial_components {D : Divergence d X} (m : MixedData P D)
+    (hc : D (E P) = 0) (ht : Tangential P) : Mixed P :=
+  fun i x => radial_constraint_vanishes _ (d + 1 : ℝ) (m.diff i x)
+    (m.reduce hc ht i x) (m.limit i x)
+
+end
+end QBDMathlib.Ch16.Sourced
+```
+
+**Verification Summary:**
+
+Once the tangential residual vanishes, conservation reduces each mixed radial component to a first-order radial equation whose homogeneous mode scales as $z^{d+1}$ and is ruled out by the rescaled boundary limit. Without the rescaled $z^{-(d+1)}$ decay condition, a nonzero homogeneous mixed mode could survive despite conservation. The Lean 4 kernel accepts the closed proof terms using only standard axioms, certifying the logical claims of **Mixed Radial Components** <Ref id="16.6.9" label="§16.6.9" />.
+
+### 16.6.9.3 Commentary: Mixed Radial Boundary Data {#16.6.9.3}
+
+:::info[**Mixed Residual Mode Excluded by the Rescaled Boundary Limit**]
+:::
+
+Once the tangential residual $E_\parallel$ vanishes everywhere and $E$ is conserved, each mixed radial-tangential component $m_i(z) = E^z{}_i(x, z)$ decouples from tangential derivatives and obeys a first-order homogeneous scaling equation $m_i'(z) - \frac{d+1}{z}m_i(z) = 0$. Every solution at fixed boundary position $x$ is a constant multiple of $z^{d+1}$, meaning that bulk conservation and vanishing tangential data alone leave an undetermined power-law residual mode growing steadily into the interior at positive depth.
+
+Because $z^{d+1}$ already approaches zero at the conformal boundary for every dimension $d \ge 3$, requiring only unscaled decay $m_i(z) \to 0$ cannot distinguish a vanishing mixed residual from a spurious power-law mode with arbitrary boundary amplitude. The rescaled limit $\lim_{z\downarrow 0} z^{-(d+1)} m_i(z) = 0$ strips away that geometric falloff factor and measures the integration constant directly, forcing it to vanish and eliminating $E^z{}_i$ at every positive depth throughout the bulk interior.
+
+---
+
+### 16.6.10 Lemma: Normal Radial Component {#16.6.10}
+
+:::info[**Vanishing Normal Component from the Scaled Radial Limit**]
+:::
+
+Given $D(E)=0$, $E_\parallel=0$ and $E^z{}_i=0$ for every tangential $i$, assume that at each fixed $x$ the normal component $n(z)=E^z{}_z(x,z)$ is differentiable for $z>0$ and the normal constraint reduces to the following equation with its own rescaled limit,
+
+$$
+n'(z)-\frac{d}{z}n(z)=0,\qquad
+\lim_{z\downarrow0}z^{-d}n(z)=0.
+$$
+
+Then the normal component $E^z{}_z(x,z)$ is zero for every $x$ and $z>0$.
+
+### 16.6.10.1 Proof: Normal Radial Component {#16.6.10.1}
+
+:::tip[**Elimination of the Normal Mode by Its Rescaled Boundary Value**]
+:::
+
+**I. Normal Constraint after Mixed Vanishing**
+
+The conservation hypothesis supplies the normal equation $D(E)_z=0$ (**Residual Conservation** <Ref id="16.6.8" label="§16.6.8" />). The tangential block vanishes by hypothesis (**Tangential Residual** <Ref id="16.6.7" label="§16.6.7" />). The additional mixed input sets $E^z{}_i(x,z)=0$ for all tangential $i$ along each ray (**Mixed Radial Components** <Ref id="16.6.9" label="§16.6.9" />). Under these three conditions the assumed normal reduction gives $n'(z)=(d/z)n(z)$ at fixed $x$.
+
+**II. Propagation between Positive Radii**
+
+For the normal exponent $d$, division by $z^d$ removes the homogeneous radial factor (**Radial Constraint Elimination** <Ref id="16.5.7" label="§16.5.7" />). On the positive ray,
+
+$$
+\frac{\mathrm{d}}{\mathrm{d}z}\left(\frac{n(z)}{z^d}\right)
+=\frac{z^d n'(z)-d z^{d-1}n(z)}{z^{2d}}
+=\frac{z^d(d/z)n(z)-d z^{d-1}n(z)}{z^{2d}}=0.
+$$
+
+For $0<r<z$ the mean value theorem on $[r,z]$ therefore yields
+
+$$
+\frac{n(z)}{z^d}=\frac{n(r)}{r^d},\qquad
+n(z)=z^d r^{-d}n(r).
+$$
+
+**III. Normal Boundary Value**
+
+Holding $z>0$ fixed and taking $r\downarrow0$ yields
+
+$$
+E^z{}_z(x,z)=z^d\lim_{r\downarrow0}r^{-d}n(r)=z^d\cdot0=0.
+$$
+
+This holds on every ray.
+
+Q.E.D.
+
+### 16.6.10.2 Type-Theoretic Validation via Lean 4 and Mathlib {#16.6.10.2}
+
+:::note[**Lean 4 Encoding of Normal Radial Component via Radial ODE Elimination**]
+:::
+
+Type-theoretic certification of the vanishing of the normal radial component $E^z{}_z$ established in **Normal Radial Component** <Ref id="16.6.10" label="§16.6.10" /> proceeds via the following verification strategy:
+
+1.  **Model:** The sourced perturbation data from **Sourced Residual** <Ref id="16.6.1" label="§16.6.1" />, a divergence operator $D$, and a normal-radial data structure encoding radial differentiability of $E^z{}_z$ for $z>0$, reduction of $D(E)=0$ with vanishing tangential and mixed blocks to $\partial_z E^z{}_z - (d/z)E^z{}_z = 0$, and the rescaled boundary limit $z^{-d} E^z{}_z \to 0$ as $z\downarrow 0$.
+2.  **Certified Claims:** The certified lemma establishes that conservation $D(E)=0$ together with vanishing of both the tangential and mixed radial blocks forces the normal radial component $E^z{}_z(x,z)$ to vanish for all $z>0$ in **Normal Radial Component** <Ref id="16.6.10" label="§16.6.10" />.
+3.  **Scope Boundary:** The exported theorem is polymorphic over natural dimension $d$, measurable ray index type $X$, center type $C$, and divergence operator $D$, taking the normal-radial data together with conservation, tangential vanishing, and mixed vanishing. All three fields of the normal-radial structure (differentiability, ODE reduction with exponent $d$, and rescaled boundary limit) are invoked, while ambient ball-comparison and transform fields remain unused. Deriving the radial component of the AdS divergence identity and proving the $z^{-d}$ boundary falloff from bulk matter asymptotics lie outside this certificate.
+
+```lean
+module
+
+public import QBDMathlib.Ch16.SourcedFirstLawDefs
+
+@[expose] public section
+
+namespace QBDMathlib.Ch16.Sourced
+open Filter MeasureTheory Matrix
+open scoped Topology Interval
+noncomputable section
+
+variable {d : ℕ} {X C : Type*} [MeasurableSpace X] {P : Data d X C}
+
+theorem normal_radial_component {D : Divergence d X} (n : NormalData P D)
+    (hc : D (E P) = 0) (ht : Tangential P) (hm : Mixed P) : Normal P :=
+  fun x => radial_constraint_vanishes _ (d : ℝ) (n.diff x)
+    (n.reduce hc ht hm x) (n.limit x)
+
+end
+end QBDMathlib.Ch16.Sourced
+```
+
+**Verification Summary:**
+
+With the tangential and mixed components already zero, conservation constrains the normal radial component to a homogeneous mode proportional to $z^d$, which vanishes under the rescaled boundary limit. Unscaled decay $E^z{}_z \to 0$ alone would not exclude a constant multiple of $z^d$. The Lean 4 kernel accepts the closed proof terms using only standard axioms, certifying the logical claims of **Normal Radial Component** <Ref id="16.6.10" label="§16.6.10" />.
+
+### 16.6.10.3 Commentary: Normal Boundary Data {#16.6.10.3}
+
+:::info[**Persistence of a Normal Residual Mode under Unscaled Decay**]
+:::
+
+With the tangential block and all mixed radial components already eliminated, the remaining conservation constraint reduces to a single radial scaling law $n'(z) - \frac{d}{z}n(z) = 0$ for the normal component $n(z) = E^z{}_z(x, z)$. Its general solution at fixed boundary coordinates $x$ is a constant multiple of $z^d$, which decays one radial power more slowly than the mixed mode near the conformal boundary and carries one free amplitude per boundary point.
+
+Unscaled boundary decay $n(z) \to 0$ is satisfied automatically by every such power-law profile and therefore allows a nonzero normal residual mode to persist at all positive depths $z > 0$. Excluding that persistent mode requires the matched rescaled boundary condition $\lim_{z\downarrow 0} z^{-d} n(z) = 0$, which fixes the integration constant to zero and completes the pointwise equivalence between the boundary first law and the sourced linearized field equation.
+
+---
+
+### 16.6.11 Proof: Sourced First-Law Equivalence {#16.6.11}
+
+:::tip[**Reconstruction from the Oriented Entropy Defect and Conserved Radial Constraints**]
+:::
+
+**I. Common Charge and Entropy Comparison**
+
+Fix an admitted ball $b$. The off-shell charge relation compares the outer boundary with the inner surface in the order $Q_{\mathrm{out}}-Q_{\mathrm{in}}$. Let $u$ denote the future unit normal, $v=F(\xi_b,\cdot)^\sharp$ and $L(w)=\jmath^\ast(\iota_w\mathrm{vol})$ the pullback to the slice. Since $g(u,u)=-1$ and the pullback annihilates tangent vectors, the positive orientation $L(u)>0$ yields the ratio (**Volume Form on the Slice** <Ref id="16.6.3" label="§16.6.3" />)
+
+$$
+\frac{L(v)}{L(u)}=-g(v,u)=-F(\xi_b,u),
+\qquad \lim_{\epsilon\downarrow0}J_\epsilon=-B_b(F).
+$$
+
+The matched outer and inner charges tend to $h_b$ and $a_b$ respectively. Taking the regulated limit with this sign yields the oriented balance (**Oriented Charge Identity** <Ref id="16.6.4" label="§16.6.4" />),
+
+$$
+h_b-a_b=\lim_{\epsilon\downarrow0}\frac{-2J_\epsilon}{16\pi G}
+=\frac{B_b(F)}{8\pi G}.
+$$
+
+The bulk modular relation and cancellation of the combined remainder are independent inputs. Linearity on the two integrable densities yields the corrected defect (**Corrected Entropy Defect** <Ref id="16.6.5" label="§16.6.5" />),
+
+$$
+\begin{aligned}
+h_b-\delta S_A
+&=(h_b-a_b)-s_b-e_b\\
+&=\frac{B_b(F)-8\pi G B_b(T)}{8\pi G}-e_b
+=\frac{B_b(E)}{8\pi G}.
+\end{aligned}
+$$
+
+**II. Forward Implication on a Translated Slice**
+
+Assume $h_b=\delta S_A$ on every admitted ball. Then $B_b(E)=0$. Fix the frame $\eta$ and translated time $\tau$.
+
+**Conditional shell argument.** In the presence of a coarea representation, a continuous radius-independent shell density $f_c$ at each center $c$, a nonzero factor $\lambda_b$ and injectivity of the shell transform on this residual class suffice (**Tangential Contractions** <Ref id="16.6.6" label="§16.6.6" />). Division by the nonzero factor before differentiation yields
+
+$$
+\begin{aligned}
+0&=\frac{B_b(E)}{\lambda_b}
+=\int_0^r(r^2-\rho^2)f_c(\rho)\,\mathrm{d}\rho,\\
+0&=2r\int_0^r f_c(\rho)\,\mathrm{d}\rho+(r^2-r^2)f_c(r).
+\end{aligned}
+$$
+
+After division by $2r>0$, differentiation of the vanishing primitive yields $f_c(r)=0$. Injectivity for all centers then yields $\eta^\top E_\parallel\eta=0$ on the slice.
+
+**Integrable Poincaré slices.** Under the stated slice assumptions, the contraction follows directly from the weighted balls without a shell representation. Let $y\in\mathbb R^{d-1}$ denote the spatial coordinates on the fixed slice and write
+
+$$
+w(y,z)=z^{1-d}\eta^\top E_\parallel(y,z)\eta,\qquad
+D_c(y,z)=|y-c|^2+z^2,\qquad \mathrm{d}V=\mathrm{d}y\,\mathrm{d}z .
+$$
+
+Here $E_\parallel$ is evaluated in the common slice chart, which covers the whole slice and preserves $z$. The ball flow supplies the quadratic factor and the normal and volume supply the power of $z$. For every $a>0$, division of the flux for radius $\sqrt a$ by its nonzero scale yields
+
+$$
+I_c(a)=\int (a-D_c)_+ w\,\mathrm{d}V=0,\qquad x_+=\max(x,0).
+$$
+
+For fixed $a>0$ and $h>0$, the right difference quotient of the weight is
+
+$$
+\begin{aligned}
+Q_h&=\frac{(a+h-D_c)_+-(a-D_c)_+}{h}\\
+&=\begin{cases}
+\bigl((a+h-D_c)-(a-D_c)\bigr)/h=1 & D_c\le a,\\
+(a+h-D_c)/h & a<D_c<a+h,\\
+0 & D_c\ge a+h .
+\end{cases}
+\end{aligned}
+$$
+
+In the middle range $0<a+h-D_c<h$, so $0\le Q_h\le1$ in all three ranges. At $D_c=a$ the numerator is $h-0=h$ for every $h>0$. At each fixed $D_c>a$, the quotient vanishes as soon as $0<h<D_c-a$. Thus
+
+$$
+\lim_{h\downarrow0}Q_h=\mathbf 1_{\{D_c\le a\}} .
+$$
+
+Multiplication by the signed density yields $|Q_h w|\le |w|$, integrable on the full slice. Dominated convergence therefore yields the closed sublevel integral without any assumption on the mass of the level set,
+
+$$
+0=\lim_{h\downarrow0}\frac{I_c(a+h)-I_c(a)}{h}
+=\lim_{h\downarrow0}\int Q_h w\,\mathrm{d}V
+=\int_{D_c\le a}w\,\mathrm{d}V .
+$$
+
+**III. Separation of the Weighted Densities**
+
+The finite measures $w_+\,\mathrm{d}V$ and $(-w)_+\,\mathrm{d}V$ have identical distributions under every $D_c$, since $D_c>0$ and their masses agree on all sublevel sets. For $s\ge0$, equality of the integrals of $K_{c,s}=\exp(-sD_c)$ follows from equality of these distributions. In particular $K_{c,0}=1$.
+
+For $s,t\ge0$ with $s+t>0$, let $m$ denote the weighted center $(sc+tc')/(s+t)$. Expansion of the squared distances and completion of the square in $y$ yield
+
+$$
+\begin{aligned}
+sD_c+tD_{c'}
+&=s(|y|^2-2y\cdot c+|c|^2+z^2)
++t(|y|^2-2y\cdot c'+|c'|^2+z^2)\\
+&=(s+t)(|y|^2-2y\cdot m+z^2)+s|c|^2+t|c'|^2\\
+&=(s+t)(|y-m|^2+z^2)+s|c|^2+t|c'|^2-(s+t)|m|^2 .
+\end{aligned}
+$$
+
+Substitution of the center into the constant term yields
+
+$$
+\begin{aligned}
+s|c|^2+t|c'|^2-(s+t)|m|^2
+&=\frac{(s+t)(s|c|^2+t|c'|^2)-|sc+tc'|^2}{s+t}\\
+&=\frac{st(|c|^2-2c\cdot c'+|c'|^2)}{s+t}
+=\frac{st}{s+t}|c-c'|^2 .
+\end{aligned}
+$$
+
+Exponentiation of the negative sum yields
+
+$$
+K_{c,s}K_{c',t}
+=\exp(-sD_c-tD_{c'})
+=\exp\!\left(-\frac{st}{s+t}|c-c'|^2\right)K_{m,s+t}.
+$$
+
+If $s+t=0$, nonnegativity implies $s=t=0$ and the product is the constant one. The kernels separate points on the half-space $z>0$ since $D_c-D_0=|c|^2-2c\cdot y$ determines $y$ as $c$ varies, and $z>0$ uniquely fixes $z=\sqrt{D_0-|y|^2}$ (excluding the reflection $(y,z)\leftrightarrow(y,-z)$). Their span is a unital separating algebra of bounded continuous real functions on the half-space. It generates the Borel sets since the kernels at $s=1$ recover $D_c$ by taking negative logarithms, and the origin and coordinate centers recover all coordinates by the preceding formulas. The functional monotone class theorem therefore extends equality of integrals to all bounded Borel functions. Equality of the measures implies $w=0$ almost everywhere. A nonzero value would persist with the same sign on an open ball of positive volume by continuity, so $w=0$ everywhere. Division by $z^{1-d}>0$ recovers the frame contraction without any shell hypothesis.
+
+**IV. Polarization at a Common Event**
+
+At $p=(x,z)$ take the translated slice through $p$ in each required frame, with $\tau=\mathrm{time}_\eta(x)$. Let $M=E_\parallel(p)$ and $q(\eta)=\eta^\top M\eta$. The rest test establishes $M_{tt}=0$. For $q_i^\pm=q(e_t\pm e_i/2)$ the opposite tests on this same symmetric matrix yield
+
+$$
+0=q_i^+-q_i^-=2M_{ti},\qquad
+0=q_i^++q_i^-=2M_{tt}+\tfrac12 M_{ii}.
+$$
+
+With these entries zero the paired test reduces to $0=q(e_t+e_i/2+e_j/2)=M_{ij}/2$ for distinct spatial indices. Thus $E_\parallel=0$ throughout the patch (**Tangential Residual** <Ref id="16.6.7" label="§16.6.7" />). Restricting all frames to time zero through a common origin would leave generic events without these simultaneous tests.
+
+**V. Conservation and the Two Radial Constants**
+
+The linearized Bianchi and matter conservation identities imply residual conservation (**Residual Conservation** <Ref id="16.6.8" label="§16.6.8" />),
+
+$$
+\bar\nabla_a E^a{}_b
+=\bar\nabla_a F^a{}_b-8\pi G\bar\nabla_a T^a{}_b=0.
+$$
+
+For the Poincaré metric $\bar g_{ab}=R^2 z^{-2}\gamma_{ab}$ with AdS radius $R$ and flat Lorentz metric $\gamma$, the sole nonzero coordinate derivative of the metric is $\partial_z\bar g_{ab}=-2\bar g_{ab}/z$. Substituting this derivative into the Levi-Civita formula yields
+
+$$
+\bar\Gamma^c_{ab}
+=-\frac{\delta^c_a\delta^z_b+\delta^c_b\delta^z_a-\gamma_{ab}\gamma^{cz}}{z},
+\qquad \bar\Gamma^a_{ac}=-\frac{d+1}{z}\delta^z_c .
+$$
+
+Symmetry implies $\gamma_{ab}\gamma^{cz}E^a{}_c=E^z{}_b$. The last two terms of the connection cancel in the lower-index contraction, leaving
+
+$$
+\begin{aligned}
+-\bar\Gamma^c_{ab}E^a{}_c
+&=\frac{\delta^z_b E^a{}_a+E^z{}_b-E^z{}_b}{z},\\
+0&=\partial_a E^a{}_b-\frac{d+1}{z}E^z{}_b
++\frac{\delta^z_b}{z}E^a{}_a .
+\end{aligned}
+$$
+
+Fix $x$. For tangential $b=i$, all tangential derivatives of the zero tangential block vanish. With $m_i=E^z{}_i$ this yields
+
+$$
+\partial_z(z^{-(d+1)}m_i)
+=z^{-(d+1)}\left(\partial_z m_i-\frac{d+1}{z}m_i\right)=0.
+$$
+
+The rescaled component is constant on the positive ray. Its prescribed limit sets that constant to zero (**Mixed Radial Components** <Ref id="16.6.9" label="§16.6.9" />). Symmetry and the diagonal metric imply $E^i{}_z=0$ throughout the patch. For $b=z$ the trace is $n=E^z{}_z$ and the remaining equation becomes
+
+$$
+0=\partial_z n-\frac{d+1}{z}n+\frac{n}{z}
+=\partial_z n-\frac{d}{z}n
+=z^d\partial_z(z^{-d}n).
+$$
+
+The separate limit of $z^{-d}n$ removes the normal constant (**Normal Radial Component** <Ref id="16.6.10" label="§16.6.10" />). Since $\bar g^{zz}=z^2/R^2>0$, lowering the radial index yields $E_{ab}=0$ everywhere on $\mathcal P$.
+
+**VI. Reverse Implication from Tangential Vanishing**
+
+Suppose $F=8\pi G T$. Already $E_\parallel=0$ makes the integrand vanish because both $\xi_b$ and $u$ have only boundary directions on the ball slice. The matched comparison in part I yields
+
+$$
+h_b-\delta S_A
+=\frac{1}{8\pi G}\int_{\Sigma_b}\xi_b^i u^j E_{ij}\,\mathrm{d}\mathrm{vol}_{\Sigma_b}=0 .
+$$
+
+This proves the first law on each admitted ball independently of inversion, frame coverage, conservation and radial falloff, completing the equivalence.
+
+Q.E.D.
+
+### 16.6.11.1 Example: Energy Sign and Radial Falloff {#16.6.11.1}
+
+:::tip[**Positive Modular Energy and Surviving Radial Modes in AdS**]
+:::
+
+**I. Positive Energy on One Ball**
+
+For a local sign check in $\mathrm{AdS}_4$, take a ball of radius $r>0$ centered at the spatial origin on the rest slice $t=0$. Assume $F_{tt}=10z^3$ and $T_{tt}=F_{tt}/(8\pi G)$ there. These profiles test the normalization on one ball. They impose no global integrability or physical realization of a perturbation. With AdS radius $R$ and spatial coordinate $y\in\mathbb R^2$, the ball flow and metric (**Radon Injectivity & Boost Polarization** <Ref id="16.5.6" label="§16.5.6" />) give
+
+$$
+\xi_b^t=\frac{\pi}{r}(r^2-z^2-|y|^2),\qquad
+u^t=\frac{z}{R},\qquad
+\mathrm{d}\mathrm{vol}_{\Sigma_b}=\frac{R^3}{z^3}\,\mathrm{d}^2y\,\mathrm{d}z .
+$$
+
+Only the time components contribute. At fixed $0<z<r$, let $A_z=r^2-z^2$. Polar integration with $\rho=|y|$ yields
+
+$$
+\int_{|y|^2\le A_z}(A_z-|y|^2)\,\mathrm{d}^2y
+=2\pi\int_0^{\sqrt{A_z}}(A_z\rho-\rho^3)\,\mathrm{d}\rho
+=2\pi\left(\frac{A_z^2}{2}-\frac{A_z^2}{4}\right)
+=\frac{\pi A_z^2}{2}.
+$$
+
+The product $u^t F_{tt}R^3/z^3=10R^2z$ leaves a radial integral with substitution $v=r^2-z^2$,
+
+$$
+\int_0^r z(r^2-z^2)^2\,\mathrm{d}z
+=\frac12\int_0^{r^2}v^2\,\mathrm{d}v=\frac{r^6}{6}.
+$$
+
+For matched charges the outer minus inner difference is positive (**Oriented Charge Identity** <Ref id="16.6.4" label="§16.6.4" />),
+
+$$
+h_b-a_b=\frac{B_b(F)}{8\pi G}
+=\frac{10\pi R^2}{8\pi G r}\frac{\pi}{2}\frac{r^6}{6}
+=\frac{5\pi R^2r^5}{48G}=B_b(T)>0 .
+$$
+
+Keeping only the area variation would leave the entire positive charge difference as a defect. With $s_b=B_b(T)$ and $e_b=0$, subtraction gives $h_b-\delta S_A=(h_b-a_b)-s_b=0$.
+
+**II. Reversal of the Orientation**
+
+For a tensor $U$, let $J_b(U)$ denote the integral of the pulled-back contraction with $U(\xi_b,\cdot)^\sharp$. The timelike normal gives $J_b(U)=-B_b(U)$ (**Volume Form on the Slice** <Ref id="16.6.3" label="§16.6.3" />). The Stokes relation uses the induced orientation on both boundary pieces (**Wald Stokes Identity** <Ref id="16.5.5" label="§16.5.5" />). Reversing the volume form and the induced slice and boundary orientations together, with $u$ still future directed, yields
+
+$$
+\int_{-\Sigma_b}(-\mathrm{d}\chi)=\int_{\Sigma_b}\mathrm{d}\chi,\qquad
+\int_{-\partial\Sigma_b}(-\chi)=\int_{\partial\Sigma_b}\chi .
+$$
+
+The same two signs cancel in $J_b(U)$. Thus $s_b=-J_b(T)>0$ in both conventions. Using $s_b=J_b(T)$ instead would give the spurious defect $2B_b(T)$.
+
+**III. Decay without Vanishing of the Integration Constant**
+
+As a separate test of the radial constraints, take $d=3$, zero tangential and mixed blocks and $n(z)=E^z{}_z=Cz^3$ with constant $C\ne0$. The mixed equations vanish identically (**Radial Constraint Elimination** <Ref id="16.5.7" label="§16.5.7" />). The normal equation and its boundary data give
+
+$$
+\partial_z n-\frac3z n=3Cz^2-3Cz^2=0,\qquad
+\lim_{z\downarrow0}n(z)=0,\qquad
+\lim_{z\downarrow0}z^{-3}n(z)=C .
+$$
+
+Every tangential ball integral vanishes, yet $E_{zz}=R^2z^{-2}n=CR^2z$ is nonzero in the interior. The rescaled normal condition excludes precisely this surviving coefficient.
+
+**IV. Vacuum Specialization**
+
+Fixed boundary sources alone allow interior stress. If also $T=0$, then $E=F$ and $s_b=B_b(0)=0$. With the vacuum stress and area dictionaries, matched subtraction, vanishing remainder and the vacuum coverage and falloff hypotheses (**First Law of Holographic Entanglement** <Ref id="16.5.2" label="§16.5.2" />), the comparison reduces to
+
+$$
+h_b-\delta S_A=h_b-\frac{\delta\mathrm{Area}_b}{4G}
+=\frac{B_b(F)}{8\pi G},
+\qquad
+\bigl[\forall b,\ h_b=\delta S_A\bigr]\Longleftrightarrow F=0 .
+$$
+
+### 16.6.11.2 Type-Theoretic Validation via Lean 4 and Mathlib {#16.6.11.2}
+
+:::note[**Lean 4 Encoding of Sourced First-Law Equivalence via Residual Reconstruction**]
+:::
+
+Type-theoretic certification of the biconditional equivalence between the boundary first law and vanishing of the sourced gravitational residual established in **Sourced First-Law Equivalence** <Ref id="16.6.2" label="§16.6.2" /> proceeds via the following verification strategy:
+
+1.  **Model:** The sourced residual data, comparison package, ball-transform interface, frame coverage, conservation record, and mixed and normal radial-data structures from **Sourced Residual** <Ref id="16.6.1" label="§16.6.1" />.
+2.  **Certified Claims:** The certified theorem establishes the exact equivalence between the boundary first law $h_b = \delta S_A$ on all admitted balls and the vanishing of all tangential, mixed, and normal components of $E = F - 8\pi G T$ for **Sourced First-Law Equivalence** <Ref id="16.6.2" label="§16.6.2" />. The forward direction assembles the tangential and radial reconstruction steps, while the reverse direction follows from **Corrected Entropy Defect** <Ref id="16.6.5" label="§16.6.5" />.
+3.  **Scope Boundary:** The exported biconditional is polymorphic over natural dimension $d$, measurable ray index type $X$, center type $C$, and divergence operator $D$. The forward implication requires all six interface packages (comparison, transform, coverage, conservation, mixed radial data, and normal radial data), whereas the reverse implication requires only the comparison package and invokes only tangential vanishing from the full residual-vanishing hypothesis. Separately, `integrable_first_law` in `QBDMathlib.Ch16.SourcedTransform` replaces the shell `Transform` package with `Slices` and proves `tested_zero` directly from weighted balls; the companion Poincaré-patch theorem `integrable_poincare_first_law` in `QBDMathlib.Ch16.SourcedPoincare` uses that direct route without supplying a shell representation. Nonlinear backreaction beyond first perturbative order and unmatched counterterm schemes remain outside the certificate.
+
+```lean
+module
+
+public import QBDMathlib.Ch16.L16_6_7_TangentialResidual
+public import QBDMathlib.Ch16.L16_6_8_ResidualConservation
+public import QBDMathlib.Ch16.L16_6_9_MixedRadialComponents
+public import QBDMathlib.Ch16.L16_6_10_NormalRadialComponent
+
+@[expose] public section
+
+namespace QBDMathlib.Ch16.Sourced
+open Filter MeasureTheory Matrix
+open scoped Topology Interval
+noncomputable section
+
+variable {d : ℕ} {X C : Type*} [MeasurableSpace X] {P : Data d X C}
+
+theorem sourced_forward (q : Comparison P) (r : Transform P) (f : Coverage P)
+    {D : Divergence d X} (c : Conservation P D) (m : MixedData P D) (n : NormalData P D)
+    (law : FirstLaw P) : Vanishes P := by
+  have ht := tangential_residual f (tangential_contractions q r law)
+  have hc := residual_conservation c
+  have hm := mixed_radial_components m hc ht
+  exact ⟨ht, hm, normal_radial_component n hc ht hm⟩
+
+theorem sourced_reverse (q : Comparison P) (h : Vanishes P) : FirstLaw P := by
+  intro b hb
+  apply sub_eq_zero.mp
+  rw [corrected_entropy_defect q hb]
+  have ht : ∀ p, (E P).1 p = 0 := h.1
+  simp [B, density, ht, boostQuadratic]
+
+theorem sourced_first_law_equivalence (q : Comparison P) (r : Transform P) (f : Coverage P)
+    {D : Divergence d X} (c : Conservation P D) (m : MixedData P D) (n : NormalData P D) :
+    FirstLaw P ↔ Vanishes P :=
+  ⟨sourced_forward q r f c m n, sourced_reverse q⟩
+
+end
+end QBDMathlib.Ch16.Sourced
+```
+
+**Verification Summary:**
+
+Under matched counterterms, bulk modular energy identification, ball-transform injectivity, frame coverage, conservation, and rescaled radial falloff, the boundary first law holds on every admitted ball if and only if the sourced linearized Einstein equation vanishes throughout the bulk. The reverse implication needs only the entropy-defect comparison and tangential vanishing, while the forward implication relies on every geometric and asymptotic interface to reconstruct all tensor blocks. The Lean 4 kernel accepts the closed proof terms using only standard axioms, certifying the logical claims of **Sourced First-Law Equivalence** <Ref id="16.6.2" label="§16.6.2" />.
+
+---
+
+### 16.6.Z Implications and Synthesis {#16.6.Z}
+
+:::note[**Sourced First-Law Equivalence and Its Scope**]
+:::
+
+Pairing the oriented off-shell charge balance with the bulk modular entropy correction converts the boundary entropy defect $h_b - \delta S_A$ into the weighted slice integral of the sourced residual $E = F - 8\pi G T$ (**Corrected Entropy Defect** <Ref id="16.6.5" label="§16.6.5" />). When the corrected first law holds across all admitted translated balls and polarizing Lorentz frames, the tangential block of $E$ vanishes pointwise, and conservation combined with the rescaled radial boundary limits eliminates the mixed and normal components throughout the Poincaré patch (**Sourced First-Law Equivalence** <Ref id="16.6.2" label="§16.6.2" />).
+
+The worked checks fix both sign discipline and radial boundary control. In the $\mathrm{AdS}_4$ positive-energy check, dropping the bulk entropy term leaves the positive charge difference $B_b(T)$ as a spurious defect, whereas reversing the volume form and induced orientations together preserves $s_b = -J_b(T) > 0$. Separately, a normal mode $E^z{}_z = Cz^3$ decays to zero at the boundary while escaping every tangential ball integral, showing why the rescaled limit $\lim_{z\downarrow 0} z^{-d} E^z{}_z = 0$ cannot be weakened to raw decay. Setting $T = 0$ with the matching vacuum dictionaries recovers the vacuum equivalence directly (**First Law of Holographic Entanglement** <Ref id="16.5.2" label="§16.5.2" />).
+
+Applying this continuum equivalence to a discrete perturbation family $\lambda_j \to 0$ requires matched anchors, units and subtraction schemes on every required ball and frame, differentiable continuum targets, and absolute matching plus relative-entropy errors satisfying $e_S + e_H + D_j = o(|\lambda_j|)$, together with area error $o(G_j|\lambda_j|)$ at sourced order and uniform control whenever limits cross derivatives or transforms. The finite constructions here establish no such convergence estimate. Both the vacuum and sourced results therefore remain continuum equivalences anchored to their own explicit hypotheses.
+
+Stepping out of continuum perturbations and back to finite quantum codes removes all metric and subtraction assumptions. At a fixed finite encoding across a bipartition, which entropy contributions are fixed by the encoder and which can vary as the logical input changes?
+
+---
+
+## 16.7 Recorded Sectors and Entropy {#16.7}
+
+We return from the continuum first laws to a finite quantum code. Suppose the two sides of a cut $A\mid B$ can each read the same sector label. We can prepare a coherent superposition of two sectors or a mixture of the same two states with the same probabilities. A joint measurement can give different outcome probabilities for these preparations. Can an observer with access to $A$ alone tell them apart? What does the entropy of $A$ count in each case?
+
+The distinction matters even for a pure logical input. If both sides carry the label in orthogonal subspaces, each side can determine which sector a measurement selects. Neither side alone can detect the relative phase between sectors. A second source of uncertainty lies inside each sector, where the encoder supplies a fixed ancillary pair. Counting the available states of that pair tells us how much entropy it can contribute at most. Its Schmidt probabilities determine how much it actually contributes.
+
+We can separate these effects by following an arbitrary logical density operator through the encoder and tracing out $B$. The retained spectrum tells us how to combine the uncertainty of the sector label, the entropy of the logical data within each sector and the contribution of the ancillary pairs. For a pure joint state the result measures entanglement across the cut. For a mixed input the regional entropy can also reflect uncertainty already present in the preparation.
+
+---
+
+### 16.7.1 Definition: Recorded Cut Sectors {#16.7.1}
+
+:::tip[**Recorded Cut Sectors via Orthogonal Ranges and Fixed Ancillas**]
+:::
+
+**Recorded cut sectors** are the summands of a logical Hilbert space whose encoding records the sector label in orthogonal subspaces on both sides of a fixed cut $A\mid B$. Let $\alpha$ abbreviate the cut-specific label $\alpha_{\mathrm{cut}}$ in a finite set $\mathcal S$. The logical and physical spaces are finite-dimensional complex Hilbert spaces
+
+$$
+\mathcal H_{\mathrm{log}}=\bigoplus_{\alpha\in\mathcal S}(L_\alpha\otimes R_\alpha),
+\qquad
+\mathcal H_{\mathrm{phys}}=\mathcal H_A\otimes\mathcal H_B .
+$$
+
+In sector $\alpha$, two copies of $D_\alpha=\mathbb C^{d_\alpha}$ carry a fixed unit vector independent of the logical input. In Schmidt bases it has the form
+
+$$
+\lvert\chi_\alpha\rangle
+=\sum_{k=0}^{d_\alpha-1}\sqrt{\mu_{\alpha k}}\,\lvert k\rangle\otimes\lvert k\rangle,
+\qquad
+\mu_{\alpha k}\ge 0,\qquad \sum_k\mu_{\alpha k}=1 .
+$$
+
+The Schmidt probabilities $\mu_\alpha$ may include zeros. Either ancillary marginal is $\operatorname{diag}(\mu_\alpha)$. The local isometries satisfy
+
+$$
+\begin{aligned}
+W_\alpha &: L_\alpha\otimes D_\alpha\to\mathcal H_A,
+& W_\alpha^\dagger W_\alpha &= I,
+& W_\alpha^\dagger W_\beta &= 0 \quad(\alpha\ne\beta),\\
+V_\alpha &: R_\alpha\otimes D_\alpha\to\mathcal H_B,
+& V_\alpha^\dagger V_\alpha &= I,
+& V_\alpha^\dagger V_\beta &= 0 \quad(\alpha\ne\beta).
+\end{aligned}
+$$
+
+The encoder $E:\mathcal H_{\mathrm{log}}\to\mathcal H_{\mathrm{phys}}$ acts linearly on sector basis vectors by
+
+$$
+E\lvert\alpha,i,j\rangle
+=\sum_k\sqrt{\mu_{\alpha k}}\,
+W_\alpha\lvert i,k\rangle\otimes V_\alpha\lvert j,k\rangle .
+$$
+
+A logical density operator $\rho$ may contain coherences $P_\alpha\rho P_\beta\ne 0$ between distinct sectors, where $P_\alpha$ projects onto summand $\alpha$. The retained physical state is $\rho_A=\operatorname{Tr}_B(E\rho E^\dagger)$. The diagonal block $\rho_{\alpha\alpha}$ on $L_\alpha\otimes R_\alpha$ determines the unnormalized logical marginal and the input-dependent sector mass
+
+$$
+M_\alpha=\operatorname{Tr}_{R_\alpha}\rho_{\alpha\alpha},
+\qquad p_\alpha=\operatorname{Tr}M_\alpha .
+$$
+
+For $p_\alpha>0$, the normalized marginal is $\rho_{L,\alpha}=M_\alpha/p_\alpha$. At zero mass the sector contributes zero logical entropy and no normalized marginal is assigned. Let $H$ denote Shannon entropy in nats. The logical entropy offset is
+
+$$
+K_A=\sum_\alpha H(\mu_\alpha)P_\alpha,
+\qquad H(\mu_\alpha)=-\sum_k\mu_{\alpha k}\ln\mu_{\alpha k},
+\qquad 0\ln 0=0 .
+$$
+
+**Lean 4 (`QBDMathlib.Ch16.CutSectorDefs`):**
+
+```lean
+structure Code (S A B : Type*) [Fintype A] [Fintype B] where
+  l : S → ℕ
+  r : S → ℕ
+  d : S → ℕ
+  μ : ∀ s, Fin (d s) → ℝ
+  nonneg : ∀ s k, 0 ≤ μ s k
+  norm : ∀ s, ∑ k, μ s k = 1
+  W : ∀ s, Matrix A (Fin (l s) × Fin (d s)) ℂ
+  V : ∀ s, Matrix B (Fin (r s) × Fin (d s)) ℂ
+  left : ∀ s, (W s)ᴴ * W s = 1
+  right : ∀ s, (V s)ᴴ * V s = 1
+  leftOrth : ∀ s t, s ≠ t → (W s)ᴴ * W t = 0
+  rightOrth : ∀ s t, s ≠ t → (V s)ᴴ * V t = 0
+
+abbrev L (s : S) := Fin (c.l s)
+abbrev R (s : S) := Fin (c.r s)
+abbrev D (s : S) := Fin (c.d s)
+abbrev Logical := Σ s, L c s × R c s
+abbrev Op (I : Type*) := Matrix I I ℂ
+def leftRange (s : S) := c.W s * (c.W s)ᴴ
+def rightRange (s : S) := c.V s * (c.V s)ᴴ
+def amp (s : S) (k : D c s) : ℂ := Real.sqrt (c.μ s k)
+def ancilla (s : S) : Op (D c s) := diagonal fun k => (c.μ s k : ℂ)
+
+def encoder : Matrix (A × B) (Logical c) ℂ :=
+  fun ab x => ∑ k, amp c x.1 k * c.W x.1 ab.1 (x.2.1,k) * c.V x.1 ab.2 (x.2.2,k)
+
+def retained (ρ : Op (Logical c)) : Op A :=
+  partialTrace (encoder c * ρ * (encoder c)ᴴ)
+
+def marginal (ρ : Op (Logical c)) (s : S) : Op (L c s) :=
+  ∑ j : R c s, ρ.submatrix (fun i => ⟨s,i,j⟩) (fun i => ⟨s,i,j⟩)
+
+def mass (ρ : Op (Logical c)) (s : S) := (marginal c ρ s).trace.re
+
+def normalized (ρ : Op (Logical c)) (s : S) (_ : 0 < mass c ρ s) :=
+  (mass c ρ s : ℂ)⁻¹ • marginal c ρ s
+
+def dataEntropy (ρ : Op (Logical c)) (s : S) :=
+  if h : 0 < mass c ρ s then vonNeumannEntropy (normalized c ρ s h) else 0
+
+def sectorProjection (s : S) : Op (Logical c) :=
+  diagonal fun x => if x.1 = s then 1 else 0
+
+def offset : Op (Logical c) :=
+  ∑ s, (shannonEntropy (c.μ s) : ℂ) • sectorProjection c s
+```
+
+### 16.7.1.1 Commentary: Scope of Recorded Cut Sectors {#16.7.1.1}
+
+:::info[**Physical Meaning of Recorded Cut Sectors through Orthogonal Ranges and Fixed Ancillas**]
+:::
+
+A recorded cut-sector code separates fixed structural resources of a bipartition $A \mid B$ from the variable logical state prepared inside the code. For a given cut, the sector index $\alpha$, the fixed ancillary states $\lvert\chi_\alpha\rangle$ with Schmidt probabilities $\mu_\alpha$, and the local isometries $W_\alpha, V_\alpha$ mapping distinct sectors into pairwise orthogonal subspaces on both sides are properties of the encoding itself. By contrast, the logical density operator $\rho$ on $\bigoplus_\alpha (L_\alpha \otimes R_\alpha)$ is unrestricted and may carry arbitrary sector probabilities $p_\alpha$, arbitrary intra-sector entanglement, and arbitrary intersector coherences $P_\alpha \rho P_\beta$.
+
+Holding the ancillary state fixed within each sector while keeping sector ranges orthogonal on both sides is what isolates an entropy offset independent of the logical data within that sector. Because $\mu_\alpha$ depends only on the sector label and not on the logical input inside sector $\alpha$, its Shannon entropy $H(\mu_\alpha)$ defines a fixed diagonal operator $K_A = \sum_\alpha H(\mu_\alpha) P_\alpha$ on the logical space. Its expectation can still change as the input redistributes weight among sectors with different ancillary entropies. Sectors with zero input mass $p_\alpha = 0$ drop out cleanly under $0 \ln 0 = 0$ without requiring a normalized marginal.
+
+---
+
+### 16.7.2 Theorem: Recorded-Sector Entropy {#16.7.2}
+
+:::info[**Retained Entropy as Label Entropy, Mean Data Entropy and Mean Ancillary Entropy**]
+:::
+
+Let $\rho$ be any density operator on a finite direct sum $\bigoplus_\alpha(L_\alpha\otimes R_\alpha)$, possibly with intersector coherence, and let $E$ be the encoder
+
+$$
+E\lvert\alpha,i,j\rangle
+=\sum_k\sqrt{\mu_{\alpha k}}\,
+W_\alpha\lvert i,k\rangle\otimes V_\alpha\lvert j,k\rangle
+$$
+
+on finite-dimensional complex spaces with fixed ancillary Schmidt probabilities $\mu_\alpha$ and local isometries $W_\alpha,V_\alpha$ whose sector ranges are pairwise orthogonal on each side of $A\mid B$ (**Recorded Cut Sectors** <Ref id="16.7.1" label="§16.7.1" />).
+
+Then the von Neumann entropy of the retained state $\rho_A=\operatorname{Tr}_B(E\rho E^\dagger)$ in nats satisfies
+
+$$
+\begin{aligned}
+S(\rho_A)
+&=H(p)+\sum_{\alpha:p_\alpha>0}p_\alpha S(\rho_{L,\alpha})
++\operatorname{Re}\operatorname{Tr}(\rho K_A),\\
+\operatorname{Re}\operatorname{Tr}(\rho K_A)
+&=\sum_\alpha p_\alpha H(\mu_\alpha),
+\qquad K_A=\sum_\alpha H(\mu_\alpha)P_\alpha,
+\end{aligned}
+$$
+
+where $H$ is Shannon entropy with $0\ln 0=0$, $P_\alpha$ is the sector projection, $p_\alpha$ is the trace of the unnormalized marginal $M_\alpha=\operatorname{Tr}_{R_\alpha}\rho_{\alpha\alpha}$ of the diagonal sector block, and $\rho_{L,\alpha}=M_\alpha/p_\alpha$ only for $p_\alpha>0$.
+
+In particular, for a single sector with $d$ equal Schmidt probabilities the entropy is $S(\rho_A)=S(M)+\ln d$, where $M$ is the sole marginal.
+
+### 16.7.2.1 Commentary: Argument Outline {#16.7.2.1}
+
+:::tip[**Structure of the Recorded-Sector Entropy Argument via Orthogonal Block Reduction**]
+:::
+
+The proof proceeds by partition, tracing out the erased side to block-diagonalize the retained state across orthogonal sector ranges before decomposing its von Neumann entropy into label, mean data, and ancillary-offset terms.
+
+```text
+• 16.7.2 Theorem Recorded-Sector Entropy  [by partition]
+│
+├── 16.7.3 Lemma: Assembled Isometry
+│   ├── 16.7.3.1 Proof: Assembled Isometry
+│   ├── 16.7.3.2 Validation: Lean 4 and Mathlib
+│   └── 16.7.3.3 Commentary: Compatibility of Sector Encoders
+│
+├── 16.7.4 Lemma: Cross-Sector Cancellation
+│   ├── 16.7.4.1 Proof: Cross-Sector Cancellation
+│   ├── 16.7.4.2 Validation: Lean 4 and Mathlib
+│   └── 16.7.4.3 Commentary: Local Loss of Sector Coherence
+│
+├── 16.7.5 Lemma: Retained Block Spectrum
+│   ├── 16.7.5.1 Proof: Retained Block Spectrum
+│   ├── 16.7.5.2 Validation: Lean 4 and Mathlib
+│   └── 16.7.5.3 Commentary: Ancillary Spectrum at Fixed Rank
+│
+├── 16.7.6 Lemma: Product Entropy
+│   ├── 16.7.6.1 Proof: Product Entropy
+│   ├── 16.7.6.2 Validation: Lean 4 and Mathlib
+│   └── 16.7.6.3 Commentary: Independence within a Sector
+│
+├── 16.7.7 Lemma: Orthogonal Mixture Entropy
+│   ├── 16.7.7.1 Proof: Orthogonal Mixture Entropy
+│   ├── 16.7.7.2 Validation: Lean 4 and Mathlib
+│   └── 16.7.7.3 Commentary: Cost of a Readable Label
+│
+└── 16.7.8 Proof: Recorded-Sector Entropy
+    ├── 16.7.8.1 Example: Equal Ranks with Unequal Entropies
+    └── 16.7.8.2 Validation: Lean 4 and Mathlib
+```
+
+---
+
+### 16.7.3 Lemma: Assembled Isometry {#16.7.3}
+
+:::info[**Direct-Sum Isometry from Orthogonal Sector Ranges**]
+:::
+
+Let $E$ be a linear encoder between finite-dimensional complex Hilbert spaces with a finite sector set $\mathcal S$,
+
+$$
+\begin{aligned}
+E &: \mathcal H_{\mathrm{log}}=\bigoplus_{\alpha\in\mathcal S}(L_\alpha\otimes R_\alpha)
+\longrightarrow \mathcal H_A\otimes\mathcal H_B,\\
+W_\alpha &: L_\alpha\otimes D_\alpha\to\mathcal H_A,\qquad
+V_\alpha : R_\alpha\otimes D_\alpha\to\mathcal H_B,\\
+D_\alpha &=\mathbb C^{d_\alpha},\qquad
+\mu_{\alpha k}\ge 0,\qquad \sum_{k=0}^{d_\alpha-1}\mu_{\alpha k}=1,
+\end{aligned}
+$$
+
+where the local isometries have orthogonal ranges across distinct sectors on each side of the cut, and the action on sector basis vectors is
+
+$$
+E\lvert\alpha,i,j\rangle
+=\sum_{k=0}^{d_\alpha-1}\sqrt{\mu_{\alpha k}}\,
+W_\alpha\lvert i,k\rangle\otimes V_\alpha\lvert j,k\rangle .
+$$
+
+Then $E$ satisfies
+
+$$
+E^\dagger E=I_{\mathcal H_{\mathrm{log}}} .
+$$
+
+### 16.7.3.1 Proof: Assembled Isometry {#16.7.3.1}
+
+:::tip[**Gram Factorization through Local Adjoint Products**]
+:::
+
+**I. Substitution of the Encoder Columns**
+
+Let $x=(\alpha,i,j)$ and $y=(\beta,m,n)$ denote arbitrary logical basis labels and let $a,b$ index orthonormal bases of $\mathcal H_A,\mathcal H_B$, respectively. For any label $z=(\gamma,p,q)$ and $0\le r<d_\gamma$, define the local matrix entries as
+
+$$
+w_{azr}=\langle a\rvert W_\gamma\lvert p,r\rangle,\qquad
+v_{bzr}=\langle b\rvert V_\gamma\lvert q,r\rangle .
+$$
+
+The encoder pairs the same ancillary index on both sides of the cut (**Recorded Cut Sectors** <Ref id="16.7.1" label="§16.7.1" />). Substitution of its columns with $0\le k<d_\alpha$ and $0\le\ell<d_\beta$ yields
+
+$$
+\begin{aligned}
+(E^\dagger E)_{xy}
+&=\sum_{a,b}\overline{E_{(a,b),x}}\,E_{(a,b),y}\\
+&=\sum_{a,b}
+\overline{\left(\sum_k\sqrt{\mu_{\alpha k}}\,w_{axk}v_{bxk}\right)}
+\left(\sum_\ell\sqrt{\mu_{\beta\ell}}\,w_{ay\ell}v_{by\ell}\right).
+\end{aligned}
+$$
+
+**II. Factorization of the Physical Sums**
+
+Nonnegativity of the weights makes each square root real. Distributing conjugation over the first sum and multiplying the two sums yields
+
+$$
+\begin{aligned}
+(E^\dagger E)_{xy}
+&=\sum_{a,b}
+\left(\sum_k\sqrt{\mu_{\alpha k}}\,\overline{w_{axk}}\,\overline{v_{bxk}}\right)
+\left(\sum_\ell\sqrt{\mu_{\beta\ell}}\,w_{ay\ell}v_{by\ell}\right)\\
+&=\sum_{a,b,k,\ell}\sqrt{\mu_{\alpha k}}\sqrt{\mu_{\beta\ell}}\,
+\overline{w_{axk}}\,w_{ay\ell}\,\overline{v_{bxk}}\,v_{by\ell}.
+\end{aligned}
+$$
+
+The physical and ancillary sums are finite. Reordering them at fixed $\alpha,\beta$ yields
+
+$$
+(E^\dagger E)_{xy}
+=\sum_{k,\ell}\sqrt{\mu_{\alpha k}}\sqrt{\mu_{\beta\ell}}\,
+\left(\sum_a\overline{w_{axk}}\,w_{ay\ell}\right)
+\left(\sum_b\overline{v_{bxk}}\,v_{by\ell}\right).
+$$
+
+By adjoint multiplication the two factors are
+
+$$
+\begin{aligned}
+\sum_a\overline{w_{axk}}\,w_{ay\ell}
+&=\sum_a\langle i,k\rvert W_\alpha^\dagger\lvert a\rangle
+\langle a\rvert W_\beta\lvert m,\ell\rangle\\
+&=\langle i,k\rvert W_\alpha^\dagger W_\beta\lvert m,\ell\rangle,\\
+\sum_b\overline{v_{bxk}}\,v_{by\ell}
+&=\sum_b\langle j,k\rvert V_\alpha^\dagger\lvert b\rangle
+\langle b\rvert V_\beta\lvert n,\ell\rangle\\
+&=\langle j,k\rvert V_\alpha^\dagger V_\beta\lvert n,\ell\rangle .
+\end{aligned}
+$$
+
+**III. Orthogonality of Distinct Sectors**
+
+For $\alpha\ne\beta$, the code imposes both $W_\alpha^\dagger W_\beta=0$ and $V_\alpha^\dagger V_\beta=0$ (**Recorded Cut Sectors** <Ref id="16.7.1" label="§16.7.1" />). Substitution of the retained-side identity alone yields
+
+$$
+\begin{aligned}
+\langle i,k\rvert W_\alpha^\dagger W_\beta\lvert m,\ell\rangle
+&=\langle i,k\rvert 0\lvert m,\ell\rangle=0,\\
+(E^\dagger E)_{xy}
+&=\sum_{k,\ell}\sqrt{\mu_{\alpha k}}\sqrt{\mu_{\beta\ell}}\,
+\cdot 0\cdot\langle j,k\rvert V_\alpha^\dagger V_\beta\lvert n,\ell\rangle=0 .
+\end{aligned}
+$$
+
+**IV. Contraction and Normalization within One Sector**
+
+For $\beta=\alpha$, the two isometry identities in the local tensor product bases yield
+
+$$
+\begin{aligned}
+\langle i,k\rvert W_\alpha^\dagger W_\alpha\lvert m,\ell\rangle
+&=\langle i,k\rvert I_{L_\alpha\otimes D_\alpha}\lvert m,\ell\rangle
+=\delta_{im}\delta_{k\ell},\\
+\langle j,k\rvert V_\alpha^\dagger V_\alpha\lvert n,\ell\rangle
+&=\langle j,k\rvert I_{R_\alpha\otimes D_\alpha}\lvert n,\ell\rangle
+=\delta_{jn}\delta_{k\ell}.
+\end{aligned}
+$$
+
+Inserting both factors and using $\delta_{k\ell}^2=\delta_{k\ell}$ yields
+
+$$
+\begin{aligned}
+(E^\dagger E)_{xy}
+&=\sum_{k,\ell}\sqrt{\mu_{\alpha k}}\sqrt{\mu_{\alpha\ell}}\,
+(\delta_{im}\delta_{k\ell})(\delta_{jn}\delta_{k\ell})\\
+&=\delta_{im}\delta_{jn}\sum_{k,\ell}
+\sqrt{\mu_{\alpha k}}\sqrt{\mu_{\alpha\ell}}\,\delta_{k\ell}.
+\end{aligned}
+$$
+
+Only diagonal terms $k=\ell$ can contribute. Since $\sqrt{\mu_{\alpha k}}\sqrt{\mu_{\alpha k}}=\mu_{\alpha k}$ also holds at zero, normalization yields
+
+$$
+\begin{aligned}
+(E^\dagger E)_{xy}
+&=\delta_{im}\delta_{jn}\sum_k\sqrt{\mu_{\alpha k}}\sqrt{\mu_{\alpha k}}\\
+&=\delta_{im}\delta_{jn}\sum_k\mu_{\alpha k}
+=\delta_{im}\delta_{jn}.
+\end{aligned}
+$$
+
+**V. Gram Matrix on the Direct Sum**
+
+In both cases every entry agrees with the identity on the logical direct sum,
+
+$$
+(E^\dagger E)_{xy}
+=\begin{cases}
+0 & \alpha\ne\beta,\\
+\delta_{im}\delta_{jn} & \alpha=\beta
+\end{cases}
+=\delta_{xy}=(I_{\mathcal H_{\mathrm{log}}})_{xy}.
+$$
+
+Q.E.D.
+
+### 16.7.3.2 Type-Theoretic Validation via Lean 4 and Mathlib {#16.7.3.2}
+
+:::note[**Lean 4 Encoding of Assembled Isometry via Sectorwise Inner Products**]
+:::
+
+Type-theoretic certification of the isometric identity $E^\dagger E = I$ for the assembled cut-sector encoder established in **Assembled Isometry** <Ref id="16.7.3" label="§16.7.3" /> proceeds via the following verification strategy:
+
+1.  **Model:** The recorded cut-sector code from **Recorded Cut Sectors** <Ref id="16.7.1" label="§16.7.1" />, with sector-indexed logical and ancillary dimensions, normalized non-negative Schmidt weights $\mu_{\alpha k}$, local complex matrix isometries $W_\alpha$ and $V_\alpha$, and the assembled direct-sum encoder $E$ on $\bigoplus_\alpha(L_\alpha\otimes R_\alpha)$.
+2.  **Certified Claims:** The certified lemma establishes the exact matrix isometry identity $E^\dagger E = I$ for **Assembled Isometry** <Ref id="16.7.3" label="§16.7.3" />, supported by the real-amplitude norm identity $\lvert\sqrt{\mu_{\alpha k}}\rvert^2 = \mu_{\alpha k}$ and a complex inner product over the retained basis $A$.
+3.  **Scope Boundary:** The exported theorem takes decidable equality on sector labels (without requiring finiteness of the sector set) together with finite physical basis index types $A$ and $B$ and finite per-sector logical and ancillary indices. The shared code input supplies pairwise range orthogonality on both sides of the cut, while the proof invokes only retained-side orthogonality ($W_\alpha^\dagger W_\beta = 0$ for $\alpha\ne\beta$) for distinct sectors; the erased-side orthogonality field remains part of the input structure and is used in **Cross-Sector Cancellation** <Ref id="16.7.4" label="§16.7.4" />. Infinite-dimensional Hilbert spaces, partial-trace erasure, and reduced-state entropy identities lie outside this finite-matrix certificate.
+
+```lean
+module
+
+public import QBDMathlib.Ch16.CutSectorDefs
+
+@[expose] public section
+
+namespace QBDMathlib.Ch16.Cut
+open Matrix
+open scoped Kronecker
+noncomputable section
+
+open scoped ComplexOrder
+variable {S A B : Type*} [Fintype S] [DecidableEq S] [Fintype A] [Fintype B]
+variable (c : Code S A B)
+
+omit [Fintype S] [DecidableEq S] in
+theorem amplitude_sq (s : S) (k : D c s) :
+    star (amp c s k) * amp c s k = (c.μ s k : ℂ) := by
+  simp [amp, ← Complex.ofReal_mul, Real.mul_self_sqrt (c.nonneg s k)]
+
+omit [Fintype S] [DecidableEq S] in
+theorem contract {I J K M : Type*} [Fintype I] [Fintype J]
+    (U : Matrix A K ℂ) (V : Matrix A M ℂ) (i : I → K) (j : J → M)
+    (u : I → ℂ) (v : J → ℂ) :
+    (∑ a, star (∑ k, u k * U a (i k)) * (∑ l, v l * V a (j l))) =
+    ∑ k, ∑ l, star (u k) * v l * (Uᴴ * V) (i k) (j l) := by
+  simp only [star_sum, Finset.sum_mul]
+  simp only [Finset.mul_sum, Matrix.mul_apply, conjTranspose_apply]
+  rw [Finset.sum_comm]
+  apply Finset.sum_congr rfl
+  intro k _
+  rw [Finset.sum_comm]
+  apply Finset.sum_congr rfl
+  intro l _
+  apply Finset.sum_congr rfl
+  intro a _
+  rw [star_mul]
+  ring
+
+omit [Fintype S] in
+theorem encoder_isometry : (encoder c)ᴴ * encoder c = 1 := by
+  ext ⟨s,i,j⟩ ⟨t,m,n⟩
+  rw [Matrix.mul_apply, Fintype.sum_prod_type_right]
+  simp only [conjTranspose_apply, encoder]
+  have reorder (s : S) (i : L c s) (j : R c s) (a : A) (b : B) (k : D c s) :
+      amp c s k * c.W s a (i,k) * c.V s b (j,k) =
+      (amp c s k * c.V s b (j,k)) * c.W s a (i,k) := by ring
+  simp_rw [reorder]
+  by_cases h : s = t
+  · subst t
+    have step (b : B) :
+        (∑ a, star (∑ k, amp c s k * c.V s b (j,k) * c.W s a (i,k)) *
+          (∑ k, amp c s k * c.V s b (n,k) * c.W s a (m,k))) =
+        ∑ k, if i = m then (c.μ s k : ℂ) * (star (c.V s b (j,k)) * c.V s b (n,k)) else 0 := by
+      rw [contract (c.W s) (c.W s) (fun k => (i,k)) (fun k => (m,k))
+        (fun k => amp c s k * c.V s b (j,k)) (fun k => amp c s k * c.V s b (n,k)), c.left]
+      apply Finset.sum_congr rfl
+      intro k _
+      by_cases e : i = m
+      · subst m
+        simp [Matrix.one_apply, star_mul]
+        rw [← amplitude_sq c s k]
+        simp only [starRingEnd_apply]
+        ring
+      · simp [e]
+    simp_rw [step]
+    rw [Finset.sum_comm]
+    have hv (k : D c s) : (∑ b, star (c.V s b (j,k)) * c.V s b (n,k)) =
+        if j = n then 1 else 0 := by
+      have eq := congrArg (fun T => T (j,k) (n,k)) (c.right s)
+      simpa [Matrix.mul_apply, Matrix.one_apply] using eq
+    have hn : ∑ k, (c.μ s k : ℂ) = 1 := by rw [← Complex.ofReal_sum, c.norm, Complex.ofReal_one]
+    by_cases e : i = m
+    · simp only [ite_eq_left e, ← Finset.mul_sum, hv]
+      by_cases f : j = n
+      · subst m; subst n; simp [hn]
+      · simp [f]
+    · simp [e]
+  · have hz (b : B) := contract (c.W s) (c.W t) (fun k => (i,k)) (fun k => (m,k))
+        (fun k => amp c s k * c.V s b (j,k)) (fun k => amp c t k * c.V t b (n,k))
+    simp_rw [hz, c.leftOrth s t h]
+    simp [h]
+
+end
+end QBDMathlib.Ch16.Cut
+```
+
+**Verification Summary:**
+
+The encoded logical basis vectors have unit norm and are mutually orthogonal, including when they belong to different sectors. This identity concerns the full encoding before either side of the cut is traced out. The Lean 4 kernel accepts the closed proof terms using only standard axioms, certifying the logical claims of **Assembled Isometry** <Ref id="16.7.3" label="§16.7.3" />.
+
+### 16.7.3.3 Commentary: Compatibility of Sector Encoders {#16.7.3.3}
+
+:::info[**Preservation of Coherent Inputs across Orthogonal Encoding Ranges**]
+:::
+
+Either side of the cut can identify the sector by projecting onto its orthogonal sector ranges. The encoder makes the label readable without measuring it. For an equal superposition of unit vectors from two distinct sectors, the assembled isometry preserves their relative phase in the joint state. A joint projection onto the encoded superposition succeeds with certainty for that preparation and with probability one half for the equal mixture of the same two vectors.
+
+Discarding $B$ removes access to the relative phase because $B$ carries its own orthogonal record of the sector. The partial trace eliminates the terms connecting distinct sectors. The coherent preparation and its sector-dephased mixture therefore give the same state on $A$ and the same regional entropy. Dephasing leaves both the sector probabilities and the state within each occupied sector unchanged. The sector weights therefore contribute a Shannon entropy even when the joint state is pure. Its presence in a region gives no reason to impose a superselection rule forbidding coherent preparations across sectors.
+
+---
+
+### 16.7.4 Lemma: Cross-Sector Cancellation {#16.7.4}
+
+:::info[**Retained Operator as a Sum of Diagonal Sector Contributions**]
+:::
+
+Let $\rho$ be any complex operator on the finite logical direct sum $\bigoplus_\alpha(L_\alpha\otimes R_\alpha)$, with encoder
+
+$$
+E\lvert\alpha,i,j\rangle
+=\sum_k\sqrt{\mu_{\alpha k}}\,
+W_\alpha\lvert i,k\rangle\otimes V_\alpha\lvert j,k\rangle
+$$
+
+for nonnegative Schmidt weights and local isometries with pairwise orthogonal sector ranges on each side. Then the retained operator depends only on the diagonal sector blocks through
+
+$$
+\begin{aligned}
+\rho_A&=\operatorname{Tr}_B(E\rho E^\dagger)
+=\sum_\alpha W_\alpha(M_\alpha\otimes\Delta_\alpha)W_\alpha^\dagger,\\
+M_\alpha&=\operatorname{Tr}_{R_\alpha}\rho_{\alpha\alpha},
+\qquad \Delta_\alpha=\operatorname{diag}(\mu_\alpha).
+\end{aligned}
+$$
+
+### 16.7.4.1 Proof: Cross-Sector Cancellation {#16.7.4.1}
+
+:::tip[**Cross-Sector Cancellation by Partial Trace of Encoded Matrix Units**]
+:::
+
+**I. Contraction over the Erased Basis**
+
+Let $x=(\alpha,i,j)$ and $y=(\beta,m,n)$ denote logical basis labels. Define $K_{xy}$ as $\operatorname{Tr}_B(E\lvert x\rangle\langle y\rvert E^\dagger)$. The partial trace evaluates the inner product on the erased side (**Code-Model Entropy Identity** <Ref id="16.1.5" label="§16.1.5" />). For arbitrary vectors on the respective sides and an orthonormal basis $\{\lvert b\rangle\}$ of $\mathcal H_B$,
+
+$$
+\begin{aligned}
+\operatorname{Tr}_B\bigl(\lvert a\rangle\langle a'\rvert
+\otimes\lvert v\rangle\langle v'\rvert\bigr)
+&=\lvert a\rangle\langle a'\rvert
+\sum_b\langle b\mid v\rangle\langle v'\mid b\rangle\\
+&=\langle v'\mid v\rangle\,\lvert a\rangle\langle a'\rvert .
+\end{aligned}
+$$
+
+The encoder pairs the same ancillary label on both sides of each column (**Recorded Cut Sectors** <Ref id="16.7.1" label="§16.7.1" />). Since the Schmidt amplitudes are real, expansion of the ket and bra yields
+
+$$
+\begin{aligned}
+E\lvert x\rangle\langle y\rvert E^\dagger
+&=\sum_{k,\ell}\sqrt{\mu_{\alpha k}}\sqrt{\mu_{\beta\ell}}\,
+\bigl(W_\alpha\lvert i,k\rangle\langle m,\ell\rvert W_\beta^\dagger\bigr)\\
+&\qquad{}\otimes
+\bigl(V_\alpha\lvert j,k\rangle\langle n,\ell\rvert V_\beta^\dagger\bigr).
+\end{aligned}
+$$
+
+Contracting the second factor gives
+
+$$
+\begin{aligned}
+K_{xy}
+&=\sum_{k,\ell}\sqrt{\mu_{\alpha k}}\sqrt{\mu_{\beta\ell}}\,
+\langle n,\ell\rvert V_\beta^\dagger V_\alpha\lvert j,k\rangle\\
+&\qquad{}\times W_\alpha\lvert i,k\rangle\langle m,\ell\rvert W_\beta^\dagger .
+\end{aligned}
+$$
+
+**II. Sector and Ancillary Selection**
+
+For $\alpha\ne\beta$ the erased ranges are orthogonal (**Recorded Cut Sectors** <Ref id="16.7.1" label="§16.7.1" />). Thus $V_\beta^\dagger V_\alpha=0$, so every summand vanishes and $K_{xy}=0$. For $\beta=\alpha$ the erased isometry instead gives
+
+$$
+\langle n,\ell\rvert V_\alpha^\dagger V_\alpha\lvert j,k\rangle
+=\delta_{nj}\delta_{\ell k}.
+$$
+
+Inserting both deltas and evaluating the sum over $\ell$ yields
+
+$$
+\begin{aligned}
+K_{xy}
+&=\delta_{nj}\sum_k\sqrt{\mu_{\alpha k}}\sqrt{\mu_{\alpha k}}\,
+W_\alpha\lvert i,k\rangle\langle m,k\rvert W_\alpha^\dagger\\
+&=\delta_{nj}W_\alpha
+\left(\lvert i\rangle\langle m\rvert\otimes
+\sum_k\mu_{\alpha k}\lvert k\rangle\langle k\rvert\right)W_\alpha^\dagger .
+\end{aligned}
+$$
+
+**III. Assembly of the Logical Marginals**
+
+Expanding $\rho=\sum_{x,y}\rho_{xy}\lvert x\rangle\langle y\rvert$ and using linearity yields
+
+$$
+\begin{aligned}
+\rho_A&=\sum_{x,y}\rho_{xy}K_{xy}\\
+&=\sum_\alpha W_\alpha\left[
+\left(\sum_{i,m,j}\rho_{(\alpha,i,j),(\alpha,m,j)}
+\lvert i\rangle\langle m\rvert\right)\otimes\Delta_\alpha
+\right]W_\alpha^\dagger .
+\end{aligned}
+$$
+
+By the definition of partial trace, $\sum_j\rho_{(\alpha,i,j),(\alpha,m,j)}=(M_\alpha)_{im}$. Hence
+
+$$
+\boxed{\rho_A=\sum_\alpha W_\alpha(M_\alpha\otimes\Delta_\alpha)W_\alpha^\dagger}.
+$$
+
+Q.E.D.
+
+### 16.7.4.2 Type-Theoretic Validation via Lean 4 and Mathlib {#16.7.4.2}
+
+:::note[**Lean 4 Encoding of Cross-Sector Cancellation via Partial-Trace Contraction**]
+:::
+
+Type-theoretic certification of the cross-sector erasure and retained block-reduction identity $\rho_A = \sum_\alpha W_\alpha(M_\alpha\otimes\operatorname{diag}(\mu_\alpha))W_\alpha^\dagger$ established in **Cross-Sector Cancellation** <Ref id="16.7.4" label="§16.7.4" /> proceeds via the following verification strategy:
+
+1.  **Model:** The recorded cut-sector code from **Recorded Cut Sectors** <Ref id="16.7.1" label="§16.7.1" />, with assembled encoder $E$, retained reduced operator $\rho_A = \operatorname{Tr}_B(E\rho E^\dagger)$, unnormalized logical marginals $M_\alpha$, and diagonal ancillary marginals $\operatorname{diag}(\mu_\alpha)$.
+2.  **Certified Claims:** The certified lemma establishes that tracing out the erased subsystem $B$ annihilates every cross-sector matrix unit $\lvert x\rangle\langle y\rvert$ with distinct sector labels, and decomposes the full retained operator $\rho_A$ into the sum of sectorwise conjugated tensor products $\sum_\alpha W_\alpha(M_\alpha\otimes\operatorname{diag}(\mu_\alpha))W_\alpha^\dagger$ for **Cross-Sector Cancellation** <Ref id="16.7.4" label="§16.7.4" />.
+3.  **Scope Boundary:** The cross-sector vanishing theorem requires only finite physical basis index types $A$ and $B$, while the entrywise expansion and full block-reduction identity additionally require a finite sector index type $S$ without requiring an explicit decidable-equality instance on $S$ in the signature. The proof invokes only erased-side isometry ($V_\alpha^\dagger V_\alpha = I$), erased-side pairwise orthogonality ($V_\alpha^\dagger V_\beta = 0$ for $\alpha\ne\beta$), and weight non-negativity $\mu_{\alpha k}\ge 0$, holding for any complex matrix $\rho$ on the logical space without assuming positivity or unit trace; retained-side orthogonality and weight normalization remain packaged in the code structure and enter in later lemmas. Infinite-dimensional partial traces and spectral entropy calculations lie outside this matrix-contraction certificate.
+
+```lean
+module
+
+public import QBDMathlib.Ch16.L16_7_3_EncoderIsometry
+
+@[expose] public section
+
+namespace QBDMathlib.Ch16.Cut
+open Matrix
+open scoped Kronecker
+noncomputable section
+
+open scoped ComplexOrder
+variable {S A B : Type*} [Fintype S] [DecidableEq S] [Fintype A] [Fintype B]
+variable (c : Code S A B)
+
+/-- Retained entry of the encoded matrix unit |x⟩⟨y|. -/
+def unitEntry (a b : A) (x y : Logical c) : ℂ :=
+  ∑ z, star (encoder c (b,z) y) * encoder c (a,z) x
+
+omit [Fintype S] [DecidableEq S] in
+theorem cross_erasure (a b : A) (x y : Logical c) (h : x.1 ≠ y.1) :
+    unitEntry c a b x y = 0 := by
+  unfold unitEntry encoder
+  rw [contract (c.V y.1) (c.V x.1) (fun k => (y.2.2,k)) (fun k => (x.2.2,k))
+    (fun k => amp c y.1 k * c.W y.1 b (y.2.1,k))
+    (fun k => amp c x.1 k * c.W x.1 a (x.2.1,k)), c.rightOrth _ _ h.symm]
+  simp
+
+omit [Fintype S] [DecidableEq S] in
+private theorem same (a b : A) (s : S) (i m : L c s) (j n : R c s) :
+    unitEntry c a b ⟨s,i,j⟩ ⟨s,m,n⟩ =
+    if j = n then ∑ k, c.W s a (i,k) * (c.μ s k : ℂ) * star (c.W s b (m,k)) else 0 := by
+  unfold unitEntry encoder
+  rw [contract (c.V s) (c.V s) (fun k => (n,k)) (fun k => (j,k))
+    (fun k => amp c s k * c.W s b (m,k))
+    (fun k => amp c s k * c.W s a (i,k)), c.right]
+  by_cases h : j = n
+  · subst j
+    rw [ite_eq_left rfl]
+    apply Finset.sum_congr rfl
+    intro k _
+    simp [Matrix.one_apply, star_mul]
+    rw [← amplitude_sq c s k]
+    simp only [starRingEnd_apply]
+    ring
+  · simp [h, Ne.symm h]
+
+omit [DecidableEq S] in
+theorem retained_entries (ρ : Op (Logical c)) (a b : A) :
+    retained c ρ a b = ∑ y, ∑ x, ρ x y * unitEntry c a b x y := by
+  simp only [retained, partialTrace, Matrix.mul_apply, conjTranspose_apply, Finset.sum_mul,
+    unitEntry, Finset.mul_sum]
+  rw [Finset.sum_comm]
+  apply Finset.sum_congr rfl
+  intro y _
+  rw [Finset.sum_comm]
+  apply Finset.sum_congr rfl
+  intro x _
+  apply Finset.sum_congr rfl
+  intro z _
+  ring
+
+omit [DecidableEq S] in
+theorem block_reduction (ρ : Op (Logical c)) :
+    retained c ρ = ∑ s, c.W s * (marginal c ρ s ⊗ₘ ancilla c s) * (c.W s)ᴴ := by
+  classical
+  ext a b
+  rw [retained_entries, Fintype.sum_sigma, Matrix.sum_apply]
+  apply Finset.sum_congr rfl
+  intro s _
+  have row (m : L c s) (n : R c s) :
+      (∑ x, ρ x ⟨s,m,n⟩ * unitEntry c a b x ⟨s,m,n⟩) =
+      ∑ i, ∑ k, ρ ⟨s,i,n⟩ ⟨s,m,n⟩ *
+        (c.W s a (i,k) * (c.μ s k : ℂ) * star (c.W s b (m,k))) := by
+    rw [Fintype.sum_sigma, Finset.sum_eq_single s]
+    · simp [Fintype.sum_prod_type, same, Finset.mul_sum]
+    · intro t _ ht
+      exact Finset.sum_eq_zero fun x _ => by rw [cross_erasure c a b _ _ ht, mul_zero]
+    · simp
+  rw [Fintype.sum_prod_type]
+  simp_rw [row]
+  simp only [Matrix.mul_apply, Fintype.sum_prod_type, kroneckerMap_apply, ancilla,
+    diagonal_apply, conjTranspose_apply, Finset.sum_mul]
+  simp only [mul_ite, ite_mul, mul_zero, zero_mul, Finset.sum_ite_eq', Finset.mem_univ,
+    ite_true]
+  apply Finset.sum_congr rfl
+  intro m _
+  rw [Finset.sum_comm]
+  conv_rhs => rw [Finset.sum_comm]
+  apply Finset.sum_congr rfl
+  intro i _
+  rw [Finset.sum_comm]
+  simp only [marginal, Matrix.sum_apply, submatrix_apply, Finset.sum_mul, Finset.mul_sum]
+  apply Finset.sum_congr rfl
+  intro k _
+  apply Finset.sum_congr rfl
+  intro n _
+  ring
+
+end
+end QBDMathlib.Ch16.Cut
+```
+
+**Verification Summary:**
+
+Tracing out the erased side removes all off-diagonal coherences between distinct logical sectors and leaves a sum of sectorwise tensor products of the logical marginals with their diagonal ancillary states. The block reduction holds for any logical operator regardless of positivity or trace normalization, and does not yet isolate individual sector blocks by retained-side projection. The Lean 4 kernel accepts the closed proof terms using only standard axioms, certifying the logical claims of **Cross-Sector Cancellation** <Ref id="16.7.4" label="§16.7.4" />.
+
+### 16.7.4.3 Commentary: Local Loss of Sector Coherence {#16.7.4.3}
+
+:::info[**Removal of Cross-Sector Interference by Tracing the Erased Side**]
+:::
+
+Tracing out the complementary region $B$ evaluates inner products between the sector images of $V_\alpha$ and $V_\beta$ on every cross-sector block $\rho_{\alpha\beta}$ with $\alpha \neq \beta$. Because those sector ranges are pairwise orthogonal in $\mathcal H_B$, every off-diagonal block connecting distinct sectors vanishes identically under the partial trace. The retained operator $\rho_A$ therefore depends only on the diagonal sector blocks $\rho_{\alpha\alpha}$ through their unnormalized marginals $M_\alpha$ paired with the diagonal ancillary states $\Delta_\alpha$.
+
+A measurement on $A$ can resolve more than the sector probabilities. Two inputs with the same weights can give different statistics within a sector if their retained logical marginals differ. Conversely, changing correlations with $R_\alpha$ while keeping every $M_\alpha$ fixed leaves all measurements on $A$ unchanged. The trace of each marginal supplies the probability of observing that sector, so the comparison also covers sectors of zero weight.
+
+---
+
+### 16.7.5 Lemma: Retained Block Spectrum {#16.7.5}
+
+:::info[**Characteristic Polynomial of an Occupied Sector from Its Product Spectrum**]
+:::
+
+Suppose $\rho\succeq0$ is a logical operator in a finite recorded cut-sector code, and fix a sector $\alpha$ with $p_\alpha=\operatorname{Tr}M_\alpha>0$, where $M_\alpha=\operatorname{Tr}_{R_\alpha}\rho_{\alpha\alpha}$. Then for the retained range projection $Q_\alpha=W_\alpha W_\alpha^\dagger$ the rescaled block $X_\alpha=p_\alpha^{-1}Q_\alpha\rho_AQ_\alpha$ satisfies
+
+$$
+\det(tI_A-X_\alpha)
+=t^{N-n_\alpha}\prod_{i,k}(t-\lambda_{\alpha i}\mu_{\alpha k}),
+\qquad N=\dim\mathcal H_A,\quad n_\alpha=d_\alpha\dim L_\alpha,
+$$
+
+where $\lambda_{\alpha i}$ are the eigenvalues of $M_\alpha/p_\alpha$ with multiplicity and $\mu_{\alpha k}$ are the Schmidt probabilities.
+
+### 16.7.5.1 Proof: Retained Block Spectrum {#16.7.5.1}
+
+:::tip[**Spectral Factorization by Range Projection and Product-Basis Diagonalization**]
+:::
+
+**I. Marginal Positivity and Sector Mass**
+
+For any sector $\beta$ and $\lvert v\rangle\in L_\beta$, the partial trace sums over an orthonormal basis of $R_\beta$ (**Recorded Cut Sectors** <Ref id="16.7.1" label="§16.7.1" />). In the logical direct sum this gives
+
+$$
+\langle v\rvert M_\beta\lvert v\rangle
+=\sum_j\langle\beta,v,j\rvert\rho\lvert\beta,v,j\rangle\ge0.
+$$
+
+Here $\lvert\beta,v,j\rangle$ denotes $\lvert v\rangle\otimes\lvert j\rangle$ in summand $\beta$. Thus $M_\beta$ is positive semidefinite and its trace $p_\beta$ is a sum of nonnegative eigenvalues. If $p_\beta=0$, all these eigenvalues are zero and $M_\beta=0$.
+
+In the chosen sector $p_\alpha>0$, so $\rho_{L,\alpha}=M_\alpha/p_\alpha$ is positive semidefinite with $\operatorname{Tr}\rho_{L,\alpha}=p_\alpha/p_\alpha=1$. Thus the eigenvalues of $\rho_{L,\alpha}$ sum to one regardless of the global trace.
+
+**II. Isolation of the Retained Range**
+
+The retained operator is a sum of conjugated marginal products (**Cross-Sector Cancellation** <Ref id="16.7.4" label="§16.7.4" />). The retained ranges are pairwise orthogonal (**Recorded Cut Sectors** <Ref id="16.7.1" label="§16.7.1" />). Combining orthogonality with $W_\alpha^\dagger W_\alpha=I$ yields
+
+$$
+Q_\alpha W_\beta=W_\alpha(W_\alpha^\dagger W_\beta)
+=\begin{cases}
+W_\alpha & \beta=\alpha,\\
+0 & \beta\ne\alpha .
+\end{cases}
+$$
+
+Since $Q_\alpha^\dagger=Q_\alpha$, the adjoint gives the corresponding right factor. With $\Delta_\beta=\operatorname{diag}(\mu_\beta)$,
+
+$$
+\begin{aligned}
+Q_\alpha\rho_A Q_\alpha
+&=\sum_\beta (Q_\alpha W_\beta)(M_\beta\otimes\Delta_\beta)
+(Q_\alpha W_\beta)^\dagger\\
+&=W_\alpha(M_\alpha\otimes\Delta_\alpha)W_\alpha^\dagger,\\
+X_\alpha&=W_\alpha(\rho_{L,\alpha}\otimes\Delta_\alpha)W_\alpha^\dagger .
+\end{aligned}
+$$
+
+**III. Eigenvectors in the Retained Range**
+
+Let $\lvert v_i\rangle$ denote an orthonormal eigenbasis of $\rho_{L,\alpha}$ with eigenvalues $\lambda_{\alpha i}$. Define $\lvert w_{ik}\rangle$ as $W_\alpha(\lvert v_i\rangle\otimes\lvert k\rangle)$. The isometry preserves all inner products in this basis,
+
+$$
+\langle w_{ik}\mid w_{j\ell}\rangle
+=\langle v_i\mid v_j\rangle\langle k\mid\ell\rangle
+=\delta_{ij}\delta_{k\ell}.
+$$
+
+The $n_\alpha$ vectors span $\operatorname{ran}W_\alpha$ because their preimages form a basis of $L_\alpha\otimes D_\alpha$. Modes from different sectors are mutually orthogonal because they lie in orthogonal retained ranges. Within the chosen sector, applying $W_\alpha^\dagger W_\alpha=I$ yields
+
+$$
+\begin{aligned}
+X_\alpha\lvert w_{ik}\rangle
+&=W_\alpha\bigl(\rho_{L,\alpha}\lvert v_i\rangle
+\otimes\Delta_\alpha\lvert k\rangle\bigr)\\
+&=\lambda_{\alpha i}\mu_{\alpha k}\lvert w_{ik}\rangle .
+\end{aligned}
+$$
+
+**IV. Multiplicities in the Physical Space**
+
+For $\lvert y\rangle\perp\operatorname{ran}W_\alpha$, $W_\alpha^\dagger\lvert y\rangle=0$ and hence $X_\alpha\lvert y\rangle=0$. Completing the range basis adds $N-n_\alpha$ zero eigenvalues. The diagonal determinant in this basis is
+
+$$
+\det(tI_A-X_\alpha)
+=t^{N-n_\alpha}\prod_{i,k}(t-\lambda_{\alpha i}\mu_{\alpha k}).
+$$
+
+Every pair $(i,k)$ contributes one factor, including repeated products and any zeros within the range.
+
+Q.E.D.
+
+### 16.7.5.2 Type-Theoretic Validation via Lean 4 and Mathlib {#16.7.5.2}
+
+:::note[**Lean 4 Encoding of Retained Block Spectrum via Isometric Spectral Factorization**]
+:::
+
+Type-theoretic certification of the sector-block characteristic polynomial factorization established in **Retained Block Spectrum** <Ref id="16.7.5" label="§16.7.5" /> proceeds via the following verification strategy:
+
+1.  **Model:** The recorded cut-sector code from **Recorded Cut Sectors** <Ref id="16.7.1" label="§16.7.1" />, with positive semidefinite logical operator $\rho$, sector masses $p_\alpha$, normalized logical marginals $\rho_{L,\alpha}$, retained range projections $W_\alpha W_\alpha^\dagger$, and ancillary spectra $\mu_{\alpha k}$.
+2.  **Certified Claims:** The certified lemma establishes positive semidefiniteness of each marginal $M_\alpha$, non-negativity of its sector mass $p_\alpha$, isometric diagonalization of each retained sector block into pairwise orthogonal mode isometries carrying product weights $\lambda_{\alpha i}\mu_{\alpha k}$, projection isolation of each sector block from $\rho_A$, and the exact characteristic polynomial of $p_\alpha^{-1}(W_\alpha W_\alpha^\dagger)\rho_A(W_\alpha W_\alpha^\dagger)$ for every sector with $p_\alpha > 0$ in **Retained Block Spectrum** <Ref id="16.7.5" label="§16.7.5" />.
+3.  **Scope Boundary:** The per-sector spectral diagonalization lemmas require only finite physical index types $A$ and $B$, while the full sector-projection and characteristic-polynomial theorems require finite index types $S$, $A$, and $B$ together with decidable equality on $A$ (without requiring decidable equality on $S$ in the signature). The proof requires $\rho\succeq 0$ and $p_\alpha>0$ without requiring global unit trace $\operatorname{Tr}\rho = 1$ or ancillary normalization $\sum_k\mu_{\alpha k}=1$, which remain packaged for downstream entropy theorems; both retained-side and erased-side orthogonality participate through **Cross-Sector Cancellation** <Ref id="16.7.4" label="§16.7.4" /> and sector projection. Evaluating von Neumann entropy from the polynomial roots lies outside this spectral-factorization module.
+
+```lean
+module
+
+public import QBDMathlib.Ch16.L16_7_4_SectorErasure
+
+@[expose] public section
+
+namespace QBDMathlib.Ch16.Cut
+open Matrix
+open scoped Kronecker
+noncomputable section
+
+open scoped ComplexOrder
+variable {S A B : Type*} [Fintype S] [DecidableEq S] [Fintype A] [Fintype B]
+variable (c : Code S A B)
+
+omit [Fintype S] [DecidableEq S] in
+theorem marginal_psd {ρ : Op (Logical c)} (h : ρ.PosSemidef) (s : S) :
+    (marginal c ρ s).PosSemidef :=
+  posSemidef_sum _ fun j _ => h.submatrix (fun i => ⟨s,i,j⟩)
+
+variable {ρ : Op (Logical c)}
+
+omit [Fintype S] [DecidableEq S] in
+theorem trace_mass (h : ρ.PosSemidef) (s : S) :
+    (marginal c ρ s).trace = (mass c ρ s : ℂ) := by
+  have ht := (marginal_psd c h s).isHermitian.trace_eq_sum_eigenvalues
+  unfold mass
+  rw [ht]
+  simp [Complex.re_sum]
+
+omit [Fintype S] [DecidableEq S] in
+theorem mass_nonneg (h : ρ.PosSemidef) (s : S) : 0 ≤ mass c ρ s := by
+  have hp := (marginal_psd c h s).trace_nonneg
+  rw [trace_mass c h s] at hp
+  exact_mod_cast hp
+
+/-- The zero branch is just a zero matrix for uniform indexing. -/
+def base (ρ : Op (Logical c)) (s : S) : Op (L c s) :=
+  if hp : 0 < mass c ρ s then normalized c ρ s hp else 0
+
+omit [Fintype S] [DecidableEq S] in
+theorem base_psd (h : ρ.PosSemidef) (s : S) : (base c ρ s).PosSemidef := by
+  unfold base
+  split
+  · rename_i hp
+    unfold normalized
+    exact (marginal_psd c h s).smul (inv_nonneg.mpr (by exact_mod_cast hp.le))
+  · exact PosSemidef.zero
+
+omit [Fintype S] [DecidableEq S] in
+theorem rescale (h : ρ.PosSemidef) (s : S) :
+    (mass c ρ s : ℂ) • base c ρ s = marginal c ρ s := by
+  rcases (mass_nonneg c h s).eq_or_lt with hz | hp
+  · have hm := (marginal_psd c h s).trace_eq_zero_iff.mp (by rw [trace_mass c h, ← hz]; simp)
+    rw [← hz, Complex.ofReal_zero, zero_smul, hm]
+  · simp only [base, dite_eq_left hp, normalized, smul_smul]
+    rw [mul_inv_cancel₀ (by exact_mod_cast hp.ne'), one_smul]
+
+def logicalWeights (h : ρ.PosSemidef) (s : S) := (base_psd c h s).isHermitian.eigenvalues
+def U (h : ρ.PosSemidef) (s : S) : Op (L c s) :=
+  (base_psd c h s).isHermitian.eigenvectorUnitary
+def modes (h : ρ.PosSemidef) (s : S) := c.W s * (U c h s ⊗ₘ (1 : Op (D c s)))
+def weights (h : ρ.PosSemidef) (s : S) (x : L c s × D c s) :=
+  logicalWeights c h s x.1 * c.μ s x.2
+
+omit [Fintype S] [DecidableEq S] in
+theorem logical_sum (h : ρ.PosSemidef) (s : S) (hp : 0 < mass c ρ s) :
+    ∑ i, logicalWeights c h s i = 1 := by
+  have ht := (base_psd c h s).isHermitian.trace_eq_sum_eigenvalues
+  have hb : (base c ρ s).trace = 1 := by
+    simp only [base, dite_eq_left hp, normalized, trace_smul, trace_mass c h, smul_eq_mul]
+    exact inv_mul_cancel₀ (by exact_mod_cast hp.ne')
+  rw [hb] at ht
+  apply Complex.ofReal_injective
+  rw [Complex.ofReal_sum, Complex.ofReal_one]
+  exact ht.symm
+
+omit [Fintype S] [DecidableEq S] in
+theorem modes_iso (h : ρ.PosSemidef) (s : S) :
+    (modes c h s)ᴴ * modes c h s = 1 := by
+  have hu : (U c h s)ᴴ * U c h s = 1 :=
+    Unitary.coe_star_mul_self (base_psd c h s).isHermitian.eigenvectorUnitary
+  exact matrix_isometry_mul _ _ (c.left s) (matrix_isometry_tensor _ _ hu (by simp))
+
+omit [Fintype S] [DecidableEq S] in
+theorem modes_orth (h : ρ.PosSemidef) (s t : S) (hne : s ≠ t) :
+    (modes c h s)ᴴ * modes c h t = 0 := by
+  unfold modes
+  rw [conjTranspose_mul, Matrix.mul_assoc, ← Matrix.mul_assoc (c.W s)ᴴ, c.leftOrth _ _ hne,
+    Matrix.zero_mul, Matrix.mul_zero]
+
+omit [Fintype S] [DecidableEq S] in
+theorem block_diagonal (h : ρ.PosSemidef) (s : S) :
+    c.W s * (base c ρ s ⊗ₘ ancilla c s) * (c.W s)ᴴ =
+    modes c h s * diagonal (fun x => (weights c h s x : ℂ)) * (modes c h s)ᴴ := by
+  let Δ := diagonal (fun i => (logicalWeights c h s i : ℂ))
+  have hb : base c ρ s = U c h s * Δ * (U c h s)ᴴ := by
+    simpa [U, Δ, logicalWeights, Matrix.star_eq_conjTranspose, Matrix.mul_assoc, Function.comp_def]
+      using (base_psd c h s).isHermitian.spectral_theorem
+  have hd : Δ ⊗ₘ ancilla c s = diagonal (fun x => (weights c h s x : ℂ)) := by
+    unfold Δ ancilla weights tensor
+    rw [diagonal_kronecker_diagonal]
+    simp
+  let Z := U c h s ⊗ₘ (1 : Op (D c s))
+  have eq : Z * (Δ ⊗ₘ ancilla c s) * Zᴴ = base c ρ s ⊗ₘ ancilla c s := by
+    unfold Z
+    rw [tensor_adjoint, ← mul_kronecker_mul, ← mul_kronecker_mul, ← hb]
+    simp
+  rw [← hd, ← eq, modes, conjTranspose_mul]
+  simp only [Z, Matrix.mul_assoc]
+
+omit [Fintype S] [DecidableEq S] in
+theorem iso_card {I : Type*} [Fintype I] [DecidableEq I] (W : Matrix A I ℂ)
+    (hw : Wᴴ * W = 1) : Fintype.card I ≤ Fintype.card A := by
+  have he := (Matrix.rank_mul_le_right Wᴴ W).trans W.rank_le_card_height
+  rwa [hw, Matrix.rank_one] at he
+
+/- Spectrum of the normalized summand of block_reduction. -/
+omit [Fintype S] [DecidableEq S] in
+private theorem summand_spectrum [DecidableEq A] (h : ρ.PosSemidef) (s : S) (hp : 0 < mass c ρ s) :
+    (c.W s * (normalized c ρ s hp ⊗ₘ ancilla c s) * (c.W s)ᴴ).charpoly =
+      Polynomial.X ^ (Fintype.card A - Fintype.card (L c s × D c s)) *
+        ∏ x, (Polynomial.X - Polynomial.C (weights c h s x : ℂ)) := by
+  have hb := block_diagonal c h s
+  rw [show base c ρ s = normalized c ρ s hp by simp [base, hp]] at hb
+  rw [hb]
+  exact isometric_diagonal_spectrum _ (modes_iso c h s) _ (iso_card _ (modes_iso c h s))
+
+omit [DecidableEq S] in
+theorem retained_sector (ρ : Op (Logical c)) (s : S) :
+    leftRange c s * retained c ρ * leftRange c s =
+      c.W s * (marginal c ρ s ⊗ₘ ancilla c s) * (c.W s)ᴴ := by
+  classical
+  rw [block_reduction, Matrix.mul_sum, Matrix.sum_mul, Finset.sum_eq_single s]
+  · have h1 : leftRange c s * c.W s = c.W s := by
+      rw [leftRange, Matrix.mul_assoc, c.left, Matrix.mul_one]
+    have h2 : (c.W s)ᴴ * leftRange c s = (c.W s)ᴴ := by
+      rw [leftRange, ← Matrix.mul_assoc, c.left, Matrix.one_mul]
+    rw [← Matrix.mul_assoc, ← Matrix.mul_assoc, h1, Matrix.mul_assoc _ (c.W s)ᴴ, h2]
+  · intro t _ ht
+    have hz : leftRange c s * c.W t = 0 := by
+      rw [leftRange, Matrix.mul_assoc, c.leftOrth _ _ (Ne.symm ht), Matrix.mul_zero]
+    rw [← Matrix.mul_assoc, ← Matrix.mul_assoc, hz]
+    simp
+  · simp
+
+omit [DecidableEq S] in
+theorem block_spectrum [DecidableEq A] (h : ρ.PosSemidef) (s : S) (hp : 0 < mass c ρ s) :
+    ((mass c ρ s : ℂ)⁻¹ • (leftRange c s * retained c ρ * leftRange c s)).charpoly =
+      Polynomial.X ^ (Fintype.card A - Fintype.card (L c s × D c s)) *
+        ∏ x, (Polynomial.X - Polynomial.C (weights c h s x : ℂ)) := by
+  rw [retained_sector, ← Matrix.smul_mul, ← Matrix.mul_smul, ← smul_kronecker]
+  exact summand_spectrum c h s hp
+
+end
+end QBDMathlib.Ch16.Cut
+```
+
+**Verification Summary:**
+
+Projecting the retained physical state onto any positive-mass sector and dividing by its sector mass yields a block whose characteristic polynomial carries all pairwise products of the normalized logical eigenvalues and the ancillary Schmidt weights (possibly zero), padded by zero eigenvalues on the orthogonal complement, so only positive products contribute to the nonzero spectrum. The factorization applies sector by sector once positivity of the logical input is given, and does not yet sum entropies across sectors. The Lean 4 kernel accepts the closed proof terms using only standard axioms, certifying the logical claims of **Retained Block Spectrum** <Ref id="16.7.5" label="§16.7.5" />.
+
+### 16.7.5.3 Commentary: Ancillary Spectrum at Fixed Rank {#16.7.5.3}
+
+:::info[**Different Entropies for Cuts with Equal Schmidt Rank**]
+:::
+
+For any occupied sector $\alpha$ with $p_\alpha > 0$, projecting the retained state onto the range of $W_\alpha$ and rescaling by $p_\alpha^{-1}$ produces an operator whose eigenvalues are the pairwise products $\lambda_{\alpha i}\mu_{\alpha k}$ of the normalized logical eigenvalues and the ancillary Schmidt probabilities, padded with zeros on the orthogonal complement. The spectrum of each retained block therefore tracks the full ancillary probability distribution $\mu_\alpha$, not merely the count of its nonzero entries.
+
+Consequently, two encodings can share the same ancillary dimension $d_\alpha$ and identical Schmidt rank across the cut while producing different entropy offsets $H(\mu_\alpha)$. The ancillary contribution reaches the maximum value $\ln d_\alpha$ only when all $d_\alpha$ Schmidt probabilities are equal. At fixed Schmidt rank, the relevant maximum is the logarithm of that rank. Equality requires uniform weights on the occupied Schmidt modes alone, even when the ancillary space contains additional unused modes.
+
+---
+
+### 16.7.6 Lemma: Product Entropy {#16.7.6}
+
+:::info[**Entropy Additivity for Product Weights from Logarithmic Splitting**]
+:::
+
+For any two finite real families $p=(p_i)$ and $q=(q_j)$ with $\sum_i p_i=\sum_j q_j=1$, let $H$ denote the extension of Shannon entropy given by
+
+$$
+H(w)=-\sum_i\phi(w_i),\qquad
+\phi(x)=
+\begin{cases}
+x\ln|x| & x\ne0,\\
+0 & x=0.
+\end{cases}
+$$
+
+Then the product family $(p\otimes q)_{ij}=p_iq_j$ satisfies
+
+$$
+H(p\otimes q)=H(p)+H(q).
+$$
+
+### 16.7.6.1 Proof: Product Entropy {#16.7.6.1}
+
+:::tip[**Separation of Entropy Terms by Normalization of Each Factor**]
+:::
+
+**I. Splitting a Single Product**
+
+For a probability distribution this definition gives Shannon entropy in nats with $0\ln0=0$ (**Recorded Cut Sectors** <Ref id="16.7.1" label="§16.7.1" />). For nonzero real $x,y$, the identity $|xy|=|x||y|$ yields
+
+$$
+\begin{aligned}
+\phi(xy)&=xy\ln(|x||y|)\\
+&=xy\ln|x|+xy\ln|y|=y\phi(x)+x\phi(y).
+\end{aligned}
+$$
+
+If $x=0$, the right side is $y\phi(0)+0\phi(y)=0$. If $y=0$, it is $0\phi(x)+x\phi(0)=0$. Both agree with $\phi(0)$.
+
+**II. Sum over the Product Indices**
+
+For the retained block, the pair $(i,k)$ indexes the product $\lambda_{\alpha i}\mu_{\alpha k}$ with its multiplicity (**Retained Block Spectrum** <Ref id="16.7.5" label="§16.7.5" />). In the general product family each pair $(i,j)$ likewise contributes once. Splitting each term and collecting the finite sums yields
+
+$$
+\begin{aligned}
+H(p\otimes q)
+&=-\sum_i\sum_j\phi(p_iq_j)\\
+&=-\sum_i\sum_j q_j\phi(p_i)-\sum_i\sum_j p_i\phi(q_j)\\
+&=-\left(\sum_j q_j\right)\sum_i\phi(p_i)
+-\left(\sum_i p_i\right)\sum_j\phi(q_j).
+\end{aligned}
+$$
+
+**III. Unit Sums of the Two Factors**
+
+The sum of $q$ multiplies $H(p)$ and the sum of $p$ multiplies $H(q)$. Inserting the two normalizations gives
+
+$$
+H(p\otimes q)=1\cdot H(p)+1\cdot H(q)=H(p)+H(q).
+$$
+
+Q.E.D.
+
+### 16.7.6.2 Type-Theoretic Validation via Lean 4 and Mathlib {#16.7.6.2}
+
+:::note[**Lean 4 Encoding of Product Entropy via Finite-Sum Logarithm Splitting**]
+:::
+
+Type-theoretic certification of the product-distribution Shannon entropy identity $H(p\otimes q) = H(p) + H(q)$ established in **Product Entropy** <Ref id="16.7.6" label="§16.7.6" /> proceeds via the following verification strategy:
+
+1.  **Model:** The finite-sum Shannon entropy in nats from **Recorded Cut Sectors** <Ref id="16.7.1" label="§16.7.1" />, evaluated on two real-valued weight families $p$ on $A$ and $q$ on $B$ and on their product $(i,j)\mapsto p_i q_j$ under the convention $0\ln 0 = 0$.
+2.  **Certified Claims:** The certified lemma establishes the pointwise logarithmic splitting identity $xy\ln(xy) = y(x\ln x) + x(y\ln y)$ for all real $x,y$ and the exact finite-sum additivity $H(p\otimes q) = H(p) + H(q)$ whenever $\sum_i p_i = 1$ and $\sum_j q_j = 1$ for **Product Entropy** <Ref id="16.7.6" label="§16.7.6" />.
+3.  **Scope Boundary:** The exported entropy identity requires only finite index types $A$ and $B$ and unit-sum normalizations $\sum_i p_i = 1$ and $\sum_j q_j = 1$, without depending on a cut-sector code, decidable equality, or even non-negativity of individual weights (since the real logarithm convention satisfies $0\ln 0 = 0$ and $\ln(xy)=\ln x+\ln y$ for nonzero real numbers). Continuous differential entropies, countably infinite distributions, and non-product correlated spectra lie outside this finite-sum certificate.
+
+```lean
+module
+
+public import QBDMathlib.Ch16.CutSectorDefs
+
+@[expose] public section
+
+namespace QBDMathlib.Ch16.Cut
+open Matrix
+open scoped Kronecker
+noncomputable section
+
+open scoped ComplexOrder
+variable {S A B : Type*} [Fintype S] [DecidableEq S] [Fintype A] [Fintype B]
+variable (c : Code S A B)
+
+omit [Fintype S] [DecidableEq S] [Fintype A] [Fintype B] in
+theorem log_product (x y : ℝ) :
+    x * y * Real.log (x * y) = y * (x * Real.log x) + x * (y * Real.log y) := by
+  by_cases hx : x = 0
+  · simp [hx]
+  by_cases hy : y = 0
+  · simp [hy]
+  rw [Real.log_mul hx hy]
+  ring
+
+omit [Fintype S] [DecidableEq S] in
+theorem product_entropy (p : A → ℝ) (q : B → ℝ)
+    (hp : ∑ i, p i = 1) (hq : ∑ j, q j = 1) :
+    shannonEntropy (fun x : A × B => p x.1 * q x.2) =
+    shannonEntropy p + shannonEntropy q := by
+  simp only [shannonEntropy, Fintype.sum_prod_type, log_product, Finset.sum_add_distrib,
+    ← Finset.sum_mul, ← Finset.mul_sum, hp, hq, one_mul, neg_add]
+
+end
+end QBDMathlib.Ch16.Cut
+```
+
+**Verification Summary:**
+
+The Shannon entropy of a product of two normalized finite weight distributions splits cleanly into the sum of the two marginal entropies, with zero weights dropping out automatically. The identity applies strictly to finite product spectra and does not address correlated joint distributions or infinite alphabets. The Lean 4 kernel accepts the closed proof terms using only standard axioms, certifying the logical claims of **Product Entropy** <Ref id="16.7.6" label="§16.7.6" />.
+
+### 16.7.6.3 Commentary: Independence within a Sector {#16.7.6.3}
+
+:::info[**Role of Product Preparation in Separating the Two Entropies**]
+:::
+
+Within a fixed occupied sector, the retained block factors into the logical marginal $M_\alpha / p_\alpha$ determined by the input state and the fixed ancillary marginal $\Delta_\alpha$ supplied by the encoder. Because the nonzero eigenvalues of a tensor product form the product distribution of the two normalized factor spectra, the Shannon entropy splits additively as $H(p \otimes q) = H(p) + H(q)$, with zero-weight entries contributing nothing under $0 \ln 0 = 0$.
+
+This clean additivity rests directly on preparing the logical degrees of freedom and the ancillary state as an uncorrelated product inside each sector. If the ancillary weights $\mu_\alpha$ vary with the logical basis state, a measurement of the ancilla can reveal information about which basis state occurs. Even classical correlations of this kind can spoil the product spectrum and make the ancillary entropy depend on the preparation within the sector.
+
+---
+
+### 16.7.7 Lemma: Orthogonal Mixture Entropy {#16.7.7}
+
+:::info[**Orthogonal Mixture Entropy as Label Entropy Plus Mean Sector Entropy**]
+:::
+
+Let $W_\alpha:\mathbb C^{I_\alpha}\to\mathcal H_A$ be a finite family of isometries between finite-dimensional spaces with pairwise orthogonal ranges, and let $p_\alpha\ge0$ and $q_{\alpha i}\in\mathbb R$ satisfy $\sum_{i\in I_\alpha}q_{\alpha i}=1$ whenever $p_\alpha>0$. Then the Hermitian mixture
+
+$$
+X=\sum_\alpha p_\alpha W_\alpha\operatorname{diag}(q_\alpha)W_\alpha^\dagger
+$$
+
+satisfies
+
+$$
+S(X)=H(p)+\sum_\alpha p_\alpha H(q_\alpha),
+$$
+
+where $H$ sums $-x\ln|x|$ over nonzero weights and $S$ applies $H$ to the eigenvalues with multiplicity.
+
+### 16.7.7.1 Proof: Orthogonal Mixture Entropy {#16.7.7.1}
+
+:::tip[**Isometric Diagonalization and Summation by Sector Mass**]
+:::
+
+**I. Assembly of Orthogonal Columns**
+
+Let $Z$ denote the linear map sending the coordinate vector $\lvert\alpha,i\rangle$ in $\bigoplus_\alpha\mathbb C^{I_\alpha}$ to $W_\alpha\lvert i\rangle$. The column inner products are
+
+$$
+\langle\alpha,i\rvert Z^\dagger Z\lvert\beta,j\rangle
+=\langle i\rvert W_\alpha^\dagger W_\beta\lvert j\rangle
+=\begin{cases}
+\delta_{ij} & \alpha=\beta,\\
+0 & \alpha\ne\beta .
+\end{cases}
+$$
+
+Thus $Z^\dagger Z=I$. With $r_{\alpha i}=p_\alpha q_{\alpha i}$ the diagonal expansion gives
+
+$$
+\begin{aligned}
+X&=\sum_\alpha p_\alpha\sum_{i\in I_\alpha}
+q_{\alpha i}W_\alpha\lvert i\rangle\langle i\rvert W_\alpha^\dagger\\
+&=\sum_{\alpha,i}r_{\alpha i}
+Z\lvert\alpha,i\rangle\langle\alpha,i\rvert Z^\dagger
+=Z\operatorname{diag}(r)Z^\dagger .
+\end{aligned}
+$$
+
+**II. Spectrum of the Mixture**
+
+The range and its orthogonal complement give separate parts of the spectrum (**Retained Block Spectrum** <Ref id="16.7.5" label="§16.7.5" />). Applying $X=Z\operatorname{diag}(r)Z^\dagger$ to each gives
+
+$$
+\begin{aligned}
+XZ\lvert\alpha,i\rangle
+&=Z\operatorname{diag}(r)\lvert\alpha,i\rangle
+=r_{\alpha i}Z\lvert\alpha,i\rangle,\\
+Z^\dagger\lvert y\rangle=0&\quad\Longrightarrow\quad X\lvert y\rangle=0 .
+\end{aligned}
+$$
+
+Completing the columns to an orthonormal basis adds $\dim\mathcal H_A-\sum_\alpha |I_\alpha|$ zeros. With $\phi(x)=x\ln|x|$ for $x\ne0$ and $\phi(0)=0$, the spectral sum is therefore
+
+$$
+S(X)=-\sum_\alpha\sum_{i\in I_\alpha}\phi(p_\alpha q_{\alpha i}).
+$$
+
+**III. Positive and Zero Sector Masses**
+
+For $p_\alpha>0$, the pointwise product splitting holds for every real $q_{\alpha i}$ (**Product Entropy** <Ref id="16.7.6" label="§16.7.6" />). Summing within the sector gives
+
+$$
+\begin{aligned}
+-\sum_i\phi(p_\alpha q_{\alpha i})
+&=-\phi(p_\alpha)\sum_i q_{\alpha i}
+-p_\alpha\sum_i\phi(q_{\alpha i})\\
+&=-\phi(p_\alpha)+p_\alpha H(q_\alpha).
+\end{aligned}
+$$
+
+For $p_\alpha=0$ the same row identity holds without a condition on $q_\alpha$,
+
+$$
+-\sum_i\phi(0\cdot q_{\alpha i})=0=-\phi(0)+0\cdot H(q_\alpha).
+$$
+
+**IV. Sum over the Labels**
+
+Summing both kinds of rows yields
+
+$$
+\begin{aligned}
+S(X)&=-\sum_\alpha\phi(p_\alpha)+\sum_\alpha p_\alpha H(q_\alpha)\\
+&=H(p)+\sum_\alpha p_\alpha H(q_\alpha).
+\end{aligned}
+$$
+
+This identity uses no normalization of $p$. If the positive-mass rows are nonnegative and $\sum_\alpha p_\alpha=1$, then $r_{\alpha i}\ge0$ and $\sum_{\alpha,i}r_{\alpha i}=\sum_{\alpha:p_\alpha>0}p_\alpha=1$. In that case $X$ is a density operator and $S(X)$ is its von Neumann entropy.
+
+Q.E.D.
+
+### 16.7.7.2 Type-Theoretic Validation via Lean 4 and Mathlib {#16.7.7.2}
+
+:::note[**Lean 4 Encoding of Orthogonal Mixture Entropy via Block-Isometric Diagonalization**]
+:::
+
+Type-theoretic certification of the orthogonal-mixture von Neumann entropy identity $S(\sum_\alpha p_\alpha W_\alpha \operatorname{diag}(q_\alpha) W_\alpha^\dagger) = H(p) + \sum_\alpha p_\alpha H(q_\alpha)$ established in **Orthogonal Mixture Entropy** <Ref id="16.7.7" label="§16.7.7" /> proceeds via the following verification strategy:
+
+1.  **Model:** Finite-dimensional von Neumann and Shannon entropies in nats from **Recorded Cut Sectors** <Ref id="16.7.1" label="§16.7.1" />, applied to a sector-indexed family of complex isometries $W_\alpha$ with mutually orthogonal ranges, non-negative mixture weights $p_\alpha$, and per-sector real spectra $q_\alpha$.
+2.  **Certified Claims:** The certified lemma establishes that assembling the pairwise orthogonal isometries $W_\alpha$ into a single block isometry yields a diagonalization of the mixture whose von Neumann entropy equals $H(p) + \sum_\alpha p_\alpha H(q_\alpha)$ for **Orthogonal Mixture Entropy** <Ref id="16.7.7" label="§16.7.7" />, using the logarithmic splitting from **Product Entropy** <Ref id="16.7.6" label="§16.7.6" />.
+3.  **Scope Boundary:** The exported theorem requires finite types with decidable equality for the sector index $S$, physical basis $A$, and per-sector spectral indices $I_\alpha$, together with isometry $W_\alpha^\dagger W_\alpha = I$, pairwise orthogonality $W_\alpha^\dagger W_\beta = 0$ for $\alpha\ne\beta$, non-negativity $p_\alpha\ge 0$, and unit normalization $\sum_i q_{\alpha i} = 1$ only on sectors with $p_\alpha>0$. Neither $\sum_\alpha p_\alpha = 1$ nor non-negativity of $q_{\alpha i}$ is required by the proof, and zero-weight sectors drop out without normalizing their spectra. Non-orthogonal mixtures with overlapping supports and infinite-dimensional operator mixtures lie outside this certificate.
+
+```lean
+module
+
+public import QBDMathlib.Ch16.L16_7_5_BlockSpectrum
+public import QBDMathlib.Ch16.L16_7_6_ProductEntropy
+
+@[expose] public section
+
+namespace QBDMathlib.Ch16.Cut
+open Matrix
+open scoped Kronecker
+noncomputable section
+
+open scoped ComplexOrder
+variable {S A B : Type*} [Fintype S] [DecidableEq S] [Fintype A] [Fintype B]
+variable (c : Code S A B)
+
+omit [Fintype S] [DecidableEq S] in
+private theorem diagonal_entropy [DecidableEq A] {J : Type*} [Fintype J] [DecidableEq J]
+    (W : Matrix A J ℂ) (hw : Wᴴ * W = 1) (q : J → ℝ) :
+    vonNeumannEntropy (W * diagonal (fun j => (q j : ℂ)) * Wᴴ) = shannonEntropy q := by
+  rw [vonNeumannEntropy, isometric_diagonal_spectrum W hw _ (iso_card W hw)]
+  have hprod : (∏ i, (Polynomial.X - Polynomial.C (q i : ℂ))) ≠ 0 := by
+    simp [Finset.prod_ne_zero_iff, Polynomial.X_sub_C_ne_zero]
+  rw [Polynomial.roots_mul (mul_ne_zero (pow_ne_zero _ Polynomial.X_ne_zero) hprod),
+    Polynomial.roots_pow, Polynomial.roots_X, Polynomial.roots_prod _ Finset.univ hprod]
+  simp only [Polynomial.roots_X_sub_C, Multiset.bind_singleton, Multiset.map_add,
+    Multiset.map_nsmul, Multiset.sum_add, Multiset.sum_nsmul, Multiset.map_singleton,
+    Multiset.sum_singleton, Complex.zero_re, zero_mul, smul_zero, zero_add, Multiset.map_map,
+    Function.comp_apply, Complex.ofReal_re, shannonEntropy, Finset.sum]
+
+variable {I : S → Type*} [∀ s, Fintype (I s)] [∀ s, DecidableEq (I s)]
+
+theorem orthogonal_mixture [DecidableEq A]
+    (W : ∀ s, Matrix A (I s) ℂ) (hw : ∀ s, (W s)ᴴ * W s = 1)
+    (ho : ∀ s t, s ≠ t → (W s)ᴴ * W t = 0)
+    (p : S → ℝ) (q : ∀ s, I s → ℝ) (hp : ∀ s, 0 ≤ p s)
+    (hq : ∀ s, 0 < p s → ∑ i, q s i = 1) :
+    vonNeumannEntropy (∑ s, (p s : ℂ) •
+      (W s * diagonal (fun i => (q s i : ℂ)) * (W s)ᴴ)) =
+    shannonEntropy p + ∑ s, p s * shannonEntropy (q s) := by
+  let Z : Matrix A (Sigma I) ℂ := fun a x => W x.1 a x.2
+  have hz : Zᴴ * Z = 1 := by
+    ext ⟨s,i⟩ ⟨t,j⟩
+    change ((W s)ᴴ * W t) i j = _
+    by_cases h : s = t
+    · subst t
+      rw [hw]
+      simp [Matrix.one_apply]
+    · rw [ho _ _ h]
+      simp [h]
+  let r : Sigma I → ℝ := fun x => p x.1 * q x.1 x.2
+  have eq : (∑ s, (p s : ℂ) • (W s * diagonal (fun i => (q s i : ℂ)) * (W s)ᴴ)) =
+      Z * diagonal (fun x => (r x : ℂ)) * Zᴴ := by
+    ext a b
+    rw [Matrix.sum_apply, Matrix.mul_apply, Fintype.sum_sigma]
+    apply Finset.sum_congr rfl
+    intro s _
+    rw [Matrix.smul_apply, smul_eq_mul, Matrix.mul_apply, Finset.mul_sum]
+    apply Finset.sum_congr rfl
+    intro i _
+    rw [Matrix.mul_diagonal, Matrix.mul_diagonal]
+    rw [conjTranspose_apply, conjTranspose_apply]
+    simp only [r, Z, Complex.ofReal_mul]
+    ring
+  rw [eq, diagonal_entropy Z hz, shannonEntropy, Fintype.sum_sigma]
+  have row (s : S) : (∑ i, r ⟨s,i⟩ * Real.log (r ⟨s,i⟩)) =
+      p s * Real.log (p s) + p s * ∑ i, q s i * Real.log (q s i) := by
+    rcases (hp s).eq_or_lt with he | he
+    · simp [r, ← he]
+    simp only [r, log_product, Finset.sum_add_distrib, ← Finset.sum_mul, ← Finset.mul_sum,
+      hq s he, one_mul]
+  simp only [row, Finset.sum_add_distrib, shannonEntropy, mul_neg, Finset.sum_neg_distrib,
+    neg_add]
+
+end
+end QBDMathlib.Ch16.Cut
+```
+
+**Verification Summary:**
+
+Mixing density operators supported on mutually orthogonal subspaces adds the classical Shannon entropy of the sector weights to the weighted average of the individual block entropies. The certificate covers pairwise orthogonal sector ranges and does not treat overlapping supports. The Lean 4 kernel accepts the closed proof terms using only standard axioms, certifying the logical claims of **Orthogonal Mixture Entropy** <Ref id="16.7.7" label="§16.7.7" />.
+
+### 16.7.7.3 Commentary: Cost of a Readable Label {#16.7.7.3}
+
+:::info[**Single Contribution of the Sector Label to the Mixture Entropy**]
+:::
+
+When normalized sector states occupy pairwise orthogonal subspaces of $\mathcal H_A$ with mixing probabilities $p_\alpha$, the spectrum of the combined Hermitian operator consists simply of the rescaled block eigenvalues $p_\alpha q_{\alpha i}$. Because distinct sector ranges do not overlap, no interference mixes states from different sectors, and the total von Neumann entropy decomposes into the classical Shannon entropy $H(p)$ of the sector weights plus the weighted mean $\sum_\alpha p_\alpha H(q_\alpha)$ of the individual block entropies.
+
+Physically, $H(p)$ records the exact informational cost of a locally readable sector label distributed across multiple occupied sectors. It appears once for the sector distribution as a whole rather than separately for the logical and ancillary factors, because both occupy the same orthogonal sector subspace. The distinction matters when two occupied sectors have overlapping state supports. Their labels can no longer be read perfectly, and the full Shannon entropy of the label need not appear in the regional entropy.
+
+---
+
+### 16.7.8 Proof: Recorded-Sector Entropy {#16.7.8}
+
+:::tip[**Assembly of the Retained Entropy from Orthogonal Product Spectra**]
+:::
+
+**I. Reduction of a Coherent Input**
+
+The normalized ancillas and orthogonal local ranges imply $E^\dagger E=I$ (**Assembled Isometry** <Ref id="16.7.3" label="§16.7.3" />). For $\rho\succeq0$ of unit trace, $E\rho E^\dagger$ is positive semidefinite and
+
+$$
+\operatorname{Tr}\rho_A
+=\operatorname{Tr}(E\rho E^\dagger)
+=\operatorname{Tr}(\rho E^\dagger E)=1 .
+$$
+
+In the expansion $\rho=\sum_{\alpha,\beta}P_\alpha\rho P_\beta$, tracing out $B$ contracts the erased isometries to $V_\beta^\dagger V_\alpha$. This product vanishes for distinct labels and is the identity for equal labels (**Cross-Sector Cancellation** <Ref id="16.7.4" label="§16.7.4" />). With $\Delta_\alpha=\operatorname{diag}(\mu_\alpha)$ the surviving terms yield
+
+$$
+\begin{aligned}
+\rho_A
+&=\sum_\alpha\operatorname{Tr}_B(EP_\alpha\rho P_\alpha E^\dagger)\\
+&=\sum_\alpha W_\alpha(M_\alpha\otimes\Delta_\alpha)W_\alpha^\dagger .
+\end{aligned}
+$$
+
+**II. Sector Masses and Normalization**
+
+Compression and partial trace preserve positivity, so $M_\alpha\succeq0$. Trace preservation under partial trace and $P_\alpha^2=P_\alpha$ yield
+
+$$
+\begin{aligned}
+p_\alpha&=\operatorname{Tr}M_\alpha
+=\operatorname{Tr}(P_\alpha\rho P_\alpha)
+=\operatorname{Tr}(\rho P_\alpha)\ge0,\\
+\sum_\alpha p_\alpha
+&=\operatorname{Tr}\Bigl(\rho\sum_\alpha P_\alpha\Bigr)
+=\operatorname{Tr}\rho=1 .
+\end{aligned}
+$$
+
+At $p_\alpha=0$ the nonnegative eigenvalues of $M_\alpha$ sum to zero, so $M_\alpha=0$. For $p_\alpha>0$, division by $p_\alpha$ yields a unit-trace marginal and a normalized retained block
+
+$$
+X_\alpha=W_\alpha(\rho_{L,\alpha}\otimes\Delta_\alpha)W_\alpha^\dagger,
+\qquad
+\rho_A=\sum_{\alpha:p_\alpha>0}p_\alpha X_\alpha .
+$$
+
+**III. Entropy within Each Occupied Sector**
+
+For $p_\alpha>0$, let $\lambda_{\alpha i}$ denote the eigenvalues of $\rho_{L,\alpha}$ with multiplicity. The spectrum of $X_\alpha$ consists of the products $q_{\alpha ik}=\lambda_{\alpha i}\mu_{\alpha k}$ and additional zeros on the orthogonal complement of the range of $W_\alpha$ (**Retained Block Spectrum** <Ref id="16.7.5" label="§16.7.5" />). The two factors have unit sum, so
+
+$$
+\sum_{i,k}q_{\alpha ik}
+=\Bigl(\sum_i\lambda_{\alpha i}\Bigr)\Bigl(\sum_k\mu_{\alpha k}\Bigr)
+=\operatorname{Tr}(\rho_{L,\alpha})\cdot1=1 .
+$$
+
+The zero eigenvalues contribute nothing. Additivity for the normalized product weights (**Product Entropy** <Ref id="16.7.6" label="§16.7.6" />) yields
+
+$$
+S(X_\alpha)=H(q_\alpha)
+=H(\lambda_\alpha)+H(\mu_\alpha)
+=S(\rho_{L,\alpha})+H(\mu_\alpha).
+$$
+
+**IV. Label Entropy and the Offset Expectation**
+
+Each $X_\alpha$ has an orthonormal eigenbasis on the range of $W_\alpha$. These bases are mutually orthogonal across sectors, so the mixture contributes one label entropy (**Orthogonal Mixture Entropy** <Ref id="16.7.7" label="§16.7.7" />). Restoring zero masses in the ancillary sum yields
+
+$$
+\begin{aligned}
+S(\rho_A)
+&=H(p)+\sum_{\alpha:p_\alpha>0}p_\alpha H(q_\alpha)\\
+&=H(p)+\sum_{\alpha:p_\alpha>0}p_\alpha S(\rho_{L,\alpha})
++\sum_\alpha p_\alpha H(\mu_\alpha).
+\end{aligned}
+$$
+
+Although $\rho$ need not commute with $K_A$, expansion in the sector projections yields a real trace,
+
+$$
+\operatorname{Tr}(\rho K_A)
+=\sum_\alpha H(\mu_\alpha)\operatorname{Tr}(\rho P_\alpha)
+=\sum_\alpha p_\alpha H(\mu_\alpha)\in\mathbb R .
+$$
+
+Thus the real trace pairing $\operatorname{Re}\operatorname{Tr}(\rho K_A)$ equals the entire ancillary contribution for every logical density.
+
+**V. Single-Sector Specialization of the Entropy Identity**
+
+For one sector, $p=(1)$, $H(p)=-\ln 1=0$ and $\rho_L=M$. With $\mu_k=1/d$ for all $d$ ancillary labels, the decomposition reduces to the maximally entangled cut identity (**Code-Model Entropy Identity** <Ref id="16.1.5" label="§16.1.5" />),
+
+$$
+S(\rho_A)=S(M)-\sum_{k=0}^{d-1}\frac1d\ln\frac1d
+=S(M)-d\frac1d(-\ln d)=S(M)+\ln d .
+$$
+
+The entropy decomposition and its flat specialization require no geometric calibration.
+
+Q.E.D.
+
+### 16.7.8.1 Example: Equal Ranks with Unequal Entropies {#16.7.8.1}
+
+:::tip[**Rank-Two Saturation and Entropy Slopes under Changes of Sector Mass**]
+:::
+
+**I. Entropy at Fixed Schmidt Rank**
+
+For this example, take two sectors with one-dimensional logical factors and fixed ancillary Schmidt probabilities
+
+$$
+\mu_0=(3/4,1/4),\qquad \mu_1=(1/2,1/2).
+$$
+
+In either sector alone the encoded basis state is pure, with one bond of dimension two carrying all crossing degrees of freedom. Its retained entropy is bounded by $\ln 2$ (**Schmidt Rank Capacity Bound** <Ref id="16.1.4" label="§16.1.4" />). Both spectra have two positive entries. Their entropies in nats are
+
+$$
+\begin{aligned}
+H(\mu_0)
+&=-\tfrac34\ln\tfrac34-\tfrac14\ln\tfrac14
+=\ln4-\tfrac34\ln3,\\
+H(\mu_1)
+&=-2\cdot\tfrac12\ln\tfrac12=\ln2,\\
+\Delta&=H(\mu_1)-H(\mu_0)
+=\tfrac14\ln(27/16)>0 .
+\end{aligned}
+$$
+
+For $h(x)=H(1-x,x)$ and $0<x<1$, differentiation yields
+
+$$
+h'(x)=\ln(1-x)+1-\ln x-1=\ln\frac{1-x}{x}.
+$$
+
+The derivative is positive below $1/2$ and negative above $1/2$, with $h(0)=h(1)=0$. Only the flat spectrum attains $\ln2$. Full saturation of a cut of capacity $\ln 2$ requires both available Schmidt modes and equal probabilities.
+
+**II. Mean Offset at Fixed Encoding**
+
+Let $\lvert0\rangle,\lvert1\rangle$ denote the logical sector basis. For $0\le t\le1$ the family
+
+$$
+\rho(t)=(1-t)\lvert0\rangle\langle0\rvert+t\lvert1\rangle\langle1\rvert
+$$
+
+is positive semidefinite with trace $(1-t)+t=1$. Only the sector masses vary. Each normalized logical marginal has only the eigenvalue one, so its entropy vanishes. The retained entropy $F(t)$ is the sum of the label entropy and the mean offset (**Recorded-Sector Entropy** <Ref id="16.7.2" label="§16.7.2" />),
+
+$$
+\begin{aligned}
+\operatorname{Re}\operatorname{Tr}(\rho(t)K_A)
+&=(1-t)H(\mu_0)+tH(\mu_1)=H(\mu_0)+t\Delta,\\
+F(t)&=S(\rho_A(t))=h(t)+H(\mu_0)+t\Delta .
+\end{aligned}
+$$
+
+Moving mass $t$ to the flat sector increases the mean offset by $t\Delta$. The additional $h(t)$ measures the uncertainty of the sector label. The single-bond bound above applies to each sector separately.
+
+**III. Right Slopes at an Initially Empty Sector**
+
+For $0\le\varepsilon<1$, the mass pairs $(1-\varepsilon,\varepsilon)$ and $(1-\varepsilon^2,\varepsilon^2)$ both reduce to $(1,0)$ at $\varepsilon=0$. Since $F(0)=H(\mu_0)$, the linear choice for $\varepsilon>0$ yields
+
+$$
+\frac{F(\varepsilon)-F(0)}{\varepsilon}
+=-\frac{1-\varepsilon}{\varepsilon}\ln(1-\varepsilon)
+-\ln\varepsilon+\Delta
+\ge -\ln\varepsilon+\Delta\longrightarrow+\infty .
+$$
+
+For $0<x<1$, integration gives $0\le-\ln(1-x)=\int_0^x(1-u)^{-1}\,\mathrm{d}u\le x/(1-x)$. With $x=\varepsilon^2$ this yields
+
+$$
+\begin{aligned}
+0\le\frac{F(\varepsilon^2)-F(0)}{\varepsilon}
+&=-\frac{1-\varepsilon^2}{\varepsilon}\ln(1-\varepsilon^2)
+-2\varepsilon\ln\varepsilon+\varepsilon\Delta\\
+&\le\varepsilon(1+\Delta)-2\varepsilon\ln\varepsilon
+\longrightarrow0 .
+\end{aligned}
+$$
+
+Here $\varepsilon\ln\varepsilon\to0$ since $\ln y/y\to0$ for $y=1/\varepsilon\to\infty$ by the derivative ratio $(1/y)/1\to0$. The mean offset alone has right slopes $\Delta$ and zero, respectively. The divergent slope for linear growth comes entirely from the new label probability.
+
+### 16.7.8.2 Type-Theoretic Validation via Lean 4 and Mathlib {#16.7.8.2}
+
+:::note[**Lean 4 Encoding of Recorded-Sector Entropy via Orthogonal Block Reduction**]
+:::
+
+Type-theoretic certification of the recorded-sector entanglement entropy decomposition $S(\rho_A) = H(p) + \sum_\alpha p_\alpha S(\rho_{L,\alpha}) + \operatorname{Tr}(\rho K_A)$ established in **Recorded-Sector Entropy** <Ref id="16.7.2" label="§16.7.2" /> proceeds via the following verification strategy:
+
+1.  **Model:** The recorded cut-sector code from **Recorded Cut Sectors** <Ref id="16.7.1" label="§16.7.1" />, with a logical density operator $\rho\succeq 0$ of unit trace, retained reduced state $\rho_A$, sector masses $p_\alpha$, per-sector logical data entropies, and the logical entropy offset operator $K_A = \sum_\alpha H(\mu_\alpha)P_\alpha$.
+2.  **Certified Claims:** The certified theorem establishes the exact three-term entropy decomposition $S(\rho_A) = H(p) + \sum_\alpha p_\alpha S(\rho_{L,\alpha}) + \operatorname{Re}\operatorname{Tr}(\rho K_A)$ for **Recorded-Sector Entropy** <Ref id="16.7.2" label="§16.7.2" />, along with the sector-mass sum identity $\sum_\alpha p_\alpha = 1$, the offset trace evaluation $\operatorname{Re}\operatorname{Tr}(\rho K_A) = \sum_\alpha p_\alpha H(\mu_\alpha)$, and the single-sector flat-ancilla specialization $S(\rho_A) = S(M) + \ln d$.
+3.  **Scope Boundary:** The main theorem requires finite sector and physical index types $S$, $A$, and $B$ with decidable equality on $S$ and $A$, taking a positive semidefinite unit-trace logical operator $\rho$. Every structural field of the cut-sector code participates across the supporting lemmas from **Cross-Sector Cancellation** <Ref id="16.7.4" label="§16.7.4" /> through **Orthogonal Mixture Entropy** <Ref id="16.7.7" label="§16.7.7" />; the main entropy decomposition invokes positivity of $\rho$ while unit trace remains part of the density-operator hypothesis and is used in the sector-mass sum and single-sector flat-ancilla corollary. Continuous-spectrum Hilbert spaces, non-orthogonal sector encodings, and state-dependent ancillas lie outside this finite-dimensional certificate.
+
+```lean
+module
+
+public import QBDMathlib.Ch16.L16_7_7_OrthogonalMixture
+
+@[expose] public section
+
+namespace QBDMathlib.Ch16.Cut
+open Matrix
+open scoped Kronecker
+noncomputable section
+
+open scoped ComplexOrder
+variable {S A B : Type*} [Fintype S] [DecidableEq S] [Fintype A] [Fintype B]
+variable (c : Code S A B)
+
+variable {ρ : Op (Logical c)}
+
+omit [DecidableEq S] in
+theorem mass_sum (ht : ρ.trace = 1) : ∑ s, mass c ρ s = 1 := by
+  have eq : ∑ s, (marginal c ρ s).trace = ρ.trace := by
+    simp only [Matrix.trace, diag_apply, marginal, Matrix.sum_apply, submatrix_apply,
+      Fintype.sum_sigma, Fintype.sum_prod_type]
+  rw [← Complex.one_re, ← ht, ← eq, Complex.re_sum]
+  rfl
+
+theorem offset_trace (ρ : Op (Logical c)) :
+    (ρ * offset c).trace.re = ∑ s, mass c ρ s * shannonEntropy (c.μ s) := by
+  have eq : offset c = diagonal (fun x : Logical c => (shannonEntropy (c.μ x.1) : ℂ)) := by
+    ext x y
+    by_cases h : x = y
+    · subst y
+      simp [offset, sectorProjection, Matrix.sum_apply]
+    · simp [offset, sectorProjection, Matrix.sum_apply, h]
+  rw [eq, Matrix.trace, Fintype.sum_sigma, Complex.re_sum]
+  apply Finset.sum_congr rfl
+  intro s _
+  simp [mass, marginal, Matrix.trace, diag_apply, Fintype.sum_prod_type, Matrix.mul_diagonal,
+    Matrix.sum_apply, Complex.re_sum, Finset.sum_mul]
+
+theorem recorded_sector_entropy [DecidableEq A] (hρ : ρ.PosSemidef ∧ ρ.trace = 1) :
+    vonNeumannEntropy (retained c ρ) = shannonEntropy (mass c ρ) +
+      (∑ s, mass c ρ s * dataEntropy c ρ s) + (ρ * offset c).trace.re := by
+  have h := hρ.1
+  have hq (s : S) (hp : 0 < mass c ρ s) : ∑ x, weights c h s x = 1 := by
+    simp only [weights, Fintype.sum_prod_type, ← Finset.mul_sum, c.norm, mul_one,
+      logical_sum c h s hp]
+  have eq := orthogonal_mixture (modes c h) (modes_iso c h) (modes_orth c h)
+    (mass c ρ) (weights c h) (mass_nonneg c h) hq
+  have block (s : S) :
+      c.W s * (marginal c ρ s ⊗ₘ ancilla c s) * (c.W s)ᴴ =
+      (mass c ρ s : ℂ) •
+        (modes c h s * diagonal (fun x => (weights c h s x : ℂ)) * (modes c h s)ᴴ) := by
+    rw [← block_diagonal c h, ← Matrix.smul_mul, ← Matrix.mul_smul,
+      ← smul_kronecker, rescale c h]
+  rw [block_reduction, Finset.sum_congr rfl (fun s _ => block s), eq, offset_trace, add_assoc,
+    ← Finset.sum_add_distrib]
+  congr 1
+  apply Finset.sum_congr rfl
+  intro s _
+  rcases (mass_nonneg c h s).eq_or_lt with he | hp
+  · rw [← he]; simp
+  have he : dataEntropy c ρ s = shannonEntropy (logicalWeights c h s) := by
+    have hb := vonNeumannEntropy_eq_shannon (base_psd c h s).isHermitian
+    change vonNeumannEntropy (base c ρ s) = shannonEntropy (logicalWeights c h s) at hb
+    rw [← hb]
+    simp [dataEntropy, base, hp]
+  rw [he, ← mul_add, ← product_entropy _ _ (logical_sum c h s hp) (c.norm s)]
+  rfl
+
+theorem flat_bell [DecidableEq A] [Unique S] (hρ : ρ.PosSemidef ∧ ρ.trace = 1)
+    (flat : ∀ k, c.μ default k = (c.d default : ℝ)⁻¹) :
+    vonNeumannEntropy (retained c ρ) =
+    vonNeumannEntropy (marginal c ρ default) + Real.log (c.d default) := by
+  have hm := mass_sum c hρ.2
+  rw [Fintype.sum_unique] at hm
+  have ha : shannonEntropy (c.μ default) = Real.log (c.d default) := by
+    have e : ∀ k, Real.log (c.μ default k) = -Real.log (c.d default) :=
+      fun k => by rw [flat, Real.log_inv]
+    simp only [shannonEntropy, e, ← Finset.sum_mul, c.norm, one_mul, neg_neg]
+  rw [recorded_sector_entropy c hρ, offset_trace, Fintype.sum_unique, Fintype.sum_unique, ha]
+  simp [shannonEntropy, hm, dataEntropy, normalized]
+
+end
+end QBDMathlib.Ch16.Cut
+```
+
+**Verification Summary:**
+
+For any logical density operator encoded across recorded cut sectors, the retained entanglement entropy splits exactly into the classical Shannon entropy of the sector distribution, the mass-weighted logical entropy, and the expectation value of the fixed ancillary area-like offset operator. The decomposition relies on pairwise orthogonal sector ranges on both sides of the cut and fixed per-sector ancillas independent of the logical state. The Lean 4 kernel accepts the closed proof terms using only standard axioms, certifying the logical claims of **Recorded-Sector Entropy** <Ref id="16.7.2" label="§16.7.2" />.
+
+---
+
+### 16.7.Z Implications and Synthesis {#16.7.Z}
+
+:::note[**Recorded-Sector Entropy and Its Scope**]
+:::
+
+The joint encoding preserves relative phase between sectors (**Assembled Isometry** <Ref id="16.7.3" label="§16.7.3" />). When $B$ is discarded, its orthogonal records remove the cross-sector terms from the state on $A$ (**Cross-Sector Cancellation** <Ref id="16.7.4" label="§16.7.4" />). A coherent preparation and the mixture obtained by dephasing it in the sector label therefore agree on every measurement confined to $A$. The classical label entropy in the regional state is compatible with a globally pure superposition.
+
+Within an occupied sector, the retained logical marginal and the fixed ancillary marginal have a product spectrum (**Retained Block Spectrum** <Ref id="16.7.5" label="§16.7.5" />). Their entropies add. Averaging that sum over sectors and adding the label entropy once gives the full regional entropy (**Recorded-Sector Entropy** <Ref id="16.7.2" label="§16.7.2" />). The encoder fixes the ancillary entropy in each sector. Its mean can still change as the input redistributes weight between sectors with different offsets.
+
+Two sectors with Schmidt probabilities $(3/4,1/4)$ and $(1/2,1/2)$ have the same rank and the same entropy ceiling $\ln 2$. Only the second ancillary pair reaches that ceiling. In the two-sector example with one-dimensional logical factors, giving the second sector weight $\varepsilon$ changes the mean offset linearly. The divergent right derivative at zero comes from the label entropy. Giving that sector weight $\varepsilon^2$ instead makes the right derivative of the total entropy zero.
+
+The entropy formula alone cannot tell an observer which logical information survives the loss of $B$. In a sector with a retained logical qubit, two orthogonal pure qubit states have the same entropy. Recovering the qubit requires a channel that preserves both states and their superpositions. Which logical observables can a fixed channel recover from $A$, even when the input is entangled with an external reference? The same question on $B$ asks how the two recoverable algebras fit together.
+
+---
+
+## 16.8 Complementary Recovery with Sector Records {#16.8}
+
+The entropy decomposition counts uncertainty in the retained region $A$, yet entropy alone does not say which logical information survives the loss of $B$. Consider a logical qubit entangled with a distant reference. A channel that measures the qubit in its computational basis can reproduce its basis probabilities while destroying that entanglement. When an encoder records the sector label in orthogonal ranges on both sides of $A\mid B$ and the logical input is entangled with an arbitrary finite reference $F$, which logical observables and reference correlations can a fixed quantum channel recover from $A$ alone? How does the recoverable algebra on $A$ fit together with the recoverable algebra on $B$?
+
+Extending single-sector Bell recovery to a direct sum of sectors introduces two structural demands. First, the logical tensor factorization $L_\alpha \otimes R_\alpha$ may change from sector to sector, and the input may place zero mass on some sectors, so a decoder must extract each sector's logical marginal without dividing by sector probabilities. Second, the encoded sector ranges need not fill all of $\mathcal H_A$, so compression onto the recorded ranges can lose trace on other physical inputs. A fixed replacement state supplies one way to complete the channel.
+
+We construct one fixed completely positive trace-preserving decoder on each side of the cut by compressing each sector range, tracing out its fixed ancilla and routing the orthogonal complement onto a pure replacement state. Applied alongside the identity on any finite reference $F$, the two channels recover the exact unnormalized diagonal reference-data blocks for their respective sides. The corresponding logical block algebras $\mathcal M_A$ and $\mathcal M_B$ then form mutual commutants sharing the sector center.
+
+---
+
+### 16.8.1 Definition: Sector Decoder {#16.8.1}
+
+:::tip[**Sector Decoder via Compression and Ancillary Trace**]
+:::
+
+A **sector decoder** is a map from the retained physical system $A$ to a direct sum of logical output blocks. For the recorded cut $A\mid B$, let $\mathcal B(L)$ denote the operators on $L$. The two logical algebras are
+
+$$
+\mathcal M_A=\bigoplus_\alpha \mathcal B(L_\alpha)\otimes I_{R_\alpha},
+\qquad
+\mathcal M_B=\bigoplus_\alpha I_{L_\alpha}\otimes\mathcal B(R_\alpha).
+$$
+
+The commutant $\mathcal M_A'$ consists of all logical operators commuting with every element of $\mathcal M_A$. The decoder for $A$ has output space $\bigoplus_\alpha L_\alpha$. Let $P_A$ project onto the retained sector ranges and $J_A$ onto their orthogonal complement,
+
+$$
+P_A=\sum_\alpha W_\alpha W_\alpha^\dagger,\qquad J_A=I_A-P_A.
+$$
+
+Fix one output basis vector $\lvert p\rangle=\lvert\alpha_0,i_0\rangle$. The replacement state $\omega=\lvert p\rangle\langle p\rvert$ is positive with trace one and has blocks $\omega_\alpha$ supported only at $\alpha_0$. For a physical operator $X$, the decoder compresses each sector, traces out its ancilla and assigns the rejected weight to $\omega$,
+
+$$
+\mathcal D_A(X)=\bigoplus_\alpha
+\left[\operatorname{Tr}_{D_\alpha}(W_\alpha^\dagger X W_\alpha)
++\operatorname{Tr}(J_A X J_A)\,\omega_\alpha\right].
+$$
+
+For an arbitrary finite reference $F$, the map $\mathrm{id}_F\otimes\mathcal D_A$ acts on each reference matrix entry. Its logical target for a joint input $\rho$ is $\bigoplus_\alpha\operatorname{Tr}_{R_\alpha}\rho_{F,\alpha\alpha}$ with the original block masses. Exchanging $A,B$ and $L_\alpha,R_\alpha$ and using $V_\alpha$ gives the opposite decoder.
+
+**Lean 4 (`QBDMathlib.Ch16.SectorRecoveryDefs`):**
+
+```lean
+abbrev Data := Σ s, L c s
+def compress (X : Op A) (s : S) := (c.W s)ᴴ * X * c.W s
+def strip (X : Op A) (s : S) := partialTrace (compress c X s)
+def success (s : S) (k : D c s) : Matrix (L c s) A ℂ :=
+  ((c.W s)ᴴ).submatrix (fun i => (i,k)) id
+def imageP := ∑ s, leftRange c s
+
+def reject := (1 : Op A) - imageP c
+
+def flagVec (p : Data c) (s : S) (i : L c s) : ℂ := if (⟨s,i⟩ : Data c) = p then 1 else 0
+def fallback (p : Data c) (s : S) : Op (L c s) := vecMulVec (flagVec c p s) (star (flagVec c p s))
+def failure (p : Data c) (s : S) (a : A) : Matrix (L c s) A ℂ :=
+  fun i b => flagVec c p s i * reject c a b
+
+def decode (p : Data c) (s : S) : Op A →ₗ[ℂ] Op (L c s) where
+  toFun X := (∑ k, success c s k * X * (success c s k)ᴴ) +
+    ∑ a, failure c p s a * X * (failure c p s a)ᴴ
+  map_add' X Y := by simp only [Matrix.mul_add, Matrix.add_mul, Finset.sum_add_distrib]; abel
+  map_smul' z X := by simp [Matrix.mul_smul, Matrix.smul_mul, Finset.smul_sum, smul_add]
+
+def liftRef {F I J : Type*} (Φ : Op I →ₗ[ℂ] Op J) (X : Op (F × I)) : Op (F × J) :=
+  fun x y => Φ (X.submatrix (Prod.mk x.1) (Prod.mk y.1)) x.2 y.2
+
+abbrev exchange : Code S B A where
+  l := c.r
+  r := c.l
+  d := c.d
+  μ := c.μ
+  nonneg := c.nonneg
+  norm := c.norm
+  W := c.V
+  V := c.W
+  left := c.right
+  right := c.left
+  leftOrth := c.rightOrth
+  rightOrth := c.leftOrth
+
+def flipLogical : Logical (exchange c) ≃ Logical c where
+  toFun x := ⟨x.1,x.2.swap⟩
+  invFun x := ⟨x.1,x.2.swap⟩
+  left_inv _ := rfl
+  right_inv _ := rfl
+
+def observable (X : ∀ s, Op (L c s)) : Op (Logical c) :=
+  blockDiagonal' fun s => X s ⊗ₘ (1 : Op (R c s))
+def leftAlg : Set (Op (Logical c)) := Set.range (observable c)
+def flipOp (X : Op (Logical c)) := X.submatrix (flipLogical c) (flipLogical c)
+def rightAlg : Set (Op (Logical c)) := {X | flipOp c X ∈ leftAlg (exchange c)}
+def commutant {I : Type*} [Fintype I] (M : Set (Op I)) : Set (Op I) :=
+  {Y | ∀ X ∈ M, X * Y = Y * X}
+```
+
+### 16.8.1.1 Commentary: Scope of Sector Decoder {#16.8.1.1}
+
+:::info[**Physical Meaning of Sector Decoder through Compression and Ancillary Trace**]
+:::
+
+A sector decoder $\mathcal D_A$ is a fixed physical channel acting solely on the retained region $A$ to extract its logical content after the complement $B$ is erased. It compresses the physical state into each orthogonal sector range via $W_\alpha^\dagger (\cdot) W_\alpha$, discards the code ancilla $D_\alpha$ by partial trace, and maps any input weight lying in the orthogonal complement $J_A = I_A - P_A$ onto a fixed pure replacement state $\omega = \lvert p\rangle\langle p\rvert$. Once the code and replacement vector are fixed, the channel is completely state-independent and acts identically across arbitrary inputs and external references $F$.
+
+What the decoder recovers is the block-diagonal logical restriction on $\bigoplus_\alpha L_\alpha$ corresponding to the algebra $\mathcal M_A = \bigoplus_\alpha \mathcal B(L_\alpha) \otimes I_{R_\alpha}$, preserving every original block mass and all correlations of that restriction with $F$. Coherences between sectors and operators acting on $R_\alpha$ are deliberately outside its target. Exchanging $A$ and $B$ produces the symmetric channel $\mathcal D_B$ for $\mathcal M_B$, framing complementary recovery as two independent local channels without cross-cut communication.
+
+---
+
+### 16.8.2 Theorem: Sectorwise Complementary Recovery {#16.8.2}
+
+:::info[**Complementary Recovery by Fixed Channels on the Two Sides of a Recorded Cut**]
+:::
+
+Let $E$ encode a finite-dimensional complex logical space $\mathcal H_{\mathrm{log}}=\bigoplus_\alpha(L_\alpha\otimes R_\alpha)$ across $A\mid B$ by adjoining a fixed unit ancillary vector in each sector and applying local isometries $W_\alpha,V_\alpha$ with pairwise orthogonal sector ranges on each side (**Recorded Cut Sectors** <Ref id="16.7.1" label="§16.7.1" />), and fix replacement basis vectors $\lvert p\rangle\in\bigoplus_\alpha L_\alpha$ and $\lvert q\rangle\in\bigoplus_\alpha R_\alpha$ in the two nonzero output spaces.
+
+Then there is a fixed completely positive trace-preserving channel on each side, $\mathcal D_A$ and $\mathcal D_B$ respectively, with these pure replacements, such that for every finite reference $F$ and every complex operator $\rho$ on $F\otimes\mathcal H_{\mathrm{log}}$ the joint encoding $\sigma=(I_F\otimes E)\rho(I_F\otimes E)^\dagger$ satisfies
+
+$$
+\begin{aligned}
+(\mathrm{id}_F\otimes\mathcal D_A)(\operatorname{Tr}_B\sigma)
+&=\bigoplus_\alpha\operatorname{Tr}_{R_\alpha}\rho_{F,\alpha\alpha},\\
+(\mathrm{id}_F\otimes\mathcal D_B)(\operatorname{Tr}_A\sigma)
+&=\bigoplus_\alpha\operatorname{Tr}_{L_\alpha}\rho_{F,\alpha\alpha},
+\end{aligned}
+$$
+
+where $\rho_{F,\alpha\alpha}$ is the unnormalized diagonal sector block and the two outputs represent the restrictions to the logical algebras
+
+$$
+\mathcal M_A=\bigoplus_\alpha\mathcal B(L_\alpha)\otimes I_{R_\alpha},
+\qquad
+\mathcal M_B=\mathcal M_A'=\bigoplus_\alpha I_{L_\alpha}\otimes\mathcal B(R_\alpha)
+$$
+
+with the reference retained.
+
+In particular, the existence of a trace-one logical operator implies the existence of both replacement points.
+
+### 16.8.2.1 Commentary: Argument Outline {#16.8.2.1}
+
+:::tip[**Structure of the Sectorwise Complementary Recovery Argument via Complementary Block Algebras**]
+:::
+
+The proof proceeds by construction, assembling completely positive trace-preserving channels from orthogonal sector compressions and fixed replacement states to recover each side's block-diagonal logical marginal and its reference correlations identically.
+
+```text
+• 16.8.2 Theorem Sectorwise Complementary Recovery  [by construction]
+│
+├── 16.8.3 Lemma: Isometric Inversion
+│   ├── 16.8.3.1 Proof: Isometric Inversion
+│   ├── 16.8.3.2 Validation: Lean 4 and Mathlib
+│   └── 16.8.3.3 Commentary: Domain of Isometric Inversion
+│
+├── 16.8.4 Lemma: Reference Marginal
+│   ├── 16.8.4.1 Proof: Reference Marginal
+│   ├── 16.8.4.2 Validation: Lean 4 and Mathlib
+│   └── 16.8.4.3 Commentary: Reference Correlations
+│
+├── 16.8.5 Lemma: Successful Decoder Effect
+│   ├── 16.8.5.1 Proof: Successful Decoder Effect
+│   ├── 16.8.5.2 Validation: Lean 4 and Mathlib
+│   └── 16.8.5.3 Commentary: Probability of Successful Decoding
+│
+├── 16.8.6 Lemma: Decoder Completion
+│   ├── 16.8.6.1 Proof: Decoder Completion
+│   ├── 16.8.6.2 Validation: Lean 4 and Mathlib
+│   └── 16.8.6.3 Commentary: Decoder Action outside the Image
+│
+├── 16.8.7 Lemma: Mutual Commutants
+│   ├── 16.8.7.1 Proof: Mutual Commutants
+│   ├── 16.8.7.2 Validation: Lean 4 and Mathlib
+│   └── 16.8.7.3 Commentary: Shared Sector Information
+│
+└── 16.8.8 Proof: Sectorwise Complementary Recovery
+    ├── 16.8.8.1 Example: Loss of Relative Sector Phase
+    └── 16.8.8.2 Validation: Lean 4 and Mathlib
+```
+
+---
+
+### 16.8.3 Lemma: Isometric Inversion {#16.8.3}
+
+:::info[**Sector Compression of Reference Blocks by Local Adjoint Maps**]
+:::
+
+Let $\rho$ be an arbitrary complex operator on $F\otimes\mathcal H_{\mathrm{log}}$ for a finite reference $F$ and a finite recorded cut-sector code with encoder $E$, retained isometries $W_\alpha$ and ancillary marginals $\Delta_\alpha=\operatorname{diag}(\mu_\alpha)$, and let
+
+$$
+\begin{aligned}
+\rho_{FA}&=\operatorname{Tr}_B\!\left[(I_F\otimes E)\rho(I_F\otimes E)^\dagger\right],\\
+X_{fg}&=(\langle f\rvert\otimes I)X(\lvert g\rangle\otimes I).
+\end{aligned}
+$$
+
+Then for every sector $\alpha$ and every pair of reference basis labels $f,g$, compression satisfies
+
+$$
+W_\alpha^\dagger(\rho_{FA})_{fg}W_\alpha
+=M_\alpha(\rho_{fg})\otimes\Delta_\alpha,\qquad
+M_\alpha(Y)=\operatorname{Tr}_{R_\alpha}Y_{\alpha\alpha}.
+$$
+
+### 16.8.3.1 Proof: Isometric Inversion {#16.8.3.1}
+
+:::tip[**Selection of Retained Blocks through Orthogonality at Fixed Reference Indices**]
+:::
+
+**I. Independent Reference Indices**
+
+The reference extension acts on each matrix block separately (**Sector Decoder** <Ref id="16.8.1" label="§16.8.1" />). Let $a,b$ index a basis of $\mathcal H_A$, $z$ a basis of $\mathcal H_B$ and $x,y$ a logical basis. The reference identity in the encoding gives $(I_F\otimes E)_{(f,a,z),(h,x)}=\delta_{fh}E_{(a,z),x}$. Expanding both matrix products and the partial trace yields
+
+$$
+\begin{aligned}
+[(\rho_{FA})_{fg}]_{ab}
+&=\sum_{z,h,\ell,x,y}\delta_{fh}E_{(a,z),x}\,
+\rho_{(h,x),(\ell,y)}\,\delta_{\ell g}\overline{E_{(b,z),y}}\\
+&=\sum_{z,x,y}E_{(a,z),x}\,(\rho_{fg})_{xy}\,
+\overline{E_{(b,z),y}}\\
+&=\bigl[\operatorname{Tr}_B(E\rho_{fg}E^\dagger)\bigr]_{ab}.
+\end{aligned}
+$$
+
+The two deltas set $h=f$ and $\ell=g$ independently, leaving $f\ne g$ admissible.
+
+**II. Sector Sum for a Single Block**
+
+Erased-side orthogonality removes the cross-sector terms for any logical operator (**Cross-Sector Cancellation** <Ref id="16.7.4" label="§16.7.4" />). Applying this reduction to $\rho_{fg}$ gives
+
+$$
+(\rho_{FA})_{fg}
+=\sum_\beta W_\beta\bigl(M_\beta(\rho_{fg})\otimes\Delta_\beta\bigr)W_\beta^\dagger .
+$$
+
+This step applies even when $\rho_{fg}$ is not Hermitian.
+
+**III. Inversion on the Selected Range**
+
+The retained isometries satisfy $W_\alpha^\dagger W_\alpha=I$ and $W_\alpha^\dagger W_\beta=0$ for $\beta\ne\alpha$ (**Recorded Cut Sectors** <Ref id="16.7.1" label="§16.7.1" />). Multiplying the sector sum on both sides yields
+
+$$
+\begin{aligned}
+W_\alpha^\dagger(\rho_{FA})_{fg}W_\alpha
+&=\sum_\beta (W_\alpha^\dagger W_\beta)
+\bigl(M_\beta(\rho_{fg})\otimes\Delta_\beta\bigr)
+(W_\beta^\dagger W_\alpha)\\
+&=I\bigl(M_\alpha(\rho_{fg})\otimes\Delta_\alpha\bigr)I\\
+&=M_\alpha(\rho_{fg})\otimes\Delta_\alpha .
+\end{aligned}
+$$
+
+For a one-dimensional reference this gives $W_\alpha^\dagger\rho_AW_\alpha=M_\alpha(\rho)\otimes\Delta_\alpha$. No sum over the ancillary weights has been taken.
+
+Q.E.D.
+
+### 16.8.3.2 Type-Theoretic Validation via Lean 4 and Mathlib {#16.8.3.2}
+
+:::note[**Lean 4 Encoding of Isometric Inversion via Retained-Range Compression**]
+:::
+
+Type-theoretic certification of the sectorwise compression identity $W_\alpha^\dagger\rho_A W_\alpha = M_\alpha\otimes\operatorname{diag}(\mu_\alpha)$ and its reference-extended block reduction established in **Isometric Inversion** <Ref id="16.8.3" label="§16.8.3" /> proceeds via the following verification strategy:
+
+1.  **Model:** The recorded cut-sector code from **Recorded Cut Sectors** <Ref id="16.7.1" label="§16.7.1" /> and the sector compression map $X \mapsto W_\alpha^\dagger X W_\alpha$ from **Sector Decoder** <Ref id="16.8.1" label="§16.8.1" />, extended to joint operators on a finite reference system $F$ coupled to the logical space.
+2.  **Certified Claims:** The certified lemma establishes that compressing the retained state $\rho_A$ by $W_\alpha$ recovers the exact product $M_\alpha\otimes\operatorname{diag}(\mu_\alpha)$ in every sector $\alpha$, and that tracing $B$ after encoding with $\mathrm{id}_F\otimes E$ reduces every reference block $(f,g)$ (including off-diagonal reference coherences) to the corresponding sector sum for **Isometric Inversion** <Ref id="16.8.3" label="§16.8.3" />.
+3.  **Scope Boundary:** The sector compression theorem requires finite index types $S$, $A$, and $B$ without requiring decidable equality in its signature, while the reference-extended reduction additionally requires a finite reference type $F$ with decidable equality. Both proofs invoke **Cross-Sector Cancellation** <Ref id="16.7.4" label="§16.7.4" />, retained-side isometry $W_\alpha^\dagger W_\alpha = I$, and retained-side orthogonality $W_\alpha^\dagger W_\beta = 0$ for $\alpha\ne\beta$, holding for arbitrary complex matrices without requiring positivity, unit trace, or ancillary weight normalization $\sum_k\mu_{\alpha k}=1$ (which remains packaged in the code structure for **Reference Marginal** <Ref id="16.8.4" label="§16.8.4" />). Completing the decoder outside the retained image lies outside this compression certificate.
+
+```lean
+module
+
+public import QBDMathlib.Ch16.SectorRecoveryDefs
+
+@[expose] public section
+
+namespace QBDMathlib.Ch16.Cut
+open Matrix
+open scoped Kronecker ComplexOrder
+noncomputable section
+
+variable {S A B : Type*} [Fintype S] [Fintype A] [Fintype B] (c : Code S A B)
+
+theorem compress_retained (ρ : Op (Logical c)) (s : S) :
+    compress c (retained c ρ) s = marginal c ρ s ⊗ₘ ancilla c s := by
+  classical
+  rw [compress, block_reduction, Matrix.mul_sum, Matrix.sum_mul, Finset.sum_eq_single s]
+  · simp only [← Matrix.mul_assoc, c.left, Matrix.one_mul]
+    rw [Matrix.mul_assoc, c.left, Matrix.mul_one]
+  · intro t _ h
+    simp [← Matrix.mul_assoc, c.leftOrth s t (Ne.symm h)]
+  · simp
+
+variable {F : Type*} [Fintype F] [DecidableEq F]
+/-- Keep f,g independent. This includes off-diagonal reference coherences. -/
+theorem reference_reduction (ρ : Op (F × Logical c)) (f g : F) (a b : A) :
+    (∑ z, (((1 : Op F) ⊗ₘ encoder c) * ρ * ((1 : Op F) ⊗ₘ encoder c)ᴴ)
+      (f,a,z) (g,b,z)) =
+    (∑ s, c.W s * (marginal c (ρ.submatrix (Prod.mk f) (Prod.mk g)) s ⊗ₘ ancilla c s)
+      * (c.W s)ᴴ) a b := by
+  rw [← block_reduction]
+  simp [retained, partialTrace, Matrix.mul_apply, Fintype.sum_prod_type, Matrix.one_apply,
+    kroneckerMap_apply, ite_mul]
+  apply Finset.sum_congr rfl
+  intro z _
+  rw [Finset.sum_eq_single g]
+  · simp
+  · intro x _ hx
+    simp [Ne.symm hx]
+  · simp
+
+end
+end QBDMathlib.Ch16.Cut
+```
+
+**Verification Summary:**
+
+Conjugating the retained physical state by the local isometry $W_\alpha$ isolates sector $\alpha$ and recovers its logical marginal tensored with the fixed diagonal ancilla, while preserving all diagonal and off-diagonal correlations with an external reference system. The identity removes the physical embedding $W_\alpha$ on the encoded image, but leaves the ancillary factor attached and does not yet define a trace-preserving channel on the orthogonal complement. The Lean 4 kernel accepts the closed proof terms using only standard axioms, certifying the logical claims of **Isometric Inversion** <Ref id="16.8.3" label="§16.8.3" />.
+
+### 16.8.3.3 Commentary: Domain of Isometric Inversion {#16.8.3.3}
+
+:::info[**Recovery on the Retained Image and the Need for Decoder Completion**]
+:::
+
+Compressing each reference matrix block $(\rho_{FA})_{fg}$ with $W_\alpha^\dagger (\cdot) W_\alpha$ recovers the exact product $M_\alpha(\rho_{fg}) \otimes \Delta_\alpha$ for every sector $\alpha$ and every pair of reference labels $f, g$. Because any state produced by encoding a logical input and tracing out $B$ is supported entirely inside $\bigoplus_\alpha \operatorname{ran} W_\alpha$, these sector compressions invert the local encoding isometries while preserving the retained logical marginal, including its off-diagonal reference blocks.
+
+By itself, however, isometric compression operates faithfully only on the retained code image and can lose trace on inputs outside that image in the full physical Hilbert space $\mathcal H_A$. Whenever $\bigoplus_\alpha \operatorname{ran} W_\alpha$ is a proper subspace of $\mathcal H_A$, operators supported on its orthogonal complement are annihilated rather than mapped with unit trace. Upgrading isometric inversion into a physical recovery channel therefore requires extending its action to the unused complement while leaving its behavior on the code image untouched.
+
+---
+
+### 16.8.4 Lemma: Reference Marginal {#16.8.4}
+
+:::info[**Unnormalized Logical Marginals from the Ancillary Trace**]
+:::
+
+For any complex operator $\rho$ on $F\otimes\mathcal H_{\mathrm{log}}$ with finite reference $F$ and a finite recorded cut-sector code, let $\rho_{FA}$ be the retained operator after encoding and erasure of $B$, and let the successful sector map have Kraus operators
+
+$$
+K_{\alpha k}=(I_{L_\alpha}\otimes\langle k\rvert)W_\alpha^\dagger,
+\qquad
+\mathcal S_\alpha(X)=\sum_k K_{\alpha k}XK_{\alpha k}^\dagger,
+\qquad \sum_k\mu_{\alpha k}=1.
+$$
+
+Then the successful output in sector $\alpha$ is the full reference marginal
+
+$$
+(\mathrm{id}_F\otimes\mathcal S_\alpha)(\rho_{FA})
+=\operatorname{Tr}_{R_\alpha}\rho_{F,\alpha\alpha}.
+$$
+
+### 16.8.4.1 Proof: Reference Marginal {#16.8.4.1}
+
+:::tip[**Ancillary Trace by Summation over a Local Basis**]
+:::
+
+**I. Kraus Sum as an Ancillary Trace**
+
+The decoder traces $D_\alpha$ after compression (**Sector Decoder** <Ref id="16.8.1" label="§16.8.1" />). For any physical operator $X$ and basis labels $i,m$ of $L_\alpha$, inserting the Kraus operators gives
+
+$$
+\begin{aligned}
+\langle i\rvert\mathcal S_\alpha(X)\lvert m\rangle
+&=\sum_k\langle i,k\rvert W_\alpha^\dagger X W_\alpha\lvert m,k\rangle\\
+&=\left[\operatorname{Tr}_{D_\alpha}(W_\alpha^\dagger XW_\alpha)\right]_{im}.
+\end{aligned}
+$$
+
+This identity uses only the partial trace in a basis.
+
+**II. Trace of the Ancillary Marginal**
+
+For arbitrary $f,g$, compression of $(\rho_{FA})_{fg}$ yields $M_\alpha(\rho_{fg})\otimes\Delta_\alpha$ (**Isometric Inversion** <Ref id="16.8.3" label="§16.8.3" />). Since $\Delta_\alpha=\operatorname{diag}(\mu_\alpha)$, the basis sum becomes
+
+$$
+\begin{aligned}
+[\mathcal S_\alpha((\rho_{FA})_{fg})]_{im}
+&=\sum_k[M_\alpha(\rho_{fg})]_{im}(\Delta_\alpha)_{kk}\\
+&=[M_\alpha(\rho_{fg})]_{im}\sum_k\mu_{\alpha k}\\
+&=[M_\alpha(\rho_{fg})]_{im}.
+\end{aligned}
+$$
+
+The last equality uses the unit sum of the Schmidt probabilities (**Recorded Cut Sectors** <Ref id="16.7.1" label="§16.7.1" />). For a density input this leaves the original sector mass unchanged.
+
+**III. Reconstruction of the Reference Marginal**
+
+By the definition of $M_\alpha$, the recovered entry is
+
+$$
+\begin{aligned}
+[(\mathrm{id}_F\otimes\mathcal S_\alpha)(\rho_{FA})]_{(f,i),(g,m)}
+&=\sum_j\rho_{(f,\alpha,i,j),(g,\alpha,m,j)}\\
+&=\left[\operatorname{Tr}_{R_\alpha}\rho_{F,\alpha\alpha}\right]_{(f,i),(g,m)}.
+\end{aligned}
+$$
+
+The equality covers all diagonal and off-diagonal reference blocks without dividing by a sector mass.
+
+Q.E.D.
+
+### 16.8.4.2 Type-Theoretic Validation via Lean 4 and Mathlib {#16.8.4.2}
+
+:::note[**Lean 4 Encoding of Reference Marginal via Ancillary Partial Trace**]
+:::
+
+Type-theoretic certification of the ancillary partial-trace recovery identity $\operatorname{Tr}_{D_\alpha}(W_\alpha^\dagger\rho_A W_\alpha) = M_\alpha$ and its Kraus representation established in **Reference Marginal** <Ref id="16.8.4" label="§16.8.4" /> proceeds via the following verification strategy:
+
+1.  **Model:** The sector compression, ancillary partial trace, and successful branch Kraus operators from **Sector Decoder** <Ref id="16.8.1" label="§16.8.1" />, acting on retained physical operators for a recorded cut-sector code from **Recorded Cut Sectors** <Ref id="16.7.1" label="§16.7.1" />.
+2.  **Certified Claims:** The certified lemma establishes that tracing out the ancillary factor $D_\alpha$ after compressing $\rho_A$ yields the exact logical marginal $M_\alpha$ for every sector $\alpha$, and that this ancilla-stripped map equals the explicit Kraus sum over the successful branch operators for **Reference Marginal** <Ref id="16.8.4" label="§16.8.4" />.
+3.  **Scope Boundary:** The marginal recovery theorem requires finite index types $S$, $A$, and $B$ and invokes **Isometric Inversion** <Ref id="16.8.3" label="§16.8.3" /> together with ancillary normalization $\sum_k\mu_{\alpha k}=1$, while holding for arbitrary complex logical matrices without assuming positivity or unit trace. The Kraus-sum equivalence holds for any operator $X$ on $A$ over finite $A$ and $B$ without requiring finiteness of $S$ or any isometry, orthogonality, or weight axioms from the code structure. Verifying trace preservation on operators supported outside the retained sector ranges lies outside this partial-trace certificate.
+
+```lean
+module
+
+public import QBDMathlib.Ch16.L16_8_3_Compression
+
+@[expose] public section
+
+namespace QBDMathlib.Ch16.Cut
+open Matrix
+open scoped Kronecker ComplexOrder
+noncomputable section
+
+variable {S A B : Type*} [Fintype S] [Fintype A] [Fintype B] (c : Code S A B)
+
+theorem strip_retained (ρ : Op (Logical c)) (s : S) :
+    strip c (retained c ρ) s = marginal c ρ s := by
+  rw [strip, compress_retained]
+  ext i j
+  simp [partialTrace, kroneckerMap_apply, ancilla, ← Finset.mul_sum, ← Complex.ofReal_sum, c.norm]
+
+omit [Fintype S] in
+theorem success_map (X : Op A) (s : S) :
+    (∑ k, success c s k * X * (success c s k)ᴴ) = strip c X s := by
+  ext i j
+  simp [strip, partialTrace, compress, success, Matrix.sum_apply, Matrix.mul_apply]
+
+end
+end QBDMathlib.Ch16.Cut
+```
+
+**Verification Summary:**
+
+Tracing out the normalized diagonal ancilla after sector compression recovers the exact logical marginal $M_\alpha$, and the entire compression-plus-trace operation admits an explicit Kraus sum on the retained physical system. On inputs with weight outside the encoded sector ranges, the successful branch alone is trace-non-increasing rather than trace-preserving. The Lean 4 kernel accepts the closed proof terms using only standard axioms, certifying the logical claims of **Reference Marginal** <Ref id="16.8.4" label="§16.8.4" />.
+
+### 16.8.4.3 Commentary: Reference Correlations {#16.8.4.3}
+
+:::info[**Survival of Logical Entanglement after Removing the Ancilla**]
+:::
+
+Applying the sector Kraus operators $K_{\alpha k} = (I_{L_\alpha} \otimes \langle k\rvert) W_\alpha^\dagger$ to $\rho_{FA}$ undoes the local encoding isometry $W_\alpha$ and traces out the ancillary system $D_\alpha$ inside sector $\alpha$. Because the ancillary state $\Delta_\alpha$ is normalized with $\sum_k \mu_{\alpha k} = 1$ and enters sector $\alpha$ as an uncorrelated factor independent of both the logical state and the external reference $F$, summing over all ancillary indices $k$ restores the exact unnormalized reference marginal $\operatorname{Tr}_{R_\alpha}\rho_{F,\alpha\alpha}$.
+
+Preserving the full joint operator on $F \otimes L_\alpha$, including every off-diagonal block between distinct reference basis states, is what separates true quantum recovery from classical marginal matching. Discarding the entangled ancilla removes the fixed code resource responsible for the sector entropy offset without degrading any quantum entanglement or relative phase between the retained logical factor $L_\alpha$ and the reference $F$, even when the input carries arbitrary correlations across the cut.
+
+---
+
+### 16.8.5 Lemma: Successful Decoder Effect {#16.8.5}
+
+:::info[**Projection onto the Retained Ranges as the Total Decoding Effect**]
+:::
+
+Let $W_\alpha:L_\alpha\otimes D_\alpha\to\mathcal H_A$ be the retained isometries of a finite recorded cut-sector code with mutually orthogonal ranges, and set $K_{\alpha k}=(I_{L_\alpha}\otimes\langle k\rvert)W_\alpha^\dagger$. Then the total successful effect is the orthogonal projection onto $\bigoplus_\alpha\operatorname{ran}W_\alpha$,
+
+$$
+\sum_{\alpha,k}K_{\alpha k}^\dagger K_{\alpha k}
+=P_A=\sum_\alpha W_\alpha W_\alpha^\dagger .
+$$
+
+### 16.8.5.1 Proof: Successful Decoder Effect {#16.8.5.1}
+
+:::tip[**Kraus Effect Sum by Resolution of the Ancillary Identity**]
+:::
+
+**I. Resolution of the Ancillary Identity**
+
+The successful map uses one Kraus operator for each ancillary basis label (**Reference Marginal** <Ref id="16.8.4" label="§16.8.4" />). Taking adjoints and summing within a fixed sector yields
+
+$$
+\begin{aligned}
+\sum_k K_{\alpha k}^\dagger K_{\alpha k}
+&=\sum_k W_\alpha(I_{L_\alpha}\otimes\lvert k\rangle\langle k\rvert)W_\alpha^\dagger\\
+&=W_\alpha(I_{L_\alpha}\otimes I_{D_\alpha})W_\alpha^\dagger
+=W_\alpha W_\alpha^\dagger .
+\end{aligned}
+$$
+
+Summation over $\alpha$ gives $P_A$.
+
+**II. Action on the Retained Ranges**
+
+For fixed $\beta$, the retained isometry and sector orthogonality give $W_\beta^\dagger W_\beta=I$ and $W_\alpha^\dagger W_\beta=0$ for $\alpha\ne\beta$ (**Recorded Cut Sectors** <Ref id="16.7.1" label="§16.7.1" />). Hence
+
+$$
+\begin{aligned}
+P_AW_\beta&=\sum_\alpha W_\alpha(W_\alpha^\dagger W_\beta)=W_\beta,\\
+P_A^2&=\sum_\beta(P_AW_\beta)W_\beta^\dagger
+=\sum_\beta W_\beta W_\beta^\dagger=P_A .
+\end{aligned}
+$$
+
+Each summand of $P_A$ is Hermitian. The image of $P_A$ lies in the sum of the retained ranges, and $P_A$ fixes each range pointwise. This identifies the successful effect as the orthogonal projection onto their direct sum.
+
+**III. Vanishing of the Rejected Weight on the Image**
+
+The complementary effect is $J_A=I_A-P_A$ (**Sector Decoder** <Ref id="16.8.1" label="§16.8.1" />). The projection identities yield
+
+$$
+J_A^\dagger=J_A,\qquad J_A^2=I_A-2P_A+P_A^2=J_A,\qquad
+J_AW_\alpha=W_\alpha-P_AW_\alpha=0 .
+$$
+
+For any logical operator $\rho$, the retained operator is a sum supported on the sector ranges (**Cross-Sector Cancellation** <Ref id="16.7.4" label="§16.7.4" />). Thus
+
+$$
+J_A\rho_A=\sum_\alpha(J_AW_\alpha)
+\bigl(M_\alpha(\rho)\otimes\Delta_\alpha\bigr)W_\alpha^\dagger=0 .
+$$
+
+Q.E.D.
+
+### 16.8.5.2 Type-Theoretic Validation via Lean 4 and Mathlib {#16.8.5.2}
+
+:::note[**Lean 4 Encoding of Successful Decoder Effect via Orthogonal Range Projections**]
+:::
+
+Type-theoretic certification of the successful-branch Kraus effect identity $\sum_{\alpha,k} K_{\alpha k}^\dagger K_{\alpha k} = P_A$ and the complementary projection properties of $J_A = I_A - P_A$ established in **Successful Decoder Effect** <Ref id="16.8.5" label="§16.8.5" /> proceeds via the following verification strategy:
+
+1.  **Model:** The successful branch Kraus operators, retained image projection $P_A = \sum_\alpha W_\alpha W_\alpha^\dagger$, and orthogonal complement projection $J_A = I_A - P_A$ from **Sector Decoder** <Ref id="16.8.1" label="§16.8.1" /> on the physical space $A$.
+2.  **Certified Claims:** The certified lemma establishes that the Kraus effects of the successful branch sum to $P_A$, that $P_A$ acts as the identity on each $W_\alpha$ and is idempotent, that $J_A$ is Hermitian and idempotent, and that $J_A$ annihilates every retained physical state $\rho_A$ for **Successful Decoder Effect** <Ref id="16.8.5" label="§16.8.5" />.
+3.  **Scope Boundary:** The Kraus-effect identity, image-action identity, and idempotence of $P_A$ require finite index types $S$, $A$, and $B$ without decidable equality, while the three complementary-projection theorems additionally require decidable equality on $A$. The Kraus-effect sum is a pure matrix-indexing identity using no code axioms; image action and idempotence invoke retained-side isometry and orthogonality ($W_\alpha^\dagger W_\alpha = I$ and $W_\alpha^\dagger W_\beta = 0$ for $\alpha\ne\beta$), and annihilation of $\rho_A$ additionally invokes **Cross-Sector Cancellation** <Ref id="16.7.4" label="§16.7.4" /> without assuming positivity or unit trace on $\rho$. Defining the replacement channel on the rejected subspace lies outside this projection certificate.
+
+```lean
+module
+
+public import QBDMathlib.Ch16.L16_8_4_AncillaTrace
+
+@[expose] public section
+
+namespace QBDMathlib.Ch16.Cut
+open Matrix
+open scoped Kronecker ComplexOrder
+noncomputable section
+
+variable {S A B : Type*} [Fintype S] [Fintype A] [Fintype B] (c : Code S A B)
+
+theorem success_effect :
+    (∑ s, ∑ k, (success c s k)ᴴ * success c s k) = imageP c := by
+  apply Finset.sum_congr rfl
+  intro s _
+  ext a b
+  simp [success, leftRange, Matrix.sum_apply, Matrix.mul_apply, Fintype.sum_prod_type]
+  rw [Finset.sum_comm]
+
+theorem image_action (s : S) : imageP c * c.W s = c.W s := by
+  classical
+  rw [imageP, Matrix.sum_mul, Finset.sum_eq_single s]
+  · simp [leftRange, Matrix.mul_assoc, c.left]
+  · intro t _ ht
+    simp [leftRange, Matrix.mul_assoc, c.leftOrth t s ht]
+  · simp
+
+theorem image_idem : imageP c * imageP c = imageP c := by
+  conv_lhs => rhs; unfold imageP
+  rw [Matrix.mul_sum]
+  simp only [leftRange, ← Matrix.mul_assoc, image_action]
+  rfl
+
+variable [DecidableEq A]
+theorem reject_hermitian : (reject c)ᴴ = reject c := by
+  simp [reject, imageP, leftRange, Matrix.conjTranspose_sum]
+
+theorem reject_idem : reject c * reject c = reject c := by
+  simp [reject, Matrix.sub_mul, Matrix.mul_sub, image_idem]
+
+theorem reject_retained (ρ : Op (Logical c)) : reject c * retained c ρ = 0 := by
+  rw [block_reduction, Matrix.mul_sum]
+  apply Finset.sum_eq_zero
+  intro s _
+  have h : reject c * c.W s = 0 := by simp [reject, Matrix.sub_mul, image_action]
+  simp [← Matrix.mul_assoc, h]
+
+end
+end QBDMathlib.Ch16.Cut
+```
+
+**Verification Summary:**
+
+Summing the Kraus effects of the successful decoding branch yields the orthogonal projection $P_A$ onto the orthogonal direct sum of the retained sector ranges, so its complement $J_A = I_A - P_A$ is a Hermitian projection that annihilates every legitimately encoded state $\rho_A$. This identifies the exact trace deficit left by the successful branch without yet specifying how rejected weight is mapped to a replacement state. The Lean 4 kernel accepts the closed proof terms using only standard axioms, certifying the logical claims of **Successful Decoder Effect** <Ref id="16.8.5" label="§16.8.5" />.
+
+### 16.8.5.3 Commentary: Probability of Successful Decoding {#16.8.5.3}
+
+:::info[**Image Projection as the Effect of the Successful Branch**]
+:::
+
+Summing $K_{\alpha k}^\dagger K_{\alpha k}$ over all ancillary basis labels $k$ and all sectors $\alpha$ resolves the identity on each ancillary space $D_\alpha$ and combines the mutually orthogonal sector range projections $W_\alpha W_\alpha^\dagger$ into the single orthogonal projection $P_A$ onto $\bigoplus_\alpha \operatorname{ran} W_\alpha$. In the language of quantum instruments, $P_A$ is the exact measurement effect governing the probability that the successful decoding branch occurs on an arbitrary physical input.
+
+For every physical state arising from an encoded logical input after tracing out $B$, the retained density operator lives strictly inside the range of $P_A$, so the successful branch fires with probability one and never triggers a failure outcome. The complementary projection $I_A - P_A$ detects only unencoded or corrupted physical weight lying outside the retained code image, fixing the exact trace deficit that a valid channel completion must replenish on the unused complement.
+
+---
+
+### 16.8.6 Lemma: Decoder Completion {#16.8.6}
+
+:::info[**Trace Preservation through Completion on the Unused Subspace**]
+:::
+
+Let $J_A=I_A-P_A$ complement the successful effect $P_A$ of a finite recorded cut-sector code, and let $\omega_\alpha$ denote the blocks of $\omega=\lvert p\rangle\langle p\rvert$ for one fixed output basis vector $\lvert p\rangle=\lvert\alpha_0,i_0\rangle\in\bigoplus_\alpha L_\alpha$. Then the map
+
+$$
+\mathcal D_A(X)=\bigoplus_\alpha
+\left[\operatorname{Tr}_{D_\alpha}(W_\alpha^\dagger XW_\alpha)
++\operatorname{Tr}(J_A XJ_A)\,\omega_\alpha\right]
+$$
+
+is a completely positive trace-preserving extension of the successful decoder on the retained image.
+
+### 16.8.6.1 Proof: Decoder Completion {#16.8.6.1}
+
+:::tip[**Kraus Completion by Preparation of a Fixed Replacement State**]
+:::
+
+**I. Kraus Operators for the Fixed Output**
+
+Let $\lvert \pi_\alpha\rangle$ denote the component of $\lvert p\rangle$ in $L_\alpha$. Only $\lvert \pi_{\alpha_0}\rangle=\lvert i_0\rangle$ is nonzero (**Sector Decoder** <Ref id="16.8.1" label="§16.8.1" />). Consequently
+
+$$
+\langle v\rvert\omega_\alpha\lvert v\rangle
+=|\langle \pi_\alpha\mid v\rangle|^2\ge0,\qquad
+\sum_\alpha\operatorname{Tr}\omega_\alpha
+=\sum_\alpha\langle \pi_\alpha\mid \pi_\alpha\rangle=1 .
+$$
+
+For an orthonormal basis $\{\lvert a\rangle\}$ of $\mathcal H_A$, define $R_{\alpha a}$ as $\lvert \pi_\alpha\rangle\langle a\rvert J_A$. The complement satisfies $J_A^\dagger=J_A$ and $J_A^2=J_A$ (**Successful Decoder Effect** <Ref id="16.8.5" label="§16.8.5" />). For any $X$ this gives
+
+$$
+\begin{aligned}
+\sum_a R_{\alpha a}X R_{\alpha a}^\dagger
+&=\sum_a\langle a\rvert J_A X J_A\lvert a\rangle\,
+\lvert \pi_\alpha\rangle\langle \pi_\alpha\rvert\\
+&=\operatorname{Tr}(J_A X J_A)\,\omega_\alpha
+=\operatorname{Tr}(J_A X)\,\omega_\alpha .
+\end{aligned}
+$$
+
+The final equality uses $\operatorname{Tr}(J_A X J_A)=\operatorname{Tr}(J_A^2 X)$.
+
+**II. Completeness and Trace Preservation**
+
+The replacement operators have total effect
+
+$$
+\begin{aligned}
+\sum_{\alpha,a}R_{\alpha a}^\dagger R_{\alpha a}
+&=\left(\sum_\alpha\langle \pi_\alpha\mid \pi_\alpha\rangle\right)
+J_A\left(\sum_a\lvert a\rangle\langle a\rvert\right)J_A\\
+&=J_A^2=J_A .
+\end{aligned}
+$$
+
+The successful Kraus operators $K_{\alpha k}$ implement the compressed ancillary trace (**Reference Marginal** <Ref id="16.8.4" label="§16.8.4" />). Their total effect is $P_A$ (**Successful Decoder Effect** <Ref id="16.8.5" label="§16.8.5" />). Let $\mathcal K_\alpha$ denote the indexed family of both kinds of Kraus operators for output block $\alpha$. Adding the effects and cycling each trace yields
+
+$$
+\begin{aligned}
+\sum_\alpha\sum_{K\in\mathcal K_\alpha}K^\dagger K
+&=P_A+J_A=I_A,\\
+\operatorname{Tr}\mathcal D_A(X)
+&=\sum_\alpha\sum_{K\in\mathcal K_\alpha}\operatorname{Tr}(K X K^\dagger)\\
+&=\operatorname{Tr}\left[\left(\sum_\alpha\sum_{K\in\mathcal K_\alpha}
+K^\dagger K\right)X\right]=\operatorname{Tr}X .
+\end{aligned}
+$$
+
+**III. Positivity with a Finite Reference**
+
+Fix any finite reference $F$ and $Y\succeq0$ on $F\otimes\mathcal H_A$. For each $K\in\mathcal K_\alpha$, the $(f,g)$ block of the amplified term is
+
+$$
+\begin{aligned}
+\bigl[(I_F\otimes K)Y(I_F\otimes K)^\dagger\bigr]_{fg}
+&=\sum_{h,\ell}\delta_{fh}\delta_{\ell g}\,K Y_{h\ell}K^\dagger\\
+&=K Y_{fg}K^\dagger .
+\end{aligned}
+$$
+
+Let $\mathcal D_{A,\alpha}$ denote the map to output block $\alpha$. Its amplification on $Y$ is the sum of these terms. For any $\lvert v\rangle\in F\otimes L_\alpha$ let $\lvert w_K\rangle=(I_F\otimes K)^\dagger\lvert v\rangle$. Then
+
+$$
+\langle v\rvert(\mathrm{id}_F\otimes\mathcal D_{A,\alpha})(Y)\lvert v\rangle
+=\sum_{K\in\mathcal K_\alpha}\langle w_K\rvert Y\lvert w_K\rangle\ge0 .
+$$
+
+The direct sum of the positive blocks is positive for every $F$, proving complete positivity.
+
+**IV. Agreement on the Retained Image**
+
+For $X=P_A X P_A$, the identity $J_A P_A=P_A-P_A^2=0$ eliminates the replacement term. In particular $J_A\rho_A=0$ for the retained operator of every logical input (**Successful Decoder Effect** <Ref id="16.8.5" label="§16.8.5" />). The successful map recovers the unnormalized marginal (**Reference Marginal** <Ref id="16.8.4" label="§16.8.4" />). Hence
+
+$$
+\mathcal D_{A,\alpha}(\rho_A)
+=\operatorname{Tr}_{D_\alpha}(W_\alpha^\dagger\rho_A W_\alpha)
++\operatorname{Tr}(0)\,\omega_\alpha
+=M_\alpha(\rho).
+$$
+
+Q.E.D.
+
+### 16.8.6.2 Type-Theoretic Validation via Lean 4 and Mathlib {#16.8.6.2}
+
+:::note[**Lean 4 Encoding of Decoder Completion via Kraus Replacement Channel**]
+:::
+
+Type-theoretic certification of the completed sector decoder $\mathcal{D}_A$ as a completely positive trace-preserving channel that agrees with the logical marginal on every encoded state established in **Decoder Completion** <Ref id="16.8.6" label="§16.8.6" /> proceeds via the following verification strategy:
+
+1.  **Model:** The completed sector decoder $\mathcal{D}_A$, fixed replacement state $\omega = \lvert p\rangle\langle p\rvert$, failure-branch Kraus operators, and reference-lifted map $\mathrm{id}_F\otimes\mathcal{D}_A$ from **Sector Decoder** <Ref id="16.8.1" label="§16.8.1" />.
+2.  **Certified Claims:** The certified lemma establishes positivity and unit total trace of the replacement state $\omega$, shows that the failure-branch Kraus effects sum to $J_A$ and act by $X\mapsto \operatorname{Tr}(J_A X)\,\omega_\alpha$, verifies the closed-form formula for $\mathcal{D}_A$, proves exact image recovery $\mathcal{D}_{A,\alpha}(\rho_A) = M_\alpha$, and certifies both trace preservation and complete positivity under arbitrary finite reference systems $F$ for **Decoder Completion** <Ref id="16.8.6" label="§16.8.6" />.
+3.  **Scope Boundary:** The channel laws and image-recovery theorems require finite index types $S$, $A$, and $B$, decidable equality on $S$ and $A$, and a fixed output basis point $p\in\bigoplus_\alpha L_\alpha$; complete positivity additionally quantifies over any finite reference type $F$ without requiring decidable equality on $F$ in its signature. Trace preservation uses $P_A + J_A = I_A$ from **Successful Decoder Effect** <Ref id="16.8.5" label="§16.8.5" /> and image recovery uses **Reference Marginal** <Ref id="16.8.4" label="§16.8.4" />, while complete positivity holds directly from the Kraus sandwich form for every positive semidefinite joint input on $F\times A$. Constructing the complementary decoder on $B$ and certifying simultaneous two-sided recovery lie outside this single-side channel module.
+
+```lean
+module
+
+public import QBDMathlib.Ch16.L16_8_5_SuccessEffect
+
+@[expose] public section
+
+namespace QBDMathlib.Ch16.Cut
+open Matrix
+open scoped Kronecker ComplexOrder
+noncomputable section
+
+variable {S A B : Type*} [Fintype S] [Fintype A] [Fintype B] (c : Code S A B)
+
+variable [DecidableEq S] [DecidableEq A] (p : Data c)
+
+omit [DecidableEq A] [Fintype S] in
+theorem fallback_positive (s : S) : (fallback c p s).PosSemidef :=
+  posSemidef_vecMulVec_self_star _
+
+omit [DecidableEq A] in
+theorem fallback_trace : (∑ s, (fallback c p s).trace) = 1 := by
+  change (∑ s, ∑ i, flagVec c p s i * star (flagVec c p s i)) = 1
+  rw [← Fintype.sum_sigma (fun x : Data c => flagVec c p x.1 x.2 * star (flagVec c p x.1 x.2))]
+  rw [Finset.sum_eq_single p]
+  · simp [flagVec]
+  · intro x _ hx
+    simp [flagVec, hx]
+  · simp
+
+theorem failure_effect :
+    (∑ s, ∑ a, (failure c p s a)ᴴ * failure c p s a) = reject c := by
+  ext b d
+  have e : (reject c)ᴴ * reject c = reject c := by rw [reject_hermitian, reject_idem]
+  conv_rhs => rw [← e]
+  simp only [Matrix.sum_apply, Matrix.mul_apply, conjTranspose_apply, failure]
+  rw [Finset.sum_comm]
+  apply Finset.sum_congr rfl
+  intro a _
+  have h := fallback_trace c p
+  change (∑ s, ∑ i, flagVec c p s i * star (flagVec c p s i)) = 1 at h
+  rw [← one_mul (star (reject c a b) * reject c a d), ← h]
+  simp only [Finset.sum_mul, star_mul]
+  exact Finset.sum_congr rfl fun s _ => Finset.sum_congr rfl fun i _ => by ring
+
+theorem replacement_map (X : Op A) (s : S) :
+    (∑ a, failure c p s a * X * (failure c p s a)ᴴ) =
+      (reject c * X).trace • fallback c p s := by
+  have h : (reject c * X * (reject c)ᴴ).trace = (reject c * X).trace := by
+    rw [trace_mul_cycle, reject_hermitian, reject_idem]
+  rw [← h]
+  ext i j
+  simp only [Matrix.sum_apply, Matrix.mul_apply, failure, conjTranspose_apply,
+    Matrix.smul_apply, smul_eq_mul, fallback, vecMulVec_apply, Pi.star_apply,
+    trace, diag_apply, Finset.sum_mul, star_mul]
+  exact Finset.sum_congr rfl fun a _ => Finset.sum_congr rfl fun b _ =>
+    Finset.sum_congr rfl fun d _ => by ring
+
+theorem decode_formula (X : Op A) (s : S) :
+    decode c p s X = strip c X s + (reject c * X).trace • fallback c p s := by
+  simp only [decode, LinearMap.coe_mk, AddHom.coe_mk, success_map, replacement_map]
+
+theorem decode_image (ρ : Op (Logical c)) (s : S) :
+    decode c p s (retained c ρ) = marginal c ρ s := by
+  rw [decode_formula, strip_retained, reject_retained, trace_zero, zero_smul, add_zero]
+
+theorem decode_tp (X : Op A) : (∑ s, (decode c p s X).trace) = X.trace := by
+  have h : imageP c + reject c = 1 := by unfold reject; abel
+  calc
+    _ = ((imageP c + reject c) * X).trace := by
+      rw [← success_effect, ← failure_effect c p]
+      simp only [decode, LinearMap.coe_mk, AddHom.coe_mk, Matrix.add_mul, Matrix.sum_mul,
+        trace_add, trace_sum, Finset.sum_add_distrib]
+      congr 1
+      · exact Finset.sum_congr rfl fun s _ => Finset.sum_congr rfl fun k _ =>
+          trace_mul_cycle _ _ _
+      · exact Finset.sum_congr rfl fun s _ => Finset.sum_congr rfl fun a _ =>
+          trace_mul_cycle _ _ _
+    _ = _ := by rw [h, Matrix.one_mul]
+
+omit [Fintype S] [DecidableEq S] [DecidableEq A] in
+theorem sandwich_entry {F I : Type*} [Fintype F] [DecidableEq F]
+    (K : Matrix I A ℂ) (X : Op (F × A)) (f g : F) (i j : I) :
+    (K * X.submatrix (Prod.mk f) (Prod.mk g) * Kᴴ) i j =
+      (((1 : Op F) ⊗ₘ K) * X * ((1 : Op F) ⊗ₘ K)ᴴ) (f,i) (g,j) := by
+  simp [Matrix.mul_apply, Fintype.sum_prod_type, Matrix.one_apply, kroneckerMap_apply, ite_mul]
+  rw [Finset.sum_eq_single g]
+  · simp
+  · intro x _ hx
+    simp [Ne.symm hx]
+  · simp
+
+theorem decode_cp {F : Type*} [Fintype F] (X : Op (F × A)) (h : X.PosSemidef) (s : S) :
+    (liftRef (decode c p s) X).PosSemidef := by
+  classical
+  let T := fun K : Matrix (L c s) A ℂ => ((1 : Op F) ⊗ₘ K) * X * ((1 : Op F) ⊗ₘ K)ᴴ
+  have e : liftRef (decode c p s) X =
+      (∑ k, T (success c s k)) + ∑ a, T (failure c p s a) := by
+    ext ⟨f,i⟩ ⟨g,j⟩
+    simp only [liftRef, decode, LinearMap.coe_mk, AddHom.coe_mk, Matrix.add_apply,
+      Matrix.sum_apply, sandwich_entry, T]
+  rw [e]
+  exact (posSemidef_sum _ fun k _ => h.mul_mul_conjTranspose_same _).add
+    (posSemidef_sum _ fun a _ => h.mul_mul_conjTranspose_same _)
+
+end
+end QBDMathlib.Ch16.Cut
+```
+
+**Verification Summary:**
+
+Appending a Kraus replacement branch supported on the rejected subspace $J_A$ turns the sector compression-and-trace map into a completely positive trace-preserving channel that leaves every encoded logical marginal untouched. The replacement output depends on the chosen fallback basis vector only when the input carries nonzero weight outside the encoded image. The Lean 4 kernel accepts the closed proof terms using only standard axioms, certifying the logical claims of **Decoder Completion** <Ref id="16.8.6" label="§16.8.6" />.
+
+### 16.8.6.3 Commentary: Decoder Action outside the Image {#16.8.6.3}
+
+:::info[**Freedom of Replacement on the Orthogonal Complement**]
+:::
+
+Appending the replacement term $\operatorname{Tr}(J_A X J_A)\,\omega_\alpha$ with $J_A = I_A - P_A$ restores the missing trace on the orthogonal complement of the retained sector ranges, promoting the trace-nonincreasing successful map into a completely positive trace-preserving channel $\mathcal D_A$ on all of $\mathcal H_A$. Because $J_A$ vanishes identically on every operator supported inside $\bigoplus_\alpha \operatorname{ran} W_\alpha$, this completion never alters the decoded output of any legitimately encoded physical state.
+
+The chosen replacement assigns every failed decoding attempt to the same output basis state. An observer who sees that state alone cannot tell whether the input occupied the corresponding logical basis state or the decoder supplied the replacement. A separate success flag would be needed to distinguish these cases reliably on a single use of the decoder. The recovery requirement on encoded inputs leaves this choice of replacement open.
+
+---
+
+### 16.8.7 Lemma: Mutual Commutants {#16.8.7}
+
+:::info[**Logical Block Algebras as Mutual Commutants**]
+:::
+
+Let $\mathcal H_{\mathrm{log}}=\bigoplus_\alpha(L_\alpha\otimes R_\alpha)$ be a finite direct sum of finite-dimensional complex tensor products with logical algebras
+
+$$
+\mathcal M_A=\bigoplus_\alpha\mathcal B(L_\alpha)\otimes I_{R_\alpha},
+\qquad
+\mathcal M_B=\bigoplus_\alpha I_{L_\alpha}\otimes\mathcal B(R_\alpha).
+$$
+
+Then these algebras are mutual commutants in $\mathcal B(\mathcal H_{\mathrm{log}})$,
+
+$$
+\mathcal M_A'=\mathcal M_B,\qquad \mathcal M_B'=\mathcal M_A .
+$$
+
+### 16.8.7.1 Proof: Mutual Commutants {#16.8.7.1}
+
+:::tip[**Identification of the Commutant through Sector Projections and Matrix Units**]
+:::
+
+**I. Commutation across the Two Factors**
+
+The two algebras act on separate tensor factors within each logical summand (**Sector Decoder** <Ref id="16.8.1" label="§16.8.1" />). For arbitrary $X_\alpha\in\mathcal B(L_\alpha)$ and $Y_\alpha\in\mathcal B(R_\alpha)$,
+
+$$
+(X_\alpha\otimes I)(I\otimes Y_\alpha)
+=X_\alpha\otimes Y_\alpha
+=(I\otimes Y_\alpha)(X_\alpha\otimes I).
+$$
+
+Taking direct sums gives $\mathcal M_B\subseteq\mathcal M_A'$ and $\mathcal M_A\subseteq\mathcal M_B'$.
+
+**II. Elimination of Cross-Sector Blocks**
+
+Let $P_\alpha$ denote the logical projection onto $L_\alpha\otimes R_\alpha$ (**Recorded Cut Sectors** <Ref id="16.7.1" label="§16.7.1" />). Choosing the identity on $L_\alpha$ and zero on all other left factors gives $P_\alpha\in\mathcal M_A$. For $T\in\mathcal M_A'$ and $\alpha\ne\beta$,
+
+$$
+P_\alpha T P_\beta=T P_\alpha P_\beta=0,\qquad
+T=\left(\sum_\alpha P_\alpha\right)T\left(\sum_\beta P_\beta\right)
+=\sum_\alpha P_\alpha T P_\alpha .
+$$
+
+If either factor is zero-dimensional the summand is zero. Both algebras act there by the zero operator, represented by choosing zero on each factor. All basis choices below concern only nonzero summands.
+
+**III. Matrix Units within a Summand**
+
+Fix a nonzero summand and write $L=L_\alpha$, $R=R_\alpha$. In an orthonormal basis of $L$, let $E_{ab}=\lvert a\rangle\langle b\rvert$ denote the matrix units. Expand the restriction of $T$ as $T_\alpha=\sum_{i,j}E_{ij}\otimes T_{ij}$ with $T_{ij}\in\mathcal B(R)$. Each $E_{ab}\otimes I_R$ extends by zero to an element of $\mathcal M_A$. Since $E_{ab}E_{ij}=\delta_{bi}E_{aj}$, commutation gives
+
+$$
+\begin{aligned}
+(E_{ab}\otimes I_R)T_\alpha&=\sum_j E_{aj}\otimes T_{bj},\\
+T_\alpha(E_{ab}\otimes I_R)&=\sum_i E_{ib}\otimes T_{ia},\\
+\delta_{ra}T_{bs}&=T_{ra}\delta_{bs}\qquad\text{in block }(r,s).
+\end{aligned}
+$$
+
+Taking $r=a$ and $s\ne b$ gives $T_{bs}=0$. Taking $r=a$ and $s=b$ gives $T_{bb}=T_{aa}$ for all $a,b$. For any fixed basis index $a_0$ the common diagonal block $Y_\alpha=T_{a_0a_0}$ therefore satisfies
+
+$$
+T_\alpha=\sum_i E_{ii}\otimes Y_\alpha=I_L\otimes Y_\alpha .
+$$
+
+Hence $T\in\mathcal M_B$, proving $\mathcal M_A'=\mathcal M_B$.
+
+**IV. Exchange of the Two Logical Factors**
+
+Let $U$ denote the direct sum of the unitary swaps $\lvert v\rangle\otimes\lvert w\rangle\mapsto\lvert w\rangle\otimes\lvert v\rangle$ onto $\bigoplus_\alpha(R_\alpha\otimes L_\alpha)$. For $T\in\mathcal M_B'$ and $Y\in\mathcal M_B$,
+
+$$
+(U T U^\dagger)(U Y U^\dagger)=U T Y U^\dagger
+=U Y T U^\dagger=(U Y U^\dagger)(U T U^\dagger).
+$$
+
+On a nonzero summand the swap acts on a right observable by
+
+$$
+\begin{aligned}
+U(I\otimes Y_\alpha)U^\dagger(\lvert w\rangle\otimes\lvert v\rangle)
+&=U(\lvert v\rangle\otimes Y_\alpha\lvert w\rangle)\\
+&=Y_\alpha\lvert w\rangle\otimes\lvert v\rangle .
+\end{aligned}
+$$
+
+These product vectors span the exchanged summand. Thus $U\mathcal M_B U^\dagger=\bigoplus_\alpha\mathcal B(R_\alpha)\otimes I_{L_\alpha}$. The first commutant identity with the factors exchanged yields
+
+$$
+U T U^\dagger\in\bigoplus_\alpha I_{R_\alpha}\otimes\mathcal B(L_\alpha)
+=U\mathcal M_A U^\dagger .
+$$
+
+Conjugating back gives $\mathcal M_B'\subseteq\mathcal M_A$. Together with the two inclusions from part I this establishes
+
+$$
+\boxed{\mathcal M_A'=\mathcal M_B,\qquad\mathcal M_B'=\mathcal M_A}.
+$$
+
+Q.E.D.
+
+### 16.8.7.2 Type-Theoretic Validation via Lean 4 and Mathlib {#16.8.7.2}
+
+:::note[**Lean 4 Encoding of Mutual Commutants via Blockwise Matrix Units**]
+:::
+
+Type-theoretic certification of the mutual commutant identities $\mathcal{M}_A' = \mathcal{M}_B$ and $\mathcal{M}_B' = \mathcal{M}_A$ established in **Mutual Commutants** <Ref id="16.8.7" label="§16.8.7" /> proceeds via the following verification strategy:
+
+1.  **Model:** The block-diagonal logical algebras $\mathcal{M}_A = \bigoplus_\alpha \mathcal{B}(L_\alpha)\otimes I_{R_\alpha}$ and $\mathcal{M}_B = \bigoplus_\alpha I_{L_\alpha}\otimes\mathcal{B}(R_\alpha)$, their commutants, and the sector-exchange involution from **Sector Decoder** <Ref id="16.8.1" label="§16.8.1" />.
+2.  **Certified Claims:** The certified lemma establishes that each sector projection $P_\alpha$ belongs to $\mathcal{M}_A$, that every operator commuting with $\mathcal{M}_A$ has vanishing cross-sector entries, that every element of $\mathcal{M}_B$ commutes with $\mathcal{M}_A$, and that the exact bicommutant identities $\mathcal{M}_A' = \mathcal{M}_B$ and $\mathcal{M}_B' = \mathcal{M}_A$ hold for **Mutual Commutants** <Ref id="16.8.7" label="§16.8.7" />.
+3.  **Scope Boundary:** The exported commutant equalities require finite index types $S$, $A$, and $B$ together with decidable equality on $S$. Although the full recorded cut-sector code structure is passed as the ambient input, none of its physical isometries, orthogonality relations, or ancillary weights are invoked; the proof depends only on the finite direct-sum tensor-product structure $\bigoplus_\alpha(L_\alpha\otimes R_\alpha)$, testing commutativity against sector projections and single matrix units on each nonempty $L_\alpha$ and transferring the reverse identity via the logical swap automorphism. Infinite-dimensional von Neumann algebra commutants and physical operator pushing lie outside this finite-matrix algebra certificate.
+
+```lean
+module
+
+public import QBDMathlib.Ch16.SectorRecoveryDefs
+
+@[expose] public section
+
+namespace QBDMathlib.Ch16.Cut
+open Matrix
+open scoped Kronecker ComplexOrder
+noncomputable section
+
+variable {S A B : Type*} [Fintype S] [Fintype A] [Fintype B] (c : Code S A B)
+
+variable [DecidableEq S]
+
+theorem obs_row (X : ∀ s, Op (L c s)) (Y : Op (Logical c)) (s : S)
+    (i : L c s) (j : R c s) (y : Logical c) :
+    (observable c X * Y) ⟨s,i,j⟩ y = ∑ k, X s i k * Y ⟨s,k,j⟩ y := by
+  rw [Matrix.mul_apply, Fintype.sum_sigma, Finset.sum_eq_single s]
+  · simp [observable, Fintype.sum_prod_type, blockDiagonal'_apply_eq, kroneckerMap_apply,
+      Matrix.one_apply, mul_ite, ite_mul]
+  · intro t _ ht
+    exact Finset.sum_eq_zero fun z _ => by
+      rw [observable, blockDiagonal'_apply_ne _ _ _ (Ne.symm ht), zero_mul]
+  · simp
+
+theorem obs_col (X : ∀ s, Op (L c s)) (Y : Op (Logical c)) (s : S)
+    (i : L c s) (j : R c s) (y : Logical c) :
+    (Y * observable c X) y ⟨s,i,j⟩ = ∑ k, Y y ⟨s,k,j⟩ * X s k i := by
+  rw [Matrix.mul_apply, Fintype.sum_sigma, Finset.sum_eq_single s]
+  · simp [observable, Fintype.sum_prod_type, blockDiagonal'_apply_eq, kroneckerMap_apply,
+      Matrix.one_apply, mul_ite]
+  · intro t _ ht
+    exact Finset.sum_eq_zero fun z _ => by
+      rw [observable, blockDiagonal'_apply_ne _ _ _ ht, mul_zero]
+  · simp
+
+omit [Fintype S] in
+theorem central_mem (s : S) : sectorProjection c s ∈ leftAlg c := by
+  refine ⟨fun t => if t = s then 1 else 0, ?_⟩
+  ext ⟨t,i,j⟩ ⟨u,k,l⟩
+  by_cases h : t = u
+  · subst u
+    by_cases ht : t = s <;> simp [observable, blockDiagonal'_apply_eq, sectorProjection,
+      diagonal_apply, kroneckerMap_apply, Matrix.one_apply, ht, mul_ite, ite_and]
+    split_ifs <;> rfl
+  · rw [observable, blockDiagonal'_apply_ne _ _ _ h]
+    simp [sectorProjection, h]
+
+theorem cross_zero {Y : Op (Logical c)} (h : Y ∈ commutant (leftAlg c))
+    (x y : Logical c) (hne : x.1 ≠ y.1) : Y x y = 0 := by
+  have e := congrArg (fun M : Op (Logical c) => M x y) (h _ (central_mem c x.1))
+  simpa [sectorProjection, diagonal_mul, mul_diagonal, Ne.symm hne] using e
+
+theorem commutes {Y : Op (Logical c)} (h : Y ∈ rightAlg c) :
+    Y ∈ commutant (leftAlg c) := by
+  obtain ⟨Z,hZ⟩ := h
+  rintro _ ⟨X,rfl⟩
+  have val (s t : S) (i : L c s) (j : R c s) (k : L c t) (l : R c t) :
+      Y ⟨s,i,j⟩ ⟨t,k,l⟩ = observable (exchange c) Z ⟨s,j,i⟩ ⟨t,l,k⟩ :=
+    congrArg (fun M : Op (Logical (exchange c)) => M ⟨s,j,i⟩ ⟨t,l,k⟩) hZ.symm
+  ext ⟨s,i,j⟩ ⟨t,k,l⟩
+  rw [obs_row, obs_col]
+  simp_rw [val, observable]
+  by_cases e : s = t
+  · subst t
+    simp [blockDiagonal'_apply_eq, kroneckerMap_apply, Matrix.one_apply, mul_ite, mul_comm]
+  · simp [blockDiagonal'_apply_ne _ _ _ e]
+
+theorem left_commutant : commutant (leftAlg c) = rightAlg c := by
+  classical
+  apply Set.Subset.antisymm _ (fun _ => commutes c)
+  intro Y h
+  let Z : ∀ s, Op (R c s) := fun s =>
+    if hL : Nonempty (L c s) then
+      Y.submatrix (fun j => ⟨s,Classical.choice hL,j⟩) (fun j => ⟨s,Classical.choice hL,j⟩)
+    else 0
+  refine ⟨Z, ?_⟩
+  ext ⟨s,j,i⟩ ⟨t,l,k⟩
+  change observable (exchange c) Z _ _ = Y ⟨s,i,j⟩ ⟨t,k,l⟩
+  by_cases e : s = t
+  · subst t
+    have hL : Nonempty (L c s) := ⟨i⟩
+    let a := Classical.choice hL
+    let X : ∀ u, Op (L c u) := fun u => if hu : s = u then
+      single (hu ▸ a) (hu ▸ i) 1 else 0
+    have hx : X s = single a i 1 := by simp [X]
+    have eq := congrArg (fun M : Op (Logical c) => M ⟨s,a,j⟩ ⟨s,k,l⟩)
+      (h _ ⟨X,rfl⟩)
+    change (observable c X * Y) ⟨s,a,j⟩ ⟨s,k,l⟩ = (Y * observable c X) ⟨s,a,j⟩ ⟨s,k,l⟩ at eq
+    rw [obs_row, obs_col, hx] at eq
+    simp [Matrix.single_apply, ite_mul, mul_ite, ite_and] at eq
+    simpa [observable, blockDiagonal'_apply_eq, kroneckerMap_apply, Matrix.one_apply,
+      Z, hL, mul_ite, a] using eq.symm
+  · rw [observable, blockDiagonal'_apply_ne _ _ _ e, cross_zero c h _ _ e]
+
+omit [DecidableEq S] in
+theorem flip_mul (X Y : Op (Logical c)) :
+    flipOp c (X * Y) = flipOp c X * flipOp c Y :=
+  (submatrix_mul_equiv X Y (flipLogical c) (flipLogical c) (flipLogical c)).symm
+
+theorem right_commutant : commutant (rightAlg c) = leftAlg c := by
+  ext Y
+  constructor
+  · intro h
+    change flipOp c Y ∈ rightAlg (exchange c)
+    rw [← left_commutant]
+    intro Z hz
+    have e := congrArg (flipOp c) (h (flipOp (exchange c) Z) hz)
+    rw [flip_mul, flip_mul] at e
+    exact e
+  · intro h X hx
+    exact (commutes c hx Y h).symm
+
+end
+end QBDMathlib.Ch16.Cut
+```
+
+**Verification Summary:**
+
+The block-diagonal logical algebras $\mathcal{M}_A$ and $\mathcal{M}_B$ are exact mutual commutants on $\bigoplus_\alpha(L_\alpha\otimes R_\alpha)$, sharing the classical sector projections as their common center. Because this algebraic duality depends solely on the finite direct-sum tensor-product decomposition, it does not by itself construct physical boundary decoders on $A$ or $B$. The Lean 4 kernel accepts the closed proof terms using only standard axioms, certifying the logical claims of **Mutual Commutants** <Ref id="16.8.7" label="§16.8.7" />.
+
+### 16.8.7.3 Commentary: Shared Sector Information {#16.8.7.3}
+
+:::info[**Common Center of the Two Recovered Algebras**]
+:::
+
+On the logical direct sum $\bigoplus_\alpha (L_\alpha \otimes R_\alpha)$, the two block algebras $\mathcal M_A = \bigoplus_\alpha \mathcal B(L_\alpha) \otimes I_{R_\alpha}$ and $\mathcal M_B = \bigoplus_\alpha I_{L_\alpha} \otimes \mathcal B(R_\alpha)$ are exact mutual commutants: every logical operator commuting with all of $\mathcal M_A$ lies in $\mathcal M_B$, and conversely. Unlike an undivided tensor product whose complementary factors intersect only in scalar multiples of the identity, a nontrivial direct sum leaves their intersection equal to the abelian center generated by the sector projections $P_\alpha$.
+
+Physically, this common center encodes the exact classical sector information shared across the cut between both regions. Every central operator commutes with both algebras and can be read independently by $\mathcal D_A$ on $A$ and by $\mathcal D_B$ on $B$, whereas off-diagonal operators bridging distinct sectors fail to commute with either algebra and remain inaccessible to either region acting alone without joint access across the cut. This algebraic symmetry explains why both sides recover the same sector label while each recovers a different logical factor within the sector. The shared label permits both decoders to select the correct factor without duplicating an unknown quantum state.
+
+---
+
+### 16.8.8 Proof: Sectorwise Complementary Recovery {#16.8.8}
+
+:::tip[**Assembly of Complementary Channels from Sector Compressions and Replacement Maps**]
+:::
+
+**I. Completion on the Physical Spaces**
+
+If a logical operator has trace one, the logical basis is nonempty since an empty diagonal sum is zero. Any basis label $(\alpha,i,j)$ supplies the output labels $(\alpha,i)$ and $(\alpha,j)$. More generally, fix any available $p$ and $q$ independently of the reference and input. The replacement on $A$ is $\omega_A=\lvert p\rangle\langle p\rvert$ (**Sector Decoder** <Ref id="16.8.1" label="§16.8.1" />).
+
+Let $\iota_\alpha$ denote the inclusion of $L_\alpha$ into the left output sum. For ancillary basis labels $k$ and a physical orthonormal basis $\{\lvert a\rangle\}$ of $\mathcal H_A$, define the success and replacement operators as
+
+$$
+\begin{aligned}
+K_{\alpha k}&=(I_{L_\alpha}\otimes\langle k\rvert)W_\alpha^\dagger,
+& S_{\alpha k}&=\iota_\alpha K_{\alpha k},\\
+P_A&=\sum_\alpha W_\alpha W_\alpha^\dagger,
+& J_A&=I_A-P_A,\qquad N_a=\lvert p\rangle\langle a\rvert J_A .
+\end{aligned}
+$$
+
+The inclusions preserve inner products. Orthogonality of the sector ranges makes the total success effect a projection (**Successful Decoder Effect** <Ref id="16.8.5" label="§16.8.5" />). Since $\langle p\mid p\rangle=1$,
+
+$$
+\begin{aligned}
+\sum_{\alpha,k}S_{\alpha k}^\dagger S_{\alpha k}
+&=\sum_{\alpha,k}K_{\alpha k}^\dagger K_{\alpha k}=P_A,\\
+\sum_a N_a^\dagger N_a
+&=J_A\Bigl(\sum_a\lvert a\rangle\langle a\rvert\Bigr)J_A
+=J_A^2=I_A-P_A .
+\end{aligned}
+$$
+
+The Kraus sum is completely positive and the combined effect is $I_A$, so the map preserves trace on the entire physical space (**Decoder Completion** <Ref id="16.8.6" label="§16.8.6" />). Summing the ancillary indices and the physical diagonal entries separately yields
+
+$$
+\begin{aligned}
+\mathcal D_A(X)
+&=\sum_{\alpha,k}S_{\alpha k}XS_{\alpha k}^\dagger+\sum_a N_a XN_a^\dagger\\
+&=\left[\bigoplus_\alpha\operatorname{Tr}_{D_\alpha}(W_\alpha^\dagger XW_\alpha)\right]
++\operatorname{Tr}(J_A XJ_A)\,\omega_A .
+\end{aligned}
+$$
+
+On $B$, the isometries $V_\alpha$ have orthogonal ranges as well. With $P_B=\sum_\alpha V_\alpha V_\alpha^\dagger$, $J_B=I_B-P_B$ and $\omega_B=\lvert q\rangle\langle q\rvert$, the same construction has total effect $P_B+J_B=I_B$ and yields
+
+$$
+\mathcal D_B(Y)=\left[\bigoplus_\alpha
+\operatorname{Tr}_{D_\alpha}(V_\alpha^\dagger YV_\alpha)\right]
++\operatorname{Tr}(J_B YJ_B)\,\omega_B .
+$$
+
+**II. Reduction of Each Reference Entry**
+
+Fix a finite reference $F$ and an arbitrary complex input $\rho$. For any joint operator $X$ let $X_{fg}$ denote $(\langle f\rvert\otimes I)X(\lvert g\rangle\otimes I)$ in a reference basis. In the expansion
+
+$$
+\sigma=\sum_{f,g}\lvert f\rangle\langle g\rvert\otimes E\rho_{fg}E^\dagger
+$$
+
+each $\rho_{fg}$ is a logical operator, including when $f\ne g$. Tracing out $B$ contracts the erased isometries to $V_\beta^\dagger V_\alpha$, zero for distinct sectors and the identity within one sector (**Cross-Sector Cancellation** <Ref id="16.7.4" label="§16.7.4" />). With $\Delta_\alpha=\operatorname{diag}(\mu_\alpha)$ the fixed ancillary marginal, define $M_\alpha^{fg}$ as $\operatorname{Tr}_{R_\alpha}(\rho_{fg})_{\alpha\alpha}$. Then
+
+$$
+X_{fg}=(\operatorname{Tr}_B\sigma)_{fg}
+=\operatorname{Tr}_B(E\rho_{fg}E^\dagger)
+=\sum_\beta W_\beta(M_\beta^{fg}\otimes\Delta_\beta)W_\beta^\dagger .
+$$
+
+Since $P_AW_\beta=W_\beta$, every summand satisfies $J_AW_\beta=0$. Consequently $J_A X_{fg}J_A=0$ and the replacement term vanishes even for a nondiagonal reference entry.
+
+**III. Recovery of the Left Marginals**
+
+Compression selects the matching range (**Isometric Inversion** <Ref id="16.8.3" label="§16.8.3" />),
+
+$$
+\begin{aligned}
+W_\alpha^\dagger X_{fg}W_\alpha
+&=\sum_\beta(W_\alpha^\dagger W_\beta)
+(M_\beta^{fg}\otimes\Delta_\beta)(W_\beta^\dagger W_\alpha)\\
+&=M_\alpha^{fg}\otimes\Delta_\alpha .
+\end{aligned}
+$$
+
+The ancillary probabilities sum to one. Hence the successful output retains each reference entry (**Reference Marginal** <Ref id="16.8.4" label="§16.8.4" />),
+
+$$
+\begin{aligned}
+\iota_\alpha^\dagger\mathcal D_A(X_{fg})\iota_\alpha
+&=\sum_k (I\otimes\langle k\rvert)
+(M_\alpha^{fg}\otimes\Delta_\alpha)(I\otimes\lvert k\rangle)\\
+&=\sum_k\mu_{\alpha k}M_\alpha^{fg}
+=M_\alpha^{fg}.
+\end{aligned}
+$$
+
+Reassembling the reference matrix units yields
+
+$$
+(\mathrm{id}_F\otimes\mathcal D_A)(\operatorname{Tr}_B\sigma)
+=\bigoplus_\alpha\sum_{f,g}\lvert f\rangle\langle g\rvert\otimes M_\alpha^{fg}
+=\bigoplus_\alpha\operatorname{Tr}_{R_\alpha}\rho_{F,\alpha\alpha}.
+$$
+
+**IV. Exchange of the Two Sides**
+
+Let $U$ and $T$ denote the unitary swaps of the logical factors within each sector and of the two physical factors, respectively. The exchanged encoder $E'$ uses $V_\alpha$ first and $W_\alpha$ second with the same Schmidt probabilities. On each logical basis vector,
+
+$$
+\begin{aligned}
+E'U\lvert\alpha,i,j\rangle
+&=E'\lvert\alpha,j,i\rangle\\
+&=\sum_k\sqrt{\mu_{\alpha k}}\,
+V_\alpha\lvert j,k\rangle\otimes W_\alpha\lvert i,k\rangle
+=TE\lvert\alpha,i,j\rangle .
+\end{aligned}
+$$
+
+Thus $E'U\rho_{fg}U^\dagger E'^\dagger=T(E\rho_{fg}E^\dagger)T^\dagger$. For basis labels $b,b'$ of $B$, the partial trace in the exchanged order yields the entry of $Y_{fg}=(\operatorname{Tr}_A\sigma)_{fg}$,
+
+$$
+\begin{aligned}
+\sum_a\langle b,a\rvert E'U\rho_{fg}U^\dagger E'^\dagger\lvert b',a\rangle
+&=\sum_a\langle a,b\rvert E\rho_{fg}E^\dagger\lvert a,b'\rangle\\
+&=(Y_{fg})_{bb'} .
+\end{aligned}
+$$
+
+Applying the reduction of part II in that order yields
+
+$$
+\begin{aligned}
+N_\alpha^{fg}
+&=\operatorname{Tr}_{L_\alpha}(U\rho_{fg}U^\dagger)_{\alpha\alpha},
+& (N_\alpha^{fg})_{jn}
+&=\sum_i(\rho_{fg})_{\alpha i j,\alpha i n},\\
+Y_{fg}&=\sum_\alpha V_\alpha(N_\alpha^{fg}\otimes\Delta_\alpha)V_\alpha^\dagger,
+& J_BY_{fg}&=0 .
+\end{aligned}
+$$
+
+The entry sum is precisely the right marginal in the original order. Compression by $V_\alpha$ and the ancillary trace therefore yield
+
+$$
+\mathcal D_B(Y_{fg})=\bigoplus_\alpha N_\alpha^{fg},
+\qquad
+(\mathrm{id}_F\otimes\mathcal D_B)(\operatorname{Tr}_A\sigma)
+=\bigoplus_\alpha\operatorname{Tr}_{L_\alpha}\rho_{F,\alpha\alpha}.
+$$
+
+**V. Identification of the Recovered Restrictions**
+
+For arbitrary block operators $C_\alpha$ on $L_\alpha$ and $D'_\alpha$ on $R_\alpha$, let $C=\bigoplus_\alpha(C_\alpha\otimes I)$ and $D'=\bigoplus_\alpha(I\otimes D'_\alpha)$. Only diagonal sector blocks enter the trace. Expanding the two pairings yields
+
+$$
+\begin{aligned}
+\operatorname{Tr}(C\rho_{fg})
+&=\sum_{\alpha,i,m,j}(C_\alpha)_{im}(\rho_{fg})_{\alpha m j,\alpha i j}
+=\sum_\alpha\operatorname{Tr}(C_\alpha M_\alpha^{fg}),\\
+\operatorname{Tr}(D'\rho_{fg})
+&=\sum_{\alpha,j,n,i}(D'_\alpha)_{jn}(\rho_{fg})_{\alpha i n,\alpha i j}
+=\sum_\alpha\operatorname{Tr}(D'_\alpha N_\alpha^{fg}).
+\end{aligned}
+$$
+
+For example, $\operatorname{Tr}[(\lvert g\rangle\langle f\rvert\otimes C)\rho]=\operatorname{Tr}(C\rho_{fg})$. The reference matrix units span $\mathcal B(F)$, so the two outputs represent the restrictions to $\mathcal B(F)\otimes\mathcal M_A$ and $\mathcal B(F)\otimes\mathcal M_B$, respectively. These logical algebras satisfy $\mathcal M_A'=\mathcal M_B$ and $\mathcal M_B'=\mathcal M_A$ (**Mutual Commutants** <Ref id="16.8.7" label="§16.8.7" />). Both fixed channels preserve the original block traces without division, including zero-mass blocks of a density operator.
+
+Q.E.D.
+
+### 16.8.8.1 Example: Loss of Relative Sector Phase {#16.8.8.1}
+
+:::tip[**Sector Signs and Reference Entanglement in a Four-Region Encoding**]
+:::
+
+**I. A Common Encoding for Two Cuts**
+
+Let $X,Y,Z,W$ each carry one data qubit, with sector labels $\mathrm E,\mathrm P,\mathrm C$ for the empty patch, path and closed triangle. For this example take multiplicities $d_{\mathrm E}=d_{\mathrm P}=1$ and $d_{\mathrm C}=2$. Each of the record registers $Y_r,W_r$ has four basis labels $(\alpha,k)$ with $1\le k\le d_\alpha$. Two additional qubits $X_b,Y_b$ carry a fixed Bell pair. Up to ordering the registers, the encoder acts on any four-qubit data vector $\lvert v\rangle$ by
+
+$$
+\begin{aligned}
+E\lvert \alpha,v\rangle
+&=\lvert v\rangle_{XYZW}\otimes\lvert\Phi^+\rangle_{X_bY_b}
+\otimes\lvert\chi_\alpha\rangle_{Y_rW_r},\\
+\lvert\Phi^+\rangle&=\frac{\lvert00\rangle+\lvert11\rangle}{\sqrt2},\qquad
+\lvert\chi_\alpha\rangle=\frac1{\sqrt{d_\alpha}}\sum_{k=1}^{d_\alpha}
+\lvert \alpha,k\rangle\otimes\lvert \alpha,k\rangle .
+\end{aligned}
+$$
+
+The record endpoints lie on opposite sides of both $XY\mid ZW$ and $YZ\mid WX$. Distinct sector labels occupy orthogonal ranges on each side (**Recorded Cut Sectors** <Ref id="16.7.1" label="§16.7.1" />). For both cuts fix $p=(\mathrm E,00)$ and $q=(\mathrm E,00)$ in the respective output bases. The Bell pair lies wholly in $XY$ on the first cut and crosses the second.
+
+**II. Opposite Signs and the Local Reductions**
+
+Fix $\lvert v\rangle=\lvert0000\rangle$ and take the orthogonal inputs
+
+$$
+\lvert\psi_\pm\rangle
+=\frac{\lvert\mathrm E,v\rangle\pm\lvert\mathrm C,v\rangle}{\sqrt2}.
+$$
+
+Tracing out either record endpoint contracts the erased labels (**Cross-Sector Cancellation** <Ref id="16.7.4" label="§16.7.4" />). On tracing out $W_r$ the result is
+
+$$
+\begin{aligned}
+\operatorname{Tr}_{W_r}\lvert\chi_\alpha\rangle\langle\chi_\beta\rvert
+&=\frac{\sum_{k,\ell}\langle \beta,\ell\mid \alpha,k\rangle
+\lvert \alpha,k\rangle\langle \beta,\ell\rvert}{\sqrt{d_\alpha d_\beta}}\\
+&=\frac{\delta_{\alpha\beta}}{d_\alpha}\sum_k\lvert \alpha,k\rangle\langle \alpha,k\rvert .
+\end{aligned}
+$$
+
+Exchange of $Y_r,W_r$ leaves each $\lvert\chi_\alpha\rangle$ invariant. Both cross terms vanish on either side, so the common single-register density is
+
+$$
+\tau=\tfrac12\lvert\mathrm E,1\rangle\langle\mathrm E,1\rvert
++\tfrac14\sum_{k=1}^2\lvert\mathrm C,k\rangle\langle\mathrm C,k\rvert .
+$$
+
+Let $Z_{00}=\lvert00\rangle\langle00\rvert$ denote the two-qubit data projector and $\Phi=\lvert\Phi^+\rangle\langle\Phi^+\rvert$. For $A=XY$ and $B=ZW$ the two reductions are
+
+$$
+\rho_{XY}^+=\rho_{XY}^-=Z_{00}\otimes\Phi\otimes\tau,\qquad
+\rho_{ZW}^+=\rho_{ZW}^-=Z_{00}\otimes\tau .
+$$
+
+On the other cut either partial trace of $\Phi$ is $(\lvert0\rangle\langle0\rvert+\lvert1\rangle\langle1\rvert)/2=I_2/2$. In data, Bell endpoint and record order,
+
+$$
+\rho_{YZ}^\pm=\rho_{WX}^\pm=Z_{00}\otimes(I_2/2)\otimes\tau .
+$$
+
+On each side the ancillary trace contributes $\operatorname{Tr}\Phi=1$ for the internal Bell pair, $\operatorname{Tr}(I_2/2)=1$ for a single endpoint or a factor of one for no Bell register. Summing the record weights in the order empty patch, path and triangle yields the same decoded output for both signs,
+
+$$
+\tfrac12 Z_{00}\oplus0\oplus(\tfrac14+\tfrac14)Z_{00}
+=\tfrac12 Z_{00}\oplus0\oplus\tfrac12 Z_{00}.
+$$
+
+Identical local inputs exclude recovery of the relative sign by any local channel.
+
+**III. An Entangled Reference in the Triangle Sector**
+
+On the first cut let $F$ be a qubit and take the logical vector
+
+$$
+\lvert\Psi\rangle
+=\frac1{\sqrt2}\sum_{i=0}^1\lvert i\rangle_F
+\otimes\lvert\mathrm C,i000\rangle .
+$$
+
+The erased data on $ZW$ are fixed. Tracing out $W_r$ leaves two equal record weights. Thus
+
+$$
+\rho_{F,XY}
+=\frac14\sum_{i,j=0}^1\sum_{k=1}^2
+\lvert i\rangle\langle j\rvert_F\otimes
+\lvert i0\rangle\langle j0\rvert_{XY}\otimes\Phi
+\otimes\lvert\mathrm C,k\rangle\langle\mathrm C,k\rvert .
+$$
+
+Compression removes the fixed Bell pair and the ancillary trace sums the two record weights (**Reference Marginal** <Ref id="16.8.4" label="§16.8.4" />). The only occupied output block is
+
+$$
+\begin{aligned}
+[(\mathrm{id}_F\otimes\mathcal D_A)(\rho_{F,XY})]_{\mathrm C}
+&=\frac{2}{4}\sum_{i,j=0}^1
+\lvert i\rangle\langle j\rvert_F\otimes\lvert i0\rangle\langle j0\rvert_{XY}\\
+&=\Phi_{FX}\otimes\lvert0\rangle\langle0\rvert_Y .
+\end{aligned}
+$$
+
+The terms with $i\ne j$ preserve the Bell coherence between the reference and the decoded data qubit.
+
+**IV. Replacement on the Orthogonal Complement**
+
+On $XY$ take the unit vector
+
+$$
+\lvert u\rangle=\lvert00\rangle_{XY}\otimes
+\left(\frac{\lvert00\rangle-\lvert11\rangle}{\sqrt2}\right)_{X_bY_b}
+\otimes\lvert\mathrm C,1\rangle_{Y_r}.
+$$
+
+Every retained range contains the fixed Bell factor $\lvert\Phi^+\rangle$. Its inner product with the displayed Bell factor is $(1-1)/2=0$, so $W_\alpha^\dagger\lvert u\rangle=0$ for every $\alpha$ and $J_A\lvert u\rangle=\lvert u\rangle$. The completed channel therefore outputs the fixed replacement (**Decoder Completion** <Ref id="16.8.6" label="§16.8.6" />),
+
+$$
+\mathcal D_A(\lvert u\rangle\langle u\rvert)
+=0+\operatorname{Tr}(\lvert u\rangle\langle u\rvert)\,\omega_A
+=\lvert\mathrm E,00\rangle\langle\mathrm E,00\rvert .
+$$
+
+### 16.8.8.2 Type-Theoretic Validation via Lean 4 and Mathlib {#16.8.8.2}
+
+:::note[**Lean 4 Encoding of Sectorwise Complementary Recovery via Dual Channel Inversion**]
+:::
+
+Type-theoretic certification of the simultaneous two-sided reference-preserving recovery established in **Sectorwise Complementary Recovery** <Ref id="16.8.2" label="§16.8.2" /> proceeds via the following verification strategy:
+
+1.  **Model:** The recorded cut-sector code from **Recorded Cut Sectors** <Ref id="16.7.1" label="§16.7.1" /> together with the dual decoders $\mathcal{D}_A$ and $\mathcal{D}_B$, reference lift $\mathrm{id}_F\otimes\mathcal{D}$, and cut-exchange symmetry from **Sector Decoder** <Ref id="16.8.1" label="§16.8.1" />.
+2.  **Certified Claims:** The certified theorem establishes that the dual code obtained by exchanging $A$ and $B$ intertwines the joint encoded state by swapping physical and logical factors, that fixed state-independent decoders $\mathcal{D}_A$ and $\mathcal{D}_B$ simultaneously recover every reference block $(f,g)$ of the logical marginals on $L_\alpha$ and $R_\alpha$ for every sector $\alpha$ in **Sectorwise Complementary Recovery** <Ref id="16.8.2" label="§16.8.2" />, that any unit-trace logical state guarantees the existence of replacement points for both decoders, and that every observable in $\mathcal{M}_A$ pairs with $\rho$ through its sectorwise marginals.
+3.  **Scope Boundary:** The main recovery identity requires finite index types $S$, $A$, $B$, and $F$ with decidable equality on all four, plus fixed replacement points $p$ and $q$ chosen before the reference system and input matrix $\rho$ are supplied. Recovery holds for arbitrary complex matrices on $F\times \mathcal{H}_{\mathrm{log}}$ (preserving off-diagonal reference coherences) by applying the completed channel from **Decoder Completion** <Ref id="16.8.6" label="§16.8.6" /> (which also certifies complete positivity and trace preservation) on $A$ and on the exchanged code $B$, while the mutual commutant duality of $\mathcal{M}_A$ and $\mathcal{M}_B$ is certified in **Mutual Commutants** <Ref id="16.8.7" label="§16.8.7" />. Relative coherences between distinct logical sectors are erased on both sides and cannot be reconstructed from either $A$ or $B$ alone.
+
+```lean
+module
+
+public import QBDMathlib.Ch16.L16_8_6_Replacement
+public import QBDMathlib.Ch16.L16_8_7_MutualCommutants
+
+@[expose] public section
+
+namespace QBDMathlib.Ch16.Cut
+open Matrix
+open scoped Kronecker ComplexOrder
+noncomputable section
+
+variable {S A B : Type*} [Fintype S] [Fintype A] [Fintype B] (c : Code S A B)
+
+omit [Fintype S] in
+theorem encoder_exchange :
+    encoder (exchange c) = (encoder c).submatrix Prod.swap (flipLogical c) := by
+  ext ⟨b,a⟩ ⟨s,j,i⟩
+  simp [encoder, flipLogical, exchange, amp, mul_right_comm]
+
+theorem exchange_joint (X : Op (Logical c)) :
+    encoder (exchange c) * flipOp c X * (encoder (exchange c))ᴴ =
+      (encoder c * X * (encoder c)ᴴ).submatrix Prod.swap Prod.swap := by
+  rw [encoder_exchange, flipOp, submatrix_mul_equiv, Matrix.conjTranspose_submatrix,
+    submatrix_mul_equiv]
+
+theorem density_inhabited (X : Op (Logical c)) (h : X.trace = 1) :
+    Nonempty (Logical c) := by
+  by_contra! hn
+  simp [trace] at h
+
+variable {F : Type*} [Fintype F] [DecidableEq F]
+def joint (ρ : Op (F × Logical c)) :=
+  ((1 : Op F) ⊗ₘ encoder c) * ρ * ((1 : Op F) ⊗ₘ encoder c)ᴴ
+
+def sideA (ρ : Op (F × Logical c)) : Op (F × A) :=
+  fun x y => ∑ b, joint c ρ (x.1,x.2,b) (y.1,y.2,b)
+def sideB (ρ : Op (F × Logical c)) : Op (F × B) :=
+  fun x y => ∑ a, joint c ρ (x.1,a,x.2) (y.1,a,y.2)
+
+theorem left_slice (ρ : Op (F × Logical c)) (f g : F) :
+    (sideA c ρ).submatrix (Prod.mk f) (Prod.mk g) =
+      retained c (ρ.submatrix (Prod.mk f) (Prod.mk g)) := by
+  rw [block_reduction]
+  ext a b
+  exact reference_reduction c ρ f g a b
+
+theorem right_slice (ρ : Op (F × Logical c)) (f g : F) :
+    (sideB c ρ).submatrix (Prod.mk f) (Prod.mk g) =
+      retained (exchange c) (flipOp c (ρ.submatrix (Prod.mk f) (Prod.mk g))) := by
+  rw [retained, exchange_joint]
+  ext b d
+  exact Finset.sum_congr rfl fun a _ => (sandwich_entry (encoder c) ρ f g (a,b) (a,d)).symm
+
+variable [DecidableEq S] [DecidableEq A] [DecidableEq B]
+
+/-- Both maps are fixed before the reference and input are supplied.
+Their channel laws are decode_cp and decode_tp. -/
+theorem sectorwiseComplementaryRecovery (p : Data c) (q : Data (exchange c))
+    (ρ : Op (F × Logical c)) (s : S) (f g : F) :
+    ((liftRef (decode c p s) (sideA c ρ)).submatrix (Prod.mk f) (Prod.mk g),
+     (liftRef (decode (exchange c) q s) (sideB c ρ)).submatrix (Prod.mk f) (Prod.mk g)) =
+    (marginal c (ρ.submatrix (Prod.mk f) (Prod.mk g)) s,
+     marginal (exchange c) (flipOp c (ρ.submatrix (Prod.mk f) (Prod.mk g))) s) := by
+  change (decode c p s ((sideA c ρ).submatrix (Prod.mk f) (Prod.mk g)),
+    decode (exchange c) q s ((sideB c ρ).submatrix (Prod.mk f) (Prod.mk g))) = _
+  rw [left_slice, right_slice, decode_image, decode_image]
+
+omit [Fintype S] [DecidableEq S] [DecidableEq A] [DecidableEq B] in
+theorem replacement_points (x : Logical c) : Nonempty (Data c × Data (exchange c)) :=
+  ⟨⟨⟨x.1,x.2.1⟩,⟨x.1,x.2.2⟩⟩⟩
+
+omit [DecidableEq A] [DecidableEq B] in
+theorem restriction_pairing (ρ : Op (Logical c)) (X : ∀ s, Op (L c s)) :
+    (observable c X * ρ).trace = ∑ s, (X s * marginal c ρ s).trace := by
+  rw [trace, Fintype.sum_sigma]
+  apply Finset.sum_congr rfl
+  intro s _
+  rw [Fintype.sum_prod_type, trace]
+  apply Finset.sum_congr rfl
+  intro i _
+  simp only [diag_apply, obs_row, marginal, Matrix.mul_sum, Matrix.sum_apply]
+  rfl
+
+end
+end QBDMathlib.Ch16.Cut
+```
+
+**Verification Summary:**
+
+Fixed, state-independent quantum channels on $A$ and $B$ simultaneously recover each side's sectorwise logical marginals and their correlations with an arbitrary finite reference system. Neither side alone reconstructs cross-sector relative phases or joint correlations between $L_\alpha$ and $R_\alpha$ beyond those local marginals. The Lean 4 kernel accepts the closed proof terms using only standard axioms, certifying the logical claims of **Sectorwise Complementary Recovery** <Ref id="16.8.2" label="§16.8.2" />.
+
+---
+
+### 16.8.Z Implications and Synthesis {#16.8.Z}
+
+:::note[**Sectorwise Complementary Recovery and Its Scope**]
+:::
+
+Compressing each orthogonal sector range on $A$ and tracing out its normalized ancillary partner returns the exact unnormalized reference-data marginal $\bigoplus_\alpha \operatorname{Tr}_{R_\alpha}\rho_{F,\alpha\alpha}$ without dividing by sector masses (**Reference Marginal** <Ref id="16.8.4" label="§16.8.4" />). Routing the orthogonal complement of the retained image onto a fixed pure replacement state completes this partial inversion into a completely positive trace-preserving channel defined on every operator on $\mathcal H_A$ (**Decoder Completion** <Ref id="16.8.6" label="§16.8.6" />).
+
+Exchanging $A$ and $B$ gives a second decoder acting on the opposite side, allowing the logical factorization $L_\alpha \otimes R_\alpha$ to vary freely across sectors while one fixed channel per side succeeds for every input and finite reference (**Sectorwise Complementary Recovery** <Ref id="16.8.2" label="§16.8.2" />). The two target algebras $\mathcal M_A = \bigoplus_\alpha \mathcal B(L_\alpha)\otimes I_{R_\alpha}$ and $\mathcal M_B = \bigoplus_\alpha I_{L_\alpha}\otimes \mathcal B(R_\alpha)$ are mutual commutants whose common center consists of functions of the sector label (**Mutual Commutants** <Ref id="16.8.7" label="§16.8.7" />).
+
+The four-region example separates lost global coherence from preserved local quantum data. Inputs with opposite relative signs between distinct sectors yield identical reduced states and identical decoded outputs on both sides, so no local channel can recover inter-sector phase. Within an occupied sector, however, the decoder preserves full Bell entanglement between the retained logical qubit and the external reference $F$, while states supported entirely on the orthogonal complement of the decoding ranges map to the replacement state.
+
+Static complementary recovery fixes what each side of a bipartition can read from one encoded state. Once an accepted graph update changes the network and redistributes sector weights, what can a boundary observer predict about the next accessible observables, and which logical data move across the cut?
+
+---
+
+## 16.9 Formal Synthesis {#16.9}
 
 :::note[**End of Chapter 16**]
 :::
 
-The structural bedrock of Chapter 16 establishes holographic duality as an explicit discrete architecture rooted in the **Causal Tensor Network** <Ref id="16.1.1" label="§16.1.1" />. Composing unitary disentanglers and isometric coarse-to-fine layers preserves bulk inner products, bounds reduced boundary entropy by virtual bond cut capacity, and produces an exact area-plus-bulk entropy identity whenever a maximally entangled ancilla spans a minimizing cut. Matching dyadic MERA radial scaling to planar-dual paths at common anchors translates minimal virtual cuts directly into static $\mathrm{AdS}_3$ geodesic lengths under the **Ryu-Takayanagi Correspondence** <Ref id="16.1.2" label="§16.1.2" />, separating cut capacity from actual state occupancy with complete algebraic precision.
+Chapter 16 separates three static holographic regimes together with their distinct domains. A finite tensor network bounds the Schmidt rank by the dimension of the cut bonds. Comparing a minimum cut to a geometric length requires a separate two-sided calibration (**Causal Tensor Network** <Ref id="16.1.1" label="§16.1.1" />). Bulk density saturation, shell balance and binary horizon plaquettes calibrate the area ceiling $S/k_B \le A/(4\ell_P^2)$ (**Horizon Entropy Bound** <Ref id="16.2.2" label="§16.2.2" />). On a fixed AdS background, Rindler mode sampling characterizes linear free-scalar reconstruction in the causal wedge via nullspace orthogonality and singular-value stability, distinct from any finite erasure decoder.
 
-Dynamic enforcement of holographic bounds caps spatial information density and protects interior observables against boundary loss. Interior saturation at critical density $\rho_{\max}$ halts bulk admissions, Reynolds transport governs moving-shell entropy balance alongside exact normal-offset curvature bounds, and calibrated binary horizon plaquettes of area $4\ell_P^2\ln 2$ enforce the exact Bekenstein-Hawking ceiling $S/k_B \le A/(4\ell_P^2)$ under the **Horizon Entropy Bound** <Ref id="16.2.2" label="§16.2.2" />. Operationally, AdS-Rindler mode sampling characterizes free-scalar causal-wedge recovery via exact nullspace orthogonality and singular-value stability bounds, while isometric cut factorization elevates the **Entanglement Wedge** <Ref id="16.4.1" label="§16.4.1" /> into a fault-tolerant quantum error-correcting code that compresses complementary observables into the logical commutant and restores interior states at unit fidelity after complement erasure.
+Finite quantum error correction and continuum gravitational dynamics stand on separate mathematical foundations. In finite dimensions, recorded orthogonal sector ranges on both sides of a cut split regional entropy cleanly into label uncertainty, weighted logical mixing and a fixed per-sector ancillary offset without geometric calibration (**Recorded-Sector Entropy** <Ref id="16.7.2" label="§16.7.2" />). On the same cut, a fixed decoder on each side recovers the corresponding logical marginal together with its reference correlations. The two logical algebras are mutual commutants (**Sectorwise Complementary Recovery** <Ref id="16.8.2" label="§16.8.2" />). Independently, on smooth continuum AdS perturbations with fixed boundary sources, matched subtraction and all-frame ball coverage, the vacuum and sourced holographic first laws are equivalent to the linearized bulk Einstein equations. Bridging finite codes to those continuum equivalences requires an explicit refinement family and error bounds not supplied by a single fixed network.
 
-This synthesis culminates in the dynamical equivalence of geometry and quantum information: renormalizing the Fefferman-Graham boundary stress tensor and applying the covariant Wald-Stokes identity turns the all-ball **First Law of Holographic Entanglement** <Ref id="16.5.2" label="§16.5.2" /> into an exact biconditional with the linearized bulk Einstein equations across all tangential and radial components. Bulk spacetime is no passive container; its geometry, horizon entropy, and gravitational dynamics stand locked to the entanglement structure of its boundary. Having constructed the holographic stage, we turn now to Chapter 17 to follow localized topological defects sweeping across it, where calibrated causal tubes reproduce the relativistic worldsheet action, critical dimensions, and heterotic gauge symmetry.
+Static encoding and recovery determine what a boundary region can measure on one fixed snapshot, yet they leave the evolution of that information untouched. Once a discrete graph update fires and alters connectivity, what can a boundary observer predict from accepted transition probabilities, which central observables remain conserved, and how do logical data and regional entropy respond when the minimal cut moves? We turn to Chapter 17 to analyze finite holographic dynamics directly through quantum lifts, accessible algebras, moving separators and decoded error bounds.
 
 ---
 
@@ -6279,11 +10928,20 @@ This synthesis culminates in the dynamical equivalence of geometry and quantum i
 | $\mathcal W_E(A)$ | Entanglement wedge | [§16.4.1](/monograph/stage/holography/16.4/#16.4.1) |
 | $\Delta_\Phi$ | Boundary scaling dimension for the scalar $\Phi$ | [§16.5.1](/monograph/stage/holography/16.5/#16.5.1) |
 | $\delta E_{ab}$ | Linearized Einstein tensor | [§16.5.5](/monograph/stage/holography/16.5/#16.5.5) |
+| $E_{ab}$ | Sourced gravitational residual $F_{ab} - 8\pi G T_{ab}$ | [§16.6.1](/monograph/stage/holography/16.6-sourced/#16.6.1) |
+| $B_b(U)$ | Oriented weighted slice integral $\int_{\Sigma_b}\xi_b^i u^j U_{ij}\,\mathrm{d}\mathrm{vol}_{\Sigma_b}$ | [§16.6.1](/monograph/stage/holography/16.6-sourced/#16.6.1) |
+| $\alpha_{\mathrm{cut}}$ | Cut-specific sector index, written $\alpha$ in recorded-sector formulas | [§16.7.1](/monograph/stage/holography/16.7/#16.7.1) |
+| $P_\alpha$ | Logical sector projection onto summand $L_\alpha \otimes R_\alpha$ | [§16.7.1](/monograph/stage/holography/16.7/#16.7.1) |
+| $\mu_\alpha$ | Fixed ancillary Schmidt probability spectrum in sector $\alpha$ | [§16.7.1](/monograph/stage/holography/16.7/#16.7.1) |
+| $K_A$ | Logical entropy offset operator $\sum_\alpha H(\mu_\alpha) P_\alpha$ | [§16.7.1](/monograph/stage/holography/16.7/#16.7.1) |
+| $\mathcal M_A$ | Accessible logical algebra $\bigoplus_\alpha \mathcal B(L_\alpha)\otimes I_{R_\alpha}$ on side $A$ | [§16.8.1](/monograph/stage/holography/16.8/#16.8.1) |
+| $\mathcal D_A$ | Sectorwise complementary recovery channel on physical system $A$ | [§16.8.1](/monograph/stage/holography/16.8/#16.8.1) |
+| $\rho_{F,\alpha\alpha}$ | Diagonal sector block with finite reference $F$ | [§16.8.1](/monograph/stage/holography/16.8/#16.8.1) |
 
 \newpage
 # References
 
-### 32. **de Haro, S., Skenderis, K., & Solodukhin, S. N. (2001).** {#A.32}
+### 37. **de Haro, S., Skenderis, K., & Solodukhin, S. N. (2001).** {#A.37}
 **"Holographic Reconstruction of Spacetime and Renormalization in the AdS/CFT Correspondence"**
 - *Communications in Mathematical Physics, 217, 595–622.*
     * **Link:** [https://arxiv.org/abs/hep-th/0002230](https://arxiv.org/abs/hep-th/0002230)
@@ -6297,7 +10955,7 @@ Sections 16.5.3 and 16.5.4 use the Einstein asymptotic prescription and identify
 
 ---
 
-### 40. **Faulkner, T., Guica, M., Hartman, T., Myers, R. C., & Van Raamsdonk, M. (2014).** {#A.40}
+### 46. **Faulkner, T., Guica, M., Hartman, T., Myers, R. C., & Van Raamsdonk, M. (2014).** {#A.46}
 **"Gravitation from entanglement in holographic CFTs"**
 - *Journal of High Energy Physics, 2014(3), 051.*
     * **Link:** [https://arxiv.org/abs/1312.7856](https://arxiv.org/abs/1312.7856)
@@ -6311,7 +10969,7 @@ Sections 16.5.5–16.5.7 use the off-shell charge identity and give the ball, bo
 
 ---
 
-### 55. **Hamilton, A., Kabat, D., Lifschytz, G., & Lowe, D. A. (2006).** {#A.55}
+### 62. **Hamilton, A., Kabat, D., Lifschytz, G., & Lowe, D. A. (2006).** {#A.62}
 **"Holographic representation of local bulk operators"**
 - *Physical Review D, 74, 066009.*
     * **Link:** [https://arxiv.org/abs/hep-th/0606141](https://arxiv.org/abs/hep-th/0606141)
@@ -6325,7 +10983,7 @@ Section 16.3.3 uses the boundary extrapolation in the free-field comparison.
 
 ---
 
-### 101. **Rey, S.-J., & Rosenhaus, V. (2014).** {#A.101}
+### 112. **Rey, S.-J., & Rosenhaus, V. (2014).** {#A.112}
 **"Scanning Tunneling Macroscopy, Black Holes, and AdS/CFT Bulk Locality"**
 - *arXiv:1403.3943.*
     * **Link:** [https://arxiv.org/abs/1403.3943](https://arxiv.org/abs/1403.3943)

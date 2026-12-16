@@ -1,0 +1,20 @@
+lake --no-cache env lean ../../research/holographic-dynamics/04-evidence/stage-1/17.8/Audit.lean
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+QBDMathlib.Ch17.Decoded.intertwine {H L : Type} [Fintype H] [Fintype L] [DecidableEq H] [DecidableEq L]
+  (V : Matrix H L ℂ) (iso : V.conjTranspose * V = 1) (X : Op H) (bound : (1 - Matrix.conjTranspose X * X).PosSemidef)
+  (U : Op L) (u : Matrix.conjTranspose U * U = 1) (eq : V.conjTranspose * X * V = U) : X * V = V * U
+'QBDMathlib.Ch17.Decoded.intertwine' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Decoded.rigidity {H L : Type} [Fintype H] [Fintype L] [DecidableEq H] [DecidableEq L] (V : Matrix H L ℂ)
+  (iso : V.conjTranspose * V = 1) (X : Op H) (b : (1 - Matrix.conjTranspose X * X).PosSemidef)
+  (c : Matrix.PosSemidef (1 - X * Matrix.conjTranspose X)) (U : Op L) (u : U ∈ unitary (Op L))
+  (eq : V.conjTranspose * X * V = U) : X * (V * V.conjTranspose) = V * V.conjTranspose * X
+'QBDMathlib.Ch17.Decoded.rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Decoded.dilation_bound {H L : Type} [Fintype H] [Fintype L] [DecidableEq H] [DecidableEq L]
+  (W : Matrix L H ℂ) (iso : W.conjTranspose * W = 1) (U : Op L) (u : Matrix.conjTranspose U * U = 1) :
+  (1 - (W.conjTranspose * U * W).conjTranspose * (W.conjTranspose * U * W)).PosSemidef
+'QBDMathlib.Ch17.Decoded.dilation_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Decoded.dilation_bounds {H L : Type} [Fintype H] [Fintype L] [DecidableEq H] [DecidableEq L]
+  (W : Matrix L H ℂ) (iso : W.conjTranspose * W = 1) (U : Op L) (u : U ∈ unitary (Op L)) :
+  (1 - (W.conjTranspose * U * W).conjTranspose * (W.conjTranspose * U * W)).PosSemidef ∧
+    (1 - W.conjTranspose * U * W * (W.conjTranspose * U * W).conjTranspose).PosSemidef
+'QBDMathlib.Ch17.Decoded.dilation_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]

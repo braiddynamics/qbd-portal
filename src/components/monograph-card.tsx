@@ -48,21 +48,22 @@ const part3Chapters: ChapterInfo[] = [
     { num: 14, shortName: "Time", title: "Chapter 14: Lorentzian Reality (Time)", description: "Derives the Lorentzian metric signature and the directionality of time directly from discrete causal acyclicity.", linkUrl: "/monograph/stage/time/14.1" },
     { num: 15, shortName: "EPR", title: "Chapter 15: Geometry of Entanglement (ER = EPR)", description: "Formalizes the ER = EPR conjecture inside QBD, proving that quantum entanglement is isomorphic to microscopic topological wormholes.", linkUrl: "/monograph/stage/epr/15.1" },
     { num: 16, shortName: "Holography", title: "Chapter 16: Isomorphism Principle (Holography)", description: "Proves the holographic boundary-to-bulk isomorphism, mapping quantum events on the boundary to bulk causal set dynamics.", linkUrl: "/monograph/stage/holography/16.1" },
-    { num: 17, shortName: "Worldsheets", title: "Chapter 17: String Limit (Worldsheets)", description: "Recovers standard string theory worldsheets as the 2D continuum limit of dense causal set braids.", linkUrl: "/monograph/stage/worldsheets/17.1" }
+    { num: 17, shortName: "Decoding", title: "Chapter 17: Boundary Prediction & Recovery (Decoding)", description: "Analyzes quantum records of graph updates, population determinacy, central rates, and moving-cut logical access.", linkUrl: "/monograph/stage/decoding/17.1" },
+    { num: 18, shortName: "Worldsheets", title: "Chapter 18: String Limit (Worldsheets)", description: "Recovers standard string theory worldsheets as the 2D continuum limit of dense causal set braids.", linkUrl: "/monograph/stage/worldsheets/18.1" }
 ];
 
 const part4Chapters: ChapterInfo[] = [
-    { num: 18, shortName: "Inflation", title: "Chapter 18: Big Kindling (Inflation)", description: "Establishes exponential spatial expansion and scale-invariant fluctuations from autocatalytic ribbon network branching.", linkUrl: "/monograph/output/inflation/18.1" },
-    { num: 19, shortName: "Nucleosynthesis", title: "Chapter 19: Hot Universe (Nucleosynthesis)", description: "Models primordial nuclear freeze-out and cosmological light element abundances from discrete trivalent fusion kinetics.", linkUrl: "/monograph/output/nucleosynthesis/19.1" },
-    { num: 20, shortName: "Web", title: "Chapter 20: Structured Universe (Cosmic Web)", description: "Derives cosmic filamentation, void formation, and baryonic acoustic oscillation harmonics on expanding graph topologies.", linkUrl: "/monograph/output/web/20.1" },
-    { num: 21, shortName: "Relics", title: "Chapter 21: Dark Sector (Relics)", description: "Identifies cold dark matter candidates and cosmic coincidences as uncharged topological ribbon knot invariants.", linkUrl: "/monograph/output/relics/21.1" },
-    { num: 22, shortName: "Extremes", title: "Chapter 22: Singularities & Condensates (Extremes)", description: "Resolves black hole singularities into saturated graph condensates with unitary horizon evaporation and topological superconductivity.", linkUrl: "/monograph/output/extremes/22.1" }
+    { num: 19, shortName: "Inflation", title: "Chapter 19: Big Kindling (Inflation)", description: "Establishes exponential spatial expansion and scale-invariant fluctuations from autocatalytic ribbon network branching.", linkUrl: "/monograph/output/inflation/19.1" },
+    { num: 20, shortName: "Nucleosynthesis", title: "Chapter 20: Hot Universe (Nucleosynthesis)", description: "Models primordial nuclear freeze-out and cosmological light element abundances from discrete trivalent fusion kinetics.", linkUrl: "/monograph/output/nucleosynthesis/20.1" },
+    { num: 21, shortName: "Web", title: "Chapter 21: Structured Universe (Cosmic Web)", description: "Derives cosmic filamentation, void formation, and baryonic acoustic oscillation harmonics on expanding graph topologies.", linkUrl: "/monograph/output/web/21.1" },
+    { num: 22, shortName: "Relics", title: "Chapter 22: Dark Sector (Relics)", description: "Identifies cold dark matter candidates and cosmic coincidences as uncharged topological ribbon knot invariants.", linkUrl: "/monograph/output/relics/22.1" },
+    { num: 23, shortName: "Extremes", title: "Chapter 23: Singularities & Condensates (Extremes)", description: "Resolves black hole singularities into saturated graph condensates with unitary horizon evaporation and topological superconductivity.", linkUrl: "/monograph/output/extremes/23.1" }
 ];
 
 const part5Chapters: ChapterInfo[] = [
-    { num: 23, shortName: "Universality", title: "Chapter 23: Operational Verification (Universality)", description: "Formulates laboratory test protocols across Rydberg simulators, quantum processor benchmarks, and optomechanical bounds.", linkUrl: "/monograph/conclusion/universality/23.1" },
-    { num: 24, shortName: "Derivations", title: "Chapter 24: Non-Perturbative Foundations & The Mass Gap (Derivations)", description: "Non-perturbative derivation of the Yang-Mills mass gap, dimensional transmutation, and tripartite color confinement.", linkUrl: "/monograph/conclusion/derivations/24.1" },
-    { num: 25, shortName: "Synthesis", title: "Chapter 25: Architectural Synthesis (Synthesis)", description: "Architectural synthesis of the cosmos as a closed, self-correcting causal network with comonadic measurement and conformal renewal.", linkUrl: "/monograph/conclusion/synthesis/25.1" }
+    { num: 24, shortName: "Universality", title: "Chapter 24: Operational Verification (Universality)", description: "Formulates laboratory test protocols across Rydberg simulators, quantum processor benchmarks, and optomechanical bounds.", linkUrl: "/monograph/conclusion/universality/24.1" },
+    { num: 25, shortName: "Derivations", title: "Chapter 25: Non-Perturbative Foundations & The Mass Gap (Derivations)", description: "Non-perturbative derivation of the Yang-Mills mass gap, dimensional transmutation, and tripartite color confinement.", linkUrl: "/monograph/conclusion/derivations/25.1" },
+    { num: 26, shortName: "Synthesis", title: "Chapter 26: Architectural Synthesis (Synthesis)", description: "Architectural synthesis of the cosmos as a closed, self-correcting causal network with comonadic measurement and conformal renewal.", linkUrl: "/monograph/conclusion/synthesis/26.1" }
 ];
 
 const part6Chapters: ChapterInfo[] = [

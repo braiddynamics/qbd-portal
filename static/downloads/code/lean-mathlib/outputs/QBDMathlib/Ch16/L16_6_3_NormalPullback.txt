@@ -1,0 +1,2 @@
+@normal_pullback : ∀ {d : ℕ} (s : Slice d) (v : Fin (d + 1) → ℝ), s.pull v = -(s.g v) s.u * s.pull s.u
+'QBDMathlib.Ch16.Sourced.normal_pullback' depends on axioms: [propext, Classical.choice, Quot.sound]

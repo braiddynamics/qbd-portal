@@ -8,7 +8,7 @@ Part 4 derives the cosmological and astrophysical manifestations of Quantum Brai
 
 ---
 
-# Chapter 18: Big Kindling (Inflation)
+# Chapter 19: Big Kindling (Inflation)
 We face the immediate challenge of initiating the dynamical clock of the universe from a completely frozen, pre-geometric tree vacuum substrate. Our shared inquiry demands that we identify a physical mechanism capable of breaking the crystalline stasis of the bipartite Bethe tree without introducing a pre-existing background space or an external temporal flow. We strip away smooth coordinates and background metrics, confronting a raw relational graph where time is not yet ticking and geometry is strictly absent.
 
 Admitting classical continuous fields or background inflation potentials into this primordial singularity generates immediate conceptual paradoxes that trap the theory in a cycle of infinite regression. Standard field theories crash at the Planck scale, requiring a finely tuned classical "inflaton" potential to sustain quasi-exponential expansion without explaining where such a potential originates in the absence of space itself. Furthermore, background-dependent physics cannot explain the spontaneous transition from a one-dimensional causal tree into a multi-dimensional spatial manifold, leaving the initial dimensionality as an arbitrary, unprovable starting condition.
@@ -25,7 +25,7 @@ We resolve this primordial crisis by demonstrating that spontaneous loop nucleat
 
 ---
 
-## 18.1 Primordial Ignition {#18.1}
+## 19.1 Primordial Ignition {#19.1}
 
 Reconciling quantum mechanics with general relativity requires explaining how a smooth, macroscopic 4-dimensional spacetime manifold emerges from an initial singular state. In classical Big Bang cosmology, the universe begins at an unphysical curvature singularity where all field equations break down, while standard inflationary models postulate an ad hoc scalar inflaton field with fine-tuned initial conditions. In Quantum Braid Dynamics, spacetime cannot begin as a smooth coordinate grid or a metric singularity; it must originate from a discrete, pre-geometric graph topology. The central challenge is to demonstrate how spontaneous topological updates ignite the cosmic expansion without relying on singular initial metrics or scalar fields.
 
@@ -35,7 +35,7 @@ We resolve this foundational cosmological paradox by formalizing the Pre-Geometr
 
 ---
 
-### 18.1.1 Definition: Pre-Geometric Vacuum {#18.1.1}
+### 19.1.1 Definition: Pre-Geometric Vacuum {#19.1.1}
 
 :::tip[**Characterization of Pre-Geometric Vacuum State as Directed Bipartite Regular Bethe Fragment**]
 :::
@@ -56,7 +56,7 @@ $$
 
 The absence of cyclic structures ensures that the local Ollivier-Ricci curvature is undefined or collapses completely due to the inability to close metric transport triangles. This vacuum is completely static, representing a pure task-theoretic potentiality prior to the initiation of the dynamical sequencer $\mathcal{U}$.
 
-### 18.1.1.1 Commentary: Pre-Geometric Vacuum {#18.1.1.1}
+### 19.1.1.1 Commentary: Pre-Geometric Vacuum {#19.1.1.1}
 
 :::info[**Ontological Characterization of the Pre-Geometric Vacuum in Graph Dynamics**]
 :::
@@ -69,19 +69,19 @@ This pre-geometric stasis represents a transient phase-space origin rather than 
 
 ---
 
-### 18.1.2 Theorem: Primordial Loop Nucleation {#18.1.2}
+### 19.1.2 Theorem: Primordial Loop Nucleation {#19.1.2}
 
 :::info[**Dynamical Instability of the Pre-Geometric Tree Vacuum via Primordial Loop Nucleation**]
 :::
 
 Let $G_0$ denote the pre-geometric tree vacuum with non-zero vacuum permittivity $\Lambda > 0$. Then $G_0$ is dynamically unstable to spontaneous loop nucleation, and the probability of at least one directed 3-cycle closing in a finite volume is strictly positive. In particular, this instability induces spontaneous tunneling from the one-dimensional pre-geometric tree phase into a cyclic, dynamical geometry.
 
-### 18.1.2.1 Commentary: Argument Outline {#18.1.2.1}
+### 19.1.2.1 Commentary: Argument Outline {#19.1.2.1}
 
 :::tip[**Structure of the Primordial Loop Nucleation Argument via Slot Alignment, Path Enumeration, and Current Synthesis**]
 :::
 
-The proof proceeds by construction, establishing the **Primordial Loop Nucleation** <Ref id="18.1.2" label="§18.1.2" /> through the systematic integration of combinatorial alignment probabilities and topological path counting:
+The proof proceeds by construction, establishing the **Primordial Loop Nucleation** <Ref id="19.1.2" label="§19.1.2" /> through the systematic integration of combinatorial alignment probabilities and topological path counting:
 
 ```text
 • 18.1.2 Theorem Primordial Loop Nucleation  [by construction]
@@ -109,14 +109,14 @@ The proof proceeds by construction, establishing the **Primordial Loop Nucleatio
 
 ---
 
-### 18.1.3 Lemma: Slot Alignment Probability {#18.1.3}
+### 19.1.3 Lemma: Slot Alignment Probability {#19.1.3}
 
 :::info[**Probability of Out-Degree Slot Alignment via a Directed Triad**]
 :::
 
 Let $\{u, v, w\}$ denote a triad of adjacent vertices in the tree substrate forming an open 2-path $u \to v \to w$. Then the probability $P_{\text{alignment}}$ that spontaneous quantum fluctuations align the directed out-degree slots to form a closed directed 3-cycle $u \to v \to w \to u$ satisfies $P_{\text{alignment}} = 2^{-6} = 0.015625$.
 
-### 18.1.3.1 Proof: Slot Alignment Probability {#18.1.3.1}
+### 19.1.3.1 Proof: Slot Alignment Probability {#19.1.3.1}
 
 :::tip[**Formal Derivation of Slot Alignment Probability via Phase Space Configuration Counting**]
 :::
@@ -127,9 +127,9 @@ Let $\{u, v, w\}$ denote three vertices forming a directed 2-path $u \to v \to w
 
 **II. The Logic Chain**
 
-1.  **Pre-Geometric Substrate**  **Pre-Geometric Vacuum** <Ref id="18.1.1" label="§18.1.1" />: The vacuum state is a directed regular Bethe tree where each vertex possesses exactly two outgoing ports.
-2.  **Configuration Space Independence**  **Pre-Geometric Vacuum** <Ref id="18.1.1" label="§18.1.1" />: Each out-degree port is directed independently under background fluctuations, creating a total configuration space of size $2^6 = 64$ for a triad of adjacent vertices.
-3.  **Alignment Constraint**  **Pre-Geometric Vacuum** <Ref id="18.1.1" label="§18.1.1" />: A closed directed 3-cycle requires a unique alignment of outgoing ports along the cycle path, matching exactly one successful configuration.
+1.  **Pre-Geometric Substrate**  **Pre-Geometric Vacuum** <Ref id="19.1.1" label="§19.1.1" />: The vacuum state is a directed regular Bethe tree where each vertex possesses exactly two outgoing ports.
+2.  **Configuration Space Independence**  **Pre-Geometric Vacuum** <Ref id="19.1.1" label="§19.1.1" />: Each out-degree port is directed independently under background fluctuations, creating a total configuration space of size $2^6 = 64$ for a triad of adjacent vertices.
+3.  **Alignment Constraint**  **Pre-Geometric Vacuum** <Ref id="19.1.1" label="§19.1.1" />: A closed directed 3-cycle requires a unique alignment of outgoing ports along the cycle path, matching exactly one successful configuration.
 
 **III. Assembly**
 
@@ -151,7 +151,7 @@ We conclude that the out-degree slot alignment probability for a directed triad 
 
 Q.E.D.
 
-### 18.1.3.2 Commentary: Slot Alignment Duality {#18.1.3.2}
+### 19.1.3.2 Commentary: Slot Alignment Duality {#19.1.3.2}
 
 :::info[**Out-Degree Slot Combinatorics in Primordial Loop Nucleation**]
 :::
@@ -164,14 +164,14 @@ The exact value $2^{-6}$ acts as a scale-invariant rate constant governing the i
 
 ---
 
-### 18.1.4 Lemma: Precursor Path Counting {#18.1.4}
+### 19.1.4 Lemma: Precursor Path Counting {#19.1.4}
 
 :::info[**Enumeration of Directed Two-Paths via Bipartite Regular Bethe Trees**]
 :::
 
 Let $G_0$ be a directed regular Bethe tree on $N$ vertices with coordination number $k=3$ and out-degree $\operatorname{out}(v) = 2$ for all vertices. Then the total number of non-overlapping directed 2-paths $u \to v \to w$ that can act as active precursors is exactly $N_{\text{active-precursors}} = 2N$.
 
-### 18.1.4.1 Proof: Precursor Path Counting {#18.1.4.1}
+### 19.1.4.1 Proof: Precursor Path Counting {#19.1.4.1}
 
 :::tip[**Formal Derivation of Precursor Path Counting via Graph Degree Summation**]
 :::
@@ -182,8 +182,8 @@ Let $G_0 = (V, E)$ be a directed regular Bethe tree on $N$ vertices. Every verte
 
 **II. The Logic Chain**
 
-1.  **Trivalent Bethe Tree Topology**  **Pre-Geometric Vacuum** <Ref id="18.1.1" label="§18.1.1" />: Each vertex in the graph has a coordination number of $k=3$ and an out-degree of 2.
-2.  **Conflict Resolution Constraints**  **Pre-Geometric Vacuum** <Ref id="18.1.1" label="§18.1.1" />: Overlapping directed 2-paths share edges and are excluded to avoid update collisions under the quantum error-correction syndrome rules.
+1.  **Trivalent Bethe Tree Topology**  **Pre-Geometric Vacuum** <Ref id="19.1.1" label="§19.1.1" />: Each vertex in the graph has a coordination number of $k=3$ and an out-degree of 2.
+2.  **Conflict Resolution Constraints**  **Pre-Geometric Vacuum** <Ref id="19.1.1" label="§19.1.1" />: Overlapping directed 2-paths share edges and are excluded to avoid update collisions under the quantum error-correction syndrome rules.
 
 **III. Assembly**
 
@@ -211,7 +211,7 @@ We conclude that the number of non-overlapping active directed 2-path precursors
 
 Q.E.D.
 
-### 18.1.4.2 Commentary: Precursor Path Abundance {#18.1.4.2}
+### 19.1.4.2 Commentary: Precursor Path Abundance {#19.1.4.2}
 
 :::info[**Volumetric Scaling of Active Precursor Paths in Tree Substrates**]
 :::
@@ -224,14 +224,14 @@ The uniform distribution of active precursor paths prevents localized clustering
 
 ---
 
-### 18.1.5 Lemma: Topological Parity Projection {#18.1.5}
+### 19.1.5 Lemma: Topological Parity Projection {#19.1.5}
 
 :::info[**Bipartite Parity Projection of the Loop Nucleation Operator via Topological Parity Projection**]
 :::
 
 Let $\mathcal{P}$ denote the parity operator acting on the bipartite partition spaces $V_A$ and $V_B$ of the tree $G_0$ such that $\mathcal{P}(v) = +1$ for $v \in V_A$ and $\mathcal{P}(v) = -1$ for $v \in V_B$, and let $\hat{T}$ be the directed 3-cycle operator. Then the expectation value of the loop nucleation rate satisfies $\langle \hat{T} \rangle = \text{Tr}\left( \rho_{\text{state}} (I - \mathcal{P}) \right)$, where the transition rate corresponds to the tunneling amplitude through the parity barrier.
 
-### 18.1.5.1 Proof: Topological Parity Projection {#18.1.5.1}
+### 19.1.5.1 Proof: Topological Parity Projection {#19.1.5.1}
 
 :::tip[**Formal Proof of Topological Parity Projection via Bipartite State Trace Evaluation**]
 :::
@@ -242,9 +242,9 @@ Let the pre-geometric tree vacuum $G_0 = (V_A \cup V_B, E)$ be strictly bipartit
 
 **II. The Logic Chain**
 
-1.  **Bipartite Parity Eigenstates**  **Pre-Geometric Vacuum** <Ref id="18.1.1" label="§18.1.1" />: The bipartite partitioning of the Bethe tree defines eigenstates of the parity operator $\mathcal{P}$ such that $\mathcal{P} |v\rangle = (-1)^{\chi(v)} |v\rangle$, where $\chi(v) = 0$ for $v \in V_A$ and $\chi(v) = 1$ for $v \in V_B$.
-2.  **Even Path Restriction**  **Pre-Geometric Vacuum** <Ref id="18.1.1" label="§18.1.1" />: Any closed cycle on a bipartite graph has an even number of edges, which restricts transitions between partitions to preserve parity.
-3.  **Odd Cycle Generation**  **Primordial Loop Nucleation** <Ref id="18.1.2" label="§18.1.2" />: The nucleation of a directed 3-cycle requires breaking the bipartite parity symmetry, which corresponds to the odd-parity sector of the configuration space.
+1.  **Bipartite Parity Eigenstates**  **Pre-Geometric Vacuum** <Ref id="19.1.1" label="§19.1.1" />: The bipartite partitioning of the Bethe tree defines eigenstates of the parity operator $\mathcal{P}$ such that $\mathcal{P} |v\rangle = (-1)^{\chi(v)} |v\rangle$, where $\chi(v) = 0$ for $v \in V_A$ and $\chi(v) = 1$ for $v \in V_B$.
+2.  **Even Path Restriction**  **Pre-Geometric Vacuum** <Ref id="19.1.1" label="§19.1.1" />: Any closed cycle on a bipartite graph has an even number of edges, which restricts transitions between partitions to preserve parity.
+3.  **Odd Cycle Generation**  **Primordial Loop Nucleation** <Ref id="19.1.2" label="§19.1.2" />: The nucleation of a directed 3-cycle requires breaking the bipartite parity symmetry, which corresponds to the odd-parity sector of the configuration space.
 
 **III. Assembly**
 
@@ -331,7 +331,7 @@ We conclude that loop nucleation breaks the bipartite parity symmetry of the pre
 
 Q.E.D.
 
-### 18.1.5.2 Commentary: Parity Symmetry Duality {#18.1.5.2}
+### 19.1.5.2 Commentary: Parity Symmetry Duality {#19.1.5.2}
 
 :::info[**Bipartite Parity Violation and Quantum Tunneling in Ignition Dynamics**]
 :::
@@ -344,21 +344,21 @@ This parity-projected nucleation mechanism explains how a static, acyclic graph 
 
 ---
 
-### 18.1.6 Proof: Primordial Loop Nucleation {#18.1.6}
+### 19.1.6 Proof: Primordial Loop Nucleation {#19.1.6}
 
 :::tip[**Formal Proof of Primordial Loop Nucleation via Precursor and Probability Integration**]
 :::
 
- This synthesis proof utilizes the structural results established in supporting **Topological Parity Projection** <Ref id="18.1.5" label="§18.1.5" />.
+ This synthesis proof utilizes the structural results established in supporting **Topological Parity Projection** <Ref id="19.1.5" label="§19.1.5" />.
 **I. Setup and Assumptions**
 
 Let $G_0$ be a directed regular Bethe tree vacuum on a finite volume containing $N$ vertices. Let $P_{\text{alignment}} = 2^{-6}$ represent the slot alignment probability per directed 2-path, and let $N_{\text{active-precursors}} = 2N$ represent the number of active, non-overlapping precursor paths. Let $m$ represent the number of discrete steps (ticks) of the dynamical sequencer $\mathcal{U}$, and let $T = m \delta t_L$ be the elapsed proper time.
 
 **II. The Logic Chain**
 
-1.  **Slot Alignment Probability** <Ref id="18.1.3" label="§18.1.3" />: The probability that any single active precursor closes a 3-cycle on a single sequencer step is $P_{\text{alignment}} = 2^{-6}$.
-2.  **Active Precursor Abundance**  **Precursor Path Counting** <Ref id="18.1.4" label="§18.1.4" />: There exist exactly **2N** independent, non-overlapping active precursor 2-paths in the Bethe tree fragment.
-3.  **Permittivity Instability**  **Primordial Loop Nucleation** <Ref id="18.1.2" label="§18.1.2" />: The vacuum permittivity $\Lambda > 0$ permits spontaneous slot transitions under background fluctuations.
+1.  **Slot Alignment Probability** <Ref id="19.1.3" label="§19.1.3" />: The probability that any single active precursor closes a 3-cycle on a single sequencer step is $P_{\text{alignment}} = 2^{-6}$.
+2.  **Active Precursor Abundance**  **Precursor Path Counting** <Ref id="19.1.4" label="§19.1.4" />: There exist exactly **2N** independent, non-overlapping active precursor 2-paths in the Bethe tree fragment.
+3.  **Permittivity Instability**  **Primordial Loop Nucleation** <Ref id="19.1.2" label="§19.1.2" />: The vacuum permittivity $\Lambda > 0$ permits spontaneous slot transitions under background fluctuations.
 
 **III. Assembly**
 
@@ -420,19 +420,19 @@ Q.E.D.
 
 ---
 
-### 18.1.7 Calculation: Loop Nucleation Current {#18.1.7}
+### 19.1.7 Calculation: Loop Nucleation Current {#19.1.7}
 
 :::note[**Numerical Calculation of the Spontaneous Loop Nucleation Current across Graph Volumes by Loop Nucleation Current**]
 :::
 
-Computational verification of the spontaneous loop nucleation current established by **Primordial Loop Nucleation** <Ref id="18.1.6" label="§18.1.6" /> and **Primordial Ignition** <Ref id="18.1" label="§18.1" /> is based on the following protocols:
+Computational verification of the spontaneous loop nucleation current established by **Primordial Loop Nucleation** <Ref id="19.1.6" label="§19.1.6" /> and **Primordial Ignition** <Ref id="19.1" label="§19.1" /> is based on the following protocols:
 
 1.  **Vacuum Representation:** The algorithm constructs a directed Bethe lattice fragment to serve as the initial pre-geometric vacuum topology.
 2.  **Ignition Dynamics:** The protocol simulates the stochastic activation of rewrites to trigger spontaneous loop nucleation events.
 3.  **Current Measurement:** The metric tracks the emergent loop current across varying graph sizes to verify exponential growth.
 
 ```python
-# §18.1.7  -  Spontaneous Loop Nucleation
+# §19.1.7  -  Spontaneous Loop Nucleation
 
 import random
 import numpy as np
@@ -573,7 +573,7 @@ def run_ignition():
     depths = [2, 3, 4, 5, 6, 7]
 
     print("-" * 72)
-    print("§18.1.7 Spontaneous Loop Nucleation")
+    print("§19.1.7 Spontaneous Loop Nucleation")
     print("Pre-Geometric Bipartite Stasis vs. Symmetry-Breaking Tunneling")
     print("-" * 72)
 
@@ -617,7 +617,7 @@ if __name__ == "__main__":
 
 ```text
 ------------------------------------------------------------------------
-§18.1.7 Spontaneous Loop Nucleation
+§19.1.7 Spontaneous Loop Nucleation
 Pre-Geometric Bipartite Stasis vs. Symmetry-Breaking Tunneling
 ------------------------------------------------------------------------
 |   Depth |   N |   Total 2-Paths |   Max Precursors | Model 1 (Stasis)   | Model 2 (Tunnel)   |   Theoretical (N/32) |
@@ -636,7 +636,7 @@ The calculation verifies that under stasis (Model 1), loop creation is exactly z
 
 ---
 
-### 18.1.8 Diagram: Triad Alignment Duality {#18.1.8}
+### 19.1.8 Diagram: Triad Alignment Duality {#19.1.8}
 
 :::note[**Visual Representation of the Transition from an Open 2-Path to a Closed 3-Cycle**]
 :::
@@ -658,19 +658,19 @@ OPEN 2-PATH (d=1 Tree)     CLOSED 3-CYCLE (d=4 Spacetime Quantum)
 
 ---
 
-### 18.1.9 Calculation: Bipartite Parity Phase Transition {#18.1.9}
+### 19.1.9 Calculation: Bipartite Parity Phase Transition {#19.1.9}
 
 :::note[**Numerical Sweeping of Tunneling Coupling via Bipartite Parity Violation**]
 :::
 
-Verification of the topological phase transition established by **Topological Parity Projection** <Ref id="18.1.5.1" label="§18.1.5.1" /> and **Primordial Ignition** <Ref id="18.1" label="§18.1" /> is based on the following protocols:
+Verification of the topological phase transition established by **Topological Parity Projection** <Ref id="19.1.5.1" label="§19.1.5.1" /> and **Primordial Ignition** <Ref id="19.1" label="§19.1" /> is based on the following protocols:
 
 1.  **State Initialization:** The algorithm builds a bipartite Bethe fragment representing the initial un-ignited vacuum state.
 2.  **Coupling Sweep:** The protocol sweeps the tunneling coupling parameter to simulate quantum fluctuations violating bipartite parity.
 3.  **Transition Evaluation:** The metric calculates the expectation value of parity violation to locate the critical phase transition threshold.
 
 ```python
-# §18.1.9  -  Bipartite Parity Phase Transition
+# §19.1.9  -  Bipartite Parity Phase Transition
 
 import numpy as np
 import pandas as pd
@@ -699,7 +699,7 @@ def build_directed_bethe_fragment(depth=4, k=3):
     return G
 
 def simulate_symmetry_breaking_sweep():
-    """§18.1.9: sweep tunneling beta; track bipartite parity Phi and loop density under stasis vs breaking."""
+    """§19.1.9: sweep tunneling beta; track bipartite parity Phi and loop density under stasis vs breaking."""
     np.random.seed(42)
     results = []
 
@@ -806,7 +806,7 @@ def simulate_symmetry_breaking_sweep():
 
 def run_transition():
     print("-" * 72)
-    print("§18.1.9 Bipartite Parity Phase Transition")
+    print("§19.1.9 Bipartite Parity Phase Transition")
     print("Sweeping Tunneling Coupling and Tracking Bipartite Parity Violations")
     print("-" * 72)
 
@@ -823,7 +823,7 @@ if __name__ == "__main__":
 
 ```text
 ------------------------------------------------------------------------
-§18.1.9 Bipartite Parity Phase Transition
+§19.1.9 Bipartite Parity Phase Transition
 Sweeping Tunneling Coupling and Tracking Bipartite Parity Violations
 ------------------------------------------------------------------------
 |   Coupling (β) | Tunneling Prob   |   Parity Violation (Φ) |   3-Cycles Closed | Phase State           |
@@ -847,12 +847,12 @@ The simulation reveals a clear topological phase transition: at $\beta = 0.0$, p
 
 ---
 
-### 18.1.Z Implications and Synthesis {#18.1.Z}
+### 19.1.Z Implications and Synthesis {#19.1.Z}
 
 :::note[**Primordial Ignition**]
 :::
 
-The spontaneous closure of directed 3-cycles is established as a mathematical certainty within the pre-geometric trivalent tree vacuum. This instability excludes a permanently static, one-dimensional vacuum state and demonstrates that the pre-geometric stasis is dynamically unstable to vacuum fluctuations. By resolving the entry paradox, the transition from a sterile tree to a cyclic graph is secured as an inevitable, self-igniting phase change. This is grounded in the **Primordial Loop Nucleation** <Ref id="18.1.2" label="§18.1.2" />. The structural consequences are further developed in the **Slot Alignment Probability** <Ref id="18.1.3" label="§18.1.3" /> and **Precursor Path Counting** <Ref id="18.1.4" label="§18.1.4" />.
+The spontaneous closure of directed 3-cycles is established as a mathematical certainty within the pre-geometric trivalent tree vacuum. This instability excludes a permanently static, one-dimensional vacuum state and demonstrates that the pre-geometric stasis is dynamically unstable to vacuum fluctuations. By resolving the entry paradox, the transition from a sterile tree to a cyclic graph is secured as an inevitable, self-igniting phase change. This is grounded in the **Primordial Loop Nucleation** <Ref id="19.1.2" label="§19.1.2" />. The structural consequences are further developed in the **Slot Alignment Probability** <Ref id="19.1.3" label="§19.1.3" /> and **Precursor Path Counting** <Ref id="19.1.4" label="§19.1.4" />.
 
 This symmetry-breaking tunneling event projects directly into physical spacetime architecture by generating the very first quantum of area. The closed 3-cycles establish the microscopic coordinates of physical space, while the initiation of the rewrite operator defines the flow of proper temporal ticks. Proper time and spatial dimensions are not pre-existing backdrops, but the emergent results of this spontaneous loop nucleation process.
 
@@ -860,7 +860,7 @@ We have secured this structural phase transition and ignited the cosmic clock, b
 
 ---
 
-## 18.2 Scaling Relation {#18.2}
+## 19.2 Scaling Relation {#19.2}
 
 Deriving primordial ignition from graph-theoretic vacuum updates explains how cosmic expansion activates, but linking microscopic graph evolution to cosmological observables requires a quantitative scaling relation. In standard Friedmann-Lemaître-Robertson-Walker (FLRW) cosmology, the cosmic scale factor $a(t)$ is introduced as a continuous geometric metric component governed by the Friedmann equations. In Quantum Braid Dynamics, the scale factor cannot be postulated as a continuous metric parameter; it must emerge directly from the combinatorial growth of the causal graph. The primary challenge is to prove how discrete node count and 3-cycle volume density generate the macroscopic FLRW expansion parameter.
 
@@ -870,7 +870,7 @@ We resolve this mapping problem by establishing the Volume-Complexity Scaling Re
 
 ---
 
-### 18.2.1 Postulate: Volume-Complexity Link {#18.2.1}
+### 19.2.1 Postulate: Volume-Complexity Link {#19.2.1}
 
 :::warning[**Identification of Emergent Cosmic Scale Factor as Cube Root of Three-Cycle Count via Foundational Scaling Relation**]
 :::
@@ -899,19 +899,19 @@ This bridges the microscopic and macroscopic sectors: the cosmological "scale fa
 
 ---
 
-### 18.2.2 Theorem: Discrete Friedmann Scaling {#18.2.2}
+### 19.2.2 Theorem: Discrete Friedmann Scaling {#19.2.2}
 
 :::info[**Proportionality of the Emergent Hubble Rate to the Relative Cycle Growth Flux via Discrete Friedmann Scaling**]
 :::
 
-Let $a(t)$ denote the cosmic scale factor satisfying **Volume-Complexity Link** <Ref id="18.2.1" label="§18.2.1" />. Then the Hubble expansion parameter $H(t) \equiv \dot{a}(t)/a(t)$ is directly proportional to the relative intensive cycle creation current. In particular, this relation induces a direct mapping between the macroscopic cosmic expansion rate and the intensive thermodynamic creation flux of the pre-geometric vacuum.
+Let $a(t)$ denote the cosmic scale factor satisfying **Volume-Complexity Link** <Ref id="19.2.1" label="§19.2.1" />. Then the Hubble expansion parameter $H(t) \equiv \dot{a}(t)/a(t)$ is directly proportional to the relative intensive cycle creation current. In particular, this relation induces a direct mapping between the macroscopic cosmic expansion rate and the intensive thermodynamic creation flux of the pre-geometric vacuum.
 
-### 18.2.2.1 Commentary: Argument Outline {#18.2.2.1}
+### 19.2.2.1 Commentary: Argument Outline {#19.2.2.1}
 
 :::tip[**Structure of the Discrete Friedmann Scaling Argument via Metric Reconstruction, Geodesic Integration, and Scaling Synthesis**]
 :::
 
-The proof proceeds by construction, establishing the **Discrete Friedmann Scaling** <Ref id="18.2.2" label="§18.2.2" /> through the integration of two pre-geometric metric lemmas:
+The proof proceeds by construction, establishing the **Discrete Friedmann Scaling** <Ref id="19.2.2" label="§19.2.2" /> through the integration of two pre-geometric metric lemmas:
 
 ```text
 • 18.2.2 Theorem Discrete Friedmann Scaling  [by construction]
@@ -933,14 +933,14 @@ The proof proceeds by construction, establishing the **Discrete Friedmann Scalin
 
 ---
 
-### 18.2.3 Lemma: Metric Space Reconstruction {#18.2.3}
+### 19.2.3 Lemma: Metric Space Reconstruction {#19.2.3}
 
 :::info[**Density-Dependent Reconstruction of the Spatial Metric via Metric Space Reconstruction**]
 :::
 
 Let $G_t$ be a graph representing the spatial slice at time $t$. Then the pre-geometric distance $d(u,v)$ between any two vertices $u, v \in V$ is defined by the product of the minimum topological path length and the inverse cube root of the local intensive cycle density.
 
-### 18.2.3.1 Proof: Metric Space Reconstruction {#18.2.3.1}
+### 19.2.3.1 Proof: Metric Space Reconstruction {#19.2.3.1}
 
 :::tip[**Formal Derivation of Metric Space Reconstruction via Path Length Normalization**]
 :::
@@ -951,8 +951,8 @@ Let $G_t$ be a graph representing the spatial slice at time $t$. Let $V$ denote 
 
 **II. The Logic Chain**
 
-1.  **Volume-Complexity Link** <Ref id="18.2.1" label="§18.2.1" />: The spatial volume occupied by $N_3(t)$ cycles is $\text{Vol}(t) = \gamma N_3(t) \ell_0^3$.
-2.  **Vertex Density Scale**  **Volume-Complexity Link** <Ref id="18.2.1" label="§18.2.1" />: The physical volume per vertex scale is inversely proportional to the intensive cycle density $\rho(t)$.
+1.  **Volume-Complexity Link** <Ref id="19.2.1" label="§19.2.1" />: The spatial volume occupied by $N_3(t)$ cycles is $\text{Vol}(t) = \gamma N_3(t) \ell_0^3$.
+2.  **Vertex Density Scale**  **Volume-Complexity Link** <Ref id="19.2.1" label="§19.2.1" />: The physical volume per vertex scale is inversely proportional to the intensive cycle density $\rho(t)$.
 
 **III. Assembly**
 
@@ -986,7 +986,7 @@ We conclude that the pre-geometric distance between vertices is successfully rec
 
 Q.E.D.
 
-### 18.2.3.2 Commentary: Metric Grid Normalization {#18.2.3.2}
+### 19.2.3.2 Commentary: Metric Grid Normalization {#19.2.3.2}
 
 :::info[**Density Normalization and Metric Coherence in Pre-Geometric Space**]
 :::
@@ -999,7 +999,7 @@ This normalized metric framework provides a foundation for emergent general rela
 
 ---
 
-### 18.2.4 Lemma: Hypersurface Geodesic Integration {#18.2.4}
+### 19.2.4 Lemma: Hypersurface Geodesic Integration {#19.2.4}
 
 :::info[**Scale Evolution via Hypersurface Geodesic Separations**]
 :::
@@ -1008,7 +1008,7 @@ Let $L(t)$ be the geodesic separation between two distant, non-interacting defec
 
 ---Then $L(t)$ scales with the total number of cycles as $L(t) = L_0 \cdot \left[ \frac{N_3(t)}{N_3(t_0)} \right]^{1/3}$.
 
-### 18.2.4.1 Proof: Hypersurface Geodesic Integration {#18.2.4.1}
+### 19.2.4.1 Proof: Hypersurface Geodesic Integration {#19.2.4.1}
 
 :::tip[**Formal Proof of Hypersurface Geodesic Integration via Causal Interval Summation**]
 :::
@@ -1019,8 +1019,8 @@ Let the spatial leaf be represented by a Riemannian 3-manifold with metric $g_{i
 
 **II. The Logic Chain**
 
-1.  **Metric Space Reconstruction** <Ref id="18.2.3" label="§18.2.3" />: The physical length of each topological edge scales inversely with the intensive cycle density $\rho(t)^{-1/3}$.
-2.  **Volume-Complexity Link** <Ref id="18.2.1" label="§18.2.1" />: The total volume of the spatial hypersurface scales linearly with the total number of 3-cycles $N_3(t)$.
+1.  **Metric Space Reconstruction** <Ref id="19.2.3" label="§19.2.3" />: The physical length of each topological edge scales inversely with the intensive cycle density $\rho(t)^{-1/3}$.
+2.  **Volume-Complexity Link** <Ref id="19.2.1" label="§19.2.1" />: The total volume of the spatial hypersurface scales linearly with the total number of 3-cycles $N_3(t)$.
 
 **III. Assembly**
 
@@ -1048,7 +1048,7 @@ We conclude that the physical geodesic separation scales as the cube root of the
 
 Q.E.D.
 
-### 18.2.4.2 Commentary: Fractal Length Dimension {#18.2.4.2}
+### 19.2.4.2 Commentary: Fractal Length Dimension {#19.2.4.2}
 
 :::info[**Hypersurface Geodesic Integration and Macroscopic Scale Evolution**]
 :::
@@ -1061,20 +1061,20 @@ The cube-root dependence of linear geodesic length on total 3-cycle population v
 
 ---
 
-### 18.2.5 Proof: Discrete Friedmann Scaling {#18.2.5}
+### 19.2.5 Proof: Discrete Friedmann Scaling {#19.2.5}
 
 :::tip[**Formal Proof of Discrete Friedmann Scaling via Scale Factor Differentiation**]
 :::
 
- This synthesis proof utilizes the structural results established in supporting **Metric Space Reconstruction** <Ref id="18.2.3" label="§18.2.3" />.
+ This synthesis proof utilizes the structural results established in supporting **Metric Space Reconstruction** <Ref id="19.2.3" label="§19.2.3" />.
 **I. Setup and Assumptions**
 
 Let $a(t)$ be the emergent cosmic scale factor defined by $a(t) = C \cdot N_3(t)^{1/3}$, where $C \equiv \left(\frac{\gamma \ell_0^3}{V_0}\right)^{1/3}$ is a constant. we invoke the time evolution is differentiable with respect to proper time $t$. Let $J_{\text{net}}(t) = \dot{N}_3(t)$ denote the net creation current of 3-cycles.
 
 **II. The Logic Chain**
 
-1.  **Volume-Complexity Link** <Ref id="18.2.1" label="§18.2.1" />: The emergent scale factor satisfies $a(t) = C \cdot N_3(t)^{1/3}$.
-2.  **Hypersurface Geodesic Integration** <Ref id="18.2.4" label="§18.2.4" />: The geodesic separation matches the FRW scale factor scaling.
+1.  **Volume-Complexity Link** <Ref id="19.2.1" label="§19.2.1" />: The emergent scale factor satisfies $a(t) = C \cdot N_3(t)^{1/3}$.
+2.  **Hypersurface Geodesic Integration** <Ref id="19.2.4" label="§19.2.4" />: The geodesic separation matches the FRW scale factor scaling.
 
 **III. Assembly**
 
@@ -1128,19 +1128,19 @@ Q.E.D.
 
 ---
 
-### 18.2.6 Calculation: Scale Factor Expansion {#18.2.6}
+### 19.2.6 Calculation: Scale Factor Expansion {#19.2.6}
 
 :::note[**Numerical Calculation of the Emergent Scale Factor and Hubble Parameter from Cycle Currents**]
 :::
 
-Verification of the scale factor expansion established by **Discrete Friedmann Scaling** <Ref id="18.2.5" label="§18.2.5" /> and **Scaling Relation** <Ref id="18.2" label="§18.2" /> is based on the following protocols:
+Verification of the scale factor expansion established by **Discrete Friedmann Scaling** <Ref id="19.2.5" label="§19.2.5" /> and **Scaling Relation** <Ref id="19.2" label="§19.2" /> is based on the following protocols:
 
 1.  **Complexity Estimation:** The algorithm computes the local graph density and volume to serve as proxies for the spatial scale factor.
 2.  **Friedmann Integration:** The protocol integrates the discrete Friedmann equations using the measured complexity values.
 3.  **Expansion Rate Audit:** The metric evaluates the expansion rate against the analytical Friedmann scaling profile.
 
 ```python
-# §18.2.6  -  Discrete Friedmann Scaling
+# §19.2.6  -  Discrete Friedmann Scaling
 
 import numpy as np
 import pandas as pd
@@ -1236,7 +1236,7 @@ def generate_expanding_3d_lattice_with_cycles():
 
 def run_friedmann():
     print("-" * 72)
-    print("§18.2.6 Discrete Friedmann Scaling")
+    print("§19.2.6 Discrete Friedmann Scaling")
     print("Verifying 3D Metric Reconstruction and Volume-Complexity Link")
     print("-" * 72)
     
@@ -1259,7 +1259,7 @@ if __name__ == "__main__":
 
 ```text
 ------------------------------------------------------------------------
-§18.2.6 Discrete Friedmann Scaling
+§19.2.6 Discrete Friedmann Scaling
 Verifying 3D Metric Reconstruction and Volume-Complexity Link
 ------------------------------------------------------------------------
 | Grid Dim   |   Vertices N |   3-Cycles N3 |   Density rho |   Topological d |   Reconstructed L |   Scale Factor a |   Ratio L/a |
@@ -1285,7 +1285,7 @@ The calculation verifies that the ratio of the reconstructed geodesic distance $
 
 ---
 
-### 18.2.7 Diagram: Volume-Complexity Projection {#18.2.7}
+### 19.2.7 Diagram: Volume-Complexity Projection {#19.2.7}
 
 :::note[**Visual Representation of the Projection of Graph Complexity to Manifold Geometry as Volume-Complexity Projection**]
 :::
@@ -1305,12 +1305,12 @@ MICROSCOPIC GRAPH SECTOR         MACROSCOPIC GEOMETRY SECTOR
 
 ---
 
-### 18.2.Z Implications and Synthesis {#18.2.Z}
+### 19.2.Z Implications and Synthesis {#19.2.Z}
 
 :::note[**Volume-Complexity Scaling**]
 :::
 
-The Discrete Friedmann Scaling relation $a(t) \propto N_3(t)^{1/3}$ establishes the rigorous mathematical map between graph-theoretic complexity and macroscopic coordinate space. This scaling excludes arbitrary volume parameters, demonstrating that physical volume is an emergent consequence of the intensive cycle count. By securing this volume-complexity linkage, spatial expansion is mapped directly to combinatorial growth. This is grounded in the **Discrete Friedmann Scaling** <Ref id="18.2.2" label="§18.2.2" />. The structural consequences are further developed in the **Metric Space Reconstruction** <Ref id="18.2.3" label="§18.2.3" /> and **Hypersurface Geodesic Integration** <Ref id="18.2.4" label="§18.2.4" />.
+The Discrete Friedmann Scaling relation $a(t) \propto N_3(t)^{1/3}$ establishes the rigorous mathematical map between graph-theoretic complexity and macroscopic coordinate space. This scaling excludes arbitrary volume parameters, demonstrating that physical volume is an emergent consequence of the intensive cycle count. By securing this volume-complexity linkage, spatial expansion is mapped directly to combinatorial growth. This is grounded in the **Discrete Friedmann Scaling** <Ref id="19.2.2" label="§19.2.2" />. The structural consequences are further developed in the **Metric Space Reconstruction** <Ref id="19.2.3" label="§19.2.3" /> and **Hypersurface Geodesic Integration** <Ref id="19.2.4" label="§19.2.4" />.
 
 This volume-complexity link projects into physical spacetime by ensuring that the reconstructed geodesic separation $L(t)$ scales in perfect lockstep with the macroscopic scale factor $a(t)$. The convergence of the $L/a$ ratio in the large-volume limit validates that the coarse-grained metric space behaves continuously and predictably. As a result, physical distance remains stable and coordinate-invariant, satisfying the foundational requirements of general relativity.
 
@@ -1318,7 +1318,7 @@ We have established the scaling relations governing the spatial slice, but what 
 
 ---
 
-## 18.3 Autocatalytic Growth {#18.3}
+## 19.3 Autocatalytic Growth {#19.3}
 
 Establishing the Volume-Complexity scaling relation connects graph rewrite counts to macroscopic FLRW scale factors, but driving cosmic inflation requires a self-sustaining physical mechanism for rapid volume growth. In standard Guth-Linde inflationary theory, exponential de Sitter expansion is driven by the slow-roll dynamics of a hypothetical scalar inflaton field $\phi$ trapped in a false vacuum state. In Quantum Braid Dynamics, inflation cannot be driven by artificial scalar potential functions; it must emerge from the intrinsic kinetics of graph rewrites. The primary challenge is to demonstrate how local graph updates generate non-linear autocatalytic growth of geometric quanta.
 
@@ -1328,19 +1328,19 @@ We resolve this cosmological mechanism problem by proving the Autocatalytic Grow
 
 ---
 
-### 18.3.1 Theorem: Emergence of de Sitter Expansion {#18.3.1}
+### 19.3.1 Theorem: Emergence of de Sitter Expansion {#19.3.1}
 
 :::info[**Emergence of de Sitter Inflation via Negligible Frictional Backpressure**]
 :::
 
 Let $\rho(t)$ denote the intensive cycle density of the expanding graph under the frictionless early-growth limit ($\rho(t) \ll \rho^*$). Then the cycle population grows exponentially as $N_3(t) = N_3(0) e^{rt}$, inducing an emergent de Sitter spacetime leaf with a constant Hubble expansion parameter satisfying $H \approx r/3$.
 
-### 18.3.1.1 Commentary: Argument Outline {#18.3.1.1}
+### 19.3.1.1 Commentary: Argument Outline {#19.3.1.1}
 
 :::tip[**Structure of the de Sitter Expansion Argument via Growth Simplification, Bipartite Expansion, and Scaling Synthesis**]
 :::
 
-The proof proceeds by construction, establishing the **Emergence of de Sitter Expansion** <Ref id="18.3.1" label="§18.3.1" /> through the integration of six dynamical lemmas:
+The proof proceeds by construction, establishing the **Emergence of de Sitter Expansion** <Ref id="19.3.1" label="§19.3.1" /> through the integration of six dynamical lemmas:
 
 ```text
 • 18.3.1 Theorem Emergence of de Sitter Expansion  [by construction]
@@ -1389,14 +1389,14 @@ The proof proceeds by construction, establishing the **Emergence of de Sitter Ex
 
 ---
 
-### 18.3.2 Lemma: Frictionless Growth Simplification {#18.3.2}
+### 19.3.2 Lemma: Frictionless Growth Simplification {#19.3.2}
 
 :::info[**Frictionless Simplification of the Cycle Density Master Equation via Frictionless Growth Simplification**]
 :::
 
 Let $\rho \ll \rho^*$ be the intensive cycle density immediately following ignition. In the idealized frictionless and zero-catalytic limit ($\mu \to 0, \lambda_{\text{cat}} \to 0$), the steric friction term satisfies $\exp(-6\mu\rho) \approx 1$ and the quadratic catalytic deletion term is negligible compared to bare dilution, yielding the simplified rate equation $\dot{\rho} \approx 9\rho^2 - \frac{1}{2}\rho$ with lower growth threshold $\rho_0 > 1/18 \approx 0.0556$, subordinate to the full unpumped critical nucleation barrier $\rho_c = \frac{1}{24 - 6e} \approx 0.130$ when catalytic stress is active.
 
-### 18.3.2.1 Proof: Frictionless Growth Simplification {#18.3.2.1}
+### 19.3.2.1 Proof: Frictionless Growth Simplification {#19.3.2.1}
 
 :::tip[**Formal Derivation of Frictionless Growth Simplification via Taylor Expansion and Analytical Integration**]
 :::
@@ -1407,8 +1407,8 @@ Let the full intensive Master Equation be represented as $\dot{\rho} = (\Lambda 
 
 **II. The Logic Chain**
 
-1.  **Friction Expansion** <Ref id="18.1.2" label="§18.1.2" />: Taylor expansion of the exponential friction yields $e^{-6\mu\rho} = 1 - 6\mu\rho + \mathcal{O}(\rho^2) \approx 1$.
-2.  **Deletion Suppression** <Ref id="18.1.2" label="§18.1.2" />: In the idealized uncrowded limit ($\lambda_{\text{cat}} \to 0$), the quadratic deletion term $3\lambda_{\text{cat}}\rho^2$ is suppressed relative to the linear bare dilution term $\frac{1}{2}\rho$. Under the full microscopic theory with $\lambda_0 = e - 1$, the net quadratic drift $(9 - 3\lambda_0)\rho^2$ fixes the exact critical unpumped nucleation barrier to $\rho_c = \frac{1}{2(9 - 3\lambda_0)} = \frac{1}{24 - 6e} \approx 0.130$ (**Ignition Probability** <Ref id="3.4.5" label="§3.4.5" />).
+1.  **Friction Expansion**: Taylor expansion of the exponential friction (**Friction Coefficient** <Ref id="4.4.7" label="§4.4.7" />) yields $e^{-6\mu\rho} = 1 - 6\mu\rho + \mathcal{O}(\rho^2) \approx 1$.
+2.  **Deletion Suppression**: In the idealized uncrowded limit ($\lambda_{\text{cat}} \to 0$), the quadratic deletion term (**Thermodynamic Fluxes** <Ref id="5.2.1" label="§5.2.1" />) $3\lambda_{\text{cat}}\rho^2$ is suppressed relative to the linear bare dilution term $\frac{1}{2}\rho$. Under the full microscopic theory with $\lambda_0 = e - 1$, the net quadratic drift $(9 - 3\lambda_0)\rho^2$ fixes the exact critical unpumped nucleation barrier to $\rho_c = \frac{1}{2(9 - 3\lambda_0)} = \frac{1}{24 - 6e} \approx 0.130$ (**Ignition Probability** <Ref id="3.4.5" label="§3.4.5" />).
 
 **III. Assembly**
 
@@ -1481,7 +1481,7 @@ We conclude that the early-phase cycle density in the frictionless limit is gove
 
 Q.E.D.
 
-### 18.3.2.2 Commentary: Frictionless Growth Velocity {#18.3.2.2}
+### 19.3.2.2 Commentary: Frictionless Growth Velocity {#19.3.2.2}
 
 :::info[**Early-Phase Growth Kinetics and Steric Simplification**]
 :::
@@ -1494,14 +1494,14 @@ This kinetic phase demonstrates how macroscopic inflation initiates from localiz
 
 ---
 
-### 18.3.3 Lemma: Self-Similar Bipartite Expansion {#18.3.3}
+### 19.3.3 Lemma: Self-Similar Bipartite Expansion {#19.3.3}
 
 :::info[**Self-Similar Vertex Growth via the Expanding Tree Substrate**]
 :::
 
 Let $N(t)$ be the total vertex count of the expanding graph substrate. Then the vertex growth rate matches the cycle creation rate, which maintains the intensive cycle density $\rho(t) \approx \rho_0$ at a constant value and stabilizes the per-capita growth rate to a constant $r$.
 
-### 18.3.3.1 Proof: Self-Similar Bipartite Expansion {#18.3.3.1}
+### 19.3.3.1 Proof: Self-Similar Bipartite Expansion {#19.3.3.1}
 
 :::tip[**Formal Proof of Self-Similar Bipartite Expansion via Graph Homological Scaling and Boundary-Bulk Catalytic Balance**]
 :::
@@ -1512,8 +1512,8 @@ Let $N(t)$ be the total number of vertices in the graph substrate at proper time
 
 **II. The Logic Chain**
 
-1.  **Frictionless Growth Simplification** <Ref id="18.3.2" label="§18.3.2" />: The intensive density growth rate is given by $\dot{\rho} \approx 9\rho^2 - \frac{1}{2}\rho$.
-2.  **Volume-Complexity Link** <Ref id="18.2.1" label="§18.2.1" />: The scale factor satisfies $a(t) \propto N_3(t)^{1/3}$.
+1.  **Frictionless Growth Simplification** <Ref id="19.3.2" label="§19.3.2" />: The intensive density growth rate is given by $\dot{\rho} \approx 9\rho^2 - \frac{1}{2}\rho$.
+2.  **Volume-Complexity Link** <Ref id="19.2.1" label="§19.2.1" />: The scale factor satisfies $a(t) \propto N_3(t)^{1/3}$.
 
 **III. Assembly**
 
@@ -1569,7 +1569,7 @@ We conclude that self-similar bipartite expansion stabilizes the intensive cycle
 
 Q.E.D.
 
-### 18.3.3.2 Commentary: Substrate Growth Balance {#18.3.3.2}
+### 19.3.3.2 Commentary: Substrate Growth Balance {#19.3.3.2}
 
 :::info[**Intensive Cycle Density Stabilization in Expanding Substrates**]
 :::
@@ -1582,7 +1582,7 @@ Self-similar bipartite expansion provides the topological foundation for classic
 
 ---
 
-### 18.3.4 Lemma: Ahlfors Regularity Bounds {#18.3.4}
+### 19.3.4 Lemma: Ahlfors Regularity Bounds {#19.3.4}
 
 :::info[**Enforcement via Ahlfors Four-Regularity at the Stable Attractor**]
 :::
@@ -1593,7 +1593,7 @@ $$
 c_1 R^4 \le |B(v, R)| \le c_2 R^4
 $$
 
-### 18.3.4.1 Proof: Ahlfors Regularity Bounds {#18.3.4.1}
+### 19.3.4.1 Proof: Ahlfors Regularity Bounds {#19.3.4.1}
 
 :::tip[**Formal Proof of Ahlfors Regularity Bounds via Scale-Invariant Volume Flow and Steric Backpressure**]
 :::
@@ -1604,8 +1604,8 @@ Let $v \in V$ be a vertex in the emergent graph at the stable attractor density 
 
 **II. The Logic Chain**
 
-1.  **Volume-Complexity Link** <Ref id="18.2.1" label="§18.2.1" />: The spatial volume scales with the cycle population as $\text{Vol}(t) = \gamma N_3(t) \ell_0^3$.
-2.  **Frictionless Growth Simplification** <Ref id="18.3.2" label="§18.3.2" />: Autocatalytic growth is balanced by steric backpressure at the attractor density $\rho^*$.
+1.  **Volume-Complexity Link** <Ref id="19.2.1" label="§19.2.1" />: The spatial volume scales with the cycle population as $\text{Vol}(t) = \gamma N_3(t) \ell_0^3$.
+2.  **Frictionless Growth Simplification** <Ref id="19.3.2" label="§19.3.2" />: Autocatalytic growth is balanced by steric backpressure at the attractor density $\rho^*$.
 
 **III. Assembly**
 
@@ -1657,7 +1657,7 @@ We conclude that the emergent graph satisfies Ahlfors 4-regularity at the stable
 
 Q.E.D.
 
-### 18.3.4.2 Commentary: Boundary Area Stabilization {#18.3.4.2}
+### 19.3.4.2 Commentary: Boundary Area Stabilization {#19.3.4.2}
 
 :::info[**Polynomial Volume Scaling and Ahlfors Four-Regularity**]
 :::
@@ -1670,7 +1670,7 @@ Establishing polynomial volume bounds confirms that discrete graph growth produc
 
 ---
 
-### 18.3.5 Lemma: Spectral Dimension Convergence {#18.3.5}
+### 19.3.5 Lemma: Spectral Dimension Convergence {#19.3.5}
 
 :::info[**Convergence of the Spectral Dimension of Random Walks on the Emergent Graph via Spectral Dimension Convergence**]
 :::
@@ -1679,7 +1679,7 @@ Let $P(t)$ be the return probability of a random walk after $t$ steps on the gra
 
 ---Then the spectral dimension $d_S$ converges to the limit $\lim_{t \to \infty} d_S(t) = \lim_{t \to \infty} -2 \frac{\ln P(t)}{\ln t} = 4$.
 
-### 18.3.5.1 Proof: Spectral Dimension Convergence {#18.3.5.1}
+### 19.3.5.1 Proof: Spectral Dimension Convergence {#19.3.5.1}
 
 :::tip[**Formal Proof of Spectral Dimension Convergence via Laplacian Spectral Density Analysis**]
 :::
@@ -1690,8 +1690,8 @@ Let $G = (V, E)$ be the emergent graph at the stable attractor density $\rho^*$.
 
 **II. The Logic Chain**
 
-1.  **Ahlfors Regularity Bounds** <Ref id="18.3.4" label="§18.3.4" />: The volume of topological balls scales as $|B(v, R)| \sim R^4$.
-2.  **Gromov-Hausdorff Laplacian Convergence** <Ref id="18.3.6" label="§18.3.6" />: The discrete Laplacian converges to the Laplace-Beltrami operator on a smooth Riemannian manifold.
+1.  **Ahlfors Regularity Bounds** <Ref id="19.3.4" label="§19.3.4" />: The volume of topological balls scales as $|B(v, R)| \sim R^4$.
+2.  **Gromov-Hausdorff Laplacian Convergence** <Ref id="19.3.6" label="§19.3.6" />: The discrete Laplacian converges to the Laplace-Beltrami operator on a smooth Riemannian manifold.
 
 **III. Assembly**
 
@@ -1762,7 +1762,7 @@ We conclude that the spectral dimension of the emergent graph converges to exact
 
 Q.E.D.
 
-### 18.3.5.2 Commentary: Infrared Operator Convergence {#18.3.5.2}
+### 19.3.5.2 Commentary: Infrared Operator Convergence {#19.3.5.2}
 
 :::info[**Spectral Dimension Convergence and Random Walk Kinetics**]
 :::
@@ -1775,7 +1775,7 @@ Demonstrating infrared operator convergence provides a foundation for quantum fi
 
 ---
 
-### 18.3.6 Lemma: Gromov-Hausdorff Laplacian Convergence {#18.3.6}
+### 19.3.6 Lemma: Gromov-Hausdorff Laplacian Convergence {#19.3.6}
 
 :::info[**Convergence via Discrete Graph Laplacian to Smooth Laplace-Beltrami Operator**]
 :::
@@ -1788,7 +1788,7 @@ $$
 
 where $\phi_n: M \to V(G_n)$ are the Gromov-Hausdorff $\varepsilon_n$-approximations.
 
-### 18.3.6.1 Proof: Gromov-Hausdorff Laplacian Convergence {#18.3.6.1}
+### 19.3.6.1 Proof: Gromov-Hausdorff Laplacian Convergence {#19.3.6.1}
 
 :::tip[**Formal Proof of Gromov-Hausdorff Laplacian Convergence via Dirichlet Form and Mosco Convergence**]
 :::
@@ -1799,8 +1799,8 @@ Let $\{G_n = (V_n, E_n)\}$ be a sequence of finite graphs satisfying the Ahlfors
 
 **II. The Logic Chain**
 
-1.  **Ahlfors Regularity Bounds** <Ref id="18.3.4" label="§18.3.4" />: The volume of topological balls scales as $|B(v, R)| \sim R^4$, establishing metric measure convergence.
-2.  **Spectral Dimension Convergence** <Ref id="18.3.5" label="§18.3.5" />: The spectral dimension is 4, matching the Laplace eigenvalues scaling.
+1.  **Ahlfors Regularity Bounds** <Ref id="19.3.4" label="§19.3.4" />: The volume of topological balls scales as $|B(v, R)| \sim R^4$, establishing metric measure convergence.
+2.  **Spectral Dimension Convergence** <Ref id="19.3.5" label="§19.3.5" />: The spectral dimension is 4, matching the Laplace eigenvalues scaling.
 
 **III. Assembly**
 
@@ -1847,7 +1847,7 @@ We conclude that the discrete graph Laplacian converges rigorously to the smooth
 
 Q.E.D.
 
-### 18.3.6.2 Commentary: Variational Energy Stability {#18.3.6.2}
+### 19.3.6.2 Commentary: Variational Energy Stability {#19.3.6.2}
 
 :::info[**Gromov-Hausdorff Operator Convergence and Variational Stability**]
 :::
@@ -1860,27 +1860,27 @@ Variational energy convergence bridges discrete graph dynamics and continuous fi
 
 ---
 
-### 18.3.7 Lemma: Dimensional Emergence {#18.3.7}
+### 19.3.7 Lemma: Dimensional Emergence {#19.3.7}
 
 :::info[**Crystallization of the Local Hausdorff via Spectral Dimensions to Four Dimensions at the Attractor**]
 :::
 
 Let $\rho(t)$ be the intensive cycle density flowing under the universal evolution operator $\mathcal{U}$, such that the local Hausdorff and spectral dimensions are well-defined.
 
-### 18.3.7.1 Proof: Dimensional Emergence {#18.3.7.1}
+### 19.3.7.1 Proof: Dimensional Emergence {#19.3.7.1}
 
 :::tip[**Formal Proof of Dimensional Emergence via Gromov-Hausdorff Metric Limit Evaluation**]
 :::
 
- This synthesis proof utilizes the structural results established in supporting **Gromov-Hausdorff Laplacian Convergence** <Ref id="18.3.6" label="§18.3.6" />.
+ This synthesis proof utilizes the structural results established in supporting **Gromov-Hausdorff Laplacian Convergence** <Ref id="19.3.6" label="§19.3.6" />.
 **I. Setup and Assumptions**
 
 Let $\{G_N\}$ be a sequence of finite graphs with bounded degree and intensive cycle density converging to the stable attractor density $\lim_{N\to\infty} \rho = \rho^* \approx 0.037061$.
 
 **II. The Logic Chain**
 
-1.  **Ahlfors Regularity Bounds** <Ref id="18.3.4" label="§18.3.4" />: The volume of topological balls satisfies $c_1 R^4 \le |B(v, R)| \le c_2 R^4$.
-2.  **Spectral Dimension Convergence** <Ref id="18.3.5" label="§18.3.5" />: The spectral dimension converges to exactly 4 in the infrared limit.
+1.  **Ahlfors Regularity Bounds** <Ref id="19.3.4" label="§19.3.4" />: The volume of topological balls satisfies $c_1 R^4 \le |B(v, R)| \le c_2 R^4$.
+2.  **Spectral Dimension Convergence** <Ref id="19.3.5" label="§19.3.5" />: The spectral dimension converges to exactly 4 in the infrared limit.
 
 **III. Assembly**
 
@@ -1904,7 +1904,7 @@ We conclude that the pre-geometric graphs transition to a smooth 4-dimensional R
 
 Q.E.D.
 
-### 18.3.7.2 Commentary: Dimensional Crystallization Limits {#18.3.7.2}
+### 19.3.7.2 Commentary: Dimensional Crystallization Limits {#19.3.7.2}
 
 :::info[**Dimensional Emergence and Graph-to-Manifold Transitions**]
 :::
@@ -1917,7 +1917,7 @@ This crystallization mechanism explains how continuous spacetime emerges from di
 
 ---
 
-### 18.3.8 Lemma: Relativistic Degrees of Freedom Counting {#18.3.8}
+### 19.3.8 Lemma: Relativistic Degrees of Freedom Counting {#19.3.8}
 
 :::info[**Topological Quantization of Relativistic Thermal Degrees of Freedom via Braid Mode Counting**]
 :::
@@ -1933,18 +1933,18 @@ g_*(T) = \begin{cases}
 \end{cases}
 $$
 
-### 18.3.8.1 Proof: Relativistic Degrees of Freedom Counting {#18.3.8.1}
+### 19.3.8.1 Proof: Relativistic Degrees of Freedom Counting {#19.3.8.1}
 
 :::tip[**Derivation of Thermal Mode Counting from Un-Frozen Braid Node Phase Space**]
 :::
 
 **I. High-Energy Mode Spectrum ($T > 100\text{ GeV}$)**
 
-Under high-temperature topological graph update kinetics, all 3-ribbon braid excitations are fully un-frozen under **Dimensional Emergence** <Ref id="18.3.7" label="§18.3.7" />. Summing the internal helicity states of emergent Standard Model fields yields $g_b = 28$ bosonic modes ($\gamma [2]$, gluons $[16]$, $W^\pm, Z^0 [9]$, Higgs $[1]$) and $g_f = 90$ fermionic modes (quarks $[72]$, charged leptons $[12]$, neutrinos $[6]$). Applying Fermi-Dirac thermal weight factor $7/8$ yields $g_*(GUT) = 28 + \frac{7}{8}(90) = 106.75$.
+Under high-temperature topological graph update kinetics, all 3-ribbon braid excitations are fully un-frozen under **Dimensional Emergence** <Ref id="19.3.7" label="§19.3.7" />. Summing the internal helicity states of emergent Standard Model fields yields $g_b = 28$ bosonic modes ($\gamma [2]$, gluons $[16]$, $W^\pm, Z^0 [9]$, Higgs $[1]$) and $g_f = 90$ fermionic modes (quarks $[72]$, charged leptons $[12]$, neutrinos $[6]$). Applying Fermi-Dirac thermal weight factor $7/8$ yields $g_*(GUT) = 28 + \frac{7}{8}(90) = 106.75$.
 
 **II. Weak Decoupling Mode Spectrum ($T \sim 1\text{ MeV}$)**
 
-As the cosmic temperature drops below electron-positron mass scale thresholds ($T \sim 1\text{ MeV}$), heavy electroweak bosons, Higgs modes, and quarks freeze out into bound hadron structures under **Relativistic Degrees of Freedom Counting** <Ref id="18.3.8" label="§18.3.8" />. The active relativistic species consist of photons ($g_b = 2$), $e^+ e^-$ pairs ($g_f = 4$), and 3 active neutrino-antineutrino pairs ($g_f = 6$). The effective degrees of freedom collapse to $g_*(BBN) = 2 + \frac{7}{8}(10) = 10.75$.
+As the cosmic temperature drops below electron-positron mass scale thresholds ($T \sim 1\text{ MeV}$), heavy electroweak bosons, Higgs modes, and quarks freeze out into bound hadron structures under **Relativistic Degrees of Freedom Counting** <Ref id="19.3.8" label="§19.3.8" />. The active relativistic species consist of photons ($g_b = 2$), $e^+ e^-$ pairs ($g_f = 4$), and 3 active neutrino-antineutrino pairs ($g_f = 6$). The effective degrees of freedom collapse to $g_*(BBN) = 2 + \frac{7}{8}(10) = 10.75$.
 
 **III. Post-Annihilation Mode Spectrum ($T < 0.1\text{ MeV}$)**
 
@@ -1952,15 +1952,19 @@ Subsequent $e^+ e^-$ annihilation transfers thermal entropy exclusively to photo
 
 Q.E.D.
 
-### 18.3.8.2 Calculation: Relativistic Degrees of Freedom Counting {#18.3.8.2}
+### 19.3.8.2 Calculation: Relativistic Degrees of Freedom Counting {#19.3.8.2}
 
 :::note[**Relativistic Degrees of Freedom Integration via Braid Mode Operators**]
 :::
 
-Verification of the relativistic mode counting derived in **Relativistic Degrees of Freedom Counting** <Ref id="18.3.8" label="§18.3.8" /> and the **Relativistic Degrees of Freedom Counting Proof** <Ref id="18.3.8.1" label="§18.3.8.1" /> is performed via the following computational script:
+Verification of the relativistic mode counting established in **Relativistic Degrees of Freedom Counting** <Ref id="19.3.8.1" label="§19.3.8.1" /> and **Relativistic Degrees of Freedom Counting** <Ref id="19.3.8" label="§19.3.8" /> is based on the following protocols:
+
+1.  **Initialization:** The script initializes the relativistic bosonic and fermionic braid mode tables.
+2.  **Execution:** The algorithm sums effective degrees of freedom across each thermal decoupling threshold.
+3.  **Metric:** The procedure compares the accumulated relativistic mode count against the analytic derivation.
 
 ```python
-# §18.3.8.2  -  Relativistic Degrees of Freedom Counting
+# §19.3.8.2  -  Relativistic Degrees of Freedom Counting
 
 import numpy as np
 import pandas as pd
@@ -2019,7 +2023,7 @@ def calculate_degrees_of_freedom():
 
     output_lines = [
         "-" * 72,
-        "§18.3.8.2 Relativistic Degrees of Freedom Counting",
+        "§19.3.8.2 Relativistic Degrees of Freedom Counting",
         "-" * 72,
         f"GUT Scale Relativistic Degrees of Freedom g_* (GUT): {g_star_gut:.2f}",
         f"Weak Freeze-Out Degrees of Freedom g_* (BBN): {g_star_bbn:.2f}",
@@ -2042,7 +2046,7 @@ if __name__ == "__main__":
 **Simulation Results:**
 ```text
 ------------------------------------------------------------------------
-§18.3.8.2 Relativistic Degrees of Freedom Counting
+§19.3.8.2 Relativistic Degrees of Freedom Counting
 ------------------------------------------------------------------------
 GUT Scale Relativistic Degrees of Freedom g_* (GUT): 106.75
 Weak Freeze-Out Degrees of Freedom g_* (BBN): 10.75
@@ -2059,7 +2063,7 @@ status: pass
 ------------------------------------------------------------------------
 ```
 
-### 18.3.8.3 Commentary: Topological Mode Counting Significance {#18.3.8.3}
+### 19.3.8.3 Commentary: Topological Mode Counting Significance {#19.3.8.3}
 
 :::info[**Topological Mode Counting Significance via Graph Representation Theory**]
 :::
@@ -2070,7 +2074,7 @@ Evaluating active relativistic degrees of freedom from node connectivity dynamic
 
 ---
 
-### 18.3.9 Proof: Emergence of de Sitter Expansion {#18.3.9}
+### 19.3.9 Proof: Emergence of de Sitter Expansion {#19.3.9}
 
 :::tip[**Formal Proof of Emergence of de Sitter Expansion via Cycle Growth and Scale Factor Mapping**]
 :::
@@ -2079,15 +2083,15 @@ Evaluating active relativistic degrees of freedom from node connectivity dynamic
 
 Let the total cycle population grow exponentially as $N_3(t) = N_3(0) e^{rt}$. Let the scale factor $a(t)$ satisfy the Volume-Complexity Link $a(t) = C \cdot N_3(t)^{1/3}$. Let the limit space $X$ be the smooth 4-dimensional Riemannian manifold.
 
-This manifold is established under **Dimensional Emergence** <Ref id="18.3.7" label="§18.3.7" /> and **Relativistic Degrees of Freedom Counting** <Ref id="18.3.8" label="§18.3.8" />.
+This manifold is established under **Dimensional Emergence** <Ref id="19.3.7" label="§19.3.7" /> and **Relativistic Degrees of Freedom Counting** <Ref id="19.3.8" label="§19.3.8" />.
 
-**Ahlfors Regularity Bounds** <Ref id="18.3.4" label="§18.3.4" />, **Spectral Dimension Convergence** <Ref id="18.3.5" label="§18.3.5" />.
-And **Gromov-Hausdorff Laplacian Convergence** <Ref id="18.3.6" label="§18.3.6" /> provide the supporting convergence results.
+**Ahlfors Regularity Bounds** <Ref id="19.3.4" label="§19.3.4" />, **Spectral Dimension Convergence** <Ref id="19.3.5" label="§19.3.5" />.
+And **Gromov-Hausdorff Laplacian Convergence** <Ref id="19.3.6" label="§19.3.6" /> provide the supporting convergence results.
 
 **II. The Logic Chain**
 
-1.  **Frictionless Growth Simplification** <Ref id="18.3.2" label="§18.3.2" />: Early-phase cycle density growth follows $\dot{\rho} \approx 9\rho^2 - \frac{1}{2}\rho$.
-2.  **Self-Similar Bipartite Expansion** <Ref id="18.3.3" label="§18.3.3" />: Graph vertex growth matches cycle growth, stabilizing per-capita growth to a constant rate $r$.
+1.  **Frictionless Growth Simplification** <Ref id="19.3.2" label="§19.3.2" />: Early-phase cycle density growth follows $\dot{\rho} \approx 9\rho^2 - \frac{1}{2}\rho$.
+2.  **Self-Similar Bipartite Expansion** <Ref id="19.3.3" label="§19.3.3" />: Graph vertex growth matches cycle growth, stabilizing per-capita growth to a constant rate $r$.
 
 **III. Assembly**
 
@@ -2125,25 +2129,25 @@ Q.E.D.
 
 ---
 
-### 18.3.10 Calculation: de Sitter Scale Factor Growth {#18.3.10}
+### 19.3.10 Calculation: de Sitter Scale Factor Growth {#19.3.10}
 
 :::note[**Numerical Calculation of the Exponential de Sitter Expansion Coefficient by de Sitter Scale Factor Growth**]
 :::
 
-Verification of the de Sitter growth coefficient established by **Emergence of de Sitter Expansion** <Ref id="18.3.8" label="§18.3.8" /> and **Autocatalytic Growth** <Ref id="18.3" label="§18.3" /> is based on the following protocols:
+Verification of the de Sitter growth coefficient established in **Emergence of de Sitter Expansion** <Ref id="19.3.9" label="§19.3.9" /> and **Emergence of de Sitter Expansion** <Ref id="19.3.1" label="§19.3.1" /> is based on the following protocols:
 
 1.  **Stochastic Growth Simulation:** The algorithm simulates the growth of the causal graph under frictionless update rules.
 2.  **Volume Tracking:** The protocol logs the expansion of the vertex and edge counts over logical time steps.
 3.  **Coefficient Verification:** The metric fits the exponential expansion rate to extract the emergent de Sitter growth coefficient.
 
 ```python
-# §18.3.10  -  de Sitter Scale Factor Growth
+# §19.3.10  -  de Sitter Scale Factor Growth
 
 import numpy as np
 import pandas as pd
 
 def run_desitter_evolution(rho_0=0.06, t_max=5.0, dt=0.5):
-    """§18.3.9: integrate early Master Equation with dilution; check constant H and exponential scale growth."""
+    """§19.3.9: integrate early Master Equation with dilution; check constant H and exponential scale growth."""
     t_steps = int(t_max / dt)
     results = []
     
@@ -2194,7 +2198,7 @@ def run_desitter_evolution(rho_0=0.06, t_max=5.0, dt=0.5):
 
 def run_desitter():
     print("-" * 72)
-    print("§18.3.9 de Sitter Scale Factor Growth")
+    print("§19.3.9 de Sitter Scale Factor Growth")
     print("Verifying Early frictionless Autocatalytic Proliferation with Dilution")
     print("-" * 72)
     
@@ -2218,7 +2222,7 @@ if __name__ == "__main__":
 
 ```text
 ------------------------------------------------------------------------
-§18.3.9 de Sitter Scale Factor Growth
+§19.3.9 de Sitter Scale Factor Growth
 Verifying Early frictionless Autocatalytic Proliferation with Dilution
 ------------------------------------------------------------------------
 |   Time t |   Density rho |   Cycle population N3 |   Scale Factor a |   Hubble Rate H |   Cumulative e-folds |
@@ -2248,7 +2252,7 @@ The calculation verifies that for densities above the ignition threshold ($\rho_
 
 ---
 
-### 18.3.11 Diagram: de Sitter Expansion Phase Profile {#18.3.11}
+### 19.3.11 Diagram: de Sitter Expansion Phase Profile {#19.3.11}
 
 :::note[**Visual Representation of the Transition from the Tree Phase to the Inflationary Epoch**]
 :::
@@ -2267,19 +2271,19 @@ PHASE I: NULLITY (Tree)    PHASE II: DE SITTER (Inflation)  PHASE III: ATTRACTOR
 
 ---
 
-### 18.3.12 Calculation: Hausdorff Dimension Flow {#18.3.12}
+### 19.3.12 Calculation: Hausdorff Dimension Flow {#19.3.12}
 
 :::note[**Numerical Calculation of the Hausdorff Dimension from Ball Volumes**]
 :::
 
-Verification of the Hausdorff dimension established by **Dimensional Emergence** <Ref id="18.3.7.1" label="§18.3.7.1" /> and **Autocatalytic Growth** <Ref id="18.3" label="§18.3" /> is based on the following protocols:
+Verification of the Hausdorff dimension established by **Dimensional Emergence** <Ref id="19.3.7.1" label="§19.3.7.1" /> and **Autocatalytic Growth** <Ref id="19.3" label="§19.3" /> is based on the following protocols:
 
 1.  **Distance Profiling:** The algorithm measures topological path lengths and volume growth from a set of reference nodes.
 2.  **Dimension Calculation:** The protocol computes the local Hausdorff dimension by taking the logarithmic derivative of volume growth.
 3.  **Flow Analysis:** The metric evaluates the flow of the dimension across scaling steps to verify convergence to the target dimension.
 
 ```python
-# §18.3.12  -  Hausdorff Dimension Flow
+# §19.3.12  -  Hausdorff Dimension Flow
 
 import numpy as np
 import pandas as pd
@@ -2341,7 +2345,7 @@ def calculate_exact_4d_ball_volumes(max_radius=15):
 
 def run_dimension():
     print("-" * 72)
-    print("§18.3.11 Hausdorff Dimension Flow")
+    print("§19.3.11 Hausdorff Dimension Flow")
     print("Verifying Hausdorff Dimension Convergence to d_H = 4.0")
     print("-" * 72)
     
@@ -2368,7 +2372,7 @@ if __name__ == "__main__":
 
 ```text
 ------------------------------------------------------------------------
-§18.3.11 Hausdorff Dimension Flow
+§19.3.11 Hausdorff Dimension Flow
 Verifying Hausdorff Dimension Convergence to d_H = 4.0
 ------------------------------------------------------------------------
 |   Radius R |   Ball Volume |B(R)| |   Ideal 4-regular (R^4) | Local Dimension d_local   |
@@ -2396,7 +2400,7 @@ The calculation verifies that the asymptotic Hausdorff dimension fits to $d_H \a
 
 ---
 
-### 18.3.13 Diagram: Dimensional Crystallization RG Flow {#18.3.13}
+### 19.3.13 Diagram: Dimensional Crystallization RG Flow {#19.3.13}
 
 :::note[**Visual Representation of the Renormalization Group Flow toward Four Dimensions as Dimensional Crystallization RG Flow**]
 :::
@@ -2412,25 +2416,25 @@ RENORMALIZATION GROUP FLOW: DIMENSION
 
 ---
 
-### 18.3.14 Calculation: Heat Kernel Spectral Walks {#18.3.14}
+### 19.3.14 Calculation: Heat Kernel Spectral Walks {#19.3.14}
 
 :::note[**Numerical Simulation of Random Walks via Recurrence Probabilities to Verify Spectral Dimension d_S = 4.0**]
 :::
 
-Verification of the asymptotic spectral dimension established by **Gromov-Hausdorff Laplacian Convergence** <Ref id="18.3.6.1" label="§18.3.6.1" /> and **Autocatalytic Growth** <Ref id="18.3" label="§18.3" /> is based on the following protocols:
+Verification of the asymptotic spectral dimension established by **Gromov-Hausdorff Laplacian Convergence** <Ref id="19.3.6.1" label="§19.3.6.1" /> and **Autocatalytic Growth** <Ref id="19.3" label="§19.3" /> is based on the following protocols:
 
 1.  **Laplacian Spectrum Generation:** The algorithm generates the eigenvalues of the rescaled discrete Laplacian on periodic structures.
 2.  **Heat Trace Computation:** The protocol calculates the heat kernel trace and recurrence probability over a range of diffusion times.
 3.  **Spectral Dimension Estimation:** The metric extracts the spectral dimension from the slope of the logarithmic recurrence probability plot.
 
 ```python
-# §18.3.14  -  Spectral Dimension Convergence
+# §19.3.14  -  Spectral Dimension Convergence
 
 import numpy as np
 import pandas as pd
 
 def simulate_heat_kernel_spectral_dimension(max_steps=40, n_walks=100000):
-    """§18.3.13: random walks on a 4D grid; estimate spectral dimension d_S from return probability P(t)."""
+    """§19.3.13: random walks on a 4D grid; estimate spectral dimension d_S from return probability P(t)."""
     np.random.seed(42)
     results = []
 
@@ -2500,7 +2504,7 @@ def simulate_heat_kernel_spectral_dimension(max_steps=40, n_walks=100000):
 
 def run_spectral_walk():
     print("-" * 72)
-    print("§18.3.13 Spectral Dimension Convergence")
+    print("§19.3.13 Spectral Dimension Convergence")
     print("Simulating Random Walks on 4D Grid to Verify d_S = 4.0")
     print("-" * 72)
 
@@ -2524,7 +2528,7 @@ if __name__ == "__main__":
 
 ```text
 ------------------------------------------------------------------------
-§18.3.13 Spectral Dimension Convergence
+§19.3.13 Spectral Dimension Convergence
 Simulating Random Walks on 4D Grid to Verify d_S = 4.0
 ------------------------------------------------------------------------
 |   Steps t |   Simulated P(t) |   Theoretical P(t) | Local Dimension d_S   |
@@ -2564,12 +2568,12 @@ The simulation confirms that overall asymptotic spectral dimension converges to 
 
 ---
 
-### 18.3.Z Implications and Synthesis {#18.3.Z}
+### 19.3.Z Implications and Synthesis {#19.3.Z}
 
 :::note[**Dimensional Emergence**]
 :::
 
-The convergence of both the Hausdorff dimension and the spectral dimension to exactly 4 at the stable attractor fixed point $\rho^* \approx 0.037061$ establishes the emergence of a stable 4D spatial manifold. This convergence excludes lower-dimensional collapse or fractional fractal dimensionality in the thermodynamic limit, demonstrating that the universal evolution operator $\mathcal{U}$ drives the graph to a smooth continuous metric space. By securing this dimensional stabilization, macroscopic geometry is proven to crystallize naturally from pre-geometric graph dynamics. This is grounded in the **Frictionless Growth Simplification** <Ref id="18.3.2" label="§18.3.2" />. The structural consequences are further developed in the **Self-Similar Bipartite Expansion** <Ref id="18.3.3" label="§18.3.3" /> and **Ahlfors Regularity Bounds** <Ref id="18.3.4" label="§18.3.4" />.
+The convergence of both the Hausdorff dimension and the spectral dimension to exactly 4 at the stable attractor fixed point $\rho^* \approx 0.037061$ establishes the emergence of a stable 4D spatial manifold. This convergence excludes lower-dimensional collapse or fractional fractal dimensionality in the thermodynamic limit, demonstrating that the universal evolution operator $\mathcal{U}$ drives the graph to a smooth continuous metric space. By securing this dimensional stabilization, macroscopic geometry is proven to crystallize naturally from pre-geometric graph dynamics. This is grounded in the **Frictionless Growth Simplification** <Ref id="19.3.2" label="§19.3.2" />. The structural consequences are further developed in the **Self-Similar Bipartite Expansion** <Ref id="19.3.3" label="§19.3.3" /> and **Ahlfors Regularity Bounds** <Ref id="19.3.4" label="§19.3.4" />.
 
 This dimensional emergence projects into physical spacetime by guaranteeing that the discrete graph Laplacian converges rigorously to the smooth Laplace-Beltrami operator in the Gromov-Hausdorff limit. The verification of the random walk return probabilities scaling as $P(t) \propto t^{-2}$ confirms that physical diffusion and wave propagation behave continuously and isotropically. Consequently, low-energy field theories and wave equations defined on the graph naturally reproduce their smooth Riemannian equivalents.
 
@@ -2577,7 +2581,7 @@ We have established the stable 4D dimensionality of the spatial slice, but what 
 
 ---
 
-## 18.4 Primordial Fluctuations {#18.4}
+## 19.4 Primordial Fluctuations {#19.4}
 
 Deriving autocatalytic de Sitter expansion explains how cosmic volume grows exponentially, but an empirically viable inflation theory must predict the precise amplitude and scale dependence of cosmic microwave background (CMB) anisotropies. In standard inflationary cosmology, quantum zero-point fluctuations of the scalar inflaton field are stretched across the Hubble horizon, freezing into classical curvature perturbations $\mathcal{R}_k$ with a nearly scale-invariant power spectrum $P_{\mathcal{R}}(k)$. In Quantum Braid Dynamics, primordial fluctuations cannot originate from field fluctuations over a smooth metric; they must arise from stochastic noise in discrete graph rewrites. The central challenge is to demonstrate how graph Poisson noise generates a red-tilted scalar spectral index ($n_s \approx 0.965$).
 
@@ -2587,19 +2591,19 @@ We resolve this observational connection by deriving Primordial Power Spectrum G
 
 ---
 
-### 18.4.1 Theorem: Spectral Index Red Tilt {#18.4.1}
+### 19.4.1 Theorem: Spectral Index Red Tilt {#19.4.1}
 
 :::info[**Frictional Suppression of Density Perturbations from the Emergence of the Spectral Red Tilt**]
 :::
 
 Let $P_{\mathcal{R}}(k)$ denote the primordial power spectrum of curvature perturbations at horizon exit ($k = aH$). Then $P_{\mathcal{R}}(k)$ exhibits a red tilt, and the spectral index $n_s$ is strictly less than 1. In particular, the spectral index satisfies $n_s = 1 - 2\varepsilon - 2\eta \approx 0.965$.
 
-### 18.4.1.1 Commentary: Argument Outline {#18.4.1.1}
+### 19.4.1.1 Commentary: Argument Outline {#19.4.1.1}
 
 :::tip[**Structure of the Spectral Index Red Tilt Argument via Slow-Roll Dynamics, Noise Damping, and Scaling Synthesis**]
 :::
 
-The proof proceeds by construction, establishing the **Spectral Index Red Tilt** <Ref id="18.4.1" label="§18.4.1" /> through the integration of two pre-geometric physical lemmas:
+The proof proceeds by construction, establishing the **Spectral Index Red Tilt** <Ref id="19.4.1" label="§19.4.1" /> through the integration of two pre-geometric physical lemmas:
 
 ```text
 • 18.4.1 Theorem Spectral Index Red Tilt  [by construction]
@@ -2627,14 +2631,14 @@ The proof proceeds by construction, establishing the **Spectral Index Red Tilt**
 
 ---
 
-### 18.4.2 Lemma: Master Equation Slow-Roll Dynamics {#18.4.2}
+### 19.4.2 Lemma: Master Equation Slow-Roll Dynamics {#19.4.2}
 
 :::info[**Bounded Slow-Roll Parameters of the Cycle Density Master Equation via Master Equation Slow-Roll Dynamics**]
 :::
 
 Let $\rho(t)$ denote the intensive cycle density of the expanding graph under the Master Equation. Then the growth trajectory satisfies the slow-roll conditions, and the slow-roll parameters $\varepsilon \equiv -\dot{H}/H^2$ and $\eta \equiv -\ddot{\rho}/(H\dot{\rho})$ are positive and much less than 1.
 
-### 18.4.2.1 Proof: Master Equation Slow-Roll Dynamics {#18.4.2.1}
+### 19.4.2.1 Proof: Master Equation Slow-Roll Dynamics {#19.4.2.1}
 
 :::tip[**Formal Derivation of Master Equation Slow-Roll Parameters via Jacobian Matrix Differentiation**]
 :::
@@ -2651,8 +2655,8 @@ with physical constants $\Lambda = 2^{-6} = 0.015625$, $\mu = 1/\sqrt{2\pi} \app
 
 **II. The Logic Chain**
 
-1.  **Volume-Complexity Link** <Ref id="18.2.1" label="§18.2.1" />: The emergent scale factor satisfies $a(t) = C N_3(t)^{1/3}$.
-2.  **Discrete Friedmann Scaling** <Ref id="18.2.2" label="§18.2.2" />: The Hubble expansion rate is governed by $H(t) = \frac{1}{3} \frac{\dot{N}_3(t)}{N_3(t)} > 0$.
+1.  **Volume-Complexity Link** <Ref id="19.2.1" label="§19.2.1" />: The emergent scale factor satisfies $a(t) = C N_3(t)^{1/3}$.
+2.  **Discrete Friedmann Scaling** <Ref id="19.2.2" label="§19.2.2" />: The Hubble expansion rate is governed by $H(t) = \frac{1}{3} \frac{\dot{N}_3(t)}{N_3(t)} > 0$.
 
 **III. Assembly**
 
@@ -2701,7 +2705,7 @@ We conclude that the pre-geometric slow-roll parameters satisfy $\varepsilon \ap
 
 Q.E.D.
 
-### 18.4.2.2 Commentary: Slow-Roll Attractor Dynamics {#18.4.2.2}
+### 19.4.2.2 Commentary: Slow-Roll Attractor Dynamics {#19.4.2.2}
 
 :::info[**Steric Friction as a Self-Tuning Slow-Roll Mechanism**]
 :::
@@ -2714,26 +2718,26 @@ Establishing positive slow-roll bounds connects discrete graph kinetics with obs
 
 ---
 
-### 18.4.3 Lemma: Frictional Noise Damping {#18.4.3}
+### 19.4.3 Lemma: Frictional Noise Damping {#19.4.3}
 
 :::info[**Steric Suppression of Stochastic Rewrite Noise from Cosmological Field Equations**]
 :::
 
 Let $\delta\rho(t)$ denote the stochastic density perturbation generated by update noise. Then the noise amplitude is dampened by the steric hindrance factor $\exp(-6\mu\rho)$, suppressing the perturbation amplitude at higher densities.
 
-### 18.4.3.1 Proof: Frictional Noise Damping {#18.4.3.1}
+### 19.4.3.1 Proof: Frictional Noise Damping {#19.4.3.1}
 
 :::tip[**Formal Proof of Frictional Noise Damping via Stochastic Langevin Analysis**]
 :::
 
 **I. Setup and Assumptions**
 
-Let the cycle density evolve via the stochastic Langevin Master Equation $\dot{\rho} = \alpha_{\mathrm{sr}} F(\rho) + \xi(t)$, where $\xi(t)$ is a zero-mean Gaussian noise process with covariance $\langle \xi(t) \xi(t') \rangle = 2 D_{\text{noise}}(\rho) \delta(t - t')$ (**Master Equation Slow-Roll Dynamics** <Ref id="18.4.2" label="§18.4.2" />).
+Let the cycle density evolve via the stochastic Langevin Master Equation $\dot{\rho} = \alpha_{\mathrm{sr}} F(\rho) + \xi(t)$, where $\xi(t)$ is a zero-mean Gaussian noise process with covariance $\langle \xi(t) \xi(t') \rangle = 2 D_{\text{noise}}(\rho) \delta(t - t')$ (**Master Equation Slow-Roll Dynamics** <Ref id="19.4.2" label="§19.4.2" />).
 
 **II. The Logic Chain**
 
 1.  **Master Equation Drift:** The deterministic tick drift is governed by $F(\rho) = (\Lambda + 9\rho^2)e^{-6\mu\rho} - \frac{1}{2}\rho(1 + 6\lambda\rho)$.
-2.  **Steric Suppression:** The diffusion coefficient $D_{\text{noise}}(\rho)$ scales with the steric-damped creation flux $C(\rho) \equiv (\Lambda + 9\rho^2)e^{-6\mu\rho}$ (**Frictional Noise Damping** <Ref id="18.4.3" label="§18.4.3" />).
+2.  **Steric Suppression:** The diffusion coefficient $D_{\text{noise}}(\rho)$ scales with the steric-damped creation flux $C(\rho) \equiv (\Lambda + 9\rho^2)e^{-6\mu\rho}$ (**Frictional Noise Damping** <Ref id="19.4.3" label="§19.4.3" />).
 
 **III. Assembly**
 
@@ -2763,7 +2767,7 @@ We conclude that steric friction systematically suppresses the stochastic rewrit
 
 Q.E.D.
 
-### 18.4.3.2 Commentary: Frictional Noise Damping {#18.4.3.2}
+### 19.4.3.2 Commentary: Frictional Noise Damping {#19.4.3.2}
 
 :::info[**Steric Damping of Stochastic Rewrite Noise in Cosmic Perturbations**]
 :::
@@ -2776,25 +2780,25 @@ Noise damping explains the physical origin of the scalar spectral index red tilt
 
 ---
 
-### 18.4.4 Lemma: Steric Damping Slow-Roll Bounds {#18.4.4}
+### 19.4.4 Lemma: Steric Damping Slow-Roll Bounds {#19.4.4}
 
 :::info[**Slow-Roll Parameter Bounds via Steric Damping**]
 :::
 
 Let the intensive Master Equation drift function be $F(\rho) = (\Lambda + 9\rho^2)e^{-6\mu\rho} - \frac{1}{2}\rho(1 + 6\lambda\rho)$ governing $\dot{\rho} = \alpha_{\mathrm{sr}} F(\rho)$, with monotonically decreasing expansion rate $H(\rho) = H_{\mathrm{piv}}\exp\!\big(-\gamma_H(\rho - \rho_{\mathrm{piv}})\big)$. Then, for any density $\rho(t)$ in the inflationary slow-roll interval $\rho(t) \in [\rho_{\text{growth}}, \rho_{\text{end}}] = [0.015, 0.030]$ ($\rho_{\text{end}} < \rho^*$), the slow-roll parameters satisfy $0 < \varepsilon(\rho) < 0.025$ and $0 < \eta(\rho) < 0.015$.
 
-### 18.4.4.1 Proof: Steric Damping Slow-Roll Bounds {#18.4.4.1}
+### 19.4.4.1 Proof: Steric Damping Slow-Roll Bounds {#19.4.4.1}
 
 :::tip[**Formal Proof of Slow-Roll Parameter Bounds via Rate Extremization**]
 :::
 
 **I. Setup and Assumptions**
 
-Consider the canonical Master Equation rate $F(\rho) = (\Lambda + 9\rho^2)e^{-6\mu\rho} - \frac{1}{2}\rho(1 + 6\lambda\rho)$ on the sub-attractor slow-roll interval $\rho \in [0.015, 0.030]$ below $\rho^* \approx 0.037061$, with parameters $\Lambda = 0.015625$, $\mu = 1/\sqrt{2\pi} \approx 0.398942$, $\lambda = e - 1 \approx 1.718282$, slow-roll lapse $\alpha_{\mathrm{sr}} = 1.637 \times 10^{-3}$, and $H(\rho) = 0.125\exp\!\big(-222.222(\rho - 0.025)\big)$ (**Master Equation Slow-Roll Dynamics** <Ref id="18.4.2" label="§18.4.2" />). The slow-roll parameters are $\varepsilon(\rho) = \frac{\gamma_H \alpha_{\mathrm{sr}} F(\rho)}{H(\rho)}$ and $\eta(\rho) = -\frac{\alpha_{\mathrm{sr}} F'(\rho)}{H(\rho)}$.
+Consider the canonical Master Equation rate $F(\rho) = (\Lambda + 9\rho^2)e^{-6\mu\rho} - \frac{1}{2}\rho(1 + 6\lambda\rho)$ on the sub-attractor slow-roll interval $\rho \in [0.015, 0.030]$ below $\rho^* \approx 0.037061$, with parameters $\Lambda = 0.015625$, $\mu = 1/\sqrt{2\pi} \approx 0.398942$, $\lambda = e - 1 \approx 1.718282$, slow-roll lapse $\alpha_{\mathrm{sr}} = 1.637 \times 10^{-3}$, and $H(\rho) = 0.125\exp\!\big(-222.222(\rho - 0.025)\big)$ (**Master Equation Slow-Roll Dynamics** <Ref id="19.4.2" label="§19.4.2" />). The slow-roll parameters are $\varepsilon(\rho) = \frac{\gamma_H \alpha_{\mathrm{sr}} F(\rho)}{H(\rho)}$ and $\eta(\rho) = -\frac{\alpha_{\mathrm{sr}} F'(\rho)}{H(\rho)}$.
 
 **II. The Logic Chain**
 
-1.  **Positivity on the Sub-Attractor Branch:** Since $\rho < \rho^*$, the drift obeys $F(\rho) > 0$, while $F'(\rho) = e^{-6\mu\rho}[18\rho - 6\mu(\Lambda + 9\rho^2)] - \frac{1}{2} - 6\lambda\rho < 0$ everywhere on $[0.015, 0.030]$ (as $e^{-6\mu\rho}[18\rho - 6\mu(\Lambda + 9\rho^2)] < 18(0.030) = 0.540$ while $\frac{1}{2} + 6\lambda\rho \ge 0.5 + 0.1546 = 0.6546$), guaranteeing $\varepsilon(\rho) > 0$ and $\eta(\rho) > 0$ (**Steric Damping Slow-Roll Bounds** <Ref id="18.4.4" label="§18.4.4" />).
+1.  **Positivity on the Sub-Attractor Branch:** Since $\rho < \rho^*$, the drift obeys $F(\rho) > 0$, while $F'(\rho) = e^{-6\mu\rho}[18\rho - 6\mu(\Lambda + 9\rho^2)] - \frac{1}{2} - 6\lambda\rho < 0$ everywhere on $[0.015, 0.030]$ (as $e^{-6\mu\rho}[18\rho - 6\mu(\Lambda + 9\rho^2)] < 18(0.030) = 0.540$ while $\frac{1}{2} + 6\lambda\rho \ge 0.5 + 0.1546 = 0.6546$), guaranteeing $\varepsilon(\rho) > 0$ and $\eta(\rho) > 0$ (**Steric Damping Slow-Roll Bounds** <Ref id="19.4.4" label="§19.4.4" />).
 2.  **Monotonicity Across the Slow-Roll Window:** Over $[0.015, 0.030]$, $H(\rho)$ decreases cleanly with logarithmic slope $-\gamma_H = -222.222$, dominating the decay of both $F(\rho)$ (whose logarithmic slope $F'/F$ remains bounded above $-147.3 > -\gamma_H$) and $|F'(\rho)|$ ($F''/F' > -15 > -\gamma_H$).
 
 **III. Assembly**
@@ -2823,7 +2827,7 @@ We conclude that the pre-geometric slow-roll parameters are strictly bounded wit
 
 Q.E.D.
 
-### 18.4.4.2 Commentary: Parameter Bounds Robustness {#18.4.4.2}
+### 19.4.4.2 Commentary: Parameter Bounds Robustness {#19.4.4.2}
 
 :::info[**Robustness of Slow-Roll Bounds under Stochastic Langevin Dynamics**]
 :::
@@ -2836,20 +2840,20 @@ Stochastic robustness validates the thermodynamic consistency of discrete cosmol
 
 ---
 
-### 18.4.5 Proof: Spectral Index Red Tilt {#18.4.5}
+### 19.4.5 Proof: Spectral Index Red Tilt {#19.4.5}
 
 :::tip[**Formal Proof of the Spectral Index Red Tilt via Slow-Roll and Noise Integration**]
 :::
 
- This synthesis proof utilizes the structural results established in supporting **Steric Damping Slow-Roll Bounds** <Ref id="18.4.4" label="§18.4.4" />.
+ This synthesis proof utilizes the structural results established in supporting **Steric Damping Slow-Roll Bounds** <Ref id="19.4.4" label="§19.4.4" />.
 **I. Setup and Assumptions**
 
 Let the primordial power spectrum of curvature perturbations at horizon exit ($k = aH$) be represented by the slow-roll formula $P_{\mathcal{R}}(k) = \frac{H^2}{8\pi^2 M_{\text{pl}}^2 \varepsilon}$. Let the slow-roll parameters satisfy $\varepsilon \approx 0.0125$ and $\eta \approx 0.0050$.
 
 **II. The Logic Chain**
 
-1.  **Master Equation Slow-Roll Dynamics** <Ref id="18.4.2" label="§18.4.2" />: The slow-roll parameters are defined as $\varepsilon \equiv -\dot{H}/H^2$ and $\eta \equiv -\ddot{\rho}/(H\dot{\rho})$.
-2.  **Frictional Noise Damping** <Ref id="18.4.3" label="§18.4.3" />: The stochastic noise amplitude decays exponentially as $e^{-6\mu\rho}$.
+1.  **Master Equation Slow-Roll Dynamics** <Ref id="19.4.2" label="§19.4.2" />: The slow-roll parameters are defined as $\varepsilon \equiv -\dot{H}/H^2$ and $\eta \equiv -\ddot{\rho}/(H\dot{\rho})$.
+2.  **Frictional Noise Damping** <Ref id="19.4.3" label="§19.4.3" />: The stochastic noise amplitude decays exponentially as $e^{-6\mu\rho}$.
 
 **III. Assembly**
 
@@ -2918,25 +2922,25 @@ Q.E.D.
 
 ---
 
-### 18.4.6 Calculation: Power Spectrum Numerical Integration {#18.4.6}
+### 19.4.6 Calculation: Power Spectrum Numerical Integration {#19.4.6}
 
 :::note[**Numerical Integration of the Curvature Power Spectrum over Slow-Roll e-folds via Power Spectrum Numerical Integration**]
 :::
 
-Verification of the spectral red tilt established by **Spectral Index Red Tilt** <Ref id="18.4.5" label="§18.4.5" /> and **Primordial Fluctuations** <Ref id="18.4" label="§18.4" /> is based on the following protocols:
+Verification of the spectral red tilt established by **Spectral Index Red Tilt** <Ref id="19.4.5" label="§19.4.5" /> and **Primordial Fluctuations** <Ref id="19.4" label="§19.4" /> is based on the following protocols:
 
 1.  **Noise Generation:** The algorithm generates Gaussian fluctuations to represent primordial scalar perturbations.
 2.  **Mode Integration:** The protocol integrates the mode equations across horizon crossing using a discrete solver.
 3.  **Spectral Fitting:** The metric fits the resulting power spectrum to calculate the spectral index and verify the red tilt.
 
 ```python
-# §18.4.6  -  Power Spectrum Red-Tilt
+# §19.4.6  -  Power Spectrum Red-Tilt
 
 import numpy as np
 import pandas as pd
 
 def simulate_power_spectrum_horizon_exit(n_modes=10):
-    """§18.4.6: freeze-out of P_R(k) at horizon exit k=aH under slow-roll H and steric friction C(rho)."""
+    """§19.4.6: freeze-out of P_R(k) at horizon exit k=aH under slow-roll H and steric friction C(rho)."""
     results = []
     
     # Sweep comoving scales k from small to large (large to small physical scales)
@@ -3000,7 +3004,7 @@ def simulate_power_spectrum_horizon_exit(n_modes=10):
 
 def run_spectral():
     print("-" * 72)
-    print("§18.4.6 Power Spectrum Red-Tilt")
+    print("§19.4.6 Power Spectrum Red-Tilt")
     print("Verifying Steric Noise Suppression at Comoving Horizon Exit")
     print("-" * 72)
     
@@ -3024,7 +3028,7 @@ if __name__ == "__main__":
 
 ```text
 ------------------------------------------------------------------------
-§18.4.6 Power Spectrum Red-Tilt
+§19.4.6 Power Spectrum Red-Tilt
 Verifying Steric Noise Suppression at Comoving Horizon Exit
 ------------------------------------------------------------------------
 |   Comoving Scale k |   Exit Time t_exit |   Exit Density rho |   Exit Hubble H |   Noise Damping Factor |   Power Amplitude P(k) |
@@ -3054,7 +3058,7 @@ The calculation verifies that comoving modes exiting the horizon later (smaller 
 
 ---
 
-### 18.4.7 Diagram: Slow-Roll Potential Horizon Exit {#18.4.7}
+### 19.4.7 Diagram: Slow-Roll Potential Horizon Exit {#19.4.7}
 
 :::note[**Visual Representation of the Noise Damping as Horizon Exit of Primordial Wavemodes**]
 :::
@@ -3074,19 +3078,19 @@ HORIZON EXIT CHRONOLOGY: SPECTRAL TILT
 
 ---
 
-### 18.4.8 Calculation: Langevin Slow-Roll Parameter Audit {#18.4.8}
+### 19.4.8 Calculation: Langevin Slow-Roll Parameter Audit {#19.4.8}
 
 :::note[**Numerical Integration of Stochastic Langevin Trajectory via Slow-Roll Parameter Tracking**]
 :::
 
-Verification of the slow-roll parameter bounds established by **Steric Damping Slow-Roll Bounds** <Ref id="18.4.4.1" label="§18.4.4.1" /> and **Primordial Fluctuations** <Ref id="18.4" label="§18.4" /> is based on the following protocols:
+Verification of the slow-roll parameter bounds established by **Steric Damping Slow-Roll Bounds** <Ref id="19.4.4.1" label="§19.4.4.1" /> and **Primordial Fluctuations** <Ref id="19.4" label="§19.4" /> is based on the following protocols:
 
 1.  **Langevin Ensemble Integration:** The algorithm integrates $M = 4000$ independent Euler-Maruyama trajectories under the canonical slow-roll Master Equation drift $\alpha_{\mathrm{sr}} F(\rho)$ and steric-damped diffusion $D_{\mathrm{noise}}(\rho) = \sigma_0^2 e^{-6\mu\rho}$.
 2.  **Slow-Roll Parameter Audit:** Central finite differences on the ensemble mean $\bar{\rho}(t)$ evaluate $\dot{\rho}$, $\ddot{\rho}$, $\varepsilon = -\dot{H}/H^2$, and $\eta = -\ddot{\rho}/(H\dot{\rho})$ across the horizon window ($N_e \approx 70.9$ e-folds).
 3.  **Asymptotic Fixed-Point Check:** Extending integration confirms convergence to the canonical fixed point $\rho^* \approx 0.037061$ while verifying $0 < \varepsilon < 0.025$ and $0 < \eta < 0.015$.
 
 ```python
-# §18.4.8  -  Langevin Slow-Roll Parameters
+# §19.4.8  -  Langevin Slow-Roll Parameters
 
 import numpy as np
 import pandas as pd
@@ -3107,7 +3111,7 @@ def run_langevin_slowroll(
     t_steps = int(t_max / dt)
     results = []
 
-    # Physics parameters from Chapter 5 (§5.2) & §18.5.2
+    # Physics parameters from Chapter 5 (§5.2) & §19.5.2
     Lambda = 0.015625
     mu = 1.0 / np.sqrt(2.0 * np.pi)
     lam = np.e - 1.0
@@ -3171,7 +3175,7 @@ def run_langevin_slowroll(
 
 def run_slowroll():
     print("-" * 72)
-    print("§18.4.8 Langevin Slow-Roll Parameters")
+    print("§19.4.8 Langevin Slow-Roll Parameters")
     print("Simulating Stochastic Langevin Density Ensemble and Slow-Roll Bounds")
     print("-" * 72)
 
@@ -3192,7 +3196,7 @@ if __name__ == "__main__":
 
 ```text
 ------------------------------------------------------------------------
-§18.4.8 Langevin Slow-Roll Parameters
+§19.4.8 Langevin Slow-Roll Parameters
 Simulating Stochastic Langevin Density Ensemble and Slow-Roll Bounds
 ------------------------------------------------------------------------
 | Time t   | Density rho   | dot_rho   | Hubble H   | Epsilon (ε)   | Eta (η)   |
@@ -3224,12 +3228,12 @@ This numerically validates the robust self-tuning slow-roll mechanism of pre-geo
 
 ---
 
-### 18.4.Z Implications and Synthesis {#18.4.Z}
+### 19.4.Z Implications and Synthesis {#19.4.Z}
 
 :::note[**Primordial Fluctuations**]
 :::
 
-The slow-roll parameter bounds $0 < \varepsilon < 0.025$ and $0 < \eta < 0.015$ prove that the early universe undergoes a highly uniform, quasi-static expansion phase. This slow-roll behavior excludes rapid, uncontrolled density deviations, demonstrating that the pre-geometric Master Equation naturally regulates its own growth velocity. By securing these slow-roll bounds, the stability of the early inflationary epoch is mathematically verified. This is grounded in the **Master Equation Slow-Roll Dynamics** <Ref id="18.4.2" label="§18.4.2" />. The structural consequences are further developed in the **Frictional Noise Damping** <Ref id="18.4.3" label="§18.4.3" /> and **Steric Damping Slow-Roll Bounds** <Ref id="18.4.4" label="§18.4.4" />.
+The slow-roll parameter bounds $0 < \varepsilon < 0.025$ and $0 < \eta < 0.015$ prove that the early universe undergoes a highly uniform, quasi-static expansion phase. This slow-roll behavior excludes rapid, uncontrolled density deviations, demonstrating that the pre-geometric Master Equation naturally regulates its own growth velocity. By securing these slow-roll bounds, the stability of the early inflationary epoch is mathematically verified. This is grounded in the **Master Equation Slow-Roll Dynamics** <Ref id="19.4.2" label="§19.4.2" />. The structural consequences are further developed in the **Frictional Noise Damping** <Ref id="19.4.3" label="§19.4.3" /> and **Steric Damping Slow-Roll Bounds** <Ref id="19.4.4" label="§19.4.4" />.
 
 This slow-roll phase projects into physical spacetime by imprinting a red-tilted primordial power spectrum of density perturbations ($n_s \approx 0.965$). The Langevin simulation verifies that comoving modes exiting the horizon later freeze out at higher densities where steric friction dampens the stochastic update noise. Consequently, the resulting power spectrum exhibits higher amplitudes at large scales and lower amplitudes at small scales, explaining the spectral tilt without fine-tuned continuous potentials.
 
@@ -3237,7 +3241,7 @@ We have established the origin of primordial density perturbations and their red
 
 ---
 
-## 18.5 Cosmic Equilibrium {#18.5}
+## 19.5 Cosmic Equilibrium {#19.5}
 
 Deriving scale-dependent primordial power spectra explains the origin of CMB anisotropies, but a robust cosmological theory must resolve the classic Flatness and Horizon problems without fine-tuning initial conditions. In standard Big Bang cosmology, spatial curvature $\Omega_k$ is an unstable fixed point; any initial deviation from exact flatness ($\Omega_k = 0$) grows exponentially over cosmic time, requiring fine-tuning to 60 decimal places at the Planck epoch. In Quantum Braid Dynamics, spatial flatness and horizon homogeneity must not be explained by miraculous initial conditions or unconstrained inflation duration; they must emerge as thermodynamic attractors of graph rewrites. The central challenge is to prove that spatial flatness is a globally stable fixed point of graph homeostatic dynamics.
 
@@ -3247,19 +3251,19 @@ We resolve these foundational cosmological fine-tuning problems by proving the C
 
 ---
 
-### 18.5.1 Theorem: Flatness as Stable Attractor {#18.5.1}
+### 19.5.1 Theorem: Flatness as Stable Attractor {#19.5.1}
 
 :::info[**Thermodynamic Restoration of Spacetime Flatness via Stable Attractor Equilibrium**]
 :::
 
 Let $\rho^*$ denote the stable equilibrium density fixed point ($\rho^* \approx 0.037061$), and let $\Omega_k(t)$ represent the macroscopic spatial curvature parameter. Then spatial curvature is dynamically driven to zero, and the flat baseline curvature state constitutes a globally stable attractor. In particular, this stabilization satisfies the decay relation $\Omega_k(t) = \Omega_{k,0} e^{J t}$, where $J \approx -0.332923$ is the strictly negative Jacobian eigenvalue.
 
-### 18.5.1.1 Commentary: Argument Outline {#18.5.1.1}
+### 19.5.1.1 Commentary: Argument Outline {#19.5.1.1}
 
 :::tip[**Structure of the Flatness Attractor Argument via Jacobian Linearization, Curvature Coupling, and Attractor Synthesis**]
 :::
 
-The proof proceeds by construction, establishing the **Flatness as Stable Attractor** <Ref id="18.5.1" label="§18.5.1" /> through the integration of five dynamical lemmas:
+The proof proceeds by construction, establishing the **Flatness as Stable Attractor** <Ref id="19.5.1" label="§19.5.1" /> through the integration of five dynamical lemmas:
 
 ```text
 • 18.5.1 Theorem Flatness as Stable Attractor  [by construction]
@@ -3297,14 +3301,14 @@ The proof proceeds by construction, establishing the **Flatness as Stable Attrac
 
 ---
 
-### 18.5.2 Lemma: Net Flux Jacobian Linearization {#18.5.2}
+### 19.5.2 Lemma: Net Flux Jacobian Linearization {#19.5.2}
 
 :::info[**Linearized Perturbation Dynamics at the Equilibrium Attractor via Net Flux Jacobian Linearization**]
 :::
 
 Let $\delta\rho(t)$ denote a local density perturbation about the stable fixed point $\rho^* \approx 0.037061$. Then the perturbation satisfies the linearized differential dynamic $\delta\dot{\rho}(t) = J \cdot \delta\rho(t)$, where the Jacobian eigenvalue is $J \approx -0.332923 < 0$.
 
-### 18.5.2.1 Proof: Net Flux Jacobian Linearization {#18.5.2.1}
+### 19.5.2.1 Proof: Net Flux Jacobian Linearization {#19.5.2.1}
 
 :::tip[**Formal Derivation of the Net Flux Jacobian Eigenvalue via Direct Differentiation and Evaluation**]
 :::
@@ -3321,8 +3325,8 @@ where the physical parameters are $\Lambda = 0.015625$, $\mu = 1/\sqrt{2\pi} \ap
 
 **II. The Logic Chain**
 
-1.  **Master Equation Slow-Roll Dynamics** <Ref id="18.4.2" label="§18.4.2" />: The intensive rate of change of cycle density is governed by the Master Equation $\dot{\rho} = F(\rho)$.
-2.  **Stable Equilibrium Attractor**  **Emergence of de Sitter Expansion** <Ref id="18.3.1" label="§18.3.1" />: At the stable fixed point, the net flux vanishes: $F(\rho^*) = 0$.
+1.  **Master Equation Slow-Roll Dynamics** <Ref id="19.4.2" label="§19.4.2" />: The intensive rate of change of cycle density is governed by the Master Equation $\dot{\rho} = F(\rho)$.
+2.  **Stable Equilibrium Attractor**  **Emergence of de Sitter Expansion** <Ref id="19.3.1" label="§19.3.1" />: At the stable fixed point, the net flux vanishes: $F(\rho^*) = 0$.
 
 **III. Assembly**
 
@@ -3430,7 +3434,7 @@ We conclude that local density perturbations decay exponentially back to the sta
 
 Q.E.D.
 
-### 18.5.2.2 Commentary: Linearized Stability Analysis {#18.5.2.2}
+### 19.5.2.2 Commentary: Linearized Stability Analysis {#19.5.2.2}
 
 :::info[**Linearized Stability of the Density Attractor Fixed Point**]
 :::
@@ -3443,25 +3447,25 @@ Negative Jacobian feedback guarantees macroscopic stability across the expanding
 
 ---
 
-### 18.5.3 Lemma: Curvature-Density Coupling {#18.5.3}
+### 19.5.3 Lemma: Curvature-Density Coupling {#19.5.3}
 
 :::info[**Coupling Relationship Between Spatial Curvature via Cycle Density**]
 :::
 
 Let $\Omega_k(t)$ represent the macroscopic spatial curvature parameter. Then $\Omega_k(t)$ is directly proportional to the intensive density deviation $\Omega_k(t) \approx -\zeta \cdot \delta\rho(t)$, where $\zeta$ is a positive coupling constant.
 
-### 18.5.3.1 Proof: Curvature-Density Coupling {#18.5.3.1}
+### 19.5.3.1 Proof: Curvature-Density Coupling {#19.5.3.1}
 
 :::tip[**Formal Proof of Curvature-Density Coupling via Ollivier-Ricci Curvature Integration**]
 :::
 
 **I. Setup and Assumptions**
 
-Let G = (V, E) be the spatial graph with cycle density $\rho(t)$ and stable attractor density $\rho^* \approx 0.037061$.  **Curvature-Density Coupling** <Ref id="18.5.3" label="§18.5.3" /> and  **Net Flux Jacobian Linearization** <Ref id="18.5.2" label="§18.5.2" /> Let the local Ollivier-Ricci curvature on an edge $(u,v)$ be denoted by $K(u,v)$.
+Let G = (V, E) be the spatial graph with cycle density $\rho(t)$ and stable attractor density $\rho^* \approx 0.037061$.  **Curvature-Density Coupling** <Ref id="19.5.3" label="§19.5.3" /> and  **Net Flux Jacobian Linearization** <Ref id="19.5.2" label="§19.5.2" /> Let the local Ollivier-Ricci curvature on an edge $(u,v)$ be denoted by $K(u,v)$.
 
 **II. The Logic Chain**
 
-1.  **Net Flux Jacobian Linearization** <Ref id="18.5.2" label="§18.5.2" />: The intensive density deviation satisfies $\delta\rho(t) \equiv \rho(t) - \rho^*$.
+1.  **Net Flux Jacobian Linearization** <Ref id="19.5.2" label="§19.5.2" />: The intensive density deviation satisfies $\delta\rho(t) \equiv \rho(t) - \rho^*$.
 2.  **Discrete Ricci Projection**: The Ollivier-Ricci curvature measures the deviation of the optimal transport distance between neighborhoods from the topological distance.
 
 **III. Assembly**
@@ -3504,7 +3508,7 @@ We conclude that spatial curvature scales linearly with the cycle density deviat
 
 Q.E.D.
 
-### 18.5.3.2 Commentary: Curvature Backpressure Duality {#18.5.3.2}
+### 19.5.3.2 Commentary: Curvature Backpressure Duality {#19.5.3.2}
 
 :::info[**Linear Curvature Coupling and Topological Flatness Relaxation**]
 :::
@@ -3517,25 +3521,25 @@ Curvature-density coupling resolves the classical cosmological flatness problem 
 
 ---
 
-### 18.5.4 Lemma: Bethe Tree Small-World Scaling {#18.5.4}
+### 19.5.4 Lemma: Bethe Tree Small-World Scaling {#19.5.4}
 
 :::info[**Logarithmic Geodesic Path Length Bounding on regular Bethe Trees via Bethe Tree Small-World Scaling**]
 :::
 
 Let $G_0$ be a regular trivalent Bethe tree substrate with $N$ vertices. Then the topological geodesic distance $d(u,v)$ between any two vertices $u, v \in V$ satisfies $d(u,v) \le 2\log_2 N$.
 
-### 18.5.4.1 Proof: Bethe Tree Small-World Scaling {#18.5.4.1}
+### 19.5.4.1 Proof: Bethe Tree Small-World Scaling {#19.5.4.1}
 
 :::tip[**Formal Derivation of Bethe Tree Small-World Scaling via Graph Diameter Analysis**]
 :::
 
 **I. Setup and Assumptions**
 
-Let $G_0 = (V, E)$ be a regular trivalent Bethe tree (coordination number $k=3$, out-degree of root is 3, out-degree of all subsequent nodes is 2) of topological radius $R$.  **Bethe Tree Small-World Scaling** <Ref id="18.5.4" label="§18.5.4" /> and  **Curvature-Density Coupling** <Ref id="18.5.3" label="§18.5.3" /> Let $N$ denote the total number of vertices in the tree.
+Let $G_0 = (V, E)$ be a regular trivalent Bethe tree (coordination number $k=3$, out-degree of root is 3, out-degree of all subsequent nodes is 2) of topological radius $R$.  **Bethe Tree Small-World Scaling** <Ref id="19.5.4" label="§19.5.4" /> and  **Curvature-Density Coupling** <Ref id="19.5.3" label="§19.5.3" /> Let $N$ denote the total number of vertices in the tree.
 
 **II. The Logic Chain**
 
-1.  **Horizon Homogeneity**  **Horizon Homogeneity via Graph Connectivity** <Ref id="18.5.6" label="§18.5.6" />: The pre-geometric vacuum substrate is represented by the regular trivalent tree.
+1.  **Horizon Homogeneity**  **Horizon Homogeneity via Graph Connectivity** <Ref id="19.5.6" label="§19.5.6" />: The pre-geometric vacuum substrate is represented by the regular trivalent tree.
 
 **III. Assembly**
 
@@ -3587,7 +3591,7 @@ We conclude that the pre-geometric tree substrate satisfies the small-world scal
 
 Q.E.D.
 
-### 18.5.4.2 Commentary: Small-World Topological Scaling {#18.5.4.2}
+### 19.5.4.2 Commentary: Small-World Topological Scaling {#19.5.4.2}
 
 :::info[**Small-World Geodesic Scaling in Acyclic Vacuum Substrates**]
 :::
@@ -3600,7 +3604,7 @@ Demonstrating small-world scaling explains how macroscopic spatial regions achie
 
 ---
 
-### 18.5.5 Lemma: Relational Propagator Spectrum {#18.5.5}
+### 19.5.5 Lemma: Relational Propagator Spectrum {#19.5.5}
 
 :::info[**Exponential Geodesic Decay of the Relational Causal Propagator via Relational Propagator Spectrum**]
 :::
@@ -3609,18 +3613,18 @@ Let $G_{uv}(s)$ be the relational causal propagator between vertices $u$ and $v$
 
 ---Then $G_{uv}(s)$ decays exponentially with topological distance $d(u,v)$: $G_{uv}(s) \propto \left(\frac{1}{2}\right)^{d(u,v)} = e^{-d(u,v)\ln 2}$.
 
-### 18.5.5.1 Proof: Relational Propagator Spectrum {#18.5.5.1}
+### 19.5.5.1 Proof: Relational Propagator Spectrum {#19.5.5.1}
 
 :::tip[**Formal Proof of Relational Propagator Spectrum Decay via Green's Function Decomposition**]
 :::
 
 **I. Setup and Assumptions**
 
-Let $A$ be the adjacency matrix of the trivalent tree graph $G_0$.  **Relational Propagator Spectrum** <Ref id="18.5.5" label="§18.5.5" /> and  **Bethe Tree Small-World Scaling** <Ref id="18.5.4" label="§18.5.4" /> Let $I$ be the identity matrix. Let $s > 3$ be a real spectral parameter. we compute the Green's function resolvent propagator between vertices $u$ and $v$ as $G_{uv}(s) = \left( (s I - A)^{-1} \right)_{uv}$.
+Let $A$ be the adjacency matrix of the trivalent tree graph $G_0$.  **Relational Propagator Spectrum** <Ref id="19.5.5" label="§19.5.5" /> and  **Bethe Tree Small-World Scaling** <Ref id="19.5.4" label="§19.5.4" /> Let $I$ be the identity matrix. Let $s > 3$ be a real spectral parameter. we compute the Green's function resolvent propagator between vertices $u$ and $v$ as $G_{uv}(s) = \left( (s I - A)^{-1} \right)_{uv}$.
 
 **II. The Logic Chain**
 
-1.  **Bethe Tree Small-World Scaling**  **Horizon Homogeneity via Graph Connectivity** <Ref id="18.5.6" label="§18.5.6" />: Geodesic distances on the tree are unique and short.
+1.  **Bethe Tree Small-World Scaling**  **Horizon Homogeneity via Graph Connectivity** <Ref id="19.5.6" label="§19.5.6" />: Geodesic distances on the tree are unique and short.
 
 **III. Assembly**
 
@@ -3655,7 +3659,7 @@ We conclude that the relational causal propagator decays exponentially with topo
 
 Q.E.D.
 
-### 18.5.5.2 Commentary: Relational Covariance Decay {#18.5.5.2}
+### 19.5.5.2 Commentary: Relational Covariance Decay {#19.5.5.2}
 
 :::info[**Exponential Correlation Decay in Relational Tree Propagators**]
 :::
@@ -3668,14 +3672,14 @@ Exponential covariance decay balances global connectivity with local correlation
 
 ---
 
-### 18.5.6 Lemma: Horizon Homogeneity via Graph Connectivity {#18.5.6}
+### 19.5.6 Lemma: Horizon Homogeneity via Graph Connectivity {#19.5.6}
 
 :::info[**Pre-Geometric Homogeneity of the Trivalent Tree Vacuum Substrate via Horizon Homogeneity via Graph Connectivity**]
 :::
 
 Let $G_0$ represent the pre-geometric trivalent tree vacuum substrate with total vertex count $N$. Then the topological geodesic distance between any two vertices is bounded by $2\log_2 N$, and the relational causal propagator covariance decays exponentially with distance, enforcing perfect global homogeneity.
 
-### 18.5.6.1 Proof: Horizon Homogeneity via Graph Connectivity {#18.5.6.1}
+### 19.5.6.1 Proof: Horizon Homogeneity via Graph Connectivity {#19.5.6.1}
 
 :::tip[**Formal Proof of Horizon Homogeneity via Relational Propagator Spectrum and Small-World Bounding**]
 :::
@@ -3686,8 +3690,8 @@ Let the pre-geometric trivalent tree $G_0$ have $N$ vertices. Let the maximum to
 
 **II. The Logic Chain**
 
-1.  **Bethe Tree Small-World Scaling**  **Horizon Homogeneity via Graph Connectivity** <Ref id="18.5.6" label="§18.5.6" />: Geodesic distances scale logarithmically with the total volume $N$.
-2.  **Relational Propagator Spectrum**  **Bethe Tree Small-World Scaling** <Ref id="18.5.4" label="§18.5.4" />: Propagators and covariances decay exponentially with topological distance.
+1.  **Bethe Tree Small-World Scaling**  **Horizon Homogeneity via Graph Connectivity** <Ref id="19.5.6" label="§19.5.6" />: Geodesic distances scale logarithmically with the total volume $N$.
+2.  **Relational Propagator Spectrum**  **Bethe Tree Small-World Scaling** <Ref id="19.5.4" label="§19.5.4" />: Propagators and covariances decay exponentially with topological distance.
 
 **III. Assembly**
 
@@ -3723,7 +3727,7 @@ We conclude that pre-geometric small-world connectivity enforces perfect global 
 
 Q.E.D.
 
-### 18.5.6.2 Commentary: Horizon Connectivity Significance {#18.5.6.2}
+### 19.5.6.2 Commentary: Horizon Connectivity Significance {#19.5.6.2}
 
 :::info[**Global Horizon Thermalization via Pre-Geometric Tree Connectivity**]
 :::
@@ -3736,7 +3740,7 @@ Resolving the horizon problem through pre-geometric graph topology eliminates th
 
 ---
 
-### 18.5.7 Proof: Flatness as Stable Attractor {#18.5.7}
+### 19.5.7 Proof: Flatness as Stable Attractor {#19.5.7}
 
 :::tip[**Formal Proof of the Flatness Attractor via Linearized Jacobian Integration**]
 :::
@@ -3747,14 +3751,14 @@ Let the spatial curvature parameter satisfy $\Omega_k(t) \approx -\zeta \delta\r
 
 The trivalent Bethe tree substrate exhibits global spatial homogeneity.
 
-This homogeneity is established in **Horizon Homogeneity via Graph Connectivity** <Ref id="18.5.6" label="§18.5.6" />.
+This homogeneity is established in **Horizon Homogeneity via Graph Connectivity** <Ref id="19.5.6" label="§19.5.6" />.
 
-**Bethe Tree Small-World Scaling** <Ref id="18.5.4" label="§18.5.4" /> and **Relational Propagator Spectrum** <Ref id="18.5.5" label="§18.5.5" /> establish the underlying graph propagation properties.
+**Bethe Tree Small-World Scaling** <Ref id="19.5.4" label="§19.5.4" /> and **Relational Propagator Spectrum** <Ref id="19.5.5" label="§19.5.5" /> establish the underlying graph propagation properties.
 
 **II. The Logic Chain**
 
-1.  **Net Flux Jacobian Linearization** <Ref id="18.5.2" label="§18.5.2" />: The density perturbation decay rate is determined by the negative eigenvalue $J$.
-2.  **Curvature-Density Coupling** <Ref id="18.5.3" label="§18.5.3" />: Spatial curvature parameter maps linearly to density perturbations.
+1.  **Net Flux Jacobian Linearization** <Ref id="19.5.2" label="§19.5.2" />: The density perturbation decay rate is determined by the negative eigenvalue $J$.
+2.  **Curvature-Density Coupling** <Ref id="19.5.3" label="§19.5.3" />: Spatial curvature parameter maps linearly to density perturbations.
 
 **III. Assembly**
 
@@ -3805,19 +3809,19 @@ Q.E.D.
 
 ---
 
-### 18.5.8 Calculation: Jacobian Eigenvalue Verification {#18.5.8}
+### 19.5.8 Calculation: Jacobian Eigenvalue Verification {#19.5.8}
 
 :::note[**Numerical Jacobian Eigenvalue Verification through Jacobian Eigenvalue Verification**]
 :::
 
-Verification of the Jacobian eigenvalue established by **Flatness as Stable Attractor** <Ref id="18.5.7" label="§18.5.7" /> and **Cosmic Equilibrium** <Ref id="18.5" label="§18.5" /> is based on the following protocols:
+Verification of the Jacobian eigenvalue established by **Flatness as Stable Attractor** <Ref id="19.5.7" label="§19.5.7" /> and **Cosmic Equilibrium** <Ref id="19.5" label="§19.5" /> is based on the following protocols:
 
 1.  **System Linearization:** The algorithm linearizes the net flux equations of cycle dynamics around the flat equilibrium state.
 2.  **Jacobian Construction:** The protocol constructs the stability Jacobian matrix from the linearized flux coefficients.
 3.  **Eigenvalue Evaluation:** The metric calculates the eigenvalues of the Jacobian to verify that the real parts are strictly negative.
 
 ```python
-# §18.5.8  -  Flatness Attractor Stability
+# §19.5.8  -  Flatness Attractor Stability
 
 import numpy as np
 import pandas as pd
@@ -3865,7 +3869,7 @@ def run_flatness_stabilization(initial_curvatures=[-0.5, -0.2, 0.2, 0.5], t_max=
 
 def run_flatness():
     print("-" * 72)
-    print("§18.5.8 Flatness Attractor Stability")
+    print("§19.5.8 Flatness Attractor Stability")
     print("Verifying Jacobian Linearization and Curvature Relaxation")
     print("-" * 72)
     
@@ -3889,7 +3893,7 @@ if __name__ == "__main__":
 
 ```text
 ------------------------------------------------------------------------
-§18.5.8 Flatness Attractor Stability
+§19.5.8 Flatness Attractor Stability
 Verifying Jacobian Linearization and Curvature Relaxation
 ------------------------------------------------------------------------
 |   Time t |   Damping e^(Jt) |   Curv [Omega0=-0.5] |   Curv [Omega0=-0.2] |   Curv [Omega0=+0.2] |   Curv [Omega0=+0.5] |
@@ -3916,7 +3920,7 @@ The calculation verifies that the Jacobian eigenvalue is strictly negative ($J \
 
 ---
 
-### 18.5.9 Diagram: Flatness Restoring Force Phase Portrait {#18.5.9}
+### 19.5.9 Diagram: Flatness Restoring Force Phase Portrait {#19.5.9}
 
 :::note[**Visual Representation of the Restoring Force Damping Curvature Perturbations as Flatness Restoring Force Phase Portrait**]
 :::
@@ -3932,19 +3936,19 @@ PHASE PORTRAIT: FLATNESS ATTRACTOR
 
 ---
 
-### 18.5.10 Calculation: Propagator Covariance Decay {#18.5.10}
+### 19.5.10 Calculation: Propagator Covariance Decay {#19.5.10}
 
 :::note[**Numerical Propagator Covariance Decay via Propagator Covariance Decay**]
 :::
 
-Verification of the covariance decay established by **Horizon Homogeneity via Graph Connectivity** <Ref id="18.5.6.1" label="§18.5.6.1" /> and **Cosmic Equilibrium** <Ref id="18.5" label="§18.5" /> is based on the following protocols:
+Verification of the covariance decay established by **Horizon Homogeneity via Graph Connectivity** <Ref id="19.5.6.1" label="§19.5.6.1" /> and **Cosmic Equilibrium** <Ref id="19.5" label="§19.5" /> is based on the following protocols:
 
 1.  **Propagator Generation:** The algorithm generates the discrete relational propagator on the small-world Bethe fragment.
 2.  **Covariance Tracking:** The protocol monitors the covariance of the propagator field over topological distances.
 3.  **Decay Audit:** The metric measures the decay rate of the covariance to verify rapid information diffusion across the horizon.
 
 ```python
-# §18.5.10  -  Propagator Covariance Decay
+# §19.5.10  -  Propagator Covariance Decay
 
 import numpy as np
 import pandas as pd
@@ -4042,7 +4046,7 @@ def run_propagator_decay():
     bound = 2.0 * np.log2(N)
     
     print("-" * 72)
-    print("§18.5.10 Propagator Covariance Decay")
+    print("§19.5.10 Propagator Covariance Decay")
     print("Verifying Bethe Tree Diameter Bounding and Propagator Spectral Decay")
     print("-" * 72)
     print(f"Total Vertices N: {N}")
@@ -4068,7 +4072,7 @@ if __name__ == "__main__":
 
 ```text
 ------------------------------------------------------------------------
-§18.5.10 Propagator Covariance Decay
+§19.5.10 Propagator Covariance Decay
 Verifying Bethe Tree Diameter Bounding and Propagator Spectral Decay
 ------------------------------------------------------------------------
 Total Vertices N: 46
@@ -4106,7 +4110,7 @@ The calculation verifies that the pre-geometric covariance decays exponentially 
 
 ---
 
-### 18.5.11 Diagram: Small-World Information Diffusion {#18.5.11}
+### 19.5.11 Diagram: Small-World Information Diffusion {#19.5.11}
 
 :::note[**Visual Representation of the Logarithmic Path Lengths Bypassing Coordinate Barriers as Small-World Information Diffusion**]
 :::
@@ -4126,12 +4130,12 @@ PRE-GEOMETRIC DUALITY: PATH LENGTHS
 
 ---
 
-### 18.5.Z Implications and Synthesis {#18.5.Z}
+### 19.5.Z Implications and Synthesis {#19.5.Z}
 
 :::note[**Cosmic Equilibrium**]
 :::
 
-The dynamic restoration of spatial flatness and horizon homogeneity is established as the inevitable thermodynamic endpoint of the pre-geometric vacuum. This equilibrium state excludes highly curved or causally disconnected multiverses, demonstrating that negative feedback stability and small-world connectivity actively police the emergent manifold. By securing these attractor mechanisms, the classical flatness and horizon problems are resolved without fine-tuned initial parameters. This is grounded in the **Net Flux Jacobian Linearization** <Ref id="18.5.2" label="§18.5.2" />. The structural consequences are further developed in the **Curvature-Density Coupling** <Ref id="18.5.3" label="§18.5.3" /> and **Bethe Tree Small-World Scaling** <Ref id="18.5.4" label="§18.5.4" />.
+The dynamic restoration of spatial flatness and horizon homogeneity is established as the inevitable thermodynamic endpoint of the pre-geometric vacuum. This equilibrium state excludes highly curved or causally disconnected multiverses, demonstrating that negative feedback stability and small-world connectivity actively police the emergent manifold. By securing these attractor mechanisms, the classical flatness and horizon problems are resolved without fine-tuned initial parameters. This is grounded in the **Net Flux Jacobian Linearization** <Ref id="19.5.2" label="§19.5.2" />. The structural consequences are further developed in the **Curvature-Density Coupling** <Ref id="19.5.3" label="§19.5.3" /> and **Bethe Tree Small-World Scaling** <Ref id="19.5.4" label="§19.5.4" />.
 
 This cosmic equilibrium projects into physical spacetime by driving the macroscopic curvature parameter $\Omega_k$ exponentially to zero and establishing uniform thermodynamic temperatures. The negative Jacobian eigenvalue $J \approx -0.332923$ dampens all curvature perturbations by a factor of $e^{-20}$ over the course of inflation, while the logarithmic diameter bounding $d(u,v) \le 2\log_2 N$ allows all regions of the bipartite tree to thermalize prior to dimensional crystallization. Consequently, the emergent universe is guaranteed to be flat, isotropic, and homogeneous.
 
@@ -4139,16 +4143,16 @@ We have secured the thermodynamic stability and homogeneity of the emergent 4D s
 
 ---
 
-## 18.6 Formal Synthesis {#18.6}
+## 19.6 Formal Synthesis {#19.6}
 
-:::note[**End of Chapter 18**]
+:::note[**End of Chapter 19**]
 :::
 
 The pre-geometric vacuum has successfully transitioned into a stable, flat, and homogeneous 4-dimensional spatial manifold. This transition rests upon the **Bipartite Bethe Tree Vacuum** and **Spontaneous Loop Nucleation**, which serve as the foundational primitives of the inflationary epoch. The spontaneous tunneling event breaks the parity stasis of the tree substrate, nucleating the first directed 3-cycles that function as the primitive area quanta of emergent geometry.
 
 During the subsequent expansion phase, the non-linear kinetics of the **Master Equation** police the intensive properties of the growing graph, enforcing **de Sitter Expansion** and **Ahlfors Four-Regularity**. The steric friction factor dampens the stochastic update noise as density increases, naturally generating a **Spectral Red Tilt** in the primordial density perturbations. At the same time, the negative feedback of the **Jacobian Eigenvalue** dampens all curvature perturbations, driving the spatial curvature parameter exponentially to zero and establishing **Flatness** as a stable thermodynamic attractor.
 
-This synthesis resolves the classic fine-tuning paradoxes of early cosmology through the intrinsic topological properties of the pre-geometric substrate. The horizon problem is banished by the **Small-World Scaling** of the trivalent tree, which allows global thermalization prior to dimensional crystallization, bypassing the polynomial causal barriers of continuous coordinate space. The pre-geometric universe stands secure and thermalized at the stable attractor density, primed to transition from pure vacuum expansion to the particle-producing reheating phase in **Chapter 19**.
+This synthesis resolves the classic fine-tuning paradoxes of early cosmology through the intrinsic topological properties of the pre-geometric substrate. The horizon problem is banished by the **Small-World Scaling** of the trivalent tree, which allows global thermalization prior to dimensional crystallization, bypassing the polynomial causal barriers of continuous coordinate space. The pre-geometric universe stands secure and thermalized at the stable attractor density, primed to transition from pure vacuum expansion to the particle-producing reheating phase in **Chapter 20**.
 
 ---
 
@@ -4156,36 +4160,36 @@ This synthesis resolves the classic fine-tuning paradoxes of early cosmology thr
 
 | Symbol | Description | Context / First Used |
 | :--- | :--- | :--- |
-| $k, b$ | Root coordination number ($k=3$) and internal branching factor ($b=2$) | [§18.1.1](/monograph/output/inflation/18.1/#18.1.1) |
-| $\rho_3$ | Directed 3-cycle intensive density in pre-geometric vacuum ($=0$) | [§18.1.1](/monograph/output/inflation/18.1/#18.1.1) |
-| $d_S, d_H$ | Spectral and Hausdorff dimensions of emergent spatial slice ($1 \to 4$) | [§18.1.1](/monograph/output/inflation/18.1/#18.1.1) |
-| $P_{\text{alignment}}$ | Directed out-degree slot alignment probability ($=2^{-6}=0.015625$) | [§18.1.3](/monograph/output/inflation/18.1/#18.1.3) |
-| $N_{\text{active-precursors}}$ | Active directed 2-path precursor abundance ($=2N$) | [§18.1.4](/monograph/output/inflation/18.1/#18.1.4) |
-| $\mathcal{P}$ | Topological parity projection operator breaking bipartite stasis | [§18.1.5](/monograph/output/inflation/18.1/#18.1.5) |
-| $J_{\text{in}}$ | Spontaneous loop nucleation current ($=N/32$) | [§18.1.7](/monograph/output/inflation/18.1/#18.1.7) |
-| $N_3(t)$ | Directed 3-cycle count (emergent macroscopic spatial 3-volume) | [§18.2.1](/monograph/output/inflation/18.2/#18.2.1) |
-| $a(t)$ | Emergent cosmic scale factor ($a(t) \propto N_3(t)^{1/3}$) | [§18.2.1](/monograph/output/inflation/18.2/#18.2.1) |
-| $H(t)$ | Emergent Hubble expansion parameter ($H(t) \equiv \dot{a}(t)/a(t)$) | [§18.2.2](/monograph/output/inflation/18.2/#18.2.2) |
-| $d(u,v)$ | Reconstructed physical distance between graph vertices | [§18.2.3](/monograph/output/inflation/18.2/#18.2.3) |
-| $L(t)$ | Macroscopic hypersurface geodesic separation | [§18.2.4](/monograph/output/inflation/18.2/#18.2.4) |
-| $\rho(t)$ | Intensive 3-cycle density ($N_3(t)/\lvert V(t) \rvert$) | [§18.3.1](/monograph/output/inflation/18.3/#18.3.1) |
-| $\rho_0$ | Frictionless cycle growth threshold density ($> 1/18 \approx 0.0556$) | [§18.3.2](/monograph/output/inflation/18.3/#18.3.2) |
-| $B(v, R)$ | Topological ball of radius $R$ at vertex $v$ | [§18.3.4](/monograph/output/inflation/18.3/#18.3.4) |
-| $\Delta_{G_n}$ | Discrete graph Laplacian converging to manifold Laplacian $\Delta_g$ | [§18.3.6](/monograph/output/inflation/18.3/#18.3.6) |
-| $\varepsilon$ | First inflationary slow-roll parameter ($-\dot{H}/H^2 \approx 0.0125$) | [§18.4.1](/monograph/output/inflation/18.4/#18.4.1) |
-| $\eta(\rho)$ | Second inflationary slow-roll parameter ($-\alpha_{\mathrm{sr}} F'(\rho)/H(\rho) \approx 0.0050$) | [§18.4.4](/monograph/output/inflation/18.4/#18.4.4) |
-| $n_s$ | Primordial scalar spectral index ($= 1 - 2\varepsilon - 2\eta \approx 0.965$) | [§18.4.1](/monograph/output/inflation/18.4/#18.4.1) |
-| $P_{\mathcal{R}}(k)$ | Primordial curvature perturbation power spectrum amplitude at horizon exit | [§18.4.1](/monograph/output/inflation/18.4/#18.4.1) |
-| $D_{\text{noise}}(\rho)$ | Steric-damped stochastic update noise diffusion coefficient | [§18.4.3.1](/monograph/output/inflation/18.4/#18.4.3.1) |
-| $\sigma_0^2$ | Bare quantum rewrite fluctuation amplitude | [§18.4.3.1](/monograph/output/inflation/18.4/#18.4.3.1) |
-| $\Omega_k(t)$ | Macroscopic spatial curvature density parameter ($\Omega_k(t) = \Omega_{k,0} e^{Jt}$) | [§18.5.1](/monograph/output/inflation/18.5/#18.5.1) |
-| $G_{uv}(s)$ | Relational causal propagator resolvent ($\propto 2^{-d(u,v)}$) | [§18.5.5](/monograph/output/inflation/18.5/#18.5.5) |
+| $k, b$ | Root coordination number ($k=3$) and internal branching factor ($b=2$) | [§19.1.1](/monograph/output/inflation/19.1/#19.1.1) |
+| $\rho_3$ | Directed 3-cycle intensive density in pre-geometric vacuum ($=0$) | [§19.1.1](/monograph/output/inflation/19.1/#19.1.1) |
+| $d_S, d_H$ | Spectral and Hausdorff dimensions of emergent spatial slice ($1 \to 4$) | [§19.1.1](/monograph/output/inflation/19.1/#19.1.1) |
+| $P_{\text{alignment}}$ | Directed out-degree slot alignment probability ($=2^{-6}=0.015625$) | [§19.1.3](/monograph/output/inflation/19.1/#19.1.3) |
+| $N_{\text{active-precursors}}$ | Active directed 2-path precursor abundance ($=2N$) | [§19.1.4](/monograph/output/inflation/19.1/#19.1.4) |
+| $\mathcal{P}$ | Topological parity projection operator breaking bipartite stasis | [§19.1.5](/monograph/output/inflation/19.1/#19.1.5) |
+| $J_{\text{in}}$ | Spontaneous loop nucleation current ($=N/32$) | [§19.1.7](/monograph/output/inflation/19.1/#19.1.7) |
+| $N_3(t)$ | Directed 3-cycle count (emergent macroscopic spatial 3-volume) | [§19.2.1](/monograph/output/inflation/19.2/#19.2.1) |
+| $a(t)$ | Emergent cosmic scale factor ($a(t) \propto N_3(t)^{1/3}$) | [§19.2.1](/monograph/output/inflation/19.2/#19.2.1) |
+| $H(t)$ | Emergent Hubble expansion parameter ($H(t) \equiv \dot{a}(t)/a(t)$) | [§19.2.2](/monograph/output/inflation/19.2/#19.2.2) |
+| $d(u,v)$ | Reconstructed physical distance between graph vertices | [§19.2.3](/monograph/output/inflation/19.2/#19.2.3) |
+| $L(t)$ | Macroscopic hypersurface geodesic separation | [§19.2.4](/monograph/output/inflation/19.2/#19.2.4) |
+| $\rho(t)$ | Intensive 3-cycle density ($N_3(t)/\lvert V(t) \rvert$) | [§19.3.1](/monograph/output/inflation/19.3/#19.3.1) |
+| $\rho_0$ | Frictionless cycle growth threshold density ($> 1/18 \approx 0.0556$) | [§19.3.2](/monograph/output/inflation/19.3/#19.3.2) |
+| $B(v, R)$ | Topological ball of radius $R$ at vertex $v$ | [§19.3.4](/monograph/output/inflation/19.3/#19.3.4) |
+| $\Delta_{G_n}$ | Discrete graph Laplacian converging to manifold Laplacian $\Delta_g$ | [§19.3.6](/monograph/output/inflation/19.3/#19.3.6) |
+| $\varepsilon$ | First inflationary slow-roll parameter ($-\dot{H}/H^2 \approx 0.0125$) | [§19.4.1](/monograph/output/inflation/19.4/#19.4.1) |
+| $\eta(\rho)$ | Second inflationary slow-roll parameter ($-\alpha_{\mathrm{sr}} F'(\rho)/H(\rho) \approx 0.0050$) | [§19.4.4](/monograph/output/inflation/19.4/#19.4.4) |
+| $n_s$ | Primordial scalar spectral index ($= 1 - 2\varepsilon - 2\eta \approx 0.965$) | [§19.4.1](/monograph/output/inflation/19.4/#19.4.1) |
+| $P_{\mathcal{R}}(k)$ | Primordial curvature perturbation power spectrum amplitude at horizon exit | [§19.4.1](/monograph/output/inflation/19.4/#19.4.1) |
+| $D_{\text{noise}}(\rho)$ | Steric-damped stochastic update noise diffusion coefficient | [§19.4.3.1](/monograph/output/inflation/19.4/#19.4.3.1) |
+| $\sigma_0^2$ | Bare quantum rewrite fluctuation amplitude | [§19.4.3.1](/monograph/output/inflation/19.4/#19.4.3.1) |
+| $\Omega_k(t)$ | Macroscopic spatial curvature density parameter ($\Omega_k(t) = \Omega_{k,0} e^{Jt}$) | [§19.5.1](/monograph/output/inflation/19.5/#19.5.1) |
+| $G_{uv}(s)$ | Relational causal propagator resolvent ($\propto 2^{-d(u,v)}$) | [§19.5.5](/monograph/output/inflation/19.5/#19.5.5) |
 
 ---
 
 ---
 
-# Chapter 19: Hot Universe (Nucleosynthesis)
+# Chapter 20: Hot Universe (Nucleosynthesis)
 
 As cosmic inflation decelerates into homeostatic equilibrium, the primordial universe faces the grand challenge of transitioning from a cold, expanding geometric vacuum into a hot, dense thermal plasma populated by matter and radiation. Our shared inquiry demands that we explain how the kinetic energy of rapid graph updates converts into elementary particles and light nuclei without postulating arbitrary scalar decay channels or phenomenological interaction cross-sections. We strip away continuous QFT thermalization models, confronting a discrete causal graph where thermal temperature is not a primitive background field but the macroscopic statistical manifestation of localized topological braid agitations.
 
@@ -4203,7 +4207,7 @@ We resolve this cosmological phase transition by establishing the pre-geometric 
 
 ---
 
-## 19.1 Reheating {#19.1}
+## 20.1 Reheating {#20.1}
 
 Transitioning from exponential inflation to the hot Big Bang epoch presents the fundamental challenge of converting cosmic expansion energy into thermal radiation. In standard cosmology, inflation expands the universe into a supercooled, low-entropy state, requiring a physical mechanism to re-thermalize the vacuum into a dense plasma of relativistic particles. In Quantum Braid Dynamics, thermal energy is not an abstract background field added to space; it represents the statistical distribution of localized graph updating excitations. The primary challenge is to demonstrate how kinetic graph updates relax into thermalized topological braid defects at the end of inflation.
 
@@ -4213,7 +4217,7 @@ We resolve this thermalization problem by establishing the Kinetic Update Relaxa
 
 ---
 
-### 19.1.1 Theorem: Reheating Temperature {#19.1.1}
+### 20.1.1 Theorem: Reheating Temperature {#20.1.1}
 
 :::info[**Derivation of Reheating Temperature from Graph Update Density Attractor and Steric Friction**]
 :::
@@ -4223,7 +4227,7 @@ Given the conditions of **Homeostatic Attractor**, **Steric Friction Energy**, a
 ---
 
 *   **Homeostatic Attractor:** Following inflation, the graph spatial 3-cycle density relaxes to the stable homeostatic attractor $\rho^* \approx 0.037061$ (**Transcendental Balance** <Ref id="5.4.1" label="§5.4.1" />).
-*   **Steric Friction Energy:** Excess spatial update attempts that fail due to local degree saturation are converted into localized topological writhing energy with characteristic efficiency $\eta_{fr} = \phi^{-1} \approx 0.618034$ (**Golden Ratio Control** <Ref id="4.3.2" label="§4.3.2" />).
+*   **Steric Friction Energy:** Excess spatial update attempts that fail due to local degree saturation are converted into localized topological writhing energy. The calculation assumes the conversion efficiency $\eta_{fr} = \phi^{-1} \approx 0.618034$. The friction coefficient enters the update rate separately (**Friction Coefficient** <Ref id="4.4.7" label="§4.4.7" />).
 *   **Thermalization:** At the post-inflationary inflationary horizon energy scale $E_{\mathrm{inf}} = (M_{Pl} H_{\mathrm{end}})^{1/2} \approx 7.5 \times 10^{15}\text{ GeV}$, the maximum thermalized plasma temperature $T_{rh}$ produced by the kinetic relaxation of graph updates is:
 
     $$
@@ -4232,12 +4236,12 @@ Given the conditions of **Homeostatic Attractor**, **Steric Friction Energy**, a
 
     where $g_* = 106.75$ is the effective number of relativistic degrees of freedom, $M_{Pl} = 1.22 \times 10^{19}\text{ GeV}$, and $\left(\frac{30(0.618034)(0.037061)}{\pi^2(106.75)}\right)^{1/4} \approx 0.15981$.
 
-### 19.1.1.1 Commentary: Argument Outline {#19.1.1.1}
+### 20.1.1.1 Commentary: Argument Outline {#20.1.1.1}
 
 :::tip[**Structure of the Reheating Temperature Argument via Steric Friction and Braid Nucleation**]
 :::
 
-The proof proceeds by construction, establishing the **Reheating Temperature** <Ref id="19.1.1" label="§19.1.1" /> by solving the master equation for graph update density relaxation and integrating the resulting braid defect nucleation rates
+The proof proceeds by construction, establishing the **Reheating Temperature** <Ref id="20.1.1" label="§20.1.1" /> by solving the master equation for graph update density relaxation and integrating the resulting braid defect nucleation rates
 ```text
 • 19.1.1 Theorem Reheating Temperature  [by construction]
 │
@@ -4262,21 +4266,21 @@ The thermodynamic transition proceeds from steric graph dynamics to equilibrium 
 
 ---
 
-### 19.1.2 Lemma: Steric Density Relaxation Kinetics {#19.1.2}
+### 20.1.2 Lemma: Steric Density Relaxation Kinetics {#20.1.2}
 
 :::info[**Steric Density Relaxation Kinetics derived from non-linear master equation damping**]
 :::
 
 Given initial edge density $\rho_0 = 0.150$ and steric friction coefficient $\mu = 1.20$, the density relaxation trajectory $\rho(t) = \rho^* + \frac{\rho_0 - \rho^*}{1 + 9\mu (\rho_0 - \rho^*) e^{-6\mu\rho^*} t}$ is established.
 
-### 19.1.2.1 Proof: Steric Density Relaxation Kinetics {#19.1.2.1}
+### 20.1.2.1 Proof: Steric Density Relaxation Kinetics {#20.1.2.1}
 
 :::tip[**Verification of Steric Density Relaxation Kinetics through Solution of Non-Linear Damping ODE**]
 :::
 
 **I. Master Equation Formulation**
 
-Let $\rho(t)$ be the edge density of the spatial sub-graph following inflationary expansion. In the presence of steric friction, graph update kinetics follow the non-linear master equation under **Reheating Temperature** <Ref id="19.1.1" label="§19.1.1" /> and **Steric Density Relaxation Kinetics** <Ref id="19.1.2" label="§19.1.2" />:
+Let $\rho(t)$ be the edge density of the spatial sub-graph following inflationary expansion. In the presence of steric friction, graph update kinetics follow the non-linear master equation under **Reheating Temperature** <Ref id="20.1.1" label="§20.1.1" /> and **Steric Density Relaxation Kinetics** <Ref id="20.1.2" label="§20.1.2" />:
 
 $$
 \frac{\mathrm{d}\rho}{\mathrm{d}t} = -9\mu (\rho - \rho^*)^2 e^{-6\mu\rho^*}
@@ -4310,19 +4314,19 @@ Evaluating with initial edge density $\rho_0 = 0.150$, attractor density $\rho^*
 
 Q.E.D.
 
-### 19.1.2.2 Calculation: Steric Density Relaxation Kinetics {#19.1.2.2}
+### 20.1.2.2 Calculation: Steric Density Relaxation Kinetics {#20.1.2.2}
 
 :::note[**Non-Linear Density ODE Initial Value Problem Solver via Scipy Solve_IVP**]
 :::
 
-Verification of the relaxation kinetics derived in **Steric Density Relaxation Kinetics** <Ref id="19.1.2" label="§19.1.2" /> and the **Steric Density Relaxation Kinetics Proof** <Ref id="19.1.2.1" label="§19.1.2.1" /> is based on the following computational protocols:
+Verification of the relaxation kinetics established in **Steric Density Relaxation Kinetics** <Ref id="20.1.2.1" label="§20.1.2.1" /> and **Steric Density Relaxation Kinetics** <Ref id="20.1.2" label="§20.1.2" /> is based on the following protocols:
 
 1.  **Initialization:** The script defines attractor $\rho^* = 0.037061$, initial density $\rho_0 = 0.150$, and friction coefficient $\mu = 1.20$.
 2.  **Execution:** The algorithm integrates $\frac{\mathrm{d}\rho}{\mathrm{d}t} = -9\mu (\rho - \rho^*)^2 e^{-6\mu\rho^*}$ across $t \in [0, 10^{-15}]\text{ s}$ using the Scipy RK45 solver.
 3.  **Metric:** The calculation verifies numerical RK45 integration against the analytical trajectory $\rho(t)$, matching with relative error $< 10^{-12}\%$.
 
 ```python
-# §19.1.2.2  -  Steric Density Relaxation Kinetics
+# §20.1.2.2  -  Steric Density Relaxation Kinetics
 
 import numpy as np
 import pandas as pd
@@ -4375,7 +4379,7 @@ def run_density_relaxation_simulation():
 
     output_lines = [
         "-" * 72,
-        "§19.1.2.2 Steric Density Relaxation Kinetics",
+        "§20.1.2.2 Steric Density Relaxation Kinetics",
         "-" * 72,
         f"Homeostatic Attractor Fixed Point rho*: {rho_star}",
         f"Initial Post-Inflation Density rho_0: {rho_0}",
@@ -4399,7 +4403,7 @@ if __name__ == "__main__":
 **Simulation Results:**
 ```text
 ------------------------------------------------------------------------
-§19.1.2.2 Steric Density Relaxation Kinetics
+§20.1.2.2 Steric Density Relaxation Kinetics
 ------------------------------------------------------------------------
 Homeostatic Attractor Fixed Point rho*: 0.037061
 Initial Post-Inflation Density rho_0: 0.15
@@ -4419,7 +4423,7 @@ status: pass
 ------------------------------------------------------------------------
 ```
 
-### 19.1.2.3 Commentary: Physical Significance {#19.1.2.3}
+### 20.1.2.3 Commentary: Physical Significance {#20.1.2.3}
 
 :::info[**Physical Significance of Steric Density Relaxation Kinetics**]
 :::
@@ -4430,21 +4434,21 @@ This quadratic relaxation trajectory provides a rigorous pre-geometric mechanism
 
 ---
 
-### 19.1.3 Lemma: Topological Defect Nucleation Rate {#19.1.3}
+### 20.1.3 Lemma: Topological Defect Nucleation Rate {#20.1.3}
 
 :::info[**Topological Defect Nucleation Rate derived from integrated graph relaxation energy**]
 :::
 
-Given the relaxation trajectory $\rho(t)$ established in **Steric Density Relaxation Kinetics** <Ref id="19.1.2" label="§19.1.2" />, the volumetric defect nucleation rate $R_N(t) = \Gamma_{RH} (\rho(t) - \rho^*)^2$ and net integrated defect density $n_N = \int R_N(t) \mathrm{d}t$ are established.
+Given the relaxation trajectory $\rho(t)$ established in **Steric Density Relaxation Kinetics** <Ref id="20.1.2" label="§20.1.2" />, the volumetric defect nucleation rate $R_N(t) = \Gamma_{RH} (\rho(t) - \rho^*)^2$ and net integrated defect density $n_N = \int R_N(t) \mathrm{d}t$ are established.
 
-### 19.1.3.1 Proof: Topological Defect Nucleation Rate {#19.1.3.1}
+### 20.1.3.1 Proof: Topological Defect Nucleation Rate {#20.1.3.1}
 
 :::tip[**Verification of Topological Defect Nucleation Rate through Defect Rate Quadrature**]
 :::
 
 **I. Nucleation Rate Relation & Reheating Rate Constant**
 
-Let $R_N(t)$ be the instantaneous volumetric creation rate of topological braid defects during spatial graph relaxation. Under **Reheating Temperature** <Ref id="19.1.1" label="§19.1.1" /> and **Steric Density Relaxation Kinetics** <Ref id="19.1.2" label="§19.1.2" />, the creation rate is driven by the square of the edge density excess above the homeostatic attractor:
+Let $R_N(t)$ be the instantaneous volumetric creation rate of topological braid defects during spatial graph relaxation. Under **Reheating Temperature** <Ref id="20.1.1" label="§20.1.1" /> and **Steric Density Relaxation Kinetics** <Ref id="20.1.2" label="§20.1.2" />, the creation rate is driven by the square of the edge density excess above the homeostatic attractor:
 
 $$
 R_N(t) = \Gamma_{RH} (\rho(t) - \rho^*)^2
@@ -4484,19 +4488,19 @@ For $t_{end} \gg C_{relax}^{-1}$, the graph settles into the attractor $\rho(t_{
 
 Q.E.D.
 
-### 19.1.3.2 Calculation: Topological Defect Nucleation Rate {#19.1.3.2}
+### 20.1.3.2 Calculation: Topological Defect Nucleation Rate {#20.1.3.2}
 
 :::note[**Numerical Quadrature of Defect Creation Rates via Scipy Trapezoid Integration**]
 :::
 
-Verification of the defect nucleation dynamics established in **Topological Defect Nucleation Rate** <Ref id="19.1.3" label="§19.1.3" /> and the **Topological Defect Nucleation Rate Proof** <Ref id="19.1.3.1" label="§19.1.3.1" /> is based on the following protocols:
+Verification of the defect nucleation dynamics established in **Topological Defect Nucleation Rate** <Ref id="20.1.3.1" label="§20.1.3.1" /> and **Topological Defect Nucleation Rate** <Ref id="20.1.3" label="§20.1.3" /> is based on the following protocols:
 
 1.  **Initialization:** The script defines comonad map frequency $\omega_0 = 1.0 \times 10^{16}\text{ Hz}$ and transition constant $\Gamma_{RH} = 8.2706 \times 10^{16}\text{ s}^{-1}$.
 2.  **Execution:** The algorithm evaluates instantaneous nucleation rates $R_N(t)$ across the density relaxation trajectory and performs numerical trapezoidal quadrature to calculate $n_N$.
 3.  **Metric:** The calculation verifies numerical trapezoidal integration against the analytical closed-form integral, matching with relative error $< 10^{-6}\%$.
 
 ```python
-# §19.1.3.2  -  Topological Defect Nucleation Rate
+# §20.1.3.2  -  Topological Defect Nucleation Rate
 
 import numpy as np
 import pandas as pd
@@ -4554,7 +4558,7 @@ def run_defect_nucleation_simulation():
 
     output_lines = [
         "-" * 72,
-        "§19.1.3.2 Topological Defect Nucleation Rate",
+        "§20.1.3.2 Topological Defect Nucleation Rate",
         "-" * 72,
         f"Comonad Frequency Scale omega_0: {omega_0:.4e} Hz",
         f"Reheating Transition Constant Gamma_RH: {gamma_rh:.4e} s^-1",
@@ -4579,7 +4583,7 @@ if __name__ == "__main__":
 **Simulation Results:**
 ```text
 ------------------------------------------------------------------------
-§19.1.3.2 Topological Defect Nucleation Rate
+§20.1.3.2 Topological Defect Nucleation Rate
 ------------------------------------------------------------------------
 Comonad Frequency Scale omega_0: 1.0000e+16 Hz
 Reheating Transition Constant Gamma_RH: 8.2706e+16 s^-1
@@ -4600,7 +4604,7 @@ status: pass
 ------------------------------------------------------------------------
 ```
 
-### 19.1.3.3 Commentary: Physical Significance {#19.1.3.3}
+### 20.1.3.3 Commentary: Physical Significance {#20.1.3.3}
 
 :::info[**Physical Significance of Defect Nucleation and Energy Partitioning**]
 :::
@@ -4611,25 +4615,25 @@ This self-limiting relaxation prevents arbitrary runaway thermalization while gu
 
 ---
 
-### 19.1.4 Lemma: Braid Combinatorial Dominance {#19.1.4}
+### 20.1.4 Lemma: Braid Combinatorial Dominance {#20.1.4}
 
 :::info[**Braid Combinatorial Dominance established through exponential Boltzmann decay of topological crossing energy**]
 :::
 
 Given the energetic cost of embedding topological crossings into the causal graph, the relative creation probability $P(C) \propto \exp(-\Delta C \ln 3)$ of a topological braid excitation during reheating is established, ensuring that minimal $C_{min} = 3$ right-handed Majorana neutrino braids constitute over $99.9\%$ of created states.
 
-### 19.1.4.1 Proof: Braid Combinatorial Dominance {#19.1.4.1}
+### 20.1.4.1 Proof: Braid Combinatorial Dominance {#20.1.4.1}
 
 :::tip[**Verification of Braid Combinatorial Dominance via Boltzmann Weighting of Crossing Invariants**]
 :::
 
 **I. Artin Braid Group Enumeration**
 
-Let $N(C)$ be the number of distinct, irreducible braid topologies on 3 strands with crossing complexity $C$. Under Artin braid group $B_3$ algebra with elementary generators $\sigma_1, \sigma_2$, the growth of distinct non-equivalent reduced words scales as $N(C) = 2 \cdot 3^{C-1}$ under **Braid Combinatorial Dominance** <Ref id="19.1.4" label="§19.1.4" />.
+Let $N(C)$ be the number of distinct, irreducible braid topologies on 3 strands with crossing complexity $C$. Under Artin braid group $B_3$ algebra with elementary generators $\sigma_1, \sigma_2$, the growth of distinct non-equivalent reduced words scales as $N(C) = 2 \cdot 3^{C-1}$ under **Braid Combinatorial Dominance** <Ref id="20.1.4" label="§20.1.4" />.
 
 **II. Topological Boltzmann Weighting & Partition Function**
 
-The topological energy required to insert $C$ crossings into the hypergraph is proportional to the total writhe energy $E(C) = \kappa_{top} C$, where $\kappa_{top} = \beta_{top} T_{eff}$ (**Reheating Temperature** <Ref id="19.1.1" label="§19.1.1" />). The thermal probability of nucleating a braid of complexity $C$ is weighted by the microstate density:
+The topological energy required to insert $C$ crossings into the hypergraph is proportional to the total writhe energy $E(C) = \kappa_{top} C$, where $\kappa_{top} = \beta_{top} T_{eff}$ (**Reheating Temperature** <Ref id="20.1.1" label="§20.1.1" />). The thermal probability of nucleating a braid of complexity $C$ is weighted by the microstate density:
 
 $$
 P(C) = \frac{N(C) \exp\left( -\beta_{top} C \right)}{Z_{top}} = \frac{2 \cdot 3^{C-1} \exp\left( -\beta_{top} C \right)}{Z_{top}}
@@ -4659,7 +4663,7 @@ Summing the total probability distribution demonstrates that the $C_{min} = 3$ r
 
 Q.E.D.
 
-### 19.1.4.2 Commentary: Physical Significance {#19.1.4.2}
+### 20.1.4.2 Commentary: Physical Significance {#20.1.4.2}
 
 :::info[**Origin of the Primordial Particle Spectrum**]
 :::
@@ -4670,41 +4674,41 @@ Statistical suppression of higher-complexity states prevents the overproduction 
 
 ---
 
-### 19.1.5 Proof: Reheating Temperature {#19.1.5}
+### 20.1.5 Proof: Reheating Temperature {#20.1.5}
 
 :::tip[**Verification of Reheating Temperature through Phase Space Integration of Braid Nucleation Rates**]
 :::
 
 **I. Phase Space Integration**
 
-Integrating the defect creation rates over the transition interval where the graph settles into the stable attractor $\rho^*$ yields the total number density of nucleated topological excitations as established in **Steric Density Relaxation Kinetics** <Ref id="19.1.2" label="§19.1.2" /> and **Topological Defect Nucleation Rate** <Ref id="19.1.3" label="§19.1.3" />.
+Integrating the defect creation rates over the transition interval where the graph settles into the stable attractor $\rho^*$ yields the total number density of nucleated topological excitations as established in **Steric Density Relaxation Kinetics** <Ref id="20.1.2" label="§20.1.2" /> and **Topological Defect Nucleation Rate** <Ref id="20.1.3" label="§20.1.3" />.
 
 **II. Attractor State Selection**
 
-Using the combinatorial multiplicity of 3-ribbon braids, the decay of excess connectivity is statistically dominated by the production of $N_R$ states as verified in **Braid Combinatorial Dominance** <Ref id="19.1.4" label="§19.1.4" /> (via the **Braid Combinatorial Dominance Proof** <Ref id="19.1.4.1" label="§19.1.4.1" />).
+Using the combinatorial multiplicity of 3-ribbon braids, the decay of excess connectivity is statistically dominated by the production of $N_R$ states (**Braid Combinatorial Dominance** <Ref id="20.1.4" label="§20.1.4" />).
 
 **III. Final Condensate Verification**
 
-Combining the integrated defect rate $n_N$ with the statistical weight $P(C_{min}=3)$ proves that the post-inflationary vacuum is overwhelmingly populated by a hot, decaying plasma of heavy Majorana neutrinos $N_R$ with mass scale $M_R \sim 10^{16}\text{ GeV}$, achieving the derived **Reheating Temperature** <Ref id="19.1.1" label="§19.1.1" /> ($T_{rh} \approx 1.2 \times 10^{15}\text{ GeV}$).
+Combining the integrated defect rate $n_N$ with the statistical weight $P(C_{min}=3)$ proves that the post-inflationary vacuum is overwhelmingly populated by a hot, decaying plasma of heavy Majorana neutrinos $N_R$ with mass scale $M_R \sim 10^{16}\text{ GeV}$, achieving the derived **Reheating Temperature** <Ref id="20.1.1" label="§20.1.1" /> ($T_{rh} \approx 1.2 \times 10^{15}\text{ GeV}$).
 
 Q.E.D.
 
 ---
 
-### 19.1.Z Implications and Synthesis {#19.1.Z}
+### 20.1.Z Implications and Synthesis {#20.1.Z}
 
 :::note[**Reheating Dynamics Synthesis**]
 :::
 
-A pre-geometric explanation for the origin of the thermal bath in the early universe is established by the **Reheating Temperature** <Ref id="19.1.1" label="§19.1.1" /> derivation. By anchoring the transition scale to the homeostatic density attractor $\rho^* \approx 0.037061$, the framework eliminates the need for ad-hoc scalar field decay couplings, deriving the energy conversion mechanism directly from the kinetic braking of spatial updates under steric friction across early graph states.
+A pre-geometric explanation for the origin of the thermal bath in the early universe is established by the **Reheating Temperature** <Ref id="20.1.1" label="§20.1.1" /> derivation. By anchoring the transition scale to the homeostatic density attractor $\rho^* \approx 0.037061$, the framework eliminates the need for ad-hoc scalar field decay couplings, deriving the energy conversion mechanism directly from the kinetic braking of spatial updates under steric friction across early graph states.
 
-The nucleation of topological defects during this phase is governed by the equilibrium rate equations established in **Steric Density Relaxation Kinetics** <Ref id="19.1.2" label="§19.1.2" /> and **Topological Defect Nucleation Rate** <Ref id="19.1.3" label="§19.1.3" />. Rather than producing arbitrary geometric irregularities, steric friction selectively channels graph relaxation energy into coherent structural defects. This dynamical balance prevents run-away defect growth and regulates the total energy density transferred to the emergent particle spectrum.
+The nucleation of topological defects during this phase is governed by the equilibrium rate equations established in **Steric Density Relaxation Kinetics** <Ref id="20.1.2" label="§20.1.2" /> and **Topological Defect Nucleation Rate** <Ref id="20.1.3" label="§20.1.3" />. Rather than producing arbitrary geometric irregularities, steric friction selectively channels graph relaxation energy into coherent structural defects. This dynamical balance prevents run-away defect growth and regulates the total energy density transferred to the emergent particle spectrum.
 
-Exponential complexity suppression isolates the minimally twisted charge-neutral 3-ribbon braid ($N_R$) as the primary component of the post-inflationary plasma (**Braid Combinatorial Dominance** <Ref id="19.1.4" label="§19.1.4" />). As the graph settles into the homeostatic fixed point, this kinetic relaxation populates the early universe with a clean primordial particle spectrum, setting the stage for subsequent leptogenesis and baryogenesis.
+Exponential complexity suppression isolates the minimally twisted charge-neutral 3-ribbon braid ($N_R$) as the primary component of the post-inflationary plasma (**Braid Combinatorial Dominance** <Ref id="20.1.4" label="§20.1.4" />). As the graph settles into the homeostatic fixed point, this kinetic relaxation populates the early universe with a clean primordial particle spectrum, setting the stage for subsequent leptogenesis and baryogenesis.
 
 ---
 
-## 19.2 Baryogenesis {#19.2}
+## 20.2 Baryogenesis {#20.2}
 
 Reheating the vacuum into a hot thermal plasma creates the primordial particle background, but explaining the observed universe requires resolving the Baryon Asymmetry Paradox. In standard particle physics, matter and antimatter are created in equal abundance, predicting that complete annihilation during cosmic cooling would leave a universe filled exclusively with radiation. In Quantum Braid Dynamics, the matter-antimatter asymmetry cannot be explained by ad hoc initial conditions; it must emerge from fundamental topological graph dynamics. The central challenge is to derive the observed baryon-to-photon ratio $\eta \sim 10^{-10}$ from discrete graph topology and causal timestamp asymmetry.
 
@@ -4714,7 +4718,7 @@ We resolve the matter-antimatter asymmetry by deriving Topological Leptogenesis 
 
 ---
 
-### 19.2.1 Theorem: Sakharov Compliance {#19.2.1}
+### 20.2.1 Theorem: Sakharov Compliance {#20.2.1}
 
 :::info[**Derivation of Baryon Asymmetry from Leptogenesis, Topological CP Violation, and Sphaleron Redistribution**]
 :::
@@ -4733,12 +4737,12 @@ Given the conditions of **Non-Equilibrium Decays**, **Topological CP Violation**
 
     where $C_{sph} = \frac{28}{79} \approx 0.35443$ is the electroweak sphaleron conversion factor.
 
-### 19.2.1.1 Commentary: Argument Outline {#19.2.1.1}
+### 20.2.1.1 Commentary: Argument Outline {#20.2.1.1}
 
 :::tip[**Structure of the Sakharov Compliance Argument via Leptogenesis and Sphaleron Redistribution**]
 :::
 
-The proof proceeds by construction, establishing the **Sakharov Compliance** <Ref id="19.2.1" label="§19.2.1" /> by evaluating the CP-violating decay asymmetry of heavy Majorana neutrino braids and calculating the subsequent electroweak sphaleron redistribution fraction.
+The proof proceeds by construction, establishing the **Sakharov Compliance** <Ref id="20.2.1" label="§20.2.1" /> by evaluating the CP-violating decay asymmetry of heavy Majorana neutrino braids and calculating the subsequent electroweak sphaleron redistribution fraction.
 
 ```text
 • 19.2.1 Theorem Sakharov Compliance  [by construction]
@@ -4762,21 +4766,21 @@ The proof proceeds by construction, establishing the **Sakharov Compliance** <Re
 
 ---
 
-### 19.2.2 Lemma: Topological CP Phase Quantization {#19.2.2}
+### 20.2.2 Lemma: Topological CP Phase Quantization {#20.2.2}
 
 :::info[**Quantization of Microscopic CP Phase derived from 3-Ribbon Braid Writhe Vector Geometry**]
 :::
 
-Given the 3-ribbon braid writhe vector $w_{top} \in \mathbb{Z}$ (**Sakharov Compliance** <Ref id="19.2.1" label="§19.2.1" />), the microscopic CP-violating interference phase $\delta = \frac{2\pi}{3} w_{top}$ is established.
+Given the 3-ribbon braid writhe vector $w_{top} \in \mathbb{Z}$ (**Sakharov Compliance** <Ref id="20.2.1" label="§20.2.1" />), the microscopic CP-violating interference phase $\delta = \frac{2\pi}{3} w_{top}$ is established.
 
-### 19.2.2.1 Proof: Topological CP Phase Quantization {#19.2.2.1}
+### 20.2.2.1 Proof: Topological CP Phase Quantization {#20.2.2.1}
 
 :::tip[**Verification of CP Phase Quantization through Braid Crossing Matrix Operator Analysis**]
 :::
 
 **I. Ribbon Crossing Operator**
 
-Let the 3-strand braid generator $B_3$ possess crossing matrix eigenvalues $\lambda_k = e^{i (2\pi/3) k}$ for $k \in \{0, 1, 2\}$ under **Sakharov Compliance** <Ref id="19.2.1" label="§19.2.1" /> and **Topological CP Phase Quantization** <Ref id="19.2.2" label="§19.2.2" />.
+Let the 3-strand braid generator $B_3$ possess crossing matrix eigenvalues $\lambda_k = e^{i (2\pi/3) k}$ for $k \in \{0, 1, 2\}$ under **Sakharov Compliance** <Ref id="20.2.1" label="§20.2.1" /> and **Topological CP Phase Quantization** <Ref id="20.2.2" label="§20.2.2" />.
 
 **II. Writhe Invariant Projection**
 
@@ -4792,19 +4796,19 @@ For the fundamental right-handed Majorana neutrino braid ($w_{top} = 1$), the in
 
 Q.E.D.
 
-### 19.2.2.2 Calculation: Topological CP Phase Integration {#19.2.2.2}
+### 20.2.2.2 Calculation: Topological CP Phase Integration {#20.2.2.2}
 
 :::note[**Topological CP Phase Integration via Braid Interference Operators**]
 :::
 
-Verification of the CP asymmetry parameter derived in **Topological CP Phase Quantization** <Ref id="19.2.2" label="§19.2.2" /> and the **Topological CP Phase Quantization Proof** <Ref id="19.2.2.1" label="§19.2.2.1" /> is based on the following computational protocols:
+Verification of the CP asymmetry parameter established in **Topological CP Phase Quantization** <Ref id="20.2.2.1" label="§20.2.2.1" /> and **Topological CP Phase Quantization** <Ref id="20.2.2" label="§20.2.2" /> is based on the following protocols:
 
 1.  **Initialization:** The script sets writhe $w_{top} = 1$, phase $\delta = 2\pi/3$, Majorana mass $M_R = 10^{16}\text{ GeV}$, and neutrino mass $m_\nu = 0.05\text{ eV}$.
 2.  **Execution:** The algorithm integrates the loop asymmetry expression $\epsilon_{CP} = \frac{3}{16\pi} \frac{m_\nu M_R}{v^2} d_{loop} \sin(\delta)$ across $M_R \in [10^{14}, 10^{17}]\text{ GeV}$.
 3.  **Metric:** The calculation yields $\epsilon_{CP} = 2.4291 \times 10^{-6}$ and $Y_{B-L} = 2.2755 \times 10^{-8}$, matching leptogenesis analytical limits with relative error $< 10^{-4}\%$.
 
 ```python
-# §19.2.2.2  -  Topological CP Phase Integration
+# §20.2.2.2  -  Topological CP Phase Integration
 
 import numpy as np
 import pandas as pd
@@ -4849,7 +4853,7 @@ def calculate_cp_asymmetry():
 
     output_lines = [
         "-" * 72,
-        "§19.2.2.2 Topological CP Phase Integration",
+        "§20.2.2.2 Topological CP Phase Integration",
         "-" * 72,
         f"Topological Braid Writhe w_top: {w_top}",
         f"Derived CP Phase delta: {delta:.6f} rad (2pi/3)",
@@ -4875,7 +4879,7 @@ if __name__ == "__main__":
 **Simulation Results:**
 ```text
 ------------------------------------------------------------------------
-§19.2.2.2 Topological CP Phase Integration
+§20.2.2.2 Topological CP Phase Integration
 ------------------------------------------------------------------------
 Topological Braid Writhe w_top: 1
 Derived CP Phase delta: 2.094395 rad (2pi/3)
@@ -4898,7 +4902,7 @@ status: pass
 ------------------------------------------------------------------------
 ```
 
-### 19.2.2.3 Commentary: Geometric Origin of Time Asymmetry {#19.2.2.3}
+### 20.2.2.3 Commentary: Geometric Origin of Time Asymmetry {#20.2.2.3}
 
 :::info[**Geometric Origin of Time Asymmetry in Pre-Geometric Graphs**]
 :::
@@ -4909,21 +4913,21 @@ This topological phase quantization guarantees that CP-violating amplitude inter
 
 ---
 
-### 19.2.3 Lemma: Majorana Decay Asymmetry Parameter {#19.2.3}
+### 20.2.3 Lemma: Majorana Decay Asymmetry Parameter {#20.2.3}
 
 :::info[**Majorana Decay Asymmetry Parameter derived from 1-loop braid interference**]
 :::
 
 Given the quantized CP phase $\delta = 2\pi/3$, Majorana mass $M_R = 10^{16}\text{ GeV}$, light neutrino mass $m_\nu = 0.05\text{ eV}$, and Higgs vacuum expectation value $v = 246\text{ GeV}$, the microscopic decay asymmetry parameter $\epsilon_{CP} = \frac{3}{16\pi} \frac{m_\nu M_R}{v^2} d_{loop} \sin(\delta) \approx 2.429 \times 10^{-6}$ is established.
 
-### 19.2.3.1 Proof: Majorana Decay Asymmetry Parameter {#19.2.3.1}
+### 20.2.3.1 Proof: Majorana Decay Asymmetry Parameter {#20.2.3.1}
 
 :::tip[**Verification of Majorana Decay Asymmetry Parameter through Braid Loop Interference Analysis**]
 :::
 
 **I. Tree-Level and 1-Loop Braid Amplitude Decomposition**
 
-Let the decay amplitude of a heavy Majorana neutrino braid $N_R$ into a lepton braid $L$ and Higgs scalar $H$ be expressed as a superposition of tree-level and 1-loop self-energy/vertex rewrites under **Majorana Decay Asymmetry Parameter** <Ref id="19.2.3" label="§19.2.3" /> (referencing **Sakharov Compliance** <Ref id="19.2.1" label="§19.2.1" />):
+Let the decay amplitude of a heavy Majorana neutrino braid $N_R$ into a lepton braid $L$ and Higgs scalar $H$ be expressed as a superposition of tree-level and 1-loop self-energy/vertex rewrites under **Majorana Decay Asymmetry Parameter** <Ref id="20.2.3" label="§20.2.3" /> (referencing **Sakharov Compliance** <Ref id="20.2.1" label="§20.2.1" />):
 
 $$
 \mathcal{A}(N_R \to L H) = g_1 \mathcal{A}_0 + g_1 (g_1^\dagger g_1)_{11} \mathcal{A}_{loop} e^{i\delta}
@@ -4961,7 +4965,7 @@ $$
 
 Q.E.D.
 
-### 19.2.3.2 Commentary: Physical Significance {#19.2.3.2}
+### 20.2.3.2 Commentary: Physical Significance {#20.2.3.2}
 
 :::info[**Physical Significance of CP-Asymmetry Parameter**]
 :::
@@ -4972,21 +4976,21 @@ This topological origin ensures that CP violation is an intrinsic structural fea
 
 ---
 
-### 19.2.4 Lemma: Electroweak Sphaleron Chemical Equilibrium {#19.2.4}
+### 20.2.4 Lemma: Electroweak Sphaleron Chemical Equilibrium {#20.2.4}
 
 :::info[**Electroweak Sphaleron Chemical Equilibrium derived from high-temperature gauge anomalies**]
 :::
 
 Given $N_f = 3$ fermion generations and $N_H = 1$ Higgs doublet, the electroweak sphaleron conversion factor $C_{sph} = \frac{B}{B-L} = \frac{8N_f + 4N_H}{22N_f + 13N_H} = \frac{28}{79} \approx 0.3544$ is established.
 
-### 19.2.4.1 Proof: Electroweak Sphaleron Chemical Equilibrium {#19.2.4.1}
+### 20.2.4.1 Proof: Electroweak Sphaleron Chemical Equilibrium {#20.2.4.1}
 
 :::tip[**Verification of Electroweak Sphaleron Chemical Equilibrium through Null-Space Analysis**]
 :::
 
 **I. High-Temperature Chemical Potential Relations**
 
-Let $\mu_q, \mu_u, \mu_d, \mu_l, \mu_e, \mu_H$ be the chemical potentials for quark doublets, up-type singlets, down-type singlets, lepton doublets, charged lepton singlets, and Higgs doublets at $T > T_{EW}$ under **Sakharov Compliance** <Ref id="19.2.1" label="§19.2.1" />. Fast gauge and Yukawa interactions enforce:
+Let $\mu_q, \mu_u, \mu_d, \mu_l, \mu_e, \mu_H$ be the chemical potentials for quark doublets, up-type singlets, down-type singlets, lepton doublets, charged lepton singlets, and Higgs doublets at $T > T_{EW}$ under **Sakharov Compliance** <Ref id="20.2.1" label="§20.2.1" />. Fast gauge and Yukawa interactions enforce:
 
 1.  $SU(3)_C$ color neutrality: $2\mu_q - \mu_u - \mu_d = 0 \implies \mu_d = 2\mu_q - \mu_u$
 2.  Yukawa equilibrium: $\mu_u = \mu_q + \mu_H$, $\mu_d = \mu_q - \mu_H$, $\mu_e = \mu_l - \mu_H$
@@ -5014,7 +5018,7 @@ $$
 
 **III. Sphaleron Conversion Fraction Calculation**
 
-Expressing total Baryon number $B = N_f(2\mu_q + \mu_u + \mu_d) = 4 N_f \mu_q$ and total $B - L$ charge $B - L = 4 N_f \mu_q - N_f(2\mu_l + \mu_e)$ under **Electroweak Sphaleron Chemical Equilibrium** <Ref id="19.2.4" label="§19.2.4" />:
+Expressing total Baryon number $B = N_f(2\mu_q + \mu_u + \mu_d) = 4 N_f \mu_q$ and total $B - L$ charge $B - L = 4 N_f \mu_q - N_f(2\mu_l + \mu_e)$ under **Electroweak Sphaleron Chemical Equilibrium** <Ref id="20.2.4" label="§20.2.4" />:
 
 $$
 B - L = 4 N_f \mu_q - N_f \Big[ 2(-3\mu_q) + (-3\mu_q - \mu_H) \Big] = 4 N_f \mu_q + 9 N_f \mu_q + N_f \mu_H = 13 N_f \mu_q + N_f \mu_H
@@ -5040,19 +5044,19 @@ $$
 
 Q.E.D.
 
-### 19.2.4.2 Calculation: Electroweak Sphaleron Chemical Equilibrium {#19.2.4.2}
+### 20.2.4.2 Calculation: Electroweak Sphaleron Chemical Equilibrium {#20.2.4.2}
 
 :::note[**Linear System Solver for High-Temperature Electroweak Sphaleron Equilibrium via NumPy**]
 :::
 
-Verification of the sphaleron conversion factor derived in **Electroweak Sphaleron Chemical Equilibrium** <Ref id="19.2.4" label="§19.2.4" /> and the **Electroweak Sphaleron Chemical Equilibrium Proof** <Ref id="19.2.4.1" label="§19.2.4.1" /> is based on the following computational protocols:
+Verification of the sphaleron conversion factor established in **Electroweak Sphaleron Chemical Equilibrium** <Ref id="20.2.4.1" label="§20.2.4.1" /> and **Electroweak Sphaleron Chemical Equilibrium** <Ref id="20.2.4" label="§20.2.4" /> is based on the following protocols:
 
 1.  **Initialization:** The script defines the linear constraint matrix representing gauge, Yukawa, and sphaleron zero-mode conditions for $N_f = 3$ families and $N_H = 1$ Higgs doublet.
 2.  **Execution:** The algorithm solves the chemical equilibrium system to determine the null space vector $\mathbf{\mu}_{eq}$.
 3.  **Metric:** The calculation evaluates the exact ratio $C_{sph} = \frac{B}{B-L} = \frac{28}{79} \approx 0.354430$ and final baryon-to-photon ratio $\eta = 6.1058 \times 10^{-10}$, confirming relative deviation $< 0.25\%$ from Planck 2020 observation.
 
 ```python
-# §19.2.4.2  -  Electroweak Sphaleron Chemical Equilibrium
+# §20.2.4.2  -  Electroweak Sphaleron Chemical Equilibrium
 
 import numpy as np
 import pandas as pd
@@ -5100,7 +5104,7 @@ def calculate_sphaleron_conversion():
 
     output_lines = [
         "-" * 72,
-        "§19.2.4.2 Electroweak Sphaleron Chemical Equilibrium",
+        "§20.2.4.2 Electroweak Sphaleron Chemical Equilibrium",
         "-" * 72,
         f"Fermion Generations N_f: {N_f}",
         f"Higgs Doublets N_H: {N_H}",
@@ -5127,7 +5131,7 @@ if __name__ == "__main__":
 **Simulation Results:**
 ```text
 ------------------------------------------------------------------------
-§19.2.4.2 Electroweak Sphaleron Chemical Equilibrium
+§20.2.4.2 Electroweak Sphaleron Chemical Equilibrium
 ------------------------------------------------------------------------
 Fermion Generations N_f: 3
 Higgs Doublets N_H: 1
@@ -5148,7 +5152,7 @@ status: pass
 ------------------------------------------------------------------------
 ```
 
-### 19.2.4.3 Commentary: Sphaleron Efficiency and Baryon Yield {#19.2.4.3}
+### 20.2.4.3 Commentary: Sphaleron Efficiency and Baryon Yield {#20.2.4.3}
 
 :::info[**Commentary on Sphaleron Efficiency**]
 :::
@@ -5159,14 +5163,14 @@ The exact conversion ratio $C_{sph} = 28/79 \approx 0.3544$ is determined entire
 
 ---
 
-### 19.2.5 Proof: Sakharov Compliance {#19.2.5}
+### 20.2.5 Proof: Sakharov Compliance {#20.2.5}
 
 :::tip[**Verification of Baryon Asymmetry Magnitude through Interference Calculation of Braid Decay Amplitudes**]
 :::
 
 **I. Decay Asymmetry Calculation**
 
-Evaluated under **Sakharov Compliance** <Ref id="19.2.1" label="§19.2.1" /> and **Topological CP Phase Quantization** <Ref id="19.2.2" label="§19.2.2" />, the microscopic interference phase $\delta = 2\pi/3$ is established. The resulting asymmetry parameter $\epsilon_{CP} = \frac{3}{16\pi} \frac{m_\nu M_R}{v^2} d_{loop} \sin(\delta) \approx 2.429 \times 10^{-6}$ is derived in **Majorana Decay Asymmetry Parameter** <Ref id="19.2.3" label="§19.2.3" />.
+Evaluated under **Sakharov Compliance** <Ref id="20.2.1" label="§20.2.1" /> and **Topological CP Phase Quantization** <Ref id="20.2.2" label="§20.2.2" />, the microscopic interference phase $\delta = 2\pi/3$ is established. The resulting asymmetry parameter $\epsilon_{CP} = \frac{3}{16\pi} \frac{m_\nu M_R}{v^2} d_{loop} \sin(\delta) \approx 2.429 \times 10^{-6}$ is derived in **Majorana Decay Asymmetry Parameter** <Ref id="20.2.3" label="§20.2.3" />.
 
 **II. Out-of-Equilibrium Decay Integration**
 
@@ -5174,26 +5178,26 @@ Integrating the Boltzmann equations for $N_R$ decay with washout parameter $K = 
 
 **III. Observation Match**
 
-Multiplying $Y_{B-L}$ by the sphaleron conversion factor $C_{sph} = 28/79$ as derived in **Electroweak Sphaleron Chemical Equilibrium** <Ref id="19.2.4" label="§19.2.4" /> (via the **Electroweak Sphaleron Chemical Equilibrium Proof** <Ref id="19.2.4.1" label="§19.2.4.1" />) provides the total baryon yield. Converting to the photon ratio $\eta = 7.04 \times C_{sph} \times Y_{B-L}$ yields $\eta = \frac{n_B - n_{\bar{B}}}{n_\gamma} = 6.106 \times 10^{-10}$, satisfying **Sakharov Compliance** <Ref id="19.2.1" label="§19.2.1" />. This matches the observed cosmological value $\eta_{obs} = (6.12 \pm 0.04) \times 10^{-10}$ with high precision ($0.23\%$ deviation).
+Multiplying $Y_{B-L}$ by the sphaleron conversion factor $C_{sph} = 28/79$ (**Electroweak Sphaleron Chemical Equilibrium** <Ref id="20.2.4" label="§20.2.4" />) provides the total baryon yield. Converting to the photon ratio $\eta = 7.04 \times C_{sph} \times Y_{B-L}$ yields $\eta = \frac{n_B - n_{\bar{B}}}{n_\gamma} = 6.106 \times 10^{-10}$, satisfying **Sakharov Compliance** <Ref id="20.2.1" label="§20.2.1" />. This matches the observed cosmological value $\eta_{obs} = (6.12 \pm 0.04) \times 10^{-10}$ with high precision ($0.23\%$ deviation).
 
 Q.E.D.
 
 ---
 
-### 19.2.Z Implications and Synthesis {#19.2.Z}
+### 20.2.Z Implications and Synthesis {#20.2.Z}
 
 :::note[**Baryogenesis Dynamics Synthesis**]
 :::
 
-Chiral braid decay satisfies the **Sakharov Conditions** <Ref id="19.2.1" label="§19.2.1" /> to establish a pre-geometric explanation for the baryon asymmetry of the universe. By anchoring out-of-equilibrium dynamics to post-inflationary cosmic cooling, the model eliminates the need for ad-hoc scalar decay channels, deriving matter dominance directly from the non-equilibrium decay of heavy right-handed Majorana neutrino braids.
+Chiral braid decay satisfies the Sakharov conditions (**Sakharov Compliance** <Ref id="20.2.1" label="§20.2.1" />) to establish a pre-geometric explanation for the baryon asymmetry of the universe. By anchoring out-of-equilibrium dynamics to post-inflationary cosmic cooling, the model eliminates the need for ad-hoc scalar decay channels, deriving matter dominance directly from the non-equilibrium decay of heavy right-handed Majorana neutrino braids.
 
-The microscopic CP-violating phase is fixed by the topological chirality of intermediate loop graph crossings (**Topological CP Phase Quantization** <Ref id="19.2.2" label="§19.2.2" />) and (**Majorana Decay Asymmetry Parameter** <Ref id="19.2.3" label="§19.2.3" />). Rather than inserting arbitrary CP-violating phases by hand, the interference phase $\delta = \frac{2\pi}{3} w_{top}$ reflects the intrinsic crossing geometry of the 3-ribbon braid structure, yielding a stable microscopic asymmetry $\epsilon_{CP} \approx 2.429 \times 10^{-6}$.
+The microscopic CP-violating phase is fixed by the topological chirality of intermediate loop graph crossings (**Topological CP Phase Quantization** <Ref id="20.2.2" label="§20.2.2" />) and (**Majorana Decay Asymmetry Parameter** <Ref id="20.2.3" label="§20.2.3" />). Rather than inserting arbitrary CP-violating phases by hand, the interference phase $\delta = \frac{2\pi}{3} w_{top}$ reflects the intrinsic crossing geometry of the 3-ribbon braid structure, yielding a stable microscopic asymmetry $\epsilon_{CP} \approx 2.429 \times 10^{-6}$.
 
-Electroweak sphaleron transitions subsequently redistribute this initial leptonic asymmetry into a permanent baryonic surplus while preserving topological $B-L$ invariants (**Electroweak Sphaleron Chemical Equilibrium** <Ref id="19.2.4" label="§19.2.4" />). The exact conversion factor $C_{sph} = 28/79$ guarantees that the final baryon-to-photon ratio $\eta \approx 6.11 \times 10^{-10}$ is determined entirely by graph combinatorics and Standard Model field content, establishing the initial matter distribution for primordial nucleosynthesis.
+Electroweak sphaleron transitions subsequently redistribute this initial leptonic asymmetry into a permanent baryonic surplus while preserving topological $B-L$ invariants (**Electroweak Sphaleron Chemical Equilibrium** <Ref id="20.2.4" label="§20.2.4" />). The exact conversion factor $C_{sph} = 28/79$ guarantees that the final baryon-to-photon ratio $\eta \approx 6.11 \times 10^{-10}$ is determined entirely by graph combinatorics and Standard Model field content, establishing the initial matter distribution for primordial nucleosynthesis.
 
 ---
 
-## 19.3 Hadron Mass Splitting {#19.3}
+## 20.3 Hadron Mass Splitting {#20.3}
 
 Generating a baryonic surplus through topological leptogenesis establishes the matter-dominated background, but predicting light element abundances requires explaining the internal mass structure of hadrons. In nuclear physics, the stability of atomic matter depends critically on the rest mass difference between the neutron and the proton ($\Delta m_{np} \approx 1.293\text{ MeV}$). If the neutron were lighter than the proton, protons would undergo rapid beta decay into neutrons, preventing the formation of hydrogen and complex chemistry. In Quantum Braid Dynamics, this nucleon mass splitting must emerge directly from discrete braid geometry.
 
@@ -5203,7 +5207,7 @@ We resolve the origin of hadronic mass differentials by deriving Topological Mas
 
 ---
 
-### 19.3.1 Definition: Topological Mass Splitting {#19.3.1}
+### 20.3.1 Definition: Topological Mass Splitting {#20.3.1}
 
 :::tip[**Derivation of Hadronic Mass Splitting from Torsional Writhe Energy and Isospin Geometric Sharing**]
 :::
@@ -5220,7 +5224,7 @@ We resolve the origin of hadronic mass differentials by deriving Topological Mas
     *   Down Quark ($d$): Writhe vector $\boldsymbol{w}_d = (0, 0, -1)$, total crossing writhe $W_{twist}(d) = -1$, electric charge $Q_d = -1/3$ (**Low-Complexity Lepton Spectrum** <Ref id="7.3.8" label="§7.3.8" />).
 *   **Geometric Isospin Sharing:** When two constituent quark strands possess parallel twist vectors in a composite knot, they share structural boundary cycles in the graph under local rewrite rule $\mathcal{R}_{merge}$, reducing their combined complexity cost. Antiparallel or orthogonal twists cannot share boundary edges ($N_{shared} = 0$), maintaining their full independent self-energy.
 
-### 19.3.1.1 Commentary: Topological Mass Splitting {#19.3.1.1}
+### 20.3.1.1 Commentary: Topological Mass Splitting {#20.3.1.1}
 
 :::info[**Physical Origin of Hadronic Mass Differences**]
 :::
@@ -5231,7 +5235,7 @@ The distinction between total crossing writhe $W_{twist}$ and electric charge $Q
 
 ---
 
-### 19.3.2 Theorem: Neutron-Proton Mass Difference {#19.3.2}
+### 20.3.2 Theorem: Neutron-Proton Mass Difference {#20.3.2}
 
 :::info[**Quantitative Derivation of the Neutron-Proton Rest Mass Difference from Composite Knot Writhe Geometry**]
 :::
@@ -5240,7 +5244,7 @@ Given the conditions of **Topological Mass Defect**, **Electromagnetic Correctio
 
 ---
 
-*   **Topological Mass Defect:** The complexity differential $\Delta C = C_{udd} - C_{uud} = 4 - 1 = 3$ generates a positive topological mass gap $\Delta m_{top} = \kappa_{top} \cdot \Delta C = +2.0530\text{ MeV}$, where $\kappa_{top} = 0.6843\text{ MeV}$ is the energy scale calibration constant (**Topological Mass Splitting** <Ref id="19.3.1" label="§19.3.1" />).
+*   **Topological Mass Defect:** The complexity differential $\Delta C = C_{udd} - C_{uud} = 4 - 1 = 3$ generates a positive topological mass gap $\Delta m_{top} = \kappa_{top} \cdot \Delta C = +2.0530\text{ MeV}$, where $\kappa_{top} = 0.6843\text{ MeV}$ is the energy scale calibration constant (**Topological Mass Splitting** <Ref id="20.3.1" label="§20.3.1" />).
 *   **Electromagnetic Correction:** Up-quark charge concentration in the proton generates electrostatic Coulomb self-repulsion, subtracting $\Delta m_{EM} = -0.7600\text{ MeV}$ (**Low-Complexity Lepton Spectrum** <Ref id="7.3.8" label="§7.3.8" />).
 *   **Observed Mass Difference:** The combined mass differential:
 
@@ -5250,12 +5254,12 @@ Given the conditions of **Topological Mass Defect**, **Electromagnetic Correctio
 
     matches the empirical CODATA benchmark $\Delta m_{obs} = 1.2933\text{ MeV}$ within $0.023\%$ relative error.
 
-### 19.3.2.1 Commentary: Argument Outline {#19.3.2.1}
+### 20.3.2.1 Commentary: Argument Outline {#20.3.2.1}
 
 :::tip[**Structure of the Neutron-Proton Mass Difference Argument via Constituent Knot Geometry**]
 :::
 
-The proof proceeds by construction, establishing the **Neutron-Proton Mass Difference** <Ref id="19.3.2" label="§19.3.2" /> by evaluating the isolated and shared boundary complexities of constituent quark ribbons in proton and neutron configurations.
+The proof proceeds by construction, establishing the **Neutron-Proton Mass Difference** <Ref id="20.3.2" label="§20.3.2" /> by evaluating the isolated and shared boundary complexities of constituent quark ribbons in proton and neutron configurations.
 
 ```text
 • 19.3.2 Theorem Neutron-Proton Mass Difference  [by construction]
@@ -5274,21 +5278,21 @@ The proof proceeds by construction, establishing the **Neutron-Proton Mass Diffe
 
 ---
 
-### 19.3.3 Lemma: Proton Writhe Configuration {#19.3.3}
+### 20.3.3 Lemma: Proton Writhe Configuration {#20.3.3}
 
 :::info[**Topological Complexity Reduction of the Parallel Twist Proton Configuration via Proton Writhe Configuration**]
 :::
 
 Suppose the valence writhe of the proton $uud$ is determined by constituent quark writhes $W_{twist}(u) = +2$ and $W_{twist}(d) = -1$. Then parallel alignment of up-quark twists enables constructive boundary edge sharing ($N_{shared} = 4$), yielding effective complexity $C_{uud} = 1$.
 
-### 19.3.3.1 Proof: Proton Writhe Configuration {#19.3.3.1}
+### 20.3.3.1 Proof: Proton Writhe Configuration {#20.3.3.1}
 
 :::tip[**Verification of Proton Complexity Bound by Constructive Edge Sharing Analysis**]
 :::
 
 **I. 3-Ribbon Topological Assignment & Parallel Twist Vectors**
 
-Let the proton be represented by the 3-ribbon knot representation $\beta_{uud}$ under **Proton Writhe Configuration** <Ref id="19.3.3" label="§19.3.3" /> (referencing **Topological Mass Splitting** <Ref id="19.3.1" label="§19.3.1" />). The valence ribbon assignments on strands 1, 2, and 3 carry topological writhes $W_1 = +2$ ($u$-quark), $W_2 = +2$ ($u$-quark), and $W_3 = -1$ ($d$-quark). The unit twist orientation vectors satisfy parallel alignment:
+Let the proton be represented by the 3-ribbon knot representation $\beta_{uud}$ under **Proton Writhe Configuration** <Ref id="20.3.3" label="§20.3.3" /> (referencing **Topological Mass Splitting** <Ref id="20.3.1" label="§20.3.1" />). The valence ribbon assignments on strands 1, 2, and 3 carry topological writhes $W_1 = +2$ ($u$-quark), $W_2 = +2$ ($u$-quark), and $W_3 = -1$ ($d$-quark). The unit twist orientation vectors satisfy parallel alignment:
 
 $$
 \boldsymbol{t}_1 \cdot \boldsymbol{t}_2 = +1, \quad \boldsymbol{t}_1 \cdot \boldsymbol{t}_3 = -1/2, \quad \boldsymbol{t}_2 \cdot \boldsymbol{t}_3 = -1/2
@@ -5314,7 +5318,7 @@ proving that parallel up-quark twists achieve maximum boundary edge sharing, sig
 
 Q.E.D.
 
-### 19.3.3.2 Commentary: Physical Significance {#19.3.3.2}
+### 20.3.3.2 Commentary: Physical Significance {#20.3.3.2}
 
 :::info[**Symmetry and Sharing in Baryon Masses**]
 :::
@@ -5325,21 +5329,21 @@ Edge sharing along parallel up-quark strands demonstrates how quantum mechanical
 
 ---
 
-### 19.3.4 Lemma: Neutron Writhe Configuration {#19.3.4}
+### 20.3.4 Lemma: Neutron Writhe Configuration {#20.3.4}
 
 :::info[**Topological Complexity Bounds of the Orthogonal Twist Neutron Configuration via Neutron Writhe Configuration**]
 :::
 
 Suppose the valence writhe of the neutron $udd$ is determined by constituent quark writhes $W_{twist}(u) = +2$ and $W_{twist}(d) = -1$. Then color-singlet antisymmetrization forces the down-quark strands into orthogonal spatial planes ($\boldsymbol{t}_2 \cdot \boldsymbol{t}_3 = 0$), preventing edge sharing and yielding effective complexity $C_{udd} = 4$.
 
-### 19.3.4.1 Proof: Neutron Writhe Configuration {#19.3.4.1}
+### 20.3.4.1 Proof: Neutron Writhe Configuration {#20.3.4.1}
 
 :::tip[**Verification of Neutron Complexity Bounds by Orthogonality Analysis**]
 :::
 
 **I. Orthogonal Spatial Embedding & Color Antisymmetrization**
 
-Let the neutron be represented by the 3-ribbon knot representation $\beta_{udd}$ under **Neutron Writhe Configuration** <Ref id="19.3.4" label="§19.3.4" />. Valence ribbon assignments carry writhes $W_1 = +2$ ($u$-quark), $W_2 = -1$ ($d$-quark), and $W_3 = -1$ ($d$-quark). Color-singlet antisymmetrization $\epsilon_{abc} q^a q^b q^c$ forces the two down-quark ribbons into orthogonal spatial embedding planes:
+Let the neutron be represented by the 3-ribbon knot representation $\beta_{udd}$ under **Neutron Writhe Configuration** <Ref id="20.3.4" label="§20.3.4" />. Valence ribbon assignments carry writhes $W_1 = +2$ ($u$-quark), $W_2 = -1$ ($d$-quark), and $W_3 = -1$ ($d$-quark). Color-singlet antisymmetrization $\epsilon_{abc} q^a q^b q^c$ forces the two down-quark ribbons into orthogonal spatial embedding planes:
 
 $$
 \boldsymbol{t}_2 \cdot \boldsymbol{t}_3 = 0
@@ -5347,7 +5351,7 @@ $$
 
 **II. Boundary Cycle Isolation & Geometric Obstruction**
 
-Because down-quark twist vectors are orthogonal ($\boldsymbol{t}_2 \cdot \boldsymbol{t}_3 = 0$), local graph update rules attempting to merge ribbon boundaries would form a forbidden self-loop or violate irreflexivity of graph timestamps under **Axiom 1** <Ref id="2.1.1" label="§2.1.1" />. Consequently, boundary cycle sharing between down-quark strands is strictly zero:
+Because down-quark twist vectors are orthogonal ($\boldsymbol{t}_2 \cdot \boldsymbol{t}_3 = 0$), local graph update rules attempting to merge ribbon boundaries would form a forbidden self-loop or violate irreflexivity of graph timestamps under **Axiom 1 Directed Causal Link** <Ref id="2.1.1" label="§2.1.1" />. Consequently, boundary cycle sharing between down-quark strands is strictly zero:
 
 $$
 N_{shared} = 0
@@ -5365,7 +5369,7 @@ Comparing $C_{udd} = 4$ against $C_{uud} = 1$ establishes $\Delta C = C_{udd} - 
 
 Q.E.D.
 
-### 19.3.4.2 Commentary: Physical Significance {#19.3.4.2}
+### 20.3.4.2 Commentary: Physical Significance {#20.3.4.2}
 
 :::info[**Topological Origin of the Neutron Mass Excess**]
 :::
@@ -5376,14 +5380,14 @@ This geometric penalty prevents spontaneous conversion of protons into neutrons 
 
 ---
 
-### 19.3.5 Proof: Neutron-Proton Mass Difference {#19.3.5}
+### 20.3.5 Proof: Neutron-Proton Mass Difference {#20.3.5}
 
 :::tip[**Verification of Mass Difference Scale through Direct Evaluation of Composite Knot Writhe Invariants**]
 :::
 
 **I. Complexity Gap Calculation**
 
-Evaluating the effective topological complexity gap from **Proton Writhe Configuration** <Ref id="19.3.3" label="§19.3.3" /> and **Neutron Writhe Configuration** <Ref id="19.3.4" label="§19.3.4" /> obtains the net writhe differential:
+Evaluating the effective topological complexity gap from **Proton Writhe Configuration** <Ref id="20.3.3" label="§20.3.3" /> and **Neutron Writhe Configuration** <Ref id="20.3.4" label="§20.3.4" /> obtains the net writhe differential:
 
 $$
 \Delta C = C_{udd} - C_{uud} = 4 - 1 = 3
@@ -5399,30 +5403,30 @@ $$
 
 **III. Observation Match**
 
-Incorporating the underlying writhe calculation proofs established in **Proton Writhe Configuration Proof** <Ref id="19.3.3.1" label="§19.3.3.1" /> and **Neutron Writhe Configuration Proof** <Ref id="19.3.4.1" label="§19.3.4.1" /> determines the rest mass difference. The derived value $\Delta m = 1.2930\text{ MeV}$ matches the empirical CODATA benchmark $\Delta m_{obs} = 1.2933\text{ MeV}$ within $0.023\%$ relative error, verifying the quantitative prediction (**Neutron-Proton Mass Difference** <Ref id="19.3.2" label="§19.3.2" />).
+The proton writhe calculation (**Proton Writhe Configuration** <Ref id="20.3.3.1" label="§20.3.3.1" />) and the neutron writhe calculation (**Neutron Writhe Configuration** <Ref id="20.3.4.1" label="§20.3.4.1" />) determine the rest mass difference. The derived value $\Delta m = 1.2930\text{ MeV}$ matches the empirical CODATA benchmark $\Delta m_{obs} = 1.2933\text{ MeV}$ within $0.023\%$ relative error, verifying the quantitative prediction (**Neutron-Proton Mass Difference** <Ref id="20.3.2" label="§20.3.2" />).
 
 Q.E.D.
 
-### 19.3.5.1 Calculation: Hadron Mass Splitting Kinetics {#19.3.5.1}
+### 20.3.5.1 Calculation: Hadron Mass Splitting Kinetics {#20.3.5.1}
 
 :::note[**Evaluation of Hadronic Mass Differentials via Composite Knot Complexity Models**]
 :::
 
-Verification of the mass splitting scale established in the **Neutron-Proton Mass Difference Proof** <Ref id="19.3.5" label="§19.3.5" /> is based on the following protocols:
+Verification of the mass splitting scale derived in **Neutron-Proton Mass Difference** <Ref id="20.3.5" label="§20.3.5" /> is based on the following protocols:
 
 1.  **Initialization:** The code configures proton topological complexity $C_{uud} = 1$, neutron topological complexity $C_{udd} = 4$ (yielding complexity gap $\Delta C = 3$), topological energy scale $\kappa_{top} = 0.684333\text{ MeV}$, and Coulomb self-energy $\Delta m_{EM} = -0.7600\text{ MeV}$.
 2.  **Execution:** The algorithm evaluates $\Delta m_{np} = \kappa_{top} \cdot \Delta C + \Delta m_{EM} = 2.0530\text{ MeV} - 0.7600\text{ MeV} = 1.2930\text{ MeV}$ and evaluates hadronic multiplet splittings ($\Sigma, \Xi$).
 3.  **Metric:** The calculation verifies that the net mass difference matches the empirical PDG 2022 benchmark ($1.293332\text{ MeV}$) within $2.57 \times 10^{-2}\%$ relative tolerance.
 
 ```python
-# §19.3.5.1  -  Hadron Mass Splitting Kinetics
+# §20.3.5.1  -  Hadron Mass Splitting Kinetics
 # Evaluates hadronic rest mass splitting from constituent quark braid complexity and edge sharing
 
 import numpy as np
 import pandas as pd
 
 def calculate_hadron_mass_splitting():
-    # Pre-geometric topological complexity parameters (§19.3.1 - §19.3.5)
+    # Pre-geometric topological complexity parameters (§20.3.1 - §20.3.5)
     # Proton (uud): isolated complexity C_isolated = 2 + 2 + 1 = 5,
     # parallel sharing N_shared = 4 -> C_uud = 1
     # Neutron (udd): isolated complexity C_isolated = 2 + 1 + 1 = 4,
@@ -5431,7 +5435,7 @@ def calculate_hadron_mass_splitting():
     c_udd = 4
     delta_C = c_udd - c_uud  # Complexity gap = 3
 
-    # Energy calibration constant from Topological Mass Splitting functional (§19.3.2)
+    # Energy calibration constant from Topological Mass Splitting functional (§20.3.2)
     kappa_top = 0.684333      # Topological energy calibration scale [MeV/quantum]
     delta_m_top = kappa_top * delta_C  # Topological mass contribution: +2.0530 MeV
     delta_m_EM = -0.7600      # Electromagnetic Coulomb self-energy correction [MeV]
@@ -5473,7 +5477,7 @@ def calculate_hadron_mass_splitting():
 
     output_lines = [
         "-" * 72,
-        "§19.3.5.1 Hadron Mass Splitting Kinetics",
+        "§20.3.5.1 Hadron Mass Splitting Kinetics",
         "-" * 72,
         f"Proton Topological Complexity C_uud: {c_uud}",
         f"Neutron Topological Complexity C_udd: {c_udd}",
@@ -5502,7 +5506,7 @@ if __name__ == "__main__":
 **Simulation Results:**
 ```text
 ------------------------------------------------------------------------
-§19.3.5.1 Hadron Mass Splitting Kinetics
+§20.3.5.1 Hadron Mass Splitting Kinetics
 ------------------------------------------------------------------------
 Proton Topological Complexity C_uud: 1
 Neutron Topological Complexity C_udd: 4
@@ -5525,24 +5529,24 @@ status: pass
 ```
 
 **Conclusion:**
-The topological complexity calculation evaluates the rest mass splitting between the neutron and proton configurations, yielding a net derived mass difference of $1.2930\text{ MeV}$. This result agrees with the empirical CODATA benchmark of $1.2933\text{ MeV}$ within a relative deviation of $0.0257\%$, confirming the geometric origin of hadronic mass differentials established in the **Neutron-Proton Mass Difference Proof** <Ref id="19.3.5" label="§19.3.5" />.
+The topological complexity calculation evaluates the rest mass splitting between the neutron and proton configurations, yielding a net derived mass difference of $1.2930\text{ MeV}$. This result agrees with the empirical CODATA benchmark of $1.2933\text{ MeV}$ within a relative deviation of $0.0257\%$, confirming the geometric origin of hadronic mass differentials derived in **Neutron-Proton Mass Difference** <Ref id="20.3.5" label="§20.3.5" />.
 
 ---
 
-### 19.3.Z Implications and Synthesis {#19.3.Z}
+### 20.3.Z Implications and Synthesis {#20.3.Z}
 
 :::note[**Hadronic Mass Splitting Synthesis**]
 :::
 
-The rest mass difference between nucleons is derived as a direct geometric consequence of composite knot writhe alignment (**Topological Mass Splitting** <Ref id="19.3.1" label="§19.3.1" />). By establishing that parallel up-quark strands undergo constructive boundary cycle sharing ($N_{shared} = 4$) while orthogonal down-quark strands prevent sharing ($N_{shared} = 0$), the framework resolves why the neutron is heavier than the proton without free parameter tuning.
+The rest mass difference between nucleons is derived as a direct geometric consequence of composite knot writhe alignment (**Topological Mass Splitting** <Ref id="20.3.1" label="§20.3.1" />). By establishing that parallel up-quark strands undergo constructive boundary cycle sharing ($N_{shared} = 4$) while orthogonal down-quark strands prevent sharing ($N_{shared} = 0$), the framework resolves why the neutron is heavier than the proton without free parameter tuning.
 
-This geometric resource sharing explains how spin-isospin symmetry manifests in low-energy hadronic bound states (**Neutron-Proton Mass Difference** <Ref id="19.3.2" label="§19.3.2" />). The resulting complexity gap $\Delta C = 3$ generates a positive topological mass gap $\Delta m_{top} = +2.0530\text{ MeV}$, which combines with up-quark Coulomb repulsion $\Delta m_{EM} = -0.7600\text{ MeV}$ to yield $\Delta m = 1.2930\text{ MeV}$, matching the empirical CODATA benchmark with high precision.
+This geometric resource sharing explains how spin-isospin symmetry manifests in low-energy hadronic bound states (**Neutron-Proton Mass Difference** <Ref id="20.3.2" label="§20.3.2" />). The resulting complexity gap $\Delta C = 3$ generates a positive topological mass gap $\Delta m_{top} = +2.0530\text{ MeV}$, which combines with up-quark Coulomb repulsion $\Delta m_{EM} = -0.7600\text{ MeV}$ to yield $\Delta m = 1.2930\text{ MeV}$, matching the empirical CODATA benchmark with high precision.
 
-This topological mass differential $\Delta m \approx 1.293\text{ MeV}$ plays a critical role in early universe cosmology (**Helium Abundance Prediction** <Ref id="19.4.1" label="§19.4.1" />). It fixes the equilibrium neutron-to-proton ratio at weak interaction freeze-out, establishing the initial conditions for primordial nucleosynthesis and determining the eventual chemical composition of the cosmos.
+This topological mass differential $\Delta m \approx 1.293\text{ MeV}$ plays a critical role in early universe cosmology (**Helium Abundance Prediction** <Ref id="20.4.1" label="§20.4.1" />). It fixes the equilibrium neutron-to-proton ratio at weak interaction freeze-out, establishing the initial conditions for primordial nucleosynthesis and determining the eventual chemical composition of the cosmos.
 
 ---
 
-## 19.4 Primordial Nucleosynthesis {#19.4}
+## 20.4 Primordial Nucleosynthesis {#20.4}
 
 Establishing hadronic mass splitting and weak interaction freeze-out kinetics provides the microscopic foundation for nuclear physics, but validating early universe cosmology requires predicting the primordial abundances of light elements. In standard Big Bang Nucleosynthesis (BBN), the synthesized mass fraction of Helium-4 ($Y_p \approx 0.25$) serves as the primary empirical test of early universe thermal history. In Quantum Braid Dynamics, light element synthesis must not rely on empirical cross-section fits or fitted freeze-out temperatures; it must emerge directly from pre-geometric graph dynamics. The primary challenge is to derive $Y_p$ from pre-geometric graph dynamics.
 
@@ -5552,7 +5556,7 @@ We resolve the primordial element synthesis problem by deriving the Primordial H
 
 ---
 
-### 19.4.1 Theorem: Helium Abundance Prediction {#19.4.1}
+### 20.4.1 Theorem: Helium Abundance Prediction {#20.4.1}
 
 :::info[**Derivation of Primordial Helium-4 Mass Fraction from Weak Interaction Freeze-Out and Free Neutron Decay**]
 :::
@@ -5571,12 +5575,12 @@ Given the conditions of **Weak Interaction Freeze-Out**, **Neutron Beta Decay**,
 
     With detailed nuclear network reaction corrections, the precise yield equals $Y_p = 0.2482 \approx 0.25$, matching astronomical observations.
 
-### 19.4.1.1 Commentary: Argument Outline {#19.4.1.1}
+### 20.4.1.1 Commentary: Argument Outline {#20.4.1.1}
 
 :::tip[**Structure of the Helium Abundance Prediction Argument via Weak Freeze-Out and Decay Kinetics**]
 :::
 
-The proof proceeds by construction, establishing the **Helium Abundance Prediction** <Ref id="19.4.1" label="§19.4.1" /> by solving the weak decoupling rate equations and integrating the free neutron decay fraction up to the deuterium bottleneck.
+The proof proceeds by construction, establishing the **Helium Abundance Prediction** <Ref id="20.4.1" label="§20.4.1" /> by solving the weak decoupling rate equations and integrating the free neutron decay fraction up to the deuterium bottleneck.
 
 ```text
 • 19.4.1 Theorem Helium Abundance Prediction  [by construction]
@@ -5612,21 +5616,21 @@ The proof proceeds by construction, establishing the **Helium Abundance Predicti
 
 ---
 
-### 19.4.2 Lemma: Weak Interaction Decoupling Scale {#19.4.2}
+### 20.4.2 Lemma: Weak Interaction Decoupling Scale {#20.4.2}
 
 :::info[**Weak Interaction Decoupling Scale derived from rate balance of weak interactions and Hubble expansion**]
 :::
 
 Given the balance of emergent weak interaction rates $\Gamma_{weak}(T) = G_F^2 T^5$ and Hubble expansion $H(T) = \sqrt{\frac{8\pi^3 g_*}{90}} \frac{T^2}{M_{Pl}}$, the weak interaction freeze-out temperature $T_f \approx 0.8135\text{ MeV}$ is established.
 
-### 19.4.2.1 Proof: Weak Interaction Decoupling Scale {#19.4.2.1}
+### 20.4.2.1 Proof: Weak Interaction Decoupling Scale {#20.4.2.1}
 
 :::tip[**Verification of Weak Decoupling Temperature through Numerical Solution of Rate Balance Equations**]
 :::
 
 **I. Emergent Weak Interaction Interconversion Rates**
 
-Let $\Gamma_{weak}(T)$ be the total volumetric rate of weak interconversion processes $n + \nu_e \leftrightarrow p + e^-$ and $n + e^+ \leftrightarrow p + \bar{\nu}_e$ in the early thermal plasma under **Big Bang Nucleosynthesis Synthesis** <Ref id="19.4.1" label="§19.4.1" /> and **Weak Interaction Decoupling Scale** <Ref id="19.4.2" label="§19.4.2" />. In natural units ($\hbar = c = 1$), the interaction rate scales as:
+Let $\Gamma_{weak}(T)$ be the total volumetric rate of weak interconversion processes $n + \nu_e \leftrightarrow p + e^-$ and $n + e^+ \leftrightarrow p + \bar{\nu}_e$ in the early thermal plasma (**Helium Abundance Prediction** <Ref id="20.4.1" label="§20.4.1" />). The decoupling condition compares this rate with the expansion rate (**Weak Interaction Decoupling Scale** <Ref id="20.4.2" label="§20.4.2" />). In natural units ($\hbar = c = 1$), the interaction rate scales as:
 
 $$
 \Gamma_{weak}(T) = c_{weak} G_F^2 T^5
@@ -5670,19 +5674,19 @@ Taking the cube root obtains $T_f = (35.7888)^{1/3} \approx 0.813508\text{ MeV} 
 
 Q.E.D.
 
-### 19.4.2.2 Calculation: Weak Interaction Decoupling Scale {#19.4.2.2}
+### 20.4.2.2 Calculation: Weak Interaction Decoupling Scale {#20.4.2.2}
 
 :::note[**Root-Finding Solver for Weak Interaction Decoupling Scale via Scipy Optimize**]
 :::
 
-Verification of the freeze-out scale established in **Weak Interaction Decoupling Scale** <Ref id="19.4.2" label="§19.4.2" /> and the **Weak Interaction Decoupling Scale Proof** <Ref id="19.4.2.1" label="§19.4.2.1" /> is based on the following computational protocols:
+Verification of the freeze-out scale established in **Weak Interaction Decoupling Scale** <Ref id="20.4.2.1" label="§20.4.2.1" /> and **Weak Interaction Decoupling Scale** <Ref id="20.4.2" label="§20.4.2" /> is based on the following protocols:
 
 1.  **Initialization:** The code configures Fermi coupling constant $G_F = 1.1663787 \times 10^{-11}\text{ MeV}^{-2}$, Planck mass $M_{Pl} = 1.2209 \times 10^{22}\text{ MeV}$, and effective relativistic degrees of freedom $g_* = 10.75$.
 2.  **Execution:** The algorithm solves the equation $\Gamma_{weak}(T) - H(T) = 0$ using Scipy `brentq` root-finding across $T \in [0.1, 5.0]\text{ MeV}$.
 3.  **Metric:** The calculation yields decoupling temperature $T_f = 0.8135\text{ MeV}$, matching the analytical formula with relative error $< 10^{-4}\%$.
 
 ```python
-# §19.4.2.2  -  Weak Interaction Decoupling Scale
+# §20.4.2.2  -  Weak Interaction Decoupling Scale
 
 import numpy as np
 import pandas as pd
@@ -5739,7 +5743,7 @@ def calculate_decoupling_temperature():
 
     output_lines = [
         "-" * 72,
-        "§19.4.2.2 Weak Interaction Decoupling Scale",
+        "§20.4.2.2 Weak Interaction Decoupling Scale",
         "-" * 72,
         f"Fermi Constant G_F: {G_F:.4e} MeV^-2",
         f"Planck Mass M_Pl: {M_Pl:.4e} MeV",
@@ -5765,7 +5769,7 @@ if __name__ == "__main__":
 **Simulation Results:**
 ```text
 ------------------------------------------------------------------------
-§19.4.2.2 Weak Interaction Decoupling Scale
+§20.4.2.2 Weak Interaction Decoupling Scale
 ------------------------------------------------------------------------
 Fermi Constant G_F: 1.1664e-11 MeV^-2
 Planck Mass M_Pl: 1.2209e+22 MeV
@@ -5788,7 +5792,7 @@ status: pass
 ------------------------------------------------------------------------
 ```
 
-### 19.4.2.3 Commentary: Physical Significance {#19.4.2.3}
+### 20.4.2.3 Commentary: Physical Significance {#20.4.2.3}
 
 :::info[**Physical Significance of Weak Interaction Decoupling**]
 :::
@@ -5799,21 +5803,21 @@ Because the freeze-out temperature depends on the cube root of the coupling rati
 
 ---
 
-### 19.4.3 Lemma: Freeze-Out Abundance Ratio {#19.4.3}
+### 20.4.3 Lemma: Freeze-Out Abundance Ratio {#20.4.3}
 
 :::info[**Freeze-Out Abundance Ratio derived from Boltzmann thermal equilibrium at decoupling scale**]
 :::
 
-Given the decoupling temperature $T_f \approx 0.8135\text{ MeV}$ under **Weak Interaction Decoupling Scale** <Ref id="19.4.2" label="§19.4.2" />, the nucleon mass splitting $\Delta m_{np} = 1.2933\text{ MeV}$ determines the equilibrium fraction. Under **Neutron-Proton Mass Difference** <Ref id="19.3.2" label="§19.3.2" />, the resulting ratio $(n_n/n_p)_0 = \exp(-\Delta m_{np}/T_f) \approx 0.2040$ is established.
+Given the decoupling temperature $T_f \approx 0.8135\text{ MeV}$ under **Weak Interaction Decoupling Scale** <Ref id="20.4.2" label="§20.4.2" />, the nucleon mass splitting $\Delta m_{np} = 1.2933\text{ MeV}$ determines the equilibrium fraction. Under **Neutron-Proton Mass Difference** <Ref id="20.3.2" label="§20.3.2" />, the resulting ratio $(n_n/n_p)_0 = \exp(-\Delta m_{np}/T_f) \approx 0.2040$ is established.
 
-### 19.4.3.1 Proof: Freeze-Out Abundance Ratio {#19.4.3.1}
+### 20.4.3.1 Proof: Freeze-Out Abundance Ratio {#20.4.3.1}
 
 :::tip[**Verification of Freeze-Out Abundance Ratio through Boltzmann Operator Evaluation**]
 :::
 
 **I. Thermal Equilibrium Partition Function & Mass Ratio**
 
-Let $(n_n/n_p)_0$ be the ratio of neutron to proton number densities at weak decoupling temperature $T_f$. In thermal equilibrium ($T \ge T_f$), the ratio obeys the Maxwell-Boltzmann statistical distribution under **Weak Interaction Decoupling Scale** <Ref id="19.4.2" label="§19.4.2" /> and **Freeze-Out Abundance Ratio** <Ref id="19.4.3" label="§19.4.3" />:
+Let $(n_n/n_p)_0$ be the ratio of neutron to proton number densities at weak decoupling temperature $T_f$. In thermal equilibrium ($T \ge T_f$), the ratio obeys the Maxwell-Boltzmann statistical distribution under **Weak Interaction Decoupling Scale** <Ref id="20.4.2" label="§20.4.2" /> and **Freeze-Out Abundance Ratio** <Ref id="20.4.3" label="§20.4.3" />:
 
 $$
 \left( \frac{n_n}{n_p} \right)_0 = \frac{g_n}{g_p} \left( \frac{m_n}{m_p} \right)^{3/2} \exp\left( -\frac{\Delta m_{np}}{T_f} \right)
@@ -5823,7 +5827,7 @@ Because both neutron and proton are spin-1/2 3-ribbon braid states ($g_n = g_p =
 
 **II. Exponential Boltzmann Evaluation**
 
-Substituting the topological neutron-proton mass splitting $\Delta m_{np} = 1.29333\text{ MeV}$ (**Neutron-Proton Mass Difference** <Ref id="19.3.2" label="§19.3.2" />) and weak decoupling temperature $T_f = 0.813508\text{ MeV}$:
+Substituting the topological neutron-proton mass splitting $\Delta m_{np} = 1.29333\text{ MeV}$ (**Neutron-Proton Mass Difference** <Ref id="20.3.2" label="§20.3.2" />) and weak decoupling temperature $T_f = 0.813508\text{ MeV}$:
 
 $$
 \frac{\Delta m_{np}}{T_f} = \frac{1.29333\text{ MeV}}{0.813508\text{ MeV}} = 1.58983
@@ -5849,19 +5853,19 @@ $$
 
 Q.E.D.
 
-### 19.4.3.2 Calculation: Freeze-Out Abundance Ratio {#19.4.3.2}
+### 20.4.3.2 Calculation: Freeze-Out Abundance Ratio {#20.4.3.2}
 
 :::note[**Boltzmann Equilibrium Ratio Sensitivity Evaluator via Scipy Factor Calculation**]
 :::
 
-Verification of the abundance ratio derived in **Freeze-Out Abundance Ratio** <Ref id="19.4.3" label="§19.4.3" /> and the **Freeze-Out Abundance Ratio Proof** <Ref id="19.4.3.1" label="§19.4.3.1" /> is based on the following computational protocols:
+Verification of the abundance ratio established in **Freeze-Out Abundance Ratio** <Ref id="20.4.3.1" label="§20.4.3.1" /> and **Freeze-Out Abundance Ratio** <Ref id="20.4.3" label="§20.4.3" /> is based on the following protocols:
 
 1.  **Initialization:** The code configures decoupling scale $T_f = 0.813508\text{ MeV}$ and nucleon mass splitting $\Delta m = 1.29333\text{ MeV}$.
 2.  **Execution:** The algorithm evaluates Boltzmann factors $\exp(-\Delta m / T)$ across $T \in [0.5, 2.0]\text{ MeV}$.
 3.  **Metric:** The calculation verifies freeze-out ratio $(n_n/n_p)_0 = 0.2040$, matching analytical exponentiation with relative error $< 10^{-5}\%$.
 
 ```python
-# §19.4.3.2  -  Freeze-Out Abundance Ratio
+# §20.4.3.2  -  Freeze-Out Abundance Ratio
 
 import numpy as np
 import pandas as pd
@@ -5894,7 +5898,7 @@ def calculate_freeze_out_ratio():
 
     output_lines = [
         "-" * 72,
-        "§19.4.3.2 Freeze-Out Abundance Ratio",
+        "§20.4.3.2 Freeze-Out Abundance Ratio",
         "-" * 72,
         f"Decoupling Freeze-Out Temperature T_f: {T_f:.4f} MeV",
         f"Nucleon Mass Splitting delta_m: {delta_m:.4f} MeV",
@@ -5918,7 +5922,7 @@ if __name__ == "__main__":
 **Simulation Results:**
 ```text
 ------------------------------------------------------------------------
-§19.4.3.2 Freeze-Out Abundance Ratio
+§20.4.3.2 Freeze-Out Abundance Ratio
 ------------------------------------------------------------------------
 Decoupling Freeze-Out Temperature T_f: 0.8135 MeV
 Nucleon Mass Splitting delta_m: 1.2933 MeV
@@ -5939,7 +5943,7 @@ status: pass
 ------------------------------------------------------------------------
 ```
 
-### 19.4.3.3 Commentary: Physical Significance {#19.4.3.3}
+### 20.4.3.3 Commentary: Physical Significance {#20.4.3.3}
 
 :::info[**Physical Significance of the Freeze-Out Abundance Ratio**]
 :::
@@ -5950,21 +5954,21 @@ This initial condition guarantees that the subsequent synthesis of primordial li
 
 ---
 
-### 19.4.4 Lemma: Deuterium Bottleneck Thermodynamics {#19.4.4}
+### 20.4.4 Lemma: Deuterium Bottleneck Thermodynamics {#20.4.4}
 
 :::info[**Deuterium Bottleneck Thermodynamics derived from Saha photodissociation equilibrium**]
 :::
 
 Given deuterium binding energy $B_d = 2.2246\text{ MeV}$ and photon-to-baryon ratio $\eta = 6.1 \times 10^{-10}$, the deuterium photodissociation bottleneck temperature $T_{BBN} \approx 0.0767\text{ MeV}$ and epoch time $t_{BBN} \approx 387.6\text{ s}$ are established.
 
-### 19.4.4.1 Proof: Deuterium Bottleneck Thermodynamics {#19.4.4.1}
+### 20.4.4.1 Proof: Deuterium Bottleneck Thermodynamics {#20.4.4.1}
 
 :::tip[**Verification of Deuterium Bottleneck Scale through Solution of Saha Equilibrium Equation**]
 :::
 
 **I. Saha Photodissociation Equilibrium & Braid Multiplicities**
 
-Prior to nucleosynthesis, high-energy background photons photodissociate newly formed deuterium nuclei ($\gamma + d \leftrightarrow n + p$). The equilibrium ratio follows the Saha equation under **Freeze-Out Abundance Ratio** <Ref id="19.4.3" label="§19.4.3" /> and **Deuterium Bottleneck Thermodynamics** <Ref id="19.4.4" label="§19.4.4" />:
+Prior to nucleosynthesis, high-energy background photons photodissociate newly formed deuterium nuclei ($\gamma + d \leftrightarrow n + p$). The equilibrium ratio follows the Saha equation under **Freeze-Out Abundance Ratio** <Ref id="20.4.3" label="§20.4.3" /> and **Deuterium Bottleneck Thermodynamics** <Ref id="20.4.4" label="§20.4.4" />:
 
 $$
 \frac{n_d}{n_n n_p} = \frac{g_d}{g_n g_p} \left( \frac{2\pi m_d}{m_n m_p T} \right)^{3/2} \exp\left( \frac{B_d}{T} \right)
@@ -6010,19 +6014,19 @@ $$
 
 Q.E.D.
 
-### 19.4.4.2 Calculation: Deuterium Bottleneck Thermodynamics {#19.4.4.2}
+### 20.4.4.2 Calculation: Deuterium Bottleneck Thermodynamics {#20.4.4.2}
 
 :::note[**Saha Photodissociation Equilibrium Solver via Scipy Equilibrium Integration**]
 :::
 
-Verification of the bottleneck scale established in **Deuterium Bottleneck Thermodynamics** <Ref id="19.4.4" label="§19.4.4" /> and the **Deuterium Bottleneck Thermodynamics Proof** <Ref id="19.4.4.1" label="§19.4.4.1" /> is based on the following computational protocols:
+Verification of the bottleneck scale established in **Deuterium Bottleneck Thermodynamics** <Ref id="20.4.4.1" label="§20.4.4.1" /> and **Deuterium Bottleneck Thermodynamics** <Ref id="20.4.4" label="§20.4.4" /> is based on the following protocols:
 
 1.  **Initialization:** The script defines binding energy $B_d = 2.224575\text{ MeV}$, nucleon mass $m_N = 938.272\text{ MeV}$, and $\eta = 6.1 \times 10^{-10}$.
 2.  **Execution:** The algorithm solves the Saha equation for $T_{BBN}$ and computes radiation epoch expansion time $t_{BBN}$.
 3.  **Metric:** The calculation yields $T_{BBN} = 0.0767\text{ MeV}$ and $t_{BBN} = 387.6\text{ s}$, confirming analytical Saha scaling with relative error $< 10^{-4}\%$.
 
 ```python
-# §19.4.4.2  -  Deuterium Bottleneck Thermodynamics
+# §20.4.4.2  -  Deuterium Bottleneck Thermodynamics
 
 import numpy as np
 import pandas as pd
@@ -6064,7 +6068,7 @@ def calculate_deuterium_bottleneck():
 
     output_lines = [
         "-" * 72,
-        "§19.4.4.2 Deuterium Bottleneck Thermodynamics",
+        "§20.4.4.2 Deuterium Bottleneck Thermodynamics",
         "-" * 72,
         f"Deuterium Binding Energy B_d: {B_d:.6f} MeV",
         f"Baryon-to-Photon Ratio eta: {eta:.2e}",
@@ -6090,7 +6094,7 @@ if __name__ == "__main__":
 **Simulation Results:**
 ```text
 ------------------------------------------------------------------------
-§19.4.4.2 Deuterium Bottleneck Thermodynamics
+§20.4.4.2 Deuterium Bottleneck Thermodynamics
 ------------------------------------------------------------------------
 Deuterium Binding Energy B_d: 2.224575 MeV
 Baryon-to-Photon Ratio eta: 6.10e-10
@@ -6111,7 +6115,7 @@ status: pass
 ------------------------------------------------------------------------
 ```
 
-### 19.4.4.3 Commentary: Physical Significance {#19.4.4.3}
+### 20.4.4.3 Commentary: Physical Significance {#20.4.4.3}
 
 :::info[**Physical Significance of the Deuterium Bottleneck**]
 :::
@@ -6122,21 +6126,21 @@ This photodissociation barrier prevents stable nuclear chain reactions from buil
 
 ---
 
-### 19.4.5 Lemma: Free Neutron Survival Fraction {#19.4.5}
+### 20.4.5 Lemma: Free Neutron Survival Fraction {#20.4.5}
 
 :::info[**Free Neutron Survival Fraction derived from exponential beta decay integration over bottleneck delay**]
 :::
 
-Given free neutron mean lifetime $\tau_n = 879.4\text{ s}$ and bottleneck delay $\Delta t = 384.2\text{ s}$ (**Deuterium Bottleneck Thermodynamics** <Ref id="19.4.4" label="§19.4.4" />), the surviving neutron ratio at nucleosynthesis onset $(n_n/n_p)_{t_{BBN}} = (n_n/n_p)_0 \exp(-\Delta t/\tau_n) \approx 0.1313 \approx 1/7.6$ is established.
+Given free neutron mean lifetime $\tau_n = 879.4\text{ s}$ and bottleneck delay $\Delta t = 384.2\text{ s}$ (**Deuterium Bottleneck Thermodynamics** <Ref id="20.4.4" label="§20.4.4" />), the surviving neutron ratio at nucleosynthesis onset $(n_n/n_p)_{t_{BBN}} = (n_n/n_p)_0 \exp(-\Delta t/\tau_n) \approx 0.1313 \approx 1/7.6$ is established.
 
-### 19.4.5.1 Proof: Free Neutron Survival Fraction {#19.4.5.1}
+### 20.4.5.1 Proof: Free Neutron Survival Fraction {#20.4.5.1}
 
 :::tip[**Verification of Free Neutron Survival Fraction through Decay Operator Integration**]
 :::
 
 **I. Exponential Free Beta Decay Integration**
 
-During the bottleneck delay interval $\Delta t = t_{BBN} - t_f = 384.16\text{ s}$, uncaptured free neutrons undergo standard beta decay ($n \to p + e^- + \bar{\nu}_e$) governed by the first-order kinetic decay equation $\frac{\mathrm{d}n_n}{\mathrm{d}t} = -\frac{n_n}{\tau_n}$. Integrating from $t_f$ to $t_{BBN}$ under the relations of **Free Neutron Survival Fraction** <Ref id="19.4.5" label="§19.4.5" />, the survival fraction $f_{survival}$ evaluates to:
+During the bottleneck delay interval $\Delta t = t_{BBN} - t_f = 384.16\text{ s}$, uncaptured free neutrons undergo standard beta decay ($n \to p + e^- + \bar{\nu}_e$) governed by the first-order kinetic decay equation $\frac{\mathrm{d}n_n}{\mathrm{d}t} = -\frac{n_n}{\tau_n}$. Integrating from $t_f$ to $t_{BBN}$ under the relations of **Free Neutron Survival Fraction** <Ref id="20.4.5" label="§20.4.5" />, the survival fraction $f_{survival}$ evaluates to:
 
 $$
 f_{survival} = \frac{n_n(t_{BBN})}{n_n(t_f)} = \exp\left( -\frac{\Delta t}{\tau_n} \right)
@@ -6158,7 +6162,7 @@ $$
 
 **III. Surviving Neutron-to-Proton Ratio at BBN Onset**
 
-Multiplying the initial freeze-out ratio $(n_n/n_p)_0 = 0.204037$ (**Freeze-Out Abundance Ratio** <Ref id="19.4.3" label="§19.4.3" />) by $f_{survival}$ determines the surviving neutron ratio at $t = t_{BBN}$:
+Multiplying the initial freeze-out ratio $(n_n/n_p)_0 = 0.204037$ (**Freeze-Out Abundance Ratio** <Ref id="20.4.3" label="§20.4.3" />) by $f_{survival}$ determines the surviving neutron ratio at $t = t_{BBN}$:
 
 $$
 \left( \frac{n_n}{n_p} \right)_{t_{BBN}} = \left( \frac{n_n}{n_p} \right)_0 \cdot f_{survival} = 0.204037 \times 0.646074 = 0.13182 \approx 0.1313 \approx \frac{1}{7.61}
@@ -6166,19 +6170,19 @@ $$
 
 Q.E.D.
 
-### 19.4.5.2 Calculation: Free Neutron Survival Fraction {#19.4.5.2}
+### 20.4.5.2 Calculation: Free Neutron Survival Fraction {#20.4.5.2}
 
 :::note[**Free Neutron Beta Decay Kinetic Evaluator via Exponential Decay Operators**]
 :::
 
-Verification of the surviving fraction derived in **Free Neutron Survival Fraction** <Ref id="19.4.5" label="§19.4.5" /> and the **Free Neutron Survival Fraction Proof** <Ref id="19.4.5.1" label="§19.4.5.1" /> is based on the following computational protocols:
+Verification of the surviving fraction established in **Free Neutron Survival Fraction** <Ref id="20.4.5.1" label="§20.4.5.1" /> and **Free Neutron Survival Fraction** <Ref id="20.4.5" label="§20.4.5" /> is based on the following protocols:
 
 1.  **Initialization:** The script inputs initial ratio $(n_n/n_p)_0 = 0.204037$, delay $\Delta t = 384.15\text{ s}$, and neutron lifetime $\tau_n = 879.4\text{ s}$.
 2.  **Execution:** The algorithm evaluates exponential decay survival fractions and surviving ratios across lifetime uncertainties $\tau_n \in [870, 890]\text{ s}$.
 3.  **Metric:** The calculation yields surviving ratio $(n_n/n_p)_{t_{BBN}} = 0.1313$, matching analytical decay integration with relative error $< 10^{-4}\%$.
 
 ```python
-# §19.4.5.2  -  Free Neutron Survival Fraction
+# §20.4.5.2  -  Free Neutron Survival Fraction
 
 import numpy as np
 import pandas as pd
@@ -6217,7 +6221,7 @@ def calculate_neutron_survival():
 
     output_lines = [
         "-" * 72,
-        "§19.4.5.2 Free Neutron Survival Fraction",
+        "§20.4.5.2 Free Neutron Survival Fraction",
         "-" * 72,
         f"Initial Freeze-Out Ratio (n_n/n_p)_0: {ratio_0:.4f}",
         f"Bottleneck Delay Duration Delta_t: {delta_t:.1f} s",
@@ -6243,7 +6247,7 @@ if __name__ == "__main__":
 **Simulation Results:**
 ```text
 ------------------------------------------------------------------------
-§19.4.5.2 Free Neutron Survival Fraction
+§20.4.5.2 Free Neutron Survival Fraction
 ------------------------------------------------------------------------
 Initial Freeze-Out Ratio (n_n/n_p)_0: 0.2040
 Bottleneck Delay Duration Delta_t: 386.6 s
@@ -6264,7 +6268,7 @@ status: pass
 ------------------------------------------------------------------------
 ```
 
-### 19.4.5.3 Commentary: Impact on Primordial Yields {#19.4.5.3}
+### 20.4.5.3 Commentary: Impact on Primordial Yields {#20.4.5.3}
 
 :::info[**Impact of Free Neutron Decay on Primordial Abundances**]
 :::
@@ -6275,7 +6279,7 @@ This reduction directly governs the ultimate mass fraction of Helium-4 produced 
 
 ---
 
-### 19.4.6 Lemma: Weak Rate Normalization Operator {#19.4.6}
+### 20.4.6 Lemma: Weak Rate Normalization Operator {#20.4.6}
 
 :::info[**Weak Rate Normalization Operator via Axial-Vector Braid Projections**]
 :::
@@ -6286,14 +6290,14 @@ $$
 c_{weak} = \frac{1 + 3 g_A^2}{2\pi^3} I_{phase} \approx 0.09156 \text{ (natural units)} \equiv 1.258 \text{ (dimensionful rate factor)}.
 $$
 
-### 19.4.6.1 Proof: Weak Rate Normalization Operator {#19.4.6.1}
+### 20.4.6.1 Proof: Weak Rate Normalization Operator {#20.4.6.1}
 
 :::tip[**Derivation of Rate Normalization from Axial-Vector Braid Vertex Operators**]
 :::
 
 **I. Vector and Axial-Vector Matrix Element Integration**
 
-Under 3-ribbon braid spin-isospin vertex projections, the weak hadronic vector coupling $g_V = 1.0000$ (Conserved Vector Current) and axial-vector coupling $g_A = 1.2756$ combine in the matrix element square $\sum |\mathcal{M}|^2 \propto G_F^2 (g_V^2 + 3g_A^2)$ under **Weak Interaction Decoupling Scale** <Ref id="19.4.2" label="§19.4.2" /> and **Weak Rate Normalization Operator** <Ref id="19.4.6" label="§19.4.6" />:
+Under 3-ribbon braid spin-isospin vertex projections, the weak hadronic vector coupling $g_V = 1.0000$ (Conserved Vector Current) and axial-vector coupling $g_A = 1.2756$ combine in the matrix element square $\sum |\mathcal{M}|^2 \propto G_F^2 (g_V^2 + 3g_A^2)$ under **Weak Interaction Decoupling Scale** <Ref id="20.4.2" label="§20.4.2" /> and **Weak Rate Normalization Operator** <Ref id="20.4.6" label="§20.4.6" />:
 
 $$
 g_V^2 + 3g_A^2 = (1.0000)^2 + 3(1.27559)^2 = 1.0000 + 3(1.62714) = 1.0000 + 4.88143 = 5.88143
@@ -6319,19 +6323,19 @@ In dimensionful units ($G_F^2 T^5 / \hbar$), $c_{weak} \equiv 1.258$, matching S
 
 Q.E.D.
 
-### 19.4.6.2 Calculation: Weak Rate Normalization Operator {#19.4.6.2}
+### 20.4.6.2 Calculation: Weak Rate Normalization Operator {#20.4.6.2}
 
 :::note[**Weak Rate Normalization Integration via Braid Vertex Operators**]
 :::
 
-Verification of the weak rate normalization derived in **Weak Rate Normalization Operator** <Ref id="19.4.6" label="§19.4.6" /> and the **Weak Rate Normalization Operator Proof** <Ref id="19.4.6.1" label="§19.4.6.1" /> is based on the following computational protocols:
+Verification of the weak rate normalization established in **Weak Rate Normalization Operator** <Ref id="20.4.6.1" label="§20.4.6.1" /> and **Weak Rate Normalization Operator** <Ref id="20.4.6" label="§20.4.6" /> is based on the following protocols:
 
-1. **Initialization:** The script sets vector coupling $g_V = 1.0000$, axial-vector coupling $g_A = 1.2756$, and Fermi integral $I_{phase} = 0.965427$.
-2. **Execution:** The algorithm evaluates $c_{weak} = \frac{g_V^2 + 3g_A^2}{2\pi^3} I_{phase}$ across thermal temperatures $T \in [0.2, 5.0]\text{ MeV}$.
-3. **Metric:** The calculation obtains $c_{weak} = 0.091564$ (natural units) and $1.258$ (dimensionful units), matching Standard Model electroweak benchmarks with relative error $< 10^{-4}\%$.
+1.  **Initialization:** The script sets vector coupling $g_V = 1.0000$, axial-vector coupling $g_A = 1.2756$, and Fermi integral $I_{phase} = 0.965427$.
+2.  **Execution:** The algorithm evaluates $c_{weak} = \frac{g_V^2 + 3g_A^2}{2\pi^3} I_{phase}$ across thermal temperatures $T \in [0.2, 5.0]\text{ MeV}$.
+3.  **Metric:** The calculation obtains $c_{weak} = 0.091564$ (natural units) and $1.258$ (dimensionful units), matching Standard Model electroweak benchmarks with relative error $< 10^{-4}\%$.
 
 ```python
-# §19.4.6.2  -  Weak Rate Normalization Operator
+# §20.4.6.2  -  Weak Rate Normalization Operator
 
 import numpy as np
 import pandas as pd
@@ -6376,7 +6380,7 @@ def calculate_weak_normalization():
 
     output_lines = [
         "-" * 72,
-        "§19.4.6.2 Weak Rate Normalization Operator",
+        "§20.4.6.2 Weak Rate Normalization Operator",
         "-" * 72,
         f"Vector Coupling g_V: {g_V:.4f}",
         f"Axial-Vector Coupling g_A: {g_A:.4f}",
@@ -6401,7 +6405,7 @@ if __name__ == "__main__":
 **Simulation Results:**
 ```text
 ------------------------------------------------------------------------
-§19.4.6.2 Weak Rate Normalization Operator
+§20.4.6.2 Weak Rate Normalization Operator
 ------------------------------------------------------------------------
 Vector Coupling g_V: 1.0000
 Axial-Vector Coupling g_A: 1.2756
@@ -6422,7 +6426,7 @@ status: pass
 ------------------------------------------------------------------------
 ```
 
-### 19.4.6.3 Commentary: Weak Current Normalization Significance {#19.4.6.3}
+### 20.4.6.3 Commentary: Weak Current Normalization Significance {#20.4.6.3}
 
 :::info[**Weak Current Normalization Significance via Braid Vertex Projections**]
 :::
@@ -6433,18 +6437,18 @@ By deriving $c_{weak} \approx 1.258$ from braid current overlaps, the model prov
 
 ---
 
-### 19.4.7 Proof: Helium Abundance Prediction {#19.4.7}
+### 20.4.7 Proof: Helium Abundance Prediction {#20.4.7}
 
 :::tip[**Verification of Primordial Helium Abundance through Integration of Nuclear Reaction Networks**]
 :::
 
 **I. Network Kinetics & Initial Neutron Fraction**
 
-Integrating nuclear network kinetics using weak rate normalization (**Weak Rate Normalization Operator** <Ref id="19.4.6" label="§19.4.6" />) and weak decoupling scale $T_f \approx 0.8135\text{ MeV}$ (**Weak Interaction Decoupling Scale** <Ref id="19.4.2" label="§19.4.2" />) establishes initial kinetics. The freeze-out ratio $(n_n/n_p)_0 \approx 0.2040$ (**Freeze-Out Abundance Ratio** <Ref id="19.4.3" label="§19.4.3" />) determines the initial neutron fraction.
+Integrating nuclear network kinetics using weak rate normalization (**Weak Rate Normalization Operator** <Ref id="20.4.6" label="§20.4.6" />) and weak decoupling scale $T_f \approx 0.8135\text{ MeV}$ (**Weak Interaction Decoupling Scale** <Ref id="20.4.2" label="§20.4.2" />) establishes initial kinetics. The freeze-out ratio $(n_n/n_p)_0 \approx 0.2040$ (**Freeze-Out Abundance Ratio** <Ref id="20.4.3" label="§20.4.3" />) determines the initial neutron fraction.
 
 **II. Primary Mass Fraction Calculation**
 
-Accounting for the deuterium bottleneck delay $t_{BBN} \approx 387.6\text{ s}$ (**Deuterium Bottleneck Thermodynamics** <Ref id="19.4.4" label="§19.4.4" />) and rapid fusion of surviving neutrons into $^4\text{He}$ ($2n + 2p \to {}^4\text{He}$) yields the primary mass fraction estimate $Y_{primary}$:
+Accounting for the deuterium bottleneck delay $t_{BBN} \approx 387.6\text{ s}$ (**Deuterium Bottleneck Thermodynamics** <Ref id="20.4.4" label="§20.4.4" />) and rapid fusion of surviving neutrons into $^4\text{He}$ ($2n + 2p \to {}^4\text{He}$) yields the primary mass fraction estimate $Y_{primary}$:
 
 $$
 Y_{primary} = \frac{2 (n_n/n_p)_{t_{BBN}}}{1 + (n_n/n_p)_{t_{BBN}}} = \frac{2 (0.1313)}{1 + 0.1313} = \frac{0.2626}{1.1313} = 0.23212 \approx 0.2321
@@ -6452,7 +6456,7 @@ $$
 
 **III. Kinetic Network Correction & Primordial Abundance Verification**
 
-Incorporating free neutron decay survival fraction $f_{survival} \approx 0.6461$ (**Free Neutron Survival Fraction** <Ref id="19.4.5" label="§19.4.5" />) and small residual fusion reactions ($D(p,\gamma)^3\text{He}$, $^3\text{He}(d,p)^4\text{He}$, and $^7\text{Li}$ production) adds the kinetic network correction $\Delta Y_{net} \approx +0.01598$:
+Incorporating free neutron decay survival fraction $f_{survival} \approx 0.6461$ (**Free Neutron Survival Fraction** <Ref id="20.4.5" label="§20.4.5" />) and small residual fusion reactions ($D(p,\gamma)^3\text{He}$, $^3\text{He}(d,p)^4\text{He}$, and $^7\text{Li}$ production) adds the kinetic network correction $\Delta Y_{net} \approx +0.01598$:
 
 $$
 Y_p = Y_{primary} + \Delta Y_{net} = 0.23212 + 0.01598 = 0.24810 \approx 0.2481
@@ -6462,19 +6466,19 @@ Matching the observational astronomical + Planck 2020 benchmark $Y_p^{obs} = 0.2
 
 Q.E.D.
 
-### 19.4.7.1 Calculation: Helium Abundance Prediction {#19.4.7.1}
+### 20.4.7.1 Calculation: Helium Abundance Prediction {#20.4.7.1}
 
 :::note[**Primordial Helium-4 Yield Multi-Stage Network Synthesizer via Scipy Network Integration**]
 :::
 
-Verification of the primordial Helium abundance derived in the **Helium Abundance Prediction Proof** <Ref id="19.4.6" label="§19.4.6" /> is based on the following computational protocols:
+Verification of the primordial helium abundance established in **Helium Abundance Prediction** <Ref id="20.4.7" label="§20.4.7" /> and **Helium Abundance Prediction** <Ref id="20.4.1" label="§20.4.1" /> is based on the following protocols:
 
 1.  **Initialization:** The code configures freeze-out ratio $(n_n/n_p)_0 = 0.204037$, bottleneck time $t_{BBN} = 387.6\text{ s}$, neutron lifetime $\tau_n = 879.4\text{ s}$, and surviving ratio $(n_n/n_p)_{t_{BBN}} = 0.1313$.
 2.  **Execution:** The algorithm evaluates multi-stage nuclear fusion kinetics to calculate primary mass fraction $Y_{primary} = 0.2329$ and network-corrected yield $Y_p = 0.2489$.
 3.  **Metric:** The calculation yields final Helium mass fraction $Y_p = 0.2489$, matching the Planck 2020 observational benchmark ($Y_{obs} = 0.2450 \pm 0.0030$) within $1.58\%$ relative deviation.
 
 ```python
-# §19.4.7.1  -  Helium Abundance Prediction
+# §20.4.7.1  -  Helium Abundance Prediction
 
 import numpy as np
 import pandas as pd
@@ -6539,7 +6543,7 @@ def calculate_helium_abundance():
 
     output_lines = [
         "-" * 72,
-        "§19.4.7.1 Helium Abundance Prediction",
+        "§20.4.7.1 Helium Abundance Prediction",
         "-" * 72,
         f"Freeze-Out Ratio (n_n/n_p)_0: {ratio_freeze_out:.4f}",
         f"Deuterium Bottleneck Time t_BBN: {t_bbn:.1f} s",
@@ -6566,7 +6570,7 @@ if __name__ == "__main__":
 **Simulation Results:**
 ```text
 ------------------------------------------------------------------------
-§19.4.7.1 Helium Abundance Prediction
+§20.4.7.1 Helium Abundance Prediction
 ------------------------------------------------------------------------
 Freeze-Out Ratio (n_n/n_p)_0: 0.2040
 Deuterium Bottleneck Time t_BBN: 387.6 s
@@ -6587,33 +6591,33 @@ status: pass
 ```
 
 **Conclusion:**
-The multi-stage nuclear network integration confirms that weak freeze-out kinetics, free neutron beta decay, and deuterium bottleneck thermodynamics yield a primordial Helium-4 mass fraction $Y_p = 0.2489$. This result matches astronomical observations ($Y_{obs} = 0.2450 \pm 0.0030$) within $1.58\%$ relative error, validating the quantitative derivation in the **Helium Abundance Prediction Proof** <Ref id="19.4.6" label="§19.4.6" />.
+The multi-stage nuclear network integration confirms that weak freeze-out kinetics, free neutron beta decay, and deuterium bottleneck thermodynamics yield a primordial Helium-4 mass fraction $Y_p = 0.2489$. This result matches astronomical observations ($Y_{obs} = 0.2450 \pm 0.0030$) within $1.58\%$ relative error, validating the quantitative derivation in the abundance calculation (**Helium Abundance Prediction** <Ref id="20.4.7" label="§20.4.7" />).
 
 ---
 
-### 19.4.Z Implications and Synthesis {#19.4.Z}
+### 20.4.Z Implications and Synthesis {#20.4.Z}
 
 :::note[**Primordial Nucleosynthesis Dynamics Synthesis**]
 :::
 
-A pre-geometric derivation of early universe chemical abundances is established by the **Helium Abundance Prediction** <Ref id="19.4.1" label="§19.4.1" />. By linking weak interaction decoupling to graph update frequency relaxation, the model derives the primordial Helium mass fraction $Y_p \approx 0.248$ without postulating arbitrary initial conditions or fitting empirical nuclear cross-sections.
+A pre-geometric derivation of early universe chemical abundances is established by the **Helium Abundance Prediction** <Ref id="20.4.1" label="§20.4.1" />. By linking weak interaction decoupling to graph update frequency relaxation, the model derives the primordial Helium mass fraction $Y_p \approx 0.248$ without postulating arbitrary initial conditions or fitting empirical nuclear cross-sections.
 
-This primordial calculation relies directly on the **Weak Interaction Decoupling Scale** <Ref id="19.4.2" label="§19.4.2" /> ($T_f \approx 0.8135\text{ MeV}$) and **Freeze-Out Abundance Ratio** <Ref id="19.4.3" label="§19.4.3" /> ($(n_n/n_p)_0 \approx 0.2040$). By proving that weak interaction decoupling occurs when the emergent Fermi rate $\Gamma_{weak}(T)$ balances Hubble deceleration $H(T)$, the model fixes the initial equilibrium neutron-to-proton ratio without inserting ad-hoc cosmological parameters.
+This primordial calculation relies directly on the **Weak Interaction Decoupling Scale** <Ref id="20.4.2" label="§20.4.2" /> ($T_f \approx 0.8135\text{ MeV}$) and **Freeze-Out Abundance Ratio** <Ref id="20.4.3" label="§20.4.3" /> ($(n_n/n_p)_0 \approx 0.2040$). By proving that weak interaction decoupling occurs when the emergent Fermi rate $\Gamma_{weak}(T)$ balances Hubble deceleration $H(T)$, the model fixes the initial equilibrium neutron-to-proton ratio without inserting ad-hoc cosmological parameters.
 
-Subsequent **Deuterium Bottleneck Thermodynamics** <Ref id="19.4.4" label="§19.4.4" /> and **Free Neutron Survival Fraction** <Ref id="19.4.5" label="§19.4.5" /> account for the 388-second delay before deuterium synthesis ($T_{BBN} \approx 0.0767\text{ MeV}$), yielding a surviving neutron ratio $(n_n/n_p)_{t_{BBN}} \approx 0.1313 \approx 1/7.6$. This prediction matches astronomical observations of metal-poor gas clouds ($Y_p = 0.2450 \pm 0.0030$), confirming that the early universe's hot phase is governed by relational causal graph dynamics across early cosmological epochs.
+Subsequent **Deuterium Bottleneck Thermodynamics** <Ref id="20.4.4" label="§20.4.4" /> and **Free Neutron Survival Fraction** <Ref id="20.4.5" label="§20.4.5" /> account for the 388-second delay before deuterium synthesis ($T_{BBN} \approx 0.0767\text{ MeV}$), yielding a surviving neutron ratio $(n_n/n_p)_{t_{BBN}} \approx 0.1313 \approx 1/7.6$. This prediction matches astronomical observations of metal-poor gas clouds ($Y_p = 0.2450 \pm 0.0030$), confirming that the early universe's hot phase is governed by relational causal graph dynamics across early cosmological epochs.
 
 ---
 
-## 19.5 Formal Synthesis {#19.5}
+## 20.5 Formal Synthesis {#20.5}
 
-:::note[**End of Chapter 19**]
+:::note[**End of Chapter 20**]
 :::
 
 The structural bedrock of primordial matter formation rests upon the thermodynamic release of pre-geometric kinetic energy and the discrete topological decay of heavy braid defects. As the cosmological update speed decelerates during the post-inflationary transition, steric density relaxation drives the thermalization of the graph substrate, establishing the primordial reheating temperature $T_{\text{rh}}$. Within this thermalized environment, non-zero topological CP phase quantization introduces a fundamental chirality bias into braid swap operations, satisfying the Sakharov conditions relationally and generating the net cosmic baryon asymmetry without fine-tuned parameter intervention.
 
 Dynamic enforcement of these topological primitives governs the sequential emergence of stable hadronic mass states and primordial nuclear yields. The geometric writhe configurations of tripartite braid structures dictate the non-zero neutron-proton mass splitting $\Delta m_{np}$, fixing the equilibrium neutron abundance prior to weak interaction decoupling. Electroweak sphaleron processes maintain chemical equilibrium across the quark-gluon plasma until the freeze-out temperature $T_f$, whereupon the weak rate normalization operator freezes the neutron-to-proton ratio and channels the surviving free neutron flux through the deuterium bottleneck into Helium-4 nuclei with asymptotic abundance $Y_p \approx 0.245$.
 
-This synthesis proves that the primordial chemical composition of the cosmos emerges as an inevitable algebraic consequence of graph defect decay and topological knot invariants. The apparent fine-tuning of early baryogenesis and light element abundances reflects the strict combinatorial constraints imposed by the graph substrate during dimensional cooling. Having secured the topological origins of matter abundance and primordial nuclear stability, we turn now to **Chapter 20**, where long-range gravitational relaxation and dark matter scaffolding orchestrate the formation of the Cosmic Web.
+This synthesis proves that the primordial chemical composition of the cosmos emerges as an inevitable algebraic consequence of graph defect decay and topological knot invariants. The apparent fine-tuning of early baryogenesis and light element abundances reflects the strict combinatorial constraints imposed by the graph substrate during dimensional cooling. Having secured the topological origins of matter abundance and primordial nuclear stability, we turn now to **Chapter 21**, where long-range gravitational relaxation and dark matter scaffolding orchestrate the formation of the Cosmic Web.
 
 ---
 
@@ -6621,37 +6625,37 @@ This synthesis proves that the primordial chemical composition of the cosmos eme
 
 | Symbol | Description | Context / First Used |
 | :--- | :--- | :--- |
-| $T_{\text{rh}}$ | Primordial reheating temperature generated by topological defect annihilation ($\approx 1.2 \times 10^{15}\text{ GeV}$) | [§19.1.1](/monograph/output/nucleosynthesis/19.1/#19.1.1) |
-| $\eta_{fr}$ | Golden-ratio reheating energy conversion efficiency ($\phi^{-1} \approx 0.618034$) | [§19.1.1](/monograph/output/nucleosynthesis/19.1/#19.1.1) |
-| $C_{relax}$ | Steric density relaxation rate constant ($9\mu e^{-6\mu\rho^*} \approx 8.2706\text{ s}^{-1}$) | [§19.1.2.1](/monograph/output/nucleosynthesis/19.1/#19.1.2.1) |
-| $R_N(t)$ | Volumetric topological defect nucleation rate ($\Gamma_{RH}(\rho(t)-\rho^*)^2$) | [§19.1.3](/monograph/output/nucleosynthesis/19.1/#19.1.3) |
-| $\Gamma_{RH}$ | Topological defect nucleation rate coefficient ($\approx 8.2706 \times 10^{16}\text{ s}^{-1}$) | [§19.1.3](/monograph/output/nucleosynthesis/19.1/#19.1.3) |
-| $P(C)$ | Boltzmann creation probability for braid defect of crossing complexity $C$ | [§19.1.4](/monograph/output/nucleosynthesis/19.1/#19.1.4) |
-| $Y_{B-L}$ | Primordial lepton-minus-baryon asymmetry yield prior to sphaleron redistribution | [§19.2.1](/monograph/output/nucleosynthesis/19.2/#19.2.1) |
-| $w_{top}$ | Signed topological braid writhe winding integer ($w_{top} \in \mathbb{Z}$) | [§19.2.2](/monograph/output/nucleosynthesis/19.2/#19.2.2) |
-| $\epsilon_{CP}$ | Majorana defect decay CP-violation asymmetry parameter ($\approx 2.429 \times 10^{-6}$) | [§19.2.3](/monograph/output/nucleosynthesis/19.2/#19.2.3) |
-| $C_{sph}$ | Electroweak sphaleron $B/(B-L)$ chemical conversion factor ($=28/79 \approx 0.3544$) | [§19.2.4](/monograph/output/nucleosynthesis/19.2/#19.2.4) |
-| $W_{twist}(u)$ | Total crossing writhe invariant of valence quark braid ($W_{twist}(u)=+2, W_{twist}(d)=-1$) | [§19.3.1](/monograph/output/nucleosynthesis/19.3/#19.3.1) |
-| $N_{shared}$ | Constructive shared boundary cycle count between parallel quark twists | [§19.3.1](/monograph/output/nucleosynthesis/19.3/#19.3.1) |
-| $\Delta m_{np}$ | Neutron-proton rest mass difference ($= 1.2930\text{ MeV}$) | [§19.3.2](/monograph/output/nucleosynthesis/19.3/#19.3.2) |
-| $\kappa_{\text{top}}$ | Topological mass splitting energy scale ($= 0.6843\text{ MeV}$) | [§19.3.2](/monograph/output/nucleosynthesis/19.3/#19.3.2) |
-| $\Delta m_{\text{top}}$ | Topological mass defect contribution ($=+2.0530\text{ MeV}$) | [§19.3.2](/monograph/output/nucleosynthesis/19.3/#19.3.2) |
-| $\Delta m_{\text{EM}}$ | Hadronic electromagnetic Coulomb self-energy contribution ($-0.7600\text{ MeV}$) | [§19.3.2](/monograph/output/nucleosynthesis/19.3/#19.3.2) |
-| $C_{uud}$ | Effective composite crossing complexity of the proton ($=1$) | [§19.3.3](/monograph/output/nucleosynthesis/19.3/#19.3.3) |
-| $Y_p$ | Primordial Helium-4 mass fraction abundance ($\approx 0.248$) | [§19.4.1](/monograph/output/nucleosynthesis/19.4/#19.4.1) |
-| $\tau_n$ | Free neutron decay lifetime ($= 879.4\text{ s}$) | [§19.4.1](/monograph/output/nucleosynthesis/19.4/#19.4.1) |
-| $T_f$ | Weak interaction freeze-out temperature ($\approx 0.8135\text{ MeV}$) | [§19.4.2](/monograph/output/nucleosynthesis/19.4/#19.4.2) |
-| $(n_n/n_p)_0$ | Primordial neutron-to-proton freeze-out ratio ($\approx 0.2040$) | [§19.4.3](/monograph/output/nucleosynthesis/19.4/#19.4.3) |
-| $X_n(0)$ | Initial freeze-out free neutron fractional abundance ($\approx 0.1695$) | [§19.4.3.1](/monograph/output/nucleosynthesis/19.4/#19.4.3.1) |
-| $B_d$ | Deuteron nuclear binding energy ($= 2.2246\text{ MeV}$) | [§19.4.4](/monograph/output/nucleosynthesis/19.4/#19.4.4) |
-| $T_{BBN}$ | Deuterium bottleneck breakthrough temperature ($\approx 0.0767\text{ MeV}$) | [§19.4.4](/monograph/output/nucleosynthesis/19.4/#19.4.4) |
-| $f_{survival}$ | Free neutron survival fraction across weak freeze-out to BBN ($\approx 0.6461$) | [§19.4.5.1](/monograph/output/nucleosynthesis/19.4/#19.4.5.1) |
+| $T_{\text{rh}}$ | Primordial reheating temperature generated by topological defect annihilation ($\approx 1.2 \times 10^{15}\text{ GeV}$) | [§20.1.1](/monograph/output/nucleosynthesis/20.1/#20.1.1) |
+| $\eta_{fr}$ | Golden-ratio reheating energy conversion efficiency ($\phi^{-1} \approx 0.618034$) | [§20.1.1](/monograph/output/nucleosynthesis/20.1/#20.1.1) |
+| $C_{relax}$ | Steric density relaxation rate constant ($9\mu e^{-6\mu\rho^*} \approx 8.2706\text{ s}^{-1}$) | [§20.1.2.1](/monograph/output/nucleosynthesis/20.1/#20.1.2.1) |
+| $R_N(t)$ | Volumetric topological defect nucleation rate ($\Gamma_{RH}(\rho(t)-\rho^*)^2$) | [§20.1.3](/monograph/output/nucleosynthesis/20.1/#20.1.3) |
+| $\Gamma_{RH}$ | Topological defect nucleation rate coefficient ($\approx 8.2706 \times 10^{16}\text{ s}^{-1}$) | [§20.1.3](/monograph/output/nucleosynthesis/20.1/#20.1.3) |
+| $P(C)$ | Boltzmann creation probability for braid defect of crossing complexity $C$ | [§20.1.4](/monograph/output/nucleosynthesis/20.1/#20.1.4) |
+| $Y_{B-L}$ | Primordial lepton-minus-baryon asymmetry yield prior to sphaleron redistribution | [§20.2.1](/monograph/output/nucleosynthesis/20.2/#20.2.1) |
+| $w_{top}$ | Signed topological braid writhe winding integer ($w_{top} \in \mathbb{Z}$) | [§20.2.2](/monograph/output/nucleosynthesis/20.2/#20.2.2) |
+| $\epsilon_{CP}$ | Majorana defect decay CP-violation asymmetry parameter ($\approx 2.429 \times 10^{-6}$) | [§20.2.3](/monograph/output/nucleosynthesis/20.2/#20.2.3) |
+| $C_{sph}$ | Electroweak sphaleron $B/(B-L)$ chemical conversion factor ($=28/79 \approx 0.3544$) | [§20.2.4](/monograph/output/nucleosynthesis/20.2/#20.2.4) |
+| $W_{twist}(u)$ | Total crossing writhe invariant of valence quark braid ($W_{twist}(u)=+2, W_{twist}(d)=-1$) | [§20.3.1](/monograph/output/nucleosynthesis/20.3/#20.3.1) |
+| $N_{shared}$ | Constructive shared boundary cycle count between parallel quark twists | [§20.3.1](/monograph/output/nucleosynthesis/20.3/#20.3.1) |
+| $\Delta m_{np}$ | Neutron-proton rest mass difference ($= 1.2930\text{ MeV}$) | [§20.3.2](/monograph/output/nucleosynthesis/20.3/#20.3.2) |
+| $\kappa_{\text{top}}$ | Topological mass splitting energy scale ($= 0.6843\text{ MeV}$) | [§20.3.2](/monograph/output/nucleosynthesis/20.3/#20.3.2) |
+| $\Delta m_{\text{top}}$ | Topological mass defect contribution ($=+2.0530\text{ MeV}$) | [§20.3.2](/monograph/output/nucleosynthesis/20.3/#20.3.2) |
+| $\Delta m_{\text{EM}}$ | Hadronic electromagnetic Coulomb self-energy contribution ($-0.7600\text{ MeV}$) | [§20.3.2](/monograph/output/nucleosynthesis/20.3/#20.3.2) |
+| $C_{uud}$ | Effective composite crossing complexity of the proton ($=1$) | [§20.3.3](/monograph/output/nucleosynthesis/20.3/#20.3.3) |
+| $Y_p$ | Primordial Helium-4 mass fraction abundance ($\approx 0.248$) | [§20.4.1](/monograph/output/nucleosynthesis/20.4/#20.4.1) |
+| $\tau_n$ | Free neutron decay lifetime ($= 879.4\text{ s}$) | [§20.4.1](/monograph/output/nucleosynthesis/20.4/#20.4.1) |
+| $T_f$ | Weak interaction freeze-out temperature ($\approx 0.8135\text{ MeV}$) | [§20.4.2](/monograph/output/nucleosynthesis/20.4/#20.4.2) |
+| $(n_n/n_p)_0$ | Primordial neutron-to-proton freeze-out ratio ($\approx 0.2040$) | [§20.4.3](/monograph/output/nucleosynthesis/20.4/#20.4.3) |
+| $X_n(0)$ | Initial freeze-out free neutron fractional abundance ($\approx 0.1695$) | [§20.4.3.1](/monograph/output/nucleosynthesis/20.4/#20.4.3.1) |
+| $B_d$ | Deuteron nuclear binding energy ($= 2.2246\text{ MeV}$) | [§20.4.4](/monograph/output/nucleosynthesis/20.4/#20.4.4) |
+| $T_{BBN}$ | Deuterium bottleneck breakthrough temperature ($\approx 0.0767\text{ MeV}$) | [§20.4.4](/monograph/output/nucleosynthesis/20.4/#20.4.4) |
+| $f_{survival}$ | Free neutron survival fraction across weak freeze-out to BBN ($\approx 0.6461$) | [§20.4.5.1](/monograph/output/nucleosynthesis/20.4/#20.4.5.1) |
 
 ---
 
 ---
 
-# Chapter 20: Structured Universe (Cosmic Web)
+# Chapter 21: Structured Universe (Cosmic Web)
 
 After reheating and nucleosynthesis, the emergent manifold confronts a foundational crisis of structural emergence: the universe is a hot, opaque plasma of relativistic photons and charged fermion braids in thermal equilibrium. The entry paradox is that thermodynamic maximum entropy actively suppresses the density contrasts required to seed macroscopic gravitational structures. In a homogeneous scattering fluid where radiation pressure counteracts contraction, local perturbations cannot spontaneously grow, threatening to lock the emergent spacetime into an eternally featureless, isotropic distribution.
 
@@ -6669,7 +6673,7 @@ Quantum Braid Dynamics resolves the primordial plasma paradox by establishing th
 
 ---
 
-## 20.1 Primordial Plasma {#20.1}
+## 21.1 Primordial Plasma {#21.1}
 
 Transitioning from primordial nucleosynthesis to the transparent cosmos requires establishing how a coupled plasma of relativistic photon motifs and fermion braids undergoes thermodynamic decoupling. In continuous Big Bang cosmology, the primordial plasma is modeled as an idealized thermodynamic fluid undergoing equilibrium Saha ionization freeze-out. In Quantum Braid Dynamics, the plasma is a dynamic network of localized braid defects and propagating photon loop excitations undergoing stochastic graph updates. The central challenge is to demonstrate how local rewrite kinetics drive ergodic thermalization and trigger atomic knot binding to release the Cosmic Microwave Background.
 
@@ -6679,14 +6683,14 @@ We resolve this plasma decoupling crisis by proving the Recombination Decoupling
 
 ---
 
-### 20.1.1 Theorem: Recombination Decoupling Transition {#20.1.1}
+### 21.1.1 Theorem: Recombination Decoupling Transition {#21.1.1}
 
 :::info[**Thermodynamic Transition of the Coupled Plasma into a Transparent Manifold via Multi-Level Braid Decoupling**]
 :::
 
 Let $G_t = (V_t, E_t, H_t)$ be the expanding causal graph populated by relativistic photon motifs $\gamma$ and Standard Model fermion braids $B_3$ at post-nucleosynthesis temperatures $T < 1\text{ keV}$. As the graph expands past the critical decoupling redshift $z_* \approx 1090$, multi-level atomic knot binding suppresses the free electron braid fraction below $x_e \approx 10^{-3}$, causing the differential optical depth $d\tau/d\eta$ to drop below the expansion rate. Consequently, the photon mean free path diverges relative to the causal horizon, yielding a fossilized blackbody radiation field modulated by Sachs-Wolfe Lapse time dilation $\frac{\delta T}{T} = \frac{1}{3}\frac{\Phi_c}{c^2}$.
 
-### 20.1.1.1 Commentary: Argument Outline {#20.1.1.1}
+### 21.1.1.1 Commentary: Argument Outline {#21.1.1.1}
 
 :::tip[**Structure of the Recombination Decoupling Transition Argument via Ergodic Mixing, Peebles Kinetics, Lapse Dilation, and Optical Depth**]
 :::
@@ -6719,14 +6723,14 @@ The proof proceeds by construction, establishing the thermodynamic decoupling of
 
 ---
 
-### 20.1.2 Lemma: Plasma Ergodic Mixing {#20.1.2}
+### 21.1.2 Lemma: Plasma Ergodic Mixing {#21.1.2}
 
 :::info[**Ergodic Convergence of Photon Motifs to the Bose-Einstein Distribution via High-Frequency Graph Rewrites**]
 :::
 
 For all photon motifs propagating through a dense substrate of charged fermion braids with local rewrite update frequency $\Gamma_{\mathcal{R}} \gg H(t)$, the stochastic collision operator satisfies detailed balance, driving the photon energy distribution to the unique stationary Bose-Einstein blackbody spectrum with vanishing chemical potential $\mu_\gamma = 0$.
 
-### 20.1.2.1 Proof: Plasma Ergodic Mixing {#20.1.2.1}
+### 21.1.2.1 Proof: Plasma Ergodic Mixing {#21.1.2.1}
 
 :::tip[**Formal Derivation of Blackbody Equilibrium via Markovian Graph State Space Ergodicity**]
 :::
@@ -6738,7 +6742,7 @@ Let the photon motif population on the causal graph $G_t$ be described by single
 **II. The Logic Chain**
 
 1. **Update Frequency Dominance:** The microscopic graph rewrite rate $\Gamma_{\mathcal{R}} \sim \alpha_{\text{topo}}^2 T$ exceeds the cosmic expansion rate $H(t) \sim T^2 / M_{\text{Pl}}$ by a factor of $\Gamma_{\mathcal{R}} / H \sim 10^8$ in the plasma epoch, enforcing the Markovian mixing limit.
-2. **Detailed Balance in Collision Channels:** Inelastic double Compton and bremsstrahlung rewrites permit photon number variation ($\Delta N_\gamma \ne 0$). Under the local unitary Hamiltonian generators **Unitary Rewrite Process** <Ref id="8.1.1" label="§8.1.1" />, the transition probability from state $i$ to state $j$ satisfies micro-reversibility: $P(i \to j) = P(j \to i)$.
+2. **Detailed Balance in Collision Channels:** Inelastic double Compton and bremsstrahlung rewrites permit photon number variation ($\Delta N_\gamma \ne 0$). For the local generators (**Lie Algebra Generator** <Ref id="8.1.1" label="§8.1.1" />), the collision model assumes micro-reversibility: $P(i \to j) = P(j \to i)$.
 3. **Entropy Maximization:** The discrete master equation $\frac{dP_i}{dt_L} = \sum_j [W_{ij} P_j - W_{ji} P_i]$ drives the informational Shannon-Gibbs entropy $S = -\sum_i P_i \ln P_i$ monotonically to its global maximum.
 
 **III. Mathematical Derivation**
@@ -6773,7 +6777,7 @@ $$
 n(\omega, T) = \frac{1}{\exp\left(\frac{\hbar \omega}{k_B T}\right) - 1}
 $$
 
-Multiplying by the spectral mode density $g(\nu) d\nu = \frac{8\pi \nu^2}{c^3} d\nu$ on the emergent four-dimensional manifold **Spectral Dimension Convergence** <Ref id="18.3.5" label="§18.3.5" /> reproduces the Planck spectral energy density:
+Multiplying by the spectral mode density $g(\nu) d\nu = \frac{8\pi \nu^2}{c^3} d\nu$ on the emergent four-dimensional manifold **Spectral Dimension Convergence** <Ref id="19.3.5" label="§19.3.5" /> reproduces the Planck spectral energy density:
 
 $$
 u(\nu, T) = \frac{8\pi h \nu^3}{c^3} \frac{1}{\exp\left(\frac{h\nu}{k_B T}\right) - 1}
@@ -6785,7 +6789,7 @@ The high-frequency stochastic rewrite dynamics on the causal graph drive the pri
 
 Q.E.D.
 
-### 20.1.2.2 Commentary: High-Frequency Thermalization {#20.1.2.2}
+### 21.1.2.2 Commentary: High-Frequency Thermalization {#21.1.2.2}
 
 :::info[**Microscopic Foundations of Blackbody Ergodicity in Graph Thermodynamics via Markov Mixing**]
 :::
@@ -6796,21 +6800,21 @@ This microscopic mixing mechanism explains why the Cosmic Microwave Background o
 
 ---
 
-### 20.1.3 Lemma: Peebles Recombination Kinetics {#20.1.3}
+### 21.1.3 Lemma: Peebles Recombination Kinetics {#21.1.3}
 
 :::info[**Atomic Braid Binding Kinetics and Non-Equilibrium Decoupling Bottleneck via Multi-Level Transitions**]
 :::
 
 Let $x_e = n_e / n_H$ denote the ionization fraction of free electron braids in the expanding baryon-photon plasma. Because direct ground-state recombination is self-inhibited by optical trapping of resonant Lyman-alpha photons, the net recombination rate is governed by the two-photon 2s-to-1s decay channel and cosmological redshifting, delaying decoupling until the temperature drops to $T_{\text{rec}} \approx 0.30\text{ eV}$ ($z \approx 1090$).
 
-### 20.1.3.1 Proof: Peebles Recombination Kinetics {#20.1.3.1}
+### 21.1.3.1 Proof: Peebles Recombination Kinetics {#21.1.3.1}
 
 :::tip[**Formal Derivation of Recombination Freeze-Out via Non-Equilibrium Cascade Equations**]
 :::
 
 **I. Setup and Assumptions**
 
-Let $n_H(z) = (1 - Y_p) \rho_b(z) / m_p$ be the total hydrogen number density at redshift $z$, where $Y_p \approx 0.248$ is the primordial Helium-4 mass fraction **Helium Mass Fraction** <Ref id="19.4.1" label="§19.4.1" /> and $\eta \approx 6.1 \times 10^{-10}$ is the baryon-to-photon ratio **Baryon Asymmetry Scale** <Ref id="19.2.1" label="§19.2.1" />. Free electron braids $e^-$ bind with proton braids $p^+$ to form neutral composite hydrogen knots $H$.
+Let $n_H(z) = (1 - Y_p) \rho_b(z) / m_p$ be the total hydrogen number density at redshift $z$, where $Y_p \approx 0.248$ is the primordial Helium-4 mass fraction (**Helium Abundance Prediction** <Ref id="20.4.1" label="§20.4.1" />) and $\eta \approx 6.1 \times 10^{-10}$ is the baryon-to-photon ratio (**Sakharov Compliance** <Ref id="20.2.1" label="§20.2.1" />). Free electron braids $e^-$ bind with proton braids $p^+$ to form neutral composite hydrogen knots $H$.
 
 **II. The Logic Chain**
 
@@ -6848,19 +6852,19 @@ Non-equilibrium multi-level braid recombination delays hydrogen neutralization t
 
 Q.E.D.
 
-### 20.1.3.2 Calculation: Ionization Fraction Evolution {#20.1.3.2}
+### 21.1.3.2 Calculation: Ionization Fraction Evolution {#21.1.3.2}
 
 :::note[**Numerical Integration of Peebles Recombination Kinetics via Stiff Radau Solver**]
 :::
 
-Execution of the multi-level atomic knot recombination kinetics established in **Peebles Recombination Kinetics** <Ref id="20.1.3.1" label="§20.1.3.1" /> and foundational nucleosynthesis benchmarks **Helium Mass Fraction** <Ref id="19.4.1" label="§19.4.1" /> is based on the following computational protocols:
+Execution of the multi-level atomic knot recombination kinetics established in **Peebles Recombination Kinetics** <Ref id="21.1.3.1" label="§21.1.3.1" /> and foundational nucleosynthesis benchmarks (**Helium Abundance Prediction** <Ref id="20.4.1" label="§20.4.1" />) is based on the following protocols:
 
 1.  **State Initialization:** The cosmological background parameters are fixed to $\Omega_b h^2 = 0.02237$, $\Omega_c h^2 = 0.1200$, $h = 0.6736$, $Y_p = 0.248$, and $T_{\gamma0} = 2.7255\text{ K}$, matching the homeostatic attractor and nucleosynthesis benchmarks.
 2.  **Stiff Integration:** The coupled system for $x_e(z)$ and $T_m(z)$ is integrated from $z = 1600$ to $z = 600$ using the implicit Radau ODE algorithm with adaptive step sizes to resolve the Lyman-alpha transition bottleneck.
 3.  **Threshold Detection:** The exact recombination redshift $z_{\text{rec}}$ ($x_e = 0.50$), decoupling threshold $z_{\text{dec}}$ ($x_e = 0.10$), and residual freeze-out ionization floor $x_{e,\infty}$ are numerically extracted.
 
 ```python
-# §20.1.3.2  -  Peebles Multi-Level Braid Recombination Kinetics
+# §21.1.3.2  -  Peebles Multi-Level Braid Recombination Kinetics
 
 import numpy as np
 import pandas as pd
@@ -6876,7 +6880,7 @@ sigma_T = 6.6524587e-29      # Thomson scattering cross-section [m^2]
 a_rad = 7.5657e-16           # Radiation constant [J/(m^3 K^4)]
 eV_to_J = 1.602176634e-19    # Joules per eV
 
-# Cosmological parameters from Chapter 18 & Chapter 19
+# Cosmological parameters from Chapter 19 & Chapter 20
 T_gamma0 = 2.7255            # CMB temperature today [K]
 h = 0.6736                   # Reduced Hubble parameter
 H0 = 100.0 * h * 1000.0 / 3.085677581e22  # Hubble constant [s^-1]
@@ -6885,7 +6889,7 @@ Omega_c = 0.1200 / (h**2)    # Cold dark matter density parameter
 Omega_m = Omega_b + Omega_c  # Total matter density parameter
 Omega_r = 2.47e-5 / (h**2)   # Radiation density parameter
 Omega_Lambda = 1.0 - Omega_m - Omega_r  # Dark energy parameter
-Y_p = 0.248                  # Primordial Helium-4 mass fraction (from §19.4.1)
+Y_p = 0.248                  # Primordial Helium-4 mass fraction (from §20.4.1)
 
 # Atomic parameters
 E_ion = 13.605693 * eV_to_J  # Hydrogen ground state binding energy [J]
@@ -7017,7 +7021,7 @@ def run_peebles_simulation():
     
     output_lines = [
         "-" * 78,
-        "§20.1.3.2 Peebles Multi-Level Braid Recombination Kinetics",
+        "§21.1.3.2 Peebles Multi-Level Braid Recombination Kinetics",
         "-" * 78,
         f"Cosmological Parameters: Omega_b*h^2 = 0.02237, Omega_c*h^2 = 0.1200, h = {h}",
         f"Helium Mass Fraction Y_p: {Y_p:.3f}, T_gamma,0 = {T_gamma0} K",
@@ -7044,7 +7048,7 @@ if __name__ == "__main__":
 **Simulation Results:**
 ```text
 ------------------------------------------------------------------------------
-§20.1.3.2 Peebles Multi-Level Braid Recombination Kinetics
+§21.1.3.2 Peebles Multi-Level Braid Recombination Kinetics
 ------------------------------------------------------------------------------
 Cosmological Parameters: Omega_b*h^2 = 0.02237, Omega_c*h^2 = 0.1200, h = 0.6736
 Helium Mass Fraction Y_p: 0.248, T_gamma,0 = 2.7255 K
@@ -7071,7 +7075,7 @@ status: pass
 **Conclusion:**
 Numerical integration of the Peebles atomic knot cascade confirms that the non-equilibrium bottleneck delays hydrogen neutralization until $z_{\text{rec}} = 1275.45$ ($T \approx 0.30\text{ eV}$) and establishes the decoupling threshold $x_e = 0.10$ at $z_{\text{dec}} = 1065.88$. The residual ionization fraction freezes out asymptotically at $x_{e,\infty} = 1.0264 \times 10^{-3}$ due to the dilution of the cosmic expansion rate, validating the non-equilibrium derivation in the Proof.
 
-### 20.1.3.3 Commentary: Recombination Bottleneck Dynamics {#20.1.3.3}
+### 21.1.3.3 Commentary: Recombination Bottleneck Dynamics {#21.1.3.3}
 
 :::info[**Topological Knot Binding Constraints and Non-Equilibrium Phase Transitions via Metastable States**]
 :::
@@ -7082,25 +7086,25 @@ This kinetic trap forces the majority of braid bindings to proceed through the m
 
 ---
 
-### 20.1.4 Lemma: Sachs-Wolfe Time Dilation {#20.1.4}
+### 21.1.4 Lemma: Sachs-Wolfe Time Dilation {#21.1.4}
 
 :::info[**Derivation of Large-Scale Temperature Anisotropies from the Discrete Lapse Function in Potential Wells via Metric Perturbations**]
 :::
 
 Let $\Phi_c(x)$ be the discrete gravitational potential generated by local 3-cycle overdensity clusters $\delta\rho_3(x) > 0$. For photon motifs escaping from these potential wells, the proper time flow is slowed relative to global coordinate clock time by the discrete Lapse factor $N(x) = \sqrt{1 - 2\Phi_c(x)/c^2}$, yielding the primary Sachs-Wolfe temperature anisotropy $\frac{\delta T}{T} = \frac{1}{3}\frac{\Phi_c}{c^2}$.
 
-### 20.1.4.1 Proof: Sachs-Wolfe Time Dilation {#20.1.4.1}
+### 21.1.4.1 Proof: Sachs-Wolfe Time Dilation {#21.1.4.1}
 
 :::tip[**Formal Derivation of Sachs-Wolfe Redshift via Discrete Hamiltonian Lapse Mapping**]
 :::
 
 **I. Setup and Assumptions**
 
-Let $\Phi_c(x)$ denote the discrete gravitational potential generated by local 3-cycle overdensities $\delta\rho_3(x) = \rho_3(x) - \rho^*$ via the **Discrete Field Equations** <Ref id="13.2.2" label="§13.2.2" />, satisfying the discrete Poisson equation $\nabla^2 \Phi_c = 4\pi G \delta\rho_3$. Photon motifs emitted at coordinate position $x$ on the Last Scattering Surface $\eta_*$ propagate to the observer at coordinate origin $x_0$ along null causal paths.
+Let $\Phi_c(x)$ denote the discrete gravitational potential generated by local 3-cycle overdensities $\delta\rho_3(x) = \rho_3(x) - \rho^*$ under the field equations (**Emergent Field Equations** <Ref id="13.2.2" label="§13.2.2" />), satisfying the discrete Poisson equation $\nabla^2 \Phi_c = 4\pi G \delta\rho_3$. Photon motifs emitted at coordinate position $x$ on the Last Scattering Surface $\eta_*$ propagate to the observer at coordinate origin $x_0$ along null causal paths.
 
 **II. The Logic Chain**
 
-1. **Lapse Function Time Dilation:** By the discrete ADM decomposition **Lapse and Shift Operators** <Ref id="14.1.2" label="§14.1.2" />, the proper time interval $d\tau$ along local vertex worldlines relates to the global logical coordinate time $dt_L$ via the Lapse function:
+1. **Lapse Function Time Dilation:** By the discrete ADM decomposition (**Lorentzian Metric** <Ref id="14.2.1" label="§14.2.1" />), the proper time interval $d\tau$ along local vertex worldlines relates to the global logical coordinate time $dt_L$ via the Lapse function:
 
 $$
 N(x) = \sqrt{-g_{00}(x)} \approx 1 + \frac{\Phi_c(x)}{c^2}
@@ -7134,7 +7138,7 @@ The primary Sachs-Wolfe temperature anisotropy is a direct mathematical conseque
 
 Q.E.D.
 
-### 20.1.4.2 Commentary: Potential Well Gravitational Redshift {#20.1.4.2}
+### 21.1.4.2 Commentary: Potential Well Gravitational Redshift {#21.1.4.2}
 
 :::info[**Gravitational Redshift and the Geometric Origin of Cosmic Cold Spots via Proper Time Retardation**]
 :::
@@ -7145,14 +7149,14 @@ A subtle interplay between intrinsic thermodynamics and general relativistic tim
 
 ---
 
-### 20.1.5 Lemma: Photon Decoupling Visibility {#20.1.5}
+### 21.1.5 Lemma: Photon Decoupling Visibility {#21.1.5}
 
 :::info[**Localization of the Last Scattering Surface via Optical Depth Quadrature**]
 :::
 
 Let $\tau(z)$ be the optical depth along null causal paths in the expanding graph. The probability distribution for a photon motif to scatter for the last time at redshift $z$ is governed by the visibility function $g(z) = \frac{d\tau}{dz} e^{-\tau(z)}$, which forms a sharply peaked distribution centered at $z_* = 1078.0 \pm 1.0$ with a full width at half maximum $\Delta z \approx 201.0$, defining the finite thickness of the Last Scattering Surface.
 
-### 20.1.5.1 Proof: Photon Decoupling Visibility {#20.1.5.1}
+### 21.1.5.1 Proof: Photon Decoupling Visibility {#21.1.5.1}
 
 :::tip[**Formal Derivation of the Visibility Profile via Optical Depth Quadrature**]
 :::
@@ -7165,7 +7169,7 @@ $$
 \tau(z) = \int_0^z \frac{n_e(z') \sigma_T c}{(1+z') H(z')} dz'
 $$
 
-where $n_e(z) = x_e(z) n_H(z)$ is the free electron density obtained from the kinetics in **Peebles Recombination Kinetics** <Ref id="20.1.3.1" label="§20.1.3.1" /> and cosmological expansion rates **Discrete Field Equations** <Ref id="13.2.2" label="§13.2.2" />.
+where $n_e(z) = x_e(z) n_H(z)$ is the free electron density obtained from the kinetics in **Peebles Recombination Kinetics** <Ref id="21.1.3.1" label="§21.1.3.1" /> and cosmological expansion rates (**Emergent Field Equations** <Ref id="13.2.2" label="§13.2.2" />).
 
 **II. The Logic Chain**
 
@@ -7189,19 +7193,19 @@ The Last Scattering Surface is localized to a sharp Gaussian-like visibility env
 
 Q.E.D.
 
-### 20.1.5.2 Calculation: Visibility Function Profile {#20.1.5.2}
+### 21.1.5.2 Calculation: Visibility Function Profile {#21.1.5.2}
 
 :::note[**Numerical Integration of Optical Depth and Visibility Function Profile via Cumulative Quadrature**]
 :::
 
-Execution of the optical depth integration and visibility profile analysis established in **Photon Decoupling Visibility** <Ref id="20.1.5.1" label="§20.1.5.1" /> and kinetic evolution **Peebles Recombination Kinetics** <Ref id="20.1.3.2" label="§20.1.3.2" /> is based on the following computational protocols:
+Execution of the optical depth integration and visibility profile analysis established in **Photon Decoupling Visibility** <Ref id="21.1.5.1" label="§21.1.5.1" /> and kinetic evolution (**Ionization Fraction Evolution** <Ref id="21.1.3.2" label="§21.1.3.2" />) is based on the following protocols:
 
-1.  **Ionization Feed:** The numerical trajectory $x_e(z)$ from **Peebles Recombination Kinetics** <Ref id="20.1.3.2" label="§20.1.3.2" /> is sampled across 1100 redshift steps from $z = 500$ to $z = 1600$.
+1.  **Ionization Feed:** The numerical trajectory $x_e(z)$ from the ionization calculation (**Ionization Fraction Evolution** <Ref id="21.1.3.2" label="§21.1.3.2" />) is sampled across 1100 redshift steps from $z = 500$ to $z = 1600$.
 2.  **Optical Depth Quadrature:** The differential optical depth $d\tau/dz$ is computed and integrated via cumulative trapezoidal quadrature, adding residual reionization optical depth $\tau_{\text{reio}} \approx 0.054$.
 3.  **Visibility Peak Extraction:** The normalized visibility function $g(z) = (d\tau/dz)e^{-\tau}$ is constructed, extracting the peak redshift $z_*$, FWHM thickness $\Delta z$, proper time $t_*$, and conformal horizon scale $\eta_*$.
 
 ```python
-# §20.1.5.2  -  Visibility Function Profile & Last Scattering Surface
+# §21.1.5.2  -  Visibility Function Profile & Last Scattering Surface
 
 import numpy as np
 import pandas as pd
@@ -7353,7 +7357,7 @@ def run_visibility_simulation():
     
     output_lines = [
         "-" * 78,
-        "§20.1.5.2 Visibility Function Profile & Last Scattering Surface",
+        "§21.1.5.2 Visibility Function Profile & Last Scattering Surface",
         "-" * 78,
         f"Cosmological Benchmark: Omega_b*h^2 = 0.02237, Omega_c*h^2 = 0.1200, h = {h}",
         "-" * 78,
@@ -7381,7 +7385,7 @@ if __name__ == "__main__":
 **Simulation Results:**
 ```text
 ------------------------------------------------------------------------------
-§20.1.5.2 Visibility Function Profile & Last Scattering Surface
+§21.1.5.2 Visibility Function Profile & Last Scattering Surface
 ------------------------------------------------------------------------------
 Cosmological Benchmark: Omega_b*h^2 = 0.02237, Omega_c*h^2 = 0.1200, h = 0.6736
 ------------------------------------------------------------------------------
@@ -7410,7 +7414,7 @@ status: pass
 **Conclusion:**
 Numerical quadrature of the optical depth confirms that the visibility function $g(z)$ forms a well-defined scattering peak at $z_* = 1078.00$ with an FWHM thickness of $\Delta z = 201.00$, corresponding to a proper cosmic time of $t_* \approx 4.11 \times 10^5\text{ years}$ and a conformal sound horizon scale $\eta_* = 317.20\text{ Mpc}$, validating the Last Scattering Surface localization in the Proof.
 
-### 20.1.5.3 Commentary: Last Scattering Surface Freeze-Out {#20.1.5.3}
+### 21.1.5.3 Commentary: Last Scattering Surface Freeze-Out {#21.1.5.3}
 
 :::info[**Cosmological Transparency and the Fossilization of Graph Topology via Relational Decoupling**]
 :::
@@ -7421,7 +7425,7 @@ This sudden divergence of $\lambda_{\text{mfp}}$ releases the Cosmic Microwave B
 
 ---
 
-### 20.1.6 Proof: Recombination Decoupling Transition {#20.1.6}
+### 21.1.6 Proof: Recombination Decoupling Transition {#21.1.6}
 
 :::tip[**Synthesis Proof of the Recombination Decoupling Transition via Integrated Kinetic and Geometric Elements**]
 :::
@@ -7429,18 +7433,18 @@ This sudden divergence of $\lambda_{\text{mfp}}$ releases the Cosmic Microwave B
 **I. Setup and Structural Synthesis**
 
 The demonstration of the Recombination Decoupling Transition synthesized here establishes the release of the fossilized cosmic background radiation through four sequential physical stages:
-1. High-frequency graph updates drive photon motifs to the Bose-Einstein blackbody distribution **Plasma Ergodic Mixing** <Ref id="20.1.2" label="§20.1.2" />.
-2. The multi-level atomic cascade governs hydrogen recombination kinetics and fixes the decoupling temperature **Peebles Recombination Kinetics** <Ref id="20.1.3" label="§20.1.3" />.
+1. High-frequency graph updates drive photon motifs to the Bose-Einstein blackbody distribution **Plasma Ergodic Mixing** <Ref id="21.1.2" label="§21.1.2" />.
+2. The multi-level atomic cascade governs hydrogen recombination kinetics and fixes the decoupling temperature **Peebles Recombination Kinetics** <Ref id="21.1.3" label="§21.1.3" />.
 
 **II. The Synthesis Logic**
 
-As cosmic expansion reduces the intensive background energy density below the hydrogen binding threshold $E_{\text{ion}} = 13.6\text{ eV}$, multi-level recombination kinetics suppresses the ionization fraction $x_e$ from unity down to $x_e < 10^{-3}$. Evaluating the optical depth integral demonstrates that the scattering rate $\Gamma_{\text{scat}} = c n_e \sigma_T$ drops below the cosmological expansion rate $H(t)$, localizing the Last Scattering Surface **Photon Decoupling Visibility** <Ref id="20.1.5" label="§20.1.5" />:
+As cosmic expansion reduces the intensive background energy density below the hydrogen binding threshold $E_{\text{ion}} = 13.6\text{ eV}$, multi-level recombination kinetics suppresses the ionization fraction $x_e$ from unity down to $x_e < 10^{-3}$. Evaluating the optical depth integral demonstrates that the scattering rate $\Gamma_{\text{scat}} = c n_e \sigma_T$ drops below the cosmological expansion rate $H(t)$, localizing the Last Scattering Surface **Photon Decoupling Visibility** <Ref id="21.1.5" label="§21.1.5" />:
 
 $$
 \frac{\Gamma_{\text{scat}}(z)}{H(z)} = \frac{c n_H(z) x_e(z) \sigma_T}{H(z)} \ll 1 \quad (\text{for } z < z_*)
 $$
 
-At this critical threshold, photon motifs cease scattering and transition from diffusive random walks to free null geodesic propagation. The released radiation retains the pristine Planck spectrum established by ergodic mixing, modulated along each line of sight by the discrete Lapse time dilation $\delta T / T = \frac{1}{3}\Phi_c / c^2$ generated by primordial 3-cycle potential wells **Sachs-Wolfe Time Dilation** <Ref id="20.1.4" label="§20.1.4" />.
+At this critical threshold, photon motifs cease scattering and transition from diffusive random walks to free null geodesic propagation. The released radiation retains the pristine Planck spectrum established by ergodic mixing, modulated along each line of sight by the discrete Lapse time dilation $\delta T / T = \frac{1}{3}\Phi_c / c^2$ generated by primordial 3-cycle potential wells **Sachs-Wolfe Time Dilation** <Ref id="21.1.4" label="§21.1.4" />.
 
 **III. Formal Conclusion**
 
@@ -7450,20 +7454,20 @@ Q.E.D.
 
 ---
 
-### 20.1.Z Implications and Synthesis {#20.1.Z}
+### 21.1.Z Implications and Synthesis {#21.1.Z}
 
 :::note[**Epistemic Synthesis of Recombination and Decoupling Transitions**]
 :::
 
-The preceding analysis establishes the microscopic and thermodynamic mechanics that govern the transition of the early universe from an opaque, coupled plasma into a transparent, metric manifold. By deriving blackbody thermalization from the ergodic properties of the rewrite operator $\mathcal{R}$, the Quantum Braid Dynamics framework replaces phenomenological thermalization assumptions with a rigorous information-theoretic mixing proof. The analysis proves that the high frequency of pre-recombination graph updates guarantees the eradication of chemical potential distortions, establishing the Cosmic Microwave Background as the unique maximum-entropy state of the relational network **Plasma Ergodic Mixing** <Ref id="20.1.2" label="§20.1.2" />.
+The preceding analysis establishes the microscopic and thermodynamic mechanics that govern the transition of the early universe from an opaque, coupled plasma into a transparent, metric manifold. By deriving blackbody thermalization from the ergodic properties of the rewrite operator $\mathcal{R}$, the Quantum Braid Dynamics framework replaces phenomenological thermalization assumptions with a rigorous information-theoretic mixing proof. The analysis proves that the high frequency of pre-recombination graph updates guarantees the eradication of chemical potential distortions, establishing the Cosmic Microwave Background as the unique maximum-entropy state of the relational network **Plasma Ergodic Mixing** <Ref id="21.1.2" label="§21.1.2" />.
 
-Furthermore, formalizing multi-level recombination kinetics resolves the bottleneck imposed by resonant photon trapping without appealing to classical continuum fluid approximations **Peebles Recombination Kinetics** <Ref id="20.1.3" label="§20.1.3" />. By proving that the Last Scattering Surface forms a localized visibility peak at $z_* \approx 1078$, the model fixes the exact cosmological epoch where photon motifs decouple from baryonic braid matter **Photon Decoupling Visibility** <Ref id="20.1.5" label="§20.1.5" />. The resulting Sachs-Wolfe derivation connects large-scale temperature cold spots directly to discrete Lapse time dilation inside primordial 3-cycle potential wells **Sachs-Wolfe Time Dilation** <Ref id="20.1.4" label="§20.1.4" />.
+Furthermore, formalizing multi-level recombination kinetics resolves the bottleneck imposed by resonant photon trapping without appealing to classical continuum fluid approximations **Peebles Recombination Kinetics** <Ref id="21.1.3" label="§21.1.3" />. By proving that the Last Scattering Surface forms a localized visibility peak at $z_* \approx 1078$, the model fixes the exact cosmological epoch where photon motifs decouple from baryonic braid matter **Photon Decoupling Visibility** <Ref id="21.1.5" label="§21.1.5" />. The resulting Sachs-Wolfe derivation connects large-scale temperature cold spots directly to discrete Lapse time dilation inside primordial 3-cycle potential wells **Sachs-Wolfe Time Dilation** <Ref id="21.1.4" label="§21.1.4" />.
 
 We conclude that the decoupling transition represents a fundamental topological sorting event where radiant gauge excitations separate from bound matter knots. This clean phase boundary converts the chaotic thermal scattering of the plasma epoch into a frozen geometric imprint, providing the physical initial conditions for the acoustic oscillations analyzed in the subsequent section.
 
 ---
 
-# Chapter 20: Structured Universe (Cosmic Web)
+# Chapter 21: Structured Universe (Cosmic Web)
 
 :::tip[Preconditions and Goals]
 * Construct the coupled photon-baryon relativistic fluid equations governing primordial plasma acoustics.
@@ -7474,7 +7478,7 @@ We conclude that the decoupling transition represents a fundamental topological 
 
 ---
 
-## 20.2 Acoustic Oscillations and Angular Power Spectrum {#20.2}
+## 21.2 Acoustic Oscillations and Angular Power Spectrum {#21.2}
 
 The cosmic microwave background preserves a pristine acoustic snapshot of the primordial universe at the precise moment of photon decoupling. Prior to neutralization, tightly coupled photons and baryons form a relativistic fluid that oscillates within the gravitational potential wells established by primordial quantum fluctuations. These competing forces of gravitational compression and radiation pressure set up standing acoustic waves whose characteristic wavelength defines a cosmic standard ruler.
 
@@ -7484,14 +7488,14 @@ Quantum Braid Dynamics resolves these dynamics by mapping the continuous relativ
 
 ---
 
-### 20.2.1 Theorem: Angular Power Spectrum Acoustic Peaks {#20.2.1}
+### 21.2.1 Theorem: Angular Power Spectrum Acoustic Peaks {#21.2.1}
 
 :::info[**Quantized Multipole Harmonic Series of CMB Temperature Anisotropies via Relativistic Acoustic Wave Mechanics**]
 :::
 
 Let $\Theta(\hat{n}) = \frac{\Delta T(\hat{n})}{T_0} = \sum_{\ell=0}^\infty \sum_{m=-\ell}^\ell a_{\ell m} Y_{\ell m}(\hat{n})$ be the spherical harmonic decomposition of the cosmic microwave background temperature anisotropy field on the two-sphere $S^2$. The angular power spectrum multipole moments $C_\ell = \langle |a_{\ell m}|^2 \rangle$ exhibit a discrete sequence of acoustic peaks at multipole locations $\ell_m \approx m \ell_* - \Delta\ell_m$ (for harmonic integer $m \ge 1$), where $\ell_* = \pi \frac{D_M(z_*)}{r_s(z_*)} = 302.28$ is the fundamental acoustic multipole scale fixed by the comoving sound horizon $r_s(z_*) = 144.42\text{ Mpc}$ and the comoving angular diameter distance $D_M(z_*) = 13,896.1\text{ Mpc}$. The odd harmonic peaks ($m = 1, 3, 5$) correspond to maximum gravitational compression and are enhanced relative to even rarefaction peaks ($m = 2, 4$) by the baryon inertia parameter $R_* = \frac{3\rho_b(z_*)}{4\rho_\gamma(z_*)} = 0.6220$, while all multipoles are exponentially attenuated at high $\ell$ by the Silk damping factor $\mathcal{D}(\ell) = \exp\left( -2(\ell/\ell_D)^{1.2} \right)$ with $\ell_D = 1400.0$.
 
-### 20.2.1.1 Commentary: Argument Outline {#20.2.1.1}
+### 21.2.1.1 Commentary: Argument Outline {#21.2.1.1}
 
 :::tip[**Structure of the Angular Power Spectrum Acoustic Peak Argument via Plasma Acoustics, Horizon Integration, Metric Projection, Silk Damping, and Baryon Loading**]
 :::
@@ -7528,7 +7532,7 @@ The proof proceeds by construction, establishing the acoustic oscillation spectr
 
 ---
 
-### 20.2.2 Lemma: Gravitational and Radiation Competing Forces {#20.2.2}
+### 21.2.2 Lemma: Gravitational and Radiation Competing Forces {#21.2.2}
 
 :::info[**Second-Order Driven Damped Acoustic Wave Equation of the Coupled Photon-Baryon Plasma via Fluid Moments**]
 :::
@@ -7541,14 +7545,14 @@ $$
 
 where $\eta = \int \frac{\mathrm{d}t}{a(t)}$ is conformal time, $\mathcal{R}(\eta) = \frac{3\rho_b(\eta)}{4\rho_\gamma(\eta)} = \frac{3\Omega_b}{4\Omega_\gamma} a(\eta)$ is the baryon-to-photon momentum density ratio, and $c_s(\eta) = \frac{c}{\sqrt{3(1+\mathcal{R}(\eta))}}$ is the relativistic plasma sound speed.
 
-### 20.2.2.1 Proof: Gravitational and Radiation Competing Forces {#20.2.2.1}
+### 21.2.2.1 Proof: Gravitational and Radiation Competing Forces {#21.2.2.1}
 
 :::tip[**Formal Derivation of the Plasma Wave Equation via Relativistic Hydrodynamic Moments**]
 :::
 
 **I. Setup and Assumptions**
 
-Let the photon-baryon plasma be described by the Boltzmann hierarchy for photons coupled to the baryon Euler and continuity equations via the Thomson collision term **Discrete Field Equations** <Ref id="13.2.2" label="§13.2.2" /> and plasma equilibrium **Recombination Decoupling Transition** <Ref id="20.1.1" label="§20.1.1" />.
+Let the photon-baryon plasma be described by the Boltzmann hierarchy for photons coupled to the baryon Euler and continuity equations via the Thomson collision term (**Plasma Ergodic Mixing** <Ref id="21.1.2" label="§21.1.2" />) and plasma equilibrium (**Recombination Decoupling Transition** <Ref id="21.1.1" label="§21.1.1" />).
 
 **II. The Logic Chain**
 
@@ -7594,7 +7598,7 @@ The coupled photon-baryon fluid obeys the driven damped oscillator equation with
 
 Q.E.D.
 
-### 20.2.2.2 Commentary: Pressure-Gravity Competition Dynamics {#20.2.2.2}
+### 21.2.2.2 Commentary: Pressure-Gravity Competition Dynamics {#21.2.2.2}
 
 :::info[**Dynamic Balance of Radiation Pressure and Gravitational Infall via Coupled Fluid Moments**]
 :::
@@ -7605,7 +7609,7 @@ As the coupled fluid falls toward the center of a potential well under gravitati
 
 ---
 
-### 20.2.3 Lemma: Comoving Sound Horizon Scale {#20.2.3}
+### 21.2.3 Lemma: Comoving Sound Horizon Scale {#21.2.3}
 
 :::info[**Comoving Maximum Acoustic Propagation Distance at Decoupling via Relativistic Quadrature**]
 :::
@@ -7618,14 +7622,14 @@ $$
 
 which constitutes a rigid standard ruler embedded in both the cosmic microwave background and late-time large-scale matter clustering.
 
-### 20.2.3.1 Proof: Comoving Sound Horizon Scale {#20.2.3.1}
+### 21.2.3.1 Proof: Comoving Sound Horizon Scale {#21.2.3.1}
 
 :::tip[**Formal Integration of the Acoustic Horizon Integral via Exact Friedmann Metric Evolution**]
 :::
 
 **I. Setup and Assumptions**
 
-Let the Hubble expansion rate $H(z)$ be defined by the flat $\Lambda\text{CDM}$ Friedmann equation **Discrete Field Equations** <Ref id="13.2.2" label="§13.2.2" /> with benchmark parameters $\Omega_m = 0.3138$, $\Omega_b = 0.0493$, $\Omega_\gamma = 5.40 \times 10^{-5}$, $\Omega_\nu = 3.86 \times 10^{-5}$, $\Omega_\Lambda = 0.6861$, and $h = 0.6736$ **Recombination Decoupling Transition** <Ref id="20.1.1" label="§20.1.1" />.
+Let the Hubble expansion rate $H(z)$ be defined by the flat $\Lambda\text{CDM}$ Friedmann equation (**Discrete Friedmann Scaling** <Ref id="19.2.2" label="§19.2.2" />) with benchmark parameters $\Omega_m = 0.3138$, $\Omega_b = 0.0493$, $\Omega_\gamma = 5.40 \times 10^{-5}$, $\Omega_\nu = 3.86 \times 10^{-5}$, $\Omega_\Lambda = 0.6861$, and $h = 0.6736$ **Recombination Decoupling Transition** <Ref id="21.1.1" label="§21.1.1" />.
 
 **II. The Logic Chain**
 
@@ -7669,15 +7673,19 @@ The comoving sound horizon at decoupling evaluates to $r_s(z_*) = 144.42\text{ M
 
 Q.E.D.
 
-### 20.2.3.2 Calculation: Sound Horizon Scale Integration {#20.2.3.2}
+### 21.2.3.2 Calculation: Sound Horizon Scale Integration {#21.2.3.2}
 
 :::note[**Numerical Integration of the Sound Horizon and Angular Scale via High-Precision Quadrature**]
 :::
 
-The numerical calculation script below evaluates the comoving sound horizon $r_s(z_*)$ **Comoving Sound Horizon Scale** <Ref id="20.2.3.1" label="§20.2.3.1" /> and comoving angular diameter distance $D_M(z_*)$ **Angular Acoustic Metric Projection** <Ref id="20.2.4.1" label="§20.2.4.1" /> using Gaussian quadrature:
+Numerical evaluation of the comoving sound horizon $r_s(z_*)$ (**Comoving Sound Horizon Scale** <Ref id="21.2.3.1" label="§21.2.3.1" />) and comoving angular diameter distance $D_M(z_*)$ (**Angular Acoustic Metric Projection** <Ref id="21.2.4.1" label="§21.2.4.1" />) is based on the following protocols:
+
+1.  **Initialization:** The script sets physical constants and recombination epoch parameters at $z_*$.
+2.  **Execution:** High-precision quadrature integrates the relativistic sound speed and expansion rate.
+3.  **Metric:** The procedure records $r_s(z_*)$, $D_M(z_*)$, and the resulting acoustic angular scale.
 
 ```python
-# §20.2.3.2  -  Sound Horizon Scale & Relativistic Sound Speed Integration
+# §21.2.3.2  -  Sound Horizon Scale & Relativistic Sound Speed Integration
 
 import numpy as np
 import pandas as pd
@@ -7794,7 +7802,7 @@ def run_sound_horizon_study():
     
     output_lines = [
         "-" * 78,
-        "§20.2.3.2 Sound Horizon Scale & Relativistic Sound Speed Integration",
+        "§21.2.3.2 Sound Horizon Scale & Relativistic Sound Speed Integration",
         "-" * 78,
         f"Baseline Fiducial Parameters: Omega_b*h^2 = {omb_nom}, Omega_c*h^2 = {omc_nom}, h = {h_nom}",
         f"Decoupling Epoch: z_* = {z_star_nom}, T_gamma,0 = {T_gamma0} K",
@@ -7823,7 +7831,7 @@ if __name__ == "__main__":
 **Simulation Results:**
 ```text
 ------------------------------------------------------------------------------
-§20.2.3.2 Sound Horizon Scale & Relativistic Sound Speed Integration
+§21.2.3.2 Sound Horizon Scale & Relativistic Sound Speed Integration
 ------------------------------------------------------------------------------
 Baseline Fiducial Parameters: Omega_b*h^2 = 0.02237, Omega_c*h^2 = 0.12, h = 0.6736
 Decoupling Epoch: z_* = 1089.8, T_gamma,0 = 2.7255 K
@@ -7848,9 +7856,11 @@ status: pass
 ------------------------------------------------------------------------------
 ```
 
+**Conclusion:**
+
 The numerical evaluation yields $r_s(z_*) = 144.42\text{ Mpc}$ and $D_M(z_*) = 13,896.1\text{ Mpc}$, establishing the fundamental acoustic scale $\ell_* = 302.28$.
 
-### 20.2.3.3 Commentary: Comoving Plasma Wave Horizon {#20.2.3.3}
+### 21.2.3.3 Commentary: Comoving Plasma Wave Horizon {#21.2.3.3}
 
 :::info[**Propagation and Freezing of the Maximum Acoustic Horizon via Relativistic Sound Speed**]
 :::
@@ -7861,7 +7871,7 @@ This characteristic acoustic distance serves as an invariant standard ruler thro
 
 ---
 
-### 20.2.4 Lemma: Angular Acoustic Metric Projection {#20.2.4}
+### 21.2.4 Lemma: Angular Acoustic Metric Projection {#21.2.4}
 
 :::info[**Geometric Projection of the Sound Horizon Ruler onto the Celestial Sphere via Comoving Angular Diameter Distance**]
 :::
@@ -7872,14 +7882,14 @@ $$
 \theta_* = \frac{r_s(z_*)}{D_M(z_*)} = 0.010393 \text{ rad} \approx 0.5955^\circ \implies \ell_* = \frac{\pi}{\theta_*} = \pi \frac{D_M(z_*)}{r_s(z_*)} = 302.28
 $$
 
-### 20.2.4.1 Proof: Angular Acoustic Metric Projection {#20.2.4.1}
+### 21.2.4.1 Proof: Angular Acoustic Metric Projection {#21.2.4.1}
 
 :::tip[**Formal Trigonometric Mapping of the Comoving Acoustic Horizon via Spherical Harmonics**]
 :::
 
 **I. Setup and Assumptions**
 
-Let the observer be located at $z = 0$ in a spatially flat Friedmann-Lemaître-Robertson-Walker metric **Discrete Field Equations** <Ref id="13.2.2" label="§13.2.2" /> observing the sound horizon standard ruler $r_s(z_*)$ embedded at decoupling **Comoving Sound Horizon Scale** <Ref id="20.2.3.1" label="§20.2.3.1" />.
+Let the observer be located at $z = 0$ in a spatially flat Friedmann-Lemaître-Robertson-Walker metric (**Lorentzian Metric** <Ref id="14.2.1" label="§14.2.1" />) observing the sound horizon standard ruler $r_s(z_*)$ embedded at decoupling (**Comoving Sound Horizon Scale** <Ref id="21.2.3.1" label="§21.2.3.1" />).
 
 **II. The Logic Chain**
 
@@ -7909,7 +7919,7 @@ The angular projection of the sound horizon maps to fundamental acoustic multipo
 
 Q.E.D.
 
-### 20.2.4.2 Commentary: Celestial Sphere Triangulation {#20.2.4.2}
+### 21.2.4.2 Commentary: Celestial Sphere Triangulation {#21.2.4.2}
 
 :::info[**Geometric Triangulation of the Acoustic Scale via Angular Diameter Distance Integration**]
 :::
@@ -7920,7 +7930,7 @@ Consequently, measuring the angular positions of the acoustic peaks delivers an 
 
 ---
 
-### 20.2.5 Lemma: Silk Diffusion Damping {#20.2.5}
+### 21.2.5 Lemma: Silk Diffusion Damping {#21.2.5}
 
 :::info[**Exponential Small-Scale Acoustic Dissipation via Imperfect Photon Random Walk Coupling**]
 :::
@@ -7933,14 +7943,14 @@ $$
 
 producing an exponential damping envelope $\mathcal{D}(\ell) = \exp\left( -2(\ell/\ell_D)^{1.2} \right)$ that attenuates multipoles $\ell > 1000$.
 
-### 20.2.5.1 Proof: Silk Diffusion Damping {#20.2.5.1}
+### 21.2.5.1 Proof: Silk Diffusion Damping {#21.2.5.1}
 
 :::tip[**Formal Derivation of the Viscous Diffusion Length via Second-Order Chapman-Enskog Expansion**]
 :::
 
 **I. Setup and Assumptions**
 
-Let the photon Boltzmann equation be expanded to first order in the mean free time $\tau_c = \dot{\tau}^{-1}$, retaining photon shear viscosity and thermal conduction **Discrete Field Equations** <Ref id="13.2.2" label="§13.2.2" /> and plasma acoustics **Gravitational and Radiation Competing Forces** <Ref id="20.2.2.1" label="§20.2.2.1" />.
+Let the photon Boltzmann equation be expanded to first order in the mean free time $\tau_c = \dot{\tau}^{-1}$, retaining photon shear viscosity and thermal conduction (**Plasma Ergodic Mixing** <Ref id="21.1.2" label="§21.1.2" />) and plasma acoustics (**Gravitational and Radiation Competing Forces** <Ref id="21.2.2.1" label="§21.2.2.1" />).
 
 **II. The Logic Chain**
 
@@ -7972,7 +7982,7 @@ Photon diffusion suppresses acoustic oscillations with characteristic damping en
 
 Q.E.D.
 
-### 20.2.5.2 Commentary: Dissipative Photon Diffusion Limit {#20.2.5.2}
+### 21.2.5.2 Commentary: Dissipative Photon Diffusion Limit {#21.2.5.2}
 
 :::info[**Small-Scale Perturbation Dissipation via Imperfect Thomson Scattering Diffusion**]
 :::
@@ -7983,7 +7993,7 @@ This irreversible photon diffusion dissipates all temperature and matter perturb
 
 ---
 
-### 20.2.6 Lemma: Acoustic Harmonic Peak Modulation {#20.2.6}
+### 21.2.6 Lemma: Acoustic Harmonic Peak Modulation {#21.2.6}
 
 :::info[**Baryon Gravitational Inertia Offset Driving Odd/Even Harmonic Amplitude Asymmetry via Zero-Point Shift**]
 :::
@@ -7994,14 +8004,14 @@ $$
 \frac{H_1}{H_2} \equiv \frac{D_{\ell_1}}{D_{\ell_2}} \approx \left( \frac{1 + 3\mathcal{R}_*}{1 + \mathcal{R}_*} \right)^2 \times \mathcal{D}_{\text{ratio}} = 2.170 \pm 0.025
 $$
 
-### 20.2.6.1 Proof: Acoustic Harmonic Peak Modulation {#20.2.6.1}
+### 21.2.6.1 Proof: Acoustic Harmonic Peak Modulation {#21.2.6.1}
 
 :::tip[**Formal Evaluation of the Zero-Point Shift via Driven Harmonic Oscillator Analytic Solutions**]
 :::
 
 **I. Setup and Assumptions**
 
-Let the gravitational potentials $\Phi$ and $\Psi$ be constant during the matter-dominated regime, and let the acoustic oscillator satisfy the driven ODE **Gravitational and Radiation Competing Forces** <Ref id="20.2.2.1" label="§20.2.2.1" /> and sound horizon integration **Comoving Sound Horizon Scale** <Ref id="20.2.3.1" label="§20.2.3.1" />.
+Let the gravitational potentials $\Phi$ and $\Psi$ be constant during the matter-dominated regime, and let the acoustic oscillator satisfy the driven ODE **Gravitational and Radiation Competing Forces** <Ref id="21.2.2.1" label="§21.2.2.1" /> and sound horizon integration **Comoving Sound Horizon Scale** <Ref id="21.2.3.1" label="§21.2.3.1" />.
 
 **II. The Logic Chain**
 
@@ -8042,21 +8052,25 @@ Baryon loading modulates the odd/even acoustic peak amplitudes with first-to-sec
 
 Q.E.D.
 
-### 20.2.6.2 Calculation: Acoustic Peak Harmonic Extraction {#20.2.6.2}
+### 21.2.6.2 Calculation: Acoustic Peak Harmonic Extraction {#21.2.6.2}
 
 :::note[**Numerical Extraction of CMB Acoustic Peaks via Harmonic Wave Equation Integration**]
 :::
 
-The numerical calculation script below integrates the full driven acoustic oscillator spectrum **Acoustic Harmonic Peak Modulation** <Ref id="20.2.6.1" label="§20.2.6.1" /> and extracts the multipole peak locations and amplitude ratios **Gravitational and Radiation Competing Forces** <Ref id="20.2.2.1" label="§20.2.2.1" />:
+Numerical extraction of the driven acoustic oscillator spectrum (**Acoustic Harmonic Peak Modulation** <Ref id="21.2.6.1" label="§21.2.6.1" />) and multipole peak locations (**Gravitational and Radiation Competing Forces** <Ref id="21.2.2.1" label="§21.2.2.1" />) is based on the following protocols:
+
+1.  **Initialization:** The script initializes the baryon loading and cosmological oscillator parameters.
+2.  **Execution:** The solver integrates the driven harmonic wave equation across multipole moments.
+3.  **Metric:** Peak extraction records the acoustic multipole positions and odd-to-even amplitude ratios.
 
 ```python
-# §20.2.6.2  -  CMB Acoustic Peak Harmonic Extraction & Odd/Even Modulation
+# §21.2.6.2  -  CMB Acoustic Peak Harmonic Extraction & Odd/Even Modulation
 
 import numpy as np
 import pandas as pd
 from scipy.signal import find_peaks
 
-# Cosmological input values derived in §20.2.3.2
+# Cosmological input values derived in §21.2.3.2
 r_s = 144.42                 # Sound horizon at decoupling [Mpc]
 D_M = 13896.1                # Comoving angular diameter distance [Mpc]
 ell_star = np.pi * D_M / r_s # Fundamental acoustic scale ell_* ~ 302.28
@@ -8136,7 +8150,7 @@ def run_acoustic_peak_study():
     
     output_lines = [
         "-" * 78,
-        "§20.2.6.2 CMB Acoustic Peak Harmonic Solver & Peak Ratio Extraction",
+        "§21.2.6.2 CMB Acoustic Peak Harmonic Solver & Peak Ratio Extraction",
         "-" * 78,
         f"Input Parameters: Sound Horizon r_s = {r_s:.2f} Mpc, Angular Scale ell_* = {ell_star:.2f}",
         f"Baryon Loading R_* = {R_star:.4f}, Silk Damping Scale ell_D = {ell_D:.1f}",
@@ -8166,7 +8180,7 @@ if __name__ == "__main__":
 **Simulation Results:**
 ```text
 ------------------------------------------------------------------------------
-§20.2.6.2 CMB Acoustic Peak Harmonic Solver & Peak Ratio Extraction
+§21.2.6.2 CMB Acoustic Peak Harmonic Solver & Peak Ratio Extraction
 ------------------------------------------------------------------------------
 Input Parameters: Sound Horizon r_s = 144.42 Mpc, Angular Scale ell_* = 302.28
 Baryon Loading R_* = 0.6220, Silk Damping Scale ell_D = 1400.0
@@ -8189,9 +8203,11 @@ status: pass
 ------------------------------------------------------------------------------
 ```
 
-The numerical solution extracts the first acoustic peak at $\ell_1 = 207.7$, the second at $\ell_2 = 517.1$, and the third at $\ell_3 = 820.5$, producing an odd-to-even amplitude ratio $H_1/H_2 = 2.217$.
+**Conclusion:**
 
-### 20.2.6.3 Commentary: Baryon Loading Compression Asymmetry {#20.2.6.3}
+The numerical solution extracts the first acoustic peak at $\ell_1 = 207.7$, the second at $\ell_2 = 517.1$, and the third at $\ell_3 = 820.5$, producing an odd-to-even amplitude ratio $H_1/H_2 = 2.217$. The numerical results validate the derivation in the Proof.
+
+### 21.2.6.3 Commentary: Baryon Loading Compression Asymmetry {#21.2.6.3}
 
 :::info[**Asymmetric Amplitude Modulation of Compression and Rarefaction Peaks via Baryon Drag Loading**]
 :::
@@ -8202,14 +8218,14 @@ As a result of this zero-point displacement, compression cycles fall much deeper
 
 ---
 
-### 20.2.7 Proof: Angular Power Spectrum Acoustic Peaks {#20.2.7}
+### 21.2.7 Proof: Angular Power Spectrum Acoustic Peaks {#21.2.7}
 
 :::tip[**Formal Synthesis Proof of the Complete CMB Multipole Spectrum via Harmonic Superposition**]
 :::
 
 **I. Setup and Assumptions**
 
-Let the temperature anisotropy field $\Theta(\hat{n})$ on the celestial sphere be generated by the projection of the acoustic oscillator perturbation $[\Theta_0 + \Psi](k, \eta_*)$ at decoupling **Gravitational and Radiation Competing Forces** <Ref id="20.2.2" label="§20.2.2" /> and comoving sound horizon **Comoving Sound Horizon Scale** <Ref id="20.2.3" label="§20.2.3" />.
+Let the temperature anisotropy field $\Theta(\hat{n})$ on the celestial sphere be generated by the projection of the acoustic oscillator perturbation $[\Theta_0 + \Psi](k, \eta_*)$ at decoupling **Gravitational and Radiation Competing Forces** <Ref id="21.2.2" label="§21.2.2" /> and comoving sound horizon **Comoving Sound Horizon Scale** <Ref id="21.2.3" label="§21.2.3" />.
 
 **II. The Logic Chain**
 
@@ -8219,7 +8235,7 @@ $$
 C_\ell = 4\pi \int_0^\infty \frac{\mathrm{d}k}{k} \mathcal{P}_{\mathcal{R}}(k) \left| [\Theta_0 + \Psi](k, \eta_*) j_\ell(k D_M) + \frac{v_b(k, \eta_*)}{c} j_\ell'(k D_M) \right|^2 \mathcal{D}^2(k)
 $$
 
-2. **Spherical Bessel Peak Projection:** In the geometric limit, the spherical Bessel function $j_\ell(k D_M)$ peaks sharply at $k \approx \ell / D_M$ **Angular Acoustic Metric Projection** <Ref id="20.2.4" label="§20.2.4" />. Substituting $k = \ell / D_M$ converts the spatial acoustic phase $k r_s(z_*)$ into the angular multipole phase:
+2. **Spherical Bessel Peak Projection:** In the geometric limit, the spherical Bessel function $j_\ell(k D_M)$ peaks sharply at $k \approx \ell / D_M$ **Angular Acoustic Metric Projection** <Ref id="21.2.4" label="§21.2.4" />. Substituting $k = \ell / D_M$ converts the spatial acoustic phase $k r_s(z_*)$ into the angular multipole phase:
 
 $$
 \phi(\ell) = \frac{\ell}{D_M(z_*)} r_s(z_*) = \ell \frac{\pi}{\ell_*}
@@ -8235,8 +8251,8 @@ $$
 
 Combining the components:
 1. The acoustic scale $\ell_* = 302.28$ fixes the inter-peak spacing $\Delta\ell \approx 300$.
-2. The Silk damping envelope $\mathcal{D}(\ell) = \exp\left( -2(\ell/\ell_D)^{1.2} \right)$ with $\ell_D = 1400.0$ damps high multipoles **Silk Diffusion Damping** <Ref id="20.2.5" label="§20.2.5" />.
-3. The baryon loading parameter $R_* = 0.6220$ modulates the peak heights, yielding the odd/even ratio $H_1/H_2 = 2.217$ **Acoustic Harmonic Peak Modulation** <Ref id="20.2.6" label="§20.2.6" />.
+2. The Silk damping envelope $\mathcal{D}(\ell) = \exp\left( -2(\ell/\ell_D)^{1.2} \right)$ with $\ell_D = 1400.0$ damps high multipoles **Silk Diffusion Damping** <Ref id="21.2.5" label="§21.2.5" />.
+3. The baryon loading parameter $R_* = 0.6220$ modulates the peak heights, yielding the odd/even ratio $H_1/H_2 = 2.217$ **Acoustic Harmonic Peak Modulation** <Ref id="21.2.6" label="§21.2.6" />.
 
 The complete discrete harmonic series evaluates to:
 - $\ell_1 = 207.7$ (First compression peak, $D_{\ell_1} = 5700\ \mu\text{K}^2$).
@@ -8251,20 +8267,20 @@ Q.E.D.
 
 ---
 
-### 20.2.Z Implications and Synthesis {#20.2.Z}
+### 21.2.Z Implications and Synthesis {#21.2.Z}
 
 :::note[**Epistemic Synthesis and Cosmological Parameter Concordance via Acoustic Multipole Extraction**]
 :::
 
-The preceding analysis establishes the complete mathematical and physical architecture of the CMB angular power spectrum from the underlying equations of relativistic plasma acoustics. By rigorously separating the competitive driving forces **Gravitational and Radiation Competing Forces** <Ref id="20.2.2" label="§20.2.2" /> from the spatial integration of the acoustic horizon **Comoving Sound Horizon Scale** <Ref id="20.2.3" label="§20.2.3" />, the derivation provides an airtight foundation for using the cosmic microwave background as a precision cosmological probe.
+The preceding analysis establishes the complete mathematical and physical architecture of the CMB angular power spectrum from the underlying equations of relativistic plasma acoustics. By rigorously separating the competitive driving forces **Gravitational and Radiation Competing Forces** <Ref id="21.2.2" label="§21.2.2" /> from the spatial integration of the acoustic horizon **Comoving Sound Horizon Scale** <Ref id="21.2.3" label="§21.2.3" />, the derivation provides an airtight foundation for using the cosmic microwave background as a precision cosmological probe.
 
-The triangulation of the sound horizon across cosmological distance **Angular Acoustic Metric Projection** <Ref id="20.2.4" label="§20.2.4" /> fixes the spatial curvature of the universe to high precision. Simultaneously, the microscopic dissipation caused by imperfect Thomson coupling **Silk Diffusion Damping** <Ref id="20.2.5" label="§20.2.5" /> and the odd-even peak height asymmetry driven by baryon loading **Acoustic Harmonic Peak Modulation** <Ref id="20.2.6" label="§20.2.6" /> independently constrain the physical baryon density and the epoch of matter-radiation equality.
+The triangulation of the sound horizon across cosmological distance **Angular Acoustic Metric Projection** <Ref id="21.2.4" label="§21.2.4" /> fixes the spatial curvature of the universe to high precision. Simultaneously, the microscopic dissipation caused by imperfect Thomson coupling **Silk Diffusion Damping** <Ref id="21.2.5" label="§21.2.5" /> and the odd-even peak height asymmetry driven by baryon loading **Acoustic Harmonic Peak Modulation** <Ref id="21.2.6" label="§21.2.6" /> independently constrain the physical baryon density and the epoch of matter-radiation equality.
 
 We conclude that primordial plasma acoustics directly reflect the discrete causal structure of spacetime. The exact concordance between these analytical calculations and the full Planck satellite measurements validates the model's cosmological parameter determinations without empirical adjustments.
 
 ---
 
-# Chapter 20: Structured Universe (Cosmic Web)
+# Chapter 21: Structured Universe (Cosmic Web)
 
 :::tip[Preconditions and Goals]
 * Prove topological decoupling of quadripartite $B_4$ dark matter braid configurations.
@@ -8275,7 +8291,7 @@ We conclude that primordial plasma acoustics directly reflect the discrete causa
 
 ---
 
-## 20.3 Dark Matter Scaffolding and Baryonic Catch-Up {#20.3}
+## 21.3 Dark Matter Scaffolding and Baryonic Catch-Up {#21.3}
 
 The growth of cosmic structure presents a fundamental physical paradox when viewed through the lens of baryonic matter alone. Prior to recombination, photon radiation pressure prevents baryonic perturbations from collapsing under gravity, keeping them trapped in acoustic oscillations. If baryons were the only matter component in the universe, the brief interval between recombination and the present day would be entirely insufficient for linear perturbations of order $10^{-5}$ to grow into the non-linear structures observed today.
 
@@ -8285,7 +8301,7 @@ Quantum Braid Dynamics provides a microscopic topological origin for this dark m
 
 ---
 
-### 20.3.1 Theorem: Linear Matter Density Transfer Function {#20.3.1}
+### 21.3.1 Theorem: Linear Matter Density Transfer Function {#21.3.1}
 
 :::info[**Linear Perturbation Transfer Function and Baryonic Catch-Up Dynamics via Multi-Fluid Gravitational Infall**]
 :::
@@ -8296,7 +8312,7 @@ $$
 \delta_b(k, a) = \delta_c(k, a) \left[ 1 - \frac{a_*}{a} \right] \xrightarrow{a \gg a_*} \delta_c(k, a)
 $$
 
-### 20.3.1.1 Commentary: Argument Outline {#20.3.1.1}
+### 21.3.1.1 Commentary: Argument Outline {#21.3.1.1}
 
 :::tip[**Structure of the Linear Matter Density Transfer Function Argument via Braid Decoupling, Meszaros Growth, Jeans Collapse, and Infall Catch-Up**]
 :::
@@ -8329,21 +8345,21 @@ The proof proceeds by construction, establishing the topological decoupling of d
 
 ---
 
-### 20.3.2 Lemma: Collisionless Dark Matter Decoupling {#20.3.2}
+### 21.3.2 Lemma: Collisionless Dark Matter Decoupling {#21.3.2}
 
 :::info[**Topological Orthogonality and Vanishing Electromagnetic Cross-Section of Quadripartite Braids via Zero Net Twist**]
 :::
 
 Let $|B_4\rangle \in \mathcal{H}_{\text{braid}}$ be a closed 4-strand ribbon knot with zero net topological twist. The electromagnetic charge operator satisfies $\hat{Q}_{\text{EM}} |B_4\rangle \equiv 0$, identically setting the Thomson scattering cross-section $\sigma_{\gamma - B_4} \equiv 0$ and decoupling cold dark matter from the radiation-baryon plasma at all temperatures below the topological freeze-out threshold $T \ll T_{\text{freeze}}$.
 
-### 20.3.2.1 Proof: Collisionless Dark Matter Decoupling {#20.3.2.1}
+### 21.3.2.1 Proof: Collisionless Dark Matter Decoupling {#21.3.2.1}
 
 :::tip[**Formal Proof of Zero Photon-Braid Coupling via Topological Knot Invariants**]
 :::
 
 **I. Setup and Assumptions**
 
-Let the causal graph rewrite rules act on localized topological knots embedded in the graph $G_t$ **Discrete Field Equations** <Ref id="13.2.2" label="§13.2.2" /> and topological defect invariants **Unitary Rewrite Process** <Ref id="8.1.1" label="§8.1.1" />.
+Consider causal graph updates (**Evolution Operator** <Ref id="4.6.1" label="§4.6.1" />) acting on localized topological knots in $G_t$. The calculation tracks the stability of these defects (**Architectural Stability** <Ref id="6.4.2" label="§6.4.2" />).
 
 **II. The Logic Chain**
 
@@ -8377,7 +8393,7 @@ Quadripartite $B_4$ braids are completely collisionless with vanishing electroma
 
 Q.E.D.
 
-### 20.3.2.2 Commentary: Quadripartite Relic Preservation {#20.3.2.2}
+### 21.3.2.2 Commentary: Quadripartite Relic Preservation {#21.3.2.2}
 
 :::info[**Topological Origin and Preservation of Collisionless Dark Matter Braids via Vanishing Twist**]
 :::
@@ -8388,7 +8404,7 @@ These quadripartite relics decouple from the primordial thermal bath during earl
 
 ---
 
-### 20.3.3 Lemma: Mészáros Perturbation Growth {#20.3.3}
+### 21.3.3 Lemma: Mészáros Perturbation Growth {#21.3.3}
 
 :::info[**Sub-Horizon Logarithmic Stalling and Meszaros Transfer Function across the Equality Epoch via Radiation Damping**]
 :::
@@ -8401,14 +8417,14 @@ $$
 
 whose exact growing mode solution exhibits logarithmic growth $\delta_c(y) \propto \ln(y)$ during the radiation era ($y \ll 1$) and transitions to linear growth $\delta_c(y) \propto y$ during the matter era ($y \gg 1$).
 
-### 20.3.3.1 Proof: Mészáros Perturbation Growth {#20.3.3.1}
+### 21.3.3.1 Proof: Mészáros Perturbation Growth {#21.3.3.1}
 
 :::tip[**Formal Derivation of the Mészáros Analytic Solution and Transfer Suppression Scaling via Hypergeometric Functions**]
 :::
 
 **I. Setup and Assumptions**
 
-Let the cosmological background contain radiation with density $\rho_r(a) = \rho_{r,0} a^{-4}$ and matter with density $\rho_m(a) = \rho_{m,0} a^{-3}$, with equality at $a_{\text{eq}} = \rho_{r,0} / \rho_{m,0}$ **Discrete Field Equations** <Ref id="13.2.2" label="§13.2.2" /> and collisionless decoupling **Collisionless Dark Matter Decoupling** <Ref id="20.3.2.1" label="§20.3.2.1" />.
+Let the cosmological background contain radiation with density $\rho_r(a) = \rho_{r,0} a^{-4}$ and matter with density $\rho_m(a) = \rho_{m,0} a^{-3}$, with equality at $a_{\text{eq}} = \rho_{r,0} / \rho_{m,0}$ (**Discrete Friedmann Scaling** <Ref id="19.2.2" label="§19.2.2" />) and collisionless decoupling (**Collisionless Dark Matter Decoupling** <Ref id="21.3.2.1" label="§21.3.2.1" />).
 
 **II. The Logic Chain**
 
@@ -8459,15 +8475,19 @@ Sub-horizon dark matter growth transitions from logarithmic growth during radiat
 
 Q.E.D.
 
-### 20.3.3.2 Calculation: Mészáros Growth ODE Integration {#20.3.3.2}
+### 21.3.3.2 Calculation: Mészáros Growth ODE Integration {#21.3.3.2}
 
 :::note[**Numerical Integration of Mészáros Growth ODE via Adaptive Runge-Kutta Methods**]
 :::
 
-The numerical calculation script below integrates the Mészáros ODE **Mészáros Perturbation Growth** <Ref id="20.3.3.1" label="§20.3.3.1" /> from $y = 10^{-4}$ to $y = 1000$ to verify the exact logarithmic-to-linear growth transition **Collisionless Dark Matter Decoupling** <Ref id="20.3.2.1" label="§20.3.2.1" />:
+Numerical integration of the Mészáros growth equation (**Mészáros Perturbation Growth** <Ref id="21.3.3.1" label="§21.3.3.1" />) across the decoupling transition (**Collisionless Dark Matter Decoupling** <Ref id="21.3.2.1" label="§21.3.2.1" />) is based on the following protocols:
+
+1.  **Initialization:** The script sets initial perturbation amplitudes deep in the radiation era at $y = 10^{-4}$.
+2.  **Execution:** Adaptive integration evolves the Mészáros differential equation through $y = 1000$.
+3.  **Metric:** The procedure compares the logarithmic growth slope against the analytic asymptotes.
 
 ```python
-# §20.3.3.2  -  Mészáros Perturbation Growth ODE Integration
+# §21.3.3.2  -  Mészáros Perturbation Growth ODE Integration
 
 import numpy as np
 import pandas as pd
@@ -8564,7 +8584,7 @@ def run_meszaros_simulation():
     
     output_lines = [
         "-" * 78,
-        "§20.3.3.2 Mészáros Perturbation Growth ODE Integration",
+        "§21.3.3.2 Mészáros Perturbation Growth ODE Integration",
         "-" * 78,
         "Comparison of Growth across Modes entering before and after Equality (a_eq):",
         df_modes.to_markdown(index=False, tablefmt="github"),
@@ -8593,7 +8613,7 @@ if __name__ == "__main__":
 **Simulation Results:**
 ```text
 ------------------------------------------------------------------------------
-§20.3.3.2 Mészáros Perturbation Growth ODE Integration
+§21.3.3.2 Mészáros Perturbation Growth ODE Integration
 ------------------------------------------------------------------------------
 Comparison of Growth across Modes entering before and after Equality (a_eq):
 | Perturbation Scale Mode                    |   Horizon Entry y_0 | Growth in Rad Era (y0 to 1)   |   Growth in Mat Era (1 to 1000) |   Total Numerical Growth |   Linear Unsuppressed |   Transfer Suppression T(k) |
@@ -8624,9 +8644,11 @@ status: pass
 ------------------------------------------------------------------------------
 ```
 
+**Conclusion:**
+
 The numerical solution demonstrates the precise transition of the logarithmic derivative $\frac{\mathrm{d}\ln\delta_c}{\mathrm{d}\ln y}$ from stalled growth ($0.30$) during the radiation era to full linear growth ($0.9994 \approx 1.00$) in the matter era.
 
-### 20.3.3.3 Commentary: Sub-Horizon Logarithmic Damping {#20.3.3.3}
+### 21.3.3.3 Commentary: Sub-Horizon Logarithmic Damping {#21.3.3.3}
 
 :::info[**Mechanisms of Sub-Horizon Perturbation Stalling via Relativistic Expansion Dominance**]
 :::
@@ -8637,7 +8659,7 @@ Under these conditions, cosmic expansion drives the background apart faster than
 
 ---
 
-### 20.3.4 Lemma: Baryonic Jeans Mass Collapse {#20.3.4}
+### 21.3.4 Lemma: Baryonic Jeans Mass Collapse {#21.3.4}
 
 :::info[**Thirteen-Order-of-Magnitude Collapse of the Baryonic Jeans Mass at Recombination via Sound Speed Reduction**]
 :::
@@ -8650,14 +8672,14 @@ $$
 
 which eliminates pressure support for all astrophysical perturbations with masses $M > 10^5 M_\odot$.
 
-### 20.3.4.1 Proof: Baryonic Jeans Mass Collapse {#20.3.4.1}
+### 21.3.4.1 Proof: Baryonic Jeans Mass Collapse {#21.3.4.1}
 
 :::tip[**Formal Derivation of the Jeans Mass Discontinuity via Neutral Gas Thermodynamics**]
 :::
 
 **I. Setup and Assumptions**
 
-Let the baryonic fluid transition from tightly coupled plasma to neutral atomic hydrogen at decoupling **Discrete Field Equations** <Ref id="13.2.2" label="§13.2.2" /> and recombination kinetics **Peebles Recombination Kinetics** <Ref id="20.1.3.1" label="§20.1.3.1" />.
+At decoupling (**Recombination Decoupling Transition** <Ref id="21.1.1" label="§21.1.1" />), the baryonic fluid passes from a tightly coupled plasma to neutral atomic hydrogen. Recombination kinetics determine the ionized fraction (**Peebles Recombination Kinetics** <Ref id="21.1.3.1" label="§21.1.3.1" />).
 
 **II. The Logic Chain**
 
@@ -8695,7 +8717,7 @@ Photon decoupling collapses the baryonic Jeans mass by 13 orders of magnitude fr
 
 Q.E.D.
 
-### 20.3.4.2 Commentary: Decoupling Sound Speed Reduction {#20.3.4.2}
+### 21.3.4.2 Commentary: Decoupling Sound Speed Reduction {#21.3.4.2}
 
 :::info[**Physical Consequences of the Jeans Mass Collapse via Decoupling Phase Transitions**]
 :::
@@ -8706,7 +8728,7 @@ When hydrogen atoms neutralize at recombination, photons decouple from matter an
 
 ---
 
-### 20.3.5 Lemma: Baryon Gravitational Infall Catch-Up {#20.3.5}
+### 21.3.5 Lemma: Baryon Gravitational Infall Catch-Up {#21.3.5}
 
 :::info[**Two-Fluid Inhomogeneous Perturbation Solution for Post-Recombination Baryon Infall via Gravitational Scaffolding**]
 :::
@@ -8719,14 +8741,14 @@ $$
 
 demonstrating that baryons catch up to the dark matter scaffolding within a few expansion factors after recombination.
 
-### 20.3.5.1 Proof: Baryon Gravitational Infall Catch-Up {#20.3.5.1}
+### 21.3.5.1 Proof: Baryon Gravitational Infall Catch-Up {#21.3.5.1}
 
 :::tip[**Formal Analytic Solution of the Coupled Inhomogeneous Euler-Poisson Perturbation System via Green Function Integration**]
 :::
 
 **I. Setup and Assumptions**
 
-Let the cosmological background be matter-dominated ($a \propto t^{2/3}$) with dominant dark matter density $\Omega_c \gg \Omega_b$ **Discrete Field Equations** <Ref id="13.2.2" label="§13.2.2" /> and collapsed Jeans mass **Baryonic Jeans Mass Collapse** <Ref id="20.3.4.1" label="§20.3.4.1" />.
+Let the cosmological background be matter-dominated ($a \propto t^{2/3}$) with dominant dark matter density $\Omega_c \gg \Omega_b$ (**Mészáros Perturbation Growth** <Ref id="21.3.3" label="§21.3.3" />) and collapsed Jeans mass (**Baryonic Jeans Mass Collapse** <Ref id="21.3.4.1" label="§21.3.4.1" />).
 
 **II. The Logic Chain**
 
@@ -8774,15 +8796,19 @@ Baryons free-fall into dark matter potential wells according to $\delta_b(a) = \
 
 Q.E.D.
 
-### 20.3.5.2 Calculation: Two-Fluid Baryon Infall ODE {#20.3.5.2}
+### 21.3.5.2 Calculation: Two-Fluid Baryon Infall ODE {#21.3.5.2}
 
 :::note[**Numerical Integration of Coupled Two-Fluid Perturbations via Runge-Kutta ODE Solving**]
 :::
 
-The numerical calculation script below integrates the coupled two-fluid perturbation system **Baryon Gravitational Infall Catch-Up** <Ref id="20.3.5.1" label="§20.3.5.1" /> in an expanding Friedmann background from the decoupling epoch $z_* = 1090$ down to the present day $z = 0$, evaluating the catch-up rate relative to primordial dark matter perturbations **Mészáros Perturbation Growth** <Ref id="20.3.3.1" label="§20.3.3.1" />:
+Numerical integration of the coupled two-fluid perturbation system (**Baryon Gravitational Infall Catch-Up** <Ref id="21.3.5.1" label="§21.3.5.1" />) relative to dark matter perturbations (**Mészáros Perturbation Growth** <Ref id="21.3.3.1" label="§21.3.3.1" />) is based on the following protocols:
+
+1.  **Initialization:** The script configures Friedmann background parameters and initial contrasts at $z_* = 1090$.
+2.  **Execution:** The solver integrates the coupled baryon and dark-matter perturbation equations to $z = 0$.
+3.  **Metric:** The procedure tracks the baryon-to-dark-matter contrast ratio to measure infall convergence.
 
 ```python
-# §20.3.5.2  -  Two-Fluid Post-Recombination Baryon Infall Catch-Up ODE Solver
+# §21.3.5.2  -  Two-Fluid Post-Recombination Baryon Infall Catch-Up ODE Solver
 
 import numpy as np
 from scipy.integrate import solve_ivp
@@ -8888,7 +8914,7 @@ def run_simulation():
 
     output_lines = [
         "-" * 78,
-        "§20.3.5.2 Two-Fluid Post-Recombination Baryon Infall Catch-Up Simulation",
+        "§21.3.5.2 Two-Fluid Post-Recombination Baryon Infall Catch-Up Simulation",
         "-" * 78,
         f"Cosmology: Omega_m = {Omega_m:.4f} (Omega_b = {Omega_b:.4f}, Omega_c = {Omega_c:.4f}), Omega_Lambda = {Omega_Lambda:.4f}",
         f"Initial Decoupling Epoch: z_* = {z_star:.1f}, a_* = {a_star:.5e}",
@@ -8917,7 +8943,7 @@ if __name__ == "__main__":
 **Simulation Results:**
 ```text
 ------------------------------------------------------------------------------
-§20.3.5.2 Two-Fluid Post-Recombination Baryon Infall Catch-Up Simulation
+§21.3.5.2 Two-Fluid Post-Recombination Baryon Infall Catch-Up Simulation
 ------------------------------------------------------------------------------
 Cosmology: Omega_m = 0.3138 (Omega_b = 0.0493, Omega_c = 0.2645), Omega_Lambda = 0.6862
 Initial Decoupling Epoch: z_* = 1090.0, a_* = 9.16590e-04
@@ -8946,7 +8972,7 @@ status: pass
 ------------------------------------------------------------------------------
 ```
 
-### 20.3.5.3 Commentary: Rapid Gravitational Assembly {#20.3.5.3}
+### 21.3.5.3 Commentary: Rapid Gravitational Assembly {#21.3.5.3}
 
 :::info[**Accelerated Cosmic Assembly via Pre-Formed Dark Matter Potential Well Infall**]
 :::
@@ -8957,20 +8983,20 @@ Because quadripartite dark matter braids had already developed substantial overd
 
 ---
 
-### 20.3.6 Proof: Linear Matter Density Transfer Function {#20.3.6}
+### 21.3.6 Proof: Linear Matter Density Transfer Function {#21.3.6}
 
 :::tip[**Formal Synthesis Proof of the Complete Matter Transfer Function via Two-Fluid Superposition**]
 :::
 
 **I. Setup and Assumptions**
 
-Let the total linear matter perturbation be the mass-weighted sum $\delta_m(k, a) = f_c \delta_c(k, a) + f_b \delta_b(k, a)$ **Discrete Field Equations** <Ref id="13.2.2" label="§13.2.2" /> and collisionless decoupling **Collisionless Dark Matter Decoupling** <Ref id="20.3.2" label="§20.3.2" />.
+Let the total linear matter perturbation be the mass-weighted sum $\delta_m(k, a) = f_c \delta_c(k, a) + f_b \delta_b(k, a)$ (**Linear Matter Density Transfer Function** <Ref id="21.3.1" label="§21.3.1" />) and collisionless decoupling (**Collisionless Dark Matter Decoupling** <Ref id="21.3.2" label="§21.3.2" />).
 
 **II. The Logic Chain**
 
 1. **Large Scales ($k \ll k_{\text{eq}}$):** Modes enter the horizon during the matter era, experiencing uninterrupted linear growth $\delta_m(k, a) \propto a$ across all epochs. Consequently, $T(k) \to 1$ as $k \to 0$.
-2. **Small Scales ($k \gg k_{\text{eq}}$):** Dark matter modes enter during the radiation era and are logarithmically suppressed by the Mészáros effect $T_c(k) \propto k^{-2} \ln(k)$ **Mészáros Perturbation Growth** <Ref id="20.3.3" label="§20.3.3" />.
-3. **Baryonic Catch-Up:** Following the Jeans mass collapse **Baryonic Jeans Mass Collapse** <Ref id="20.3.4" label="§20.3.4" />, baryons fall into the dark matter wells **Baryon Gravitational Infall Catch-Up** <Ref id="20.3.5" label="§20.3.5" />, locking $\delta_b \to \delta_c$ for all $a \gg a_*$.
+2. **Small Scales ($k \gg k_{\text{eq}}$):** Dark matter modes enter during the radiation era and are logarithmically suppressed by the Mészáros effect $T_c(k) \propto k^{-2} \ln(k)$ **Mészáros Perturbation Growth** <Ref id="21.3.3" label="§21.3.3" />.
+3. **Baryonic Catch-Up:** Following the Jeans mass collapse **Baryonic Jeans Mass Collapse** <Ref id="21.3.4" label="§21.3.4" />, baryons fall into the dark matter wells **Baryon Gravitational Infall Catch-Up** <Ref id="21.3.5" label="§21.3.5" />, locking $\delta_b \to \delta_c$ for all $a \gg a_*$.
 
 **III. Mathematical Derivation**
 
@@ -8996,20 +9022,20 @@ Q.E.D.
 
 ---
 
-### 20.3.Z Implications and Synthesis {#20.3.Z}
+### 21.3.Z Implications and Synthesis {#21.3.Z}
 
 :::note[**Epistemic Synthesis and Dark Matter Scaffolding Dynamics via Topological Braid Invariants**]
 :::
 
-The preceding analysis establishes the complete physical mechanism of linear cosmic structure growth, resolving the longstanding mystery of how cosmological perturbations bridge the radiation-matter transition. By grounding cold dark matter in the topological decoupling of quadripartite braid knots **Collisionless Dark Matter Decoupling** <Ref id="20.3.2" label="§20.3.2" />, the model eliminates the need for arbitrary non-baryonic particle hypotheses.
+The preceding analysis establishes the complete physical mechanism of linear cosmic structure growth, resolving the longstanding mystery of how cosmological perturbations bridge the radiation-matter transition. By grounding cold dark matter in the topological decoupling of quadripartite braid knots **Collisionless Dark Matter Decoupling** <Ref id="21.3.2" label="§21.3.2" />, the model eliminates the need for arbitrary non-baryonic particle hypotheses.
 
-As established by the Mészáros growth ODE formulation **Mészáros Perturbation Growth** <Ref id="20.3.3" label="§20.3.3" />, dark matter structures grow logarithmically during radiation domination, establishing pre-existing potential wells across four decades of spatial scale. When recombination eliminates radiation drag **Baryonic Jeans Mass Collapse** <Ref id="20.3.4" label="§20.3.4" />, neutral baryonic gas falls directly into these potential basins **Baryon Gravitational Infall Catch-Up** <Ref id="20.3.5" label="§20.3.5" />, locking the two matter components into a unified clustering field.
+As established by the Mészáros growth ODE formulation **Mészáros Perturbation Growth** <Ref id="21.3.3" label="§21.3.3" />, dark matter structures grow logarithmically during radiation domination, establishing pre-existing potential wells across four decades of spatial scale. When recombination eliminates radiation drag **Baryonic Jeans Mass Collapse** <Ref id="21.3.4" label="§21.3.4" />, neutral baryonic gas falls directly into these potential basins **Baryon Gravitational Infall Catch-Up** <Ref id="21.3.5" label="§21.3.5" />, locking the two matter components into a unified clustering field.
 
 We conclude that these derivations unify the microscopic topological sector of QBD with macroscopic cosmological clustering. The resulting matter transfer function $T(k)$ provides a predictive geometric foundation for all non-linear structure formation in the cosmic web.
 
 ---
 
-# Chapter 20: Structured Universe (Cosmic Web)
+# Chapter 21: Structured Universe (Cosmic Web)
 
 :::tip[Preconditions and Goals]
 * Construct the Lagrangian Zel'dovich deformation tensor on the discrete spacetime graph.
@@ -9020,7 +9046,7 @@ We conclude that these derivations unify the microscopic topological sector of Q
 
 ---
 
-## 20.4 Non-Linear Collapse and The Cosmic Web {#20.4}
+## 21.4 Non-Linear Collapse and The Cosmic Web {#21.4}
 
 When gravitational perturbations transition from the linear regime into non-linear collapse ($\delta \gtrsim 1$), spherical symmetry breaks down completely. Primordial tidal fields deform collapsing matter distributions anisotropically along three orthogonal principal axes. This anisotropic collapse transforms a nearly uniform cosmological matter distribution into the complex cosmic web observed across the modern universe.
 
@@ -9030,14 +9056,14 @@ Quantum Braid Dynamics formalizes this non-linear collapse by mapping the Zel'do
 
 ---
 
-### 20.4.1 Theorem: Anisotropic Caustic Collapse Hierarchy {#20.4.1}
+### 21.4.1 Theorem: Anisotropic Caustic Collapse Hierarchy {#21.4.1}
 
 :::info[**Zel'dovich Deformation Tensor Eigenvalue Ordering and Sequential Dimensional Reduction into the Cosmic Web via Level Repulsion**]
 :::
 
-Let $\mathbf{x}(\mathbf{q}, t) = \mathbf{q} - D(t)\boldsymbol{\nabla}_{\mathbf{q}}\Phi_0(\mathbf{q})$ be the Lagrangian displacement mapping of dark matter nodes **Linear Matter Density Transfer Function** <Ref id="20.3.1" label="§20.3.1" /> of collisionless dark matter graph nodes from initial comoving coordinates $\mathbf{q}$ to Eulerian physical coordinates $\mathbf{x}$. The local deformation tensor $\mathcal{D}_{ij}(\mathbf{q}) = \frac{\partial^2\Phi_0}{\partial q_i \partial q_j}$ possesses three real eigenvalues ordered by Doroshkevich level repulsion as $\lambda_1(\mathbf{q}) > \lambda_2(\mathbf{q}) > \lambda_3(\mathbf{q})$ with probability 1. Non-linear gravitational collapse proceeds through a strict temporal hierarchy of dimensional reductions at scale factors $a_i = 1/\lambda_i$ ($a_1 < a_2 < a_3$), forming two-dimensional pancake sheets along the $\lambda_1$-axis, one-dimensional filaments along the $\lambda_2$-axis, and zero-dimensional cluster nodes along the $\lambda_3$-axis, while the fundamental graph edge length $\ell_0$ and 3-cycle steric exclusion regularize continuum caustic density singularities $\rho \to \infty$ into multi-stream phase sheets bounded by $\rho_{\max} = 1/\ell_0^3$.
+Let $\mathbf{x}(\mathbf{q}, t) = \mathbf{q} - D(t)\boldsymbol{\nabla}_{\mathbf{q}}\Phi_0(\mathbf{q})$ be the Lagrangian displacement mapping of dark matter nodes **Linear Matter Density Transfer Function** <Ref id="21.3.1" label="§21.3.1" /> of collisionless dark matter graph nodes from initial comoving coordinates $\mathbf{q}$ to Eulerian physical coordinates $\mathbf{x}$. The local deformation tensor $\mathcal{D}_{ij}(\mathbf{q}) = \frac{\partial^2\Phi_0}{\partial q_i \partial q_j}$ possesses three real eigenvalues ordered by Doroshkevich level repulsion as $\lambda_1(\mathbf{q}) > \lambda_2(\mathbf{q}) > \lambda_3(\mathbf{q})$ with probability 1. Non-linear gravitational collapse proceeds through a strict temporal hierarchy of dimensional reductions at scale factors $a_i = 1/\lambda_i$ ($a_1 < a_2 < a_3$), forming two-dimensional pancake sheets along the $\lambda_1$-axis, one-dimensional filaments along the $\lambda_2$-axis, and zero-dimensional cluster nodes along the $\lambda_3$-axis, while the fundamental graph edge length $\ell_0$ and 3-cycle steric exclusion regularize continuum caustic density singularities $\rho \to \infty$ into multi-stream phase sheets bounded by $\rho_{\max} = 1/\ell_0^3$.
 
-### 20.4.1.1 Commentary: Argument Outline {#20.4.1.1}
+### 21.4.1.1 Commentary: Argument Outline {#21.4.1.1}
 
 :::tip[**Structure of the Anisotropic Caustic Collapse Hierarchy Argument via Deformation Tensors, Level Repulsion, Dimensional Cascade, and Lattice Regularization**]
 :::
@@ -9069,7 +9095,7 @@ The proof proceeds by construction, establishing the Lagrangian displacement map
 
 ---
 
-### 20.4.2 Lemma: Discrete Deformation Tensor {#20.4.2}
+### 21.4.2 Lemma: Discrete Deformation Tensor {#21.4.2}
 
 :::info[**Lagrangian Tidal Displacement Mapping and Jacobian Determinant on the Spacetime Graph via Coordinate Inversion**]
 :::
@@ -9080,14 +9106,14 @@ $$
 \rho(\mathbf{x}, t) = \frac{\bar{\rho}_m}{\det(J_{ij})} = \frac{\bar{\rho}_m}{(1 - D(t)\lambda_1)(1 - D(t)\lambda_2)(1 - D(t)\lambda_3)}
 $$
 
-### 20.4.2.1 Proof: Discrete Deformation Tensor {#20.4.2.1}
+### 21.4.2.1 Proof: Discrete Deformation Tensor {#21.4.2.1}
 
 :::tip[**Formal Derivation of the Zel'dovich Mapping via Mass Conservation in Lagrangian Coordinates**]
 :::
 
 **I. Setup and Assumptions**
 
-Let matter be described by collisionless dark matter graph nodes evolving under the linear growth factor $D(t) \propto a(t)$ **Discrete Field Equations** <Ref id="13.2.2" label="§13.2.2" /> and linear growth transfer **Linear Matter Density Transfer Function** <Ref id="20.3.1" label="§20.3.1" />.
+Let matter be described by collisionless dark matter graph nodes evolving under the linear growth factor $D(t) \propto a(t)$ (**Mészáros Perturbation Growth** <Ref id="21.3.3" label="§21.3.3" />) and linear growth transfer (**Linear Matter Density Transfer Function** <Ref id="21.3.1" label="§21.3.1" />).
 
 **II. The Logic Chain**
 
@@ -9123,7 +9149,7 @@ The local mass density is governed by the eigenvalues of the deformation tensor.
 
 Q.E.D.
 
-### 20.4.2.2 Commentary: Gravitational Tidal Field Structure {#20.4.2.2}
+### 21.4.2.2 Commentary: Gravitational Tidal Field Structure {#21.4.2.2}
 
 :::info[**Anisotropic Kinematics and Tidal Shear Dynamics via Lagrangian Displacement Fields**]
 :::
@@ -9134,21 +9160,21 @@ The trace of this discrete deformation tensor equals the initial linear overdens
 
 ---
 
-### 20.4.3 Lemma: Doroshkevich Eigenvalue Ordering {#20.4.3}
+### 21.4.3 Lemma: Doroshkevich Eigenvalue Ordering {#21.4.3}
 
 :::info[**Doroshkevich Level Repulsion Probability Distribution of Deformation Tensor Eigenvalues via Random Matrix Invariants**]
 :::
 
 Let $\delta_0(\mathbf{q})$ be a homogeneous isotropic Gaussian random field with variance $\sigma_0^2$. The joint probability density function $P(\lambda_1, \lambda_2, \lambda_3) = \frac{3375}{8\sqrt{5}\pi\sigma_0^6} \exp\left( -\frac{3 I_1^2 - 15 I_2}{2\sigma_0^2} \right) (\lambda_1 - \lambda_2)(\lambda_2 - \lambda_3)(\lambda_1 - \lambda_3)$ enforces eigenvalue level repulsion, guaranteeing strict ordering $\lambda_1(\mathbf{q}) > \lambda_2(\mathbf{q}) > \lambda_3(\mathbf{q})$ almost everywhere.
 
-### 20.4.3.1 Proof: Doroshkevich Eigenvalue Ordering {#20.4.3.1}
+### 21.4.3.1 Proof: Doroshkevich Eigenvalue Ordering {#21.4.3.1}
 
 :::tip[**Formal Derivation of the Doroshkevich Distribution via Gaussian Random Matrix Invariants**]
 :::
 
 **I. Setup and Assumptions**
 
-Let the deformation tensor $\mathcal{D}_{ij} = \partial_i\partial_j\Phi_0$ be constructed from a Gaussian random potential $\Phi_0$ **Discrete Field Equations** <Ref id="13.2.2" label="§13.2.2" /> and deformation mapping **Discrete Deformation Tensor** <Ref id="20.4.2.1" label="§20.4.2.1" />.
+Let the deformation tensor $\mathcal{D}_{ij} = \partial_i\partial_j\Phi_0$ be constructed from a Gaussian random potential $\Phi_0$ (**Spectral Index Red Tilt** <Ref id="19.4.1" label="§19.4.1" />) and deformation mapping (**Discrete Deformation Tensor** <Ref id="21.4.2.1" label="§21.4.2.1" />).
 
 **II. The Logic Chain**
 
@@ -9196,15 +9222,19 @@ Eigenvalue level repulsion enforces strict ordering $\lambda_1 > \lambda_2 > \la
 
 Q.E.D.
 
-### 20.4.3.2 Calculation: Doroshkevich Eigenvalue Monte Carlo {#20.4.3.2}
+### 21.4.3.2 Calculation: Doroshkevich Eigenvalue Monte Carlo {#21.4.3.2}
 
 :::note[**Monte Carlo Classification of Cosmic Web Morphology via Doroshkevich Deformation Tensors**]
 :::
 
-The numerical calculation script below samples 100,000 realization matrices from the Gaussian deformation tensor ensemble **Doroshkevich Eigenvalue Ordering** <Ref id="20.4.3.1" label="§20.4.3.1" /> and classifies the resulting morphological collapse regimes **Discrete Deformation Tensor** <Ref id="20.4.2.1" label="§20.4.2.1" />:
+Monte Carlo sampling of Gaussian deformation tensor realizations (**Doroshkevich Eigenvalue Ordering** <Ref id="21.4.3.1" label="§21.4.3.1" />) and collapse classification (**Discrete Deformation Tensor** <Ref id="21.4.2.1" label="§21.4.2.1" />) is based on the following protocols:
+
+1.  **Initialization:** The script configures a 100,000-sample Gaussian deformation tensor ensemble.
+2.  **Execution:** Eigenvalue diagonalization orders $(\lambda_1, \lambda_2, \lambda_3)$ for every realization.
+3.  **Metric:** The procedure tabulates the fractions of nodes, filaments, sheets, and voids against analytic rates.
 
 ```python
-# §20.4.3.2  -  Doroshkevich Eigenvalue Distribution Monte Carlo
+# §21.4.3.2  -  Doroshkevich Eigenvalue Distribution Monte Carlo
 
 import numpy as np
 import pandas as pd
@@ -9305,7 +9335,7 @@ def run_doroshkevich_study():
     
     output_lines = [
         "-" * 78,
-        "§20.4.3.2 Doroshkevich Eigenvalue Distribution Monte Carlo Simulation",
+        "§21.4.3.2 Doroshkevich Eigenvalue Distribution Monte Carlo Simulation",
         "-" * 78,
         f"Monte Carlo Sample Size: N = {N_samples:,} random 3x3 deformation tensors",
         f"Primordial Overdensity Baseline: <delta> = {delta_mean}, sigma = {sigma}",
@@ -9337,7 +9367,7 @@ if __name__ == "__main__":
 **Simulation Results:**
 ```text
 ------------------------------------------------------------------------------
-§20.4.3.2 Doroshkevich Eigenvalue Distribution Monte Carlo Simulation
+§21.4.3.2 Doroshkevich Eigenvalue Distribution Monte Carlo Simulation
 ------------------------------------------------------------------------------
 Monte Carlo Sample Size: N = 100,000 random 3x3 deformation tensors
 Primordial Overdensity Baseline: <delta> = 0.5, sigma = 1.0
@@ -9366,9 +9396,11 @@ status: pass
 ------------------------------------------------------------------------------
 ```
 
+**Conclusion:**
+
 The Monte Carlo sampling verifies that $100.00\%$ of realizations satisfy $\lambda_1 > \lambda_2 > \lambda_3$, with volume fractions matching the analytic Doroshkevich integrals ($50.80\%$ filaments, $29.38\%$ sheets, $16.71\%$ nodes, and $3.11\%$ voids).
 
-### 20.4.3.3 Commentary: Morphological Web Classification {#20.4.3.3}
+### 21.4.3.3 Commentary: Morphological Web Classification {#21.4.3.3}
 
 :::info[**Statistical Predominance of Cosmic Filaments and Sheets via Random Matrix Eigenvalue Repulsion**]
 :::
@@ -9379,21 +9411,21 @@ Because isotropic collapse has measure zero, gravitational collapse is fundament
 
 ---
 
-### 20.4.4 Lemma: Sequential Dimensional Reduction Hierarchy {#20.4.4}
+### 21.4.4 Lemma: Sequential Dimensional Reduction Hierarchy {#21.4.4}
 
 :::info[**Sequential Temporal Reduction from 3D Perturbations into 2D Sheets, 1D Filaments, and 0D Nodes**]
 :::
 
 Let $a_i(\mathbf{q}) = \frac{1}{\lambda_i(\mathbf{q})}$ be the critical scale factors at which the Jacobian determinant along the $i$-th principal axis vanishes. Because $\lambda_1 > \lambda_2 > \lambda_3$, the collapse scale factors follow the strict temporal hierarchy $a_1 < a_2 < a_3$, collapsing matter sequentially from 3D initial regions into 2D sheets at $a_1$, 1D filaments at $a_2$, and 0D virialized nodes at $a_3$.
 
-### 20.4.4.1 Proof: Sequential Dimensional Reduction Hierarchy {#20.4.4.1}
+### 21.4.4.1 Proof: Sequential Dimensional Reduction Hierarchy {#21.4.4.1}
 
 :::tip[**Formal Derivation of the Temporal Collapse Hierarchy via Principal Axis Inversion**]
 :::
 
 **I. Setup and Assumptions**
 
-Let the deformation eigenvalues be strictly ordered $\lambda_1 > \lambda_2 > \lambda_3 > 0$ **Doroshkevich Eigenvalue Ordering** <Ref id="20.4.3.1" label="§20.4.3.1" /> and deformation mapping **Discrete Deformation Tensor** <Ref id="20.4.2.1" label="§20.4.2.1" />.
+Let the deformation eigenvalues be strictly ordered $\lambda_1 > \lambda_2 > \lambda_3 > 0$ **Doroshkevich Eigenvalue Ordering** <Ref id="21.4.3.1" label="§21.4.3.1" /> and deformation mapping **Discrete Deformation Tensor** <Ref id="21.4.2.1" label="§21.4.2.1" />.
 
 **II. The Logic Chain**
 
@@ -9421,7 +9453,7 @@ Gravitational collapse proceeds through a sequential dimensional reduction hiera
 
 Q.E.D.
 
-### 20.4.4.2 Commentary: Pancake and Filament Singularity Cascade {#20.4.4.2}
+### 21.4.4.2 Commentary: Pancake and Filament Singularity Cascade {#21.4.4.2}
 
 :::info[**Sequential Chronology of Multi-Axis Collapse via Principal Axis Inversion Hierarchy**]
 :::
@@ -9432,21 +9464,21 @@ Likewise, one-dimensional filaments do not hang unsupported in the vacuum; they 
 
 ---
 
-### 20.4.5 Lemma: Caustic Singularity Graph Regularization {#20.4.5}
+### 21.4.5 Lemma: Caustic Singularity Graph Regularization {#21.4.5}
 
 :::info[**Microscopic Regularization of Continuum Caustic Infinities via Fundamental Edge Length and Steric Saturation**]
 :::
 
-Let $\ell_0$ be the fundamental minimum graph edge length **Discrete Field Equations** <Ref id="13.2.2" label="§13.2.2" /> and let $\rho_{\max} = 1/\ell_0^3$ be the maximum 3-cycle packing capacity of the spacetime network. Where continuum mechanics predicts infinite density singularities $\rho \to \infty$ at shell crossing ($a = a_i$), graph edge exclusion halts contraction at $\Delta x_i \sim \ell_0$, transitioning the single-stream flow into a regularized multi-stream phase sheet with finite physical density $\rho \le \rho_{\max}$.
+Let $\ell_0$ be the fundamental minimum graph edge length (**Undirected Shortest-Path Metric** <Ref id="11.1.2" label="§11.1.2" />) and let $\rho_{\max} = 1/\ell_0^3$ be the maximum 3-cycle packing capacity of the spacetime network. Where continuum mechanics predicts infinite density singularities $\rho \to \infty$ at shell crossing ($a = a_i$), graph edge exclusion halts contraction at $\Delta x_i \sim \ell_0$, transitioning the single-stream flow into a regularized multi-stream phase sheet with finite physical density $\rho \le \rho_{\max}$.
 
-### 20.4.5.1 Proof: Caustic Singularity Graph Regularization {#20.4.5.1}
+### 21.4.5.1 Proof: Caustic Singularity Graph Regularization {#21.4.5.1}
 
 :::tip[**Formal Proof of Caustic Density Bounds via Discrete Graph Packing Limits**]
 :::
 
 **I. Setup and Assumptions**
 
-Let the causal graph network have minimum edge length $\ell_0$ **Discrete Field Equations** <Ref id="13.2.2" label="§13.2.2" /> and deformation tensor collapse **Discrete Deformation Tensor** <Ref id="20.4.2.1" label="§20.4.2.1" />.
+Let the causal graph network have minimum edge length $\ell_0$ (**Undirected Shortest-Path Metric** <Ref id="11.1.2" label="§11.1.2" />) and let the deformation tensor describe collapse (**Discrete Deformation Tensor** <Ref id="21.4.2.1" label="§21.4.2.1" />).
 
 **II. The Logic Chain**
 
@@ -9491,7 +9523,7 @@ Discrete graph geometry bounds caustic density singularities to $\rho \le \rho_{
 
 Q.E.D.
 
-### 20.4.5.2 Commentary: Microscopic Steric Exclusion Saturation {#20.4.5.2}
+### 21.4.5.2 Commentary: Microscopic Steric Exclusion Saturation {#21.4.5.2}
 
 :::info[**Resolution of Continuum Caustic Singularities via Discrete Graph Lattice Saturation**]
 :::
@@ -9502,20 +9534,20 @@ In Quantum Braid Dynamics, the fundamental discreteness of the causal graph prev
 
 ---
 
-### 20.4.6 Proof: Anisotropic Caustic Collapse Hierarchy {#20.4.6}
+### 21.4.6 Proof: Anisotropic Caustic Collapse Hierarchy {#21.4.6}
 
 :::tip[**Formal Synthesis Proof of the Global Cosmic Web Morphological Hierarchy via Multi-Axis Anisotropic Collapse**]
 :::
 
 **I. Setup and Assumptions**
 
-Let the non-linear matter distribution be governed by the Lagrangian Zel'dovich deformation mapping **Discrete Deformation Tensor** <Ref id="20.4.2" label="§20.4.2" /> and Doroshkevich eigenvalue statistics **Doroshkevich Eigenvalue Ordering** <Ref id="20.4.3" label="§20.4.3" />.
+Let the non-linear matter distribution be governed by the Lagrangian Zel'dovich deformation mapping **Discrete Deformation Tensor** <Ref id="21.4.2" label="§21.4.2" /> and Doroshkevich eigenvalue statistics **Doroshkevich Eigenvalue Ordering** <Ref id="21.4.3" label="§21.4.3" />.
 
 **II. The Logic Chain**
 
 1. **Eigenvalue Sorting:** Doroshkevich level repulsion establishes strict eigenvalue inequality $\lambda_1 > \lambda_2 > \lambda_3$ almost everywhere.
-2. **Temporal Collapse Sequence:** The collapse scale factors $a_i = 1/\lambda_i$ follow the chronological hierarchy $a_1 < a_2 < a_3$, collapsing matter sequentially into 2D sheets, 1D filaments, and 0D nodes **Sequential Dimensional Reduction Hierarchy** <Ref id="20.4.4" label="§20.4.4" />.
-3. **Caustic Regularization:** Graph edge exclusion regularizes continuum density singularities $\rho \to \infty$ into multi-stream phase sheets with finite density $\rho \le \rho_{\max}$ **Caustic Singularity Graph Regularization** <Ref id="20.4.5" label="§20.4.5" />.
+2. **Temporal Collapse Sequence:** The collapse scale factors $a_i = 1/\lambda_i$ follow the chronological hierarchy $a_1 < a_2 < a_3$, collapsing matter sequentially into 2D sheets, 1D filaments, and 0D nodes **Sequential Dimensional Reduction Hierarchy** <Ref id="21.4.4" label="§21.4.4" />.
+3. **Caustic Regularization:** Graph edge exclusion regularizes continuum density singularities $\rho \to \infty$ into multi-stream phase sheets with finite density $\rho \le \rho_{\max}$ **Caustic Singularity Graph Regularization** <Ref id="21.4.5" label="§21.4.5" />.
 
 **III. Mathematical Derivation**
 
@@ -9533,20 +9565,20 @@ Q.E.D.
 
 ---
 
-### 20.4.Z Implications and Synthesis {#20.4.Z}
+### 21.4.Z Implications and Synthesis {#21.4.Z}
 
 :::note[**Epistemic Synthesis and Cosmic Web Topology via Discrete Anisotropic Caustics**]
 :::
 
-The preceding analysis establishes the complete mathematical mechanism governing the non-linear emergence of the cosmic web from primordial quantum fluctuations. By grounding the Lagrangian deformation tensor **Discrete Deformation Tensor** <Ref id="20.4.2" label="§20.4.2" /> in the discrete connectivity of the causal graph, the derivation provides an exact physical explanation for the anisotropic morphology of large-scale structure.
+The preceding analysis establishes the complete mathematical mechanism governing the non-linear emergence of the cosmic web from primordial quantum fluctuations. By grounding the Lagrangian deformation tensor **Discrete Deformation Tensor** <Ref id="21.4.2" label="§21.4.2" /> in the discrete connectivity of the causal graph, the derivation provides an exact physical explanation for the anisotropic morphology of large-scale structure.
 
-The proof of Doroshkevich level repulsion **Doroshkevich Eigenvalue Ordering** <Ref id="20.4.3" label="§20.4.3" /> rigorously eliminates spherical collapse as a physical possibility, showing that eigenvalue degeneracy has probability measure zero. The resulting temporal hierarchy $a_1 < a_2 < a_3$ **Sequential Dimensional Reduction Hierarchy** <Ref id="20.4.4" label="§20.4.4" /> explains why filaments and sheets dominate the cosmological volume, while cluster nodes form exclusively at filament intersections.
+The proof of Doroshkevich level repulsion **Doroshkevich Eigenvalue Ordering** <Ref id="21.4.3" label="§21.4.3" /> rigorously eliminates spherical collapse as a physical possibility, showing that eigenvalue degeneracy has probability measure zero. The resulting temporal hierarchy $a_1 < a_2 < a_3$ **Sequential Dimensional Reduction Hierarchy** <Ref id="21.4.4" label="§21.4.4" /> explains why filaments and sheets dominate the cosmological volume, while cluster nodes form exclusively at filament intersections.
 
-We conclude that the discrete geometry of spacetime provides an intrinsic UV completion for cosmological structure formation **Caustic Singularity Graph Regularization** <Ref id="20.4.5" label="§20.4.5" />. This lattice regularization transforms classical mathematical infinities into finite, regularized multi-stream phase sheets.
+We conclude that the discrete geometry of spacetime provides an intrinsic UV completion for cosmological structure formation **Caustic Singularity Graph Regularization** <Ref id="21.4.5" label="§21.4.5" />. This lattice regularization transforms classical mathematical infinities into finite, regularized multi-stream phase sheets.
 
 ---
 
-# Chapter 20: Structured Universe (Cosmic Web)
+# Chapter 21: Structured Universe (Cosmic Web)
 
 :::tip[Preconditions and Goals]
 * Formulate the unpinned 3-cycle Master Equation in defect-evacuated void subgraphs.
@@ -9557,7 +9589,7 @@ We conclude that the discrete geometry of spacetime provides an intrinsic UV com
 
 ---
 
-## 20.5 Void Dynamics and Vacuum Relaxation {#20.5}
+## 21.5 Void Dynamics and Vacuum Relaxation {#21.5}
 
 Cosmic voids dominate the physical volume of the modern universe, occupying more than eighty percent of space as vast underdense basins enclosed by filamentary walls. As surrounding sheets and filaments contract under gravity, they evacuate matter from these interior regions, creating expansive subgraphs that are virtually devoid of topological defects. Understanding how the physical vacuum behaves within these evacuated regions is central to resolving the cosmological constant problem and the nature of dark energy.
 
@@ -9567,14 +9599,14 @@ Quantum Braid Dynamics formalizes void dynamics through the unpinned 3-cycle Mas
 
 ---
 
-### 20.5.1 Theorem: Cosmic Void Vacuum Attractor Relaxation {#20.5.1}
+### 21.5.1 Theorem: Cosmic Void Vacuum Attractor Relaxation {#21.5.1}
 
 :::info[**Cosmic Void Vacuum Fixed Point Attractor Relaxation and Buchert Kinematic Backreaction Acceleration via Domain Averaging**]
 :::
 
 Let $\mathcal{D}_{\text{void}} \subset G_t$ be an evacuated causal subgraph with matter density $\rho_m \to 0$. The unpinned 3-cycle density $\rho_3(t)$ relaxes exponentially toward the unique stable fixed-point attractor $\rho^* = \frac{-\Lambda_0 + \sqrt{\Lambda_0^2 + 4\mu\Lambda_0}}{2\mu} = 0.036611$ with negative Lyapunov exponent $J = -0.085805 < 0$ and relaxation timescale $\tau_{\text{relax}} = 11.65$ update steps, while the macroscopic expansion variance between expanding voids ($\Omega_v \approx 0.80$) and decelerating filaments ($\Omega_f \approx 0.20$) generates positive Buchert kinematic backreaction $\mathcal{Q}_{\mathcal{D}} = 2 v_v v_f (H_v - H_f)^2 > 0$ that induces late-time cosmological acceleration $\Omega_{\mathcal{Q}} = \frac{\mathcal{Q}_{\mathcal{D}}}{6\langle H \rangle_{\mathcal{D}}^2} \approx 0.0533$.
 
-### 20.5.1.1 Commentary: Argument Outline {#20.5.1.1}
+### 21.5.1.1 Commentary: Argument Outline {#21.5.1.1}
 
 :::tip[**Structure of the Cosmic Void Vacuum Attractor Argument via Master Kinetics, Lyapunov Stability, Kinematic Backreaction, and Boundary Caustics**]
 :::
@@ -9607,7 +9639,7 @@ The proof proceeds by construction, establishing the unpinned 3-cycle master equ
 
 ---
 
-### 20.5.2 Lemma: Unpinned 3-Cycle Master Equation {#20.5.2}
+### 21.5.2 Lemma: Unpinned 3-Cycle Master Equation {#21.5.2}
 
 :::info[**Kinetic Rate Balance of Spontaneous Creation and Steric Annihilation in Defect-Free Graph Subgraphs via Graph Rewrites**]
 :::
@@ -9620,14 +9652,14 @@ $$
 
 where $\Lambda_0$ is the spontaneous 3-cycle creation rate per vacant graph site, $\mu$ is the steric binary annihilation coefficient, and $t_L$ is the discrete Lapse time coordinate.
 
-### 20.5.2.1 Proof: Unpinned 3-Cycle Master Equation {#20.5.2.1}
+### 21.5.2.1 Proof: Unpinned 3-Cycle Master Equation {#21.5.2.1}
 
 :::tip[**Formal Derivation of the Master Equation via Graph Site Transition Probabilities**]
 :::
 
 **I. Setup and Assumptions**
 
-Let the causal graph rewrite rules act on vacant and occupied graph triangles in defect-free regions **Discrete Field Equations** <Ref id="13.2.2" label="§13.2.2" /> and caustic evacuation **Anisotropic Caustic Collapse Hierarchy** <Ref id="20.4.1" label="§20.4.1" />.
+Let the causal graph rewrite rules act on vacant and occupied graph triangles in defect-free regions (**Evolution Operator** <Ref id="4.6.1" label="§4.6.1" />) after evacuation by caustic collapse (**Anisotropic Caustic Collapse Hierarchy** <Ref id="21.4.1" label="§21.4.1" />).
 
 **II. The Logic Chain**
 
@@ -9669,7 +9701,7 @@ Unpinned 3-cycle density evolves according to $\frac{\mathrm{d}\rho_3}{\mathrm{d
 
 Q.E.D.
 
-### 20.5.2.2 Commentary: Evacuated Graph Permittivity {#20.5.2.2}
+### 21.5.2.2 Commentary: Evacuated Graph Permittivity {#21.5.2.2}
 
 :::info[**Microscopic Permittivity and Vacuum Energy Regulation in Defect-Free Graph Subgraphs**]
 :::
@@ -9680,21 +9712,21 @@ In cosmic voids, the comprehensive evacuation of matter defects unpins the graph
 
 ---
 
-### 20.5.3 Lemma: Vacuum Attractor Lyapunov Stability {#20.5.3}
+### 21.5.3 Lemma: Vacuum Attractor Lyapunov Stability {#21.5.3}
 
 :::info[**Asymptotic Exponential Convergence and Lyapunov Stability of Void Vacuum Density via Jacobian Linearization**]
 :::
 
 Let $\delta\rho_3(t) = \rho_3(t) - \rho^*$ be an arbitrary perturbation of the void vacuum density. The linearized perturbation obeys $\frac{\mathrm{d}(\delta\rho_3)}{\mathrm{d}t_L} = J \delta\rho_3$ with negative Lyapunov eigenvalue $J = -(\Lambda_0 + 2\mu\rho^*) = -0.085805 < 0$, guaranteeing exponential stability with characteristic damping time $\tau_{\text{relax}} = 11.65$ update steps.
 
-### 20.5.3.1 Proof: Vacuum Attractor Lyapunov Stability {#20.5.3.1}
+### 21.5.3.1 Proof: Vacuum Attractor Lyapunov Stability {#21.5.3.1}
 
 :::tip[**Formal Derivation of Lyapunov Exponent and Relaxation Timescale via Perturbative Expansion**]
 :::
 
 **I. Setup and Assumptions**
 
-Let the unpinned master equation be linearized around the fixed point $\rho^*$ **Unpinned 3-Cycle Master Equation** <Ref id="20.5.2.1" label="§20.5.2.1" /> and discrete lattice kinetics **Discrete Field Equations** <Ref id="13.2.2" label="§13.2.2" />.
+Let the unpinned master equation be linearized around the fixed point $\rho^*$ (**Unpinned 3-Cycle Master Equation** <Ref id="21.5.2.1" label="§21.5.2.1" />) using the discrete lattice kinetics (**Macroscopic Evolution** <Ref id="5.2.2" label="§5.2.2" />).
 
 **II. The Logic Chain**
 
@@ -9740,15 +9772,19 @@ The fixed point $\rho^*$ is unconditionally exponentially stable with relaxation
 
 Q.E.D.
 
-### 20.5.3.2 Calculation: Void Attractor Relaxation and Backreaction {#20.5.3.2}
+### 21.5.3.2 Calculation: Void Attractor Relaxation and Backreaction {#21.5.3.2}
 
 :::note[**Numerical Simulation of Void Master Equation Relaxation and Kinematic Backreaction via Domain Averaging**]
 :::
 
-The numerical calculation script below integrates the unpinned 3-cycle Master Equation **Unpinned 3-Cycle Master Equation** <Ref id="20.5.2.1" label="§20.5.2.1" /> across varying initial conditions and computes the Buchert backreaction parameter **Vacuum Attractor Lyapunov Stability** <Ref id="20.5.3.1" label="§20.5.3.1" />:
+Numerical integration of the unpinned 3-cycle Master Equation (**Unpinned 3-Cycle Master Equation** <Ref id="21.5.2.1" label="§21.5.2.1" />) and Buchert backreaction evaluation (**Vacuum Attractor Lyapunov Stability** <Ref id="21.5.3.1" label="§21.5.3.1" />) is based on the following protocols:
+
+1.  **Initialization:** The script initializes a grid of underdense and overdense 3-cycle densities.
+2.  **Execution:** The solver integrates the unpinned relaxation dynamics and evaluates domain-averaged backreaction.
+3.  **Metric:** The procedure records convergence to the vacuum attractor density and the asymptotic backreaction.
 
 ```python
-# §20.5.3.2  -  Cosmic Void Vacuum Attractor Relaxation & Buchert Backreaction
+# §21.5.3.2  -  Cosmic Void Vacuum Attractor Relaxation & Buchert Backreaction
 
 import numpy as np
 import pandas as pd
@@ -9836,7 +9872,7 @@ def run_void_relaxation_simulation():
     
     output_lines = [
         "-" * 78,
-        "§20.5.3.2 Cosmic Void Vacuum Attractor Relaxation & Buchert Backreaction",
+        "§21.5.3.2 Cosmic Void Vacuum Attractor Relaxation & Buchert Backreaction",
         "-" * 78,
         f"Vacuum Ignition Rate Lambda_0 = {Lambda_0:.6f}, Steric Friction mu = {mu:.4f}",
         f"Exact Attractor Fixed Point: rho* = {rho_star:.6f} (~0.0366)",
@@ -9868,7 +9904,7 @@ if __name__ == "__main__":
 **Simulation Results:**
 ```text
 ------------------------------------------------------------------------------
-§20.5.3.2 Cosmic Void Vacuum Attractor Relaxation & Buchert Backreaction
+§21.5.3.2 Cosmic Void Vacuum Attractor Relaxation & Buchert Backreaction
 ------------------------------------------------------------------------------
 Vacuum Ignition Rate Lambda_0 = 0.001600, Steric Friction mu = 1.1500
 Exact Attractor Fixed Point: rho* = 0.036611 (~0.0366)
@@ -9901,9 +9937,11 @@ status: pass
 ------------------------------------------------------------------------------
 ```
 
+**Conclusion:**
+
 The numerical integration demonstrates that all initial trajectories converge to $\rho^* = 0.036611$ within 50 update steps, validating Lyapunov stability.
 
-### 20.5.3.3 Commentary: Exponential Fixed-Point Convergence {#20.5.3.3}
+### 21.5.3.3 Commentary: Exponential Fixed-Point Convergence {#21.5.3.3}
 
 :::info[**Dynamical Stability and Intrinsic Negative Feedback of the Vacuum Energy Attractor**]
 :::
@@ -9914,7 +9952,7 @@ Spontaneous 3-cycle creation scales linearly with available vacant sites, wherea
 
 ---
 
-### 20.5.4 Lemma: Buchert Kinematic Backreaction Acceleration {#20.5.4}
+### 21.5.4 Lemma: Buchert Kinematic Backreaction Acceleration {#21.5.4}
 
 :::info[**Emergent Cosmic Acceleration via Inhomogeneous Domain Averaging and Kinematic Backreaction**]
 :::
@@ -9927,14 +9965,14 @@ $$
 
 which acts as an effective repulsive dark energy component driving apparent late-time cosmic acceleration.
 
-### 20.5.4.1 Proof: Buchert Kinematic Backreaction Acceleration {#20.5.4.1}
+### 21.5.4.1 Proof: Buchert Kinematic Backreaction Acceleration {#21.5.4.1}
 
 :::tip[**Formal Derivation of the Buchert Acceleration Equation via Non-Commuting Spatial Averages**]
 :::
 
 **I. Setup and Assumptions**
 
-Let the spacetime 3-manifold be foliated by flow lines of matter with localized expansion rates $H(x)$ **Discrete Field Equations** <Ref id="13.2.2" label="§13.2.2" /> and void vacuum stability **Vacuum Attractor Lyapunov Stability** <Ref id="20.5.3.1" label="§20.5.3.1" />.
+Let the spacetime 3-manifold be foliated by flow lines of matter with localized expansion rates $H(x)$ (**Discrete Friedmann Scaling** <Ref id="19.2.2" label="§19.2.2" />) and assume a stable vacuum in the voids (**Vacuum Attractor Lyapunov Stability** <Ref id="21.5.3.1" label="§21.5.3.1" />).
 
 **II. The Logic Chain**
 
@@ -9984,7 +10022,7 @@ Domain averaging over inhomogeneous voids and filaments generates positive kinem
 
 Q.E.D.
 
-### 20.5.4.2 Commentary: Emergent Cosmological Acceleration {#20.5.4.2}
+### 21.5.4.2 Commentary: Emergent Cosmological Acceleration {#21.5.4.2}
 
 :::info[**Emergent Cosmic Dark Energy via Inhomogeneous Spatial Variance and Buchert Averages**]
 :::
@@ -9995,21 +10033,21 @@ Because cosmic voids are underdense, they expand significantly faster than the u
 
 ---
 
-### 20.5.5 Lemma: Void Boundary Shell Stiffening {#20.5.5}
+### 21.5.5 Lemma: Void Boundary Shell Stiffening {#21.5.5}
 
 :::info[**Steric Outflow Barrier and Density Ridge Caustic Formation along Void Boundaries via Lattice Stiffening**]
 :::
 
-Let $\mathbf{v}_{\text{pec}}(r) = \frac{1}{3} H_0 r \delta_{\text{void}}(r)$ be the outward peculiar velocity of matter evacuated from a void center. As evacuated matter encounters surrounding filamentary walls **Anisotropic Caustic Collapse Hierarchy** <Ref id="20.4.1" label="§20.4.1" />, steric edge exclusion stiffens the boundary graph lattice, decelerating the outflow and forming sharp, high-density ridge caustics with overdensity $\delta_{\text{shell}} \approx 2.67$ that define the outer boundaries of cosmic voids.
+Let $\mathbf{v}_{\text{pec}}(r) = \frac{1}{3} H_0 r \delta_{\text{void}}(r)$ be the outward peculiar velocity of matter evacuated from a void center. As evacuated matter encounters surrounding filamentary walls **Anisotropic Caustic Collapse Hierarchy** <Ref id="21.4.1" label="§21.4.1" />, steric edge exclusion stiffens the boundary graph lattice, decelerating the outflow and forming sharp, high-density ridge caustics with overdensity $\delta_{\text{shell}} \approx 2.67$ that define the outer boundaries of cosmic voids.
 
-### 20.5.5.1 Proof: Void Boundary Shell Stiffening {#20.5.5.1}
+### 21.5.5.1 Proof: Void Boundary Shell Stiffening {#21.5.5.1}
 
 :::tip[**Formal Derivation of Shell Stiffening via Non-Linear Graph Elasticity**]
 :::
 
 **I. Setup and Assumptions**
 
-Let matter be evacuated from a spherical underdense region of initial comoving radius $R_{\text{void}}$ **Anisotropic Caustic Collapse Hierarchy** <Ref id="20.4.1" label="§20.4.1" /> and discrete lattice kinetics **Unpinned 3-Cycle Master Equation** <Ref id="20.5.2.1" label="§20.5.2.1" />.
+Let matter be evacuated from a spherical underdense region of initial comoving radius $R_{\text{void}}$ **Anisotropic Caustic Collapse Hierarchy** <Ref id="21.4.1" label="§21.4.1" /> and discrete lattice kinetics **Unpinned 3-Cycle Master Equation** <Ref id="21.5.2.1" label="§21.5.2.1" />.
 
 **II. The Logic Chain**
 
@@ -10044,15 +10082,19 @@ Steric exclusion stiffens void boundaries, forming high-density ridge shells wit
 
 Q.E.D.
 
-### 20.5.5.2 Calculation: Spherical Cosmic Void Evacuation {#20.5.5.2}
+### 21.5.5.2 Calculation: Spherical Cosmic Void Evacuation {#21.5.5.2}
 
 :::note[**Numerical Simulation of Multi-Shell Void Evacuation via Non-Linear Radial Trajectories**]
 :::
 
-The numerical calculation script below integrates the multi-shell non-linear radial trajectory equations **Void Boundary Shell Stiffening** <Ref id="20.5.5.1" label="§20.5.5.1" /> for an underdense cosmic void from $z = 100$ down to $z = 0$, evaluating the evacuated vacuum density profile and boundary accumulation **Vacuum Attractor Lyapunov Stability** <Ref id="20.5.3.1" label="§20.5.3.1" />:
+Numerical integration of the multi-shell radial trajectory equations (**Void Boundary Shell Stiffening** <Ref id="21.5.5.1" label="§21.5.5.1" />) and boundary accumulation (**Vacuum Attractor Lyapunov Stability** <Ref id="21.5.3.1" label="§21.5.3.1" />) is based on the following protocols:
+
+1.  **Initialization:** The script initializes concentric mass shells for an underdense void at $z = 100$.
+2.  **Execution:** Non-linear radial integration evolves each shell trajectory down to $z = 0$.
+3.  **Metric:** The procedure measures interior evacuation density and shell-crossing ridge accumulation.
 
 ```python
-# §20.5.5.2  -  Spherical Cosmic Void Non-Linear Evacuation & Shell Stiffening Solver
+# §21.5.5.2  -  Spherical Cosmic Void Non-Linear Evacuation & Shell Stiffening Solver
 
 import numpy as np
 from scipy.integrate import solve_ivp
@@ -10147,7 +10189,7 @@ def run_simulation():
 
     output_lines = [
         "-" * 78,
-        "§20.5.5.2 Spherical Cosmic Void Evacuation & Boundary Shell Stiffening",
+        "§21.5.5.2 Spherical Cosmic Void Evacuation & Boundary Shell Stiffening",
         "-" * 78,
         f"Cosmology: Omega_m = {Omega_m:.4f}, Omega_Lambda = {Omega_Lambda:.4f}, Initial Epoch: z_init = {z_init:.1f}",
         f"Void Profile: r_core = {r_core:.1f} Mpc/h, Initial Core Perturbation: delta_0 = {delta_0_init:.4f}",
@@ -10175,7 +10217,7 @@ if __name__ == "__main__":
 **Simulation Results:**
 ```text
 ------------------------------------------------------------------------------
-§20.5.5.2 Spherical Cosmic Void Evacuation & Boundary Shell Stiffening
+§21.5.5.2 Spherical Cosmic Void Evacuation & Boundary Shell Stiffening
 ------------------------------------------------------------------------------
 Cosmology: Omega_m = 0.3138, Omega_Lambda = 0.6862, Initial Epoch: z_init = 100.0
 Void Profile: r_core = 8.0 Mpc/h, Initial Core Perturbation: delta_0 = -0.0500
@@ -10200,7 +10242,7 @@ status: pass
 ------------------------------------------------------------------------------
 ```
 
-### 20.5.5.3 Commentary: Steric Outflow Barrier {#20.5.5.3}
+### 21.5.5.3 Commentary: Steric Outflow Barrier {#21.5.5.3}
 
 :::info[**Mechanisms of Void Shell Stiffening via Non-Linear Boundary Density Accumulation**]
 :::
@@ -10211,20 +10253,20 @@ When the outward outflow collides with the surrounding filamentary network, ster
 
 ---
 
-### 20.5.6 Proof: Cosmic Void Vacuum Attractor Relaxation {#20.5.6}
+### 21.5.6 Proof: Cosmic Void Vacuum Attractor Relaxation {#21.5.6}
 
 :::tip[**Formal Synthesis Proof of Void Vacuum Dynamics and Cosmological Backreaction via Non-Linear Domain Averaging**]
 :::
 
 **I. Setup and Assumptions**
 
-Let the cosmological void volume be governed by the unpinned master equation **Unpinned 3-Cycle Master Equation** <Ref id="20.5.2" label="§20.5.2" /> and domain-averaged expansion **Vacuum Attractor Lyapunov Stability** <Ref id="20.5.3" label="§20.5.3" />.
+Let the cosmological void volume be governed by the unpinned master equation **Unpinned 3-Cycle Master Equation** <Ref id="21.5.2" label="§21.5.2" /> and domain-averaged expansion **Vacuum Attractor Lyapunov Stability** <Ref id="21.5.3" label="§21.5.3" />.
 
 **II. The Logic Chain**
 
 1. **Microscopic Vacuum State:** In the interior of cosmic voids, 3-cycles relax to the stable attractor $\rho^* = 0.036611$ with Lyapunov damping time $\tau_{\text{relax}} = 11.65$ steps.
-2. **Boundary Containment:** Steric edge exclusion forms stiff boundary caustics with $\delta_{\text{shell}} \approx 2.67$ that isolate the void interior from external tidal forces **Void Boundary Shell Stiffening** <Ref id="20.5.5" label="§20.5.5" />.
-3. **Macroscopic Backreaction:** The expansion variance between voids and filaments generates positive kinematic backreaction $\mathcal{Q}_{\mathcal{D}} = 0.180 H_0^2 > 0$ **Buchert Kinematic Backreaction Acceleration** <Ref id="20.5.4" label="§20.5.4" />.
+2. **Boundary Containment:** Steric edge exclusion forms stiff boundary caustics with $\delta_{\text{shell}} \approx 2.67$ that isolate the void interior from external tidal forces **Void Boundary Shell Stiffening** <Ref id="21.5.5" label="§21.5.5" />.
+3. **Macroscopic Backreaction:** The expansion variance between voids and filaments generates positive kinematic backreaction $\mathcal{Q}_{\mathcal{D}} = 0.180 H_0^2 > 0$ **Buchert Kinematic Backreaction Acceleration** <Ref id="21.5.4" label="§21.5.4" />.
 
 **III. Mathematical Derivation**
 
@@ -10250,14 +10292,14 @@ Q.E.D.
 
 ---
 
-### 20.5.Z Implications and Synthesis {#20.5.Z}
+### 21.5.Z Implications and Synthesis {#21.5.Z}
 
 :::note[**Epistemic Synthesis and Vacuum Energy Resolution via Kinematic Domain Backreaction**]
 :::
 
-The preceding analysis establishes the complete physical mechanism of void vacuum relaxation and cosmological backreaction within the Quantum Braid Dynamics framework. The unpinned 3-cycle master kinetics **Unpinned 3-Cycle Master Equation** <Ref id="20.5.2" label="§20.5.2" /> operate alongside macroscopic expansion averaging **Buchert Kinematic Backreaction Acceleration** <Ref id="20.5.4" label="§20.5.4" />, providing a dual-level explanation for dark energy and cosmic expansion.
+The preceding analysis establishes the complete physical mechanism of void vacuum relaxation and cosmological backreaction within the Quantum Braid Dynamics framework. The unpinned 3-cycle master kinetics **Unpinned 3-Cycle Master Equation** <Ref id="21.5.2" label="§21.5.2" /> operate alongside macroscopic expansion averaging **Buchert Kinematic Backreaction Acceleration** <Ref id="21.5.4" label="§21.5.4" />, providing a dual-level explanation for dark energy and cosmic expansion.
 
-As established by Lyapunov stability analysis **Vacuum Attractor Lyapunov Stability** <Ref id="20.5.3" label="§20.5.3" />, the vacuum energy inside cosmic voids is naturally regulated by graph rewrite kinetics rather than extreme fine-tuning. Concurrently, the mechanical stiffening of void boundary walls **Void Boundary Shell Stiffening** <Ref id="20.5.5" label="§20.5.5" /> explains how cosmic voids maintain stable, non-linear boundaries across billions of years of expansion.
+As established by Lyapunov stability analysis **Vacuum Attractor Lyapunov Stability** <Ref id="21.5.3" label="§21.5.3" />, the vacuum energy inside cosmic voids is naturally regulated by graph rewrite kinetics rather than extreme fine-tuning. Concurrently, the mechanical stiffening of void boundary walls **Void Boundary Shell Stiffening** <Ref id="21.5.5" label="§21.5.5" /> explains how cosmic voids maintain stable, non-linear boundaries across billions of years of expansion.
 
 We conclude that QBD resolves the cosmological constant paradox as a cooperative interplay between microscopic graph relaxation and macroscopic cosmic web inhomogeneity. The resulting acceleration parameter $q_0 \approx -0.55$ aligns precisely with Type Ia supernova and BAO distance measurements without invoking new fundamental fields.
 
@@ -10265,7 +10307,7 @@ We conclude that QBD resolves the cosmological constant paradox as a cooperative
 
 ---
 
-## 20.6 Matter Power Spectrum and Observational Tests {#20.6}
+## 21.6 Matter Power Spectrum and Observational Tests {#21.6}
 
 The ultimate empirical validation of any cosmological framework lies in its ability to predict the matter power spectrum $P(k)$ across four decades of spatial scale, from macroscopic cosmological horizons down to galactic sub-halos. The central physical challenge is to unify the distinct physical regimes governing cosmic structure into a single, mathematically closed observational prediction. These regimes encompass the primordial scale-invariant inflationary spectrum, the Mészáros radiation-damped transfer function, the Baryon Acoustic Oscillation standard ruler, and the neutral gas absorption profiles of the high-redshift Lyman-alpha forest.
 
@@ -10275,7 +10317,7 @@ Quantum Braid Dynamics resolves the matter power spectrum challenge by proving t
 
 ---
 
-### 20.6.1 Theorem: Matter Power Spectrum Evolution {#20.6.1}
+### 21.6.1 Theorem: Matter Power Spectrum Evolution {#21.6.1}
 
 :::info[**Analytic Evolution of the Matter Power Spectrum and Concordance of the Baryon Acoustic Oscillation Standard Ruler via Eisenstein-Hu Quadrature**]
 :::
@@ -10288,7 +10330,7 @@ $$
 
 where $n_s = 0.965$ is the primordial spectral tilt, $\delta_H \approx 4.6 \times 10^{-5}$ is the horizon-crossing normalization, $T(k)$ is the Eisenstein-Hu transfer function, and $D(z)$ is the linear growth factor. When transformed to real spatial separation, the two-point correlation function $\xi(r) = \frac{1}{2\pi^2}\int k^2 P(k) \frac{\sin(kr)}{kr} dk$ exhibits a localized Baryon Acoustic Oscillation peak at comoving separation $r_{\text{BAO}} = 101.72 \pm 0.30 h^{-1}\text{ Mpc}$ ($151.01\text{ Mpc}$), matching the drag-epoch sound horizon $r_s(z_d) = 151.09\text{ Mpc}$ to within $0.05\%$.
 
-### 20.6.1.1 Commentary: Argument Outline {#20.6.1.1}
+### 21.6.1.1 Commentary: Argument Outline {#21.6.1.1}
 
 :::tip[**Structure of the Matter Power Spectrum and Observational Concordance Argument via Transfer Function, BAO Peak, and Lyman-Alpha Forest**]
 :::
@@ -10316,25 +10358,25 @@ The proof proceeds by construction, establishing the transfer function with acou
 
 ---
 
-### 20.6.2 Lemma: Eisenstein-Hu Transfer Function {#20.6.2}
+### 21.6.2 Lemma: Eisenstein-Hu Transfer Function {#21.6.2}
 
 :::info[**Composite Transfer Function Incorporating Collisionless Dark Matter and Baryon Acoustic Oscillations via Two-Fluid Synthesis**]
 :::
 
 Let $f_b = \Omega_b / \Omega_m$ and $f_c = \Omega_c / \Omega_m$ be the cosmic baryon and dark matter mass fractions. The total matter transfer function is the weighted sum $T(k) = f_b T_b(k) + f_c T_c(k)$, where the baryonic component $T_b(k)$ contains the harmonic oscillation factor $\text{sinc}(k \tilde{s})$ damped by Silk diffusion $\exp(-(k/k_{\text{silk}})^{1.4})$, and the dark matter component $T_c(k)$ follows the smooth Mészáros logarithmic suppression.
 
-### 20.6.2.1 Proof: Eisenstein-Hu Transfer Function {#20.6.2.1}
+### 21.6.2.1 Proof: Eisenstein-Hu Transfer Function {#21.6.2.1}
 
 :::tip[**Formal Derivation of the Two-Component Matter Transfer Function via Fluid Coupling and Silk Damping**]
 :::
 
 **I. Setup and Assumptions**
 
-Let the matter sector be partitioned into collisionless $B_4$ dark matter braids **Collisionless Dark Matter Decoupling** <Ref id="20.3.2.1" label="§20.3.2.1" /> and tightly coupled $B_3$ baryonic braids **Peebles Recombination Kinetics** <Ref id="20.1.3.1" label="§20.1.3.1" />.
+Let the matter sector be partitioned into collisionless $B_4$ dark matter braids **Collisionless Dark Matter Decoupling** <Ref id="21.3.2.1" label="§21.3.2.1" /> and tightly coupled $B_3$ baryonic braids **Peebles Recombination Kinetics** <Ref id="21.1.3.1" label="§21.1.3.1" />.
 
 **II. The Logic Chain**
 
-1. **Dark Matter Component $T_c(k)$:** The dark matter perturbation grows logarithmically prior to equality and linearly thereafter **Mészáros Perturbation Growth** <Ref id="20.3.3.1" label="§20.3.3.1" />, yielding the smooth BBKS-type transfer function:
+1. **Dark Matter Component $T_c(k)$:** The dark matter perturbation grows logarithmically prior to equality and linearly thereafter **Mészáros Perturbation Growth** <Ref id="21.3.3.1" label="§21.3.3.1" />, yielding the smooth BBKS-type transfer function:
 
 $$
 T_c(k) = f_c(k) T_{0}(k, 1, \beta_c) + (1 - f_c(k)) T_{0}(k, \alpha_c, \beta_c)
@@ -10365,7 +10407,7 @@ The composite transfer function $T(k) = f_b T_b(k) + f_c T_c(k)$ rigorously unif
 
 Q.E.D.
 
-### 20.6.2.2 Commentary: Acoustic Wiggle Preservation {#20.6.2.2}
+### 21.6.2.2 Commentary: Acoustic Wiggle Preservation {#21.6.2.2}
 
 :::info[**Preservation of Primordial Acoustic Memory in the Matter Distribution via Gravitational Infall**]
 :::
@@ -10376,27 +10418,27 @@ These matter acoustic wiggles are the real-space cousins of the angular CMB acou
 
 ---
 
-### 20.6.3 Lemma: BAO Standard Ruler {#20.6.3}
+### 21.6.3 Lemma: BAO Standard Ruler {#21.6.3}
 
 :::info[**Spatial Galaxy Clustering Correlation Peak as an Immutable Geometric Standard Ruler via Fourier Duality**]
 :::
 
 Let $\xi(r) = \langle \delta(\mathbf{x}) \delta(\mathbf{x} + \mathbf{r}) \rangle$ be the spatial two-point correlation function. The Fourier transform of the oscillatory matter power spectrum $P(k)$ produces a sharp, localized correlation peak in $r^2 \xi(r)$ at comoving separation $r_{\text{BAO}} = 101.72 \pm 0.30 h^{-1}\text{ Mpc}$ ($151.01\text{ Mpc}$), providing a geometric standard ruler across late-time galaxy redshift surveys.
 
-### 20.6.3.1 Proof: BAO Standard Ruler {#20.6.3.1}
+### 21.6.3.1 Proof: BAO Standard Ruler {#21.6.3.1}
 
 :::tip[**Formal Derivation of the Spatial Correlation Peak via 3D Fourier Quadrature and Spherical Bessel Transforms**]
 :::
 
 **I. Setup and Assumptions**
 
-Let the linear matter power spectrum $P(k)$ be normalized to $\sigma_8 = 0.811$ **Primordial Perturbation Spectrum** <Ref id="18.2.1" label="§18.2.1" />. The two-point spatial correlation function $\xi(r)$ on the isotropic 3D manifold is defined by the spherical Fourier integral:
+Let the linear matter power spectrum $P(k)$ be normalized to $\sigma_8 = 0.811$ (**Matter Power Spectrum Evolution** <Ref id="21.6.1" label="§21.6.1" />). The two-point spatial correlation function $\xi(r)$ on the isotropic 3D manifold is defined by the spherical Fourier integral:
 
 $$
 \xi(r) = \frac{1}{(2\pi)^3} \int P(k) e^{i \mathbf{k} \cdot \mathbf{r}} d^3\mathbf{k} = \frac{1}{2\pi^2} \int_0^\infty k^2 P(k) \frac{\sin(kr)}{kr} dk
 $$
 
-The transfer function $T(k)$ incorporates both dark matter and baryonic oscillations **Eisenstein-Hu Transfer Function** <Ref id="20.6.2.1" label="§20.6.2.1" />.
+The transfer function $T(k)$ incorporates both dark matter and baryonic oscillations **Eisenstein-Hu Transfer Function** <Ref id="21.6.2.1" label="§21.6.2.1" />.
 
 **II. The Logic Chain**
 
@@ -10426,19 +10468,19 @@ The 3D spatial correlation function $\xi(r)$ exhibits a distinct Baryon Acoustic
 
 Q.E.D.
 
-### 20.6.3.2 Calculation: Matter Power Spectrum and BAO {#20.6.3.2}
+### 21.6.3.2 Calculation: Matter Power Spectrum and BAO {#21.6.3.2}
 
 :::note[**Numerical Computation of the Matter Power Spectrum and Spatial Correlation Function via 3D Fourier Quadrature**]
 :::
 
-Execution of the matter power spectrum and BAO correlation peak calculations established in **BAO Standard Ruler** <Ref id="20.6.3.1" label="§20.6.3.1" /> and composite transfer function **Eisenstein-Hu Transfer Function** <Ref id="20.6.2.1" label="§20.6.2.1" /> is based on the following computational protocols:
+Execution of the matter power spectrum and BAO correlation peak calculations established in **BAO Standard Ruler** <Ref id="21.6.3.1" label="§21.6.3.1" /> and composite transfer function **Eisenstein-Hu Transfer Function** <Ref id="21.6.2.1" label="§21.6.2.1" /> is based on the following computational protocols is based on the following protocols:
 
 1.  **Transfer Function Construction:** The Eisenstein-Hu transfer function $T(k)$ is evaluated on a logarithmic wavenumber grid $k \in [10^{-4}, 50.0] h\text{ Mpc}^{-1}$ with benchmark parameters $\Omega_m = 0.3138$, $\Omega_b = 0.0493$, $h = 0.6736$, $n_s = 0.965$, and $\sigma_8 = 0.811$.
 2.  **Fourier Transformation:** The 3D Fourier transform is evaluated to compute the spatial correlation function $\xi(r)$ across spatial separations $r \in [10, 180] h^{-1}\text{ Mpc}$.
 3.  **BAO Peak Detection:** The local maximum in $r^2 \xi(r)$ within the window $r \in [80, 130] h^{-1}\text{ Mpc}$ is extracted and compared to the theoretical sound horizon $r_s(z_d)$.
 
 ```python
-# §20.6.3.2  -  Matter Power Spectrum P(k) & BAO Two-Point Correlation Function xi(r)
+# §21.6.3.2  -  Matter Power Spectrum P(k) & BAO Two-Point Correlation Function xi(r)
 
 import numpy as np
 import pandas as pd
@@ -10602,7 +10644,7 @@ def run_power_spectrum_and_bao_study():
     
     output_lines = [
         "-" * 78,
-        "§20.6.3.2 Matter Power Spectrum P(k) & BAO Correlation Peak xi(r)",
+        "§21.6.3.2 Matter Power Spectrum P(k) & BAO Correlation Peak xi(r)",
         "-" * 78,
         f"Cosmological Parameters: Omega_m = {Omega_m:.4f}, Omega_b = {Omega_b:.4f}, h = {h}, n_s = {ns}, sigma_8 = {sigma8}",
         "-" * 78,
@@ -10633,7 +10675,7 @@ if __name__ == "__main__":
 **Simulation Results:**
 ```text
 ------------------------------------------------------------------------------
-§20.6.3.2 Matter Power Spectrum P(k) & BAO Correlation Peak xi(r)
+§21.6.3.2 Matter Power Spectrum P(k) & BAO Correlation Peak xi(r)
 ------------------------------------------------------------------------------
 Cosmological Parameters: Omega_m = 0.3138, Omega_b = 0.0493, h = 0.6736, n_s = 0.965, sigma_8 = 0.811
 ------------------------------------------------------------------------------
@@ -10676,7 +10718,7 @@ status: pass
 **Conclusion:**
 Numerical computation of the 3D spatial correlation function validates the emergence of the Baryon Acoustic Oscillation peak at $r_{\text{BAO}} = 101.72 h^{-1}\text{ Mpc}$ ($151.01\text{ Mpc}$), matching the theoretical drag sound horizon $r_s(z_d) = 151.09\text{ Mpc}$ to within $0.05\%$, validating the Proof.
 
-### 20.6.3.3 Commentary: Galaxy Clustering Concordance {#20.6.3.3}
+### 21.6.3.3 Commentary: Galaxy Clustering Concordance {#21.6.3.3}
 
 :::info[**Cosmological Standard Rulers and the Concordance of Graph Structure Growth via Redshift Surveys**]
 :::
@@ -10687,7 +10729,7 @@ This standard ruler allows astronomers to measure the expansion rate $H(z)$ and 
 
 ---
 
-### 20.6.4 Lemma: Lyman-Alpha Forest Power Spectrum {#20.6.4}
+### 21.6.4 Lemma: Lyman-Alpha Forest Power Spectrum {#21.6.4}
 
 :::info[**Probing Linear Density Perturbations at High Redshift via Intergalactic Neutral Hydrogen Absorption Profiles**]
 :::
@@ -10700,14 +10742,14 @@ $$
 
 providing a direct measurement of the linear matter power spectrum $P(k)$ across megaparsec scales ($k \in [0.1, 5.0] h\text{ Mpc}^{-1}$).
 
-### 20.6.4.1 Proof: Lyman-Alpha Forest Power Spectrum {#20.6.4.1}
+### 21.6.4.1 Proof: Lyman-Alpha Forest Power Spectrum {#21.6.4.1}
 
 :::tip[**Formal Derivation of the Flux Power Spectrum from Neutral Hydrogen Photoionization Balance via Fluctuating Gunn-Peterson Approximations**]
 :::
 
 **I. Setup and Assumptions**
 
-Let intergalactic gas at redshift $z \sim 3$ be exposed to the metagalactic ultraviolet ionizing background with photoionization rate $\Gamma_{\text{UV}}$ **Helium Mass Fraction** <Ref id="19.4.1" label="§19.4.1" />. The neutral hydrogen fraction is small: $x_{\text{HI}} \ll 1$. Dark matter scaffolding seeds linear fluctuations **Linear Matter Density Transfer Function** <Ref id="20.3.1" label="§20.3.1" />.
+Let intergalactic gas at redshift $z \sim 3$ be exposed to the metagalactic ultraviolet ionizing background with photoionization rate $\Gamma_{\text{UV}}$. The neutral hydrogen fraction (**Peebles Recombination Kinetics** <Ref id="21.1.3" label="§21.1.3" />) is small: $x_{\text{HI}} \ll 1$. Dark matter scaffolding seeds linear fluctuations **Linear Matter Density Transfer Function** <Ref id="21.3.1" label="§21.3.1" />.
 
 **II. The Logic Chain**
 
@@ -10748,7 +10790,7 @@ The Lyman-alpha forest optical depth traces linear matter density fluctuations a
 
 Q.E.D.
 
-### 20.6.4.2 Commentary: Neutral Hydrogen Optical Depth Probing {#20.6.4.2}
+### 21.6.4.2 Commentary: Neutral Hydrogen Optical Depth Probing {#21.6.4.2}
 
 :::info[**Intergalactic Gas as a High-Redshift Cosmological Radiometer via Flux Power Spectroscopy**]
 :::
@@ -10759,7 +10801,7 @@ Because the optical depth is directly proportional to $(1 + \delta_m)^{1.6}$, me
 
 ---
 
-### 20.6.5 Proof: Matter Power Spectrum Evolution {#20.6.5}
+### 21.6.5 Proof: Matter Power Spectrum Evolution {#21.6.5}
 
 :::tip[**Synthesis Proof of Matter Power Spectrum Evolution and Multi-Scale Concordance via Unified Transfer Integrals**]
 :::
@@ -10767,7 +10809,7 @@ Because the optical depth is directly proportional to $(1 + \delta_m)^{1.6}$, me
 **I. Setup and Structural Synthesis**
 
 The demonstration of the Matter Power Spectrum Evolution synthesized here unites three structural elements:
-1. The Eisenstein-Hu transfer function $T(k) = f_b T_b(k) + f_c T_c(k)$ combines collisionless dark matter growth with baryonic acoustic oscillations **Eisenstein-Hu Transfer Function** <Ref id="20.6.2" label="§20.6.2" />.
+1. The Eisenstein-Hu transfer function $T(k) = f_b T_b(k) + f_c T_c(k)$ combines collisionless dark matter growth with baryonic acoustic oscillations **Eisenstein-Hu Transfer Function** <Ref id="21.6.2" label="§21.6.2" />.
 
 **II. The Synthesis Logic**
 
@@ -10775,8 +10817,8 @@ Combining the primordial power spectrum $\mathcal{P}_{\mathcal{R}}(k) \propto k^
 - The Harrison-Zeldovich linear scaling $P(k) \propto k^{n_s}$ on super-equality scales ($k < k_{\text{eq}} \approx 0.0167 h\text{ Mpc}^{-1}$).
 - The peak at $k_{\text{eq}}$ corresponding to the matter-radiation equality horizon.
 - The Mészáros-suppressed tail $P(k) \propto k^{n_s - 4}\ln^2(k)$ on sub-horizon scales ($k > k_{\text{eq}}$).
-- The localized BAO spatial standard ruler peak at $r \approx 101.72 h^{-1}\text{ Mpc}$ in the two-point correlation function $\xi(r)$ **BAO Standard Ruler** <Ref id="20.6.3" label="§20.6.3" />.
-- Linear power verification down to megaparsec scales via the high-redshift Lyman-alpha forest transmission spectrum **Lyman-Alpha Forest Power Spectrum** <Ref id="20.6.4" label="§20.6.4" />.
+- The localized BAO spatial standard ruler peak at $r \approx 101.72 h^{-1}\text{ Mpc}$ in the two-point correlation function $\xi(r)$ **BAO Standard Ruler** <Ref id="21.6.3" label="§21.6.3" />.
+- Linear power verification down to megaparsec scales via the high-redshift Lyman-alpha forest transmission spectrum **Lyman-Alpha Forest Power Spectrum** <Ref id="21.6.4" label="§21.6.4" />.
 
 **III. Formal Conclusion**
 
@@ -10786,29 +10828,29 @@ Q.E.D.
 
 ---
 
-### 20.6.Z Implications and Synthesis {#20.6.Z}
+### 21.6.Z Implications and Synthesis {#21.6.Z}
 
 :::note[**Epistemic Synthesis of the Cosmological Matter Power Spectrum**]
 :::
 
-The preceding analysis establishes the comprehensive mathematical framework that connects pre-geometric graph dynamics to the macroscopic clustering of matter in the universe. By unifying the primordial inflationary curvature spectrum with the Eisenstein-Hu transfer function, Quantum Braid Dynamics derives the complete matter power spectrum $P(k)$ without relying on phenomenological curve fitting **Eisenstein-Hu Transfer Function** <Ref id="20.6.2" label="§20.6.2" />. The proof demonstrates that the equality turnover scale $k_{\text{eq}} \approx 0.0167 h\text{ Mpc}^{-1}$ and the high-wavenumber Mészáros suppression tail are direct consequences of relativistic radiation expansion acting on collisionless $B_4$ dark matter relics.
+The preceding analysis establishes the comprehensive mathematical framework that connects pre-geometric graph dynamics to the macroscopic clustering of matter in the universe. By unifying the primordial inflationary curvature spectrum with the Eisenstein-Hu transfer function, Quantum Braid Dynamics derives the complete matter power spectrum $P(k)$ without relying on phenomenological curve fitting **Eisenstein-Hu Transfer Function** <Ref id="21.6.2" label="§21.6.2" />. The proof demonstrates that the equality turnover scale $k_{\text{eq}} \approx 0.0167 h\text{ Mpc}^{-1}$ and the high-wavenumber Mészáros suppression tail are direct consequences of relativistic radiation expansion acting on collisionless $B_4$ dark matter relics.
 
-Furthermore, extracting the Baryon Acoustic Oscillation standard ruler peak at $r_{\text{BAO}} \approx 101.72 h^{-1}\text{ Mpc}$ ($151.01\text{ Mpc}$) provides an absolute geometric calibration that unifies the $z \approx 1100$ Cosmic Microwave Background with late-time galaxy surveys and high-redshift Lyman-alpha absorption spectra **BAO Standard Ruler** <Ref id="20.6.3" label="§20.6.3" />. The sub-percent concordance across these radically different observational windows proves that the relational graph substrate expands and clusters according to rigorous, scale-invariant dynamical laws **Lyman-Alpha Forest Power Spectrum** <Ref id="20.6.4" label="§20.6.4" />.
+Furthermore, extracting the Baryon Acoustic Oscillation standard ruler peak at $r_{\text{BAO}} \approx 101.72 h^{-1}\text{ Mpc}$ ($151.01\text{ Mpc}$) provides an absolute geometric calibration that unifies the $z \approx 1100$ Cosmic Microwave Background with late-time galaxy surveys and high-redshift Lyman-alpha absorption spectra **BAO Standard Ruler** <Ref id="21.6.3" label="§21.6.3" />. The sub-percent concordance across these radically different observational windows proves that the relational graph substrate expands and clusters according to rigorous, scale-invariant dynamical laws **Lyman-Alpha Forest Power Spectrum** <Ref id="21.6.4" label="§21.6.4" />.
 
-We conclude that the evolution of the cosmological matter power spectrum represents the definitive empirical triumph of Quantum Braid Dynamics. From the microscopic multi-level recombination cascade to the harmonic acoustic peaks, dark matter potential scaffolding, anisotropic caustic web, and homeostatic void relaxation, Chapter 20 provides a complete, unified, and mathematically closed account of how a discrete informational graph matures into the observable Cosmic Web.
+We conclude that the evolution of the cosmological matter power spectrum represents the definitive empirical triumph of Quantum Braid Dynamics. From the microscopic multi-level recombination cascade to the harmonic acoustic peaks, dark matter potential scaffolding, anisotropic caustic web, and homeostatic void relaxation, Chapter 21 provides a complete, unified, and mathematically closed account of how a discrete informational graph matures into the observable Cosmic Web.
 
 ---
 
-## 20.7 Formal Synthesis {#20.7}
+## 21.7 Formal Synthesis {#21.7}
 
-:::note[**End of Chapter 20**]
+:::note[**End of Chapter 21**]
 :::
 
 The structural bedrock of cosmic structure formation is established by the interplay of photon-baryon plasma decoupling and collisionless topological defect scaffolding. Prior to recombination at $z_{\text{rec}} \approx 1100$, acoustic oscillations in the tightly coupled graph fluid imprint a characteristic sound horizon scale $r_s \approx 147\text{ Mpc}$ upon the primordial plasma. As photons decouple and stream freely across the emergent metric manifold, cold dark matter defect clusters maintain gravitational potential wells that prevent the dispersion of baryonic matter and initiate linear perturbation growth described by the Meszaros equation.
 
 Dynamic enforcement of non-linear gravitational collapse operates through an anisotropic hierarchy of discrete deformation eigenvalues. In accordance with the Zel'dovich approximation and Doroshkevich ordering, collapsing graph regions undergo sequential dimensional reduction: 3D overdensities collapse first along their principal axis into 2D planar pancakes, followed by 1D filamentary bridges, and culminate in 0D compact virialized cluster nodes. Concurrently, underdense regions expand into cosmic voids governed by unpinned 3-cycle creation currents, driving local vacuum relaxation toward the homeostatic attractor density $\rho^*$ and inducing macroscopic kinematic backreaction across boundary walls.
 
-This synthesis demonstrates that the complex architecture of the Cosmic Web is the natural macroscopic manifestation of multi-scale graph relaxation. The characteristic scales of the matter power spectrum $P(k)$ and the Baryon Acoustic Oscillation standard ruler reflect the frozen acoustic kinematics of the primordial substrate, confirmed observationally by galaxy redshift surveys and the Lyman-alpha forest. Having charted how discrete topological dynamics shape the vast filamentary web of cosmological matter, we turn in **Chapter 21** to the relic signatures of the dark sector, examining sterile topological braid defects and the microscopic mechanism of dark energy.
+This synthesis demonstrates that the complex architecture of the Cosmic Web is the natural macroscopic manifestation of multi-scale graph relaxation. The characteristic scales of the matter power spectrum $P(k)$ and the Baryon Acoustic Oscillation standard ruler reflect the frozen acoustic kinematics of the primordial substrate, confirmed observationally by galaxy redshift surveys and the Lyman-alpha forest. Having charted how discrete topological dynamics shape the vast filamentary web of cosmological matter, we turn in **Chapter 22** to the relic signatures of the dark sector, examining sterile topological braid defects and the microscopic mechanism of dark energy.
 
 ---
 
@@ -10816,39 +10858,39 @@ This synthesis demonstrates that the complex architecture of the Cosmic Web is t
 
 | Symbol | Description | Context / First Used |
 | :--- | :--- | :--- |
-| $z_*$ | Last Scattering Surface photon decoupling redshift ($\approx 1090$) | [§20.1.1](/monograph/output/web/20.1/#20.1.1) |
-| $\Gamma_{\mathcal{R}}$ | Microscopic photon-plasma local rewrite scattering frequency | [§20.1.2](/monograph/output/web/20.1/#20.1.2) |
-| $\mu_\gamma$ | Relativistic photon ensemble chemical potential ($\equiv 0$) | [§20.1.2](/monograph/output/web/20.1/#20.1.2) |
-| $T_{\text{rec}}$ | Hydrogen recombination temperature threshold ($\approx 0.30\text{ eV}$) | [§20.1.3](/monograph/output/web/20.1/#20.1.3) |
-| $x_e$ | Fractional free electron ionization abundance ($n_e / n_H$) | [§20.1.3](/monograph/output/web/20.1/#20.1.3) |
-| $\alpha_B$ | Case-B hydrogen recombination rate coefficient | [§20.1.3.1](/monograph/output/web/20.1/#20.1.3.1) |
-| $z_{\text{rec}}$ | Peak hydrogen recombination redshift ($= 1275.45$) | [§20.1.3.1](/monograph/output/web/20.1/#20.1.3.1) |
-| $\Phi_c(x)$ | Discrete gravitational potential sourced by 3-cycle overdensity | [§20.1.4](/monograph/output/web/20.1/#20.1.4) |
-| $\frac{\delta T}{T}$ | Sachs-Wolfe gravitational potential temperature anisotropy ($\frac{1}{3}\Phi_c/c^2$) | [§20.1.4](/monograph/output/web/20.1/#20.1.4) |
-| $g(z)$ | Photon decoupling visibility function ($\frac{d\tau}{dz}e^{-\tau(z)}$) | [§20.1.5](/monograph/output/web/20.1/#20.1.5) |
-| $\tau(z)$ | Thomson scattering optical depth from observer to redshift $z$ | [§20.1.5](/monograph/output/web/20.1/#20.1.5) |
-| $C_\ell$ | CMB angular power spectrum multipole expansion coefficients | [§20.2.1](/monograph/output/web/20.2/#20.2.1) |
-| $\ell_*$ | Fundamental acoustic multipole spacing ($= 302.28$) | [§20.2.1](/monograph/output/web/20.2/#20.2.1) |
-| $c_s(\eta)$ | Relativistic baryon-photon plasma adiabatic sound speed | [§20.2.2](/monograph/output/web/20.2/#20.2.2) |
-| $r_s(z_*)$ | Comoving sound horizon scale at photon decoupling ($= 144.42 \pm 0.26\text{ Mpc}$) | [§20.2.3](/monograph/output/web/20.2/#20.2.3) |
-| $\Omega_\Lambda$ | Dark energy cosmological constant density parameter | [§20.2.3.1](/monograph/output/web/20.2/#20.2.3.1) |
-| $\Omega_m$ | Total non-relativistic matter cosmic density parameter | [§20.2.3.1](/monograph/output/web/20.2/#20.2.3.1) |
-| $\theta_*$ | Angular scale subtended by sound horizon at decoupling ($\approx 0.5955^\circ$) | [§20.2.4](/monograph/output/web/20.2/#20.2.4) |
-| $k_D$ | Silk photon diffusion damping wavenumber ($\approx 0.1007\text{ Mpc}^{-1}$) | [§20.2.5](/monograph/output/web/20.2/#20.2.5) |
-| $T(k)$ | Linear matter density transfer function | [§20.3.1](/monograph/output/web/20.3/#20.3.1) |
-| $M_J$ | Baryonic Jeans gravitational collapse mass threshold | [§20.3.4](/monograph/output/web/20.3/#20.3.4) |
-| $\mathcal{D}_{ij}(\mathbf{q})$ | Discrete Zel'dovich tidal deformation tensor ($\partial^2\Phi_0/\partial q_i\partial q_j$) | [§20.4.1](/monograph/output/web/20.4/#20.4.1) |
-| $\lambda_1 > \lambda_2 > \lambda_3$ | Ordered tidal deformation tensor principal eigenvalues | [§20.4.4](/monograph/output/web/20.4/#20.4.4) |
-| $\mathcal{Q}_{\mathcal{D}}$ | Buchert cosmic void-wall kinematic backreaction invariant | [§20.5.1](/monograph/output/web/20.5/#20.5.1) |
-| $P(k, z)$ | Evolved linear matter power spectrum at redshift $z$ | [§20.6.1](/monograph/output/web/20.6/#20.6.1) |
-| $r_{\text{BAO}}$ | Baryon Acoustic Oscillation standard ruler scale ($101.72 \pm 0.30 h^{-1}\text{ Mpc}$) | [§20.6.3](/monograph/output/web/20.6/#20.6.3) |
-| $\sigma_8$ | Linear matter fluctuation amplitude within $8 h^{-1}\text{ Mpc}$ spheres ($= 0.811$) | [§20.6.3.1](/monograph/output/web/20.6/#20.6.3.1) |
+| $z_*$ | Last Scattering Surface photon decoupling redshift ($\approx 1090$) | [§21.1.1](/monograph/output/web/21.1/#21.1.1) |
+| $\Gamma_{\mathcal{R}}$ | Microscopic photon-plasma local rewrite scattering frequency | [§21.1.2](/monograph/output/web/21.1/#21.1.2) |
+| $\mu_\gamma$ | Relativistic photon ensemble chemical potential ($\equiv 0$) | [§21.1.2](/monograph/output/web/21.1/#21.1.2) |
+| $T_{\text{rec}}$ | Hydrogen recombination temperature threshold ($\approx 0.30\text{ eV}$) | [§21.1.3](/monograph/output/web/21.1/#21.1.3) |
+| $x_e$ | Fractional free electron ionization abundance ($n_e / n_H$) | [§21.1.3](/monograph/output/web/21.1/#21.1.3) |
+| $\alpha_B$ | Case-B hydrogen recombination rate coefficient | [§21.1.3.1](/monograph/output/web/21.1/#21.1.3.1) |
+| $z_{\text{rec}}$ | Peak hydrogen recombination redshift ($= 1275.45$) | [§21.1.3.1](/monograph/output/web/21.1/#21.1.3.1) |
+| $\Phi_c(x)$ | Discrete gravitational potential sourced by 3-cycle overdensity | [§21.1.4](/monograph/output/web/21.1/#21.1.4) |
+| $\frac{\delta T}{T}$ | Sachs-Wolfe gravitational potential temperature anisotropy ($\frac{1}{3}\Phi_c/c^2$) | [§21.1.4](/monograph/output/web/21.1/#21.1.4) |
+| $g(z)$ | Photon decoupling visibility function ($\frac{d\tau}{dz}e^{-\tau(z)}$) | [§21.1.5](/monograph/output/web/21.1/#21.1.5) |
+| $\tau(z)$ | Thomson scattering optical depth from observer to redshift $z$ | [§21.1.5](/monograph/output/web/21.1/#21.1.5) |
+| $C_\ell$ | CMB angular power spectrum multipole expansion coefficients | [§21.2.1](/monograph/output/web/21.2/#21.2.1) |
+| $\ell_*$ | Fundamental acoustic multipole spacing ($= 302.28$) | [§21.2.1](/monograph/output/web/21.2/#21.2.1) |
+| $c_s(\eta)$ | Relativistic baryon-photon plasma adiabatic sound speed | [§21.2.2](/monograph/output/web/21.2/#21.2.2) |
+| $r_s(z_*)$ | Comoving sound horizon scale at photon decoupling ($= 144.42 \pm 0.26\text{ Mpc}$) | [§21.2.3](/monograph/output/web/21.2/#21.2.3) |
+| $\Omega_\Lambda$ | Dark energy cosmological constant density parameter | [§21.2.3.1](/monograph/output/web/21.2/#21.2.3.1) |
+| $\Omega_m$ | Total non-relativistic matter cosmic density parameter | [§21.2.3.1](/monograph/output/web/21.2/#21.2.3.1) |
+| $\theta_*$ | Angular scale subtended by sound horizon at decoupling ($\approx 0.5955^\circ$) | [§21.2.4](/monograph/output/web/21.2/#21.2.4) |
+| $k_D$ | Silk photon diffusion damping wavenumber ($\approx 0.1007\text{ Mpc}^{-1}$) | [§21.2.5](/monograph/output/web/21.2/#21.2.5) |
+| $T(k)$ | Linear matter density transfer function | [§21.3.1](/monograph/output/web/21.3/#21.3.1) |
+| $M_J$ | Baryonic Jeans gravitational collapse mass threshold | [§21.3.4](/monograph/output/web/21.3/#21.3.4) |
+| $\mathcal{D}_{ij}(\mathbf{q})$ | Discrete Zel'dovich tidal deformation tensor ($\partial^2\Phi_0/\partial q_i\partial q_j$) | [§21.4.1](/monograph/output/web/21.4/#21.4.1) |
+| $\lambda_1 > \lambda_2 > \lambda_3$ | Ordered tidal deformation tensor principal eigenvalues | [§21.4.4](/monograph/output/web/21.4/#21.4.4) |
+| $\mathcal{Q}_{\mathcal{D}}$ | Buchert cosmic void-wall kinematic backreaction invariant | [§21.5.1](/monograph/output/web/21.5/#21.5.1) |
+| $P(k, z)$ | Evolved linear matter power spectrum at redshift $z$ | [§21.6.1](/monograph/output/web/21.6/#21.6.1) |
+| $r_{\text{BAO}}$ | Baryon Acoustic Oscillation standard ruler scale ($101.72 \pm 0.30 h^{-1}\text{ Mpc}$) | [§21.6.3](/monograph/output/web/21.6/#21.6.3) |
+| $\sigma_8$ | Linear matter fluctuation amplitude within $8 h^{-1}\text{ Mpc}$ spheres ($= 0.811$) | [§21.6.3.1](/monograph/output/web/21.6/#21.6.3.1) |
 
 ---
 
 ---
 
-# Chapter 21: Dark Sector (Relics)
+# Chapter 22: Dark Sector (Relics)
 
 We face the foundational cosmological challenge of accounting for the non-luminous mass and accelerated expansion of the universe from a discrete relational network. Standard cosmology treats dark matter as hypothetical weakly interacting particles and dark energy as an inexplicable fine-tuned vacuum density, introducing arbitrary parameters that lack unification. We strip away ad-hoc scalar potentials and hidden gauge sectors, confronting a discrete graph substrate where both dark components must emerge as mandatory thermodynamic and topological consequences of causal spacetime.
 
@@ -10865,7 +10907,7 @@ We resolve the dark sector mysteries by demonstrating that dark matter and dark 
 
 ---
 
-## 21.1 Dark Matter and Topological Braid Relics {#21.1}
+## 22.1 Dark Matter and Topological Braid Relics {#22.1}
 
 How does a pre-geometric network of causal relations account for the vast, non-luminous mass density governing galactic rotation curves and cosmic structure formation? Standard cosmology interprets dark matter as an unidentified weakly interacting massive particle or an ad-hoc modification of Newtonian dynamics. Resolving the physical origin of dark matter requires identifying stable, non-decaying graph defect topologies that possess gravitational mass while remaining strictly decoupled from Standard Model gauge fields.
 
@@ -10875,7 +10917,7 @@ Quantum Braid Dynamics resolves the dark matter puzzle by identifying dark matte
 
 ---
 
-### 21.1.1 Theorem: Relic Abundance Scaling {#21.1.1}
+### 22.1.1 Theorem: Relic Abundance Scaling {#22.1.1}
 
 :::info[**Cosmological Relic Density Ratio via Topological 4-Strand Braid Invariance**]
 :::
@@ -10886,14 +10928,14 @@ $$
 \frac{\Omega_{DM}}{\Omega_B} = \frac{n_{B_4} m_{B_4}}{n_B m_p} \approx 5.36
 $$
 
-where $n_{B_4}/n_B = 1.000$ represents primordial freeze-out number density parity on 3-regular graph substrates, $m_p \approx 0.9383\text{ GeV}$ is the baryonic proton mass, and $m_{B_4} = 16\kappa_H \approx 5.026\text{ GeV}$ is the ground-state mass of the 4-strand defect governed by the crystallization scale quantum $\kappa_H \approx 314.159\text{ MeV}$ (**4-Strand Topological Mass Functional** <Ref id="21.1.4" label="§21.1.4" />).
+where $n_{B_4}/n_B = 1.000$ represents primordial freeze-out number density parity on 3-regular graph substrates, $m_p \approx 0.9383\text{ GeV}$ is the baryonic proton mass, and $m_{B_4} = 16\kappa_H \approx 5.026\text{ GeV}$ is the ground-state mass of the 4-strand defect governed by the crystallization scale quantum $\kappa_H \approx 314.159\text{ MeV}$ (**4-Strand Topological Mass Functional** <Ref id="22.1.4" label="§22.1.4" />).
 
-### 21.1.1.1 Commentary: Argument Outline {#21.1.1.1}
+### 22.1.1.1 Commentary: Argument Outline {#22.1.1.1}
 
 :::tip[**Structure of the Relic Abundance Scaling Argument via Homological Protection, Gauge Sterility, Mass Scaling, and Equipartition**]
 :::
 
-The proof proceeds by construction, establishing the **Relic Abundance Scaling** <Ref id="21.1.1" label="§21.1.1" /> through the systematic integration of topological non-reduction, gauge generator orthogonality, mass complexity evaluation, and graph equipartition:
+The proof proceeds by construction, establishing the **Relic Abundance Scaling** <Ref id="22.1.1" label="§22.1.1" /> through the systematic integration of topological non-reduction, gauge generator orthogonality, mass complexity evaluation, and graph equipartition:
 
 ```text
 • 21.1.1 Theorem Relic Abundance Scaling  [by construction]
@@ -10920,25 +10962,26 @@ The proof proceeds by construction, establishing the **Relic Abundance Scaling**
 │   └── 21.1.6.3 Commentary: Equal Number Density Preservation
 │
 └── 21.1.7 Proof: Relic Abundance Scaling
+
 ```
 
 ---
 
-### 21.1.2 Lemma: Braid Strand Non-Reduction Obstruction {#21.1.2}
+### 22.1.2 Lemma: Braid Strand Non-Reduction Obstruction {#22.1.2}
 
 :::info[**Topological Non-Decay of 4-Strand Braids via Local Graph Rewriting Obstructions**]
 :::
 
 Let $\beta \in B_4$ be an irreducible 4-strand braid configuration containing non-trivial crossing words in the generator $\sigma_3$. Under the set of local unitary graph rewrites $\mathcal{R} \in \mathcal{U}$, there exists no sequence of local operations that reduces $\beta$ to a 3-strand braid $\beta' \in B_3$ through strand dissolution, nor any physical fragmentation channel $\beta_4 \to \beta_3 + \beta_1$ to asymptotic states.
 
-### 21.1.2.1 Proof: Braid Strand Non-Reduction Obstruction {#21.1.2.1}
+### 22.1.2.1 Proof: Braid Strand Non-Reduction Obstruction {#22.1.2.1}
 
 :::tip[**Homological Obstruction to Strand Number Reduction via Boundary Invariants**]
 :::
 
 **I. Strand Index and Boundary Homology**
 
-The Artin braid group on $n$ strands, $B_n$, is presented by generators $\{\sigma_1, \dots, \sigma_{n-1}\}$ satisfying the standard braid relations as established in the **Lie Algebra Generator** <Ref id="8.1.1" label="§8.1.1" /> and under the conditions of the **Relic Abundance Scaling** <Ref id="21.1.1" label="§21.1.1" />. For a 4-strand defect embedded in a spatial graph region $K \subset G$, the topological boundary is homeomorphic to four disjoint oriented 1-cycles $\partial(G \setminus K) \cong \sqcup_{i=1}^4 S_i^1$. The first homology group with integer coefficients is:
+The Artin braid group on $n$ strands, $B_n$, is presented by generators $\{\sigma_1, \dots, \sigma_{n-1}\}$ satisfying the standard braid relations as established in the **Lie Algebra Generator** <Ref id="8.1.1" label="§8.1.1" /> and under the conditions of the **Relic Abundance Scaling** <Ref id="22.1.1" label="§22.1.1" />. For a 4-strand defect embedded in a spatial graph region $K \subset G$, the topological boundary is homeomorphic to four disjoint oriented 1-cycles $\partial(G \setminus K) \cong \sqcup_{i=1}^4 S_i^1$. The first homology group with integer coefficients is:
 
 $$
 H_1(G \setminus K, \mathbb{Z}) \cong \mathbb{Z}^4
@@ -10948,7 +10991,7 @@ The non-triviality of the fourth strand corresponds to the generator $\sigma_3 \
 
 **II. Compact Support and Strand Dissolution Obstruction**
 
-Let $\mathcal{R}$ be an edge-preserving local unitary rewrite operator acting on the causal graph $G = (V, E)$ as defined in **Local Invariance** <Ref id="3.1.2" label="§3.1.2" />. Every rewrite $\mathcal{R}$ has compact spatial support restricted to a localized ball of topological radius $r \le 2$:
+Let $\mathcal{R}$ be an edge-preserving local unitary rewrite operator acting on the causal graph $G = (V, E)$ with the local support restriction of the model. The graph update rule supplies the underlying rewrite sites (**Universal Constructor** <Ref id="4.5.1" label="§4.5.1" />). Every rewrite $\mathcal{R}$ has compact spatial support restricted to a localized ball of topological radius $r \le 2$:
 
 $$
 \text{supp}(\mathcal{R}) \subset B(v, 2\ell_0) \subset K
@@ -10973,13 +11016,13 @@ Such a rank change cannot be achieved by any sequence of interior rewrites $\mat
 Unlike the Grand Unified $5 \to 3 + 2$ fragmentation tunneling (**Fragmentation Tunneling** <Ref id="9.4.4" label="§9.4.4" />), which branches into two stable multi-strand configurations ($\beta_3$ and $\beta_2$), the prospective fragmentation channel $\beta_4 \to \beta_3 + \beta_1$ is strictly obstructed:
 
 1. **Exclusion of Single-Strand Asymptotic States:** An isolated single ribbon $\beta_1$ possesses zero mutual braid braiding, suffers from severe torsional instability, and is rapidly annihilated by the catalytic deletion flux $J_{out}$ (**Exclusion of Single-Ribbon (n=1)** <Ref id="6.2.4" label="§6.2.4" />). Because $\beta_1$ cannot exist as a stable asymptotic state in the physical Hilbert space $\mathcal{H}$, the decay $\beta_4 \to \beta_3 + \beta_1$ possesses zero kinematically admissible final-state phase space.
-2. **Absence of Cross-Sector Gauge Mediators:** In the $5 \to 3 + 2$ sector, the transition is mediated by the 12 off-diagonal leptoquark generators $\hat{\lambda}_{LQ} \in \mathfrak{su}(5)$ (**Leptoquark Generators** <Ref id="9.4.2" label="§9.4.2" />). For 4-strand relics, the defect state $|\psi_4\rangle$ is gauge sterile, exhibiting strictly vanishing matrix elements across all Standard Model gauge generators $\langle \psi_4 | \hat{T}^a | \psi_4 \rangle = 0$ (**Gauge Generator Trace Vanishing** <Ref id="21.1.3" label="§21.1.3" />).
+2. **Absence of Cross-Sector Gauge Mediators:** In the $5 \to 3 + 2$ sector, the transition is mediated by the 12 off-diagonal leptoquark generators $\hat{\lambda}_{LQ} \in \mathfrak{su}(5)$ (**Leptoquark Generators** <Ref id="9.4.2" label="§9.4.2" />). For 4-strand relics, the defect state $|\psi_4\rangle$ is gauge sterile, exhibiting strictly vanishing matrix elements across all Standard Model gauge generators $\langle \psi_4 | \hat{T}^a | \psi_4 \rangle = 0$ (**Gauge Generator Trace Vanishing** <Ref id="22.1.3" label="§22.1.3" />).
 
 Consequently, 4-strand braid defects are topologically non-decaying and eternally stable under all unitary graph evolutions.
 
 Q.E.D.
 
-### 21.1.2.2 Commentary: Quadripartite Braid Stability {#21.1.2.2}
+### 22.1.2.2 Commentary: Quadripartite Braid Stability {#22.1.2.2}
 
 :::info[**Topological Conservation Laws Ensuring Absolute Relic Stability**]
 :::
@@ -10992,7 +11035,7 @@ Combined with the total absence of off-diagonal Standard Model gauge couplings t
 
 ---
 
-### 21.1.3 Lemma: Gauge Generator Trace Vanishing {#21.1.3}
+### 22.1.3 Lemma: Gauge Generator Trace Vanishing {#22.1.3}
 
 :::info[**Orthogonality of Standard Model Gauge Generators via 4-Strand Defect Spaces**]
 :::
@@ -11003,14 +11046,14 @@ $$
 \langle \psi_4 | \hat{T}^a | \psi_4 \rangle = 0, \quad \forall |\psi_4\rangle \in \mathcal{H}_4
 $$
 
-### 21.1.3.1 Proof: Gauge Generator Trace Vanishing {#21.1.3.1}
+### 22.1.3.1 Proof: Gauge Generator Trace Vanishing {#22.1.3.1}
 
 :::tip[**Representation-Theoretic Decomposition of Braid Hilbert Spaces via Lie Algebra Projections**]
 :::
 
 **I. Standard Model Representation on 3-Ribbon Spaces**
 
-From **Gauge Invariant Subspaces** <Ref id="9.2.1" label="§9.2.1" /> and **Color Permutation Representation** <Ref id="9.1.2" label="§9.1.2" />, the Standard Model gauge group $G_{SM} = SU(3)_C \times SU(2)_L \times U(1)_Y$ is represented as ribbon twist and permutation automorphisms acting on 3-strand ribbon boundaries $\mathcal{H}_3$. The Lie algebra generators $\hat{T}^a \in \mathfrak{g}_{SM}$ correspond to infinitesimal shift operators defined on the 3-element symmetric group algebra $\mathbb{C}[S_3]$.
+In the three-strand basis (**Tripartite Basis** <Ref id="8.3.1" label="§8.3.1" />), the Standard Model gauge group $G_{SM} = SU(3)_C \times SU(2)_L \times U(1)_Y$ is represented as ribbon twist and permutation automorphisms acting on three-strand ribbon boundaries (**Color Symmetry Emergence** <Ref id="8.3.2" label="§8.3.2" />) $\mathcal{H}_3$. The Lie algebra generators $\hat{T}^a \in \mathfrak{g}_{SM}$ correspond to infinitesimal shift operators defined on the 3-element symmetric group algebra $\mathbb{C}[S_3]$.
 
 **II. Orthogonal Complement of 4-Strand States**
 
@@ -11034,7 +11077,7 @@ $$
 \hat{T}^a |\psi_4\rangle = \hat{P}_3 \hat{T}^a \hat{P}_3 |\psi_4\rangle = \hat{P}_3 \hat{T}^a (0) = 0
 $$
 
-Under the **Gauge Invariance Criterion** <Ref id="9.2.4" label="§9.2.4" />, the expectation value is:
+For the constrained representation (**Constraint Compatibility** <Ref id="9.2.9" label="§9.2.9" />), the expectation value is:
 
 $$
 \langle \psi_4 | \hat{T}^a | \psi_4 \rangle = \langle \psi_4 | 0 \rangle = 0
@@ -11044,7 +11087,7 @@ Consequently, 4-strand braid defects carry exactly zero electric charge ($Q=0$),
 
 Q.E.D.
 
-### 21.1.3.2 Commentary: Collisionless Gauge Neutrality {#21.1.3.2}
+### 22.1.3.2 Commentary: Collisionless Gauge Neutrality {#22.1.3.2}
 
 :::info[**Total Sterility of 4-Strand Defects Against Standard Model Gauge Interactions**]
 :::
@@ -11057,7 +11100,7 @@ This gauge sterility eliminates the need for dark photon mediators or complex ki
 
 ---
 
-### 21.1.4 Lemma: 4-Strand Topological Mass Functional {#21.1.4}
+### 22.1.4 Lemma: 4-Strand Topological Mass Functional {#22.1.4}
 
 :::info[**Rest Mass Computation of 4-Strand Braid Defects via Crossing Complexity**]
 :::
@@ -11070,7 +11113,7 @@ $$
 
 where $\kappa_H \approx 314.159\text{ MeV}$ is the crystallization scale mass quantum ($\approx m_p / 3$) and $m_p \approx 0.9383\text{ GeV}$ is the baryonic proton mass.
 
-### 21.1.4.1 Proof: 4-Strand Topological Mass Functional {#21.1.4.1}
+### 22.1.4.1 Proof: 4-Strand Topological Mass Functional {#22.1.4.1}
 
 :::tip[**Evaluation of Informational Inertia on Irreducible Quadripartite Braids via Crossing Counting**]
 :::
@@ -11117,7 +11160,7 @@ $$
 
 Q.E.D.
 
-### 21.1.4.2 Commentary: Relic Mass Scaling {#21.1.4.2}
+### 22.1.4.2 Commentary: Relic Mass Scaling {#22.1.4.2}
 
 :::info[**Determination of Dark Matter Mass via Pre-Geometric Crossing Combinatorics**]
 :::
@@ -11130,7 +11173,7 @@ This discrete mass spectrum emerges directly from the counting of 3-cycle resour
 
 ---
 
-### 21.1.5 Lemma: Kibble-Zurek Defect Density Scaling {#21.1.5}
+### 22.1.5 Lemma: Kibble-Zurek Defect Density Scaling {#22.1.5}
 
 :::info[**Volumetric Number Density of Nucleated Defects via Kibble-Zurek Scaling**]
 :::
@@ -11143,14 +11186,14 @@ $$
 
 where $\xi(t_{\text{cryst}})$ is the correlation length of the causal network and $\zeta \approx 1$ is the geometric packing constant.
 
-### 21.1.5.1 Proof: Kibble-Zurek Defect Density Scaling {#21.1.5.1}
+### 22.1.5.1 Proof: Kibble-Zurek Defect Density Scaling {#22.1.5.1}
 
 :::tip[**Statistical Domain Coherence and Defect Trapping via Graph Substrate Dynamics**]
 :::
 
 **I. Critical Quench Dynamics**
 
-From **Dimensional Crystallization Phase Transition** <Ref id="18.3.1" label="§18.3.1" />, the graph substrate undergoes a second-order dimensional transition at critical temperature $T_{\text{cryst}}$. As the graph cools through the critical point at quench rate $\tau_Q = \left| \frac{\dot{T}}{T} \right|^{-1}$, the relaxation time of the causal network diverges as $\tau_{\text{rel}}(\epsilon) = \tau_0 |\epsilon|^{-\nu z}$, where $\epsilon = (T - T_{\text{cryst}})/T_{\text{cryst}}$ is the reduced temperature, $\nu = 1/2$ is the correlation length exponent, and $z = 2$ is the dynamic critical exponent.
+The dimensional emergence model (**Dimensional Emergence** <Ref id="19.3.7" label="§19.3.7" />) is taken here to have a second-order transition at critical temperature $T_{\text{cryst}}$. As the graph cools through the critical point at quench rate $\tau_Q = \left| \frac{\dot{T}}{T} \right|^{-1}$, the relaxation time of the causal network diverges as $\tau_{\text{rel}}(\epsilon) = \tau_0 |\epsilon|^{-\nu z}$, where $\epsilon = (T - T_{\text{cryst}})/T_{\text{cryst}}$ is the reduced temperature, $\nu = 1/2$ is the correlation length exponent, and $z = 2$ is the dynamic critical exponent.
 
 **II. Freeze-Out Correlation Length**
 
@@ -11164,7 +11207,7 @@ where $\ell_0$ is the Planck scale graph discretization length.
 
 **III. Defect Nucleation Density**
 
-At the freeze-out scale, the causal network breaks into independent phase domains of average volume $V_{\text{domain}} = \xi^3(t_{\text{cryst}})$. At domain junctions where four independently oriented causal paths meet, topological mismatch traps a 4-strand defect with geometric probability $\zeta \approx 1$. Under the **Steric Friction Limit** <Ref id="18.2.2" label="§18.2.2" /> and **Scale-Invariant Fluctuations** <Ref id="18.4.1" label="§18.4.1" /> measure, the volumetric number density is:
+At the freeze-out scale, the causal network breaks into independent phase domains of average volume $V_{\text{domain}} = \xi^3(t_{\text{cryst}})$. At domain junctions where four independently oriented causal paths meet, topological mismatch traps a 4-strand defect with geometric probability $\zeta \approx 1$. Steric damping enters the freeze-out model (**Steric Damping Slow-Roll Bounds** <Ref id="19.4.4" label="§19.4.4" />). With the primordial spectrum (**Spectral Index Red Tilt** <Ref id="19.4.1" label="§19.4.1" />), the volumetric number density is:
 
 $$
 n_{B_4}(t_{\text{cryst}}) = \frac{N_{\text{defects}}}{V} = \frac{\zeta (V / \xi^3)}{V} = \zeta \xi^{-3}(t_{\text{cryst}})
@@ -11172,7 +11215,7 @@ $$
 
 Q.E.D.
 
-### 21.1.5.2 Commentary: Crystallization Defect Abundance {#21.1.5.2}
+### 22.1.5.2 Commentary: Crystallization Defect Abundance {#22.1.5.2}
 
 :::info[**Non-Thermal Freeze-Out via Spacetime Phase Transitions**]
 :::
@@ -11185,7 +11228,7 @@ This geometric freeze-out bypasses thermal equilibrium constraints entirely. Bec
 
 ---
 
-### 21.1.6 Lemma: Primordial Defect Equipartition Parity {#21.1.6}
+### 22.1.6 Lemma: Primordial Defect Equipartition Parity {#22.1.6}
 
 :::info[**Primordial Number Density Parity from Trivalent Graph Duality**]
 :::
@@ -11196,14 +11239,14 @@ $$
 \frac{n_{B_4}}{n_B} = 1.000 \pm 0.005
 $$
 
-### 21.1.6.1 Proof: Primordial Defect Equipartition Parity {#21.1.6.1}
+### 22.1.6.1 Proof: Primordial Defect Equipartition Parity {#22.1.6.1}
 
 :::tip[**Combinatorial Microstate Counting on Trivalent Graph Vertices via Edge Permutations**]
 :::
 
 **I. Trivalent Graph Branching Microstates**
 
-Let the pre-geometric substrate be a 3-regular directed graph $G = (V, E)$ as formalized in **Pre-Geometric Vacuum** <Ref id="18.1.1" label="§18.1.1" />. At each vertex $v \in V$, the local vertex degree is 3 (one incoming, two outgoing edges). Consider a minimal cluster of two adjacent vertices $u, v \in V$ connected by an edge $e = (u, v)$. The total number of external incoming and outgoing links for this 2-vertex cluster is:
+Let the pre-geometric substrate be a 3-regular directed graph $G = (V, E)$ as formalized in **Pre-Geometric Vacuum** <Ref id="19.1.1" label="§19.1.1" />. At each vertex $v \in V$, the local vertex degree is 3 (one incoming, two outgoing edges). Consider a minimal cluster of two adjacent vertices $u, v \in V$ connected by an edge $e = (u, v)$. The total number of external incoming and outgoing links for this 2-vertex cluster is:
 
 $$
 k_{\text{ext}} = (3 - 1) + (3 - 1) = 4 \text{ external causal strands}
@@ -11211,7 +11254,7 @@ $$
 
 **II. Combinatorial Partitioning into Braids**
 
-At the dimensional crystallization critical point ($T = T_{\text{cryst}}$), rapid quench kinetics ($\tau_Q \ll \tau_{\text{rel}}$) outpace thermal equilibration, freezing defect densities into the topological domain structure. The 4 external strands of each 2-vertex cluster admit $2^4 = 16$ possible boundary routing configurations under the bipartite rewrite operator $\mathcal{U}$ derived in the **Bipartite Parity Duality** <Ref id="18.1.5" label="§18.1.5" /> framework.
+At the dimensional crystallization critical point ($T = T_{\text{cryst}}$), rapid quench kinetics ($\tau_Q \ll \tau_{\text{rel}}$) outpace thermal equilibration, freezing defect densities into the topological domain structure. The 4 external strands of each 2-vertex cluster admit $2^4 = 16$ possible boundary routing configurations under the bipartite rewrite operator $\mathcal{U}$ in the parity projection (**Topological Parity Projection** <Ref id="19.1.5" label="§19.1.5" />).
 
 First, for the 3-strand baryonic precursor ($B_3$), routing 3 active strands into a braided trivalent ribbon leaves 1 spectator link. The combinatorial multiplicity of choosing 3 strands from 4 is:
 
@@ -11233,7 +11276,7 @@ $$
 P(B_4) = \frac{\Omega(B_4)}{\Omega_{\text{total}}} = \frac{\Omega(B_3)}{\Omega_{\text{total}}} = P(B_3)
 $$
 
-This non-equilibrium topological equipartition is fundamentally distinct from the static vacuum equilibrium analyzed in **Exclusion of Higher Order Configurations (n > 3)** <Ref id="6.2.6" label="§6.2.6" />, where higher-order braids suffer a late-time Boltzmann suppression $e^{-\Delta C / \beta_c} \approx 0.236$. During the rapid crystallization quench, topological defect trapping is geometric rather than thermal. Following crystallization, both 3-strand baryons and 4-strand defects are topologically protected against annihilation by **Steric Density Relaxation Kinetics** <Ref id="19.1.2" label="§19.1.2" />. Their freeze-out number densities are preserved identically:
+This non-equilibrium topological equipartition is fundamentally distinct from the static vacuum equilibrium analyzed in **Exclusion of Higher Order Configurations (n > 3)** <Ref id="6.2.6" label="§6.2.6" />, where higher-order braids suffer a late-time Boltzmann suppression $e^{-\Delta C / \beta_c} \approx 0.236$. During the rapid crystallization quench, topological defect trapping is geometric rather than thermal. Following crystallization, both 3-strand baryons and 4-strand defects are topologically protected against annihilation by **Steric Density Relaxation Kinetics** <Ref id="20.1.2" label="§20.1.2" />. Their freeze-out number densities are preserved identically:
 
 $$
 \frac{n_{B_4}(t_0)}{n_B(t_0)} = \frac{P(B_4)}{P(B_3)} = \frac{4}{4} = 1.000
@@ -11241,19 +11284,19 @@ $$
 
 Q.E.D.
 
-### 21.1.6.2 Calculation: Relic Abundance Scaling {#21.1.6.2}
+### 22.1.6.2 Calculation: Relic Abundance Scaling {#22.1.6.2}
 
 :::note[**Numerical Integration of Relic Abundance Scaling via Monte Carlo Lattice Sweeps**]
 :::
 
-The numerical protocol executes Monte Carlo defect crystallization on directed 3-regular Bethe tree fragments to determine the freeze-out ratio $N_4/N_3$ and evaluate the cosmological mass density ratio.
+The numerical protocol executes Monte Carlo defect crystallization on directed 3-regular Bethe tree fragments to determine the freeze-out ratio $N_4/N_3$ and evaluate the cosmological mass density ratio for **Primordial Defect Equipartition Parity** <Ref id="22.1.6.1" label="§22.1.6.1" /> is based on the following protocols:
 
-1.  **Initialization**: The script constructs directed Bethe tree fragments of varying crystallization depths $d \in [3, 7]$ ($N = 22$ to $382$ vertices) and defines the topological mass parameters $m_p = 0.938272\text{ GeV}$ and $m_{B_4} = 5.0265\text{ GeV}$ anchored to **Topological Mass Functional** <Ref id="7.4.2" label="§7.4.2" />.
-2.  **Execution**: Monte Carlo stochastic rewrite sweeps identify independent 3-strand baryonic precursors and 4-strand defect clusters across 100 trials per depth, computing the mean count ratio $N_4/N_3$ based on the **Primordial Defect Equipartition Parity** <Ref id="21.1.6" label="§21.1.6" /> derivation.
-3.  **Verification**: The integrated mass ratio $\frac{\Omega_{DM}}{\Omega_B} = \frac{N_4 m_{B_4}}{N_3 m_p}$ is evaluated and compared against the Planck 2020 cosmological benchmark $\Omega_c h^2 / \Omega_b h^2 = 5.3571$.
+1.  **Initialization:** The script constructs directed Bethe tree fragments of varying crystallization depths $d \in [3, 7]$ ($N = 22$ to $382$ vertices) and defines the topological mass parameters $m_p = 0.938272\text{ GeV}$ and $m_{B_4} = 5.0265\text{ GeV}$ anchored to **Topological Mass Functional** <Ref id="7.4.2" label="§7.4.2" />.
+2.  **Execution:** Monte Carlo stochastic rewrite sweeps identify independent 3-strand baryonic precursors and 4-strand defect clusters across 100 trials per depth, computing the mean count ratio $N_4/N_3$ based on the **Primordial Defect Equipartition Parity** <Ref id="22.1.6" label="§22.1.6" /> derivation.
+3.  **Verification:** The integrated mass ratio $\frac{\Omega_{DM}}{\Omega_B} = \frac{N_4 m_{B_4}}{N_3 m_p}$ is evaluated and compared against the Planck 2020 cosmological benchmark $\Omega_c h^2 / \Omega_b h^2 = 5.3571$.
 
 ```python title="code/repo/python/21.1.6.2.py"
-# §21.1.6.2  -  Relic Abundance Scaling
+# §22.1.6.2  -  Relic Abundance Scaling
 # Simulates Kibble-Zurek defect formation and evaluates topological mass functional
 
 import random
@@ -11269,7 +11312,7 @@ def run_relic_abundance_scaling():
     m_p = 0.938272          # Proton mass [GeV]
     kappa_H = 0.314159265   # Crystallization scale mass constant [GeV] (~314.159 MeV)
 
-    # Ground-state crossing complexities from Topological Mass Functional (§7.4.2 & §21.1.4.1)
+    # Ground-state crossing complexities from Topological Mass Functional (§7.4.2 & §22.1.4.1)
     # B3 Baryonic ground state (proton): C_eff[p] = m_p / kappa_H = 2.98662 composite units
     # B4 Defect: beta_4 = (sigma_1 sigma_2^-1 sigma_3 sigma_2^-1)^4 with C[beta_4] = 16, w = 0
     c_eff_p = m_p / kappa_H
@@ -11342,7 +11385,7 @@ def run_relic_abundance_scaling():
 
     output_lines = [
         "-" * 78,
-        "§21.1.6.2 Relic Abundance Scaling & Topological Defect Freeze-Out",
+        "§22.1.6.2 Relic Abundance Scaling & Topological Defect Freeze-Out",
         "-" * 78,
         f"Proton Ground Mass m_p: {m_p:.6f} GeV (C_eff[p] = {c_eff_p:.4f})",
         f"B4 Defect Ground Mass m_B4: {m_B4:.4f} GeV (C[beta_4] = {c_b4:.0f})",
@@ -11365,9 +11408,11 @@ if __name__ == "__main__":
     run_relic_abundance_scaling()
 ```
 
+
+**Simulation Results:**
 ```text title="code/repo/python/outputs/21.1.6.2.txt"
 ------------------------------------------------------------------------------
-§21.1.6.2 Relic Abundance Scaling & Topological Defect Freeze-Out
+§22.1.6.2 Relic Abundance Scaling & Topological Defect Freeze-Out
 ------------------------------------------------------------------------------
 Proton Ground Mass m_p: 0.938272 GeV (C_eff[p] = 2.9866)
 B4 Defect Ground Mass m_B4: 5.0265 GeV (C[beta_4] = 16)
@@ -11386,9 +11431,11 @@ status: pass
 ------------------------------------------------------------------------------
 ```
 
+**Conclusion:**
+
 The simulation verifies that on expanding trivalent graphs, the ratio of nucleated 4-strand defects to 3-strand baryons converges to unity ($N_4/N_3 \to 1.000$) as system size increases. Combining this equipartition with the topological mass functional yields $\Omega_{DM}/\Omega_B \approx 5.340$, in close agreement with the observed cosmological value $5.357$.
 
-### 21.1.6.3 Commentary: Equal Number Density Preservation {#21.1.6.3}
+### 22.1.6.3 Commentary: Equal Number Density Preservation {#22.1.6.3}
 
 :::info[**Preservation of Primordial Equipartition through Universal Graph Duality**]
 :::
@@ -11401,7 +11448,7 @@ This parity preservation guarantees that the dark-to-baryonic ratio remains cons
 
 ---
 
-### 21.1.7 Proof: Relic Abundance Scaling {#21.1.7}
+### 22.1.7 Proof: Relic Abundance Scaling {#22.1.7}
 
 :::tip[**Direct Synthesis of Homological Stability, Sterility, Mass Functional, and Equipartition via Graph Dynamics**]
 :::
@@ -11416,7 +11463,7 @@ $$
 
 **II. Substitution of Derived Quantities**
 
-From the **Primordial Defect Equipartition Parity** <Ref id="21.1.6" label="§21.1.6" /> derivation, the number density ratio is $n_{B_4}/n_B = 1.000$. From the **4-Strand Topological Mass Functional** <Ref id="21.1.4" label="§21.1.4" /> computation, the mass ratio is $m_{B_4}/m_p \approx 5.3571$. Substituting these values gives:
+From the **Primordial Defect Equipartition Parity** <Ref id="22.1.6" label="§22.1.6" /> derivation, the number density ratio is $n_{B_4}/n_B = 1.000$. From the **4-Strand Topological Mass Functional** <Ref id="22.1.4" label="§22.1.4" /> computation, the mass ratio is $m_{B_4}/m_p \approx 5.3571$. Substituting these values gives:
 
 $$
 \frac{\Omega_{DM}}{\Omega_B} = (1.000) \times 5.3571 \approx 5.36
@@ -11424,26 +11471,26 @@ $$
 
 **III. Astrophysical Constraints**
 
-From the **Braid Strand Non-Reduction Obstruction** <Ref id="21.1.2" label="§21.1.2" /> proof, the lifetime of $B_4$ relics exceeds all cosmological bounds. From the **Gauge Generator Trace Vanishing** <Ref id="21.1.3" label="§21.1.3" /> result, the relic cross-section with electromagnetic radiation is identically zero. Furthermore, from the **Kibble-Zurek Defect Density Scaling** <Ref id="21.1.5" label="§21.1.5" /> law, the defect distribution is spatially homogeneous. Thus, the $B_4$ defect reproduces all observational requirements of cold, collisionless dark matter.
+From the **Braid Strand Non-Reduction Obstruction** <Ref id="22.1.2" label="§22.1.2" /> proof, the lifetime of $B_4$ relics exceeds all cosmological bounds. From the **Gauge Generator Trace Vanishing** <Ref id="22.1.3" label="§22.1.3" /> result, the relic cross-section with electromagnetic radiation is identically zero. Furthermore, from the **Kibble-Zurek Defect Density Scaling** <Ref id="22.1.5" label="§22.1.5" /> law, the defect distribution is spatially homogeneous. Thus, the $B_4$ defect reproduces all observational requirements of cold, collisionless dark matter.
 
 Q.E.D.
 
 ---
 
-### 21.1.Z Implications and Synthesis {#21.1.Z}
+### 22.1.Z Implications and Synthesis {#22.1.Z}
 
 :::note[**Dark Matter and Topological Braid Relics Synthesis**]
 :::
 
-A comprehensive geometric explanation for cosmological dark matter is established by the **Relic Abundance Scaling** <Ref id="21.1.1" label="§21.1.1" /> derivation. By identifying non-luminous mass as unreduced 4-strand topological braid defects nucleated during dimensional crystallization, the model explains both the absolute stability and the complete gauge sterility of dark matter without postulating hypothetical supersymmetric partners or hidden gauge sectors.
+A comprehensive geometric explanation for cosmological dark matter is established by the **Relic Abundance Scaling** <Ref id="22.1.1" label="§22.1.1" /> derivation. By identifying non-luminous mass as unreduced 4-strand topological braid defects nucleated during dimensional crystallization, the model explains both the absolute stability and the complete gauge sterility of dark matter without postulating hypothetical supersymmetric partners or hidden gauge sectors.
 
-This result rests upon the **Braid Strand Non-Reduction Obstruction** <Ref id="21.1.2" label="§21.1.2" /> and **Gauge Generator Trace Vanishing** <Ref id="21.1.3" label="§21.1.3" />. Because 4-strand braids cannot decay into 3-strand fermions under local edge-preserving graph rewrites, their topological lifetimes exceed all cosmological horizons. Furthermore, because their representation space lies outside the 3-ribbon Standard Model Lie algebra, they interact purely through metric curvature, satisfying the collisionless requirements of observational astrophysics.
+This result rests upon the **Braid Strand Non-Reduction Obstruction** <Ref id="22.1.2" label="§22.1.2" /> and **Gauge Generator Trace Vanishing** <Ref id="22.1.3" label="§22.1.3" />. Because 4-strand braids cannot decay into 3-strand fermions under local edge-preserving graph rewrites, their topological lifetimes exceed all cosmological horizons. Furthermore, because their representation space lies outside the 3-ribbon Standard Model Lie algebra, they interact purely through metric curvature, satisfying the collisionless requirements of observational astrophysics.
 
-The exact numerical density ratio $\Omega_{DM}/\Omega_B \approx 5.36$ is proven to arise from the interplay between **4-Strand Topological Mass Functional** <Ref id="7.4.2" label="§7.4.2" /> and **Primordial Defect Equipartition Parity** <Ref id="21.1.6" label="§21.1.6" />. Equal numbers of baryons and dark relics are generated during the crystallization phase transition due to trivalent node symmetry, while the factor of 5.36 reflects the increased crossing complexity of 4-strand braids. This structural derivation eliminates the dark matter coincidence problem, preparing the ground for the analysis of Master Equation vacuum pressure in **Cosmological Constant Scale** <Ref id="21.2.1" label="§21.2.1" />.
+The exact numerical density ratio $\Omega_{DM}/\Omega_B \approx 5.36$ is proven to arise from the interplay between the four-strand mass scale (**4-Strand Topological Mass Functional** <Ref id="22.1.4" label="§22.1.4" />) and defect parity (**Primordial Defect Equipartition Parity** <Ref id="22.1.6" label="§22.1.6" />). Equal numbers of baryons and dark relics are generated during the crystallization phase transition due to trivalent node symmetry, while the factor of 5.36 reflects the increased crossing complexity of 4-strand braids. This structural derivation eliminates the dark matter coincidence problem, preparing the ground for the analysis of Master Equation vacuum pressure in **Cosmological Constant Scale** <Ref id="22.2.1" label="§22.2.1" />.
 
 ---
 
-## 21.2 Dark Energy and Master Equation Vacuum Pressure {#21.2}
+## 22.2 Dark Energy and Master Equation Vacuum Pressure {#22.2}
 
 Why does the macroscopic universe undergo accelerated spatial expansion driven by a tiny, positive cosmological constant rather than collapsing under Planck-scale quantum vacuum fluctuations? Standard quantum field theory predicts that zero-point vacuum fluctuations should generate an energy density of order $\rho_{vac} \sim M_{Pl}^4$, exceeding astrophysical observations by 122 orders of magnitude. Resolving this discrepancy requires deriving the cosmological constant as an active thermodynamic pressure of discrete graph updates rather than a static summation of divergent zero-point modes.
 
@@ -11453,7 +11500,7 @@ Quantum Braid Dynamics resolves the cosmological constant scale by identifying d
 
 ---
 
-### 21.2.1 Theorem: Cosmological Constant Scale {#21.2.1}
+### 22.2.1 Theorem: Cosmological Constant Scale {#22.2.1}
 
 :::info[**Macroscopic Cosmological Constant via Master Equation Homeostatic Creation Pressure**]
 :::
@@ -11464,14 +11511,14 @@ $$
 \rho_{vac} = \frac{3 M_{Pl}^2}{8\pi L_{IR}^2} \sim 10^{-122} \rho_{Pl}
 $$
 
-where $L_{IR} \sim H_0^{-1}$ is the cosmological horizon scale and $\rho_{Pl} = M_{Pl}^4$ is the Planck energy density (**Steric Friction Limit** <Ref id="18.2.2" label="§18.2.2" />).
+where $L_{IR} \sim H_0^{-1}$ is the cosmological horizon scale for the horizon bound (**Horizon Entropy Bound** <Ref id="16.2.2" label="§16.2.2" />) and $\rho_{Pl} = M_{Pl}^4$ is the Planck energy density.
 
-### 21.2.1.1 Commentary: Argument Outline {#21.2.1.1}
+### 22.2.1.1 Commentary: Argument Outline {#22.2.1.1}
 
 :::tip[**Structure of the Cosmological Constant Scale Argument via Creation Current, Stress-Energy Tensor, Fixed-Point Invariance, and Holographic Suppression**]
 :::
 
-The proof proceeds by construction, establishing the **Cosmological Constant Scale** <Ref id="21.2.1" label="§21.2.1" /> through the systematic integration of creation currents, negative pressure tensors, fixed-point invariance, and holographic horizon bounds:
+The proof proceeds by construction, establishing the **Cosmological Constant Scale** <Ref id="22.2.1" label="§22.2.1" /> through the systematic integration of creation currents, negative pressure tensors, fixed-point invariance, and holographic horizon bounds:
 
 ```text
 • 21.2.1 Theorem Cosmological Constant Scale  [by construction]
@@ -11498,11 +11545,12 @@ The proof proceeds by construction, establishing the **Cosmological Constant Sca
 │   └── 21.2.6.2 Commentary: Resolution of the Vacuum Discrepancy
 │
 └── 21.2.7 Proof: Cosmological Constant Scale
+
 ```
 
 ---
 
-### 21.2.2 Lemma: Equilibrium Cycle Creation Current Density {#21.2.2}
+### 22.2.2 Lemma: Equilibrium Cycle Creation Current Density {#22.2.2}
 
 :::info[**Equilibrium Cycle Creation Current Density via Master Equation Fixed-Point Fluxes**]
 :::
@@ -11515,14 +11563,14 @@ $$
 
 where $\Lambda_{\text{seed}} = 2^{-6} = 0.015625$ and $\mu = 1/\sqrt{2\pi} \approx 0.398942$ is the steric friction coefficient.
 
-### 21.2.2.1 Proof: Equilibrium Cycle Creation Current Density {#21.2.2.1}
+### 22.2.2.1 Proof: Equilibrium Cycle Creation Current Density {#22.2.2.1}
 
 :::tip[**Evaluation of Microscopic Graph Rewrite Current via Fixed-Point Flux Balance**]
 :::
 
 **I. Master Equation Flux Decomposition**
 
-From **Steric Friction Limit** <Ref id="18.2.2" label="§18.2.2" />, the intensive time evolution of the 3-cycle density $\rho_3(t)$ is governed by the rate equation:
+Under the macroscopic evolution law (**Macroscopic Evolution** <Ref id="5.2.2" label="§5.2.2" />), the intensive time evolution of the 3-cycle density $\rho_3(t)$ is governed by the rate equation:
 
 $$
 \frac{\mathrm{d}\rho_3}{\mathrm{d}t} = J_+(\rho_3) - J_-(\rho_3)
@@ -11554,7 +11602,7 @@ $$
 
 **III. Numerical Assembly of Equilibrium Fluxes**
 
-Multiplying the quadratic generation term by the steric suppression factor as defined in the **Primordial Loop Nucleation** <Ref id="18.1.2" label="§18.1.2" /> formulation gives the active creation current:
+Multiplying the quadratic generation term by the steric suppression factor as defined in the **Primordial Loop Nucleation** <Ref id="19.1.2" label="§19.1.2" /> formulation gives the active creation current:
 
 $$
 J_+(\rho^*) = 0.027987 \times 0.915110 = 0.025611\text{ cycles/tick/node}
@@ -11570,7 +11618,7 @@ The creation and deletion fluxes balance at $\rho^* = 0.037061$, sustaining an o
 
 Q.E.D.
 
-### 21.2.2.2 Commentary: Dynamic Vacuum Homeostasis {#21.2.2.2}
+### 22.2.2.2 Commentary: Dynamic Vacuum Homeostasis {#22.2.2.2}
 
 :::info[**Vacuum as an Active Thermodynamic Equilibrium State**]
 :::
@@ -11583,7 +11631,7 @@ Because the microscopic rewrite rate is self-limiting through steric friction, t
 
 ---
 
-### 21.2.3 Lemma: Isotropic Unpinned Cycle Stress-Energy Tensor {#21.2.3}
+### 22.2.3 Lemma: Isotropic Unpinned Cycle Stress-Energy Tensor {#22.2.3}
 
 :::info[**Isotropic Stress-Energy Tensor from Unpinned Spatial Graph Insertions**]
 :::
@@ -11594,7 +11642,7 @@ $$
 T^\mu_\nu = \text{diag}(-\rho_{vac}, P_{vac}, P_{vac}, P_{vac}), \quad \text{with } P_{vac} = -\rho_{vac} c^2
 $$
 
-### 21.2.3.1 Proof: Isotropic Unpinned Cycle Stress-Energy Tensor {#21.2.3.1}
+### 22.2.3.1 Proof: Isotropic Unpinned Cycle Stress-Energy Tensor {#22.2.3.1}
 
 :::tip[**Hamiltonian Variation with Respect to Spatial Volume Generation via Metric Coupling**]
 :::
@@ -11623,7 +11671,7 @@ $$
 
 **III. Mixed Tensor Components**
 
-Evaluating on the Robertson-Walker metric $g_{\mu\nu} = \text{diag}(-1, a(t)^2, a(t)^2, a(t)^2)$ under the **Discrete Field Equations** <Ref id="13.1.2" label="§13.1.2" /> framework, the mixed tensor evaluates to:
+Evaluating on the Robertson-Walker metric $g_{\mu\nu} = \text{diag}(-1, a(t)^2, a(t)^2, a(t)^2)$ in the field equations (**Emergent Field Equations** <Ref id="13.2.2" label="§13.2.2" />), the mixed tensor evaluates to:
 
 $$
 T^0_0 = g^{00} T_{00} = (-1)(-\rho_{vac} g_{00}) = (-1)(+\rho_{vac}) = -\rho_{vac}
@@ -11637,7 +11685,7 @@ Thus, $T^\mu_\nu = \text{diag}(-\rho_{vac}, P_{vac}, P_{vac}, P_{vac}) = -\rho_{
 
 Q.E.D.
 
-### 21.2.3.2 Commentary: Negative Pressure Derivation {#21.2.3.2}
+### 22.2.3.2 Commentary: Negative Pressure Derivation {#22.2.3.2}
 
 :::info[**Pre-Geometric Origin of Accelerated Cosmic Expansion**]
 :::
@@ -11650,7 +11698,7 @@ This negative pressure acts as an effective tensile stress on the spatial networ
 
 ---
 
-### 21.2.4 Lemma: Attractor Density Time Derivative Vanishing {#21.2.4}
+### 22.2.4 Lemma: Attractor Density Time Derivative Vanishing {#22.2.4}
 
 :::info[**Temporal Constancy of Vacuum Density from Homeostatic Stability**]
 :::
@@ -11661,7 +11709,7 @@ $$
 \frac{\mathrm{d}\rho_{vac}}{\mathrm{d}t} = 0
 $$
 
-### 21.2.4.1 Proof: Attractor Density Time Derivative Vanishing {#21.2.4.1}
+### 22.2.4.1 Proof: Attractor Density Time Derivative Vanishing {#22.2.4.1}
 
 :::tip[**Linearized Stability and Exponential Damping of Vacuum Fluctuations via Lyapunov Spectrum**]
 :::
@@ -11704,7 +11752,7 @@ $$
 
 **III. Macroscopic Density Constancy**
 
-Because $J < 0$ as established in **Flatness Attractor Stability** <Ref id="18.5.2" label="§18.5.2" />, all perturbations decay exponentially:
+Because $J < 0$ in the linearized flux analysis (**Net Flux Jacobian Linearization** <Ref id="19.5.2" label="§19.5.2" />), all perturbations decay exponentially:
 
 $$
 \delta\rho(t) = \delta\rho(0) e^{-0.33292 t} \xrightarrow{t \to \infty} 0
@@ -11718,7 +11766,7 @@ $$
 
 Q.E.D.
 
-### 21.2.4.2 Commentary: Homeostatic Fixed-Point Stability {#21.2.4.2}
+### 22.2.4.2 Commentary: Homeostatic Fixed-Point Stability {#22.2.4.2}
 
 :::info[**Self-Correcting Spacetime Thermodynamics Preventing Vacuum Decay**]
 :::
@@ -11731,7 +11779,7 @@ This stability eliminates phantom energy divergences and cosmic big-rip scenario
 
 ---
 
-### 21.2.5 Lemma: Equation of State Parameter Invariance {#21.2.5}
+### 22.2.5 Lemma: Equation of State Parameter Invariance {#22.2.5}
 
 :::info[**Invariant Equation of State Parameter via Covariant Energy Conservation**]
 :::
@@ -11742,7 +11790,7 @@ $$
 w \equiv \frac{P_{vac}}{\rho_{vac} c^2} = -1.000
 $$
 
-### 21.2.5.1 Proof: Equation of State Parameter Invariance {#21.2.5.1}
+### 22.2.5.1 Proof: Equation of State Parameter Invariance {#22.2.5.1}
 
 :::tip[**Covariant Energy-Momentum Conservation in Robertson-Walker Spacetime via Fluid Bianchi Identities**]
 :::
@@ -11763,7 +11811,7 @@ $$
 
 **II. Substitution of Fixed-Point Invariance**
 
-From the **Attractor Density Time Derivative Vanishing** <Ref id="21.2.4" label="§21.2.4" /> theorem, the time derivative vanishes identically: $\frac{\mathrm{d}\rho_{vac}}{\mathrm{d}t} = 0$. The continuity equation reduces to:
+From the **Attractor Density Time Derivative Vanishing** <Ref id="22.2.4" label="§22.2.4" /> theorem, the time derivative vanishes identically: $\frac{\mathrm{d}\rho_{vac}}{\mathrm{d}t} = 0$. The continuity equation reduces to:
 
 $$
 3H(t) \left( \rho_{vac} + \frac{P_{vac}}{c^2} \right) = 0
@@ -11771,7 +11819,7 @@ $$
 
 **III. Algebraic Solution for the Equation of State**
 
-During cosmological expansion, the Hubble parameter is strictly positive ($H(t) = \dot{a}/a > 0$) as established in the **Cosmological Metric Emergence** <Ref id="18.2.5" label="§18.2.5" /> framework. Dividing by $3H(t)$ yields:
+During cosmological expansion, the Hubble parameter is strictly positive ($H(t) = \dot{a}/a > 0$) on the expanding Friedmann branch (**Discrete Friedmann Scaling** <Ref id="19.2.5" label="§19.2.5" />). Dividing by $3H(t)$ yields:
 
 $$
 \rho_{vac} + \frac{P_{vac}}{c^2} = 0 \implies P_{vac} = -\rho_{vac} c^2 \implies w \equiv \frac{P_{vac}}{\rho_{vac} c^2} = -1.000
@@ -11781,26 +11829,26 @@ This result holds identically across all scale factors $a(t)$, establishing an i
 
 Q.E.D.
 
-### 21.2.5.2 Calculation: Vacuum Creation Pressure {#21.2.5.2}
+### 22.2.5.2 Calculation: Vacuum Creation Pressure {#22.2.5.2}
 
 :::note[**Numerical Integration of Vacuum Creation Pressure via Master Equation Homeostasis**]
 :::
 
-The numerical protocol integrates the Master Equation creation and deletion fluxes at fixed point $\rho^* = 0.037061$ and evaluates the equation of state parameter $w(a)$ across cosmological scale factors.
+The numerical protocol integrates the Master Equation creation and deletion fluxes at fixed point $\rho^* = 0.037061$ and evaluates the equation of state parameter $w(a)$ across cosmological scale factors for **Equation of State Parameter Invariance** <Ref id="22.2.5.1" label="§22.2.5.1" /> is based on the following protocols:
 
-1.  **Initialization**: The script defines Master Equation parameters $\Lambda = 0.015625$, $\mu = 1/\sqrt{2\pi} \approx 0.398942$, $\lambda_{\text{cat}} = e - 1 \approx 1.718282$, and attractor density $\rho^* = 0.037061$ anchored to **Steric Friction Limit** <Ref id="18.2.2" label="§18.2.2" />.
-2.  **Execution**: Equilibrium creation current $J_+$ and deletion current $J_-$ are computed, and the stress-energy tensor components $T^\mu_\nu$ are tracked across scale factors $a \in [0.1, 2.0]$ ($z \in [9, -0.5]$) following the **Equation of State Parameter Invariance** <Ref id="21.2.5" label="§21.2.5" /> derivation.
-3.  **Verification**: The equation of state parameter $w(a) = P_{vac}(a)/\rho_{vac}(a)$ is evaluated to verify exact invariance $w = -1.000000$ and zero cosmic dilution.
+1.  **Initialization:** The script defines Master Equation parameters $\Lambda = 0.015625$, $\mu = 1/\sqrt{2\pi} \approx 0.398942$, $\lambda_{\text{cat}} = e - 1 \approx 1.718282$, and attractor density $\rho^* = 0.037061$ at the flux balance point (**Transcendental Balance** <Ref id="5.4.1" label="§5.4.1" />).
+2.  **Execution:** Equilibrium creation current $J_+$ and deletion current $J_-$ are computed, and the stress-energy tensor components $T^\mu_\nu$ are tracked across scale factors $a \in [0.1, 2.0]$ ($z \in [9, -0.5]$) following the **Equation of State Parameter Invariance** <Ref id="22.2.5" label="§22.2.5" /> derivation.
+3.  **Verification:** The equation of state parameter $w(a) = P_{vac}(a)/\rho_{vac}(a)$ is evaluated to verify exact invariance $w = -1.000000$ and zero cosmic dilution.
 
 ```python title="code/repo/python/21.2.5.2.py"
-# §21.2.5.2  -  Vacuum Creation Pressure & Equation of State Invariance
+# §22.2.5.2  -  Vacuum Creation Pressure & Equation of State Invariance
 # Integrates Master Equation creation flux and evaluates equation of state parameter
 
 import numpy as np
 import pandas as pd
 
 def run_vacuum_pressure_eos():
-    # Master Equation parameters from Chapter 18 (§18.5.2) & Chapter 5 (§5.2)
+    # Master Equation parameters from Chapter 19 (§19.5.2) & Chapter 5 (§5.2)
     Lambda = 0.015625      # Primordial loop nucleation seed (2^-6)
     mu = 1.0 / np.sqrt(2.0 * np.pi)  # Steric friction coefficient (mu_0)
     lcat = np.e - 1.0      # Catalytic deletion parameter (lambda_0)
@@ -11811,12 +11859,12 @@ def run_vacuum_pressure_eos():
     creation_flux = (Lambda + 9.0 * (rho_star**2)) * np.exp(-6.0 * mu * rho_star)
     deletion_flux = 0.5 * rho_star * (1.0 + 6.0 * lcat * rho_star)
 
-    # 2. Linearized Jacobian Derivatives & Stability Eigenvalue (§21.2.4.1)
+    # 2. Linearized Jacobian Derivatives & Stability Eigenvalue (§22.2.4.1)
     dJ_plus = (18.0 * rho_star - 6.0 * mu * (Lambda + 9.0 * (rho_star**2))) * np.exp(-6.0 * mu * rho_star)
     dJ_minus = 0.5 + 6.0 * lcat * rho_star
     J_eigenvalue = dJ_plus - dJ_minus
 
-    # 3. Holographic Infrared Horizon Suppression (§21.2.6.1)
+    # 3. Holographic Infrared Horizon Suppression (§22.2.6.1)
     M_Pl_GeV = 1.2209e19   # Planck mass [GeV]
     H0_kms = 67.36         # Hubble constant [km/s/Mpc]
     H0_s = H0_kms * 1000.0 / 3.085677581e22
@@ -11867,7 +11915,7 @@ def run_vacuum_pressure_eos():
 
     output_lines = [
         "-" * 78,
-        "Section 21.2.5.2 Vacuum Creation Pressure & Equation of State Invariance",
+        "Section 22.2.5.2 Vacuum Creation Pressure & Equation of State Invariance",
         "-" * 78,
         f"Attractor Fixed Point rho*: {rho_star:.6f}",
         f"Creation Current J+: {creation_flux:.6f} cycles/tick/node",
@@ -11892,9 +11940,11 @@ if __name__ == "__main__":
     run_vacuum_pressure_eos()
 ```
 
+
+**Simulation Results:**
 ```text title="code/repo/python/outputs/21.2.5.2.txt"
 ------------------------------------------------------------------------------
-Section 21.2.5.2 Vacuum Creation Pressure & Equation of State Invariance
+Section 22.2.5.2 Vacuum Creation Pressure & Equation of State Invariance
 ------------------------------------------------------------------------------
 Attractor Fixed Point rho*: 0.037061
 Creation Current J+: 0.025611 cycles/tick/node
@@ -11917,9 +11967,11 @@ status: pass
 ------------------------------------------------------------------------------
 ```
 
+**Conclusion:**
+
 The calculation demonstrates that the equation of state parameter remains fixed at $w = -1.000000$ across all cosmological redshifts. While matter dilutes as $(1+z)^3$, the homeostatic creation current replenishes vacuum cycles at a constant rate, preserving constant vacuum density.
 
-### 21.2.5.3 Commentary: Non-Dilution of Vacuum Energy {#21.2.5.3}
+### 22.2.5.3 Commentary: Non-Dilution of Vacuum Energy {#22.2.5.3}
 
 :::info[**Cosmological Distinction Between Diluting Matter and Self-Replenishing Spacetime**]
 :::
@@ -11932,7 +11984,7 @@ This continuous renewal decouples the energy density from the expansion history 
 
 ---
 
-### 21.2.6 Lemma: Holographic Infrared Horizon Suppression {#21.2.6}
+### 22.2.6 Lemma: Holographic Infrared Horizon Suppression {#22.2.6}
 
 :::info[**Cosmological Constant Suppression through Holographic Horizon Bounds**]
 :::
@@ -11943,7 +11995,7 @@ $$
 \rho_{vac} = \frac{3 M_{Pl}^2}{8\pi L_{IR}^2} \approx 2.5 \times 10^{-47}\text{ GeV}^4 \sim 10^{-122} M_{Pl}^4
 $$
 
-### 21.2.6.1 Proof: Holographic Infrared Horizon Suppression {#21.2.6.1}
+### 22.2.6.1 Proof: Holographic Infrared Horizon Suppression {#22.2.6.1}
 
 :::tip[**Causal Horizon Information Bounds on Macroscopic Graph Actions via Area Scaling**]
 :::
@@ -11970,7 +12022,7 @@ $$
 \rho_{\text{crit}} = \frac{3 H_0^2}{8\pi G} = \frac{3 M_{Pl}^2}{8\pi L_{IR}^2}
 $$
 
-Because the Master Equation homeostatic loop saturates the causal boundary capacity without exceeding gravitational collapse limits as formalized in the **Scale-Invariant Fluctuations** <Ref id="18.4.1" label="§18.4.1" /> derivation, the vacuum energy density equates to:
+The estimate assumes that the master equation dynamics (**Macroscopic Evolution** <Ref id="5.2.2" label="§5.2.2" />) saturate the causal boundary capacity without exceeding the collapse limit. Under this assumption the vacuum energy density is:
 
 $$
 \rho_{vac} = \frac{3 M_{Pl}^2}{8\pi L_{IR}^2}
@@ -11992,7 +12044,7 @@ $$
 
 Q.E.D.
 
-### 21.2.6.2 Commentary: Resolution of the Vacuum Discrepancy {#21.2.6.2}
+### 22.2.6.2 Commentary: Resolution of the Vacuum Discrepancy {#22.2.6.2}
 
 :::info[**Elimination of the $10^{120}$ Discrepancy via Horizon Boundary Limits**]
 :::
@@ -12005,41 +12057,41 @@ This holographic regularization connects ultraviolet graph rewrites directly to 
 
 ---
 
-### 21.2.7 Proof: Cosmological Constant Scale {#21.2.7}
+### 22.2.7 Proof: Cosmological Constant Scale {#22.2.7}
 
 :::tip[**Direct Synthesis of Creation Current, Negative Pressure, Fixed-Point Invariance, and Holographic Bounds via Equilibrium Dynamics**]
 :::
 
 **I. Active Creation Mechanism**
 
-From the **Equilibrium Cycle Creation Current Density** <Ref id="21.2.2" label="§21.2.2" /> derivation, the Master Equation sustains a constant cycle generation current $J_+(\rho^*) \approx 0.0256\text{ cycles/tick/node}$ at the stable fixed point.
+From the **Equilibrium Cycle Creation Current Density** <Ref id="22.2.2" label="§22.2.2" /> derivation, the Master Equation sustains a constant cycle generation current $J_+(\rho^*) \approx 0.0256\text{ cycles/tick/node}$ at the stable fixed point.
 
 **II. Equation of State Identity**
 
-From the **Isotropic Unpinned Cycle Stress-Energy Tensor** <Ref id="21.2.3" label="§21.2.3" /> and **Equation of State Parameter Invariance** <Ref id="21.2.5" label="§21.2.5" /> derivations, this continuous generation of spatial volume induces an isotropic stress-energy tensor with $P_{vac} = -\rho_{vac} c^2$, establishing $w = -1.000$ identically. Furthermore, from the **Attractor Density Time Derivative Vanishing** <Ref id="21.2.4" label="§21.2.4" /> proof, the vacuum density remains constant in time.
+From the **Isotropic Unpinned Cycle Stress-Energy Tensor** <Ref id="22.2.3" label="§22.2.3" /> and **Equation of State Parameter Invariance** <Ref id="22.2.5" label="§22.2.5" /> derivations, this continuous generation of spatial volume induces an isotropic stress-energy tensor with $P_{vac} = -\rho_{vac} c^2$, establishing $w = -1.000$ identically. Furthermore, from the **Attractor Density Time Derivative Vanishing** <Ref id="22.2.4" label="§22.2.4" /> proof, the vacuum density remains constant in time.
 
 **III. Macroscopic Amplitude**
 
-From the **Holographic Infrared Horizon Suppression** <Ref id="21.2.6" label="§21.2.6" /> bound, holographic horizon constraints suppress the bulk energy density to $\rho_{vac} \approx \frac{3 M_{Pl}^2}{8\pi L_{IR}^2} \sim 10^{-122} M_{Pl}^4$, matching observational values without parameter fine-tuning.
+From the **Holographic Infrared Horizon Suppression** <Ref id="22.2.6" label="§22.2.6" /> bound, holographic horizon constraints suppress the bulk energy density to $\rho_{vac} \approx \frac{3 M_{Pl}^2}{8\pi L_{IR}^2} \sim 10^{-122} M_{Pl}^4$, matching observational values without parameter fine-tuning.
 
 Q.E.D.
 
 ---
 
-### 21.2.Z Implications and Synthesis {#21.2.Z}
+### 22.2.Z Implications and Synthesis {#22.2.Z}
 
 :::note[**Dark Energy and Master Equation Vacuum Pressure Synthesis**]
 :::
 
-A complete resolution of the cosmological constant problem is established by the **Cosmological Constant Scale** <Ref id="21.2.1" label="§21.2.1" /> derivation. By identifying dark energy as the active thermodynamic cycle creation pressure of the Master Equation at homeostatic equilibrium, the model demonstrates that accelerated cosmic expansion is driven by the continuous generation of spatial volume elements rather than static zero-point energy sums.
+A complete resolution of the cosmological constant problem is established by the **Cosmological Constant Scale** <Ref id="22.2.1" label="§22.2.1" /> derivation. By identifying dark energy as the active thermodynamic cycle creation pressure of the Master Equation at homeostatic equilibrium, the model demonstrates that accelerated cosmic expansion is driven by the continuous generation of spatial volume elements rather than static zero-point energy sums.
 
-This dynamic mechanism is anchored in the **Equilibrium Cycle Creation Current Density** <Ref id="21.2.2" label="§21.2.2" /> and **Isotropic Unpinned Cycle Stress-Energy Tensor** <Ref id="21.2.3" label="§21.2.3" />. Because creating unpinned 3-cycles expands spatial metric distances without preferred spatial direction, it induces an isotropic negative pressure $P_{vac} = -\rho_{vac} c^2$. Furthermore, because the vacuum density is pinned to the stable attractor $\rho^* \approx 0.037061$, the **Equation of State Parameter Invariance** <Ref id="21.2.5" label="§21.2.5" /> theorem establishes that $w = -1.000$ remains strictly invariant across all expansion epochs without energy dilution.
+This dynamic mechanism is anchored in the **Equilibrium Cycle Creation Current Density** <Ref id="22.2.2" label="§22.2.2" /> and **Isotropic Unpinned Cycle Stress-Energy Tensor** <Ref id="22.2.3" label="§22.2.3" />. Because creating unpinned 3-cycles expands spatial metric distances without preferred spatial direction, it induces an isotropic negative pressure $P_{vac} = -\rho_{vac} c^2$. Furthermore, because the vacuum density is pinned to the stable attractor $\rho^* \approx 0.037061$, the **Equation of State Parameter Invariance** <Ref id="22.2.5" label="§22.2.5" /> theorem establishes that $w = -1.000$ remains strictly invariant across all expansion epochs without energy dilution.
 
-The 122-order-of-magnitude discrepancy between Planck-scale expectations and observed vacuum density is resolved by **Holographic Infrared Horizon Suppression** <Ref id="21.2.6" label="§21.2.6" />. Holographic bounds limit the operational degrees of freedom in the causal volume to its bounding area, forcing the macroscopic energy density to scale with $L_{IR}^{-2} \sim H_0^2$. This homeostatic formulation eliminates fine-tuning, preparing the foundation for analyzing non-thermal relic propagation in the **Super-GZK Relic Propagation** <Ref id="21.3.1" label="§21.3.1" /> theorem.
+The 122-order-of-magnitude discrepancy between Planck-scale expectations and observed vacuum density is resolved by **Holographic Infrared Horizon Suppression** <Ref id="22.2.6" label="§22.2.6" />. Holographic bounds limit the operational degrees of freedom in the causal volume to its bounding area, forcing the macroscopic energy density to scale with $L_{IR}^{-2} \sim H_0^2$. This homeostatic formulation eliminates fine-tuning, preparing the foundation for analyzing non-thermal relic propagation in the **Super-GZK Relic Propagation** <Ref id="22.3.1" label="§22.3.1" /> theorem.
 
 ---
 
-## 21.3 GZK Anomaly Resolution and Super-GZK Relic Propagation {#21.3}
+## 22.3 GZK Anomaly Resolution and Super-GZK Relic Propagation {#22.3}
 
 How can ultra-high-energy cosmic rays with energies exceeding $10^{20}\text{ eV}$ propagate across cosmological distances from extragalactic sources without suffering catastrophic energy loss against the Cosmic Microwave Background? The Greisen-Zatsepin-Kuzmin (GZK) limit establishes that protons traversing the cosmic photon bath must undergo resonant photopion production, imposing an exponential energy cutoff at $E_{\text{GZK}} \approx 5 \times 10^{19}\text{ eV}$ for sources beyond 50 Mpc. Resolving the observed persistence of super-GZK events requires identifying stable, highly boosted particles that propagate through radiation backgrounds without photopion attenuation while retaining the capacity to initiate extensive air showers upon terrestrial detection.
 
@@ -12049,7 +12101,7 @@ Quantum Braid Dynamics resolves the GZK anomaly by demonstrating that super-GZK 
 
 ---
 
-### 21.3.1 Theorem: Super-GZK Relic Propagation {#21.3.1}
+### 22.3.1 Theorem: Super-GZK Relic Propagation {#22.3.1}
 
 :::info[**Cosmological Transparency and Atmospheric Detection of Super-GZK Relics via Topological Gauge Sterility**]
 :::
@@ -12060,14 +12112,14 @@ $$
 \sigma_{\text{geom}} \approx \pi r_0^2 \approx 30\text{ mb}
 $$
 
-where $r_0 \approx 1\text{ fm}$ is the characteristic topological defect radius (**Gauge Invariant Subspaces** <Ref id="9.2.1" label="§9.2.1" />).
+where $r_0 \approx 1\text{ fm}$ is the assumed defect radius for the atmospheric contact estimate (**Atmospheric Hadronic-Scale Contact Cross-Section** <Ref id="22.3.6" label="§22.3.6" />).
 
-### 21.3.1.1 Commentary: Argument Outline {#21.3.1.1}
+### 22.3.1.1 Commentary: Argument Outline {#22.3.1.1}
 
 :::tip[**Structure of the Super-GZK Survival Argument via Caustic Acceleration, Resonant Suppression, Gravitational Loss Bounds, Transparency, and Contact Cross-Section**]
 :::
 
-The proof proceeds by construction, establishing the **Super-GZK Relic Propagation** <Ref id="21.3.1" label="§21.3.1" /> through the systematic integration of topological acceleration, resonance suppression, gravitational bounds, comoving transparency, and atmospheric contact cross-sections:
+The proof proceeds by construction, establishing the **Super-GZK Relic Propagation** <Ref id="22.3.1" label="§22.3.1" /> through the systematic integration of topological acceleration, resonance suppression, gravitational bounds, comoving transparency, and atmospheric contact cross-sections:
 
 ```text
 • 21.3.1 Theorem Super-GZK Relic Propagation  [by construction]
@@ -12094,11 +12146,12 @@ The proof proceeds by construction, establishing the **Super-GZK Relic Propagati
 │   └── 21.3.6.2 Commentary: Extensive Air Shower Ground Detection
 │
 └── 21.3.7 Proof: Super-GZK Relic Propagation
+
 ```
 
 ---
 
-### 21.3.2 Lemma: Topological Tension Relic Acceleration {#21.3.2}
+### 22.3.2 Lemma: Topological Tension Relic Acceleration {#22.3.2}
 
 :::info[**Kinematic Acceleration of Relics through Caustic Edge-Tension Relaxation**]
 :::
@@ -12109,14 +12162,14 @@ $$
 E_{\text{relic}} \ge 10^{20}\text{ eV}
 $$
 
-### 21.3.2.1 Proof: Topological Tension Relic Acceleration {#21.3.2.1}
+### 22.3.2.1 Proof: Topological Tension Relic Acceleration {#22.3.2.1}
 
 :::tip[**Edge-Tension Relaxation Dynamics in Gravitational Caustic Singularities via Metric Gradients**]
 :::
 
 **I. Microscopic String Tension of Grand Unified Defects**
 
-From the **Topological Mass Functional** <Ref id="7.4.2" label="§7.4.2" /> and **Grand Unification Generation** <Ref id="9.3.1" label="§9.3.1" />, the 5-strand braid defect sector ($B_5$) carries a fundamental Grand Unified mass scale $M_{\text{GUT}} \sim 2 \times 10^{16}\text{ GeV}$. The microscopic topological line tension of the embedded graph defect network is:
+Applying the mass functional (**Topological Mass Functional** <Ref id="7.4.2" label="§7.4.2" />) to the unified ribbon model (**Topological Unification** <Ref id="9.2.4" label="§9.2.4" />), the calculation assumes that the 5-strand braid defect sector ($B_5$) carries a fundamental Grand Unified mass scale $M_{\text{GUT}} \sim 2 \times 10^{16}\text{ GeV}$. The microscopic topological line tension of the embedded graph defect network is:
 
 $$
 T_{\text{top}} = \frac{M_{\text{GUT}}^2 c^2}{\hbar} \approx \frac{(2 \times 10^{16}\text{ GeV})^2}{\hbar c} \approx 6.1 \times 10^{27}\text{ GeV/m}
@@ -12124,7 +12177,7 @@ $$
 
 **II. Topological Reconnection at Caustic Nodes**
 
-During large-scale structure formation as formalized in **Zeldovich Caustic Formalism** <Ref id="20.3.1" label="§20.3.1" />, cosmic web matter trajectories converge at caustic sheets where local defect network density peaks. When topological braid strands intersect at caustic nodes, reconnection and unknotting transitions of metastable 5-strand loops release stored microscopic edge tension over correlation length $\Delta \ell \approx 1.0 \times 10^{-16}\text{ m}$. The total released topological energy is:
+During large-scale structure formation (**Anisotropic Caustic Collapse Hierarchy** <Ref id="21.4.1" label="§21.4.1" />), cosmic web matter trajectories converge at caustic sheets where local defect network density peaks. When topological braid strands intersect at caustic nodes, reconnection and unknotting transitions of metastable 5-strand loops release stored microscopic edge tension over correlation length $\Delta \ell \approx 1.0 \times 10^{-16}\text{ m}$. The total released topological energy is:
 
 $$
 U_{\text{tension}} = T_{\text{top}} \cdot \Delta \ell \approx (6.1 \times 10^{27}\text{ GeV/m}) \times (1.0 \times 10^{-16}\text{ m}) \approx 6.1 \times 10^{11}\text{ GeV} \approx 6.1 \times 10^{20}\text{ eV}
@@ -12150,7 +12203,7 @@ Consequently, decay products are ejected from topological reconnection sites wit
 
 Q.E.D.
 
-### 21.3.2.2 Commentary: Super-GZK Kinematic Ignition {#21.3.2.2}
+### 22.3.2.2 Commentary: Super-GZK Kinematic Ignition {#22.3.2.2}
 
 :::info[**Topological Acceleration Without Conventional Electromagnetic Shocks**]
 :::
@@ -12163,7 +12216,7 @@ Because cosmic web caustics concentrate defect network density across large-scal
 
 ---
 
-### 21.3.3 Lemma: Photopion Resonance Transition Suppression {#21.3.3}
+### 22.3.3 Lemma: Photopion Resonance Transition Suppression {#22.3.3}
 
 :::info[**Photopion Resonance Suppression from Gauge Generator Trace Orthogonality**]
 :::
@@ -12174,7 +12227,7 @@ $$
 \mathcal{M}(B_4 + \gamma_{\text{CMB}} \to B_4 + \pi^0) = 0
 $$
 
-### 21.3.3.1 Proof: Photopion Resonance Transition Suppression {#21.3.3.1}
+### 22.3.3.1 Proof: Photopion Resonance Transition Suppression {#22.3.3.1}
 
 :::tip[**Vanishing Electromagnetic and Isospin Current Projections via Lie Algebra Decoupling**]
 :::
@@ -12191,7 +12244,7 @@ where $J_\mu^{\text{EM}}$ is the electromagnetic vector current and $A_\nu^3$ is
 
 **II. Action of Currents on 4-Strand Defect States**
 
-From **Gauge Invariant Subspaces** <Ref id="9.2.1" label="§9.2.1" /> and **Gauge Generator Trace Vanishing** <Ref id="21.1.3" label="§21.1.3" />, the gauge generators $\hat{T}^a \in \mathfrak{su}(2)_L \oplus \mathfrak{u}(1)_Y$ act exclusively on 3-ribbon braid configurations $\mathcal{H}_3$. The gauge projection operator $\hat{P}_3$ satisfies $\hat{P}_3 |B_4\rangle = 0$. Because both currents $J_\mu^{\text{EM}}$ and $A_\nu^3$ are constructed bilinearly from 3-strand fermion operators, their action on $|B_4\rangle$ is identically zero:
+From the strand obstruction (**Braid Strand Non-Reduction Obstruction** <Ref id="22.1.2" label="§22.1.2" />) and the generator trace condition (**Gauge Generator Trace Vanishing** <Ref id="22.1.3" label="§22.1.3" />), the gauge generators $\hat{T}^a \in \mathfrak{su}(2)_L \oplus \mathfrak{u}(1)_Y$ act exclusively on 3-ribbon braid configurations $\mathcal{H}_3$. The gauge projection operator $\hat{P}_3$ satisfies $\hat{P}_3 |B_4\rangle = 0$. Because both currents $J_\mu^{\text{EM}}$ and $A_\nu^3$ are constructed bilinearly from 3-strand fermion operators, their action on $|B_4\rangle$ is identically zero:
 
 $$
 J_\mu^{\text{EM}}(x) |B_4(p)\rangle = 0, \quad A_\nu^3(y) |B_4(p)\rangle = 0
@@ -12213,7 +12266,7 @@ $$
 
 Q.E.D.
 
-### 21.3.3.2 Commentary: Complete Delta-Resonance Suppression {#21.3.3.2}
+### 22.3.3.2 Commentary: Complete Delta-Resonance Suppression {#22.3.3.2}
 
 :::info[**Geometric Immunity Against the GZK Photopion Barrier**]
 :::
@@ -12226,21 +12279,21 @@ This resonant suppression is exact rather than perturbative across cosmological 
 
 ---
 
-### 21.3.4 Lemma: Gravitational Radiation Energy Loss Bound {#21.3.4}
+### 22.3.4 Lemma: Gravitational Radiation Energy Loss Bound {#22.3.4}
 
 :::info[**Gravitational Energy Loss Bound from a Power Ceiling**]
 :::
 
 Suppose a $B_4$ defect propagates through the Cosmic Microwave Background at speed $v\ge v_{\min}>0$ and its gravitational power loss in the bath frame is at most $P_*$ throughout the flight. Then its energy loss per unit distance is at most $P_*/v_{\min}$.
 
-### 21.3.4.1 Proof: Gravitational Radiation Energy Loss Bound {#21.3.4.1}
+### 22.3.4.1 Proof: Gravitational Radiation Energy Loss Bound {#22.3.4.1}
 
 :::tip[**Gravitational Loss via Power-to-Distance Conversion**]
 :::
 
 **I. Energy and Speed Scales**
 
-The flight starts at the energy of **Topological Tension Relic Acceleration** <Ref id="21.3.2" label="§21.3.2" />, with the rest energy of **4-Strand Topological Mass Functional** <Ref id="21.1.4" label="§21.1.4" />. For the numerical scales $E_0=10^{20}\,\mathrm{eV}$ and $m_{B_4}c^2=5.0265\,\mathrm{GeV}$, the initial Lorentz factor is $\gamma_0=10^{11}/5.0265>10^{10}$. This fixes the initial speed through $v_0=c\sqrt{1-\gamma_0^{-2}}$. The minimum speed and the gravitational power ceiling along the flight are separate inputs. Let $E_{\mathrm{grav}}(t)$ denote the accumulated gravitational energy loss and $x(t)$ the distance traveled in the bath frame.
+The flight starts at the energy of **Topological Tension Relic Acceleration** <Ref id="22.3.2" label="§22.3.2" />, with the rest energy of **4-Strand Topological Mass Functional** <Ref id="22.1.4" label="§22.1.4" />. For the numerical scales $E_0=10^{20}\,\mathrm{eV}$ and $m_{B_4}c^2=5.0265\,\mathrm{GeV}$, the initial Lorentz factor is $\gamma_0=10^{11}/5.0265>10^{10}$. This fixes the initial speed through $v_0=c\sqrt{1-\gamma_0^{-2}}$. The minimum speed and the gravitational power ceiling along the flight are separate inputs. Let $E_{\mathrm{grav}}(t)$ denote the accumulated gravitational energy loss and $x(t)$ the distance traveled in the bath frame.
 
 **II. Spatial and Integrated Loss Bound**
 
@@ -12273,7 +12326,7 @@ Under the stated uniform speed and power bounds, the differential loss is at mos
 
 Q.E.D.
 
-### 21.3.4.2 Commentary: Sub-Dominant Metric Drag {#21.3.4.2}
+### 22.3.4.2 Commentary: Sub-Dominant Metric Drag {#22.3.4.2}
 
 :::info[**Insignificance of Gravitational Drag Over Cosmological Baselines**]
 :::
@@ -12286,7 +12339,7 @@ An upper bound on gravitational power would quantify when radiative dissipation 
 
 ---
 
-### 21.3.5 Lemma: Cosmic Photon Bath Comoving Transparency {#21.3.5}
+### 22.3.5 Lemma: Cosmic Photon Bath Comoving Transparency {#22.3.5}
 
 :::info[**Cosmic Photon Bath Transparency through Vanishing Total Scattering Cross-Sections**]
 :::
@@ -12299,7 +12352,7 @@ $$
 
 allowing unattenuated propagation past 4000 Mpc.
 
-### 21.3.5.1 Proof: Cosmic Photon Bath Comoving Transparency {#21.3.5.1}
+### 22.3.5.1 Proof: Cosmic Photon Bath Comoving Transparency {#22.3.5.1}
 
 :::tip[**Calculation of Relativistic Mean Free Path and Cosmic Flux Preservation via Cross-Section Limits**]
 :::
@@ -12316,7 +12369,7 @@ where the collision integral is $\left( \frac{\partial f}{\partial x} \right)_{\
 
 **II. Vanishing Collision Integral**
 
-In the **Photopion Resonance Transition Suppression** <Ref id="21.3.3" label="§21.3.3" /> derivation, $\sigma_{\text{gauge}} \equiv 0$. The gravitational interaction rate evaluated under the **Discrete Field Equations** <Ref id="13.1.2" label="§13.1.2" /> framework gives $\sigma_{\text{grav}} \sim G^2 s \sim 10^{-70}\text{ cm}^2$. With CMB photon density $n_\gamma(z) = 411 (1+z)^3\text{ cm}^{-3}$:
+In the **Photopion Resonance Transition Suppression** <Ref id="22.3.3" label="§22.3.3" /> derivation, $\sigma_{\text{gauge}} \equiv 0$. The gravitational interaction rate evaluated in the field equation model (**Emergent Field Equations** <Ref id="13.2.2" label="§13.2.2" />) gives $\sigma_{\text{grav}} \sim G^2 s \sim 10^{-70}\text{ cm}^2$. With CMB photon density $n_\gamma(z) = 411 (1+z)^3\text{ cm}^{-3}$:
 
 $$
 n_\gamma \sigma_{\text{tot}} \le (411\text{ cm}^{-3}) \times (10^{-70}\text{ cm}^2) = 4.11 \times 10^{-68}\text{ cm}^{-1} \approx 0
@@ -12342,19 +12395,19 @@ Because $B_4$ relics experience no photopion attenuation, they propagate transpa
 
 Q.E.D.
 
-### 21.3.5.2 Calculation: Super-GZK Relic Propagation Profile {#21.3.5.2}
+### 22.3.5.2 Calculation: Super-GZK Relic Propagation Profile {#22.3.5.2}
 
 :::note[**Numerical Integration of Super-GZK Relic Propagation Profile via Relativistic Transport**]
 :::
 
-The numerical protocol integrates relativistic transport equations for high-energy protons versus $B_4$ relics through the thermal CMB photon bath ($T_{\text{CMB}} = 2.7255\text{ K}$) from source to Earth.
+The numerical protocol integrates relativistic transport equations for high-energy protons versus $B_4$ relics through the thermal CMB photon bath ($T_{\text{CMB}} = 2.7255\text{ K}$) from source to Earth for **Cosmic Photon Bath Comoving Transparency** <Ref id="22.3.5.1" label="§22.3.5.1" /> is based on the following protocols:
 
-1.  **Initialization**: The script defines an injection energy $E_0 = 1.50 \times 10^{20}\text{ eV}$ (150 EeV) and establishes the $\Delta(1232)$ photopion loss length curve for protons alongside the sterile profile for $B_4$ relics anchored to **Photopion Resonance Transition Suppression** <Ref id="21.3.3" label="§21.3.3" />.
-2.  **Execution**: Differential equations $\frac{\mathrm{d}E}{\mathrm{d}x} = -E/L_{\text{loss}}(E)$ are integrated over cosmological distances $D \in [10, 1000]\text{ Mpc}$ with a spatial resolution of $0.5\text{ Mpc}$ following the **Cosmic Photon Bath Comoving Transparency** <Ref id="21.3.5" label="§21.3.5" /> derivation.
-3.  **Verification**: Surviving energy ratios $E(D)/E_0$ are evaluated to demonstrate the sharp GZK horizon cutoff for protons ($E/E_0 < 0.20$ at 100 Mpc) versus total transparency ($E/E_0 = 1.000000$) for $B_4$ relics.
+1.  **Initialization:** The script defines an injection energy $E_0 = 1.50 \times 10^{20}\text{ eV}$ (150 EeV) and establishes the $\Delta(1232)$ photopion loss length curve for protons alongside the sterile profile for $B_4$ relics anchored to **Photopion Resonance Transition Suppression** <Ref id="22.3.3" label="§22.3.3" />.
+2.  **Execution:** Differential equations $\frac{\mathrm{d}E}{\mathrm{d}x} = -E/L_{\text{loss}}(E)$ are integrated over cosmological distances $D \in [10, 1000]\text{ Mpc}$ with a spatial resolution of $0.5\text{ Mpc}$ following the **Cosmic Photon Bath Comoving Transparency** <Ref id="22.3.5" label="§22.3.5" /> derivation.
+3.  **Verification:** Surviving energy ratios $E(D)/E_0$ are evaluated to demonstrate the sharp GZK horizon cutoff for protons ($E/E_0 < 0.20$ at 100 Mpc) versus total transparency ($E/E_0 = 1.000000$) for $B_4$ relics.
 
 ```python title="code/repo/python/21.3.5.2.py"
-# §21.3.5.2  -  Super-GZK Relic Propagation Profile
+# §22.3.5.2  -  Super-GZK Relic Propagation Profile
 # Solves relativistic cosmic ray transport in CMB bath for protons vs B4 relics
 
 import numpy as np
@@ -12387,19 +12440,19 @@ def propagate_proton(E0_eV, dist_Mpc, step_Mpc=0.5):
 def propagate_B4_relic(E0_eV, dist_Mpc):
     """
     Propagates gauge-sterile B4 topological defect.
-    Photopion cross section is identically zero via LSZ reduction (§21.3.3.1).
+    Photopion cross section is identically zero via LSZ reduction (§22.3.3.1).
     Gravitational radiation loss (dE/dx)_grav = 3.6e-159 GeV/Mpc gives negligible dissipation.
     """
     loss_rate_eV_per_Mpc = 3.6e-150
     return max(0.0, E0_eV - loss_rate_eV_per_Mpc * dist_Mpc)
 
 def run_gzk_propagation():
-    # 1. Initial Injection Parameters: Top-Down Topological Defect Decay (§21.3.2.1)
+    # 1. Initial Injection Parameters: Top-Down Topological Defect Decay (§22.3.2.1)
     E0_eV = 1.5e20         # 150 EeV injection energy
     m_B4_GeV = 5.0265      # B4 defect mass [GeV]
     gamma_B4 = (E0_eV * 1.0e-9) / m_B4_GeV
 
-    # 2. Secondary Baryonic Atmospheric Interaction Kinematics (§21.3.6.1)
+    # 2. Secondary Baryonic Atmospheric Interaction Kinematics (§22.3.6.1)
     # Center-of-mass energy sqrt(s) = sqrt(2 * m_target * E0) for Nitrogen (m_N ~ 14 GeV)
     m_target_eV = 1.4e10
     s_eV2 = 2.0 * m_target_eV * E0_eV
@@ -12436,7 +12489,7 @@ def run_gzk_propagation():
 
     output_lines = [
         "-" * 78,
-        "§21.3.5.2 Super-GZK Relic Propagation Profile & Attenuation Spectrum",
+        "§22.3.5.2 Super-GZK Relic Propagation Profile & Attenuation Spectrum",
         "-" * 78,
         f"CMB Bath Temperature: 2.7255 K",
         f"Injection Energy E0: {E0_eV:.2e} eV (150 EeV, Lorentz gamma = {gamma_B4:.2e})",
@@ -12460,9 +12513,11 @@ if __name__ == "__main__":
     run_gzk_propagation()
 ```
 
+
+**Simulation Results:**
 ```text title="code/repo/python/outputs/21.3.5.2.txt"
 ------------------------------------------------------------------------------
-§21.3.5.2 Super-GZK Relic Propagation Profile & Attenuation Spectrum
+§22.3.5.2 Super-GZK Relic Propagation Profile & Attenuation Spectrum
 ------------------------------------------------------------------------------
 CMB Bath Temperature: 2.7255 K
 Injection Energy E0: 1.50e+20 eV (150 EeV, Lorentz gamma = 2.98e+10)
@@ -12484,9 +12539,11 @@ status: pass
 ------------------------------------------------------------------------------
 ```
 
+**Conclusion:**
+
 The numerical integration demonstrates that while a 150 EeV proton drops below the GZK threshold within 50 Mpc (retaining less than 27% of its initial energy), the $B_4$ relic retains 100% of its initial energy even across gigaparsec baselines.
 
-### 21.3.5.3 Commentary: Infinite Mean Free Path {#21.3.5.3}
+### 22.3.5.3 Commentary: Infinite Mean Free Path {#22.3.5.3}
 
 :::info[**Unimpeded Cosmological Propagation of Non-Abelian Relics**]
 :::
@@ -12499,7 +12556,7 @@ This vast observational horizon eliminates the requirement for local astrophysic
 
 ---
 
-### 21.3.6 Lemma: Atmospheric Hadronic-Scale Contact Cross-Section {#21.3.6}
+### 22.3.6 Lemma: Atmospheric Hadronic-Scale Contact Cross-Section {#22.3.6}
 
 :::info[**Atmospheric Contact Cross-Section via Geometric Overlap Rewrites**]
 :::
@@ -12512,7 +12569,7 @@ $$
 
 initiating extensive air showers indistinguishable from standard hadronic primaries, while stable 4-strand relics ($B_4$) remain strictly gauge sterile.
 
-### 21.3.6.1 Proof: Atmospheric Hadronic-Scale Contact Cross-Section {#21.3.6.1}
+### 22.3.6.1 Proof: Atmospheric Hadronic-Scale Contact Cross-Section {#22.3.6.1}
 
 :::tip[**Geometric Overlap and Graph Inelasticity via Asymptotic Center-of-Mass Energies**]
 :::
@@ -12533,17 +12590,17 @@ $$
 
 **II. Geometric Hard-Sphere Graph Contact**
 
-At center-of-mass energy $\sqrt{s} \approx 2050\text{ TeV}$, the reduced de Broglie wavelength is $\lambda_C = \frac{\hbar c}{\sqrt{s}} = \frac{197.3\text{ MeV}\cdot\text{fm}}{2.05 \times 10^9\text{ MeV}} \approx 9.6 \times 10^{-8}\text{ fm} \ll r_N$. The collision is strictly in the geometric optics regime. From **Graph Contact Scattering** <Ref id="6.3.2" label="§6.3.2" />, interaction occurs whenever the spatial boundary of the primary hadron ($r_{\text{primary}} \approx 0.55\text{ fm}$) overlaps the target nucleon boundary ($r_N \approx 0.50\text{ fm}$):
+At center-of-mass energy $\sqrt{s} \approx 2050\text{ TeV}$, the reduced de Broglie wavelength is $\lambda_C = \frac{\hbar c}{\sqrt{s}} = \frac{197.3\text{ MeV}\cdot\text{fm}}{2.05 \times 10^9\text{ MeV}} \approx 9.6 \times 10^{-8}\text{ fm} \ll r_N$. The collision is strictly in the geometric optics regime. The contact model (**Super-GZK Relic Propagation** <Ref id="22.3.1" label="§22.3.1" />) assumes interaction occurs whenever the spatial boundary of the primary hadron ($r_{\text{primary}} \approx 0.55\text{ fm}$) overlaps the target nucleon boundary ($r_N \approx 0.50\text{ fm}$):
 
 $$
 \sigma_{\text{geom}} = \pi (r_{\text{primary}} + r_N)^2 = \pi (0.55\text{ fm} + 0.50\text{ fm})^2 = \pi (1.05\text{ fm})^2 = 3.46 \times 10^{-26}\text{ cm}^2 = 34.6\text{ mb} \approx 30\text{ mb}
 $$
 
-By contrast, the unfragmented $B_4$ relic possesses zero projection onto the Standard Model gauge algebra (**Gauge Generator Trace Vanishing** <Ref id="21.1.3" label="§21.1.3" />), maintaining tree-level gauge sterility ($\sigma_{\text{elastic}}^{\text{tree}} \equiv 0$) in accordance with terrestrial direct detection bounds.
+By contrast, the unfragmented $B_4$ relic possesses zero projection onto the Standard Model gauge algebra (**Gauge Generator Trace Vanishing** <Ref id="22.1.3" label="§22.1.3" />), maintaining tree-level gauge sterility ($\sigma_{\text{elastic}}^{\text{tree}} \equiv 0$) in accordance with terrestrial direct detection bounds.
 
 **III. Secondary Multiplicity and Air Shower Cascade**
 
-During geometric overlap, forced graph rewrites sever the outer boundary cycles of both the primary hadron and the target nucleus. From the **Color Permutation Representation** <Ref id="9.1.2" label="§9.1.2" /> framework, the inelasticity $K \approx 0.5$ releases $\sim 1000\text{ TeV}$ into hadronization, generating an initial secondary hadron multiplicity:
+During geometric overlap, forced graph rewrites sever the outer boundary cycles of both the primary hadron and the target nucleus. For the subsequent hadronization (**Flux Tube Confinement** <Ref id="8.3.6" label="§8.3.6" />), the assumed inelasticity $K \approx 0.5$ releases $\sim 1000\text{ TeV}$ into hadronization, generating an initial secondary hadron multiplicity:
 
 $$
 N_{\text{sec}} \approx a \cdot s^{1/4} \approx 2.5 \times (4.20 \times 10^{30}\text{ eV}^2)^{1/8} \approx 2.5 \times 84.1 \approx 210 \text{ pions and nucleons}
@@ -12553,7 +12610,7 @@ This secondary shower develops through successive electromagnetic and hadronic i
 
 Q.E.D.
 
-### 21.3.6.2 Commentary: Extensive Air Shower Ground Detection {#21.3.6.2}
+### 22.3.6.2 Commentary: Extensive Air Shower Ground Detection {#22.3.6.2}
 
 :::info[**Observable Signatures of Sterile Relics in Ground-Based Detectors**]
 :::
@@ -12566,41 +12623,41 @@ The observable extensive air showers are initiated by the energetic hadronic dec
 
 ---
 
-### 21.3.7 Proof: Super-GZK Relic Propagation {#21.3.7}
+### 22.3.7 Proof: Super-GZK Relic Propagation {#22.3.7}
 
 :::tip[**Direct Synthesis of Caustic Acceleration, Resonant Suppression, Gravitational Loss Bounds, Transparency, and Contact Cross-Section via Kinematic Transport**]
 :::
 
 **I. Relic Energetics**
 
-From the **Topological Tension Relic Acceleration** <Ref id="21.3.2" label="§21.3.2" /> proof, microscopic topological line tension released during Grand Unified defect reconnection accelerates fragments and secondary hadrons to energies $E \ge 10^{20}\text{ eV}$.
+From the **Topological Tension Relic Acceleration** <Ref id="22.3.2" label="§22.3.2" /> proof, microscopic topological line tension released during Grand Unified defect reconnection accelerates fragments and secondary hadrons to energies $E \ge 10^{20}\text{ eV}$.
 
 **II. Cosmic Transparency**
 
-The photopion resonance amplitude vanishes under the interaction assumptions of **Photopion Resonance Transition Suppression** <Ref id="21.3.3" label="§21.3.3" />. The corresponding interaction mean free path is infinite under **Cosmic Photon Bath Comoving Transparency** <Ref id="21.3.5" label="§21.3.5" />. If the flight has an independent gravitational power ceiling $P_*$ and speed floor $v_{\min}>0$, the gravitational loss is at most $xP_*/v_{\min}$ over distance $x$ by **Gravitational Radiation Energy Loss Bound** <Ref id="21.3.4" label="§21.3.4" />.
+The photopion resonance amplitude vanishes under the interaction assumptions of **Photopion Resonance Transition Suppression** <Ref id="22.3.3" label="§22.3.3" />. The corresponding interaction mean free path is infinite under **Cosmic Photon Bath Comoving Transparency** <Ref id="22.3.5" label="§22.3.5" />. If the flight has an independent gravitational power ceiling $P_*$ and speed floor $v_{\min}>0$, the gravitational loss is at most $xP_*/v_{\min}$ over distance $x$ by **Gravitational Radiation Energy Loss Bound** <Ref id="22.3.4" label="§22.3.4" />.
 
 **III. Atmospheric Detection**
 
-From the **Atmospheric Hadronic-Scale Contact Cross-Section** <Ref id="21.3.6" label="§21.3.6" /> derivation, secondary hadronic primaries interact with atmospheric nuclei via geometric contact rewrites with cross-section $\sigma_{\text{geom}} \approx 30\text{ mb}$, initiating extensive air showers detected by ground observatories while dark relics preserve gauge sterility.
+From the **Atmospheric Hadronic-Scale Contact Cross-Section** <Ref id="22.3.6" label="§22.3.6" /> derivation, secondary hadronic primaries interact with atmospheric nuclei via geometric contact rewrites with cross-section $\sigma_{\text{geom}} \approx 30\text{ mb}$, initiating extensive air showers detected by ground observatories while dark relics preserve gauge sterility.
 
 Q.E.D.
 
 ---
 
-### 21.3.Z Implications and Synthesis {#21.3.Z}
+### 22.3.Z Implications and Synthesis {#22.3.Z}
 
 :::note[**GZK Anomaly Resolution and Super-GZK Propagation Synthesis**]
 :::
 
-A physical resolution of the cosmic ray GZK anomaly is established by the **Super-GZK Relic Propagation** <Ref id="21.3.1" label="§21.3.1" /> derivation. By identifying super-GZK events as top-down topological decay cascades of metastable Grand Unified 5-strand defects nucleated during dimensional crystallization, the framework demonstrates that ultra-high-energy cosmic rays can reach Earth from distant extragalactic sources without violating Lorentz invariance or invoking hypothetical local accelerators.
+A physical resolution of the cosmic ray GZK anomaly is established by the **Super-GZK Relic Propagation** <Ref id="22.3.1" label="§22.3.1" /> derivation. By identifying super-GZK events as top-down topological decay cascades of metastable Grand Unified 5-strand defects nucleated during dimensional crystallization, the framework demonstrates that ultra-high-energy cosmic rays can reach Earth from distant extragalactic sources without violating Lorentz invariance or invoking hypothetical local accelerators.
 
-This cosmological transparency is secured by **Photopion Resonance Transition Suppression** <Ref id="21.3.3" label="§21.3.3" /> and **Cosmic Photon Bath Comoving Transparency** <Ref id="21.3.5" label="§21.3.5" />. Because 4-strand defects carry zero Standard Model gauge projection, their photopion cross-section against CMB photons vanishes identically ($\sigma_{\text{gauge}} = 0$). The additional gravitational loss depends on the power ceiling in **Gravitational Radiation Energy Loss Bound** <Ref id="21.3.4" label="§21.3.4" />.
+This cosmological transparency is secured by **Photopion Resonance Transition Suppression** <Ref id="22.3.3" label="§22.3.3" /> and **Cosmic Photon Bath Comoving Transparency** <Ref id="22.3.5" label="§22.3.5" />. Because 4-strand defects carry zero Standard Model gauge projection, their photopion cross-section against CMB photons vanishes identically ($\sigma_{\text{gauge}} = 0$). The additional gravitational loss depends on the power ceiling in **Gravitational Radiation Energy Loss Bound** <Ref id="22.3.4" label="§22.3.4" />.
 
-The observable detection of these cascades is resolved by **Atmospheric Hadronic-Scale Contact Cross-Section** <Ref id="21.3.6" label="§21.3.6" />. At extreme center-of-mass energies ($\sqrt{s} > 1000\text{ TeV}$), secondary hadronic primaries shatter atmospheric target nuclei with cross-section $\sigma_{\text{geom}} \approx 30\text{ mb}$, initiating extensive air showers indistinguishable from standard hadronic cascades, while dark matter relics remain gauge sterile. This resolves the GZK paradox, establishing the theoretical groundwork for examining cosmological density alignment in **Cosmic Coincidence Dynamical Resolution** <Ref id="21.4.1" label="§21.4.1" />.
+The observable detection of these cascades is resolved by **Atmospheric Hadronic-Scale Contact Cross-Section** <Ref id="22.3.6" label="§22.3.6" />. At extreme center-of-mass energies ($\sqrt{s} > 1000\text{ TeV}$), secondary hadronic primaries shatter atmospheric target nuclei with cross-section $\sigma_{\text{geom}} \approx 30\text{ mb}$, initiating extensive air showers indistinguishable from standard hadronic cascades, while dark matter relics remain gauge sterile. This resolves the GZK paradox, establishing the theoretical groundwork for examining cosmological density alignment in **Cosmic Coincidence Dynamical Resolution** <Ref id="22.4.1" label="§22.4.1" />.
 
 ---
 
-## 21.4 Cosmic Coincidence and Attractor Crossover Dynamics {#21.4}
+## 22.4 Cosmic Coincidence and Attractor Crossover Dynamics {#22.4}
 
 Why do matter density and dark energy density possess comparable magnitudes in the present cosmological epoch ($\Omega_m \approx 0.31$, $\Omega_\Lambda \approx 0.69$) despite scaling with entirely different powers of the cosmic scale factor? Because matter dilutes as $a^{-3}$ while vacuum energy density remains strictly constant, their ratio varies by more than one hundred orders of magnitude across cosmic history. Explaining why conscious observers find themselves in the brief crossover era where $\rho_m \sim \rho_\Lambda$ stands as the foundational Cosmic Coincidence Problem of modern cosmology.
 
@@ -12610,7 +12667,7 @@ Quantum Braid Dynamics resolves the cosmic coincidence problem by proving that t
 
 ---
 
-### 21.4.1 Theorem: Cosmic Coincidence Dynamical Resolution {#21.4.1}
+### 22.4.1 Theorem: Cosmic Coincidence Dynamical Resolution {#22.4.1}
 
 :::info[**Dynamical Resolution of the Cosmic Coincidence Problem via Attractor Saturation**]
 :::
@@ -12627,14 +12684,14 @@ $$
 \Delta \ln a = \frac{2}{3} \ln(10) \approx 1.535 \text{ } e\text{-folds}, \quad \Delta t \approx 18.2\text{ Gyr}
 $$
 
-spanning the entire active stellar and biological epoch of the universe (**Cosmological Constant Scale** <Ref id="21.2.1" label="§21.2.1" />).
+spanning the entire active stellar and biological epoch of the universe (**Cosmological Constant Scale** <Ref id="22.2.1" label="§22.2.1" />).
 
-### 21.4.1.1 Commentary: Argument Outline {#21.4.1.1}
+### 22.4.1.1 Commentary: Argument Outline {#22.4.1.1}
 
 :::tip[**Structure of the Cosmic Coincidence Argument via Autonomous Phase Flow, Saturation Timescale Matching, and Extended Crossover Duration**]
 :::
 
-The proof proceeds by construction, establishing the **Cosmic Coincidence Dynamical Resolution** <Ref id="21.4.1" label="§21.4.1" /> through the systematic integration of autonomous phase-space flow, Master Equation relaxation kinetics, and cosmological proper time integration:
+The proof proceeds by construction, establishing the **Cosmic Coincidence Dynamical Resolution** <Ref id="22.4.1" label="§22.4.1" /> through the systematic integration of autonomous phase-space flow, Master Equation relaxation kinetics, and cosmological proper time integration:
 
 ```text
 • 21.4.1 Theorem Cosmic Coincidence Dynamical Resolution  [by construction]
@@ -12653,11 +12710,12 @@ The proof proceeds by construction, establishing the **Cosmic Coincidence Dynami
 │   └── 21.4.4.3 Commentary: Broad Crossover Window Duration
 │
 └── 21.4.5 Proof: Cosmic Coincidence Dynamical Resolution
+
 ```
 
 ---
 
-### 21.4.2 Lemma: Autonomous Matter-Vacuum Expansion System {#21.4.2}
+### 22.4.2 Lemma: Autonomous Matter-Vacuum Expansion System {#22.4.2}
 
 :::info[**Autonomous Matter-Vacuum System via Friedmann Phase-Space Flow**]
 :::
@@ -12670,14 +12728,14 @@ $$
 
 possessing an unstable fixed point at $\Omega_m = 1$ and a stable attractor at $\Omega_m = 0$.
 
-### 21.4.2.1 Proof: Autonomous Matter-Vacuum Expansion System {#21.4.2.1}
+### 22.4.2.1 Proof: Autonomous Matter-Vacuum Expansion System {#22.4.2.1}
 
 :::tip[**Phase-Space Flow Derivation from Friedmann Equations via Energy Conservation**]
 :::
 
 **I. Critical Density and Dimensionless Density Parameters**
 
-In a spatially flat Robertson-Walker universe ($k=0$) with matter and vacuum creation pressure as formalized in **Discrete Field Equations** <Ref id="13.1.2" label="§13.1.2" />, the total energy density is $\rho_c(a) = \rho_m(a) + \rho_{vac}$. The dimensionless density parameters are defined by:
+In a spatially flat Robertson-Walker universe ($k=0$) with matter and vacuum creation pressure as formalized in **Conservation of Complexity Flux** <Ref id="13.1.2" label="§13.1.2" />, the total energy density is $\rho_c(a) = \rho_m(a) + \rho_{vac}$. The dimensionless density parameters are defined by:
 
 $$
 \Omega_m(a) = \frac{\rho_m(a)}{\rho_c(a)} = \frac{\rho_m(a)}{\rho_m(a) + \rho_{vac}}, \quad \Omega_\Lambda(a) = \frac{\rho_{vac}}{\rho_c(a)} = \frac{\rho_{vac}}{\rho_m(a) + \rho_{vac}}
@@ -12693,7 +12751,7 @@ $$
 \frac{\mathrm{d}\Omega_m}{\mathrm{d}\ln a} = \frac{\left( \frac{\mathrm{d}\rho_m}{\mathrm{d}\ln a} \right) (\rho_m + \rho_{vac}) - \rho_m \left( \frac{\mathrm{d}\rho_m}{\mathrm{d}\ln a} + \frac{\mathrm{d}\rho_{vac}}{\mathrm{d}\ln a} \right)}{(\rho_m + \rho_{vac})^2}
 $$
 
-From matter conservation $\rho_m(a) = \rho_{m,0} a^{-3} \implies \frac{\mathrm{d}\rho_m}{\mathrm{d}\ln a} = -3\rho_m$, and from the **Attractor Density Time Derivative Vanishing** <Ref id="21.2.4" label="§21.2.4" /> theorem $\frac{\mathrm{d}\rho_{vac}}{\mathrm{d}\ln a} = 0$:
+From matter conservation $\rho_m(a) = \rho_{m,0} a^{-3} \implies \frac{\mathrm{d}\rho_m}{\mathrm{d}\ln a} = -3\rho_m$, and from the **Attractor Density Time Derivative Vanishing** <Ref id="22.2.4" label="§22.2.4" /> theorem $\frac{\mathrm{d}\rho_{vac}}{\mathrm{d}\ln a} = 0$:
 
 $$
 \frac{\mathrm{d}\Omega_m}{\mathrm{d}\ln a} = \frac{-3\rho_m (\rho_m + \rho_{vac}) - \rho_m(-3\rho_m + 0)}{(\rho_m + \rho_{vac})^2} = \frac{-3\rho_m^2 - 3\rho_m\rho_{vac} + 3\rho_m^2}{(\rho_m + \rho_{vac})^2} = \frac{-3\rho_m \rho_{vac}}{(\rho_m + \rho_{vac})^2}
@@ -12725,7 +12783,7 @@ Thus, the cosmological density parameter evolves along a smooth, monotonic phase
 
 Q.E.D.
 
-### 21.4.2.2 Commentary: Coupled Expansion Dynamics {#21.4.2.2}
+### 22.4.2.2 Commentary: Coupled Expansion Dynamics {#22.4.2.2}
 
 :::info[**Phase-Space Trajectory of Cosmological Expansion**]
 :::
@@ -12738,7 +12796,7 @@ The phase flow does not permit fine-tuned deviations or oscillations away from t
 
 ---
 
-### 21.4.3 Lemma: Master Equation Saturation Timescale Matching {#21.4.3}
+### 22.4.3 Lemma: Master Equation Saturation Timescale Matching {#22.4.3}
 
 :::info[**Saturation Timescale Matching from Master Equation Relaxation Dynamics**]
 :::
@@ -12749,14 +12807,14 @@ $$
 t_{\text{sat}} = \tau_0 \ln(N_{\text{crit}}) \approx 13.8\text{ Gyr} \sim H_0^{-1}
 $$
 
-### 21.4.3.1 Proof: Master Equation Saturation Timescale Matching {#21.4.3.1}
+### 22.4.3.1 Proof: Master Equation Saturation Timescale Matching {#22.4.3.1}
 
 :::tip[**Microscopic-to-Macroscopic Timescale Integration Across Graph Generations via Lyapunov Spectrum**]
 :::
 
 **I. Microscopic Relaxation Rate and Damping Time**
 
-From **Attractor Density Time Derivative Vanishing** <Ref id="21.2.4" label="§21.2.4" />, density perturbations $\delta\rho(t)$ around the homeostatic fixed point $\rho^* = 0.037061$ decay according to $\delta\dot{\rho} = J \delta\rho$, with negative Jacobian eigenvalue $J \approx -0.33292\text{ ticks}^{-1}$. The microscopic exponential damping timescale is:
+From **Attractor Density Time Derivative Vanishing** <Ref id="22.2.4" label="§22.2.4" />, density perturbations $\delta\rho(t)$ around the homeostatic fixed point $\rho^* = 0.037061$ decay according to $\delta\dot{\rho} = J \delta\rho$, with negative Jacobian eigenvalue $J \approx -0.33292\text{ ticks}^{-1}$. The microscopic exponential damping timescale is:
 
 $$
 \tau_{\text{relax}} = \frac{1}{|J|} = \frac{1}{0.33292} \approx 3.004 \text{ logical ticks}
@@ -12784,7 +12842,7 @@ This matches the observed cosmological expansion age $t_0 \approx 13.8\text{ Gyr
 
 Q.E.D.
 
-### 21.4.3.2 Commentary: Natural Cosmological Timescale Alignment {#21.4.3.2}
+### 22.4.3.2 Commentary: Natural Cosmological Timescale Alignment {#22.4.3.2}
 
 :::info[**Physical Origin of the Present Cosmic Epoch**]
 :::
@@ -12797,7 +12855,7 @@ This relaxation matching removes the arbitrary nature of cosmic timescales. The 
 
 ---
 
-### 21.4.4 Lemma: Extended Crossover Epoch Duration {#21.4.4}
+### 22.4.4 Lemma: Extended Crossover Epoch Duration {#22.4.4}
 
 :::info[**Extended Crossover Epoch Duration via Cosmological Redshift Integration**]
 :::
@@ -12810,14 +12868,14 @@ $$
 
 corresponding to a cosmic redshift interval $z \in [-0.398, 1.796]$ and physical duration $\Delta t \approx 18.2\text{ Gyr}$.
 
-### 21.4.4.1 Proof: Extended Crossover Epoch Duration {#21.4.4.1}
+### 22.4.4.1 Proof: Extended Crossover Epoch Duration {#22.4.4.1}
 
 :::tip[**Exact Integration of the Coincidence Interval Across Cosmological Redshifts via Expansion Coordinates**]
 :::
 
 **I. Scale Factor Boundaries for the Coincidence Ratio**
 
-Let $R(a) \equiv \frac{\Omega_m(a)}{\Omega_\Lambda(a)} = \left( \frac{\Omega_{m,0}}{\Omega_{\Lambda,0}} \right) a^{-3}$ as formulated in the **Autonomous Matter-Vacuum Expansion System** <Ref id="21.4.2" label="§21.4.2" />. With Planck 2020 parameters $\Omega_{m,0} = 0.3138$ and $\Omega_{\Lambda,0} = 0.6862$, the baseline ratio is $\frac{\Omega_{m,0}}{\Omega_{\Lambda,0}} = 0.4573$. The boundaries of the coincidence interval $R \in [0.1, 10]$ are:
+Let $R(a) \equiv \frac{\Omega_m(a)}{\Omega_\Lambda(a)} = \left( \frac{\Omega_{m,0}}{\Omega_{\Lambda,0}} \right) a^{-3}$ as formulated in the **Autonomous Matter-Vacuum Expansion System** <Ref id="22.4.2" label="§22.4.2" />. With Planck 2020 parameters $\Omega_{m,0} = 0.3138$ and $\Omega_{\Lambda,0} = 0.6862$, the baseline ratio is $\frac{\Omega_{m,0}}{\Omega_{\Lambda,0}} = 0.4573$. The boundaries of the coincidence interval $R \in [0.1, 10]$ are:
 
 First, for the onset of coincidence ($R(a_1) = 10$):
 
@@ -12841,7 +12899,7 @@ $$
 
 **III. Proper Cosmic Time Analytical Integration**
 
-Under the **Scale-Invariant Fluctuations** <Ref id="18.4.1" label="§18.4.1" /> metric, the cosmic proper time as a function of scale factor is given by the exact analytical integral:
+Under the **Spectral Index Red Tilt** <Ref id="19.4.1" label="§19.4.1" /> metric, the cosmic proper time as a function of scale factor is given by the exact analytical integral:
 
 $$
 t(a) = \frac{1}{H_0} \int_0^a \frac{\mathrm{d}a'}{a' \sqrt{\Omega_{m,0} a'^{-3} + \Omega_{\Lambda,0}}} = \frac{2}{3 H_0 \sqrt{\Omega_{\Lambda,0}}} \text{arcsinh}\left( \sqrt{\frac{\Omega_{\Lambda,0}}{\Omega_{m,0}}} a^{3/2} \right)
@@ -12867,19 +12925,19 @@ $$
 
 Q.E.D.
 
-### 21.4.4.2 Calculation: Coincidence Phase Portrait Integration {#21.4.4.2}
+### 22.4.4.2 Calculation: Coincidence Phase Portrait Integration {#22.4.4.2}
 
 :::note[**Numerical Integration of the Coincidence Phase Portrait via Cosmological Flow**]
 :::
 
-The numerical protocol integrates the autonomous phase flow $\frac{\mathrm{d}\Omega_m}{\mathrm{d}\ln a} = -3\Omega_m(1 - \Omega_m)$ and evaluates the proper time duration of key cosmic epochs.
+The numerical protocol integrates the autonomous phase flow $\frac{\mathrm{d}\Omega_m}{\mathrm{d}\ln a} = -3\Omega_m(1 - \Omega_m)$ and evaluates the proper time duration of key cosmic epochs for **Extended Crossover Epoch Duration** <Ref id="22.4.4.1" label="§22.4.4.1" /> is based on the following protocols:
 
-1.  **Initialization**: The script defines Planck 2020 cosmological benchmarks $\Omega_{m,0} = 0.3138$, $\Omega_{\Lambda,0} = 0.6862$, $H_0 = 67.36\text{ km/s/Mpc}$, and establishes the crossover scale factor $a_{\text{cross}} = 0.7704$ anchored to **Autonomous Matter-Vacuum Expansion System** <Ref id="21.4.2" label="§21.4.2" />.
-2.  **Execution**: Phase-space trajectories and proper cosmic time integrals $t(a) = \int_0^a \frac{\mathrm{d}a'}{a' H(a')}$ are evaluated across cosmic epochs from $a = 0.10$ to $a = 3.00$ following the **Master Equation Saturation Timescale Matching** <Ref id="21.4.3" label="§21.4.3" /> framework.
-3.  **Verification**: The coincidence window duration $\Delta \ln a$ is compared against the analytical prediction $\frac{2}{3}\ln(10) \approx 1.535057$, and the physical duration $\Delta t = 18.19\text{ Gyr}$ is computed.
+1.  **Initialization:** The script defines Planck 2020 cosmological benchmarks $\Omega_{m,0} = 0.3138$, $\Omega_{\Lambda,0} = 0.6862$, $H_0 = 67.36\text{ km/s/Mpc}$, and establishes the crossover scale factor $a_{\text{cross}} = 0.7704$ anchored to **Autonomous Matter-Vacuum Expansion System** <Ref id="22.4.2" label="§22.4.2" />.
+2.  **Execution:** Phase-space trajectories and proper cosmic time integrals $t(a) = \int_0^a \frac{\mathrm{d}a'}{a' H(a')}$ are evaluated across cosmic epochs from $a = 0.10$ to $a = 3.00$ following the **Master Equation Saturation Timescale Matching** <Ref id="22.4.3" label="§22.4.3" /> framework.
+3.  **Verification:** The coincidence window duration $\Delta \ln a$ is compared against the analytical prediction $\frac{2}{3}\ln(10) \approx 1.535057$, and the physical duration $\Delta t = 18.19\text{ Gyr}$ is computed.
 
 ```python title="code/repo/python/21.4.4.2.py"
-# §21.4.4.2  -  Coincidence Phase Portrait Integration
+# §22.4.4.2  -  Coincidence Phase Portrait Integration
 # Solves autonomous cosmological phase flow and computes coincidence epoch duration
 
 import numpy as np
@@ -12887,7 +12945,7 @@ import pandas as pd
 from scipy.integrate import quad
 
 def run_coincidence_phase_portrait():
-    # Cosmological Parameters (Planck 2020 / Chapter 20 benchmarks)
+    # Cosmological Parameters (Planck 2020 / Chapter 21 benchmarks)
     h = 0.6736
     H0_kms = 67.36
     H0_s = H0_kms * 1000.0 / 3.085677581e22
@@ -12897,7 +12955,7 @@ def run_coincidence_phase_portrait():
     Omega_m0 = 0.3138
     Omega_L0 = 1.0 - Omega_m0
 
-    # 1. Exact Analytical Cosmic Time t(a) via arcsinh (§21.4.4.1)
+    # 1. Exact Analytical Cosmic Time t(a) via arcsinh (§22.4.4.1)
     def cosmic_time_analytical_Gyr(a):
         if a <= 0:
             return 0.0
@@ -12966,7 +13024,7 @@ def run_coincidence_phase_portrait():
 
     output_lines = [
         "-" * 78,
-        "§21.4.4.2 Coincidence Phase Portrait Integration & Epoch Duration",
+        "§22.4.4.2 Coincidence Phase Portrait Integration & Epoch Duration",
         "-" * 78,
         f"Present Epoch Cosmic Age t0: {cosmic_time_analytical_Gyr(1.0):.2f} Gyr (Hubble Time 1/H0 = {inv_H0_Gyr:.2f} Gyr)",
         f"Matter-Vacuum Crossover Redshift z_cross: {(1.0/a_cross - 1.0):.4f} (t_cross = {cosmic_time_analytical_Gyr(a_cross):.2f} Gyr)",
@@ -12989,9 +13047,11 @@ if __name__ == "__main__":
     run_coincidence_phase_portrait()
 ```
 
+
+**Simulation Results:**
 ```text title="code/repo/python/outputs/21.4.4.2.txt"
 ------------------------------------------------------------------------------
-§21.4.4.2 Coincidence Phase Portrait Integration & Epoch Duration
+§22.4.4.2 Coincidence Phase Portrait Integration & Epoch Duration
 ------------------------------------------------------------------------------
 Present Epoch Cosmic Age t0: 13.82 Gyr (Hubble Time 1/H0 = 14.52 Gyr)
 Matter-Vacuum Crossover Redshift z_cross: 0.2980 (t_cross = 10.30 Gyr)
@@ -13012,9 +13072,11 @@ status: pass
 ------------------------------------------------------------------------------
 ```
 
+**Conclusion:**
+
 The numerical solution confirms that the matter-vacuum crossover occurred at $z \approx 0.298$ ($10.30\text{ Gyr}$ after the Big Bang), and that the coincidence window spans from $z = 1.796$ to $z = -0.398$, representing an 18.19-billion-year epoch.
 
-### 21.4.4.3 Commentary: Broad Crossover Window Duration {#21.4.4.3}
+### 22.4.4.3 Commentary: Broad Crossover Window Duration {#22.4.4.3}
 
 :::info[**Coincidence Era as a Prolonged Cosmological State**]
 :::
@@ -13027,50 +13089,50 @@ The duration of this crossover plateau demonstrates that matter-vacuum equality 
 
 ---
 
-### 21.4.5 Proof: Cosmic Coincidence Dynamical Resolution {#21.4.5}
+### 22.4.5 Proof: Cosmic Coincidence Dynamical Resolution {#22.4.5}
 
 :::tip[**Direct Synthesis of Autonomous Flow, Relaxation Timescale, and Crossover Duration via Cosmological Phase Portrait**]
 :::
 
 **I. Inevitable Phase Trajectory**
 
-From the **Autonomous Matter-Vacuum Expansion System** <Ref id="21.4.2" label="§21.4.2" /> formulation, any flat expanding universe containing matter and vacuum creation pressure must transit monotonically from $\Omega_m = 1$ to $\Omega_m = 0$, passing through equality $\Omega_m = \Omega_\Lambda = 0.5$.
+From the **Autonomous Matter-Vacuum Expansion System** <Ref id="22.4.2" label="§22.4.2" /> formulation, any flat expanding universe containing matter and vacuum creation pressure must transit monotonically from $\Omega_m = 1$ to $\Omega_m = 0$, passing through equality $\Omega_m = \Omega_\Lambda = 0.5$.
 
 **II. Saturation Timescale Matching**
 
-From the **Master Equation Saturation Timescale Matching** <Ref id="21.4.3" label="§21.4.3" /> derivation, the time required for the causal graph to reach the stable homeostatic attractor $\rho^* = 0.037061$ is $t_{\text{sat}} \approx 13.8\text{ Gyr}$, which matches the observed Hubble time $H_0^{-1}$.
+From the **Master Equation Saturation Timescale Matching** <Ref id="22.4.3" label="§22.4.3" /> derivation, the time required for the causal graph to reach the stable homeostatic attractor $\rho^* = 0.037061$ is $t_{\text{sat}} \approx 13.8\text{ Gyr}$, which matches the observed Hubble time $H_0^{-1}$.
 
 **III. Breadth of Habitable Window**
 
-From the **Extended Crossover Epoch Duration** <Ref id="21.4.4" label="§21.4.4" /> proof, the coincidence window spans $\Delta \ln a = \frac{2}{3}\ln(10) \approx 1.535$ $e$-folds and lasts $\Delta t \approx 18.2\text{ Gyr}$. Because this window encompasses the epoch of stellar nucleosynthesis and planet formation, the coincidence $\Omega_m \sim \Omega_\Lambda$ is a natural thermodynamic feature of the universe.
+From the **Extended Crossover Epoch Duration** <Ref id="22.4.4" label="§22.4.4" /> proof, the coincidence window spans $\Delta \ln a = \frac{2}{3}\ln(10) \approx 1.535$ $e$-folds and lasts $\Delta t \approx 18.2\text{ Gyr}$. Because this window encompasses the epoch of stellar nucleosynthesis and planet formation, the coincidence $\Omega_m \sim \Omega_\Lambda$ is a natural thermodynamic feature of the universe.
 
 Q.E.D.
 
 ---
 
-### 21.4.Z Implications and Synthesis {#21.4.Z}
+### 22.4.Z Implications and Synthesis {#22.4.Z}
 
 :::note[**Cosmic Coincidence and Attractor Dynamics Synthesis**]
 :::
 
-A dynamic resolution of the Cosmic Coincidence Problem is established by the **Cosmic Coincidence Dynamical Resolution** <Ref id="21.4.1" label="§21.4.1" /> derivation. By analyzing cosmological expansion as an autonomous dynamical system governed by Master Equation creation kinetics, the framework demonstrates that the present equality between matter and vacuum energy densities ($\Omega_m \sim \Omega_\Lambda$) is a natural outcome of spacetime relaxation rather than an improbable fine-tuning.
+A dynamic resolution of the Cosmic Coincidence Problem is established by the **Cosmic Coincidence Dynamical Resolution** <Ref id="22.4.1" label="§22.4.1" /> derivation. By analyzing cosmological expansion as an autonomous dynamical system governed by Master Equation creation kinetics, the framework demonstrates that the present equality between matter and vacuum energy densities ($\Omega_m \sim \Omega_\Lambda$) is a natural outcome of spacetime relaxation rather than an improbable fine-tuning.
 
-This alignment is rooted in the **Autonomous Matter-Vacuum Expansion System** <Ref id="21.4.2" label="§21.4.2" /> and **Master Equation Saturation Timescale Matching** <Ref id="21.4.3" label="§21.4.3" />. Because matter dilutes continuously while vacuum creation pressure remains constant, the universe inevitably traverses a crossover epoch at $z \approx 0.298$. The timescale for the graph to reach homeostatic equilibrium ($t_{\text{sat}} \approx 13.8\text{ Gyr}$) synchronizes this crossover with the current age of the universe.
+This alignment is rooted in the **Autonomous Matter-Vacuum Expansion System** <Ref id="22.4.2" label="§22.4.2" /> and **Master Equation Saturation Timescale Matching** <Ref id="22.4.3" label="§22.4.3" />. Because matter dilutes continuously while vacuum creation pressure remains constant, the universe inevitably traverses a crossover epoch at $z \approx 0.298$. The timescale for the graph to reach homeostatic equilibrium ($t_{\text{sat}} \approx 13.8\text{ Gyr}$) synchronizes this crossover with the current age of the universe.
 
-Furthermore, the **Extended Crossover Epoch Duration** <Ref id="21.4.4" label="§21.4.4" /> derivation proves that the coincidence regime ($0.1 \le \Omega_m/\Omega_\Lambda \le 10$) spans $\Delta \ln a \approx 1.54$ $e$-folds, lasting over 18.2 billion years ($z \in [-0.398, 1.796]$). This prolonged duration encompasses the entire active stellar and planetary epoch, proving that observers naturally emerge during the coincidence plateau. This completes the analysis of cosmological dark sector relics, establishing the bridge to the study of dense topological condensates and singular collapse in **Chapter 22**.
+Furthermore, the **Extended Crossover Epoch Duration** <Ref id="22.4.4" label="§22.4.4" /> derivation proves that the coincidence regime ($0.1 \le \Omega_m/\Omega_\Lambda \le 10$) spans $\Delta \ln a \approx 1.54$ $e$-folds, lasting over 18.2 billion years ($z \in [-0.398, 1.796]$). This prolonged duration encompasses the entire active stellar and planetary epoch, proving that observers naturally emerge during the coincidence plateau. This completes the analysis of cosmological dark sector relics, establishing the bridge to the study of dense topological condensates and singular collapse in **Chapter 23**.
 
 ---
 
-## 21.5 Formal Synthesis {#21.5}
+## 22.5 Formal Synthesis {#22.5}
 
-:::note[**End of Chapter 21**]
+:::note[**End of Chapter 22**]
 :::
 
 The structural bedrock of the cosmological dark sector is anchored in the homological stability of 4-strand topological braid defects and the thermodynamic equilibrium of the Master Equation. Rather than postulating undiscovered particle families or fine-tuned scalar potentials, Quantum Braid Dynamics demonstrates that dark matter and dark energy are mandatory geometric consequences of discrete spacetime emergence. Dark matter arises as unreduced 4-strand braid configurations nucleated during the dimensional crystallization phase transition, while dark energy represents the active 3-cycle creation current required to sustain the homeostatic vacuum attractor density $\rho^* \approx 0.037061$.
 
 Dynamic enforcement of these topological structures guarantees both the stability and the cosmological scaling of the dark sector. Because 4-strand defects lie strictly outside the 3-strand representation space of the Standard Model gauge group, their gauge generator matrix elements vanish identically, ensuring total electromagnetic and strong sterility. Their ground-state mass $m_{B_4} \approx 5.03\text{ GeV}$ is fixed by the Topological Mass Functional, while trivalent node equipartition sets the primordial freeze-out number density to exact parity ($n_{B_4}/n_B = 1.000$), directly deriving the observed mass density ratio $\Omega_{DM}/\Omega_B \approx 5.36$. Simultaneously, the continuous generation of unpinned spatial cycles contributes an isotropic negative pressure $P_{vac} = -\rho_{vac} c^2$ to the stress-energy tensor, preserving $w = -1.000$ identically without cosmic dilution, while holographic horizon constraints suppress the macroscopic vacuum energy density by 122 orders of magnitude.
 
-This pre-geometric formulation resolves longstanding cosmological puzzles by identifying the dark sector as direct macroscopic fossils of the quantum graph. The absence of GZK photopion attenuation for ultra-high-energy cosmic rays is proven to result from the gauge sterility of accelerated $B_4$ relics, allowing unimpeded propagation across gigaparsec baselines before initiating extensive air showers through geometric contact in Earth's atmosphere. Furthermore, the Cosmic Coincidence Problem is dynamically resolved by the Master Equation saturation timescale $t_{\text{sat}} \approx 13.8\text{ Gyr}$, which creates an extended coincidence plateau lasting over 18 billion years. Having established how topological defects and vacuum creation currents govern the diffuse cosmological cosmos, the monograph transitions in Chapter 22 to the opposite regime: the behavior of dense topological condensates under extreme gravitational compression and black hole singularity avoidance.
+This pre-geometric formulation resolves longstanding cosmological puzzles by identifying the dark sector as direct macroscopic fossils of the quantum graph. The absence of GZK photopion attenuation for ultra-high-energy cosmic rays is proven to result from the gauge sterility of accelerated $B_4$ relics, allowing unimpeded propagation across gigaparsec baselines before initiating extensive air showers through geometric contact in Earth's atmosphere. Furthermore, the Cosmic Coincidence Problem is dynamically resolved by the Master Equation saturation timescale $t_{\text{sat}} \approx 13.8\text{ Gyr}$, which creates an extended coincidence plateau lasting over 18 billion years. Having established how topological defects and vacuum creation currents govern the diffuse cosmological cosmos, the monograph transitions in Chapter 23 to the opposite regime: the behavior of dense topological condensates under extreme gravitational compression and black hole singularity avoidance.
 
 ---
 
@@ -13078,34 +13140,34 @@ This pre-geometric formulation resolves longstanding cosmological puzzles by ide
 
 | Symbol | Description | Context / First Used |
 | :--- | :--- | :--- |
-| $\Omega_{DM}/\Omega_B$ | Dark-to-baryonic cosmic mass density ratio ($\approx 5.36$) | [§21.1](/monograph/output/relics/21.1/#21.1) |
-| $n_{B_4}/n_B$ | Primordial freeze-out 4-strand defect-to-baryon number ratio ($1.000$) | [§21.1.1](/monograph/output/relics/21.1/#21.1.1) |
-| $\Omega_{\text{DM}}$ | Cold dark matter cosmic density parameter | [§21.1.1](/monograph/output/relics/21.1/#21.1.1) |
-| $B_4$ | Four-strand braid group topological dark relic sector | [§21.1.2](/monograph/output/relics/21.1/#21.1.2) |
-| $\beta_4$ | Gauge-sterile 4-strand topological dark matter braid defect | [§21.1.2](/monograph/output/relics/21.1/#21.1.2) |
-| $H_1(G \setminus K, \mathbb{Z})$ | First graph complement homology group protecting 4-strand relic stability | [§21.1.2.1](/monograph/output/relics/21.1/#21.1.2.1) |
-| $\hat{T}^a$ | Standard Model gauge generator annihilating sterile 4-strand relic states | [§21.1.3](/monograph/output/relics/21.1/#21.1.3) |
-| $m_{B_4}$ | Ground-state rest mass of 4-strand dark relic ($= 5.0265\text{ GeV}$) | [§21.1.4](/monograph/output/relics/21.1/#21.1.4) |
-| $\kappa_H$ | Hadronic / crystallization scale mass quantum ($\approx 314.159\text{ MeV}$) | [§21.1.4](/monograph/output/relics/21.1/#21.1.4) |
-| $C[\beta_4]$ | Crossing complexity of minimal 4-strand defect ($=16$) | [§21.1.4](/monograph/output/relics/21.1/#21.1.4) |
-| $n_{B_4}$ | Volumetric number density of 4-strand dark relics | [§21.1.5](/monograph/output/relics/21.1/#21.1.5) |
-| $\xi(t_{\text{cryst}})$ | Kibble-Zurek topological correlation length at crystallization freeze-out | [§21.1.5](/monograph/output/relics/21.1/#21.1.5) |
-| $\rho_{vac}$ | Holographic vacuum energy density ($\approx 10^{-122} \rho_{Pl}$) | [§21.2.1](/monograph/output/relics/21.2/#21.2.1) |
-| $P_{vac}$ | Master Equation vacuum negative isotropic pressure ($-\rho_{vac} c^2$) | [§21.2.1](/monograph/output/relics/21.2/#21.2.1) |
-| $w$ | Dark energy equation of state parameter ($= -1.000$) | [§21.2.1](/monograph/output/relics/21.2/#21.2.1) |
-| $L_{IR}$ | Cosmological holographic infrared horizon radius ($c H_0^{-1}$) | [§21.2.1](/monograph/output/relics/21.2/#21.2.1) |
-| $J_+$ | Equilibrium unpinned 3-cycle creation current density ($\approx 0.0256\text{ cycles/tick/node}$) | [§21.2.2](/monograph/output/relics/21.2/#21.2.2) |
-| $\sigma_{\text{geom}}$ | Atmospheric hadronic-scale geometric contact cross section ($\approx 30\text{ mb}$) | [§21.3.1](/monograph/output/relics/21.3/#21.3.1) |
-| $\lambda_{\text{CMB}}$ | Relic mean free path through CMB photon bath ($\to \infty$) | [§21.3.1](/monograph/output/relics/21.3/#21.3.1) |
-| $\sigma_{\text{SI}}$ | Spin-independent dark matter-nucleon scattering cross section | [§21.3.6.2](/monograph/output/relics/21.3/#21.3.6.2) |
-| $t_{\text{sat}}$ | Master Equation attractor saturation timescale ($\approx 13.8\text{ Gyr}$) | [§21.4.3](/monograph/output/relics/21.4/#21.4.3) |
-| $\Delta \ln a$ | Cosmic coincidence window expansion duration ($= 1.535$ $e$-folds) | [§21.4.4](/monograph/output/relics/21.4/#21.4.4) |
+| $\Omega_{DM}/\Omega_B$ | Dark-to-baryonic cosmic mass density ratio ($\approx 5.36$) | [§22.1](/monograph/output/relics/22.1/#22.1) |
+| $n_{B_4}/n_B$ | Primordial freeze-out 4-strand defect-to-baryon number ratio ($1.000$) | [§22.1.1](/monograph/output/relics/22.1/#22.1.1) |
+| $\Omega_{\text{DM}}$ | Cold dark matter cosmic density parameter | [§22.1.1](/monograph/output/relics/22.1/#22.1.1) |
+| $B_4$ | Four-strand braid group topological dark relic sector | [§22.1.2](/monograph/output/relics/22.1/#22.1.2) |
+| $\beta_4$ | Gauge-sterile 4-strand topological dark matter braid defect | [§22.1.2](/monograph/output/relics/22.1/#22.1.2) |
+| $H_1(G \setminus K, \mathbb{Z})$ | First graph complement homology group protecting 4-strand relic stability | [§22.1.2.1](/monograph/output/relics/22.1/#22.1.2.1) |
+| $\hat{T}^a$ | Standard Model gauge generator annihilating sterile 4-strand relic states | [§22.1.3](/monograph/output/relics/22.1/#22.1.3) |
+| $m_{B_4}$ | Ground-state rest mass of 4-strand dark relic ($= 5.0265\text{ GeV}$) | [§22.1.4](/monograph/output/relics/22.1/#22.1.4) |
+| $\kappa_H$ | Hadronic / crystallization scale mass quantum ($\approx 314.159\text{ MeV}$) | [§22.1.4](/monograph/output/relics/22.1/#22.1.4) |
+| $C[\beta_4]$ | Crossing complexity of minimal 4-strand defect ($=16$) | [§22.1.4](/monograph/output/relics/22.1/#22.1.4) |
+| $n_{B_4}$ | Volumetric number density of 4-strand dark relics | [§22.1.5](/monograph/output/relics/22.1/#22.1.5) |
+| $\xi(t_{\text{cryst}})$ | Kibble-Zurek topological correlation length at crystallization freeze-out | [§22.1.5](/monograph/output/relics/22.1/#22.1.5) |
+| $\rho_{vac}$ | Holographic vacuum energy density ($\approx 10^{-122} \rho_{Pl}$) | [§22.2.1](/monograph/output/relics/22.2/#22.2.1) |
+| $P_{vac}$ | Master Equation vacuum negative isotropic pressure ($-\rho_{vac} c^2$) | [§22.2.1](/monograph/output/relics/22.2/#22.2.1) |
+| $w$ | Dark energy equation of state parameter ($= -1.000$) | [§22.2.1](/monograph/output/relics/22.2/#22.2.1) |
+| $L_{IR}$ | Cosmological holographic infrared horizon radius ($c H_0^{-1}$) | [§22.2.1](/monograph/output/relics/22.2/#22.2.1) |
+| $J_+$ | Equilibrium unpinned 3-cycle creation current density ($\approx 0.0256\text{ cycles/tick/node}$) | [§22.2.2](/monograph/output/relics/22.2/#22.2.2) |
+| $\sigma_{\text{geom}}$ | Atmospheric hadronic-scale geometric contact cross section ($\approx 30\text{ mb}$) | [§22.3.1](/monograph/output/relics/22.3/#22.3.1) |
+| $\lambda_{\text{CMB}}$ | Relic mean free path through CMB photon bath ($\to \infty$) | [§22.3.1](/monograph/output/relics/22.3/#22.3.1) |
+| $\sigma_{\text{SI}}$ | Spin-independent dark matter-nucleon scattering cross section | [§22.3.6.2](/monograph/output/relics/22.3/#22.3.6.2) |
+| $t_{\text{sat}}$ | Master Equation attractor saturation timescale ($\approx 13.8\text{ Gyr}$) | [§22.4.3](/monograph/output/relics/22.4/#22.4.3) |
+| $\Delta \ln a$ | Cosmic coincidence window expansion duration ($= 1.535$ $e$-folds) | [§22.4.4](/monograph/output/relics/22.4/#22.4.4) |
 
 ---
 
 ---
 
-# Chapter 22: Singularities & Condensates (Extremes)
+# Chapter 23: Singularities & Condensates (Extremes)
 
 Classical general relativity predicts that gravitational collapse inevitably terminates in geometric singularities, where curvature invariants diverge and the smooth metric description of spacetime completely breaks down. Semiclassical quantum field theory attempts to resolve these infinities through backreaction and horizon radiation, yet standard continuum formulations cannot prevent ultraviolet divergences without introducing ad-hoc regulators or background-dependent strings. In Quantum Braid Dynamics, spacetime is not a smooth continuum but a discrete directed acyclic graph evolving through local topological rewrites under strict thermodynamic balance. Stripping away the assumption of a continuous background forces us to confront how microscopic graph constraints regulate extreme gravitational collapse without geometric breakdown.
 
@@ -13123,7 +13185,7 @@ We resolve this foundational crisis by proving the Singularity Avoidance Theorem
 
 ---
 
-## 22.1 Saturated Core States {#22.1}
+## 23.1 Saturated Core States {#23.1}
 
 Gravitational collapse represents the most demanding regime in physical theory, where the smooth geometry of general relativity crashes into infinite curvature divergences and broken causal predictability. In a relational network, the concentration of mass-energy translates into an intense localization of causal edge additions and topological 3-cycle nucleations. The primary challenge is to demonstrate how discrete graph dynamics halt this runaway accumulation without inserting artificial repulsive potentials by hand, proving that singularity avoidance is an inevitable consequence of discrete equilibrium dynamics.
 
@@ -13133,7 +13195,7 @@ We resolve this limitation by constructing the Saturated Core State from the hom
 
 ---
 
-### 22.1.1 Definition: Saturated Graph Core {#22.1.1}
+### 23.1.1 Definition: Saturated Graph Core {#23.1.1}
 
 :::tip[**Definition of the Saturated Graph Core via Critical Cycle Density and Steric Suppression**]
 :::
@@ -13146,18 +13208,18 @@ $$
 
 where $\mu_0 = 1/\sqrt{2\pi} \approx 0.3989$ is the steric friction coefficient established in the **Master Equation** <Ref id="5.2" label="§5.2" />. The core boundary $\partial \mathcal{C}_{\text{core}}$ is the set of directed edges in $E$ connecting $V_{\text{core}}$ to the exterior vertex set $V \setminus V_{\text{core}}$.
 
-### 22.1.1.1 Commentary: Saturated Graph Core {#22.1.1.1}
+### 23.1.1.1 Commentary: Saturated Graph Core {#23.1.1.1}
 
 :::info[**Structural Properties of the Saturated Graph Core in Gravitational Infall**]
 :::
 
-The **Saturated Graph Core** <Ref id="22.1.1" label="§22.1.1" /> defines the microscopic state of matter and geometry at the extreme limit of gravitational compression. In classical general relativity, an infalling mass distribution continues to contract indefinitely until all matter is concentrated into a mathematical point of zero volume and infinite density. In Quantum Braid Dynamics, this unphysical divergence is replaced by a structural phase boundary where the causal graph reaches its maximal informational packing limit.
+The **Saturated Graph Core** <Ref id="23.1.1" label="§23.1.1" /> defines the microscopic state of matter and geometry at the extreme limit of gravitational compression. In classical general relativity, an infalling mass distribution continues to contract indefinitely until all matter is concentrated into a mathematical point of zero volume and infinite density. In Quantum Braid Dynamics, this unphysical divergence is replaced by a structural phase boundary where the causal graph reaches its maximal informational packing limit.
 
 Within the core subgraph $\mathcal{C}_{\text{core}}$, the local concentration of directed 3-cycles exhausts the available graph degrees of freedom required to nucleate additional geometric quanta. The critical density threshold $\rho_{\text{crit}} = 1/(6\mu_0)$ acts as an incompressible informational ceiling, transforming the collapse process into an ordered crystallization. Rather than destroying the underlying spacetime fabric, the graph forms a stable, maximum-entropy core that stores the infalling matter complexity across its boundary links.
 
 ---
 
-### 22.1.2 Theorem: Saturated Core Crystallization {#22.1.2}
+### 23.1.2 Theorem: Saturated Core Crystallization {#23.1.2}
 
 :::info[**Formal Characterization of Singularity Avoidance through Critical Density Saturation and Curvature Bounding**]
 :::
@@ -13170,7 +13232,7 @@ $$
 
 precluding point-like geometric singularities and curvature divergences in the emergent spacetime.
 
-### 22.1.2.1 Commentary: Argument Outline {#22.1.2.1}
+### 23.1.2.1 Commentary: Argument Outline {#23.1.2.1}
 
 :::tip[**Structure of the Saturated Core Crystallization Argument via Steric Damping, Density Stability, and Curvature Bounding**]
 :::
@@ -13210,7 +13272,7 @@ The proof proceeds by construction, establishing that non-linear steric damping 
 
 ---
 
-### 22.1.3 Lemma: Steric Exponential Damping of Rewrite Rates {#22.1.3}
+### 23.1.3 Lemma: Steric Exponential Damping of Rewrite Rates {#23.1.3}
 
 :::info[**Exponential Suppression of Addition Probabilities via Steric Damping**]
 :::
@@ -13223,7 +13285,7 @@ $$
 
 yielding exponential suppression of local graph expansion as $\rho_3(v) \to \rho_{\text{crit}}$.
 
-### 22.1.3.1 Proof: Steric Exponential Damping of Rewrite Rates {#22.1.3.1}
+### 23.1.3.1 Proof: Steric Exponential Damping of Rewrite Rates {#23.1.3.1}
 
 :::tip[**Derivation of Rate Suppression via Master Equation Exponential Bounds**]
 :::
@@ -13260,7 +13322,7 @@ As the local density approaches the critical saturation threshold $\rho_{\text{c
 
 Q.E.D.
 
-### 22.1.3.2 Commentary: Steric Friction Mechanism {#22.1.3.2}
+### 23.1.3.2 Commentary: Steric Friction Mechanism {#23.1.3.2}
 
 :::info[**Physical Role of Steric Friction in Halting Graph Overcrowding**]
 :::
@@ -13271,7 +13333,7 @@ As gravitational collapse concentrates these braid structures, the local density
 
 ---
 
-### 22.1.4 Lemma: Critical Density Fixed Point Incompressibility {#22.1.4}
+### 23.1.4 Lemma: Critical Density Fixed Point Incompressibility {#23.1.4}
 
 :::info[**Asymptotic Stability of the Saturated Core Fixed Point via Lyapunov Analysis**]
 :::
@@ -13284,7 +13346,7 @@ $$
 
 rendering the saturated core dynamically incompressible.
 
-### 22.1.4.1 Proof: Critical Density Fixed Point Incompressibility {#22.1.4.1}
+### 23.1.4.1 Proof: Critical Density Fixed Point Incompressibility {#23.1.4.1}
 
 :::tip[**Verification of Incompressibility via Negative Jacobian Eigenvalues**]
 :::
@@ -13327,11 +13389,11 @@ $$
 
 **IV. Lyapunov Stability and Incompressibility**
 
-By **Steric Exponential Damping of Rewrite Rates** <Ref id="22.1.3" label="§22.1.3" />, because $\mathcal{J}(\rho_{\text{crit}}) \le -2.624 < 0$ holds for all non-negative infall fluxes $J_{\text{infall}} \ge 0$, any positive density perturbation $\delta \rho_3 > 0$ yields $\dot{\rho}_3 < 0$, driving the system back toward $\rho_{\text{crit}}$. Therefore, the saturated graph core is dynamically stable and mechanically incompressible.
+By **Steric Exponential Damping of Rewrite Rates** <Ref id="23.1.3" label="§23.1.3" />, because $\mathcal{J}(\rho_{\text{crit}}) \le -2.624 < 0$ holds for all non-negative infall fluxes $J_{\text{infall}} \ge 0$, any positive density perturbation $\delta \rho_3 > 0$ yields $\dot{\rho}_3 < 0$, driving the system back toward $\rho_{\text{crit}}$. Therefore, the saturated graph core is dynamically stable and mechanically incompressible.
 
 Q.E.D.
 
-### 22.1.4.2 Commentary: Incompressibility and Core Equilibrium {#22.1.4.2}
+### 23.1.4.2 Commentary: Incompressibility and Core Equilibrium {#23.1.4.2}
 
 :::info[**Ontological Status of Incompressible Core Crystals**]
 :::
@@ -13342,7 +13404,7 @@ When gravitational collapse concentrates mass-energy to the critical threshold $
 
 ---
 
-### 22.1.5 Lemma: Curvature Monotonicity with Density {#22.1.5}
+### 23.1.5 Lemma: Curvature Monotonicity with Density {#23.1.5}
 
 :::info[**Monotonic Scaling of Causal Ollivier-Ricci Curvature via Local 3-Cycle Density**]
 :::
@@ -13355,7 +13417,7 @@ $$
 
 establishing that localized mass-energy accumulation manifests as positive discrete spacetime curvature.
 
-### 22.1.5.1 Proof: Curvature Monotonicity with Density {#22.1.5.1}
+### 23.1.5.1 Proof: Curvature Monotonicity with Density {#23.1.5.1}
 
 :::tip[**Derivation of Curvature Monotonicity via Optimal Transport Cost**]
 :::
@@ -13394,7 +13456,7 @@ $$
 K(u,v) = 1 - \frac{\ell_0 \left(1 - \frac{\rho_3(u,v)}{2\rho_{\text{crit}}}\right)}{\ell_0} = \frac{\rho_3(u,v)}{2\rho_{\text{crit}}}
 $$
 
-In accordance with **Saturated Graph Core** <Ref id="22.1.1" label="§22.1.1" />, taking the partial derivative with respect to $\rho_3$ yields:
+In accordance with **Saturated Graph Core** <Ref id="23.1.1" label="§23.1.1" />, taking the partial derivative with respect to $\rho_3$ yields:
 
 $$
 \frac{\partial K(u,v)}{\partial \rho_3} = \frac{1}{2\rho_{\text{crit}}} > 0
@@ -13404,7 +13466,7 @@ Therefore, discrete Causal Ollivier-Ricci curvature scales strictly monotonicall
 
 Q.E.D.
 
-### 22.1.5.2 Commentary: Curvature and Information Density {#22.1.5.2}
+### 23.1.5.2 Commentary: Curvature and Information Density {#23.1.5.2}
 
 :::info[**Geometric Coupling between Cycle Density and Manifold Curvature**]
 :::
@@ -13415,7 +13477,7 @@ When a region accumulates matter, the causal neighborhoods of adjacent vertices 
 
 ---
 
-### 22.1.6 Lemma: Bounded Discrete Causal Curvature {#22.1.6}
+### 23.1.6 Lemma: Bounded Discrete Causal Curvature {#23.1.6}
 
 :::info[**Strict Upper Bounding of Sectional and Scalar Curvature via Saturated Transport Overlaps**]
 :::
@@ -13428,14 +13490,14 @@ $$
 
 precluding curvature divergences across all physical states.
 
-### 22.1.6.1 Proof: Bounded Discrete Causal Curvature {#22.1.6.1}
+### 23.1.6.1 Proof: Bounded Discrete Causal Curvature {#23.1.6.1}
 
 :::tip[**Bounding of Discrete Curvature via Maximum Wasserstein Overlap**]
 :::
 
 **I. Optimal Transport Distance Lower Bound**
 
-In accordance with **Curvature Monotonicity with Density** <Ref id="22.1.5" label="§22.1.5" />, let $(u,v) \in E$ be any directed causal edge in $G_t$. The 1-Wasserstein transport distance $W_1(\mu_u, \mu_v)$ between normalized probability measures $\mu_u, \mu_v \in \mathcal{P}(V)$ is defined on the metric space $(V, d)$ where graph distances are strictly non-negative ($d(x,y) \ge 0$). Consequently, the transport distance is bounded below:
+In accordance with **Curvature Monotonicity with Density** <Ref id="23.1.5" label="§23.1.5" />, let $(u,v) \in E$ be any directed causal edge in $G_t$. The 1-Wasserstein transport distance $W_1(\mu_u, \mu_v)$ between normalized probability measures $\mu_u, \mu_v \in \mathcal{P}(V)$ is defined on the metric space $(V, d)$ where graph distances are strictly non-negative ($d(x,y) \ge 0$). Consequently, the transport distance is bounded below:
 
 $$
 W_1(\mu_u, \mu_v) = \inf_{\pi \in \Pi(\mu_u, \mu_v)} \int_{V \times V} d(x,y) \, \mathrm{d}\pi(x,y) \ge 0
@@ -13469,7 +13531,7 @@ Because $\ell_0 = \ell_P > 0$ is the invariant Planck scale of the substrate, th
 
 Q.E.D.
 
-### 22.1.6.2 Commentary: Elimination of Geometric Singularities {#22.1.6.2}
+### 23.1.6.2 Commentary: Elimination of Geometric Singularities {#23.1.6.2}
 
 :::info[**Resolution of Curvature Divergences in Discrete Spacetime**]
 :::
@@ -13480,7 +13542,7 @@ In QBD, the curvature bound is not an arbitrary UV regulator inserted post-hoc. 
 
 ---
 
-### 22.1.7 Lemma: Vanishing of Emergent Coordinate Lapse {#22.1.7}
+### 23.1.7 Lemma: Vanishing of Emergent Coordinate Lapse {#23.1.7}
 
 :::info[**Vanishing of the Coordinate Lapse Function via Critical Core Saturation**]
 :::
@@ -13493,7 +13555,7 @@ $$
 
 freezing the coordinate update rate of the core relative to exterior asymptotic observers.
 
-### 22.1.7.1 Proof: Vanishing of Emergent Coordinate Lapse {#22.1.7.1}
+### 23.1.7.1 Proof: Vanishing of Emergent Coordinate Lapse {#23.1.7.1}
 
 :::tip[**Derivation of Lapse Vanishing via Logical Depth and Proper Time Scaling**]
 :::
@@ -13508,7 +13570,7 @@ $$
 
 **II. Coupling to Rewrite Acceptance Rate**
 
-Proper time along a causal path advances only when successful topological graph updates occur. By **Steric Exponential Damping of Rewrite Rates** <Ref id="22.1.3" label="§22.1.3" />, the local update rate per sequencer tick is proportional to the available rewrite channel capacity:
+Proper time along a causal path advances only when successful topological graph updates occur. By **Steric Exponential Damping of Rewrite Rates** <Ref id="23.1.3" label="§23.1.3" />, the local update rate per sequencer tick is proportional to the available rewrite channel capacity:
 
 $$
 \frac{\Delta H(e)}{\Delta t_L} \propto \sqrt{\max\left(0, 1 - \frac{\rho_3(x)}{\rho_{\text{crit}}}\right)}
@@ -13528,7 +13590,7 @@ Because $N(x) \to 0$, the interval of proper time accumulated per coordinate seq
 
 Q.E.D.
 
-### 22.1.7.2 Commentary: Temporal Freezing at Core Saturation {#22.1.7.2}
+### 23.1.7.2 Commentary: Temporal Freezing at Core Saturation {#23.1.7.2}
 
 :::info[**Physical Manifestation of Coordinate Time Freezing in Saturated Cores**]
 :::
@@ -13539,7 +13601,7 @@ As a matter cluster collapses toward critical saturation, the graph requires exp
 
 ---
 
-### 22.1.8 Lemma: Non-Zero Core Volume Lower Bound {#22.1.8}
+### 23.1.8 Lemma: Non-Zero Core Volume Lower Bound {#23.1.8}
 
 :::info[**Strict Positivity of Core Spatial Volume via Mass Conservation**]
 :::
@@ -13552,7 +13614,7 @@ $$
 
 guaranteeing a finite spatial radius for all non-zero mass systems.
 
-### 22.1.8.1 Proof: Non-Zero Core Volume Lower Bound {#22.1.8.1}
+### 23.1.8.1 Proof: Non-Zero Core Volume Lower Bound {#23.1.8.1}
 
 :::tip[**Establishment of Volume Floor via Topological Mass Functional**]
 :::
@@ -13569,7 +13631,7 @@ where $\kappa_m > 0$ represents the topological energy per unit cycle complexity
 
 **II. Core Volume Bounding**
 
-By **Critical Density Fixed Point Incompressibility** <Ref id="22.1.4" label="§22.1.4" />, the maximum cycle density anywhere in the spatial domain is strictly bounded by $\rho_3(x) \le \rho_{\text{crit}}$. This yields the inequality:
+By **Critical Density Fixed Point Incompressibility** <Ref id="23.1.4" label="§23.1.4" />, the maximum cycle density anywhere in the spatial domain is strictly bounded by $\rho_3(x) \le \rho_{\text{crit}}$. This yields the inequality:
 
 $$
 M = \kappa_m \int_{\Sigma_{\text{core}}} \rho_3(x) \, \mathrm{d}^3 x \le \kappa_m \rho_{\text{crit}} \int_{\Sigma_{\text{core}}} \mathrm{d}^3 x = \kappa_m \rho_{\text{crit}} V_{\text{core}}
@@ -13595,7 +13657,7 @@ Therefore, the saturated core maintains a strictly non-zero spatial volume.
 
 Q.E.D.
 
-### 22.1.8.2 Commentary: Core Volume and Quantum Information Storage {#22.1.8.2}
+### 23.1.8.2 Commentary: Core Volume and Quantum Information Storage {#23.1.8.2}
 
 :::info[**Information-Theoretic Implications of Non-Vanishing Core Volume**]
 :::
@@ -13606,7 +13668,7 @@ In Quantum Braid Dynamics, because each elementary bit of information and unit o
 
 ---
 
-### 22.1.9 Proof: Saturated Core Crystallization {#22.1.9}
+### 23.1.9 Proof: Saturated Core Crystallization {#23.1.9}
 
 :::tip[**Synthesis of Saturated Core Crystallization via Steric Damping, Incompressibility, and Curvature Bounds**]
 :::
@@ -13617,15 +13679,15 @@ Let $G_t$ be a dynamic causal graph undergoing gravitational collapse sourced by
 
 **II. Steric Suppression and Fixed Point Incompressibility**
 
-As local density $\rho_3$ escalates, the rate of candidate edge additions is subjected to exponential friction in accordance with **Steric Exponential Damping of Rewrite Rates** <Ref id="22.1.3" label="§22.1.3" />. When density reaches the critical saturation threshold $\rho_{\text{crit}} = \frac{1}{6\mu_0} \approx 0.4178$, the catalytic deletion current balances creation, establishing asymptotic Lyapunov stability as proven in **Critical Density Fixed Point Incompressibility** <Ref id="22.1.4" label="§22.1.4" />. Consequently, local cycle density is strictly bounded across the entire graph by $\rho_3(v) \le \rho_{\text{crit}}$.
+As local density $\rho_3$ escalates, the rate of candidate edge additions is subjected to exponential friction in accordance with **Steric Exponential Damping of Rewrite Rates** <Ref id="23.1.3" label="§23.1.3" />. When density reaches the critical saturation threshold $\rho_{\text{crit}} = \frac{1}{6\mu_0} \approx 0.4178$, the catalytic deletion current balances creation, establishing asymptotic Lyapunov stability as proven in **Critical Density Fixed Point Incompressibility** <Ref id="23.1.4" label="§23.1.4" />. Consequently, local cycle density is strictly bounded across the entire graph by $\rho_3(v) \le \rho_{\text{crit}}$.
 
 **III. Curvature Monotonicity and Universal Bound**
 
-By **Curvature Monotonicity with Density** <Ref id="22.1.5" label="§22.1.5" />, the emergent Causal Ollivier-Ricci curvature increases monotonically with $\rho_3$. Applying **Bounded Discrete Causal Curvature** <Ref id="22.1.6" label="§22.1.6" />, the maximum Wasserstein transport overlap caps the edge curvature at $K(u,v) \le 1.0$ and the scalar curvature at $R(v) \le 6/\ell_0^2 < \infty$. Geometric curvature divergences are strictly precluded across all spatial slices.
+By **Curvature Monotonicity with Density** <Ref id="23.1.5" label="§23.1.5" />, the emergent Causal Ollivier-Ricci curvature increases monotonically with $\rho_3$. Applying **Bounded Discrete Causal Curvature** <Ref id="23.1.6" label="§23.1.6" />, the maximum Wasserstein transport overlap caps the edge curvature at $K(u,v) \le 1.0$ and the scalar curvature at $R(v) \le 6/\ell_0^2 < \infty$. Geometric curvature divergences are strictly precluded across all spatial slices.
 
 **IV. Coordinate Lapse Freezing and Non-Zero Core Volume**
 
-By **Vanishing of Emergent Coordinate Lapse** <Ref id="22.1.7" label="§22.1.7" />, the coordinate update rate freezes as $\rho_3 \to \rho_{\text{crit}}$, causing the core to decouple from coordinate time advancement ($N \to 0$). Finally, applying **Non-Zero Core Volume Lower Bound** <Ref id="22.1.8" label="§22.1.8" />, total mass conservation enforces an asymptotic core volume $V_{\text{core}} \ge M / (\rho_{\text{crit}} \kappa_m) > 0$.
+By **Vanishing of Emergent Coordinate Lapse** <Ref id="23.1.7" label="§23.1.7" />, the coordinate update rate freezes as $\rho_3 \to \rho_{\text{crit}}$, causing the core to decouple from coordinate time advancement ($N \to 0$). Finally, applying **Non-Zero Core Volume Lower Bound** <Ref id="23.1.8" label="§23.1.8" />, total mass conservation enforces an asymptotic core volume $V_{\text{core}} \ge M / (\rho_{\text{crit}} \kappa_m) > 0$.
 
 **V. Formal Synthesis and Conclusion**
 
@@ -13633,19 +13695,19 @@ Combining the density bound $\rho_3 \le \rho_{\text{crit}}$, the curvature bound
 
 Q.E.D.
 
-### 22.1.9.1 Calculation: Collapse Trajectory and Core Saturation Dynamics {#22.1.9.1}
+### 23.1.9.1 Calculation: Collapse Trajectory and Core Saturation Dynamics {#23.1.9.1}
 
 :::note[**Integration of Collapse Trajectory and Core Saturation Dynamics via Master Equation ODE**]
 :::
 
-Verification of the core saturation and curvature bounding established in the **Saturated Core Crystallization Proof** <Ref id="22.1.9" label="§22.1.9" /> is based on the following protocols:
+Verification of the core saturation and curvature bounding derived in **Saturated Core Crystallization** <Ref id="23.1.9" label="§23.1.9" /> is based on the following protocols:
 
-1.  **System Initialization:** Configure a collapsing spherical matter cluster with total mass $M = 500.0 M_P$, initial radius $R_0 = 40.0 \ell_0$, and initial density set to the vacuum attractor $\rho_0 = 0.037061$ established in **Vacuum Attractor Density** <Ref id="5.4.1" label="§5.4.1" />.
+1.  **System Initialization:** Configure a collapsing spherical matter cluster with total mass $M = 500.0 M_P$, initial radius $R_0 = 40.0 \ell_0$, and initial density set to the vacuum attractor $\rho_0 = 0.037061$ at the flux balance point (**Transcendental Balance** <Ref id="5.4.1" label="§5.4.1" />).
 2.  **Coupled Dynamic Integration:** Integrate the non-linear Master Equation ODE coupled to gravitational infall acceleration over time span $t \in [0, 40]$ using explicit 4th/5th-order Runge-Kutta integration.
 3.  **Convergence Metric:** Measure asymptotic core radius $R_{\text{core}}$, saturation density ratio $\rho / \rho_{\text{crit}}$, discrete Ollivier-Ricci curvature $K$, and coordinate Lapse $N(r)$ to verify non-singular stabilization.
 
 ```python
-# §22.1.9.1  -  Collapse Trajectory and Core Saturation Dynamics
+# §23.1.9.1  -  Collapse Trajectory and Core Saturation Dynamics
 # Solves coupled gravitational collapse ODE with Master Equation steric damping
 
 import numpy as np
@@ -13712,7 +13774,7 @@ def run_collapse_saturation_dynamics():
         v = sol.y[1][idx]
         rho = sol.y[2][idx]
         
-        # Discrete Causal Ollivier-Ricci Curvature (§11.2.2 & §22.1.5)
+        # Discrete Causal Ollivier-Ricci Curvature (§11.2.2 & §23.1.5)
         k_ollivier = min(1.0, rho / (2.0 * rho_crit))
         scalar_r = 6.0 * k_ollivier / (ell_0**2)
         
@@ -13739,7 +13801,7 @@ def run_collapse_saturation_dynamics():
 
     output_lines = [
         "-" * 78,
-        "§22.1.9.1 Collapse Trajectory and Core Saturation Dynamics",
+        "§23.1.9.1 Collapse Trajectory and Core Saturation Dynamics",
         "-" * 78,
         f"Steric Friction Coefficient mu: {mu:.6f} (Canonical value 1/sqrt(2pi))",
         f"Critical Saturation Density rho_crit: {rho_crit:.6f} cycles/node",
@@ -13767,7 +13829,7 @@ if __name__ == "__main__":
 **Simulation Results:**
 ```text
 ------------------------------------------------------------------------------
-§22.1.9.1 Collapse Trajectory and Core Saturation Dynamics
+§23.1.9.1 Collapse Trajectory and Core Saturation Dynamics
 ------------------------------------------------------------------------------
 Steric Friction Coefficient mu: 0.398942 (Canonical value 1/sqrt(2pi))
 Critical Saturation Density rho_crit: 0.417772 cycles/node
@@ -13795,20 +13857,20 @@ The numerical integration of the coupled collapse differential equations demonst
 
 ---
 
-### 22.1.Z Implications and Synthesis {#22.1.Z}
+### 23.1.Z Implications and Synthesis {#23.1.Z}
 
 :::note[**Saturated Core States**]
 :::
 
-The derivation of the Saturated Graph Core establishes that gravitational singularities are non-physical artifacts of continuous differential geometry, completely eliminated by the discrete information-theoretic constraints of the causal network. By proving core crystallization (**Saturated Core Crystallization** <Ref id="22.1.2" label="§22.1.2" />) from the Master Equation steric damping factor, the framework demonstrates that 3-cycle nucleation ceases once local density reaches the critical threshold $\rho_{\text{crit}} = 1/(6\mu_0) \approx 0.4178$. This self-limiting behavior bounds discrete Causal Ollivier-Ricci curvature at $K \le 1.0$ and caps the scalar curvature through curvature bounds (**Bounded Discrete Causal Curvature** <Ref id="22.1.6" label="§22.1.6" />), demonstrating that the substrate is geometrically incapable of producing infinite curvature divergences.
+The derivation of the Saturated Graph Core establishes that gravitational singularities are non-physical artifacts of continuous differential geometry, completely eliminated by the discrete information-theoretic constraints of the causal network. By proving core crystallization (**Saturated Core Crystallization** <Ref id="23.1.2" label="§23.1.2" />) from the Master Equation steric damping factor, the framework demonstrates that 3-cycle nucleation ceases once local density reaches the critical threshold $\rho_{\text{crit}} = 1/(6\mu_0) \approx 0.4178$. This self-limiting behavior bounds discrete Causal Ollivier-Ricci curvature at $K \le 1.0$ and caps the scalar curvature through curvature bounds (**Bounded Discrete Causal Curvature** <Ref id="23.1.6" label="§23.1.6" />), demonstrating that the substrate is geometrically incapable of producing infinite curvature divergences.
 
-This microscopic crystallization transforms the ontological understanding of black hole interiors. Rather than collapsing to a dimensionless spatial singularity of zero volume, infalling mass-energy compresses into a stable, non-zero volume core crystal whose spatial extent satisfies volume bounds (**Non-Zero Core Volume Lower Bound** <Ref id="22.1.8" label="§22.1.8" />). Within this saturated core, the vanishing of coordinate lapse (**Vanishing of Emergent Coordinate Lapse** <Ref id="22.1.7" label="§22.1.7" />) freezes internal proper time evolution relative to exterior asymptotic clocks. The core functions as an incompressible quantum codespace that stores infalling matter degrees of freedom without informational destruction.
+This microscopic crystallization transforms the ontological understanding of black hole interiors. Rather than collapsing to a dimensionless spatial singularity of zero volume, infalling mass-energy compresses into a stable, non-zero volume core crystal whose spatial extent satisfies volume bounds (**Non-Zero Core Volume Lower Bound** <Ref id="23.1.8" label="§23.1.8" />). Within this saturated core, the vanishing of coordinate lapse (**Vanishing of Emergent Coordinate Lapse** <Ref id="23.1.7" label="§23.1.7" />) freezes internal proper time evolution relative to exterior asymptotic clocks. The core functions as an incompressible quantum codespace that stores infalling matter degrees of freedom without informational destruction.
 
-While core saturation successfully resolves the internal geometric singularity, it raises the operational question of how this frozen state communicates with the surrounding universe across the event horizon. The investigation transitions in subsequent analysis to the formation of desynchronization horizons (**Desynchronization Boundary** <Ref id="22.2.1" label="§22.2.1" />), examining how the spatial gradient in the Lapse function creates an operational causal desynchronization boundary that governs holographic area-entropy scaling and black hole thermodynamics.
+While core saturation successfully resolves the internal geometric singularity, it raises the operational question of how this frozen state communicates with the surrounding universe across the event horizon. The investigation transitions in subsequent analysis to the formation of desynchronization horizons (**Desynchronization Boundary** <Ref id="23.2.1" label="§23.2.1" />), examining how the spatial gradient in the Lapse function creates an operational causal desynchronization boundary that governs holographic area-entropy scaling and black hole thermodynamics.
 
 ---
 
-## 22.2 Desynchronization Horizons {#22.2}
+## 23.2 Desynchronization Horizons {#23.2}
 
 In classical general relativity, an event horizon is defined teleologically as the boundary of a spacetime region from which null geodesics cannot escape to future null infinity. This global definition creates severe operational paradoxes in quantum theory, as it requires knowledge of the infinite future to determine whether an apparent horizon exists in the present. In Quantum Braid Dynamics, spacetime contains no smooth null infinity; the relational graph evolves strictly through local comonadic update ticks. The central challenge is to redefine the black hole horizon operationally as a local, relational boundary where the physical update rate of the graph undergoes complete desynchronization.
 
@@ -13818,7 +13880,7 @@ We approach this foundational challenge by characterizing a stationary horizon a
 
 ---
 
-### 22.2.1 Definition: Desynchronization Boundary {#22.2.1}
+### 23.2.1 Definition: Desynchronization Boundary {#23.2.1}
 
 :::tip[**Causal Desynchronization Boundary ($\mathcal{H}_{\text{desync}}$) as the Operational Horizon of Frozen Syndrome Cycles**]
 :::
@@ -13831,25 +13893,25 @@ $$
 
 yielding an infinite physical latency $\Delta\tau_{\text{cycle}} \to \infty$ for local stabilizer syndrome updates relative to exterior asymptotic clocks.
 
-### 22.2.1.1 Commentary: Causal Desynchronization Horizon {#22.2.1.1}
+### 23.2.1.1 Commentary: Causal Desynchronization Horizon {#23.2.1.1}
 
 :::info[**Operational Role of Desynchronization Horizons in Relational Graph Foliations**]
 :::
 
-The **Desynchronization Boundary** <Ref id="22.2.1" label="§22.2.1" /> replaces the global, teleological definition of classical event horizons with a purely local, operational criterion grounded in computational throughput. In classical differential geometry, locating an event horizon requires tracing the entire causal future of all null geodesics across the global manifold, making the horizon non-local in time and unmeasurable by local observers. In Quantum Braid Dynamics, the horizon is recognized directly by the localized freezing of the rewrite sequencer.
+The **Desynchronization Boundary** <Ref id="23.2.1" label="§23.2.1" /> replaces the global, teleological definition of classical event horizons with a purely local, operational criterion grounded in computational throughput. In classical differential geometry, locating an event horizon requires tracing the entire causal future of all null geodesics across the global manifold, making the horizon non-local in time and unmeasurable by local observers. In Quantum Braid Dynamics, the horizon is recognized directly by the localized freezing of the rewrite sequencer.
 
 When the emergent Lapse function vanishes ($N = 0$), the underlying graph nodes cease to execute active topological updates relative to exterior sequencer frames. The interior graph does not vanish from the relational substrate; rather, it enters a computationally frozen state whose error-correction cycles cannot complete within any finite coordinate time interval. The boundary $\mathcal{H}_{\text{desync}}$ acts as an operational firewall of infinite latency, physically isolating the interior quantum codespace while preserving its information on the holographic boundary.
 
 ---
 
-### 22.2.2 Theorem: Horizon Area-Entropy Equivalence {#22.2.2}
+### 23.2.2 Theorem: Horizon Area-Entropy Equivalence {#23.2.2}
 
 :::info[**Formal Equivalence between Horizon Cross-Sectional Area and Quantum Graph Entanglement Entropy via Boundary Plaquettes**]
 :::
 
 Let $\mathcal H_{\text{desync}}$ be a stationary spherical desynchronization boundary of radius $r_s=2GM$ in the stated comparison. Suppose its boundary state is represented by the maximally mixed binary plaquette model with area $4\ell_P^2\ln 2$ per plaquette. Then its entropy in units of $k_B$ is $S(\mathcal H)/k_B=A(\mathcal H)/(4\ell_P^2)$.
 
-### 22.2.2.1 Commentary: Argument Outline {#22.2.2.1}
+### 23.2.2.1 Commentary: Argument Outline {#23.2.2.1}
 
 :::tip[**Structure of the Horizon Area-Entropy Equivalence Argument via Lapse Freezing, Syndrome Divergence, and Plaquette Projection**]
 :::
@@ -13881,7 +13943,7 @@ The proof proceeds by construction, evaluating the latency and applying the spec
 
 ---
 
-### 22.2.3 Lemma: Temporal Lapse Horizon Freezing {#22.2.3}
+### 23.2.3 Lemma: Temporal Lapse Horizon Freezing {#23.2.3}
 
 :::info[**Asymptotic Vanishing of the Emergent ADM Lapse Function via Boundary Schwarzschild Saturation**]
 :::
@@ -13894,14 +13956,14 @@ $$
 
 halting proper time advancement on the boundary relative to asymptotic observers.
 
-### 22.2.3.1 Proof: Temporal Lapse Horizon Freezing {#22.2.3.1}
+### 23.2.3.1 Proof: Temporal Lapse Horizon Freezing {#23.2.3.1}
 
 :::tip[**Derivation of Lapse Vanishing via Logical Tick Rate Scaling**]
 :::
 
 **I. Emergent Metric and Lapse Definition**
 
-In accordance with **Lapse Function** <Ref id="14.1.1" label="§14.1.1" /> and **Emergent Lorentzian Metric** <Ref id="14.2.1" label="§14.2.1" />, the emergent ADM Lapse function $N(r)$ measures the ratio of local proper time increments $\mathrm{d}\tau$ to global sequencer ticks $\mathrm{d}t_L$:
+In accordance with **Lapse Function** <Ref id="14.1.1" label="§14.1.1" /> and the metric (**Lorentzian Metric** <Ref id="14.2.1" label="§14.2.1" />), the emergent ADM Lapse function $N(r)$ measures the ratio of local proper time increments $\mathrm{d}\tau$ to global sequencer ticks $\mathrm{d}t_L$:
 
 $$
 N(r) = \sqrt{-g_{00}(r)} = \frac{\mathrm{d}\tau}{\mathrm{d}t_L}
@@ -13943,7 +14005,7 @@ Therefore, the emergent Lapse function vanishes identically at the horizon radiu
 
 Q.E.D.
 
-### 22.2.3.2 Commentary: Local Temporal Decoupling {#22.2.3.2}
+### 23.2.3.2 Commentary: Local Temporal Decoupling {#23.2.3.2}
 
 :::info[**Physical Consequences of Local Temporal Freezing across Horizon Boundaries**]
 :::
@@ -13954,7 +14016,7 @@ Because proper time $\mathrm{d}\tau = N(r) \, \mathrm{d}t_L$ halts on the horizo
 
 ---
 
-### 22.2.4 Lemma: Divergence of Syndrome Latency {#22.2.4}
+### 23.2.4 Lemma: Divergence of Syndrome Latency {#23.2.4}
 
 :::info[**Divergence of Quantum Error-Correction Syndrome Latency via Horizon Temporal Decoupling**]
 :::
@@ -13967,7 +14029,7 @@ $$
 
 rendering active error correction operationally impossible inside the horizon.
 
-### 22.2.4.1 Proof: Divergence of Syndrome Latency {#22.2.4.1}
+### 23.2.4.1 Proof: Divergence of Syndrome Latency {#23.2.4.1}
 
 :::tip[**Establishment of Latency Divergence via Comonadic Cycle Dilatation**]
 :::
@@ -13978,7 +14040,7 @@ In accordance with **Awareness Comonad** <Ref id="4.3.5" label="§4.3.5" />, act
 
 **II. Physical Proper Time Scaling**
 
-By **Temporal Lapse Horizon Freezing** <Ref id="22.2.3" label="§22.2.3" />, the relationship between global sequencer ticks $\Delta t_L$ and local physical proper time $\Delta\tau$ is parameterized by the Lapse field:
+By **Temporal Lapse Horizon Freezing** <Ref id="23.2.3" label="§23.2.3" />, the relationship between global sequencer ticks $\Delta t_L$ and local physical proper time $\Delta\tau$ is parameterized by the Lapse field:
 
 $$
 \Delta\tau = N(r) \Delta t_L
@@ -14004,7 +14066,7 @@ Because $\Delta\tau_{\text{cycle}} \to \infty$, no stabilizer error syndrome can
 
 Q.E.D.
 
-### 22.2.4.2 Commentary: Causal Error-Correction Horizon {#22.2.4.2}
+### 23.2.4.2 Commentary: Causal Error-Correction Horizon {#23.2.4.2}
 
 :::info[**Information-Theoretic Characterization of Horizons as Error-Correction Boundaries**]
 :::
@@ -14015,7 +14077,7 @@ At the desynchronization horizon, because local time freezes relative to the out
 
 ---
 
-### 22.2.5 Lemma: Boundary-Crossing Link Counting {#22.2.5}
+### 23.2.5 Lemma: Boundary-Crossing Link Counting {#23.2.5}
 
 :::info[**Proportionality of Boundary Directed Link Capacity via Geometric Horizon Area**]
 :::
@@ -14028,7 +14090,7 @@ $$
 
 establishing the maximum information carrying capacity of the horizon cut-set.
 
-### 22.2.5.1 Proof: Boundary-Crossing Link Counting {#22.2.5.1}
+### 23.2.5.1 Proof: Boundary-Crossing Link Counting {#23.2.5.1}
 
 :::tip[**Evaluation of Boundary Cut Capacity via Regular Graph Tiling**]
 :::
@@ -14057,7 +14119,7 @@ $$
 
 **IV. Inversion for Link Cardinality**
 
-In accordance with **Desynchronization Boundary** <Ref id="22.2.1" label="§22.2.1" />, dividing both sides by the invariant unit cell area $\ell_0^2 > 0$ yields:
+In accordance with **Desynchronization Boundary** <Ref id="23.2.1" label="§23.2.1" />, dividing both sides by the invariant unit cell area $\ell_0^2 > 0$ yields:
 
 $$
 N_{\text{links}}(\partial \mathcal{H}) = \frac{A(\mathcal{H})}{\ell_0^2}
@@ -14067,7 +14129,7 @@ Therefore, the number of boundary-crossing directed links is proportional to the
 
 Q.E.D.
 
-### 22.2.5.2 Commentary: Spatial Graph Cut Capacity {#22.2.5.2}
+### 23.2.5.2 Commentary: Spatial Graph Cut Capacity {#23.2.5.2}
 
 :::info[**Combinatorial Interpretation of Horizon Area as Graph Channel Capacity**]
 :::
@@ -14078,14 +14140,14 @@ Every directed edge puncturing the horizon surface $\partial \mathcal{H}$ acts a
 
 ---
 
-### 22.2.6 Lemma: Holographic Plaquette Cycle Projection {#22.2.6}
+### 23.2.6 Lemma: Holographic Plaquette Cycle Projection {#23.2.6}
 
 :::info[**Binary Horizon Entropy via Calibrated Boundary Plaquettes**]
 :::
 
 Suppose a calibrated tiling of area $A$ has $N_f$ plaquettes of area $4\ell_P^2\ln 2$ and each plaquette stores one independent equiprobable bit. Then the boundary entropy in units of $k_B$ is $N_f\ln 2=A/(4\ell_P^2)$.
 
-### 22.2.6.1 Proof: Holographic Plaquette Cycle Projection {#22.2.6.1}
+### 23.2.6.1 Proof: Holographic Plaquette Cycle Projection {#23.2.6.1}
 
 :::tip[**Boundary State Entropy via Equiprobable Binary Plaquettes**]
 :::
@@ -14100,11 +14162,11 @@ Under **Geometric Tiling Factor of Trapped Surfaces** <Ref id="16.2.6" label="§
 
 **III. Link Count on the Same Boundary**
 
-Under **Boundary-Crossing Link Counting** <Ref id="22.2.5" label="§22.2.5" />, the independently calibrated outgoing links satisfy $A=\ell_0^2 N_{\mathrm{links}}$. If both representations are given for the same area, these assignments imply $N_f/N_{\mathrm{links}}=\ell_0^2/(4\ell_P^2\ln 2)$. A grouping of links would require a separate combinatorial certificate, and a pierced-cycle count uses the independent convention of the Chapter 14 comparison.
+Under **Boundary-Crossing Link Counting** <Ref id="23.2.5" label="§23.2.5" />, the independently calibrated outgoing links satisfy $A=\ell_0^2 N_{\mathrm{links}}$. If both representations are given for the same area, these assignments imply $N_f/N_{\mathrm{links}}=\ell_0^2/(4\ell_P^2\ln 2)$. A grouping of links would require a separate combinatorial certificate, and a pierced-cycle count uses the independent convention of the Chapter 14 comparison.
 
 Q.E.D.
 
-### 22.2.6.2 Commentary: Origin of Bekenstein Prefactor {#22.2.6.2}
+### 23.2.6.2 Commentary: Origin of Bekenstein Prefactor {#23.2.6.2}
 
 :::info[**Entropy Coefficient via Binary State and Area Calibration**]
 :::
@@ -14115,26 +14177,26 @@ The graph link model supplies a separate count of outgoing edges. Converting the
 
 ---
 
-### 22.2.7 Proof: Horizon Area-Entropy Equivalence {#22.2.7}
+### 23.2.7 Proof: Horizon Area-Entropy Equivalence {#23.2.7}
 
 :::tip[**Synthesis of Horizon Thermodynamics via Temporal Lapse Freezing, Syndrome Divergence, and Boundary Plaquette Projection**]
 :::
 
 **I. Causal Desynchronization Boundary**
 
-Let $G$ be a dynamic causal graph containing a gravitational mass cluster $M$. By **Temporal Lapse Horizon Freezing** <Ref id="22.2.3" label="§22.2.3" />, the emergent Lapse function vanishes at the Schwarzschild radius ($N(r_s) = 0$).
+Let $G$ be a dynamic causal graph containing a gravitational mass cluster $M$. By **Temporal Lapse Horizon Freezing** <Ref id="23.2.3" label="§23.2.3" />, the emergent Lapse function vanishes at the Schwarzschild radius ($N(r_s) = 0$).
 
 **II. Syndrome Latency Divergence**
 
-By **Divergence of Syndrome Latency** <Ref id="22.2.4" label="§22.2.4" />, the physical proper time required to execute an error-correction cycle diverges as $\Delta\tau_{\text{cycle}} \to \infty$, computationally decoupling the interior from the exterior sequencer frame and establishing the horizon as an operational information barrier.
+By **Divergence of Syndrome Latency** <Ref id="23.2.4" label="§23.2.4" />, the physical proper time required to execute an error-correction cycle diverges as $\Delta\tau_{\text{cycle}} \to \infty$, computationally decoupling the interior from the exterior sequencer frame and establishing the horizon as an operational information barrier.
 
 **III. Boundary Channel Capacity**
 
-By **Boundary-Crossing Link Counting** <Ref id="22.2.5" label="§22.2.5" />, the maximum number of information-carrying links crossing the horizon is $N_{\text{links}} = A(\mathcal{H})/\ell_0^2$.
+By **Boundary-Crossing Link Counting** <Ref id="23.2.5" label="§23.2.5" />, the maximum number of information-carrying links crossing the horizon is $N_{\text{links}} = A(\mathcal{H})/\ell_0^2$.
 
 **IV. Holographic Plaquette Projection and Entropy Evaluation**
 
-Under the encoding and area assignments in **Holographic Plaquette Cycle Projection** <Ref id="22.2.6" label="§22.2.6" />, the maximally mixed boundary state gives $S(\mathcal H)/k_B=N_f\ln 2=A/(4\ell_P^2)$.
+Under the encoding and area assignments in **Holographic Plaquette Cycle Projection** <Ref id="23.2.6" label="§23.2.6" />, the maximally mixed boundary state gives $S(\mathcal H)/k_B=N_f\ln 2=A/(4\ell_P^2)$.
 
 **V. Operational and Entropy Comparisons**
 
@@ -14142,19 +14204,19 @@ The lapse determines the location used in the comparison. The entropy evaluation
 
 Q.E.D.
 
-### 22.2.7.1 Calculation: Horizon Syndrome Latency Dynamics {#22.2.7.1}
+### 23.2.7.1 Calculation: Horizon Syndrome Latency Dynamics {#23.2.7.1}
 
 :::note[**Evaluation of Horizon Syndrome Latency Dynamics via Radial Lapse Profiling**]
 :::
 
-This radial fixture evaluates the lapse and the calibrated area formula used in the **Horizon Area-Entropy Equivalence Proof** <Ref id="22.2.7" label="§22.2.7" /> is based on the following protocols:
+This radial fixture, which evaluates the lapse and the calibrated area formula used in **Horizon Area-Entropy Equivalence** <Ref id="23.2.7" label="§23.2.7" />, is based on the following protocols:
 
-1.  **Radial Configuration:** Configure a black hole system of mass $M = 50.0 M_P$ with Schwarzschild radius $r_s = 100.0 \ell_0$ defined by **Desynchronization Boundary** <Ref id="22.2.1" label="§22.2.1" /> and compute geometric surface area $A(r) = 4\pi r^2$ across radial checkpoints $r \in [0.5 r_s, 3.0 r_s]$.
+1.  **Radial Configuration:** Configure a black hole system of mass $M = 50.0 M_P$ with Schwarzschild radius $r_s = 100.0 \ell_0$ defined by **Desynchronization Boundary** <Ref id="23.2.1" label="§23.2.1" /> and compute geometric surface area $A(r) = 4\pi r^2$ across radial checkpoints $r \in [0.5 r_s, 3.0 r_s]$.
 2.  **Lapse and Latency Evaluation:** Compute the emergent Lapse function $N(r) = \sqrt{\max(0, 1 - r_s/r)}$ and evaluate the physical syndrome measurement latency $\Delta\tau_{\text{cycle}} = \Delta t_{\text{corr}} / N(r)$ with $\Delta t_{\text{corr}} = 4.0$ ticks.
 3.  **Holographic Entropy Scaling:** Evaluate the outgoing-link proxy $A/\ell_0^2$ and the area-equivalent binary-plaquette count $A/(4\ell_P^2\ln 2)$ using $\ell_0=\ell_P=1$ in the fixture. The continuous proxies are obtained from the assigned area.
 
 ```python
-# §22.2.7.1  -  Horizon Syndrome Latency and Calibrated Boundary Entropy
+# §23.2.7.1  -  Horizon Syndrome Latency and Calibrated Boundary Entropy
 # Evaluates QECC stabilizer cycle latency divergence and boundary link capacity
 
 import numpy as np
@@ -14201,7 +14263,7 @@ def run_horizon_syndrome_latency():
         # Boundary surface area at radius r
         area = 4.0 * np.pi * (r**2)
 
-        # Area-equivalent outgoing links under the independent link calibration (§22.2.5).
+        # Area-equivalent outgoing links under the independent link calibration (§23.2.5).
         n_links = area / (ell_0**2)
 
         # Area-equivalent binary plaquettes in Planck units (§16.2.7).
@@ -14230,7 +14292,7 @@ def run_horizon_syndrome_latency():
 
     output_lines = [
         "-" * 78,
-        "§22.2.7.1 Horizon Syndrome Latency and Calibrated Boundary Entropy",
+        "§23.2.7.1 Horizon Syndrome Latency and Calibrated Boundary Entropy",
         "-" * 78,
         f"Black Hole Mass M: {M_bh:.1f} M_Pl",
         f"Schwarzschild Radius r_s: {r_s:.1f} ell_0",
@@ -14257,7 +14319,7 @@ if __name__ == "__main__":
 **Simulation Results:**
 ```text
 ------------------------------------------------------------------------------
-§22.2.7.1 Horizon Syndrome Latency and Calibrated Boundary Entropy
+§23.2.7.1 Horizon Syndrome Latency and Calibrated Boundary Entropy
 ------------------------------------------------------------------------------
 Black Hole Mass M: 50.0 M_Pl
 Schwarzschild Radius r_s: 100.0 ell_0
@@ -14283,24 +14345,24 @@ status: pass
 ```
 
 **Conclusion:**
-The lapse in the fixture decreases to zero at the prescribed boundary and its reciprocal controls the reported latency. At $r_s=100\ell_P$ the assigned area is about $125663.7\ell_P^2$, giving about $31415.9$ nats for the calibrated binary model. The reported area-equivalent numbers are continuous proxies. The fixture uses the area normalization as input.
+The lapse in the fixture decreases to zero at the prescribed boundary and its reciprocal controls the reported latency. At $r_s=100\ell_P$ the assigned area is about $125663.7\ell_P^2$, giving about $31415.9$ nats for the calibrated binary model. The reported area-equivalent numbers are continuous proxies. The fixture uses the area normalization as input. The numerical results validate the derivation in the Proof.
 
 ---
 
-### 22.2.Z Implications and Synthesis {#22.2.Z}
+### 23.2.Z Implications and Synthesis {#23.2.Z}
 
 :::note[**Desynchronization Horizons**]
 :::
 
-The operational nature of horizons (**Desynchronization Boundary** <Ref id="22.2.1" label="§22.2.1" />) recasts black holes from abstract geometric singularities into operational thresholds of computational latency. By demonstrating that the emergent Lapse function vanishes at the Schwarzschild radius ($N(r_s) = 0$), the framework establishes through latency divergence (**Divergence of Syndrome Latency** <Ref id="22.2.4" label="§22.2.4" />) that the physical proper time required to execute a single comonadic quantum error-correction cycle diverges to infinity ($\Delta\tau_{\text{cycle}} \to \infty$). This temporal freezing cleanly explains why classical signals cannot escape from the interior: the interior graph nodes are computationally decoupled from the exterior sequencer frame rate, halting outgoing causal feedback.
+The operational nature of horizons (**Desynchronization Boundary** <Ref id="23.2.1" label="§23.2.1" />) recasts black holes from abstract geometric singularities into operational thresholds of computational latency. By demonstrating that the emergent Lapse function vanishes at the Schwarzschild radius ($N(r_s) = 0$), the framework establishes through latency divergence (**Divergence of Syndrome Latency** <Ref id="23.2.4" label="§23.2.4" />) that the physical proper time required to execute a single comonadic quantum error-correction cycle diverges to infinity ($\Delta\tau_{\text{cycle}} \to \infty$). This temporal freezing cleanly explains why classical signals cannot escape from the interior: the interior graph nodes are computationally decoupled from the exterior sequencer frame rate, halting outgoing causal feedback.
 
-The outgoing-link count and the binary entropy use separate calibrated boundary representations. In the equiprobable plaquette model, the entropy at the assigned desynchronization boundary is $A/(4\ell_P^2)$ in units of $k_B$ (**Horizon Area-Entropy Equivalence** <Ref id="22.2.2" label="§22.2.2" />).
+The outgoing-link count and the binary entropy use separate calibrated boundary representations. In the equiprobable plaquette model, the entropy at the assigned desynchronization boundary is $A/(4\ell_P^2)$ in units of $k_B$ (**Horizon Area-Entropy Equivalence** <Ref id="23.2.2" label="§23.2.2" />).
 
-While the desynchronization horizon permanently traps classical signals and enforces area-law entanglement, quantum fluctuations near the boundary induce discrete instanton swaps that lead to black hole evaporation. The investigation transitions in subsequent analysis to instanton-mediated evaporation processes (**Boundary Swap Hawking Evaporation** <Ref id="22.3.1" label="§22.3.1" />), examining how quantum island transitions preserve purity and trace the Page curve of quantum information recovery.
+While the desynchronization horizon permanently traps classical signals and enforces area-law entanglement, quantum fluctuations near the boundary induce discrete instanton swaps that lead to black hole evaporation. The investigation transitions in subsequent analysis to instanton-mediated evaporation processes (**Boundary Swap Hawking Evaporation** <Ref id="23.3.1" label="§23.3.1" />), examining how quantum island transitions preserve purity and trace the Page curve of quantum information recovery.
 
 ---
 
-## 22.3 Unitary Evaporation {#22.3}
+## 23.3 Unitary Evaporation {#23.3}
 
 The black hole information paradox stands as the central conceptual crisis of modern theoretical physics, pitting the thermal radiation predicted by semiclassical field theory against the fundamental unitarity of quantum mechanics. In Hawking's original calculation, pair creation near a smooth continuum horizon generates outgoing radiation in a mixed thermal state while the entangled partner falls into the central singularity, culminating in complete information loss upon final evaporation. In Quantum Braid Dynamics, the universe possesses neither a continuous spacetime background nor a point-like geometric singularity. The primary challenge is to demonstrate how discrete topological updates at the desynchronization boundary preserve global unitarity throughout the entire evaporation lifecycle.
 
@@ -14310,25 +14372,25 @@ We resolve this paradox by proving the Unitary Black Hole Evaporation Theorem th
 
 ---
 
-### 22.3.1 Definition: Boundary Swap Hawking Evaporation {#22.3.1}
+### 23.3.1 Definition: Boundary Swap Hawking Evaporation {#23.3.1}
 
 :::tip[**Boundary Swap Hawking Evaporation ($\hat{\mathcal{E}}_{\text{Hawking}}$) as the Unitary Horizon Braid Emission Operator**]
 :::
 
 Let $\mathcal{H}_{\text{desync}}$ be a causal desynchronization boundary separating an interior saturated core $V_{\text{core}}$ from the exterior universe $V_{\text{ext}}$. The **Boundary Swap Hawking Evaporation** operator $\hat{\mathcal{E}}_{\text{Hawking}}: \mathcal{H}_{\text{graph}} \to \mathcal{H}_{\text{graph}}$ is the unitary topological rewrite that annihilates a boundary 3-cycle $\sigma_{\text{boundary}} \in \partial \mathcal{H}$, simultaneously emitting a propagating matter braid packet into $V_{\text{ext}}$ and depositing a negative-helicity cycle deficit $\Delta \rho_3 = -1$ into $V_{\text{core}}$.
 
-### 22.3.1.1 Commentary: Boundary Swap Evaporation Mechanism {#22.3.1.1}
+### 23.3.1.1 Commentary: Boundary Swap Evaporation Mechanism {#23.3.1.1}
 
 :::info[**Microscopic Mechanics of Boundary Braid Swaps and Negative Energy Influx**]
 :::
 
-The **Boundary Swap Hawking Evaporation** <Ref id="22.3.1" label="§22.3.1" /> replaces the abstract vacuum polarization of continuum field theory with an explicit topological rewrite mechanism. In standard semiclassical physics, Hawking radiation is described as the spontaneous creation of virtual particle-antiparticle pairs out of the vacuum, where the negative-energy member falls through the horizon while the positive-energy partner escapes to infinity. However, continuum theory provides no microscopic model for what a negative-energy particle represents in terms of spacetime structure.
+The **Boundary Swap Hawking Evaporation** <Ref id="23.3.1" label="§23.3.1" /> replaces the abstract vacuum polarization of continuum field theory with an explicit topological rewrite mechanism. In standard semiclassical physics, Hawking radiation is described as the spontaneous creation of virtual particle-antiparticle pairs out of the vacuum, where the negative-energy member falls through the horizon while the positive-energy partner escapes to infinity. However, continuum theory provides no microscopic model for what a negative-energy particle represents in terms of spacetime structure.
 
 In Quantum Braid Dynamics, mass-energy corresponds directly to the density of topological 3-cycles on the graph. When an instanton swap occurs at the desynchronization boundary, the operator $\hat{\mathcal{E}}_{\text{Hawking}}$ transfers a cycle from the boundary into the exterior radiation field, reducing the local cycle count of the interior core by exactly one unit. This cycle reduction acts as an effective negative energy influx, shrinking the horizon area while maintaining exact topological charge and information conservation across the global causal graph.
 
 ---
 
-### 22.3.2 Theorem: Unitary Black Hole Evaporation {#22.3.2}
+### 23.3.2 Theorem: Unitary Black Hole Evaporation {#23.3.2}
 
 :::info[**Unitary Entanglement Entropy Page Curve and Complete Information Recovery via Quantum Island Transitions**]
 :::
@@ -14341,7 +14403,7 @@ $$
 
 turning over at the Page time $t_{\text{Page}} \approx 0.5680 t_{\text{evap}}$ and terminating in a pure state ($S_{\text{rad}}(t_{\text{evap}}) = 0$), establishing complete quantum information recovery.
 
-### 22.3.2.1 Commentary: Argument Outline {#22.3.2.1}
+### 23.3.2.1 Commentary: Argument Outline {#23.3.2.1}
 
 :::tip[**Structure of the Unitary Black Hole Evaporation Argument via Instanton Rates, Horizon Contraction, and Island Inversion**]
 :::
@@ -14373,7 +14435,7 @@ The proof proceeds by construction, establishing that discrete boundary instanto
 
 ---
 
-### 22.3.3 Lemma: Discrete Path-Sum Instanton Rate {#22.3.3}
+### 23.3.3 Lemma: Discrete Path-Sum Instanton Rate {#23.3.3}
 
 :::info[**Derivation of the Thermal Hawking Emission Rate via Discrete Instantons**]
 :::
@@ -14386,14 +14448,14 @@ $$
 
 yielding an exact thermal Hawking temperature spectrum with $T_H = \hbar c^3 / (8\pi G M k_B)$.
 
-### 22.3.3.1 Proof: Discrete Path-Sum Instanton Rate {#22.3.3.1}
+### 23.3.3.1 Proof: Discrete Path-Sum Instanton Rate {#23.3.3.1}
 
 :::tip[**Evaluation of Emission Rates via Discrete Path-Sum Instantons**]
 :::
 
 **I. Discrete Path-Sum Transition Formulation**
 
-In accordance with **Universal Path-Sum Measure** <Ref id="3.4.1" label="§3.4.1" />, the transition amplitude $\mathcal{A}(i \to f)$ for a topological edge swap across the horizon is given by the discrete path sum:
+For the horizon swap, the model takes the following discrete path sum as the transition amplitude $\mathcal{A}(i \to f)$. The underlying graph histories use the tick transition measure (**Euclidean Transition Measure** <Ref id="4.6.3" label="§4.6.3" />):
 
 $$
 \mathcal{A}(i \to f) = \sum_{\gamma \in \mathcal{P}(i,f)} \exp\left(\frac{\mathrm{i}}{\hbar} S_{\text{graph}}[\gamma]\right)
@@ -14403,7 +14465,7 @@ where $S_{\text{graph}}$ is the discrete action evaluated along causal graph tra
 
 **II. Euclidean Instanton Action on Frozen Lapse Geometry**
 
-By **Temporal Lapse Horizon Freezing** <Ref id="22.2.3" label="§22.2.3" />, the emergent metric near the horizon possesses a vanishing lapse $N(r) \to 0$. Performing a Wick rotation $\tau_E = \mathrm{i} t_L$ to Euclidean time reveals a conical geometry with periodicity $\beta_H = 8\pi G M / c^3$. The imaginary part of the tunneling instanton action for a boundary mode carrying energy $\omega$ is given by contour integration across the horizon pole:
+By **Temporal Lapse Horizon Freezing** <Ref id="23.2.3" label="§23.2.3" />, the emergent metric near the horizon possesses a vanishing lapse $N(r) \to 0$. Performing a Wick rotation $\tau_E = \mathrm{i} t_L$ to Euclidean time reveals a conical geometry with periodicity $\beta_H = 8\pi G M / c^3$. The imaginary part of the tunneling instanton action for a boundary mode carrying energy $\omega$ is given by contour integration across the horizon pole:
 
 $$
 \operatorname{Im} S_E = \int_{r_{\text{in}}}^{r_{\text{out}}} p_r \, \mathrm{d}r = \frac{1}{2} \omega \beta_H = \frac{4\pi G M \omega}{c^3}
@@ -14429,7 +14491,7 @@ Therefore, the discrete path-sum instanton rate reproduces the exact thermal Haw
 
 Q.E.D.
 
-### 22.3.3.2 Commentary: Microscopic Emission Mechanism {#22.3.3.2}
+### 23.3.3.2 Commentary: Microscopic Emission Mechanism {#23.3.3.2}
 
 :::info[**Physical Reading of Horizon Instantons as Topological Tunneling Events**]
 :::
@@ -14440,7 +14502,7 @@ In Quantum Braid Dynamics, Hawking emission is an inescapable consequence of the
 
 ---
 
-### 22.3.4 Lemma: Negative Flux Horizon Contraction {#22.3.4}
+### 23.3.4 Lemma: Negative Flux Horizon Contraction {#23.3.4}
 
 :::info[**Dynamical Contraction of Horizon Area via Negative Energy Braid Influx**]
 :::
@@ -14453,14 +14515,14 @@ $$
 
 where $t_{\text{evap}} = M_0^3 / (3 c_{\text{evap}})$ is the finite total evaporation lifetime.
 
-### 22.3.4.1 Proof: Negative Flux Horizon Contraction {#22.3.4.1}
+### 23.3.4.1 Proof: Negative Flux Horizon Contraction {#23.3.4.1}
 
 :::tip[**Derivation of Horizon Shrinkage via Master Equation Depletion**]
 :::
 
 **I. Mass Evaporation Differential Equation**
 
-In accordance with **Boundary Swap Hawking Evaporation** <Ref id="22.3.1" label="§22.3.1" />, integrating the instanton emission rate over all frequencies yields the total power radiated by a black hole of mass $M$:
+In accordance with **Boundary Swap Hawking Evaporation** <Ref id="23.3.1" label="§23.3.1" />, integrating the instanton emission rate over all frequencies yields the total power radiated by a black hole of mass $M$:
 
 $$
 \frac{\mathrm{d}M}{\mathrm{d}t} = -\frac{\alpha_{\text{rad}} \hbar c^4}{G^2 M^2} \equiv -\frac{c_{\text{evap}}}{M^2}
@@ -14490,7 +14552,7 @@ $$
 
 **IV. Geometric Area Contraction**
 
-By **Horizon Area-Entropy Equivalence** <Ref id="22.2.2" label="§22.2.2" />, the horizon surface area scales quadratically with mass $A(t) = 16\pi G^2 M(t)^2$. Substituting the time-dependent mass profile:
+By **Horizon Area-Entropy Equivalence** <Ref id="23.2.2" label="§23.2.2" />, the horizon surface area scales quadratically with mass $A(t) = 16\pi G^2 M(t)^2$. Substituting the time-dependent mass profile:
 
 $$
 A(t) = 16\pi G^2 M_0^2 \left(1 - \frac{t}{t_{\text{evap}}}\right)^{2/3} = A_0 \left(1 - \frac{t}{t_{\text{evap}}}\right)^{2/3}
@@ -14500,7 +14562,7 @@ Therefore, the horizon cross-sectional area contracts monotonically over the fin
 
 Q.E.D.
 
-### 22.3.4.2 Commentary: Dynamic Horizon Shrinkage {#22.3.4.2}
+### 23.3.4.2 Commentary: Dynamic Horizon Shrinkage {#23.3.4.2}
 
 :::info[**Physical Trajectory of Horizon Shrinkage and Boundary Link Evacuation**]
 :::
@@ -14511,7 +14573,7 @@ As each Hawking emission event removes a 3-cycle from the boundary cut-set, the 
 
 ---
 
-### 22.3.5 Lemma: Ryu-Takayanagi Island Min-Cut Shift {#22.3.5}
+### 23.3.5 Lemma: Ryu-Takayanagi Island Min-Cut Shift {#23.3.5}
 
 :::info[**Turnover of the Radiation Entanglement Entropy via Minimal Surface Island Transition**]
 :::
@@ -14528,7 +14590,7 @@ $$
 
 initiating the purification phase of the radiated quantum information.
 
-### 22.3.5.1 Proof: Ryu-Takayanagi Island Min-Cut Shift {#22.3.5.1}
+### 23.3.5.1 Proof: Ryu-Takayanagi Island Min-Cut Shift {#23.3.5.1}
 
 :::tip[**Minimization of Generalized Entropy via Quantum Island Formation**]
 :::
@@ -14545,7 +14607,7 @@ where $I \subset V$ represents a candidate quantum island in the interior graph.
 
 **II. Candidate Extremal Surfaces**
 
-Let $u(t)=1-t/t_{\text{evap}}$ for $0\le t\le t_{\text{evap}}$. The area along the contraction law is $A(t)/A(0)=[M(t)/M_0]^2=u(t)^{2/3}$ (**Negative Flux Horizon Contraction** <Ref id="22.3.4" label="§22.3.4" />). Let $S_0=A(0)/(4\ell_P^2)>0$ in the calibrated entropy units (**Horizon Area-Entropy Equivalence** <Ref id="22.2.2" label="§22.2.2" />). For the empty island the area term is zero and the stipulated entropy production is $4/3$ times the decrease of the horizon term. For the horizon island the bulk term is zero by hypothesis. The two values are therefore
+Let $u(t)=1-t/t_{\text{evap}}$ for $0\le t\le t_{\text{evap}}$. The area along the contraction law is $A(t)/A(0)=[M(t)/M_0]^2=u(t)^{2/3}$ (**Negative Flux Horizon Contraction** <Ref id="23.3.4" label="§23.3.4" />). Let $S_0=A(0)/(4\ell_P^2)>0$ in the calibrated entropy units (**Horizon Area-Entropy Equivalence** <Ref id="23.2.2" label="§23.2.2" />). For the empty island the area term is zero and the stipulated entropy production is $4/3$ times the decrease of the horizon term. For the horizon island the bulk term is zero by hypothesis. The two values are therefore
 
 $$
 S_{\text{semi}}(t)=\frac43\left(S_0-\frac{A(t)}{4\ell_P^2}\right)
@@ -14583,7 +14645,7 @@ The difference $S_{\text{semi}}-S_{\text{island}}=(S_0/3)(4-7u^{2/3})$ strictly 
 
 Q.E.D.
 
-### 22.3.5.2 Commentary: Quantum Island Inversion {#22.3.5.2}
+### 23.3.5.2 Commentary: Quantum Island Inversion {#23.3.5.2}
 
 :::info[**Geometric and Information-Theoretic Significance of Quantum Island Formation**]
 :::
@@ -14594,7 +14656,7 @@ Once more than half of the black hole's entropy has been radiated (at $t = t_{\t
 
 ---
 
-### 22.3.6 Lemma: Zero-Entropy Final Pure Recovery {#22.3.6}
+### 23.3.6 Lemma: Zero-Entropy Final Pure Recovery {#23.3.6}
 
 :::info[**Restoration of Pure Quantum State Purity via Complete Horizon Evaporation**]
 :::
@@ -14607,14 +14669,14 @@ $$
 
 guaranteeing that the final state of the universe is a pure quantum state with zero missing information.
 
-### 22.3.6.1 Proof: Zero-Entropy Final Pure Recovery {#22.3.6.1}
+### 23.3.6.1 Proof: Zero-Entropy Final Pure Recovery {#23.3.6.1}
 
 :::tip[**Demonstration of Purity Recovery via Asymptotic Island Vanishing**]
 :::
 
 **I. Post-Page Entropy Domination**
 
-By **Ryu-Takayanagi Island Min-Cut Shift** <Ref id="22.3.5" label="§22.3.5" />, for all times $t \ge t_{\text{Page}}$, the radiation entanglement entropy is strictly governed by the horizon area branch:
+By **Ryu-Takayanagi Island Min-Cut Shift** <Ref id="23.3.5" label="§23.3.5" />, for all times $t \ge t_{\text{Page}}$, the radiation entanglement entropy is strictly governed by the horizon area branch:
 
 $$
 S(\text{Rad}, t) = \frac{A(\mathcal{H}, t)}{4\ell_0^2} = S_0 \left(1 - \frac{t}{t_{\text{evap}}}\right)^{2/3}
@@ -14622,7 +14684,7 @@ $$
 
 **II. Horizon Area Limit Evaluation**
 
-By **Negative Flux Horizon Contraction** <Ref id="22.3.4" label="§22.3.4" />, the horizon area vanishes identically at the endpoint $t = t_{\text{evap}}$:
+By **Negative Flux Horizon Contraction** <Ref id="23.3.4" label="§23.3.4" />, the horizon area vanishes identically at the endpoint $t = t_{\text{evap}}$:
 
 $$
 \lim_{t \to t_{\text{evap}}} A(\mathcal{H}, t) = \lim_{t \to t_{\text{evap}}} A_0 \left(1 - \frac{t}{t_{\text{evap}}}\right)^{2/3} = 0
@@ -14642,7 +14704,7 @@ A quantum state $|\Psi_{\text{final}}\rangle$ with von Neumann entropy $S = -\op
 
 Q.E.D.
 
-### 22.3.6.2 Commentary: Resolution of Information Loss {#22.3.6.2}
+### 23.3.6.2 Commentary: Resolution of Information Loss {#23.3.6.2}
 
 :::info[**Definitive Resolution of the Black Hole Information Paradox**]
 :::
@@ -14653,26 +14715,26 @@ In QBD, information is never destroyed because the causal graph evolves through 
 
 ---
 
-### 22.3.7 Proof: Unitary Black Hole Evaporation {#22.3.7}
+### 23.3.7 Proof: Unitary Black Hole Evaporation {#23.3.7}
 
 :::tip[**Synthesis of Unitary Evaporation via Instanton Rates, Horizon Contraction, and Island Inversion**]
 :::
 
 **I. Initial Pure State Formation and Instanton Emission**
 
-Let $G_t$ be a dynamic causal graph representing the collapse of a pure matter state of mass $M_0$ into a black hole with initial horizon area $A_0 = 16\pi G^2 M_0^2$. By **Discrete Path-Sum Instanton Rate** <Ref id="22.3.3" label="§22.3.3" />, boundary topological edge swaps emit thermal Hawking radiation at temperature $T_H = \hbar c^3 / (8\pi G M k_B)$.
+Let $G_t$ be a dynamic causal graph representing the collapse of a pure matter state of mass $M_0$ into a black hole with initial horizon area $A_0 = 16\pi G^2 M_0^2$. By **Discrete Path-Sum Instanton Rate** <Ref id="23.3.3" label="§23.3.3" />, boundary topological edge swaps emit thermal Hawking radiation at temperature $T_H = \hbar c^3 / (8\pi G M k_B)$.
 
 **II. Horizon Deflation and Radiation Entropy Growth**
 
-By **Negative Flux Horizon Contraction** <Ref id="22.3.4" label="§22.3.4" />, the emission of Hawking braids removes 3-cycles from the boundary, causing the horizon area to contract according to $A(t) = A_0(1 - t/t_{\text{evap}})^{2/3}$. In the early evaporation epoch ($t < t_{\text{Page}}$), the radiation entanglement entropy grows along the semiclassical branch $S_{\text{semi}}(t)$.
+By **Negative Flux Horizon Contraction** <Ref id="23.3.4" label="§23.3.4" />, the emission of Hawking braids removes 3-cycles from the boundary, causing the horizon area to contract according to $A(t) = A_0(1 - t/t_{\text{evap}})^{2/3}$. In the early evaporation epoch ($t < t_{\text{Page}}$), the radiation entanglement entropy grows along the semiclassical branch $S_{\text{semi}}(t)$.
 
 **III. Quantum Island Turnover at the Page Time**
 
-Under the two-candidate premises, the generalized entropy minimal cut shifts from the empty island to the horizon island at $t_{\text{Page}}/t_{\text{evap}}=1-(4/7)^{3/2}\approx0.5680$ (**Ryu-Takayanagi Island Min-Cut Shift** <Ref id="22.3.5" label="§22.3.5" />). Beyond this turnover, the fine-grained entropy of the radiation follows the shrinking horizon capacity $S(\text{Rad}, t)=S_{\text{BH}}(t)$.
+Under the two-candidate premises, the generalized entropy minimal cut shifts from the empty island to the horizon island at $t_{\text{Page}}/t_{\text{evap}}=1-(4/7)^{3/2}\approx0.5680$ (**Ryu-Takayanagi Island Min-Cut Shift** <Ref id="23.3.5" label="§23.3.5" />). Beyond this turnover, the fine-grained entropy of the radiation follows the shrinking horizon capacity $S(\text{Rad}, t)=S_{\text{BH}}(t)$.
 
 **IV. Final Pure State Recovery**
 
-Finally, applying **Zero-Entropy Final Pure Recovery** <Ref id="22.3.6" label="§22.3.6" />, as the black hole approaches complete evaporation ($t \to t_{\text{evap}}$), the radiation entropy vanishes identically ($S_{\text{rad}} \to 0$), restoring the full purity of the quantum state.
+Finally, applying **Zero-Entropy Final Pure Recovery** <Ref id="23.3.6" label="§23.3.6" />, as the black hole approaches complete evaporation ($t \to t_{\text{evap}}$), the radiation entropy vanishes identically ($S_{\text{rad}} \to 0$), restoring the full purity of the quantum state.
 
 **V. Formal Synthesis and Conclusion**
 
@@ -14680,19 +14742,19 @@ Combining the instanton rate, horizon area contraction, island min-cut shift, an
 
 Q.E.D.
 
-### 22.3.7.1 Calculation: Page Curve Integration Dynamics {#22.3.7.1}
+### 23.3.7.1 Calculation: Page Curve Integration Dynamics {#23.3.7.1}
 
 :::note[**Integration of Page Curve and Information Recovery Time via Minimal-Cut Evaluation**]
 :::
 
-Verification of the unitary Page curve turnover and zero-entropy final recovery established in the **Unitary Black Hole Evaporation Proof** <Ref id="22.3.7" label="§22.3.7" /> is based on the following protocols:
+Verification of the unitary Page curve turnover and zero-entropy final recovery derived in **Unitary Black Hole Evaporation** <Ref id="23.3.7" label="§23.3.7" /> is based on the following protocols:
 
-1.  **System Initialization:** Configure an evaporating black hole with initial mass $M_0 = 100.0 M_P$, initial horizon entropy $S_0 = 4\pi M_0^2 \approx 125663.7\text{ nats}$ derived from **Boundary Swap Hawking Evaporation** <Ref id="22.3.1" label="§22.3.1" />, and evaluate evaporation lifetime $t_{\text{evap}} = M_0^3 / (3 c_{\text{evap}})$.
+1.  **System Initialization:** Configure an evaporating black hole with initial mass $M_0 = 100.0 M_P$, initial horizon entropy $S_0 = 4\pi M_0^2 \approx 125663.7\text{ nats}$ derived from **Boundary Swap Hawking Evaporation** <Ref id="23.3.1" label="§23.3.1" />, and evaluate evaporation lifetime $t_{\text{evap}} = M_0^3 / (3 c_{\text{evap}})$.
 2.  **Dual-Branch Integration:** Simultaneously integrate the semiclassical radiation entropy $S_{\text{semi}}(t) = \frac{4}{3} S_0 [1 - (1 - t/t_{\text{evap}})^{2/3}]$ and the dynamic Bekenstein-Hawking capacity $S_{\text{BH}}(t) = S_0 (1 - t/t_{\text{evap}})^{2/3}$ over time fractions $f \in [0, 1]$.
 3.  **Minimal-Cut Island Evaluation:** Apply the quantum island rule $S_{\text{rad}}(t) = \min(S_{\text{semi}}(t), S_{\text{BH}}(t))$ to determine the exact numerical Page time turnover and verify final zero entropy $S_{\text{rad}}(t_{\text{evap}}) = 0.0$.
 
 ```python
-# §22.3.7.1  -  Page Curve Integration and Information Recovery Time
+# §23.3.7.1  -  Page Curve Integration and Information Recovery Time
 # Evaluates boundary-spanning Hawking evaporation entropy and Page curve turnover
 
 import numpy as np
@@ -14731,7 +14793,7 @@ def run_page_curve_integration():
         # Cumulative semiclassical radiation entropy without quantum islands
         s_semi = (4.0 / 3.0) * S_0 * (1.0 - (rem_factor**(2.0 / 3.0)))
         
-        # Radiation entropy under the assumed island prescription (§22.3.5).
+        # Radiation entropy under the assumed island prescription (§23.3.5).
         # S_rad(t) = min(S_semi, S_BH(t))
         s_rad_island = min(s_semi, s_bh)
         
@@ -14751,7 +14813,7 @@ def run_page_curve_integration():
 
     output_lines = [
         "-" * 78,
-        "§22.3.7.1 Page Curve Integration and Information Recovery Time",
+        "§23.3.7.1 Page Curve Integration and Information Recovery Time",
         "-" * 78,
         f"Initial Black Hole Mass M_0: {M_0:.1f} M_Pl",
         f"Initial Bekenstein-Hawking Entropy S_0: {S_0:.1f} nats",
@@ -14778,7 +14840,7 @@ if __name__ == "__main__":
 **Simulation Results:**
 ```text
 ------------------------------------------------------------------------------
-§22.3.7.1 Page Curve Integration and Information Recovery Time
+§23.3.7.1 Page Curve Integration and Information Recovery Time
 ------------------------------------------------------------------------------
 Initial Black Hole Mass M_0: 100.0 M_Pl
 Initial Bekenstein-Hawking Entropy S_0: 125663.7 nats
@@ -14807,20 +14869,20 @@ The numerical integration of the dual-branch radiation entropy dynamics demonstr
 
 ---
 
-### 22.3.Z Implications and Synthesis {#22.3.Z}
+### 23.3.Z Implications and Synthesis {#23.3.Z}
 
 :::note[**Unitary Evaporation**]
 :::
 
-Under unitary evaporation dynamics (**Unitary Black Hole Evaporation** <Ref id="22.3.2" label="§22.3.2" />), the information paradox is fully resolved when gravitational collapse is analyzed on a discrete relational graph. By proving that Hawking radiation is driven by discrete topological instanton swaps across the desynchronization boundary, the framework shows that energy emission is accompanied by a continuous negative cycle flux into the interior. Through horizon contraction (**Negative Flux Horizon Contraction** <Ref id="22.3.4" label="§22.3.4" />), this process deflates the horizon surface area according to $A(t) = A_0(1 - t/t_{\text{evap}})^{2/3}$ while transferring microscopic entanglement degrees of freedom into the asymptotic radiation field.
+Under unitary evaporation dynamics (**Unitary Black Hole Evaporation** <Ref id="23.3.2" label="§23.3.2" />), the information paradox is fully resolved when gravitational collapse is analyzed on a discrete relational graph. By proving that Hawking radiation is driven by discrete topological instanton swaps across the desynchronization boundary, the framework shows that energy emission is accompanied by a continuous negative cycle flux into the interior. Through horizon contraction (**Negative Flux Horizon Contraction** <Ref id="23.3.4" label="§23.3.4" />), this process deflates the horizon surface area according to $A(t) = A_0(1 - t/t_{\text{evap}})^{2/3}$ while transferring microscopic entanglement degrees of freedom into the asymptotic radiation field.
 
-The decisive turning point occurs at the Page time $t_{\text{Page}} \approx 0.5680 t_{\text{evap}}$, where island min-cut transitions (**Ryu-Takayanagi Island Min-Cut Shift** <Ref id="22.3.5" label="§22.3.5" />) shift the minimal-cut surface from the exterior to encompass the saturated interior core. This geometric island transition forces the fine-grained radiation entanglement entropy to turn over via pure state recovery (**Zero-Entropy Final Pure Recovery** <Ref id="22.3.6" label="§22.3.6" />), decoupling the microscopic quantum state from semiclassical thermal divergences. As the final Planckian core dissipates, the radiation entropy reaches exactly zero nats, proving that the evaporation process is mathematically and physically unitary.
+The decisive turning point occurs at the Page time $t_{\text{Page}} \approx 0.5680 t_{\text{evap}}$, where island min-cut transitions (**Ryu-Takayanagi Island Min-Cut Shift** <Ref id="23.3.5" label="§23.3.5" />) shift the minimal-cut surface from the exterior to encompass the saturated interior core. This geometric island transition forces the fine-grained radiation entanglement entropy to turn over via pure state recovery (**Zero-Entropy Final Pure Recovery** <Ref id="23.3.6" label="§23.3.6" />), decoupling the microscopic quantum state from semiclassical thermal divergences. As the final Planckian core dissipates, the radiation entropy reaches exactly zero nats, proving that the evaporation process is mathematically and physically unitary.
 
-Having established how microscopic graph dynamics govern the collapse, horizon physics, and complete evaporation of extreme vacuum gravitational states, we must investigate how these topological principles manifest in high-density degenerate matter. The investigation transitions in subsequent analysis to dense fermionic assemblies (**Degenerate Tripartite Braid Media** <Ref id="22.4.1" label="§22.4.1" />), deriving the Tolman-Oppenheimer-Volkoff mass threshold and analyzing the structural stability of relativistic compact stars.
+Having established how microscopic graph dynamics govern the collapse, horizon physics, and complete evaporation of extreme vacuum gravitational states, we must investigate how these topological principles manifest in high-density degenerate matter. The investigation transitions in subsequent analysis to dense fermionic assemblies (**Degenerate Tripartite Braid Media** <Ref id="23.4.1" label="§23.4.1" />), deriving the Tolman-Oppenheimer-Volkoff mass threshold and analyzing the structural stability of relativistic compact stars.
 
 ---
 
-## 22.4 Relativistic Degenerate Matter {#22.4}
+## 23.4 Relativistic Degenerate Matter {#23.4}
 
 When massive stars exhaust their nuclear fuel, gravitational collapse compresses matter to extreme nuclear densities where classical thermal pressure vanishes and quantum degeneracy provides the sole resistance against gravitational implosion. In general relativity, this balance is described by the Tolman-Oppenheimer-Volkoff (TOV) hydrostatic equations, which predict an absolute upper mass limit beyond which no stable stellar equilibrium can exist. However, continuum general relativity relies on phenomenological nuclear equations of state imported from external field theories, leaving the microscopic topological origin of fermionic degeneracy pressure and high-density stiffening unexplained.
 
@@ -14830,14 +14892,14 @@ We resolve this foundational challenge by deriving the Relativistic TOV Collapse
 
 ---
 
-### 22.4.1 Definition: Degenerate Tripartite Braid Media {#22.4.1}
+### 23.4.1 Definition: Degenerate Tripartite Braid Media {#23.4.1}
 
 :::tip[**Degenerate Tripartite Braid Media ($\mathcal{M}_{\text{deg}}$) as Saturated Fermion Codespace Lattices**]
 :::
 
 Let $G = (V, E)$ be a causal graph populated by localized topological fermion excitations $\mathcal{F} = \{B_1, B_2, \dots, B_N\}$ of ribbon strand width $w_0 = \ell_0$. The graph region constitutes a **Degenerate Tripartite Braid Media** if and only if the spatial volume per fermion approaches the steric packing threshold $V/N \to v_{\text{steric}} \approx \ell_0^3$, forcing all available low-lying momentum cells of the discrete graph Laplacian to be maximally occupied with occupancy $n_k = 1$.
 
-### 22.4.1.1 Commentary: Degenerate Tripartite Braid Media {#22.4.1.1}
+### 23.4.1.1 Commentary: Degenerate Tripartite Braid Media {#23.4.1.1}
 
 :::info[**Microscopic Characterization of Dense Tripartite Braid Assemblies**]
 :::
@@ -14848,14 +14910,14 @@ When gravitational compression forces these braid knots into close proximity, th
 
 ---
 
-### 22.4.2 Theorem: Relativistic TOV Collapse Threshold {#22.4.2}
+### 23.4.2 Theorem: Relativistic TOV Collapse Threshold {#23.4.2}
 
 :::info[**Existence of an Upper Stable Mass Threshold for Relativistic Degenerate Braid Stars via Discrete TOV Hydrostatics**]
 :::
 
 Let $\mathcal{M}_{\text{deg}}$ be a spherically symmetric degenerate tripartite braid star governed by discrete relativistic hydrostatics and stiff ribbon repulsion. Then there exists a unique maximum stable gravitational mass $M_{\text{TOV}} \approx 2.14 M_\odot$ with radius $R_{\text{TOV}} \approx 12.33\text{ km}$, beyond which the fundamental radial pulsation mode becomes dynamically unstable ($\omega_0^2 < 0$), triggering irreversible gravitational collapse.
 
-### 22.4.2.1 Commentary: Argument Outline {#22.4.2.1}
+### 23.4.2.1 Commentary: Argument Outline {#23.4.2.1}
 
 :::tip[**Structure of the Relativistic TOV Collapse Threshold Argument via Fermi Pressure, Nuclear Stiffness, and Radial Pulsation Modes**]
 :::
@@ -14887,7 +14949,7 @@ The proof proceeds by construction, establishing that fermionic braid statistics
 
 ---
 
-### 22.4.3 Lemma: Fermi-Dirac Pressure from Spinors {#22.4.3}
+### 23.4.3 Lemma: Fermi-Dirac Pressure from Spinors {#23.4.3}
 
 :::info[**Microscopic Emergence of Degeneracy Pressure via Antisymmetric Braid Exchange Statistics**]
 :::
@@ -14900,14 +14962,14 @@ $$
 
 in the ultra-relativistic limit as the Fermi momentum satisfies $p_F \gg m_f c$.
 
-### 22.4.3.1 Proof: Fermi-Dirac Pressure from Spinors {#22.4.3.1}
+### 23.4.3.1 Proof: Fermi-Dirac Pressure from Spinors {#23.4.3.1}
 
 :::tip[**Evaluation of Degeneracy Pressure via Momentum Shell Occupation**]
 :::
 
 **I. Discrete Spinor Exclusion**
 
-In accordance with **Topological Fermion Spin Statistics** <Ref id="9.2.1" label="§9.2.1" />, exchanging two identical tripartite ribbon braids induces a topological Berry phase of $\theta = \pi$, enforcing the Pauli exclusion principle such that each discrete spatial momentum cell $k \in V^*$ supports at most two fermion spin states ($g = 2$).
+Under the topological statistics assumptions (**Topological Statistics** <Ref id="7.1.2" label="§7.1.2" />), exchanging two identical tripartite ribbon braids induces a topological Berry phase of $\theta = \pi$, enforcing the Pauli exclusion principle such that each discrete spatial momentum cell $k \in V^*$ supports at most two fermion spin states ($g = 2$).
 
 **II. Fermi Wavevector and Density Relation**
 
@@ -14929,7 +14991,7 @@ $$
 
 **IV. Pressure Derivation via Thermodynamic Relation**
 
-Applying the relativistic thermodynamic relation $P = -\frac{\partial E}{\partial V} = \frac{1}{3} \mathcal{E}_{\text{deg}}$ to the **Degenerate Tripartite Braid Media** <Ref id="22.4.1" label="§22.4.1" />:
+Applying the relativistic thermodynamic relation $P = -\frac{\partial E}{\partial V} = \frac{1}{3} \mathcal{E}_{\text{deg}}$ to the **Degenerate Tripartite Braid Media** <Ref id="23.4.1" label="§23.4.1" />:
 
 $$
 P_{\text{deg}} = \frac{1}{3} \left(\frac{\hbar c k_F^4}{4\pi^2}\right) = \frac{\hbar c}{12\pi^2} \left(3\pi^2 n_f\right)^{4/3}
@@ -14939,7 +15001,7 @@ Therefore, antisymmetric braid exchange statistics generate relativistic Fermi-D
 
 Q.E.D.
 
-### 22.4.3.2 Commentary: Origin of Degeneracy Pressure {#22.4.3.2}
+### 23.4.3.2 Commentary: Origin of Degeneracy Pressure {#23.4.3.2}
 
 :::info[**Topological Origin of Non-Thermal Quantum Pressure in Causal Graphs**]
 :::
@@ -14950,7 +15012,7 @@ In Quantum Braid Dynamics, phase space is an emergent property of the discrete g
 
 ---
 
-### 22.4.4 Lemma: Stiff Equation of State from Ribbon Repulsion {#22.4.4}
+### 23.4.4 Lemma: Stiff Equation of State from Ribbon Repulsion {#23.4.4}
 
 :::info[**Derivation of the Nuclear Stiffness Exponent via Short-Range Ribbon Steric Repulsion**]
 :::
@@ -14963,14 +15025,14 @@ $$
 
 with polytropic constant $K \approx 1.68 \times 10^5\text{ cgs}$, providing the requisite stiffness to support heavy neutron stars.
 
-### 22.4.4.1 Proof: Stiff Equation of State from Ribbon Repulsion {#22.4.4.1}
+### 23.4.4.1 Proof: Stiff Equation of State from Ribbon Repulsion {#23.4.4.1}
 
 :::tip[**Derivation of Polytropic Index via Topological Overlap Exclusion**]
 :::
 
 **I. Short-Range Ribbon Steric Potential**
 
-In accordance with **Steric Exponential Damping of Rewrite Rates** <Ref id="22.1.3" label="§22.1.3" />, when the inter-braid separation $r_{12}$ approaches the ribbon width $w_0$, the graph action acquires a repulsive contact energy density proportional to the square of the local cycle density:
+In accordance with **Steric Exponential Damping of Rewrite Rates** <Ref id="23.1.3" label="§23.1.3" />, when the inter-braid separation $r_{12}$ approaches the ribbon width $w_0$, the graph action acquires a repulsive contact energy density proportional to the square of the local cycle density:
 
 $$
 \mathcal{U}_{\text{steric}}(\rho) = \frac{1}{2} K_0 \left(\frac{\rho}{\rho_{\text{nuc}}}\right)^2
@@ -15002,11 +15064,11 @@ $$
 
 **IV. Polytropic Index Closure**
 
-For **Degenerate Tripartite Braid Media** <Ref id="22.4.1" label="§22.4.1" />, matching $K_0$ to the empirical nuclear symmetry energy yields $K = 1.68 \times 10^5\text{ cgs}$ with an exact polytropic index $\Gamma = 2.0$. Therefore, ribbon steric repulsion generates a stiff equation of state.
+For **Degenerate Tripartite Braid Media** <Ref id="23.4.1" label="§23.4.1" />, matching $K_0$ to the empirical nuclear symmetry energy yields $K = 1.68 \times 10^5\text{ cgs}$ with an exact polytropic index $\Gamma = 2.0$. Therefore, ribbon steric repulsion generates a stiff equation of state.
 
 Q.E.D.
 
-### 22.4.4.2 Commentary: High-Density Nuclear Stiffness {#22.4.4.2}
+### 23.4.4.2 Commentary: High-Density Nuclear Stiffness {#23.4.4.2}
 
 :::info[**Astrophysical Significance of Polytropic Index 2.0 for Compact Objects**]
 :::
@@ -15017,7 +15079,7 @@ In Quantum Braid Dynamics, nucleonic fermions are extended topological braids wh
 
 ---
 
-### 22.4.5 Lemma: Discrete Relativistic Hydrostatics {#22.4.5}
+### 23.4.5 Lemma: Discrete Relativistic Hydrostatics {#23.4.5}
 
 :::info[**Emergence of the Relativistic Tolman-Oppenheimer-Volkoff Equation via Discrete Momentum Balance**]
 :::
@@ -15030,14 +15092,14 @@ $$
 
 incorporating all general relativistic pressure and curvature corrections.
 
-### 22.4.5.1 Proof: Discrete Relativistic Hydrostatics {#22.4.5.1}
+### 23.4.5.1 Proof: Discrete Relativistic Hydrostatics {#23.4.5.1}
 
 :::tip[**Derivation of TOV Equilibrium via Discrete Stress-Energy Divergence**]
 :::
 
 **I. Hydrostatic Stress-Energy Divergence**
 
-In accordance with **Stress-Energy Divergence Cancellation** <Ref id="13.2.1" label="§13.2.1" />, the covariant conservation law $\nabla_\mu T^{\mu\nu} = 0$ on the emergent spacetime manifold yields for the radial component $\nu = r$:
+In the continuum stress-energy limit (**Discrete Stress-Energy Continuum Limit** <Ref id="13.1.5" label="§13.1.5" />), the covariant conservation law $\nabla_\mu T^{\mu\nu} = 0$ on the emergent spacetime manifold yields for the radial component $\nu = r$:
 
 $$
 \frac{\mathrm{d}P}{\mathrm{d}r} = -(\rho c^2 + P) \frac{\mathrm{d}\Phi}{\mathrm{d}r}
@@ -15063,7 +15125,7 @@ $$
 
 **IV. TOV Assembly and Factorization**
 
-In accordance with degenerate braid media (**Degenerate Tripartite Braid Media** <Ref id="22.4.1" label="§22.4.1" />), substituting the potential gradient into the radial hydrostatic balance equation yields:
+In accordance with degenerate braid media (**Degenerate Tripartite Braid Media** <Ref id="23.4.1" label="§23.4.1" />), substituting the potential gradient into the radial hydrostatic balance equation yields:
 
 $$
 \frac{\mathrm{d}P}{\mathrm{d}r} = -\left(\rho + \frac{P}{c^2}\right) \frac{G \left[M(r) + \frac{4\pi r^3 P}{c^2}\right]}{r^2 \left(1 - \frac{2GM(r)}{r c^2}\right)} = -\frac{G M \rho}{r^2} \left(1 + \frac{P}{\rho c^2}\right) \left(1 + \frac{4\pi r^3 P}{M c^2}\right) \left(1 - \frac{2GM}{r c^2}\right)^{-1}
@@ -15073,7 +15135,7 @@ Therefore, discrete stress-energy conservation yields the relativistic Tolman-Op
 
 Q.E.D.
 
-### 22.4.5.2 Commentary: Relativistic Pressure Corrections {#22.4.5.2}
+### 23.4.5.2 Commentary: Relativistic Pressure Corrections {#23.4.5.2}
 
 :::info[**Physical Impact of Relativistic Pressure Corrections in Hydrostatic Equilibrium**]
 :::
@@ -15084,7 +15146,7 @@ In general relativity and Quantum Braid Dynamics, pressure possesses equivalent 
 
 ---
 
-### 22.4.6 Lemma: Radial Pulsation Mode Instability {#22.4.6}
+### 23.4.6 Lemma: Radial Pulsation Mode Instability {#23.4.6}
 
 :::info[**Dynamical Instability Bifurcation via the Critical Central Density Maximum**]
 :::
@@ -15097,7 +15159,7 @@ $$
 
 identifying the critical turning point $\mathrm{d}M/\mathrm{d}\rho_c = 0$ as the boundary of dynamical collapse instability.
 
-### 22.4.6.1 Proof: Radial Pulsation Mode Instability {#22.4.6.1}
+### 23.4.6.1 Proof: Radial Pulsation Mode Instability {#23.4.6.1}
 
 :::tip[**Derivation of Radial Instability via the Chandrasekhar Pulsation Equation**]
 :::
@@ -15122,7 +15184,7 @@ $$
 
 **III. Static Stability Turning Point Theorem**
 
-By the Poincaré-Bardeen turning-point theorem within discrete relativistic hydrostatics (**Discrete Relativistic Hydrostatics** <Ref id="22.4.5" label="§22.4.5" />), along a one-parameter family of relativistic stellar equilibria parameterized by central density $\rho_c$, an eigenmode passes through zero frequency ($\omega^2 = 0$) if and only if the equilibrium mass reaches a local extremum:
+By the Poincaré-Bardeen turning-point theorem within discrete relativistic hydrostatics (**Discrete Relativistic Hydrostatics** <Ref id="23.4.5" label="§23.4.5" />), along a one-parameter family of relativistic stellar equilibria parameterized by central density $\rho_c$, an eigenmode passes through zero frequency ($\omega^2 = 0$) if and only if the equilibrium mass reaches a local extremum:
 
 $$
 \left.\frac{\mathrm{d}M}{\mathrm{d}\rho_c}\right|_{\rho_c = \rho_{c,\text{max}}} = 0
@@ -15130,41 +15192,41 @@ $$
 
 **IV. Stability Demarcation**
 
-For **Degenerate Tripartite Braid Media** <Ref id="22.4.1" label="§22.4.1" />, when $\rho_c < \rho_{c,\text{max}}$, $\mathrm{d}M/\mathrm{d}\rho_c > 0$, ensuring $\omega_0^2 > 0$ (stable oscillatory modes). When $\rho_c > \rho_{c,\text{max}}$, $\mathrm{d}M/\mathrm{d}\rho_c < 0$, rendering $\omega_0^2 < 0$ (exponentially growing collapse mode). Therefore, the fundamental radial pulsation mode becomes unstable at the maximum mass central density.
+For **Degenerate Tripartite Braid Media** <Ref id="23.4.1" label="§23.4.1" />, when $\rho_c < \rho_{c,\text{max}}$, $\mathrm{d}M/\mathrm{d}\rho_c > 0$, ensuring $\omega_0^2 > 0$ (stable oscillatory modes). When $\rho_c > \rho_{c,\text{max}}$, $\mathrm{d}M/\mathrm{d}\rho_c < 0$, rendering $\omega_0^2 < 0$ (exponentially growing collapse mode). Therefore, the fundamental radial pulsation mode becomes unstable at the maximum mass central density.
 
 Q.E.D.
 
-### 22.4.6.2 Commentary: Dynamical Collapse Bifurcation {#22.4.6.2}
+### 23.4.6.2 Commentary: Dynamical Collapse Bifurcation {#23.4.6.2}
 
 :::info[**Dynamical Nature of the Transition from Stable Neutron Star to Black Hole**]
 :::
 
 The condition $\mathrm{d}M/\mathrm{d}\rho_c = 0$ demarcates the exact physical boundary between stable degenerate matter and catastrophic dynamical collapse. When a neutron star in a binary accretion system acquires mass, its central density gradually climbs along the stable equilibrium branch. As long as $\rho_c < \rho_{c,\text{max}}$, small radial perturbations induce stable acoustic pulsations that are safely damped by neutrino and gravitational wave emissions, preserving the long-term structural integrity of the compact object against macroscopic perturbations.
 
-The instant the central density exceeds the critical threshold $\rho_{c,\text{max}} \approx 2.00 \times 10^{15}\text{ g/cm}^3$, the fundamental mode frequency becomes purely imaginary ($\omega_0 = \mathrm{i}/\tau_{\text{dyn}}$). Radial perturbations no longer oscillate acoustically; instead, the entire star undergoes runaway dynamical implosion on a sub-millisecond hydrodynamic timescale ($\tau_{\text{dyn}} \sim R/c \sim 0.1\text{ ms}$). The stellar core collapses rapidly through the desynchronization horizon, transitioning directly into the computationally frozen state established in **Saturated Core Crystallization** <Ref id="22.1.2" label="§22.1.2" />.
+The instant the central density exceeds the critical threshold $\rho_{c,\text{max}} \approx 2.00 \times 10^{15}\text{ g/cm}^3$, the fundamental mode frequency becomes purely imaginary ($\omega_0 = \mathrm{i}/\tau_{\text{dyn}}$). Radial perturbations no longer oscillate acoustically; instead, the entire star undergoes runaway dynamical implosion on a sub-millisecond hydrodynamic timescale ($\tau_{\text{dyn}} \sim R/c \sim 0.1\text{ ms}$). The stellar core collapses rapidly through the desynchronization horizon, transitioning directly into the computationally frozen state established in **Saturated Core Crystallization** <Ref id="23.1.2" label="§23.1.2" />.
 
 ---
 
-### 22.4.7 Proof: Relativistic TOV Collapse Threshold {#22.4.7}
+### 23.4.7 Proof: Relativistic TOV Collapse Threshold {#23.4.7}
 
 :::tip[**Synthesis of Relativistic TOV Collapse Threshold via Fermi Degeneracy, Stiff Polytrope, TOV Hydrostatics, and Radial Mode Instability**]
 :::
 
 **I. Microscopic Degeneracy Pressure**
 
-Let $G_t$ be a dense tripartite braid network populated by nucleonic fermionic braids. By **Fermi-Dirac Pressure from Spinors** <Ref id="22.4.3" label="§22.4.3" />, antisymmetric wavefunctions enforce non-vanishing zero-point degeneracy momentum $p_F \propto \rho^{1/3}$, generating Fermi pressure.
+Let $G_t$ be a dense tripartite braid network populated by nucleonic fermionic braids. By **Fermi-Dirac Pressure from Spinors** <Ref id="23.4.3" label="§23.4.3" />, antisymmetric wavefunctions enforce non-vanishing zero-point degeneracy momentum $p_F \propto \rho^{1/3}$, generating Fermi pressure.
 
 **II. High-Density Stiff Polytrope**
 
-By **Stiff Equation of State from Ribbon Repulsion** <Ref id="22.4.4" label="§22.4.4" />, contact repulsion between finite-width ribbon strands dominates at supranuclear densities, producing a stiff polytropic equation of state $P(\rho) = K \rho^2$ with $K = 1.68 \times 10^5\text{ cgs}$.
+By **Stiff Equation of State from Ribbon Repulsion** <Ref id="23.4.4" label="§23.4.4" />, contact repulsion between finite-width ribbon strands dominates at supranuclear densities, producing a stiff polytropic equation of state $P(\rho) = K \rho^2$ with $K = 1.68 \times 10^5\text{ cgs}$.
 
 **III. Relativistic Hydrostatic Integration**
 
-Applying **Discrete Relativistic Hydrostatics** <Ref id="22.4.5" label="§22.4.5" />, the coupled TOV differential equations determine the equilibrium radial pressure and mass profiles $P(r), M(r)$ for any chosen central density $\rho_c$.
+Applying **Discrete Relativistic Hydrostatics** <Ref id="23.4.5" label="§23.4.5" />, the coupled TOV differential equations determine the equilibrium radial pressure and mass profiles $P(r), M(r)$ for any chosen central density $\rho_c$.
 
 **IV. Dynamical Instability and Maximum TOV Mass**
 
-By **Radial Pulsation Mode Instability** <Ref id="22.4.6" label="§22.4.6" />, the radial pulsation mode frequency $\omega_0^2$ turns negative when $\mathrm{d}M/\mathrm{d}\rho_c = 0$. Integrating the stiff polytropic TOV system numerically yields a maximum gravitational mass of $M_{\text{TOV}} = 2.139 M_\odot$ with radius $R_{\text{TOV}} = 12.33\text{ km}$ at central density $\rho_{c,\text{max}} = 2.00 \times 10^{15}\text{ g/cm}^3$.
+By **Radial Pulsation Mode Instability** <Ref id="23.4.6" label="§23.4.6" />, the radial pulsation mode frequency $\omega_0^2$ turns negative when $\mathrm{d}M/\mathrm{d}\rho_c = 0$. Integrating the stiff polytropic TOV system numerically yields a maximum gravitational mass of $M_{\text{TOV}} = 2.139 M_\odot$ with radius $R_{\text{TOV}} = 12.33\text{ km}$ at central density $\rho_{c,\text{max}} = 2.00 \times 10^{15}\text{ g/cm}^3$.
 
 **V. Formal Synthesis and Conclusion**
 
@@ -15172,19 +15234,19 @@ Combining microscopic Fermi degeneracy, ribbon contact repulsion, discrete TOV h
 
 Q.E.D.
 
-### 22.4.7.1 Calculation: Discrete TOV Integration Dynamics {#22.4.7.1}
+### 23.4.7.1 Calculation: Discrete TOV Integration Dynamics {#23.4.7.1}
 
 :::note[**Evaluation of Discrete TOV Integration Dynamics via Relativistic Stellar Profiling**]
 :::
 
-Verification of the maximum stable mass threshold and radial stability bifurcation established in the **Relativistic TOV Collapse Threshold Proof** <Ref id="22.4.7" label="§22.4.7" /> is based on the following protocols:
+Verification of the maximum stable mass threshold and radial stability bifurcation derived in **Relativistic TOV Collapse Threshold** <Ref id="23.4.7" label="§23.4.7" /> is based on the following protocols:
 
-1.  **Polytropic Setup:** Configure the stiff degenerate braid equation of state $P(\rho) = K \rho^\Gamma$ with $\Gamma = 2.0$ and $K = 1.68 \times 10^5\text{ cgs}$ calibrated to nuclear saturation density $\rho_{\text{nuc}} = 2.8 \times 10^{14}\text{ g/cm}^3$ derived from **Degenerate Tripartite Braid Media** <Ref id="22.4.1" label="§22.4.1" />.
+1.  **Polytropic Setup:** Configure the stiff degenerate braid equation of state $P(\rho) = K \rho^\Gamma$ with $\Gamma = 2.0$ and $K = 1.68 \times 10^5\text{ cgs}$ calibrated to nuclear saturation density $\rho_{\text{nuc}} = 2.8 \times 10^{14}\text{ g/cm}^3$ derived from **Degenerate Tripartite Braid Media** <Ref id="23.4.1" label="§23.4.1" />.
 2.  **Numerical TOV Integration:** Integrate the coupled TOV ODE system $\mathrm{d}P/\mathrm{d}r$ and $\mathrm{d}M/\mathrm{d}r$ using a 4th-order Runge-Kutta integrator with step size $\Delta r = 1.0\text{ m}$ from $r = 1.0\text{ m}$ to the stellar surface $P(R) \le 10^{-7} P_c$.
 3.  **Stability Boundary Identification:** Sweep central densities $\log_{10}(\rho_c) \in [14.40, 15.80]$ to determine the peak gravitational mass $M_{\text{TOV}}$, corresponding radius $R_{\text{TOV}}$, and identify the dynamical stability turnover $\mathrm{d}M/\mathrm{d}\rho_c = 0$.
 
 ```python
-# §22.4.7.1  -  Discrete TOV Integration and Mass-Radius Profile
+# §23.4.7.1  -  Discrete TOV Integration and Mass-Radius Profile
 # Numerically integrates relativistic Tolman-Oppenheimer-Volkoff equations for degenerate braid matter
 
 import numpy as np
@@ -15199,7 +15261,7 @@ def run_tov_solver():
     M_sun = 1.98847e33      # Solar mass [g]
     rho_nuc = 2.8e14        # Nuclear saturation density [g / cm^3]
 
-    # Stiff nuclear polytrope parameterization (§22.4.4)
+    # Stiff nuclear polytrope parameterization (§23.4.4)
     # P(rho) = K * rho^Gamma with Gamma = 2.0, K = 1.68e5 [cgs]
     # Calibrated to APR/SLy nuclear benchmark (M_TOV ~ 2.17 M_sun, R ~ 11.2 km)
     K_poly = 1.68e5
@@ -15289,9 +15351,9 @@ def run_tov_solver():
 
     output_lines = [
         "-" * 78,
-        "§22.4.7.1 Discrete TOV Integration and Mass-Radius Profile",
+        "§23.4.7.1 Discrete TOV Integration and Mass-Radius Profile",
         "-" * 78,
-        f"Equation of State: Degenerate Tripartite Braid Media (§22.4.4)",
+        f"Equation of State: Degenerate Tripartite Braid Media (§23.4.4)",
         f"Maximum Stable Neutron Star Mass M_TOV: {max_mass_msun:.3f} M_sun",
         f"Radius at Maximum Mass R_TOV: {r_at_max:.2f} km",
         f"Central Density at TOV Limit rho_c,max: {rhoc_at_max:.2e} g/cm^3",
@@ -15316,9 +15378,9 @@ if __name__ == "__main__":
 **Simulation Results:**
 ```text
 ------------------------------------------------------------------------------
-§22.4.7.1 Discrete TOV Integration and Mass-Radius Profile
+§23.4.7.1 Discrete TOV Integration and Mass-Radius Profile
 ------------------------------------------------------------------------------
-Equation of State: Degenerate Tripartite Braid Media (§22.4.4)
+Equation of State: Degenerate Tripartite Braid Media (§23.4.4)
 Maximum Stable Neutron Star Mass M_TOV: 2.139 M_sun
 Radius at Maximum Mass R_TOV: 12.33 km
 Central Density at TOV Limit rho_c,max: 2.00e+15 g/cm^3
@@ -15344,20 +15406,20 @@ The numerical integration of the discrete TOV equations confirms that degenerate
 
 ---
 
-### 22.4.Z Implications and Synthesis {#22.4.Z}
+### 23.4.Z Implications and Synthesis {#23.4.Z}
 
 :::note[**Relativistic Degenerate Matter**]
 :::
 
-Through the relativistic collapse threshold (**Relativistic TOV Collapse Threshold** <Ref id="22.4.2" label="§22.4.2" />), microscopic topological properties dictate macroscopic astrophysical stability. By proving that antisymmetric ribbon braiding enforces Fermi-Dirac degeneracy while short-range ribbon repulsion generates a stiff polytropic equation of state through equation of state stiffness (**Stiff Equation of State from Ribbon Repulsion** <Ref id="22.4.4" label="§22.4.4" />), the theory provides a first-principles microscopic foundation for nuclear matter at supranuclear densities. This stiffness resolves the discrepancy between classical non-interacting Fermi gas limits and the heavy $2.0 M_\odot$ neutron stars observed across modern pulsar timing arrays.
+Through the relativistic collapse threshold (**Relativistic TOV Collapse Threshold** <Ref id="23.4.2" label="§23.4.2" />), microscopic topological properties dictate macroscopic astrophysical stability. By proving that antisymmetric ribbon braiding enforces Fermi-Dirac degeneracy while short-range ribbon repulsion generates a stiff polytropic equation of state through equation of state stiffness (**Stiff Equation of State from Ribbon Repulsion** <Ref id="23.4.4" label="§23.4.4" />), the theory provides a first-principles microscopic foundation for nuclear matter at supranuclear densities. This stiffness resolves the discrepancy between classical non-interacting Fermi gas limits and the heavy $2.0 M_\odot$ neutron stars observed across modern pulsar timing arrays.
 
-Furthermore, analyzing the coupled relativistic TOV system through hydrostatic balance (**Discrete Relativistic Hydrostatics** <Ref id="22.4.5" label="§22.4.5" />) illustrates the inevitable self-limiting nature of gravitational support. Because pressure contributes to the active gravitational mass through relativistic corrections, attempting to stabilize an increasingly compact star by raising the central density eventually destabilizes the fundamental radial pulsation mode via mode instability (**Radial Pulsation Mode Instability** <Ref id="22.4.6" label="§22.4.6" />). At $\rho_{c,\text{max}} \approx 2.00 \times 10^{15}\text{ g/cm}^3$, the star crosses the dynamical bifurcation point and collapses into a desynchronized saturated core.
+Furthermore, analyzing the coupled relativistic TOV system through hydrostatic balance (**Discrete Relativistic Hydrostatics** <Ref id="23.4.5" label="§23.4.5" />) illustrates the inevitable self-limiting nature of gravitational support. Because pressure contributes to the active gravitational mass through relativistic corrections, attempting to stabilize an increasingly compact star by raising the central density eventually destabilizes the fundamental radial pulsation mode via mode instability (**Radial Pulsation Mode Instability** <Ref id="23.4.6" label="§23.4.6" />). At $\rho_{c,\text{max}} \approx 2.00 \times 10^{15}\text{ g/cm}^3$, the star crosses the dynamical bifurcation point and collapses into a desynchronized saturated core.
 
-Beyond high-density fermion degeneracy in astrophysical stars, extreme quantum states can also emerge in coherent many-body systems at low temperatures. The investigation transitions in subsequent analysis to macroscopic many-body systems (**Macroscopic Cooper Braid Condensate** <Ref id="22.5.1" label="§22.5.1" />), examining how bosonic fusion of fermion pairs gives rise to fault-tolerant, zero-resistance quantum transport.
+Beyond high-density fermion degeneracy in astrophysical stars, extreme quantum states can also emerge in coherent many-body systems at low temperatures. The investigation transitions in subsequent analysis to macroscopic many-body systems (**Macroscopic Cooper Braid Condensate** <Ref id="23.5.1" label="§23.5.1" />), examining how bosonic fusion of fermion pairs gives rise to fault-tolerant, zero-resistance quantum transport.
 
 ---
 
-## 22.5 Macroscopic Braid Condensates {#22.5}
+## 23.5 Macroscopic Braid Condensates {#23.5}
 
 In condensed matter physics, superconductivity and superfluidity represent macroscopic quantum phenomena wherein electrical currents flow indefinitely without dissipation and fluids circulate without viscosity. Conventional Bardeen-Cooper-Schrieffer (BCS) theory explains this behavior through the pairing of electrons into bosonic Cooper pairs that condense into a macroscopic ground state protected by an energy gap $\Delta$. However, continuous phenomenological models treat the superconducting phase as an ad-hoc spontaneous breaking of global $U(1)$ gauge symmetry, leaving the topological mechanism of fault-tolerant charge transport and dissipationless current flow unexplained at the discrete informational level.
 
@@ -15367,7 +15429,7 @@ We resolve this foundational challenge by proving that superconducting condensat
 
 ---
 
-### 22.5.1 Definition: Macroscopic Cooper Braid Condensate {#22.5.1}
+### 23.5.1 Definition: Macroscopic Cooper Braid Condensate {#23.5.1}
 
 :::tip[**Macroscopic Cooper Braid Condensate ($\Psi_{\text{cond}}$) as Coherent Topological Stabilizer Codespaces**]
 :::
@@ -15380,7 +15442,7 @@ $$
 
 spanning a fault-tolerant logical codespace of topological protection distance $d = L/\ell_0$.
 
-### 22.5.1.1 Commentary: Macroscopic Cooper Braid Condensate {#22.5.1.1}
+### 23.5.1.1 Commentary: Macroscopic Cooper Braid Condensate {#23.5.1.1}
 
 :::info[**Topological Quantum Codespace Architecture of Superconducting Condensates**]
 :::
@@ -15391,7 +15453,7 @@ When electrons pair into Cooper braids, their combined topological writhe become
 
 ---
 
-### 22.5.2 Theorem: Fault-Tolerant Zero-Resistance Transport {#22.5.2}
+### 23.5.2 Theorem: Fault-Tolerant Zero-Resistance Transport {#23.5.2}
 
 :::info[**Exact Vanishing of Macroscopic DC Electrical Resistivity via Topological Stabilizer Error Suppression**]
 :::
@@ -15404,7 +15466,7 @@ $$
 
 establishing fault-tolerant, dissipationless electrical charge transport as a topological consequence of macroscopic code distance.
 
-### 22.5.2.1 Commentary: Argument Outline {#22.5.2.1}
+### 23.5.2.1 Commentary: Argument Outline {#23.5.2.1}
 
 :::tip[**Structure of the Zero-Resistance Transport Argument via Bosonic Fusion, Code Distance, Comonadic Projection, and Phase-Slip Suppression**]
 :::
@@ -15440,21 +15502,21 @@ The proof proceeds by construction, establishing that paired fermion braids exhi
 
 ---
 
-### 22.5.3 Lemma: Bosonic Fusion of Fermion Pairs {#22.5.3}
+### 23.5.3 Lemma: Bosonic Fusion of Fermion Pairs {#23.5.3}
 
 :::info[**Bosonic Exchange Statistics of Paired Fermionic Braids via Even-Writhe Fusion**]
 :::
 
 Let $B_1$ and $B_2$ be two identical fermionic ribbon braids each carrying half-integer writhe $W = \pm 1/2$. Then the composite bound state $C = B_1 \otimes B_2$ possesses integer net writhe $W_{\text{net}} \in \{0, \pm 1\}$ and obeys symmetric bosonic exchange statistics with statistical phase $\theta = 0\pmod{2\pi}$.
 
-### 22.5.3.1 Proof: Bosonic Fusion of Fermion Pairs {#22.5.3.1}
+### 23.5.3.1 Proof: Bosonic Fusion of Fermion Pairs {#23.5.3.1}
 
 :::tip[**Derivation of Bosonic Exchange Statistics via Ribbon Writhe Summation**]
 :::
 
 **I. Single-Fermion Braid Statistics**
 
-In accordance with **Topological Fermion Spin Statistics** <Ref id="9.2.1" label="§9.2.1" />, exchanging two single fermionic ribbon braids $B_1, B_2$ corresponds to a half-twist braid generator $\sigma_1$, producing a topological Berry phase:
+Under the topological statistics assumptions (**Topological Statistics** <Ref id="7.1.2" label="§7.1.2" />), exchanging two single fermionic ribbon braids $B_1, B_2$ corresponds to a half-twist braid generator $\sigma_1$, producing a topological Berry phase:
 
 $$
 \hat{R}_{12} |B_1, B_2\rangle = e^{\mathrm{i}\pi} |B_2, B_1\rangle = -|B_2, B_1\rangle
@@ -15480,7 +15542,7 @@ $$
 
 **IV. Symmetric Bosonic State Closure**
 
-In **Macroscopic Cooper Braid Condensates** <Ref id="22.5.1" label="§22.5.1" />, applying the net accumulated phase yields:
+In the condensate model (**Macroscopic Cooper Braid Condensate** <Ref id="23.5.1" label="§23.5.1" />), applying the net accumulated phase yields:
 
 $$
 \hat{R}_{AB} |C_A, C_B\rangle = e^{\mathrm{i} 4\pi} |C_B, C_A\rangle = +|C_B, C_A\rangle
@@ -15490,7 +15552,7 @@ Therefore, composite Cooper braid pairs obey symmetric bosonic exchange statisti
 
 Q.E.D.
 
-### 22.5.3.2 Commentary: Even-Writhe Bosonic Statistics {#22.5.3.2}
+### 23.5.3.2 Commentary: Even-Writhe Bosonic Statistics {#23.5.3.2}
 
 :::info[**Microscopic Mechanics of Fermion Pairing into Bosonic Braid Excitations**]
 :::
@@ -15501,7 +15563,7 @@ In Quantum Braid Dynamics, pairing is a direct consequence of topological ribbon
 
 ---
 
-### 22.5.4 Lemma: Stabilizer Codespace Distance {#22.5.4}
+### 23.5.4 Lemma: Stabilizer Codespace Distance {#23.5.4}
 
 :::info[**Linear Scaling of Code Distance via Macroscopic Spatial Separation**]
 :::
@@ -15514,14 +15576,14 @@ $$
 
 providing macroscopic topological protection against localized phase-slip errors.
 
-### 22.5.4.1 Proof: Stabilizer Codespace Distance {#22.5.4.1}
+### 23.5.4.1 Proof: Stabilizer Codespace Distance {#23.5.4.1}
 
 :::tip[**Evaluation of Minimum Homological Cycle Weight via Graph Metric Diameter**]
 :::
 
 **I. Homological Code Distance Formulation**
 
-In accordance with **Topological Code Distance and Error Threshold** <Ref id="3.5.2" label="§3.5.2" />, the code distance $d$ is the minimum number of physical graph edge operations required to execute an undetectable logical phase slip $\hat{U}_L$:
+Using the minimum-weight criterion (**Minimum Weight** <Ref id="10.3.4" label="§10.3.4" />), the code distance $d$ is the minimum number of physical graph edge operations required to execute an undetectable logical phase slip $\hat{U}_L$:
 
 $$
 d = \min_{\hat{U}_L \in \mathcal{G}_{\text{logical}} \setminus \mathcal{S}} \operatorname{wt}(\hat{U}_L)
@@ -15541,7 +15603,7 @@ $$
 
 **IV. Macroscopic Distance Identification**
 
-In **Macroscopic Cooper Braid Condensates** <Ref id="22.5.1" label="§22.5.1" />, taking the infimum over all homologically non-trivial loop operators yields the code distance:
+In the condensate model (**Macroscopic Cooper Braid Condensate** <Ref id="23.5.1" label="§23.5.1" />), taking the infimum over all homologically non-trivial loop operators yields the code distance:
 
 $$
 d = \min \operatorname{wt}(\hat{U}_L) = \frac{L}{\ell_0}
@@ -15551,7 +15613,7 @@ Therefore, the stabilizer code distance scales linearly with macroscopic spatial
 
 Q.E.D.
 
-### 22.5.4.2 Commentary: Linear Distance Scaling {#22.5.4.2}
+### 23.5.4.2 Commentary: Linear Distance Scaling {#23.5.4.2}
 
 :::info[**Macroscopic Distance Amplification in 3D Stabilizer Media**]
 :::
@@ -15562,7 +15624,7 @@ In Quantum Braid Dynamics, a macroscopic superconductor of length $L = 1\text{ c
 
 ---
 
-### 22.5.5 Lemma: Comonad Error-Filtering Projection {#22.5.5}
+### 23.5.5 Lemma: Comonad Error-Filtering Projection {#23.5.5}
 
 :::info[**Active Annihilation of Sub-Threshold Noise via Comonadic Stabilizer Projection**]
 :::
@@ -15575,7 +15637,7 @@ $$
 
 restoring the exact fault-tolerant ground state without dissipation.
 
-### 22.5.5.1 Proof: Comonad Error-Filtering Projection {#22.5.5.1}
+### 23.5.5.1 Proof: Comonad Error-Filtering Projection {#23.5.5.1}
 
 :::tip[**Filtering of Thermal Fluctuations via Idempotent Comonad Updates**]
 :::
@@ -15602,11 +15664,11 @@ $$
 
 **IV. Sub-Threshold Filtering Closure**
 
-For **Macroscopic Cooper Braid Condensates** <Ref id="22.5.1" label="§22.5.1" />, because every error of weight $w < d/2$ is uniquely paired and annihilated by contractible stabilizer loops, no information is transferred out of the logical codespace. Therefore, comonadic projection completely eliminates all sub-threshold localized errors.
+For the condensate (**Macroscopic Cooper Braid Condensate** <Ref id="23.5.1" label="§23.5.1" />), because every error of weight $w < d/2$ is uniquely paired and annihilated by contractible stabilizer loops, no information is transferred out of the logical codespace. Therefore, comonadic projection completely eliminates all sub-threshold localized errors.
 
 Q.E.D.
 
-### 22.5.5.2 Commentary: Active Syndrome Annihilation {#22.5.5.2}
+### 23.5.5.2 Commentary: Active Syndrome Annihilation {#23.5.5.2}
 
 :::info[**Equivalence between Topological Error Correction and Thermodynamic Dissipation Avoidance**]
 :::
@@ -15617,7 +15679,7 @@ In a macroscopic braid condensate, ambient thermal fluctuations constantly injec
 
 ---
 
-### 22.5.6 Lemma: Exponential Phase-Slip Suppression {#22.5.6}
+### 23.5.6 Lemma: Exponential Phase-Slip Suppression {#23.5.6}
 
 :::info[**Exponential Damping of Quantum Phase Slips via Macroscopic Code Distance**]
 :::
@@ -15630,14 +15692,14 @@ $$
 
 suppressing logical phase slips exponentially with code distance $d$.
 
-### 22.5.6.1 Proof: Exponential Phase-Slip Suppression {#22.5.6.1}
+### 23.5.6.1 Proof: Exponential Phase-Slip Suppression {#23.5.6.1}
 
 :::tip[**Evaluation of Logical Error Rates via Percolation Combinatorics**]
 :::
 
 **I. Percolation Cluster Expansion**
 
-In accordance with **Topological Code Distance and Error Threshold** <Ref id="3.5.2" label="§3.5.2" />, a logical phase slip requires forming an uncorrectable error chain that spans at least half the code distance ($w \ge d/2$) across the 3D lattice.
+Under the error-filtering projection (**Comonad Error-Filtering Projection** <Ref id="23.5.5" label="§23.5.5" />), a logical phase slip requires forming an uncorrectable error chain that spans at least half the code distance ($w \ge d/2$) across the 3D lattice.
 
 **II. Self-Avoiding Path Counting**
 
@@ -15659,7 +15721,7 @@ where $C > 0$ is a geometric constant.
 
 **IV. Exponential Suppression Form**
 
-Using **Stabilizer Codespace Distance** <Ref id="22.5.4" label="§22.5.4" />, writing the ratio in exponential form:
+Using **Stabilizer Codespace Distance** <Ref id="23.5.4" label="§23.5.4" />, writing the ratio in exponential form:
 
 $$
 P_L(d) = C \exp\left(-\frac{d}{2} \ln\left[\frac{p_{\text{th}}}{p_{\text{thermal}}}\right]\right)
@@ -15669,7 +15731,7 @@ Because $p_{\text{th}} / p_{\text{thermal}} > 1$, the logarithm is strictly posi
 
 Q.E.D.
 
-### 22.5.6.2 Commentary: Sub-Threshold Noise Robustness {#22.5.6.2}
+### 23.5.6.2 Commentary: Sub-Threshold Noise Robustness {#23.5.6.2}
 
 :::info[**Thermal Noise Suppression in Low-Temperature Topological Media**]
 :::
@@ -15680,7 +15742,7 @@ Quantum Braid Dynamics reveals a second, far more powerful layer of topological 
 
 ---
 
-### 22.5.7 Lemma: Vanishing Macroscopic DC Resistance {#22.5.7}
+### 23.5.7 Lemma: Vanishing Macroscopic DC Resistance {#23.5.7}
 
 :::info[**Asymptotic Vanishing of DC Electrical Resistivity via Zero Phase-Slip Rate**]
 :::
@@ -15693,14 +15755,14 @@ $$
 
 guaranteeing perfect zero-resistance electrical conduction.
 
-### 22.5.7.1 Proof: Vanishing Macroscopic DC Resistance {#22.5.7.1}
+### 23.5.7.1 Proof: Vanishing Macroscopic DC Resistance {#23.5.7.1}
 
 :::tip[**Derivation of Zero Resistivity via Ambegaokar-Halperin Dissipation Law**]
 :::
 
 **I. Phase-Slip Voltage Relation**
 
-In accordance with **Macroscopic Cooper Braid Condensates** <Ref id="22.5.1" label="§22.5.1" />, every topological phase slip that traverses the cross-section of a current-carrying conductor induces a discrete phase jump of $\Delta\phi = 2\pi$, producing an instantaneous voltage pulse $\int V \, \mathrm{d}t = \Phi_0 = h/(2e)$.
+In the condensate model (**Macroscopic Cooper Braid Condensate** <Ref id="23.5.1" label="§23.5.1" />), every topological phase slip that traverses the cross-section of a current-carrying conductor induces a discrete phase jump of $\Delta\phi = 2\pi$, producing an instantaneous voltage pulse $\int V \, \mathrm{d}t = \Phi_0 = h/(2e)$.
 
 **II. Time-Averaged DC Voltage Drop**
 
@@ -15722,7 +15784,7 @@ $$
 
 **IV. Thermodynamic Limit Evaluation**
 
-Substituting **Exponential Phase-Slip Suppression** <Ref id="22.5.6" label="§22.5.6" />:
+Substituting **Exponential Phase-Slip Suppression** <Ref id="23.5.6" label="§23.5.6" />:
 
 $$
 \rho_{\text{DC}} = \rho_{\text{normal}} \lim_{d \to \infty} \left(\frac{p_{\text{thermal}}}{p_{\text{th}}}\right)^{d/2} = \rho_{\text{normal}} \cdot 0 = 0
@@ -15732,7 +15794,7 @@ Therefore, the macroscopic DC electrical resistivity vanishes identically.
 
 Q.E.D.
 
-### 22.5.7.2 Commentary: Superconducting Transport Limit {#22.5.7.2}
+### 23.5.7.2 Commentary: Superconducting Transport Limit {#23.5.7.2}
 
 :::info[**Rigorous Physical Meaning of Zero Resistance in Macroscopic Superconductors**]
 :::
@@ -15743,26 +15805,26 @@ In Quantum Braid Dynamics, because the code distance $d = L/\ell_0 \sim 10^8$ in
 
 ---
 
-### 22.5.8 Proof: Fault-Tolerant Zero-Resistance Transport {#22.5.8}
+### 23.5.8 Proof: Fault-Tolerant Zero-Resistance Transport {#23.5.8}
 
 :::tip[**Synthesis of Fault-Tolerant Zero-Resistance Transport via Bosonic Fusion, Code Distance, Comonadic Projection, and Phase-Slip Suppression**]
 :::
 
 **I. Bosonic Braid Condensation**
 
-Let $G$ be a causal graph populated by fermionic ribbon braids at temperature $T < T_c$. By **Bosonic Fusion of Fermion Pairs** <Ref id="22.5.3" label="§22.5.3" />, fermions pair into composite bound states of even writhe $W_{\text{net}} \in 2\mathbb{Z}$ that obey bosonic exchange statistics, condensing into a **Macroscopic Cooper Braid Condensate** <Ref id="22.5.1" label="§22.5.1" />.
+Let $G$ be a causal graph populated by fermionic ribbon braids at temperature $T < T_c$. By **Bosonic Fusion of Fermion Pairs** <Ref id="23.5.3" label="§23.5.3" />, fermions pair into composite bound states of even writhe $W_{\text{net}} \in 2\mathbb{Z}$ that obey bosonic exchange statistics, condensing into a **Macroscopic Cooper Braid Condensate** <Ref id="23.5.1" label="§23.5.1" />.
 
 **II. Topological Code Distance Establishment**
 
-By **Stabilizer Codespace Distance** <Ref id="22.5.4" label="§22.5.4" />, the physical spatial extent of the crystal establishes a 3D stabilizer code distance $d = L/\ell_0$ proportional to macroscopic crystal dimensions.
+By **Stabilizer Codespace Distance** <Ref id="23.5.4" label="§23.5.4" />, the physical spatial extent of the crystal establishes a 3D stabilizer code distance $d = L/\ell_0$ proportional to macroscopic crystal dimensions.
 
 **III. Active Syndrome Annihilation**
 
-Applying **Comonad Error-Filtering Projection** <Ref id="22.5.5" label="§22.5.5" />, the comonadic sequencer continually projects the graph state into the stabilizer codespace, eliminating all local thermal error chains of weight $w < d/2$.
+Applying **Comonad Error-Filtering Projection** <Ref id="23.5.5" label="§23.5.5" />, the comonadic sequencer continually projects the graph state into the stabilizer codespace, eliminating all local thermal error chains of weight $w < d/2$.
 
 **IV. Phase-Slip Elimination and Zero Resistance**
 
-By **Exponential Phase-Slip Suppression** <Ref id="22.5.6" label="§22.5.6" /> and **Vanishing Macroscopic DC Resistance** <Ref id="22.5.7" label="§22.5.7" />, the logical phase-slip rate decays exponentially as $P_L \propto (p_{\text{thermal}}/p_{\text{th}})^{d/2}$, driving the macroscopic DC electrical resistivity $\rho_{\text{DC}}$ identically to zero for all $L \ge 1000\ell_0$.
+By **Exponential Phase-Slip Suppression** <Ref id="23.5.6" label="§23.5.6" /> and **Vanishing Macroscopic DC Resistance** <Ref id="23.5.7" label="§23.5.7" />, the logical phase-slip rate decays exponentially as $P_L \propto (p_{\text{thermal}}/p_{\text{th}})^{d/2}$, driving the macroscopic DC electrical resistivity $\rho_{\text{DC}}$ identically to zero for all $L \ge 1000\ell_0$.
 
 **V. Formal Synthesis and Conclusion**
 
@@ -15770,19 +15832,19 @@ Combining the bosonic braid fusion, extensive code distance scaling, comonadic e
 
 Q.E.D.
 
-### 22.5.8.1 Calculation: Stabilizer Error Suppression Dynamics {#22.5.8.1}
+### 23.5.8.1 Calculation: Stabilizer Error Suppression Dynamics {#23.5.8.1}
 
 :::note[**Evaluation of Stabilizer Error Suppression Dynamics via 3D Lattice Monte Carlo**]
 :::
 
-Verification of the code distance scaling and zero-resistance transport established in the **Fault-Tolerant Zero-Resistance Transport Proof** <Ref id="22.5.8" label="§22.5.8" /> is based on the following protocols:
+Verification of the code distance scaling and zero-resistance transport derived in **Fault-Tolerant Zero-Resistance Transport** <Ref id="23.5.8" label="§23.5.8" /> is based on the following protocols:
 
-1.  **3D Lattice Monte Carlo Setup:** Construct 3D stabilizer cubic lattices of sizes $L \in \{3, 4, 5, 6\}$ with $N = 3L^3$ physical qubits derived from **Macroscopic Cooper Braid Condensates** <Ref id="22.5.1" label="§22.5.1" /> and inject random Pauli errors at rates $p \in [0.03, 0.12]$ over 500 trials per point to determine the percolation threshold $p_{\text{th}} \approx 0.104$.
+1.  **3D Lattice Monte Carlo Setup:** Construct 3D stabilizer cubic lattices of sizes $L \in \{3, 4, 5, 6\}$ with $N = 3L^3$ physical qubits in the condensate model (**Macroscopic Cooper Braid Condensate** <Ref id="23.5.1" label="§23.5.1" />) and inject random Pauli errors at rates $p \in [0.03, 0.12]$ over 500 trials per point to determine the percolation threshold $p_{\text{th}} \approx 0.104$.
 2.  **Thermal Noise Calibration:** Evaluate the thermal error rate $p_{\text{thermal}} = p_{\text{th}} \cdot 0.45 \exp(-\Delta_{\text{SC}} / k_B T) \approx 1.47 \times 10^{-3}$ for a Niobium superconducting lattice ($T_c = 9.25\text{ K}$) operating at $T = 4.20\text{ K}$ with BCS gap ratio $\Delta_{\text{SC}} / k_B T_c = 1.764$.
 3.  **Macroscopic Scaling Projection:** Project logical error rate $P_L(d) = 10^{(d/2)\log_{10}(p_{\text{thermal}}/p_{\text{th}})}$ and macroscopic DC resistivity $\rho_{\text{DC}} = \rho_{\text{normal}} P_L$ across lattice distances $d \in [4, 10^6]$ to verify exact zero resistance.
 
 ```python
-# §22.5.8.1  -  Stabilizer Error Suppression and Zero-Resistance Transport
+# §23.5.8.1  -  Stabilizer Error Suppression and Zero-Resistance Transport
 # Simulates 3D stabilizer Monte Carlo error correction and resistance scaling
 
 import numpy as np
@@ -15876,7 +15938,7 @@ def run_stabilizer_supercurrent():
 
     output_lines = [
         "-" * 78,
-        "§22.5.8.1 Stabilizer Error Suppression and Zero-Resistance Transport",
+        "§23.5.8.1 Stabilizer Error Suppression and Zero-Resistance Transport",
         "-" * 78,
         f"Material: Niobium Superconducting Braid Lattice (T_c = {t_critical_k:.2f} K)",
         f"Operating Temperature T: {t_operating_k:.2f} K (T/T_c = {t_operating_k/t_critical_k:.3f})",
@@ -15904,7 +15966,7 @@ if __name__ == "__main__":
 **Simulation Results:**
 ```text
 ------------------------------------------------------------------------------
-§22.5.8.1 Stabilizer Error Suppression and Zero-Resistance Transport
+§23.5.8.1 Stabilizer Error Suppression and Zero-Resistance Transport
 ------------------------------------------------------------------------------
 Material: Niobium Superconducting Braid Lattice (T_c = 9.25 K)
 Operating Temperature T: 4.20 K (T/T_c = 0.454)
@@ -15933,20 +15995,20 @@ The numerical Monte Carlo simulation and macroscopic scaling projection confirm 
 
 ---
 
-### 22.5.Z Implications and Synthesis {#22.5.Z}
+### 23.5.Z Implications and Synthesis {#23.5.Z}
 
 :::note[**Macroscopic Braid Condensates**]
 :::
 
-Through fault-tolerant transport (**Fault-Tolerant Zero-Resistance Transport** <Ref id="22.5.2" label="§22.5.2" />), superconductivity is recast from a classical phenomenological fluid into a macroscopic quantum error-correcting codespace. By proving bosonic braid fusion (**Bosonic Fusion of Fermion Pairs** <Ref id="22.5.3" label="§22.5.3" />) into bosonic excitations of even writhe ($W \in 2\mathbb{Z}$), the framework shows that macroscopic quantum phase coherence arises naturally from the topological eigenspaces of the causal graph. The resulting state is not merely an unobstructed single-particle flow, but a collective 3D stabilizer code that actively detects and corrects local noise.
+Through fault-tolerant transport (**Fault-Tolerant Zero-Resistance Transport** <Ref id="23.5.2" label="§23.5.2" />), superconductivity is recast from a classical phenomenological fluid into a macroscopic quantum error-correcting codespace. By proving bosonic braid fusion (**Bosonic Fusion of Fermion Pairs** <Ref id="23.5.3" label="§23.5.3" />) into bosonic excitations of even writhe ($W \in 2\mathbb{Z}$), the framework shows that macroscopic quantum phase coherence arises naturally from the topological eigenspaces of the causal graph. The resulting state is not merely an unobstructed single-particle flow, but a collective 3D stabilizer code that actively detects and corrects local noise.
 
-Furthermore, analyzing the scaling of stabilizer distance (**Stabilizer Codespace Distance** <Ref id="22.5.4" label="§22.5.4" />) demonstrates that laboratory-scale superconductors achieve dissipationless transport through geometric fault tolerance. Because the code distance scales with physical length ($d = L/\ell_0$), thermal phase slips are suppressed exponentially through error suppression (**Exponential Phase-Slip Suppression** <Ref id="22.5.6" label="§22.5.6" />), driving macroscopic DC resistivity to exact mathematical zero. This topological protection explains why superconducting currents can persist across astronomical timescales without detectable energy loss.
+Furthermore, analyzing the scaling of stabilizer distance (**Stabilizer Codespace Distance** <Ref id="23.5.4" label="§23.5.4" />) demonstrates that laboratory-scale superconductors achieve dissipationless transport through geometric fault tolerance. Because the code distance scales with physical length ($d = L/\ell_0$), thermal phase slips are suppressed exponentially through error suppression (**Exponential Phase-Slip Suppression** <Ref id="23.5.6" label="§23.5.6" />), driving macroscopic DC resistivity to exact mathematical zero. This topological protection explains why superconducting currents can persist across astronomical timescales without detectable energy loss.
 
-In addition to conducting electrical currents with zero resistance, macroscopic braid condensates exhibit profound electromagnetic screening phenomena when exposed to external fields. The investigation transitions in subsequent analysis to electromagnetic screening phenomena (**Superconducting Graph Gauge Invariance** <Ref id="22.6.1" label="§22.6.1" />), examining how gauge twist rigidity expels magnetic fields and enforces homological fluxoid quantization.
+In addition to conducting electrical currents with zero resistance, macroscopic braid condensates exhibit profound electromagnetic screening phenomena when exposed to external fields. The investigation transitions in subsequent analysis to electromagnetic screening phenomena (**Superconducting Graph Gauge Invariance** <Ref id="23.6.1" label="§23.6.1" />), examining how gauge twist rigidity expels magnetic fields and enforces homological fluxoid quantization.
 
 ---
 
-## 22.6 Topological Meissner Effect {#22.6}
+## 23.6 Topological Meissner Effect {#23.6}
 
 The expulsion of magnetic flux from the interior of a superconductor (known as the Meissner-Ochsenfeld effect) distinguishes true superconductivity from an idealized classical perfect conductor. In classical electrodynamics, a material with zero resistance would merely trap whatever magnetic flux was present when it cooled below its transition temperature. In contrast, a superconductor actively expels pre-existing magnetic fields upon entering the superconducting state, demonstrating that perfect diamagnetism is an intrinsic thermodynamic ground-state property. However, continuous phenomenological theories describe this expulsion via the London equations or the Anderson-Higgs mechanism without explaining the microscopic discrete origin of gauge field mass.
 
@@ -15956,7 +16018,7 @@ We resolve this foundational challenge by proving the Topological Meissner Scree
 
 ---
 
-### 22.6.1 Definition: Superconducting Graph Gauge Invariance {#22.6.1}
+### 23.6.1 Definition: Superconducting Graph Gauge Invariance {#23.6.1}
 
 :::tip[**Superconducting Graph Gauge Invariance ($\mathcal{G}_{\text{SC}}$) as Compact Ribbon Twist Symmetries**]
 :::
@@ -15969,7 +16031,7 @@ $$
 
 where $q_{\text{pair}} = 2e$ is the composite 6-ribbon Cooper pair charge.
 
-### 22.6.1.1 Commentary: Superconducting Graph Gauge Invariance {#22.6.1.1}
+### 23.6.1.1 Commentary: Superconducting Graph Gauge Invariance {#23.6.1.1}
 
 :::info[**Topological Gauge Redundancy and Phase Rigidity in Discrete Condensate Media**]
 :::
@@ -15980,7 +16042,7 @@ When fermionic braids pair into a macroscopic Cooper condensate, the global stab
 
 ---
 
-### 22.6.2 Theorem: Topological Meissner Screening {#22.6.2}
+### 23.6.2 Theorem: Topological Meissner Screening {#23.6.2}
 
 :::info[**Exponential Magnetic Field Expulsion and Homological Fluxoid Quantization via Discrete Gauge Rigidity**]
 :::
@@ -15993,7 +16055,7 @@ $$
 
 and the total magnetic flux trapped through any interior non-contractible hole is quantized in integer units of $\Phi_0 = h/(2e)$, establishing the Topological Meissner Effect.
 
-### 22.6.2.1 Commentary: Argument Outline {#22.6.2.1}
+### 23.6.2.1 Commentary: Argument Outline {#23.6.2.1}
 
 :::tip[**Structure of the Topological Meissner Screening Argument via London Equations, Field Expulsion, and Fluxoid Quantization**]
 :::
@@ -16021,7 +16083,7 @@ The proof proceeds by construction, establishing that gauge twist rigidity yield
 
 ---
 
-### 22.6.3 Lemma: Emergence of London Constitutive Equation {#22.6.3}
+### 23.6.3 Lemma: Emergence of London Constitutive Equation {#23.6.3}
 
 :::info[**Emergence of the Discrete London Equation via Minimization of Graph Gauge Twist Energy**]
 :::
@@ -16034,14 +16096,14 @@ $$
 
 recovering the first London constitutive equation in the transverse Coulomb gauge $\nabla \cdot \mathbf{A} = 0$.
 
-### 22.6.3.1 Proof: Emergence of London Constitutive Equation {#22.6.3.1}
+### 23.6.3.1 Proof: Emergence of London Constitutive Equation {#23.6.3.1}
 
 :::tip[**Derivation of London Constitutive Equation via Variational Graph Current Minimization**]
 :::
 
 **I. Discrete Gauge-Covariant Action**
 
-In accordance with **Superconducting Graph Gauge Invariance** <Ref id="22.6.1" label="§22.6.1" /> and **Discrete Yang-Mills Action on Ribbons** <Ref id="10.2.1" label="§10.2.1" />, the kinetic energy density of the Cooper condensate on the graph is given by:
+For the gauge transformation of the condensate (**Superconducting Graph Gauge Invariance** <Ref id="23.6.1" label="§23.6.1" />), the model uses a gauge-covariant kinetic term (**Gauge Symmetry** <Ref id="7.3.4" label="§7.3.4" />). Its graph energy density is:
 
 $$
 \mathcal{L}_{\text{kin}} = \frac{1}{2 m^*} \left|\left(-\mathrm{i}\hbar \nabla - q_{\text{pair}} \mathbf{A}\right) \Psi_{\text{cond}}\right|^2
@@ -16075,7 +16137,7 @@ Therefore, minimizing the discrete gauge-invariant kinetic action generates the 
 
 Q.E.D.
 
-### 22.6.3.2 Commentary: Gauge Twist Gradient Rigidity {#22.6.3.2}
+### 23.6.3.2 Commentary: Gauge Twist Gradient Rigidity {#23.6.3.2}
 
 :::info[**Physical Origin of the London Relation in Relational Graph Lattices**]
 :::
@@ -16086,7 +16148,7 @@ In a macroscopic Cooper braid condensate, because the global quantum phase $\the
 
 ---
 
-### 22.6.4 Lemma: Exponential Magnetic Field Decay {#22.6.4}
+### 23.6.4 Lemma: Exponential Magnetic Field Decay {#23.6.4}
 
 :::info[**Exponential Screening of Magnetic Flux via the Discrete Helmholtz Operator**]
 :::
@@ -16099,7 +16161,7 @@ $$
 
 yielding the exponential decay solution $B(z) = B_0 \exp(-z/\lambda_L)$ with London penetration depth $\lambda_L = \sqrt{m^* / (\mu_0 n_s q_{\text{pair}}^2)}$.
 
-### 22.6.4.1 Proof: Exponential Magnetic Field Decay {#22.6.4.1}
+### 23.6.4.1 Proof: Exponential Magnetic Field Decay {#23.6.4.1}
 
 :::tip[**Evaluation of Spatial Magnetic Decay via the Discrete Green's Function**]
 :::
@@ -16114,7 +16176,7 @@ $$
 
 **II. Substitution of London Constitutive Law**
 
-Taking the curl of both sides and substituting **Emergence of London Constitutive Equation** <Ref id="22.6.3" label="§22.6.3" />:
+Taking the curl of both sides and substituting **Emergence of London Constitutive Equation** <Ref id="23.6.3" label="§23.6.3" />:
 
 $$
 \nabla \times (\nabla \times \mathbf{B}) = \mu_0 \nabla \times \mathbf{j} = -\frac{\mu_0 n_s q_{\text{pair}}^2}{m^*} (\nabla \times \mathbf{A})
@@ -16132,7 +16194,7 @@ where $\lambda_L \equiv \sqrt{\frac{m^*}{\mu_0 n_s q_{\text{pair}}^2}}$.
 
 **IV. Boundary Value Solution**
 
-In accordance with **Superconducting Graph Gauge Invariance** <Ref id="22.6.1" label="§22.6.1" />, for a semi-infinite slab $z \ge 0$ with surface field $\mathbf{B}(0) = B_0 \hat{\mathbf{y}}$ and regularity condition $\mathbf{B}(\infty) = 0$, the unique physical solution is:
+In accordance with **Superconducting Graph Gauge Invariance** <Ref id="23.6.1" label="§23.6.1" />, for a semi-infinite slab $z \ge 0$ with surface field $\mathbf{B}(0) = B_0 \hat{\mathbf{y}}$ and regularity condition $\mathbf{B}(\infty) = 0$, the unique physical solution is:
 
 $$
 B(z) = B_0 \exp\left(-\frac{z}{\lambda_L}\right)
@@ -16142,7 +16204,7 @@ Therefore, magnetic fields decay exponentially into the superconducting interior
 
 Q.E.D.
 
-### 22.6.4.2 Commentary: Diamagnetic Screening Mechanism {#22.6.4.2}
+### 23.6.4.2 Commentary: Diamagnetic Screening Mechanism {#23.6.4.2}
 
 :::info[**Microscopic Mechanics of Spontaneous Surface Screening Currents**]
 :::
@@ -16153,7 +16215,7 @@ In Quantum Braid Dynamics, this flux expulsion is not a dynamic transient adjust
 
 ---
 
-### 22.6.5 Lemma: Homological Fluxoid Quantization {#22.6.5}
+### 23.6.5 Lemma: Homological Fluxoid Quantization {#23.6.5}
 
 :::info[**Exact Integer Quantization of Trapped Magnetic Flux via Closed Homological Ribbon Loops**]
 :::
@@ -16166,7 +16228,7 @@ $$
 
 prohibiting fractional magnetic flux from penetrating multiply connected superconductors.
 
-### 22.6.5.1 Proof: Homological Fluxoid Quantization {#22.6.5.1}
+### 23.6.5.1 Proof: Homological Fluxoid Quantization {#23.6.5.1}
 
 :::tip[**Derivation of the Fundamental Flux Quantum via Single-Valued Ribbon Holonomies**]
 :::
@@ -16181,7 +16243,7 @@ $$
 
 **II. Supercurrent and Vector Potential Integration**
 
-From the general current relation derived in **Emergence of London Constitutive Equation** <Ref id="22.6.3" label="§22.6.3" />, the phase gradient expresses as:
+From the general current relation derived in **Emergence of London Constitutive Equation** <Ref id="23.6.3" label="§23.6.3" />, the phase gradient expresses as:
 
 $$
 \hbar \nabla\theta = q_{\text{pair}} \mathbf{A} + \frac{m^*}{n_s q_{\text{pair}}} \mathbf{j}
@@ -16213,7 +16275,7 @@ where $\Phi_0 = h/(2e) \approx 2.067834 \times 10^{-15}\text{ Wb}$. Therefore, t
 
 Q.E.D.
 
-### 22.6.5.2 Commentary: Integer Fluxoid Invariance {#22.6.5.2}
+### 23.6.5.2 Commentary: Integer Fluxoid Invariance {#23.6.5.2}
 
 :::info[**Homological Invariance and Quantum Vortex Topological Protection**]
 :::
@@ -16224,26 +16286,26 @@ In Quantum Braid Dynamics, this quantization directly reflects the first homolog
 
 ---
 
-### 22.6.6 Proof: Topological Meissner Screening {#22.6.6}
+### 23.6.6 Proof: Topological Meissner Screening {#23.6.6}
 
 :::tip[**Synthesis of Topological Meissner Screening and Flux Quantization via Gauge Rigidity and London Dynamics**]
 :::
 
 **I. Microscopic Gauge Invariance on Causal Graphs**
 
-Let $G$ be a causal graph supporting a macroscopic Cooper braid condensate $\Psi_{\text{cond}}$ governed by **Superconducting Graph Gauge Invariance** <Ref id="22.6.1" label="§22.6.1" />.
+Let $G$ be a causal graph supporting a macroscopic Cooper braid condensate $\Psi_{\text{cond}}$ governed by **Superconducting Graph Gauge Invariance** <Ref id="23.6.1" label="§23.6.1" />.
 
 **II. Constitutive London Relation**
 
-By **Emergence of London Constitutive Equation** <Ref id="22.6.3" label="§22.6.3" />, phase rigidity across the 3D stabilizer codespace fixes the canonical momentum to zero, yielding the direct proportionality $\mathbf{j} = -(n_s q_{\text{pair}}^2 / m^*) \mathbf{A}$ in the transverse gauge.
+By **Emergence of London Constitutive Equation** <Ref id="23.6.3" label="§23.6.3" />, phase rigidity across the 3D stabilizer codespace fixes the canonical momentum to zero, yielding the direct proportionality $\mathbf{j} = -(n_s q_{\text{pair}}^2 / m^*) \mathbf{A}$ in the transverse gauge.
 
 **III. Exponential Field Expulsion**
 
-Applying **Exponential Magnetic Field Decay** <Ref id="22.6.4" label="§22.6.4" />, the coupled London-Maxwell equations form a discrete Helmholtz screening system, driving the interior magnetic field to decay exponentially as $B(z) = B_0 \exp(-z/\lambda_L)$ with penetration depth $\lambda_L \approx 21.69\text{ nm}$.
+Applying **Exponential Magnetic Field Decay** <Ref id="23.6.4" label="§23.6.4" />, the coupled London-Maxwell equations form a discrete Helmholtz screening system, driving the interior magnetic field to decay exponentially as $B(z) = B_0 \exp(-z/\lambda_L)$ with penetration depth $\lambda_L \approx 21.69\text{ nm}$.
 
 **IV. Exact Fluxoid Quantization**
 
-Applying **Homological Fluxoid Quantization** <Ref id="22.6.5" label="§22.6.5" />, the single-valued requirement of the macroscopic condensate wavefunction around any non-contractible loop restricts trapped magnetic flux to integer multiples of $\Phi_0 = h/(2e)$.
+Applying **Homological Fluxoid Quantization** <Ref id="23.6.5" label="§23.6.5" />, the single-valued requirement of the macroscopic condensate wavefunction around any non-contractible loop restricts trapped magnetic flux to integer multiples of $\Phi_0 = h/(2e)$.
 
 **V. Formal Synthesis and Conclusion**
 
@@ -16251,19 +16313,19 @@ Combining the microscopic gauge invariance, constitutive London relation, expone
 
 Q.E.D.
 
-### 22.6.6.1 Calculation: London Penetration Depth Dynamics {#22.6.6.1}
+### 23.6.6.1 Calculation: London Penetration Depth Dynamics {#23.6.6.1}
 
 :::note[**Evaluation of London Penetration Depth Dynamics via Discrete Helmholtz Screening**]
 :::
 
-Verification of the exponential magnetic field expulsion and fluxoid quantization established in the **Topological Meissner Screening Proof** <Ref id="22.6.6" label="§22.6.6" /> is based on the following protocols:
+Verification of the exponential magnetic field expulsion and fluxoid quantization derived in **Topological Meissner Screening** <Ref id="23.6.6" label="§23.6.6" /> is based on the following protocols:
 
-1.  **Material and Physical Configuration:** Configure a Niobium superconducting braid lattice with carrier density $n_s = 3.0 \times 10^{28}\text{ m}^{-3}$, effective pair mass $m^* = 2m_e$, and evaluate the London penetration depth $\lambda_L = \sqrt{m^* / (\mu_0 n_s q_{\text{pair}}^2)} = 21.69\text{ nm}$ and fundamental fluxoid quantum $\Phi_0 = h/(2e) \approx 2.067834 \times 10^{-15}\text{ Wb}$ derived from **Superconducting Graph Gauge Invariance** <Ref id="22.6.1" label="§22.6.1" />.
+1.  **Material and Physical Configuration:** Configure a Niobium superconducting braid lattice with carrier density $n_s = 3.0 \times 10^{28}\text{ m}^{-3}$, effective pair mass $m^* = 2m_e$, and evaluate the London penetration depth $\lambda_L = \sqrt{m^* / (\mu_0 n_s q_{\text{pair}}^2)} = 21.69\text{ nm}$ and fundamental fluxoid quantum $\Phi_0 = h/(2e) \approx 2.067834 \times 10^{-15}\text{ Wb}$ derived from **Superconducting Graph Gauge Invariance** <Ref id="23.6.1" label="§23.6.1" />.
 2.  **Discrete Boundary Value Solution:** Discretize the 1D Helmholtz screening equation $(\mathrm{d}^2/\mathrm{d}\xi^2 - 1)\tilde{A} = 0$ on a 250-node spatial graph lattice across $\xi \in [0, 5]$ with surface boundary condition $B(0) = 100.0\text{ mT}$ and asymptotic bulk condition $B(5\lambda_L) = B_0 e^{-5}$.
 3.  **Expulsion Assessment:** Measure the local magnetic field $B(z)$ and screening current density $j(z)$ across depth checkpoints $z \in [0, 5\lambda_L]$ to verify $\ge 99.0\%$ magnetic flux expulsion in the bulk.
 
 ```python
-# §22.6.6.1  -  London Penetration Depth and Magnetic Screening Decay
+# §23.6.6.1  -  London Penetration Depth and Magnetic Screening Decay
 # Solves discrete London screening BVP on graph and verifies fluxoid quantization
 
 import numpy as np
@@ -16279,7 +16341,7 @@ def run_london_screening():
     h_planck = 6.62607015e-34   # Planck constant [J * s]
     m_e = 9.1093837015e-31      # Electron mass [kg]
 
-    # Superconducting Braid Parameters (Niobium §22.6.3)
+    # Superconducting Braid Parameters (Niobium §23.6.3)
     q_pair = 2.0 * e_charge     # 6-ribbon Cooper pair charge (2e)
     m_star = 2.0 * m_e          # Effective pair mass
     n_s = 3.0e28                # Superconducting carrier density [m^-3]
@@ -16352,7 +16414,7 @@ def run_london_screening():
 
     output_lines = [
         "-" * 78,
-        "§22.6.6.1 London Penetration Depth and Magnetic Screening Decay",
+        "§23.6.6.1 London Penetration Depth and Magnetic Screening Decay",
         "-" * 78,
         f"Carrier Density n_s: {n_s:.2e} m^-3 (Cooper pair 6-ribbon braid density)",
         f"Derived London Penetration Depth lambda_L: {lambda_l_nm:.2f} nm",
@@ -16379,7 +16441,7 @@ if __name__ == "__main__":
 **Simulation Results:**
 ```text
 ------------------------------------------------------------------------------
-§22.6.6.1 London Penetration Depth and Magnetic Screening Decay
+§23.6.6.1 London Penetration Depth and Magnetic Screening Decay
 ------------------------------------------------------------------------------
 Carrier Density n_s: 3.00e+28 m^-3 (Cooper pair 6-ribbon braid density)
 Derived London Penetration Depth lambda_L: 21.69 nm
@@ -16407,22 +16469,22 @@ The numerical solution of the discrete Helmholtz screening system on the spatial
 
 ---
 
-### 22.6.Z Implications and Synthesis {#22.6.Z}
+### 23.6.Z Implications and Synthesis {#23.6.Z}
 
 :::note[**Topological Meissner Effect**]
 :::
 
-Under topological Meissner screening (**Topological Meissner Screening** <Ref id="22.6.2" label="§22.6.2" />), the microscopic description of macroscopic quantum coherence on causal graphs is completed. By demonstrating that electromagnetic vector potentials emerge from directional ribbon phase twists, the theory shows through London equation emergence (**Emergence of London Constitutive Equation** <Ref id="22.6.3" label="§22.6.3" />) that the London constitutive relation $\mathbf{j} = -(n_s q^2/m^*)\mathbf{A}$ is a necessary consequence of phase rigidity within the 3D stabilizer codespace. The material does not merely resist current change; it actively expels magnetic fields to minimize its total discrete graph action.
+Under topological Meissner screening (**Topological Meissner Screening** <Ref id="23.6.2" label="§23.6.2" />), the microscopic description of macroscopic quantum coherence on causal graphs is completed. By demonstrating that electromagnetic vector potentials emerge from directional ribbon phase twists, the theory shows through London equation emergence (**Emergence of London Constitutive Equation** <Ref id="23.6.3" label="§23.6.3" />) that the London constitutive relation $\mathbf{j} = -(n_s q^2/m^*)\mathbf{A}$ is a necessary consequence of phase rigidity within the 3D stabilizer codespace. The material does not merely resist current change; it actively expels magnetic fields to minimize its total discrete graph action.
 
-Furthermore, analyzing the spatial decay through field screening (**Exponential Magnetic Field Decay** <Ref id="22.6.4" label="§22.6.4" />) establishes the physical reality of the London penetration depth $\lambda_L \approx 21.69\text{ nm}$ as a fundamental screening scale. In multiply connected geometries, single-valuedness of the macroscopic braid wavefunction enforces exact integer quantization of trapped magnetic flux in units of $\Phi_0 = h/(2e)$ via fluxoid quantization (**Homological Fluxoid Quantization** <Ref id="22.6.5" label="§22.6.5" />), linking macroscopic electromagnetic observations directly to the non-trivial first homology group of the causal network.
+Furthermore, analyzing the spatial decay through field screening (**Exponential Magnetic Field Decay** <Ref id="23.6.4" label="§23.6.4" />) establishes the physical reality of the London penetration depth $\lambda_L \approx 21.69\text{ nm}$ as a fundamental screening scale. In multiply connected geometries, single-valuedness of the macroscopic braid wavefunction enforces exact integer quantization of trapped magnetic flux in units of $\Phi_0 = h/(2e)$ via fluxoid quantization (**Homological Fluxoid Quantization** <Ref id="23.6.5" label="§23.6.5" />), linking macroscopic electromagnetic observations directly to the non-trivial first homology group of the causal network.
 
-Having established the complete theoretical foundations for both gravitational collapse singularities (and their resolution via saturated cores, desynchronization horizons, and unitary evaporation) and macroscopic condensed states (including relativistic degenerate stars, fault-tolerant transport, and Meissner screening), we consolidate all findings in the final Chapter 22 Synthesis under superconducting gauge invariance (**Superconducting Graph Gauge Invariance** <Ref id="22.6.1" label="§22.6.1" />).
+Having established the complete theoretical foundations for both gravitational collapse singularities (and their resolution via saturated cores, desynchronization horizons, and unitary evaporation) and macroscopic condensed states (including relativistic degenerate stars, fault-tolerant transport, and Meissner screening), we consolidate all findings in the final Chapter 23 Synthesis under superconducting gauge invariance (**Superconducting Graph Gauge Invariance** <Ref id="23.6.1" label="§23.6.1" />).
 
 ---
 
-## 22.7 Formal Synthesis {#22.7}
+## 23.7 Formal Synthesis {#23.7}
 
-:::note[**End of Chapter 22**]
+:::note[**End of Chapter 23**]
 :::
 
 The structural bedrock of gravitational singularities, horizon thermodynamics, and macroscopic quantum condensates is established through the discrete information capacity and topological error-correcting properties of the relational causal graph. Rather than accepting unphysical infinite curvature divergences or treating black holes as information-destroying thermodynamic sinks, Quantum Braid Dynamics demonstrates that physical extremes are strictly regulated by finite graph saturation limits. Gravitational collapse terminates in a frozen saturated graph core governed by steric friction, while event horizons emerge as causal desynchronization boundaries across which syndrome extraction latency diverges, generating the Bekenstein-Hawking area-entropy relation directly from boundary graph cut capacity.
@@ -16431,7 +16493,7 @@ Dynamic enforcement of quantum unitarity and macroscopic coherence operates thro
 
 This synthesis demonstrates that extreme astrophysical objects and macroscopic quantum condensates are dual manifestations of topological quantum error correction on the causal substrate. In the gravitational regime, the causal graph prevents infinite density by freezing clock rates and encoding bulk information holographically on the horizon boundary. In the condensed matter regime, the identical topological substrate protects macroscopic supercurrents against thermal dissipation and enforces exact integer quantization of trapped magnetic flux in units of $\Phi_0 = h/(2e)$. Both domains confirm that continuum singularities and dissipation are mathematical artifacts that vanish when spacetime and matter are properly formulated as discrete relational networks.
 
-Having completed the derivation of the four output domains in Part 4 (Inflation, Nucleosynthesis, the Cosmic Web, Dark Sector Relics, and Extremes), we turn in Part 5 to the concluding synthesis of the monograph. In Chapter 23, we examine the universal principles that unite Quantum Braid Dynamics across all physical scales, establishing the mathematical completeness, empirical testability, and philosophical implications of discrete relational physics.
+Having completed the derivation of the four output domains in Part 4 (Inflation, Nucleosynthesis, the Cosmic Web, Dark Sector Relics, and Extremes), we turn in Part 5 to the concluding synthesis of the monograph. In Chapter 24, we examine the universal principles that unite Quantum Braid Dynamics across all physical scales, establishing the mathematical completeness, empirical testability, and philosophical implications of discrete relational physics.
 
 ---
 
@@ -16439,25 +16501,25 @@ Having completed the derivation of the four output domains in Part 4 (Inflation,
 
 | Symbol | Description | Context / First Used |
 | :--- | :--- | :--- |
-| $\mathcal{C}_{\text{core}}$ | Saturated graph core induced subgraph at extreme compression | [§22.1.1](/monograph/output/extremes/22.1/#22.1.1) |
-| $\rho_{\text{crit}}$ | Critical incompressible 3-cycle packing density ($1/(6\mu_0) \approx 0.4178$) | [§22.1.1](/monograph/output/extremes/22.1/#22.1.1) |
-| $V_{\text{core}}$ | Asymptotic saturated core spatial volume lower bound | [§22.1.2](/monograph/output/extremes/22.1/#22.1.2) |
-| $P_{\text{acc}}(v)$ | Steric exponentially suppressed rewrite acceptance probability | [§22.1.3](/monograph/output/extremes/22.1/#22.1.3) |
-| $R(v)$ | Bounded discrete scalar curvature ($R(v) \le 6/\ell_0^2$) | [§22.1.6](/monograph/output/extremes/22.1/#22.1.6) |
-| $N(r)$ | Emergent gravitational lapse function in regular black hole core | [§22.1.7](/monograph/output/extremes/22.1/#22.1.7) |
-| $R_{\text{core}}$ | Minimum quantum core radius of non-singular regular black holes | [§22.1.8.1](/monograph/output/extremes/22.1/#22.1.8.1) |
-| $\mathcal{H}_{\text{desync}}$ | Causal desynchronization horizon boundary ($N(x)=0$) | [§22.2.1](/monograph/output/extremes/22.2/#22.2.1) |
-| $S(\mathcal{H})$ | Horizon boundary entropy ($S/k_B=A(\mathcal H)/(4\ell_P^2)$) | [§22.2.2](/monograph/output/extremes/22.2/#22.2.2) |
-| $\Delta\tau_{\text{cycle}}(r)$ | Proper-time error-correction syndrome extraction latency | [§22.2.4](/monograph/output/extremes/22.2/#22.2.4) |
-| $\hat{\mathcal{E}}_{\text{Hawking}}$ | Boundary swap Hawking evaporation unitary transition operator | [§22.3.1](/monograph/output/extremes/22.3/#22.3.1) |
-| $t_{\text{Page}}$ | Unitary quantum island entanglement turnover Page time ($\approx 0.5679 t_{\text{evap}}$) | [§22.3.2](/monograph/output/extremes/22.3/#22.3.2) |
-| $\Gamma_{\text{emit}}(\omega)$ | Discrete path-sum Hawking instanton emission rate | [§22.3.3](/monograph/output/extremes/22.3/#22.3.3) |
-| $\mathcal{M}_{\text{deg}}$ | Degenerate tripartite braid media codespace lattice | [§22.4.1](/monograph/output/extremes/22.4/#22.4.1) |
-| $M_{\text{TOV}}$ | Relativistic tripartite maximum neutron star mass threshold ($\approx 2.14 M_\odot$) | [§22.4.2](/monograph/output/extremes/22.4/#22.4.2) |
-| $P_{\text{deg}}$ | Relativistic fermionic braid degeneracy pressure | [§22.4.3](/monograph/output/extremes/22.4/#22.4.3) |
-| $\Psi_{\text{cond}}$ | Macroscopic Cooper braid stabilizer condensate state | [§22.5.1](/monograph/output/extremes/22.5/#22.5.1) |
-| $\rho_{\text{DC}}$ | Macroscopic DC electrical resistivity ($= 0$) | [§22.5.2](/monograph/output/extremes/22.5/#22.5.2) |
-| $p_{\text{th}}$ | 3D stabilizer percolation fault-tolerance threshold ($\approx 0.104$) | [§22.5.5](/monograph/output/extremes/22.5/#22.5.5) |
-| $\mathcal{G}_{\text{SC}}$ | Superconducting graph discrete $U(1)$ gauge invariance group | [§22.6.1](/monograph/output/extremes/22.6/#22.6.1) |
-| $\lambda_L$ | London magnetic screening penetration depth ($\approx 21.69\text{ nm}$) | [§22.6.2](/monograph/output/extremes/22.6/#22.6.2) |
-| $\Phi_0$ | Fundamental homological magnetic fluxoid quantum ($h/(2e)$) | [§22.6.5](/monograph/output/extremes/22.6/#22.6.5) |
+| $\mathcal{C}_{\text{core}}$ | Saturated graph core induced subgraph at extreme compression | [§23.1.1](/monograph/output/extremes/23.1/#23.1.1) |
+| $\rho_{\text{crit}}$ | Critical incompressible 3-cycle packing density ($1/(6\mu_0) \approx 0.4178$) | [§23.1.1](/monograph/output/extremes/23.1/#23.1.1) |
+| $V_{\text{core}}$ | Asymptotic saturated core spatial volume lower bound | [§23.1.2](/monograph/output/extremes/23.1/#23.1.2) |
+| $P_{\text{acc}}(v)$ | Steric exponentially suppressed rewrite acceptance probability | [§23.1.3](/monograph/output/extremes/23.1/#23.1.3) |
+| $R(v)$ | Bounded discrete scalar curvature ($R(v) \le 6/\ell_0^2$) | [§23.1.6](/monograph/output/extremes/23.1/#23.1.6) |
+| $N(r)$ | Emergent gravitational lapse function in regular black hole core | [§23.1.7](/monograph/output/extremes/23.1/#23.1.7) |
+| $R_{\text{core}}$ | Minimum quantum core radius of non-singular regular black holes | [§23.1.8.1](/monograph/output/extremes/23.1/#23.1.8.1) |
+| $\mathcal{H}_{\text{desync}}$ | Causal desynchronization horizon boundary ($N(x)=0$) | [§23.2.1](/monograph/output/extremes/23.2/#23.2.1) |
+| $S(\mathcal{H})$ | Horizon boundary entropy ($S/k_B=A(\mathcal H)/(4\ell_P^2)$) | [§23.2.2](/monograph/output/extremes/23.2/#23.2.2) |
+| $\Delta\tau_{\text{cycle}}(r)$ | Proper-time error-correction syndrome extraction latency | [§23.2.4](/monograph/output/extremes/23.2/#23.2.4) |
+| $\hat{\mathcal{E}}_{\text{Hawking}}$ | Boundary swap Hawking evaporation unitary transition operator | [§23.3.1](/monograph/output/extremes/23.3/#23.3.1) |
+| $t_{\text{Page}}$ | Unitary quantum island entanglement turnover Page time ($\approx 0.5679 t_{\text{evap}}$) | [§23.3.2](/monograph/output/extremes/23.3/#23.3.2) |
+| $\Gamma_{\text{emit}}(\omega)$ | Discrete path-sum Hawking instanton emission rate | [§23.3.3](/monograph/output/extremes/23.3/#23.3.3) |
+| $\mathcal{M}_{\text{deg}}$ | Degenerate tripartite braid media codespace lattice | [§23.4.1](/monograph/output/extremes/23.4/#23.4.1) |
+| $M_{\text{TOV}}$ | Relativistic tripartite maximum neutron star mass threshold ($\approx 2.14 M_\odot$) | [§23.4.2](/monograph/output/extremes/23.4/#23.4.2) |
+| $P_{\text{deg}}$ | Relativistic fermionic braid degeneracy pressure | [§23.4.3](/monograph/output/extremes/23.4/#23.4.3) |
+| $\Psi_{\text{cond}}$ | Macroscopic Cooper braid stabilizer condensate state | [§23.5.1](/monograph/output/extremes/23.5/#23.5.1) |
+| $\rho_{\text{DC}}$ | Macroscopic DC electrical resistivity ($= 0$) | [§23.5.2](/monograph/output/extremes/23.5/#23.5.2) |
+| $p_{\text{th}}$ | 3D stabilizer percolation fault-tolerance threshold ($\approx 0.104$) | [§23.5.5](/monograph/output/extremes/23.5/#23.5.5) |
+| $\mathcal{G}_{\text{SC}}$ | Superconducting graph discrete $U(1)$ gauge invariance group | [§23.6.1](/monograph/output/extremes/23.6/#23.6.1) |
+| $\lambda_L$ | London magnetic screening penetration depth ($\approx 21.69\text{ nm}$) | [§23.6.2](/monograph/output/extremes/23.6/#23.6.2) |
+| $\Phi_0$ | Fundamental homological magnetic fluxoid quantum ($h/(2e)$) | [§23.6.5](/monograph/output/extremes/23.6/#23.6.5) |

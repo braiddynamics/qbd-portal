@@ -329,7 +329,7 @@ export default function PapersHub() {
                       📚 The Monograph →
                     </Link>
                     <div style={{ fontSize: '0.775rem', color: 'var(--ifm-color-emphasis-600)', marginTop: '0.15rem' }}>
-                      Comprehensive 25-chapter treatise establishing the theoretical framework.
+                      Comprehensive 26-chapter treatise establishing the theoretical framework.
                     </div>
                   </div>
                   <div>

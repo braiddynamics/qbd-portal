@@ -59,7 +59,7 @@ def SpinOperator (n : Nat) : ((Fin n → Bool) →₀ ℂ) →ₗ[ℂ] ((Fin n �
 :::info[**Characterization of Intrinsic Angular Momentum as Rung Parity**]
 :::
 
-The Spin Operator $L_S$ provides a mechanism for extracting the intrinsic angular momentum of a ribbon directly from its discrete geometry. In continuous spacetime, spin arises from representations of the Lorentz group; in the causal graph, it emerges from the parity of "rung excitations." This topological view of spin is consistent with the framework of <Cite id="A.13" label="(Baader & Nipkow, 1998)" /> on term rewriting, where properties are derived from the reduction rules of the system rather than assumed as primitives. Here, the "term" is the ribbon configuration, and the "reduction" is the measurement of its twist parity.
+The Spin Operator $L_S$ provides a mechanism for extracting the intrinsic angular momentum of a ribbon directly from its discrete geometry. In continuous spacetime, spin arises from representations of the Lorentz group; in the causal graph, it emerges from the parity of "rung excitations." This topological view of spin is consistent with the framework of <Cite id="A.15" label="(Baader & Nipkow, 1998)" /> on term rewriting, where properties are derived from the reduction rules of the system rather than assumed as primitives. Here, the "term" is the ribbon configuration, and the "reduction" is the measurement of its twist parity.
 
 Consider the ribbon as a ladder structure. In the ground state (untwisted), the rungs align without topological distortion. A twist introduces a disturbance that manifests as an excitation on the rungs. Specifically, the presence of a directed edge where vacuum quiescence would otherwise exist, or a flip in orientation relative to the frame. The operator $L_S$ acts as a parity checker for these excitations. It measures not the continuous angle of rotation but the discrete number of half-twists modulo 2.
 
@@ -1036,7 +1036,7 @@ The machine-checked proofs confirm that off-diagonal directed edge occupancy is 
 :::info[**Exclusion of Continuous Occupancy by Discrete Saturation**]
 :::
 
-The Binary State Principle asserts a fundamental discreteness: existence does not permit a continuum. An edge in the causal graph either connects two events, or it does not. No "partial connection" or "weighted influence" exists at the fundamental level. This strict binary encoding is a direct consequence of the graph-theoretic nature of the substrate, paralleling the foundational logic of <Cite id="A.34" label="(Diestel, 2017)" />, where edges are crisp set-theoretic relations.
+The Binary State Principle asserts a fundamental discreteness: existence does not permit a continuum. An edge in the causal graph either connects two events, or it does not. No "partial connection" or "weighted influence" exists at the fundamental level. This strict binary encoding is a direct consequence of the graph-theoretic nature of the substrate, paralleling the foundational logic of <Cite id="A.39" label="(Diestel, 2017)" />, where edges are crisp set-theoretic relations.
 
 This binary nature restricts the information capacity of any local region. A pair of vertices $(u, v)$ can support exactly two states: connected ($|1\rangle$) or disconnected ($|0\rangle$). This constitutes the physical realization of a qubit. By enforcing strict binary encoding, the theory prohibits the "stacking" of multiple particles on the same link. A state with "two edges" connecting $u$ and $v$ in the same direction does not exist in the configuration space. This saturation of local degrees of freedom serves as the precursor to the Pauli Exclusion Principle. Once a quantum state (an edge) is occupied, placing another particle there becomes physically impossible without altering the topology (creating a cycle), which the system forbids. The vacuum functions as a digital computer, not an analog one.
 
@@ -1292,13 +1292,13 @@ When there are no other constraint violations, the middle component is zero and 
 
 **IV. Born weight of the attempted occupancy**
 
-For a normalized allowed input $|\Psi_{\mathrm{in}}\rangle$ and a proposed rewrite $\mathcal R$, extract the branch with both slots occupied as $Q_{uv}\mathcal R|\Psi_{\mathrm{in}}\rangle$. Its weight after the physical projection of **Evolution Operator** <Ref id="4.6.1" label="§4.6.1" /> is
+Let $\mathcal R$ be a linear proposal operator on the Hilbert space, distinct in type from the classical stochastic constructor selecting accepted graph updates (**Universal Constructor** <Ref id="4.5.1" label="§4.5.1" />) and from symmetric filtering. For a normalized allowed input $|\Psi_{\mathrm{in}}\rangle$, extract the branch with both slots occupied as $Q_{uv}\mathcal R|\Psi_{\mathrm{in}}\rangle$. Because $\Pi_{\mathcal C}Q_{uv}=0$ from the reciprocal-edge Hilbert-space projector, its weight after the physical projection of **Evolution Operator** <Ref id="4.6.1" label="§4.6.1" /> is
 
 $$
 \boxed{\bigl\|\Pi_{\mathcal C}Q_{uv}\mathcal R|\Psi_{\mathrm{in}}\rangle\bigr\|^2=0 .}
 $$
 
-This excludes repeated occupation in the specified mode encoding.
+This excludes repeated occupation in the specified mode encoding directly from the reciprocal projector; lifting a classical stochastic transition table to an isometric quantum evolution with history records requires separate lift data (**Compatible Isometric Lift** <Ref id="17.1.2" label="§17.1.2" />).
 
 Q.E.D.
 
@@ -1649,7 +1649,7 @@ The machine-checked proofs confirm probability invariance and periodicity under 
 
 The global phase acts diagonally on each total-writhe sector. This is the $U(1)$ action that enters the charge argument in **Emergence of Electric Charge** <Ref id="7.3.3" label="§7.3.3" />. An integer shift of all total-writhe labels changes the value of the charge observable and is a different transformation. The algebraic invariance under a global phase uses preservation of total writhe by the evolution.
 
-Local rephasing compares choices of phase convention at different graph vertices. In the link formulation, transport compensates for these choices. Closed transports may use inverse links along an undirected loop, so they can exist on a directed acyclic graph. The local symmetry applies to amplitudes or rates built from the specified covariant data. Identifying the microscopic evolution with such amplitudes and obtaining a propagating continuum gauge field require separate dynamical input. [Wilson's lattice gauge construction](https://journals.aps.org/prd/abstract/10.1103/PhysRevD.10.2445)
+Local rephasing compares choices of phase convention at different graph vertices. In the link formulation, transport compensates for these choices <Cite id="A.143" label="(Wilson, 1974)" />. Closed transports may use inverse links along an undirected loop, so they can exist on a directed acyclic graph. The local symmetry applies to amplitudes or rates built from the specified covariant data. Identifying the microscopic evolution with such amplitudes and obtaining a propagating continuum gauge field require separate dynamical input.
 
 ---
 
@@ -3384,7 +3384,7 @@ The machine-checked proofs establish exact one-state free-energy collapse, tempe
 :::info[**Decoupling of Particle Mass from Vacuum Thermal Fluctuations**]
 :::
 
-Fundamental particles maintain stable rest masses despite the thermodynamic nature of the vacuum. As demonstrated in **Thermodynamic Equivalence** <Ref id="7.4.3.1" label="§7.4.3.1" />, the entropy $S$ vanishes for a protected topological state. This implies the particle effectively exists at absolute zero temperature, even if the surrounding vacuum is "hot" with fluctuations. This result resonates with the findings of <Cite id="A.122" label="(Verlinde, 2011)" /> on entropic gravity, where the emergence of inertia and mass is linked to the information content on holographic screens. Here, the "screen" is the topological boundary of the braid itself, which locks in a fixed information content (zero entropy) for the particle state.
+Fundamental particles maintain stable rest masses despite the thermodynamic nature of the vacuum. As demonstrated in **Thermodynamic Equivalence** <Ref id="7.4.3.1" label="§7.4.3.1" />, the entropy $S$ vanishes for a protected topological state. This implies the particle effectively exists at absolute zero temperature, even if the surrounding vacuum is "hot" with fluctuations. This result resonates with the findings of <Cite id="A.137" label="(Verlinde, 2011)" /> on entropic gravity, where the emergence of inertia and mass is linked to the information content on holographic screens. Here, the "screen" is the topological boundary of the braid itself, which locks in a fixed information content (zero entropy) for the particle state.
 
 Because the particle constitutes a single, rigid logical state (a code word), it lacks internal microstates that thermal noise could excite without breaking the particle entirely. The free energy $F = U - TS$ reduces to $F = U$. The mass is purely determined by the internal structural energy (the number of 3-cycles). This isolation shields the properties of matter from the chaotic environment of the quantum foam. An electron possesses the same mass whether in a cryostat or the center of a star because its topology protects its internal "machinery" from thermal degradation.
 
@@ -3721,7 +3721,7 @@ Q.E.D.
 :::note[**Mass comparison via assigned integer writhe labels**]
 :::
 
-The example evaluates the quadratic cost ansatz on an assigned list of writhe labels for the three generations. Its first-generation unit-twist cases illustrate the zero-baseline model of **Topological Mass Functional** <Ref id="7.4.6" label="§7.4.6" />. The comparison uses the following protocols:
+The example evaluates the quadratic cost ansatz on an assigned sequence of writhe labels for the three generations. Its first-generation unit-twist cases illustrate the zero-baseline model of **Topological Mass Functional** <Ref id="7.4.6" label="§7.4.6" />. The comparison is based on the following protocols:
 
 1.  **Parameter Definition:** The example sets the zero baseline and fixes the scale $\kappa_m=0.511/3\,\mathrm{MeV}$ from the input electron mass under **Mass as Informational Inertia** <Ref id="7.4.1" label="§7.4.1" />. It assigns the sharing rule used in the up-type ansatz.
 2.  **Topological Harmonics:** Using unit-writhe baseline inputs $w=1$ for the first generation and assigned benchmark integers $w \in \{14, 24, 62, 59, 157, 712\}$ for the heavier rows, the program evaluates three cost formulas:
@@ -3925,7 +3925,7 @@ The machine-checked proofs establish linear base-mass scaling, the exact registe
 
 The topological mass functional defines rest inertia as the count of geometric quanta sustaining a braid against vacuum erasure, resolving the preon mass paradox by distributing structural cost across an extended causal topology (**Mass as Informational Inertia** <Ref id="7.4.1" label="§7.4.1" />). Under the zero-entropy single-state condition ($F=U$) and the unit-twist sharing saving ($k_{\mathrm{share}}=1$), the bare excess mass is strictly degenerate between the first-generation up and down configurations, yielding $0.170\,\mathrm{MeV}$ for both before electroweak and strong scale effects enter (**Integer Geometric Efficiency** <Ref id="7.4.5" label="§7.4.5" />).
 
-Two distinct modeling boundaries separate this algebraic benchmark from a complete first-principles Standard Model spectrum. First, the higher-generation writhe integers $(14, 24, 62, 59, 157, 712)$ enter as phenomenological fit inputs rather than eigenvalues of a stability equation; dynamically deriving those excited attractors remains a separate problem. Second, matching the $0.170\,\mathrm{MeV}$ zeroth-order $u$ and $d$ values to the $2\,\mathrm{GeV}$ $\overline{\mathrm{MS}}$ running masses ($m_d\simeq4.70\,\mathrm{MeV}$ and $m_u\simeq2.16\,\mathrm{MeV}$) requires electroweak Yukawa splitting ($y_d > y_u$) and renormalization-group matching across strong interactions rather than an electrostatic charge-squared shift [Running quark mass analysis](https://journals.aps.org/prd/abstract/10.1103/fdcc-ycph).
+Two distinct modeling boundaries separate this algebraic benchmark from a complete first-principles Standard Model spectrum. First, the higher-generation writhe integers $(14, 24, 62, 59, 157, 712)$ enter as phenomenological fit inputs rather than eigenvalues of a stability equation; dynamically deriving those excited attractors remains a separate problem. Second, matching the $0.170\,\mathrm{MeV}$ zeroth-order $u$ and $d$ values to the $2\,\mathrm{GeV}$ $\overline{\mathrm{MS}}$ running masses ($m_d\simeq4.70\,\mathrm{MeV}$ and $m_u\simeq2.16\,\mathrm{MeV}$) <Cite id="A.9" label="(Antusch et al., 2026)" /> requires electroweak Yukawa splitting ($y_d > y_u$) and renormalization-group matching across strong interactions rather than an electrostatic charge-squared shift.
 
 Viewed as an effective scaling law, the quadratic torsion dependence explains why moderate increases in writhe span six orders of magnitude in rest mass once topological sectors are populated, grounding quantum numbers as structural invariants of the causal weave (**Topological Mass Functional** <Ref id="7.4.2" label="§7.4.2" />). Together with spin-1/2 exchange phases, binary exclusion, and quantized electric charge, this resource functional completes the local kinematic profile of first-generation braids and transfers the question of local gauge interactions, electroweak symmetry breaking, and fermion Yukawa splittings to Chapter 8.
 
@@ -3981,7 +3981,21 @@ The charge construction fixes a global phase action on the specified sectors. A 
 \newpage
 # References
 
-### 13. **Baader, F., & Nipkow, T. (1998).** {#A.13}
+### 9. **Antusch, S., Hinze, K., & Saad, S. (2026).** {#A.9}
+**"Updated running quark and lepton parameters at various scales"**
+- *Physical Review D, 113, 095011*
+    * **Link:** [https://doi.org/10.1103/fdcc-ycph](https://doi.org/10.1103/fdcc-ycph)
+
+
+**Overview:**
+Updates fermion Yukawa couplings and quark mixing parameters across energy scales using low-energy inputs.
+
+**Relevance to QBD:**
+Chapter 7 uses the quoted up- and down-quark masses at 2 GeV as external benchmarks.
+
+---
+
+### 15. **Baader, F., & Nipkow, T. (1998).** {#A.15}
 **"Term Rewriting and All That"**
     * **Link:** [http://dx.doi.org/10.1017/CBO9781139172752](http://dx.doi.org/10.1017/CBO9781139172752)
 
@@ -3994,7 +4008,7 @@ QBD operates as a discrete dynamical system driven by graph rewriting. In Chapte
 
 ---
 
-### 34. **Diestel, R. (2017).** {#A.34}
+### 39. **Diestel, R. (2017).** {#A.39}
 **"Graph Theory (5th ed.)"**
 - *Springer*
     * **Link:** [https://diestel-graph-theory.com/](https://diestel-graph-theory.com/)
@@ -4008,7 +4022,7 @@ This textbook is the foundation for the graph-theoretic proofs across the monogr
 
 ---
 
-### 81. **Maldacena, J. M. (1998).** {#A.81}
+### 90. **Maldacena, J. M. (1998).** {#A.90}
 **"The Large N Limit of Superconformal Field Theories and Supergravity"**
     * **Link:** [https://arxiv.org/abs/hep-th/9711200](https://arxiv.org/abs/hep-th/9711200)
 
@@ -4021,7 +4035,7 @@ This seminal duality provides the central conceptual paradigm for the holographi
 
 ---
 
-### 106. **Sachs, H. (1962).** {#A.106}
+### 117. **Sachs, H. (1962).** {#A.117}
 **"Über selbstkomplementäre Graphen"**
 - *Publicationes Mathematicae Debrecen*, 9, 270-288
     * **Link:** [https://scispace.com/pdf/uber-selbstkomplementare-graphen-2cpuwz9n.pdf](https://scispace.com/pdf/uber-selbstkomplementare-graphen-2cpuwz9n.pdf)
@@ -4035,7 +4049,7 @@ This reference is necessary for the tripartite braid audits conducted in Chapter
 
 ---
 
-### 122. **Verlinde, E. (2011).** {#A.122}
+### 137. **Verlinde, E. (2011).** {#A.137}
 **"On the Origin of Gravity and the Laws of Newton"**
     * **Link:** [https://arxiv.org/abs/1001.0785](https://arxiv.org/abs/1001.0785)
 
@@ -4045,3 +4059,17 @@ Verlinde proposes that gravity is not a fundamental interaction but rather an en
 
 **Relevance to QBD:**
 Verlinde's entropic gravity is a central conceptual foundation for the discrete field equations formulated in Chapter 13. In QBD, the spatial curvature of the causal graph is shown to emerge from the entropic forces generated by local graph update fluxes. Verlinde's treatment supports our interpretation of gravity as an entropic force, showing that geometry is an emergent information phenomenon.
+
+---
+
+### 143. **Wilson, K. G. (1974).** {#A.143}
+**"Confinement of quarks"**
+- *Physical Review D, 10(8), 2445–2459.*
+    * **Link:** [https://doi.org/10.1103/PhysRevD.10.2445](https://doi.org/10.1103/PhysRevD.10.2445)
+
+
+**Overview:**
+Wilson formulates gauge theory on a lattice and uses observables formed from gauge transport around closed paths to study confinement.
+
+**Relevance to QBD:**
+Chapter 2 draws an analogy between a closed graph perimeter and the closed path underlying a Wilson loop. The gauge transport is additional structure.

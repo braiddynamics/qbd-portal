@@ -21,7 +21,7 @@
     "publication": "Physical Review Letters, 105, 071601.",
     "url": "https://arxiv.org/abs/1006.1352",
     "overview": "Gives the ten-dimensional polynomial and analyzes the obstruction in theories with Abelian gauge factors.",
-    "relevance": "Section 17.5.2 uses the paper's trace normalization and restricts the cancellation to the represented semisimple examples."
+    "relevance": "Section 18.5.2 uses the paper's trace normalization and restricts the cancellation to the represented semisimple examples."
   },
   "A.4": {
     "author": "Adams, R. A., & Fournier, J. J. (2003).",
@@ -96,7 +96,7 @@
     "publication": "Topology, 3, Supplement 1, 3–38.",
     "url": "https://doi.org/10.1016/0040-9383(64)90003-5",
     "overview": "Classifies real Clifford modules and establishes the periodicity of their types.",
-    "relevance": "Section 17.3.2 uses the algebra types and works out the resulting real module dimensions."
+    "relevance": "Section 18.3.2 uses the algebra types and works out the resulting real module dimensions."
   },
   "A.14": {
     "author": "Awodey, S. (2010).",
@@ -215,7 +215,7 @@
     "publication": "Nuclear Physics B, 258, 46–74.",
     "url": "https://doi.org/10.1016/0550-3213(85)90602-9",
     "overview": "Relates compactification geometry and gauge data to the chiral four-dimensional spectrum.",
-    "relevance": "Section 17.5.3 distinguishes decomposing the ten-dimensional adjoint from evaluating the chiral index of a compactification."
+    "relevance": "Section 18.5.3 distinguishes decomposing the ten-dimensional adjoint from evaluating the chiral index of a compactification."
   },
   "A.30": {
     "author": "Carlip, S. (2009).",
@@ -353,7 +353,7 @@
     "publication": "Nuclear Physics B, 271, 93–165.",
     "url": "https://doi.org/10.1016/0550-3213(86)90356-1",
     "overview": "Constructs the covariant BRST quantization of the RNS superstring.",
-    "relevance": "Section 17.3.5 uses the RNS ghost complex and its standard sector ordering."
+    "relevance": "Section 18.3.5 uses the RNS ghost complex and its standard sector ordering."
   },
   "A.48": {
     "author": "Fuchs, C. A. (2010).",
@@ -438,7 +438,7 @@
     "publication": "Physics Letters B, 149, 117–122.",
     "url": "https://doi.org/10.1016/0370-2693(84)91565-X",
     "overview": "Introduces anomaly cancellation by a transforming two-form coupled to an eight-form.",
-    "relevance": "Section 17.5.2 computes the descent variation in the calibrated trace convention."
+    "relevance": "Section 18.5.2 computes the descent variation in the calibrated trace convention."
   },
   "A.59": {
     "author": "Gromov, M. (1981).",
@@ -454,14 +454,14 @@
     "publication": "Physical Review Letters, 54, 502–505.",
     "url": "https://doi.org/10.1103/PhysRevLett.54.502",
     "overview": "Introduces the heterotic construction from different left- and right-moving worldsheet sectors.",
-    "relevance": "Section 17.4.8 specifies the corresponding chiral torus trace for the genus-one comparison."
+    "relevance": "Section 18.4.8 specifies the corresponding chiral torus trace for the genus-one comparison."
   },
   "A.61": {
     "author": "Gukov, S., Takayanagi, T., & Toumbas, N. (2004).",
     "title": "Flux backgrounds in 2D string theory",
     "url": "https://arxiv.org/abs/hep-th/0312208",
     "overview": "Gukov, Takayanagi, and Toumbas analyze the properties of two-dimensional string theory in the presence of background fluxes. They focus on how these backgrounds affect the compactification geometry, demonstrating that non-trivial topological configurations generate stable, localized energy density within the compactified space.",
-    "relevance": "This string-theoretic analysis provides the conceptual backing for the compactification models developed in Chapter 17. In QBD, the compactification of the causal graph along a toroidal boundary is shown to yield localized topological invariants. Gukov's results supply the physical precedent for how background fluxes stabilize these compactified geometries, ensuring the stability of emergent physical coordinates."
+    "relevance": "This string-theoretic analysis provides the conceptual backing for the compactification models developed in Chapter 18. In QBD, the compactification of the causal graph along a toroidal boundary is shown to yield localized topological invariants. Gukov's results supply the physical precedent for how background fluxes stabilize these compactified geometries, ensuring the stability of emergent physical coordinates."
   },
   "A.62": {
     "author": "Hamilton, A., Kabat, D., Lifschytz, G., & Lowe, D. A. (2006).",
@@ -698,7 +698,7 @@
     "publication": "Journal of High Energy Physics, 2014(11), 107.",
     "url": "https://arxiv.org/abs/1408.6999",
     "overview": "Discusses the momentum and winding of the thermal scalar in perturbative string backgrounds.",
-    "relevance": "Section 17.2.5 uses the flat heterotic thermal sector to distinguish its winding threshold from spatial T-duality."
+    "relevance": "Section 18.2.5 uses the flat heterotic thermal sector to distinguish its winding threshold from spatial T-duality."
   },
   "A.93": {
     "author": "Metropolis, N., Rosenbluth, A. W., Rosenbluth, M. N., Teller, A. H., & Teller, E. (1953).",
@@ -916,7 +916,7 @@
     "publication": "Springer, Graduate Texts in Mathematics, 7.",
     "url": "https://doi.org/10.1007/978-1-4684-9884-4",
     "overview": "Develops the arithmetic of quadratic lattices and the associated modular forms and theta series.",
-    "relevance": "Sections 17.4.4–17.4.6 apply the low-rank theta-series and modular weight results to the stated lattice comparison."
+    "relevance": "Sections 18.4.4–17.4.6 apply the low-rank theta-series and modular weight results to the stated lattice comparison."
   },
   "A.122": {
     "author": "Shum, M. C. (1994).",

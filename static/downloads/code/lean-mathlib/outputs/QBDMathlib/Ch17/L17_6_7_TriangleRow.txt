@@ -1,0 +1,26 @@
+graph : Input → QBD.TimestampedGraph Slot
+'QBDMathlib.Ch17.Marked.graph' depends on axioms: [propext]
+edge : Slot → QBD.Edge Slot
+'QBDMathlib.Ch17.Marked.edge' depends on axioms: [propext]
+triangle : QBD.Ch04.TriangleSite (graph none)
+'QBDMathlib.Ch17.Marked.triangle' depends on axioms: [propext]
+only_triangle : ∀ (c : QBD.Ch04.TriangleSite (graph none)), c = triangle
+'QBDMathlib.Ch17.Marked.only_triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+no_addition : ∀ (a' : QBD.Ch04.AdditionSite (graph none)), False
+'QBDMathlib.Ch17.Marked.no_addition' depends on axioms: [propext, Classical.choice, Quot.sound]
+acceptedQ : ℝ → ℝ → ℝ
+'QBDMathlib.Ch17.Marked.acceptedQ' depends on axioms: [propext, Classical.choice, Quot.sound]
+stress_two : QBD.Ch04.deletionStress (graph none) 0 1 2 = 2
+'QBDMathlib.Ch17.Marked.stress_two' depends on axioms: [propext]
+selection : Input → QBD.Ch04.FrozenTickOutcome (graph none)
+'QBDMathlib.Ch17.Marked.selection' depends on axioms: [propext]
+exhaustive : ∀ (ξ : QBD.Ch04.FrozenTickOutcome (graph none)), ξ = selection (ξ.2 triangle)
+'QBDMathlib.Ch17.Marked.exhaustive' depends on axioms: [propext, Classical.choice, Quot.sound]
+@triangle_row : ∀ {μ l : ℝ} (hm : 0 ≤ μ) (hl : 0 ≤ l) (j : Input),
+  (QBDMathlib.Ch04.frozenTickLaw (graph none) μ l hm hl).weight (selection j) = weight (acceptedQ μ l) none (Sum.inl j)
+'QBDMathlib.Ch17.Marked.triangle_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+purge : ∀ (j : Input) (e : QBD.Edge Slot),
+  QBD.Ch04.frozenDeletions (graph none) (selection j) e ↔ ∃ i, j = some i ∧ edge i = e
+'QBDMathlib.Ch17.Marked.purge' depends on axioms: [propext, Classical.choice, Quot.sound]
+realized_input : ∀ (j : Input), QBD.Ch04.realizeFrozenTick (graph none) (selection j) = graph j
+'QBDMathlib.Ch17.Marked.realized_input' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1020,7 +1020,7 @@ Within this defined system, a formal proof is a finite sequence of WFFs where ea
   * a pre-stated assumption; or
   * derived from preceding statements in the sequence by applying a rule of inference.
 
-The final statement in the sequence is called a theorem. This definition is critical because it structurally separates axioms from theorems. Axioms are, by definition, the statements that begin a deductive chain; they cannot, therefore, be the conclusion of one <Cite id="A.38" label="(Enderton, 2001)" />. The very structure of a formal system thus makes the concept of "proving an axiom" an internal contradiction.
+The final statement in the sequence is called a theorem. This definition is critical because it structurally separates axioms from theorems. Axioms are, by definition, the statements that begin a deductive chain; they cannot, therefore, be the conclusion of one <Cite id="A.43" label="(Enderton, 2001)" />. The very structure of a formal system thus makes the concept of "proving an axiom" an internal contradiction.
 
 A proof is a sequence $S_1, S_2, \dots, S_n$, where $S_n$ constitutes the terminal derived proposition. Each $S_i$ must be an axiom or follow from previous sentences via an inference rule. If an axiom $A$ were to be proven, it would have to be the final sentence in such a sequence. But that sequence must start from other axioms. If it does, then $A$ is not an axiom but a theorem derived from those other axioms. If the proof of $A$ requires $A$ itself as a premise, the reasoning is circular and thus not a valid proof. Consequently, within any non-circular, deductive system, axioms are definitionally unprovable.
 
@@ -1057,7 +1057,7 @@ The unprovability of axioms, while definitionally true, was elevated from a stru
 
 **Gödel's Incompleteness Theorems**
 
-In 1931, Gödel published his two incompleteness theorems, which irrevocably altered the philosophy of mathematics. <Cite id="A.48" label="(Gödel, 1931)" />
+In 1931, Gödel published his two incompleteness theorems, which irrevocably altered the philosophy of mathematics. <Cite id="A.55" label="(Gödel, 1931)" />
 
   * **The First Incompleteness Theorem** states that for any consistent, effectively axiomatized formal system $F$ that is powerful enough to express the basic arithmetic of natural numbers, there will always be statements in the language of $F$ that are true in the standard model of arithmetic yet unprovable within $F$ (and, by Rosser's strengthening, syntactically undecidable assuming consistency alone). Gödel's proof was constructive: he showed how to create such a statement, often called the Gödel sentence $\mathcal{G}_{\mathrm{G\ddot{o}del}}$, which can be informally interpreted as, "This statement is not provable in system $F$. If $F$ is consistent, then $\mathcal{G}_{\mathrm{G\ddot{o}del}}$ must be true, yet unprovable within $F$."
 
@@ -1189,7 +1189,7 @@ The model of coherentist justification for foundational postulates is not confin
 
 **Introduction to Relational Quantum Mechanics (RQM)**
 
-Proposed by Rovelli in 1996, RQM is an interpretation of quantum mechanics that challenges the notion of an absolute, observer-independent quantum state <Cite id="A.103" label="(Rovelli, 1996)" />. The core tenet of RQM is that the properties of a physical system are relational; they are only meaningful with respect to another physical system (the "observer"). As Rovelli states, "different observers can give different accounts of the same set of events."
+Proposed by Rovelli in 1996, RQM is an interpretation of quantum mechanics that challenges the notion of an absolute, observer-independent quantum state <Cite id="A.114" label="(Rovelli, 1996)" />. The core tenet of RQM is that the properties of a physical system are relational; they are only meaningful with respect to another physical system (the "observer"). As Rovelli states, "different observers can give different accounts of the same set of events."
 
 Crucially, an "observer" in this context is not necessarily a conscious being but can be any physical system that interacts with another. A particle's spin, for example, does not have an absolute value but only a value relative to the measuring apparatus that interacts with it.
 
@@ -1237,7 +1237,7 @@ Ultimately, foundational axioms are not the bedrock of truth in the sense of bei
 
 Foundational postulates gain warrant from the physical architecture they generate rather than from antecedent deduction (**Coherentist Justification** <Ref id="1.1.6" label="§1.1.6" />). Abandoning linear foundationalist regress clears the way for a computable axiomatic system characterized by internal consistency, minimality, and generative scope. Rather than positing pre-existing arenas, continuum manifolds, or unexplained empirical laws as self-evident truths, this ontological stance treats every axiom as an auditable rule tested collectively by structural coherence.
 
-Because no sufficiently expressive formal system proves its own consistency from inside (**Epistemological Foundations** <Ref id="1.1" label="§1.1" />), physical law shifts from passive discovery of pre-written absolutes to explicit architectural construction. Structural stability and inferential fertility jointly bear epistemic weight across the entire deductive web (**Coherentist Justification** <Ref id="1.1.6" label="§1.1.6" /> <Cite id="A.82" label="(Marker, 2002)" />). Consequently, constraints such as finiteness, bounded expressibility, and discrete computability function as strict ontological preconditions rather than optional heuristic preferences.
+Because no sufficiently expressive formal system proves its own consistency from inside (**Epistemological Foundations** <Ref id="1.1" label="§1.1" />), physical law shifts from passive discovery of pre-written absolutes to explicit architectural construction. Structural stability and inferential fertility jointly bear epistemic weight across the entire deductive web (**Coherentist Justification** <Ref id="1.1.6" label="§1.1.6" /> <Cite id="A.91" label="(Marker, 2002)" />). Consequently, constraints such as finiteness, bounded expressibility, and discrete computability function as strict ontological preconditions rather than optional heuristic preferences.
 
 Finiteness in the deductive framework demands an equally finite relational substrate free of uncomputable continuum infinities or undefined origins. Every spatial and temporal distinction must therefore be built from discrete connectivity primitives realizable within a **Directed Acyclic Graph** <Ref id="1.2.1" label="§1.2.1" />. Defining the structural vocabulary of open paths and closed loops supplies the exact geometric alphabet required before dynamics or temporal order can be formulated. We turn now to these discrete graph-theoretic shapes.
 
@@ -1273,7 +1273,7 @@ def DiGraph.DAG {V : Type u} (G : DiGraph V) : Prop :=
 :::info[**Epistemological Significance of Acyclic Connectivity in Spacetime Construction**]
 :::
 
-A directed acyclic graph represents a universe endowed with an absolute causal asymmetry, where it is topologically impossible for any event to act as its own historical cause or for causal influence to circulate in closed loops <Cite id="A.34" label="(Diestel, 2017)" />. By forbidding closed directed paths, the graph topology guarantees the existence of a strict partial order on the set of events. This poset structure establishes the non-negotiable temporal progression of the network, ensuring that influence flows irreversibly from ancestral causes to descendant effects without relying on a pre-existing background time parameter.
+A directed acyclic graph represents a universe endowed with an absolute causal asymmetry, where it is topologically impossible for any event to act as its own historical cause or for causal influence to circulate in closed loops <Cite id="A.39" label="(Diestel, 2017)" />. By forbidding closed directed paths, the graph topology guarantees the existence of a strict partial order on the set of events. This poset structure establishes the non-negotiable temporal progression of the network, ensuring that influence flows irreversibly from ancestral causes to descendant effects without relying on a pre-existing background time parameter.
 
 Unlike continuum spacetimes where causal structures are imposed via metric signatures on smooth manifolds, the acyclic graph establishes causal order purely through discrete topological connectivity. Every path through the graph defines a valid historical sequence, whereas the absence of directed cycles eliminates retroactive influence and grandfather-type paradoxes at the foundational level. The resulting poset provides the structural skeleton upon which emergent physical duration and relational coordinates are subsequently constructed.
 
@@ -1411,9 +1411,9 @@ abbrev TwoPath {V : Type u} (G : DiGraph V) (a b c : V) := G.TwoPath a b c
 :::info[**Precondition for Local Geometry and Edge Rewrite Rules**]
 :::
 
-The open 2-path $(v, w, u)$ constitutes the minimal unit of transitive mediation <Cite id="A.22" label="(Bondy & Murty, 2008)" /> necessary for the local rewrite rules to identify candidate sites for geometric accretion. In this configuration, the intermediate vertex $w$ acts as a common causal bridge connecting $v$ to $u$. By recognizing this shared mediator, the dynamical update rules possess the local information required to evaluate whether a direct link should form between $v$ and $u$, transforming indirect correlation into a direct relational bond.
+The open 2-path $(v, w, u)$ constitutes the minimal unit of transitive mediation <Cite id="A.24" label="(Bondy & Murty, 2008)" /> necessary for the local rewrite rules to identify candidate sites for geometric accretion. In this configuration, the intermediate vertex $w$ acts as a common causal bridge connecting $v$ to $u$. By recognizing this shared mediator, the dynamical update rules possess the local information required to evaluate whether a direct link should form between $v$ and $u$, transforming indirect correlation into a direct relational bond.
 
-This process of transitive mediation provides the mechanism through which pre-geometric topology generates emergent spatial locality. Quantum Graphity offers a related example of locality emerging in a dynamical network <Cite id="A.69" label="(Konopka et al., 2006)" />. Rather than assuming that $v$ and $u$ inhabit a pre-existing metric space where distance is known, the system uses the 2-path as a purely topological indicator of proximity. When local rewrite rules act upon open 2-paths, they close relational gaps, establishing the foundational triangles that synthesize spatial volume and area from raw causal connectivity.
+This process of transitive mediation provides the mechanism through which pre-geometric topology generates emergent spatial locality. Quantum Graphity offers a related example of locality emerging in a dynamical network <Cite id="A.77" label="(Konopka et al., 2006)" />. Rather than assuming that $v$ and $u$ inhabit a pre-existing metric space where distance is known, the system uses the 2-path as a purely topological indicator of proximity. When local rewrite rules act upon open 2-paths, they close relational gaps, establishing the foundational triangles that synthesize spatial volume and area from raw causal connectivity.
 
 ---
 
@@ -1660,24 +1660,24 @@ $t_L$ does not qualify as a physical observable, in the sense that no measuremen
 :::info[**Algorithmic Origins of Physical Law derived from Computational Universes**]
 :::
 
-The operational nature of the Global Sequencer attains its most concrete and mechanistically detailed realization within the domain of discrete computational physics, particularly through the frameworks established by the Wolfram Physics Project <Cite id="A.130" label="(Wolfram, 2002)" />; <Cite id="A.131" label="(Wolfram, 2020)" /> and Gerard 't Hooft’s Cellular Automaton Interpretation (CAI) of Quantum Mechanics. These frameworks furnish the essential conceptual and mathematical machinery required to effect a profound transition in the conceptualization of time: from a passive geometric coordinate subordinated to the metric tensor, to an active algorithmic process that orchestrates the discrete unfolding of relational structures.
+The operational nature of the Global Sequencer attains its most concrete and mechanistically detailed realization within the domain of discrete computational physics, particularly through the frameworks established by the Wolfram Physics Project <Cite id="A.147" label="(Wolfram, 2002)" />; <Cite id="A.148" label="(Wolfram, 2020)" /> and Gerard 't Hooft’s Cellular Automaton Interpretation (CAI) of Quantum Mechanics. These frameworks furnish the essential conceptual and mathematical machinery required to effect a profound transition in the conceptualization of time: from a passive geometric coordinate subordinated to the metric tensor, to an active algorithmic process that orchestrates the discrete unfolding of relational structures.
 
 Within the Wolfram model, the instantaneous state of the universe deviates fundamentally from the paradigm of a continuous differentiable manifold; instead, it materializes as a spatial hypergraph (a vast, dynamically evolving network comprising abstract relations among a multitude of nodes, where edges encode the primitive causal or adjacency connections). In this representational scheme, the "laws of physics" transcend the rigidity of static partial differential equations imposed on continuous fields; they instead embody a set of dynamic Rewriting Rules, which prescribe transformations on local substructures of the hypergraph. The evolution of the universe proceeds precisely as the algorithmic process of exhaustively scanning the hypergraph for occurrences of predefined target sub-patterns (for instance, a pairwise relation denoted as $\{A, B\}$ conjoined with $\{B, C\}$) and systematically replacing each such occurrence with a prescribed updated pattern, such as $\{A, C\}$ augmented by $\{A, B\}$. This rewriting operation, when applied in parallel across all eligible sites, generates the progression of states.
 
 In this context, the Global Sequencer discharges the function of the Updater, coordinating the synchronous execution of all applicable rewrites within a given iteration. Each complete cycle of pattern identification and substitution delineates an "Elementary Interval" of logical time, during which the hypergraph undergoes a unitary transformation under the collective rule set. Time, therefore, does not "flow" as a continuous fluid medium susceptible to infinitesimal variations; rather, it "ticks" forward through a series of discrete updating events, each demarcated by the completion of the rewrite phase. The cumulative history of these successive updates coalesces into the Causal Graph, a directed acyclic structure that traces the precedence relations among elementary events; from this graph, the familiar macroscopic structures of relativistic spacetime (such as Lorentzian metrics, light cones, and geodesic paths) eventually emerge as effective approximations in the thermodynamic limit of large node counts. The Sequencer itself operates analogously to the "CPU clock" in a computational architecture, imposing a rhythmic discipline on the rewrite process and thereby converting the latent potential encoded within the initial rule set into the manifest actuality of an unfolding state history, replete with emergent complexity and observable phenomena.
 
-In a parallel vein, 't Hooft advances the position that the apparent indeterminism permeating standard formulations of Quantum Mechanics arises not as an intrinsic feature of nature but as an epistemic artifact stemming from the misapplication of continuous probabilistic superpositions to what is fundamentally a deterministic, discrete underlying mechanism <Cite id="A.116" label="('t Hooft, 2014)" />. He delineates a sharp ontological distinction between the "Ontic State" (a precise, unambiguous configuration of binary bits (or analogous discrete elements) realized at each integer value of time $t$, constituting the bedrock reality inaccessible to direct measurement) and the "Quantum State," which serves merely as a statistical ensemble averaged over epistemic uncertainties, employed by observers whose instruments fail to resolve the granular updates of the ontic layer. Within this interpretive scheme, the universal evolution manifests as the action of a Permutation Operator $\hat{P}$, defined on the space of all possible ontic configurations and mapping this space onto itself in a bijective manner: $|\psi(t+1)\rangle = \hat{P} |\psi(t)\rangle$. This operator, by virtue of its discrete and exhaustive permutation of states, enacts precisely the role of the Global Sequencer: it constitutes the inexorable "cogwheel" mechanism that propels reality from one definite, ontically resolved configuration to the immediately succeeding one, thereby obviating any prospect of "timeless" stagnation or eternal superposition. The permutation ensures that succession occurs with absolute determinacy, aligning the discrete ticks of logical time with the emergence of quantum probabilities as mere shadows cast by incomplete observational access.
+In a parallel vein, 't Hooft advances the position that the apparent indeterminism permeating standard formulations of Quantum Mechanics arises not as an intrinsic feature of nature but as an epistemic artifact stemming from the misapplication of continuous probabilistic superpositions to what is fundamentally a deterministic, discrete underlying mechanism <Cite id="A.131" label="('t Hooft, 2014)" />. He delineates a sharp ontological distinction between the "Ontic State" (a precise, unambiguous configuration of binary bits (or analogous discrete elements) realized at each integer value of time $t$, constituting the bedrock reality inaccessible to direct measurement) and the "Quantum State," which serves merely as a statistical ensemble averaged over epistemic uncertainties, employed by observers whose instruments fail to resolve the granular updates of the ontic layer. Within this interpretive scheme, the universal evolution manifests as the action of a Permutation Operator $\hat{P}$, defined on the space of all possible ontic configurations and mapping this space onto itself in a bijective manner: $|\psi(t+1)\rangle = \hat{P} |\psi(t)\rangle$. This operator, by virtue of its discrete and exhaustive permutation of states, enacts precisely the role of the Global Sequencer: it constitutes the inexorable "cogwheel" mechanism that propels reality from one definite, ontically resolved configuration to the immediately succeeding one, thereby obviating any prospect of "timeless" stagnation or eternal superposition. The permutation ensures that succession occurs with absolute determinacy, aligning the discrete ticks of logical time with the emergence of quantum probabilities as mere shadows cast by incomplete observational access.
 
 ### 1.3.3.3 Commentary: Unimodular Gravity {#1.3.3.3}
 
 :::info[**Unimodular Time and the Cosmological Constant**]
 :::
 
-Although computational models delineate the precise mechanism underlying the Global Sequencer, the separation of the Sequencer parameter ($t_L$) from emergent geometric time ($t_{phys}$) has an analogue in the theory of **Unimodular Gravity (UMG)**, with particular emphasis on the canonical quantization framework developed by Henneaux and Teitelboim <Cite id="A.59" label="(Henneaux & Teitelboim, 1989)" />. This theoretical edifice extracts the concept of a global time parameter from the paralyzing "frozen formalism" endemic to standard General Relativity, wherein the diffeomorphism constraints render time evolution illusory.
+Although computational models delineate the precise mechanism underlying the Global Sequencer, the separation of the Sequencer parameter ($t_L$) from emergent geometric time ($t_{phys}$) has an analogue in the theory of **Unimodular Gravity (UMG)**, with particular emphasis on the canonical quantization framework developed by Henneaux and Teitelboim <Cite id="A.66" label="(Henneaux & Teitelboim, 1989)" />. This theoretical edifice extracts the concept of a global time parameter from the paralyzing "frozen formalism" endemic to standard General Relativity, wherein the diffeomorphism constraints render time evolution illusory.
 
 In the canonical formulation of standard General Relativity, the cosmological constant $\Lambda$ enters the action as an immutable, fixed parameter woven into the fabric of the Einstein field equations, dictating the global curvature scale without dynamical variability. In the Henneaux-Teitelboim formulation, $\Lambda$ can take different values in different solutions and remains constant on shell, $\partial_\mu\Lambda=0$. It is canonically conjugate to the global variable $\mathcal{T}$ associated with accumulated spacetime four-volume. This promotion establishes a canonical conjugate pair, $[\hat{\Lambda}, \hat{\mathcal{T}}] = i\hbar$, wherein the commutator encodes the quantum uncertainty inherent to non-commuting observables. Here, the Unimodular Time variable $\mathcal{T}$ assumes the role of the "position-like" coordinate, while $\Lambda$ functions as its "momentum-like" counterpart; given that $\Lambda$ governs the vacuum energy density permeating empty spacetime, its conjugate $\mathcal{T}$ correspondingly tracks the cumulative accumulation of 4-volume across the expanse of the cosmos, thereby furnishing a global, objective metric for the universe's elapsed "run-time" that transcends local gauge choices.
 
-This canonical structure achieves the restoration of unitarity to the formalism of quantum cosmology, which otherwise succumbs to the atemporal constraints of general covariance. In the conventional approach to quantum gravity, $\hat{H}$ imposes a primary constraint demanding $\hat{H}\Psi = 0$ on the physical state space, thereby projecting the dynamics onto a subspace where time evolution vanishes identically and yielding the infamous frozen 'Block Universe,' in which all configurations coexist in a static, changeless totality devoid of intrinsic becoming <Cite id="A.104" label="(Rovelli & Smolin, 1990)" />. By contrast, isolating the cosmological constant $\Lambda$ as the momentum conjugate to unimodular four-volume time $\mathcal{T}$ converts the global Hamiltonian constraint into a Schrödinger-like evolution equation parametrized by $\mathcal{T}$:
+This canonical structure achieves the restoration of unitarity to the formalism of quantum cosmology, which otherwise succumbs to the atemporal constraints of general covariance. In the conventional approach to quantum gravity, $\hat{H}$ imposes a primary constraint demanding $\hat{H}\Psi = 0$ on the physical state space, thereby projecting the dynamics onto a subspace where time evolution vanishes identically and yielding the infamous frozen 'Block Universe,' in which all configurations coexist in a static, changeless totality devoid of intrinsic becoming <Cite id="A.115" label="(Rovelli & Smolin, 1990)" />. By contrast, isolating the cosmological constant $\Lambda$ as the momentum conjugate to unimodular four-volume time $\mathcal{T}$ converts the global Hamiltonian constraint into a Schrödinger-like evolution equation parametrized by $\mathcal{T}$:
 
 $$
 i \hbar \frac{\partial \Psi}{\partial \mathcal{T}} = \hat{H}_{\mathrm{UMG}} \Psi
@@ -1685,7 +1685,7 @@ $$
 
 where $\hat{H}_{\mathrm{UMG}}$ denotes the effective unimodular Hamiltonian generator (corresponding on shell to the conjugate $\Lambda$ sector), distinct from the vanishing local Wheeler-DeWitt constraint $\hat{H}\Psi = 0$. This evolution equation governs a state vector $|\Psi(\mathcal{T})\rangle$ that advances unitarily with respect to the affine parameter $\mathcal{T}$, preserving probabilities and inner products across increments in $\mathcal{T}$ while permitting the coherent accumulation of phases and amplitudes. The parameter $\mathcal{T}$ organizes evolution in this de-parameterized gravitational description and provides an analogy for the sequencing role of $t_L$. Internal observers still use the relational time $t_{phys}$ obtained through light signals and rod-and-clock measurements.
 
-This separation of temporal scales aligns seamlessly with the principles of Lee Smolin’s Temporal Naturalism <Cite id="A.111" label="(Smolin, 2013)" />, which systematically critiques the Block Universe ontology (characterized by the eternal, simultaneous existence of past, present, and future) as profoundly incompatible with the empirical reality of quantum evolution, wherein unitary transformations manifest genuine change and contingency. Smolin contends that time must occupy a fundamental ontological status, irreducible to an emergent illusion, and that the laws of physics themselves may undergo evolution across cosmological epochs, thereby demanding a dynamical framework capable of accommodating such variability. The Global Sequencer ($t_L$) gives the succession of states an explicit order. Identifying that order with unimodular time requires a correspondence between graph histories and spacetime regions, together with a calibration relating tick counts to their four-volume.
+This separation of temporal scales aligns seamlessly with the principles of Lee Smolin’s Temporal Naturalism <Cite id="A.124" label="(Smolin, 2013)" />, which systematically critiques the Block Universe ontology (characterized by the eternal, simultaneous existence of past, present, and future) as profoundly incompatible with the empirical reality of quantum evolution, wherein unitary transformations manifest genuine change and contingency. Smolin contends that time must occupy a fundamental ontological status, irreducible to an emergent illusion, and that the laws of physics themselves may undergo evolution across cosmological epochs, thereby demanding a dynamical framework capable of accommodating such variability. The Global Sequencer ($t_L$) gives the succession of states an explicit order. Identifying that order with unimodular time requires a correspondence between graph histories and spacetime regions, together with a calibration relating tick counts to their four-volume.
 
 ### 1.3.3.4 Commentary: Background Independence {#1.3.3.4}
 
@@ -1713,7 +1713,7 @@ $t_L$ obviates all three challenges in a unified stroke, restoring a robust onto
   * Uniqueness inheres in the Sequencer by design; no multiplicity of alternatives exists, as it constitutes the singular, canonical iterator governing the universal state sequence.
   * The update process effected by the Sequencer qualifies as an objective physical transition, wherein uncomputed potential configurations crystallize into definite, actualized states through the deterministic application of $\mathcal{U}$, thereby instantiating genuine novelty and diachronic identity.
 
-Internal observers, operating within the emergent physical time $t_{phys}$, reconstruct the Page-Wootters conditional probabilities as an effective, approximate description valid in the regime of weak entanglement and coarse-grained measurements; however, the foundational ontology embeds authentic evolution, wherein each tick of $t_L$ marks an irrevocable advance from one ontically distinct reality to the next <Cite id="A.94" label="(Page & Wootters, 1983)" />; <Cite id="A.45" label="(Gambini, Porto, Torterolo, & Pullin, 2009)" />.
+Internal observers, operating within the emergent physical time $t_{phys}$, reconstruct the Page-Wootters conditional probabilities as an effective, approximate description valid in the regime of weak entanglement and coarse-grained measurements; however, the foundational ontology embeds authentic evolution, wherein each tick of $t_L$ marks an irrevocable advance from one ontically distinct reality to the next <Cite id="A.104" label="(Page & Wootters, 1983)" />; <Cite id="A.51" label="(Gambini, Porto, Torterolo, & Pullin, 2009)" />.
 
 ---
 
@@ -3845,7 +3845,7 @@ Q.E.D.
 
 **I. The Schedule**
 
-The Grim Reaper setup adapts Benardete's paradoxes of infinity <Cite id="A.17" label="(Benardete, 1964)" />. Fred is alive at noon. Reaper $R_n$ is assigned the time $t_n=2^{1-n}$ hours after noon and acts exactly when Fred is alive immediately before that time. Once Fred dies he stays dead. The first two assignments are $t_1=1$ and $t_2=1/2$. Consecutive assignments obey
+The Grim Reaper setup adapts Benardete's paradoxes of infinity <Cite id="A.19" label="(Benardete, 1964)" />. Fred is alive at noon. Reaper $R_n$ is assigned the time $t_n=2^{1-n}$ hours after noon and acts exactly when Fred is alive immediately before that time. Once Fred dies he stays dead. The first two assignments are $t_1=1$ and $t_2=1/2$. Consecutive assignments obey
 
 $$
 t_{n+1}=\tfrac12t_n,\qquad
@@ -4114,7 +4114,7 @@ abbrev CausalRelation {N : Nat} (G : CausalGraphSubstrate N) :=
 :::info[**Sparsity and Irreducibility of Causal Edge Connections**]
 :::
 
-A primitive edge links its endpoints directly. A path through intermediate vertices represents a sequence of links. Chronological precedence orders creation occurrences. Asymmetry excludes reciprocal edges in the same snapshot, and the subset relation $E \subseteq V \times V$ permits sparsity <Cite id="A.21" label="(Bombelli et al., 1987)" />; <Cite id="A.112" label="(Sorkin, 2005)" />, reflecting the vacuum's low density where most potential pairs remain unrealized until relational necessity demands them.
+A primitive edge links its endpoints directly. A path through intermediate vertices represents a sequence of links. Chronological precedence orders creation occurrences. Asymmetry excludes reciprocal edges in the same snapshot, and the subset relation $E \subseteq V \times V$ permits sparsity <Cite id="A.23" label="(Bombelli et al., 1987)" />; <Cite id="A.125" label="(Sorkin, 2005)" />, reflecting the vacuum's low density where most potential pairs remain unrealized until relational necessity demands them.
 
 This unmediated edge structure highlights a key distinction between QBD and traditional Causal Set Theory (CST). While CST models spacetime as a continuum Poisson-sprinkled poset under complete transitive closure, QBD maintains explicit, unmediated primitive edges in the active graph and records their creation separately. Within the active graph, physical distance is not an extrinsic coordinate metric, but a relational cost function defined by the minimal path length or rewrite cost required to transfer influence across the network. Geodesic distance thus measures the operational cost of causal propagation, providing a natural bridge between discrete graph topology and emergent metric geometry.
 
@@ -4642,7 +4642,7 @@ The machine-checked proofs confirm that heights along any sequentially instantia
 
 Sequential causality and spatial adjacency carry different information. A later incoming edge can meet an older outgoing edge at the same spatial vertex without making the latter a causal successor. Its immutable height is not recomputed. In a closed spatial triangle this timestamp drop blocks continuation around the perimeter as a strictly increasing chronological chain. The spatial cycle and the acyclic dependency order can consequently coexist without identifying their vertex domains or requiring the active graph to be a directed acyclic graph.
 
-The chain hypothesis records both succession and predecessor presence at the instant of creation. It is this snapshot membership that justifies the maximum inequality in the proof. A spatial walk assembled from edges created in another order has no such implication. Heights increase along recorded dependencies, following the ordering condition for Lamport's logical clocks <Cite id="A.71" label="(Lamport, 1978)" />. Scheduler birth ticks distinguish repeated creations and identify the parallel update index. These two coordinates together permit a precise account of causal ancestry without changing old outgoing heights whenever the spatial incidence pattern is modified.
+The chain hypothesis records both succession and predecessor presence at the instant of creation. It is this snapshot membership that justifies the maximum inequality in the proof. A spatial walk assembled from edges created in another order has no such implication. Heights increase along recorded dependencies, following the ordering condition for Lamport's logical clocks <Cite id="A.79" label="(Lamport, 1978)" />. Scheduler birth ticks distinguish repeated creations and identify the parallel update index. These two coordinates together permit a precise account of causal ancestry without changing old outgoing heights whenever the spatial incidence pattern is modified.
 
 ---
 
@@ -5096,9 +5096,9 @@ abbrev ElementaryTaskSpace {N : Nat} (G : CausalGraphSubstrate N) :=
 :::info[**Separation of Kinematic Feasibility from Dynamical Weighting**]
 :::
 
-A defining virtue of this task-theoretic formulation resides in its kinematic purity: membership in $\mathfrak{T}$ invokes no oracle of probability, no calculus of free energy, nor any measure of dynamical preferability. The space enumerates merely the structural feasibility of flux, remaining agnostic to enactment frequency or energetic toll <Cite id="A.33" label="(Deutsch & Marletto, 2015)" />. An addition $\mathfrak{T}_{add}(u,v)$ checks both orientations against the input snapshot, while a deletion checks that the edge to be removed is present. In a sequence of tasks, each edit checks these conditions against its own input. A change in free energy $\Delta F$ concerns the thermodynamic selection of an edit from this space.
+A defining virtue of this task-theoretic formulation resides in its kinematic purity: membership in $\mathfrak{T}$ invokes no oracle of probability, no calculus of free energy, nor any measure of dynamical preferability. The space enumerates merely the structural feasibility of flux, remaining agnostic to enactment frequency or energetic toll <Cite id="A.38" label="(Deutsch & Marletto, 2015)" />. An addition $\mathfrak{T}_{add}(u,v)$ checks both orientations against the input snapshot, while a deletion checks that the edge to be removed is present. In a sequence of tasks, each edit checks these conditions against its own input. A change in free energy $\Delta F$ concerns the thermodynamic selection of an edit from this space.
  
-Within this space, transformations exclude infinite structural jumps, retroactive alteration of historical birth ticks, and the self-loops ruled out by the **Causal Graph Substrate** <Ref id="1.4.1" label="§1.4.1" />. Every elementary transition holds the finite vertex set fixed ($V' = V$). Each creation assigns a height strictly above those of its incoming predecessors and retains their records, preserving **Monotonicity of History** <Ref id="1.4.5" label="§1.4.5" />. Independent of probabilistic weighting or energetic viability, $\mathfrak{T}$ enumerates exhaustively "what can be built" from discrete relations, serving as the kinematic substrate upon which dynamical laws impose selection <Cite id="A.95" label="(Abramsky, 2023)" />.
+Within this space, transformations exclude infinite structural jumps, retroactive alteration of historical birth ticks, and the self-loops ruled out by the **Causal Graph Substrate** <Ref id="1.4.1" label="§1.4.1" />. Every elementary transition holds the finite vertex set fixed ($V' = V$). Each creation assigns a height strictly above those of its incoming predecessors and retains their records, preserving **Monotonicity of History** <Ref id="1.4.5" label="§1.4.5" />. Independent of probabilistic weighting or energetic viability, $\mathfrak{T}$ enumerates exhaustively "what can be built" from discrete relations, serving as the kinematic substrate upon which dynamical laws impose selection <Cite id="A.105" label="(Palmigiano & Sadrzadeh, 2023)" />.
  
 This stratification upholds **Coherentist Justification**. Ontology affords the task space, while the axioms govern which edits receive physical admission. The dynamics select among admitted edits. The vacuum's relationality thus emerges as the agent of becoming: persistent yet enabling the full cycle of construction that begets the universe from nullity. This independence ensures modularity: alterations to dynamical parameters (e.g., temperature scaling) perturb selection without reshaping kinematic possibility, facilitating isolation of ontology from mechanism and permitting the theory's scalability across regimes.
 
@@ -6214,7 +6214,7 @@ The problem of time is resolved in QBD by the dual-time architecture developed i
 
 ---
 
-### 17. **Benardete, J. A. (1964).** {#A.17}
+### 19. **Benardete, J. A. (1964).** {#A.19}
 **"Infinity: An Essay in Metaphysics"**
 - *Clarendon Press*
     * **Link:** [https://books.google.com/books/about/Infinity.html?id=wMgtAAAAMAAJ](https://books.google.com/books/about/Infinity.html?id=wMgtAAAAMAAJ)
@@ -6228,7 +6228,7 @@ The Grim Reaper example adapts this kind of accumulating-action paradox to disti
 
 ---
 
-### 18. **Bennett, C. H. (1982).** {#A.18}
+### 20. **Bennett, C. H. (1982).** {#A.20}
 **"The thermodynamics of computation: a review"**
     * **Link:** [https://link.springer.com/article/10.1007/BF02084158](https://link.springer.com/article/10.1007/BF02084158)
 
@@ -6241,7 +6241,7 @@ Bennett's insights are foundational for the dynamical rewrite rules formulated i
 
 ---
 
-### 21. **Bombelli, L., Lee, J., Meyer, D., & Sorkin, R. D. (1987).** {#A.21}
+### 23. **Bombelli, L., Lee, J., Meyer, D., & Sorkin, R. D. (1987).** {#A.23}
 **"Space-time as a causal set"**
     * **Link:** [https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.59.521](https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.59.521)
 
@@ -6254,7 +6254,7 @@ This classic paper is the conceptual precursor to the Causal Graph substrate def
 
 ---
 
-### 22. **Bondy, J. A., & Murty, U. S. R. (2008).** {#A.22}
+### 24. **Bondy, J. A., & Murty, U. S. R. (2008).** {#A.24}
 **"Graph Theory"**
     * **Link:** [https://link.springer.com/book/9781846289699](https://link.springer.com/book/9781846289699)
 
@@ -6267,7 +6267,7 @@ This textbook serves as the standard reference for all graph-theoretic operation
 
 ---
 
-### 33. **Deutsch, D., & Marletto, C. (2015).** {#A.33}
+### 38. **Deutsch, D., & Marletto, C. (2015).** {#A.38}
 **"Constructor Theory of Information"**
 - *Proceedings of the Royal Society A, 471, 20140540*
     * **Link:** [https://arxiv.org/abs/1405.5563](https://arxiv.org/abs/1405.5563)
@@ -6281,7 +6281,7 @@ The distinction motivates the separation between the elemental task space and th
 
 ---
 
-### 34. **Diestel, R. (2017).** {#A.34}
+### 39. **Diestel, R. (2017).** {#A.39}
 **"Graph Theory (5th ed.)"**
 - *Springer*
     * **Link:** [https://diestel-graph-theory.com/](https://diestel-graph-theory.com/)
@@ -6295,7 +6295,7 @@ This textbook is the foundation for the graph-theoretic proofs across the monogr
 
 ---
 
-### 38. **Enderton, H. B. (2001).** {#A.38}
+### 43. **Enderton, H. B. (2001).** {#A.43}
 **"A Mathematical Introduction to Logic (2nd ed.)"**
     * **Link:** [https://www.sciencedirect.com/book/9780122384523/a-mathematical-introduction-to-logic](https://www.sciencedirect.com/book/9780122384523/a-mathematical-introduction-to-logic)
 
@@ -6308,7 +6308,7 @@ This logic reference is necessary for the epistemological foundations laid in Ch
 
 ---
 
-### 45. **Gambini, R., Porto, R. A., Torterolo, S., & Pullin, J. (2009).** {#A.45}
+### 51. **Gambini, R., Porto, R. A., Torterolo, S., & Pullin, J. (2009).** {#A.51}
 **"Conditional probabilities with Dirac observables and the problem of time in quantum gravity"**
 - *Physical Review D*, 79(4), 041501(R)
     * **Link:** [https://doi.org/10.1103/PhysRevD.79.041501](https://doi.org/10.1103/PhysRevD.79.041501) (arXiv: [https://arxiv.org/abs/0809.4235](https://arxiv.org/abs/0809.4235))
@@ -6322,7 +6322,7 @@ The Page-Wootters mechanism is the conceptual precursor to the relational time f
 
 ---
 
-### 48. **Gödel, K. (1931).** {#A.48}
+### 55. **Gödel, K. (1931).** {#A.55}
 **"On Formally Undecidable Propositions of Principia Mathematica and Related Systems"**
     * **Link:** [https://homepages.uc.edu/~martinj/History_of_Logic/Godel/Godel%20%E2%80%93%20On%20Formally%20Undecidable%20Propositions%20of%20Principia%20Mathematica%201931.pdf](https://homepages.uc.edu/~martinj/History_of_Logic/Godel/Godel%20%E2%80%93%20On%20Formally%20Undecidable%20Propositions%20of%20Principia%20Mathematica%201931.pdf)
 
@@ -6335,7 +6335,7 @@ Godel's incompleteness theorems provide the logical motivation for the epistemol
 
 ---
 
-### 59. **Henneaux, M., & Teitelboim, C. (1989).** {#A.59}
+### 66. **Henneaux, M., & Teitelboim, C. (1989).** {#A.66}
 **"The Cosmological Constant and General Covariance"**
 - *Physics Letters B*, 222(2), 195–199
     * **Link:** [https://www.sciencedirect.com/science/article/pii/0370269389912513](https://www.sciencedirect.com/science/article/pii/0370269389912513)
@@ -6349,7 +6349,7 @@ The global variable provides a comparison for the role of an evolution parameter
 
 ---
 
-### 69. **Konopka, T., Markopoulou, F., & Smolin, L. (2006).** {#A.69}
+### 77. **Konopka, T., Markopoulou, F., & Smolin, L. (2006).** {#A.77}
 **"Quantum Graphity"**
 - *arXiv:hep-th/0611197*
     * **Link:** [https://arxiv.org/abs/hep-th/0611197](https://arxiv.org/abs/hep-th/0611197)
@@ -6363,7 +6363,7 @@ Quantum Graphity is a precedent for studying geometrogenesis in a network with d
 
 ---
 
-### 71. **Lamport, L. (1978).** {#A.71}
+### 79. **Lamport, L. (1978).** {#A.79}
 **"Time, clocks, and the ordering of events in a distributed system"**
     * **Link:** [https://doi.org/10.1145/359545.359563](https://doi.org/10.1145/359545.359563)
 
@@ -6376,7 +6376,7 @@ Lamport's logical clock formalism is the starting point for the dual-time archit
 
 ---
 
-### 73. **Landauer, R. (1991).** {#A.73}
+### 81. **Landauer, R. (1991).** {#A.81}
 **"Information is Physical"**
     * **Link:** [https://doi.org/10.1063/1.881299](https://doi.org/10.1063/1.881299)
 
@@ -6389,7 +6389,7 @@ This physical principle is foundational for the dynamical rewrite engine formula
 
 ---
 
-### 82. **Marker, D. (2002).** {#A.82}
+### 91. **Marker, D. (2002).** {#A.91}
 **"Model Theory: An Introduction"**
     * **Link:** [https://link.springer.com/book/10.1007/b98860](https://link.springer.com/book/10.1007/b98860)
 
@@ -6402,7 +6402,7 @@ This reference is necessary for the logical and model-theoretic analyses conduct
 
 ---
 
-### 94. **Page, D. N., & Wootters, W. K. (1983).** {#A.94}
+### 104. **Page, D. N., & Wootters, W. K. (1983).** {#A.104}
 **"Evolution without evolution: Dynamics described by stationary observables"**
     * **Link:** [https://journals.aps.org/prd/abstract/10.1103/PhysRevD.27.2885](https://journals.aps.org/prd/abstract/10.1103/PhysRevD.27.2885)
 
@@ -6415,7 +6415,7 @@ This relational time approach is the core architecture used to solve the problem
 
 ---
 
-### 95. **Palmigiano, A., & Sadrzadeh, M. (Eds.). (2023).** {#A.95}
+### 105. **Palmigiano, A., & Sadrzadeh, M. (Eds.). (2023).** {#A.105}
 **"Samson Abramsky on Logic and Structure in Computer Science and Beyond"**
     * **Link:** [https://link.springer.com/book/10.1007/978-3-031-24117-8](https://link.springer.com/book/10.1007/978-3-031-24117-8)
 
@@ -6428,7 +6428,7 @@ This volume is the direct reference for the categorical quantum mechanics models
 
 ---
 
-### 103. **Rovelli, C. (1996).** {#A.103}
+### 114. **Rovelli, C. (1996).** {#A.114}
 **"Relational Quantum Mechanics"**
     * **Link:** [https://arxiv.org/abs/quant-ph/9609002](https://arxiv.org/abs/quant-ph/9609002)
 
@@ -6441,7 +6441,7 @@ RQM is the central epistemological foundation for the update dynamics formulated
 
 ---
 
-### 104. **Rovelli, C., & Smolin, L. (1990).** {#A.104}
+### 115. **Rovelli, C., & Smolin, L. (1990).** {#A.115}
 **"Loop space representation of quantum general relativity"**
     * **Link:** [https://doi.org/10.1016/0550-3213(90)90019-A](https://doi.org/10.1016/0550-3213(90)90019-A)
 
@@ -6454,7 +6454,7 @@ This loop space representation is the foremost conceptual template for the spati
 
 ---
 
-### 111. **Smolin, L. (2013).** {#A.111}
+### 124. **Smolin, L. (2013).** {#A.124}
 **"Temporal Naturalism"**
 - *arXiv:1310.8539*
     * **Link:** [https://arxiv.org/abs/1310.8539](https://arxiv.org/abs/1310.8539)
@@ -6468,7 +6468,7 @@ The account supplies philosophical context for treating succession as fundamenta
 
 ---
 
-### 112. **Sorkin, R. D. (2005).** {#A.112}
+### 125. **Sorkin, R. D. (2005).** {#A.125}
 **"Causal sets: Discrete gravity"**
 - *In Lectures on Quantum Gravity (pp. 305-327). Springer*
     * **Link:** [https://arxiv.org/abs/gr-qc/0309009](https://arxiv.org/abs/gr-qc/0309009)
@@ -6482,7 +6482,7 @@ Sorkin's causal set model is a core physical pillar for the discrete causal subs
 
 ---
 
-### 116. **'t Hooft, G. (2014).** {#A.116}
+### 131. **'t Hooft, G. (2014).** {#A.131}
 **"The Cellular Automaton Interpretation of Quantum Mechanics"**
 - *arXiv:1405.1548*
     * **Link:** [https://arxiv.org/abs/1405.1548](https://arxiv.org/abs/1405.1548)
@@ -6496,7 +6496,7 @@ The update index in the automaton provides a comparison for the logical tick in 
 
 ---
 
-### 130. **Wolfram, S. (2002).** {#A.130}
+### 147. **Wolfram, S. (2002).** {#A.147}
 **"A New Kind of Science"**
     * **Link:** [https://www.wolframscience.com/nks/](https://www.wolframscience.com/nks/)
 
@@ -6509,7 +6509,7 @@ Wolfram's computational paradigm is a key conceptual precursor to the graph rewr
 
 ---
 
-### 131. **Wolfram, S. (2020).** {#A.131}
+### 148. **Wolfram, S. (2020).** {#A.148}
 **"A Project to Find the Fundamental Theory of Physics"**
     * **Link:** [https://writings.stephenwolfram.com/2020/04/finally-we-may-have-a-path-to-the-fundamental-theory-of-physics-and-its-beautiful/](https://writings.stephenwolfram.com/2020/04/finally-we-may-have-a-path-to-the-fundamental-theory-of-physics-and-its-beautiful/)
 

@@ -46,7 +46,7 @@ The **Internal Causal Category**, denoted $\mathbf{Caus}_t$, is defined as the m
 1.  **Objects:** The set of objects $\text{Ob}(\mathbf{Caus}_t)$ is strictly identical to the vertex set $V$ of the causal graph $G_t$.
 2.  **Morphisms:** For any ordered pair of objects $(u, v)$, the set of morphisms $\text{Hom}(u, v)$ consists of all **Directed Path** <Ref id="1.2.3" label="§1.2.3" /> originating at $u$ and terminating at $v$. This set includes the **Trivial Path** of length $\ell=0$.
 3.  **Composition:** The composition operation $\circ: \text{Hom}(v, w) \times \text{Hom}(u, v) \to \text{Hom}(u, w)$ is defined as the concatenation of path sequences. For morphisms $p = (u, \dots, v)$ and $q = (v, \dots, w)$, the composition $q \circ p$ yields the sequence $(u, \dots, v, \dots, w)$.
-4.  **Identity:** For each object $u$, the identity morphism $\text{id}_u$ is defined as the Trivial Path containing the single vertex sequence $(u)$. [**(Awodey, 2010)**](/monograph/appendices/a-references#A.12)
+4.  **Identity:** For each object $u$, the identity morphism $\text{id}_u$ is defined as the Trivial Path containing the single vertex sequence $(u)$.
 
 **Lean 4 (`QBD.Ch04.Defs`):**
 
@@ -85,7 +85,7 @@ CATEGORY Caus_t: PATH COMPOSITION
 :::info[**Modeling of Instantaneous Causal Pathways as Potential Influence Channels**]
 :::
 
-To understand the internal structure of a single moment in time, we must first rigorize the concept of "reachability" within a discrete snapshot. The category $\mathbf{Caus}_t$ serves as the formal apparatus for this task, transforming the raw graph data into an algebraic structure governed by composition <Cite id="A.37" label="(Eilenberg & Mac Lane, 1945)" />. This formalization leverages the standard framework of path categories described by <Cite id="A.12" label="(Awodey, 2010)" /> and <Cite id="A.80" label="(Mac Lane, 1971)" />, allowing us to treat causal reachability as a composable morphism that obeys rigorous associative laws. Each object in this category corresponds to a vertex in the graph $G_t$, which physically represents a discrete event or a relational nexus within the vacuum fabric.
+To understand the internal structure of a single moment in time, we must first rigorize the concept of "reachability" within a discrete snapshot. The category $\mathbf{Caus}_t$ serves as the formal apparatus for this task, transforming the raw graph data into an algebraic structure governed by composition <Cite id="A.42" label="(Eilenberg & Mac Lane, 1945)" />. This formalization leverages the standard framework of path categories described by <Cite id="A.14" label="(Awodey, 2010)" /> and <Cite id="A.89" label="(Mac Lane, 1971)" />, allowing us to treat causal reachability as a composable morphism that obeys rigorous associative laws. Each object in this category corresponds to a vertex in the graph $G_t$, which physically represents a discrete event or a relational nexus within the vacuum fabric.
 
 The morphisms of this category are the directed paths. A morphism $f: u \to v$ does not merely assert that $u$ and $v$ are connected, it represents a specific **causal lineage** or trajectory of influence. This includes the trivial path of length $\ell = 0$ (the identity morphism $\text{id}_u$), which physically encodes the persistence of an event's self-identity or its causal potential before interaction. The composition operation $g \circ f$ corresponds to the transitivity of causality, if $u$ influences $v$ via path $f$, and $v$ influences $w$ via path $g$, then $u$ necessarily exerts a mediated influence on $w$. This algebraic closure ensures that causal influence is not just a local phenomenon between neighbors, but a global property that propagates through the network.
 
@@ -1645,7 +1645,7 @@ The domain is the filtered influence order on the stated vertices. Constructing 
 :::
 
 **I. The Structural Hypothesis**
-The collection of internal causal paths ($\mathbf{Caus}_t$) and global historical embeddings ($\mathbf{Hist}$) are asserted to satisfy the rigorous Eilenberg-Mac Lane axioms required to define a Category <Cite id="A.37" label="(Eilenberg & Mac Lane, 1945)" />.
+The collection of internal causal paths ($\mathbf{Caus}_t$) and global historical embeddings ($\mathbf{Hist}$) are asserted to satisfy the rigorous Eilenberg-Mac Lane axioms required to define a Category <Cite id="A.42" label="(Eilenberg & Mac Lane, 1945)" />.
 
 **II. The Verification Chain**
 1.  **Identity for $\mathbf{Caus}_t$** <Ref id="4.2.2" label="§4.2.2" /> and **Identity for $\mathbf{Hist}$** <Ref id="4.2.5" label="§4.2.5" />: Verification of the neutral elements establishes that the trivial path in $\mathbf{Caus}_t$ serves as the identity on nodes and the identity function in $\mathbf{Hist}$ serves as the identity on graphs.
@@ -2496,7 +2496,7 @@ The machine-checked proofs confirm that context extraction and meta-check duplic
 :::info[**Physical Interpretation of the Comonad Laws**]
 :::
 
-The two counit identities remove different copies of the duplicated context, matching the dual comonad coherence laws of standard category theory <Cite id="A.80" label="(Mac Lane, 1971)" /> and comonadic context-dependent computation <Cite id="A.117" label="(Uustalu & Vene, 2008)" />. Both routes return the original annotated object because duplication places the same field in the required positions. Coassociativity compares two orders of duplicating again; the resulting nested tuples have the same entries in the same positions after the prescribed association of the product structure.
+The two counit identities remove different copies of the duplicated context, matching the dual comonad coherence laws of standard category theory <Cite id="A.89" label="(Mac Lane, 1971)" /> and comonadic context-dependent computation <Cite id="A.132" label="(Uustalu & Vene, 2008)" />. Both routes return the original annotated object because duplication places the same field in the required positions. Coassociativity compares two orders of duplicating again; the resulting nested tuples have the same entries in the same positions after the prescribed association of the product structure.
 
 These laws describe bookkeeping of stored diagnostic context. Their validity depends on the explicit projection and duplication maps, while naturality additionally checks graph-changing transport. A fixed-snapshot tuple calculation would establish only the former component laws. Presenting both checks makes clear what has been certified and prevents a categorical identity from being interpreted as a proof that a microscopic particle sector has already acquired a physical quantum representation.
 
@@ -3312,11 +3312,11 @@ The machine-checked proofs confirm the information-modulus scaling relation and 
 :::info[**Physical Interpretation: Probability is Fundamental, Temperature is Not**]
 :::
 
-In traditional statistical mechanics, temperature is conceptualized as the kinetic energy of particles moving within a continuous spatial background. In quantum braid dynamics, this continuous intuition is replaced by an information-theoretic foundation grounded in maximum-entropy inference <Cite id="A.64" label="(Jaynes, 1957)" />. The relational substrate contains no pre-existing continuous space, no material particles in the vacuum, and no thermal reservoir.
+In traditional statistical mechanics, temperature is conceptualized as the kinetic energy of particles moving within a continuous spatial background. In quantum braid dynamics, this continuous intuition is replaced by an information-theoretic foundation grounded in maximum-entropy inference <Cite id="A.71" label="(Jaynes, 1957)" />. The relational substrate contains no pre-existing continuous space, no material particles in the vacuum, and no thermal reservoir.
 
 Temperature functions exclusively as a base-conversion modulus $\beta_c = \ln 2$ relating bits to nats. In any ground-state relational rewrite where internal energy changes vanish ($\Delta U = 0$), temperature cancels identically from the transition probabilities. The universe operates on discrete combinatorial probabilities: unconstrained cycle closure occurs with certainty ($P_{\mathrm{base}} = 1.0$), while candidate cycle preservation follows an unbiased Bernoulli prior ($Q_{\mathrm{base}} = 0.5$). 
 
-This removes any dependence on a fictitious "vacuum heat bath" and directly addresses macroscopic thermal-decoherence critiques of entropic gravity <Cite id="A.68" label="(Kobakhidze, 2011)" />. Because the purely entropic baseline operates strictly through discrete combinatorial probabilities without coupling to an ambient thermal reservoir at an Unruh or Gibbons-Hawking temperature, no bath-induced thermal decoherence enters the baseline transition ratios.
+This removes any dependence on a fictitious "vacuum heat bath" and directly addresses macroscopic thermal-decoherence critiques of entropic gravity <Cite id="A.76" label="(Kobakhidze, 2011)" />. Because the purely entropic baseline operates strictly through discrete combinatorial probabilities without coupling to an ambient thermal reservoir at an Unruh or Gibbons-Hawking temperature, no bath-induced thermal decoherence enters the baseline transition ratios.
 
 The cancellation concerns the auxiliary temperature in the specified purely entropic baseline. A nonzero bare energy change would leave an additional ratio of energy to temperature, so this calculation should not be extended to arbitrary physical energy costs or driven thermal protocols. Likewise, retaining an abstract record of deleted edges is not by itself a calculation of heat production: a thermodynamic claim about dissipation requires a physical memory model and an accounting of the relevant system and environment.
 
@@ -3400,11 +3400,11 @@ Q.E.D.
 :::note[**Computational Verification of Maximum Entropy, Temperature Cancellation, and Relational Loop Closure via Numerical Sweep**]
 :::
 
-Computational verification of the information-theoretic foundations established by **Information Modulus & Prior Uniqueness** <Ref id="4.4.2.1" label="§4.4.2.1" /> and **Entropy of Closure** <Ref id="4.4.3.1" label="§4.4.3.1" /> is based on the following three protocols implemented in `code/repo/python/4.4.3.3.py`:
+Computational verification of the information-theoretic foundations established by **Information Modulus & Prior Uniqueness** <Ref id="4.4.2.1" label="§4.4.2.1" /> and **Entropy of Closure** <Ref id="4.4.3.1" label="§4.4.3.1" /> is based on the following three protocols implemented in `code/repo/python/4.4.3.3.py` is based on the following protocols:
 
-1. **Boolean Maximum Entropy:** Evaluates the Shannon and natural entropy of the unbiased Bernoulli prior on the binary edge state space $\{0, 1\}$, confirming that the natural information entropy evaluates identically to $\ln 2\text{ nats} \equiv 1\text{ bit}$.
-2. **Temperature Cancellation Sweep:** Evaluates ground-state Metropolis-Hastings acceptance rates across 8 orders of magnitude of inverse temperature $\beta$ ($10^{-4} \le T \le 10^4$), proving that temperature cancels identically to yield $P_{\mathrm{add}} = 1.000000$ and $Q_{\mathrm{del}} = 0.500000$ across all regimes.
-3. **Local Relational Entropy Gain:** Evaluates path multiplicity on a minimal 2-path configuration before and after cycle closure, verifying the exact gain $\Delta S_{\mathrm{close}} = \ln 2$.
+1.  **Boolean Maximum Entropy:** Evaluates the Shannon and natural entropy of the unbiased Bernoulli prior on the binary edge state space $\{0, 1\}$, confirming that the natural information entropy evaluates identically to $\ln 2\text{ nats} \equiv 1\text{ bit}$.
+2.  **Temperature Cancellation Sweep:** Evaluates ground-state Metropolis-Hastings acceptance rates across 8 orders of magnitude of inverse temperature $\beta$ ($10^{-4} \le T \le 10^4$), proving that temperature cancels identically to yield $P_{\mathrm{add}} = 1.000000$ and $Q_{\mathrm{del}} = 0.500000$ across all regimes.
+3.  **Local Relational Entropy Gain:** Evaluates path multiplicity on a minimal 2-path configuration before and after cycle closure, verifying the exact gain $\Delta S_{\mathrm{close}} = \ln 2$.
 
 ```python
 """
@@ -4111,11 +4111,11 @@ Q.E.D.
 :::note[**Computational Check of Gaussian Normalization via Tail Damping**]
 :::
 
-Computational verification of the normalization identity (**Friction Coefficient** <Ref id="4.4.7.1" label="§4.4.7.1" />) under the stated constitutive convention (**Information-Theoretic Foundations** <Ref id="4.4.1" label="§4.4.1" />) uses the following protocols:
+Computational verification of the normalization identity (**Friction Coefficient** <Ref id="4.4.7.1" label="§4.4.7.1" />) under the stated constitutive convention (**Information-Theoretic Foundations** <Ref id="4.4.1" label="§4.4.1" />) is based on the following protocols:
 
-1. **Independent Sums:** The signed-lattice and Poisson-transformed partition sums are computed with 80 decimal digits.
-2. **Normalization Comparison:** The discrete peak is compared with the continuum reference without subtracting nearly equal machine-precision values.
-3. **Error Bound:** The relative correction is tested against the analytic positive theta-tail bound with strict inequalities.
+1.  **Independent Sums:** The signed-lattice and Poisson-transformed partition sums are computed with 80 decimal digits.
+2.  **Normalization Comparison:** The discrete peak is compared with the continuum reference without subtracting nearly equal machine-precision values.
+3.  **Error Bound:** The relative correction is tested against the analytic positive theta-tail bound with strict inequalities.
 
 ```python
 from decimal import Decimal as D, getcontext
@@ -4495,7 +4495,7 @@ structure UniversalConstructor {N : Nat} (G : TimestampedGraph (Fin N)) where
 :::info[**Stochastic Partitioning of Proposal and Realization in Constructor Dynamics**]
 :::
 
-Designing the Universal Constructor $\mathcal{R}$ to decouple proposal generation from stochastic collapse is essential for maintaining causal integrity across the pre-geometric graph. Unlike Gillespie's asynchronous continuous-time next-reaction stochastic simulation algorithm <Cite id="A.47" label="(Gillespie, 1977)" />, which selects a single reaction event per exponentially distributed waiting time, the constructor assembles a synchronous discrete-time parallel batch of independent Bernoulli addition trials and categorical triangle-deletion trials on the frozen snapshot, deferring reciprocal conflict filtering and excision to the evolution operator $\mathcal{U}$. By separating the mechanical enumeration of candidate graph rewrites from their physical realization, the theory places the origin of thermodynamic irreversibility strictly within the state sampling step executed by the evolution operator $\mathcal{U}$.
+Designing the Universal Constructor $\mathcal{R}$ to decouple proposal generation from stochastic collapse is essential for maintaining causal integrity across the pre-geometric graph. Unlike Gillespie's asynchronous continuous-time next-reaction stochastic simulation algorithm <Cite id="A.54" label="(Gillespie, 1977)" />, which selects a single reaction event per exponentially distributed waiting time, the constructor assembles a synchronous discrete-time parallel batch of independent Bernoulli addition trials and categorical triangle-deletion trials on the frozen snapshot, deferring reciprocal conflict filtering and excision to the evolution operator $\mathcal{U}$. By separating the mechanical enumeration of candidate graph rewrites from their physical realization, the theory places the origin of thermodynamic irreversibility strictly within the state sampling step executed by the evolution operator $\mathcal{U}$.
 
 Furthermore, the candidate proposal search space enforces strict $O(1)$ two-hop parent-uniqueness filtering around active vertices alongside the bounded-horizon Acyclicity Evaluation Check cutoff $L_{\mathrm{cut}} = \lfloor \log_2 N \rfloor + 3$. In simulator execution, this truncated guard provides a scalable classical approximation whose missed-witness estimate assumes fixed degree $\le 3$ and uniform conditional height-comparison probability $p < 1/4$ (**Bounded Reverse-Witness Misses** <Ref id="2.7.4" label="§2.7.4" />). Independently, single-edge frozen snapshot checking omits post-merge target-diagonal batch closure (**Batch Causal Preservation under Dominance** <Ref id="2.7.8" label="§2.7.8" />).
 
@@ -4642,7 +4642,7 @@ Let $\mathbb{P}_{\text{acc,thermo}}$ denote the base thermodynamic acceptance pr
 
 **I. Thermodynamic Factor and Barrierless Condition**
 
-Let $T>0$ and let the clipped exponential Metropolis-Hastings acceptance factor <Cite id="A.84" label="(Metropolis et al., 1953)" /> <Cite id="A.57" label="(Hastings, 1970)" /> be
+Let $T>0$ and let the clipped exponential Metropolis-Hastings acceptance factor <Cite id="A.93" label="(Metropolis et al., 1953)" /> <Cite id="A.64" label="(Hastings, 1970)" /> be
 
 $$
 P_{thermo}=\min\{1,e^{-\Delta F/T}\},\qquad
@@ -5357,9 +5357,9 @@ Q.E.D.
 
 Computational verification of the complete realization law established in (**Euclidean Transition Measure** <Ref id="4.6.3.1" label="§4.6.3.1" />) and the fixed-snapshot selection rule (**Evolution Operator** <Ref id="4.6.1" label="§4.6.1" />) is based on the following protocols:
 
-1. **Exact Outcome Weights:** Rational probabilities enumerate accepted and rejected addition outcomes and four outcomes per triangle.
-2. **Pushforward Aggregation:** Deterministic reciprocal filtering and deletion merging aggregate every realization by its successor edge set.
-3. **Normalization and Collision Checks:** The audit compares exact total mass, isolated-edge probability and shared-edge deletion preimages.
+1.  **Exact Outcome Weights:** Rational probabilities enumerate accepted and rejected addition outcomes and four outcomes per triangle.
+2.  **Pushforward Aggregation:** Deterministic reciprocal filtering and deletion merging aggregate every realization by its successor edge set.
+3.  **Normalization and Collision Checks:** The audit compares exact total mass, isolated-edge probability and shared-edge deletion preimages.
 
 ```python
 from fractions import Fraction as F
@@ -5609,11 +5609,11 @@ Q.E.D.
 :::note[**Computational Verification of Shannon Entropy Loss via Stochastic Selection**]
 :::
 
-Computational verification of the trajectory and common-kernel information inequalities established in (**Thermodynamic Arrow** <Ref id="4.6.4.1" label="§4.6.4.1" />) uses the normalized Markov law (**Euclidean Transition Measure** <Ref id="4.6.3" label="§4.6.3" />) through the following protocols:
+Computational verification of the trajectory and common-kernel information inequalities established in (**Thermodynamic Arrow** <Ref id="4.6.4.1" label="§4.6.4.1" />) uses the normalized Markov law (**Euclidean Transition Measure** <Ref id="4.6.3" label="§4.6.3" />) is based on the following protocols:
 
-1. **Distribution Construction:** A binary stochastic kernel propagates two strictly positive input distributions.
-2. **Entropy Accounting:** The audit evaluates initial entropy, final entropy and the conditional contribution to joint trajectory entropy separately.
-3. **Relative Entropy Comparison:** The propagated divergence is compared with the input divergence, while an explicit concentration example tests decreasing snapshot entropy.
+1.  **Distribution Construction:** A binary stochastic kernel propagates two strictly positive input distributions.
+2.  **Entropy Accounting:** The audit evaluates initial entropy, final entropy and the conditional contribution to joint trajectory entropy separately.
+3.  **Relative Entropy Comparison:** The propagated divergence is compared with the input divergence, while an explicit concentration example tests decreasing snapshot entropy.
 
 ```python
 import math
@@ -5776,7 +5776,7 @@ The machine-checked proofs establish the finite trajectory entropy chain rule, m
 :::info[**Thermodynamic Arrow as the Result of Stochastic Selection and Historical Accumulation**]
 :::
 
-Trajectory entropy measures uncertainty in a sequence of graph states rather than uncertainty in its final member alone, following the Shannon entropy chain rule and Kullback-Leibler data-processing contraction under a common Markov kernel <Cite id="A.29" label="(Cover & Thomas, 2006)" />. Appending the next state adds a nonnegative conditional entropy, while concentration toward an absorbing class can reduce the instantaneous snapshot entropy. The two statements are compatible. Common-kernel KL contraction likewise compares two propagated ensembles and can hold with equality. Its physical interpretation depends on what the comparison ensemble represents, not just on the existence of a stochastic update.
+Trajectory entropy measures uncertainty in a sequence of graph states rather than uncertainty in its final member alone, following the Shannon entropy chain rule and Kullback-Leibler data-processing contraction under a common Markov kernel <Cite id="A.33" label="(Cover & Thomas, 2006)" />. Appending the next state adds a nonnegative conditional entropy, while concentration toward an absorbing class can reduce the instantaneous snapshot entropy. The two statements are compatible. Common-kernel KL contraction likewise compares two propagated ensembles and can hold with equality. Its physical interpretation depends on what the comparison ensemble represents, not just on the existence of a stochastic update.
 
 The creation record and full trajectory have distinct information content unless a reconstruction map is supplied. A trajectory can encode rejected trials only through their visible effects, and different realizations can have the same successor graph. Discarding those random details does not by itself identify two predecessor graphs or establish thermodynamic dissipation. A physical entropy-production law needs its forward and reverse processes and its environment accounting. The proved path and relative-entropy identities provide exact information-theoretic statements while keeping that additional thermodynamic identification explicit.
 
@@ -6500,7 +6500,7 @@ The machine-checked proofs derive both birth and retention marginals directly fr
 
 The exact product separates candidate supply from survival of the supports. An eligible chord with no stress or reciprocal competitor contributes a certain birth when its supporting edges are protected. When several deletion trials target the same edge, the categorical product gives its combined effect on each triangle. The site sum still provides a useful upper bound because it counts every possible new triangle containing an eligible chord.
 
-The ignition tree supplies a positive-drift example with protected supports. The degree-three fixture gives the opposite sign when an old triangle contributes a larger loss than the available birth. Extending either sign to a region of reachable states in the Foster-Lyapunov drift framework <Cite id="A.86" label="(Meyn & Tweedie, 2009)" /> requires uniform control of those opportunities and losses. A driven scalar equilibrium describes the stipulated mean-field closure, and identifying it with a microscopic stationary law requires an estimate for the driven kernel.
+The ignition tree supplies a positive-drift example with protected supports. The degree-three fixture gives the opposite sign when an old triangle contributes a larger loss than the available birth. Extending either sign to a region of reachable states in the Foster-Lyapunov drift framework <Cite id="A.95" label="(Meyn & Tweedie, 2009)" /> requires uniform control of those opportunities and losses. A driven scalar equilibrium describes the stipulated mean-field closure, and identifying it with a microscopic stationary law requires an estimate for the driven kernel.
 
 ---
 
@@ -7429,7 +7429,7 @@ The machine-checked proofs establish exact equivalence between quasi-stationary 
 :::info[**Stationarity and Active Communication**]
 :::
 
-A quasi-stationary law is fixed after one transition conditioned on survival, following the finite-state Perron-Frobenius characterization of absorbing discrete-time Markov chains <Cite id="A.30" label="(Darroch & Seneta, 1965)" />. Before normalization the update loses mass and preserves the direction of the probability vector. The Perron eigenvalue records the retained fraction of mass from that law. Irreducibility gives a strictly positive eigenvector and makes that normalized choice unique in the finite active class.
+A quasi-stationary law is fixed after one transition conditioned on survival, following the finite-state Perron-Frobenius characterization of absorbing discrete-time Markov chains <Cite id="A.34" label="(Darroch & Seneta, 1965)" />. Before normalization the update loses mass and preserves the direction of the probability vector. The Perron eigenvalue records the retained fraction of mass from that law. Irreducibility gives a strictly positive eigenvector and makes that normalized choice unique in the finite active class.
 
 The active set specifies what counts as killing. Its matrix records only transitions that stay inside the set, so the choice of set matters for both the eigenvector and the retained mass. In an application to timestamped graph dynamics, the matrix must be justified for the actual state variables. Establishing communication on that class is a separate premise of the application. Positivity of the right eigenvector also excludes a distinct eigenvalue for a conditioned probability.
 
@@ -8030,7 +8030,7 @@ This runtime transforms the static tree into a living, breathing process. Howeve
 \newpage
 # References
 
-### 12. **Awodey, S. (2010).** {#A.12}
+### 14. **Awodey, S. (2010).** {#A.14}
 **"Category Theory (2nd ed.)"**
     * **Link:** [https://global.oup.com/academic/product/category-theory-9780199237180](https://global.oup.com/academic/product/category-theory-9780199237180)
 
@@ -8043,7 +8043,7 @@ Category theory is the formal language used to define the computational syntax o
 
 ---
 
-### 29. **Cover, T. M., & Thomas, J. A. (2006).** {#A.29}
+### 33. **Cover, T. M., & Thomas, J. A. (2006).** {#A.33}
 **"Elements of Information Theory (2nd ed.)"**
 - *Wiley-Interscience*
     * **Link:** [https://doi.org/10.1002/047174882X](https://doi.org/10.1002/047174882X)
@@ -8057,7 +8057,7 @@ Chapter 4 uses the Shannon entropy chain rule, the finite log-sum inequality, an
 
 ---
 
-### 30. **Darroch, J. N., & Seneta, E. (1965).** {#A.30}
+### 34. **Darroch, J. N., & Seneta, E. (1965).** {#A.34}
 **"On quasi-stationary distributions in absorbing discrete-time finite Markov chains"**
 - *Journal of Applied Probability, 2(1), 88–100*
     * **Link:** [https://doi.org/10.2307/3211876](https://doi.org/10.2307/3211876)
@@ -8071,7 +8071,7 @@ Chapter 4 formulates its finite-kernel quasi-stationarity theorems directly in t
 
 ---
 
-### 37. **Eilenberg, S., & Mac Lane, S. (1945).** {#A.37}
+### 42. **Eilenberg, S., & Mac Lane, S. (1945).** {#A.42}
 **"General theory of natural equivalences"**
 - *Transactions of the American Mathematical Society, 58(2), 231–294*
     * **Link:** [https://doi.org/10.1090/S0002-9947-1945-0013131-6](https://doi.org/10.1090/S0002-9947-1945-0013131-6)
@@ -8085,7 +8085,7 @@ Chapter 4 verifies the Eilenberg-Mac Lane category axioms for the internal causa
 
 ---
 
-### 47. **Gillespie, D. T. (1977).** {#A.47}
+### 54. **Gillespie, D. T. (1977).** {#A.54}
 **"Exact stochastic simulation of coupled chemical reactions"**
 - *The Journal of Physical Chemistry*, 81(25), 2340-2361
     * **Link:** [https://pubs.acs.org/doi/10.1021/j100540a008](https://pubs.acs.org/doi/10.1021/j100540a008)
@@ -8099,7 +8099,7 @@ The Gillespie algorithm is the numerical foundation for the stochastic update si
 
 ---
 
-### 57. **Hastings, W. K. (1970).** {#A.57}
+### 64. **Hastings, W. K. (1970).** {#A.64}
 **"Monte Carlo sampling methods using Markov chains and their applications"**
 - *Biometrika, 57(1), 97–109*
     * **Link:** [https://doi.org/10.1093/biomet/57.1.97](https://doi.org/10.1093/biomet/57.1.97)
@@ -8113,7 +8113,7 @@ Chapter 4 uses the clipped exponential acceptance form min(1, exp(-beta * Delta 
 
 ---
 
-### 64. **Jaynes, E. T. (1957).** {#A.64}
+### 71. **Jaynes, E. T. (1957).** {#A.71}
 **"Information Theory and Statistical Mechanics"**
 - *Physical Review*, 106(4), 620-630
     * **Link:** [https://doi.org/10.1103/PhysRev.106.620](https://doi.org/10.1103/PhysRev.106.620)
@@ -8127,7 +8127,7 @@ Jaynes's Maximum Entropy Principle provides the foundational justification for t
 
 ---
 
-### 68. **Kobakhidze, A. (2011).** {#A.68}
+### 76. **Kobakhidze, A. (2011).** {#A.76}
 **"Once More on the Entropic Origin of Gravity"**
 - *Physical Review D*, 84(4), 044031
     * **Link:** [https://doi.org/10.1103/PhysRevD.84.044031](https://doi.org/10.1103/PhysRevD.84.044031)
@@ -8141,7 +8141,7 @@ Kobakhidze's critique serves as an exacting stress-test for Quantum Braid Dynami
 
 ---
 
-### 80. **Mac Lane, S. (1971).** {#A.80}
+### 89. **Mac Lane, S. (1971).** {#A.89}
 **"Categories for the Working Mathematician"**
 - *Graduate Texts in Mathematics, Vol. 5, Springer-Verlag*
     * **Link:** [https://doi.org/10.1007/978-1-4612-9839-7](https://doi.org/10.1007/978-1-4612-9839-7)
@@ -8155,7 +8155,7 @@ Chapter 4 relies on Mac Lane's standard formulations of path categories, thin po
 
 ---
 
-### 84. **Metropolis, N., Rosenbluth, A. W., Rosenbluth, M. N., Teller, A. H., & Teller, E. (1953).** {#A.84}
+### 93. **Metropolis, N., Rosenbluth, A. W., Rosenbluth, M. N., Teller, A. H., & Teller, E. (1953).** {#A.93}
 **"Equation of State Calculations by Fast Computing Machines"**
 - *The Journal of Chemical Physics, 21(6), 1087–1092*
     * **Link:** [https://doi.org/10.1063/1.1699114](https://doi.org/10.1063/1.1699114)
@@ -8169,7 +8169,7 @@ Chapter 4 uses the Metropolis acceptance form to establish the purely entropic b
 
 ---
 
-### 86. **Meyn, S., & Tweedie, R. L. (2009).** {#A.86}
+### 95. **Meyn, S., & Tweedie, R. L. (2009).** {#A.95}
 **"Markov Chains and Stochastic Stability (2nd ed.)"**
 - *Cambridge University Press*
     * **Link:** [https://doi.org/10.1017/CBO9780511626630](https://doi.org/10.1017/CBO9780511626630)
@@ -8183,7 +8183,7 @@ Chapter 4 formulates exact one-tick conditional triangle drift bounds in the Fos
 
 ---
 
-### 117. **Uustalu, T., & Vene, V. (2008).** {#A.117}
+### 132. **Uustalu, T., & Vene, V. (2008).** {#A.132}
 **"Comonadic notions of computation"**
     * **Link:** [https://www.sciencedirect.com/science/article/pii/S1571066108003435](https://www.sciencedirect.com/science/article/pii/S1571066108003435)
 

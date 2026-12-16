@@ -1,0 +1,46 @@
+anchorOrder : Bool → Bool → QBDMathlib.Ch17.Relay.Anchors ≃ QBDMathlib.Ch17.Relay.Anchors
+'QBDMathlib.Ch17.Relay.Entropy.anchorOrder' depends on axioms: [Quot.sound]
+localD : Bool →
+  Bool → QBDMathlib.Ch16.Cut.Op QBDMathlib.Ch17.Relay.Anchors → QBDMathlib.Ch16.Cut.Op QBDMathlib.Ch17.Relay.Pair
+'QBDMathlib.Ch17.Relay.Entropy.localD' depends on axioms: [propext, Classical.choice, Quot.sound]
+dropUnit : QBDMathlib.Ch17.Relay.DL false ≃ QBDMathlib.Ch17.Relay.Pair
+'QBDMathlib.Ch17.Relay.Entropy.dropUnit' depends on axioms: [propext]
+@local_density : ∀ {A : QBDMathlib.Ch16.Cut.Op QBDMathlib.Ch17.Relay.Anchors} (b y : Bool),
+  QBDMathlib.Ch17.IsDensity A → QBDMathlib.Ch17.IsDensity (localD b y A)
+'QBDMathlib.Ch17.Relay.Entropy.local_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+@y_joint : ∀ {A : QBDMathlib.Ch16.Cut.Op QBDMathlib.Ch17.Relay.Anchors}
+  {Q : QBDMathlib.Ch16.Cut.Op QBDMathlib.Ch17.Relay.Bit} (b : Bool),
+  QBDMathlib.Ch17.Relay.yData b true (QBDMathlib.Ch16.tensor A Q) = QBDMathlib.Ch16.tensor (localD b true A) Q
+'QBDMathlib.Ch17.Relay.Entropy.y_joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+@w_joint : ∀ {A : QBDMathlib.Ch16.Cut.Op QBDMathlib.Ch17.Relay.Anchors}
+  {Q : QBDMathlib.Ch16.Cut.Op QBDMathlib.Ch17.Relay.Bit} (b : Bool),
+  QBDMathlib.Ch17.Relay.wData b false (QBDMathlib.Ch16.tensor A Q) = QBDMathlib.Ch16.tensor (localD b false A) Q
+'QBDMathlib.Ch17.Relay.Entropy.w_joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+@y_alone : ∀ {A : QBDMathlib.Ch16.Cut.Op QBDMathlib.Ch17.Relay.Anchors}
+  {Q : QBDMathlib.Ch16.Cut.Op QBDMathlib.Ch17.Relay.Bit} (b : Bool),
+  Matrix.trace Q = 1 →
+    QBDMathlib.Ch17.Relay.yData b false (QBDMathlib.Ch16.tensor A Q) =
+      Matrix.submatrix (localD b true A) ⇑dropUnit ⇑dropUnit
+'QBDMathlib.Ch17.Relay.Entropy.y_alone' depends on axioms: [propext, Classical.choice, Quot.sound]
+@w_alone : ∀ {A : QBDMathlib.Ch16.Cut.Op QBDMathlib.Ch17.Relay.Anchors}
+  {Q : QBDMathlib.Ch16.Cut.Op QBDMathlib.Ch17.Relay.Bit} (b : Bool),
+  Matrix.trace Q = 1 →
+    QBDMathlib.Ch17.Relay.wData b true (QBDMathlib.Ch16.tensor A Q) =
+      Matrix.submatrix (localD b false A) ⇑dropUnit ⇑dropUnit
+'QBDMathlib.Ch17.Relay.Entropy.w_alone' depends on axioms: [propext, Classical.choice, Quot.sound]
+@independent : ∀ {A : QBDMathlib.Ch16.Cut.Op QBDMathlib.Ch17.Relay.Anchors}
+  {Q : QBDMathlib.Ch16.Cut.Op QBDMathlib.Ch17.Relay.Bit} (r : QBDMathlib.Ch17.Marked.Region),
+  QBDMathlib.Ch17.IsDensity A →
+    QBDMathlib.Ch17.IsDensity Q → conditional r (QBDMathlib.Ch16.tensor A Q) = QBDMathlib.Ch16.vonNeumannEntropy Q
+'QBDMathlib.Ch17.Relay.Entropy.independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+common : ∀ (q : ℝ) (r : QBDMathlib.Ch17.Marked.Region) (X : QBDMathlib.Ch16.Cut.Op QBDMathlib.Ch17.Relay.Payload),
+  (1 - q) * dataS r X true + q * dataS r X false - dataS r X true = eta r * q * conditional r X
+'QBDMathlib.Ch17.Relay.Entropy.common' depends on axioms: [propext, Classical.choice, Quot.sound]
+@matter : ∀ {A : QBDMathlib.Ch16.Cut.Op QBDMathlib.Ch17.Relay.Anchors}
+  {Q : QBDMathlib.Ch16.Cut.Op QBDMathlib.Ch17.Relay.Bit} (q : ℝ) (r : QBDMathlib.Ch17.Marked.Region),
+  QBDMathlib.Ch17.IsDensity A →
+    QBDMathlib.Ch17.IsDensity Q →
+      (1 - q) * dataS r (QBDMathlib.Ch16.tensor A Q) true + q * dataS r (QBDMathlib.Ch16.tensor A Q) false -
+          dataS r (QBDMathlib.Ch16.tensor A Q) true =
+        eta r * q * QBDMathlib.Ch16.vonNeumannEntropy Q
+'QBDMathlib.Ch17.Relay.Entropy.matter' depends on axioms: [propext, Classical.choice, Quot.sound]

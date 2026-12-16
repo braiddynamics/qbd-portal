@@ -64,11 +64,11 @@ def DirectedCausalLink {V : Type u} (E : V → V → Prop) : Prop :=
 :::info[**Derivation of Temporal Directionality from the Topological Rejection of Inertia and Simultaneity**]
 :::
 
-The selection of a strictly directed and irreflexive primitive constitutes the foundational requirement for modeling a universe of **becoming** (dynamic evolution) rather than a universe of **being** (static existence). This distinction aligns directly with the Causal Set program initiated by <Cite id="A.21" label="(Bombelli et al., 1987)" />, which posits that the causal order is the primary structure of spacetime, antecedent to metric geometry. However, while Causal Set Theory often assumes the partial order as a given, QBD constructs it mechanically from the edge primitive. In classical crystallography or standard network theory, an undirected edge $\{u, v\}$ signifies a mutual and persistent bond, a state of structural equilibrium where the relationship exists simultaneously for both nodes. However, a theory of fundamental causality requires a mechanism to drive the system strictly out of equilibrium. If the fundamental relations were symmetric, the system would settle into a static lattice. By enforcing directionality, we compel the system to compute its own future.
+The selection of a strictly directed and irreflexive primitive constitutes the foundational requirement for modeling a universe of **becoming** (dynamic evolution) rather than a universe of **being** (static existence). This distinction aligns directly with the Causal Set program initiated by <Cite id="A.23" label="(Bombelli et al., 1987)" />, which posits that the causal order is the primary structure of spacetime, antecedent to metric geometry. However, while Causal Set Theory often assumes the partial order as a given, QBD constructs it mechanically from the edge primitive. In classical crystallography or standard network theory, an undirected edge $\{u, v\}$ signifies a mutual and persistent bond, a state of structural equilibrium where the relationship exists simultaneously for both nodes. However, a theory of fundamental causality requires a mechanism to drive the system strictly out of equilibrium. If the fundamental relations were symmetric, the system would settle into a static lattice. By enforcing directionality, we compel the system to compute its own future.
 
 **The Rejection of Inertia (Irreflexivity)** serves as the topological enforcement of fundamental change. A reflexive link $u \to u$ represents a "closed loop of zero length," a pathological process wherein the output of an event instantaneously feeds back into its own input without traversing any distance in the causal graph. Such a structure models a state of pure inertia or solipsism, decoupling the event from the rest of the relational web. In a universe governed by information transfer, a state that only communicates with itself is thermodynamically indistinguishable from a state that does not exist. By axiomatically forbidding $u \to u$, the theory mandates that existence requires interaction with the external. An event cannot sustain itself through internal recurrence: it must derive its existence from a distinct antecedent and contribute its influence to a distinct consequent. This constraint effectively "hard-codes" the flow of time into the topology: the system must move to persist.
 
-**The Rejection of Simultaneity (Asymmetry)** serves as the microscopic seed of the macroscopic arrow of time. If the substrate permitted symmetric relations (where $u \to v$ and $v \to u$ coexist), the distinction between "cause" and "effect" would vanish within that local neighborhood. This would collapse the temporal separation between $u$ and $v$ into a single simultaneous cluster, effectively reducing the causal graph to a rigid and undirected lattice akin to a spatial crystal. The imposition of strict asymmetry creates a local potential gradient. It ensures that every elementary interaction acts as a "ratchet," permitting influence to propagate in only one direction. This atomic directionality, resonating with <Cite id="A.112" label="(Sorkin, 2005)" />'s definition of discrete gravity, prevents the system from stagnating in reversible loops and provides the necessary thrust for the emergence of a global and irreversible causal order.
+**The Rejection of Simultaneity (Asymmetry)** serves as the microscopic seed of the macroscopic arrow of time. If the substrate permitted symmetric relations (where $u \to v$ and $v \to u$ coexist), the distinction between "cause" and "effect" would vanish within that local neighborhood. This would collapse the temporal separation between $u$ and $v$ into a single simultaneous cluster, effectively reducing the causal graph to a rigid and undirected lattice akin to a spatial crystal. The imposition of strict asymmetry creates a local potential gradient. It ensures that every elementary interaction acts as a "ratchet," permitting influence to propagate in only one direction. This atomic directionality, resonating with <Cite id="A.125" label="(Sorkin, 2005)" />'s definition of discrete gravity, prevents the system from stagnating in reversible loops and provides the necessary thrust for the emergence of a global and irreversible causal order.
 
 ---
 
@@ -1315,7 +1315,7 @@ def is_permissible(G: nx.DiGraph, v: int, w: int, u: int) -> bool:
     return True
 ```
 
-From a physical standpoint, the PUC acts as a topological analog of the quantum no-cloning theorem within the discrete substrate. Quantum no-cloning excludes a universal copying operation for arbitrary unknown quantum states by linear quantum evolution <Cite id="A.132" label="(Wootters & Zurek, 1982)" />. The PUC applies to directed paths on a frozen graph. In Quantum Braid Dynamics, a directed path represents an irreducible trajectory of causal information transmission. The existence of the mediated **2-path** $v \to w \to u$ indicates that the state of $v$ influences $u$ specifically through the intermediate event $w$. Instantiating a secondary concurrent channel between the same endpoint pair would duplicate this causal dependency, introducing routing ambiguity at the candidate site.
+From a physical standpoint, the PUC acts as a topological analog of the quantum no-cloning theorem within the discrete substrate. Quantum no-cloning excludes a universal copying operation for arbitrary unknown quantum states by linear quantum evolution <Cite id="A.149" label="(Wootters & Zurek, 1982)" />. The PUC applies to directed paths on a frozen graph. In Quantum Braid Dynamics, a directed path represents an irreducible trajectory of causal information transmission. The existence of the mediated **2-path** $v \to w \to u$ indicates that the state of $v$ influences $u$ specifically through the intermediate event $w$. Instantiating a secondary concurrent channel between the same endpoint pair would duplicate this causal dependency, introducing routing ambiguity at the candidate site.
 
 Crucially, this uniqueness constraint operates under a strictly local path-length cutoff ($\ell \le 2$). Longer paths are outside the candidate's uniqueness test. While the PUC ensures a unique supporting route at the candidate site, global consistency must be policed by the stronger transitive constraint of **Acyclic Effective Causality** <Ref id="2.7.1" label="§2.7.1" />.
 
@@ -2115,7 +2115,7 @@ The machine-checked proofs confirm that frozen-snapshot candidate evaluation pro
 :::info[**Convergence of Alternative Path Branches in the Macro-Timeline**]
 :::
 
-Confluence properties guarantee that spatially independent rewrite paths eventually converge, ensuring that the macroscopic timeline remains unique regardless of the local update schedule. In a distributed pre-geometric substrate, updates execute concurrently across disparate regions, mirroring the Church-Rosser and critical-pair confluence theorems of algebraic graph transformation (<Cite id="A.36" label="(Ehrig et al., 2006)" />). Local confluence ensures that the final topological configuration depends exclusively on the set of applied rules rather than the arbitrary sequential ordering of intermediate operations.
+Confluence properties guarantee that spatially independent rewrite paths eventually converge, ensuring that the macroscopic timeline remains unique regardless of the local update schedule. In a distributed pre-geometric substrate, updates execute concurrently across disparate regions, mirroring the Church-Rosser and critical-pair confluence theorems of algebraic graph transformation (<Cite id="A.41" label="(Ehrig et al., 2006)" />). Local confluence ensures that the final topological configuration depends exclusively on the set of applied rules rather than the arbitrary sequential ordering of intermediate operations.
 
 In the absence of confluence, disparate sequences of local graph rewrites would branch into incompatible parallel geometries, destroying macroscopic coherence. By guaranteeing that local path choices reconcile into a unified global state, the confluent constructor prevents history splitting at the Planck scale. This mathematical property secures the uniqueness of classical spacetime histories, providing the structural foundation for determinism and macroscopic timeline stability.
 
@@ -2463,7 +2463,7 @@ The machine-checked proofs establish that any chord splits a simple cycle into a
 
 Chordlessness here is a property of the isolated initial cycle $C_k$. Each vertex has only its perimeter successor, so the only supporting two-path from that vertex follows the next two perimeter edges. The enumeration of return-chord candidates uses this isolation. An additional outgoing edge within the perimeter could supply another two-path and change the candidate list.
 
-The closed perimeter is reminiscent of a Wilson loop, where the trace of gauge transport around a closed lattice path defines a gauge-invariant observable <Cite id="A.126" label="(Wilson, 1974)" />. The stabilizer analogy concerns the idea of specifying constraints on elementary structures. In a quantum stabilizer code, commuting operators define the codespace through their common $+1$ eigenspace <Cite id="A.50" label="(Gottesman, 1997)" />. The graph lemma establishes a claim about perimeter edges and candidate chords. Gauge transport and stabilizer operators would require additional structure.
+The closed perimeter is reminiscent of a Wilson loop, where the trace of gauge transport around a closed lattice path defines a gauge-invariant observable <Cite id="A.143" label="(Wilson, 1974)" />. The stabilizer analogy concerns the idea of specifying constraints on elementary structures. In a quantum stabilizer code, commuting operators define the codespace through their common $+1$ eigenspace <Cite id="A.57" label="(Gottesman, 1997)" />. The graph lemma establishes a claim about perimeter edges and candidate chords. Gauge transport and stabilizer operators would require additional structure.
 
 ---
 
@@ -6838,7 +6838,7 @@ The machine-checked proof constructs, for every finite inspection radius, two ti
 :::info[**Local Information and Ambient Distance**]
 :::
 
-A bounded observation can see the same induced neighborhood in an open directed path and in a distant closed perimeter. The indistinguishability argument depends on placing the differing edge outside the observation radius. It identifies a limitation of the information delivered by that local observation, independent of any probability assigned to the two input graphs. This use of rooted neighborhoods follows the locality perspective of distributed graph algorithms <Cite id="A.77" label="(Linial, 1992)" />.
+A bounded observation can see the same induced neighborhood in an open directed path and in a distant closed perimeter. The indistinguishability argument depends on placing the differing edge outside the observation radius. It identifies a limitation of the information delivered by that local observation, independent of any probability assigned to the two input graphs. This use of rooted neighborhoods follows the locality perspective of distributed graph algorithms <Cite id="A.86" label="(Linial, 1992)" />.
 
 For a repair algorithm, the distance that matters is measured in the ambient graph. A perimeter can have no chords among its own vertices and still have short routes through vertices outside it. Establishing a coordination cost from the perimeter length therefore requires a premise about the routes available to the algorithm. The conditional repair example uses the ambient distance directly. The two finite examples separate the local view from the global closure.
 
@@ -8649,7 +8649,7 @@ The final target diagonal set is empty. The batch fails the pre-deletion check a
 :::tip[**Calculation of Coordination and Memory Reset Costs in a Specified Repair Model**]
 :::
 
-Let $D_G(C)=\max_{u,v\in V(C)}d_G(u,v)$ denote the diameter of the vertices of a perimeter $C$, measured in the ambient undirected support. Suppose a repair must transmit a message between vertices $u_*,v_*\in V(C)$ attaining this distance, at a cost of at least $\epsilon_{\mathrm{hop}}>0$ per hop. Suppose also that repair requires a cyclic isothermal reset of at least $b$ independent, unbiased bits whose values are unavailable in retained side information. The Landauer work cost is at least $k_BT_{\mathrm{bath}}\log 2$ per such bit <Cite id="A.18" label="(Bennett, 1982)" /> <Cite id="A.72" label="(Landauer, 1961)" />.
+Let $D_G(C)=\max_{u,v\in V(C)}d_G(u,v)$ denote the diameter of the vertices of a perimeter $C$, measured in the ambient undirected support. Suppose a repair must transmit a message between vertices $u_*,v_*\in V(C)$ attaining this distance, at a cost of at least $\epsilon_{\mathrm{hop}}>0$ per hop. Suppose also that repair requires a cyclic isothermal reset of at least $b$ independent, unbiased bits whose values are unavailable in retained side information. The Landauer work cost is at least $k_BT_{\mathrm{bath}}\log 2$ per such bit <Cite id="A.20" label="(Bennett, 1982)" /> <Cite id="A.80" label="(Landauer, 1961)" />.
 
 Let $n_{\mathrm{hop}}$ denote the number of hops in the required route and $n_{\mathrm{bit}}$ the number of such bits reset. The distance and reset premises yield $n_{\mathrm{hop}}\ge d_G(u_*,v_*)=D_G(C)$ and $n_{\mathrm{bit}}\ge b$. With additive costs,
 
@@ -8670,10 +8670,11 @@ Retaining a rollback record can preserve information about the active changes (*
 :::note[**Verification of Candidate Rejection by an Increasing Reverse Witness**]
 :::
 
-Verification of the frozen-snapshot guard (**Acyclic Effective Causality** <Ref id="2.7.1" label="§2.7.1" />) and its witness conditions (**Loop Erasure of Reverse Witnesses** <Ref id="2.7.7" label="§2.7.7" />) is based on the following protocols:
+Verification of the witness conditions (**Loop Erasure of Reverse Witnesses** <Ref id="2.7.7.1" label="§2.7.7.1" />) for the frozen-snapshot guard (**Acyclic Effective Causality** <Ref id="2.7.1" label="§2.7.1" />) is based on the following protocols:
 
 1.  **Equal Heights:** Test the return chord with a two-edge reverse path of equal heights.
 2.  **Increasing Heights:** Raise the second path height and the candidate height, then repeat the check.
+3.  **Acceptance Metric:** Compare the guard decision across both fixtures to verify rejection only when an increasing reverse witness exists.
 
 ```python
 from math import log2
@@ -8708,7 +8709,7 @@ Equal-height path admitted; strictly increasing reverse witness rejected.
 
 **Conclusion:**
 
-The guard admits the equal-height case and rejects the case with an increasing reverse witness below the candidate height.
+The guard admits the equal-height case and rejects the case with an increasing reverse witness below the candidate height. The numerical results validate the derivation in the Proof.
 
 ---
 
@@ -8934,7 +8935,7 @@ This seminal work in discrete quantum gravity provides vital conceptual backing 
 
 ---
 
-### 18. **Bennett, C. H. (1982).** {#A.18}
+### 20. **Bennett, C. H. (1982).** {#A.20}
 **"The thermodynamics of computation: a review"**
     * **Link:** [https://link.springer.com/article/10.1007/BF02084158](https://link.springer.com/article/10.1007/BF02084158)
 
@@ -8947,7 +8948,7 @@ Bennett's insights are foundational for the dynamical rewrite rules formulated i
 
 ---
 
-### 20. **Bollobás, B. (2001).** {#A.20}
+### 22. **Bollobás, B. (2001).** {#A.22}
 **"Random Graphs (2nd ed.)"**
     * **Link:** [https://doi.org/10.1017/CBO9780511814068](https://doi.org/10.1017/CBO9780511814068)
 
@@ -8960,7 +8961,7 @@ This reference is integral to the random graph audits conducted in Chapter 5. To
 
 ---
 
-### 21. **Bombelli, L., Lee, J., Meyer, D., & Sorkin, R. D. (1987).** {#A.21}
+### 23. **Bombelli, L., Lee, J., Meyer, D., & Sorkin, R. D. (1987).** {#A.23}
 **"Space-time as a causal set"**
     * **Link:** [https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.59.521](https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.59.521)
 
@@ -8973,7 +8974,7 @@ This classic paper is the conceptual precursor to the Causal Graph substrate def
 
 ---
 
-### 36. **Ehrig, H., Ehrig, K., Prange, U., & Taentzer, G. (2006).** {#A.36}
+### 41. **Ehrig, H., Ehrig, K., Prange, U., & Taentzer, G. (2006).** {#A.41}
 **"Fundamentals of Algebraic Graph Transformation"**
 - *Monographs in Theoretical Computer Science. An EATCS Series, Springer*
     * **Link:** [https://doi.org/10.1007/3-540-31188-2](https://doi.org/10.1007/3-540-31188-2)
@@ -8987,7 +8988,7 @@ The double-pushout framework and graph confluence theorems are used in Chapter 2
 
 ---
 
-### 39. **Erdős, P., & Rényi, A. (1960).** {#A.39}
+### 44. **Erdős, P., & Rényi, A. (1960).** {#A.44}
 **"On the evolution of random graphs"**
     * **Link:** [https://users.renyi.hu/~p_erdos/1960-10.pdf](https://users.renyi.hu/~p_erdos/1960-10.pdf)
 
@@ -9000,7 +9001,7 @@ This seminal work is the foundation for the geometrogenesis proofs in Chapter 11
 
 ---
 
-### 50. **Gottesman, D. (1997).** {#A.50}
+### 57. **Gottesman, D. (1997).** {#A.57}
 **"Stabilizer Codes and Quantum Error Correction"**
     * **Link:** [https://arxiv.org/abs/quant-ph/9705052](https://arxiv.org/abs/quant-ph/9705052)
 
@@ -9013,7 +9014,7 @@ The stabilizer formalism is the leading tool used to protect the topological gra
 
 ---
 
-### 72. **Landauer, R. (1961).** {#A.72}
+### 80. **Landauer, R. (1961).** {#A.80}
 **"Irreversibility and heat generation in the computing process"**
 - *IBM Journal of Research and Development, 5(3), 183–191.*
     * **Link:** [https://doi.org/10.1147/rd.53.0183](https://doi.org/10.1147/rd.53.0183)
@@ -9027,7 +9028,7 @@ Chapter 2 uses the reset bound for unbiased bits in a conditional rollback-cost 
 
 ---
 
-### 77. **Linial, N. (1992).** {#A.77}
+### 86. **Linial, N. (1992).** {#A.86}
 **"Locality in distributed graph algorithms"**
 - *SIAM Journal on Computing, 21(1), 193–201.*
     * **Link:** [https://doi.org/10.1137/0221015](https://doi.org/10.1137/0221015)
@@ -9041,7 +9042,7 @@ This provides context for the fixed-radius observation model in Chapter 2. The o
 
 ---
 
-### 112. **Sorkin, R. D. (2005).** {#A.112}
+### 125. **Sorkin, R. D. (2005).** {#A.125}
 **"Causal sets: Discrete gravity"**
 - *In Lectures on Quantum Gravity (pp. 305-327). Springer*
     * **Link:** [https://arxiv.org/abs/gr-qc/0309009](https://arxiv.org/abs/gr-qc/0309009)
@@ -9055,7 +9056,7 @@ Sorkin's causal set model is a core physical pillar for the discrete causal subs
 
 ---
 
-### 126. **Wilson, K. G. (1974).** {#A.126}
+### 143. **Wilson, K. G. (1974).** {#A.143}
 **"Confinement of quarks"**
 - *Physical Review D, 10(8), 2445–2459.*
     * **Link:** [https://doi.org/10.1103/PhysRevD.10.2445](https://doi.org/10.1103/PhysRevD.10.2445)
@@ -9069,7 +9070,7 @@ Chapter 2 draws an analogy between a closed graph perimeter and the closed path 
 
 ---
 
-### 132. **Wootters, W. K., & Zurek, W. H. (1982).** {#A.132}
+### 149. **Wootters, W. K., & Zurek, W. H. (1982).** {#A.149}
 **"A single quantum cannot be cloned"**
 - *Nature, 299, 802–803.*
     * **Link:** [https://doi.org/10.1038/299802a0](https://doi.org/10.1038/299802a0)

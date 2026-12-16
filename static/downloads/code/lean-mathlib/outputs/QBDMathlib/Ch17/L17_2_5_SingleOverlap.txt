@@ -1,0 +1,13 @@
+QBDMathlib.Ch17.L17_2_5_SingleOverlap
+QBDMathlib.Ch17.entry_zero_of_not_shared.{u_1, u_2} {G : Type u_1} {Y : Type u_2} [Fintype G] [Fintype Y]
+  [DecidableEq G] {P : Table G Y} {E : Y → Operator G} (h : IsMeasurement P E) {i j : G} {y : Y}
+  (hn : ¬Shared P i j y) : E y i j = 0
+'QBDMathlib.Ch17.entry_zero_of_not_shared' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.single_overlap_diagonal.{u_1, u_2} {G : Type u_1} {Y : Type u_2} [Fintype G] [Fintype Y] [DecidableEq G]
+  {P : Table G Y} {E : Y → Operator G} (h : IsMeasurement P E) (hs : SingleOverlap P) (y : Y) :
+  E y = populationDiagonal P y
+'QBDMathlib.Ch17.single_overlap_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.forced_population.{u_1, u_2} {G : Type u_1} {Y : Type u_2} [Fintype G] [Fintype Y] [DecidableEq G]
+  {P : Table G Y} {Φ : Channel G Y} (h : Calibrated P Φ) (hs : SingleOverlap P) (ρ : Operator G) (y : Y) :
+  Φ.map ρ y y = ∑ i, ρ i i * ↑(P.p i y)
+'QBDMathlib.Ch17.forced_population' depends on axioms: [propext, Classical.choice, Quot.sound]

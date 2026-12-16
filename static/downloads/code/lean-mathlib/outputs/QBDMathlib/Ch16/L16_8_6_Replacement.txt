@@ -1,0 +1,48 @@
+lake --no-cache env lean ../../research/holographic-dynamics/04-evidence/stage-1/16.8/Audit.lean (Lean 4.36.0, exit 0)
+@QBDMathlib.Ch16.Cut.fallback_positive : ∀ {S : Type u_1} {A : Type u_2} {B : Type u_3} [inst : Fintype A]
+  [inst_1 : Fintype B] (c : QBDMathlib.Ch16.Cut.Code S A B) [inst_2 : DecidableEq S] (p : QBDMathlib.Ch16.Cut.Data c)
+  (s : S), Matrix.PosSemidef (QBDMathlib.Ch16.Cut.fallback c p s)
+'QBDMathlib.Ch16.Cut.fallback_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QBDMathlib.Ch16.Cut.fallback_trace : ∀ {S : Type u_1} {A : Type u_2} {B : Type u_3} [inst : Fintype S]
+  [inst_1 : Fintype A] [inst_2 : Fintype B] (c : QBDMathlib.Ch16.Cut.Code S A B) [inst_3 : DecidableEq S]
+  (p : QBDMathlib.Ch16.Cut.Data c), ∑ s, Matrix.trace (QBDMathlib.Ch16.Cut.fallback c p s) = 1
+'QBDMathlib.Ch16.Cut.fallback_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QBDMathlib.Ch16.Cut.failure_effect : ∀ {S : Type u_1} {A : Type u_2} {B : Type u_3} [inst : Fintype S]
+  [inst_1 : Fintype A] [inst_2 : Fintype B] (c : QBDMathlib.Ch16.Cut.Code S A B) [inst_3 : DecidableEq S]
+  [inst_4 : DecidableEq A] (p : QBDMathlib.Ch16.Cut.Data c),
+  ∑ s, ∑ a, (QBDMathlib.Ch16.Cut.failure c p s a).conjTranspose * QBDMathlib.Ch16.Cut.failure c p s a =
+    QBDMathlib.Ch16.Cut.reject c
+'QBDMathlib.Ch16.Cut.failure_effect' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QBDMathlib.Ch16.Cut.replacement_map : ∀ {S : Type u_1} {A : Type u_2} {B : Type u_3} [inst : Fintype S]
+  [inst_1 : Fintype A] [inst_2 : Fintype B] (c : QBDMathlib.Ch16.Cut.Code S A B) [inst_3 : DecidableEq S]
+  [inst_4 : DecidableEq A] (p : QBDMathlib.Ch16.Cut.Data c) (X : QBDMathlib.Ch16.Cut.Op A) (s : S),
+  ∑ a, QBDMathlib.Ch16.Cut.failure c p s a * X * (QBDMathlib.Ch16.Cut.failure c p s a).conjTranspose =
+    (QBDMathlib.Ch16.Cut.reject c * X).trace • QBDMathlib.Ch16.Cut.fallback c p s
+'QBDMathlib.Ch16.Cut.replacement_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QBDMathlib.Ch16.Cut.decode_formula : ∀ {S : Type u_1} {A : Type u_2} {B : Type u_3} [inst : Fintype S]
+  [inst_1 : Fintype A] [inst_2 : Fintype B] (c : QBDMathlib.Ch16.Cut.Code S A B) [inst_3 : DecidableEq S]
+  [inst_4 : DecidableEq A] (p : QBDMathlib.Ch16.Cut.Data c) (X : QBDMathlib.Ch16.Cut.Op A) (s : S),
+  (QBDMathlib.Ch16.Cut.decode c p s) X =
+    QBDMathlib.Ch16.Cut.strip c X s + (QBDMathlib.Ch16.Cut.reject c * X).trace • QBDMathlib.Ch16.Cut.fallback c p s
+'QBDMathlib.Ch16.Cut.decode_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QBDMathlib.Ch16.Cut.decode_image : ∀ {S : Type u_1} {A : Type u_2} {B : Type u_3} [inst : Fintype S]
+  [inst_1 : Fintype A] [inst_2 : Fintype B] (c : QBDMathlib.Ch16.Cut.Code S A B) [inst_3 : DecidableEq S]
+  [inst_4 : DecidableEq A] (p : QBDMathlib.Ch16.Cut.Data c) (ρ : QBDMathlib.Ch16.Cut.Op (QBDMathlib.Ch16.Cut.Logical c))
+  (s : S), (QBDMathlib.Ch16.Cut.decode c p s) (QBDMathlib.Ch16.Cut.retained c ρ) = QBDMathlib.Ch16.Cut.marginal c ρ s
+'QBDMathlib.Ch16.Cut.decode_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QBDMathlib.Ch16.Cut.decode_tp : ∀ {S : Type u_1} {A : Type u_2} {B : Type u_3} [inst : Fintype S] [inst_1 : Fintype A]
+  [inst_2 : Fintype B] (c : QBDMathlib.Ch16.Cut.Code S A B) [inst_3 : DecidableEq S] [inst_4 : DecidableEq A]
+  (p : QBDMathlib.Ch16.Cut.Data c) (X : QBDMathlib.Ch16.Cut.Op A),
+  ∑ s, Matrix.trace ((QBDMathlib.Ch16.Cut.decode c p s) X) = Matrix.trace X
+'QBDMathlib.Ch16.Cut.decode_tp' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QBDMathlib.Ch16.Cut.sandwich_entry : ∀ {A : Type u_1} [inst : Fintype A] {F : Type u_2} {I : Type u_3}
+  [inst_1 : Fintype F] [inst_2 : DecidableEq F] (K : Matrix I A ℂ) (X : QBDMathlib.Ch16.Cut.Op (F × A)) (f g : F)
+  (i j : I),
+  (K * Matrix.submatrix X (Prod.mk f) (Prod.mk g) * K.conjTranspose) i j =
+    (QBDMathlib.Ch16.tensor 1 K * X * (QBDMathlib.Ch16.tensor 1 K).conjTranspose) (f, i) (g, j)
+'QBDMathlib.Ch16.Cut.sandwich_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QBDMathlib.Ch16.Cut.decode_cp : ∀ {S : Type u_1} {A : Type u_2} {B : Type u_3} [inst : Fintype S] [inst_1 : Fintype A]
+  [inst_2 : Fintype B] (c : QBDMathlib.Ch16.Cut.Code S A B) [inst_3 : DecidableEq S] [inst_4 : DecidableEq A]
+  (p : QBDMathlib.Ch16.Cut.Data c) {F : Type u_4} [Fintype F] (X : QBDMathlib.Ch16.Cut.Op (F × A)),
+  Matrix.PosSemidef X → ∀ (s : S), Matrix.PosSemidef (QBDMathlib.Ch16.Cut.liftRef (QBDMathlib.Ch16.Cut.decode c p s) X)
+'QBDMathlib.Ch16.Cut.decode_cp' depends on axioms: [propext, Classical.choice, Quot.sound]

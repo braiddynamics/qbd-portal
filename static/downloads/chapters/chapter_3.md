@@ -860,7 +860,7 @@ Symmetry Reduction Factor: 6.0x
 ```
 
 **Conclusion:**
-The disconnected graph exhibits $3! \times 3! \times 2 = 72$ automorphisms, arising from permuting leaves within each star together with swapping the two isomorphic components. Introducing the asymmetric bridge $(3, 4)$ fixes leaf $3$, distinguishes centers $0$ and $4$ by their indegree and outdegree roles, and leaves only $2! \times 3! = 12$ automorphisms ($2!$ permutations on $\{1, 2\}$ and $3!$ on $\{5, 6, 7\}$), a $6.0\times$ reduction. Crucially, this coupling splits the vertex automorphism orbits from two orbits of sizes $[2, 6]$ (orbit-partition Shannon entropy $H_S \approx 0.8113$ bits) into five orbits of sizes $[1, 1, 1, 2, 3]$ ($H_S \approx 2.1556$ bits): coupling increases orbit-partition diversity while lowering $|\operatorname{Aut}(G)|$. Larger $|\operatorname{Aut}(G)|$ therefore cannot by itself enforce connectedness; connectivity in **Global Connectivity** <Ref id="3.1.8" label="§3.1.8" /> follows directly from the root-reachability premise of **Vacuum Topology** <Ref id="3.1.2" label="§3.1.2" />. By contrast, positive $\log_2|\operatorname{Aut}(G)|$ weighting in **Structural Optimality Metric** <Ref id="3.2.10" label="§3.2.10" /> evaluates candidates only after connectedness and coordination filters restrict the tree class.
+The disconnected graph exhibits $3! \times 3! \times 2 = 72$ automorphisms, arising from permuting leaves within each star together with swapping the two isomorphic components. Introducing the asymmetric bridge $(3, 4)$ fixes leaf $3$, distinguishes centers $0$ and $4$ by their indegree and outdegree roles, and leaves only $2! \times 3! = 12$ automorphisms ($2!$ permutations on $\{1, 2\}$ and $3!$ on $\{5, 6, 7\}$), a $6.0\times$ reduction. Crucially, this coupling splits the vertex automorphism orbits from two orbits of sizes $[2, 6]$ (orbit-partition Shannon entropy $H_S \approx 0.8113$ bits) into five orbits of sizes $[1, 1, 1, 2, 3]$ ($H_S \approx 2.1556$ bits): coupling increases orbit-partition diversity while lowering $|\operatorname{Aut}(G)|$. Larger $|\operatorname{Aut}(G)|$ therefore cannot by itself enforce connectedness; connectivity in **Global Connectivity** <Ref id="3.1.8" label="§3.1.8" /> follows directly from the root-reachability premise of **Vacuum Topology** <Ref id="3.1.2" label="§3.1.2" />. By contrast, positive $\log_2|\operatorname{Aut}(G)|$ weighting in **Structural Optimality Metric** <Ref id="3.2.10" label="§3.2.10" /> evaluates candidates only after connectedness and coordination filters restrict the tree class. The numerical results validate the derivation in the Proof.
 
 ### 3.1.8.3 Type-Theoretic Validation via Lean 4 Core {#3.1.8.3}
 
@@ -1610,7 +1610,7 @@ structure RegularBetheFragment {N : Nat} (G : VacuumTopology N) (d : Nat) : Prop
 :::info[**Epistemological Significance of Bethe Regularity in Vacuum Initialization via Relational Uniformity**]
 :::
 
-The selection of the Regular Bethe Fragment as the vacuum state $G_0$ resolves the initial condition problem by establishing a pre-geometric substrate of maximal relational indistinguishability. By enforcing a uniform coordination number $k_{deg}$ across all internal vertices, the structure remains completely uniform away from the finite boundary layer, thereby maximizing global automorphism symmetry and relational uniformity <Cite id="A.129" label="(Woess, 2000)" />. This uniform architecture ensures that the vacuum strictly avoids localized anomalies or preferred regions that would otherwise violate background independence.
+The selection of the Regular Bethe Fragment as the vacuum state $G_0$ resolves the initial condition problem by establishing a pre-geometric substrate of maximal relational indistinguishability. By enforcing a uniform coordination number $k_{deg}$ across all internal vertices, the structure remains completely uniform away from the finite boundary layer, thereby maximizing global automorphism symmetry and relational uniformity <Cite id="A.146" label="(Woess, 2000)" />. This uniform architecture ensures that the vacuum strictly avoids localized anomalies or preferred regions that would otherwise violate background independence.
 
 Furthermore, we maximize the geometric potential of this pre-geometric state by providing the highest possible density of compliant 2-path rewrite sites per vertex. By balancing this maximal branching density with the demand for structural indistinguishability among internal vertices, the Regular Bethe Fragment serves as the unique, optimal substrate permitted by the axioms for the subsequent dynamical evolution of geometry and physics.
 
@@ -4174,7 +4174,7 @@ The machine-checked proofs establish exact finite handshaking, outdegree sums, l
 :::info[**Initial Depth and Later Updates**]
 :::
 
-The leaf count describes the initial outward fragment, whose nonroot interior vertices contribute exactly $b-1$ outgoing edges each. A finite regular tree retains an extensive leaf boundary as depth increases <Cite id="A.90" label="(Ostilli, 2012)" />. A leaf cannot begin a two-path or serve as its middle vertex at that snapshot. It can still be the terminal vertex of a path from a parent and a grandparent.
+The leaf count describes the initial outward fragment, whose nonroot interior vertices contribute exactly $b-1$ outgoing edges each. A finite regular tree retains an extensive leaf boundary as depth increases <Cite id="A.100" label="(Ostilli, 2012)" />. A leaf cannot begin a two-path or serve as its middle vertex at that snapshot. It can still be the terminal vertex of a path from a parent and a grandparent.
 
 If that path closes, its return chord starts at the original leaf, so the same vertex can gain an outgoing edge under the update. Initial depth remains a useful label for organizing the finite substrate. A dynamical boundary condition would describe what happens to activity under later transitions and needs its own rule or estimate. The size of the initial boundary gives the combinatorial input for such an analysis, with boundary membership fixed by the initial depth labels.
 
@@ -4998,7 +4998,7 @@ Assumption A2 (Universality of Eligibility) enforces the Generalized Copernican 
 
 Assumption A3 (Deterministic Acceptance) implements strict determinism at the level of the selection mechanism itself. While the outcome of the universe may be probabilistic due to thermodynamic weighting, the procedure for accepting a valid candidate must be purely a function of the state. No additional randomness or hidden variables may influence acceptance beyond the explicit state configuration and the thermodynamic selection criteria.
 
-Assumption A4 (Joint-Update Equivariance) guarantees that the physical outcome of simultaneous local modifications remains consistent under symmetry transformations. This requirement is critical to avoid the updating artifacts identified by <Cite id="A.130" label="(Wolfram, 2002)" /> in his analysis of cellular automata and network systems. Wolfram demonstrated that sequential or partial updates inevitably introduce arbitrary, history-dependent asymmetries, whereas maximally parallel updates preserve the underlying rule invariance. By enforcing joint-update equivariance, we ensure the scheduler does not imprint a spurious preferred frame onto the vacuum, maintaining the discrete precursor to General Covariance.
+Assumption A4 (Joint-Update Equivariance) guarantees that the physical outcome of simultaneous local modifications remains consistent under symmetry transformations. This requirement is critical to avoid the updating artifacts identified by <Cite id="A.147" label="(Wolfram, 2002)" /> in his analysis of cellular automata and network systems. Wolfram demonstrated that sequential or partial updates inevitably introduce arbitrary, history-dependent asymmetries, whereas maximally parallel updates preserve the underlying rule invariance. By enforcing joint-update equivariance, we ensure the scheduler does not imprint a spurious preferred frame onto the vacuum, maintaining the discrete precursor to General Covariance.
 
 The automorphism must preserve the annotations actually read by the eligibility test. A permutation preserving only the unannotated edge set need not preserve a timestamp-dependent predicate. This result establishes covariance of the site set itself. Choosing an invariant subset of those sites, resolving collisions and proving validity of a joint update are additional scheduler requirements; none follows merely from the existence of a bijection on eligible sites.
 
@@ -5226,7 +5226,7 @@ The machine-checked proofs establish that retained candidate sets are pairwise c
 :::info[**Strict Dominance and Symmetric Ties**]
 :::
 
-A strict local priority comparison has a well-defined outcome under a relabeling because all the inequalities are transported with the conflict graph. The local comparison is the priority-selection step used in parallel independent-set algorithms <Cite id="A.79" label="(Luby, 1986)" />. On an equal-priority pair of adjacent candidates the rule rejects both, so the selected set can be extended by either one. This example separates equivariance and independence from the additional demand for maximality.
+A strict local priority comparison has a well-defined outcome under a relabeling because all the inequalities are transported with the conflict graph. The local comparison is the priority-selection step used in parallel independent-set algorithms <Cite id="A.88" label="(Luby, 1986)" />. On an equal-priority pair of adjacent candidates the rule rejects both, so the selected set can be extended by either one. This example separates equivariance and independence from the additional demand for maximality.
 
 The priority resolver describes a rule on a weighted conflict graph. The reference tick uses reciprocal filtering for simultaneous stochastic proposals. At a symmetric conflict the choice of a deterministic maximal set can require extra distinguishing information, since a relabeling can exchange the two possible selections. The strict comparison avoids this choice at ties and thereby preserves the stated covariance. Isolated candidates pass the priority test because they have no neighbors.
 
@@ -5371,7 +5371,7 @@ $$
 n_{\mathrm{nonfull}}\le \sum_{t=0}^{T-1}(D_t-D_{t+1})=D_0-D_T=D .
 $$
 
-Consequently $T=n_{\mathrm{full}}+n_{\mathrm{nonfull}}\le\lfloor W/P\rfloor+D$ <Cite id="A.23" label="(Brent, 1974)" />.
+Consequently $T=n_{\mathrm{full}}+n_{\mathrm{nonfull}}\le\lfloor W/P\rfloor+D$ <Cite id="A.26" label="(Brent, 1974)" />.
 
 **III. Extension Probabilities and Prefix Counts**
 
@@ -7742,7 +7742,7 @@ The first table verifies all claims of **Syndrome Classification for Triplets** 
 :::note[**Numerical Evaluation of Triad Occupancies via Qubit Projectors**]
 :::
 
-Computational verification of the eight-state computational basis of the directed triad established in **Syndrome Classification for Triplets** <Ref id="3.5.5" label="§3.5.5" /> and **Hard Constraint Validity** <Ref id="3.5.4" label="§3.5.4" /> is based on the following protocols:
+Computational verification of the eight-state computational basis of the directed triad established in **Syndrome Classification for Triplets** <Ref id="3.5.5.1" label="§3.5.5.1" /> and **Hard Constraint Validity** <Ref id="3.5.4" label="§3.5.4" /> is based on the following protocols:
 
 1.  **Computational Basis Enumeration:** The algorithm evaluates the eight basis states $|q_{12} q_{23} q_{31}\rangle \in (\mathbb{C}^2)^{\otimes 3}$ representing the directed edge occupancies of a triangular vertex triplet.
 2.  **Stabilizer and Volume Measurement:** The protocol computes the eigenvalues of boundary check operators $S_1 = Z_{12}Z_{23}$, $S_2 = Z_{23}Z_{31}$, $S_3 = Z_{31}Z_{12}$ and the three-qubit volume operator $V = Z_{12}Z_{23}Z_{31}$.
@@ -7860,7 +7860,7 @@ The machine-checked proofs confirm that pairwise triplet syndromes have even wei
 :::info[**Interpretation of Syndrome Tuples as Topological Configurations within the Thermodynamic Context**]
 :::
 
-The syndrome tuples produced by the triplet check operators provide a complete and physically meaningful classification of local topological configurations. This classification directly determines the thermodynamic and dynamical response of the system at every site. The framework builds upon the extension of the stabilizer formalism to operator algebras developed by <Cite id="A.31" label="(Dauphinais, Kribs, & Vasmer, 2024)" />, which permits a rigorous mapping of syndrome sectors to distinct topological states. Within Quantum Braid Dynamics, these syndromes distinguish stable configurations from unstable defects, where the latter serve as the active drivers of structural evolution.
+The syndrome tuples produced by the triplet check operators provide a complete and physically meaningful classification of local topological configurations. This classification directly determines the thermodynamic and dynamical response of the system at every site. The framework builds upon the extension of the stabilizer formalism to operator algebras developed by <Cite id="A.35" label="(Dauphinais, Kribs, & Vasmer, 2024)" />, which permits a rigorous mapping of syndrome sectors to distinct topological states. Within Quantum Braid Dynamics, these syndromes distinguish stable configurations from unstable defects, where the latter serve as the active drivers of structural evolution.
 
 The trivial syndrome $(+1, +1, +1)$ characterizes the degenerate class that encompasses both the **Vacuum State** ($|000\rangle$, empty triplet) and the **Geometric State** ($|111\rangle$, closed 3-cycle). The Vacuum State constitutes the absolute ground configuration: a region devoid of edges, exhibiting zero local curvature and zero information density. Thermodynamically, this state is inert, possessing no internal potential to initiate rewrites and remaining transparent to the update engine absent external tunneling fluctuations. The Geometric State, while topologically closed and carrying the minimal quantum of spatial area, shares the trivial syndrome but incurs an energy penalty $\epsilon_{geo}$ relative to the Vacuum, derived from the non-zero expectation of the number operator $\hat{N}$. Alternatively, the Volume Operator $V = Z_{12}Z_{23}Z_{31}$ distinguishes the Geometric State ($\lambda_V = -1$) from the Vacuum ($\lambda_V = +1$). Thermodynamically, the Geometric State is preserved as a robust, history-storing knot in the causal fabric, resistant to spontaneous decay.
 
@@ -8737,7 +8737,7 @@ This synthesis yields a "Universe Object" at $t_L = 0$ that is complete and prim
 \newpage
 # References
 
-### 23. **Brent, R. P. (1974).** {#A.23}
+### 26. **Brent, R. P. (1974).** {#A.26}
 **"The parallel evaluation of general arithmetic expressions"**
 - *Journal of the ACM, 21(2), 201–206.*
     * **Link:** [https://maths-people.anu.edu.au/~brent/pub/pub022.html](https://maths-people.anu.edu.au/~brent/pub/pub022.html)
@@ -8751,7 +8751,7 @@ Chapter 3 bounds greedy execution time for a dependency DAG in terms of work and
 
 ---
 
-### 28. **Coleman, S. (1977).** {#A.28}
+### 32. **Coleman, S. (1977).** {#A.32}
 **"The Uses of Instantons"**
     * **Link:** [http://www.physics.mcgill.ca/~jcline/742/Coleman-Instantons.pdf](http://www.physics.mcgill.ca/~jcline/742/Coleman-Instantons.pdf)
 
@@ -8764,7 +8764,7 @@ Instantons are the continuous analogs of the non-perturbative transition operati
 
 ---
 
-### 31. **Dauphinais, G., Kribs, D. W., & Vasmer, M. (2024).** {#A.31}
+### 35. **Dauphinais, G., Kribs, D. W., & Vasmer, M. (2024).** {#A.35}
 **"Stabilizer Formalism for Operator Algebra Quantum Error Correction"**
     * **Link:** [https://quantum-journal.org/papers/q-2024-02-21-1261/pdf](https://quantum-journal.org/papers/q-2024-02-21-1261/pdf)
 
@@ -8777,7 +8777,7 @@ This algebraic apparatus is indispensable for formalizing topological protection
 
 ---
 
-### 50. **Gottesman, D. (1997).** {#A.50}
+### 57. **Gottesman, D. (1997).** {#A.57}
 **"Stabilizer Codes and Quantum Error Correction"**
     * **Link:** [https://arxiv.org/abs/quant-ph/9705052](https://arxiv.org/abs/quant-ph/9705052)
 
@@ -8790,7 +8790,7 @@ The stabilizer formalism is the leading tool used to protect the topological gra
 
 ---
 
-### 70. **Laflamme, R., Miquel, C., Paz, J. P., & Zurek, W. H. (1996).** {#A.70}
+### 78. **Laflamme, R., Miquel, C., Paz, J. P., & Zurek, W. H. (1996).** {#A.78}
 **"Perfect quantum error correcting code"**
 - *Physical Review Letters, 77(1), 198–201.*
     * **Link:** [https://doi.org/10.1103/PhysRevLett.77.198](https://doi.org/10.1103/PhysRevLett.77.198)
@@ -8804,7 +8804,7 @@ Chapter 3 uses the five-qubit perfect code as a worked example of a Pauli error 
 
 ---
 
-### 79. **Luby, M. (1986).** {#A.79}
+### 88. **Luby, M. (1986).** {#A.88}
 **"A simple parallel algorithm for the maximal independent set problem"**
 - *SIAM Journal on Computing, 15(4), 1036–1053.*
     * **Link:** [https://doi.org/10.1137/0215074](https://doi.org/10.1137/0215074)
@@ -8818,7 +8818,7 @@ Chapter 3 uses the related local priority comparison in its independent candidat
 
 ---
 
-### 90. **Ostilli, M. (2012).** {#A.90}
+### 100. **Ostilli, M. (2012).** {#A.100}
 **"Cayley trees and Bethe lattices, a concise analysis for mathematicians and physicists"**
 - *Physica A, 391, 3417–3423.*
     * **Link:** [https://arxiv.org/abs/1109.6725](https://arxiv.org/abs/1109.6725)
@@ -8832,7 +8832,7 @@ Chapter 3 derives the bulk and boundary counts for finite regular fragments used
 
 ---
 
-### 96. **Pastawski, F., Yoshida, B., Harlow, D., & Preskill, J. (2015).** {#A.96}
+### 106. **Pastawski, F., Yoshida, B., Harlow, D., & Preskill, J. (2015).** {#A.106}
 **"Holographic quantum error-correcting codes: Toy models for the bulk/boundary correspondence"**
     * **Link:** [https://arxiv.org/abs/1503.06237](https://arxiv.org/abs/1503.06237)
 
@@ -8845,7 +8845,7 @@ The HaPPY code is the direct template for the holographic screen mechanisms deve
 
 ---
 
-### 112. **Sorkin, R. D. (2005).** {#A.112}
+### 125. **Sorkin, R. D. (2005).** {#A.125}
 **"Causal sets: Discrete gravity"**
 - *In Lectures on Quantum Gravity (pp. 305-327). Springer*
     * **Link:** [https://arxiv.org/abs/gr-qc/0309009](https://arxiv.org/abs/gr-qc/0309009)
@@ -8859,7 +8859,7 @@ Sorkin's causal set model is a core physical pillar for the discrete causal subs
 
 ---
 
-### 113. **Steane, A. M. (1996).** {#A.113}
+### 126. **Steane, A. M. (1996).** {#A.126}
 **"Error correcting codes in quantum theory"**
 - *Physical Review Letters, 77(5), 793–797.*
     * **Link:** [https://doi.org/10.1103/PhysRevLett.77.793](https://doi.org/10.1103/PhysRevLett.77.793)
@@ -8873,7 +8873,7 @@ Chapter 3 uses the seven-qubit Steane code as a worked example of a Pauli error 
 
 ---
 
-### 129. **Woess, W. (2000).** {#A.129}
+### 146. **Woess, W. (2000).** {#A.146}
 **"Random Walks on Infinite Graphs and Groups"**
     * **Link:** [http://math.bme.hu/~gabor/oktatas/SztoM/Woess.RWonInfinGrGp.pdf](http://math.bme.hu/~gabor/oktatas/SztoM/Woess.RWonInfinGrGp.pdf)
 
@@ -8886,7 +8886,7 @@ This reference is necessary for the discrete diffusion analyses conducted in Cha
 
 ---
 
-### 130. **Wolfram, S. (2002).** {#A.130}
+### 147. **Wolfram, S. (2002).** {#A.147}
 **"A New Kind of Science"**
     * **Link:** [https://www.wolframscience.com/nks/](https://www.wolframscience.com/nks/)
 

@@ -1,0 +1,7 @@
+QBDMathlib.Ch17.L17_4_6_ExponentialConservation
+QBDMathlib.Ch17.commutes_evolution.{u_1} {D : Type u_1} [Fintype D] [DecidableEq D] {H B : Operator D} (h : Commute H B)
+  (t : ℝ) : Commute (evolution H t) B
+'QBDMathlib.Ch17.commutes_evolution' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.exponential_conservation.{u_1} {D : Type u_1} [Fintype D] [DecidableEq D] {H K : Operator D}
+  (h : Matrix.IsHermitian H) (c : Commute H K) (t : ℝ) : evolved H K t = K
+'QBDMathlib.Ch17.exponential_conservation' depends on axioms: [propext, Classical.choice, Quot.sound]

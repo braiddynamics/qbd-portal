@@ -1,0 +1,17 @@
+directions : QBDMathlib.Ch17.Marked.Label → ℕ × ℕ × ℕ
+'QBDMathlib.Ch17.Relay.directions' depends on axioms: [propext]
+spare : ∀ (g : QBDMathlib.Ch17.Marked.Label),
+  (directions g).1 + (directions g).2.1 = QBDMathlib.Ch17.Marked.enabled g ∧
+    (directions g).2.2 = 2 ∧
+      (if QBDMathlib.Ch17.Marked.closed g = true then QBDMathlib.Ch17.Marked.enabled g else 2) =
+        min (QBDMathlib.Ch17.Marked.enabled g) 2 + 1
+'QBDMathlib.Ch17.Relay.spare' depends on axioms: [propext]
+forward_obstruction : ∀ (g : QBDMathlib.Ch17.Marked.Label),
+  QBDMathlib.Ch17.Marked.closed g = true → (directions g).2.1 ≠ 0
+'QBDMathlib.Ch17.Relay.forward_obstruction' depends on axioms: [propext]
+match_minimum : ∀ (r : QBDMathlib.Ch17.Marked.Region) (g : QBDMathlib.Ch17.Marked.Label),
+  QBDMathlib.Ch17.Marked.cost
+      (QBDMathlib.Ch17.Marked.candidate (QBDMathlib.Ch17.Marked.enabled g) r (onY r == holds r g)) <
+    QBDMathlib.Ch17.Marked.cost
+      (QBDMathlib.Ch17.Marked.candidate (QBDMathlib.Ch17.Marked.enabled g) r !onY r == holds r g)
+'QBDMathlib.Ch17.Relay.match_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]

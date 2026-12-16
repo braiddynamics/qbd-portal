@@ -1,0 +1,15 @@
+forget : Op Payload → Op Anchors
+'QBDMathlib.Ch17.Relay.forget' depends on axioms: [propext, Classical.choice, Quot.sound]
+no_copy : ∀ (b c : Bool) (X Z : Op Payload),
+  forget X = forget Z → if c = true then wData b c X = wData b c Z else yData b c X = yData b c Z
+'QBDMathlib.Ch17.Relay.no_copy' depends on axioms: [propext, Classical.choice, Quot.sound]
+@piece : {A B : Type} →
+  [inst : Fintype A] → [inst_1 : Fintype B] → (C : Code Tag A B) → Op (Logical C) → Tag → Matrix A A ℂ
+'QBDMathlib.Ch17.Relay.piece' depends on axioms: [propext, Classical.choice, Quot.sound]
+opposite : ∀ (b : Bool) (X Z : State) (s : Tag),
+  forget (block X s) = forget (block Z s) →
+    if QBDMathlib.Ch17.Marked.closed s.1 = true then
+      piece (exchange (QBDMathlib.Ch17.Relay.code b)) (flipOp (QBDMathlib.Ch17.Relay.code b) (pack b X)) s =
+        piece (exchange (QBDMathlib.Ch17.Relay.code b)) (flipOp (QBDMathlib.Ch17.Relay.code b) (pack b Z)) s
+    else piece (QBDMathlib.Ch17.Relay.code b) (pack b X) s = piece (QBDMathlib.Ch17.Relay.code b) (pack b Z) s
+'QBDMathlib.Ch17.Relay.opposite' depends on axioms: [propext, Classical.choice, Quot.sound]

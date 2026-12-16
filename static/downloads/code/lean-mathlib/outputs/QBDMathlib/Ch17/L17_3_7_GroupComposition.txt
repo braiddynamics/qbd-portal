@@ -1,0 +1,13 @@
+QBDMathlib.Ch17.L17_3_7_GroupComposition
+QBDMathlib.Ch17.group_composition.{u_1, u_2} {G : Type u_1} {B : Type u_2} [Fintype G] [Fintype B] [DecidableEq B]
+  {g : G → B} {F H : Operator G → Operator G} {M N : Matrix B B ℂ}
+  (hf : ∀ (ρ : Operator G), groupMass g (F ρ) = Matrix.vecMul (groupMass g ρ) M)
+  (hh : ∀ (ρ : Operator G), groupMass g (H ρ) = Matrix.vecMul (groupMass g ρ) N) (ρ : Operator G) :
+  groupMass g (H (F ρ)) = Matrix.vecMul (groupMass g ρ) (M * N)
+'QBDMathlib.Ch17.group_composition' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.group_iteration.{u_1, u_2} {G : Type u_1} {B : Type u_2} [Fintype G] [Fintype B] [DecidableEq G]
+  [DecidableEq B] {P : Table G G} {g : G → B} {M : Matrix B B ℂ}
+  (h : ∀ (Φ : TestedStep P) (ρ : Operator G), groupMass g ((↑Φ).map ρ) = Matrix.vecMul (groupMass g ρ) M)
+  (xs : List (TestedStep P)) (ρ : Operator G) :
+  groupMass g (evolve xs ρ) = Matrix.vecMul (groupMass g ρ) (M ^ xs.length)
+'QBDMathlib.Ch17.group_iteration' depends on axioms: [propext, Classical.choice, Quot.sound]

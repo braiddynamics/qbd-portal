@@ -1,0 +1,42 @@
+Centers : ℕ → Type
+'QBDMathlib.Ch16.Sourced.Balls.Centers' depends on axioms: [propext, Classical.choice, Quot.sound]
+Domain : ℕ → Type
+'QBDMathlib.Ch16.Sourced.Balls.Domain' depends on axioms: [propext, Classical.choice, Quot.sound]
+@radialWeight : {n : ℕ} → Half n → ℝ
+'QBDMathlib.Ch16.Sourced.Balls.radialWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+@tested : {d : ℕ} →
+  {X : Type u_1} →
+    [inst : MeasurableSpace X] →
+      QBDMathlib.Ch16.Sourced.Data d X (Centers d) →
+        QBDMathlib.Ch16.Sourced.Frame d → (Domain d → QBDMathlib.Ch16.Sourced.Event X) → Domain d → ℝ
+'QBDMathlib.Ch16.Sourced.Balls.tested' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Slices : {d : ℕ} →
+  {X : Type u_1} → [inst : MeasurableSpace X] → QBDMathlib.Ch16.Sourced.Data d X (Centers d) → Type u_1
+'QBDMathlib.Ch16.Sourced.Balls.Slices' depends on axioms: [propext, Classical.choice, Quot.sound]
+@residual_integrable : ∀ {d : ℕ} {X : Type u_1} [inst : MeasurableSpace X]
+  {P : QBDMathlib.Ch16.Sourced.Data d X (Centers d)} (q : QBDMathlib.Ch16.Sourced.Comparison P)
+  {b : QBDMathlib.Ch16.Sourced.Ball d (Centers d)},
+  QBDMathlib.Ch16.Sourced.Test P b →
+    MeasureTheory.Integrable (QBDMathlib.Ch16.Sourced.density P (QBDMathlib.Ch16.Sourced.E P) b) (P.μ b)
+'QBDMathlib.Ch16.Sourced.Balls.residual_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+@flux_formula : ∀ {d : ℕ} {X : Type u_1} [inst : MeasurableSpace X] {P : QBDMathlib.Ch16.Sourced.Data d X (Centers d)}
+  (s : Slices P) (q : QBDMathlib.Ch16.Sourced.Comparison P) {b : QBDMathlib.Ch16.Sourced.Ball d (Centers d)},
+  QBDMathlib.Ch16.Sourced.Test P b →
+    QBDMathlib.Ch16.Sourced.B P (QBDMathlib.Ch16.Sourced.E P) b =
+      s.scale b * weighted (dxz (d - 1)) (tested P b.1 (s.chart b.1 b.2.1)) b.2.2.1 (↑b.2.2.2 ^ 2)
+'QBDMathlib.Ch16.Sourced.Balls.flux_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+@contractions_of_balls : ∀ {d : ℕ} {X : Type u_1} [inst : MeasurableSpace X]
+  {P : QBDMathlib.Ch16.Sourced.Data d X (Centers d)} (s : Slices P) {u : QBDMathlib.Ch16.Sourced.Frame d} {τ : ℝ},
+  P.admitted u τ →
+    (∀ (c : Space (d - 1)) (t : ℝ), 0 < t → weighted (dxz (d - 1)) (tested P u (s.chart u τ)) c t = 0) →
+      ∀ (e : QBDMathlib.Ch16.Sourced.Event X),
+        P.time u e.1 = τ → QBDMathlib.Ch16.boostQuadratic ((QBDMathlib.Ch16.Sourced.E P).1 e) u = 0
+'QBDMathlib.Ch16.Sourced.Balls.contractions_of_balls' depends on axioms: [propext, Classical.choice, Quot.sound]
+@tested_zero : ∀ {d : ℕ} {X : Type u_1} [inst : MeasurableSpace X] {P : QBDMathlib.Ch16.Sourced.Data d X (Centers d)}
+  (s : Slices P) (q : QBDMathlib.Ch16.Sourced.Comparison P),
+  QBDMathlib.Ch16.Sourced.FirstLaw P →
+    ∀ (u : QBDMathlib.Ch16.Sourced.Frame d) (τ : ℝ),
+      P.admitted u τ →
+        ∀ (e : QBDMathlib.Ch16.Sourced.Event X),
+          P.time u e.1 = τ → QBDMathlib.Ch16.boostQuadratic ((QBDMathlib.Ch16.Sourced.E P).1 e) u = 0
+'QBDMathlib.Ch16.Sourced.Balls.tested_zero' depends on axioms: [propext, Classical.choice, Quot.sound]

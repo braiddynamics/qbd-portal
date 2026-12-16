@@ -1,0 +1,27 @@
+QBDMathlib.Ch17.GroupedPopulationDefs
+QBDMathlib.Ch17.groupMass.{u_1, u_2} {G : Type u_1} {B : Type u_2} [Fintype G] [DecidableEq B] (g : G → B)
+  (ρ : Operator G) (b : B) : ℂ
+'QBDMathlib.Ch17.groupMass' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.groupRow.{u_1, u_2} {G : Type u_1} {B : Type u_2} [Fintype G] [DecidableEq B] (P : Table G G)
+  (g : G → B) (i : G) (b : B) : ℝ
+'QBDMathlib.Ch17.groupRow' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.GroupOverlap.{u_1, u_2} {G : Type u_1} {B : Type u_2} [Fintype G] (P : Table G G) (g : G → B) : Prop
+'QBDMathlib.Ch17.GroupOverlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.EqualGroupRows.{u_1, u_2} {G : Type u_1} {B : Type u_2} [Fintype G] [DecidableEq B] (P : Table G G)
+  (g : G → B) : Prop
+'QBDMathlib.Ch17.EqualGroupRows' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.aggregation.{u_1, u_2} {G : Type u_1} {B : Type u_2} [DecidableEq B] (g : G → B) : Matrix G B ℝ
+'QBDMathlib.Ch17.aggregation' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.groupKernel.{u_2} {B : Type u_2} [Fintype B] (Q : Table B B) : Matrix B B ℂ
+'QBDMathlib.Ch17.groupKernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.TestedStep.{u_1} {G : Type u_1} [Fintype G] [DecidableEq G] (P : Table G G) : Type u_1
+'QBDMathlib.Ch17.TestedStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.evolve.{u_1} {G : Type u_1} [Fintype G] [DecidableEq G] {P : Table G G} (xs : List (TestedStep P))
+  (ρ : Operator G) : Operator G
+'QBDMathlib.Ch17.evolve' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.GroupPrediction.{u_1, u_2} {G : Type u_1} {B : Type u_2} [Fintype G] [Fintype B] [DecidableEq G]
+  [DecidableEq B] (P : Table G G) (g : G → B) : Prop
+'QBDMathlib.Ch17.GroupPrediction' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.GroupAgreement.{u_1, u_2} {G : Type u_1} {B : Type u_2} [Fintype G] [DecidableEq G] [DecidableEq B]
+  (P : Table G G) (g : G → B) : Prop
+'QBDMathlib.Ch17.GroupAgreement' depends on axioms: [propext, Classical.choice, Quot.sound]

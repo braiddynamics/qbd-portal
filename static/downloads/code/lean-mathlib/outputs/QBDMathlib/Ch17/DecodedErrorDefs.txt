@@ -1,0 +1,40 @@
+lake --no-cache env lean ../../research/holographic-dynamics/04-evidence/stage-1/17.8/Audit.lean
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+QBDMathlib.Ch17.Decoded.Op (I : Type) : Type
+'QBDMathlib.Ch17.Decoded.Op' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Decoded.tr {H : Type} [Fintype H] (X : Op H) : ℝ
+'QBDMathlib.Ch17.Decoded.tr' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Decoded.State {H : Type} [Fintype H] (X : Op H) : Prop
+'QBDMathlib.Ch17.Decoded.State' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Decoded.Projection {H : Type} [Fintype H] (P : Op H) : Prop
+'QBDMathlib.Ch17.Decoded.Projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Decoded.cut {H : Type} [Fintype H] (P X : Op H) : Matrix H H ℂ
+'QBDMathlib.Ch17.Decoded.cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Decoded.leak {H : Type} [Fintype H] (P X : Op H) : ℝ
+'QBDMathlib.Ch17.Decoded.leak' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Decoded.gentle (e : ℝ) : ℝ
+'QBDMathlib.Ch17.Decoded.gentle' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Decoded.tn {H : Type} [Fintype H] [DecidableEq H] (X : Op H) : ℝ
+'QBDMathlib.Ch17.Decoded.tn' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Decoded.PTP {H K : Type} [Fintype H] [Fintype K] (D : Op H →ₗ[ℂ] Op K) : Prop
+'QBDMathlib.Ch17.Decoded.PTP' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Decoded.delta {H K : Type} [Fintype H] [Fintype K] [DecidableEq K] (D : Op H →ₗ[ℂ] Op K)
+  (P X Y : Op H) : ℝ
+'QBDMathlib.Ch17.Decoded.delta' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Decoded.cut_pos {H : Type} [Fintype H] {P X : Op H} (p : Projection P) (x : Matrix.PosSemidef X) :
+  (cut P X).PosSemidef
+'QBDMathlib.Ch17.Decoded.cut_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Decoded.cut_trace {H : Type} [Fintype H] {P : Op H} (p : Projection P) (X : Op H) :
+  (cut P X).trace = (P * X).trace
+'QBDMathlib.Ch17.Decoded.cut_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Decoded.complement {H : Type} [Fintype H] [DecidableEq H] {P : Op H} (p : Projection P) :
+  Projection (1 - P)
+'QBDMathlib.Ch17.Decoded.complement' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Decoded.escaped_trace {H : Type} [Fintype H] [DecidableEq H] {P X : Op H} (p : Projection P)
+  (x : State X) : tr (cut (1 - P) X) = leak P X
+'QBDMathlib.Ch17.Decoded.escaped_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Decoded.tr_pos {H : Type} [Fintype H] {X : Op H} (x : Matrix.PosSemidef X) : 0 ≤ tr X
+'QBDMathlib.Ch17.Decoded.tr_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Decoded.leakage {H : Type} [Fintype H] [DecidableEq H] {P X : Op H} (p : Projection P) (x : State X) :
+  leak P X ∈ Set.Icc 0 1
+'QBDMathlib.Ch17.Decoded.leakage' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,11 @@
+@sourced_forward : ∀ {d : ℕ} {X : Type u_1} {C : Type u_2} [inst : MeasurableSpace X] {P : Data d X C}
+  (q : Comparison P) (r : Transform P) (f : Coverage P) {D : Divergence d X},
+  Conservation P D → MixedData P D → NormalData P D → FirstLaw P → Vanishes P
+'QBDMathlib.Ch16.Sourced.sourced_forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+@sourced_reverse : ∀ {d : ℕ} {X : Type u_1} {C : Type u_2} [inst : MeasurableSpace X] {P : Data d X C}
+  (q : Comparison P), Vanishes P → FirstLaw P
+'QBDMathlib.Ch16.Sourced.sourced_reverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+@sourced_first_law_equivalence : ∀ {d : ℕ} {X : Type u_1} {C : Type u_2} [inst : MeasurableSpace X] {P : Data d X C}
+  (q : Comparison P) (r : Transform P) (f : Coverage P) {D : Divergence d X},
+  Conservation P D → MixedData P D → NormalData P D → (FirstLaw P ↔ Vanishes P)
+'QBDMathlib.Ch16.Sourced.sourced_first_law_equivalence' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,39 @@
+QBDMathlib.Ch17.L17_5_8_SpectralExchange
+QBDMathlib.Ch17.Offset.erase (q : World) : Quad
+'QBDMathlib.Ch17.Offset.erase' does not depend on any axioms
+QBDMathlib.Ch17.Offset.hasFlag (q : World) (f : Bool) : Prop
+'QBDMathlib.Ch17.Offset.hasFlag' does not depend on any axioms
+QBDMathlib.Ch17.Offset.branch (p : Weight) (f : Bool) : Matrix World Bit ℂ
+'QBDMathlib.Ch17.Offset.branch' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Offset.frameValue (d b s f : Bool) (k : Slots (b ^^ f) s) (a : Side) :
+  frame d b s a ⟨f, k⟩ = if flags a = (f, f) then mode d (b ^^ f) s (drop a) k else 0
+'QBDMathlib.Ch17.Offset.frameValue' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Offset.ampSplit (p : Weight) (b s f : Bool) (k : Slots (b ^^ f) s) :
+  ↑√(QBDMathlib.Ch17.Offset.spectrum p.val b s ⟨f, k⟩) = ↑√(prob p.val f) * flat (b ^^ f) s
+'QBDMathlib.Ch17.Offset.ampSplit' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Offset.shifted (b : Bool) (q : World) : erase ((order b) q) = (order b) (erase q)
+'QBDMathlib.Ch17.Offset.shifted' depends on axioms: [Quot.sound]
+QBDMathlib.Ch17.Offset.hasShift (b f : Bool) (q : World) : hasFlag ((order b) q) f ↔ hasFlag q f
+'QBDMathlib.Ch17.Offset.hasShift' depends on axioms: [propext, Quot.sound]
+QBDMathlib.Ch17.Offset.branchExpansion (p : Weight) (b s f : Bool) (q : World) :
+  (branch p f * basis b) ((order b) q) s =
+    ∑ k, ↑√(QBDMathlib.Ch17.Offset.spectrum p.val b s ⟨f, k⟩) * frame false b s q.1 ⟨f, k⟩ * frame true b s q.2 ⟨f, k⟩
+'QBDMathlib.Ch17.Offset.branchExpansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Offset.fromBranches (p : Weight) (b : Bool) :
+  coordinates p b = ((branch p true + branch p false) * basis b).submatrix ⇑(order b) ⇑(Equiv.refl Bit)
+'QBDMathlib.Ch17.Offset.fromBranches' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Offset.coherent (p : Weight) : physical p = branch p true + branch p false
+'QBDMathlib.Ch17.Offset.coherent' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Offset.spectralExchange (p : Weight) (b : Bool) :
+  coordinates p b = (physical p * basis b).submatrix ⇑(order b) ⇑(Equiv.refl Bit)
+'QBDMathlib.Ch17.Offset.spectralExchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Offset.sector (p : Weight) (d b s : Bool) (a z : Side) : ℂ
+'QBDMathlib.Ch17.Offset.sector' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Offset.flaggedSpectrum (p : Weight) (d b s : Bool) :
+  (Matrix.of fun a c => ∑ z, star (sector p d b s c z) * sector p d b s a z).charpoly =
+    Polynomial.X ^ (Fintype.card Side - Fintype.card (Index b s)) *
+      ∏ i, (Polynomial.X - Polynomial.C ↑(QBDMathlib.Ch17.Offset.spectrum p.val b s i))
+'QBDMathlib.Ch17.Offset.flaggedSpectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Offset.spectrumPositive (p : Weight) (lo : 0 < p.val) (hi : p.val < 1) (b s : Bool) (i : Index b s) :
+  0 < QBDMathlib.Ch17.Offset.spectrum p.val b s i
+'QBDMathlib.Ch17.Offset.spectrumPositive' depends on axioms: [propext, Classical.choice, Quot.sound]

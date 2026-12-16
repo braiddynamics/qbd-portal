@@ -1,0 +1,47 @@
+QBDMathlib.Ch17.OffsetWitnessDefs
+QBDMathlib.Ch17.Offset.Bit : Type
+'QBDMathlib.Ch17.Offset.Bit' does not depend on any axioms
+QBDMathlib.Ch17.Offset.Leg : Type
+'QBDMathlib.Ch17.Offset.Leg' does not depend on any axioms
+QBDMathlib.Ch17.Offset.Raw : Type
+'QBDMathlib.Ch17.Offset.Raw' does not depend on any axioms
+QBDMathlib.Ch17.Offset.Half : Type
+'QBDMathlib.Ch17.Offset.Half' does not depend on any axioms
+QBDMathlib.Ch17.Offset.Quad : Type
+'QBDMathlib.Ch17.Offset.Quad' does not depend on any axioms
+QBDMathlib.Ch17.Offset.Site : Type
+'QBDMathlib.Ch17.Offset.Site' does not depend on any axioms
+QBDMathlib.Ch17.Offset.Side : Type
+'QBDMathlib.Ch17.Offset.Side' does not depend on any axioms
+QBDMathlib.Ch17.Offset.World : Type
+'QBDMathlib.Ch17.Offset.World' does not depend on any axioms
+QBDMathlib.Ch17.Offset.turn {α : Type} (x : (α × α) × α × α) : (α × α) × α × α
+'QBDMathlib.Ch17.Offset.turn' does not depend on any axioms
+QBDMathlib.Ch17.Offset.order {α : Type} (b : Bool) : (α × α) × α × α ≃ (α × α) × α × α
+'QBDMathlib.Ch17.Offset.order' does not depend on any axioms
+QBDMathlib.Ch17.Offset.r : ℂ
+'QBDMathlib.Ch17.Offset.r' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Offset.sign (s : Bit) : ℂ
+'QBDMathlib.Ch17.Offset.sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Offset.basis (b : Bool) : QBDMathlib.Ch16.Cut.Op Bit
+'QBDMathlib.Ch17.Offset.basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Offset.raw : Matrix Quad Bit ℂ
+'QBDMathlib.Ch17.Offset.raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Offset.Slots : Bool → Bit → Type
+'QBDMathlib.Ch17.Offset.Slots' does not depend on any axioms
+QBDMathlib.Ch17.Offset.pt (t : Bit) (l : Leg) : Half
+'QBDMathlib.Ch17.Offset.pt' does not depend on any axioms
+QBDMathlib.Ch17.Offset.flipLeg (d : Bool) (l : Leg) : Bit × Bit
+'QBDMathlib.Ch17.Offset.flipLeg' does not depend on any axioms
+QBDMathlib.Ch17.Offset.mode (d b s : Bool) : Matrix Half (Slots b s) ℂ
+'QBDMathlib.Ch17.Offset.mode' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Offset.rr : r * r = 1 / 2
+'QBDMathlib.Ch17.Offset.rr' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Offset.star_r : star r = r
+'QBDMathlib.Ch17.Offset.star_r' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Offset.unitBasis (b : Bool) : Matrix.conjTranspose (basis b) * basis b = 1
+'QBDMathlib.Ch17.Offset.unitBasis' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Offset.basisStar (b : Bool) : Matrix.conjTranspose (basis b) = basis b
+'QBDMathlib.Ch17.Offset.basisStar' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Offset.basisMul (b f : Bool) : basis f * basis b = basis (b ^^ f)
+'QBDMathlib.Ch17.Offset.basisMul' depends on axioms: [propext, Classical.choice, Quot.sound]

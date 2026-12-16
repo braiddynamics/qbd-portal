@@ -1,0 +1,29 @@
+QBDMathlib.Ch17.L17_5_9_ReferenceRecovery
+QBDMathlib.Ch17.Offset.pointA (p : Weight) (b : Bool) : QBDMathlib.Ch16.Cut.Data (model p b)
+'QBDMathlib.Ch17.Offset.pointA' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Offset.pointB (p : Weight) (b : Bool) :
+  QBDMathlib.Ch16.Cut.Data (QBDMathlib.Ch16.Cut.exchange (model p b))
+'QBDMathlib.Ch17.Offset.pointB' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Offset.referenceRecovery.{u_1} (p : Weight) (b : Bool) {F : Type u_1} [Fintype F] [DecidableEq F]
+  (ρ : QBDMathlib.Ch16.Cut.Op (F × QBDMathlib.Ch16.Cut.Logical (model p b))) (s : Bool) (f g : F) :
+  let c := model p b;
+  have a := 0;
+  have j := 0;
+  have u := ρ (f, (label p b) s) (g, (label p b) s);
+  (QBDMathlib.Ch16.Cut.liftRef (QBDMathlib.Ch16.Cut.decode c (pointA p b) s) (QBDMathlib.Ch16.Cut.sideA c ρ) (f, a)
+        (g, a),
+      QBDMathlib.Ch16.Cut.liftRef (QBDMathlib.Ch16.Cut.decode (QBDMathlib.Ch16.Cut.exchange c) (pointB p b) s)
+        (QBDMathlib.Ch16.Cut.sideB c ρ) (f, j) (g, j)) =
+    (u, u)
+'QBDMathlib.Ch17.Offset.referenceRecovery' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Offset.both (p : Weight) (b d : Bool) : QBDMathlib.Ch16.Cut.Code Bit Side Side
+'QBDMathlib.Ch17.Offset.both' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Offset.fallbackPoint (p : Weight) (b d : Bool) : QBDMathlib.Ch16.Cut.Data (both p b d)
+'QBDMathlib.Ch17.Offset.fallbackPoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Offset.channelTP (p : Weight) (b d : Bool) (X : QBDMathlib.Ch16.Cut.Op Side) :
+  ∑ s, Matrix.trace ((QBDMathlib.Ch16.Cut.decode (both p b d) (fallbackPoint p b d) s) X) = Matrix.trace X
+'QBDMathlib.Ch17.Offset.channelTP' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Offset.channelCP.{u_1} (p : Weight) (b d : Bool) {F : Type u_1} [Fintype F]
+  (X : QBDMathlib.Ch16.Cut.Op (F × Side)) (h : Matrix.PosSemidef X) (s : Bool) :
+  Matrix.PosSemidef (QBDMathlib.Ch16.Cut.liftRef (QBDMathlib.Ch16.Cut.decode (both p b d) (fallbackPoint p b d) s) X)
+'QBDMathlib.Ch17.Offset.channelCP' depends on axioms: [propext, Classical.choice, Quot.sound]

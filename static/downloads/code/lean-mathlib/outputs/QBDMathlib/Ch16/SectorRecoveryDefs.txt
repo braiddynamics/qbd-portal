@@ -1,0 +1,137 @@
+lake --no-cache env lean ../../research/holographic-dynamics/04-evidence/stage-1/16.8/Audit.lean (Lean 4.36.0, exit 0)
+@QBDMathlib.Ch16.Cut.Data : {S : Type u_1} →
+  {A : Type u_2} →
+    {B : Type u_3} → [inst : Fintype A] → [inst_1 : Fintype B] → QBDMathlib.Ch16.Cut.Code S A B → Type u_1
+'QBDMathlib.Ch16.Cut.Data' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QBDMathlib.Ch16.Cut.compress : {S : Type u_1} →
+  {A : Type u_2} →
+    {B : Type u_3} →
+      [inst : Fintype A] →
+        [inst_1 : Fintype B] →
+          (c : QBDMathlib.Ch16.Cut.Code S A B) →
+            QBDMathlib.Ch16.Cut.Op A → (s : S) → Matrix (Fin (c.l s) × Fin (c.d s)) (Fin (c.l s) × Fin (c.d s)) ℂ
+'QBDMathlib.Ch16.Cut.compress' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QBDMathlib.Ch16.Cut.strip : {S : Type u_1} →
+  {A : Type u_2} →
+    {B : Type u_3} →
+      [inst : Fintype A] →
+        [inst_1 : Fintype B] →
+          (c : QBDMathlib.Ch16.Cut.Code S A B) →
+            QBDMathlib.Ch16.Cut.Op A → (s : S) → Matrix (Fin (c.l s)) (Fin (c.l s)) ℂ
+'QBDMathlib.Ch16.Cut.strip' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QBDMathlib.Ch16.Cut.success : {S : Type u_1} →
+  {A : Type u_2} →
+    {B : Type u_3} →
+      [inst : Fintype A] →
+        [inst_1 : Fintype B] →
+          (c : QBDMathlib.Ch16.Cut.Code S A B) →
+            (s : S) → QBDMathlib.Ch16.Cut.D c s → Matrix (QBDMathlib.Ch16.Cut.L c s) A ℂ
+'QBDMathlib.Ch16.Cut.success' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QBDMathlib.Ch16.Cut.imageP : {S : Type u_1} →
+  {A : Type u_2} →
+    {B : Type u_3} →
+      [Fintype S] → [inst : Fintype A] → [inst_1 : Fintype B] → QBDMathlib.Ch16.Cut.Code S A B → Matrix A A ℂ
+'QBDMathlib.Ch16.Cut.imageP' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QBDMathlib.Ch16.Cut.reject : {S : Type u_1} →
+  {A : Type u_2} →
+    {B : Type u_3} →
+      [Fintype S] →
+        [inst : Fintype A] →
+          [inst_1 : Fintype B] → QBDMathlib.Ch16.Cut.Code S A B → [DecidableEq A] → QBDMathlib.Ch16.Cut.Op A
+'QBDMathlib.Ch16.Cut.reject' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QBDMathlib.Ch16.Cut.flagVec : {S : Type u_1} →
+  {A : Type u_2} →
+    {B : Type u_3} →
+      [inst : Fintype A] →
+        [inst_1 : Fintype B] →
+          (c : QBDMathlib.Ch16.Cut.Code S A B) →
+            [DecidableEq S] → QBDMathlib.Ch16.Cut.Data c → (s : S) → QBDMathlib.Ch16.Cut.L c s → ℂ
+'QBDMathlib.Ch16.Cut.flagVec' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QBDMathlib.Ch16.Cut.fallback : {S : Type u_1} →
+  {A : Type u_2} →
+    {B : Type u_3} →
+      [inst : Fintype A] →
+        [inst_1 : Fintype B] →
+          (c : QBDMathlib.Ch16.Cut.Code S A B) →
+            [DecidableEq S] → QBDMathlib.Ch16.Cut.Data c → (s : S) → QBDMathlib.Ch16.Cut.Op (QBDMathlib.Ch16.Cut.L c s)
+'QBDMathlib.Ch16.Cut.fallback' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QBDMathlib.Ch16.Cut.failure : {S : Type u_1} →
+  {A : Type u_2} →
+    {B : Type u_3} →
+      [Fintype S] →
+        [inst : Fintype A] →
+          [inst_1 : Fintype B] →
+            (c : QBDMathlib.Ch16.Cut.Code S A B) →
+              [DecidableEq A] →
+                [DecidableEq S] → QBDMathlib.Ch16.Cut.Data c → (s : S) → A → Matrix (QBDMathlib.Ch16.Cut.L c s) A ℂ
+'QBDMathlib.Ch16.Cut.failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QBDMathlib.Ch16.Cut.decode : {S : Type u_1} →
+  {A : Type u_2} →
+    {B : Type u_3} →
+      [Fintype S] →
+        [inst : Fintype A] →
+          [inst_1 : Fintype B] →
+            (c : QBDMathlib.Ch16.Cut.Code S A B) →
+              [DecidableEq A] →
+                [DecidableEq S] →
+                  QBDMathlib.Ch16.Cut.Data c →
+                    (s : S) → QBDMathlib.Ch16.Cut.Op A →ₗ[ℂ] QBDMathlib.Ch16.Cut.Op (QBDMathlib.Ch16.Cut.L c s)
+'QBDMathlib.Ch16.Cut.decode' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QBDMathlib.Ch16.Cut.liftRef : {F : Type u_1} →
+  {I : Type u_2} →
+    {J : Type u_3} →
+      (QBDMathlib.Ch16.Cut.Op I →ₗ[ℂ] QBDMathlib.Ch16.Cut.Op J) →
+        QBDMathlib.Ch16.Cut.Op (F × I) → QBDMathlib.Ch16.Cut.Op (F × J)
+'QBDMathlib.Ch16.Cut.liftRef' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QBDMathlib.Ch16.Cut.exchange : {S : Type u_1} →
+  {A : Type u_2} →
+    {B : Type u_3} →
+      [inst : Fintype A] → [inst_1 : Fintype B] → QBDMathlib.Ch16.Cut.Code S A B → QBDMathlib.Ch16.Cut.Code S B A
+'QBDMathlib.Ch16.Cut.exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QBDMathlib.Ch16.Cut.flipLogical : {S : Type u_1} →
+  {A : Type u_2} →
+    {B : Type u_3} →
+      [inst : Fintype A] →
+        [inst_1 : Fintype B] →
+          (c : QBDMathlib.Ch16.Cut.Code S A B) →
+            QBDMathlib.Ch16.Cut.Logical (QBDMathlib.Ch16.Cut.exchange c) ≃ QBDMathlib.Ch16.Cut.Logical c
+'QBDMathlib.Ch16.Cut.flipLogical' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QBDMathlib.Ch16.Cut.observable : {S : Type u_1} →
+  {A : Type u_2} →
+    {B : Type u_3} →
+      [inst : Fintype A] →
+        [inst_1 : Fintype B] →
+          (c : QBDMathlib.Ch16.Cut.Code S A B) →
+            [DecidableEq S] →
+              ((s : S) → QBDMathlib.Ch16.Cut.Op (QBDMathlib.Ch16.Cut.L c s)) →
+                QBDMathlib.Ch16.Cut.Op (QBDMathlib.Ch16.Cut.Logical c)
+'QBDMathlib.Ch16.Cut.observable' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QBDMathlib.Ch16.Cut.leftAlg : {S : Type u_1} →
+  {A : Type u_2} →
+    {B : Type u_3} →
+      [inst : Fintype A] →
+        [inst_1 : Fintype B] →
+          (c : QBDMathlib.Ch16.Cut.Code S A B) →
+            [DecidableEq S] → Set (QBDMathlib.Ch16.Cut.Op (QBDMathlib.Ch16.Cut.Logical c))
+'QBDMathlib.Ch16.Cut.leftAlg' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QBDMathlib.Ch16.Cut.flipOp : {S : Type u_1} →
+  {A : Type u_2} →
+    {B : Type u_3} →
+      [inst : Fintype A] →
+        [inst_1 : Fintype B] →
+          (c : QBDMathlib.Ch16.Cut.Code S A B) →
+            QBDMathlib.Ch16.Cut.Op (QBDMathlib.Ch16.Cut.Logical c) →
+              Matrix (QBDMathlib.Ch16.Cut.Logical (QBDMathlib.Ch16.Cut.exchange c))
+                (QBDMathlib.Ch16.Cut.Logical (QBDMathlib.Ch16.Cut.exchange c)) ℂ
+'QBDMathlib.Ch16.Cut.flipOp' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QBDMathlib.Ch16.Cut.rightAlg : {S : Type u_1} →
+  {A : Type u_2} →
+    {B : Type u_3} →
+      [inst : Fintype A] →
+        [inst_1 : Fintype B] →
+          (c : QBDMathlib.Ch16.Cut.Code S A B) →
+            [DecidableEq S] → Set (QBDMathlib.Ch16.Cut.Op (QBDMathlib.Ch16.Cut.Logical c))
+'QBDMathlib.Ch16.Cut.rightAlg' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QBDMathlib.Ch16.Cut.commutant : {I : Type u_1} →
+  [Fintype I] → Set (QBDMathlib.Ch16.Cut.Op I) → Set (QBDMathlib.Ch16.Cut.Op I)
+'QBDMathlib.Ch16.Cut.commutant' depends on axioms: [propext, Classical.choice, Quot.sound]

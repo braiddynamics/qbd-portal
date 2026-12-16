@@ -230,7 +230,7 @@ The machine-checked proofs establish that every relation-preserving generator as
 :::info[**Faithfulness criteria via encoded braid orbits**]
 :::
 
-The quotient construction in **Braid Group Isomorphism** <Ref id="8.1.2" label="§8.1.2" /> uses an invertible representation on one sector. That requirement is stronger than the existence of a local graph task on a single input. The certified slide calculation gives a braid-word relation in its stated scope, while admission of the corresponding graph operations on a common invariant sector is separate. [Artin's braid group construction](https://webhomes.maths.ed.ac.uk/~v1ranick/papers/artinbraids.pdf)
+The quotient construction in **Braid Group Isomorphism** <Ref id="8.1.2" label="§8.1.2" /> uses an invertible representation on one sector. That requirement is stronger than the existence of a local graph task on a single input. The certified slide calculation gives a classical braid-word relation <Cite id="A.11" label="(Artin, 1947)" /> in its stated scope, while admission of the corresponding graph operations on a common invariant sector is separate.
 
 Faithfulness requires distinguishing braid elements on the sector. The orbit criterion gives one sufficient condition, while closure invariants or a short list of stabilizer syndromes would need a separate completeness theorem to serve the same purpose. Surjectivity here means that all elements of the generated rewrite group are word evaluations. Reachability of all physical graph states and admissibility of inverse histories are separate questions.
 
@@ -2312,7 +2312,7 @@ Q.E.D.
 :::note[**Verification of Exchange-Only Dimensions via Exact Arithmetic**]
 :::
 
-Verification of the relations established in the **Swap-Only Closure** <Ref id="8.2.8.1" label="§8.2.8.1" /> is based on the following protocols: The input contains the exchange directions alone (**Swap-Only Closure** <Ref id="8.2.8" label="§8.2.8" />).
+Verification of the relations established in the **Swap-Only Closure** <Ref id="8.2.8.1" label="§8.2.8.1" /> is based on the following protocols: The input contains the exchange directions alone (**Swap-Only Closure** <Ref id="8.2.8" label="§8.2.8" />). This numerical verification is based on the following protocols:
 
 1.  **Encoding:** The standalone matrix model constructs only the skew-Hermitian adjacent exchanges $iX_k$ for $k = 1, \ldots, n - 1$ over exact Gaussian rationals.
 2.  **Comparison:** Exact rational rank reduction computes the real Lie closure dimensions for $n = 2, 3, 5$ and checks vanishing diagonals together with real skew-symmetry after conjugation by $D = \operatorname{diag}(1, i, \ldots, i^{n-1})$.
@@ -2776,7 +2776,7 @@ Q.E.D.
 :::note[**Verification of Exact Closure for n = 2, 3, 5 via Exact Arithmetic**]
 :::
 
-Verification of the relations established in the **Adjacent Generator Closure** <Ref id="8.2.9" label="§8.2.9" /> is based on the following protocols: The target uses both exchange and diagonal initial directions (**Adjacent Generator Closure** <Ref id="8.2.2" label="§8.2.2" />).
+Verification of the relations established in the **Adjacent Generator Closure** <Ref id="8.2.9" label="§8.2.9" /> is based on the following protocols: The target uses both exchange and diagonal initial directions (**Adjacent Generator Closure** <Ref id="8.2.2" label="§8.2.2" />). This numerical verification is based on the following protocols:
 
 1.  **Encoding:** The standalone matrix calculation forms the adjacent exchange $iX_k$ and diagonal imbalance $iZ_k$ seeds for $n = 2, 3, 5$ over exact Gaussian rationals.
 2.  **Comparison:** Level-by-level exact rational rank checks track both the real closure dimension and the maximum nested commutator depth alongside tracelessness and skew-Hermiticity.
@@ -3454,7 +3454,7 @@ Q.E.D.
 :::note[**Verification of Exact Four-Generator SU(3) Closure via Exact Arithmetic**]
 :::
 
-Verification of the relations established in the **Algebraic Closure** <Ref id="8.3.5.1" label="§8.3.5.1" /> is based on the explicit $3 \times 3$ nested commutators of **Commutator Generation** <Ref id="8.3.4" label="§8.3.4" />:
+Verification of the relations established in the **Algebraic Closure** <Ref id="8.3.5.1" label="§8.3.5.1" /> is based on the explicit $3 \times 3$ nested commutators of **Commutator Generation** <Ref id="8.3.4" label="§8.3.4" /> is based on the following protocols:
 
 1.  **Encoding:** The standalone matrix calculation instantiates the four tripartite seed directions $A_1, A_2, C_1, C_2$ and forms the explicit brackets $F_{12}, F_{23}, F_{13}, S_{13}$ over $\mathbb{C}^{3\times 3}$.
 2.  **Comparison:** Exact rational rank verification contrasts the three-dimensional swap-only closure $\{A_1, A_2, [A_1, A_2]\}$ against the eight-element full basis and checks symbolic reconstruction $R = M$ for an arbitrary element $M \in \mathfrak{su}(3)$.
@@ -3619,7 +3619,7 @@ Q.E.D.
 :::note[**Evaluation of the Fixed-Tension Model via Energy and Phase**]
 :::
 
-The calculation evaluates the assigned segment cost of **Flux Tube Confinement** <Ref id="8.3.6" label="§8.3.6" /> and its explicit fixed-tube derivation in **Flux Tube Confinement** <Ref id="8.3.6.1" label="§8.3.6.1" />.
+The calculation evaluates the assigned segment cost and explicit fixed-tube derivation of **Flux Tube Confinement** <Ref id="8.3.6.1" label="§8.3.6.1" />. This numerical verification is based on the following protocols:
 
 1.  **Parameter Definition:** Take tension $\sigma=0.5$ and magnetic coupling $g=1$ in the calculation's units.
 2.  **Energy Calculation:** At each integer length $L$, compute $V(L)=\sigma L$.
@@ -3688,7 +3688,7 @@ Length | Energy (V=σL)   | Berry Phase (rad)  | Phase mod 2π
 ```
 
 **Conclusion:**
-At $L=10$ the assigned energy is $V=5.00$. The unwrapped phase advances by $\pi/4$ per segment and reaches $2\pi$ at $L=8$, so the wrapped phase there is zero. The output checks these two assigned laws for the fixed tube. A microscopic tension and an ensemble Wilson-loop area law require separate derivations.
+At $L=10$ the assigned energy is $V=5.00$. The unwrapped phase advances by $\pi/4$ per segment and reaches $2\pi$ at $L=8$, so the wrapped phase there is zero. The output checks these two assigned laws for the fixed tube. A microscopic tension and an ensemble Wilson-loop area law require separate derivations. The numerical results validate the derivation in **Flux Tube Confinement** <Ref id="8.3.6" label="§8.3.6" />.
 
 ### 8.3.6.3 Type-Theoretic Validation via Lean 4 and Mathlib {#8.3.6.3}
 
@@ -3759,7 +3759,7 @@ The machine-checked proofs establish linear flux-tube energy scaling, additive t
 :::info[**Interpretation of modeled confinement via segment and loop costs**]
 :::
 
-The calculation in **Flux Tube Confinement** <Ref id="8.3.6" label="§8.3.6" /> compares the energy of a prescribed tube against its reference. A physical static potential also requires the admissible competing configurations to obey the relevant lower bound. In the separate Wilson-loop formulation the rectangular area law supplies that large-time input. Deriving it from the graph rewrite measure would require a dynamical estimate of the loop expectation. [Wilson's lattice confinement construction](https://journals.aps.org/prd/abstract/10.1103/PhysRevD.10.2445)
+The calculation in **Flux Tube Confinement** <Ref id="8.3.6" label="§8.3.6" /> compares the energy of a prescribed tube against its reference. A physical static potential also requires the admissible competing configurations to obey the relevant lower bound. In the separate Wilson-loop formulation the rectangular area law supplies that large-time input <Cite id="A.143" label="(Wilson, 1974)" />. Deriving it from the graph rewrite measure would require a dynamical estimate of the loop expectation.
 
 The **Flux Tube Phase Simulation** <Ref id="8.3.6.2" label="§8.3.6.2" /> evaluates the chosen linear cost and phase increments for a range of lengths. The period at unit coupling is the period of the assigned $U(1)$ phase. Identification with a monopole requires additional curvature or topological charge data for the physical transport. The energy and phase calculations can therefore be checked independently in the prescribed segment model.
 
@@ -3968,7 +3968,7 @@ def mirrorWord (word : Ch06.BraidWord n) : Ch06.BraidWord n :=
 :::info[**Definition of Handedness through Temporal Directionality**]
 :::
 
-The **Chiral Invariant** <Ref id="8.4.1" label="§8.4.1" /> connects the direction of time to the handedness of particles. In a static knot, left and right are arbitrary conventions; one could flip the image and the physics would look the same. However, in a causal graph, the flow of timestamps provides an absolute reference frame that breaks this symmetry. This inherent directionality resonates with <Cite id="A.71" label="(Lamport, 1978)" /> theory of logical clocks, where the ordering of events is primary. In QBD, this ordering doesn't just sequence events; it determines the geometric orientation of interactions, distinguishing "forward" twists from "backward" ones.
+The **Chiral Invariant** <Ref id="8.4.1" label="§8.4.1" /> connects the direction of time to the handedness of particles. In a static knot, left and right are arbitrary conventions; one could flip the image and the physics would look the same. However, in a causal graph, the flow of timestamps provides an absolute reference frame that breaks this symmetry. This inherent directionality resonates with <Cite id="A.79" label="(Lamport, 1978)" /> theory of logical clocks, where the ordering of events is primary. In QBD, this ordering doesn't just sequence events; it determines the geometric orientation of interactions, distinguishing "forward" twists from "backward" ones.
 
 Defining chirality based on the timestamp difference of the crossing strands links geometry to causality. A left-handed crossing is defined as one where the over-crossing strand is causally earlier than the under-crossing one. This is a structural property, not just a label. The **Chiral Invariant** <Ref id="8.4.1" label="§8.4.1" /> allows the physics to distinguish between a process and its mirror image, providing the necessary hook for Parity Violation. The universe is not mirror-symmetric because the arrow of time breaks the symmetry between forward and backward crossing orders. The geometry of the weak force is literally shaped by the flow of time.
 
@@ -5221,7 +5221,7 @@ The machine-checked proofs verify factorization of squared transition amplitudes
 :::info[**Interpretation of the probability ratio via effective matching data**]
 :::
 
-The exact identity in **Coupling-Probability Correspondence** <Ref id="8.5.3" label="§8.5.3" /> uses a specified channel amplitude with its normalization. The rate calculation assumes a different regime with a continuum of final states and a short exposure in units of the effective waiting time. Choosing one tick as a time unit leaves the matrix element and final-state density in the coefficient. [Golden rule derivation](https://www.ocw.mit.edu/courses/8-06-quantum-physics-iii-spring-2018/89ef6d5958ee59bae9a91345c3d8c8e4_MIT8_06S18ch4.pdf)
+The exact identity in **Coupling-Probability Correspondence** <Ref id="8.5.3" label="§8.5.3" /> uses a specified channel amplitude with its normalization. The rate calculation assumes a continuum of final states and a short exposure in units of the effective waiting time, as in the golden-rule regime discussed in Chapter 4 of Zwiebach’s notes <Cite id="A.151" label="(Zwiebach, 2018)" />. Choosing one tick as a time unit leaves the matrix element and final-state density in the coefficient.
 
 A scheduler probability such as the one in **Computational Friction Ratio** <Ref id="8.5.2" label="§8.5.2" /> describes a prescribed stochastic branch. Identifying it with a Born channel requires a model for preparing the input, evolving it coherently, and reading out the channel. When two interactions are compared, equality of the matching factors is the additional condition under which the probability ratio gives the coupling ratio.
 
@@ -5477,7 +5477,7 @@ For the common unified coupling $g_U$, matching $g_1 T_Y=g'Y$ gives $g'=\sqrt{3/
 
 **IV. One-loop benchmark at fixed spectrum**
 
-As a separate comparison, take one-loop Standard Model coefficients $b_1=41/10$, $b_2=-19/6$ in unified hypercharge normalization and omit thresholds. Here $b_1=(3/5)b_Y$ for the [one-loop Standard Model coefficients](https://link.springer.com/article/10.1140/epjc/s10052-019-6878-1). Write $L=\ln(M_U/M_Z)$ and $\alpha_i=g_i^2/(4\pi)$. Integrating $\mathrm d(\alpha_i^{-1})/\mathrm d\ln\mu=-b_i/(2\pi)$ gives
+As a separate comparison, take one-loop Standard Model coefficients $b_1=41/10$, $b_2=-19/6$ in unified hypercharge normalization and omit thresholds. Equation (4) of Schwichtenberg <Cite id="A.120" label="(Schwichtenberg, 2019)" /> gives $b_Y=41/6$ and $b_2=-19/6$, with $b_1=(3/5)b_Y$ in the unified normalization. Write $L=\ln(M_U/M_Z)$ and $\alpha_i=g_i^2/(4\pi)$. Integrating $\mathrm d(\alpha_i^{-1})/\mathrm d\ln\mu=-b_i/(2\pi)$ gives
 
 $$
 \alpha_i^{-1}(M_Z)=\alpha_U^{-1}+\frac{b_iL}{2\pi},\qquad
@@ -6359,9 +6359,9 @@ Q.E.D.
 :::note[**Verification of the Assigned Multiplier via Channel Enumeration**]
 :::
 
-The calculation lists the labels of **Local State Space Multiplier** <Ref id="8.6.6" label="§8.6.6" /> that enter the conditional channel sum in **Emergent Gauge Coupling** <Ref id="8.6.7" label="§8.6.7" />.
+The calculation enumerates the labels of **Local State Space Multiplier** <Ref id="8.6.6.1" label="§8.6.6.1" /> that enter the conditional channel sum in **Emergent Gauge Coupling** <Ref id="8.6.7" label="§8.6.7" />. This numerical verification is based on the following protocols:
 
-1.  **Edge Labels:** List the three directed edge labels of the local 3-cycle in the enumeration.
+1.  **Edge Labels:** Enumerate the three directed edge labels of the local 3-cycle in the enumeration.
 2.  **Channel Assignment:** Attach two flavor labels to each edge and add one row for a registered spin-stabilizer outcome.
 3.  **Summation:** Count the edge and flavor pairs, then include the additional row.
 
@@ -6462,7 +6462,7 @@ PASS: Combinatorial count matches the SU(2) multiplier (M=7).
 ```
 
 **Conclusion:**
-The edge-only enumeration has three labels. The expanded list has six edge and flavor pairs and one extra row, giving seven labels. Using all seven in the coupling requires the distinct additive outcomes or orthogonal equal-weight contributions specified in the proof.
+The edge-only enumeration has three labels. The expanded list has six edge and flavor pairs and one extra row, giving seven labels. Using all seven in the coupling requires the distinct additive outcomes or orthogonal equal-weight contributions specified in the proof. The numerical results validate the derivation in the Proof.
 
 ### 8.6.6.3 Type-Theoretic Validation via Lean 4 and Mathlib {#8.6.6.3}
 
@@ -6592,7 +6592,7 @@ Q.E.D.
 :::note[**Evaluation of the Matched Coupling via Fixed Inputs**]
 :::
 
-The calculation evaluates the matching formula of **Emergent Gauge Coupling** <Ref id="8.6.7" label="§8.6.7" /> with the expanded channel count from **Local State Space Multiplier** <Ref id="8.6.6" label="§8.6.6" />.
+The calculation evaluates the matching formula of **Emergent Gauge Coupling** <Ref id="8.6.7" label="§8.6.7" /> with the expanded channel count from **Local State Space Multiplier** <Ref id="8.6.6" label="§8.6.6" />. This numerical verification is based on the following protocols:
 
 1.  **Constant Initialization:** Fix $\alpha_{\mathrm{topo}}=\ln(2)/4$ and $M=7$.
 2.  **Coupling Calculation:** Evaluate $g=\sqrt{4\pi\alpha_{\mathrm{topo}}M\rho_3^*}$ at the discrete-ensemble mean $\rho_3^*=0.0290$ and at the endpoints $0.0290\pm0.0050$.
@@ -6702,7 +6702,7 @@ PASS: Experimental value falls within the natural vacuum fluctuation range.
 ```
 
 **Conclusion:**
-The central evaluation is $g\simeq0.6649$, about $1.82\%$ above the reference. The endpoint evaluations give $[0.6048,0.7199]$, which contains $0.6530$. This is the range obtained by varying only the prescribed density over the stated interval. The calculation assigns no confidence level to that range.
+The central evaluation is $g\simeq0.6649$, about $1.82\%$ above the reference. The endpoint evaluations give $[0.6048,0.7199]$, which contains $0.6530$. This is the range obtained by varying only the prescribed density over the stated interval. The calculation assigns no confidence level to that range. The numerical results validate the derivation in the Proof.
 
 ### 8.6.7.2 Type-Theoretic Validation via Lean 4 and Mathlib {#8.6.7.2}
 
@@ -7315,7 +7315,7 @@ Q.E.D.
 :::note[**Evaluation of Assigned Mass Ratios via Shared Density Sampling**]
 :::
 
-The calculation tests the density-dependent VEV scaling of **Dimensionful VEV Scaling** <Ref id="8.7.4" label="§8.7.4" /> within **Topological Yukawa Identity** <Ref id="8.7.5.1" label="§8.7.5.1" /> to verify cancellation of $v(\rho_3^*)$ in fermion masses:
+The calculation tests the density-dependent VEV scaling of **Dimensionful VEV Scaling** <Ref id="8.7.4.1" label="§8.7.4.1" /> within **Topological Yukawa Identity** <Ref id="8.7.5.1" label="§8.7.5.1" /> to verify cancellation of $v(\rho_3^*)$ in fermion masses is based on the following protocols:
 
 1.  **Scale Calibration:** Set $\kappa_m = 0.0001703\,\mathrm{GeV}$ per quantum and anchor $v(\rho_0) = v_{\rm calib} = 246.22\,\mathrm{GeV}$ at the discrete-ensemble mean $\rho_0 = 0.0290$.
 2.  **Complexity Assignment:** Assign representative net complexity counts $N_{\rm net} = 1, 4, 10^6$.
@@ -7456,7 +7456,7 @@ The machine-checked proofs verify the Yukawa factorization identity, strict mono
 :::info[**Explanation of Yukawa Couplings via Supply-Demand Ratios**]
 :::
 
-The "Flavor Problem", why fermion masses span 6 orders of magnitude, is solved here by the **topological Yukawa identity** <Ref id="8.7.5" label="§8.7.5" />. The coupling $y_f$ is defined as the ratio of "Demand" (the particle's complexity) to "Supply" (the vacuum's density). This ratio-based coupling mirrors the resource allocation models found in network theory, where the cost of a connection is proportional to the traffic it must support, a concept explored in the context of random graphs by <Cite id="A.20" label="(Bollobás, 2001)" />.
+The "Flavor Problem", why fermion masses span 6 orders of magnitude, is solved here by the **topological Yukawa identity** <Ref id="8.7.5" label="§8.7.5" />. The coupling $y_f$ is defined as the ratio of "Demand" (the particle's complexity) to "Supply" (the vacuum's density). This ratio-based coupling mirrors the resource allocation models found in network theory, where the cost of a connection is proportional to the traffic it must support, a concept explored in the context of random graphs by <Cite id="A.22" label="(Bollobás, 2001)" />.
 
 * **Light particles (such as the electron):** Minimal topological complexity ($N \sim 1$) means demand is easily met by local vacuum cycles, yielding a tiny Yukawa coupling $y_f$.
 * **Heavy particles (such as the top quark):** Massive complexity ($N \sim 10^6$ from quadratic torsion) creates huge demand, forcing a large coupling $y_f \approx 1$.
@@ -7976,7 +7976,21 @@ An effective scalar doublet and local reservoir calibration give the weak-boson 
 \newpage
 # References
 
-### 20. **Bollobás, B. (2001).** {#A.20}
+### 11. **Artin, E. (1947).** {#A.11}
+**"Theory of Braids"**
+- *Annals of Mathematics, 48(1), 101–126*
+    * **Link:** [https://webhomes.maths.ed.ac.uk/~v1ranick/papers/artinbraids.pdf](https://webhomes.maths.ed.ac.uk/~v1ranick/papers/artinbraids.pdf)
+
+
+**Overview:**
+Classifies braids using their action on a free group.
+
+**Relevance to QBD:**
+Chapter 8 uses classical braid relations as background for its proposed graph representation.
+
+---
+
+### 22. **Bollobás, B. (2001).** {#A.22}
 **"Random Graphs (2nd ed.)"**
     * **Link:** [https://doi.org/10.1017/CBO9780511814068](https://doi.org/10.1017/CBO9780511814068)
 
@@ -7989,7 +8003,7 @@ This reference is integral to the random graph audits conducted in Chapter 5. To
 
 ---
 
-### 61. **Jacobson, T. (1995).** {#A.61}
+### 68. **Jacobson, T. (1995).** {#A.68}
 **"Thermodynamics of Spacetime: The Einstein Equation of State"**
     * **Link:** [https://arxiv.org/abs/gr-qc/9504004](https://arxiv.org/abs/gr-qc/9504004)
 
@@ -8002,7 +8016,7 @@ Jacobson's emergent gravity derivation is a key physical pillar for the geometro
 
 ---
 
-### 65. **Jones, V. F. R. (1985).** {#A.65}
+### 72. **Jones, V. F. R. (1985).** {#A.72}
 **"A polynomial invariant for knots via a von Neumann algebra"**
     * **Link:** [https://www.ams.org/bull/1985-12-01/S0273-0979-1985-15304-2/](https://www.ams.org/bull/1985-12-01/S0273-0979-1985-15304-2/)
 
@@ -8015,7 +8029,7 @@ The Jones polynomial is the direct topological invariant used to protect the par
 
 ---
 
-### 67. **Kitaev, A. Y. (2003).** {#A.67}
+### 74. **Kitaev, A. Y. (2003).** {#A.74}
 **"Fault-tolerant quantum computation by anyons"**
     * **Link:** [https://arxiv.org/abs/quant-ph/9707021](https://arxiv.org/abs/quant-ph/9707021)
 
@@ -8028,7 +8042,7 @@ Kitaev's toric code is the foremost conceptual model for the stabilizer-protecte
 
 ---
 
-### 71. **Lamport, L. (1978).** {#A.71}
+### 79. **Lamport, L. (1978).** {#A.79}
 **"Time, clocks, and the ordering of events in a distributed system"**
     * **Link:** [https://doi.org/10.1145/359545.359563](https://doi.org/10.1145/359545.359563)
 
@@ -8041,7 +8055,7 @@ Lamport's logical clock formalism is the starting point for the dual-time archit
 
 ---
 
-### 73. **Landauer, R. (1991).** {#A.73}
+### 81. **Landauer, R. (1991).** {#A.81}
 **"Information is Physical"**
     * **Link:** [https://doi.org/10.1063/1.881299](https://doi.org/10.1063/1.881299)
 
@@ -8054,7 +8068,7 @@ This physical principle is foundational for the dynamical rewrite engine formula
 
 ---
 
-### 81. **Maldacena, J. M. (1998).** {#A.81}
+### 90. **Maldacena, J. M. (1998).** {#A.90}
 **"The Large N Limit of Superconformal Field Theories and Supergravity"**
     * **Link:** [https://arxiv.org/abs/hep-th/9711200](https://arxiv.org/abs/hep-th/9711200)
 
@@ -8067,7 +8081,35 @@ This seminal duality provides the central conceptual paradigm for the holographi
 
 ---
 
-### 127. **Wilson, K. G. (1975).** {#A.127}
+### 120. **Schwichtenberg, J. (2019).** {#A.120}
+**"Gauge coupling unification without supersymmetry"**
+- *European Physical Journal C, 79, 351*
+    * **Link:** [https://doi.org/10.1140/epjc/s10052-019-6878-1](https://doi.org/10.1140/epjc/s10052-019-6878-1)
+
+
+**Overview:**
+Studies gauge-coupling running and threshold effects in nonsupersymmetric unification models.
+
+**Relevance to QBD:**
+Chapter 8 uses the one-loop Standard Model coefficients in Eq. (4) for an external comparison.
+
+---
+
+### 143. **Wilson, K. G. (1974).** {#A.143}
+**"Confinement of quarks"**
+- *Physical Review D, 10(8), 2445–2459.*
+    * **Link:** [https://doi.org/10.1103/PhysRevD.10.2445](https://doi.org/10.1103/PhysRevD.10.2445)
+
+
+**Overview:**
+Wilson formulates gauge theory on a lattice and uses observables formed from gauge transport around closed paths to study confinement.
+
+**Relevance to QBD:**
+Chapter 2 draws an analogy between a closed graph perimeter and the closed path underlying a Wilson loop. The gauge transport is additional structure.
+
+---
+
+### 144. **Wilson, K. G. (1975).** {#A.144}
 **"The renormalization group: Critical phenomena and the Kondo problem"**
     * **Link:** [https://journals.aps.org/rmp/abstract/10.1103/RevModPhys.47.773](https://journals.aps.org/rmp/abstract/10.1103/RevModPhys.47.773)
 
@@ -8077,3 +8119,17 @@ Wilson presents the definitive formulation of the renormalization group, describ
 
 **Relevance to QBD:**
 The renormalization group is the main tool used to calculate the continuum limit of the discrete field equations in Chapter 12. By grouping local graph updates into larger coarse-grained blocks, we show that the discrete Laplacian converges to a continuous operator. Wilson's scaling theory underpins this convergence.
+
+---
+
+### 151. **Zwiebach, B. (2018).** {#A.151}
+**"Quantum Physics III lecture notes"**
+- *MIT OpenCourseWare, 8.06, Chapters 3–4*
+    * **Link:** [https://ocw.mit.edu/courses/8-06-quantum-physics-iii-spring-2018/](https://ocw.mit.edu/courses/8-06-quantum-physics-iii-spring-2018/)
+
+
+**Overview:**
+Chapter 3 develops the WKB approximation and tunneling. Chapter 4 develops time-dependent perturbation theory and Fermi’s golden rule.
+
+**Relevance to QBD:**
+Chapters 8 and 9 use these continuum approximations as comparisons for their graph models.

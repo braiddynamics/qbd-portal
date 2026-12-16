@@ -1,0 +1,20 @@
+QBDMathlib.Ch17.T17_3_2_GroupedPopulationClosure
+QBDMathlib.Ch17.prediction_agreement.{u_1, u_2} {G : Type u_1} {B : Type u_2} [Fintype G] [Fintype B] [DecidableEq G]
+  [DecidableEq B] {P : Table G G} {g : G → B} (h : GroupPrediction P g) : GroupAgreement P g
+'QBDMathlib.Ch17.prediction_agreement' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.prediction_of_factor.{u_1, u_2} {G : Type u_1} {B : Type u_2} [Fintype G] [Fintype B] [DecidableEq G]
+  [DecidableEq B] {P : Table G G} {g : G → B} {Q : Table B B} (hs : GroupOverlap P g)
+  (he : Matrix.of P.p * aggregation g = aggregation g * Matrix.of Q.p) : GroupPrediction P g
+'QBDMathlib.Ch17.prediction_of_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.prediction_of_rows.{u_1, u_2} {G : Type u_1} {B : Type u_2} [Fintype G] [Fintype B] [DecidableEq G]
+  [DecidableEq B] {P : Table G G} {g : G → B} (hg : Function.Surjective g) (hs : GroupOverlap P g)
+  (hr : EqualGroupRows P g) : GroupPrediction P g
+'QBDMathlib.Ch17.prediction_of_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.grouped_population_closure.{u_1, u_2} {G : Type u_1} {B : Type u_2} [Fintype G] [Fintype B]
+  [DecidableEq G] [DecidableEq B] (P : Table G G) {g : G → B} (hg : Function.Surjective g) :
+  GroupPrediction P g ↔ GroupOverlap P g ∧ EqualGroupRows P g
+'QBDMathlib.Ch17.grouped_population_closure' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.grouped_population_matrix.{u_1, u_2} {G : Type u_1} {B : Type u_2} [Fintype G] [Fintype B]
+  [DecidableEq G] [DecidableEq B] (P : Table G G) {g : G → B} (hg : Function.Surjective g) :
+  GroupPrediction P g ↔ GroupOverlap P g ∧ ∃ Q, Matrix.of P.p * aggregation g = aggregation g * Matrix.of Q.p
+'QBDMathlib.Ch17.grouped_population_matrix' depends on axioms: [propext, Classical.choice, Quot.sound]

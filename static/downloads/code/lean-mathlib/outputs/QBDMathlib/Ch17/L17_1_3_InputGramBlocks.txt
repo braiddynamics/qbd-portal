@@ -1,0 +1,8 @@
+@input_gram_blocks : ∀ {G : Type u_1} {Y : Type u_2} {D : Type u_3} {H : Type u_4} [inst : Fintype Y]
+  [inst_1 : Fintype D] [inst_2 : Fintype H] (B : Branches G Y D H) (g' g : G),
+  inputBlock ((assembled B).conjTranspose * assembled B) g' g = ∑ y, (B y g').conjTranspose * B y g
+'QBDMathlib.Ch17.input_gram_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+@assembled_isometry_iff : ∀ {G : Type u_1} {Y : Type u_2} {D : Type u_3} {H : Type u_4} [inst : Fintype Y]
+  [inst_1 : Fintype D] [inst_2 : Fintype H] [inst_3 : DecidableEq G] [inst_4 : DecidableEq D] (B : Branches G Y D H),
+  (assembled B).conjTranspose * assembled B = 1 ↔ GramLaw B
+'QBDMathlib.Ch17.assembled_isometry_iff' depends on axioms: [propext, Classical.choice, Quot.sound]

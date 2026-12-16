@@ -1,0 +1,28 @@
+@kernel : {q : ℝ} → 0 ≤ q → q ≤ 1 → QBDMathlib.Ch17.Table Input Label
+'QBDMathlib.Ch17.Marked.kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+@lift : {q : ℝ} →
+  0 ≤ q →
+    q ≤ 1 →
+      (D : Type u_1) →
+        [DecidableEq D] → QBDMathlib.Ch17.Holder → QBDMathlib.Ch17.Events Input Label Slot Label D (Input × Label)
+'QBDMathlib.Ch17.Marked.lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+@protected_lift : ∀ {q : ℝ} (h₀ : 0 ≤ q) (h₁ : q ≤ 1) (D : Type u_1) [inst : Fintype D] [inst_1 : DecidableEq D]
+  (loc : QBDMathlib.Ch17.Holder), QBDMathlib.Ch17.Compatible (kernel h₀ h₁) (lift h₀ h₁ D loc).branches
+'QBDMathlib.Ch17.Marked.protected_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+sector : (D : Type u_1) → [DecidableEq D] → Bool → QBDMathlib.Ch17.Operator (Input × D)
+'QBDMathlib.Ch17.Marked.sector' depends on axioms: [propext, Classical.choice, Quot.sound]
+@pull : {q : ℝ} →
+  0 ≤ q →
+    q ≤ 1 →
+      (D : Type u_1) →
+        [Fintype D] → [DecidableEq D] → QBDMathlib.Ch17.Holder → (Label → ℂ) → QBDMathlib.Ch17.Operator (Input × D)
+'QBDMathlib.Ch17.Marked.pull' depends on axioms: [propext, Classical.choice, Quot.sound]
+@pull_entry : ∀ {q : ℝ} (h₀ : 0 ≤ q) (h₁ : q ≤ 1) (D : Type u_1) [inst : Fintype D] [inst_1 : DecidableEq D]
+  (loc : QBDMathlib.Ch17.Holder) (f : Label → ℂ) (x z : Input × D),
+  pull h₀ h₁ D loc f x z = if x = z then ∑ y, f y * ↑(weight q x.1 y) else 0
+'QBDMathlib.Ch17.Marked.pull_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+indicator : Label → ℂ
+'QBDMathlib.Ch17.Marked.indicator' depends on axioms: [propext, Classical.choice, Quot.sound]
+@closed_pullback : ∀ {q : ℝ} (h₀ : 0 ≤ q) (h₁ : q ≤ 1) (D : Type u_1) [inst : Fintype D] [inst_1 : DecidableEq D]
+  (loc : QBDMathlib.Ch17.Holder), pull h₀ h₁ D loc indicator = (1 - ↑q) • sector D true + sector D false
+'QBDMathlib.Ch17.Marked.closed_pullback' depends on axioms: [propext, Classical.choice, Quot.sound]

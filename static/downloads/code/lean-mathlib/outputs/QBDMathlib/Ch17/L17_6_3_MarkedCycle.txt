@@ -1,0 +1,9 @@
+@cycleBit : {V : Type u_1} → (V → V → Bool) → (Slot → V) → Bool
+'QBDMathlib.Ch17.Marked.cycleBit' depends on axioms: [propext]
+@transported : ∀ {V : Type u_1} {W : Type u_2} (f : V ≃ W) (E : V → V → Bool) (m : Slot → V),
+  cycleBit (fun x y => E (f.symm x) (f.symm y)) (⇑f ∘ m) = cycleBit E m
+'QBDMathlib.Ch17.Marked.transported' depends on axioms: [propext, Quot.sound]
+active : Label → Slot → Slot → Bool
+'QBDMathlib.Ch17.Marked.active' depends on axioms: [propext]
+snapshot_bit : ∀ (g : Label), cycleBit (active g) id = closed g
+'QBDMathlib.Ch17.Marked.snapshot_bit' depends on axioms: [propext, Classical.choice, Quot.sound]

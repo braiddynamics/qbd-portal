@@ -21,13 +21,13 @@ export const monographSections = [
     part: "4",
     title: "4. The Output",
     subtitle: "Phenomenological Consequences",
-    linkUrl: "/monograph/output/inflation/18.1",
+    linkUrl: "/monograph/output/inflation/19.1",
   },
   {
     part: "5",
     title: "5. Conclusion",
     subtitle: "Applications and Synthesis",
-    linkUrl: "/monograph/conclusion/universality/23.1",
+    linkUrl: "/monograph/conclusion/universality/24.1",
   },
   {
     part: "6",

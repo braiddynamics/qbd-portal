@@ -1,0 +1,4 @@
+QBDMathlib.Ch17.L17_2_4_ZeroDiagonal
+QBDMathlib.Ch17.zero_diagonal_entry.{u_1} {G : Type u_1} [Fintype G] {A : Operator G} (h : Matrix.PosSemidef A)
+  {i j : G} (hz : A i i = 0 ∨ A j j = 0) : A i j = 0
+'QBDMathlib.Ch17.zero_diagonal_entry' depends on axioms: [propext, Classical.choice, Quot.sound]

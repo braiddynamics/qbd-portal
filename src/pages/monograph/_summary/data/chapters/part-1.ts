@@ -89,6 +89,10 @@ export const part1Chapters: ChapterData[] = [
       {
         title: "1.5 Task Space",
         content: "Restricts kinematics to a minimalist constructor-theoretic repertoire of edge addition and deletion, preserving microscopic reversibility."
+      },
+      {
+        title: "1.6 Formal Synthesis",
+        content: "Synthesizes the discrete, computable causal substrate and its dual-time architecture, establishing the ontological foundation for axiomatic constraints."
       }
     ],
     specialists: [
@@ -160,6 +164,10 @@ export const part1Chapters: ChapterData[] = [
       {
         title: "2.7 Global Consistency & Enforcement",
         content: "Develops a global consistency audit mechanism that enforces acyclicity and causal finitism across the entire event network."
+      },
+      {
+        title: "2.8 Formal Synthesis",
+        content: "Synthesizes the three foundational axioms, cycle decomposition, and global consistency enforcement into a unified boundary of physical constructibility."
       }
     ],
     specialists: [
@@ -217,12 +225,16 @@ export const part1Chapters: ChapterData[] = [
         content: "Proves that only maximal parallel updates preserve the global automorphism symmetries of the pre-geometric tree."
       },
       {
-        title: "3.4 Ignition of Geometrogenesis is Inevitable",
-        content: "Models the ignition of geometrogenesis as a non-perturbative tunneling fluctuation that breaks bipartiteness."
+        title: "3.4 Seeded Local Geometrogenesis",
+        content: "Models the ignition of geometrogenesis as a non-perturbative tunneling seed that breaks bipartiteness and nucleates compliant 3-cycle sites."
       },
       {
         title: "3.5 Fault-Tolerance (QECC)",
         content: "Establishes a rigorous isomorphism between the emergent graph and topological stabilizer codes to protect logical data."
+      },
+      {
+        title: "3.6 Formal Synthesis",
+        content: "Synthesizes the finite rooted tree vacuum, maximal parallelism, seeded geometrogenesis, and stabilizer diagnostics into a complete object model."
       }
     ],
     specialists: [
@@ -286,12 +298,12 @@ export const part1Chapters: ChapterData[] = [
         content: "Formulates the comonadic self-observation filter, showing how the graph updates dynamically in response to its own local neighborhood density."
       },
       {
-        title: "4.4 Thermodynamic Foundations",
-        content: "Establishes the thermodynamic limits of comonadic operations, bounding energy dissipation during topological state changes."
+        title: "4.4 Information-Theoretic Foundations & Modulus Invariance",
+        content: "Derives the five constitutive reference coordinates of the vacuum from bit-nat equivalence, modulus invariance, and discrete combinatorial conservation."
       },
       {
-        title: "4.5 Action Layer (Mechanism)",
-        content: "Defines the action functional for graph updates, deriving the classical principle of least action as a macroscopic limit."
+        title: "4.5 Universal Constructor",
+        content: "Defines the Universal Constructor rewrite operator, scanning, validating, and weighting local graph updates under thermodynamic and causal constraints."
       },
       {
         title: "4.6 Single Tick of Logical Time",
@@ -300,6 +312,10 @@ export const part1Chapters: ChapterData[] = [
       {
         title: "4.7 Finite-Kernel Quasi-Stationarity",
         content: "Derives the conditional active law, geometric exit time, and spectral convergence for a specified finite killed kernel."
+      },
+      {
+        title: "4.8 Formal Synthesis",
+        content: "Synthesizes the categorical syntax, comonadic awareness layer, constitutive coordinates, and evolution operator into the complete dynamical runtime."
       }
     ],
     specialists: [
@@ -363,6 +379,10 @@ export const part1Chapters: ChapterData[] = [
       {
         title: "5.5 Geometric Stabilization (Topological Stability)",
         content: "Separates finite increment estimates, ensemble tail hypotheses, and conditional measured compactness from the Lorentzian reconstruction problem."
+      },
+      {
+        title: "5.6 Formal Synthesis",
+        content: "Synthesizes the conditional thermodynamic, kinetic, and metric interfaces for an emergent continuum stage prior to Lorentzian reconstruction."
       }
     ],
     specialists: [

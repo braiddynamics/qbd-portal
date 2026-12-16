@@ -44,6 +44,11 @@
     "title": "Task Space",
     "summary": "Restricts kinematics to a minimalist constructor-theoretic repertoire of edge addition and deletion, preserving microscopic reversibility."
   },
+  "1.6": {
+    "id": "1.6",
+    "title": "Formal Synthesis",
+    "summary": "Synthesizes the discrete, computable causal substrate and its dual-time architecture, establishing the ontological foundation for axiomatic constraints."
+  },
   "2.1": {
     "id": "2.1",
     "title": "Causal Primitive",
@@ -79,6 +84,11 @@
     "title": "Global Consistency & Enforcement",
     "summary": "Develops a global consistency audit mechanism that enforces acyclicity and causal finitism across the entire event network."
   },
+  "2.8": {
+    "id": "2.8",
+    "title": "Formal Synthesis",
+    "summary": "Synthesizes the three foundational axioms, cycle decomposition, and global consistency enforcement into a unified boundary of physical constructibility."
+  },
   "3.1": {
     "id": "3.1",
     "title": "Vacuum is a Finite Rooted Tree",
@@ -96,13 +106,18 @@
   },
   "3.4": {
     "id": "3.4",
-    "title": "Ignition of Geometrogenesis is Inevitable",
-    "summary": "Models the ignition of geometrogenesis as a non-perturbative tunneling fluctuation that breaks bipartiteness."
+    "title": "Seeded Local Geometrogenesis",
+    "summary": "Models the ignition of geometrogenesis as a non-perturbative tunneling seed that breaks bipartiteness and nucleates compliant 3-cycle sites."
   },
   "3.5": {
     "id": "3.5",
     "title": "Fault-Tolerance (QECC)",
     "summary": "Establishes a rigorous isomorphism between the emergent graph and topological stabilizer codes to protect logical data."
+  },
+  "3.6": {
+    "id": "3.6",
+    "title": "Formal Synthesis",
+    "summary": "Synthesizes the finite rooted tree vacuum, maximal parallelism, seeded geometrogenesis, and stabilizer diagnostics into a complete object model."
   },
   "4.1": {
     "id": "4.1",
@@ -121,13 +136,13 @@
   },
   "4.4": {
     "id": "4.4",
-    "title": "Thermodynamic Foundations",
-    "summary": "Establishes the thermodynamic limits of comonadic operations, bounding energy dissipation during topological state changes."
+    "title": "Information-Theoretic Foundations & Modulus Invariance",
+    "summary": "Derives the five constitutive reference coordinates of the vacuum from bit-nat equivalence, modulus invariance, and discrete combinatorial conservation."
   },
   "4.5": {
     "id": "4.5",
-    "title": "Action Layer (Mechanism)",
-    "summary": "Defines the action functional for graph updates, deriving the classical principle of least action as a macroscopic limit."
+    "title": "Universal Constructor",
+    "summary": "Defines the Universal Constructor rewrite operator, scanning, validating, and weighting local graph updates under thermodynamic and causal constraints."
   },
   "4.6": {
     "id": "4.6",
@@ -138,6 +153,11 @@
     "id": "4.7",
     "title": "Finite-Kernel Quasi-Stationarity",
     "summary": "Derives the conditional active law, geometric exit time, and spectral convergence for a specified finite killed kernel."
+  },
+  "4.8": {
+    "id": "4.8",
+    "title": "Formal Synthesis",
+    "summary": "Synthesizes the categorical syntax, comonadic awareness layer, constitutive coordinates, and evolution operator into the complete dynamical runtime."
   },
   "5.1": {
     "id": "5.1",
@@ -164,6 +184,11 @@
     "title": "Geometric Stabilization (Topological Stability)",
     "summary": "Separates finite increment estimates, ensemble tail hypotheses, and conditional measured compactness from the Lorentzian reconstruction problem."
   },
+  "5.6": {
+    "id": "5.6",
+    "title": "Formal Synthesis",
+    "summary": "Synthesizes the conditional thermodynamic, kinetic, and metric interfaces for an emergent continuum stage prior to Lorentzian reconstruction."
+  },
   "6.1": {
     "id": "6.1",
     "title": "Principles of Particle Formation",
@@ -184,6 +209,11 @@
     "title": "Topological Stability",
     "summary": "Proves the topological stability of tripartite braids under vacuum rewrites, guaranteeing particle conservation."
   },
+  "6.5": {
+    "id": "6.5",
+    "title": "Formal Synthesis",
+    "summary": "Synthesizes persistence criteria, tripartite minimality, and complexity-based mass conversion for localized braid excitations."
+  },
   "7.1": {
     "id": "7.1",
     "title": "Spin and Statistics",
@@ -203,6 +233,11 @@
     "id": "7.4",
     "title": "Topological Mass Functional",
     "summary": "Develops the topological mass functional, deriving particle inertial mass from localized graph curvature stress."
+  },
+  "7.5": {
+    "id": "7.5",
+    "title": "Formal Synthesis",
+    "summary": "Synthesizes spinor exchange, exclusion, writhe-quantized electric charge, and mass functional results across the selected particle sectors."
   },
   "8.1": {
     "id": "8.1",
@@ -239,6 +274,11 @@
     "title": "Mass Generation",
     "summary": "Models the mass generation mechanism, deriving particle masses from localized vacuum rewrite backreactions."
   },
+  "8.8": {
+    "id": "8.8",
+    "title": "Formal Synthesis",
+    "summary": "Synthesizes Lie algebraic closure, chiral weak vertices, electroweak mixing, and emergent mass generation across invariant graph sectors."
+  },
   "9.1": {
     "id": "9.1",
     "title": "Necessity of Unification",
@@ -269,15 +309,15 @@
     "title": "Neutrino Mass",
     "summary": "Derives neutrino masses and oscillation profiles from the non-local swapping of Majorana-like ribbon endings."
   },
+  "9.7": {
+    "id": "9.7",
+    "title": "Formal Synthesis",
+    "summary": "Synthesizes anomaly-free A4 unification, three-generation ordering, leptoquark proton stability, and neutrino mass mechanisms."
+  },
   "10.1": {
     "id": "10.1",
     "title": "Topological Qubit Structure",
     "summary": "Constructs the topological qubit structure, mapping quantum information to the non-local braid configurations."
-  },
-  "10.10": {
-    "id": "10.10",
-    "title": "Formal Synthesis",
-    "summary": "The assigned orthogonal logical pair lies in the common sector $W=-3$, $Q=-1$. Its gap, coherent exchange and phase controls, and calibrated basis readout give distinct criteria for a physical encoding. For a specified finite CSS check family, the prescribed signs must be compatible with the check dependencies, and incidence columns determine the single-edge syndromes. A distance claim additionally needs the action of low-weight zero-syndrome errors on the code."
   },
   "10.2": {
     "id": "10.2",
@@ -314,10 +354,20 @@
     "title": "T-Gate",
     "summary": "Implements the T-gate, completing the Clifford set by introducing non-Clifford topological rotations."
   },
+  "10.9": {
+    "id": "10.9",
+    "title": "Universality Implementation",
+    "summary": "Demonstrates universal quantum computation via Clifford+T group closure and Solovay-Kitaev approximation on the topological substrate."
+  },
+  "10.10": {
+    "id": "10.10",
+    "title": "Formal Synthesis",
+    "summary": "The assigned orthogonal logical pair lies in the common sector $W=-3$, $Q=-1$. Its gap, coherent exchange and phase controls, and calibrated basis readout give distinct criteria for a physical encoding. For a specified finite CSS check family, the prescribed signs must be compatible with the check dependencies, and incidence columns determine the single-edge syndromes. A distance claim additionally needs the action of low-weight zero-syndrome errors on the code."
+  },
   "11.1": {
     "id": "11.1",
-    "title": "The Continuum Limit",
-    "summary": "Formulates discrete exterior calculus on graphs, defining discrete differential forms and exterior derivatives that satisfy $d^2 = 0$."
+    "title": "Causal Curvature",
+    "summary": "Defines discrete causal curvature and the GHW metric on relational posets, linking localized 3-cycle topology to intrinsic curvature."
   },
   "11.2": {
     "id": "11.2",
@@ -328,6 +378,11 @@
     "id": "11.3",
     "title": "Monotonicity Theorem",
     "summary": "Proves the Monotonicity Theorem, showing that parallel transport along causal loops preserves topological invariants."
+  },
+  "11.4": {
+    "id": "11.4",
+    "title": "Formal Synthesis",
+    "summary": "Synthesizes the GHW metric, causal Ollivier-Ricci curvature, and monotonicity results into a discrete differential geometry."
   },
   "12.1": {
     "id": "12.1",
@@ -344,6 +399,11 @@
     "title": "Causal Geometry",
     "summary": "Validates that emergent causal geometry satisfies classical general relativity in the thermodynamic limit."
   },
+  "12.4": {
+    "id": "12.4",
+    "title": "Formal Synthesis",
+    "summary": "Synthesizes spectral embedding, tensorial coarse-graining, and Gromov-Hausdorff-Prokhorov convergence to a smooth manifold."
+  },
   "13.1": {
     "id": "13.1",
     "title": "Discrete Stress-Energy",
@@ -358,6 +418,11 @@
     "id": "13.3",
     "title": "Geometric Conservation",
     "summary": "Establishes the geometric conservation law, proving that the discrete Bianchi identity is satisfied strictly by the poset."
+  },
+  "13.4": {
+    "id": "13.4",
+    "title": "Formal Synthesis",
+    "summary": "Synthesizes the discrete stress-energy tensor, variational field equations, and discrete Bianchi conservation."
   },
   "14.1": {
     "id": "14.1",
@@ -376,13 +441,18 @@
   },
   "14.4": {
     "id": "14.4",
-    "title": "Section: Gravity from Entanglement Thermodynamics",
-    "summary": "Derives general relativity from entanglement thermodynamics, bridging poset dynamics with Jacobson's gravity."
+    "title": "Section: Gravity from Entanglement Equilibrium & Induced Elasticity",
+    "summary": "Derives the continuum Einstein Field Equations from entanglement equilibrium and induced spacetime elasticity."
   },
   "14.5": {
     "id": "14.5",
     "title": "The Continuum Limit",
     "summary": "Proves that the macroscopic continuum limit of the causal set reproduces curved Lorentzian spacetime."
+  },
+  "14.6": {
+    "id": "14.6",
+    "title": "Formal Synthesis",
+    "summary": "Synthesizes 3+1 ADM time recovery, geodesic motion, field axiomatics, and entanglement-equilibrium gravity into Lorentzian reality."
   },
   "15.1": {
     "id": "15.1",
@@ -401,8 +471,18 @@
   },
   "15.4": {
     "id": "15.4",
+    "title": "Teleportation and Braid Translation Length",
+    "summary": "Analyzes quantum teleportation across EPR links and bounds operational signaling via braid translation length."
+  },
+  "15.5": {
+    "id": "15.5",
     "title": "Quantum Eraser (Temporal Non-Locality)",
     "summary": "Models the quantum eraser effect, explaining temporal non-locality as a consequence of post-selected poset paths."
+  },
+  "15.6": {
+    "id": "15.6",
+    "title": "Formal Synthesis",
+    "summary": "Synthesizes the bi-metric structure, Bell violations, ER=EPR wormholes, teleportation bounds, and quantum eraser post-selection."
   },
   "16.1": {
     "id": "16.1",
@@ -414,359 +494,344 @@
     "title": "Bekenstein Bound (Thermodynamic Limits)",
     "summary": "Derives the Bekenstein entropy bound, proving that boundary information capacities constrain bulk geometry."
   },
-  "17.1": {
-    "id": "17.1",
-    "title": "Discrete Worldsheet (Braid Isomorphism)",
-    "summary": "Shows that emergent 1D braided strings sweep out 2D worldsheet manifolds in the continuous limit."
-  },
-  "17.2": {
-    "id": "17.2",
-    "title": "T-Duality and Spectrum",
-    "summary": "Derives T-duality and compactification spectra from the discrete topological boundaries of compactified graph dimensions."
-  },
-  "17.3": {
-    "id": "17.3",
-    "title": "Critical Dimension (D=26)",
-    "summary": "Calculates the critical dimension ($D=26$) strictly from the anomaly-free partition functions of discrete worldsheets."
-  },
-  "17.4": {
-    "id": "17.4",
-    "title": "Heterotic Unification (E8 x E8)",
-    "summary": "Models heterotic unification ($E_8 \\times E_8$) as symmetric swap configurations of twenty-six dimensional lattices."
-  },
-  "18.1": {
-    "id": "18.1",
-    "title": "Primordial Ignition",
-    "summary": "Models the ignition of inflation as an autocatalytic branching process of poset nodes driven by comonadic write feedback."
-  },
-  "18.2": {
-    "id": "18.2",
-    "title": "Scaling Relation",
-    "summary": "Derives the inflationary scaling relation, showing that early information growth satisfies holographic bounds."
-  },
-  "18.3": {
-    "id": "18.3",
-    "title": "Autocatalytic Growth",
-    "summary": "Simulates the de Sitter phase, demonstrating that rapid parallel updates yield an emergent de Sitter metric."
-  },
-  "18.4": {
-    "id": "18.4",
-    "title": "Primordial Fluctuations",
-    "summary": "Derives primordial stress fluctuations, matching CMB observations without needing quantum inflaton fields."
-  },
-  "18.5": {
-    "id": "18.5",
-    "title": "Cosmic Equilibrium",
-    "summary": "Analyzes the transition to cosmic equilibrium, showing how the inflationary phase decelerates as update rates stabilize."
-  },
-  "19.1": {
-    "id": "19.1",
-    "title": "Reheating Phase",
-    "summary": "Simulates the reheating phase, showing how pre-geometric kinetic energy is released as topological heat during deceleration."
-  },
-  "19.2": {
-    "id": "19.2",
-    "title": "Baryogenesis",
-    "summary": "Derives baryogenesis directly from the chirality bias of local braid swap transitions during geometerogenesis."
-  },
-  "19.3": {
-    "id": "19.3",
-    "title": "Hadron Mass Splitting",
-    "summary": "Calculates hadron mass splitting from the topological complexity differences of tripartite braid generations."
-  },
-  "19.4": {
-    "id": "19.4",
-    "title": "Primordial Nucleosynthesis",
-    "summary": "Derives primordial nucleosynthesis abundances, matching observational bounds strictly from topological decay ratios."
-  },
-  "19.5": {
-    "id": "19.5",
-    "title": "Formal Synthesis",
-    "summary": "Synthesizes primordial matter abundance and nucleosynthesis into a unified closing ledger and table of symbols."
-  },
-  "20.1": {
-    "id": "20.1",
-    "title": "Primordial Plasma",
-    "summary": "Models the primordial plasma, showing how high-temperature networks behave like a fluid of decoupled event clusters."
-  },
-  "20.2": {
-    "id": "20.2",
-    "title": "Acoustic Oscillations and Angular Power Spectrum",
-    "summary": "Simulates acoustic oscillations, proving that stress-erasure cycles generate density waves matching baryon acoustic oscillations."
-  },
-  "20.3": {
-    "id": "20.3",
-    "title": "Dark Matter Scaffolding and Baryonic Catch-Up",
-    "summary": "Derives linear matter density growth and baryonic infall into cold dark matter potential wells."
-  },
-  "20.4": {
-    "id": "20.4",
-    "title": "Non-Linear Collapse and The Cosmic Web",
-    "summary": "Formulates anisotropic caustic collapse and sequential dimensional reduction of large-scale structures."
-  },
-  "20.5": {
-    "id": "20.5",
-    "title": "Void Dynamics and Vacuum Relaxation",
-    "summary": "Analyzes cosmic void expansion, unpinned 3-cycle creation currents, and vacuum attractor relaxation."
-  },
-  "20.6": {
-    "id": "20.6",
-    "title": "Matter Power Spectrum and Observational Tests",
-    "summary": "Evolves the non-linear matter power spectrum, matching BAO standard ruler and Lyman-alpha forest constraints."
-  },
-  "20.7": {
-    "id": "20.7",
-    "title": "Formal Synthesis",
-    "summary": "Synthesizes cosmological structure formation and cosmic web dynamics into a unified closing ledger and symbol table."
-  },
-  "21.1": {
-    "id": "21.1",
-    "title": "Dark Matter",
-    "summary": "Identifies dark matter as stable, non-braided topological relics ('ash') left behind during geometerogenesis."
-  },
-  "21.2": {
-    "id": "21.2",
-    "title": "Dark Energy",
-    "summary": "Models dark energy as a vacuum relic defect pressure, matching cosmological constant expansion rates."
-  },
-  "21.3": {
-    "id": "21.3",
-    "title": "GZK Anomaly Resolution",
-    "summary": "Resolves the GZK anomaly, showing that discrete lattice constraints naturally modify high-energy dispersion relations."
-  },
-  "21.4": {
-    "id": "21.4",
-    "title": "Cosmic Coincidence",
-    "summary": "Explains the cosmic coincidence problem, deriving dark sector energy densities from network age constraints."
-  },
-  "22.1": {
-    "id": "22.1",
-    "title": "Saturated Core States",
-    "summary": "Proves that steric exponential damping of graph rewrite rates enforces a critical density fixed point, eliminating infinite-density gravitational singularities."
-  },
-  "22.2": {
-    "id": "22.2",
-    "title": "Desynchronization Horizons",
-    "summary": "Derives the Bekenstein-Hawking area-entropy equivalence from boundary-crossing causal links and holographic plaquette cycle projection."
-  },
-  "22.3": {
-    "id": "22.3",
-    "title": "Unitary Evaporation",
-    "summary": "Demonstrates unitary black hole evaporation via discrete path-sum instantons and Ryu-Takayanagi island min-cut transition, recovering a pure state."
-  },
-  "22.4": {
-    "id": "22.4",
-    "title": "Relativistic Degenerate Matter",
-    "summary": "Calculates the relativistic TOV collapse threshold and discrete hydrostatic equilibrium from tripartite ribbon repulsion."
-  },
-  "22.5": {
-    "id": "22.5",
-    "title": "Macroscopic Braid Condensates",
-    "summary": "Formulates fault-tolerant zero-resistance transport in macroscopic braid condensates through comonadic error-filtering projections."
-  },
-  "22.6": {
-    "id": "22.6",
-    "title": "Topological Meissner Effect",
-    "summary": "Derives London constitutive equations, exponential magnetic screening, and homological fluxoid quantization on discrete graph ribbons."
-  },
-  "22.7": {
-    "id": "22.7",
-    "title": "Formal Synthesis",
-    "summary": "Synthesizes singularity resolution, unitary horizon evaporation, degenerate matter thresholds, and macroscopic superconductivity into a unified symbol ledger."
-  },
-  "23.1": {
-    "id": "23.1",
-    "title": "Driven-Dissipative Rydberg Quantum Simulators",
-    "summary": "Formulates the analog emulation of the non-equilibrium vacuum phase transition on programmable neutral-atom arrays via Rydberg blockade mechanisms."
-  },
-  "23.2": {
-    "id": "23.2",
-    "title": "Quantum Processor Stabilizer Benchmarks",
-    "summary": "Develops the digital compilation and fault-tolerant stabilizer error-correction benchmarks for non-Abelian braid excitations on superconducting and trapped-ion processors."
-  },
-  "23.3": {
-    "id": "23.3",
-    "title": "Interferometric Discreteness & Phase Noise",
-    "summary": "Derives the holographic phase jitter bound for optical cavities, proving that comonadic stabilizer filtering reconciles discrete spacetime with empirical null bounds."
-  },
-  "23.4": {
-    "id": "23.4",
-    "title": "Macroscopic Superposition Decoherence",
-    "summary": "Calculates the objective gravitational decoherence rate for macroscopic spatial superpositions arising from discrete lapse desynchronization."
-  },
-  "23.5": {
-    "id": "23.5",
-    "title": "Formal Synthesis",
-    "summary": "Synthesizes the operational laboratory protocols and experimental bounds of Quantum Braid Dynamics into a unified closing symbol ledger."
-  },
-  "24.1": {
-    "id": "24.1",
-    "title": "Braid Gauge Hilbert Space & Vacuum Isolation",
-    "summary": "Constructs the non-perturbative gauge Hilbert space and proves unique vacuum isolation via Perron-Frobenius transfer matrix positivity, inheriting axiomatic Wightman compliance from Section 14.3."
-  },
-  "24.2": {
-    "id": "24.2",
-    "title": "Trefoil Minimality & The Yang-Mills Mass Gap",
-    "summary": "Proves crossing minimality for topological knots, bounds crossing Casimir strain and multi-crossing binding, and derives the planar plaquette flux gap, establishing Delta_YM > 0."
-  },
-  "24.3": {
-    "id": "24.3",
-    "title": "Causal Poset Renormalization & Dimensional Transmutation",
-    "summary": "Formulates real-space block-spin cluster decimation and derives the one-loop negative beta function from 3-cycle non-Abelian character recursions, transmuting the Planck cutoff to Lambda_YM approx 1.7 GeV."
-  },
-  "24.4": {
-    "id": "24.4",
-    "title": "Tripartite Ribbon Geometry & Color Confinement",
-    "summary": "Derives the strong-coupling character area law, center vortex projection bounds, physical string tension scaling, ribbon bisection rewrite matrix elements, and meson saturation at Rc approx 1.22 fm."
-  },
-  "24.5": {
-    "id": "24.5",
-    "title": "Osterwalder-Schrader Continuum Reconstruction",
-    "summary": "Establishes causal antichain observable algebras, algebraic wedge reflection involutions, and transfer operator factorization, proving Osterwalder-Schrader reflection positivity and Wightman QFT reconstruction."
-  },
-  "24.6": {
-    "id": "24.6",
-    "title": "Boundary Analysis & Epistemic Audit",
-    "summary": "Conducts a rigorous epistemic classification stratifying machine-checked Lean 4 kinematics (Tier 1), Python simulations of the spectral gap, area law, and decimation flow (Tier 2), and universal continuum scaling trajectories (Tier 3 and 4)."
-  },
-  "24.7": {
-    "id": "24.7",
-    "title": "Formal Synthesis",
-    "summary": "Synthesizes the non-perturbative mass gap derivation, scale transmutation, confinement theorems, and formal audit into a unified closing symbol ledger."
-  },
-  "25.1": {
-    "id": "25.1",
-    "title": "Master Deductive Architecture & Foundational Resolutions",
-    "summary": "Synthesizes the complete multi-scale deductive hierarchy of the monograph and resolves the foundational crises of quantum measurement, relational background independence, and cosmic singularities."
-  },
-  "25.2": {
-    "id": "25.2",
-    "title": "Critical Assessment, Empirical Horizon & Falsifiability Matrix",
-    "summary": "Audits theoretical results against rival frameworks, demonstrates empirical concordance across 2025–2026 experimental frontiers, presents five operational experimental protocols with cost and timeline feasibility, and establishes ten definitive Popperian falsification criteria."
-  },
-  "25.3": {
-    "id": "25.3",
-    "title": "Formal Synthesis",
-    "summary": "Delivers the definitive architectural closure, the literary epilogue on the woven observer and participatory cosmos, and the master symbol ledger."
-  },
-  "1.6": {
-    "id": "1.6",
-    "title": "Formal Synthesis",
-    "summary": "Avoiding the shifting sands of space and time, the inquiry anchors the universe in the bedrock of discrete events and causal links. By rejecting the siren call of the continuum, this chapter establishes a finite, computable substrate where \"where\" is defined strictly by connectivity and \"when\" by the relentless iterator $t_L$. The graph is a living record of existence, growing step by step from a definitive origin."
-  },
-  "2.8": {
-    "id": "2.8",
-    "title": "Formal Synthesis",
-    "summary": "The three axioms forge the substrate's unyielding frame, erecting a rigid skeleton upon which the fabric of reality can be braided. The **Causal Primitive** acts as a ratchet, directing influence without reversal and sharpening the arrow of time. **Geometric Constructibility** mandates the tiling of the vacuum with $3$-cycle quanta, ensuring space is woven from fundamental areas. Finally, **Acyclic Effective Causality** projects these local rules into a global order, preventing the universe from trapping itself in the paradox of closed loops."
-  },
-  "3.6": {
-    "id": "3.6",
-    "title": "Formal Synthesis",
-    "summary": "The pre-geometric vacuum has successfully crystallized into a concrete physical object: the **Finite Rooted Tree**. This structure emerges from the initial-state premises as the unique acyclic topology anchoring a unified origin for all causal paths. To animate this static frame, **Maximal Parallelism** installs as the covariant scheduler of the system, ensuring that time evolution respects automorphism relabeling in distribution rather than imprinting privileged sequential orderings."
-  },
-  "4.8": {
-    "id": "4.8",
-    "title": "Formal Synthesis",
-    "summary": "Life breathes into the static frame, assembling the complete runtime for the relational engine. The **Internal Causal Category** and **Historical Category** provide a rigorous syntax for evolution, ensuring that every update is a valid morphism that preserves causal structure. By equipping the graph with \"Awareness\" via the product (coreader) comonad, the system gains the capacity to self-diagnose topological defects and guide its own growth without the need for an external observer."
-  },
-  "5.6": {
-    "id": "5.6",
-    "title": "Formal Synthesis",
-    "summary": "Space is approached here through explicit statistical and metric interfaces separating conditional continuum models from unpumped microscopic graph simulations. The block-encoding framework establishes a conditional extensive entropy interface: whenever summed block marginal entropies scale as $cN + o(N)$ and total correlation is subextensive $o(N)$, $\\log \\Omega_N = cN + o(N)$, leaving direct verification on QBD's conditioned graph law as a separate obligation. On the kinetic side, the driven mean-field **Master Equation** balances the auxiliary continuum source $\\Lambda_0 = 2^{-6}$ and autocatalytic creation against steric friction and catalytic deletion, admitting a globally attracting steady state $\\rho^* \\approx 0.037061$."
-  },
-  "6.5": {
-    "id": "6.5",
-    "title": "Formal Synthesis",
-    "summary": "The persistence argument applies to localized candidates for which a topologically trivial state admits a certified reduction and the reduced state obeys the scalar relaxation law. A preserved invariant distinguishes a protected state from a target with a different invariant. Within the specified ribbon family, three is the least ribbon count meeting the stated persistence and non-Abelian color conditions when the tripartite candidate admits the required controls. Lower-rank exclusions, the ordering of formation weights, and physical admission enter as separate steps."
-  },
-  "7.5": {
-    "id": "7.5",
-    "title": "Formal Synthesis",
-    "summary": "The exchange calculation gives the spinor phase $-1$ when the supplied representation identifies a framed exchange with the full spinor rotation and accounts for the permutation of output labels. The rung stabilizer tracks parity. The two-slot exclusion calculation gives zero projected weight for double occupation when the encoding represents that occupation by reciprocal edges. Applying these conclusions to physical fermions requires the corresponding exchange and mode encodings."
-  },
-  "8.8": {
-    "id": "8.8",
-    "title": "Formal Synthesis",
-    "summary": "A specified continuous one-parameter unitary action fixes its Hermitian generator on the finite invariant sector. Adjacent matrix exchanges alone generate a conjugate of $\\mathfrak{so}(n)$, while adjoining the independent diagonal imbalances generates $\\mathfrak{su}(n)$. In the tripartite model this gives eight color directions if the physical sector admits the specified controls. The assigned flux-tube cost is linear in length, and the ensemble derivation of a static potential assumes a separate Wilson-loop area law."
-  },
-  "9.7": {
-    "id": "9.7",
-    "title": "Formal Synthesis",
-    "summary": "Among compact simple types of minimum rank satisfying the complex-representation criterion, the block embedding and branching select $A_4$. The assigned $\\mathbf{\\bar 5}\\oplus\\mathbf{10}$ representation cancels the perturbative cubic anomaly. On the admitted five-state register, four adjacent exchanges and four diagonal imbalances generate the 24-dimensional represented $\\mathfrak{su}(5)$ algebra. The dual and exterior-square actions transfer to physical multiplets when the corresponding graph sectors admit the stated intertwiners."
-  },
-  "10.9": {
-    "id": "10.9",
-    "title": "Universality Implementation",
-    "summary": "The final verification step consists of demonstrating that the collection of physical rewrite processes derived constitutes a fully universal quantum computer. Can the causal graph simulate any conceivable quantum system? The goal is to prove that the set of topological gates can approximate any unitary transformation to arbitrary precision, thereby confirming that the causal graph is Turing-complete for quantum tasks. This synthesis requires applying the Solovay-Kitaev theorem to the physical gate set to bridge the discrete nature of the rewrites with the continuous nature of quantum algorithms."
-  },
-  "11.4": {
-    "id": "11.4",
-    "title": "Formal Synthesis",
-    "summary": "The construction of a rigorous discrete differential geometry upon the foundation of the causal graph relies on the **GHW Metric** <Ref id=\"11.1.1\" label=\"§11.1.1\" /> as the ruler of causal space. Within this metric space, the **Lazy Causal Measure** <Ref id=\"11.2.1\" label=\"§11.2.1\" /> is employed to define the volume."
-  },
-  "12.4": {
-    "id": "12.4",
-    "title": "Formal Synthesis",
-    "summary": "The rigorous reconstruction of the continuum kinematics of General Relativity from the discrete substrate is achieved by proving that the causal graph converges to a smooth differentiable manifold via spectral embedding, while coarse-graining into smooth tensor fields ($G_{\\mu\\nu}, T_{\\mu\\nu}$)."
-  },
-  "13.4": {
-    "id": "13.4",
-    "title": "Formal Synthesis",
-    "summary": "The derivation of the microscopic field equations governing the causal graph yields the discrete analogue of General Relativity, $\\mathcal{G}_{ab} = \\kappa T_{ab}$, directly from variational principles. Through the application of discrete calculus under homeostatic stationarity, local conservation of the stress-energy tensor $T_{ab}$ is established, while vertex relabeling preserves the discrete geometric divergence and the uniform Bianchi bound drives $\\nabla \\cdot \\mathcal{G} \\to 0$ in the thermodynamic limit."
-  },
-  "14.6": {
-    "id": "14.6",
-    "title": "Formal Synthesis",
-    "summary": "The emergent Lorentzian geometry $(M, g_{\\mu\\nu})$ is established under the 3+1 ADM Decomposition, identifying the coordinate Lapse $N$ and Shift $\\beta^i$ as the local update rates and spatial offsets of the underlying causal network."
-  },
-  "15.5": {
-    "id": "15.5",
-    "title": "Quantum Eraser (Temporal Non-Locality)",
-    "summary": "Spatial entanglement is only half of the quantum puzzle: in the **Delayed-Choice Quantum Eraser**, a measurement choice made *after* a signal particle has already hit its screen appears to decide retroactively whether that particle behaved like a wave or a bullet in the past. Popular accounts often dramatize this as backward-in-time causation, threatening both the directed acyclicity of the causal graph and the thermodynamic arrow of time. Yet look closely at what the two experimenters actually record: the late idler measurement never alters a single dot already printed on the signal screen; it only determines how those dots are sorted into coincidence subsets after the fact."
-  },
-  "15.6": {
-    "id": "15.6",
-    "title": "Formal Synthesis",
-    "summary": "The structural bedrock of Chapter 15 decouples intrinsic graph adjacency from emergent bulk geometry through the **Bi-Metric Structure** <Ref id=\"15.1.2\" label=\"§15.1.2\" />. Directional-moment screening hides sparse topological bridges from coarse-grained geodesic lengths even as full-graph hop distance collapses to unity, while two commuting Pauli checks independently certify a conserved Bell state on the bridge. Across a separating bottleneck, edge-disjoint paths certify min-cut optimality, shortened pairwise distances strictly contract the Wasserstein-1 optimal-transport cost under **Transport Cost Reduction (ER = EPR)** <Ref id=\"15.3.1\" label=\"§15.3.1\" />, and independent cross-cut Bell pairs calibrate the geometric throat area directly to entanglement entropy."
-  },
   "16.3": {
     "id": "16.3",
     "title": "Causal-Wedge Free-Scalar Reconstruction (AdS-Rindler HKLL)",
-    "summary": "Establishing the Ryu-Takayanagi area law and the horizon entropy bound anchors the thermodynamics of holography, yet a working duality must answer an operational question: how does a boundary observer actually reconstruct a local field value $\\Phi(v)$ deep inside the bulk from measurements confined to a finite boundary subregion $A$? Before invoking quantum error-correcting codes, there is a direct, classical-field starting point: the **causal wedge** $\\mathcal{W}_C(A)$, consisting of every bulk point that can both send signals to and receive signals from the boundary domain of dependence $D[A]$. If two bulk field solutions look identical at every boundary sample point, no boundary recipe can possibly tell them apart inside the wedge."
+    "summary": "Constructs bulk free-scalar operators from boundary time-band observables via AdS-Rindler HKLL smearing."
   },
   "16.4": {
     "id": "16.4",
     "title": "Entanglement Wedge Reconstruction (Quantum Error Correction)",
-    "summary": "Causal-wedge sampling tells us what free fields can be read from a boundary time band, yet holography goes much deeper: operators sitting inside the **Entanglement Wedge** $\\mathcal{W}_E(A)$ (even behind causal horizons inaccessible to classical HKLL smearing) can still be reconstructed on the boundary subregion $A$. How can bulk information survive when the entire complementary boundary $A^c$ is erased? Picture handing boundary region $A$ to Alice and its complement $A^c$ to Bob: if Alice can recover a logical bulk qubit together with all of its entanglement with an external reference, then the no-cloning theorem forbids Bob's erased region from holding any independent copy of that qubit."
+    "summary": "Formulates entanglement-wedge reconstruction as quantum error correction for bulk operators behind causal horizons."
   },
   "16.5": {
     "id": "16.5",
     "title": "Holographic RG Flow & Bulk Gravity (AdS/CFT Dictionary)",
-    "summary": "Entanglement wedge reconstruction shows how bulk operators live inside a boundary quantum code, yet the deepest miracle of holography is dynamical: **why does boundary entanglement force the bulk geometry to obey Einstein's gravitational field equations?** Perturb a boundary ball $A$ away from the vacuum, and two seemingly unrelated things happen: the ball's entanglement entropy shifts by $\\delta S_A$, and its modular energy shifts by $\\delta\\langle H_A\\rangle$. On the bulk side, those two shifts live on entirely different surfaces: the extremal hemisphere $\\gamma_A$ deep in the interior, and the asymptotic boundary ball $A$ itself. How can equating two surface integrals force a *local* differential equation at every single point in the bulk?"
+    "summary": "Connects boundary entanglement renormalization to bulk gravitational equations via the holographic dictionary."
   },
   "16.6": {
     "id": "16.6",
+    "title": "Sourced Holographic First Law",
+    "summary": "Pairs oriented off-shell charge balance with bulk modular entropy to derive the sourced linearized gravitational field equations."
+  },
+  "16.7": {
+    "id": "16.7",
+    "title": "Recorded Sectors and Entropy",
+    "summary": "Analyzes finite quantum codes with shared sector records across a cut, distinguishing coherent superpositions from mixtures."
+  },
+  "16.8": {
+    "id": "16.8",
+    "title": "Complementary Recovery with Sector Records",
+    "summary": "Establishes complementary logical recovery criteria in finite codes carrying classical sector records."
+  },
+  "16.9": {
+    "id": "16.9",
     "title": "Formal Synthesis",
-    "summary": "The structural bedrock of Chapter 16 establishes holographic duality as an explicit discrete architecture rooted in the **Causal Tensor Network** <Ref id=\"16.1.1\" label=\"§16.1.1\" />. Composing unitary disentanglers and isometric coarse-to-fine layers preserves bulk inner products, bounds reduced boundary entropy by virtual bond cut capacity, and produces an exact area-plus-bulk entropy identity whenever a maximally entangled ancilla spans a minimizing cut. Matching dyadic MERA radial scaling to planar-dual paths at common anchors translates minimal virtual cuts directly into static $\\mathrm{AdS}_3$ geodesic lengths under the **Ryu-Takayanagi Correspondence** <Ref id=\"16.1.2\" label=\"§16.1.2\" />, separating cut capacity from actual state occupancy with complete algebraic precision."
+    "summary": "Synthesizes static holographic regimes, tensor-network cut bounds, continuum first laws, and recorded-sector recovery."
+  },
+  "17.1": {
+    "id": "17.1",
+    "title": "Quantum Records of Graph Updates",
+    "summary": "[todo]"
+  },
+  "17.2": {
+    "id": "17.2",
+    "title": "Population Prediction from Transition Data",
+    "summary": "Analyzes CPTP channel ambiguities when predicting population dynamics from finite row-stochastic transition tables."
+  },
+  "17.3": {
+    "id": "17.3",
+    "title": "Grouped and Repeated Predictions",
+    "summary": "Studies coarse-grained boundary predictions under partition maps and repeated transition measurements."
+  },
+  "17.4": {
+    "id": "17.4",
+    "title": "Accessible Rates and Conservation",
+    "summary": "Derives accessible dynamical rates and conservation laws on the center of a retained boundary subalgebra."
   },
   "17.5": {
     "id": "17.5",
-    "title": "Anomaly Cancellation & Standard Model Embedding",
-    "summary": "Deriving $E_8 \\times E_8$ from modular invariance hands us a breathtakingly rich gauge algebra, but a chiral quantum theory in ten dimensions walks a razor's edge: gravitational and gauge anomalies can shatter local conservation laws at one loop. Both anomalies fuse into a single twelve-form anomaly polynomial, and surviving it requires a near-miraculous algebraic cancellation. Even once ten-dimensional consistency holds, a second question immediately confronts us: how does a massive exceptional group like $E_8$ contain the humble $SU(3) \\times SU(2) \\times U(1)$ gauge structure of the Standard Model?"
+    "title": "Incompatible Entropy Offsets",
+    "summary": "Examines incompatibilities among ancillary entropy offsets across distinct recorded boundary cuts."
   },
   "17.6": {
     "id": "17.6",
+    "title": "Enabled Separators on a Marked Network",
+    "summary": "Evaluates minimum enabled cut capacities on marked triangle networks with capacity-constrained bundles."
+  },
+  "17.7": {
+    "id": "17.7",
+    "title": "Logical Access across a Moving Cut",
+    "summary": "Determines where an encoded logical qubit can be decoded as the minimum enabled separator shifts across a marked network."
+  },
+  "17.8": {
+    "id": "17.8",
+    "title": "Recovery in the Presence of Leakage",
+    "summary": "Bounds logical decoding fidelity when physical noise induces leakage across recorded sector weights."
+  },
+  "17.9": {
+    "id": "17.9",
+    "title": "Entropy and Geometric Response",
+    "summary": "Relates realized edge deletions and lane-capacity shifts to mean boundary area and entropy response."
+  },
+  "17.10": {
+    "id": "17.10",
     "title": "Formal Synthesis",
-    "summary": "The structural bedrock of Chapter 17 derives relativistic string mechanics from the discrete evolution of topological defects. Sweeping a localized braid through successive graph rewrites builds a causal tube whose auxiliary cell metric eliminates cleanly and whose calibrated update costs converge to the Nambu-Goto worldsheet action of tension $T_0$ under **Action Equivalence (Nambu-Goto)** <Ref id=\"17.1.2\" label=\"§17.1.2\" /> alongside two-sided linear flux-tube confinement bounds. Compactifying a spatial direction swaps kinetic momentum and topological winding identically under reciprocal radius inversion, while balancing bosonic and RNS matter against their respective ghost systems locks BRST nilpotency at $D_L = 26$ and $D_R = 10$ under **Chiral Critical Dimensions** <Ref id=\"17.3.1\" label=\"§17.3.1\" /> together with level matching and the tachyon-free GSO projection."
+    "summary": "[todo]"
+  },
+  "18.1": {
+    "id": "18.1",
+    "title": "Discrete Worldsheet (Braid Isomorphism)",
+    "summary": "Shows that emergent 1D braided strings sweep out 2D worldsheet manifolds in the continuous limit."
+  },
+  "18.2": {
+    "id": "18.2",
+    "title": "T-Duality and Spectrum",
+    "summary": "Derives T-duality and compactification spectra from the discrete topological boundaries of compactified graph dimensions."
+  },
+  "18.3": {
+    "id": "18.3",
+    "title": "Critical Dimension (D=26 & D=10)",
+    "summary": "Calculates the critical dimensions ($D=26$ bosonic and $D=10$ superstring) from anomaly-free worldsheet partition functions."
+  },
+  "18.4": {
+    "id": "18.4",
+    "title": "Heterotic Lattice & Genus-One Modular Consistency (E8 x E8)",
+    "summary": "Derives heterotic $E_8 \\\\times E_8$ lattice structure from left-right mode mismatch and genus-one modular invariance."
+  },
+  "18.5": {
+    "id": "18.5",
+    "title": "Anomaly Cancellation & Standard Model Embedding",
+    "summary": "Demonstrates gravitational and gauge anomaly cancellation in ten dimensions and embeds Standard Model sectors."
   },
   "18.6": {
     "id": "18.6",
     "title": "Formal Synthesis",
-    "summary": "The pre-geometric vacuum has successfully transitioned into a stable, flat, and homogeneous 4-dimensional spatial manifold. This transition rests upon the **Bipartite Bethe Tree Vacuum** and **Spontaneous Loop Nucleation**, which serve as the foundational primitives of the inflationary epoch. The spontaneous tunneling event breaks the parity stasis of the tree substrate, nucleating the first directed 3-cycles that function as the primitive area quanta of emergent geometry."
+    "summary": "Synthesizes discrete worldsheets, T-duality, critical dimensions, heterotic modular consistency, and anomaly cancellation."
+  },
+  "19.1": {
+    "id": "19.1",
+    "title": "Primordial Ignition",
+    "summary": "Models the ignition of inflation as an autocatalytic branching process of poset nodes driven by comonadic write feedback."
+  },
+  "19.2": {
+    "id": "19.2",
+    "title": "Scaling Relation",
+    "summary": "Derives the inflationary scaling relation, showing that early information growth satisfies holographic bounds."
+  },
+  "19.3": {
+    "id": "19.3",
+    "title": "Autocatalytic Growth",
+    "summary": "Simulates the de Sitter phase, demonstrating that rapid parallel updates yield an emergent de Sitter metric."
+  },
+  "19.4": {
+    "id": "19.4",
+    "title": "Primordial Fluctuations",
+    "summary": "Derives primordial stress fluctuations, matching CMB observations without needing quantum inflaton fields."
+  },
+  "19.5": {
+    "id": "19.5",
+    "title": "Cosmic Equilibrium",
+    "summary": "Analyzes the transition to cosmic equilibrium, showing how the inflationary phase decelerates as update rates stabilize."
+  },
+  "19.6": {
+    "id": "19.6",
+    "title": "Formal Synthesis",
+    "summary": "Synthesizes primordial ignition, inflationary scaling, autocatalytic de Sitter growth, and stabilization into a flat 4D manifold."
+  },
+  "20.1": {
+    "id": "20.1",
+    "title": "Reheating Phase",
+    "summary": "Simulates the reheating phase, showing how pre-geometric kinetic energy is released as topological heat during deceleration."
+  },
+  "20.2": {
+    "id": "20.2",
+    "title": "Baryogenesis",
+    "summary": "Derives baryogenesis directly from the chirality bias of local braid swap transitions during geometerogenesis."
+  },
+  "20.3": {
+    "id": "20.3",
+    "title": "Hadron Mass Splitting",
+    "summary": "Calculates hadron mass splitting from the topological complexity differences of tripartite braid generations."
+  },
+  "20.4": {
+    "id": "20.4",
+    "title": "Primordial Nucleosynthesis",
+    "summary": "Derives primordial nucleosynthesis abundances, matching observational bounds strictly from topological decay ratios."
+  },
+  "20.5": {
+    "id": "20.5",
+    "title": "Formal Synthesis",
+    "summary": "Synthesizes primordial matter abundance and nucleosynthesis into a unified closing ledger and table of symbols."
+  },
+  "21.1": {
+    "id": "21.1",
+    "title": "Primordial Plasma",
+    "summary": "Models the primordial plasma, showing how high-temperature networks behave like a fluid of decoupled event clusters."
+  },
+  "21.2": {
+    "id": "21.2",
+    "title": "Acoustic Oscillations and Angular Power Spectrum",
+    "summary": "Simulates acoustic oscillations, proving that stress-erasure cycles generate density waves matching baryon acoustic oscillations."
+  },
+  "21.3": {
+    "id": "21.3",
+    "title": "Dark Matter Scaffolding and Baryonic Catch-Up",
+    "summary": "Derives linear matter density growth and baryonic infall into cold dark matter potential wells."
+  },
+  "21.4": {
+    "id": "21.4",
+    "title": "Non-Linear Collapse and The Cosmic Web",
+    "summary": "Formulates anisotropic caustic collapse and sequential dimensional reduction of large-scale structures."
   },
   "21.5": {
     "id": "21.5",
+    "title": "Void Dynamics and Vacuum Relaxation",
+    "summary": "Analyzes cosmic void expansion, unpinned 3-cycle creation currents, and vacuum attractor relaxation."
+  },
+  "21.6": {
+    "id": "21.6",
+    "title": "Matter Power Spectrum and Observational Tests",
+    "summary": "Evolves the non-linear matter power spectrum, matching BAO standard ruler and Lyman-alpha forest constraints."
+  },
+  "21.7": {
+    "id": "21.7",
     "title": "Formal Synthesis",
-    "summary": "The structural bedrock of the cosmological dark sector is anchored in the homological stability of 4-strand topological braid defects and the thermodynamic equilibrium of the Master Equation. Rather than postulating undiscovered particle families or fine-tuned scalar potentials, Quantum Braid Dynamics demonstrates that dark matter and dark energy are mandatory geometric consequences of discrete spacetime emergence. Dark matter arises as unreduced 4-strand braid configurations nucleated during the dimensional crystallization phase transition, while dark energy represents the active 3-cycle creation current required to sustain the homeostatic vacuum attractor density $\\rho^* \\approx 0.037061$."
+    "summary": "Synthesizes cosmological structure formation and cosmic web dynamics into a unified closing ledger and symbol table."
+  },
+  "22.1": {
+    "id": "22.1",
+    "title": "Dark Matter",
+    "summary": "Identifies dark matter as stable, non-braided topological relics ('ash') left behind during geometerogenesis."
+  },
+  "22.2": {
+    "id": "22.2",
+    "title": "Dark Energy",
+    "summary": "Models dark energy as a vacuum relic defect pressure, matching cosmological constant expansion rates."
+  },
+  "22.3": {
+    "id": "22.3",
+    "title": "GZK Anomaly Resolution",
+    "summary": "Resolves the GZK anomaly, showing that discrete lattice constraints naturally modify high-energy dispersion relations."
+  },
+  "22.4": {
+    "id": "22.4",
+    "title": "Cosmic Coincidence",
+    "summary": "Explains the cosmic coincidence problem, deriving dark sector energy densities from network age constraints."
+  },
+  "22.5": {
+    "id": "22.5",
+    "title": "Formal Synthesis",
+    "summary": "Synthesizes homological stability of 4-strand dark relics, vacuum relic pressure, GZK dispersion, and cosmic coincidence."
+  },
+  "23.1": {
+    "id": "23.1",
+    "title": "Saturated Core States",
+    "summary": "Proves that steric exponential damping of graph rewrite rates enforces a critical density fixed point, eliminating infinite-density gravitational singularities."
+  },
+  "23.2": {
+    "id": "23.2",
+    "title": "Desynchronization Horizons",
+    "summary": "Derives the Bekenstein-Hawking area-entropy equivalence from boundary-crossing causal links and holographic plaquette cycle projection."
+  },
+  "23.3": {
+    "id": "23.3",
+    "title": "Unitary Evaporation",
+    "summary": "Demonstrates unitary black hole evaporation via discrete path-sum instantons and Ryu-Takayanagi island min-cut transition, recovering a pure state."
+  },
+  "23.4": {
+    "id": "23.4",
+    "title": "Relativistic Degenerate Matter",
+    "summary": "Calculates the relativistic TOV collapse threshold and discrete hydrostatic equilibrium from tripartite ribbon repulsion."
+  },
+  "23.5": {
+    "id": "23.5",
+    "title": "Macroscopic Braid Condensates",
+    "summary": "Formulates fault-tolerant zero-resistance transport in macroscopic braid condensates through comonadic error-filtering projections."
+  },
+  "23.6": {
+    "id": "23.6",
+    "title": "Topological Meissner Effect",
+    "summary": "Derives London constitutive equations, exponential magnetic screening, and homological fluxoid quantization on discrete graph ribbons."
+  },
+  "23.7": {
+    "id": "23.7",
+    "title": "Formal Synthesis",
+    "summary": "Synthesizes singularity resolution, unitary horizon evaporation, degenerate matter thresholds, and macroscopic superconductivity into a unified symbol ledger."
+  },
+  "24.1": {
+    "id": "24.1",
+    "title": "Driven-Dissipative Rydberg Quantum Simulators",
+    "summary": "Formulates the analog emulation of the non-equilibrium vacuum phase transition on programmable neutral-atom arrays via Rydberg blockade mechanisms."
+  },
+  "24.2": {
+    "id": "24.2",
+    "title": "Quantum Processor Stabilizer Benchmarks",
+    "summary": "Develops the digital compilation and fault-tolerant stabilizer error-correction benchmarks for non-Abelian braid excitations on superconducting and trapped-ion processors."
+  },
+  "24.3": {
+    "id": "24.3",
+    "title": "Interferometric Discreteness & Phase Noise",
+    "summary": "Derives the holographic phase jitter bound for optical cavities, proving that comonadic stabilizer filtering reconciles discrete spacetime with empirical null bounds."
+  },
+  "24.4": {
+    "id": "24.4",
+    "title": "Macroscopic Superposition Decoherence",
+    "summary": "Calculates the objective gravitational decoherence rate for macroscopic spatial superpositions arising from discrete lapse desynchronization."
+  },
+  "24.5": {
+    "id": "24.5",
+    "title": "Formal Synthesis",
+    "summary": "Synthesizes the operational laboratory protocols and experimental bounds of Quantum Braid Dynamics into a unified closing symbol ledger."
+  },
+  "25.1": {
+    "id": "25.1",
+    "title": "Braid Gauge Hilbert Space & Vacuum Isolation",
+    "summary": "Constructs the non-perturbative gauge Hilbert space and proves unique vacuum isolation via Perron-Frobenius transfer matrix positivity, inheriting axiomatic Wightman compliance from Section 14.3."
+  },
+  "25.2": {
+    "id": "25.2",
+    "title": "Trefoil Minimality & The Yang-Mills Mass Gap",
+    "summary": "Proves crossing minimality for topological knots, bounds crossing Casimir strain and multi-crossing binding, and derives the planar plaquette flux gap, establishing Delta_YM > 0."
+  },
+  "25.3": {
+    "id": "25.3",
+    "title": "Causal Poset Renormalization & Dimensional Transmutation",
+    "summary": "Formulates real-space block-spin cluster decimation and derives the one-loop negative beta function from 3-cycle non-Abelian character recursions, transmuting the Planck cutoff to Lambda_YM approx 1.7 GeV."
+  },
+  "25.4": {
+    "id": "25.4",
+    "title": "Tripartite Ribbon Geometry & Color Confinement",
+    "summary": "Derives the strong-coupling character area law, center vortex projection bounds, physical string tension scaling, ribbon bisection rewrite matrix elements, and meson saturation at Rc approx 1.22 fm."
+  },
+  "25.5": {
+    "id": "25.5",
+    "title": "Osterwalder-Schrader Continuum Reconstruction",
+    "summary": "Establishes causal antichain observable algebras, algebraic wedge reflection involutions, and transfer operator factorization, proving Osterwalder-Schrader reflection positivity and Wightman QFT reconstruction."
+  },
+  "25.6": {
+    "id": "25.6",
+    "title": "Boundary Analysis & Epistemic Audit",
+    "summary": "Conducts a rigorous epistemic classification stratifying machine-checked Lean 4 kinematics (Tier 1), Python simulations of the spectral gap, area law, and decimation flow (Tier 2), and universal continuum scaling trajectories (Tier 3 and 4)."
+  },
+  "25.7": {
+    "id": "25.7",
+    "title": "Formal Synthesis",
+    "summary": "Synthesizes the non-perturbative mass gap derivation, scale transmutation, confinement theorems, and formal audit into a unified closing symbol ledger."
+  },
+  "26.1": {
+    "id": "26.1",
+    "title": "Master Deductive Architecture & Foundational Resolutions",
+    "summary": "Synthesizes the complete multi-scale deductive hierarchy of the monograph and resolves the foundational crises of quantum measurement, relational background independence, and cosmic singularities."
+  },
+  "26.2": {
+    "id": "26.2",
+    "title": "Critical Assessment, Empirical Horizon & Falsifiability Matrix",
+    "summary": "Audits theoretical results against rival frameworks, demonstrates empirical concordance across 2025–2026 experimental frontiers, presents five operational experimental protocols with cost and timeline feasibility, and establishes ten definitive Popperian falsification criteria."
+  },
+  "26.3": {
+    "id": "26.3",
+    "title": "Formal Synthesis",
+    "summary": "Delivers the definitive architectural closure, the literary epilogue on the woven observer and participatory cosmos, and the master symbol ledger."
   }
 }

@@ -1,0 +1,17 @@
+QBDMathlib.Ch17.L17_3_6_GroupFactor
+QBDMathlib.Ch17.group_row_normalized.{u_1, u_2} {G : Type u_1} {B : Type u_2} [Fintype G] [Fintype B] [DecidableEq B]
+  (P : Table G G) (g : G → B) (i : G) : ∑ b, groupRow P g i b = 1
+'QBDMathlib.Ch17.group_row_normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.group_intertwining.{u_1, u_2} {G : Type u_1} {B : Type u_2} [Fintype G] [Fintype B] [DecidableEq B]
+  (P : Table G G) (g : G → B) (Q : Table B B) :
+  Matrix.of P.p * aggregation g = aggregation g * Matrix.of Q.p ↔ ∀ (i : G) (b : B), groupRow P g i b = Q.p (g i) b
+'QBDMathlib.Ch17.group_intertwining' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.group_factor.{u_1, u_2} {G : Type u_1} {B : Type u_2} [Fintype G] [Fintype B] [DecidableEq B]
+  {P : Table G G} {g : G → B} (hg : Function.Surjective g) (hr : EqualGroupRows P g) :
+  ∃ Q, Matrix.of P.p * aggregation g = aggregation g * Matrix.of Q.p
+'QBDMathlib.Ch17.group_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.grouped_pullback.{u_1, u_2} {G : Type u_1} {B : Type u_2} [Fintype G] [Fintype B] [DecidableEq G]
+  [DecidableEq B] {P : Table G G} {g : G → B} {Q : Table B B} (hs : GroupOverlap P g)
+  (he : Matrix.of P.p * aggregation g = aggregation g * Matrix.of Q.p) {Φ : Channel G G} (h : Calibrated P Φ)
+  (ρ : Operator G) : groupMass g (Φ.map ρ) = Matrix.vecMul (groupMass g ρ) (groupKernel Q)
+'QBDMathlib.Ch17.grouped_pullback' depends on axioms: [propext, Classical.choice, Quot.sound]

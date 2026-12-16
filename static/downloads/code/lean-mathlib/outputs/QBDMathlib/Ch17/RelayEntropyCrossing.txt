@@ -1,0 +1,12 @@
+response : ℝ → ℝ
+'QBDMathlib.Ch17.Relay.Entropy.response' depends on axioms: [propext, Classical.choice, Quot.sound]
+response_eq : ∀ (x : ℝ), response x = Real.binEntropy x + x * (Real.log 3 - 2 * Real.log 2)
+'QBDMathlib.Ch17.Relay.Entropy.response_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Relay.Entropy.half_pos : 0 < response (1 / 2)
+'QBDMathlib.Ch17.Relay.Entropy.half_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+one_neg : response 1 < 0
+'QBDMathlib.Ch17.Relay.Entropy.one_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+@below_root : ∀ {x y : ℝ}, 0 < x → x < y → y ≤ 1 → response y = 0 → 0 < response x
+'QBDMathlib.Ch17.Relay.Entropy.below_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+unique_crossing : ∃! x, x ∈ Set.Ioo 0 1 ∧ response x = 0
+'QBDMathlib.Ch17.Relay.Entropy.unique_crossing' depends on axioms: [propext, Classical.choice, Quot.sound]

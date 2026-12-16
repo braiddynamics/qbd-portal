@@ -225,7 +225,7 @@ $$
 
 The last two terms come from replacing $Q_u$ with $Q(x_u)$ at each vertex and then replacing the discrete measure by $\nu$. In the Laplace-Beltrami comparison the normalization of $Q$ and $\nu$ must give the intended continuum Dirichlet form. A variational resolvent comparison additionally needs interpolation, control of varying sequences of tests, and energy compactness.
 
-In the mesoscopic kernel route one instead compares an operator built with bandwidth $h_t$, which is distinct from the one-hop spacing. For example, the $\varepsilon$-graph comparison of <Cite id="A.24" label="(Calder & García Trillos, 2022)" /> uses independent samples with a smooth positive density bounded away from zero on a compact smooth manifold without boundary, and the small-bandwidth sampling regime $(\log N_t/N_t)^{1/d}\ll h_t\ll1$ for eigenvalue consistency. For the sampled points $x_i$ the operator and its continuum normalization are
+In the mesoscopic kernel route one instead compares an operator built with bandwidth $h_t$, which is distinct from the one-hop spacing. For example, the $\varepsilon$-graph comparison of <Cite id="A.28" label="(Calder & García Trillos, 2022)" /> uses independent samples with a smooth positive density bounded away from zero on a compact smooth manifold without boundary, and the small-bandwidth sampling regime $(\log N_t/N_t)^{1/d}\ll h_t\ll1$ for eigenvalue consistency. For the sampled points $x_i$ the operator and its continuum normalization are
 
 $$
 \begin{aligned}
@@ -363,7 +363,7 @@ Q.E.D.
 :::note[**Verification of Laplacian Spectral Convergence via Periodic 4D Grid Approximations**]
 :::
 
-The following protocols check eigenvalue convergence on the periodic grid benchmark (**Spectral Convergence** <Ref id="12.1.3.1" label="§12.1.3.1" />). The grid normalization is related to the reversible spatial walk by the degree factor on a regular graph (**Consistently Weighted Laplacian** <Ref id="12.1.1" label="§12.1.1" />).
+The following protocols check eigenvalue convergence on the periodic grid benchmark (**Spectral Convergence** <Ref id="12.1.3.1" label="§12.1.3.1" />). The grid normalization is related to the reversible spatial walk by the degree factor on a regular graph (**Consistently Weighted Laplacian** <Ref id="12.1.1" label="§12.1.1" />). This numerical verification is based on the following protocols:
 
 1.  **Grid Discretization:** The algorithm constructs a sequence of periodic 4D grid graphs representing discrete approximations of the Riemannian manifold.
 2.  **Spectrum Eigendecomposition:** The protocol performs numerical eigendecomposition of the consistently weighted discrete Laplacian to isolate the first non-zero eigenvalue.
@@ -816,7 +816,7 @@ Q.E.D.
 :::note[**Validation of Heat Kernel Asymptotics via Matrix Exponential Diffusion Solvers**]
 :::
 
-Verification of the short-time Gaussian diffusion **Heat Kernel Asymptotics** established by **Gaussian Bounds** <Ref id="12.1.4.1" label="§12.1.4.1" /> and **Heat Kernel Asymptotics** <Ref id="12.1.4" label="§12.1.4" /> is based on the following protocols:
+Verification of the short-time Gaussian diffusion law established in **Heat Kernel Asymptotics** <Ref id="12.1.4.1" label="§12.1.4.1" /> and **Heat Kernel Asymptotics** <Ref id="12.1.4" label="§12.1.4" /> is based on the following protocols:
 
 1.  **Heat Kernel Computation:** The algorithm computes the recurrence probability at a reference node using the matrix exponential of the discrete Laplacian.
 2.  **Dimensional Extraction:** The protocol evaluates the slope of the recurrence probability in the short-time logarithmic regime to estimate the effective system dimension.
@@ -1135,7 +1135,7 @@ $$
 
 A weak $L^2(U)$ limit of the uniformly bounded quotients therefore represents $\partial_j\partial_i u$. Summing the bounds over coordinate directions and using $F=\lambda_kbu$ yields $\|f_k\|_{H^2(U)}\le C(1+|\lambda_k|)\|f_k\|_{L^2(V)}$.
 
-At higher orders the interior elliptic estimate for smooth coefficients <Cite id="A.46" label="(Gilbarg & Trudinger, 2001)" /> gives the local gain
+At higher orders the interior elliptic estimate for smooth coefficients <Cite id="A.53" label="(Gilbarg & Trudinger, 2001)" /> gives the local gain
 
 $$
 \|f_k\|_{H^{m+2}(U)}
@@ -1345,7 +1345,7 @@ $$
 w\longmapsto \bigl(\exp_x w,\exp_y(\mathcal P_{x\to y}w)\bigr)
 $$
 
-is a coupling $\pi_{\mathrm{PT}}$ of the two tangent-ball push-forward laws, since parallel transport $\mathcal P_{x\to y}$ is an isometry. For the curvature convention $R(v,w,w,v)>0$ on positive sectional curvature planes, the distance expansion of Proposition 6 <Cite id="A.89" label="(Ollivier, 2009)" /> gives
+is a coupling $\pi_{\mathrm{PT}}$ of the two tangent-ball push-forward laws, since parallel transport $\mathcal P_{x\to y}$ is an isometry. For the curvature convention $R(v,w,w,v)>0$ on positive sectional curvature planes, the distance expansion of Proposition 6 <Cite id="A.99" label="(Ollivier, 2009)" /> gives
 
 $$
 d_g\bigl(\exp_x w,\exp_y(\mathcal P_{x\to y}w)\bigr)
@@ -1396,7 +1396,7 @@ $$
        {\operatorname{Vol}_g(B_h(x))}\,\mathrm dw .
 $$
 
-Example 7 <Cite id="A.89" label="(Ollivier, 2009)" /> uses the common part of the two volume-density corrections under parallel transport and bounds the remaining mismatch. It also provides the matching lower bound by testing a Lipschitz distance to an exponentiated transverse set. These two steps give the optimal cost and the corresponding curvature:
+Example 7 <Cite id="A.99" label="(Ollivier, 2009)" /> uses the common part of the two volume-density corrections under parallel transport and bounds the remaining mismatch. It also provides the matching lower bound by testing a Lipschitz distance to an exponentiated transverse set. These two steps give the optimal cost and the corresponding curvature:
 
 $$
 \begin{aligned}
@@ -1920,7 +1920,7 @@ The continuum heat expansion uses the Riemannian comparison metric and the graph
 
 **III. Spectral coordinate charts**
 
-For smooth limit eigenfunctions define $\Phi_K(x)=(f_1(x),\ldots,f_K(x))$. If $D\Phi_K$ has rank $d$ at $x$ for $d=\dim M$, then a choice of $d$ component rows yields an invertible derivative. The inverse function theorem gives a local smooth chart $\Phi_i$ after restricting to a neighborhood on which the selected map is invertible. A global spectral embedding additionally requires global injectivity and the embedding topology. On an already identified closed smooth Riemannian manifold, a finite collection of Laplace eigenfunctions can supply an embedding, with the finite cutoff controlled under the geometric hypotheses of the spectral embedding theorem. [Portegies](https://arxiv.org/abs/1311.7568)
+For smooth limit eigenfunctions define $\Phi_K(x)=(f_1(x),\ldots,f_K(x))$. If $D\Phi_K$ has rank $d$ at $x$ for $d=\dim M$, then a choice of $d$ component rows yields an invertible derivative. The inverse function theorem gives a local smooth chart $\Phi_i$ after restricting to a neighborhood on which the selected map is invertible. A global spectral embedding additionally requires global injectivity and the embedding topology. On an already identified closed smooth Riemannian manifold, a finite collection of Laplace eigenfunctions can supply an embedding, with the finite cutoff controlled under the geometric hypotheses of the spectral embedding theorem <Cite id="A.111" label="(Portegies, 2016)" />.
 
 On an overlap of two such charts set $\psi_{ij}=\Phi_j\circ\Phi_i^{-1}$. For $x$ in the overlap,
 
@@ -2205,7 +2205,7 @@ Q.E.D.
 :::note[**Verification of Directional Measures Convergence via Monte Carlo Sampling**]
 :::
 
-The calculation samples the uniform sphere law directly and measures the error of a fixed second moment (**Directional Measures** <Ref id="12.2.3" label="§12.2.3" />). The protocols are as follows (**Riemann Sum Approximation** <Ref id="12.2.4" label="§12.2.4" />).
+The calculation samples the uniform sphere law directly and measures the error of a fixed second moment (**Directional Measures** <Ref id="12.2.3.1" label="§12.2.3.1" />). The protocols are as follows (**Riemann Sum Approximation** <Ref id="12.2.4" label="§12.2.4" />). This numerical verification is based on the following protocols:
 
 1.  **Empirical Direction Sampling:** The algorithm generates Monte Carlo samples of unit vectors distributed uniformly on the 4D sphere to represent edge directions.
 2.  **Moment Computation:** The protocol calculates the empirical second moment of the coordinates across the generated vector ensemble.
@@ -3825,7 +3825,7 @@ This reference is indispensable for the continuum limit derivations of QBD. In C
 
 ---
 
-### 46. **Gilbarg, D., & Trudinger, N. S. (2001).** {#A.46}
+### 53. **Gilbarg, D., & Trudinger, N. S. (2001).** {#A.53}
 **"Elliptic Partial Differential Equations of Second Order"**
 - *Springer*
     * **Link:** [https://link.springer.com/book/10.1007/978-3-642-61798-0](https://link.springer.com/book/10.1007/978-3-642-61798-0)
@@ -3839,7 +3839,7 @@ This reference is necessary for the discrete field equations formulated in Chapt
 
 ---
 
-### 89. **Ollivier, Y. (2009).** {#A.89}
+### 99. **Ollivier, Y. (2009).** {#A.99}
 **"Ricci curvature of Markov chains on metric spaces"**
     * **Link:** [https://arxiv.org/pdf/math/0701886](https://arxiv.org/pdf/math/0701886)
 
@@ -3849,3 +3849,17 @@ Ollivier develops a robust approach to define Ricci curvature on arbitrary metri
 
 **Relevance to QBD:**
 Ollivier's metric curvature is the direct tool used to formulate the discrete field equations in Chapter 13. By calculating the transport distance between localized random walks on our causal graph, we define the Ollivier-Ricci curvature along each edge. Ollivier's calculus provides the formal apparatus used to prove that this discrete curvature converges to classical Ricci curvature.
+
+---
+
+### 111. **Portegies, J. W. (2016).** {#A.111}
+**"Embeddings of Riemannian manifolds with heat kernels and eigenfunctions"**
+- *Communications on Pure and Applied Mathematics, 69, 478–518*
+    * **Link:** [https://doi.org/10.1002/cpa.21565](https://doi.org/10.1002/cpa.21565)
+
+
+**Overview:**
+Establishes finite heat-kernel and eigenfunction embeddings for closed Riemannian manifolds with quantitative geometric bounds.
+
+**Relevance to QBD:**
+Chapter 12 cites the embedding result after a smooth manifold has been identified.

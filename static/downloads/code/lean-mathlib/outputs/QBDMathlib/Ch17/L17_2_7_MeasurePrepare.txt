@@ -1,0 +1,23 @@
+QBDMathlib.Ch17.L17_2_7_MeasurePrepare
+QBDMathlib.Ch17.measurePrepare.{u_1, u_2} {G : Type u_1} {Y : Type u_2} [Fintype G] [DecidableEq G] [DecidableEq Y]
+  (E : Y → Operator G) : Operator G →ₗ[ℂ] Operator Y
+'QBDMathlib.Ch17.measurePrepare' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.measure_prepare_cp.{u_1, u_2} {G : Type u_1} {Y : Type u_2} [Fintype G] [Fintype Y] [DecidableEq G]
+  [DecidableEq Y] {E : Y → Operator G} (h : ∀ (y : Y), Matrix.PosSemidef (E y)) (n : ℕ) (M : Operator (Fin n × G))
+  (hm : Matrix.PosSemidef M) : Matrix.PosSemidef (amplify (measurePrepare E) n M)
+'QBDMathlib.Ch17.measure_prepare_cp' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.measure_prepare_tp.{u_1, u_2} {G : Type u_1} {Y : Type u_2} [Fintype G] [Fintype Y] [DecidableEq G]
+  [DecidableEq Y] {E : Y → Operator G} (h : ∑ y, E y = 1) (M : Operator G) :
+  Matrix.trace ((measurePrepare E) M) = Matrix.trace M
+'QBDMathlib.Ch17.measure_prepare_tp' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.measurementChannel.{u_1, u_2} {G : Type u_1} {Y : Type u_2} [Fintype G] [Fintype Y] [DecidableEq G]
+  [DecidableEq Y] {P : Table G Y} {E : Y → Operator G} (h : IsMeasurement P E) : Channel G Y
+'QBDMathlib.Ch17.measurementChannel' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.measurement_effect.{u_1, u_2} {G : Type u_1} {Y : Type u_2} [Fintype G] [Fintype Y] [DecidableEq G]
+  [DecidableEq Y] {P : Table G Y} {E : Y → Operator G} (h : IsMeasurement P E) :
+  channelEffect (measurementChannel h) = E
+'QBDMathlib.Ch17.measurement_effect' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.realize_measurement.{u_1, u_2} {G : Type u_1} {Y : Type u_2} [Fintype G] [Fintype Y] [DecidableEq G]
+  [DecidableEq Y] {P : Table G Y} {E : Y → Operator G} (h : IsMeasurement P E) :
+  ∃ Φ, Calibrated P Φ ∧ channelEffect Φ = E
+'QBDMathlib.Ch17.realize_measurement' depends on axioms: [propext, Classical.choice, Quot.sound]

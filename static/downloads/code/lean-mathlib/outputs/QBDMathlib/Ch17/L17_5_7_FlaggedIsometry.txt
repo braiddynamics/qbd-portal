@@ -1,0 +1,46 @@
+QBDMathlib.Ch17.L17_5_7_FlaggedIsometry
+QBDMathlib.Ch17.Offset.mark (f : Bool) (x : Half) : Side
+'QBDMathlib.Ch17.Offset.mark' does not depend on any axioms
+QBDMathlib.Ch17.Offset.drop (x : Side) : Half
+'QBDMathlib.Ch17.Offset.drop' does not depend on any axioms
+QBDMathlib.Ch17.Offset.flags (x : Side) : Bit × Bit
+'QBDMathlib.Ch17.Offset.flags' does not depend on any axioms
+QBDMathlib.Ch17.Offset.incl (f : Bool) : Matrix Side Half ℂ
+'QBDMathlib.Ch17.Offset.incl' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Offset.inclGram (f g : Bool) : (incl f).conjTranspose * incl g = if f = g then 1 else 0
+'QBDMathlib.Ch17.Offset.inclGram' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Offset.Index (b s : Bool) : Type
+'QBDMathlib.Ch17.Offset.Index' does not depend on any axioms
+QBDMathlib.Ch17.Offset.frame (d b s : Bool) : Matrix Side (Index b s) ℂ
+'QBDMathlib.Ch17.Offset.frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Offset.frameGram (d b s t : Bool) (i : Index b s) (j : Index b t) :
+  ((frame d b s).conjTranspose * frame d b t) i j = if s = t ∧ i ≍ j then 1 else 0
+'QBDMathlib.Ch17.Offset.frameGram' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Offset.prob (p : ℝ) (f : Bool) : ℝ
+'QBDMathlib.Ch17.Offset.prob' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Offset.spectrum (p : ℝ) (b s : Bool) (i : Index b s) : ℝ
+'QBDMathlib.Ch17.Offset.spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Offset.spectrumNorm (p : ℝ) (b s : Bool) : ∑ i, QBDMathlib.Ch17.Offset.spectrum p b s i = 1
+'QBDMathlib.Ch17.Offset.spectrumNorm' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Offset.Weight : Type
+'QBDMathlib.Ch17.Offset.Weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Offset.probNN (p : Weight) (f : Bool) : 0 ≤ prob p.val f
+'QBDMathlib.Ch17.Offset.probNN' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Offset.idx (b s : Bool) : Fin (Fintype.card (Index b s)) ≃ Index b s
+'QBDMathlib.Ch17.Offset.idx' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Offset.col (d b s : Bool) : Matrix Side (Fin 1 × Fin (Fintype.card (Index b s))) ℂ
+'QBDMathlib.Ch17.Offset.col' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Offset.colIso (d b s : Bool) : (col d b s).conjTranspose * col d b s = 1
+'QBDMathlib.Ch17.Offset.colIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Offset.colOrth (d b s t : Bool) (h : s ≠ t) : (col d b s).conjTranspose * col d b t = 0
+'QBDMathlib.Ch17.Offset.colOrth' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Offset.model (p : Weight) (b : Bool) : QBDMathlib.Ch16.Cut.Code Bit Side Side
+'QBDMathlib.Ch17.Offset.model' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Offset.label (p : Weight) (b : Bool) : Bit ≃ QBDMathlib.Ch16.Cut.Logical (model p b)
+'QBDMathlib.Ch17.Offset.label' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Offset.coordinates (p : Weight) (b : Bool) : Matrix World Bit ℂ
+'QBDMathlib.Ch17.Offset.coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Offset.physical (p : Weight) : Matrix World Bit ℂ
+'QBDMathlib.Ch17.Offset.physical' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Offset.flaggedIsometry (p : Weight) : (physical p).conjTranspose * physical p = 1
+'QBDMathlib.Ch17.Offset.flaggedIsometry' depends on axioms: [propext, Classical.choice, Quot.sound]

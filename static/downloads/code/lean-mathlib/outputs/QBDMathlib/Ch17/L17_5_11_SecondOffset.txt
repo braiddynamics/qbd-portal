@@ -1,0 +1,3 @@
+QBDMathlib.Ch17.L17_5_11_SecondOffset
+QBDMathlib.Ch17.Offset.secondOffset (p : Weight) : K p true = centerTerm p • 1 - gap p true • Xlog
+'QBDMathlib.Ch17.Offset.secondOffset' depends on axioms: [propext, Classical.choice, Quot.sound]

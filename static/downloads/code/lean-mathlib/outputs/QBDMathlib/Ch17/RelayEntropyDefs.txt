@@ -1,0 +1,38 @@
+bitCost : ℝ
+'QBDMathlib.Ch17.Relay.Entropy.bitCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+binary : ℝ → ℝ
+'QBDMathlib.Ch17.Relay.Entropy.binary' depends on axioms: [propext, Classical.choice, Quot.sound]
+J : ℝ → ℝ
+'QBDMathlib.Ch17.Relay.Entropy.J' depends on axioms: [propext, Classical.choice, Quot.sound]
+eta : QBDMathlib.Ch17.Marked.Region → ℝ
+'QBDMathlib.Ch17.Relay.Entropy.eta' depends on axioms: [propext, Classical.choice, Quot.sound]
+fine : ℝ → (QBDMathlib.Ch17.Marked.Label → QBDMathlib.Ch17.Marked.History) → QBDMathlib.Ch17.Relay.Tag → ℝ
+'QBDMathlib.Ch17.Relay.Entropy.fine' depends on axioms: [propext, Classical.choice, Quot.sound]
+blank : QBDMathlib.Ch17.Marked.Label → QBDMathlib.Ch17.Marked.History
+'QBDMathlib.Ch17.Relay.Entropy.blank' depends on axioms: [propext]
+record : QBDMathlib.Ch17.Holder → QBDMathlib.Ch17.Marked.Label → QBDMathlib.Ch17.Marked.History
+'QBDMathlib.Ch17.Relay.Entropy.record' depends on axioms: [propext]
+@forget : {F I : Type} → [Fintype F] → QBDMathlib.Ch16.Cut.Op (F × I) → QBDMathlib.Ch16.Cut.Op I
+'QBDMathlib.Ch17.Relay.Entropy.forget' depends on axioms: [propext, Classical.choice, Quot.sound]
+@pin : {I : Type} →
+  [DecidableEq I] →
+    I →
+      QBDMathlib.Ch16.Cut.Op QBDMathlib.Ch17.Relay.Payload → QBDMathlib.Ch16.Cut.Op (I × QBDMathlib.Ch17.Relay.Payload)
+'QBDMathlib.Ch17.Relay.Entropy.pin' depends on axioms: [propext, Classical.choice, Quot.sound]
+initial : QBDMathlib.Ch16.Cut.Op QBDMathlib.Ch17.Relay.Payload → QBDMathlib.Ch17.Relay.State
+'QBDMathlib.Ch17.Relay.Entropy.initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+@tick : {q : ℝ} →
+  0 ≤ q →
+    q ≤ 1 → QBDMathlib.Ch17.Holder → QBDMathlib.Ch16.Cut.Op QBDMathlib.Ch17.Relay.Payload → QBDMathlib.Ch17.Relay.State
+'QBDMathlib.Ch17.Relay.Entropy.tick' depends on axioms: [propext, Classical.choice, Quot.sound]
+regional : QBDMathlib.Ch17.Marked.Region → QBDMathlib.Ch17.Relay.State → ℝ
+'QBDMathlib.Ch17.Relay.Entropy.regional' depends on axioms: [propext, Classical.choice, Quot.sound]
+@change : {q : ℝ} →
+  0 ≤ q →
+    q ≤ 1 →
+      QBDMathlib.Ch17.Holder → QBDMathlib.Ch17.Marked.Region → QBDMathlib.Ch16.Cut.Op QBDMathlib.Ch17.Relay.Payload → ℝ
+'QBDMathlib.Ch17.Relay.Entropy.change' depends on axioms: [propext, Classical.choice, Quot.sound]
+dataS : QBDMathlib.Ch17.Marked.Region → QBDMathlib.Ch16.Cut.Op QBDMathlib.Ch17.Relay.Payload → Bool → ℝ
+'QBDMathlib.Ch17.Relay.Entropy.dataS' depends on axioms: [propext, Classical.choice, Quot.sound]
+conditional : QBDMathlib.Ch17.Marked.Region → QBDMathlib.Ch16.Cut.Op QBDMathlib.Ch17.Relay.Payload → ℝ
+'QBDMathlib.Ch17.Relay.Entropy.conditional' depends on axioms: [propext, Classical.choice, Quot.sound]

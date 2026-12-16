@@ -1,0 +1,43 @@
+predLabel : QBDMathlib.Ch17.Marked.Label → QBDMathlib.Ch17.Marked.Input
+'QBDMathlib.Ch17.Relay.predLabel' does not depend on any axioms
+history : Bool → QBDMathlib.Ch17.Marked.Label → QBDMathlib.Ch17.Marked.History
+'QBDMathlib.Ch17.Relay.history' depends on axioms: [propext]
+tag : QBDMathlib.Ch17.Holder →
+  Bool → QBDMathlib.Ch17.Marked.Label → QBDMathlib.Ch17.Marked.Label × QBDMathlib.Ch17.Marked.History
+'QBDMathlib.Ch17.Relay.tag' depends on axioms: [propext]
+env : QBDMathlib.Ch17.Holder → Bool → QBDMathlib.Ch17.Marked.Label → QBDMathlib.Ch17.Marked.History
+'QBDMathlib.Ch17.Relay.env' depends on axioms: [propext]
+predecessor : ∀ (q : ℝ) (g : QBDMathlib.Ch17.Marked.Input) (y : QBDMathlib.Ch17.Marked.Label),
+  QBDMathlib.Ch17.Marked.weight q g y ≠ 0 → predLabel y = g
+'QBDMathlib.Ch17.Relay.predecessor' depends on axioms: [propext, Classical.choice, Quot.sound]
+Source : Type
+'QBDMathlib.Ch17.Relay.Source' does not depend on any axioms
+Target : Type
+'QBDMathlib.Ch17.Relay.Target' does not depend on any axioms
+path : QBDMathlib.Ch17.Marked.Label → Payload → Target
+'QBDMathlib.Ch17.Relay.path' does not depend on any axioms
+@U : {q : ℝ} →
+  0 ≤ q →
+    q ≤ 1 →
+      QBDMathlib.Ch17.Holder →
+        Matrix (QBDMathlib.Ch17.Marked.Label × Payload × QBDMathlib.Ch17.Marked.Input × QBDMathlib.Ch17.Marked.Label)
+          (QBDMathlib.Ch17.Marked.Input × Payload) ℂ
+'QBDMathlib.Ch17.Relay.U' depends on axioms: [propext, Classical.choice, Quot.sound]
+@row : ∀ {q : ℝ} (h₀ : 0 ≤ q) (h₁ : q ≤ 1) (loc : QBDMathlib.Ch17.Holder) (y : QBDMathlib.Ch17.Marked.Label)
+  (p : Payload) (x : Source),
+  U h₀ h₁ loc (path y p) x = if (predLabel y, p) = x then ↑√(QBDMathlib.Ch17.Marked.weight q (predLabel y) y) else 0
+'QBDMathlib.Ch17.Relay.row' depends on axioms: [propext, Classical.choice, Quot.sound]
+@layer : {q : ℝ} → 0 ≤ q → q ≤ 1 → QBDMathlib.Ch17.Holder → Bool → Op Source → State
+'QBDMathlib.Ch17.Relay.layer' depends on axioms: [propext, Classical.choice, Quot.sound]
+@weighted : ∀ {q : ℝ} (h₀ : 0 ≤ q) (h₁ : q ≤ 1) (loc : QBDMathlib.Ch17.Holder) (second : Bool) (X : Op Source)
+  (y : QBDMathlib.Ch17.Marked.Label),
+  block (layer h₀ h₁ loc second X) (tag loc second y) =
+    ↑(QBDMathlib.Ch17.Marked.weight q (predLabel y) y) •
+      Matrix.submatrix X (Prod.mk (predLabel y)) (Prod.mk (predLabel y))
+'QBDMathlib.Ch17.Relay.weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+@protected_block : ∀ {q : ℝ} (h₀ : 0 ≤ q) (h₁ : q ≤ 1) (loc : QBDMathlib.Ch17.Holder) (second : Bool) (X : Op Source)
+  (y : QBDMathlib.Ch17.Marked.Label),
+  fq (block (layer h₀ h₁ loc second X) (tag loc second y)) =
+    ↑(QBDMathlib.Ch17.Marked.weight q (predLabel y) y) •
+      fq (Matrix.submatrix X (Prod.mk (predLabel y)) (Prod.mk (predLabel y)))
+'QBDMathlib.Ch17.Relay.protected_block' depends on axioms: [propext, Classical.choice, Quot.sound]

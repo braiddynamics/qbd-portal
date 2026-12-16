@@ -1,0 +1,11 @@
+average : ∀ (q : ℝ) (h : QBDMathlib.Ch17.Marked.Label → QBDMathlib.Ch17.Marked.History) (f : Bool → ℝ),
+  ∑ s, fine q h s * f (QBDMathlib.Ch17.Marked.closed s.1) = (1 - q) * f true + q * f false
+'QBDMathlib.Ch17.Relay.Entropy.average' depends on axioms: [propext, Classical.choice, Quot.sound]
+total : ∀ (q : ℝ) (h : QBDMathlib.Ch17.Marked.Label → QBDMathlib.Ch17.Marked.History), ∑ s, fine q h s = 1
+'QBDMathlib.Ch17.Relay.Entropy.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+history_eq : ∀ (q : ℝ) (h : QBDMathlib.Ch17.Marked.Label → QBDMathlib.Ch17.Marked.History),
+  QBDMathlib.Ch16.shannonEntropy (fine q h) = QBDMathlib.Ch16.shannonEntropy (QBDMathlib.Ch17.Marked.weight q none)
+'QBDMathlib.Ch17.Relay.Entropy.history_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+fine_entropy : ∀ (q : ℝ) (h : QBDMathlib.Ch17.Marked.Label → QBDMathlib.Ch17.Marked.History),
+  QBDMathlib.Ch16.shannonEntropy (fine q h) = J q
+'QBDMathlib.Ch17.Relay.Entropy.fine_entropy' depends on axioms: [propext, Classical.choice, Quot.sound]

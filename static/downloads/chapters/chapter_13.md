@@ -119,7 +119,7 @@ Every discrete stress-energy tensor $T_{ab}$ satisfies strict local conservation
 
 ### 13.1.2.1 Commentary: Argument Outline {#13.1.2.1}
 
-:::tip[**Structure of the Conservation of Complexity Flux Argument via Global Stationarity, Flux Separation, and Continuum Limit**]
+:::tip[**Structure of the Conservation of Complexity Flux Argument via Global Stationarity, Stationary Slot Flux, and Continuum Limit**]
 :::
 
 The argument proceeds via Direct Construction, deriving local flux conservation as the necessary consequence of thermodynamic homeostasis.
@@ -132,8 +132,8 @@ The argument proceeds via Direct Construction, deriving local flux conservation 
 │   ├── 13.1.3.2 Validation: Lean 4 and Mathlib
 │   └── 13.1.3.3 Commentary: Global Balance
 │
-├── 13.1.4 Lemma: Flux Separation (Detailed Balance)
-│   ├── 13.1.4.1 Proof: Flux Separation (Detailed Balance)
+├── 13.1.4 Lemma: Stationary Slot Flux
+│   ├── 13.1.4.1 Proof: Stationary Slot Flux
 │   ├── 13.1.4.2 Validation: Lean 4 and Mathlib
 │   └── 13.1.4.3 Commentary: Entropic Independence
 │
@@ -281,20 +281,20 @@ The Lean 4 kernel with Mathlib verifies that binary edge-occupation increments d
 
 Both an incoming addition and an outgoing addition increase total degree. Total degree therefore measures the sum of the directed occupation changes. A newly occupied slot contributes even if it was absent before the tick. Counting changes only on the pre-tick neighbor list would omit such contributions. The fixed set of potential slots supplies a common domain for the two occupation laws.
 
-The skew current uses the difference between the outgoing and incoming sums. This sign difference matters when comparing a graph degree balance with a current divergence. Under a stationary full graph law, a stronger statement follows by testing each occupation indicator separately. Both directed sums then vanish because each of their summands has zero mean change (**Flux Separation (Detailed Balance)** <Ref id="13.1.4" label="§13.1.4" />).
+The skew current uses the difference between the outgoing and incoming sums. This sign difference matters when comparing a graph degree balance with a current divergence. Under a stationary full graph law, a stronger statement follows by testing each occupation indicator separately. Both directed sums then vanish because each of their summands has zero mean change (**Stationary Slot Flux** <Ref id="13.1.4" label="§13.1.4" />).
 
 ---
 
-### 13.1.4 Lemma: Flux Separation (Detailed Balance) {#13.1.4}
+### 13.1.4 Lemma: Stationary Slot Flux {#13.1.4}
 
-:::info[**Decomposition of the Global Flux Balance Equation into Independent Directional Conservation Laws via Maximum-Entropy**]
+:::info[**Vanishing Slotwise Expected Increments and Directional Flux Sums from an Invariant Law**]
 :::
 
 Let $\pi$ be an invariant law for the graph tick on fixed potential directed slots, with integrable incoming and outgoing degrees. Then $T_{ab}=0$ for each slot, and the incoming and outgoing sums vanish separately (**Discrete Stress-Energy Tensor** <Ref id="13.1.1" label="§13.1.1" />).
 
-### 13.1.4.1 Proof: Flux Separation (Detailed Balance) {#13.1.4.1}
+### 13.1.4.1 Proof: Stationary Slot Flux {#13.1.4.1}
 
-:::tip[**Formal Demonstration of the Independence of Incoming and Outgoing Flux Constraints via the Analysis of Entropic Penalties**]
+:::tip[**Formal Derivation of Separate Outgoing and Incoming Flux Cancellation from Invariant Slot Expectations**]
 :::
 
 **I. Invariant law**
@@ -341,14 +341,14 @@ Q.E.D.
 
 ### 13.1.4.2 Type-Theoretic Validation via Lean 4 and Mathlib {#13.1.4.2}
 
-:::note[**Lean 4 Encoding of Flux Separation via Stationary Slot Balance**]
+:::note[**Lean 4 Encoding of Stationary Slot Flux via Invariant Slot Balance**]
 :::
 
-Type-theoretic certification of the separate vanishing of outgoing and incoming complexity flux sums under slot-level stationarity established in **Flux Separation (Detailed Balance)** <Ref id="13.1.4" label="§13.1.4" /> proceeds via the following verification strategy:
+Type-theoretic certification of the separate vanishing of outgoing and incoming complexity flux sums under slot-level stationarity established in **Stationary Slot Flux** <Ref id="13.1.4" label="§13.1.4" /> proceeds via the following verification strategy:
 
 1.  **Model:** A finite single-tick stochastic rewrite model satisfying slot-level stationarity, where expected birth and death probabilities balance on every directed slot.
 2.  **Certified Claims:** Slot-level stationarity forces the discrete stress-energy to vanish on every ordered pair $(a, b)$, which in turn forces both the outgoing flux sum $\sum_b T_{ab}$ and the incoming flux sum $\sum_b T_{ba}$ to vanish separately at every vertex.
-3.  **Scope Boundary:** Separate outgoing and incoming flux cancellation is conditional on slot-level stationarity (detailed balance per slot) rather than global degree stationarity alone.
+3.  **Scope Boundary:** Separate outgoing and incoming flux cancellation is conditional on slot-level stationarity under an invariant law rather than global degree stationarity alone; pairwise detailed balance (time-reversibility between graph states) is a stronger condition not assumed or proved here.
 
 ```lean
 module
@@ -382,16 +382,16 @@ end QBDMathlib.Ch13
 
 **Verification Summary:**
 
-The Lean 4 kernel with Mathlib certifies that slot-level balance annihilates every individual directed stress-energy entry, separating the global stationarity sum into independent zero-sum equations for outgoing and incoming fluxes at every vertex. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Flux Separation (Detailed Balance)** <Ref id="13.1.4" label="§13.1.4" />.
+The Lean 4 kernel with Mathlib certifies that slot-level balance annihilates every individual directed stress-energy entry, separating the global stationarity sum into independent zero-sum equations for outgoing and incoming fluxes at every vertex. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Stationary Slot Flux** <Ref id="13.1.4" label="§13.1.4" />.
 
 ### 13.1.4.3 Commentary: Entropic Independence {#13.1.4.3}
 
 :::info[**Thermodynamic Cost of Information Flow**]
 :::
 
-An invariant graph law fixes every bounded occupation expectation. This makes the mean addition and deletion probabilities agree on each slot while allowing both to be nonzero. Stationarity can coexist with microscopic turnover. The rate of occupation changes at a given slot is a different quantity from its mean signed change and can carry information that the latter loses at equilibrium.
+An invariant graph law fixes every bounded occupation expectation, forcing the mean addition and deletion probabilities to agree on each fixed slot while still permitting both rates to be strictly nonzero. Zero expected increment per fixed slot therefore coexists with nonzero microscopic turnover. The rate of occupation changes at a given slot is a distinct quantity from its mean signed change and can carry dynamical information that the mean increment loses at stationarity.
 
-This result uses the full tick law on a common set of directed slots. A fixed point of a scalar density model supplies a statement about that scalar observable, and identifying an invariant law for the graph requires separate information. The name detailed balance here refers to the slotwise result. Reversibility would impose a further condition on probabilities for pairs of graph states.
+This result uses the full invariant tick law on a common set of directed slots. A fixed point of a scalar density model constrains only that scalar observable, whereas establishing an invariant law for the full graph requires separate input. Likewise, vanishing slotwise mean flux does not establish pairwise detailed balance (time-reversibility between pairs of graph states), which is a strictly stronger condition requiring a separate proof.
 
 ---
 
@@ -427,7 +427,7 @@ $$
 
 **II. Stationary value**
 
-Under the invariant graph law, the unconditional mean changes of every fixed directed slot are zero (**Flux Separation (Detailed Balance)** <Ref id="13.1.4" label="§13.1.4" />). Consequently the projection of these means satisfies
+Under the invariant graph law, the unconditional mean changes of every fixed directed slot are zero (**Stationary Slot Flux** <Ref id="13.1.4" label="§13.1.4" />). Consequently the projection of these means satisfies
 
 $$
 \widetilde T^{(t)}_{\mu\nu}(x)
@@ -649,7 +649,7 @@ This synthesis proof establishes local flux conservation by integrating structur
 **I. Integration of Stationarity and Separation**
 The proof integrates global stationarity and detailed balance relations.
 From **Global Stationarity** <Ref id="13.1.3" label="§13.1.3" />, the total net flux through a vertex vanishes: $\sum (T_{ab} + T_{ba}) = 0$.
-With an invariant graph law, the expectation of each fixed directed occupation is constant. Its accepted mean change vanishes, so the outgoing and incoming sums vanish separately (**Flux Separation (Detailed Balance)** <Ref id="13.1.4" label="§13.1.4" />).
+With an invariant graph law, the expectation of each fixed directed occupation is constant. Its accepted mean change vanishes, so the outgoing and incoming sums vanish separately (**Stationary Slot Flux** <Ref id="13.1.4" label="§13.1.4" />).
 Combining these results yields the discrete divergence-free condition:
 
 $$
@@ -911,7 +911,7 @@ Equil: Total edges at end: 4
 ```
 
 **Conclusion:**
-The finite run gives maximum absolute outgoing and incoming sums of $0.005$ each, with $\left|\sum_b(T_{ab}+T_{ba})\right|\le0.01$ by the triangle inequality. The final edge count is four. The entries $T_{0,1}=-0.005$ and $T_{2,4}=0.005$ are signed proposal-count averages for this run. Exact vanishing in the ensemble identity uses invariance of the graph law (**Flux Separation (Detailed Balance)** <Ref id="13.1.4" label="§13.1.4" />).
+The finite run gives maximum absolute outgoing and incoming sums of $0.005$ each, with $\left|\sum_b(T_{ab}+T_{ba})\right|\le0.01$ by the triangle inequality. The final edge count is four. The entries $T_{0,1}=-0.005$ and $T_{2,4}=0.005$ are signed proposal-count averages for this run. Exact vanishing in the ensemble identity uses invariance of the graph law (**Stationary Slot Flux** <Ref id="13.1.4" label="§13.1.4" />). The numerical results validate the derivation in the Proof.
 
 ### 13.1.6.2 Type-Theoretic Validation via Lean 4 and Mathlib {#13.1.6.2}
 
@@ -1021,7 +1021,7 @@ LOCAL CONSERVATION (Detailed Balance)
 
 The local conservation of complexity flux positions the **discrete stress-energy tensor** defined in <Ref id="13.1.1" label="§13.1.1" /> as the gravitational source in the Quantum Braid Dynamics framework. Flux imbalances drive local geometric responses, mirroring the manner in which matter-energy curves spacetime in the continuum theory. In a homeostatic vacuum, a zero net flux yields a flat geometry, whereas local perturbations in complexity flux induce curvature, establishing a purely thermodynamic origin for gravitational attraction. Furthermore, as proved in **Discrete Stress-Energy Continuum Limit** <Ref id="13.1.5" label="§13.1.5" />, this discrete update flux coarse-grains smoothly into the energy-momentum tensor field $T_{\mu\nu}$ satisfying $\nabla^\mu T_{\mu\nu} = 0$.
 
-This neutral configuration establishes the cosmological vacuum stress-energy tensor $T_{\mu\nu}^{\text{vac}} = -\rho_{\text{vac}} g_{\mu\nu}$ with an exact equation of state $w = -1.000000$ and vanishing anisotropic shear stress $\Pi_{\mu\nu} = 0$, as established by the detailed balance conditions investigated in **Flux Separation (Detailed Balance)** <Ref id="13.1.4" label="§13.1.4" />. The preservation of local divergence invariance ensures that topological updates do not lead to unphysical energy generation or leakage. Furthermore, the **Global Stationarity** condition derived in <Ref id="13.1.3" label="§13.1.3" /> guarantees that the total energy flux of the network remains conserved over cosmological scales, even as local regions undergo rapid, discrete updates.
+This neutral configuration establishes the cosmological vacuum stress-energy tensor $T_{\mu\nu}^{\text{vac}} = -\rho_{\text{vac}} g_{\mu\nu}$ with an exact equation of state $w = -1.000000$ and vanishing anisotropic shear stress $\Pi_{\mu\nu} = 0$, as established by the slot-stationarity conditions in **Stationary Slot Flux** <Ref id="13.1.4" label="§13.1.4" />. The preservation of local divergence invariance ensures that topological updates do not lead to unphysical energy generation or leakage. Furthermore, the **Global Stationarity** condition derived in <Ref id="13.1.3" label="§13.1.3" /> guarantees that the total energy flux of the network remains conserved over cosmological scales, even as local regions undergo rapid, discrete updates.
 
 This stable thermodynamic substrate provides the necessary background for coupling space and matter. By showing that the discrete divergence vanishes locally as established in **Conservation of Complexity Flux** <Ref id="13.1.6" label="§13.1.6" />, we establish a firm mathematical constraint that maps directly onto the Bianchi identities of General Relativity. In the subsequent sections, we will trace how this conserved stress-energy sources the discrete Einstein tensor, forcing the emergent geometry to satisfy the Einstein field equations at the hydrodynamic limit.
 
@@ -2102,7 +2102,11 @@ In QBD, the field equations derive strictly from a **Stationary Action Principle
 :::note[**Numerical Evaluation of Ultracold Neutron Decoherence Suppression and Closed-Loop Orbital Work via Discrete Discreteness Ratios**]
 :::
 
-Verification of the quantum coherence persistence and conservative mechanics established in **Emergent Field Equations** <Ref id="13.2.2" label="§13.2.2" /> and **Variational Action Principle** <Ref id="13.2.3" label="§13.2.3" /> is based on the following numerical script:
+Verification of the quantum coherence persistence and conservative mechanics established in **Emergent Field Equations** <Ref id="13.2.6" label="§13.2.6" /> and **Variational Action Principle** <Ref id="13.2.3" label="§13.2.3" /> is based on the following protocols:
+
+1.  **Initialization:** The script assigns the discrete spacetime scale and ultracold neutron bounce parameters.
+2.  **Execution:** The solver evaluates decoherence suppression ratios and closed-loop orbital work residuals.
+3.  **Metric:** The procedure compares both residuals against experimental bounds to test conservative mechanics.
 
 ```python
 """
@@ -3201,7 +3205,7 @@ Q.E.D.
 :::note[**Evaluation of Finite-Graph Divergence via a Skew Cycle-Current Proxy**]
 :::
 
-This calculation tests finite-graph cancellation for a skew cycle-current proxy. For a three-vertex circulation, Lean 4 Core proves the same cancellation (**Emergent Field Equations** <Ref id="13.2.6.2" label="§13.2.6.2" />).
+This calculation tests finite-graph cancellation for a skew cycle-current proxy. For a three-vertex circulation, Lean 4 Core proves the same cancellation (**Discrete Divergence-Free Geometry** <Ref id="13.3.6" label="§13.3.6" />). This numerical verification is based on the following protocols:
 
 1.  **Conserved Flux Generation:** The algorithm constructs regular graphs and injects strictly conserved stress-energy flux configurations generated from closed cycle flows.
 2.  **Proxy Construction:** The protocol multiplies the conserved flux by the Einstein-Hilbert coupling constant to form a skew proxy.
@@ -3291,7 +3295,7 @@ RESULT: Divergence vanishes to machine precision.
 ```
 
 **Conclusion:**
-The skew proxy has zero row sums up to floating-point roundoff at the tested sizes because each cycle contributes equal incoming and outgoing flux at every vertex it visits. The thermodynamic-limit result for the symmetric Einstein tensor uses the uniform bound in **Bianchi Error Scaling** <Ref id="13.3.5" label="§13.3.5" />.
+The skew proxy has zero row sums up to floating-point roundoff at the tested sizes because each cycle contributes equal incoming and outgoing flux at every vertex it visits. The thermodynamic-limit result for the symmetric Einstein tensor uses the uniform bound in **Bianchi Error Scaling** <Ref id="13.3.5" label="§13.3.5" />. The numerical results validate the derivation in the Proof.
 
 ### 13.3.6.2 Type-Theoretic Validation via Lean 4 and Mathlib {#13.3.6.2}
 

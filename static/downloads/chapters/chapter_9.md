@@ -280,7 +280,7 @@ Lean certifies the rank bound by extracting the imaginary diagonal entries of a 
 
 As established in **Rank Conditions** <Ref id="9.1.2" label="§9.1.2" />, a hard, non-negotiable lower bound is placed on the complexity of the unifying gauge group. In Lie algebra theory, the "rank" of a group corresponds directly to the number of mutually commuting generators. In physics terms this translates to the number of quantum numbers that can be simultaneously conserved and measured. The Standard Model requires the conservation of four distinct charges: the two diagonal generators of color ($T_3, T_8$), the third component of weak isospin ($T_3$), and the hypercharge ($Y$). This implies that the "diagonal bandwidth" of the unification group must be at least 4.
 
-This constraint is not merely an algebraic technicality; it is a topological constraint on the connectivity of the underlying braid. If the group had a rank of 3 (like $SU(4)$), it would be geometrically impossible to distinguish a quark from a lepton while simultaneously maintaining color conservation; the "address space" of the particle would be too small to encode all necessary information. <Cite id="A.106" label="(Sachs, 1962)" /> systematically explored the properties of graph spectra related to Lie algebras, providing the mathematical groundwork for linking the discrete connectivity of graphs to the continuous symmetries of rank-constrained groups. His work illustrates that the dimensionality of the "hole structure" in the graph (the rank) dictates the complexity of the symmetries it can support. Consequently, the minimal simple group that satisfies this rank-4 condition is $SU(5)$. This provides a group-theoretical justification for the 5-ribbon braid model: fewer than 5 ribbons cannot generate enough diagonal operators to label the particles of the Standard Model.
+This constraint is not merely an algebraic technicality; it is a topological constraint on the connectivity of the underlying braid. If the group had a rank of 3 (like $SU(4)$), it would be geometrically impossible to distinguish a quark from a lepton while simultaneously maintaining color conservation; the "address space" of the particle would be too small to encode all necessary information. <Cite id="A.117" label="(Sachs, 1962)" /> systematically explored the properties of graph spectra related to Lie algebras, providing the mathematical groundwork for linking the discrete connectivity of graphs to the continuous symmetries of rank-constrained groups. His work illustrates that the dimensionality of the "hole structure" in the graph (the rank) dictates the complexity of the symmetries it can support. Consequently, the minimal simple group that satisfies this rank-4 condition is $SU(5)$. This provides a group-theoretical justification for the 5-ribbon braid model: fewer than 5 ribbons cannot generate enough diagonal operators to label the particles of the Standard Model.
 
 The rank comparison applies to the compact gauge-group embedding stated in the argument. A finite central quotient of the Standard Model product changes its global topology but not its Lie-algebra rank, so the same lower bound remains available at that level. Rank sufficiency is only a necessary condition: it does not identify a unique target group, produce a chiral matter representation or establish anomaly cancellation for any proposed physical spectrum.
 
@@ -713,7 +713,7 @@ Lean certifies the Weyl-group criterion for each of the five classified types. S
 
 The selection rule concerns irreducible representations of compact groups. The rank-four list contains five simple Lie types. In the four eliminated cases the longest Weyl element acts by negation on the whole weight space, so dualization leaves every allowed highest weight unchanged. This covers both the real and pseudoreal possibilities, including the vector and spin representations in type $D_4$.
 
-For type $A_4$ the central action distinguishes the fundamental from its conjugate. That provides the required complex representation for the specified filter. Establishing a physical unification model further requires a matter assignment and a representation of microscopic dynamics. The filter isolates the rank-four candidate under that requirement (**Candidate Elimination** <Ref id="9.1.4" label="§9.1.4" />). [Highest weights and dual representations](https://ocw.mit.edu/courses/18-755-lie-groups-and-lie-algebras-ii-spring-2024/resources/lecture-notes/)
+For type $A_4$ the central action distinguishes the fundamental from its conjugate <Cite id="A.45" label="(Etingof, 2024)" />. That provides the required complex representation for the specified filter. The defining representation and its dual carry inverse characters of the center of $SU(5)$, which are distinct on a generator. Establishing a physical unification model further requires a matter assignment and a representation of microscopic dynamics. The filter isolates the rank-four candidate under that requirement (**Candidate Elimination** <Ref id="9.1.4" label="§9.1.4" />).
 
 ---
 
@@ -1067,7 +1067,7 @@ THE PENTA-RIBBON BRAID (SU(5) Topology)
 
 The five-strand braid supplies the topological setting for the candidate represented sector (**Penta-Ribbon** <Ref id="9.2.1" label="§9.2.1" />). The model proposes a common ribbon structure for the matter multiplets, but the five-coordinate representation and its physical interpretation require explicit encoding data. The four adjacency labels index neighboring exchange directions. The enlarged compact Lie algebra additionally requires the admitted diagonal imbalance controls; four symmetric exchanges alone have the smaller ten-dimensional closure.
 
-This approach resonates with the seminal work of <Cite id="A.128" label="(Witten, 1989)" />, who demonstrated how Chern-Simons theory on 3-manifolds (specifically the knot complement) generates the quantum invariants of knots. Witten effectively linked the topology of braids to the Hilbert spaces of quantum field theories. In QBD, this relationship is inverted: the "quantum field" is simply the local state of the graph, and the "knot invariants" (like crossing number and writhe) become the conserved quantum numbers of the particle (mass, charge, spin). By defining matter this way, the theory moves away from point particles to extended, relational structures. A "particle" is no longer a dimensionless dot; it is a specific, stable braiding pattern of this 5-strand cable. Through the **Principle of Unique Causality (PUC)** <Ref id="2.3.4" label="§2.3.4" />, this cable is prevented from tangling into acausal knots (closed timelike curves), preserving the logical consistency of the particle's history.
+This approach resonates with the seminal work of <Cite id="A.145" label="(Witten, 1989)" />, who demonstrated how Chern-Simons theory on 3-manifolds (specifically the knot complement) generates the quantum invariants of knots. Witten effectively linked the topology of braids to the Hilbert spaces of quantum field theories. In QBD, this relationship is inverted: the "quantum field" is simply the local state of the graph, and the "knot invariants" (like crossing number and writhe) become the conserved quantum numbers of the particle (mass, charge, spin). By defining matter this way, the theory moves away from point particles to extended, relational structures. A "particle" is no longer a dimensionless dot; it is a specific, stable braiding pattern of this 5-strand cable. Through the **Principle of Unique Causality (PUC)** <Ref id="2.3.4" label="§2.3.4" />, this cable is prevented from tangling into acausal knots (closed timelike curves), preserving the logical consistency of the particle's history.
 
 ---
 
@@ -1761,7 +1761,7 @@ Q.E.D.
 :::note[**Verification of Diagonal Intertwining on Both Encodings via Exact Arithmetic**]
 :::
 
-Verification of the relations established in the **Diagonal Encoded Action** <Ref id="9.2.7.1" label="§9.2.7.1" /> is based on the following protocols: The graph inputs are exactly the two defined candidate word families (**Candidate Ribbon Encoding** <Ref id="9.2.2" label="§9.2.2" />).
+Verification of the relations established in the **Diagonal Encoded Action** <Ref id="9.2.7.1" label="§9.2.7.1" /> is based on the following protocols: The graph inputs are exactly the two defined candidate word families (**Candidate Ribbon Encoding** <Ref id="9.2.2" label="§9.2.2" />). This numerical verification is based on the following protocols:
 
 1.  **Encoding:** The standalone calculation builds the five $35$-vertex occupation patch graphs and the five $130$-vertex signed-rung graphs with active bits defined relative to the baseline `0x99`.
 2.  **Comparison:** Exact sparse matrix and rational evaluations check $\widehat N_r|G_j\rangle = \delta_{rj}|G_j\rangle$ and verify the intertwining identities $\widehat Z_k W = W Z_k$ across all four adjacent pairs $k = 1, \ldots, 4$.
@@ -2182,7 +2182,7 @@ Q.E.D.
 :::note[**Verification of Zero Off-Code Action via Exact Arithmetic**]
 :::
 
-Verification of the relations established in the **Diagonal Sector Preservation** <Ref id="9.2.8.1" label="§9.2.8.1" /> is based on the following protocols: The zero-leakage calculation uses the same five selected words and isometry (**Candidate Ribbon Encoding** <Ref id="9.2.2" label="§9.2.2" />).
+Verification of the relations established in the **Diagonal Sector Preservation** <Ref id="9.2.8.1" label="§9.2.8.1" /> is based on the following protocols: The zero-leakage calculation uses the same five selected words and isometry (**Candidate Ribbon Encoding** <Ref id="9.2.2" label="§9.2.2" />). This numerical verification is based on the following protocols:
 
 1.  **Encoding:** The standalone calculation fixes the $5$-state isometry $W$ and projector $P_5 = WW^\dagger$ over the $32$-dimensional occupation register alongside the five $40$-bit rung codewords.
 2.  **Comparison:** Exact symbolic arithmetic evaluates $(I - P_5)\widehat Z_k W = 0$, $[P_5, \widehat Z_k] = 0$, and $e^{it\widehat Z_k}W = W e^{itZ_k}$ on the occupation register, and verifies operator bounds and off-code orthogonality across single-bit flip perturbations of the rung codewords.
@@ -2415,7 +2415,7 @@ Q.E.D.
 :::note[**Verification of Signed Stabilizer Commutation via Exact Arithmetic**]
 :::
 
-Verification of the relations established in the **Constraint Compatibility** <Ref id="9.2.9.1" label="§9.2.9.1" /> is based on the following protocols: The reference signs and module words are fixed by the candidate data (**Candidate Ribbon Encoding** <Ref id="9.2.2" label="§9.2.2" />).
+Verification of the relations established in the **Constraint Compatibility** <Ref id="9.2.9.1" label="§9.2.9.1" /> is based on the following protocols: The reference signs and module words are fixed by the candidate data (**Candidate Ribbon Encoding** <Ref id="9.2.2" label="§9.2.2" />). This numerical verification is based on the following protocols:
 
 1.  **Encoding:** The standalone calculation fixes the five signed-rung codewords relative to `0x99` and constructs all $35$ signed stabilizer checks $S_{rm}$.
 2.  **Comparison:** Bitwise parity evaluation tests $S_{rm}|G_j\rangle = +|G_j\rangle$ across all five codewords and checks Pauli-$Z$ XOR commutativity across all $40$ edge bits.
@@ -2956,7 +2956,7 @@ Q.E.D.
 :::note[**Verification of Exact SU(5) Closure via Exact Arithmetic**]
 :::
 
-Verification of the relations established in the **Closed Lie Algebra** <Ref id="9.2.11.1" label="§9.2.11.1" /> is based on the following protocols: The input is the enlarged adjacent matrix family at five coordinates (**Adjacent Generator Family** <Ref id="8.2.1" label="§8.2.1" />).
+Verification of the relations established in the **Closed Lie Algebra** <Ref id="9.2.11.1" label="§9.2.11.1" /> is based on the following protocols: The input is the enlarged adjacent matrix family at five coordinates (**Adjacent Generator Family** <Ref id="8.2.1" label="§8.2.1" />). This numerical verification is based on the following protocols:
 
 1.  **Encoding:** The standalone calculation defines $A_1, \ldots, A_4$ and $C_1, \ldots, C_4$ in $M_5(\mathbb{C})$ and computes all nested commutators $B_k, F_{pq}, S_{pq}, H_p$ from the proof construction.
 2.  **Comparison:** Exact rational rank verification confirms $\dim_{\mathbb{R}} \operatorname{span}\{F_{pq}, S_{pq}, H_p\} = 24$ along with the $8 + 3 + 1 + 12$ block split and zero symbolic residual $R - M = 0$ for an arbitrary $M \in \mathfrak{su}(5)$.
@@ -4417,7 +4417,7 @@ The machine-checked proofs establish the $3 + 2$ block decomposition of the anti
 :::info[**Interpretation of unlinked candidate states via the dual representation**]
 :::
 
-The three color and two weak coordinates of **Anti-Fundamental Multiplet** <Ref id="9.2.12" label="§9.2.12" /> reproduce the usual branching with the standard hypercharge assignment. The proof uses linear functionals on a fundamental space. To realize them by unlinked graph states, the proposed five states must carry the dual action under a specified graph-to-representation map. A spatial reversal would require its own intertwining check. [Georgi and Glashow's original SU(5) model](https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.32.438)
+The three color and two weak coordinates of **Anti-Fundamental Multiplet** <Ref id="9.2.12" label="§9.2.12" /> reproduce the usual branching with the standard hypercharge assignment <Cite id="A.52" label="(Georgi & Glashow, 1974)" />. The proof uses linear functionals on a fundamental space. To realize them by unlinked graph states, the proposed five states must carry the dual action under a specified graph-to-representation map. The three color coordinates transform in the conjugate color representation, and the two weak coordinates form a doublet. A spatial reversal would require its own intertwining check.
 
 The candidate parallel unlinked diagram has no inter-ribbon crossings and zero pairwise linking numbers. Its crossing contribution to a nonnegative linear crossing cost is therefore zero. This cost comparison concerns the assigned diagram. The dual action, stability, and intrinsic writhe contributions to mass are separate inputs in the physical identification.
 
@@ -6177,7 +6177,7 @@ def quarkLeptonChange (lepton : Bool) : ℚ × ℚ :=
 
 The **Leptoquark Processes** <Ref id="9.4.1" label="§9.4.1" /> introduces the "X and Y bosons," the legendary force carriers of Grand Unification. In standard models, these are massive particles. In QBD, they are demystified as specific, transient rewrite operations ($\mathcal{R}_{LQ}$). They are not particles that "live" in the vacuum like electrons; they are high-energy events that bridge the gap between the color sectors (ribbons 1-3) and the weak sectors (ribbons 4-5).
 
-An X-boson event is literally the process of a color ribbon twisting into a weak ribbon. This explains why they mediate proton decay: they allow a quark (color ribbon) to transform into a lepton (weak ribbon), violating baryon number. Their immense mass ($10^{15}$ GeV) reflects the immense topological "tension" required to execute this cross-sector twist in the rigid low-energy vacuum. This transient nature aligns with the concept of "virtual particles" in QFT but gives it a rigorous topological definition: they are non-local graph updates that cannot persist as stable structures. <Cite id="A.13" label="(Baader & Nipkow, 1998)" /> discuss the termination properties of rewrite systems; here, the "termination" of a leptoquark process is immediate because the resulting topology is unstable in the low-temperature vacuum, decaying back into separate color and weak sectors.
+An X-boson event is literally the process of a color ribbon twisting into a weak ribbon. This explains why they mediate proton decay: they allow a quark (color ribbon) to transform into a lepton (weak ribbon), violating baryon number. Their immense mass ($10^{15}$ GeV) reflects the immense topological "tension" required to execute this cross-sector twist in the rigid low-energy vacuum. This transient nature aligns with the concept of "virtual particles" in QFT but gives it a rigorous topological definition: they are non-local graph updates that cannot persist as stable structures. <Cite id="A.15" label="(Baader & Nipkow, 1998)" /> discuss the termination properties of rewrite systems; here, the "termination" of a leptoquark process is immediate because the resulting topology is unstable in the low-temperature vacuum, decaying back into separate color and weak sectors.
 
 ---
 
@@ -6607,7 +6607,7 @@ The forbidden-region integral supplies a positive action for the suppression bou
 :::info[**Interpretation of the split via endpoint costs and an effective escape path**]
 :::
 
-The pair count in **Fragmentation Tunneling** <Ref id="9.4.4" label="§9.4.4" /> concerns the specified $3+2$ graph model. It accounts for six cross-sector links and preserves whatever intra-sector links are present. The positive endpoint cost gap compares the two modeled configurations. The effective barrier calculation starts from an admitted path and requires its width, potential and effective mass. [Semiclassical tunneling derivation](https://ocw.mit.edu/courses/8-06-quantum-physics-iii-spring-2018/bf207c35150e1f5d93ef05d4664f406d_MIT8_06S18ch3.pdf)
+The pair count in **Fragmentation Tunneling** <Ref id="9.4.4" label="§9.4.4" /> concerns the specified $3+2$ graph model. It accounts for six cross-sector links and preserves whatever intra-sector links are present. The positive endpoint cost gap compares the two modeled configurations. The effective barrier calculation starts from an admitted path and requires its width, potential and effective mass. The standard semiclassical comparison is the WKB barrier approximation in Chapter 3 of Zwiebach’s notes <Cite id="A.151" label="(Zwiebach, 2018)" />.
 
 Identifying this split with dynamical symmetry breaking requires the action on the physical states through the transition. A comparison with other splits also requires their own legal histories and barrier costs. A single ribbon may admit a local relaxation in the sector of **Exclusion of Single-Ribbon** <Ref id="6.2.4" label="§6.2.4" />, which addresses its subsequent persistence. The existence of a transient one-ribbon product is a separate admission question.
 
@@ -7049,7 +7049,7 @@ Q.E.D.
 :::note[**Computational Verification of the EFT Decay Rate Tension through EFT Rate Calculation**]
 :::
 
-Numerical verification of the nominal EFT lifetime and its sensitivity to the mediator inputs (**Tension Verification** <Ref id="9.5.2" label="§9.5.2" />) (**Proton Stability** <Ref id="9.5.1" label="§9.5.1" />) is based on the following protocols:
+Numerical verification of the nominal EFT lifetime and its sensitivity to the mediator inputs (**Tension Verification** <Ref id="9.5.2.1" label="§9.5.2.1" />) (**Proton Stability** <Ref id="9.5.1" label="§9.5.1" />) is based on the following protocols:
 
 1.  **Parameter Definition:** The algorithm sets the standard GUT parameters: coupling $\alpha_{GUT} \approx 1/42$, proton mass $m_p \approx 0.938$ GeV, and X-boson mass $M_X \approx 10^{15}$ GeV.
 2.  **Rate Computation:** The protocol calculates the decay rate $\Gamma_p \propto \alpha^2 m_p^5 / M_X^4$ and converts this to a lifetime $\tau_p$ in years.
@@ -7206,7 +7206,7 @@ log₁₀(τ_p)  Count Percentage
 ```
 
 **Conclusion:**
-The base calculation yields a partial lifetime of $5.07\times10^{31}$ years and a shortfall factor of approximately 474 at the nominal inputs. The parameter sweep gives a median of $4.98\times10^{33}$ years and 39.9% of the samples exceed the experimental threshold. These figures describe the stated mass grid and coupling draws.
+The base calculation yields a partial lifetime of $5.07\times10^{31}$ years and a shortfall factor of approximately 474 at the nominal inputs. The parameter sweep gives a median of $4.98\times10^{33}$ years and 39.9% of the samples exceed the experimental threshold. These figures describe the stated mass grid and coupling draws. The numerical results validate the derivation in the Proof.
 
 ### 9.5.2.3 Type-Theoretic Validation via Lean 4 and Mathlib {#9.5.2.3}
 
@@ -7329,7 +7329,7 @@ The machine-checked proofs establish the EFT proton-lifetime bounds, derive the 
 :::info[**Nominal Proton-Decay Tension and Mediator-Mass Dependence**]
 :::
 
-The experimental input is the Super-Kamiokande lower bound on the partial lifetime for the $p\to e^+\pi^0$ channel at 90% confidence. The comparison takes the mediator mass and coupling of the nominal benchmark as fixed. A topological knot barrier supplies the missing rate suppression in the barrier model when its action exceeds the threshold derived for that benchmark. [Super-Kamiokande measurement](https://arxiv.org/abs/2010.16098)
+The experimental input is the Super-Kamiokande lower bound on the partial lifetime for the $p\to e^+\pi^0$ channel at 90% confidence <Cite id="A.130" label="(Takenaka et al., 2020)" />. The comparison takes the mediator mass and coupling of the nominal benchmark as fixed. A topological knot barrier supplies the missing rate suppression in the barrier model when its action exceeds the threshold derived for that benchmark.
 
 At fixed $\alpha=1/42$ and fixed proton mass, the unsuppressed lifetime at another mediator mass is $\tau_0(M_X/10^{15}\,\text{GeV})^4$. Solving for the mass that gives lifetime $L$ yields $10^{15}(L/\tau_0)^{1/4}\,\text{GeV}\simeq4.6653\times10^{15}\,\text{GeV}$. The neighboring sweep extends above that mass and varies the coupling as well. Its 39.9% above the experimental limit describes those sampled parameter combinations. Any bound over a physical unification window requires a separate restriction on the allowed masses and couplings (**EFT Rate Calculation** <Ref id="9.5.2.2" label="§9.5.2.2" />).
 
@@ -7623,7 +7623,7 @@ $$
 \end{aligned}
 $$
 
-For comparison use the $90\%$ confidence lower limit $L=2.4\times10^{34}\,\mathrm{yr}$ for this channel. [Super-Kamiokande proton-decay search](https://doi.org/10.1103/PhysRevD.102.112011)
+For comparison use the $90\%$ confidence lower limit $L=2.4\times10^{34}\,\mathrm{yr}$ for this channel <Cite id="A.130" label="(Takenaka et al., 2020)" />.
 
 **II. Modeled Action and Rate**
 
@@ -7784,7 +7784,7 @@ The fourth-power lifetime law certifies the unsuppressed threshold independently
 :::note[**Proton Decay**]
 :::
 
-The normalized EFT benchmark at $M_X=10^{15}\,\mathrm{GeV}$ and $\alpha=1/42$ gives a partial lifetime for $p\to e^+\pi^0$ of about $5.07\times10^{31}\,\mathrm{yr}$. The comparison with $2.4\times10^{34}\,\mathrm{yr}$ requires a rate suppression factor below about $1/474$ at that point (**Tension Verification** <Ref id="9.5.2" label="§9.5.2" />). [Super-Kamiokande proton-decay search](https://doi.org/10.1103/PhysRevD.102.112011)
+The normalized EFT benchmark at $M_X=10^{15}\,\mathrm{GeV}$ and $\alpha=1/42$ gives a partial lifetime for $p\to e^+\pi^0$ of about $5.07\times10^{31}\,\mathrm{yr}$. The measured lower limit is $2.4\times10^{34}\,\mathrm{yr}$ <Cite id="A.130" label="(Takenaka et al., 2020)" />. Comparing the benchmark with that limit requires a rate suppression factor below about $1/474$ at that point (**Tension Verification** <Ref id="9.5.2" label="§9.5.2" />).
 
 With the same coupling, a mediator mass above about $4.67\times10^{15}\,\mathrm{GeV}$ gives an unsuppressed lifetime above the reference through the $M_X^4$ dependence. In the specified sweep, which also varies the coupling, 39.9% of the sampled pairs already exceed the reference (**EFT Rate Calculation** <Ref id="9.5.2.2" label="§9.5.2.2" />). That fraction describes the chosen grid and draws.
 
@@ -7880,7 +7880,7 @@ THE NEUTRINO: FOLDED BRAID TOPOLOGY
 
 The **Folded Topology** <Ref id="9.6.1" label="§9.6.1" /> introduces the topological structure of the neutrino: the "Folded Braid." Unlike charged leptons, which are open braids connecting infinity to infinity, the neutrino is defined as a loop structure where a braid segment ($\beta_+$) is joined to its anti-braid ($\beta_-$). This folding creates a "neutral" object, the twists cancel out globally ($Q=0$).
 
-Topologically, it is the simplest possible closed loop one can form in the graph. The left segment $\beta_+$ (exhibiting positive writhe from overcrossings) and right segment $\beta_-$ (exhibiting negative writhe from undercrossings) meet at a central fold vertex, ensuring that opposing writhes cancel globally ($w_{\text{total}} = 0$) to yield electric neutrality ($Q=0$), while local symmetries among the three-ribbon segments guarantee color singlet invariance. The strain at the fold vortex introduces minimal non-zero complexity for stability, enforcing a Majorana-like pairing. This minimality explains why neutrinos are so light and ghostly; lacking open ends to hook into the electromagnetic field, they slip through the causal web as self-contained topological bubbles, resonating with the foundational structures explored by <Cite id="A.108" label="(Sati & Schreiber, 2025)" /> in their "quantum monadology," where fundamental units are self-contained, indivisible entities.
+Topologically, it is the simplest possible closed loop one can form in the graph. The left segment $\beta_+$ (exhibiting positive writhe from overcrossings) and right segment $\beta_-$ (exhibiting negative writhe from undercrossings) meet at a central fold vertex, ensuring that opposing writhes cancel globally ($w_{\text{total}} = 0$) to yield electric neutrality ($Q=0$), while local symmetries among the three-ribbon segments guarantee color singlet invariance. The strain at the fold vortex introduces minimal non-zero complexity for stability, enforcing a Majorana-like pairing. This minimality explains why neutrinos are so light and ghostly; lacking open ends to hook into the electromagnetic field, they slip through the causal web as self-contained topological bubbles, resonating with the foundational structures explored by <Cite id="A.119" label="(Sati & Schreiber, 2025)" /> in their "quantum monadology," where fundamental units are self-contained, indivisible entities.
 
 ---
 
@@ -9244,7 +9244,7 @@ $$
 
 **IV. Oscillation Comparison**
 
-The atmospheric benchmark is a difference of squared masses, $|\Delta m^2|\simeq2.4\times10^{-3}\,\mathrm{eV}^2$. [Super-Kamiokande atmospheric analysis](https://doi.org/10.1103/PhysRevD.109.072014)
+The atmospheric benchmark is a difference of squared masses, $|\Delta m^2|\simeq2.4\times10^{-3}\,\mathrm{eV}^2$ <Cite id="A.140" label="(Wester et al., 2024)" />.
 
 Its square root is $\sqrt{2.4\times10^{-3}}\,\mathrm{eV}\simeq0.0490\,\mathrm{eV}$. If a modeled mass $m_i$ is assigned to the lighter member of that pair, the other member must satisfy
 
@@ -9262,7 +9262,7 @@ Q.E.D.
 :::note[**Verification of the Two-State Benchmark via Exact Eigenvalue and Unit Conversion**]
 :::
 
-The calculation uses the exponential **Planck Anchor** <Ref id="9.6.8" label="§9.6.8" /> and evaluates the two-state mass in **Seesaw Dynamics** <Ref id="9.6.4" label="§9.6.4" />.
+The calculation uses the exponential **Planck Anchor** <Ref id="9.6.8.1" label="§9.6.8.1" /> and evaluates the two-state mass in **Seesaw Dynamics** <Ref id="9.6.4" label="§9.6.4" />. This numerical verification is based on the following protocols:
 
 1.  **Scale Calibration:** Evaluate the unit-prefactor heavy mass and divide the prescribed $2.36\times10^{16}\,\mathrm{GeV}$ by it to obtain the matched prefactor.
 2.  **Light Mass:** Set $m_D=yv$ and use the rationalized light eigenvalue to avoid subtracting two nearly equal heavy-scale quantities. Report $(m_D/M_R)^2$ as the relative error bound for the leading approximation.
@@ -9327,7 +9327,7 @@ Square-root scale: 4.898979E-2 eV
 ```
 
 **Conclusion:**
-The unit-prefactor anchor gives $1.2295\times10^{16}\,\mathrm{GeV}$. The prescribed heavy mass requires $A\simeq1.9195$ and gives light masses of $0.6411\,\mathrm{meV}$ at $y=0.50$ and $2.5642\,\mathrm{meV}$ at $y=1$. The atmospheric reference is a difference of squared masses. The program evaluates a single light eigenvalue for each separate Yukawa input, with separate benchmark rows for the different inputs.
+The unit-prefactor anchor gives $1.2295\times10^{16}\,\mathrm{GeV}$. The prescribed heavy mass requires $A\simeq1.9195$ and gives light masses of $0.6411\,\mathrm{meV}$ at $y=0.50$ and $2.5642\,\mathrm{meV}$ at $y=1$. The atmospheric reference is a difference of squared masses. The program evaluates a single light eigenvalue for each separate Yukawa input, with separate benchmark rows for the different inputs. The numerical results validate the derivation in the Proof.
 
 ### 9.6.9.2 Type-Theoretic Validation via Lean 4 and Mathlib {#9.6.9.2}
 
@@ -9517,7 +9517,7 @@ The two-state neutrino model gives a suppressed light eigenvalue once the mass e
 \newpage
 # References
 
-### 13. **Baader, F., & Nipkow, T. (1998).** {#A.13}
+### 15. **Baader, F., & Nipkow, T. (1998).** {#A.15}
 **"Term Rewriting and All That"**
     * **Link:** [http://dx.doi.org/10.1017/CBO9781139172752](http://dx.doi.org/10.1017/CBO9781139172752)
 
@@ -9530,7 +9530,7 @@ QBD operates as a discrete dynamical system driven by graph rewriting. In Chapte
 
 ---
 
-### 28. **Coleman, S. (1977).** {#A.28}
+### 32. **Coleman, S. (1977).** {#A.32}
 **"The Uses of Instantons"**
     * **Link:** [http://www.physics.mcgill.ca/~jcline/742/Coleman-Instantons.pdf](http://www.physics.mcgill.ca/~jcline/742/Coleman-Instantons.pdf)
 
@@ -9543,7 +9543,35 @@ Instantons are the continuous analogs of the non-perturbative transition operati
 
 ---
 
-### 81. **Maldacena, J. M. (1998).** {#A.81}
+### 45. **Etingof, P. (2024).** {#A.45}
+**"Maximal Root, Exponents, Coxeter Numbers, Dual Representations"**
+- *MIT OpenCourseWare, 18.755, Lecture 6*
+    * **Link:** [https://ocw.mit.edu/courses/18-755-lie-groups-and-lie-algebras-ii-spring-2024/resources/mit18_755_s24_lec06_pdf/](https://ocw.mit.edu/courses/18-755-lie-groups-and-lie-algebras-ii-spring-2024/resources/mit18_755_s24_lec06_pdf/)
+
+
+**Overview:**
+Explains how the highest weight of a dual representation is determined from the original representation.
+
+**Relevance to QBD:**
+Chapter 9 uses this representation-theoretic distinction in its type A comparison.
+
+---
+
+### 52. **Georgi, H., & Glashow, S. L. (1974).** {#A.52}
+**"Unity of All Elementary-Particle Forces"**
+- *Physical Review Letters, 32, 438–441*
+    * **Link:** [https://doi.org/10.1103/PhysRevLett.32.438](https://doi.org/10.1103/PhysRevLett.32.438)
+
+
+**Overview:**
+Introduces an SU(5) gauge unification model and its matter assignments.
+
+**Relevance to QBD:**
+Chapter 9 uses the conventional matter assignment for comparison with the proposed graph representation.
+
+---
+
+### 90. **Maldacena, J. M. (1998).** {#A.90}
 **"The Large N Limit of Superconformal Field Theories and Supergravity"**
     * **Link:** [https://arxiv.org/abs/hep-th/9711200](https://arxiv.org/abs/hep-th/9711200)
 
@@ -9556,7 +9584,7 @@ This seminal duality provides the central conceptual paradigm for the holographi
 
 ---
 
-### 106. **Sachs, H. (1962).** {#A.106}
+### 117. **Sachs, H. (1962).** {#A.117}
 **"Über selbstkomplementäre Graphen"**
 - *Publicationes Mathematicae Debrecen*, 9, 270-288
     * **Link:** [https://scispace.com/pdf/uber-selbstkomplementare-graphen-2cpuwz9n.pdf](https://scispace.com/pdf/uber-selbstkomplementare-graphen-2cpuwz9n.pdf)
@@ -9570,7 +9598,7 @@ This reference is necessary for the tripartite braid audits conducted in Chapter
 
 ---
 
-### 108. **Sati, H., & Schreiber, U. (2025).** {#A.108}
+### 119. **Sati, H., & Schreiber, U. (2025).** {#A.119}
 **"The quantum monadology"**
     * **Link:** [https://ncatlab.org/schreiber/files/QuantumMonadology-250718.pdf](https://ncatlab.org/schreiber/files/QuantumMonadology-250718.pdf)
 
@@ -9583,7 +9611,35 @@ This categorical formulation is indispensable for the relational model defined i
 
 ---
 
-### 128. **Witten, E. (1989).** {#A.128}
+### 130. **Takenaka, A., et al. (2020).** {#A.130}
+**"Search for proton decay via p → e⁺π⁰ and p → μ⁺π⁰ with an enlarged fiducial volume in Super-Kamiokande I-IV"**
+- *Physical Review D, 102, 112011*
+    * **Link:** [https://doi.org/10.1103/PhysRevD.102.112011](https://doi.org/10.1103/PhysRevD.102.112011)
+
+
+**Overview:**
+Reports lower limits on two proton-decay partial lifetimes at 90% confidence.
+
+**Relevance to QBD:**
+Chapter 9 uses the measured lower limit for the positron channel to benchmark its model.
+
+---
+
+### 140. **Wester, T., et al. (2024).** {#A.140}
+**"Atmospheric neutrino oscillation analysis with neutron tagging and an expanded fiducial volume in Super-Kamiokande I-V"**
+- *Physical Review D, 109, 072014*
+    * **Link:** [https://doi.org/10.1103/PhysRevD.109.072014](https://doi.org/10.1103/PhysRevD.109.072014)
+
+
+**Overview:**
+Reports fits to atmospheric neutrino oscillation data collected by Super-Kamiokande.
+
+**Relevance to QBD:**
+Chapter 9 uses the atmospheric mass-squared splitting in Table V for its oscillation comparison.
+
+---
+
+### 145. **Witten, E. (1989).** {#A.145}
 **"Quantum Field Theory and the Jones Polynomial"**
     * **Link:** [https://projecteuclid.org/journals/communications-in-mathematical-physics/volume-121/issue-3/Quantum-field-theory-and-the-Jones-polynomial/cmp/1104178138.full](https://projecteuclid.org/journals/communications-in-mathematical-physics/volume-121/issue-3/Quantum-field-theory-and-the-Jones-polynomial/cmp/1104178138.full)
 
@@ -9593,3 +9649,17 @@ Witten constructs topological quantum field theory (TQFT) by showing that the Jo
 
 **Relevance to QBD:**
 This seminal TQFT construction is the direct algebraic precursor to the particle braid formulations developed in Chapter 6. In QBD, the stable particle states are represented by braids whose physical amplitudes are governed by Chern-Simons topological invariants. Witten's results connect low-dimensional topology to our emergent quantum particles.
+
+---
+
+### 151. **Zwiebach, B. (2018).** {#A.151}
+**"Quantum Physics III lecture notes"**
+- *MIT OpenCourseWare, 8.06, Chapters 3–4*
+    * **Link:** [https://ocw.mit.edu/courses/8-06-quantum-physics-iii-spring-2018/](https://ocw.mit.edu/courses/8-06-quantum-physics-iii-spring-2018/)
+
+
+**Overview:**
+Chapter 3 develops the WKB approximation and tunneling. Chapter 4 develops time-dependent perturbation theory and Fermi’s golden rule.
+
+**Relevance to QBD:**
+Chapters 8 and 9 use these continuum approximations as comparisons for their graph models.

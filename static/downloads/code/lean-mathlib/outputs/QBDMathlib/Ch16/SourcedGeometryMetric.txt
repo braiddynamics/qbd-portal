@@ -1,0 +1,44 @@
+Idx : ℕ → Type
+'QBDMathlib.Ch16.Sourced.Geometry.Idx' does not depend on any axioms
+Point : ℕ → Type
+'QBDMathlib.Ch16.Sourced.Geometry.Point' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch16.Sourced.Geometry.Field : ℕ → Type
+'QBDMathlib.Ch16.Sourced.Geometry.Field' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tensor : ℕ → Type
+'QBDMathlib.Ch16.Sourced.Geometry.Tensor' depends on axioms: [propext, Classical.choice, Quot.sound]
+Chart : ℕ → Type
+'QBDMathlib.Ch16.Sourced.Geometry.Chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+@sgn : {d : ℕ} → Chart d → Fin d → ℝ
+'QBDMathlib.Ch16.Sourced.Geometry.sgn' depends on axioms: [propext, Classical.choice, Quot.sound]
+@signature : {d : ℕ} → Chart d → Idx d → ℝ
+'QBDMathlib.Ch16.Sourced.Geometry.signature' depends on axioms: [propext, Classical.choice, Quot.sound]
+@sign_sq : ∀ {d : ℕ} (q : Chart d) (i : Idx d), signature q i * signature q i = 1
+'QBDMathlib.Ch16.Sourced.Geometry.sign_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@metric : {d : ℕ} → Chart d → Idx d → Idx d → QBDMathlib.Ch16.Sourced.Geometry.Field d
+'QBDMathlib.Ch16.Sourced.Geometry.metric' depends on axioms: [propext, Classical.choice, Quot.sound]
+@factor : {d : ℕ} → Chart d → Idx d → ℝ → ℝ
+'QBDMathlib.Ch16.Sourced.Geometry.factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+@inverse : {d : ℕ} → Chart d → Idx d → Idx d → ℝ → ℝ
+'QBDMathlib.Ch16.Sourced.Geometry.inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+@inverse_metric : ∀ {d : ℕ} (q : Chart d) (x : Point d) {z : ℝ},
+  0 < z → ∀ (i j : Idx d), ∑ k, inverse q i k z * metric q k j x z = if i = j then 1 else 0
+'QBDMathlib.Ch16.Sourced.Geometry.inverse_metric' depends on axioms: [propext, Classical.choice, Quot.sound]
+@line : {d : ℕ} → Idx d → QBDMathlib.Ch16.Sourced.Geometry.Field d → Point d → ℝ → ℝ → ℝ
+'QBDMathlib.Ch16.Sourced.Geometry.line' depends on axioms: [propext, Classical.choice, Quot.sound]
+@atCoord : {d : ℕ} → Idx d → Point d → ℝ → ℝ
+'QBDMathlib.Ch16.Sourced.Geometry.atCoord' depends on axioms: [propext, Classical.choice, Quot.sound]
+@diff : {d : ℕ} → Idx d → QBDMathlib.Ch16.Sourced.Geometry.Field d → Point d → ℝ → ℝ
+'QBDMathlib.Ch16.Sourced.Geometry.diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@metric_diff : ∀ {d : ℕ} (q : Chart d) (i j k : Idx d) (x : Point d) {z : ℝ},
+  0 < z → diff i (metric q j k) x z = if i = none ∧ j = k then -2 * q.R ^ 2 * signature q j / z ^ 3 else 0
+'QBDMathlib.Ch16.Sourced.Geometry.metric_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@gamma : {d : ℕ} → Chart d → Point d → ℝ → Idx d → Idx d → Idx d → ℝ
+'QBDMathlib.Ch16.Sourced.Geometry.gamma' depends on axioms: [propext, Classical.choice, Quot.sound]
+@coefficients : {d : ℕ} → Chart d → ℝ → Idx d → Idx d → Idx d → ℝ
+'QBDMathlib.Ch16.Sourced.Geometry.coefficients' depends on axioms: [propext, Classical.choice, Quot.sound]
+@christoffel : ∀ {d : ℕ} (q : Chart d) (x : Point d) {z : ℝ},
+  0 < z → ∀ (a b c : Idx d), gamma q x z a b c = coefficients q z a b c
+'QBDMathlib.Ch16.Sourced.Geometry.christoffel' depends on axioms: [propext, Classical.choice, Quot.sound]
+@connection_trace : ∀ {d : ℕ} (q : Chart d) (x : Point d) {z : ℝ},
+  0 < z → ∀ (b : Idx d), ∑ a, gamma q x z a a b = if b = none then -(↑d + 1) / z else 0
+'QBDMathlib.Ch16.Sourced.Geometry.connection_trace' depends on axioms: [propext, Classical.choice, Quot.sound]

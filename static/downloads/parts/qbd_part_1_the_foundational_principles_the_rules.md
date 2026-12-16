@@ -1026,7 +1026,7 @@ Within this defined system, a formal proof is a finite sequence of WFFs where ea
   * a pre-stated assumption; or
   * derived from preceding statements in the sequence by applying a rule of inference.
 
-The final statement in the sequence is called a theorem. This definition is critical because it structurally separates axioms from theorems. Axioms are, by definition, the statements that begin a deductive chain; they cannot, therefore, be the conclusion of one <Cite id="A.38" label="(Enderton, 2001)" />. The very structure of a formal system thus makes the concept of "proving an axiom" an internal contradiction.
+The final statement in the sequence is called a theorem. This definition is critical because it structurally separates axioms from theorems. Axioms are, by definition, the statements that begin a deductive chain; they cannot, therefore, be the conclusion of one <Cite id="A.43" label="(Enderton, 2001)" />. The very structure of a formal system thus makes the concept of "proving an axiom" an internal contradiction.
 
 A proof is a sequence $S_1, S_2, \dots, S_n$, where $S_n$ constitutes the terminal derived proposition. Each $S_i$ must be an axiom or follow from previous sentences via an inference rule. If an axiom $A$ were to be proven, it would have to be the final sentence in such a sequence. But that sequence must start from other axioms. If it does, then $A$ is not an axiom but a theorem derived from those other axioms. If the proof of $A$ requires $A$ itself as a premise, the reasoning is circular and thus not a valid proof. Consequently, within any non-circular, deductive system, axioms are definitionally unprovable.
 
@@ -1063,7 +1063,7 @@ The unprovability of axioms, while definitionally true, was elevated from a stru
 
 **Gödel's Incompleteness Theorems**
 
-In 1931, Gödel published his two incompleteness theorems, which irrevocably altered the philosophy of mathematics. <Cite id="A.48" label="(Gödel, 1931)" />
+In 1931, Gödel published his two incompleteness theorems, which irrevocably altered the philosophy of mathematics. <Cite id="A.55" label="(Gödel, 1931)" />
 
   * **The First Incompleteness Theorem** states that for any consistent, effectively axiomatized formal system $F$ that is powerful enough to express the basic arithmetic of natural numbers, there will always be statements in the language of $F$ that are true in the standard model of arithmetic yet unprovable within $F$ (and, by Rosser's strengthening, syntactically undecidable assuming consistency alone). Gödel's proof was constructive: he showed how to create such a statement, often called the Gödel sentence $\mathcal{G}_{\mathrm{G\ddot{o}del}}$, which can be informally interpreted as, "This statement is not provable in system $F$. If $F$ is consistent, then $\mathcal{G}_{\mathrm{G\ddot{o}del}}$ must be true, yet unprovable within $F$."
 
@@ -1195,7 +1195,7 @@ The model of coherentist justification for foundational postulates is not confin
 
 **Introduction to Relational Quantum Mechanics (RQM)**
 
-Proposed by Rovelli in 1996, RQM is an interpretation of quantum mechanics that challenges the notion of an absolute, observer-independent quantum state <Cite id="A.103" label="(Rovelli, 1996)" />. The core tenet of RQM is that the properties of a physical system are relational; they are only meaningful with respect to another physical system (the "observer"). As Rovelli states, "different observers can give different accounts of the same set of events."
+Proposed by Rovelli in 1996, RQM is an interpretation of quantum mechanics that challenges the notion of an absolute, observer-independent quantum state <Cite id="A.114" label="(Rovelli, 1996)" />. The core tenet of RQM is that the properties of a physical system are relational; they are only meaningful with respect to another physical system (the "observer"). As Rovelli states, "different observers can give different accounts of the same set of events."
 
 Crucially, an "observer" in this context is not necessarily a conscious being but can be any physical system that interacts with another. A particle's spin, for example, does not have an absolute value but only a value relative to the measuring apparatus that interacts with it.
 
@@ -1243,7 +1243,7 @@ Ultimately, foundational axioms are not the bedrock of truth in the sense of bei
 
 Foundational postulates gain warrant from the physical architecture they generate rather than from antecedent deduction (**Coherentist Justification** <Ref id="1.1.6" label="§1.1.6" />). Abandoning linear foundationalist regress clears the way for a computable axiomatic system characterized by internal consistency, minimality, and generative scope. Rather than positing pre-existing arenas, continuum manifolds, or unexplained empirical laws as self-evident truths, this ontological stance treats every axiom as an auditable rule tested collectively by structural coherence.
 
-Because no sufficiently expressive formal system proves its own consistency from inside (**Epistemological Foundations** <Ref id="1.1" label="§1.1" />), physical law shifts from passive discovery of pre-written absolutes to explicit architectural construction. Structural stability and inferential fertility jointly bear epistemic weight across the entire deductive web (**Coherentist Justification** <Ref id="1.1.6" label="§1.1.6" /> <Cite id="A.82" label="(Marker, 2002)" />). Consequently, constraints such as finiteness, bounded expressibility, and discrete computability function as strict ontological preconditions rather than optional heuristic preferences.
+Because no sufficiently expressive formal system proves its own consistency from inside (**Epistemological Foundations** <Ref id="1.1" label="§1.1" />), physical law shifts from passive discovery of pre-written absolutes to explicit architectural construction. Structural stability and inferential fertility jointly bear epistemic weight across the entire deductive web (**Coherentist Justification** <Ref id="1.1.6" label="§1.1.6" /> <Cite id="A.91" label="(Marker, 2002)" />). Consequently, constraints such as finiteness, bounded expressibility, and discrete computability function as strict ontological preconditions rather than optional heuristic preferences.
 
 Finiteness in the deductive framework demands an equally finite relational substrate free of uncomputable continuum infinities or undefined origins. Every spatial and temporal distinction must therefore be built from discrete connectivity primitives realizable within a **Directed Acyclic Graph** <Ref id="1.2.1" label="§1.2.1" />. Defining the structural vocabulary of open paths and closed loops supplies the exact geometric alphabet required before dynamics or temporal order can be formulated. We turn now to these discrete graph-theoretic shapes.
 
@@ -1279,7 +1279,7 @@ def DiGraph.DAG {V : Type u} (G : DiGraph V) : Prop :=
 :::info[**Epistemological Significance of Acyclic Connectivity in Spacetime Construction**]
 :::
 
-A directed acyclic graph represents a universe endowed with an absolute causal asymmetry, where it is topologically impossible for any event to act as its own historical cause or for causal influence to circulate in closed loops <Cite id="A.34" label="(Diestel, 2017)" />. By forbidding closed directed paths, the graph topology guarantees the existence of a strict partial order on the set of events. This poset structure establishes the non-negotiable temporal progression of the network, ensuring that influence flows irreversibly from ancestral causes to descendant effects without relying on a pre-existing background time parameter.
+A directed acyclic graph represents a universe endowed with an absolute causal asymmetry, where it is topologically impossible for any event to act as its own historical cause or for causal influence to circulate in closed loops <Cite id="A.39" label="(Diestel, 2017)" />. By forbidding closed directed paths, the graph topology guarantees the existence of a strict partial order on the set of events. This poset structure establishes the non-negotiable temporal progression of the network, ensuring that influence flows irreversibly from ancestral causes to descendant effects without relying on a pre-existing background time parameter.
 
 Unlike continuum spacetimes where causal structures are imposed via metric signatures on smooth manifolds, the acyclic graph establishes causal order purely through discrete topological connectivity. Every path through the graph defines a valid historical sequence, whereas the absence of directed cycles eliminates retroactive influence and grandfather-type paradoxes at the foundational level. The resulting poset provides the structural skeleton upon which emergent physical duration and relational coordinates are subsequently constructed.
 
@@ -1417,9 +1417,9 @@ abbrev TwoPath {V : Type u} (G : DiGraph V) (a b c : V) := G.TwoPath a b c
 :::info[**Precondition for Local Geometry and Edge Rewrite Rules**]
 :::
 
-The open 2-path $(v, w, u)$ constitutes the minimal unit of transitive mediation <Cite id="A.22" label="(Bondy & Murty, 2008)" /> necessary for the local rewrite rules to identify candidate sites for geometric accretion. In this configuration, the intermediate vertex $w$ acts as a common causal bridge connecting $v$ to $u$. By recognizing this shared mediator, the dynamical update rules possess the local information required to evaluate whether a direct link should form between $v$ and $u$, transforming indirect correlation into a direct relational bond.
+The open 2-path $(v, w, u)$ constitutes the minimal unit of transitive mediation <Cite id="A.24" label="(Bondy & Murty, 2008)" /> necessary for the local rewrite rules to identify candidate sites for geometric accretion. In this configuration, the intermediate vertex $w$ acts as a common causal bridge connecting $v$ to $u$. By recognizing this shared mediator, the dynamical update rules possess the local information required to evaluate whether a direct link should form between $v$ and $u$, transforming indirect correlation into a direct relational bond.
 
-This process of transitive mediation provides the mechanism through which pre-geometric topology generates emergent spatial locality. Quantum Graphity offers a related example of locality emerging in a dynamical network <Cite id="A.69" label="(Konopka et al., 2006)" />. Rather than assuming that $v$ and $u$ inhabit a pre-existing metric space where distance is known, the system uses the 2-path as a purely topological indicator of proximity. When local rewrite rules act upon open 2-paths, they close relational gaps, establishing the foundational triangles that synthesize spatial volume and area from raw causal connectivity.
+This process of transitive mediation provides the mechanism through which pre-geometric topology generates emergent spatial locality. Quantum Graphity offers a related example of locality emerging in a dynamical network <Cite id="A.77" label="(Konopka et al., 2006)" />. Rather than assuming that $v$ and $u$ inhabit a pre-existing metric space where distance is known, the system uses the 2-path as a purely topological indicator of proximity. When local rewrite rules act upon open 2-paths, they close relational gaps, establishing the foundational triangles that synthesize spatial volume and area from raw causal connectivity.
 
 ---
 
@@ -1666,24 +1666,24 @@ $t_L$ does not qualify as a physical observable, in the sense that no measuremen
 :::info[**Algorithmic Origins of Physical Law derived from Computational Universes**]
 :::
 
-The operational nature of the Global Sequencer attains its most concrete and mechanistically detailed realization within the domain of discrete computational physics, particularly through the frameworks established by the Wolfram Physics Project <Cite id="A.130" label="(Wolfram, 2002)" />; <Cite id="A.131" label="(Wolfram, 2020)" /> and Gerard 't Hooft’s Cellular Automaton Interpretation (CAI) of Quantum Mechanics. These frameworks furnish the essential conceptual and mathematical machinery required to effect a profound transition in the conceptualization of time: from a passive geometric coordinate subordinated to the metric tensor, to an active algorithmic process that orchestrates the discrete unfolding of relational structures.
+The operational nature of the Global Sequencer attains its most concrete and mechanistically detailed realization within the domain of discrete computational physics, particularly through the frameworks established by the Wolfram Physics Project <Cite id="A.147" label="(Wolfram, 2002)" />; <Cite id="A.148" label="(Wolfram, 2020)" /> and Gerard 't Hooft’s Cellular Automaton Interpretation (CAI) of Quantum Mechanics. These frameworks furnish the essential conceptual and mathematical machinery required to effect a profound transition in the conceptualization of time: from a passive geometric coordinate subordinated to the metric tensor, to an active algorithmic process that orchestrates the discrete unfolding of relational structures.
 
 Within the Wolfram model, the instantaneous state of the universe deviates fundamentally from the paradigm of a continuous differentiable manifold; instead, it materializes as a spatial hypergraph (a vast, dynamically evolving network comprising abstract relations among a multitude of nodes, where edges encode the primitive causal or adjacency connections). In this representational scheme, the "laws of physics" transcend the rigidity of static partial differential equations imposed on continuous fields; they instead embody a set of dynamic Rewriting Rules, which prescribe transformations on local substructures of the hypergraph. The evolution of the universe proceeds precisely as the algorithmic process of exhaustively scanning the hypergraph for occurrences of predefined target sub-patterns (for instance, a pairwise relation denoted as $\{A, B\}$ conjoined with $\{B, C\}$) and systematically replacing each such occurrence with a prescribed updated pattern, such as $\{A, C\}$ augmented by $\{A, B\}$. This rewriting operation, when applied in parallel across all eligible sites, generates the progression of states.
 
 In this context, the Global Sequencer discharges the function of the Updater, coordinating the synchronous execution of all applicable rewrites within a given iteration. Each complete cycle of pattern identification and substitution delineates an "Elementary Interval" of logical time, during which the hypergraph undergoes a unitary transformation under the collective rule set. Time, therefore, does not "flow" as a continuous fluid medium susceptible to infinitesimal variations; rather, it "ticks" forward through a series of discrete updating events, each demarcated by the completion of the rewrite phase. The cumulative history of these successive updates coalesces into the Causal Graph, a directed acyclic structure that traces the precedence relations among elementary events; from this graph, the familiar macroscopic structures of relativistic spacetime (such as Lorentzian metrics, light cones, and geodesic paths) eventually emerge as effective approximations in the thermodynamic limit of large node counts. The Sequencer itself operates analogously to the "CPU clock" in a computational architecture, imposing a rhythmic discipline on the rewrite process and thereby converting the latent potential encoded within the initial rule set into the manifest actuality of an unfolding state history, replete with emergent complexity and observable phenomena.
 
-In a parallel vein, 't Hooft advances the position that the apparent indeterminism permeating standard formulations of Quantum Mechanics arises not as an intrinsic feature of nature but as an epistemic artifact stemming from the misapplication of continuous probabilistic superpositions to what is fundamentally a deterministic, discrete underlying mechanism <Cite id="A.116" label="('t Hooft, 2014)" />. He delineates a sharp ontological distinction between the "Ontic State" (a precise, unambiguous configuration of binary bits (or analogous discrete elements) realized at each integer value of time $t$, constituting the bedrock reality inaccessible to direct measurement) and the "Quantum State," which serves merely as a statistical ensemble averaged over epistemic uncertainties, employed by observers whose instruments fail to resolve the granular updates of the ontic layer. Within this interpretive scheme, the universal evolution manifests as the action of a Permutation Operator $\hat{P}$, defined on the space of all possible ontic configurations and mapping this space onto itself in a bijective manner: $|\psi(t+1)\rangle = \hat{P} |\psi(t)\rangle$. This operator, by virtue of its discrete and exhaustive permutation of states, enacts precisely the role of the Global Sequencer: it constitutes the inexorable "cogwheel" mechanism that propels reality from one definite, ontically resolved configuration to the immediately succeeding one, thereby obviating any prospect of "timeless" stagnation or eternal superposition. The permutation ensures that succession occurs with absolute determinacy, aligning the discrete ticks of logical time with the emergence of quantum probabilities as mere shadows cast by incomplete observational access.
+In a parallel vein, 't Hooft advances the position that the apparent indeterminism permeating standard formulations of Quantum Mechanics arises not as an intrinsic feature of nature but as an epistemic artifact stemming from the misapplication of continuous probabilistic superpositions to what is fundamentally a deterministic, discrete underlying mechanism <Cite id="A.131" label="('t Hooft, 2014)" />. He delineates a sharp ontological distinction between the "Ontic State" (a precise, unambiguous configuration of binary bits (or analogous discrete elements) realized at each integer value of time $t$, constituting the bedrock reality inaccessible to direct measurement) and the "Quantum State," which serves merely as a statistical ensemble averaged over epistemic uncertainties, employed by observers whose instruments fail to resolve the granular updates of the ontic layer. Within this interpretive scheme, the universal evolution manifests as the action of a Permutation Operator $\hat{P}$, defined on the space of all possible ontic configurations and mapping this space onto itself in a bijective manner: $|\psi(t+1)\rangle = \hat{P} |\psi(t)\rangle$. This operator, by virtue of its discrete and exhaustive permutation of states, enacts precisely the role of the Global Sequencer: it constitutes the inexorable "cogwheel" mechanism that propels reality from one definite, ontically resolved configuration to the immediately succeeding one, thereby obviating any prospect of "timeless" stagnation or eternal superposition. The permutation ensures that succession occurs with absolute determinacy, aligning the discrete ticks of logical time with the emergence of quantum probabilities as mere shadows cast by incomplete observational access.
 
 ### 1.3.3.3 Commentary: Unimodular Gravity {#1.3.3.3}
 
 :::info[**Unimodular Time and the Cosmological Constant**]
 :::
 
-Although computational models delineate the precise mechanism underlying the Global Sequencer, the separation of the Sequencer parameter ($t_L$) from emergent geometric time ($t_{phys}$) has an analogue in the theory of **Unimodular Gravity (UMG)**, with particular emphasis on the canonical quantization framework developed by Henneaux and Teitelboim <Cite id="A.59" label="(Henneaux & Teitelboim, 1989)" />. This theoretical edifice extracts the concept of a global time parameter from the paralyzing "frozen formalism" endemic to standard General Relativity, wherein the diffeomorphism constraints render time evolution illusory.
+Although computational models delineate the precise mechanism underlying the Global Sequencer, the separation of the Sequencer parameter ($t_L$) from emergent geometric time ($t_{phys}$) has an analogue in the theory of **Unimodular Gravity (UMG)**, with particular emphasis on the canonical quantization framework developed by Henneaux and Teitelboim <Cite id="A.66" label="(Henneaux & Teitelboim, 1989)" />. This theoretical edifice extracts the concept of a global time parameter from the paralyzing "frozen formalism" endemic to standard General Relativity, wherein the diffeomorphism constraints render time evolution illusory.
 
 In the canonical formulation of standard General Relativity, the cosmological constant $\Lambda$ enters the action as an immutable, fixed parameter woven into the fabric of the Einstein field equations, dictating the global curvature scale without dynamical variability. In the Henneaux-Teitelboim formulation, $\Lambda$ can take different values in different solutions and remains constant on shell, $\partial_\mu\Lambda=0$. It is canonically conjugate to the global variable $\mathcal{T}$ associated with accumulated spacetime four-volume. This promotion establishes a canonical conjugate pair, $[\hat{\Lambda}, \hat{\mathcal{T}}] = i\hbar$, wherein the commutator encodes the quantum uncertainty inherent to non-commuting observables. Here, the Unimodular Time variable $\mathcal{T}$ assumes the role of the "position-like" coordinate, while $\Lambda$ functions as its "momentum-like" counterpart; given that $\Lambda$ governs the vacuum energy density permeating empty spacetime, its conjugate $\mathcal{T}$ correspondingly tracks the cumulative accumulation of 4-volume across the expanse of the cosmos, thereby furnishing a global, objective metric for the universe's elapsed "run-time" that transcends local gauge choices.
 
-This canonical structure achieves the restoration of unitarity to the formalism of quantum cosmology, which otherwise succumbs to the atemporal constraints of general covariance. In the conventional approach to quantum gravity, $\hat{H}$ imposes a primary constraint demanding $\hat{H}\Psi = 0$ on the physical state space, thereby projecting the dynamics onto a subspace where time evolution vanishes identically and yielding the infamous frozen 'Block Universe,' in which all configurations coexist in a static, changeless totality devoid of intrinsic becoming <Cite id="A.104" label="(Rovelli & Smolin, 1990)" />. By contrast, isolating the cosmological constant $\Lambda$ as the momentum conjugate to unimodular four-volume time $\mathcal{T}$ converts the global Hamiltonian constraint into a Schrödinger-like evolution equation parametrized by $\mathcal{T}$:
+This canonical structure achieves the restoration of unitarity to the formalism of quantum cosmology, which otherwise succumbs to the atemporal constraints of general covariance. In the conventional approach to quantum gravity, $\hat{H}$ imposes a primary constraint demanding $\hat{H}\Psi = 0$ on the physical state space, thereby projecting the dynamics onto a subspace where time evolution vanishes identically and yielding the infamous frozen 'Block Universe,' in which all configurations coexist in a static, changeless totality devoid of intrinsic becoming <Cite id="A.115" label="(Rovelli & Smolin, 1990)" />. By contrast, isolating the cosmological constant $\Lambda$ as the momentum conjugate to unimodular four-volume time $\mathcal{T}$ converts the global Hamiltonian constraint into a Schrödinger-like evolution equation parametrized by $\mathcal{T}$:
 
 $$
 i \hbar \frac{\partial \Psi}{\partial \mathcal{T}} = \hat{H}_{\mathrm{UMG}} \Psi
@@ -1691,7 +1691,7 @@ $$
 
 where $\hat{H}_{\mathrm{UMG}}$ denotes the effective unimodular Hamiltonian generator (corresponding on shell to the conjugate $\Lambda$ sector), distinct from the vanishing local Wheeler-DeWitt constraint $\hat{H}\Psi = 0$. This evolution equation governs a state vector $|\Psi(\mathcal{T})\rangle$ that advances unitarily with respect to the affine parameter $\mathcal{T}$, preserving probabilities and inner products across increments in $\mathcal{T}$ while permitting the coherent accumulation of phases and amplitudes. The parameter $\mathcal{T}$ organizes evolution in this de-parameterized gravitational description and provides an analogy for the sequencing role of $t_L$. Internal observers still use the relational time $t_{phys}$ obtained through light signals and rod-and-clock measurements.
 
-This separation of temporal scales aligns seamlessly with the principles of Lee Smolin’s Temporal Naturalism <Cite id="A.111" label="(Smolin, 2013)" />, which systematically critiques the Block Universe ontology (characterized by the eternal, simultaneous existence of past, present, and future) as profoundly incompatible with the empirical reality of quantum evolution, wherein unitary transformations manifest genuine change and contingency. Smolin contends that time must occupy a fundamental ontological status, irreducible to an emergent illusion, and that the laws of physics themselves may undergo evolution across cosmological epochs, thereby demanding a dynamical framework capable of accommodating such variability. The Global Sequencer ($t_L$) gives the succession of states an explicit order. Identifying that order with unimodular time requires a correspondence between graph histories and spacetime regions, together with a calibration relating tick counts to their four-volume.
+This separation of temporal scales aligns seamlessly with the principles of Lee Smolin’s Temporal Naturalism <Cite id="A.124" label="(Smolin, 2013)" />, which systematically critiques the Block Universe ontology (characterized by the eternal, simultaneous existence of past, present, and future) as profoundly incompatible with the empirical reality of quantum evolution, wherein unitary transformations manifest genuine change and contingency. Smolin contends that time must occupy a fundamental ontological status, irreducible to an emergent illusion, and that the laws of physics themselves may undergo evolution across cosmological epochs, thereby demanding a dynamical framework capable of accommodating such variability. The Global Sequencer ($t_L$) gives the succession of states an explicit order. Identifying that order with unimodular time requires a correspondence between graph histories and spacetime regions, together with a calibration relating tick counts to their four-volume.
 
 ### 1.3.3.4 Commentary: Background Independence {#1.3.3.4}
 
@@ -1719,7 +1719,7 @@ $t_L$ obviates all three challenges in a unified stroke, restoring a robust onto
   * Uniqueness inheres in the Sequencer by design; no multiplicity of alternatives exists, as it constitutes the singular, canonical iterator governing the universal state sequence.
   * The update process effected by the Sequencer qualifies as an objective physical transition, wherein uncomputed potential configurations crystallize into definite, actualized states through the deterministic application of $\mathcal{U}$, thereby instantiating genuine novelty and diachronic identity.
 
-Internal observers, operating within the emergent physical time $t_{phys}$, reconstruct the Page-Wootters conditional probabilities as an effective, approximate description valid in the regime of weak entanglement and coarse-grained measurements; however, the foundational ontology embeds authentic evolution, wherein each tick of $t_L$ marks an irrevocable advance from one ontically distinct reality to the next <Cite id="A.94" label="(Page & Wootters, 1983)" />; <Cite id="A.45" label="(Gambini, Porto, Torterolo, & Pullin, 2009)" />.
+Internal observers, operating within the emergent physical time $t_{phys}$, reconstruct the Page-Wootters conditional probabilities as an effective, approximate description valid in the regime of weak entanglement and coarse-grained measurements; however, the foundational ontology embeds authentic evolution, wherein each tick of $t_L$ marks an irrevocable advance from one ontically distinct reality to the next <Cite id="A.104" label="(Page & Wootters, 1983)" />; <Cite id="A.51" label="(Gambini, Porto, Torterolo, & Pullin, 2009)" />.
 
 ---
 
@@ -3851,7 +3851,7 @@ Q.E.D.
 
 **I. The Schedule**
 
-The Grim Reaper setup adapts Benardete's paradoxes of infinity <Cite id="A.17" label="(Benardete, 1964)" />. Fred is alive at noon. Reaper $R_n$ is assigned the time $t_n=2^{1-n}$ hours after noon and acts exactly when Fred is alive immediately before that time. Once Fred dies he stays dead. The first two assignments are $t_1=1$ and $t_2=1/2$. Consecutive assignments obey
+The Grim Reaper setup adapts Benardete's paradoxes of infinity <Cite id="A.19" label="(Benardete, 1964)" />. Fred is alive at noon. Reaper $R_n$ is assigned the time $t_n=2^{1-n}$ hours after noon and acts exactly when Fred is alive immediately before that time. Once Fred dies he stays dead. The first two assignments are $t_1=1$ and $t_2=1/2$. Consecutive assignments obey
 
 $$
 t_{n+1}=\tfrac12t_n,\qquad
@@ -4120,7 +4120,7 @@ abbrev CausalRelation {N : Nat} (G : CausalGraphSubstrate N) :=
 :::info[**Sparsity and Irreducibility of Causal Edge Connections**]
 :::
 
-A primitive edge links its endpoints directly. A path through intermediate vertices represents a sequence of links. Chronological precedence orders creation occurrences. Asymmetry excludes reciprocal edges in the same snapshot, and the subset relation $E \subseteq V \times V$ permits sparsity <Cite id="A.21" label="(Bombelli et al., 1987)" />; <Cite id="A.112" label="(Sorkin, 2005)" />, reflecting the vacuum's low density where most potential pairs remain unrealized until relational necessity demands them.
+A primitive edge links its endpoints directly. A path through intermediate vertices represents a sequence of links. Chronological precedence orders creation occurrences. Asymmetry excludes reciprocal edges in the same snapshot, and the subset relation $E \subseteq V \times V$ permits sparsity <Cite id="A.23" label="(Bombelli et al., 1987)" />; <Cite id="A.125" label="(Sorkin, 2005)" />, reflecting the vacuum's low density where most potential pairs remain unrealized until relational necessity demands them.
 
 This unmediated edge structure highlights a key distinction between QBD and traditional Causal Set Theory (CST). While CST models spacetime as a continuum Poisson-sprinkled poset under complete transitive closure, QBD maintains explicit, unmediated primitive edges in the active graph and records their creation separately. Within the active graph, physical distance is not an extrinsic coordinate metric, but a relational cost function defined by the minimal path length or rewrite cost required to transfer influence across the network. Geodesic distance thus measures the operational cost of causal propagation, providing a natural bridge between discrete graph topology and emergent metric geometry.
 
@@ -4648,7 +4648,7 @@ The machine-checked proofs confirm that heights along any sequentially instantia
 
 Sequential causality and spatial adjacency carry different information. A later incoming edge can meet an older outgoing edge at the same spatial vertex without making the latter a causal successor. Its immutable height is not recomputed. In a closed spatial triangle this timestamp drop blocks continuation around the perimeter as a strictly increasing chronological chain. The spatial cycle and the acyclic dependency order can consequently coexist without identifying their vertex domains or requiring the active graph to be a directed acyclic graph.
 
-The chain hypothesis records both succession and predecessor presence at the instant of creation. It is this snapshot membership that justifies the maximum inequality in the proof. A spatial walk assembled from edges created in another order has no such implication. Heights increase along recorded dependencies, following the ordering condition for Lamport's logical clocks <Cite id="A.71" label="(Lamport, 1978)" />. Scheduler birth ticks distinguish repeated creations and identify the parallel update index. These two coordinates together permit a precise account of causal ancestry without changing old outgoing heights whenever the spatial incidence pattern is modified.
+The chain hypothesis records both succession and predecessor presence at the instant of creation. It is this snapshot membership that justifies the maximum inequality in the proof. A spatial walk assembled from edges created in another order has no such implication. Heights increase along recorded dependencies, following the ordering condition for Lamport's logical clocks <Cite id="A.79" label="(Lamport, 1978)" />. Scheduler birth ticks distinguish repeated creations and identify the parallel update index. These two coordinates together permit a precise account of causal ancestry without changing old outgoing heights whenever the spatial incidence pattern is modified.
 
 ---
 
@@ -5102,9 +5102,9 @@ abbrev ElementaryTaskSpace {N : Nat} (G : CausalGraphSubstrate N) :=
 :::info[**Separation of Kinematic Feasibility from Dynamical Weighting**]
 :::
 
-A defining virtue of this task-theoretic formulation resides in its kinematic purity: membership in $\mathfrak{T}$ invokes no oracle of probability, no calculus of free energy, nor any measure of dynamical preferability. The space enumerates merely the structural feasibility of flux, remaining agnostic to enactment frequency or energetic toll <Cite id="A.33" label="(Deutsch & Marletto, 2015)" />. An addition $\mathfrak{T}_{add}(u,v)$ checks both orientations against the input snapshot, while a deletion checks that the edge to be removed is present. In a sequence of tasks, each edit checks these conditions against its own input. A change in free energy $\Delta F$ concerns the thermodynamic selection of an edit from this space.
+A defining virtue of this task-theoretic formulation resides in its kinematic purity: membership in $\mathfrak{T}$ invokes no oracle of probability, no calculus of free energy, nor any measure of dynamical preferability. The space enumerates merely the structural feasibility of flux, remaining agnostic to enactment frequency or energetic toll <Cite id="A.38" label="(Deutsch & Marletto, 2015)" />. An addition $\mathfrak{T}_{add}(u,v)$ checks both orientations against the input snapshot, while a deletion checks that the edge to be removed is present. In a sequence of tasks, each edit checks these conditions against its own input. A change in free energy $\Delta F$ concerns the thermodynamic selection of an edit from this space.
  
-Within this space, transformations exclude infinite structural jumps, retroactive alteration of historical birth ticks, and the self-loops ruled out by the **Causal Graph Substrate** <Ref id="1.4.1" label="§1.4.1" />. Every elementary transition holds the finite vertex set fixed ($V' = V$). Each creation assigns a height strictly above those of its incoming predecessors and retains their records, preserving **Monotonicity of History** <Ref id="1.4.5" label="§1.4.5" />. Independent of probabilistic weighting or energetic viability, $\mathfrak{T}$ enumerates exhaustively "what can be built" from discrete relations, serving as the kinematic substrate upon which dynamical laws impose selection <Cite id="A.95" label="(Abramsky, 2023)" />.
+Within this space, transformations exclude infinite structural jumps, retroactive alteration of historical birth ticks, and the self-loops ruled out by the **Causal Graph Substrate** <Ref id="1.4.1" label="§1.4.1" />. Every elementary transition holds the finite vertex set fixed ($V' = V$). Each creation assigns a height strictly above those of its incoming predecessors and retains their records, preserving **Monotonicity of History** <Ref id="1.4.5" label="§1.4.5" />. Independent of probabilistic weighting or energetic viability, $\mathfrak{T}$ enumerates exhaustively "what can be built" from discrete relations, serving as the kinematic substrate upon which dynamical laws impose selection <Cite id="A.105" label="(Palmigiano & Sadrzadeh, 2023)" />.
  
 This stratification upholds **Coherentist Justification**. Ontology affords the task space, while the axioms govern which edits receive physical admission. The dynamics select among admitted edits. The vacuum's relationality thus emerges as the agent of becoming: persistent yet enabling the full cycle of construction that begets the universe from nullity. This independence ensures modularity: alterations to dynamical parameters (e.g., temperature scaling) perturb selection without reshaping kinematic possibility, facilitating isolation of ontology from mechanism and permitting the theory's scalability across regimes.
 
@@ -6237,11 +6237,11 @@ def DirectedCausalLink {V : Type u} (E : V → V → Prop) : Prop :=
 :::info[**Derivation of Temporal Directionality from the Topological Rejection of Inertia and Simultaneity**]
 :::
 
-The selection of a strictly directed and irreflexive primitive constitutes the foundational requirement for modeling a universe of **becoming** (dynamic evolution) rather than a universe of **being** (static existence). This distinction aligns directly with the Causal Set program initiated by <Cite id="A.21" label="(Bombelli et al., 1987)" />, which posits that the causal order is the primary structure of spacetime, antecedent to metric geometry. However, while Causal Set Theory often assumes the partial order as a given, QBD constructs it mechanically from the edge primitive. In classical crystallography or standard network theory, an undirected edge $\{u, v\}$ signifies a mutual and persistent bond, a state of structural equilibrium where the relationship exists simultaneously for both nodes. However, a theory of fundamental causality requires a mechanism to drive the system strictly out of equilibrium. If the fundamental relations were symmetric, the system would settle into a static lattice. By enforcing directionality, we compel the system to compute its own future.
+The selection of a strictly directed and irreflexive primitive constitutes the foundational requirement for modeling a universe of **becoming** (dynamic evolution) rather than a universe of **being** (static existence). This distinction aligns directly with the Causal Set program initiated by <Cite id="A.23" label="(Bombelli et al., 1987)" />, which posits that the causal order is the primary structure of spacetime, antecedent to metric geometry. However, while Causal Set Theory often assumes the partial order as a given, QBD constructs it mechanically from the edge primitive. In classical crystallography or standard network theory, an undirected edge $\{u, v\}$ signifies a mutual and persistent bond, a state of structural equilibrium where the relationship exists simultaneously for both nodes. However, a theory of fundamental causality requires a mechanism to drive the system strictly out of equilibrium. If the fundamental relations were symmetric, the system would settle into a static lattice. By enforcing directionality, we compel the system to compute its own future.
 
 **The Rejection of Inertia (Irreflexivity)** serves as the topological enforcement of fundamental change. A reflexive link $u \to u$ represents a "closed loop of zero length," a pathological process wherein the output of an event instantaneously feeds back into its own input without traversing any distance in the causal graph. Such a structure models a state of pure inertia or solipsism, decoupling the event from the rest of the relational web. In a universe governed by information transfer, a state that only communicates with itself is thermodynamically indistinguishable from a state that does not exist. By axiomatically forbidding $u \to u$, the theory mandates that existence requires interaction with the external. An event cannot sustain itself through internal recurrence: it must derive its existence from a distinct antecedent and contribute its influence to a distinct consequent. This constraint effectively "hard-codes" the flow of time into the topology: the system must move to persist.
 
-**The Rejection of Simultaneity (Asymmetry)** serves as the microscopic seed of the macroscopic arrow of time. If the substrate permitted symmetric relations (where $u \to v$ and $v \to u$ coexist), the distinction between "cause" and "effect" would vanish within that local neighborhood. This would collapse the temporal separation between $u$ and $v$ into a single simultaneous cluster, effectively reducing the causal graph to a rigid and undirected lattice akin to a spatial crystal. The imposition of strict asymmetry creates a local potential gradient. It ensures that every elementary interaction acts as a "ratchet," permitting influence to propagate in only one direction. This atomic directionality, resonating with <Cite id="A.112" label="(Sorkin, 2005)" />'s definition of discrete gravity, prevents the system from stagnating in reversible loops and provides the necessary thrust for the emergence of a global and irreversible causal order.
+**The Rejection of Simultaneity (Asymmetry)** serves as the microscopic seed of the macroscopic arrow of time. If the substrate permitted symmetric relations (where $u \to v$ and $v \to u$ coexist), the distinction between "cause" and "effect" would vanish within that local neighborhood. This would collapse the temporal separation between $u$ and $v$ into a single simultaneous cluster, effectively reducing the causal graph to a rigid and undirected lattice akin to a spatial crystal. The imposition of strict asymmetry creates a local potential gradient. It ensures that every elementary interaction acts as a "ratchet," permitting influence to propagate in only one direction. This atomic directionality, resonating with <Cite id="A.125" label="(Sorkin, 2005)" />'s definition of discrete gravity, prevents the system from stagnating in reversible loops and provides the necessary thrust for the emergence of a global and irreversible causal order.
 
 ---
 
@@ -7488,7 +7488,7 @@ def is_permissible(G: nx.DiGraph, v: int, w: int, u: int) -> bool:
     return True
 ```
 
-From a physical standpoint, the PUC acts as a topological analog of the quantum no-cloning theorem within the discrete substrate. Quantum no-cloning excludes a universal copying operation for arbitrary unknown quantum states by linear quantum evolution <Cite id="A.132" label="(Wootters & Zurek, 1982)" />. The PUC applies to directed paths on a frozen graph. In Quantum Braid Dynamics, a directed path represents an irreducible trajectory of causal information transmission. The existence of the mediated **2-path** $v \to w \to u$ indicates that the state of $v$ influences $u$ specifically through the intermediate event $w$. Instantiating a secondary concurrent channel between the same endpoint pair would duplicate this causal dependency, introducing routing ambiguity at the candidate site.
+From a physical standpoint, the PUC acts as a topological analog of the quantum no-cloning theorem within the discrete substrate. Quantum no-cloning excludes a universal copying operation for arbitrary unknown quantum states by linear quantum evolution <Cite id="A.149" label="(Wootters & Zurek, 1982)" />. The PUC applies to directed paths on a frozen graph. In Quantum Braid Dynamics, a directed path represents an irreducible trajectory of causal information transmission. The existence of the mediated **2-path** $v \to w \to u$ indicates that the state of $v$ influences $u$ specifically through the intermediate event $w$. Instantiating a secondary concurrent channel between the same endpoint pair would duplicate this causal dependency, introducing routing ambiguity at the candidate site.
 
 Crucially, this uniqueness constraint operates under a strictly local path-length cutoff ($\ell \le 2$). Longer paths are outside the candidate's uniqueness test. While the PUC ensures a unique supporting route at the candidate site, global consistency must be policed by the stronger transitive constraint of **Acyclic Effective Causality** <Ref id="2.7.1" label="§2.7.1" />.
 
@@ -8288,7 +8288,7 @@ The machine-checked proofs confirm that frozen-snapshot candidate evaluation pro
 :::info[**Convergence of Alternative Path Branches in the Macro-Timeline**]
 :::
 
-Confluence properties guarantee that spatially independent rewrite paths eventually converge, ensuring that the macroscopic timeline remains unique regardless of the local update schedule. In a distributed pre-geometric substrate, updates execute concurrently across disparate regions, mirroring the Church-Rosser and critical-pair confluence theorems of algebraic graph transformation (<Cite id="A.36" label="(Ehrig et al., 2006)" />). Local confluence ensures that the final topological configuration depends exclusively on the set of applied rules rather than the arbitrary sequential ordering of intermediate operations.
+Confluence properties guarantee that spatially independent rewrite paths eventually converge, ensuring that the macroscopic timeline remains unique regardless of the local update schedule. In a distributed pre-geometric substrate, updates execute concurrently across disparate regions, mirroring the Church-Rosser and critical-pair confluence theorems of algebraic graph transformation (<Cite id="A.41" label="(Ehrig et al., 2006)" />). Local confluence ensures that the final topological configuration depends exclusively on the set of applied rules rather than the arbitrary sequential ordering of intermediate operations.
 
 In the absence of confluence, disparate sequences of local graph rewrites would branch into incompatible parallel geometries, destroying macroscopic coherence. By guaranteeing that local path choices reconcile into a unified global state, the confluent constructor prevents history splitting at the Planck scale. This mathematical property secures the uniqueness of classical spacetime histories, providing the structural foundation for determinism and macroscopic timeline stability.
 
@@ -8636,7 +8636,7 @@ The machine-checked proofs establish that any chord splits a simple cycle into a
 
 Chordlessness here is a property of the isolated initial cycle $C_k$. Each vertex has only its perimeter successor, so the only supporting two-path from that vertex follows the next two perimeter edges. The enumeration of return-chord candidates uses this isolation. An additional outgoing edge within the perimeter could supply another two-path and change the candidate list.
 
-The closed perimeter is reminiscent of a Wilson loop, where the trace of gauge transport around a closed lattice path defines a gauge-invariant observable <Cite id="A.126" label="(Wilson, 1974)" />. The stabilizer analogy concerns the idea of specifying constraints on elementary structures. In a quantum stabilizer code, commuting operators define the codespace through their common $+1$ eigenspace <Cite id="A.50" label="(Gottesman, 1997)" />. The graph lemma establishes a claim about perimeter edges and candidate chords. Gauge transport and stabilizer operators would require additional structure.
+The closed perimeter is reminiscent of a Wilson loop, where the trace of gauge transport around a closed lattice path defines a gauge-invariant observable <Cite id="A.143" label="(Wilson, 1974)" />. The stabilizer analogy concerns the idea of specifying constraints on elementary structures. In a quantum stabilizer code, commuting operators define the codespace through their common $+1$ eigenspace <Cite id="A.57" label="(Gottesman, 1997)" />. The graph lemma establishes a claim about perimeter edges and candidate chords. Gauge transport and stabilizer operators would require additional structure.
 
 ---
 
@@ -13011,7 +13011,7 @@ The machine-checked proof constructs, for every finite inspection radius, two ti
 :::info[**Local Information and Ambient Distance**]
 :::
 
-A bounded observation can see the same induced neighborhood in an open directed path and in a distant closed perimeter. The indistinguishability argument depends on placing the differing edge outside the observation radius. It identifies a limitation of the information delivered by that local observation, independent of any probability assigned to the two input graphs. This use of rooted neighborhoods follows the locality perspective of distributed graph algorithms <Cite id="A.77" label="(Linial, 1992)" />.
+A bounded observation can see the same induced neighborhood in an open directed path and in a distant closed perimeter. The indistinguishability argument depends on placing the differing edge outside the observation radius. It identifies a limitation of the information delivered by that local observation, independent of any probability assigned to the two input graphs. This use of rooted neighborhoods follows the locality perspective of distributed graph algorithms <Cite id="A.86" label="(Linial, 1992)" />.
 
 For a repair algorithm, the distance that matters is measured in the ambient graph. A perimeter can have no chords among its own vertices and still have short routes through vertices outside it. Establishing a coordination cost from the perimeter length therefore requires a premise about the routes available to the algorithm. The conditional repair example uses the ambient distance directly. The two finite examples separate the local view from the global closure.
 
@@ -14822,7 +14822,7 @@ The final target diagonal set is empty. The batch fails the pre-deletion check a
 :::tip[**Calculation of Coordination and Memory Reset Costs in a Specified Repair Model**]
 :::
 
-Let $D_G(C)=\max_{u,v\in V(C)}d_G(u,v)$ denote the diameter of the vertices of a perimeter $C$, measured in the ambient undirected support. Suppose a repair must transmit a message between vertices $u_*,v_*\in V(C)$ attaining this distance, at a cost of at least $\epsilon_{\mathrm{hop}}>0$ per hop. Suppose also that repair requires a cyclic isothermal reset of at least $b$ independent, unbiased bits whose values are unavailable in retained side information. The Landauer work cost is at least $k_BT_{\mathrm{bath}}\log 2$ per such bit <Cite id="A.18" label="(Bennett, 1982)" /> <Cite id="A.72" label="(Landauer, 1961)" />.
+Let $D_G(C)=\max_{u,v\in V(C)}d_G(u,v)$ denote the diameter of the vertices of a perimeter $C$, measured in the ambient undirected support. Suppose a repair must transmit a message between vertices $u_*,v_*\in V(C)$ attaining this distance, at a cost of at least $\epsilon_{\mathrm{hop}}>0$ per hop. Suppose also that repair requires a cyclic isothermal reset of at least $b$ independent, unbiased bits whose values are unavailable in retained side information. The Landauer work cost is at least $k_BT_{\mathrm{bath}}\log 2$ per such bit <Cite id="A.20" label="(Bennett, 1982)" /> <Cite id="A.80" label="(Landauer, 1961)" />.
 
 Let $n_{\mathrm{hop}}$ denote the number of hops in the required route and $n_{\mathrm{bit}}$ the number of such bits reset. The distance and reset premises yield $n_{\mathrm{hop}}\ge d_G(u_*,v_*)=D_G(C)$ and $n_{\mathrm{bit}}\ge b$. With additive costs,
 
@@ -14843,10 +14843,11 @@ Retaining a rollback record can preserve information about the active changes (*
 :::note[**Verification of Candidate Rejection by an Increasing Reverse Witness**]
 :::
 
-Verification of the frozen-snapshot guard (**Acyclic Effective Causality** <Ref id="2.7.1" label="§2.7.1" />) and its witness conditions (**Loop Erasure of Reverse Witnesses** <Ref id="2.7.7" label="§2.7.7" />) is based on the following protocols:
+Verification of the witness conditions (**Loop Erasure of Reverse Witnesses** <Ref id="2.7.7.1" label="§2.7.7.1" />) for the frozen-snapshot guard (**Acyclic Effective Causality** <Ref id="2.7.1" label="§2.7.1" />) is based on the following protocols:
 
 1.  **Equal Heights:** Test the return chord with a two-edge reverse path of equal heights.
 2.  **Increasing Heights:** Raise the second path height and the candidate height, then repeat the check.
+3.  **Acceptance Metric:** Compare the guard decision across both fixtures to verify rejection only when an increasing reverse witness exists.
 
 ```python
 from math import log2
@@ -14881,7 +14882,7 @@ Equal-height path admitted; strictly increasing reverse witness rejected.
 
 **Conclusion:**
 
-The guard admits the equal-height case and rejects the case with an increasing reverse witness below the candidate height.
+The guard admits the equal-height case and rejects the case with an increasing reverse witness below the candidate height. The numerical results validate the derivation in the Proof.
 
 ---
 
@@ -15947,7 +15948,7 @@ Symmetry Reduction Factor: 6.0x
 ```
 
 **Conclusion:**
-The disconnected graph exhibits $3! \times 3! \times 2 = 72$ automorphisms, arising from permuting leaves within each star together with swapping the two isomorphic components. Introducing the asymmetric bridge $(3, 4)$ fixes leaf $3$, distinguishes centers $0$ and $4$ by their indegree and outdegree roles, and leaves only $2! \times 3! = 12$ automorphisms ($2!$ permutations on $\{1, 2\}$ and $3!$ on $\{5, 6, 7\}$), a $6.0\times$ reduction. Crucially, this coupling splits the vertex automorphism orbits from two orbits of sizes $[2, 6]$ (orbit-partition Shannon entropy $H_S \approx 0.8113$ bits) into five orbits of sizes $[1, 1, 1, 2, 3]$ ($H_S \approx 2.1556$ bits): coupling increases orbit-partition diversity while lowering $|\operatorname{Aut}(G)|$. Larger $|\operatorname{Aut}(G)|$ therefore cannot by itself enforce connectedness; connectivity in **Global Connectivity** <Ref id="3.1.8" label="§3.1.8" /> follows directly from the root-reachability premise of **Vacuum Topology** <Ref id="3.1.2" label="§3.1.2" />. By contrast, positive $\log_2|\operatorname{Aut}(G)|$ weighting in **Structural Optimality Metric** <Ref id="3.2.10" label="§3.2.10" /> evaluates candidates only after connectedness and coordination filters restrict the tree class.
+The disconnected graph exhibits $3! \times 3! \times 2 = 72$ automorphisms, arising from permuting leaves within each star together with swapping the two isomorphic components. Introducing the asymmetric bridge $(3, 4)$ fixes leaf $3$, distinguishes centers $0$ and $4$ by their indegree and outdegree roles, and leaves only $2! \times 3! = 12$ automorphisms ($2!$ permutations on $\{1, 2\}$ and $3!$ on $\{5, 6, 7\}$), a $6.0\times$ reduction. Crucially, this coupling splits the vertex automorphism orbits from two orbits of sizes $[2, 6]$ (orbit-partition Shannon entropy $H_S \approx 0.8113$ bits) into five orbits of sizes $[1, 1, 1, 2, 3]$ ($H_S \approx 2.1556$ bits): coupling increases orbit-partition diversity while lowering $|\operatorname{Aut}(G)|$. Larger $|\operatorname{Aut}(G)|$ therefore cannot by itself enforce connectedness; connectivity in **Global Connectivity** <Ref id="3.1.8" label="§3.1.8" /> follows directly from the root-reachability premise of **Vacuum Topology** <Ref id="3.1.2" label="§3.1.2" />. By contrast, positive $\log_2|\operatorname{Aut}(G)|$ weighting in **Structural Optimality Metric** <Ref id="3.2.10" label="§3.2.10" /> evaluates candidates only after connectedness and coordination filters restrict the tree class. The numerical results validate the derivation in the Proof.
 
 ### 3.1.8.3 Type-Theoretic Validation via Lean 4 Core {#3.1.8.3}
 
@@ -16697,7 +16698,7 @@ structure RegularBetheFragment {N : Nat} (G : VacuumTopology N) (d : Nat) : Prop
 :::info[**Epistemological Significance of Bethe Regularity in Vacuum Initialization via Relational Uniformity**]
 :::
 
-The selection of the Regular Bethe Fragment as the vacuum state $G_0$ resolves the initial condition problem by establishing a pre-geometric substrate of maximal relational indistinguishability. By enforcing a uniform coordination number $k_{deg}$ across all internal vertices, the structure remains completely uniform away from the finite boundary layer, thereby maximizing global automorphism symmetry and relational uniformity <Cite id="A.129" label="(Woess, 2000)" />. This uniform architecture ensures that the vacuum strictly avoids localized anomalies or preferred regions that would otherwise violate background independence.
+The selection of the Regular Bethe Fragment as the vacuum state $G_0$ resolves the initial condition problem by establishing a pre-geometric substrate of maximal relational indistinguishability. By enforcing a uniform coordination number $k_{deg}$ across all internal vertices, the structure remains completely uniform away from the finite boundary layer, thereby maximizing global automorphism symmetry and relational uniformity <Cite id="A.146" label="(Woess, 2000)" />. This uniform architecture ensures that the vacuum strictly avoids localized anomalies or preferred regions that would otherwise violate background independence.
 
 Furthermore, we maximize the geometric potential of this pre-geometric state by providing the highest possible density of compliant 2-path rewrite sites per vertex. By balancing this maximal branching density with the demand for structural indistinguishability among internal vertices, the Regular Bethe Fragment serves as the unique, optimal substrate permitted by the axioms for the subsequent dynamical evolution of geometry and physics.
 
@@ -19261,7 +19262,7 @@ The machine-checked proofs establish exact finite handshaking, outdegree sums, l
 :::info[**Initial Depth and Later Updates**]
 :::
 
-The leaf count describes the initial outward fragment, whose nonroot interior vertices contribute exactly $b-1$ outgoing edges each. A finite regular tree retains an extensive leaf boundary as depth increases <Cite id="A.90" label="(Ostilli, 2012)" />. A leaf cannot begin a two-path or serve as its middle vertex at that snapshot. It can still be the terminal vertex of a path from a parent and a grandparent.
+The leaf count describes the initial outward fragment, whose nonroot interior vertices contribute exactly $b-1$ outgoing edges each. A finite regular tree retains an extensive leaf boundary as depth increases <Cite id="A.100" label="(Ostilli, 2012)" />. A leaf cannot begin a two-path or serve as its middle vertex at that snapshot. It can still be the terminal vertex of a path from a parent and a grandparent.
 
 If that path closes, its return chord starts at the original leaf, so the same vertex can gain an outgoing edge under the update. Initial depth remains a useful label for organizing the finite substrate. A dynamical boundary condition would describe what happens to activity under later transitions and needs its own rule or estimate. The size of the initial boundary gives the combinatorial input for such an analysis, with boundary membership fixed by the initial depth labels.
 
@@ -20085,7 +20086,7 @@ Assumption A2 (Universality of Eligibility) enforces the Generalized Copernican 
 
 Assumption A3 (Deterministic Acceptance) implements strict determinism at the level of the selection mechanism itself. While the outcome of the universe may be probabilistic due to thermodynamic weighting, the procedure for accepting a valid candidate must be purely a function of the state. No additional randomness or hidden variables may influence acceptance beyond the explicit state configuration and the thermodynamic selection criteria.
 
-Assumption A4 (Joint-Update Equivariance) guarantees that the physical outcome of simultaneous local modifications remains consistent under symmetry transformations. This requirement is critical to avoid the updating artifacts identified by <Cite id="A.130" label="(Wolfram, 2002)" /> in his analysis of cellular automata and network systems. Wolfram demonstrated that sequential or partial updates inevitably introduce arbitrary, history-dependent asymmetries, whereas maximally parallel updates preserve the underlying rule invariance. By enforcing joint-update equivariance, we ensure the scheduler does not imprint a spurious preferred frame onto the vacuum, maintaining the discrete precursor to General Covariance.
+Assumption A4 (Joint-Update Equivariance) guarantees that the physical outcome of simultaneous local modifications remains consistent under symmetry transformations. This requirement is critical to avoid the updating artifacts identified by <Cite id="A.147" label="(Wolfram, 2002)" /> in his analysis of cellular automata and network systems. Wolfram demonstrated that sequential or partial updates inevitably introduce arbitrary, history-dependent asymmetries, whereas maximally parallel updates preserve the underlying rule invariance. By enforcing joint-update equivariance, we ensure the scheduler does not imprint a spurious preferred frame onto the vacuum, maintaining the discrete precursor to General Covariance.
 
 The automorphism must preserve the annotations actually read by the eligibility test. A permutation preserving only the unannotated edge set need not preserve a timestamp-dependent predicate. This result establishes covariance of the site set itself. Choosing an invariant subset of those sites, resolving collisions and proving validity of a joint update are additional scheduler requirements; none follows merely from the existence of a bijection on eligible sites.
 
@@ -20313,7 +20314,7 @@ The machine-checked proofs establish that retained candidate sets are pairwise c
 :::info[**Strict Dominance and Symmetric Ties**]
 :::
 
-A strict local priority comparison has a well-defined outcome under a relabeling because all the inequalities are transported with the conflict graph. The local comparison is the priority-selection step used in parallel independent-set algorithms <Cite id="A.79" label="(Luby, 1986)" />. On an equal-priority pair of adjacent candidates the rule rejects both, so the selected set can be extended by either one. This example separates equivariance and independence from the additional demand for maximality.
+A strict local priority comparison has a well-defined outcome under a relabeling because all the inequalities are transported with the conflict graph. The local comparison is the priority-selection step used in parallel independent-set algorithms <Cite id="A.88" label="(Luby, 1986)" />. On an equal-priority pair of adjacent candidates the rule rejects both, so the selected set can be extended by either one. This example separates equivariance and independence from the additional demand for maximality.
 
 The priority resolver describes a rule on a weighted conflict graph. The reference tick uses reciprocal filtering for simultaneous stochastic proposals. At a symmetric conflict the choice of a deterministic maximal set can require extra distinguishing information, since a relabeling can exchange the two possible selections. The strict comparison avoids this choice at ties and thereby preserves the stated covariance. Isolated candidates pass the priority test because they have no neighbors.
 
@@ -20458,7 +20459,7 @@ $$
 n_{\mathrm{nonfull}}\le \sum_{t=0}^{T-1}(D_t-D_{t+1})=D_0-D_T=D .
 $$
 
-Consequently $T=n_{\mathrm{full}}+n_{\mathrm{nonfull}}\le\lfloor W/P\rfloor+D$ <Cite id="A.23" label="(Brent, 1974)" />.
+Consequently $T=n_{\mathrm{full}}+n_{\mathrm{nonfull}}\le\lfloor W/P\rfloor+D$ <Cite id="A.26" label="(Brent, 1974)" />.
 
 **III. Extension Probabilities and Prefix Counts**
 
@@ -22829,7 +22830,7 @@ The first table verifies all claims of **Syndrome Classification for Triplets** 
 :::note[**Numerical Evaluation of Triad Occupancies via Qubit Projectors**]
 :::
 
-Computational verification of the eight-state computational basis of the directed triad established in **Syndrome Classification for Triplets** <Ref id="3.5.5" label="§3.5.5" /> and **Hard Constraint Validity** <Ref id="3.5.4" label="§3.5.4" /> is based on the following protocols:
+Computational verification of the eight-state computational basis of the directed triad established in **Syndrome Classification for Triplets** <Ref id="3.5.5.1" label="§3.5.5.1" /> and **Hard Constraint Validity** <Ref id="3.5.4" label="§3.5.4" /> is based on the following protocols:
 
 1.  **Computational Basis Enumeration:** The algorithm evaluates the eight basis states $|q_{12} q_{23} q_{31}\rangle \in (\mathbb{C}^2)^{\otimes 3}$ representing the directed edge occupancies of a triangular vertex triplet.
 2.  **Stabilizer and Volume Measurement:** The protocol computes the eigenvalues of boundary check operators $S_1 = Z_{12}Z_{23}$, $S_2 = Z_{23}Z_{31}$, $S_3 = Z_{31}Z_{12}$ and the three-qubit volume operator $V = Z_{12}Z_{23}Z_{31}$.
@@ -22947,7 +22948,7 @@ The machine-checked proofs confirm that pairwise triplet syndromes have even wei
 :::info[**Interpretation of Syndrome Tuples as Topological Configurations within the Thermodynamic Context**]
 :::
 
-The syndrome tuples produced by the triplet check operators provide a complete and physically meaningful classification of local topological configurations. This classification directly determines the thermodynamic and dynamical response of the system at every site. The framework builds upon the extension of the stabilizer formalism to operator algebras developed by <Cite id="A.31" label="(Dauphinais, Kribs, & Vasmer, 2024)" />, which permits a rigorous mapping of syndrome sectors to distinct topological states. Within Quantum Braid Dynamics, these syndromes distinguish stable configurations from unstable defects, where the latter serve as the active drivers of structural evolution.
+The syndrome tuples produced by the triplet check operators provide a complete and physically meaningful classification of local topological configurations. This classification directly determines the thermodynamic and dynamical response of the system at every site. The framework builds upon the extension of the stabilizer formalism to operator algebras developed by <Cite id="A.35" label="(Dauphinais, Kribs, & Vasmer, 2024)" />, which permits a rigorous mapping of syndrome sectors to distinct topological states. Within Quantum Braid Dynamics, these syndromes distinguish stable configurations from unstable defects, where the latter serve as the active drivers of structural evolution.
 
 The trivial syndrome $(+1, +1, +1)$ characterizes the degenerate class that encompasses both the **Vacuum State** ($|000\rangle$, empty triplet) and the **Geometric State** ($|111\rangle$, closed 3-cycle). The Vacuum State constitutes the absolute ground configuration: a region devoid of edges, exhibiting zero local curvature and zero information density. Thermodynamically, this state is inert, possessing no internal potential to initiate rewrites and remaining transparent to the update engine absent external tunneling fluctuations. The Geometric State, while topologically closed and carrying the minimal quantum of spatial area, shares the trivial syndrome but incurs an energy penalty $\epsilon_{geo}$ relative to the Vacuum, derived from the non-zero expectation of the number operator $\hat{N}$. Alternatively, the Volume Operator $V = Z_{12}Z_{23}Z_{31}$ distinguishes the Geometric State ($\lambda_V = -1$) from the Vacuum ($\lambda_V = +1$). Thermodynamically, the Geometric State is preserved as a robust, history-storing knot in the causal fabric, resistant to spontaneous decay.
 
@@ -23863,7 +23864,7 @@ The **Internal Causal Category**, denoted $\mathbf{Caus}_t$, is defined as the m
 1.  **Objects:** The set of objects $\text{Ob}(\mathbf{Caus}_t)$ is strictly identical to the vertex set $V$ of the causal graph $G_t$.
 2.  **Morphisms:** For any ordered pair of objects $(u, v)$, the set of morphisms $\text{Hom}(u, v)$ consists of all **Directed Path** <Ref id="1.2.3" label="§1.2.3" /> originating at $u$ and terminating at $v$. This set includes the **Trivial Path** of length $\ell=0$.
 3.  **Composition:** The composition operation $\circ: \text{Hom}(v, w) \times \text{Hom}(u, v) \to \text{Hom}(u, w)$ is defined as the concatenation of path sequences. For morphisms $p = (u, \dots, v)$ and $q = (v, \dots, w)$, the composition $q \circ p$ yields the sequence $(u, \dots, v, \dots, w)$.
-4.  **Identity:** For each object $u$, the identity morphism $\text{id}_u$ is defined as the Trivial Path containing the single vertex sequence $(u)$. [**(Awodey, 2010)**](/monograph/appendices/a-references#A.12)
+4.  **Identity:** For each object $u$, the identity morphism $\text{id}_u$ is defined as the Trivial Path containing the single vertex sequence $(u)$.
 
 **Lean 4 (`QBD.Ch04.Defs`):**
 
@@ -23902,7 +23903,7 @@ CATEGORY Caus_t: PATH COMPOSITION
 :::info[**Modeling of Instantaneous Causal Pathways as Potential Influence Channels**]
 :::
 
-To understand the internal structure of a single moment in time, we must first rigorize the concept of "reachability" within a discrete snapshot. The category $\mathbf{Caus}_t$ serves as the formal apparatus for this task, transforming the raw graph data into an algebraic structure governed by composition <Cite id="A.37" label="(Eilenberg & Mac Lane, 1945)" />. This formalization leverages the standard framework of path categories described by <Cite id="A.12" label="(Awodey, 2010)" /> and <Cite id="A.80" label="(Mac Lane, 1971)" />, allowing us to treat causal reachability as a composable morphism that obeys rigorous associative laws. Each object in this category corresponds to a vertex in the graph $G_t$, which physically represents a discrete event or a relational nexus within the vacuum fabric.
+To understand the internal structure of a single moment in time, we must first rigorize the concept of "reachability" within a discrete snapshot. The category $\mathbf{Caus}_t$ serves as the formal apparatus for this task, transforming the raw graph data into an algebraic structure governed by composition <Cite id="A.42" label="(Eilenberg & Mac Lane, 1945)" />. This formalization leverages the standard framework of path categories described by <Cite id="A.14" label="(Awodey, 2010)" /> and <Cite id="A.89" label="(Mac Lane, 1971)" />, allowing us to treat causal reachability as a composable morphism that obeys rigorous associative laws. Each object in this category corresponds to a vertex in the graph $G_t$, which physically represents a discrete event or a relational nexus within the vacuum fabric.
 
 The morphisms of this category are the directed paths. A morphism $f: u \to v$ does not merely assert that $u$ and $v$ are connected, it represents a specific **causal lineage** or trajectory of influence. This includes the trivial path of length $\ell = 0$ (the identity morphism $\text{id}_u$), which physically encodes the persistence of an event's self-identity or its causal potential before interaction. The composition operation $g \circ f$ corresponds to the transitivity of causality, if $u$ influences $v$ via path $f$, and $v$ influences $w$ via path $g$, then $u$ necessarily exerts a mediated influence on $w$. This algebraic closure ensures that causal influence is not just a local phenomenon between neighbors, but a global property that propagates through the network.
 
@@ -25462,7 +25463,7 @@ The domain is the filtered influence order on the stated vertices. Constructing 
 :::
 
 **I. The Structural Hypothesis**
-The collection of internal causal paths ($\mathbf{Caus}_t$) and global historical embeddings ($\mathbf{Hist}$) are asserted to satisfy the rigorous Eilenberg-Mac Lane axioms required to define a Category <Cite id="A.37" label="(Eilenberg & Mac Lane, 1945)" />.
+The collection of internal causal paths ($\mathbf{Caus}_t$) and global historical embeddings ($\mathbf{Hist}$) are asserted to satisfy the rigorous Eilenberg-Mac Lane axioms required to define a Category <Cite id="A.42" label="(Eilenberg & Mac Lane, 1945)" />.
 
 **II. The Verification Chain**
 1.  **Identity for $\mathbf{Caus}_t$** <Ref id="4.2.2" label="§4.2.2" /> and **Identity for $\mathbf{Hist}$** <Ref id="4.2.5" label="§4.2.5" />: Verification of the neutral elements establishes that the trivial path in $\mathbf{Caus}_t$ serves as the identity on nodes and the identity function in $\mathbf{Hist}$ serves as the identity on graphs.
@@ -26313,7 +26314,7 @@ The machine-checked proofs confirm that context extraction and meta-check duplic
 :::info[**Physical Interpretation of the Comonad Laws**]
 :::
 
-The two counit identities remove different copies of the duplicated context, matching the dual comonad coherence laws of standard category theory <Cite id="A.80" label="(Mac Lane, 1971)" /> and comonadic context-dependent computation <Cite id="A.117" label="(Uustalu & Vene, 2008)" />. Both routes return the original annotated object because duplication places the same field in the required positions. Coassociativity compares two orders of duplicating again; the resulting nested tuples have the same entries in the same positions after the prescribed association of the product structure.
+The two counit identities remove different copies of the duplicated context, matching the dual comonad coherence laws of standard category theory <Cite id="A.89" label="(Mac Lane, 1971)" /> and comonadic context-dependent computation <Cite id="A.132" label="(Uustalu & Vene, 2008)" />. Both routes return the original annotated object because duplication places the same field in the required positions. Coassociativity compares two orders of duplicating again; the resulting nested tuples have the same entries in the same positions after the prescribed association of the product structure.
 
 These laws describe bookkeeping of stored diagnostic context. Their validity depends on the explicit projection and duplication maps, while naturality additionally checks graph-changing transport. A fixed-snapshot tuple calculation would establish only the former component laws. Presenting both checks makes clear what has been certified and prevents a categorical identity from being interpreted as a proof that a microscopic particle sector has already acquired a physical quantum representation.
 
@@ -27129,11 +27130,11 @@ The machine-checked proofs confirm the information-modulus scaling relation and 
 :::info[**Physical Interpretation: Probability is Fundamental, Temperature is Not**]
 :::
 
-In traditional statistical mechanics, temperature is conceptualized as the kinetic energy of particles moving within a continuous spatial background. In quantum braid dynamics, this continuous intuition is replaced by an information-theoretic foundation grounded in maximum-entropy inference <Cite id="A.64" label="(Jaynes, 1957)" />. The relational substrate contains no pre-existing continuous space, no material particles in the vacuum, and no thermal reservoir.
+In traditional statistical mechanics, temperature is conceptualized as the kinetic energy of particles moving within a continuous spatial background. In quantum braid dynamics, this continuous intuition is replaced by an information-theoretic foundation grounded in maximum-entropy inference <Cite id="A.71" label="(Jaynes, 1957)" />. The relational substrate contains no pre-existing continuous space, no material particles in the vacuum, and no thermal reservoir.
 
 Temperature functions exclusively as a base-conversion modulus $\beta_c = \ln 2$ relating bits to nats. In any ground-state relational rewrite where internal energy changes vanish ($\Delta U = 0$), temperature cancels identically from the transition probabilities. The universe operates on discrete combinatorial probabilities: unconstrained cycle closure occurs with certainty ($P_{\mathrm{base}} = 1.0$), while candidate cycle preservation follows an unbiased Bernoulli prior ($Q_{\mathrm{base}} = 0.5$). 
 
-This removes any dependence on a fictitious "vacuum heat bath" and directly addresses macroscopic thermal-decoherence critiques of entropic gravity <Cite id="A.68" label="(Kobakhidze, 2011)" />. Because the purely entropic baseline operates strictly through discrete combinatorial probabilities without coupling to an ambient thermal reservoir at an Unruh or Gibbons-Hawking temperature, no bath-induced thermal decoherence enters the baseline transition ratios.
+This removes any dependence on a fictitious "vacuum heat bath" and directly addresses macroscopic thermal-decoherence critiques of entropic gravity <Cite id="A.76" label="(Kobakhidze, 2011)" />. Because the purely entropic baseline operates strictly through discrete combinatorial probabilities without coupling to an ambient thermal reservoir at an Unruh or Gibbons-Hawking temperature, no bath-induced thermal decoherence enters the baseline transition ratios.
 
 The cancellation concerns the auxiliary temperature in the specified purely entropic baseline. A nonzero bare energy change would leave an additional ratio of energy to temperature, so this calculation should not be extended to arbitrary physical energy costs or driven thermal protocols. Likewise, retaining an abstract record of deleted edges is not by itself a calculation of heat production: a thermodynamic claim about dissipation requires a physical memory model and an accounting of the relevant system and environment.
 
@@ -27217,11 +27218,11 @@ Q.E.D.
 :::note[**Computational Verification of Maximum Entropy, Temperature Cancellation, and Relational Loop Closure via Numerical Sweep**]
 :::
 
-Computational verification of the information-theoretic foundations established by **Information Modulus & Prior Uniqueness** <Ref id="4.4.2.1" label="§4.4.2.1" /> and **Entropy of Closure** <Ref id="4.4.3.1" label="§4.4.3.1" /> is based on the following three protocols implemented in `code/repo/python/4.4.3.3.py`:
+Computational verification of the information-theoretic foundations established by **Information Modulus & Prior Uniqueness** <Ref id="4.4.2.1" label="§4.4.2.1" /> and **Entropy of Closure** <Ref id="4.4.3.1" label="§4.4.3.1" /> is based on the following three protocols implemented in `code/repo/python/4.4.3.3.py` is based on the following protocols:
 
-1. **Boolean Maximum Entropy:** Evaluates the Shannon and natural entropy of the unbiased Bernoulli prior on the binary edge state space $\{0, 1\}$, confirming that the natural information entropy evaluates identically to $\ln 2\text{ nats} \equiv 1\text{ bit}$.
-2. **Temperature Cancellation Sweep:** Evaluates ground-state Metropolis-Hastings acceptance rates across 8 orders of magnitude of inverse temperature $\beta$ ($10^{-4} \le T \le 10^4$), proving that temperature cancels identically to yield $P_{\mathrm{add}} = 1.000000$ and $Q_{\mathrm{del}} = 0.500000$ across all regimes.
-3. **Local Relational Entropy Gain:** Evaluates path multiplicity on a minimal 2-path configuration before and after cycle closure, verifying the exact gain $\Delta S_{\mathrm{close}} = \ln 2$.
+1.  **Boolean Maximum Entropy:** Evaluates the Shannon and natural entropy of the unbiased Bernoulli prior on the binary edge state space $\{0, 1\}$, confirming that the natural information entropy evaluates identically to $\ln 2\text{ nats} \equiv 1\text{ bit}$.
+2.  **Temperature Cancellation Sweep:** Evaluates ground-state Metropolis-Hastings acceptance rates across 8 orders of magnitude of inverse temperature $\beta$ ($10^{-4} \le T \le 10^4$), proving that temperature cancels identically to yield $P_{\mathrm{add}} = 1.000000$ and $Q_{\mathrm{del}} = 0.500000$ across all regimes.
+3.  **Local Relational Entropy Gain:** Evaluates path multiplicity on a minimal 2-path configuration before and after cycle closure, verifying the exact gain $\Delta S_{\mathrm{close}} = \ln 2$.
 
 ```python
 """
@@ -27928,11 +27929,11 @@ Q.E.D.
 :::note[**Computational Check of Gaussian Normalization via Tail Damping**]
 :::
 
-Computational verification of the normalization identity (**Friction Coefficient** <Ref id="4.4.7.1" label="§4.4.7.1" />) under the stated constitutive convention (**Information-Theoretic Foundations** <Ref id="4.4.1" label="§4.4.1" />) uses the following protocols:
+Computational verification of the normalization identity (**Friction Coefficient** <Ref id="4.4.7.1" label="§4.4.7.1" />) under the stated constitutive convention (**Information-Theoretic Foundations** <Ref id="4.4.1" label="§4.4.1" />) is based on the following protocols:
 
-1. **Independent Sums:** The signed-lattice and Poisson-transformed partition sums are computed with 80 decimal digits.
-2. **Normalization Comparison:** The discrete peak is compared with the continuum reference without subtracting nearly equal machine-precision values.
-3. **Error Bound:** The relative correction is tested against the analytic positive theta-tail bound with strict inequalities.
+1.  **Independent Sums:** The signed-lattice and Poisson-transformed partition sums are computed with 80 decimal digits.
+2.  **Normalization Comparison:** The discrete peak is compared with the continuum reference without subtracting nearly equal machine-precision values.
+3.  **Error Bound:** The relative correction is tested against the analytic positive theta-tail bound with strict inequalities.
 
 ```python
 from decimal import Decimal as D, getcontext
@@ -28312,7 +28313,7 @@ structure UniversalConstructor {N : Nat} (G : TimestampedGraph (Fin N)) where
 :::info[**Stochastic Partitioning of Proposal and Realization in Constructor Dynamics**]
 :::
 
-Designing the Universal Constructor $\mathcal{R}$ to decouple proposal generation from stochastic collapse is essential for maintaining causal integrity across the pre-geometric graph. Unlike Gillespie's asynchronous continuous-time next-reaction stochastic simulation algorithm <Cite id="A.47" label="(Gillespie, 1977)" />, which selects a single reaction event per exponentially distributed waiting time, the constructor assembles a synchronous discrete-time parallel batch of independent Bernoulli addition trials and categorical triangle-deletion trials on the frozen snapshot, deferring reciprocal conflict filtering and excision to the evolution operator $\mathcal{U}$. By separating the mechanical enumeration of candidate graph rewrites from their physical realization, the theory places the origin of thermodynamic irreversibility strictly within the state sampling step executed by the evolution operator $\mathcal{U}$.
+Designing the Universal Constructor $\mathcal{R}$ to decouple proposal generation from stochastic collapse is essential for maintaining causal integrity across the pre-geometric graph. Unlike Gillespie's asynchronous continuous-time next-reaction stochastic simulation algorithm <Cite id="A.54" label="(Gillespie, 1977)" />, which selects a single reaction event per exponentially distributed waiting time, the constructor assembles a synchronous discrete-time parallel batch of independent Bernoulli addition trials and categorical triangle-deletion trials on the frozen snapshot, deferring reciprocal conflict filtering and excision to the evolution operator $\mathcal{U}$. By separating the mechanical enumeration of candidate graph rewrites from their physical realization, the theory places the origin of thermodynamic irreversibility strictly within the state sampling step executed by the evolution operator $\mathcal{U}$.
 
 Furthermore, the candidate proposal search space enforces strict $O(1)$ two-hop parent-uniqueness filtering around active vertices alongside the bounded-horizon Acyclicity Evaluation Check cutoff $L_{\mathrm{cut}} = \lfloor \log_2 N \rfloor + 3$. In simulator execution, this truncated guard provides a scalable classical approximation whose missed-witness estimate assumes fixed degree $\le 3$ and uniform conditional height-comparison probability $p < 1/4$ (**Bounded Reverse-Witness Misses** <Ref id="2.7.4" label="§2.7.4" />). Independently, single-edge frozen snapshot checking omits post-merge target-diagonal batch closure (**Batch Causal Preservation under Dominance** <Ref id="2.7.8" label="§2.7.8" />).
 
@@ -28459,7 +28460,7 @@ Let $\mathbb{P}_{\text{acc,thermo}}$ denote the base thermodynamic acceptance pr
 
 **I. Thermodynamic Factor and Barrierless Condition**
 
-Let $T>0$ and let the clipped exponential Metropolis-Hastings acceptance factor <Cite id="A.84" label="(Metropolis et al., 1953)" /> <Cite id="A.57" label="(Hastings, 1970)" /> be
+Let $T>0$ and let the clipped exponential Metropolis-Hastings acceptance factor <Cite id="A.93" label="(Metropolis et al., 1953)" /> <Cite id="A.64" label="(Hastings, 1970)" /> be
 
 $$
 P_{thermo}=\min\{1,e^{-\Delta F/T}\},\qquad
@@ -29174,9 +29175,9 @@ Q.E.D.
 
 Computational verification of the complete realization law established in (**Euclidean Transition Measure** <Ref id="4.6.3.1" label="§4.6.3.1" />) and the fixed-snapshot selection rule (**Evolution Operator** <Ref id="4.6.1" label="§4.6.1" />) is based on the following protocols:
 
-1. **Exact Outcome Weights:** Rational probabilities enumerate accepted and rejected addition outcomes and four outcomes per triangle.
-2. **Pushforward Aggregation:** Deterministic reciprocal filtering and deletion merging aggregate every realization by its successor edge set.
-3. **Normalization and Collision Checks:** The audit compares exact total mass, isolated-edge probability and shared-edge deletion preimages.
+1.  **Exact Outcome Weights:** Rational probabilities enumerate accepted and rejected addition outcomes and four outcomes per triangle.
+2.  **Pushforward Aggregation:** Deterministic reciprocal filtering and deletion merging aggregate every realization by its successor edge set.
+3.  **Normalization and Collision Checks:** The audit compares exact total mass, isolated-edge probability and shared-edge deletion preimages.
 
 ```python
 from fractions import Fraction as F
@@ -29426,11 +29427,11 @@ Q.E.D.
 :::note[**Computational Verification of Shannon Entropy Loss via Stochastic Selection**]
 :::
 
-Computational verification of the trajectory and common-kernel information inequalities established in (**Thermodynamic Arrow** <Ref id="4.6.4.1" label="§4.6.4.1" />) uses the normalized Markov law (**Euclidean Transition Measure** <Ref id="4.6.3" label="§4.6.3" />) through the following protocols:
+Computational verification of the trajectory and common-kernel information inequalities established in (**Thermodynamic Arrow** <Ref id="4.6.4.1" label="§4.6.4.1" />) uses the normalized Markov law (**Euclidean Transition Measure** <Ref id="4.6.3" label="§4.6.3" />) is based on the following protocols:
 
-1. **Distribution Construction:** A binary stochastic kernel propagates two strictly positive input distributions.
-2. **Entropy Accounting:** The audit evaluates initial entropy, final entropy and the conditional contribution to joint trajectory entropy separately.
-3. **Relative Entropy Comparison:** The propagated divergence is compared with the input divergence, while an explicit concentration example tests decreasing snapshot entropy.
+1.  **Distribution Construction:** A binary stochastic kernel propagates two strictly positive input distributions.
+2.  **Entropy Accounting:** The audit evaluates initial entropy, final entropy and the conditional contribution to joint trajectory entropy separately.
+3.  **Relative Entropy Comparison:** The propagated divergence is compared with the input divergence, while an explicit concentration example tests decreasing snapshot entropy.
 
 ```python
 import math
@@ -29593,7 +29594,7 @@ The machine-checked proofs establish the finite trajectory entropy chain rule, m
 :::info[**Thermodynamic Arrow as the Result of Stochastic Selection and Historical Accumulation**]
 :::
 
-Trajectory entropy measures uncertainty in a sequence of graph states rather than uncertainty in its final member alone, following the Shannon entropy chain rule and Kullback-Leibler data-processing contraction under a common Markov kernel <Cite id="A.29" label="(Cover & Thomas, 2006)" />. Appending the next state adds a nonnegative conditional entropy, while concentration toward an absorbing class can reduce the instantaneous snapshot entropy. The two statements are compatible. Common-kernel KL contraction likewise compares two propagated ensembles and can hold with equality. Its physical interpretation depends on what the comparison ensemble represents, not just on the existence of a stochastic update.
+Trajectory entropy measures uncertainty in a sequence of graph states rather than uncertainty in its final member alone, following the Shannon entropy chain rule and Kullback-Leibler data-processing contraction under a common Markov kernel <Cite id="A.33" label="(Cover & Thomas, 2006)" />. Appending the next state adds a nonnegative conditional entropy, while concentration toward an absorbing class can reduce the instantaneous snapshot entropy. The two statements are compatible. Common-kernel KL contraction likewise compares two propagated ensembles and can hold with equality. Its physical interpretation depends on what the comparison ensemble represents, not just on the existence of a stochastic update.
 
 The creation record and full trajectory have distinct information content unless a reconstruction map is supplied. A trajectory can encode rejected trials only through their visible effects, and different realizations can have the same successor graph. Discarding those random details does not by itself identify two predecessor graphs or establish thermodynamic dissipation. A physical entropy-production law needs its forward and reverse processes and its environment accounting. The proved path and relative-entropy identities provide exact information-theoretic statements while keeping that additional thermodynamic identification explicit.
 
@@ -30317,7 +30318,7 @@ The machine-checked proofs derive both birth and retention marginals directly fr
 
 The exact product separates candidate supply from survival of the supports. An eligible chord with no stress or reciprocal competitor contributes a certain birth when its supporting edges are protected. When several deletion trials target the same edge, the categorical product gives its combined effect on each triangle. The site sum still provides a useful upper bound because it counts every possible new triangle containing an eligible chord.
 
-The ignition tree supplies a positive-drift example with protected supports. The degree-three fixture gives the opposite sign when an old triangle contributes a larger loss than the available birth. Extending either sign to a region of reachable states in the Foster-Lyapunov drift framework <Cite id="A.86" label="(Meyn & Tweedie, 2009)" /> requires uniform control of those opportunities and losses. A driven scalar equilibrium describes the stipulated mean-field closure, and identifying it with a microscopic stationary law requires an estimate for the driven kernel.
+The ignition tree supplies a positive-drift example with protected supports. The degree-three fixture gives the opposite sign when an old triangle contributes a larger loss than the available birth. Extending either sign to a region of reachable states in the Foster-Lyapunov drift framework <Cite id="A.95" label="(Meyn & Tweedie, 2009)" /> requires uniform control of those opportunities and losses. A driven scalar equilibrium describes the stipulated mean-field closure, and identifying it with a microscopic stationary law requires an estimate for the driven kernel.
 
 ---
 
@@ -31246,7 +31247,7 @@ The machine-checked proofs establish exact equivalence between quasi-stationary 
 :::info[**Stationarity and Active Communication**]
 :::
 
-A quasi-stationary law is fixed after one transition conditioned on survival, following the finite-state Perron-Frobenius characterization of absorbing discrete-time Markov chains <Cite id="A.30" label="(Darroch & Seneta, 1965)" />. Before normalization the update loses mass and preserves the direction of the probability vector. The Perron eigenvalue records the retained fraction of mass from that law. Irreducibility gives a strictly positive eigenvector and makes that normalized choice unique in the finite active class.
+A quasi-stationary law is fixed after one transition conditioned on survival, following the finite-state Perron-Frobenius characterization of absorbing discrete-time Markov chains <Cite id="A.34" label="(Darroch & Seneta, 1965)" />. Before normalization the update loses mass and preserves the direction of the probability vector. The Perron eigenvalue records the retained fraction of mass from that law. Irreducibility gives a strictly positive eigenvector and makes that normalized choice unique in the finite active class.
 
 The active set specifies what counts as killing. Its matrix records only transitions that stay inside the set, so the choice of set matters for both the eigenvector and the retained mass. In an application to timestamped graph dynamics, the matrix must be justified for the actual state variables. Establishing communication on that class is a separate premise of the application. Positivity of the right eigenvector also excludes a distinct eigenvalue for a conditioned probability.
 
@@ -32144,7 +32145,7 @@ The machine-checked proof establishes the finite Pinsker inequality linking regi
 :::info[**Total Correlation and the Conditioned Graph Law**]
 :::
 
-Total correlation <Cite id="A.124" label="(Watanabe, 1960)" /> compares the full block law with the product of all its marginals, and Pinsker's inequality <Cite id="A.100" label="(Pinsker, 1964)" /> bounds the total-variation error in using that product law for events on the entire encoded configuration. A set of pairwise estimates can describe dependence between individual blocks while leaving higher-order dependence in the joint distribution.
+Total correlation <Cite id="A.139" label="(Watanabe, 1960)" /> compares the full block law with the product of all its marginals, and Pinsker's inequality <Cite id="A.110" label="(Pinsker, 1964)" /> bounds the total-variation error in using that product law for events on the entire encoded configuration. A set of pairwise estimates can describe dependence between individual blocks while leaving higher-order dependence in the joint distribution.
 
 The extensive entropy calculation asks for a weaker scale-specific estimate. Total correlation may grow with the number of blocks and still be subextensive relative to the number of vertices. This suffices for the entropy per vertex even when the total variation distance from a product fails to vanish. Applying either estimate to the conditioned graph law requires a justified block representation and control of its joint dependence. The relative entropy identity uses the joint law and each of its marginal laws.
 
@@ -33157,7 +33158,7 @@ Computational verification of the quadratic precursor scaling relation establish
 
 1.  **Ensemble Initialization:** The algorithm generates paired directed and undirected ensembles across varying 3-cycle counts to model different density regimes and test the factor-of-two orientation convention.
 2.  **Open Path Enumeration:** The protocol counts both compliant directed open **2-paths** ($u \to v \to w$, $u \neq w$, with return chord $(w, u)$ absent) and undirected open 2-paths ($u - v - w$ with edge $(u, w)$ absent).
-3.  **Power-Law Fitting:** The metric fits both path densities as functions of cycle density $\rho$ to $y = a \cdot x^b$, verifying the directed amplitude $a \approx 9.0$ alongside the quadratic exponent $b \approx 2.0$ (contrasted with the undirected amplitude $a \approx 18.0$).
+3.  **Power-Law Fitting:** The metric fits both path densities against cycle density $\rho$ to $y = a \cdot x^b$, verifying the directed amplitude $a \approx 9.0$ alongside the quadratic exponent $b \approx 2.0$ (contrasted with the undirected amplitude $a \approx 18.0$).
 
 ```python
 import networkx as nx
@@ -33663,11 +33664,11 @@ Q.E.D.
 :::note[**Computational Verification of Catalytic Stress Deletion through Local Stress**]
 :::
 
-Computational verification of the damped deletion expansion established in (**Entropic & Catalytic Decay ($J_{out}$)** <Ref id="5.2.6.1" label="§5.2.6.1" />) uses the distinct baseline closure (**Thermodynamic Fluxes** <Ref id="5.2.1" label="§5.2.1" />) through the following protocols:
+Computational verification of the damped deletion expansion established in (**Entropic & Catalytic Decay ($J_{out}$)** <Ref id="5.2.6.1" label="§5.2.6.1" />) uses the distinct baseline closure (**Thermodynamic Fluxes** <Ref id="5.2.1" label="§5.2.1" />) is based on the following protocols:
 
-1. **Coefficient Construction:** The retained linear, quadratic and cubic coefficients include every damping contribution.
-2. **Small-Density Evaluation:** The exact unsaturated scalar flux is compared with its cubic expansion at successively halved densities.
-3. **Baseline Separation:** The audit records the quadratic coefficient of the separate undamped baseline for comparison.
+1.  **Coefficient Construction:** The retained linear, quadratic and cubic coefficients include every damping contribution.
+2.  **Small-Density Evaluation:** The exact unsaturated scalar flux is compared with its cubic expansion at successively halved densities.
+3.  **Baseline Separation:** The audit records the quadratic coefficient of the separate undamped baseline for comparison.
 
 ```python
 import math
@@ -34188,7 +34189,7 @@ The machine-checked proofs define the explicit birth-death jump generator and es
 :::info[**Continuum Limit of Discrete Markov Jump Dynamics as Asymptotic Approximation**]
 :::
 
-The system-size identity concerns the auxiliary continuous-time jump process whose jump sizes and rates are prescribed explicitly, following the standard Kramers-Moyal and van Kampen system-size expansion <Cite id="A.120" label="(van Kampen, 1992)" /> and Pawula's truncation theorem <Cite id="A.97" label="(Pawula, 1967)" />. Its first jump moment is the drift, its second moment determines the leading fluctuation scale, and higher moments carry the stated powers of inverse system size. Both the jump normalization and the rate clock enter these powers, so a change of clock must be accompanied by a change of rates.
+The system-size identity concerns the auxiliary continuous-time jump process whose jump sizes and rates are prescribed explicitly, following the standard Kramers-Moyal and van Kampen system-size expansion <Cite id="A.135" label="(van Kampen, 1992)" /> and Pawula's truncation theorem <Cite id="A.107" label="(Pawula, 1967)" />. Its first jump moment is the drift, its second moment determines the leading fluctuation scale, and higher moments carry the stated powers of inverse system size. Both the jump normalization and the rate clock enter these powers, so a change of clock must be accompanied by a change of rates.
 
 Identifying this auxiliary process with the parallel graph scheduler would require additional control of simultaneous changes, conditional moments and correlation errors. The moment calculation does not supply that convergence theorem. Likewise, a cubic term from expanding the chosen creation flux is an analytic property of that closure, rather than an independent proof of macroscopic sparseness. The exact identities remain valid for their specified process while the physical continuum limit remains a distinct obligation.
 
@@ -34794,7 +34795,7 @@ The analytical formulation in the **Master Equation** <Ref id="5.2" label="§5.2
 :::note[**Algorithmic Sweep of Phase Space through Parallel Execution**]
 :::
 
-Computational verification of the phase space trajectories established by the **Master Equation** <Ref id="5.2" label="§5.2" /> is based on the following protocols:
+Computational verification of the phase space trajectories established by **Macroscopic Evolution** <Ref id="5.2.9" label="§5.2.9" /> is based on the following protocols:
 
 1.  **Substrate Initialization:** Each realization constructs an $N=100$ rooted Bethe DAG fragment ($b=2$, initial causal edge heights $H=0$) and injects a single root-to-grandchild closing arc seeding one localized 3-cycle defect at $H=1$.
 2.  **Four-Step Parallel Update:** At each discrete logical tick, the scheduler applies the **Awareness Comonad** <Ref id="4.3.11" label="§4.3.11" /> across PUC-legal and bounded-horizon AEC-compliant open 2-paths alongside directed 3-cycles, draws independent addition ($P_{\mathrm{acc}} = e^{-\mu s_{\mathrm{add}}}$) and deletion ($Q_{\mathrm{del}} = \min\{1, \tfrac{1}{2}(1 + \lambda s_{\mathrm{del}})e^{-\mu s_{\mathrm{del}}}\}$) trials from pre-tick vertex cycle stress, applies reciprocal addition filtering, and purges selected deletion arcs.
@@ -35093,7 +35094,7 @@ These three empirical boundaries delineate the active simulation corridor across
 :::note[**Verification of Constitutive Scales via Non-Perturbative Phase Boundaries**]
 :::
 
-Algorithmic verification of the theoretical prior coordinates established by **Master Equation** <Ref id="5.2" label="§5.2" /> and **Phase Space Sweep** <Ref id="5.3.3" label="§5.3.3" /> is based on the following protocols:
+Algorithmic verification of the theoretical prior coordinates established by **Macroscopic Evolution** <Ref id="5.2.9" label="§5.2.9" /> and **Phase Space Sweep** <Ref id="5.3.3" label="§5.3.3" /> is based on the following protocols:
 
 1.  **Analytical Invariant Synthesis:** The evaluation computes the microscopic constants anchored to the canonical reference priors: base conversion modulus $\beta_c = \ln 2$, thermodynamic friction $\mu_0 = 1/\sqrt{2\pi}$, catalytic defect relaxation $\lambda_0 = e - 1$, elementary geometric quantum energy $\varepsilon_0 = \frac{\ln 2}{3}$, and driven cosmological flux $\Lambda_0 = 2^{-6}$.
 2.  **Three-Regime Scalar Root Classification:** The solver evaluates the critical unpumped barrier $\rho_c = \frac{1}{24 - 6e} \approx 0.130034$, the saddle-node limit $\mu_{\mathrm{crit}} = \frac{(9 - 3\lambda_0)^2}{108} \approx 0.136900$, the negative homogeneous discriminant $\Delta(\mu_0, \lambda_0) \approx -28.300553$, and all positive fixed points and linearized Jacobians across the driven undamped, unpumped symmetric, driven symmetric, and unit-offset closures.
@@ -35245,7 +35246,7 @@ Regime check: scalar drive stable (J < 0); empirically clustered tree rate in we
 ```
 
 **Conclusion:**
-The numerical evaluation establishes the quantitative separation between the driven continuum attractor ($\rho^* = 0.037061$, $J = -0.332922$), the symmetric-damping nucleation barrier ($\rho_c = 0.130034$, splitting under $\Lambda_0 = 2^{-6}$ into conjugate fixed points $0.052225$ and $0.077809$), and the unpumped undamped mean-field extinction ($\Delta = -28.300553 < 0$). Relative to the two-threshold contact process on binary trees <Cite id="A.98" label="(Pemantle, 1992)" /> <Cite id="A.75" label="(Liggett, 1996)" />, the bare tree branching parameter $\hat{\lambda} = 0.286380$ lies below $\lambda_{c1} = 0.353553$ and enters the weak-survival interval $[\lambda_{c1}, \lambda_{c2}) = [0.353553, 0.750000)$ only when multiplied by the empirical clustering factor $1 + \kappa_{\mathrm{clust}} = 1.55$ ($\hat{\lambda}_{\mathrm{eff}} = 0.443889$), framing this placement as an empirical correspondence rather than a first-principles derivation.
+The numerical evaluation establishes the quantitative separation between the driven continuum attractor ($\rho^* = 0.037061$, $J = -0.332922$), the symmetric-damping nucleation barrier ($\rho_c = 0.130034$, splitting under $\Lambda_0 = 2^{-6}$ into conjugate fixed points $0.052225$ and $0.077809$), and the unpumped undamped mean-field extinction ($\Delta = -28.300553 < 0$). Relative to the two-threshold contact process on binary trees <Cite id="A.108" label="(Pemantle, 1992)" /> <Cite id="A.83" label="(Liggett, 1996)" />, the bare tree branching parameter $\hat{\lambda} = 0.286380$ lies below $\lambda_{c1} = 0.353553$ and enters the weak-survival interval $[\lambda_{c1}, \lambda_{c2}) = [0.353553, 0.750000)$ only when multiplied by the empirical clustering factor $1 + \kappa_{\mathrm{clust}} = 1.55$ ($\hat{\lambda}_{\mathrm{eff}} = 0.443889$), framing this placement as an empirical correspondence rather than a first-principles derivation.
 
 ### 5.3.4.2 Commentary: Robustness and Fine-Tuning {#5.3.4.2}
 
@@ -35351,7 +35352,7 @@ def TranscendentalBalance (drive friction catalysis density : ℝ) : Prop :=
 :::info[**Geometry of Saturation**]
 :::
 
-This equation encapsulates the nonlinear interplay between the four dominant forces of the vacuum: **Ignition ($\Lambda$)**, **Autocatalysis ($9\rho^2$)**, **Friction ($e^{-6\mu\rho}$)**, and **Catalytic Decay ($\lambda_{cat}$)**. It serves as the master balance sheet for the economy of spacetime relations. This balance is reminiscent of the detailed balance conditions found in equilibrium statistical mechanics, but applied here to a non-equilibrium steady state of graph evolution. The resulting transcendental equation is structurally similar to those governing phase transitions in mean-field theories, such as the Curie-Weiss law for magnetism or the van der Waals equation for fluids, as detailed in standard texts like <Cite id="A.92" label="(Padmanabhan, 2009)" /> in the context of gravitational thermodynamics.
+This equation encapsulates the nonlinear interplay between the four dominant forces of the vacuum: **Ignition ($\Lambda$)**, **Autocatalysis ($9\rho^2$)**, **Friction ($e^{-6\mu\rho}$)**, and **Catalytic Decay ($\lambda_{cat}$)**. It serves as the master balance sheet for the economy of spacetime relations. This balance is reminiscent of the detailed balance conditions found in equilibrium statistical mechanics, but applied here to a non-equilibrium steady state of graph evolution. The resulting transcendental equation is structurally similar to those governing phase transitions in mean-field theories, such as the Curie-Weiss law for magnetism or the van der Waals equation for fluids, as detailed in standard texts like <Cite id="A.102" label="(Padmanabhan, 2009)" /> in the context of gravitational thermodynamics.
 
 The equation represents the intersection of two distinct geometric curves:
 
@@ -35815,11 +35816,11 @@ Q.E.D.
 :::note[**Evaluation of the Catalytic Interval via Reference Endpoints**]
 :::
 
-Computational verification of the conditional catalytic interval established in (**Catalysis Bounds** <Ref id="5.4.4.1" label="§5.4.4.1" />) uses the affine reference convention (**Catalysis Coefficient** <Ref id="4.4.6" label="§4.4.6" />) through the following protocols:
+Computational verification of the conditional catalytic interval established in (**Catalysis Bounds** <Ref id="5.4.4.1" label="§5.4.4.1" />) uses the affine reference convention (**Catalysis Coefficient** <Ref id="4.4.6" label="§4.4.6" />) is based on the following protocols:
 
-1. **Reference Interval:** Dimensionless activation entropies cover the prescribed interval from zero to one.
-2. **Coefficient Evaluation:** The catalytic coefficient is evaluated as the activation exponential minus one.
-3. **Endpoint and Bound Checks:** The audit checks monotonicity, the exact reference endpoint and the stated upper bound.
+1.  **Reference Interval:** Dimensionless activation entropies cover the prescribed interval from zero to one.
+2.  **Coefficient Evaluation:** The catalytic coefficient is evaluated as the activation exponential minus one.
+3.  **Endpoint and Bound Checks:** The audit checks monotonicity, the exact reference endpoint and the stated upper bound.
 
 ```python
 import math
@@ -36243,7 +36244,7 @@ Q.E.D.
 :::note[**Verification of Proposal Locality via Horizon Confinement**]
 :::
 
-Computational evaluation of the microscopic proposal metric distance established by **Strict Locality** <Ref id="5.5.2" label="§5.5.2" /> and **Iid Diamond Count Concentration** <Ref id="5.5.10" label="§5.5.10" /> is based on the following protocols:
+Computational evaluation of the microscopic proposal metric distance established by **Strict Locality** <Ref id="5.5.2.1" label="§5.5.2.1" /> and **Iid Diamond Count Concentration** <Ref id="5.5.10" label="§5.5.10" /> is based on the following protocols:
 
 1.  **Compliant Proposal Discovery:** The algorithm evaluates candidate addition sites $(v, w, u)$ satisfying the Principle of Unique Causality (PUC) on directed causal graphs.
 2.  **Undirected Metric Evaluation:** For every proposal targeting candidate edge $(u, v)$, the script computes the undirected shortest-path metric distance $\bar{d}(u, v)$ across the existing substrate.
@@ -37310,9 +37311,9 @@ The machine-checked proof confirms that unit edge length, probability normalizat
 :::info[**Prevention of Geometric Singularities through Bounded Neighborhood Overlap**]
 :::
 
-This bound is the safeguard against geometric pathology. It ensures that the graph does not contain "curvature singularities" where the local geometry becomes infinitely crumpled or torn. In the discrete context, curvature is defined by the overlap of neighborhoods via the Wasserstein distance, a definition that aligns with the Ollivier-Ricci curvature, a discrete analog of Ricci curvature for metric spaces and graphs developed by <Cite id="A.89" label="(Ollivier, 2009)" />. Ollivier demonstrated that this curvature measure captures the essential geometric properties of the space, such as volume growth and spectral gap, and is robust for discrete structures.
+This bound is the safeguard against geometric pathology. It ensures that the graph does not contain "curvature singularities" where the local geometry becomes infinitely crumpled or torn. In the discrete context, curvature is defined by the overlap of neighborhoods via the Wasserstein distance, a definition that aligns with the Ollivier-Ricci curvature, a discrete analog of Ricci curvature for metric spaces and graphs developed by <Cite id="A.99" label="(Ollivier, 2009)" />. Ollivier demonstrated that this curvature measure captures the essential geometric properties of the space, such as volume growth and spectral gap, and is robust for discrete structures.
 
-The discrete bound $|\kappa(u, v)| \le 2$ holds on every unweighted graph equipped with one-hop transport measures, including exponentially expanding trees that fail metric precompactness. Accordingly, **Uniform Curvature Bound** <Ref id="5.5.6" label="§5.5.6" /> does not by itself guarantee a synthetic continuum lower Ricci curvature bound $\mathrm{CD}(K, N)$ in the optimal-transport sense <Cite id="A.78" label="(Lott & Villani, 2009)" /> <Cite id="A.115" label="(Sturm, 2006)" />, nor does it directly invoke smooth Riemannian precompactness <Cite id="A.27" label="(Cheeger, Colding, & Tian, 1997)" />. Recovering a finite continuum lower Ricci curvature bound $K$ under metric mesh rescaling $a \to 0$ requires the discrete one-hop curvature to satisfy $\kappa(u, v) \ge K a^2 = O(a^2)$, which is a separate dynamical scaling requirement beyond the unweighted $O(1)$ transport diameter bound proved here.
+The discrete bound $|\kappa(u, v)| \le 2$ holds on every unweighted graph equipped with one-hop transport measures, including exponentially expanding trees that fail metric precompactness. Accordingly, **Uniform Curvature Bound** <Ref id="5.5.6" label="§5.5.6" /> does not by itself guarantee a synthetic continuum lower Ricci curvature bound $\mathrm{CD}(K, N)$ in the optimal-transport sense <Cite id="A.87" label="(Lott & Villani, 2009)" /> <Cite id="A.129" label="(Sturm, 2006)" />, nor does it directly invoke smooth Riemannian precompactness <Cite id="A.31" label="(Cheeger, Colding, & Tian, 1997)" />. Recovering a finite continuum lower Ricci curvature bound $K$ under metric mesh rescaling $a \to 0$ requires the discrete one-hop curvature to satisfy $\kappa(u, v) \ge K a^2 = O(a^2)$, which is a separate dynamical scaling requirement beyond the unweighted $O(1)$ transport diameter bound proved here.
 
 The bound follows from unit edge length, probability normalization and one-hop support. It does not require a hard maximum degree or a claim about the stochastic ensemble's correlation length. Different weighted, directed or nonlocal transport definitions need their own version of the estimate. A uniform curvature bound is one geometric control, but it does not by itself establish metric compactness, Ahlfors regularity, a manifold limit or a Lorentzian signature.
 
@@ -37939,7 +37940,7 @@ The machine-checked proofs confirm that two-sided power-law ball-growth bounds s
 :::info[**Infrared Quartic Marginality and Discrete Ball Growth**]
 :::
 
-The renormalization-group argument motivates the four-dimensional specialization through the canonical scaling of a scalar effective action. The homogeneous cycle-density drift gives the local reaction term of a proposed continuum description (**Macroscopic Evolution** <Ref id="5.2.2" label="§5.2.2" />). A reaction-diffusion model would also specify spatial transport and noise. The following power counting concerns the static scalar action under the hypothesis that it describes the relevant infrared sector <Cite id="A.127" label="(Wilson, 1975)" />.
+The renormalization-group argument motivates the four-dimensional specialization through the canonical scaling of a scalar effective action. The homogeneous cycle-density drift gives the local reaction term of a proposed continuum description (**Macroscopic Evolution** <Ref id="5.2.2" label="§5.2.2" />). A reaction-diffusion model would also specify spatial transport and noise. The following power counting concerns the static scalar action under the hypothesis that it describes the relevant infrared sector <Cite id="A.144" label="(Wilson, 1975)" />.
 
 The power counting isolates the gradient and quartic terms of a scalar field in $d$ effective dimensions. The gradient term gives the Gaussian normalization that fixes how the field amplitude changes with length. The quartic term measures the interaction strength relative to that normalization.
 
@@ -37977,7 +37978,7 @@ $$
 
 The canonical quartic perturbation grows under length rescaling for $d<4$, decays for $d>4$, and is marginal at $d_c=4$. The nonlinear flow determines the behavior of the marginal coupling for a specified effective theory. To use this calculation for QBD, the continuum description must identify the infrared action, establish which scaling the ensemble realizes, and relate that scaling to graph-ball volumes. The resulting four-dimensional interpretation is the infrared scaling hypothesis.
 
-The finite-scale spectral picture concerns diffusion on the discrete substrate. Its tree-like values near $d_s=1$ and the reported active-foam range $d_s\approx 2.1\text{--}2.6$ concern a different observable and scale from the proposed infrared quartic growth. Such a separation of scales motivates testing a dimension flow <Cite id="A.26" label="(Carlip, 2009)" />. The return-probability criterion is developed separately (**Spectral Dimension Convergence** <Ref id="18.3.5" label="§18.3.5" />).
+The finite-scale spectral picture concerns diffusion on the discrete substrate. Its tree-like values near $d_s=1$ and the reported active-foam range $d_s\approx 2.1\text{--}2.6$ concern a different observable and scale from the proposed infrared quartic growth. Such a separation of scales motivates testing a dimension flow <Cite id="A.30" label="(Carlip, 2009)" />. The return-probability criterion is developed separately (**Spectral Dimension Convergence** <Ref id="19.3.5" label="§19.3.5" />).
 
 Two-sided growth bounds compare rescaled counting mass with a power of the metric radius. The exponent in the statement is supplied by the discrete growth premise. Passing from integer radii to rescaled radii only changes the constants, because a radius at least one lattice step can be rounded down by at most a factor of two.
 
@@ -37992,7 +37993,7 @@ c(r/2)^4
 \qquad c(r/2)^4=2^{-4}c r^4 .
 $$
 
-This specialization supplies the rescaling step for the growth premise used in **Combinatorial Reifenberg Flatness** <Ref id="11.2.8" label="§11.2.8" />. The proposed shell mechanism is developed in **Ahlfors Regularity Bounds** <Ref id="18.3.4" label="§18.3.4" />. If the discrete shells $S_j=B_j(x)\setminus B_{j-1}(x)$ obey uniform bounds $c_s j^3\le |S_j|\le C_s j^3$, summing their counts supplies the fourth-power input. The sum follows by telescoping the squared triangular numbers.
+This specialization supplies the rescaling step for the growth premise used in **Combinatorial Reifenberg Flatness** <Ref id="11.2.8" label="§11.2.8" />. The proposed shell mechanism is developed in **Ahlfors Regularity Bounds** <Ref id="19.3.4" label="§19.3.4" />. If the discrete shells $S_j=B_j(x)\setminus B_{j-1}(x)$ obey uniform bounds $c_s j^3\le |S_j|\le C_s j^3$, summing their counts supplies the fourth-power input. The sum follows by telescoping the squared triangular numbers.
 
 $$
 \begin{aligned}
@@ -38472,7 +38473,7 @@ The machine-checked proofs certify both Hoeffding concentration and the exact-va
 
 A fixed diamond has a deterministic volume and uses every sampled point as a trial. A diamond whose endpoints are sampled uses a conditional law. Once the two endpoint locations are fixed, the remaining points still have the original independent law, and the endpoints are excluded from the open interval count.
 
-The two normalizations follow from these trial counts, with exponential relative-error control supplied by the two-sided binomial Bernstein bound <Cite id="A.19" label="(Bernstein, 1924)" />. They describe a sprinkling experiment on a space where a volume measure is already given. A QBD reconstruction must supply a relationship between its graph order intervals and the proposed continuum volumes, along with a convergence regime. The Myrheim-Meyer dimension estimator <Cite id="A.88" label="(Myrheim, 1978)" /> <Cite id="A.85" label="(Meyer, 1988)" /> in the calculation illustrates a separate statistic for interval data. The volume threshold excludes intervals whose expected count is too small for relative concentration. The downstream order and volume question is developed in **Causal Isomorphism** <Ref id="14.2.4" label="§14.2.4" />. The corresponding null boundary is treated in **Coincidence of Null Cones** <Ref id="14.2.5" label="§14.2.5" />.
+The two normalizations follow from these trial counts, with exponential relative-error control supplied by the two-sided binomial Bernstein bound <Cite id="A.21" label="(Bernstein, 1924)" />. They describe a sprinkling experiment on a space where a volume measure is already given. A QBD reconstruction must supply a relationship between its graph order intervals and the proposed continuum volumes, along with a convergence regime. The Myrheim-Meyer dimension estimator <Cite id="A.98" label="(Myrheim, 1978)" /> <Cite id="A.94" label="(Meyer, 1988)" /> in the calculation illustrates a separate statistic for interval data. The volume threshold excludes intervals whose expected count is too small for relative concentration. The downstream order and volume question is developed in **Causal Isomorphism** <Ref id="14.2.4" label="§14.2.4" />. The corresponding null boundary is treated in **Coincidence of Null Cones** <Ref id="14.2.5" label="§14.2.5" />.
 
 ---
 
@@ -38489,11 +38490,11 @@ $$
 \frac{M}{c(\epsilon/3)^d}.
 $$
 
-The finitely many earlier finite spaces have finite covering numbers. Together with the diameter bound this yields uniform metric total boundedness and Gromov precompactness <Cite id="A.52" label="(Gromov, 1981)" />.
+The finitely many earlier finite spaces have finite covering numbers. Together with the diameter bound this yields uniform metric total boundedness and Gromov precompactness <Cite id="A.59" label="(Gromov, 1981)" />.
 
 **II. Measured Subsequences**
 
-Along a Gromov-Hausdorff convergent subsequence, embed the spaces and their limit in a common compact metric space with Hausdorff convergence <Cite id="A.43" label="(Fukaya, 1987)" />. The uniform total mass bound gives a further weakly convergent measure subsequence. The limiting measure $\mu$ is supported on the metric limit $X$, since each closed subset a positive distance from $X$ has a neighborhood with zero mass for all sufficiently large indices.
+Along a Gromov-Hausdorff convergent subsequence, embed the spaces and their limit in a common compact metric space with Hausdorff convergence <Cite id="A.49" label="(Fukaya, 1987)" />. The uniform total mass bound gives a further weakly convergent measure subsequence. The limiting measure $\mu$ is supported on the metric limit $X$, since each closed subset a positive distance from $X$ has a neighborhood with zero mass for all sufficiently large indices.
 
 **III. Limit Ball Bounds**
 
@@ -38928,7 +38929,7 @@ The problem of time is resolved in QBD by the dual-time architecture developed i
 
 ---
 
-### 12. **Awodey, S. (2010).** {#A.12}
+### 14. **Awodey, S. (2010).** {#A.14}
 **"Category Theory (2nd ed.)"**
     * **Link:** [https://global.oup.com/academic/product/category-theory-9780199237180](https://global.oup.com/academic/product/category-theory-9780199237180)
 
@@ -38941,7 +38942,7 @@ Category theory is the formal language used to define the computational syntax o
 
 ---
 
-### 17. **Benardete, J. A. (1964).** {#A.17}
+### 19. **Benardete, J. A. (1964).** {#A.19}
 **"Infinity: An Essay in Metaphysics"**
 - *Clarendon Press*
     * **Link:** [https://books.google.com/books/about/Infinity.html?id=wMgtAAAAMAAJ](https://books.google.com/books/about/Infinity.html?id=wMgtAAAAMAAJ)
@@ -38955,7 +38956,7 @@ The Grim Reaper example adapts this kind of accumulating-action paradox to disti
 
 ---
 
-### 18. **Bennett, C. H. (1982).** {#A.18}
+### 20. **Bennett, C. H. (1982).** {#A.20}
 **"The thermodynamics of computation: a review"**
     * **Link:** [https://link.springer.com/article/10.1007/BF02084158](https://link.springer.com/article/10.1007/BF02084158)
 
@@ -38968,7 +38969,7 @@ Bennett's insights are foundational for the dynamical rewrite rules formulated i
 
 ---
 
-### 19. **Bernstein, S. N. (1924).** {#A.19}
+### 21. **Bernstein, S. N. (1924).** {#A.21}
 **"On a modification of Chebyshev's inequality and of the error formula of Laplace"**
 - *Annals of the Scientific Research Institute of Mathematics in Kharkov, 1(4), 38–39*
     * **Link:** [https://doi.org/10.1007/978-3-642-20907-9](https://doi.org/10.1007/978-3-642-20907-9)
@@ -38982,7 +38983,7 @@ Chapter 5 derives and applies the two-sided binomial Bernstein bound to control 
 
 ---
 
-### 20. **Bollobás, B. (2001).** {#A.20}
+### 22. **Bollobás, B. (2001).** {#A.22}
 **"Random Graphs (2nd ed.)"**
     * **Link:** [https://doi.org/10.1017/CBO9780511814068](https://doi.org/10.1017/CBO9780511814068)
 
@@ -38995,7 +38996,7 @@ This reference is integral to the random graph audits conducted in Chapter 5. To
 
 ---
 
-### 21. **Bombelli, L., Lee, J., Meyer, D., & Sorkin, R. D. (1987).** {#A.21}
+### 23. **Bombelli, L., Lee, J., Meyer, D., & Sorkin, R. D. (1987).** {#A.23}
 **"Space-time as a causal set"**
     * **Link:** [https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.59.521](https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.59.521)
 
@@ -39008,7 +39009,7 @@ This classic paper is the conceptual precursor to the Causal Graph substrate def
 
 ---
 
-### 22. **Bondy, J. A., & Murty, U. S. R. (2008).** {#A.22}
+### 24. **Bondy, J. A., & Murty, U. S. R. (2008).** {#A.24}
 **"Graph Theory"**
     * **Link:** [https://link.springer.com/book/9781846289699](https://link.springer.com/book/9781846289699)
 
@@ -39021,7 +39022,7 @@ This textbook serves as the standard reference for all graph-theoretic operation
 
 ---
 
-### 23. **Brent, R. P. (1974).** {#A.23}
+### 26. **Brent, R. P. (1974).** {#A.26}
 **"The parallel evaluation of general arithmetic expressions"**
 - *Journal of the ACM, 21(2), 201–206.*
     * **Link:** [https://maths-people.anu.edu.au/~brent/pub/pub022.html](https://maths-people.anu.edu.au/~brent/pub/pub022.html)
@@ -39035,7 +39036,7 @@ Chapter 3 bounds greedy execution time for a dependency DAG in terms of work and
 
 ---
 
-### 26. **Carlip, S. (2009).** {#A.26}
+### 30. **Carlip, S. (2009).** {#A.30}
 **"Spontaneous dimensional reduction in short-distance quantum gravity?"**
 - *AIP Conference Proceedings*, 1196(1), 72–78.
     * **Link:** [https://doi.org/10.1063/1.3284402](https://doi.org/10.1063/1.3284402)
@@ -39049,7 +39050,7 @@ Carlip's phenomenological synthesis provides key context for the spectral dimens
 
 ---
 
-### 27. **Cheeger, J., Colding, T. H., & Tian, G. (1997).** {#A.27}
+### 31. **Cheeger, J., Colding, T. H., & Tian, G. (1997).** {#A.31}
 **"On the singularities of spaces with bounded Ricci curvature"**
     * **Link:** [https://www.semanticscholar.org/paper/On-the-singularities-of-spaces-with-bounded-Ricci-Cheeger-Colding/9b384c019d715a63e6a34b2296412c3e4c4ded84](https://www.semanticscholar.org/paper/On-the-singularities-of-spaces-with-bounded-Ricci-Cheeger-Colding/9b384c019d715a63e6a34b2296412c3e4c4ded84)
 
@@ -39062,7 +39063,7 @@ In Chapter 13, we must analyze the singular behavior of the discrete geometry wh
 
 ---
 
-### 28. **Coleman, S. (1977).** {#A.28}
+### 32. **Coleman, S. (1977).** {#A.32}
 **"The Uses of Instantons"**
     * **Link:** [http://www.physics.mcgill.ca/~jcline/742/Coleman-Instantons.pdf](http://www.physics.mcgill.ca/~jcline/742/Coleman-Instantons.pdf)
 
@@ -39075,7 +39076,7 @@ Instantons are the continuous analogs of the non-perturbative transition operati
 
 ---
 
-### 29. **Cover, T. M., & Thomas, J. A. (2006).** {#A.29}
+### 33. **Cover, T. M., & Thomas, J. A. (2006).** {#A.33}
 **"Elements of Information Theory (2nd ed.)"**
 - *Wiley-Interscience*
     * **Link:** [https://doi.org/10.1002/047174882X](https://doi.org/10.1002/047174882X)
@@ -39089,7 +39090,7 @@ Chapter 4 uses the Shannon entropy chain rule, the finite log-sum inequality, an
 
 ---
 
-### 30. **Darroch, J. N., & Seneta, E. (1965).** {#A.30}
+### 34. **Darroch, J. N., & Seneta, E. (1965).** {#A.34}
 **"On quasi-stationary distributions in absorbing discrete-time finite Markov chains"**
 - *Journal of Applied Probability, 2(1), 88–100*
     * **Link:** [https://doi.org/10.2307/3211876](https://doi.org/10.2307/3211876)
@@ -39103,7 +39104,7 @@ Chapter 4 formulates its finite-kernel quasi-stationarity theorems directly in t
 
 ---
 
-### 31. **Dauphinais, G., Kribs, D. W., & Vasmer, M. (2024).** {#A.31}
+### 35. **Dauphinais, G., Kribs, D. W., & Vasmer, M. (2024).** {#A.35}
 **"Stabilizer Formalism for Operator Algebra Quantum Error Correction"**
     * **Link:** [https://quantum-journal.org/papers/q-2024-02-21-1261/pdf](https://quantum-journal.org/papers/q-2024-02-21-1261/pdf)
 
@@ -39116,7 +39117,7 @@ This algebraic apparatus is indispensable for formalizing topological protection
 
 ---
 
-### 33. **Deutsch, D., & Marletto, C. (2015).** {#A.33}
+### 38. **Deutsch, D., & Marletto, C. (2015).** {#A.38}
 **"Constructor Theory of Information"**
 - *Proceedings of the Royal Society A, 471, 20140540*
     * **Link:** [https://arxiv.org/abs/1405.5563](https://arxiv.org/abs/1405.5563)
@@ -39130,7 +39131,7 @@ The distinction motivates the separation between the elemental task space and th
 
 ---
 
-### 34. **Diestel, R. (2017).** {#A.34}
+### 39. **Diestel, R. (2017).** {#A.39}
 **"Graph Theory (5th ed.)"**
 - *Springer*
     * **Link:** [https://diestel-graph-theory.com/](https://diestel-graph-theory.com/)
@@ -39144,7 +39145,7 @@ This textbook is the foundation for the graph-theoretic proofs across the monogr
 
 ---
 
-### 36. **Ehrig, H., Ehrig, K., Prange, U., & Taentzer, G. (2006).** {#A.36}
+### 41. **Ehrig, H., Ehrig, K., Prange, U., & Taentzer, G. (2006).** {#A.41}
 **"Fundamentals of Algebraic Graph Transformation"**
 - *Monographs in Theoretical Computer Science. An EATCS Series, Springer*
     * **Link:** [https://doi.org/10.1007/3-540-31188-2](https://doi.org/10.1007/3-540-31188-2)
@@ -39158,7 +39159,7 @@ The double-pushout framework and graph confluence theorems are used in Chapter 2
 
 ---
 
-### 37. **Eilenberg, S., & Mac Lane, S. (1945).** {#A.37}
+### 42. **Eilenberg, S., & Mac Lane, S. (1945).** {#A.42}
 **"General theory of natural equivalences"**
 - *Transactions of the American Mathematical Society, 58(2), 231–294*
     * **Link:** [https://doi.org/10.1090/S0002-9947-1945-0013131-6](https://doi.org/10.1090/S0002-9947-1945-0013131-6)
@@ -39172,7 +39173,7 @@ Chapter 4 verifies the Eilenberg-Mac Lane category axioms for the internal causa
 
 ---
 
-### 38. **Enderton, H. B. (2001).** {#A.38}
+### 43. **Enderton, H. B. (2001).** {#A.43}
 **"A Mathematical Introduction to Logic (2nd ed.)"**
     * **Link:** [https://www.sciencedirect.com/book/9780122384523/a-mathematical-introduction-to-logic](https://www.sciencedirect.com/book/9780122384523/a-mathematical-introduction-to-logic)
 
@@ -39185,7 +39186,7 @@ This logic reference is necessary for the epistemological foundations laid in Ch
 
 ---
 
-### 39. **Erdős, P., & Rényi, A. (1960).** {#A.39}
+### 44. **Erdős, P., & Rényi, A. (1960).** {#A.44}
 **"On the evolution of random graphs"**
     * **Link:** [https://users.renyi.hu/~p_erdos/1960-10.pdf](https://users.renyi.hu/~p_erdos/1960-10.pdf)
 
@@ -39198,7 +39199,7 @@ This seminal work is the foundation for the geometrogenesis proofs in Chapter 11
 
 ---
 
-### 43. **Fukaya, K. (1987).** {#A.43}
+### 49. **Fukaya, K. (1987).** {#A.49}
 **"Collapsing of Riemannian manifolds and eigenvalues of Laplace operator"**
 - *Inventiones mathematicae, 87(3), 517–547*
     * **Link:** [https://doi.org/10.1007/BF01389241](https://doi.org/10.1007/BF01389241)
@@ -39212,7 +39213,7 @@ Chapter 5 proves conditional measured Gromov-Hausdorff precompactness for rescal
 
 ---
 
-### 45. **Gambini, R., Porto, R. A., Torterolo, S., & Pullin, J. (2009).** {#A.45}
+### 51. **Gambini, R., Porto, R. A., Torterolo, S., & Pullin, J. (2009).** {#A.51}
 **"Conditional probabilities with Dirac observables and the problem of time in quantum gravity"**
 - *Physical Review D*, 79(4), 041501(R)
     * **Link:** [https://doi.org/10.1103/PhysRevD.79.041501](https://doi.org/10.1103/PhysRevD.79.041501) (arXiv: [https://arxiv.org/abs/0809.4235](https://arxiv.org/abs/0809.4235))
@@ -39226,7 +39227,7 @@ The Page-Wootters mechanism is the conceptual precursor to the relational time f
 
 ---
 
-### 47. **Gillespie, D. T. (1977).** {#A.47}
+### 54. **Gillespie, D. T. (1977).** {#A.54}
 **"Exact stochastic simulation of coupled chemical reactions"**
 - *The Journal of Physical Chemistry*, 81(25), 2340-2361
     * **Link:** [https://pubs.acs.org/doi/10.1021/j100540a008](https://pubs.acs.org/doi/10.1021/j100540a008)
@@ -39240,7 +39241,7 @@ The Gillespie algorithm is the numerical foundation for the stochastic update si
 
 ---
 
-### 48. **Gödel, K. (1931).** {#A.48}
+### 55. **Gödel, K. (1931).** {#A.55}
 **"On Formally Undecidable Propositions of Principia Mathematica and Related Systems"**
     * **Link:** [https://homepages.uc.edu/~martinj/History_of_Logic/Godel/Godel%20%E2%80%93%20On%20Formally%20Undecidable%20Propositions%20of%20Principia%20Mathematica%201931.pdf](https://homepages.uc.edu/~martinj/History_of_Logic/Godel/Godel%20%E2%80%93%20On%20Formally%20Undecidable%20Propositions%20of%20Principia%20Mathematica%201931.pdf)
 
@@ -39253,7 +39254,7 @@ Godel's incompleteness theorems provide the logical motivation for the epistemol
 
 ---
 
-### 50. **Gottesman, D. (1997).** {#A.50}
+### 57. **Gottesman, D. (1997).** {#A.57}
 **"Stabilizer Codes and Quantum Error Correction"**
     * **Link:** [https://arxiv.org/abs/quant-ph/9705052](https://arxiv.org/abs/quant-ph/9705052)
 
@@ -39266,7 +39267,7 @@ The stabilizer formalism is the leading tool used to protect the topological gra
 
 ---
 
-### 52. **Gromov, M. (1981).** {#A.52}
+### 59. **Gromov, M. (1981).** {#A.59}
 **"Structures métriques pour les variétés riemanniennes"**
 - *CEDIC/Fernand Nathan*
     * **Link:** [https://doi.org/10.1007/978-0-8176-4583-0](https://doi.org/10.1007/978-0-8176-4583-0)
@@ -39280,7 +39281,7 @@ Chapter 5 uses Gromov's uniform covering-number precompactness theorem as the me
 
 ---
 
-### 57. **Hastings, W. K. (1970).** {#A.57}
+### 64. **Hastings, W. K. (1970).** {#A.64}
 **"Monte Carlo sampling methods using Markov chains and their applications"**
 - *Biometrika, 57(1), 97–109*
     * **Link:** [https://doi.org/10.1093/biomet/57.1.97](https://doi.org/10.1093/biomet/57.1.97)
@@ -39294,7 +39295,7 @@ Chapter 4 uses the clipped exponential acceptance form min(1, exp(-beta * Delta 
 
 ---
 
-### 59. **Henneaux, M., & Teitelboim, C. (1989).** {#A.59}
+### 66. **Henneaux, M., & Teitelboim, C. (1989).** {#A.66}
 **"The Cosmological Constant and General Covariance"**
 - *Physics Letters B*, 222(2), 195–199
     * **Link:** [https://www.sciencedirect.com/science/article/pii/0370269389912513](https://www.sciencedirect.com/science/article/pii/0370269389912513)
@@ -39308,7 +39309,7 @@ The global variable provides a comparison for the role of an evolution parameter
 
 ---
 
-### 64. **Jaynes, E. T. (1957).** {#A.64}
+### 71. **Jaynes, E. T. (1957).** {#A.71}
 **"Information Theory and Statistical Mechanics"**
 - *Physical Review*, 106(4), 620-630
     * **Link:** [https://doi.org/10.1103/PhysRev.106.620](https://doi.org/10.1103/PhysRev.106.620)
@@ -39322,7 +39323,7 @@ Jaynes's Maximum Entropy Principle provides the foundational justification for t
 
 ---
 
-### 68. **Kobakhidze, A. (2011).** {#A.68}
+### 76. **Kobakhidze, A. (2011).** {#A.76}
 **"Once More on the Entropic Origin of Gravity"**
 - *Physical Review D*, 84(4), 044031
     * **Link:** [https://doi.org/10.1103/PhysRevD.84.044031](https://doi.org/10.1103/PhysRevD.84.044031)
@@ -39336,7 +39337,7 @@ Kobakhidze's critique serves as an exacting stress-test for Quantum Braid Dynami
 
 ---
 
-### 69. **Konopka, T., Markopoulou, F., & Smolin, L. (2006).** {#A.69}
+### 77. **Konopka, T., Markopoulou, F., & Smolin, L. (2006).** {#A.77}
 **"Quantum Graphity"**
 - *arXiv:hep-th/0611197*
     * **Link:** [https://arxiv.org/abs/hep-th/0611197](https://arxiv.org/abs/hep-th/0611197)
@@ -39350,7 +39351,7 @@ Quantum Graphity is a precedent for studying geometrogenesis in a network with d
 
 ---
 
-### 70. **Laflamme, R., Miquel, C., Paz, J. P., & Zurek, W. H. (1996).** {#A.70}
+### 78. **Laflamme, R., Miquel, C., Paz, J. P., & Zurek, W. H. (1996).** {#A.78}
 **"Perfect quantum error correcting code"**
 - *Physical Review Letters, 77(1), 198–201.*
     * **Link:** [https://doi.org/10.1103/PhysRevLett.77.198](https://doi.org/10.1103/PhysRevLett.77.198)
@@ -39364,7 +39365,7 @@ Chapter 3 uses the five-qubit perfect code as a worked example of a Pauli error 
 
 ---
 
-### 71. **Lamport, L. (1978).** {#A.71}
+### 79. **Lamport, L. (1978).** {#A.79}
 **"Time, clocks, and the ordering of events in a distributed system"**
     * **Link:** [https://doi.org/10.1145/359545.359563](https://doi.org/10.1145/359545.359563)
 
@@ -39377,7 +39378,7 @@ Lamport's logical clock formalism is the starting point for the dual-time archit
 
 ---
 
-### 72. **Landauer, R. (1961).** {#A.72}
+### 80. **Landauer, R. (1961).** {#A.80}
 **"Irreversibility and heat generation in the computing process"**
 - *IBM Journal of Research and Development, 5(3), 183–191.*
     * **Link:** [https://doi.org/10.1147/rd.53.0183](https://doi.org/10.1147/rd.53.0183)
@@ -39391,7 +39392,7 @@ Chapter 2 uses the reset bound for unbiased bits in a conditional rollback-cost 
 
 ---
 
-### 73. **Landauer, R. (1991).** {#A.73}
+### 81. **Landauer, R. (1991).** {#A.81}
 **"Information is Physical"**
     * **Link:** [https://doi.org/10.1063/1.881299](https://doi.org/10.1063/1.881299)
 
@@ -39404,7 +39405,7 @@ This physical principle is foundational for the dynamical rewrite engine formula
 
 ---
 
-### 75. **Liggett, T. M. (1996).** {#A.75}
+### 83. **Liggett, T. M. (1996).** {#A.83}
 **"Multiple transition points for the contact process on the binary tree"**
 - *Annals of Probability, 24(4), 1675–1710*
     * **Link:** [https://doi.org/10.1214/aop/1041903202](https://doi.org/10.1214/aop/1041903202)
@@ -39418,7 +39419,7 @@ Chapter 5 uses the Pemantle-Liggett two-threshold contact-process window on bina
 
 ---
 
-### 76. **Liggett, T. M. (1999).** {#A.76}
+### 84. **Liggett, T. M. (1999).** {#A.84}
 **"Stochastic Interacting Systems: Contact, Voter and Exclusion Processes"**
 - *Springer-Verlag Berlin Heidelberg*
     * **Link:** [https://doi.org/10.1007/978-3-662-03990-8](https://doi.org/10.1007/978-3-662-03990-8)
@@ -39432,7 +39433,7 @@ Liggett's rigorous results on survival regimes and quasi-stationary distribution
 
 ---
 
-### 77. **Linial, N. (1992).** {#A.77}
+### 86. **Linial, N. (1992).** {#A.86}
 **"Locality in distributed graph algorithms"**
 - *SIAM Journal on Computing, 21(1), 193–201.*
     * **Link:** [https://doi.org/10.1137/0221015](https://doi.org/10.1137/0221015)
@@ -39446,7 +39447,7 @@ This provides context for the fixed-radius observation model in Chapter 2. The o
 
 ---
 
-### 78. **Lott, J., & Villani, C. (2009).** {#A.78}
+### 87. **Lott, J., & Villani, C. (2009).** {#A.87}
 **"Ricci curvature for metric-measure spaces via optimal transport"**
 - *Annals of Mathematics, 169(3), 903–991*
     * **Link:** [https://doi.org/10.4007/annals.2009.169.903](https://doi.org/10.4007/annals.2009.169.903)
@@ -39460,7 +39461,7 @@ Chapter 5 contrasts the unrescaled one-hop discrete Ollivier-Ricci bound with sy
 
 ---
 
-### 79. **Luby, M. (1986).** {#A.79}
+### 88. **Luby, M. (1986).** {#A.88}
 **"A simple parallel algorithm for the maximal independent set problem"**
 - *SIAM Journal on Computing, 15(4), 1036–1053.*
     * **Link:** [https://doi.org/10.1137/0215074](https://doi.org/10.1137/0215074)
@@ -39474,7 +39475,7 @@ Chapter 3 uses the related local priority comparison in its independent candidat
 
 ---
 
-### 80. **Mac Lane, S. (1971).** {#A.80}
+### 89. **Mac Lane, S. (1971).** {#A.89}
 **"Categories for the Working Mathematician"**
 - *Graduate Texts in Mathematics, Vol. 5, Springer-Verlag*
     * **Link:** [https://doi.org/10.1007/978-1-4612-9839-7](https://doi.org/10.1007/978-1-4612-9839-7)
@@ -39488,7 +39489,7 @@ Chapter 4 relies on Mac Lane's standard formulations of path categories, thin po
 
 ---
 
-### 82. **Marker, D. (2002).** {#A.82}
+### 91. **Marker, D. (2002).** {#A.91}
 **"Model Theory: An Introduction"**
     * **Link:** [https://link.springer.com/book/10.1007/b98860](https://link.springer.com/book/10.1007/b98860)
 
@@ -39501,7 +39502,7 @@ This reference is necessary for the logical and model-theoretic analyses conduct
 
 ---
 
-### 84. **Metropolis, N., Rosenbluth, A. W., Rosenbluth, M. N., Teller, A. H., & Teller, E. (1953).** {#A.84}
+### 93. **Metropolis, N., Rosenbluth, A. W., Rosenbluth, M. N., Teller, A. H., & Teller, E. (1953).** {#A.93}
 **"Equation of State Calculations by Fast Computing Machines"**
 - *The Journal of Chemical Physics, 21(6), 1087–1092*
     * **Link:** [https://doi.org/10.1063/1.1699114](https://doi.org/10.1063/1.1699114)
@@ -39515,7 +39516,7 @@ Chapter 4 uses the Metropolis acceptance form to establish the purely entropic b
 
 ---
 
-### 85. **Meyer, D. A. (1988).** {#A.85}
+### 94. **Meyer, D. A. (1988).** {#A.94}
 **"The Dimension of Causal Sets"**
 - *Ph.D. Thesis, Massachusetts Institute of Technology*
     * **Link:** [https://dspace.mit.edu/handle/1721.1/14328](https://dspace.mit.edu/handle/1721.1/14328)
@@ -39529,7 +39530,7 @@ Chapter 5 numerically inverts the Myrheim-Meyer gamma calibration in Section 5.5
 
 ---
 
-### 86. **Meyn, S., & Tweedie, R. L. (2009).** {#A.86}
+### 95. **Meyn, S., & Tweedie, R. L. (2009).** {#A.95}
 **"Markov Chains and Stochastic Stability (2nd ed.)"**
 - *Cambridge University Press*
     * **Link:** [https://doi.org/10.1017/CBO9780511626630](https://doi.org/10.1017/CBO9780511626630)
@@ -39543,7 +39544,7 @@ Chapter 4 formulates exact one-tick conditional triangle drift bounds in the Fos
 
 ---
 
-### 88. **Myrheim, J. (1978).** {#A.88}
+### 98. **Myrheim, J. (1978).** {#A.98}
 **"Statistical Geometry"**
 - *CERN Preprint TH-2538*
     * **Link:** [https://cds.cern.ch/record/293594](https://cds.cern.ch/record/293594)
@@ -39557,7 +39558,7 @@ Chapter 5 cites Myrheim's causal-interval dimension calibration in Section 5.5.1
 
 ---
 
-### 89. **Ollivier, Y. (2009).** {#A.89}
+### 99. **Ollivier, Y. (2009).** {#A.99}
 **"Ricci curvature of Markov chains on metric spaces"**
     * **Link:** [https://arxiv.org/pdf/math/0701886](https://arxiv.org/pdf/math/0701886)
 
@@ -39570,7 +39571,7 @@ Ollivier's metric curvature is the direct tool used to formulate the discrete fi
 
 ---
 
-### 90. **Ostilli, M. (2012).** {#A.90}
+### 100. **Ostilli, M. (2012).** {#A.100}
 **"Cayley trees and Bethe lattices, a concise analysis for mathematicians and physicists"**
 - *Physica A, 391, 3417–3423.*
     * **Link:** [https://arxiv.org/abs/1109.6725](https://arxiv.org/abs/1109.6725)
@@ -39584,7 +39585,7 @@ Chapter 3 derives the bulk and boundary counts for finite regular fragments used
 
 ---
 
-### 92. **Padmanabhan, T. (2009).** {#A.92}
+### 102. **Padmanabhan, T. (2009).** {#A.102}
 **"Thermodynamical Aspects of Gravity: New Insights"**
     * **Link:** [https://arxiv.org/abs/0911.5004](https://arxiv.org/abs/0911.5004)
 
@@ -39597,7 +39598,7 @@ Padmanabhan's thermodynamic analysis is a central conceptual foundation for the 
 
 ---
 
-### 94. **Page, D. N., & Wootters, W. K. (1983).** {#A.94}
+### 104. **Page, D. N., & Wootters, W. K. (1983).** {#A.104}
 **"Evolution without evolution: Dynamics described by stationary observables"**
     * **Link:** [https://journals.aps.org/prd/abstract/10.1103/PhysRevD.27.2885](https://journals.aps.org/prd/abstract/10.1103/PhysRevD.27.2885)
 
@@ -39610,7 +39611,7 @@ This relational time approach is the core architecture used to solve the problem
 
 ---
 
-### 95. **Palmigiano, A., & Sadrzadeh, M. (Eds.). (2023).** {#A.95}
+### 105. **Palmigiano, A., & Sadrzadeh, M. (Eds.). (2023).** {#A.105}
 **"Samson Abramsky on Logic and Structure in Computer Science and Beyond"**
     * **Link:** [https://link.springer.com/book/10.1007/978-3-031-24117-8](https://link.springer.com/book/10.1007/978-3-031-24117-8)
 
@@ -39623,7 +39624,7 @@ This volume is the direct reference for the categorical quantum mechanics models
 
 ---
 
-### 96. **Pastawski, F., Yoshida, B., Harlow, D., & Preskill, J. (2015).** {#A.96}
+### 106. **Pastawski, F., Yoshida, B., Harlow, D., & Preskill, J. (2015).** {#A.106}
 **"Holographic quantum error-correcting codes: Toy models for the bulk/boundary correspondence"**
     * **Link:** [https://arxiv.org/abs/1503.06237](https://arxiv.org/abs/1503.06237)
 
@@ -39636,7 +39637,7 @@ The HaPPY code is the direct template for the holographic screen mechanisms deve
 
 ---
 
-### 97. **Pawula, R. F. (1967).** {#A.97}
+### 107. **Pawula, R. F. (1967).** {#A.107}
 **"Approximation of the Linear Boltzmann Equation by the Fokker-Planck Equation"**
 - *Physical Review, 162(1), 186–188*
     * **Link:** [https://doi.org/10.1103/PhysRev.162.186](https://doi.org/10.1103/PhysRev.162.186)
@@ -39650,7 +39651,7 @@ Chapter 5 references Pawula's theorem when auditing finite-volume jump cumulants
 
 ---
 
-### 98. **Pemantle, R. (1992).** {#A.98}
+### 108. **Pemantle, R. (1992).** {#A.108}
 **"The contact process on trees"**
 - *Annals of Probability*, 20(4), 2089–2116.
     * **Link:** [https://doi.org/10.1214/aop/1176989541](https://doi.org/10.1214/aop/1176989541)
@@ -39664,7 +39665,7 @@ This two-threshold theorem provides the rigorous mathematical foundation for res
 
 ---
 
-### 100. **Pinsker, M. S. (1964).** {#A.100}
+### 110. **Pinsker, M. S. (1964).** {#A.110}
 **"Information and Information Stability of Random Variables and Processes"**
 - *Holden-Day*
     * **Link:** [https://www.worldcat.org/oclc/532831](https://www.worldcat.org/oclc/532831)
@@ -39678,7 +39679,7 @@ Chapter 5 proves and machine-checks the finite Pinsker inequality in Section 5.1
 
 ---
 
-### 103. **Rovelli, C. (1996).** {#A.103}
+### 114. **Rovelli, C. (1996).** {#A.114}
 **"Relational Quantum Mechanics"**
     * **Link:** [https://arxiv.org/abs/quant-ph/9609002](https://arxiv.org/abs/quant-ph/9609002)
 
@@ -39691,7 +39692,7 @@ RQM is the central epistemological foundation for the update dynamics formulated
 
 ---
 
-### 104. **Rovelli, C., & Smolin, L. (1990).** {#A.104}
+### 115. **Rovelli, C., & Smolin, L. (1990).** {#A.115}
 **"Loop space representation of quantum general relativity"**
     * **Link:** [https://doi.org/10.1016/0550-3213(90)90019-A](https://doi.org/10.1016/0550-3213(90)90019-A)
 
@@ -39704,7 +39705,7 @@ This loop space representation is the foremost conceptual template for the spati
 
 ---
 
-### 111. **Smolin, L. (2013).** {#A.111}
+### 124. **Smolin, L. (2013).** {#A.124}
 **"Temporal Naturalism"**
 - *arXiv:1310.8539*
     * **Link:** [https://arxiv.org/abs/1310.8539](https://arxiv.org/abs/1310.8539)
@@ -39718,7 +39719,7 @@ The account supplies philosophical context for treating succession as fundamenta
 
 ---
 
-### 112. **Sorkin, R. D. (2005).** {#A.112}
+### 125. **Sorkin, R. D. (2005).** {#A.125}
 **"Causal sets: Discrete gravity"**
 - *In Lectures on Quantum Gravity (pp. 305-327). Springer*
     * **Link:** [https://arxiv.org/abs/gr-qc/0309009](https://arxiv.org/abs/gr-qc/0309009)
@@ -39732,7 +39733,7 @@ Sorkin's causal set model is a core physical pillar for the discrete causal subs
 
 ---
 
-### 113. **Steane, A. M. (1996).** {#A.113}
+### 126. **Steane, A. M. (1996).** {#A.126}
 **"Error correcting codes in quantum theory"**
 - *Physical Review Letters, 77(5), 793–797.*
     * **Link:** [https://doi.org/10.1103/PhysRevLett.77.793](https://doi.org/10.1103/PhysRevLett.77.793)
@@ -39746,7 +39747,7 @@ Chapter 3 uses the seven-qubit Steane code as a worked example of a Pauli error 
 
 ---
 
-### 115. **Sturm, K.-T. (2006).** {#A.115}
+### 129. **Sturm, K.-T. (2006).** {#A.129}
 **"On the geometry of metric measure spaces. I"**
 - *Acta Mathematica, 196(1), 65–131*
     * **Link:** [https://doi.org/10.1007/s11511-006-0002-8](https://doi.org/10.1007/s11511-006-0002-8)
@@ -39760,7 +39761,7 @@ Chapter 5 cites Sturm alongside Lott and Villani in Section 5.5.6.3 to distingui
 
 ---
 
-### 116. **'t Hooft, G. (2014).** {#A.116}
+### 131. **'t Hooft, G. (2014).** {#A.131}
 **"The Cellular Automaton Interpretation of Quantum Mechanics"**
 - *arXiv:1405.1548*
     * **Link:** [https://arxiv.org/abs/1405.1548](https://arxiv.org/abs/1405.1548)
@@ -39774,7 +39775,7 @@ The update index in the automaton provides a comparison for the logical tick in 
 
 ---
 
-### 117. **Uustalu, T., & Vene, V. (2008).** {#A.117}
+### 132. **Uustalu, T., & Vene, V. (2008).** {#A.132}
 **"Comonadic notions of computation"**
     * **Link:** [https://www.sciencedirect.com/science/article/pii/S1571066108003435](https://www.sciencedirect.com/science/article/pii/S1571066108003435)
 
@@ -39787,7 +39788,7 @@ This comonadic structure is the direct tool used to formalize the local update r
 
 ---
 
-### 120. **van Kampen, N. G. (1992).** {#A.120}
+### 135. **van Kampen, N. G. (1992).** {#A.135}
 **"Stochastic Processes in Physics and Chemistry (2nd ed.)"**
 - *North-Holland*
     * **Link:** [https://books.google.com/books?id=N6II-6HlPxEC](https://books.google.com/books?id=N6II-6HlPxEC)
@@ -39801,7 +39802,7 @@ This textbook is the direct reference for the stochastic master equations formul
 
 ---
 
-### 124. **Watanabe, S. (1960).** {#A.124}
+### 139. **Watanabe, S. (1960).** {#A.139}
 **"Information Theoretical Analysis of Multivariate Correlation"**
 - *IBM Journal of Research and Development, 4(1), 66–82*
     * **Link:** [https://doi.org/10.1147/rd.41.0066](https://doi.org/10.1147/rd.41.0066)
@@ -39815,7 +39816,7 @@ Chapter 5 uses Watanabe's total correlation identity TC(P) = sum_i H(P_i) - H(P)
 
 ---
 
-### 126. **Wilson, K. G. (1974).** {#A.126}
+### 143. **Wilson, K. G. (1974).** {#A.143}
 **"Confinement of quarks"**
 - *Physical Review D, 10(8), 2445–2459.*
     * **Link:** [https://doi.org/10.1103/PhysRevD.10.2445](https://doi.org/10.1103/PhysRevD.10.2445)
@@ -39829,7 +39830,7 @@ Chapter 2 draws an analogy between a closed graph perimeter and the closed path 
 
 ---
 
-### 127. **Wilson, K. G. (1975).** {#A.127}
+### 144. **Wilson, K. G. (1975).** {#A.144}
 **"The renormalization group: Critical phenomena and the Kondo problem"**
     * **Link:** [https://journals.aps.org/rmp/abstract/10.1103/RevModPhys.47.773](https://journals.aps.org/rmp/abstract/10.1103/RevModPhys.47.773)
 
@@ -39842,7 +39843,7 @@ The renormalization group is the main tool used to calculate the continuum limit
 
 ---
 
-### 129. **Woess, W. (2000).** {#A.129}
+### 146. **Woess, W. (2000).** {#A.146}
 **"Random Walks on Infinite Graphs and Groups"**
     * **Link:** [http://math.bme.hu/~gabor/oktatas/SztoM/Woess.RWonInfinGrGp.pdf](http://math.bme.hu/~gabor/oktatas/SztoM/Woess.RWonInfinGrGp.pdf)
 
@@ -39855,7 +39856,7 @@ This reference is necessary for the discrete diffusion analyses conducted in Cha
 
 ---
 
-### 130. **Wolfram, S. (2002).** {#A.130}
+### 147. **Wolfram, S. (2002).** {#A.147}
 **"A New Kind of Science"**
     * **Link:** [https://www.wolframscience.com/nks/](https://www.wolframscience.com/nks/)
 
@@ -39868,7 +39869,7 @@ Wolfram's computational paradigm is a key conceptual precursor to the graph rewr
 
 ---
 
-### 131. **Wolfram, S. (2020).** {#A.131}
+### 148. **Wolfram, S. (2020).** {#A.148}
 **"A Project to Find the Fundamental Theory of Physics"**
     * **Link:** [https://writings.stephenwolfram.com/2020/04/finally-we-may-have-a-path-to-the-fundamental-theory-of-physics-and-its-beautiful/](https://writings.stephenwolfram.com/2020/04/finally-we-may-have-a-path-to-the-fundamental-theory-of-physics-and-its-beautiful/)
 
@@ -39881,7 +39882,7 @@ This project is a direct conceptual and computational precursor to QBD. We build
 
 ---
 
-### 132. **Wootters, W. K., & Zurek, W. H. (1982).** {#A.132}
+### 149. **Wootters, W. K., & Zurek, W. H. (1982).** {#A.149}
 **"A single quantum cannot be cloned"**
 - *Nature, 299, 802–803.*
     * **Link:** [https://doi.org/10.1038/299802a0](https://doi.org/10.1038/299802a0)

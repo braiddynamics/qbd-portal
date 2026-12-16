@@ -1,0 +1,27 @@
+lake --no-cache env lean ../../research/holographic-dynamics/04-evidence/stage-1/16.8/Audit.lean (Lean 4.36.0, exit 0)
+@QBDMathlib.Ch16.Cut.success_effect : ∀ {S : Type u_1} {A : Type u_2} {B : Type u_3} [inst : Fintype S]
+  [inst_1 : Fintype A] [inst_2 : Fintype B] (c : QBDMathlib.Ch16.Cut.Code S A B),
+  ∑ s, ∑ k, (QBDMathlib.Ch16.Cut.success c s k).conjTranspose * QBDMathlib.Ch16.Cut.success c s k =
+    QBDMathlib.Ch16.Cut.imageP c
+'QBDMathlib.Ch16.Cut.success_effect' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QBDMathlib.Ch16.Cut.image_action : ∀ {S : Type u_1} {A : Type u_2} {B : Type u_3} [inst : Fintype S]
+  [inst_1 : Fintype A] [inst_2 : Fintype B] (c : QBDMathlib.Ch16.Cut.Code S A B) (s : S),
+  QBDMathlib.Ch16.Cut.imageP c * c.W s = c.W s
+'QBDMathlib.Ch16.Cut.image_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QBDMathlib.Ch16.Cut.image_idem : ∀ {S : Type u_1} {A : Type u_2} {B : Type u_3} [inst : Fintype S] [inst_1 : Fintype A]
+  [inst_2 : Fintype B] (c : QBDMathlib.Ch16.Cut.Code S A B),
+  QBDMathlib.Ch16.Cut.imageP c * QBDMathlib.Ch16.Cut.imageP c = QBDMathlib.Ch16.Cut.imageP c
+'QBDMathlib.Ch16.Cut.image_idem' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QBDMathlib.Ch16.Cut.reject_hermitian : ∀ {S : Type u_1} {A : Type u_2} {B : Type u_3} [inst : Fintype S]
+  [inst_1 : Fintype A] [inst_2 : Fintype B] (c : QBDMathlib.Ch16.Cut.Code S A B) [inst_3 : DecidableEq A],
+  Matrix.conjTranspose (QBDMathlib.Ch16.Cut.reject c) = QBDMathlib.Ch16.Cut.reject c
+'QBDMathlib.Ch16.Cut.reject_hermitian' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QBDMathlib.Ch16.Cut.reject_idem : ∀ {S : Type u_1} {A : Type u_2} {B : Type u_3} [inst : Fintype S]
+  [inst_1 : Fintype A] [inst_2 : Fintype B] (c : QBDMathlib.Ch16.Cut.Code S A B) [inst_3 : DecidableEq A],
+  QBDMathlib.Ch16.Cut.reject c * QBDMathlib.Ch16.Cut.reject c = QBDMathlib.Ch16.Cut.reject c
+'QBDMathlib.Ch16.Cut.reject_idem' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QBDMathlib.Ch16.Cut.reject_retained : ∀ {S : Type u_1} {A : Type u_2} {B : Type u_3} [inst : Fintype S]
+  [inst_1 : Fintype A] [inst_2 : Fintype B] (c : QBDMathlib.Ch16.Cut.Code S A B) [inst_3 : DecidableEq A]
+  (ρ : QBDMathlib.Ch16.Cut.Op (QBDMathlib.Ch16.Cut.Logical c)),
+  QBDMathlib.Ch16.Cut.reject c * QBDMathlib.Ch16.Cut.retained c ρ = 0
+'QBDMathlib.Ch16.Cut.reject_retained' depends on axioms: [propext, Classical.choice, Quot.sound]

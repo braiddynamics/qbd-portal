@@ -1,0 +1,66 @@
+QBDMathlib.Ch17.L17_5_10_FirstOffset
+QBDMathlib.Ch17.Offset.binary (p : ℝ) : ℝ
+'QBDMathlib.Ch17.Offset.binary' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Offset.tilt (p : ℝ) (b : Bool) : ℝ
+'QBDMathlib.Ch17.Offset.tilt' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Offset.rowLog (x n : ℝ) (hn : 0 < n) : n * (x / n * Real.log (x / n)) = x * Real.log x - x * Real.log n
+'QBDMathlib.Ch17.Offset.rowLog' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Offset.conditional (p : Weight) (b s : Bool) :
+  QBDMathlib.Ch16.shannonEntropy ((model p b).μ s) =
+    binary p.val + 2 * Real.log 2 - (if s = true then -1 else 1) * tilt p.val b * Real.log 2
+'QBDMathlib.Ch17.Offset.conditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Offset.observableIn (b : Bool) (v : Bit → ℂ) : QBDMathlib.Ch16.Cut.Op Bit
+'QBDMathlib.Ch17.Offset.observableIn' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Offset.K (p : Weight) (b : Bool) : QBDMathlib.Ch16.Cut.Op Bit
+'QBDMathlib.Ch17.Offset.K' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Offset.algebra (b : Bool) : Set (QBDMathlib.Ch16.Cut.Op Bit)
+'QBDMathlib.Ch17.Offset.algebra' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Offset.rotateMul (b : Bool) (A B : QBDMathlib.Ch16.Cut.Op Bit) :
+  Matrix.conjTranspose (basis b) * A * basis b * (Matrix.conjTranspose (basis b) * B * basis b) =
+    Matrix.conjTranspose (basis b) * (A * B) * basis b
+'QBDMathlib.Ch17.Offset.rotateMul' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Offset.readObservable (b : Bool) (v : Bit → ℂ) :
+  Matrix.conjTranspose (basis b) * observableIn b v * basis b = Matrix.diagonal v
+'QBDMathlib.Ch17.Offset.readObservable' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Offset.maximal (b : Bool) : QBDMathlib.Ch16.Cut.commutant (algebra b) = algebra b
+'QBDMathlib.Ch17.Offset.maximal' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Offset.central (p : Weight) (b : Bool) : K p b ∈ algebra b ∩ QBDMathlib.Ch16.Cut.commutant (algebra b)
+'QBDMathlib.Ch17.Offset.central' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Offset.Zlog : QBDMathlib.Ch16.Cut.Op Bit
+'QBDMathlib.Ch17.Offset.Zlog' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Offset.Xlog : QBDMathlib.Ch16.Cut.Op Bit
+'QBDMathlib.Ch17.Offset.Xlog' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Offset.centerTerm (p : Weight) : ℂ
+'QBDMathlib.Ch17.Offset.centerTerm' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Offset.gap (p : Weight) (b : Bool) : ℂ
+'QBDMathlib.Ch17.Offset.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Offset.singletonEntropy (c : QBDMathlib.Ch16.Cut.Code Bit Side Side) (h : ∀ (s : Bit), c.l s = 1)
+  (ρ : QBDMathlib.Ch16.Cut.Op (QBDMathlib.Ch16.Cut.Logical c)) (hp : Matrix.PosSemidef ρ) (s : Bit) :
+  QBDMathlib.Ch16.Cut.dataEntropy c ρ s = 0
+'QBDMathlib.Ch17.Offset.singletonEntropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Offset.offsetCoordinates (p : Weight) (b : Bool) :
+  basis b * Matrix.submatrix (QBDMathlib.Ch16.Cut.offset (model p b)) ⇑(label p b) ⇑(label p b) *
+      Matrix.conjTranspose (basis b) =
+    K p b
+'QBDMathlib.Ch17.Offset.offsetCoordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Offset.physicalEntropy (p : Weight) (b d : Bool)
+  (ρ : QBDMathlib.Ch16.Cut.Op (QBDMathlib.Ch16.Cut.Logical (both p b d)))
+  (h : Matrix.PosSemidef ρ ∧ Matrix.trace ρ = 1) :
+  QBDMathlib.Ch16.vonNeumannEntropy (QBDMathlib.Ch16.Cut.retained (both p b d) ρ) =
+    QBDMathlib.Ch16.shannonEntropy (QBDMathlib.Ch16.Cut.mass (both p b d) ρ) +
+      (ρ * QBDMathlib.Ch16.Cut.offset (both p b d)).trace.re
+'QBDMathlib.Ch17.Offset.physicalEntropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Offset.firstOffset (p : Weight) : K p false = centerTerm p • 1 - gap p false • Zlog
+'QBDMathlib.Ch17.Offset.firstOffset' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Offset.expectation (p : Weight) (b : Bool)
+  (ρ : QBDMathlib.Ch16.Cut.Op (QBDMathlib.Ch16.Cut.Logical (model p b))) :
+  (basis b * Matrix.submatrix ρ ⇑(label p b) ⇑(label p b) * Matrix.conjTranspose (basis b) * K p b).trace =
+    (ρ * QBDMathlib.Ch16.Cut.offset (model p b)).trace
+'QBDMathlib.Ch17.Offset.expectation' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Offset.entropyIdentity (p : Weight) (b : Bool)
+  (ρ : QBDMathlib.Ch16.Cut.Op (QBDMathlib.Ch16.Cut.Logical (model p b)))
+  (h : Matrix.PosSemidef ρ ∧ Matrix.trace ρ = 1) :
+  QBDMathlib.Ch16.vonNeumannEntropy (QBDMathlib.Ch16.Cut.retained (model p b) ρ) =
+    QBDMathlib.Ch16.shannonEntropy (QBDMathlib.Ch16.Cut.mass (model p b) ρ) +
+      (basis b * Matrix.submatrix ρ ⇑(label p b) ⇑(label p b) * Matrix.conjTranspose (basis b) * K p b).trace.re
+'QBDMathlib.Ch17.Offset.entropyIdentity' depends on axioms: [propext, Classical.choice, Quot.sound]

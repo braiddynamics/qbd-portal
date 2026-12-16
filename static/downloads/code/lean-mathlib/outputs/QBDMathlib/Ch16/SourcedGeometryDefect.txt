@@ -1,0 +1,67 @@
+@LocalCharge : {d : ℕ} →
+  {X : Type u_1} →
+    {C : Type u_2} →
+      [inst : MeasurableSpace X] → QBDMathlib.Ch16.Sourced.Data d X C → QBDMathlib.Ch16.Sourced.Ball d C → Type u_1
+'QBDMathlib.Ch16.Sourced.Geometry.LocalCharge' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Dictionaries : {d : ℕ} →
+  {X : Type u_1} → {C : Type u_2} → [inst : MeasurableSpace X] → QBDMathlib.Ch16.Sourced.Data d X C → Type (max u_1 u_2)
+'QBDMathlib.Ch16.Sourced.Geometry.Dictionaries' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LocalCharge.toCharge : {d : ℕ} →
+  {X : Type u_1} →
+    {C : Type u_2} →
+      [inst : MeasurableSpace X] →
+        {P : QBDMathlib.Ch16.Sourced.Data d X C} →
+          {b : QBDMathlib.Ch16.Sourced.Ball d C} → LocalCharge P b → QBDMathlib.Ch16.Sourced.Charge P b
+'QBDMathlib.Ch16.Sourced.Geometry.LocalCharge.toCharge' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Matched : {d : ℕ} →
+  {X : Type u_1} → {C : Type u_2} → [inst : MeasurableSpace X] → QBDMathlib.Ch16.Sourced.Data d X C → Prop
+'QBDMathlib.Ch16.Sourced.Geometry.Matched' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Dictionaries.matching : {d : ℕ} →
+  {X : Type u_1} →
+    {C : Type u_2} →
+      [inst : MeasurableSpace X] →
+        {P : QBDMathlib.Ch16.Sourced.Data d X C} → Dictionaries P → Matched P → QBDMathlib.Ch16.Sourced.Comparison P
+'QBDMathlib.Ch16.Sourced.Geometry.Dictionaries.matching' depends on axioms: [propext, Classical.choice, Quot.sound]
+@residual_flux : ∀ {d : ℕ} {X : Type u_1} {C : Type u_2} [inst : MeasurableSpace X]
+  {P : QBDMathlib.Ch16.Sourced.Data d X C} {b : QBDMathlib.Ch16.Sourced.Ball d C},
+  MeasureTheory.Integrable (QBDMathlib.Ch16.Sourced.density P P.F b) (P.μ b) →
+    MeasureTheory.Integrable (QBDMathlib.Ch16.Sourced.density P P.T b) (P.μ b) →
+      QBDMathlib.Ch16.Sourced.B P (QBDMathlib.Ch16.Sourced.E P) b =
+        QBDMathlib.Ch16.Sourced.B P P.F b - QBDMathlib.Ch16.Sourced.k P * QBDMathlib.Ch16.Sourced.B P P.T b
+'QBDMathlib.Ch16.Sourced.Geometry.residual_flux' depends on axioms: [propext, Classical.choice, Quot.sound]
+@unmatched_defect : ∀ {d : ℕ} {X : Type u_1} {C : Type u_2} [inst : MeasurableSpace X]
+  {P : QBDMathlib.Ch16.Sourced.Data d X C} {b : QBDMathlib.Ch16.Sourced.Ball d C} (m : Dictionaries P),
+  QBDMathlib.Ch16.Sourced.Test P b →
+    P.h b - P.entropy b =
+      QBDMathlib.Ch16.Sourced.B P (QBDMathlib.Ch16.Sourced.E P) b / QBDMathlib.Ch16.Sourced.k P - P.extra b
+'QBDMathlib.Ch16.Sourced.Geometry.unmatched_defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+@matched_defect : ∀ {d : ℕ} {X : Type u_1} {C : Type u_2} [inst : MeasurableSpace X]
+  {P : QBDMathlib.Ch16.Sourced.Data d X C} {b : QBDMathlib.Ch16.Sourced.Ball d C} (m : Dictionaries P),
+  QBDMathlib.Ch16.Sourced.Test P b →
+    P.extra b = 0 →
+      P.h b - P.entropy b = QBDMathlib.Ch16.Sourced.B P (QBDMathlib.Ch16.Sourced.E P) b / QBDMathlib.Ch16.Sourced.k P
+'QBDMathlib.Ch16.Sourced.Geometry.matched_defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+@law_iff_flux : ∀ {d : ℕ} {X : Type u_1} {C : Type u_2} [inst : MeasurableSpace X]
+  {P : QBDMathlib.Ch16.Sourced.Data d X C} (m : Dictionaries P),
+  QBDMathlib.Ch16.Sourced.FirstLaw P ↔
+    ∀ (b : QBDMathlib.Ch16.Sourced.Ball d C),
+      QBDMathlib.Ch16.Sourced.Test P b →
+        QBDMathlib.Ch16.Sourced.B P (QBDMathlib.Ch16.Sourced.E P) b = QBDMathlib.Ch16.Sourced.k P * P.extra b
+'QBDMathlib.Ch16.Sourced.Geometry.law_iff_flux' depends on axioms: [propext, Classical.choice, Quot.sound]
+@tangential_flux_zero : ∀ {d : ℕ} {X : Type u_1} {C : Type u_2} [inst : MeasurableSpace X]
+  {P : QBDMathlib.Ch16.Sourced.Data d X C},
+  QBDMathlib.Ch16.Sourced.Tangential P →
+    ∀ (b : QBDMathlib.Ch16.Sourced.Ball d C), QBDMathlib.Ch16.Sourced.B P (QBDMathlib.Ch16.Sourced.E P) b = 0
+'QBDMathlib.Ch16.Sourced.Geometry.tangential_flux_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+@law_iff_matched : ∀ {d : ℕ} {X : Type u_1} {C : Type u_2} [inst : MeasurableSpace X]
+  {P : QBDMathlib.Ch16.Sourced.Data d X C} (m : Dictionaries P),
+  QBDMathlib.Ch16.Sourced.Tangential P → (QBDMathlib.Ch16.Sourced.FirstLaw P ↔ Matched P)
+'QBDMathlib.Ch16.Sourced.Geometry.law_iff_matched' depends on axioms: [propext, Classical.choice, Quot.sound]
+@tangential_reverse : ∀ {d : ℕ} {X : Type u_1} {C : Type u_2} [inst : MeasurableSpace X]
+  {P : QBDMathlib.Ch16.Sourced.Data d X C} (m : Dictionaries P),
+  Matched P → QBDMathlib.Ch16.Sourced.Tangential P → QBDMathlib.Ch16.Sourced.FirstLaw P
+'QBDMathlib.Ch16.Sourced.Geometry.tangential_reverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+@comparison_reverse : ∀ {d : ℕ} {X : Type u_1} {C : Type u_2} [inst : MeasurableSpace X]
+  {P : QBDMathlib.Ch16.Sourced.Data d X C} (m : QBDMathlib.Ch16.Sourced.Comparison P),
+  QBDMathlib.Ch16.Sourced.Tangential P → QBDMathlib.Ch16.Sourced.FirstLaw P
+'QBDMathlib.Ch16.Sourced.Geometry.comparison_reverse' depends on axioms: [propext, Classical.choice, Quot.sound]

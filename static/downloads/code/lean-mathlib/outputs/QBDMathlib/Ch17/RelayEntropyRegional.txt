@@ -1,0 +1,31 @@
+@evaluate : ∀ {A B : Type} [inst : Fintype A] [inst_1 : Fintype B] [inst_2 : DecidableEq A]
+  (c : QBDMathlib.Ch16.Cut.Code QBDMathlib.Ch17.Relay.Tag A B)
+  {ρ : QBDMathlib.Ch16.Cut.Op (QBDMathlib.Ch16.Cut.Logical c)},
+  Matrix.PosSemidef ρ ∧ Matrix.trace ρ = 1 →
+    ∀ (p : QBDMathlib.Ch17.Relay.Tag → ℝ) (d : Bool → ℝ) (r : QBDMathlib.Ch17.Marked.Region),
+      (∀ (s : QBDMathlib.Ch17.Relay.Tag),
+          QBDMathlib.Ch16.shannonEntropy (c.μ s) = ↑(QBDMathlib.Ch17.Marked.lanes r s.1) * bitCost) →
+        (∀ (s : QBDMathlib.Ch17.Relay.Tag),
+            ∃ N,
+              QBDMathlib.Ch16.Cut.marginal c ρ s = ↑(p s) • N ∧
+                Matrix.trace N = 1 ∧ QBDMathlib.Ch16.vonNeumannEntropy N = d (QBDMathlib.Ch17.Marked.closed s.1)) →
+          QBDMathlib.Ch16.vonNeumannEntropy (QBDMathlib.Ch16.Cut.retained c ρ) =
+            QBDMathlib.Ch16.shannonEntropy p + ∑ s, p s * d (QBDMathlib.Ch17.Marked.closed s.1) +
+              ∑ s, p s * (↑(QBDMathlib.Ch17.Marked.lanes r s.1) * bitCost)
+'QBDMathlib.Ch17.Relay.Entropy.evaluate' depends on axioms: [propext, Classical.choice, Quot.sound]
+y_trace : ∀ (b c : Bool) (X : QBDMathlib.Ch16.Cut.Op QBDMathlib.Ch17.Relay.Payload),
+  Matrix.trace (QBDMathlib.Ch17.Relay.yData b c X) = Matrix.trace X
+'QBDMathlib.Ch17.Relay.Entropy.y_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+w_trace : ∀ (b c : Bool) (X : QBDMathlib.Ch16.Cut.Op QBDMathlib.Ch17.Relay.Payload),
+  Matrix.trace (QBDMathlib.Ch17.Relay.wData b c X) = Matrix.trace X
+'QBDMathlib.Ch17.Relay.Entropy.w_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+regional_eval : ∀ (r : QBDMathlib.Ch17.Marked.Region) {X : QBDMathlib.Ch16.Cut.Op QBDMathlib.Ch17.Relay.Payload},
+  Matrix.trace X = 1 →
+    ∀ {Z : QBDMathlib.Ch17.Relay.State},
+      Matrix.PosSemidef Z →
+        ∀ {p : ℝ} {h : QBDMathlib.Ch17.Marked.Label → QBDMathlib.Ch17.Marked.History},
+          (∀ (s : QBDMathlib.Ch17.Relay.Tag), QBDMathlib.Ch17.Relay.block Z s = ↑(fine p h s) • X) →
+            regional r Z =
+              J p + ((1 - p) * dataS r X true + p * dataS r X false) +
+                ∑ s, fine p h s * (↑(QBDMathlib.Ch17.Marked.lanes r s.1) * bitCost)
+'QBDMathlib.Ch17.Relay.Entropy.regional_eval' depends on axioms: [propext, Classical.choice, Quot.sound]

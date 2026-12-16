@@ -1,0 +1,15 @@
+QBDMathlib.Ch17.L17_5_3_ParitySupports
+QBDMathlib.Ch17.Offset.pick (a : Half) (f : Half → ℂ) : ∑ x, δ x a * f x = f a
+'QBDMathlib.Ch17.Offset.pick' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Offset.starDelta (x y : Half) : star (δ x y) = δ x y
+'QBDMathlib.Ch17.Offset.starDelta' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Offset.dotPair (a b : Half) (z : ℂ) (f : Half → ℂ) :
+  ∑ x, star (r * (δ x a + z * δ x b)) * f x = r * (f a + star z * f b)
+'QBDMathlib.Ch17.Offset.dotPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Offset.dotBell (d : Bool) (i : Slots false false) (f : Half → ℂ) :
+  ∑ x, star (mode d false false x i) * f x = r * (f (pt i (false, false)) + f (pt i (true, true)))
+'QBDMathlib.Ch17.Offset.dotBell' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Offset.paritySupports (d : Bool) : (mode d false false).conjTranspose * mode d false true = 0
+'QBDMathlib.Ch17.Offset.paritySupports' depends on axioms: [propext, Classical.choice, Quot.sound]
+QBDMathlib.Ch17.Offset.compIso (d s : Bool) : (mode d false s).conjTranspose * mode d false s = 1
+'QBDMathlib.Ch17.Offset.compIso' depends on axioms: [propext, Classical.choice, Quot.sound]

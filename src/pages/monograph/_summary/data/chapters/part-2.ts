@@ -26,6 +26,10 @@ export const part2Chapters: ChapterData[] = [
       {
         title: "6.4 Topological Stability",
         content: "Proves the topological stability of tripartite braids under vacuum rewrites, guaranteeing particle conservation."
+      },
+      {
+        title: "6.5 Formal Synthesis",
+        content: "Synthesizes persistence criteria, tripartite minimality, and complexity-based mass conversion for localized braid excitations."
       }
     ],
     specialists: [
@@ -85,6 +89,10 @@ export const part2Chapters: ChapterData[] = [
       {
         title: "7.4 Topological Mass Functional",
         content: "Develops the topological mass functional, deriving particle inertial mass from localized graph curvature stress."
+      },
+      {
+        title: "7.5 Formal Synthesis",
+        content: "Synthesizes spinor exchange, exclusion, writhe-quantized electric charge, and mass functional results across the selected particle sectors."
       }
     ],
     specialists: [
@@ -156,6 +164,10 @@ export const part2Chapters: ChapterData[] = [
       {
         title: "8.7 Mass Generation",
         content: "Models the mass generation mechanism, deriving particle masses from localized vacuum rewrite backreactions."
+      },
+      {
+        title: "8.8 Formal Synthesis",
+        content: "Synthesizes Lie algebraic closure, chiral weak vertices, electroweak mixing, and emergent mass generation across invariant graph sectors."
       }
     ],
     specialists: [
@@ -229,6 +241,10 @@ export const part2Chapters: ChapterData[] = [
       {
         title: "9.6 Neutrino Mass",
         content: "Derives neutrino masses and oscillation profiles from the non-local swapping of Majorana-like ribbon endings."
+      },
+      {
+        title: "9.7 Formal Synthesis",
+        content: "Synthesizes anomaly-free A4 unification, three-generation ordering, leptoquark proton stability, and neutrino mass mechanisms."
       }
     ],
     specialists: [
@@ -278,10 +294,6 @@ export const part2Chapters: ChapterData[] = [
         content: "Constructs the topological qubit structure, mapping quantum information to the non-local braid configurations."
       },
       {
-        title: "10.10 Formal Synthesis",
-        content: "The assigned orthogonal logical pair lies in the common sector $W=-3$, $Q=-1$. Its gap, coherent exchange and phase controls, and calibrated basis readout give distinct criteria for a physical encoding. For a specified finite CSS check family, the prescribed signs must be compatible with the check dependencies, and incidence columns determine the single-edge syndromes. A distance claim additionally needs the action of low-weight zero-syndrome errors on the code."
-      },
-      {
         title: "10.2 Braid Code Consistency",
         content: "Establishes braid code consistency, proving that comonadic updates behave like logical gates on the codespace."
       },
@@ -308,6 +320,14 @@ export const part2Chapters: ChapterData[] = [
       {
         title: "10.8 T-Gate",
         content: "Implements the T-gate, completing the Clifford set by introducing non-Clifford topological rotations."
+      },
+      {
+        title: "10.9 Universality Implementation",
+        content: "Demonstrates universal quantum computation via Clifford+T group closure and Solovay-Kitaev approximation on the topological substrate."
+      },
+      {
+        title: "10.10 Formal Synthesis",
+        content: "The assigned orthogonal logical pair lies in the common sector $W=-3$, $Q=-1$. Its gap, coherent exchange and phase controls, and calibrated basis readout give distinct criteria for a physical encoding. For a specified finite CSS check family, the prescribed signs must be compatible with the check dependencies, and incidence columns determine the single-edge syndromes. A distance claim additionally needs the action of low-weight zero-syndrome errors on the code."
       }
     ],
     specialists: [
