@@ -1,7 +1,6 @@
 import React from 'react';
 import Head from '@docusaurus/Head';
 import Layout from '@theme/Layout';
-import { papers } from '../data/papers';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Static data — keep in sync with /src/data/ai-downloads-info.json
@@ -30,17 +29,12 @@ const QUICK_START = [
   {
     label: 'Downloads index (JSON) - START HERE',
     url: 'https://braiddynamics.com/data/ai-downloads-info.json',
-    note: 'Machine-readable catalogue of every available download with byte sizes and token counts. Includes both the 26-chapter monograph and standalone research papers.',
+    note: 'Machine-readable catalogue of every available download with byte sizes and token counts.',
   },
   {
     label: 'LLM Context Index (llms.txt)',
     url: 'https://braiddynamics.com/llms.txt',
     note: 'Standardized LLM context file summarizing the theoretical architecture, download links, and evaluation guidelines.',
-  },
-  {
-    label: 'Research Papers & Preprints Archive',
-    url: 'https://braiddynamics.com/papers',
-    note: 'Standalone academic preprints, peer-reviewed critiques, and computational replication archives (distinct from the 26-chapter monograph).',
   },
   {
     label: 'Individual chapter - Markdown pattern',
@@ -406,24 +400,16 @@ export default function AiPage() {
         <h2 style={s.h2}>WHAT THIS SITE IS</h2>
         <pre style={s.intro}>{DESCRIPTION}</pre>
 
-        <p>
-          This repository hosts two distinct tiers of scientific publications:
+        <p style={{ fontSize: '0.88rem', lineHeight: '1.6' }}>
+          <strong>The Monograph (/monograph):</strong> A unified 26-chapter scientific treatise establishing the theoretical and mathematical foundations of Quantum Braid Dynamics.
         </p>
-        <ul style={{ fontSize: '0.88rem', lineHeight: '1.6' }}>
-          <li>
-            <strong>1. The Monograph (/monograph):</strong> A unified 26-chapter scientific treatise establishing the theoretical and mathematical foundations of Quantum Braid Dynamics.
-          </li>
-          <li>
-            <strong>2. Standalone Research Papers &amp; Preprints (/papers):</strong> Dedicated preprints, formal commentaries, and computational replication archives with standalone Lean 4 kernels and Monte Carlo simulation datasets.
-          </li>
-        </ul>
 
         {/* ── Quick start ── */}
         <h2 style={s.h2}>QUICK START — RECOMMENDED ENTRY POINTS</h2>
 
         <pre style={{ ...s.pre, borderLeft: '4px solid var(--ifm-color-warning)', background: 'var(--ifm-color-warning-contrast-background)' }}>{`IMPORTANT — HOW TO REVIEW THIS WORK ACCURATELY:
 
-The monograph is ~3.22M tokens total across 26 chapters. Standalone papers are 2.5K–45K tokens each.
+The monograph is ~3.22M tokens total across 26 chapters.
 Large context windows (1M–2M) are available and useful for cross-referencing and maintaining coherence,
 but context size is NOT the limiting factor for accurate analysis.
 
@@ -431,7 +417,6 @@ The limiting factor is reasoning depth — the amount of thinking capacity appli
 
 RECOMMENDED APPROACH:
   → For the Monograph: Review ONE chapter at a time (/downloads/chapters/chapter_N.md).
-  → For Research Papers: Analyze each standalone paper as an independent manuscript (/papers).
   → Use previously reviewed text for context and coherence, not as simultaneous targets of deep derivation.`}</pre>
 
         <table style={s.table}>
@@ -458,7 +443,6 @@ RECOMMENDED APPROACH:
         <pre style={s.pre}>{`https://braiddynamics.com/               — Homepage (human-facing)
 https://braiddynamics.com/ai             — THIS PAGE (AI agent entry point)
 https://braiddynamics.com/llms.txt       — Lean LLM context directory
-https://braiddynamics.com/papers/        — Standalone Research Papers & Preprints Archive
 https://braiddynamics.com/monograph/     — Monograph web reader (rendered HTML, 26 chapters)
 https://braiddynamics.com/monograph/download
                                          — Monograph download portal (all formats, with token estimates)
@@ -475,69 +459,6 @@ Downloads base URL:  https://braiddynamics.com/downloads/
 
 Machine-readable download catalogue:
   https://braiddynamics.com/data/ai-downloads-info.json`}</pre>
-
-        {/* ── Standalone Research Papers Section ── */}
-        <h2 style={s.h2}>STANDALONE RESEARCH PAPERS &amp; PREPRINTS (/papers)</h2>
-        <p style={{ fontSize: '0.85rem', marginBottom: '0.6rem' }}>
-          Independent publications with dedicated formal verification suites, simulation engines, and datasets.
-          These are separate publications from the 26-chapter monograph.
-        </p>
-        <table style={s.table}>
-          <thead>
-            <tr>
-              <th style={s.th}>Paper Title &amp; Classification</th>
-              <th style={s.th}>Version / Date</th>
-              <th style={s.th}>Primary Formats</th>
-              <th style={s.th}>Companion Artifacts (Code / Data / Proofs)</th>
-            </tr>
-          </thead>
-          <tbody>
-            {papers.map((p) => {
-              const mdLink = p.primaryLinks.find(l => l.label === 'Markdown');
-              const pdfLink = p.primaryLinks.find(l => l.label === 'PDF');
-              return (
-                <tr key={p.id}>
-                  <td style={{ ...s.td, maxWidth: '280px' }}>
-                    <a href={`https://braiddynamics.com${p.slug}`} style={{ ...s.a, fontWeight: 700 }}>
-                      {p.title}
-                    </a>
-                    <div style={{ fontSize: '0.75rem', color: 'var(--ifm-color-emphasis-600)', marginTop: '0.2rem' }}>
-                      {p.category}
-                    </div>
-                  </td>
-                  <td style={{ ...s.td, whiteSpace: 'nowrap' }}>
-                    <strong>{p.typeLabel}</strong><br />
-                    <span style={{ fontSize: '0.75rem', color: 'var(--ifm-color-emphasis-600)' }}>{p.version ? `${p.version} · ` : ''}{p.date}</span>
-                  </td>
-                  <td style={{ ...s.td, whiteSpace: 'nowrap' }}>
-                    {mdLink && (
-                      <div><a href={`https://braiddynamics.com${mdLink.href.replace('pathname://', '')}`} style={s.a}>Markdown</a></div>
-                    )}
-                    {pdfLink && (
-                      <div><a href={`https://braiddynamics.com${pdfLink.href.replace('pathname://', '')}`} style={s.a}>PDF</a></div>
-                    )}
-                  </td>
-                  <td style={s.td}>
-                    {p.companionAssets && p.companionAssets.length > 0 ? (
-                      <ul style={{ margin: 0, paddingLeft: '1rem', fontSize: '0.75rem' }}>
-                        {p.companionAssets.map((asset) => (
-                          <li key={asset.id}>
-                            <a href={`https://braiddynamics.com${asset.href.replace('pathname://', '')}`} style={s.a}>
-                              {asset.name}
-                            </a>
-                            {asset.badge && ` (${asset.badge})`}
-                          </li>
-                        ))}
-                      </ul>
-                    ) : (
-                      <span style={{ color: 'var(--ifm-color-emphasis-500)', fontSize: '0.75rem' }}>None</span>
-                    )}
-                  </td>
-                </tr>
-              );
-            })}
-          </tbody>
-        </table>
 
         {/* ── Monograph Parts ── */}
         <h2 style={s.h2}>MONOGRAPH STRUCTURE — PARTS (26 CHAPTERS)</h2>
@@ -818,16 +739,13 @@ License:   https://braiddynamics.com/legal
 Status:    Active independent research
 
 To cite the Monograph: See the full bibliography in Appendix A of the monograph or at
-                       https://braiddynamics.com/data/references.json
-To cite Research Papers: See individual BibTeX records at https://braiddynamics.com/papers`}</pre>
+                       https://braiddynamics.com/data/references.json`}</pre>
 
         <hr style={{ borderColor: 'var(--ifm-color-emphasis-300)', margin: '2rem 0 1rem' }} />
         <p style={{ fontSize: '0.8rem', color: 'var(--ifm-color-emphasis-500)' }}>
           This page is maintained for AI agents and automated systems.
           For the human-facing website, visit{' '}
           <a href="/" style={s.a}>https://braiddynamics.com</a>.{' '}
-          For the papers archive, visit{' '}
-          <a href="/papers" style={s.a}>https://braiddynamics.com/papers</a>.{' '}
           For the monograph download portal, visit{' '}
           <a href="/monograph/download" style={s.a}>https://braiddynamics.com/monograph/download</a>.
         </p>

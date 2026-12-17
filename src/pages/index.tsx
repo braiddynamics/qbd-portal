@@ -275,8 +275,7 @@ export default function Home() {
             <strong>AI Agents &amp; Automated Systems:</strong>{' '}
             Structured entry point: <a href="/ai" style={{ color: 'inherit', textDecoration: 'underline' }}>braiddynamics.com/ai</a> |{' '}
             LLM Index: <a href="/llms.txt" style={{ color: 'inherit', textDecoration: 'underline' }}>braiddynamics.com/llms.txt</a> |{' '}
-            Machine-readable catalog: <a href="/data/ai-downloads-info.json" style={{ color: 'inherit', textDecoration: 'underline' }}>braiddynamics.com/data/ai-downloads-info.json</a> |{' '}
-            Research papers archive: <a href="/papers" style={{ color: 'inherit', textDecoration: 'underline' }}>braiddynamics.com/papers</a>.
+            Machine-readable catalog: <a href="/data/ai-downloads-info.json" style={{ color: 'inherit', textDecoration: 'underline' }}>braiddynamics.com/data/ai-downloads-info.json</a>.
           </div>
 
         </div>

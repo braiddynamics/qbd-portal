@@ -178,7 +178,6 @@ const config: Config = {
           label: 'Table of Contents',
         },
         { to: '/spectrum', label: 'Braid Model', position: 'left' },
-        { to: '/papers', label: 'Papers', position: 'left' },
         { to: '/ai', label: 'AI Portal', position: 'left' },
         { to: '/monograph/download', label: 'Downloads', position: 'left' },
         {

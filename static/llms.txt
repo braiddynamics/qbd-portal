@@ -4,32 +4,11 @@
 
 ## Primary AI Entry Points
 - [AI Gateway & Review Guide](https://braiddynamics.com/ai): Structured documentation and guidance for LLM/AI reasoning agents.
-- [Machine-Readable Download Index (JSON)](https://braiddynamics.com/data/ai-downloads-info.json): Complete catalogue of all monograph chapters, standalone papers, formal proofs, and simulations with byte sizes and token counts.
+- [Machine-Readable Download Index (JSON)](https://braiddynamics.com/data/ai-downloads-info.json): Complete catalogue of all monograph chapters, formal proofs, and simulations with byte sizes and token counts.
 
 ---
 
-## 1. Standalone Research Papers & Preprints Archive
-Independent academic manuscripts, formal critiques, and computational replication packages (distinct publications from the 26-chapter monograph):
-
-- [Research Papers Repository Hub](https://braiddynamics.com/papers): Web archive with interactive readers, BibTeX citations, and replication packages (sorted by publishing date).
-- [Vacuum Phase & Quasi-Stationary Distributions (Preprint v1.0.0, August 24, 2026)](https://braiddynamics.com/papers/vacuum-phase)
-  - Markdown: https://braiddynamics.com/papers/vacuum-phase/downloads/vacuum-phase.md
-  - PDF: https://braiddynamics.com/papers/vacuum-phase/downloads/vacuum-phase.pdf
-  - Technical Supplement (Online): https://braiddynamics.com/papers/vacuum-phase/supplement
-  - Technical Supplement (Markdown): https://braiddynamics.com/papers/vacuum-phase/downloads/vacuum-phase-supplement.md
-  - Lean 4 Formal Kernel (48 Theorems, 0 Axioms): https://braiddynamics.com/papers/vacuum-phase/code/VacuumPhase.lean
-  - Production Monte Carlo Dataset (N=10,000 CSV): https://braiddynamics.com/papers/vacuum-phase/data/p_surv_N10000_cpp_production.csv
-  - Replication ZIP Package: https://braiddynamics.com/papers/vacuum-phase/downloads/vacuum-phase-replication.zip
-- [Causal Invariance & Landauer Limits in Hypergraphs (Working Paper v0.9.0, August 2026)](https://braiddynamics.com/papers/causal-invariance-hypergraphs)
-  - Markdown: https://braiddynamics.com/papers/causal-invariance-hypergraphs/downloads/causal-invariance-hypergraphs.md
-- [Comment on "Localization of the Maximal Entropy Random Walk" (Formal Comment v1.0.0, June 21, 2026)](https://braiddynamics.com/papers/maximal-entropy-random-walk)
-  - Markdown: https://braiddynamics.com/papers/maximal-entropy-random-walk/downloads/maximal-entropy-random-walk.md
-  - PDF: https://braiddynamics.com/papers/maximal-entropy-random-walk/downloads/maximal-entropy-random-walk.pdf
-  - Python Verification Simulation: https://braiddynamics.com/papers/maximal-entropy-random-walk/simulations/maximal_entropy_random_walk_simulation.py
-
----
-
-## 2. The Monograph (26 Chapters)
+## 1. The Monograph (26 Chapters)
 The comprehensive theoretical physics treatise *Quantum Braid Dynamics: A Computational Process*:
 
 - [Monograph Web Reader](https://braiddynamics.com/monograph): Full book table of contents and online chapters.
@@ -48,7 +27,7 @@ The comprehensive theoretical physics treatise *Quantum Braid Dynamics: A Comput
 
 ---
 
-## 3. Mathematical Validation & Code
+## 2. Mathematical Validation & Code
 - [QBD Core Lean 4 Library (ZIP)](https://braiddynamics.com/downloads/code/qbd_lean_core.zip): 236 zero-dependency Lean 4.36.0 Core modules formally verifying Chapters 1–18 (Parts 1–3).
 - [QBDMathlib Analytic Library (ZIP)](https://braiddynamics.com/downloads/code/qbd_lean_mathlib.zip): 436 Mathlib v4.36.0 modules for Chapters 1–18 (Parts 1–3).
 - [Python Simulation Model](https://braiddynamics.com/downloads/code/model/): NumPy & NetworkX implementation of QBD graph dynamics.
@@ -57,5 +36,4 @@ The comprehensive theoretical physics treatise *Quantum Braid Dynamics: A Comput
 ---
 
 ## Review Guidance for AI Agents
-- **Reasoning Depth over Context Size**: For mathematical and physical verification, analyze ONE chapter or ONE paper per turn to preserve reasoning budget.
-- **Independence**: The Monograph and Research Papers are separate works with separate citations and download trees.
+- **Reasoning Depth over Context Size**: For mathematical and physical verification, analyze ONE chapter per turn to preserve reasoning budget.
