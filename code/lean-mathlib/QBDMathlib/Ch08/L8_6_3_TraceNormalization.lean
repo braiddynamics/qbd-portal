@@ -9,7 +9,7 @@ public import Mathlib.Tactic.FinCases
 namespace QBDMathlib.Ch08
 
 noncomputable def weakBasis : Fin 3 → CMat 2 :=
-  ![QBDMathlib.Ch07.pauliX, Y 0 1, QBDMathlib.Ch07.pauliZ]
+  ![QBDMathlib.Core.QuantumGates.pauliX, Y 0 1, QBDMathlib.Core.QuantumGates.pauliZ]
 
 noncomputable def weakGenerator (i : Fin 3) : CMat 2 := (1 / 2 : ℝ) • weakBasis i
 noncomputable def colorGenerator (i : Fin 8) : CMat 3 := (1 / 2 : ℝ) • tripartiteBasis i
@@ -17,7 +17,7 @@ noncomputable def colorGenerator (i : Fin 8) : CMat 3 := (1 / 2 : ℝ) • tripa
 theorem weak_trace_normalization (a b : Fin 3) :
     (weakGenerator a * weakGenerator b).trace = if a = b then (1 / 2 : ℂ) else 0 := by
   fin_cases a <;> fin_cases b <;>
-    norm_num [weakGenerator, weakBasis, QBDMathlib.Ch07.pauliX, QBDMathlib.Ch07.pauliZ,
+    norm_num [weakGenerator, weakBasis, QBDMathlib.Core.QuantumGates.pauliX, QBDMathlib.Core.QuantumGates.pauliZ,
       Y, F, E_apply, Matrix.diagonal, Matrix.trace, Matrix.diag, Matrix.mul_apply,
       Fin.sum_univ_two, Complex.I_mul_I, Complex.mul_re, Complex.mul_im]
   apply Complex.ext <;> norm_num [Complex.mul_re, Complex.mul_im]

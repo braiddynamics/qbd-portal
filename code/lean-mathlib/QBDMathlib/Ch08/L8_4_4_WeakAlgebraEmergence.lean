@@ -8,11 +8,11 @@ public import QBDMathlib.Ch07.L7_1_3_UnitaryTwistAnticommutation
 namespace QBDMathlib.Ch08
 
 theorem weak_pauli_seed :
-    adjacentExchange (n := 2) 0 = Complex.I • QBDMathlib.Ch07.pauliX ∧
-    adjacentDiagonal (n := 2) 0 = Complex.I • QBDMathlib.Ch07.pauliZ := by
+    adjacentExchange (n := 2) 0 = Complex.I • QBDMathlib.Core.QuantumGates.pauliX ∧
+    adjacentDiagonal (n := 2) 0 = Complex.I • QBDMathlib.Core.QuantumGates.pauliZ := by
   constructor <;> ext i j <;> fin_cases i <;> fin_cases j <;>
     simp [adjacentExchange, adjacentDiagonal, adjacentLeft, adjacentRight, S, H, X, Z, E_apply,
-      QBDMathlib.Ch07.pauliX, QBDMathlib.Ch07.pauliZ, Matrix.diagonal]
+      QBDMathlib.Core.QuantumGates.pauliX, QBDMathlib.Core.QuantumGates.pauliZ]
 
 theorem weak_pauli_brackets :
     bracket (X (0 : Fin 2) 1) (Y 0 1) = (2 * Complex.I) • Z 0 1 ∧

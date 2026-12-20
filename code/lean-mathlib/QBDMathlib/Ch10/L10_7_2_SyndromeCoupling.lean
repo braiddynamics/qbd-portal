@@ -7,6 +7,8 @@ public import QBDMathlib.Ch10.T10_6_1_HadamardGate
 
 namespace QBDMathlib.Ch10
 
+open QBDMathlib.Core.QuantumGates
+
 open Matrix Complex
 open scoped Kronecker Matrix.Norms.Operator
 noncomputable section
@@ -106,7 +108,7 @@ theorem syndrome_pointers_orthogonal :
   rw [dotProduct, Fin.sum_univ_two]
   simp only [syndromePointer, Real.cos_pi_div_four, Real.sin_pi_div_four, Matrix.sub_mulVec,
     Matrix.smul_mulVec, Matrix.one_mulVec, Pi.star_apply, Pi.sub_apply, Pi.smul_apply,
-    Matrix.mulVec, dotProduct, Fin.sum_univ_two, σZ, ketPlus, ket0, ket1]
+    Matrix.mulVec, dotProduct, Fin.sum_univ_two, σZ, ketPlus_unfold, ket0, ket1]
   push_cast
   change _ = (0 : ℂ)
   simp [← show a = (Real.sqrt 2 : ℂ) / 2 by simp [a], ha, hs, Complex.conj_I]

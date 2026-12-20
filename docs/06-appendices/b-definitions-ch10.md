@@ -680,6 +680,7 @@ Type-theoretic certification of the full $\mathfrak{su}(2)$ Lie-algebra generati
 ```lean
 module
 
+public import QBDMathlib.Core.QuantumGates
 public import QBDMathlib.Ch10.Defs
 
 @[expose] public section
@@ -690,11 +691,11 @@ noncomputable section
 
 open Matrix
 open Complex
+open QBDMathlib.Core.QuantumGates
 
 attribute [local instance 100] LieRing.ofAssociativeRing
 
 def iX : LogicalMatrix := I • σX
-def iY : LogicalMatrix := I • σY
 def iZ : LogicalMatrix := I • σZ
 
 theorem iX_mem_su2 : iX ∈ su2 := by
@@ -708,8 +709,8 @@ theorem iY_mem_su2 : iY ∈ su2 := by
   rw [mem_su2]
   constructor
   · ext i j
-    fin_cases i <;> fin_cases j <;> simp [iY, σY, I_mul_I]
-  · simp [iY, σY, Matrix.trace, Fin.sum_univ_two]
+    fin_cases i <;> fin_cases j <;> simp [iY]
+  · simp [iY, Matrix.trace, Fin.sum_univ_two]
 
 theorem iZ_mem_su2 : iZ ∈ su2 := by
   rw [mem_su2]
@@ -746,14 +747,14 @@ theorem su2_reconstruct (a : LogicalMatrix) (ha : a ∈ su2) :
   have h10i := him 0 1
   ext i j
   fin_cases i <;> fin_cases j <;> apply Complex.ext <;>
-    simp [su2Synth, su2Coord, iX, iY, iZ, σX, σY, σZ, Complex.I_mul_I,
-      Complex.real_smul, Complex.mul_re, Complex.mul_im] <;> linarith
+    simp [su2Synth, su2Coord, iX, iY, iZ, σX, σZ, Complex.real_smul,
+      Complex.mul_re, Complex.mul_im] <;> linarith
 
 theorem su2_coords_synth (v : Fin 3 → ℝ) : su2Coord (su2Synth v) = v := by
   ext i
   fin_cases i <;>
-    simp [su2Synth, su2Coord, iX, iY, iZ, σX, σY, σZ, Complex.I_mul_I,
-      Complex.real_smul, Complex.mul_re, Complex.mul_im]
+    simp [su2Synth, su2Coord, iX, iY, iZ, σX, σZ, Complex.real_smul,
+      Complex.mul_re, Complex.mul_im]
 
 def su2Coordinates : su2 ≃ₗ[ℝ] (Fin 3 → ℝ) where
   toFun a := su2Coord a.val
@@ -4699,6 +4700,7 @@ Type-theoretic certification of the Hadamard matrix unitarity, basis action, Pau
 ```lean
 module
 
+public import QBDMathlib.Core.QuantumGates
 public import QBDMathlib.Ch10.L10_6_3_TopologicalDegeneracy
 public import QBDMathlib.Ch10.L10_5_3_ColorPhase
 public import Mathlib.Analysis.Real.Sqrt
@@ -4708,6 +4710,7 @@ public import Mathlib.Analysis.Real.Sqrt
 namespace QBDMathlib.Ch10
 
 open Matrix Filter
+open QBDMathlib.Core.QuantumGates
 open scoped Topology
 noncomputable section
 
@@ -4717,25 +4720,30 @@ theorem invSqrtTwo_square : invSqrtTwo ^ 2 = (1 : ℂ) / 2 := by
   have h : (Real.sqrt 2)^2 = 2 := Real.sq_sqrt (by norm_num)
   have h' : ((Real.sqrt 2)⁻¹)^2 = (2 : ℝ)⁻¹ := by rw [inv_pow, h]
   rw [invSqrtTwo, ← Complex.ofReal_pow, h', Complex.ofReal_inv, Complex.ofReal_ofNat, one_div]
-def hadamard : LogicalMatrix := invSqrtTwo • !![1, 1; 1, -1]
-def ketPlus : Fin 2 → ℂ := invSqrtTwo • (ket0 + ket1)
+
+theorem hadamard_unfold : hadamard = invSqrtTwo • !![1, 1; 1, -1] := by
+  rw [hadamard, invSqrtTwo, ← Complex.ofReal_inv]
+
+theorem ketPlus_unfold : ketPlus = invSqrtTwo • (ket0 + ket1) := by
+  ext i
+  fin_cases i <;> simp [ketPlus, ket0, ket1, invSqrtTwo, Complex.ofReal_inv]
 
 theorem hadamard_hermitian : hadamard.conjTranspose = hadamard := by
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [hadamard, invSqrtTwo]
+  fin_cases i <;> fin_cases j <;> simp [hadamard_unfold, invSqrtTwo]
 
 theorem hadamard_square : hadamard * hadamard = 1 := by
-  rw [hadamard, Matrix.smul_mul, Matrix.mul_smul, smul_smul, ← pow_two, invSqrtTwo_square]
+  rw [hadamard_unfold, Matrix.smul_mul, Matrix.mul_smul, smul_smul, ← pow_two, invSqrtTwo_square]
   ext i j
   fin_cases i <;> fin_cases j <;> norm_num [Matrix.mul_apply, Fin.sum_univ_two]
 
 theorem hadamard_basis :
     hadamard *ᵥ ket0 = ketPlus ∧ hadamard *ᵥ ket1 = invSqrtTwo • (ket0 - ket1) := by
   constructor <;> funext i <;> fin_cases i <;>
-    simp [hadamard, ketPlus, ket0, ket1, Matrix.mulVec, dotProduct, Fin.sum_univ_two]
+    simp [hadamard_unfold, ketPlus_unfold, ket0, ket1, Matrix.mulVec, dotProduct, Fin.sum_univ_two]
 
 theorem hadamard_conjugates_x : hadamard * σX * hadamard = σZ := by
-  rw [hadamard, Matrix.smul_mul, Matrix.smul_mul, Matrix.mul_smul, smul_smul,
+  rw [hadamard_unfold, Matrix.smul_mul, Matrix.smul_mul, Matrix.mul_smul, smul_smul,
     ← pow_two, invSqrtTwo_square]
   ext i j
   fin_cases i <;> fin_cases j <;> norm_num [σX, σZ, Matrix.mul_apply, Fin.sum_univ_two]
@@ -4882,6 +4890,8 @@ public import QBDMathlib.Ch10.T10_6_1_HadamardGate
 
 namespace QBDMathlib.Ch10
 
+open QBDMathlib.Core.QuantumGates
+
 open Matrix Complex
 open scoped Kronecker Matrix.Norms.Operator
 noncomputable section
@@ -4981,7 +4991,7 @@ theorem syndrome_pointers_orthogonal :
   rw [dotProduct, Fin.sum_univ_two]
   simp only [syndromePointer, Real.cos_pi_div_four, Real.sin_pi_div_four, Matrix.sub_mulVec,
     Matrix.smul_mulVec, Matrix.one_mulVec, Pi.star_apply, Pi.sub_apply, Pi.smul_apply,
-    Matrix.mulVec, dotProduct, Fin.sum_univ_two, σZ, ketPlus, ket0, ket1]
+    Matrix.mulVec, dotProduct, Fin.sum_univ_two, σZ, ketPlus_unfold, ket0, ket1]
   push_cast
   change _ = (0 : ℂ)
   simp [← show a = (Real.sqrt 2 : ℂ) / 2 by simp [a], ha, hs, Complex.conj_I]
@@ -5213,6 +5223,8 @@ public import QBDMathlib.Ch10.L10_7_3_ControlDynamics
 
 namespace QBDMathlib.Ch10
 
+open QBDMathlib.Core.QuantumGates
+
 open Matrix
 open scoped Kronecker
 noncomputable section
@@ -5256,7 +5268,7 @@ theorem cz_plus_entries (p : PointerIndex) :
   rw [cz_diagonal, Matrix.mulVec_diagonal]
   obtain ⟨a,b⟩ := p
   fin_cases a <;> fin_cases b <;>
-    simp [tensorKet, ketPlus, ket0, ket1, ← pow_two, invSqrtTwo_square, neg_div]
+    simp [tensorKet, ketPlus_unfold, ket0, ket1, ← pow_two, invSqrtTwo_square, neg_div]
 
 theorem cz_entangles :
     ¬ ∃ u v : Fin 2 → ℂ, CZ *ᵥ tensorKet ketPlus ketPlus = tensorKet u v := by
@@ -6580,7 +6592,9 @@ theorem gate_t_not_clifford :
 def normalizedT : LogicalMatrix :=
   Complex.exp (-(((Real.pi / 8 : ℝ) : ℂ) * I)) • gateT
 
-def htRotation : LogicalMatrix := normalizedT * hadamard * normalizedT * hadamard
+def htRotation : LogicalMatrix :=
+  normalizedT * QBDMathlib.Core.QuantumGates.hadamard * normalizedT *
+    QBDMathlib.Core.QuantumGates.hadamard
 
 private theorem normalized_phase_product :
     Complex.exp (-(((Real.pi / 8 : ℝ) : ℂ) * I))^2 *
@@ -6613,6 +6627,7 @@ theorem ht_rotation_trace : htRotation.trace = 1 + invSqrtTwo := by
     ring
   have hp₂ : z^2 * p^2 = p := by linear_combination p * hp
   have raw : htRotation.trace = invSqrtTwo^2 * (z^2 + 2 * (z^2 * p) + z^2 * p^2) := by
+    simp only [htRotation, hadamard_unfold]
     change ((z • phaseGate p) * (invSqrtTwo • !![1, 1; 1, -1]) *
       (z • phaseGate p) * (invSqrtTwo • !![1, 1; 1, -1])).trace = _
     simp [Matrix.trace, Fin.sum_univ_two, phaseGate]
@@ -6759,14 +6774,14 @@ private theorem diagonal_of_lowerLeft_zero (U : SU2) (h : U.1 1 0 = 0) :
     (by rw [Complex.norm_def, hn, Real.sqrt_one])⟩
   exact ⟨z, su2_ext rfl h⟩
 
-def normalizedH : LogicalMatrix := (-I) • hadamard
+def normalizedH : LogicalMatrix := (-I) • QBDMathlib.Core.QuantumGates.hadamard
 
 def su2H : SU2 := ⟨normalizedH, by
   have hs : conj invSqrtTwo = invSqrtTwo := by simp [invSqrtTwo]
   rw [Matrix.mem_specialUnitaryGroup_iff]
   have hm : normalizedH = su2Matrix (-I * invSqrtTwo) (-I * invSqrtTwo) := by
     ext i j
-    fin_cases i <;> fin_cases j <;> simp [normalizedH, hadamard, su2Matrix, hs]
+    fin_cases i <;> fin_cases j <;> simp [normalizedH, hadamard_unfold, su2Matrix, hs]
   rw [← Matrix.mem_specialUnitaryGroup_iff, hm]
   apply su2Matrix_mem
   have hn : normSq invSqrtTwo = 1 / 2 := by
@@ -7053,15 +7068,16 @@ private theorem htSU2_column :
     ring
   have hcz₂ : conj z ^ 2 = invSqrtTwo * (1 + I) := by
     simpa only [map_pow, Complex.conj_conj] using congrArg (starRingEnd ℂ) hz₂
-  have hmul : htRotation = su2Matrix z 0 * hadamard * su2Matrix z 0 * hadamard := by
+  have hmul : htRotation = su2Matrix z 0 * QBDMathlib.Core.QuantumGates.hadamard *
+      su2Matrix z 0 * QBDMathlib.Core.QuantumGates.hadamard := by
     simp only [htRotation, normalizedT_matrix, z]
   have h00 : (-htRotation) 0 0 = -(invSqrtTwo ^ 2 * (z ^ 2 + z * conj z)) := by
     rw [hmul]
-    simp [su2Matrix, hadamard]
+    simp [su2Matrix, hadamard_unfold]
     ring
   have h10 : (-htRotation) 1 0 = invSqrtTwo ^ 2 * (conj z ^ 2 - z * conj z) := by
     rw [hmul]
-    simp [su2Matrix, hadamard]
+    simp [su2Matrix, hadamard_unfold]
     ring
   rw [htSU2_val, h00, h10, invSqrtTwo_square, hz, hz₂, hcz₂]
   constructor <;> ring
@@ -7651,7 +7667,8 @@ theorem cz_projector_blocks : CZ = P₀ ⊗ₖ (1 : LogicalMatrix) + P₁ ⊗ₖ
     simp [P₀, P₁, σZ]
 
 theorem controlled_z_to_cnot :
-    ((1 : LogicalMatrix) ⊗ₖ hadamard) * CZ * ((1 : LogicalMatrix) ⊗ₖ hadamard) = CNOT := by
+    ((1 : LogicalMatrix) ⊗ₖ QBDMathlib.Core.QuantumGates.hadamard) * CZ *
+      ((1 : LogicalMatrix) ⊗ₖ QBDMathlib.Core.QuantumGates.hadamard) = CNOT := by
   rw [cz_projector_blocks, Matrix.mul_add, Matrix.add_mul]
   simp only [← Matrix.mul_kronecker_mul, Matrix.one_mul, Matrix.mul_one, hadamard_square,
     hadamard_conjugates_z, CNOT, pointerUnitary]
@@ -7665,8 +7682,9 @@ theorem cnot_basis (a b : Fin 2) :
     norm_num [CNOT, pointerUnitary, twoBasis, cnotTarget, P₀, P₁, σX, Matrix.mulVec,
       dotProduct, Fintype.sum_prod_type, Fin.sum_univ_two, Matrix.one_apply]
 
-theorem hadamard_conjugates_y : hadamard * σY * hadamard = -σY := by
-  rw [hadamard, Matrix.smul_mul, Matrix.smul_mul, Matrix.mul_smul, smul_smul,
+theorem hadamard_conjugates_y :
+    QBDMathlib.Core.QuantumGates.hadamard * σY * QBDMathlib.Core.QuantumGates.hadamard = -σY := by
+  rw [hadamard_unfold, Matrix.smul_mul, Matrix.smul_mul, Matrix.mul_smul, smul_smul,
     ← pow_two, invSqrtTwo_square]
   ext i j
   fin_cases i <;> fin_cases j <;> norm_num [σY, Matrix.mul_apply, Fin.sum_univ_two] <;> ring
@@ -7774,9 +7792,11 @@ theorem block_schur {m : ℕ} (W : Matrix (Fin 2 × Fin m) (Fin 2 × Fin m) ℂ)
   · exact x01.symm
 
 theorem clifford_generation :
-    gateT ^ 2 = gateS ∧ gateS ^ 2 = σZ ∧ hadamard * σZ * hadamard = σX ∧
+    gateT ^ 2 = gateS ∧ gateS ^ 2 = σZ ∧
+      QBDMathlib.Core.QuantumGates.hadamard * σZ * QBDMathlib.Core.QuantumGates.hadamard = σX ∧
     gateS * σX * gateS.conjTranspose = σY ∧ gateS.conjTranspose = gateS ^ 3 ∧
-    ((1 : LogicalMatrix) ⊗ₖ hadamard) * CZ * ((1 : LogicalMatrix) ⊗ₖ hadamard) = CNOT ∧
+    ((1 : LogicalMatrix) ⊗ₖ QBDMathlib.Core.QuantumGates.hadamard) * CZ *
+      ((1 : LogicalMatrix) ⊗ₖ QBDMathlib.Core.QuantumGates.hadamard) = CNOT ∧
     (∀ a b, CNOT *ᵥ twoBasis a b = twoBasis a (cnotTarget a b)) :=
   ⟨gate_t_square, gate_s_square, hadamard_conjugates_z, gate_s_conjugates_x,
     gate_s_adjoint, controlled_z_to_cnot, cnot_basis⟩
@@ -8416,9 +8436,11 @@ theorem group_closure_and_compilation (errors : ℕ → ℝ) (lengths : ℕ → 
     (errorStep : ∀ j, errors (j + 1) ≤ errors j ^ (3 / 2 : ℝ))
     (lengthStep : ∀ j, lengths (j + 1) ≤ 5 * lengths j)
     (ε : ℝ) (hε : 0 < ε) (hbelow : ε < errors 0) (hbase : errors 0 < 1) :
-    hadamard * hadamard = 1 ∧ CZ * CZ = 1 ∧ gateT ^ 8 = 1 ∧
+    QBDMathlib.Core.QuantumGates.hadamard * QBDMathlib.Core.QuantumGates.hadamard = 1 ∧
+    CZ * CZ = 1 ∧ gateT ^ 8 = 1 ∧
     gateT ^ 2 = gateS ∧
-    ((1 : LogicalMatrix) ⊗ₖ hadamard) * CZ * ((1 : LogicalMatrix) ⊗ₖ hadamard) = CNOT ∧
+    ((1 : LogicalMatrix) ⊗ₖ QBDMathlib.Core.QuantumGates.hadamard) * CZ *
+      ((1 : LogicalMatrix) ⊗ₖ QBDMathlib.Core.QuantumGates.hadamard) = CNOT ∧
     (∀ n : ℕ, 0 < n → htRotation ^ n ≠ 1) ∧
     errors (skDepth (errors 0) ε) ≤ ε ∧
     (lengths (skDepth (errors 0) ε) : ℝ) ≤

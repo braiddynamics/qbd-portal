@@ -20,7 +20,7 @@ theorem chiral_symmetry_and_parity_violation (G : DiGraph V) (height : Edge V �
       ∃ x, x ≠ mirrorW ∧ G.Adj mirrorV x ∧ G.Adj x mirrorU) :
     pathChirality height v w u = -1 ∧ pathChirality height mirrorV mirrorW mirrorU = 1 ∧
       generated 2 = su 2 ∧ ¬ QBD.Ch02.GeometricConstructibility G mirrorV mirrorW mirrorU ∧
-      QBDMathlib.Ch07.pauliX * leftProjector * QBDMathlib.Ch07.pauliX = rightProjector ∧
+      QBDMathlib.Core.QuantumGates.pauliX * leftProjector * QBDMathlib.Core.QuantumGates.pauliX = rightProjector ∧
       leftProjector * rightProjector = 0 := by
   have left := monotone_precursor_left monotone
   refine ⟨left, ?_, weak_algebra_emergence.1, mirror_puc_violation G alternate,

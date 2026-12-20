@@ -6,11 +6,11 @@ public import QBDMathlib.Ch15.Defs
 
 namespace QBDMathlib.Ch15
 
+open QBDMathlib.Core.QuantumGates
 open Matrix
 open scoped BigOperators
 
 noncomputable def ketZero : Qubit → ℂ := ![1, 0]
-noncomputable def ketPlus : Qubit → ℂ := ![bellScale, bellScale]
 noncomputable def ketMinus : Qubit → ℂ := ![bellScale, -bellScale]
 
 noncomputable def phiMinus (i : PairIndex) : ℂ :=

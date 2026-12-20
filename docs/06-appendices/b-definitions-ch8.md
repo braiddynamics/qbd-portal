@@ -4155,11 +4155,11 @@ public import QBDMathlib.Ch07.L7_1_3_UnitaryTwistAnticommutation
 namespace QBDMathlib.Ch08
 
 theorem weak_pauli_seed :
-    adjacentExchange (n := 2) 0 = Complex.I • QBDMathlib.Ch07.pauliX ∧
-    adjacentDiagonal (n := 2) 0 = Complex.I • QBDMathlib.Ch07.pauliZ := by
+    adjacentExchange (n := 2) 0 = Complex.I • QBDMathlib.Core.QuantumGates.pauliX ∧
+    adjacentDiagonal (n := 2) 0 = Complex.I • QBDMathlib.Core.QuantumGates.pauliZ := by
   constructor <;> ext i j <;> fin_cases i <;> fin_cases j <;>
     simp [adjacentExchange, adjacentDiagonal, adjacentLeft, adjacentRight, S, H, X, Z, E_apply,
-      QBDMathlib.Ch07.pauliX, QBDMathlib.Ch07.pauliZ, Matrix.diagonal]
+      QBDMathlib.Core.QuantumGates.pauliX, QBDMathlib.Core.QuantumGates.pauliZ]
 
 theorem weak_pauli_brackets :
     bracket (X (0 : Fin 2) 1) (Y 0 1) = (2 * Complex.I) • Z 0 1 ∧
@@ -4530,14 +4530,14 @@ public import QBDMathlib.Ch07.L7_1_3_UnitaryTwistAnticommutation
 namespace QBDMathlib.Ch08
 
 theorem parity_swaps_projectors :
-    QBDMathlib.Ch07.pauliX * leftProjector * QBDMathlib.Ch07.pauliX = rightProjector := by
+    QBDMathlib.Core.QuantumGates.pauliX * leftProjector * QBDMathlib.Core.QuantumGates.pauliX = rightProjector := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [QBDMathlib.Ch07.pauliX, leftProjector, rightProjector, E,
-      Matrix.single_apply, Matrix.mul_apply, Fin.sum_univ_two]
+    simp [QBDMathlib.Core.QuantumGates.pauliX, leftProjector, rightProjector, E,
+      Matrix.single_apply, Matrix.mul_apply, Matrix.vecMul, dotProduct, Fin.sum_univ_two]
 
 theorem left_only_violates_parity :
-    QBDMathlib.Ch07.pauliX * leftProjector * QBDMathlib.Ch07.pauliX ≠ leftProjector := by
+    QBDMathlib.Core.QuantumGates.pauliX * leftProjector * QBDMathlib.Core.QuantumGates.pauliX ≠ leftProjector := by
   rw [parity_swaps_projectors]
   intro h
   have entry := congrArg (fun m : CMat 2 => m 0 0) h
@@ -4787,7 +4787,7 @@ theorem chiral_symmetry_and_parity_violation (G : DiGraph V) (height : Edge V �
       ∃ x, x ≠ mirrorW ∧ G.Adj mirrorV x ∧ G.Adj x mirrorU) :
     pathChirality height v w u = -1 ∧ pathChirality height mirrorV mirrorW mirrorU = 1 ∧
       generated 2 = su 2 ∧ ¬ QBD.Ch02.GeometricConstructibility G mirrorV mirrorW mirrorU ∧
-      QBDMathlib.Ch07.pauliX * leftProjector * QBDMathlib.Ch07.pauliX = rightProjector ∧
+      QBDMathlib.Core.QuantumGates.pauliX * leftProjector * QBDMathlib.Core.QuantumGates.pauliX = rightProjector ∧
       leftProjector * rightProjector = 0 := by
   have left := monotone_precursor_left monotone
   refine ⟨left, ?_, weak_algebra_emergence.1, mirror_puc_violation G alternate,
@@ -5580,7 +5580,7 @@ namespace QBDMathlib.Ch08
 /-- Closed-form coherent exchange on a doublet, with angle g t / 2. -/
 noncomputable def weakStep (g t : ℝ) : CMat 2 :=
   ((Real.cos (g * t / 2) : ℝ) : ℂ) • (1 : CMat 2) +
-    (Complex.I * (Real.sin (g * t / 2) : ℂ)) • QBDMathlib.Ch07.pauliX
+    (Complex.I * (Real.sin (g * t / 2) : ℂ)) • QBDMathlib.Core.QuantumGates.pauliX
 
 private noncomputable def weakEigenbasis : (CMat 2)ˣ where
   val := !![1, 1; 1, -1]
@@ -5594,16 +5594,16 @@ private noncomputable def weakEigenbasis : (CMat 2)ˣ where
 
 theorem weak_step_exponential (g t : ℝ) :
     weakStep g t = NormedSpace.exp
-      ((((g * t / 2 : ℝ) : ℂ) * Complex.I) • QBDMathlib.Ch07.pauliX) := by
+      ((((g * t / 2 : ℝ) : ℂ) * Complex.I) • QBDMathlib.Core.QuantumGates.pauliX) := by
   let α : ℝ := g * t / 2
   let z : ℂ := (α : ℂ) * Complex.I
   let U := weakEigenbasis
   let d : Fin 2 → ℂ := ![z, -z]
-  change weakStep g t = NormedSpace.exp (z • QBDMathlib.Ch07.pauliX)
-  have diagonalizes : z • QBDMathlib.Ch07.pauliX = (U : CMat 2) * Matrix.diagonal d * (↑(U⁻¹) : CMat 2) := by
+  change weakStep g t = NormedSpace.exp (z • QBDMathlib.Core.QuantumGates.pauliX)
+  have diagonalizes : z • QBDMathlib.Core.QuantumGates.pauliX = (U : CMat 2) * Matrix.diagonal d * (↑(U⁻¹) : CMat 2) := by
     ext i j
     fin_cases i <;> fin_cases j <;>
-      norm_num [U, weakEigenbasis, d, QBDMathlib.Ch07.pauliX, Matrix.diagonal, Matrix.mul_apply,
+      norm_num [U, weakEigenbasis, d, QBDMathlib.Core.QuantumGates.pauliX, Matrix.diagonal, Matrix.mul_apply,
         Fin.sum_univ_two, Matrix.vecHead, Matrix.vecTail, Function.comp_def] <;> ring
   rw [diagonalizes, Matrix.exp_units_conj, Matrix.exp_diagonal, Pi.exp_def, ← Complex.exp_eq_exp_ℂ]
   have phases : (fun i => Complex.exp (d i)) =
@@ -5619,14 +5619,14 @@ theorem weak_step_exponential (g t : ℝ) :
   rw [phases]
   ext i j
   fin_cases i <;> fin_cases j <;>
-    norm_num [U, weakEigenbasis, α, weakStep, QBDMathlib.Ch07.pauliX,
+    norm_num [U, weakEigenbasis, α, weakStep, QBDMathlib.Core.QuantumGates.pauliX,
       Matrix.diagonal, Matrix.mul_apply, Fin.sum_univ_two, Matrix.vecHead, Matrix.vecTail,
       Function.comp_def] <;> ring
 
 theorem probabilistic_coupling_identity (g t : ℝ) :
     ‖weakStep g t 1 0‖ ^ 2 = Real.sin (g * t / 2) ^ 2 := by
   have amp : weakStep g t 1 0 = Complex.I * (Real.sin (g * t / 2) : ℂ) := by
-    simp [weakStep, QBDMathlib.Ch07.pauliX]
+    simp [weakStep, QBDMathlib.Core.QuantumGates.pauliX]
   rw [amp, norm_mul, Complex.norm_I, one_mul, Complex.norm_real, Real.norm_eq_abs, sq_abs]
 
 theorem weak_step_fourth_order (x : ℝ) :
@@ -5749,7 +5749,7 @@ public import Mathlib.Tactic.FinCases
 namespace QBDMathlib.Ch08
 
 noncomputable def weakBasis : Fin 3 → CMat 2 :=
-  ![QBDMathlib.Ch07.pauliX, Y 0 1, QBDMathlib.Ch07.pauliZ]
+  ![QBDMathlib.Core.QuantumGates.pauliX, Y 0 1, QBDMathlib.Core.QuantumGates.pauliZ]
 
 noncomputable def weakGenerator (i : Fin 3) : CMat 2 := (1 / 2 : ℝ) • weakBasis i
 noncomputable def colorGenerator (i : Fin 8) : CMat 3 := (1 / 2 : ℝ) • tripartiteBasis i
@@ -5757,7 +5757,7 @@ noncomputable def colorGenerator (i : Fin 8) : CMat 3 := (1 / 2 : ℝ) • tripa
 theorem weak_trace_normalization (a b : Fin 3) :
     (weakGenerator a * weakGenerator b).trace = if a = b then (1 / 2 : ℂ) else 0 := by
   fin_cases a <;> fin_cases b <;>
-    norm_num [weakGenerator, weakBasis, QBDMathlib.Ch07.pauliX, QBDMathlib.Ch07.pauliZ,
+    norm_num [weakGenerator, weakBasis, QBDMathlib.Core.QuantumGates.pauliX, QBDMathlib.Core.QuantumGates.pauliZ,
       Y, F, E_apply, Matrix.diagonal, Matrix.trace, Matrix.diag, Matrix.mul_apply,
       Fin.sum_univ_two, Complex.I_mul_I, Complex.mul_re, Complex.mul_im]
   apply Complex.ext <;> norm_num [Complex.mul_re, Complex.mul_im]

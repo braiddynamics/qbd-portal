@@ -3326,6 +3326,7 @@ Type-theoretic certification of the exact multiplicative orders $8$ and $4$ of t
 
 ```lean
 module
+public import QBDMathlib.Core.QuantumGates
 public import QBDMathlib.Ch18.Defs
 public import Mathlib.Analysis.Normed.Algebra.MatrixExponential
 public import Mathlib.Analysis.SpecialFunctions.Exponential
@@ -3333,6 +3334,7 @@ public import Mathlib.RingTheory.RootsOfUnity.Complex
 public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 @[expose] public section
 
+open QBDMathlib.Core.QuantumGates
 open Complex Matrix
 
 namespace QBDMathlib.Ch18
@@ -3344,11 +3346,6 @@ def phase (z : ℂ) : Matrix (Fin 2) (Fin 2) ℂ := diagonal ![1, z]
 def tGate : Matrix (Fin 2) (Fin 2) ℂ := phase (exp (2*(Real.pi : ℂ)*I/8))
 
 def sGate : Matrix (Fin 2) (Fin 2) ℂ := phase I
-
-def pauliZ : Matrix (Fin 2) (Fin 2) ℂ := diagonal ![1, -1]
-
-def hadamard : Matrix (Fin 2) (Fin 2) ℂ :=
-  ((Real.sqrt 2 : ℂ)⁻¹) • !![1, 1; 1, -1]
 
 theorem phase_power (z : ℂ) (k : ℕ) : phase z ^ k = phase (z ^ k) := by
   rw [phase, diagonal_pow]
@@ -3383,7 +3380,10 @@ theorem sGate_power_iff (k : ℕ) : sGate ^ k = 1 ↔ 4 ∣ k := by
 
 theorem axial_rotation :
     exp ((Real.pi : ℂ)*I/8) • NormedSpace.exp ((-(Real.pi : ℂ)*I/8 : ℂ) • pauliZ) = tGate := by
-  rw [pauliZ, ← diagonal_smul, Matrix.exp_diagonal, tGate, phase]
+  have hZ : pauliZ = diagonal ![1, -1] := by
+    ext i j
+    fin_cases i <;> fin_cases j <;> simp [pauliZ, Matrix.diagonal]
+  rw [hZ, ← diagonal_smul, Matrix.exp_diagonal, tGate, phase]
   ext i j
   fin_cases i <;> fin_cases j <;> simp [← Complex.exp_eq_exp_ℂ, ← Complex.exp_add]
   · rw [show (Real.pi : ℂ) * I / 8 + (-((Real.pi : ℂ) * I) / 8) = 0 by ring, exp_zero]
@@ -3393,8 +3393,8 @@ theorem axial_rotation :
 /-- The determinant test exhibits the two eigenvalues and their projective ratio. -/
 theorem hadamard_phase_spectrum :
     ∃ eigen₁ eigen₂ : ℂ, eigen₂ ≠ 0 ∧
-      (hadamard * sGate - eigen₁ • (1 : Matrix (Fin 2) (Fin 2) ℂ)).det = 0 ∧
-      (hadamard * sGate - eigen₂ • (1 : Matrix (Fin 2) (Fin 2) ℂ)).det = 0 ∧
+      (QBDMathlib.Core.QuantumGates.hadamard * sGate - eigen₁ • (1 : Matrix (Fin 2) (Fin 2) ℂ)).det = 0 ∧
+      (QBDMathlib.Core.QuantumGates.hadamard * sGate - eigen₂ • (1 : Matrix (Fin 2) (Fin 2) ℂ)).det = 0 ∧
       eigen₁ / eigen₂ = exp (2*(Real.pi : ℂ)*I/3) ∧ (eigen₁ / eigen₂)^4 ≠ 1 := by
   let q : ℂ := (Real.sqrt 2 : ℂ)⁻¹
   let ω : ℂ := q * (1-I)
@@ -3404,10 +3404,10 @@ theorem hadamard_phase_spectrum :
     have := congrArg Complex.re h
     norm_num at this
   have hdet (μ : ℂ) (hμ : μ^2 - μ + 1 = 0) :
-      (hadamard * sGate - (ω*μ) • (1 : Matrix (Fin 2) (Fin 2) ℂ)).det = 0 := by
-    have hmat : hadamard * sGate = !![q, q*I; q, -q*I] := by
+      (QBDMathlib.Core.QuantumGates.hadamard * sGate - (ω*μ) • (1 : Matrix (Fin 2) (Fin 2) ℂ)).det = 0 := by
+    have hmat : QBDMathlib.Core.QuantumGates.hadamard * sGate = !![q, q*I; q, -q*I] := by
       ext i j
-      fin_cases i <;> fin_cases j <;> simp [hadamard, sGate, phase, q, Matrix.mul_diagonal]
+      fin_cases i <;> fin_cases j <;> simp [QBDMathlib.Core.QuantumGates.hadamard, sGate, phase, q, Matrix.mul_diagonal]
     rw [hmat, Matrix.det_fin_two]
     simp [ω]
     linear_combination q^2 * (1-I)^2 * hμ - q^2 * Complex.I_sq

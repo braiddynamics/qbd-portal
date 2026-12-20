@@ -29,7 +29,8 @@ theorem cz_projector_blocks : CZ = P₀ ⊗ₖ (1 : LogicalMatrix) + P₁ ⊗ₖ
     simp [P₀, P₁, σZ]
 
 theorem controlled_z_to_cnot :
-    ((1 : LogicalMatrix) ⊗ₖ hadamard) * CZ * ((1 : LogicalMatrix) ⊗ₖ hadamard) = CNOT := by
+    ((1 : LogicalMatrix) ⊗ₖ QBDMathlib.Core.QuantumGates.hadamard) * CZ *
+      ((1 : LogicalMatrix) ⊗ₖ QBDMathlib.Core.QuantumGates.hadamard) = CNOT := by
   rw [cz_projector_blocks, Matrix.mul_add, Matrix.add_mul]
   simp only [← Matrix.mul_kronecker_mul, Matrix.one_mul, Matrix.mul_one, hadamard_square,
     hadamard_conjugates_z, CNOT, pointerUnitary]
@@ -43,8 +44,9 @@ theorem cnot_basis (a b : Fin 2) :
     norm_num [CNOT, pointerUnitary, twoBasis, cnotTarget, P₀, P₁, σX, Matrix.mulVec,
       dotProduct, Fintype.sum_prod_type, Fin.sum_univ_two, Matrix.one_apply]
 
-theorem hadamard_conjugates_y : hadamard * σY * hadamard = -σY := by
-  rw [hadamard, Matrix.smul_mul, Matrix.smul_mul, Matrix.mul_smul, smul_smul,
+theorem hadamard_conjugates_y :
+    QBDMathlib.Core.QuantumGates.hadamard * σY * QBDMathlib.Core.QuantumGates.hadamard = -σY := by
+  rw [hadamard_unfold, Matrix.smul_mul, Matrix.smul_mul, Matrix.mul_smul, smul_smul,
     ← pow_two, invSqrtTwo_square]
   ext i j
   fin_cases i <;> fin_cases j <;> norm_num [σY, Matrix.mul_apply, Fin.sum_univ_two] <;> ring
@@ -152,9 +154,11 @@ theorem block_schur {m : ℕ} (W : Matrix (Fin 2 × Fin m) (Fin 2 × Fin m) ℂ)
   · exact x01.symm
 
 theorem clifford_generation :
-    gateT ^ 2 = gateS ∧ gateS ^ 2 = σZ ∧ hadamard * σZ * hadamard = σX ∧
+    gateT ^ 2 = gateS ∧ gateS ^ 2 = σZ ∧
+      QBDMathlib.Core.QuantumGates.hadamard * σZ * QBDMathlib.Core.QuantumGates.hadamard = σX ∧
     gateS * σX * gateS.conjTranspose = σY ∧ gateS.conjTranspose = gateS ^ 3 ∧
-    ((1 : LogicalMatrix) ⊗ₖ hadamard) * CZ * ((1 : LogicalMatrix) ⊗ₖ hadamard) = CNOT ∧
+    ((1 : LogicalMatrix) ⊗ₖ QBDMathlib.Core.QuantumGates.hadamard) * CZ *
+      ((1 : LogicalMatrix) ⊗ₖ QBDMathlib.Core.QuantumGates.hadamard) = CNOT ∧
     (∀ a b, CNOT *ᵥ twoBasis a b = twoBasis a (cnotTarget a b)) :=
   ⟨gate_t_square, gate_s_square, hadamard_conjugates_z, gate_s_conjugates_x,
     gate_s_adjoint, controlled_z_to_cnot, cnot_basis⟩

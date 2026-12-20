@@ -8,6 +8,7 @@ public import QBD.Ch15.L15_2_4_LandauIdentityCore
 namespace QBDMathlib.Ch15
 
 open QBD.Ch15
+open QBDMathlib.Core.QuantumGates
 open Matrix
 
 theorem tensor_sub_left {m n p q : Type*} (A C : Matrix m n ℂ) (B : Matrix p q ℂ) :

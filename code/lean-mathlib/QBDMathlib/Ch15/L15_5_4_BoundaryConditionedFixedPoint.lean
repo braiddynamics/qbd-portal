@@ -6,6 +6,7 @@ public import QBDMathlib.Ch15.L15_4_2_QuantumTeleportation
 
 namespace QBDMathlib.Ch15
 
+open QBDMathlib.Core.QuantumGates
 open Matrix
 open scoped BigOperators ComplexOrder
 
@@ -95,9 +96,10 @@ theorem ket_plus_projector : outer ketPlus * outer ketPlus = outer ketPlus ∧
   constructor
   · ext i j
     fin_cases i <;> fin_cases j <;>
-      norm_num [ketPlus, outer, Matrix.mul_apply, Fin.sum_univ_two, bellScale_star,
+      norm_num [ketPlus_eq_bellScale, outer, Matrix.mul_apply, Fin.sum_univ_two, bellScale_star,
         bellScale_conj, bellScale_mul_self]
-  · norm_num [ketPlus, outer, Matrix.trace, Fin.sum_univ_two, bellScale_star, bellScale_conj, bellScale_mul_self]
+  · norm_num [ketPlus_eq_bellScale, outer, Matrix.trace, Fin.sum_univ_two, bellScale_star,
+      bellScale_conj, bellScale_mul_self]
 
 theorem ket_minus_projector : outer ketMinus * outer ketMinus = outer ketMinus ∧
     (outer ketMinus).trace = 1 := by

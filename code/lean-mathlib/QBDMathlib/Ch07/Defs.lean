@@ -1,5 +1,6 @@
 module
 
+public import QBDMathlib.Core.QuantumGates
 public import QBD.Ch07.Defs
 public import QBDMathlib.Ch06.Defs
 public import Mathlib.Analysis.Complex.Circle
@@ -34,11 +35,6 @@ def thermalMass (conversion boltzmann temperature : ℝ) (count degeneracy : Nat
     (QBDMathlib.Ch06.configurationalEntropy boltzmann degeneracy) temperature
 
 abbrev Spinor := Fin 2 → ℂ
-
-def pauliX : Matrix (Fin 2) (Fin 2) ℂ := fun i j => if i = j then 0 else 1
-
-def pauliZ : Matrix (Fin 2) (Fin 2) ℂ :=
-  Matrix.diagonal fun i => if i = 0 then 1 else -1
 
 def spinorRotation (angle : ℝ) : Matrix (Fin 2) (Fin 2) ℂ :=
   Matrix.diagonal fun i => (Circle.exp (if i = 0 then -(angle / 2) else angle / 2) : ℂ)

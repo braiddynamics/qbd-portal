@@ -9,6 +9,8 @@ open scoped Matrix
 
 namespace QBDMathlib.Ch07
 
+open QBDMathlib.Core.QuantumGates
+
 /-- In the encoded model the odd X word reverses rung parity. The physical
 exchange, given the spinor bridge, is the negative of the output relabeling. -/
 theorem topological_statistics {S : Type} [AddCommGroup S] [Module ℂ S]

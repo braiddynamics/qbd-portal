@@ -275,6 +275,7 @@ public import QBD.Ch15.L15_1_4_StabilizerConservationCore
 
 namespace QBDMathlib.Ch15
 
+open QBDMathlib.Core.QuantumGates
 open Matrix
 
 theorem unitary_conjugation_iff {n : Type*} [Fintype n] [DecidableEq n]
@@ -448,6 +449,7 @@ public import QBDMathlib.Ch15.Defs
 
 namespace QBDMathlib.Ch15
 
+open QBDMathlib.Core.QuantumGates
 open Matrix
 open scoped BigOperators MatrixOrder ComplexOrder
 
@@ -1806,6 +1808,7 @@ public import QBDMathlib.Ch15.L15_1_5_BellStabilizerCertification
 
 namespace QBDMathlib.Ch15
 
+open QBDMathlib.Core.QuantumGates
 open Matrix
 open scoped BigOperators
 
@@ -2056,6 +2059,7 @@ public import QBD.Ch15.L15_2_4_LandauIdentityCore
 namespace QBDMathlib.Ch15
 
 open QBD.Ch15
+open QBDMathlib.Core.QuantumGates
 open Matrix
 
 theorem tensor_sub_left {m n p q : Type*} (A C : Matrix m n ℂ) (B : Matrix p q ℂ) :
@@ -2264,6 +2268,7 @@ public import Mathlib.Analysis.InnerProductSpace.Adjoint
 
 namespace QBDMathlib.Ch15
 
+open QBDMathlib.Core.QuantumGates
 open Matrix QBD.Ch15
 open scoped BigOperators
 
@@ -2630,6 +2635,7 @@ public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 
 namespace QBDMathlib.Ch15
 
+open QBDMathlib.Core.QuantumGates
 open MeasureTheory
 
 private theorem abs_sum_sub (x y : ℝ) :
@@ -3810,11 +3816,11 @@ public import QBDMathlib.Ch15.Defs
 
 namespace QBDMathlib.Ch15
 
+open QBDMathlib.Core.QuantumGates
 open Matrix
 open scoped BigOperators
 
 noncomputable def ketZero : Qubit → ℂ := ![1, 0]
-noncomputable def ketPlus : Qubit → ℂ := ![bellScale, bellScale]
 noncomputable def ketMinus : Qubit → ℂ := ![bellScale, -bellScale]
 
 noncomputable def phiMinus (i : PairIndex) : ℂ :=
@@ -3997,6 +4003,7 @@ public import QBDMathlib.Ch15.L15_4_2_QuantumTeleportation
 
 namespace QBDMathlib.Ch15
 
+open QBDMathlib.Core.QuantumGates
 open Matrix
 open scoped BigOperators
 
@@ -4866,6 +4873,7 @@ public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Complex
 
 namespace QBDMathlib.Ch15
 
+open QBDMathlib.Core.QuantumGates
 open Matrix
 open scoped BigOperators
 
@@ -4964,7 +4972,7 @@ noncomputable def plusPair (i : PairIndex) : ℂ := ketPlus i.1 * ketPlus i.2
 
 theorem plus_pair_entry (i : PairIndex) : plusPair i = 1 / 2 := by
   rcases i with ⟨i, j⟩
-  fin_cases i <;> fin_cases j <;> simp [plusPair, ketPlus, bellScale_mul_self]
+  fin_cases i <;> fin_cases j <;> simp [plusPair, ketPlus_eq_bellScale, bellScale_mul_self]
 
 theorem two_path_marginals (φ : ℝ) :
     partialTraceB (outer (psiPhi φ)) = (1 / 2 : ℂ) • 1 ∧
@@ -5123,6 +5131,7 @@ public import QBDMathlib.Ch15.L15_4_2_QuantumTeleportation
 
 namespace QBDMathlib.Ch15
 
+open QBDMathlib.Core.QuantumGates
 open Matrix
 open scoped BigOperators ComplexOrder
 
@@ -5212,9 +5221,10 @@ theorem ket_plus_projector : outer ketPlus * outer ketPlus = outer ketPlus ∧
   constructor
   · ext i j
     fin_cases i <;> fin_cases j <;>
-      norm_num [ketPlus, outer, Matrix.mul_apply, Fin.sum_univ_two, bellScale_star,
+      norm_num [ketPlus_eq_bellScale, outer, Matrix.mul_apply, Fin.sum_univ_two, bellScale_star,
         bellScale_conj, bellScale_mul_self]
-  · norm_num [ketPlus, outer, Matrix.trace, Fin.sum_univ_two, bellScale_star, bellScale_conj, bellScale_mul_self]
+  · norm_num [ketPlus_eq_bellScale, outer, Matrix.trace, Fin.sum_univ_two, bellScale_star,
+      bellScale_conj, bellScale_mul_self]
 
 theorem ket_minus_projector : outer ketMinus * outer ketMinus = outer ketMinus ∧
     (outer ketMinus).trace = 1 := by
@@ -5497,6 +5507,7 @@ public import QBDMathlib.Ch15.L15_1_5_BellStabilizerCertification
 
 namespace QBDMathlib.Ch15
 
+open QBDMathlib.Core.QuantumGates
 open Matrix
 open scoped BigOperators
 
@@ -5519,7 +5530,7 @@ private theorem screen_overlaps (θ : ℝ) :
     (star (ketTheta θ) ⬝ᵥ ketMinus) = (1 - star (phaseFactor θ)) / 2 := by
   have hb := bellScale_mul_self
   constructor
-  · simp [dotProduct, ketTheta, ketPlus, Fin.sum_univ_two, bellScale_conj]
+  · simp [dotProduct, ketTheta, ketPlus_eq_bellScale, Fin.sum_univ_two, bellScale_conj]
     simp only [starRingEnd_apply]
     linear_combination (1 + star (phaseFactor θ)) * hb
   · simp [dotProduct, ketTheta, ketMinus, Fin.sum_univ_two, bellScale_conj]
@@ -5580,7 +5591,7 @@ theorem balanced_matrix_recombination :
   rw [bell_partial_traceB]
   ext i j
   fin_cases i <;> fin_cases j <;>
-    norm_num [ketPlus, ketMinus, outer, Matrix.one_apply, bellScale_star, bellScale_conj,
+    norm_num [ketPlus_eq_bellScale, ketMinus, outer, Matrix.one_apply, bellScale_star, bellScale_conj,
       bellScale_mul_self, neg_mul, mul_neg]
 
 end QBDMathlib.Ch15
@@ -5662,6 +5673,7 @@ public import QBDMathlib.Ch15.L15_5_5_SubEnsembleCorrelationSorting
 
 namespace QBDMathlib.Ch15
 
+open QBDMathlib.Core.QuantumGates
 open Matrix
 open scoped BigOperators
 

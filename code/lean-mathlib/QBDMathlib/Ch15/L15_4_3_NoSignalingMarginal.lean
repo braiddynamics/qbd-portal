@@ -6,6 +6,7 @@ public import QBDMathlib.Ch15.L15_4_2_QuantumTeleportation
 
 namespace QBDMathlib.Ch15
 
+open QBDMathlib.Core.QuantumGates
 open Matrix
 open scoped BigOperators
 

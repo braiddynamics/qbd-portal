@@ -7,6 +7,8 @@ public import QBDMathlib.Ch10.L10_7_3_ControlDynamics
 
 namespace QBDMathlib.Ch10
 
+open QBDMathlib.Core.QuantumGates
+
 open Matrix
 open scoped Kronecker
 noncomputable section
@@ -50,7 +52,7 @@ theorem cz_plus_entries (p : PointerIndex) :
   rw [cz_diagonal, Matrix.mulVec_diagonal]
   obtain ⟨a,b⟩ := p
   fin_cases a <;> fin_cases b <;>
-    simp [tensorKet, ketPlus, ket0, ket1, ← pow_two, invSqrtTwo_square, neg_div]
+    simp [tensorKet, ketPlus_unfold, ket0, ket1, ← pow_two, invSqrtTwo_square, neg_div]
 
 theorem cz_entangles :
     ¬ ∃ u v : Fin 2 → ℂ, CZ *ᵥ tensorKet ketPlus ketPlus = tensorKet u v := by

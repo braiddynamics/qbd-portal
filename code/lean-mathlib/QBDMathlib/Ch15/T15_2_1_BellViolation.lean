@@ -8,6 +8,7 @@ public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 
 namespace QBDMathlib.Ch15
 
+open QBDMathlib.Core.QuantumGates
 open MeasureTheory
 
 private theorem abs_sum_sub (x y : ℝ) :
