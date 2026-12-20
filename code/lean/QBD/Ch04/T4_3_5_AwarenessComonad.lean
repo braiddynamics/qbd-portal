@@ -1,8 +1,12 @@
-import QBD.Ch04.L4_3_6_FunctorialityOfAwareness
-import QBD.Ch04.L4_3_7_NaturalityOfTransformations
-import QBD.Ch04.L4_3_8_AxiomSatisfaction
-import QBD.Ch04.L4_3_10_ComonadicPauliFrameTracking
-import QBD.Ch04.L4_3_9_AlgebraicRigidity
+module
+
+public import QBD.Ch04.L4_3_6_FunctorialityOfAwareness
+public import QBD.Ch04.L4_3_7_NaturalityOfTransformations
+public import QBD.Ch04.L4_3_8_AxiomSatisfaction
+public import QBD.Ch04.L4_3_10_ComonadicPauliFrameTracking
+public import QBD.Ch04.L4_3_9_AlgebraicRigidity
+
+@[expose] public section
 
 open QBD QBD.Ch01 QBD.Ch02 QBD.Ch03
 

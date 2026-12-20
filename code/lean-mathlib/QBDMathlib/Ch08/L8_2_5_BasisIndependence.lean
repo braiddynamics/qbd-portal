@@ -1,5 +1,9 @@
-import QBDMathlib.Ch08.MatrixUnits
-import Mathlib.LinearAlgebra.LinearIndependent.Lemmas
+module
+
+public import QBDMathlib.Ch08.MatrixUnits
+public import Mathlib.LinearAlgebra.LinearIndependent.Lemmas
+
+@[expose] public section
 
 namespace QBDMathlib.Ch08
 

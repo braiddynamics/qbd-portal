@@ -1,9 +1,13 @@
-import QBDMathlib.Ch05.L5_5_9_ConditionalBallGrowth
-import QBDMathlib.Ch05.HausdorffDimension
-import Mathlib.MeasureTheory.Measure.Prokhorov
-import Mathlib.MeasureTheory.Measure.Support
-import Mathlib.Topology.MetricSpace.Closeds
-import Mathlib.Topology.Sets.VietorisTopology
+module
+
+public import QBDMathlib.Ch05.L5_5_9_ConditionalBallGrowth
+public import QBDMathlib.Ch05.HausdorffDimension
+public import Mathlib.MeasureTheory.Measure.Prokhorov
+public import Mathlib.MeasureTheory.Measure.Support
+public import Mathlib.Topology.MetricSpace.Closeds
+public import Mathlib.Topology.Sets.VietorisTopology
+
+@[expose] public section
 
 open Filter MeasureTheory Metric Set TopologicalSpace
 open scoped Topology NNReal ENNReal
@@ -196,7 +200,7 @@ theorem dimH_of_real_ball_growth_on_support {Z : Type*} [MetricSpace Z]
       (ν : Measure Z)).trans (Measure.restrict_eq_self_of_ae_mem supportedAE)
   have univEq : μ univ = (ν : Measure Z) univ := by
     rw [← push, Measure.map_apply measurable_subtype_coe MeasurableSet.univ, preimage_univ]
-  letI : IsFiniteMeasure μ := ⟨univEq ▸ measure_lt_top (ν : Measure Z) univ⟩
+  let : IsFiniteMeasure μ := ⟨univEq ▸ measure_lt_top (ν : Measure Z) univ⟩
   have balls (x : K) (r : ℝ) : μ (closedBall x r) = (ν : Measure Z) (closedBall (x : Z) r) := by
     rw [← push, Measure.map_apply measurable_subtype_coe measurableSet_closedBall]
     rfl

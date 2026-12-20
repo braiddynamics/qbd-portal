@@ -1,4 +1,8 @@
-import QBD.Core.Graph
+module
+
+public import QBD.Core.Graph
+
+@[expose] public section
 
 namespace QBD
 
@@ -28,7 +32,7 @@ instance finForallDecidable {n : Nat} (P : Fin n → Prop) [DecidablePred P] : D
     ⟨fun all v => all v (List.mem_finRange v), fun all v _ => all v⟩
 
 -- Compress the indices of `Fin (n + 1)` after removing one index.
-private def removeIndex {n : Nat} (hole x : Fin (n + 1)) (different : x ≠ hole) : Fin n :=
+def removeIndex {n : Nat} (hole x : Fin (n + 1)) (different : x ≠ hole) : Fin n :=
   if below : x.val < hole.val then ⟨x.val, Nat.lt_of_lt_of_le below (Nat.le_of_lt_succ hole.isLt)⟩
   else ⟨x.val - 1, by
     have ne : x.val ≠ hole.val := fun eq => different (Fin.ext eq)
@@ -36,12 +40,12 @@ private def removeIndex {n : Nat} (hole x : Fin (n + 1)) (different : x ≠ hole
     omega⟩
 
 -- Expand a compressed index, skipping the removed index.
-private def insertIndex {n : Nat} (hole : Fin (n + 1)) (x : Fin n) : Fin (n + 1) :=
+def insertIndex {n : Nat} (hole : Fin (n + 1)) (x : Fin n) : Fin (n + 1) :=
   if x.val < hole.val then ⟨x.val, by omega⟩ else ⟨x.val + 1, by omega⟩
 
 -- The expanded index lies outside the hole.
 /-- The retained index is below the hole or its successor is strictly above it. -/
-private theorem insertIndex_ne {n : Nat} (hole : Fin (n + 1)) (x : Fin n) :
+theorem insertIndex_ne {n : Nat} (hole : Fin (n + 1)) (x : Fin n) :
     insertIndex hole x ≠ hole := by
   intro eq
   have values := congrArg Fin.val eq
@@ -125,7 +129,7 @@ theorem finite_pigeonhole (m : Nat) (f : Fin (m + 1) → Fin m) :
     exact False.elim ((Nat.not_succ_le_self m) (injective_history_capacity f injective))
 
 -- Row-major indexing of a product of two finite index types.
-private def productIndex {m n : Nat} (row : Fin m) (column : Fin n) : Fin (m * n) :=
+def productIndex {m n : Nat} (row : Fin m) (column : Fin n) : Fin (m * n) :=
   ⟨row.val * n + column.val, by
     have up := Nat.mul_le_mul_right n (Nat.succ_le_of_lt row.isLt)
     rw [Nat.succ_mul] at up
@@ -228,7 +232,7 @@ theorem offDiagonal_index_at {N : Nat} (i : Fin (N * (N - 1))) :
     rw [Nat.mul_comm, Nat.add_comm, Nat.mod_add_div]
 
 -- Encode a finite Boolean vector by adding the last bit as the least significant digit.
-private def bitVectorCode : (n : Nat) → (Fin n → Bool) → Fin (2 ^ n)
+def bitVectorCode : (n : Nat) → (Fin n → Bool) → Fin (2 ^ n)
   | 0, _ => ⟨0, by decide⟩
   | n + 1, bits =>
     let earlier := bitVectorCode n (fun i => bits i.castSucc)
@@ -421,7 +425,7 @@ theorem orderedPairs_complete {N : Nat} (p : OrderedPair N) : p ∈ orderedPairs
       cases p; rfl
 
 -- Encode a list of ternary digits into `Fin (3 ^ digits.length)`.
-private def ternaryListCode : (digits : List (Fin 3)) → Fin (3 ^ digits.length)
+def ternaryListCode : (digits : List (Fin 3)) → Fin (3 ^ digits.length)
   | [] => ⟨0, by decide⟩
   | d :: rest =>
     let tailCode := ternaryListCode rest
@@ -447,10 +451,10 @@ private theorem ternaryListCode_injective :
     rw [Fin.ext hDigit, ternaryListCode_injective hLen' hTail]
 
 -- Canonical forward and reverse off-diagonal edges of a strictly increasing pair.
-private def OrderedPair.forward {N : Nat} (p : OrderedPair N) : OffDiagonal N :=
+def OrderedPair.forward {N : Nat} (p : OrderedPair N) : OffDiagonal N :=
   ⟨p.source, p.target, fun h => Nat.ne_of_gt p.ordered (congrArg Fin.val h)⟩
 
-private def OrderedPair.backward {N : Nat} (p : OrderedPair N) : OffDiagonal N :=
+def OrderedPair.backward {N : Nat} (p : OrderedPair N) : OffDiagonal N :=
   ⟨p.target, p.source, fun h => Nat.ne_of_lt p.ordered (congrArg Fin.val h)⟩
 
 -- Ternary state of an unordered pair under an asymmetric adjacency: 0 absent, 1 forward, 2 reverse.

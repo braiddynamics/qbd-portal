@@ -1,5 +1,9 @@
-import QBDMathlib.Ch05.L5_4_3_GlobalStability
-import QBDMathlib.Ch05.L5_2_6_EntropicCatalyticDecay
+module
+
+public import QBDMathlib.Ch05.L5_4_3_GlobalStability
+public import QBDMathlib.Ch05.L5_2_6_EntropicCatalyticDecay
+
+@[expose] public section
 
 open QBDMathlib.Ch04 QBDMathlib.Ch05 Set
 

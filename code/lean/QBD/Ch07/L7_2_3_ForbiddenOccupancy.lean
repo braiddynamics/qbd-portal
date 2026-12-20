@@ -1,5 +1,9 @@
-import QBD.Ch07.L7_2_2_BinaryStatePrinciple
-import QBD.Ch03.L3_5_4_HardConstraintValidity
+module
+
+public import QBD.Ch07.L7_2_2_BinaryStatePrinciple
+public import QBD.Ch03.L3_5_4_HardConstraintValidity
+
+@[expose] public section
 
 open QBD.Ch03
 

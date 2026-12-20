@@ -1,4 +1,8 @@
-import QBD.Ch03.L3_1_9_PathUniquenessAndSparsity
+module
+
+public import QBD.Ch03.L3_1_9_PathUniquenessAndSparsity
+
+@[expose] public section
 
 namespace QBD.Ch03.VacuumTopology
 

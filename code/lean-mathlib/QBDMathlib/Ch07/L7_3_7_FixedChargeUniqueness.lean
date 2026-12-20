@@ -1,4 +1,8 @@
-import QBDMathlib.Ch07.L7_3_6_PermutationFixedWrithe
+module
+
+public import QBDMathlib.Ch07.L7_3_6_PermutationFixedWrithe
+
+@[expose] public section
 
 open QBD.Ch07
 

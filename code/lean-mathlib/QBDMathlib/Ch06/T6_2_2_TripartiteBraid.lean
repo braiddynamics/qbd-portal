@@ -1,9 +1,13 @@
-import QBD.Ch06.L6_2_3_ExclusionOfUnbraidedClusters
-import QBD.Ch06.L6_2_4_ExclusionOfSingleRibbon
-import QBDMathlib.Ch06.L6_2_5_ExclusionOfTwoRibbon
-import QBD.Ch06.ThreeStrand
-import QBD.Ch06.L6_3_4_LinearScalingOfCrossings
-import QBDMathlib.Ch06.L6_2_6_ExclusionOfHigherOrder
+module
+
+public import QBD.Ch06.L6_2_3_ExclusionOfUnbraidedClusters
+public import QBD.Ch06.L6_2_4_ExclusionOfSingleRibbon
+public import QBDMathlib.Ch06.L6_2_5_ExclusionOfTwoRibbon
+public import QBD.Ch06.ThreeStrand
+public import QBD.Ch06.L6_3_4_LinearScalingOfCrossings
+public import QBDMathlib.Ch06.L6_2_6_ExclusionOfHigherOrder
+
+@[expose] public section
 
 open QBD.Ch06
 

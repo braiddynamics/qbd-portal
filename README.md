@@ -60,10 +60,6 @@ qbd-portal/
 │   ├── tests/                # pyTest unit tests and code verification
 ├── docs/                     # Markdown source files for the Monograph
 ├── papers/                   # Published portal routes, figures, code, and downloadable assets
-├── papers-drafts/            # Working drafts, journal validation suite, and Pandoc/XeLaTeX PDF pipeline
-│   ├── cases/                # Standalone papers, comments, and research preprints
-│   ├── pdf-pipeline/         # XeLaTeX PDF compilation engine & journal style presets
-│   └── validation/           # Papers Validation Suite (journal compliance & web compatibility linters)
 ├── validation/               # Monograph Validation Suite (editorial blueprints, schemas, linters)
 │   ├── blueprints/           # Monograph formatting and style rules
 │   ├── schemas/              # Chapter structures and nomenclature
@@ -89,12 +85,12 @@ The repository maintains two independent validation suites, reflecting the struc
   python validation/linters/run_validation_suite.py
   ```
 
-### 2. Papers Validation Suite (`papers-drafts/validation/`)
-* **Scope:** Scans standalone research manuscripts and preprints in `papers-drafts/cases/`.
-* **Focus:** Journal-specific profile standards (`complex-systems`, `prl`, `cqg`, `informal`), word count constraints, PDF page budget and layout boundaries, cross-reference targets, display math fence isolation (preventing KaTeX parse failures), and MDX v3 web compatibility (preventing JSX autolink crashes).
+### 2. Papers Compilation & Validation (`C:\code\pdf-build`)
+* **Scope:** Compiles and validates standalone research manuscripts and preprints in `C:\braid-dynamics\papers-drafts\`.
+* **Focus:** Journal-specific profile standards (`complex-systems`, `prl`, `prx`, `cqg`, `formal`, `informal`), word count constraints, PDF page budget and layout boundaries, cross-reference targets, and display math fence isolation.
 * **Runner:**
   ```powershell
-  python papers-drafts/validation/run_validation_suite.py -i papers-drafts/cases/vacuum-phase/vacuum-phase.md -s complex-systems
+  python C:\code\pdf-build\validate.py -i C:\braid-dynamics\papers-drafts\qbd\01-vacuum-phase\vacuum-phase.md --style complex-systems-paper
   ```
 
 ## Library Validation & Simulations Coverage

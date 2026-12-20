@@ -1,7 +1,11 @@
-import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
-import QBDMathlib.Ch05.L5_1_2_SpatialClusterDecomposition
-import QBDMathlib.Ch05.L5_1_3_CorrelationDecay
-import QBDMathlib.Ch05.L5_1_4_GaussianMutualInformation
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+public import QBDMathlib.Ch05.L5_1_2_SpatialClusterDecomposition
+public import QBDMathlib.Ch05.L5_1_3_CorrelationDecay
+public import QBDMathlib.Ch05.L5_1_4_GaussianMutualInformation
+
+@[expose] public section
 
 open QBDMathlib.Ch04 Filter
 open scoped Topology BigOperators

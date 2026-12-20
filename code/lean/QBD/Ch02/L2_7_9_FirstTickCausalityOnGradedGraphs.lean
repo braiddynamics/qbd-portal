@@ -1,4 +1,8 @@
-import QBD.Ch02.L2_7_8_BatchCausalPreservation
+module
+
+public import QBD.Ch02.L2_7_8_BatchCausalPreservation
+
+@[expose] public section
 
 namespace QBD.Ch02
 

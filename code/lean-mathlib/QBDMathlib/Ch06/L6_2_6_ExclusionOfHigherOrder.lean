@@ -1,6 +1,10 @@
-import QBDMathlib.Ch06.Defs
-import QBD.Ch06.BraidAlgebra
-import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+module
+
+public import QBDMathlib.Ch06.Defs
+public import QBD.Ch06.BraidAlgebra
+public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+
+@[expose] public section
 
 namespace QBDMathlib.Ch06
 

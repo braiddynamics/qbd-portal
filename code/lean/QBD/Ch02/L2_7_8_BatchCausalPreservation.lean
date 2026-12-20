@@ -1,5 +1,9 @@
-import QBD.Ch02.L2_7_7_LoopErasureOfReverseWitnesses
-import QBD.Ch02.L2_4_6_SequentialConstructorDiamond
+module
+
+public import QBD.Ch02.L2_7_7_LoopErasureOfReverseWitnesses
+public import QBD.Ch02.L2_4_6_SequentialConstructorDiamond
+
+@[expose] public section
 
 namespace QBD.Ch02
 

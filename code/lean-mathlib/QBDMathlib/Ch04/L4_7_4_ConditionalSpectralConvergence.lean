@@ -1,6 +1,10 @@
-import QBDMathlib.Ch04.L4_7_2_PerronCharacterizationQSD
-import Mathlib.Analysis.Matrix.GelfandRadius
-import Mathlib.Analysis.SpecificLimits.Basic
+module
+
+public import QBDMathlib.Ch04.L4_7_2_PerronCharacterizationQSD
+public import Mathlib.Analysis.Matrix.GelfandRadius
+public import Mathlib.Analysis.SpecificLimits.Basic
+
+@[expose] public section
 
 open QBD QBD.Ch01 QBD.Ch02 QBD.Ch03 QBD.Ch04
 
@@ -27,6 +31,7 @@ theorem perron_projection_power (P R : Matrix X X ℝ) (proj : P * P = P)
       rw [pow_succ, Matrix.mul_assoc, right, mul_zero]
     rw [pow_succ, ih, add_mul, mul_add, mul_add, proj, left, vanish, zero_add, add_zero, ← pow_succ]
 
+omit [DecidableEq X] in
 /-- Conditioning divides out the leading mass; the TV error is controlled by the remainder. -/
 theorem conditioned_remainder_bound (ν : FiniteLaw X) {b : ℝ} (b₀ : 0 < b)
     (e : X → ℝ) (small : (∑ x, |e x|) ≤ b / 2) :
@@ -43,8 +48,7 @@ theorem conditioned_remainder_bound (ν : FiniteLaw X) {b : ℝ} (b₀ : 0 < b)
         (e x - ν.weight x * d) / (b + d) := by
     unfold conditioned
     rw [normal]
-    field_simp
-    <;> ring
+    field_simp; ring
   have triangle : (∑ x, |e x - ν.weight x * d|) ≤ 2 * (∑ x, |e x|) := by
     calc
       _ ≤ ∑ x, (|e x| + ν.weight x * |d|) := by
@@ -67,6 +71,7 @@ theorem conditioned_remainder_bound (ν : FiniteLaw X) {b : ℝ} (b₀ : 0 < b)
     _ ≤ E / (b / 2) := div_le_div_of_nonneg_left E₀ (by positivity) dlow
     _ = _ := by ring
 
+omit [DecidableEq X] in
 theorem conditional_spectral_convergence (ν : FiniteLaw X) {b η : ℝ}
     (b₀ : 0 < b) (η₀ : 0 < η) (η₁ : η < 1) (e : ℕ → X → ℝ)
     (rate : ∃ A : ℝ, 0 ≤ A ∧ ∀ t, (∑ x, |e t x|) ≤ A * η ^ t) :
@@ -84,6 +89,7 @@ theorem conditional_spectral_convergence (ν : FiniteLaw X) {b η : ℝ}
       div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_left (bound t) (by norm_num)) b₀.le
     _ = _ := by ring
 
+omit [DecidableEq X] in
 theorem conditional_spectral_convergence_all_times (ν : FiniteLaw X) {b η : ℝ}
     (b₀ : 0 < b) (η₀ : 0 < η) (η₁ : η < 1) (e : ℕ → X → ℝ)
     (rate : ∃ A : ℝ, 0 ≤ A ∧ ∀ t, (∑ x, |e t x|) ≤ A * η ^ t) :

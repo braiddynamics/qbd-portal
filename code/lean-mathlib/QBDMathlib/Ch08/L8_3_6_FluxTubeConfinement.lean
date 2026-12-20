@@ -1,6 +1,10 @@
-import QBD.Core.Walk
-import QBDMathlib.Ch08.Defs
-import Mathlib.Analysis.Complex.Circle
+module
+
+public import QBD.Core.Walk
+public import QBDMathlib.Ch08.Defs
+public import Mathlib.Analysis.Complex.Circle
+
+@[expose] public section
 
 namespace QBDMathlib.Ch08
 
@@ -13,7 +17,6 @@ theorem flux_tube_confinement (segments : Nat) {segmentLength excess : ℝ}
   refine ⟨?_, div_pos excessPos lengthPos⟩
   unfold fluxPotential
   field_simp [lengthPos.ne']
-  <;> ring
 
 theorem flux_transport_phase (segments : Nat) (g : ℝ) :
     (Circle.exp (g * Real.pi / 4)) ^ segments =

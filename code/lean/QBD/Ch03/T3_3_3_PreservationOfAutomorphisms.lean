@@ -1,8 +1,12 @@
-import QBD.Ch03.L3_3_4_EquivarianceOfSiteDefinition
-import QBD.Ch03.L3_3_5_ConflictResolution
-import QBD.Ch03.L3_3_6_CovariantConflictResolution
-import QBD.Ch03.L3_3_7_ScalabilityOfScheduler
-import QBD.Ch03.L3_3_8_ConditionalConflictDiameterTail
+module
+
+public import QBD.Ch03.L3_3_4_EquivarianceOfSiteDefinition
+public import QBD.Ch03.L3_3_5_ConflictResolution
+public import QBD.Ch03.L3_3_6_CovariantConflictResolution
+public import QBD.Ch03.L3_3_7_ScalabilityOfScheduler
+public import QBD.Ch03.L3_3_8_ConditionalConflictDiameterTail
+
+@[expose] public section
 
 namespace QBD.Ch03
 

@@ -1,5 +1,9 @@
-import QBDMathlib.Ch04.Defs
-import Mathlib.Analysis.SpecialFunctions.BinaryEntropy
+module
+
+public import QBDMathlib.Ch04.Defs
+public import Mathlib.Analysis.SpecialFunctions.BinaryEntropy
+
+@[expose] public section
 
 open QBD QBD.Ch01 QBD.Ch02 QBD.Ch03 QBD.Ch04
 
@@ -15,7 +19,6 @@ theorem bit_nat_modulus {X : Type*} [Fintype X] (p : X → ℝ) :
   intro x _
   rw [Real.logb]
   field_simp [Real.log_ne_zero_of_pos_of_ne_one (by norm_num : 0 < (2 : ℝ)) (by norm_num)]
-  <;> ring
 
 theorem permutation_invariance_uniquely_determines_prior (p : FiniteLaw Bool)
     (symmetric : p.weight false = p.weight true) :
@@ -35,8 +38,7 @@ theorem zero_energy_temperature_cancels {T : ℝ} (positive : 0 < T) (entropy : 
     thermoAcceptance T 0 entropy = min 1 (Real.exp entropy) := by
   unfold thermoAcceptance freeEnergy
   congr 2
-  field_simp
-  <;> ring
+  field_simp; ring
 
 theorem degenerate_gibbs_weights (energy beta beta' : ℝ) :
     Real.exp (-beta * energy) + Real.exp (-beta * energy) =

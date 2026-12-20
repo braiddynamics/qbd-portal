@@ -1,41 +1,43 @@
-import QBD.Ch03.Defs
-import QBD.Ch03.BinaryPauli
-import QBD.Ch03.L3_1_10_DepthParityBipartition
-import QBD.Ch03.L3_1_11_ExclusionOfOddCycles
-import QBD.Ch03.L3_1_4_ExistenceAndFiniteness
-import QBD.Ch03.L3_1_5_ExclusionOfReflexivityAndReciprocity
-import QBD.Ch03.L3_1_6_ExclusionOfCyclicPaths
-import QBD.Ch03.L3_1_7_GlobalAcyclicity
-import QBD.Ch03.L3_1_8_GlobalConnectivity
-import QBD.Ch03.L3_1_9_PathUniquenessAndSparsity
-import QBD.Ch03.L3_2_11_QuantitativeSupremacy
-import QBD.Ch03.L3_2_13_SimplicialClosureConstraint
-import QBD.Ch03.L3_2_14_ExtensiveLeafBoundary
-import QBD.Ch03.L3_2_15_FullTriangleIncidenceCheck
-import QBD.Ch03.L3_2_3_ExclusionOfCyclicTopologies
-import QBD.Ch03.L3_2_4_ExclusionOfShortRangeLoops
-import QBD.Ch03.L3_2_5_ExclusionOfDisconnectedStates
-import QBD.Ch03.L3_2_6_ExclusionOfRedundantDAGs
-import QBD.Ch03.L3_2_7_SiteMaximality
-import QBD.Ch03.L3_2_8_DegreeRegularity
-import QBD.Ch03.L3_2_9_OrbitTransitivity
-import QBD.Ch03.L3_3_4_EquivarianceOfSiteDefinition
-import QBD.Ch03.L3_3_5_ConflictResolution
-import QBD.Ch03.L3_3_6_CovariantConflictResolution
-import QBD.Ch03.L3_3_7_ScalabilityOfScheduler
-import QBD.Ch03.L3_3_8_ConditionalConflictDiameterTail
-import QBD.Ch03.L3_4_2_TopologicalTunneling
-import QBD.Ch03.L3_4_3_NucleationOfCompliantSites
-import QBD.Ch03.L3_4_4_FirstGeometricQuantum
-import QBD.Ch03.L3_4_5_IgnitionProbability
-import QBD.Ch03.L3_4_6_OneTickSeedSectorSurvival
-import QBD.Ch03.L3_5_3_ConfigurationSpaceValidity
-import QBD.Ch03.L3_5_4_HardConstraintValidity
-import QBD.Ch03.L3_5_5_SyndromeClassificationForTriplets
-import QBD.Ch03.L3_5_6_StabilizerCommutativity
-import QBD.Ch03.L3_5_7_CodespaceNonTriviality
-import QBD.Ch03.T3_1_3_VacuumStructure
-import QBD.Ch03.T3_2_2_OptimalVacuum
-import QBD.Ch03.T3_3_3_PreservationOfAutomorphisms
-import QBD.Ch03.T3_4_1_SeededGeometrogenesis
-import QBD.Ch03.T3_5_2_StabilizerIsomorphism
+module
+
+public import QBD.Ch03.Defs
+public import QBD.Ch03.BinaryPauli
+public import QBD.Ch03.L3_1_10_DepthParityBipartition
+public import QBD.Ch03.L3_1_11_ExclusionOfOddCycles
+public import QBD.Ch03.L3_1_4_ExistenceAndFiniteness
+public import QBD.Ch03.L3_1_5_ExclusionOfReflexivityAndReciprocity
+public import QBD.Ch03.L3_1_6_ExclusionOfCyclicPaths
+public import QBD.Ch03.L3_1_7_GlobalAcyclicity
+public import QBD.Ch03.L3_1_8_GlobalConnectivity
+public import QBD.Ch03.L3_1_9_PathUniquenessAndSparsity
+public import QBD.Ch03.L3_2_11_QuantitativeSupremacy
+public import QBD.Ch03.L3_2_13_SimplicialClosureConstraint
+public import QBD.Ch03.L3_2_14_ExtensiveLeafBoundary
+public import QBD.Ch03.L3_2_15_FullTriangleIncidenceCheck
+public import QBD.Ch03.L3_2_3_ExclusionOfCyclicTopologies
+public import QBD.Ch03.L3_2_4_ExclusionOfShortRangeLoops
+public import QBD.Ch03.L3_2_5_ExclusionOfDisconnectedStates
+public import QBD.Ch03.L3_2_6_ExclusionOfRedundantDAGs
+public import QBD.Ch03.L3_2_7_SiteMaximality
+public import QBD.Ch03.L3_2_8_DegreeRegularity
+public import QBD.Ch03.L3_2_9_OrbitTransitivity
+public import QBD.Ch03.L3_3_4_EquivarianceOfSiteDefinition
+public import QBD.Ch03.L3_3_5_ConflictResolution
+public import QBD.Ch03.L3_3_6_CovariantConflictResolution
+public import QBD.Ch03.L3_3_7_ScalabilityOfScheduler
+public import QBD.Ch03.L3_3_8_ConditionalConflictDiameterTail
+public import QBD.Ch03.L3_4_2_TopologicalTunneling
+public import QBD.Ch03.L3_4_3_NucleationOfCompliantSites
+public import QBD.Ch03.L3_4_4_FirstGeometricQuantum
+public import QBD.Ch03.L3_4_5_IgnitionProbability
+public import QBD.Ch03.L3_4_6_OneTickSeedSectorSurvival
+public import QBD.Ch03.L3_5_3_ConfigurationSpaceValidity
+public import QBD.Ch03.L3_5_4_HardConstraintValidity
+public import QBD.Ch03.L3_5_5_SyndromeClassificationForTriplets
+public import QBD.Ch03.L3_5_6_StabilizerCommutativity
+public import QBD.Ch03.L3_5_7_CodespaceNonTriviality
+public import QBD.Ch03.T3_1_3_VacuumStructure
+public import QBD.Ch03.T3_2_2_OptimalVacuum
+public import QBD.Ch03.T3_3_3_PreservationOfAutomorphisms
+public import QBD.Ch03.T3_4_1_SeededGeometrogenesis
+public import QBD.Ch03.T3_5_2_StabilizerIsomorphism

@@ -1,5 +1,9 @@
-import QBDMathlib.Ch05.Defs
-import Mathlib.Topology.MetricSpace.Pseudo.Defs
+module
+
+public import QBDMathlib.Ch05.Defs
+public import Mathlib.Topology.MetricSpace.Pseudo.Defs
+
+@[expose] public section
 
 open QBDMathlib.Ch04
 open scoped BigOperators

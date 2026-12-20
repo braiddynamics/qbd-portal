@@ -1,5 +1,9 @@
-import QBD.Ch02.L2_2_3_ThermodynamicNullity
-import Mathlib.Analysis.SpecialFunctions.Log.Base
+module
+
+public import QBD.Ch02.L2_2_3_ThermodynamicNullity
+public import Mathlib.Analysis.SpecialFunctions.Log.Base
+
+@[expose] public section
 
 namespace QBDMathlib.Ch02
 

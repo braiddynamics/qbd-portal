@@ -1,5 +1,9 @@
-import QBD.Ch05.Defs
-import QBD.Ch04.L4_6_6_ExactUnpumpedQuiescence
+module
+
+public import QBD.Ch05.Defs
+public import QBD.Ch04.L4_6_6_ExactUnpumpedQuiescence
+
+@[expose] public section
 
 open QBD QBD.Ch01 QBD.Ch04
 

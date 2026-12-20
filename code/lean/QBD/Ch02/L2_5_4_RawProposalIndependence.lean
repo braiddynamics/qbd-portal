@@ -1,4 +1,8 @@
-import QBD.Ch02.L2_5_3_IndependenceCaseB
+module
+
+public import QBD.Ch02.L2_5_3_IndependenceCaseB
+
+@[expose] public section
 
 namespace QBD.Ch02
 

@@ -1,5 +1,9 @@
-import QBDMathlib.Ch08.L8_2_4_OffDiagonalPropagation
-import QBDMathlib.Ch08.L8_2_6_BasisCompleteness
+module
+
+public import QBDMathlib.Ch08.L8_2_4_OffDiagonalPropagation
+public import QBDMathlib.Ch08.L8_2_6_BasisCompleteness
+
+@[expose] public section
 
 open scoped Matrix
 
@@ -51,7 +55,7 @@ theorem realSkew_le_su (n : Nat) : realSkew n ≤ su n := by
     change A j i = -A i j at symm
     change star (A j i) = -A i j
     rw [← symm]
-    apply Complex.ext <;> simp [Complex.star_def, h.2]
+    apply Complex.ext <;> simp [h.2]
   · simp [Matrix.trace, Matrix.diag, realSkew_diag_zero h]
 
 theorem realSkew_expansion (anchor : Fin n) {A : CMat n} (h : A ∈ realSkew n) :
@@ -110,7 +114,7 @@ def phaseConjugation (a : CMat n) : CMat n :=
 def phaseConjugationHom (n : Nat) : CMat n →ₗ⁅ℝ⁆ CMat n where
   toFun := phaseConjugation
   map_add' := by intros; simp [phaseConjugation, Matrix.mul_add, Matrix.add_mul]
-  map_smul' := by intros; simp [phaseConjugation, Matrix.mul_smul, Matrix.smul_mul]
+  map_smul' := by intros; simp [phaseConjugation]
   map_lie' := by
     intro a b
     change phaseConjugation (bracket a b) = bracket (phaseConjugation a) (phaseConjugation b)
@@ -150,11 +154,11 @@ private theorem conjugated_exchange (k : Fin (n - 1)) :
     by_cases h₁ : a = i ∧ b = j
     · obtain ⟨rfl,rfl⟩ := h₁
       simp [phase_conjugation_entry, railPhase, even, odd, adjacentExchange, a, b,
-        S, X, F, E_apply, unequal, unequal.symm, Complex.star_def, Complex.I_mul_I]
+        S, X, F, E_apply, unequal, unequal.symm, Complex.I_mul_I]
     by_cases h₂ : b = i ∧ a = j
     · obtain ⟨rfl,rfl⟩ := h₂
       simp [phase_conjugation_entry, railPhase, even, odd, adjacentExchange, a, b,
-        S, X, F, E_apply, unequal, unequal.symm, Complex.star_def, Complex.I_mul_I]
+        S, X, F, E_apply, unequal, unequal.symm, Complex.I_mul_I]
     · simp [phase_conjugation_entry, adjacentExchange, a, b, S, X, F, E_apply, h₁, h₂]
   · left
     have odd : b.val % 2 = 0 := by omega
@@ -162,11 +166,11 @@ private theorem conjugated_exchange (k : Fin (n - 1)) :
     by_cases h₁ : a = i ∧ b = j
     · obtain ⟨rfl,rfl⟩ := h₁
       simp [phase_conjugation_entry, railPhase, even, odd, adjacentExchange, a, b,
-        S, X, F, E_apply, unequal, unequal.symm, Complex.star_def, Complex.I_mul_I]
+        S, X, F, E_apply, unequal, unequal.symm, Complex.I_mul_I]
     by_cases h₂ : b = i ∧ a = j
     · obtain ⟨rfl,rfl⟩ := h₂
       simp [phase_conjugation_entry, railPhase, even, odd, adjacentExchange, a, b,
-        S, X, F, E_apply, unequal, unequal.symm, Complex.star_def, Complex.I_mul_I]
+        S, X, F, E_apply, unequal, unequal.symm, Complex.I_mul_I]
     · simp [phase_conjugation_entry, adjacentExchange, a, b, S, X, F, E_apply, h₁, h₂]
 
 theorem swap_only_closure (anchor : Fin n) :

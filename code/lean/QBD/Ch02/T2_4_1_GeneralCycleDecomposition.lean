@@ -1,8 +1,12 @@
-import QBD.Ch02.L2_4_2_ConstructorConfluence
-import QBD.Ch02.L2_4_3_ChordlessnessOfMaximalCycles
-import QBD.Ch02.L2_4_4_ReductionViaDeletion
-import QBD.Ch02.L2_4_5_DecreaseInParallelUpdates
-import QBD.Ch02.L2_4_6_SequentialConstructorDiamond
+module
+
+public import QBD.Ch02.L2_4_2_ConstructorConfluence
+public import QBD.Ch02.L2_4_3_ChordlessnessOfMaximalCycles
+public import QBD.Ch02.L2_4_4_ReductionViaDeletion
+public import QBD.Ch02.L2_4_5_DecreaseInParallelUpdates
+public import QBD.Ch02.L2_4_6_SequentialConstructorDiamond
+
+@[expose] public section
 
 namespace QBD.Ch02
 

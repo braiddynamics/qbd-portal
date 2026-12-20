@@ -44,7 +44,7 @@ Section 25.1.2 formalizes the properties of the QBD lemma regarding local haar g
 
 **I. Idempotence from Left-Invariance**
 
-Let $g, h \in G$. In accordance with **Color Gauge Invariance** <Ref id="14.1.1" label="§14.1.1" /> and the left-invariance of the normalized Haar measure $d\mu(h g) = d\mu(g)$ from **Lorentzian Kinematics** <Ref id="14.1.2" label="§14.1.2" />, the product of two local group average operators evaluates to:
+Let $g, h \in G$. The projector onto gauge-invariant states (**Gauge Hilbert Space Isolation** <Ref id="25.1.1" label="§25.1.1" />) uses the normalized Haar measure. Left invariance $d\mu(h g) = d\mu(g)$ (**Vacuum Invariance (Haar Measure)** <Ref id="14.3.4" label="§14.3.4" />) gives the product of two local group averages:
 
 $$
 \hat{P}_v^2 = \int_G \int_G d\mu(g) d\mu(h)\, \hat{U}_v(g) \hat{U}_v(h) = \int_G d\mu(h) \left( \int_G d\mu(gh)\, \hat{U}_v(gh) \right)
@@ -202,7 +202,7 @@ Section 25.1.4 formalizes the properties of the QBD lemma regarding microscopic 
 
 **I. Operator Constituents and Canonical Commutation Algebra**
 
-On the kinematic Hilbert space $\mathcal{H}_{\text{braid}} = \bigotimes_{e \in E} L^2(\mathrm{SU}(3))$, the electric field operators $\hat{E}_e^a$ generate left group rotations in accordance with **Color Gauge Invariance** <Ref id="14.1.1" label="§14.1.1" /> and **Lorentzian Kinematics** <Ref id="14.1.2" label="§14.1.2" />. The canonical commutation relations between the electric field components and link holonomies evaluate as:
+On the kinematic Hilbert space $\mathcal{H}_{\text{braid}} = \bigotimes_{e \in E} L^2(\mathrm{SU}(3))$, the electric field operators $\hat{E}_e^a$ generate left group rotations in the color group (**Color Symmetry Emergence** <Ref id="8.3.2" label="§8.3.2" />). The local gauge projector averages these transformations (**Local Haar Gauge Projector Idempotence** <Ref id="25.1.2" label="§25.1.2" />). The canonical commutation relations between the electric field components and link holonomies evaluate as:
 
 $$
 [\hat{E}_e^a, (U_e)_{ij}] = -(T^a)_{ik} (U_e)_{kj}, \quad [\hat{E}_e^a, \hat{E}_e^b] = i f^{abc} \hat{E}_e^c
@@ -278,7 +278,7 @@ Section 25.1.5 formalizes the properties of the QBD lemma regarding perron-frobe
 
 **I. Integral Kernel Representation of the Transfer Operator**
 
-In accordance with **Microscopic Gauge Hamiltonian** <Ref id="25.1.4" label="§25.1.4" /> and **Lorentzian Kinematics** <Ref id="14.1.2" label="§14.1.2" />, let states in the group configuration basis be functions $\psi(\{U_e\}) \in L^2(G^{|E|})$ invariant under vertex gauge transformations. The transfer operator $\hat{T} = \exp(-\tau_0 \hat{H} / \hbar)$ admits an integral kernel representation:
+For the gauge Hamiltonian (**Microscopic Gauge Hamiltonian** <Ref id="25.1.4" label="§25.1.4" />), let states in the group configuration basis be functions $\psi(\{U_e\}) \in L^2(G^{|E|})$ invariant under vertex gauge transformations (**Local Haar Gauge Projector Idempotence** <Ref id="25.1.2" label="§25.1.2" />). The transfer operator $\hat{T} = \exp(-\tau_0 \hat{H} / \hbar)$ admits an integral kernel representation:
 
 $$
 (\hat{T} \psi)(\{U_e\}) = \int \prod_{e \in E} d\mu(U_e')\, K(\{U_e\}, \{U_e'\})\, \psi(\{U_e'\})
@@ -414,7 +414,7 @@ Section 25.2.2 formalizes the properties of the QBD lemma regarding trefoil cros
 
 **I. Knot Projections and Crossing Minimization**
 
-Let $D_K$ be a regular projection of the closed knotted ribbon loop $K$ onto a 2-sphere with crossing set $\mathcal{C}(D_K)$ in accordance with **Color Gauge Invariance** <Ref id="14.1.1" label="§14.1.1" /> and **Gauge Hilbert Space Isolation** <Ref id="25.1.1" label="§25.1.1" />. The minimal crossing number $C(K)$ is defined by minimizing over all regular projections under ambient isotopy: $C(K) = \min_{D} |\mathcal{C}(D)|$.
+Let $D_K$ be a regular projection of the closed knotted ribbon loop $K$ onto a 2-sphere with crossing set $\mathcal{C}(D_K)$. The mass-gap argument (**Topological Yang-Mills Mass Gap** <Ref id="25.2.1" label="§25.2.1" />) assigns an interaction to ribbon crossings (**Topological Crossing Interaction** <Ref id="25.2.4" label="§25.2.4" />). The minimal crossing number $C(K)$ is defined by minimizing over all regular projections under ambient isotopy: $C(K) = \min_{D} |\mathcal{C}(D)|$.
 
 **II. Exhaustion of Low Crossing Numbers**
 

@@ -1,8 +1,12 @@
-import QBD.Ch07.Defs
-import QBDMathlib.Ch06.Defs
-import Mathlib.Analysis.Complex.Circle
-import Mathlib.LinearAlgebra.Finsupp.LSum
-import Mathlib.Data.Matrix.Basic
+module
+
+public import QBD.Ch07.Defs
+public import QBDMathlib.Ch06.Defs
+public import Mathlib.Analysis.Complex.Circle
+public import Mathlib.LinearAlgebra.Finsupp.LSum
+public import Mathlib.Data.Matrix.Basic
+
+@[expose] public section
 
 open QBD.Ch07
 

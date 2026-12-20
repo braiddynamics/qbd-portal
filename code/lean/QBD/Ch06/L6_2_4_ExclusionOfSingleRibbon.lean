@@ -1,4 +1,8 @@
-import QBD.Ch06.L6_2_3_ExclusionOfUnbraidedClusters
+module
+
+public import QBD.Ch06.L6_2_3_ExclusionOfUnbraidedClusters
+
+@[expose] public section
 
 namespace QBD.Ch06
 

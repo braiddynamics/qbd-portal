@@ -1,8 +1,12 @@
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
-import QBDMathlib.Ch08.L8_5_2_ComputationalFrictionRatio
-import QBDMathlib.Ch08.L8_5_3_CouplingProbabilityCorrespondence
-import QBDMathlib.Ch08.L8_5_4_TopologicalComplexityIdentification
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
+public import QBDMathlib.Ch08.L8_5_2_ComputationalFrictionRatio
+public import QBDMathlib.Ch08.L8_5_3_CouplingProbabilityCorrespondence
+public import QBDMathlib.Ch08.L8_5_4_TopologicalComplexityIdentification
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
+
+@[expose] public section
 
 namespace QBDMathlib.Ch08
 

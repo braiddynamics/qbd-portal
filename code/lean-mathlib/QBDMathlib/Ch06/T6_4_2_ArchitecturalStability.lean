@@ -1,7 +1,11 @@
-import QBD.Ch06.L6_1_5_TopologicalBarrier
-import QBD.Ch06.L6_4_3_LocalHorizon
-import QBDMathlib.Ch06.L6_4_4_GlobalUnwindingBarrier
-import Mathlib.MeasureTheory.Measure.Real
+module
+
+public import QBD.Ch06.L6_1_5_TopologicalBarrier
+public import QBD.Ch06.L6_4_3_LocalHorizon
+public import QBDMathlib.Ch06.L6_4_4_GlobalUnwindingBarrier
+public import Mathlib.MeasureTheory.Measure.Real
+
+@[expose] public section
 
 open QBD.Ch06 MeasureTheory
 

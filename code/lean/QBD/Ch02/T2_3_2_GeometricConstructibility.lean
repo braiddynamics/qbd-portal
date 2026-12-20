@@ -1,7 +1,11 @@
-import QBD.Ch02.L2_3_3_GeometricQuantum
-import QBD.Ch02.L2_3_4_PrincipleOfUniqueCausality
-import QBD.Ch02.L2_3_5_LexicographicPotential
-import QBD.Ch02.L2_3_6_WellFoundedness
+module
+
+public import QBD.Ch02.L2_3_3_GeometricQuantum
+public import QBD.Ch02.L2_3_4_PrincipleOfUniqueCausality
+public import QBD.Ch02.L2_3_5_LexicographicPotential
+public import QBD.Ch02.L2_3_6_WellFoundedness
+
+@[expose] public section
 
 namespace QBD.Ch02
 

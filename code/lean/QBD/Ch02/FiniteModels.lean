@@ -1,4 +1,8 @@
-import QBD.Ch02.Defs
+module
+
+public import QBD.Ch02.Defs
+
+@[expose] public section
 
 namespace QBD.Ch02
 
@@ -55,7 +59,7 @@ abbrev FinMediated (G : FinTimestampedGraph n) := Mediated G.toRel
 abbrev SatisfiesAxiom3 (G : FinTimestampedGraph n) := AcyclicEffectiveCausality G.toRel
 
 -- Enumerate distinct vertex lists up to a finite length bound.
-private def vertexLists (n : Nat) : Nat → List (List (Fin n))
+def vertexLists (n : Nat) : Nat → List (List (Fin n))
   | 0 => [[]]
   | bound + 1 => [] :: (List.finRange n).flatMap (fun v =>
       ((vertexLists n bound).filter (fun rest => decide (v ∉ rest))).map (v :: ·))

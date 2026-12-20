@@ -1,6 +1,10 @@
-import QBDMathlib.Ch04.L4_6_3_EuclideanTransitionMeasure
-import QBDMathlib.Ch04.FrozenTickKernel
-import QBDMathlib.Ch04.FrozenTriangleMarginals
+module
+
+public import QBDMathlib.Ch04.L4_6_3_EuclideanTransitionMeasure
+public import QBDMathlib.Ch04.FrozenTickKernel
+public import QBDMathlib.Ch04.FrozenTriangleMarginals
+
+@[expose] public section
 
 open QBD QBD.Ch01 QBD.Ch02 QBD.Ch03 QBD.Ch04
 
@@ -24,6 +28,7 @@ theorem triangle_local_avoidance (q : ℝ) (overlap : ℕ) (h : overlap ≤ 3) :
   rw [Nat.cast_sub h]
   ring
 
+omit [Fintype C] in
 theorem independent_triangle_marginal {I : Type*} [Fintype I] [DecidableEq I]
     {O : I → Type*} [∀ i, Fintype (O i)] [DecidableEq C]
     (localLaw : ∀ i, FiniteLaw (O i)) (after : (∀ i, O i) → Finset C) (t : C)
@@ -230,11 +235,8 @@ private theorem triad_edges_no_reverse {N : ℕ} (t : CanonicalTriad N)
     | exact bc first
     | exact bc first.symm
     | exact ab second
-    | exact ab second.symm
-    | exact ac second
     | exact ac second.symm
-    | exact bc second
-    | exact bc second.symm)
+    | exact bc second)
 
 def canonicalActiveTriads {N : ℕ} (G : QBD.TimestampedGraph (Fin N)) :
     Finset (CanonicalTriad N) :=

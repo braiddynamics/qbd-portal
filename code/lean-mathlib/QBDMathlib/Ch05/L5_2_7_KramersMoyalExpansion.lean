@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Calculus.Deriv.Slope
-import Mathlib.Analysis.SpecificLimits.Basic
-import QBDMathlib.Ch05.Defs
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.Slope
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import QBDMathlib.Ch05.Defs
+
+@[expose] public section
 
 open scoped BigOperators
 
@@ -45,7 +49,6 @@ theorem kramers_moyal_taylor_limit {J : Type*} [Fintype J] (jump intensiveRate :
   filter_upwards [hN] with N hn
   dsimp [Function.comp_def]
   field_simp [hj]
-  <;> ring
 
 end QBDMathlib.Ch05
 

@@ -1,5 +1,9 @@
-import QBD.Ch01.T1_5_4_VacuumRepertoire
-import QBD.Ch01.Defs
+module
+
+public import QBD.Ch01.T1_5_4_VacuumRepertoire
+public import QBD.Ch01.Defs
+
+@[expose] public section
 
 namespace QBD.Ch01
 
@@ -258,7 +262,7 @@ structure SubstrateTrajectory (N : Nat) where
   initial_valid : initial.Valid
   choose : (t : LogicalTime) → (G : CausalGraphSubstrate N) → Option (ElementaryTaskSpace G)
 
-private def applyOptionalEdit {N : Nat} {G : CausalGraphSubstrate N}
+def applyOptionalEdit {N : Nat} {G : CausalGraphSubstrate N}
     (task : Option (ElementaryTaskSpace G)) : CausalGraphSubstrate N :=
   match task with
   | none => G
@@ -279,22 +283,22 @@ theorem SubstrateTrajectory.state_valid {N : Nat} (traj : SubstrateTrajectory N)
     | none => exact ih
     | some task => exact task.apply_valid ih
 
-private def editRecords {N : Nat} {G : CausalGraphSubstrate N} :
+def editRecords {N : Nat} {G : CausalGraphSubstrate N} :
     Option (ElementaryTaskSpace G) → List (CreationOccurrence N)
   | some ⟨.add u v, _⟩ => [⟨(u, v), G.tick + 1, newCreationHeight G.snapshot u⟩]
   | _ => []
 
-private def editInsertions {N : Nat} {G : CausalGraphSubstrate N} :
+def editInsertions {N : Nat} {G : CausalGraphSubstrate N} :
     Option (ElementaryTaskSpace G) → Nat
   | some ⟨.add _ _, _⟩ => 1
   | _ => 0
 
-private def editDeletions {N : Nat} {G : CausalGraphSubstrate N} :
+def editDeletions {N : Nat} {G : CausalGraphSubstrate N} :
     Option (ElementaryTaskSpace G) → Nat
   | some ⟨.del _ _, _⟩ => 1
   | _ => 0
 
-private theorem nodup_of_key_nodup {α β : Type} (key : α → β) {xs : List α}
+theorem nodup_of_key_nodup {α β : Type} (key : α → β) {xs : List α}
     (unique : (xs.map key).Nodup) : xs.Nodup := by
   induction xs with
   | nil => simp

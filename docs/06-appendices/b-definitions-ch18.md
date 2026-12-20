@@ -2616,8 +2616,10 @@ Type-theoretic certification of the exact integer ghost central charges $c_{bc} 
 
 ```lean
 module
+
 public import QBD.Ch18.Defs
-import Lean
+public import Lean
+
 @[expose] public section
 
 namespace QBD.Ch18

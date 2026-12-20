@@ -105,10 +105,14 @@ Type-theoretic certification of the spatial cluster total-variation bound establ
 3.  **Scope Boundary:** The inequality operates on finite discrete probability laws with positive reference support. Continuum infinite-volume Gibbs measures remain outside this finite-law Mathlib check.
 
 ```lean
-import QBDMathlib.Ch05.Defs
-import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
-import Mathlib.Analysis.Calculus.Deriv.MeanValue
-import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+module
+
+public import QBDMathlib.Ch05.Defs
+public import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
+public import Mathlib.Analysis.Calculus.Deriv.MeanValue
+public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+
+@[expose] public section
 
 open QBDMathlib.Ch04 Set
 open scoped BigOperators
@@ -339,8 +343,12 @@ Type-theoretic certification of the exponential correlation decay bound establis
 3.  **Scope Boundary:** Decay is certified under explicit sub-unit contraction and path-sum envelope premises. Graph-specific percolation thresholds remain outside this analytic envelope module.
 
 ```lean
-import QBDMathlib.Ch05.Defs
-import Mathlib.Analysis.SpecificLimits.Basic
+module
+
+public import QBDMathlib.Ch05.Defs
+public import Mathlib.Analysis.SpecificLimits.Basic
+
+@[expose] public section
 
 namespace QBDMathlib.Ch05
 
@@ -514,9 +522,13 @@ Type-theoretic certification of the multivariate Gaussian differential entropy a
 3.  **Scope Boundary:** The spectral derivation assumes a centered non-degenerate multivariate Gaussian block law. Non-Gaussian higher cumulants remain outside this Gaussian mutual-information certificate.
 
 ```lean
-import QBDMathlib.Ch05.Defs
-import QBDMathlib.Ch05.GaussianEntropy
-import Mathlib.LinearAlgebra.Matrix.SchurComplement
+module
+
+public import QBDMathlib.Ch05.Defs
+public import QBDMathlib.Ch05.GaussianEntropy
+public import Mathlib.LinearAlgebra.Matrix.SchurComplement
+
+@[expose] public section
 
 open Matrix MeasureTheory ProbabilityTheory WithLp
 open scoped BigOperators MatrixOrder Matrix.Norms.L2Operator
@@ -639,7 +651,6 @@ theorem gaussian_block_entropy_identity {I J : Type*} [Fintype I] [Fintype J]
   rw [log_gaussian_det_product L hL, log_gaussian_det_product R hR,
     log_gaussian_det_product joint hJoint,
     Fintype.card_sum, Nat.cast_add, hlog]
-  change _ = -(1 / 2) * Real.log B.det
   ring
 
 /-- Gaussian block mutual information and its singular-value bound, derived
@@ -687,7 +698,7 @@ theorem multivariate_gaussian_entropy {I : Type*} [Fintype I] [DecidableEq I]
       Measure.map_map (by fun_prop) (by fun_prop)]
     congr 1
 
-private theorem gram_posSemidef {I J : Type*} [Fintype I] (M : Matrix I J ℝ) :
+theorem gram_posSemidef {I J : Type*} [Fintype I] (M : Matrix I J ℝ) :
     (M.transpose * M).PosSemidef := by
   simpa only [Matrix.conjTranspose_eq_transpose_of_trivial] using
     Matrix.posSemidef_conjTranspose_mul_self M
@@ -836,10 +847,14 @@ Type-theoretic certification of the entropy-extensivity synthesis derived from s
 3.  **Scope Boundary:** Extensivity follows from sublinear Kullback-Leibler divergence between the joint regional law and its product marginal law. Critical points with divergent correlation length remain outside this subcritical assembly.
 
 ```lean
-import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
-import QBDMathlib.Ch05.L5_1_2_SpatialClusterDecomposition
-import QBDMathlib.Ch05.L5_1_3_CorrelationDecay
-import QBDMathlib.Ch05.L5_1_4_GaussianMutualInformation
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+public import QBDMathlib.Ch05.L5_1_2_SpatialClusterDecomposition
+public import QBDMathlib.Ch05.L5_1_3_CorrelationDecay
+public import QBDMathlib.Ch05.L5_1_4_GaussianMutualInformation
+
+@[expose] public section
 
 open QBDMathlib.Ch04 Filter
 open scoped Topology BigOperators
@@ -1139,8 +1154,12 @@ Type-theoretic certification of the vacuum source term established in **Vacuum P
 3.  **Scope Boundary:** The identity certifies the zero-density limit of the constitutive creation flux. Microscopic tunneling rates generating the effective permittivity remain outside this macroscopic flux check.
 
 ```lean
-import QBDMathlib.Ch05.Defs
-import QBDMathlib.Ch04.L4_4_5_GeometricSelfEnergy
+module
+
+public import QBDMathlib.Ch05.Defs
+public import QBDMathlib.Ch04.L4_4_5_GeometricSelfEnergy
+
+@[expose] public section
 
 open QBD.Ch04 QBDMathlib.Ch04
 
@@ -1223,7 +1242,7 @@ Computational verification of the quadratic precursor scaling relation establish
 
 1.  **Ensemble Initialization:** The algorithm generates paired directed and undirected ensembles across varying 3-cycle counts to model different density regimes and test the factor-of-two orientation convention.
 2.  **Open Path Enumeration:** The protocol counts both compliant directed open **2-paths** ($u \to v \to w$, $u \neq w$, with return chord $(w, u)$ absent) and undirected open 2-paths ($u - v - w$ with edge $(u, w)$ absent).
-3.  **Power-Law Fitting:** The metric fits both path densities as functions of cycle density $\rho$ to $y = a \cdot x^b$, verifying the directed amplitude $a \approx 9.0$ alongside the quadratic exponent $b \approx 2.0$ (contrasted with the undirected amplitude $a \approx 18.0$).
+3.  **Power-Law Fitting:** The metric fits both path densities against cycle density $\rho$ to $y = a \cdot x^b$, verifying the directed amplitude $a \approx 9.0$ alongside the quadratic exponent $b \approx 2.0$ (contrasted with the undirected amplitude $a \approx 18.0$).
 
 ```python
 import networkx as nx
@@ -1363,7 +1382,11 @@ Type-theoretic certification of the quadratic autocatalytic precursor term estab
 3.  **Scope Boundary:** The identity captures the mean-field quadratic precursor scaling. Spatial clustering corrections to the precursor count lie outside this intensive mean-field closure.
 
 ```lean
-import QBDMathlib.Ch05.Defs
+module
+
+public import QBDMathlib.Ch05.Defs
+
+@[expose] public section
 
 open QBDMathlib.Ch04
 open scoped BigOperators
@@ -1641,7 +1664,11 @@ Type-theoretic certification of the exponential frictional damping factor establ
 3.  **Scope Boundary:** Suppression is evaluated at the mean-field stress closure $6\rho$. Local stress fluctuations around the mean remain outside this scalar suppression identity.
 
 ```lean
-import QBDMathlib.Ch05.Defs
+module
+
+public import QBDMathlib.Ch05.Defs
+
+@[expose] public section
 
 open QBDMathlib.Ch04
 
@@ -1747,11 +1774,11 @@ Section 5.2.6.1 formalizes the properties of the QBD proof regarding entropic & 
 :::note[**Computational Verification of Catalytic Stress Deletion through Local Stress**]
 :::
 
-Computational verification of the damped deletion expansion established in (**Entropic & Catalytic Decay ($J_{out}$)** <Ref id="5.2.6.1" label="§5.2.6.1" />) uses the distinct baseline closure (**Thermodynamic Fluxes** <Ref id="5.2.1" label="§5.2.1" />) through the following protocols:
+Computational verification of the damped deletion expansion established in (**Entropic & Catalytic Decay ($J_{out}$)** <Ref id="5.2.6.1" label="§5.2.6.1" />) uses the distinct baseline closure (**Thermodynamic Fluxes** <Ref id="5.2.1" label="§5.2.1" />) is based on the following protocols:
 
-1. **Coefficient Construction:** The retained linear, quadratic and cubic coefficients include every damping contribution.
-2. **Small-Density Evaluation:** The exact unsaturated scalar flux is compared with its cubic expansion at successively halved densities.
-3. **Baseline Separation:** The audit records the quadratic coefficient of the separate undamped baseline for comparison.
+1.  **Coefficient Construction:** The retained linear, quadratic and cubic coefficients include every damping contribution.
+2.  **Small-Density Evaluation:** The exact unsaturated scalar flux is compared with its cubic expansion at successively halved densities.
+3.  **Baseline Separation:** The audit records the quadratic coefficient of the separate undamped baseline for comparison.
 
 ```python
 import math
@@ -1803,7 +1830,11 @@ Type-theoretic certification of the deletion-flux decomposition and damped remai
 3.  **Scope Boundary:** The certificate verifies the algebraic deletion flux and its exact damped Taylor remainder. Shared-edge collision corrections across overlapping triangles are analyzed separately.
 
 ```lean
-import QBDMathlib.Ch05.Defs
+module
+
+public import QBDMathlib.Ch05.Defs
+
+@[expose] public section
 
 namespace QBDMathlib.Ch05
 
@@ -2222,9 +2253,13 @@ Type-theoretic certification of the explicit jump generator and Taylor-limit Kra
 3.  **Scope Boundary:** The Taylor limit applies to smooth test functions with controlled second-order remainders at finite jump rates. Singular boundary layers and discontinuous test functions remain outside this analytic certificate.
 
 ```lean
-import Mathlib.Analysis.Calculus.Deriv.Slope
-import Mathlib.Analysis.SpecificLimits.Basic
-import QBDMathlib.Ch05.Defs
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.Slope
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import QBDMathlib.Ch05.Defs
+
+@[expose] public section
 
 open scoped BigOperators
 
@@ -2269,7 +2304,6 @@ theorem kramers_moyal_taylor_limit {J : Type*} [Fintype J] (jump intensiveRate :
   filter_upwards [hN] with N hn
   dsimp [Function.comp_def]
   field_simp [hj]
-  <;> ring
 
 end QBDMathlib.Ch05
 
@@ -2570,8 +2604,12 @@ Type-theoretic certification of the explicit chord bound on initial vacuum tree 
 3.  **Scope Boundary:** The depth chord bound applies to initial acyclic vacuum trees prior to multi-tick cycle accumulation. Later-tick chord counts in dense cyclic regimes are bounded separately via bounded-degree certificates.
 
 ```lean
-import QBD.Ch03.L3_1_7_GlobalAcyclicity
-import QBD.Ch05.Defs
+module
+
+public import QBD.Ch03.L3_1_7_GlobalAcyclicity
+public import QBD.Ch05.Defs
+
+@[expose] public section
 
 namespace QBD.Ch05
 
@@ -2758,12 +2796,16 @@ Type-theoretic certification of the macroscopic evolution synthesis and birth-de
 3.  **Scope Boundary:** Generator convergence holds in the large-volume scaling limit on smooth test observables. Finite-volume rare-event large deviations remain outside this mean-field generator assembly.
 
 ```lean
-import QBDMathlib.Ch05.L5_2_3_VacuumPermittivity
-import QBDMathlib.Ch05.L5_2_4_GeometricAutocatalysis
-import QBDMathlib.Ch05.L5_2_5_FrictionalSuppression
-import QBDMathlib.Ch05.L5_2_6_EntropicCatalyticDecay
-import QBDMathlib.Ch05.L5_2_7_KramersMoyalExpansion
-import QBD.Ch05.L5_2_8_InitialDepthChordBound
+module
+
+public import QBDMathlib.Ch05.L5_2_3_VacuumPermittivity
+public import QBDMathlib.Ch05.L5_2_4_GeometricAutocatalysis
+public import QBDMathlib.Ch05.L5_2_5_FrictionalSuppression
+public import QBDMathlib.Ch05.L5_2_6_EntropicCatalyticDecay
+public import QBDMathlib.Ch05.L5_2_7_KramersMoyalExpansion
+public import QBD.Ch05.L5_2_8_InitialDepthChordBound
+
+@[expose] public section
 
 open QBDMathlib.Ch04
 
@@ -2784,7 +2826,7 @@ theorem birth_death_moments (size birth death : ℝ) (nonzero : size ≠ 0) :
       (size * (if j then birth else death))) = (birth + death) / size := by
   constructor
   · rw [kramers_moyal_expansion size nonzero]
-    simp [Fintype.sum_bool]
+    simp
     ring
   · rw [kramers_moyal_expansion size nonzero]
     norm_num [Fintype.sum_bool]
@@ -2825,7 +2867,7 @@ Section 5.2.9.2 formalizes the properties of the QBD type-theoretic regarding va
 :::note[**Algorithmic Sweep of Phase Space through Parallel Execution**]
 :::
 
-Computational verification of the phase space trajectories established by the **Master Equation** <Ref id="5.2" label="§5.2" /> is based on the following protocols:
+Computational verification of the phase space trajectories established by **Macroscopic Evolution** <Ref id="5.2.9" label="§5.2.9" /> is based on the following protocols:
 
 1.  **Substrate Initialization:** Each realization constructs an $N=100$ rooted Bethe DAG fragment ($b=2$, initial causal edge heights $H=0$) and injects a single root-to-grandchild closing arc seeding one localized 3-cycle defect at $H=1$.
 2.  **Four-Step Parallel Update:** At each discrete logical tick, the scheduler applies the **Awareness Comonad** <Ref id="4.3.11" label="§4.3.11" /> across PUC-legal and bounded-horizon AEC-compliant open 2-paths alongside directed 3-cycles, draws independent addition ($P_{\mathrm{acc}} = e^{-\mu s_{\mathrm{add}}}$) and deletion ($Q_{\mathrm{del}} = \min\{1, \tfrac{1}{2}(1 + \lambda s_{\mathrm{del}})e^{-\mu s_{\mathrm{del}}}\}$) trials from pre-tick vertex cycle stress, applies reciprocal addition filtering, and purges selected deletion arcs.
@@ -3056,7 +3098,7 @@ Section 5.3.3 formalizes the properties of the QBD calculation regarding phase s
 :::note[**Verification of Constitutive Scales via Non-Perturbative Phase Boundaries**]
 :::
 
-Algorithmic verification of the theoretical prior coordinates established by **Master Equation** <Ref id="5.2" label="§5.2" /> and **Phase Space Sweep** <Ref id="5.3.3" label="§5.3.3" /> is based on the following protocols:
+Algorithmic verification of the theoretical prior coordinates established by **Macroscopic Evolution** <Ref id="5.2.9" label="§5.2.9" /> and **Phase Space Sweep** <Ref id="5.3.3" label="§5.3.3" /> is based on the following protocols:
 
 1.  **Analytical Invariant Synthesis:** The evaluation computes the microscopic constants anchored to the canonical reference priors: base conversion modulus $\beta_c = \ln 2$, thermodynamic friction $\mu_0 = 1/\sqrt{2\pi}$, catalytic defect relaxation $\lambda_0 = e - 1$, elementary geometric quantum energy $\varepsilon_0 = \frac{\ln 2}{3}$, and driven cosmological flux $\Lambda_0 = 2^{-6}$.
 2.  **Three-Regime Scalar Root Classification:** The solver evaluates the critical unpumped barrier $\rho_c = \frac{1}{24 - 6e} \approx 0.130034$, the saddle-node limit $\mu_{\mathrm{crit}} = \frac{(9 - 3\lambda_0)^2}{108} \approx 0.136900$, the negative homogeneous discriminant $\Delta(\mu_0, \lambda_0) \approx -28.300553$, and all positive fixed points and linearized Jacobians across the driven undamped, unpumped symmetric, driven symmetric, and unit-offset closures.
@@ -3393,11 +3435,15 @@ Type-theoretic certification of the unique equilibrium and global restoration dy
 3.  **Scope Boundary:** Global attraction applies to nonnegative solutions of the constitutive scalar evolution equation. Finite-size stochastic extinction fluctuations are governed by the quasi-stationary theory of Chapter 4.
 
 ```lean
-import QBDMathlib.Ch05.Defs
-import Mathlib.Analysis.Calculus.Deriv.MeanValue
-import Mathlib.Analysis.Complex.ExponentialBounds
-import Mathlib.Analysis.Real.Pi.Bounds
-import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+module
+
+public import QBDMathlib.Ch05.Defs
+public import Mathlib.Analysis.Calculus.Deriv.MeanValue
+public import Mathlib.Analysis.Complex.ExponentialBounds
+public import Mathlib.Analysis.Real.Pi.Bounds
+public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+
+@[expose] public section
 
 open Set Filter QBDMathlib.Ch04
 open scoped Topology
@@ -3451,7 +3497,7 @@ private theorem flux_deriv (drive friction catalysis density : ℝ) :
   convert (cre.mul expRule).sub del using 1
   · ext r
     simp [netFlux, creationFlux, baselineDeletionFlux, additionTension]
-    ring_nf <;> simp
+    ring_nf; simp
   · simp only [id_eq, Pi.pow_apply]
     ring
 
@@ -3683,11 +3729,11 @@ Section 5.4.4.1 formalizes the properties of the QBD proof regarding catalysis b
 :::note[**Evaluation of the Catalytic Interval via Reference Endpoints**]
 :::
 
-Computational verification of the conditional catalytic interval established in (**Catalysis Bounds** <Ref id="5.4.4.1" label="§5.4.4.1" />) uses the affine reference convention (**Catalysis Coefficient** <Ref id="4.4.6" label="§4.4.6" />) through the following protocols:
+Computational verification of the conditional catalytic interval established in (**Catalysis Bounds** <Ref id="5.4.4.1" label="§5.4.4.1" />) uses the affine reference convention (**Catalysis Coefficient** <Ref id="4.4.6" label="§4.4.6" />) is based on the following protocols:
 
-1. **Reference Interval:** Dimensionless activation entropies cover the prescribed interval from zero to one.
-2. **Coefficient Evaluation:** The catalytic coefficient is evaluated as the activation exponential minus one.
-3. **Endpoint and Bound Checks:** The audit checks monotonicity, the exact reference endpoint and the stated upper bound.
+1.  **Reference Interval:** Dimensionless activation entropies cover the prescribed interval from zero to one.
+2.  **Coefficient Evaluation:** The catalytic coefficient is evaluated as the activation exponential minus one.
+3.  **Endpoint and Bound Checks:** The audit checks monotonicity, the exact reference endpoint and the stated upper bound.
 
 ```python
 import math
@@ -3735,9 +3781,13 @@ Type-theoretic certification of the upper and lower catalytic rate bounds derive
 3.  **Scope Boundary:** The derivation assumes the explicit binary site occupancy law on local neighborhoods. Multi-site spatial correlations beyond the local binary law remain outside this single-site certificate.
 
 ```lean
-import Mathlib.Analysis.SpecialFunctions.BinaryEntropy
-import QBDMathlib.Ch05.Defs
-import Mathlib.Analysis.Complex.ExponentialBounds
+module
+
+public import Mathlib.Analysis.SpecialFunctions.BinaryEntropy
+public import QBDMathlib.Ch05.Defs
+public import Mathlib.Analysis.Complex.ExponentialBounds
+
+@[expose] public section
 
 open QBDMathlib.Ch04
 
@@ -3760,7 +3810,8 @@ theorem catalysis_bounds_of_binary_law (p : FiniteLaw Bool) :
   rw [Fintype.sum_bool] at total
   have complement : p.weight false = 1 - p.weight true := by linarith
   have entropy : shannonEntropy p.weight = Real.binEntropy (p.weight true) := by
-    rw [shannonEntropy, Fintype.sum_bool, complement, Real.binEntropy, Real.log_inv, Real.log_inv]
+    simp only [shannonEntropy, Fintype.sum_bool, complement,
+      Real.binEntropy_eq_negMulLog_add_negMulLog_one_sub, Real.negMulLog]
     ring
   have logPos : 0 < Real.log 2 := Real.log_pos (by norm_num)
   rw [entropy]
@@ -3819,9 +3870,13 @@ Type-theoretic certification of the equilibrium bracket and global attraction sy
 3.  **Scope Boundary:** Global convergence is certified for nonnegative solutions of the constitutive scalar equation at the reference parameters. Finite-size stochastic extinction times are governed separately by Chapter 4 quasi-stationarity.
 
 ```lean
-import QBDMathlib.Ch05.L5_4_3_GlobalStability
-import QBDMathlib.Ch05.L5_4_4_CatalysisBounds
-import QBD.Ch05.L5_5_3_BoundedDegree
+module
+
+public import QBDMathlib.Ch05.L5_4_3_GlobalStability
+public import QBDMathlib.Ch05.L5_4_4_CatalysisBounds
+public import QBD.Ch05.L5_5_3_BoundedDegree
+
+@[expose] public section
 
 open QBD QBD.Ch01 QBD.Ch04 QBDMathlib.Ch04 Set
 
@@ -3846,7 +3901,7 @@ theorem vacuum_stability :
       ¬ retainedAdditions (frozenAdditions G outcome) e := fun h => addEmpty e h.1
   rcases G with ⟨E, H⟩
   simp only [realizeFrozenTick, evolutionOperator, evolutionEdges, retainedEmpty, delEmpty,
-    false_or, not_false_eq_true, and_true, if_false]
+    not_false_eq_true, and_true, ite_false]
   congr 1
   · funext e
     cases he : E e <;> simp [TimestampedGraph.edges, he]
@@ -4041,7 +4096,7 @@ Section 5.5.2.1 formalizes the properties of the QBD proof regarding strict loca
 :::note[**Verification of Proposal Locality via Horizon Confinement**]
 :::
 
-Computational evaluation of the microscopic proposal metric distance established by **Strict Locality** <Ref id="5.5.2" label="§5.5.2" /> and **Iid Diamond Count Concentration** <Ref id="5.5.10" label="§5.5.10" /> is based on the following protocols:
+Computational evaluation of the microscopic proposal metric distance established by **Strict Locality** <Ref id="5.5.2.1" label="§5.5.2.1" /> and **Iid Diamond Count Concentration** <Ref id="5.5.10" label="§5.5.10" /> is based on the following protocols:
 
 1.  **Compliant Proposal Discovery:** The algorithm evaluates candidate addition sites $(v, w, u)$ satisfying the Principle of Unique Causality (PUC) on directed causal graphs.
 2.  **Undirected Metric Evaluation:** For every proposal targeting candidate edge $(u, v)$, the script computes the undirected shortest-path metric distance $\bar{d}(u, v)$ across the existing substrate.
@@ -4137,7 +4192,11 @@ Type-theoretic certification of the strict causal-horizon locality established i
 3.  **Scope Boundary:** Locality applies to geometric chord additions on frozen snapshots. Global acyclic-causality screening operates on a separate chronological layer.
 
 ```lean
-import QBD.Ch05.Defs
+module
+
+public import QBD.Ch05.Defs
+
+@[expose] public section
 
 open QBD QBD.Ch01 QBD.Ch04
 
@@ -4299,8 +4358,12 @@ Type-theoretic certification of the deterministic per-tick degree increment boun
 3.  **Scope Boundary:** This Core module certifies deterministic one-tick degree increments on the frozen substrate; exponential degree-tail suppression is certified separately in **Type-Theoretic Validation via Lean 4 and Mathlib** <Ref id="5.5.3.4" label="§5.5.3.4" />.
 
 ```lean
-import QBD.Ch05.Defs
-import QBD.Ch04.L4_6_6_ExactUnpumpedQuiescence
+module
+
+public import QBD.Ch05.Defs
+public import QBD.Ch04.L4_6_6_ExactUnpumpedQuiescence
+
+@[expose] public section
 
 open QBD QBD.Ch01 QBD.Ch04
 
@@ -4411,10 +4474,14 @@ Type-theoretic certification of the exponential degree-tail bound on bounded-deg
 3.  **Scope Boundary:** Exponential tail suppression holds under the bounded-degree frozen-tick drift regime above the degree threshold. Exact tail prefactors in finite-size simulations remain outside this analytic bound.
 
 ```lean
-import QBDMathlib.Ch05.L5_5_10_IidDiamondCountConcentration
-import Mathlib.Algebra.Order.Floor.Semiring
-import QBD.Ch05.L5_5_3_BoundedDegree
-import QBDMathlib.Ch05.Defs
+module
+
+public import QBDMathlib.Ch05.L5_5_10_IidDiamondCountConcentration
+public import Mathlib.Algebra.Order.Floor.Semiring
+public import QBD.Ch05.L5_5_3_BoundedDegree
+public import QBDMathlib.Ch05.Defs
+
+@[expose] public section
 
 open QBDMathlib.Ch04
 open scoped BigOperators
@@ -4603,7 +4670,11 @@ Type-theoretic certification of the deterministic incident deletion and neighbor
 3.  **Scope Boundary:** This Core module certifies the deterministic per-realization multiplicity and neighbor-count bounds; the expected-value deletion inequality is certified separately in **Type-Theoretic Validation via Lean 4 and Mathlib** <Ref id="5.5.4.4" label="§5.5.4.4" />.
 
 ```lean
-import QBD.Ch05.Defs
+module
+
+public import QBD.Ch05.Defs
+
+@[expose] public section
 
 namespace QBD.Ch05
 
@@ -4666,8 +4737,12 @@ Type-theoretic certification of the expected incident deletion bound established
 3.  **Scope Boundary:** The two incident-edge trial probabilities are supplied as explicit marginal inputs to the finite-snapshot expectation bound. Asymptotic thermodynamic limits remain outside this finite-snapshot expectation check.
 
 ```lean
-import QBD.Ch05.L5_5_4_DistinctIncidentDeletionBound
-import QBDMathlib.Ch05.Defs
+module
+
+public import QBD.Ch05.L5_5_4_DistinctIncidentDeletionBound
+public import QBDMathlib.Ch05.Defs
+
+@[expose] public section
 
 open QBD QBDMathlib.Ch04
 open scoped BigOperators
@@ -4804,9 +4879,9 @@ theorem graph_expected_distinct_incident_deletion_bound {N Δ : ℕ} {Ω : Type*
     intro t _
     by_cases h0 : trial ω t = some 0
     · have h2 : trial ω t ≠ some 2 := by rw [h0]; decide
-      simp [selectedIncident, h0, h2]
+      simp [selectedIncident, h0]
     · by_cases h2 : trial ω t = some 2
-      · simp [selectedIncident, h0, h2]
+      · simp [selectedIncident, h2]
       · simp [selectedIncident, h0, h2]
   have rate :
       2 * qMin * ((incidentTriangles G v).card : ℝ) / 3 ≤
@@ -4908,9 +4983,13 @@ Type-theoretic certification of the conditional scar saturation bound establishe
 3.  **Scope Boundary:** Saturation is certified under the stated continuous-time scalar ODE closure. Full stochastic correlation corrections around the scalar closure remain outside this deterministic differential-equation check.
 
 ```lean
-import QBDMathlib.Ch05.Defs
-import Mathlib.Analysis.SpecialFunctions.ExpDeriv
-import Mathlib.Analysis.Calculus.Deriv.MeanValue
+module
+
+public import QBDMathlib.Ch05.Defs
+public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+public import Mathlib.Analysis.Calculus.Deriv.MeanValue
+
+@[expose] public section
 
 namespace QBDMathlib.Ch05
 
@@ -5059,8 +5138,12 @@ Type-theoretic certification of the uniform discrete curvature bound established
 3.  **Scope Boundary:** The bound consumes only unit edge length and one-hop marginal support. Continuum Ricci curvature convergence remains outside this discrete metric-curvature check.
 
 ```lean
-import QBDMathlib.Ch05.Defs
-import Mathlib.Topology.MetricSpace.Pseudo.Defs
+module
+
+public import QBDMathlib.Ch05.Defs
+public import Mathlib.Topology.MetricSpace.Pseudo.Defs
+
+@[expose] public section
 
 open QBDMathlib.Ch04
 open scoped BigOperators
@@ -5266,7 +5349,12 @@ Type-theoretic certification of the empirical-mean variance identity, fluctuatio
 3.  **Scope Boundary:** The weak law of large numbers follows from uniform absolute covariance summability across the observable family. Almost-sure strong laws requiring higher-moment summability remain outside this second-moment certificate.
 
 ```lean
-import QBDMathlib.Ch05.L5_1_3_CorrelationDecay
+module
+
+public import QBDMathlib.Ch05.L5_1_3_CorrelationDecay
+public import Mathlib.Algebra.BigOperators.Field
+
+@[expose] public section
 
 open QBDMathlib.Ch04 Filter
 open scoped BigOperators Topology
@@ -5309,7 +5397,7 @@ theorem controlled_fluctuations_tail {Ω : Type*} [Fintype Ω] {N : ℕ} (nonemp
       apply Finset.sum_le_sum
       intro ω _
       by_cases hit : threshold ≤ |centeredAverage ω|
-      · rw [if_pos hit, ← sq_abs (centeredAverage ω)]
+      · rw [ite_eq_left hit, ← sq_abs (centeredAverage ω)]
         exact mul_le_mul_of_nonneg_left (pow_le_pow_left₀ positive.le hit 2) (law.nonneg ω)
       · simp [hit, mul_nonneg (law.nonneg ω) (sq_nonneg (centeredAverage ω))]
     _ ≤ _ := by rw [variance]; exact controlled_fluctuations nonempty covariance C rowBound
@@ -5459,8 +5547,12 @@ Type-theoretic certification of the graph-level exponential long-cycle tail boun
 3.  **Scope Boundary:** Maximum outdegree and per-cycle occurrence probability bounds are supplied as explicit graph-level hypotheses. Exact critical exponents at percolation thresholds remain outside this subcritical tail bound.
 
 ```lean
-import QBDMathlib.Ch05.L5_1_3_CorrelationDecay
-import QBD.Ch05.L5_5_4_DistinctIncidentDeletionBound
+module
+
+public import QBDMathlib.Ch05.L5_1_3_CorrelationDecay
+public import QBD.Ch05.L5_5_4_DistinctIncidentDeletionBound
+
+@[expose] public section
 
 open QBD
 open scoped BigOperators
@@ -5549,7 +5641,7 @@ theorem graph_long_cycle_tail {N D : ℕ} (G : FinDiGraph N)
             have h : (rootedSimpleCycles G (cutoff + n) v).length ≤ D ^ (cutoff + n) :=
               (List.length_filter_le _ _).trans (rooted_directed_walk_count G degree (cutoff + n) v)
             exact_mod_cast h) (pow_nonneg pNonneg _))
-      _ = _ := by simp [mul_pow, nsmul_eq_mul, mul_assoc]
+      _ = _ := by simp [mul_pow, nsmul_eq_mul]
   apply geometric_envelope term _ (N : ℝ) ((D : ℝ) * p) cutoff
     (mul_nonneg (by positivity) pNonneg) subcritical _ le_rfl bound
   apply Summable.of_nonneg_of_le termNonneg bound
@@ -5640,9 +5732,13 @@ Type-theoretic certification of the rescaled and limit ball-growth inequalities 
 3.  **Scope Boundary:** The certificate verifies preservation of two-sided power-law growth envelopes under rescaling and passage to the limit. Constructing the discrete ball-volume input from microscopic graph dynamics remains separate.
 
 ```lean
-import QBDMathlib.Ch05.Defs
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.MeasureTheory.Measure.LevyProkhorovMetric
+module
+
+public import QBDMathlib.Ch05.Defs
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.MeasureTheory.Measure.LevyProkhorovMetric
+
+@[expose] public section
 
 open Filter MeasureTheory Metric Set
 open scoped Topology ENNReal
@@ -5924,11 +6020,15 @@ Type-theoretic certification of the exact-variance Bernstein upper tail bound fo
 3.  **Scope Boundary:** The Bernstein inequality applies to independent Bernoulli indicator sums with exact variance $M p (1 - p)$. Weakly dependent overlapping causal diamonds require separate martingale or Dobrushin extensions.
 
 ```lean
-import Mathlib.Topology.Order.OrderClosed
-import QBDMathlib.Ch05.Defs
-import Mathlib.Probability.Distributions.SetBernoulli
-import Mathlib.Analysis.SpecialFunctions.Exponential
-import Mathlib.Analysis.SpecificLimits.Basic
+module
+
+public import Mathlib.Topology.Order.OrderClosed
+public import QBDMathlib.Ch05.Defs
+public import Mathlib.Probability.Distributions.SetBernoulli
+public import Mathlib.Analysis.SpecialFunctions.Exponential
+public import Mathlib.Analysis.SpecificLimits.Basic
+
+@[expose] public section
 
 open MeasureTheory ProbabilityTheory QBDMathlib.Ch04
 open scoped BigOperators Topology
@@ -5969,7 +6069,7 @@ theorem bernstein_from_centered_moments {Ω : Type*} [Fintype Ω]
         (law.weight ω * Real.exp (s * centered ω) +
           law.weight ω * Real.exp (-(s * centered ω))) / Real.exp (s * threshold) := by
     by_cases hit : threshold ≤ |centered ω|
-    · rw [if_pos hit, le_div_iff₀ expPos]
+    · rw [ite_eq_left hit, le_div_iff₀ expPos]
       rcases abs_cases (centered ω) with ⟨eq, _⟩ | ⟨eq, _⟩
       · rw [eq] at hit
         have h := Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_left hit sp.le)
@@ -5980,7 +6080,7 @@ theorem bernstein_from_centered_moments {Ω : Type*} [Fintype Ω]
         rw [mul_neg] at h
         linarith [mul_le_mul_of_nonneg_left h (law.nonneg ω),
           mul_nonneg (law.nonneg ω) (Real.exp_nonneg (s * centered ω))]
-    · rw [if_neg hit]
+    · rw [ite_eq_right hit]
       exact div_nonneg (add_nonneg (mul_nonneg (law.nonneg ω) (Real.exp_nonneg _))
         (mul_nonneg (law.nonneg ω) (Real.exp_nonneg _))) expPos.le
   have bound := Finset.sum_le_sum (s := (Finset.univ : Finset Ω)) fun ω _ => perOutcome ω
@@ -6040,9 +6140,9 @@ private theorem exp_centered_remainder (x : ℝ) (small : |x| < 3) :
   change 1 + x + (∑' i : ℕ, term (i + 2)) = Real.exp x at shifted
   linarith
 
-private def bernoulliWeight (p : ℝ) (hit : Bool) : ℝ := if hit then p else 1 - p
+def bernoulliWeight (p : ℝ) (hit : Bool) : ℝ := if hit then p else 1 - p
 
-private def hitIndicator (hit : Bool) : ℝ := if hit then 1 else 0
+def hitIndicator (hit : Bool) : ℝ := if hit then 1 else 0
 
 /-- Finite product law for the hits of iid samples in a region of normalized mass p. -/
 noncomputable def iidHitLaw (n : ℕ) (p : ℝ) (p0 : 0 ≤ p) (p1 : p ≤ 1) :
@@ -6051,7 +6151,7 @@ noncomputable def iidHitLaw (n : ℕ) (p : ℝ) (p0 : 0 ≤ p) (p1 : p ≤ 1) :
   nonneg hits := Finset.prod_nonneg fun i _ => by cases hits i <;> simp [bernoulliWeight, p0, p1]
   total := by
     rw [← Fintype.prod_sum (f := fun _ : Fin n => bernoulliWeight p)]
-    simp [Fintype.sum_bool, bernoulliWeight]
+    simp [bernoulliWeight]
 
 private theorem iid_centered_moment (n : ℕ) (p : ℝ) (p0 : 0 ≤ p) (p1 : p ≤ 1)
     (x : ℝ) (small : |x| < 3) :
@@ -6061,7 +6161,7 @@ private theorem iid_centered_moment (n : ℕ) (p : ℝ) (p0 : 0 ≤ p) (p1 : p �
   let factor (b : Bool) := bernoulliWeight p b * Real.exp (x * (hitIndicator b - p))
   have single : ∑ b, factor b ≤ Real.exp (p * (Real.exp x - 1 - x)) := by
     have split : (∑ b, factor b) = Real.exp (-(p * x)) * (1 + p * (Real.exp x - 1)) := by
-      simp [Fintype.sum_bool, factor, bernoulliWeight, hitIndicator]
+      simp [factor, bernoulliWeight, hitIndicator]
       rw [show x * (1 - p) = -(p * x) + x by ring, Real.exp_add,
         show -(x * p) = -(p * x) by ring]
       ring
@@ -6077,7 +6177,7 @@ private theorem iid_centered_moment (n : ℕ) (p : ℝ) (p0 : 0 ≤ p) (p1 : p �
         Real.exp (x * ((∑ i, hitIndicator (hits i)) - n * p)) = ∏ i, factor (hits i) := by
     have exponents : x * ((∑ i : Fin n, hitIndicator (hits i)) - n * p) =
         ∑ i : Fin n, x * (hitIndicator (hits i) - p) := by
-      simp [mul_sub, Finset.sum_sub_distrib, ← Finset.mul_sum, nsmul_eq_mul, mul_assoc]
+      simp [mul_sub, Finset.sum_sub_distrib, ← Finset.mul_sum, nsmul_eq_mul]
       ring
     rw [exponents, Real.exp_sum]
     unfold factor iidHitLaw
@@ -6089,7 +6189,7 @@ private theorem iid_centered_moment (n : ℕ) (p : ℝ) (p0 : 0 ≤ p) (p1 : p �
       Finset.prod_le_prod₀ (fun _ _ => nonnegative) (fun _ _ => single)
     _ ≤ _ := by
       rw [← Real.exp_sum]
-      simp only [Finset.prod_const, Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
+      simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
       apply Real.exp_le_exp.mpr
       have scaled := mul_le_mul_of_nonneg_left (exp_centered_remainder x small)
         (show 0 ≤ (n : ℝ) * p by positivity)
@@ -6144,7 +6244,7 @@ private theorem iid_centered_moment_variance (n : ℕ) (p : ℝ) (p0 : 0 ≤ p) 
         Real.exp (s * ((∑ i, hitIndicator (hits i)) - n * p)) = ∏ i, factor (hits i) := by
     have exponents : s * ((∑ i : Fin n, hitIndicator (hits i)) - n * p) =
         ∑ i : Fin n, s * (hitIndicator (hits i) - p) := by
-      simp [mul_sub, Finset.sum_sub_distrib, ← Finset.mul_sum, nsmul_eq_mul, mul_assoc]
+      simp [mul_sub, Finset.sum_sub_distrib, ← Finset.mul_sum, nsmul_eq_mul]
       ring
     rw [exponents, Real.exp_sum]
     unfold factor iidHitLaw
@@ -6218,8 +6318,7 @@ theorem iid_diamond_count_bernstein_upper (n : ℕ) (p t : ℝ)
         rw [denominator]
         dsimp [s]
         change w * (t / d) ^ 2 / (2 * (w / d)) - t / d * t = -(t ^ 2) / (2 * d)
-        field_simp
-        <;> ring
+        field_simp; ring
   have denominatorPos : 0 < 2 * (v + t / 3) := by linarith
   have denominatorContinuous : ContinuousAt (fun w : ℝ => 2 * (w + t / 3)) v := by
     fun_prop
@@ -6323,23 +6422,27 @@ Type-theoretic certification of the end-to-end metric-measure precompactness and
 3.  **Scope Boundary:** Uniform rescaled ball-growth bounds and finite-volume equilibrium estimates are supplied through the imported Chapter 5 certificates. Full Riemannian curvature tensor convergence beyond metric-measure well-posedness remains outside this assembly.
 
 ```lean
-import QBD.Ch05.L5_5_2_StrictLocality
-import QBD.Ch05.L5_5_3_BoundedDegree
-import QBD.Ch05.L5_5_4_DistinctIncidentDeletionBound
-import QBDMathlib.Ch05.L5_5_3_BoundedDegree
-import QBDMathlib.Ch05.L5_5_4_DistinctIncidentDeletionBound
-import QBDMathlib.Ch05.L5_5_5_ConditionalScarSaturationLaw
-import QBDMathlib.Ch05.L5_5_6_UniformCurvatureBound
-import QBDMathlib.Ch05.L5_5_7_CorrelationDecay
-import QBDMathlib.Ch05.L5_5_8_LongCycleTail
-import QBDMathlib.Ch05.L5_5_9_ConditionalBallGrowth
-import QBDMathlib.Ch05.L5_5_10_IidDiamondCountConcentration
-import Mathlib.Topology.MetricSpace.GromovHausdorff
-import Mathlib.Topology.MetricSpace.CoveringNumbers
-import Mathlib.MeasureTheory.Measure.Prokhorov
-import QBDMathlib.Ch05.HausdorffDimension
-import QBDMathlib.Ch05.CommonCompactRealization
-import QBDMathlib.Ch05.MeasuredLimit
+module
+
+public import QBD.Ch05.L5_5_2_StrictLocality
+public import QBD.Ch05.L5_5_3_BoundedDegree
+public import QBD.Ch05.L5_5_4_DistinctIncidentDeletionBound
+public import QBDMathlib.Ch05.L5_5_3_BoundedDegree
+public import QBDMathlib.Ch05.L5_5_4_DistinctIncidentDeletionBound
+public import QBDMathlib.Ch05.L5_5_5_ConditionalScarSaturationLaw
+public import QBDMathlib.Ch05.L5_5_6_UniformCurvatureBound
+public import QBDMathlib.Ch05.L5_5_7_CorrelationDecay
+public import QBDMathlib.Ch05.L5_5_8_LongCycleTail
+public import QBDMathlib.Ch05.L5_5_9_ConditionalBallGrowth
+public import QBDMathlib.Ch05.L5_5_10_IidDiamondCountConcentration
+public import Mathlib.Topology.MetricSpace.GromovHausdorff
+public import Mathlib.Topology.MetricSpace.CoveringNumbers
+public import Mathlib.MeasureTheory.Measure.Prokhorov
+public import QBDMathlib.Ch05.HausdorffDimension
+public import QBDMathlib.Ch05.CommonCompactRealization
+public import QBDMathlib.Ch05.MeasuredLimit
+
+@[expose] public section
 
 open Filter Metric Set GromovHausdorff MeasureTheory TopologicalSpace
 open scoped Topology Cardinal BigOperators ENNReal NNReal
@@ -6485,10 +6588,10 @@ theorem measured_geometric_precompactness (spaces : ℕ → GHSpace)
                 (μ (subseq n)).map (embed n)) ∈ family := by
   obtain ⟨subseq, strict, Z, metric, compact, maps⟩ :=
     common_compact_realization spaces precompact
-  letI : MetricSpace Z := metric
-  letI : CompactSpace Z := compact
-  letI : MeasurableSpace Z := borel Z
-  letI : BorelSpace Z := ⟨rfl⟩
+  let : MetricSpace Z := metric
+  let : CompactSpace Z := compact
+  let : MeasurableSpace Z := borel Z
+  let : BorelSpace Z := ⟨rfl⟩
   choose embed isometry using maps
   refine ⟨subseq, strict, Z, metric, compact, embed, isometry,
     univ ×ˢ {ν : FiniteMeasure Z | ν.mass ≤ massBound},
@@ -6547,10 +6650,10 @@ theorem geometric_well_posedness {spaces : ℕ → GHSpace}
       simpa [closedBall] using (growth j x r hmesh hcut).1
   obtain ⟨first, firstMono, Z, metric, compact, maps⟩ :=
     common_compact_realization spaces ordinary
-  letI : MetricSpace Z := metric
-  letI : CompactSpace Z := compact
-  letI : MeasurableSpace Z := borel Z
-  letI : BorelSpace Z := ⟨rfl⟩
+  let : MetricSpace Z := metric
+  let : CompactSpace Z := compact
+  let : MeasurableSpace Z := borel Z
+  let : BorelSpace Z := ⟨rfl⟩
   choose embed iso using maps
   let K (j : ℕ) : NonemptyCompacts Z :=
     ⟨⟨range (embed j), isCompact_range (iso j).continuous⟩, range_nonempty _⟩
@@ -6558,7 +6661,7 @@ theorem geometric_well_posedness {spaces : ℕ → GHSpace}
   have massZ (j : ℕ) : (μZ j).mass ≤ massBound := by
     simpa only [μZ, FiniteMeasure.mass, FiniteMeasure.map_apply _
       (iso j).continuous.measurable MeasurableSet.univ, preimage_univ] using mass (first j)
-  letI : Nonempty Z := (K 0).nonempty.to_subtype.map Subtype.val
+  let : Nonempty Z := (K 0).nonempty.to_subtype.map Subtype.val
   obtain ⟨K₀, ν, second, secondMono, hausdorff, weak⟩ :=
     compact_measured_subsequence K μZ massBound massZ
   have carried (j : ℕ) : (μZ (second j) : Measure Z) (K (second j) : Set Z)ᶜ = 0 := by

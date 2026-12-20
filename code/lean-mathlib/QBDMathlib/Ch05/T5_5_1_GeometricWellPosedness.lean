@@ -1,20 +1,24 @@
-import QBD.Ch05.L5_5_2_StrictLocality
-import QBD.Ch05.L5_5_3_BoundedDegree
-import QBD.Ch05.L5_5_4_DistinctIncidentDeletionBound
-import QBDMathlib.Ch05.L5_5_3_BoundedDegree
-import QBDMathlib.Ch05.L5_5_4_DistinctIncidentDeletionBound
-import QBDMathlib.Ch05.L5_5_5_ConditionalScarSaturationLaw
-import QBDMathlib.Ch05.L5_5_6_UniformCurvatureBound
-import QBDMathlib.Ch05.L5_5_7_CorrelationDecay
-import QBDMathlib.Ch05.L5_5_8_LongCycleTail
-import QBDMathlib.Ch05.L5_5_9_ConditionalBallGrowth
-import QBDMathlib.Ch05.L5_5_10_IidDiamondCountConcentration
-import Mathlib.Topology.MetricSpace.GromovHausdorff
-import Mathlib.Topology.MetricSpace.CoveringNumbers
-import Mathlib.MeasureTheory.Measure.Prokhorov
-import QBDMathlib.Ch05.HausdorffDimension
-import QBDMathlib.Ch05.CommonCompactRealization
-import QBDMathlib.Ch05.MeasuredLimit
+module
+
+public import QBD.Ch05.L5_5_2_StrictLocality
+public import QBD.Ch05.L5_5_3_BoundedDegree
+public import QBD.Ch05.L5_5_4_DistinctIncidentDeletionBound
+public import QBDMathlib.Ch05.L5_5_3_BoundedDegree
+public import QBDMathlib.Ch05.L5_5_4_DistinctIncidentDeletionBound
+public import QBDMathlib.Ch05.L5_5_5_ConditionalScarSaturationLaw
+public import QBDMathlib.Ch05.L5_5_6_UniformCurvatureBound
+public import QBDMathlib.Ch05.L5_5_7_CorrelationDecay
+public import QBDMathlib.Ch05.L5_5_8_LongCycleTail
+public import QBDMathlib.Ch05.L5_5_9_ConditionalBallGrowth
+public import QBDMathlib.Ch05.L5_5_10_IidDiamondCountConcentration
+public import Mathlib.Topology.MetricSpace.GromovHausdorff
+public import Mathlib.Topology.MetricSpace.CoveringNumbers
+public import Mathlib.MeasureTheory.Measure.Prokhorov
+public import QBDMathlib.Ch05.HausdorffDimension
+public import QBDMathlib.Ch05.CommonCompactRealization
+public import QBDMathlib.Ch05.MeasuredLimit
+
+@[expose] public section
 
 open Filter Metric Set GromovHausdorff MeasureTheory TopologicalSpace
 open scoped Topology Cardinal BigOperators ENNReal NNReal
@@ -160,10 +164,10 @@ theorem measured_geometric_precompactness (spaces : ℕ → GHSpace)
                 (μ (subseq n)).map (embed n)) ∈ family := by
   obtain ⟨subseq, strict, Z, metric, compact, maps⟩ :=
     common_compact_realization spaces precompact
-  letI : MetricSpace Z := metric
-  letI : CompactSpace Z := compact
-  letI : MeasurableSpace Z := borel Z
-  letI : BorelSpace Z := ⟨rfl⟩
+  let : MetricSpace Z := metric
+  let : CompactSpace Z := compact
+  let : MeasurableSpace Z := borel Z
+  let : BorelSpace Z := ⟨rfl⟩
   choose embed isometry using maps
   refine ⟨subseq, strict, Z, metric, compact, embed, isometry,
     univ ×ˢ {ν : FiniteMeasure Z | ν.mass ≤ massBound},
@@ -222,10 +226,10 @@ theorem geometric_well_posedness {spaces : ℕ → GHSpace}
       simpa [closedBall] using (growth j x r hmesh hcut).1
   obtain ⟨first, firstMono, Z, metric, compact, maps⟩ :=
     common_compact_realization spaces ordinary
-  letI : MetricSpace Z := metric
-  letI : CompactSpace Z := compact
-  letI : MeasurableSpace Z := borel Z
-  letI : BorelSpace Z := ⟨rfl⟩
+  let : MetricSpace Z := metric
+  let : CompactSpace Z := compact
+  let : MeasurableSpace Z := borel Z
+  let : BorelSpace Z := ⟨rfl⟩
   choose embed iso using maps
   let K (j : ℕ) : NonemptyCompacts Z :=
     ⟨⟨range (embed j), isCompact_range (iso j).continuous⟩, range_nonempty _⟩
@@ -233,7 +237,7 @@ theorem geometric_well_posedness {spaces : ℕ → GHSpace}
   have massZ (j : ℕ) : (μZ j).mass ≤ massBound := by
     simpa only [μZ, FiniteMeasure.mass, FiniteMeasure.map_apply _
       (iso j).continuous.measurable MeasurableSet.univ, preimage_univ] using mass (first j)
-  letI : Nonempty Z := (K 0).nonempty.to_subtype.map Subtype.val
+  let : Nonempty Z := (K 0).nonempty.to_subtype.map Subtype.val
   obtain ⟨K₀, ν, second, secondMono, hausdorff, weak⟩ :=
     compact_measured_subsequence K μZ massBound massZ
   have carried (j : ℕ) : (μZ (second j) : Measure Z) (K (second j) : Set Z)ᶜ = 0 := by

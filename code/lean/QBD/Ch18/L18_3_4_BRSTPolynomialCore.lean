@@ -1,6 +1,8 @@
 module
+
 public import QBD.Ch18.Defs
-import Lean
+public import Lean
+
 @[expose] public section
 
 namespace QBD.Ch18

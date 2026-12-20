@@ -1,4 +1,8 @@
-import QBD.Ch02.L2_6_2_EffectiveInfluence
+module
+
+public import QBD.Ch02.L2_6_2_EffectiveInfluence
+
+@[expose] public section
 
 namespace QBD.Ch02
 

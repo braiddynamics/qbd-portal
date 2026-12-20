@@ -1,4 +1,8 @@
-import QBD.Ch09.L9_2_8_DiagonalSectorPreservation
+module
+
+public import QBD.Ch09.L9_2_8_DiagonalSectorPreservation
+
+@[expose] public section
 
 namespace QBD.Ch09
 

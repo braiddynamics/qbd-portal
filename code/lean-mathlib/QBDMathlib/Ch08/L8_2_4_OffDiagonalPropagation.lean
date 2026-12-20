@@ -1,4 +1,8 @@
-import QBDMathlib.Ch08.L8_2_3_QuadratureGeneration
+module
+
+public import QBDMathlib.Ch08.L8_2_3_QuadratureGeneration
+
+@[expose] public section
 
 namespace QBDMathlib.Ch08
 
@@ -8,17 +12,17 @@ theorem bracket_FF {i j k : Fin n} (ij : i ≠ j) (ik : i ≠ k) (jk : j ≠ k) 
 
 theorem bracket_FS {i j k : Fin n} (ij : i ≠ j) (ik : i ≠ k) (jk : j ≠ k) :
     bracket (F i j) (S j k) = S i k := by
-  simp [bracket, F, S, X, Matrix.mul_smul, Matrix.smul_mul, Matrix.mul_add, Matrix.mul_sub,
+  simp [bracket, F, S, X, Matrix.mul_add, Matrix.mul_sub,
     Matrix.sub_mul, Matrix.add_mul, ij, ik, jk, Ne.symm ij, Ne.symm ik, Ne.symm jk, smul_add]
 
 theorem bracket_SS {i j k : Fin n} (ij : i ≠ j) (ik : i ≠ k) (jk : j ≠ k) :
     bracket (S i j) (S j k) = -F i k := by
-  simp [bracket, S, X, F, Matrix.mul_smul, Matrix.smul_mul, smul_smul,
+  simp [bracket, S, X, F, smul_smul,
     Matrix.mul_add, Matrix.add_mul, ij, ik, jk, Ne.symm ij, Ne.symm ik, Ne.symm jk, Complex.I_mul_I, sub_eq_add_neg, add_comm]
 
 theorem bracket_SF {i j k : Fin n} (ij : i ≠ j) (ik : i ≠ k) (jk : j ≠ k) :
     bracket (S i j) (F j k) = S i k := by
-  simp [bracket, F, S, X, Matrix.mul_smul, Matrix.smul_mul, Matrix.mul_add, Matrix.mul_sub,
+  simp [bracket, F, S, X, Matrix.mul_add, Matrix.mul_sub,
     Matrix.sub_mul, Matrix.add_mul, ij, ik, jk, Ne.symm ij, Ne.symm ik, Ne.symm jk, smul_add]
 
 /-- Induction over the adjacent intervals in the finite line of coordinates. -/

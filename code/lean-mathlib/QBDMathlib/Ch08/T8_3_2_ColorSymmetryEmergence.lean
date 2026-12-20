@@ -1,7 +1,11 @@
-import QBDMathlib.Ch08.L8_3_3_BasisVerification
-import QBDMathlib.Ch08.L8_3_4_CommutatorGeneration
-import QBDMathlib.Ch08.L8_3_5_AlgebraicClosure
-import QBDMathlib.Ch08.L8_3_6_FluxTubeConfinement
+module
+
+public import QBDMathlib.Ch08.L8_3_3_BasisVerification
+public import QBDMathlib.Ch08.L8_3_4_CommutatorGeneration
+public import QBDMathlib.Ch08.L8_3_5_AlgebraicClosure
+public import QBDMathlib.Ch08.L8_3_6_FluxTubeConfinement
+
+@[expose] public section
 
 namespace QBDMathlib.Ch08
 

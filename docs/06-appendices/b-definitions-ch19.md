@@ -1190,8 +1190,8 @@ Let the full intensive Master Equation be represented as $\dot{\rho} = (\Lambda 
 
 **II. The Logic Chain**
 
-1.  **Friction Expansion** <Ref id="19.1.2" label="§19.1.2" />: Taylor expansion of the exponential friction yields $e^{-6\mu\rho} = 1 - 6\mu\rho + \mathcal{O}(\rho^2) \approx 1$.
-2.  **Deletion Suppression** <Ref id="19.1.2" label="§19.1.2" />: In the idealized uncrowded limit ($\lambda_{\text{cat}} \to 0$), the quadratic deletion term $3\lambda_{\text{cat}}\rho^2$ is suppressed relative to the linear bare dilution term $\frac{1}{2}\rho$. Under the full microscopic theory with $\lambda_0 = e - 1$, the net quadratic drift $(9 - 3\lambda_0)\rho^2$ fixes the exact critical unpumped nucleation barrier to $\rho_c = \frac{1}{2(9 - 3\lambda_0)} = \frac{1}{24 - 6e} \approx 0.130$ (**Ignition Probability** <Ref id="3.4.5" label="§3.4.5" />).
+1.  **Friction Expansion**: Taylor expansion of the exponential friction (**Friction Coefficient** <Ref id="4.4.7" label="§4.4.7" />) yields $e^{-6\mu\rho} = 1 - 6\mu\rho + \mathcal{O}(\rho^2) \approx 1$.
+2.  **Deletion Suppression**: In the idealized uncrowded limit ($\lambda_{\text{cat}} \to 0$), the quadratic deletion term (**Thermodynamic Fluxes** <Ref id="5.2.1" label="§5.2.1" />) $3\lambda_{\text{cat}}\rho^2$ is suppressed relative to the linear bare dilution term $\frac{1}{2}\rho$. Under the full microscopic theory with $\lambda_0 = e - 1$, the net quadratic drift $(9 - 3\lambda_0)\rho^2$ fixes the exact critical unpumped nucleation barrier to $\rho_c = \frac{1}{2(9 - 3\lambda_0)} = \frac{1}{24 - 6e} \approx 0.130$ (**Ignition Probability** <Ref id="3.4.5" label="§3.4.5" />).
 
 **III. Assembly**
 
@@ -1725,7 +1725,11 @@ Section 19.3.8.1 formalizes the properties of the QBD proof regarding relativist
 :::note[**Relativistic Degrees of Freedom Integration via Braid Mode Operators**]
 :::
 
-Verification of the relativistic mode counting derived in **Relativistic Degrees of Freedom Counting** <Ref id="19.3.8" label="§19.3.8" /> and the **Relativistic Degrees of Freedom Counting Proof** <Ref id="19.3.8.1" label="§19.3.8.1" /> is performed via the following computational script:
+Verification of the relativistic mode counting established in **Relativistic Degrees of Freedom Counting** <Ref id="19.3.8.1" label="§19.3.8.1" /> and **Relativistic Degrees of Freedom Counting** <Ref id="19.3.8" label="§19.3.8" /> is based on the following protocols:
+
+1.  **Initialization:** The script initializes the relativistic bosonic and fermionic braid mode tables.
+2.  **Execution:** The algorithm sums effective degrees of freedom across each thermal decoupling threshold.
+3.  **Metric:** The procedure compares the accumulated relativistic mode count against the analytic derivation.
 
 ```python
 # §19.3.8.2 — Relativistic Degrees of Freedom Counting
@@ -1895,7 +1899,7 @@ Section 19.3.9 formalizes the properties of the QBD proof regarding emergence of
 :::note[**Numerical Calculation of the Exponential de Sitter Expansion Coefficient by de Sitter Scale Factor Growth**]
 :::
 
-Verification of the de Sitter growth coefficient established by **Emergence of de Sitter Expansion** <Ref id="19.3.8" label="§19.3.8" /> and **Autocatalytic Growth** <Ref id="19.3" label="§19.3" /> is based on the following protocols:
+Verification of the de Sitter growth coefficient established in **Emergence of de Sitter Expansion** <Ref id="19.3.9" label="§19.3.9" /> and **Emergence of de Sitter Expansion** <Ref id="19.3.1" label="§19.3.1" /> is based on the following protocols:
 
 1.  **Stochastic Growth Simulation:** The algorithm simulates the growth of the causal graph under frictionless update rules.
 2.  **Volume Tracking:** The protocol logs the expansion of the vertex and edge counts over logical time steps.

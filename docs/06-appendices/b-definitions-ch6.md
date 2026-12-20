@@ -435,7 +435,11 @@ Type-theoretic certification of the local task guards, braid identities, and del
 3.  **Scope Boundary:** Horizon-supported deletion witnesses assume a trivial invariant sector and edge-only configurations. Lifting arbitrary unknot diagrams into graph trajectories requires external graph-to-embedding legality certificates.
 
 ```lean
-import QBD.Ch06.BraidAlgebra
+module
+
+public import QBD.Ch06.BraidAlgebra
+
+@[expose] public section
 
 namespace QBD.Ch06
 
@@ -896,8 +900,12 @@ Type-theoretic certification of the super-equilibrium negative drift and catalyt
 3.  **Scope Boundary:** The scalar drift inequality applies to the mean-field density current under positive rate parameters. Full spatial correlations and stochastic finite-size fluctuations remain outside this mean-field certificate.
 
 ```lean
-import QBDMathlib.Ch05.L5_4_3_GlobalStability
-import QBDMathlib.Ch05.L5_2_6_EntropicCatalyticDecay
+module
+
+public import QBDMathlib.Ch05.L5_4_3_GlobalStability
+public import QBDMathlib.Ch05.L5_2_6_EntropicCatalyticDecay
+
+@[expose] public section
 
 open QBDMathlib.Ch04 QBDMathlib.Ch05 Set
 
@@ -1046,7 +1054,11 @@ Type-theoretic certification of the invariant conservation along protected task 
 3.  **Scope Boundary:** The graph obstruction consumes a supplied graph-to-braid realization preserving the registered invariant. Exponential path-probability suppression for unprotected escape chains is certified separately in **Type-Theoretic Validation via Lean 4 and Mathlib** <Ref id="6.1.5.3" label="§6.1.5.3" />.
 
 ```lean
-import QBD.Ch06.ThreeStrand
+module
+
+public import QBD.Ch06.ThreeStrand
+
+@[expose] public section
 
 namespace QBD.Ch06
 
@@ -1119,8 +1131,12 @@ Type-theoretic certification of the exponential conditional path probability bou
 3.  **Scope Boundary:** Step-wise conditional acceptance bounds are supplied as explicit inputs for each prescribed path. Summing over escape channels and repeated attempts is formalized separately in Chapter 6 stability certificates.
 
 ```lean
-import QBD.Ch06.L6_1_5_TopologicalBarrier
-import QBDMathlib.Ch06.Defs
+module
+
+public import QBD.Ch06.L6_1_5_TopologicalBarrier
+public import QBDMathlib.Ch06.Defs
+
+@[expose] public section
 
 namespace QBDMathlib.Ch06
 
@@ -1220,9 +1236,13 @@ Type-theoretic certification of the formal assembly synthesizing local reducibil
 3.  **Scope Boundary:** The formal certificate requires a certified reduction witness for zero-invariant states and a supplied graph-to-braid realization. Identifying protected graph defects with physical Standard Model fermions remains an interpretive postulate outside this formal assembly.
 
 ```lean
-import QBD.Ch06.L6_1_3_ReducibilityOfTrivialTopologies
-import QBDMathlib.Ch06.L6_1_4_CatalyzedInstability
-import QBDMathlib.Ch06.L6_1_5_TopologicalBarrier
+module
+
+public import QBD.Ch06.L6_1_3_ReducibilityOfTrivialTopologies
+public import QBDMathlib.Ch06.L6_1_4_CatalyzedInstability
+public import QBDMathlib.Ch06.L6_1_5_TopologicalBarrier
+
+@[expose] public section
 
 open QBD QBD.Ch06 QBDMathlib.Ch04 QBDMathlib.Ch05
 
@@ -1464,7 +1484,11 @@ Type-theoretic certification of the unbraided cluster deletion and direct local 
 3.  **Scope Boundary:** The certificate verifies crossing absence and direct local reducibility on trivial-invariant edge configurations. Stochastic decay rates in the ambient vacuum are treated separately in thermodynamic drift modules.
 
 ```lean
-import QBD.Ch06.L6_1_3_ReducibilityOfTrivialTopologies
+module
+
+public import QBD.Ch06.L6_1_3_ReducibilityOfTrivialTopologies
+
+@[expose] public section
 
 namespace QBD.Ch06
 
@@ -1611,7 +1635,11 @@ Type-theoretic certification of the single-strand triviality and framing relaxat
 3.  **Scope Boundary:** Twist relaxation consumes an explicit single-step unwinding premise on positive-twist states. Physical world-tube elasticity and thermal fluctuation timescales remain outside this algebraic Core certificate.
 
 ```lean
-import QBD.Ch06.L6_2_3_ExclusionOfUnbraidedClusters
+module
+
+public import QBD.Ch06.L6_2_3_ExclusionOfUnbraidedClusters
+
+@[expose] public section
 
 namespace QBD.Ch06
 
@@ -1740,7 +1768,11 @@ Type-theoretic certification of the abelian structure of the two-strand braid gr
 3.  **Scope Boundary:** Topological closure of multiplicative images in Hausdorff groups is certified separately in **Type-Theoretic Validation via Lean 4 and Mathlib** <Ref id="6.2.5.3" label="§6.2.5.3" />. Identification with non-abelian gauge representations remains an algebraic consequence.
 
 ```lean
-import QBD.Ch06.L6_1_3_ReducibilityOfTrivialTopologies
+module
+
+public import QBD.Ch06.L6_1_3_ReducibilityOfTrivialTopologies
+
+@[expose] public section
 
 namespace QBD.Ch06
 
@@ -1863,8 +1895,12 @@ Type-theoretic certification of the commutativity for topological closures of tw
 3.  **Scope Boundary:** Continuity of multiplication and Hausdorff separation are supplied as topological hypotheses on the target group. Specific physical gauge-group embeddings remain outside this general topological commutativity certificate.
 
 ```lean
-import QBD.Ch06.L6_2_5_ExclusionOfTwoRibbon
-import Mathlib.Topology.Algebra.Monoid
+module
+
+public import QBD.Ch06.L6_2_5_ExclusionOfTwoRibbon
+public import Mathlib.Topology.Algebra.Monoid
+
+@[expose] public section
 
 open QBD.Ch06 Set
 
@@ -2058,7 +2094,7 @@ Results (normalized to n=3):
 ```
 
 **Conclusion:**
-For the assigned unit cost and $\beta_c=\ln 2$, the model computes the ratio $P_n/P_3=e^{-(n-3)/\beta_c}$. The three-ribbon row is the normalization reference. The ratios are approximately $0.236$ for $n=4$, $0.0558$ for $n=5$, and $0.000737$ for $n=8$, corresponding to the tabulated suppression factors. These numbers are a comparison at the supplied costs and equal weights per modeled label. Physical formation abundances would also depend on the costs and multiplicities of the admitted graph states (**Exclusion of Higher Order Configurations (n > 3)** <Ref id="6.2.6.1" label="§6.2.6.1" />).
+For the assigned unit cost and $\beta_c=\ln 2$, the model computes the ratio $P_n/P_3=e^{-(n-3)/\beta_c}$. The three-ribbon row is the normalization reference. The ratios are approximately $0.236$ for $n=4$, $0.0558$ for $n=5$, and $0.000737$ for $n=8$, corresponding to the tabulated suppression factors. These numbers are a comparison at the supplied costs and equal weights per modeled label. Physical formation abundances would also depend on the costs and multiplicities of the admitted graph states (**Exclusion of Higher Order Configurations (n > 3)** <Ref id="6.2.6.1" label="§6.2.6.1" />). The numerical results validate the derivation in the Proof.
 
 **In Plain English:**  
 Section 6.2.6.2 formalizes the properties of the QBD calculation regarding entropic exclusion simulation.
@@ -2077,9 +2113,13 @@ Type-theoretic certification of the higher-order Boltzmann suppression and diago
 3.  **Scope Boundary:** Boltzmann suppression assumes equal multiplicity and positive crossing cost and temperature. Non-equal degeneracy factors and full continuum field-theoretic renormalization remain outside this statistical certificate.
 
 ```lean
-import QBDMathlib.Ch06.Defs
-import QBD.Ch06.BraidAlgebra
-import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+module
+
+public import QBDMathlib.Ch06.Defs
+public import QBD.Ch06.BraidAlgebra
+public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+
+@[expose] public section
 
 namespace QBDMathlib.Ch06
 
@@ -2200,12 +2240,16 @@ Type-theoretic certification of the formal assembly isolating three strands as t
 3.  **Scope Boundary:** Boltzmann optimality assumes equal multiplicity and positive crossing cost and temperature. Identifying the three-strand braid with physical fermions, prime world-tubes, and explicit $SU(3)$ codespace states remains a physical postulate outside this algebraic-statistical assembly.
 
 ```lean
-import QBD.Ch06.L6_2_3_ExclusionOfUnbraidedClusters
-import QBD.Ch06.L6_2_4_ExclusionOfSingleRibbon
-import QBDMathlib.Ch06.L6_2_5_ExclusionOfTwoRibbon
-import QBD.Ch06.ThreeStrand
-import QBD.Ch06.L6_3_4_LinearScalingOfCrossings
-import QBDMathlib.Ch06.L6_2_6_ExclusionOfHigherOrder
+module
+
+public import QBD.Ch06.L6_2_3_ExclusionOfUnbraidedClusters
+public import QBD.Ch06.L6_2_4_ExclusionOfSingleRibbon
+public import QBDMathlib.Ch06.L6_2_5_ExclusionOfTwoRibbon
+public import QBD.Ch06.ThreeStrand
+public import QBD.Ch06.L6_3_4_LinearScalingOfCrossings
+public import QBDMathlib.Ch06.L6_2_6_ExclusionOfHigherOrder
+
+@[expose] public section
 
 open QBD.Ch06
 
@@ -2406,7 +2450,11 @@ Type-theoretic certification of the minimal crossing existence, linear quanta sc
 3.  **Scope Boundary:** Crossing complexity is evaluated on minimal words in the Artin presentation with fixed per-crossing cost. Non-positive minimal words and graph-level 3-cycle bridge realization are outside this algebraic Core certificate.
 
 ```lean
-import QBD.Ch06.BraidAlgebra
+module
+
+public import QBD.Ch06.BraidAlgebra
+
+@[expose] public section
 
 namespace QBD.Ch06
 
@@ -2682,7 +2730,11 @@ Type-theoretic certification of the quadratic torsional scaling and pairwise twi
 3.  **Scope Boundary:** The combinatorial derivation assumes fixed unit interaction cost per twist pair. Physical coupling constants and continuum elastic stress tensors remain outside this discrete counting Core certificate.
 
 ```lean
-import QBD.Ch06.Defs
+module
+
+public import QBD.Ch06.Defs
+
+@[expose] public section
 
 namespace QBD.Ch06
 
@@ -2856,8 +2908,12 @@ Type-theoretic certification of the zero-entropy free-energy collapse and sublin
 3.  **Scope Boundary:** Asymptotic negligibility assumes polynomial growth of microstate multiplicity at fixed finite temperature. Exponentially proliferating disordered sectors remain outside this protected-codespace certificate.
 
 ```lean
-import QBDMathlib.Ch06.Defs
-import Mathlib.Analysis.SpecificLimits.Basic
+module
+
+public import QBDMathlib.Ch06.Defs
+public import Mathlib.Analysis.SpecificLimits.Basic
+
+@[expose] public section
 
 open Filter Asymptotics
 open scoped Topology
@@ -3032,10 +3088,14 @@ Type-theoretic certification of the formal assembly combining crossing complexit
 3.  **Scope Boundary:** The mass formula holds in the converted Helmholtz free-energy model with supplied conversion coefficient. Identifying this geometric free-energy functional with physical inertial mass remains a model postulate outside this assembly.
 
 ```lean
-import QBD.Ch06.L6_3_4_LinearScalingOfCrossings
-import QBD.Ch06.L6_3_5_QuadraticScalingOfTorsion
-import QBDMathlib.Ch06.L6_3_6_EntropyNegligibility
-import Mathlib.Data.Nat.Choose.Basic
+module
+
+public import QBD.Ch06.L6_3_4_LinearScalingOfCrossings
+public import QBD.Ch06.L6_3_5_QuadraticScalingOfTorsion
+public import QBDMathlib.Ch06.L6_3_6_EntropyNegligibility
+public import Mathlib.Data.Nat.Choose.Basic
+
+@[expose] public section
 
 open QBD.Ch06
 open scoped Topology
@@ -3266,7 +3326,7 @@ Section 6.4.3.1 formalizes the properties of the QBD proof regarding local horiz
 :::note[**Finite-run comparison via a visibility cutoff and biased steps**]
 :::
 
-The example illustrates a stochastic navigation rule with a fixed visibility cutoff, alongside the separate support bound in **Local Horizon** <Ref id="6.4.3.1" label="§6.4.3.1" />. It uses the following protocols:
+The example illustrates a stochastic navigation rule with a fixed visibility cutoff, alongside the separate support bound in **Local Horizon** <Ref id="6.4.3.1" label="§6.4.3.1" />. It is based on the following protocols:
 
 1.  **Space Definition:** The algorithm tracks a one-dimensional progress coordinate reflected at zero. Outside the visibility cutoff it advances with probability $1/3$ and attempts to retreat with probability $2/3$.
 2.  **Agent Logic:** The protocol defines two traversal agents: a Local Agent that selects moves stochastically based on a limited horizon radius $R$, and a Global Agent that selects the optimal path to the solution state.
@@ -3376,7 +3436,7 @@ Final Progress:             2/50
 ```
 
 **Conclusion:**
-The directed comparison reaches the target in 50 steps. With the reported seed, the local walker ends at $2/50$ after 20,000 steps without reaching the exit. Outside visibility and away from the reflecting boundary, its mean step is $(1/3)(+1)+(2/3)(-1)=-1/3$. This finite-run example illustrates the assigned bias. The model still permits escape, since 45 consecutive advances from zero would bring the exit into view and the remaining five steps would be directed. A bound on escape through the modeled paths would require their probabilities and a separate path-count estimate (**Global Unwinding Barrier** <Ref id="6.4.4" label="§6.4.4" />).
+The directed comparison reaches the target in 50 steps. With the reported seed, the local walker ends at $2/50$ after 20,000 steps without reaching the exit. Outside visibility and away from the reflecting boundary, its mean step is $(1/3)(+1)+(2/3)(-1)=-1/3$. This finite-run example illustrates the assigned bias. The model still permits escape, since 45 consecutive advances from zero would bring the exit into view and the remaining five steps would be directed. A bound on escape through the modeled paths would require their probabilities and a separate path-count estimate (**Global Unwinding Barrier** <Ref id="6.4.4" label="§6.4.4" />). The numerical results validate the derivation in the Proof.
 
 **In Plain English:**  
 Section 6.4.3.2 formalizes the properties of the QBD calculation regarding horizon simulation.
@@ -3395,8 +3455,12 @@ Type-theoretic certification of the overlapping support-chain diameter bound and
 3.  **Scope Boundary:** Support-chain reach assumes a common reference metric across the chain. Continuum Gauss-integral invariance under ambient isotopy remains outside this discrete metric Core certificate.
 
 ```lean
-import QBD.Ch06.Defs
-import QBD.Ch05.L5_5_2_StrictLocality
+module
+
+public import QBD.Ch06.Defs
+public import QBD.Ch05.L5_5_2_StrictLocality
+
+@[expose] public section
 
 namespace QBD.Ch06
 
@@ -3538,7 +3602,11 @@ Type-theoretic certification of the discrete progress bounds, linear barrier exc
 3.  **Scope Boundary:** The writhe step bound applies to chains of local Artin equivalence and single-crossing edits. Real-valued exponential suppression and logarithmic-versus-linear scale separation are certified separately in **Type-Theoretic Validation via Lean 4 and Mathlib** <Ref id="6.4.4.3" label="§6.4.4.3" />.
 
 ```lean
-import QBD.Ch06.BraidAlgebra
+module
+
+public import QBD.Ch06.BraidAlgebra
+
+@[expose] public section
 
 namespace QBD.Ch06
 
@@ -3630,9 +3698,13 @@ Type-theoretic certification of the real traversal step bounds, exponential unwi
 3.  **Scope Boundary:** Path-level exponential bounds consume conditional step acceptance weights for each prescribed traversal. Summing over multiple escape channels and repeated attempts is assembled separately in **Type-Theoretic Validation via Lean 4 and Mathlib** <Ref id="6.4.5.1" label="§6.4.5.1" />.
 
 ```lean
-import QBD.Ch06.L6_4_4_GlobalUnwindingBarrier
-import QBDMathlib.Ch06.Defs
-import Mathlib.Algebra.Order.Floor.Semiring
+module
+
+public import QBD.Ch06.L6_4_4_GlobalUnwindingBarrier
+public import QBDMathlib.Ch06.Defs
+public import Mathlib.Algebra.Order.Floor.Semiring
+
+@[expose] public section
 
 namespace QBDMathlib.Ch06
 
@@ -3815,10 +3887,14 @@ Type-theoretic certification of the formal assembly bounding multi-channel escap
 3.  **Scope Boundary:** The probability theorem consumes a finite covering family of escape events and conditional acceptance weights for each prescribed path. Full non-perturbative continuum instanton calculations remain outside this discrete-path stability assembly.
 
 ```lean
-import QBD.Ch06.L6_1_5_TopologicalBarrier
-import QBD.Ch06.L6_4_3_LocalHorizon
-import QBDMathlib.Ch06.L6_4_4_GlobalUnwindingBarrier
-import Mathlib.MeasureTheory.Measure.Real
+module
+
+public import QBD.Ch06.L6_1_5_TopologicalBarrier
+public import QBD.Ch06.L6_4_3_LocalHorizon
+public import QBDMathlib.Ch06.L6_4_4_GlobalUnwindingBarrier
+public import Mathlib.MeasureTheory.Measure.Real
+
+@[expose] public section
 
 open QBD.Ch06 MeasureTheory
 

@@ -1,0 +1,5 @@
+module
+
+public import QBDMathlib.Ch01.L1_3_5_ShannonEntropy
+public import QBDMathlib.Ch01.L1_3_8_SupertaskImpossibility
+public import QBDMathlib.Ch01.L1_3_10_DepartureAfterInfiniteHold

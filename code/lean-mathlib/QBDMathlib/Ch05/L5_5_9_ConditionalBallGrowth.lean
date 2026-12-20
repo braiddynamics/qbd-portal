@@ -1,6 +1,10 @@
-import QBDMathlib.Ch05.Defs
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.MeasureTheory.Measure.LevyProkhorovMetric
+module
+
+public import QBDMathlib.Ch05.Defs
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.MeasureTheory.Measure.LevyProkhorovMetric
+
+@[expose] public section
 
 open Filter MeasureTheory Metric Set
 open scoped Topology ENNReal

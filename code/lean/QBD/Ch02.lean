@@ -1,36 +1,38 @@
-import QBD.Ch02.Defs
-import QBD.Ch02.FiniteModels
-import QBD.Ch02.L2_2_2_PathologyOfSelfLoops
-import QBD.Ch02.L2_2_3_ThermodynamicNullity
-import QBD.Ch02.L2_3_3_GeometricQuantum
-import QBD.Ch02.L2_3_4_PrincipleOfUniqueCausality
-import QBD.Ch02.L2_3_5_LexicographicPotential
-import QBD.Ch02.L2_3_6_WellFoundedness
-import QBD.Ch02.L2_4_2_ConstructorConfluence
-import QBD.Ch02.L2_4_3_ChordlessnessOfMaximalCycles
-import QBD.Ch02.L2_4_4_ReductionViaDeletion
-import QBD.Ch02.L2_4_5_DecreaseInParallelUpdates
-import QBD.Ch02.L2_4_6_SequentialConstructorDiamond
-import QBD.Ch02.L2_5_2_IndependenceCaseA
-import QBD.Ch02.L2_5_3_IndependenceCaseB
-import QBD.Ch02.L2_5_4_RawProposalIndependence
-import QBD.Ch02.L2_6_2_EffectiveInfluence
-import QBD.Ch02.L2_6_3_StrictTimestamps
-import QBD.Ch02.L2_6_4_FailureOfReflexivity
-import QBD.Ch02.L2_6_5_FailureOfAsymmetry
-import QBD.Ch02.L2_6_6_CausalAcyclicityVsSpatialTriangulation
-import QBD.Ch02.L2_6_7_LeastConstructiveCountermodel
-import QBD.Ch02.L2_6_8_LeastStaticCountermodel
-import QBD.Ch02.L2_7_3_FiniteRadiusIndistinguishability
-import QBD.Ch02.L2_7_4_BoundedReverseWitnessMisses
-import QBD.Ch02.L2_7_5_ExactPosetInvariance
-import QBD.Ch02.L2_7_6_IndependenceOfAxiom3
-import QBD.Ch02.L2_7_7_LoopErasureOfReverseWitnesses
-import QBD.Ch02.L2_7_8_BatchCausalPreservation
-import QBD.Ch02.L2_7_9_FirstTickCausalityOnGradedGraphs
-import QBD.Ch02.T2_2_1_InsufficiencyOfAntisymmetry
-import QBD.Ch02.T2_3_2_GeometricConstructibility
-import QBD.Ch02.T2_4_1_GeneralCycleDecomposition
-import QBD.Ch02.T2_5_1_IndependenceOfAxioms1And2
-import QBD.Ch02.T2_6_1_InadequacyOfLocalAxioms
-import QBD.Ch02.T2_7_2_CausalAdmissionOfChordBatches
+module
+
+public import QBD.Ch02.Defs
+public import QBD.Ch02.FiniteModels
+public import QBD.Ch02.L2_2_2_PathologyOfSelfLoops
+public import QBD.Ch02.L2_2_3_ThermodynamicNullity
+public import QBD.Ch02.L2_3_3_GeometricQuantum
+public import QBD.Ch02.L2_3_4_PrincipleOfUniqueCausality
+public import QBD.Ch02.L2_3_5_LexicographicPotential
+public import QBD.Ch02.L2_3_6_WellFoundedness
+public import QBD.Ch02.L2_4_2_ConstructorConfluence
+public import QBD.Ch02.L2_4_3_ChordlessnessOfMaximalCycles
+public import QBD.Ch02.L2_4_4_ReductionViaDeletion
+public import QBD.Ch02.L2_4_5_DecreaseInParallelUpdates
+public import QBD.Ch02.L2_4_6_SequentialConstructorDiamond
+public import QBD.Ch02.L2_5_2_IndependenceCaseA
+public import QBD.Ch02.L2_5_3_IndependenceCaseB
+public import QBD.Ch02.L2_5_4_RawProposalIndependence
+public import QBD.Ch02.L2_6_2_EffectiveInfluence
+public import QBD.Ch02.L2_6_3_StrictTimestamps
+public import QBD.Ch02.L2_6_4_FailureOfReflexivity
+public import QBD.Ch02.L2_6_5_FailureOfAsymmetry
+public import QBD.Ch02.L2_6_6_CausalAcyclicityVsSpatialTriangulation
+public import QBD.Ch02.L2_6_7_LeastConstructiveCountermodel
+public import QBD.Ch02.L2_6_8_LeastStaticCountermodel
+public import QBD.Ch02.L2_7_3_FiniteRadiusIndistinguishability
+public import QBD.Ch02.L2_7_4_BoundedReverseWitnessMisses
+public import QBD.Ch02.L2_7_5_ExactPosetInvariance
+public import QBD.Ch02.L2_7_6_IndependenceOfAxiom3
+public import QBD.Ch02.L2_7_7_LoopErasureOfReverseWitnesses
+public import QBD.Ch02.L2_7_8_BatchCausalPreservation
+public import QBD.Ch02.L2_7_9_FirstTickCausalityOnGradedGraphs
+public import QBD.Ch02.T2_2_1_InsufficiencyOfAntisymmetry
+public import QBD.Ch02.T2_3_2_GeometricConstructibility
+public import QBD.Ch02.T2_4_1_GeneralCycleDecomposition
+public import QBD.Ch02.T2_5_1_IndependenceOfAxioms1And2
+public import QBD.Ch02.T2_6_1_InadequacyOfLocalAxioms
+public import QBD.Ch02.T2_7_2_CausalAdmissionOfChordBatches

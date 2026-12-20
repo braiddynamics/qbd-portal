@@ -1,5 +1,9 @@
-import QBDMathlib.Ch05.L5_1_3_CorrelationDecay
-import QBD.Ch05.L5_5_4_DistinctIncidentDeletionBound
+module
+
+public import QBDMathlib.Ch05.L5_1_3_CorrelationDecay
+public import QBD.Ch05.L5_5_4_DistinctIncidentDeletionBound
+
+@[expose] public section
 
 open QBD
 open scoped BigOperators
@@ -88,7 +92,7 @@ theorem graph_long_cycle_tail {N D : ℕ} (G : FinDiGraph N)
             have h : (rootedSimpleCycles G (cutoff + n) v).length ≤ D ^ (cutoff + n) :=
               (List.length_filter_le _ _).trans (rooted_directed_walk_count G degree (cutoff + n) v)
             exact_mod_cast h) (pow_nonneg pNonneg _))
-      _ = _ := by simp [mul_pow, nsmul_eq_mul, mul_assoc]
+      _ = _ := by simp [mul_pow, nsmul_eq_mul]
   apply geometric_envelope term _ (N : ℝ) ((D : ℝ) * p) cutoff
     (mul_nonneg (by positivity) pNonneg) subcritical _ le_rfl bound
   apply Summable.of_nonneg_of_le termNonneg bound

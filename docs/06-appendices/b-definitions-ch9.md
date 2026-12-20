@@ -1207,7 +1207,11 @@ Type-theoretic certification of the five-strand distant Artin commutativity and 
 3.  **Scope Boundary:** This Core module certifies discrete braid-word and register commutativity; commuting skew-Hermitian generators induced by commuting one-parameter unitary groups are certified separately in **Type-Theoretic Validation via Lean 4 and Mathlib** <Ref id="9.2.10.2" label="§9.2.10.2" />.
 
 ```lean
-import QBD.Ch09.Defs
+module
+
+public import QBD.Ch09.Defs
+
+@[expose] public section
 
 namespace QBD.Ch09
 
@@ -1353,7 +1357,11 @@ Type-theoretic certification of the lifted five-strand Artin and Yang-Baxter rel
 3.  **Scope Boundary:** The Core proof covers reversible basis permutations and their linear action on register coefficients. Encoded complex matrix-unit commutation is verified in the Mathlib unification assembly.
 
 ```lean
-import QBD.Ch09.L9_2_5_DistantCommutativity
+module
+
+public import QBD.Ch09.L9_2_5_DistantCommutativity
+
+@[expose] public section
 
 namespace QBD.Ch09
 
@@ -1603,7 +1611,7 @@ Section 9.2.7.1 formalizes the properties of the QBD proof regarding diagonal en
 :::note[**Verification of Diagonal Intertwining on Both Encodings via Exact Arithmetic**]
 :::
 
-Verification of the relations established in the **Diagonal Encoded Action** <Ref id="9.2.7.1" label="§9.2.7.1" /> is based on the following protocols: The graph inputs are exactly the two defined candidate word families (**Candidate Ribbon Encoding** <Ref id="9.2.2" label="§9.2.2" />).
+Verification of the relations established in the **Diagonal Encoded Action** <Ref id="9.2.7.1" label="§9.2.7.1" /> is based on the following protocols: The graph inputs are exactly the two defined candidate word families (**Candidate Ribbon Encoding** <Ref id="9.2.2" label="§9.2.2" />). This numerical verification is based on the following protocols:
 
 1.  **Encoding:** The standalone calculation builds the five $35$-vertex occupation patch graphs and the five $130$-vertex signed-rung graphs with active bits defined relative to the baseline `0x99`.
 2.  **Comparison:** Exact sparse matrix and rational evaluations check $\widehat N_r|G_j\rangle = \delta_{rj}|G_j\rangle$ and verify the intertwining identities $\widehat Z_k W = W Z_k$ across all four adjacent pairs $k = 1, \ldots, 4$.
@@ -1753,7 +1761,11 @@ Type-theoretic certification of the diagonal occupation-number, rung-number, and
 3.  **Scope Boundary:** Intertwining is certified on the finite discrete occupation and rung basis states. Continuous complex phase exponentials are certified separately in the Mathlib control-correspondence module.
 
 ```lean
-import QBD.Ch09.Defs
+module
+
+public import QBD.Ch09.Defs
+
+@[expose] public section
 
 namespace QBD.Ch09
 
@@ -2033,7 +2045,7 @@ Section 9.2.8.1 formalizes the properties of the QBD proof regarding diagonal se
 :::note[**Verification of Zero Off-Code Action via Exact Arithmetic**]
 :::
 
-Verification of the relations established in the **Diagonal Sector Preservation** <Ref id="9.2.8.1" label="§9.2.8.1" /> is based on the following protocols: The zero-leakage calculation uses the same five selected words and isometry (**Candidate Ribbon Encoding** <Ref id="9.2.2" label="§9.2.2" />).
+Verification of the relations established in the **Diagonal Sector Preservation** <Ref id="9.2.8.1" label="§9.2.8.1" /> is based on the following protocols: The zero-leakage calculation uses the same five selected words and isometry (**Candidate Ribbon Encoding** <Ref id="9.2.2" label="§9.2.2" />). This numerical verification is based on the following protocols:
 
 1.  **Encoding:** The standalone calculation fixes the $5$-state isometry $W$ and projector $P_5 = WW^\dagger$ over the $32$-dimensional occupation register alongside the five $40$-bit rung codewords.
 2.  **Comparison:** Exact symbolic arithmetic evaluates $(I - P_5)\widehat Z_k W = 0$, $[P_5, \widehat Z_k] = 0$, and $e^{it\widehat Z_k}W = W e^{itZ_k}$ on the occupation register, and verifies operator bounds and off-code orthogonality across single-bit flip perturbations of the rung codewords.
@@ -2128,7 +2140,11 @@ Type-theoretic certification of the code-sector projector idempotence and off-co
 3.  **Scope Boundary:** Sector preservation is certified for diagonal encoded actions on finite discrete basis states. Off-diagonal exchange invariance within the full codespace is certified via Mathlib in the control-correspondence module.
 
 ```lean
-import QBD.Ch09.L9_2_7_DiagonalEncodedAction
+module
+
+public import QBD.Ch09.L9_2_7_DiagonalEncodedAction
+
+@[expose] public section
 
 namespace QBD.Ch09
 
@@ -2275,7 +2291,7 @@ Section 9.2.9.1 formalizes the properties of the QBD proof regarding constraint 
 :::note[**Verification of Signed Stabilizer Commutation via Exact Arithmetic**]
 :::
 
-Verification of the relations established in the **Constraint Compatibility** <Ref id="9.2.9.1" label="§9.2.9.1" /> is based on the following protocols: The reference signs and module words are fixed by the candidate data (**Candidate Ribbon Encoding** <Ref id="9.2.2" label="§9.2.2" />).
+Verification of the relations established in the **Constraint Compatibility** <Ref id="9.2.9.1" label="§9.2.9.1" /> is based on the following protocols: The reference signs and module words are fixed by the candidate data (**Candidate Ribbon Encoding** <Ref id="9.2.2" label="§9.2.2" />). This numerical verification is based on the following protocols:
 
 1.  **Encoding:** The standalone calculation fixes the five signed-rung codewords relative to `0x99` and constructs all $35$ signed stabilizer checks $S_{rm}$.
 2.  **Comparison:** Bitwise parity evaluation tests $S_{rm}|G_j\rangle = +|G_j\rangle$ across all five codewords and checks Pauli-$Z$ XOR commutativity across all $40$ edge bits.
@@ -2333,7 +2349,11 @@ Type-theoretic certification of the validity-predicate commutation and signed st
 3.  **Scope Boundary:** Compatibility is verified for discrete signed rung checks on the encoded five-ribbon basis. Hardware-level error rates under noisy physical gates remain outside this algebraic stabilizer certificate.
 
 ```lean
-import QBD.Ch09.L9_2_8_DiagonalSectorPreservation
+module
+
+public import QBD.Ch09.L9_2_8_DiagonalSectorPreservation
+
+@[expose] public section
 
 namespace QBD.Ch09
 
@@ -2801,7 +2821,7 @@ Section 9.2.11.1 formalizes the properties of the QBD proof regarding closed lie
 :::note[**Verification of Exact SU(5) Closure via Exact Arithmetic**]
 :::
 
-Verification of the relations established in the **Closed Lie Algebra** <Ref id="9.2.11.1" label="§9.2.11.1" /> is based on the following protocols: The input is the enlarged adjacent matrix family at five coordinates (**Adjacent Generator Family** <Ref id="8.2.1" label="§8.2.1" />).
+Verification of the relations established in the **Closed Lie Algebra** <Ref id="9.2.11.1" label="§9.2.11.1" /> is based on the following protocols: The input is the enlarged adjacent matrix family at five coordinates (**Adjacent Generator Family** <Ref id="8.2.1" label="§8.2.1" />). This numerical verification is based on the following protocols:
 
 1.  **Encoding:** The standalone calculation defines $A_1, \ldots, A_4$ and $C_1, \ldots, C_4$ in $M_5(\mathbb{C})$ and computes all nested commutators $B_k, F_{pq}, S_{pq}, H_p$ from the proof construction.
 2.  **Comparison:** Exact rational rank verification confirms $\dim_{\mathbb{R}} \operatorname{span}\{F_{pq}, S_{pq}, H_p\} = 24$ along with the $8 + 3 + 1 + 12$ block split and zero symbolic residual $R - M = 0$ for an arbitrary $M \in \mathfrak{su}(5)$.
@@ -2918,11 +2938,6 @@ attribute [local instance 100] LieRing.ofAssociativeRing
 noncomputable section
 set_option maxHeartbeats 4000000
 set_option maxRecDepth 4000
-
--- Keep the certificate's original exhaustive tactic scripts during migration.
-set_option linter.unusedTactic false
-set_option linter.unreachableTactic false
-set_option linter.unnecessarySeqFocus false
 
 namespace QBDMathlib.Ch09
 
@@ -3085,7 +3100,7 @@ def coord24 (m : M) : Fin 24 → ℝ := fun t =>
 theorem coord24_synth24 (v : Fin 24 → ℝ) : coord24 (synth24 v) = v := by
   ext t
   fin_cases t <;>
-    norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, coord24, synth24, basis24, F, S, H, E_apply, Matrix.single_apply, Fin.sum_univ_succ] <;> rfl
+    norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, coord24, synth24, basis24, F, S, H, E_apply, Matrix.single_apply, Fin.sum_univ_succ]
 
 theorem synth24_reconstruct (m : M) (hm : m ∈ su5) : synth24 (coord24 m) = m := by
   have hre (i j : Fin 5) : (m j i).re = -(m i j).re := by
@@ -3105,55 +3120,46 @@ theorem synth24_reconstruct (m : M) (hm : m ∈ su5) : synth24 (coord24 m) = m :
     have he := hre 0 0
     norm_num [Fin.succ, pow_succ, Fin.ofNat] at hr hi hd he ht
     apply Complex.ext <;>
-      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth24, coord24] <;>
-      linarith
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth24, coord24]
+    linarith
 
   · change synth24 (coord24 m) 0 1 = m 0 1
     have hr := hre 0 1
     have hi := him 0 1
     have hd := hre 0 0
     have he := hre 1 1
-    norm_num [Fin.succ, pow_succ, Fin.ofNat] at hr hi hd he ht
     apply Complex.ext <;>
-      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth24, coord24] <;>
-      linarith
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth24, coord24]
 
   · change synth24 (coord24 m) 0 2 = m 0 2
     have hr := hre 0 2
     have hi := him 0 2
     have hd := hre 0 0
     have he := hre 2 2
-    norm_num [Fin.succ, pow_succ, Fin.ofNat] at hr hi hd he ht
     apply Complex.ext <;>
-      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth24, coord24] <;>
-      linarith
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth24, coord24]
 
   · change synth24 (coord24 m) 0 3 = m 0 3
     have hr := hre 0 3
     have hi := him 0 3
     have hd := hre 0 0
     have he := hre 3 3
-    norm_num [Fin.succ, pow_succ, Fin.ofNat] at hr hi hd he ht
     apply Complex.ext <;>
-      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth24, coord24] <;>
-      linarith
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth24, coord24]
 
   · change synth24 (coord24 m) 0 4 = m 0 4
     have hr := hre 0 4
     have hi := him 0 4
     have hd := hre 0 0
     have he := hre 4 4
-    norm_num [Fin.succ, pow_succ, Fin.ofNat] at hr hi hd he ht
     apply Complex.ext <;>
-      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth24, coord24] <;>
-      linarith
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth24, coord24]
 
   · change synth24 (coord24 m) 1 0 = m 1 0
     have hr := hre 1 0
     have hi := him 1 0
     have hd := hre 1 1
     have he := hre 0 0
-    norm_num [Fin.succ, pow_succ, Fin.ofNat] at hr hi hd he ht
     apply Complex.ext <;>
       norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth24, coord24] <;>
       linarith
@@ -3165,45 +3171,38 @@ theorem synth24_reconstruct (m : M) (hm : m ∈ su5) : synth24 (coord24 m) = m :
     have he := hre 1 1
     norm_num [Fin.succ, pow_succ, Fin.ofNat] at hr hi hd he ht
     apply Complex.ext <;>
-      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth24, coord24] <;>
-      linarith
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth24, coord24]
+    linarith
 
   · change synth24 (coord24 m) 1 2 = m 1 2
     have hr := hre 1 2
     have hi := him 1 2
     have hd := hre 1 1
     have he := hre 2 2
-    norm_num [Fin.succ, pow_succ, Fin.ofNat] at hr hi hd he ht
     apply Complex.ext <;>
-      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth24, coord24] <;>
-      linarith
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth24, coord24]
 
   · change synth24 (coord24 m) 1 3 = m 1 3
     have hr := hre 1 3
     have hi := him 1 3
     have hd := hre 1 1
     have he := hre 3 3
-    norm_num [Fin.succ, pow_succ, Fin.ofNat] at hr hi hd he ht
     apply Complex.ext <;>
-      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth24, coord24] <;>
-      linarith
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth24, coord24]
 
   · change synth24 (coord24 m) 1 4 = m 1 4
     have hr := hre 1 4
     have hi := him 1 4
     have hd := hre 1 1
     have he := hre 4 4
-    norm_num [Fin.succ, pow_succ, Fin.ofNat] at hr hi hd he ht
     apply Complex.ext <;>
-      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth24, coord24] <;>
-      linarith
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth24, coord24]
 
   · change synth24 (coord24 m) 2 0 = m 2 0
     have hr := hre 2 0
     have hi := him 2 0
     have hd := hre 2 2
     have he := hre 0 0
-    norm_num [Fin.succ, pow_succ, Fin.ofNat] at hr hi hd he ht
     apply Complex.ext <;>
       norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth24, coord24] <;>
       linarith
@@ -3213,7 +3212,6 @@ theorem synth24_reconstruct (m : M) (hm : m ∈ su5) : synth24 (coord24 m) = m :
     have hi := him 2 1
     have hd := hre 2 2
     have he := hre 1 1
-    norm_num [Fin.succ, pow_succ, Fin.ofNat] at hr hi hd he ht
     apply Complex.ext <;>
       norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth24, coord24] <;>
       linarith
@@ -3225,35 +3223,30 @@ theorem synth24_reconstruct (m : M) (hm : m ∈ su5) : synth24 (coord24 m) = m :
     have he := hre 2 2
     norm_num [Fin.succ, pow_succ, Fin.ofNat] at hr hi hd he ht
     apply Complex.ext <;>
-      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth24, coord24] <;>
-      linarith
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth24, coord24]
+    linarith
 
   · change synth24 (coord24 m) 2 3 = m 2 3
     have hr := hre 2 3
     have hi := him 2 3
     have hd := hre 2 2
     have he := hre 3 3
-    norm_num [Fin.succ, pow_succ, Fin.ofNat] at hr hi hd he ht
     apply Complex.ext <;>
-      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth24, coord24] <;>
-      linarith
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth24, coord24]
 
   · change synth24 (coord24 m) 2 4 = m 2 4
     have hr := hre 2 4
     have hi := him 2 4
     have hd := hre 2 2
     have he := hre 4 4
-    norm_num [Fin.succ, pow_succ, Fin.ofNat] at hr hi hd he ht
     apply Complex.ext <;>
-      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth24, coord24] <;>
-      linarith
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth24, coord24]
 
   · change synth24 (coord24 m) 3 0 = m 3 0
     have hr := hre 3 0
     have hi := him 3 0
     have hd := hre 3 3
     have he := hre 0 0
-    norm_num [Fin.succ, pow_succ, Fin.ofNat] at hr hi hd he ht
     apply Complex.ext <;>
       norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth24, coord24] <;>
       linarith
@@ -3263,7 +3256,6 @@ theorem synth24_reconstruct (m : M) (hm : m ∈ su5) : synth24 (coord24 m) = m :
     have hi := him 3 1
     have hd := hre 3 3
     have he := hre 1 1
-    norm_num [Fin.succ, pow_succ, Fin.ofNat] at hr hi hd he ht
     apply Complex.ext <;>
       norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth24, coord24] <;>
       linarith
@@ -3273,7 +3265,6 @@ theorem synth24_reconstruct (m : M) (hm : m ∈ su5) : synth24 (coord24 m) = m :
     have hi := him 3 2
     have hd := hre 3 3
     have he := hre 2 2
-    norm_num [Fin.succ, pow_succ, Fin.ofNat] at hr hi hd he ht
     apply Complex.ext <;>
       norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth24, coord24] <;>
       linarith
@@ -3285,25 +3276,22 @@ theorem synth24_reconstruct (m : M) (hm : m ∈ su5) : synth24 (coord24 m) = m :
     have he := hre 3 3
     norm_num [Fin.succ, pow_succ, Fin.ofNat] at hr hi hd he ht
     apply Complex.ext <;>
-      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth24, coord24] <;>
-      linarith
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth24, coord24]
+    linarith
 
   · change synth24 (coord24 m) 3 4 = m 3 4
     have hr := hre 3 4
     have hi := him 3 4
     have hd := hre 3 3
     have he := hre 4 4
-    norm_num [Fin.succ, pow_succ, Fin.ofNat] at hr hi hd he ht
     apply Complex.ext <;>
-      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth24, coord24] <;>
-      linarith
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth24, coord24]
 
   · change synth24 (coord24 m) 4 0 = m 4 0
     have hr := hre 4 0
     have hi := him 4 0
     have hd := hre 4 4
     have he := hre 0 0
-    norm_num [Fin.succ, pow_succ, Fin.ofNat] at hr hi hd he ht
     apply Complex.ext <;>
       norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth24, coord24] <;>
       linarith
@@ -3313,7 +3301,6 @@ theorem synth24_reconstruct (m : M) (hm : m ∈ su5) : synth24 (coord24 m) = m :
     have hi := him 4 1
     have hd := hre 4 4
     have he := hre 1 1
-    norm_num [Fin.succ, pow_succ, Fin.ofNat] at hr hi hd he ht
     apply Complex.ext <;>
       norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth24, coord24] <;>
       linarith
@@ -3323,7 +3310,6 @@ theorem synth24_reconstruct (m : M) (hm : m ∈ su5) : synth24 (coord24 m) = m :
     have hi := him 4 2
     have hd := hre 4 4
     have he := hre 2 2
-    norm_num [Fin.succ, pow_succ, Fin.ofNat] at hr hi hd he ht
     apply Complex.ext <;>
       norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth24, coord24] <;>
       linarith
@@ -3333,7 +3319,6 @@ theorem synth24_reconstruct (m : M) (hm : m ∈ su5) : synth24 (coord24 m) = m :
     have hi := him 4 3
     have hd := hre 4 4
     have he := hre 3 3
-    norm_num [Fin.succ, pow_succ, Fin.ofNat] at hr hi hd he ht
     apply Complex.ext <;>
       norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth24, coord24] <;>
       linarith
@@ -3516,9 +3501,9 @@ theorem synth24_mem (v : Fin 24 → ℝ) : synth24 v ∈ eight := by
     ext i j
     fin_cases i <;> fin_cases j <;>
       apply Complex.ext <;>
-      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth24, basis24, F, S, H, E_apply, Matrix.single_apply, Fin.sum_univ_succ] <;> first
-      | rfl
-      | (change -v 20 + (-v 21 + (-v 22 + -v 23)) = -v 23 + (-v 22 + (-v 21 + -v 20)); ring)
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth24, basis24, F, S, H, E_apply, Matrix.single_apply, Fin.sum_univ_succ]
+    change -v 20 + (-v 21 + (-v 22 + -v 23)) = -v 23 + (-v 22 + (-v 21 + -v 20))
+    ring
   rw [← heq]
   exact eight.sum_mem fun t _ => eight.smul_mem _ (basis24_mem t)
 
@@ -3621,7 +3606,7 @@ def coord10 (m : M) : Fin 10 → ℝ := fun t =>
 theorem coord10_synth10 (v : Fin 10 → ℝ) : coord10 (synth10 v) = v := by
   ext t
   fin_cases t <;>
-    norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, coord10, synth10, basis10, B, E_apply, Matrix.single_apply, Fin.sum_univ_succ] <;> rfl
+    norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, coord10, synth10, basis10, B, E_apply, Matrix.single_apply, Fin.sum_univ_succ]
 
 theorem four_le_twistedSo : four ≤ twistedSo := by
   apply LieSubalgebra.lieSpan_le.mpr
@@ -3660,8 +3645,8 @@ theorem synth10_reconstruct (m : M) (hm : m ∈ twistedSo) : synth10 (coord10 m)
     norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, conjugate, D, phase, Matrix.mul_apply, Matrix.diagonal_apply,
       Fin.sum_univ_succ, Complex.mul_re, Complex.mul_im] at hr hi hzi hzj
     apply Complex.ext <;>
-      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth10, coord10, basis10, B, E_apply, Matrix.single_apply, Fin.sum_univ_succ] <;>
-      linarith
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth10, coord10, basis10, B, E_apply, Matrix.single_apply, Fin.sum_univ_succ]
+    linarith
   · change synth10 (coord10 m) 0 2 = m 0 2
     have hr := congrArg Complex.re (hs 0 2)
     have hi := congrArg Complex.im (hs 0 2)
@@ -3670,8 +3655,8 @@ theorem synth10_reconstruct (m : M) (hm : m ∈ twistedSo) : synth10 (coord10 m)
     norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, conjugate, D, phase, Matrix.mul_apply, Matrix.diagonal_apply,
       Fin.sum_univ_succ, Complex.mul_re, Complex.mul_im] at hr hi hzi hzj
     apply Complex.ext <;>
-      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth10, coord10, basis10, B, E_apply, Matrix.single_apply, Fin.sum_univ_succ] <;>
-      linarith
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth10, coord10, basis10, B, E_apply, Matrix.single_apply, Fin.sum_univ_succ]
+    linarith
   · change synth10 (coord10 m) 0 3 = m 0 3
     have hr := congrArg Complex.re (hs 0 3)
     have hi := congrArg Complex.im (hs 0 3)
@@ -3680,8 +3665,8 @@ theorem synth10_reconstruct (m : M) (hm : m ∈ twistedSo) : synth10 (coord10 m)
     norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, conjugate, D, phase, Matrix.mul_apply, Matrix.diagonal_apply,
       Fin.sum_univ_succ, Complex.mul_re, Complex.mul_im] at hr hi hzi hzj
     apply Complex.ext <;>
-      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth10, coord10, basis10, B, E_apply, Matrix.single_apply, Fin.sum_univ_succ] <;>
-      linarith
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth10, coord10, basis10, B, E_apply, Matrix.single_apply, Fin.sum_univ_succ]
+    linarith
   · change synth10 (coord10 m) 0 4 = m 0 4
     have hr := congrArg Complex.re (hs 0 4)
     have hi := congrArg Complex.im (hs 0 4)
@@ -3690,8 +3675,8 @@ theorem synth10_reconstruct (m : M) (hm : m ∈ twistedSo) : synth10 (coord10 m)
     norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, conjugate, D, phase, Matrix.mul_apply, Matrix.diagonal_apply,
       Fin.sum_univ_succ, Complex.mul_re, Complex.mul_im] at hr hi hzi hzj
     apply Complex.ext <;>
-      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth10, coord10, basis10, B, E_apply, Matrix.single_apply, Fin.sum_univ_succ] <;>
-      linarith
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth10, coord10, basis10, B, E_apply, Matrix.single_apply, Fin.sum_univ_succ]
+    linarith
   · change synth10 (coord10 m) 1 0 = m 1 0
     have hr := congrArg Complex.re (hs 1 0)
     have hi := congrArg Complex.im (hs 1 0)
@@ -3720,8 +3705,8 @@ theorem synth10_reconstruct (m : M) (hm : m ∈ twistedSo) : synth10 (coord10 m)
     norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, conjugate, D, phase, Matrix.mul_apply, Matrix.diagonal_apply,
       Fin.sum_univ_succ, Complex.mul_re, Complex.mul_im] at hr hi hzi hzj
     apply Complex.ext <;>
-      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth10, coord10, basis10, B, E_apply, Matrix.single_apply, Fin.sum_univ_succ] <;>
-      linarith
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth10, coord10, basis10, B, E_apply, Matrix.single_apply, Fin.sum_univ_succ]
+    linarith
   · change synth10 (coord10 m) 1 3 = m 1 3
     have hr := congrArg Complex.re (hs 1 3)
     have hi := congrArg Complex.im (hs 1 3)
@@ -3730,8 +3715,8 @@ theorem synth10_reconstruct (m : M) (hm : m ∈ twistedSo) : synth10 (coord10 m)
     norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, conjugate, D, phase, Matrix.mul_apply, Matrix.diagonal_apply,
       Fin.sum_univ_succ, Complex.mul_re, Complex.mul_im] at hr hi hzi hzj
     apply Complex.ext <;>
-      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth10, coord10, basis10, B, E_apply, Matrix.single_apply, Fin.sum_univ_succ] <;>
-      linarith
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth10, coord10, basis10, B, E_apply, Matrix.single_apply, Fin.sum_univ_succ]
+    linarith
   · change synth10 (coord10 m) 1 4 = m 1 4
     have hr := congrArg Complex.re (hs 1 4)
     have hi := congrArg Complex.im (hs 1 4)
@@ -3740,8 +3725,8 @@ theorem synth10_reconstruct (m : M) (hm : m ∈ twistedSo) : synth10 (coord10 m)
     norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, conjugate, D, phase, Matrix.mul_apply, Matrix.diagonal_apply,
       Fin.sum_univ_succ, Complex.mul_re, Complex.mul_im] at hr hi hzi hzj
     apply Complex.ext <;>
-      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth10, coord10, basis10, B, E_apply, Matrix.single_apply, Fin.sum_univ_succ] <;>
-      linarith
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth10, coord10, basis10, B, E_apply, Matrix.single_apply, Fin.sum_univ_succ]
+    linarith
   · change synth10 (coord10 m) 2 0 = m 2 0
     have hr := congrArg Complex.re (hs 2 0)
     have hi := congrArg Complex.im (hs 2 0)
@@ -3780,8 +3765,8 @@ theorem synth10_reconstruct (m : M) (hm : m ∈ twistedSo) : synth10 (coord10 m)
     norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, conjugate, D, phase, Matrix.mul_apply, Matrix.diagonal_apply,
       Fin.sum_univ_succ, Complex.mul_re, Complex.mul_im] at hr hi hzi hzj
     apply Complex.ext <;>
-      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth10, coord10, basis10, B, E_apply, Matrix.single_apply, Fin.sum_univ_succ] <;>
-      linarith
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth10, coord10, basis10, B, E_apply, Matrix.single_apply, Fin.sum_univ_succ]
+    linarith
   · change synth10 (coord10 m) 2 4 = m 2 4
     have hr := congrArg Complex.re (hs 2 4)
     have hi := congrArg Complex.im (hs 2 4)
@@ -3790,8 +3775,8 @@ theorem synth10_reconstruct (m : M) (hm : m ∈ twistedSo) : synth10 (coord10 m)
     norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, conjugate, D, phase, Matrix.mul_apply, Matrix.diagonal_apply,
       Fin.sum_univ_succ, Complex.mul_re, Complex.mul_im] at hr hi hzi hzj
     apply Complex.ext <;>
-      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth10, coord10, basis10, B, E_apply, Matrix.single_apply, Fin.sum_univ_succ] <;>
-      linarith
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth10, coord10, basis10, B, E_apply, Matrix.single_apply, Fin.sum_univ_succ]
+    linarith
   · change synth10 (coord10 m) 3 0 = m 3 0
     have hr := congrArg Complex.re (hs 3 0)
     have hi := congrArg Complex.im (hs 3 0)
@@ -3840,8 +3825,8 @@ theorem synth10_reconstruct (m : M) (hm : m ∈ twistedSo) : synth10 (coord10 m)
     norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, conjugate, D, phase, Matrix.mul_apply, Matrix.diagonal_apply,
       Fin.sum_univ_succ, Complex.mul_re, Complex.mul_im] at hr hi hzi hzj
     apply Complex.ext <;>
-      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth10, coord10, basis10, B, E_apply, Matrix.single_apply, Fin.sum_univ_succ] <;>
-      linarith
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth10, coord10, basis10, B, E_apply, Matrix.single_apply, Fin.sum_univ_succ]
+    linarith
   · change synth10 (coord10 m) 4 0 = m 4 0
     have hr := congrArg Complex.re (hs 4 0)
     have hi := congrArg Complex.im (hs 4 0)
@@ -3970,7 +3955,7 @@ theorem synth10_mem (v : Fin 10 → ℝ) : synth10 v ∈ four := by
     ext i j
     fin_cases i <;> fin_cases j <;>
       apply Complex.ext <;>
-      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth10, basis10, B, F, S, H, E_apply, Matrix.single_apply, Fin.sum_univ_succ] <;> first | rfl | ring
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth10, basis10, B, F, S, H, E_apply, Matrix.single_apply, Fin.sum_univ_succ]
   rw [← heq]
   exact four.sum_mem fun t _ => four.smul_mem _ (basis10_mem t)
 
@@ -4929,10 +4914,14 @@ Type-theoretic certification of the formal assembly uniting encoded Artin relati
 3.  **Scope Boundary:** Unification holds under the admitted encoded control correspondence on the five-ribbon logical sector. Concrete dynamical symmetry-breaking potentials and proton-decay rates are formalized in subsequent sections.
 
 ```lean
-import QBDMathlib.Ch09.L9_2_10_EncodedControlCorrespondence
-import QBDMathlib.Ch09.L9_2_11_ClosedLieAlgebra
-import QBDMathlib.Ch09.L9_2_13_AntisymmetricMultiplet
-import QBD.Ch09
+module
+
+public import QBDMathlib.Ch09.L9_2_10_EncodedControlCorrespondence
+public import QBDMathlib.Ch09.L9_2_11_ClosedLieAlgebra
+public import QBDMathlib.Ch09.L9_2_13_AntisymmetricMultiplet
+public import QBD.Ch09
+
+@[expose] public section
 
 namespace QBDMathlib.Ch09
 
@@ -5241,7 +5230,11 @@ Type-theoretic certification of the minimal-crossing preservation and peak-barri
 3.  **Scope Boundary:** The Fox certificate treats the specified local diagrams with a shared exterior. The primality criterion excludes a sum of two nontrivial knots when primality is given for the chosen isotopy and connected sum.
 
 ```lean
-import Std
+module
+
+public import Std
+
+@[expose] public section
 
 namespace QBD.Ch09
 
@@ -5348,7 +5341,7 @@ private theorem fox_cancel : ∀ x y : Fin 3, foxNext x (foxNext x y) = y := by 
 private theorem fox_triangle : ∀ x y z : Fin 3,
     foxNext (foxNext x y) (foxNext x z) = foxNext x (foxNext y z) := by decide
 
-private def FoxCrossing.map (f : A → B) (x : FoxCrossing A) : FoxCrossing B :=
+def FoxCrossing.map (f : A → B) (x : FoxCrossing A) : FoxCrossing B :=
   ⟨f x.over, f x.left, f x.right⟩
 
 private theorem foxColors_map (f : A → B) (c : B → Fin 3) (xs : List (FoxCrossing A)) :
@@ -5422,8 +5415,8 @@ private theorem fox_patch_transfer (d : FoxDiagram) (p : FoxPatch d.arcCount m)
   rw [fox_patch_nontrivial d p hp, fox_patch_nontrivial d q hq]
   exact exists_congr (fun c => and_congr_right fun _ => and_congr_right fun _ => h c)
 
-private def exteriorArc (i : Fin n) : Fin n ⊕ Fin m := .inl i
-private def insideArc : Fin n ⊕ Fin 1 := .inr 0
+def exteriorArc (i : Fin n) : Fin n ⊕ Fin m := .inl i
+def insideArc : Fin n ⊕ Fin 1 := .inr 0
 
 private theorem fox_fin_one (i : Fin 1) : i = 0 := by
   apply Fin.ext
@@ -5431,7 +5424,7 @@ private theorem fox_fin_one (i : Fin 1) : i = 0 := by
   omega
 
 /-- A repeated over/under label encodes equality along a crossing-free strand. -/
-private def foxWire (x y : A) : FoxCrossing A := ⟨x, x, y⟩
+def foxWire (x y : A) : FoxCrossing A := ⟨x, x, y⟩
 
 def foxKink (x : Fin n) : FoxPatch n 1 := [foxWire (exteriorArc x) insideArc]
 
@@ -5804,9 +5797,13 @@ Type-theoretic certification of the formal assembly combining complexity orderin
 3.  **Scope Boundary:** Metastability follows under the stated monotonic complexity and exponential WKB tunneling assumptions. Exact experimental muon and tau lifetimes require physical scale calibration outside this formal assembly.
 
 ```lean
-import QBDMathlib.Ch09.L9_3_2_ComplexityOrdering
-import QBDMathlib.Ch09.L9_3_4_DecayTunneling
-import QBD.Ch09.L9_3_3_TopologicalProtection
+module
+
+public import QBDMathlib.Ch09.L9_3_2_ComplexityOrdering
+public import QBDMathlib.Ch09.L9_3_4_DecayTunneling
+public import QBD.Ch09.L9_3_3_TopologicalProtection
+
+@[expose] public section
 
 namespace QBDMathlib.Ch09
 
@@ -6688,7 +6685,7 @@ Section 9.5.2.1 formalizes the properties of the QBD proof regarding tension ver
 :::note[**Computational Verification of the EFT Decay Rate Tension through EFT Rate Calculation**]
 :::
 
-Numerical verification of the nominal EFT lifetime and its sensitivity to the mediator inputs (**Tension Verification** <Ref id="9.5.2" label="§9.5.2" />) (**Proton Stability** <Ref id="9.5.1" label="§9.5.1" />) is based on the following protocols:
+Numerical verification of the nominal EFT lifetime and its sensitivity to the mediator inputs (**Tension Verification** <Ref id="9.5.2.1" label="§9.5.2.1" />) (**Proton Stability** <Ref id="9.5.1" label="§9.5.1" />) is based on the following protocols:
 
 1.  **Parameter Definition:** The algorithm sets the standard GUT parameters: coupling $\alpha_{GUT} \approx 1/42$, proton mass $m_p \approx 0.938$ GeV, and X-boson mass $M_X \approx 10^{15}$ GeV.
 2.  **Rate Computation:** The protocol calculates the decay rate $\Gamma_p \propto \alpha^2 m_p^5 / M_X^4$ and converts this to a lifetime $\tau_p$ in years.
@@ -6845,7 +6842,7 @@ log₁₀(τ_p)  Count Percentage
 ```
 
 **Conclusion:**
-The base calculation yields a partial lifetime of $5.07\times10^{31}$ years and a shortfall factor of approximately 474 at the nominal inputs. The parameter sweep gives a median of $4.98\times10^{33}$ years and 39.9% of the samples exceed the experimental threshold. These figures describe the stated mass grid and coupling draws.
+The base calculation yields a partial lifetime of $5.07\times10^{31}$ years and a shortfall factor of approximately 474 at the nominal inputs. The parameter sweep gives a median of $4.98\times10^{33}$ years and 39.9% of the samples exceed the experimental threshold. These figures describe the stated mass grid and coupling draws. The numerical results validate the derivation in the Proof.
 
 **In Plain English:**  
 Section 9.5.2.2 formalizes the properties of the QBD calculation regarding eft rate calculation.
@@ -7051,7 +7048,11 @@ Type-theoretic certification of the unique minimal-action proton decay channel e
 3.  **Scope Boundary:** Minimality holds over the finite enumerated decay-channel catalog under the assigned discrete action costs. Continuous phase-space branching ratios remain outside this discrete Core comparison.
 
 ```lean
-import Std
+module
+
+public import Std
+
+@[expose] public section
 
 namespace QBD.Ch09
 
@@ -7336,9 +7337,13 @@ Type-theoretic certification of the formal assembly combining the EFT threshold 
 3.  **Scope Boundary:** The two lifetime comparisons use the stated EFT and action models. Non-perturbative hadronic matrix elements remain outside this calculation.
 
 ```lean
-import QBDMathlib.Ch09.L9_5_2_TensionVerification
-import QBDMathlib.Ch09.L9_5_4_ActionMassProportionality
-import QBD.Ch09.L9_5_3_MinimalActionPathway
+module
+
+public import QBDMathlib.Ch09.L9_5_2_TensionVerification
+public import QBDMathlib.Ch09.L9_5_4_ActionMassProportionality
+public import QBD.Ch09.L9_5_3_MinimalActionPathway
+
+@[expose] public section
 
 namespace QBDMathlib.Ch09
 
@@ -7558,7 +7563,11 @@ Type-theoretic certification of the permutation-fixed electrical neutrality and 
 3.  **Scope Boundary:** Core certifies the discrete fold and its costs. The Hermitian matrix criterion for a gauge singlet is certified in the later Mathlib assembly.
 
 ```lean
-import QBD.Ch09.Defs
+module
+
+public import QBD.Ch09.Defs
+
+@[expose] public section
 
 namespace QBD.Ch09
 
@@ -8825,7 +8834,7 @@ Section 9.6.9 formalizes the properties of the QBD proof regarding neutrino mass
 :::note[**Verification of the Two-State Benchmark via Exact Eigenvalue and Unit Conversion**]
 :::
 
-The calculation uses the exponential **Planck Anchor** <Ref id="9.6.8" label="§9.6.8" /> and evaluates the two-state mass in **Seesaw Dynamics** <Ref id="9.6.4" label="§9.6.4" />.
+The calculation uses the exponential **Planck Anchor** <Ref id="9.6.8.1" label="§9.6.8.1" /> and evaluates the two-state mass in **Seesaw Dynamics** <Ref id="9.6.4" label="§9.6.4" />. This numerical verification is based on the following protocols:
 
 1.  **Scale Calibration:** Evaluate the unit-prefactor heavy mass and divide the prescribed $2.36\times10^{16}\,\mathrm{GeV}$ by it to obtain the matched prefactor.
 2.  **Light Mass:** Set $m_D=yv$ and use the rationalized light eigenvalue to avoid subtracting two nearly equal heavy-scale quantities. Report $(m_D/M_R)^2$ as the relative error bound for the leading approximation.
@@ -8890,7 +8899,7 @@ Square-root scale: 4.898979E-2 eV
 ```
 
 **Conclusion:**
-The unit-prefactor anchor gives $1.2295\times10^{16}\,\mathrm{GeV}$. The prescribed heavy mass requires $A\simeq1.9195$ and gives light masses of $0.6411\,\mathrm{meV}$ at $y=0.50$ and $2.5642\,\mathrm{meV}$ at $y=1$. The atmospheric reference is a difference of squared masses. The program evaluates a single light eigenvalue for each separate Yukawa input, with separate benchmark rows for the different inputs.
+The unit-prefactor anchor gives $1.2295\times10^{16}\,\mathrm{GeV}$. The prescribed heavy mass requires $A\simeq1.9195$ and gives light masses of $0.6411\,\mathrm{meV}$ at $y=0.50$ and $2.5642\,\mathrm{meV}$ at $y=1$. The atmospheric reference is a difference of squared masses. The program evaluates a single light eigenvalue for each separate Yukawa input, with separate benchmark rows for the different inputs. The numerical results validate the derivation in the Proof.
 
 **In Plain English:**  
 Section 9.6.9.1 formalizes the properties of the QBD calculation regarding neutrino mass prediction.
@@ -8909,12 +8918,16 @@ Type-theoretic certification of the formal assembly uniting folded neutrality, s
 3.  **Scope Boundary:** The gauge criterion assumes finitely many Hermitian generators. The mass enclosures use the matched heavy scale and the specified Yukawa inputs. Three-generation oscillation mass-squared differences remain outside this calculation.
 
 ```lean
-import QBDMathlib.Ch09.L9_6_4_SeesawDynamics
-import QBDMathlib.Ch09.L9_6_5_ComplexityDensityScaling
-import QBDMathlib.Ch09.L9_6_6_FrictionSuppressionLimit
-import QBDMathlib.Ch09.L9_6_7_CriticalComplexityBalance
-import QBDMathlib.Ch09.L9_6_8_PlanckAnchor
-import QBD.Ch09.L9_6_3_NeutralityVerification
+module
+
+public import QBDMathlib.Ch09.L9_6_4_SeesawDynamics
+public import QBDMathlib.Ch09.L9_6_5_ComplexityDensityScaling
+public import QBDMathlib.Ch09.L9_6_6_FrictionSuppressionLimit
+public import QBDMathlib.Ch09.L9_6_7_CriticalComplexityBalance
+public import QBDMathlib.Ch09.L9_6_8_PlanckAnchor
+public import QBD.Ch09.L9_6_3_NeutralityVerification
+
+@[expose] public section
 
 namespace QBDMathlib.Ch09
 

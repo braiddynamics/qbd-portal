@@ -1,7 +1,11 @@
-import QBD.Ch02.L2_7_4_BoundedReverseWitnessMisses
-import Mathlib.MeasureTheory.Measure.Real
-import Mathlib.MeasureTheory.Measure.Typeclasses.Probability
-import Mathlib.Analysis.SpecificLimits.Basic
+module
+
+public import QBD.Ch02.L2_7_4_BoundedReverseWitnessMisses
+public import Mathlib.MeasureTheory.Measure.Real
+public import Mathlib.MeasureTheory.Measure.Typeclasses.Probability
+public import Mathlib.Analysis.SpecificLimits.Basic
+
+@[expose] public section
 
 open MeasureTheory Filter
 open scoped ENNReal Topology

@@ -1,8 +1,12 @@
-import QBD.Ch06.L6_1_3_ReducibilityOfTrivialTopologies
+module
+
+public import QBD.Ch06.L6_1_3_ReducibilityOfTrivialTopologies
+
+@[expose] public section
 
 namespace QBD.Ch06
 
-private def swap (i x : Nat) : Nat :=
+def swap (i x : Nat) : Nat :=
   if x = i then i + 1 else if x = i + 1 then i else x
 
 private theorem swap_twice (i x : Nat) : swap i (swap i x) = x := by
@@ -56,7 +60,7 @@ theorem three_ribbon_nonabelian : ¬ ArtinBraid.IsAbelian 3 := by
   omega
 
 
-private def swapFin (g : Crossing 3) (x : Fin 3) : Fin 3 :=
+def swapFin (g : Crossing 3) (x : Fin 3) : Fin 3 :=
   ⟨swap g.index.val x.val, by
     have hg := g.index.isLt
     have hx := x.isLt
@@ -86,7 +90,7 @@ theorem TripartiteBraid.stack_assoc (a b c : TripartiteBraid) :
     (a.stack b).stack c = a.stack (b.stack c) := by
   simp [TripartiteBraid.stack, endpoint, List.foldl_append, List.append_assoc, Int.add_assoc]
 
-private def pairHit (g : Crossing 3) (x y : Fin 3) : Bool :=
+def pairHit (g : Crossing 3) (x y : Fin 3) : Bool :=
   (x.val == g.index.val && y.val == g.index.val + 1) ||
     (y.val == g.index.val && x.val == g.index.val + 1)
 

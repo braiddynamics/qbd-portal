@@ -82,7 +82,7 @@ Section 20.1.2.1 formalizes the properties of the QBD proof regarding steric den
 :::note[**Non-Linear Density ODE Initial Value Problem Solver via Scipy Solve_IVP**]
 :::
 
-Verification of the relaxation kinetics derived in **Steric Density Relaxation Kinetics** <Ref id="20.1.2" label="§20.1.2" /> and the **Steric Density Relaxation Kinetics Proof** <Ref id="20.1.2.1" label="§20.1.2.1" /> is based on the following computational protocols:
+Verification of the relaxation kinetics established in **Steric Density Relaxation Kinetics** <Ref id="20.1.2.1" label="§20.1.2.1" /> and **Steric Density Relaxation Kinetics** <Ref id="20.1.2" label="§20.1.2" /> is based on the following protocols:
 
 1.  **Initialization:** The script defines attractor $\rho^* = 0.037061$, initial density $\rho_0 = 0.150$, and friction coefficient $\mu = 1.20$.
 2.  **Execution:** The algorithm integrates $\frac{\mathrm{d}\rho}{\mathrm{d}t} = -9\mu (\rho - \rho^*)^2 e^{-6\mu\rho^*}$ across $t \in [0, 10^{-15}]\text{ s}$ using the Scipy RK45 solver.
@@ -260,7 +260,7 @@ Section 20.1.3.1 formalizes the properties of the QBD proof regarding topologica
 :::note[**Numerical Quadrature of Defect Creation Rates via Scipy Trapezoid Integration**]
 :::
 
-Verification of the defect nucleation dynamics established in **Topological Defect Nucleation Rate** <Ref id="20.1.3" label="§20.1.3" /> and the **Topological Defect Nucleation Rate Proof** <Ref id="20.1.3.1" label="§20.1.3.1" /> is based on the following protocols:
+Verification of the defect nucleation dynamics established in **Topological Defect Nucleation Rate** <Ref id="20.1.3.1" label="§20.1.3.1" /> and **Topological Defect Nucleation Rate** <Ref id="20.1.3" label="§20.1.3" /> is based on the following protocols:
 
 1.  **Initialization:** The script defines comonad map frequency $\omega_0 = 1.0 \times 10^{16}\text{ Hz}$ and transition constant $\Gamma_{RH} = 8.2706 \times 10^{16}\text{ s}^{-1}$.
 2.  **Execution:** The algorithm evaluates instantaneous nucleation rates $R_N(t)$ across the density relaxation trajectory and performs numerical trapezoidal quadrature to calculate $n_N$.
@@ -445,7 +445,7 @@ Integrating the defect creation rates over the transition interval where the gra
 
 **II. Attractor State Selection**
 
-Using the combinatorial multiplicity of 3-ribbon braids, the decay of excess connectivity is statistically dominated by the production of $N_R$ states as verified in **Braid Combinatorial Dominance** <Ref id="20.1.4" label="§20.1.4" /> (via the **Braid Combinatorial Dominance Proof** <Ref id="20.1.4.1" label="§20.1.4.1" />).
+Using the combinatorial multiplicity of 3-ribbon braids, the decay of excess connectivity is statistically dominated by the production of $N_R$ states (**Braid Combinatorial Dominance** <Ref id="20.1.4" label="§20.1.4" />).
 
 **III. Final Condensate Verification**
 
@@ -515,7 +515,7 @@ Section 20.2.2.1 formalizes the properties of the QBD proof regarding topologica
 :::note[**Topological CP Phase Integration via Braid Interference Operators**]
 :::
 
-Verification of the CP asymmetry parameter derived in **Topological CP Phase Quantization** <Ref id="20.2.2" label="§20.2.2" /> and the **Topological CP Phase Quantization Proof** <Ref id="20.2.2.1" label="§20.2.2.1" /> is based on the following computational protocols:
+Verification of the CP asymmetry parameter established in **Topological CP Phase Quantization** <Ref id="20.2.2.1" label="§20.2.2.1" /> and **Topological CP Phase Quantization** <Ref id="20.2.2" label="§20.2.2" /> is based on the following protocols:
 
 1.  **Initialization:** The script sets writhe $w_{top} = 1$, phase $\delta = 2\pi/3$, Majorana mass $M_R = 10^{16}\text{ GeV}$, and neutrino mass $m_\nu = 0.05\text{ eV}$.
 2.  **Execution:** The algorithm integrates the loop asymmetry expression $\epsilon_{CP} = \frac{3}{16\pi} \frac{m_\nu M_R}{v^2} d_{loop} \sin(\delta)$ across $M_R \in [10^{14}, 10^{17}]\text{ GeV}$.
@@ -766,7 +766,7 @@ Section 20.2.4.1 formalizes the properties of the QBD proof regarding electrowea
 :::note[**Linear System Solver for High-Temperature Electroweak Sphaleron Equilibrium via NumPy**]
 :::
 
-Verification of the sphaleron conversion factor derived in **Electroweak Sphaleron Chemical Equilibrium** <Ref id="20.2.4" label="§20.2.4" /> and the **Electroweak Sphaleron Chemical Equilibrium Proof** <Ref id="20.2.4.1" label="§20.2.4.1" /> is based on the following computational protocols:
+Verification of the sphaleron conversion factor established in **Electroweak Sphaleron Chemical Equilibrium** <Ref id="20.2.4.1" label="§20.2.4.1" /> and **Electroweak Sphaleron Chemical Equilibrium** <Ref id="20.2.4" label="§20.2.4" /> is based on the following protocols:
 
 1.  **Initialization:** The script defines the linear constraint matrix representing gauge, Yukawa, and sphaleron zero-mode conditions for $N_f = 3$ families and $N_H = 1$ Higgs doublet.
 2.  **Execution:** The algorithm solves the chemical equilibrium system to determine the null space vector $\mathbf{\mu}_{eq}$.
@@ -889,7 +889,7 @@ Integrating the Boltzmann equations for $N_R$ decay with washout parameter $K = 
 
 **III. Observation Match**
 
-Multiplying $Y_{B-L}$ by the sphaleron conversion factor $C_{sph} = 28/79$ as derived in **Electroweak Sphaleron Chemical Equilibrium** <Ref id="20.2.4" label="§20.2.4" /> (via the **Electroweak Sphaleron Chemical Equilibrium Proof** <Ref id="20.2.4.1" label="§20.2.4.1" />) provides the total baryon yield. Converting to the photon ratio $\eta = 7.04 \times C_{sph} \times Y_{B-L}$ yields $\eta = \frac{n_B - n_{\bar{B}}}{n_\gamma} = 6.106 \times 10^{-10}$, satisfying **Sakharov Compliance** <Ref id="20.2.1" label="§20.2.1" />. This matches the observed cosmological value $\eta_{obs} = (6.12 \pm 0.04) \times 10^{-10}$ with high precision ($0.23\%$ deviation).
+Multiplying $Y_{B-L}$ by the sphaleron conversion factor $C_{sph} = 28/79$ (**Electroweak Sphaleron Chemical Equilibrium** <Ref id="20.2.4" label="§20.2.4" />) provides the total baryon yield. Converting to the photon ratio $\eta = 7.04 \times C_{sph} \times Y_{B-L}$ yields $\eta = \frac{n_B - n_{\bar{B}}}{n_\gamma} = 6.106 \times 10^{-10}$, satisfying **Sakharov Compliance** <Ref id="20.2.1" label="§20.2.1" />. This matches the observed cosmological value $\eta_{obs} = (6.12 \pm 0.04) \times 10^{-10}$ with high precision ($0.23\%$ deviation).
 
 Q.E.D.
 
@@ -1009,7 +1009,7 @@ $$
 
 **II. Boundary Cycle Isolation & Geometric Obstruction**
 
-Because down-quark twist vectors are orthogonal ($\boldsymbol{t}_2 \cdot \boldsymbol{t}_3 = 0$), local graph update rules attempting to merge ribbon boundaries would form a forbidden self-loop or violate irreflexivity of graph timestamps under **Axiom 1** <Ref id="2.1.1" label="§2.1.1" />. Consequently, boundary cycle sharing between down-quark strands is strictly zero:
+Because down-quark twist vectors are orthogonal ($\boldsymbol{t}_2 \cdot \boldsymbol{t}_3 = 0$), local graph update rules attempting to merge ribbon boundaries would form a forbidden self-loop or violate irreflexivity of graph timestamps under **Axiom 1 Directed Causal Link** <Ref id="2.1.1" label="§2.1.1" />. Consequently, boundary cycle sharing between down-quark strands is strictly zero:
 
 $$
 N_{shared} = 0
@@ -1055,7 +1055,7 @@ $$
 
 **III. Observation Match**
 
-Incorporating the underlying writhe calculation proofs established in **Proton Writhe Configuration Proof** <Ref id="20.3.3.1" label="§20.3.3.1" /> and **Neutron Writhe Configuration Proof** <Ref id="20.3.4.1" label="§20.3.4.1" /> determines the rest mass difference. The derived value $\Delta m = 1.2930\text{ MeV}$ matches the empirical CODATA benchmark $\Delta m_{obs} = 1.2933\text{ MeV}$ within $0.023\%$ relative error, verifying the quantitative prediction (**Neutron-Proton Mass Difference** <Ref id="20.3.2" label="§20.3.2" />).
+The proton writhe calculation (**Proton Writhe Configuration** <Ref id="20.3.3.1" label="§20.3.3.1" />) and the neutron writhe calculation (**Neutron Writhe Configuration** <Ref id="20.3.4.1" label="§20.3.4.1" />) determine the rest mass difference. The derived value $\Delta m = 1.2930\text{ MeV}$ matches the empirical CODATA benchmark $\Delta m_{obs} = 1.2933\text{ MeV}$ within $0.023\%$ relative error, verifying the quantitative prediction (**Neutron-Proton Mass Difference** <Ref id="20.3.2" label="§20.3.2" />).
 
 Q.E.D.
 
@@ -1069,7 +1069,7 @@ Section 20.3.5 formalizes the properties of the QBD proof regarding neutron-prot
 :::note[**Evaluation of Hadronic Mass Differentials via Composite Knot Complexity Models**]
 :::
 
-Verification of the mass splitting scale established in the **Neutron-Proton Mass Difference Proof** <Ref id="20.3.5" label="§20.3.5" /> is based on the following protocols:
+Verification of the mass splitting scale derived in **Neutron-Proton Mass Difference** <Ref id="20.3.5" label="§20.3.5" /> is based on the following protocols:
 
 1.  **Initialization:** The code configures proton topological complexity $C_{uud} = 1$, neutron topological complexity $C_{udd} = 4$ (yielding complexity gap $\Delta C = 3$), topological energy scale $\kappa_{top} = 0.684333\text{ MeV}$, and Coulomb self-energy $\Delta m_{EM} = -0.7600\text{ MeV}$.
 2.  **Execution:** The algorithm evaluates $\Delta m_{np} = \kappa_{top} \cdot \Delta C + \Delta m_{EM} = 2.0530\text{ MeV} - 0.7600\text{ MeV} = 1.2930\text{ MeV}$ and evaluates hadronic multiplet splittings ($\Sigma, \Xi$).
@@ -1186,7 +1186,7 @@ status: pass
 ```
 
 **Conclusion:**
-The topological complexity calculation evaluates the rest mass splitting between the neutron and proton configurations, yielding a net derived mass difference of $1.2930\text{ MeV}$. This result agrees with the empirical CODATA benchmark of $1.2933\text{ MeV}$ within a relative deviation of $0.0257\%$, confirming the geometric origin of hadronic mass differentials established in the **Neutron-Proton Mass Difference Proof** <Ref id="20.3.5" label="§20.3.5" />.
+The topological complexity calculation evaluates the rest mass splitting between the neutron and proton configurations, yielding a net derived mass difference of $1.2930\text{ MeV}$. This result agrees with the empirical CODATA benchmark of $1.2933\text{ MeV}$ within a relative deviation of $0.0257\%$, confirming the geometric origin of hadronic mass differentials derived in **Neutron-Proton Mass Difference** <Ref id="20.3.5" label="§20.3.5" />.
 
 **In Plain English:**  
 Section 20.3.5.1 formalizes the properties of the QBD calculation regarding hadron mass splitting kinetics.
@@ -1224,7 +1224,7 @@ Section 20.4.2 formalizes the properties of the QBD lemma regarding weak interac
 
 **I. Emergent Weak Interaction Interconversion Rates**
 
-Let $\Gamma_{weak}(T)$ be the total volumetric rate of weak interconversion processes $n + \nu_e \leftrightarrow p + e^-$ and $n + e^+ \leftrightarrow p + \bar{\nu}_e$ in the early thermal plasma under **Big Bang Nucleosynthesis Synthesis** <Ref id="20.4.1" label="§20.4.1" /> and **Weak Interaction Decoupling Scale** <Ref id="20.4.2" label="§20.4.2" />. In natural units ($\hbar = c = 1$), the interaction rate scales as:
+Let $\Gamma_{weak}(T)$ be the total volumetric rate of weak interconversion processes $n + \nu_e \leftrightarrow p + e^-$ and $n + e^+ \leftrightarrow p + \bar{\nu}_e$ in the early thermal plasma (**Helium Abundance Prediction** <Ref id="20.4.1" label="§20.4.1" />). The decoupling condition compares this rate with the expansion rate (**Weak Interaction Decoupling Scale** <Ref id="20.4.2" label="§20.4.2" />). In natural units ($\hbar = c = 1$), the interaction rate scales as:
 
 $$
 \Gamma_{weak}(T) = c_{weak} G_F^2 T^5
@@ -1278,7 +1278,7 @@ Section 20.4.2.1 formalizes the properties of the QBD proof regarding weak inter
 :::note[**Root-Finding Solver for Weak Interaction Decoupling Scale via Scipy Optimize**]
 :::
 
-Verification of the freeze-out scale established in **Weak Interaction Decoupling Scale** <Ref id="20.4.2" label="§20.4.2" /> and the **Weak Interaction Decoupling Scale Proof** <Ref id="20.4.2.1" label="§20.4.2.1" /> is based on the following computational protocols:
+Verification of the freeze-out scale established in **Weak Interaction Decoupling Scale** <Ref id="20.4.2.1" label="§20.4.2.1" /> and **Weak Interaction Decoupling Scale** <Ref id="20.4.2" label="§20.4.2" /> is based on the following protocols:
 
 1.  **Initialization:** The code configures Fermi coupling constant $G_F = 1.1663787 \times 10^{-11}\text{ MeV}^{-2}$, Planck mass $M_{Pl} = 1.2209 \times 10^{22}\text{ MeV}$, and effective relativistic degrees of freedom $g_* = 10.75$.
 2.  **Execution:** The algorithm solves the equation $\Gamma_{weak}(T) - H(T) = 0$ using Scipy `brentq` root-finding across $T \in [0.1, 5.0]\text{ MeV}$.
@@ -1461,7 +1461,7 @@ Section 20.4.3.1 formalizes the properties of the QBD proof regarding freeze-out
 :::note[**Boltzmann Equilibrium Ratio Sensitivity Evaluator via Scipy Factor Calculation**]
 :::
 
-Verification of the abundance ratio derived in **Freeze-Out Abundance Ratio** <Ref id="20.4.3" label="§20.4.3" /> and the **Freeze-Out Abundance Ratio Proof** <Ref id="20.4.3.1" label="§20.4.3.1" /> is based on the following computational protocols:
+Verification of the abundance ratio established in **Freeze-Out Abundance Ratio** <Ref id="20.4.3.1" label="§20.4.3.1" /> and **Freeze-Out Abundance Ratio** <Ref id="20.4.3" label="§20.4.3" /> is based on the following protocols:
 
 1.  **Initialization:** The code configures decoupling scale $T_f = 0.813508\text{ MeV}$ and nucleon mass splitting $\Delta m = 1.29333\text{ MeV}$.
 2.  **Execution:** The algorithm evaluates Boltzmann factors $\exp(-\Delta m / T)$ across $T \in [0.5, 2.0]\text{ MeV}$.
@@ -1626,7 +1626,7 @@ Section 20.4.4.1 formalizes the properties of the QBD proof regarding deuterium 
 :::note[**Saha Photodissociation Equilibrium Solver via Scipy Equilibrium Integration**]
 :::
 
-Verification of the bottleneck scale established in **Deuterium Bottleneck Thermodynamics** <Ref id="20.4.4" label="§20.4.4" /> and the **Deuterium Bottleneck Thermodynamics Proof** <Ref id="20.4.4.1" label="§20.4.4.1" /> is based on the following computational protocols:
+Verification of the bottleneck scale established in **Deuterium Bottleneck Thermodynamics** <Ref id="20.4.4.1" label="§20.4.4.1" /> and **Deuterium Bottleneck Thermodynamics** <Ref id="20.4.4" label="§20.4.4" /> is based on the following protocols:
 
 1.  **Initialization:** The script defines binding energy $B_d = 2.224575\text{ MeV}$, nucleon mass $m_N = 938.272\text{ MeV}$, and $\eta = 6.1 \times 10^{-10}$.
 2.  **Execution:** The algorithm solves the Saha equation for $T_{BBN}$ and computes radiation epoch expansion time $t_{BBN}$.
@@ -1786,7 +1786,7 @@ Section 20.4.5.1 formalizes the properties of the QBD proof regarding free neutr
 :::note[**Free Neutron Beta Decay Kinetic Evaluator via Exponential Decay Operators**]
 :::
 
-Verification of the surviving fraction derived in **Free Neutron Survival Fraction** <Ref id="20.4.5" label="§20.4.5" /> and the **Free Neutron Survival Fraction Proof** <Ref id="20.4.5.1" label="§20.4.5.1" /> is based on the following computational protocols:
+Verification of the surviving fraction established in **Free Neutron Survival Fraction** <Ref id="20.4.5.1" label="§20.4.5.1" /> and **Free Neutron Survival Fraction** <Ref id="20.4.5" label="§20.4.5" /> is based on the following protocols:
 
 1.  **Initialization:** The script inputs initial ratio $(n_n/n_p)_0 = 0.204037$, delay $\Delta t = 384.15\text{ s}$, and neutron lifetime $\tau_n = 879.4\text{ s}$.
 2.  **Execution:** The algorithm evaluates exponential decay survival fractions and surviving ratios across lifetime uncertainties $\tau_n \in [870, 890]\text{ s}$.
@@ -1943,11 +1943,11 @@ Section 20.4.6.1 formalizes the properties of the QBD proof regarding weak rate 
 :::note[**Weak Rate Normalization Integration via Braid Vertex Operators**]
 :::
 
-Verification of the weak rate normalization derived in **Weak Rate Normalization Operator** <Ref id="20.4.6" label="§20.4.6" /> and the **Weak Rate Normalization Operator Proof** <Ref id="20.4.6.1" label="§20.4.6.1" /> is based on the following computational protocols:
+Verification of the weak rate normalization established in **Weak Rate Normalization Operator** <Ref id="20.4.6.1" label="§20.4.6.1" /> and **Weak Rate Normalization Operator** <Ref id="20.4.6" label="§20.4.6" /> is based on the following protocols:
 
-1. **Initialization:** The script sets vector coupling $g_V = 1.0000$, axial-vector coupling $g_A = 1.2756$, and Fermi integral $I_{phase} = 0.965427$.
-2. **Execution:** The algorithm evaluates $c_{weak} = \frac{g_V^2 + 3g_A^2}{2\pi^3} I_{phase}$ across thermal temperatures $T \in [0.2, 5.0]\text{ MeV}$.
-3. **Metric:** The calculation obtains $c_{weak} = 0.091564$ (natural units) and $1.258$ (dimensionful units), matching Standard Model electroweak benchmarks with relative error $< 10^{-4}\%$.
+1.  **Initialization:** The script sets vector coupling $g_V = 1.0000$, axial-vector coupling $g_A = 1.2756$, and Fermi integral $I_{phase} = 0.965427$.
+2.  **Execution:** The algorithm evaluates $c_{weak} = \frac{g_V^2 + 3g_A^2}{2\pi^3} I_{phase}$ across thermal temperatures $T \in [0.2, 5.0]\text{ MeV}$.
+3.  **Metric:** The calculation obtains $c_{weak} = 0.091564$ (natural units) and $1.258$ (dimensionful units), matching Standard Model electroweak benchmarks with relative error $< 10^{-4}\%$.
 
 ```python
 # §20.4.6.2 — Weak Rate Normalization Operator
@@ -2085,7 +2085,7 @@ Section 20.4.7 formalizes the properties of the QBD proof regarding helium abund
 :::note[**Primordial Helium-4 Yield Multi-Stage Network Synthesizer via Scipy Network Integration**]
 :::
 
-Verification of the primordial Helium abundance derived in the **Helium Abundance Prediction Proof** <Ref id="20.4.6" label="§20.4.6" /> is based on the following computational protocols:
+Verification of the primordial helium abundance established in **Helium Abundance Prediction** <Ref id="20.4.7" label="§20.4.7" /> and **Helium Abundance Prediction** <Ref id="20.4.1" label="§20.4.1" /> is based on the following protocols:
 
 1.  **Initialization:** The code configures freeze-out ratio $(n_n/n_p)_0 = 0.204037$, bottleneck time $t_{BBN} = 387.6\text{ s}$, neutron lifetime $\tau_n = 879.4\text{ s}$, and surviving ratio $(n_n/n_p)_{t_{BBN}} = 0.1313$.
 2.  **Execution:** The algorithm evaluates multi-stage nuclear fusion kinetics to calculate primary mass fraction $Y_{primary} = 0.2329$ and network-corrected yield $Y_p = 0.2489$.
@@ -2205,7 +2205,7 @@ status: pass
 ```
 
 **Conclusion:**
-The multi-stage nuclear network integration confirms that weak freeze-out kinetics, free neutron beta decay, and deuterium bottleneck thermodynamics yield a primordial Helium-4 mass fraction $Y_p = 0.2489$. This result matches astronomical observations ($Y_{obs} = 0.2450 \pm 0.0030$) within $1.58\%$ relative error, validating the quantitative derivation in the **Helium Abundance Prediction Proof** <Ref id="20.4.6" label="§20.4.6" />.
+The multi-stage nuclear network integration confirms that weak freeze-out kinetics, free neutron beta decay, and deuterium bottleneck thermodynamics yield a primordial Helium-4 mass fraction $Y_p = 0.2489$. This result matches astronomical observations ($Y_{obs} = 0.2450 \pm 0.0030$) within $1.58\%$ relative error, validating the quantitative derivation in the abundance calculation (**Helium Abundance Prediction** <Ref id="20.4.7" label="§20.4.7" />).
 
 **In Plain English:**  
 Section 20.4.7.1 formalizes the properties of the QBD calculation regarding helium abundance prediction.

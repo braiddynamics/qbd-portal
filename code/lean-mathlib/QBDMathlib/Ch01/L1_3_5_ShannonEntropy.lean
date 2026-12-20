@@ -1,4 +1,9 @@
-import QBDMathlib.Core.Entropy
+module
+
+public import QBDMathlib.Core.Entropy
+public import Mathlib.Algebra.BigOperators.Field
+
+@[expose] public section
 
 namespace QBDMathlib.Ch01
 
@@ -98,7 +103,7 @@ theorem shannon_bits_chain_rule (p : FiniteLaw (X × Y)) :
     have := p.total
     rw [Fintype.sum_prod_type] at this
     simp at this
-  letI : Nonempty Y := someY
+  let : Nonempty Y := someY
   let K (x : X) : FiniteLaw Y :=
     if hx : a.weight x = 0 then
       ⟨fun _ => (Fintype.card Y : ℝ)⁻¹, fun _ => by positivity,
@@ -112,7 +117,7 @@ theorem shannon_bits_chain_rule (p : FiniteLaw (X × Y)) :
       change p.weight (x,y) ≤ a.weight x at px
       have alsoZero := le_antisymm (px.trans_eq zero) (p.nonneg _)
       simp [zero, alsoZero]
-    · simp only [K, dif_neg zero]
+    · simp only [K, dite_eq_right zero]
       rw [mul_div_left_comm, div_self zero, mul_one]
   have chain := trajectory_entropy_chain_rule a K
   rw [joint] at chain

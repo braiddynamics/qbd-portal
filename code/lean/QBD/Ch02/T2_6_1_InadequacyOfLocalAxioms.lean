@@ -1,10 +1,14 @@
-import QBD.Ch02.L2_6_2_EffectiveInfluence
-import QBD.Ch02.L2_6_3_StrictTimestamps
-import QBD.Ch02.L2_6_4_FailureOfReflexivity
-import QBD.Ch02.L2_6_5_FailureOfAsymmetry
-import QBD.Ch02.L2_6_6_CausalAcyclicityVsSpatialTriangulation
-import QBD.Ch02.L2_6_7_LeastConstructiveCountermodel
-import QBD.Ch02.L2_6_8_LeastStaticCountermodel
+module
+
+public import QBD.Ch02.L2_6_2_EffectiveInfluence
+public import QBD.Ch02.L2_6_3_StrictTimestamps
+public import QBD.Ch02.L2_6_4_FailureOfReflexivity
+public import QBD.Ch02.L2_6_5_FailureOfAsymmetry
+public import QBD.Ch02.L2_6_6_CausalAcyclicityVsSpatialTriangulation
+public import QBD.Ch02.L2_6_7_LeastConstructiveCountermodel
+public import QBD.Ch02.L2_6_8_LeastStaticCountermodel
+
+@[expose] public section
 
 namespace QBD.Ch02
 

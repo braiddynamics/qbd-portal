@@ -1,4 +1,8 @@
-import QBD.Core.Walk
+module
+
+public import QBD.Core.Walk
+
+@[expose] public section
 
 namespace QBD
 

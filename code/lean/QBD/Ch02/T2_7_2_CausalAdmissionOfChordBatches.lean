@@ -1,10 +1,14 @@
-import QBD.Ch02.L2_7_3_FiniteRadiusIndistinguishability
-import QBD.Ch02.L2_7_4_BoundedReverseWitnessMisses
-import QBD.Ch02.L2_7_5_ExactPosetInvariance
-import QBD.Ch02.L2_7_6_IndependenceOfAxiom3
-import QBD.Ch02.L2_7_7_LoopErasureOfReverseWitnesses
-import QBD.Ch02.L2_7_8_BatchCausalPreservation
-import QBD.Ch02.L2_7_9_FirstTickCausalityOnGradedGraphs
+module
+
+public import QBD.Ch02.L2_7_3_FiniteRadiusIndistinguishability
+public import QBD.Ch02.L2_7_4_BoundedReverseWitnessMisses
+public import QBD.Ch02.L2_7_5_ExactPosetInvariance
+public import QBD.Ch02.L2_7_6_IndependenceOfAxiom3
+public import QBD.Ch02.L2_7_7_LoopErasureOfReverseWitnesses
+public import QBD.Ch02.L2_7_8_BatchCausalPreservation
+public import QBD.Ch02.L2_7_9_FirstTickCausalityOnGradedGraphs
+
+@[expose] public section
 
 namespace QBD.Ch02
 

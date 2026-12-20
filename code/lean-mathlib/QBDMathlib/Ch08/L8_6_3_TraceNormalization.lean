@@ -1,6 +1,10 @@
-import QBDMathlib.Ch08.L8_3_3_BasisVerification
-import QBDMathlib.Ch07.Defs
-import Mathlib.Tactic.FinCases
+module
+
+public import QBDMathlib.Ch08.L8_3_3_BasisVerification
+public import QBDMathlib.Ch07.Defs
+public import Mathlib.Tactic.FinCases
+
+@[expose] public section
 
 namespace QBDMathlib.Ch08
 
@@ -16,7 +20,7 @@ theorem weak_trace_normalization (a b : Fin 3) :
     norm_num [weakGenerator, weakBasis, QBDMathlib.Ch07.pauliX, QBDMathlib.Ch07.pauliZ,
       Y, F, E_apply, Matrix.diagonal, Matrix.trace, Matrix.diag, Matrix.mul_apply,
       Fin.sum_univ_two, Complex.I_mul_I, Complex.mul_re, Complex.mul_im]
-  all_goals apply Complex.ext <;> norm_num [Complex.mul_re, Complex.mul_im]
+  apply Complex.ext <;> norm_num [Complex.mul_re, Complex.mul_im]
 
 set_option maxHeartbeats 2000000 in
 theorem raw_color_trace (a b : Fin 8) :
@@ -43,7 +47,6 @@ theorem color_trace_normalization (a b : Fin 8) :
         nlinarith
       · simp
     · simp [last]
-      <;> norm_num
   · simp [same]
 
 end QBDMathlib.Ch08

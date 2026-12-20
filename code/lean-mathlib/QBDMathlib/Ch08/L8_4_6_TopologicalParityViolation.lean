@@ -1,6 +1,10 @@
-import QBD.Ch08.L8_4_6_TopologicalParityViolation
-import QBDMathlib.Ch08.L8_4_5_RightHandedRejection
-import QBDMathlib.Ch07.L7_1_3_UnitaryTwistAnticommutation
+module
+
+public import QBD.Ch08.L8_4_6_TopologicalParityViolation
+public import QBDMathlib.Ch08.L8_4_5_RightHandedRejection
+public import QBDMathlib.Ch07.L7_1_3_UnitaryTwistAnticommutation
+
+@[expose] public section
 
 namespace QBDMathlib.Ch08
 

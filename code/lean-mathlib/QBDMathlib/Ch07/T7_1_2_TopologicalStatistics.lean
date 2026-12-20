@@ -1,5 +1,9 @@
-import QBDMathlib.Ch07.L7_1_3_UnitaryTwistAnticommutation
-import QBDMathlib.Ch07.L7_1_4_ExchangeRotationEquivalence
+module
+
+public import QBDMathlib.Ch07.L7_1_3_UnitaryTwistAnticommutation
+public import QBDMathlib.Ch07.L7_1_4_ExchangeRotationEquivalence
+
+@[expose] public section
 
 open scoped Matrix
 

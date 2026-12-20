@@ -125,7 +125,11 @@ Type-theoretic certification of the self-loop exclusion and asymmetry equivalenc
 3.  **Scope Boundary:** The certificate operates on abstract directed relations without dynamical update probabilities. Physical interpretations of causal inertia remain outside this relational logic check.
 
 ```lean
-import QBD.Ch02.Defs
+module
+
+public import QBD.Ch02.Defs
+
+@[expose] public section
 
 namespace QBD.Ch02
 
@@ -291,7 +295,11 @@ Type-theoretic certification of the simple-path invariance under self-loop remov
 3.  **Scope Boundary:** The certificate verifies bijection and cardinality equality of simple-path families. Normalized path-law Shannon entropy invariance under self-loop excision is certified separately in **Type-Theoretic Validation via Lean 4 and Mathlib** <Ref id="2.2.3.3" label="§2.2.3.3" />, while thermodynamic interpretations remain outside this combinatorial Core module.
 
 ```lean
-import QBD.Ch02.Defs
+module
+
+public import QBD.Ch02.Defs
+
+@[expose] public section
 
 namespace QBD.Ch02
 
@@ -358,8 +366,12 @@ Type-theoretic certification of the real-valued Shannon entropy invariance for s
 3.  **Scope Boundary:** Invariance applies to arbitrary normalized probability distributions over finite catalogs of selected simple paths. Infinite-path continuum thermodynamics remains outside this finite-catalog certificate.
 
 ```lean
-import QBD.Ch02.L2_2_3_ThermodynamicNullity
-import Mathlib.Analysis.SpecialFunctions.Log.Base
+module
+
+public import QBD.Ch02.L2_2_3_ThermodynamicNullity
+public import Mathlib.Analysis.SpecialFunctions.Log.Base
+
+@[expose] public section
 
 namespace QBDMathlib.Ch02
 
@@ -494,8 +506,12 @@ Type-theoretic certification of the logical insufficiency of antisymmetry establ
 3.  **Scope Boundary:** The certificate operates on abstract directed relations and finite simple-path counts. Real-valued entropy interpretations remain outside this relational Core assembly.
 
 ```lean
-import QBD.Ch02.L2_2_2_PathologyOfSelfLoops
-import QBD.Ch02.L2_2_3_ThermodynamicNullity
+module
+
+public import QBD.Ch02.L2_2_2_PathologyOfSelfLoops
+public import QBD.Ch02.L2_2_3_ThermodynamicNullity
+
+@[expose] public section
 
 namespace QBD.Ch02
 
@@ -693,7 +709,11 @@ Type-theoretic certification of the minimal cycle length and triangle attainment
 3.  **Scope Boundary:** The bound applies to directed simple cycles under irreflexivity and asymmetry. Emergent area calibration and continuum geometric interpretations remain outside this graph-theoretic certificate.
 
 ```lean
-import QBD.Ch02.Defs
+module
+
+public import QBD.Ch02.Defs
+
+@[expose] public section
 
 namespace QBD.Ch02
 
@@ -862,7 +882,11 @@ Type-theoretic certification of the unique-support characterization and unique d
 3.  **Scope Boundary:** The certificate checks the local candidate-relative predicate and unique triangle closure on a frozen snapshot. Global cycle absence and dynamical proposal weights remain outside this local structural check.
 
 ```lean
-import QBD.Ch02.Defs
+module
+
+public import QBD.Ch02.Defs
+
+@[expose] public section
 
 namespace QBD.Ch02
 
@@ -1146,7 +1170,11 @@ Type-theoretic certification of the lexicographic descent criterion established 
 3.  **Scope Boundary:** The certificate verifies the order-theoretic descent criterion on abstract potential pairs. Linking concrete graph rewrites to strict descent is delegated to the cycle-reduction modules.
 
 ```lean
-import QBD.Ch02.Defs
+module
+
+public import QBD.Ch02.Defs
+
+@[expose] public section
 
 namespace QBD.Ch02
 
@@ -1304,7 +1332,11 @@ Type-theoretic certification of the lexicographic well-foundedness and exclusion
 3.  **Scope Boundary:** Termination holds for any graph transition relation that strictly decreases the lexicographic potential at each step. Concrete multi-step cycle decomposition is assembled separately in the next section.
 
 ```lean
-import QBD.Ch02.L2_3_5_LexicographicPotential
+module
+
+public import QBD.Ch02.L2_3_5_LexicographicPotential
+
+@[expose] public section
 
 namespace QBD.Ch02
 
@@ -1385,10 +1417,14 @@ Type-theoretic certification of the minimal-cycle, unique-support, and graph-pot
 3.  **Scope Boundary:** The assembly certifies the structural and termination pillars of the second axiom under candidate-relative support. Concrete multi-step cycle decomposition is assembled separately in the next section.
 
 ```lean
-import QBD.Ch02.L2_3_3_GeometricQuantum
-import QBD.Ch02.L2_3_4_PrincipleOfUniqueCausality
-import QBD.Ch02.L2_3_5_LexicographicPotential
-import QBD.Ch02.L2_3_6_WellFoundedness
+module
+
+public import QBD.Ch02.L2_3_3_GeometricQuantum
+public import QBD.Ch02.L2_3_4_PrincipleOfUniqueCausality
+public import QBD.Ch02.L2_3_5_LexicographicPotential
+public import QBD.Ch02.L2_3_6_WellFoundedness
+
+@[expose] public section
 
 namespace QBD.Ch02
 
@@ -1566,7 +1602,11 @@ Type-theoretic certification of the frozen-snapshot confluence, height-independe
 3.  **Scope Boundary:** Confluence of both adjacency and creation heights applies to synchronous evaluation against a frozen input snapshot. Sequential evaluation without conflict cancellation is explicitly separated by the shared-vertex witness.
 
 ```lean
-import QBD.Ch02.Defs
+module
+
+public import QBD.Ch02.Defs
+
+@[expose] public section
 
 namespace QBD.Ch02
 
@@ -1820,7 +1860,11 @@ Type-theoretic certification of the chord splitting, shortest-cycle chordlessnes
 3.  **Scope Boundary:** Chord splitting and shortest-cycle chordlessness hold on arbitrary directed graphs, while perimeter unique-support and reciprocal-chord thresholds are analyzed on isolated cycles. Dynamical proposal probabilities remain outside this structural module.
 
 ```lean
-import QBD.Ch02.L2_4_2_ConstructorConfluence
+module
+
+public import QBD.Ch02.L2_4_2_ConstructorConfluence
+
+@[expose] public section
 
 namespace QBD.Ch02
 
@@ -2185,7 +2229,11 @@ Type-theoretic certification of the deletion-based cycle reduction and finite te
 3.  **Scope Boundary:** Strict descent is certified for deletions targeting edges of maximal cycles. General addition steps that create longer cycles are analyzed separately in the parallel-update module.
 
 ```lean
-import QBD.Ch02.L2_3_5_LexicographicPotential
+module
+
+public import QBD.Ch02.L2_3_5_LexicographicPotential
+
+@[expose] public section
 
 namespace QBD.Ch02
 
@@ -2521,8 +2569,12 @@ Type-theoretic certification of the parallel-update bounds and isolated-cycle te
 3.  **Scope Boundary:** Termination is certified under the stated addition budget and isolated-cycle benchmark hypotheses. Arbitrary concurrent merges in general ambient graphs can transiently increase potential as noted in the commentary.
 
 ```lean
-import QBD.Ch02.L2_4_4_ReductionViaDeletion
-import QBD.Ch02.L2_4_3_ChordlessnessOfMaximalCycles
+module
+
+public import QBD.Ch02.L2_4_4_ReductionViaDeletion
+public import QBD.Ch02.L2_4_3_ChordlessnessOfMaximalCycles
+
+@[expose] public section
 
 namespace QBD.Ch02
 
@@ -2724,7 +2776,11 @@ Type-theoretic certification of the sequential constructor diamond and monotone-
 3.  **Scope Boundary:** Commutation requires the explicit non-interference hypotheses between the two candidate chords. Interfering proposals sharing endpoints can yield order-dependent heights as separated in the confluence module.
 
 ```lean
-import QBD.Ch02.L2_4_2_ConstructorConfluence
+module
+
+public import QBD.Ch02.L2_4_2_ConstructorConfluence
+
+@[expose] public section
 
 namespace QBD.Ch02
 
@@ -2954,11 +3010,15 @@ Type-theoretic certification of the cycle decomposition, confluence, and general
 3.  **Scope Boundary:** Termination and pruning are certified for general finite directed graphs alongside the frozen-snapshot and non-interference benchmarks. The four-cycle witness explicitly documents retained reciprocity under unguarded chords.
 
 ```lean
-import QBD.Ch02.L2_4_2_ConstructorConfluence
-import QBD.Ch02.L2_4_3_ChordlessnessOfMaximalCycles
-import QBD.Ch02.L2_4_4_ReductionViaDeletion
-import QBD.Ch02.L2_4_5_DecreaseInParallelUpdates
-import QBD.Ch02.L2_4_6_SequentialConstructorDiamond
+module
+
+public import QBD.Ch02.L2_4_2_ConstructorConfluence
+public import QBD.Ch02.L2_4_3_ChordlessnessOfMaximalCycles
+public import QBD.Ch02.L2_4_4_ReductionViaDeletion
+public import QBD.Ch02.L2_4_5_DecreaseInParallelUpdates
+public import QBD.Ch02.L2_4_6_SequentialConstructorDiamond
+
+@[expose] public section
 
 namespace QBD.Ch02
 
@@ -3339,7 +3399,11 @@ Type-theoretic certification of the finite witness separating the first two axio
 3.  **Scope Boundary:** The witness demonstrates logical independence on a finite static graph. Dynamical reachability from a specific initial state is not claimed by this independence countermodel.
 
 ```lean
-import QBD.Ch02.FiniteModels
+module
+
+public import QBD.Ch02.FiniteModels
+
+@[expose] public section
 
 namespace QBD.Ch02
 
@@ -3455,7 +3519,11 @@ Type-theoretic certification of the finite witness separating the second axiom f
 3.  **Scope Boundary:** The certificate establishes logical independence and consistency via finite witnesses. General dynamical attractors and infinite-graph behavior remain outside this model-theoretic check.
 
 ```lean
-import QBD.Ch02.FiniteModels
+module
+
+public import QBD.Ch02.FiniteModels
+
+@[expose] public section
 
 namespace QBD.Ch02
 
@@ -3664,7 +3732,11 @@ Type-theoretic certification of the raw proposal predicate independence establis
 3.  **Scope Boundary:** The certificate separates raw proposal predicates on individual candidate transitions. Downstream thermodynamic filtering and global causal admission are evaluated separately.
 
 ```lean
-import QBD.Ch02.L2_5_3_IndependenceCaseB
+module
+
+public import QBD.Ch02.L2_5_3_IndependenceCaseB
+
+@[expose] public section
 
 namespace QBD.Ch02
 
@@ -3855,9 +3927,13 @@ Type-theoretic certification of the mutual logical independence established in *
 3.  **Scope Boundary:** Independence is established via explicit finite model-theoretic and transition-level witnesses. Dynamical selection probabilities and infinite-graph behavior remain outside this logical independence certificate.
 
 ```lean
-import QBD.Ch02.L2_5_2_IndependenceCaseA
-import QBD.Ch02.L2_5_3_IndependenceCaseB
-import QBD.Ch02.L2_5_4_RawProposalIndependence
+module
+
+public import QBD.Ch02.L2_5_2_IndependenceCaseA
+public import QBD.Ch02.L2_5_3_IndependenceCaseB
+public import QBD.Ch02.L2_5_4_RawProposalIndependence
+
+@[expose] public section
 
 namespace QBD.Ch02
 
@@ -3976,7 +4052,11 @@ Type-theoretic certification of the structural properties of mediated causal pat
 3.  **Scope Boundary:** The certificate establishes structural properties of mediated paths on arbitrary timestamped graphs. Acyclicity of the transitive closure requires additional global constraints.
 
 ```lean
-import QBD.Ch02.FiniteModels
+module
+
+public import QBD.Ch02.FiniteModels
+
+@[expose] public section
 
 namespace QBD.Ch02
 
@@ -4181,7 +4261,11 @@ Type-theoretic certification of the strict-versus-weak timestamp mediation estab
 3.  **Scope Boundary:** The separation applies to active snapshot edge-height labels. Chronological creation-occurrence ordering is tracked separately on the historical ledger.
 
 ```lean
-import QBD.Ch02.L2_6_2_EffectiveInfluence
+module
+
+public import QBD.Ch02.L2_6_2_EffectiveInfluence
+
+@[expose] public section
 
 namespace QBD.Ch02
 
@@ -4326,7 +4410,11 @@ Type-theoretic certification of the reflexive closure counterexample established
 3.  **Scope Boundary:** The counterexample demonstrates that local irreflexivity of mediated paths does not prevent reflexivity of the transitive closure. Global enforcement requires the third axiom.
 
 ```lean
-import QBD.Ch02.L2_6_2_EffectiveInfluence
+module
+
+public import QBD.Ch02.L2_6_2_EffectiveInfluence
+
+@[expose] public section
 
 namespace QBD.Ch02
 
@@ -4408,7 +4496,11 @@ Type-theoretic certification of the mutual mediation established in **Failure of
 3.  **Scope Boundary:** The witness shows that local edge asymmetry does not imply asymmetry of mediated effective influence. Global asymmetry requires the third axiom.
 
 ```lean
-import QBD.Ch02.L2_6_2_EffectiveInfluence
+module
+
+public import QBD.Ch02.L2_6_2_EffectiveInfluence
+
+@[expose] public section
 
 namespace QBD.Ch02
 
@@ -4686,7 +4778,11 @@ Type-theoretic certification of the compatibility between acyclic causal depende
 3.  **Scope Boundary:** The witness demonstrates coexistence of spatial triangles with acyclic effective causality on a finite graph. Macroscopic triangulated manifolds remain outside this finite witness.
 
 ```lean
-import QBD.Ch02.L2_6_2_EffectiveInfluence
+module
+
+public import QBD.Ch02.L2_6_2_EffectiveInfluence
+
+@[expose] public section
 
 namespace QBD.Ch02
 
@@ -4977,7 +5073,11 @@ Type-theoretic certification of the minimal vertex count for constructive violat
 3.  **Scope Boundary:** Minimality is established with respect to vertex count for constructive accretion under the local axioms. Static countermodels without constructive accretion are treated in the next module.
 
 ```lean
-import QBD.Ch02.L2_6_2_EffectiveInfluence
+module
+
+public import QBD.Ch02.L2_6_2_EffectiveInfluence
+
+@[expose] public section
 
 namespace QBD.Ch02
 
@@ -5564,7 +5664,11 @@ Type-theoretic certification of the five-vertex static countermodel established 
 3.  **Scope Boundary:** Minimality applies to static timestamped graphs satisfying the local axioms while admitting a mediated causal loop. Non-constructive arbitrary labelings on larger graphs are not restricted.
 
 ```lean
-import QBD.Ch02.L2_6_7_LeastConstructiveCountermodel
+module
+
+public import QBD.Ch02.L2_6_7_LeastConstructiveCountermodel
+
+@[expose] public section
 
 namespace QBD.Ch02
 
@@ -5690,13 +5794,17 @@ Type-theoretic certification of the inadequacy of local constraints established 
 3.  **Scope Boundary:** The assembly certifies finite graph-theoretic countermodels and exact small-vertex lower bounds under the local axioms. Global enforcement protocols are certified in the next section.
 
 ```lean
-import QBD.Ch02.L2_6_2_EffectiveInfluence
-import QBD.Ch02.L2_6_3_StrictTimestamps
-import QBD.Ch02.L2_6_4_FailureOfReflexivity
-import QBD.Ch02.L2_6_5_FailureOfAsymmetry
-import QBD.Ch02.L2_6_6_CausalAcyclicityVsSpatialTriangulation
-import QBD.Ch02.L2_6_7_LeastConstructiveCountermodel
-import QBD.Ch02.L2_6_8_LeastStaticCountermodel
+module
+
+public import QBD.Ch02.L2_6_2_EffectiveInfluence
+public import QBD.Ch02.L2_6_3_StrictTimestamps
+public import QBD.Ch02.L2_6_4_FailureOfReflexivity
+public import QBD.Ch02.L2_6_5_FailureOfAsymmetry
+public import QBD.Ch02.L2_6_6_CausalAcyclicityVsSpatialTriangulation
+public import QBD.Ch02.L2_6_7_LeastConstructiveCountermodel
+public import QBD.Ch02.L2_6_8_LeastStaticCountermodel
+
+@[expose] public section
 
 namespace QBD.Ch02
 
@@ -5868,7 +5976,11 @@ Type-theoretic certification of the local-horizon blindness established in **Fin
 3.  **Scope Boundary:** Indistinguishability applies to deterministic checks restricted to a fixed combinatorial ball radius. Global search or probabilistic depth-scaled guards are analyzed in the subsequent modules.
 
 ```lean
-import QBD.Ch02.L2_6_5_FailureOfAsymmetry
+module
+
+public import QBD.Ch02.L2_6_5_FailureOfAsymmetry
+
+@[expose] public section
 
 namespace QBD.Ch02
 
@@ -6149,9 +6261,13 @@ Type-theoretic certification of the finite rational reverse-witness miss bounds 
 3.  **Scope Boundary:** The probabilistic interface accepts finite rational event weights and a union-bound premise. Measure-theoretic finite union bounds and real-valued asymptotic convergence at the logarithmic cutoff are certified separately in **Type-Theoretic Validation via Lean 4 and Mathlib** <Ref id="2.7.4.3" label="§2.7.4.3" />.
 
 ```lean
-import QBD.Ch02.Defs
-import Init.Data.Rat
-import Init.Grind.Ordered.Rat
+module
+
+public import QBD.Ch02.Defs
+public import Init.Data.Rat
+public import Init.Grind.Ordered.Rat
+
+@[expose] public section
 
 namespace QBD.Ch02
 
@@ -6470,10 +6586,14 @@ Type-theoretic certification of the prefix-chain measure bound, support-derived 
 3.  **Scope Boundary:** Catalog coverage of the miss event and conditional prefix step bounds are supplied as explicit measure-theoretic hypotheses on the degree-three support. Multi-tick history-filtration measurability remains outside this one-tick asymptotic certificate.
 
 ```lean
-import QBD.Ch02.L2_7_4_BoundedReverseWitnessMisses
-import Mathlib.MeasureTheory.Measure.Real
-import Mathlib.MeasureTheory.Measure.Typeclasses.Probability
-import Mathlib.Analysis.SpecificLimits.Basic
+module
+
+public import QBD.Ch02.L2_7_4_BoundedReverseWitnessMisses
+public import Mathlib.MeasureTheory.Measure.Real
+public import Mathlib.MeasureTheory.Measure.Typeclasses.Probability
+public import Mathlib.Analysis.SpecificLimits.Basic
+
+@[expose] public section
 
 open MeasureTheory Filter
 open scoped ENNReal Topology
@@ -6727,8 +6847,12 @@ Type-theoretic certification of the creation-occurrence poset invariance establi
 3.  **Scope Boundary:** Poset invariance governs the chronological creation-occurrence ledger rather than mediated spatial closure on active snapshots, which requires separate enforcement.
 
 ```lean
-import QBD.Ch02.Defs
-import QBD.Ch01.T1_4_5_HistoryMonotonicity
+module
+
+public import QBD.Ch02.Defs
+public import QBD.Ch01.T1_4_5_HistoryMonotonicity
+
+@[expose] public section
 
 namespace QBD.Ch02
 
@@ -6881,7 +7005,11 @@ Type-theoretic certification of the logical independence established in **Indepe
 3.  **Scope Boundary:** Independence is established by a finite model-theoretic witness. Dynamical frequency of mediated loops in large stochastic ensembles remains outside this logical separation certificate.
 
 ```lean
-import QBD.Ch02.L2_6_8_LeastStaticCountermodel
+module
+
+public import QBD.Ch02.L2_6_8_LeastStaticCountermodel
+
+@[expose] public section
 
 namespace QBD.Ch02
 
@@ -6967,7 +7095,11 @@ Type-theoretic certification of the walk-to-simple-path loop erasure established
 3.  **Scope Boundary:** Loop erasure relies on strict monotonicity of edge heights along the walk. Non-monotone walks or equal-height edges do not preserve strictness under shortcut removal.
 
 ```lean
-import QBD.Ch02.Defs
+module
+
+public import QBD.Ch02.Defs
+
+@[expose] public section
 
 namespace QBD.Ch02
 
@@ -7207,8 +7339,12 @@ Type-theoretic certification of the batch causal preservation and target-diagona
 3.  **Scope Boundary:** The target-diagonal equivalence assumes prior acyclicity of the input snapshot and target-height dominance of the admitted batch. Unbounded height inversions across concurrent batches lie outside these hypotheses.
 
 ```lean
-import QBD.Ch02.L2_7_7_LoopErasureOfReverseWitnesses
-import QBD.Ch02.L2_4_6_SequentialConstructorDiamond
+module
+
+public import QBD.Ch02.L2_7_7_LoopErasureOfReverseWitnesses
+public import QBD.Ch02.L2_4_6_SequentialConstructorDiamond
+
+@[expose] public section
 
 namespace QBD.Ch02
 
@@ -7640,7 +7776,11 @@ Type-theoretic certification of the first-tick causal acyclicity on graded graph
 3.  **Scope Boundary:** First-tick acyclicity assumes uniform initial edge heights and a strict vertex grading on the input graph. Multi-tick evolution after heterogeneous heights develop requires the general batch-admission test.
 
 ```lean
-import QBD.Ch02.L2_7_8_BatchCausalPreservation
+module
+
+public import QBD.Ch02.L2_7_8_BatchCausalPreservation
+
+@[expose] public section
 
 namespace QBD.Ch02
 
@@ -7786,13 +7926,17 @@ Type-theoretic certification of the global causal enforcement and batch admissio
 3.  **Scope Boundary:** Batch target-diagonal equivalence assumes prior acyclicity and target-height dominance, first-tick acyclicity assumes uniform initial heights and a vertex grading, and the probabilistic miss bound operates over finite rational event weights rather than real-valued asymptotics.
 
 ```lean
-import QBD.Ch02.L2_7_3_FiniteRadiusIndistinguishability
-import QBD.Ch02.L2_7_4_BoundedReverseWitnessMisses
-import QBD.Ch02.L2_7_5_ExactPosetInvariance
-import QBD.Ch02.L2_7_6_IndependenceOfAxiom3
-import QBD.Ch02.L2_7_7_LoopErasureOfReverseWitnesses
-import QBD.Ch02.L2_7_8_BatchCausalPreservation
-import QBD.Ch02.L2_7_9_FirstTickCausalityOnGradedGraphs
+module
+
+public import QBD.Ch02.L2_7_3_FiniteRadiusIndistinguishability
+public import QBD.Ch02.L2_7_4_BoundedReverseWitnessMisses
+public import QBD.Ch02.L2_7_5_ExactPosetInvariance
+public import QBD.Ch02.L2_7_6_IndependenceOfAxiom3
+public import QBD.Ch02.L2_7_7_LoopErasureOfReverseWitnesses
+public import QBD.Ch02.L2_7_8_BatchCausalPreservation
+public import QBD.Ch02.L2_7_9_FirstTickCausalityOnGradedGraphs
+
+@[expose] public section
 
 namespace QBD.Ch02
 
@@ -7859,10 +8003,11 @@ Section 2.7.10.1 formalizes the properties of the QBD type-theoretic regarding v
 :::note[**Verification of Candidate Rejection by an Increasing Reverse Witness**]
 :::
 
-Verification of the frozen-snapshot guard (**Acyclic Effective Causality** <Ref id="2.7.1" label="§2.7.1" />) and its witness conditions (**Loop Erasure of Reverse Witnesses** <Ref id="2.7.7" label="§2.7.7" />) is based on the following protocols:
+Verification of the witness conditions (**Loop Erasure of Reverse Witnesses** <Ref id="2.7.7.1" label="§2.7.7.1" />) for the frozen-snapshot guard (**Acyclic Effective Causality** <Ref id="2.7.1" label="§2.7.1" />) is based on the following protocols:
 
 1.  **Equal Heights:** Test the return chord with a two-edge reverse path of equal heights.
 2.  **Increasing Heights:** Raise the second path height and the candidate height, then repeat the check.
+3.  **Acceptance Metric:** Compare the guard decision across both fixtures to verify rejection only when an increasing reverse witness exists.
 
 ```python
 from math import log2
@@ -7897,7 +8042,7 @@ Equal-height path admitted; strictly increasing reverse witness rejected.
 
 **Conclusion:**
 
-The guard admits the equal-height case and rejects the case with an increasing reverse witness below the candidate height.
+The guard admits the equal-height case and rejects the case with an increasing reverse witness below the candidate height. The numerical results validate the derivation in the Proof.
 
 **In Plain English:**  
 Section 2.7.13 formalizes the properties of the QBD calculation regarding verification of the bounded reverse-path guard.

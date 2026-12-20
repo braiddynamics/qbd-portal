@@ -1,5 +1,9 @@
-import QBD.Ch03.L3_1_7_GlobalAcyclicity
-import QBD.Ch03.L3_1_8_GlobalConnectivity
+module
+
+public import QBD.Ch03.L3_1_7_GlobalAcyclicity
+public import QBD.Ch03.L3_1_8_GlobalConnectivity
+
+@[expose] public section
 
 namespace QBD.Ch03.VacuumTopology
 

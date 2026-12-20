@@ -1,7 +1,11 @@
-import QBDMathlib.Ch05.Defs
-import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
-import Mathlib.Analysis.Calculus.Deriv.MeanValue
-import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+module
+
+public import QBDMathlib.Ch05.Defs
+public import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
+public import Mathlib.Analysis.Calculus.Deriv.MeanValue
+public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+
+@[expose] public section
 
 open QBDMathlib.Ch04 Set
 open scoped BigOperators

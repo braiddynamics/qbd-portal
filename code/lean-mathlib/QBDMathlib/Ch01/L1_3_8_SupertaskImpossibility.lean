@@ -1,6 +1,10 @@
-import QBD.Ch01.Defs
-import Mathlib.Algebra.Order.Archimedean.Real.Basic
-import Mathlib.Tactic.Linarith
+module
+
+public import QBD.Ch01.Defs
+public import Mathlib.Algebra.Order.Archimedean.Real.Basic
+public import Mathlib.Tactic.Linarith
+
+@[expose] public section
 
 namespace QBDMathlib.Ch01
 

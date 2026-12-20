@@ -75,7 +75,7 @@ $$
 -\hbar \Delta + V(r) = 0 \implies -\hbar \Delta = V(R_{\text{fac}}) = \frac{C_6}{R_{\text{fac}}^6}
 $$
 
-Inverting for the spatial coordinate defines the facilitation radius $R_{\text{fac}} = (C_6 / \hbar |\Delta|)^{1/6}$. Setting the red detuning such that $\hbar \Delta = -V(R_{\text{fac}})$ establishes resonant facilitation, maximizing the single-atom excitation rate to $\Gamma_0 = \Omega^2 / \gamma_r$ under the steric constraints of the **Master Equation** <Ref id="5.2.2" label="§5.2.2" />.
+Inverting for the spatial coordinate defines the facilitation radius $R_{\text{fac}} = (C_6 / \hbar |\Delta|)^{1/6}$. Setting the red detuning such that $\hbar \Delta = -V(R_{\text{fac}})$ establishes resonant facilitation, maximizing the single-atom excitation rate to $\Gamma_0 = \Omega^2 / \gamma_r$ under the steric constraints of the master equation (**Macroscopic Evolution** <Ref id="5.2.2" label="§5.2.2" />).
 
 **III. Multi-Neighbor Van der Waals Energy Penalty**
 
@@ -117,7 +117,7 @@ Section 24.1.3.1 formalizes the properties of the QBD proof regarding multi-atom
 :::info[**Exponential Suppression of Local Cycle Nucleation via Rydberg Facilitation Radii**]
 :::
 
-Let the laser detuning be tuned to the facilitation shell at radius $R_{\text{fac}} < R_b$, such that an atom $a_i$ is excited to $|r\rangle$ only if an adjacent neighbor $a_j$ is already excited. Then the effective excitation rate $\Gamma_+(\rho)$ decays exponentially with local excitation density as $\Gamma_+(\rho) = \Gamma_0 \exp(-6\mu_0 \rho)$, reproducing the steric friction factor of the **Master Equation** <Ref id="5.2.2" label="§5.2.2" />.
+Let the laser detuning be tuned to the facilitation shell at radius $R_{\text{fac}} < R_b$, such that an atom $a_i$ is excited to $|r\rangle$ only if an adjacent neighbor $a_j$ is already excited. Then the effective excitation rate $\Gamma_+(\rho)$ decays exponentially with local excitation density as $\Gamma_+(\rho) = \Gamma_0 \exp(-6\mu_0 \rho)$, reproducing the steric friction factor of the master equation (**Macroscopic Evolution** <Ref id="5.2.2" label="§5.2.2" />).
 
 **In Plain English:**  
 Section 24.1.4 formalizes the properties of the QBD lemma regarding blockade-induced 3-cycle steric damping.
@@ -165,7 +165,7 @@ $$
 \Gamma_+(\rho) = \Gamma_0 \exp\left( -6 \mu_0 \rho \right) + \mathcal{O}(\rho^2)
 $$
 
-matching the non-linear steric damping functional of the **Master Equation** <Ref id="5.2.2" label="§5.2.2" />.
+matching the non-linear steric damping functional of the master equation (**Macroscopic Evolution** <Ref id="5.2.2" label="§5.2.2" />).
 
 **V. Conclusion**
 
@@ -233,7 +233,7 @@ $$
 \partial_t \psi = D \nabla^2 \psi + (r - r_c) \psi - u \psi^2 + \sqrt{2\sigma \psi} \eta(\mathbf{x}, t)
 $$
 
-where $D$ is the spatial diffusion constant, $r = \Gamma_0 - \gamma_r$ is the effective control parameter, $u = 6\mu_0 \Gamma_0$ is the non-linear saturation constant of the **Master Equation** <Ref id="5.2.2" label="§5.2.2" />, and $\eta(\mathbf{x}, t)$ is Gaussian white noise satisfying $\langle \eta(\mathbf{x}, t) \eta(\mathbf{x}', t') \rangle = \delta(\mathbf{x}-\mathbf{x}')\delta(t-t')$.
+where $D$ is the spatial diffusion constant, $r = \Gamma_0 - \gamma_r$ is the effective control parameter, $u = 6\mu_0 \Gamma_0$ is the non-linear saturation constant of the master equation (**Macroscopic Evolution** <Ref id="5.2.2" label="§5.2.2" />), and $\eta(\mathbf{x}, t)$ is Gaussian white noise satisfying $\langle \eta(\mathbf{x}, t) \eta(\mathbf{x}', t') \rangle = \delta(\mathbf{x}-\mathbf{x}')\delta(t-t')$.
 
 **IV. Absorbing State Criterion Verification**
 
@@ -298,7 +298,7 @@ $$
 \beta = 1.00
 $$
 
-Setting the stationary condition $\partial_t \psi = 0$ in the coarse-grained equation yields the linear relation matching the **Quasi-Stationary Distribution** <Ref id="5.4.1" label="§5.4.1" />:
+Setting the stationary condition $\partial_t \psi = 0$ in the coarse-grained equation yields the linear relation matching the stationary balance equation (**Transcendental Balance** <Ref id="5.4.1" label="§5.4.1" />):
 
 $$
 \rho^* = \frac{r - r_c}{u} = \delta_{\text{crit}} \frac{1 - \gamma_r / \Gamma_0}{6\mu_0}
@@ -344,7 +344,7 @@ $$
 \rho_{\text{Ryd}}^* = \delta_{\text{crit}} \frac{1 - \gamma_r / \Gamma_0}{6\mu_0} \approx 0.088716 \times \frac{0.999951}{6(0.398942)} \approx 0.037061
 $$
 
-This matches the canonical vacuum equilibrium density $\rho^* \approx 0.037061$ derived in **Thermodynamic Equilibrium** <Ref id="5.1.2" label="§5.1.2" />.
+This matches the canonical vacuum equilibrium density $\rho^* \approx 0.037061$ given by the fixed-point equation (**Transcendental Balance** <Ref id="5.4.1" label="§5.4.1" />).
 
 **IV. Conclusion**
 
@@ -362,7 +362,7 @@ Section 24.1.7 formalizes the properties of the QBD proof regarding synthetic va
 :::note[**Evaluation of Rydberg Vacuum Emulation Dynamics via Driven-Dissipative Master Equation**]
 :::
 
-Verification of the steady-state vacuum density and directed percolation scaling established in the **Synthetic Vacuum Phase Emulation Proof** <Ref id="24.1.7" label="§24.1.7" /> under the adjacency rules of **Rydberg Blockade Adjacency** <Ref id="24.1.1" label="§24.1.1" /> is based on the following protocol:
+Verification of the steady-state vacuum density and directed percolation scaling derived in **Synthetic Vacuum Phase Emulation** <Ref id="24.1.7" label="§24.1.7" /> under the adjacency rules of **Rydberg Blockade Adjacency** <Ref id="24.1.1" label="§24.1.1" /> is based on the following protocols:
 
 1.  **Optical Parameter Calibration:** Configure rubidium-87 neutral atoms in an optical tweezer lattice driven to the $70S_{1/2}$ Rydberg state with natural decay rate $\gamma_r = 15.0\text{ kHz}$ and Rabi driving frequency $\Omega = 2.15\text{ MHz}$.
 2.  **Steric Saturation Setup:** Set the homeostatic steric friction parameter $\mu_0 = 1/\sqrt{2\pi} \approx 0.398942$ and evaluate the non-linear rate balance across normalized control parameter offsets $\delta \in [0.01, 0.15]$.
@@ -796,7 +796,7 @@ Section 24.2.7 formalizes the properties of the QBD proof regarding stabilizer f
 :::note[**Evaluation of 3D Trivalent Stabilizer Fault-Tolerance Threshold via Space-Time Matching Simulation**]
 :::
 
-Verification of the circuit-level fault-tolerance threshold and exponential error suppression established in the **Stabilizer Fault-Tolerance Threshold Proof** <Ref id="24.2.7" label="§24.2.7" /> within the architecture of **Trivalent Stabilizer Transpilation** <Ref id="24.2.1" label="§24.2.1" /> is based on the following protocol:
+Verification of the circuit-level fault-tolerance threshold and exponential error suppression derived in **Stabilizer Fault-Tolerance Threshold** <Ref id="24.2.7" label="§24.2.7" /> within the architecture of **Trivalent Stabilizer Transpilation** <Ref id="24.2.1" label="§24.2.1" /> is based on the following protocols:
 
 1.  **Space-Time Decoding Lattice Setup:** Initialize 3D space-time syndrome matching graphs across code distances $d \in \{3, 5, 7, 9\}$ with four extraction layers per round.
 2.  **Depolarizing Noise Injection:** Apply two-qubit gate error rates $p_g \in [0.004, 0.020]$ across 2000 trials per parameter configuration to evaluate the effective check error rate $p_{\text{eff}} = 1 - (1 - p_g)^4$.
@@ -1010,7 +1010,7 @@ $$
 \hat{h}_{\mu\nu}(u) = \frac{1}{3} \hat{h}_{\text{iso}}(u) \eta_{\mu\nu} + \hat{\sigma}_{\mu\nu}(u)
 $$
 
-Because the causal graph in equilibrium preserves spatial isotropy under the **Master Equation** <Ref id="5.2.2" label="§5.2.2" />, the isotropic component $\hat{h}_{\text{iso}}$ is spatially symmetric across the vertex neighborhood, yielding equal metric perturbations along orthogonal spatial directions: $h_{xx} = h_{yy} = \frac{1}{3} h_{\text{iso}}$.
+Because the causal graph in equilibrium preserves spatial isotropy under the master equation (**Macroscopic Evolution** <Ref id="5.2.2" label="§5.2.2" />), the isotropic component $\hat{h}_{\text{iso}}$ is spatially symmetric across the vertex neighborhood, yielding equal metric perturbations along orthogonal spatial directions: $h_{xx} = h_{yy} = \frac{1}{3} h_{\text{iso}}$.
 
 **III. Optical Metric Round-Trip Phase Integral and Subtraction**
 
@@ -1120,7 +1120,7 @@ $$
 \mathcal{L} \rho = -\frac{i}{\hbar} [\hat{H}, \rho] + \sum_k \left( \hat{L}_k \rho \hat{L}_k^\dagger - \frac{1}{2}\{\hat{L}_k^\dagger \hat{L}_k, \rho\} \right)
 $$
 
-under the **Master Equation** <Ref id="5.2.2" label="§5.2.2" />. The comonadic stabilizer projector $\hat{P}_{\mathcal{S}}$ applies every sequencer tick $\tau_0$ (**Awareness Comonad** <Ref id="4.3.5" label="§4.3.5" />), projecting the state into the codespace with syndrome relaxation rate $\gamma_{\text{stab}} = 1/\tau_{\text{corr}} = 1/(4\tau_0)$. The Liouvillian spectrum decomposes into the invariant codespace eigenvalue $\lambda_0 = 0$ and error syndrome decay modes with $\operatorname{Re}(\lambda_k) \le -\gamma_{\text{stab}}$.
+under the master equation (**Macroscopic Evolution** <Ref id="5.2.2" label="§5.2.2" />). The comonadic stabilizer projector $\hat{P}_{\mathcal{S}}$ applies every sequencer tick $\tau_0$ (**Awareness Comonad** <Ref id="4.3.5" label="§4.3.5" />), projecting the state into the codespace with syndrome relaxation rate $\gamma_{\text{stab}} = 1/\tau_{\text{corr}} = 1/(4\tau_0)$. The Liouvillian spectrum decomposes into the invariant codespace eigenvalue $\lambda_0 = 0$ and error syndrome decay modes with $\operatorname{Re}(\lambda_k) \le -\gamma_{\text{stab}}$.
 
 **II. Resolvent Superoperator Frequency Response**
 
@@ -1286,7 +1286,7 @@ Section 24.3.7 formalizes the properties of the QBD proof regarding holographic 
 :::note[**Evaluation of Interferometric Phase Jitter Spectral Density via Rational High-Pass Transfer Filter**]
 :::
 
-Verification of the continuous rational spectral filter and high-frequency strain noise established in the **Holographic Phase Jitter Bound Proof** <Ref id="24.3.7" label="§24.3.7" /> under the optical observable of **Discrete Metric Phase Shift Operator** <Ref id="24.3.1" label="§24.3.1" /> is based on the following protocol:
+Verification of the continuous rational spectral filter and high-frequency strain noise derived in **Holographic Phase Jitter Bound** <Ref id="24.3.7" label="§24.3.7" /> under the optical observable of **Discrete Metric Phase Shift Operator** <Ref id="24.3.1" label="§24.3.1" /> is based on the following protocols:
 
 1.  **Cavity Baseline Calibration:** Configure a 40-meter laser interferometer baseline with transit time $\tau_{\text{cav}} = 1.334 \times 10^{-7}\text{ s}$ and corner frequency $f_{\text{corr}} = 1.193\text{ MHz}$.
 2.  **Spectral Sweep Execution:** Evaluate the rational transfer filter across twelve frequency points spanning from 10 Hz to 100 MHz to trace the transition from quadratic filtering to the holographic plateau.
@@ -1540,7 +1540,7 @@ Section 24.4.4 formalizes the properties of the QBD lemma regarding discrete adm
 
 **I. Discrete Lapse Perturbation**
 
-In accordance with the discrete ADM formulation established in **Lorentzian Kinematics** <Ref id="14.1.2" label="§14.1.2" />, the coordinate Lapse function $N(\mathbf{x})$ scales with the local gravitational potential:
+In accordance with the discrete ADM formulation (**Lorentzian Metric** <Ref id="14.2.1" label="§14.2.1" />), the coordinate Lapse function $N(\mathbf{x})$ scales with the local gravitational potential:
 
 $$
 N(\mathbf{x}) = N_0 \left( 1 - \frac{\Phi_{\text{grav}}(\mathbf{x})}{c^2} \right) = N_0 \left( 1 - \frac{G M}{c^2 |\mathbf{x} - \mathbf{x}_M|} \right)
@@ -1664,7 +1664,7 @@ $$
 
 **II. Discrete Poisson Jump Statistics**
 
-Because each discrete rewrite event is stochastic and memoryless under the **Master Equation** <Ref id="5.2.2" label="§5.2.2" />, the probability of executing exactly $k$ differential rewrites across duration $t$ follows the Poisson distribution:
+Because each discrete rewrite event is stochastic and memoryless under the master equation (**Macroscopic Evolution** <Ref id="5.2.2" label="§5.2.2" />), the probability of executing exactly $k$ differential rewrites across duration $t$ follows the Poisson distribution:
 
 $$
 P(k, t) = \frac{\bar{k}^k e^{-\bar{k}}}{k!} = \frac{(E_\Delta t / \hbar)^k}{k!} \exp\left( -\frac{E_\Delta t}{\hbar} \right)
@@ -1772,7 +1772,7 @@ Section 24.4.7 formalizes the properties of the QBD proof regarding desynchroniz
 :::note[**Evaluation of Gravitational Desynchronization Decoherence Rates via Penrose-Diósi Self-Energy Formulation**]
 :::
 
-Verification of the decoherence rate and timescale across microscopic and macroscopic mass regimes established in the **Desynchronization Decoherence Rate Proof** <Ref id="24.4.7" label="§24.4.7" /> and grounded in the **Extended Mass Penrose-Diósi Energy Integral** <Ref id="24.4.3" label="§24.4.3" /> is based on the following protocol:
+Verification of the decoherence rate and timescale across microscopic and macroscopic mass regimes derived in **Desynchronization Decoherence Rate** <Ref id="24.4.7" label="§24.4.7" /> and grounded in the **Extended Mass Penrose-Diósi Energy Integral** <Ref id="24.4.3" label="§24.4.3" /> is based on the following protocols:
 
 1.  **Physical Calibration Setup:** Configure gravitational constant $G = 6.6743 \times 10^{-11}\text{ m}^3/(\text{kg}\cdot\text{s}^2)$ and reduced Planck constant $\hbar = 1.0546 \times 10^{-34}\text{ J}\cdot\text{s}$ across eight mass regimes spanning from an electron ($9.11 \times 10^{-31}\text{ kg}$) to a macroscopic test mass ($1.0 \times 10^{-6}\text{ kg}$).
 2.  **Self-Energy Integration:** Compute the extended Penrose-Diósi self-energy difference $E_\Delta = \frac{6}{5} \frac{G M^2}{R} [1 - \frac{5R}{6\Delta x}]$ with Compton spread for elementary particles and geometric radii for composite clusters.

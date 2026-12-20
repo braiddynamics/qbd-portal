@@ -1,5 +1,9 @@
-import QBD.Ch07.L7_2_2_BinaryStatePrinciple
-import QBDMathlib.Ch07.L7_2_3_ForbiddenOccupancy
+module
+
+public import QBD.Ch07.L7_2_2_BinaryStatePrinciple
+public import QBDMathlib.Ch07.L7_2_3_ForbiddenOccupancy
+
+@[expose] public section
 
 open QBD QBD.Ch03 QBD.Ch07
 

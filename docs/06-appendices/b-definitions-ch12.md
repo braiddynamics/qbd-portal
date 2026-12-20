@@ -308,7 +308,7 @@ Section 12.1.3.1 formalizes the properties of the QBD proof regarding spectral c
 :::note[**Verification of Laplacian Spectral Convergence via Periodic 4D Grid Approximations**]
 :::
 
-The following protocols check eigenvalue convergence on the periodic grid benchmark (**Spectral Convergence** <Ref id="12.1.3.1" label="§12.1.3.1" />). The grid normalization is related to the reversible spatial walk by the degree factor on a regular graph (**Consistently Weighted Laplacian** <Ref id="12.1.1" label="§12.1.1" />).
+The following protocols check eigenvalue convergence on the periodic grid benchmark (**Spectral Convergence** <Ref id="12.1.3.1" label="§12.1.3.1" />). The grid normalization is related to the reversible spatial walk by the degree factor on a regular graph (**Consistently Weighted Laplacian** <Ref id="12.1.1" label="§12.1.1" />). This numerical verification is based on the following protocols:
 
 1.  **Grid Discretization:** The algorithm constructs a sequence of periodic 4D grid graphs representing discrete approximations of the Riemannian manifold.
 2.  **Spectrum Eigendecomposition:** The protocol performs numerical eigendecomposition of the consistently weighted discrete Laplacian to isolate the first non-zero eigenvalue.
@@ -768,7 +768,7 @@ Section 12.1.4.1 formalizes the properties of the QBD proof regarding heat kerne
 :::note[**Validation of Heat Kernel Asymptotics via Matrix Exponential Diffusion Solvers**]
 :::
 
-Verification of the short-time Gaussian diffusion **Heat Kernel Asymptotics** established by **Gaussian Bounds** <Ref id="12.1.4.1" label="§12.1.4.1" /> and **Heat Kernel Asymptotics** <Ref id="12.1.4" label="§12.1.4" /> is based on the following protocols:
+Verification of the short-time Gaussian diffusion law established in **Heat Kernel Asymptotics** <Ref id="12.1.4.1" label="§12.1.4.1" /> and **Heat Kernel Asymptotics** <Ref id="12.1.4" label="§12.1.4" /> is based on the following protocols:
 
 1.  **Heat Kernel Computation:** The algorithm computes the recurrence probability at a reference node using the matrix exponential of the discrete Laplacian.
 2.  **Dimensional Extraction:** The protocol evaluates the slope of the recurrence probability in the short-time logarithmic regime to estimate the effective system dimension.
@@ -2098,7 +2098,7 @@ Section 12.2.3.1 formalizes the properties of the QBD proof regarding directiona
 :::note[**Verification of Directional Measures Convergence via Monte Carlo Sampling**]
 :::
 
-The calculation samples the uniform sphere law directly and measures the error of a fixed second moment (**Directional Measures** <Ref id="12.2.3" label="§12.2.3" />). The protocols are as follows (**Riemann Sum Approximation** <Ref id="12.2.4" label="§12.2.4" />).
+The calculation samples the uniform sphere law directly and measures the error of a fixed second moment (**Directional Measures** <Ref id="12.2.3.1" label="§12.2.3.1" />). The protocols are as follows (**Riemann Sum Approximation** <Ref id="12.2.4" label="§12.2.4" />). This numerical verification is based on the following protocols:
 
 1.  **Empirical Direction Sampling:** The algorithm generates Monte Carlo samples of unit vectors distributed uniformly on the 4D sphere to represent edge directions.
 2.  **Moment Computation:** The protocol calculates the empirical second moment of the coordinates across the generated vector ensemble.

@@ -470,9 +470,9 @@ Section 23.1.9 formalizes the properties of the QBD proof regarding saturated co
 :::note[**Integration of Collapse Trajectory and Core Saturation Dynamics via Master Equation ODE**]
 :::
 
-Verification of the core saturation and curvature bounding established in the **Saturated Core Crystallization Proof** <Ref id="23.1.9" label="§23.1.9" /> is based on the following protocols:
+Verification of the core saturation and curvature bounding derived in **Saturated Core Crystallization** <Ref id="23.1.9" label="§23.1.9" /> is based on the following protocols:
 
-1.  **System Initialization:** Configure a collapsing spherical matter cluster with total mass $M = 500.0 M_P$, initial radius $R_0 = 40.0 \ell_0$, and initial density set to the vacuum attractor $\rho_0 = 0.037061$ established in **Vacuum Attractor Density** <Ref id="5.4.1" label="§5.4.1" />.
+1.  **System Initialization:** Configure a collapsing spherical matter cluster with total mass $M = 500.0 M_P$, initial radius $R_0 = 40.0 \ell_0$, and initial density set to the vacuum attractor $\rho_0 = 0.037061$ at the flux balance point (**Transcendental Balance** <Ref id="5.4.1" label="§5.4.1" />).
 2.  **Coupled Dynamic Integration:** Integrate the non-linear Master Equation ODE coupled to gravitational infall acceleration over time span $t \in [0, 40]$ using explicit 4th/5th-order Runge-Kutta integration.
 3.  **Convergence Metric:** Measure asymptotic core radius $R_{\text{core}}$, saturation density ratio $\rho / \rho_{\text{crit}}$, discrete Ollivier-Ricci curvature $K$, and coordinate Lapse $N(r)$ to verify non-singular stabilization.
 
@@ -685,7 +685,7 @@ Section 23.2.3 formalizes the properties of the QBD lemma regarding temporal lap
 
 **I. Emergent Metric and Lapse Definition**
 
-In accordance with **Lapse Function** <Ref id="14.1.1" label="§14.1.1" /> and **Emergent Lorentzian Metric** <Ref id="14.2.1" label="§14.2.1" />, the emergent ADM Lapse function $N(r)$ measures the ratio of local proper time increments $\mathrm{d}\tau$ to global sequencer ticks $\mathrm{d}t_L$:
+In accordance with **Lapse Function** <Ref id="14.1.1" label="§14.1.1" /> and the metric (**Lorentzian Metric** <Ref id="14.2.1" label="§14.2.1" />), the emergent ADM Lapse function $N(r)$ measures the ratio of local proper time increments $\mathrm{d}\tau$ to global sequencer ticks $\mathrm{d}t_L$:
 
 $$
 N(r) = \sqrt{-g_{00}(r)} = \frac{\mathrm{d}\tau}{\mathrm{d}t_L}
@@ -927,7 +927,7 @@ Section 23.2.7 formalizes the properties of the QBD proof regarding horizon area
 :::note[**Evaluation of Horizon Syndrome Latency Dynamics via Radial Lapse Profiling**]
 :::
 
-This radial fixture evaluates the lapse and the calibrated area formula used in the **Horizon Area-Entropy Equivalence Proof** <Ref id="23.2.7" label="§23.2.7" /> is based on the following protocols:
+This radial fixture, which evaluates the lapse and the calibrated area formula used in **Horizon Area-Entropy Equivalence** <Ref id="23.2.7" label="§23.2.7" />, is based on the following protocols:
 
 1.  **Radial Configuration:** Configure a black hole system of mass $M = 50.0 M_P$ with Schwarzschild radius $r_s = 100.0 \ell_0$ defined by **Desynchronization Boundary** <Ref id="23.2.1" label="§23.2.1" /> and compute geometric surface area $A(r) = 4\pi r^2$ across radial checkpoints $r \in [0.5 r_s, 3.0 r_s]$.
 2.  **Lapse and Latency Evaluation:** Compute the emergent Lapse function $N(r) = \sqrt{\max(0, 1 - r_s/r)}$ and evaluate the physical syndrome measurement latency $\Delta\tau_{\text{cycle}} = \Delta t_{\text{corr}} / N(r)$ with $\Delta t_{\text{corr}} = 4.0$ ticks.
@@ -1063,7 +1063,7 @@ status: pass
 ```
 
 **Conclusion:**
-The lapse in the fixture decreases to zero at the prescribed boundary and its reciprocal controls the reported latency. At $r_s=100\ell_P$ the assigned area is about $125663.7\ell_P^2$, giving about $31415.9$ nats for the calibrated binary model. The reported area-equivalent numbers are continuous proxies. The fixture uses the area normalization as input.
+The lapse in the fixture decreases to zero at the prescribed boundary and its reciprocal controls the reported latency. At $r_s=100\ell_P$ the assigned area is about $125663.7\ell_P^2$, giving about $31415.9$ nats for the calibrated binary model. The reported area-equivalent numbers are continuous proxies. The fixture uses the area normalization as input. The numerical results validate the derivation in the Proof.
 
 **In Plain English:**  
 Section 23.2.7.1 formalizes the properties of the QBD calculation regarding horizon syndrome latency dynamics.
@@ -1125,7 +1125,7 @@ Section 23.3.3 formalizes the properties of the QBD lemma regarding discrete pat
 
 **I. Discrete Path-Sum Transition Formulation**
 
-In accordance with **Universal Path-Sum Measure** <Ref id="3.4.1" label="§3.4.1" />, the transition amplitude $\mathcal{A}(i \to f)$ for a topological edge swap across the horizon is given by the discrete path sum:
+For the horizon swap, the model takes the following discrete path sum as the transition amplitude $\mathcal{A}(i \to f)$. The underlying graph histories use the tick transition measure (**Euclidean Transition Measure** <Ref id="4.6.3" label="§4.6.3" />):
 
 $$
 \mathcal{A}(i \to f) = \sum_{\gamma \in \mathcal{P}(i,f)} \exp\left(\frac{\mathrm{i}}{\hbar} S_{\text{graph}}[\gamma]\right)
@@ -1413,7 +1413,7 @@ Section 23.3.7 formalizes the properties of the QBD proof regarding unitary blac
 :::note[**Integration of Page Curve and Information Recovery Time via Minimal-Cut Evaluation**]
 :::
 
-Verification of the unitary Page curve turnover and zero-entropy final recovery established in the **Unitary Black Hole Evaporation Proof** <Ref id="23.3.7" label="§23.3.7" /> is based on the following protocols:
+Verification of the unitary Page curve turnover and zero-entropy final recovery derived in **Unitary Black Hole Evaporation** <Ref id="23.3.7" label="§23.3.7" /> is based on the following protocols:
 
 1.  **System Initialization:** Configure an evaporating black hole with initial mass $M_0 = 100.0 M_P$, initial horizon entropy $S_0 = 4\pi M_0^2 \approx 125663.7\text{ nats}$ derived from **Boundary Swap Hawking Evaporation** <Ref id="23.3.1" label="§23.3.1" />, and evaluate evaporation lifetime $t_{\text{evap}} = M_0^3 / (3 c_{\text{evap}})$.
 2.  **Dual-Branch Integration:** Simultaneously integrate the semiclassical radiation entropy $S_{\text{semi}}(t) = \frac{4}{3} S_0 [1 - (1 - t/t_{\text{evap}})^{2/3}]$ and the dynamic Bekenstein-Hawking capacity $S_{\text{BH}}(t) = S_0 (1 - t/t_{\text{evap}})^{2/3}$ over time fractions $f \in [0, 1]$.
@@ -1587,7 +1587,7 @@ Section 23.4.3 formalizes the properties of the QBD lemma regarding fermi-dirac 
 
 **I. Discrete Spinor Exclusion**
 
-In accordance with **Topological Fermion Spin Statistics** <Ref id="9.2.1" label="§9.2.1" />, exchanging two identical tripartite ribbon braids induces a topological Berry phase of $\theta = \pi$, enforcing the Pauli exclusion principle such that each discrete spatial momentum cell $k \in V^*$ supports at most two fermion spin states ($g = 2$).
+Under the topological statistics assumptions (**Topological Statistics** <Ref id="7.1.2" label="§7.1.2" />), exchanging two identical tripartite ribbon braids induces a topological Berry phase of $\theta = \pi$, enforcing the Pauli exclusion principle such that each discrete spatial momentum cell $k \in V^*$ supports at most two fermion spin states ($g = 2$).
 
 **II. Fermi Wavevector and Density Relation**
 
@@ -1715,7 +1715,7 @@ Section 23.4.5 formalizes the properties of the QBD lemma regarding discrete rel
 
 **I. Hydrostatic Stress-Energy Divergence**
 
-In accordance with **Stress-Energy Divergence Cancellation** <Ref id="13.2.1" label="§13.2.1" />, the covariant conservation law $\nabla_\mu T^{\mu\nu} = 0$ on the emergent spacetime manifold yields for the radial component $\nu = r$:
+In the continuum stress-energy limit (**Discrete Stress-Energy Continuum Limit** <Ref id="13.1.5" label="§13.1.5" />), the covariant conservation law $\nabla_\mu T^{\mu\nu} = 0$ on the emergent spacetime manifold yields for the radial component $\nu = r$:
 
 $$
 \frac{\mathrm{d}P}{\mathrm{d}r} = -(\rho c^2 + P) \frac{\mathrm{d}\Phi}{\mathrm{d}r}
@@ -1853,7 +1853,7 @@ Section 23.4.7 formalizes the properties of the QBD proof regarding relativistic
 :::note[**Evaluation of Discrete TOV Integration Dynamics via Relativistic Stellar Profiling**]
 :::
 
-Verification of the maximum stable mass threshold and radial stability bifurcation established in the **Relativistic TOV Collapse Threshold Proof** <Ref id="23.4.7" label="§23.4.7" /> is based on the following protocols:
+Verification of the maximum stable mass threshold and radial stability bifurcation derived in **Relativistic TOV Collapse Threshold** <Ref id="23.4.7" label="§23.4.7" /> is based on the following protocols:
 
 1.  **Polytropic Setup:** Configure the stiff degenerate braid equation of state $P(\rho) = K \rho^\Gamma$ with $\Gamma = 2.0$ and $K = 1.68 \times 10^5\text{ cgs}$ calibrated to nuclear saturation density $\rho_{\text{nuc}} = 2.8 \times 10^{14}\text{ g/cm}^3$ derived from **Degenerate Tripartite Braid Media** <Ref id="23.4.1" label="§23.4.1" />.
 2.  **Numerical TOV Integration:** Integrate the coupled TOV ODE system $\mathrm{d}P/\mathrm{d}r$ and $\mathrm{d}M/\mathrm{d}r$ using a 4th-order Runge-Kutta integrator with step size $\Delta r = 1.0\text{ m}$ from $r = 1.0\text{ m}$ to the stellar surface $P(R) \le 10^{-7} P_c$.
@@ -2078,7 +2078,7 @@ Section 23.5.3 formalizes the properties of the QBD lemma regarding bosonic fusi
 
 **I. Single-Fermion Braid Statistics**
 
-In accordance with **Topological Fermion Spin Statistics** <Ref id="9.2.1" label="§9.2.1" />, exchanging two single fermionic ribbon braids $B_1, B_2$ corresponds to a half-twist braid generator $\sigma_1$, producing a topological Berry phase:
+Under the topological statistics assumptions (**Topological Statistics** <Ref id="7.1.2" label="§7.1.2" />), exchanging two single fermionic ribbon braids $B_1, B_2$ corresponds to a half-twist braid generator $\sigma_1$, producing a topological Berry phase:
 
 $$
 \hat{R}_{12} |B_1, B_2\rangle = e^{\mathrm{i}\pi} |B_2, B_1\rangle = -|B_2, B_1\rangle
@@ -2104,7 +2104,7 @@ $$
 
 **IV. Symmetric Bosonic State Closure**
 
-In **Macroscopic Cooper Braid Condensates** <Ref id="23.5.1" label="§23.5.1" />, applying the net accumulated phase yields:
+In the condensate model (**Macroscopic Cooper Braid Condensate** <Ref id="23.5.1" label="§23.5.1" />), applying the net accumulated phase yields:
 
 $$
 \hat{R}_{AB} |C_A, C_B\rangle = e^{\mathrm{i} 4\pi} |C_B, C_A\rangle = +|C_B, C_A\rangle
@@ -2144,7 +2144,7 @@ Section 23.5.4 formalizes the properties of the QBD lemma regarding stabilizer c
 
 **I. Homological Code Distance Formulation**
 
-In accordance with **Topological Code Distance and Error Threshold** <Ref id="3.5.2" label="§3.5.2" />, the code distance $d$ is the minimum number of physical graph edge operations required to execute an undetectable logical phase slip $\hat{U}_L$:
+Using the minimum-weight criterion (**Minimum Weight** <Ref id="10.3.4" label="§10.3.4" />), the code distance $d$ is the minimum number of physical graph edge operations required to execute an undetectable logical phase slip $\hat{U}_L$:
 
 $$
 d = \min_{\hat{U}_L \in \mathcal{G}_{\text{logical}} \setminus \mathcal{S}} \operatorname{wt}(\hat{U}_L)
@@ -2164,7 +2164,7 @@ $$
 
 **IV. Macroscopic Distance Identification**
 
-In **Macroscopic Cooper Braid Condensates** <Ref id="23.5.1" label="§23.5.1" />, taking the infimum over all homologically non-trivial loop operators yields the code distance:
+In the condensate model (**Macroscopic Cooper Braid Condensate** <Ref id="23.5.1" label="§23.5.1" />), taking the infimum over all homologically non-trivial loop operators yields the code distance:
 
 $$
 d = \min \operatorname{wt}(\hat{U}_L) = \frac{L}{\ell_0}
@@ -2224,7 +2224,7 @@ $$
 
 **IV. Sub-Threshold Filtering Closure**
 
-For **Macroscopic Cooper Braid Condensates** <Ref id="23.5.1" label="§23.5.1" />, because every error of weight $w < d/2$ is uniquely paired and annihilated by contractible stabilizer loops, no information is transferred out of the logical codespace. Therefore, comonadic projection completely eliminates all sub-threshold localized errors.
+For the condensate (**Macroscopic Cooper Braid Condensate** <Ref id="23.5.1" label="§23.5.1" />), because every error of weight $w < d/2$ is uniquely paired and annihilated by contractible stabilizer loops, no information is transferred out of the logical codespace. Therefore, comonadic projection completely eliminates all sub-threshold localized errors.
 
 Q.E.D.
 
@@ -2258,7 +2258,7 @@ Section 23.5.6 formalizes the properties of the QBD lemma regarding exponential 
 
 **I. Percolation Cluster Expansion**
 
-In accordance with **Topological Code Distance and Error Threshold** <Ref id="3.5.2" label="§3.5.2" />, a logical phase slip requires forming an uncorrectable error chain that spans at least half the code distance ($w \ge d/2$) across the 3D lattice.
+Under the error-filtering projection (**Comonad Error-Filtering Projection** <Ref id="23.5.5" label="§23.5.5" />), a logical phase slip requires forming an uncorrectable error chain that spans at least half the code distance ($w \ge d/2$) across the 3D lattice.
 
 **II. Self-Avoiding Path Counting**
 
@@ -2320,7 +2320,7 @@ Section 23.5.7 formalizes the properties of the QBD lemma regarding vanishing ma
 
 **I. Phase-Slip Voltage Relation**
 
-In accordance with **Macroscopic Cooper Braid Condensates** <Ref id="23.5.1" label="§23.5.1" />, every topological phase slip that traverses the cross-section of a current-carrying conductor induces a discrete phase jump of $\Delta\phi = 2\pi$, producing an instantaneous voltage pulse $\int V \, \mathrm{d}t = \Phi_0 = h/(2e)$.
+In the condensate model (**Macroscopic Cooper Braid Condensate** <Ref id="23.5.1" label="§23.5.1" />), every topological phase slip that traverses the cross-section of a current-carrying conductor induces a discrete phase jump of $\Delta\phi = 2\pi$, producing an instantaneous voltage pulse $\int V \, \mathrm{d}t = \Phi_0 = h/(2e)$.
 
 **II. Time-Averaged DC Voltage Drop**
 
@@ -2394,9 +2394,9 @@ Section 23.5.8 formalizes the properties of the QBD proof regarding fault-tolera
 :::note[**Evaluation of Stabilizer Error Suppression Dynamics via 3D Lattice Monte Carlo**]
 :::
 
-Verification of the code distance scaling and zero-resistance transport established in the **Fault-Tolerant Zero-Resistance Transport Proof** <Ref id="23.5.8" label="§23.5.8" /> is based on the following protocols:
+Verification of the code distance scaling and zero-resistance transport derived in **Fault-Tolerant Zero-Resistance Transport** <Ref id="23.5.8" label="§23.5.8" /> is based on the following protocols:
 
-1.  **3D Lattice Monte Carlo Setup:** Construct 3D stabilizer cubic lattices of sizes $L \in \{3, 4, 5, 6\}$ with $N = 3L^3$ physical qubits derived from **Macroscopic Cooper Braid Condensates** <Ref id="23.5.1" label="§23.5.1" /> and inject random Pauli errors at rates $p \in [0.03, 0.12]$ over 500 trials per point to determine the percolation threshold $p_{\text{th}} \approx 0.104$.
+1.  **3D Lattice Monte Carlo Setup:** Construct 3D stabilizer cubic lattices of sizes $L \in \{3, 4, 5, 6\}$ with $N = 3L^3$ physical qubits in the condensate model (**Macroscopic Cooper Braid Condensate** <Ref id="23.5.1" label="§23.5.1" />) and inject random Pauli errors at rates $p \in [0.03, 0.12]$ over 500 trials per point to determine the percolation threshold $p_{\text{th}} \approx 0.104$.
 2.  **Thermal Noise Calibration:** Evaluate the thermal error rate $p_{\text{thermal}} = p_{\text{th}} \cdot 0.45 \exp(-\Delta_{\text{SC}} / k_B T) \approx 1.47 \times 10^{-3}$ for a Niobium superconducting lattice ($T_c = 9.25\text{ K}$) operating at $T = 4.20\text{ K}$ with BCS gap ratio $\Delta_{\text{SC}} / k_B T_c = 1.764$.
 3.  **Macroscopic Scaling Projection:** Project logical error rate $P_L(d) = 10^{(d/2)\log_{10}(p_{\text{thermal}}/p_{\text{th}})}$ and macroscopic DC resistivity $\rho_{\text{DC}} = \rho_{\text{normal}} P_L$ across lattice distances $d \in [4, 10^6]$ to verify exact zero resistance.
 
@@ -2616,7 +2616,7 @@ Section 23.6.3 formalizes the properties of the QBD lemma regarding emergence of
 
 **I. Discrete Gauge-Covariant Action**
 
-In accordance with **Superconducting Graph Gauge Invariance** <Ref id="23.6.1" label="§23.6.1" /> and **Discrete Yang-Mills Action on Ribbons** <Ref id="10.2.1" label="§10.2.1" />, the kinetic energy density of the Cooper condensate on the graph is given by:
+For the gauge transformation of the condensate (**Superconducting Graph Gauge Invariance** <Ref id="23.6.1" label="§23.6.1" />), the model uses a gauge-covariant kinetic term (**Gauge Symmetry** <Ref id="7.3.4" label="§7.3.4" />). Its graph energy density is:
 
 $$
 \mathcal{L}_{\text{kin}} = \frac{1}{2 m^*} \left|\left(-\mathrm{i}\hbar \nabla - q_{\text{pair}} \mathbf{A}\right) \Psi_{\text{cond}}\right|^2
@@ -2828,7 +2828,7 @@ Section 23.6.6 formalizes the properties of the QBD proof regarding topological 
 :::note[**Evaluation of London Penetration Depth Dynamics via Discrete Helmholtz Screening**]
 :::
 
-Verification of the exponential magnetic field expulsion and fluxoid quantization established in the **Topological Meissner Screening Proof** <Ref id="23.6.6" label="§23.6.6" /> is based on the following protocols:
+Verification of the exponential magnetic field expulsion and fluxoid quantization derived in **Topological Meissner Screening** <Ref id="23.6.6" label="§23.6.6" /> is based on the following protocols:
 
 1.  **Material and Physical Configuration:** Configure a Niobium superconducting braid lattice with carrier density $n_s = 3.0 \times 10^{28}\text{ m}^{-3}$, effective pair mass $m^* = 2m_e$, and evaluate the London penetration depth $\lambda_L = \sqrt{m^* / (\mu_0 n_s q_{\text{pair}}^2)} = 21.69\text{ nm}$ and fundamental fluxoid quantum $\Phi_0 = h/(2e) \approx 2.067834 \times 10^{-15}\text{ Wb}$ derived from **Superconducting Graph Gauge Invariance** <Ref id="23.6.1" label="§23.6.1" />.
 2.  **Discrete Boundary Value Solution:** Discretize the 1D Helmholtz screening equation $(\mathrm{d}^2/\mathrm{d}\xi^2 - 1)\tilde{A} = 0$ on a 250-node spatial graph lattice across $\xi \in [0, 5]$ with surface boundary condition $B(0) = 100.0\text{ mT}$ and asymptotic bulk condition $B(5\lambda_L) = B_0 e^{-5}$.

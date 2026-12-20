@@ -1,11 +1,15 @@
-import QBD.Ch04.L4_2_2_IdentityCaus
-import QBD.Ch04.L4_2_3_AssociativityCaus
-import QBD.Ch04.L4_2_4_TimestampMonotonicity
-import QBD.Ch04.L4_2_5_IdentityHist
-import QBD.Ch04.L4_2_6_AssociativityHist
-import QBD.Ch04.L4_2_7_TopologicalInjectivity
-import QBD.Ch04.L4_2_8_EffectiveInfluenceEncoding
-import QBD.Ch04.L4_2_9_PartialOrderProperty
+module
+
+public import QBD.Ch04.L4_2_2_IdentityCaus
+public import QBD.Ch04.L4_2_3_AssociativityCaus
+public import QBD.Ch04.L4_2_4_TimestampMonotonicity
+public import QBD.Ch04.L4_2_5_IdentityHist
+public import QBD.Ch04.L4_2_6_AssociativityHist
+public import QBD.Ch04.L4_2_7_TopologicalInjectivity
+public import QBD.Ch04.L4_2_8_EffectiveInfluenceEncoding
+public import QBD.Ch04.L4_2_9_PartialOrderProperty
+
+@[expose] public section
 
 open QBD QBD.Ch01 QBD.Ch02 QBD.Ch03
 

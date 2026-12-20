@@ -114,7 +114,11 @@ Type-theoretic certification of the vertex-count positivity and finite branching
 3.  **Scope Boundary:** Finiteness of the ambient vertex set and horizon depth are supplied by the vacuum topology structure. Continuum thermodynamic limits remain outside this finite combinatorial check.
 
 ```lean
-import QBD.Ch03.Defs
+module
+
+public import QBD.Ch03.Defs
+
+@[expose] public section
 
 namespace QBD.Ch03.VacuumTopology
 
@@ -279,7 +283,11 @@ Type-theoretic certification of the self-loop and reciprocal-pair exclusions est
 3.  **Scope Boundary:** Exclusion follows directly from the rooted non-reconvergent initial topology. Subsequent dynamical chord insertions are governed separately by the transition axioms.
 
 ```lean
-import QBD.Ch03.L3_1_6_ExclusionOfCyclicPaths
+module
+
+public import QBD.Ch03.L3_1_6_ExclusionOfCyclicPaths
+
+@[expose] public section
 
 namespace QBD.Ch03.VacuumTopology
 
@@ -375,7 +383,11 @@ Type-theoretic certification of the exclusion of directed cycles established in 
 3.  **Scope Boundary:** Acyclicity applies to the initial rooted vacuum topology prior to geometric chord accretion. Spatial triangles formed during subsequent evolution are governed separately.
 
 ```lean
-import QBD.Ch03.Defs
+module
+
+public import QBD.Ch03.Defs
+
+@[expose] public section
 
 namespace QBD.Ch03.VacuumTopology
 
@@ -585,7 +597,11 @@ Type-theoretic certification of the depth grading and global acyclicity establis
 3.  **Scope Boundary:** The depth grading characterizes the initial rooted vacuum snapshot. Non-tree DAGs with multiple parents are excluded by the non-reconvergence premise.
 
 ```lean
-import QBD.Ch03.L3_1_9_PathUniquenessAndSparsity
+module
+
+public import QBD.Ch03.L3_1_9_PathUniquenessAndSparsity
+
+@[expose] public section
 
 namespace QBD.Ch03.VacuumTopology
 
@@ -744,7 +760,7 @@ Symmetry Reduction Factor: 6.0x
 ```
 
 **Conclusion:**
-The disconnected graph exhibits $3! \times 3! \times 2 = 72$ automorphisms, arising from permuting leaves within each star together with swapping the two isomorphic components. Introducing the asymmetric bridge $(3, 4)$ fixes leaf $3$, distinguishes centers $0$ and $4$ by their indegree and outdegree roles, and leaves only $2! \times 3! = 12$ automorphisms ($2!$ permutations on $\{1, 2\}$ and $3!$ on $\{5, 6, 7\}$), a $6.0\times$ reduction. Crucially, this coupling splits the vertex automorphism orbits from two orbits of sizes $[2, 6]$ (orbit-partition Shannon entropy $H_S \approx 0.8113$ bits) into five orbits of sizes $[1, 1, 1, 2, 3]$ ($H_S \approx 2.1556$ bits): coupling increases orbit-partition diversity while lowering $|\operatorname{Aut}(G)|$. Larger $|\operatorname{Aut}(G)|$ therefore cannot by itself enforce connectedness; connectivity in **Global Connectivity** <Ref id="3.1.8" label="§3.1.8" /> follows directly from the root-reachability premise of **Vacuum Topology** <Ref id="3.1.2" label="§3.1.2" />. By contrast, positive $\log_2|\operatorname{Aut}(G)|$ weighting in **Structural Optimality Metric** <Ref id="3.2.10" label="§3.2.10" /> evaluates candidates only after connectedness and coordination filters restrict the tree class.
+The disconnected graph exhibits $3! \times 3! \times 2 = 72$ automorphisms, arising from permuting leaves within each star together with swapping the two isomorphic components. Introducing the asymmetric bridge $(3, 4)$ fixes leaf $3$, distinguishes centers $0$ and $4$ by their indegree and outdegree roles, and leaves only $2! \times 3! = 12$ automorphisms ($2!$ permutations on $\{1, 2\}$ and $3!$ on $\{5, 6, 7\}$), a $6.0\times$ reduction. Crucially, this coupling splits the vertex automorphism orbits from two orbits of sizes $[2, 6]$ (orbit-partition Shannon entropy $H_S \approx 0.8113$ bits) into five orbits of sizes $[1, 1, 1, 2, 3]$ ($H_S \approx 2.1556$ bits): coupling increases orbit-partition diversity while lowering $|\operatorname{Aut}(G)|$. Larger $|\operatorname{Aut}(G)|$ therefore cannot by itself enforce connectedness; connectivity in **Global Connectivity** <Ref id="3.1.8" label="§3.1.8" /> follows directly from the root-reachability premise of **Vacuum Topology** <Ref id="3.1.2" label="§3.1.2" />. By contrast, positive $\log_2|\operatorname{Aut}(G)|$ weighting in **Structural Optimality Metric** <Ref id="3.2.10" label="§3.2.10" /> evaluates candidates only after connectedness and coordination filters restrict the tree class. The numerical results validate the derivation in the Proof.
 
 **In Plain English:**  
 Section 3.1.8.2 formalizes the properties of the QBD calculation regarding connectivity counterexample.
@@ -763,7 +779,11 @@ Type-theoretic certification of the global weak connectivity established in **Gl
 3.  **Scope Boundary:** Weak connectivity follows from universal directed reachability from the root. Disconnected multi-component graphs lie outside the vacuum topology axioms.
 
 ```lean
-import QBD.Ch03.Defs
+module
+
+public import QBD.Ch03.Defs
+
+@[expose] public section
 
 namespace QBD.Ch03.VacuumTopology
 
@@ -856,7 +876,11 @@ Type-theoretic certification of the unique root paths and tree edge count establ
 3.  **Scope Boundary:** Sparsity characterizes the initial rooted tree topology. Edge accretion during geometrogenesis increases the edge count above the tree baseline.
 
 ```lean
-import QBD.Ch03.L3_1_6_ExclusionOfCyclicPaths
+module
+
+public import QBD.Ch03.L3_1_6_ExclusionOfCyclicPaths
+
+@[expose] public section
 
 namespace QBD.Ch03.VacuumTopology
 
@@ -1084,7 +1108,11 @@ Type-theoretic certification of the depth-parity bipartition established in **De
 3.  **Scope Boundary:** Bipartition holds for the initial tree vacuum. Adding a same-parity chord breaks bipartition and is analyzed in the ignition section.
 
 ```lean
-import QBD.Ch03.L3_1_7_GlobalAcyclicity
+module
+
+public import QBD.Ch03.L3_1_7_GlobalAcyclicity
+
+@[expose] public section
 
 namespace QBD.Ch03.VacuumTopology
 
@@ -1220,7 +1248,11 @@ Type-theoretic certification of the exclusion of odd cycles and triangles establ
 3.  **Scope Boundary:** Exclusion applies strictly to the unperturbed bipartite vacuum. Geometric triangles emerge only after symmetry-breaking topological tunneling.
 
 ```lean
-import QBD.Ch03.L3_1_10_DepthParityBipartition
+module
+
+public import QBD.Ch03.L3_1_10_DepthParityBipartition
+
+@[expose] public section
 
 namespace QBD.Ch03.VacuumTopology
 
@@ -1335,15 +1367,19 @@ Type-theoretic certification of the full rooted-tree characterization establishe
 3.  **Scope Boundary:** The assembly certifies all structural invariants of the initial rooted vacuum topology. Post-initial dynamical chord accretion is analyzed in subsequent sections.
 
 ```lean
-import QBD.Ch03.L3_1_4_ExistenceAndFiniteness
-import QBD.Ch03.L3_1_5_ExclusionOfReflexivityAndReciprocity
-import QBD.Ch03.L3_1_6_ExclusionOfCyclicPaths
-import QBD.Ch03.L3_1_7_GlobalAcyclicity
-import QBD.Ch03.L3_1_8_GlobalConnectivity
-import QBD.Ch03.L3_1_9_PathUniquenessAndSparsity
-import QBD.Ch03.L3_1_10_DepthParityBipartition
-import QBD.Ch03.L3_1_11_ExclusionOfOddCycles
-import QBD.Ch03.L3_2_3_ExclusionOfCyclicTopologies
+module
+
+public import QBD.Ch03.L3_1_4_ExistenceAndFiniteness
+public import QBD.Ch03.L3_1_5_ExclusionOfReflexivityAndReciprocity
+public import QBD.Ch03.L3_1_6_ExclusionOfCyclicPaths
+public import QBD.Ch03.L3_1_7_GlobalAcyclicity
+public import QBD.Ch03.L3_1_8_GlobalConnectivity
+public import QBD.Ch03.L3_1_9_PathUniquenessAndSparsity
+public import QBD.Ch03.L3_1_10_DepthParityBipartition
+public import QBD.Ch03.L3_1_11_ExclusionOfOddCycles
+public import QBD.Ch03.L3_2_3_ExclusionOfCyclicTopologies
+
+@[expose] public section
 
 namespace QBD.Ch03.VacuumTopology
 
@@ -1510,8 +1546,12 @@ Type-theoretic certification of the undirected simple-cycle exclusion establishe
 3.  **Scope Boundary:** The certificate establishes tree acyclicity of the initial vacuum topology. Dynamical spatial loops introduced after initialization remain outside this static filter.
 
 ```lean
-import QBD.Ch03.L3_1_7_GlobalAcyclicity
-import QBD.Ch03.L3_1_8_GlobalConnectivity
+module
+
+public import QBD.Ch03.L3_1_7_GlobalAcyclicity
+public import QBD.Ch03.L3_1_8_GlobalConnectivity
+
+@[expose] public section
 
 namespace QBD.Ch03.VacuumTopology
 
@@ -1659,7 +1699,11 @@ Type-theoretic certification of the short-range loop exclusion established in **
 3.  **Scope Boundary:** Exclusion covers length-one and length-two loops under local directed-link constraints. Longer cycles are excluded separately by the tree-topology conditions.
 
 ```lean
-import QBD.Ch03.Defs
+module
+
+public import QBD.Ch03.Defs
+
+@[expose] public section
 
 namespace QBD.Ch03
 
@@ -1737,7 +1781,11 @@ Type-theoretic certification of the single-component connectivity established in
 3.  **Scope Boundary:** Connectedness follows from universal root reachability. Cosmological interpretations of disconnected sectors remain outside this combinatorial check.
 
 ```lean
-import QBD.Ch03.L3_1_8_GlobalConnectivity
+module
+
+public import QBD.Ch03.L3_1_8_GlobalConnectivity
+
+@[expose] public section
 
 namespace QBD.Ch03.VacuumTopology
 
@@ -1819,7 +1867,11 @@ Type-theoretic certification of the exact tree edge count and excess-edge reconv
 3.  **Scope Boundary:** Reconvergence forcing holds for arbitrary finite directed graphs exceeding the tree edge count. Dynamic chord insertions after vacuum initialization remain outside this static sparsity module.
 
 ```lean
-import QBD.Ch03.L3_1_9_PathUniquenessAndSparsity
+module
+
+public import QBD.Ch03.L3_1_9_PathUniquenessAndSparsity
+
+@[expose] public section
 
 namespace QBD.Ch03.VacuumTopology
 
@@ -1935,8 +1987,12 @@ Type-theoretic certification of the site-maximality and two-path uniqueness clai
 3.  **Scope Boundary:** Site maximality applies to candidate two-paths on the initial tree vacuum. Conflict resolution among simultaneously selected sites is handled in the parallelism section.
 
 ```lean
-import QBD.Ch03.L3_2_14_ExtensiveLeafBoundary
-import QBD.Ch03.L3_1_5_ExclusionOfReflexivityAndReciprocity
+module
+
+public import QBD.Ch03.L3_2_14_ExtensiveLeafBoundary
+public import QBD.Ch03.L3_1_5_ExclusionOfReflexivityAndReciprocity
+
+@[expose] public section
 
 namespace QBD.Ch03.VacuumTopology
 
@@ -2205,7 +2261,11 @@ Type-theoretic certification of the bidirectional zero-variance regularity crite
 3.  **Scope Boundary:** The certificate verifies the exact discrete algebraic zero-variance equivalence for internal vacuum degrees. Real-valued Shannon degree-entropy maximization remains outside this Core module.
 
 ```lean
-import QBD.Ch03.Defs
+module
+
+public import QBD.Ch03.Defs
+
+@[expose] public section
 
 namespace QBD.Ch03
 
@@ -2386,7 +2446,11 @@ Type-theoretic certification of the automorphism orbit transitivity established 
 3.  **Scope Boundary:** Transitivity holds on equal-depth shells of regular Bethe fragments. Irregular branching trees break shell-wise orbit transitivity.
 
 ```lean
-import QBD.Ch03.L3_1_7_GlobalAcyclicity
+module
+
+public import QBD.Ch03.L3_1_7_GlobalAcyclicity
+
+@[expose] public section
 
 namespace QBD.Ch03
 
@@ -2557,7 +2621,7 @@ theorem orbit_transitivity_of_coordinates {N depth : Nat} {G : VacuumTopology N}
   · simp only [perm, coordinates.root, root]
     exact (congrArg coordinates.vertex coordinates.root).symm.trans (coordinates.left_inverse G.r)
 
-private theorem child_level {a b : BetheAddress} (h : a.Child b) : b.level = a.level + 1 := by
+theorem child_level {a b : BetheAddress} (h : a.Child b) : b.level = a.level + 1 := by
   cases a <;> cases b <;> simp only [BetheAddress.Child] at h
   · subst_vars; rfl
   · obtain ⟨_, bit, rfl⟩ := h
@@ -2572,11 +2636,11 @@ private theorem parent_address {b : BetheAddress} (positive : 0 < b.level) : ∃
     · obtain ⟨initial, ending⟩ := List.getLast?_eq_some_iff.mp (List.getLast?_eq_some_getLast empty)
       exact ⟨.branch sector initial, rfl, _, ending⟩
 
-private def childIndex (bit : Bool) : Nat := if bit then 1 else 0
+def childIndex (bit : Bool) : Nat := if bit then 1 else 0
 
 private theorem child_index_bound (bit : Bool) : childIndex bit < 2 := by cases bit <;> decide
 
-private def nthChild {N : Nat} (G : VacuumTopology N) (v : Fin N) (i : Nat) : Fin N :=
+def nthChild {N : Nat} (G : VacuumTopology N) (v : Fin N) (i : Nat) : Fin N :=
   (G.children v)[i]?.getD G.r
 
 private theorem nth_child_edge {N : Nat} (G : VacuumTopology N) (v : Fin N) {i : Nat}
@@ -2598,11 +2662,11 @@ private theorem nth_child_inj {N : Nat} (G : VacuumTopology N) (v : Fin N) {i j 
   exact (List.nodup_iff_eq_of_getElem_eq.mp distinct) i j hi hj (by
     simpa only [nthChild, List.getElem?_eq_getElem hi, List.getElem?_eq_getElem hj, Option.getD_some] using equal)
 
-private def followWord {N : Nat} (G : VacuumTopology N) : Fin N → List Bool → Fin N
+def followWord {N : Nat} (G : VacuumTopology N) : Fin N → List Bool → Fin N
   | v, [] => v
   | v, bit :: tail => followWord G (nthChild G v (childIndex bit)) tail
 
-private def evaluateAddress {N : Nat} (G : VacuumTopology N) : BetheAddress → Fin N
+def evaluateAddress {N : Nat} (G : VacuumTopology N) : BetheAddress → Fin N
   | .root => G.r
   | .branch sector bits => followWord G (nthChild G G.r sector.val) bits
 
@@ -2619,7 +2683,7 @@ private theorem internal_children_two {N d : Nat} {G : VacuumTopology N} (regula
     Nat.ne_of_lt below ((regular.leaves_at_depth v).mp empty)
   exact regular.branching.internal_degree v nonroot children
 
-private theorem evaluate_child {N d : Nat} {G : VacuumTopology N} (regular : RegularBetheFragment G d)
+theorem evaluate_child {N d : Nat} {G : VacuumTopology N} (regular : RegularBetheFragment G d)
     {a b : BetheAddress} (h : a.Child b) (depth : G.depth (evaluateAddress G a) = a.level)
     (below : a.level < d) : G.D (evaluateAddress G a) (evaluateAddress G b) := by
   cases a with
@@ -2643,7 +2707,7 @@ private theorem evaluate_child {N d : Nat} {G : VacuumTopology N} (regular : Reg
       have count := internal_children_two regular positive (depth.symm ▸ below)
       exact nth_child_edge G _ (count.symm ▸ child_index_bound bit)
 
-private theorem evaluate_address_depth {N d : Nat} {G : VacuumTopology N} (regular : RegularBetheFragment G d)
+theorem evaluate_address_depth {N d : Nat} {G : VacuumTopology N} (regular : RegularBetheFragment G d)
     (a : BetheAddress) (bound : a.level ≤ d) : G.depth (evaluateAddress G a) = a.level := by
   have depthAt (k : Nat) : ∀ a : BetheAddress, a.level = k → a.level ≤ d →
       G.depth (evaluateAddress G a) = a.level := by
@@ -2660,7 +2724,7 @@ private theorem evaluate_address_depth {N d : Nat} {G : VacuumTopology N} (regul
         rw [G.depth_step (evaluate_child regular child pDepth (by omega)), pDepth, level]
   exact depthAt a.level a rfl bound
 
-private theorem lift_evaluated_child {N d : Nat} {G : VacuumTopology N} (regular : RegularBetheFragment G d)
+theorem lift_evaluated_child {N d : Nat} {G : VacuumTopology N} (regular : RegularBetheFragment G d)
     {a : BetheAddress} {v : Fin N} (bound : a.level ≤ d) (edge : G.D (evaluateAddress G a) v) :
     ∃ b, a.Child b ∧ evaluateAddress G b = v := by
   obtain ⟨i, hi, eq⟩ := child_has_index G edge
@@ -2730,7 +2794,7 @@ private theorem evaluated_siblings_injective {N d : Nat} {G : VacuumTopology N}
         subst next
         rfl
 
-private theorem evaluate_injective {N d : Nat} {G : VacuumTopology N} (regular : RegularBetheFragment G d) :
+theorem evaluate_injective {N d : Nat} {G : VacuumTopology N} (regular : RegularBetheFragment G d) :
     Function.Injective (fun a : BoundedBetheAddress d => evaluateAddress G a.val) := by
   have atLevel (level : Nat) : ∀ a b : BetheAddress, a.level = level → a.level ≤ d → b.level ≤ d →
       evaluateAddress G a = evaluateAddress G b → a = b := by
@@ -2757,7 +2821,7 @@ private theorem evaluate_injective {N d : Nat} {G : VacuumTopology N} (regular :
   intro a b same
   exact Subtype.ext (atLevel a.val.level a.val b.val rfl a.property b.property same)
 
-private theorem evaluate_surjective {N d : Nat} {G : VacuumTopology N} (regular : RegularBetheFragment G d)
+theorem evaluate_surjective {N d : Nat} {G : VacuumTopology N} (regular : RegularBetheFragment G d)
     (v : Fin N) : ∃ a : BoundedBetheAddress d, evaluateAddress G a.val = v := by
   have descend (k : Nat) : ∀ v : Fin N, G.depth v = k → ∃ a : BoundedBetheAddress d, evaluateAddress G a.val = v := by
     induction k using Nat.strongRecOn with
@@ -2949,9 +3013,14 @@ Type-theoretic certification of the real-valued optimality metric properties and
 3.  **Scope Boundary:** The certificate operates over real-valued finite orbit partitions using Mathlib base-two logarithms. Concrete finite tree skeleton enumeration and full-interval score gaps are certified in the companion quantitative supremacy validations.
 
 ```lean
-import Mathlib.Analysis.SpecialFunctions.Log.Base
-import Mathlib.Analysis.Convex.Jensen
-import Mathlib.Analysis.Convex.SpecificFunctions.Basic
+module
+
+public import Mathlib.Algebra.BigOperators.Field
+public import Mathlib.Analysis.SpecialFunctions.Log.Base
+public import Mathlib.Analysis.Convex.Jensen
+public import Mathlib.Analysis.Convex.SpecificFunctions.Basic
+
+@[expose] public section
 
 namespace QBDMathlib.Ch03
 
@@ -3466,9 +3535,13 @@ Type-theoretic certification of the finite skeleton census and rational score co
 3.  **Scope Boundary:** The Core module certifies the finite combinatorial census and parameterized rational gap; the real logarithmic score gap and asymptotic leaf-fraction limit are certified via Mathlib in the companion validation of **Optimal Vacuum** <Ref id="3.2.16" label="§3.2.16" />.
 
 ```lean
-import QBD.Ch03.Defs
-import Init.Data.Rat
-import Init.Grind.Ordered.Rat
+module
+
+public import QBD.Ch03.Defs
+public import Init.Data.Rat
+public import Init.Grind.Ordered.Rat
+
+@[expose] public section
 
 namespace QBD.Ch03
 
@@ -3517,7 +3590,7 @@ def skeletonAutomorphismCount (code : Fin 64) : Nat :=
 def attachmentCounts (code : Fin 64) : List Nat :=
   (List.finRange 4).map fun v => 3 - (List.finRange 4).countP (skeletonAdj code v)
 
-private def factorial : Nat → Nat
+def factorial : Nat → Nat
   | 0 => 1
   | n + 1 => (n + 1) * factorial n
 
@@ -3530,7 +3603,7 @@ theorem ten_vertex_symmetry_factors :
     attachmentCounts starSkeleton = [0,2,2,2] ∧ attachmentCounts pathSkeleton = [2,1,1,2] ∧
     attachmentPermutationCount starSkeleton = 48 ∧ attachmentPermutationCount pathSkeleton = 8 := by decide
 
-private def internalOrbit (code : Fin 64) (v : Fin 4) : List (Fin 4) :=
+def internalOrbit (code : Fin 64) (v : Fin 4) : List (Fin 4) :=
   (List.finRange 4).filter fun w => skeletonPermutations.any fun p =>
     preservesSkeleton code code p && p[v.val]?.getD 0 == w
 
@@ -3648,7 +3721,11 @@ Type-theoretic certification of the fan-counting and degree-three closure constr
 3.  **Scope Boundary:** The certificate checks local combinatorial fan incidence around a vertex. Global continuum manifold triangulations remain outside this local graph-theoretic check.
 
 ```lean
-import QBD.Ch03.L3_2_7_SiteMaximality
+module
+
+public import QBD.Ch03.L3_2_7_SiteMaximality
+
+@[expose] public section
 
 namespace QBD.Ch03.VacuumTopology
 
@@ -3790,7 +3867,11 @@ Type-theoretic certification of the exact finite leaf and internal counts establ
 3.  **Scope Boundary:** The Core certificate verifies exact finite shell and leaf identities for every positive depth; the real-valued asymptotic leaf-fraction limit is certified via Mathlib in the companion validation of **Optimal Vacuum** <Ref id="3.2.16" label="§3.2.16" />.
 
 ```lean
-import QBD.Ch03.L3_1_9_PathUniquenessAndSparsity
+module
+
+public import QBD.Ch03.L3_1_9_PathUniquenessAndSparsity
+
+@[expose] public section
 
 namespace QBD.Ch03.VacuumTopology
 
@@ -4085,14 +4166,18 @@ Type-theoretic certification of the triangle catalog and deletion-monotonicity c
 3.  **Scope Boundary:** The certificate verifies exact combinatorial face incidence on finite directed graphs and the named interacting-chord fixture. Dynamical acceptance rates remain outside this structural check.
 
 ```lean
-import QBD.Ch03.L3_2_7_SiteMaximality
+module
+
+public import QBD.Ch03.L3_2_7_SiteMaximality
+
+@[expose] public section
 
 namespace QBD.Ch03
 
 universe u
 
 -- All ordered triples of vertices before imposing the triangle predicate.
-private def vertexTriples (N : Nat) : List (VacuumTopology.Triple N) :=
+def vertexTriples (N : Nat) : List (VacuumTopology.Triple N) :=
   (List.finRange N).flatMap (fun a =>
     (List.finRange N).flatMap (fun b =>
       (List.finRange N).map (fun c => (a, b, c))))
@@ -4297,18 +4382,22 @@ Type-theoretic certification of the finite structural optimality synthesis estab
 3.  **Scope Boundary:** This Core assembly certifies all discrete exclusion, census, and finite regular-fragment properties; real-valued logarithmic score gaps and asymptotic leaf-fraction limits are certified separately via Lean 4 and Mathlib in the companion analytic validation.
 
 ```lean
-import QBD.Ch03.L3_2_3_ExclusionOfCyclicTopologies
-import QBD.Ch03.L3_2_4_ExclusionOfShortRangeLoops
-import QBD.Ch03.L3_2_5_ExclusionOfDisconnectedStates
-import QBD.Ch03.L3_2_6_ExclusionOfRedundantDAGs
-import QBD.Ch03.L3_2_7_SiteMaximality
-import QBD.Ch03.L3_2_8_DegreeRegularity
-import QBD.Ch03.L3_2_9_OrbitTransitivity
-import QBD.Ch03.L3_2_11_QuantitativeSupremacy
-import QBD.Ch03.L3_2_13_SimplicialClosureConstraint
-import QBD.Ch03.L3_2_14_ExtensiveLeafBoundary
-import QBD.Ch03.L3_2_15_FullTriangleIncidenceCheck
-import QBD.Ch03.L3_1_5_ExclusionOfReflexivityAndReciprocity
+module
+
+public import QBD.Ch03.L3_2_3_ExclusionOfCyclicTopologies
+public import QBD.Ch03.L3_2_4_ExclusionOfShortRangeLoops
+public import QBD.Ch03.L3_2_5_ExclusionOfDisconnectedStates
+public import QBD.Ch03.L3_2_6_ExclusionOfRedundantDAGs
+public import QBD.Ch03.L3_2_7_SiteMaximality
+public import QBD.Ch03.L3_2_8_DegreeRegularity
+public import QBD.Ch03.L3_2_9_OrbitTransitivity
+public import QBD.Ch03.L3_2_11_QuantitativeSupremacy
+public import QBD.Ch03.L3_2_13_SimplicialClosureConstraint
+public import QBD.Ch03.L3_2_14_ExtensiveLeafBoundary
+public import QBD.Ch03.L3_2_15_FullTriangleIncidenceCheck
+public import QBD.Ch03.L3_1_5_ExclusionOfReflexivityAndReciprocity
+
+@[expose] public section
 
 namespace QBD.Ch03.VacuumTopology
 
@@ -4383,13 +4472,17 @@ Type-theoretic certification of the full-interval real logarithmic score gap and
 3.  **Scope Boundary:** The score gap covers the entire weight range $w \ge 2/5$ using exact real base-two logarithms, and the leaf-fraction limit applies to regular fragments of unbounded depth, complementing the finite discrete census certified in the Core assembly.
 
 ```lean
-import QBDMathlib.Ch03.L3_2_10_StructuralOptimalityMetric
-import QBD.Ch03.L3_1_7_GlobalAcyclicity
-import QBD.Ch03.L3_2_11_QuantitativeSupremacy
-import QBD.Ch03.L3_2_14_ExtensiveLeafBoundary
-import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Data.Fin.VecNotation
+module
+
+public import QBDMathlib.Ch03.L3_2_10_StructuralOptimalityMetric
+public import QBD.Ch03.L3_1_7_GlobalAcyclicity
+public import QBD.Ch03.L3_2_11_QuantitativeSupremacy
+public import QBD.Ch03.L3_2_14_ExtensiveLeafBoundary
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import Mathlib.Algebra.BigOperators.Fin
+public import Mathlib.Data.Fin.VecNotation
+
+@[expose] public section
 
 open Filter
 open scoped Topology
@@ -4684,7 +4777,11 @@ Type-theoretic certification of the geometric and annotated site equivariance es
 3.  **Scope Boundary:** Equivariance holds for deterministic site definitions depending solely on intrinsic graph structure and annotations. Extrinsic vertex-ID tie-breakers violate this condition.
 
 ```lean
-import QBD.Ch03.Defs
+module
+
+public import QBD.Ch03.Defs
+
+@[expose] public section
 
 namespace QBD.Ch03
 
@@ -4875,7 +4972,11 @@ Type-theoretic certification of the conflict-resolution independence and equivar
 3.  **Scope Boundary:** Equivariance requires weights invariant under the automorphism action. Arbitrary tie-breaking by vertex index breaks this symmetry.
 
 ```lean
-import QBD.Ch03.Defs
+module
+
+public import QBD.Ch03.Defs
+
+@[expose] public section
 
 namespace QBD.Ch03
 
@@ -4975,9 +5076,13 @@ Type-theoretic certification of the covariant conflict-resolution law establishe
 3.  **Scope Boundary:** Covariance assumes automorphisms preserve causal heights as specified in the annotated state space. Non-height-preserving relabelings lie outside this framework.
 
 ```lean
-import QBD.Ch03.Defs
-import Init.Data.Rat
-import Init.Grind.Ordered.Rat
+module
+
+public import QBD.Ch03.Defs
+public import Init.Data.Rat
+public import Init.Grind.Ordered.Rat
+
+@[expose] public section
 
 namespace QBD.Ch03
 
@@ -5122,7 +5227,11 @@ Type-theoretic certification of the scheduler work budgets and greedy parallel m
 3.  **Scope Boundary:** The certificate verifies finite algebraic work budgets and greedy makespan bounds under explicit per-site operation and conflict-degree premises. Hardware wall-clock latencies and distributed network jitter remain outside this discrete model.
 
 ```lean
-import QBD.Ch02.L2_7_4_BoundedReverseWitnessMisses
+module
+
+public import QBD.Ch02.L2_7_4_BoundedReverseWitnessMisses
+
+@[expose] public section
 
 namespace QBD.Ch03
 
@@ -5278,7 +5387,11 @@ Type-theoretic certification of the half-radius reduction, bounded-degree nonbac
 3.  **Scope Boundary:** The nonbacktracking path bound assumes reciprocal adjacency with maximum degree $D$. Measure-theoretic conditional union bounds and exponential tail decay to zero are certified separately in **Type-Theoretic Validation via Lean 4 and Mathlib** <Ref id="3.3.8.3" label="§3.3.8.3" />.
 
 ```lean
-import QBD.Ch02.L2_7_4_BoundedReverseWitnessMisses
+module
+
+public import QBD.Ch02.L2_7_4_BoundedReverseWitnessMisses
+
+@[expose] public section
 
 namespace QBD.Ch03
 
@@ -5306,7 +5419,7 @@ theorem conditional_conflict_diameter_tail (degree m : Nat) (p mass : Rat) (posi
 variable {N : Nat}
 
 /-- Continue a walk while excluding every occurrence of the preceding vertex. -/
-private def walkExtensions (neighbors : Fin N → List (Fin N)) (previous current : Fin N) :
+def walkExtensions (neighbors : Fin N → List (Fin N)) (previous current : Fin N) :
     Nat → List (List (Fin N))
   | 0 => [[current]]
   | steps + 1 => ((neighbors current).filter (· != previous)).flatMap fun next =>
@@ -5389,9 +5502,13 @@ Type-theoretic certification of the graph-derived measure-theoretic conditional 
 3.  **Scope Boundary:** The graph-level measure bound consumes reciprocal bounded-degree adjacency and per-path excursion probability bounds as explicit hypotheses. Infinite-volume percolation critical exponents remain outside this subcritical tail certificate.
 
 ```lean
-import QBD.Ch03.L3_3_8_ConditionalConflictDiameterTail
-import QBDMathlib.Ch02.L2_7_4_MeasureUnionAndAsymptotics
-import Mathlib.Probability.ConditionalProbability
+module
+
+public import QBD.Ch03.L3_3_8_ConditionalConflictDiameterTail
+public import QBDMathlib.Ch02.L2_7_4_MeasureUnionAndAsymptotics
+public import Mathlib.Probability.ConditionalProbability
+
+@[expose] public section
 
 open MeasureTheory ProbabilityTheory Filter
 open scoped Topology
@@ -5403,20 +5520,18 @@ noncomputable def realConflictTail (degree m : ℕ) (p : ℝ) : ℝ :=
     p ^ QBD.Ch03.halfDiameter m
 
 theorem conditional_conflict_measure_bound {Ω I : Type*} [MeasurableSpace Ω]
-    (μ : Measure Ω) [IsProbabilityMeasure μ] {given : Set Ω} (given₀ : μ given ≠ 0)
+    (μ : Measure Ω) [IsProbabilityMeasure μ] {given : Set Ω} (_given₀ : μ given ≠ 0)
     (degree m : ℕ) {p : ℝ} (p₀ : 0 ≤ p) (catalog : Finset I) (events : I → Set Ω)
     (size : catalog.card ≤ degree * (degree - 1) ^ (QBD.Ch03.halfDiameter m - 1))
     (each : ∀ i ∈ catalog, (cond μ given).real (events i) ≤ p ^ QBD.Ch03.halfDiameter m)
     {diameter : Set Ω} (covered : diameter ⊆ ⋃ i ∈ catalog, events i) :
     (cond μ given).real diameter ≤ realConflictTail degree m p := by
-  letI := cond_isProbabilityMeasure (μ := μ) given₀
   calc
     _ ≤ ∑ i ∈ catalog, (cond μ given).real (events i) :=
       QBDMathlib.Ch02.finite_measure_union_bound (cond μ given) catalog events covered
     _ ≤ ∑ _i ∈ catalog, p ^ QBD.Ch03.halfDiameter m := Finset.sum_le_sum each
     _ = (catalog.card : ℝ) * p ^ QBD.Ch03.halfDiameter m := by simp
     _ ≤ _ := mul_le_mul_of_nonneg_right (by
-      push_cast at *
       exact_mod_cast size) (pow_nonneg p₀ _)
 
 theorem conflict_diameter_tail_tendsto (degree : ℕ) {p : ℝ} (p₀ : 0 ≤ p)
@@ -5533,11 +5648,15 @@ Type-theoretic certification of the automorphism preservation, site-and-retentio
 3.  **Scope Boundary:** Preservation holds for maximally parallel updates with automorphism-invariant site eligibility and covariant conflict resolution. Sequential or index-biased tie-breaking breaks symmetry.
 
 ```lean
-import QBD.Ch03.L3_3_4_EquivarianceOfSiteDefinition
-import QBD.Ch03.L3_3_5_ConflictResolution
-import QBD.Ch03.L3_3_6_CovariantConflictResolution
-import QBD.Ch03.L3_3_7_ScalabilityOfScheduler
-import QBD.Ch03.L3_3_8_ConditionalConflictDiameterTail
+module
+
+public import QBD.Ch03.L3_3_4_EquivarianceOfSiteDefinition
+public import QBD.Ch03.L3_3_5_ConflictResolution
+public import QBD.Ch03.L3_3_6_CovariantConflictResolution
+public import QBD.Ch03.L3_3_7_ScalabilityOfScheduler
+public import QBD.Ch03.L3_3_8_ConditionalConflictDiameterTail
+
+@[expose] public section
 
 namespace QBD.Ch03
 
@@ -5778,9 +5897,13 @@ Type-theoretic certification of the parity-breaking tunneling characterization e
 3.  **Scope Boundary:** The certificate verifies the combinatorial effect of a single chord insertion on a bipartite tree. Quantum tunneling amplitudes and barrier actions remain outside this graph-theoretic check.
 
 ```lean
-import QBD.Ch03.L3_1_8_GlobalConnectivity
-import QBD.Ch03.L3_1_11_ExclusionOfOddCycles
-import QBD.Ch03.L3_4_4_FirstGeometricQuantum
+module
+
+public import QBD.Ch03.L3_1_8_GlobalConnectivity
+public import QBD.Ch03.L3_1_11_ExclusionOfOddCycles
+public import QBD.Ch03.L3_4_4_FirstGeometricQuantum
+
+@[expose] public section
 
 namespace QBD.Ch03
 
@@ -5938,9 +6061,13 @@ Type-theoretic certification of the cross-branch site nucleation established in 
 3.  **Scope Boundary:** Nucleation is certified for the minimal cross-branch seed configuration. Multi-seed interference across distant branches is treated separately.
 
 ```lean
-import QBD.Ch03.L3_4_4_FirstGeometricQuantum
-import QBD.Ch03.L3_3_4_EquivarianceOfSiteDefinition
-import QBD.Ch02.L2_6_2_EffectiveInfluence
+module
+
+public import QBD.Ch03.L3_4_4_FirstGeometricQuantum
+public import QBD.Ch03.L3_3_4_EquivarianceOfSiteDefinition
+public import QBD.Ch02.L2_6_2_EffectiveInfluence
+
+@[expose] public section
 
 namespace QBD.Ch03
 
@@ -6089,8 +6216,12 @@ Type-theoretic certification of the seed-triangle creation and height assignment
 3.  **Scope Boundary:** The certificate verifies local creation of the first geometric triangle from a nucleated cross-branch site. Subsequent percolation of triangles across the bulk lies outside this single-step check.
 
 ```lean
-import QBD.Ch03.L3_1_7_GlobalAcyclicity
-import QBD.Ch03.L3_1_5_ExclusionOfReflexivityAndReciprocity
+module
+
+public import QBD.Ch03.L3_1_7_GlobalAcyclicity
+public import QBD.Ch03.L3_1_5_ExclusionOfReflexivityAndReciprocity
+
+@[expose] public section
 
 namespace QBD.Ch03
 
@@ -6220,9 +6351,13 @@ Type-theoretic certification of the exact one-tick ignition probability mass est
 3.  **Scope Boundary:** The exact enumeration applies to the local seeded one-tick fixture with strictly positive trial probabilities. Multi-tick global runaway dynamics remain outside this local probability certificate.
 
 ```lean
-import QBD.Ch03.Defs
-import Init.Data.Rat
-import Init.Grind.Ordered.Rat
+module
+
+public import QBD.Ch03.Defs
+public import Init.Data.Rat
+public import Init.Grind.Ordered.Rat
+
+@[expose] public section
 
 namespace QBD.Ch03
 
@@ -6423,7 +6558,11 @@ Type-theoretic certification of the local one-tick seed-sector survival mass est
 3.  **Scope Boundary:** Survival is certified locally for one synchronous tick on the named seeded fixture. Asymptotic survival over unbounded horizons requires separate global proofs.
 
 ```lean
-import QBD.Ch03.L3_4_5_IgnitionProbability
+module
+
+public import QBD.Ch03.L3_4_5_IgnitionProbability
+
+@[expose] public section
 
 namespace QBD.Ch03
 
@@ -6599,11 +6738,15 @@ Type-theoretic certification of the complete seeded-geometrogenesis chain and ge
 3.  **Scope Boundary:** The assembly certifies local one-tick ignition and triangle survival both on the named fixture and for general seeded graphs. Multi-tick global percolation across macroscopic graphs remains outside this one-tick assembly.
 
 ```lean
-import QBD.Ch03.L3_4_2_TopologicalTunneling
-import QBD.Ch03.L3_4_3_NucleationOfCompliantSites
-import QBD.Ch03.L3_4_4_FirstGeometricQuantum
-import QBD.Ch03.L3_4_5_IgnitionProbability
-import QBD.Ch03.L3_4_6_OneTickSeedSectorSurvival
+module
+
+public import QBD.Ch03.L3_4_2_TopologicalTunneling
+public import QBD.Ch03.L3_4_3_NucleationOfCompliantSites
+public import QBD.Ch03.L3_4_4_FirstGeometricQuantum
+public import QBD.Ch03.L3_4_5_IgnitionProbability
+public import QBD.Ch03.L3_4_6_OneTickSeedSectorSurvival
+
+@[expose] public section
 
 namespace QBD.Ch03
 
@@ -6844,8 +6987,12 @@ Type-theoretic certification of the occupancy basis encoding and disjoint suppor
 3.  **Scope Boundary:** The Core module certifies the finite combinatorial occupancy basis over discrete states; the complex Hilbert-space extension is certified separately via Mathlib in the companion validation of **Stabilizer Isomorphism** <Ref id="3.5.8" label="§3.5.8" />.
 
 ```lean
-import QBD.Ch03.Defs
-import Init.Data.Rat
+module
+
+public import QBD.Ch03.Defs
+public import Init.Data.Rat
+
+@[expose] public section
 
 namespace QBD.Ch03
 
@@ -7112,7 +7259,11 @@ Type-theoretic certification of the hard-constraint projector annihilation estab
 3.  **Scope Boundary:** The certificate checks diagonal annihilation on the finite occupancy basis. Chronological admission under the third axiom is enforced separately.
 
 ```lean
-import QBD.Ch03.L3_5_3_ConfigurationSpaceValidity
+module
+
+public import QBD.Ch03.L3_5_3_ConfigurationSpaceValidity
+
+@[expose] public section
 
 namespace QBD.Ch03
 
@@ -7357,7 +7508,7 @@ Section 3.5.5.2 formalizes the properties of the QBD calculation regarding qubit
 :::note[**Numerical Evaluation of Triad Occupancies via Qubit Projectors**]
 :::
 
-Computational verification of the eight-state computational basis of the directed triad established in **Syndrome Classification for Triplets** <Ref id="3.5.5" label="§3.5.5" /> and **Hard Constraint Validity** <Ref id="3.5.4" label="§3.5.4" /> is based on the following protocols:
+Computational verification of the eight-state computational basis of the directed triad established in **Syndrome Classification for Triplets** <Ref id="3.5.5.1" label="§3.5.5.1" /> and **Hard Constraint Validity** <Ref id="3.5.4" label="§3.5.4" /> is based on the following protocols:
 
 1.  **Computational Basis Enumeration:** The algorithm evaluates the eight basis states $|q_{12} q_{23} q_{31}\rangle \in (\mathbb{C}^2)^{\otimes 3}$ representing the directed edge occupancies of a triangular vertex triplet.
 2.  **Stabilizer and Volume Measurement:** The protocol computes the eigenvalues of boundary check operators $S_1 = Z_{12}Z_{23}$, $S_2 = Z_{23}Z_{31}$, $S_3 = Z_{31}Z_{12}$ and the three-qubit volume operator $V = Z_{12}Z_{23}Z_{31}$.
@@ -7433,7 +7584,11 @@ Type-theoretic certification of the triplet syndrome parity and degeneracy resol
 3.  **Scope Boundary:** Syndrome classification applies to local binary triplet diagnostics. Full fault-tolerant quantum error-correction thresholds lie outside this algebraic triad check.
 
 ```lean
-import QBD.Ch03.Defs
+module
+
+public import QBD.Ch03.Defs
+
+@[expose] public section
 
 namespace QBD.Ch03
 
@@ -7556,8 +7711,12 @@ Type-theoretic certification of the projector commutativity, Pauli-Z involutivit
 3.  **Scope Boundary:** The Core module certifies discrete algebraic commutativity and pure-Z Pauli homomorphisms over signed basis states. Complex Hilbert-space linearity and orthogonal projection norms are certified separately via Mathlib in the companion Mathlib assembly.
 
 ```lean
-import QBD.Ch03.L3_5_4_HardConstraintValidity
-import QBD.Ch03.BinaryPauli
+module
+
+public import QBD.Ch03.L3_5_4_HardConstraintValidity
+public import QBD.Ch03.BinaryPauli
+
+@[expose] public section
 
 namespace QBD.Ch03
 
@@ -7756,8 +7915,12 @@ Type-theoretic certification of the codespace non-triviality established in **Co
 3.  **Scope Boundary:** Non-triviality is witnessed combinatorially by any locality-compliant `VacuumTopology N`. Physical energy spectra and ground-state gaps remain outside this algebraic check.
 
 ```lean
-import QBD.Ch03.L3_5_6_StabilizerCommutativity
-import QBD.Ch03.L3_1_5_ExclusionOfReflexivityAndReciprocity
+module
+
+public import QBD.Ch03.L3_5_6_StabilizerCommutativity
+public import QBD.Ch03.L3_1_5_ExclusionOfReflexivityAndReciprocity
+
+@[expose] public section
 
 namespace QBD.Ch03
 
@@ -7968,11 +8131,15 @@ Type-theoretic certification of the discrete stabilizer isomorphism established 
 3.  **Scope Boundary:** This Core assembly operates over finite rational amplitudes; the complex Hilbert-space isometry and Hermitian projector laws are certified separately via Lean 4 and Mathlib in the companion Hilbert-space validation.
 
 ```lean
-import QBD.Ch03.L3_5_3_ConfigurationSpaceValidity
-import QBD.Ch03.L3_5_4_HardConstraintValidity
-import QBD.Ch03.L3_5_5_SyndromeClassificationForTriplets
-import QBD.Ch03.L3_5_6_StabilizerCommutativity
-import QBD.Ch03.L3_5_7_CodespaceNonTriviality
+module
+
+public import QBD.Ch03.L3_5_3_ConfigurationSpaceValidity
+public import QBD.Ch03.L3_5_4_HardConstraintValidity
+public import QBD.Ch03.L3_5_5_SyndromeClassificationForTriplets
+public import QBD.Ch03.L3_5_6_StabilizerCommutativity
+public import QBD.Ch03.L3_5_7_CodespaceNonTriviality
+
+@[expose] public section
 
 namespace QBD.Ch03
 
@@ -8094,8 +8261,12 @@ Type-theoretic certification of the complex Hilbert-space isometry and Hermitian
 3.  **Scope Boundary:** The certificate establishes finite-dimensional complex Hilbert-space isometry and projector algebra for the static kinematic constraints. Dynamical error-correction thresholds and chronological admission remain outside this static codespace certificate.
 
 ```lean
-import QBD.Ch03.L3_5_4_HardConstraintValidity
-import Mathlib.Analysis.InnerProductSpace.PiL2
+module
+
+public import QBD.Ch03.L3_5_4_HardConstraintValidity
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+
+@[expose] public section
 
 open QBD QBD.Ch03
 open scoped InnerProductSpace
@@ -8125,7 +8296,7 @@ theorem occupancy_inner_sum {ι : Type*} [Fintype ι] (ψ φ : EuclideanSpace �
   simp only [PiLp.inner_apply, RCLike.inner_apply]
   exact Finset.sum_congr rfl (fun _ _ => mul_comm _ _)
 
-private def extend (F : GeneralizedStabilizerFormulation N) (ψ : ConfigurationHilbert F)
+def extend (F : GeneralizedStabilizerFormulation N) (ψ : ConfigurationHilbert F)
     (x : LoopFreeAdjacency N) : ℂ := by
   classical
   exact if valid : F.Valid x then ψ ⟨x, valid⟩ else 0
@@ -8142,7 +8313,7 @@ def hilbertExtensionLinear (F : GeneralizedStabilizerFormulation N) :
     change extend F (a • ψ) x = a * extend F ψ x
     by_cases valid : F.Valid x <;> simp [extend, valid, smul_eq_mul]
 
-private theorem extensionLinear_inner (F : GeneralizedStabilizerFormulation N)
+theorem extensionLinear_inner (F : GeneralizedStabilizerFormulation N)
     (ψ φ : ConfigurationHilbert F) :
     ⟪hilbertExtensionLinear F ψ, hilbertExtensionLinear F φ⟫_ℂ = ⟪ψ, φ⟫_ℂ := by
   classical

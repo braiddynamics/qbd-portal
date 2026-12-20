@@ -1,4 +1,8 @@
-import QBDMathlib.Ch05.Defs
+module
+
+public import QBDMathlib.Ch05.Defs
+
+@[expose] public section
 
 namespace QBDMathlib.Ch05
 

@@ -135,7 +135,11 @@ Type-theoretic certification of the discrete rung-parity spectrum and odd-flip s
 3.  **Scope Boundary:** This Core module certifies the combinatorial sign algebra on basis bitstrings. Complex linear-operator unitarity and spinor rotation periodicity are certified separately in **Type-Theoretic Validation via Lean 4 and Mathlib** <Ref id="7.1.3.3" label="§7.1.3.3" />.
 
 ```lean
-import QBD.Ch07.Defs
+module
+
+public import QBD.Ch07.Defs
+
+@[expose] public section
 
 namespace QBD.Ch07
 
@@ -208,9 +212,13 @@ Type-theoretic certification of the complex spin-operator action, half-twist ant
 3.  **Scope Boundary:** The operator algebra is certified on the finite-dimensional complex spinor and rung spaces. Continuum Lorentz-covariant Dirac fields remain outside this finite-dimensional operator certificate.
 
 ```lean
-import QBD.Ch07.L7_1_3_UnitaryTwistAnticommutation
-import QBDMathlib.Ch07.Defs
-import Mathlib.Tactic.FinCases
+module
+
+public import QBD.Ch07.L7_1_3_UnitaryTwistAnticommutation
+public import QBDMathlib.Ch07.Defs
+public import Mathlib.Tactic.FinCases
+
+@[expose] public section
 
 open QBD.Ch07
 
@@ -366,8 +374,12 @@ Type-theoretic certification of the discrete belt-trick frame turns and framed r
 3.  **Scope Boundary:** This Core module certifies discrete belt-turn periods and Artin writhe transport. Complex spinor-level belt exchange and parity conjugation are certified separately in **Type-Theoretic Validation via Lean 4 and Mathlib** <Ref id="7.1.4.3" label="§7.1.4.3" />.
 
 ```lean
-import QBD.Ch07.Defs
-import QBD.Ch06.ThreeStrand
+module
+
+public import QBD.Ch07.Defs
+public import QBD.Ch06.ThreeStrand
+
+@[expose] public section
 
 open QBD.Ch06
 
@@ -434,9 +446,13 @@ Type-theoretic certification of the complex spinor exchange action and explicit 
 3.  **Scope Boundary:** The explicit belt-exchange operator requires no abstract rotation bridge on the encoded spinor space. Identifying this encoded operator with physical spatial exchange of world-tubes remains a separate physical premise.
 
 ```lean
-import QBD.Ch07.L7_1_4_ExchangeRotationEquivalence
-import QBDMathlib.Ch07.L7_1_3_UnitaryTwistAnticommutation
-import Mathlib.LinearAlgebra.Matrix.ToLin
+module
+
+public import QBD.Ch07.L7_1_4_ExchangeRotationEquivalence
+public import QBDMathlib.Ch07.L7_1_3_UnitaryTwistAnticommutation
+public import Mathlib.LinearAlgebra.Matrix.ToLin
+
+@[expose] public section
 
 open QBD.Ch07
 open scoped Matrix
@@ -626,8 +642,12 @@ Type-theoretic certification of the formal assembly connecting odd-rung sign rev
 3.  **Scope Boundary:** The unified concrete certificate establishes all algebraic and spinor exchange properties without an abstract rotation bridge. Identifying the encoded belt-exchange operator with physical spatial exchange of fermionic world-tubes remains a separate physical premise.
 
 ```lean
-import QBDMathlib.Ch07.L7_1_3_UnitaryTwistAnticommutation
-import QBDMathlib.Ch07.L7_1_4_ExchangeRotationEquivalence
+module
+
+public import QBDMathlib.Ch07.L7_1_3_UnitaryTwistAnticommutation
+public import QBDMathlib.Ch07.L7_1_4_ExchangeRotationEquivalence
+
+@[expose] public section
 
 open scoped Matrix
 
@@ -814,7 +834,11 @@ Type-theoretic certification of the binary occupancy, idempotence, and involutio
 3.  **Scope Boundary:** The certificate applies to simple directed causal graphs without parallel multi-edges. Multi-particle Fock-space antisymmetrization is formalized separately in exclusion modules.
 
 ```lean
-import QBD.Ch07.Defs
+module
+
+public import QBD.Ch07.Defs
+
+@[expose] public section
 
 namespace QBD.Ch07
 
@@ -931,8 +955,12 @@ Type-theoretic certification of the reciprocal slot capacity bound and hard-cons
 3.  **Scope Boundary:** This Core module certifies exclusion in the discrete two-slot adjacency encoding. Complex antisymmetric amplitude vanishing is certified separately in **Type-Theoretic Validation via Lean 4 and Mathlib** <Ref id="7.2.3.3" label="§7.2.3.3" />.
 
 ```lean
-import QBD.Ch07.L7_2_2_BinaryStatePrinciple
-import QBD.Ch03.L3_5_4_HardConstraintValidity
+module
+
+public import QBD.Ch07.L7_2_2_BinaryStatePrinciple
+public import QBD.Ch03.L3_5_4_HardConstraintValidity
+
+@[expose] public section
 
 open QBD.Ch03
 
@@ -980,8 +1008,12 @@ Type-theoretic certification of the antisymmetric state vanishing and zero ident
 3.  **Scope Boundary:** The certificate consumes antisymmetry under two-particle exchange as an explicit hypothesis. Relativistic spin-statistics theorems on continuous spacetimes remain outside this algebraic amplitude certificate.
 
 ```lean
-import QBD.Ch07.L7_2_3_ForbiddenOccupancy
-import QBDMathlib.Ch07.Defs
+module
+
+public import QBD.Ch07.L7_2_3_ForbiddenOccupancy
+public import QBDMathlib.Ch07.Defs
+
+@[expose] public section
 
 namespace QBDMathlib.Ch07
 
@@ -1071,13 +1103,13 @@ When there are no other constraint violations, the middle component is zero and 
 
 **IV. Born weight of the attempted occupancy**
 
-For a normalized allowed input $|\Psi_{\mathrm{in}}\rangle$ and a proposed rewrite $\mathcal R$, extract the branch with both slots occupied as $Q_{uv}\mathcal R|\Psi_{\mathrm{in}}\rangle$. Its weight after the physical projection of **Evolution Operator** <Ref id="4.6.1" label="§4.6.1" /> is
+Let $\mathcal R$ be a linear proposal operator on the Hilbert space, distinct in type from the classical stochastic constructor selecting accepted graph updates (**Universal Constructor** <Ref id="4.5.1" label="§4.5.1" />) and from symmetric filtering. For a normalized allowed input $|\Psi_{\mathrm{in}}\rangle$, extract the branch with both slots occupied as $Q_{uv}\mathcal R|\Psi_{\mathrm{in}}\rangle$. Because $\Pi_{\mathcal C}Q_{uv}=0$ from the reciprocal-edge Hilbert-space projector, its weight after the physical projection of **Evolution Operator** <Ref id="4.6.1" label="§4.6.1" /> is
 
 $$
 \boxed{\bigl\|\Pi_{\mathcal C}Q_{uv}\mathcal R|\Psi_{\mathrm{in}}\rangle\bigr\|^2=0 .}
 $$
 
-This excludes repeated occupation in the specified mode encoding.
+This excludes repeated occupation in the specified mode encoding directly from the reciprocal projector; lifting a classical stochastic transition table to an isometric quantum evolution with history records requires separate lift data (**Compatible Isometric Lift** <Ref id="17.1.2" label="§17.1.2" />).
 
 Q.E.D.
 
@@ -1098,8 +1130,12 @@ Type-theoretic certification of the formal assembly combining binary occupancy, 
 3.  **Scope Boundary:** The discrete exclusion clause assumes the two-slot reciprocal encoding, and the amplitude clause assumes antisymmetric exchange. Multi-body Slater determinant constructions beyond two modes remain outside this assembly.
 
 ```lean
-import QBD.Ch07.L7_2_2_BinaryStatePrinciple
-import QBDMathlib.Ch07.L7_2_3_ForbiddenOccupancy
+module
+
+public import QBD.Ch07.L7_2_2_BinaryStatePrinciple
+public import QBDMathlib.Ch07.L7_2_3_ForbiddenOccupancy
+
+@[expose] public section
 
 open QBD QBD.Ch03 QBD.Ch07
 
@@ -1282,7 +1318,11 @@ Type-theoretic certification of the global writhe-phase invariance, periodicity,
 3.  **Scope Boundary:** Gauge covariance is verified for abelian $U(1)$ unit-circle link phases on discrete paths. Non-abelian Yang-Mills connection curvature remains outside this abelian phase certificate.
 
 ```lean
-import QBDMathlib.Ch07.Defs
+module
+
+public import QBDMathlib.Ch07.Defs
+
+@[expose] public section
 
 open QBD QBD.Ch07
 
@@ -1474,9 +1514,13 @@ Type-theoretic certification of the discrete writhe conservation and ribbon-pari
 3.  **Scope Boundary:** This Core module certifies integer writhe conservation. Rational charge-operator eigenvalue conservation is certified separately in **Type-Theoretic Validation via Lean 4 and Mathlib** <Ref id="7.3.5.3" label="§7.3.5.3" />.
 
 ```lean
-import QBD.Ch07.Defs
-import QBD.Ch06.BraidAlgebra
-import QBD.Ch06.L6_1_5_TopologicalBarrier
+module
+
+public import QBD.Ch07.Defs
+public import QBD.Ch06.BraidAlgebra
+public import QBD.Ch06.L6_1_5_TopologicalBarrier
+
+@[expose] public section
 
 open QBD.Ch06
 
@@ -1546,8 +1590,12 @@ Type-theoretic certification of the rational charge-operator basis action and re
 3.  **Scope Boundary:** Charge conservation holds for rewrites preserving total writhe under the normalized one-third scaling. Continuum electromagnetic current divergence equations remain outside this algebraic eigenvalue certificate.
 
 ```lean
-import QBD.Ch07.L7_3_5_ConservationOfTotalWrithe
-import QBDMathlib.Ch07.Defs
+module
+
+public import QBD.Ch07.L7_3_5_ConservationOfTotalWrithe
+public import QBDMathlib.Ch07.Defs
+
+@[expose] public section
 
 open QBD.Ch06 QBD.Ch07
 
@@ -1682,9 +1730,13 @@ Type-theoretic certification of the symmetric-group fixed-point characterization
 3.  **Scope Boundary:** The characterization applies to coordinate permutations on three-ribbon integer labels. Continuous $SU(3)$ representation-theoretic singlet decomposition remains outside this finite permutation certificate.
 
 ```lean
-import QBDMathlib.Ch07.Defs
-import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Logic.Equiv.Basic
+module
+
+public import QBDMathlib.Ch07.Defs
+public import Mathlib.Algebra.BigOperators.Fin
+public import Mathlib.Logic.Equiv.Basic
+
+@[expose] public section
 
 open QBD.Ch07
 
@@ -1819,7 +1871,11 @@ Type-theoretic certification of the unique uniform writhe label at each integer 
 3.  **Scope Boundary:** Uniqueness holds within the $S_3$-fixed uniform sector. Non-uniform color-triplet quark sectors are classified separately in subsequent modules.
 
 ```lean
-import QBDMathlib.Ch07.L7_3_6_PermutationFixedWrithe
+module
+
+public import QBDMathlib.Ch07.L7_3_6_PermutationFixedWrithe
+
+@[expose] public section
 
 open QBD.Ch07
 
@@ -1950,7 +2006,11 @@ Type-theoretic certification of the low-complexity permutation-fixed lepton spec
 3.  **Scope Boundary:** The classification applies under the stated complexity cutoff of three within the $S_3$-fixed sector. Higher-generation leptons and neutrino mass mixing remain outside this first-layer charge spectrum certificate.
 
 ```lean
-import QBDMathlib.Ch07.L7_3_7_FixedChargeUniqueness
+module
+
+public import QBDMathlib.Ch07.L7_3_7_FixedChargeUniqueness
+
+@[expose] public section
 
 open QBD.Ch07
 
@@ -2110,10 +2170,14 @@ Type-theoretic certification of the fractional quark charge orbits, global linea
 3.  **Scope Boundary:** Global minimization ranges over all integer writhe triples without artificial coordinate caps. Identifying the three-element $S_3$ orbits with physical $SU(3)$ quark colors remains a model correspondence outside this combinatorial classification.
 
 ```lean
-import QBDMathlib.Ch07.L7_3_8_LowComplexityLeptonSpectrum
-import Mathlib.Data.Fin.VecNotation
-import Mathlib.Data.Fintype.Perm
-import Mathlib.Tactic.FinCases
+module
+
+public import QBDMathlib.Ch07.L7_3_8_LowComplexityLeptonSpectrum
+public import Mathlib.Data.Fin.VecNotation
+public import Mathlib.Data.Fintype.Perm
+public import Mathlib.Tactic.FinCases
+
+@[expose] public section
 
 open QBD.Ch07
 
@@ -2507,7 +2571,11 @@ Type-theoretic certification of the electron charge normalization, one-third qua
 3.  **Scope Boundary:** Charge quantization follows from the three-ribbon integer writhe sum and electron normalization. Full chiral gauge anomaly cancellation in continuum quantum field theory remains outside this algebraic charge-sum certificate.
 
 ```lean
-import QBDMathlib.Ch07.L7_3_9_QuarkChargeSolutions
+module
+
+public import QBDMathlib.Ch07.L7_3_9_QuarkChargeSolutions
+
+@[expose] public section
 
 open QBD.Ch07
 
@@ -2683,13 +2751,17 @@ Type-theoretic certification of the formal assembly unifying gauge invariance, w
 3.  **Scope Boundary:** The classification consumes the integer three-ribbon writhe encoding and electron normalization. Identifying these discrete charge multiplets with physical electromagnetic coupling constants remains an interpretive correspondence outside this formal assembly.
 
 ```lean
-import QBDMathlib.Ch07.L7_3_4_GaugeSymmetry
-import QBDMathlib.Ch07.L7_3_5_ConservationOfTotalWrithe
-import QBDMathlib.Ch07.L7_3_6_PermutationFixedWrithe
-import QBDMathlib.Ch07.L7_3_7_FixedChargeUniqueness
-import QBDMathlib.Ch07.L7_3_8_LowComplexityLeptonSpectrum
-import QBDMathlib.Ch07.L7_3_9_QuarkChargeSolutions
-import QBDMathlib.Ch07.L7_3_10_ChargeNormalization
+module
+
+public import QBDMathlib.Ch07.L7_3_4_GaugeSymmetry
+public import QBDMathlib.Ch07.L7_3_5_ConservationOfTotalWrithe
+public import QBDMathlib.Ch07.L7_3_6_PermutationFixedWrithe
+public import QBDMathlib.Ch07.L7_3_7_FixedChargeUniqueness
+public import QBDMathlib.Ch07.L7_3_8_LowComplexityLeptonSpectrum
+public import QBDMathlib.Ch07.L7_3_9_QuarkChargeSolutions
+public import QBDMathlib.Ch07.L7_3_10_ChargeNormalization
+
+@[expose] public section
 
 open QBD.Ch07
 
@@ -2919,8 +2991,12 @@ Type-theoretic certification of the single-microstate free-energy collapse, temp
 3.  **Scope Boundary:** Asymptotic equivalence assumes polynomial multiplicity growth at fixed temperature and nonzero mass conversion. Exponentially degenerate thermal ensembles remain outside this protected-sector certificate.
 
 ```lean
-import QBDMathlib.Ch07.Defs
-import QBDMathlib.Ch06.L6_3_6_EntropyNegligibility
+module
+
+public import QBDMathlib.Ch07.Defs
+public import QBDMathlib.Ch06.L6_3_6_EntropyNegligibility
+
+@[expose] public section
 
 open QBDMathlib.Ch06 Filter
 open scoped Topology
@@ -3109,9 +3185,13 @@ Type-theoretic certification of the additive excess crossing resources and isola
 3.  **Scope Boundary:** This Core module certifies discrete integer resource additivity prior to shared-cycle registration. Real-valued mass calibration and shared-cycle deductions are certified in subsequent modules.
 
 ```lean
-import QBD.Ch07.Defs
-import QBD.Ch06.L6_3_4_LinearScalingOfCrossings
-import QBD.Ch06.L6_3_5_QuadraticScalingOfTorsion
+module
+
+public import QBD.Ch07.Defs
+public import QBD.Ch06.L6_3_4_LinearScalingOfCrossings
+public import QBD.Ch06.L6_3_5_QuadraticScalingOfTorsion
+
+@[expose] public section
 
 open QBD.Ch06
 
@@ -3242,7 +3322,11 @@ Type-theoretic certification of the registered cycle-sharing balance and integer
 3.  **Scope Boundary:** The sharing identity assumes pairwise-registered cycle supports without triple-counted overlaps. Physical mass-energy calibration of individual 3-cycles remains outside this combinatorial Core certificate.
 
 ```lean
-import QBD.Ch07.Defs
+module
+
+public import QBD.Ch07.Defs
+
+@[expose] public section
 
 namespace QBD.Ch07
 
@@ -3342,7 +3426,7 @@ Section 7.4.6 formalizes the properties of the QBD proof regarding topological m
 :::note[**Mass comparison via assigned integer writhe labels**]
 :::
 
-The example evaluates the quadratic cost ansatz on an assigned list of writhe labels for the three generations. Its first-generation unit-twist cases illustrate the zero-baseline model of **Topological Mass Functional** <Ref id="7.4.6" label="§7.4.6" />. The comparison uses the following protocols:
+The example evaluates the quadratic cost ansatz on an assigned sequence of writhe labels for the three generations. Its first-generation unit-twist cases illustrate the zero-baseline model of **Topological Mass Functional** <Ref id="7.4.6" label="§7.4.6" />. The comparison is based on the following protocols:
 
 1.  **Parameter Definition:** The example sets the zero baseline and fixes the scale $\kappa_m=0.511/3\,\mathrm{MeV}$ from the input electron mass under **Mass as Informational Inertia** <Ref id="7.4.1" label="§7.4.1" />. It assigns the sharing rule used in the up-type ansatz.
 2.  **Topological Harmonics:** Using unit-writhe baseline inputs $w=1$ for the first generation and assigned benchmark integers $w \in \{14, 24, 62, 59, 157, 712\}$ for the heavier rows, the program evaluates three cost formulas:
@@ -3462,10 +3546,14 @@ Type-theoretic certification of the formal assembly combining thermodynamic equi
 3.  **Scope Boundary:** The formula assumes one logical microstate, a pairwise-registered cycle realization, and a supplied conversion constant. Physical particle mass calibration and radiative loop corrections remain outside this formal assembly.
 
 ```lean
-import QBDMathlib.Ch07.L7_4_3_ThermodynamicEquivalence
-import QBD.Ch07.L7_4_4_BaseMassLinearScaling
-import QBD.Ch07.L7_4_5_IntegerGeometricEfficiency
-import QBDMathlib.Ch06.T6_3_3_TopologicalMass
+module
+
+public import QBDMathlib.Ch07.L7_4_3_ThermodynamicEquivalence
+public import QBD.Ch07.L7_4_4_BaseMassLinearScaling
+public import QBD.Ch07.L7_4_5_IntegerGeometricEfficiency
+public import QBDMathlib.Ch06.T6_3_3_TopologicalMass
+
+@[expose] public section
 
 open QBD.Ch07
 

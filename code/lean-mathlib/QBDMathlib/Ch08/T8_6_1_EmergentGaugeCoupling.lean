@@ -1,10 +1,14 @@
-import QBDMathlib.Ch05.T5_4_2_VacuumStability
-import Mathlib.Analysis.Real.Pi.Bounds
-import QBDMathlib.Ch08.L8_6_2_ProbabilisticCouplingIdentity
-import QBDMathlib.Ch08.L8_6_3_TraceNormalization
-import QBDMathlib.Ch08.L8_6_4_GeometricNormalization
-import QBDMathlib.Ch08.L8_6_5_EntropicDimensionality
-import QBDMathlib.Ch08.L8_6_6_LocalStateSpaceMultiplier
+module
+
+public import QBDMathlib.Ch05.T5_4_2_VacuumStability
+public import Mathlib.Analysis.Real.Pi.Bounds
+public import QBDMathlib.Ch08.L8_6_2_ProbabilisticCouplingIdentity
+public import QBDMathlib.Ch08.L8_6_3_TraceNormalization
+public import QBDMathlib.Ch08.L8_6_4_GeometricNormalization
+public import QBDMathlib.Ch08.L8_6_5_EntropicDimensionality
+public import QBDMathlib.Ch08.L8_6_6_LocalStateSpaceMultiplier
+
+@[expose] public section
 
 namespace QBDMathlib.Ch08
 
@@ -20,8 +24,7 @@ theorem emergent_gauge_coupling {density : ℝ} (nonneg : 0 ≤ density) :
     unfold emergentCoupling
     rw [spherical_normalization, local_channel_weight]
     congr 1
-    simp [entropicScale]
-    <;> ring
+    simp [entropicScale]; ring
   refine ⟨h, ?_⟩
   rw [h, Real.sq_sqrt (by positivity)]
 
@@ -43,11 +46,11 @@ theorem emergent_coupling_at_equilibrium_bracket {ρ : ℝ} (nonneg : 0 ≤ ρ)
   obtain ⟨elo, ehi⟩ := entropic_scale_bracket
   have lo : (0.7515 : ℝ) ^ 2 < (4 * Real.pi * entropicScale 2 4 * 7) * ρ := calc
     _ < (4 * (3.141592 : ℝ) * 0.173286 * 7) * 0.03706 := by norm_num
-    _ ≤ _ := by gcongr <;> first | exact Real.pi_gt_d6.le | exact elo.le | exact ρlo.le
+    _ ≤ _ := by gcongr; exact Real.pi_gt_d6.le
   have hi : (4 * Real.pi * entropicScale 2 4 * 7) * ρ < (0.7518 : ℝ) ^ 2 := calc
     _ ≤ (4 * (3.141593 : ℝ) * 0.173287 * 7) * 0.03707 := by
       have entropicPos := entropic_dimensionality.2
-      gcongr <;> first | exact Real.pi_lt_d6.le | exact ehi.le | exact ρhi.le
+      gcongr; exact Real.pi_lt_d6.le
     _ < _ := by norm_num
   have formula : emergentCoupling ρ = Real.sqrt ((4 * Real.pi * entropicScale 2 4 * 7) * ρ) := by
     unfold emergentCoupling

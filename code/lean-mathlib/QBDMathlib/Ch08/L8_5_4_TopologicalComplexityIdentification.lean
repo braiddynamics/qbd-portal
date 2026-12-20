@@ -1,11 +1,15 @@
-import QBDMathlib.Ch08.L8_4_4_WeakAlgebraEmergence
-import QBDMathlib.Ch08.L8_5_2_ComputationalFrictionRatio
+module
+
+public import QBDMathlib.Ch08.L8_4_4_WeakAlgebraEmergence
+public import QBDMathlib.Ch08.L8_5_2_ComputationalFrictionRatio
+
+@[expose] public section
 
 namespace QBDMathlib.Ch08
 
 theorem scalar_hypercharge_commutes (y : ℂ) (A : CMat 2) :
     bracket (y • (1 : CMat 2)) A = 0 := by
-  simp [bracket, Matrix.smul_mul, Matrix.mul_smul]
+  simp [bracket]
 
 theorem electroweak_control_algebras (y : ℂ) :
     generated 2 = su 2 ∧ ∀ A : CMat 2, bracket (y • (1 : CMat 2)) A = 0 :=
@@ -32,11 +36,11 @@ def u (n : Nat) : LieSubalgebra ℝ (CMat n) where
     change (A * B - B * A).conjTranspose = -(A * B - B * A)
     simp [Matrix.conjTranspose_sub, Matrix.conjTranspose_mul, hA, hB]
 
-private def centerDirection (n : Nat) : CMat n := Complex.I • (1 : CMat n)
+def centerDirection (n : Nat) : CMat n := Complex.I • (1 : CMat n)
 
 private theorem center_bracket (c : ℝ) (A : CMat n) :
     bracket A (c • centerDirection n) = 0 := by
-  simp [centerDirection, bracket, Matrix.smul_mul, Matrix.mul_smul]
+  simp [centerDirection, bracket]
 
 def u1Center (n : Nat) : LieSubalgebra ℝ (CMat n) where
   carrier := {A | ∃ c : ℝ, A = c • centerDirection n}
@@ -53,9 +57,7 @@ def u1Center (n : Nat) : LieSubalgebra ℝ (CMat n) where
 
 private theorem center_trace_im (c : ℝ) :
     ((c • centerDirection 2).trace).im = 2 * c := by
-  simp [centerDirection, Matrix.trace_fin_two, Matrix.smul_apply, Matrix.one_apply,
-    Complex.mul_im]
-  <;> ring
+  simp [centerDirection, Complex.mul_im]; ring
 
 theorem u2_center_inf : su 2 ⊓ u1Center 2 = ⊥ := by
   apply le_antisymm _ bot_le
@@ -77,7 +79,7 @@ theorem u2_direct_sum_decomposition {A : CMat 2} (h : A ∈ u 2) :
   let B := A - c • centerDirection 2
   have traceRe : A.trace.re = 0 := by
     have q := congrArg (fun M : CMat 2 => M.trace.re) h
-    simp [Matrix.trace_fin_two, Matrix.conjTranspose_apply] at q
+    simp [Matrix.trace_fin_two] at q
     simp [Matrix.trace_fin_two, Complex.add_re]
     linarith
   have skewCenter : (c • centerDirection 2).conjTranspose = -(c • centerDirection 2) := by
@@ -85,12 +87,11 @@ theorem u2_direct_sum_decomposition {A : CMat 2} (h : A ∈ u 2) :
   have Bmem : B ∈ su 2 := by
     rw [mem_su_iff]
     constructor
-    · simp [B, Matrix.conjTranspose_sub, h, skewCenter, sub_eq_add_neg, add_comm]
+    · simp [B, h, skewCenter, sub_eq_add_neg, add_comm]
     · rw [show B.trace = A.trace - (c • centerDirection 2).trace by exact Matrix.trace_sub _ _]
       apply Complex.ext
       · rw [Complex.sub_re, traceRe]
-        simp [centerDirection, Matrix.trace_fin_two, Matrix.smul_apply,
-          Matrix.one_apply, Complex.mul_re]
+        simp [centerDirection, Complex.mul_re]
       · rw [Complex.sub_im, center_trace_im, Complex.zero_im]
         dsimp [c]
         ring

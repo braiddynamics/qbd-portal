@@ -1,6 +1,10 @@
-import QBDMathlib.Ch09.L9_3_2_ComplexityOrdering
-import QBDMathlib.Ch09.L9_3_4_DecayTunneling
-import QBD.Ch09.L9_3_3_TopologicalProtection
+module
+
+public import QBDMathlib.Ch09.L9_3_2_ComplexityOrdering
+public import QBDMathlib.Ch09.L9_3_4_DecayTunneling
+public import QBD.Ch09.L9_3_3_TopologicalProtection
+
+@[expose] public section
 
 namespace QBDMathlib.Ch09
 

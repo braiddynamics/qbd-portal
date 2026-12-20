@@ -1,5 +1,9 @@
-import QBD.Ch02.L2_2_2_PathologyOfSelfLoops
-import QBD.Ch02.L2_2_3_ThermodynamicNullity
+module
+
+public import QBD.Ch02.L2_2_2_PathologyOfSelfLoops
+public import QBD.Ch02.L2_2_3_ThermodynamicNullity
+
+@[expose] public section
 
 namespace QBD.Ch02
 

@@ -1,6 +1,10 @@
-import QBDMathlib.Ch05.L5_4_3_GlobalStability
-import QBDMathlib.Ch05.L5_4_4_CatalysisBounds
-import QBD.Ch05.L5_5_3_BoundedDegree
+module
+
+public import QBDMathlib.Ch05.L5_4_3_GlobalStability
+public import QBDMathlib.Ch05.L5_4_4_CatalysisBounds
+public import QBD.Ch05.L5_5_3_BoundedDegree
+
+@[expose] public section
 
 open QBD QBD.Ch01 QBD.Ch04 QBDMathlib.Ch04 Set
 
@@ -25,7 +29,7 @@ theorem vacuum_stability :
       ¬ retainedAdditions (frozenAdditions G outcome) e := fun h => addEmpty e h.1
   rcases G with ⟨E, H⟩
   simp only [realizeFrozenTick, evolutionOperator, evolutionEdges, retainedEmpty, delEmpty,
-    false_or, not_false_eq_true, and_true, if_false]
+    not_false_eq_true, and_true, ite_false]
   congr 1
   · funext e
     cases he : E e <;> simp [TimestampedGraph.edges, he]

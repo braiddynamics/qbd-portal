@@ -1,5 +1,9 @@
-import QBDMathlib.Ch04.Defs
-import Mathlib.Analysis.Complex.ExponentialBounds
+module
+
+public import QBDMathlib.Ch04.Defs
+public import Mathlib.Analysis.Complex.ExponentialBounds
+
+@[expose] public section
 
 open QBD QBD.Ch01 QBD.Ch02 QBD.Ch03 QBD.Ch04
 

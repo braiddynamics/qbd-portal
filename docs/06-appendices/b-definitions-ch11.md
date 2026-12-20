@@ -283,7 +283,7 @@ Section 11.2.4.1 formalizes the properties of the QBD proof regarding measure va
 :::note[**Validation of Measure Normalization via Directed Chain Simulation**]
 :::
 
-Verification of the probability measure validity established in **Measure Validity** <Ref id="11.2.4" label="§11.2.4" /> is based on the measure properties verified in **Lazy Causal Measure** <Ref id="11.2.1" label="§11.2.1" />. This verification utilizes the following protocols:
+Verification of the probability measure validity established in **Measure Validity** <Ref id="11.2.4.1" label="§11.2.4.1" /> is based on the measure properties verified in **Lazy Causal Measure** <Ref id="11.2.1" label="§11.2.1" />. This verification utilizes the following protocols is based on the following protocols:
 
 1.  **Lattice Generation:** The algorithm constructs a representative directed chain graph representing the sparse causal regime.
 2.  **Neighborhood Evaluation:** The protocol applies the lazy causal measure formula to the vertices under the four exhaustive topological configurations.
@@ -759,9 +759,9 @@ Type-theoretic certification of the unique maximization of the three-sector Shan
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.LinearCombination
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.LinearCombination
 
 @[expose] public section
 
@@ -888,7 +888,7 @@ Section 11.2.6.1 formalizes the properties of the QBD proof regarding metric nec
 :::note[**Evaluation of Transport Costs via Linear Programming**]
 :::
 
-Verification of the undirected metric requirement established by **Metric Necessity** <Ref id="11.2.6" label="§11.2.6" /> is based on the validity criteria verified in **Measure Validity** <Ref id="11.2.4" label="§11.2.4" /> is based on the following protocols:
+Verification of the undirected metric requirement established by **Metric Necessity** <Ref id="11.2.6.1" label="§11.2.6.1" /> is based on the validity criteria verified in **Measure Validity** <Ref id="11.2.4" label="§11.2.4" /> is based on the following protocols:
 
 1.  **Metric Construction:** The algorithm constructs shortest-path distance matrices for a representative chain graph under both directed and undirected metrics.
 2.  **Wasserstein Resolution:** The protocol solves the optimal transport problem using a linear programming solver to evaluate forward and reverse transport costs.
@@ -1264,7 +1264,7 @@ Section 11.2.7.1 formalizes the properties of the QBD proof regarding compensati
 :::note[**Verification of Causal Encoding via Asymmetric Optimal Transport**]
 :::
 
-The fixture checks boundary and interior masses in the lazy law (**Compensation by Causal Measures** <Ref id="11.2.7" label="§11.2.7" />). The transport uses the undirected ground cost (**Metric Necessity** <Ref id="11.2.6" label="§11.2.6" />). The protocols are as follows.
+The fixture checks boundary and interior masses in the lazy law (**Compensation by Causal Measures** <Ref id="11.2.7.1" label="§11.2.7.1" />). The transport uses the undirected ground cost (**Metric Necessity** <Ref id="11.2.6" label="§11.2.6" />). The protocols are as follows. This numerical verification is based on the following protocols:
 
 1.  **Measure Initialization:** The algorithm dynamically calculates the lazy causal measures for a directed chain graph, explicitly enforcing boundary conditions.
 2.  **Wasserstein Solution:** The protocol solves the linear programming optimal transport problem to compute the exact Wasserstein distance between adjacent measures.
@@ -2760,7 +2760,7 @@ public import QBDMathlib.Ch11.L11_3_3_MeasureDilution
 public import QBDMathlib.Ch11.L11_3_4_TransportFeasibility
 public import Mathlib.Algebra.BigOperators.Fin
 public import Mathlib.Data.Fin.VecNotation
-import Mathlib.Tactic.FinCases
+public import Mathlib.Tactic.FinCases
 
 @[expose] public section
 
@@ -3227,7 +3227,7 @@ K_post:  1.0000
 
 The fixture closes the existing chain $0\to1\to2$ with $2\to0$. The two post-update laws are equal, so the Wasserstein cost on the tracked edge drops from $2/3$ to zero and its curvature increases by $2/3$.
 
-The separate sparse estimate uses the assigned dilution and transport factors, giving $1.2(1/3)/(1+0.087)\simeq0.3680$. The action comparison would additionally require the contributions of the other affected edges (**Action-Complexity Proportionality** <Ref id="11.3.6" label="§11.3.6" />).
+The separate sparse estimate uses the assigned dilution and transport factors, giving $1.2(1/3)/(1+0.087)\simeq0.3680$. The action comparison would additionally require the contributions of the other affected edges (**Action-Complexity Proportionality** <Ref id="11.3.6" label="§11.3.6" />). The numerical results validate the derivation in the Proof.
 
 **In Plain English:**  
 Section 11.3.6.2 formalizes the properties of the QBD calculation regarding monotonicity verification.

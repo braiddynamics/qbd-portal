@@ -172,7 +172,11 @@ Type-theoretic certification of the cumulative history monotonicity along substr
 3.  **Scope Boundary:** Monotonicity holds directly along concrete substrate evolution trajectories. Stochastic transition weights over competing trajectories remain outside this kinematic Core certificate.
 
 ```lean
-import QBD.Ch04.Defs
+module
+
+public import QBD.Ch04.Defs
+
+@[expose] public section
 
 open QBD QBD.Ch01 QBD.Ch02 QBD.Ch03
 
@@ -311,7 +315,11 @@ Type-theoretic certification of the coordinate immutability and ledger retention
 3.  **Scope Boundary:** Preservation applies to retained historical records in the creation ledger. Active-snapshot height fields are reset to zero upon edge deletion without erasing the historical record.
 
 ```lean
-import QBD.Ch04.Defs
+module
+
+public import QBD.Ch04.Defs
+
+@[expose] public section
 
 open QBD QBD.Ch01 QBD.Ch02 QBD.Ch03
 
@@ -408,9 +416,13 @@ Type-theoretic certification of the active-state validity preservation and delet
 3.  **Scope Boundary:** Domain decoupling is certified directly on concrete evolving causal-graph substrates. Probabilistic selection of deletion sites remains outside this kinematic Core certificate.
 
 ```lean
-import QBD.Ch04.L4_1_4_TrajectoryMonotonicity
-import QBD.Ch03.L3_2_14_ExtensiveLeafBoundary
-import QBD.Ch04.Defs
+module
+
+public import QBD.Ch04.L4_1_4_TrajectoryMonotonicity
+public import QBD.Ch03.L3_2_14_ExtensiveLeafBoundary
+public import QBD.Ch04.Defs
+
+@[expose] public section
 
 open QBD QBD.Ch01 QBD.Ch02 QBD.Ch03
 
@@ -650,9 +662,13 @@ Type-theoretic certification of the state-orthogonality synthesis proved directl
 3.  **Scope Boundary:** Orthogonality is certified directly for concrete evolving causal-graph substrates. Continuous Hilbert-space inner products remain outside this discrete state-space Core assembly.
 
 ```lean
-import QBD.Ch04.L4_1_4_TrajectoryMonotonicity
-import QBD.Ch04.L4_1_5_TimestampPreservation
-import QBD.Ch04.L4_1_6_CategoricalDomainDecoupling
+module
+
+public import QBD.Ch04.L4_1_4_TrajectoryMonotonicity
+public import QBD.Ch04.L4_1_5_TimestampPreservation
+public import QBD.Ch04.L4_1_6_CategoricalDomainDecoupling
+
+@[expose] public section
 
 open QBD QBD.Ch01 QBD.Ch02 QBD.Ch03
 
@@ -796,7 +812,11 @@ Type-theoretic certification of the left and right identity laws established in 
 3.  **Scope Boundary:** Identity holds for typed directed edge-list morphisms on any fixed snapshot. Mediated effective-influence restrictions are checked separately.
 
 ```lean
-import QBD.Ch04.Defs
+module
+
+public import QBD.Ch04.Defs
+
+@[expose] public section
 
 open QBD QBD.Ch01 QBD.Ch02 QBD.Ch03
 
@@ -904,7 +924,11 @@ Type-theoretic certification of the associativity of morphism composition establ
 3.  **Scope Boundary:** Associativity applies to typed edge-list composition within a fixed snapshot. Cross-tick historical evolution is governed by the historical category.
 
 ```lean
-import QBD.Ch04.Defs
+module
+
+public import QBD.Ch04.Defs
+
+@[expose] public section
 
 open QBD QBD.Ch01 QBD.Ch02 QBD.Ch03
 
@@ -984,8 +1008,12 @@ Type-theoretic certification of the strict height dominance and monotone-path tr
 3.  **Scope Boundary:** Monotonicity applies to creation-ordered incoming dependencies and strictly height-increasing walks. Arbitrary non-monotone spatial walks remain outside this order check.
 
 ```lean
-import QBD.Ch04.Defs
-import QBD.Ch02.L2_7_7_LoopErasureOfReverseWitnesses
+module
+
+public import QBD.Ch04.Defs
+public import QBD.Ch02.L2_7_7_LoopErasureOfReverseWitnesses
+
+@[expose] public section
 
 open QBD QBD.Ch01 QBD.Ch02 QBD.Ch03
 
@@ -1086,7 +1114,11 @@ Type-theoretic certification of the identity morphisms established in **Identity
 3.  **Scope Boundary:** The certificate checks thin-category identity laws on occurrence predicates. Concrete ledger transition rules are verified in the trajectory-monotonicity module.
 
 ```lean
-import QBD.Ch04.Defs
+module
+
+public import QBD.Ch04.Defs
+
+@[expose] public section
 
 open QBD QBD.Ch01 QBD.Ch02 QBD.Ch03
 
@@ -1178,7 +1210,11 @@ Type-theoretic certification of the associativity of historical inclusions estab
 3.  **Scope Boundary:** Associativity applies to inclusion morphisms in the thin historical category. Non-monotone active spatial transitions lie outside this archival category.
 
 ```lean
-import QBD.Ch04.Defs
+module
+
+public import QBD.Ch04.Defs
+
+@[expose] public section
 
 open QBD QBD.Ch01 QBD.Ch02 QBD.Ch03
 
@@ -1291,7 +1327,11 @@ Type-theoretic certification of the injectivity and chronological cycle exclusio
 3.  **Scope Boundary:** Injectivity holds for inclusion morphisms of immutable creation occurrences. Spatial graph homomorphisms that identify vertices remain outside this archival inclusion check.
 
 ```lean
-import QBD.Ch04.L4_2_4_TimestampMonotonicity
+module
+
+public import QBD.Ch04.L4_2_4_TimestampMonotonicity
+
+@[expose] public section
 
 open QBD QBD.Ch01 QBD.Ch02 QBD.Ch03
 
@@ -1393,7 +1433,11 @@ Type-theoretic certification of the categorical encoding of effective influence 
 3.  **Scope Boundary:** The equivalence characterizes single mediated witnesses on a fixed snapshot. Global acyclicity of the transitive closure requires the third axiom.
 
 ```lean
-import QBD.Ch04.Defs
+module
+
+public import QBD.Ch04.Defs
+
+@[expose] public section
 
 open QBD QBD.Ch01 QBD.Ch02 QBD.Ch03
 
@@ -1473,7 +1517,11 @@ Type-theoretic certification of the strict partial order induced by effective in
 3.  **Scope Boundary:** The strict partial order applies to the nonempty transitive closure of mediated influence under the third axiom. Unmediated single edges do not by themselves form a transitive order.
 
 ```lean
-import QBD.Ch04.Defs
+module
+
+public import QBD.Ch04.Defs
+
+@[expose] public section
 
 open QBD QBD.Ch01 QBD.Ch02 QBD.Ch03
 
@@ -1541,14 +1589,18 @@ Type-theoretic certification of the complete categorical syntax established in *
 3.  **Scope Boundary:** Validity is certified for the static internal path category and the thin historical inclusion category. Dynamical functors across stochastic ensembles lie outside this syntactic assembly.
 
 ```lean
-import QBD.Ch04.L4_2_2_IdentityCaus
-import QBD.Ch04.L4_2_3_AssociativityCaus
-import QBD.Ch04.L4_2_4_TimestampMonotonicity
-import QBD.Ch04.L4_2_5_IdentityHist
-import QBD.Ch04.L4_2_6_AssociativityHist
-import QBD.Ch04.L4_2_7_TopologicalInjectivity
-import QBD.Ch04.L4_2_8_EffectiveInfluenceEncoding
-import QBD.Ch04.L4_2_9_PartialOrderProperty
+module
+
+public import QBD.Ch04.L4_2_2_IdentityCaus
+public import QBD.Ch04.L4_2_3_AssociativityCaus
+public import QBD.Ch04.L4_2_4_TimestampMonotonicity
+public import QBD.Ch04.L4_2_5_IdentityHist
+public import QBD.Ch04.L4_2_6_AssociativityHist
+public import QBD.Ch04.L4_2_7_TopologicalInjectivity
+public import QBD.Ch04.L4_2_8_EffectiveInfluenceEncoding
+public import QBD.Ch04.L4_2_9_PartialOrderProperty
+
+@[expose] public section
 
 open QBD QBD.Ch01 QBD.Ch02 QBD.Ch03
 
@@ -1958,7 +2010,11 @@ Type-theoretic certification of the functoriality of the awareness lift establis
 3.  **Scope Boundary:** Functoriality is certified for the global binary-XOR diagnostic transport over arbitrary graph morphisms. Physical error-correction decoders remain outside this categorical endofunctor check.
 
 ```lean
-import QBD.Ch04.Defs
+module
+
+public import QBD.Ch04.Defs
+
+@[expose] public section
 
 open QBD QBD.Ch01 QBD.Ch02 QBD.Ch03
 
@@ -2093,7 +2149,11 @@ Type-theoretic certification of the naturality of context extraction and meta-ch
 3.  **Scope Boundary:** Naturality holds on the full product fiber of annotated states, including historical annotations. Dynamical syndrome filtering remains outside this categorical naturality check.
 
 ```lean
-import QBD.Ch04.Defs
+module
+
+public import QBD.Ch04.Defs
+
+@[expose] public section
 
 open QBD QBD.Ch01 QBD.Ch02 QBD.Ch03
 
@@ -2193,7 +2253,11 @@ Type-theoretic certification of the left counit, right counit, and coassociativi
 3.  **Scope Boundary:** The certificate verifies definitional coherence of the product-fiber comonad axioms. Algebraic rigidity of the observation map is certified separately in the next module.
 
 ```lean
-import QBD.Ch04.L4_3_6_FunctorialityOfAwareness
+module
+
+public import QBD.Ch04.L4_3_6_FunctorialityOfAwareness
+
+@[expose] public section
 
 open QBD QBD.Ch01 QBD.Ch02 QBD.Ch03
 
@@ -2375,7 +2439,11 @@ Type-theoretic certification of the algebraic rigidity and uniqueness of equivar
 3.  **Scope Boundary:** Uniqueness holds for discrete equivariant Pauli-frame transport maps on the stabilizer algebra. Continuous gauge-connection holonomies remain outside this discrete algebraic Core certificate.
 
 ```lean
-import QBD.Ch04.Defs
+module
+
+public import QBD.Ch04.Defs
+
+@[expose] public section
 
 open QBD QBD.Ch01 QBD.Ch02 QBD.Ch03
 
@@ -2511,8 +2579,12 @@ Type-theoretic certification of the functorial Pauli-frame transport and local e
 3.  **Scope Boundary:** Frame composition, involution, and syndrome locality are certified for discrete single-edge flips on finite stabilizer configurations. Asynchronous multi-fault decoding decoders remain outside this kinematic Core certificate.
 
 ```lean
-import QBD.Ch04.L4_3_6_FunctorialityOfAwareness
-import QBD.Ch04.Defs
+module
+
+public import QBD.Ch04.L4_3_6_FunctorialityOfAwareness
+public import QBD.Ch04.Defs
+
+@[expose] public section
 
 open QBD QBD.Ch01 QBD.Ch02 QBD.Ch03
 
@@ -2701,11 +2773,15 @@ Type-theoretic certification of the comonad laws and end-to-end field rigidity a
 3.  **Scope Boundary:** End-to-end field rigidity holds across finite local neighborhood contexts and discrete stabilizer frames. Continuum sheaf cohomology remains outside this discrete Core assembly.
 
 ```lean
-import QBD.Ch04.L4_3_6_FunctorialityOfAwareness
-import QBD.Ch04.L4_3_7_NaturalityOfTransformations
-import QBD.Ch04.L4_3_8_AxiomSatisfaction
-import QBD.Ch04.L4_3_10_ComonadicPauliFrameTracking
-import QBD.Ch04.L4_3_9_AlgebraicRigidity
+module
+
+public import QBD.Ch04.L4_3_6_FunctorialityOfAwareness
+public import QBD.Ch04.L4_3_7_NaturalityOfTransformations
+public import QBD.Ch04.L4_3_8_AxiomSatisfaction
+public import QBD.Ch04.L4_3_10_ComonadicPauliFrameTracking
+public import QBD.Ch04.L4_3_9_AlgebraicRigidity
+
+@[expose] public section
 
 open QBD QBD.Ch01 QBD.Ch02 QBD.Ch03
 
@@ -2899,8 +2975,12 @@ Type-theoretic certification of the information modulus and degenerate Gibbs equ
 3.  **Scope Boundary:** Uniformity holds for finite equal-energy microstate ensembles at positive temperature. Non-degenerate energy spectra with distinct Boltzmann weights remain outside this degenerate-sector certificate.
 
 ```lean
-import QBDMathlib.Ch04.Defs
-import Mathlib.Analysis.SpecialFunctions.BinaryEntropy
+module
+
+public import QBDMathlib.Ch04.Defs
+public import Mathlib.Analysis.SpecialFunctions.BinaryEntropy
+
+@[expose] public section
 
 open QBD QBD.Ch01 QBD.Ch02 QBD.Ch03 QBD.Ch04
 
@@ -2916,7 +2996,6 @@ theorem bit_nat_modulus {X : Type*} [Fintype X] (p : X → ℝ) :
   intro x _
   rw [Real.logb]
   field_simp [Real.log_ne_zero_of_pos_of_ne_one (by norm_num : 0 < (2 : ℝ)) (by norm_num)]
-  <;> ring
 
 theorem permutation_invariance_uniquely_determines_prior (p : FiniteLaw Bool)
     (symmetric : p.weight false = p.weight true) :
@@ -2936,8 +3015,7 @@ theorem zero_energy_temperature_cancels {T : ℝ} (positive : 0 < T) (entropy : 
     thermoAcceptance T 0 entropy = min 1 (Real.exp entropy) := by
   unfold thermoAcceptance freeEnergy
   congr 2
-  field_simp
-  <;> ring
+  field_simp; ring
 
 theorem degenerate_gibbs_weights (energy beta beta' : ℝ) :
     Real.exp (-beta * energy) + Real.exp (-beta * energy) =
@@ -3088,11 +3166,11 @@ Section 4.4.3.1 formalizes the properties of the QBD proof regarding entropy of 
 :::note[**Computational Verification of Maximum Entropy, Temperature Cancellation, and Relational Loop Closure via Numerical Sweep**]
 :::
 
-Computational verification of the information-theoretic foundations established by **Information Modulus & Prior Uniqueness** <Ref id="4.4.2.1" label="§4.4.2.1" /> and **Entropy of Closure** <Ref id="4.4.3.1" label="§4.4.3.1" /> is based on the following three protocols implemented in `code/repo/python/4.4.3.3.py`:
+Computational verification of the information-theoretic foundations established by **Information Modulus & Prior Uniqueness** <Ref id="4.4.2.1" label="§4.4.2.1" /> and **Entropy of Closure** <Ref id="4.4.3.1" label="§4.4.3.1" /> is based on the following three protocols implemented in `code/repo/python/4.4.3.3.py` is based on the following protocols:
 
-1. **Boolean Maximum Entropy:** Evaluates the Shannon and natural entropy of the unbiased Bernoulli prior on the binary edge state space $\{0, 1\}$, confirming that the natural information entropy evaluates identically to $\ln 2\text{ nats} \equiv 1\text{ bit}$.
-2. **Temperature Cancellation Sweep:** Evaluates ground-state Metropolis-Hastings acceptance rates across 8 orders of magnitude of inverse temperature $\beta$ ($10^{-4} \le T \le 10^4$), proving that temperature cancels identically to yield $P_{\mathrm{add}} = 1.000000$ and $Q_{\mathrm{del}} = 0.500000$ across all regimes.
-3. **Local Relational Entropy Gain:** Evaluates path multiplicity on a minimal 2-path configuration before and after cycle closure, verifying the exact gain $\Delta S_{\mathrm{close}} = \ln 2$.
+1.  **Boolean Maximum Entropy:** Evaluates the Shannon and natural entropy of the unbiased Bernoulli prior on the binary edge state space $\{0, 1\}$, confirming that the natural information entropy evaluates identically to $\ln 2\text{ nats} \equiv 1\text{ bit}$.
+2.  **Temperature Cancellation Sweep:** Evaluates ground-state Metropolis-Hastings acceptance rates across 8 orders of magnitude of inverse temperature $\beta$ ($10^{-4} \le T \le 10^4$), proving that temperature cancels identically to yield $P_{\mathrm{add}} = 1.000000$ and $Q_{\mathrm{del}} = 0.500000$ across all regimes.
+3.  **Local Relational Entropy Gain:** Evaluates path multiplicity on a minimal 2-path configuration before and after cycle closure, verifying the exact gain $\Delta S_{\mathrm{close}} = \ln 2$.
 
 ```python
 """
@@ -3262,7 +3340,11 @@ Type-theoretic certification of the exact finite directed-path counts on the ope
 3.  **Scope Boundary:** This Core module certifies the exact combinatorial path counts over finite graphs; real-valued logarithmic entropy ratios are certified separately in the companion Mathlib module.
 
 ```lean
-import QBD.Ch04.Defs
+module
+
+public import QBD.Ch04.Defs
+
+@[expose] public section
 
 open QBD QBD.Ch01 QBD.Ch02 QBD.Ch03
 
@@ -3305,9 +3387,13 @@ Type-theoretic certification of the closure entropy derived directly for uniform
 3.  **Scope Boundary:** The derivation applies to uniform finite outcome laws matching degenerate Gibbs equilibria. Non-uniform nonequilibrium closure distributions remain outside this uniform-law certificate.
 
 ```lean
-import QBDMathlib.Ch04.L4_4_2_InformationModulus
-import QBDMathlib.Ch04.Defs
-import QBD.Ch04.L4_4_3_ClosurePathCounts
+module
+
+public import QBDMathlib.Ch04.L4_4_2_InformationModulus
+public import QBDMathlib.Ch04.Defs
+public import QBD.Ch04.L4_4_3_ClosurePathCounts
+
+@[expose] public section
 
 open QBD QBD.Ch01 QBD.Ch02 QBD.Ch03 QBD.Ch04
 
@@ -3423,7 +3509,11 @@ Type-theoretic certification of the dimensional equipartition derived from cycli
 3.  **Scope Boundary:** Equipartition follows from exact cyclic invariance across a finite number of macroscopic dimensions. Spontaneous anisotropy breaking remains outside this symmetric-allocation certificate.
 
 ```lean
-import QBDMathlib.Ch04.Defs
+module
+
+public import QBDMathlib.Ch04.Defs
+
+@[expose] public section
 
 open QBD QBD.Ch01 QBD.Ch02 QBD.Ch03 QBD.Ch04
 
@@ -3522,7 +3612,11 @@ Type-theoretic certification of the discrete boundary-port count, permittivity p
 3.  **Scope Boundary:** This Core module certifies discrete port counts, binary capacity powers, and chain-complex boundary cancellation; real-valued logarithmic self-energy ratios are certified in the companion Mathlib module.
 
 ```lean
-import QBD.Ch04.Defs
+module
+
+public import QBD.Ch04.Defs
+
+@[expose] public section
 
 open QBD QBD.Ch01 QBD.Ch02 QBD.Ch03
 
@@ -3609,10 +3703,14 @@ Type-theoretic certification of the geometric self-energy derived for independen
 3.  **Scope Boundary:** Additivity of closure self-energy assumes statistical independence across local closure laws. Correlated multi-cycle interaction energies remain outside this independent-law certificate.
 
 ```lean
-import QBDMathlib.Ch04.L4_4_2_InformationModulus
-import QBDMathlib.Ch04.L4_6_3_EuclideanTransitionMeasure
-import QBDMathlib.Ch04.Defs
-import QBD.Ch04.L4_4_5_GeometricSelfEnergy
+module
+
+public import QBDMathlib.Ch04.L4_4_2_InformationModulus
+public import QBDMathlib.Ch04.L4_6_3_EuclideanTransitionMeasure
+public import QBDMathlib.Ch04.Defs
+public import QBD.Ch04.L4_4_5_GeometricSelfEnergy
+
+@[expose] public section
 
 open QBD QBD.Ch01 QBD.Ch02 QBD.Ch03 QBD.Ch04
 
@@ -3621,8 +3719,7 @@ namespace QBDMathlib.Ch04
 theorem geometric_self_energy (probability : Fin (triad_interaction_ports 3) → ℝ)
     (fair : ∀ i, probability i = BernoulliReference) :
     (∏ i, probability i) = geometricSelfEnergy ∧ geometricSelfEnergy = 1 / 64 := by
-  simp [fair, BernoulliReference, geometricSelfEnergy, triad_interaction_ports_is_six]
-  <;> norm_num
+  simp [fair, BernoulliReference, geometricSelfEnergy, triad_interaction_ports_is_six]; norm_num
 
 /-- Six independent fair binary trials, one at each interaction port. -/
 noncomputable def independentPortLaw : FiniteLaw (Fin 6 → Bool) :=
@@ -3721,8 +3818,12 @@ Type-theoretic certification of the uniqueness and positivity of the catalysis c
 3.  **Scope Boundary:** The certificate establishes uniqueness and positivity of the constitutive reference constant. Dynamical effects of varying catalysis away from equilibrium are analyzed in the constructor section.
 
 ```lean
-import QBDMathlib.Ch04.Defs
-import Mathlib.Analysis.Complex.ExponentialBounds
+module
+
+public import QBDMathlib.Ch04.Defs
+public import Mathlib.Analysis.Complex.ExponentialBounds
+
+@[expose] public section
 
 open QBD QBD.Ch01 QBD.Ch02 QBD.Ch03 QBD.Ch04
 
@@ -3828,11 +3929,11 @@ Section 4.4.7.1 formalizes the properties of the QBD proof regarding friction co
 :::note[**Computational Check of Gaussian Normalization via Tail Damping**]
 :::
 
-Computational verification of the normalization identity (**Friction Coefficient** <Ref id="4.4.7.1" label="§4.4.7.1" />) under the stated constitutive convention (**Information-Theoretic Foundations** <Ref id="4.4.1" label="§4.4.1" />) uses the following protocols:
+Computational verification of the normalization identity (**Friction Coefficient** <Ref id="4.4.7.1" label="§4.4.7.1" />) under the stated constitutive convention (**Information-Theoretic Foundations** <Ref id="4.4.1" label="§4.4.1" />) is based on the following protocols:
 
-1. **Independent Sums:** The signed-lattice and Poisson-transformed partition sums are computed with 80 decimal digits.
-2. **Normalization Comparison:** The discrete peak is compared with the continuum reference without subtracting nearly equal machine-precision values.
-3. **Error Bound:** The relative correction is tested against the analytic positive theta-tail bound with strict inequalities.
+1.  **Independent Sums:** The signed-lattice and Poisson-transformed partition sums are computed with 80 decimal digits.
+2.  **Normalization Comparison:** The discrete peak is compared with the continuum reference without subtracting nearly equal machine-precision values.
+3.  **Error Bound:** The relative correction is tested against the analytic positive theta-tail bound with strict inequalities.
 
 ```python
 from decimal import Decimal as D, getcontext
@@ -3887,10 +3988,14 @@ Type-theoretic certification of the Gaussian lattice friction bound and positivi
 3.  **Scope Boundary:** The certificate verifies the one-dimensional Gaussian lattice Poisson identity and its exact friction error bound. Multi-dimensional curved-lattice corrections remain outside this analytic check.
 
 ```lean
-import QBDMathlib.Ch04.Defs
-import Mathlib.Analysis.SpecialFunctions.Gaussian.PoissonSummation
-import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.Topology.Algebra.InfiniteSum.NatInt
+module
+
+public import QBDMathlib.Ch04.Defs
+public import Mathlib.Analysis.SpecialFunctions.Gaussian.PoissonSummation
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import Mathlib.Topology.Algebra.InfiniteSum.NatInt
+
+@[expose] public section
 
 open QBD QBD.Ch01 QBD.Ch02 QBD.Ch03 QBD.Ch04
 
@@ -4067,12 +4172,16 @@ Type-theoretic certification of the complete constitutive constants synthesis es
 3.  **Scope Boundary:** The assembly certifies all dimensionless constitutive reference constants and bounds in real analysis. Empirical dimensional unit assignments remain outside this dimensionless foundation.
 
 ```lean
-import QBDMathlib.Ch04.L4_4_2_InformationModulus
-import QBDMathlib.Ch04.L4_4_3_EntropyOfClosure
-import QBDMathlib.Ch04.L4_4_4_DimensionalEquipartition
-import QBDMathlib.Ch04.L4_4_5_GeometricSelfEnergy
-import QBDMathlib.Ch04.L4_4_6_CatalysisCoefficient
-import QBDMathlib.Ch04.L4_4_7_FrictionCoefficient
+module
+
+public import QBDMathlib.Ch04.L4_4_2_InformationModulus
+public import QBDMathlib.Ch04.L4_4_3_EntropyOfClosure
+public import QBDMathlib.Ch04.L4_4_4_DimensionalEquipartition
+public import QBDMathlib.Ch04.L4_4_5_GeometricSelfEnergy
+public import QBDMathlib.Ch04.L4_4_6_CatalysisCoefficient
+public import QBDMathlib.Ch04.L4_4_7_FrictionCoefficient
+
+@[expose] public section
 
 open QBD QBD.Ch01 QBD.Ch02 QBD.Ch03 QBD.Ch04
 
@@ -4394,7 +4503,11 @@ Type-theoretic certification of the barrierless baseline and unit-interval bound
 3.  **Scope Boundary:** The bounds apply to individual frozen-snapshot candidate addition weights under nonnegative friction and stress. Multi-candidate concurrent correlations are handled in the tick-evolution kernel.
 
 ```lean
-import QBDMathlib.Ch04.L4_4_2_InformationModulus
+module
+
+public import QBDMathlib.Ch04.L4_4_2_InformationModulus
+
+@[expose] public section
 
 open QBD QBD.Ch01 QBD.Ch02 QBD.Ch03 QBD.Ch04
 
@@ -4548,7 +4661,11 @@ Type-theoretic certification of the unit vertex-participation count and exact se
 3.  **Scope Boundary:** This Core module certifies the exact discrete stress count on the isolated triad; real-valued deletion probabilities and catalytic weights are certified in the companion Mathlib module.
 
 ```lean
-import QBD.Ch04.L4_4_3_ClosurePathCounts
+module
+
+public import QBD.Ch04.L4_4_3_ClosurePathCounts
+
+@[expose] public section
 
 open QBD QBD.Ch01 QBD.Ch02 QBD.Ch03
 
@@ -4591,9 +4708,13 @@ Type-theoretic certification of the deletion probability bounds, ratio identity,
 3.  **Scope Boundary:** The certificate verifies single-triangle deletion weights and normalization under nonnegative parameters. Multi-triangle shared-edge deletion overlaps are handled by the frozen-tick pushforward.
 
 ```lean
-import QBDMathlib.Ch04.L4_4_2_InformationModulus
-import QBD.Ch04.L4_5_7_IsolatedCycleStress
-import Mathlib.Algebra.BigOperators.Option
+module
+
+public import QBDMathlib.Ch04.L4_4_2_InformationModulus
+public import QBD.Ch04.L4_5_7_IsolatedCycleStress
+public import Mathlib.Algebra.BigOperators.Option
+
+@[expose] public section
 
 open QBD QBD.Ch01 QBD.Ch02 QBD.Ch03 QBD.Ch04
 
@@ -4621,7 +4742,6 @@ theorem deletion_to_addition_ratio (μ catalyst s : ℝ) :
     congr 1
     ring
   · field_simp [Real.exp_ne_zero]
-    <;> ring
 
 theorem triangle_deletion_law (q : ℝ) (q₀ : 0 ≤ q) (q₁ : q ≤ 1) :
     (∀ x, 0 ≤ triangleDeletionWeight q x) ∧ ∑ x, triangleDeletionWeight q x = 1 := by
@@ -4763,9 +4883,13 @@ Type-theoretic certification of the universal constructor synthesis wired direct
 3.  **Scope Boundary:** The synthesis connects local site legality, positive trial weights, and quiescence directly to the normalized frozen-tick transition kernel. Continuum partial-differential-equation limits remain outside this discrete-tick assembly.
 
 ```lean
-import QBDMathlib.Ch04.FrozenTickKernel
-import QBDMathlib.Ch04.L4_5_6_AdditionProbability
-import QBDMathlib.Ch04.L4_5_7_DeletionProbability
+module
+
+public import QBDMathlib.Ch04.FrozenTickKernel
+public import QBDMathlib.Ch04.L4_5_6_AdditionProbability
+public import QBDMathlib.Ch04.L4_5_7_DeletionProbability
+
+@[expose] public section
 
 open QBD QBD.Ch01 QBD.Ch02 QBD.Ch03 QBD.Ch04
 
@@ -4956,9 +5080,9 @@ Section 4.6.3.1 formalizes the properties of the QBD proof regarding euclidean t
 
 Computational verification of the complete realization law established in (**Euclidean Transition Measure** <Ref id="4.6.3.1" label="§4.6.3.1" />) and the fixed-snapshot selection rule (**Evolution Operator** <Ref id="4.6.1" label="§4.6.1" />) is based on the following protocols:
 
-1. **Exact Outcome Weights:** Rational probabilities enumerate accepted and rejected addition outcomes and four outcomes per triangle.
-2. **Pushforward Aggregation:** Deterministic reciprocal filtering and deletion merging aggregate every realization by its successor edge set.
-3. **Normalization and Collision Checks:** The audit compares exact total mass, isolated-edge probability and shared-edge deletion preimages.
+1.  **Exact Outcome Weights:** Rational probabilities enumerate accepted and rejected addition outcomes and four outcomes per triangle.
+2.  **Pushforward Aggregation:** Deterministic reciprocal filtering and deletion merging aggregate every realization by its successor edge set.
+3.  **Normalization and Collision Checks:** The audit compares exact total mass, isolated-edge probability and shared-edge deletion preimages.
 
 ```python
 from fractions import Fraction as F
@@ -5035,8 +5159,12 @@ Type-theoretic certification of the pushforward normalization and additive Eucli
 3.  **Scope Boundary:** The certificate operates on finite frozen-snapshot trial spaces with real probabilities. Continuum path-integral limits remain outside this finite-tick measure check.
 
 ```lean
-import QBDMathlib.Ch04.Defs
-import Mathlib.Data.Fintype.Pi
+module
+
+public import QBDMathlib.Ch04.Defs
+public import Mathlib.Data.Fintype.Pi
+
+@[expose] public section
 
 open QBD QBD.Ch01 QBD.Ch02 QBD.Ch03 QBD.Ch04
 
@@ -5069,7 +5197,7 @@ theorem independent_event_mass {O : I → Type*} [∀ i, Fintype (O i)]
   · obtain ⟨i, hi⟩ := not_forall.mp all
     have zero : (∏ j, if allowed j (ω j) then (localLaw j).weight (ω j) else 0) = 0 :=
       Finset.prod_eq_zero (Finset.mem_univ i) (by simp [hi])
-    rw [if_neg all, zero]
+    rw [ite_eq_right all, zero]
 
 theorem pushforward_normalized [DecidableEq X] (realize : Ω → X) (law : FiniteLaw Ω) :
     ∑ x, pushWeight realize law.weight x = 1 := by
@@ -5217,11 +5345,11 @@ Section 4.6.4.1 formalizes the properties of the QBD proof regarding thermodynam
 :::note[**Computational Verification of Shannon Entropy Loss via Stochastic Selection**]
 :::
 
-Computational verification of the trajectory and common-kernel information inequalities established in (**Thermodynamic Arrow** <Ref id="4.6.4.1" label="§4.6.4.1" />) uses the normalized Markov law (**Euclidean Transition Measure** <Ref id="4.6.3" label="§4.6.3" />) through the following protocols:
+Computational verification of the trajectory and common-kernel information inequalities established in (**Thermodynamic Arrow** <Ref id="4.6.4.1" label="§4.6.4.1" />) uses the normalized Markov law (**Euclidean Transition Measure** <Ref id="4.6.3" label="§4.6.3" />) is based on the following protocols:
 
-1. **Distribution Construction:** A binary stochastic kernel propagates two strictly positive input distributions.
-2. **Entropy Accounting:** The audit evaluates initial entropy, final entropy and the conditional contribution to joint trajectory entropy separately.
-3. **Relative Entropy Comparison:** The propagated divergence is compared with the input divergence, while an explicit concentration example tests decreasing snapshot entropy.
+1.  **Distribution Construction:** A binary stochastic kernel propagates two strictly positive input distributions.
+2.  **Entropy Accounting:** The audit evaluates initial entropy, final entropy and the conditional contribution to joint trajectory entropy separately.
+3.  **Relative Entropy Comparison:** The propagated divergence is compared with the input divergence, while an explicit concentration example tests decreasing snapshot entropy.
 
 ```python
 import math
@@ -5280,7 +5408,11 @@ Type-theoretic certification of the trajectory entropy monotonicity and KL data 
 3.  **Scope Boundary:** The inequalities hold for arbitrary finite-state Markov kernels with strictly positive reference support where required by the divergence formula. Infinite-state continuous entropy production lies outside this finite-kernel check.
 
 ```lean
-import QBDMathlib.Ch04.Defs
+module
+
+public import QBDMathlib.Ch04.Defs
+
+@[expose] public section
 
 open QBD QBD.Ch01 QBD.Ch02 QBD.Ch03 QBD.Ch04
 
@@ -5660,9 +5792,13 @@ Type-theoretic certification of the conditional triangle drift decomposition and
 3.  **Scope Boundary:** Uniform bounded-degree graph snapshots and normalized independent-trial pushforward kernels are supplied as finite-tick hypotheses. Continuum partial-differential-equation limits remain outside this discrete-tick drift certificate.
 
 ```lean
-import QBDMathlib.Ch04.L4_6_3_EuclideanTransitionMeasure
-import QBDMathlib.Ch04.FrozenTickKernel
-import QBDMathlib.Ch04.FrozenTriangleMarginals
+module
+
+public import QBDMathlib.Ch04.L4_6_3_EuclideanTransitionMeasure
+public import QBDMathlib.Ch04.FrozenTickKernel
+public import QBDMathlib.Ch04.FrozenTriangleMarginals
+
+@[expose] public section
 
 open QBD QBD.Ch01 QBD.Ch02 QBD.Ch03 QBD.Ch04
 
@@ -5686,6 +5822,7 @@ theorem triangle_local_avoidance (q : ℝ) (overlap : ℕ) (h : overlap ≤ 3) :
   rw [Nat.cast_sub h]
   ring
 
+omit [Fintype C] in
 theorem independent_triangle_marginal {I : Type*} [Fintype I] [DecidableEq I]
     {O : I → Type*} [∀ i, Fintype (O i)] [DecidableEq C]
     (localLaw : ∀ i, FiniteLaw (O i)) (after : (∀ i, O i) → Finset C) (t : C)
@@ -5892,11 +6029,8 @@ private theorem triad_edges_no_reverse {N : ℕ} (t : CanonicalTriad N)
     | exact bc first
     | exact bc first.symm
     | exact ab second
-    | exact ab second.symm
-    | exact ac second
     | exact ac second.symm
-    | exact bc second
-    | exact bc second.symm)
+    | exact bc second)
 
 def canonicalActiveTriads {N : ℕ} (G : QBD.TimestampedGraph (Fin N)) :
     Finset (CanonicalTriad N) :=
@@ -6238,7 +6372,11 @@ Type-theoretic certification of the exact fixed-point quiescence criterion estab
 3.  **Scope Boundary:** Quiescence consumes explicit support conditions for deletion triggers and triangle-free addition outcomes. Externally pumped boundary driving remains outside this unpumped fixed-point check.
 
 ```lean
-import QBD.Ch04.Defs
+module
+
+public import QBD.Ch04.Defs
+
+@[expose] public section
 
 open QBD QBD.Ch01 QBD.Ch02 QBD.Ch03
 
@@ -6265,11 +6403,11 @@ theorem exact_unpumped_quiescence {V Ω C : Type} {E eligible : Edge V → Prop}
     (addLegal : ∀ ω, IsLegalAdditionSet E (selected ω))
     (delLegal : ∀ ω, IsLegalDeletionSet E (deleted ω))
     (supportNonempty : ∃ ω, supported ω)
-    (trigger : ∀ c : C, ∃ ω e, supported ω ∧ deleted ω e)
-    (triangleFree : (∀ c : C, False) → ∀ ω, supported ω →
+    (trigger : ∀ _c : C, ∃ ω e, supported ω ∧ deleted ω e)
+    (triangleFree : (∀ _c : C, False) → ∀ ω, supported ω →
       (∀ e, selected ω e ↔ retainedAdditions eligible e) ∧ (∀ e, ¬ deleted ω e)) :
     (∀ ω, supported ω → ∀ e, evolutionEdges E (selected ω) (deleted ω) e ↔ E e) ↔
-      ((∀ c : C, False) ∧ ∀ e, eligible e → eligible (e.2, e.1)) := by
+      ((∀ _c : C, False) ∧ ∀ e, eligible e → eligible (e.2, e.1)) := by
   classical
   constructor
   · intro fixed
@@ -6364,7 +6502,11 @@ Type-theoretic certification of the linear height ceiling and finite snapshot en
 3.  **Scope Boundary:** The bound applies over any finite logical horizon starting from bounded initial heights on a fixed vertex set. Infinite-horizon unbounded height growth is reduced separately by shift equivariance.
 
 ```lean
-import QBD.Ch04.Defs
+module
+
+public import QBD.Ch04.Defs
+
+@[expose] public section
 
 open QBD QBD.Ch01 QBD.Ch02 QBD.Ch03
 
@@ -6531,7 +6673,11 @@ Type-theoretic certification of the uniform height-shift equivariance establishe
 3.  **Scope Boundary:** Shift equivariance applies to active snapshot dynamics depending only on relative edge heights. Absolute birth-tick coordinates in the historical ledger are not shifted.
 
 ```lean
-import QBD.Ch04.Defs
+module
+
+public import QBD.Ch04.Defs
+
+@[expose] public section
 
 open QBD QBD.Ch01 QBD.Ch02 QBD.Ch03
 
@@ -6592,7 +6738,8 @@ theorem evolution_height_shift {N : Nat} {G G' : TimestampedGraph (Fin N)} {c : 
     · have old : G.edges e ∧ ¬ D e := ⟨present.1.resolve_right added, present.2⟩
       have old' : G'.edges e ∧ ¬ D e :=
         ⟨(congrFun same e).mp old.1, old.2⟩
-      simpa only [evolutionOperator, if_neg added, if_pos old, if_pos old'] using shift.2 e old.1
+      simpa only [evolutionOperator, ite_eq_right added, ite_eq_left old,
+        ite_eq_left old'] using shift.2 e old.1
 
 def normalizeActiveHeights {N : Nat} (G : TimestampedGraph (Fin N)) (minHeight : Nat) :
     TimestampedGraph (Fin N) :=
@@ -6606,7 +6753,7 @@ theorem bounded_shift_representative {N : Nat} (G : TimestampedGraph (Fin N)) (m
   have height (e : Edge (Fin N)) (active : G.edges e) :
       (normalizeActiveHeights G minHeight).H e = G.H e - minHeight := by
     unfold normalizeActiveHeights
-    exact if_pos active
+    exact ite_eq_left active
   refine ⟨⟨rfl, fun e active => ?_⟩, fun e active => ?_⟩
   · rw [height e active]
     have lower := (within e active).1
@@ -6670,13 +6817,17 @@ Type-theoretic certification of the emergent-dynamics synthesis wired directly t
 3.  **Scope Boundary:** The synthesis certifies discrete-tick transition dynamics on the normalized frozen-tick kernel; permutation invariance of the discrete evolution operator is certified in **Type-Theoretic Validation via Lean 4 Core** <Ref id="4.6.9.2" label="§4.6.9.2" />.
 
 ```lean
-import QBDMathlib.Ch04.L4_6_3_EuclideanTransitionMeasure
-import QBDMathlib.Ch04.L4_6_4_ThermodynamicArrow
-import QBDMathlib.Ch04.L4_6_5_ConditionalTriangleDrift
-import QBDMathlib.Ch04.FrozenTickKernel
-import QBD.Ch04.L4_6_6_ExactUnpumpedQuiescence
-import QBD.Ch04.L4_6_7_FiniteHorizonHeightBound
-import QBD.Ch04.L4_6_8_CommonHeightShiftEquivariance
+module
+
+public import QBDMathlib.Ch04.L4_6_3_EuclideanTransitionMeasure
+public import QBDMathlib.Ch04.L4_6_4_ThermodynamicArrow
+public import QBDMathlib.Ch04.L4_6_5_ConditionalTriangleDrift
+public import QBDMathlib.Ch04.FrozenTickKernel
+public import QBD.Ch04.L4_6_6_ExactUnpumpedQuiescence
+public import QBD.Ch04.L4_6_7_FiniteHorizonHeightBound
+public import QBD.Ch04.L4_6_8_CommonHeightShiftEquivariance
+
+@[expose] public section
 
 open QBD QBD.Ch01 QBD.Ch02 QBD.Ch03 QBD.Ch04
 
@@ -6745,7 +6896,11 @@ Type-theoretic certification of the scheduler confluence and permutation invaria
 3.  **Scope Boundary:** Permutation invariance holds for mutually disjoint local update sets. Conflicting overlapping updates are resolved prior to execution by covariant conflict resolution.
 
 ```lean
-import QBD.Ch04.Defs
+module
+
+public import QBD.Ch04.Defs
+
+@[expose] public section
 
 open QBD QBD.Ch01 QBD.Ch02 QBD.Ch03
 
@@ -6903,7 +7058,11 @@ Type-theoretic certification of the Perron-Frobenius quasi-stationary characteri
 3.  **Scope Boundary:** The characterization assumes a finite active state space and irreducibility of the killed substochastic matrix. Infinite-state killed chains remain outside this finite-matrix certificate.
 
 ```lean
-import QBDMathlib.Ch04.PerronExistence
+module
+
+public import QBDMathlib.Ch04.PerronExistence
+
+@[expose] public section
 
 open QBD QBD.Ch01 QBD.Ch02 QBD.Ch03 QBD.Ch04
 
@@ -7070,8 +7229,12 @@ Type-theoretic certification of the exact geometric survival law established in 
 3.  **Scope Boundary:** Exact geometric survival holds when initialized at a quasi-stationary distribution. Convergence from arbitrary initial distributions is certified in the next spectral module.
 
 ```lean
-import QBDMathlib.Ch04.L4_7_2_PerronCharacterizationQSD
-import Mathlib.Analysis.SpecificLimits.Basic
+module
+
+public import QBDMathlib.Ch04.L4_7_2_PerronCharacterizationQSD
+public import Mathlib.Analysis.SpecificLimits.Basic
+
+@[expose] public section
 
 open QBD QBD.Ch01 QBD.Ch02 QBD.Ch03 QBD.Ch04
 
@@ -7173,9 +7336,13 @@ Type-theoretic certification of the exponential conditioned convergence bounds e
 3.  **Scope Boundary:** Exponential convergence requires primitivity of the finite killed kernel so that the spectral remainder radius lies strictly below one. Periodic irreducible chains converge only in Cesàro mean.
 
 ```lean
-import QBDMathlib.Ch04.L4_7_2_PerronCharacterizationQSD
-import Mathlib.Analysis.Matrix.GelfandRadius
-import Mathlib.Analysis.SpecificLimits.Basic
+module
+
+public import QBDMathlib.Ch04.L4_7_2_PerronCharacterizationQSD
+public import Mathlib.Analysis.Matrix.GelfandRadius
+public import Mathlib.Analysis.SpecificLimits.Basic
+
+@[expose] public section
 
 open QBD QBD.Ch01 QBD.Ch02 QBD.Ch03 QBD.Ch04
 
@@ -7202,6 +7369,7 @@ theorem perron_projection_power (P R : Matrix X X ℝ) (proj : P * P = P)
       rw [pow_succ, Matrix.mul_assoc, right, mul_zero]
     rw [pow_succ, ih, add_mul, mul_add, mul_add, proj, left, vanish, zero_add, add_zero, ← pow_succ]
 
+omit [DecidableEq X] in
 /-- Conditioning divides out the leading mass; the TV error is controlled by the remainder. -/
 theorem conditioned_remainder_bound (ν : FiniteLaw X) {b : ℝ} (b₀ : 0 < b)
     (e : X → ℝ) (small : (∑ x, |e x|) ≤ b / 2) :
@@ -7218,8 +7386,7 @@ theorem conditioned_remainder_bound (ν : FiniteLaw X) {b : ℝ} (b₀ : 0 < b)
         (e x - ν.weight x * d) / (b + d) := by
     unfold conditioned
     rw [normal]
-    field_simp
-    <;> ring
+    field_simp; ring
   have triangle : (∑ x, |e x - ν.weight x * d|) ≤ 2 * (∑ x, |e x|) := by
     calc
       _ ≤ ∑ x, (|e x| + ν.weight x * |d|) := by
@@ -7242,6 +7409,7 @@ theorem conditioned_remainder_bound (ν : FiniteLaw X) {b : ℝ} (b₀ : 0 < b)
     _ ≤ E / (b / 2) := div_le_div_of_nonneg_left E₀ (by positivity) dlow
     _ = _ := by ring
 
+omit [DecidableEq X] in
 theorem conditional_spectral_convergence (ν : FiniteLaw X) {b η : ℝ}
     (b₀ : 0 < b) (η₀ : 0 < η) (η₁ : η < 1) (e : ℕ → X → ℝ)
     (rate : ∃ A : ℝ, 0 ≤ A ∧ ∀ t, (∑ x, |e t x|) ≤ A * η ^ t) :
@@ -7259,6 +7427,7 @@ theorem conditional_spectral_convergence (ν : FiniteLaw X) {b η : ℝ}
       div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_left (bound t) (by norm_num)) b₀.le
     _ = _ := by ring
 
+omit [DecidableEq X] in
 theorem conditional_spectral_convergence_all_times (ν : FiniteLaw X) {b η : ℝ}
     (b₀ : 0 < b) (η₀ : 0 < η) (η₁ : η < 1) (e : ℕ → X → ℝ)
     (rate : ∃ A : ℝ, 0 ≤ A ∧ ∀ t, (∑ x, |e t x|) ≤ A * η ^ t) :
@@ -7368,10 +7537,14 @@ Type-theoretic certification of the complete quasi-stationarity and conditioned 
 3.  **Scope Boundary:** The certificate assumes a finite active state space with irreducible or primitive killed transition matrix. Infinite-state or non-autonomous time-varying kernels remain outside this finite-matrix assembly.
 
 ```lean
-import QBDMathlib.Ch04.L4_7_2_PerronCharacterizationQSD
-import QBDMathlib.Ch04.L4_7_3_GeometricLifetimeQSD
-import QBDMathlib.Ch04.L4_7_4_ConditionalSpectralConvergence
-import QBDMathlib.Ch04.PrimitiveSpectralGap
+module
+
+public import QBDMathlib.Ch04.L4_7_2_PerronCharacterizationQSD
+public import QBDMathlib.Ch04.L4_7_3_GeometricLifetimeQSD
+public import QBDMathlib.Ch04.L4_7_4_ConditionalSpectralConvergence
+public import QBDMathlib.Ch04.PrimitiveSpectralGap
+
+@[expose] public section
 
 open QBD QBD.Ch01 QBD.Ch02 QBD.Ch03 QBD.Ch04
 

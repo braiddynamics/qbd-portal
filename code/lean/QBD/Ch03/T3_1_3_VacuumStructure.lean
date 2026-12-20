@@ -1,12 +1,16 @@
-import QBD.Ch03.L3_1_4_ExistenceAndFiniteness
-import QBD.Ch03.L3_1_5_ExclusionOfReflexivityAndReciprocity
-import QBD.Ch03.L3_1_6_ExclusionOfCyclicPaths
-import QBD.Ch03.L3_1_7_GlobalAcyclicity
-import QBD.Ch03.L3_1_8_GlobalConnectivity
-import QBD.Ch03.L3_1_9_PathUniquenessAndSparsity
-import QBD.Ch03.L3_1_10_DepthParityBipartition
-import QBD.Ch03.L3_1_11_ExclusionOfOddCycles
-import QBD.Ch03.L3_2_3_ExclusionOfCyclicTopologies
+module
+
+public import QBD.Ch03.L3_1_4_ExistenceAndFiniteness
+public import QBD.Ch03.L3_1_5_ExclusionOfReflexivityAndReciprocity
+public import QBD.Ch03.L3_1_6_ExclusionOfCyclicPaths
+public import QBD.Ch03.L3_1_7_GlobalAcyclicity
+public import QBD.Ch03.L3_1_8_GlobalConnectivity
+public import QBD.Ch03.L3_1_9_PathUniquenessAndSparsity
+public import QBD.Ch03.L3_1_10_DepthParityBipartition
+public import QBD.Ch03.L3_1_11_ExclusionOfOddCycles
+public import QBD.Ch03.L3_2_3_ExclusionOfCyclicTopologies
+
+@[expose] public section
 
 namespace QBD.Ch03.VacuumTopology
 

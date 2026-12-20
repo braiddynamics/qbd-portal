@@ -1,10 +1,14 @@
-import QBDMathlib.Ch07.L7_3_4_GaugeSymmetry
-import QBDMathlib.Ch07.L7_3_5_ConservationOfTotalWrithe
-import QBDMathlib.Ch07.L7_3_6_PermutationFixedWrithe
-import QBDMathlib.Ch07.L7_3_7_FixedChargeUniqueness
-import QBDMathlib.Ch07.L7_3_8_LowComplexityLeptonSpectrum
-import QBDMathlib.Ch07.L7_3_9_QuarkChargeSolutions
-import QBDMathlib.Ch07.L7_3_10_ChargeNormalization
+module
+
+public import QBDMathlib.Ch07.L7_3_4_GaugeSymmetry
+public import QBDMathlib.Ch07.L7_3_5_ConservationOfTotalWrithe
+public import QBDMathlib.Ch07.L7_3_6_PermutationFixedWrithe
+public import QBDMathlib.Ch07.L7_3_7_FixedChargeUniqueness
+public import QBDMathlib.Ch07.L7_3_8_LowComplexityLeptonSpectrum
+public import QBDMathlib.Ch07.L7_3_9_QuarkChargeSolutions
+public import QBDMathlib.Ch07.L7_3_10_ChargeNormalization
+
+@[expose] public section
 
 open QBD.Ch07
 

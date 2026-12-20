@@ -1,9 +1,13 @@
-import QBDMathlib.Ch08.Defs
-import QBDMathlib.Ch07.Defs
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
-import Mathlib.Analysis.Normed.Algebra.MatrixExponential
-import Mathlib.Analysis.SpecialFunctions.Exponential
-import Mathlib.Tactic.FinCases
+module
+
+public import QBDMathlib.Ch08.Defs
+public import QBDMathlib.Ch07.Defs
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
+public import Mathlib.Analysis.Normed.Algebra.MatrixExponential
+public import Mathlib.Analysis.SpecialFunctions.Exponential
+public import Mathlib.Tactic.FinCases
+
+@[expose] public section
 
 namespace QBDMathlib.Ch08
 

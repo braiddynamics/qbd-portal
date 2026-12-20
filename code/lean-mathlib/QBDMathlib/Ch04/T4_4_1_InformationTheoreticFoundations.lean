@@ -1,9 +1,13 @@
-import QBDMathlib.Ch04.L4_4_2_InformationModulus
-import QBDMathlib.Ch04.L4_4_3_EntropyOfClosure
-import QBDMathlib.Ch04.L4_4_4_DimensionalEquipartition
-import QBDMathlib.Ch04.L4_4_5_GeometricSelfEnergy
-import QBDMathlib.Ch04.L4_4_6_CatalysisCoefficient
-import QBDMathlib.Ch04.L4_4_7_FrictionCoefficient
+module
+
+public import QBDMathlib.Ch04.L4_4_2_InformationModulus
+public import QBDMathlib.Ch04.L4_4_3_EntropyOfClosure
+public import QBDMathlib.Ch04.L4_4_4_DimensionalEquipartition
+public import QBDMathlib.Ch04.L4_4_5_GeometricSelfEnergy
+public import QBDMathlib.Ch04.L4_4_6_CatalysisCoefficient
+public import QBDMathlib.Ch04.L4_4_7_FrictionCoefficient
+
+@[expose] public section
 
 open QBD QBD.Ch01 QBD.Ch02 QBD.Ch03 QBD.Ch04
 

@@ -1,7 +1,11 @@
-import QBDMathlib.Ch05.L5_5_10_IidDiamondCountConcentration
-import Mathlib.Algebra.Order.Floor.Semiring
-import QBD.Ch05.L5_5_3_BoundedDegree
-import QBDMathlib.Ch05.Defs
+module
+
+public import QBDMathlib.Ch05.L5_5_10_IidDiamondCountConcentration
+public import Mathlib.Algebra.Order.Floor.Semiring
+public import QBD.Ch05.L5_5_3_BoundedDegree
+public import QBDMathlib.Ch05.Defs
+
+@[expose] public section
 
 open QBDMathlib.Ch04
 open scoped BigOperators

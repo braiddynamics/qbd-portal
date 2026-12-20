@@ -1,4 +1,8 @@
-import QBD.Ch02.L2_6_5_FailureOfAsymmetry
+module
+
+public import QBD.Ch02.L2_6_5_FailureOfAsymmetry
+
+@[expose] public section
 
 namespace QBD.Ch02
 

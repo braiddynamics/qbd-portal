@@ -1,6 +1,10 @@
-import QBDMathlib.Ch08.Defs
-import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
-import Mathlib.MeasureTheory.Group.Integral
+module
+
+public import QBDMathlib.Ch08.Defs
+public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+public import Mathlib.MeasureTheory.Group.Integral
+
+@[expose] public section
 
 open scoped Interval
 

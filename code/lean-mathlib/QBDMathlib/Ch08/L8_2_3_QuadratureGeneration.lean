@@ -1,4 +1,8 @@
-import QBDMathlib.Ch08.MatrixUnits
+module
+
+public import QBDMathlib.Ch08.MatrixUnits
+
+@[expose] public section
 
 namespace QBDMathlib.Ch08
 

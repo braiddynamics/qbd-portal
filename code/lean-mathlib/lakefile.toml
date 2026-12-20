@@ -2,6 +2,14 @@ name = "QBDMathlib"
 version = "0.1.0"
 defaultTargets = ["QBDMathlib"]
 
+[leanOptions]
+warningAsError = true
+linter.unusedVariables = true
+linter.unusedSectionVars = true
+weak.linter.unusedTactic = true
+weak.linter.unreachableTactic = true
+weak.linter.unnecessarySeqFocus = true
+
 [[require]]
 name = "mathlib"
 git = "https://github.com/leanprover-community/mathlib4.git"

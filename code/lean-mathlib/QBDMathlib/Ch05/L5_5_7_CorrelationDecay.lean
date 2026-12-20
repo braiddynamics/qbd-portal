@@ -1,4 +1,9 @@
-import QBDMathlib.Ch05.L5_1_3_CorrelationDecay
+module
+
+public import QBDMathlib.Ch05.L5_1_3_CorrelationDecay
+public import Mathlib.Algebra.BigOperators.Field
+
+@[expose] public section
 
 open QBDMathlib.Ch04 Filter
 open scoped BigOperators Topology
@@ -41,7 +46,7 @@ theorem controlled_fluctuations_tail {Ω : Type*} [Fintype Ω] {N : ℕ} (nonemp
       apply Finset.sum_le_sum
       intro ω _
       by_cases hit : threshold ≤ |centeredAverage ω|
-      · rw [if_pos hit, ← sq_abs (centeredAverage ω)]
+      · rw [ite_eq_left hit, ← sq_abs (centeredAverage ω)]
         exact mul_le_mul_of_nonneg_left (pow_le_pow_left₀ positive.le hit 2) (law.nonneg ω)
       · simp [hit, mul_nonneg (law.nonneg ω) (sq_nonneg (centeredAverage ω))]
     _ ≤ _ := by rw [variance]; exact controlled_fluctuations nonempty covariance C rowBound

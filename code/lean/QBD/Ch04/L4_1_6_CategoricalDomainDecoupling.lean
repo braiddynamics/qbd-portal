@@ -1,6 +1,10 @@
-import QBD.Ch04.L4_1_4_TrajectoryMonotonicity
-import QBD.Ch03.L3_2_14_ExtensiveLeafBoundary
-import QBD.Ch04.Defs
+module
+
+public import QBD.Ch04.L4_1_4_TrajectoryMonotonicity
+public import QBD.Ch03.L3_2_14_ExtensiveLeafBoundary
+public import QBD.Ch04.Defs
+
+@[expose] public section
 
 open QBD QBD.Ch01 QBD.Ch02 QBD.Ch03
 

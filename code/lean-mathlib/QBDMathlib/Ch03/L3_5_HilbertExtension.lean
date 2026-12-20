@@ -1,5 +1,9 @@
-import QBD.Ch03.L3_5_4_HardConstraintValidity
-import Mathlib.Analysis.InnerProductSpace.PiL2
+module
+
+public import QBD.Ch03.L3_5_4_HardConstraintValidity
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+
+@[expose] public section
 
 open QBD QBD.Ch03
 open scoped InnerProductSpace
@@ -29,7 +33,7 @@ theorem occupancy_inner_sum {ι : Type*} [Fintype ι] (ψ φ : EuclideanSpace �
   simp only [PiLp.inner_apply, RCLike.inner_apply]
   exact Finset.sum_congr rfl (fun _ _ => mul_comm _ _)
 
-private def extend (F : GeneralizedStabilizerFormulation N) (ψ : ConfigurationHilbert F)
+def extend (F : GeneralizedStabilizerFormulation N) (ψ : ConfigurationHilbert F)
     (x : LoopFreeAdjacency N) : ℂ := by
   classical
   exact if valid : F.Valid x then ψ ⟨x, valid⟩ else 0
@@ -46,7 +50,7 @@ def hilbertExtensionLinear (F : GeneralizedStabilizerFormulation N) :
     change extend F (a • ψ) x = a * extend F ψ x
     by_cases valid : F.Valid x <;> simp [extend, valid, smul_eq_mul]
 
-private theorem extensionLinear_inner (F : GeneralizedStabilizerFormulation N)
+theorem extensionLinear_inner (F : GeneralizedStabilizerFormulation N)
     (ψ φ : ConfigurationHilbert F) :
     ⟪hilbertExtensionLinear F ψ, hilbertExtensionLinear F φ⟫_ℂ = ⟪ψ, φ⟫_ℂ := by
   classical

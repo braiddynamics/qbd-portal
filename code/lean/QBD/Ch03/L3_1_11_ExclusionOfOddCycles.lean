@@ -1,4 +1,8 @@
-import QBD.Ch03.L3_1_10_DepthParityBipartition
+module
+
+public import QBD.Ch03.L3_1_10_DepthParityBipartition
+
+@[expose] public section
 
 namespace QBD.Ch03.VacuumTopology
 

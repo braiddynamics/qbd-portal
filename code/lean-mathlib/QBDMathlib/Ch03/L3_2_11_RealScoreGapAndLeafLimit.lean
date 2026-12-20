@@ -1,10 +1,14 @@
-import QBDMathlib.Ch03.L3_2_10_StructuralOptimalityMetric
-import QBD.Ch03.L3_1_7_GlobalAcyclicity
-import QBD.Ch03.L3_2_11_QuantitativeSupremacy
-import QBD.Ch03.L3_2_14_ExtensiveLeafBoundary
-import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Data.Fin.VecNotation
+module
+
+public import QBDMathlib.Ch03.L3_2_10_StructuralOptimalityMetric
+public import QBD.Ch03.L3_1_7_GlobalAcyclicity
+public import QBD.Ch03.L3_2_11_QuantitativeSupremacy
+public import QBD.Ch03.L3_2_14_ExtensiveLeafBoundary
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import Mathlib.Algebra.BigOperators.Fin
+public import Mathlib.Data.Fin.VecNotation
+
+@[expose] public section
 
 open Filter
 open scoped Topology

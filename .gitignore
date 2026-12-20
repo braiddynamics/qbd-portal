@@ -24,6 +24,7 @@ yarn-error.log*
 /scratch
 /scratch/chapters
 /agent-readme.md
+/AGENTS.md
 
 # Python temporary files and bytecodes
 __pycache__/

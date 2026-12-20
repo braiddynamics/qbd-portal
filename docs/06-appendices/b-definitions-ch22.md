@@ -54,7 +54,7 @@ The non-triviality of the fourth strand corresponds to the generator $\sigma_3 \
 
 **II. Compact Support and Strand Dissolution Obstruction**
 
-Let $\mathcal{R}$ be an edge-preserving local unitary rewrite operator acting on the causal graph $G = (V, E)$ as defined in **Local Invariance** <Ref id="3.1.2" label="§3.1.2" />. Every rewrite $\mathcal{R}$ has compact spatial support restricted to a localized ball of topological radius $r \le 2$:
+Let $\mathcal{R}$ be an edge-preserving local unitary rewrite operator acting on the causal graph $G = (V, E)$ with the local support restriction of the model. The graph update rule supplies the underlying rewrite sites (**Universal Constructor** <Ref id="4.5.1" label="§4.5.1" />). Every rewrite $\mathcal{R}$ has compact spatial support restricted to a localized ball of topological radius $r \le 2$:
 
 $$
 \text{supp}(\mathcal{R}) \subset B(v, 2\ell_0) \subset K
@@ -113,7 +113,7 @@ Section 22.1.3 formalizes the properties of the QBD lemma regarding gauge genera
 
 **I. Standard Model Representation on 3-Ribbon Spaces**
 
-From **Gauge Invariant Subspaces** <Ref id="9.2.1" label="§9.2.1" /> and **Color Permutation Representation** <Ref id="9.1.2" label="§9.1.2" />, the Standard Model gauge group $G_{SM} = SU(3)_C \times SU(2)_L \times U(1)_Y$ is represented as ribbon twist and permutation automorphisms acting on 3-strand ribbon boundaries $\mathcal{H}_3$. The Lie algebra generators $\hat{T}^a \in \mathfrak{g}_{SM}$ correspond to infinitesimal shift operators defined on the 3-element symmetric group algebra $\mathbb{C}[S_3]$.
+In the three-strand basis (**Tripartite Basis** <Ref id="8.3.1" label="§8.3.1" />), the Standard Model gauge group $G_{SM} = SU(3)_C \times SU(2)_L \times U(1)_Y$ is represented as ribbon twist and permutation automorphisms acting on three-strand ribbon boundaries (**Color Symmetry Emergence** <Ref id="8.3.2" label="§8.3.2" />) $\mathcal{H}_3$. The Lie algebra generators $\hat{T}^a \in \mathfrak{g}_{SM}$ correspond to infinitesimal shift operators defined on the 3-element symmetric group algebra $\mathbb{C}[S_3]$.
 
 **II. Orthogonal Complement of 4-Strand States**
 
@@ -137,7 +137,7 @@ $$
 \hat{T}^a |\psi_4\rangle = \hat{P}_3 \hat{T}^a \hat{P}_3 |\psi_4\rangle = \hat{P}_3 \hat{T}^a (0) = 0
 $$
 
-Under the **Gauge Invariance Criterion** <Ref id="9.2.4" label="§9.2.4" />, the expectation value is:
+For the constrained representation (**Constraint Compatibility** <Ref id="9.2.9" label="§9.2.9" />), the expectation value is:
 
 $$
 \langle \psi_4 | \hat{T}^a | \psi_4 \rangle = \langle \psi_4 | 0 \rangle = 0
@@ -247,7 +247,7 @@ Section 22.1.5 formalizes the properties of the QBD lemma regarding kibble-zurek
 
 **I. Critical Quench Dynamics**
 
-From **Dimensional Crystallization Phase Transition** <Ref id="19.3.1" label="§19.3.1" />, the graph substrate undergoes a second-order dimensional transition at critical temperature $T_{\text{cryst}}$. As the graph cools through the critical point at quench rate $\tau_Q = \left| \frac{\dot{T}}{T} \right|^{-1}$, the relaxation time of the causal network diverges as $\tau_{\text{rel}}(\epsilon) = \tau_0 |\epsilon|^{-\nu z}$, where $\epsilon = (T - T_{\text{cryst}})/T_{\text{cryst}}$ is the reduced temperature, $\nu = 1/2$ is the correlation length exponent, and $z = 2$ is the dynamic critical exponent.
+The dimensional emergence model (**Dimensional Emergence** <Ref id="19.3.7" label="§19.3.7" />) is taken here to have a second-order transition at critical temperature $T_{\text{cryst}}$. As the graph cools through the critical point at quench rate $\tau_Q = \left| \frac{\dot{T}}{T} \right|^{-1}$, the relaxation time of the causal network diverges as $\tau_{\text{rel}}(\epsilon) = \tau_0 |\epsilon|^{-\nu z}$, where $\epsilon = (T - T_{\text{cryst}})/T_{\text{cryst}}$ is the reduced temperature, $\nu = 1/2$ is the correlation length exponent, and $z = 2$ is the dynamic critical exponent.
 
 **II. Freeze-Out Correlation Length**
 
@@ -261,7 +261,7 @@ where $\ell_0$ is the Planck scale graph discretization length.
 
 **III. Defect Nucleation Density**
 
-At the freeze-out scale, the causal network breaks into independent phase domains of average volume $V_{\text{domain}} = \xi^3(t_{\text{cryst}})$. At domain junctions where four independently oriented causal paths meet, topological mismatch traps a 4-strand defect with geometric probability $\zeta \approx 1$. Under the **Steric Friction Limit** <Ref id="19.2.2" label="§19.2.2" /> and **Scale-Invariant Fluctuations** <Ref id="19.4.1" label="§19.4.1" /> measure, the volumetric number density is:
+At the freeze-out scale, the causal network breaks into independent phase domains of average volume $V_{\text{domain}} = \xi^3(t_{\text{cryst}})$. At domain junctions where four independently oriented causal paths meet, topological mismatch traps a 4-strand defect with geometric probability $\zeta \approx 1$. Steric damping enters the freeze-out model (**Steric Damping Slow-Roll Bounds** <Ref id="19.4.4" label="§19.4.4" />). With the primordial spectrum (**Spectral Index Red Tilt** <Ref id="19.4.1" label="§19.4.1" />), the volumetric number density is:
 
 $$
 n_{B_4}(t_{\text{cryst}}) = \frac{N_{\text{defects}}}{V} = \frac{\zeta (V / \xi^3)}{V} = \zeta \xi^{-3}(t_{\text{cryst}})
@@ -305,7 +305,7 @@ $$
 
 **II. Combinatorial Partitioning into Braids**
 
-At the dimensional crystallization critical point ($T = T_{\text{cryst}}$), rapid quench kinetics ($\tau_Q \ll \tau_{\text{rel}}$) outpace thermal equilibration, freezing defect densities into the topological domain structure. The 4 external strands of each 2-vertex cluster admit $2^4 = 16$ possible boundary routing configurations under the bipartite rewrite operator $\mathcal{U}$ derived in the **Bipartite Parity Duality** <Ref id="19.1.5" label="§19.1.5" /> framework.
+At the dimensional crystallization critical point ($T = T_{\text{cryst}}$), rapid quench kinetics ($\tau_Q \ll \tau_{\text{rel}}$) outpace thermal equilibration, freezing defect densities into the topological domain structure. The 4 external strands of each 2-vertex cluster admit $2^4 = 16$ possible boundary routing configurations under the bipartite rewrite operator $\mathcal{U}$ in the parity projection (**Topological Parity Projection** <Ref id="19.1.5" label="§19.1.5" />).
 
 First, for the 3-strand baryonic precursor ($B_3$), routing 3 active strands into a braided trivalent ribbon leaves 1 spectator link. The combinatorial multiplicity of choosing 3 strands from 4 is:
 
@@ -345,11 +345,11 @@ Section 22.1.6.1 formalizes the properties of the QBD proof regarding primordial
 :::note[**Numerical Integration of Relic Abundance Scaling via Monte Carlo Lattice Sweeps**]
 :::
 
-The numerical protocol executes Monte Carlo defect crystallization on directed 3-regular Bethe tree fragments to determine the freeze-out ratio $N_4/N_3$ and evaluate the cosmological mass density ratio.
+The numerical protocol executes Monte Carlo defect crystallization on directed 3-regular Bethe tree fragments to determine the freeze-out ratio $N_4/N_3$ and evaluate the cosmological mass density ratio for **Primordial Defect Equipartition Parity** <Ref id="22.1.6.1" label="§22.1.6.1" /> is based on the following protocols:
 
-1.  **Initialization**: The script constructs directed Bethe tree fragments of varying crystallization depths $d \in [3, 7]$ ($N = 22$ to $382$ vertices) and defines the topological mass parameters $m_p = 0.938272\text{ GeV}$ and $m_{B_4} = 5.0265\text{ GeV}$ anchored to **Topological Mass Functional** <Ref id="7.4.2" label="§7.4.2" />.
-2.  **Execution**: Monte Carlo stochastic rewrite sweeps identify independent 3-strand baryonic precursors and 4-strand defect clusters across 100 trials per depth, computing the mean count ratio $N_4/N_3$ based on the **Primordial Defect Equipartition Parity** <Ref id="22.1.6" label="§22.1.6" /> derivation.
-3.  **Verification**: The integrated mass ratio $\frac{\Omega_{DM}}{\Omega_B} = \frac{N_4 m_{B_4}}{N_3 m_p}$ is evaluated and compared against the Planck 2020 cosmological benchmark $\Omega_c h^2 / \Omega_b h^2 = 5.3571$.
+1.  **Initialization:** The script constructs directed Bethe tree fragments of varying crystallization depths $d \in [3, 7]$ ($N = 22$ to $382$ vertices) and defines the topological mass parameters $m_p = 0.938272\text{ GeV}$ and $m_{B_4} = 5.0265\text{ GeV}$ anchored to **Topological Mass Functional** <Ref id="7.4.2" label="§7.4.2" />.
+2.  **Execution:** Monte Carlo stochastic rewrite sweeps identify independent 3-strand baryonic precursors and 4-strand defect clusters across 100 trials per depth, computing the mean count ratio $N_4/N_3$ based on the **Primordial Defect Equipartition Parity** <Ref id="22.1.6" label="§22.1.6" /> derivation.
+3.  **Verification:** The integrated mass ratio $\frac{\Omega_{DM}}{\Omega_B} = \frac{N_4 m_{B_4}}{N_3 m_p}$ is evaluated and compared against the Planck 2020 cosmological benchmark $\Omega_c h^2 / \Omega_b h^2 = 5.3571$.
 
 ```python title="code/repo/python/21.1.6.2.py"
 # §22.1.6.2 — Relic Abundance Scaling
@@ -464,6 +464,8 @@ if __name__ == "__main__":
     run_relic_abundance_scaling()
 ```
 
+
+**Simulation Results:**
 ```text title="code/repo/python/outputs/21.1.6.2.txt"
 ------------------------------------------------------------------------------
 §22.1.6.2 Relic Abundance Scaling & Topological Defect Freeze-Out
@@ -484,6 +486,8 @@ Planck 2020 Benchmark Omega_c h^2 / Omega_b h^2: 5.3571
 status: pass
 ------------------------------------------------------------------------------
 ```
+
+**Conclusion:**
 
 The simulation verifies that on expanding trivalent graphs, the ratio of nucleated 4-strand defects to 3-strand baryons converges to unity ($N_4/N_3 \to 1.000$) as system size increases. Combining this equipartition with the topological mass functional yields $\Omega_{DM}/\Omega_B \approx 5.340$, in close agreement with the observed cosmological value $5.357$.
 
@@ -535,7 +539,7 @@ $$
 \rho_{vac} = \frac{3 M_{Pl}^2}{8\pi L_{IR}^2} \sim 10^{-122} \rho_{Pl}
 $$
 
-where $L_{IR} \sim H_0^{-1}$ is the cosmological horizon scale and $\rho_{Pl} = M_{Pl}^4$ is the Planck energy density (**Steric Friction Limit** <Ref id="19.2.2" label="§19.2.2" />).
+where $L_{IR} \sim H_0^{-1}$ is the cosmological horizon scale for the horizon bound (**Horizon Entropy Bound** <Ref id="16.2.2" label="§16.2.2" />) and $\rho_{Pl} = M_{Pl}^4$ is the Planck energy density.
 
 **In Plain English:**  
 Section 22.2.1 formalizes the properties of the QBD theorem regarding cosmological constant scale.
@@ -567,7 +571,7 @@ Section 22.2.2 formalizes the properties of the QBD lemma regarding equilibrium 
 
 **I. Master Equation Flux Decomposition**
 
-From **Steric Friction Limit** <Ref id="19.2.2" label="§19.2.2" />, the intensive time evolution of the 3-cycle density $\rho_3(t)$ is governed by the rate equation:
+Under the macroscopic evolution law (**Macroscopic Evolution** <Ref id="5.2.2" label="§5.2.2" />), the intensive time evolution of the 3-cycle density $\rho_3(t)$ is governed by the rate equation:
 
 $$
 \frac{\mathrm{d}\rho_3}{\mathrm{d}t} = J_+(\rho_3) - J_-(\rho_3)
@@ -665,7 +669,7 @@ $$
 
 **III. Mixed Tensor Components**
 
-Evaluating on the Robertson-Walker metric $g_{\mu\nu} = \text{diag}(-1, a(t)^2, a(t)^2, a(t)^2)$ under the **Discrete Field Equations** <Ref id="13.1.2" label="§13.1.2" /> framework, the mixed tensor evaluates to:
+Evaluating on the Robertson-Walker metric $g_{\mu\nu} = \text{diag}(-1, a(t)^2, a(t)^2, a(t)^2)$ in the field equations (**Emergent Field Equations** <Ref id="13.2.2" label="§13.2.2" />), the mixed tensor evaluates to:
 
 $$
 T^0_0 = g^{00} T_{00} = (-1)(-\rho_{vac} g_{00}) = (-1)(+\rho_{vac}) = -\rho_{vac}
@@ -743,7 +747,7 @@ $$
 
 **III. Macroscopic Density Constancy**
 
-Because $J < 0$ as established in **Flatness Attractor Stability** <Ref id="19.5.2" label="§19.5.2" />, all perturbations decay exponentially:
+Because $J < 0$ in the linearized flux analysis (**Net Flux Jacobian Linearization** <Ref id="19.5.2" label="§19.5.2" />), all perturbations decay exponentially:
 
 $$
 \delta\rho(t) = \delta\rho(0) e^{-0.33292 t} \xrightarrow{t \to \infty} 0
@@ -807,7 +811,7 @@ $$
 
 **III. Algebraic Solution for the Equation of State**
 
-During cosmological expansion, the Hubble parameter is strictly positive ($H(t) = \dot{a}/a > 0$) as established in the **Cosmological Metric Emergence** <Ref id="19.2.5" label="§19.2.5" /> framework. Dividing by $3H(t)$ yields:
+During cosmological expansion, the Hubble parameter is strictly positive ($H(t) = \dot{a}/a > 0$) on the expanding Friedmann branch (**Discrete Friedmann Scaling** <Ref id="19.2.5" label="§19.2.5" />). Dividing by $3H(t)$ yields:
 
 $$
 \rho_{vac} + \frac{P_{vac}}{c^2} = 0 \implies P_{vac} = -\rho_{vac} c^2 \implies w \equiv \frac{P_{vac}}{\rho_{vac} c^2} = -1.000
@@ -827,11 +831,11 @@ Section 22.2.5.1 formalizes the properties of the QBD proof regarding equation o
 :::note[**Numerical Integration of Vacuum Creation Pressure via Master Equation Homeostasis**]
 :::
 
-The numerical protocol integrates the Master Equation creation and deletion fluxes at fixed point $\rho^* = 0.037061$ and evaluates the equation of state parameter $w(a)$ across cosmological scale factors.
+The numerical protocol integrates the Master Equation creation and deletion fluxes at fixed point $\rho^* = 0.037061$ and evaluates the equation of state parameter $w(a)$ across cosmological scale factors for **Equation of State Parameter Invariance** <Ref id="22.2.5.1" label="§22.2.5.1" /> is based on the following protocols:
 
-1.  **Initialization**: The script defines Master Equation parameters $\Lambda = 0.015625$, $\mu = 1/\sqrt{2\pi} \approx 0.398942$, $\lambda_{\text{cat}} = e - 1 \approx 1.718282$, and attractor density $\rho^* = 0.037061$ anchored to **Steric Friction Limit** <Ref id="19.2.2" label="§19.2.2" />.
-2.  **Execution**: Equilibrium creation current $J_+$ and deletion current $J_-$ are computed, and the stress-energy tensor components $T^\mu_\nu$ are tracked across scale factors $a \in [0.1, 2.0]$ ($z \in [9, -0.5]$) following the **Equation of State Parameter Invariance** <Ref id="22.2.5" label="§22.2.5" /> derivation.
-3.  **Verification**: The equation of state parameter $w(a) = P_{vac}(a)/\rho_{vac}(a)$ is evaluated to verify exact invariance $w = -1.000000$ and zero cosmic dilution.
+1.  **Initialization:** The script defines Master Equation parameters $\Lambda = 0.015625$, $\mu = 1/\sqrt{2\pi} \approx 0.398942$, $\lambda_{\text{cat}} = e - 1 \approx 1.718282$, and attractor density $\rho^* = 0.037061$ at the flux balance point (**Transcendental Balance** <Ref id="5.4.1" label="§5.4.1" />).
+2.  **Execution:** Equilibrium creation current $J_+$ and deletion current $J_-$ are computed, and the stress-energy tensor components $T^\mu_\nu$ are tracked across scale factors $a \in [0.1, 2.0]$ ($z \in [9, -0.5]$) following the **Equation of State Parameter Invariance** <Ref id="22.2.5" label="§22.2.5" /> derivation.
+3.  **Verification:** The equation of state parameter $w(a) = P_{vac}(a)/\rho_{vac}(a)$ is evaluated to verify exact invariance $w = -1.000000$ and zero cosmic dilution.
 
 ```python title="code/repo/python/21.2.5.2.py"
 # §22.2.5.2 — Vacuum Creation Pressure & Equation of State Invariance
@@ -933,6 +937,8 @@ if __name__ == "__main__":
     run_vacuum_pressure_eos()
 ```
 
+
+**Simulation Results:**
 ```text title="code/repo/python/outputs/21.2.5.2.txt"
 ------------------------------------------------------------------------------
 Section 22.2.5.2 Vacuum Creation Pressure & Equation of State Invariance
@@ -957,6 +963,8 @@ Holographic Vacuum Density rho_vac: 3.67e-47 GeV^4 (Ratio to Planck: 1.65e-123)
 status: pass
 ------------------------------------------------------------------------------
 ```
+
+**Conclusion:**
 
 The calculation demonstrates that the equation of state parameter remains fixed at $w = -1.000000$ across all cosmological redshifts. While matter dilutes as $(1+z)^3$, the homeostatic creation current replenishes vacuum cycles at a constant rate, preserving constant vacuum density.
 
@@ -1008,7 +1016,7 @@ $$
 \rho_{\text{crit}} = \frac{3 H_0^2}{8\pi G} = \frac{3 M_{Pl}^2}{8\pi L_{IR}^2}
 $$
 
-Because the Master Equation homeostatic loop saturates the causal boundary capacity without exceeding gravitational collapse limits as formalized in the **Scale-Invariant Fluctuations** <Ref id="19.4.1" label="§19.4.1" /> derivation, the vacuum energy density equates to:
+The estimate assumes that the master equation dynamics (**Macroscopic Evolution** <Ref id="5.2.2" label="§5.2.2" />) saturate the causal boundary capacity without exceeding the collapse limit. Under this assumption the vacuum energy density is:
 
 $$
 \rho_{vac} = \frac{3 M_{Pl}^2}{8\pi L_{IR}^2}
@@ -1070,7 +1078,7 @@ $$
 \sigma_{\text{geom}} \approx \pi r_0^2 \approx 30\text{ mb}
 $$
 
-where $r_0 \approx 1\text{ fm}$ is the characteristic topological defect radius (**Gauge Invariant Subspaces** <Ref id="9.2.1" label="§9.2.1" />).
+where $r_0 \approx 1\text{ fm}$ is the assumed defect radius for the atmospheric contact estimate (**Atmospheric Hadronic-Scale Contact Cross-Section** <Ref id="22.3.6" label="§22.3.6" />).
 
 **In Plain English:**  
 Section 22.3.1 formalizes the properties of the QBD theorem regarding super-gzk relic propagation.
@@ -1100,7 +1108,7 @@ Section 22.3.2 formalizes the properties of the QBD lemma regarding topological 
 
 **I. Microscopic String Tension of Grand Unified Defects**
 
-From the **Topological Mass Functional** <Ref id="7.4.2" label="§7.4.2" /> and **Grand Unification Generation** <Ref id="9.3.1" label="§9.3.1" />, the 5-strand braid defect sector ($B_5$) carries a fundamental Grand Unified mass scale $M_{\text{GUT}} \sim 2 \times 10^{16}\text{ GeV}$. The microscopic topological line tension of the embedded graph defect network is:
+Applying the mass functional (**Topological Mass Functional** <Ref id="7.4.2" label="§7.4.2" />) to the unified ribbon model (**Topological Unification** <Ref id="9.2.4" label="§9.2.4" />), the calculation assumes that the 5-strand braid defect sector ($B_5$) carries a fundamental Grand Unified mass scale $M_{\text{GUT}} \sim 2 \times 10^{16}\text{ GeV}$. The microscopic topological line tension of the embedded graph defect network is:
 
 $$
 T_{\text{top}} = \frac{M_{\text{GUT}}^2 c^2}{\hbar} \approx \frac{(2 \times 10^{16}\text{ GeV})^2}{\hbar c} \approx 6.1 \times 10^{27}\text{ GeV/m}
@@ -1108,7 +1116,7 @@ $$
 
 **II. Topological Reconnection at Caustic Nodes**
 
-During large-scale structure formation as formalized in **Zeldovich Caustic Formalism** <Ref id="21.3.1" label="§21.3.1" />, cosmic web matter trajectories converge at caustic sheets where local defect network density peaks. When topological braid strands intersect at caustic nodes, reconnection and unknotting transitions of metastable 5-strand loops release stored microscopic edge tension over correlation length $\Delta \ell \approx 1.0 \times 10^{-16}\text{ m}$. The total released topological energy is:
+During large-scale structure formation (**Anisotropic Caustic Collapse Hierarchy** <Ref id="21.4.1" label="§21.4.1" />), cosmic web matter trajectories converge at caustic sheets where local defect network density peaks. When topological braid strands intersect at caustic nodes, reconnection and unknotting transitions of metastable 5-strand loops release stored microscopic edge tension over correlation length $\Delta \ell \approx 1.0 \times 10^{-16}\text{ m}$. The total released topological energy is:
 
 $$
 U_{\text{tension}} = T_{\text{top}} \cdot \Delta \ell \approx (6.1 \times 10^{27}\text{ GeV/m}) \times (1.0 \times 10^{-16}\text{ m}) \approx 6.1 \times 10^{11}\text{ GeV} \approx 6.1 \times 10^{20}\text{ eV}
@@ -1172,7 +1180,7 @@ where $J_\mu^{\text{EM}}$ is the electromagnetic vector current and $A_\nu^3$ is
 
 **II. Action of Currents on 4-Strand Defect States**
 
-From **Gauge Invariant Subspaces** <Ref id="9.2.1" label="§9.2.1" /> and **Gauge Generator Trace Vanishing** <Ref id="22.1.3" label="§22.1.3" />, the gauge generators $\hat{T}^a \in \mathfrak{su}(2)_L \oplus \mathfrak{u}(1)_Y$ act exclusively on 3-ribbon braid configurations $\mathcal{H}_3$. The gauge projection operator $\hat{P}_3$ satisfies $\hat{P}_3 |B_4\rangle = 0$. Because both currents $J_\mu^{\text{EM}}$ and $A_\nu^3$ are constructed bilinearly from 3-strand fermion operators, their action on $|B_4\rangle$ is identically zero:
+From the strand obstruction (**Braid Strand Non-Reduction Obstruction** <Ref id="22.1.2" label="§22.1.2" />) and the generator trace condition (**Gauge Generator Trace Vanishing** <Ref id="22.1.3" label="§22.1.3" />), the gauge generators $\hat{T}^a \in \mathfrak{su}(2)_L \oplus \mathfrak{u}(1)_Y$ act exclusively on 3-ribbon braid configurations $\mathcal{H}_3$. The gauge projection operator $\hat{P}_3$ satisfies $\hat{P}_3 |B_4\rangle = 0$. Because both currents $J_\mu^{\text{EM}}$ and $A_\nu^3$ are constructed bilinearly from 3-strand fermion operators, their action on $|B_4\rangle$ is identically zero:
 
 $$
 J_\mu^{\text{EM}}(x) |B_4(p)\rangle = 0, \quad A_\nu^3(y) |B_4(p)\rangle = 0
@@ -1291,7 +1299,7 @@ where the collision integral is $\left( \frac{\partial f}{\partial x} \right)_{\
 
 **II. Vanishing Collision Integral**
 
-In the **Photopion Resonance Transition Suppression** <Ref id="22.3.3" label="§22.3.3" /> derivation, $\sigma_{\text{gauge}} \equiv 0$. The gravitational interaction rate evaluated under the **Discrete Field Equations** <Ref id="13.1.2" label="§13.1.2" /> framework gives $\sigma_{\text{grav}} \sim G^2 s \sim 10^{-70}\text{ cm}^2$. With CMB photon density $n_\gamma(z) = 411 (1+z)^3\text{ cm}^{-3}$:
+In the **Photopion Resonance Transition Suppression** <Ref id="22.3.3" label="§22.3.3" /> derivation, $\sigma_{\text{gauge}} \equiv 0$. The gravitational interaction rate evaluated in the field equation model (**Emergent Field Equations** <Ref id="13.2.2" label="§13.2.2" />) gives $\sigma_{\text{grav}} \sim G^2 s \sim 10^{-70}\text{ cm}^2$. With CMB photon density $n_\gamma(z) = 411 (1+z)^3\text{ cm}^{-3}$:
 
 $$
 n_\gamma \sigma_{\text{tot}} \le (411\text{ cm}^{-3}) \times (10^{-70}\text{ cm}^2) = 4.11 \times 10^{-68}\text{ cm}^{-1} \approx 0
@@ -1327,11 +1335,11 @@ Section 22.3.5.1 formalizes the properties of the QBD proof regarding cosmic pho
 :::note[**Numerical Integration of Super-GZK Relic Propagation Profile via Relativistic Transport**]
 :::
 
-The numerical protocol integrates relativistic transport equations for high-energy protons versus $B_4$ relics through the thermal CMB photon bath ($T_{\text{CMB}} = 2.7255\text{ K}$) from source to Earth.
+The numerical protocol integrates relativistic transport equations for high-energy protons versus $B_4$ relics through the thermal CMB photon bath ($T_{\text{CMB}} = 2.7255\text{ K}$) from source to Earth for **Cosmic Photon Bath Comoving Transparency** <Ref id="22.3.5.1" label="§22.3.5.1" /> is based on the following protocols:
 
-1.  **Initialization**: The script defines an injection energy $E_0 = 1.50 \times 10^{20}\text{ eV}$ (150 EeV) and establishes the $\Delta(1232)$ photopion loss length curve for protons alongside the sterile profile for $B_4$ relics anchored to **Photopion Resonance Transition Suppression** <Ref id="22.3.3" label="§22.3.3" />.
-2.  **Execution**: Differential equations $\frac{\mathrm{d}E}{\mathrm{d}x} = -E/L_{\text{loss}}(E)$ are integrated over cosmological distances $D \in [10, 1000]\text{ Mpc}$ with a spatial resolution of $0.5\text{ Mpc}$ following the **Cosmic Photon Bath Comoving Transparency** <Ref id="22.3.5" label="§22.3.5" /> derivation.
-3.  **Verification**: Surviving energy ratios $E(D)/E_0$ are evaluated to demonstrate the sharp GZK horizon cutoff for protons ($E/E_0 < 0.20$ at 100 Mpc) versus total transparency ($E/E_0 = 1.000000$) for $B_4$ relics.
+1.  **Initialization:** The script defines an injection energy $E_0 = 1.50 \times 10^{20}\text{ eV}$ (150 EeV) and establishes the $\Delta(1232)$ photopion loss length curve for protons alongside the sterile profile for $B_4$ relics anchored to **Photopion Resonance Transition Suppression** <Ref id="22.3.3" label="§22.3.3" />.
+2.  **Execution:** Differential equations $\frac{\mathrm{d}E}{\mathrm{d}x} = -E/L_{\text{loss}}(E)$ are integrated over cosmological distances $D \in [10, 1000]\text{ Mpc}$ with a spatial resolution of $0.5\text{ Mpc}$ following the **Cosmic Photon Bath Comoving Transparency** <Ref id="22.3.5" label="§22.3.5" /> derivation.
+3.  **Verification:** Surviving energy ratios $E(D)/E_0$ are evaluated to demonstrate the sharp GZK horizon cutoff for protons ($E/E_0 < 0.20$ at 100 Mpc) versus total transparency ($E/E_0 = 1.000000$) for $B_4$ relics.
 
 ```python title="code/repo/python/21.3.5.2.py"
 # §22.3.5.2 — Super-GZK Relic Propagation Profile
@@ -1440,6 +1448,8 @@ if __name__ == "__main__":
     run_gzk_propagation()
 ```
 
+
+**Simulation Results:**
 ```text title="code/repo/python/outputs/21.3.5.2.txt"
 ------------------------------------------------------------------------------
 §22.3.5.2 Super-GZK Relic Propagation Profile & Attenuation Spectrum
@@ -1463,6 +1473,8 @@ Atmospheric Interaction: sqrt(s) = 2049.4 TeV, sigma_geom = 34.6 mb, Multiplicit
 status: pass
 ------------------------------------------------------------------------------
 ```
+
+**Conclusion:**
 
 The numerical integration demonstrates that while a 150 EeV proton drops below the GZK threshold within 50 Mpc (retaining less than 27% of its initial energy), the $B_4$ relic retains 100% of its initial energy even across gigaparsec baselines.
 
@@ -1510,7 +1522,7 @@ $$
 
 **II. Geometric Hard-Sphere Graph Contact**
 
-At center-of-mass energy $\sqrt{s} \approx 2050\text{ TeV}$, the reduced de Broglie wavelength is $\lambda_C = \frac{\hbar c}{\sqrt{s}} = \frac{197.3\text{ MeV}\cdot\text{fm}}{2.05 \times 10^9\text{ MeV}} \approx 9.6 \times 10^{-8}\text{ fm} \ll r_N$. The collision is strictly in the geometric optics regime. From **Graph Contact Scattering** <Ref id="6.3.2" label="§6.3.2" />, interaction occurs whenever the spatial boundary of the primary hadron ($r_{\text{primary}} \approx 0.55\text{ fm}$) overlaps the target nucleon boundary ($r_N \approx 0.50\text{ fm}$):
+At center-of-mass energy $\sqrt{s} \approx 2050\text{ TeV}$, the reduced de Broglie wavelength is $\lambda_C = \frac{\hbar c}{\sqrt{s}} = \frac{197.3\text{ MeV}\cdot\text{fm}}{2.05 \times 10^9\text{ MeV}} \approx 9.6 \times 10^{-8}\text{ fm} \ll r_N$. The collision is strictly in the geometric optics regime. The contact model (**Super-GZK Relic Propagation** <Ref id="22.3.1" label="§22.3.1" />) assumes interaction occurs whenever the spatial boundary of the primary hadron ($r_{\text{primary}} \approx 0.55\text{ fm}$) overlaps the target nucleon boundary ($r_N \approx 0.50\text{ fm}$):
 
 $$
 \sigma_{\text{geom}} = \pi (r_{\text{primary}} + r_N)^2 = \pi (0.55\text{ fm} + 0.50\text{ fm})^2 = \pi (1.05\text{ fm})^2 = 3.46 \times 10^{-26}\text{ cm}^2 = 34.6\text{ mb} \approx 30\text{ mb}
@@ -1520,7 +1532,7 @@ By contrast, the unfragmented $B_4$ relic possesses zero projection onto the Sta
 
 **III. Secondary Multiplicity and Air Shower Cascade**
 
-During geometric overlap, forced graph rewrites sever the outer boundary cycles of both the primary hadron and the target nucleus. From the **Color Permutation Representation** <Ref id="9.1.2" label="§9.1.2" /> framework, the inelasticity $K \approx 0.5$ releases $\sim 1000\text{ TeV}$ into hadronization, generating an initial secondary hadron multiplicity:
+During geometric overlap, forced graph rewrites sever the outer boundary cycles of both the primary hadron and the target nucleus. For the subsequent hadronization (**Flux Tube Confinement** <Ref id="8.3.6" label="§8.3.6" />), the assumed inelasticity $K \approx 0.5$ releases $\sim 1000\text{ TeV}$ into hadronization, generating an initial secondary hadron multiplicity:
 
 $$
 N_{\text{sec}} \approx a \cdot s^{1/4} \approx 2.5 \times (4.20 \times 10^{30}\text{ eV}^2)^{1/8} \approx 2.5 \times 84.1 \approx 210 \text{ pions and nucleons}
@@ -1608,7 +1620,7 @@ Section 22.4.2 formalizes the properties of the QBD lemma regarding autonomous m
 
 **I. Critical Density and Dimensionless Density Parameters**
 
-In a spatially flat Robertson-Walker universe ($k=0$) with matter and vacuum creation pressure as formalized in **Discrete Field Equations** <Ref id="13.1.2" label="§13.1.2" />, the total energy density is $\rho_c(a) = \rho_m(a) + \rho_{vac}$. The dimensionless density parameters are defined by:
+In a spatially flat Robertson-Walker universe ($k=0$) with matter and vacuum creation pressure as formalized in **Conservation of Complexity Flux** <Ref id="13.1.2" label="§13.1.2" />, the total energy density is $\rho_c(a) = \rho_m(a) + \rho_{vac}$. The dimensionless density parameters are defined by:
 
 $$
 \Omega_m(a) = \frac{\rho_m(a)}{\rho_c(a)} = \frac{\rho_m(a)}{\rho_m(a) + \rho_{vac}}, \quad \Omega_\Lambda(a) = \frac{\rho_{vac}}{\rho_c(a)} = \frac{\rho_{vac}}{\rho_m(a) + \rho_{vac}}
@@ -1766,7 +1778,7 @@ $$
 
 **III. Proper Cosmic Time Analytical Integration**
 
-Under the **Scale-Invariant Fluctuations** <Ref id="19.4.1" label="§19.4.1" /> metric, the cosmic proper time as a function of scale factor is given by the exact analytical integral:
+Under the **Spectral Index Red Tilt** <Ref id="19.4.1" label="§19.4.1" /> metric, the cosmic proper time as a function of scale factor is given by the exact analytical integral:
 
 $$
 t(a) = \frac{1}{H_0} \int_0^a \frac{\mathrm{d}a'}{a' \sqrt{\Omega_{m,0} a'^{-3} + \Omega_{\Lambda,0}}} = \frac{2}{3 H_0 \sqrt{\Omega_{\Lambda,0}}} \text{arcsinh}\left( \sqrt{\frac{\Omega_{\Lambda,0}}{\Omega_{m,0}}} a^{3/2} \right)
@@ -1802,11 +1814,11 @@ Section 22.4.4.1 formalizes the properties of the QBD proof regarding extended c
 :::note[**Numerical Integration of the Coincidence Phase Portrait via Cosmological Flow**]
 :::
 
-The numerical protocol integrates the autonomous phase flow $\frac{\mathrm{d}\Omega_m}{\mathrm{d}\ln a} = -3\Omega_m(1 - \Omega_m)$ and evaluates the proper time duration of key cosmic epochs.
+The numerical protocol integrates the autonomous phase flow $\frac{\mathrm{d}\Omega_m}{\mathrm{d}\ln a} = -3\Omega_m(1 - \Omega_m)$ and evaluates the proper time duration of key cosmic epochs for **Extended Crossover Epoch Duration** <Ref id="22.4.4.1" label="§22.4.4.1" /> is based on the following protocols:
 
-1.  **Initialization**: The script defines Planck 2020 cosmological benchmarks $\Omega_{m,0} = 0.3138$, $\Omega_{\Lambda,0} = 0.6862$, $H_0 = 67.36\text{ km/s/Mpc}$, and establishes the crossover scale factor $a_{\text{cross}} = 0.7704$ anchored to **Autonomous Matter-Vacuum Expansion System** <Ref id="22.4.2" label="§22.4.2" />.
-2.  **Execution**: Phase-space trajectories and proper cosmic time integrals $t(a) = \int_0^a \frac{\mathrm{d}a'}{a' H(a')}$ are evaluated across cosmic epochs from $a = 0.10$ to $a = 3.00$ following the **Master Equation Saturation Timescale Matching** <Ref id="22.4.3" label="§22.4.3" /> framework.
-3.  **Verification**: The coincidence window duration $\Delta \ln a$ is compared against the analytical prediction $\frac{2}{3}\ln(10) \approx 1.535057$, and the physical duration $\Delta t = 18.19\text{ Gyr}$ is computed.
+1.  **Initialization:** The script defines Planck 2020 cosmological benchmarks $\Omega_{m,0} = 0.3138$, $\Omega_{\Lambda,0} = 0.6862$, $H_0 = 67.36\text{ km/s/Mpc}$, and establishes the crossover scale factor $a_{\text{cross}} = 0.7704$ anchored to **Autonomous Matter-Vacuum Expansion System** <Ref id="22.4.2" label="§22.4.2" />.
+2.  **Execution:** Phase-space trajectories and proper cosmic time integrals $t(a) = \int_0^a \frac{\mathrm{d}a'}{a' H(a')}$ are evaluated across cosmic epochs from $a = 0.10$ to $a = 3.00$ following the **Master Equation Saturation Timescale Matching** <Ref id="22.4.3" label="§22.4.3" /> framework.
+3.  **Verification:** The coincidence window duration $\Delta \ln a$ is compared against the analytical prediction $\frac{2}{3}\ln(10) \approx 1.535057$, and the physical duration $\Delta t = 18.19\text{ Gyr}$ is computed.
 
 ```python title="code/repo/python/21.4.4.2.py"
 # §22.4.4.2 — Coincidence Phase Portrait Integration
@@ -1919,6 +1931,8 @@ if __name__ == "__main__":
     run_coincidence_phase_portrait()
 ```
 
+
+**Simulation Results:**
 ```text title="code/repo/python/outputs/21.4.4.2.txt"
 ------------------------------------------------------------------------------
 §22.4.4.2 Coincidence Phase Portrait Integration & Epoch Duration
@@ -1941,6 +1955,8 @@ Coincidence Window Duration Delta t: 18.19 Gyr
 status: pass
 ------------------------------------------------------------------------------
 ```
+
+**Conclusion:**
 
 The numerical solution confirms that the matter-vacuum crossover occurred at $z \approx 0.298$ ($10.30\text{ Gyr}$ after the Big Bang), and that the coincidence window spans from $z = 1.796$ to $z = -0.398$, representing an 18.19-billion-year epoch.
 

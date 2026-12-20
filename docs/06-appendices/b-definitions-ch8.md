@@ -98,7 +98,11 @@ Type-theoretic certification of the Artin universal representation property and 
 3.  **Scope Boundary:** The certificate verifies the universal property of the Artin presentation onto any target monoid satisfying the braid relations. Injectivity of specific physical graph representations requires separate faithful-action proofs.
 
 ```lean
-import QBD.Ch08.Defs
+module
+
+public import QBD.Ch08.Defs
+
+@[expose] public section
 
 open QBD.Ch06
 
@@ -263,7 +267,11 @@ Type-theoretic certification of the distant Artin generator commutativity and in
 3.  **Scope Boundary:** Disjoint-coordinate commutativity applies to independent local state updates without shared read-write sites. Causally overlapping graph neighborhoods require explicit horizon separation.
 
 ```lean
-import QBD.Ch08.L8_1_2_BraidGroupIsomorphism
+module
+
+public import QBD.Ch08.L8_1_2_BraidGroupIsomorphism
+
+@[expose] public section
 
 open QBD.Ch06
 
@@ -393,7 +401,11 @@ Type-theoretic certification of the adjacent Artin slide relation and intertwine
 3.  **Scope Boundary:** This Core module certifies the abstract Artin cubic identity and intertwiner transfer. Explicit unitary matrix realizations on complex spaces are certified separately in **Type-Theoretic Validation via Lean 4 and Mathlib** <Ref id="8.1.4.3" label="§8.1.4.3" />.
 
 ```lean
-import QBD.Ch08.L8_1_2_BraidGroupIsomorphism
+module
+
+public import QBD.Ch08.L8_1_2_BraidGroupIsomorphism
+
+@[expose] public section
 
 open QBD.Ch06
 
@@ -439,9 +451,13 @@ Type-theoretic certification of the concrete complex unitary Yang-Baxter matrix 
 3.  **Scope Boundary:** The certificate verifies the concrete $3 \times 3$ swap realization. General spectral-parameter $R$-matrices with continuous rapidity dependence remain outside this constant-exchange matrix module.
 
 ```lean
-import QBD.Ch08.L8_1_4_YangBaxterRelations
-import QBDMathlib.Ch08.Defs
-import Mathlib.Tactic.FinCases
+module
+
+public import QBD.Ch08.L8_1_4_YangBaxterRelations
+public import QBDMathlib.Ch08.Defs
+public import Mathlib.Tactic.FinCases
+
+@[expose] public section
 
 namespace QBDMathlib.Ch08
 
@@ -836,9 +852,13 @@ Type-theoretic certification of the discrete Artin relation assembly in **Lie Al
 3.  **Scope Boundary:** This Core assembly certifies the discrete algebraic relations. Finite-dimensional unitary matrix exponential flows and skew-Hermitian generators are certified separately in **Type-Theoretic Validation via Lean 4 and Mathlib** <Ref id="8.1.5.2" label="§8.1.5.2" />.
 
 ```lean
-import QBD.Ch08.L8_1_2_BraidGroupIsomorphism
-import QBD.Ch08.L8_1_3_DistantCommutativity
-import QBD.Ch08.L8_1_4_YangBaxterRelations
+module
+
+public import QBD.Ch08.L8_1_2_BraidGroupIsomorphism
+public import QBD.Ch08.L8_1_3_DistantCommutativity
+public import QBD.Ch08.L8_1_4_YangBaxterRelations
+
+@[expose] public section
 
 open QBD.Ch06
 
@@ -882,13 +902,18 @@ Type-theoretic certification of the skew-Hermitian factorization, matrix exponen
 3.  **Scope Boundary:** The finite-dimensional flow result applies to differentiable one-parameter complex matrix unitary groups. Recovering a generator from an arbitrary strongly continuous unitary group on an infinite-dimensional Hilbert space or selecting a logarithm branch for an isolated discrete unitary remains outside this matrix assembly.
 
 ```lean
-import Mathlib.Analysis.Calculus.Deriv.Star
-import Mathlib.Analysis.Calculus.MeanValue
-import QBD.Ch08.T8_1_1_LieAlgebraGenerator
-import QBDMathlib.Ch08.L8_1_4_YangBaxterRelations
-import QBDMathlib.Ch08.MatrixUnits
-import Mathlib.Analysis.CStarAlgebra.Matrix
-import Mathlib.Analysis.SpecialFunctions.Exponential
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.Star
+public import Mathlib.Analysis.Calculus.MeanValue
+public import Mathlib.Analysis.Calculus.Deriv.Comp
+public import QBD.Ch08.T8_1_1_LieAlgebraGenerator
+public import QBDMathlib.Ch08.L8_1_4_YangBaxterRelations
+public import QBDMathlib.Ch08.MatrixUnits
+public import Mathlib.Analysis.CStarAlgebra.Matrix
+public import Mathlib.Analysis.SpecialFunctions.Exponential
+
+@[expose] public section
 
 namespace QBDMathlib.Ch08
 
@@ -896,7 +921,7 @@ theorem skew_generator_has_unique_hermitian_factor {A : CMat n} (skew : A.conjTr
     ∃! H : CMat n, H.conjTranspose = H ∧ Complex.I • H = A := by
   refine ⟨(-Complex.I) • A, ⟨?_, ?_⟩, ?_⟩
   · simp [Matrix.conjTranspose_smul, skew]
-  · simp [smul_smul, Complex.I_mul_I, mul_neg]
+  · simp [smul_smul, Complex.I_mul_I]
   · rintro H ⟨_, h⟩
     rw [← h]
     simp [smul_smul, Complex.I_mul_I, neg_mul]
@@ -924,7 +949,7 @@ theorem matrix_exponential_flow [Nonempty (Fin n)] (A : CMat n) (h : A.conjTrans
     rw [add_smul]
     apply NormedSpace.exp_add_of_commute
     change (s • A) * (t • A) = (t • A) * (s • A)
-    simp [Matrix.smul_mul, Matrix.mul_smul, smul_smul, mul_comm s t]
+    simp [smul_smul, mul_comm s t]
   · simpa using hasDerivAt_exp_smul_const A (0 : ℝ)
 
 open scoped Matrix.Norms.L2Operator in
@@ -1142,7 +1167,11 @@ Type-theoretic certification of the quadrature and diagonal commutator identitie
 3.  **Scope Boundary:** The bracket identities apply to exact complex matrix units in any finite dimension $n$. Non-adjacent propagation across intermediate strands is certified in subsequent modules.
 
 ```lean
-import QBDMathlib.Ch08.MatrixUnits
+module
+
+public import QBDMathlib.Ch08.MatrixUnits
+
+@[expose] public section
 
 namespace QBDMathlib.Ch08
 
@@ -1314,7 +1343,11 @@ Type-theoretic certification of the non-adjacent off-diagonal commutator propaga
 3.  **Scope Boundary:** Propagation requires a connected linear chain of adjacent generators across all $n$ strands. Disconnected strand subsets generate only block-diagonal subalgebras.
 
 ```lean
-import QBDMathlib.Ch08.L8_2_3_QuadratureGeneration
+module
+
+public import QBDMathlib.Ch08.L8_2_3_QuadratureGeneration
+
+@[expose] public section
 
 namespace QBDMathlib.Ch08
 
@@ -1324,17 +1357,17 @@ theorem bracket_FF {i j k : Fin n} (ij : i ≠ j) (ik : i ≠ k) (jk : j ≠ k) 
 
 theorem bracket_FS {i j k : Fin n} (ij : i ≠ j) (ik : i ≠ k) (jk : j ≠ k) :
     bracket (F i j) (S j k) = S i k := by
-  simp [bracket, F, S, X, Matrix.mul_smul, Matrix.smul_mul, Matrix.mul_add, Matrix.mul_sub,
+  simp [bracket, F, S, X, Matrix.mul_add, Matrix.mul_sub,
     Matrix.sub_mul, Matrix.add_mul, ij, ik, jk, Ne.symm ij, Ne.symm ik, Ne.symm jk, smul_add]
 
 theorem bracket_SS {i j k : Fin n} (ij : i ≠ j) (ik : i ≠ k) (jk : j ≠ k) :
     bracket (S i j) (S j k) = -F i k := by
-  simp [bracket, S, X, F, Matrix.mul_smul, Matrix.smul_mul, smul_smul,
+  simp [bracket, S, X, F, smul_smul,
     Matrix.mul_add, Matrix.add_mul, ij, ik, jk, Ne.symm ij, Ne.symm ik, Ne.symm jk, Complex.I_mul_I, sub_eq_add_neg, add_comm]
 
 theorem bracket_SF {i j k : Fin n} (ij : i ≠ j) (ik : i ≠ k) (jk : j ≠ k) :
     bracket (S i j) (F j k) = S i k := by
-  simp [bracket, F, S, X, Matrix.mul_smul, Matrix.smul_mul, Matrix.mul_add, Matrix.mul_sub,
+  simp [bracket, F, S, X, Matrix.mul_add, Matrix.mul_sub,
     Matrix.sub_mul, Matrix.add_mul, ij, ik, jk, Ne.symm ij, Ne.symm ik, Ne.symm jk, smul_add]
 
 /-- Induction over the adjacent intervals in the finite line of coordinates. -/
@@ -1507,8 +1540,12 @@ Type-theoretic certification of the real linear independence of the anchored $\m
 3.  **Scope Boundary:** Linear independence is verified over the real scalars matching the compact Lie algebra convention. Complex linear independence of the same skew-Hermitian family is not claimed.
 
 ```lean
-import QBDMathlib.Ch08.MatrixUnits
-import Mathlib.LinearAlgebra.LinearIndependent.Lemmas
+module
+
+public import QBDMathlib.Ch08.MatrixUnits
+public import Mathlib.LinearAlgebra.LinearIndependent.Lemmas
+
+@[expose] public section
 
 namespace QBDMathlib.Ch08
 
@@ -1751,9 +1788,13 @@ Type-theoretic certification of the explicit basis expansion and $n^2 - 1$ real 
 3.  **Scope Boundary:** The dimension formula holds for every finite $n \ge 1$ with an anchor index. Infinite-dimensional operator algebras remain outside this finite-matrix certificate.
 
 ```lean
-import QBDMathlib.Ch08.L8_2_5_BasisIndependence
-import Mathlib.LinearAlgebra.Dimension.Constructions
-import Mathlib.Data.Fintype.Card
+module
+
+public import QBDMathlib.Ch08.L8_2_5_BasisIndependence
+public import Mathlib.LinearAlgebra.Dimension.Constructions
+public import Mathlib.Data.Fintype.Card
+
+@[expose] public section
 
 namespace QBDMathlib.Ch08
 
@@ -1774,7 +1815,7 @@ theorem coordinates_detect_zero (anchor : Fin n) {m : CMat n} (member : m ∈ su
     Complex.ext (zero (.inl ⟨(i,j), lt⟩)) (zero (.inr (.inl ⟨(i,j), lt⟩)))
   have diagRe (i : Fin n) : (m i i).re = 0 := by
     have hr := congrArg Complex.re (symmetry i i)
-    simp [Complex.star_def] at hr
+    simp at hr
     linarith
   have diagIm (i : Fin n) (hi : i ≠ anchor) : (m i i).im = 0 :=
     zero (.inr (.inr ⟨i,hi⟩))
@@ -1988,8 +2029,12 @@ Type-theoretic certification of the finite commutator-depth bound established in
 3.  **Scope Boundary:** The depth bound counts nested Lie brackets in the algebraic closure. Physical gate compilation time and Trotter-Suzuki approximation error remain outside this algebraic depth certificate.
 
 ```lean
-import QBDMathlib.Ch08.L8_2_4_OffDiagonalPropagation
-import QBDMathlib.Ch08.L8_2_5_BasisIndependence
+module
+
+public import QBDMathlib.Ch08.L8_2_4_OffDiagonalPropagation
+public import QBDMathlib.Ch08.L8_2_5_BasisIndependence
+
+@[expose] public section
 
 namespace QBDMathlib.Ch08
 
@@ -2239,7 +2284,7 @@ Section 8.2.8.1 formalizes the properties of the QBD proof regarding swap-only c
 :::note[**Verification of Exchange-Only Dimensions via Exact Arithmetic**]
 :::
 
-Verification of the relations established in the **Swap-Only Closure** <Ref id="8.2.8.1" label="§8.2.8.1" /> is based on the following protocols: The input contains the exchange directions alone (**Swap-Only Closure** <Ref id="8.2.8" label="§8.2.8" />).
+Verification of the relations established in the **Swap-Only Closure** <Ref id="8.2.8.1" label="§8.2.8.1" /> is based on the following protocols: The input contains the exchange directions alone (**Swap-Only Closure** <Ref id="8.2.8" label="§8.2.8" />). This numerical verification is based on the following protocols:
 
 1.  **Encoding:** The standalone matrix model constructs only the skew-Hermitian adjacent exchanges $iX_k$ for $k = 1, \ldots, n - 1$ over exact Gaussian rationals.
 2.  **Comparison:** Exact rational rank reduction computes the real Lie closure dimensions for $n = 2, 3, 5$ and checks vanishing diagonals together with real skew-symmetry after conjugation by $D = \operatorname{diag}(1, i, \ldots, i^{n-1})$.
@@ -2318,8 +2363,12 @@ Type-theoretic certification of the swap-only subalgebra dimension and strict co
 3.  **Scope Boundary:** Strictness holds for every $n \ge 2$ and demonstrates the algebraic necessity of diagonal phase generators. Physical phase-noise suppression rates remain outside this subalgebra certificate.
 
 ```lean
-import QBDMathlib.Ch08.L8_2_4_OffDiagonalPropagation
-import QBDMathlib.Ch08.L8_2_6_BasisCompleteness
+module
+
+public import QBDMathlib.Ch08.L8_2_4_OffDiagonalPropagation
+public import QBDMathlib.Ch08.L8_2_6_BasisCompleteness
+
+@[expose] public section
 
 open scoped Matrix
 
@@ -2371,7 +2420,7 @@ theorem realSkew_le_su (n : Nat) : realSkew n ≤ su n := by
     change A j i = -A i j at symm
     change star (A j i) = -A i j
     rw [← symm]
-    apply Complex.ext <;> simp [Complex.star_def, h.2]
+    apply Complex.ext <;> simp [h.2]
   · simp [Matrix.trace, Matrix.diag, realSkew_diag_zero h]
 
 theorem realSkew_expansion (anchor : Fin n) {A : CMat n} (h : A ∈ realSkew n) :
@@ -2430,7 +2479,7 @@ def phaseConjugation (a : CMat n) : CMat n :=
 def phaseConjugationHom (n : Nat) : CMat n →ₗ⁅ℝ⁆ CMat n where
   toFun := phaseConjugation
   map_add' := by intros; simp [phaseConjugation, Matrix.mul_add, Matrix.add_mul]
-  map_smul' := by intros; simp [phaseConjugation, Matrix.mul_smul, Matrix.smul_mul]
+  map_smul' := by intros; simp [phaseConjugation]
   map_lie' := by
     intro a b
     change phaseConjugation (bracket a b) = bracket (phaseConjugation a) (phaseConjugation b)
@@ -2470,11 +2519,11 @@ private theorem conjugated_exchange (k : Fin (n - 1)) :
     by_cases h₁ : a = i ∧ b = j
     · obtain ⟨rfl,rfl⟩ := h₁
       simp [phase_conjugation_entry, railPhase, even, odd, adjacentExchange, a, b,
-        S, X, F, E_apply, unequal, unequal.symm, Complex.star_def, Complex.I_mul_I]
+        S, X, F, E_apply, unequal, unequal.symm, Complex.I_mul_I]
     by_cases h₂ : b = i ∧ a = j
     · obtain ⟨rfl,rfl⟩ := h₂
       simp [phase_conjugation_entry, railPhase, even, odd, adjacentExchange, a, b,
-        S, X, F, E_apply, unequal, unequal.symm, Complex.star_def, Complex.I_mul_I]
+        S, X, F, E_apply, unequal, unequal.symm, Complex.I_mul_I]
     · simp [phase_conjugation_entry, adjacentExchange, a, b, S, X, F, E_apply, h₁, h₂]
   · left
     have odd : b.val % 2 = 0 := by omega
@@ -2482,11 +2531,11 @@ private theorem conjugated_exchange (k : Fin (n - 1)) :
     by_cases h₁ : a = i ∧ b = j
     · obtain ⟨rfl,rfl⟩ := h₁
       simp [phase_conjugation_entry, railPhase, even, odd, adjacentExchange, a, b,
-        S, X, F, E_apply, unequal, unequal.symm, Complex.star_def, Complex.I_mul_I]
+        S, X, F, E_apply, unequal, unequal.symm, Complex.I_mul_I]
     by_cases h₂ : b = i ∧ a = j
     · obtain ⟨rfl,rfl⟩ := h₂
       simp [phase_conjugation_entry, railPhase, even, odd, adjacentExchange, a, b,
-        S, X, F, E_apply, unequal, unequal.symm, Complex.star_def, Complex.I_mul_I]
+        S, X, F, E_apply, unequal, unequal.symm, Complex.I_mul_I]
     · simp [phase_conjugation_entry, adjacentExchange, a, b, S, X, F, E_apply, h₁, h₂]
 
 theorem swap_only_closure (anchor : Fin n) :
@@ -2707,7 +2756,7 @@ Section 8.2.9 formalizes the properties of the QBD proof regarding adjacent gene
 :::note[**Verification of Exact Closure for n = 2, 3, 5 via Exact Arithmetic**]
 :::
 
-Verification of the relations established in the **Adjacent Generator Closure** <Ref id="8.2.9" label="§8.2.9" /> is based on the following protocols: The target uses both exchange and diagonal initial directions (**Adjacent Generator Closure** <Ref id="8.2.2" label="§8.2.2" />).
+Verification of the relations established in the **Adjacent Generator Closure** <Ref id="8.2.9" label="§8.2.9" /> is based on the following protocols: The target uses both exchange and diagonal initial directions (**Adjacent Generator Closure** <Ref id="8.2.2" label="§8.2.2" />). This numerical verification is based on the following protocols:
 
 1.  **Encoding:** The standalone matrix calculation forms the adjacent exchange $iX_k$ and diagonal imbalance $iZ_k$ seeds for $n = 2, 3, 5$ over exact Gaussian rationals.
 2.  **Comparison:** Level-by-level exact rational rank checks track both the real closure dimension and the maximum nested commutator depth alongside tracelessness and skew-Hermiticity.
@@ -2792,12 +2841,16 @@ Type-theoretic certification of the formal assembly proving full $\mathfrak{su}(
 3.  **Scope Boundary:** Closure holds algebraically in the compact matrix Lie algebra $\mathfrak{su}(n)$ for every finite $n \ge 2$. Realizing individual matrix generators as concrete causal graph rewrites remains a separate modeling step.
 
 ```lean
-import QBDMathlib.Ch08.L8_2_3_QuadratureGeneration
-import QBDMathlib.Ch08.L8_2_4_OffDiagonalPropagation
-import QBDMathlib.Ch08.L8_2_5_BasisIndependence
-import QBDMathlib.Ch08.L8_2_6_BasisCompleteness
-import QBDMathlib.Ch08.L8_2_7_BoundedCommutatorDepth
-import QBDMathlib.Ch08.L8_2_8_SwapOnlyClosure
+module
+
+public import QBDMathlib.Ch08.L8_2_3_QuadratureGeneration
+public import QBDMathlib.Ch08.L8_2_4_OffDiagonalPropagation
+public import QBDMathlib.Ch08.L8_2_5_BasisIndependence
+public import QBDMathlib.Ch08.L8_2_6_BasisCompleteness
+public import QBDMathlib.Ch08.L8_2_7_BoundedCommutatorDepth
+public import QBDMathlib.Ch08.L8_2_8_SwapOnlyClosure
+
+@[expose] public section
 
 namespace QBDMathlib.Ch08
 
@@ -2977,7 +3030,11 @@ Type-theoretic certification of the Hermitian and traceless properties of the ei
 3.  **Scope Boundary:** The certificate verifies the matrix algebraic properties of the eight Gell-Mann directions. Physical identification of the three ribbons with red, green, and blue quark color charges remains a modeling correspondence.
 
 ```lean
-import QBDMathlib.Ch08.L8_2_6_BasisCompleteness
+module
+
+public import QBDMathlib.Ch08.L8_2_6_BasisCompleteness
+
+@[expose] public section
 
 open scoped Matrix
 
@@ -2987,16 +3044,16 @@ theorem raw_tripartite_directions (k : Fin 8) :
     Complex.I • rawTripartiteBasis k ∈ su 3 := by
   fin_cases k
   · exact S_mem_su 0 1 (by decide)
-  · have h : Complex.I • Y (0 : Fin 3) 1 = F 0 1 := by simp [Y, smul_smul, mul_neg, Complex.I_mul_I]
+  · have h : Complex.I • Y (0 : Fin 3) 1 = F 0 1 := by simp [Y, smul_smul, Complex.I_mul_I]
     change Complex.I • Y (0 : Fin 3) 1 ∈ su 3
     rw [h]; exact F_mem_su 0 1 (by decide)
   · exact H_mem_su 0 1
   · exact S_mem_su 0 2 (by decide)
-  · have h : Complex.I • Y (0 : Fin 3) 2 = F 0 2 := by simp [Y, smul_smul, mul_neg, Complex.I_mul_I]
+  · have h : Complex.I • Y (0 : Fin 3) 2 = F 0 2 := by simp [Y, smul_smul, Complex.I_mul_I]
     change Complex.I • Y (0 : Fin 3) 2 ∈ su 3
     rw [h]; exact F_mem_su 0 2 (by decide)
   · exact S_mem_su 1 2 (by decide)
-  · have h : Complex.I • Y (1 : Fin 3) 2 = F 1 2 := by simp [Y, smul_smul, mul_neg, Complex.I_mul_I]
+  · have h : Complex.I • Y (1 : Fin 3) 2 = F 1 2 := by simp [Y, smul_smul, Complex.I_mul_I]
     change Complex.I • Y (1 : Fin 3) 2 ∈ su 3
     rw [h]; exact F_mem_su 1 2 (by decide)
   · change Complex.I • (Z (0 : Fin 3) 2 + Z 1 2) ∈ su 3
@@ -3138,8 +3195,12 @@ Type-theoretic certification of the generation of all eight tripartite Gell-Mann
 3.  **Scope Boundary:** Generation is certified algebraically in the $3 \times 3$ complex matrix Lie algebra. Dynamical gluon-exchange cross sections remain outside this Lie-subalgebra certificate.
 
 ```lean
-import QBDMathlib.Ch08.T8_2_2_AdjacentGeneratorClosure
-import QBDMathlib.Ch08.L8_3_3_BasisVerification
+module
+
+public import QBDMathlib.Ch08.T8_2_2_AdjacentGeneratorClosure
+public import QBDMathlib.Ch08.L8_3_3_BasisVerification
+
+@[expose] public section
 
 namespace QBDMathlib.Ch08
 
@@ -3281,7 +3342,7 @@ Section 8.3.5.1 formalizes the properties of the QBD proof regarding algebraic c
 :::note[**Verification of Exact Four-Generator SU(3) Closure via Exact Arithmetic**]
 :::
 
-Verification of the relations established in the **Algebraic Closure** <Ref id="8.3.5.1" label="§8.3.5.1" /> is based on the explicit $3 \times 3$ nested commutators of **Commutator Generation** <Ref id="8.3.4" label="§8.3.4" />:
+Verification of the relations established in the **Algebraic Closure** <Ref id="8.3.5.1" label="§8.3.5.1" /> is based on the explicit $3 \times 3$ nested commutators of **Commutator Generation** <Ref id="8.3.4" label="§8.3.4" /> is based on the following protocols:
 
 1.  **Encoding:** The standalone matrix calculation instantiates the four tripartite seed directions $A_1, A_2, C_1, C_2$ and forms the explicit brackets $F_{12}, F_{23}, F_{13}, S_{13}$ over $\mathbb{C}^{3\times 3}$.
 2.  **Comparison:** Exact rational rank verification contrasts the three-dimensional swap-only closure $\{A_1, A_2, [A_1, A_2]\}$ against the eight-element full basis and checks symbolic reconstruction $R = M$ for an arbitrary element $M \in \mathfrak{su}(3)$.
@@ -3361,7 +3422,11 @@ Type-theoretic certification of the exact equality and eight-dimensional closure
 3.  **Scope Boundary:** The certificate establishes the exact eight-dimensional Lie algebra identity. Quantum Yang-Mills running coupling and asymptotic freedom remain outside this algebraic closure module.
 
 ```lean
-import QBDMathlib.Ch08.T8_2_2_AdjacentGeneratorClosure
+module
+
+public import QBDMathlib.Ch08.T8_2_2_AdjacentGeneratorClosure
+
+@[expose] public section
 
 namespace QBDMathlib.Ch08
 
@@ -3455,7 +3520,7 @@ Section 8.3.6.1 formalizes the properties of the QBD proof regarding flux tube c
 :::note[**Evaluation of the Fixed-Tension Model via Energy and Phase**]
 :::
 
-The calculation evaluates the assigned segment cost of **Flux Tube Confinement** <Ref id="8.3.6" label="§8.3.6" /> and its explicit fixed-tube derivation in **Flux Tube Confinement** <Ref id="8.3.6.1" label="§8.3.6.1" />.
+The calculation evaluates the assigned segment cost and explicit fixed-tube derivation of **Flux Tube Confinement** <Ref id="8.3.6.1" label="§8.3.6.1" />. This numerical verification is based on the following protocols:
 
 1.  **Parameter Definition:** Take tension $\sigma=0.5$ and magnetic coupling $g=1$ in the calculation's units.
 2.  **Energy Calculation:** At each integer length $L$, compute $V(L)=\sigma L$.
@@ -3524,7 +3589,7 @@ Length | Energy (V=σL)   | Berry Phase (rad)  | Phase mod 2π
 ```
 
 **Conclusion:**
-At $L=10$ the assigned energy is $V=5.00$. The unwrapped phase advances by $\pi/4$ per segment and reaches $2\pi$ at $L=8$, so the wrapped phase there is zero. The output checks these two assigned laws for the fixed tube. A microscopic tension and an ensemble Wilson-loop area law require separate derivations.
+At $L=10$ the assigned energy is $V=5.00$. The unwrapped phase advances by $\pi/4$ per segment and reaches $2\pi$ at $L=8$, so the wrapped phase there is zero. The output checks these two assigned laws for the fixed tube. A microscopic tension and an ensemble Wilson-loop area law require separate derivations. The numerical results validate the derivation in **Flux Tube Confinement** <Ref id="8.3.6" label="§8.3.6" />.
 
 **In Plain English:**  
 Section 8.3.6.2 formalizes the properties of the QBD calculation regarding flux tube phase simulation.
@@ -3543,9 +3608,13 @@ Type-theoretic certification of the linear flux-tube energy lower bound, additiv
 3.  **Scope Boundary:** Linear confinement assumes strictly positive excess energy per flux-tube segment along connecting walks. String-breaking pair creation at high separation remains outside this pure-flux potential certificate.
 
 ```lean
-import QBD.Core.Walk
-import QBDMathlib.Ch08.Defs
-import Mathlib.Analysis.Complex.Circle
+module
+
+public import QBD.Core.Walk
+public import QBDMathlib.Ch08.Defs
+public import Mathlib.Analysis.Complex.Circle
+
+@[expose] public section
 
 namespace QBDMathlib.Ch08
 
@@ -3558,7 +3627,6 @@ theorem flux_tube_confinement (segments : Nat) {segmentLength excess : ℝ}
   refine ⟨?_, div_pos excessPos lengthPos⟩
   unfold fluxPotential
   field_simp [lengthPos.ne']
-  <;> ring
 
 theorem flux_transport_phase (segments : Nat) (g : ℝ) :
     (Circle.exp (g * Real.pi / 4)) ^ segments =
@@ -3720,10 +3788,14 @@ Type-theoretic certification of the formal assembly uniting Gell-Mann basis veri
 3.  **Scope Boundary:** The assembly certifies algebraic $\mathfrak{su}(3)$ closure and geodesic linear flux-potential bounds under positive segment tension. Identifying the three ribbons with physical QCD color charges remains a modeling input.
 
 ```lean
-import QBDMathlib.Ch08.L8_3_3_BasisVerification
-import QBDMathlib.Ch08.L8_3_4_CommutatorGeneration
-import QBDMathlib.Ch08.L8_3_5_AlgebraicClosure
-import QBDMathlib.Ch08.L8_3_6_FluxTubeConfinement
+module
+
+public import QBDMathlib.Ch08.L8_3_3_BasisVerification
+public import QBDMathlib.Ch08.L8_3_4_CommutatorGeneration
+public import QBDMathlib.Ch08.L8_3_5_AlgebraicClosure
+public import QBDMathlib.Ch08.L8_3_6_FluxTubeConfinement
+
+@[expose] public section
 
 namespace QBDMathlib.Ch08
 
@@ -3896,8 +3968,12 @@ Type-theoretic certification of the order-preserving chiral invariance and prote
 3.  **Scope Boundary:** Stability holds for strictly monotone causal timestamps and writhe-preserving protected words. Unprotected topology-changing tunneling events are bounded separately in Chapter 6.
 
 ```lean
-import QBD.Ch08.Defs
-import QBD.Ch07.L7_3_5_ConservationOfTotalWrithe
+module
+
+public import QBD.Ch08.Defs
+public import QBD.Ch07.L7_3_5_ConservationOfTotalWrithe
+
+@[expose] public section
 
 open QBD.Ch06
 
@@ -4069,8 +4145,12 @@ Type-theoretic certification of the three-dimensional $\mathfrak{su}(2)$ weak al
 3.  **Scope Boundary:** The certificate establishes the three-dimensional $\mathfrak{su}(2)$ Lie algebra on two-state doublets. Chiral projection onto left-handed states is certified in the subsequent module.
 
 ```lean
-import QBDMathlib.Ch08.T8_2_2_AdjacentGeneratorClosure
-import QBDMathlib.Ch07.L7_1_3_UnitaryTwistAnticommutation
+module
+
+public import QBDMathlib.Ch08.T8_2_2_AdjacentGeneratorClosure
+public import QBDMathlib.Ch07.L7_1_3_UnitaryTwistAnticommutation
+
+@[expose] public section
 
 namespace QBDMathlib.Ch08
 
@@ -4183,10 +4263,14 @@ Type-theoretic certification of the chiral projector algebra, left-block weak em
 3.  **Scope Boundary:** Exponential survival decay assumes a strictly sub-unit per-step transmission bound. Physical neutrino mass oscillations and right-handed sterile sectors remain outside this chiral-projection certificate.
 
 ```lean
-import Mathlib.Algebra.Group.Submonoid.Basic
-import QBDMathlib.Ch08.T8_1_1_LieAlgebraGenerator
-import Mathlib.Analysis.SpecialFunctions.Exp
-import QBDMathlib.Ch08.Defs
+module
+
+public import Mathlib.Algebra.Group.Submonoid.Basic
+public import QBDMathlib.Ch08.T8_1_1_LieAlgebraGenerator
+public import Mathlib.Analysis.SpecialFunctions.Exp
+public import QBDMathlib.Ch08.Defs
+
+@[expose] public section
 
 namespace QBDMathlib.Ch08
 
@@ -4229,11 +4313,11 @@ theorem chiral_block_projectors :
     chiralLeft4 * chiralLeft4 = chiralLeft4 ∧ chiralRight4 * chiralRight4 = chiralRight4 ∧
     chiralLeft4 * chiralRight4 = 0 ∧ chiralLeft4 + chiralRight4 = 1 := by
   refine ⟨?_, ?_, ?_, ?_⟩
-  · simp [chiralLeft4, add_mul, mul_add, E_mul]
-  · simp [chiralRight4, add_mul, mul_add, E_mul]
-  · simp [chiralLeft4, chiralRight4, add_mul, mul_add, E_mul]
+  · simp [chiralLeft4, add_mul, mul_add]
+  · simp [chiralRight4, add_mul, mul_add]
+  · simp [chiralLeft4, chiralRight4, add_mul, mul_add]
   · ext i j
-    fin_cases i <;> fin_cases j <;> simp [chiralLeft4, chiralRight4, E_apply, Matrix.one_apply]
+    fin_cases i <;> fin_cases j <;> simp [chiralLeft4, chiralRight4, E_apply]
 
 theorem embedLeft_skew_trace {A : CMat 2} (h : A ∈ su 2) : embedLeft A ∈ su 4 := by
   rw [mem_su_iff] at h ⊢
@@ -4246,7 +4330,7 @@ theorem embedLeft_skew_trace {A : CMat 2} (h : A ∈ su 2) : embedLeft A ∈ su 
 theorem embedLeft_right_annihilation (A : CMat 2) :
     embedLeft A * chiralRight4 = 0 ∧ chiralRight4 * embedLeft A = 0 := by
   constructor <;> ext i j <;> fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_succ, embedLeft, chiralRight4, E_apply]
+    simp [Matrix.mul_apply, embedLeft, chiralRight4, E_apply]
 
 theorem embedLeft_exp_right_fixed (A : CMat 2) (t : ℝ) :
     NormedSpace.exp (t • embedLeft A) * chiralRight4 = chiralRight4 := by
@@ -4384,7 +4468,11 @@ Type-theoretic certification of the discrete chirality reversal and braid-writhe
 3.  **Scope Boundary:** This Core module certifies discrete chirality and writhe sign reversal. Matrix-level parity conjugation of chiral projectors is certified separately in **Type-Theoretic Validation via Lean 4 and Mathlib** <Ref id="8.4.6.3" label="§8.4.6.3" />.
 
 ```lean
-import QBD.Ch08.Defs
+module
+
+public import QBD.Ch08.Defs
+
+@[expose] public section
 
 open QBD.Ch06
 
@@ -4431,9 +4519,13 @@ Type-theoretic certification of the matrix parity conjugation swapping left and 
 3.  **Scope Boundary:** Non-commutation establishes maximal parity violation for left-only projectors. Combined CP symmetry and weak mixing phases remain outside this parity-operator certificate.
 
 ```lean
-import QBD.Ch08.L8_4_6_TopologicalParityViolation
-import QBDMathlib.Ch08.L8_4_5_RightHandedRejection
-import QBDMathlib.Ch07.L7_1_3_UnitaryTwistAnticommutation
+module
+
+public import QBD.Ch08.L8_4_6_TopologicalParityViolation
+public import QBDMathlib.Ch08.L8_4_5_RightHandedRejection
+public import QBDMathlib.Ch07.L7_1_3_UnitaryTwistAnticommutation
+
+@[expose] public section
 
 namespace QBDMathlib.Ch08
 
@@ -4546,7 +4638,11 @@ Type-theoretic certification of the fixed-background mirror rejection and full-o
 3.  **Scope Boundary:** Local mirror rejection requires a fixed causal background containing a distinct alternative two-path witness. Global cosmological arrow-of-time selection remains a boundary condition outside this graph-theoretic Core check.
 
 ```lean
-import QBD.Ch08.Defs
+module
+
+public import QBD.Ch08.Defs
+
+@[expose] public section
 
 open QBD.Ch02
 
@@ -4669,11 +4765,15 @@ Type-theoretic certification of the formal assembly uniting chiral stability, $\
 3.  **Scope Boundary:** The assembly requires a strictly monotone precursor background and an alternative short-path witness for local mirror rejection. Physical weak-decay lifetimes and electroweak symmetry breaking are formalized in subsequent sections.
 
 ```lean
-import QBD.Ch08.L8_4_3_ChiralStability
-import QBDMathlib.Ch08.L8_4_4_WeakAlgebraEmergence
-import QBDMathlib.Ch08.L8_4_5_RightHandedRejection
-import QBDMathlib.Ch08.L8_4_6_TopologicalParityViolation
-import QBD.Ch08.L8_4_7_MirrorPUCViolation
+module
+
+public import QBD.Ch08.L8_4_3_ChiralStability
+public import QBDMathlib.Ch08.L8_4_4_WeakAlgebraEmergence
+public import QBDMathlib.Ch08.L8_4_5_RightHandedRejection
+public import QBDMathlib.Ch08.L8_4_6_TopologicalParityViolation
+public import QBD.Ch08.L8_4_7_MirrorPUCViolation
+
+@[expose] public section
 
 open QBD QBD.Ch08
 
@@ -4792,7 +4892,11 @@ Type-theoretic certification of the computational friction ratio bound establish
 3.  **Scope Boundary:** The inequality applies to the stated algebraic friction-cost ratio under $k > 1$ and ordered positive volumes. Extracting the numerical friction parameter $\mu$ from lattice simulations remains outside this algebraic certificate.
 
 ```lean
-import QBDMathlib.Ch08.Defs
+module
+
+public import QBDMathlib.Ch08.Defs
+
+@[expose] public section
 
 namespace QBDMathlib.Ch08
 
@@ -4920,7 +5024,11 @@ Type-theoretic certification of the squared-amplitude coupling correspondence an
 3.  **Scope Boundary:** The ratio identity assumes a common nonzero reference transition amplitude across the two compared channels. Higher-order loop corrections to perturbative transition rates remain outside this tree-level amplitude certificate.
 
 ```lean
-import QBDMathlib.Ch08.Defs
+module
+
+public import QBDMathlib.Ch08.Defs
+
+@[expose] public section
 
 namespace QBDMathlib.Ch08
 
@@ -5029,14 +5137,18 @@ Type-theoretic certification of the commuting $\mathfrak{su}(2) \oplus \mathfrak
 3.  **Scope Boundary:** The decomposition is certified algebraically in the compact matrix Lie algebra $\mathfrak{u}(2)$. Mapping the two algebraic factors onto distinct local topological closure operations remains a modeling correspondence.
 
 ```lean
-import QBDMathlib.Ch08.L8_4_4_WeakAlgebraEmergence
-import QBDMathlib.Ch08.L8_5_2_ComputationalFrictionRatio
+module
+
+public import QBDMathlib.Ch08.L8_4_4_WeakAlgebraEmergence
+public import QBDMathlib.Ch08.L8_5_2_ComputationalFrictionRatio
+
+@[expose] public section
 
 namespace QBDMathlib.Ch08
 
 theorem scalar_hypercharge_commutes (y : ℂ) (A : CMat 2) :
     bracket (y • (1 : CMat 2)) A = 0 := by
-  simp [bracket, Matrix.smul_mul, Matrix.mul_smul]
+  simp [bracket]
 
 theorem electroweak_control_algebras (y : ℂ) :
     generated 2 = su 2 ∧ ∀ A : CMat 2, bracket (y • (1 : CMat 2)) A = 0 :=
@@ -5063,11 +5175,11 @@ def u (n : Nat) : LieSubalgebra ℝ (CMat n) where
     change (A * B - B * A).conjTranspose = -(A * B - B * A)
     simp [Matrix.conjTranspose_sub, Matrix.conjTranspose_mul, hA, hB]
 
-private def centerDirection (n : Nat) : CMat n := Complex.I • (1 : CMat n)
+def centerDirection (n : Nat) : CMat n := Complex.I • (1 : CMat n)
 
 private theorem center_bracket (c : ℝ) (A : CMat n) :
     bracket A (c • centerDirection n) = 0 := by
-  simp [centerDirection, bracket, Matrix.smul_mul, Matrix.mul_smul]
+  simp [centerDirection, bracket]
 
 def u1Center (n : Nat) : LieSubalgebra ℝ (CMat n) where
   carrier := {A | ∃ c : ℝ, A = c • centerDirection n}
@@ -5084,9 +5196,7 @@ def u1Center (n : Nat) : LieSubalgebra ℝ (CMat n) where
 
 private theorem center_trace_im (c : ℝ) :
     ((c • centerDirection 2).trace).im = 2 * c := by
-  simp [centerDirection, Matrix.trace_fin_two, Matrix.smul_apply, Matrix.one_apply,
-    Complex.mul_im]
-  <;> ring
+  simp [centerDirection, Complex.mul_im]; ring
 
 theorem u2_center_inf : su 2 ⊓ u1Center 2 = ⊥ := by
   apply le_antisymm _ bot_le
@@ -5108,7 +5218,7 @@ theorem u2_direct_sum_decomposition {A : CMat 2} (h : A ∈ u 2) :
   let B := A - c • centerDirection 2
   have traceRe : A.trace.re = 0 := by
     have q := congrArg (fun M : CMat 2 => M.trace.re) h
-    simp [Matrix.trace_fin_two, Matrix.conjTranspose_apply] at q
+    simp [Matrix.trace_fin_two] at q
     simp [Matrix.trace_fin_two, Complex.add_re]
     linarith
   have skewCenter : (c • centerDirection 2).conjTranspose = -(c • centerDirection 2) := by
@@ -5116,12 +5226,11 @@ theorem u2_direct_sum_decomposition {A : CMat 2} (h : A ∈ u 2) :
   have Bmem : B ∈ su 2 := by
     rw [mem_su_iff]
     constructor
-    · simp [B, Matrix.conjTranspose_sub, h, skewCenter, sub_eq_add_neg, add_comm]
+    · simp [B, h, skewCenter, sub_eq_add_neg, add_comm]
     · rw [show B.trace = A.trace - (c • centerDirection 2).trace by exact Matrix.trace_sub _ _]
       apply Complex.ext
       · rw [Complex.sub_re, traceRe]
-        simp [centerDirection, Matrix.trace_fin_two, Matrix.smul_apply,
-          Matrix.one_apply, Complex.mul_re]
+        simp [centerDirection, Complex.mul_re]
       · rw [Complex.sub_im, center_trace_im, Complex.zero_im]
         dsimp [c]
         ring
@@ -5241,11 +5350,15 @@ Type-theoretic certification of the formal assembly deriving the sharp electrowe
 3.  **Scope Boundary:** The sharp mixing bound holds under matched channel amplitudes, $k > 1$, and positive ordered closure volumes. Renormalization-group running of $\sin^2\theta_W$ between lattice and electroweak scales remains outside this algebraic assembly.
 
 ```lean
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
-import QBDMathlib.Ch08.L8_5_2_ComputationalFrictionRatio
-import QBDMathlib.Ch08.L8_5_3_CouplingProbabilityCorrespondence
-import QBDMathlib.Ch08.L8_5_4_TopologicalComplexityIdentification
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
+public import QBDMathlib.Ch08.L8_5_2_ComputationalFrictionRatio
+public import QBDMathlib.Ch08.L8_5_3_CouplingProbabilityCorrespondence
+public import QBDMathlib.Ch08.L8_5_4_TopologicalComplexityIdentification
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
+
+@[expose] public section
 
 namespace QBDMathlib.Ch08
 
@@ -5451,12 +5564,16 @@ Type-theoretic certification of the closed-form weak-doublet exponential and fou
 3.  **Scope Boundary:** The identity holds for coherent single-step unitary evolution generated by a constant weak-doublet matrix. Decoherence from environmental entanglement remains outside this unitary-step certificate.
 
 ```lean
-import QBDMathlib.Ch08.Defs
-import QBDMathlib.Ch07.Defs
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
-import Mathlib.Analysis.Normed.Algebra.MatrixExponential
-import Mathlib.Analysis.SpecialFunctions.Exponential
-import Mathlib.Tactic.FinCases
+module
+
+public import QBDMathlib.Ch08.Defs
+public import QBDMathlib.Ch07.Defs
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
+public import Mathlib.Analysis.Normed.Algebra.MatrixExponential
+public import Mathlib.Analysis.SpecialFunctions.Exponential
+public import Mathlib.Tactic.FinCases
+
+@[expose] public section
 
 namespace QBDMathlib.Ch08
 
@@ -5621,9 +5738,13 @@ Type-theoretic certification of the Dynkin trace normalization for both $\mathfr
 3.  **Scope Boundary:** Normalization is verified in the fundamental $2 \times 2$ and $3 \times 3$ matrix representations. Higher-representation Dynkin indices remain outside this fundamental-trace certificate.
 
 ```lean
-import QBDMathlib.Ch08.L8_3_3_BasisVerification
-import QBDMathlib.Ch07.Defs
-import Mathlib.Tactic.FinCases
+module
+
+public import QBDMathlib.Ch08.L8_3_3_BasisVerification
+public import QBDMathlib.Ch07.Defs
+public import Mathlib.Tactic.FinCases
+
+@[expose] public section
 
 namespace QBDMathlib.Ch08
 
@@ -5639,7 +5760,7 @@ theorem weak_trace_normalization (a b : Fin 3) :
     norm_num [weakGenerator, weakBasis, QBDMathlib.Ch07.pauliX, QBDMathlib.Ch07.pauliZ,
       Y, F, E_apply, Matrix.diagonal, Matrix.trace, Matrix.diag, Matrix.mul_apply,
       Fin.sum_univ_two, Complex.I_mul_I, Complex.mul_re, Complex.mul_im]
-  all_goals apply Complex.ext <;> norm_num [Complex.mul_re, Complex.mul_im]
+  apply Complex.ext <;> norm_num [Complex.mul_re, Complex.mul_im]
 
 set_option maxHeartbeats 2000000 in
 theorem raw_color_trace (a b : Fin 8) :
@@ -5666,7 +5787,6 @@ theorem color_trace_normalization (a b : Fin 8) :
         nlinarith
       · simp
     · simp [last]
-      <;> norm_num
   · simp [same]
 
 end QBDMathlib.Ch08
@@ -5770,9 +5890,13 @@ Type-theoretic certification of the spherical normalization factor, Haar transla
 3.  **Scope Boundary:** The topological volume factor is certified independently because the emergent coupling formula uses the $4\pi$ spherical normalization without specifying a relation to it. Identifying a supplied Haar measure with the discrete graph ensemble remains a modeling input.
 
 ```lean
-import QBDMathlib.Ch08.Defs
-import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
-import Mathlib.MeasureTheory.Group.Integral
+module
+
+public import QBDMathlib.Ch08.Defs
+public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+public import Mathlib.MeasureTheory.Group.Integral
+
+@[expose] public section
 
 open scoped Interval
 
@@ -5908,9 +6032,13 @@ Type-theoretic certification of the entropic dimensionality factor $\frac{1}{4}\
 3.  **Scope Boundary:** The partition assumes a uniform binary choice distributed equally across four macroscopic dimensions. Dimensionality emergence itself is treated in Part 1 and Part 3.
 
 ```lean
-import Mathlib.Analysis.Complex.ExponentialBounds
-import QBDMathlib.Ch08.Defs
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
+module
+
+public import Mathlib.Analysis.Complex.ExponentialBounds
+public import QBDMathlib.Ch08.Defs
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+
+@[expose] public section
 
 namespace QBDMathlib.Ch08
 
@@ -5919,8 +6047,7 @@ noncomputable def entropicScale (outcomes dimension : Nat) : ℝ :=
 
 theorem entropic_dimensionality : 4 * entropicScale 2 4 = Real.log 2 ∧ 0 < entropicScale 2 4 := by
   constructor
-  · norm_num [entropicScale]
-    <;> ring
+  · norm_num [entropicScale]; ring
   · exact div_pos (Real.log_pos (by norm_num)) (by norm_num)
 
 theorem uniform_binary_shannon_entropy :
@@ -6031,9 +6158,9 @@ Section 8.6.6.1 formalizes the properties of the QBD proof regarding local state
 :::note[**Verification of the Assigned Multiplier via Channel Enumeration**]
 :::
 
-The calculation lists the labels of **Local State Space Multiplier** <Ref id="8.6.6" label="§8.6.6" /> that enter the conditional channel sum in **Emergent Gauge Coupling** <Ref id="8.6.7" label="§8.6.7" />.
+The calculation enumerates the labels of **Local State Space Multiplier** <Ref id="8.6.6.1" label="§8.6.6.1" /> that enter the conditional channel sum in **Emergent Gauge Coupling** <Ref id="8.6.7" label="§8.6.7" />. This numerical verification is based on the following protocols:
 
-1.  **Edge Labels:** List the three directed edge labels of the local 3-cycle in the enumeration.
+1.  **Edge Labels:** Enumerate the three directed edge labels of the local 3-cycle in the enumeration.
 2.  **Channel Assignment:** Attach two flavor labels to each edge and add one row for a registered spin-stabilizer outcome.
 3.  **Summation:** Count the edge and flavor pairs, then include the additional row.
 
@@ -6134,7 +6261,7 @@ PASS: Combinatorial count matches the SU(2) multiplier (M=7).
 ```
 
 **Conclusion:**
-The edge-only enumeration has three labels. The expanded list has six edge and flavor pairs and one extra row, giving seven labels. Using all seven in the coupling requires the distinct additive outcomes or orthogonal equal-weight contributions specified in the proof.
+The edge-only enumeration has three labels. The expanded list has six edge and flavor pairs and one extra row, giving seven labels. Using all seven in the coupling requires the distinct additive outcomes or orthogonal equal-weight contributions specified in the proof. The numerical results validate the derivation in the Proof.
 
 **In Plain English:**  
 Section 8.6.6.2 formalizes the properties of the QBD calculation regarding su(2) dof verification.
@@ -6153,9 +6280,13 @@ Type-theoretic certification of the seven-channel local state-space multiplier e
 3.  **Scope Boundary:** The combinatorial count enumerates non-empty subsets of the three independent $\mathfrak{su}(2)$ generator directions with equal per-channel weight. Unequal channel probabilities remain outside this uniform counting certificate.
 
 ```lean
-import QBDMathlib.Ch08.L8_4_4_WeakAlgebraEmergence
-import QBDMathlib.Ch08.Defs
-import Mathlib.Data.Fintype.Sum
+module
+
+public import QBDMathlib.Ch08.L8_4_4_WeakAlgebraEmergence
+public import QBDMathlib.Ch08.Defs
+public import Mathlib.Data.Fintype.Sum
+
+@[expose] public section
 
 namespace QBDMathlib.Ch08
 
@@ -6268,7 +6399,7 @@ Section 8.6.7 formalizes the properties of the QBD proof regarding emergent gaug
 :::note[**Evaluation of the Matched Coupling via Fixed Inputs**]
 :::
 
-The calculation evaluates the matching formula of **Emergent Gauge Coupling** <Ref id="8.6.7" label="§8.6.7" /> with the expanded channel count from **Local State Space Multiplier** <Ref id="8.6.6" label="§8.6.6" />.
+The calculation evaluates the matching formula of **Emergent Gauge Coupling** <Ref id="8.6.7" label="§8.6.7" /> with the expanded channel count from **Local State Space Multiplier** <Ref id="8.6.6" label="§8.6.6" />. This numerical verification is based on the following protocols:
 
 1.  **Constant Initialization:** Fix $\alpha_{\mathrm{topo}}=\ln(2)/4$ and $M=7$.
 2.  **Coupling Calculation:** Evaluate $g=\sqrt{4\pi\alpha_{\mathrm{topo}}M\rho_3^*}$ at the discrete-ensemble mean $\rho_3^*=0.0290$ and at the endpoints $0.0290\pm0.0050$.
@@ -6378,7 +6509,7 @@ PASS: Experimental value falls within the natural vacuum fluctuation range.
 ```
 
 **Conclusion:**
-The central evaluation is $g\simeq0.6649$, about $1.82\%$ above the reference. The endpoint evaluations give $[0.6048,0.7199]$, which contains $0.6530$. This is the range obtained by varying only the prescribed density over the stated interval. The calculation assigns no confidence level to that range.
+The central evaluation is $g\simeq0.6649$, about $1.82\%$ above the reference. The endpoint evaluations give $[0.6048,0.7199]$, which contains $0.6530$. This is the range obtained by varying only the prescribed density over the stated interval. The calculation assigns no confidence level to that range. The numerical results validate the derivation in the Proof.
 
 **In Plain English:**  
 Section 8.6.7.1 formalizes the properties of the QBD calculation regarding numerical consistency check.
@@ -6397,13 +6528,17 @@ Type-theoretic certification of the formal assembly deriving the emergent weak g
 3.  **Scope Boundary:** The certified numerical bracket uses the $4\pi$ spherical normalization and the Chapter 5 continuum equilibrium interval; the separate topological volume factor is bounded independently in **Validation via Lean 4 and Mathlib** <Ref id="8.6.4.2" label="§8.6.4.2" />. Loop-level renormalization-group running to the $Z$-boson mass scale remains outside this bare-coupling assembly.
 
 ```lean
-import QBDMathlib.Ch05.T5_4_2_VacuumStability
-import Mathlib.Analysis.Real.Pi.Bounds
-import QBDMathlib.Ch08.L8_6_2_ProbabilisticCouplingIdentity
-import QBDMathlib.Ch08.L8_6_3_TraceNormalization
-import QBDMathlib.Ch08.L8_6_4_GeometricNormalization
-import QBDMathlib.Ch08.L8_6_5_EntropicDimensionality
-import QBDMathlib.Ch08.L8_6_6_LocalStateSpaceMultiplier
+module
+
+public import QBDMathlib.Ch05.T5_4_2_VacuumStability
+public import Mathlib.Analysis.Real.Pi.Bounds
+public import QBDMathlib.Ch08.L8_6_2_ProbabilisticCouplingIdentity
+public import QBDMathlib.Ch08.L8_6_3_TraceNormalization
+public import QBDMathlib.Ch08.L8_6_4_GeometricNormalization
+public import QBDMathlib.Ch08.L8_6_5_EntropicDimensionality
+public import QBDMathlib.Ch08.L8_6_6_LocalStateSpaceMultiplier
+
+@[expose] public section
 
 namespace QBDMathlib.Ch08
 
@@ -6419,8 +6554,7 @@ theorem emergent_gauge_coupling {density : ℝ} (nonneg : 0 ≤ density) :
     unfold emergentCoupling
     rw [spherical_normalization, local_channel_weight]
     congr 1
-    simp [entropicScale]
-    <;> ring
+    simp [entropicScale]; ring
   refine ⟨h, ?_⟩
   rw [h, Real.sq_sqrt (by positivity)]
 
@@ -6442,11 +6576,11 @@ theorem emergent_coupling_at_equilibrium_bracket {ρ : ℝ} (nonneg : 0 ≤ ρ)
   obtain ⟨elo, ehi⟩ := entropic_scale_bracket
   have lo : (0.7515 : ℝ) ^ 2 < (4 * Real.pi * entropicScale 2 4 * 7) * ρ := calc
     _ < (4 * (3.141592 : ℝ) * 0.173286 * 7) * 0.03706 := by norm_num
-    _ ≤ _ := by gcongr <;> first | exact Real.pi_gt_d6.le | exact elo.le | exact ρlo.le
+    _ ≤ _ := by gcongr; exact Real.pi_gt_d6.le
   have hi : (4 * Real.pi * entropicScale 2 4 * 7) * ρ < (0.7518 : ℝ) ^ 2 := calc
     _ ≤ (4 * (3.141593 : ℝ) * 0.173287 * 7) * 0.03707 := by
       have entropicPos := entropic_dimensionality.2
-      gcongr <;> first | exact Real.pi_lt_d6.le | exact ehi.le | exact ρhi.le
+      gcongr; exact Real.pi_lt_d6.le
     _ < _ := by norm_num
   have formula : emergentCoupling ρ = Real.sqrt ((4 * Real.pi * entropicScale 2 4 * 7) * ρ) := by
     unfold emergentCoupling
@@ -6578,9 +6712,13 @@ Type-theoretic certification of the charged and neutral electroweak boson mass e
 3.  **Scope Boundary:** The mass ratio holds at tree level from the $2 \times 2$ neutral mass-squared matrix eigenvalues. Radiative electroweak oblique corrections ($\rho$-parameter loop shifts) remain outside this tree-level eigenvalue certificate.
 
 ```lean
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
-import QBDMathlib.Ch08.Defs
+module
+
+public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
+public import QBDMathlib.Ch08.Defs
+
+@[expose] public section
 
 namespace QBDMathlib.Ch08
 
@@ -6601,13 +6739,11 @@ theorem neutralMassSqMatrix_symm (g g' v : ℝ) : (neutralMassSqMatrix g g' v).I
   fin_cases i <;> fin_cases j <;> rfl
 
 theorem neutralMassSqMatrix_det_zero (g g' v : ℝ) : (neutralMassSqMatrix g g' v).det = 0 := by
-  simp [Matrix.det_fin_two, neutralMassSqMatrix, Matrix.smul_apply]
-  <;> ring
+  simp [Matrix.det_fin_two, neutralMassSqMatrix]; ring
 
 theorem neutralMassSqMatrix_trace (g g' v : ℝ) :
     (neutralMassSqMatrix g g' v).trace = (v ^ 2 / 4) * (g ^ 2 + g' ^ 2) := by
-  simp [Matrix.trace_fin_two, neutralMassSqMatrix, Matrix.smul_apply]
-  <;> ring
+  simp [Matrix.trace_fin_two, neutralMassSqMatrix]; ring
 
 open scoped Matrix in
 theorem photon_massless_eigenvector (g g' v : ℝ) :
@@ -6623,8 +6759,7 @@ theorem z_boson_eigenvector (g g' v : ℝ) :
   fin_cases i <;> simp [neutralMassSqMatrix, Matrix.mulVec, dotProduct, Fin.sum_univ_two] <;> ring
 
 theorem photon_z_orthogonal (g g' : ℝ) : dotProduct ![g', g] ![g, -g'] = 0 := by
-  simp [dotProduct, Fin.sum_univ_two]
-  <;> ring
+  simp [dotProduct, Fin.sum_univ_two]; ring
 
 noncomputable def wBosonMass (g v : ℝ) : ℝ := g * v / 2
 
@@ -6763,9 +6898,13 @@ Type-theoretic certification of the square-root density scaling, strict monotoni
 3.  **Scope Boundary:** The elasticity identity applies to positive anchor scales and positive local capacity. Empirical calibration of the dimensionful anchor scale to $246\ \mathrm{GeV}$ remains an external physical input.
 
 ```lean
-import Mathlib.Analysis.SpecialFunctions.Sqrt
-import Mathlib.Analysis.Calculus.Deriv.Mul
-import QBDMathlib.Ch08.Defs
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Sqrt
+public import Mathlib.Analysis.Calculus.Deriv.Mul
+public import QBDMathlib.Ch08.Defs
+
+@[expose] public section
 
 namespace QBDMathlib.Ch08
 
@@ -6922,7 +7061,7 @@ Section 8.7.5.1 formalizes the properties of the QBD proof regarding topological
 :::note[**Evaluation of Assigned Mass Ratios via Shared Density Sampling**]
 :::
 
-The calculation tests the density-dependent VEV scaling of **Dimensionful VEV Scaling** <Ref id="8.7.4" label="§8.7.4" /> within **Topological Yukawa Identity** <Ref id="8.7.5.1" label="§8.7.5.1" /> to verify cancellation of $v(\rho_3^*)$ in fermion masses:
+The calculation tests the density-dependent VEV scaling of **Dimensionful VEV Scaling** <Ref id="8.7.4.1" label="§8.7.4.1" /> within **Topological Yukawa Identity** <Ref id="8.7.5.1" label="§8.7.5.1" /> to verify cancellation of $v(\rho_3^*)$ in fermion masses is based on the following protocols:
 
 1.  **Scale Calibration:** Set $\kappa_m = 0.0001703\,\mathrm{GeV}$ per quantum and anchor $v(\rho_0) = v_{\rm calib} = 246.22\,\mathrm{GeV}$ at the discrete-ensemble mean $\rho_0 = 0.0290$.
 2.  **Complexity Assignment:** Assign representative net complexity counts $N_{\rm net} = 1, 4, 10^6$.
@@ -7008,8 +7147,12 @@ Type-theoretic certification of the topological Yukawa coupling identity, monoto
 3.  **Scope Boundary:** Ratio invariance holds for fermions sharing a common nonzero mass conversion and reservoir scale. Flavor-mixing CKM and PMNS matrices remain outside this diagonal Yukawa-ratio certificate.
 
 ```lean
-import QBDMathlib.Ch08.Defs
-import QBDMathlib.Ch07.T7_4_2_TopologicalMassFunctional
+module
+
+public import QBDMathlib.Ch08.Defs
+public import QBDMathlib.Ch07.T7_4_2_TopologicalMassFunctional
+
+@[expose] public section
 
 namespace QBDMathlib.Ch08
 
@@ -7201,14 +7344,18 @@ Type-theoretic certification of the implicit equilibrium-root sensitivity, logar
 3.  **Scope Boundary:** The sensitivity results assume a differentiable simple-root branch and yield first-order relative error bounds. Full nonlinear covariance-based uncertainty propagation remains outside this first-order calculus certificate.
 
 ```lean
-import QBDMathlib.Ch05.T5_4_2_VacuumStability
-import QBDMathlib.Ch08.L8_7_3_BosonMassPrediction
-import QBDMathlib.Ch08.L8_7_4_DimensionfulVEVScaling
-import QBDMathlib.Ch08.Defs
-import Mathlib.Analysis.Calculus.Deriv.Prod
-import Mathlib.Analysis.Calculus.Deriv.Comp
-import Mathlib.Analysis.SpecialFunctions.Sqrt
-import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+module
+
+public import QBDMathlib.Ch05.T5_4_2_VacuumStability
+public import QBDMathlib.Ch08.L8_7_3_BosonMassPrediction
+public import QBDMathlib.Ch08.L8_7_4_DimensionfulVEVScaling
+public import QBDMathlib.Ch08.Defs
+public import Mathlib.Analysis.Calculus.Deriv.Prod
+public import Mathlib.Analysis.Calculus.Deriv.Comp
+public import Mathlib.Analysis.SpecialFunctions.Sqrt
+public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+
+@[expose] public section
 
 open scoped Topology
 
@@ -7284,7 +7431,6 @@ theorem relative_quadrature_product {c x y : ℝ} (hc : c ≠ 0) (hx : x ≠ 0) 
     ((c * y * σx) ^ 2 + (c * x * σy) ^ 2) / (c * x * y) ^ 2 =
       (σx / x) ^ 2 + (σy / y) ^ 2 := by
   field_simp
-  <;> ring
 
 theorem relative_quadrature_w_mass {g v : ℝ} (hg : g ≠ 0) (hv : v ≠ 0) (σg σv : ℝ) :
     (((v / 2) * σg) ^ 2 + ((g / 2) * σv) ^ 2) / wBosonMass g v ^ 2 =
@@ -7449,10 +7595,14 @@ Type-theoretic certification of the formal assembly uniting boson mass eigenvalu
 3.  **Scope Boundary:** The assembly certifies tree-level mass relations and first-order sensitivities given positive anchors and differentiable equilibrium branches. Numerical experimental calibration and higher-loop radiative corrections remain outside this formal assembly.
 
 ```lean
-import QBDMathlib.Ch08.L8_7_3_BosonMassPrediction
-import QBDMathlib.Ch08.L8_7_4_DimensionfulVEVScaling
-import QBDMathlib.Ch08.L8_7_5_TopologicalYukawaIdentity
-import QBDMathlib.Ch08.L8_7_6_SensitivityAndErrorPropagation
+module
+
+public import QBDMathlib.Ch08.L8_7_3_BosonMassPrediction
+public import QBDMathlib.Ch08.L8_7_4_DimensionfulVEVScaling
+public import QBDMathlib.Ch08.L8_7_5_TopologicalYukawaIdentity
+public import QBDMathlib.Ch08.L8_7_6_SensitivityAndErrorPropagation
+
+@[expose] public section
 
 namespace QBDMathlib.Ch08
 

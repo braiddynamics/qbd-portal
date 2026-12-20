@@ -1,4 +1,8 @@
-import QBD.Ch02.L2_7_4_BoundedReverseWitnessMisses
+module
+
+public import QBD.Ch02.L2_7_4_BoundedReverseWitnessMisses
+
+@[expose] public section
 
 namespace QBD.Ch03
 
@@ -26,7 +30,7 @@ theorem conditional_conflict_diameter_tail (degree m : Nat) (p mass : Rat) (posi
 variable {N : Nat}
 
 /-- Continue a walk while excluding every occurrence of the preceding vertex. -/
-private def walkExtensions (neighbors : Fin N → List (Fin N)) (previous current : Fin N) :
+def walkExtensions (neighbors : Fin N → List (Fin N)) (previous current : Fin N) :
     Nat → List (List (Fin N))
   | 0 => [[current]]
   | steps + 1 => ((neighbors current).filter (· != previous)).flatMap fun next =>

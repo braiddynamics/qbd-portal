@@ -1,5 +1,9 @@
-import QBD.Ch06.Defs
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
+module
+
+public import QBD.Ch06.Defs
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+
+@[expose] public section
 
 namespace QBDMathlib.Ch06
 

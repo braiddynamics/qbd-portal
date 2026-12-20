@@ -204,7 +204,7 @@ Section 13.1.3.2 formalizes the properties of the QBD type-theoretic regarding v
 
 ### 13.1.4 Lemma: Stationary Slot Flux {#13.1.4}
 
-:::info[**Decomposition of the Global Flux Balance Equation into Independent Directional Conservation Laws via Maximum-Entropy**]
+:::info[**Vanishing Slotwise Expected Increments and Directional Flux Sums from an Invariant Law**]
 :::
 
 Let $\pi$ be an invariant law for the graph tick on fixed potential directed slots, with integrable incoming and outgoing degrees. Then $T_{ab}=0$ for each slot, and the incoming and outgoing sums vanish separately (**Discrete Stress-Energy Tensor** <Ref id="13.1.1" label="§13.1.1" />).
@@ -216,7 +216,7 @@ Section 13.1.4 formalizes the properties of the QBD lemma regarding stationary s
 
 ### 13.1.4.1 Proof: Stationary Slot Flux {#13.1.4.1}
 
-:::tip[**Formal Demonstration of the Independence of Incoming and Outgoing Flux Constraints via the Analysis of Entropic Penalties**]
+:::tip[**Formal Derivation of Separate Outgoing and Incoming Flux Cancellation from Invariant Slot Expectations**]
 :::
 
 **I. Invariant law**
@@ -275,7 +275,7 @@ Type-theoretic certification of the separate vanishing of outgoing and incoming 
 
 1.  **Model:** A finite single-tick stochastic rewrite model satisfying slot-level stationarity, where expected birth and death probabilities balance on every directed slot.
 2.  **Certified Claims:** Slot-level stationarity forces the discrete stress-energy to vanish on every ordered pair $(a, b)$, which in turn forces both the outgoing flux sum $\sum_b T_{ab}$ and the incoming flux sum $\sum_b T_{ba}$ to vanish separately at every vertex.
-3.  **Scope Boundary:** Separate outgoing and incoming flux cancellation is conditional on slot-level stationarity (detailed balance per slot) rather than global degree stationarity alone.
+3.  **Scope Boundary:** Separate outgoing and incoming flux cancellation is conditional on slot-level stationarity under an invariant law rather than global degree stationarity alone; pairwise detailed balance (time-reversibility between graph states) is a stronger condition not assumed or proved here.
 
 ```lean
 module
@@ -841,7 +841,7 @@ Equil: Total edges at end: 4
 ```
 
 **Conclusion:**
-The finite run gives maximum absolute outgoing and incoming sums of $0.005$ each, with $\left|\sum_b(T_{ab}+T_{ba})\right|\le0.01$ by the triangle inequality. The final edge count is four. The entries $T_{0,1}=-0.005$ and $T_{2,4}=0.005$ are signed proposal-count averages for this run. Exact vanishing in the ensemble identity uses invariance of the graph law (**Stationary Slot Flux** <Ref id="13.1.4" label="§13.1.4" />).
+The finite run gives maximum absolute outgoing and incoming sums of $0.005$ each, with $\left|\sum_b(T_{ab}+T_{ba})\right|\le0.01$ by the triangle inequality. The final edge count is four. The entries $T_{0,1}=-0.005$ and $T_{2,4}=0.005$ are signed proposal-count averages for this run. Exact vanishing in the ensemble identity uses invariance of the graph law (**Stationary Slot Flux** <Ref id="13.1.4" label="§13.1.4" />). The numerical results validate the derivation in the Proof.
 
 **In Plain English:**  
 Section 13.1.6.1 formalizes the properties of the QBD calculation regarding flux conservation verification.
@@ -1888,7 +1888,11 @@ Section 13.2.7 formalizes the properties of the QBD corollary regarding immunity
 :::note[**Numerical Evaluation of Ultracold Neutron Decoherence Suppression and Closed-Loop Orbital Work via Discrete Discreteness Ratios**]
 :::
 
-Verification of the quantum coherence persistence and conservative mechanics established in **Emergent Field Equations** <Ref id="13.2.2" label="§13.2.2" /> and **Variational Action Principle** <Ref id="13.2.3" label="§13.2.3" /> is based on the following numerical script:
+Verification of the quantum coherence persistence and conservative mechanics established in **Emergent Field Equations** <Ref id="13.2.6" label="§13.2.6" /> and **Variational Action Principle** <Ref id="13.2.3" label="§13.2.3" /> is based on the following protocols:
+
+1.  **Initialization:** The script assigns the discrete spacetime scale and ultracold neutron bounce parameters.
+2.  **Execution:** The solver evaluates decoherence suppression ratios and closed-loop orbital work residuals.
+3.  **Metric:** The procedure compares both residuals against experimental bounds to test conservative mechanics.
 
 ```python
 """
@@ -2947,7 +2951,7 @@ Section 13.3.6 formalizes the properties of the QBD proof regarding discrete div
 :::note[**Evaluation of Finite-Graph Divergence via a Skew Cycle-Current Proxy**]
 :::
 
-This calculation tests finite-graph cancellation for a skew cycle-current proxy. For a three-vertex circulation, Lean 4 Core proves the same cancellation (**Emergent Field Equations** <Ref id="13.2.6.2" label="§13.2.6.2" />).
+This calculation tests finite-graph cancellation for a skew cycle-current proxy. For a three-vertex circulation, Lean 4 Core proves the same cancellation (**Discrete Divergence-Free Geometry** <Ref id="13.3.6" label="§13.3.6" />). This numerical verification is based on the following protocols:
 
 1.  **Conserved Flux Generation:** The algorithm constructs regular graphs and injects strictly conserved stress-energy flux configurations generated from closed cycle flows.
 2.  **Proxy Construction:** The protocol multiplies the conserved flux by the Einstein-Hilbert coupling constant to form a skew proxy.
@@ -3037,7 +3041,7 @@ RESULT: Divergence vanishes to machine precision.
 ```
 
 **Conclusion:**
-The skew proxy has zero row sums up to floating-point roundoff at the tested sizes because each cycle contributes equal incoming and outgoing flux at every vertex it visits. The thermodynamic-limit result for the symmetric Einstein tensor uses the uniform bound in **Bianchi Error Scaling** <Ref id="13.3.5" label="§13.3.5" />.
+The skew proxy has zero row sums up to floating-point roundoff at the tested sizes because each cycle contributes equal incoming and outgoing flux at every vertex it visits. The thermodynamic-limit result for the symmetric Einstein tensor uses the uniform bound in **Bianchi Error Scaling** <Ref id="13.3.5" label="§13.3.5" />. The numerical results validate the derivation in the Proof.
 
 **In Plain English:**  
 Section 13.3.6.1 formalizes the properties of the QBD calculation regarding bianchi error scaling.

@@ -1,5 +1,9 @@
-import QBD.Ch07.L7_2_3_ForbiddenOccupancy
-import QBDMathlib.Ch07.Defs
+module
+
+public import QBD.Ch07.L7_2_3_ForbiddenOccupancy
+public import QBDMathlib.Ch07.Defs
+
+@[expose] public section
 
 namespace QBDMathlib.Ch07
 

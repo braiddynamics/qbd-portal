@@ -1,4 +1,8 @@
-import QBD.Ch01.L1_3_6_BackwardAccumulation
+module
+
+public import QBD.Ch01.L1_3_6_BackwardAccumulation
+
+@[expose] public section
 
 namespace QBD.Ch01
 

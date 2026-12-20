@@ -1,4 +1,8 @@
-import QBD.Ch02.L2_3_5_LexicographicPotential
+module
+
+public import QBD.Ch02.L2_3_5_LexicographicPotential
+
+@[expose] public section
 
 namespace QBD.Ch02
 

@@ -1,4 +1,8 @@
-import QBD.Ch06.ThreeStrand
+module
+
+public import QBD.Ch06.ThreeStrand
+
+@[expose] public section
 
 namespace QBD.Ch06
 

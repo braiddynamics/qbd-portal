@@ -1,4 +1,8 @@
-import QBD.Ch03.L3_5_3_ConfigurationSpaceValidity
+module
+
+public import QBD.Ch03.L3_5_3_ConfigurationSpaceValidity
+
+@[expose] public section
 
 namespace QBD.Ch03
 

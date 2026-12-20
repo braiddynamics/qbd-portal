@@ -1,5 +1,9 @@
-import QBDMathlib.Ch06.Defs
-import Mathlib.Analysis.SpecificLimits.Basic
+module
+
+public import QBDMathlib.Ch06.Defs
+public import Mathlib.Analysis.SpecificLimits.Basic
+
+@[expose] public section
 
 open Filter Asymptotics
 open scoped Topology

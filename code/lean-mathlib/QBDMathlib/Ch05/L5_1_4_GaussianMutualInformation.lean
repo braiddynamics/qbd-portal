@@ -1,6 +1,10 @@
-import QBDMathlib.Ch05.Defs
-import QBDMathlib.Ch05.GaussianEntropy
-import Mathlib.LinearAlgebra.Matrix.SchurComplement
+module
+
+public import QBDMathlib.Ch05.Defs
+public import QBDMathlib.Ch05.GaussianEntropy
+public import Mathlib.LinearAlgebra.Matrix.SchurComplement
+
+@[expose] public section
 
 open Matrix MeasureTheory ProbabilityTheory WithLp
 open scoped BigOperators MatrixOrder Matrix.Norms.L2Operator
@@ -123,7 +127,6 @@ theorem gaussian_block_entropy_identity {I J : Type*} [Fintype I] [Fintype J]
   rw [log_gaussian_det_product L hL, log_gaussian_det_product R hR,
     log_gaussian_det_product joint hJoint,
     Fintype.card_sum, Nat.cast_add, hlog]
-  change _ = -(1 / 2) * Real.log B.det
   ring
 
 /-- Gaussian block mutual information and its singular-value bound, derived
@@ -171,7 +174,7 @@ theorem multivariate_gaussian_entropy {I : Type*} [Fintype I] [DecidableEq I]
       Measure.map_map (by fun_prop) (by fun_prop)]
     congr 1
 
-private theorem gram_posSemidef {I J : Type*} [Fintype I] (M : Matrix I J ℝ) :
+theorem gram_posSemidef {I J : Type*} [Fintype I] (M : Matrix I J ℝ) :
     (M.transpose * M).PosSemidef := by
   simpa only [Matrix.conjTranspose_eq_transpose_of_trivial] using
     Matrix.posSemidef_conjTranspose_mul_self M

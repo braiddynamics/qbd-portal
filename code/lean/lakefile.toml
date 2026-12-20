@@ -2,5 +2,10 @@ name = "qbd"
 version = "0.1.0"
 defaultTargets = ["QBD"]
 
+[leanOptions]
+warningAsError = true
+linter.unusedVariables = true
+linter.unusedSectionVars = true
+
 [[lean_lib]]
 name = "QBD"

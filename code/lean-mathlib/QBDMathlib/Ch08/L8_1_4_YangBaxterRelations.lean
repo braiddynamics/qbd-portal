@@ -1,6 +1,10 @@
-import QBD.Ch08.L8_1_4_YangBaxterRelations
-import QBDMathlib.Ch08.Defs
-import Mathlib.Tactic.FinCases
+module
+
+public import QBD.Ch08.L8_1_4_YangBaxterRelations
+public import QBDMathlib.Ch08.Defs
+public import Mathlib.Tactic.FinCases
+
+@[expose] public section
 
 namespace QBDMathlib.Ch08
 

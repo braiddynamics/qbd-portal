@@ -1,5 +1,9 @@
-import Mathlib.Probability.Distributions.Gaussian.Multivariate
-import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
+module
+
+public import Mathlib.Probability.Distributions.Gaussian.Multivariate
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
+
+@[expose] public section
 
 open MeasureTheory ProbabilityTheory Matrix Set
 open scoped ENNReal
@@ -49,8 +53,7 @@ theorem standard_gaussian_entropy :
     rw [integral_add (integrable_const _) (standard_square_integrable.div_const _),
       integral_div (2 : ℝ) (fun x : ℝ => x ^ 2), integral_const, standard_gaussian_second_moment_measure,
       Real.log_mul (by positivity) (Real.exp_pos _).ne', Real.log_exp]
-    simp
-    <;> ring
+    simp; ring
   rw [integral_gaussianReal_eq_integral_smul (μ := 0) (v := 1) one_ne_zero] at h
   simpa [smul_eq_mul, mul_neg] using h
 
@@ -178,8 +181,7 @@ theorem gaussian_factor_entropy {I : Type*} [Fintype I] [DecidableEq I]
       (by fun_prop), integral_add (integrable_const _) (standard_square_integrable.div_const _),
       integral_div (2 : ℝ) (fun x : ℝ => x ^ 2), integral_const, standard_gaussian_second_moment_measure,
       Real.log_mul (by positivity) (Real.exp_pos _).ne', Real.log_exp]
-    simp
-    <;> ring
+    simp; ring
   unfold gaussianFactorEntropy gaussianFactorLaw
   change (∫ y, -Real.log (gaussianFactorPDF L y) ∂m.map (toLin' L)) = _
   have measurableLog : Measurable (fun y => -Real.log (gaussianFactorPDF L y)) :=
@@ -192,8 +194,7 @@ theorem gaussian_factor_entropy {I : Type*} [Fintype I] [DecidableEq I]
   rw [Matrix.det_mul, Matrix.det_transpose, ← sq, ← sq_abs L.det,
     Real.log_mul (show (2 * Real.pi * Real.exp 1) ^ Fintype.card I ≠ 0 by positivity)
       (show |L.det| ^ 2 ≠ 0 by positivity), Real.log_pow, Real.log_pow]
-  simp [integral_const, nsmul_eq_mul]
-  <;> ring
+  simp [integral_const, nsmul_eq_mul]; ring
 
 end
 

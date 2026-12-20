@@ -1,4 +1,8 @@
-import QBD.Ch02.L2_7_4_BoundedReverseWitnessMisses
+module
+
+public import QBD.Ch02.L2_7_4_BoundedReverseWitnessMisses
+
+@[expose] public section
 
 namespace QBD.Ch03
 

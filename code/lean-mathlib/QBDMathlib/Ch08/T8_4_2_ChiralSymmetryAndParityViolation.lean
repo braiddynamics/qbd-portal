@@ -1,8 +1,12 @@
-import QBD.Ch08.L8_4_3_ChiralStability
-import QBDMathlib.Ch08.L8_4_4_WeakAlgebraEmergence
-import QBDMathlib.Ch08.L8_4_5_RightHandedRejection
-import QBDMathlib.Ch08.L8_4_6_TopologicalParityViolation
-import QBD.Ch08.L8_4_7_MirrorPUCViolation
+module
+
+public import QBD.Ch08.L8_4_3_ChiralStability
+public import QBDMathlib.Ch08.L8_4_4_WeakAlgebraEmergence
+public import QBDMathlib.Ch08.L8_4_5_RightHandedRejection
+public import QBDMathlib.Ch08.L8_4_6_TopologicalParityViolation
+public import QBD.Ch08.L8_4_7_MirrorPUCViolation
+
+@[expose] public section
 
 open QBD QBD.Ch08
 

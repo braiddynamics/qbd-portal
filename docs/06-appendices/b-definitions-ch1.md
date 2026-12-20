@@ -437,7 +437,11 @@ Type-theoretic certification of the discrete counting and quadratic horizon boun
 3.  **Scope Boundary:** Uniform degree bounds and at-most-linear vertex growth are supplied as discrete hypotheses. Real-valued Shannon entropy bounds and the entropy chain rule are certified separately in **Type-Theoretic Validation via Lean 4 and Mathlib** <Ref id="1.3.5.3" label="§1.3.5.3" />.
 
 ```lean
-import QBD.Ch01.Defs
+module
+
+public import QBD.Ch01.Defs
+
+@[expose] public section
 
 namespace QBD.Ch01
 
@@ -789,7 +793,12 @@ Type-theoretic certification of the real-valued Shannon entropy bounds and chain
 3.  **Scope Boundary:** Finite probability weights and conditional fiber distributions are supplied as discrete real inputs. Differential entropy on continuous state spaces remains outside this finite-support certificate.
 
 ```lean
-import QBDMathlib.Core.Entropy
+module
+
+public import QBDMathlib.Core.Entropy
+public import Mathlib.Algebra.BigOperators.Field
+
+@[expose] public section
 
 namespace QBDMathlib.Ch01
 
@@ -889,7 +898,7 @@ theorem shannon_bits_chain_rule (p : FiniteLaw (X × Y)) :
     have := p.total
     rw [Fintype.sum_prod_type] at this
     simp at this
-  letI : Nonempty Y := someY
+  let : Nonempty Y := someY
   let K (x : X) : FiniteLaw Y :=
     if hx : a.weight x = 0 then
       ⟨fun _ => (Fintype.card Y : ℝ)⁻¹, fun _ => by positivity,
@@ -903,7 +912,7 @@ theorem shannon_bits_chain_rule (p : FiniteLaw (X × Y)) :
       change p.weight (x,y) ≤ a.weight x at px
       have alsoZero := le_antisymm (px.trans_eq zero) (p.nonneg _)
       simp [zero, alsoZero]
-    · simp only [K, dif_neg zero]
+    · simp only [K, dite_eq_right zero]
       rw [mul_div_left_comm, div_self zero, mul_one]
   have chain := trajectory_entropy_chain_rule a K
   rw [joint] at chain
@@ -1066,8 +1075,12 @@ Type-theoretic certification of the occurrence accumulation, edge-count balance,
 3.  **Scope Boundary:** The active-tick bound is instantiated directly on concrete finite causal-graph substrate trajectories. Real-valued conditional Shannon entropy summation remains outside this combinatorial Core certificate.
 
 ```lean
-import QBD.Ch01.T1_5_4_VacuumRepertoire
-import QBD.Ch01.Defs
+module
+
+public import QBD.Ch01.T1_5_4_VacuumRepertoire
+public import QBD.Ch01.Defs
+
+@[expose] public section
 
 namespace QBD.Ch01
 
@@ -1326,7 +1339,7 @@ structure SubstrateTrajectory (N : Nat) where
   initial_valid : initial.Valid
   choose : (t : LogicalTime) → (G : CausalGraphSubstrate N) → Option (ElementaryTaskSpace G)
 
-private def applyOptionalEdit {N : Nat} {G : CausalGraphSubstrate N}
+def applyOptionalEdit {N : Nat} {G : CausalGraphSubstrate N}
     (task : Option (ElementaryTaskSpace G)) : CausalGraphSubstrate N :=
   match task with
   | none => G
@@ -1347,22 +1360,22 @@ theorem SubstrateTrajectory.state_valid {N : Nat} (traj : SubstrateTrajectory N)
     | none => exact ih
     | some task => exact task.apply_valid ih
 
-private def editRecords {N : Nat} {G : CausalGraphSubstrate N} :
+def editRecords {N : Nat} {G : CausalGraphSubstrate N} :
     Option (ElementaryTaskSpace G) → List (CreationOccurrence N)
   | some ⟨.add u v, _⟩ => [⟨(u, v), G.tick + 1, newCreationHeight G.snapshot u⟩]
   | _ => []
 
-private def editInsertions {N : Nat} {G : CausalGraphSubstrate N} :
+def editInsertions {N : Nat} {G : CausalGraphSubstrate N} :
     Option (ElementaryTaskSpace G) → Nat
   | some ⟨.add _ _, _⟩ => 1
   | _ => 0
 
-private def editDeletions {N : Nat} {G : CausalGraphSubstrate N} :
+def editDeletions {N : Nat} {G : CausalGraphSubstrate N} :
     Option (ElementaryTaskSpace G) → Nat
   | some ⟨.del _ _, _⟩ => 1
   | _ => 0
 
-private theorem nodup_of_key_nodup {α β : Type} (key : α → β) {xs : List α}
+theorem nodup_of_key_nodup {α β : Type} (key : α → β) {xs : List α}
     (unique : (xs.map key).Nodup) : xs.Nodup := by
   induction xs with
   | nil => simp
@@ -1543,7 +1556,11 @@ Type-theoretic certification of the adjacency recurrence and ledger separation c
 3.  **Scope Boundary:** The vertex set cardinality is held fixed and recurrence applies strictly to the asymmetric loop-free adjacency projection. Dynamical transition probabilities and variable-vertex state spaces remain outside this finite combinatorial certificate.
 
 ```lean
-import QBD.Ch01.L1_3_6_BackwardAccumulation
+module
+
+public import QBD.Ch01.L1_3_6_BackwardAccumulation
+
+@[expose] public section
 
 namespace QBD.Ch01
 
@@ -1730,7 +1747,11 @@ Type-theoretic certification of the sequential step bound and exclusion of unbou
 3.  **Scope Boundary:** Step endpoints and minimum durations are modeled in discrete natural-number duration units with a stipulated positive lower bound. Real-valued ordered step intervals and Archimedean infinite-supertask exclusion are certified separately in **Type-Theoretic Validation via Lean 4 and Mathlib** <Ref id="1.3.8.3" label="§1.3.8.3" />.
 
 ```lean
-import QBD.Ch01.Defs
+module
+
+public import QBD.Ch01.Defs
+
+@[expose] public section
 
 namespace QBD.Ch01
 
@@ -1815,9 +1836,13 @@ Type-theoretic certification of the real-valued step-interval bound, Archimedean
 3.  **Scope Boundary:** The positive real duration floor per step is supplied as an explicit hypothesis. Relativistic coordinate transformations and continuous-field proper-time metrics remain outside this real-interval certificate.
 
 ```lean
-import QBD.Ch01.Defs
-import Mathlib.Algebra.Order.Archimedean.Real.Basic
-import Mathlib.Tactic.Linarith
+module
+
+public import QBD.Ch01.Defs
+public import Mathlib.Algebra.Order.Archimedean.Real.Basic
+public import Mathlib.Tactic.Linarith
+
+@[expose] public section
 
 namespace QBDMathlib.Ch01
 
@@ -1969,7 +1994,11 @@ Type-theoretic certification of the comb and binary-tree capacity bounds establi
 3.  **Scope Boundary:** Injectivity of the present-state encoding and retention of the specified comb or binary branch alternatives are supplied as explicit premises. Relating branch depth to elapsed logical ticks requires separate dynamical assumptions outside this combinatorial certificate.
 
 ```lean
-import QBD.Ch01.Defs
+module
+
+public import QBD.Ch01.Defs
+
+@[expose] public section
 
 namespace QBD.Ch01
 
@@ -2221,9 +2250,13 @@ Type-theoretic certification of the zero-probability departure result establishe
 3.  **Scope Boundary:** The probability proof starts from the stated time-homogeneous holding recurrence on a countable state space. External schedule changes that violate time homogeneity remain outside this measure-theoretic certificate.
 
 ```lean
-import Mathlib.MeasureTheory.Measure.Typeclasses.Probability
-import Mathlib.MeasureTheory.Measure.Real
-import Mathlib.Analysis.SpecificLimits.Basic
+module
+
+public import Mathlib.MeasureTheory.Measure.Typeclasses.Probability
+public import Mathlib.MeasureTheory.Measure.Real
+public import Mathlib.Analysis.SpecificLimits.Basic
+
+@[expose] public section
 
 open MeasureTheory Filter Set
 open scoped ENNReal Topology
@@ -2438,11 +2471,15 @@ Type-theoretic certification of the complete finitary assembly and schedule cont
 3.  **Scope Boundary:** Present-state encoding injectivity and schedule consistency premises are supplied as discrete hypotheses. Real-valued Shannon entropy, real Archimedean supertask exclusion, and the two-sided Markov departure result are certified separately in their companion Mathlib validations.
 
 ```lean
-import QBD.Ch01.L1_3_5_FiniteInformationSubstrate
-import QBD.Ch01.L1_3_6_BackwardAccumulation
-import QBD.Ch01.L1_3_7_FiniteStateRecurrence
-import QBD.Ch01.L1_3_8_SupertaskImpossibility
-import QBD.Ch01.L1_3_9_FiniteHistoryCapacity
+module
+
+public import QBD.Ch01.L1_3_5_FiniteInformationSubstrate
+public import QBD.Ch01.L1_3_6_BackwardAccumulation
+public import QBD.Ch01.L1_3_7_FiniteStateRecurrence
+public import QBD.Ch01.L1_3_8_SupertaskImpossibility
+public import QBD.Ch01.L1_3_9_FiniteHistoryCapacity
+
+@[expose] public section
 
 namespace QBD.Ch01
 
@@ -2753,7 +2790,11 @@ Type-theoretic certification of the self-loop fixed-point obstruction, timestamp
 3.  **Scope Boundary:** Self-loop exclusion is certified both algebraically and directly for timestamped graphs obeying causal birth rules. Concrete constructor proposal filtering is verified separately in Chapter 2.
 
 ```lean
-import QBD.Ch01.Defs
+module
+
+public import QBD.Ch01.Defs
+
+@[expose] public section
 
 namespace QBD.Ch01
 
@@ -2938,7 +2979,11 @@ Type-theoretic certification of the sequential chain bounds and transitive heigh
 3.  **Scope Boundary:** Direct predecessor membership in each creation snapshot and the source-maximum recurrence are supplied as structural premises. Spatial walks whose edges were created out of chronological sequence lie outside this dependency-order certificate.
 
 ```lean
-import QBD.Ch01.Defs
+module
+
+public import QBD.Ch01.Defs
+
+@[expose] public section
 
 namespace QBD.Ch01
 
@@ -3184,7 +3229,11 @@ Type-theoretic certification of the pointwise minimality and uniqueness claims e
 3.  **Scope Boundary:** Strict birth-tick precedence across direct dependencies and the source-maximum recurrence are supplied as explicit premises. Rescheduling protocols that alter snapshot membership lie outside this order-theoretic certificate.
 
 ```lean
-import QBD.Ch01.Defs
+module
+
+public import QBD.Ch01.Defs
+
+@[expose] public section
 
 namespace QBD.Ch01
 
@@ -3322,10 +3371,14 @@ Type-theoretic certification of the causal order synthesis and concrete substrat
 3.  **Scope Boundary:** Both abstract occurrence posets and concrete causal-graph substrate ledgers are certified. Spatial cycle dynamics under concurrent chord batches are formalized separately in Chapter 2.
 
 ```lean
-import QBD.Ch01.L1_3_6_BackwardAccumulation
-import QBD.Ch01.L1_4_6_TimestampIrreflexivity
-import QBD.Ch01.L1_4_7_TransitiveCausalMonotonicity
-import QBD.Ch01.L1_4_8_LeastAdmissibleHeight
+module
+
+public import QBD.Ch01.L1_3_6_BackwardAccumulation
+public import QBD.Ch01.L1_4_6_TimestampIrreflexivity
+public import QBD.Ch01.L1_4_7_TransitiveCausalMonotonicity
+public import QBD.Ch01.L1_4_8_LeastAdmissibleHeight
+
+@[expose] public section
 
 namespace QBD.Ch01
 
@@ -3676,7 +3729,11 @@ Type-theoretic certification of the incidence dynamics and dynamic-carrier prese
 3.  **Scope Boundary:** Carrier preservation holds across legal elementary addition and deletion traces without standalone vertex creation. Dynamical transition weights remain outside this kinematic Core certificate.
 
 ```lean
-import QBD.Ch01.Defs
+module
+
+public import QBD.Ch01.Defs
+
+@[expose] public section
 
 namespace QBD.Ch01
 
@@ -4077,7 +4134,11 @@ Type-theoretic certification of the active-field rollback identities and substra
 3.  **Scope Boundary:** Active-field restoration requires saved rollback heights, whereas unrecorded re-insertion alters heights and full substrate add-then-delete strictly grows the ledger. Dynamical transition probabilities remain outside this kinematic Core check.
 
 ```lean
-import QBD.Ch01.Defs
+module
+
+public import QBD.Ch01.Defs
+
+@[expose] public section
 
 namespace QBD.Ch01
 
@@ -4281,8 +4342,12 @@ Type-theoretic certification of the finite composition, ledger monotonicity, and
 3.  **Scope Boundary:** Initial substrate validity and per-step legality are supplied as discrete structural hypotheses on a fixed ambient vertex set. Thermodynamic selection weights and variable-vertex extensions remain outside this kinematic Core certificate.
 
 ```lean
-import QBD.Ch01.L1_5_5_RelationalVertexEmergence
-import QBD.Ch01.L1_5_6_ReversibilityOfPrimitives
+module
+
+public import QBD.Ch01.L1_5_5_RelationalVertexEmergence
+public import QBD.Ch01.L1_5_6_ReversibilityOfPrimitives
+
+@[expose] public section
 
 namespace QBD.Ch01
 

@@ -1,6 +1,10 @@
-import QBD.Ch07.L7_1_3_UnitaryTwistAnticommutation
-import QBDMathlib.Ch07.Defs
-import Mathlib.Tactic.FinCases
+module
+
+public import QBD.Ch07.L7_1_3_UnitaryTwistAnticommutation
+public import QBDMathlib.Ch07.Defs
+public import Mathlib.Tactic.FinCases
+
+@[expose] public section
 
 open QBD.Ch07
 

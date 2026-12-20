@@ -1,5 +1,9 @@
-import QBDMathlib.Ch08.T8_2_2_AdjacentGeneratorClosure
-import QBDMathlib.Ch07.L7_1_3_UnitaryTwistAnticommutation
+module
+
+public import QBDMathlib.Ch08.T8_2_2_AdjacentGeneratorClosure
+public import QBDMathlib.Ch07.L7_1_3_UnitaryTwistAnticommutation
+
+@[expose] public section
 
 namespace QBDMathlib.Ch08
 

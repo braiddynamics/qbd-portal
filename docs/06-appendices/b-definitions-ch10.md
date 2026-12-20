@@ -2826,7 +2826,7 @@ Section 10.3.5.1 formalizes the properties of the QBD proof regarding thermodyna
 :::note[**Evaluation of Syndrome Collisions via a Single Geometric Check**]
 :::
 
-The fixture uses the relative syndrome rule of **Syndrome Flipping** <Ref id="10.3.3" label="§10.3.3" /> and illustrates why the low-weight criterion in **Minimum Weight** <Ref id="10.3.4" label="§10.3.4" /> needs the full check family.
+The fixture uses the relative syndrome rule of **Syndrome Flipping** <Ref id="10.3.3.1" label="§10.3.3.1" /> and illustrates why the low-weight criterion in **Minimum Weight** <Ref id="10.3.4" label="§10.3.4" /> needs the full check family. This numerical verification is based on the following protocols:
 
 1.  **State Initialization:** Use $|111\rangle$ with baseline sign $-1$ for the unsigned geometric check $Z_0Z_1Z_2$.
 2.  **Error Application:** Apply each listed Pauli independently to that same initial state.
@@ -2868,7 +2868,7 @@ X0 X1 check sign: -1
 ```
 
 **Conclusion:**
-Both $X_0$ and $X_1$ flip the check to $+1$, so the check detects them but cannot distinguish them. The identity, $Z_0$, and $X_0X_1$ all give the baseline sign $-1$. This tests one check. The distance of a specified physical code depends on its full check family and the action of its low-weight zero-syndrome errors.
+Both $X_0$ and $X_1$ flip the check to $+1$, so the check detects them but cannot distinguish them. The identity, $Z_0$, and $X_0X_1$ all give the baseline sign $-1$. This tests one check. The distance of a specified physical code depends on its full check family and the action of its low-weight zero-syndrome errors. The numerical results validate the derivation in the Proof.
 
 **In Plain English:**  
 Section 10.3.5.2 formalizes the properties of the QBD calculation regarding code distance verification.
@@ -4632,7 +4632,7 @@ Section 10.6.4 formalizes the properties of the QBD proof regarding hadamard gat
 :::note[**Evaluation of Driven Populations and Coherence via a Two-Level Model**]
 :::
 
-The example uses the distinction between the active pulse and undriven relaxation in **Hadamard Gate** <Ref id="10.6.4" label="§10.6.4" />. It assigns constant dissipation rather than a temperature-dependent history of the form considered in **Temperature Control** <Ref id="10.6.2" label="§10.6.2" />.
+The example uses the distinction between the active pulse and undriven relaxation in **Hadamard Gate** <Ref id="10.6.4" label="§10.6.4" />. It assigns constant dissipation rather than a temperature-dependent history of the form considered in **Temperature Control** <Ref id="10.6.2" label="§10.6.2" />. This numerical verification is based on the following protocols:
 
 1.  **State Initialization:** Start from the pure state $|0\rangle\langle0|$.
 2.  **Driven Evolution:** Integrate with $\hbar=1$, Hamiltonian $(\Omega/2)Y$, $\Omega=10$, and two fixed raising and lowering jump rates $\Gamma=0.1$ over $0\le t\le0.2$.
@@ -5306,7 +5306,7 @@ The **T-Gate Process**, denoted $\mathcal{R}_T$, is defined as a composite seque
 2.  **Self-Braiding:** A topological transport phase where the loop encircles a single strand of the target ribbon and passes through the framing, realizing a geometric half-Dehn twist.
 3.  **Loop Annihilation:** An inverse rewrite process that de-allocates the temporary loop, returning the graph to vacuum while retaining the accumulated geometric phase on the target qubit.
 
-The excerpt formalizes the resulting logical phase gate. The three-stage PUC-compliant graph process has no corresponding Lean definition.
+The excerpt formalizes the resulting logical phase matrix `gateT` alone, not the physical three-stage graph slice or its history record action. Establishing endpoint adjacency across nucleation and annihilation, exact height restoration on the physical graph, coherent relative phase on the target logical qubit, and whether the accompanying record is retained or traced out requires separate lift and record conditions (**Compatible Isometric Lift** <Ref id="17.1.2" label="§17.1.2" />). The three-stage PUC-compliant graph process has no corresponding Lean definition.
 
 **Lean 4 (`QBDMathlib.Ch10.L10_8_8_GateSetUniversality`):**
 ```lean
@@ -7256,7 +7256,7 @@ Section 10.8.9 formalizes the properties of the QBD proof regarding t-gate.
 :::note[**Evaluation of Assigned Logical Phases via Matrix Overlaps**]
 :::
 
-The calculation supplies the diagonal matrix from the calibrated model in **T-Gate** <Ref id="10.8.9" label="§10.8.9" /> as an input. The physical framing representation for **Twist Structure** <Ref id="10.8.7" label="§10.8.7" /> is a separate premise.
+The calculation supplies the diagonal matrix from the calibrated model in **T-Gate** <Ref id="10.8.9" label="§10.8.9" /> as an input. The physical framing representation for **Twist Structure** <Ref id="10.8.7" label="§10.8.7" /> is a separate premise. This numerical verification is based on the following protocols:
 
 1.  **Operator Definition:** Set $T=\operatorname{diag}(1,e^{i\pi/4})$.
 2.  **State Evolution:** Apply the supplied matrix to both basis states and to the equal superposition.
@@ -7303,7 +7303,7 @@ Verification: Phases match T-gate unitary, confirming state-dependent geometric 
 ```
 
 **Conclusion:**
-For the assigned matrix the real overlaps are $1$, $\cos(\pi/4)\simeq0.7071$, and $(1+\cos(\pi/4))/2\simeq0.8536$. These real overlaps would be the same for the opposite phase. The program checks the assigned matrix and leaves the sign and physical realization of the geometric phase to the representation calibration.
+For the assigned matrix the real overlaps are $1$, $\cos(\pi/4)\simeq0.7071$, and $(1+\cos(\pi/4))/2\simeq0.8536$. These real overlaps would be the same for the opposite phase. The program checks the assigned matrix and leaves the sign and physical realization of the geometric phase to the representation calibration. The numerical results validate the derivation in the Proof.
 
 **In Plain English:**  
 Section 10.8.9.1 formalizes the properties of the QBD calculation regarding t-gate phase verification.

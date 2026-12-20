@@ -1,6 +1,10 @@
-import QBD.Ch06.L6_1_3_ReducibilityOfTrivialTopologies
-import QBDMathlib.Ch06.L6_1_4_CatalyzedInstability
-import QBDMathlib.Ch06.L6_1_5_TopologicalBarrier
+module
+
+public import QBD.Ch06.L6_1_3_ReducibilityOfTrivialTopologies
+public import QBDMathlib.Ch06.L6_1_4_CatalyzedInstability
+public import QBDMathlib.Ch06.L6_1_5_TopologicalBarrier
+
+@[expose] public section
 
 open QBD QBD.Ch06 QBDMathlib.Ch04 QBDMathlib.Ch05
 

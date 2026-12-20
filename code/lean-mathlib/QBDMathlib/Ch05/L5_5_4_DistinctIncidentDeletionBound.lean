@@ -1,5 +1,9 @@
-import QBD.Ch05.L5_5_4_DistinctIncidentDeletionBound
-import QBDMathlib.Ch05.Defs
+module
+
+public import QBD.Ch05.L5_5_4_DistinctIncidentDeletionBound
+public import QBDMathlib.Ch05.Defs
+
+@[expose] public section
 
 open QBD QBDMathlib.Ch04
 open scoped BigOperators
@@ -136,9 +140,9 @@ theorem graph_expected_distinct_incident_deletion_bound {N Δ : ℕ} {Ω : Type*
     intro t _
     by_cases h0 : trial ω t = some 0
     · have h2 : trial ω t ≠ some 2 := by rw [h0]; decide
-      simp [selectedIncident, h0, h2]
+      simp [selectedIncident, h0]
     · by_cases h2 : trial ω t = some 2
-      · simp [selectedIncident, h0, h2]
+      · simp [selectedIncident, h2]
       · simp [selectedIncident, h0, h2]
   have rate :
       2 * qMin * ((incidentTriangles G v).card : ℝ) / 3 ≤

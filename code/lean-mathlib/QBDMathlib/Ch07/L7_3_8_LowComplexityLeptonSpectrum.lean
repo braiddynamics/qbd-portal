@@ -1,4 +1,8 @@
-import QBDMathlib.Ch07.L7_3_7_FixedChargeUniqueness
+module
+
+public import QBDMathlib.Ch07.L7_3_7_FixedChargeUniqueness
+
+@[expose] public section
 
 open QBD.Ch07
 

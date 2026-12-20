@@ -1,4 +1,8 @@
-import QBD.Core.Graph
+module
+
+public import QBD.Core.Graph
+
+@[expose] public section
 
 namespace QBD
 

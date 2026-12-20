@@ -1,6 +1,10 @@
-import QBDMathlib.Ch04.L4_4_2_InformationModulus
-import QBD.Ch04.L4_5_7_IsolatedCycleStress
-import Mathlib.Algebra.BigOperators.Option
+module
+
+public import QBDMathlib.Ch04.L4_4_2_InformationModulus
+public import QBD.Ch04.L4_5_7_IsolatedCycleStress
+public import Mathlib.Algebra.BigOperators.Option
+
+@[expose] public section
 
 open QBD QBD.Ch01 QBD.Ch02 QBD.Ch03 QBD.Ch04
 
@@ -28,7 +32,6 @@ theorem deletion_to_addition_ratio (μ catalyst s : ℝ) :
     congr 1
     ring
   · field_simp [Real.exp_ne_zero]
-    <;> ring
 
 theorem triangle_deletion_law (q : ℝ) (q₀ : 0 ≤ q) (q₁ : q ≤ 1) :
     (∀ x, 0 ≤ triangleDeletionWeight q x) ∧ ∑ x, triangleDeletionWeight q x = 1 := by

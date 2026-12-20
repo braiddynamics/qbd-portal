@@ -1,6 +1,10 @@
-import QBD.Core
-import QBD.Ch01.Defs
-import QBD.Ch02.Defs
+module
+
+public import QBD.Core
+public import QBD.Ch01.Defs
+public import QBD.Ch02.Defs
+
+@[expose] public section
 
 namespace QBD.Ch03
 

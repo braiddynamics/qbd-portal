@@ -1,6 +1,10 @@
-import QBDMathlib.Ch05.Defs
-import Mathlib.Analysis.SpecialFunctions.ExpDeriv
-import Mathlib.Analysis.Calculus.Deriv.MeanValue
+module
+
+public import QBDMathlib.Ch05.Defs
+public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+public import Mathlib.Analysis.Calculus.Deriv.MeanValue
+
+@[expose] public section
 
 namespace QBDMathlib.Ch05
 

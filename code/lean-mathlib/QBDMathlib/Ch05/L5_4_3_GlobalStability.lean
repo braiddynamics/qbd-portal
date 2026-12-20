@@ -1,8 +1,12 @@
-import QBDMathlib.Ch05.Defs
-import Mathlib.Analysis.Calculus.Deriv.MeanValue
-import Mathlib.Analysis.Complex.ExponentialBounds
-import Mathlib.Analysis.Real.Pi.Bounds
-import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+module
+
+public import QBDMathlib.Ch05.Defs
+public import Mathlib.Analysis.Calculus.Deriv.MeanValue
+public import Mathlib.Analysis.Complex.ExponentialBounds
+public import Mathlib.Analysis.Real.Pi.Bounds
+public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+
+@[expose] public section
 
 open Set Filter QBDMathlib.Ch04
 open scoped Topology
@@ -56,7 +60,7 @@ private theorem flux_deriv (drive friction catalysis density : ℝ) :
   convert (cre.mul expRule).sub del using 1
   · ext r
     simp [netFlux, creationFlux, baselineDeletionFlux, additionTension]
-    ring_nf <;> simp
+    ring_nf; simp
   · simp only [id_eq, Pi.pow_apply]
     ring
 

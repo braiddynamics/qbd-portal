@@ -1,4 +1,8 @@
-import QBD.Ch03.L3_1_6_ExclusionOfCyclicPaths
+module
+
+public import QBD.Ch03.L3_1_6_ExclusionOfCyclicPaths
+
+@[expose] public section
 
 namespace QBD.Ch03.VacuumTopology
 

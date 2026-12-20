@@ -1,4 +1,8 @@
-import QBDMathlib.Ch08.T8_2_2_AdjacentGeneratorClosure
+module
+
+public import QBDMathlib.Ch08.T8_2_2_AdjacentGeneratorClosure
+
+@[expose] public section
 
 namespace QBDMathlib.Ch08
 

@@ -406,11 +406,11 @@ export const part3Chapters: ChapterData[] = [
     status: "Skeleton",
     leanProofs: 0,
     pythonSims: 0,
-    executiveEvaluation: "[todo]",
+    executiveEvaluation: "Separates what accepted graph transition probabilities determine from what requires coherent history records, then bounds moving-cut logical recovery, leakage, and first-tick entropy balance.",
     breakdowns: [
       {
         title: "17.1 Quantum Records of Graph Updates",
-        content: "[todo]"
+        content: "Lifts finite row-stochastic transition tables to isometric quantum channels with explicit history records and calibrated successor effects."
       },
       {
         title: "17.2 Population Prediction from Transition Data",
@@ -446,17 +446,17 @@ export const part3Chapters: ChapterData[] = [
       },
       {
         title: "17.10 Formal Synthesis",
-        content: "[todo]"
+        content: "Synthesizes history-recorded transition lifts, population determinacy, central conservation, incompatible cut offsets, moving-cut access, leakage bounds, and first-tick entropy balance."
       }
     ],
     specialists: [],
-    analogy: "[todo]",
+    analogy: "A relay race whose handoff zone keeps sliding down the track. Spectators can predict the next exchange from the runners' visible positions, but the baton survives only if each handoff is recorded and decoded correctly.",
     link: "/monograph/stage/decoding/17.1",
     style: "A",
     definitions: [],
     historicalCallout: {
-      title: "Boundary Prediction & Recovery",
-      text: "[todo]"
+      title: "Shannon's Noisy-Channel Theorem",
+      text: "In 1948, Claude Shannon proved that reliable communication over a noisy channel is possible when messages are encoded with enough redundancy and decoded from the received signal. QBD applies this decoding logic to boundary recovery: finite transition records fix what an observer can predict, while protected logical data survives moving cuts only when the code and leakage conditions are made explicit."
     }
   },
   {

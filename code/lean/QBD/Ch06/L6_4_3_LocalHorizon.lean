@@ -1,5 +1,9 @@
-import QBD.Ch06.Defs
-import QBD.Ch05.L5_5_2_StrictLocality
+module
+
+public import QBD.Ch06.Defs
+public import QBD.Ch05.L5_5_2_StrictLocality
+
+@[expose] public section
 
 namespace QBD.Ch06
 
