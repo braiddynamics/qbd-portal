@@ -404,7 +404,7 @@ open Matrix
 theorem uniform_entropy {r : ℕ} (hr : 0 < r) :
     shannonEntropy (fun _ : Fin r => (r : ℝ)⁻¹) = Real.log r := by
   have hr' : (r : ℝ) ≠ 0 := by exact_mod_cast hr.ne'
-  rw [shannonEntropy, Finset.sum_const, Finset.card_univ, Fintype.card_fin,
+  rw [shannonEntropy_eq_neg_sum, Finset.sum_const, Finset.card_univ, Fintype.card_fin,
     nsmul_eq_mul, Real.log_inv]
   field_simp
 
@@ -444,7 +444,7 @@ theorem entropy_cap {r : ℕ} (p : Fin r → ℝ) (hp : ∀ i, 0 ≤ p i)
       · simp [hi]
       · rw [Real.log_div (inv_ne_zero hr'.ne') hi, Real.log_inv, mul_sub]
     simp_rw [each]
-    rw [Finset.sum_sub_distrib, ← Finset.sum_mul, hn, one_mul, shannonEntropy]
+    rw [Finset.sum_sub_distrib, ← Finset.sum_mul, hn, one_mul, shannonEntropy_eq_neg_sum]
     ring
   have rightSum : (∑ i : Fin r, ((r : ℝ)⁻¹ - p i)) = 0 := by
     rw [Finset.sum_sub_distrib, hn, Finset.sum_const, Finset.card_univ,
@@ -779,7 +779,7 @@ theorem replicated_entropy {m D : ℕ} (hD : 0 < D) (p : Fin m → ℝ)
     · simp [← h]
     · rw [Real.log_div h.ne' hD']
       field_simp
-  simp only [shannonEntropy, Fintype.sum_prod_type, Finset.sum_const, Finset.card_univ,
+  simp only [shannonEntropy_eq_neg_sum, Fintype.sum_prod_type, Finset.sum_const, Finset.card_univ,
     Fintype.card_fin, nsmul_eq_mul, component]
   rw [Finset.sum_sub_distrib, ← Finset.sum_mul, hn, one_mul]
   ring
@@ -799,7 +799,7 @@ theorem vonNeumannEntropy_eq_shannon [Fintype A] [DecidableEq A]
   rw [vonNeumannEntropy, hρ.roots_charpoly_eq_eigenvalues, Multiset.map_map]
   have reOfReal (x : ℝ) : (RCLike.ofReal (K := ℂ) x).re = x :=
     RCLike.ofReal_re (K := ℂ) x
-  simp only [shannonEntropy, Finset.sum, Function.comp_apply, reOfReal]
+  simp only [shannonEntropy_eq_neg_sum, Finset.sum, Function.comp_apply, reOfReal]
 
 theorem boundary_vonNeumannEntropy [Fintype A] [DecidableEq A]
     {m D : ℕ} (hD : 0 < D) (W : Matrix A (Fin m × Fin D) ℂ) (hW : Wᴴ * W = 1)
@@ -822,7 +822,7 @@ theorem boundary_vonNeumannEntropy [Fintype A] [DecidableEq A]
   simp only [Polynomial.roots_X_sub_C, Multiset.bind_singleton, Multiset.map_add,
     Multiset.map_nsmul, Multiset.sum_add, Multiset.sum_nsmul, Multiset.map_singleton,
     Multiset.sum_singleton, Complex.zero_re, zero_mul, smul_zero, zero_add, Multiset.map_map,
-    Function.comp_apply, Complex.ofReal_re, shannonEntropy, Finset.sum]
+    Function.comp_apply, Complex.ofReal_re, shannonEntropy_eq_neg_sum, Finset.sum]
 
 theorem factored_encoding_vonNeumannEntropy [Fintype R] [DecidableEq R]
     [Fintype A] [DecidableEq A] [Fintype Ac] {m D : ℕ} (hD : 0 < D)
@@ -2599,7 +2599,7 @@ theorem binary_assignment_entropy (N : ℕ) :
   constructor
   · rw [Finset.sum_const, Finset.card_univ, hc, nsmul_eq_mul, Nat.cast_pow]
     simp [hne]
-  · rw [shannonEntropy, Finset.sum_const, Finset.card_univ, hc, nsmul_eq_mul,
+  · rw [shannonEntropy_eq_neg_sum, Finset.sum_const, Finset.card_univ, hc, nsmul_eq_mul,
       Nat.cast_pow, Real.log_inv, Real.log_pow, ← mul_assoc]
     simp [hne]
 
@@ -3256,7 +3256,7 @@ theorem inverse_sample (S : RetainedSVD M N r) :
   have hd : diagonal (fun j => (S.σ j : ℂ)⁻¹) * diagonal (fun j => (S.σ j : ℂ)) =
       (1 : Matrix (Fin r) (Fin r) ℂ) := by
     rw [diagonal_mul_diagonal]
-    simp [inv_mul_cancel₀, (S.positive _).ne']
+    simp [(S.positive _).ne']
   unfold pseudoInverse sample
   simp only [Matrix.mul_assoc]
   rw [← Matrix.mul_assoc S.Uᴴ S.U, S.left_orthonormal, Matrix.one_mul,
@@ -8460,7 +8460,7 @@ theorem product_entropy (p : A → ℝ) (q : B → ℝ)
     (hp : ∑ i, p i = 1) (hq : ∑ j, q j = 1) :
     shannonEntropy (fun x : A × B => p x.1 * q x.2) =
     shannonEntropy p + shannonEntropy q := by
-  simp only [shannonEntropy, Fintype.sum_prod_type, log_product, Finset.sum_add_distrib,
+  simp only [shannonEntropy_eq_neg_sum, Fintype.sum_prod_type, log_product, Finset.sum_add_distrib,
     ← Finset.sum_mul, ← Finset.mul_sum, hp, hq, one_mul, neg_add]
 
 end
@@ -8628,7 +8628,7 @@ private theorem diagonal_entropy [DecidableEq A] {J : Type*} [Fintype J] [Decida
   simp only [Polynomial.roots_X_sub_C, Multiset.bind_singleton, Multiset.map_add,
     Multiset.map_nsmul, Multiset.sum_add, Multiset.sum_nsmul, Multiset.map_singleton,
     Multiset.sum_singleton, Complex.zero_re, zero_mul, smul_zero, zero_add, Multiset.map_map,
-    Function.comp_apply, Complex.ofReal_re, shannonEntropy, Finset.sum]
+    Function.comp_apply, Complex.ofReal_re, shannonEntropy_eq_neg_sum, Finset.sum]
 
 variable {I : S → Type*} [∀ s, Fintype (I s)] [∀ s, DecidableEq (I s)]
 
@@ -8664,14 +8664,14 @@ theorem orthogonal_mixture [DecidableEq A]
     rw [conjTranspose_apply, conjTranspose_apply]
     simp only [r, Z, Complex.ofReal_mul]
     ring
-  rw [eq, diagonal_entropy Z hz, shannonEntropy, Fintype.sum_sigma]
+  rw [eq, diagonal_entropy Z hz, shannonEntropy_eq_neg_sum, Fintype.sum_sigma]
   have row (s : S) : (∑ i, r ⟨s,i⟩ * Real.log (r ⟨s,i⟩)) =
       p s * Real.log (p s) + p s * ∑ i, q s i * Real.log (q s i) := by
     rcases (hp s).eq_or_lt with he | he
     · simp [r, ← he]
     simp only [r, log_product, Finset.sum_add_distrib, ← Finset.sum_mul, ← Finset.mul_sum,
       hq s he, one_mul]
-  simp only [row, Finset.sum_add_distrib, shannonEntropy, mul_neg, Finset.sum_neg_distrib,
+  simp only [row, Finset.sum_add_distrib, shannonEntropy_eq_neg_sum, mul_neg, Finset.sum_neg_distrib,
     neg_add]
 
 end
@@ -8884,9 +8884,9 @@ theorem flat_bell [DecidableEq A] [Unique S] (hρ : ρ.PosSemidef ∧ ρ.trace =
   have ha : shannonEntropy (c.μ default) = Real.log (c.d default) := by
     have e : ∀ k, Real.log (c.μ default k) = -Real.log (c.d default) :=
       fun k => by rw [flat, Real.log_inv]
-    simp only [shannonEntropy, e, ← Finset.sum_mul, c.norm, one_mul, neg_neg]
+    simp only [shannonEntropy_eq_neg_sum, e, ← Finset.sum_mul, c.norm, one_mul, neg_neg]
   rw [recorded_sector_entropy c hρ, offset_trace, Fintype.sum_unique, Fintype.sum_unique, ha]
-  simp [shannonEntropy, hm, dataEntropy, normalized]
+  simp [shannonEntropy_eq_neg_sum, hm, dataEntropy, normalized]
 
 end
 end QBDMathlib.Ch16.Cut

@@ -26,7 +26,7 @@ private theorem diagonal_entropy [DecidableEq A] {J : Type*} [Fintype J] [Decida
   simp only [Polynomial.roots_X_sub_C, Multiset.bind_singleton, Multiset.map_add,
     Multiset.map_nsmul, Multiset.sum_add, Multiset.sum_nsmul, Multiset.map_singleton,
     Multiset.sum_singleton, Complex.zero_re, zero_mul, smul_zero, zero_add, Multiset.map_map,
-    Function.comp_apply, Complex.ofReal_re, shannonEntropy, Finset.sum]
+    Function.comp_apply, Complex.ofReal_re, shannonEntropy_eq_neg_sum, Finset.sum]
 
 variable {I : S → Type*} [∀ s, Fintype (I s)] [∀ s, DecidableEq (I s)]
 
@@ -62,14 +62,14 @@ theorem orthogonal_mixture [DecidableEq A]
     rw [conjTranspose_apply, conjTranspose_apply]
     simp only [r, Z, Complex.ofReal_mul]
     ring
-  rw [eq, diagonal_entropy Z hz, shannonEntropy, Fintype.sum_sigma]
+  rw [eq, diagonal_entropy Z hz, shannonEntropy_eq_neg_sum, Fintype.sum_sigma]
   have row (s : S) : (∑ i, r ⟨s,i⟩ * Real.log (r ⟨s,i⟩)) =
       p s * Real.log (p s) + p s * ∑ i, q s i * Real.log (q s i) := by
     rcases (hp s).eq_or_lt with he | he
     · simp [r, ← he]
     simp only [r, log_product, Finset.sum_add_distrib, ← Finset.sum_mul, ← Finset.mul_sum,
       hq s he, one_mul]
-  simp only [row, Finset.sum_add_distrib, shannonEntropy, mul_neg, Finset.sum_neg_distrib,
+  simp only [row, Finset.sum_add_distrib, shannonEntropy_eq_neg_sum, mul_neg, Finset.sum_neg_distrib,
     neg_add]
 
 end

@@ -28,7 +28,7 @@ theorem product_entropy (p : A → ℝ) (q : B → ℝ)
     (hp : ∑ i, p i = 1) (hq : ∑ j, q j = 1) :
     shannonEntropy (fun x : A × B => p x.1 * q x.2) =
     shannonEntropy p + shannonEntropy q := by
-  simp only [shannonEntropy, Fintype.sum_prod_type, log_product, Finset.sum_add_distrib,
+  simp only [shannonEntropy_eq_neg_sum, Fintype.sum_prod_type, log_product, Finset.sum_add_distrib,
     ← Finset.sum_mul, ← Finset.mul_sum, hp, hq, one_mul, neg_add]
 
 end

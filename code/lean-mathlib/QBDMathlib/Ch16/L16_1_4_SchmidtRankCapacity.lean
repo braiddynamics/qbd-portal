@@ -12,7 +12,7 @@ open Matrix
 theorem uniform_entropy {r : ℕ} (hr : 0 < r) :
     shannonEntropy (fun _ : Fin r => (r : ℝ)⁻¹) = Real.log r := by
   have hr' : (r : ℝ) ≠ 0 := by exact_mod_cast hr.ne'
-  rw [shannonEntropy, Finset.sum_const, Finset.card_univ, Fintype.card_fin,
+  rw [shannonEntropy_eq_neg_sum, Finset.sum_const, Finset.card_univ, Fintype.card_fin,
     nsmul_eq_mul, Real.log_inv]
   field_simp
 
@@ -52,7 +52,7 @@ theorem entropy_cap {r : ℕ} (p : Fin r → ℝ) (hp : ∀ i, 0 ≤ p i)
       · simp [hi]
       · rw [Real.log_div (inv_ne_zero hr'.ne') hi, Real.log_inv, mul_sub]
     simp_rw [each]
-    rw [Finset.sum_sub_distrib, ← Finset.sum_mul, hn, one_mul, shannonEntropy]
+    rw [Finset.sum_sub_distrib, ← Finset.sum_mul, hn, one_mul, shannonEntropy_eq_neg_sum]
     ring
   have rightSum : (∑ i : Fin r, ((r : ℝ)⁻¹ - p i)) = 0 := by
     rw [Finset.sum_sub_distrib, hn, Finset.sum_const, Finset.card_univ,

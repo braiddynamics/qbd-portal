@@ -76,9 +76,9 @@ theorem flat_bell [DecidableEq A] [Unique S] (hρ : ρ.PosSemidef ∧ ρ.trace =
   have ha : shannonEntropy (c.μ default) = Real.log (c.d default) := by
     have e : ∀ k, Real.log (c.μ default k) = -Real.log (c.d default) :=
       fun k => by rw [flat, Real.log_inv]
-    simp only [shannonEntropy, e, ← Finset.sum_mul, c.norm, one_mul, neg_neg]
+    simp only [shannonEntropy_eq_neg_sum, e, ← Finset.sum_mul, c.norm, one_mul, neg_neg]
   rw [recorded_sector_entropy c hρ, offset_trace, Fintype.sum_unique, Fintype.sum_unique, ha]
-  simp [shannonEntropy, hm, dataEntropy, normalized]
+  simp [shannonEntropy_eq_neg_sum, hm, dataEntropy, normalized]
 
 end
 end QBDMathlib.Ch16.Cut
