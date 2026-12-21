@@ -403,8 +403,8 @@ export const part3Chapters: ChapterData[] = [
     part: "Part III: Emergent Reality (The Stage)",
     title: "Boundary Prediction & Recovery",
     taxonomy: "Decoding",
-    status: "Skeleton",
-    leanProofs: 0,
+    status: "Theoretical Model",
+    leanProofs: 1,
     pythonSims: 0,
     executiveEvaluation: "Separates what accepted graph transition probabilities determine from what requires coherent history records, then bounds moving-cut logical recovery, leakage, and first-tick entropy balance.",
     breakdowns: [
@@ -449,11 +449,33 @@ export const part3Chapters: ChapterData[] = [
         content: "Synthesizes history-recorded transition lifts, population determinacy, central conservation, incompatible cut offsets, moving-cut access, leakage bounds, and first-tick entropy balance."
       }
     ],
-    specialists: [],
+    specialists: [
+      {
+        area: "For Quantum Information Theorists",
+        text: "Lifting a finite row-stochastic transition table to an isometric quantum channel with history records is characterized exactly by summed input Gram blocks and scalar successor effects, while output populations are fixed across all calibrated channels if and only if distinct rows share at most one positive output column."
+      },
+      {
+        area: "For Quantum Error Correction Researchers",
+        text: "One fixed protected encoder transfers reference-entangled relay recovery across a moving enabled separator, and exact block-algebra recovery yields a linear rather than square-root penalty for leakage outside the code."
+      },
+      {
+        area: "For Holography & Quantum Gravity Researchers",
+        text: "The first-tick entropy balance separates fine tag entropy from crossing-pair loss and conditional relay shifts, showing how a region can gain entropy even as its mean enabled cut shrinks."
+      }
+    ],
     analogy: "A relay race whose handoff zone keeps sliding down the track. Spectators can predict the next exchange from the runners' visible positions, but the baton survives only if each handoff is recorded and decoded correctly.",
     link: "/monograph/stage/decoding/17.1",
     style: "A",
-    definitions: [],
+    definitions: [
+      {
+        term: "Graph Update Records",
+        definition: "History registers attached to the accepted events of a finite graph update that lift a row-stochastic transition table to an isometric quantum channel on protected data and successor labels."
+      },
+      {
+        term: "Protected Relay",
+        definition: "A fixed encoder of graph and history tags, four anchor qubits, and a routed relay qubit Q_U whose logical access can be recovered on whichever side of a moving cut holds its active port."
+      }
+    ],
     historicalCallout: {
       title: "Shannon's Noisy-Channel Theorem",
       text: "In 1948, Claude Shannon proved that reliable communication over a noisy channel is possible when messages are encoded with enough redundancy and decoded from the received signal. QBD applies this decoding logic to boundary recovery: finite transition records fix what an observer can predict, while protected logical data survives moving cuts only when the code and leakage conditions are made explicit."

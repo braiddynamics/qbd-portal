@@ -73,10 +73,10 @@ qbd-portal/
 
 ## Dual Validation Architecture: Monograph vs. Papers
 
-The repository maintains two independent validation suites, reflecting the structural differences between the 25-chapter book monograph and standalone peer-reviewed research papers:
+The repository maintains two independent validation suites, reflecting the structural differences between the 26-chapter book monograph and standalone peer-reviewed research papers:
 
 ### 1. Monograph Validation Suite (`validation/linters/`)
-* **Scope:** Scans the 25 monograph chapters and appendices in `docs/`.
+* **Scope:** Scans the 26 monograph chapters and appendices in `docs/`.
 * **Focus:** Strict chapter coordinate hierarchies, formal Lean 4 verification blocks, mathematical typography, definition registries, symbol consistency, and editorial blueprints.
 * **Runner:**
   ```powershell
