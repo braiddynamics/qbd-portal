@@ -10724,7 +10724,7 @@
         "filename": "qbd_lean_core.zip",
         "url": "/downloads/code/qbd_lean_core.zip",
         "github_url": "https://github.com/braiddynamics/qbd-portal/tree/main/code/lean",
-        "file_size_bytes": 373853,
+        "file_size_bytes": 373675,
         "module_count": 236,
         "command": "cd lean && lake build",
         "description": "Zero-dependency Lean 4 Core library formalizing discrete graphs, causal timestamps, Axioms 1–3, vacuum topology, categorical syntax, awareness comonad, and finite combinatorial bounds."
@@ -10735,7 +10735,7 @@
         "filename": "qbd_lean_mathlib.zip",
         "url": "/downloads/code/qbd_lean_mathlib.zip",
         "github_url": "https://github.com/braiddynamics/qbd-portal/tree/main/code/lean-mathlib",
-        "file_size_bytes": 824590,
+        "file_size_bytes": 823967,
         "module_count": 442,
         "command": "cd lean-mathlib && lake exe cache get && lake build",
         "description": "Mathlib-backed analytic extension formalizing measure-theoretic probability, Shannon and multivariate Gaussian entropy, complex Hilbert-space stabilizers, Perron-Frobenius QSDs, transcendental stability, and measured Gromov–Hausdorff convergence."
