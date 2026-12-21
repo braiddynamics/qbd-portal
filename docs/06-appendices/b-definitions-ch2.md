@@ -2950,8 +2950,10 @@ theorem sequential_constructor_diamond [DecidableEq V] (G : RelTimestampedGraph 
     · subst e
       simp [insertChord, RelTimestampedGraph.edges, RelTimestampedGraph.height, different]
     · by_cases eq₂ : e = (x, w)
-      · simp only [insertChord, RelTimestampedGraph.edges, RelTimestampedGraph.height, ite_eq_right eq₁, ite_eq_left eq₂]
-      · simp only [insertChord, RelTimestampedGraph.edges, RelTimestampedGraph.height, ite_eq_right eq₁, ite_eq_right eq₂]
+      · simp only [insertChord, RelTimestampedGraph.edges, RelTimestampedGraph.height,
+          ite_eq_right eq₁, ite_eq_left eq₂]
+      · simp only [insertChord, RelTimestampedGraph.edges, RelTimestampedGraph.height,
+          ite_eq_right eq₁, ite_eq_right eq₂]
 
 end QBD.Ch02
 
@@ -4324,7 +4326,8 @@ theorem strict_weak_timestamp_example :
   · have increases {a b} (arrow : MediatedWeak equalHeightPath a b) : a.val < b.val := by
       obtain ⟨rfl, rfl⟩ := (weak a b).mp arrow
       decide
-    exact fun a loop => Nat.lt_irrefl _ (StrictCausalMonotonicity.onReachable (h := Fin.val) (fun _ _ step => increases step) loop)
+    exact fun a loop => Nat.lt_irrefl _ (StrictCausalMonotonicity.onReachable (h := Fin.val)
+      (fun _ _ step => increases step) loop)
   · intro eq
     have arrow := (weak 0 2).mpr ⟨rfl, rfl⟩
     exact empty 0 2 (eq.symm ▸ arrow)
@@ -6328,7 +6331,8 @@ private theorem DegreeThreeSupport.erase_length {neighbors : Fin N → List (Fin
 
 private theorem reverse_extension_count {neighbors : Fin N → List (Fin N)}
     (support : DegreeThreeSupport neighbors) (length : Nat) {previous current : Fin N}
-    (edge : previous ∈ neighbors current) : (reverseExtensions neighbors previous current length).length ≤ 2 ^ length := by
+    (edge : previous ∈ neighbors current) :
+      (reverseExtensions neighbors previous current length).length ≤ 2 ^ length := by
   induction length generalizing previous current with
   | zero => simp [reverseExtensions]
   | succ length ih =>

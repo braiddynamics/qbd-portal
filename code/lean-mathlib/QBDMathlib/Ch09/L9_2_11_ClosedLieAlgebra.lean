@@ -39,7 +39,8 @@ def D : M := Matrix.diagonal phase
 
 theorem D_unitary : D * D.conjTranspose = 1 ∧ D.conjTranspose * D = 1 := by
   constructor <;> ext i j <;> fin_cases i <;> fin_cases j <;>
-    norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, D, phase, Matrix.mul_apply, Fin.sum_univ_succ, Matrix.diagonal_apply]
+    norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, D, phase,
+      Matrix.mul_apply, Fin.sum_univ_succ, Matrix.diagonal_apply]
 
 def conjugate (a : M) : M := D.conjTranspose * a * D
 
@@ -165,7 +166,9 @@ def coord24 (m : M) : Fin 24 → ℝ := fun t =>
 theorem coord24_synth24 (v : Fin 24 → ℝ) : coord24 (synth24 v) = v := by
   ext t
   fin_cases t <;>
-    norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, coord24, synth24, basis24, F, S, H, E_apply, Matrix.single_apply, Fin.sum_univ_succ]
+    norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im,
+      coord24, synth24, basis24, F, S, H, E_apply, Matrix.single_apply,
+      Fin.sum_univ_succ]
 
 theorem synth24_reconstruct (m : M) (hm : m ∈ su5) : synth24 (coord24 m) = m := by
   have hre (i j : Fin 5) : (m j i).re = -(m i j).re := by
@@ -409,7 +412,10 @@ theorem S01_mem : S 0 1 ∈ eight := A_mem_eight 0
 
 theorem F01_mem : F 0 1 ∈ eight := by
   have h : (1/2 : ℝ) • ⁅A 0, C 0⁆ = F 0 1 := by
-    ext i j; fin_cases i <;> fin_cases j <;> apply Complex.ext <;> norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, A, C, F, S, H, E_apply, LieRing.of_associative_ring_bracket, Matrix.mul_apply, Matrix.single_apply, Fin.sum_univ_succ]
+    ext i j; fin_cases i <;> fin_cases j <;> apply Complex.ext <;>
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im,
+        A, C, F, S, H, E_apply, LieRing.of_associative_ring_bracket,
+        Matrix.mul_apply, Matrix.single_apply, Fin.sum_univ_succ]
   rw [← h]
   exact eight.smul_mem _ (eight.lie_mem (A_mem_eight 0) (C_mem_eight 0))
 
@@ -417,7 +423,10 @@ theorem S12_mem : S 1 2 ∈ eight := A_mem_eight 1
 
 theorem F12_mem : F 1 2 ∈ eight := by
   have h : (1/2 : ℝ) • ⁅A 1, C 1⁆ = F 1 2 := by
-    ext i j; fin_cases i <;> fin_cases j <;> apply Complex.ext <;> norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, A, C, F, S, H, E_apply, LieRing.of_associative_ring_bracket, Matrix.mul_apply, Matrix.single_apply, Fin.sum_univ_succ]
+    ext i j; fin_cases i <;> fin_cases j <;> apply Complex.ext <;>
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im,
+        A, C, F, S, H, E_apply, LieRing.of_associative_ring_bracket,
+        Matrix.mul_apply, Matrix.single_apply, Fin.sum_univ_succ]
   rw [← h]
   exact eight.smul_mem _ (eight.lie_mem (A_mem_eight 1) (C_mem_eight 1))
 
@@ -425,7 +434,10 @@ theorem S23_mem : S 2 3 ∈ eight := A_mem_eight 2
 
 theorem F23_mem : F 2 3 ∈ eight := by
   have h : (1/2 : ℝ) • ⁅A 2, C 2⁆ = F 2 3 := by
-    ext i j; fin_cases i <;> fin_cases j <;> apply Complex.ext <;> norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, A, C, F, S, H, E_apply, LieRing.of_associative_ring_bracket, Matrix.mul_apply, Matrix.single_apply, Fin.sum_univ_succ]
+    ext i j; fin_cases i <;> fin_cases j <;> apply Complex.ext <;>
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im,
+        A, C, F, S, H, E_apply, LieRing.of_associative_ring_bracket,
+        Matrix.mul_apply, Matrix.single_apply, Fin.sum_univ_succ]
   rw [← h]
   exact eight.smul_mem _ (eight.lie_mem (A_mem_eight 2) (C_mem_eight 2))
 
@@ -433,103 +445,154 @@ theorem S34_mem : S 3 4 ∈ eight := A_mem_eight 3
 
 theorem F34_mem : F 3 4 ∈ eight := by
   have h : (1/2 : ℝ) • ⁅A 3, C 3⁆ = F 3 4 := by
-    ext i j; fin_cases i <;> fin_cases j <;> apply Complex.ext <;> norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, A, C, F, S, H, E_apply, LieRing.of_associative_ring_bracket, Matrix.mul_apply, Matrix.single_apply, Fin.sum_univ_succ]
+    ext i j; fin_cases i <;> fin_cases j <;> apply Complex.ext <;>
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im,
+        A, C, F, S, H, E_apply, LieRing.of_associative_ring_bracket,
+        Matrix.mul_apply, Matrix.single_apply, Fin.sum_univ_succ]
   rw [← h]
   exact eight.smul_mem _ (eight.lie_mem (A_mem_eight 3) (C_mem_eight 3))
 
 theorem F02_mem : F 0 2 ∈ eight := by
   have h : ⁅F 0 1, F 1 2⁆ = F 0 2 := by
-    ext i j; fin_cases i <;> fin_cases j <;> apply Complex.ext <;> norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, A, C, F, S, H, E_apply, LieRing.of_associative_ring_bracket, Matrix.mul_apply, Matrix.single_apply, Fin.sum_univ_succ]
+    ext i j; fin_cases i <;> fin_cases j <;> apply Complex.ext <;>
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im,
+        A, C, F, S, H, E_apply, LieRing.of_associative_ring_bracket,
+        Matrix.mul_apply, Matrix.single_apply, Fin.sum_univ_succ]
   rw [← h]
   exact eight.lie_mem F01_mem F12_mem
 
 theorem S02_mem : S 0 2 ∈ eight := by
   have h : ⁅F 0 1, S 1 2⁆ = S 0 2 := by
-    ext i j; fin_cases i <;> fin_cases j <;> apply Complex.ext <;> norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, A, C, F, S, H, E_apply, LieRing.of_associative_ring_bracket, Matrix.mul_apply, Matrix.single_apply, Fin.sum_univ_succ]
+    ext i j; fin_cases i <;> fin_cases j <;> apply Complex.ext <;>
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im,
+        A, C, F, S, H, E_apply, LieRing.of_associative_ring_bracket,
+        Matrix.mul_apply, Matrix.single_apply, Fin.sum_univ_succ]
   rw [← h]
   exact eight.lie_mem F01_mem S12_mem
 
 theorem F13_mem : F 1 3 ∈ eight := by
   have h : ⁅F 1 2, F 2 3⁆ = F 1 3 := by
-    ext i j; fin_cases i <;> fin_cases j <;> apply Complex.ext <;> norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, A, C, F, S, H, E_apply, LieRing.of_associative_ring_bracket, Matrix.mul_apply, Matrix.single_apply, Fin.sum_univ_succ]
+    ext i j; fin_cases i <;> fin_cases j <;> apply Complex.ext <;>
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im,
+        A, C, F, S, H, E_apply, LieRing.of_associative_ring_bracket,
+        Matrix.mul_apply, Matrix.single_apply, Fin.sum_univ_succ]
   rw [← h]
   exact eight.lie_mem F12_mem F23_mem
 
 theorem S13_mem : S 1 3 ∈ eight := by
   have h : ⁅F 1 2, S 2 3⁆ = S 1 3 := by
-    ext i j; fin_cases i <;> fin_cases j <;> apply Complex.ext <;> norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, A, C, F, S, H, E_apply, LieRing.of_associative_ring_bracket, Matrix.mul_apply, Matrix.single_apply, Fin.sum_univ_succ]
+    ext i j; fin_cases i <;> fin_cases j <;> apply Complex.ext <;>
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im,
+        A, C, F, S, H, E_apply, LieRing.of_associative_ring_bracket,
+        Matrix.mul_apply, Matrix.single_apply, Fin.sum_univ_succ]
   rw [← h]
   exact eight.lie_mem F12_mem S23_mem
 
 theorem F24_mem : F 2 4 ∈ eight := by
   have h : ⁅F 2 3, F 3 4⁆ = F 2 4 := by
-    ext i j; fin_cases i <;> fin_cases j <;> apply Complex.ext <;> norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, A, C, F, S, H, E_apply, LieRing.of_associative_ring_bracket, Matrix.mul_apply, Matrix.single_apply, Fin.sum_univ_succ]
+    ext i j; fin_cases i <;> fin_cases j <;> apply Complex.ext <;>
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im,
+        A, C, F, S, H, E_apply, LieRing.of_associative_ring_bracket,
+        Matrix.mul_apply, Matrix.single_apply, Fin.sum_univ_succ]
   rw [← h]
   exact eight.lie_mem F23_mem F34_mem
 
 theorem S24_mem : S 2 4 ∈ eight := by
   have h : ⁅F 2 3, S 3 4⁆ = S 2 4 := by
-    ext i j; fin_cases i <;> fin_cases j <;> apply Complex.ext <;> norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, A, C, F, S, H, E_apply, LieRing.of_associative_ring_bracket, Matrix.mul_apply, Matrix.single_apply, Fin.sum_univ_succ]
+    ext i j; fin_cases i <;> fin_cases j <;> apply Complex.ext <;>
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im,
+        A, C, F, S, H, E_apply, LieRing.of_associative_ring_bracket,
+        Matrix.mul_apply, Matrix.single_apply, Fin.sum_univ_succ]
   rw [← h]
   exact eight.lie_mem F23_mem S34_mem
 
 theorem F03_mem : F 0 3 ∈ eight := by
   have h : ⁅F 0 2, F 2 3⁆ = F 0 3 := by
-    ext i j; fin_cases i <;> fin_cases j <;> apply Complex.ext <;> norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, A, C, F, S, H, E_apply, LieRing.of_associative_ring_bracket, Matrix.mul_apply, Matrix.single_apply, Fin.sum_univ_succ]
+    ext i j; fin_cases i <;> fin_cases j <;> apply Complex.ext <;>
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im,
+        A, C, F, S, H, E_apply, LieRing.of_associative_ring_bracket,
+        Matrix.mul_apply, Matrix.single_apply, Fin.sum_univ_succ]
   rw [← h]
   exact eight.lie_mem F02_mem F23_mem
 
 theorem S03_mem : S 0 3 ∈ eight := by
   have h : ⁅F 0 2, S 2 3⁆ = S 0 3 := by
-    ext i j; fin_cases i <;> fin_cases j <;> apply Complex.ext <;> norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, A, C, F, S, H, E_apply, LieRing.of_associative_ring_bracket, Matrix.mul_apply, Matrix.single_apply, Fin.sum_univ_succ]
+    ext i j; fin_cases i <;> fin_cases j <;> apply Complex.ext <;>
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im,
+        A, C, F, S, H, E_apply, LieRing.of_associative_ring_bracket,
+        Matrix.mul_apply, Matrix.single_apply, Fin.sum_univ_succ]
   rw [← h]
   exact eight.lie_mem F02_mem S23_mem
 
 theorem F14_mem : F 1 4 ∈ eight := by
   have h : ⁅F 1 3, F 3 4⁆ = F 1 4 := by
-    ext i j; fin_cases i <;> fin_cases j <;> apply Complex.ext <;> norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, A, C, F, S, H, E_apply, LieRing.of_associative_ring_bracket, Matrix.mul_apply, Matrix.single_apply, Fin.sum_univ_succ]
+    ext i j; fin_cases i <;> fin_cases j <;> apply Complex.ext <;>
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im,
+        A, C, F, S, H, E_apply, LieRing.of_associative_ring_bracket,
+        Matrix.mul_apply, Matrix.single_apply, Fin.sum_univ_succ]
   rw [← h]
   exact eight.lie_mem F13_mem F34_mem
 
 theorem S14_mem : S 1 4 ∈ eight := by
   have h : ⁅F 1 3, S 3 4⁆ = S 1 4 := by
-    ext i j; fin_cases i <;> fin_cases j <;> apply Complex.ext <;> norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, A, C, F, S, H, E_apply, LieRing.of_associative_ring_bracket, Matrix.mul_apply, Matrix.single_apply, Fin.sum_univ_succ]
+    ext i j; fin_cases i <;> fin_cases j <;> apply Complex.ext <;>
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im,
+        A, C, F, S, H, E_apply, LieRing.of_associative_ring_bracket,
+        Matrix.mul_apply, Matrix.single_apply, Fin.sum_univ_succ]
   rw [← h]
   exact eight.lie_mem F13_mem S34_mem
 
 theorem F04_mem : F 0 4 ∈ eight := by
   have h : ⁅F 0 3, F 3 4⁆ = F 0 4 := by
-    ext i j; fin_cases i <;> fin_cases j <;> apply Complex.ext <;> norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, A, C, F, S, H, E_apply, LieRing.of_associative_ring_bracket, Matrix.mul_apply, Matrix.single_apply, Fin.sum_univ_succ]
+    ext i j; fin_cases i <;> fin_cases j <;> apply Complex.ext <;>
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im,
+        A, C, F, S, H, E_apply, LieRing.of_associative_ring_bracket,
+        Matrix.mul_apply, Matrix.single_apply, Fin.sum_univ_succ]
   rw [← h]
   exact eight.lie_mem F03_mem F34_mem
 
 theorem S04_mem : S 0 4 ∈ eight := by
   have h : ⁅F 0 3, S 3 4⁆ = S 0 4 := by
-    ext i j; fin_cases i <;> fin_cases j <;> apply Complex.ext <;> norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, A, C, F, S, H, E_apply, LieRing.of_associative_ring_bracket, Matrix.mul_apply, Matrix.single_apply, Fin.sum_univ_succ]
+    ext i j; fin_cases i <;> fin_cases j <;> apply Complex.ext <;>
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im,
+        A, C, F, S, H, E_apply, LieRing.of_associative_ring_bracket,
+        Matrix.mul_apply, Matrix.single_apply, Fin.sum_univ_succ]
   rw [← h]
   exact eight.lie_mem F03_mem S34_mem
 
 theorem H0_mem : H 0 ∈ eight := by
   have h : (1/2 : ℝ) • ⁅F 0 4, S 0 4⁆ = H 0 := by
-    ext i j; fin_cases i <;> fin_cases j <;> apply Complex.ext <;> norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, A, C, F, S, H, E_apply, LieRing.of_associative_ring_bracket, Matrix.mul_apply, Matrix.single_apply, Fin.sum_univ_succ]
+    ext i j; fin_cases i <;> fin_cases j <;> apply Complex.ext <;>
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im,
+        A, C, F, S, H, E_apply, LieRing.of_associative_ring_bracket,
+        Matrix.mul_apply, Matrix.single_apply, Fin.sum_univ_succ]
   rw [← h]
   exact eight.smul_mem _ (eight.lie_mem F04_mem S04_mem)
 
 theorem H1_mem : H 1 ∈ eight := by
   have h : (1/2 : ℝ) • ⁅F 1 4, S 1 4⁆ = H 1 := by
-    ext i j; fin_cases i <;> fin_cases j <;> apply Complex.ext <;> norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, A, C, F, S, H, E_apply, LieRing.of_associative_ring_bracket, Matrix.mul_apply, Matrix.single_apply, Fin.sum_univ_succ]
+    ext i j; fin_cases i <;> fin_cases j <;> apply Complex.ext <;>
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im,
+        A, C, F, S, H, E_apply, LieRing.of_associative_ring_bracket,
+        Matrix.mul_apply, Matrix.single_apply, Fin.sum_univ_succ]
   rw [← h]
   exact eight.smul_mem _ (eight.lie_mem F14_mem S14_mem)
 
 theorem H2_mem : H 2 ∈ eight := by
   have h : (1/2 : ℝ) • ⁅F 2 4, S 2 4⁆ = H 2 := by
-    ext i j; fin_cases i <;> fin_cases j <;> apply Complex.ext <;> norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, A, C, F, S, H, E_apply, LieRing.of_associative_ring_bracket, Matrix.mul_apply, Matrix.single_apply, Fin.sum_univ_succ]
+    ext i j; fin_cases i <;> fin_cases j <;> apply Complex.ext <;>
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im,
+        A, C, F, S, H, E_apply, LieRing.of_associative_ring_bracket,
+        Matrix.mul_apply, Matrix.single_apply, Fin.sum_univ_succ]
   rw [← h]
   exact eight.smul_mem _ (eight.lie_mem F24_mem S24_mem)
 
 theorem H3_mem : H 3 ∈ eight := by
   have h : (1/2 : ℝ) • ⁅F 3 4, S 3 4⁆ = H 3 := by
-    ext i j; fin_cases i <;> fin_cases j <;> apply Complex.ext <;> norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, A, C, F, S, H, E_apply, LieRing.of_associative_ring_bracket, Matrix.mul_apply, Matrix.single_apply, Fin.sum_univ_succ]
+    ext i j; fin_cases i <;> fin_cases j <;> apply Complex.ext <;>
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im,
+        A, C, F, S, H, E_apply, LieRing.of_associative_ring_bracket,
+        Matrix.mul_apply, Matrix.single_apply, Fin.sum_univ_succ]
   rw [← h]
   exact eight.smul_mem _ (eight.lie_mem F34_mem S34_mem)
 
@@ -566,7 +629,9 @@ theorem synth24_mem (v : Fin 24 → ℝ) : synth24 v ∈ eight := by
     ext i j
     fin_cases i <;> fin_cases j <;>
       apply Complex.ext <;>
-      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth24, basis24, F, S, H, E_apply, Matrix.single_apply, Fin.sum_univ_succ]
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im,
+        synth24, basis24, F, S, H, E_apply, Matrix.single_apply,
+        Fin.sum_univ_succ]
     change -v 20 + (-v 21 + (-v 22 + -v 23)) = -v 23 + (-v 22 + (-v 21 + -v 20))
     ring
   rw [← heq]
@@ -671,7 +736,9 @@ def coord10 (m : M) : Fin 10 → ℝ := fun t =>
 theorem coord10_synth10 (v : Fin 10 → ℝ) : coord10 (synth10 v) = v := by
   ext t
   fin_cases t <;>
-    norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, coord10, synth10, basis10, B, E_apply, Matrix.single_apply, Fin.sum_univ_succ]
+    norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im,
+      coord10, synth10, basis10, B, E_apply, Matrix.single_apply,
+      Fin.sum_univ_succ]
 
 theorem four_le_twistedSo : four ≤ twistedSo := by
   apply LieSubalgebra.lieSpan_le.mpr
@@ -680,10 +747,14 @@ theorem four_le_twistedSo : four ≤ twistedSo := by
     ∀ i j, (conjugate (A k) i j).im = 0
   constructor
   · ext i j; fin_cases k <;> fin_cases i <;> fin_cases j <;>
-      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, conjugate, D, phase, A, S, E_apply, Matrix.mul_apply, Matrix.diagonal_apply,
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im,
+        conjugate, D, phase, A, S, E_apply, Matrix.mul_apply,
+        Matrix.diagonal_apply,
         Matrix.single_apply, Fin.sum_univ_succ]
   · intro i j; fin_cases k <;> fin_cases i <;> fin_cases j <;>
-      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, conjugate, D, phase, A, S, E_apply, Matrix.mul_apply, Matrix.diagonal_apply,
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im,
+        conjugate, D, phase, A, S, E_apply, Matrix.mul_apply,
+        Matrix.diagonal_apply,
         Matrix.single_apply, Fin.sum_univ_succ]
 
 theorem synth10_reconstruct (m : M) (hm : m ∈ twistedSo) : synth10 (coord10 m) = m := by
@@ -697,308 +768,413 @@ theorem synth10_reconstruct (m : M) (hm : m ∈ twistedSo) : synth10 (coord10 m)
     have hi := congrArg Complex.im (hs 0 0)
     have hzi := hz 0 0
     have hzj := hz 0 0
-    norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, conjugate, D, phase, Matrix.mul_apply, Matrix.diagonal_apply,
+    norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im,
+      conjugate, D, phase, Matrix.mul_apply, Matrix.diagonal_apply,
       Fin.sum_univ_succ, Complex.mul_re, Complex.mul_im] at hr hi hzi hzj
     apply Complex.ext <;>
-      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth10, coord10, basis10, B, E_apply, Matrix.single_apply, Fin.sum_univ_succ] <;>
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im,
+        synth10, coord10, basis10, B, E_apply, Matrix.single_apply,
+        Fin.sum_univ_succ] <;>
       linarith
   · change synth10 (coord10 m) 0 1 = m 0 1
     have hr := congrArg Complex.re (hs 0 1)
     have hi := congrArg Complex.im (hs 0 1)
     have hzi := hz 0 1
     have hzj := hz 1 0
-    norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, conjugate, D, phase, Matrix.mul_apply, Matrix.diagonal_apply,
+    norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im,
+      conjugate, D, phase, Matrix.mul_apply, Matrix.diagonal_apply,
       Fin.sum_univ_succ, Complex.mul_re, Complex.mul_im] at hr hi hzi hzj
     apply Complex.ext <;>
-      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth10, coord10, basis10, B, E_apply, Matrix.single_apply, Fin.sum_univ_succ]
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im,
+        synth10, coord10, basis10, B, E_apply, Matrix.single_apply,
+        Fin.sum_univ_succ]
     linarith
   · change synth10 (coord10 m) 0 2 = m 0 2
     have hr := congrArg Complex.re (hs 0 2)
     have hi := congrArg Complex.im (hs 0 2)
     have hzi := hz 0 2
     have hzj := hz 2 0
-    norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, conjugate, D, phase, Matrix.mul_apply, Matrix.diagonal_apply,
+    norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im,
+      conjugate, D, phase, Matrix.mul_apply, Matrix.diagonal_apply,
       Fin.sum_univ_succ, Complex.mul_re, Complex.mul_im] at hr hi hzi hzj
     apply Complex.ext <;>
-      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth10, coord10, basis10, B, E_apply, Matrix.single_apply, Fin.sum_univ_succ]
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im,
+        synth10, coord10, basis10, B, E_apply, Matrix.single_apply,
+        Fin.sum_univ_succ]
     linarith
   · change synth10 (coord10 m) 0 3 = m 0 3
     have hr := congrArg Complex.re (hs 0 3)
     have hi := congrArg Complex.im (hs 0 3)
     have hzi := hz 0 3
     have hzj := hz 3 0
-    norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, conjugate, D, phase, Matrix.mul_apply, Matrix.diagonal_apply,
+    norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im,
+      conjugate, D, phase, Matrix.mul_apply, Matrix.diagonal_apply,
       Fin.sum_univ_succ, Complex.mul_re, Complex.mul_im] at hr hi hzi hzj
     apply Complex.ext <;>
-      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth10, coord10, basis10, B, E_apply, Matrix.single_apply, Fin.sum_univ_succ]
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im,
+        synth10, coord10, basis10, B, E_apply, Matrix.single_apply,
+        Fin.sum_univ_succ]
     linarith
   · change synth10 (coord10 m) 0 4 = m 0 4
     have hr := congrArg Complex.re (hs 0 4)
     have hi := congrArg Complex.im (hs 0 4)
     have hzi := hz 0 4
     have hzj := hz 4 0
-    norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, conjugate, D, phase, Matrix.mul_apply, Matrix.diagonal_apply,
+    norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im,
+      conjugate, D, phase, Matrix.mul_apply, Matrix.diagonal_apply,
       Fin.sum_univ_succ, Complex.mul_re, Complex.mul_im] at hr hi hzi hzj
     apply Complex.ext <;>
-      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth10, coord10, basis10, B, E_apply, Matrix.single_apply, Fin.sum_univ_succ]
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im,
+        synth10, coord10, basis10, B, E_apply, Matrix.single_apply,
+        Fin.sum_univ_succ]
     linarith
   · change synth10 (coord10 m) 1 0 = m 1 0
     have hr := congrArg Complex.re (hs 1 0)
     have hi := congrArg Complex.im (hs 1 0)
     have hzi := hz 1 0
     have hzj := hz 0 1
-    norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, conjugate, D, phase, Matrix.mul_apply, Matrix.diagonal_apply,
+    norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im,
+      conjugate, D, phase, Matrix.mul_apply, Matrix.diagonal_apply,
       Fin.sum_univ_succ, Complex.mul_re, Complex.mul_im] at hr hi hzi hzj
     apply Complex.ext <;>
-      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth10, coord10, basis10, B, E_apply, Matrix.single_apply, Fin.sum_univ_succ] <;>
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im,
+        synth10, coord10, basis10, B, E_apply, Matrix.single_apply,
+        Fin.sum_univ_succ] <;>
       linarith
   · change synth10 (coord10 m) 1 1 = m 1 1
     have hr := congrArg Complex.re (hs 1 1)
     have hi := congrArg Complex.im (hs 1 1)
     have hzi := hz 1 1
     have hzj := hz 1 1
-    norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, conjugate, D, phase, Matrix.mul_apply, Matrix.diagonal_apply,
+    norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im,
+      conjugate, D, phase, Matrix.mul_apply, Matrix.diagonal_apply,
       Fin.sum_univ_succ, Complex.mul_re, Complex.mul_im] at hr hi hzi hzj
     apply Complex.ext <;>
-      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth10, coord10, basis10, B, E_apply, Matrix.single_apply, Fin.sum_univ_succ] <;>
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im,
+        synth10, coord10, basis10, B, E_apply, Matrix.single_apply,
+        Fin.sum_univ_succ] <;>
       linarith
   · change synth10 (coord10 m) 1 2 = m 1 2
     have hr := congrArg Complex.re (hs 1 2)
     have hi := congrArg Complex.im (hs 1 2)
     have hzi := hz 1 2
     have hzj := hz 2 1
-    norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, conjugate, D, phase, Matrix.mul_apply, Matrix.diagonal_apply,
+    norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im,
+      conjugate, D, phase, Matrix.mul_apply, Matrix.diagonal_apply,
       Fin.sum_univ_succ, Complex.mul_re, Complex.mul_im] at hr hi hzi hzj
     apply Complex.ext <;>
-      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth10, coord10, basis10, B, E_apply, Matrix.single_apply, Fin.sum_univ_succ]
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im,
+        synth10, coord10, basis10, B, E_apply, Matrix.single_apply,
+        Fin.sum_univ_succ]
     linarith
   · change synth10 (coord10 m) 1 3 = m 1 3
     have hr := congrArg Complex.re (hs 1 3)
     have hi := congrArg Complex.im (hs 1 3)
     have hzi := hz 1 3
     have hzj := hz 3 1
-    norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, conjugate, D, phase, Matrix.mul_apply, Matrix.diagonal_apply,
+    norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im,
+      conjugate, D, phase, Matrix.mul_apply, Matrix.diagonal_apply,
       Fin.sum_univ_succ, Complex.mul_re, Complex.mul_im] at hr hi hzi hzj
     apply Complex.ext <;>
-      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth10, coord10, basis10, B, E_apply, Matrix.single_apply, Fin.sum_univ_succ]
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im,
+        synth10, coord10, basis10, B, E_apply, Matrix.single_apply,
+        Fin.sum_univ_succ]
     linarith
   · change synth10 (coord10 m) 1 4 = m 1 4
     have hr := congrArg Complex.re (hs 1 4)
     have hi := congrArg Complex.im (hs 1 4)
     have hzi := hz 1 4
     have hzj := hz 4 1
-    norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, conjugate, D, phase, Matrix.mul_apply, Matrix.diagonal_apply,
+    norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im,
+      conjugate, D, phase, Matrix.mul_apply, Matrix.diagonal_apply,
       Fin.sum_univ_succ, Complex.mul_re, Complex.mul_im] at hr hi hzi hzj
     apply Complex.ext <;>
-      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth10, coord10, basis10, B, E_apply, Matrix.single_apply, Fin.sum_univ_succ]
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im,
+        synth10, coord10, basis10, B, E_apply, Matrix.single_apply,
+        Fin.sum_univ_succ]
     linarith
   · change synth10 (coord10 m) 2 0 = m 2 0
     have hr := congrArg Complex.re (hs 2 0)
     have hi := congrArg Complex.im (hs 2 0)
     have hzi := hz 2 0
     have hzj := hz 0 2
-    norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, conjugate, D, phase, Matrix.mul_apply, Matrix.diagonal_apply,
+    norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im,
+      conjugate, D, phase, Matrix.mul_apply, Matrix.diagonal_apply,
       Fin.sum_univ_succ, Complex.mul_re, Complex.mul_im] at hr hi hzi hzj
     apply Complex.ext <;>
-      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth10, coord10, basis10, B, E_apply, Matrix.single_apply, Fin.sum_univ_succ] <;>
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im,
+        synth10, coord10, basis10, B, E_apply, Matrix.single_apply,
+        Fin.sum_univ_succ] <;>
       linarith
   · change synth10 (coord10 m) 2 1 = m 2 1
     have hr := congrArg Complex.re (hs 2 1)
     have hi := congrArg Complex.im (hs 2 1)
     have hzi := hz 2 1
     have hzj := hz 1 2
-    norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, conjugate, D, phase, Matrix.mul_apply, Matrix.diagonal_apply,
+    norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im,
+      conjugate, D, phase, Matrix.mul_apply, Matrix.diagonal_apply,
       Fin.sum_univ_succ, Complex.mul_re, Complex.mul_im] at hr hi hzi hzj
     apply Complex.ext <;>
-      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth10, coord10, basis10, B, E_apply, Matrix.single_apply, Fin.sum_univ_succ] <;>
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im,
+        synth10, coord10, basis10, B, E_apply, Matrix.single_apply,
+        Fin.sum_univ_succ] <;>
       linarith
   · change synth10 (coord10 m) 2 2 = m 2 2
     have hr := congrArg Complex.re (hs 2 2)
     have hi := congrArg Complex.im (hs 2 2)
     have hzi := hz 2 2
     have hzj := hz 2 2
-    norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, conjugate, D, phase, Matrix.mul_apply, Matrix.diagonal_apply,
+    norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im,
+      conjugate, D, phase, Matrix.mul_apply, Matrix.diagonal_apply,
       Fin.sum_univ_succ, Complex.mul_re, Complex.mul_im] at hr hi hzi hzj
     apply Complex.ext <;>
-      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth10, coord10, basis10, B, E_apply, Matrix.single_apply, Fin.sum_univ_succ] <;>
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im,
+        synth10, coord10, basis10, B, E_apply, Matrix.single_apply,
+        Fin.sum_univ_succ] <;>
       linarith
   · change synth10 (coord10 m) 2 3 = m 2 3
     have hr := congrArg Complex.re (hs 2 3)
     have hi := congrArg Complex.im (hs 2 3)
     have hzi := hz 2 3
     have hzj := hz 3 2
-    norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, conjugate, D, phase, Matrix.mul_apply, Matrix.diagonal_apply,
+    norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im,
+      conjugate, D, phase, Matrix.mul_apply, Matrix.diagonal_apply,
       Fin.sum_univ_succ, Complex.mul_re, Complex.mul_im] at hr hi hzi hzj
     apply Complex.ext <;>
-      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth10, coord10, basis10, B, E_apply, Matrix.single_apply, Fin.sum_univ_succ]
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im,
+        synth10, coord10, basis10, B, E_apply, Matrix.single_apply,
+        Fin.sum_univ_succ]
     linarith
   · change synth10 (coord10 m) 2 4 = m 2 4
     have hr := congrArg Complex.re (hs 2 4)
     have hi := congrArg Complex.im (hs 2 4)
     have hzi := hz 2 4
     have hzj := hz 4 2
-    norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, conjugate, D, phase, Matrix.mul_apply, Matrix.diagonal_apply,
+    norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im,
+      conjugate, D, phase, Matrix.mul_apply, Matrix.diagonal_apply,
       Fin.sum_univ_succ, Complex.mul_re, Complex.mul_im] at hr hi hzi hzj
     apply Complex.ext <;>
-      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth10, coord10, basis10, B, E_apply, Matrix.single_apply, Fin.sum_univ_succ]
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im,
+        synth10, coord10, basis10, B, E_apply, Matrix.single_apply,
+        Fin.sum_univ_succ]
     linarith
   · change synth10 (coord10 m) 3 0 = m 3 0
     have hr := congrArg Complex.re (hs 3 0)
     have hi := congrArg Complex.im (hs 3 0)
     have hzi := hz 3 0
     have hzj := hz 0 3
-    norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, conjugate, D, phase, Matrix.mul_apply, Matrix.diagonal_apply,
+    norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im,
+      conjugate, D, phase, Matrix.mul_apply, Matrix.diagonal_apply,
       Fin.sum_univ_succ, Complex.mul_re, Complex.mul_im] at hr hi hzi hzj
     apply Complex.ext <;>
-      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth10, coord10, basis10, B, E_apply, Matrix.single_apply, Fin.sum_univ_succ] <;>
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im,
+        synth10, coord10, basis10, B, E_apply, Matrix.single_apply,
+        Fin.sum_univ_succ] <;>
       linarith
   · change synth10 (coord10 m) 3 1 = m 3 1
     have hr := congrArg Complex.re (hs 3 1)
     have hi := congrArg Complex.im (hs 3 1)
     have hzi := hz 3 1
     have hzj := hz 1 3
-    norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, conjugate, D, phase, Matrix.mul_apply, Matrix.diagonal_apply,
+    norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im,
+      conjugate, D, phase, Matrix.mul_apply, Matrix.diagonal_apply,
       Fin.sum_univ_succ, Complex.mul_re, Complex.mul_im] at hr hi hzi hzj
     apply Complex.ext <;>
-      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth10, coord10, basis10, B, E_apply, Matrix.single_apply, Fin.sum_univ_succ] <;>
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im,
+        synth10, coord10, basis10, B, E_apply, Matrix.single_apply,
+        Fin.sum_univ_succ] <;>
       linarith
   · change synth10 (coord10 m) 3 2 = m 3 2
     have hr := congrArg Complex.re (hs 3 2)
     have hi := congrArg Complex.im (hs 3 2)
     have hzi := hz 3 2
     have hzj := hz 2 3
-    norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, conjugate, D, phase, Matrix.mul_apply, Matrix.diagonal_apply,
+    norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im,
+      conjugate, D, phase, Matrix.mul_apply, Matrix.diagonal_apply,
       Fin.sum_univ_succ, Complex.mul_re, Complex.mul_im] at hr hi hzi hzj
     apply Complex.ext <;>
-      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth10, coord10, basis10, B, E_apply, Matrix.single_apply, Fin.sum_univ_succ] <;>
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im,
+        synth10, coord10, basis10, B, E_apply, Matrix.single_apply,
+        Fin.sum_univ_succ] <;>
       linarith
   · change synth10 (coord10 m) 3 3 = m 3 3
     have hr := congrArg Complex.re (hs 3 3)
     have hi := congrArg Complex.im (hs 3 3)
     have hzi := hz 3 3
     have hzj := hz 3 3
-    norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, conjugate, D, phase, Matrix.mul_apply, Matrix.diagonal_apply,
+    norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im,
+      conjugate, D, phase, Matrix.mul_apply, Matrix.diagonal_apply,
       Fin.sum_univ_succ, Complex.mul_re, Complex.mul_im] at hr hi hzi hzj
     apply Complex.ext <;>
-      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth10, coord10, basis10, B, E_apply, Matrix.single_apply, Fin.sum_univ_succ] <;>
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im,
+        synth10, coord10, basis10, B, E_apply, Matrix.single_apply,
+        Fin.sum_univ_succ] <;>
       linarith
   · change synth10 (coord10 m) 3 4 = m 3 4
     have hr := congrArg Complex.re (hs 3 4)
     have hi := congrArg Complex.im (hs 3 4)
     have hzi := hz 3 4
     have hzj := hz 4 3
-    norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, conjugate, D, phase, Matrix.mul_apply, Matrix.diagonal_apply,
+    norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im,
+      conjugate, D, phase, Matrix.mul_apply, Matrix.diagonal_apply,
       Fin.sum_univ_succ, Complex.mul_re, Complex.mul_im] at hr hi hzi hzj
     apply Complex.ext <;>
-      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth10, coord10, basis10, B, E_apply, Matrix.single_apply, Fin.sum_univ_succ]
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im,
+        synth10, coord10, basis10, B, E_apply, Matrix.single_apply,
+        Fin.sum_univ_succ]
     linarith
   · change synth10 (coord10 m) 4 0 = m 4 0
     have hr := congrArg Complex.re (hs 4 0)
     have hi := congrArg Complex.im (hs 4 0)
     have hzi := hz 4 0
     have hzj := hz 0 4
-    norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, conjugate, D, phase, Matrix.mul_apply, Matrix.diagonal_apply,
+    norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im,
+      conjugate, D, phase, Matrix.mul_apply, Matrix.diagonal_apply,
       Fin.sum_univ_succ, Complex.mul_re, Complex.mul_im] at hr hi hzi hzj
     apply Complex.ext <;>
-      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth10, coord10, basis10, B, E_apply, Matrix.single_apply, Fin.sum_univ_succ] <;>
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im,
+        synth10, coord10, basis10, B, E_apply, Matrix.single_apply,
+        Fin.sum_univ_succ] <;>
       linarith
   · change synth10 (coord10 m) 4 1 = m 4 1
     have hr := congrArg Complex.re (hs 4 1)
     have hi := congrArg Complex.im (hs 4 1)
     have hzi := hz 4 1
     have hzj := hz 1 4
-    norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, conjugate, D, phase, Matrix.mul_apply, Matrix.diagonal_apply,
+    norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im,
+      conjugate, D, phase, Matrix.mul_apply, Matrix.diagonal_apply,
       Fin.sum_univ_succ, Complex.mul_re, Complex.mul_im] at hr hi hzi hzj
     apply Complex.ext <;>
-      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth10, coord10, basis10, B, E_apply, Matrix.single_apply, Fin.sum_univ_succ] <;>
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im,
+        synth10, coord10, basis10, B, E_apply, Matrix.single_apply,
+        Fin.sum_univ_succ] <;>
       linarith
   · change synth10 (coord10 m) 4 2 = m 4 2
     have hr := congrArg Complex.re (hs 4 2)
     have hi := congrArg Complex.im (hs 4 2)
     have hzi := hz 4 2
     have hzj := hz 2 4
-    norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, conjugate, D, phase, Matrix.mul_apply, Matrix.diagonal_apply,
+    norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im,
+      conjugate, D, phase, Matrix.mul_apply, Matrix.diagonal_apply,
       Fin.sum_univ_succ, Complex.mul_re, Complex.mul_im] at hr hi hzi hzj
     apply Complex.ext <;>
-      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth10, coord10, basis10, B, E_apply, Matrix.single_apply, Fin.sum_univ_succ] <;>
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im,
+        synth10, coord10, basis10, B, E_apply, Matrix.single_apply,
+        Fin.sum_univ_succ] <;>
       linarith
   · change synth10 (coord10 m) 4 3 = m 4 3
     have hr := congrArg Complex.re (hs 4 3)
     have hi := congrArg Complex.im (hs 4 3)
     have hzi := hz 4 3
     have hzj := hz 3 4
-    norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, conjugate, D, phase, Matrix.mul_apply, Matrix.diagonal_apply,
+    norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im,
+      conjugate, D, phase, Matrix.mul_apply, Matrix.diagonal_apply,
       Fin.sum_univ_succ, Complex.mul_re, Complex.mul_im] at hr hi hzi hzj
     apply Complex.ext <;>
-      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth10, coord10, basis10, B, E_apply, Matrix.single_apply, Fin.sum_univ_succ] <;>
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im,
+        synth10, coord10, basis10, B, E_apply, Matrix.single_apply,
+        Fin.sum_univ_succ] <;>
       linarith
   · change synth10 (coord10 m) 4 4 = m 4 4
     have hr := congrArg Complex.re (hs 4 4)
     have hi := congrArg Complex.im (hs 4 4)
     have hzi := hz 4 4
     have hzj := hz 4 4
-    norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, conjugate, D, phase, Matrix.mul_apply, Matrix.diagonal_apply,
+    norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im,
+      conjugate, D, phase, Matrix.mul_apply, Matrix.diagonal_apply,
       Fin.sum_univ_succ, Complex.mul_re, Complex.mul_im] at hr hi hzi hzj
     apply Complex.ext <;>
-      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth10, coord10, basis10, B, E_apply, Matrix.single_apply, Fin.sum_univ_succ] <;>
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im,
+        synth10, coord10, basis10, B, E_apply, Matrix.single_apply,
+        Fin.sum_univ_succ] <;>
       linarith
 theorem B01_mem : B 0 1 ∈ four := by
   have h : B 0 1 = A 0 := by
-    ext i j; fin_cases i <;> fin_cases j <;> apply Complex.ext <;> norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, B, A, S, E_apply, LieRing.of_associative_ring_bracket, Matrix.mul_apply, Matrix.single_apply, Fin.sum_univ_succ]
+    ext i j; fin_cases i <;> fin_cases j <;> apply Complex.ext <;>
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im,
+        B, A, S, E_apply, LieRing.of_associative_ring_bracket,
+        Matrix.mul_apply, Matrix.single_apply, Fin.sum_univ_succ]
   rw [h]
   exact LieSubalgebra.subset_lieSpan (Set.mem_range_self 0)
 
 theorem B12_mem : B 1 2 ∈ four := by
   have h : B 1 2 = A 1 := by
-    ext i j; fin_cases i <;> fin_cases j <;> apply Complex.ext <;> norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, B, A, S, E_apply, LieRing.of_associative_ring_bracket, Matrix.mul_apply, Matrix.single_apply, Fin.sum_univ_succ]
+    ext i j; fin_cases i <;> fin_cases j <;> apply Complex.ext <;>
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im,
+        B, A, S, E_apply, LieRing.of_associative_ring_bracket,
+        Matrix.mul_apply, Matrix.single_apply, Fin.sum_univ_succ]
   rw [h]
   exact LieSubalgebra.subset_lieSpan (Set.mem_range_self 1)
 
 theorem B23_mem : B 2 3 ∈ four := by
   have h : B 2 3 = A 2 := by
-    ext i j; fin_cases i <;> fin_cases j <;> apply Complex.ext <;> norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, B, A, S, E_apply, LieRing.of_associative_ring_bracket, Matrix.mul_apply, Matrix.single_apply, Fin.sum_univ_succ]
+    ext i j; fin_cases i <;> fin_cases j <;> apply Complex.ext <;>
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im,
+        B, A, S, E_apply, LieRing.of_associative_ring_bracket,
+        Matrix.mul_apply, Matrix.single_apply, Fin.sum_univ_succ]
   rw [h]
   exact LieSubalgebra.subset_lieSpan (Set.mem_range_self 2)
 
 theorem B34_mem : B 3 4 ∈ four := by
   have h : B 3 4 = A 3 := by
-    ext i j; fin_cases i <;> fin_cases j <;> apply Complex.ext <;> norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, B, A, S, E_apply, LieRing.of_associative_ring_bracket, Matrix.mul_apply, Matrix.single_apply, Fin.sum_univ_succ]
+    ext i j; fin_cases i <;> fin_cases j <;> apply Complex.ext <;>
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im,
+        B, A, S, E_apply, LieRing.of_associative_ring_bracket,
+        Matrix.mul_apply, Matrix.single_apply, Fin.sum_univ_succ]
   rw [h]
   exact LieSubalgebra.subset_lieSpan (Set.mem_range_self 3)
 
 theorem B02_mem : B 0 2 ∈ four := by
   have h : ⁅B 0 1, A 1⁆ = B 0 2 := by
-    ext i j; fin_cases i <;> fin_cases j <;> apply Complex.ext <;> norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, B, A, S, E_apply, LieRing.of_associative_ring_bracket, Matrix.mul_apply, Matrix.single_apply, Fin.sum_univ_succ]
+    ext i j; fin_cases i <;> fin_cases j <;> apply Complex.ext <;>
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im,
+        B, A, S, E_apply, LieRing.of_associative_ring_bracket,
+        Matrix.mul_apply, Matrix.single_apply, Fin.sum_univ_succ]
   rw [← h]
   exact four.lie_mem B01_mem (LieSubalgebra.subset_lieSpan (Set.mem_range_self 1))
 
 theorem B13_mem : B 1 3 ∈ four := by
   have h : ⁅B 1 2, A 2⁆ = B 1 3 := by
-    ext i j; fin_cases i <;> fin_cases j <;> apply Complex.ext <;> norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, B, A, S, E_apply, LieRing.of_associative_ring_bracket, Matrix.mul_apply, Matrix.single_apply, Fin.sum_univ_succ]
+    ext i j; fin_cases i <;> fin_cases j <;> apply Complex.ext <;>
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im,
+        B, A, S, E_apply, LieRing.of_associative_ring_bracket,
+        Matrix.mul_apply, Matrix.single_apply, Fin.sum_univ_succ]
   rw [← h]
   exact four.lie_mem B12_mem (LieSubalgebra.subset_lieSpan (Set.mem_range_self 2))
 
 theorem B24_mem : B 2 4 ∈ four := by
   have h : ⁅B 2 3, A 3⁆ = B 2 4 := by
-    ext i j; fin_cases i <;> fin_cases j <;> apply Complex.ext <;> norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, B, A, S, E_apply, LieRing.of_associative_ring_bracket, Matrix.mul_apply, Matrix.single_apply, Fin.sum_univ_succ]
+    ext i j; fin_cases i <;> fin_cases j <;> apply Complex.ext <;>
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im,
+        B, A, S, E_apply, LieRing.of_associative_ring_bracket,
+        Matrix.mul_apply, Matrix.single_apply, Fin.sum_univ_succ]
   rw [← h]
   exact four.lie_mem B23_mem (LieSubalgebra.subset_lieSpan (Set.mem_range_self 3))
 
 theorem B03_mem : B 0 3 ∈ four := by
   have h : ⁅B 0 2, A 2⁆ = B 0 3 := by
-    ext i j; fin_cases i <;> fin_cases j <;> apply Complex.ext <;> norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, B, A, S, E_apply, LieRing.of_associative_ring_bracket, Matrix.mul_apply, Matrix.single_apply, Fin.sum_univ_succ]
+    ext i j; fin_cases i <;> fin_cases j <;> apply Complex.ext <;>
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im,
+        B, A, S, E_apply, LieRing.of_associative_ring_bracket,
+        Matrix.mul_apply, Matrix.single_apply, Fin.sum_univ_succ]
   rw [← h]
   exact four.lie_mem B02_mem (LieSubalgebra.subset_lieSpan (Set.mem_range_self 2))
 
 theorem B14_mem : B 1 4 ∈ four := by
   have h : ⁅B 1 3, A 3⁆ = B 1 4 := by
-    ext i j; fin_cases i <;> fin_cases j <;> apply Complex.ext <;> norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, B, A, S, E_apply, LieRing.of_associative_ring_bracket, Matrix.mul_apply, Matrix.single_apply, Fin.sum_univ_succ]
+    ext i j; fin_cases i <;> fin_cases j <;> apply Complex.ext <;>
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im,
+        B, A, S, E_apply, LieRing.of_associative_ring_bracket,
+        Matrix.mul_apply, Matrix.single_apply, Fin.sum_univ_succ]
   rw [← h]
   exact four.lie_mem B13_mem (LieSubalgebra.subset_lieSpan (Set.mem_range_self 3))
 
 theorem B04_mem : B 0 4 ∈ four := by
   have h : ⁅B 0 3, A 3⁆ = B 0 4 := by
-    ext i j; fin_cases i <;> fin_cases j <;> apply Complex.ext <;> norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, B, A, S, E_apply, LieRing.of_associative_ring_bracket, Matrix.mul_apply, Matrix.single_apply, Fin.sum_univ_succ]
+    ext i j; fin_cases i <;> fin_cases j <;> apply Complex.ext <;>
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im,
+        B, A, S, E_apply, LieRing.of_associative_ring_bracket,
+        Matrix.mul_apply, Matrix.single_apply, Fin.sum_univ_succ]
   rw [← h]
   exact four.lie_mem B03_mem (LieSubalgebra.subset_lieSpan (Set.mem_range_self 3))
 
@@ -1020,7 +1196,9 @@ theorem synth10_mem (v : Fin 10 → ℝ) : synth10 v ∈ four := by
     ext i j
     fin_cases i <;> fin_cases j <;>
       apply Complex.ext <;>
-      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth10, basis10, B, F, S, H, E_apply, Matrix.single_apply, Fin.sum_univ_succ]
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im,
+        synth10, basis10, B, F, S, H, E_apply, Matrix.single_apply,
+        Fin.sum_univ_succ]
   rw [← heq]
   exact four.sum_mem fun t _ => four.smul_mem _ (basis10_mem t)
 

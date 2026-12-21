@@ -4873,7 +4873,8 @@ theorem graph_expected_distinct_incident_deletion_bound {N Δ : ℕ} {Ω : Type*
     rw [Nat.cast_list_sum, List.map_map]
     change ((deleted ω).toList.map fun e => (count ω e : ℝ)).sum = _
     rw [Finset.sum_map_toList, getAll]
-    simp only [count, incidentSelectionCount, Finset.card_filter, Nat.cast_sum, Nat.cast_ite, Nat.cast_one, Nat.cast_zero]
+    simp only [count, incidentSelectionCount, Finset.card_filter, Nat.cast_sum,
+      Nat.cast_ite, Nat.cast_one, Nat.cast_zero]
     rw [Finset.sum_comm]
     apply Finset.sum_congr rfl
     intro t _

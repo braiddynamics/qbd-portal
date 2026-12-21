@@ -72,7 +72,7 @@ theorem hadamard_phase_spectrum :
   let q : ℂ := (Real.sqrt 2 : ℂ)⁻¹
   let ω : ℂ := q * (1-I)
   have hw : ω ≠ 0 := by
-    apply mul_ne_zero (inv_ne_zero (by exact_mod_cast Real.sqrt_ne_zero'.2 (by norm_num))) 
+    apply mul_ne_zero (inv_ne_zero (by exact_mod_cast Real.sqrt_ne_zero'.2 (by norm_num)))
     intro h
     have := congrArg Complex.re h
     norm_num at this

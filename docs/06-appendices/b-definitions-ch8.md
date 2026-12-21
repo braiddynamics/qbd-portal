@@ -1363,7 +1363,8 @@ theorem bracket_FS {i j k : Fin n} (ij : i ≠ j) (ik : i ≠ k) (jk : j ≠ k) 
 theorem bracket_SS {i j k : Fin n} (ij : i ≠ j) (ik : i ≠ k) (jk : j ≠ k) :
     bracket (S i j) (S j k) = -F i k := by
   simp [bracket, S, X, F, smul_smul,
-    Matrix.mul_add, Matrix.add_mul, ij, ik, jk, Ne.symm ij, Ne.symm ik, Ne.symm jk, Complex.I_mul_I, sub_eq_add_neg, add_comm]
+    Matrix.mul_add, Matrix.add_mul, ij, ik, jk, Ne.symm ij, Ne.symm ik, Ne.symm jk,
+    Complex.I_mul_I, sub_eq_add_neg, add_comm]
 
 theorem bracket_SF {i j k : Fin n} (ij : i ≠ j) (ik : i ≠ k) (jk : j ≠ k) :
     bracket (S i j) (F j k) = S i k := by
@@ -5600,7 +5601,8 @@ theorem weak_step_exponential (g t : ℝ) :
   let U := weakEigenbasis
   let d : Fin 2 → ℂ := ![z, -z]
   change weakStep g t = NormedSpace.exp (z • QBDMathlib.Core.QuantumGates.pauliX)
-  have diagonalizes : z • QBDMathlib.Core.QuantumGates.pauliX = (U : CMat 2) * Matrix.diagonal d * (↑(U⁻¹) : CMat 2) := by
+  have diagonalizes : z • QBDMathlib.Core.QuantumGates.pauliX =
+      (U : CMat 2) * Matrix.diagonal d * (↑(U⁻¹) : CMat 2) := by
     ext i j
     fin_cases i <;> fin_cases j <;>
       norm_num [U, weakEigenbasis, d, QBDMathlib.Core.QuantumGates.pauliX, Matrix.diagonal, Matrix.mul_apply,

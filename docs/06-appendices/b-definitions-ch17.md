@@ -5529,7 +5529,8 @@ theorem conditional (p : Weight) (b s : Bool) :
   rw [(idx b s).sum_comp (fun i => g i * Real.log (g i)), Fintype.sum_sigma]
   have hp (f : Bool) : 0 < (rankN (b ^^ f) s : ℝ) := by
     rw [slotCount]; split_ifs <;> norm_num
-  simp only [g, spectrum, Finset.sum_const, Finset.card_univ, nsmul_eq_mul, show ∀ b s, Fintype.card (Slots b s) = rankN b s from fun _ _ => rfl]
+  simp only [g, spectrum, Finset.sum_const, Finset.card_univ, nsmul_eq_mul,
+    show ∀ b s, Fintype.card (Slots b s) = rankN b s from fun _ _ => rfl]
   simp only [rowLog _ _ (hp _)]
   simp only [binary, shannonEntropy_eq_neg_sum, Fintype.sum_bool, slotCount]
   have h4 : Real.log 4 = 2 * Real.log 2 := by
@@ -7734,7 +7735,8 @@ theorem frame {A I J T : Type} [Fintype A] [DecidableEq A] [DecidableEq I]
 theorem left_gram (b c : Bool) (s t : Tag) (x y : Fin (num c) × Fin (rankBell b c)) :
     ((left b s c)ᴴ * left b t c) x y = if s = t ∧ x = y then 1 else 0 := by
   rw [Matrix.mul_apply]
-  refine frame (A := Y b) (J := O (!b)) (I := Fin (num c) × Fin (rankBell b c)) (fun s x i => yPort b c s (dl c x.1) (kl b c x.2) i) ?_ s t x y
+  refine frame (A := Y b) (J := O (!b)) (I := Fin (num c) × Fin (rankBell b c))
+    (fun s x i => yPort b c s (dl c x.1) (kl b c x.2) i) ?_ s t x y
   intro u v a d i j h
   obtain ⟨h₁,h₂,h₃,h₄⟩ := y_inj b c h
   exact ⟨h₁,Prod.ext ((dl c).injective h₂) ((kl b c).injective h₃),h₄⟩
@@ -11291,7 +11293,8 @@ variable {q : ℝ} (h₀ : 0 ≤ q) (h₁ : q ≤ 1) (loc : Holder) (r : Region)
 
 theorem conditional_balance {X : Op Payload} (hx : IsDensity X) :
     change h₀ h₁ loc r X = J q - q*bitCost + eta r*q*conditional r X := by
-  have hi := regional_eval (Z := initial X) (p := 0) (h := blank) r hx.2 (pin_psd (I := Tag) (.inl none,(0,none)) hx.1) (initial_block X)
+  have hi := regional_eval (Z := initial X) (p := 0) (h := blank) r hx.2
+    (pin_psd (I := Tag) (.inl none,(0,none)) hx.1) (initial_block X)
   have hj : J 0 = 0 := by simp [J,binary]
   have hz : ∑ s, fine 0 blank s * ((lanes r s.1 : ℝ)*bitCost) =
       ((k r : ℝ)+2)*bitCost := by

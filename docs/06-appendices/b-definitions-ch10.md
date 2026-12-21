@@ -825,7 +825,8 @@ theorem encoded_control_preserves_code_and_writhe [Fintype N] [DecidableEq N]
     T * (encodedControl W A * W) = (-3 : ℂ) • (encodedControl W A * W) := by
   rw [encoded_control_restriction W hW]
   constructor
-  · rw [Matrix.sub_mul, Matrix.one_mul, Matrix.mul_assoc, ← Matrix.mul_assoc W.conjTranspose, hW, Matrix.one_mul, sub_self]
+  · rw [Matrix.sub_mul, Matrix.one_mul, Matrix.mul_assoc, ← Matrix.mul_assoc W.conjTranspose,
+      hW, Matrix.one_mul, sub_self]
   · rw [← Matrix.mul_assoc, hT, Matrix.smul_mul]
 
 end

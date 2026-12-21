@@ -61,7 +61,8 @@ theorem strict_weak_timestamp_example :
   · have increases {a b} (arrow : MediatedWeak equalHeightPath a b) : a.val < b.val := by
       obtain ⟨rfl, rfl⟩ := (weak a b).mp arrow
       decide
-    exact fun a loop => Nat.lt_irrefl _ (StrictCausalMonotonicity.onReachable (h := Fin.val) (fun _ _ step => increases step) loop)
+    exact fun a loop => Nat.lt_irrefl _ (StrictCausalMonotonicity.onReachable (h := Fin.val)
+      (fun _ _ step => increases step) loop)
   · intro eq
     have arrow := (weak 0 2).mpr ⟨rfl, rfl⟩
     exact empty 0 2 (eq.symm ▸ arrow)

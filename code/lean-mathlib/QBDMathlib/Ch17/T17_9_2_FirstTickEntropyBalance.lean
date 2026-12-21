@@ -16,7 +16,8 @@ variable {q : ℝ} (h₀ : 0 ≤ q) (h₁ : q ≤ 1) (loc : Holder) (r : Region)
 
 theorem conditional_balance {X : Op Payload} (hx : IsDensity X) :
     change h₀ h₁ loc r X = J q - q*bitCost + eta r*q*conditional r X := by
-  have hi := regional_eval (Z := initial X) (p := 0) (h := blank) r hx.2 (pin_psd (I := Tag) (.inl none,(0,none)) hx.1) (initial_block X)
+  have hi := regional_eval (Z := initial X) (p := 0) (h := blank) r hx.2
+    (pin_psd (I := Tag) (.inl none,(0,none)) hx.1) (initial_block X)
   have hj : J 0 = 0 := by simp [J,binary]
   have hz : ∑ s, fine 0 blank s * ((lanes r s.1 : ℝ)*bitCost) =
       ((k r : ℝ)+2)*bitCost := by

@@ -14,9 +14,12 @@ theorem observation_difference {V : Type} (E F : Graph V) :
   rcases p with ⟨v, w, u⟩
   rcases i with ⟨i, hi⟩
   match i with
-  | 0 => dsimp [observe, edgeDifference, add]; cases E (v,w) <;> cases E (w,u) <;> cases F (v,w) <;> cases F (w,u) <;> rfl
-  | 1 => dsimp [observe, edgeDifference, add]; cases E (w,u) <;> cases E (u,v) <;> cases F (w,u) <;> cases F (u,v) <;> rfl
-  | 2 => dsimp [observe, edgeDifference, add]; cases E (u,v) <;> cases E (v,w) <;> cases F (u,v) <;> cases F (v,w) <;> rfl
+  | 0 => dsimp [observe, edgeDifference, add]; cases E (v,w) <;> cases E (w,u) <;>
+      cases F (v,w) <;> cases F (w,u) <;> rfl
+  | 1 => dsimp [observe, edgeDifference, add]; cases E (w,u) <;> cases E (u,v) <;>
+      cases F (w,u) <;> cases F (u,v) <;> rfl
+  | 2 => dsimp [observe, edgeDifference, add]; cases E (u,v) <;> cases E (v,w) <;>
+      cases F (u,v) <;> cases F (v,w) <;> rfl
   | n+3 => omega
 
 theorem transport_identity {V : Type} (E : Graph V) (b : Field V) :

@@ -19,7 +19,8 @@ The logical depth $d(v)$ is the shortest root-path length. Once uniqueness of ro
 **Lean 4 (`QBD.Ch03.Defs`):**
 
 ```lean
-/-- §3.1.2. An initial rooted digraph with bounded branching and reachability, and a unique parent wherever one exists. -/
+/-- §3.1.2. An initial rooted digraph with bounded branching and reachability,
+and a unique parent wherever one exists. -/
 structure VacuumTopology (N : Nat) where
   E : FinDiGraph N
   r : Fin N

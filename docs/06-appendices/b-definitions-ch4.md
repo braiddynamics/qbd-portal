@@ -2026,9 +2026,12 @@ theorem observation_difference {V : Type} (E F : Graph V) :
   rcases p with ⟨v, w, u⟩
   rcases i with ⟨i, hi⟩
   match i with
-  | 0 => dsimp [observe, edgeDifference, add]; cases E (v,w) <;> cases E (w,u) <;> cases F (v,w) <;> cases F (w,u) <;> rfl
-  | 1 => dsimp [observe, edgeDifference, add]; cases E (w,u) <;> cases E (u,v) <;> cases F (w,u) <;> cases F (u,v) <;> rfl
-  | 2 => dsimp [observe, edgeDifference, add]; cases E (u,v) <;> cases E (v,w) <;> cases F (u,v) <;> cases F (v,w) <;> rfl
+  | 0 => dsimp [observe, edgeDifference, add]; cases E (v,w) <;> cases E (w,u) <;>
+      cases F (v,w) <;> cases F (w,u) <;> rfl
+  | 1 => dsimp [observe, edgeDifference, add]; cases E (w,u) <;> cases E (u,v) <;>
+      cases F (w,u) <;> cases F (u,v) <;> rfl
+  | 2 => dsimp [observe, edgeDifference, add]; cases E (u,v) <;> cases E (v,w) <;>
+      cases F (u,v) <;> cases F (v,w) <;> rfl
   | n+3 => omega
 
 theorem transport_identity {V : Type} (E : Graph V) (b : Field V) :
@@ -7117,7 +7120,8 @@ theorem qsd_iff_perron (Q : Matrix X X ℝ) {root : ℝ} (positive : 0 < root)
     simpa [one] using data.left_simple p.weight (rootEq ▸ eigen)
   · intro eq
     have eigen : p.weight ᵥ* Q = root • p.weight := by rw [eq, data.left_eigen]
-    have survival : mass (p.weight ᵥ* Q) = root := by rw [eigen, mass_smul, show mass p.weight = 1 from p.total, mul_one]
+    have survival : mass (p.weight ᵥ* Q) = root := by
+      rw [eigen, mass_smul, show mass p.weight = 1 from p.total, mul_one]
     refine ⟨survival.symm ▸ positive, ?_⟩
     funext x
     unfold conditioned

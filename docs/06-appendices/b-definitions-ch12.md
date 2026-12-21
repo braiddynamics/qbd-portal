@@ -601,7 +601,8 @@ theorem eigenvalues_tendsto_of_resolvent_error {ι : Type*} {l : Filter ι}
     (he : Tendsto ε l (𝓝 0)) (h : ∀ i, |r i - r₀| ≤ ε i) :
     Tendsto (fun i => (r i)⁻¹ - 1) l (𝓝 (r₀⁻¹ - 1)) := by
   have hz : Tendsto (fun i => r i - r₀) l (𝓝 0) :=
-    squeeze_zero_norm' (f := fun i => r i - r₀) (a := ε) (Eventually.of_forall fun i => by simpa only [Real.norm_eq_abs] using h i) he
+    squeeze_zero_norm' (f := fun i => r i - r₀) (a := ε)
+      (Eventually.of_forall fun i => by simpa only [Real.norm_eq_abs] using h i) he
   have hr : Tendsto r l (𝓝 r₀) := by simpa using hz.add_const r₀
   exact (hr.inv₀ hr₀.ne').sub_const 1
 

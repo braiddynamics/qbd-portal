@@ -65,7 +65,8 @@ private theorem DegreeThreeSupport.erase_length {neighbors : Fin N → List (Fin
 
 private theorem reverse_extension_count {neighbors : Fin N → List (Fin N)}
     (support : DegreeThreeSupport neighbors) (length : Nat) {previous current : Fin N}
-    (edge : previous ∈ neighbors current) : (reverseExtensions neighbors previous current length).length ≤ 2 ^ length := by
+    (edge : previous ∈ neighbors current) :
+      (reverseExtensions neighbors previous current length).length ≤ 2 ^ length := by
   induction length generalizing previous current with
   | zero => simp [reverseExtensions]
   | succ length ih =>

@@ -57,7 +57,8 @@ theorem qsd_iff_perron (Q : Matrix X X ℝ) {root : ℝ} (positive : 0 < root)
     simpa [one] using data.left_simple p.weight (rootEq ▸ eigen)
   · intro eq
     have eigen : p.weight ᵥ* Q = root • p.weight := by rw [eq, data.left_eigen]
-    have survival : mass (p.weight ᵥ* Q) = root := by rw [eigen, mass_smul, show mass p.weight = 1 from p.total, mul_one]
+    have survival : mass (p.weight ᵥ* Q) = root := by
+      rw [eigen, mass_smul, show mass p.weight = 1 from p.total, mul_one]
     refine ⟨survival.symm ▸ positive, ?_⟩
     funext x
     unfold conditioned
