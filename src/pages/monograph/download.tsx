@@ -576,7 +576,7 @@ export default function DownloadPage() {
                               Axioms
                             </a>
                           )}
-                          <a href={module.github_url || `https://github.com/braiddynamics/qbd-portal/blob/main/code/repo/lean/${module.name}`} target="_blank" rel="noopener noreferrer" className="button button--sm button--secondary" style={{ padding: '0.3rem 0.55rem', fontSize: '0.78rem' }}>
+                          <a href={module.github_url || `https://github.com/braiddynamics/qbd-portal/blob/main/${module.package === 'mathlib' ? 'code/lean-mathlib' : 'code/lean'}/${module.name}`} target="_blank" rel="noopener noreferrer" className="button button--sm button--secondary" style={{ padding: '0.3rem 0.55rem', fontSize: '0.78rem' }}>
                             GitHub
                           </a>
                         </div>
