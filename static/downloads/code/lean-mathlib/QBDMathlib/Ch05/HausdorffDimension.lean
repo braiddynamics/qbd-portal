@@ -1,5 +1,9 @@
-import Mathlib.Topology.MetricSpace.CoveringNumbers
-import Mathlib.Topology.MetricSpace.HausdorffDimension
+module
+
+public import Mathlib.Topology.MetricSpace.CoveringNumbers
+public import Mathlib.Topology.MetricSpace.HausdorffDimension
+
+@[expose] public section
 
 open Filter MeasureTheory Metric Set
 open scoped Topology BigOperators ENNReal NNReal
@@ -21,13 +25,13 @@ theorem dimH_lower_of_upper_ball_mass {X : Type*} [MetricSpace X]
     have sub : s ⊆ closedEBall x (ediam s) :=
       fun y hy => edist_le_ediam_of_mem hy hx
     calc
-      (C⁻¹ • μ) s = C⁻¹ * μ s := by simp [Measure.smul_apply, smul_eq_mul]
+      (C⁻¹ • μ) s = C⁻¹ * μ s := by simp [smul_eq_mul]
       _ ≤ C⁻¹ * (C * ediam s ^ (d : ℝ)) :=
         by gcongr; exact (measure_mono sub).trans (upper x _ h)
       _ = _ := by rw [← mul_assoc, ENNReal.inv_mul_cancel Cpos Cfinite, one_mul]
   apply le_dimH_of_hausdorffMeasure_ne_zero
   have pos : 0 < (C⁻¹ • μ) univ := by
-    rw [Measure.smul_apply, smul_eq_mul]
+    rw [smul_apply, smul_eq_mul]
     exact pos_iff_ne_zero.mpr (mul_ne_zero (ENNReal.inv_ne_zero.mpr Cfinite) nonzero)
   exact (pos.trans_le (bound univ)).ne'
 

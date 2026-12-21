@@ -1,5 +1,9 @@
-import QBD.Ch05.Defs
-import QBDMathlib.Ch04.Defs
+module
+
+public import QBD.Ch05.Defs
+public import QBDMathlib.Ch04.Defs
+
+@[expose] public section
 
 open QBDMathlib.Ch04
 

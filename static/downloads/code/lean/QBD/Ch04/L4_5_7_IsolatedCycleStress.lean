@@ -1,4 +1,8 @@
-import QBD.Ch04.L4_4_3_ClosurePathCounts
+module
+
+public import QBD.Ch04.L4_4_3_ClosurePathCounts
+
+@[expose] public section
 
 open QBD QBD.Ch01 QBD.Ch02 QBD.Ch03
 

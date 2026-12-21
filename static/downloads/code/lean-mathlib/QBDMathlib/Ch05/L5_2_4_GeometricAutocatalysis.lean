@@ -1,4 +1,8 @@
-import QBDMathlib.Ch05.Defs
+module
+
+public import QBDMathlib.Ch05.Defs
+
+@[expose] public section
 
 open QBDMathlib.Ch04
 open scoped BigOperators

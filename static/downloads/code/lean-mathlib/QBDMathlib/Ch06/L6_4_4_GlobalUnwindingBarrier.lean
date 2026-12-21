@@ -1,6 +1,10 @@
-import QBD.Ch06.L6_4_4_GlobalUnwindingBarrier
-import QBDMathlib.Ch06.Defs
-import Mathlib.Algebra.Order.Floor.Semiring
+module
+
+public import QBD.Ch06.L6_4_4_GlobalUnwindingBarrier
+public import QBDMathlib.Ch06.Defs
+public import Mathlib.Algebra.Order.Floor.Semiring
+
+@[expose] public section
 
 namespace QBDMathlib.Ch06
 

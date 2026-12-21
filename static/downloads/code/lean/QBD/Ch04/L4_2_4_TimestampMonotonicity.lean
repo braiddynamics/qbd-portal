@@ -1,5 +1,9 @@
-import QBD.Ch04.Defs
-import QBD.Ch02.L2_7_7_LoopErasureOfReverseWitnesses
+module
+
+public import QBD.Ch04.Defs
+public import QBD.Ch02.L2_7_7_LoopErasureOfReverseWitnesses
+
+@[expose] public section
 
 open QBD QBD.Ch01 QBD.Ch02 QBD.Ch03
 

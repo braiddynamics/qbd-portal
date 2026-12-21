@@ -1,6 +1,10 @@
-import QBD.Ch03.L3_4_4_FirstGeometricQuantum
-import QBD.Ch03.L3_3_4_EquivarianceOfSiteDefinition
-import QBD.Ch02.L2_6_2_EffectiveInfluence
+module
+
+public import QBD.Ch03.L3_4_4_FirstGeometricQuantum
+public import QBD.Ch03.L3_3_4_EquivarianceOfSiteDefinition
+public import QBD.Ch02.L2_6_2_EffectiveInfluence
+
+@[expose] public section
 
 namespace QBD.Ch03
 

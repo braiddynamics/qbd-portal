@@ -1,4 +1,8 @@
-import QBD.Ch09.L9_2_7_DiagonalEncodedAction
+module
+
+public import QBD.Ch09.L9_2_7_DiagonalEncodedAction
+
+@[expose] public section
 
 namespace QBD.Ch09
 

@@ -1,6 +1,10 @@
-import QBDMathlib.Ch08.L8_2_5_BasisIndependence
-import Mathlib.LinearAlgebra.Dimension.Constructions
-import Mathlib.Data.Fintype.Card
+module
+
+public import QBDMathlib.Ch08.L8_2_5_BasisIndependence
+public import Mathlib.LinearAlgebra.Dimension.Constructions
+public import Mathlib.Data.Fintype.Card
+
+@[expose] public section
 
 namespace QBDMathlib.Ch08
 
@@ -21,7 +25,7 @@ theorem coordinates_detect_zero (anchor : Fin n) {m : CMat n} (member : m ∈ su
     Complex.ext (zero (.inl ⟨(i,j), lt⟩)) (zero (.inr (.inl ⟨(i,j), lt⟩)))
   have diagRe (i : Fin n) : (m i i).re = 0 := by
     have hr := congrArg Complex.re (symmetry i i)
-    simp [Complex.star_def] at hr
+    simp at hr
     linarith
   have diagIm (i : Fin n) (hi : i ≠ anchor) : (m i i).im = 0 :=
     zero (.inr (.inr ⟨i,hi⟩))

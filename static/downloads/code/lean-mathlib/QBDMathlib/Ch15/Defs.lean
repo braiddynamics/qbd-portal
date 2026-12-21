@@ -1,5 +1,7 @@
 module
 
+public import QBDMathlib.Core.Matrix
+public import QBDMathlib.Core.QuantumGates
 public import Mathlib.Analysis.Matrix.Order
 public import Mathlib.LinearAlgebra.Matrix.Kronecker
 public import Mathlib.Tactic
@@ -8,6 +10,8 @@ public import Mathlib.Tactic
 
 namespace QBDMathlib.Ch15
 
+open QBDMathlib.Core.Matrix
+open QBDMathlib.Core.QuantumGates
 open Matrix
 open scoped BigOperators
 
@@ -15,11 +19,6 @@ abbrev Qubit := Fin 2
 abbrev PairIndex := Qubit × Qubit
 abbrev OneQubit := Matrix Qubit Qubit ℂ
 abbrev TwoQubit := Matrix PairIndex PairIndex ℂ
-
-def tensor {m n p q : Type*} (A : Matrix m n ℂ) (B : Matrix p q ℂ) :
-    Matrix (m × p) (n × q) ℂ := Matrix.kroneckerMap (· * ·) A B
-
-local infixr:70 " ⊗ₘ " => tensor
 
 theorem tensor_mul {m n : Type*} [Fintype m] [Fintype n]
     (A C : Matrix m m ℂ) (B D : Matrix n n ℂ) :
@@ -37,9 +36,7 @@ theorem tensor_star {m n : Type*} [Fintype m] [Fintype n]
   rw [star_mul, mul_comm]
 
 def pauliI : OneQubit := 1
-def pauliX : OneQubit := !![0, 1; 1, 0]
 def pauliY : OneQubit := !![0, -Complex.I; Complex.I, 0]
-def pauliZ : OneQubit := !![1, 0; 0, -1]
 
 theorem pauliX_sq : pauliX * pauliX = 1 := by
   ext i j
@@ -98,6 +95,8 @@ theorem bellScale_mul_self : bellScale * bellScale = (1 / 2 : ℂ) := by
   have h : ((Real.sqrt 2 : ℝ) : ℂ) ^ 2 = 2 := by
     exact_mod_cast Real.sq_sqrt (show (0 : ℝ) ≤ 2 by norm_num)
   rw [bellScale, ← mul_inv, ← pow_two, h, one_div]
+
+theorem ketPlus_eq_bellScale : ketPlus = ![bellScale, bellScale] := rfl
 
 noncomputable def phiPlus (i : PairIndex) : ℂ :=
   if i.1 = i.2 then bellScale else 0

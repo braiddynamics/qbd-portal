@@ -1,5 +1,9 @@
-import QBDMathlib.Ch08.L8_2_4_OffDiagonalPropagation
-import QBDMathlib.Ch08.L8_2_5_BasisIndependence
+module
+
+public import QBDMathlib.Ch08.L8_2_4_OffDiagonalPropagation
+public import QBDMathlib.Ch08.L8_2_5_BasisIndependence
+
+@[expose] public section
 
 namespace QBDMathlib.Ch08
 

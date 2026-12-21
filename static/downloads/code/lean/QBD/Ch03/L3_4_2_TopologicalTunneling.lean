@@ -1,6 +1,10 @@
-import QBD.Ch03.L3_1_8_GlobalConnectivity
-import QBD.Ch03.L3_1_11_ExclusionOfOddCycles
-import QBD.Ch03.L3_4_4_FirstGeometricQuantum
+module
+
+public import QBD.Ch03.L3_1_8_GlobalConnectivity
+public import QBD.Ch03.L3_1_11_ExclusionOfOddCycles
+public import QBD.Ch03.L3_4_4_FirstGeometricQuantum
+
+@[expose] public section
 
 namespace QBD.Ch03
 

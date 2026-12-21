@@ -1,6 +1,10 @@
-import QBDMathlib.Ch04.FrozenTickKernel
-import QBDMathlib.Ch04.L4_5_6_AdditionProbability
-import QBDMathlib.Ch04.L4_5_7_DeletionProbability
+module
+
+public import QBDMathlib.Ch04.FrozenTickKernel
+public import QBDMathlib.Ch04.L4_5_6_AdditionProbability
+public import QBDMathlib.Ch04.L4_5_7_DeletionProbability
+
+@[expose] public section
 
 open QBD QBD.Ch01 QBD.Ch02 QBD.Ch03 QBD.Ch04
 

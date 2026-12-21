@@ -630,7 +630,7 @@ Machine-readable download catalogue:
         <h2 style={s.h2}>MONOGRAPH FORMAL LEAN 4 PROOFS</h2>
         <p style={{ fontSize: '0.85rem', marginBottom: '0.5rem' }}>
           Chapters 1–18 (Parts 1–3) are formally verified in a modular Lean 4.36.0 library split into{' '}
-          <strong>QBD Core</strong> (236 zero-dependency modules) and <strong>QBDMathlib</strong> (436 Mathlib v4.36.0 modules)
+          <strong>QBD Core</strong> (236 zero-dependency modules) and <strong>QBDMathlib</strong> (442 Mathlib v4.36.0 modules)
           — zero <code>sorry</code>, zero <code>admit</code>, standard axioms only.
           Individual module URLs and archived <code>#print axioms</code> reports are listed in{' '}
           <a href="https://braiddynamics.com/data/ai-downloads-info.json" style={s.a}>ai-downloads-info.json</a> and on{' '}

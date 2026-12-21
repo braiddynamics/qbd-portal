@@ -1,7 +1,11 @@
-import QBD.Ch01.L1_3_6_BackwardAccumulation
-import QBD.Ch01.L1_4_6_TimestampIrreflexivity
-import QBD.Ch01.L1_4_7_TransitiveCausalMonotonicity
-import QBD.Ch01.L1_4_8_LeastAdmissibleHeight
+module
+
+public import QBD.Ch01.L1_3_6_BackwardAccumulation
+public import QBD.Ch01.L1_4_6_TimestampIrreflexivity
+public import QBD.Ch01.L1_4_7_TransitiveCausalMonotonicity
+public import QBD.Ch01.L1_4_8_LeastAdmissibleHeight
+
+@[expose] public section
 
 namespace QBD.Ch01
 

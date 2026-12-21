@@ -1,5 +1,9 @@
-import QBDMathlib.Ch05.Defs
-import QBDMathlib.Ch04.L4_4_5_GeometricSelfEnergy
+module
+
+public import QBDMathlib.Ch05.Defs
+public import QBDMathlib.Ch04.L4_4_5_GeometricSelfEnergy
+
+@[expose] public section
 
 open QBD.Ch04 QBDMathlib.Ch04
 

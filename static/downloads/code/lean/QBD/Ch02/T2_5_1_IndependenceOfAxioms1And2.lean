@@ -1,6 +1,10 @@
-import QBD.Ch02.L2_5_2_IndependenceCaseA
-import QBD.Ch02.L2_5_3_IndependenceCaseB
-import QBD.Ch02.L2_5_4_RawProposalIndependence
+module
+
+public import QBD.Ch02.L2_5_2_IndependenceCaseA
+public import QBD.Ch02.L2_5_3_IndependenceCaseB
+public import QBD.Ch02.L2_5_4_RawProposalIndependence
+
+@[expose] public section
 
 namespace QBD.Ch02
 

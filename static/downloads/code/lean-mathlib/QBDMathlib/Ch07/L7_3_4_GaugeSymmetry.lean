@@ -1,4 +1,8 @@
-import QBDMathlib.Ch07.Defs
+module
+
+public import QBDMathlib.Ch07.Defs
+
+@[expose] public section
 
 open QBD QBD.Ch07
 

@@ -1,4 +1,8 @@
-import QBD.Ch06.L6_1_3_ReducibilityOfTrivialTopologies
+module
+
+public import QBD.Ch06.L6_1_3_ReducibilityOfTrivialTopologies
+
+@[expose] public section
 
 namespace QBD.Ch06
 

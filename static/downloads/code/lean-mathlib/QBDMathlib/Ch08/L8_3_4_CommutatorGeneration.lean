@@ -1,5 +1,9 @@
-import QBDMathlib.Ch08.T8_2_2_AdjacentGeneratorClosure
-import QBDMathlib.Ch08.L8_3_3_BasisVerification
+module
+
+public import QBDMathlib.Ch08.T8_2_2_AdjacentGeneratorClosure
+public import QBDMathlib.Ch08.L8_3_3_BasisVerification
+
+@[expose] public section
 
 namespace QBDMathlib.Ch08
 

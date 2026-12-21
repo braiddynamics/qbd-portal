@@ -1,4 +1,8 @@
-import Std
+module
+
+public import Std
+
+@[expose] public section
 
 namespace QBD.Ch09
 
@@ -105,7 +109,7 @@ private theorem fox_cancel : ∀ x y : Fin 3, foxNext x (foxNext x y) = y := by 
 private theorem fox_triangle : ∀ x y z : Fin 3,
     foxNext (foxNext x y) (foxNext x z) = foxNext x (foxNext y z) := by decide
 
-private def FoxCrossing.map (f : A → B) (x : FoxCrossing A) : FoxCrossing B :=
+def FoxCrossing.map (f : A → B) (x : FoxCrossing A) : FoxCrossing B :=
   ⟨f x.over, f x.left, f x.right⟩
 
 private theorem foxColors_map (f : A → B) (c : B → Fin 3) (xs : List (FoxCrossing A)) :
@@ -179,8 +183,8 @@ private theorem fox_patch_transfer (d : FoxDiagram) (p : FoxPatch d.arcCount m)
   rw [fox_patch_nontrivial d p hp, fox_patch_nontrivial d q hq]
   exact exists_congr (fun c => and_congr_right fun _ => and_congr_right fun _ => h c)
 
-private def exteriorArc (i : Fin n) : Fin n ⊕ Fin m := .inl i
-private def insideArc : Fin n ⊕ Fin 1 := .inr 0
+def exteriorArc (i : Fin n) : Fin n ⊕ Fin m := .inl i
+def insideArc : Fin n ⊕ Fin 1 := .inr 0
 
 private theorem fox_fin_one (i : Fin 1) : i = 0 := by
   apply Fin.ext
@@ -188,7 +192,7 @@ private theorem fox_fin_one (i : Fin 1) : i = 0 := by
   omega
 
 /-- A repeated over/under label encodes equality along a crossing-free strand. -/
-private def foxWire (x y : A) : FoxCrossing A := ⟨x, x, y⟩
+def foxWire (x y : A) : FoxCrossing A := ⟨x, x, y⟩
 
 def foxKink (x : Fin n) : FoxPatch n 1 := [foxWire (exteriorArc x) insideArc]
 

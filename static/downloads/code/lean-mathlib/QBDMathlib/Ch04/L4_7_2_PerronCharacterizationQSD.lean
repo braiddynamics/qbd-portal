@@ -1,4 +1,8 @@
-import QBDMathlib.Ch04.PerronExistence
+module
+
+public import QBDMathlib.Ch04.PerronExistence
+
+@[expose] public section
 
 open QBD QBD.Ch01 QBD.Ch02 QBD.Ch03 QBD.Ch04
 

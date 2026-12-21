@@ -1,5 +1,9 @@
-import QBD.Ch06.BraidAlgebra
-import QBD.Ch02.Defs
+module
+
+public import QBD.Ch06.BraidAlgebra
+public import QBD.Ch02.Defs
+
+@[expose] public section
 
 namespace QBD.Ch08
 

@@ -1,5 +1,9 @@
-import QBD.Ch03.L3_1_7_GlobalAcyclicity
-import QBD.Ch05.Defs
+module
+
+public import QBD.Ch03.L3_1_7_GlobalAcyclicity
+public import QBD.Ch05.Defs
+
+@[expose] public section
 
 namespace QBD.Ch05
 

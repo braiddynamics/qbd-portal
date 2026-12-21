@@ -1,25 +1,27 @@
-import QBDMathlib.Ch09.Defs
-import QBDMathlib.Ch09.L9_1_2_RankConditions
-import QBDMathlib.Ch09.L9_1_3_LowerRankExclusion
-import QBDMathlib.Ch09.L9_1_4_CandidateElimination
-import QBDMathlib.Ch09.T9_1_1_MinimalGUTUniqueness
-import QBDMathlib.Ch09.L9_2_10_EncodedControlCorrespondence
-import QBDMathlib.Ch09.L9_2_11_ClosedLieAlgebra
-import QBDMathlib.Ch09.L9_2_12_AntiFundamentalMultiplet
-import QBDMathlib.Ch09.L9_2_13_AntisymmetricMultiplet
-import QBDMathlib.Ch09.T9_2_4_TopologicalUnification
-import QBDMathlib.Ch09.L9_3_2_ComplexityOrdering
-import QBDMathlib.Ch09.L9_3_4_DecayTunneling
-import QBDMathlib.Ch09.L9_4_3_InteractionVertex
-import QBDMathlib.Ch09.L9_4_4_FragmentationTunneling
-import QBDMathlib.Ch09.L9_5_2_TensionVerification
-import QBDMathlib.Ch09.L9_5_4_ActionMassProportionality
-import QBDMathlib.Ch09.L9_6_4_SeesawDynamics
-import QBDMathlib.Ch09.L9_6_5_ComplexityDensityScaling
-import QBDMathlib.Ch09.L9_6_6_FrictionSuppressionLimit
-import QBDMathlib.Ch09.L9_6_7_CriticalComplexityBalance
-import QBDMathlib.Ch09.L9_6_8_PlanckAnchor
-import QBDMathlib.Ch09.T9_3_1_GenerationalMetastability
-import QBDMathlib.Ch09.T9_4_2_LeptoquarkGenerators
-import QBDMathlib.Ch09.T9_5_1_ProtonStability
-import QBDMathlib.Ch09.T9_6_2_NeutrinoMassMechanism
+module
+
+public import QBDMathlib.Ch09.Defs
+public import QBDMathlib.Ch09.L9_1_2_RankConditions
+public import QBDMathlib.Ch09.L9_1_3_LowerRankExclusion
+public import QBDMathlib.Ch09.L9_1_4_CandidateElimination
+public import QBDMathlib.Ch09.T9_1_1_MinimalGUTUniqueness
+public import QBDMathlib.Ch09.L9_2_10_EncodedControlCorrespondence
+public import QBDMathlib.Ch09.L9_2_11_ClosedLieAlgebra
+public import QBDMathlib.Ch09.L9_2_12_AntiFundamentalMultiplet
+public import QBDMathlib.Ch09.L9_2_13_AntisymmetricMultiplet
+public import QBDMathlib.Ch09.T9_2_4_TopologicalUnification
+public import QBDMathlib.Ch09.L9_3_2_ComplexityOrdering
+public import QBDMathlib.Ch09.L9_3_4_DecayTunneling
+public import QBDMathlib.Ch09.L9_4_3_InteractionVertex
+public import QBDMathlib.Ch09.L9_4_4_FragmentationTunneling
+public import QBDMathlib.Ch09.L9_5_2_TensionVerification
+public import QBDMathlib.Ch09.L9_5_4_ActionMassProportionality
+public import QBDMathlib.Ch09.L9_6_4_SeesawDynamics
+public import QBDMathlib.Ch09.L9_6_5_ComplexityDensityScaling
+public import QBDMathlib.Ch09.L9_6_6_FrictionSuppressionLimit
+public import QBDMathlib.Ch09.L9_6_7_CriticalComplexityBalance
+public import QBDMathlib.Ch09.L9_6_8_PlanckAnchor
+public import QBDMathlib.Ch09.T9_3_1_GenerationalMetastability
+public import QBDMathlib.Ch09.T9_4_2_LeptoquarkGenerators
+public import QBDMathlib.Ch09.T9_5_1_ProtonStability
+public import QBDMathlib.Ch09.T9_6_2_NeutrinoMassMechanism

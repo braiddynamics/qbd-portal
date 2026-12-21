@@ -1,5 +1,9 @@
-import QBD.Ch03.L3_2_14_ExtensiveLeafBoundary
-import QBD.Ch03.L3_1_5_ExclusionOfReflexivityAndReciprocity
+module
+
+public import QBD.Ch03.L3_2_14_ExtensiveLeafBoundary
+public import QBD.Ch03.L3_1_5_ExclusionOfReflexivityAndReciprocity
+
+@[expose] public section
 
 namespace QBD.Ch03.VacuumTopology
 

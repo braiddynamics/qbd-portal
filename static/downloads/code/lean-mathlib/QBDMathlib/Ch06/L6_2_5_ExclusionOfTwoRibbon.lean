@@ -1,5 +1,9 @@
-import QBD.Ch06.L6_2_5_ExclusionOfTwoRibbon
-import Mathlib.Topology.Algebra.Monoid
+module
+
+public import QBD.Ch06.L6_2_5_ExclusionOfTwoRibbon
+public import Mathlib.Topology.Algebra.Monoid
+
+@[expose] public section
 
 open QBD.Ch06 Set
 

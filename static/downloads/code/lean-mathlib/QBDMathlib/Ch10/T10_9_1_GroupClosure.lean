@@ -58,9 +58,11 @@ theorem group_closure_and_compilation (errors : ℕ → ℝ) (lengths : ℕ → 
     (errorStep : ∀ j, errors (j + 1) ≤ errors j ^ (3 / 2 : ℝ))
     (lengthStep : ∀ j, lengths (j + 1) ≤ 5 * lengths j)
     (ε : ℝ) (hε : 0 < ε) (hbelow : ε < errors 0) (hbase : errors 0 < 1) :
-    hadamard * hadamard = 1 ∧ CZ * CZ = 1 ∧ gateT ^ 8 = 1 ∧
+    QBDMathlib.Core.QuantumGates.hadamard * QBDMathlib.Core.QuantumGates.hadamard = 1 ∧
+    CZ * CZ = 1 ∧ gateT ^ 8 = 1 ∧
     gateT ^ 2 = gateS ∧
-    ((1 : LogicalMatrix) ⊗ₖ hadamard) * CZ * ((1 : LogicalMatrix) ⊗ₖ hadamard) = CNOT ∧
+    ((1 : LogicalMatrix) ⊗ₖ QBDMathlib.Core.QuantumGates.hadamard) * CZ *
+      ((1 : LogicalMatrix) ⊗ₖ QBDMathlib.Core.QuantumGates.hadamard) = CNOT ∧
     (∀ n : ℕ, 0 < n → htRotation ^ n ≠ 1) ∧
     errors (skDepth (errors 0) ε) ≤ ε ∧
     (lengths (skDepth (errors 0) ε) : ℝ) ≤

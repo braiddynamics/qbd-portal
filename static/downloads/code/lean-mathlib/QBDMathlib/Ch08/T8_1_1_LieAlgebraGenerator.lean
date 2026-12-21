@@ -1,10 +1,15 @@
-import Mathlib.Analysis.Calculus.Deriv.Star
-import Mathlib.Analysis.Calculus.MeanValue
-import QBD.Ch08.T8_1_1_LieAlgebraGenerator
-import QBDMathlib.Ch08.L8_1_4_YangBaxterRelations
-import QBDMathlib.Ch08.MatrixUnits
-import Mathlib.Analysis.CStarAlgebra.Matrix
-import Mathlib.Analysis.SpecialFunctions.Exponential
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.Star
+public import Mathlib.Analysis.Calculus.MeanValue
+public import Mathlib.Analysis.Calculus.Deriv.Comp
+public import QBD.Ch08.T8_1_1_LieAlgebraGenerator
+public import QBDMathlib.Ch08.L8_1_4_YangBaxterRelations
+public import QBDMathlib.Ch08.MatrixUnits
+public import Mathlib.Analysis.CStarAlgebra.Matrix
+public import Mathlib.Analysis.SpecialFunctions.Exponential
+
+@[expose] public section
 
 namespace QBDMathlib.Ch08
 
@@ -12,7 +17,7 @@ theorem skew_generator_has_unique_hermitian_factor {A : CMat n} (skew : A.conjTr
     ∃! H : CMat n, H.conjTranspose = H ∧ Complex.I • H = A := by
   refine ⟨(-Complex.I) • A, ⟨?_, ?_⟩, ?_⟩
   · simp [Matrix.conjTranspose_smul, skew]
-  · simp [smul_smul, Complex.I_mul_I, mul_neg]
+  · simp [smul_smul, Complex.I_mul_I]
   · rintro H ⟨_, h⟩
     rw [← h]
     simp [smul_smul, Complex.I_mul_I, neg_mul]
@@ -40,7 +45,7 @@ theorem matrix_exponential_flow [Nonempty (Fin n)] (A : CMat n) (h : A.conjTrans
     rw [add_smul]
     apply NormedSpace.exp_add_of_commute
     change (s • A) * (t • A) = (t • A) * (s • A)
-    simp [Matrix.smul_mul, Matrix.mul_smul, smul_smul, mul_comm s t]
+    simp [smul_smul, mul_comm s t]
   · simpa using hasDerivAt_exp_smul_const A (0 : ℝ)
 
 open scoped Matrix.Norms.L2Operator in

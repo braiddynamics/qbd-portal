@@ -4,7 +4,7 @@ public import QBDMathlib.Ch11.L11_3_3_MeasureDilution
 public import QBDMathlib.Ch11.L11_3_4_TransportFeasibility
 public import Mathlib.Algebra.BigOperators.Fin
 public import Mathlib.Data.Fin.VecNotation
-import Mathlib.Tactic.FinCases
+public import Mathlib.Tactic.FinCases
 
 @[expose] public section
 

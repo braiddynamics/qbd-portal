@@ -5,6 +5,7 @@ public import QBDMathlib.Ch16.Defs
 @[expose] public section
 
 namespace QBDMathlib.Ch16
+open QBDMathlib.Core.Matrix
 open Matrix
 
 theorem tensor_adjoint (A : Matrix m n ℂ) (B : Matrix p q ℂ) :

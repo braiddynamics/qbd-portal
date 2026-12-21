@@ -1,4 +1,8 @@
-import QBD.Ch02.FiniteModels
+module
+
+public import QBD.Ch02.FiniteModels
+
+@[expose] public section
 
 namespace QBD.Ch02
 

@@ -1,4 +1,8 @@
-import QBDMathlib.Ch04.L4_4_2_InformationModulus
+module
+
+public import QBDMathlib.Ch04.L4_4_2_InformationModulus
+
+@[expose] public section
 
 open QBD QBD.Ch01 QBD.Ch02 QBD.Ch03 QBD.Ch04
 

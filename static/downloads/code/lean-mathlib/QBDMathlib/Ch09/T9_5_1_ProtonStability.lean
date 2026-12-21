@@ -1,6 +1,10 @@
-import QBDMathlib.Ch09.L9_5_2_TensionVerification
-import QBDMathlib.Ch09.L9_5_4_ActionMassProportionality
-import QBD.Ch09.L9_5_3_MinimalActionPathway
+module
+
+public import QBDMathlib.Ch09.L9_5_2_TensionVerification
+public import QBDMathlib.Ch09.L9_5_4_ActionMassProportionality
+public import QBD.Ch09.L9_5_3_MinimalActionPathway
+
+@[expose] public section
 
 namespace QBDMathlib.Ch09
 

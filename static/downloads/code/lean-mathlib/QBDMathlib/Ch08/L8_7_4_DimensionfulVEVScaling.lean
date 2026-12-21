@@ -1,6 +1,10 @@
-import Mathlib.Analysis.SpecialFunctions.Sqrt
-import Mathlib.Analysis.Calculus.Deriv.Mul
-import QBDMathlib.Ch08.Defs
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Sqrt
+public import Mathlib.Analysis.Calculus.Deriv.Mul
+public import QBDMathlib.Ch08.Defs
+
+@[expose] public section
 
 namespace QBDMathlib.Ch08
 

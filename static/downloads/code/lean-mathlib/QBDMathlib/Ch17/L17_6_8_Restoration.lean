@@ -1,4 +1,8 @@
-import QBDMathlib.Ch17.L17_6_7_TriangleRow
+module
+
+public import QBDMathlib.Ch17.L17_6_7_TriangleRow
+
+@[expose] public section
 
 namespace QBDMathlib.Ch17.Marked
 open Matrix

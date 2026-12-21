@@ -7,6 +7,7 @@ public import Mathlib.LinearAlgebra.Matrix.Charpoly.Basic
 @[expose] public section
 
 namespace QBDMathlib.Ch16
+open QBDMathlib.Core.Matrix
 open Matrix
 open scoped BigOperators
 
@@ -165,7 +166,7 @@ theorem replicated_entropy {m D : ℕ} (hD : 0 < D) (p : Fin m → ℝ)
     · simp [← h]
     · rw [Real.log_div h.ne' hD']
       field_simp
-  simp only [shannonEntropy, Fintype.sum_prod_type, Finset.sum_const, Finset.card_univ,
+  simp only [shannonEntropy_eq_neg_sum, Fintype.sum_prod_type, Finset.sum_const, Finset.card_univ,
     Fintype.card_fin, nsmul_eq_mul, component]
   rw [Finset.sum_sub_distrib, ← Finset.sum_mul, hn, one_mul]
   ring
@@ -185,7 +186,7 @@ theorem vonNeumannEntropy_eq_shannon [Fintype A] [DecidableEq A]
   rw [vonNeumannEntropy, hρ.roots_charpoly_eq_eigenvalues, Multiset.map_map]
   have reOfReal (x : ℝ) : (RCLike.ofReal (K := ℂ) x).re = x :=
     RCLike.ofReal_re (K := ℂ) x
-  simp only [shannonEntropy, Finset.sum, Function.comp_apply, reOfReal]
+  simp only [shannonEntropy_eq_neg_sum, Finset.sum, Function.comp_apply, reOfReal]
 
 theorem boundary_vonNeumannEntropy [Fintype A] [DecidableEq A]
     {m D : ℕ} (hD : 0 < D) (W : Matrix A (Fin m × Fin D) ℂ) (hW : Wᴴ * W = 1)
@@ -208,7 +209,7 @@ theorem boundary_vonNeumannEntropy [Fintype A] [DecidableEq A]
   simp only [Polynomial.roots_X_sub_C, Multiset.bind_singleton, Multiset.map_add,
     Multiset.map_nsmul, Multiset.sum_add, Multiset.sum_nsmul, Multiset.map_singleton,
     Multiset.sum_singleton, Complex.zero_re, zero_mul, smul_zero, zero_add, Multiset.map_map,
-    Function.comp_apply, Complex.ofReal_re, shannonEntropy, Finset.sum]
+    Function.comp_apply, Complex.ofReal_re, shannonEntropy_eq_neg_sum, Finset.sum]
 
 theorem factored_encoding_vonNeumannEntropy [Fintype R] [DecidableEq R]
     [Fintype A] [DecidableEq A] [Fintype Ac] {m D : ℕ} (hD : 0 < D)

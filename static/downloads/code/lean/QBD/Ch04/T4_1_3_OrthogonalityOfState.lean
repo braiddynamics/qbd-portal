@@ -1,6 +1,10 @@
-import QBD.Ch04.L4_1_4_TrajectoryMonotonicity
-import QBD.Ch04.L4_1_5_TimestampPreservation
-import QBD.Ch04.L4_1_6_CategoricalDomainDecoupling
+module
+
+public import QBD.Ch04.L4_1_4_TrajectoryMonotonicity
+public import QBD.Ch04.L4_1_5_TimestampPreservation
+public import QBD.Ch04.L4_1_6_CategoricalDomainDecoupling
+
+@[expose] public section
 
 open QBD QBD.Ch01 QBD.Ch02 QBD.Ch03
 

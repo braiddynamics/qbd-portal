@@ -1,4 +1,8 @@
-import QBD.Ch08.L8_1_2_BraidGroupIsomorphism
+module
+
+public import QBD.Ch08.L8_1_2_BraidGroupIsomorphism
+
+@[expose] public section
 
 open QBD.Ch06
 

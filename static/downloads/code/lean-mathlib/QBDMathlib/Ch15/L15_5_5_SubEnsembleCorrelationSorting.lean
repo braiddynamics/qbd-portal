@@ -8,6 +8,7 @@ public import QBDMathlib.Ch15.L15_1_5_BellStabilizerCertification
 
 namespace QBDMathlib.Ch15
 
+open QBDMathlib.Core.QuantumGates
 open Matrix
 open scoped BigOperators
 
@@ -30,7 +31,7 @@ private theorem screen_overlaps (θ : ℝ) :
     (star (ketTheta θ) ⬝ᵥ ketMinus) = (1 - star (phaseFactor θ)) / 2 := by
   have hb := bellScale_mul_self
   constructor
-  · simp [dotProduct, ketTheta, ketPlus, Fin.sum_univ_two, bellScale_conj]
+  · simp [dotProduct, ketTheta, ketPlus_eq_bellScale, Fin.sum_univ_two, bellScale_conj]
     simp only [starRingEnd_apply]
     linear_combination (1 + star (phaseFactor θ)) * hb
   · simp [dotProduct, ketTheta, ketMinus, Fin.sum_univ_two, bellScale_conj]
@@ -91,7 +92,7 @@ theorem balanced_matrix_recombination :
   rw [bell_partial_traceB]
   ext i j
   fin_cases i <;> fin_cases j <;>
-    norm_num [ketPlus, ketMinus, outer, Matrix.one_apply, bellScale_star, bellScale_conj,
+    norm_num [ketPlus_eq_bellScale, ketMinus, outer, Matrix.one_apply, bellScale_star, bellScale_conj,
       bellScale_mul_self, neg_mul, mul_neg]
 
 end QBDMathlib.Ch15

@@ -1,6 +1,10 @@
-import QBDMathlib.Ch08.L8_4_4_WeakAlgebraEmergence
-import QBDMathlib.Ch08.Defs
-import Mathlib.Data.Fintype.Sum
+module
+
+public import QBDMathlib.Ch08.L8_4_4_WeakAlgebraEmergence
+public import QBDMathlib.Ch08.Defs
+public import Mathlib.Data.Fintype.Sum
+
+@[expose] public section
 
 namespace QBDMathlib.Ch08
 

@@ -15,8 +15,8 @@ variable {G Y D H : Type*} [Fintype Y] [Fintype D] [Fintype H]
   [DecidableEq G] [DecidableEq Y] [DecidableEq D] [DecidableEq H]
 
 private theorem scalar_ray (p : ℝ) (ψ : EuclideanSpace ℂ D) (hψ : ‖ψ‖ = 1) :
-    ⟪((p : ℂ) • (1 : Operator D)).toEuclideanLin ψ, ψ⟫_ℂ = (p : ℂ) := by
-  have hi : (1 : Operator D).toEuclideanLin = LinearMap.id := Matrix.toLpLin_one 2
+    ⟪((p : ℂ) • (1 : Op D)).toEuclideanLin ψ, ψ⟫_ℂ = (p : ℂ) := by
+  have hi : (1 : Op D).toEuclideanLin = LinearMap.id := Matrix.toLpLin_one 2
   rw [map_smul, hi, LinearMap.smul_apply, LinearMap.id_apply, inner_smul_left,
     inner_self_eq_norm_sq_to_K, hψ]
   simp
@@ -28,7 +28,7 @@ theorem compatible_isometric_lift (P : Table G Y) (B : Branches G Y D H) :
   intro _
   constructor
   · intro hp g y
-    have hh : ((P.p g y : ℂ) • (1 : Operator D)).IsHermitian := by
+    have hh : ((P.p g y : ℂ) • (1 : Op D)).IsHermitian := by
       simp [Matrix.IsHermitian]
     rw [← successor_effect]
     apply hermitian_determination _ hh
@@ -67,7 +67,7 @@ def spectator (loc : Holder) : Events G Y Edge Ξ D (G × Ξ) where
   toLayer := L
   holder := loc
   amp := a
-  action g ξ := fun out j => if out.2 = (g,ξ) then (1 : Operator D) out.1 j else 0
+  action g ξ := fun out j => if out.2 = (g,ξ) then (1 : Op D) out.1 j else 0
 
 omit [Fintype Y] [Fintype D] [Fintype Ξ] in
 theorem spectator_entry (loc : Holder) (y : Y) (g t : G) (i j : D) (ξ : Ξ) :
@@ -99,7 +99,7 @@ omit [Fintype Y] in
 theorem spectator_gram (loc : Holder) (y : Y) (g' g : G) :
     ((spectator (D := D) L a loc).branches y g')ᴴ *
       (spectator (D := D) L a loc).branches y g =
-      if g' = g then (eventMass L a g y : ℂ) • (1 : Operator D) else 0 := by
+      if g' = g then (eventMass L a g y : ℂ) • (1 : Op D) else 0 := by
   ext i j
   rw [Matrix.mul_apply, Fintype.sum_prod_type]
   simp only [Fintype.sum_prod_type, conjTranspose_apply, spectator_entry]
@@ -180,7 +180,7 @@ omit [DecidableEq G] in
 theorem fine_effect_iff (P : Table G Y) (B : Branches G Y Unit H) :
     WeightLaw P B ↔ ∀ g y, fineEffect B y g g = (P.p g y : ℂ) := by
   have he (g : G) (y : Y) : fineEffect B y g g = ((B y g)ᴴ * B y g) () () :=
-    congrArg (fun M : Operator Unit => M () ()) (successor_effect B y g)
+    congrArg (fun M : Op Unit => M () ()) (successor_effect B y g)
   constructor
   · intro hw g y
     rw [he, hw]
@@ -197,9 +197,9 @@ theorem channel_calibration_iff (P : Table G Y) (Φ : Channel G Y) :
     Calibrated P Φ ↔ ∀ g y, channelEffect Φ y g g = (P.p g y : ℂ) := Iff.rfl
 
 omit [DecidableEq Y] in
-theorem channel_population (Φ : Channel G Y) (ρ : Operator G) (y : Y) :
+theorem channel_population (Φ : Channel G Y) (ρ : Op G) (y : Y) :
     Φ.map ρ y y = (ρ * channelEffect Φ y).trace := by
-  have expand : ρ = ∑ i, ∑ j, ρ i j • (Matrix.single i j 1 : Operator G) := by
+  have expand : ρ = ∑ i, ∑ j, ρ i j • (Matrix.single i j 1 : Op G) := by
     ext a b
     simp [Matrix.sum_apply, Matrix.single_apply, ite_and]
   conv_lhs => rw [expand]
@@ -212,7 +212,7 @@ theorem fine_effect_positive (B : Branches G Y Unit H) (y : Y) :
   let C : Matrix (Unit × H) G ℂ := fun i g => B y g i ()
   have he : fineEffect B y = Cᴴ * C := by
     ext i j
-    exact congrArg (fun M : Operator Unit => M () ()) (effect_block B y i j)
+    exact congrArg (fun M : Op Unit => M () ()) (effect_block B y i j)
   rw [he]
   exact posSemidef_conjTranspose_mul_self _
 
@@ -222,7 +222,7 @@ theorem fine_effect_complete (B : Branches G Y Unit H) (h : GramLaw B) :
   ext i j
   rw [Matrix.sum_apply]
   have he (y : Y) : fineEffect B y i j = ((B y i)ᴴ * B y j) () () :=
-    congrArg (fun M : Operator Unit => M () ()) (effect_block B y i j)
+    congrArg (fun M : Op Unit => M () ()) (effect_block B y i j)
   simp_rw [he]
   rw [← Matrix.sum_apply, h i j]
   by_cases hij : i = j

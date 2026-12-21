@@ -1,6 +1,10 @@
-import QBDMathlib.Ch17.L17_6_3_MarkedCycle
-import QBDMathlib.Ch04.FrozenTickKernel
-import QBD.Ch02.L2_6_7_LeastConstructiveCountermodel
+module
+
+public import QBDMathlib.Ch17.L17_6_3_MarkedCycle
+public import QBDMathlib.Ch04.FrozenTickKernel
+public import QBD.Ch02.L2_6_7_LeastConstructiveCountermodel
+
+@[expose] public section
 
 namespace QBDMathlib.Ch17.Marked
 open Matrix

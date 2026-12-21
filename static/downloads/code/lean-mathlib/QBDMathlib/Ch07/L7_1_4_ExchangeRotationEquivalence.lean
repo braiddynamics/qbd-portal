@@ -1,6 +1,10 @@
-import QBD.Ch07.L7_1_4_ExchangeRotationEquivalence
-import QBDMathlib.Ch07.L7_1_3_UnitaryTwistAnticommutation
-import Mathlib.LinearAlgebra.Matrix.ToLin
+module
+
+public import QBD.Ch07.L7_1_4_ExchangeRotationEquivalence
+public import QBDMathlib.Ch07.L7_1_3_UnitaryTwistAnticommutation
+public import Mathlib.LinearAlgebra.Matrix.ToLin
+
+@[expose] public section
 
 open QBD.Ch07
 open scoped Matrix

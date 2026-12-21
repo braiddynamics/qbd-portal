@@ -1,4 +1,8 @@
-import QBDMathlib.Ch04.L4_7_4_ConditionalSpectralConvergence
+module
+
+public import QBDMathlib.Ch04.L4_7_4_ConditionalSpectralConvergence
+
+@[expose] public section
 
 open QBD QBD.Ch01 QBD.Ch02 QBD.Ch03 QBD.Ch04
 
@@ -9,12 +13,14 @@ open scoped Matrix Matrix.Norms.Operator NNReal Topology
 
 variable {X : Type*} [Fintype X] [DecidableEq X] [Nonempty X]
 
+omit [Nonempty X] in
 private theorem right_fixed_by_powers (A : Matrix X X ℝ) (r : X → ℝ) (fixed : A *ᵥ r = r)
     (n : ℕ) : A ^ n *ᵥ r = r := by
   induction n with
   | zero => simp
   | succ n ih => rw [pow_succ', ← Matrix.mulVec_mulVec, ih, fixed]
 
+omit [DecidableEq X] [Nonempty X] in
 private theorem weighted_entry_bound (A : Matrix X X ℝ) (r : X → ℝ)
     (positive : ∀ j, 0 < r j) (nonneg : ∀ i j, 0 ≤ A i j) (fixed : A *ᵥ r = r) (i j : X) :
     A i j ≤ r i / r j := by
@@ -23,6 +29,7 @@ private theorem weighted_entry_bound (A : Matrix X X ℝ) (r : X → ℝ)
     Finset.single_le_sum (fun k _ => mul_nonneg (nonneg i k) (positive k).le) (Finset.mem_univ j)
   rwa [fixed] at term
 
+omit [Nonempty X] in
 private theorem operator_norm_le_entries (A : Matrix X X ℝ) (C : ℝ) (C₀ : 0 ≤ C)
     (bound : ∀ i, (∑ j, |A i j|) ≤ C) : ‖A‖ ≤ C := by
   let c : ℝ≥0 := ⟨C, C₀⟩
@@ -30,7 +37,7 @@ private theorem operator_norm_le_entries (A : Matrix X X ℝ) (C : ℝ) (C₀ : 
   change ((Finset.univ.sup (fun i : X => ∑ j, ‖A i j‖₊) : ℝ≥0) : ℝ) ≤ (c : ℝ)
   have row (i : X) : (∑ j, ‖A i j‖₊) ≤ c := by
     change ((∑ j, ‖A i j‖₊ : ℝ≥0) : ℝ) ≤ (c : ℝ)
-    simp only [NNReal.coe_sum, coe_nnnorm, Real.norm_eq_abs]
+    simp only [NNReal.coe_sum, coe_nnNorm, Real.norm_eq_abs]
     change _ ≤ C
     exact bound i
   exact_mod_cast (Finset.sup_le (fun i _ => row i))
@@ -81,6 +88,7 @@ theorem gelfand_radius_of_positive_right_eigenvector (Q : Matrix X X ℝ) (r : X
     abs_of_pos (inv_pos.mpr root₀)] at one
   exact (inv_mul_eq_iff_eq_mul₀ root₀.ne').mp one |>.trans (mul_one root)
 
+omit [Nonempty X] in
 private theorem radius_of_difference_le_one (A P : Matrix X X ℝ) (r : X → ℝ)
     (r₀ : ∀ j, 0 < r j) (a₀ : ∀ i j, 0 ≤ A i j) (p₀ : ∀ i j, 0 ≤ P i j)
     (ar : A *ᵥ r = r) (pr : P *ᵥ r = r) (proj : P * P = P)

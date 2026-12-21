@@ -1,11 +1,15 @@
-import QBDMathlib.Ch05.T5_4_2_VacuumStability
-import QBDMathlib.Ch08.L8_7_3_BosonMassPrediction
-import QBDMathlib.Ch08.L8_7_4_DimensionfulVEVScaling
-import QBDMathlib.Ch08.Defs
-import Mathlib.Analysis.Calculus.Deriv.Prod
-import Mathlib.Analysis.Calculus.Deriv.Comp
-import Mathlib.Analysis.SpecialFunctions.Sqrt
-import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+module
+
+public import QBDMathlib.Ch05.T5_4_2_VacuumStability
+public import QBDMathlib.Ch08.L8_7_3_BosonMassPrediction
+public import QBDMathlib.Ch08.L8_7_4_DimensionfulVEVScaling
+public import QBDMathlib.Ch08.Defs
+public import Mathlib.Analysis.Calculus.Deriv.Prod
+public import Mathlib.Analysis.Calculus.Deriv.Comp
+public import Mathlib.Analysis.SpecialFunctions.Sqrt
+public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+
+@[expose] public section
 
 open scoped Topology
 
@@ -81,7 +85,6 @@ theorem relative_quadrature_product {c x y : ℝ} (hc : c ≠ 0) (hx : x ≠ 0) 
     ((c * y * σx) ^ 2 + (c * x * σy) ^ 2) / (c * x * y) ^ 2 =
       (σx / x) ^ 2 + (σy / y) ^ 2 := by
   field_simp
-  <;> ring
 
 theorem relative_quadrature_w_mass {g v : ℝ} (hg : g ≠ 0) (hv : v ≠ 0) (σg σv : ℝ) :
     (((v / 2) * σg) ^ 2 + ((g / 2) * σv) ^ 2) / wBosonMass g v ^ 2 =

@@ -1,10 +1,16 @@
-import QBD.Ch07.L7_1_3_UnitaryTwistAnticommutation
-import QBDMathlib.Ch07.Defs
-import Mathlib.Tactic.FinCases
+module
+
+public import QBD.Ch07.L7_1_3_UnitaryTwistAnticommutation
+public import QBDMathlib.Ch07.Defs
+public import Mathlib.Tactic.FinCases
+
+@[expose] public section
 
 open QBD.Ch07
 
 namespace QBDMathlib.Ch07
+
+open QBDMathlib.Core.QuantumGates
 
 theorem rung_basis_spin (bits : Fin n → Bool) :
     SpinOperator n (Finsupp.single bits 1) =
@@ -21,7 +27,7 @@ theorem pauli_half_twist_anticommutes :
     pauliX * pauliZ = -(pauliZ * pauliX) := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [pauliX, pauliZ, Matrix.diagonal, Matrix.mul_apply, Fin.sum_univ_two]
+    simp [pauliX, pauliZ, Matrix.mul_apply, Fin.sum_univ_two]
 
 theorem spinor_rotation_unitary (angle : ℝ) :
     (spinorRotation angle).conjTranspose * spinorRotation angle = 1 := by

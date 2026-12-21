@@ -1,9 +1,13 @@
-import QBD.Ch08.Defs
-import Mathlib.Algebra.Lie.Matrix
-import Mathlib.Algebra.Lie.Subalgebra
-import Mathlib.LinearAlgebra.Matrix.Trace
-import Mathlib.LinearAlgebra.Matrix.Notation
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+module
+
+public import QBD.Ch08.Defs
+public import Mathlib.Algebra.Lie.Matrix
+public import Mathlib.Algebra.Lie.Subalgebra
+public import Mathlib.LinearAlgebra.Matrix.Trace
+public import Mathlib.LinearAlgebra.Matrix.Notation
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+
+@[expose] public section
 
 namespace QBDMathlib.Ch08
 

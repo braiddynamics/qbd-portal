@@ -1,7 +1,11 @@
-import QBDMathlib.Ch09.L9_2_10_EncodedControlCorrespondence
-import QBDMathlib.Ch09.L9_2_11_ClosedLieAlgebra
-import QBDMathlib.Ch09.L9_2_13_AntisymmetricMultiplet
-import QBD.Ch09
+module
+
+public import QBDMathlib.Ch09.L9_2_10_EncodedControlCorrespondence
+public import QBDMathlib.Ch09.L9_2_11_ClosedLieAlgebra
+public import QBDMathlib.Ch09.L9_2_13_AntisymmetricMultiplet
+public import QBD.Ch09
+
+@[expose] public section
 
 namespace QBDMathlib.Ch09
 

@@ -1,11 +1,15 @@
-import QBD.Ch03.L3_2_7_SiteMaximality
+module
+
+public import QBD.Ch03.L3_2_7_SiteMaximality
+
+@[expose] public section
 
 namespace QBD.Ch03
 
 universe u
 
 -- All ordered triples of vertices before imposing the triangle predicate.
-private def vertexTriples (N : Nat) : List (VacuumTopology.Triple N) :=
+def vertexTriples (N : Nat) : List (VacuumTopology.Triple N) :=
   (List.finRange N).flatMap (fun a =>
     (List.finRange N).flatMap (fun b =>
       (List.finRange N).map (fun c => (a, b, c))))

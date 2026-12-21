@@ -1,5 +1,9 @@
-import QBD.Ch06.L6_1_5_TopologicalBarrier
-import QBDMathlib.Ch06.Defs
+module
+
+public import QBD.Ch06.L6_1_5_TopologicalBarrier
+public import QBDMathlib.Ch06.Defs
+
+@[expose] public section
 
 namespace QBDMathlib.Ch06
 

@@ -1,28 +1,30 @@
-import QBD.Ch04.Defs
-import QBD.Ch04.FrozenTick
-import QBD.Ch04.L4_1_4_TrajectoryMonotonicity
-import QBD.Ch04.L4_1_5_TimestampPreservation
-import QBD.Ch04.L4_1_6_CategoricalDomainDecoupling
-import QBD.Ch04.L4_2_2_IdentityCaus
-import QBD.Ch04.L4_2_3_AssociativityCaus
-import QBD.Ch04.L4_2_4_TimestampMonotonicity
-import QBD.Ch04.L4_2_5_IdentityHist
-import QBD.Ch04.L4_2_6_AssociativityHist
-import QBD.Ch04.L4_2_7_TopologicalInjectivity
-import QBD.Ch04.L4_2_8_EffectiveInfluenceEncoding
-import QBD.Ch04.L4_2_9_PartialOrderProperty
-import QBD.Ch04.L4_3_10_ComonadicPauliFrameTracking
-import QBD.Ch04.L4_3_6_FunctorialityOfAwareness
-import QBD.Ch04.L4_3_7_NaturalityOfTransformations
-import QBD.Ch04.L4_3_8_AxiomSatisfaction
-import QBD.Ch04.L4_3_9_AlgebraicRigidity
-import QBD.Ch04.L4_4_3_ClosurePathCounts
-import QBD.Ch04.L4_4_5_GeometricSelfEnergy
-import QBD.Ch04.L4_5_7_IsolatedCycleStress
-import QBD.Ch04.L4_6_6_ExactUnpumpedQuiescence
-import QBD.Ch04.L4_6_7_FiniteHorizonHeightBound
-import QBD.Ch04.L4_6_8_CommonHeightShiftEquivariance
-import QBD.Ch04.L4_6_SchedulerConfluence
-import QBD.Ch04.T4_1_3_OrthogonalityOfState
-import QBD.Ch04.T4_2_1_CategoricalValidity
-import QBD.Ch04.T4_3_5_AwarenessComonad
+module
+
+public import QBD.Ch04.Defs
+public import QBD.Ch04.FrozenTick
+public import QBD.Ch04.L4_1_4_TrajectoryMonotonicity
+public import QBD.Ch04.L4_1_5_TimestampPreservation
+public import QBD.Ch04.L4_1_6_CategoricalDomainDecoupling
+public import QBD.Ch04.L4_2_2_IdentityCaus
+public import QBD.Ch04.L4_2_3_AssociativityCaus
+public import QBD.Ch04.L4_2_4_TimestampMonotonicity
+public import QBD.Ch04.L4_2_5_IdentityHist
+public import QBD.Ch04.L4_2_6_AssociativityHist
+public import QBD.Ch04.L4_2_7_TopologicalInjectivity
+public import QBD.Ch04.L4_2_8_EffectiveInfluenceEncoding
+public import QBD.Ch04.L4_2_9_PartialOrderProperty
+public import QBD.Ch04.L4_3_10_ComonadicPauliFrameTracking
+public import QBD.Ch04.L4_3_6_FunctorialityOfAwareness
+public import QBD.Ch04.L4_3_7_NaturalityOfTransformations
+public import QBD.Ch04.L4_3_8_AxiomSatisfaction
+public import QBD.Ch04.L4_3_9_AlgebraicRigidity
+public import QBD.Ch04.L4_4_3_ClosurePathCounts
+public import QBD.Ch04.L4_4_5_GeometricSelfEnergy
+public import QBD.Ch04.L4_5_7_IsolatedCycleStress
+public import QBD.Ch04.L4_6_6_ExactUnpumpedQuiescence
+public import QBD.Ch04.L4_6_7_FiniteHorizonHeightBound
+public import QBD.Ch04.L4_6_8_CommonHeightShiftEquivariance
+public import QBD.Ch04.L4_6_SchedulerConfluence
+public import QBD.Ch04.T4_1_3_OrthogonalityOfState
+public import QBD.Ch04.T4_2_1_CategoricalValidity
+public import QBD.Ch04.T4_3_5_AwarenessComonad

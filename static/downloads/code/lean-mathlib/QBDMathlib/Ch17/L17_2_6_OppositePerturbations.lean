@@ -11,11 +11,11 @@ noncomputable section
 
 variable {G Y : Type*} [Fintype G] [Fintype Y] [DecidableEq G]
 
-def exchange (i j : G) : Operator G :=
+def exchange (i j : G) : Op G :=
   Matrix.single i j 1 + Matrix.single j i 1
 
 def perturbed (P : Table G Y) (i j : G) [DecidableEq Y] (y w : Y) (t : ℝ)
-    (z : Y) : Operator G :=
+    (z : Y) : Op G :=
   populationDiagonal P z +
     (if z = y then (t : ℂ) • exchange i j else 0) -
     (if z = w then (t : ℂ) • exchange i j else 0)
@@ -75,7 +75,7 @@ theorem opposite_perturbations {P : Table G Y} {i j : G} {y w : Y}
     have he : exchange i j k k = 0 := by
       simp [exchange, Matrix.single_apply]
       grind
-    simp [perturbed, apply_ite (fun A : Operator G => A k k), he, populationDiagonal]
+    simp [perturbed, apply_ite (fun A : Op G => A k k), he, populationDiagonal]
 
 end
 end QBDMathlib.Ch17

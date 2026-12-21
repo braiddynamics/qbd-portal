@@ -1,7 +1,11 @@
-import Mathlib.Algebra.Group.Submonoid.Basic
-import QBDMathlib.Ch08.T8_1_1_LieAlgebraGenerator
-import Mathlib.Analysis.SpecialFunctions.Exp
-import QBDMathlib.Ch08.Defs
+module
+
+public import Mathlib.Algebra.Group.Submonoid.Basic
+public import QBDMathlib.Ch08.T8_1_1_LieAlgebraGenerator
+public import Mathlib.Analysis.SpecialFunctions.Exp
+public import QBDMathlib.Ch08.Defs
+
+@[expose] public section
 
 namespace QBDMathlib.Ch08
 
@@ -44,11 +48,11 @@ theorem chiral_block_projectors :
     chiralLeft4 * chiralLeft4 = chiralLeft4 ∧ chiralRight4 * chiralRight4 = chiralRight4 ∧
     chiralLeft4 * chiralRight4 = 0 ∧ chiralLeft4 + chiralRight4 = 1 := by
   refine ⟨?_, ?_, ?_, ?_⟩
-  · simp [chiralLeft4, add_mul, mul_add, E_mul]
-  · simp [chiralRight4, add_mul, mul_add, E_mul]
-  · simp [chiralLeft4, chiralRight4, add_mul, mul_add, E_mul]
+  · simp [chiralLeft4, add_mul, mul_add]
+  · simp [chiralRight4, add_mul, mul_add]
+  · simp [chiralLeft4, chiralRight4, add_mul, mul_add]
   · ext i j
-    fin_cases i <;> fin_cases j <;> simp [chiralLeft4, chiralRight4, E_apply, Matrix.one_apply]
+    fin_cases i <;> fin_cases j <;> simp [chiralLeft4, chiralRight4, E_apply]
 
 theorem embedLeft_skew_trace {A : CMat 2} (h : A ∈ su 2) : embedLeft A ∈ su 4 := by
   rw [mem_su_iff] at h ⊢
@@ -61,7 +65,7 @@ theorem embedLeft_skew_trace {A : CMat 2} (h : A ∈ su 2) : embedLeft A ∈ su 
 theorem embedLeft_right_annihilation (A : CMat 2) :
     embedLeft A * chiralRight4 = 0 ∧ chiralRight4 * embedLeft A = 0 := by
   constructor <;> ext i j <;> fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_succ, embedLeft, chiralRight4, E_apply]
+    simp [Matrix.mul_apply, embedLeft, chiralRight4, E_apply]
 
 theorem embedLeft_exp_right_fixed (A : CMat 2) (t : ℝ) :
     NormedSpace.exp (t • embedLeft A) * chiralRight4 = chiralRight4 := by

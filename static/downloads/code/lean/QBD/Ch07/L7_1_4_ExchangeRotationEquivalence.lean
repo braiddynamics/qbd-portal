@@ -1,5 +1,9 @@
-import QBD.Ch07.Defs
-import QBD.Ch06.ThreeStrand
+module
+
+public import QBD.Ch07.Defs
+public import QBD.Ch06.ThreeStrand
+
+@[expose] public section
 
 open QBD.Ch06
 

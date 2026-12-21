@@ -1,4 +1,8 @@
-import QBD.Ch02.L2_6_8_LeastStaticCountermodel
+module
+
+public import QBD.Ch02.L2_6_8_LeastStaticCountermodel
+
+@[expose] public section
 
 namespace QBD.Ch02
 

@@ -1,4 +1,8 @@
-import QBD.Ch03.L3_4_5_IgnitionProbability
+module
+
+public import QBD.Ch03.L3_4_5_IgnitionProbability
+
+@[expose] public section
 
 namespace QBD.Ch03
 

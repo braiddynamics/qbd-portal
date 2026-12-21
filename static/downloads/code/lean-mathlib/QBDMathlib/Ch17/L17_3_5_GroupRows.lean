@@ -18,7 +18,7 @@ theorem basis_group_mass (g : G → B) (i : G) (b : B) :
 
 theorem basis_is_density (i : G) : IsDensity (Matrix.single i i 1) := by
   constructor
-  · have he : (Matrix.single i i 1 : Operator G) =
+  · have he : (Matrix.single i i 1 : Op G) =
         diagonal (fun j => if i = j then (1 : ℂ) else 0) := by
       ext j k
       by_cases e : j = k

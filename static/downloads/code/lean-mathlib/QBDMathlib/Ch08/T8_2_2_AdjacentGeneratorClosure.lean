@@ -1,9 +1,13 @@
-import QBDMathlib.Ch08.L8_2_3_QuadratureGeneration
-import QBDMathlib.Ch08.L8_2_4_OffDiagonalPropagation
-import QBDMathlib.Ch08.L8_2_5_BasisIndependence
-import QBDMathlib.Ch08.L8_2_6_BasisCompleteness
-import QBDMathlib.Ch08.L8_2_7_BoundedCommutatorDepth
-import QBDMathlib.Ch08.L8_2_8_SwapOnlyClosure
+module
+
+public import QBDMathlib.Ch08.L8_2_3_QuadratureGeneration
+public import QBDMathlib.Ch08.L8_2_4_OffDiagonalPropagation
+public import QBDMathlib.Ch08.L8_2_5_BasisIndependence
+public import QBDMathlib.Ch08.L8_2_6_BasisCompleteness
+public import QBDMathlib.Ch08.L8_2_7_BoundedCommutatorDepth
+public import QBDMathlib.Ch08.L8_2_8_SwapOnlyClosure
+
+@[expose] public section
 
 namespace QBDMathlib.Ch08
 

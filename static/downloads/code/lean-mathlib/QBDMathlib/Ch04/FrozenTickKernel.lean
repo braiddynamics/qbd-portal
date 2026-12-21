@@ -1,9 +1,13 @@
-import QBDMathlib.Ch04.L4_5_6_AdditionProbability
-import QBDMathlib.Ch04.L4_5_7_DeletionProbability
-import QBDMathlib.Ch04.L4_6_3_EuclideanTransitionMeasure
-import QBD.Ch04.FrozenTick
-import QBD.Ch04.L4_6_6_ExactUnpumpedQuiescence
-import QBD.Ch04.L4_6_8_CommonHeightShiftEquivariance
+module
+
+public import QBDMathlib.Ch04.L4_5_6_AdditionProbability
+public import QBDMathlib.Ch04.L4_5_7_DeletionProbability
+public import QBDMathlib.Ch04.L4_6_3_EuclideanTransitionMeasure
+public import QBD.Ch04.FrozenTick
+public import QBD.Ch04.L4_6_6_ExactUnpumpedQuiescence
+public import QBD.Ch04.L4_6_8_CommonHeightShiftEquivariance
+
+@[expose] public section
 
 open QBD QBD.Ch01 QBD.Ch02 QBD.Ch03 QBD.Ch04
 
@@ -25,11 +29,11 @@ instance additionSiteDecidableEq (G : TimestampedGraph (Fin N)) : DecidableEq (A
 instance triangleSiteDecidableEq (G : TimestampedGraph (Fin N)) : DecidableEq (TriangleSite G) :=
   Classical.decEq _
 
-private def additionTrial (p : ℝ) (p₀ : 0 ≤ p) (p₁ : p ≤ 1) : FiniteLaw Bool :=
+def additionTrial (p : ℝ) (p₀ : 0 ≤ p) (p₁ : p ≤ 1) : FiniteLaw Bool :=
   ⟨fun b => if b then p else 1 - p, fun b => by cases b <;> simp [p₀, p₁],
     by rw [Fintype.sum_bool]; simp⟩
 
-private def deletionTrial (q : ℝ) (q₀ : 0 ≤ q) (q₁ : q ≤ 1) : FiniteLaw (Option (Fin 3)) :=
+def deletionTrial (q : ℝ) (q₀ : 0 ≤ q) (q₁ : q ≤ 1) : FiniteLaw (Option (Fin 3)) :=
   ⟨triangleDeletionWeight q, (triangle_deletion_law q q₀ q₁).1, (triangle_deletion_law q q₀ q₁).2⟩
 
 /-- The return chord proposed by a frozen addition site. -/

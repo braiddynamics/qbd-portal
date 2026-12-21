@@ -1,5 +1,10 @@
-import Mathlib.Topology.MetricSpace.GromovHausdorff
-import Mathlib.Topology.Sets.VietorisTopology
+module
+
+public import Mathlib.Topology.MetricSpace.GromovHausdorff
+public import Mathlib.Topology.MetricSpace.Completion
+public import Mathlib.Topology.Sets.VietorisTopology
+
+@[expose] public section
 
 open Filter GromovHausdorff Metric Set TopologicalSpace
 open scoped Topology

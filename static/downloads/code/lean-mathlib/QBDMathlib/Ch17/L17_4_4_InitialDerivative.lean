@@ -11,15 +11,15 @@ noncomputable section
 
 variable {D : Type*} [Fintype D] [DecidableEq D]
 
-variable {H K : Operator D}
+variable {H K : Op D}
 
 theorem evolution_unitary (h : H.IsHermitian) (t : ℝ) : evolution H t ∈ unitary _ := by
-  let : NormedAlgebra ℚ (Operator D) := .restrictScalars ℚ ℝ _
+  let : NormedAlgebra ℚ (Op D) := .restrictScalars ℚ ℝ _
   apply exp_mem_unitary_of_mem_skewAdjoint
   rw [skewAdjoint.mem_iff, star_smul, star_smul, Matrix.star_eq_conjTranspose, h.eq]
   simp
 
-theorem evolved_derivative (h : H.IsHermitian) (K : Operator D) :
+theorem evolved_derivative (h : H.IsHermitian) (K : Op D) :
     HasDerivAt (evolved H K) (rate H K) 0 := by
   have d : HasDerivAt (evolution H) ((-Complex.I) • H) 0 := by
     unfold evolution
@@ -29,7 +29,7 @@ theorem evolved_derivative (h : H.IsHermitian) (K : Operator D) :
   rw [e, star_one, one_mul, mul_one, star_smul, Matrix.star_eq_conjTranspose, h.eq] at p
   simpa [rate, smul_sub, Matrix.smul_mul, Matrix.mul_smul, sub_eq_add_neg] using! p
 
-theorem initial_derivative (h : H.IsHermitian) (K ρ : Operator D) :
+theorem initial_derivative (h : H.IsHermitian) (K ρ : Op D) :
     initialMean H K ρ = (ρ * rate H K).trace := by
   let L := ((traceLinearMap D ℂ ℂ).restrictScalars ℝ).toContinuousLinearMap
   exact (L.hasFDerivAt.comp_hasDerivAt 0

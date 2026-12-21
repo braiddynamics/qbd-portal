@@ -1,4 +1,8 @@
-import Mathlib.Analysis.SpecialFunctions.Log.Base
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Log.Base
+
+@[expose] public section
 
 namespace QBDMathlib
 
@@ -18,6 +22,11 @@ def mass (p : X → ℝ) : ℝ := ∑ x, p x
 /-- Natural-logarithm Shannon entropy on a finite type. -/
 def shannonEntropy (p : X → ℝ) : ℝ :=
   ∑ x, -(p x * Real.log (p x))
+
+/-- Shannon entropy as the negation of the positive-log product sum. -/
+theorem shannonEntropy_eq_neg_sum (p : X → ℝ) :
+    shannonEntropy p = -∑ x, p x * Real.log (p x) := by
+  simp [shannonEntropy]
 
 /-- Finite Kullback-Leibler divergence (natural logarithm). -/
 def finiteKL (p q : X → ℝ) : ℝ :=

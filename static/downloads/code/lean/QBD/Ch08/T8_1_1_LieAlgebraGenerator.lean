@@ -1,6 +1,10 @@
-import QBD.Ch08.L8_1_2_BraidGroupIsomorphism
-import QBD.Ch08.L8_1_3_DistantCommutativity
-import QBD.Ch08.L8_1_4_YangBaxterRelations
+module
+
+public import QBD.Ch08.L8_1_2_BraidGroupIsomorphism
+public import QBD.Ch08.L8_1_3_DistantCommutativity
+public import QBD.Ch08.L8_1_4_YangBaxterRelations
+
+@[expose] public section
 
 open QBD.Ch06
 

@@ -1,6 +1,10 @@
-import QBD.Ch03.Defs
-import Init.Data.Rat
-import Init.Grind.Ordered.Rat
+module
+
+public import QBD.Ch03.Defs
+public import Init.Data.Rat
+public import Init.Grind.Ordered.Rat
+
+@[expose] public section
 
 namespace QBD.Ch03
 
@@ -49,7 +53,7 @@ def skeletonAutomorphismCount (code : Fin 64) : Nat :=
 def attachmentCounts (code : Fin 64) : List Nat :=
   (List.finRange 4).map fun v => 3 - (List.finRange 4).countP (skeletonAdj code v)
 
-private def factorial : Nat → Nat
+def factorial : Nat → Nat
   | 0 => 1
   | n + 1 => (n + 1) * factorial n
 
@@ -62,7 +66,7 @@ theorem ten_vertex_symmetry_factors :
     attachmentCounts starSkeleton = [0,2,2,2] ∧ attachmentCounts pathSkeleton = [2,1,1,2] ∧
     attachmentPermutationCount starSkeleton = 48 ∧ attachmentPermutationCount pathSkeleton = 8 := by decide
 
-private def internalOrbit (code : Fin 64) (v : Fin 4) : List (Fin 4) :=
+def internalOrbit (code : Fin 64) (v : Fin 4) : List (Fin 4) :=
   (List.finRange 4).filter fun w => skeletonPermutations.any fun p =>
     preservesSkeleton code code p && p[v.val]?.getD 0 == w
 

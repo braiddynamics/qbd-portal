@@ -1,5 +1,9 @@
-import QBD.Ch08.Defs
-import QBD.Ch07.L7_3_5_ConservationOfTotalWrithe
+module
+
+public import QBD.Ch08.Defs
+public import QBD.Ch07.L7_3_5_ConservationOfTotalWrithe
+
+@[expose] public section
 
 open QBD.Ch06
 

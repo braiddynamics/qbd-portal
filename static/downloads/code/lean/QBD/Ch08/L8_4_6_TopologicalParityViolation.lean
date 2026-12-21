@@ -1,4 +1,8 @@
-import QBD.Ch08.Defs
+module
+
+public import QBD.Ch08.Defs
+
+@[expose] public section
 
 open QBD.Ch06
 

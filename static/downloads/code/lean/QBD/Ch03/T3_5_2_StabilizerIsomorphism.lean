@@ -1,8 +1,12 @@
-import QBD.Ch03.L3_5_3_ConfigurationSpaceValidity
-import QBD.Ch03.L3_5_4_HardConstraintValidity
-import QBD.Ch03.L3_5_5_SyndromeClassificationForTriplets
-import QBD.Ch03.L3_5_6_StabilizerCommutativity
-import QBD.Ch03.L3_5_7_CodespaceNonTriviality
+module
+
+public import QBD.Ch03.L3_5_3_ConfigurationSpaceValidity
+public import QBD.Ch03.L3_5_4_HardConstraintValidity
+public import QBD.Ch03.L3_5_5_SyndromeClassificationForTriplets
+public import QBD.Ch03.L3_5_6_StabilizerCommutativity
+public import QBD.Ch03.L3_5_7_CodespaceNonTriviality
+
+@[expose] public section
 
 namespace QBD.Ch03
 

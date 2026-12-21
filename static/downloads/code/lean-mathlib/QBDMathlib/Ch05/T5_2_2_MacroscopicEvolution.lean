@@ -1,9 +1,13 @@
-import QBDMathlib.Ch05.L5_2_3_VacuumPermittivity
-import QBDMathlib.Ch05.L5_2_4_GeometricAutocatalysis
-import QBDMathlib.Ch05.L5_2_5_FrictionalSuppression
-import QBDMathlib.Ch05.L5_2_6_EntropicCatalyticDecay
-import QBDMathlib.Ch05.L5_2_7_KramersMoyalExpansion
-import QBD.Ch05.L5_2_8_InitialDepthChordBound
+module
+
+public import QBDMathlib.Ch05.L5_2_3_VacuumPermittivity
+public import QBDMathlib.Ch05.L5_2_4_GeometricAutocatalysis
+public import QBDMathlib.Ch05.L5_2_5_FrictionalSuppression
+public import QBDMathlib.Ch05.L5_2_6_EntropicCatalyticDecay
+public import QBDMathlib.Ch05.L5_2_7_KramersMoyalExpansion
+public import QBD.Ch05.L5_2_8_InitialDepthChordBound
+
+@[expose] public section
 
 open QBDMathlib.Ch04
 
@@ -24,7 +28,7 @@ theorem birth_death_moments (size birth death : ℝ) (nonzero : size ≠ 0) :
       (size * (if j then birth else death))) = (birth + death) / size := by
   constructor
   · rw [kramers_moyal_expansion size nonzero]
-    simp [Fintype.sum_bool]
+    simp
     ring
   · rw [kramers_moyal_expansion size nonzero]
     norm_num [Fintype.sum_bool]

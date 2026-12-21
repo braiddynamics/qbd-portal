@@ -1,4 +1,8 @@
-import QBD.Ch09.L9_2_5_DistantCommutativity
+module
+
+public import QBD.Ch09.L9_2_5_DistantCommutativity
+
+@[expose] public section
 
 namespace QBD.Ch09
 

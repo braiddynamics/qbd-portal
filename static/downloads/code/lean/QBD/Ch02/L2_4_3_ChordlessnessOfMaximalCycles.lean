@@ -1,4 +1,8 @@
-import QBD.Ch02.L2_4_2_ConstructorConfluence
+module
+
+public import QBD.Ch02.L2_4_2_ConstructorConfluence
+
+@[expose] public section
 
 namespace QBD.Ch02
 

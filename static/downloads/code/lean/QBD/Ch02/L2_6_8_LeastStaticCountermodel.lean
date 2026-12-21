@@ -1,4 +1,8 @@
-import QBD.Ch02.L2_6_7_LeastConstructiveCountermodel
+module
+
+public import QBD.Ch02.L2_6_7_LeastConstructiveCountermodel
+
+@[expose] public section
 
 namespace QBD.Ch02
 

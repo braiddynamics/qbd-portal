@@ -1,7 +1,11 @@
-import QBDMathlib.Ch07.L7_4_3_ThermodynamicEquivalence
-import QBD.Ch07.L7_4_4_BaseMassLinearScaling
-import QBD.Ch07.L7_4_5_IntegerGeometricEfficiency
-import QBDMathlib.Ch06.T6_3_3_TopologicalMass
+module
+
+public import QBDMathlib.Ch07.L7_4_3_ThermodynamicEquivalence
+public import QBD.Ch07.L7_4_4_BaseMassLinearScaling
+public import QBD.Ch07.L7_4_5_IntegerGeometricEfficiency
+public import QBDMathlib.Ch06.T6_3_3_TopologicalMass
+
+@[expose] public section
 
 open QBD.Ch07
 

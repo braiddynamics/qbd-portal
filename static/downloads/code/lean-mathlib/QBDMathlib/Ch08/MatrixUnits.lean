@@ -1,6 +1,10 @@
-import QBDMathlib.Ch08.Defs
-import Mathlib.Data.Matrix.Basis
-import Mathlib.LinearAlgebra.Complex.Module
+module
+
+public import QBDMathlib.Ch08.Defs
+public import Mathlib.Data.Matrix.Basis
+public import Mathlib.LinearAlgebra.Complex.Module
+
+@[expose] public section
 
 open scoped Matrix
 

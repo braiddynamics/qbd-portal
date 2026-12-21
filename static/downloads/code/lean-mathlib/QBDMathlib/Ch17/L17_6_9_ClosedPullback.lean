@@ -26,10 +26,10 @@ theorem protected_lift (loc : Holder) :
     Compatible (kernel h₀ h₁) (lift h₀ h₁ D loc).branches :=
   table_lift _ _ _
 
-def sector (c : Bool) : Operator (Input × D) :=
+def sector (c : Bool) : Op (Input × D) :=
   diagonal fun x => if closed (.inl x.1) = c then 1 else 0
 
-def pull (loc : Holder) (f : Label → ℂ) : Operator (Input × D) :=
+def pull (loc : Holder) (f : Label → ℂ) : Op (Input × D) :=
   ∑ y, f y • effect (lift h₀ h₁ D loc).branches y
 
 theorem pull_entry (loc : Holder) (f : Label → ℂ) (x z : Input × D) :
@@ -40,7 +40,7 @@ theorem pull_entry (loc : Holder) (f : Label → ℂ) (x z : Input × D) :
   rw [pull, Matrix.sum_apply]
   have entry (y : Label) :
       effect (lift h₀ h₁ D loc).branches y (g,i) (t,j) =
-      (if g = t then (weight q t y : ℂ) • (1 : Operator D) else 0 : Operator D) i j := by
+      (if g = t then (weight q t y : ℂ) • (1 : Op D) else 0 : Op D) i j := by
     change inputBlock (effect _ _) g t i j = _
     rw [effect_block]
     unfold lift tableEvents

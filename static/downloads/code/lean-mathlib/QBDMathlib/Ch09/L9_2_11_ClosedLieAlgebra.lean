@@ -1,6 +1,7 @@
 module
 
 public import QBDMathlib.Ch09.Defs
+public import QBDMathlib.Ch08.L8_2_8_SwapOnlyClosure
 
 @[expose] public section
 
@@ -10,32 +11,22 @@ noncomputable section
 set_option maxHeartbeats 4000000
 set_option maxRecDepth 4000
 
--- Keep the certificate's original exhaustive tactic scripts during migration.
-set_option linter.unusedTactic false
-set_option linter.unreachableTactic false
-set_option linter.unnecessarySeqFocus false
-
 namespace QBDMathlib.Ch09
+
+open QBDMathlib.Ch08 (E)
+
+attribute [local simp] QBDMathlib.Ch08.F QBDMathlib.Ch08.S QBDMathlib.Ch08.X
 
 abbrev M := M5
 
-def realSkew : LieSubalgebra ℝ M where
-  carrier := {a | a.transpose = -a ∧ ∀ i j, (a i j).im = 0}
-  zero_mem' := by simp
-  add_mem' := by
-    intro a b ha hb
-    exact ⟨by simp [Matrix.transpose_add, ha.1, hb.1, add_comm], by simpa using fun i j => show ((a + b) i j).im = 0 by simp [ha.2, hb.2]⟩
-  smul_mem' := by
-    intro r a ha
-    exact ⟨by simp [Matrix.transpose_smul, ha.1], by simpa using fun i j => show ((r • a) i j).im = 0 by simp [ha.2]⟩
-  lie_mem' := by
-    intro a b ha hb
-    constructor
-    · change (a * b - b * a).transpose = -(a * b - b * a)
-      simp [Matrix.transpose_sub, Matrix.transpose_mul, ha.1, hb.1]
-    · intro i j
-      change ((a * b - b * a) i j).im = 0
-      simp [Matrix.mul_apply, Complex.mul_im, ha.2, hb.2]
+/-- Ordinary real skew-symmetric matrices, specialized to `n = 5`. -/
+abbrev realSkew : LieSubalgebra ℝ M := QBDMathlib.Ch08.realSkew 5
+
+/-- Antisymmetric generator, specialized to `n = 5`. -/
+abbrev F (i j : Fin 5) : M := QBDMathlib.Ch08.F i j
+
+/-- Symmetric exchange generator, specialized to `n = 5`. -/
+abbrev S (i j : Fin 5) : M := QBDMathlib.Ch08.S i j
 
 def phase (i : Fin 5) : ℂ := match i.val with
   | 0 => 1
@@ -78,8 +69,6 @@ def twistedSo : LieSubalgebra ℝ M where
 
 
 open scoped Matrix
-
-def S (i j : Fin 5) : M := Complex.I • (E i j + E j i)
 
 def H (i : Fin 5) : M := Complex.I • (E i i - E 4 4)
 
@@ -176,7 +165,7 @@ def coord24 (m : M) : Fin 24 → ℝ := fun t =>
 theorem coord24_synth24 (v : Fin 24 → ℝ) : coord24 (synth24 v) = v := by
   ext t
   fin_cases t <;>
-    norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, coord24, synth24, basis24, F, S, H, E_apply, Matrix.single_apply, Fin.sum_univ_succ] <;> rfl
+    norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, coord24, synth24, basis24, F, S, H, E_apply, Matrix.single_apply, Fin.sum_univ_succ]
 
 theorem synth24_reconstruct (m : M) (hm : m ∈ su5) : synth24 (coord24 m) = m := by
   have hre (i j : Fin 5) : (m j i).re = -(m i j).re := by
@@ -196,55 +185,46 @@ theorem synth24_reconstruct (m : M) (hm : m ∈ su5) : synth24 (coord24 m) = m :
     have he := hre 0 0
     norm_num [Fin.succ, pow_succ, Fin.ofNat] at hr hi hd he ht
     apply Complex.ext <;>
-      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth24, coord24] <;>
-      linarith
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth24, coord24]
+    linarith
 
   · change synth24 (coord24 m) 0 1 = m 0 1
     have hr := hre 0 1
     have hi := him 0 1
     have hd := hre 0 0
     have he := hre 1 1
-    norm_num [Fin.succ, pow_succ, Fin.ofNat] at hr hi hd he ht
     apply Complex.ext <;>
-      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth24, coord24] <;>
-      linarith
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth24, coord24]
 
   · change synth24 (coord24 m) 0 2 = m 0 2
     have hr := hre 0 2
     have hi := him 0 2
     have hd := hre 0 0
     have he := hre 2 2
-    norm_num [Fin.succ, pow_succ, Fin.ofNat] at hr hi hd he ht
     apply Complex.ext <;>
-      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth24, coord24] <;>
-      linarith
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth24, coord24]
 
   · change synth24 (coord24 m) 0 3 = m 0 3
     have hr := hre 0 3
     have hi := him 0 3
     have hd := hre 0 0
     have he := hre 3 3
-    norm_num [Fin.succ, pow_succ, Fin.ofNat] at hr hi hd he ht
     apply Complex.ext <;>
-      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth24, coord24] <;>
-      linarith
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth24, coord24]
 
   · change synth24 (coord24 m) 0 4 = m 0 4
     have hr := hre 0 4
     have hi := him 0 4
     have hd := hre 0 0
     have he := hre 4 4
-    norm_num [Fin.succ, pow_succ, Fin.ofNat] at hr hi hd he ht
     apply Complex.ext <;>
-      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth24, coord24] <;>
-      linarith
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth24, coord24]
 
   · change synth24 (coord24 m) 1 0 = m 1 0
     have hr := hre 1 0
     have hi := him 1 0
     have hd := hre 1 1
     have he := hre 0 0
-    norm_num [Fin.succ, pow_succ, Fin.ofNat] at hr hi hd he ht
     apply Complex.ext <;>
       norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth24, coord24] <;>
       linarith
@@ -256,45 +236,38 @@ theorem synth24_reconstruct (m : M) (hm : m ∈ su5) : synth24 (coord24 m) = m :
     have he := hre 1 1
     norm_num [Fin.succ, pow_succ, Fin.ofNat] at hr hi hd he ht
     apply Complex.ext <;>
-      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth24, coord24] <;>
-      linarith
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth24, coord24]
+    linarith
 
   · change synth24 (coord24 m) 1 2 = m 1 2
     have hr := hre 1 2
     have hi := him 1 2
     have hd := hre 1 1
     have he := hre 2 2
-    norm_num [Fin.succ, pow_succ, Fin.ofNat] at hr hi hd he ht
     apply Complex.ext <;>
-      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth24, coord24] <;>
-      linarith
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth24, coord24]
 
   · change synth24 (coord24 m) 1 3 = m 1 3
     have hr := hre 1 3
     have hi := him 1 3
     have hd := hre 1 1
     have he := hre 3 3
-    norm_num [Fin.succ, pow_succ, Fin.ofNat] at hr hi hd he ht
     apply Complex.ext <;>
-      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth24, coord24] <;>
-      linarith
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth24, coord24]
 
   · change synth24 (coord24 m) 1 4 = m 1 4
     have hr := hre 1 4
     have hi := him 1 4
     have hd := hre 1 1
     have he := hre 4 4
-    norm_num [Fin.succ, pow_succ, Fin.ofNat] at hr hi hd he ht
     apply Complex.ext <;>
-      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth24, coord24] <;>
-      linarith
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth24, coord24]
 
   · change synth24 (coord24 m) 2 0 = m 2 0
     have hr := hre 2 0
     have hi := him 2 0
     have hd := hre 2 2
     have he := hre 0 0
-    norm_num [Fin.succ, pow_succ, Fin.ofNat] at hr hi hd he ht
     apply Complex.ext <;>
       norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth24, coord24] <;>
       linarith
@@ -304,7 +277,6 @@ theorem synth24_reconstruct (m : M) (hm : m ∈ su5) : synth24 (coord24 m) = m :
     have hi := him 2 1
     have hd := hre 2 2
     have he := hre 1 1
-    norm_num [Fin.succ, pow_succ, Fin.ofNat] at hr hi hd he ht
     apply Complex.ext <;>
       norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth24, coord24] <;>
       linarith
@@ -316,35 +288,30 @@ theorem synth24_reconstruct (m : M) (hm : m ∈ su5) : synth24 (coord24 m) = m :
     have he := hre 2 2
     norm_num [Fin.succ, pow_succ, Fin.ofNat] at hr hi hd he ht
     apply Complex.ext <;>
-      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth24, coord24] <;>
-      linarith
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth24, coord24]
+    linarith
 
   · change synth24 (coord24 m) 2 3 = m 2 3
     have hr := hre 2 3
     have hi := him 2 3
     have hd := hre 2 2
     have he := hre 3 3
-    norm_num [Fin.succ, pow_succ, Fin.ofNat] at hr hi hd he ht
     apply Complex.ext <;>
-      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth24, coord24] <;>
-      linarith
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth24, coord24]
 
   · change synth24 (coord24 m) 2 4 = m 2 4
     have hr := hre 2 4
     have hi := him 2 4
     have hd := hre 2 2
     have he := hre 4 4
-    norm_num [Fin.succ, pow_succ, Fin.ofNat] at hr hi hd he ht
     apply Complex.ext <;>
-      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth24, coord24] <;>
-      linarith
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth24, coord24]
 
   · change synth24 (coord24 m) 3 0 = m 3 0
     have hr := hre 3 0
     have hi := him 3 0
     have hd := hre 3 3
     have he := hre 0 0
-    norm_num [Fin.succ, pow_succ, Fin.ofNat] at hr hi hd he ht
     apply Complex.ext <;>
       norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth24, coord24] <;>
       linarith
@@ -354,7 +321,6 @@ theorem synth24_reconstruct (m : M) (hm : m ∈ su5) : synth24 (coord24 m) = m :
     have hi := him 3 1
     have hd := hre 3 3
     have he := hre 1 1
-    norm_num [Fin.succ, pow_succ, Fin.ofNat] at hr hi hd he ht
     apply Complex.ext <;>
       norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth24, coord24] <;>
       linarith
@@ -364,7 +330,6 @@ theorem synth24_reconstruct (m : M) (hm : m ∈ su5) : synth24 (coord24 m) = m :
     have hi := him 3 2
     have hd := hre 3 3
     have he := hre 2 2
-    norm_num [Fin.succ, pow_succ, Fin.ofNat] at hr hi hd he ht
     apply Complex.ext <;>
       norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth24, coord24] <;>
       linarith
@@ -376,25 +341,22 @@ theorem synth24_reconstruct (m : M) (hm : m ∈ su5) : synth24 (coord24 m) = m :
     have he := hre 3 3
     norm_num [Fin.succ, pow_succ, Fin.ofNat] at hr hi hd he ht
     apply Complex.ext <;>
-      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth24, coord24] <;>
-      linarith
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth24, coord24]
+    linarith
 
   · change synth24 (coord24 m) 3 4 = m 3 4
     have hr := hre 3 4
     have hi := him 3 4
     have hd := hre 3 3
     have he := hre 4 4
-    norm_num [Fin.succ, pow_succ, Fin.ofNat] at hr hi hd he ht
     apply Complex.ext <;>
-      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth24, coord24] <;>
-      linarith
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth24, coord24]
 
   · change synth24 (coord24 m) 4 0 = m 4 0
     have hr := hre 4 0
     have hi := him 4 0
     have hd := hre 4 4
     have he := hre 0 0
-    norm_num [Fin.succ, pow_succ, Fin.ofNat] at hr hi hd he ht
     apply Complex.ext <;>
       norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth24, coord24] <;>
       linarith
@@ -404,7 +366,6 @@ theorem synth24_reconstruct (m : M) (hm : m ∈ su5) : synth24 (coord24 m) = m :
     have hi := him 4 1
     have hd := hre 4 4
     have he := hre 1 1
-    norm_num [Fin.succ, pow_succ, Fin.ofNat] at hr hi hd he ht
     apply Complex.ext <;>
       norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth24, coord24] <;>
       linarith
@@ -414,7 +375,6 @@ theorem synth24_reconstruct (m : M) (hm : m ∈ su5) : synth24 (coord24 m) = m :
     have hi := him 4 2
     have hd := hre 4 4
     have he := hre 2 2
-    norm_num [Fin.succ, pow_succ, Fin.ofNat] at hr hi hd he ht
     apply Complex.ext <;>
       norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth24, coord24] <;>
       linarith
@@ -424,7 +384,6 @@ theorem synth24_reconstruct (m : M) (hm : m ∈ su5) : synth24 (coord24 m) = m :
     have hi := him 4 3
     have hd := hre 4 4
     have he := hre 3 3
-    norm_num [Fin.succ, pow_succ, Fin.ofNat] at hr hi hd he ht
     apply Complex.ext <;>
       norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth24, coord24] <;>
       linarith
@@ -607,9 +566,9 @@ theorem synth24_mem (v : Fin 24 → ℝ) : synth24 v ∈ eight := by
     ext i j
     fin_cases i <;> fin_cases j <;>
       apply Complex.ext <;>
-      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth24, basis24, F, S, H, E_apply, Matrix.single_apply, Fin.sum_univ_succ] <;> first
-      | rfl
-      | (change -v 20 + (-v 21 + (-v 22 + -v 23)) = -v 23 + (-v 22 + (-v 21 + -v 20)); ring)
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth24, basis24, F, S, H, E_apply, Matrix.single_apply, Fin.sum_univ_succ]
+    change -v 20 + (-v 21 + (-v 22 + -v 23)) = -v 23 + (-v 22 + (-v 21 + -v 20))
+    ring
   rw [← heq]
   exact eight.sum_mem fun t _ => eight.smul_mem _ (basis24_mem t)
 
@@ -712,7 +671,7 @@ def coord10 (m : M) : Fin 10 → ℝ := fun t =>
 theorem coord10_synth10 (v : Fin 10 → ℝ) : coord10 (synth10 v) = v := by
   ext t
   fin_cases t <;>
-    norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, coord10, synth10, basis10, B, E_apply, Matrix.single_apply, Fin.sum_univ_succ] <;> rfl
+    norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, coord10, synth10, basis10, B, E_apply, Matrix.single_apply, Fin.sum_univ_succ]
 
 theorem four_le_twistedSo : four ≤ twistedSo := by
   apply LieSubalgebra.lieSpan_le.mpr
@@ -751,8 +710,8 @@ theorem synth10_reconstruct (m : M) (hm : m ∈ twistedSo) : synth10 (coord10 m)
     norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, conjugate, D, phase, Matrix.mul_apply, Matrix.diagonal_apply,
       Fin.sum_univ_succ, Complex.mul_re, Complex.mul_im] at hr hi hzi hzj
     apply Complex.ext <;>
-      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth10, coord10, basis10, B, E_apply, Matrix.single_apply, Fin.sum_univ_succ] <;>
-      linarith
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth10, coord10, basis10, B, E_apply, Matrix.single_apply, Fin.sum_univ_succ]
+    linarith
   · change synth10 (coord10 m) 0 2 = m 0 2
     have hr := congrArg Complex.re (hs 0 2)
     have hi := congrArg Complex.im (hs 0 2)
@@ -761,8 +720,8 @@ theorem synth10_reconstruct (m : M) (hm : m ∈ twistedSo) : synth10 (coord10 m)
     norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, conjugate, D, phase, Matrix.mul_apply, Matrix.diagonal_apply,
       Fin.sum_univ_succ, Complex.mul_re, Complex.mul_im] at hr hi hzi hzj
     apply Complex.ext <;>
-      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth10, coord10, basis10, B, E_apply, Matrix.single_apply, Fin.sum_univ_succ] <;>
-      linarith
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth10, coord10, basis10, B, E_apply, Matrix.single_apply, Fin.sum_univ_succ]
+    linarith
   · change synth10 (coord10 m) 0 3 = m 0 3
     have hr := congrArg Complex.re (hs 0 3)
     have hi := congrArg Complex.im (hs 0 3)
@@ -771,8 +730,8 @@ theorem synth10_reconstruct (m : M) (hm : m ∈ twistedSo) : synth10 (coord10 m)
     norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, conjugate, D, phase, Matrix.mul_apply, Matrix.diagonal_apply,
       Fin.sum_univ_succ, Complex.mul_re, Complex.mul_im] at hr hi hzi hzj
     apply Complex.ext <;>
-      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth10, coord10, basis10, B, E_apply, Matrix.single_apply, Fin.sum_univ_succ] <;>
-      linarith
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth10, coord10, basis10, B, E_apply, Matrix.single_apply, Fin.sum_univ_succ]
+    linarith
   · change synth10 (coord10 m) 0 4 = m 0 4
     have hr := congrArg Complex.re (hs 0 4)
     have hi := congrArg Complex.im (hs 0 4)
@@ -781,8 +740,8 @@ theorem synth10_reconstruct (m : M) (hm : m ∈ twistedSo) : synth10 (coord10 m)
     norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, conjugate, D, phase, Matrix.mul_apply, Matrix.diagonal_apply,
       Fin.sum_univ_succ, Complex.mul_re, Complex.mul_im] at hr hi hzi hzj
     apply Complex.ext <;>
-      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth10, coord10, basis10, B, E_apply, Matrix.single_apply, Fin.sum_univ_succ] <;>
-      linarith
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth10, coord10, basis10, B, E_apply, Matrix.single_apply, Fin.sum_univ_succ]
+    linarith
   · change synth10 (coord10 m) 1 0 = m 1 0
     have hr := congrArg Complex.re (hs 1 0)
     have hi := congrArg Complex.im (hs 1 0)
@@ -811,8 +770,8 @@ theorem synth10_reconstruct (m : M) (hm : m ∈ twistedSo) : synth10 (coord10 m)
     norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, conjugate, D, phase, Matrix.mul_apply, Matrix.diagonal_apply,
       Fin.sum_univ_succ, Complex.mul_re, Complex.mul_im] at hr hi hzi hzj
     apply Complex.ext <;>
-      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth10, coord10, basis10, B, E_apply, Matrix.single_apply, Fin.sum_univ_succ] <;>
-      linarith
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth10, coord10, basis10, B, E_apply, Matrix.single_apply, Fin.sum_univ_succ]
+    linarith
   · change synth10 (coord10 m) 1 3 = m 1 3
     have hr := congrArg Complex.re (hs 1 3)
     have hi := congrArg Complex.im (hs 1 3)
@@ -821,8 +780,8 @@ theorem synth10_reconstruct (m : M) (hm : m ∈ twistedSo) : synth10 (coord10 m)
     norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, conjugate, D, phase, Matrix.mul_apply, Matrix.diagonal_apply,
       Fin.sum_univ_succ, Complex.mul_re, Complex.mul_im] at hr hi hzi hzj
     apply Complex.ext <;>
-      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth10, coord10, basis10, B, E_apply, Matrix.single_apply, Fin.sum_univ_succ] <;>
-      linarith
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth10, coord10, basis10, B, E_apply, Matrix.single_apply, Fin.sum_univ_succ]
+    linarith
   · change synth10 (coord10 m) 1 4 = m 1 4
     have hr := congrArg Complex.re (hs 1 4)
     have hi := congrArg Complex.im (hs 1 4)
@@ -831,8 +790,8 @@ theorem synth10_reconstruct (m : M) (hm : m ∈ twistedSo) : synth10 (coord10 m)
     norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, conjugate, D, phase, Matrix.mul_apply, Matrix.diagonal_apply,
       Fin.sum_univ_succ, Complex.mul_re, Complex.mul_im] at hr hi hzi hzj
     apply Complex.ext <;>
-      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth10, coord10, basis10, B, E_apply, Matrix.single_apply, Fin.sum_univ_succ] <;>
-      linarith
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth10, coord10, basis10, B, E_apply, Matrix.single_apply, Fin.sum_univ_succ]
+    linarith
   · change synth10 (coord10 m) 2 0 = m 2 0
     have hr := congrArg Complex.re (hs 2 0)
     have hi := congrArg Complex.im (hs 2 0)
@@ -871,8 +830,8 @@ theorem synth10_reconstruct (m : M) (hm : m ∈ twistedSo) : synth10 (coord10 m)
     norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, conjugate, D, phase, Matrix.mul_apply, Matrix.diagonal_apply,
       Fin.sum_univ_succ, Complex.mul_re, Complex.mul_im] at hr hi hzi hzj
     apply Complex.ext <;>
-      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth10, coord10, basis10, B, E_apply, Matrix.single_apply, Fin.sum_univ_succ] <;>
-      linarith
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth10, coord10, basis10, B, E_apply, Matrix.single_apply, Fin.sum_univ_succ]
+    linarith
   · change synth10 (coord10 m) 2 4 = m 2 4
     have hr := congrArg Complex.re (hs 2 4)
     have hi := congrArg Complex.im (hs 2 4)
@@ -881,8 +840,8 @@ theorem synth10_reconstruct (m : M) (hm : m ∈ twistedSo) : synth10 (coord10 m)
     norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, conjugate, D, phase, Matrix.mul_apply, Matrix.diagonal_apply,
       Fin.sum_univ_succ, Complex.mul_re, Complex.mul_im] at hr hi hzi hzj
     apply Complex.ext <;>
-      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth10, coord10, basis10, B, E_apply, Matrix.single_apply, Fin.sum_univ_succ] <;>
-      linarith
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth10, coord10, basis10, B, E_apply, Matrix.single_apply, Fin.sum_univ_succ]
+    linarith
   · change synth10 (coord10 m) 3 0 = m 3 0
     have hr := congrArg Complex.re (hs 3 0)
     have hi := congrArg Complex.im (hs 3 0)
@@ -931,8 +890,8 @@ theorem synth10_reconstruct (m : M) (hm : m ∈ twistedSo) : synth10 (coord10 m)
     norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, conjugate, D, phase, Matrix.mul_apply, Matrix.diagonal_apply,
       Fin.sum_univ_succ, Complex.mul_re, Complex.mul_im] at hr hi hzi hzj
     apply Complex.ext <;>
-      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth10, coord10, basis10, B, E_apply, Matrix.single_apply, Fin.sum_univ_succ] <;>
-      linarith
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth10, coord10, basis10, B, E_apply, Matrix.single_apply, Fin.sum_univ_succ]
+    linarith
   · change synth10 (coord10 m) 4 0 = m 4 0
     have hr := congrArg Complex.re (hs 4 0)
     have hi := congrArg Complex.im (hs 4 0)
@@ -1061,7 +1020,7 @@ theorem synth10_mem (v : Fin 10 → ℝ) : synth10 v ∈ four := by
     ext i j
     fin_cases i <;> fin_cases j <;>
       apply Complex.ext <;>
-      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth10, basis10, B, F, S, H, E_apply, Matrix.single_apply, Fin.sum_univ_succ] <;> first | rfl | ring
+      norm_num [Fin.succ, pow_succ, Fin.ofNat, Complex.mul_re, Complex.mul_im, synth10, basis10, B, F, S, H, E_apply, Matrix.single_apply, Fin.sum_univ_succ]
   rw [← heq]
   exact four.sum_mem fun t _ => four.smul_mem _ (basis10_mem t)
 

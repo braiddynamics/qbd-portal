@@ -1,4 +1,8 @@
-import QBD.Ch04.Defs
+module
+
+public import QBD.Ch04.Defs
+
+@[expose] public section
 
 open QBD QBD.Ch01 QBD.Ch02 QBD.Ch03
 
@@ -25,11 +29,11 @@ theorem exact_unpumped_quiescence {V Ω C : Type} {E eligible : Edge V → Prop}
     (addLegal : ∀ ω, IsLegalAdditionSet E (selected ω))
     (delLegal : ∀ ω, IsLegalDeletionSet E (deleted ω))
     (supportNonempty : ∃ ω, supported ω)
-    (trigger : ∀ c : C, ∃ ω e, supported ω ∧ deleted ω e)
-    (triangleFree : (∀ c : C, False) → ∀ ω, supported ω →
+    (trigger : ∀ _c : C, ∃ ω e, supported ω ∧ deleted ω e)
+    (triangleFree : (∀ _c : C, False) → ∀ ω, supported ω →
       (∀ e, selected ω e ↔ retainedAdditions eligible e) ∧ (∀ e, ¬ deleted ω e)) :
     (∀ ω, supported ω → ∀ e, evolutionEdges E (selected ω) (deleted ω) e ↔ E e) ↔
-      ((∀ c : C, False) ∧ ∀ e, eligible e → eligible (e.2, e.1)) := by
+      ((∀ _c : C, False) ∧ ∀ e, eligible e → eligible (e.2, e.1)) := by
   classical
   constructor
   · intro fixed

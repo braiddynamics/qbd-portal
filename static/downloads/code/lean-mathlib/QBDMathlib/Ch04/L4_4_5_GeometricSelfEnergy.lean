@@ -1,7 +1,11 @@
-import QBDMathlib.Ch04.L4_4_2_InformationModulus
-import QBDMathlib.Ch04.L4_6_3_EuclideanTransitionMeasure
-import QBDMathlib.Ch04.Defs
-import QBD.Ch04.L4_4_5_GeometricSelfEnergy
+module
+
+public import QBDMathlib.Ch04.L4_4_2_InformationModulus
+public import QBDMathlib.Ch04.L4_6_3_EuclideanTransitionMeasure
+public import QBDMathlib.Ch04.Defs
+public import QBD.Ch04.L4_4_5_GeometricSelfEnergy
+
+@[expose] public section
 
 open QBD QBD.Ch01 QBD.Ch02 QBD.Ch03 QBD.Ch04
 
@@ -10,8 +14,7 @@ namespace QBDMathlib.Ch04
 theorem geometric_self_energy (probability : Fin (triad_interaction_ports 3) → ℝ)
     (fair : ∀ i, probability i = BernoulliReference) :
     (∏ i, probability i) = geometricSelfEnergy ∧ geometricSelfEnergy = 1 / 64 := by
-  simp [fair, BernoulliReference, geometricSelfEnergy, triad_interaction_ports_is_six]
-  <;> norm_num
+  simp [fair, BernoulliReference, geometricSelfEnergy, triad_interaction_ports_is_six]; norm_num
 
 /-- Six independent fair binary trials, one at each interaction port. -/
 noncomputable def independentPortLaw : FiniteLaw (Fin 6 → Bool) :=

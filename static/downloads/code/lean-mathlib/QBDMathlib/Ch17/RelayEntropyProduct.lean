@@ -4,6 +4,7 @@ public import QBDMathlib.Ch17.RelayEntropyDefs
 
 @[expose] public section
 namespace QBDMathlib.Ch17.Relay.Entropy
+open QBDMathlib.Core.Matrix
 open Matrix Marked QBDMathlib.Ch16 QBDMathlib.Ch16.Cut
 open scoped Kronecker ComplexOrder
 noncomputable section

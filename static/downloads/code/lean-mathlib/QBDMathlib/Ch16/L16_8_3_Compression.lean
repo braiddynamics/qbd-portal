@@ -5,6 +5,7 @@ public import QBDMathlib.Ch16.SectorRecoveryDefs
 @[expose] public section
 
 namespace QBDMathlib.Ch16.Cut
+open QBDMathlib.Core.Matrix
 open Matrix
 open scoped Kronecker ComplexOrder
 noncomputable section

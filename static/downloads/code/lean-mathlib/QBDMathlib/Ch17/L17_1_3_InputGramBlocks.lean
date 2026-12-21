@@ -19,7 +19,7 @@ theorem input_gram_blocks (B : Branches G Y D H) (g' g : G) :
 
 theorem assembled_isometry_iff [DecidableEq G] [DecidableEq D] (B : Branches G Y D H) :
     (assembled B)ᴴ * assembled B = 1 ↔ GramLaw B := by
-  have δ (g' g : G) : inputBlock (1 : Operator (G × D)) g' g =
+  have δ (g' g : G) : inputBlock (1 : Op (G × D)) g' g =
       if g' = g then 1 else 0 := by
     ext i j
     by_cases h : g' = g <;> simp [inputBlock, Matrix.one_apply, h]
@@ -28,7 +28,7 @@ theorem assembled_isometry_iff [DecidableEq G] [DecidableEq D] (B : Branches G Y
     rw [← input_gram_blocks, hw, δ]
   · intro hb
     ext ⟨g',i⟩ ⟨g,j⟩
-    exact congrArg (fun M : Operator D => M i j)
+    exact congrArg (fun M : Op D => M i j)
       ((input_gram_blocks B g' g).trans ((hb g' g).trans (δ g' g).symm))
 
 end

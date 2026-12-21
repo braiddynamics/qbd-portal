@@ -1,4 +1,8 @@
-import QBD.Ch03.Defs
+module
+
+public import QBD.Ch03.Defs
+
+@[expose] public section
 
 namespace QBD.Ch03.VacuumTopology
 

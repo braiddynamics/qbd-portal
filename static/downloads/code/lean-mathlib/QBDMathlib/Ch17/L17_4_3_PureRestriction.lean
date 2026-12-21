@@ -11,7 +11,7 @@ noncomputable section
 
 variable {D : Type*} [Fintype D] [DecidableEq D]
 
-variable {M : StarSubalgebra ℂ (Operator D)} {A : Operator D}
+variable {M : StarSubalgebra ℂ (Op D)} {A : Op D}
 
 private theorem dual_retract {V W : Type*} [AddCommGroup V] [Module ℂ V]
     [AddCommGroup W] [Module ℂ W] [FiniteDimensional ℂ W]
@@ -22,12 +22,12 @@ private theorem dual_retract {V W : Type*} [AddCommGroup V] [Module ℂ V]
 
 set_option maxHeartbeats 600000 in
 /-- Trace duality gives a projection intertwining all left multiplications from M. -/
-private theorem trace_projection (M : StarSubalgebra ℂ (Operator D)) :
-    ∃ P : Operator D →ₗ[ℂ] Operator D, (∀ X, P X ∈ M) ∧ P 1 = 1 ∧
+private theorem trace_projection (M : StarSubalgebra ℂ (Op D)) :
+    ∃ P : Op D →ₗ[ℂ] Op D, (∀ X, P X ∈ M) ∧ P 1 = 1 ∧
       ∀ B ∈ M, ∀ X, P (B * X) = B * P X := by
-  let F : Operator D →ₗ[ℂ] Module.Dual ℂ M.toSubalgebra.toSubmodule :=
+  let F : Op D →ₗ[ℂ] Module.Dual ℂ M.toSubalgebra.toSubmodule :=
     { toFun := fun X =>
-        { toFun := fun B => ((B : Operator D) * X).trace
+        { toFun := fun B => ((B : Op D) * X).trace
           map_add' := by intros; simp [add_mul]
           map_smul' := by intros; simp }
       map_add' := by intros; apply LinearMap.ext; intro; simp [mul_add]
@@ -38,26 +38,26 @@ private theorem trace_projection (M : StarSubalgebra ℂ (Operator D)) :
     intro X h
     apply Subtype.ext
     apply trace_conjTranspose_mul_self_eq_zero_iff.mp
-    exact DFunLike.congr_fun h ⟨(X : Operator D)ᴴ, star_mem (s := M) X.property⟩
+    exact DFunLike.congr_fun h ⟨(X : Op D)ᴴ, star_mem (s := M) X.property⟩
   obtain ⟨q, hq, hqi⟩ := dual_retract M.toSubalgebra.toSubmodule.subtype F hi
   let P := M.toSubalgebra.toSubmodule.subtype.comp q
-  have hp (X : Operator D) (B : M.toSubalgebra.toSubmodule) : ((B : Operator D) * P X).trace =
-      ((B : Operator D) * X).trace := DFunLike.congr_fun (hq X) B
+  have hp (X : Op D) (B : M.toSubalgebra.toSubmodule) : ((B : Op D) * P X).trace =
+      ((B : Op D) * X).trace := DFunLike.congr_fun (hq X) B
   refine ⟨P, fun X => (q X).property, ?_, ?_⟩
-  · exact congrArg (fun x : M.toSubalgebra.toSubmodule => (x : Operator D)) (hqi ⟨1,M.one_mem⟩)
+  · exact congrArg (fun x : M.toSubalgebra.toSubmodule => (x : Op D)) (hqi ⟨1,M.one_mem⟩)
   intro B hB X
   suffices he : q (B * X) = ⟨B * P X, M.mul_mem hB (q X).property⟩ from
     congrArg Subtype.val he
   apply hi
   apply LinearMap.ext
   intro C
-  change ((C : Operator D) * P (B * X)).trace = ((C : Operator D) * (B * P X)).trace
+  change ((C : Op D) * P (B * X)).trace = ((C : Op D) * (B * P X)).trace
   rw [hp, ← Matrix.mul_assoc, ← Matrix.mul_assoc]
-  exact (hp X ⟨(C : Operator D) * B, M.mul_mem C.property hB⟩).symm
+  exact (hp X ⟨(C : Op D) * B, M.mul_mem C.property hB⟩).symm
 
 /-- Column blocks of the projection lie in the commutant. -/
 theorem finite_bicommutation
-    (h : ∀ T : Operator D, (∀ B ∈ M, Commute B T) → Commute A T) : A ∈ M := by
+    (h : ∀ T : Op D, (∀ B ∈ M, Commute B T) → Commute A T) : A ∈ M := by
   obtain ⟨P, hm, ho, hp⟩ := trace_projection M
   let e (j : D) : D → ℂ := Pi.single j (1 : ℂ)
   have col (j : D) (x : D → ℂ) : P (A * vecMulVec x (e j)) = A * P (vecMulVec x (e j)) := by
@@ -77,7 +77,7 @@ theorem finite_bicommutation
         fun r => P (vecMulVec (B *ᵥ y) (e j)) r k
       rw [← mul_vecMulVec, hp B hB]
       rfl)
-    have hx := congrArg (fun T : Operator D => T *ᵥ x) hc.eq
+    have hx := congrArg (fun T : Op D => T *ᵥ x) hc.eq
     change (A * L.toMatrix') *ᵥ x = (L.toMatrix' * A) *ᵥ x at hx
     rw [← mulVec_mulVec, ← mulVec_mulVec, LinearMap.toMatrix'_mulVec,
       LinearMap.toMatrix'_mulVec] at hx
@@ -93,17 +93,17 @@ theorem finite_bicommutation
   exact ha ▸ hm A
 
 omit [DecidableEq D] in
-theorem ray_conjugate {ρ U : Operator D} (h : RayState ρ) (hu : Uᴴ * U * ρ = ρ) :
+theorem ray_conjugate {ρ U : Op D} (h : RayState ρ) (hu : Uᴴ * U * ρ = ρ) :
     RayState (U * ρ * Uᴴ) := by
   obtain ⟨x, rfl, ht⟩ := h
   refine ⟨U *ᵥ x, ?_, ?_⟩
   · rw [mul_vecMulVec, vecMulVec_mul, star_mulVec]
   · rw [trace_mul_cycle, hu, ht]
 
-theorem orbit_invariance (ha : A.IsHermitian) {U : Operator D}
+theorem orbit_invariance (ha : A.IsHermitian) {U : Op D}
     (p : ∀ ρ, RayState ρ → (U * ρ * Uᴴ * A).trace = (ρ * A).trace) :
     Uᴴ * A * U = A := by
-  have tr (ρ B : Operator D) :
+  have tr (ρ B : Op D) :
       (U * ρ * Uᴴ * B).trace = (ρ * (Uᴴ * B * U)).trace := by
     simp only [Matrix.mul_assoc]
     rw [trace_mul_comm U]
@@ -122,19 +122,19 @@ theorem orbit_invariance (ha : A.IsHermitian) {U : Operator D}
     simp
   have eq := p ρ hr
   rw [tr] at eq
-  have val (B : Operator D) (hb : B.IsHermitian) :
+  have val (B : Op D) (hb : B.IsHermitian) :
       ⟪B.toEuclideanLin x, x⟫_ℂ = (ρ * B).trace := by
     rw [Matrix.isSymmetric_toEuclideanLin_iff.mpr hb x x,
       EuclideanSpace.inner_eq_star_dotProduct, trace_mul_comm ρ, mul_vecMulVec, trace_vecMulVec]
     rfl
   rw [val _ hcon, val _ ha, eq]
 
-theorem ray_invariance {S : Set (Operator D)} (ha : A.IsHermitian)
+theorem ray_invariance {S : Set (Op D)} (ha : A.IsHermitian)
     (p : Predicts RayState S (fun ρ => (ρ * A).trace))
-    {U : Operator D} (hu : U ∈ unitary _) (hc : ∀ B ∈ S, Commute U B) :
+    {U : Op D} (hu : U ∈ unitary _) (hc : ∀ B ∈ S, Commute U B) :
     Uᴴ * A * U = A := by
   have u : Uᴴ * U = 1 := hu.1
-  have tr (ρ B : Operator D) :
+  have tr (ρ B : Op D) :
       (U * ρ * Uᴴ * B).trace = (ρ * (Uᴴ * B * U)).trace := by
     simp only [Matrix.mul_assoc]
     rw [trace_mul_comm U]
@@ -145,9 +145,9 @@ theorem ray_invariance {S : Set (Operator D)} (ha : A.IsHermitian)
     intro B hB
     rw [tr, Matrix.mul_assoc Uᴴ, ← (hc B hB).eq, ← Matrix.mul_assoc Uᴴ, u, one_mul])
 
-theorem predicts_commutes {S : Set (Operator D)} (ha : A.IsHermitian)
+theorem predicts_commutes {S : Set (Op D)} (ha : A.IsHermitian)
     (p : Predicts RayState S (fun ρ => (ρ * A).trace))
-    {T : Operator D} (ht : T.IsHermitian) (hc : ∀ B ∈ S, Commute T B) :
+    {T : Op D} (ht : T.IsHermitian) (hc : ∀ B ∈ S, Commute T B) :
     Commute T A := by
   have he : evolved T A = fun _ => A := funext fun t =>
     ray_invariance ha p (evolution_unitary ht t) (fun B hb => commutes_evolution (hc B hb) t)
@@ -156,10 +156,10 @@ theorem predicts_commutes {S : Set (Operator D)} (ha : A.IsHermitian)
   exact rate_zero_iff.mp (d.unique (hasDerivAt_const _ _))
 
 theorem pure_restriction (ha : A.IsHermitian)
-    (p : Predicts RayState (M : Set (Operator D)) (fun ρ => (ρ * A).trace)) : A ∈ M := by
+    (p : Predicts RayState (M : Set (Op D)) (fun ρ => (ρ * A).trace)) : A ∈ M := by
   apply finite_bicommutation
   intro T h
-  have hs (B : Operator D) (hb : B ∈ M) : Commute B Tᴴ := by
+  have hs (B : Op D) (hb : B ∈ M) : Commute B Tᴴ := by
     have e := congrArg Matrix.conjTranspose (h Bᴴ (star_mem (s := M) hb)).eq
     rw [conjTranspose_mul, conjTranspose_mul, conjTranspose_conjTranspose] at e
     exact e.symm
@@ -177,9 +177,9 @@ theorem pure_restriction (ha : A.IsHermitian)
     Matrix.smul_mul, Matrix.mul_smul] at eq
   exact (smul_right_injective _ (by norm_num : (2 : ℂ) ≠ 0) eq).symm
 
-theorem discrete_pullback {Φ : Operator D → Operator D} {K : Operator D}
+theorem discrete_pullback {Φ : Op D → Op D} {K : Op D}
     (ha : A.IsHermitian) (adj : ∀ ρ, (Φ ρ * K).trace = (ρ * A).trace) :
-    Predicts IsDensity (M : Set (Operator D)) (fun ρ => (Φ ρ * K).trace) ↔ A ∈ M := by
+    Predicts IsDensity (M : Set (Op D)) (fun ρ => (Φ ρ * K).trace) ↔ A ∈ M := by
   constructor
   · intro p
     apply pure_restriction ha

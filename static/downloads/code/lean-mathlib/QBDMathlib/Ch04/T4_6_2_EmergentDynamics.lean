@@ -1,10 +1,14 @@
-import QBDMathlib.Ch04.L4_6_3_EuclideanTransitionMeasure
-import QBDMathlib.Ch04.L4_6_4_ThermodynamicArrow
-import QBDMathlib.Ch04.L4_6_5_ConditionalTriangleDrift
-import QBDMathlib.Ch04.FrozenTickKernel
-import QBD.Ch04.L4_6_6_ExactUnpumpedQuiescence
-import QBD.Ch04.L4_6_7_FiniteHorizonHeightBound
-import QBD.Ch04.L4_6_8_CommonHeightShiftEquivariance
+module
+
+public import QBDMathlib.Ch04.L4_6_3_EuclideanTransitionMeasure
+public import QBDMathlib.Ch04.L4_6_4_ThermodynamicArrow
+public import QBDMathlib.Ch04.L4_6_5_ConditionalTriangleDrift
+public import QBDMathlib.Ch04.FrozenTickKernel
+public import QBD.Ch04.L4_6_6_ExactUnpumpedQuiescence
+public import QBD.Ch04.L4_6_7_FiniteHorizonHeightBound
+public import QBD.Ch04.L4_6_8_CommonHeightShiftEquivariance
+
+@[expose] public section
 
 open QBD QBD.Ch01 QBD.Ch02 QBD.Ch03 QBD.Ch04
 

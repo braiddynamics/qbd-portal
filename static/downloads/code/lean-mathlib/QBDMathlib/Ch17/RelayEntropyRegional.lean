@@ -19,10 +19,10 @@ theorem evaluate {A B : Type} [Fintype A] [Fintype B] [DecidableEq A]
       N.trace = 1 ∧ vonNeumannEntropy N = d (closed s.1)) :
     vonNeumannEntropy (retained c ρ) = shannonEntropy p +
       (∑ s, p s * d (closed s.1)) + ∑ s, p s * ((lanes r s.1 : ℝ)*bitCost) := by
-  have hm : mass c ρ = p := by
+  have hm : Ch16.Cut.mass c ρ = p := by
     funext s
     obtain ⟨N,e,t,_⟩ := hd s
-    simp [mass,e,t]
+    simp [Ch16.Cut.mass,e,t]
   rw [recorded_sector_entropy c hz,offset_trace,hm]
   simp_rw [ha]
   congr 2
@@ -33,7 +33,7 @@ theorem evaluate {A B : Type} [Fintype A] [Fintype B] [DecidableEq A]
   rcases hn.eq_or_lt with he|he
   · simp [← he]
   obtain ⟨N,e,t,u⟩ := hd s
-  have hp : 0 < mass c ρ s := by rwa [hm]
+  have hp : 0 < Ch16.Cut.mass c ρ s := by rwa [hm]
   rw [dataEntropy,dite_eq_left hp,normalized,hm,e,smul_smul,
     inv_mul_cancel₀ (by exact_mod_cast he.ne'),one_smul,u]
 

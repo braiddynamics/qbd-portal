@@ -7,6 +7,8 @@ public import QBDMathlib.Ch09.L9_4_3_InteractionVertex
 
 namespace QBDMathlib.Ch09
 
+open QBDMathlib.Ch08 (E F)
+
 open Matrix Module
 open scoped Matrix BigOperators
 

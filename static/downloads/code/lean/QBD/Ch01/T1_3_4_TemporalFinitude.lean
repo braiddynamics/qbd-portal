@@ -1,8 +1,12 @@
-import QBD.Ch01.L1_3_5_FiniteInformationSubstrate
-import QBD.Ch01.L1_3_6_BackwardAccumulation
-import QBD.Ch01.L1_3_7_FiniteStateRecurrence
-import QBD.Ch01.L1_3_8_SupertaskImpossibility
-import QBD.Ch01.L1_3_9_FiniteHistoryCapacity
+module
+
+public import QBD.Ch01.L1_3_5_FiniteInformationSubstrate
+public import QBD.Ch01.L1_3_6_BackwardAccumulation
+public import QBD.Ch01.L1_3_7_FiniteStateRecurrence
+public import QBD.Ch01.L1_3_8_SupertaskImpossibility
+public import QBD.Ch01.L1_3_9_FiniteHistoryCapacity
+
+@[expose] public section
 
 namespace QBD.Ch01
 

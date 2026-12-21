@@ -5,6 +5,7 @@ public import QBDMathlib.Ch16.L16_1_5_CodeModelEntropy
 @[expose] public section
 
 namespace QBDMathlib.Ch16
+open QBDMathlib.Core.Matrix
 open Matrix
 
 noncomputable def appendBell [DecidableEq L] [DecidableEq R] (D : ℕ) :

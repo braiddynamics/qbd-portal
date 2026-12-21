@@ -1,4 +1,8 @@
-import QBDMathlib.Ch04.FrozenTickKernel
+module
+
+public import QBDMathlib.Ch04.FrozenTickKernel
+
+@[expose] public section
 
 open QBD QBD.Ch02 QBD.Ch04
 open scoped Classical
@@ -38,7 +42,7 @@ theorem frozen_addition_chance_at_site (G : TimestampedGraph (Fin N)) (μ : ℝ)
   let present : HasAdditionSite G (additionSiteEdge a) := ⟨a, rfl⟩
   have chosen : present.choose = a := addition_site_edge_injective G present.choose_spec
   unfold frozenAdditionChance
-  rw [dif_pos present, chosen]
+  rw [dite_eq_left present, chosen]
 
 theorem frozen_addition_chance_of_no_site (G : TimestampedGraph (Fin N)) (μ : ℝ) {e : Edge (Fin N)}
     (absent : ¬ HasAdditionSite G e) : frozenAdditionChance G μ e = 0 := by
@@ -65,7 +69,7 @@ def deletionTrialAllowed {G : TimestampedGraph (Fin N)} (T : Finset (Edge (Fin N
   | none => True
   | some j => triangleCoordinate c.val j ∉ T
 
-private instance deletionTrialAllowedDecidable {G : TimestampedGraph (Fin N)}
+instance deletionTrialAllowedDecidable {G : TimestampedGraph (Fin N)}
     (T : Finset (Edge (Fin N))) (c : TriangleSite G) : DecidablePred (deletionTrialAllowed T c)
   | none => isTrue True.intro
   | some j => inferInstanceAs (Decidable (triangleCoordinate c.val j ∉ T))
@@ -249,9 +253,9 @@ theorem frozen_required_edges_marginal (G : TimestampedGraph (Fin N)) (μ cataly
       (if allowedA bits then A.weight bits else 0) * (if allowedD choices then D.weight choices else 0)
   by_cases first : allowedA bits
   · by_cases second : allowedD choices
-    · rw [if_pos (iff.mpr ⟨first, second⟩), if_pos first, if_pos second]
-    · rw [if_neg (fun h => second (iff.mp h).2), if_neg second, mul_zero]
-  · rw [if_neg (fun h => first (iff.mp h).1), if_neg first, zero_mul]
+    · rw [ite_eq_left (iff.mpr ⟨first, second⟩), ite_eq_left first, ite_eq_left second]
+    · rw [ite_eq_right (fun h => second (iff.mp h).2), ite_eq_right second, mul_zero]
+  · rw [ite_eq_right (fun h => first (iff.mp h).1), ite_eq_right first, zero_mul]
 
 end
 

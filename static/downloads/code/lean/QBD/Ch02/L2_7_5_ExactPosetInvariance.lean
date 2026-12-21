@@ -1,5 +1,9 @@
-import QBD.Ch02.Defs
-import QBD.Ch01.T1_4_5_HistoryMonotonicity
+module
+
+public import QBD.Ch02.Defs
+public import QBD.Ch01.T1_4_5_HistoryMonotonicity
+
+@[expose] public section
 
 namespace QBD.Ch02
 

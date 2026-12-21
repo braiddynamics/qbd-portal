@@ -1,4 +1,8 @@
-import QBD.Ch04.L4_2_4_TimestampMonotonicity
+module
+
+public import QBD.Ch04.L4_2_4_TimestampMonotonicity
+
+@[expose] public section
 
 open QBD QBD.Ch01 QBD.Ch02 QBD.Ch03
 

@@ -8,6 +8,8 @@ public import Mathlib.Analysis.InnerProductSpace.Adjoint
 
 namespace QBDMathlib.Ch15
 
+open QBDMathlib.Core.Matrix
+open QBDMathlib.Core.QuantumGates
 open Matrix QBD.Ch15
 open scoped BigOperators
 

@@ -1,4 +1,8 @@
-import QBDMathlib.Ch07.L7_3_9_QuarkChargeSolutions
+module
+
+public import QBDMathlib.Ch07.L7_3_9_QuarkChargeSolutions
+
+@[expose] public section
 
 open QBD.Ch07
 

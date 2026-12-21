@@ -1,5 +1,9 @@
-import QBDMathlib.Ch08.Defs
-import QBDMathlib.Ch07.T7_4_2_TopologicalMassFunctional
+module
+
+public import QBDMathlib.Ch08.Defs
+public import QBDMathlib.Ch07.T7_4_2_TopologicalMassFunctional
+
+@[expose] public section
 
 namespace QBDMathlib.Ch08
 

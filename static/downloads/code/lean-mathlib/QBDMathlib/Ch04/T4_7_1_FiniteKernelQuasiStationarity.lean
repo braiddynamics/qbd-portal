@@ -1,7 +1,11 @@
-import QBDMathlib.Ch04.L4_7_2_PerronCharacterizationQSD
-import QBDMathlib.Ch04.L4_7_3_GeometricLifetimeQSD
-import QBDMathlib.Ch04.L4_7_4_ConditionalSpectralConvergence
-import QBDMathlib.Ch04.PrimitiveSpectralGap
+module
+
+public import QBDMathlib.Ch04.L4_7_2_PerronCharacterizationQSD
+public import QBDMathlib.Ch04.L4_7_3_GeometricLifetimeQSD
+public import QBDMathlib.Ch04.L4_7_4_ConditionalSpectralConvergence
+public import QBDMathlib.Ch04.PrimitiveSpectralGap
+
+@[expose] public section
 
 open QBD QBD.Ch01 QBD.Ch02 QBD.Ch03 QBD.Ch04
 

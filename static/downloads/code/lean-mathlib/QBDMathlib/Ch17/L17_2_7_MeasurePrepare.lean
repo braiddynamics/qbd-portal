@@ -14,7 +14,7 @@ variable {G Y : Type*} [Fintype G] [Fintype Y] [DecidableEq G]
 
 variable [DecidableEq Y]
 
-def measurePrepare (E : Y → Operator G) : Operator G →ₗ[ℂ] Operator Y where
+def measurePrepare (E : Y → Op G) : Op G →ₗ[ℂ] Op Y where
   toFun M := diagonal fun y => (M * E y).trace
   map_add' A B := by
     ext i j
@@ -23,8 +23,8 @@ def measurePrepare (E : Y → Operator G) : Operator G →ₗ[ℂ] Operator Y wh
     ext i j
     simp [diagonal_apply]
 
-theorem measure_prepare_cp {E : Y → Operator G} (h : ∀ y, (E y).PosSemidef)
-    (n : ℕ) (M : Operator (Fin n × G)) (hm : M.PosSemidef) :
+theorem measure_prepare_cp {E : Y → Op G} (h : ∀ y, (E y).PosSemidef)
+    (n : ℕ) (M : Op (Fin n × G)) (hm : M.PosSemidef) :
     (amplify (measurePrepare E) n M).PosSemidef := by
   -- The Schur product weights each input block by the transposed effect.
   -- Compress by the output selector to sum its entries, giving trace(M_ab E_y).
@@ -49,24 +49,24 @@ theorem measure_prepare_cp {E : Y → Operator G} (h : ∀ y, (E y).PosSemidef)
   simp [amplify, measurePrepare, diagonal_apply]
   split <;> simp_all
 
-theorem measure_prepare_tp {E : Y → Operator G} (h : ∑ y, E y = 1)
-    (M : Operator G) : (measurePrepare E M).trace = M.trace := by
+theorem measure_prepare_tp {E : Y → Op G} (h : ∑ y, E y = 1)
+    (M : Op G) : (measurePrepare E M).trace = M.trace := by
   change (diagonal fun y => (M * E y).trace).trace = _
   rw [trace_diagonal, ← trace_sum, ← Matrix.mul_sum, h, Matrix.mul_one]
 
-def measurementChannel {P : Table G Y} {E : Y → Operator G} (h : IsMeasurement P E) :
+def measurementChannel {P : Table G Y} {E : Y → Op G} (h : IsMeasurement P E) :
     Channel G Y where
   map := measurePrepare E
   cp := measure_prepare_cp h.positive
   tp := measure_prepare_tp h.complete
 
-theorem measurement_effect {P : Table G Y} {E : Y → Operator G} (h : IsMeasurement P E) :
+theorem measurement_effect {P : Table G Y} {E : Y → Op G} (h : IsMeasurement P E) :
     channelEffect (measurementChannel h) = E := by
   funext y
   ext i j
   simp [channelEffect, measurementChannel, measurePrepare, trace_single_mul]
 
-theorem realize_measurement {P : Table G Y} {E : Y → Operator G} (h : IsMeasurement P E) :
+theorem realize_measurement {P : Table G Y} {E : Y → Op G} (h : IsMeasurement P E) :
     ∃ Φ : Channel G Y, Calibrated P Φ ∧ channelEffect Φ = E := by
   refine ⟨measurementChannel h, ?_, measurement_effect h⟩
   intro i y

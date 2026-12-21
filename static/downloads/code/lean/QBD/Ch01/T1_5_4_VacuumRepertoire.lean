@@ -1,5 +1,9 @@
-import QBD.Ch01.L1_5_5_RelationalVertexEmergence
-import QBD.Ch01.L1_5_6_ReversibilityOfPrimitives
+module
+
+public import QBD.Ch01.L1_5_5_RelationalVertexEmergence
+public import QBD.Ch01.L1_5_6_ReversibilityOfPrimitives
+
+@[expose] public section
 
 namespace QBD.Ch01
 

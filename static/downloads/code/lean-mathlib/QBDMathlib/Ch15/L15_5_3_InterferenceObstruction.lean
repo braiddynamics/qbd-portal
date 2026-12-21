@@ -7,6 +7,7 @@ public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Complex
 
 namespace QBDMathlib.Ch15
 
+open QBDMathlib.Core.QuantumGates
 open Matrix
 open scoped BigOperators
 
@@ -105,7 +106,7 @@ noncomputable def plusPair (i : PairIndex) : ℂ := ketPlus i.1 * ketPlus i.2
 
 theorem plus_pair_entry (i : PairIndex) : plusPair i = 1 / 2 := by
   rcases i with ⟨i, j⟩
-  fin_cases i <;> fin_cases j <;> simp [plusPair, ketPlus, bellScale_mul_self]
+  fin_cases i <;> fin_cases j <;> simp [plusPair, ketPlus_eq_bellScale, bellScale_mul_self]
 
 theorem two_path_marginals (φ : ℝ) :
     partialTraceB (outer (psiPhi φ)) = (1 / 2 : ℂ) • 1 ∧

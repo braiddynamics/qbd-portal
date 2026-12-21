@@ -1,4 +1,6 @@
-import QBDMathlib.Ch07.T7_1_2_TopologicalStatistics
-import QBDMathlib.Ch07.T7_2_1_PauliExclusionPrinciple
-import QBDMathlib.Ch07.T7_3_3_EmergenceOfElectricCharge
-import QBDMathlib.Ch07.T7_4_2_TopologicalMassFunctional
+module
+
+public import QBDMathlib.Ch07.T7_1_2_TopologicalStatistics
+public import QBDMathlib.Ch07.T7_2_1_PauliExclusionPrinciple
+public import QBDMathlib.Ch07.T7_3_3_EmergenceOfElectricCharge
+public import QBDMathlib.Ch07.T7_4_2_TopologicalMassFunctional

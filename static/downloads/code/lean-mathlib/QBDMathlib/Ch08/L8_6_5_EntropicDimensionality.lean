@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Complex.ExponentialBounds
-import QBDMathlib.Ch08.Defs
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
+module
+
+public import Mathlib.Analysis.Complex.ExponentialBounds
+public import QBDMathlib.Ch08.Defs
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+
+@[expose] public section
 
 namespace QBDMathlib.Ch08
 
@@ -9,8 +13,7 @@ noncomputable def entropicScale (outcomes dimension : Nat) : ℝ :=
 
 theorem entropic_dimensionality : 4 * entropicScale 2 4 = Real.log 2 ∧ 0 < entropicScale 2 4 := by
   constructor
-  · norm_num [entropicScale]
-    <;> ring
+  · norm_num [entropicScale]; ring
   · exact div_pos (Real.log_pos (by norm_num)) (by norm_num)
 
 theorem uniform_binary_shannon_entropy :

@@ -1,5 +1,9 @@
-import QBDMathlib.Ch04.Defs
-import Mathlib.Data.Fintype.Pi
+module
+
+public import QBDMathlib.Ch04.Defs
+public import Mathlib.Data.Fintype.Pi
+
+@[expose] public section
 
 open QBD QBD.Ch01 QBD.Ch02 QBD.Ch03 QBD.Ch04
 
@@ -32,7 +36,7 @@ theorem independent_event_mass {O : I → Type*} [∀ i, Fintype (O i)]
   · obtain ⟨i, hi⟩ := not_forall.mp all
     have zero : (∏ j, if allowed j (ω j) then (localLaw j).weight (ω j) else 0) = 0 :=
       Finset.prod_eq_zero (Finset.mem_univ i) (by simp [hi])
-    rw [if_neg all, zero]
+    rw [ite_eq_right all, zero]
 
 theorem pushforward_normalized [DecidableEq X] (realize : Ω → X) (law : FiniteLaw Ω) :
     ∑ x, pushWeight realize law.weight x = 1 := by

@@ -1,4 +1,8 @@
-import QBD.Ch03.L3_1_7_GlobalAcyclicity
+module
+
+public import QBD.Ch03.L3_1_7_GlobalAcyclicity
+
+@[expose] public section
 
 namespace QBD.Ch03
 
@@ -169,7 +173,7 @@ theorem orbit_transitivity_of_coordinates {N depth : Nat} {G : VacuumTopology N}
   · simp only [perm, coordinates.root, root]
     exact (congrArg coordinates.vertex coordinates.root).symm.trans (coordinates.left_inverse G.r)
 
-private theorem child_level {a b : BetheAddress} (h : a.Child b) : b.level = a.level + 1 := by
+theorem child_level {a b : BetheAddress} (h : a.Child b) : b.level = a.level + 1 := by
   cases a <;> cases b <;> simp only [BetheAddress.Child] at h
   · subst_vars; rfl
   · obtain ⟨_, bit, rfl⟩ := h
@@ -184,11 +188,11 @@ private theorem parent_address {b : BetheAddress} (positive : 0 < b.level) : ∃
     · obtain ⟨initial, ending⟩ := List.getLast?_eq_some_iff.mp (List.getLast?_eq_some_getLast empty)
       exact ⟨.branch sector initial, rfl, _, ending⟩
 
-private def childIndex (bit : Bool) : Nat := if bit then 1 else 0
+def childIndex (bit : Bool) : Nat := if bit then 1 else 0
 
 private theorem child_index_bound (bit : Bool) : childIndex bit < 2 := by cases bit <;> decide
 
-private def nthChild {N : Nat} (G : VacuumTopology N) (v : Fin N) (i : Nat) : Fin N :=
+def nthChild {N : Nat} (G : VacuumTopology N) (v : Fin N) (i : Nat) : Fin N :=
   (G.children v)[i]?.getD G.r
 
 private theorem nth_child_edge {N : Nat} (G : VacuumTopology N) (v : Fin N) {i : Nat}
@@ -210,11 +214,11 @@ private theorem nth_child_inj {N : Nat} (G : VacuumTopology N) (v : Fin N) {i j 
   exact (List.nodup_iff_eq_of_getElem_eq.mp distinct) i j hi hj (by
     simpa only [nthChild, List.getElem?_eq_getElem hi, List.getElem?_eq_getElem hj, Option.getD_some] using equal)
 
-private def followWord {N : Nat} (G : VacuumTopology N) : Fin N → List Bool → Fin N
+def followWord {N : Nat} (G : VacuumTopology N) : Fin N → List Bool → Fin N
   | v, [] => v
   | v, bit :: tail => followWord G (nthChild G v (childIndex bit)) tail
 
-private def evaluateAddress {N : Nat} (G : VacuumTopology N) : BetheAddress → Fin N
+def evaluateAddress {N : Nat} (G : VacuumTopology N) : BetheAddress → Fin N
   | .root => G.r
   | .branch sector bits => followWord G (nthChild G G.r sector.val) bits
 
@@ -231,7 +235,7 @@ private theorem internal_children_two {N d : Nat} {G : VacuumTopology N} (regula
     Nat.ne_of_lt below ((regular.leaves_at_depth v).mp empty)
   exact regular.branching.internal_degree v nonroot children
 
-private theorem evaluate_child {N d : Nat} {G : VacuumTopology N} (regular : RegularBetheFragment G d)
+theorem evaluate_child {N d : Nat} {G : VacuumTopology N} (regular : RegularBetheFragment G d)
     {a b : BetheAddress} (h : a.Child b) (depth : G.depth (evaluateAddress G a) = a.level)
     (below : a.level < d) : G.D (evaluateAddress G a) (evaluateAddress G b) := by
   cases a with
@@ -255,7 +259,7 @@ private theorem evaluate_child {N d : Nat} {G : VacuumTopology N} (regular : Reg
       have count := internal_children_two regular positive (depth.symm ▸ below)
       exact nth_child_edge G _ (count.symm ▸ child_index_bound bit)
 
-private theorem evaluate_address_depth {N d : Nat} {G : VacuumTopology N} (regular : RegularBetheFragment G d)
+theorem evaluate_address_depth {N d : Nat} {G : VacuumTopology N} (regular : RegularBetheFragment G d)
     (a : BetheAddress) (bound : a.level ≤ d) : G.depth (evaluateAddress G a) = a.level := by
   have depthAt (k : Nat) : ∀ a : BetheAddress, a.level = k → a.level ≤ d →
       G.depth (evaluateAddress G a) = a.level := by
@@ -272,7 +276,7 @@ private theorem evaluate_address_depth {N d : Nat} {G : VacuumTopology N} (regul
         rw [G.depth_step (evaluate_child regular child pDepth (by omega)), pDepth, level]
   exact depthAt a.level a rfl bound
 
-private theorem lift_evaluated_child {N d : Nat} {G : VacuumTopology N} (regular : RegularBetheFragment G d)
+theorem lift_evaluated_child {N d : Nat} {G : VacuumTopology N} (regular : RegularBetheFragment G d)
     {a : BetheAddress} {v : Fin N} (bound : a.level ≤ d) (edge : G.D (evaluateAddress G a) v) :
     ∃ b, a.Child b ∧ evaluateAddress G b = v := by
   obtain ⟨i, hi, eq⟩ := child_has_index G edge
@@ -342,7 +346,7 @@ private theorem evaluated_siblings_injective {N d : Nat} {G : VacuumTopology N}
         subst next
         rfl
 
-private theorem evaluate_injective {N d : Nat} {G : VacuumTopology N} (regular : RegularBetheFragment G d) :
+theorem evaluate_injective {N d : Nat} {G : VacuumTopology N} (regular : RegularBetheFragment G d) :
     Function.Injective (fun a : BoundedBetheAddress d => evaluateAddress G a.val) := by
   have atLevel (level : Nat) : ∀ a b : BetheAddress, a.level = level → a.level ≤ d → b.level ≤ d →
       evaluateAddress G a = evaluateAddress G b → a = b := by
@@ -369,7 +373,7 @@ private theorem evaluate_injective {N d : Nat} {G : VacuumTopology N} (regular :
   intro a b same
   exact Subtype.ext (atLevel a.val.level a.val b.val rfl a.property b.property same)
 
-private theorem evaluate_surjective {N d : Nat} {G : VacuumTopology N} (regular : RegularBetheFragment G d)
+theorem evaluate_surjective {N d : Nat} {G : VacuumTopology N} (regular : RegularBetheFragment G d)
     (v : Fin N) : ∃ a : BoundedBetheAddress d, evaluateAddress G a.val = v := by
   have descend (k : Nat) : ∀ v : Fin N, G.depth v = k → ∃ a : BoundedBetheAddress d, evaluateAddress G a.val = v := by
     induction k using Nat.strongRecOn with

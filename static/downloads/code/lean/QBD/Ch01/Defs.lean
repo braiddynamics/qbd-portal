@@ -1,4 +1,8 @@
-import QBD.Core
+module
+
+public import QBD.Core
+
+@[expose] public section
 
 namespace QBD.Ch01
 

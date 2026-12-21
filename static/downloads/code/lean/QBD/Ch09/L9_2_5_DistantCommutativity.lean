@@ -1,4 +1,8 @@
-import QBD.Ch09.Defs
+module
+
+public import QBD.Ch09.Defs
+
+@[expose] public section
 
 namespace QBD.Ch09
 
@@ -6,7 +10,7 @@ def strandSwap (i : Generator) (x : Fin 5) : Fin 5 :=
   if x = i.castSucc then i.succ else if x = i.succ then i.castSucc else x
 
 def strandAction (w : BraidWord) : Fin 5 → Fin 5 :=
-  w.foldr (fun letter next x => strandSwap letter.1 (next x)) id
+  w.foldr (fun letter next x => strandSwap letter.index (next x)) id
 
 private theorem strandAction_append (u v : BraidWord) (x : Fin 5) :
     strandAction (u ++ v) x = strandAction u (strandAction v x) := by

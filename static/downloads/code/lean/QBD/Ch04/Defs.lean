@@ -1,7 +1,11 @@
-import QBD.Ch01.L1_3_5_FiniteInformationSubstrate
-import QBD.Ch01.L1_5_5_RelationalVertexEmergence
-import QBD.Ch02.Defs
-import QBD.Ch03.Defs
+module
+
+public import QBD.Ch01.L1_3_5_FiniteInformationSubstrate
+public import QBD.Ch01.L1_5_5_RelationalVertexEmergence
+public import QBD.Ch02.Defs
+public import QBD.Ch03.Defs
+
+@[expose] public section
 
 open QBD QBD.Ch01 QBD.Ch02 QBD.Ch03
 

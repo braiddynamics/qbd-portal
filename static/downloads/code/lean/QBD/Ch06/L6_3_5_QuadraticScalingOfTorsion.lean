@@ -1,4 +1,8 @@
-import QBD.Ch06.Defs
+module
+
+public import QBD.Ch06.Defs
+
+@[expose] public section
 
 namespace QBD.Ch06
 

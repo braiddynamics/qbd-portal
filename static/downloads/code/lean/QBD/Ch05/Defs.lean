@@ -1,4 +1,8 @@
-import QBD.Ch04.FrozenTick
+module
+
+public import QBD.Ch04.FrozenTick
+
+@[expose] public section
 
 open QBD
 

@@ -1,9 +1,13 @@
-import QBDMathlib.Ch09.L9_6_4_SeesawDynamics
-import QBDMathlib.Ch09.L9_6_5_ComplexityDensityScaling
-import QBDMathlib.Ch09.L9_6_6_FrictionSuppressionLimit
-import QBDMathlib.Ch09.L9_6_7_CriticalComplexityBalance
-import QBDMathlib.Ch09.L9_6_8_PlanckAnchor
-import QBD.Ch09.L9_6_3_NeutralityVerification
+module
+
+public import QBDMathlib.Ch09.L9_6_4_SeesawDynamics
+public import QBDMathlib.Ch09.L9_6_5_ComplexityDensityScaling
+public import QBDMathlib.Ch09.L9_6_6_FrictionSuppressionLimit
+public import QBDMathlib.Ch09.L9_6_7_CriticalComplexityBalance
+public import QBDMathlib.Ch09.L9_6_8_PlanckAnchor
+public import QBD.Ch09.L9_6_3_NeutralityVerification
+
+@[expose] public section
 
 namespace QBDMathlib.Ch09
 

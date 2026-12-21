@@ -1,4 +1,8 @@
-import QBD.Ch04.Defs
+module
+
+public import QBD.Ch04.Defs
+
+@[expose] public section
 
 open QBD QBD.Ch01 QBD.Ch02 QBD.Ch03
 
@@ -59,7 +63,8 @@ theorem evolution_height_shift {N : Nat} {G G' : TimestampedGraph (Fin N)} {c : 
     · have old : G.edges e ∧ ¬ D e := ⟨present.1.resolve_right added, present.2⟩
       have old' : G'.edges e ∧ ¬ D e :=
         ⟨(congrFun same e).mp old.1, old.2⟩
-      simpa only [evolutionOperator, if_neg added, if_pos old, if_pos old'] using shift.2 e old.1
+      simpa only [evolutionOperator, ite_eq_right added, ite_eq_left old,
+        ite_eq_left old'] using shift.2 e old.1
 
 def normalizeActiveHeights {N : Nat} (G : TimestampedGraph (Fin N)) (minHeight : Nat) :
     TimestampedGraph (Fin N) :=
@@ -73,7 +78,7 @@ theorem bounded_shift_representative {N : Nat} (G : TimestampedGraph (Fin N)) (m
   have height (e : Edge (Fin N)) (active : G.edges e) :
       (normalizeActiveHeights G minHeight).H e = G.H e - minHeight := by
     unfold normalizeActiveHeights
-    exact if_pos active
+    exact ite_eq_left active
   refine ⟨⟨rfl, fun e active => ?_⟩, fun e active => ?_⟩
   · rw [height e active]
     have lower := (within e active).1

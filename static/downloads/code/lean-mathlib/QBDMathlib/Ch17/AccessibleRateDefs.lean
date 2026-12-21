@@ -17,26 +17,26 @@ noncomputable section
 
 variable {D : Type*} [Fintype D] [DecidableEq D]
 
-def RayState (ρ : Operator D) : Prop :=
+def RayState (ρ : Op D) : Prop :=
   ∃ x : D → ℂ, ρ = vecMulVec x (star x) ∧ ρ.trace = 1
 
-def AgreeOn (S : Set (Operator D)) (ρ σ : Operator D) : Prop :=
+def AgreeOn (S : Set (Op D)) (ρ σ : Op D) : Prop :=
   ∀ B ∈ S, (ρ * B).trace = (σ * B).trace
 
-def Predicts (P : Operator D → Prop) (S : Set (Operator D)) (f : Operator D → ℂ) : Prop :=
+def Predicts (P : Op D → Prop) (S : Set (Op D)) (f : Op D → ℂ) : Prop :=
   ∀ ρ σ, P ρ → P σ → AgreeOn S ρ σ → f ρ = f σ
 
-def evolution (H : Operator D) (t : ℝ) := exp (t • ((-Complex.I) • H))
+def evolution (H : Op D) (t : ℝ) := exp (t • ((-Complex.I) • H))
 
-def evolved (H K : Operator D) (t : ℝ) := (evolution H t)ᴴ * K * evolution H t
+def evolved (H K : Op D) (t : ℝ) := (evolution H t)ᴴ * K * evolution H t
 
-def rate (H K : Operator D) := Complex.I • (H * K - K * H)
+def rate (H K : Op D) := Complex.I • (H * K - K * H)
 
-def initialMean (H K ρ : Operator D) :=
+def initialMean (H K ρ : Op D) :=
   deriv (fun t : ℝ => (ρ * evolved H K t).trace) 0
 
 omit [DecidableEq D] in
-theorem ray_density {ρ : Operator D} (h : RayState ρ) : IsDensity ρ := by
+theorem ray_density {ρ : Op D} (h : RayState ρ) : IsDensity ρ := by
   obtain ⟨x, rfl, ht⟩ := h
   exact ⟨posSemidef_vecMulVec_self_star _, ht⟩
 

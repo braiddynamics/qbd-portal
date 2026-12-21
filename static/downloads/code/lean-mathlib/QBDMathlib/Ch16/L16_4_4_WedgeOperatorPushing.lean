@@ -6,6 +6,7 @@ public import QBDMathlib.Ch16.L16_4_3_ComplementErasureDecoupling
 @[expose] public section
 
 namespace QBDMathlib.Ch16
+open QBDMathlib.Core.Matrix
 open Matrix
 
 def wedgeOperator [Fintype L] (D : ℕ) (W : Matrix A (L × Fin D) ℂ)

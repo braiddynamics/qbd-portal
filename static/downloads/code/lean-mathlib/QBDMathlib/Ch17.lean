@@ -43,6 +43,7 @@ public import QBDMathlib.Ch17.L17_6_3_MarkedCycle
 public import QBDMathlib.Ch17.L17_6_4_Separator
 public import QBDMathlib.Ch17.L17_6_5_EnabledMinimum
 public import QBDMathlib.Ch17.L17_6_6_RecordCost
+public import QBDMathlib.Ch17.L17_6_8_Restoration
 public import QBDMathlib.Ch17.L17_6_9_ClosedPullback
 public import QBDMathlib.Ch17.T17_6_2_PredictableMovingMinimum
 public import QBDMathlib.Ch17.RelayDefs

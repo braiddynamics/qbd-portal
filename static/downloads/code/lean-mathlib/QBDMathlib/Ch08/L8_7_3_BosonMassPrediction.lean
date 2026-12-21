@@ -1,6 +1,10 @@
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
-import QBDMathlib.Ch08.Defs
+module
+
+public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
+public import QBDMathlib.Ch08.Defs
+
+@[expose] public section
 
 namespace QBDMathlib.Ch08
 
@@ -21,13 +25,11 @@ theorem neutralMassSqMatrix_symm (g g' v : ℝ) : (neutralMassSqMatrix g g' v).I
   fin_cases i <;> fin_cases j <;> rfl
 
 theorem neutralMassSqMatrix_det_zero (g g' v : ℝ) : (neutralMassSqMatrix g g' v).det = 0 := by
-  simp [Matrix.det_fin_two, neutralMassSqMatrix, Matrix.smul_apply]
-  <;> ring
+  simp [Matrix.det_fin_two, neutralMassSqMatrix]; ring
 
 theorem neutralMassSqMatrix_trace (g g' v : ℝ) :
     (neutralMassSqMatrix g g' v).trace = (v ^ 2 / 4) * (g ^ 2 + g' ^ 2) := by
-  simp [Matrix.trace_fin_two, neutralMassSqMatrix, Matrix.smul_apply]
-  <;> ring
+  simp [Matrix.trace_fin_two, neutralMassSqMatrix]; ring
 
 open scoped Matrix in
 theorem photon_massless_eigenvector (g g' v : ℝ) :
@@ -43,8 +45,7 @@ theorem z_boson_eigenvector (g g' v : ℝ) :
   fin_cases i <;> simp [neutralMassSqMatrix, Matrix.mulVec, dotProduct, Fin.sum_univ_two] <;> ring
 
 theorem photon_z_orthogonal (g g' : ℝ) : dotProduct ![g', g] ![g, -g'] = 0 := by
-  simp [dotProduct, Fin.sum_univ_two]
-  <;> ring
+  simp [dotProduct, Fin.sum_univ_two]; ring
 
 noncomputable def wBosonMass (g v : ℝ) : ℝ := g * v / 2
 

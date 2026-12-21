@@ -1,8 +1,12 @@
-import QBD.Ch03.L3_4_2_TopologicalTunneling
-import QBD.Ch03.L3_4_3_NucleationOfCompliantSites
-import QBD.Ch03.L3_4_4_FirstGeometricQuantum
-import QBD.Ch03.L3_4_5_IgnitionProbability
-import QBD.Ch03.L3_4_6_OneTickSeedSectorSurvival
+module
+
+public import QBD.Ch03.L3_4_2_TopologicalTunneling
+public import QBD.Ch03.L3_4_3_NucleationOfCompliantSites
+public import QBD.Ch03.L3_4_4_FirstGeometricQuantum
+public import QBD.Ch03.L3_4_5_IgnitionProbability
+public import QBD.Ch03.L3_4_6_OneTickSeedSectorSurvival
+
+@[expose] public section
 
 namespace QBD.Ch03
 

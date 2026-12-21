@@ -1,5 +1,6 @@
 module
 
+public import QBDMathlib.Core.QuantumGates
 public import QBDMathlib.Ch10.Defs
 
 @[expose] public section
@@ -10,11 +11,11 @@ noncomputable section
 
 open Matrix
 open Complex
+open QBDMathlib.Core.QuantumGates
 
 attribute [local instance 100] LieRing.ofAssociativeRing
 
 def iX : LogicalMatrix := I • σX
-def iY : LogicalMatrix := I • σY
 def iZ : LogicalMatrix := I • σZ
 
 theorem iX_mem_su2 : iX ∈ su2 := by
@@ -28,8 +29,8 @@ theorem iY_mem_su2 : iY ∈ su2 := by
   rw [mem_su2]
   constructor
   · ext i j
-    fin_cases i <;> fin_cases j <;> simp [iY, σY, I_mul_I]
-  · simp [iY, σY, Matrix.trace, Fin.sum_univ_two]
+    fin_cases i <;> fin_cases j <;> simp [iY]
+  · simp [iY, Matrix.trace, Fin.sum_univ_two]
 
 theorem iZ_mem_su2 : iZ ∈ su2 := by
   rw [mem_su2]
@@ -66,14 +67,14 @@ theorem su2_reconstruct (a : LogicalMatrix) (ha : a ∈ su2) :
   have h10i := him 0 1
   ext i j
   fin_cases i <;> fin_cases j <;> apply Complex.ext <;>
-    simp [su2Synth, su2Coord, iX, iY, iZ, σX, σY, σZ, Complex.I_mul_I,
-      Complex.real_smul, Complex.mul_re, Complex.mul_im] <;> linarith
+    simp [su2Synth, su2Coord, iX, iY, iZ, σX, σZ, Complex.real_smul,
+      Complex.mul_re, Complex.mul_im] <;> linarith
 
 theorem su2_coords_synth (v : Fin 3 → ℝ) : su2Coord (su2Synth v) = v := by
   ext i
   fin_cases i <;>
-    simp [su2Synth, su2Coord, iX, iY, iZ, σX, σY, σZ, Complex.I_mul_I,
-      Complex.real_smul, Complex.mul_re, Complex.mul_im]
+    simp [su2Synth, su2Coord, iX, iY, iZ, σX, σZ, Complex.real_smul,
+      Complex.mul_re, Complex.mul_im]
 
 def su2Coordinates : su2 ≃ₗ[ℝ] (Fin 3 → ℝ) where
   toFun a := su2Coord a.val

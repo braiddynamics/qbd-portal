@@ -1,7 +1,11 @@
-import QBD.Ch04.Defs
-import QBDMathlib.Core.Entropy
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-import Mathlib.LinearAlgebra.Matrix.Notation
+module
+
+public import QBD.Ch04.Defs
+public import QBDMathlib.Core.Entropy
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+public import Mathlib.LinearAlgebra.Matrix.Notation
+
+@[expose] public section
 
 open QBD QBD.Ch01 QBD.Ch02 QBD.Ch03 QBD.Ch04
 open scoped Matrix

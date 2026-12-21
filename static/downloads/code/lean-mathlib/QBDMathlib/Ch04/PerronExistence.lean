@@ -1,8 +1,13 @@
-import QBDMathlib.Ch04.Defs
-import Mathlib.LinearAlgebra.Matrix.Irreducible.Defs
-import Mathlib.Topology.Instances.Real.Lemmas
-import Mathlib.Topology.Order.Compact
-import Mathlib.Analysis.Normed.Group.Constructions
+module
+
+public import QBDMathlib.Ch04.Defs
+public import Mathlib.Algebra.BigOperators.Field
+public import Mathlib.LinearAlgebra.Matrix.Irreducible.Defs
+public import Mathlib.Topology.Instances.Real.Lemmas
+public import Mathlib.Topology.Order.Compact
+public import Mathlib.Analysis.Normed.Group.Constructions
+
+@[expose] public section
 
 open QBD QBD.Ch01 QBD.Ch02 QBD.Ch03 QBD.Ch04
 
@@ -13,22 +18,26 @@ open scoped Matrix
 
 variable {X : Type*} [Fintype X] [Nonempty X] [DecidableEq X]
 
+omit [Nonempty X] [DecidableEq X] in
 private theorem nonnegative_row_product (Q : Matrix X X ℝ) (hQ : ∀ i j, 0 ≤ Q i j)
     (p : X → ℝ) (hp : ∀ i, 0 ≤ p i) (j : X) : 0 ≤ (p ᵥ* Q) j :=
   Finset.sum_nonneg (fun i _ => mul_nonneg (hp i) (hQ i j))
 
+omit [Nonempty X] [DecidableEq X] in
 private theorem positive_row_product (S : Matrix X X ℝ) (hS : ∀ i j, 0 < S i j)
     (v : X → ℝ) (v₀ : ∀ i, 0 ≤ v i) {i : X} (vi : 0 < v i) (j : X) :
     0 < (v ᵥ* S) j :=
   (mul_pos vi (hS i j)).trans_le
     (Finset.single_le_sum (fun k _ => mul_nonneg (v₀ k) (hS k j).le) (Finset.mem_univ i))
 
+omit [Nonempty X] [DecidableEq X] in
 private theorem law_has_positive_coordinate (p : FiniteLaw X) : ∃ i, 0 < p.weight i := by
   by_contra! none
   have zero (i : X) : p.weight i = 0 := le_antisymm (none i) (p.nonneg i)
   have total := p.total
   simp [zero] at total
 
+omit [Nonempty X] [DecidableEq X] in
 private theorem row_mass_bound (Q : Matrix X X ℝ) (hQ : ∀ i j, 0 ≤ Q i j) (p : FiniteLaw X) :
     mass (p.weight ᵥ* Q) ≤ ∑ i, ∑ j, Q i j := by
   let M := ∑ i, ∑ j, Q i j
@@ -45,6 +54,7 @@ private theorem row_mass_bound (Q : Matrix X X ℝ) (hQ : ∀ i j, 0 ≤ Q i j) 
     _ = _ := by rw [← Finset.sum_mul, p.total, one_mul]
 
 set_option maxHeartbeats 800000 in
+omit [DecidableEq X] in
 /-- A positive matrix commuting with a nonnegative matrix makes every nonzero
 nonnegative residual strictly positive, which forces equality at the compact maximum. -/
 private theorem compact_left_eigen (Q S : Matrix X X ℝ) (hQ : ∀ i j, 0 ≤ Q i j)

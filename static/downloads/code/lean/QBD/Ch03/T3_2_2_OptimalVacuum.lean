@@ -1,15 +1,19 @@
-import QBD.Ch03.L3_2_3_ExclusionOfCyclicTopologies
-import QBD.Ch03.L3_2_4_ExclusionOfShortRangeLoops
-import QBD.Ch03.L3_2_5_ExclusionOfDisconnectedStates
-import QBD.Ch03.L3_2_6_ExclusionOfRedundantDAGs
-import QBD.Ch03.L3_2_7_SiteMaximality
-import QBD.Ch03.L3_2_8_DegreeRegularity
-import QBD.Ch03.L3_2_9_OrbitTransitivity
-import QBD.Ch03.L3_2_11_QuantitativeSupremacy
-import QBD.Ch03.L3_2_13_SimplicialClosureConstraint
-import QBD.Ch03.L3_2_14_ExtensiveLeafBoundary
-import QBD.Ch03.L3_2_15_FullTriangleIncidenceCheck
-import QBD.Ch03.L3_1_5_ExclusionOfReflexivityAndReciprocity
+module
+
+public import QBD.Ch03.L3_2_3_ExclusionOfCyclicTopologies
+public import QBD.Ch03.L3_2_4_ExclusionOfShortRangeLoops
+public import QBD.Ch03.L3_2_5_ExclusionOfDisconnectedStates
+public import QBD.Ch03.L3_2_6_ExclusionOfRedundantDAGs
+public import QBD.Ch03.L3_2_7_SiteMaximality
+public import QBD.Ch03.L3_2_8_DegreeRegularity
+public import QBD.Ch03.L3_2_9_OrbitTransitivity
+public import QBD.Ch03.L3_2_11_QuantitativeSupremacy
+public import QBD.Ch03.L3_2_13_SimplicialClosureConstraint
+public import QBD.Ch03.L3_2_14_ExtensiveLeafBoundary
+public import QBD.Ch03.L3_2_15_FullTriangleIncidenceCheck
+public import QBD.Ch03.L3_1_5_ExclusionOfReflexivityAndReciprocity
+
+@[expose] public section
 
 namespace QBD.Ch03.VacuumTopology
 

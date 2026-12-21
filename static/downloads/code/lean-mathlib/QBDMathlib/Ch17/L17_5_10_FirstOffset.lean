@@ -24,13 +24,14 @@ theorem conditional (p : Weight) (b s : Bool) :
       binary p.val + 2 * Real.log 2 -
         (if s then -1 else 1) * tilt p.val b * Real.log 2 := by
   let g := spectrum p.val b s
+  rw [shannonEntropy_eq_neg_sum]
   change -(∑ k, g (idx b s k) * Real.log (g (idx b s k))) = _
   rw [(idx b s).sum_comp (fun i => g i * Real.log (g i)), Fintype.sum_sigma]
   have hp (f : Bool) : 0 < (rankN (b ^^ f) s : ℝ) := by
     rw [slotCount]; split_ifs <;> norm_num
   simp only [g, spectrum, Finset.sum_const, Finset.card_univ, nsmul_eq_mul, show ∀ b s, Fintype.card (Slots b s) = rankN b s from fun _ _ => rfl]
   simp only [rowLog _ _ (hp _)]
-  simp only [binary, shannonEntropy, Fintype.sum_bool, slotCount]
+  simp only [binary, shannonEntropy_eq_neg_sum, Fintype.sum_bool, slotCount]
   have h4 : Real.log 4 = 2 * Real.log 2 := by
     rw [show (4:ℝ) = 2^2 by norm_num, Real.log_pow]; norm_num
   have h8 : Real.log 8 = 3 * Real.log 2 := by
@@ -120,7 +121,7 @@ theorem singletonEntropy (c : Code Bit Side Side) (h : ∀ s, c.l s = 1)
     change vonNeumannEntropy (base c ρ s) = shannonEntropy (logicalWeights c hp s) at a
     rw [show base c ρ s = normalized c ρ s hm by simp [base, hm]] at a
     rw [a]
-    simp [shannonEntropy, e]
+    simp [shannonEntropy_eq_neg_sum, e]
   rfl
 
 theorem offsetCoordinates (p : Weight) (b : Bool) :
@@ -137,7 +138,7 @@ theorem offsetCoordinates (p : Weight) (b : Bool) :
 theorem physicalEntropy (p : Weight) (b d : Bool)
     (ρ : Op (Logical (both p b d))) (h : ρ.PosSemidef ∧ ρ.trace = 1) :
     vonNeumannEntropy (retained (both p b d) ρ) =
-      shannonEntropy (mass (both p b d) ρ) + (ρ * offset (both p b d)).trace.re := by
+      shannonEntropy (Ch16.Cut.mass (both p b d) ρ) + (ρ * offset (both p b d)).trace.re := by
   have e : ∀ s, (both p b d).l s = 1 := by cases d <;> intro s <;> rfl
   rw [recorded_sector_entropy _ h]
   simp [singletonEntropy _ e ρ h.1]
@@ -160,7 +161,7 @@ theorem expectation (p : Weight) (b : Bool) (ρ : Op (Logical (model p b))) :
 theorem entropyIdentity (p : Weight) (b : Bool) (ρ : Op (Logical (model p b)))
     (h : ρ.PosSemidef ∧ ρ.trace = 1) :
     vonNeumannEntropy (retained (model p b) ρ) =
-      shannonEntropy (mass (model p b) ρ) +
+      shannonEntropy (Ch16.Cut.mass (model p b) ρ) +
         (basis b * ρ.submatrix (label p b) (label p b) * (basis b)ᴴ * K p b).trace.re := by
   rw [expectation]
   exact physicalEntropy p b false ρ h

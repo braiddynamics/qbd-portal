@@ -1,7 +1,11 @@
-import QBD.Ch06.L6_3_4_LinearScalingOfCrossings
-import QBD.Ch06.L6_3_5_QuadraticScalingOfTorsion
-import QBDMathlib.Ch06.L6_3_6_EntropyNegligibility
-import Mathlib.Data.Nat.Choose.Basic
+module
+
+public import QBD.Ch06.L6_3_4_LinearScalingOfCrossings
+public import QBD.Ch06.L6_3_5_QuadraticScalingOfTorsion
+public import QBDMathlib.Ch06.L6_3_6_EntropyNegligibility
+public import Mathlib.Data.Nat.Choose.Basic
+
+@[expose] public section
 
 open QBD.Ch06
 open scoped Topology

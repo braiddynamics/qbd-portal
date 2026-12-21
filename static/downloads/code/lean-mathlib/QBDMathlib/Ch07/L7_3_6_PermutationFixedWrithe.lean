@@ -1,6 +1,10 @@
-import QBDMathlib.Ch07.Defs
-import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Logic.Equiv.Basic
+module
+
+public import QBDMathlib.Ch07.Defs
+public import Mathlib.Algebra.BigOperators.Fin
+public import Mathlib.Logic.Equiv.Basic
+
+@[expose] public section
 
 open QBD.Ch07
 

@@ -1,5 +1,9 @@
-import QBDMathlib.Ch04.L4_7_2_PerronCharacterizationQSD
-import Mathlib.Analysis.SpecificLimits.Basic
+module
+
+public import QBDMathlib.Ch04.L4_7_2_PerronCharacterizationQSD
+public import Mathlib.Analysis.SpecificLimits.Basic
+
+@[expose] public section
 
 open QBD QBD.Ch01 QBD.Ch02 QBD.Ch03 QBD.Ch04
 

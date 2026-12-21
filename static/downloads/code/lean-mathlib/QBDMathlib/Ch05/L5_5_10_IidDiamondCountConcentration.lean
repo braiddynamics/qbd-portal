@@ -1,8 +1,12 @@
-import Mathlib.Topology.Order.OrderClosed
-import QBDMathlib.Ch05.Defs
-import Mathlib.Probability.Distributions.SetBernoulli
-import Mathlib.Analysis.SpecialFunctions.Exponential
-import Mathlib.Analysis.SpecificLimits.Basic
+module
+
+public import Mathlib.Topology.Order.OrderClosed
+public import QBDMathlib.Ch05.Defs
+public import Mathlib.Probability.Distributions.SetBernoulli
+public import Mathlib.Analysis.SpecialFunctions.Exponential
+public import Mathlib.Analysis.SpecificLimits.Basic
+
+@[expose] public section
 
 open MeasureTheory ProbabilityTheory QBDMathlib.Ch04
 open scoped BigOperators Topology
@@ -43,7 +47,7 @@ theorem bernstein_from_centered_moments {Ω : Type*} [Fintype Ω]
         (law.weight ω * Real.exp (s * centered ω) +
           law.weight ω * Real.exp (-(s * centered ω))) / Real.exp (s * threshold) := by
     by_cases hit : threshold ≤ |centered ω|
-    · rw [if_pos hit, le_div_iff₀ expPos]
+    · rw [ite_eq_left hit, le_div_iff₀ expPos]
       rcases abs_cases (centered ω) with ⟨eq, _⟩ | ⟨eq, _⟩
       · rw [eq] at hit
         have h := Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_left hit sp.le)
@@ -54,7 +58,7 @@ theorem bernstein_from_centered_moments {Ω : Type*} [Fintype Ω]
         rw [mul_neg] at h
         linarith [mul_le_mul_of_nonneg_left h (law.nonneg ω),
           mul_nonneg (law.nonneg ω) (Real.exp_nonneg (s * centered ω))]
-    · rw [if_neg hit]
+    · rw [ite_eq_right hit]
       exact div_nonneg (add_nonneg (mul_nonneg (law.nonneg ω) (Real.exp_nonneg _))
         (mul_nonneg (law.nonneg ω) (Real.exp_nonneg _))) expPos.le
   have bound := Finset.sum_le_sum (s := (Finset.univ : Finset Ω)) fun ω _ => perOutcome ω
@@ -114,9 +118,9 @@ private theorem exp_centered_remainder (x : ℝ) (small : |x| < 3) :
   change 1 + x + (∑' i : ℕ, term (i + 2)) = Real.exp x at shifted
   linarith
 
-private def bernoulliWeight (p : ℝ) (hit : Bool) : ℝ := if hit then p else 1 - p
+def bernoulliWeight (p : ℝ) (hit : Bool) : ℝ := if hit then p else 1 - p
 
-private def hitIndicator (hit : Bool) : ℝ := if hit then 1 else 0
+def hitIndicator (hit : Bool) : ℝ := if hit then 1 else 0
 
 /-- Finite product law for the hits of iid samples in a region of normalized mass p. -/
 noncomputable def iidHitLaw (n : ℕ) (p : ℝ) (p0 : 0 ≤ p) (p1 : p ≤ 1) :
@@ -125,7 +129,7 @@ noncomputable def iidHitLaw (n : ℕ) (p : ℝ) (p0 : 0 ≤ p) (p1 : p ≤ 1) :
   nonneg hits := Finset.prod_nonneg fun i _ => by cases hits i <;> simp [bernoulliWeight, p0, p1]
   total := by
     rw [← Fintype.prod_sum (f := fun _ : Fin n => bernoulliWeight p)]
-    simp [Fintype.sum_bool, bernoulliWeight]
+    simp [bernoulliWeight]
 
 private theorem iid_centered_moment (n : ℕ) (p : ℝ) (p0 : 0 ≤ p) (p1 : p ≤ 1)
     (x : ℝ) (small : |x| < 3) :
@@ -135,7 +139,7 @@ private theorem iid_centered_moment (n : ℕ) (p : ℝ) (p0 : 0 ≤ p) (p1 : p �
   let factor (b : Bool) := bernoulliWeight p b * Real.exp (x * (hitIndicator b - p))
   have single : ∑ b, factor b ≤ Real.exp (p * (Real.exp x - 1 - x)) := by
     have split : (∑ b, factor b) = Real.exp (-(p * x)) * (1 + p * (Real.exp x - 1)) := by
-      simp [Fintype.sum_bool, factor, bernoulliWeight, hitIndicator]
+      simp [factor, bernoulliWeight, hitIndicator]
       rw [show x * (1 - p) = -(p * x) + x by ring, Real.exp_add,
         show -(x * p) = -(p * x) by ring]
       ring
@@ -151,7 +155,7 @@ private theorem iid_centered_moment (n : ℕ) (p : ℝ) (p0 : 0 ≤ p) (p1 : p �
         Real.exp (x * ((∑ i, hitIndicator (hits i)) - n * p)) = ∏ i, factor (hits i) := by
     have exponents : x * ((∑ i : Fin n, hitIndicator (hits i)) - n * p) =
         ∑ i : Fin n, x * (hitIndicator (hits i) - p) := by
-      simp [mul_sub, Finset.sum_sub_distrib, ← Finset.mul_sum, nsmul_eq_mul, mul_assoc]
+      simp [mul_sub, Finset.sum_sub_distrib, ← Finset.mul_sum, nsmul_eq_mul]
       ring
     rw [exponents, Real.exp_sum]
     unfold factor iidHitLaw
@@ -163,7 +167,7 @@ private theorem iid_centered_moment (n : ℕ) (p : ℝ) (p0 : 0 ≤ p) (p1 : p �
       Finset.prod_le_prod₀ (fun _ _ => nonnegative) (fun _ _ => single)
     _ ≤ _ := by
       rw [← Real.exp_sum]
-      simp only [Finset.prod_const, Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
+      simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
       apply Real.exp_le_exp.mpr
       have scaled := mul_le_mul_of_nonneg_left (exp_centered_remainder x small)
         (show 0 ≤ (n : ℝ) * p by positivity)
@@ -218,7 +222,7 @@ private theorem iid_centered_moment_variance (n : ℕ) (p : ℝ) (p0 : 0 ≤ p) 
         Real.exp (s * ((∑ i, hitIndicator (hits i)) - n * p)) = ∏ i, factor (hits i) := by
     have exponents : s * ((∑ i : Fin n, hitIndicator (hits i)) - n * p) =
         ∑ i : Fin n, s * (hitIndicator (hits i) - p) := by
-      simp [mul_sub, Finset.sum_sub_distrib, ← Finset.mul_sum, nsmul_eq_mul, mul_assoc]
+      simp [mul_sub, Finset.sum_sub_distrib, ← Finset.mul_sum, nsmul_eq_mul]
       ring
     rw [exponents, Real.exp_sum]
     unfold factor iidHitLaw
@@ -292,8 +296,7 @@ theorem iid_diamond_count_bernstein_upper (n : ℕ) (p t : ℝ)
         rw [denominator]
         dsimp [s]
         change w * (t / d) ^ 2 / (2 * (w / d)) - t / d * t = -(t ^ 2) / (2 * d)
-        field_simp
-        <;> ring
+        field_simp; ring
   have denominatorPos : 0 < 2 * (v + t / 3) := by linarith
   have denominatorContinuous : ContinuousAt (fun w : ℝ => 2 * (w + t / 3)) v := by
     fun_prop

@@ -1,5 +1,9 @@
-import QBDMathlib.Ch07.Defs
-import QBDMathlib.Ch06.L6_3_6_EntropyNegligibility
+module
+
+public import QBDMathlib.Ch07.Defs
+public import QBDMathlib.Ch06.L6_3_6_EntropyNegligibility
+
+@[expose] public section
 
 open QBDMathlib.Ch06 Filter
 open scoped Topology

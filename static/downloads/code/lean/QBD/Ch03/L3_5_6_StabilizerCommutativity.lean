@@ -1,5 +1,9 @@
-import QBD.Ch03.L3_5_4_HardConstraintValidity
-import QBD.Ch03.BinaryPauli
+module
+
+public import QBD.Ch03.L3_5_4_HardConstraintValidity
+public import QBD.Ch03.BinaryPauli
+
+@[expose] public section
 
 namespace QBD.Ch03
 

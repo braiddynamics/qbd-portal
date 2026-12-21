@@ -1,7 +1,11 @@
-import QBDMathlib.Ch08.L8_7_3_BosonMassPrediction
-import QBDMathlib.Ch08.L8_7_4_DimensionfulVEVScaling
-import QBDMathlib.Ch08.L8_7_5_TopologicalYukawaIdentity
-import QBDMathlib.Ch08.L8_7_6_SensitivityAndErrorPropagation
+module
+
+public import QBDMathlib.Ch08.L8_7_3_BosonMassPrediction
+public import QBDMathlib.Ch08.L8_7_4_DimensionfulVEVScaling
+public import QBDMathlib.Ch08.L8_7_5_TopologicalYukawaIdentity
+public import QBDMathlib.Ch08.L8_7_6_SensitivityAndErrorPropagation
+
+@[expose] public section
 
 namespace QBDMathlib.Ch08
 

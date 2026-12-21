@@ -1,6 +1,10 @@
-import Mathlib.Analysis.SpecialFunctions.BinaryEntropy
-import QBDMathlib.Ch05.Defs
-import Mathlib.Analysis.Complex.ExponentialBounds
+module
+
+public import Mathlib.Analysis.SpecialFunctions.BinaryEntropy
+public import QBDMathlib.Ch05.Defs
+public import Mathlib.Analysis.Complex.ExponentialBounds
+
+@[expose] public section
 
 open QBDMathlib.Ch04
 
@@ -23,7 +27,8 @@ theorem catalysis_bounds_of_binary_law (p : FiniteLaw Bool) :
   rw [Fintype.sum_bool] at total
   have complement : p.weight false = 1 - p.weight true := by linarith
   have entropy : shannonEntropy p.weight = Real.binEntropy (p.weight true) := by
-    rw [shannonEntropy, Fintype.sum_bool, complement, Real.binEntropy, Real.log_inv, Real.log_inv]
+    simp only [shannonEntropy, Fintype.sum_bool, complement,
+      Real.binEntropy_eq_negMulLog_add_negMulLog_one_sub, Real.negMulLog]
     ring
   have logPos : 0 < Real.log 2 := Real.log_pos (by norm_num)
   rw [entropy]

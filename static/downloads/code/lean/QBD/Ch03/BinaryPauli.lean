@@ -1,3 +1,7 @@
+module
+
+@[expose] public section
+
 namespace QBD.Ch03
 
 /--
@@ -5,6 +9,7 @@ A Pauli operator on n qubits is represented in the binary symplectic framework
 by a pair of binary vectors (x, z) ∈ F₂ⁿ × F₂ⁿ (quotiented by global phases U(1)).
 x specifies bit-flip (X) locations and z specifies phase-flip (Z) locations.
 -/
+@[ext]
 structure PauliOp (n : Nat) where
   x : Fin n → Bool
   z : Fin n → Bool

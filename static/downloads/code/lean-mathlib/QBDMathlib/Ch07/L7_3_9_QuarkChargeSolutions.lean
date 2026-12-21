@@ -1,7 +1,11 @@
-import QBDMathlib.Ch07.L7_3_8_LowComplexityLeptonSpectrum
-import Mathlib.Data.Fin.VecNotation
-import Mathlib.Data.Fintype.Perm
-import Mathlib.Tactic.FinCases
+module
+
+public import QBDMathlib.Ch07.L7_3_8_LowComplexityLeptonSpectrum
+public import Mathlib.Data.Fin.VecNotation
+public import Mathlib.Data.Fintype.Perm
+public import Mathlib.Tactic.FinCases
+
+@[expose] public section
 
 open QBD.Ch07
 

@@ -1,5 +1,9 @@
-import QBD.Ch02.L2_4_4_ReductionViaDeletion
-import QBD.Ch02.L2_4_3_ChordlessnessOfMaximalCycles
+module
+
+public import QBD.Ch02.L2_4_4_ReductionViaDeletion
+public import QBD.Ch02.L2_4_3_ChordlessnessOfMaximalCycles
+
+@[expose] public section
 
 namespace QBD.Ch02
 

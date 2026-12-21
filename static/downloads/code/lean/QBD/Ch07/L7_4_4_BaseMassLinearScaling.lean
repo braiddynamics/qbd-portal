@@ -1,6 +1,10 @@
-import QBD.Ch07.Defs
-import QBD.Ch06.L6_3_4_LinearScalingOfCrossings
-import QBD.Ch06.L6_3_5_QuadraticScalingOfTorsion
+module
+
+public import QBD.Ch07.Defs
+public import QBD.Ch06.L6_3_4_LinearScalingOfCrossings
+public import QBD.Ch06.L6_3_5_QuadraticScalingOfTorsion
+
+@[expose] public section
 
 open QBD.Ch06
 

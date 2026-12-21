@@ -12,7 +12,7 @@ noncomputable section
 variable {G Y : Type*} [Fintype G] [Fintype Y] [DecidableEq G]
 
 omit [DecidableEq G] in
-theorem zero_diagonal_entry {A : Operator G} (h : A.PosSemidef) {i j : G}
+theorem zero_diagonal_entry {A : Op G} (h : A.PosSemidef) {i j : G}
     (hz : A i i = 0 ∨ A j j = 0) : A i j = 0 := by
   classical
   have col (k l : G) (hk : A k k = 0) : A l k = 0 := by

@@ -1,5 +1,9 @@
-import QBD.Ch04.L4_3_6_FunctorialityOfAwareness
-import QBD.Ch04.Defs
+module
+
+public import QBD.Ch04.L4_3_6_FunctorialityOfAwareness
+public import QBD.Ch04.Defs
+
+@[expose] public section
 
 open QBD QBD.Ch01 QBD.Ch02 QBD.Ch03
 
