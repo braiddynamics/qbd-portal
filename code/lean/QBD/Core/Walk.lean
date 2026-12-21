@@ -35,6 +35,15 @@ def edges : {a b : V} → Walk G a b → List (Edge V)
   | _, _, .nil _ => []
   | x, _, @cons _ _ _ y _ _ rest => (x, y) :: rest.edges
 
+theorem edge_adj (path : Walk G u v) {e : Edge V} (member : e ∈ path.edges) :
+    G.Adj e.1 e.2 := by
+  induction path with
+  | nil => simp [edges] at member
+  | cons step rest ih =>
+    rcases List.mem_cons.mp member with rfl | tail
+    · exact step
+    · exact ih tail
+
 theorem length_edges (path : Walk G u v) : path.edges.length = path.length := by
   induction path with
   | nil => rfl

@@ -16,7 +16,8 @@ theorem transport_cost_reduction {V : Type*} [Fintype V] {adj : V → V → Prop
     {S A B : V → Prop} {k : ℕ} (hs : Separates S A B) (hcard : (cutEdges adj S).card = k)
     (start finish : Fin k → V) (P : ∀ i, CutWalk adj (start i) (finish i))
     (ha : ∀ i, A (start i)) (hb : ∀ i, B (finish i))
-    (hdisjoint : ∀ i j, i ≠ j → ∀ e ∈ (P i).pathEdges, e ∉ (P j).pathEdges)
+    (hdisjoint : ∀ i j, i ≠ j → ∀ e ∈ CutWalk.pathEdges (P i),
+      e ∉ CutWalk.pathEdges (P j))
     {π d d' : V → V → ℝ}
     (left right : V → ℝ) (hp : IsCoupling left right π)
     (hopt : IsLeast (couplingCosts left right d) (transportCost d π))

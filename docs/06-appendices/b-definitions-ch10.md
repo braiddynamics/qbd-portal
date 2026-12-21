@@ -1345,7 +1345,7 @@ theorem symplectic_symm (a b : PauliOp n) : symplecticInner a b = symplecticInne
   unfold symplecticInner
   congr 1
   funext e
-  cases a.1 e <;> cases a.2 e <;> cases b.1 e <;> cases b.2 e <;> decide
+  cases a.x e <;> cases a.z e <;> cases b.x e <;> cases b.z e <;> decide
 
 theorem geometric_commute (c d : Support n) : pauliCommutes (pureZ c) (pureZ d) := by
   simp [pauliCommutes, symplecticInner, pureZ]
@@ -2138,7 +2138,7 @@ public import QBD.Ch10.L10_2_8_PhaseErrorDetection
 namespace QBD.Ch10
 
 def pauliAdd (a b : PauliOp n) : PauliOp n :=
-  (fun e => Bool.xor (a.1 e) (b.1 e), fun e => Bool.xor (a.2 e) (b.2 e))
+  ⟨fun e => Bool.xor (a.x e) (b.x e), fun e => Bool.xor (a.z e) (b.z e)⟩
 
 def pauliIdentity : PauliOp n := pureX (fun _ => false)
 
@@ -2158,10 +2158,10 @@ theorem symplectic_add_right (a b c : PauliOp n) :
   rw [← parityOn_xor]
   congr 1
   funext e
-  change Bool.xor (a.1 e && Bool.xor (b.2 e) (c.2 e))
-    (a.2 e && Bool.xor (b.1 e) (c.1 e)) = _
-  cases a.1 e <;> cases a.2 e <;> cases b.1 e <;> cases b.2 e <;>
-    cases c.1 e <;> cases c.2 e <;> decide
+  change Bool.xor (a.x e && Bool.xor (b.z e) (c.z e))
+    (a.z e && Bool.xor (b.x e) (c.x e)) = _
+  cases a.x e <;> cases a.z e <;> cases b.x e <;> cases b.z e <;>
+    cases c.x e <;> cases c.z e <;> decide
 
 /-- Binary supports of products of the registered checks, with phases omitted. -/
 inductive GeneratedChecks (checks : J → PauliOp n) : PauliOp n → Prop
@@ -2199,7 +2199,7 @@ theorem generated_checks_commute {checks : J → PauliOp n}
   phase : Bool
 
 def crossingPhase (a b : PauliOp n) : Bool :=
-  parityOn (fun e => a.2 e && b.1 e) (List.finRange n)
+  parityOn (fun e => a.z e && b.x e) (List.finRange n)
 
 def SignedPauli.mul (a b : SignedPauli n) : SignedPauli n :=
   ⟨pauliAdd a.support b.support, Bool.xor (Bool.xor a.phase b.phase)
@@ -2212,10 +2212,10 @@ def SignedPauli.inv (a : SignedPauli n) : SignedPauli n :=
 
 private theorem pauliAdd_assoc (a b c : PauliOp n) :
     pauliAdd (pauliAdd a b) c = pauliAdd a (pauliAdd b c) := by
-  apply Prod.ext <;> funext e <;> exact Bool.xor_assoc _ _ _
+  apply Ch03.PauliOp.ext <;> funext e <;> exact Bool.xor_assoc _ _ _
 
 private theorem pauliAdd_comm (a b : PauliOp n) : pauliAdd a b = pauliAdd b a := by
-  apply Prod.ext <;> funext e <;> exact Bool.xor_comm _ _
+  apply Ch03.PauliOp.ext <;> funext e <;> exact Bool.xor_comm _ _
 
 private theorem crossing_add_left (a b c : PauliOp n) :
     crossingPhase (pauliAdd a b) c = Bool.xor (crossingPhase a c) (crossingPhase b c) := by
@@ -2223,8 +2223,8 @@ private theorem crossing_add_left (a b c : PauliOp n) :
   rw [← parityOn_xor]
   congr 1
   funext e
-  change (Bool.xor (a.2 e) (b.2 e) && c.1 e) = _
-  cases a.2 e <;> cases b.2 e <;> cases c.1 e <;> decide
+  change (Bool.xor (a.z e) (b.z e) && c.x e) = _
+  cases a.z e <;> cases b.z e <;> cases c.x e <;> decide
 
 private theorem crossing_add_right (a b c : PauliOp n) :
     crossingPhase a (pauliAdd b c) = Bool.xor (crossingPhase a b) (crossingPhase a c) := by
@@ -2232,8 +2232,8 @@ private theorem crossing_add_right (a b c : PauliOp n) :
   rw [← parityOn_xor]
   congr 1
   funext e
-  change (a.2 e && Bool.xor (b.1 e) (c.1 e)) = _
-  cases a.2 e <;> cases b.1 e <;> cases c.1 e <;> decide
+  change (a.z e && Bool.xor (b.x e) (c.x e)) = _
+  cases a.z e <;> cases b.x e <;> cases c.x e <;> decide
 
 theorem SignedPauli.mul_assoc (a b c : SignedPauli n) :
     (a.mul b).mul c = a.mul (b.mul c) := by
@@ -2244,24 +2244,24 @@ theorem SignedPauli.mul_assoc (a b c : SignedPauli n) :
 
 theorem SignedPauli.one_mul (a : SignedPauli n) : one.mul a = a := by
   apply SignedPauli.ext
-  · apply Prod.ext <;> funext e <;> simp [one, mul, pauliAdd, pauliIdentity, pureX]
+  · apply Ch03.PauliOp.ext <;> funext e <;> simp [one, mul, pauliAdd, pauliIdentity, pureX]
   · simp [one, mul, crossingPhase, pauliIdentity, pureX]
 
 theorem SignedPauli.mul_one (a : SignedPauli n) : a.mul one = a := by
   apply SignedPauli.ext
-  · apply Prod.ext <;> funext e <;> simp [one, mul, pauliAdd, pauliIdentity, pureX]
+  · apply Ch03.PauliOp.ext <;> funext e <;> simp [one, mul, pauliAdd, pauliIdentity, pureX]
   · simp [one, mul, crossingPhase, pauliIdentity, pureX]
 
 theorem SignedPauli.inv_mul (a : SignedPauli n) : a.inv.mul a = one := by
   apply SignedPauli.ext
-  · apply Prod.ext <;> funext e <;> simp [inv, one, mul, pauliAdd, pauliIdentity, pureX]
+  · apply Ch03.PauliOp.ext <;> funext e <;> simp [inv, one, mul, pauliAdd, pauliIdentity, pureX]
   · change Bool.xor (Bool.xor (Bool.xor a.phase (crossingPhase a.support a.support)) a.phase)
       (crossingPhase a.support a.support) = false
     cases a.phase <;> cases crossingPhase a.support a.support <;> decide
 
 theorem SignedPauli.mul_inv (a : SignedPauli n) : a.mul a.inv = one := by
   apply SignedPauli.ext
-  · apply Prod.ext <;> funext e <;> simp [inv, one, mul, pauliAdd, pauliIdentity, pureX]
+  · apply Ch03.PauliOp.ext <;> funext e <;> simp [inv, one, mul, pauliAdd, pauliIdentity, pureX]
   · change Bool.xor (Bool.xor a.phase (Bool.xor a.phase (crossingPhase a.support a.support)))
       (crossingPhase a.support a.support) = false
     cases a.phase <;> cases crossingPhase a.support a.support <;> decide
@@ -2353,8 +2353,8 @@ theorem braid_stabilizer_phase_false [DecidableEq V] (G : SimpleGraph V n)
     | product _ _ ha hb => simp [crossing_add_left, ha, hb]
   have invariant {p : SignedPauli n}
       (hp : GeneratedSignedChecks (fun j => ⟨braidChecks G H plaquette j, false⟩) p) :
-      GeneratedChecks xChecks (pureX p.support.1) ∧
-        GeneratedChecks zChecks (pureZ p.support.2) ∧ p.phase = false := by
+      GeneratedChecks xChecks (pureX p.support.x) ∧
+        GeneratedChecks zChecks (pureZ p.support.z) ∧ p.phase = false := by
     induction hp with
     | identity => exact ⟨.identity, .identity, rfl⟩
     | generator j =>

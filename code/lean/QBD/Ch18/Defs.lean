@@ -1,17 +1,12 @@
 module
 public import Init
+public import QBD.Core.Walk
 @[expose] public section
 
 namespace QBD.Ch18
 
-/-- Paths record the directed edges traversed between fixed endpoints. -/
-inductive DirectedPath {V : Type u} (edge : V → V → Prop) : V → V → Type u
-  | nil (v : V) : DirectedPath edge v v
-  | cons : edge s u → DirectedPath edge u t → DirectedPath edge s t
-
-def DirectedPath.length : DirectedPath edge s t → Nat
-  | .nil _ => 0
-  | .cons _ p => p.length + 1
+/-- Directed paths are core walks on the graph with adjacency `edge`. -/
+abbrev DirectedPath {V : Type u} (edge : V → V → Prop) (a b : V) := Walk ⟨edge⟩ a b
 
 def pathAction (μ : Nat) (p : DirectedPath edge s t) : Nat := μ * p.length
 

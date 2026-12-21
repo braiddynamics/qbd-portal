@@ -25,7 +25,7 @@ theorem symplectic_symm (a b : PauliOp n) : symplecticInner a b = symplecticInne
   unfold symplecticInner
   congr 1
   funext e
-  cases a.1 e <;> cases a.2 e <;> cases b.1 e <;> cases b.2 e <;> decide
+  cases a.x e <;> cases a.z e <;> cases b.x e <;> cases b.z e <;> decide
 
 theorem geometric_commute (c d : Support n) : pauliCommutes (pureZ c) (pureZ d) := by
   simp [pauliCommutes, symplecticInner, pureZ]

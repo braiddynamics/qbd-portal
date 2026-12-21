@@ -938,20 +938,20 @@ Section 9.1.5.2 formalizes the properties of the QBD type-theoretic regarding va
 
 The **Penta-Ribbon Braid** is herein defined as the composite topological structure comprising exactly five interacting, framed world-tubes, denoted $\{R_1, R_2, R_3, R_4, R_5\}$, embedded within the four-dimensional causal graph $G_t$. The adjacent crossing structure is indexed by four local rewrite rules $\{\mathcal{R}_1, \mathcal{R}_2, \mathcal{R}_3, \mathcal{R}_4\}$, which correspond to the elementary crossing operations between adjacent ribbons. These operations are subject to the **Principle of Unique Causality (PUC)** <Ref id="2.3.4" label="§2.3.4" />, maintaining the global topological invariants of the Braid Group $B_5$ while the candidate five-state encoding and its physical control hypotheses are specified separately below.
 
-The excerpt formalizes the five-strand braid-word quotient. Framing, the graph embedding, and admission of the graph rewrites are additional data.
+The excerpt formalizes the five-strand braid-word quotient on the signed crossing words of `QBD.Ch06.Defs` specialized to five strands. Framing, the graph embedding, and admission of the graph rewrites are additional data.
 
 **Lean 4 (`QBD.Ch09.Defs`):**
 ```lean
 abbrev Generator := Fin 4
 
-abbrev BraidWord := List (Generator × Bool)
+abbrev BraidWord := Ch06.BraidWord 5
 
 inductive BraidEq : BraidWord → BraidWord → Prop
   | refl (w) : BraidEq w w
   | symm : BraidEq u v → BraidEq v u
   | trans : BraidEq u v → BraidEq v w → BraidEq u w
   | append : BraidEq u v → BraidEq x y → BraidEq (u ++ x) (v ++ y)
-  | cancel (i : Generator) (s : Bool) : BraidEq [(i,s), (i,!s)] []
+  | cancel (i : Generator) (s : Bool) : BraidEq [⟨i, s⟩, ⟨i, !s⟩] []
   | distant (i j) : Distant i j →
       BraidEq [positive i, positive j] [positive j, positive i]
   | adjacent (i : Fin 3) :
@@ -1219,7 +1219,7 @@ def strandSwap (i : Generator) (x : Fin 5) : Fin 5 :=
   if x = i.castSucc then i.succ else if x = i.succ then i.castSucc else x
 
 def strandAction (w : BraidWord) : Fin 5 → Fin 5 :=
-  w.foldr (fun letter next x => strandSwap letter.1 (next x)) id
+  w.foldr (fun letter next x => strandSwap letter.index (next x)) id
 
 private theorem strandAction_append (u v : BraidWord) (x : Fin 5) :
     strandAction (u ++ v) x = strandAction u (strandAction v x) := by

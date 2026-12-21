@@ -1,5 +1,6 @@
 module
 
+public import QBD.Ch03.BinaryPauli
 public import Std
 
 @[expose] public section
@@ -26,17 +27,17 @@ def RibbonPerm.act (p : RibbonPerm) (w : WritheTriple) : WritheTriple :=
   (writheAt w (p.invFun 0), writheAt w (p.invFun 1), writheAt w (p.invFun 2))
 
 abbrev Support (n : Nat) := Fin n → Bool
-abbrev PauliOp (n : Nat) := Support n × Support n
+abbrev PauliOp (n : Nat) := Ch03.PauliOp n
 abbrev CycleIncidence (m n : Nat) := Fin m → Support n
 
-def pureX (x : Support n) : PauliOp n := (x, fun _ => false)
-def pureZ (z : Support n) : PauliOp n := (fun _ => false, z)
+def pureX (x : Support n) : PauliOp n := ⟨x, fun _ => false⟩
+def pureZ (z : Support n) : PauliOp n := ⟨fun _ => false, z⟩
 def single (e : Fin n) : Support n := fun f => decide (f = e)
 def singleX (e : Fin n) : PauliOp n := pureX (single e)
 def singleZ (e : Fin n) : PauliOp n := pureZ (single e)
-def singleY (e : Fin n) : PauliOp n := (single e, single e)
+def singleY (e : Fin n) : PauliOp n := ⟨single e, single e⟩
 def pauliWeight (a : PauliOp n) : Nat :=
-  ((List.finRange n).filter (fun e => a.1 e || a.2 e)).length
+  ((List.finRange n).filter (fun e => a.x e || a.z e)).length
 
 /-- Parity of the number of marked positions. -/
 def parityOn (p : α → Bool) : List α → Bool
@@ -44,7 +45,7 @@ def parityOn (p : α → Bool) : List α → Bool
   | e :: es => Bool.xor (p e) (parityOn p es)
 
 def symplecticInner (a b : PauliOp n) : Bool :=
-  parityOn (fun e => Bool.xor (a.1 e && b.2 e) (a.2 e && b.1 e)) (List.finRange n)
+  parityOn (fun e => Bool.xor (a.x e && b.z e) (a.z e && b.x e)) (List.finRange n)
 
 def pauliCommutes (a b : PauliOp n) : Prop := symplecticInner a b = false
 
