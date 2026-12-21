@@ -2891,6 +2891,7 @@ Type-theoretic certification of the trace-preserving recovery, exact single-erro
 module
 
 public import QBDMathlib.Ch10.Defs
+public import QBDMathlib.Core.Matrix
 public import Mathlib.Data.Nat.Choose.Basic
 public import Mathlib.LinearAlgebra.Matrix.PosDef
 public import Mathlib.Probability.Distributions.Binomial
@@ -2904,23 +2905,21 @@ noncomputable section
 open Matrix
 open scoped BigOperators
 
-abbrev Operator (N : Type*) := Matrix N N ℂ
-
 variable {N S : Type*} [Fintype N] [DecidableEq N] [Fintype S]
 
 structure Recovery (N S : Type*) [Fintype N] [DecidableEq N] [Fintype S] where
-  projector : S → Operator N
-  inverse : S → Operator N
+  projector : S → Op N
+  inverse : S → Op N
   hermitian : ∀ s, (projector s).conjTranspose = projector s
   idempotent : ∀ s, projector s * projector s = projector s
   orthogonal : ∀ s t, s ≠ t → projector s * projector t = 0
   complete : ∑ s, projector s = 1
   inverse_unitary : ∀ s, (inverse s).conjTranspose * inverse s = 1
 
-def Recovery.kraus (R : Recovery N S) (s : S) : Operator N :=
+def Recovery.kraus (R : Recovery N S) (s : S) : Op N :=
   R.inverse s * R.projector s
 
-def Recovery.channel (R : Recovery N S) (ρ : Operator N) : Operator N :=
+def Recovery.channel (R : Recovery N S) (ρ : Op N) : Op N :=
   ∑ s, R.kraus s * ρ * (R.kraus s).conjTranspose
 
 theorem recovery_trace_preservation (R : Recovery N S) :
@@ -2934,7 +2933,7 @@ theorem recovery_trace_preservation (R : Recovery N S) :
         Matrix.mul_one, R.idempotent]
     _ = 1 := R.complete
 
-theorem recovery_exact (R : Recovery N S) (code E ρ : Operator N) (s : S)
+theorem recovery_exact (R : Recovery N S) (code E ρ : Op N) (s : S)
     (hcode : code.conjTranspose = code) (hρ : code * ρ * code = ρ)
     (isolated : ∀ t, t ≠ s → R.projector t * E * code = 0)
     (selected : R.projector s * E * code = E * code)
@@ -3010,7 +3009,7 @@ theorem pure_state_fidelity_bound {History : Type*} [Fintype History]
     _ ≤ _ := Finset.sum_le_sum_of_subset_of_nonneg (Finset.subset_univ _) fun h _ _ =>
       mul_nonneg (nonnegProb h) (nonnegOverlap h)
 
-theorem recovery_preserves_trace (R : Recovery N S) (ρ : Operator N) :
+theorem recovery_preserves_trace (R : Recovery N S) (ρ : Op N) :
     (R.channel ρ).trace = ρ.trace := by
   calc
     _ = ∑ s, Matrix.trace ((R.kraus s).conjTranspose * R.kraus s * ρ) := by
@@ -3025,17 +3024,17 @@ theorem recovery_preserves_trace (R : Recovery N S) (ρ : Operator N) :
 open scoped ComplexOrder unitInterval
 open MeasureTheory
 
-theorem recovery_positive (R : Recovery N S) {ρ : Operator N} (hρ : ρ.PosSemidef) :
+theorem recovery_positive (R : Recovery N S) {ρ : Op N} (hρ : ρ.PosSemidef) :
     (R.channel ρ).PosSemidef :=
   Matrix.posSemidef_sum _ fun s _ => hρ.mul_mul_conjTranspose_same (R.kraus s)
 
-def pureDensity (ψ : N → ℂ) : Operator N := Matrix.vecMulVec ψ (star ψ)
+def pureDensity (ψ : N → ℂ) : Op N := Matrix.vecMulVec ψ (star ψ)
 
-def pureOverlap (ψ : N → ℂ) (ρ : Operator N) : ℝ :=
+def pureOverlap (ψ : N → ℂ) (ρ : Op N) : ℝ :=
   (star ψ ⬝ᵥ ρ *ᵥ ψ).re
 
 omit [DecidableEq N] in
-theorem pure_overlap_nonnegative (ψ : N → ℂ) {ρ : Operator N} (hρ : ρ.PosSemidef) :
+theorem pure_overlap_nonnegative (ψ : N → ℂ) {ρ : Op N} (hρ : ρ.PosSemidef) :
     0 ≤ pureOverlap ψ ρ :=
   (Complex.nonneg_iff.mp (hρ.dotProduct_mulVec_nonneg ψ)).1
 
@@ -3045,13 +3044,13 @@ theorem normalized_pure_overlap (ψ : N → ℂ) (hψ : star ψ ⬝ᵥ ψ = 1) :
   simp [pureOverlap, pureDensity, Matrix.vecMulVec_mulVec, hψ]
 
 /-- Aggregate the recovered output over the independent error-count distribution. -/
-def iidRecoveredState (n : ℕ) (p : I) (output : ℕ → Operator N) : Operator N :=
+def iidRecoveredState (n : ℕ) (p : I) (output : ℕ → Op N) : Op N :=
   ∑ k ∈ Finset.range (n + 1),
     ((ProbabilityTheory.binomial n p).real {k} : ℂ) • output k
 
 omit [DecidableEq N] in
 theorem iid_pure_state_fidelity_bound (n : ℕ) (p : I) (ψ : N → ℂ)
-    (hψ : star ψ ⬝ᵥ ψ = 1) (output : ℕ → Operator N)
+    (hψ : star ψ ⬝ᵥ ψ = 1) (output : ℕ → Op N)
     (positive : ∀ k, (output k).PosSemidef)
     (corrected : ∀ k ≤ 1, output k = pureDensity ψ) :
     1 - (n.choose 2 : ℝ) * (p : ℝ)^2 ≤ pureOverlap ψ (iidRecoveredState n p output) := by
@@ -3387,7 +3386,7 @@ theorem topological_fault_tolerance [DecidableEq V] [Fintype N] [DecidableEq N] 
       (∀ t, t ≠ s → R.projector t * E * code = 0) →
       R.projector s * E * code = E * code → R.inverse s * E * code = code →
       R.channel (E * ρ * E.conjTranspose) = ρ) ∧
-    (∀ p : I, ∀ ψ : N → ℂ, dotProduct (star ψ) ψ = 1 → ∀ output : ℕ → Operator N,
+    (∀ p : I, ∀ ψ : N → ℂ, dotProduct (star ψ) ψ = 1 → ∀ output : ℕ → Op N,
       (∀ j, (output j).PosSemidef) → (∀ j ≤ 1, output j = pureDensity ψ) →
       1 - (n.choose 2 : ℝ) * (p : ℝ)^2 ≤ pureOverlap ψ (iidRecoveredState n p output)) ∧
     (∀ p : ℝ, 0 ≤ p → p ≤ 1 → 1 - (n.choose 2 : ℝ) * p^2 ≤ successfulMass n p) ∧

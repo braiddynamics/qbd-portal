@@ -43,8 +43,6 @@ The input effect for reading $y$ is $W^\dagger(\lvert y\rangle\langle y\rvert\ot
 **Lean 4 (`QBDMathlib.Ch17.BranchCompatibilityDefs`):**
 
 ```lean
-abbrev Operator (I : Type*) := Matrix I I ℂ
-
 structure Table (G Y : Type*) [Fintype Y] where
   p : G → Y → ℝ
   nonneg : ∀ g y, 0 ≤ p g y
@@ -72,14 +70,14 @@ def Events.branches [DecidableEq Y] (e : Events G Y Edge Ξ D H) : Branches G Y 
 def assembled (B : Branches G Y D H) : Matrix (Y × D × H) (G × D) ℂ :=
   fun out x => B out.1 x.1 out.2 x.2
 
-def inputBlock (M : Operator (G × D)) (g' g : G) : Operator D :=
+def inputBlock (M : Op (G × D)) (g' g : G) : Op D :=
   M.submatrix (Prod.mk g') (Prod.mk g)
 
 def successorProjection [DecidableEq Y] [DecidableEq D] [DecidableEq H] (y : Y) :
-    Operator (Y × D × H) := diagonal fun out => if out.1 = y then 1 else 0
+    Op (Y × D × H) := diagonal fun out => if out.1 = y then 1 else 0
 
 def effect [DecidableEq Y] [DecidableEq D] [DecidableEq H]
-    (B : Branches G Y D H) (y : Y) : Operator (G × D) :=
+    (B : Branches G Y D H) (y : Y) : Op (G × D) :=
   (assembled B)ᴴ * successorProjection y * assembled B
 
 def probability [DecidableEq D] (B : Branches G Y D H) (g : G) (y : Y)
@@ -89,7 +87,7 @@ def Compatible [DecidableEq G] [DecidableEq D] (P : Table G Y) (B : Branches G Y
   (assembled B)ᴴ * assembled B = 1 ∧
   ∀ g y ψ, ‖ψ‖ = 1 → probability B g y ψ = P.p g y
 
-def forgetHistory (M : Operator (Y × D × H)) : Operator (Y × D) :=
+def forgetHistory (M : Op (Y × D × H)) : Op (Y × D) :=
   fun a b => ∑ h, M (a.1,a.2,h) (b.1,b.2,h)
 ```
 
@@ -242,7 +240,7 @@ theorem input_gram_blocks (B : Branches G Y D H) (g' g : G) :
 
 theorem assembled_isometry_iff [DecidableEq G] [DecidableEq D] (B : Branches G Y D H) :
     (assembled B)ᴴ * assembled B = 1 ↔ GramLaw B := by
-  have δ (g' g : G) : inputBlock (1 : Operator (G × D)) g' g =
+  have δ (g' g : G) : inputBlock (1 : Op (G × D)) g' g =
       if g' = g then 1 else 0 := by
     ext i j
     by_cases h : g' = g <;> simp [inputBlock, Matrix.one_apply, h]
@@ -251,7 +249,7 @@ theorem assembled_isometry_iff [DecidableEq G] [DecidableEq D] (B : Branches G Y
     rw [← input_gram_blocks, hw, δ]
   · intro hb
     ext ⟨g',i⟩ ⟨g,j⟩
-    exact congrArg (fun M : Operator D => M i j)
+    exact congrArg (fun M : Op D => M i j)
       ((input_gram_blocks B g' g).trans ((hb g' g).trans (δ g' g).symm))
 
 end
@@ -529,7 +527,7 @@ noncomputable section
 
 variable {D : Type*} [Fintype D] [DecidableEq D]
 
-private theorem ray_extension (A B : Operator D)
+private theorem ray_extension (A B : Op D)
     (h : ∀ x : EuclideanSpace ℂ D, ‖x‖ = 1 →
       ⟪A.toEuclideanLin x, x⟫_ℂ = ⟪B.toEuclideanLin x, x⟫_ℂ)
     (x : EuclideanSpace ℂ D) : ⟪A.toEuclideanLin x, x⟫_ℂ = ⟪B.toEuclideanLin x, x⟫_ℂ := by
@@ -541,11 +539,11 @@ private theorem ray_extension (A B : Operator D)
   conv_lhs => rw [← hs, map_smul, inner_smul_left, inner_smul_right, hn]
   conv_rhs => rw [← hs, map_smul, inner_smul_left, inner_smul_right]
 
-theorem hermitian_determination {A B : Operator D} (ha : A.IsHermitian) (hb : B.IsHermitian)
+theorem hermitian_determination {A B : Op D} (ha : A.IsHermitian) (hb : B.IsHermitian)
     (h : ∀ x : EuclideanSpace ℂ D, ‖x‖ = 1 →
       (⟪A.toEuclideanLin x, x⟫_ℂ).re = (⟪B.toEuclideanLin x, x⟫_ℂ).re) :
     A = B := by
-  have realPart (M : Operator D) (hm : M.IsHermitian) (x : EuclideanSpace ℂ D) :
+  have realPart (M : Op D) (hm : M.IsHermitian) (x : EuclideanSpace ℂ D) :
       (⟪M.toEuclideanLin x, x⟫_ℂ).im = 0 := by
     have hs := Matrix.isSymmetric_toEuclideanLin_iff.mpr hm
     rw [hs x x]
@@ -728,8 +726,8 @@ variable {G Y D H : Type*} [Fintype Y] [Fintype D] [Fintype H]
   [DecidableEq G] [DecidableEq Y] [DecidableEq D] [DecidableEq H]
 
 private theorem scalar_ray (p : ℝ) (ψ : EuclideanSpace ℂ D) (hψ : ‖ψ‖ = 1) :
-    ⟪((p : ℂ) • (1 : Operator D)).toEuclideanLin ψ, ψ⟫_ℂ = (p : ℂ) := by
-  have hi : (1 : Operator D).toEuclideanLin = LinearMap.id := Matrix.toLpLin_one 2
+    ⟪((p : ℂ) • (1 : Op D)).toEuclideanLin ψ, ψ⟫_ℂ = (p : ℂ) := by
+  have hi : (1 : Op D).toEuclideanLin = LinearMap.id := Matrix.toLpLin_one 2
   rw [map_smul, hi, LinearMap.smul_apply, LinearMap.id_apply, inner_smul_left,
     inner_self_eq_norm_sq_to_K, hψ]
   simp
@@ -741,7 +739,7 @@ theorem compatible_isometric_lift (P : Table G Y) (B : Branches G Y D H) :
   intro _
   constructor
   · intro hp g y
-    have hh : ((P.p g y : ℂ) • (1 : Operator D)).IsHermitian := by
+    have hh : ((P.p g y : ℂ) • (1 : Op D)).IsHermitian := by
       simp [Matrix.IsHermitian]
     rw [← successor_effect]
     apply hermitian_determination _ hh
@@ -780,7 +778,7 @@ def spectator (loc : Holder) : Events G Y Edge Ξ D (G × Ξ) where
   toLayer := L
   holder := loc
   amp := a
-  action g ξ := fun out j => if out.2 = (g,ξ) then (1 : Operator D) out.1 j else 0
+  action g ξ := fun out j => if out.2 = (g,ξ) then (1 : Op D) out.1 j else 0
 
 omit [Fintype Y] [Fintype D] [Fintype Ξ] in
 theorem spectator_entry (loc : Holder) (y : Y) (g t : G) (i j : D) (ξ : Ξ) :
@@ -812,7 +810,7 @@ omit [Fintype Y] in
 theorem spectator_gram (loc : Holder) (y : Y) (g' g : G) :
     ((spectator (D := D) L a loc).branches y g')ᴴ *
       (spectator (D := D) L a loc).branches y g =
-      if g' = g then (eventMass L a g y : ℂ) • (1 : Operator D) else 0 := by
+      if g' = g then (eventMass L a g y : ℂ) • (1 : Op D) else 0 := by
   ext i j
   rw [Matrix.mul_apply, Fintype.sum_prod_type]
   simp only [Fintype.sum_prod_type, conjTranspose_apply, spectator_entry]
@@ -893,7 +891,7 @@ omit [DecidableEq G] in
 theorem fine_effect_iff (P : Table G Y) (B : Branches G Y Unit H) :
     WeightLaw P B ↔ ∀ g y, fineEffect B y g g = (P.p g y : ℂ) := by
   have he (g : G) (y : Y) : fineEffect B y g g = ((B y g)ᴴ * B y g) () () :=
-    congrArg (fun M : Operator Unit => M () ()) (successor_effect B y g)
+    congrArg (fun M : Op Unit => M () ()) (successor_effect B y g)
   constructor
   · intro hw g y
     rw [he, hw]
@@ -910,9 +908,9 @@ theorem channel_calibration_iff (P : Table G Y) (Φ : Channel G Y) :
     Calibrated P Φ ↔ ∀ g y, channelEffect Φ y g g = (P.p g y : ℂ) := Iff.rfl
 
 omit [DecidableEq Y] in
-theorem channel_population (Φ : Channel G Y) (ρ : Operator G) (y : Y) :
+theorem channel_population (Φ : Channel G Y) (ρ : Op G) (y : Y) :
     Φ.map ρ y y = (ρ * channelEffect Φ y).trace := by
-  have expand : ρ = ∑ i, ∑ j, ρ i j • (Matrix.single i j 1 : Operator G) := by
+  have expand : ρ = ∑ i, ∑ j, ρ i j • (Matrix.single i j 1 : Op G) := by
     ext a b
     simp [Matrix.sum_apply, Matrix.single_apply, ite_and]
   conv_lhs => rw [expand]
@@ -925,7 +923,7 @@ theorem fine_effect_positive (B : Branches G Y Unit H) (y : Y) :
   let C : Matrix (Unit × H) G ℂ := fun i g => B y g i ()
   have he : fineEffect B y = Cᴴ * C := by
     ext i j
-    exact congrArg (fun M : Operator Unit => M () ()) (effect_block B y i j)
+    exact congrArg (fun M : Op Unit => M () ()) (effect_block B y i j)
   rw [he]
   exact posSemidef_conjTranspose_mul_self _
 
@@ -935,7 +933,7 @@ theorem fine_effect_complete (B : Branches G Y Unit H) (h : GramLaw B) :
   ext i j
   rw [Matrix.sum_apply]
   have he (y : Y) : fineEffect B y i j = ((B y i)ᴴ * B y j) () () :=
-    congrArg (fun M : Operator Unit => M () ()) (effect_block B y i j)
+    congrArg (fun M : Op Unit => M () ()) (effect_block B y i j)
   simp_rw [he]
   rw [← Matrix.sum_apply, h i j]
   by_cases hij : i = j
@@ -994,16 +992,16 @@ $$
 **Lean 4 (`QBDMathlib.Ch17.BranchCompatibilityDefs`):**
 
 ```lean
-def amplify (Φ : Operator G →ₗ[ℂ] Operator Y) (n : ℕ)
-    (M : Operator (Fin n × G)) : Operator (Fin n × Y) :=
+def amplify (Φ : Op G →ₗ[ℂ] Op Y) (n : ℕ)
+    (M : Op (Fin n × G)) : Op (Fin n × Y) :=
   fun a b => Φ (M.submatrix (Prod.mk a.1) (Prod.mk b.1)) a.2 b.2
 
 structure Channel (G Y : Type*) [Fintype G] [Fintype Y] where
-  map : Operator G →ₗ[ℂ] Operator Y
-  cp : ∀ n (M : Operator (Fin n × G)), M.PosSemidef → (amplify map n M).PosSemidef
+  map : Op G →ₗ[ℂ] Op Y
+  cp : ∀ n (M : Op (Fin n × G)), M.PosSemidef → (amplify map n M).PosSemidef
   tp : ∀ M, (map M).trace = M.trace
 
-def channelEffect (Φ : Channel G Y) (y : Y) : Operator G :=
+def channelEffect (Φ : Channel G Y) (y : Y) : Op G :=
   fun i j => Φ.map (Matrix.single j i 1) y y
 
 def Calibrated (P : Table G Y) (Φ : Channel G Y) :=
@@ -1013,11 +1011,11 @@ def Calibrated (P : Table G Y) (Φ : Channel G Y) :=
 **Lean 4 (`QBDMathlib.Ch17.PopulationDefs`):**
 
 ```lean
-def IsDensity (ρ : Operator G) : Prop := ρ.PosSemidef ∧ ρ.trace = 1
+def IsDensity (ρ : Op G) : Prop := ρ.PosSemidef ∧ ρ.trace = 1
 
 def PopulationDetermined (P : Table G Y) : Prop :=
   ∀ Φ Ψ : Channel G Y, Calibrated P Φ → Calibrated P Ψ →
-    ∀ ρ : Operator G, IsDensity ρ → ∀ y, Φ.map ρ y y = Ψ.map ρ y y
+    ∀ ρ : Op G, IsDensity ρ → ∀ y, Φ.map ρ y y = Ψ.map ρ y y
 
 def Shared (P : Table G Y) (i j : G) (y : Y) : Prop :=
   0 < P.p i y ∧ 0 < P.p j y
@@ -1025,12 +1023,12 @@ def Shared (P : Table G Y) (i j : G) (y : Y) : Prop :=
 def SingleOverlap (P : Table G Y) : Prop :=
   ∀ i j, i ≠ j → ∀ y w, Shared P i j y → Shared P i j w → y = w
 
-structure IsMeasurement (P : Table G Y) (E : Y → Operator G) : Prop where
+structure IsMeasurement (P : Table G Y) (E : Y → Op G) : Prop where
   positive : ∀ y, (E y).PosSemidef
   complete : ∑ y, E y = 1
   calibrated : ∀ i y, E y i i = (P.p i y : ℂ)
 
-def populationDiagonal (P : Table G Y) (y : Y) : Operator G :=
+def populationDiagonal (P : Table G Y) (y : Y) : Op G :=
   diagonal fun i => (P.p i y : ℂ)
 ```
 
@@ -1290,7 +1288,7 @@ noncomputable section
 variable {G Y : Type*} [Fintype G] [Fintype Y] [DecidableEq G]
 
 omit [DecidableEq G] in
-theorem zero_diagonal_entry {A : Operator G} (h : A.PosSemidef) {i j : G}
+theorem zero_diagonal_entry {A : Op G} (h : A.PosSemidef) {i j : G}
     (hz : A i i = 0 ∨ A j j = 0) : A i j = 0 := by
   classical
   have col (k l : G) (hk : A k k = 0) : A l k = 0 := by
@@ -1405,7 +1403,7 @@ noncomputable section
 
 variable {G Y : Type*} [Fintype G] [Fintype Y] [DecidableEq G]
 
-theorem entry_zero_of_not_shared {P : Table G Y} {E : Y → Operator G}
+theorem entry_zero_of_not_shared {P : Table G Y} {E : Y → Op G}
     (h : IsMeasurement P E) {i j : G} {y : Y} (hn : ¬ Shared P i j y) :
     E y i j = 0 := by
   apply zero_diagonal_entry (h.positive y)
@@ -1415,7 +1413,7 @@ theorem entry_zero_of_not_shared {P : Table G Y} {E : Y → Operator G}
       (P.nonneg j y), Complex.ofReal_zero])
   · exact Or.inl (by rw [le_antisymm (le_of_not_gt hi) (P.nonneg i y), Complex.ofReal_zero])
 
-theorem single_overlap_diagonal {P : Table G Y} {E : Y → Operator G}
+theorem single_overlap_diagonal {P : Table G Y} {E : Y → Op G}
     (h : IsMeasurement P E) (hs : SingleOverlap P) (y : Y) :
     E y = populationDiagonal P y := by
   classical
@@ -1425,7 +1423,7 @@ theorem single_overlap_diagonal {P : Table G Y} {E : Y → Operator G}
     simp [populationDiagonal, h.calibrated]
   rw [populationDiagonal, diagonal_apply_ne _ hij]
   by_cases hy : Shared P i j y
-  · have hc := congrArg (fun A : Operator G => A i j) h.complete
+  · have hc := congrArg (fun A : Op G => A i j) h.complete
     simp [Matrix.sum_apply, hij] at hc
     rw [Finset.sum_eq_single y (fun w _ hw =>
       entry_zero_of_not_shared h (fun hp => hw (hs i j hij w y hp hy)))
@@ -1434,7 +1432,7 @@ theorem single_overlap_diagonal {P : Table G Y} {E : Y → Operator G}
   · exact entry_zero_of_not_shared h hy
 
 theorem forced_population {P : Table G Y} {Φ : Channel G Y}
-    (h : Calibrated P Φ) (hs : SingleOverlap P) (ρ : Operator G) (y : Y) :
+    (h : Calibrated P Φ) (hs : SingleOverlap P) (ρ : Op G) (y : Y) :
     Φ.map ρ y y = ∑ i, ρ i i * (P.p i y : ℂ) := by
   rw [channel_population, single_overlap_diagonal (channel_measurement h) hs]
   simp [trace, populationDiagonal]
@@ -1553,11 +1551,11 @@ noncomputable section
 
 variable {G Y : Type*} [Fintype G] [Fintype Y] [DecidableEq G]
 
-def exchange (i j : G) : Operator G :=
+def exchange (i j : G) : Op G :=
   Matrix.single i j 1 + Matrix.single j i 1
 
 def perturbed (P : Table G Y) (i j : G) [DecidableEq Y] (y w : Y) (t : ℝ)
-    (z : Y) : Operator G :=
+    (z : Y) : Op G :=
   populationDiagonal P z +
     (if z = y then (t : ℂ) • exchange i j else 0) -
     (if z = w then (t : ℂ) • exchange i j else 0)
@@ -1617,7 +1615,7 @@ theorem opposite_perturbations {P : Table G Y} {i j : G} {y w : Y}
     have he : exchange i j k k = 0 := by
       simp [exchange, Matrix.single_apply]
       grind
-    simp [perturbed, apply_ite (fun A : Operator G => A k k), he, populationDiagonal]
+    simp [perturbed, apply_ite (fun A : Op G => A k k), he, populationDiagonal]
 
 end
 end QBDMathlib.Ch17
@@ -1752,7 +1750,7 @@ variable {G Y : Type*} [Fintype G] [Fintype Y] [DecidableEq G]
 
 variable [DecidableEq Y]
 
-def measurePrepare (E : Y → Operator G) : Operator G →ₗ[ℂ] Operator Y where
+def measurePrepare (E : Y → Op G) : Op G →ₗ[ℂ] Op Y where
   toFun M := diagonal fun y => (M * E y).trace
   map_add' A B := by
     ext i j
@@ -1761,8 +1759,8 @@ def measurePrepare (E : Y → Operator G) : Operator G →ₗ[ℂ] Operator Y wh
     ext i j
     simp [diagonal_apply]
 
-theorem measure_prepare_cp {E : Y → Operator G} (h : ∀ y, (E y).PosSemidef)
-    (n : ℕ) (M : Operator (Fin n × G)) (hm : M.PosSemidef) :
+theorem measure_prepare_cp {E : Y → Op G} (h : ∀ y, (E y).PosSemidef)
+    (n : ℕ) (M : Op (Fin n × G)) (hm : M.PosSemidef) :
     (amplify (measurePrepare E) n M).PosSemidef := by
   -- The Schur product weights each input block by the transposed effect.
   -- Compress by the output selector to sum its entries, giving trace(M_ab E_y).
@@ -1787,24 +1785,24 @@ theorem measure_prepare_cp {E : Y → Operator G} (h : ∀ y, (E y).PosSemidef)
   simp [amplify, measurePrepare, diagonal_apply]
   split <;> simp_all
 
-theorem measure_prepare_tp {E : Y → Operator G} (h : ∑ y, E y = 1)
-    (M : Operator G) : (measurePrepare E M).trace = M.trace := by
+theorem measure_prepare_tp {E : Y → Op G} (h : ∑ y, E y = 1)
+    (M : Op G) : (measurePrepare E M).trace = M.trace := by
   change (diagonal fun y => (M * E y).trace).trace = _
   rw [trace_diagonal, ← trace_sum, ← Matrix.mul_sum, h, Matrix.mul_one]
 
-def measurementChannel {P : Table G Y} {E : Y → Operator G} (h : IsMeasurement P E) :
+def measurementChannel {P : Table G Y} {E : Y → Op G} (h : IsMeasurement P E) :
     Channel G Y where
   map := measurePrepare E
   cp := measure_prepare_cp h.positive
   tp := measure_prepare_tp h.complete
 
-theorem measurement_effect {P : Table G Y} {E : Y → Operator G} (h : IsMeasurement P E) :
+theorem measurement_effect {P : Table G Y} {E : Y → Op G} (h : IsMeasurement P E) :
     channelEffect (measurementChannel h) = E := by
   funext y
   ext i j
   simp [channelEffect, measurementChannel, measurePrepare, trace_single_mul]
 
-theorem realize_measurement {P : Table G Y} {E : Y → Operator G} (h : IsMeasurement P E) :
+theorem realize_measurement {P : Table G Y} {E : Y → Op G} (h : IsMeasurement P E) :
     ∃ Φ : Channel G Y, Calibrated P Φ ∧ channelEffect Φ = E := by
   refine ⟨measurementChannel h, ?_, measurement_effect h⟩
   intro i y
@@ -1937,7 +1935,7 @@ noncomputable section
 
 variable {G Y : Type*} [Fintype G] [Fintype Y] [DecidableEq G]
 
-def equalPair (i j : G) : Operator G :=
+def equalPair (i j : G) : Op G :=
   let v : G → ℂ := fun k => (if k = i then 1 else 0) + (if k = j then 1 else 0)
   (2 : ℂ)⁻¹ • vecMulVec v (star v)
 
@@ -2121,7 +2119,7 @@ Each step may use a different calibrated channel. The prediction uses only the i
 **Lean 4 (`QBDMathlib.Ch17.GroupedPopulationDefs`):**
 
 ```lean
-def groupMass (g : G → B) (ρ : Operator G) (b : B) : ℂ :=
+def groupMass (g : G → B) (ρ : Op G) (b : B) : ℂ :=
   ∑ y with g y = b, ρ y y
 
 def groupRow (P : Table G G) (g : G → B) (i : G) (b : B) : ℝ :=
@@ -2141,7 +2139,7 @@ def groupKernel (Q : Table B B) : Matrix B B ℂ :=
 
 abbrev TestedStep (P : Table G G) := {Φ : Channel G G // Calibrated P Φ}
 
-def evolve {P : Table G G} (xs : List (TestedStep P)) (ρ : Operator G) : Operator G :=
+def evolve {P : Table G G} (xs : List (TestedStep P)) (ρ : Op G) : Op G :=
   xs.foldl (fun σ Φ => Φ.val.map σ) ρ
 
 def GroupPrediction (P : Table G G) (g : G → B) : Prop :=
@@ -2282,7 +2280,7 @@ noncomputable section
 variable {G B : Type*} [Fintype G] [Fintype B] [DecidableEq G] [DecidableEq B]
 
 omit [Fintype B] in
-theorem group_cancellation {P : Table G G} {g : G → B} {E : G → Operator G}
+theorem group_cancellation {P : Table G G} {g : G → B} {E : G → Op G}
     (h : IsMeasurement P E) (hs : GroupOverlap P g) (b : B) :
     (∑ y with g y = b, E y) = diagonal fun i => (groupRow P g i b : ℂ) := by
   ext i j
@@ -2293,7 +2291,7 @@ theorem group_cancellation {P : Table G G} {g : G → B} {E : G → Operator G}
   rw [diagonal_apply_ne _ hij]
   by_cases hx : ∃ y, g y = b ∧ Shared P i j y
   · obtain ⟨y, hy, hp⟩ := hx
-    have hc := congrArg (fun A : Operator G => A i j) h.complete
+    have hc := congrArg (fun A : Op G => A i j) h.complete
     simp [Matrix.sum_apply, hij] at hc
     rw [Finset.sum_filter]
     refine Eq.trans (Finset.sum_congr rfl ?_) hc
@@ -2307,7 +2305,7 @@ theorem group_cancellation {P : Table G G} {g : G → B} {E : G → Operator G}
 
 omit [Fintype B] in
 theorem forced_group_mass {P : Table G G} {g : G → B} {Φ : Channel G G}
-    (h : Calibrated P Φ) (hs : GroupOverlap P g) (ρ : Operator G) (b : B) :
+    (h : Calibrated P Φ) (hs : GroupOverlap P g) (ρ : Op G) (b : B) :
     groupMass g (Φ.map ρ) b = ∑ i, ρ i i * (groupRow P g i b : ℂ) := by
   unfold groupMass
   simp_rw [channel_population]
@@ -2563,7 +2561,7 @@ theorem basis_group_mass (g : G → B) (i : G) (b : B) :
 
 theorem basis_is_density (i : G) : IsDensity (Matrix.single i i 1) := by
   constructor
-  · have he : (Matrix.single i i 1 : Operator G) =
+  · have he : (Matrix.single i i 1 : Op G) =
         diagonal (fun j => if i = j then (1 : ℂ) else 0) := by
       ext j k
       by_cases e : j = k
@@ -2749,7 +2747,7 @@ theorem group_factor {P : Table G G} {g : G → B} (hg : Function.Surjective g)
 theorem grouped_pullback {P : Table G G} {g : G → B} {Q : Table B B}
     (hs : GroupOverlap P g)
     (he : Matrix.of P.p * aggregation g = aggregation g * Matrix.of Q.p)
-    {Φ : Channel G G} (h : Calibrated P Φ) (ρ : Operator G) :
+    {Φ : Channel G G} (h : Calibrated P Φ) (ρ : Op G) :
     groupMass g (Φ.map ρ) = groupMass g ρ ᵥ* groupKernel Q := by
   funext b
   rw [forced_group_mass h hs]
@@ -2879,16 +2877,16 @@ noncomputable section
 variable {G B : Type*} [Fintype G] [Fintype B] [DecidableEq G] [DecidableEq B]
 
 omit [DecidableEq G] in
-theorem group_composition {g : G → B} {F H : Operator G → Operator G}
+theorem group_composition {g : G → B} {F H : Op G → Op G}
     {M N : Matrix B B ℂ}
     (hf : ∀ ρ, groupMass g (F ρ) = groupMass g ρ ᵥ* M)
-    (hh : ∀ ρ, groupMass g (H ρ) = groupMass g ρ ᵥ* N) (ρ : Operator G) :
+    (hh : ∀ ρ, groupMass g (H ρ) = groupMass g ρ ᵥ* N) (ρ : Op G) :
     groupMass g (H (F ρ)) = groupMass g ρ ᵥ* (M * N) := by
   rw [hh, hf, vecMul_vecMul]
 
 theorem group_iteration {P : Table G G} {g : G → B} {M : Matrix B B ℂ}
     (h : ∀ Φ : TestedStep P, ∀ ρ, groupMass g (Φ.val.map ρ) = groupMass g ρ ᵥ* M)
-    (xs : List (TestedStep P)) (ρ : Operator G) :
+    (xs : List (TestedStep P)) (ρ : Op G) :
     groupMass g (evolve xs ρ) = groupMass g ρ ᵥ* (M ^ xs.length) := by
   induction xs generalizing ρ with
   | nil => simp [evolve]
@@ -3073,22 +3071,22 @@ The full test uses all densities. The pure-state test uses only rank-one project
 **Lean 4 (`QBDMathlib.Ch17.AccessibleRateDefs`):**
 
 ```lean
-def RayState (ρ : Operator D) : Prop :=
+def RayState (ρ : Op D) : Prop :=
   ∃ x : D → ℂ, ρ = vecMulVec x (star x) ∧ ρ.trace = 1
 
-def AgreeOn (S : Set (Operator D)) (ρ σ : Operator D) : Prop :=
+def AgreeOn (S : Set (Op D)) (ρ σ : Op D) : Prop :=
   ∀ B ∈ S, (ρ * B).trace = (σ * B).trace
 
-def Predicts (P : Operator D → Prop) (S : Set (Operator D)) (f : Operator D → ℂ) : Prop :=
+def Predicts (P : Op D → Prop) (S : Set (Op D)) (f : Op D → ℂ) : Prop :=
   ∀ ρ σ, P ρ → P σ → AgreeOn S ρ σ → f ρ = f σ
 
-def evolution (H : Operator D) (t : ℝ) := exp (t • ((-Complex.I) • H))
+def evolution (H : Op D) (t : ℝ) := exp (t • ((-Complex.I) • H))
 
-def evolved (H K : Operator D) (t : ℝ) := (evolution H t)ᴴ * K * evolution H t
+def evolved (H K : Op D) (t : ℝ) := (evolution H t)ᴴ * K * evolution H t
 
-def rate (H K : Operator D) := Complex.I • (H * K - K * H)
+def rate (H K : Op D) := Complex.I • (H * K - K * H)
 
-def initialMean (H K ρ : Operator D) :=
+def initialMean (H K ρ : Op D) :=
   deriv (fun t : ℝ => (ρ * evolved H K t).trace) 0
 ```
 
@@ -3300,7 +3298,7 @@ noncomputable section
 
 variable {D : Type*} [Fintype D] [DecidableEq D]
 
-variable {M : StarSubalgebra ℂ (Operator D)} {A : Operator D}
+variable {M : StarSubalgebra ℂ (Op D)} {A : Op D}
 
 private theorem dual_retract {V W : Type*} [AddCommGroup V] [Module ℂ V]
     [AddCommGroup W] [Module ℂ W] [FiniteDimensional ℂ W]
@@ -3311,12 +3309,12 @@ private theorem dual_retract {V W : Type*} [AddCommGroup V] [Module ℂ V]
 
 set_option maxHeartbeats 600000 in
 /-- Trace duality gives a projection intertwining all left multiplications from M. -/
-private theorem trace_projection (M : StarSubalgebra ℂ (Operator D)) :
-    ∃ P : Operator D →ₗ[ℂ] Operator D, (∀ X, P X ∈ M) ∧ P 1 = 1 ∧
+private theorem trace_projection (M : StarSubalgebra ℂ (Op D)) :
+    ∃ P : Op D →ₗ[ℂ] Op D, (∀ X, P X ∈ M) ∧ P 1 = 1 ∧
       ∀ B ∈ M, ∀ X, P (B * X) = B * P X := by
-  let F : Operator D →ₗ[ℂ] Module.Dual ℂ M.toSubalgebra.toSubmodule :=
+  let F : Op D →ₗ[ℂ] Module.Dual ℂ M.toSubalgebra.toSubmodule :=
     { toFun := fun X =>
-        { toFun := fun B => ((B : Operator D) * X).trace
+        { toFun := fun B => ((B : Op D) * X).trace
           map_add' := by intros; simp [add_mul]
           map_smul' := by intros; simp }
       map_add' := by intros; apply LinearMap.ext; intro; simp [mul_add]
@@ -3327,26 +3325,26 @@ private theorem trace_projection (M : StarSubalgebra ℂ (Operator D)) :
     intro X h
     apply Subtype.ext
     apply trace_conjTranspose_mul_self_eq_zero_iff.mp
-    exact DFunLike.congr_fun h ⟨(X : Operator D)ᴴ, star_mem (s := M) X.property⟩
+    exact DFunLike.congr_fun h ⟨(X : Op D)ᴴ, star_mem (s := M) X.property⟩
   obtain ⟨q, hq, hqi⟩ := dual_retract M.toSubalgebra.toSubmodule.subtype F hi
   let P := M.toSubalgebra.toSubmodule.subtype.comp q
-  have hp (X : Operator D) (B : M.toSubalgebra.toSubmodule) : ((B : Operator D) * P X).trace =
-      ((B : Operator D) * X).trace := DFunLike.congr_fun (hq X) B
+  have hp (X : Op D) (B : M.toSubalgebra.toSubmodule) : ((B : Op D) * P X).trace =
+      ((B : Op D) * X).trace := DFunLike.congr_fun (hq X) B
   refine ⟨P, fun X => (q X).property, ?_, ?_⟩
-  · exact congrArg (fun x : M.toSubalgebra.toSubmodule => (x : Operator D)) (hqi ⟨1,M.one_mem⟩)
+  · exact congrArg (fun x : M.toSubalgebra.toSubmodule => (x : Op D)) (hqi ⟨1,M.one_mem⟩)
   intro B hB X
   suffices he : q (B * X) = ⟨B * P X, M.mul_mem hB (q X).property⟩ from
     congrArg Subtype.val he
   apply hi
   apply LinearMap.ext
   intro C
-  change ((C : Operator D) * P (B * X)).trace = ((C : Operator D) * (B * P X)).trace
+  change ((C : Op D) * P (B * X)).trace = ((C : Op D) * (B * P X)).trace
   rw [hp, ← Matrix.mul_assoc, ← Matrix.mul_assoc]
-  exact (hp X ⟨(C : Operator D) * B, M.mul_mem C.property hB⟩).symm
+  exact (hp X ⟨(C : Op D) * B, M.mul_mem C.property hB⟩).symm
 
 /-- Column blocks of the projection lie in the commutant. -/
 theorem finite_bicommutation
-    (h : ∀ T : Operator D, (∀ B ∈ M, Commute B T) → Commute A T) : A ∈ M := by
+    (h : ∀ T : Op D, (∀ B ∈ M, Commute B T) → Commute A T) : A ∈ M := by
   obtain ⟨P, hm, ho, hp⟩ := trace_projection M
   let e (j : D) : D → ℂ := Pi.single j (1 : ℂ)
   have col (j : D) (x : D → ℂ) : P (A * vecMulVec x (e j)) = A * P (vecMulVec x (e j)) := by
@@ -3366,7 +3364,7 @@ theorem finite_bicommutation
         fun r => P (vecMulVec (B *ᵥ y) (e j)) r k
       rw [← mul_vecMulVec, hp B hB]
       rfl)
-    have hx := congrArg (fun T : Operator D => T *ᵥ x) hc.eq
+    have hx := congrArg (fun T : Op D => T *ᵥ x) hc.eq
     change (A * L.toMatrix') *ᵥ x = (L.toMatrix' * A) *ᵥ x at hx
     rw [← mulVec_mulVec, ← mulVec_mulVec, LinearMap.toMatrix'_mulVec,
       LinearMap.toMatrix'_mulVec] at hx
@@ -3382,17 +3380,17 @@ theorem finite_bicommutation
   exact ha ▸ hm A
 
 omit [DecidableEq D] in
-theorem ray_conjugate {ρ U : Operator D} (h : RayState ρ) (hu : Uᴴ * U * ρ = ρ) :
+theorem ray_conjugate {ρ U : Op D} (h : RayState ρ) (hu : Uᴴ * U * ρ = ρ) :
     RayState (U * ρ * Uᴴ) := by
   obtain ⟨x, rfl, ht⟩ := h
   refine ⟨U *ᵥ x, ?_, ?_⟩
   · rw [mul_vecMulVec, vecMulVec_mul, star_mulVec]
   · rw [trace_mul_cycle, hu, ht]
 
-theorem orbit_invariance (ha : A.IsHermitian) {U : Operator D}
+theorem orbit_invariance (ha : A.IsHermitian) {U : Op D}
     (p : ∀ ρ, RayState ρ → (U * ρ * Uᴴ * A).trace = (ρ * A).trace) :
     Uᴴ * A * U = A := by
-  have tr (ρ B : Operator D) :
+  have tr (ρ B : Op D) :
       (U * ρ * Uᴴ * B).trace = (ρ * (Uᴴ * B * U)).trace := by
     simp only [Matrix.mul_assoc]
     rw [trace_mul_comm U]
@@ -3411,19 +3409,19 @@ theorem orbit_invariance (ha : A.IsHermitian) {U : Operator D}
     simp
   have eq := p ρ hr
   rw [tr] at eq
-  have val (B : Operator D) (hb : B.IsHermitian) :
+  have val (B : Op D) (hb : B.IsHermitian) :
       ⟪B.toEuclideanLin x, x⟫_ℂ = (ρ * B).trace := by
     rw [Matrix.isSymmetric_toEuclideanLin_iff.mpr hb x x,
       EuclideanSpace.inner_eq_star_dotProduct, trace_mul_comm ρ, mul_vecMulVec, trace_vecMulVec]
     rfl
   rw [val _ hcon, val _ ha, eq]
 
-theorem ray_invariance {S : Set (Operator D)} (ha : A.IsHermitian)
+theorem ray_invariance {S : Set (Op D)} (ha : A.IsHermitian)
     (p : Predicts RayState S (fun ρ => (ρ * A).trace))
-    {U : Operator D} (hu : U ∈ unitary _) (hc : ∀ B ∈ S, Commute U B) :
+    {U : Op D} (hu : U ∈ unitary _) (hc : ∀ B ∈ S, Commute U B) :
     Uᴴ * A * U = A := by
   have u : Uᴴ * U = 1 := hu.1
-  have tr (ρ B : Operator D) :
+  have tr (ρ B : Op D) :
       (U * ρ * Uᴴ * B).trace = (ρ * (Uᴴ * B * U)).trace := by
     simp only [Matrix.mul_assoc]
     rw [trace_mul_comm U]
@@ -3434,9 +3432,9 @@ theorem ray_invariance {S : Set (Operator D)} (ha : A.IsHermitian)
     intro B hB
     rw [tr, Matrix.mul_assoc Uᴴ, ← (hc B hB).eq, ← Matrix.mul_assoc Uᴴ, u, one_mul])
 
-theorem predicts_commutes {S : Set (Operator D)} (ha : A.IsHermitian)
+theorem predicts_commutes {S : Set (Op D)} (ha : A.IsHermitian)
     (p : Predicts RayState S (fun ρ => (ρ * A).trace))
-    {T : Operator D} (ht : T.IsHermitian) (hc : ∀ B ∈ S, Commute T B) :
+    {T : Op D} (ht : T.IsHermitian) (hc : ∀ B ∈ S, Commute T B) :
     Commute T A := by
   have he : evolved T A = fun _ => A := funext fun t =>
     ray_invariance ha p (evolution_unitary ht t) (fun B hb => commutes_evolution (hc B hb) t)
@@ -3445,10 +3443,10 @@ theorem predicts_commutes {S : Set (Operator D)} (ha : A.IsHermitian)
   exact rate_zero_iff.mp (d.unique (hasDerivAt_const _ _))
 
 theorem pure_restriction (ha : A.IsHermitian)
-    (p : Predicts RayState (M : Set (Operator D)) (fun ρ => (ρ * A).trace)) : A ∈ M := by
+    (p : Predicts RayState (M : Set (Op D)) (fun ρ => (ρ * A).trace)) : A ∈ M := by
   apply finite_bicommutation
   intro T h
-  have hs (B : Operator D) (hb : B ∈ M) : Commute B Tᴴ := by
+  have hs (B : Op D) (hb : B ∈ M) : Commute B Tᴴ := by
     have e := congrArg Matrix.conjTranspose (h Bᴴ (star_mem (s := M) hb)).eq
     rw [conjTranspose_mul, conjTranspose_mul, conjTranspose_conjTranspose] at e
     exact e.symm
@@ -3466,9 +3464,9 @@ theorem pure_restriction (ha : A.IsHermitian)
     Matrix.smul_mul, Matrix.mul_smul] at eq
   exact (smul_right_injective _ (by norm_num : (2 : ℂ) ≠ 0) eq).symm
 
-theorem discrete_pullback {Φ : Operator D → Operator D} {K : Operator D}
+theorem discrete_pullback {Φ : Op D → Op D} {K : Op D}
     (ha : A.IsHermitian) (adj : ∀ ρ, (Φ ρ * K).trace = (ρ * A).trace) :
-    Predicts IsDensity (M : Set (Operator D)) (fun ρ => (Φ ρ * K).trace) ↔ A ∈ M := by
+    Predicts IsDensity (M : Set (Op D)) (fun ρ => (Φ ρ * K).trace) ↔ A ∈ M := by
   constructor
   · intro p
     apply pure_restriction ha
@@ -3608,15 +3606,15 @@ noncomputable section
 
 variable {D : Type*} [Fintype D] [DecidableEq D]
 
-variable {H K : Operator D}
+variable {H K : Op D}
 
 theorem evolution_unitary (h : H.IsHermitian) (t : ℝ) : evolution H t ∈ unitary _ := by
-  let : NormedAlgebra ℚ (Operator D) := .restrictScalars ℚ ℝ _
+  let : NormedAlgebra ℚ (Op D) := .restrictScalars ℚ ℝ _
   apply exp_mem_unitary_of_mem_skewAdjoint
   rw [skewAdjoint.mem_iff, star_smul, star_smul, Matrix.star_eq_conjTranspose, h.eq]
   simp
 
-theorem evolved_derivative (h : H.IsHermitian) (K : Operator D) :
+theorem evolved_derivative (h : H.IsHermitian) (K : Op D) :
     HasDerivAt (evolved H K) (rate H K) 0 := by
   have d : HasDerivAt (evolution H) ((-Complex.I) • H) 0 := by
     unfold evolution
@@ -3626,7 +3624,7 @@ theorem evolved_derivative (h : H.IsHermitian) (K : Operator D) :
   rw [e, star_one, one_mul, mul_one, star_smul, Matrix.star_eq_conjTranspose, h.eq] at p
   simpa [rate, smul_sub, Matrix.smul_mul, Matrix.mul_smul, sub_eq_add_neg] using! p
 
-theorem initial_derivative (h : H.IsHermitian) (K ρ : Operator D) :
+theorem initial_derivative (h : H.IsHermitian) (K ρ : Op D) :
     initialMean H K ρ = (ρ * rate H K).trace := by
   let L := ((traceLinearMap D ℂ ℂ).restrictScalars ℝ).toContinuousLinearMap
   exact (L.hasFDerivAt.comp_hasDerivAt 0
@@ -3746,13 +3744,13 @@ noncomputable section
 variable {D : Type*} [Fintype D] [DecidableEq D]
 
 omit [DecidableEq D] in
-theorem trace_orthogonality {K B : Operator D} (H : Operator D) (h : Commute K Bᴴ) :
+theorem trace_orthogonality {K B : Op D} (H : Op D) (h : Commute K Bᴴ) :
     (Bᴴ * rate H K).trace = 0 := by
   rw [rate, Matrix.mul_smul, trace_smul, Matrix.mul_sub, trace_sub,
     ← Matrix.mul_assoc, trace_mul_cycle, h.eq, Matrix.mul_assoc, sub_self, smul_zero]
 
 omit [DecidableEq D] in
-theorem rate_vanishes {H K : Operator D} (h : Commute K (rate H K)ᴴ) : rate H K = 0 :=
+theorem rate_vanishes {H K : Op D} (h : Commute K (rate H K)ᴴ) : rate H K = 0 :=
   trace_conjTranspose_mul_self_eq_zero_iff.mp (trace_orthogonality H h)
 
 end
@@ -3861,11 +3859,11 @@ noncomputable section
 
 variable {D : Type*} [Fintype D] [DecidableEq D]
 
-theorem commutes_evolution {H B : Operator D} (h : Commute H B) (t : ℝ) :
+theorem commutes_evolution {H B : Op D} (h : Commute H B) (t : ℝ) :
     Commute (evolution H t) B :=
   ((h.smul_left (-Complex.I)).smul_left t).exp_left
 
-theorem exponential_conservation {H K : Operator D} (h : H.IsHermitian)
+theorem exponential_conservation {H K : Op D} (h : H.IsHermitian)
     (c : Commute H K) (t : ℝ) : evolved H K t = K := by
   have u : (evolution H t)ᴴ * evolution H t = 1 := (evolution_unitary h t).1
   rw [evolved, Matrix.mul_assoc, ← (commutes_evolution c t).eq, ← Matrix.mul_assoc, u, one_mul]
@@ -3952,28 +3950,28 @@ noncomputable section
 
 variable {D : Type*} [Fintype D] [DecidableEq D]
 
-variable {H K : Operator D}
+variable {H K : Op D}
 
-theorem rate_membership {M : StarSubalgebra ℂ (Operator D)}
+theorem rate_membership {M : StarSubalgebra ℂ (Op D)}
     (h : H.IsHermitian) (k : K.IsHermitian)
-    (p : Predicts RayState (M : Set (Operator D)) (initialMean H K)) :
+    (p : Predicts RayState (M : Set (Op D)) (initialMean H K)) :
     rate H K ∈ M := by
   apply pure_restriction (rate_hermitian h k)
   intro ρ σ hρ hσ a
   simp only [← initial_derivative h]
   exact p ρ σ hρ hσ a
 
-theorem predictable_central_rate {M : StarSubalgebra ℂ (Operator D)}
+theorem predictable_central_rate {M : StarSubalgebra ℂ (Op D)}
     (h : H.IsHermitian) (k : K.IsHermitian)
     (c : ∀ B ∈ M, Commute K B)
-    (p : Predicts IsDensity (M : Set (Operator D)) (initialMean H K)) :
+    (p : Predicts IsDensity (M : Set (Op D)) (initialMean H K)) :
     ∀ t, evolved H K t = K := by
   have hm := rate_membership (M := M) h k
     (fun ρ σ hr hs => p ρ σ (ray_density hr) (ray_density hs))
   exact exponential_conservation h
     (rate_zero_iff.mp (rate_vanishes (c _ (star_mem (s := M) hm))))
 
-theorem predictable_pure_rate {S : Set (Operator D)}
+theorem predictable_pure_rate {S : Set (Op D)}
     (h : H.IsHermitian) (k : K.IsHermitian)
     (c : ∀ B ∈ S, Commute K B)
     (p : Predicts RayState S (initialMean H K)) :
@@ -6094,7 +6092,7 @@ def installedRecords (r : Region) (_relay : Bool) (_loc : Holder) : ℝ :=
 def lift (loc : Holder) :=
   tableEvents (D := D) (kernel h₀ h₁) (fun g => height (.inl g)) loc
 
-def sector (c : Bool) : Operator (Input × D) :=
+def sector (c : Bool) : Op (Input × D) :=
   diagonal fun x => if closed (.inl x.1) = c then 1 else 0
 ```
 
@@ -7163,10 +7161,10 @@ theorem protected_lift (loc : Holder) :
     Compatible (kernel h₀ h₁) (lift h₀ h₁ D loc).branches :=
   table_lift _ _ _
 
-def sector (c : Bool) : Operator (Input × D) :=
+def sector (c : Bool) : Op (Input × D) :=
   diagonal fun x => if closed (.inl x.1) = c then 1 else 0
 
-def pull (loc : Holder) (f : Label → ℂ) : Operator (Input × D) :=
+def pull (loc : Holder) (f : Label → ℂ) : Op (Input × D) :=
   ∑ y, f y • effect (lift h₀ h₁ D loc).branches y
 
 theorem pull_entry (loc : Holder) (f : Label → ℂ) (x z : Input × D) :
@@ -7177,7 +7175,7 @@ theorem pull_entry (loc : Holder) (f : Label → ℂ) (x z : Input × D) :
   rw [pull, Matrix.sum_apply]
   have entry (y : Label) :
       effect (lift h₀ h₁ D loc).branches y (g,i) (t,j) =
-      (if g = t then (weight q t y : ℂ) • (1 : Operator D) else 0 : Operator D) i j := by
+      (if g = t then (weight q t y : ℂ) • (1 : Op D) else 0 : Op D) i j := by
     change inputBlock (effect _ _) g t i j = _
     rw [effect_block]
     unfold lift tableEvents
@@ -7286,12 +7284,12 @@ noncomputable section
 variable {q : ℝ} (h₀ : 0 ≤ q) (h₁ : q ≤ 1)
 variable (D : Type*) [Fintype D] [DecidableEq D]
 
-def current (r : Region) : Operator (Input × D) :=
+def current (r : Region) : Op (Input × D) :=
   diagonal fun x => lanes r (.inl x.1)
 
 theorem next_count (loc : Holder) (r : Region) :
     pull h₀ h₁ D loc (fun y => lanes r y) =
-      ((k r : ℂ) + 1) • (1 : Operator (Input × D)) + pull h₀ h₁ D loc indicator := by
+      ((k r : ℂ) + 1) • (1 : Op (Input × D)) + pull h₀ h₁ D loc indicator := by
   ext x z
   rw [pull_entry, Matrix.add_apply, pull_entry]
   by_cases h : x = z
@@ -7308,7 +7306,7 @@ theorem predictable_moving_minimum (loc : Holder) (r : Region) :
     pull h₀ h₁ D loc (fun y => lanes r y) - current D r =
       (-(q : ℂ)) • sector D true + sector D false := by
   rw [next_count, closed_pullback]
-  have hc : current D r = ((k r : ℂ) + 1) • (1 : Operator (Input × D)) + sector D true := by
+  have hc : current D r = ((k r : ℂ) + 1) • (1 : Op (Input × D)) + sector D true := by
     ext x z
     by_cases h : x = z
     · subst z
@@ -7325,14 +7323,14 @@ def readClosed (r : Region) (loc : Holder) (g : Input) :=
   | .XY | .YZ => closed ports.1
   | .ZW | .WX => closed ports.1
 
-def tag (r : Region) (loc : Holder) (c : Bool) : Operator (Input × D) :=
+def tag (r : Region) (loc : Holder) (c : Bool) : Op (Input × D) :=
   diagonal fun x => if readClosed r loc x.1 = c then 1 else 0
 
 omit [Fintype D] in
 theorem read_tag (r : Region) (loc : Holder) (c : Bool) :
     tag D r loc c = sector D c := by cases r <;> rfl
 
-variable (M : StarSubalgebra ℂ (Operator (Input × D)))
+variable (M : StarSubalgebra ℂ (Op (Input × D)))
 
 /-- Only local access to the copied bit and commutation with the opposite
 copy are needed. No specification of the within-sector data algebra. -/
@@ -7352,11 +7350,11 @@ def coarse : Label → Input
   | .inl g => g
   | .inr _ => none
 
-def readout (loc : Holder) (d : D) (ρ : Operator (Input × D)) :=
+def readout (loc : Holder) (d : D) (ρ : Op (Input × D)) :=
   ∑ y, (ρ * effect (lift h₀ h₁ D loc).branches y).trace •
-    (Matrix.single (coarse y,d) (coarse y,d) 1 : Operator (Input × D))
+    (Matrix.single (coarse y,d) (coarse y,d) 1 : Op (Input × D))
 
-theorem trace_identity (loc : Holder) (d : D) (r : Region) (ρ : Operator (Input × D)) :
+theorem trace_identity (loc : Holder) (d : D) (r : Region) (ρ : Op (Input × D)) :
     (readout h₀ h₁ D loc d ρ * current D r).trace =
     (ρ * pull h₀ h₁ D loc (fun y => lanes r y)).trace := by
   rw [readout, pull, Matrix.sum_mul, Matrix.mul_sum, Matrix.trace_sum, Matrix.trace_sum]
@@ -7367,7 +7365,7 @@ theorem trace_identity (loc : Holder) (d : D) (r : Region) (ρ : Operator (Input
   simp [current, Matrix.trace, Matrix.mul_diagonal, Matrix.single_apply, h, mul_comm]
 
 theorem discrete_test (loc : Holder) (d : D) (r : Region) :
-    Predicts IsDensity (M : Set (Operator (Input × D)))
+    Predicts IsDensity (M : Set (Op (Input × D)))
       (fun ρ => (readout h₀ h₁ D loc d ρ * current D r).trace) ↔
         pull h₀ h₁ D loc (fun y => lanes r y) ∈ M := by
   apply discrete_pullback _ (trace_identity h₀ h₁ D loc d r)
@@ -7381,7 +7379,7 @@ theorem discrete_test (loc : Holder) (d : D) (r : Region) :
 
 theorem seed_step (loc : Holder) (r : Region) :
     inputBlock (pull h₀ h₁ D loc (fun y => lanes r y) - current D r) none none =
-      (-(q : ℂ)) • (1 : Operator D) := by
+      (-(q : ℂ)) • (1 : Op D) := by
   rw [predictable_moving_minimum]
   ext i j
   by_cases h : i = j <;> simp [inputBlock, sector, closed, h]
@@ -7389,8 +7387,8 @@ theorem seed_step (loc : Holder) (r : Region) :
 /-- Local data indices L and erased indices R are ordered for the chosen
 cut. The same statement applies in either order and to either history port. -/
 def localBlocks (L R : Type*) [DecidableEq R] (_r : Region) (loc : Holder)
-    (B : Operator (Input × L × R)) : Prop :=
-  ∃ f : (Label × History) → Operator L, ∀ g t i j u v,
+    (B : Op (Input × L × R)) : Prop :=
+  ∃ f : (Label × History) → Op L, ∀ g t i j u v,
     B (g,i,u) (t,j,v) = if g = t ∧ u = v then
       f (visible loc (.inl g) (firstHistory g)) i j else 0
 
@@ -7400,7 +7398,7 @@ theorem block_center (L R : Type*) [DecidableEq L] [DecidableEq R]
     localBlocks L R r loc A ∧ ∀ B, localBlocks L R r loc B → Commute A B := by
   rw [predictable_moving_minimum]
   constructor
-  · refine ⟨fun l => (if closed l.1 then -(q : ℂ) else 1) • (1 : Operator L), ?_⟩
+  · refine ⟨fun l => (if closed l.1 then -(q : ℂ) else 1) • (1 : Op L), ?_⟩
     intro g t i j u v
     by_cases h : g = t
     · subst t
@@ -9048,8 +9046,6 @@ for all physical $X$ and logical $Y$. Every unitary $u\in\mathcal A$ has $B_u^\d
 **Lean 4 (`QBDMathlib.Ch17.DecodedErrorDefs`):**
 
 ```lean
-abbrev Op (I : Type) := Matrix I I ℂ
-
 def tr (X : Op H) := X.trace.re
 
 def State (X : Op H) : Prop := X.PosSemidef ∧ X.trace = 1
@@ -11127,6 +11123,7 @@ public import QBDMathlib.Ch17.RelayEntropyProduct
 
 @[expose] public section
 namespace QBDMathlib.Ch17.Relay.Entropy
+open QBDMathlib.Core.Matrix
 open Matrix Marked QBDMathlib.Ch16 QBDMathlib.Ch16.Cut
 open scoped Kronecker ComplexOrder
 noncomputable section
@@ -11284,6 +11281,7 @@ public import Mathlib.Analysis.Matrix.Order
 
 @[expose] public section
 namespace QBDMathlib.Ch17.Relay.Entropy
+open QBDMathlib.Core.Matrix
 open Matrix Marked QBDMathlib.Ch16 QBDMathlib.Ch16.Cut
 open scoped Kronecker ComplexOrder
 noncomputable section

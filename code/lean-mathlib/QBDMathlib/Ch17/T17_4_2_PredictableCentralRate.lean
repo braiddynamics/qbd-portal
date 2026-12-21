@@ -12,28 +12,28 @@ noncomputable section
 
 variable {D : Type*} [Fintype D] [DecidableEq D]
 
-variable {H K : Operator D}
+variable {H K : Op D}
 
-theorem rate_membership {M : StarSubalgebra ℂ (Operator D)}
+theorem rate_membership {M : StarSubalgebra ℂ (Op D)}
     (h : H.IsHermitian) (k : K.IsHermitian)
-    (p : Predicts RayState (M : Set (Operator D)) (initialMean H K)) :
+    (p : Predicts RayState (M : Set (Op D)) (initialMean H K)) :
     rate H K ∈ M := by
   apply pure_restriction (rate_hermitian h k)
   intro ρ σ hρ hσ a
   simp only [← initial_derivative h]
   exact p ρ σ hρ hσ a
 
-theorem predictable_central_rate {M : StarSubalgebra ℂ (Operator D)}
+theorem predictable_central_rate {M : StarSubalgebra ℂ (Op D)}
     (h : H.IsHermitian) (k : K.IsHermitian)
     (c : ∀ B ∈ M, Commute K B)
-    (p : Predicts IsDensity (M : Set (Operator D)) (initialMean H K)) :
+    (p : Predicts IsDensity (M : Set (Op D)) (initialMean H K)) :
     ∀ t, evolved H K t = K := by
   have hm := rate_membership (M := M) h k
     (fun ρ σ hr hs => p ρ σ (ray_density hr) (ray_density hs))
   exact exponential_conservation h
     (rate_zero_iff.mp (rate_vanishes (c _ (star_mem (s := M) hm))))
 
-theorem predictable_pure_rate {S : Set (Operator D)}
+theorem predictable_pure_rate {S : Set (Op D)}
     (h : H.IsHermitian) (k : K.IsHermitian)
     (c : ∀ B ∈ S, Commute K B)
     (p : Predicts RayState S (initialMean H K)) :

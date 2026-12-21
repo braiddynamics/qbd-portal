@@ -11,7 +11,7 @@ noncomputable section
 
 variable {D : Type*} [Fintype D] [DecidableEq D]
 
-private theorem ray_extension (A B : Operator D)
+private theorem ray_extension (A B : Op D)
     (h : ∀ x : EuclideanSpace ℂ D, ‖x‖ = 1 →
       ⟪A.toEuclideanLin x, x⟫_ℂ = ⟪B.toEuclideanLin x, x⟫_ℂ)
     (x : EuclideanSpace ℂ D) : ⟪A.toEuclideanLin x, x⟫_ℂ = ⟪B.toEuclideanLin x, x⟫_ℂ := by
@@ -23,11 +23,11 @@ private theorem ray_extension (A B : Operator D)
   conv_lhs => rw [← hs, map_smul, inner_smul_left, inner_smul_right, hn]
   conv_rhs => rw [← hs, map_smul, inner_smul_left, inner_smul_right]
 
-theorem hermitian_determination {A B : Operator D} (ha : A.IsHermitian) (hb : B.IsHermitian)
+theorem hermitian_determination {A B : Op D} (ha : A.IsHermitian) (hb : B.IsHermitian)
     (h : ∀ x : EuclideanSpace ℂ D, ‖x‖ = 1 →
       (⟪A.toEuclideanLin x, x⟫_ℂ).re = (⟪B.toEuclideanLin x, x⟫_ℂ).re) :
     A = B := by
-  have realPart (M : Operator D) (hm : M.IsHermitian) (x : EuclideanSpace ℂ D) :
+  have realPart (M : Op D) (hm : M.IsHermitian) (x : EuclideanSpace ℂ D) :
       (⟪M.toEuclideanLin x, x⟫_ℂ).im = 0 := by
     have hs := Matrix.isSymmetric_toEuclideanLin_iff.mpr hm
     rw [hs x x]

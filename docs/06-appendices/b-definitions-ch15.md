@@ -275,6 +275,7 @@ public import QBD.Ch15.L15_1_4_StabilizerConservationCore
 
 namespace QBDMathlib.Ch15
 
+open QBDMathlib.Core.Matrix
 open QBDMathlib.Core.QuantumGates
 open Matrix
 
@@ -449,6 +450,7 @@ public import QBDMathlib.Ch15.Defs
 
 namespace QBDMathlib.Ch15
 
+open QBDMathlib.Core.Matrix
 open QBDMathlib.Core.QuantumGates
 open Matrix
 open scoped BigOperators MatrixOrder ComplexOrder
@@ -1808,6 +1810,7 @@ public import QBDMathlib.Ch15.L15_1_5_BellStabilizerCertification
 
 namespace QBDMathlib.Ch15
 
+open QBDMathlib.Core.Matrix
 open QBDMathlib.Core.QuantumGates
 open Matrix
 open scoped BigOperators
@@ -2058,6 +2061,7 @@ public import QBD.Ch15.L15_2_4_LandauIdentityCore
 
 namespace QBDMathlib.Ch15
 
+open QBDMathlib.Core.Matrix
 open QBD.Ch15
 open QBDMathlib.Core.QuantumGates
 open Matrix
@@ -2268,6 +2272,7 @@ public import Mathlib.Analysis.InnerProductSpace.Adjoint
 
 namespace QBDMathlib.Ch15
 
+open QBDMathlib.Core.Matrix
 open QBDMathlib.Core.QuantumGates
 open Matrix QBD.Ch15
 open scoped BigOperators
@@ -2635,6 +2640,7 @@ public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 
 namespace QBDMathlib.Ch15
 
+open QBDMathlib.Core.Matrix
 open QBDMathlib.Core.QuantumGates
 open MeasureTheory
 
@@ -3816,6 +3822,7 @@ public import QBDMathlib.Ch15.Defs
 
 namespace QBDMathlib.Ch15
 
+open QBDMathlib.Core.Matrix
 open QBDMathlib.Core.QuantumGates
 open Matrix
 open scoped BigOperators
@@ -4003,6 +4010,7 @@ public import QBDMathlib.Ch15.L15_4_2_QuantumTeleportation
 
 namespace QBDMathlib.Ch15
 
+open QBDMathlib.Core.Matrix
 open QBDMathlib.Core.QuantumGates
 open Matrix
 open scoped BigOperators
@@ -4697,6 +4705,7 @@ public import QBDMathlib.Ch15.L15_4_4_BraidTranslationLength
 
 namespace QBDMathlib.Ch15
 
+open QBDMathlib.Core.Matrix
 open MeasureTheory Filter
 open scoped BigOperators Topology
 
@@ -5131,6 +5140,7 @@ public import QBDMathlib.Ch15.L15_4_2_QuantumTeleportation
 
 namespace QBDMathlib.Ch15
 
+open QBDMathlib.Core.Matrix
 open QBDMathlib.Core.QuantumGates
 open Matrix
 open scoped BigOperators ComplexOrder
@@ -5673,6 +5683,7 @@ public import QBDMathlib.Ch15.L15_5_5_SubEnsembleCorrelationSorting
 
 namespace QBDMathlib.Ch15
 
+open QBDMathlib.Core.Matrix
 open QBDMathlib.Core.QuantumGates
 open Matrix
 open scoped BigOperators

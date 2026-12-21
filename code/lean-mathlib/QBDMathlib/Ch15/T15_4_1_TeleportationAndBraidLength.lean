@@ -7,6 +7,7 @@ public import QBDMathlib.Ch15.L15_4_4_BraidTranslationLength
 
 namespace QBDMathlib.Ch15
 
+open QBDMathlib.Core.Matrix
 open MeasureTheory Filter
 open scoped BigOperators Topology
 

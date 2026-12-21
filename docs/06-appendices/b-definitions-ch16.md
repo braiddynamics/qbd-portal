@@ -211,6 +211,7 @@ public import QBDMathlib.Ch16.Defs
 @[expose] public section
 
 namespace QBDMathlib.Ch16
+open QBDMathlib.Core.Matrix
 open Matrix
 
 theorem tensor_adjoint (A : Matrix m n ℂ) (B : Matrix p q ℂ) :
@@ -621,6 +622,7 @@ public import Mathlib.LinearAlgebra.Matrix.Charpoly.Basic
 @[expose] public section
 
 namespace QBDMathlib.Ch16
+open QBDMathlib.Core.Matrix
 open Matrix
 open scoped BigOperators
 
@@ -1749,6 +1751,7 @@ public import QBDMathlib.Ch16.L16_1_7_PlanarDualCut
 @[expose] public section
 
 namespace QBDMathlib.Ch16
+open QBDMathlib.Core.Matrix
 open Filter Set Matrix
 open scoped Topology BigOperators
 
@@ -3919,6 +3922,7 @@ public import QBDMathlib.Ch16.L16_1_5_CodeModelEntropy
 @[expose] public section
 
 namespace QBDMathlib.Ch16
+open QBDMathlib.Core.Matrix
 open Matrix
 
 noncomputable def appendBell [DecidableEq L] [DecidableEq R] (D : ℕ) :
@@ -4253,6 +4257,7 @@ public import QBDMathlib.Ch16.L16_4_3_ComplementErasureDecoupling
 @[expose] public section
 
 namespace QBDMathlib.Ch16
+open QBDMathlib.Core.Matrix
 open Matrix
 
 def wedgeOperator [Fintype L] (D : ℕ) (W : Matrix A (L × Fin D) ℂ)
@@ -4416,6 +4421,7 @@ public import QBDMathlib.Ch16.L16_4_4_WedgeOperatorPushing
 @[expose] public section
 
 namespace QBDMathlib.Ch16
+open QBDMathlib.Core.Matrix
 open Matrix
 
 def referenceBlock (τ : Matrix (F × A) (F × A) ℂ) (f f' : F) : Matrix A A ℂ :=
@@ -7466,7 +7472,6 @@ abbrev L (s : S) := Fin (c.l s)
 abbrev R (s : S) := Fin (c.r s)
 abbrev D (s : S) := Fin (c.d s)
 abbrev Logical := Σ s, L c s × R c s
-abbrev Op (I : Type*) := Matrix I I ℂ
 def leftRange (s : S) := c.W s * (c.W s)ᴴ
 def rightRange (s : S) := c.V s * (c.V s)ᴴ
 def amp (s : S) (k : D c s) : ℂ := Real.sqrt (c.μ s k)
@@ -7959,6 +7964,7 @@ public import QBDMathlib.Ch16.L16_7_3_EncoderIsometry
 @[expose] public section
 
 namespace QBDMathlib.Ch16.Cut
+open QBDMathlib.Core.Matrix
 open Matrix
 open scoped Kronecker
 noncomputable section
@@ -8184,6 +8190,7 @@ public import QBDMathlib.Ch16.L16_7_4_SectorErasure
 @[expose] public section
 
 namespace QBDMathlib.Ch16.Cut
+open QBDMathlib.Core.Matrix
 open Matrix
 open scoped Kronecker
 noncomputable section
@@ -8813,6 +8820,7 @@ public import QBDMathlib.Ch16.L16_7_7_OrthogonalMixture
 @[expose] public section
 
 namespace QBDMathlib.Ch16.Cut
+open QBDMathlib.Core.Matrix
 open Matrix
 open scoped Kronecker
 noncomputable section
@@ -9128,6 +9136,7 @@ public import QBDMathlib.Ch16.SectorRecoveryDefs
 @[expose] public section
 
 namespace QBDMathlib.Ch16.Cut
+open QBDMathlib.Core.Matrix
 open Matrix
 open scoped Kronecker ComplexOrder
 noncomputable section
@@ -9588,6 +9597,7 @@ public import QBDMathlib.Ch16.L16_8_5_SuccessEffect
 @[expose] public section
 
 namespace QBDMathlib.Ch16.Cut
+open QBDMathlib.Core.Matrix
 open Matrix
 open scoped Kronecker ComplexOrder
 noncomputable section
@@ -10141,6 +10151,7 @@ public import QBDMathlib.Ch16.L16_8_7_MutualCommutants
 @[expose] public section
 
 namespace QBDMathlib.Ch16.Cut
+open QBDMathlib.Core.Matrix
 open Matrix
 open scoped Kronecker ComplexOrder
 noncomputable section

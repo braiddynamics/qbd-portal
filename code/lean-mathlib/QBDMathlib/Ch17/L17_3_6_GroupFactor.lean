@@ -40,7 +40,7 @@ theorem group_factor {P : Table G G} {g : G → B} (hg : Function.Surjective g)
 theorem grouped_pullback {P : Table G G} {g : G → B} {Q : Table B B}
     (hs : GroupOverlap P g)
     (he : Matrix.of P.p * aggregation g = aggregation g * Matrix.of Q.p)
-    {Φ : Channel G G} (h : Calibrated P Φ) (ρ : Operator G) :
+    {Φ : Channel G G} (h : Calibrated P Φ) (ρ : Op G) :
     groupMass g (Φ.map ρ) = groupMass g ρ ᵥ* groupKernel Q := by
   funext b
   rw [forced_group_mass h hs]

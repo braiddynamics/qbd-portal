@@ -1,5 +1,6 @@
 module
 
+public import QBDMathlib.Core.Matrix
 public import QBDMathlib.Core.QuantumGates
 public import Mathlib.Analysis.Matrix.Order
 public import Mathlib.LinearAlgebra.Matrix.Kronecker
@@ -9,6 +10,7 @@ public import Mathlib.Tactic
 
 namespace QBDMathlib.Ch15
 
+open QBDMathlib.Core.Matrix
 open QBDMathlib.Core.QuantumGates
 open Matrix
 open scoped BigOperators
@@ -17,11 +19,6 @@ abbrev Qubit := Fin 2
 abbrev PairIndex := Qubit × Qubit
 abbrev OneQubit := Matrix Qubit Qubit ℂ
 abbrev TwoQubit := Matrix PairIndex PairIndex ℂ
-
-def tensor {m n p q : Type*} (A : Matrix m n ℂ) (B : Matrix p q ℂ) :
-    Matrix (m × p) (n × q) ℂ := Matrix.kroneckerMap (· * ·) A B
-
-local infixr:70 " ⊗ₘ " => tensor
 
 theorem tensor_mul {m n : Type*} [Fintype m] [Fintype n]
     (A C : Matrix m m ℂ) (B D : Matrix n n ℂ) :

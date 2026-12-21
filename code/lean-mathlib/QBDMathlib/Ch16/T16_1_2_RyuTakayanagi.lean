@@ -8,6 +8,7 @@ public import QBDMathlib.Ch16.L16_1_7_PlanarDualCut
 @[expose] public section
 
 namespace QBDMathlib.Ch16
+open QBDMathlib.Core.Matrix
 open Filter Set Matrix
 open scoped Topology BigOperators
 

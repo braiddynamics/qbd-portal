@@ -1,6 +1,7 @@
 module
 
 public import QBDMathlib.Ch16.L16_1_5_CodeModelEntropy
+public import QBDMathlib.Core.Matrix
 public import Mathlib.Analysis.Matrix.PosDef
 public import Mathlib.LinearAlgebra.Matrix.Rank
 
@@ -35,7 +36,6 @@ abbrev L (s : S) := Fin (c.l s)
 abbrev R (s : S) := Fin (c.r s)
 abbrev D (s : S) := Fin (c.d s)
 abbrev Logical := Σ s, L c s × R c s
-abbrev Op (I : Type*) := Matrix I I ℂ
 def leftRange (s : S) := c.W s * (c.W s)ᴴ
 def rightRange (s : S) := c.V s * (c.V s)ᴴ
 def amp (s : S) (k : D c s) : ℂ := Real.sqrt (c.μ s k)

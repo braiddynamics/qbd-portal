@@ -6,6 +6,7 @@ public import QBDMathlib.Ch16.L16_8_7_MutualCommutants
 @[expose] public section
 
 namespace QBDMathlib.Ch16.Cut
+open QBDMathlib.Core.Matrix
 open Matrix
 open scoped Kronecker ComplexOrder
 noncomputable section

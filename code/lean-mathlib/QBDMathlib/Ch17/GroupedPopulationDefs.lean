@@ -11,7 +11,7 @@ noncomputable section
 
 variable {G B : Type*} [Fintype G] [Fintype B] [DecidableEq G] [DecidableEq B]
 
-def groupMass (g : G → B) (ρ : Operator G) (b : B) : ℂ :=
+def groupMass (g : G → B) (ρ : Op G) (b : B) : ℂ :=
   ∑ y with g y = b, ρ y y
 
 def groupRow (P : Table G G) (g : G → B) (i : G) (b : B) : ℝ :=
@@ -31,7 +31,7 @@ def groupKernel (Q : Table B B) : Matrix B B ℂ :=
 
 abbrev TestedStep (P : Table G G) := {Φ : Channel G G // Calibrated P Φ}
 
-def evolve {P : Table G G} (xs : List (TestedStep P)) (ρ : Operator G) : Operator G :=
+def evolve {P : Table G G} (xs : List (TestedStep P)) (ρ : Op G) : Op G :=
   xs.foldl (fun σ Φ => Φ.val.map σ) ρ
 
 def GroupPrediction (P : Table G G) (g : G → B) : Prop :=

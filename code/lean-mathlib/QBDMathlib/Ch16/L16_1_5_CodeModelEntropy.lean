@@ -7,6 +7,7 @@ public import Mathlib.LinearAlgebra.Matrix.Charpoly.Basic
 @[expose] public section
 
 namespace QBDMathlib.Ch16
+open QBDMathlib.Core.Matrix
 open Matrix
 open scoped BigOperators
 

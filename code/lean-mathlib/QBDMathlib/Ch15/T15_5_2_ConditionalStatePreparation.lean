@@ -6,6 +6,7 @@ public import QBDMathlib.Ch15.L15_5_5_SubEnsembleCorrelationSorting
 
 namespace QBDMathlib.Ch15
 
+open QBDMathlib.Core.Matrix
 open QBDMathlib.Core.QuantumGates
 open Matrix
 open scoped BigOperators

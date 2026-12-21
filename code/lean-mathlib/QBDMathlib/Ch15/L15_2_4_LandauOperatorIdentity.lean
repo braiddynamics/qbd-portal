@@ -7,6 +7,7 @@ public import QBD.Ch15.L15_2_4_LandauIdentityCore
 
 namespace QBDMathlib.Ch15
 
+open QBDMathlib.Core.Matrix
 open QBD.Ch15
 open QBDMathlib.Core.QuantumGates
 open Matrix

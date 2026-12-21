@@ -5,6 +5,7 @@ public import QBDMathlib.Ch16.L16_7_7_OrthogonalMixture
 @[expose] public section
 
 namespace QBDMathlib.Ch16.Cut
+open QBDMathlib.Core.Matrix
 open Matrix
 open scoped Kronecker
 noncomputable section

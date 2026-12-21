@@ -7,6 +7,7 @@ public import QBD.Ch15.L15_1_4_StabilizerConservationCore
 
 namespace QBDMathlib.Ch15
 
+open QBDMathlib.Core.Matrix
 open QBDMathlib.Core.QuantumGates
 open Matrix
 

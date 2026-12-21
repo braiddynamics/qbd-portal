@@ -5,6 +5,7 @@ public import QBDMathlib.Ch16.L16_8_5_SuccessEffect
 @[expose] public section
 
 namespace QBDMathlib.Ch16.Cut
+open QBDMathlib.Core.Matrix
 open Matrix
 open scoped Kronecker ComplexOrder
 noncomputable section

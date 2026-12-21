@@ -5,6 +5,7 @@ public import QBDMathlib.Ch16.L16_4_4_WedgeOperatorPushing
 @[expose] public section
 
 namespace QBDMathlib.Ch16
+open QBDMathlib.Core.Matrix
 open Matrix
 
 def referenceBlock (τ : Matrix (F × A) (F × A) ℂ) (f f' : F) : Matrix A A ℂ :=

@@ -8,6 +8,7 @@ public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 
 namespace QBDMathlib.Ch15
 
+open QBDMathlib.Core.Matrix
 open QBDMathlib.Core.QuantumGates
 open MeasureTheory
 

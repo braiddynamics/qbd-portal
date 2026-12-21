@@ -77,7 +77,7 @@ theorem topological_fault_tolerance [DecidableEq V] [Fintype N] [DecidableEq N] 
       (∀ t, t ≠ s → R.projector t * E * code = 0) →
       R.projector s * E * code = E * code → R.inverse s * E * code = code →
       R.channel (E * ρ * E.conjTranspose) = ρ) ∧
-    (∀ p : I, ∀ ψ : N → ℂ, dotProduct (star ψ) ψ = 1 → ∀ output : ℕ → Operator N,
+    (∀ p : I, ∀ ψ : N → ℂ, dotProduct (star ψ) ψ = 1 → ∀ output : ℕ → Op N,
       (∀ j, (output j).PosSemidef) → (∀ j ≤ 1, output j = pureDensity ψ) →
       1 - (n.choose 2 : ℝ) * (p : ℝ)^2 ≤ pureOverlap ψ (iidRecoveredState n p output)) ∧
     (∀ p : ℝ, 0 ≤ p → p ≤ 1 → 1 - (n.choose 2 : ℝ) * p^2 ≤ successfulMass n p) ∧

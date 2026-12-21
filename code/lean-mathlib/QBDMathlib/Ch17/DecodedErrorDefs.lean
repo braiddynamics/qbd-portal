@@ -1,4 +1,5 @@
 module
+public import QBDMathlib.Core.Matrix
 public import Mathlib.Analysis.CStarAlgebra.Matrix
 public import Mathlib.Analysis.CStarAlgebra.Unitary.Span
 public import Mathlib.Analysis.Matrix.Order
@@ -14,8 +15,6 @@ open scoped ComplexOrder MatrixOrder
 
 variable {H K L : Type} [Fintype H] [Fintype K] [Fintype L]
   [DecidableEq H] [DecidableEq K] [DecidableEq L]
-
-abbrev Op (I : Type) := Matrix I I ℂ
 
 def tr (X : Op H) := X.trace.re
 

@@ -11,7 +11,7 @@ noncomputable section
 
 variable {G Y : Type*} [Fintype G] [Fintype Y] [DecidableEq G]
 
-def equalPair (i j : G) : Operator G :=
+def equalPair (i j : G) : Op G :=
   let v : G → ℂ := fun k => (if k = i then 1 else 0) + (if k = j then 1 else 0)
   (2 : ℂ)⁻¹ • vecMulVec v (star v)
 
