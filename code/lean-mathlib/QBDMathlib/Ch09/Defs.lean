@@ -1,5 +1,6 @@
 module
 
+public import QBDMathlib.Ch08.Defs
 public import Mathlib.Tactic
 public import Mathlib.LinearAlgebra.Matrix.Notation
 public import Mathlib.Algebra.Lie.Matrix
@@ -11,6 +12,8 @@ public import Mathlib.LinearAlgebra.Matrix.Trace
 @[expose] public section
 
 namespace QBDMathlib.Ch09
+
+open QBDMathlib.Ch08 (E)
 
 attribute [local instance 100] LieRing.ofAssociativeRing
 
@@ -35,8 +38,6 @@ def su5 : LieSubalgebra ℝ M5 where
     · change (a * b - b * a).trace = 0
       rw [Matrix.trace_sub, Matrix.trace_mul_comm a b, sub_self]
 
-def E (i j : Fin 5) : M5 := Matrix.single i j 1
-
 @[simp] theorem E_apply (i j a b : Fin 5) :
     E i j a b = if i.val = a.val ∧ j.val = b.val then 1 else 0 := by
   simp only [E, Matrix.single_apply, Fin.ext_iff]
@@ -48,13 +49,14 @@ def E (i j : Fin 5) : M5 := Matrix.single i j 1
   ext a b
   simp [Matrix.conjTranspose_apply, E_apply, and_comm]
 
-def F (i j : Fin 5) : M5 := E i j - E j i
+/-- Adjacent exchange generator, specialized from `QBDMathlib.Ch08.X`. -/
+abbrev X (k : Fin 4) : M5 := QBDMathlib.Ch08.X k.castSucc k.succ
 
-def X (k : Fin 4) : M5 := E k.castSucc k.succ + E k.succ k.castSucc
+/-- Adjacent diagonal imbalance, specialized from `QBDMathlib.Ch08.Z`. -/
+abbrev Z (k : Fin 4) : M5 := QBDMathlib.Ch08.Z k.castSucc k.succ
 
-def Z (k : Fin 4) : M5 := E k.castSucc k.castSucc - E k.succ k.succ
-
-def Y (k : Fin 4) : M5 := (-Complex.I) • F k.castSucc k.succ
+/-- Adjacent antisymmetric generator, specialized from `QBDMathlib.Ch08.Y`. -/
+abbrev Y (k : Fin 4) : M5 := QBDMathlib.Ch08.Y k.castSucc k.succ
 
 end
 

@@ -10,6 +10,8 @@ public import Mathlib.Analysis.Normed.Algebra.MatrixExponential
 
 namespace QBDMathlib.Ch09
 
+open QBDMathlib.Ch08 (E F)
+
 open Matrix
 open scoped Matrix Norms.Operator
 
@@ -52,9 +54,10 @@ theorem exchange_imbalance_commutator (k : Fin 4) :
       simp [E, Matrix.single_mul_single_same]
     · simp [E, hbc, Matrix.single_mul_single_of_ne (1 : ℂ) a b c hbc (1 : ℂ)]
   change (Complex.I • X k) * (Complex.I • Z k) - (Complex.I • Z k) * (Complex.I • X k) = _
-  simp only [Matrix.smul_mul, Matrix.mul_smul, smul_smul, Y, mul_neg,
+  simp only [Matrix.smul_mul, Matrix.mul_smul, smul_smul, Y, QBDMathlib.Ch08.Y, mul_neg,
     Complex.I_mul_I, neg_neg, one_smul, neg_one_smul]
-  simp [X, Z, F, Matrix.add_mul, Matrix.mul_add, Matrix.sub_mul, Matrix.mul_sub, mul, h, h.symm]
+  simp [X, Z, F, QBDMathlib.Ch08.X, QBDMathlib.Ch08.Z, Matrix.add_mul, Matrix.mul_add,
+    Matrix.sub_mul, Matrix.mul_sub, mul, h, h.symm]
   module
 
 section Exponential

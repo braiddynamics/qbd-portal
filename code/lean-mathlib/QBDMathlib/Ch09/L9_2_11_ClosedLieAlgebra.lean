@@ -1,6 +1,7 @@
 module
 
 public import QBDMathlib.Ch09.Defs
+public import QBDMathlib.Ch08.L8_2_8_SwapOnlyClosure
 
 @[expose] public section
 
@@ -12,25 +13,20 @@ set_option maxRecDepth 4000
 
 namespace QBDMathlib.Ch09
 
+open QBDMathlib.Ch08 (E)
+
+attribute [local simp] QBDMathlib.Ch08.F QBDMathlib.Ch08.S QBDMathlib.Ch08.X
+
 abbrev M := M5
 
-def realSkew : LieSubalgebra ℝ M where
-  carrier := {a | a.transpose = -a ∧ ∀ i j, (a i j).im = 0}
-  zero_mem' := by simp
-  add_mem' := by
-    intro a b ha hb
-    exact ⟨by simp [Matrix.transpose_add, ha.1, hb.1, add_comm], by simpa using fun i j => show ((a + b) i j).im = 0 by simp [ha.2, hb.2]⟩
-  smul_mem' := by
-    intro r a ha
-    exact ⟨by simp [Matrix.transpose_smul, ha.1], by simpa using fun i j => show ((r • a) i j).im = 0 by simp [ha.2]⟩
-  lie_mem' := by
-    intro a b ha hb
-    constructor
-    · change (a * b - b * a).transpose = -(a * b - b * a)
-      simp [Matrix.transpose_sub, Matrix.transpose_mul, ha.1, hb.1]
-    · intro i j
-      change ((a * b - b * a) i j).im = 0
-      simp [Matrix.mul_apply, Complex.mul_im, ha.2, hb.2]
+/-- Ordinary real skew-symmetric matrices, specialized to `n = 5`. -/
+abbrev realSkew : LieSubalgebra ℝ M := QBDMathlib.Ch08.realSkew 5
+
+/-- Antisymmetric generator, specialized to `n = 5`. -/
+abbrev F (i j : Fin 5) : M := QBDMathlib.Ch08.F i j
+
+/-- Symmetric exchange generator, specialized to `n = 5`. -/
+abbrev S (i j : Fin 5) : M := QBDMathlib.Ch08.S i j
 
 def phase (i : Fin 5) : ℂ := match i.val with
   | 0 => 1
@@ -73,8 +69,6 @@ def twistedSo : LieSubalgebra ℝ M where
 
 
 open scoped Matrix
-
-def S (i j : Fin 5) : M := Complex.I • (E i j + E j i)
 
 def H (i : Fin 5) : M := Complex.I • (E i i - E 4 4)
 
