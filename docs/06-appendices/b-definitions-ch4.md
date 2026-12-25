@@ -1730,7 +1730,7 @@ Section 4.2.9.2 formalizes the properties of the QBD type-theoretic regarding va
 :::
 
 **I. The Structural Hypothesis**
-The collection of internal causal paths ($\mathbf{Caus}_t$) and global historical embeddings ($\mathbf{Hist}$) are asserted to satisfy the rigorous Eilenberg-Mac Lane axioms required to define a Category <Cite id="A.42" label="(Eilenberg & Mac Lane, 1945)" />.
+The collection of internal causal paths ($\mathbf{Caus}_t$) and global historical embeddings ($\mathbf{Hist}$) are asserted to satisfy the rigorous Eilenberg-Mac Lane axioms required to define a Category <Cite id="A.53" label="(Eilenberg & Mac Lane, 1945)" />.
 
 **II. The Verification Chain**
 1.  **Identity for $\mathbf{Caus}_t$** <Ref id="4.2.2" label="§4.2.2" /> and **Identity for $\mathbf{Hist}$** <Ref id="4.2.5" label="§4.2.5" />: Verification of the neutral elements establishes that the trivial path in $\mathbf{Caus}_t$ serves as the identity on nodes and the identity function in $\mathbf{Hist}$ serves as the identity on graphs.
@@ -4140,7 +4140,7 @@ Section 4.5.6 formalizes the properties of the QBD lemma regarding addition prob
 
 **I. Thermodynamic Factor and Barrierless Condition**
 
-Let $T>0$ and let the clipped exponential Metropolis-Hastings acceptance factor <Cite id="A.93" label="(Metropolis et al., 1953)" /> <Cite id="A.64" label="(Hastings, 1970)" /> be
+Let $T>0$ and let the clipped exponential Metropolis-Hastings acceptance factor <Cite id="A.121" label="(Metropolis et al., 1953)" /> <Cite id="A.82" label="(Hastings, 1970)" /> be
 
 $$
 P_{thermo}=\min\{1,e^{-\Delta F/T}\},\qquad

@@ -7093,7 +7093,7 @@ $$
 \end{aligned}
 $$
 
-For comparison use the $90\%$ confidence lower limit $L=2.4\times10^{34}\,\mathrm{yr}$ for this channel <Cite id="A.130" label="(Takenaka et al., 2020)" />.
+For comparison use the $90\%$ confidence lower limit $L=2.4\times10^{34}\,\mathrm{yr}$ for this channel <Cite id="A.167" label="(Takenaka et al., 2020)" />.
 
 **II. Modeled Action and Rate**
 
@@ -8637,7 +8637,7 @@ $$
 
 **IV. Oscillation Comparison**
 
-The atmospheric benchmark is a difference of squared masses, $|\Delta m^2|\simeq2.4\times10^{-3}\,\mathrm{eV}^2$ <Cite id="A.140" label="(Wester et al., 2024)" />.
+The atmospheric benchmark is a difference of squared masses, $|\Delta m^2|\simeq2.4\times10^{-3}\,\mathrm{eV}^2$ <Cite id="A.177" label="(Wester et al., 2024)" />.
 
 Its square root is $\sqrt{2.4\times10^{-3}}\,\mathrm{eV}\simeq0.0490\,\mathrm{eV}$. If a modeled mass $m_i$ is assigned to the lighter member of that pair, the other member must satisfy
 

@@ -3158,7 +3158,7 @@ More generally, for a code with projector $P$, the criterion in **Minimum Weight
 
 **II. Explicit Distance-Three Benchmark**
 
-For a separate seven-edge CSS fixture based on the seven-qubit code <Cite id="A.127" label="(Steane, 1996)" />, choose $H_X=H_Z=M$ with columns $\boldsymbol e_1,\boldsymbol e_2,\boldsymbol e_1+\boldsymbol e_2,\boldsymbol e_3,\boldsymbol e_1+\boldsymbol e_3,\boldsymbol e_2+\boldsymbol e_3,\boldsymbol e_1+\boldsymbol e_2+\boldsymbol e_3$. Thus
+For a separate seven-edge CSS fixture based on the seven-qubit code <Cite id="A.164" label="(Steane, 1996)" />, choose $H_X=H_Z=M$ with columns $\boldsymbol e_1,\boldsymbol e_2,\boldsymbol e_1+\boldsymbol e_2,\boldsymbol e_3,\boldsymbol e_1+\boldsymbol e_3,\boldsymbol e_2+\boldsymbol e_3,\boldsymbol e_1+\boldsymbol e_2+\boldsymbol e_3$. Thus
 
 $$
 M=\begin{pmatrix}
@@ -7677,7 +7677,7 @@ Section 10.9.3 formalizes the properties of the QBD lemma regarding solovay-kita
 
 **I. Dense Instruction Set and Refinement**
 
-Let the finite gate set be inverse closed and dense in the stated sense (**Solovay-Kitaev Density** <Ref id="10.9.3" label="§10.9.3" />). This is the instruction-set hypothesis for the approximation argument, separate from the construction of Clifford operations (**Clifford Generation** <Ref id="10.9.2" label="§10.9.2" />). Compactness and density give a finite net at a fixed base error $\epsilon_0$. The balanced-commutator refinement has the error and length bounds $\epsilon_{j+1}\le C\epsilon_j^{3/2}$ and $L_{j+1}\le5L_j$ for some fixed $C>0$. The factor five counts the previous approximation and the four factors of the correction commutator <Cite id="A.36" label="(Dawson & Nielsen, 2006)" />.
+Let the finite gate set be inverse closed and dense in the stated sense (**Solovay-Kitaev Density** <Ref id="10.9.3" label="§10.9.3" />). This is the instruction-set hypothesis for the approximation argument, separate from the construction of Clifford operations (**Clifford Generation** <Ref id="10.9.2" label="§10.9.2" />). Compactness and density give a finite net at a fixed base error $\epsilon_0$. The balanced-commutator refinement has the error and length bounds $\epsilon_{j+1}\le C\epsilon_j^{3/2}$ and $L_{j+1}\le5L_j$ for some fixed $C>0$. The factor five counts the previous approximation and the four factors of the correction commutator <Cite id="A.47" label="(Dawson & Nielsen, 2006)" />.
 
 **II. Solving the Error and Length Bounds**
 
@@ -7871,7 +7871,7 @@ T^2=\operatorname{diag}(1,i)=S,\qquad
 =P_0\otimes I+P_1\otimes X=\operatorname{CNOT},
 $$
 
-where $P_a=|a\rangle\langle a|$ on the control. Together with $H$ these generate the logical Clifford group modulo overall phase <Cite id="A.57" label="(Gottesman, 1997)" />.
+where $P_a=|a\rangle\langle a|$ on the control. Together with $H$ these generate the logical Clifford group modulo overall phase <Cite id="A.73" label="(Gottesman, 1997)" />.
 
 **II. Density of the Admitted Gate Set**
 
@@ -7897,7 +7897,7 @@ Use the local determinant-one representatives $\widehat H=iH$, $\widehat T=e^{-i
 
 **IV. Gate Length at Fixed Register Size**
 
-For this inverse-closed dense finite instruction set, **Solovay-Kitaev Density** <Ref id="10.9.3" label="§10.9.3" /> uses $\epsilon_{j+1}\le C\epsilon_j^{3/2}$ and $L_{j+1}\le5L_j$ <Cite id="A.36" label="(Dawson & Nielsen, 2006)" />. With $\delta_0=C^2\epsilon_0<1$,
+For this inverse-closed dense finite instruction set, **Solovay-Kitaev Density** <Ref id="10.9.3" label="§10.9.3" /> uses $\epsilon_{j+1}\le C\epsilon_j^{3/2}$ and $L_{j+1}\le5L_j$ <Cite id="A.47" label="(Dawson & Nielsen, 2006)" />. With $\delta_0=C^2\epsilon_0<1$,
 
 $$
 \epsilon_j\le C^{-2}\delta_0^{(3/2)^j},\qquad L_j\le5^jL_0 .

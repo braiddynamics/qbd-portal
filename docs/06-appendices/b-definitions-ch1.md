@@ -7,76 +7,43 @@ This appendix serves as a centralized, rigorous catalog of the foundational math
 
 ---
 
-### 1.1.5 Axiom of Choice {#1.1.5}
+### 1.1.6 Principle: Constrained Axiomatic Pluralism {#1.1.6}
 
-:::info[**Acceptance of Non-Constructive Principles based on Systemic Fertility**]
+:::info[**Constrained Axiomatic Pluralism ($\mathrm{CAP}$) and the Criteria of Methodological Warrant**]
 :::
 
-If the debate over the parallel postulate marked the birth of a new view on axioms, the controversy surrounding the Axiom of Choice represents its full maturation. Here, the justification for adopting a foundational principle is almost entirely divorced from physical intuition or self-evidence, resting instead on the internal coherence and sheer utility of the mathematical system it enables.
+The coherentism defended here is primarily an account of **Tier 2 warrant** (*methodological justification*) rather than a general theory of mathematical truth. It does not claim that systemic coherence alone establishes the metaphysical truth of axioms under a single interpretation. Rather, coherence supplies comparative, defeasible warrant for adopting formal frameworks and may contribute to Tier 3 epistemic justification when supplemented by domain-appropriate constraints (such as empirical adequacy in physics).
 
-**Introducing the Axiom of Choice**
+**Criteria, Desiderata, and Domain Constraints**
 
-First formulated by Ernst Zermelo in 1904, the Axiom of Choice states that for any collection of non-empty sets, there exists a function (a "choice function") that selects exactly one element from each set. For a finite collection, this is provable from more basic axioms. The power and controversy of AC arise when dealing with infinite collections. Bertrand Russell's famous analogy clarifies its nature:
+Within $\mathfrak{D} = (\mathcal{L}, \mathcal{A}_{\mathrm{ax}}, \mathcal{I})$, comparative evaluation of a candidate axiomatic basis $\mathcal{A}_{\mathrm{ax}}$ is structured by three primary methodological criteria, two supporting considerations, and an independent external constraint for empirical domains:
 
-  * Given an infinite collection of pairs of shoes, one can define a choice function ("for each pair, choose the left shoe").
-  * But for an infinite collection of pairs of socks, where the two members of a pair are indistinguishable, no such defining rule exists.
+1. **Rational Evidence of Consistency or Non-Triviality (Primary Threshold Criterion):** For classical deductive systems, consistency ($\mathcal{A}_{\mathrm{ax}} \nvdash \bot$) is an indispensable threshold condition, since an inconsistent classical theory proves every formula and collapses into triviality. Because Gödel's Second Incompleteness Theorem rules out internal consistency proofs for sufficiently strong effectively axiomatized theories, this threshold must be formulated epistemically as *rational confidence in consistency*, supported meta-systemically by relative consistency proofs, model constructions, proof-theoretic reductions, and sustained contradiction-free use. Extending the framework to non-classical and paraconsistent logics (where inconsistency need not entail explosion) naturally generalizes this threshold to *non-triviality* ($\exists \phi \in \mathrm{WFF}(\mathcal{L}),\, \mathcal{A}_{\mathrm{ax}} \nvdash \phi$) and appropriate inferential discipline.
+2. **Conceptual Parsimony (Primary Comparative Criterion):** Simplicity cannot be measured by counting axioms, since logically equivalent bases such as $\{P, Q, R\}$ and $\{P \land Q \land R\}$ differ in cardinality without differing in deductive content. Parsimony instead tracks *conceptual economy*: minimizing primitive notions, ontological commitments, and structural complexity relative to explanatory and unifying scope.
+3. **Deductive Fertility (Primary Comparative Criterion):** Fertility must be sharply distinguished from mere *deductive strength*. Adding axioms to a classical theory cannot diminish its deductive closure ($\operatorname{Cn}(T) \subseteq \operatorname{Cn}(T \cup \{a\})$), and adding any previously non-derivable axiom strictly enlarges it, yet increased deductive strength need not constitute increased mathematical fertility. Deductive fertility specifically tracks *significant* consequences: unifying disparate mathematical structures, generalizing established theorems cleanly, resolving independently formulated open problems, and opening productive lines of investigation (as illustrated by $\mathrm{AC}$).
+4. **Architectural Independence (Methodological Desideratum):** An axiomatic basis is logically independent when $\mathcal{A}_{\mathrm{ax}} \setminus \{a\} \nvdash a$ for every $a \in \mathcal{A}_{\mathrm{ax}}$. Because $\{P, Q\}$ and $\{P, Q, P \land Q\}$ generate identical theories, and standard presentations of $\mathrm{ZFC}$ routinely list Pairing and Empty Set despite their derivability from other axioms, independence is a property of an axiomatic presentation rather than a necessary condition of theoretical legitimacy. It serves as a desirable architectural virtue aligned with clarity and parsimony.
+5. **Intrinsic Conceptual Plausibility (Defeasible Coherence Constraint):** Candidate axioms are often evaluated by their fit with antecedently grasped mathematical concepts, such as the iterative conception of sets. Within methodological coherentism, intrinsic plausibility is neither dismissed nor treated as an independent foundational source of non-inferential warrant; rather, it functions *within* the holistic web as a defeasible coherence check measuring alignment with an evolving conceptual network, open to revision when overarching systemic considerations outweigh intuitive comfort.
+6. **Empirical Adequacy (Independent Domain-Specific Constraint):** When an axiomatic framework is proposed as a physical theory, internal coherence and deductive fertility are insufficient. Empirical science imposes an independent external constraint encompassing observational fit, experimental testability, and predictive success. Separating empirical adequacy from deductive fertility acknowledges that a theory can be mathematically fertile while empirically inadequate, or empirically accurate without generating an expansive pure-mathematical research program.
 
-AC asserts that a choice function nevertheless exists, even if it cannot be constructed or explicitly defined.
+:::tip[**Definition: Constrained Axiomatic Pluralism ($\mathrm{CAP}$)**]
 
-**Controversy and Counterintuitive Consequences**
+Let $W(T \mid D, G, E)$ denote the proposition that a candidate axiomatic theory $T$ possesses positive, defeasible *methodological warrant* for adoption relative to a domain of inquiry $D$, a set of methodological objectives $G$, and available justificatory evidence $E$ (covering evidence of consistency or non-triviality, comparative virtues, and domain-specific constraints). **Constrained axiomatic pluralism** is the normative thesis that:
 
-This non-constructive character is the primary source of objection to AC, particularly from mathematicians of the constructivist and intuitionist schools, for whom "to exist" means "to be constructible". The axiom's acceptance leads to a number of deeply counterintuitive results that challenge physical understanding. The most famous of these is the Banach-Tarski paradox, which demonstrates that a solid sphere can be decomposed into a finite number of non-overlapping pieces, which can then be reassembled by rigid motions to form two solid spheres, each identical in size to the original. This result appears to violate the conservation of volume, but the paradox is resolved by noting that the "pieces" involved are so complex that they are non-measurable, as they cannot be assigned a well-defined volume.
+1. $W(T \mid D, G, E)$ holds only if $T$ satisfies the relevant mandatory domain threshold constraints (rational evidence of consistency or non-triviality, plus empirical adequacy when $D$ is an empirical science) together with a sufficiently favorable overall balance of comparative methodological virtues (conceptual parsimony, deductive fertility, and conceptual coherence) relative to $G$, where no individual comparative virtue need be maximized and deficiencies in one virtue may be outweighed by substantive advantages in another; and
+2. There exist domains $D$, shared overarching objectives $G$, and evidence states $E$ admitting two or more axiomatic frameworks $T_1, T_2$ such that both $W(T_1 \mid D, G, E)$ and $W(T_2 \mid D, G, E)$ hold even when, formulated in a shared language and relative to a shared classical calculus $\mathcal{I}$,
 
-**Justification through Systemic Utility and Equivalence**
+$$
+T_1 \cup T_2 \vdash \bot.
+$$
 
-Despite these paradoxes, the Axiom of Choice is a standard and indispensable component of modern mathematics, forming the C in ZFC (Zermelo-Fraenkel set theory with Choice), the most common foundation for the field. Its justification is almost entirely pragmatic, stemming from its immense power and the elegance of the theories it facilitates. Within the context of the other ZF axioms, AC is logically equivalent to several other powerful and widely used principles, most notably:
+(Across non-classical or paraconsistent settings where $\bot$ need not trivialize a theory, incompatibility is generalized semantically as $\operatorname{Mod}_{\mathcal{S}}(T_1) \cap \operatorname{Mod}_{\mathcal{S}}(T_2) = \emptyset$ over admissible non-trivial models relative to a shared semantics $\mathcal{S}$.)
 
-  * Zorn's Lemma: This principle states that a partially ordered set in which every chain (totally ordered subset) has an upper bound must contain at least one maximal element.
-  * The Well-Ordering Principle: This principle asserts that any set can be "well-ordered," meaning its elements can be arranged in an order such that every non-empty subset has a least element.
-    These equivalent forms, particularly Zorn's Lemma, are essential tools in numerous branches of mathematics. Their use is critical in proving fundamental theorems such as:
-  * Every vector space has a basis.
-  * Every commutative ring with a unit element contains a maximal ideal (Krull's Theorem).
-  * The product of any collection of compact topological spaces is compact (Tychonoff's Theorem).
+Such simultaneous methodological warrant neither entails that $T_1$ and $T_2$ are jointly true under a single interpretation nor implies that all formally legitimate (Tier 1) theories possess equal methodological standing.
 
-The mathematical community has largely accepted AC because rejecting it would mean abandoning these and countless other foundational results, effectively crippling vast areas of modern algebra, analysis, and topology. The justification is not its intuitive plausibility, but its mathematical fertility. The matter was settled formally when Kurt Gödel (1938) and Paul Cohen (1963) proved that AC is independent of the other axioms of ZF set theory; it can be neither proved nor disproved from them. Its inclusion is a genuine choice, and that choice has been made in favor of systemic power over intuitive comfort.
+:::
 
 **In Plain English:**  
-Section 1.1.5 formalizes the properties of the QBD axiom regarding axiom of choice.
-
----
-
-### 1.1.6 Principle: Coherentist Justification {#1.1.6}
-
-:::info[**Justification of Unprovable Postulates by Coherentist Criteria**]
-:::
-
-The historical evolution of axiomatic justification, epitomized by the independence of Euclid's parallel postulate and the pragmatic acceptance of the Axiom of Choice, demonstrates that when foundational postulates cannot be syntactically derived or intuitively verified as "self-evident," their legitimacy rests upon **Coherentist Justification**. Rather than seeking validation from an impossible chain of antecedent proofs, the axiomatic basis $\mathcal{A}_{\mathrm{ax}}$ of a formal deductive system $\mathfrak{D} = (\mathcal{L}, \mathcal{A}_{\mathrm{ax}}, \mathcal{I})$ is justified holistically by the emergent properties of the global structure it generates.
-
-The adoption of an Axiomatic Basis $\mathcal{A}_{\mathrm{ax}}$ is governed exclusively by the satisfaction of four **Coherence Criteria**:
-
-1. **Consistency:** The absence of a derivation of contradiction from the axiomatic basis, expressed by $\mathcal{A}_{\mathrm{ax}} \nvdash \perp$.
-2. **Independence:** The minimality of the basis, such that for every $a \in \mathcal{A}_{\mathrm{ax}}$, $\mathcal{A}_{\mathrm{ax}} \setminus \{a\} \nvdash a$, ensuring no redundant assumptions are codified as axioms.
-3. **Parsimony:** The minimization of the cardinality $|\mathcal{A}_{\mathrm{ax}}|$ and structural complexity of postulates relative to the explanatory scope of the system (Occam's razor).
-4. **Fertility (Systemic Utility):** The capacity of $(\mathcal{L}, \mathcal{A}_{\mathrm{ax}}, \mathcal{I})$ to generate a rich, non-trivial body of theorems ($\mathcal{A}_{\mathrm{ax}} \vdash \theta$) that unifies disparate structures, resolves foundational paradoxes, and, in the construction of a physical theory, maps isomorphically to observable phenomena.
-
-**Holistic Support vs. Linear Circularity**
-
-Coherentist justification replaces the classical foundationalist model, which envisions knowledge as a hierarchical tower resting upon "self-evident" bedrock, with a relational model (analogous to Otto Neurath's ship), wherein foundational postulates and derived theorems exist in a web of mutual support.
-
-Crucially, this mode of justification does not commit the fallacy of circular reasoning (*petitio principii*). A circular argument operates linearly ($P \vdash P$), providing no new explanatory content. Coherentist validation operates non-linearly: the axiomatic basis $\mathcal{A}_{\mathrm{ax}}$ is not proved by its consequences, but rather justified by the global stability, parsimony, and mathematical and empirical fertility of the complete deductive edifice.
-
-:::note[**Summary Table: Epistemological Approaches**]
-:::
-
-| Dimension | Foundationalist View (Classical) | Coherentist View (Formalist / Constructive) |
-| :--- | :--- | :--- |
-| **Nature of Axioms** | Self-evident truths; direct descriptions of an absolute, pre-existing reality. | Foundational assumptions; formal rules defining a generative system. |
-| **Source of Justification** | Direct intuition, self-evidence, or linear antecedent derivation. | Systemic properties: consistency ($\nvdash \perp$), parsimony ($\lvert\mathcal{A}_{\mathrm{ax}}\rvert$), and generative fertility. |
-| **Structure of Knowledge** | Hierarchical pyramid resting on basic, unshakeable beliefs. | Holistic web of mutual logical and structural coherence. |
-| **Status of Alternatives** | Categorically false if non-corresponding to intuitive reality. | Valid alternative formal systems; selection is adjudicated pragmatically by systemic fertility and coherence. |
-
-**In Plain English:**  
-Section 1.1.6 formalizes the properties of the QBD principle regarding coherentist justification.
+Section 1.1.6 formalizes the properties of the QBD principle regarding constrained axiomatic pluralism.
 
 ---
 
@@ -4058,7 +4025,7 @@ Section 1.5.5.2 formalizes the properties of the QBD type-theoretic regarding va
 :::info[**Reversibility of Primitives via Partial Inverses on Active Adjacency and Heights**]
 :::
 
-Let a snapshot have adjacency $E(x)\in\{0,1\}$ and height $H(x)\in\mathbb N$ at every directed pair $x$, with height zero when absent. Both fields are restored by adding an absent pair and then deleting it, or by deleting an active pair and then restoring it at its saved height.
+Let a snapshot have adjacency $E(x)\in\{0,1\}$ and height $H(x)\in\mathbb N_0$ at every directed pair $x$, with height zero when absent. Both fields are restored by adding an absent pair and then deleting it, or by deleting an active pair and then restoring it at its saved height.
 
 **In Plain English:**  
 The two pointwise rollback operations restore adjacency and height under the stated premises.
