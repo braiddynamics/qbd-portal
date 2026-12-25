@@ -29,6 +29,15 @@ def descendantSurvives (r : SeedOutcome) : Bool :=
 def seedEventMass (p q : Rat) (event : SeedOutcome → Bool) : Rat :=
   ((seedOutcomes.filter event).map (seedOutcomeWeight p q)).sum
 
+-- Number of surviving descendant triangles across each seeded realization.
+def survivingDescendants (r : SeedOutcome) : Rat :=
+  if r.2.2 = SeedDeletion.returnEdge then 0
+  else (if r.1 then 1 else 0) + (if r.2.1 then 1 else 0)
+
+-- Expected value of a rational statistic over the 16 seeded realizations.
+def seedExpectedValue (p q : Rat) (stat : SeedOutcome → Rat) : Rat :=
+  (seedOutcomes.map fun r => seedOutcomeWeight p q r * stat r).sum
+
 theorem seed_outcome_count : seedOutcomes.length = 16 ∧ seedOutcomes.Nodup ∧ ∀ r, r ∈ seedOutcomes := by
   refine ⟨by decide, by decide, ?_⟩
   rintro ⟨a,b,d⟩
@@ -63,6 +72,12 @@ theorem ignition_probability_positive (p q : Rat) (positive : 0 < p) (pBound : p
     grind
   · grind
 
+/-- The expected surviving descendant count is `2 p (1 - q / 3)` over the 16 realizations. -/
+theorem expected_surviving_descendants (p q : Rat) :
+    seedExpectedValue p q survivingDescendants = 2 * p * (1 - q / 3) := by
+  simp [seedExpectedValue, seedOutcomes, seedOutcomeWeight, survivingDescendants, List.sum_cons]
+  grind
+
 end QBD.Ch03
 
 #print axioms QBD.Ch03.seed_outcome_count
@@ -70,3 +85,4 @@ end QBD.Ch03
 #print axioms QBD.Ch03.seed_outcome_weights_normalize
 #print axioms QBD.Ch03.ignition_probability
 #print axioms QBD.Ch03.ignition_probability_positive
+#print axioms QBD.Ch03.expected_surviving_descendants

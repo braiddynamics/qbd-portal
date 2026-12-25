@@ -2946,109 +2946,7 @@ Section 13.3.6 formalizes the properties of the QBD proof regarding discrete div
 
 ---
 
-### 13.3.6.1 Calculation: Bianchi Error Scaling {#13.3.6.1}
-
-:::note[**Evaluation of Finite-Graph Divergence via a Skew Cycle-Current Proxy**]
-:::
-
-This calculation tests finite-graph cancellation for a skew cycle-current proxy. For a three-vertex circulation, Lean 4 Core proves the same cancellation (**Discrete Divergence-Free Geometry** <Ref id="13.3.6" label="§13.3.6" />). This numerical verification is based on the following protocols:
-
-1.  **Conserved Flux Generation:** The algorithm constructs regular graphs and injects strictly conserved stress-energy flux configurations generated from closed cycle flows.
-2.  **Proxy Construction:** The protocol multiplies the conserved flux by the Einstein-Hilbert coupling constant to form a skew proxy.
-3.  **Divergence Evaluation:** The metric evaluates the row sums of the proxy at each graph size.
-
-```python
-import numpy as np
-import networkx as nx
-
-def verify_bianchi_identity():
-    np.random.seed(42)
-    print("--- §13.3.6.1 Discrete Bianchi Identity ---")
-    print("Objective: Check divergence-free condition ∇·G = 0 for conserved fluxes")
-    print("=" * 65)
-
-    sizes = [50, 100, 500]
-
-    print(f"{'N (Nodes)':<12} | {'Mean Divergence (Error)':<25} | {'Max Divergence':<20}")
-    print("-" * 65)
-
-    for N in sizes:
-        # 1. Generate a Connected Graph (Toroidal Lattice Proxy for Closed Manifold)
-        # Using a regular graph ensures well-defined neighborhoods
-        k = 4 # Degree
-        G = nx.random_regular_graph(k, N, seed=42)
-
-        # 2. Generate Conserved Flux T_ab (Simulating Equilibrium)
-        # To strictly satisfy sum_b T_ab = 0, treat edges as flow pipes.
-        # Random cycle flows are inherently divergence-free.
-        T_matrix = np.zeros((N, N))
-
-        # Add random cycle flows
-        num_cycles = N * 2
-        for _ in range(num_cycles):
-            try:
-                # Find a random cycle
-                cycle = nx.find_cycle(G, source=np.random.choice(range(N)))
-                flow_mag = np.random.normal(0, 1)
-
-                # Finite skew 1-form cycle circulation test (§13.2.6.2),
-                # distinct from symmetric transport curvature G_ba = G_ab (§13.2.1).
-                for u, v in cycle:
-                    T_matrix[u, v] += flow_mag
-                    T_matrix[v, u] -= flow_mag # Skew cycle-current circulation
-            except:
-                pass
-
-        # 3. Compute Skew Proxy G_ab via Field Equation
-        # G_matrix = kappa * T_matrix tests conserved cycle circulation sum_v G_uv = 0
-        kappa = 0.3333
-        G_matrix = kappa * T_matrix
-
-        # 4. Calculate Divergence of G at each node
-        # Div(u) = Sum_v G_uv
-        divergences = np.sum(G_matrix, axis=1)
-
-        # 5. Metrics
-        mean_err = np.mean(np.abs(divergences))
-        max_err = np.max(np.abs(divergences))
-
-        print(f"{N:<12} | {mean_err:<25.4e} | {max_err:<20.4e}")
-
-    print("-" * 65)
-    print("RESULT: Divergence vanishes to machine precision.")
-    print("        Cycle-current cancellation is exact for this skew proxy.")
-    print("=================================================================")
-
-if __name__ == "__main__":
-    verify_bianchi_identity()
-```
-
-**Simulation Results:**
-
-```text
---- §13.3.6.1 Discrete Bianchi Identity ---
-Objective: Check divergence-free condition ∇·G = 0 for conserved fluxes
-=================================================================
-N (Nodes)    | Mean Divergence (Error)   | Max Divergence
------------------------------------------------------------------
-50           | 3.5527e-17                | 8.8818e-16
-100          | 1.6931e-16                | 8.6597e-15
-500          | 2.0400e-17                | 1.7764e-15
------------------------------------------------------------------
-RESULT: Divergence vanishes to machine precision.
-        Cycle-current cancellation is exact for this skew proxy.
-=================================================================
-```
-
-**Conclusion:**
-The skew proxy has zero row sums up to floating-point roundoff at the tested sizes because each cycle contributes equal incoming and outgoing flux at every vertex it visits. The thermodynamic-limit result for the symmetric Einstein tensor uses the uniform bound in **Bianchi Error Scaling** <Ref id="13.3.5" label="§13.3.5" />. The numerical results validate the derivation in the Proof.
-
-**In Plain English:**  
-Section 13.3.6.1 formalizes the properties of the QBD calculation regarding bianchi error scaling.
-
----
-
-### 13.3.6.2 Type-Theoretic Validation via Lean 4 and Mathlib {#13.3.6.2}
+### 13.3.6.1 Type-Theoretic Validation via Lean 4 and Mathlib {#13.3.6.1}
 
 :::note[**Lean 4 Encoding of Discrete Divergence-Free Geometry via Unified Invariance, Scaling, and Continuum Divergence Vanishing**]
 :::
@@ -3183,6 +3081,6 @@ end QBDMathlib.Ch13
 The Lean 4 kernel with Mathlib synthesizes action invariance, metric-scale invariance, Bianchi error scaling, and weak-limit localization into a single certificate for discrete and continuum divergence-free geometry. All algebraic, analytic, and measure-theoretic obligations discharge cleanly. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Discrete Divergence-Free Geometry** <Ref id="13.3.2" label="§13.3.2" />.
 
 **In Plain English:**  
-Section 13.3.6.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
+Section 13.3.6.1 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---

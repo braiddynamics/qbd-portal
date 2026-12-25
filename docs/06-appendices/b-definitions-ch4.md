@@ -1535,9 +1535,184 @@ theorem influence_strict_partial_order {V : Type} (G : RelTimestampedGraph V)
   ⟨fun _ _ _ first second => first.trans second, acyclic,
     fun a _ first second => acyclic a (first.trans second)⟩
 
+-- §4.2.11. Six-vertex causal DAG where raw mediated influence fails transitivity.
+def nonTransitiveCounterexample : RelTimestampedGraph (Fin 6) where
+  E e := e = (0, 1) ∨ e = (1, 2) ∨ e = (0, 2) ∨ e = (2, 3) ∨ e = (3, 4) ∨ e = (4, 5)
+  H
+    | (0, 1) => 10
+    | (1, 2) => 20
+    | (0, 2) => 15
+    | (2, 3) => 15
+    | (3, 4) => 25
+    | (4, 5) => 35
+    | _ => 0
+
+private abbrev ntc := nonTransitiveCounterexample
+
+private theorem ntc_edge_lt {e : Edge (Fin 6)} (he : ntc.edges e) : e.1 < e.2 := by
+  rcases he with rfl | rfl | rfl | rfl | rfl | rfl <;> decide
+
+private theorem ntc_path_lt_aux {a b : Fin 6} {p : List (Edge (Fin 6))}
+    (hp : DirectedEdgePath ntc.edges a b p) : a.val + p.length ≤ b.val := by
+  induction p generalizing a with
+  | nil =>
+    have : a = b := hp
+    subst this
+    exact Nat.le_refl _
+  | cons e rest ih =>
+    obtain ⟨he, hsrc, htail⟩ := hp
+    have hlt : a.val < e.2.val := hsrc ▸ ntc_edge_lt he
+    have hrest := ih htail
+    change a.val + (rest.length + 1) ≤ b.val
+    omega
+
+/-- The 6-vertex counterexample satisfies acyclic effective causality. -/
+theorem nonTransitive_acyclic : AcyclicEffectiveCausality nonTransitiveCounterexample := by
+  intro a hreach
+  have hlt : ∀ {x y}, Reachable (Mediated ntc) x y → x.val < y.val := by
+    intro x y h
+    induction h with
+    | single hmed =>
+      obtain ⟨p, hlen, hp, _, _⟩ := hmed
+      have hbound := ntc_path_lt_aux hp
+      omega
+    | tail _ hmed ih =>
+      obtain ⟨p, hlen, hp, _, _⟩ := hmed
+      have hbound := ntc_path_lt_aux hp
+      omega
+  exact Nat.lt_irrefl a.val (hlt hreach)
+
+/-- The transitive closure of raw mediated influence on the counterexample is a strict order. -/
+theorem nonTransitive_closure_strict_partial_order :
+    (∀ a b c, Reachable (Mediated nonTransitiveCounterexample) a b →
+      Reachable (Mediated nonTransitiveCounterexample) b c →
+      Reachable (Mediated nonTransitiveCounterexample) a c) ∧
+      (∀ a, ¬ Reachable (Mediated nonTransitiveCounterexample) a a) ∧
+      (∀ a b, Reachable (Mediated nonTransitiveCounterexample) a b →
+        ¬ Reachable (Mediated nonTransitiveCounterexample) b a) :=
+  influence_strict_partial_order nonTransitiveCounterexample nonTransitive_acyclic
+
+/-- Vertices 0 and 2 are linked by the mediated path 0 -> 1 -> 2 (heights 10 < 20). -/
+theorem nonTransitive_mediated_0_2 : Mediated nonTransitiveCounterexample 0 2 :=
+  ⟨[(0, 1), (1, 2)], by decide,
+    by simp [DirectedEdgePath, RelTimestampedGraph.edges, nonTransitiveCounterexample],
+    by simp [IsEdgePathMonotone, RelTimestampedGraph.height, nonTransitiveCounterexample],
+    by decide⟩
+
+/-- Vertices 2 and 4 are linked by the mediated path 2 -> 3 -> 4 (heights 15 < 25). -/
+theorem nonTransitive_mediated_2_4 : Mediated nonTransitiveCounterexample 2 4 :=
+  ⟨[(2, 3), (3, 4)], by decide,
+    by simp [DirectedEdgePath, RelTimestampedGraph.edges, nonTransitiveCounterexample],
+    by simp [IsEdgePathMonotone, RelTimestampedGraph.height, nonTransitiveCounterexample],
+    by decide⟩
+
+/-- Vertices 2 and 5 are linked by the mediated path 2 -> 3 -> 4 -> 5 (heights 15 < 25 < 35). -/
+theorem nonTransitive_mediated_2_5 : Mediated nonTransitiveCounterexample 2 5 :=
+  ⟨[(2, 3), (3, 4), (4, 5)], by decide,
+    by simp [DirectedEdgePath, RelTimestampedGraph.edges, nonTransitiveCounterexample],
+    by simp [IsEdgePathMonotone, RelTimestampedGraph.height, nonTransitiveCounterexample],
+    by decide⟩
+
+/-- In the transitive closure, vertex 0 reaches vertex 4 via 2. -/
+theorem nonTransitive_reachable_0_4 :
+    Reachable (Mediated nonTransitiveCounterexample) 0 4 :=
+  (Reachable.single nonTransitive_mediated_0_2).trans
+    (Reachable.single nonTransitive_mediated_2_4)
+
+/-- In the transitive closure, vertex 0 reaches vertex 5 via 2. -/
+theorem nonTransitive_reachable_0_5 :
+    Reachable (Mediated nonTransitiveCounterexample) 0 5 :=
+  (Reachable.single nonTransitive_mediated_0_2).trans
+    (Reachable.single nonTransitive_mediated_2_5)
+
+/-- The length-1 shortcut edge (0, 2) is excluded from raw mediated influence from 0 to 1. -/
+theorem nonTransitive_not_mediated_0_1 : ¬ Mediated nonTransitiveCounterexample 0 1 := by
+  rintro ⟨p, hlen, hp, _, _⟩
+  have hbound := ntc_path_lt_aux hp
+  change 0 + p.length ≤ 1 at hbound
+  omega
+
+private theorem ntc_no_monotone_past_two {a b : Fin 6} {p : List (Edge (Fin 6))}
+    (hp : DirectedEdgePath ntc.edges a b p)
+    (hmono : IsEdgePathMonotone ntc.height p) (ha : a.val ≤ 1) : b.val ≤ 2 := by
+  induction p generalizing a with
+  | nil =>
+    have : a = b := hp
+    subst this
+    omega
+  | cons e rest ih =>
+    obtain ⟨he, hsrc, htail⟩ := hp
+    have hpair : (∀ e' ∈ rest, ntc.height e < ntc.height e') ∧
+        IsEdgePathMonotone ntc.height rest := List.pairwise_cons.mp hmono
+    rcases he with rfl | rfl | rfl | rfl | rfl | rfl
+    · exact ih htail hpair.2 (by decide)
+    · cases rest with
+      | nil =>
+        have : (2 : Fin 6) = b := htail
+        subst this
+        decide
+      | cons e' rest' =>
+        obtain ⟨he', hsrc', _⟩ := htail
+        rcases he' with rfl | rfl | rfl | rfl | rfl | rfl
+        · cases hsrc'
+        · cases hsrc'
+        · cases hsrc'
+        · have hlt := hpair.1 (2, 3) (by simp)
+          exact absurd hlt (by decide)
+        · cases hsrc'
+        · cases hsrc'
+    · cases rest with
+      | nil =>
+        have : (2 : Fin 6) = b := htail
+        subst this
+        decide
+      | cons e' rest' =>
+        obtain ⟨he', hsrc', _⟩ := htail
+        rcases he' with rfl | rfl | rfl | rfl | rfl | rfl
+        · cases hsrc'
+        · cases hsrc'
+        · cases hsrc'
+        · have hlt := hpair.1 (2, 3) (by simp)
+          exact absurd hlt (by decide)
+        · cases hsrc'
+        · cases hsrc'
+    · have : (2 : Fin 6) = a := hsrc
+      subst this
+      omega
+    · have : (3 : Fin 6) = a := hsrc
+      subst this
+      omega
+    · have : (4 : Fin 6) = a := hsrc
+      subst this
+      omega
+
+/-- No strictly height-increasing mediated path goes from 0 to 4 across the vertex-2 bottleneck. -/
+theorem nonTransitive_not_mediated_0_4 : ¬ Mediated nonTransitiveCounterexample 0 4 := by
+  rintro ⟨p, _, hp, hmono, _⟩
+  have hle := ntc_no_monotone_past_two hp hmono (by decide)
+  exact absurd hle (by decide)
+
+/-- No strictly height-increasing mediated path goes from 0 to 5 across the vertex-2 bottleneck. -/
+theorem nonTransitive_not_mediated_0_5 : ¬ Mediated nonTransitiveCounterexample 0 5 := by
+  rintro ⟨p, _, hp, hmono, _⟩
+  have hle := ntc_no_monotone_past_two hp hmono (by decide)
+  exact absurd hle (by decide)
+
+/-- Raw mediated influence is not transitive, even on an acyclic graph whose closure is a
+strict partial order. -/
+theorem raw_mediated_not_transitive :
+    AcyclicEffectiveCausality nonTransitiveCounterexample ∧
+      Mediated nonTransitiveCounterexample 0 2 ∧
+      Mediated nonTransitiveCounterexample 2 4 ∧
+      ¬ Mediated nonTransitiveCounterexample 0 4 ∧
+      Reachable (Mediated nonTransitiveCounterexample) 0 4 :=
+  ⟨nonTransitive_acyclic, nonTransitive_mediated_0_2, nonTransitive_mediated_2_4,
+    nonTransitive_not_mediated_0_4, nonTransitive_reachable_0_4⟩
+
 end QBD.Ch04
 
 #print axioms QBD.Ch04.influence_strict_partial_order
+#print axioms QBD.Ch04.raw_mediated_not_transitive
 ```
 
 **Verification Summary:**
@@ -1638,163 +1813,6 @@ The machine-checked proofs unify all eight per-lemma identity, associativity, mo
 
 **In Plain English:**  
 Section 4.2.10.1 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
-
----
-
-### 4.2.11 Calculation: Partial Order Verification {#4.2.11}
-
-:::note[**Empirical Verification of Order-Theoretic Properties via Path Traversal**]
-:::
-
-Computational verification of the strict partial order of effective influence established by **Partial Order Property** <Ref id="4.2.9.1" label="§4.2.9.1" /> is based on the following protocols:
-
-1.  **Graph Generation:** The protocol constructs a 6-vertex Directed Acyclic Graph (DAG) with edge timestamps designed to admit composable pairs $(u, v)$ and $(v, w)$ in the raw mediated relation $R$ while violating single-path timestamp monotonicity across the junction at vertex $2$.
-2.  **Relation Extraction:** The algorithm extracts the raw **Effective Influence** relation $R$ (simple directed paths of length $\ge 2$ with strictly increasing timestamps) and constructs its nonempty transitive closure $R^+$.
-3.  **Property Validation:** The simulation executes non-vacuous checks across all composable triples to contrast raw $R$ (which fails transitivity in general) with $R^+$ (which satisfies irreflexivity, asymmetry, and transitivity).
-
-```python
-import networkx as nx
-import itertools
-
-
-def verify_partial_order():
-    # 1. Setup: Create a valid Causal DAG with timestamps that contains
-    # composable pairs in raw effective influence R while showing that
-    # raw R is not transitive in general, whereas its transitive closure R^+
-    # is a strict partial order.
-    G = nx.DiGraph()
-    edges = [
-        (0, 1, {'t': 10}),
-        (1, 2, {'t': 20}),
-        (0, 2, {'t': 15}),  # Length-1 shortcut (not effective on its own)
-        (2, 3, {'t': 15}),
-        (3, 4, {'t': 25}),
-        (4, 5, {'t': 35}),
-    ]
-    G.add_edges_from(edges)
-
-    nodes = sorted(G.nodes())
-
-    # 2. Define raw Effective Influence R(u, v):
-    # Exists a simple directed path u -> ... -> v of length >= 2 with
-    # strictly increasing edge timestamps.
-    def has_raw_effective_influence(u, v):
-        if u == v:
-            return False
-
-        try:
-            paths = nx.all_simple_paths(G, source=u, target=v)
-        except nx.NodeNotFound:
-            return False
-
-        for path in paths:
-            if len(path) - 1 < 2:
-                continue
-
-            timestamps = []
-            valid_time = True
-            for i in range(len(path) - 1):
-                t = G[path[i]][path[i + 1]]['t']
-                if timestamps and t <= timestamps[-1]:
-                    valid_time = False
-                    break
-                timestamps.append(t)
-
-            if valid_time:
-                return True
-
-        return False
-
-    # Build raw relation R and its nonempty transitive closure R^+
-    raw_R = {
-        (u, v)
-        for u in nodes
-        for v in nodes
-        if has_raw_effective_influence(u, v)
-    }
-
-    R_graph = nx.DiGraph()
-    R_graph.add_nodes_from(nodes)
-    R_graph.add_edges_from(raw_R)
-    closure_R = {
-        (u, v)
-        for u in nodes
-        for v in nx.descendants(R_graph, u)
-    }
-
-    print("Partial Order Property Verification (Raw R vs. Closure R^+)")
-    print("=" * 59)
-    print(f"Raw R pairs ({len(raw_R)}):     {sorted(raw_R)}")
-    print(f"Closure R^+ pairs ({len(closure_R)}): {sorted(closure_R)}")
-
-    # 3. Raw R transitivity check (non-vacuous)
-    raw_composable = [
-        (u, v, w)
-        for u, v, w in itertools.permutations(nodes, 3)
-        if (u, v) in raw_R and (v, w) in raw_R
-    ]
-    raw_missing = [
-        (u, v, w)
-        for u, v, w in raw_composable
-        if (u, w) not in raw_R
-    ]
-    print(f"Raw R composable triples checked: {len(raw_composable)}")
-    print(f"Raw R transitivity failures:      {len(raw_missing)} {raw_missing}")
-
-    # 4. Closure R^+ strict partial order verification (non-vacuous)
-    irreflexive = all((n, n) not in closure_R for n in nodes)
-    asymmetric = all((v, u) not in closure_R for (u, v) in closure_R)
-
-    closure_composable = [
-        (u, v, w)
-        for u, v, w in itertools.permutations(nodes, 3)
-        if (u, v) in closure_R and (v, w) in closure_R
-    ]
-    transitive = all((u, w) in closure_R for u, v, w in closure_composable)
-
-    assert len(raw_composable) > 0, "Raw R composable check must be non-vacuous"
-    assert len(raw_missing) > 0, "Raw R should demonstrate non-transitivity"
-    assert len(closure_composable) > 0, "R^+ transitivity check must be non-vacuous"
-    assert irreflexive and asymmetric and transitive
-
-    print(f"R^+ Irreflexivity Verification:   {'PASS' if irreflexive else 'FAIL'}")
-    print(f"R^+ Asymmetry Verification:       {'PASS' if asymmetric else 'FAIL'} ({len(closure_R)} pairs checked)")
-    print(f"R^+ Transitivity Verification:    {'PASS' if transitive else 'FAIL'} ({len(closure_composable)} composable triples checked)")
-
-    # 5. Specific Edge Case Checks
-    # 0->2 has a length-1 shortcut (t=15) and a mediated path 0->1->2 (t=10,20)
-    check_0_2 = (0, 2) in raw_R
-    check_0_1 = (0, 1) in raw_R
-    print(f"Check (0,2) in R (via 0->1->2):   {'PASS' if check_0_2 else 'FAIL'} (Expected True)")
-    print(f"Check (0,1) not in R (len=1):     {'PASS' if not check_0_1 else 'FAIL'} (Expected False)")
-
-
-if __name__ == "__main__":
-    verify_partial_order()
-```
-
-**Simulation Results:**
-
-```
-Partial Order Property Verification (Raw R vs. Closure R^+)
-===========================================================
-Raw R pairs (4):     [(0, 2), (2, 4), (2, 5), (3, 5)]
-Closure R^+ pairs (6): [(0, 2), (0, 4), (0, 5), (2, 4), (2, 5), (3, 5)]
-Raw R composable triples checked: 2
-Raw R transitivity failures:      2 [(0, 2, 4), (0, 2, 5)]
-R^+ Irreflexivity Verification:   PASS
-R^+ Asymmetry Verification:       PASS (6 pairs checked)
-R^+ Transitivity Verification:    PASS (2 composable triples checked)
-Check (0,2) in R (via 0->1->2):   PASS (Expected True)
-Check (0,1) not in R (len=1):     PASS (Expected False)
-```
-
-**Conclusion:**
-
-The simulation output non-vacuously contrasts raw mediated influence $R$ with its nonempty transitive closure $R^+$. Two composable triples in raw $R$, namely $(0, 2, 4)$ and $(0, 2, 5)$, fail single-path transitivity because the timestamps drop across vertex $2$, confirming that raw $R$ is not closed under concatenation. On the transitive closure $R^+$, all irreflexivity, asymmetry (6 ordered pairs), and transitivity (2 composable triples) checks pass non-vacuously. The edge-case checks confirm **Effective Influence Encoding** <Ref id="4.2.8" label="§4.2.8" />: $(0, 2)$ enters $R$ via the mediated path $0 \to 1 \to 2$ rather than the length-1 shortcut, while the unmediated edge $(0, 1)$ is excluded.
-
-**In Plain English:**  
-Section 4.2.11 formalizes the properties of the QBD calculation regarding partial order verification.
 
 ---
 
@@ -2695,76 +2713,7 @@ Section 4.3.11 formalizes the properties of the QBD proof regarding awareness co
 
 ---
 
-### 4.3.11.1 Calculation: Simulation Verification {#4.3.11.1}
-
-:::note[**Computational Verification of Comonad Axioms via Structural Equality Checks**]
-:::
-
-Computational verification of the transported observation identities established in (**Awareness Comonad** <Ref id="4.3.11" label="§4.3.11" />) and (**Comonadic Pauli Frame Tracking** <Ref id="4.3.10.1" label="§4.3.10.1" />) is based on the following protocols:
-
-1.  **Global Occupancy Enumeration:** All directed three-vertex adjacency patterns supply observations at every ordered triple.
-2.  **Displacement Comparison:** Every adjacency pair is checked against the global observation symmetric-difference identity.
-3.  **Context Transport:** Binary endpoint cases check transport composition and both copies of the comultiplication context.
-
-```python
-from itertools import product
-
-vertices = range(3)
-edges = [(u,v) for u in vertices for v in vertices if u!=v]
-sites = list(product(vertices,repeat=3))
-graphs = [{e:bit for e,bit in zip(edges,bits)} for bits in product((0,1),repeat=len(edges))]
-
-def observe(E,p):
-    v,w,u = p
-    x,y,z = E.get((v,w),0), E.get((w,u),0), E.get((u,v),0)
-    return (x^y,y^z,z^x)
-
-checks = 0
-for E in graphs:
-    for F in graphs:
-        difference = {e:E[e]^F[e] for e in edges}
-        for p in sites:
-            a,b,d = observe(E,p),observe(F,p),observe(difference,p)
-            assert d==tuple(x^y for x,y in zip(a,b))
-            assert sum(a)%2==0
-            assert tuple(x^(x^y) for x,y in zip(a,b))==b
-            checks += 1
-
-for b,sE,sF,sG in product((0,1),repeat=4):
-    assert (b^(sE^sF))^(sF^sG)==b^(sE^sG)
-for a,b,u in product((0,1),repeat=3):
-    k = lambda x:x^1
-    lift = lambda pair:(k(pair[0]),pair[1]^u)
-    duplicate = lambda pair:(pair,pair[1])
-    lhs = duplicate(lift((a,b)))
-    rhs = ((k(a),b^u),b^u)
-    assert lhs==rhs
-print('Adjacency patterns:',len(graphs))
-print('Global site-pair observation checks:',checks)
-print('Binary transport composition cases: 16')
-print('Transported duplicate-context cases: 8')
-print('Mismatches: 0')
-```
-
-**Simulation Results:**
-
-```text
-Adjacency patterns: 64
-Global site-pair observation checks: 110592
-Binary transport composition cases: 16
-Transported duplicate-context cases: 8
-Mismatches: 0
-```
-
-**Conclusion:**
-The enumeration covers 64 adjacency patterns and 110592 ordered-site comparisons. Every observation difference, even-parity test and faithful transport identity agrees exactly. All 16 binary composition cases and eight duplicated-context cases also agree. These finite checks validate the displayed component identities alongside the independent Lean proofs.
-
-**In Plain English:**  
-Section 4.3.11.1 formalizes the properties of the QBD calculation regarding simulation verification.
-
----
-
-### 4.3.11.2 Type-Theoretic Validation via Lean 4 Core {#4.3.11.2}
+### 4.3.11.1 Type-Theoretic Validation via Lean 4 Core {#4.3.11.1}
 
 :::note[**Lean 4 Encoding of Awareness Comonad via End-to-End Field Rigidity Assembly**]
 :::
@@ -2837,7 +2786,7 @@ end QBD.Ch04
 The machine-checked proofs assemble the comonad axioms, unique equivariant Pauli-frame transport, local syndrome tracking, and end-to-end awareness comonad field rigidity. Continuum sheaf-theoretic extensions remain outside this discrete Core assembly. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying **Awareness Comonad** <Ref id="4.3.11" label="§4.3.11" />.
 
 **In Plain English:**  
-Section 4.3.11.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
+Section 4.3.11.1 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -3164,174 +3113,7 @@ Section 4.4.3.1 formalizes the properties of the QBD proof regarding entropy of 
 
 ---
 
-### 4.4.3.2 Calculation: Information Foundations & Cancellation {#4.4.3.2}
-
-:::note[**Computational Verification of Maximum Entropy, Temperature Cancellation, and Relational Loop Closure via Numerical Sweep**]
-:::
-
-Computational verification of the information-theoretic foundations established by **Information Modulus & Prior Uniqueness** <Ref id="4.4.2.1" label="§4.4.2.1" /> and **Entropy of Closure** <Ref id="4.4.3.1" label="§4.4.3.1" /> is based on the following three protocols implemented in `code/repo/python/4.4.3.3.py` is based on the following protocols:
-
-1.  **Boolean Maximum Entropy:** Evaluates the Shannon and natural entropy of the unbiased Bernoulli prior on the binary edge state space $\{0, 1\}$, confirming that the natural information entropy evaluates identically to $\ln 2\text{ nats} \equiv 1\text{ bit}$.
-2.  **Temperature Cancellation Sweep:** Evaluates ground-state Metropolis-Hastings acceptance rates across 8 orders of magnitude of inverse temperature $\beta$ ($10^{-4} \le T \le 10^4$), proving that temperature cancels identically to yield $P_{\mathrm{add}} = 1.000000$ and $Q_{\mathrm{del}} = 0.500000$ across all regimes.
-3.  **Local Relational Entropy Gain:** Evaluates path multiplicity on a minimal 2-path configuration before and after cycle closure, verifying the exact gain $\Delta S_{\mathrm{close}} = \ln 2$.
-
-```python
-"""
-Validation for Monograph Section 4.4.3.2: Information-Theoretic Foundations
-Verifies:
-1. Jaynes (1957) Maximum Entropy on the boolean edge state space.
-2. Exact temperature cancellation across 8 orders of magnitude of beta / T.
-3. Local relational entropy gain Delta S = ln(2) upon 3-cycle closure via
-   distinct-endpoint simple directed path counting (Lemma 4.4.3.1).
-"""
-
-import math
-import networkx as nx
-
-
-def run_information_foundations_validation():
-    print("=" * 78)
-    print("Section 4.4.3.2 Information-Theoretic Foundations & Temperature Cancellation")
-    print("=" * 78)
-
-    # 1. Jaynes Maximum Entropy on Boolean Edge Simplex {0, 1}
-    p0, p1 = 0.5, 0.5
-    H_shannon = -(p0 * math.log2(p0) + p1 * math.log2(p1))
-    H_nats = -(p0 * math.log(p0) + p1 * math.log(p1))
-
-    print("Protocol 1: Jaynes Maximum Entropy on Boolean Edge Space")
-    print(f"  Unbiased Bernoulli Prior:         P(edge=0) = {p0:.1f}, P(edge=1) = {p1:.1f}")
-    print(f"  Shannon Information Entropy:       {H_shannon:.6f} bits")
-    print(f"  Information Entropy in nats:       {H_nats:.6f} nats")
-    print(f"  Base-Conversion Modulus beta_c:    ln(2) = {math.log(2.0):.6f}")
-    print(f"  Exact Identity:                   H_nats == ln(2): {math.isclose(H_nats, math.log(2.0))}")
-    print("-" * 78)
-
-    # 2. Temperature Cancellation in Ground-State Relational Dynamics (Delta U = 0)
-    print("Protocol 2: Temperature Independence of Acceptance Probabilities (Delta U = 0)")
-    print(f"{'T (arbitrary)':<15} | {'beta = 1/T':<15} | {'P_add':<15} | {'P_del':<15}")
-    print("-" * 65)
-
-    temperatures = [1e-4, 1e-2, 0.1, 0.693147, 1.0, 10.0, 100.0, 1e4]
-    p_add_results = []
-    p_del_results = []
-
-    for T in temperatures:
-        beta = 1.0 / T
-        # Ground state: Delta U = 0
-        delta_U = 0.0
-        # Additive mode: Delta S = +ln(2)
-        delta_S_add = math.log(2.0)
-        delta_F_add = delta_U - T * delta_S_add  # - T * ln(2)
-        # Metropolis: min(1, exp(-beta * delta_F)) = min(1, exp( (T*ln2)/T )) = min(1, 2) = 1.0
-        p_add = min(1.0, math.exp(-beta * delta_F_add))
-
-        # Deletion mode: Delta S = -ln(2)
-        delta_S_del = -math.log(2.0)
-        delta_F_del = delta_U - T * delta_S_del  # + T * ln(2)
-        # min(1, exp(-beta * delta_F)) = exp(- (T*ln2)/T ) = exp(-ln2) = 0.5
-        p_del = math.exp(-beta * delta_F_del)
-
-        p_add_results.append(p_add)
-        p_del_results.append(p_del)
-        print(f"{T:<15.4e} | {beta:<15.4e} | {p_add:<15.6f} | {p_del:<15.6f}")
-
-    all_add_unitary = all(math.isclose(p, 1.0) for p in p_add_results)
-    all_del_half = all(math.isclose(p, 0.5) for p in p_del_results)
-    print("-" * 65)
-    print(f"  P_add == 1.0 across all T: {all_add_unitary}")
-    print(f"  P_del == 0.5 across all T: {all_del_half}")
-    print(f"  Verdict: Temperature T cancels identically for all T > 0; probability is fundamental.")
-    print("-" * 78)
-
-    # 3. Local Relational Entropy Gain from Loop Closure (Simple Directed Path Count)
-    def count_distinct_endpoint_simple_paths(G):
-        nodes = list(G.nodes())
-        paths = []
-        for u in nodes:
-            for v in nodes:
-                if u != v:
-                    paths.extend(nx.all_simple_paths(G, source=u, target=v))
-        return len(paths)
-
-    G_pre = nx.DiGraph([(0, 1), (1, 2)])
-    omega_pre = count_distinct_endpoint_simple_paths(G_pre)
-    S_pre = math.log(omega_pre)
-
-    G_post = G_pre.copy()
-    G_post.add_edge(2, 0)
-    omega_post = count_distinct_endpoint_simple_paths(G_post)
-    S_post = math.log(omega_post)
-
-    delta_S = S_post - S_pre
-    assert omega_pre == 3 and omega_post == 6
-
-    print("Protocol 3: Local Entropy Gain from Relational Loop Closure")
-    print(f"  Open 2-path count Omega_pre:      {omega_pre}")
-    print(f"  Closed 3-cycle count Omega_post:  {omega_post}")
-    print(f"  Path Multiplicity Ratio:          {omega_post / omega_pre:.6f}")
-    print(f"  Pre-closure Entropy S_pre:        {S_pre:.6f} nats (ln 3)")
-    print(f"  Post-closure Entropy S_post:      {S_post:.6f} nats (ln 6)")
-    print(f"  Measured delta S:                 {delta_S:.6f} nats")
-    print(f"  Theoretical ln(2):                {math.log(2.0):.6f} nats")
-    print(f"  Exact Match:                      {math.isclose(delta_S, math.log(2.0))}")
-    print("=" * 78)
-
-
-if __name__ == "__main__":
-    run_information_foundations_validation()
-```
-
-**Simulation Results:**
-
-```text
-==============================================================================
-Section 4.4.3.2 Information-Theoretic Foundations & Temperature Cancellation
-==============================================================================
-Protocol 1: Jaynes Maximum Entropy on Boolean Edge Space
-  Unbiased Bernoulli Prior:         P(edge=0) = 0.5, P(edge=1) = 0.5
-  Shannon Information Entropy:       1.000000 bits
-  Information Entropy in nats:       0.693147 nats
-  Base-Conversion Modulus beta_c:    ln(2) = 0.693147
-  Exact Identity:                   H_nats == ln(2): True
-------------------------------------------------------------------------------
-Protocol 2: Temperature Independence of Acceptance Probabilities (Delta U = 0)
-T (arbitrary)   | beta = 1/T      | P_add           | P_del          
------------------------------------------------------------------
-1.0000e-04      | 1.0000e+04      | 1.000000        | 0.500000       
-1.0000e-02      | 1.0000e+02      | 1.000000        | 0.500000       
-1.0000e-01      | 1.0000e+01      | 1.000000        | 0.500000       
-6.9315e-01      | 1.4427e+00      | 1.000000        | 0.500000       
-1.0000e+00      | 1.0000e+00      | 1.000000        | 0.500000       
-1.0000e+01      | 1.0000e-01      | 1.000000        | 0.500000       
-1.0000e+02      | 1.0000e-02      | 1.000000        | 0.500000       
-1.0000e+04      | 1.0000e-04      | 1.000000        | 0.500000       
------------------------------------------------------------------
-  P_add == 1.0 across all T: True
-  P_del == 0.5 across all T: True
-  Verdict: Temperature T cancels identically for all T > 0; probability is fundamental.
-------------------------------------------------------------------------------
-Protocol 3: Local Entropy Gain from Relational Loop Closure
-  Open 2-path count Omega_pre:      3
-  Closed 3-cycle count Omega_post:  6
-  Path Multiplicity Ratio:          2.000000
-  Pre-closure Entropy S_pre:        1.098612 nats (ln 3)
-  Post-closure Entropy S_post:      1.791759 nats (ln 6)
-  Measured delta S:                 0.693147 nats
-  Theoretical ln(2):                0.693147 nats
-  Exact Match:                      True
-==============================================================================
-```
-
-**Conclusion:**
-The computational output formally confirms all three foundational pillars: (1) maximum entropy on $\{0, 1\}$ evaluates identically to $1\text{ bit} = \ln 2\text{ nats}$; (2) ground-state acceptance rates evaluate identically to $P_{\mathrm{add}} = 1.0$ and $Q_{\mathrm{del}} = 0.5$ across all temperatures $10^{-4} \le T \le 10^4$, confirming temperature cancellation; and (3) distinct-endpoint simple directed path counting on the isolated triad doubles from $3$ to $6$ paths ($S_{\mathrm{pre}} = \ln 3$, $S_{\mathrm{post}} = \ln 6$), yielding an exact relational entropy gain of $\Delta S_{\mathrm{close}} = \ln 2\text{ nats}$.
-
-**In Plain English:**  
-Section 4.4.3.2 formalizes the properties of the QBD calculation regarding information foundations & cancellation.
-
----
-
-### 4.4.3.3 Type-Theoretic Validation via Lean 4 Core {#4.4.3.3}
+### 4.4.3.2 Type-Theoretic Validation via Lean 4 Core {#4.4.3.2}
 
 :::note[**Lean 4 Encoding of Closure Path Counts via Open and Closed Triad Enumeration**]
 :::
@@ -3374,11 +3156,11 @@ end QBD.Ch04
 Kernel evaluation certifies that closing the open three-vertex path into a directed triad doubles the exact count of nontrivial simple directed paths from $3$ to $6$. Real-valued logarithmic entropy calculations using these counts are certified in the companion Mathlib validation. The Lean 4 kernel accepts the closed proof term using only standard axioms, certifying the combinatorial count foundation of **Entropy of Closure** <Ref id="4.4.3" label="§4.4.3" />.
 
 **In Plain English:**  
-Section 4.4.3.3 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
+Section 4.4.3.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
-### 4.4.3.4 Type-Theoretic Validation via Lean 4 and Mathlib {#4.4.3.4}
+### 4.4.3.3 Type-Theoretic Validation via Lean 4 and Mathlib {#4.4.3.3}
 
 :::note[**Lean 4 Encoding of Entropy of Closure via Uniform-Law Shannon Entropy**]
 :::
@@ -3440,7 +3222,7 @@ end QBDMathlib.Ch04
 The machine-checked proofs derive the exact logarithmic closure entropy directly from uniform probability laws on finite pre- and post-closure supports. Nonequilibrium non-uniform distributions remain outside this uniform-law module. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying the closure-entropy claims of **Entropy of Closure** <Ref id="4.4.3" label="§4.4.3" />.
 
 **In Plain English:**  
-Section 4.4.3.4 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
+Section 4.4.3.3 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -3927,59 +3709,7 @@ Section 4.4.7.1 formalizes the properties of the QBD proof regarding friction co
 
 ---
 
-### 4.4.7.2 Calculation: Friction Damping {#4.4.7.2}
-
-:::note[**Computational Check of Gaussian Normalization via Tail Damping**]
-:::
-
-Computational verification of the normalization identity (**Friction Coefficient** <Ref id="4.4.7.1" label="§4.4.7.1" />) under the stated constitutive convention (**Information-Theoretic Foundations** <Ref id="4.4.1" label="§4.4.1" />) is based on the following protocols:
-
-1.  **Independent Sums:** The signed-lattice and Poisson-transformed partition sums are computed with 80 decimal digits.
-2.  **Normalization Comparison:** The discrete peak is compared with the continuum reference without subtracting nearly equal machine-precision values.
-3.  **Error Bound:** The relative correction is tested against the analytic positive theta-tail bound with strict inequalities.
-
-```python
-from decimal import Decimal as D, getcontext
-
-getcontext().prec = 80
-pi = D('3.141592653589793238462643383279502884197169399375105820974944592307816406286208998628')
-mu = 1/(2*pi).sqrt()
-q = (-2*pi*pi).exp()
-direct = sum((-D(n*n)/2).exp() for n in range(-30,31))
-delta = 2*sum(q**(n*n) for n in range(1,8))
-poisson = (2*pi).sqrt()*(1+delta)
-peak = 1/direct
-relative = delta/(1+delta)
-bound = 2*q/(1-q**3)
-assert abs(direct-poisson) < D('1e-75')
-assert abs((mu-peak)/mu-relative) < D('1e-75')
-assert 0 < relative < bound
-for label,value in [('Direct lattice partition',direct),('Poisson partition',poisson),('Continuum reference',mu),('Exact lattice peak',peak),('Relative correction',relative),('Theta-tail upper bound',bound)]:
-    print(f'{label}: {value:.21g}')
-print('Strict correction bound holds at 80-digit precision.')
-```
-
-**Simulation Results:**
-
-```text
-Direct lattice partition: 2.50662828804290554483
-Poisson partition: 2.50662828804290554483
-Continuum reference: 0.398942280401432677940
-Exact lattice peak: 0.398942278266861705582
-Relative correction: 5.35057595351981617492e-9
-Theta-tail upper bound: 5.35057598214847936248e-9
-Strict correction bound holds at 80-digit precision.
-```
-
-**Conclusion:**
-The two partition sums agree at the checked precision. The strictly positive relative correction is smaller than the analytic theta-tail bound. High precision resolves that strict comparison; it validates the normalization and controlled approximation without treating the discrete peak as exactly equal to the continuum reference.
-
-**In Plain English:**  
-Section 4.4.7.2 formalizes the properties of the QBD calculation regarding friction damping.
-
----
-
-### 4.4.7.3 Type-Theoretic Validation via Lean 4 and Mathlib {#4.4.7.3}
+### 4.4.7.2 Type-Theoretic Validation via Lean 4 and Mathlib {#4.4.7.2}
 
 :::note[**Lean 4 Encoding of Friction Coefficient via Gaussian Lattice Poisson Summation**]
 :::
@@ -4135,7 +3865,7 @@ end QBDMathlib.Ch04
 The machine-checked proofs establish strict positivity of $1 / \sqrt{2\pi}$, certify the Gaussian lattice Poisson summation and normalization identities, and bound the discrete lattice correction explicitly. Higher-dimensional curved-lattice extensions remain outside this real-analysis module. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying the friction claims of **Friction Coefficient** <Ref id="4.4.7" label="§4.4.7" />.
 
 **In Plain English:**  
-Section 4.4.7.3 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
+Section 4.4.7.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -5076,81 +4806,7 @@ Section 4.6.3.1 formalizes the properties of the QBD proof regarding euclidean t
 
 ---
 
-### 4.6.3.2 Calculation: Euclidean Action Integration {#4.6.3.2}
-
-:::note[**Computational Verification of the Exponential Action Scaling Relation through Euclidean Action Integration**]
-:::
-
-Computational verification of the complete realization law established in (**Euclidean Transition Measure** <Ref id="4.6.3.1" label="§4.6.3.1" />) and the fixed-snapshot selection rule (**Evolution Operator** <Ref id="4.6.1" label="§4.6.1" />) is based on the following protocols:
-
-1.  **Exact Outcome Weights:** Rational probabilities enumerate accepted and rejected addition outcomes and four outcomes per triangle.
-2.  **Pushforward Aggregation:** Deterministic reciprocal filtering and deletion merging aggregate every realization by its successor edge set.
-3.  **Normalization and Collision Checks:** The audit compares exact total mass, isolated-edge probability and shared-edge deletion preimages.
-
-```python
-from fractions import Fraction as F
-from itertools import product
-
-def graph_kernel(edges, additions, triangles):
-    # Rate parameters are supplied to audit the finite sampling law.
-    factors = []
-    for edge, p in additions:
-        factors.append([(None, 1-p), (edge, p)])
-    for cycle, q in triangles:
-        factors.append([(None, 1-q)] + [(edge, q/3) for edge in cycle])
-    law = {}
-    count = {}
-    for outcome in product(*factors):
-        weight = F(1)
-        for _, probability in outcome:
-            weight *= probability
-        if weight == 0:
-            continue
-        accepted = {edge for edge, _ in outcome[:len(additions)] if edge is not None}
-        filtered = {edge for edge in accepted if edge[::-1] not in accepted and edge[0] != edge[1]}
-        deleted = {edge for edge, _ in outcome[len(additions):] if edge is not None}
-        successor = frozenset((set(edges) | filtered) - deleted)
-        law[successor] = law.get(successor, F(0)) + weight
-        count[successor] = count.get(successor, 0) + 1
-    assert sum(law.values()) == 1
-    return law, count
-
-triangle = ((0,1),(1,2),(2,0))
-law, _ = graph_kernel(triangle, [], [(triangle,F(3,5))])
-specific = frozenset(set(triangle)-{(0,1)})
-assert law[specific] == F(1,5)
-print('Isolated triangle: total mass = 1; specified-edge deletion =', law[specific])
-
-other = ((0,1),(1,3),(3,0))
-edges = set(triangle) | set(other)
-law, preimages = graph_kernel(edges, [], [(triangle,F(3,5)),(other,F(1,2))])
-shared = frozenset(edges-{(0,1)})
-assert preimages[shared] == 3
-print('Shared triangles: total mass = 1; shared-edge-only preimages =', preimages[shared])
-
-# Abstract reciprocal merge fixture: this checks merging, not proposal admission.
-law, preimages = graph_kernel([], [((0,1),F(1,3)),((1,0),F(2,5))], [])
-assert preimages[frozenset()] == 2
-print('Reciprocal merge fixture: total mass = 1; unchanged-state preimages =', preimages[frozenset()])
-```
-
-**Simulation Results:**
-
-```text
-Isolated triangle: total mass = 1; specified-edge deletion = 1/5
-Shared triangles: total mass = 1; shared-edge-only preimages = 3
-Reciprocal merge fixture: total mass = 1; unchanged-state preimages = 2
-```
-
-**Conclusion:**
-All three exact finite laws have total probability one. The isolated triangle gives probability one fifth for a specified deletion edge, including the uniform choice factor. Shared-edge and reciprocal fixtures expose three and two realization preimages respectively. These values validate the normalization and pushforward identities; proposal admission is outside the abstract reciprocal fixture.
-
-**In Plain English:**  
-Section 4.6.3.2 formalizes the properties of the QBD calculation regarding euclidean action integration.
-
----
-
-### 4.6.3.3 Type-Theoretic Validation via Lean 4 and Mathlib {#4.6.3.3}
+### 4.6.3.2 Type-Theoretic Validation via Lean 4 and Mathlib {#4.6.3.2}
 
 :::note[**Lean 4 Encoding of Euclidean Transition Measure via Product Laws and Action Additivity**]
 :::
@@ -5267,7 +4923,7 @@ end QBDMathlib.Ch04
 The machine-checked proofs confirm that independent frozen-snapshot trials induce a nonnegative normalized pushforward kernel whose Euclidean action adds linearly across trials and characterizes deterministic transitions exactly. Continuum path-integral limits remain outside this finite-tick formalization. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying the transition-measure claims of **Euclidean Transition Measure** <Ref id="4.6.3" label="§4.6.3" />.
 
 **In Plain English:**  
-Section 4.6.3.3 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
+Section 4.6.3.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -5343,63 +4999,7 @@ Section 4.6.4.1 formalizes the properties of the QBD proof regarding thermodynam
 
 ---
 
-### 4.6.4.2 Calculation: Irreversibility Check {#4.6.4.2}
-
-:::note[**Computational Verification of Shannon Entropy Loss via Stochastic Selection**]
-:::
-
-Computational verification of the trajectory and common-kernel information inequalities established in (**Thermodynamic Arrow** <Ref id="4.6.4.1" label="§4.6.4.1" />) uses the normalized Markov law (**Euclidean Transition Measure** <Ref id="4.6.3" label="§4.6.3" />) is based on the following protocols:
-
-1.  **Distribution Construction:** A binary stochastic kernel propagates two strictly positive input distributions.
-2.  **Entropy Accounting:** The audit evaluates initial entropy, final entropy and the conditional contribution to joint trajectory entropy separately.
-3.  **Relative Entropy Comparison:** The propagated divergence is compared with the input divergence, while an explicit concentration example tests decreasing snapshot entropy.
-
-```python
-import math
-
-def entropy(p):
-    return -sum(x*math.log(x) for x in p if x > 0)
-
-def push(p, K):
-    return [sum(p[i]*K[i][j] for i in range(len(p))) for j in range(len(K[0]))]
-
-def kl(p,q):
-    return sum(a*math.log(a/b) for a,b in zip(p,q) if a>0)
-
-K = [[0.9,0.1],[0.9,0.1]]
-p = [0.5,0.5]
-q = [0.8,0.2]
-after = push(p,K)
-conditional = sum(p[i]*entropy(K[i]) for i in range(2))
-joint = entropy([p[i]*K[i][j] for i in range(2) for j in range(2)])
-assert abs(joint-entropy(p)-conditional)<1e-12
-assert entropy(after)<entropy(p)
-assert joint>=entropy(p)
-assert kl(push(p,K),push(q,K))<=kl(p,q)+1e-12
-print(f'Snapshot entropy change: {entropy(after)-entropy(p):.9f} nats')
-print(f'Full trajectory entropy increment: {joint-entropy(p):.9f} nats')
-print(f'Conditional entropy: {conditional:.9f} nats')
-print(f'KL input / output: {kl(p,q):.9f} / {kl(push(p,K),push(q,K)):.9f}')
-```
-
-**Simulation Results:**
-
-```text
-Snapshot entropy change: -0.368064207 nats
-Full trajectory entropy increment: 0.325082973 nats
-Conditional entropy: 0.325082973 nats
-KL input / output: 0.223143551 / -0.000000000
-```
-
-**Conclusion:**
-The concentration example decreases snapshot entropy by approximately 0.368 nats while increasing full trajectory entropy by approximately 0.325 nats. The latter equals the conditional entropy to numerical precision. KL divergence contracts from approximately 0.223 nats to zero. These values validate the separated information identities rather than an inequality for snapshot entropy production.
-
-**In Plain English:**  
-Section 4.6.4.2 formalizes the properties of the QBD calculation regarding irreversibility check.
-
----
-
-### 4.6.4.3 Type-Theoretic Validation via Lean 4 and Mathlib {#4.6.4.3}
+### 4.6.4.2 Type-Theoretic Validation via Lean 4 and Mathlib {#4.6.4.2}
 
 :::note[**Lean 4 Encoding of Thermodynamic Arrow via Trajectory Entropy Chain Rule and Data Processing**]
 :::
@@ -5475,6 +5075,114 @@ theorem finite_kl_data_processing (p q : FiniteLaw X) (K : X → FiniteLaw Y)
             ring
         _ = _ := by rw [← Finset.mul_sum, (K x).total, mul_one]
 
+-- §4.6.4.2. Uniform binary input distribution p = (1/2, 1/2).
+def counterexampleInputP : FiniteLaw Bool :=
+  ⟨fun _ => 1 / 2, fun _ => by norm_num, by rw [Fintype.sum_bool]; norm_num⟩
+
+-- §4.6.4.2. Biased binary comparison distribution q = (4/5, 1/5).
+def counterexampleInputQ : FiniteLaw Bool :=
+  ⟨fun b => if b then 4 / 5 else 1 / 5,
+    fun b => by cases b <;> norm_num,
+    by rw [Fintype.sum_bool]; norm_num⟩
+
+-- §4.6.4.2. Constant binary Markov kernel with row (9/10, 1/10).
+def counterexampleKernel (_ : Bool) : FiniteLaw Bool :=
+  ⟨fun b => if b then 9 / 10 else 1 / 10,
+    fun b => by cases b <;> norm_num,
+    by rw [Fintype.sum_bool]; norm_num⟩
+
+private theorem rowStep_counterexample (law : FiniteLaw Bool) (b : Bool) :
+    rowStep law.weight (fun x => (counterexampleKernel x).weight) b =
+      (counterexampleKernel true).weight b := by
+  unfold rowStep
+  calc
+    ∑ x, law.weight x * (counterexampleKernel x).weight b
+      = (∑ x, law.weight x) * (counterexampleKernel true).weight b := by
+        rw [Finset.sum_mul]; rfl
+    _ = (counterexampleKernel true).weight b := by rw [law.total, one_mul]
+
+private theorem log_ten_div_nine_pow_pos : 0 < Real.log (10 ^ 10 / 9 ^ 9 : ℝ) :=
+  Real.log_pos (by norm_num)
+
+/-- §4.6.4.2. For p = (1/2, 1/2), q = (4/5, 1/5), and constant kernel K = ((9/10, 1/10)),
+snapshot entropy strictly decreases while trajectory entropy strictly increases (via the chain
+rule) and KL divergence strictly contracts to 0. -/
+theorem snapshot_vs_trajectory_counterexample :
+    let p := counterexampleInputP
+    let q := counterexampleInputQ
+    let K := counterexampleKernel
+    let pK := rowStep p.weight (fun x => (K x).weight)
+    let qK := rowStep q.weight (fun x => (K x).weight)
+    let joint : Bool × Bool → ℝ := fun xy => p.weight xy.1 * (K xy.1).weight xy.2
+    shannonEntropy pK < shannonEntropy p.weight ∧
+    shannonEntropy joint =
+      shannonEntropy p.weight + ∑ x, p.weight x * shannonEntropy (K x).weight ∧
+    shannonEntropy p.weight < shannonEntropy joint ∧
+    finiteKL pK qK = 0 ∧
+    0 < finiteKL p.weight q.weight := by
+  dsimp only
+  have hpK : rowStep counterexampleInputP.weight (fun x => (counterexampleKernel x).weight) =
+      (counterexampleKernel true).weight := funext (rowStep_counterexample counterexampleInputP)
+  have hqK : rowStep counterexampleInputQ.weight (fun x => (counterexampleKernel x).weight) =
+      (counterexampleKernel true).weight := funext (rowStep_counterexample counterexampleInputQ)
+  have hchain := trajectory_entropy_chain_rule counterexampleInputP counterexampleKernel
+  have hH_kernel : shannonEntropy (counterexampleKernel true).weight =
+      Real.log (10 ^ 10 / 9 ^ 9 : ℝ) / 10 := by
+    unfold shannonEntropy
+    rw [Fintype.sum_bool]
+    dsimp [counterexampleKernel]
+    rw [Real.log_div (by norm_num) (by norm_num),
+      Real.log_div (by norm_num) (by norm_num),
+      Real.log_div (by norm_num) (by norm_num),
+      Real.log_pow, Real.log_pow, Real.log_one]
+    ring
+  have hH_p : shannonEntropy counterexampleInputP.weight = Real.log 2 := by
+    unfold shannonEntropy
+    rw [Fintype.sum_bool]
+    dsimp [counterexampleInputP]
+    rw [Real.log_div (by norm_num) (by norm_num), Real.log_one]
+    ring
+  have hcond : (∑ x, counterexampleInputP.weight x *
+      shannonEntropy (counterexampleKernel x).weight) =
+      shannonEntropy (counterexampleKernel true).weight := by
+    rw [Fintype.sum_bool]
+    dsimp [counterexampleInputP, counterexampleKernel]
+    ring
+  refine ⟨?_, hchain, ?_, ?_, ?_⟩
+  · rw [hpK, hH_kernel, hH_p]
+    have hlog : 0 < Real.log (2 ^ 10 * 9 ^ 9 / 10 ^ 10 : ℝ) :=
+      Real.log_pos (by norm_num)
+    rw [Real.log_div (by norm_num) (by norm_num),
+      Real.log_mul (by norm_num) (by norm_num),
+      Real.log_pow, Real.log_pow, Real.log_pow] at hlog
+    rw [Real.log_div (by norm_num) (by norm_num), Real.log_pow, Real.log_pow]
+    norm_num at hlog ⊢
+    linarith
+  · rw [hchain, hcond, hH_kernel]
+    linarith [log_ten_div_nine_pow_pos]
+  · rw [hpK, hqK]
+    unfold finiteKL
+    rw [Fintype.sum_bool]
+    dsimp [counterexampleKernel]
+    norm_num
+  · unfold finiteKL
+    rw [Fintype.sum_bool]
+    dsimp [counterexampleInputP, counterexampleInputQ]
+    have hlog : 0 < Real.log (25 / 16 : ℝ) := Real.log_pos (by norm_num)
+    have hsum :
+        (1 / 2 : ℝ) * Real.log ((1 / 2 : ℝ) / (4 / 5 : ℝ)) +
+        (1 / 2 : ℝ) * Real.log ((1 / 2 : ℝ) / (1 / 5 : ℝ)) =
+        Real.log (25 / 16 : ℝ) / 2 := by
+      have heq :
+          Real.log ((1 / 2 : ℝ) / (4 / 5 : ℝ)) + Real.log ((1 / 2 : ℝ) / (1 / 5 : ℝ)) =
+          Real.log (((1 / 2 : ℝ) / (4 / 5 : ℝ)) * ((1 / 2 : ℝ) / (1 / 5 : ℝ))) :=
+        (Real.log_mul (by norm_num) (by norm_num)).symm
+      have harg : ((1 / 2 : ℝ) / (4 / 5 : ℝ)) * ((1 / 2 : ℝ) / (1 / 5 : ℝ)) = 25 / 16 := by
+        norm_num
+      rw [harg] at heq
+      linarith
+    linarith
+
 end
 
 end QBDMathlib.Ch04
@@ -5483,6 +5191,7 @@ end QBDMathlib.Ch04
 #print axioms QBDMathlib.Ch04.trajectory_entropy_monotone
 #print axioms QBDMathlib.Ch04.finite_log_sum
 #print axioms QBDMathlib.Ch04.finite_kl_data_processing
+#print axioms QBDMathlib.Ch04.snapshot_vs_trajectory_counterexample
 ```
 
 **Verification Summary:**
@@ -5490,7 +5199,7 @@ end QBDMathlib.Ch04
 The machine-checked proofs establish the finite trajectory entropy chain rule, monotone growth of trajectory entropy, the finite log-sum inequality, and contraction of Kullback-Leibler divergence under Markov kernels. Infinite-state continuous limits remain outside this finite-kernel module. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying the irreversibility claims of **Thermodynamic Arrow** <Ref id="4.6.4" label="§4.6.4" />.
 
 **In Plain English:**  
-Section 4.6.4.3 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
+Section 4.6.4.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -5730,60 +5439,7 @@ Section 4.6.5.1 formalizes the properties of the QBD proof regarding conditional
 
 ---
 
-### 4.6.5.2 Calculation: Degree-Three Drift Calculation {#4.6.5.2}
-
-:::note[**Foster-Lyapunov Drift Verification via Exact Event Enumeration of the Degree-Three Drift Fixture**]
-:::
-
-Verification of the degree-three triangle drift fixture (**Conditional Triangle Drift** <Ref id="4.6.5.1" label="§4.6.5.1" />) (**Evolution Operator** <Ref id="4.6.1" label="§4.6.1" />) is based on the following protocols:
-
-1.  **Fixture:** Use the directed triangle with one outgoing tail and its single closing proposal.
-2.  **Outcome Law:** Evaluate the canonical addition and old-triangle deletion probabilities.
-3.  **Drift:** Sum the changes over the two addition outcomes and four deletion outcomes.
-
-```python
-from itertools import product
-from math import e, exp, isclose, pi, sqrt
-
-
-mu, lam = 1 / sqrt(2 * pi), e - 1
-p = exp(-2 * mu)
-q = min(1, (1 + 2 * lam) * exp(-2 * mu) / 2)
-old_triangle = {("a", "b"), ("b", "c"), ("c", "a")}
-new_triangle = {("b", "c"), ("c", "d"), ("d", "b")}
-old = old_triangle | {("c", "d")}
-delete_choices = [(None, 1 - q)] + [(edge, q / 3) for edge in sorted(old_triangle)]
-drift = 0.0
-for (add, add_weight), (edge, del_weight) in product(
-    [(False, 1 - p), (True, p)], delete_choices
-):
-    final = (old | ({("d", "b")} if add else set())) - {edge}
-    change = int(old_triangle <= final) + int(new_triangle <= final) - 1
-    drift += add_weight * del_weight * change
-
-assert isclose(drift, p * (1 - q / 3) - q)
-assert drift <= p - q < 0
-print(f"Enumerated one-tick triangle drift: {drift:.8f}")
-print(f"Site-summed upper bound: {p - q:.8f}")
-```
-
-**Simulation Results:**
-
-```text
-Enumerated one-tick triangle drift: -0.69848930
-Site-summed upper bound: -0.54856855
-```
-
-**Conclusion:**
-
-The enumerated drift is negative and lies below the site-summed bound. The fixture confirms the analytic one-tick value and inequality on this snapshot.
-
-**In Plain English:**  
-Section 4.6.5.2 formalizes the properties of the QBD calculation regarding degree-three drift calculation.
-
----
-
-### 4.6.5.3 Type-Theoretic Validation via Lean 4 and Mathlib {#4.6.5.3}
+### 4.6.5.2 Type-Theoretic Validation via Lean 4 and Mathlib {#4.6.5.2}
 
 :::note[**Lean 4 Encoding of Conditional Triangle Drift via Frozen-Tick Pushforward Marginals and Incidence Bounds**]
 :::
@@ -6209,6 +5865,93 @@ theorem frozen_kernel_conditional_triangle_drift {N : ℕ} (G : QBD.TimestampedG
 
 end
 
+section DegreeThreeFixture
+
+noncomputable section
+
+-- §4.6.5.2 product law on addition choice and old-triangle edge deletion.
+def degreeThreeFixtureLaw (p q : ℝ) (hp : 0 ≤ p ∧ p ≤ 1) (hq : 0 ≤ q ∧ q ≤ 1) :
+    FiniteLaw (Bool × Option (Fin 3)) where
+  weight ω := (if ω.1 then p else 1 - p) * match ω.2 with | none => 1 - q | some _ => q / 3
+  nonneg ω := by
+    apply mul_nonneg
+    · split <;> linarith [hp.1, hp.2]
+    · cases ω.2 <;> linarith [hq.1, hq.2]
+  total := by
+    simp [Fintype.sum_prod_type]
+    ring
+
+-- Active triangles after the tick: `false` is the old triangle, `true` is the new triangle.
+def degreeThreeFixtureAfter (ω : Bool × Option (Fin 3)) : Finset Bool :=
+  Finset.univ.filter fun b => if b then ω.1 = true ∧ ω.2 ≠ some 1 else ω.2 = none
+
+-- Physical inverse-temperature modulus `μ = 1 / √(2π)` from §4.6.5.2.
+def degreeThreeMu : ℝ := 1 / Real.sqrt (2 * Real.pi)
+
+-- Physical catalytic coupling `λ = e - 1` from §4.6.5.2.
+def degreeThreeLambda : ℝ := Real.exp 1 - 1
+
+-- Fixture addition probability `p = e^{-2μ}`.
+def degreeThreeAddProb : ℝ := Real.exp (-2 * degreeThreeMu)
+
+-- Fixture deletion probability `q = min(1, (1 + 2λ) e^{-2μ} / 2)`.
+def degreeThreeDelProb : ℝ :=
+  min 1 ((1 + 2 * degreeThreeLambda) * degreeThreeAddProb / 2)
+
+/-- Exact enumerated one-tick triangle drift for the 8-outcome degree-3 fixture in §4.6.5.2. -/
+theorem degree_three_fixture_exact_drift (p q : ℝ) (hp : 0 ≤ p ∧ p ≤ 1) (hq : 0 ≤ q ∧ q ≤ 1) :
+    (∑ ω : Bool × Option (Fin 3), (degreeThreeFixtureLaw p q hp hq).weight ω *
+      (((degreeThreeFixtureAfter ω).card : ℝ) - 1)) = p * (1 - q / 3) - q := by
+  have h := conditional_triangle_drift (degreeThreeFixtureLaw p q hp hq) {false}
+    degreeThreeFixtureAfter
+  simp only [Finset.card_singleton, Nat.cast_one] at h
+  rw [h]
+  have hsdiff : (Finset.univ : Finset Bool) \ {false} = {true} := by decide
+  rw [hsdiff, Finset.sum_singleton, Finset.sum_singleton]
+  unfold triangleMarginal degreeThreeFixtureLaw degreeThreeFixtureAfter
+  simp [Fintype.sum_prod_type, Fin.sum_univ_three]
+  ring
+
+/-- At the physical constants `μ = 1/√(2π)` and `λ = e - 1`, the fixture drift is strictly
+negative and bounded above by `p - q < 0`. -/
+theorem degree_three_fixture_negative_drift :
+    let p := degreeThreeAddProb
+    let q := degreeThreeDelProb
+    ∃ (hp : 0 ≤ p ∧ p ≤ 1) (hq : 0 ≤ q ∧ q ≤ 1),
+      let drift := ∑ ω : Bool × Option (Fin 3), (degreeThreeFixtureLaw p q hp hq).weight ω *
+        (((degreeThreeFixtureAfter ω).card : ℝ) - 1)
+      drift = p * (1 - q / 3) - q ∧ drift ≤ p - q ∧ p - q < 0 := by
+  have hmu : 0 < degreeThreeMu := by
+    unfold degreeThreeMu
+    positivity
+  have hp_pos : 0 < degreeThreeAddProb := Real.exp_pos _
+  have hp_lt_one : degreeThreeAddProb < 1 := by
+    unfold degreeThreeAddProb
+    rw [Real.exp_lt_one_iff]
+    linarith
+  have he_gt_two : (2 : ℝ) < Real.exp 1 := by
+    linarith [Real.add_one_lt_exp (by norm_num : (1 : ℝ) ≠ 0)]
+  have hfactor : 1 < (1 + 2 * degreeThreeLambda) / 2 := by
+    unfold degreeThreeLambda
+    linarith
+  have hq_pos : 0 < degreeThreeDelProb := by
+    unfold degreeThreeDelProb
+    exact lt_min one_pos (by nlinarith)
+  have hq_le_one : degreeThreeDelProb ≤ 1 := min_le_left _ _
+  have hp_lt_q : degreeThreeAddProb < degreeThreeDelProb := by
+    unfold degreeThreeDelProb
+    exact lt_min hp_lt_one (by nlinarith)
+  refine ⟨⟨hp_pos.le, hp_lt_one.le⟩, ⟨hq_pos.le, hq_le_one⟩, ?_⟩
+  have exact := degree_three_fixture_exact_drift degreeThreeAddProb degreeThreeDelProb
+    ⟨hp_pos.le, hp_lt_one.le⟩ ⟨hq_pos.le, hq_le_one⟩
+  refine ⟨exact, ?_, by linarith⟩
+  rw [exact]
+  nlinarith [mul_nonneg hp_pos.le hq_pos.le]
+
+end
+
+end DegreeThreeFixture
+
 end QBDMathlib.Ch04
 
 #print axioms QBDMathlib.Ch04.canonical_active_triads_card
@@ -6216,6 +5959,7 @@ end QBDMathlib.Ch04
 #print axioms QBDMathlib.Ch04.frozen_kernel_triad_marginal
 #print axioms QBDMathlib.Ch04.frozen_kernel_old_triad_retention
 #print axioms QBDMathlib.Ch04.frozen_kernel_conditional_triangle_drift
+#print axioms QBDMathlib.Ch04.degree_three_fixture_negative_drift
 ```
 
 **Verification Summary:**
@@ -6223,7 +5967,7 @@ end QBDMathlib.Ch04
 The machine-checked proofs derive both birth and retention marginals directly from the normalized frozen-tick pushforward sampler, establish the exact expected change in the directed triangle count, and certify explicit upper and lower incidence bounds on one-tick drift. Continuum partial-differential-equation limits remain outside this finite-tick drift certificate. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying the drift claims of **Conditional Triangle Drift** <Ref id="4.6.5" label="§4.6.5" />.
 
 **In Plain English:**  
-Section 4.6.5.3 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
+Section 4.6.5.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -6286,84 +6030,7 @@ Section 4.6.6.1 formalizes the properties of the QBD proof regarding exact unpum
 
 ---
 
-### 4.6.6.2 Calculation: Reciprocal-Aware Quiescence Fixtures {#4.6.6.2}
-
-:::note[**Reciprocal-Aware Quiescence Fixtures via Finite Quiescence Checks on Three Timestamped Snapshots**]
-:::
-
-Verification of quiescence on the three explicit inputs (**Exact Unpumped Quiescence** <Ref id="4.6.6.1" label="§4.6.6.1" />) (**Evolution Operator** <Ref id="4.6.1" label="§4.6.1" />) is based on the following protocols:
-
-1.  **Fixtures:** Construct a four-cycle, a single two-path, and an old triangle.
-2.  **Admission:** Check candidate uniqueness and the bounded increasing reverse path.
-3.  **Kernel:** Evaluate reciprocal cancellation in the triangle-free fixtures and test the triangle deletion event.
-
-```python
-from math import e, exp, log2, pi, sqrt
-
-import networkx as nx
-
-
-def candidates(graph):
-    result = set()
-    cutoff = int(log2(len(graph))) + 3
-    for v in graph:
-        for w in graph[v]:
-            for u in graph[w]:
-                if len({v, w, u}) < 3 or graph.has_edge(v, u) or graph.has_edge(u, v):
-                    continue
-                if any(z != w and graph.has_edge(z, u) for z in graph[v]):
-                    continue
-                height = 1 + max(data["height"] for _, _, data in graph.in_edges(u, data=True))
-                blocked = False
-                for path in nx.all_simple_paths(graph, v, u, cutoff=cutoff):
-                    heights = [graph[a][b]["height"] for a, b in zip(path, path[1:])]
-                    if (len(heights) >= 2 and heights[-1] < height
-                            and all(a < b for a, b in zip(heights, heights[1:]))):
-                        blocked = True
-                        break
-                if not blocked:
-                    result.add((u, v))
-    return result
-
-
-for name, edges, count, expected in [
-    ("four-cycle", [(0, 1, 0), (1, 2, 0), (2, 3, 0), (3, 0, 0)], 4, True),
-    ("two-path", [(0, 1, 0), (1, 2, 0)], 1, False),
-    ("triangle", [(0, 1, 0), (1, 2, 0), (2, 0, 1)], 0, False),
-]:
-    graph = nx.DiGraph()
-    graph.add_weighted_edges_from(edges, weight="height")
-    eligible = candidates(graph)
-    assert len(eligible) == count
-    retained = {(u, v) for u, v in eligible if (v, u) not in eligible}
-    triangles = [cycle for cycle in nx.simple_cycles(graph) if len(cycle) == 3]
-    positive_deletion = bool(triangles)
-    if positive_deletion:
-        q = min(1, (1 + 2 * (e - 1)) * exp(-2 / sqrt(2 * pi)) / 2)
-        assert q > 0
-    quiescent = not positive_deletion and not retained
-    assert quiescent == expected
-    print(f"{name}: {len(eligible)} eligible, quiescent={quiescent}")
-```
-
-**Simulation Results:**
-
-```text
-four-cycle: 4 eligible, quiescent=True
-two-path: 1 eligible, quiescent=False
-triangle: 0 eligible, quiescent=False
-```
-
-**Conclusion:**
-
-The four-cycle is quiescent, the path has a surviving addition, and the triangle has a positive deletion event. These outputs confirm the quiescence classification for all three fixtures.
-
-**In Plain English:**  
-Section 4.6.6.2 formalizes the properties of the QBD calculation regarding reciprocal-aware quiescence fixtures.
-
----
-
-### 4.6.6.3 Type-Theoretic Validation via Lean 4 Core {#4.6.6.3}
+### 4.6.6.2 Type-Theoretic Validation via Lean 4 Core {#4.6.6.2}
 
 :::note[**Lean 4 Encoding of Exact Unpumped Quiescence via Fixed-Point Support Characterization**]
 :::
@@ -6440,7 +6107,7 @@ end QBD.Ch04
 The machine-checked proofs establish the exact fixed-point condition for evolved edges and confirm that unpumped snapshots lacking deletion triggers and surviving additions remain strictly quiescent. Driven open-boundary dynamics remain outside this unpumped fixed-point module. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the quiescence claims of **Exact Unpumped Quiescence** <Ref id="4.6.6" label="§4.6.6" />.
 
 **In Plain English:**  
-Section 4.6.6.3 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
+Section 4.6.6.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 

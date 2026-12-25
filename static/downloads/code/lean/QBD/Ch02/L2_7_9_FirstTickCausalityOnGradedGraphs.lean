@@ -92,8 +92,84 @@ theorem graded_first_tick_acyclic {old merged final : RelTimestampedGraph V} {B 
   exact ⟨finalDrop, fun _ _ _ => graded_chain_drop mergedDrop, fun _ _ _ => graded_chain_drop finalDrop,
     acyclic mergedDrop, acyclic finalDrop⟩
 
+-- Ungraded 6-cycle with uniform height-0 perimeter edges and height-1 return chords.
+def sixCycleWithChords : RelTimestampedGraph (Fin 6) where
+  E e := e.2 = e.1 + 1 ∨ e.1 = e.2 + 2
+  H e := if e.2 = e.1 + 1 then 0 else 1
+
+/-- Every vertex in the ungraded six-cycle mediates to its predecessor via a 2-edge path. -/
+theorem six_cycle_mediated_step (i : Fin 6) : Mediated sixCycleWithChords i (i - 1) := by
+  refine ⟨[(i, i + 1), (i + 1, i - 1)], by simp, ?_, ?_, ?_⟩
+  · exact ⟨Or.inl rfl, rfl, Or.inr (by revert i; decide), rfl, rfl⟩
+  · unfold IsEdgePathMonotone
+    revert i
+    decide
+  · change ([i, i + 1, i - 1] : List (Fin 6)).Nodup
+    revert i
+    decide
+
+/-- On the ungraded six-cycle, the mediated relation is exactly the reverse 6-cycle. -/
+theorem six_cycle_mediated_iff (a b : Fin 6) :
+    Mediated sixCycleWithChords a b ↔ b = a - 1 := by
+  constructor
+  · rintro ⟨path, length, directed, mono, _⟩
+    rcases path with _ | ⟨first, _ | ⟨second, rest⟩⟩
+    · simp at length
+    · simp at length
+    · obtain ⟨firstActive, start, secondActive, join, tailPath⟩ := directed
+      obtain ⟨firstLt, tailMono⟩ := List.pairwise_cons.mp mono
+      have increases : sixCycleWithChords.height first < sixCycleWithChords.height second :=
+        firstLt second (by simp)
+      have hBound (e : Edge (Fin 6)) : sixCycleWithChords.height e ≤ 1 := by
+        dsimp [sixCycleWithChords, RelTimestampedGraph.height]
+        split <;> omega
+      have hFirst : sixCycleWithChords.height first = 0 := by
+        have := hBound second; omega
+      have hSecond : sixCycleWithChords.height second = 1 := by
+        have := hBound second; omega
+      have firstStep : first.2 = first.1 + 1 := by
+        dsimp [sixCycleWithChords, RelTimestampedGraph.height] at hFirst
+        split at hFirst
+        · assumption
+        · omega
+      have secondNotZero : second.2 ≠ second.1 + 1 := by
+        dsimp [sixCycleWithChords, RelTimestampedGraph.height] at hSecond
+        split at hSecond
+        · omega
+        · assumption
+      have secondStep : second.1 = second.2 + 2 :=
+        secondActive.resolve_left secondNotZero
+      cases rest with
+      | nil =>
+        have endpoint : second.2 = b := tailPath
+        rw [start] at firstStep
+        rw [join, firstStep, endpoint] at secondStep
+        have eq : ∀ x y : Fin 6, x + 1 = y + 2 → y = x - 1 := by decide
+        exact eq a b secondStep
+      | cons third _ =>
+        have tooHigh := (List.pairwise_cons.mp tailMono).1 third (by simp)
+        have := hBound third
+        omega
+  · rintro rfl
+    exact six_cycle_mediated_step a
+
+/-- Without topological grading, the six-cycle chord batch creates a directed cycle
+in the mediated relation, violating Axiom 3. -/
+theorem six_cycle_not_acyclic : ¬ AcyclicEffectiveCausality sixCycleWithChords := by
+  intro acyclic
+  have loop : Reachable (Mediated sixCycleWithChords) 0 0 :=
+    (((((Reachable.single (six_cycle_mediated_step 0)).tail
+      (six_cycle_mediated_step 5)).tail
+      (six_cycle_mediated_step 4)).tail
+      (six_cycle_mediated_step 3)).tail
+      (six_cycle_mediated_step 2)).tail
+      (six_cycle_mediated_step 1)
+  exact acyclic 0 loop
+
 end QBD.Ch02
 
 #print axioms QBD.Ch02.first_tick_pair_drops_one
 #print axioms QBD.Ch02.graded_chain_drop
 #print axioms QBD.Ch02.graded_first_tick_acyclic
+#print axioms QBD.Ch02.six_cycle_mediated_iff
+#print axioms QBD.Ch02.six_cycle_not_acyclic

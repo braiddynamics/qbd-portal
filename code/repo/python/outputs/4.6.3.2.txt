@@ -1,3 +1,0 @@
-Isolated triangle: total mass = 1; specified-edge deletion = 1/5
-Shared triangles: total mass = 1; shared-edge-only preimages = 3
-Reciprocal merge fixture: total mass = 1; unchanged-state preimages = 2

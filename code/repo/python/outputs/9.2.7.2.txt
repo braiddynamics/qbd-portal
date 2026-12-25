@@ -1,3 +1,0 @@
-encoding   | vertices | selected states | intertwining pairs
-occupation | 35       | 5               | 4
-rung       | 130      | 5               | 4

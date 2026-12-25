@@ -117,313 +117,7 @@ Section 6.1.3.1 formalizes the properties of the QBD proof regarding reducibilit
 
 ---
 
-### 6.1.3.2 Calculation: Legal-Task Reduction of Trivial Patterns {#6.1.3.2}
-
-:::note[**Verification of Kinematic Reducibility via Legality-Indexed Task Sequences**]
-:::
-
-Verification of the edge-count balance on representative graph patterns (**Reducibility of Trivial Topologies** <Ref id="6.1.3.1" label="§6.1.3.1" />) is based on the following protocols:
-
-1.  **Pattern Construction:** The algorithm instantiates five local graph fragments encoding Type II digons, double short paths, a Type III slide composite, a forbidden Type I self-loop addition, and an isolated directed 3-cycle.
-2.  **Legal Task Execution:** The protocol applies only tasks inhabiting $\mathrm{LegalDel}$ or $\mathrm{LegalAdd}$ (irreflexivity, edge presence or absence, and short-path uniqueness), recording each complexity change $C=|E|$.
-3.  **Reduction Metric:** The metric records whether Type II arms strictly decrease $C$, whether Type I additions are rejected, whether the Type III composite executes as add-then-delete, and whether an isolated 3-cycle evaporates under Bernoulli deletion sampling with acceptance probability $1/2$ across an ensemble of trials.
-
-```python
-"""
-§6.1.3.2 Calculation: Legal-task reduction of trivial graph patterns.
-
-Standalone verification that reducible (unknot-class) local patterns admit
-finite sequences of legality-indexed elementary tasks that strictly decrease
-edge complexity C, realizing the kinematic content of Lemma 6.1.3.
-
-No shared library imports (monograph script constraint).
-"""
-from __future__ import annotations
-
-from dataclasses import dataclass
-from typing import Dict, List, Optional, Set, Tuple
-
-Edge = Tuple[int, int]
-Graph = Set[Edge]
-
-
-def complexity(G: Graph) -> int:
-    return len(G)
-
-
-def has_edge(G: Graph, e: Edge) -> bool:
-    return e in G
-
-
-def has_short_alt_path(G: Graph, u: int, v: int) -> bool:
-    """True if a directed u→v path of length 1 or 2 already exists (PUC obstruction for add)."""
-    if (u, v) in G:
-        return True
-    mids = {w for (a, w) in G if a == u}
-    for w in mids:
-        if (w, v) in G:
-            return True
-    return False
-
-
-def legal_del(G: Graph, e: Edge) -> bool:
-    return e in G
-
-
-def legal_add(G: Graph, u: int, v: int) -> bool:
-    if u == v:
-        return False
-    if (u, v) in G:
-        return False
-    # PUC: no alternate short path u ⇝ v
-    if has_short_alt_path(G, u, v):
-        return False
-    return True
-
-
-def apply_del(G: Graph, e: Edge) -> Graph:
-    if e not in G:
-        raise ValueError("illegal del")
-    return set(G) - {e}
-
-
-def apply_add(G: Graph, u: int, v: int) -> Graph:
-    if not legal_add(G, u, v):
-        raise ValueError("illegal add")
-    return set(G) | {(u, v)}
-
-
-def find_digon_redundant_edge(G: Graph) -> Optional[Edge]:
-    """
-    Type II pattern: two distinct short directed channels between some u,v.
-    Prefer deleting a direct edge when a length-2 path also exists.
-    """
-    for (u, v) in list(G):
-        # length-2 alternative u→w→v
-        for (a, w) in G:
-            if a == u and w != v and (w, v) in G:
-                return (u, v)  # direct edge redundant under PUC reading
-    # two parallel length-2 paths: delete first edge of one
-    nodes = {x for e in G for x in e}
-    for u in nodes:
-        for v in nodes:
-            if u == v:
-                continue
-            mids = [w for w in nodes if (u, w) in G and (w, v) in G and w not in (u, v)]
-            if len(mids) >= 2:
-                return (u, mids[0])
-            if (u, v) in G and len(mids) >= 1:
-                return (u, v)
-    return None
-
-
-def reduce_type_ii_until_fixed(G: Graph, max_steps: int = 32) -> Tuple[Graph, List[Edge], bool]:
-    """Apply reducing Type II legal deletions until no digon pattern remains."""
-    G = set(G)
-    log: List[Edge] = []
-    for _ in range(max_steps):
-        e = find_digon_redundant_edge(G)
-        if e is None:
-            return G, log, True
-        if not legal_del(G, e):
-            return G, log, False
-        G = apply_del(G, e)
-        log.append(e)
-    return G, log, False
-
-
-def count_3_cycles(G: Graph) -> int:
-    cycles = set()
-    for (u, v) in G:
-        for (a, w) in G:
-            if a != v:
-                continue
-            if (w, u) in G:
-                cycles.add(frozenset([(u, v), (v, w), (w, u)]))
-    return len(cycles)
-
-
-@dataclass
-class ArmResult:
-    name: str
-    C_initial: int
-    C_final: int
-    steps: int
-    n3_final: int
-    reduced: bool
-    detail: str
-
-
-def arm_type_ii_digon() -> ArmResult:
-    # Direct edge + length-2 path: digon / bubble (reducible Type II)
-    G: Graph = {(0, 1), (0, 2), (2, 1)}
-    C0 = complexity(G)
-    Gf, log, ok = reduce_type_ii_until_fixed(G)
-    return ArmResult(
-        name="Type_II_digon",
-        C_initial=C0,
-        C_final=complexity(Gf),
-        steps=len(log),
-        n3_final=count_3_cycles(Gf),
-        reduced=ok and complexity(Gf) < C0,
-        detail=f"deleted={log}",
-    )
-
-
-def arm_double_bubble() -> ArmResult:
-    # Two length-2 paths 0→1→3 and 0→2→3 (PUC digon at distance 2)
-    G: Graph = {(0, 1), (1, 3), (0, 2), (2, 3)}
-    C0 = complexity(G)
-    Gf, log, ok = reduce_type_ii_until_fixed(G)
-    return ArmResult(
-        name="Type_II_double_path",
-        C_initial=C0,
-        C_final=complexity(Gf),
-        steps=len(log),
-        n3_final=count_3_cycles(Gf),
-        reduced=ok and complexity(Gf) < C0,
-        detail=f"deleted={log}",
-    )
-
-
-def arm_isolated_3_cycle_stochastic(trials: int = 200, steps: int = 40, seed: int = 0) -> ArmResult:
-    """
-    Isolated directed 3-cycle under thermo delete sampling Q=1/2 (mu=lambda=0).
-    Kinematic legitimacy: each deletion of a cycle edge is LegalDel.
-    Metric: fraction of trials that reach N3=0 within `steps`.
-    """
-    import random
-
-    rng = random.Random(seed)
-    evaporated = 0
-    final_C = []
-    for _ in range(trials):
-        G: Graph = {(0, 1), (1, 2), (2, 0)}
-        for _t in range(steps):
-            edges = list(G)
-            if not edges:
-                break
-            # Each edge of a 3-cycle is a legal del candidate; sample like Q_del=1/2
-            # then pick a random cycle edge if accepted (matches micro-rule skeleton).
-            if rng.random() < 0.5 and edges:
-                e = rng.choice(edges)
-                if legal_del(G, e):
-                    G = apply_del(G, e)
-            if count_3_cycles(G) == 0:
-                evaporated += 1
-                break
-        final_C.append(complexity(G))
-    frac = evaporated / trials
-    return ArmResult(
-        name="Isolated_3_cycle_stochastic",
-        C_initial=3,
-        C_final=int(round(sum(final_C) / len(final_C))),
-        steps=steps,
-        n3_final=0 if frac > 0.5 else 1,
-        reduced=frac >= 0.95,
-        detail=f"evaporated_fraction={frac:.3f} trials={trials}",
-    )
-
-
-def arm_type_iii_slide() -> ArmResult:
-    """
-    Compliant 2-path 0→1→2 licenses LegalAdd(2,0) (closing 3-cycle),
-    then LegalDel of (0,1) implements a slide composite; C ends at 3 or less.
-    """
-    G: Graph = {(0, 1), (1, 2)}
-    C0 = complexity(G)
-    log = []
-    if not legal_add(G, 2, 0):
-        return ArmResult("Type_III_slide", C0, C0, 0, 0, False, "add_illegal")
-    G = apply_add(G, 2, 0)
-    log.append(("add", (2, 0)))
-    if legal_del(G, (0, 1)):
-        G = apply_del(G, (0, 1))
-        log.append(("del", (0, 1)))
-    # Composite executed; complexity may stay O(1); success = both tasks legal and ran
-    ok = ("add", (2, 0)) in log and any(t[0] == "del" for t in log)
-    return ArmResult(
-        name="Type_III_slide",
-        C_initial=C0,
-        C_final=complexity(G),
-        steps=len(log),
-        n3_final=count_3_cycles(G),
-        reduced=ok,
-        detail=f"tasks={log}",
-    )
-
-
-def arm_self_loop_rejected() -> ArmResult:
-    G: Graph = {(0, 1)}
-    rejected = not legal_add(G, 0, 0)
-    return ArmResult(
-        name="Type_I_add_rejected",
-        C_initial=1,
-        C_final=1,
-        steps=0,
-        n3_final=0,
-        reduced=rejected,
-        detail="LegalAdd(0,0)=False",
-    )
-
-
-def main():
-    arms = [
-        arm_type_ii_digon(),
-        arm_double_bubble(),
-        arm_type_iii_slide(),
-        arm_self_loop_rejected(),
-        arm_isolated_3_cycle_stochastic(),
-    ]
-
-    print("=" * 72)
-    print("§6.1.3.2 Legal-Task Reduction of Trivial Patterns")
-    print("=" * 72)
-    print(f"{'Arm':<28} {'C0':>4} {'Cf':>4} {'steps':>6} {'ok':>4}  detail")
-    print("-" * 72)
-    all_ok = True
-    for a in arms:
-        all_ok = all_ok and a.reduced
-        print(
-            f"{a.name:<28} {a.C_initial:4d} {a.C_final:4d} {a.steps:6d} "
-            f"{'Y' if a.reduced else 'N':>4}  {a.detail}"
-        )
-    print("-" * 72)
-    print(f"ALL_ARMS_REDUCED: {all_ok}")
-    print("=" * 72)
-    return 0 if all_ok else 1
-
-
-if __name__ == "__main__":
-    raise SystemExit(main())
-```
-
-**Simulation Results:**
-```text
-========================================================================
-§6.1.3.2 Legal-Task Reduction of Trivial Patterns
-========================================================================
-Arm                            C0   Cf  steps   ok  detail
-------------------------------------------------------------------------
-Type_II_digon                   3    2      1    Y  deleted=[(0, 1)]
-Type_II_double_path             4    3      1    Y  deleted=[(0, 1)]
-Type_III_slide                  2    2      2    Y  tasks=[('add', (2, 0)), ('del', (0, 1))]
-Type_I_add_rejected             1    1      0    Y  LegalAdd(0,0)=False
-Isolated_3_cycle_stochastic     3    2     40    Y  evaporated_fraction=1.000 trials=200
-------------------------------------------------------------------------
-ALL_ARMS_REDUCED: True
-========================================================================
-```
-
-**Conclusion:**
-All five arms satisfy their tested predicates. Type II digon and double-path fragments strictly decrease $C$ under a single legal deletion. The Type III composite executes as one addition followed by one deletion, giving zero net edge-count change. Self-loop addition fails $\mathrm{LegalAdd}$. Across $200$ independent trials, the isolated directed 3-cycle reaches zero 3-cycle count with evaporated fraction $1.000$ under Bernoulli deletion probability $1/2$. These results check the specified fixtures and trial law (**Reducibility of Trivial Topologies** <Ref id="6.1.3.1" label="§6.1.3.1" />). The adjacent Lean module proves the stated local braid-word identities and the edge-count decrease for a certified present-edge deletion. A reduction of an arbitrary unknot diagram still needs a graph-side legality certificate for each task in the proposed lift.
-
-**In Plain English:**  
-Section 6.1.3.2 formalizes the properties of the QBD calculation regarding legal-task reduction of trivial patterns.
-
----
-
-### 6.1.3.3 Type-Theoretic Validation via Lean 4 Core {#6.1.3.3}
+### 6.1.3.2 Type-Theoretic Validation via Lean 4 Core {#6.1.3.2}
 
 :::note[**Lean 4 Encoding of Reducibility of Trivial Topologies via Certified Task Words and Edge Deletion**]
 :::
@@ -576,6 +270,75 @@ theorem edge_only_locally_reducible {V : Type} [DecidableEq V] (G : TaskGraph V)
 theorem cancelling_pair_reduces {n : Nat} (g : Crossing n) :
     BraidEquiv [g, g.inverse] [] := .cancel g []
 
+-- §6.1.3.2 fixture: Type II digon (direct edge plus length-2 path).
+def fixtureDigon : TaskGraph (Fin 4) :=
+  ⟨[(0, 1), (0, 2), (2, 1)], by decide⟩
+
+/-- Deleting the redundant direct edge strictly reduces the Type II digon. -/
+theorem fixtureDigon_del_reduces :
+    (0, 1) ∈ fixtureDigon.edges ∧
+      (fixtureDigon.delete (0, 1)).edges.length < fixtureDigon.edges.length :=
+  ⟨by decide, del_decreases_complexity fixtureDigon.edges (0, 1) (by decide)⟩
+
+-- §6.1.3.2 fixture: Type II double path (two length-2 paths 0→1→3 and 0→2→3).
+def fixtureDoublePath : TaskGraph (Fin 4) :=
+  ⟨[(0, 1), (1, 3), (0, 2), (2, 3)], by decide⟩
+
+/-- Deleting the first edge of one parallel path strictly reduces the double path. -/
+theorem fixtureDoublePath_del_reduces :
+    (0, 1) ∈ fixtureDoublePath.edges ∧
+      (fixtureDoublePath.delete (0, 1)).edges.length < fixtureDoublePath.edges.length :=
+  ⟨by decide, del_decreases_complexity fixtureDoublePath.edges (0, 1) (by decide)⟩
+
+-- §6.1.3.2 fixture: Type III slide base path (0→1→2).
+def fixtureSlidePath : TaskGraph (Fin 4) :=
+  ⟨[(0, 1), (1, 2)], by decide⟩
+
+/-- Closing the 2-path 0→1→2 with (2, 0) satisfies PUC legality. -/
+theorem fixtureSlidePath_legal_add : LegalAdd fixtureSlidePath (2, 0) where
+  notLoop := by decide
+  fresh := by decide
+  noTwoPath := by
+    rintro ⟨w, _, _, _, h2w, _⟩
+    simp [TaskGraph.toDiGraph, fixtureSlidePath] at h2w
+
+/-- The Type III slide add (2, 0) then delete (0, 1) preserves edge complexity. -/
+theorem fixtureSlidePath_slide_neutral :
+    ((fixtureSlidePath.add (2, 0) fixtureSlidePath_legal_add.fresh).delete (0, 1)).edges.length =
+      fixtureSlidePath.edges.length :=
+  certified_slide_neutral fixtureSlidePath (2, 0) (0, 1) fixtureSlidePath_legal_add (by decide)
+
+-- §6.1.3.2 fixture: single edge used to test self-loop rejection.
+def fixtureSingleEdge : TaskGraph (Fin 4) :=
+  ⟨[(0, 1)], by decide⟩
+
+/-- A self-loop (0, 0) is rejected by `LegalAdd`. -/
+theorem fixtureSelfLoop_rejected : ¬ LegalAdd fixtureSingleEdge (0, 0) :=
+  fun h => h.notLoop rfl
+
+-- §6.1.3.2 fixture: isolated directed 3-cycle (0→1→2→0).
+def fixtureThreeCycle : TaskGraph (Fin 4) :=
+  ⟨[(0, 1), (1, 2), (2, 0)], by decide⟩
+
+/-- Deleting any edge of the isolated 3-cycle is legal and strictly reduces complexity. -/
+theorem fixtureThreeCycle_del_reduces (e : Edge (Fin 4)) (he : e ∈ fixtureThreeCycle.edges) :
+    (fixtureThreeCycle.delete e).edges.length < fixtureThreeCycle.edges.length :=
+  del_decreases_complexity fixtureThreeCycle.edges e he
+
+/-- Analytic Bernoulli survival bound: after 40 steps at Q_del = 1/2, survival is below 10^(-12). -/
+theorem three_cycle_survival_bound_40 : 10 ^ 12 < 2 ^ 40 := by
+  have h1 : 10 ^ 3 < 2 ^ 10 := by decide
+  have h2 : (10 ^ 3) ^ 2 < (2 ^ 10) ^ 2 := by
+    change 10 ^ 3 * 10 ^ 3 < 2 ^ 10 * 2 ^ 10
+    exact Nat.mul_lt_mul_of_lt_of_lt h1 h1
+  have h4 : ((10 ^ 3) ^ 2) ^ 2 < ((2 ^ 10) ^ 2) ^ 2 := by
+    change (10 ^ 3) ^ 2 * (10 ^ 3) ^ 2 < (2 ^ 10) ^ 2 * (2 ^ 10) ^ 2
+    exact Nat.mul_lt_mul_of_lt_of_lt h2 h2
+  calc
+    10 ^ 12 = ((10 ^ 3) ^ 2) ^ 2 := by simp
+    _ < ((2 ^ 10) ^ 2) ^ 2 := h4
+    _ = 2 ^ 40 := by simp
+
 end QBD.Ch06
 
 #print axioms QBD.Ch06.edge_only_locally_reducible
@@ -583,6 +346,7 @@ end QBD.Ch06
 #print axioms QBD.Ch06.certified_edge_balance
 #print axioms QBD.Ch06.locally_reducible_by_deletion
 #print axioms QBD.Ch06.cancelling_pair_reduces
+#print axioms QBD.Ch06.three_cycle_survival_bound_40
 ```
 
 **Verification Summary:**
@@ -590,7 +354,7 @@ end QBD.Ch06
 The machine-checked proofs establish Type I triviality, Type III Artin-relation realization, exact edge-count balance under certified task words, and explicit deletion-word local reducibility for trivial edge-only configurations. Graph-to-embedding lifts for general unknot diagrams remain outside this discrete Core module. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the local reduction claims of **Reducibility of Trivial Topologies** <Ref id="6.1.3" label="§6.1.3" />.
 
 **In Plain English:**  
-Section 6.1.3.3 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
+Section 6.1.3.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -1552,7 +1316,7 @@ Section 6.2.4 formalizes the properties of the QBD lemma regarding exclusion of 
 
 **I. Inter-strand braid and framed twist**
 
-The standard Artin presentation of the $n$-strand braid group $B_n$ assigns one generator $\sigma_i$ per adjacent pair of strands modulo the Artin braid and far-commutativity relations, whose $n=3$ sector is formalized directly (**Validation via Lean 4 Core** <Ref id="6.1.3.3" label="§6.1.3.3" />) (**Tripartite Braid** <Ref id="6.2.1" label="§6.2.1" />). For a single ribbon ($n=1$) there are no adjacent pairs, giving
+The standard Artin presentation of the $n$-strand braid group $B_n$ assigns one generator $\sigma_i$ per adjacent pair of strands modulo the Artin braid and far-commutativity relations, whose $n=3$ sector is formalized directly (**Validation via Lean 4 Core** <Ref id="6.1.3.2" label="§6.1.3.2" />) (**Tripartite Braid** <Ref id="6.2.1" label="§6.2.1" />). For a single ribbon ($n=1$) there are no adjacent pairs, giving
 
 $$
 B_1=\langle\,\varnothing\mid\varnothing\,\rangle=\{e\}.
@@ -1682,7 +1446,7 @@ Section 6.2.4.2 formalizes the properties of the QBD type-theoretic regarding va
 :::info[**Algebraic insufficiency via the cyclic braid image**]
 :::
 
-Let the continuous gauge action of a two-ribbon sector be generated solely by the closure of a unitary image of its Artin braid group $B_2$ (with a single adjacent swap generator as in the Artin presentation formalized for $n=3$ in **Validation via Lean 4 Core** <Ref id="6.1.3.3" label="§6.1.3.3" />). Then the resulting gauge Lie algebra is Abelian and insufficient to supply the non-Abelian color action of a fundamental quark.
+Let the continuous gauge action of a two-ribbon sector be generated solely by the closure of a unitary image of its Artin braid group $B_2$ (with a single adjacent swap generator as in the Artin presentation formalized for $n=3$ in **Validation via Lean 4 Core** <Ref id="6.1.3.2" label="§6.1.3.2" />). Then the resulting gauge Lie algebra is Abelian and insufficient to supply the non-Abelian color action of a fundamental quark.
 
 **In Plain English:**  
 Section 6.2.5 formalizes the properties of the QBD lemma regarding exclusion of two-ribbon (n=2).
@@ -1696,7 +1460,7 @@ Section 6.2.5 formalizes the properties of the QBD lemma regarding exclusion of 
 
 **I. Normal form**
 
-Let $B_n=\langle \sigma_1,\ldots,\sigma_{n-1}\mid \sigma_i\sigma_{i+1}\sigma_i=\sigma_{i+1}\sigma_i\sigma_{i+1},\;[\sigma_i,\sigma_j]=e\text{ for }|i-j|\ge 2\rangle$ denote the Artin braid group on $n$ strands, whose $n=3$ sector is formalized in **Validation via Lean 4 Core** <Ref id="6.1.3.3" label="§6.1.3.3" />. For $n=2$, no Artin triple relation can occur and the presentation reduces to $B_2=\langle \sigma_1\mid\varnothing\rangle$. The maps $p\mapsto\sigma_1^p$ and $\sigma_1\mapsto1$ extend to homomorphisms with compositions $p\mapsto p$ and $\sigma_1^p\mapsto\sigma_1^p$. Hence
+Let $B_n=\langle \sigma_1,\ldots,\sigma_{n-1}\mid \sigma_i\sigma_{i+1}\sigma_i=\sigma_{i+1}\sigma_i\sigma_{i+1},\;[\sigma_i,\sigma_j]=e\text{ for }|i-j|\ge 2\rangle$ denote the Artin braid group on $n$ strands, whose $n=3$ sector is formalized in **Validation via Lean 4 Core** <Ref id="6.1.3.2" label="§6.1.3.2" />. For $n=2$, no Artin triple relation can occur and the presentation reduces to $B_2=\langle \sigma_1\mid\varnothing\rangle$. The maps $p\mapsto\sigma_1^p$ and $\sigma_1\mapsto1$ extend to homomorphisms with compositions $p\mapsto p$ and $\sigma_1^p\mapsto\sigma_1^p$. Hence
 
 $$
 B_2\cong(\mathbb Z,+),\qquad
@@ -1982,7 +1746,7 @@ C_4-C_3\ge 8-3=5,\qquad
 \frac{P_4}{P_3}\le e^{-0.4(8-3)}=e^{-2}\simeq0.135335.
 $$
 
-The separate unit-cost input in the **Entropic Exclusion Simulation** <Ref id="6.2.6.2" label="§6.2.6.2" /> assigns $\Delta E_n=n-3$ and $T=\ln 2$. It gives
+The separate unit-cost assignment (formalized universally in **Type-Theoretic Validation via Lean 4 and Mathlib** <Ref id="6.2.6.2" label="§6.2.6.2" />) sets $\Delta E_n=n-3$ and $T=\ln 2$. It gives
 
 $$
 \begin{aligned}
@@ -2021,87 +1785,7 @@ Section 6.2.6.1 formalizes the properties of the QBD proof regarding exclusion o
 
 ---
 
-### 6.2.6.2 Calculation: Entropic Exclusion Simulation {#6.2.6.2}
-
-:::note[**Relative Boltzmann weights via an assigned ribbon cost**]
-:::
-
-The illustrative weight comparison for higher ribbon counts in **Exclusion of Higher Order Configurations (n > 3)** <Ref id="6.2.6.1" label="§6.2.6.1" /> is based on the following protocols:
-
-1.  **Thermodynamic Definition:** The algorithm sets the base-conversion modulus to the critical value $\beta_c = \ln 2$.
-2.  **Complexity Mapping:** The protocol assigns an increment of one nat per additional ribbon, so the gap from the three-ribbon reference is $n-3$ in the assigned cost units.
-3.  **Probability Normalization:** The simulation calculates the relative Boltzmann weights for ribbon counts $n \in [3, 8]$ and normalizes these values against the $n=3$ ground state to determine the suppression factors.
-
-```python
-import numpy as np
-import pandas as pd
-
-def simulate_entropic_exclusion():
-    """
-    Computes informational suppression of higher-order braids (n > 3)
-    relative to tripartite ground state (n=3).
-    
-    Discrete state counting model: Delta C = 1 nat per ribbon, beta_c = ln 2.
-    """
-    print("=" * 70)
-    print("ENTROPIC SUPPRESSION OF EXOTIC BRAIDS")
-    print("Boltzmann Weights vs. Ribbon Count (n)")
-    print("=" * 70)
-    
-    beta_c = np.log(2)                                 # ~ 0.693147
-    suppression_per_ribbon = np.exp(-1 / beta_c)        # ~ 0.236290
-    
-    n_values = np.arange(3, 9)
-    relative = suppression_per_ribbon ** (n_values - 3)
-    suppression_factor = 1 / relative
-    
-    df = pd.DataFrame({
-        'Ribbon count (n)'      : n_values,
-        'Relative probability'  : [f"{r:.6f}" for r in relative],
-        'Suppression factor'    : [f"{s:.1f}" for s in suppression_factor]
-    })
-    
-    print(f"\nInformation modulus beta_c = ln 2 ~ {beta_c:.6f}")
-    print(f"Cost per ribbon Delta C = 1 nat")
-    print(f"Suppression per ribbon ~ {suppression_per_ribbon:.6f}")
-    print("\nResults (normalized to n=3):")
-    print(df.to_string(index=False))
-
-if __name__ == "__main__":
-    simulate_entropic_exclusion()
-```
-
-**Simulation Results:**
-
-```text
-======================================================================
-ENTROPIC SUPPRESSION OF EXOTIC BRAIDS
-Boltzmann Weights vs. Ribbon Count (n)
-======================================================================
-
-Information modulus beta_c = ln 2 ~ 0.693147
-Cost per ribbon Delta C = 1 nat
-Suppression per ribbon ~ 0.236290
-
-Results (normalized to n=3):
- Ribbon count (n) Relative probability Suppression factor
-                3             1.000000                1.0
-                4             0.236290                4.2
-                5             0.055833               17.9
-                6             0.013193               75.8
-                7             0.003117              320.8
-                8             0.000737             1357.6
-```
-
-**Conclusion:**
-For the assigned unit cost and $\beta_c=\ln 2$, the model computes the ratio $P_n/P_3=e^{-(n-3)/\beta_c}$. The three-ribbon row is the normalization reference. The ratios are approximately $0.236$ for $n=4$, $0.0558$ for $n=5$, and $0.000737$ for $n=8$, corresponding to the tabulated suppression factors. These numbers are a comparison at the supplied costs and equal weights per modeled label. Physical formation abundances would also depend on the costs and multiplicities of the admitted graph states (**Exclusion of Higher Order Configurations (n > 3)** <Ref id="6.2.6.1" label="§6.2.6.1" />). The numerical results validate the derivation in the Proof.
-
-**In Plain English:**  
-Section 6.2.6.2 formalizes the properties of the QBD calculation regarding entropic exclusion simulation.
-
----
-
-### 6.2.6.3 Type-Theoretic Validation via Lean 4 and Mathlib {#6.2.6.3}
+### 6.2.6.2 Type-Theoretic Validation via Lean 4 and Mathlib {#6.2.6.2}
 
 :::note[**Lean 4 Encoding of Higher-Order Exclusion via Connected Crossing Bounds and Boltzmann Suppression**]
 :::
@@ -2173,7 +1857,7 @@ end QBDMathlib.Ch06
 The machine-checked proofs certify the Boltzmann-weight ratio, establish strict thermodynamic suppression for strand-connected braids with four or more strands via the $n - 1$ crossing lower bound, and confirm the traceless diagonal rank obstruction. Unequal configurational multiplicities and continuum renormalization remain outside this statistical formalization. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying the exclusion claims of **Exclusion of Higher Order Configurations (n > 3)** <Ref id="6.2.6" label="§6.2.6" />.
 
 **In Plain English:**  
-Section 6.2.6.3 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
+Section 6.2.6.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -2612,113 +2296,7 @@ Section 6.3.5.1 formalizes the properties of the QBD proof regarding quadratic s
 
 ---
 
-### 6.3.5.2 Calculation: Torsional Strain Simulation {#6.3.5.2}
-
-:::note[**Computational Verification of Quadratic Mass Scaling via Pathfinding Constraints**]
-:::
-
-Verification of the non-linear complexity growth established by **Quadratic Scaling of Torsion** <Ref id="6.3.5.1" label="§6.3.5.1" /> is based on the following protocols:
-
-1.  **Constraint Implementation:** The algorithm models torsional strain in a framed ribbon under the **Principle of Unique Causality** <Ref id="2.3.4" label="§2.3.4" />, which forbids reusing existing causal edges for successive twists.
-2.  **Cost Measurement:** Starting from the two-cycle baseline $N(1) = c = 2$ established in **Exclusion of Single-Ribbon (n=1)** <Ref id="6.2.4.1" label="§6.2.4.1" />, the protocol iterates over half-twists $k = 1,\dots,30$ ($w = k/2$), adding marginal cost $N(j+1)-N(j) = \alpha j$ with unit increment $\alpha = 1$ after each prior half-twist $j \ge 1$.
-3.  **Metric Analysis:** The simulation compares the accumulated count against the closed form $N(2w) = 2\alpha w^2 - \alpha w + c$ and evaluates the normalized ratio $N(2w)/w^2$ as writhe increases.
-
-```python
-def simulate_torsional_strain(max_half_twists=30, base_cost=2, alpha=1):
-    """
-    Simulates torsional strain accumulation in a framed ribbon under PUC constraints
-    using the half-twist recurrence N(1) = c, N(j+1) - N(j) = alpha * j (k = 2w).
-    
-    Measures marginal and cumulative geometric quanta (N3) for successive half-twists
-    and compares directly against N(2w) = 2 * alpha * w^2 - alpha * w + c.
-    """
-    print("=" * 72)
-    print("SIMULATION 3: TORSIONAL STRAIN AND QUADRATIC MASS SCALING")
-    print(f"Half-Twist Recurrence (c = {base_cost}, α = {alpha}): N(2w) = 2αw² - αw + c")
-    print("=" * 72)
-    
-    print(f"{'k':<6} {'Writhe (w)':<12} {'Marginal ΔN':<14} {'Cumulative N':<14} {'Analytic N(2w)':<16}")
-    print("-" * 72)
-    
-    cumulative = base_cost
-    max_err = 0
-    
-    for k in range(1, max_half_twists + 1):
-        w = k / 2.0
-        marginal = base_cost if k == 1 else alpha * (k - 1)
-        if k > 1:
-            cumulative += marginal
-        analytic = (alpha * k * (k - 1)) // 2 + base_cost
-        max_err = max(max_err, abs(cumulative - analytic))
-        print(f"{k:<6} {w:<12.1f} {marginal:<14} {cumulative:<14} {analytic:<16}")
-    
-    w_final = max_half_twists / 2.0
-    ratio = cumulative / (w_final ** 2)
-    print("-" * 72)
-    print(f"Final state (k = {max_half_twists}, w = {w_final:.1f}):")
-    print(f"  Total geometric quanta N = {cumulative}")
-    print(f"  Normalized ratio N / w²  = {ratio:.6f} (asymptote 2α = {2 * alpha:.6f})")
-    print(f"  Max discrepancy vs closed form: {max_err}")
-
-if __name__ == "__main__":
-    simulate_torsional_strain(max_half_twists=30, base_cost=2, alpha=1)
-```
-
-**Simulation Results:**
-
-```text
-========================================================================
-SIMULATION 3: TORSIONAL STRAIN AND QUADRATIC MASS SCALING
-Half-Twist Recurrence (c = 2, α = 1): N(2w) = 2αw² - αw + c
-========================================================================
-k      Writhe (w)   Marginal ΔN    Cumulative N   Analytic N(2w)  
-------------------------------------------------------------------------
-1      0.5          2              2              2               
-2      1.0          1              3              3               
-3      1.5          2              5              5               
-4      2.0          3              8              8               
-5      2.5          4              12             12              
-6      3.0          5              17             17              
-7      3.5          6              23             23              
-8      4.0          7              30             30              
-9      4.5          8              38             38              
-10     5.0          9              47             47              
-11     5.5          10             57             57              
-12     6.0          11             68             68              
-13     6.5          12             80             80              
-14     7.0          13             93             93              
-15     7.5          14             107            107             
-16     8.0          15             122            122             
-17     8.5          16             138            138             
-18     9.0          17             155            155             
-19     9.5          18             173            173             
-20     10.0         19             192            192             
-21     10.5         20             212            212             
-22     11.0         21             233            233             
-23     11.5         22             255            255             
-24     12.0         23             278            278             
-25     12.5         24             302            302             
-26     13.0         25             327            327             
-27     13.5         26             353            353             
-28     14.0         27             380            380             
-29     14.5         28             408            408             
-30     15.0         29             437            437             
-------------------------------------------------------------------------
-Final state (k = 30, w = 15.0):
-  Total geometric quanta N = 437
-  Normalized ratio N / w²  = 1.942222 (asymptote 2α = 2.000000)
-  Max discrepancy vs closed form: 0
-```
-
-**Conclusion:**
-With base cost $N(1)=c=2$ and marginal half-twist increment $N(j+1)-N(j)=\alpha j$ ($\alpha=1$), the cumulative quantum count increases from $N(1)=2$ at $w=0.5$ to $N(20)=192$ at $w=10.0$ and $N(30)=437$ at $w=15.0$, matching the exact closed form $N(2w) = 2w^2 - w + 2$ with maximum discrepancy $0$ across all $30$ steps. At $w=15.0$, the normalized ratio reaches $N/w^2 \approx 1.942222$ and approaches its asymptotic limit $2\alpha = 2.000000$ from below. These results validate the telescoping half-twist recurrence and quadratic leading scaling derived in **Quadratic Scaling of Torsion** <Ref id="6.3.5.1" label="§6.3.5.1" />.
-
-**In Plain English:**  
-Section 6.3.5.2 formalizes the properties of the QBD calculation regarding torsional strain simulation.
-
----
-
-### 6.3.5.3 Type-Theoretic Validation via Lean 4 Core {#6.3.5.3}
+### 6.3.5.2 Type-Theoretic Validation via Lean 4 Core {#6.3.5.2}
 
 :::note[**Lean 4 Encoding of Quadratic Torsion Scaling via Odd-Multiple Summation and Pair Counting**]
 :::
@@ -2823,7 +2401,7 @@ end QBD.Ch06
 The machine-checked proofs verify quadratic torsional scaling from odd-multiple marginal schedules, confirm the exact half-twist strain formula, and derive the quadratic cost directly by enumerating ordered and distinct twist-pair interactions. Physical coupling calibration remains outside this combinatorial Core module. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the quadratic scaling claims of **Quadratic Scaling of Torsion** <Ref id="6.3.5" label="§6.3.5" />.
 
 **In Plain English:**  
-Section 6.3.5.3 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
+Section 6.3.5.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 

@@ -363,6 +363,161 @@ theorem sequential_diamond_acyclic [DecidableEq V] {G : RelTimestampedGraph V} {
   change AcyclicEffectiveCausality forward ∧ AcyclicEffectiveCausality backward
   exact ⟨acyclic, same ▸ acyclic⟩
 
+-- Pre-deletion witness graph before adding chords (u, v) and (x, w): v=0, w=1, u=2, x=3, z=4.
+def targetDiagOld : RelTimestampedGraph (Fin 5) where
+  E e :=
+    e = (0, 1) ∨ e = (1, 2) ∨ e = (2, 3) ∨ e = (0, 4) ∨ e = (4, 3)
+  H e :=
+    if e = (4, 3) then 1 else 0
+
+-- Merged witness graph after adding return chords (2, 0) at height 1 and (3, 1) at height 2.
+def targetDiagMerged : RelTimestampedGraph (Fin 5) where
+  E e :=
+    e = (0, 1) ∨ e = (1, 2) ∨ e = (2, 3) ∨ e = (0, 4) ∨
+      e = (4, 3) ∨ e = (2, 0) ∨ e = (3, 1)
+  H e :=
+    if e = (3, 1) then 2 else if e = (4, 3) ∨ e = (2, 0) then 1 else 0
+
+-- Final witness graph obtained by deleting the internal edge (4, 3) from targetDiagMerged.
+def targetDiagFinal : RelTimestampedGraph (Fin 5) where
+  E e :=
+    e = (0, 1) ∨ e = (1, 2) ∨ e = (2, 3) ∨ e = (0, 4) ∨ e = (2, 0) ∨ e = (3, 1)
+  H e :=
+    if e = (3, 1) then 2 else if e = (4, 3) ∨ e = (2, 0) then 1 else 0
+
+private theorem target_diag_old_acyclic : AcyclicEffectiveCausality targetDiagOld := by
+  have stepLt {a b : Fin 5} (arrow : Mediated targetDiagOld a b) : a.val < b.val := by
+    obtain ⟨path, len, directed, mono, _⟩ := arrow
+    cases path with
+    | nil => simp at len
+    | cons e1 rest =>
+      cases rest with
+      | nil => simp at len
+      | cons e2 tail =>
+        have h1 : targetDiagOld.edges e1 := directed.1
+        have hs1 : e1.1 = a := directed.2.1
+        have h2 : targetDiagOld.edges e2 := directed.2.2.1
+        have hs2 : e2.1 = e1.2 := directed.2.2.2.1
+        have hlt : targetDiagOld.height e1 < targetDiagOld.height e2 :=
+          (List.pairwise_cons.mp mono).1 e2 (by simp)
+        have pair : e1 = (0, 4) ∧ e2 = (4, 3) := by
+          rcases h1 with rfl | rfl | rfl | rfl | rfl <;>
+            rcases h2 with rfl | rfl | rfl | rfl | rfl <;>
+            simp_all [targetDiagOld, RelTimestampedGraph.height]
+        obtain ⟨rfl, rfl⟩ := pair
+        cases tail with
+        | nil =>
+          have hb : (3 : Fin 5) = b := directed.2.2.2.2
+          subst hs1 hb
+          decide
+        | cons e3 rest3 =>
+          have h3 : targetDiagOld.edges e3 := directed.2.2.2.2.1
+          have hs3 : e3.1 = 3 := directed.2.2.2.2.2.1
+          rcases h3 with rfl | rfl | rfl | rfl | rfl <;> simp_all
+  have walkLt {a b : Fin 5} (w : Reachable (Mediated targetDiagOld) a b) : a.val < b.val := by
+    induction w with
+    | single edge => exact stepLt edge
+    | tail _ edge ih => exact Nat.lt_trans ih (stepLt edge)
+  exact fun x loop => Nat.lt_irrefl x.val (walkLt loop)
+
+private theorem target_diag_final_acyclic : AcyclicEffectiveCausality targetDiagFinal := by
+  have stepGt {a b : Fin 5} (arrow : Mediated targetDiagFinal a b) : b.val < a.val := by
+    obtain ⟨path, len, directed, mono, _⟩ := arrow
+    cases path with
+    | nil => simp at len
+    | cons e1 rest =>
+      cases rest with
+      | nil => simp at len
+      | cons e2 tail =>
+        have h1 : targetDiagFinal.edges e1 := directed.1
+        have hs1 : e1.1 = a := directed.2.1
+        have h2 : targetDiagFinal.edges e2 := directed.2.2.1
+        have hs2 : e2.1 = e1.2 := directed.2.2.2.1
+        have hlt : targetDiagFinal.height e1 < targetDiagFinal.height e2 :=
+          (List.pairwise_cons.mp mono).1 e2 (by simp)
+        have pair : (e1 = (1, 2) ∧ e2 = (2, 0)) ∨ (e1 = (2, 3) ∧ e2 = (3, 1)) := by
+          rcases h1 with rfl | rfl | rfl | rfl | rfl | rfl <;>
+            rcases h2 with rfl | rfl | rfl | rfl | rfl | rfl <;>
+            simp_all [targetDiagFinal, RelTimestampedGraph.height]
+        rcases pair with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
+        · cases tail with
+          | nil =>
+            have hb : (0 : Fin 5) = b := directed.2.2.2.2
+            subst hs1 hb
+            decide
+          | cons e3 rest3 =>
+            have h3 : targetDiagFinal.edges e3 := directed.2.2.2.2.1
+            have hs3 : e3.1 = 0 := directed.2.2.2.2.2.1
+            have hlt23 : targetDiagFinal.height (2, 0) < targetDiagFinal.height e3 :=
+              (List.pairwise_cons.mp (List.pairwise_cons.mp mono).2).1 e3 (by simp)
+            rcases h3 with rfl | rfl | rfl | rfl | rfl | rfl <;>
+              (try subst hs1) <;>
+              simp_all [targetDiagFinal, RelTimestampedGraph.height]
+        · cases tail with
+          | nil =>
+            have hb : (1 : Fin 5) = b := directed.2.2.2.2
+            subst hs1 hb
+            decide
+          | cons e3 rest3 =>
+            have h3 : targetDiagFinal.edges e3 := directed.2.2.2.2.1
+            have hs3 : e3.1 = 1 := directed.2.2.2.2.2.1
+            have hlt23 : targetDiagFinal.height (3, 1) < targetDiagFinal.height e3 :=
+              (List.pairwise_cons.mp (List.pairwise_cons.mp mono).2).1 e3 (by simp)
+            rcases h3 with rfl | rfl | rfl | rfl | rfl | rfl <;>
+              (try subst hs1) <;>
+              simp_all [targetDiagFinal, RelTimestampedGraph.height]
+  have walkGt {a b : Fin 5} (w : Reachable (Mediated targetDiagFinal) a b) : b.val < a.val := by
+    induction w with
+    | single edge => exact stepGt edge
+    | tail _ edge ih => exact Nat.lt_trans (stepGt edge) ih
+  exact fun x loop => Nat.lt_irrefl x.val (walkGt loop)
+
+/-- §2.7.13. The pre-deletion target-diagonal test is strictly stronger than final acyclicity:
+in this 5-vertex batch, both targets carry diagonals in `targetDiagMerged`, yet deleting `(4, 3)`
+clears both diagonals and leaves `targetDiagFinal` acyclic. -/
+theorem target_diagonal_separation :
+    BatchMerge targetDiagOld targetDiagMerged (TwoChords 0 1 2 3) ∧
+    Dominates targetDiagOld targetDiagMerged (TwoChords 0 1 2 3) ∧
+    RetainedSubgraph targetDiagMerged targetDiagFinal ∧
+    AcyclicEffectiveCausality targetDiagOld ∧
+    Reachable (Mediated targetDiagMerged) 0 0 ∧
+    Reachable (Mediated targetDiagMerged) 1 1 ∧
+    AcyclicEffectiveCausality targetDiagFinal := by
+  have merge : BatchMerge targetDiagOld targetDiagMerged (TwoChords 0 1 2 3) := by
+    refine ⟨?_, ?_, ?_⟩
+    · intro e
+      simp [targetDiagOld, targetDiagMerged, TwoChords, RelTimestampedGraph.edges]
+      grind
+    · rintro e (rfl | rfl) <;> simp [targetDiagOld, RelTimestampedGraph.edges]
+    · intro e active
+      rcases active with rfl | rfl | rfl | rfl | rfl <;> rfl
+  have dom : Dominates targetDiagOld targetDiagMerged (TwoChords 0 1 2 3) := by
+    rintro u v (eq | eq) z active
+    · obtain ⟨rfl, rfl⟩ := (Prod.mk.injEq ..).mp eq
+      rcases active with h | h | h | h | h <;> cases h <;> decide
+    · obtain ⟨rfl, rfl⟩ := (Prod.mk.injEq ..).mp eq
+      rcases active with h | h | h | h | h <;> cases h <;> decide
+  have retained : RetainedSubgraph targetDiagMerged targetDiagFinal := by
+    refine ⟨?_, fun _ _ => rfl⟩
+    intro e he
+    rcases he with rfl | rfl | rfl | rfl | rfl | rfl <;>
+      simp [targetDiagMerged, RelTimestampedGraph.edges]
+  have vToW : Mediated targetDiagMerged 0 1 := by
+    refine ⟨[(0, 4), (4, 3), (3, 1)], by decide, ?_, ?_, ?_⟩
+    · refine ⟨by simp [targetDiagMerged, RelTimestampedGraph.edges], rfl,
+        by simp [targetDiagMerged, RelTimestampedGraph.edges], rfl, ?_⟩
+      exact ⟨by simp [targetDiagMerged, RelTimestampedGraph.edges], rfl, rfl⟩
+    · simp [IsEdgePathMonotone, targetDiagMerged, RelTimestampedGraph.height]
+    · decide
+  have wToV : Mediated targetDiagMerged 1 0 := by
+    refine ⟨[(1, 2), (2, 0)], by decide, ?_, ?_, ?_⟩
+    · exact ⟨by simp [targetDiagMerged, RelTimestampedGraph.edges], rfl,
+        by simp [targetDiagMerged, RelTimestampedGraph.edges], rfl, rfl⟩
+    · simp [IsEdgePathMonotone, targetDiagMerged, RelTimestampedGraph.height]
+    · decide
+  exact ⟨merge, dom, retained, target_diag_old_acyclic,
+    .tail (.single vToW) wToV, .tail (.single wToV) vToW, target_diag_final_acyclic⟩
+
 end QBD.Ch02
 
 #print axioms QBD.Ch02.new_mediated_witness_ends_at_target
@@ -370,3 +525,4 @@ end QBD.Ch02
 #print axioms QBD.Ch02.pre_deletion_target_test
 #print axioms QBD.Ch02.two_old_sinks_acyclic
 #print axioms QBD.Ch02.sequential_diamond_acyclic
+#print axioms QBD.Ch02.target_diagonal_separation

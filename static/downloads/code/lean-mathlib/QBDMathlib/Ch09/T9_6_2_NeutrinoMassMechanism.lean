@@ -110,6 +110,85 @@ theorem neutrino_mass_mechanism (wPlus wMinus : Int) (foldCost massPerUnit : Nat
     neutrino_benchmark_enclosures.1, neutrino_benchmark_enclosures.2⟩
   exact ⟨x, ⟨hx.1, hx.2, complexity_root_enclosure hx.1 hx.2⟩, fun y hy => hu y ⟨hy.1, hy.2.1⟩⟩
 
+/-- Strict rational enclosures for the low-Yukawa (`y = 0.01, 0.10`) benchmark light neutrino
+masses in eV, derived from the two-state seesaw sandwich. -/
+theorem neutrino_low_yukawa_enclosures :
+    (256423 / (10 : ℝ) ^ 12 < benchmarkLightEv (1 / 100) ∧
+      benchmarkLightEv (1 / 100) < 256424 / (10 : ℝ) ^ 12) ∧
+    (256423 / (10 : ℝ) ^ 10 < benchmarkLightEv (1 / 10) ∧
+      benchmarkLightEv (1 / 10) < 256424 / (10 : ℝ) ^ 10) := by
+  have h₁ := seesaw_sandwich (d := ((1 / 100 : ℝ) * 246)) (M := matchedHeavyMass)
+    (by norm_num) (by norm_num [matchedHeavyMass])
+  have h₂ := seesaw_sandwich (d := ((1 / 10 : ℝ) * 246)) (M := matchedHeavyMass)
+    (by norm_num) (by norm_num [matchedHeavyMass])
+  unfold benchmarkLightEv
+  refine ⟨⟨?_, ?_⟩, ⟨?_, ?_⟩⟩
+  · calc
+      _ < (10 : ℝ) ^ 9 * (((1 / 100 : ℝ) * 246) ^ 2 /
+          (matchedHeavyMass + ((1 / 100 : ℝ) * 246) ^ 2 / matchedHeavyMass)) := by
+            norm_num [matchedHeavyMass]
+      _ ≤ _ := mul_le_mul_of_nonneg_left h₁.1 (by positivity)
+  · exact (mul_lt_mul_of_pos_left h₁.2 (by positivity : 0 < (10 : ℝ) ^ 9)).trans
+      (by norm_num [matchedHeavyMass])
+  · calc
+      _ < (10 : ℝ) ^ 9 * (((1 / 10 : ℝ) * 246) ^ 2 /
+          (matchedHeavyMass + ((1 / 10 : ℝ) * 246) ^ 2 / matchedHeavyMass)) := by
+            norm_num [matchedHeavyMass]
+      _ ≤ _ := mul_le_mul_of_nonneg_left h₂.1 (by positivity)
+  · exact (mul_lt_mul_of_pos_left h₂.2 (by positivity : 0 < (10 : ℝ) ^ 9)).trans
+      (by norm_num [matchedHeavyMass])
+
+/-- Rational enclosure on the matched Planck-anchor prefactor `A = M_R / anchoredMass 1 2.76 0.40`,
+derived directly from `planck_anchor_enclosure`. -/
+theorem matched_anchor_prefactor_enclosure :
+    (1.90 : ℝ) < matchedAnchorPrefactor ∧ matchedAnchorPrefactor < 1.94 := by
+  have ⟨hlo, hhi⟩ := planck_anchor_enclosure
+  have hu : 0 < anchoredMass 1 2.76 0.40 := by linarith
+  unfold matchedAnchorPrefactor
+  constructor
+  · apply (lt_div_iff₀ hu).2
+    unfold matchedHeavyMass
+    linarith
+  · apply (div_lt_iff₀ hu).2
+    unfold matchedHeavyMass
+    linarith
+
+/-- Small-ratio relative error bound for the leading seesaw approximation `d^2 / M` when
+`0 < y ≤ 1`, bounded uniformly by `1.09e-28`. -/
+theorem seesaw_relative_error_bound {y : ℝ} (hy₀ : 0 < y) (hy₁ : y ≤ 1) :
+    let d := y * 246
+    let M := matchedHeavyMass
+    0 ≤ (d ^ 2 / M - seesawLight d M) / (d ^ 2 / M) ∧
+    (d ^ 2 / M - seesawLight d M) / (d ^ 2 / M) ≤ (d / M) ^ 2 ∧
+    (d / M) ^ 2 < 109 / (10 : ℝ) ^ 30 := by
+  intro d M
+  have hd : 0 < d := by positivity
+  have hM : 0 < M := by norm_num [M, matchedHeavyMass]
+  have hlead : 0 < d ^ 2 / M := by positivity
+  obtain ⟨hnn, herr⟩ := seesaw_light_error hd hM
+  refine ⟨div_nonneg hnn hlead.le, ?_, ?_⟩
+  · calc
+      (d ^ 2 / M - seesawLight d M) / (d ^ 2 / M)
+          ≤ (d ^ 4 / M ^ 3) / (d ^ 2 / M) := div_le_div_of_nonneg_right herr hlead.le
+      _ = (d / M) ^ 2 := by field_simp [hd.ne', hM.ne']
+  · have hratio : d / M ≤ 246 / M := div_le_div_of_nonneg_right (by linarith) hM.le
+    calc
+      (d / M) ^ 2 ≤ (246 / M) ^ 2 := pow_le_pow_left₀ (by positivity) hratio 2
+      _ < 109 / (10 : ℝ) ^ 30 := by norm_num [M, matchedHeavyMass]
+
+/-- Rational bracket on the atmospheric neutrino mass-splitting scale `sqrt(2.4e-3) eV`. -/
+theorem atmospheric_scale_enclosure :
+    (489 : ℝ) / 10000 < Real.sqrt (24 / 10000) ∧
+      Real.sqrt (24 / 10000) < (490 : ℝ) / 10000 := by
+  constructor
+  · exact (Real.lt_sqrt (by norm_num)).2 (by norm_num)
+  · exact (Real.sqrt_lt (by norm_num) (by norm_num)).2 (by norm_num)
+
+#print axioms neutrino_low_yukawa_enclosures
+#print axioms matched_anchor_prefactor_enclosure
+#print axioms seesaw_relative_error_bound
+#print axioms atmospheric_scale_enclosure
+
 end
 
 end QBDMathlib.Ch09

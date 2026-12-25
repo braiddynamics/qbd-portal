@@ -1,6 +1,0 @@
-One-check syndrome example (check = Z0 Z1 Z2)
-I     check sign: -1
-X0    check sign: +1
-X1    check sign: +1
-Z0    check sign: -1
-X0 X1 check sign: -1

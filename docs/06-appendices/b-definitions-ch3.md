@@ -512,81 +512,7 @@ Section 3.1.7.1 formalizes the properties of the QBD proof regarding global acyc
 
 ---
 
-### 3.1.7.2 Calculation: DAG Verification {#3.1.7.2}
-
-:::note[**Computational Verification of Acyclicity through Small Bethe Fragments using NetworkX Simulation**]
-:::
-
-Algorithmic verification of the global causal consistency established by **Global Acyclicity** <Ref id="3.1.7.1" label="§3.1.7.1" /> is based on the following protocols:
-
-1.  **Construction:** The algorithm initializes a directed graph structure and iteratively constructs a "Bethe Fragment" with coordination number $k=3$ and depth 2. The logic enforces strict directionality by creating edges solely from parent nodes in layer $d$ to child nodes in layer $d+1$.
-2.  **Topological Sort:** The protocol utilizes the `networkx.is_directed_acyclic_graph` check to perform a depth-first search traversal. This procedure tests for the presence of back-edges that would indicate closed topological loops.
-3.  **Sparsity Check:** The metric computes the total vertex count $|V|$ and edge count $|E|$ to verify the Tree Condition $|E| = |V| - 1$. This arithmetic check confirms that the graph remains minimally connected, satisfying the **Vacuum Topology** <Ref id="3.1.2" label="§3.1.2" />.
-
-```python
-import networkx as nx
-
-def build_bethe_fragment(depth, k):
-    """
-    Constructs a directed Bethe lattice fragment.
-    Edges point from root (past) to leaves (future).
-    """
-    G = nx.DiGraph()
-    root = 0
-    G.add_node(root, layer=0)
-   
-    current_layer = [root]
-    next_node_id = 1
-   
-    for d in range(depth):
-        next_layer = []
-        for parent in current_layer:
-            # Root splits into k, others split into k-1 (one parent, k-1 children)
-            num_children = k if parent == root else k - 1
-           
-            for _ in range(num_children):
-                child = next_node_id
-                G.add_node(child, layer=d+1)
-                G.add_edge(parent, child)
-               
-                next_layer.append(child)
-                next_node_id += 1
-        current_layer = next_layer
-    return G
-
-# --- Execution ---
-G_vacuum = build_bethe_fragment(depth=2, k=3)
-
-# Topological Checks
-is_dag = nx.is_directed_acyclic_graph(G_vacuum)
-node_count = G_vacuum.number_of_nodes()
-edge_count = G_vacuum.number_of_edges()
-
-# Tree Property Check: E = V - 1 for connected components
-is_tree_sparsity = (edge_count == node_count - 1)
-
-print(f"Graph Structure: {node_count} nodes, {edge_count} edges")
-print(f"Is Directed Acyclic Graph (DAG): {is_dag}")
-print(f"Sparsity Check (E=V-1): {is_tree_sparsity}")
-```
-
-**Simulation Results:**
-
-```text
-Graph Structure: 10 nodes, 9 edges
-Is Directed Acyclic Graph (DAG): True
-Sparsity Check (E=V-1): True
-```
-
-**Conclusion:**
-The boolean output `True` confirms that the Bethe Fragment construction produces a valid Directed Acyclic Graph (DAG). The absence of cycles verifies that the **Logical Depth** function acts as a monotonic clock, ensuring that causal influence propagates strictly from the root to the leaves without closed timelike curves. Furthermore, the edge count corresponds exactly to $|V| - 1$ (9 edges for 10 nodes), satisfying the sparsity condition. These results verify that the recursive construction method yields a structure compliant with the global acyclicity constraint.
-
-**In Plain English:**  
-Section 3.1.7.2 formalizes the properties of the QBD calculation regarding dag verification.
-
----
-
-### 3.1.7.3 Type-Theoretic Validation via Lean 4 Core {#3.1.7.3}
+### 3.1.7.2 Type-Theoretic Validation via Lean 4 Core {#3.1.7.2}
 
 :::note[**Lean 4 Encoding of Global Acyclicity via Root-Path Depth Increments**]
 :::
@@ -659,7 +585,7 @@ end QBD.Ch03.VacuumTopology
 The machine-checked proofs confirm that root-path depth vanishes at the root, increases by exactly one across every directed edge, and renders the initial vacuum topology a globally acyclic directed graph. Subsequent dynamical updates remain outside this static topology certificate. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the global acyclicity claims of **Global Acyclicity** <Ref id="3.1.7" label="§3.1.7" />.
 
 **In Plain English:**  
-Section 3.1.7.3 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
+Section 3.1.7.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -2168,89 +2094,7 @@ Section 3.2.8.1 formalizes the properties of the QBD proof regarding degree regu
 
 ---
 
-### 3.2.8.2 Calculation: Entropy Comparison {#3.2.8.2}
-
-:::note[**Computational Comparison of Orbit Entropy between Star via Bethe Graphs using Spectral Analysis**]
-:::
-
-Numerical investigation of the entropic properties of regular versus irregular structures established by **Degree Regularity** <Ref id="3.2.8.1" label="§3.2.8.1" /> is based on the following protocols:
-
-1.  **Structural Initialization:** The simulation defines two distinct topologies of size $N=10$: a Star Graph (representing maximum centralization and irregularity) and a **Regular Bethe Fragment** <Ref id="3.2.1" label="§3.2.1" /> (representing maximum branching uniformity and regularity).
-2.  **Orbit Decomposition:** The algorithm identifies the full automorphism group for each graph and partitions the vertex set into equivalence partitions (orbits). Two vertices belong to the same orbit if a symmetry operation maps one to the other.
-3.  **Entropic Calculation:** The protocol computes the Shannon entropy of the orbit distribution via $S = -\sum p_i \log_2 p_i$, where $p_i$ is the fractional size of orbit $i$. This metric quantifies the indistinguishability of observer positions within the graph structure.
-
-```python
-import networkx as nx
-import numpy as np
-from collections import defaultdict
-import math
-
-def calculate_orbit_entropy(G):
-    """
-    Computes the Shannon entropy of the automorphism orbit distribution.
-    Higher entropy -> More uniform/indistinguishable vertices.
-    """
-    matcher = nx.isomorphism.GraphMatcher(G, G)
-    autos = list(matcher.isomorphisms_iter())
-    N = G.number_of_nodes()
-    
-    # Identify orbits
-    node_orbits = defaultdict(set)
-    processed = set()
-    
-    orbits = []
-    for v in G.nodes():
-        if v in processed: continue
-        
-        # Find all nodes u such that f(v) = u for some automorphism f
-        orbit_members = {mapping[v] for mapping in autos}
-        orbits.append(len(orbit_members))
-        processed.update(orbit_members)
-        
-    # Calculate Entropy
-    # P(Orbit) = Size(Orbit) / N
-    probs = np.array(orbits) / N
-    entropy = -np.sum(probs * np.log2(probs))
-    
-    return len(autos), entropy
-
-# 1. Star Graph (N=10)
-G_star = nx.star_graph(9) # Center 0, 9 leaves
-
-# 2. Bethe Fragment (N=10)
-# Root 0 -> 1,2,3, 1->4,5, 2->6,7, 3->8,9
-G_bethe = nx.Graph()
-G_bethe.add_edges_from([(0,1), (0,2), (0,3)])
-G_bethe.add_edges_from([(1,4), (1,5), (2,6), (2,7), (3,8), (3,9)])
-
-# --- Execution ---
-aut_star, hs_star = calculate_orbit_entropy(G_star)
-aut_bethe, hs_bethe = calculate_orbit_entropy(G_bethe)
-
-print(f"{'Structure':<15} | {'|Aut|':<10} | {'Orbit Entropy':<15}")
-print("-" * 45)
-print(f"{'Star (Irreg)':<15} | {aut_star:<10} | {hs_star:.4f}")
-print(f"{'Bethe (Reg)':<15} | {aut_bethe:<10} | {hs_bethe:.4f}")
-```
-
-**Simulation Results:**
-
-```text
-Structure       | |Aut|      | Orbit Entropy  
----------------------------------------------
-Star (Irreg)    | 362880     | 0.4690         
-Bethe (Reg)     | 48         | 1.2955    
-```
-
-**Conclusion:**
-The Star graph exhibits an automorphism group size of $362,880$ with an orbit entropy of $0.4690$. The Bethe fragment exhibits a group size of $48$ with an orbit entropy of $1.2955$. The data demonstrates that the Regular Bethe Fragment possesses a higher orbit entropy. The star has orbit sizes $1,9$, and the Bethe fragment has orbit sizes $1,3,6$. Splitting the mass $9/10$ into $3/10$ and $6/10$ adds $-\tfrac3{10}\log_2(1/3)-\tfrac6{10}\log_2(2/3)>0$ to the entropy of the orbit label. This metric quantifies the "relational uniformity" of the orbit-size distribution. The higher entropy indicates a more even distribution of vertices across orbit classes in the regular structure.
-
-**In Plain English:**  
-Section 3.2.8.2 formalizes the properties of the QBD calculation regarding entropy comparison.
-
----
-
-### 3.2.8.3 Type-Theoretic Validation via Lean 4 Core {#3.2.8.3}
+### 3.2.8.2 Type-Theoretic Validation via Lean 4 Core {#3.2.8.2}
 
 :::note[**Lean 4 Encoding of Degree Regularity via Exact Zero-Variance Equivalence**]
 :::
@@ -2376,7 +2220,7 @@ end QBD.Ch03
 The machine-checked proofs establish the exact bidirectional equivalence between constant degree and zero squared deviation from the mean, instantiated directly on internal vertices of a vacuum topology. Continuous entropy-maximization derivations remain outside this discrete algebraic check. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the regularity claims of **Degree Regularity** <Ref id="3.2.8" label="§3.2.8" />.
 
 **In Plain English:**  
-Section 3.2.8.3 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
+Section 3.2.8.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -3233,298 +3077,7 @@ Section 3.2.11.1 formalizes the properties of the QBD proof regarding quantitati
 
 ---
 
-### 3.2.11.2 Calculation: Small N Census {#3.2.11.2}
-
-:::note[**Algorithmic Census via Optimal Tree Topology**]
-:::
-
-Computational verification of the bounds established in **Quantitative Supremacy** <Ref id="3.2.11.1" label="§3.2.11.1" />, demonstrating the Regular Bethe Fragment as the unique maximizer under the **Structural Optimality Metric** <Ref id="3.2.10.1" label="§3.2.10.1" />, is based on the following protocols:
-
-1.  **Combinatorial Enumeration:** Because regular Bethe fragments obey a scale-invariant leaf-to-bulk ratio $L/N = \tfrac{1}{2} + \tfrac{1}{N} \to 50\%$ across all $N$, the algorithm utilizes `networkx` generators on $N=10$ (the minimal even vertex count admitting more than one internally trivalent tree, with consistent balanced-fragment dominance checked through $N=12, 14$, while extending this scale-invariant Bethe symmetry family to larger $N$ serves as the canonical initial-state substrate), establishing the finite comparison space at the bifurcation order for vacuum candidates.
-2.  **Axiomatic Filtering:** Three sequential filters are applied to the candidate set based on prior constraints:
-    * **Simplicial Closure:** Rejects graphs with a coordination number $k_{deg} > 3$, as established by the **Simplicial Closure Constraint** <Ref id="3.2.13" label="§3.2.13" />.
-    * **Site Maximality:** Rejects linear chains ($k_{deg} < 3$) which lack sufficient branching for rewrite sites, per **Site Maximality** <Ref id="3.2.7" label="§3.2.7" />.
-    * **Strict Regularity:** Rejects graphs with non-zero variance in internal node degree, enforcing isotropy per **Degree Regularity** <Ref id="3.2.8" label="§3.2.8" />.
-3.  **Optimality Scoring:** The surviving candidates are ranked via the Structural Optimality Score $\mathcal{O}(G; \lambda) = \lambda \log_2 |\text{Aut}(G)| + (1-\lambda)H_S(G)$. The parameter $\lambda$ is swept across the interval $[0.4, 0.6]$ to verify that the optimal selection is robust against parameter tuning.
-
-```python
-import networkx as nx
-import numpy as np
-import pandas as pd
-
-# --- Metrics & Helpers ---
-
-def compute_metrics(G):
-    """Computes Symmetry (|Aut|) and Orbit Entropy (H_S) for UNDIRECTED graphs."""
-    matcher = nx.isomorphism.GraphMatcher(G, G)
-    try:
-        autos = list(matcher.isomorphisms_iter())
-        num_autos = len(autos)
-    except:
-        return 0, 0
-    
-    # Orbit Entropy
-    nodes = list(G.nodes())
-    orbit_map = {v: frozenset(m[v] for m in autos) for v in nodes}
-    unique_orbits = set(orbit_map.values())
-    orbit_sizes = [len(o) for o in unique_orbits]
-    
-    N = G.number_of_nodes()
-    probs = np.array(orbit_sizes) / N
-    h_s = -np.sum(probs * np.log2(probs + 1e-10))
-    
-    return num_autos, h_s
-
-def classify_structure(G):
-    """Classifies the undirected topology."""
-    degrees = dict(G.degree())
-    max_k = max(degrees.values())
-    internal_nodes = [n for n, d in degrees.items() if d > 1]
-    
-    if not internal_nodes: return "Point"
-    
-    # Check for Regular Trees (Uniform Internal Degree)
-    if max_k == 3 and all(degrees[n] == 3 for n in internal_nodes) and len(internal_nodes) == 4:
-        skeleton = G.subgraph(internal_nodes)
-        skeleton_max_k = max(dict(skeleton.degree()).values())
-        if skeleton_max_k == 3:
-            return "Balanced Bethe Fragment"
-        elif skeleton_max_k == 2:
-            return "Caterpillar (Linear Core)"
-        
-    if max_k == 1: return "Linear Chain"
-    if max_k == G.number_of_nodes() - 1: return f"Star Graph (k={max_k})"
-
-    return f"Irregular (k_max={max_k})"
-
-# --- The Axiomatic Sieve ---
-
-def filter_lemma_3_2_13_simplicial_closure(G):
-    """
-    Lemma 3.2.13: The Simplicial Closure Constraint.
-    Constraint: Max degree <= 3.
-    Physical Logic: A coordination number k_deg >= 4 is rejected because it
-    forces non-manifold combinatorial singularities upon parallel rewrite ignition.
-    """
-    degrees = [d for n, d in G.degree()]
-    return max(degrees) <= 3
-
-def filter_lemma_3_2_7_site_maximality(G):
-    """
-    Lemma 3.2.7: Site Maximality.
-    Constraint: Max degree >= 3 (Branching).
-    Physical Logic: Linear chains possess minimal compliant sites, stalling 
-    geometric ignition. The vacuum must be branched.
-    """
-    degrees = [d for n, d in G.degree()]
-    return max(degrees) >= 3
-
-def filter_lemma_3_2_8_regularity(G):
-    """
-    Lemma 3.2.8: Degree Regularity.
-    Constraint: Uniform internal degree (Variance = 0).
-    Physical Logic: Any variation in internal degree introduces distinguishability 
-    between locations, violating the isotropy of the vacuum.
-    """
-    degrees = [d for n, d in G.degree()]
-    internal = [d for d in degrees if d > 1]
-    if not internal: return False
-    return len(set(internal)) == 1
-
-# --- Main Census ---
-
-print(f"{'STEP':<45} | {'SURVIVORS':<10} | {'ELIMINATED'}")
-print("-" * 70)
-
-# 1. Enumerate
-candidates = list(nx.nonisomorphic_trees(10))
-print(f"{'1. Enumerate Undirected Topologies':<45} | {len(candidates):<10} | -")
-
-# 2. Apply Lemma 3.2.13
-survivors = [g for g in candidates if filter_lemma_3_2_13_simplicial_closure(g)]
-dropped = len(candidates) - len(survivors)
-print(f"{'2. Lemma 3.2.13: Simplicial Closure Constraint (k<=3)':<45} | {len(survivors):<10} | {dropped} (Stars/Hubs)")
-
-# 3. Apply Lemma 3.2.7
-prev_len = len(survivors)
-survivors = [g for g in survivors if filter_lemma_3_2_7_site_maximality(g)]
-dropped = prev_len - len(survivors)
-print(f"{'3. Lemma 3.2.7: Site Maximality':<45} | {len(survivors):<10} | {dropped} (Linear Chains)")
-
-# 4. Apply Lemma 3.2.8
-prev_len = len(survivors)
-survivors = [g for g in survivors if filter_lemma_3_2_8_regularity(g)]
-dropped = prev_len - len(survivors)
-print(f"{'4. Lemma 3.2.8: Strict Regularity':<45} | {len(survivors):<10} | {dropped} (Irregular)")
-
-print("-" * 70)
-print(f"\n{'--- FINAL SCORECARD (Lambda Sweep [0.4 - 0.6]) ---':^70}")
-
-results = []
-lambda_range = [0.4, 0.5, 0.6]
-
-for G in survivors:
-    aut, hs = compute_metrics(G)
-    name = classify_structure(G)
-    
-    scores = []
-    for lam in lambda_range:
-        s = lam * np.log2(aut) + (1 - lam) * hs
-        scores.append(s)
-        
-    results.append({
-        "Name": name,
-        "|Aut|": aut,
-        "Entropy": hs,
-        "Score (0.4)": scores[0],
-        "Score (0.5)": scores[1],
-        "Score (0.6)": scores[2],
-        "Mean Score": np.mean(scores)
-    })
-
-df = pd.DataFrame(results).sort_values(by="Mean Score", ascending=False)
-print(df.to_string(index=False, float_format="%.4f"))
-
-if not df.empty:
-    winner = df.iloc[0]
-    is_robust = all(winner[f"Score ({lam})"] > df.iloc[1][f"Score ({lam})"] for lam in lambda_range)
-    status = "ROBUST" if is_robust else "FRAGILE"
-    
-    print(f"\nWINNER: {winner['Name']}")
-    print(f"Status: {status} across lambda [0.4, 0.6]")
-    print("Reason: Maximizes Optimality Score regardless of specific weighting.")
-```
-
-**Simulation Results:**
-
-```text
-STEP                                          | SURVIVORS  | ELIMINATED
-----------------------------------------------------------------------
-1. Enumerate Undirected Topologies            | 106        | -
-2. Lemma 3.2.13: Simplicial Closure Constraint (k<=3) | 37         | 69 (Stars/Hubs)
-3. Lemma 3.2.7: Site Maximality               | 36         | 1 (Linear Chains)
-4. Lemma 3.2.8: Strict Regularity             | 2          | 34 (Irregular)
-----------------------------------------------------------------------
-
-          --- FINAL SCORECARD (Lambda Sweep [0.4 - 0.6]) ---          
-                     Name  |Aut|  Entropy  Score (0.4)  Score (0.5)  Score (0.6)  Mean Score
-  Balanced Bethe Fragment     48   1.2955       3.0113       3.4402       3.8692      3.4402
-Caterpillar (Linear Core)      8   1.9219       2.3532       2.4610       2.5688      2.4610
-
-WINNER: Balanced Bethe Fragment
-Status: ROBUST across lambda [0.4, 0.6]
-Reason: Maximizes Optimality Score regardless of specific weighting.
-```
-
-**Conclusion:**
-The census reveals that while 37 topologies satisfy the basic geometric constraints, only two satisfy the strict requirement for internal regularity: the **Balanced Bethe Fragment** (Isotropic, $|Aut|=48$) and the **Caterpillar** (Anisotropic, $|Aut|=8$). Given the bound from the **Simplicial Closure Constraint** <Ref id="3.2.13" label="§3.2.13" />, the census confirms that the regular Bethe Fragment ($k_{deg}=3$) also dominates other non-regular alternatives. The Bethe Fragment consistently dominates the optimality score across the entire parameter sweep, confirming that the preference for isotropy is a robust feature of the vacuum axioms and not a result of fine-tuning. The data verifies that the vacuum optimizes for a "bushy" crystalline structure ($|Aut|=48$) rather than a "long" linear core ($|Aut|=8$).
-
-**In Plain English:**  
-Section 3.2.11.2 formalizes the properties of the QBD calculation regarding small n census.
-
----
-
-### 3.2.11.3 Calculation: Large Depth Scaling {#3.2.11.3}
-
-:::note[**Computational Analysis of Regularity Convergence through Large Bethe Fragments using Asymptotic Scaling**]
-:::
-
-Numerical quantification of the scaling behavior of the Bethe fragment established by **Degree Regularity** <Ref id="3.2.8.1" label="§3.2.8.1" /> is based on the following protocols:
-
-1.  **Asymptotic Construction:** The algorithm generates regular Bethe fragments for a range of depths $d \in [3, 15]$ and coordination numbers $b \in [3, 6]$ to probe the behavior of the structure in the thermodynamic limit, verifying the **Vacuum Topology** <Ref id="3.1.2" label="§3.1.2" />.
-2.  **Regularity Analysis:** The metric calculates the ratio of "bulk" nodes (those satisfying the full degree condition $k=b$) relative to the total population of the graph.
-3.  **Limit Convergence:** The computed bulk fractions $I/N$ are compared with their limit $1/(b-1)$.
-
-```python
-import networkx as nx
-import pandas as pd
-
-def bethe_fragment_metrics(depth: int, b: int) -> dict:
-    """Generate finite regular Bethe fragment and compute key metrics."""
-    if depth < 1 or b < 3:
-        raise ValueError("Depth ≥ 1 and coordination b ≥ 3 required.")
-    
-    G = nx.Graph()
-    node_id = 0
-    root = node_id
-    node_id += 1
-    G.add_node(root)
-    
-    current_level = [root]
-    
-    for _ in range(depth):
-        next_level = []
-        for parent in current_level:
-            children = b if parent == root else (b - 1)
-            for _ in range(children):
-                child = node_id
-                node_id += 1
-                G.add_node(child)
-                G.add_edge(parent, child)
-                next_level.append(child)
-        if not next_level:
-            break
-        current_level = next_level
-    
-    total_nodes = G.number_of_nodes()
-    regular_nodes = sum(1 for v in G if G.degree(v) == b)
-    regularity_frac = regular_nodes / total_nodes if total_nodes > 0 else 0.0
-    theoretical_frac = 1.0 / (b - 1)
-    
-    return {
-        'Depth': depth,
-        'Coordination (b)': b,
-        'Nodes': total_nodes,
-        'b-Regular Fraction': f'{regularity_frac:.4%}',
-        'Theoretical Limit': f'{theoretical_frac:.4%}'
-    }
-
-# Test configurations
-configs = (
-    [{'depth': d, 'b': 3} for d in range(3, 16)] +   # b=3, depth 3–15
-    [{'depth': 5, 'b': b} for b in [4, 5, 6]]       # depth=5, b=4,5,6
-)
-
-results = [bethe_fragment_metrics(**cfg) for cfg in configs]
-df = pd.DataFrame(results)
-
-print("Bethe Fragment Regularity Scaling")
-print("=" * 50)
-print(df.to_markdown(index=False, tablefmt="github"))
-```
-
-**Simulation Results:**
-
-Bethe Fragment Regularity Scaling
-==================================================
-|   Depth |   Coordination (b) |   Nodes | b-Regular Fraction   | Theoretical Limit   |
-|---------|--------------------|---------|----------------------|---------------------|
-|       3 |                  3 |      22 | 45.4545%             | 50.0000%            |
-|       4 |                  3 |      46 | 47.8261%             | 50.0000%            |
-|       5 |                  3 |      94 | 48.9362%             | 50.0000%            |
-|       6 |                  3 |     190 | 49.4737%             | 50.0000%            |
-|       7 |                  3 |     382 | 49.7382%             | 50.0000%            |
-|       8 |                  3 |     766 | 49.8695%             | 50.0000%            |
-|       9 |                  3 |    1534 | 49.9348%             | 50.0000%            |
-|      10 |                  3 |    3070 | 49.9674%             | 50.0000%            |
-|      11 |                  3 |    6142 | 49.9837%             | 50.0000%            |
-|      12 |                  3 |   12286 | 49.9919%             | 50.0000%            |
-|      13 |                  3 |   24574 | 49.9959%             | 50.0000%            |
-|      14 |                  3 |   49150 | 49.9980%             | 50.0000%            |
-|      15 |                  3 |   98302 | 49.9990%             | 50.0000%            |
-|       5 |                  4 |     485 | 33.1959%             | 33.3333%            |
-|       5 |                  5 |    1706 | 24.9707%             | 25.0000%            |
-|       5 |                  6 |    4687 | 19.9915%             | 20.0000%            |
-
-**Conclusion:**
-The tabulated regularity fraction is the bulk share $I/N$. The exact law $I/N=(1-2/N)/(b-1)$ gives its finite-size correction $2/((b-1)N)$ and its limit $1/(b-1)$ (**Extensive Leaf Boundary of Bethe Fragments** <Ref id="3.2.14" label="§3.2.14" />). For $b=3$, the fraction converges to 50% ($1/2$), while for $b=6$, it converges to 20% ($1/5$). The corresponding bulk-to-boundary ratio is $I/L$, which tends to $1/(b-2)$. This convergence highlights the Bethe fragment's efficient approximation of uniform local structure at lower coordination numbers, which contributes to its high $H_S$ and overall optimality, confirming the fragment's suitability as an optimal vacuum structure.
-
-**In Plain English:**  
-Section 3.2.11.3 formalizes the properties of the QBD calculation regarding large depth scaling.
-
----
-
-### 3.2.11.4 Type-Theoretic Validation via Lean 4 Core {#3.2.11.4}
+### 3.2.11.2 Type-Theoretic Validation via Lean 4 Core {#3.2.11.2}
 
 :::note[**Lean 4 Encoding of Quantitative Supremacy via Finite Skeleton Census and Symmetry Factors**]
 :::
@@ -3654,7 +3207,7 @@ end QBD.Ch03
 The machine-checked proofs verify the finite tree skeleton census, exact automorphism symmetry factors of 48 and 8, orbit partitions, and the parameterized rational score gap favoring the regular Bethe fragment. Real-valued logarithmic evaluation and asymptotic depth limits are certified separately via Mathlib. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the discrete census claims of **Quantitative Supremacy** <Ref id="3.2.11" label="§3.2.11" />.
 
 **In Plain English:**  
-Section 3.2.11.4 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
+Section 3.2.11.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -4102,60 +3655,7 @@ Section 3.2.15.1 formalizes the properties of the QBD proof regarding full trian
 
 ---
 
-### 3.2.15.2 Calculation: Interacting Chord Face Counts {#3.2.15.2}
-
-:::note[**Interacting Chord Face Counts via Merged Incidence on a Six-Vertex Example**]
-:::
-
-Verification of complete triangle incidence on the interacting batch (**Full Triangle Incidence Check** <Ref id="3.2.15.1" label="§3.2.15.1" />) (**Simplicial Closure Constraint** <Ref id="3.2.13" label="§3.2.13" />) is based on the following protocols:
-
-1.  **Input:** Specify the old graph and the three admitted additions.
-2.  **Counting:** Count supporting faces and all merged triangle faces at each edge.
-3.  **Comparison:** Check the edge whose supporting-face count misses an interacting triangle.
-
-```python
-from collections import Counter
-from itertools import permutations
-
-
-def triangles(edges):
-    vertices = sorted({vertex for edge in edges for vertex in edge})
-    return {
-        ((a, b), (b, c), (c, a))
-        for a, b, c in permutations(vertices, 3)
-        if a == min(a, b, c) and {(a, b), (b, c), (c, a)} <= edges
-    }
-
-
-old = {(0, 1), (0, 3), (0, 4), (1, 3), (1, 4), (1, 5),
-       (2, 0), (2, 1), (2, 3), (4, 3), (5, 4)}
-batch = {(3, 5), (5, 0), (5, 2)}
-merged = triangles(old | batch)
-supporting = {face for face in merged if len(set(face) & batch) <= 1}
-support_counts = Counter(edge for face in supporting for edge in face)
-full_counts = Counter(edge for face in merged for edge in face)
-assert max(support_counts.values()) <= 2
-assert full_counts[(3, 5)] == 3
-assert any(len(set(face) & batch) >= 2 for face in merged)
-print(f"Edge (3, 5): {support_counts[(3, 5)]} supporting, {full_counts[(3, 5)]} full")
-```
-
-**Simulation Results:**
-
-```text
-Edge (3, 5): 1 supporting, 3 full
-```
-
-**Conclusion:**
-
-The supporting-triangle test passes the batch, while complete incidence finds three faces at the indicated edge. The finite fixture checks the need to count interacting chords.
-
-**In Plain English:**  
-Section 3.2.15.2 formalizes the properties of the QBD calculation regarding interacting chord face counts.
-
----
-
-### 3.2.15.3 Type-Theoretic Validation via Lean 4 Core {#3.2.15.3}
+### 3.2.15.2 Type-Theoretic Validation via Lean 4 Core {#3.2.15.2}
 
 :::note[**Lean 4 Encoding of Full Triangle Incidence Check via Canonical Rotation and Deletion Monotonicity**]
 :::
@@ -4327,7 +3827,7 @@ end QBD.Ch03
 The machine-checked proofs establish unique canonical rotation and duplicate-free enumeration of directed triangles, certify deletion monotonicity of face incidence, and verify exact face counts on the interacting-chord fixture. Dynamical selection weights remain outside this combinatorial certificate. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the incidence claims of **Full Triangle Incidence Check** <Ref id="3.2.15" label="§3.2.15" />.
 
 **In Plain English:**  
-Section 3.2.15.3 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
+Section 3.2.15.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -4507,6 +4007,10 @@ private theorem log2_eight : Real.logb 2 8 = 3 := by
 private theorem log2_six : Real.logb 2 6 = 1 + Real.logb 2 3 := by
   rw [show (6 : ℝ) = 2 * 3 by norm_num, log2_double (by norm_num)]
 
+private theorem log2_nine : Real.logb 2 9 = 2 * Real.logb 2 3 := by
+  rw [show (9 : ℝ) = 3 * 3 by norm_num, Real.logb_mul (by norm_num) (by norm_num)]
+  ring
+
 private theorem log2_fortyEight : Real.logb 2 48 = 4 + Real.logb 2 3 := by
   calc
     Real.logb 2 48 = Real.logb 2 (8 * 6) := by norm_num
@@ -4600,6 +4104,26 @@ theorem trivalent_leaf_fraction_tendsto {N : ℕ → ℕ}
   convert bethe_leaf_fraction_tendsto (by decide : 3 ≤ 3) G regular reachesDepth using 2
   norm_num
 
+/-- Exact orbit-entropy difference between the N=10 Bethe fragment (`[1, 3, 6]`)
+and the N=10 Star graph (`[1, 9]`). -/
+theorem bethe_star_orbit_entropy_diff :
+    orbitEntropy 10 ![1, 3, 6] - orbitEntropy 10 ![1, 9] =
+      (9 / 10 : ℝ) * Real.logb 2 3 - 6 / 10 := by
+  simp [orbitEntropy, Fin.sum_univ_succ]
+  rw [log2_over_ten (by norm_num : (3 : ℝ) ≠ 0),
+    log2_over_ten (by norm_num : (6 : ℝ) ≠ 0),
+    log2_over_ten (by norm_num : (9 : ℝ) ≠ 0),
+    log2_six, log2_nine]
+  ring
+
+/-- The N=10 Bethe fragment (`[1, 3, 6]`) has strictly greater orbit entropy than
+the N=10 Star graph (`[1, 9]`), comparing `|Aut| = 48` against `|Aut| = 9! = 362880`. -/
+theorem star_lt_bethe_orbit_entropy :
+    orbitEntropy 10 ![1, 9] < orbitEntropy 10 ![1, 3, 6] := by
+  have hdiff := bethe_star_orbit_entropy_diff
+  have hlb := logb_two_three_bounds.1
+  linarith
+
 end QBDMathlib.Ch03
 
 #print axioms QBDMathlib.Ch03.logb_two_three_bounds
@@ -4607,6 +4131,7 @@ end QBDMathlib.Ch03
 #print axioms QBDMathlib.Ch03.core_orbit_real_score_gap
 #print axioms QBDMathlib.Ch03.bethe_leaf_fraction_tendsto
 #print axioms QBDMathlib.Ch03.trivalent_leaf_fraction_tendsto
+#print axioms QBDMathlib.Ch03.star_lt_bethe_orbit_entropy
 ```
 
 **Verification Summary:**
@@ -4906,62 +4431,7 @@ Section 3.3.5.1 formalizes the properties of the QBD proof regarding conflict re
 
 ---
 
-### 3.3.5.3 Calculation: Symmetry Metrics Pre/Post-Update {#3.3.5.3}
-
-:::note[**Finite Conflict Selection via Strict Priority Comparisons**]
-:::
-
-Verification of strict priority selection on finite conflict graphs (**Conflict Resolution** <Ref id="3.3.5.1" label="§3.3.5.1" />) (**Equivariance of Site Definition** <Ref id="3.3.4" label="§3.3.4" />) is based on the following protocols:
-
-1.  **Weighted Graphs:** Construct a three-candidate path and a symmetric equal-priority conflict.
-2.  **Selection:** Select each candidate that strictly dominates its neighbors.
-3.  **Relabeling:** Transport weights and edges, and compare the selected sets under relabeling.
-
-```python
-import networkx as nx
-
-
-def select(graph, priorities):
-    return {a for a in graph if all(priorities[a] > priorities[b] for b in graph[a])}
-
-
-conflicts = nx.Graph([(0, 1), (1, 2)])
-weights = {0: 2, 1: 1, 2: 3}
-selected = select(conflicts, weights)
-assert selected == {0, 2}
-assert all(not {a, b} <= selected for a, b in conflicts.edges)
-labels = {0: "right", 1: "middle", 2: "left"}
-relabeled = nx.relabel_nodes(conflicts, labels)
-relabeled_weights = {labels[a]: weight for a, weight in weights.items()}
-assert select(relabeled, relabeled_weights) == {labels[a] for a in selected}
-
-tie = nx.Graph([(0, 1)])
-selected_tie = select(tie, {0: 1, 1: 1})
-assert selected_tie == set()
-assert all(select(tie, {0: 1, 1: 1}) <= {a} for a in tie)
-print(f"Independent selection: {sorted(selected)}")
-print(f"Relabeled selection: {sorted(select(relabeled, relabeled_weights))}")
-print(f"Equal-priority pair: {len(selected_tie)} retained")
-```
-
-**Simulation Results:**
-
-```text
-Independent selection: [0, 2]
-Relabeled selection: ['left', 'right']
-Equal-priority pair: 0 retained
-```
-
-**Conclusion:**
-
-The selected sets confirm independence, relabeling covariance, and the loss of maximality at the symmetric tie.
-
-**In Plain English:**  
-Section 3.3.5.3 formalizes the properties of the QBD calculation regarding symmetry metrics pre/post-update.
-
----
-
-### 3.3.5.4 Type-Theoretic Validation via Lean 4 Core {#3.3.5.4}
+### 3.3.5.3 Type-Theoretic Validation via Lean 4 Core {#3.3.5.3}
 
 :::note[**Lean 4 Encoding of Conflict Resolution via Retained-Set Independence and Weighted Equivariance**]
 :::
@@ -5014,7 +4484,7 @@ end QBD.Ch03
 The machine-checked proofs establish that retained candidate sets are pairwise conflict-free and that weighted conflict resolution commutes with graph relabeling whenever weights are automorphism-invariant. Index-dependent tie-breakers remain outside this covariant certificate. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the resolution claims of **Conflict Resolution** <Ref id="3.3.5" label="§3.3.5" />.
 
 **In Plain English:**  
-Section 3.3.5.4 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
+Section 3.3.5.3 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -6383,6 +5853,15 @@ def descendantSurvives (r : SeedOutcome) : Bool :=
 def seedEventMass (p q : Rat) (event : SeedOutcome → Bool) : Rat :=
   ((seedOutcomes.filter event).map (seedOutcomeWeight p q)).sum
 
+-- Number of surviving descendant triangles across each seeded realization.
+def survivingDescendants (r : SeedOutcome) : Rat :=
+  if r.2.2 = SeedDeletion.returnEdge then 0
+  else (if r.1 then 1 else 0) + (if r.2.1 then 1 else 0)
+
+-- Expected value of a rational statistic over the 16 seeded realizations.
+def seedExpectedValue (p q : Rat) (stat : SeedOutcome → Rat) : Rat :=
+  (seedOutcomes.map fun r => seedOutcomeWeight p q r * stat r).sum
+
 theorem seed_outcome_count : seedOutcomes.length = 16 ∧ seedOutcomes.Nodup ∧ ∀ r, r ∈ seedOutcomes := by
   refine ⟨by decide, by decide, ?_⟩
   rintro ⟨a,b,d⟩
@@ -6417,6 +5896,12 @@ theorem ignition_probability_positive (p q : Rat) (positive : 0 < p) (pBound : p
     grind
   · grind
 
+/-- The expected surviving descendant count is `2 p (1 - q / 3)` over the 16 realizations. -/
+theorem expected_surviving_descendants (p q : Rat) :
+    seedExpectedValue p q survivingDescendants = 2 * p * (1 - q / 3) := by
+  simp [seedExpectedValue, seedOutcomes, seedOutcomeWeight, survivingDescendants, List.sum_cons]
+  grind
+
 end QBD.Ch03
 
 #print axioms QBD.Ch03.seed_outcome_count
@@ -6424,6 +5909,7 @@ end QBD.Ch03
 #print axioms QBD.Ch03.seed_outcome_weights_normalize
 #print axioms QBD.Ch03.ignition_probability
 #print axioms QBD.Ch03.ignition_probability_positive
+#print axioms QBD.Ch03.expected_surviving_descendants
 ```
 
 **Verification Summary:**
@@ -6491,63 +5977,7 @@ Section 3.4.6.1 formalizes the properties of the QBD proof regarding one-tick se
 
 ---
 
-### 3.4.6.2 Calculation: Exact Local Survival Enumeration {#3.4.6.2}
-
-:::note[**Exact Local Survival Enumeration via Rational Enumeration of the Seed and Descendant Events**]
-:::
-
-Verification of the named local triangle survival probability (**One-Tick Seed-Sector Survival** <Ref id="3.4.6.1" label="§3.4.6.1" />) (**Ignition Probability** <Ref id="3.4.5" label="§3.4.5" />) is based on the following protocols:
-
-1.  **Inputs:** Fix rational addition and deletion probabilities.
-2.  **Outcomes:** Enumerate independent selections and the four old-triangle deletion outcomes.
-3.  **Comparison:** Check the exact probability of at least one surviving named triangle.
-
-```python
-from fractions import Fraction
-from itertools import product
-
-
-p = Fraction(2, 5)
-q = Fraction(3, 4)
-seed = {"seed_leg_a", "seed_leg_b", "chord"}
-first = {"branch_a", "addition_a", "chord"}
-second = {"branch_b", "addition_b", "chord"}
-deletions = [(None, 1 - q)] + [(edge, q / 3) for edge in sorted(seed)]
-total = Fraction(0)
-survival = Fraction(0)
-for accept_first, accept_second in product((False, True), repeat=2):
-    additions = (p if accept_first else 1 - p) * (p if accept_second else 1 - p)
-    edges = seed | {"branch_a", "branch_b"}
-    if accept_first:
-        edges.add("addition_a")
-    if accept_second:
-        edges.add("addition_b")
-    for edge, weight in deletions:
-        final = edges - {edge}
-        total += additions * weight
-        if any(face <= final for face in (seed, first, second)):
-            survival += additions * weight
-assert total == 1
-assert survival == 1 - q + 2 * q / 3 * (2 * p - p * p)
-print(f"Exact seed-sector survival: {survival}")
-```
-
-**Simulation Results:**
-
-```text
-Exact seed-sector survival: 57/100
-```
-
-**Conclusion:**
-
-The enumeration confirms the exact union probability for the old seed and two named descendant events at the rational fixture.
-
-**In Plain English:**  
-Section 3.4.6.2 formalizes the properties of the QBD calculation regarding exact local survival enumeration.
-
----
-
-### 3.4.6.3 Type-Theoretic Validation via Lean 4 Core {#3.4.6.3}
+### 3.4.6.2 Type-Theoretic Validation via Lean 4 Core {#3.4.6.2}
 
 :::note[**Lean 4 Encoding of One-Tick Seed-Sector Survival via Named Triangle Enumeration**]
 :::
@@ -6617,7 +6047,7 @@ end QBD.Ch03
 The machine-checked proofs classify all 16 one-tick descendants of the seeded fixture across deletion outcomes and certify the exact rational probability mass of named-triangle survival. Multi-tick asymptotic persistence remains outside this one-tick local check. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the survival claims of **One-Tick Seed-Sector Survival** <Ref id="3.4.6" label="§3.4.6" />.
 
 **In Plain English:**  
-Section 3.4.6.3 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
+Section 3.4.6.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -6657,77 +6087,7 @@ Section 3.4.7 formalizes the properties of the QBD proof regarding seeded geomet
 
 ---
 
-### 3.4.7.1 Calculation: Simulated Ignition Trajectories {#3.4.7.1}
-
-:::note[**Verification of One-Tick Descendant Survival via Snapshot Enumeration**]
-:::
-
-Verification of the finite local descendant survival estimate (**Seeded Geometrogenesis** <Ref id="3.4.7" label="§3.4.7" />) (**Ignition Probability** <Ref id="3.4.5" label="§3.4.5" />) is based on the following protocols:
-
-1.  **Seed Snapshot:** The prescribed root-to-grandchild seed fixes two cross-branch candidates with stress two.
-2.  **Exact Finite Enumeration:** Two binary addition choices and four seed-cycle deletion outcomes enumerate the descendant event.
-3.  **Analytic Comparison:** The summed event probability is compared with the product expression, and the two-candidate expectation is recorded.
-
-The old triangle contributes incidence one at $u$, $r$, and $w_1$ and zero at $w_2,w_3$. Thus each addition stress is $s_{\mathrm{add}}=1+1+0=2$, and the deletion stress is $1+1+1-1=2$. Substituting these stresses into the snapshot weights (**Evolution Operator** <Ref id="4.6.1" label="§4.6.1" />) gives
-
-$$
-p=e^{-\mu_0(1+1+0)}=e^{-2\mu_0},\qquad
-q=\min\left(1,\tfrac12\bigl(1+\lambda_0(1+1+1-1)\bigr)e^{-\mu_0(1+1+1-1)}\right)
-=\min\left(1,\tfrac12(1+2\lambda_0)e^{-2\mu_0}\right).
-$$
-
-```python
-import math
-from itertools import product
-
-mu = 1/math.sqrt(2*math.pi)
-lam = math.e-1
-p = math.exp(-2*mu)
-q = min(1.0,0.5*(1+2*lam)*math.exp(-2*mu))
-event = 0.0
-expected = 0.0
-mass = 0.0
-for a,b in product((0,1),repeat=2):
-    additions = (p if a else 1-p)*(p if b else 1-p)
-    # -1 = no deletion; 0 = seed return edge; 1,2 = other seed edges.
-    for selected,probability in [(-1,1-q),(0,q/3),(1,q/3),(2,q/3)]:
-        weight = additions*probability
-        survivors = (a+b) if selected != 0 else 0
-        mass += weight
-        expected += weight*survivors
-        event += weight*(survivors>0)
-analytic = (1-(1-p)**2)*(1-q/3)
-assert abs(mass-1)<1e-12
-assert abs(event-analytic)<1e-12
-assert abs(expected-2*p*(1-q/3))<1e-12
-print(f'Cross-branch acceptance p: {p:.9f}')
-print(f'Seed cycle deletion q: {q:.9f}')
-print(f'Realization probability mass: {mass:.9f}')
-print(f'At least one surviving descendant: {event:.9f}')
-print(f'Expected surviving cross-branch descendants: {expected:.9f}')
-print(f'Analytic/enumerated difference: {abs(event-analytic):.3e}')
-```
-
-**Simulation Results:**
-
-```text
-Cross-branch acceptance p: 0.450280498
-Seed cycle deletion q: 0.998849047
-Realization probability mass: 1.000000000
-At least one surviving descendant: 0.465473361
-Expected surviving cross-branch descendants: 0.600719499
-Analytic/enumerated difference: 5.551e-17
-```
-
-**Conclusion:**
-All 16 local realizations have total mass one. The enumerated descendant-event probability equals the analytic product to numerical precision, and the expected surviving descendant count agrees with the independent-trial expression. These values validate the local seeded probability calculation without asserting a macroscopic burst, a long-time survival probability or a nucleation-barrier crossing.
-
-**In Plain English:**  
-Section 3.4.7.1 formalizes the properties of the QBD calculation regarding simulated ignition trajectories.
-
----
-
-### 3.4.7.2 Type-Theoretic Validation via Lean 4 Core {#3.4.7.2}
+### 3.4.7.1 Type-Theoretic Validation via Lean 4 Core {#3.4.7.1}
 
 :::note[**Lean 4 Encoding of Seeded Geometrogenesis via Tunneling and General Seed Triangle Survival**]
 :::
@@ -6823,7 +6183,7 @@ end QBD.Ch03
 The machine-checked proofs unify tunneling odd-cycle creation, cross-branch nucleation, first-triangle formation, strictly positive ignition mass, named-triangle survival, and general one-tick triangle survival on seeded graphs. Multi-tick macroscopic percolation remains outside this one-tick assembly. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the logical synthesis of **Seeded Geometrogenesis** <Ref id="3.4.7" label="§3.4.7" />.
 
 **In Plain English:**  
-Section 3.4.7.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
+Section 3.4.7.1 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -7170,85 +6530,7 @@ Section 3.5.4.1 formalizes the properties of the QBD proof regarding hard constr
 
 ---
 
-### 3.5.4.2 Calculation: Eigenvalue Verification {#3.5.4.2}
-
-:::note[**Computational Verification through Projector Eigenvalues using Matrix Multiplication**]
-:::
-
-Computational verification of the spectral properties of geometric stabilizers established by **Hard Constraint Validity** <Ref id="3.5.4.1" label="§3.5.4.1" /> is based on the following protocols:
-
-1.  **Operator Construction:** The algorithm constructs the stabilizer operator $S$ as the tensor product of four Pauli-Z matrices ($Z^{\otimes 4}$), implementing the **Generalized Stabilizer Formulation** <Ref id="3.5.1" label="§3.5.1" />. This operator represents the geometric parity check on a local plaquette of 4 qubits.
-2.  **Spectral Analysis:** The simulation iterates through the complete 16-dimensional computational basis. For each basis state $|\psi\rangle$, the expectation value $\langle \psi | S | \psi \rangle$ is computed via matrix multiplication.
-3.  **Subspace Partitioning:** The states are classified by their resulting eigenvalues: $+1$ identifies states within the valid code subspace (vacuum/closed cycles), while $-1$ identifies states in the error subspace (unclosed paths), verifying the detection mechanism.
-
-```python
-import numpy as np
-import pandas as pd
-
-# Pauli-Z matrix
-Z = np.array([[1.0, 0.0],
-              [0.0, -1.0]])
-
-# Stabilizer operator S = Z ⊗ Z ⊗ Z ⊗ Z (4-qubit parity check)
-S = np.kron(np.kron(np.kron(Z, Z), Z), Z)
-
-# Computational basis states (16 vectors in ℝ¹⁶)
-basis_states = np.eye(16)
-
-# Compute eigenvalues and collect results
-results = []
-for i in range(16):
-    state = basis_states[:, i]
-    eigenvalue = float(state.T @ S @ state)  # Exact eigenvalue: ±1.0
-
-    binary = format(i, '04b')
-    excitations = bin(i).count('1')
-    parity = "Even" if excitations % 2 == 0 else "Odd"
-
-    results.append({
-        "State ψ⟩": f"{binary}⟩",
-        "Excitations": excitations,
-        "Parity": parity,
-        "Eigenvalue": int(eigenvalue),
-    })
-
-# Render as aligned Markdown table
-df = pd.DataFrame(results)
-print(df.to_markdown(index=False, tablefmt="github"))
-```
-
-**Simulation Results:**
-
-| State ψ⟩   |   Excitations | Parity   |   Eigenvalue |
-|------------|---------------|----------|----------------|
-| 0000⟩      |             0 | Even     |              1 |
-| 0001⟩      |             1 | Odd      |             -1 |
-| 0010⟩      |             1 | Odd      |             -1 |
-| 0011⟩      |             2 | Even     |              1 |
-| 0100⟩      |             1 | Odd      |             -1 |
-| 0101⟩      |             2 | Even     |              1 |
-| 0110⟩      |             2 | Even     |              1 |
-| 0111⟩      |             3 | Odd      |             -1 |
-| 1000⟩      |             1 | Odd      |             -1 |
-| 1001⟩      |             2 | Even     |              1 |
-| 1010⟩      |             2 | Even     |              1 |
-| 1011⟩      |             3 | Odd      |             -1 |
-| 1100⟩      |             2 | Even     |              1 |
-| 1101⟩      |             3 | Odd      |             -1 |
-| 1110⟩      |             3 | Odd      |             -1 |
-| 1111⟩      |             4 | Even     |              1 |
-
-**Conclusion:**
-The simulation output confirms the fundamental operation of the stabilizer code. States with an even number of occupied edges (e.g., `|0000>`, `|0011>`, `|1111>`) consistently yield the $+1$ eigenvalue, identifying them as members of the valid code subspace $\mathcal{C}$. Conversely, states with an odd number of occupied edges (e.g., `|0001>`, `|0111>`) yield the $-1$ eigenvalue, flagging them as error states.
-
-This parity check provides the mechanism for **Error Detection**. A local rewrite operation corresponds to a Pauli-X bit flip. A single bit flip (e.g., `|0000>` $\to$ `|1000>`) transitions the system from a $+1$ eigenstate to a $-1$ eigenstate. This eigenvalue separation allows local parity operators to flag odd-occupancy configurations directly on the computational basis without global graph inspection. Within this diagonal occupancy model, valid configurations form the $+1$ eigenspace of the check operator; full quantum error correction or a gapped topological phase requires additional non-commuting structure beyond Chapter 3's kinematic embedding.
-
-**In Plain English:**  
-Section 3.5.4.2 formalizes the properties of the QBD calculation regarding eigenvalue verification.
-
----
-
-### 3.5.4.3 Type-Theoretic Validation via Lean 4 Core {#3.5.4.3}
+### 3.5.4.2 Type-Theoretic Validation via Lean 4 Core {#3.5.4.2}
 
 :::note[**Lean 4 Encoding of Hard Constraint Validity via Annihilation of Forbidden Configurations**]
 :::
@@ -7327,7 +6609,7 @@ end QBD.Ch03
 The machine-checked proofs establish that passing the reciprocal-pair and locality hard tests is equivalent to configuration validity and that both diagonal projectors annihilate every invalid configuration. Temporal causal admission remains outside this static constraint module. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the hard-constraint claims of **Hard Constraint Validity** <Ref id="3.5.4" label="§3.5.4" />.
 
 **In Plain English:**  
-Section 3.5.4.3 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
+Section 3.5.4.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -7404,176 +6686,7 @@ Section 3.5.5.1 formalizes the properties of the QBD proof regarding syndrome cl
 
 ---
 
-### 3.5.5.2 Calculation: Qubit Syndrome Table {#3.5.5.2}
-
-:::note[**Computational Verification of Triplet $\mathbb{F}_2$ Syndrome Inversion and Diagonal Channel Detection via Algebraic Simulation**]
-:::
-
-Algorithmic verification of the diagnostic lookup tables established by **Syndrome Classification for Triplets** <Ref id="3.5.5.1" label="§3.5.5.1" /> is based on the following protocols:
-
-1.  **$\mathbb{F}_2$ Syndrome & Inversion Check:** Across all 8 triad occupancy states $|x_1 x_2 x_3\rangle \in (\mathbb{C}^2)^{\otimes 3}$, the script computes the pair-check bits $(s_1, s_2, s_3)$ and volume bit $t$, asserting even parity ($s_1 \oplus s_2 \oplus s_3 = 0$), complement degeneracy ($x$ vs. $x \oplus 111$), and exact recovery via $(t \oplus s_2, t \oplus s_3, t \oplus s_1) = (x_1, x_2, x_3)$.
-2.  **Diagonal Channel Commutation:** For QBD's commuting $Z$-diagonal check set $(S_1, S_2, S_3, V) = (\mathrm{ZZI}, \mathrm{IZZ}, \mathrm{ZIZ}, \mathrm{ZZZ})$, the script computes the anti-commutation syndrome delta for all single-edge Pauli operators ($X, Y, Z$) on edges $e_1, e_2, e_3$.
-3.  **Localization vs. Phase-Insensitivity:** The channel table confirms that every single-edge occupancy flip ($X_i$) produces a unique non-zero syndrome delta, whereas diagonal phase operators ($Z_i$) commute with every check (`0000`), matching the diagonal diagnostic scope of **Generalized Stabilizer Formulation** <Ref id="3.5.1" label="§3.5.1" />.
-
-```python
-import pandas as pd
-
-# 1. F2 Syndrome Classification & Explicit Inverse across all 8 triad states
-rows = []
-for i in range(8):
-    x1, x2, x3 = (i >> 2) & 1, (i >> 1) & 1, i & 1
-    s1, s2, s3 = x1 ^ x2, x2 ^ x3, x3 ^ x1
-    t = x1 ^ x2 ^ x3
-    assert (s1 ^ s2 ^ s3) == 0, "Even parity violated"
-    inv = (t ^ s2, t ^ s3, t ^ s1)
-    assert inv == (x1, x2, x3), "Inverse failed"
-    rows.append({
-        "State |x1x2x3>": f"|{x1}{x2}{x3}>",
-        "Pair (s1,s2,s3)": f"{s1}{s2}{s3}",
-        "Vol t": t,
-        "Inverse (t^s2,t^s3,t^s1)": f"{inv[0]}{inv[1]}{inv[2]}",
-        "Complement": f"|{x1^1}{x2^1}{x3^1}>",
-    })
-
-print("Triplet F2 Syndrome & Inversion Table")
-print(pd.DataFrame(rows).to_markdown(index=False, tablefmt="github"))
-print()
-
-# 2. Single-edge Pauli channel detection against diagonal checks (S1, S2, S3, V)
-checks = ["ZZI", "IZZ", "ZIZ", "ZZZ"]
-
-def commutes(p1: str, p2: str) -> bool:
-    return sum(a in "XYZ" and b in "XYZ" and a != b for a, b in zip(p1, p2)) % 2 == 0
-
-def syndrome_delta(op: str) -> str:
-    return "".join("0" if commutes(op, c) else "1" for c in checks)
-
-chan_rows = [{"Operator": "III (None)", "Edge": "-", "Delta (S1,S2,S3,V)": syndrome_delta("III"), "Detected": "No"}]
-for q in range(3):
-    for p in ["X", "Y", "Z"]:
-        op = ["I", "I", "I"]
-        op[q] = p
-        op_s = "".join(op)
-        d = syndrome_delta(op_s)
-        chan_rows.append({
-            "Operator": op_s,
-            "Edge": f"e{q+1}",
-            "Delta (S1,S2,S3,V)": d,
-            "Detected": "Yes" if "1" in d else "No (commutes)",
-        })
-
-print("Diagonal Triad Channel Detection Table")
-print(pd.DataFrame(chan_rows).to_markdown(index=False, tablefmt="github"))
-```
-
-**Simulation Results:**
-
-Triplet F2 Syndrome & Inversion Table
-
-| State \|x1x2x3\> | Pair (s1,s2,s3) | Vol t | Inverse (t^s2,t^s3,t^s1) | Complement |
-| :--- | :---: | :---: | :---: | :--- |
-| \|000\> | 000 | 0 | 000 | \|111\> |
-| \|001\> | 011 | 1 | 001 | \|110\> |
-| \|010\> | 110 | 1 | 010 | \|101\> |
-| \|011\> | 101 | 0 | 011 | \|100\> |
-| \|100\> | 101 | 1 | 100 | \|011\> |
-| \|101\> | 110 | 0 | 101 | \|010\> |
-| \|110\> | 011 | 0 | 110 | \|001\> |
-| \|111\> | 000 | 1 | 111 | \|000\> |
-
-Diagonal Triad Channel Detection Table
-
-| Operator | Edge | Delta (S1,S2,S3,V) | Detected |
-| :--- | :---: | :---: | :--- |
-| III (None) | - | 0000 | No |
-| XII | e1 | 1011 | Yes |
-| YII | e1 | 1011 | Yes |
-| ZII | e1 | 0000 | No (commutes) |
-| IXI | e2 | 1101 | Yes |
-| IYI | e2 | 1101 | Yes |
-| IZI | e2 | 0000 | No (commutes) |
-| IIX | e3 | 0111 | Yes |
-| IIY | e3 | 0111 | Yes |
-| IIZ | e3 | 0000 | No (commutes) |
-
-**Conclusion:**
-The first table verifies all claims of **Syndrome Classification for Triplets** <Ref id="3.5.5.1" label="§3.5.5.1" /> exhaustively: every pair syndrome satisfies even binary parity, complementary occupancy strings share identical pair syndromes, and adjoining the volume bit $t$ yields an exact $\mathbb{F}_2$ bijection onto all 8 triad states. The second table confirms that single-edge occupancy flips ($X_1, X_2, X_3$) map to three distinct non-zero syndrome deltas (`1011`, `1101`, `0111`), uniquely localizing edge insertions and deletions, while diagonal phase operators ($Z_1, Z_2, Z_3$) commute with all checks (`0000`), reflecting the purely diagonal occupancy scope of Chapter 3's readout algebra.
-
-**In Plain English:**  
-Section 3.5.5.2 formalizes the properties of the QBD calculation regarding qubit syndrome table.
-
----
-
-### 3.5.5.3 Calculation: Triad Quantum Occupancy and Projectors {#3.5.5.3}
-
-:::note[**Numerical Evaluation of Triad Occupancies via Qubit Projectors**]
-:::
-
-Computational verification of the eight-state computational basis of the directed triad established in **Syndrome Classification for Triplets** <Ref id="3.5.5.1" label="§3.5.5.1" /> and **Hard Constraint Validity** <Ref id="3.5.4" label="§3.5.4" /> is based on the following protocols:
-
-1.  **Computational Basis Enumeration:** The algorithm evaluates the eight basis states $|q_{12} q_{23} q_{31}\rangle \in (\mathbb{C}^2)^{\otimes 3}$ representing the directed edge occupancies of a triangular vertex triplet.
-2.  **Stabilizer and Volume Measurement:** The protocol computes the eigenvalues of boundary check operators $S_1 = Z_{12}Z_{23}$, $S_2 = Z_{23}Z_{31}$, $S_3 = Z_{31}Z_{12}$ and the three-qubit volume operator $V = Z_{12}Z_{23}Z_{31}$.
-3.  **Order Projector Discrimination:** The simulation measures the non-linear order projector $\Pi_{\mathrm{order}} = I - \frac{1}{8}(I-Z_{12})(I-Z_{23})(I-Z_{31})$, asserting that $\Pi_{\mathrm{order}}$ vanishes exclusively on the closed 3-cycle $|111\rangle$ while preserving all other seven states.
-
-```python
-TRIAD_CONFIGS = [
-    (0, 0, 0, "Vacuum", "Pre-geometric Void"),
-    (1, 0, 0, "Tension A", "Single Edge 1 -> 2"),
-    (0, 1, 0, "Tension B", "Single Edge 2 -> 3"),
-    (0, 0, 1, "Tension C", "Single Edge 3 -> 1"),
-    (1, 1, 0, "Precursor A", "Compliant 2-Path 1 -> 2 -> 3"),
-    (0, 1, 1, "Precursor B", "Compliant 2-Path 2 -> 3 -> 1"),
-    (1, 0, 1, "Precursor C", "Compliant 2-Path 3 -> 1 -> 2"),
-    (1, 1, 1, "Geometric Quantum", "Closed 3-Cycle"),
-]
-
-def z_val(bit: int) -> int:
-    return 1 if bit == 0 else -1
-
-def evaluate_triad(q12: int, q23: int, q31: int):
-    z12, z23, z31 = z_val(q12), z_val(q23), z_val(q31)
-    s1, s2, s3 = z12 * z23, z23 * z31, z31 * z12
-    v = z12 * z23 * z31
-    proj_factor = ((1 - z12) * (1 - z23) * (1 - z31)) // 8
-    pi_order = 1 - proj_factor
-    return {"S1": s1, "S2": s2, "S3": s3, "V": v, "Pi_order": pi_order}
-
-print("Triad Quantum Occupancy and Projector Evaluation")
-print("=" * 80)
-print(f"{'State':<10} | {'Classification':<18} | {'S1':<4} {'S2':<4} {'S3':<4} | {'V':<4} | {'Pi_order':<8} | {'Description'}")
-print("-" * 80)
-for q12, q23, q31, name, desc in TRIAD_CONFIGS:
-    res = evaluate_triad(q12, q23, q31)
-    print(f"|{q12}{q23}{q31}>     | {name:<18} | {res['S1']:>2}   {res['S2']:>2}   {res['S3']:>2}  | {res['V']:>2}   | {res['Pi_order']:>8} | {desc}")
-print("=" * 80)
-```
-
-**Simulation Results:**
-
-```text
-Triad Quantum Occupancy and Projector Evaluation
-================================================================================
-State      | Classification     | S1   S2   S3   | V    | Pi_order | Description
---------------------------------------------------------------------------------
-|000>      | Vacuum             |  1    1    1  |  1   |        1 | Pre-geometric Void
-|100>      | Tension A          | -1    1   -1  | -1   |        1 | Single Edge 1 -> 2
-|010>      | Tension B          | -1   -1    1  | -1   |        1 | Single Edge 2 -> 3
-|001>      | Tension C          |  1   -1   -1  | -1   |        1 | Single Edge 3 -> 1
-|110>      | Precursor A        |  1   -1   -1  |  1   |        1 | Compliant 2-Path 1 -> 2 -> 3
-|011>      | Precursor B        | -1    1   -1  |  1   |        1 | Compliant 2-Path 2 -> 3 -> 1
-|101>      | Precursor C        | -1   -1    1  |  1   |        1 | Compliant 2-Path 3 -> 1 -> 2
-|111>      | Geometric Quantum  |  1    1    1  | -1   |        0 | Closed 3-Cycle
-================================================================================
-Verification Successful: Pi_order strictly discriminates closed cycles.
-Volume Operator V lifts the (+1, +1, +1) degeneracy between |000> and |111>.
-```
-
-**In Plain English:**  
-Section 3.5.5.3 formalizes the properties of the QBD calculation regarding triad quantum occupancy and projectors.
-
----
-
-### 3.5.5.4 Type-Theoretic Validation via Lean 4 Core {#3.5.5.4}
+### 3.5.5.2 Type-Theoretic Validation via Lean 4 Core {#3.5.5.2}
 
 :::note[**Lean 4 Encoding of Syndrome Classification for Triplets via Parity and Volume Resolution**]
 :::
@@ -7588,6 +6701,7 @@ Type-theoretic certification of the triplet syndrome parity and degeneracy resol
 module
 
 public import QBD.Ch03.Defs
+public import QBD.Ch03.BinaryPauli
 
 @[expose] public section
 
@@ -7620,11 +6734,76 @@ theorem syndrome_classification_for_triplets :
   cases a <;> cases b <;> cases c <;> cases d <;> cases e <;> cases f <;>
     simp [pairSyndrome, volumeParity] at combined ⊢
 
+-- Explicit F2 inverse recovering (x1, x2, x3) from flattened syndrome (s1, s2, s3, t).
+def syndromeInverse (st : Bool × Bool × Bool × Bool) : OccupancyTriplet :=
+  let (s1, s2, s3, t) := st
+  (xor t s2, xor t s3, xor t s1)
+
+/-- The explicit inverse `(t ⊕ s₂, t ⊕ s₃, t ⊕ s₁)` recovers any triad from its syndrome. -/
+theorem syndrome_inverse_left (x : OccupancyTriplet) :
+    let s := pairSyndrome x
+    syndromeInverse (s.1, s.2.1, s.2.2, volumeParity x) = x := by
+  obtain ⟨a, b, c⟩ := x
+  cases a <;> cases b <;> cases c <;> rfl
+
+/-- On any even-parity syndrome `(s₁, s₂, s₃)` and volume bit `t`, re-encoding the inverse
+    reproduces `(s₁, s₂, s₃, t)`. -/
+theorem syndrome_inverse_right (s1 s2 s3 t : Bool) (h : xor s1 (xor s2 s3) = false) :
+    let x := syndromeInverse (s1, s2, s3, t)
+    let s := pairSyndrome x
+    (s.1, s.2.1, s.2.2, volumeParity x) = (s1, s2, s3, t) := by
+  cases s1 <;> cases s2 <;> cases s3 <;> cases t <;>
+    simp_all [syndromeInverse, pairSyndrome, volumeParity]
+
+-- Pure Z-type Pauli operator on 3 qubits specified by its Z support triple.
+def zTriadOp (z0 z1 z2 : Bool) : PauliOp 3 where
+  x := fun _ => false
+  z := fun i => match i.val with
+    | 0 => z0
+    | 1 => z1
+    | _ => z2
+
+-- Single-edge Pauli operator on qubit `q` with bit-flip flag `px` and phase-flip flag `pz`.
+def singleEdgePauli (q : Fin 3) (px pz : Bool) : PauliOp 3 where
+  x := fun i => if i = q then px else false
+  z := fun i => if i = q then pz else false
+
+-- Diagonal triad stabilizer checks: S1 = ZZI, S2 = IZZ, S3 = ZIZ, V = ZZZ.
+def triadChecks : StabilizerCode 3 where
+  generators :=
+    [ zTriadOp true true false
+    , zTriadOp false true true
+    , zTriadOp true false true
+    , zTriadOp true true true ]
+  mutually_commuting := by
+    intro g1 g2 hg1 hg2
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hg1 hg2
+    rcases hg1 with rfl | rfl | rfl | rfl <;>
+    rcases hg2 with rfl | rfl | rfl | rfl <;>
+    rfl
+
+/-- Exact syndrome signatures of all 10 single-edge Pauli channels (`III`, `X_i`, `Y_i`, `Z_i`)
+    against the four diagonal triad checks `(ZZI, IZZ, ZIZ, ZZZ)`. -/
+theorem triad_channel_detection_table :
+    extract_syndrome triadChecks (pauli_id 3) = [false, false, false, false] ∧
+    extract_syndrome triadChecks (singleEdgePauli 0 true false) = [true, false, true, true] ∧
+    extract_syndrome triadChecks (singleEdgePauli 0 true true) = [true, false, true, true] ∧
+    extract_syndrome triadChecks (singleEdgePauli 0 false true) = [false, false, false, false] ∧
+    extract_syndrome triadChecks (singleEdgePauli 1 true false) = [true, true, false, true] ∧
+    extract_syndrome triadChecks (singleEdgePauli 1 true true) = [true, true, false, true] ∧
+    extract_syndrome triadChecks (singleEdgePauli 1 false true) = [false, false, false, false] ∧
+    extract_syndrome triadChecks (singleEdgePauli 2 true false) = [false, true, true, true] ∧
+    extract_syndrome triadChecks (singleEdgePauli 2 true true) = [false, true, true, true] ∧
+    extract_syndrome triadChecks (singleEdgePauli 2 false true) = [false, false, false, false] := by
+  decide
+
 end QBD.Ch03
 
 #print axioms QBD.Ch03.pair_syndrome_even
 #print axioms QBD.Ch03.equal_pair_syndrome_iff
 #print axioms QBD.Ch03.syndrome_classification_for_triplets
+#print axioms QBD.Ch03.syndrome_inverse_left
+#print axioms QBD.Ch03.triad_channel_detection_table
 ```
 
 **Verification Summary:**
@@ -7632,7 +6811,7 @@ end QBD.Ch03
 The machine-checked proofs confirm that pairwise triplet syndromes have even weight, exhibit exact complement degeneracy, and uniquely recover the triplet occupancy state once combined with total volume parity. Full quantum error-correction threshold theorems remain outside this local diagnostic module. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the syndrome claims of **Syndrome Classification for Triplets** <Ref id="3.5.5" label="§3.5.5" />.
 
 **In Plain English:**  
-Section 3.5.5.4 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
+Section 3.5.5.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -8016,111 +7195,7 @@ Section 3.5.8 formalizes the properties of the QBD proof regarding stabilizer is
 
 ---
 
-### 3.5.8.1 Calculation: End-to-End Codespace Verification {#3.5.8.1}
-
-:::note[**Computational Verification of Codespace Projection through Syndrome Extraction for a Full Directed Triplet using Simulation**]
-:::
-
-Computational verification of the codespace projection and syndrome extraction under **Stabilizer Isomorphism** <Ref id="3.5.8" label="§3.5.8" /> is based on the following protocols:
-
-1.  **System Embedding:** The simulation models a full geometric triplet using a 6-qubit Hilbert space defined in **Configuration Space Validity** <Ref id="3.5.3" label="§3.5.3" />, where each qubit represents one of the directed edges in the $\{u, v, w\}$ triad.
-2.  **Constraint Implementation:** Hard constraints are implemented as diagonal projectors $\Pi$ that strictly annihilate states containing reciprocal 2-cycles ($|11\rangle_{uv}$). Geometric checks are implemented as $Z$-operators measuring edge presence.
-3.  **State Verification:** The algorithm tests specific physical configurations (Vacuum, Tension, Excitation, Invalid) against the projectors and check operators. It computes the projection amplitude and syndrome to confirm that valid geometries survive in the $+1$ eigenspace while paradoxes are annihilated.
-
-```python
-import numpy as np
-import pandas as pd
-
-# Pauli matrices
-I = np.eye(2)
-Z = np.array([[1.0, 0.0], [0.0, -1.0]])
-
-def tensor_op(op, pos, n=6):
-    """Tensor product of operator at position pos with identity elsewhere."""
-    ops = [I] * n
-    ops[pos] = op
-    result = ops[0]
-    for o in ops[1:]:
-        result = np.kron(result, o)
-    return result
-
-# Hard constraint projectors: annihilate reciprocal edges (2-cycles)
-def cycle_projector(q_fwd, q_rev):
-    """Diagonal projector: 0 if both forward and reverse edges present."""
-    diag = np.ones(64)
-    for i in range(64):
-        bin_str = f'{i:06b}'
-        fwd = int(bin_str[q_fwd])
-        rev = int(bin_str[q_rev])
-        if fwd == 1 and rev == 1:
-            diag[i] = 0.0
-    return np.diag(diag)
-
-Pi_AB = cycle_projector(0, 1)   # q_AB=0, q_BA=1
-Pi_BC = cycle_projector(2, 3)   # q_BC=2, q_CB=3
-Pi_CA = cycle_projector(4, 5)   # q_CA=4, q_AC=5
-
-# Geometric check operators (forward edges only)
-K_AB = tensor_op(Z, 0)
-K_BC = tensor_op(Z, 2)
-K_CA = tensor_op(Z, 4)
-
-# Test states (binary index → 6-qubit state)
-test_states = {
-    0:  '000000 (Vacuum)',
-    2:  '000010 (Tension: CA present)',
-    42: '101010 (Excitation: forward 3-cycle)',
-    48: '110000 (Invalid: AB↔BA 2-cycle)'
-}
-
-results = []
-for idx, label in test_states.items():
-    vec = np.zeros(64)
-    vec[idx] = 1.0
-    
-    # Total projector eigenvalue
-    pi_ab = vec @ Pi_AB @ vec
-    pi_bc = vec @ Pi_BC @ vec
-    pi_ca = vec @ Pi_CA @ vec
-    pi_total = pi_ab * pi_bc * pi_ca
-    
-    # Syndrome eigenvalues
-    k_ab = float(vec @ K_AB @ vec)
-    k_bc = float(vec @ K_BC @ vec)
-    k_ca = float(vec @ K_CA @ vec)
-    
-    results.append({
-        'State': label,
-        'Π_total': f'{pi_total:.1f}',
-        'Syndrome (K_AB, K_BC, K_CA)': f'({k_ab:+.1f}, {k_bc:+.1f}, {k_ca:+.1f})',
-        'In Codespace ℂ': 'Yes' if np.isclose(pi_total, 1.0) else 'No'
-    })
-
-df = pd.DataFrame(results)
-print(df.to_markdown(index=False, tablefmt="github"))
-```
-
-**Simulation Results:**
-
-| State                                |   Π_total | Syndrome (K_AB, K_BC, K_CA)   | In Codespace ℂ   |
-|--------------------------------------|-----------|-------------------------------|------------------|
-| 000000 (Vacuum)                      |         1 | (+1.0, +1.0, +1.0)            | Yes              |
-| 000010 (Tension: CA present)         |         1 | (+1.0, +1.0, -1.0)            | Yes              |
-| 101010 (Excitation: forward 3-cycle) |         1 | (-1.0, -1.0, -1.0)            | Yes              |
-| 110000 (Invalid: $AB \leftrightarrow BA$ 2-cycle)      |         0 | (-1.0, +1.0, +1.0)            | No               |
-
-**Conclusion:**
-
-The simulation confirms that valid states reside in the code subspace $\mathcal{C}$ while causal violations are strictly annihilated.
-**Vacuum** (`|000000>`) and **Tension** (`|000010>`) states yield a $+1$ projector eigenvalue, confirming they are physically permissible geometries.; **Invalid 2-Cycle** state (`|110000>`), representing a reciprocal edge pair $u \leftrightarrow v$, yields a $0$ eigenvalue, confirming its annihilation by the hard constraints.
-This verifies that the quantum code subspace correctly mirrors the physical constraints of the graph model, effectively filtering out paradoxes and ensuring valid states form the kernel of the error syndrome.
-
-**In Plain English:**  
-Section 3.5.8.1 formalizes the properties of the QBD calculation regarding end-to-end codespace verification.
-
----
-
-### 3.5.8.2 Type-Theoretic Validation via Lean 4 Core {#3.5.8.2}
+### 3.5.8.1 Type-Theoretic Validation via Lean 4 Core {#3.5.8.1}
 
 :::note[**Lean 4 Encoding of Stabilizer Isomorphism via Modular Occupancy and Fixed-Space Assembly**]
 :::
@@ -8246,11 +7321,11 @@ end QBD.Ch03
 The machine-checked proofs assemble the occupancy basis bijection, hard-constraint annihilation, commutativity, and codespace non-triviality into a linear inner-product-preserving isomorphism onto the common fixed space over rational amplitudes. Complex Hilbert-space properties are certified in the companion Mathlib validation. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the discrete isomorphism of **Stabilizer Isomorphism** <Ref id="3.5.8" label="§3.5.8" />.
 
 **In Plain English:**  
-Section 3.5.8.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
+Section 3.5.8.1 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
-### 3.5.8.3 Type-Theoretic Validation via Lean 4 and Mathlib {#3.5.8.3}
+### 3.5.8.2 Type-Theoretic Validation via Lean 4 and Mathlib {#3.5.8.2}
 
 :::note[**Lean 4 Encoding of Complex Hilbert-Space Extension via Linear Isometry and Hermitian Projectors**]
 :::
@@ -8442,6 +7517,6 @@ end QBDMathlib.Ch03
 The machine-checked proofs extend the discrete stabilizer isomorphism to finite-dimensional complex Hilbert space, certifying the complex linear isometry, Hermitian idempotent commuting projector laws, and exact equality with the common $+1$ eigenspace over $\mathbb{C}$. Dynamical error-correction thresholds remain outside this kinematic codespace module. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying the complex Hilbert-space claims of **Stabilizer Isomorphism** <Ref id="3.5.8" label="§3.5.8" />.
 
 **In Plain English:**  
-Section 3.5.8.3 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
+Section 3.5.8.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---

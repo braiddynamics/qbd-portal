@@ -1,2 +1,0 @@
-Enumerated one-tick triangle drift: -0.69848930
-Site-summed upper bound: -0.54856855

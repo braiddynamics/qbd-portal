@@ -412,6 +412,93 @@ theorem frozen_kernel_conditional_triangle_drift {N : ℕ} (G : QBD.TimestampedG
 
 end
 
+section DegreeThreeFixture
+
+noncomputable section
+
+-- §4.6.5.2 product law on addition choice and old-triangle edge deletion.
+def degreeThreeFixtureLaw (p q : ℝ) (hp : 0 ≤ p ∧ p ≤ 1) (hq : 0 ≤ q ∧ q ≤ 1) :
+    FiniteLaw (Bool × Option (Fin 3)) where
+  weight ω := (if ω.1 then p else 1 - p) * match ω.2 with | none => 1 - q | some _ => q / 3
+  nonneg ω := by
+    apply mul_nonneg
+    · split <;> linarith [hp.1, hp.2]
+    · cases ω.2 <;> linarith [hq.1, hq.2]
+  total := by
+    simp [Fintype.sum_prod_type]
+    ring
+
+-- Active triangles after the tick: `false` is the old triangle, `true` is the new triangle.
+def degreeThreeFixtureAfter (ω : Bool × Option (Fin 3)) : Finset Bool :=
+  Finset.univ.filter fun b => if b then ω.1 = true ∧ ω.2 ≠ some 1 else ω.2 = none
+
+-- Physical inverse-temperature modulus `μ = 1 / √(2π)` from §4.6.5.2.
+def degreeThreeMu : ℝ := 1 / Real.sqrt (2 * Real.pi)
+
+-- Physical catalytic coupling `λ = e - 1` from §4.6.5.2.
+def degreeThreeLambda : ℝ := Real.exp 1 - 1
+
+-- Fixture addition probability `p = e^{-2μ}`.
+def degreeThreeAddProb : ℝ := Real.exp (-2 * degreeThreeMu)
+
+-- Fixture deletion probability `q = min(1, (1 + 2λ) e^{-2μ} / 2)`.
+def degreeThreeDelProb : ℝ :=
+  min 1 ((1 + 2 * degreeThreeLambda) * degreeThreeAddProb / 2)
+
+/-- Exact enumerated one-tick triangle drift for the 8-outcome degree-3 fixture in §4.6.5.2. -/
+theorem degree_three_fixture_exact_drift (p q : ℝ) (hp : 0 ≤ p ∧ p ≤ 1) (hq : 0 ≤ q ∧ q ≤ 1) :
+    (∑ ω : Bool × Option (Fin 3), (degreeThreeFixtureLaw p q hp hq).weight ω *
+      (((degreeThreeFixtureAfter ω).card : ℝ) - 1)) = p * (1 - q / 3) - q := by
+  have h := conditional_triangle_drift (degreeThreeFixtureLaw p q hp hq) {false}
+    degreeThreeFixtureAfter
+  simp only [Finset.card_singleton, Nat.cast_one] at h
+  rw [h]
+  have hsdiff : (Finset.univ : Finset Bool) \ {false} = {true} := by decide
+  rw [hsdiff, Finset.sum_singleton, Finset.sum_singleton]
+  unfold triangleMarginal degreeThreeFixtureLaw degreeThreeFixtureAfter
+  simp [Fintype.sum_prod_type, Fin.sum_univ_three]
+  ring
+
+/-- At the physical constants `μ = 1/√(2π)` and `λ = e - 1`, the fixture drift is strictly
+negative and bounded above by `p - q < 0`. -/
+theorem degree_three_fixture_negative_drift :
+    let p := degreeThreeAddProb
+    let q := degreeThreeDelProb
+    ∃ (hp : 0 ≤ p ∧ p ≤ 1) (hq : 0 ≤ q ∧ q ≤ 1),
+      let drift := ∑ ω : Bool × Option (Fin 3), (degreeThreeFixtureLaw p q hp hq).weight ω *
+        (((degreeThreeFixtureAfter ω).card : ℝ) - 1)
+      drift = p * (1 - q / 3) - q ∧ drift ≤ p - q ∧ p - q < 0 := by
+  have hmu : 0 < degreeThreeMu := by
+    unfold degreeThreeMu
+    positivity
+  have hp_pos : 0 < degreeThreeAddProb := Real.exp_pos _
+  have hp_lt_one : degreeThreeAddProb < 1 := by
+    unfold degreeThreeAddProb
+    rw [Real.exp_lt_one_iff]
+    linarith
+  have he_gt_two : (2 : ℝ) < Real.exp 1 := by
+    linarith [Real.add_one_lt_exp (by norm_num : (1 : ℝ) ≠ 0)]
+  have hfactor : 1 < (1 + 2 * degreeThreeLambda) / 2 := by
+    unfold degreeThreeLambda
+    linarith
+  have hq_pos : 0 < degreeThreeDelProb := by
+    unfold degreeThreeDelProb
+    exact lt_min one_pos (by nlinarith)
+  have hq_le_one : degreeThreeDelProb ≤ 1 := min_le_left _ _
+  have hp_lt_q : degreeThreeAddProb < degreeThreeDelProb := by
+    unfold degreeThreeDelProb
+    exact lt_min hp_lt_one (by nlinarith)
+  refine ⟨⟨hp_pos.le, hp_lt_one.le⟩, ⟨hq_pos.le, hq_le_one⟩, ?_⟩
+  have exact := degree_three_fixture_exact_drift degreeThreeAddProb degreeThreeDelProb
+    ⟨hp_pos.le, hp_lt_one.le⟩ ⟨hq_pos.le, hq_le_one⟩
+  refine ⟨exact, ?_, by linarith⟩
+  rw [exact]
+  nlinarith [mul_nonneg hp_pos.le hq_pos.le]
+
+end
+
+end DegreeThreeFixture
+
 end QBDMathlib.Ch04
 
 #print axioms QBDMathlib.Ch04.canonical_active_triads_card
@@ -419,3 +506,4 @@ end QBDMathlib.Ch04
 #print axioms QBDMathlib.Ch04.frozen_kernel_triad_marginal
 #print axioms QBDMathlib.Ch04.frozen_kernel_old_triad_retention
 #print axioms QBDMathlib.Ch04.frozen_kernel_conditional_triangle_drift
+#print axioms QBDMathlib.Ch04.degree_three_fixture_negative_drift

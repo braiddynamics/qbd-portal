@@ -1,1 +1,0 @@
-Edge (3, 5): 1 supporting, 3 full

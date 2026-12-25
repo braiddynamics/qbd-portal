@@ -1,3 +1,0 @@
-Independent selection: [0, 2]
-Relabeled selection: ['left', 'right']
-Equal-priority pair: 0 retained

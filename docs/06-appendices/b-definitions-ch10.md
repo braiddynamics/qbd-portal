@@ -2035,87 +2035,7 @@ Section 10.2.9 formalizes the properties of the QBD proof regarding braid code c
 
 ---
 
-### 10.2.9.1 Calculation: Stabilizer Commutativity Verification {#10.2.9.1}
-
-:::note[**Computational Verification through Stabilizer Commutation Relations**]
-:::
-
-Verification of the abelian structure of the stabilizer group established in the **Braid Code Consistency** <Ref id="10.2.9" label="§10.2.9" /> is based on the following protocols:
-
-1.  **Operator Construction:** The algorithm constructs tensor product operators representing geometric stabilizers (Z-type cycles), ribbon integrity checks (Z-type segments), and vertex stabilizers (X-type stars) on a 6-qubit system.
-2.  **Overlap Definition:** The protocol defines specific test cases for disjoint supports, even overlaps (sharing 2 edges), and odd overlaps (sharing 1 edge) to test the commutation logic.
-3.  **Commutator Metric:** The simulation computes the norm of the commutator $[A, B]$ for each pair. A norm of zero confirms commutation, while a non-zero norm indicates anticommutation. This verifies the result established in  **Braid Code Consistency** <Ref id="10.2.9" label="§10.2.9" />.
-
-```python
-import qutip as qt
-import numpy as np
-
-# Define Pauli matrices
-I = qt.qeye(2)
-X = qt.sigmax()
-Z = qt.sigmaz()
-
-# Assume a 6-qubit system for demonstration
-
-# Case 1: Disjoint geometric stabilizers on qubits 0-2 and 3-5
-S_geom1 = qt.tensor(Z, Z, Z, I, I, I)
-S_geom2 = qt.tensor(I, I, I, Z, Z, Z)
-comm1 = (S_geom1 * S_geom2 - S_geom2 * S_geom1).norm()
-print("Disjoint geometric commutator norm: ", comm1)
-
-# Case 2: Overlapping geometric on qubits 0-2 and 2-4 (share qubit 2)
-S_geom_overlap1 = qt.tensor(Z, Z, Z, I, I, I)
-S_geom_overlap2 = qt.tensor(I, I, Z, Z, Z, I)
-comm2 = (S_geom_overlap1 * S_geom_overlap2 - S_geom_overlap2 * S_geom_overlap1).norm()
-print("Overlapping geometric commutator norm: ", comm2)
-
-# Case 3: Ribbon stabilizer on qubits 0-3: Z0 Z1 Z2 Z3, geom on 1,2,4 (even overlap on 1,2)
-S_ribbon = qt.tensor(Z, Z, Z, Z, I, I)
-S_geom_r = qt.tensor(I, Z, Z, I, Z, I)
-comm3 = (S_ribbon * S_geom_r - S_geom_r * S_ribbon).norm()
-print("Ribbon-geom commutator norm (even overlap): ", comm3)
-
-# Case 4: Vertex X stabilizers, v1 incident to 0,1: X0 X1, v2 to 1,2: X1 X2
-S_v1 = qt.tensor(X, X, I, I, I, I)
-S_v2 = qt.tensor(I, X, X, I, I, I)
-comm4 = (S_v1 * S_v2 - S_v2 * S_v1).norm()
-print("Vertex X commutator norm: ", comm4)
-
-# Case 5: Vertex X and geom Z with even overlap (share two edges: 0,1)
-S_v_even = qt.tensor(X, X, I, I, I, I)
-S_geom_even = qt.tensor(Z, Z, Z, Z, I, I)
-comm5 = (S_v_even * S_geom_even - S_geom_even * S_v_even).norm()
-print("Vertex-geom even overlap commutator norm: ", comm5)
-
-# Odd overlap contrast (share one: qubit 0)
-S_geom_odd = qt.tensor(Z, I, Z, I, I, I)
-comm6 = (S_v_even * S_geom_odd - S_geom_odd * S_v_even).norm()
-print("Odd overlap (should not commute): ", comm6)
-
-print("Commutators near 0 confirm commutation where designed.")
-```
-
-**Simulation Results:**
-
-```text
-Disjoint geometric commutator norm:  0.0
-Overlapping geometric commutator norm:  0.0
-Ribbon-geom commutator norm (even overlap):  0.0
-Vertex X commutator norm:  0.0
-Vertex-geom even overlap commutator norm:  0.0
-Odd overlap (should not commute):  128.0
-Commutators near 0 confirm commutation where designed.
-```
-
-**Conclusion:**
-The simulation confirms that all designed stabilizer pairs (disjoint and even-overlap) yield a commutator norm of exactly 0.0. Specifically, the vertex-geometric interaction with an even overlap (sharing 2 edges) commutes, validating the topological intersection rule. In contrast, the control case with an odd overlap yields a non-zero norm (128.0), confirming that the code correctly distinguishes valid topological intersections from errors. These results validate the consistency of the stabilizer group structure.
-
-**In Plain English:**  
-Section 10.2.9.1 formalizes the properties of the QBD calculation regarding stabilizer commutativity verification.
-
----
-
-### 10.2.9.2 Type-Theoretic Validation via Lean 4 Core {#10.2.9.2}
+### 10.2.9.1 Type-Theoretic Validation via Lean 4 Core {#10.2.9.1}
 
 :::note[**Lean 4 Encoding of Braid Code Consistency**]
 :::
@@ -2425,7 +2345,7 @@ end QBD.Ch10
 The Lean 4 Core kernel certifies the full group axioms for signed Pauli operators and proves that pairwise commuting generators produce a strictly abelian stabilizer group. Combining the six preceding lemmas, it establishes mutual commutation of all geometric, ribbon, and vertex checks alongside injective localization for single bit flips, rung frays, and phase errors. The entire formal assembly relies strictly on Lean Core. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Braid Code Consistency** <Ref id="10.2.2" label="§10.2.2" />.
 
 **In Plain English:**  
-Section 10.2.9.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
+Section 10.2.9.1 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -2573,6 +2493,41 @@ theorem single_edge_detected (checks : J → PauliOp n) (e : Fin n)
     rw [h, singleX_bit, hz]
   · simp [relativeSyndrome, hcheckx, hx]
 
+-- The full support on three qubits, used for the check `Z0 Z1 Z2`.
+def threeQubitSupport : Support 3 := fun _ => true
+
+-- The single three-qubit stabilizer check `Z0 Z1 Z2`.
+def threeQubitCheck : PauliOp 3 := pureZ threeQubitSupport
+
+-- The identity error on three qubits.
+def errorI : PauliOp 3 := Ch03.pauli_id 3
+
+-- The single-qubit `X` error on qubit 0.
+def errorX0 : PauliOp 3 := singleX 0
+
+-- The single-qubit `X` error on qubit 1.
+def errorX1 : PauliOp 3 := singleX 1
+
+-- The single-qubit `Z` error on qubit 0.
+def errorZ0 : PauliOp 3 := singleZ 0
+
+-- The two-qubit error `X0 X1`.
+def errorX0X1 : PauliOp 3 := Ch03.pauli_mul (singleX 0) (singleX 1)
+
+-- Relative syndrome bit of the single check `Z0 Z1 Z2` on a three-qubit error.
+def singleCheckSyndrome (e : PauliOp 3) : Bool :=
+  relativeSyndrome (fun _ : Unit => threeQubitCheck) e ()
+
+/-- With the single check `Z0 Z1 Z2`, errors `X0` and `X1` both flip the syndrome
+while `I`, `Z0`, and `X0 X1` leave it unchanged. -/
+theorem single_check_syndrome_witness :
+    singleCheckSyndrome errorI = false ∧
+    singleCheckSyndrome errorX0 = true ∧
+    singleCheckSyndrome errorX1 = true ∧
+    singleCheckSyndrome errorZ0 = false ∧
+    singleCheckSyndrome errorX0X1 = false := by
+  decide
+
 /-- Signed check action and inner-product identities needed for the sector argument.
 The commutation sign is defined by the binary Pauli supports. -/
 structure SyndromeModel (checks : J → PauliOp n) (State : Type) where
@@ -2601,6 +2556,8 @@ theorem flipped_syndrome_orthogonal {checks : J → PauliOp n}
   exact Rat.num_eq_zero.mp (by omega)
 
 end QBD.Ch10
+
+#print axioms QBD.Ch10.single_check_syndrome_witness
 ```
 
 **Verification Summary:**
@@ -2663,7 +2620,7 @@ If both check matrices have nonzero, pairwise distinct columns, each kernel excl
 
 **III. Single-check diagnostic example**
 
-For the three-edge fixture of **Code Distance Verification** <Ref id="10.3.5.2" label="§10.3.5.2" />, the valid geometric sign is $-1$ for $Z_1Z_2Z_3$. With that check alone,
+For the three-edge single-check fixture (**Type-Theoretic Validation via Lean 4 Core** <Ref id="10.3.3.2" label="§10.3.3.2" />), the valid geometric sign is $-1$ for $Z_1Z_2Z_3$. With that check alone,
 
 $$
 (Z_1Z_2Z_3)X_1X_2=X_1X_2(Z_1Z_2Z_3),\qquad
@@ -2823,61 +2780,7 @@ Section 10.3.5.1 formalizes the properties of the QBD proof regarding thermodyna
 
 ---
 
-### 10.3.5.2 Calculation: Code Distance Verification {#10.3.5.2}
-
-:::note[**Evaluation of Syndrome Collisions via a Single Geometric Check**]
-:::
-
-The fixture uses the relative syndrome rule of **Syndrome Flipping** <Ref id="10.3.3.1" label="§10.3.3.1" /> and illustrates why the low-weight criterion in **Minimum Weight** <Ref id="10.3.4" label="§10.3.4" /> needs the full check family. This numerical verification is based on the following protocols:
-
-1.  **State Initialization:** Use $|111\rangle$ with baseline sign $-1$ for the unsigned geometric check $Z_0Z_1Z_2$.
-2.  **Error Application:** Apply each listed Pauli independently to that same initial state.
-3.  **Syndrome Comparison:** Compare each measured sign with the baseline to identify collisions and undetected errors.
-
-```python
-import qutip as qt
-
-
-identity = qt.qeye(2)
-x = qt.sigmax()
-z = qt.sigmaz()
-check = qt.tensor(z, z, z)
-state = qt.tensor(qt.basis(2, 1), qt.basis(2, 1), qt.basis(2, 1))
-
-errors = {
-    "I": qt.tensor(identity, identity, identity),
-    "X0": qt.tensor(x, identity, identity),
-    "X1": qt.tensor(identity, x, identity),
-    "Z0": qt.tensor(z, identity, identity),
-    "X0 X1": qt.tensor(x, x, identity),
-}
-
-print("One-check syndrome example (check = Z0 Z1 Z2)")
-for name, error in errors.items():
-    output = error * state
-    print(f"{name:5} check sign: {qt.expect(check, output):+.0f}")
-```
-
-**Simulation Results:**
-
-```text
-One-check syndrome example (check = Z0 Z1 Z2)
-I     check sign: -1
-X0    check sign: +1
-X1    check sign: +1
-Z0    check sign: -1
-X0 X1 check sign: -1
-```
-
-**Conclusion:**
-Both $X_0$ and $X_1$ flip the check to $+1$, so the check detects them but cannot distinguish them. The identity, $Z_0$, and $X_0X_1$ all give the baseline sign $-1$. This tests one check. The distance of a specified physical code depends on its full check family and the action of its low-weight zero-syndrome errors. The numerical results validate the derivation in the Proof.
-
-**In Plain English:**  
-Section 10.3.5.2 formalizes the properties of the QBD calculation regarding code distance verification.
-
----
-
-### 10.3.5.3 Type-Theoretic Validation via Lean 4 and Mathlib {#10.3.5.3}
+### 10.3.5.2 Type-Theoretic Validation via Lean 4 and Mathlib {#10.3.5.2}
 
 :::note[**Lean 4 Encoding of Thermodynamic Correction**]
 :::
@@ -3092,7 +2995,7 @@ end QBDMathlib.Ch10
 The Lean 4 kernel with Mathlib verifies trace preservation, positivity, and exact codespace restoration for syndrome-directed Kraus recovery channels. It also proves the elementary binomial inequality bounding the zero- and one-error probability mass from below by $1 - \binom{n}{2}p^2$, transferring this bound directly to pure-state recovery fidelity. All steps are checked symbolically with zero placeholders. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Thermodynamic Correction** <Ref id="10.3.5" label="§10.3.5" />.
 
 **In Plain English:**  
-Section 10.3.5.3 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
+Section 10.3.5.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -7267,66 +7170,7 @@ Section 10.8.9 formalizes the properties of the QBD proof regarding t-gate.
 
 ---
 
-### 10.8.9.1 Calculation: T-Gate Phase Verification {#10.8.9.1}
-
-:::note[**Evaluation of Assigned Logical Phases via Matrix Overlaps**]
-:::
-
-The calculation supplies the diagonal matrix from the calibrated model in **T-Gate** <Ref id="10.8.9" label="§10.8.9" /> as an input. The physical framing representation for **Twist Structure** <Ref id="10.8.7" label="§10.8.7" /> is a separate premise. This numerical verification is based on the following protocols:
-
-1.  **Operator Definition:** Set $T=\operatorname{diag}(1,e^{i\pi/4})$.
-2.  **State Evolution:** Apply the supplied matrix to both basis states and to the equal superposition.
-3.  **Overlap Check:** Compute the real part of $\langle\psi|T|\psi\rangle$ for each input.
-
-```python
-import qutip as qt
-import numpy as np
-
-# Define logical basis: |0_L> = |0>, |1_L> = |1>
-psi0 = qt.basis(2, 0)  # |0_L>
-psi1 = qt.basis(2, 1)  # |1_L>
-
-# T-gate unitary: diag(1, exp(i π/4))
-theta = np.pi / 4
-T = qt.Qobj(np.diag([1, np.exp(1j * theta)]))
-
-# Action on |0_L>: phase 0
-result0 = T * psi0
-phase0 = np.real(psi0.dag() * result0)  # Scalar for pure state; no [0,0] needed
-print(f"Phase on |0_L> (expected 0, cos(0)=1): {phase0}")
-
-# Action on |1_L>: phase π/4
-result1 = T * psi1
-phase1 = np.real(psi1.dag() * result1)
-print(f"Phase on |1_L> (expected cos(π/4)≈0.707): {phase1}")
-
-# Superposition: (|0_L> + |1_L>)/√2
-superpos = (psi0 + psi1).unit()
-result_super = T * superpos
-expect_super = np.real(superpos.dag() * result_super)
-print(f"Real part on superposition (mixed phases): {expect_super}")
-
-print("Verification: Phases match T-gate unitary, confirming state-dependent geometric phase.")
-```
-
-**Simulation Results:**
-
-```text
-Phase on |0_L> (expected 0, cos(0)=1): 1.0
-Phase on |1_L> (expected cos(π/4)≈0.707): 0.7071067811865476
-Real part on superposition (mixed phases): 0.8535533905932736
-Verification: Phases match T-gate unitary, confirming state-dependent geometric phase.
-```
-
-**Conclusion:**
-For the assigned matrix the real overlaps are $1$, $\cos(\pi/4)\simeq0.7071$, and $(1+\cos(\pi/4))/2\simeq0.8536$. These real overlaps would be the same for the opposite phase. The program checks the assigned matrix and leaves the sign and physical realization of the geometric phase to the representation calibration. The numerical results validate the derivation in the Proof.
-
-**In Plain English:**  
-Section 10.8.9.1 formalizes the properties of the QBD calculation regarding t-gate phase verification.
-
----
-
-### 10.8.9.2 Type-Theoretic Validation via Lean 4 and Mathlib {#10.8.9.2}
+### 10.8.9.1 Type-Theoretic Validation via Lean 4 and Mathlib {#10.8.9.1}
 
 :::note[**Lean 4 Encoding of T-Gate**]
 :::
@@ -7385,7 +7229,7 @@ end QBDMathlib.Ch10
 The Lean 4 kernel with Mathlib joins the Core ribbon-category coherence laws with the Mathlib algebraic proof of $T$-gate unitarity, non-Clifford character, and infinite-order $HT$ rotation. This establishes that the topological twist gate supplies the non-Clifford resource required for quantum universality. All claims compile cleanly under standard axioms. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **T-Gate** <Ref id="10.8.2" label="§10.8.2" />.
 
 **In Plain English:**  
-Section 10.8.9.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
+Section 10.8.9.1 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 

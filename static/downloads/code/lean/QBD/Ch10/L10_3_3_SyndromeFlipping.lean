@@ -26,6 +26,41 @@ theorem single_edge_detected (checks : J → PauliOp n) (e : Fin n)
     rw [h, singleX_bit, hz]
   · simp [relativeSyndrome, hcheckx, hx]
 
+-- The full support on three qubits, used for the check `Z0 Z1 Z2`.
+def threeQubitSupport : Support 3 := fun _ => true
+
+-- The single three-qubit stabilizer check `Z0 Z1 Z2`.
+def threeQubitCheck : PauliOp 3 := pureZ threeQubitSupport
+
+-- The identity error on three qubits.
+def errorI : PauliOp 3 := Ch03.pauli_id 3
+
+-- The single-qubit `X` error on qubit 0.
+def errorX0 : PauliOp 3 := singleX 0
+
+-- The single-qubit `X` error on qubit 1.
+def errorX1 : PauliOp 3 := singleX 1
+
+-- The single-qubit `Z` error on qubit 0.
+def errorZ0 : PauliOp 3 := singleZ 0
+
+-- The two-qubit error `X0 X1`.
+def errorX0X1 : PauliOp 3 := Ch03.pauli_mul (singleX 0) (singleX 1)
+
+-- Relative syndrome bit of the single check `Z0 Z1 Z2` on a three-qubit error.
+def singleCheckSyndrome (e : PauliOp 3) : Bool :=
+  relativeSyndrome (fun _ : Unit => threeQubitCheck) e ()
+
+/-- With the single check `Z0 Z1 Z2`, errors `X0` and `X1` both flip the syndrome
+while `I`, `Z0`, and `X0 X1` leave it unchanged. -/
+theorem single_check_syndrome_witness :
+    singleCheckSyndrome errorI = false ∧
+    singleCheckSyndrome errorX0 = true ∧
+    singleCheckSyndrome errorX1 = true ∧
+    singleCheckSyndrome errorZ0 = false ∧
+    singleCheckSyndrome errorX0X1 = false := by
+  decide
+
 /-- Signed check action and inner-product identities needed for the sector argument.
 The commutation sign is defined by the binary Pauli supports. -/
 structure SyndromeModel (checks : J → PauliOp n) (State : Type) where
@@ -54,3 +89,5 @@ theorem flipped_syndrome_orthogonal {checks : J → PauliOp n}
   exact Rat.num_eq_zero.mp (by omega)
 
 end QBD.Ch10
+
+#print axioms QBD.Ch10.single_check_syndrome_witness

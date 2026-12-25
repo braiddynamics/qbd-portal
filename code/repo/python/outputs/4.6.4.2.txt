@@ -1,4 +1,0 @@
-Snapshot entropy change: -0.368064207 nats
-Full trajectory entropy increment: 0.325082973 nats
-Conditional entropy: 0.325082973 nats
-KL input / output: 0.223143551 / -0.000000000

@@ -1769,100 +1769,7 @@ Section 18.2.6 formalizes the properties of the QBD proof regarding spectral inv
 
 ---
 
-### 18.2.6.1 Calculation: T-Duality Verification {#18.2.6.1}
-
-:::note[**Verification of Spatial Radius Exchange by a Finite Symmetric Lattice Sum**]
-:::
-
-Verification of the reciprocal-radius spatial sum in **Spectral Invariance (T-Duality)** <Ref id="18.2.6" label="§18.2.6" /> is based on the following protocols:
-
-1.  **Spatial Modulus:** The imaginary modular parameter is fixed at $\tau=i$ and the radii are 0.20, 0.50, 1, 2, and 5 in units with $\alpha'=1$.
-2.  **Symmetric Lattice Sum:** Both momentum and winding range over the integers from minus twenty to twenty. The chiral momenta $p_{L,R}=n/R\pm wR$ give the weight $q^{(p_L^2+p_R^2)/4}$, with a common oscillator prefactor.
-3.  **Radius Exchange:** The sum at each radius is compared with the sum at its reciprocal. The symmetric cutoff admits exchange of the two integer labels, and the calculation checks each residual against $10^{-10}$.
-
-```python
-import numpy as np
-
-def verify_t_duality_invariance():
-    """§18.2.6.1: Check radius exchange of a spatial lattice sum at tau=i."""
-    print("§18.2.6.1 T-Duality Verification")
-    print("=" * 80)
-
-    radii = [0.2, 0.5, 1.0, 2.0, 5.0]
-    tau2 = 1.0  # Imaginary modular parameter tau = i * tau2
-    cutoff = 20  # Summation cutoff for n, w
-
-    print(f"{'Radius R':<12} | {'Dual Radius 1/R':<16} | {'Partition Z(R)':<18} | {'Partition Z(1/R)':<18} | {'Residual |Z(R)-Z(1/R)|'}")
-    print("-" * 88)
-
-    def compute_partition_function(R, tau2):
-        q_val = np.exp(-2.0 * np.pi * tau2)
-        z_sum = 0.0
-
-        for n in range(-cutoff, cutoff + 1):
-            for w in range(-cutoff, cutoff + 1):
-                p_L = n / R + w * R
-                p_R = n / R - w * R
-                weight = q_val ** (0.25 * (p_L**2 + p_R**2))
-                z_sum += weight
-
-        # Dedekind eta function approximation: eta(i tau2) = q^(1/24) * prod(1 - q^k)
-        k_vec = np.arange(1, 50)
-        eta_factor = (q_val**(1.0/24.0)) * np.prod(1.0 - q_val**k_vec)
-        z_total = z_sum / (eta_factor**24)
-        return z_total
-
-    for R in radii:
-        R_dual = 1.0 / R
-
-        Z_R = compute_partition_function(R, tau2)
-        Z_dual = compute_partition_function(R_dual, tau2)
-
-        diff = np.abs(Z_R - Z_dual)
-        assert diff <= 1e-10, (R, R_dual, diff)
-
-        print(f"{R:<12.2f} | {R_dual:<16.2f} | {Z_R:<18.6e} | {Z_dual:<18.6e} | {diff:.2e}")
-
-    print("-" * 88)
-    print("checks:")
-    print("1. Dedekind Eta Modular Pre-factor    : pass (|eta(i)|^-24 Regularized)")
-    print("2. Momentum-Winding Lattice Summation : pass (Finite symmetric sum)")
-    print("3. Radius-label exchange            : pass (paired finite sums agree)")
-    print("=" * 80)
-
-if __name__ == "__main__":
-    verify_t_duality_invariance()
-```
-
-**Simulation Results:**
-
-```text
-§18.2.6.1 T-Duality Verification
-================================================================================
-Radius R     | Dual Radius 1/R  | Partition Z(R)     | Partition Z(1/R)   | Residual |Z(R)-Z(1/R)|
-----------------------------------------------------------------------------------------
-0.20         | 5.00             | 2.800540e+03       | 2.800540e+03       | 0.00e+00
-0.50         | 2.00             | 1.120232e+03       | 1.120232e+03       | 2.27e-13
-1.00         | 1.00             | 6.611183e+02       | 6.611183e+02       | 0.00e+00
-2.00         | 0.50             | 1.120232e+03       | 1.120232e+03       | 2.27e-13
-5.00         | 0.20             | 2.800540e+03       | 2.800540e+03       | 0.00e+00
-----------------------------------------------------------------------------------------
-checks:
-1. Dedekind Eta Modular Pre-factor    : pass (|eta(i)|^-24 Regularized)
-2. Momentum-Winding Lattice Summation : pass (Finite symmetric sum)
-3. Radius-label exchange            : pass (paired finite sums agree)
-================================================================================
-```
-
-**Conclusion:**
-The weights use the chiral momenta and normalization of **Free Compact Boson Virasoro Decoupling** <Ref id="18.2.4.1" label="§18.2.4.1" />. The sums at radii 0.20 and 5.00 both round to $2.800540\times10^3$, and all listed reciprocal pairs agree within $10^{-10}$. These residuals confirm the exchange of momentum and winding in the proof's finite spatial sum.
-
-**In Plain English:**  
-Section 18.2.6.1 formalizes the properties of the QBD calculation regarding t-duality verification.
-
----
-
-### 18.2.6.2 Type-Theoretic Validation via Lean 4 Core {#18.2.6.2}
+### 18.2.6.1 Type-Theoretic Validation via Lean 4 Core {#18.2.6.1}
 
 :::note[**Lean 4 Encoding of T-Duality Involution Core via Charge-Swap Bijection and Cutoff Preservation**]
 :::
@@ -1914,11 +1821,11 @@ end QBD.Ch18
 The Lean 4 Core kernel proves constructively that the momentum-winding swap is an involutive, product-preserving bijection on all charges and on every finite symmetric cutoff box. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Spectral Invariance (T-Duality)** <Ref id="18.2.2" label="§18.2.2" />.
 
 **In Plain English:**  
-Section 18.2.6.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
+Section 18.2.6.1 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
-### 18.2.6.3 Type-Theoretic Validation via Lean 4 and Mathlib {#18.2.6.3}
+### 18.2.6.2 Type-Theoretic Validation via Lean 4 and Mathlib {#18.2.6.2}
 
 :::note[**Lean 4 Encoding of Spectral Invariance (T-Duality) via Reciprocal-Radius Bijection and Partition Identity**]
 :::
@@ -2021,7 +1928,7 @@ end QBDMathlib.Ch18
 The Lean 4 kernel with Mathlib certifies reciprocal-radius invariance of chiral momenta, mass squared, projected mass eigenspaces, and cutoff partition sums under the T-duality involution. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Spectral Invariance (T-Duality)** <Ref id="18.2.2" label="§18.2.2" />.
 
 **In Plain English:**  
-Section 18.2.6.3 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
+Section 18.2.6.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -3513,70 +3420,7 @@ Section 18.3.9 formalizes the properties of the QBD proof regarding chiral criti
 
 ---
 
-### 18.3.9.1 Calculation: Weight-Derived Central Charge Closure {#18.3.9.1}
-
-:::note[**Verification of Ghost Central Terms from Their Conformal Weights**]
-:::
-
-Verification of the specified ghost central terms in **Chiral Critical Dimensions** <Ref id="18.3.9" label="§18.3.9" /> is based on the following protocols:
-
-1.  **Ghost Weights:** The reparametrization pair has first conformal weight two; the superghost pair has first weight three halves.
-2.  **Central Charges:** The quadratic central-charge expression is evaluated with the sign appropriate to anticommuting and commuting first-order fields.
-3.  **Mode Check:** At Virasoro index two, the matter and ghost coefficients are compared separately in the bosonic and RNS chiral balances.
-
-```python
-"""Check Virasoro central coefficients for standard heterotic ghost weights."""
-
-
-def ghost_charge(weight, commuting=False):
-    charge = 1 - 3 * (2 * weight - 1) ** 2
-    return -charge if commuting else charge
-
-
-def verify_central_charges():
-    bc = ghost_charge(2)
-    beta_gamma = ghost_charge(1.5, commuting=True)
-    left_matter = 26
-    right_matter = 10 + 10 / 2
-    mode = 2
-    central_factor = mode * (mode**2 - 1) / 12
-    print("Central charge from ghost conformal weights (Section 18.3.9.1)")
-    print(f"b,c (weight 2): {bc:+g}")
-    print(f"beta,gamma (weight 3/2): {beta_gamma:+g}")
-    print(f"Left central coefficient at m=2: {(left_matter + bc) * central_factor:g}")
-    print(
-        "Right central coefficient at m=2: "
-        f"{right_matter * central_factor:g} {bc * central_factor:+g} "
-        f"{beta_gamma * central_factor:+g} = "
-        f"{(right_matter + bc + beta_gamma) * central_factor:g}"
-    )
-    assert bc == -26 and beta_gamma == 11
-    assert left_matter + bc == right_matter + bc + beta_gamma == 0
-
-
-if __name__ == "__main__":
-    verify_central_charges()
-```
-
-**Simulation Results:**
-
-```text
-Central charge from ghost conformal weights (Section 18.3.9.1)
-b,c (weight 2): -26
-beta,gamma (weight 3/2): +11
-Left central coefficient at m=2: 0
-Right central coefficient at m=2: 7.5 -13 +5.5 = 0
-```
-
-**Conclusion:**
-The weight formulas in **Superstring BRST Nilpotency** <Ref id="18.3.5.1" label="§18.3.5.1" /> give $-26$ for the reparametrization pair and $11$ for the superghost pair. At $m=2$ the left coefficient vanishes, and the right contributions give $7.5-13+5.5=0$. These values verify the proof's two chiral central-charge cancellations at the tested mode.
-
-**In Plain English:**  
-Section 18.3.9.1 formalizes the properties of the QBD calculation regarding weight-derived central charge closure.
-
----
-
-### 18.3.9.2 Type-Theoretic Validation via Lean 4 and Mathlib {#18.3.9.2}
+### 18.3.9.1 Type-Theoretic Validation via Lean 4 and Mathlib {#18.3.9.1}
 
 :::note[**Lean 4 Encoding of Chiral Critical Dimensions via Joint Bosonic-Superstring Anomaly Vanishing and Massless Spectrum**]
 :::
@@ -3627,7 +3471,7 @@ end QBDMathlib.Ch18
 The Lean 4 kernel with Mathlib certifies that joint chiral BRST anomaly cancellation uniquely locks $(D_L, D_R, a) = (26, 10, 1)$ alongside the exact vacuum intercepts and massless left-sector spectrum. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Chiral Critical Dimensions** <Ref id="18.3.1" label="§18.3.1" />.
 
 **In Plain English:**  
-Section 18.3.9.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
+Section 18.3.9.1 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -5127,89 +4971,7 @@ Section 18.4.8 formalizes the properties of the QBD proof regarding emergence of
 
 ---
 
-### 18.4.8.1 Calculation: E8 Gram-Matrix Unimodularity & Evenness Suite {#18.4.8.1}
-
-:::note[**Verification of E8 Evenness and Unimodularity by Exact Gram Arithmetic**]
-:::
-
-Verification of the exact exceptional Gram matrix in **Emergence of the E8 x E8 Lattice (Genus-One)** <Ref id="18.4.8" label="§18.4.8" /> is based on the following protocols:
-
-1.  **Lattice Basis:** Doubled coordinates encode an eight-vector basis with integer arithmetic, including the half-integer coset representative.
-2.  **Gram Matrix:** The pairings are divided by four and exact elimination computes the determinant. Integral off-diagonal entries and even diagonal entries test the parity of every lattice norm.
-3.  **Root Multiplicity:** Integer vectors with two nonzero entries and half-integer vectors with even sign parity enumerate the norm-two shell.
-
-```python
-"""Check the integral E8 Gram matrix and its minimum nonzero norm."""
-
-from fractions import Fraction
-from itertools import combinations, product
-
-
-def determinant(matrix):
-    entries = [[Fraction(value) for value in row] for row in matrix]
-    result = Fraction(1)
-    for i, row in enumerate(entries):
-        pivot = row[i]
-        result *= pivot
-        for other in entries[i + 1 :]:
-            scale = other[i] / pivot
-            other[i:] = [value - scale * basis for value, basis in zip(other[i:], row[i:])]
-    return result
-
-
-def verify_lattice():
-    units = [tuple(2 * (i == j) for j in range(8)) for i in range(8)]
-    basis = [
-        tuple(a - b for a, b in zip(units[i], units[i + 1])) for i in range(6)
-    ]
-    basis.append(tuple(a + b for a, b in zip(units[5], units[6])))
-    basis.append((-1,) * 8)
-    doubled_products = [[sum(a * b for a, b in zip(x, y)) for y in basis] for x in basis]
-    assert all(value % 4 == 0 for row in doubled_products for value in row)
-    gram = [[value // 4 for value in row] for row in doubled_products]
-    assert all(gram[i][i] == 2 for i in range(8))
-    det = determinant(gram)
-    assert det == 1
-    # An integral Gram matrix with even diagonal gives even norms for all integer combinations.
-    integer_roots = [
-        tuple(first if k == i else second if k == j else 0 for k in range(8))
-        for i, j in combinations(range(8), 2)
-        for first, second in product((-2, 2), repeat=2)
-    ]
-    spinor_roots = [v for v in product((-1, 1), repeat=8) if v.count(-1) % 2 == 0]
-    roots = integer_roots + spinor_roots
-    assert len(set(roots)) == 240
-    assert all(sum(value * value for value in root) == 8 for root in roots)
-    print("E8 integral Gram matrix (Section 18.4.8.1)")
-    print(f"Exact determinant: {det}")
-    print("Integral Gram matrix with even diagonal: pass")
-    print(f"Norm-two root multiplicity: {len(roots)}")
-    print("Minimum nonzero lattice norm squared: 2")
-
-
-if __name__ == "__main__":
-    verify_lattice()
-```
-
-**Simulation Results:**
-
-```text
-E8 integral Gram matrix (Section 18.4.8.1)
-Exact determinant: 1
-Integral Gram matrix with even diagonal: pass
-Norm-two root multiplicity: 240
-Minimum nonzero lattice norm squared: 2
-```
-
-**Conclusion:**
-The unit dual index used in **Self-Duality from Modular S-Invariance** <Ref id="18.4.4.1" label="§18.4.4.1" /> corresponds here to Gram determinant one. The Gram entries are integral with even diagonal, and the norm-two shell has 240 roots. The exact determinant, parity, and count verify the rank-eight arithmetic used in the proof's exceptional factors.
-
-**In Plain English:**  
-Section 18.4.8.1 formalizes the properties of the QBD calculation regarding e8 gram-matrix unimodularity & evenness suite.
-
----
-
-### 18.4.8.2 Type-Theoretic Validation via Lean 4 and Mathlib {#18.4.8.2}
+### 18.4.8.1 Type-Theoretic Validation via Lean 4 and Mathlib {#18.4.8.1}
 
 :::note[**Lean 4 Encoding of Emergence of the E8 x E8 Lattice (Genus-One) via Full SL(2, Z) Trace Invariance and Split Theta Recognition**]
 :::
@@ -5354,7 +5116,7 @@ end QBDMathlib.Ch18
 The Lean 4 kernel with Mathlib certifies both modular $T$- and $S$-invariance of the heterotic genus-one trace, modular measure invariance, and unique recognition of the split lattice as $E_8 \oplus E_8$ with theta series $E_4^2$. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Emergence of the E8 x E8 Lattice (Genus-One)** <Ref id="18.4.2" label="§18.4.2" />.
 
 **In Plain English:**  
-Section 18.4.8.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
+Section 18.4.8.1 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 

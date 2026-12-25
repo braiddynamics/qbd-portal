@@ -32,6 +32,10 @@ private theorem log2_eight : Real.logb 2 8 = 3 := by
 private theorem log2_six : Real.logb 2 6 = 1 + Real.logb 2 3 := by
   rw [show (6 : ℝ) = 2 * 3 by norm_num, log2_double (by norm_num)]
 
+private theorem log2_nine : Real.logb 2 9 = 2 * Real.logb 2 3 := by
+  rw [show (9 : ℝ) = 3 * 3 by norm_num, Real.logb_mul (by norm_num) (by norm_num)]
+  ring
+
 private theorem log2_fortyEight : Real.logb 2 48 = 4 + Real.logb 2 3 := by
   calc
     Real.logb 2 48 = Real.logb 2 (8 * 6) := by norm_num
@@ -125,6 +129,26 @@ theorem trivalent_leaf_fraction_tendsto {N : ℕ → ℕ}
   convert bethe_leaf_fraction_tendsto (by decide : 3 ≤ 3) G regular reachesDepth using 2
   norm_num
 
+/-- Exact orbit-entropy difference between the N=10 Bethe fragment (`[1, 3, 6]`)
+and the N=10 Star graph (`[1, 9]`). -/
+theorem bethe_star_orbit_entropy_diff :
+    orbitEntropy 10 ![1, 3, 6] - orbitEntropy 10 ![1, 9] =
+      (9 / 10 : ℝ) * Real.logb 2 3 - 6 / 10 := by
+  simp [orbitEntropy, Fin.sum_univ_succ]
+  rw [log2_over_ten (by norm_num : (3 : ℝ) ≠ 0),
+    log2_over_ten (by norm_num : (6 : ℝ) ≠ 0),
+    log2_over_ten (by norm_num : (9 : ℝ) ≠ 0),
+    log2_six, log2_nine]
+  ring
+
+/-- The N=10 Bethe fragment (`[1, 3, 6]`) has strictly greater orbit entropy than
+the N=10 Star graph (`[1, 9]`), comparing `|Aut| = 48` against `|Aut| = 9! = 362880`. -/
+theorem star_lt_bethe_orbit_entropy :
+    orbitEntropy 10 ![1, 9] < orbitEntropy 10 ![1, 3, 6] := by
+  have hdiff := bethe_star_orbit_entropy_diff
+  have hlb := logb_two_three_bounds.1
+  linarith
+
 end QBDMathlib.Ch03
 
 #print axioms QBDMathlib.Ch03.logb_two_three_bounds
@@ -132,3 +156,4 @@ end QBDMathlib.Ch03
 #print axioms QBDMathlib.Ch03.core_orbit_real_score_gap
 #print axioms QBDMathlib.Ch03.bethe_leaf_fraction_tendsto
 #print axioms QBDMathlib.Ch03.trivalent_leaf_fraction_tendsto
+#print axioms QBDMathlib.Ch03.star_lt_bethe_orbit_entropy

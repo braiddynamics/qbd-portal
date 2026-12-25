@@ -790,52 +790,7 @@ Section 5.1.5 formalizes the properties of the QBD proof regarding extensive ent
 
 ---
 
-### 5.1.5.1 Calculation: Boundary Correction {#5.1.5.1}
-
-:::note[**Boundary Correction via Block Entropy for an Explicit Shared-Bit Model**]
-:::
-
-Verification of entropy accounting in the shared-bit model (**Extensive Entropy** <Ref id="5.1.5" label="§5.1.5" />) (**Spatial Cluster Decomposition** <Ref id="5.1.2" label="§5.1.2" />) is based on the following protocols:
-
-1.  **Law:** Use independent private bits in each block and one common bit shared by all blocks.
-2.  **Entropy:** Count the joint and marginal support sizes and compute their entropies in bits.
-3.  **Scaling:** Check the exact total correlation and its ratio to the total number of block positions.
-
-```python
-from fractions import Fraction
-
-
-for blocks in (2, 4, 8, 16):
-    private_bits = blocks
-    positions = blocks * (private_bits + 1)
-    joint_support = 2 ** (blocks * private_bits + 1)
-    marginal_support = 2 ** (private_bits + 1)
-    joint_entropy = joint_support.bit_length() - 1
-    summed_entropy = blocks * (marginal_support.bit_length() - 1)
-    correction = summed_entropy - joint_entropy
-    assert correction == blocks - 1
-    print(f"{blocks:2d} blocks: correction={correction:2d}, correction/size={Fraction(correction, positions)}")
-```
-
-**Simulation Results:**
-
-```text
- 2 blocks: correction= 1, correction/size=1/6
- 4 blocks: correction= 3, correction/size=3/20
- 8 blocks: correction= 7, correction/size=7/72
-16 blocks: correction=15, correction/size=15/272
-```
-
-**Conclusion:**
-
-The explicit shared-bit law confirms the total-correlation decomposition and shows the diminishing correction per block position.
-
-**In Plain English:**  
-Section 5.1.5.1 formalizes the properties of the QBD calculation regarding boundary correction.
-
----
-
-### 5.1.5.2 Type-Theoretic Validation via Lean 4 and Mathlib {#5.1.5.2}
+### 5.1.5.1 Type-Theoretic Validation via Lean 4 and Mathlib {#5.1.5.1}
 
 :::note[**Lean 4 Encoding of Extensive Entropy via Sublinear KL Divergence Assembly**]
 :::
@@ -1033,7 +988,7 @@ end QBDMathlib.Ch05
 The machine-checked proofs assemble spatial cluster decomposition, correlation decay, spectral Gaussian mutual information, and exact asymptotic extensivity of entropy directly from sublinear Kullback-Leibler divergence. Critical phase transitions with diverging correlation length remain outside this formal assembly. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying **Extensive Entropy** <Ref id="5.1.5" label="§5.1.5" />.
 
 **In Plain English:**  
-Section 5.1.5.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
+Section 5.1.5.1 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -1769,56 +1724,7 @@ Section 5.2.6.1 formalizes the properties of the QBD proof regarding entropic & 
 
 ---
 
-### 5.2.6.2 Calculation: Stress-Decay Verification {#5.2.6.2}
-
-:::note[**Computational Verification of Catalytic Stress Deletion through Local Stress**]
-:::
-
-Computational verification of the damped deletion expansion established in (**Entropic & Catalytic Decay ($J_{out}$)** <Ref id="5.2.6.1" label="§5.2.6.1" />) uses the distinct baseline closure (**Thermodynamic Fluxes** <Ref id="5.2.1" label="§5.2.1" />) is based on the following protocols:
-
-1.  **Coefficient Construction:** The retained linear, quadratic and cubic coefficients include every damping contribution.
-2.  **Small-Density Evaluation:** The exact unsaturated scalar flux is compared with its cubic expansion at successively halved densities.
-3.  **Baseline Separation:** The audit records the quadratic coefficient of the separate undamped baseline for comparison.
-
-```python
-import math
-
-mu = 1/math.sqrt(2*math.pi)
-lam = math.e-1
-a1 = 0.5
-a2 = 3*(lam-mu)
-a3 = 9*mu*mu-18*lam*mu
-print(f'Damped quadratic coefficient: {a2:.9f}')
-print(f'Baseline quadratic coefficient: {3*lam:.9f}')
-print('rho       exact flux       cubic flux       abs error / rho^4')
-for rho in (0.02,0.01,0.005):
-    exact = 0.5*rho*(1+6*lam*rho)*math.exp(-6*mu*rho)
-    cubic = a1*rho+a2*rho*rho+a3*rho**3
-    scaled = abs(exact-cubic)/rho**4
-    assert scaled < 20
-    print(f'{rho:.5f}   {exact:.10f}   {cubic:.10f}   {scaled:.6f}')
-```
-
-**Simulation Results:**
-
-```text
-Damped quadratic coefficient: 3.958018644
-Baseline quadratic coefficient: 5.154845485
-rho       exact flux       cubic flux       abs error / rho^4
-0.02000   0.0114981001   0.0114959553   13.405345
-0.01000   0.0053850305   0.0053848953   13.514339
-0.00500   0.0025975956   0.0025975872   13.569332
-```
-
-**Conclusion:**
-The cubic approximation has a bounded fourth-order scaled remainder over the sampled small-density interval. Its quadratic coefficient includes the negative friction contribution and differs from the undamped baseline coefficient. These numerical comparisons validate the displayed local Taylor expansion and preserve the distinction between the two scalar closures.
-
-**In Plain English:**  
-Section 5.2.6.2 formalizes the properties of the QBD calculation regarding stress-decay verification.
-
----
-
-### 5.2.6.3 Type-Theoretic Validation via Lean 4 and Mathlib {#5.2.6.3}
+### 5.2.6.2 Type-Theoretic Validation via Lean 4 and Mathlib {#5.2.6.2}
 
 :::note[**Lean 4 Encoding of Entropic and Catalytic Decay via Deletion Flux Expansion and Remainder**]
 :::
@@ -1916,7 +1822,7 @@ end QBDMathlib.Ch05
 The machine-checked proofs confirm the baseline catalytic deletion flux, the polynomial expansion of the damped deletion closure, and the exact remainder bound separating the two forms. Multi-triangle edge collisions remain outside this scalar flux certificate. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying the decay claims of **Entropic & Catalytic Decay ($J_{out}$)** <Ref id="5.2.6" label="§5.2.6" />.
 
 **In Plain English:**  
-Section 5.2.6.3 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
+Section 5.2.6.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -3724,52 +3630,7 @@ Section 5.4.4.1 formalizes the properties of the QBD proof regarding catalysis b
 
 ---
 
-### 5.4.4.2 Calculation: Catalytic Reference Interval {#5.4.4.2}
-
-:::note[**Evaluation of the Catalytic Interval via Reference Endpoints**]
-:::
-
-Computational verification of the conditional catalytic interval established in (**Catalysis Bounds** <Ref id="5.4.4.1" label="§5.4.4.1" />) uses the affine reference convention (**Catalysis Coefficient** <Ref id="4.4.6" label="§4.4.6" />) is based on the following protocols:
-
-1.  **Reference Interval:** Dimensionless activation entropies cover the prescribed interval from zero to one.
-2.  **Coefficient Evaluation:** The catalytic coefficient is evaluated as the activation exponential minus one.
-3.  **Endpoint and Bound Checks:** The audit checks monotonicity, the exact reference endpoint and the stated upper bound.
-
-```python
-import math
-
-points = [0,0.25,0.5,0.75,1]
-coefficients = [math.expm1(s) for s in points]
-assert coefficients[0]==0
-assert abs(coefficients[-1]-(math.e-1))<1e-14
-assert all(0<=a<=b<3 for a,b in zip(coefficients,coefficients[1:]))
-print('entropy   catalytic coefficient')
-for s,c in zip(points,coefficients):
-    print(f'{s:.2f}      {c:.9f}')
-print('All coefficients lie in [0, e-1] and below 3.')
-```
-
-**Simulation Results:**
-
-```text
-entropy   catalytic coefficient
-0.00      0.000000000
-0.25      0.284025417
-0.50      0.648721271
-0.75      1.117000017
-1.00      1.718281828
-All coefficients lie in [0, e-1] and below 3.
-```
-
-**Conclusion:**
-The sampled coefficients increase from zero to the reference value at unit activation entropy. Every value lies within the analytically derived interval and remains below three. These evaluations validate the conditional coefficient bound, without inferring a universal phase or stability restriction from the sampled interval.
-
-**In Plain English:**  
-Section 5.4.4.2 formalizes the properties of the QBD calculation regarding catalytic reference interval.
-
----
-
-### 5.4.4.3 Type-Theoretic Validation via Lean 4 and Mathlib {#5.4.4.3}
+### 5.4.4.2 Type-Theoretic Validation via Lean 4 and Mathlib {#5.4.4.2}
 
 :::note[**Lean 4 Encoding of Catalysis Bounds via Explicit Binary Site Law**]
 :::
@@ -3830,7 +3691,7 @@ end QBDMathlib.Ch05
 The machine-checked proofs derive both catalytic rate bounds directly from the explicit binary site law. Extended multi-site spatial correlations remain outside this local binary-law module. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying the catalysis bounds of **Catalysis Bounds** <Ref id="5.4.4" label="§5.4.4" />.
 
 **In Plain English:**  
-Section 5.4.4.3 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
+Section 5.4.4.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -4091,96 +3952,7 @@ Section 5.5.2.1 formalizes the properties of the QBD proof regarding strict loca
 
 ---
 
-### 5.5.2.2 Calculation: Proposal Locality Metric Verification {#5.5.2.2}
-
-:::note[**Verification of Proposal Locality via Horizon Confinement**]
-:::
-
-Computational evaluation of the microscopic proposal metric distance established by **Strict Locality** <Ref id="5.5.2.1" label="§5.5.2.1" /> and **Iid Diamond Count Concentration** <Ref id="5.5.10" label="§5.5.10" /> is based on the following protocols:
-
-1.  **Compliant Proposal Discovery:** The algorithm evaluates candidate addition sites $(v, w, u)$ satisfying the Principle of Unique Causality (PUC) on directed causal graphs.
-2.  **Undirected Metric Evaluation:** For every proposal targeting candidate edge $(u, v)$, the script computes the undirected shortest-path metric distance $\bar{d}(u, v)$ across the existing substrate.
-3.  **Horizon Confinement Certification:** The protocol calculates the maximum and mean proposal distances, certifying that $100\%$ of candidate additions satisfy $\bar{d}(u, v) \le 2$.
-
-```python
-from typing import List, Set, Tuple
-import networkx as nx
-
-def generate_sample_graph() -> nx.DiGraph:
-    G = nx.DiGraph()
-    edges = [
-        (0, 1), (0, 2), (0, 3),
-        (1, 4), (1, 5), (2, 6), (2, 7),
-        (3, 8), (3, 9), (4, 10), (5, 11),
-        (6, 12), (7, 13),
-    ]
-    G.add_edges_from(edges)
-    return G
-
-def find_addition_proposals(G: nx.DiGraph):
-    proposals = []
-    for w in G.nodes():
-        preds = list(G.predecessors(w))
-        succs = list(G.successors(w))
-        for v in preds:
-            for u in succs:
-                if v != u and not G.has_edge(u, v) and not G.has_edge(v, u):
-                    proposals.append((v, w, u))
-    return proposals
-
-def measure_proposal_distances(G: nx.DiGraph, proposals):
-    G_undir = G.to_undirected()
-    distances = []
-    for v, w, u in proposals:
-        d = nx.shortest_path_length(G_undir, source=u, target=v)
-        distances.append(d)
-    return distances
-
-G = generate_sample_graph()
-proposals = find_addition_proposals(G)
-distances = measure_proposal_distances(G, proposals)
-print("Proposal Locality Metric Verification")
-print("=" * 65)
-print(f"Total Candidate Addition Proposals Evaluated: {len(proposals)}")
-print(f"Maximum Observed Metric Distance: max(d_bar) = {max(distances)}")
-print(f"Mean Observed Metric Distance   : <d_bar>    = {sum(distances)/len(distances):.4f}")
-print(f"Fraction within Horizon (<= 2)  : {sum(1 for d in distances if d <= 2)/len(distances)*100:.1f}%")
-print("=" * 65)
-print("Verification Successful: 100% of addition proposals satisfy d_bar <= 2.")
-```
-
-**Simulation Results:**
-
-```text
-Proposal Locality Metric Verification
-=================================================================
-Total Candidate Addition Proposals Evaluated: 10
-Proposal (v, w, u)     | Target Edge    | Undirected d_bar
------------------------------------------------------------------
-(0, 1, 4)              | (4 -> 0)      | 2               
-(0, 1, 5)              | (5 -> 0)      | 2               
-(0, 2, 6)              | (6 -> 0)      | 2               
-(0, 2, 7)              | (7 -> 0)      | 2               
-(0, 3, 8)              | (8 -> 0)      | 2               
-(0, 3, 9)              | (9 -> 0)      | 2               
-(1, 4, 10)              | (10 -> 1)      | 2               
-(1, 5, 11)              | (11 -> 1)      | 2               
-(2, 6, 12)              | (12 -> 2)      | 2               
-(2, 7, 13)              | (13 -> 2)      | 2               
-=================================================================
-Maximum Observed Metric Distance: max(d_bar) = 2
-Mean Observed Metric Distance   : <d_bar>    = 2.0000
-Fraction within Horizon (<= 2)  : 100.0%
-=================================================================
-Verification Successful: 100% of addition proposals satisfy d_bar <= 2.
-```
-
-**In Plain English:**  
-Section 5.5.2.2 formalizes the properties of the QBD calculation regarding proposal locality metric verification.
-
----
-
-### 5.5.2.3 Type-Theoretic Validation via Lean 4 Core {#5.5.2.3}
+### 5.5.2.2 Type-Theoretic Validation via Lean 4 Core {#5.5.2.2}
 
 :::note[**Lean 4 Encoding of Strict Locality via Frozen Two-Path Support**]
 :::
@@ -4232,7 +4004,7 @@ end QBD.Ch05
 The machine-checked proofs confirm that every legal frozen-snapshot chord addition is mediated by an existing directed two-path, enforcing strict two-hop graph locality for all constructive proposals. Global causal admission screening belongs to Chapter 2. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the locality claims of **Strict Locality** <Ref id="5.5.2" label="§5.5.2" />.
 
 **In Plain English:**  
-Section 5.5.2.3 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
+Section 5.5.2.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -4285,68 +4057,7 @@ Section 5.5.3.1 formalizes the properties of the QBD proof regarding bounded deg
 
 ---
 
-### 5.5.3.2 Calculation: Degree Distribution and Scar Immunity {#5.5.3.2}
-
-:::note[**Finite Increment Tails via Exact Bernoulli Counting**]
-:::
-
-Verification of the finite addition tail and reported degree means (**Bounded Degree** <Ref id="5.5.3.1" label="§5.5.3.1" />) (**Evolution Operator** <Ref id="4.6.1" label="§4.6.1" />) is based on the following protocols:
-
-1.  **Trials:** Fix three rational selection probabilities and a common upper probability.
-2.  **Enumeration:** Sum the product law over the three-trial outcomes for both probability vectors.
-3.  **Comparison:** Check the tail inequalities and report the existing finite-sample means separately.
-
-```python
-from fractions import Fraction
-from itertools import product
-
-
-def count_law(probabilities):
-    distribution = [Fraction(0)] * (len(probabilities) + 1)
-    for outcome in product((0, 1), repeat=len(probabilities)):
-        weight = Fraction(1)
-        for success, probability in zip(outcome, probabilities):
-            weight *= probability if success else 1 - probability
-        distribution[sum(outcome)] += weight
-    assert sum(distribution) == 1
-    return distribution
-
-
-probabilities = [Fraction(1, 5), Fraction(2, 5), Fraction(3, 5)]
-actual = count_law(probabilities)
-envelope = count_law([max(probabilities)] * len(probabilities))
-for threshold in range(1, len(probabilities) + 1):
-    tail = sum(actual[threshold:])
-    upper = sum(envelope[threshold:])
-    assert tail <= upper
-    print(f"Threshold {threshold}: {tail} <= {upper}")
-
-vertices = 100
-for name, edges in [("initial", 99.0), ("sampled active", 108.2), ("sampled final", 100.2)]:
-    print(f"{name}: mean degree {2 * edges / vertices:.4f}")
-```
-
-**Simulation Results:**
-
-```text
-Threshold 1: 101/125 <= 117/125
-Threshold 2: 43/125 <= 81/125
-Threshold 3: 6/125 <= 27/125
-initial: mean degree 1.9800
-sampled active: mean degree 2.1640
-sampled final: mean degree 2.0040
-```
-
-**Conclusion:**
-
-The sample degree means are arithmetic summaries. The exact rational trial outcomes confirm the binomial tail inequality in the tested fixture.
-
-**In Plain English:**  
-Section 5.5.3.2 formalizes the properties of the QBD calculation regarding degree distribution and scar immunity.
-
----
-
-### 5.5.3.3 Type-Theoretic Validation via Lean 4 Core {#5.5.3.3}
+### 5.5.3.2 Type-Theoretic Validation via Lean 4 Core {#5.5.3.2}
 
 :::note[**Lean 4 Encoding of Bounded Degree via Frozen-Tick Degree Increment Bounds**]
 :::
@@ -4355,7 +4066,7 @@ Type-theoretic certification of the deterministic per-tick degree increment boun
 
 1.  **Model:** Finite directed graphs on the frozen update substrate, per-vertex incident addition counts, and degree-increment inequalities represent deterministic one-tick degree growth.
 2.  **Certified Claims:** The module certifies the deterministic per-tick degree increment bound directly on the frozen update substrate in **Bounded Degree** <Ref id="5.5.3.1" label="§5.5.3.1" />.
-3.  **Scope Boundary:** This Core module certifies deterministic one-tick degree increments on the frozen substrate; exponential degree-tail suppression is certified separately in **Type-Theoretic Validation via Lean 4 and Mathlib** <Ref id="5.5.3.4" label="§5.5.3.4" />.
+3.  **Scope Boundary:** This Core module certifies deterministic one-tick degree increments on the frozen substrate; exponential degree-tail suppression is certified separately in **Type-Theoretic Validation via Lean 4 and Mathlib** <Ref id="5.5.3.3" label="§5.5.3.3" />.
 
 ```lean
 module
@@ -4458,11 +4169,11 @@ end QBD.Ch05
 The machine-checked proofs establish the deterministic per-tick degree increment bound directly on the frozen update substrate. Exponential degree-tail suppression under stochastic deletion is verified in the companion Mathlib module. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the deterministic degree bounds of **Bounded Degree** <Ref id="5.5.3" label="§5.5.3" />.
 
 **In Plain English:**  
-Section 5.5.3.3 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
+Section 5.5.3.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
-### 5.5.3.4 Type-Theoretic Validation via Lean 4 and Mathlib {#5.5.3.4}
+### 5.5.3.3 Type-Theoretic Validation via Lean 4 and Mathlib {#5.5.3.3}
 
 :::note[**Lean 4 Encoding of Bounded Degree via Exponential Degree-Tail Suppression**]
 :::
@@ -4538,7 +4249,7 @@ end QBDMathlib.Ch05
 The machine-checked proofs establish negative high-degree drift and certify exponential degree-tail suppression on the bounded-degree frozen-tick dynamics. Empirical finite-size prefactors remain outside this analytic tail module. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying the tail-suppression claims of **Bounded Degree** <Ref id="5.5.3" label="§5.5.3" />.
 
 **In Plain English:**  
-Section 5.5.3.4 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
+Section 5.5.3.3 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -4600,65 +4311,7 @@ Section 5.5.4.1 formalizes the properties of the QBD proof regarding distinct in
 
 ---
 
-### 5.5.4.2 Calculation: Deletion Collision Enumeration {#5.5.4.2}
-
-:::note[**Deletion Collision Enumeration via Exact Enumeration of Two Overlapping Triangle Trials**]
-:::
-
-Verification of the distinction between incident trials and distinct deletions (**Distinct Incident Deletion Bound** <Ref id="5.5.4.1" label="§5.5.4.1" />) (**Deletion Probability** <Ref id="4.5.7" label="§4.5.7" />) is based on the following protocols:
-
-1.  **Fixture:** Choose two triangles sharing one directed edge and fix a rational trigger probability.
-2.  **Deletion Law:** Enumerate the no-deletion outcome and the three uniform edge choices for each triangle.
-3.  **Multiplicity:** Compare selections with distinct incident deletions in every outcome and in expectation.
-
-```python
-from fractions import Fraction
-from itertools import product
-
-
-first = ((0, 1), (1, 2), (2, 0))
-second = ((0, 1), (1, 3), (3, 0))
-vertex = 0
-delta = 3
-q = Fraction(3, 5)
-
-
-def choices(triangle):
-    return [(None, 1 - q)] + [(edge, q / 3) for edge in triangle]
-
-
-selections = Fraction(0)
-distinct = Fraction(0)
-for (edge_a, weight_a), (edge_b, weight_b) in product(choices(first), choices(second)):
-    incident = [edge for edge in (edge_a, edge_b) if edge is not None and vertex in edge]
-    assert len(incident) <= (delta - 1) * len(set(incident))
-    selections += weight_a * weight_b * len(incident)
-    distinct += weight_a * weight_b * len(set(incident))
-lower = 2 * q * 2 / (3 * (delta - 1))
-assert distinct >= lower and selections > distinct
-print(f"Selection expectation: {selections}")
-print(f"Distinct deletion expectation: {distinct}")
-print(f"Multiplicity-corrected lower bound: {lower}")
-```
-
-**Simulation Results:**
-
-```text
-Selection expectation: 4/5
-Distinct deletion expectation: 19/25
-Multiplicity-corrected lower bound: 2/5
-```
-
-**Conclusion:**
-
-The common edge can be selected twice. The enumeration confirms the multiplicity-corrected lower bound on the distinct deletion expectation for this fixture.
-
-**In Plain English:**  
-Section 5.5.4.2 formalizes the properties of the QBD calculation regarding deletion collision enumeration.
-
----
-
-### 5.5.4.3 Type-Theoretic Validation via Lean 4 Core {#5.5.4.3}
+### 5.5.4.2 Type-Theoretic Validation via Lean 4 Core {#5.5.4.2}
 
 :::note[**Lean 4 Encoding of Distinct Incident Deletion Bound via Combinatorial Multiplicity and Neighbor Bounds**]
 :::
@@ -4667,7 +4320,7 @@ Type-theoretic certification of the deterministic incident deletion and neighbor
 
 1.  **Model:** Finite directed graphs with bounded total vertex degree, canonical incident triangle lists, and distinct deleted incident edges represent combinatorial collision counting.
 2.  **Certified Claims:** The module certifies the exact combinatorial upper bound on distinct incident edge deletions in terms of active triangle trials together with the directed neighbor-count bounds of at most $\Delta - 1$ for triangles sharing an incident edge in **Distinct Incident Deletion Bound** <Ref id="5.5.4.1" label="§5.5.4.1" />.
-3.  **Scope Boundary:** This Core module certifies the deterministic per-realization multiplicity and neighbor-count bounds; the expected-value deletion inequality is certified separately in **Type-Theoretic Validation via Lean 4 and Mathlib** <Ref id="5.5.4.4" label="§5.5.4.4" />.
+3.  **Scope Boundary:** This Core module certifies the deterministic per-realization multiplicity and neighbor-count bounds; the expected-value deletion inequality is certified separately in **Type-Theoretic Validation via Lean 4 and Mathlib** <Ref id="5.5.4.3" label="§5.5.4.3" />.
 
 ```lean
 module
@@ -4721,11 +4374,11 @@ end QBD.Ch05
 The machine-checked proofs establish the deterministic combinatorial upper bound on distinct incident edge deletions and certify the directed neighbor-count bounds of at most $\Delta - 1$ for triangles sharing an incident edge under bounded total vertex degree. Expected-value bounds over random deletion trials are established separately in the companion Mathlib validation. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the combinatorial claims of **Distinct Incident Deletion Bound** <Ref id="5.5.4" label="§5.5.4" />.
 
 **In Plain English:**  
-Section 5.5.4.3 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
+Section 5.5.4.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
-### 5.5.4.4 Type-Theoretic Validation via Lean 4 and Mathlib {#5.5.4.4}
+### 5.5.4.3 Type-Theoretic Validation via Lean 4 and Mathlib {#5.5.4.3}
 
 :::note[**Lean 4 Encoding of Distinct Incident Deletion Bound via Graph-Derived Multiplicity Expectations**]
 :::
@@ -4912,7 +4565,7 @@ end QBDMathlib.Ch05
 The machine-checked proofs derive collision multiplicity directly from the pre-update graph and bound the expected number of distinct incident edge deletions at a vertex from the two incident-edge trial probabilities. Infinite-volume thermodynamic limits remain outside this finite-snapshot expectation certificate. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying the expected-deletion claims of **Distinct Incident Deletion Bound** <Ref id="5.5.4" label="§5.5.4" />.
 
 **In Plain English:**  
-Section 5.5.4.4 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
+Section 5.5.4.3 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 

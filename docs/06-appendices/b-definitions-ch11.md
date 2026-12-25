@@ -278,117 +278,7 @@ Section 11.2.4.1 formalizes the properties of the QBD proof regarding measure va
 
 ---
 
-### 11.2.4.2 Calculation: Measure Verification {#11.2.4.2}
-
-:::note[**Validation of Measure Normalization via Directed Chain Simulation**]
-:::
-
-Verification of the probability measure validity established in **Measure Validity** <Ref id="11.2.4.1" label="§11.2.4.1" /> is based on the measure properties verified in **Lazy Causal Measure** <Ref id="11.2.1" label="§11.2.1" />. This verification utilizes the following protocols is based on the following protocols:
-
-1.  **Lattice Generation:** The algorithm constructs a representative directed chain graph representing the sparse causal regime.
-2.  **Neighborhood Evaluation:** The protocol applies the lazy causal measure formula to the vertices under the four exhaustive topological configurations.
-3.  **Normalization Verification:** The metric confirms that the sum of the measure equals exactly 1.0 in every instance, ensuring mass conservation.
-
-```python
-import numpy as np
-import networkx as nx
-
-def lazy_mu(u, G, alpha=1/3, beta=1/3):
-    """
-    Compute lazy causal measure μ_u for vertex u.
-    Handles empty neighborhoods via mass reassignment (Laziness).
-    """
-    N_plus = list(G.successors(u))
-    N_minus = list(G.predecessors(u))
-    n_plus = len(N_plus)
-    n_minus = len(N_minus)
-    
-    # Initial allocation to Present
-    mu = {u: alpha}
-    
-    # Future Allocation
-    if n_plus == 0:
-        mu[u] += beta  # Reabsorb
-    else:
-        for w in N_plus:
-            mu[w] = beta / n_plus
-            
-    # Past Allocation
-    if n_minus == 0:
-        mu[u] += beta  # Reabsorb
-    else:
-        for w in N_minus:
-            mu[w] = beta / n_minus
-            
-    return mu, sum(mu.values())
-
-def print_case(name, mu, total):
-    # Format for clean console output
-    formatted_mu = {k: round(v, 4) for k, v in mu.items()}
-    print(f"Case: {name}")
-    print(f"  Map: {formatted_mu}")
-    print(f"  Sum: {total:.4f}\n")
-
-# --- Simulation Setup ---
-
-# 1. Standard Chain: 0 -> 1 -> 2
-G_chain = nx.DiGraph()
-G_chain.add_edges_from([(0,1), (1,2)])
-
-# Case 1: Balanced (u=1, has both past and future)
-mu1, sum1 = lazy_mu(1, G_chain)
-print_case("Balanced Topology (u=1)", mu1, sum1)
-
-# Case 2: Empty Past (u=0, has future but no past)
-mu0, sum0 = lazy_mu(0, G_chain)
-print_case("Empty Past (u=0)", mu0, sum0)
-
-# 2. Reverse Chain: 0 <- 1 <- 2
-G_rev = nx.DiGraph()
-G_rev.add_edges_from([(1,0), (2,1)])
-
-# Case 3: Empty Future (u=0, has past but no future)
-mu_sink, sum_sink = lazy_mu(0, G_rev)
-print_case("Empty Future (u=0)", mu_sink, sum_sink)
-
-# 3. Isolated Node
-G_iso = nx.DiGraph()
-G_iso.add_node(99)
-
-# Case 4: Isolated Singularity
-mu_iso, sum_iso = lazy_mu(99, G_iso)
-print_case("Isolated Singularity (u=99)", mu_iso, sum_iso)
-```
-
-**Simulation Results:**
-
-```text
-Case: Balanced Topology (u=1)
-  Map: {1: 0.3333, 2: 0.3333, 0: 0.3333}
-  Sum: 1.0000
-
-Case: Empty Past (u=0)
-  Map: {0: 0.6667, 1: 0.3333}
-  Sum: 1.0000
-
-Case: Empty Future (u=0)
-  Map: {0: 0.6667, 1: 0.3333}
-  Sum: 1.0000
-
-Case: Isolated Singularity (u=99)
-  Map: {99: 1.0}
-  Sum: 1.0000
-```
-
-**Conclusion:**
-The results confirm exact conservation. The balanced case distributes mass evenly (1/3) across the triad (past, present, future). The semi-vacuous cases (empty past or future) correctly reallocate the missing $\beta$ portion to the self-mass, raising it to $2/3$. The isolated case concentrates the entire probability mass ($\alpha + 2\beta = 1.0$) onto the vertex itself. This confirms that the measure remains well-posed even in the highly sparse, disconnected regimes often encountered during the initial phases of the universe simulation.
-
-**In Plain English:**  
-Section 11.2.4.2 formalizes the properties of the QBD calculation regarding measure verification.
-
----
-
-### 11.2.4.3 Type-Theoretic Validation via Lean 4 Core {#11.2.4.3}
+### 11.2.4.2 Type-Theoretic Validation via Lean 4 Core {#11.2.4.2}
 
 :::note[**Lean 4 Encoding of Measure Validity via Finite Sector Normalization**]
 :::
@@ -506,7 +396,7 @@ end QBD.Ch11
 The Lean 4 Core kernel verifies by exact finite summation that empty-sector fallback preserves every sector weight and forces total mass to equal one identically. Both the general normalized parameter family and the symmetric triality measure are certified non-negative and normalized at every vertex. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Measure Validity** <Ref id="11.2.4" label="§11.2.4" />.
 
 **In Plain English:**  
-Section 11.2.4.3 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
+Section 11.2.4.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -632,119 +522,7 @@ Section 11.2.5.1 formalizes the properties of the QBD proof regarding entropy ma
 
 ---
 
-### 11.2.5.2 Calculation: Entropy Maximization {#11.2.5.2}
-
-:::note[**Maximization of Allocation Entropy via Bounded Numerical Optimization**]
-:::
-
-Verification of the entropic equilibrium parameters established by **Entropy Maximization** <Ref id="11.2.5.1" label="§11.2.5.1" /> is based on the following protocols:
-
-1.  **Entropy Computation:** The algorithm optimizes the allocation entropy $h(\alpha)$. In the balanced fixture with one vertex per past and future sector, the sector entropy equals the vertex entropy. The sensitivity comparison varies the vertex-level multiplicities.
-2.  **Derivative Evaluation:** The protocol executes a derivative check at the critical laziness value $\alpha = 1/3$ to verify that the theoretical derivative is zero within machine precision tolerance.
-3.  **Sensitivity Analysis:** The metric tracks the shift of optimal laziness under structural sparsity to evaluate entropic pressure.
-
-```python
-import numpy as np
-import matplotlib.pyplot as plt
-from scipy.optimize import minimize_scalar
-
-def h_balanced(alpha):
-    """
-    Computes allocation entropy h(α) for balanced degrees (d=1).
-    Returns -inf at boundaries to enforce strict (0,1) domain.
-    """
-    if alpha <= 1e-9 or alpha >= (1 - 1e-9):
-        return -np.inf
-    beta = (1.0 - alpha) / 2.0
-    return -alpha * np.log(alpha) - 2 * beta * np.log(beta)
-
-def h_prime_analytical(alpha):
-    """
-    Computes the exact first derivative h'(α) = log(β/α).
-    """
-    beta = (1.0 - alpha) / 2.0
-    return np.log(beta / alpha)
-
-def h_double_prime_analytical(alpha):
-    """
-    Computes the exact second derivative h''(α).
-    """
-    return -1.0 / (1.0 - alpha) - 1.0 / alpha
-
-def h_unbalanced(alpha, d_plus=1.0, d_minus=1.0):
-    """
-    Computes total entropy for unbalanced neighborhood sizes.
-    """
-    if alpha <= 1e-9 or alpha >= (1 - 1e-9):
-        return -np.inf
-    beta = (1.0 - alpha) / 2.0
-    term_self = -alpha * np.log(alpha)
-    term_future = -beta * np.log(beta / d_plus)
-    term_past = -beta * np.log(beta / d_minus)
-    return term_self + term_future + term_past
-
-# 1. Optimization for Balanced Case
-res = minimize_scalar(lambda a: -h_balanced(a), 
-                      bounds=(0.01, 0.99), 
-                      method='bounded', 
-                      options={'xatol': 1e-12})
-max_alpha = res.x
-max_entropy = -res.fun
-
-# 2. Derivative Checks at Theoretical Critical Point
-alpha_theory = 1.0/3.0
-val_h_prime = h_prime_analytical(alpha_theory)
-val_h_double_prime = h_double_prime_analytical(alpha_theory)
-
-# Check against Machine Epsilon to prove 0.0
-machine_epsilon = np.finfo(float).eps
-is_zero_within_precision = abs(val_h_prime) <= machine_epsilon
-
-# 3. Sensitivity Check
-res_sparse = minimize_scalar(lambda a: -h_unbalanced(a, d_plus=1.0, d_minus=0.087), 
-                             bounds=(0.01, 0.99), 
-                             method='bounded',
-                             options={'xatol': 1e-12})
-max_alpha_sparse = res_sparse.x
-
-# --- Console Output ---
-print(f"--- Balanced Case (d=1) ---")
-print(f"Numerical Max α:    {max_alpha:.8f}")
-print(f"Max Entropy h(α):   {max_entropy:.8f} (Theoretical log(3) ≈ 1.0986)")
-print(f"h'(1/3) Residual:   {val_h_prime:.4e}")
-print(f"  > Valid Zero?     {is_zero_within_precision} (Residual <= Machine Epsilon {machine_epsilon:.2e})")
-print(f"h''(1/3):           {val_h_double_prime:.4f} (Expected: -4.5)")
-print(f"\n--- Unbalanced Sensitivity ---")
-print(f"Sparse Max α (d-=0.087): {max_alpha_sparse:.4f}")
-```
-
-**Simulation Results:**
-
-```text
---- Balanced Case (d=1) ---
-Numerical Max α:    0.33333333
-Max Entropy h(α):   1.09861229 (Theoretical log(3) ≈ 1.0986)
-h'(1/3) Residual:   2.2204e-16
-  > Valid Zero?     True (Residual <= Machine Epsilon 2.22e-16)
-h''(1/3):           -4.5000 (Expected: -4.5)
-
---- Unbalanced Sensitivity ---
-Sparse Max α (d-=0.087): 0.6290
-```
-
-**Conclusion:**
-The verification matches the proof within floating-point precision. The optimization identifies the entropy maximum at $\alpha = 0.33333333$, aligning with the theoretical fraction $1/3$ to eight decimal places.
-
-The first derivative check returns a residual of $2.2204 \times 10^{-16}$. This residual is **machine epsilon** ($\epsilon_{mach}$): the smallest difference between $1.0$ and the next representable binary floating-point number. Because $0.333\ldots$ cannot be stored exactly, this residual is the numerical equivalent of a zero at double precision. The boolean check in the code confirms the derivative vanishes within that limit.
-
-The sensitivity analysis further reveals that in the sparse regime ($d_- \approx 0.087$), the entropic pressure shifts the optimal laziness to $\alpha \approx 0.63$. This occurs because a nearly-empty past neighborhood offers less "space" to store information (lower configurational entropy), forcing the system to store more information in the present (increasing $\alpha$) to compensate. However, the vacuum re-absorption mechanism defined in **Measure Validity** <Ref id="11.2.4" label="§11.2.4" /> effectively renormalizes these degrees back toward unity in the measure's definition, preserving the $\alpha=1/3$ equilibrium as the robust structural baseline.
-
-**In Plain English:**  
-Section 11.2.5.2 formalizes the properties of the QBD calculation regarding entropy maximization.
-
----
-
-### 11.2.5.3 Type-Theoretic Validation via Lean 4 and Mathlib {#11.2.5.3}
+### 11.2.5.2 Type-Theoretic Validation via Lean 4 and Mathlib {#11.2.5.2}
 
 :::note[**Lean 4 Encoding of Entropy Maximization via Strict Gibbs Inequality**]
 :::
@@ -759,6 +537,7 @@ Type-theoretic certification of the unique maximization of the three-sector Shan
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.FieldSimp
 public import Mathlib.Tactic.LinearCombination
@@ -815,6 +594,181 @@ theorem entropy_maximization {a b : ℝ} (ha : 0 < a) (hb : 0 < b)
       norm_num at hid
       linarith
 
+-- Univariate balanced allocation entropy h(α) = -α log α - 2 β log β with β = (1 - α)/2.
+noncomputable def hBalanced (a : ℝ) : ℝ :=
+  entropy a ((1 - a) / 2)
+
+-- Exact first derivative h'(α) = log((1 - α) / (2α)) on (0, 1).
+noncomputable def hBalancedPrime (a : ℝ) : ℝ :=
+  Real.log ((1 - a) / (2 * a))
+
+-- Exact second derivative h''(α) = -1/(1 - α) - 1/α on (0, 1).
+noncomputable def hBalancedDoublePrime (a : ℝ) : ℝ :=
+  -1 / (1 - a) - 1 / a
+
+/-- On `(0, 1)`, `hBalanced` has derivative `hBalancedPrime a = log((1 - a) / (2a))`. -/
+theorem hasDerivAt_hBalanced {a : ℝ} (ha0 : 0 < a) (ha1 : a < 1) :
+    HasDerivAt hBalanced (hBalancedPrime a) a := by
+  have h1a : 0 < 1 - a := by linarith
+  have hb : 0 < (1 - a) / 2 := by linarith
+  have h_id : HasDerivAt (fun x : ℝ ↦ x) 1 a := hasDerivAt_id a
+  have h_sub : HasDerivAt (fun x : ℝ ↦ 1 - x) (-1) a := by
+    simpa using (hasDerivAt_id a).const_sub (1 : ℝ)
+  have h_beta : HasDerivAt (fun x : ℝ ↦ (1 - x) / 2) (-1 / 2) a := h_sub.div_const 2
+  have h_log_a : HasDerivAt Real.log a⁻¹ a := Real.hasDerivAt_log ha0.ne'
+  have h_log_b : HasDerivAt (fun x : ℝ ↦ Real.log ((1 - x) / 2))
+      ((-1 / 2) / ((1 - a) / 2)) a :=
+    h_beta.log hb.ne'
+  have h_term1 : HasDerivAt (fun x : ℝ ↦ -x * Real.log x)
+      ((-1) * Real.log a + (-a) * a⁻¹) a := h_id.neg.mul h_log_a
+  have h_term2 : HasDerivAt (fun x : ℝ ↦ 2 * ((1 - x) / 2) * Real.log ((1 - x) / 2))
+      ((2 * (-1 / 2)) * Real.log ((1 - a) / 2) +
+        (2 * ((1 - a) / 2)) * ((-1 / 2) / ((1 - a) / 2))) a :=
+    (h_beta.const_mul 2).mul h_log_b
+  have h_raw : HasDerivAt (fun x : ℝ ↦ -x * Real.log x -
+        2 * ((1 - x) / 2) * Real.log ((1 - x) / 2))
+      ((-1) * Real.log a + (-a) * a⁻¹ -
+        ((2 * (-1 / 2)) * Real.log ((1 - a) / 2) +
+          (2 * ((1 - a) / 2)) * ((-1 / 2) / ((1 - a) / 2)))) a :=
+    h_term1.sub h_term2
+  change HasDerivAt (fun x : ℝ ↦ -x * Real.log x -
+        2 * ((1 - x) / 2) * Real.log ((1 - x) / 2)) (hBalancedPrime a) a
+  convert h_raw using 1
+  unfold hBalancedPrime
+  rw [show (1 - a) / (2 * a) = ((1 - a) / 2) / a by ring,
+    Real.log_div hb.ne' ha0.ne']
+  field_simp [ha0.ne', h1a.ne']
+  ring
+
+/-- On `(0, 1)`, `hBalancedPrime` has derivative `hBalancedDoublePrime a = -1/(1-a) - 1/a`. -/
+theorem hasDerivAt_hBalancedPrime {a : ℝ} (ha0 : 0 < a) (ha1 : a < 1) :
+    HasDerivAt hBalancedPrime (hBalancedDoublePrime a) a := by
+  have h1a : 0 < 1 - a := by linarith
+  have h_num : HasDerivAt (fun x : ℝ ↦ 1 - x) (-1) a := by
+    simpa using (hasDerivAt_id a).const_sub (1 : ℝ)
+  have h_den : HasDerivAt (fun x : ℝ ↦ 2 * x) 2 a := by
+    simpa using (hasDerivAt_id a).const_mul 2
+  have h_quot : HasDerivAt (fun x : ℝ ↦ (1 - x) / (2 * x))
+      ((-1 * (2 * a) - (1 - a) * 2) / (2 * a) ^ 2) a :=
+    h_num.div h_den (by linarith)
+  have h_pos : (1 - a) / (2 * a) ≠ 0 := (div_pos h1a (by linarith)).ne'
+  have h_raw : HasDerivAt hBalancedPrime
+      (((-1 * (2 * a) - (1 - a) * 2) / (2 * a) ^ 2) / ((1 - a) / (2 * a))) a :=
+    h_quot.log h_pos
+  convert h_raw using 1
+  unfold hBalancedDoublePrime
+  field_simp [ha0.ne', h1a.ne']
+
+/-- At the balanced critical point `α = 1/3`, `h'(1/3) = 0` and `h''(1/3) = -9/2`. -/
+theorem hBalanced_critical_point :
+    HasDerivAt hBalanced 0 (1/3) ∧
+      HasDerivAt hBalancedPrime (-9/2) (1/3) := by
+  have h1 : hBalancedPrime (1/3) = 0 := by
+    unfold hBalancedPrime
+    norm_num
+  have h2 : hBalancedDoublePrime (1/3) = -9/2 := by
+    unfold hBalancedDoublePrime
+    norm_num
+  exact ⟨h1 ▸ hasDerivAt_hBalanced (by norm_num) (by norm_num),
+    h2 ▸ hasDerivAt_hBalancedPrime (by norm_num) (by norm_num)⟩
+
+-- Unbalanced allocation entropy for neighborhood degrees d_plus, d_minus > 0.
+noncomputable def hUnbalanced (dPlus dMinus a : ℝ) : ℝ :=
+  -a * Real.log a - ((1 - a) / 2) * Real.log (((1 - a) / 2) / dPlus) -
+    ((1 - a) / 2) * Real.log (((1 - a) / 2) / dMinus)
+
+-- Closed-form maximizer α* = 1 / (1 + 2 √(d_plus · d_minus)).
+noncomputable def alphaStar (dPlus dMinus : ℝ) : ℝ :=
+  1 / (1 + 2 * Real.sqrt (dPlus * dMinus))
+
+private theorem kl_term {x y : ℝ} (hx : 0 < x) (hy : 0 < y) :
+    x * Real.log (y / x) ≤ y - x := by
+  have h := mul_le_mul_of_nonneg_left
+    (Real.log_le_sub_one_of_pos (div_pos hy hx)) hx.le
+  calc
+    _ ≤ x * (y / x - 1) := h
+    _ = _ := by field_simp
+
+private theorem kl_term_strict {x y : ℝ} (hx : 0 < x) (hy : 0 < y) (he : x ≠ y) :
+    x * Real.log (y / x) < y - x := by
+  have hd : y / x ≠ 1 := by
+    intro h
+    have := (div_eq_iff hx.ne').mp h
+    exact he (by linarith)
+  calc
+    _ < x * (y / x - 1) := mul_lt_mul_of_pos_left
+      (Real.log_lt_sub_one_of_pos (div_pos hy hx) hd) hx
+    _ = _ := by field_simp
+
+/-- For positive degrees `dPlus, dMinus > 0`, `hUnbalanced dPlus dMinus` on `(0, 1)` attains
+its unique global maximum `log (1 + 2 √(dPlus * dMinus))` at `alphaStar dPlus dMinus`. -/
+theorem hUnbalanced_maximization {dPlus dMinus a : ℝ}
+    (hp : 0 < dPlus) (hm : 0 < dMinus) (ha0 : 0 < a) (ha1 : a < 1) :
+    let z := 1 + 2 * Real.sqrt (dPlus * dMinus)
+    hUnbalanced dPlus dMinus a ≤ Real.log z ∧
+      (hUnbalanced dPlus dMinus a = Real.log z ↔ a = alphaStar dPlus dMinus) := by
+  set s := Real.sqrt (dPlus * dMinus)
+  set z := 1 + 2 * s
+  have hs : 0 < s := Real.sqrt_pos.mpr (mul_pos hp hm)
+  have hz : 0 < z := by linarith
+  have hb : 0 < (1 - a) / 2 := by linarith
+  have haStar : 0 < alphaStar dPlus dMinus := div_pos one_pos hz
+  have hbStar : 0 < s / z := div_pos hs hz
+  have hlog_prod : Real.log (dPlus * dMinus) = 2 * Real.log s := by
+    have hsq : dPlus * dMinus = s ^ 2 := (Real.sq_sqrt (mul_pos hp hm).le).symm
+    rw [hsq, Real.log_pow]
+    ring
+  have hid : hUnbalanced dPlus dMinus a - Real.log z =
+      a * Real.log (alphaStar dPlus dMinus / a) +
+        2 * ((1 - a) / 2) * Real.log ((s / z) / ((1 - a) / 2)) := by
+    unfold hUnbalanced alphaStar
+    rw [Real.log_div hb.ne' hp.ne', Real.log_div hb.ne' hm.ne',
+      Real.log_div (div_pos one_pos hz).ne' ha0.ne',
+      Real.log_div (div_pos hs hz).ne' hb.ne',
+      one_div, Real.log_inv, Real.log_div hs.ne' hz.ne']
+    have hdm : Real.log dPlus + Real.log dMinus = 2 * Real.log s := by
+      rw [← Real.log_mul hp.ne' hm.ne', hlog_prod]
+    linear_combination ((1 - a) / 2) * hdm
+  have h₁ := kl_term ha0 haStar
+  have h₂ := kl_term hb hbStar
+  have hsum : alphaStar dPlus dMinus + 2 * (s / z) = 1 := by
+    unfold alphaStar
+    field_simp [hz.ne']
+    ring
+  constructor
+  · linarith
+  · constructor
+    · intro he
+      by_contra hne
+      linarith [kl_term_strict ha0 haStar hne]
+    · intro he
+      rw [he] at hid ⊢
+      have hbeq : (1 - alphaStar dPlus dMinus) / 2 = s / z := by linarith
+      rw [hbeq, div_self haStar.ne', div_self hbStar.ne', Real.log_one] at hid
+      linarith
+
+/-- Numerical bracket for the sparse unbalanced maximizer (`d+ = 1, d- = 87/1000`):
+`0.6289 < alphaStar 1 (87/1000) < 0.6291`. -/
+theorem alphaStar_sparse_bracket :
+    (6289 : ℝ) / 10000 < alphaStar 1 (87 / 1000) ∧
+      alphaStar 1 (87 / 1000) < (6291 : ℝ) / 10000 := by
+  unfold alphaStar
+  have hs_lo : (3709 : ℝ) / 12582 < Real.sqrt (1 * (87 / 1000)) :=
+    Real.lt_sqrt_of_sq_lt (by norm_num)
+  have hs_hi : Real.sqrt (1 * (87 / 1000)) < (3711 : ℝ) / 12578 := by
+    rw [Real.sqrt_lt' (by norm_num)]
+    norm_num
+  have hz_pos : 0 < 1 + 2 * Real.sqrt (1 * (87 / 1000)) := by linarith
+  constructor
+  · rw [lt_div_iff₀ hz_pos]
+    linarith
+  · rw [div_lt_iff₀ hz_pos]
+    linarith
+
+#print axioms hBalanced_critical_point
+#print axioms hUnbalanced_maximization
+#print axioms alphaStar_sparse_bracket
+
 end QBDMathlib.Ch11
 ```
 
@@ -823,7 +777,7 @@ end QBDMathlib.Ch11
 The Lean 4 kernel with Mathlib certifies the sharp upper bound $\ln 3$ on the three-sector Shannon entropy and proves that the uniform point $\alpha = \beta = 1/3$ is its unique maximizer. All real-logarithm inequalities are verified symbolically without numerical approximation. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Entropy Maximization** <Ref id="11.2.5" label="§11.2.5" />.
 
 **In Plain English:**  
-Section 11.2.5.3 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
+Section 11.2.5.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -883,137 +837,7 @@ Section 11.2.6.1 formalizes the properties of the QBD proof regarding metric nec
 
 ---
 
-### 11.2.6.2 Calculation: Metric Verification {#11.2.6.2}
-
-:::note[**Evaluation of Transport Costs via Linear Programming**]
-:::
-
-Verification of the undirected metric requirement established by **Metric Necessity** <Ref id="11.2.6.1" label="§11.2.6.1" /> is based on the validity criteria verified in **Measure Validity** <Ref id="11.2.4" label="§11.2.4" /> is based on the following protocols:
-
-1.  **Metric Construction:** The algorithm constructs shortest-path distance matrices for a representative chain graph under both directed and undirected metrics.
-2.  **Wasserstein Resolution:** The protocol solves the optimal transport problem using a linear programming solver to evaluate forward and reverse transport costs.
-3.  **Divergence Verification:** The metric tracks the divergence of reverse transport under the directed metric to confirm the necessity of metric relaxation.
-
-```python
-import numpy as np
-from scipy.optimize import linprog
-
-def w1_linprog(mu_source, mu_target, dist_dict, nodes):
-    """
-    Computes W_1 via Linear Programming (Min Cost Flow).
-    - dist_dict: Must represent SHORTEST PATH distances (metric).
-    - Returns np.inf if the transport problem is infeasible.
-    """
-    n = len(nodes)
-    c = []
-    inf_indices = []
-    idx = 0
-    
-    # 1. Construct Cost Vector
-    # Infinite distance: assign a finite proxy; restrict flow to 0 later.
-    for i, x in enumerate(nodes):
-        for j, y in enumerate(nodes):
-            d = dist_dict.get((x, y), np.inf)
-            if np.isinf(d):
-                inf_indices.append(idx)
-                c.append(1e6) 
-            else:
-                c.append(d)
-            idx += 1
-    c = np.array(c)
-    
-    # 2. Equality Constraints (Marginals)
-    A_eq = np.zeros((2*n, n**2))
-    b_eq = np.zeros(2*n)
-    
-    # Check mass conservation
-    s_sum = sum(mu_source.values())
-    t_sum = sum(mu_target.values())
-    if not np.isclose(s_sum, t_sum):
-        # Normalization to prevent numerical infeasibility
-        mu_source = {k: v/s_sum for k,v in mu_source.items()}
-        mu_target = {k: v/t_sum for k,v in mu_target.items()}
-
-    # Source constraints
-    for i in range(n):
-        for j in range(n):
-            A_eq[i, i*n + j] = 1
-        b_eq[i] = mu_source.get(nodes[i], 0)
-        
-    # Target constraints
-    for k in range(n):
-        for i in range(n):
-            A_eq[n + k, i*n + k] = 1
-        b_eq[n + k] = mu_target.get(nodes[k], 0)
-        
-    # 3. Bounds: Forbid flow on infinite edges
-    bounds = []
-    for k in range(n**2):
-        if k in inf_indices:
-            bounds.append((0, 0)) # Constrain invalid paths to zero flow
-        else:
-            bounds.append((0, None))
-    
-    # 4. Solve
-    res = linprog(c, A_eq=A_eq, b_eq=b_eq, bounds=bounds, method='highs')
-    
-    if not res.success:
-        return np.inf
-        
-    return res.fun
-
-# --- Setup ---
-nodes = [0, 1, 2]
-# Use exact fractions to ensure Sum(A) == Sum(B)
-mu_A = {0: 2.0/3.0, 1: 1.0/3.0, 2: 0.0}       # Past-heavy (Source)
-mu_B = {0: 1.0/3.0, 1: 1.0/3.0, 2: 1.0/3.0}   # Balanced (Target)
-
-# --- Metrics (Geodesic Distances) ---
-# Undirected: All connected. d(0,2) = 2.
-d_undir = {
-    (0,0):0, (0,1):1, (0,2):2, 
-    (1,0):1, (1,1):0, (1,2):1, 
-    (2,0):2, (2,1):1, (2,2):0
-}
-
-# Directed: Forward finite, Reverse infinite.
-d_dir = {
-    (0,0):0, (0,1):1, (0,2):2,       # 0->2 is valid path
-    (1,0):np.inf, (1,1):0, (1,2):1,  # 1->0 impossible
-    (2,0):np.inf, (2,1):np.inf, (2,2):0
-}
-
-# --- Computations ---
-val_undir = w1_linprog(mu_A, mu_B, d_undir, nodes)
-val_dir_fwd = w1_linprog(mu_A, mu_B, d_dir, nodes)   # A -> B
-val_dir_rev = w1_linprog(mu_B, mu_A, d_dir, nodes)   # B -> A
-
-# --- Output ---
-print(f"Undirected W1 (A -> B):   {val_undir:.4f}")
-print(f"Directed Fwd W1 (A -> B): {val_dir_fwd:.4f}")
-print(f"Directed Rev W1 (B -> A): {val_dir_rev}")
-```
-
-**Simulation Results:**
-
-```text
-Undirected W1 (A -> B):   0.6667
-Directed Fwd W1 (A -> B): 0.6667
-Directed Rev W1 (B -> A): inf
-```
-
-**Conclusion:**
-
-The verification demonstrates the operational divergence of directed metrics in causal graphs, yielding the following outcomes.
-Undirected Case: The transport cost converges to a finite value of approximately $0.6667$. The optimal coupling plan $\pi$ shifts the excess mass from node 0 (in $\mu_A$) to node 2 (in $\mu_B$) across a metric distance of 2. The weighted cost is $(1/3) \times 2 \approx 0.67$.; Directed Forward Case: Since the mass moves "downstream" ($0 \to 2$) aligned with the direction of the edges, the directed metric coincides with the undirected metric ($d_{\text{dir}}(0,2) = 2$). The cost remains $0.6667$.; Directed Reverse Case: The transport fails ($W_1 = \infty$). The target measure $\mu_A$ requires mass at node 0, but the source $\mu_B$ possesses mass at node 2. Moving mass from $2 \to 0$ requires traversing edges against the causal arrow. Since $d_{\text{dir}}(2,0) = \infty$, no finite coupling exists.
-This confirms that directed metrics render the Wasserstein distance ill-posed for any pair of measures requiring reverse-time transport, a frequent occurrence in fluctuating graph topologies.
-
-**In Plain English:**  
-Section 11.2.6.2 formalizes the properties of the QBD calculation regarding metric verification.
-
----
-
-### 11.2.6.3 Type-Theoretic Validation via Lean 4 Core {#11.2.6.3}
+### 11.2.6.2 Type-Theoretic Validation via Lean 4 Core {#11.2.6.2}
 
 :::note[**Lean 4 Encoding of Metric Necessity via Undirected Shortest-Path Walks**]
 :::
@@ -1146,7 +970,7 @@ end QBD.Ch11
 The Lean 4 Core kernel verifies all metric axioms for the undirected shortest-path distance and proves that adjacent lazy-measure supports lie within diameter three. It also exhibits an explicit directed edge with no backward directed path, certifying why symmetrization is required for a finite ground metric. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Metric Necessity** <Ref id="11.2.6" label="§11.2.6" />.
 
 **In Plain English:**  
-Section 11.2.6.3 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
+Section 11.2.6.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -1259,145 +1083,7 @@ Section 11.2.7.1 formalizes the properties of the QBD proof regarding compensati
 
 ---
 
-### 11.2.7.2 Calculation: Compensation Verification {#11.2.7.2}
-
-:::note[**Verification of Causal Encoding via Asymmetric Optimal Transport**]
-:::
-
-The fixture checks boundary and interior masses in the lazy law (**Compensation by Causal Measures** <Ref id="11.2.7.1" label="§11.2.7.1" />). The transport uses the undirected ground cost (**Metric Necessity** <Ref id="11.2.6" label="§11.2.6" />). The protocols are as follows. This numerical verification is based on the following protocols:
-
-1.  **Measure Initialization:** The algorithm dynamically calculates the lazy causal measures for a directed chain graph, explicitly enforcing boundary conditions.
-2.  **Wasserstein Solution:** The protocol solves the linear programming optimal transport problem to compute the exact Wasserstein distance between adjacent measures.
-3.  **Mass Balance Analysis:** The metric evaluates the excess mass vector to confirm the directional transport requirements identified in the proof.
-
-```python
-import numpy as np
-from scipy.optimize import linprog
-import networkx as nx
-
-def lazy_mu_dynamic(u, G, alpha=1.0/3.0, beta=1.0/3.0):
-    """
-    Computes μ_u dynamically based on graph topology.
-    Implements the Re-absorption Logic (Measure Validity §11.2.4).
-    """
-    N_plus = list(G.successors(u))
-    N_minus = list(G.predecessors(u))
-    n_plus = len(N_plus)
-    n_minus = len(N_minus)
-    
-    # Initialize dictionary
-    mu = {n: 0.0 for n in G.nodes()}
-    
-    # Self-mass (Present)
-    mu[u] += alpha
-    
-    # Future mass
-    if n_plus == 0:
-        mu[u] += beta
-    else:
-        for v in N_plus:
-            mu[v] += beta / n_plus
-            
-    # Past mass
-    if n_minus == 0:
-        mu[u] += beta
-    else:
-        for v in N_minus:
-            mu[v] += beta / n_minus
-            
-    return mu
-
-def w1_solve(mu1, mu2, dist_matrix, nodes):
-    """
-    Solves Optimal Transport problem given two measure dicts and distance matrix.
-    Returns the transport cost.
-    """
-    n = len(nodes)
-    c = dist_matrix.flatten()
-    
-    # Equality constraints (Marginals)
-    A_eq = np.zeros((2*n, n*n))
-    b_eq = np.zeros(2*n)
-    
-    # Source constraints
-    for i in range(n):
-        for j in range(n):
-            A_eq[i, i*n + j] = 1
-        b_eq[i] = mu1[nodes[i]]
-        
-    # Target constraints
-    for j in range(n):
-        for i in range(n):
-            A_eq[n+j, i*n + j] = 1
-        b_eq[n+j] = mu2[nodes[j]]
-        
-    bounds = [(0, None) for _ in range(n*n)]
-    
-    res = linprog(c, A_eq=A_eq, b_eq=b_eq, bounds=bounds, method='highs')
-    return res.fun
-
-def format_dict(d):
-    return {k: float(f"{v:.4f}") for k, v in d.items()}
-
-# --- Setup ---
-G = nx.DiGraph()
-G.add_edges_from([(0,1), (1,2)]) # 0=A, 1=B, 2=C
-nodes = [0, 1, 2]
-
-# Compute Measures
-mu_A = lazy_mu_dynamic(0, G)
-mu_B = lazy_mu_dynamic(1, G)
-
-# Compute Distance Matrix (Undirected Shortest Path)
-# d(A,B)=1, d(B,C)=1, d(A,C)=2
-dist_matrix = np.array([
-    [0, 1, 2],
-    [1, 0, 1],
-    [2, 1, 0]
-], dtype=float)
-
-# Solve
-w1_val = w1_solve(mu_A, mu_B, dist_matrix, nodes)
-K_val = 1 - w1_val
-
-# Verify Excess Mass (Proof Step IV)
-# Excess = mu_A - mu_B. Positive means "Source has extra", Negative means "Target needs mass".
-excess = {n: mu_A[n] - mu_B[n] for n in nodes}
-
-# --- Output ---
-print(f"Measure A (Origin): {format_dict(mu_A)}")
-print(f"Measure B (Center): {format_dict(mu_B)}")
-print(f"Excess Mass (A-B):  {format_dict(excess)}")
-print(f"Transport Cost W1:  {w1_val:.4f}")
-print(f"Curvature K(A,B):   {K_val:.4f}")
-
-# Verification Logic
-transport_verified = np.isclose(w1_val, 2.0/3.0)
-print(f"Verification Pass:  {transport_verified}")
-```
-
-**Simulation Results:**
-
-```text
-Measure A (Origin): {0: 0.6667, 1: 0.3333, 2: 0.0}
-Measure B (Center): {0: 0.3333, 1: 0.3333, 2: 0.3333}
-Excess Mass (A-B):  {0: 0.3333, 1: 0.0, 2: -0.3333}
-Transport Cost W1:  0.6667
-Curvature K(A,B):   0.3333
-Verification Pass:  True
-```
-
-**Conclusion:**
-
-The simulation provides exact confirmation of the analytical proof.
-Measures: `Measure A` shows the predicted heavy self-bias ($0.6667$) due to the empty past. `Measure B` is perfectly balanced.; Excess Mass: The explicit calculation of Excess Mass confirms Proof Step IV: there is a surplus of $+0.3333$ at Node 0 (A) and a deficit of $-0.3333$ at Node 2 (C). Node 1 (B) is balanced ($0.0$).; Cost: The solver confirms that moving this specific surplus to this specific deficit over a distance of 2 yields a total cost of $0.6667$.This checks the effect of different boundary and interior masses on the symmetric ground transport cost.
-
-**In Plain English:**  
-Section 11.2.7.2 formalizes the properties of the QBD calculation regarding compensation verification.
-
----
-
-### 11.2.7.3 Type-Theoretic Validation via Lean 4 Core {#11.2.7.3}
+### 11.2.7.2 Type-Theoretic Validation via Lean 4 Core {#11.2.7.2}
 
 :::note[**Lean 4 Encoding of Compensation by Causal Measures via Sector Recovery and Reversal Symmetry**]
 :::
@@ -1519,7 +1205,7 @@ end QBD.Ch11
 The Lean 4 Core kernel certifies that the labeled future sector uniquely identifies every directed edge while full edge reversal leaves the combined lazy measure and undirected metric strictly invariant. The explicit three-vertex chain calculation further confirms boundary-versus-interior weight asymmetry. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Compensation by Causal Measures** <Ref id="11.2.7" label="§11.2.7" />.
 
 **In Plain English:**  
-Section 11.2.7.3 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
+Section 11.2.7.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -3059,182 +2745,7 @@ Section 11.3.6.1 formalizes the properties of the QBD proof regarding action-com
 
 ---
 
-### 11.3.6.2 Calculation: Monotonicity Verification {#11.3.6.2}
-
-:::note[**Verification of Curvature Monotonicity via Graph Augmentation and Linear Programming**]
-:::
-
-Verification of the curvature monotonicity and scaling laws established by **Action-Complexity Proportionality** <Ref id="11.3.6.1" label="§11.3.6.1" /> is based on the following protocols:
-
-1.  **Measure Dilution Check:** The algorithm computes the lazy causal measures on the augmented graph to confirm positive shared mass across the added 3-cycle.
-2.  **Cost Contraction Check:** The protocol solves the optimal transport problem using linear programming to confirm a strict decrease in Wasserstein distance upon augmentation.
-3.  **Scaling Exponent Check:** The metric estimates the proportionality constant and scaling behavior in the sparse causal regime to validate the curvature monotonicity bounds.
-
-```python
-import numpy as np
-from scipy.optimize import linprog
-import networkx as nx
-
-def lazy_mu(u, G, alpha=1/3, beta=1/3):
-    """
-    Lazy causal measure μ_u (Measure Dilution (Phase 1) §11.3.3).
-    Reassigns β if empty; dilution post-add (n^-=n_u^- +1).
-    """
-    N_plus = list(G.successors(u))
-    N_minus = list(G.predecessors(u))
-    n_plus = len(N_plus)
-    n_minus = len(N_minus)
-    mu = {u: alpha}
-    if n_plus == 0:
-        mu[u] += beta
-    else:
-        for w in N_plus:
-            mu[w] = beta / n_plus
-    if n_minus == 0:
-        mu[u] += beta
-    else:
-        for w in N_minus:
-            mu[w] = beta / n_minus
-    return mu
-
-def w1_linprog(mu_source, mu_target, dist_dict, nodes):
-    """
-    W_1 via linprog (Cost Contraction (Phase 3) §11.3.5: Cost Contraction).
-    """
-    n = len(nodes)
-    c = []
-    inf_indices = []
-    idx = 0
-    # Construct cost vector
-    for i, x in enumerate(nodes):
-        for j, y in enumerate(nodes):
-            d = dist_dict.get((x, y), np.inf)
-            if np.isinf(d):
-                inf_indices.append(idx)
-                c.append(1e6)
-            else:
-                c.append(d)
-            idx += 1
-    c = np.array(c)
-    
-    # Equality constraints for marginals
-    A_eq = np.zeros((2*n, n**2))
-    b_eq = np.zeros(2*n)
-    for i in range(n):
-        for j in range(n):
-            A_eq[i, i*n + j] = 1
-        b_eq[i] = mu_source.get(nodes[i], 0)
-    for k in range(n):
-        for i in range(n):
-            A_eq[n + k, i*n + k] = 1
-        b_eq[n + k] = mu_target.get(nodes[k], 0)
-        
-    bounds = [(0, None) for _ in range(n**2)]
-    
-    # Infinite distance constraints (if any)
-    if inf_indices:
-        A_ub = np.zeros((len(inf_indices), n**2))
-        for row, col in enumerate(inf_indices):
-            A_ub[row, col] = 1
-        b_ub = np.zeros(len(inf_indices))
-    else:
-        A_ub, b_ub = None, None
-        
-    res = linprog(c, A_eq=A_eq, b_eq=b_eq, bounds=bounds, A_ub=A_ub, b_ub=b_ub, method='highs')
-    
-    if not res.success: return np.inf
-    return res.fun
-
-def format_dict(d):
-    return {k: round(v, 4) for k, v in d.items()}
-
-# --- Simulation Setup ---
-alpha = 1/3
-beta = 1/3
-nodes = [0,1,2]
-
-# G0: Chain 0→1→2 
-# (Measure Dilution (Phase 1) §11.3.3 Pre-state: Disjoint neighborhoods)
-G0 = nx.DiGraph([(0,1), (1,2)])
-mu0_pre = lazy_mu(0, G0)
-mu1_pre = lazy_mu(1, G0)
-dist = {(0,0):0, (0,1):1, (0,2):2, (1,0):1, (1,1):0, (1,2):1, (2,0):2, (2,1):1, (2,2):0}
-w1_pre = w1_linprog(mu0_pre, mu1_pre, dist, nodes)
-K_pre = 1 - w1_pre
-
-# G1: Add cycle 2→0 
-# (Measure Dilution (Phase 1) §11.3.3 Post-state: Shared mass at node 2)
-G1 = G0.copy()
-G1.add_edge(2, 0)
-mu0_post = lazy_mu(0, G1)
-mu1_post = lazy_mu(1, G1)
-w1_post = w1_linprog(mu0_post, mu1_post, dist, nodes)
-K_post = 1 - w1_post
-
-# --- Verification Logic ---
-# 1. Verify Shared Mass (Measure Dilution (Phase 1) §11.3.3)
-m_w = min(mu0_post.get(2,0), mu1_post.get(2,0))
-dilution_verified = (m_w > 0)
-
-# 2. Verify Strict Inequality (Cost Contraction (Phase 3) §11.3.5)
-contraction_verified = (w1_post < w1_pre - 1e-6) # explicit tolerance
-
-# 3. Verify Sparse Scaling (Corollary 11.3.6)
-m_w_sparse = beta / (0.087 + 1)  # Ch. 5 deg≈0.087 dilution
-delta_k_sparse = m_w_sparse * 1.2  # Est save ~1.2 avg \bar{d}
-
-# --- Output ---
-print(f"--- State G0 (Pre-Nucleation) ---")
-print(f"μ_u (0): {format_dict(mu0_pre)}")
-print(f"μ_v (1): {format_dict(mu1_pre)}")
-print(f"W1_pre:  {w1_pre:.4f}")
-print(f"K_pre:   {K_pre:.4f}\n")
-
-print(f"--- State G1 (Post-Nucleation) ---")
-print(f"μ_u (0): {format_dict(mu0_post)}")
-print(f"μ_v (1): {format_dict(mu1_post)}")
-print(f"W1_post: {w1_post:.4f}")
-print(f"K_post:  {K_post:.4f}\n")
-
-print(f"--- Verification Results ---")
-print(f"1. Measure Dilution (Phase 1) (§11.3.3) (Shared Mass > 0):   {dilution_verified} (m_w = {m_w:.4f})")
-print(f"2. Cost Contraction (Phase 3) (§11.3.5) (W1_post < W1_pre):  {contraction_verified} (ΔK = {K_post - K_pre:.4f})")
-print(f"3. Corollary 11.3.6 (Sparse Scaling): c ≈ {delta_k_sparse:.4f} (per cycle)")
-```
-
-**Simulation Results:**
-
-```text
---- State G0 (Pre-Nucleation) ---
-μ_u (0): {0: 0.6667, 1: 0.3333}
-μ_v (1): {1: 0.3333, 2: 0.3333, 0: 0.3333}
-W1_pre:  0.6667
-K_pre:   0.3333
-
---- State G1 (Post-Nucleation) ---
-μ_u (0): {0: 0.3333, 1: 0.3333, 2: 0.3333}
-μ_v (1): {1: 0.3333, 2: 0.3333, 0: 0.3333}
-W1_post: 0.0000
-K_post:  1.0000
-
---- Verification Results ---
-1. Measure Dilution (Phase 1) (§11.3.3) (Shared Mass > 0):   True (m_w = 0.3333)
-2. Cost Contraction (Phase 3) (§11.3.5) (W1_post < W1_pre):  True (ΔK = 0.6667)
-3. Corollary 11.3.6 (Sparse Scaling): c ≈ 0.3680 (per cycle)
-```
-
-**Conclusion:**
-
-The fixture closes the existing chain $0\to1\to2$ with $2\to0$. The two post-update laws are equal, so the Wasserstein cost on the tracked edge drops from $2/3$ to zero and its curvature increases by $2/3$.
-
-The separate sparse estimate uses the assigned dilution and transport factors, giving $1.2(1/3)/(1+0.087)\simeq0.3680$. The action comparison would additionally require the contributions of the other affected edges (**Action-Complexity Proportionality** <Ref id="11.3.6" label="§11.3.6" />). The numerical results validate the derivation in the Proof.
-
-**In Plain English:**  
-Section 11.3.6.2 formalizes the properties of the QBD calculation regarding monotonicity verification.
-
----
-
-### 11.3.6.3 Type-Theoretic Validation via Lean 4 and Mathlib {#11.3.6.3}
+### 11.3.6.2 Type-Theoretic Validation via Lean 4 and Mathlib {#11.3.6.2}
 
 :::note[**Lean 4 Encoding of Action-Complexity Proportionality via Oriented Double-Star Action Increment**]
 :::
@@ -3500,7 +3011,7 @@ end QBDMathlib.Ch11
 The Lean 4 kernel with Mathlib verifies the exact curvature contributions of the two new edges and all adjacent leaf edges, proving that the net discrete Einstein-Hilbert action increment exceeds $2/3$ for every $(p, q)$. Measure-theoretic integration further certifies that the strict $2/3$ lower bound persists over arbitrary probability ensembles. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Action-Complexity Proportionality** <Ref id="11.3.6" label="§11.3.6" />.
 
 **In Plain English:**  
-Section 11.3.6.3 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
+Section 11.3.6.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 

@@ -1,7 +1,0 @@
-entropy   catalytic coefficient
-0.00      0.000000000
-0.25      0.284025417
-0.50      0.648721271
-0.75      1.117000017
-1.00      1.718281828
-All coefficients lie in [0, e-1] and below 3.

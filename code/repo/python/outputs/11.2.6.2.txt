@@ -1,3 +1,0 @@
-Undirected W1 (A -> B):   0.6667
-Directed Fwd W1 (A -> B): 0.6667
-Directed Rev W1 (B -> A): inf

@@ -757,90 +757,7 @@ Section 9.1.5 formalizes the properties of the QBD proof regarding minimal gut u
 
 ---
 
-### 9.1.5.1 Calculation: Anomaly Check Verification {#9.1.5.1}
-
-:::note[**Computational Verification of Cubic Anomaly Cancellation due to SU(5) Representations**]
-:::
-
-Verification of the anomaly freedom condition established in the **Minimal GUT Uniqueness** <Ref id="9.1.5" label="§9.1.5" /> is based on the following protocols:
-
-1.  **Coefficient Definition:** The algorithm defines the symbolic anomaly coefficients for $SU(N)$ representations, where the fundamental has weight $A=1$, the antifundamental $A=-1$, and the antisymmetric tensor $A = N-4$.
-2.  **Substitution:** The protocol substitutes $N=5$ into the symbolic expressions to derive the specific coefficients for the $\mathbf{\bar{5}}$ and $\mathbf{10}$ representations.
-3.  **Summation:** The simulation computes the total anomaly $\Sigma A = A(\mathbf{\bar{5}}) + A(\mathbf{10})$ to verify that the net result vanishes identically. This verifies the result established in  **Minimal GUT Uniqueness** <Ref id="9.1.5" label="§9.1.5" />.
-
-```python
-import sympy as sp
-
-def verify_su5_anomaly_cancellation():
-    """
-    Verification of Cubic Anomaly Cancellation in Minimal SU(5)
-
-    The anomaly coefficient A(R) for a representation R in SU(N) is:
-    - A(fund) = 1
-    - A(antifund) = -1
-    - A(antisymmetric 2-tensor) = N - 4
-
-    For SU(5), the fermion generation fits into \bar{5} + 10.
-    We compute A(\bar{5}) + A(10) and confirm exact cancellation.
-    """
-    print("=" * 70)
-    print("COMPUTATIONAL VERIFICATION: SU(5) ANOMALY CANCELLATION")
-    print("Minimal Chiral Generation in \\bar{5} ⊕ 10 Representations")
-    print("=" * 70)
-
-    # Symbolic definition
-    N = sp.symbols('N', integer=True, positive=True)
-    A_fund = 1
-    A_antifund = -sp.Integer(1)
-    A_antisym = N - 4
-
-    # Evaluate at N=5 (SU(5))
-    N_val = 5
-    A_5bar = A_antifund
-    A_10 = A_antisym.subs(N, N_val)
-
-    total = A_5bar + A_10
-
-    print(f"\nAnomaly Coefficients (SU(5)):")
-    print(f"  A(\\bar{{5}})   = {A_5bar}")
-    print(f"  A(10)        =  {A_10}")
-    print(f"  Total        =  {total}")
-    print("-" * 50)
-
-    if total == 0:
-        print("RESULT: Exact cancellation confirmed.")
-    else:
-        print("RESULT: Anomaly detected – invalid unification.")
-
-if __name__ == "__main__":
-    verify_su5_anomaly_cancellation()
-```
-
-**Simulation Results:**
-
-```text
-======================================================================
-COMPUTATIONAL VERIFICATION: SU(5) ANOMALY CANCELLATION
-Minimal Chiral Generation in \bar{5} ⊕ 10 Representations
-======================================================================
-
-Anomaly Coefficients (SU(5)):
-  A(\bar{5})   = -1
-  A(10)        =  1
-  Total        =  0
---------------------------------------------------
-RESULT: Exact cancellation confirmed.
-```
-
-**Conclusion:**
-The symbolic evaluation yields $A(\mathbf{\bar{5}}) = -1$ and $A(\mathbf{10}) = 1$. The summation results in a total anomaly of exactly 0. This confirms that the combination of the antifundamental and antisymmetric tensor representations in $SU(5)$ satisfies the renormalizability constraint without requiring additional mirror fermions.
-
-**In Plain English:**  
-Section 9.1.5.1 formalizes the properties of the QBD calculation regarding anomaly check verification.
-
----
-
-### 9.1.5.2 Type-Theoretic Validation via Lean 4 and Mathlib {#9.1.5.2}
+### 9.1.5.1 Type-Theoretic Validation via Lean 4 and Mathlib {#9.1.5.1}
 
 :::note[**Lean 4 Encoding of Minimal GUT Uniqueness via Cartan Rank, Weyl Actions, and Cubic Traces**]
 :::
@@ -927,7 +844,7 @@ end QBDMathlib.Ch09
 Lean certifies the trace identity from the dual matrix and the exterior action expressed in its basis. See **Minimal GUT Uniqueness** <Ref id="9.1.5" label="§9.1.5" />.
 
 **In Plain English:**  
-Section 9.1.5.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
+Section 9.1.5.1 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -1606,150 +1523,7 @@ Section 9.2.7.1 formalizes the properties of the QBD proof regarding diagonal en
 
 ---
 
-### 9.2.7.2 Calculation: Diagonal Intertwining on Both Encodings {#9.2.7.2}
-
-:::note[**Verification of Diagonal Intertwining on Both Encodings via Exact Arithmetic**]
-:::
-
-Verification of the relations established in the **Diagonal Encoded Action** <Ref id="9.2.7.1" label="§9.2.7.1" /> is based on the following protocols: The graph inputs are exactly the two defined candidate word families (**Candidate Ribbon Encoding** <Ref id="9.2.2" label="§9.2.2" />). This numerical verification is based on the following protocols:
-
-1.  **Encoding:** The standalone calculation builds the five $35$-vertex occupation patch graphs and the five $130$-vertex signed-rung graphs with active bits defined relative to the baseline `0x99`.
-2.  **Comparison:** Exact sparse matrix and rational evaluations check $\widehat N_r|G_j\rangle = \delta_{rj}|G_j\rangle$ and verify the intertwining identities $\widehat Z_k W = W Z_k$ across all four adjacent pairs $k = 1, \ldots, 4$.
-3.  **Certification:** The recorded counts confirm exact diagonal intertwining on both encodings while leaving physical Hamiltonian admission as a separate hypothesis.
-
-```python
-# §9.2.7.2 — Diagonal action and intertwining on occupation and rung encodings
-# Checks: N_r |G_j> = delta_{rj} |G_j> and Z_hat_k W = W Z_k on both encodings.
-from fractions import Fraction
-import networkx as nx
-from sympy import SparseMatrix, zeros
-
-
-class RibbonPatch:
-    def background(self):
-        graph = nx.DiGraph()
-        graph.add_nodes_from(range(35))
-        graph.add_edges_from(
-            ((7 * r + t, 7 * r + t + 1) for r in range(5) for t in range(6)), H=0
-        )
-        graph.add_edges_from(((7 * r, 7 * (r + 1)) for r in range(4)), H=0)
-        return graph
-
-    def graph(self, mask):
-        graph = self.background()
-        faces = [(r, t) for r in range(5) for t in range(4)]
-        faces += [(r, 4) for r in range(5) if mask & (1 << r)]
-        for r, t in faces:
-            u, v = 7 * r + t + 2, 7 * r + t
-            stamp = 1 + max((d["H"] for _, _, d in graph.in_edges(u, data=True)), default=0)
-            graph.add_edge(u, v, H=stamp)
-        return graph
-
-
-def encode_five_states(marked):
-    graph = nx.DiGraph()
-    graph.add_nodes_from(range(130))
-    paths = {
-        0: (0, 10, 11),
-        1: (1, 12, 13),
-        2: (2, 14, 15, 16, 17, 18, 19),
-        3: (3, 20, 21, 22, 23, 24, 25),
-    }
-    local = [(2, 6), (6, 7), (7, 3), (6, 0), (6, 1), (7, 8), (8, 4), (7, 9), (9, 5)]
-    local += [(a, b) for path in paths.values() for a, b in zip(path, path[1:])]
-    for r in range(5):
-        off = 26 * r
-        graph.add_edges_from(((off + a, off + b) for a, b in local), H=0)
-        if r:
-            graph.add_edge(off - 26 + 6, off + 6, H=0)
-
-    def add(u, v):
-        stamp = 1 + max((d["H"] for _, _, d in graph.in_edges(u, data=True)), default=0)
-        graph.add_edge(u, v, H=stamp)
-
-    for r in range(5):
-        off = 26 * r
-        for u, v in ((3, 6), (7, 2), (4, 7), (5, 7)):
-            add(off + u, off + v)
-        for port in (1, 3):
-            path = paths[port]
-            for k in range(len(path) - 1, 1, -2):
-                add(off + path[k], off + path[k - 2])
-        for inputs, outputs in (((0, 1), (2, 3)), ((2, 3), (4, 5))):
-            targets = outputs[::-1] if r == marked else outputs
-            for u, v in zip(inputs, targets):
-                add(off + u, off + v)
-    return graph
-
-
-BASE_PATTERN = sum(0x99 << (8 * r) for r in range(5))
-ACTIVE_EDGES = tuple(
-    (26 * r + a, 26 * r + b)
-    for r in range(5)
-    for a, b in ((0, 2), (0, 3), (1, 2), (1, 3), (2, 4), (2, 5), (3, 4), (3, 5))
-)
-
-
-def rung_occupation(word, module):
-    return sum(
-        (
-            Fraction(1 - ((-1) ** ((BASE_PATTERN >> bit) & 1)) * ((-1) ** ((word >> bit) & 1)), 2)
-            for bit in range(8 * module, 8 * module + 8)
-        ),
-        Fraction(),
-    ) / 8
-
-
-patch = RibbonPatch()
-w_occ = SparseMatrix(32, 5, {(1 << r, r): 1 for r in range(5)})
-for j in range(5):
-    g_occ = patch.graph(1 << j)
-    assert g_occ.number_of_nodes() == 35
-    occ_vec = [int(g_occ.has_edge(7 * r + 6, 7 * r + 4)) for r in range(5)]
-    assert occ_vec == [int(r == j) for r in range(5)]
-
-for k in range(4):
-    nk = SparseMatrix(32, 32, {(w, w): 1 for w in range(32) if w & (1 << k)})
-    nk1 = SparseMatrix(32, 32, {(w, w): 1 for w in range(32) if w & (1 << (k + 1))})
-    z_mat = zeros(5)
-    z_mat[k, k], z_mat[k + 1, k + 1] = 1, -1
-    assert (nk - nk1) * w_occ == w_occ * z_mat
-
-rung_words = []
-for j in range(5):
-    g_rung = encode_five_states(j)
-    assert g_rung.number_of_nodes() == 130
-    word = sum(1 << bit for bit, edge in enumerate(ACTIVE_EDGES) if g_rung.has_edge(*edge))
-    assert (word ^ BASE_PATTERN) == (0xFF << (8 * j))
-    rung_words.append(word)
-    assert [rung_occupation(word, r) for r in range(5)] == [int(r == j) for r in range(5)]
-
-for k in range(4):
-    assert [rung_occupation(w, k) - rung_occupation(w, k + 1) for w in rung_words] == [
-        int(j == k) - int(j == k + 1) for j in range(5)
-    ]
-
-print("encoding   | vertices | selected states | intertwining pairs")
-print("occupation | 35       | 5               | 4")
-print("rung       | 130      | 5               | 4")
-```
-
-**Simulation Results:**
-```text
-encoding   | vertices | selected states | intertwining pairs
-occupation | 35       | 5               | 4
-rung       | 130      | 5               | 4
-```
-
-**Conclusion:**
-Both the $35$-vertex occupation family and the $130$-vertex signed-rung family exhibit exact occupation eigenvalues $\delta_{rj}$ across all five selected configurations and satisfy $\widehat Z_k W = W Z_k$ across all four adjacent pairs. The recorded exact values validate the diagonal intertwining derivation in the proof.
-
-**In Plain English:**  
-Section 9.2.7.2 formalizes the properties of the QBD calculation regarding diagonal intertwining on both encodings.
-
----
-
-### 9.2.7.3 Type-Theoretic Validation via Lean 4 Core {#9.2.7.3}
+### 9.2.7.2 Type-Theoretic Validation via Lean 4 Core {#9.2.7.2}
 
 :::note[**Lean 4 Encoding of Diagonal Encoded Action via Occupation and Rung-Word Intertwining**]
 :::
@@ -1860,6 +1634,118 @@ theorem diagonal_intertwining (e : Encoding Word) (k : Fin 4) (v : State (Fin 5)
     simp [diagonal, encode_apply, imbalance, logicalImbalance, e.occupancy_word]
   · simp [diagonal, encode, h]
 
+-- Directed edge predicate of the 35-vertex 5-ribbon occupation graph.
+def occEdge (j : Fin 5) (u v : Fin 35) : Bool :=
+  let r := u.val / 7
+  let t := u.val % 7
+  let bgChain := t < 6 && v.val == u.val + 1
+  let bgBridge := r < 4 && t == 0 && v.val == 7 * (r + 1)
+  let fixedFace := 2 ≤ t && t < 6 && v.val + 2 == u.val
+  let markedFace := r == j.val && t == 6 && v.val == 7 * r + 4
+  bgChain || bgBridge || fixedFace || markedFace
+
+-- Readout of the 5-bit occupation word from the active faces of a 35-vertex graph.
+def occReadout (e : Fin 35 → Fin 35 → Bool) : OccupationWord :=
+  fun r => e ⟨7 * r.val + 6, by omega⟩ ⟨7 * r.val + 4, by omega⟩
+
+-- Local background directed edges inside one 26-vertex rung gadget block.
+def rungLocalEdges : List (Nat × Nat) :=
+  [(2, 6), (6, 7), (7, 3), (6, 0), (6, 1), (7, 8), (8, 4), (7, 9), (9, 5),
+   (0, 10), (10, 11), (1, 12), (12, 13),
+   (2, 14), (14, 15), (15, 16), (16, 17), (17, 18), (18, 19),
+   (3, 20), (20, 21), (21, 22), (22, 23), (23, 24), (24, 25)]
+
+-- Fixed feedback directed edges inside one 26-vertex rung gadget block.
+def rungFeedbackEdges : List (Nat × Nat) :=
+  [(3, 6), (7, 2), (4, 7), (5, 7), (13, 1), (25, 23), (23, 21), (21, 3)]
+
+-- Active (switched) vertex pair inside a 26-vertex block for each rung readout bit.
+def rungActivePair : Fin 8 → Nat × Nat
+  | 0 => (0, 2) | 1 => (0, 3) | 2 => (1, 2) | 3 => (1, 3)
+  | 4 => (2, 4) | 5 => (2, 5) | 6 => (3, 4) | 7 => (3, 5)
+
+-- Directed edge predicate of the 130-vertex signed-rung graph for basis state j.
+def rungEdge (j : Fin 5) (u v : Fin 130) : Bool :=
+  let r := u.val / 26
+  let a := u.val % 26
+  let sameBlock := v.val / 26 == r
+  let b := v.val % 26
+  let bridge := r < 4 && a == 6 && v.val == 26 * (r + 1) + 6
+  let localOrFb := sameBlock &&
+    (rungLocalEdges.contains (a, b) || rungFeedbackEdges.contains (a, b))
+  let switched :=
+    if r == j.val then [(0, 3), (1, 2), (2, 5), (3, 4)]
+    else [(0, 2), (1, 3), (2, 4), (3, 5)]
+  let active := sameBlock && switched.contains (a, b)
+  bridge || localOrFb || active
+
+-- Readout of the 5x8-bit rung word from the active edges of a 130-vertex graph.
+def rungReadout (e : Fin 130 → Fin 130 → Bool) : RungWord :=
+  fun r m =>
+    have hp : (rungActivePair m).1 < 26 ∧ (rungActivePair m).2 < 26 := by
+      revert m; decide
+    e ⟨26 * r.val + (rungActivePair m).1, by omega⟩
+      ⟨26 * r.val + (rungActivePair m).2, by omega⟩
+
+/-- Reading the active faces of the 35-vertex occupation graph recovers `occupationWord j`. -/
+theorem occ_readout_eq (j : Fin 5) : occReadout (occEdge j) = occupationWord j := by
+  funext r
+  revert j r
+  decide
+
+/-- Reading the active edges of the 130-vertex signed-rung graph recovers `rungWord j`. -/
+theorem rung_readout_eq (j : Fin 5) : rungReadout (rungEdge j) = rungWord j := by
+  funext r m
+  revert j r m
+  decide
+
+/-- XORing the 130-vertex rung readout with the reference pattern `0x99` isolates state `j`. -/
+theorem rung_readout_xor_reference (j r : Fin 5) (m : Fin 8) :
+    xor (rungReadout (rungEdge j) r m) (referenceBit m) = marked r j := by
+  rw [rung_readout_eq, rungWord]
+  cases referenceBit m <;> cases marked r j <;> rfl
+
+/-- The occupation number operator acts as `δ_{r,j}` on the 35-vertex graph readout. -/
+theorem occ_graph_number (r j : Fin 5) :
+    occupationNumber r (occReadout (occEdge j)) = if r = j then 1 else 0 := by
+  rw [occ_readout_eq, occupation_number_word]
+
+/-- The rung number operator acts as `δ_{r,j}` on the 130-vertex graph readout. -/
+theorem rung_graph_number (r j : Fin 5) :
+    rungNumber r (rungReadout (rungEdge j)) = if r = j then 1 else 0 := by
+  rw [rung_readout_eq, rung_number_word]
+
+/-- Diagonal occupation action on the 35-vertex graph basis ket yields eigenvalue `δ_{r,j}`. -/
+theorem occ_graph_ket [DecidableEq OccupationWord] (r j : Fin 5) :
+    diagonal (occupationEncoding.occupancy r) (ket (occReadout (occEdge j))) =
+      fun w => (if r = j then 1 else 0) * ket (occReadout (occEdge j)) w := by
+  rw [occ_readout_eq]
+  exact occupation_ket occupationEncoding r j
+
+/-- Diagonal rung action on the 130-vertex graph basis ket yields eigenvalue `δ_{r,j}`. -/
+theorem rung_graph_ket [DecidableEq RungWord] (r j : Fin 5) :
+    diagonal (rungEncoding.occupancy r) (ket (rungReadout (rungEdge j))) =
+      fun w => (if r = j then 1 else 0) * ket (rungReadout (rungEdge j)) w := by
+  rw [rung_readout_eq]
+  exact occupation_ket rungEncoding r j
+
+/-- Imbalance on the 35-vertex graph readout matches the logical operator `Z_k`. -/
+theorem occ_graph_imbalance (k : Fin 4) (j : Fin 5) :
+    imbalance occupationEncoding k (occReadout (occEdge j)) = logicalImbalance k j := by
+  rw [occ_readout_eq]
+  simp [imbalance, logicalImbalance, occupationEncoding, occupation_number_word]
+
+/-- Imbalance on the 130-vertex graph readout matches the logical operator `Z_k`. -/
+theorem rung_graph_imbalance (k : Fin 4) (j : Fin 5) :
+    imbalance rungEncoding k (rungReadout (rungEdge j)) = logicalImbalance k j := by
+  rw [rung_readout_eq]
+  simp [imbalance, logicalImbalance, rungEncoding, rung_number_word]
+
+#print axioms occ_readout_eq
+#print axioms rung_readout_eq
+#print axioms occ_graph_ket
+#print axioms rung_graph_ket
+
 end QBD.Ch09
 ```
 
@@ -1868,7 +1754,7 @@ end QBD.Ch09
 The machine-checked proofs verify exact occupation-number and rung-number evaluations and establish diagonal intertwining between the occupation-word and rung-word encodings. Continuous complex phase-gate exponentials are certified via Mathlib. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the diagonal-action claims of **Diagonal Encoded Action** <Ref id="9.2.7" label="§9.2.7" />.
 
 **In Plain English:**  
-Section 9.2.7.3 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
+Section 9.2.7.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -2040,95 +1926,7 @@ Section 9.2.8.1 formalizes the properties of the QBD proof regarding diagonal se
 
 ---
 
-### 9.2.8.2 Calculation: Zero Off-Code Action {#9.2.8.2}
-
-:::note[**Verification of Zero Off-Code Action via Exact Arithmetic**]
-:::
-
-Verification of the relations established in the **Diagonal Sector Preservation** <Ref id="9.2.8.1" label="§9.2.8.1" /> is based on the following protocols: The zero-leakage calculation uses the same five selected words and isometry (**Candidate Ribbon Encoding** <Ref id="9.2.2" label="§9.2.2" />). This numerical verification is based on the following protocols:
-
-1.  **Encoding:** The standalone calculation fixes the $5$-state isometry $W$ and projector $P_5 = WW^\dagger$ over the $32$-dimensional occupation register alongside the five $40$-bit rung codewords.
-2.  **Comparison:** Exact symbolic arithmetic evaluates $(I - P_5)\widehat Z_k W = 0$, $[P_5, \widehat Z_k] = 0$, and $e^{it\widehat Z_k}W = W e^{itZ_k}$ on the occupation register, and verifies operator bounds and off-code orthogonality across single-bit flip perturbations of the rung codewords.
-3.  **Certification:** The recorded zero off-code leakage and unitary sector preservation confirm the invariance claim while leaving physical Hamiltonian admission as a separate hypothesis.
-
-```python
-# §9.2.8.2 — Diagonal sector preservation and zero off-code action
-# Checks: W†W = I_5, (I - P_5) Z_hat_k W = 0, [P_5, Z_hat_k] = 0, and e^{it Z_hat_k} W = W e^{it Z_k}.
-from fractions import Fraction
-from sympy import I, Rational, SparseMatrix, diag, exp, eye, zeros
-
-w_occ = SparseMatrix(32, 5, {(1 << r, r): 1 for r in range(5)})
-assert w_occ.H * w_occ == eye(5)
-p5 = w_occ * w_occ.H
-assert p5 * p5 == p5 and p5.H == p5
-i32 = eye(32)
-assert (i32 - p5) * w_occ == zeros(32, 5)
-
-t_param = Rational(1, 3)
-for k in range(4):
-    z_hat = SparseMatrix(
-        32,
-        32,
-        {(w, w): ((w >> k) & 1) - ((w >> (k + 1)) & 1) for w in range(32)},
-    )
-    z_sub = zeros(5)
-    z_sub[k, k], z_sub[k + 1, k + 1] = 1, -1
-    assert (i32 - p5) * z_hat * w_occ == zeros(32, 5)
-    assert (i32 - p5) * z_hat * p5 == zeros(32, 32)
-    assert p5 * z_hat - z_hat * p5 == zeros(32, 32)
-    u_hat = diag(*[exp(I * t_param * z_hat[w, w]) for w in range(32)])
-    u_sub = diag(*[exp(I * t_param * z_sub[j, j]) for j in range(5)])
-    assert u_hat * w_occ == w_occ * u_sub
-    assert (i32 - p5) * u_hat * w_occ == zeros(32, 5)
-
-BASE = sum(0x99 << (8 * r) for r in range(5))
-codewords = [BASE ^ (0xFF << (8 * j)) for j in range(5)]
-assert len(set(codewords)) == 5
-
-
-def z_imb_eigenval(word, k):
-    def occ(mod):
-        return sum(
-            Fraction(1 - ((-1) ** (((BASE >> b) & 1) + ((word >> b) & 1))), 2)
-            for b in range(8 * mod, 8 * mod + 8)
-        ) / 8
-
-    res = occ(k) - occ(k + 1)
-    assert -1 <= res <= 1
-    return res
-
-
-for k in range(4):
-    for j, w in enumerate(codewords):
-        val = z_imb_eigenval(w, k)
-        assert val == int(j == k) - int(j == k + 1)
-        for bit in range(40):
-            # Off-code single-bit flip is orthogonal to every codeword; diagonal action vanishes.
-            off_word = w ^ (1 << bit)
-            assert off_word not in codewords
-            assert z_imb_eigenval(off_word, k) >= -1
-
-print("encoding   | adjacent imbalances | off-code leakage | unitary sector invariant")
-print("occupation | 4                   | 0                | true")
-print("rung       | 4                   | 0                | true")
-```
-
-**Simulation Results:**
-```text
-encoding   | adjacent imbalances | off-code leakage | unitary sector invariant
-occupation | 4                   | 0                | true
-rung       | 4                   | 0                | true
-```
-
-**Conclusion:**
-All four adjacent imbalances exhibit zero off-code leakage, commute with $P_5$, and preserve the encoded subspace under unitary evolution across both candidate families. The recorded exact values validate the sector-preservation derivation in the proof.
-
-**In Plain English:**  
-Section 9.2.8.2 formalizes the properties of the QBD calculation regarding zero off-code action.
-
----
-
-### 9.2.8.3 Type-Theoretic Validation via Lean 4 Core {#9.2.8.3}
+### 9.2.8.2 Type-Theoretic Validation via Lean 4 Core {#9.2.8.2}
 
 :::note[**Lean 4 Encoding of Diagonal Sector Preservation via Idempotent Code Projection**]
 :::
@@ -2174,7 +1972,7 @@ end QBD.Ch09
 The machine-checked proofs confirm idempotence of the code-sector projector and prove exact vanishing of diagonal encoded operators off the logical codespace. Off-diagonal control compression is certified via Mathlib. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the sector-preservation claims of **Diagonal Sector Preservation** <Ref id="9.2.8" label="§9.2.8" />.
 
 **In Plain English:**  
-Section 9.2.8.3 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
+Section 9.2.8.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -2286,58 +2084,7 @@ Section 9.2.9.1 formalizes the properties of the QBD proof regarding constraint 
 
 ---
 
-### 9.2.9.2 Calculation: Signed Stabilizer Commutation {#9.2.9.2}
-
-:::note[**Verification of Signed Stabilizer Commutation via Exact Arithmetic**]
-:::
-
-Verification of the relations established in the **Constraint Compatibility** <Ref id="9.2.9.1" label="§9.2.9.1" /> is based on the following protocols: The reference signs and module words are fixed by the candidate data (**Candidate Ribbon Encoding** <Ref id="9.2.2" label="§9.2.2" />). This numerical verification is based on the following protocols:
-
-1.  **Encoding:** The standalone calculation fixes the five signed-rung codewords relative to `0x99` and constructs all $35$ signed stabilizer checks $S_{rm}$.
-2.  **Comparison:** Bitwise parity evaluation tests $S_{rm}|G_j\rangle = +|G_j\rangle$ across all five codewords and checks Pauli-$Z$ XOR commutativity across all $40$ edge bits.
-3.  **Certification:** The exact $+1$ eigenvalues and vanishing bitwise XOR commutators confirm stabilizer compatibility while leaving physical Hamiltonian admission as a separate hypothesis.
-
-```python
-# §9.2.9.2 — Signed stabilizer eigenvalues and Z-character commutation
-# Checks: S_rm |G_j> = +|G_j> for all 35 signed checks and [S_rm, Z_hat_k] = 0 on all 40 bits.
-BASE = sum(0x99 << (8 * r) for r in range(5))
-CODEWORDS = [BASE ^ (0xFF << (8 * j)) for j in range(5)]
-CHECKS = tuple((1 << (8 * r)) | (1 << (8 * r + m)) for r in range(5) for m in range(1, 8))
-assert len(CHECKS) == 35
-
-
-def signed_check(word, row):
-    return (-1) ** ((BASE & row).bit_count() + (word & row).bit_count())
-
-
-for word in CODEWORDS:
-    assert all(signed_check(word, row) == 1 for row in CHECKS)
-
-# Z_hat_k spans single-bit Zs while S_rm is a signed pair Z_a Z_b.
-# Bitwise XOR commutativity across 40 bits gives [S_rm, Z_hat_k] = 0 on 2^40 states.
-for row in CHECKS:
-    for bit in range(40):
-        assert (row ^ (1 << bit)) == ((1 << bit) ^ row)
-
-print("signed_checks | codeword_eigenvalue | bit_xor_commutator | ambient_basis_scope")
-print(f"{len(CHECKS):<13} | +1                  | 0                  | all 2^40 words")
-```
-
-**Simulation Results:**
-```text
-signed_checks | codeword_eigenvalue | bit_xor_commutator | ambient_basis_scope
-35            | +1                  | 0                  | all 2^40 words
-```
-
-**Conclusion:**
-All $35$ signed checks yield eigenvalue $+1$ on every selected codeword and commute identically with single-edge Pauli-$Z$ factors across all $40$ bits, proving exact commutation with $\widehat Z_k$ on all $2^{40}$ basis states. The recorded exact values validate the compatibility derivation in the proof.
-
-**In Plain English:**  
-Section 9.2.9.2 formalizes the properties of the QBD calculation regarding signed stabilizer commutation.
-
----
-
-### 9.2.9.3 Type-Theoretic Validation via Lean 4 Core {#9.2.9.3}
+### 9.2.9.2 Type-Theoretic Validation via Lean 4 Core {#9.2.9.2}
 
 :::note[**Lean 4 Encoding of Constraint Compatibility via Signed Rung-Check Commutation**]
 :::
@@ -2392,7 +2139,7 @@ end QBD.Ch09
 The machine-checked proofs establish commutation of diagonal actions with validity predicates, confirm $+1$ signed-check eigenvalues on encoded rung words, and certify signed stabilizer compatibility. Physical noisy-channel error rates remain outside this discrete stabilizer module. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the compatibility claims of **Constraint Compatibility** <Ref id="9.2.9" label="§9.2.9" />.
 
 **In Plain English:**  
-Section 9.2.9.3 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
+Section 9.2.9.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -2819,106 +2566,7 @@ Section 9.2.11.1 formalizes the properties of the QBD proof regarding closed lie
 
 ---
 
-### 9.2.11.2 Calculation: Exact SU(5) Closure {#9.2.11.2}
-
-:::note[**Verification of Exact SU(5) Closure via Exact Arithmetic**]
-:::
-
-Verification of the relations established in the **Closed Lie Algebra** <Ref id="9.2.11.1" label="§9.2.11.1" /> is based on the following protocols: The input is the enlarged adjacent matrix family at five coordinates (**Adjacent Generator Family** <Ref id="8.2.1" label="§8.2.1" />). This numerical verification is based on the following protocols:
-
-1.  **Encoding:** The standalone calculation defines $A_1, \ldots, A_4$ and $C_1, \ldots, C_4$ in $M_5(\mathbb{C})$ and computes all nested commutators $B_k, F_{pq}, S_{pq}, H_p$ from the proof construction.
-2.  **Comparison:** Exact rational rank verification confirms $\dim_{\mathbb{R}} \operatorname{span}\{F_{pq}, S_{pq}, H_p\} = 24$ along with the $8 + 3 + 1 + 12$ block split and zero symbolic residual $R - M = 0$ for an arbitrary $M \in \mathfrak{su}(5)$.
-3.  **Certification:** The recorded ranks and vanishing symbolic residual confirm explicit $\mathfrak{su}(5)$ spanning while leaving physical control admission as a separate hypothesis.
-
-```python
-# §9.2.11.2 — Explicit 5x5 su(5) nested-bracket spanning and symbolic reconstruction
-# Checks: nested commutators of A_1..4, C_1..4 produce F_pq, S_pq, H_p (rank 24) and R = M.
-from sympy import I, Matrix, Rational, symbols, zeros
-
-
-def E(i, j):
-    mat = zeros(5)
-    mat[i, j] = 1
-    return mat
-
-
-def real_row(mat):
-    return [comp for val in mat for comp in val.as_real_imag()]
-
-
-A = [I * (E(k, k + 1) + E(k + 1, k)) for k in range(4)]
-C = [I * (E(k, k) - E(k + 1, k + 1)) for k in range(4)]
-B = [A[k] * C[k] - C[k] * A[k] for k in range(4)]
-
-F, S = {}, {}
-for k in range(4):
-    F[(k, k + 1)] = B[k] / 2
-    S[(k, k + 1)] = A[k]
-for sep in range(2, 5):
-    for p in range(5 - sep):
-        q = p + sep
-        F[(p, q)] = F[(p, q - 1)] * F[(q - 1, q)] - F[(q - 1, q)] * F[(p, q - 1)]
-        S[(p, q)] = F[(p, q - 1)] * S[(q - 1, q)] - S[(q - 1, q)] * F[(p, q - 1)]
-
-H = [sum((C[k] for k in range(p, 4)), zeros(5)) for p in range(4)]
-basis = [F[pair] for pair in sorted(F)] + [S[pair] for pair in sorted(S)] + H
-
-assert len(F) == 10 and len(S) == 10 and len(H) == 4
-assert Matrix([real_row(m) for m in basis]).rank() == 24
-assert all(m.H == -m and m.trace() == 0 for m in basis)
-
-# Block decomposition: SU(3) (upper 3x3), SU(2) (lower 2x2), U(1)_Y (1), Leptoquark (12)
-su3_idx = [m for m in [F[(p, q)] for p in range(3) for q in range(p + 1, 3)]
-           + [S[(p, q)] for p in range(3) for q in range(p + 1, 3)] + [C[0], C[1]]]
-su2_idx = [F[(3, 4)], S[(3, 4)], C[3]]
-y_gen = [
-    I * Matrix.diag(-Rational(1, 3), -Rational(1, 3), -Rational(1, 3), Rational(1, 2), Rational(1, 2))
-]
-lq_idx = [F[(p, q)] for p in range(3) for q in range(3, 5)] + [S[(p, q)] for p in range(3) for q in range(3, 5)]
-assert Matrix([real_row(m) for m in su3_idx]).rank() == 8
-assert Matrix([real_row(m) for m in su2_idx]).rank() == 3
-assert Matrix([real_row(m) for m in y_gen]).rank() == 1
-assert Matrix([real_row(m) for m in lq_idx]).rank() == 12
-assert Matrix([real_row(m) for m in su3_idx + su2_idx + y_gen + lq_idx]).rank() == 24
-
-c_vars = symbols("c0 c1 c2 c3", real=True)
-M = zeros(5)
-R = zeros(5)
-for p in range(5):
-    M[p, p] = I * c_vars[p] if p < 4 else -I * sum(c_vars)
-    if p < 4:
-        R += c_vars[p] * H[p]
-    for q in range(p + 1, 5):
-        apq, bpq = symbols(f"a{p}{q} b{p}{q}", real=True)
-        M[p, q], M[q, p] = apq + I * bpq, -apq + I * bpq
-        R += apq * F[(p, q)] + bpq * S[(p, q)]
-assert (R - M).expand() == zeros(5)
-
-print("algebra_component | real_dim | skew_hermitian | traceless | residual")
-print("F_pq (10 pairs)   | 10       | true           | true      | -")
-print("S_pq (10 pairs)   | 10       | true           | true      | -")
-print("H_p  (4 diag)     | 4        | true           | true      | -")
-print("su(5) total       | 24       | true           | true      | 0")
-```
-
-**Simulation Results:**
-```text
-algebra_component | real_dim | skew_hermitian | traceless | residual
-F_pq (10 pairs)   | 10       | true           | true      | -
-S_pq (10 pairs)   | 10       | true           | true      | -
-H_p  (4 diag)     | 4        | true           | true      | -
-su(5) total       | 24       | true           | true      | 0
-```
-
-**Conclusion:**
-The explicit $5\times 5$ nested-bracket basis $\{F_{pq}, S_{pq}, H_p\}$ spans exact real dimension $24$, decomposes into the $8 + 3 + 1 + 12$ Standard Model and leptoquark subspaces, and reconstructs arbitrary $M \in \mathfrak{su}(5)$ with zero symbolic residual. These exact values validate the closure construction in the proof.
-
-**In Plain English:**  
-Section 9.2.11.2 formalizes the properties of the QBD calculation regarding exact su(5) closure.
-
----
-
-### 9.2.11.3 Type-Theoretic Validation via Lean 4 and Mathlib {#9.2.11.3}
+### 9.2.11.2 Type-Theoretic Validation via Lean 4 and Mathlib {#9.2.11.2}
 
 :::note[**Lean 4 Encoding of Closed Lie Algebra via Four-Generator so(5) Obstruction and Eight-Generator su(5) Closure**]
 :::
@@ -4210,7 +3858,7 @@ end QBDMathlib.Ch09
 The machine-checked proofs certify that the four adjacent exchanges alone span a $10$-dimensional twisted $\mathfrak{so}(5)$ subalgebra with vanishing diagonals, while adding the four diagonal imbalances closes identically to the $24$-dimensional compact Lie algebra $\mathfrak{su}(5)$. Concrete graph-level control implementation is separated into the preceding correspondence module. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying the closure claims of **Closed Lie Algebra** <Ref id="9.2.11" label="§9.2.11" />.
 
 **In Plain English:**  
-Section 9.2.11.3 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
+Section 9.2.11.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -9007,84 +8655,7 @@ Section 9.6.9 formalizes the properties of the QBD proof regarding neutrino mass
 
 ---
 
-### 9.6.9.1 Calculation: Neutrino Mass Prediction {#9.6.9.1}
-
-:::note[**Verification of the Two-State Benchmark via Exact Eigenvalue and Unit Conversion**]
-:::
-
-The calculation uses the exponential **Planck Anchor** <Ref id="9.6.8.1" label="§9.6.8.1" /> and evaluates the two-state mass in **Seesaw Dynamics** <Ref id="9.6.4" label="§9.6.4" />. This numerical verification is based on the following protocols:
-
-1.  **Scale Calibration:** Evaluate the unit-prefactor heavy mass and divide the prescribed $2.36\times10^{16}\,\mathrm{GeV}$ by it to obtain the matched prefactor.
-2.  **Light Mass:** Set $m_D=yv$ and use the rationalized light eigenvalue to avoid subtracting two nearly equal heavy-scale quantities. Report $(m_D/M_R)^2$ as the relative error bound for the leading approximation.
-3.  **Units Comparison:** Convert the light mass to eV. Report the atmospheric reference in $\mathrm{eV}^2$ and its square root separately in eV.
-
-```python
-from decimal import Decimal, localcontext
-
-
-def verify_neutrino_seesaw():
-    """Compare the unit Planck anchor and calibrated two-state seesaw."""
-    with localcontext() as context:
-        context.prec = 60
-        v = Decimal("246")
-        mu = Decimal("0.40")
-        c_star = Decimal("2.76")
-        planck_mass = Decimal("1.22e19")
-        unit_mass = planck_mass * (-c_star / mu).exp()
-        target_mass = Decimal("2.36e16")
-        matched_prefactor = target_mass / unit_mass
-        gev_to_ev = Decimal("1e9")
-        atmospheric_split_ev2 = Decimal("2.4e-3")
-
-        print("TWO-STATE SEESAW: HEAVY-SCALE AND UNITS CHECK")
-        print(f"Unit anchor: A=1, M_R={unit_mass:.6E} GeV")
-        print(f"Matched anchor: A={matched_prefactor:.6f}, M_R={target_mass:.6E} GeV")
-        print("Yukawa  m_D (GeV)  m_light (GeV)  m_light (eV)  Relative error bound")
-        for value in ("0.01", "0.10", "0.50", "1.00"):
-            yukawa = Decimal(value)
-            dirac_mass = yukawa * v
-            dirac_squared = dirac_mass ** 2
-            gap = (target_mass ** 2 + 4 * dirac_squared).sqrt()
-            light_gev = 2 * dirac_squared / (gap + target_mass)
-            light_ev = light_gev * gev_to_ev
-            relative_bound = (dirac_mass / target_mass) ** 2
-            print(
-                f"{yukawa:6.2f}  {dirac_mass:9.2f}  "
-                f"{light_gev:13.6E}  {light_ev:12.6E}  {relative_bound:.3E}"
-            )
-
-        print(f"Atmospheric comparison: |delta m^2|={atmospheric_split_ev2:.3E} eV^2")
-        print(f"Square-root scale: {atmospheric_split_ev2.sqrt():.6E} eV")
-
-
-if __name__ == "__main__":
-    verify_neutrino_seesaw()
-```
-
-**Simulation Results:**
-
-```text
-TWO-STATE SEESAW: HEAVY-SCALE AND UNITS CHECK
-Unit anchor: A=1, M_R=1.229498E+16 GeV
-Matched anchor: A=1.919482, M_R=2.360000E+16 GeV
-Yukawa  m_D (GeV)  m_light (GeV)  m_light (eV)  Relative error bound
-  0.01       2.46   2.564237E-16   2.564237E-7  1.087E-32
-  0.10      24.60   2.564237E-14   2.564237E-5  1.087E-30
-  0.50     123.00   6.410593E-13   6.410593E-4  2.716E-29
-  1.00     246.00   2.564237E-12   2.564237E-3  1.087E-28
-Atmospheric comparison: |delta m^2|=2.400E-3 eV^2
-Square-root scale: 4.898979E-2 eV
-```
-
-**Conclusion:**
-The unit-prefactor anchor gives $1.2295\times10^{16}\,\mathrm{GeV}$. The prescribed heavy mass requires $A\simeq1.9195$ and gives light masses of $0.6411\,\mathrm{meV}$ at $y=0.50$ and $2.5642\,\mathrm{meV}$ at $y=1$. The atmospheric reference is a difference of squared masses. The program evaluates a single light eigenvalue for each separate Yukawa input, with separate benchmark rows for the different inputs. The numerical results validate the derivation in the Proof.
-
-**In Plain English:**  
-Section 9.6.9.1 formalizes the properties of the QBD calculation regarding neutrino mass prediction.
-
----
-
-### 9.6.9.2 Type-Theoretic Validation via Lean 4 and Mathlib {#9.6.9.2}
+### 9.6.9.1 Type-Theoretic Validation via Lean 4 and Mathlib {#9.6.9.1}
 
 :::note[**Lean 4 Encoding of Neutrino Mass Mechanism via Seesaw and Benchmark Mass Enclosure Assembly**]
 :::
@@ -9208,6 +8779,85 @@ theorem neutrino_mass_mechanism (wPlus wMinus : Int) (foldCost massPerUnit : Nat
     neutrino_benchmark_enclosures.1, neutrino_benchmark_enclosures.2⟩
   exact ⟨x, ⟨hx.1, hx.2, complexity_root_enclosure hx.1 hx.2⟩, fun y hy => hu y ⟨hy.1, hy.2.1⟩⟩
 
+/-- Strict rational enclosures for the low-Yukawa (`y = 0.01, 0.10`) benchmark light neutrino
+masses in eV, derived from the two-state seesaw sandwich. -/
+theorem neutrino_low_yukawa_enclosures :
+    (256423 / (10 : ℝ) ^ 12 < benchmarkLightEv (1 / 100) ∧
+      benchmarkLightEv (1 / 100) < 256424 / (10 : ℝ) ^ 12) ∧
+    (256423 / (10 : ℝ) ^ 10 < benchmarkLightEv (1 / 10) ∧
+      benchmarkLightEv (1 / 10) < 256424 / (10 : ℝ) ^ 10) := by
+  have h₁ := seesaw_sandwich (d := ((1 / 100 : ℝ) * 246)) (M := matchedHeavyMass)
+    (by norm_num) (by norm_num [matchedHeavyMass])
+  have h₂ := seesaw_sandwich (d := ((1 / 10 : ℝ) * 246)) (M := matchedHeavyMass)
+    (by norm_num) (by norm_num [matchedHeavyMass])
+  unfold benchmarkLightEv
+  refine ⟨⟨?_, ?_⟩, ⟨?_, ?_⟩⟩
+  · calc
+      _ < (10 : ℝ) ^ 9 * (((1 / 100 : ℝ) * 246) ^ 2 /
+          (matchedHeavyMass + ((1 / 100 : ℝ) * 246) ^ 2 / matchedHeavyMass)) := by
+            norm_num [matchedHeavyMass]
+      _ ≤ _ := mul_le_mul_of_nonneg_left h₁.1 (by positivity)
+  · exact (mul_lt_mul_of_pos_left h₁.2 (by positivity : 0 < (10 : ℝ) ^ 9)).trans
+      (by norm_num [matchedHeavyMass])
+  · calc
+      _ < (10 : ℝ) ^ 9 * (((1 / 10 : ℝ) * 246) ^ 2 /
+          (matchedHeavyMass + ((1 / 10 : ℝ) * 246) ^ 2 / matchedHeavyMass)) := by
+            norm_num [matchedHeavyMass]
+      _ ≤ _ := mul_le_mul_of_nonneg_left h₂.1 (by positivity)
+  · exact (mul_lt_mul_of_pos_left h₂.2 (by positivity : 0 < (10 : ℝ) ^ 9)).trans
+      (by norm_num [matchedHeavyMass])
+
+/-- Rational enclosure on the matched Planck-anchor prefactor `A = M_R / anchoredMass 1 2.76 0.40`,
+derived directly from `planck_anchor_enclosure`. -/
+theorem matched_anchor_prefactor_enclosure :
+    (1.90 : ℝ) < matchedAnchorPrefactor ∧ matchedAnchorPrefactor < 1.94 := by
+  have ⟨hlo, hhi⟩ := planck_anchor_enclosure
+  have hu : 0 < anchoredMass 1 2.76 0.40 := by linarith
+  unfold matchedAnchorPrefactor
+  constructor
+  · apply (lt_div_iff₀ hu).2
+    unfold matchedHeavyMass
+    linarith
+  · apply (div_lt_iff₀ hu).2
+    unfold matchedHeavyMass
+    linarith
+
+/-- Small-ratio relative error bound for the leading seesaw approximation `d^2 / M` when
+`0 < y ≤ 1`, bounded uniformly by `1.09e-28`. -/
+theorem seesaw_relative_error_bound {y : ℝ} (hy₀ : 0 < y) (hy₁ : y ≤ 1) :
+    let d := y * 246
+    let M := matchedHeavyMass
+    0 ≤ (d ^ 2 / M - seesawLight d M) / (d ^ 2 / M) ∧
+    (d ^ 2 / M - seesawLight d M) / (d ^ 2 / M) ≤ (d / M) ^ 2 ∧
+    (d / M) ^ 2 < 109 / (10 : ℝ) ^ 30 := by
+  intro d M
+  have hd : 0 < d := by positivity
+  have hM : 0 < M := by norm_num [M, matchedHeavyMass]
+  have hlead : 0 < d ^ 2 / M := by positivity
+  obtain ⟨hnn, herr⟩ := seesaw_light_error hd hM
+  refine ⟨div_nonneg hnn hlead.le, ?_, ?_⟩
+  · calc
+      (d ^ 2 / M - seesawLight d M) / (d ^ 2 / M)
+          ≤ (d ^ 4 / M ^ 3) / (d ^ 2 / M) := div_le_div_of_nonneg_right herr hlead.le
+      _ = (d / M) ^ 2 := by field_simp [hd.ne', hM.ne']
+  · have hratio : d / M ≤ 246 / M := div_le_div_of_nonneg_right (by linarith) hM.le
+    calc
+      (d / M) ^ 2 ≤ (246 / M) ^ 2 := pow_le_pow_left₀ (by positivity) hratio 2
+      _ < 109 / (10 : ℝ) ^ 30 := by norm_num [M, matchedHeavyMass]
+
+/-- Rational bracket on the atmospheric neutrino mass-splitting scale `sqrt(2.4e-3) eV`. -/
+theorem atmospheric_scale_enclosure :
+    (489 : ℝ) / 10000 < Real.sqrt (24 / 10000) ∧
+      Real.sqrt (24 / 10000) < (490 : ℝ) / 10000 := by
+  constructor
+  · exact (Real.lt_sqrt (by norm_num)).2 (by norm_num)
+  · exact (Real.sqrt_lt (by norm_num) (by norm_num)).2 (by norm_num)
+
+#print axioms neutrino_low_yukawa_enclosures
+#print axioms matched_anchor_prefactor_enclosure
+#print axioms seesaw_relative_error_bound
+#print axioms atmospheric_scale_enclosure
+
 end
 
 end QBDMathlib.Ch09
@@ -9218,6 +8868,6 @@ end QBDMathlib.Ch09
 The Casimir calculation certifies the gauge-singlet criterion independently of the benchmark masses. The machine-checked proofs assemble folded neutrality, exact seesaw suppression, the $6.35 < x_+ < 6.37$ critical root, the $1.22 \times 10^{16} < M_R < 1.24 \times 10^{16}\ \mathrm{GeV}$ Planck anchor, and benchmark light-neutrino mass enclosures near $0.6411\ \mathrm{meV}$ and $2.5642\ \mathrm{meV}$. Three-flavor oscillation spectra remain outside this formal assembly. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying **Neutrino Mass Mechanism** <Ref id="9.6.9" label="§9.6.9" />.
 
 **In Plain English:**  
-Section 9.6.9.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
+Section 9.6.9.1 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---

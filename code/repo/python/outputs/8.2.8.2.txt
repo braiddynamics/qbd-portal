@@ -1,4 +1,0 @@
-n | exchanges | closure_dim | zero_diagonal | conjugate_so(n)
-2 | 1         | 1           | true          | true
-3 | 2         | 3           | true          | true
-5 | 4         | 10          | true          | true

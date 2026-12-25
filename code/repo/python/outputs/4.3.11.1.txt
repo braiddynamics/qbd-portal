@@ -1,5 +1,0 @@
-Adjacency patterns: 64
-Global site-pair observation checks: 110592
-Binary transport composition cases: 16
-Transported duplicate-context cases: 8
-Mismatches: 0

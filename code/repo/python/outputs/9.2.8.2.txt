@@ -1,3 +1,0 @@
-encoding   | adjacent imbalances | off-code leakage | unitary sector invariant
-occupation | 4                   | 0                | true
-rung       | 4                   | 0                | true

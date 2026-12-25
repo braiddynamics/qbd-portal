@@ -1,5 +1,0 @@
-E8 integral Gram matrix (Section 18.4.8.1)
-Exact determinant: 1
-Integral Gram matrix with even diagonal: pass
-Norm-two root multiplicity: 240
-Minimum nonzero lattice norm squared: 2

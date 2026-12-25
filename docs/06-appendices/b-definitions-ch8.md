@@ -335,7 +335,7 @@ Section 8.1.4 formalizes the properties of the QBD lemma regarding yang-baxter r
 
 **I. Diagram relation**
 
-Let $S_1,S_2$ act by the adjacent braid generators on the diagram sector modulo the certified slide relation (**Type-Theoretic Validation via Lean 4 Core** <Ref id="6.1.3.3" label="§6.1.3.3" />). On a basis diagram $\beta$,
+Let $S_1,S_2$ act by the adjacent braid generators on the diagram sector modulo the certified slide relation (**Type-Theoretic Validation via Lean 4 Core** <Ref id="6.1.3.2" label="§6.1.3.2" />). On a basis diagram $\beta$,
 
 $$
 S_1 S_2 S_1|\beta\rangle
@@ -2280,79 +2280,7 @@ Section 8.2.8.1 formalizes the properties of the QBD proof regarding swap-only c
 
 ---
 
-### 8.2.8.2 Calculation: Exchange-Only Dimensions {#8.2.8.2}
-
-:::note[**Verification of Exchange-Only Dimensions via Exact Arithmetic**]
-:::
-
-Verification of the relations established in the **Swap-Only Closure** <Ref id="8.2.8.1" label="§8.2.8.1" /> is based on the following protocols: The input contains the exchange directions alone (**Swap-Only Closure** <Ref id="8.2.8" label="§8.2.8" />). This numerical verification is based on the following protocols:
-
-1.  **Encoding:** The standalone matrix model constructs only the skew-Hermitian adjacent exchanges $iX_k$ for $k = 1, \ldots, n - 1$ over exact Gaussian rationals.
-2.  **Comparison:** Exact rational rank reduction computes the real Lie closure dimensions for $n = 2, 3, 5$ and checks vanishing diagonals together with real skew-symmetry after conjugation by $D = \operatorname{diag}(1, i, \ldots, i^{n-1})$.
-3.  **Certification:** The exact counts and invariants confirm the swap-only subalgebra while leaving physical control admission as a separate hypothesis.
-
-```python
-# §8.2.8.2 — Swap-only Lie closure dimensions and diagonal obstruction
-# Checks: Lie_R{i X_k} = D so(n) D† has zero diagonal and dim n(n-1)/2.
-from sympy import I, Matrix, diag, zeros
-
-
-def swap_only_closure(n):
-    exchanges = []
-    for k in range(n - 1):
-        mat = zeros(n)
-        mat[k, k + 1] = mat[k + 1, k] = I
-        exchanges.append(mat)
-
-    basis, coord_rows = [], []
-
-    def add_if_independent(mat):
-        vec = [comp for val in mat for comp in val.as_real_imag()]
-        if Matrix(coord_rows + [vec]).rank() > len(coord_rows):
-            coord_rows.append(vec)
-            basis.append(mat)
-
-    for gen in exchanges:
-        add_if_independent(gen)
-    idx = 0
-    while idx < len(basis):
-        for prev in range(idx):
-            add_if_independent(basis[idx] * basis[prev] - basis[prev] * basis[idx])
-        idx += 1
-
-    conj = diag(*[I**j for j in range(n)])
-    for elem in basis:
-        assert all(elem[j, j] == 0 for j in range(n))
-        rotated = conj.H * elem * conj
-        assert rotated.T == -rotated
-        assert all(entry.is_real for entry in rotated)
-    return len(exchanges), len(basis)
-
-
-print("n | exchanges | closure_dim | zero_diagonal | conjugate_so(n)")
-for n in (2, 3, 5):
-    num_ex, dim = swap_only_closure(n)
-    assert dim == n * (n - 1) // 2
-    print(f"{n} | {num_ex:<9} | {dim:<11} | true          | true")
-```
-
-**Simulation Results:**
-```text
-n | exchanges | closure_dim | zero_diagonal | conjugate_so(n)
-2 | 1         | 1           | true          | true
-3 | 2         | 3           | true          | true
-5 | 4         | 10          | true          | true
-```
-
-**Conclusion:**
-The exact real Lie closure dimensions for adjacent exchanges alone are $1$, $3$, and $10$ at $n = 2, 3, 5$, with strictly vanishing diagonal entries and exact $\mathfrak{so}(n)$ conjugation across all basis directions. The recorded exact values validate the finite derivation in the proof.
-
-**In Plain English:**  
-Section 8.2.8.2 formalizes the properties of the QBD calculation regarding exchange-only dimensions.
-
----
-
-### 8.2.8.3 Type-Theoretic Validation via Lean 4 and Mathlib {#8.2.8.3}
+### 8.2.8.2 Type-Theoretic Validation via Lean 4 and Mathlib {#8.2.8.2}
 
 :::note[**Lean 4 Encoding of Swap-Only Closure via Real Skew-Symmetric Subalgebra Conjugation**]
 :::
@@ -2618,7 +2546,7 @@ end QBDMathlib.Ch08
 The machine-checked proofs establish unitary conjugation of the swap-only closure to $\mathfrak{so}(n)$, verify its exact dimension $n(n - 1)/2$, and certify strict proper containment inside $\mathfrak{su}(n)$ for all $n \ge 2$. Dynamical phase-control implementation remains outside this Lie-subalgebra module. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying the obstruction claims of **Swap-Only Closure** <Ref id="8.2.8" label="§8.2.8" />.
 
 **In Plain English:**  
-Section 8.2.8.3 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
+Section 8.2.8.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -2738,7 +2666,7 @@ n &= 2,\quad 3,\quad 5,\\
 \end{aligned}
 $$
 
-in the matrix comparison of **Exact Closure for n = 2, 3, 5** <Ref id="8.2.9.1" label="§8.2.9.1" />.
+as certified universally in **Type-Theoretic Validation via Lean 4 and Mathlib** <Ref id="8.2.9.1" label="§8.2.9.1" />.
 
 $$
 \boxed{\operatorname{Lie}_{\mathbb R}\{A_k,C_k\}=\mathfrak{su}(n),\qquad
@@ -2752,85 +2680,7 @@ Section 8.2.9 formalizes the properties of the QBD proof regarding adjacent gene
 
 ---
 
-### 8.2.9.1 Calculation: Exact Closure for n = 2, 3, 5 {#8.2.9.1}
-
-:::note[**Verification of Exact Closure for n = 2, 3, 5 via Exact Arithmetic**]
-:::
-
-Verification of the relations established in the **Adjacent Generator Closure** <Ref id="8.2.9" label="§8.2.9" /> is based on the following protocols: The target uses both exchange and diagonal initial directions (**Adjacent Generator Closure** <Ref id="8.2.2" label="§8.2.2" />). This numerical verification is based on the following protocols:
-
-1.  **Encoding:** The standalone matrix calculation forms the adjacent exchange $iX_k$ and diagonal imbalance $iZ_k$ seeds for $n = 2, 3, 5$ over exact Gaussian rationals.
-2.  **Comparison:** Level-by-level exact rational rank checks track both the real closure dimension and the maximum nested commutator depth alongside tracelessness and skew-Hermiticity.
-3.  **Certification:** The recorded dimensions and depth bounds confirm the finite closure theorem while leaving physical control admission as a separate hypothesis.
-
-```python
-# §8.2.9.1 — Adjacent exchange-plus-diagonal Lie closure and depth bound
-# Checks: Lie_R{i X_k, i Z_k} = su(n) with dim n^2 - 1 and bracket depth <= n - 1.
-from sympy import I, Matrix, zeros
-
-
-def su_closure_with_depth(n):
-    seeds = []
-    for k in range(n - 1):
-        ex = zeros(n)
-        ex[k, k + 1] = ex[k + 1, k] = I
-        dz = zeros(n)
-        dz[k, k] = I
-        dz[k + 1, k + 1] = -I
-        seeds.extend((ex, dz))
-
-    basis, coord_rows, depths = [], [], []
-
-    def try_add(mat, depth):
-        vec = [comp for val in mat for comp in val.as_real_imag()]
-        if Matrix(coord_rows + [vec]).rank() > len(coord_rows):
-            coord_rows.append(vec)
-            basis.append(mat)
-            depths.append(depth)
-            return True
-        return False
-
-    for s in seeds:
-        try_add(s, 0)
-
-    depth = 0
-    while len(basis) < n * n - 1 and depth < n:
-        snapshot = len(basis)
-        for i in range(snapshot):
-            for j in range(i):
-                if depths[i] == depth or depths[j] == depth:
-                    try_add(basis[i] * basis[j] - basis[j] * basis[i], 1 + max(depths[i], depths[j]))
-        depth += 1
-
-    assert all(m.H == -m and m.trace() == 0 for m in basis)
-    return n - 1, n - 1, len(basis), max(depths)
-
-
-print("n | exchanges | diagonals | su(n)_dim | max_depth")
-for n in (2, 3, 5):
-    nex, ndz, dim, max_d = su_closure_with_depth(n)
-    assert dim == n * n - 1
-    assert max_d <= n - 1
-    print(f"{n} | {nex:<9} | {ndz:<9} | {dim:<9} | {max_d}")
-```
-
-**Simulation Results:**
-```text
-n | exchanges | diagonals | su(n)_dim | max_depth
-2 | 1         | 1         | 3         | 1
-3 | 2         | 2         | 8         | 2
-5 | 4         | 4         | 24        | 3
-```
-
-**Conclusion:**
-The exact enlarged-set closure dimensions are $3$, $8$, and $24$ for $n = 2, 3, 5$, reached at maximum nested bracket depths $1$, $2$, and $3$ within the bound $n - 1$. The recorded exact values validate the finite derivation in the proof.
-
-**In Plain English:**  
-Section 8.2.9.1 formalizes the properties of the QBD calculation regarding exact closure for n = 2, 3, 5.
-
----
-
-### 8.2.9.2 Type-Theoretic Validation via Lean 4 and Mathlib {#8.2.9.2}
+### 8.2.9.1 Type-Theoretic Validation via Lean 4 and Mathlib {#8.2.9.1}
 
 :::note[**Lean 4 Encoding of Adjacent Generator Closure via Full su(n) Basis and Dimension Assembly**]
 :::
@@ -2900,7 +2750,7 @@ end QBDMathlib.Ch08
 The machine-checked proofs assemble quadrature generation, off-diagonal propagation, explicit basis independence and completeness, bounded depth at most $n$, and exact dimensions $3$, $8$, and $24$ for $n = 2, 3, 5$. Mapping matrix generators to concrete graph rewrites remains outside this formal assembly. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying **Adjacent Generator Closure** <Ref id="8.2.9" label="§8.2.9" />.
 
 **In Plain English:**  
-Section 8.2.9.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
+Section 8.2.9.1 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -3338,80 +3188,7 @@ Section 8.3.5.1 formalizes the properties of the QBD proof regarding algebraic c
 
 ---
 
-### 8.3.5.2 Calculation: Exact Four-Generator SU(3) Closure {#8.3.5.2}
-
-:::note[**Verification of Exact Four-Generator SU(3) Closure via Exact Arithmetic**]
-:::
-
-Verification of the relations established in the **Algebraic Closure** <Ref id="8.3.5.1" label="§8.3.5.1" /> is based on the explicit $3 \times 3$ nested commutators of **Commutator Generation** <Ref id="8.3.4" label="§8.3.4" /> is based on the following protocols:
-
-1.  **Encoding:** The standalone matrix calculation instantiates the four tripartite seed directions $A_1, A_2, C_1, C_2$ and forms the explicit brackets $F_{12}, F_{23}, F_{13}, S_{13}$ over $\mathbb{C}^{3\times 3}$.
-2.  **Comparison:** Exact rational rank verification contrasts the three-dimensional swap-only closure $\{A_1, A_2, [A_1, A_2]\}$ against the eight-element full basis and checks symbolic reconstruction $R = M$ for an arbitrary element $M \in \mathfrak{su}(3)$.
-3.  **Certification:** The exact ranks and zero symbolic residual confirm $\mathfrak{su}(3)$ spanning while leaving physical control admission as a separate hypothesis.
-
-```python
-# §8.3.5.2 — Explicit 3x3 tripartite commutator construction and su(3) spanning
-# Checks: nested brackets yield F12, F23, F13, S13, spanning su(3) with dim 8.
-from sympy import I, Matrix, symbols, zeros
-
-
-def E(i, j):
-    mat = zeros(3)
-    mat[i, j] = 1
-    return mat
-
-
-def real_row(mat):
-    return [comp for val in mat for comp in val.as_real_imag()]
-
-
-A1, A2 = I * (E(0, 1) + E(1, 0)), I * (E(1, 2) + E(2, 1))
-C1, C2 = I * (E(0, 0) - E(1, 1)), I * (E(1, 1) - E(2, 2))
-S12, S23 = A1, A2
-F12 = (A1 * C1 - C1 * A1) / 2
-F23 = (A2 * C2 - C2 * A2) / 2
-F13 = F12 * F23 - F23 * F12
-S13 = F12 * A2 - A2 * F12
-
-full_basis = [F12, S12, F13, S13, F23, S23, C1, C2]
-swap_only = [A1, A2, A1 * A2 - A2 * A1]
-assert Matrix([real_row(m) for m in full_basis]).rank() == 8
-assert Matrix([real_row(m) for m in swap_only]).rank() == 3
-assert all(m.H == -m and m.trace() == 0 for m in full_basis)
-
-x, y, a12, b12, a13, b13, a23, b23 = symbols("x y a12 b12 a13 b13 a23 b23", real=True)
-M = Matrix([
-    [I * x, a12 + I * b12, a13 + I * b13],
-    [-a12 + I * b12, I * y, a23 + I * b23],
-    [-a13 + I * b13, -a23 + I * b23, -I * (x + y)],
-])
-R = (
-    a12 * F12 + b12 * S12 + a13 * F13 + b13 * S13
-    + a23 * F23 + b23 * S23 + x * C1 + (x + y) * C2
-)
-assert (R - M).expand() == zeros(3)
-
-print("basis_set       | real_dim | skew_hermitian | traceless | reconstruction_error")
-print("swap_only       | 3        | true           | true      | incomplete")
-print("tripartite_seed | 8        | true           | true      | 0")
-```
-
-**Simulation Results:**
-```text
-basis_set       | real_dim | skew_hermitian | traceless | reconstruction_error
-swap_only       | 3        | true           | true      | incomplete
-tripartite_seed | 8        | true           | true      | 0
-```
-
-**Conclusion:**
-The explicit tripartite nested-commutator basis attains exact real rank $8$ with zero symbolic reconstruction residual across all entries of a general $M \in \mathfrak{su}(3)$, whereas exchanges alone span dimension $3$. These exact algebraic checks validate the tripartite closure derivation in the proof.
-
-**In Plain English:**  
-Section 8.3.5.2 formalizes the properties of the QBD calculation regarding exact four-generator su(3) closure.
-
----
-
-### 8.3.5.3 Type-Theoretic Validation via Lean 4 and Mathlib {#8.3.5.3}
+### 8.3.5.2 Type-Theoretic Validation via Lean 4 and Mathlib {#8.3.5.2}
 
 :::note[**Lean 4 Encoding of Algebraic Closure via Eight-Dimensional su(3) Equality**]
 :::
@@ -3444,7 +3221,7 @@ end QBDMathlib.Ch08
 The machine-checked proof specializes the adjacent-generator closure theorem to $n = 3$, certifying exact equality with $\mathfrak{su}(3)$ and real dimension $8$. Renormalization-group running of the strong coupling remains outside this Lie-algebraic certificate. The Lean 4 and Mathlib kernel accepts the closed proof term using only standard axioms, certifying the closure claim of **Algebraic Closure** <Ref id="8.3.5" label="§8.3.5" />.
 
 **In Plain English:**  
-Section 8.3.5.3 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
+Section 8.3.5.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -3516,88 +3293,7 @@ Section 8.3.6.1 formalizes the properties of the QBD proof regarding flux tube c
 
 ---
 
-### 8.3.6.2 Calculation: Flux Tube Phase Simulation {#8.3.6.2}
-
-:::note[**Evaluation of the Fixed-Tension Model via Energy and Phase**]
-:::
-
-The calculation evaluates the assigned segment cost and explicit fixed-tube derivation of **Flux Tube Confinement** <Ref id="8.3.6.1" label="§8.3.6.1" />. This numerical verification is based on the following protocols:
-
-1.  **Parameter Definition:** Take tension $\sigma=0.5$ and magnetic coupling $g=1$ in the calculation's units.
-2.  **Energy Calculation:** At each integer length $L$, compute $V(L)=\sigma L$.
-3.  **Phase Accumulation:** Evaluate $\gamma(L)=g\pi L/4$ and its representative modulo $2\pi$.
-
-```python
-import numpy as np
-
-def verify_flux_tube_confinement():
-    print("\n" + "="*70)
-    print("FLUX TUBE CONFINEMENT & BERRY PHASE")
-    print("="*70)
-    
-    # 1. Simulation Parameters
-    # Length L: Distance between quark endpoints in lattice units
-    lengths = np.arange(1, 11)
-    
-    # String Tension (sigma): Energy cost per unit length (graph edge creation)
-    sigma = 0.5
-    
-    # Magnetic Coupling (g): Strength of interaction with vacuum monopole condensate
-    g = 1.0
-    
-    # 2. Physics Calculation
-    # Linear Potential V(L) = sigma * L
-    energy = sigma * lengths
-    
-    # Berry Phase gamma(L) = g * (pi/4) * L
-    # The pi/4 factor arises from the discrete frame rotation of the braid 
-    # relative to the lattice stabilizer basis.
-    phase = g * np.pi * lengths / 4
-    
-    # 3. Output Analysis
-    print(f"{'Length':<6} | {'Energy (V=σL)':<15} | {'Berry Phase (rad)':<18} | {'Phase mod 2π':<10}")
-    print("-" * 60)
-    
-    for L, E, ph in zip(lengths, energy, phase):
-        mod_phase = ph % (2*np.pi)
-        print(f"{L:<6} | {E:<15.2f} | {ph:<18.2f} | {mod_phase:<10.2f}")
-        
-    print("-" * 60)
-
-if __name__ == "__main__":
-    verify_flux_tube_confinement()
-```
-
-**Simulation Results:**
-
-```text
-======================================================================
-FLUX TUBE CONFINEMENT & BERRY PHASE
-======================================================================
-Length | Energy (V=σL)   | Berry Phase (rad)  | Phase mod 2π
-------------------------------------------------------------
-1      | 0.50            | 0.79               | 0.79      
-2      | 1.00            | 1.57               | 1.57      
-3      | 1.50            | 2.36               | 2.36      
-4      | 2.00            | 3.14               | 3.14      
-5      | 2.50            | 3.93               | 3.93      
-6      | 3.00            | 4.71               | 4.71      
-7      | 3.50            | 5.50               | 5.50      
-8      | 4.00            | 6.28               | 0.00      
-9      | 4.50            | 7.07               | 0.79      
-10     | 5.00            | 7.85               | 1.57      
-------------------------------------------------------------
-```
-
-**Conclusion:**
-At $L=10$ the assigned energy is $V=5.00$. The unwrapped phase advances by $\pi/4$ per segment and reaches $2\pi$ at $L=8$, so the wrapped phase there is zero. The output checks these two assigned laws for the fixed tube. A microscopic tension and an ensemble Wilson-loop area law require separate derivations. The numerical results validate the derivation in **Flux Tube Confinement** <Ref id="8.3.6" label="§8.3.6" />.
-
-**In Plain English:**  
-Section 8.3.6.2 formalizes the properties of the QBD calculation regarding flux tube phase simulation.
-
----
-
-### 8.3.6.3 Type-Theoretic Validation via Lean 4 and Mathlib {#8.3.6.3}
+### 8.3.6.2 Type-Theoretic Validation via Lean 4 and Mathlib {#8.3.6.2}
 
 :::note[**Lean 4 Encoding of Flux Tube Confinement via Geodesic Linear Potential Bounds**]
 :::
@@ -3665,7 +3361,7 @@ end QBDMathlib.Ch08
 The machine-checked proofs establish linear flux-tube energy scaling, additive transport phases, geodesic lower bounds on walk potential, and unbounded potential growth with separation. Quark-antiquark string breaking at high energy remains outside this pure-flux model. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying the confinement claims of **Flux Tube Confinement** <Ref id="8.3.6" label="§8.3.6" />.
 
 **In Plain English:**  
-Section 8.3.6.3 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
+Section 8.3.6.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -6155,122 +5851,7 @@ Section 8.6.6.1 formalizes the properties of the QBD proof regarding local state
 
 ---
 
-### 8.6.6.2 Calculation: SU(2) DoF Verification {#8.6.6.2}
-
-:::note[**Verification of the Assigned Multiplier via Channel Enumeration**]
-:::
-
-The calculation enumerates the labels of **Local State Space Multiplier** <Ref id="8.6.6.1" label="§8.6.6.1" /> that enter the conditional channel sum in **Emergent Gauge Coupling** <Ref id="8.6.7" label="§8.6.7" />. This numerical verification is based on the following protocols:
-
-1.  **Edge Labels:** Enumerate the three directed edge labels of the local 3-cycle in the enumeration.
-2.  **Channel Assignment:** Attach two flavor labels to each edge and add one row for a registered spin-stabilizer outcome.
-3.  **Summation:** Count the edge and flavor pairs, then include the additional row.
-
-```python
-import pandas as pd
-
-def verify_su2_local_dof():
-    print("--- §8.6.6.2 SU(2) Local State Space ---")
-    print("Objective: Enumerate valid interaction channels on a single 3-cycle quantum.")
-    
-    # 1. Define the Geometric Quantum
-    # A 3-cycle consists of 3 directed edges forming a loop.
-    cycle_edges = ["Edge_1 (u->v)", "Edge_2 (v->w)", "Edge_3 (w->u)"]
-    
-    # 2. Define the Interaction Types
-    # Flavor Swaps: The SU(2) weak interaction flips the doublet state (e.g., e- <-> nu).
-    # This can occur on any active rung (edge) in two directions (Hermitian conjugate).
-    interaction_types = ["Flavor_Flip (+)", "Flavor_Flip (-)"]
-    
-    # 3. Define the Constraint Check
-    # The Spin Operator L_S must measure the twist parity of the ribbon.
-    # This is a global check on the cycle, not specific to one edge.
-    stabilizer_checks = ["Spin_Stabilizer (Z_rung)"]
-    
-    # ---------------------------------------------------------
-    # 4. Enumerate Channels
-    
-    channels = []
-    
-    # A. Rung-Specific Channels (3 Edges * 2 Directions)
-    for edge in cycle_edges:
-        for interaction in interaction_types:
-            channels.append({
-                "Channel_Type": "Active Rewrite",
-                "Location": edge,
-                "Operation": interaction,
-                "DoF_Count": 1
-            })
-            
-    # B. Topological Checks (1 Global Check)
-    for check in stabilizer_checks:
-        channels.append({
-            "Channel_Type": "Passive Check",
-            "Location": "Full Cycle",
-            "Operation": check,
-            "DoF_Count": 1
-        })
-        
-    # 5. Create DataFrame
-    df = pd.DataFrame(channels)
-    
-    # 6. Calculate Total M
-    total_M = df["DoF_Count"].sum()
-    
-    # ---------------------------------------------------------
-    # 7. Output
-    
-    print("\n[Enumerated Channels]")
-    print(df.to_string(index=True))
-    
-    print("\n" + "-"*40)
-    print(f"Total Local Degrees of Freedom (M): {total_M}")
-    print("-"*40)
-    
-    # Verification Logic
-    expected_M = 7
-    if total_M == expected_M:
-        print("PASS: Combinatorial count matches the SU(2) multiplier (M=7).")
-        print("      (3 Orientations * 2 States) + 1 Stabilizer")
-    else:
-        print(f"FAIL: Expected {expected_M}, got {total_M}.")
-
-if __name__ == "__main__":
-    verify_su2_local_dof()
-```
-
-**Simulation Results:**
-
-```text
---- §8.6.6.2 SU(2) Local State Space ---
-Objective: Enumerate valid interaction channels on a single 3-cycle quantum.
-
-[Enumerated Channels]
-     Channel_Type       Location                 Operation  DoF_Count
-0  Active Rewrite  Edge_1 (u->v)           Flavor_Flip (+)          1
-1  Active Rewrite  Edge_1 (u->v)           Flavor_Flip (-)          1
-2  Active Rewrite  Edge_2 (v->w)           Flavor_Flip (+)          1
-3  Active Rewrite  Edge_2 (v->w)           Flavor_Flip (-)          1
-4  Active Rewrite  Edge_3 (w->u)           Flavor_Flip (+)          1
-5  Active Rewrite  Edge_3 (w->u)           Flavor_Flip (-)          1
-6   Passive Check     Full Cycle  Spin_Stabilizer (Z_rung)          1
-
-----------------------------------------
-Total Local Degrees of Freedom (M): 7
-----------------------------------------
-PASS: Combinatorial count matches the SU(2) multiplier (M=7).
-      (3 Orientations * 2 States) + 1 Stabilizer
-```
-
-**Conclusion:**
-The edge-only enumeration has three labels. The expanded list has six edge and flavor pairs and one extra row, giving seven labels. Using all seven in the coupling requires the distinct additive outcomes or orthogonal equal-weight contributions specified in the proof. The numerical results validate the derivation in the Proof.
-
-**In Plain English:**  
-Section 8.6.6.2 formalizes the properties of the QBD calculation regarding su(2) dof verification.
-
----
-
-### 8.6.6.3 Type-Theoretic Validation via Lean 4 and Mathlib {#8.6.6.3}
+### 8.6.6.2 Type-Theoretic Validation via Lean 4 and Mathlib {#8.6.6.2}
 
 :::note[**Lean 4 Encoding of Local State Space Multiplier via Seven-Channel SU(2) Counting**]
 :::
@@ -6323,7 +5904,7 @@ end QBDMathlib.Ch08
 The machine-checked proofs derive the seven-channel multiplier $2^3 - 1 = 7$ directly from the certified real dimension of $\mathfrak{su}(2)$ and confirm that summing uniform channel weights yields $7 \cdot p$. Non-uniform channel weightings remain outside this combinatorial module. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying the multiplier claims of **Local State Space Multiplier** <Ref id="8.6.6" label="§8.6.6" />.
 
 **In Plain English:**  
-Section 8.6.6.3 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
+Section 8.6.6.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -6396,129 +5977,7 @@ Section 8.6.7 formalizes the properties of the QBD proof regarding emergent gaug
 
 ---
 
-### 8.6.7.1 Calculation: Numerical Consistency Check {#8.6.7.1}
-
-:::note[**Evaluation of the Matched Coupling via Fixed Inputs**]
-:::
-
-The calculation evaluates the matching formula of **Emergent Gauge Coupling** <Ref id="8.6.7" label="§8.6.7" /> with the expanded channel count from **Local State Space Multiplier** <Ref id="8.6.6" label="§8.6.6" />. This numerical verification is based on the following protocols:
-
-1.  **Constant Initialization:** Fix $\alpha_{\mathrm{topo}}=\ln(2)/4$ and $M=7$.
-2.  **Coupling Calculation:** Evaluate $g=\sqrt{4\pi\alpha_{\mathrm{topo}}M\rho_3^*}$ at the discrete-ensemble mean $\rho_3^*=0.0290$ and at the endpoints $0.0290\pm0.0050$.
-3.  **Benchmarking:** Compare the central evaluation and the range of endpoint values with the fixed reference $g_{\rm ref}=0.6530$.
-
-```python
-import math
-
-def verify_gauge_coupling_consistency():
-    print("--- §8.6.7.1 Gauge Coupling (g) Consistency ---")
-    
-    # 1. Fundamental Constants (Derived in Ch 4, 5, 8)
-    
-    # Topological Energy Scale (Alpha_topo)
-    # Source: entropy of closure theorem (§4.4.2) (Bit-Nat Equivalence / 4 Dimensions)
-    # Value: ln(2) / 4
-    ALPHA_TOPO = math.log(2) / 4 
-    
-    # Local State Space Multiplier (M)
-    # Source: combinatorial weighting lemma (§8.6.6) (Lemma: su2_local_dof_counting)
-    # Derivation: 3 (Cycle Orientations) * 2 (Doublet States) + 1 (Spin Stabilizer)
-    M_SU2 = 7 
-    
-    # Discrete-Ensemble Unconditioned Vacuum Density (<rho>_all)
-    # Source: section 5.3 (§5.3) (Parameter Sweep Results)
-    # Mean density of the Region of Physical Viability (RPV)
-    RHO_MEAN = 0.0290 
-    
-    # Ensemble Scatter (Standard Deviation)
-    # Source: section 5.3 (Fluctuations across 100 runs)
-    # This represents the natural variance of the vacuum.
-    RHO_SIGMA = 0.0050 
-
-    # ---------------------------------------------------------
-    # 2. Experimental Benchmark
-    # Source: Particle Data Group (PDG)
-    G_EXP_PDG = 0.6530
-
-    # ---------------------------------------------------------
-    # 3. Calculation Function
-    # Formula: g = sqrt( 4 * pi * alpha * M * rho )
-    def calculate_g(rho_val):
-        prefactor = 4 * math.pi
-        return math.sqrt(prefactor * ALPHA_TOPO * M_SU2 * rho_val)
-
-    # ---------------------------------------------------------
-    # 4. Perform Verification
-    
-    g_predicted_mean = calculate_g(RHO_MEAN)
-    
-    # Calculate bounds based on vacuum fluctuations (+/- 1 sigma)
-    g_lower_bound = calculate_g(RHO_MEAN - RHO_SIGMA)
-    g_upper_bound = calculate_g(RHO_MEAN + RHO_SIGMA)
-    
-    # Calculate relative error of the mean
-    rel_error = abs(g_predicted_mean - G_EXP_PDG) / G_EXP_PDG * 100
-
-    # ---------------------------------------------------------
-    # 5. Output Results
-    
-    print(f"{'METRIC':<25} | {'VALUE':<10} | {'NOTES':<20}")
-    print("-" * 65)
-    print(f"{'Alpha_topo':<25} | {ALPHA_TOPO:.4f}     | {'ln(2)/4'}")
-    print(f"{'Multiplier (M)':<25} | {M_SU2}          | {'SU(2) DoF'}")
-    print(f"{'Discrete Mean (<rho>)':<25} | {RHO_MEAN:.4f}     | {'+/- 0.0050'}")
-    print("-" * 65)
-    print(f"{'Predicted g (Mean)':<25} | {g_predicted_mean:.4f}     | {'Source: Thm 8.6.1'}")
-    print(f"{'Experimental g (PDG)':<25} | {G_EXP_PDG:.4f}     | {'Benchmark'}")
-    print(f"{'Relative Error':<25} | {rel_error:.2f}%      | {'< 2% Target'}")
-    print("-" * 65)
-    print(f"{'Vacuum Confidence Interval (1-sigma)':<35}")
-    print(f"Lower Bound (rho - sigma): g = {g_lower_bound:.4f}")
-    print(f"Upper Bound (rho + sigma): g = {g_upper_bound:.4f}")
-    
-    # Check if experiment is within theory bounds
-    is_consistent = g_lower_bound <= G_EXP_PDG <= g_upper_bound
-    
-    print("-" * 65)
-    if is_consistent:
-        print("PASS: Experimental value falls within the natural vacuum fluctuation range.")
-    else:
-        print("FAIL: Experimental value lies outside the 1-sigma fluctuation range.")
-
-if __name__ == "__main__":
-    verify_gauge_coupling_consistency()
-```
-
-**Simulation Results:**
-
-```text
---- §8.6.7.1 Gauge Coupling (g) Consistency ---
-METRIC                    | VALUE      | NOTES
------------------------------------------------------------------
-Alpha_topo                | 0.1733     | ln(2)/4
-Multiplier (M)            | 7          | SU(2) DoF
-Discrete Mean (<rho>)     | 0.0290     | +/- 0.0050
------------------------------------------------------------------
-Predicted g (Mean)        | 0.6649     | Source: Thm 8.6.1
-Experimental g (PDG)      | 0.6530     | Benchmark
-Relative Error            | 1.82%      | < 2% Target
------------------------------------------------------------------
-Vacuum Confidence Interval (1-sigma)
-Lower Bound (rho - sigma): g = 0.6048
-Upper Bound (rho + sigma): g = 0.7199
------------------------------------------------------------------
-PASS: Experimental value falls within the natural vacuum fluctuation range.
-```
-
-**Conclusion:**
-The central evaluation is $g\simeq0.6649$, about $1.82\%$ above the reference. The endpoint evaluations give $[0.6048,0.7199]$, which contains $0.6530$. This is the range obtained by varying only the prescribed density over the stated interval. The calculation assigns no confidence level to that range. The numerical results validate the derivation in the Proof.
-
-**In Plain English:**  
-Section 8.6.7.1 formalizes the properties of the QBD calculation regarding numerical consistency check.
-
----
-
-### 8.6.7.2 Type-Theoretic Validation via Lean 4 and Mathlib {#8.6.7.2}
+### 8.6.7.1 Type-Theoretic Validation via Lean 4 and Mathlib {#8.6.7.1}
 
 :::note[**Lean 4 Encoding of Emergent Gauge Coupling via Certified Equilibrium Numerical Bracket**]
 :::
@@ -6594,11 +6053,63 @@ theorem emergent_coupling_at_equilibrium_bracket {ρ : ℝ} (nonneg : 0 ≤ ρ)
   rw [formula, Real.lt_sqrt (by norm_num), Real.sqrt_lt (by positivity) (by norm_num)]
   exact ⟨lo, hi⟩
 
+private theorem emergent_coupling_bracket_of_rational {ρ lo hi : ℝ}
+    (hρ : 0 ≤ ρ) (hlo_nn : 0 ≤ lo) (hhi_nn : 0 ≤ hi)
+    (hlo : lo ^ 2 < (4 * (3.141592 : ℝ) * 0.173286 * 7) * ρ)
+    (hhi : (4 * (3.141593 : ℝ) * 0.173287 * 7) * ρ < hi ^ 2) :
+    lo < emergentCoupling ρ ∧ emergentCoupling ρ < hi := by
+  obtain ⟨elo, ehi⟩ := entropic_scale_bracket
+  have lo_sq : lo ^ 2 < (4 * Real.pi * entropicScale 2 4 * 7) * ρ := calc
+    _ < (4 * (3.141592 : ℝ) * 0.173286 * 7) * ρ := hlo
+    _ ≤ _ := by gcongr; exact Real.pi_gt_d6.le
+  have hi_sq : (4 * Real.pi * entropicScale 2 4 * 7) * ρ < hi ^ 2 := calc
+    _ ≤ (4 * (3.141593 : ℝ) * 0.173287 * 7) * ρ := by
+      have entropicPos := entropic_dimensionality.2
+      gcongr; exact Real.pi_lt_d6.le
+    _ < _ := hhi
+  have formula : emergentCoupling ρ = Real.sqrt ((4 * Real.pi * entropicScale 2 4 * 7) * ρ) := by
+    unfold emergentCoupling
+    rw [spherical_normalization, Finset.sum_const, Finset.card_univ, weak_channel_count_from_su2,
+      local_state_space_multiplier_from_su2, nsmul_eq_mul]
+    push_cast
+    congr 1
+    ring
+  rw [formula, Real.lt_sqrt hlo_nn, Real.sqrt_lt (by positivity) hhi_nn]
+  exact ⟨lo_sq, hi_sq⟩
+
+/-- Tight rational brackets for `emergentCoupling` at the Ch. 5 discrete-ensemble density
+`ρ = 0.0290 ± 0.0050` (`0.0240`, `0.0290`, `0.0340`). -/
+theorem emergent_coupling_discrete_ensemble_bracket :
+    ((0.6048 : ℝ) < emergentCoupling (24 / 1000) ∧ emergentCoupling (24 / 1000) < 0.6049) ∧
+    ((0.6648 : ℝ) < emergentCoupling (29 / 1000) ∧ emergentCoupling (29 / 1000) < 0.6649) ∧
+    ((0.7199 : ℝ) < emergentCoupling (34 / 1000) ∧ emergentCoupling (34 / 1000) < 0.7200) := by
+  refine ⟨?_, ?_, ?_⟩
+  · exact emergent_coupling_bracket_of_rational (by norm_num) (by norm_num) (by norm_num)
+      (by norm_num) (by norm_num)
+  · exact emergent_coupling_bracket_of_rational (by norm_num) (by norm_num) (by norm_num)
+      (by norm_num) (by norm_num)
+  · exact emergent_coupling_bracket_of_rational (by norm_num) (by norm_num) (by norm_num)
+      (by norm_num) (by norm_num)
+
+/-- The PDG weak coupling `g_exp = 0.6530` lies inside the 1-sigma discrete-ensemble interval
+and deviates from the mean prediction at `ρ = 0.0290` by less than 2%. -/
+theorem emergent_coupling_pdg_consistency :
+    emergentCoupling (24 / 1000) < 653 / 1000 ∧
+    (653 / 1000 : ℝ) < emergentCoupling (34 / 1000) ∧
+    |emergentCoupling (29 / 1000) - 653 / 1000| / (653 / 1000) < 2 / 100 := by
+  obtain ⟨⟨_, h24_hi⟩, ⟨h29_lo, h29_hi⟩, ⟨h34_lo, _⟩⟩ :=
+    emergent_coupling_discrete_ensemble_bracket
+  refine ⟨by linarith, by linarith, ?_⟩
+  rw [abs_of_pos (by linarith)]
+  linarith
+
 end QBDMathlib.Ch08
 
 #print axioms QBDMathlib.Ch08.emergent_gauge_coupling
 #print axioms QBDMathlib.Ch08.emergent_weak_flip_with_normalized_generators
 #print axioms QBDMathlib.Ch08.emergent_coupling_at_equilibrium_bracket
+#print axioms QBDMathlib.Ch08.emergent_coupling_discrete_ensemble_bracket
+#print axioms QBDMathlib.Ch08.emergent_coupling_pdg_consistency
 ```
 
 **Verification Summary:**
@@ -6606,7 +6117,7 @@ end QBDMathlib.Ch08
 The machine-checked proofs assemble the probabilistic coupling identity, canonical $\mathfrak{su}(2)$ trace normalization, $4\pi$ spherical factor, entropic weight, and seven-channel count to certify $0.7515 < g(\rho^*) < 0.7518$ across the continuum equilibrium bracket $0.03706 < \rho^* < 0.03707$. Renormalization-group running to experimental collider scales remains outside this formal assembly. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying **Emergent Gauge Coupling** <Ref id="8.6.7" label="§8.6.7" />.
 
 **In Plain English:**  
-Section 8.6.7.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
+Section 8.6.7.1 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -7058,86 +6569,7 @@ Section 8.7.5.1 formalizes the properties of the QBD proof regarding topological
 
 ---
 
-### 8.7.5.2 Calculation: Yukawa Hierarchy Verification {#8.7.5.2}
-
-:::note[**Evaluation of Assigned Mass Ratios via Shared Density Sampling**]
-:::
-
-The calculation tests the density-dependent VEV scaling of **Dimensionful VEV Scaling** <Ref id="8.7.4.1" label="§8.7.4.1" /> within **Topological Yukawa Identity** <Ref id="8.7.5.1" label="§8.7.5.1" /> to verify cancellation of $v(\rho_3^*)$ in fermion masses is based on the following protocols:
-
-1.  **Scale Calibration:** Set $\kappa_m = 0.0001703\,\mathrm{GeV}$ per quantum and anchor $v(\rho_0) = v_{\rm calib} = 246.22\,\mathrm{GeV}$ at the discrete-ensemble mean $\rho_0 = 0.0290$.
-2.  **Complexity Assignment:** Assign representative net complexity counts $N_{\rm net} = 1, 4, 10^6$.
-3.  **Monte Carlo Evaluation:** Generate 1,000 seeded density draws with mean $0.029$ and standard deviation $0.005$, evaluating $v(\rho_3^*) = v_{\rm calib}\sqrt{\rho_3^*/\rho_0}$, $N_{\rm scale}(\rho_3^*) = v(\rho_3^*)/\kappa_m$, $y_f = N_{\rm net}/N_{\rm scale}(\rho_3^*)$, and $m_f = y_f v(\rho_3^*)$ across all draws.
-
-```python
-# §8.7.5.2 — Yukawa coupling sweep under density-dependent VEV scaling
-# Checks: m_f = y_f(rho) * v(rho) = kappa_m * N_net cancels v(rho) variations.
-import numpy as np
-
-kappa_m_gev = 0.0001703  # GeV / 3-cycle (m_e / 3)
-V_CALIB = 246.22  # GeV, electroweak scale at discrete-ensemble mean density
-RHO_CENTER = 0.0290  # Discrete-ensemble mean <rho>_all (§5.3, Table 5.3.3.2)
-RHO_SIGMA = 0.0050  # Ensemble scatter
-NUM_MC = 1000  # Monte Carlo draws
-
-gen_configs = {
-    "Rep1 (N_net=1)": {"N_net": 1},
-    "Rep2 (N_net=4)": {"N_net": 4},
-    "Rep3 (N_net=10^6)": {"N_net": 1000000},
-}
-
-np.random.seed(42)
-rho_samples = np.random.normal(RHO_CENTER, RHO_SIGMA, NUM_MC)
-v_samples = V_CALIB * np.sqrt(rho_samples / RHO_CENTER)
-n_scale_samples = v_samples / kappa_m_gev
-
-print(
-    f"{'REPRESENTATIVE':<18} | {'N_net':<8} | {'<y_f>':<9} | "
-    f"{'σ_y':<9} | {'<m_f> (GeV)':<12} | {'σ_m (GeV)':<10}"
-)
-print("-" * 81)
-
-rep1_m = None
-for label, config in gen_configs.items():
-    n_net = config["N_net"]
-    y_f_samples = n_net / n_scale_samples
-    m_f_samples = y_f_samples * v_samples
-    y_f_mean = np.mean(y_f_samples)
-    y_f_std = np.std(y_f_samples)
-    m_f_mean = np.mean(m_f_samples)
-    m_f_std = np.std(m_f_samples)
-    print(
-        f"{label:<18} | {n_net:<8} | {y_f_mean:<9.3e} | "
-        f"{y_f_std:<9.3e} | {m_f_mean:<12.6f} | {m_f_std:<10.6f}"
-    )
-    if n_net == 1:
-        rep1_m = m_f_mean
-    if n_net == 1000000 and rep1_m is not None:
-        ratio = m_f_mean / rep1_m
-        print(f"  Hierarchy ratio (Rep3/Rep1): {ratio:.0f}")
-print("-" * 81)
-```
-
-**Simulation Results:**
-```text
-REPRESENTATIVE     | N_net    | <y_f>     | σ_y       | <m_f> (GeV)  | σ_m (GeV) 
----------------------------------------------------------------------------------
-Rep1 (N_net=1)     | 1        | 6.982e-07 | 6.172e-08 | 0.000170     | 0.000000  
-Rep2 (N_net=4)     | 4        | 2.793e-06 | 2.469e-07 | 0.000681     | 0.000000  
-Rep3 (N_net=10^6)  | 1000000  | 6.982e-01 | 6.172e-02 | 170.300000   | 0.000000  
-  Hierarchy ratio (Rep3/Rep1): 1000000
----------------------------------------------------------------------------------
-```
-
-**Conclusion:**
-Across the $1{,}000$ seeded density draws, the mean Yukawa couplings scale inversely with $\sqrt{\rho_3^*/\rho_0}$ ($\langle y_1 \rangle = 6.982\times 10^{-7}$, $\langle y_2 \rangle = 2.793\times 10^{-6}$, $\langle y_3 \rangle = 0.698209$ with $\sigma_y = 0.061721$), while the product $m_f = y_f v(\rho_3^*) = \kappa_m N_{\mathrm{net}}$ cancels density variations identically ($\langle m_1 \rangle = 0.000170\,\mathrm{GeV}$, $\langle m_2 \rangle = 0.000681\,\mathrm{GeV}$, $\langle m_3 \rangle = 170.300000\,\mathrm{GeV}$, $\sigma_m = 0$) and preserves the exact ratios $m_2/m_1 = 4$ and $m_3/m_1 = 10^6$. The recorded values validate the exact VEV cancellation and Yukawa identity established in the proof.
-
-**In Plain English:**  
-Section 8.7.5.2 formalizes the properties of the QBD calculation regarding yukawa hierarchy verification.
-
----
-
-### 8.7.5.3 Type-Theoretic Validation via Lean 4 and Mathlib {#8.7.5.3}
+### 8.7.5.2 Type-Theoretic Validation via Lean 4 and Mathlib {#8.7.5.2}
 
 :::note[**Lean 4 Encoding of Topological Yukawa Identity via Scale-Invariant Coupling Ratios**]
 :::
@@ -7209,7 +6641,7 @@ end QBDMathlib.Ch08
 The machine-checked proofs verify the Yukawa factorization identity, strict monotonicity in registered quanta count, and double scale invariance of dimensionless Yukawa ratios under mass and reservoir rescaling. Off-diagonal flavor mixing remains outside this diagonal-coupling module. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying the Yukawa claims of **Topological Yukawa Identity** <Ref id="8.7.5" label="§8.7.5" />.
 
 **In Plain English:**  
-Section 8.7.5.3 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
+Section 8.7.5.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
