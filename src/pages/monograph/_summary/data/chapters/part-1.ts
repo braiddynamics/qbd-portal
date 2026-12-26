@@ -221,7 +221,7 @@ export const part1Chapters: ChapterData[] = [
         content: "Identifies the regular Bethe tree fragment as the mathematically optimal maximum-entropy initial state."
       },
       {
-        title: "3.3 Only Maximal Parallelism Preserves Vacuum Symmetry",
+        title: "3.3 Orbit-Invariant Parallelism Preserves Vacuum Symmetry",
         content: "Proves that only maximal parallel updates preserve the global automorphism symmetries of the pre-geometric tree."
       },
       {
@@ -229,7 +229,7 @@ export const part1Chapters: ChapterData[] = [
         content: "Models the ignition of geometrogenesis as a non-perturbative tunneling seed that breaks bipartiteness and nucleates compliant 3-cycle sites."
       },
       {
-        title: "3.5 Fault-Tolerance (QECC)",
+        title: "3.5 Diagonal Occupancy Embedding and Syndrome Readout",
         content: "Establishes a rigorous isomorphism between the emergent graph and topological stabilizer codes to protect logical data."
       },
       {

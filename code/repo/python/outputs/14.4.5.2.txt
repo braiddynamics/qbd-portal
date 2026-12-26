@@ -1,5 +1,5 @@
 ==============================================================================
-Section 14.4.5.1 Entanglement Equilibrium & Induced Metric Elasticity Verification
+Section 14.4.5.2 Entanglement Equilibrium & Induced Metric Elasticity Verification
 ==============================================================================
 Protocol 1: Sakharov (1967) Induced Metric Elasticity
   Microscopic Discreteness Area ell_0^2:  1.0000

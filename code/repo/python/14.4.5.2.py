@@ -1,5 +1,5 @@
 """
-Validation for Monograph Section 14.4.5.1: Entanglement Equilibrium & Metric Elasticity
+Validation for Monograph Section 14.4.5.2: Entanglement Equilibrium & Metric Elasticity
 Verifies:
 1. Raychaudhuri horizon focusing on local null congruences.
 2. Jacobson (2016) First Law of Entanglement Entropy (delta S_ent = delta <K>).
@@ -27,7 +27,7 @@ V_VAC = 2.0**(-6)
 
 def run_entanglement_gravity_validation():
     print("=" * 78)
-    print("Section 14.4.5.1 Entanglement Equilibrium & Induced Metric Elasticity Verification")
+    print("Section 14.4.5.2 Entanglement Equilibrium & Induced Metric Elasticity Verification")
     print("=" * 78)
     
     # --------------------------------------------------------------------------

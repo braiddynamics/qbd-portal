@@ -1,6 +1,6 @@
 module
 
-public import QBD.Ch03.L3_1_6_ExclusionOfCyclicPaths
+public import QBD.Ch03.L3_1_5_ExclusionOfCyclicPaths
 
 @[expose] public section
 
@@ -84,7 +84,7 @@ theorem edges_nodup : G.edges.Nodup := by
     obtain ⟨b, _, rfl⟩ := List.mem_map.mp hf
     exact h (congrArg Prod.snd eq)
 
--- Indegree classification (§3.1.9).
+-- Indegree classification (§3.1.8).
 /-- The root has no incoming edges. Each other vertex has exactly one, given
 by the last edge of its root path and the non-reconvergence premise. -/
 theorem nonroot_indegree_one :
@@ -114,7 +114,7 @@ theorem sum_indicator {V : Type u} (p : V → Bool) (xs : List V) :
     simp only [List.map_cons, List.sum_cons, ih, List.countP_cons]
     exact Nat.add_comm _ _
 
--- Exact tree sparsity (§3.1.9).
+-- Exact tree sparsity (§3.1.8).
 /-- Grouping edges by target counts each edge once. Every vertex contributes one
 incoming edge except the root, so the indegree sum is the vertex count minus one. -/
 theorem tree_edge_count :

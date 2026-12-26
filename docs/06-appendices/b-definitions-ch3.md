@@ -212,118 +212,7 @@ Section 3.1.4.2 formalizes the properties of the QBD type-theoretic regarding va
 
 ---
 
-### 3.1.5 Lemma: Exclusion of Reflexivity and Reciprocity {#3.1.5}
-
-:::info[**Exclusion of Self-Loops and Reciprocal Pairs from the Initial State**]
-:::
-
-Let the initial state $G_0$ be established under temporal finitude, where the **Pathology of Self-Loops** <Ref id="2.2.2" label="§2.2.2" /> is topologically impossible. Furthermore, reciprocal edge pairs forming a 2-cycle are strictly excluded by the **Directed Causal Link** <Ref id="2.1.1" label="§2.1.1" />.
-
-**In Plain English:**  
-Section 3.1.5 formalizes the properties of the QBD lemma regarding exclusion of reflexivity and reciprocity.
-
----
-
-### 3.1.5.1 Proof: Exclusion of Reflexivity and Reciprocity {#3.1.5.1}
-
-:::tip[**Topological Analysis of Irreflexivity via Asymmetry Constraints**]
-:::
-
-**I. Link Conditions on the Initial Edge Set**
-
-Let $E_0$ satisfy the causal primitive (**Directed Causal Link** <Ref id="2.1.1" label="§2.1.1" />). Its two relevant formulas are
-
-$$
-\forall x\in V_0,\ (x,x)\notin E_0,\qquad
-\forall x,y\in V_0,\ (x,y)\in E_0\Rightarrow(y,x)\notin E_0.
-$$
-
-**II. Length-One Witness**
-
-Suppose a length-one cycle exists at $v$. Its sole edge is $(v,v)$ (**Pathology of Self-Loops** <Ref id="2.2.2" label="§2.2.2" />), so
-
-$$
-(v,v)\in E_0\quad\land\quad(v,v)\notin E_0.
-$$
-
-The contradiction excludes every self-loop, independently of any rule for paths of length two or more.
-
-**III. Length-Two Witness**
-
-Suppose a length-two cycle has distinct vertices $u,v$. Its two edges are
-
-$$
-e_1=(u,v)\in E_0,\qquad e_2=(v,u)\in E_0.
-$$
-
-Applying asymmetry to $e_1$ yields $(v,u)\notin E_0$, contradicting $e_2\in E_0$. Therefore
-
-$$
-\boxed{\{v:(v,v)\in E_0\}=\varnothing,\qquad
-\{(u,v):(u,v),(v,u)\in E_0\}=\varnothing.}
-$$
-
-This is exactly the stated exclusion of cycles of lengths one and two (**Exclusion of Reflexivity and Reciprocity** <Ref id="3.1.5" label="§3.1.5" />).
-
-Q.E.D.
-
-**In Plain English:**  
-Section 3.1.5.1 formalizes the properties of the QBD proof regarding exclusion of reflexivity and reciprocity.
-
----
-
-### 3.1.5.2 Type-Theoretic Validation via Lean 4 Core {#3.1.5.2}
-
-:::note[**Lean 4 Encoding of Exclusion of Reflexivity and Reciprocity via Non-Reconvergence**]
-:::
-
-Type-theoretic certification of the self-loop and reciprocal-pair exclusions established in **Exclusion of Reflexivity and Reciprocity** <Ref id="3.1.5" label="§3.1.5" /> proceeds via the following verification strategy:
-
-1.  **Model:** Rooted vacuum topologies with root zero-indegree, unique-parent non-reconvergence, and directed causal link predicates represent initial edge orientation.
-2.  **Certified Claims:** The module certifies exclusion of self-loops, exclusion of reciprocal edge pairs, and full satisfaction of directed-link constraints in **Exclusion of Reflexivity and Reciprocity** <Ref id="3.1.5.1" label="§3.1.5.1" />.
-3.  **Scope Boundary:** Exclusion follows directly from the rooted non-reconvergent initial topology. Subsequent dynamical chord insertions are governed separately by the transition axioms.
-
-```lean
-module
-
-public import QBD.Ch03.L3_1_6_ExclusionOfCyclicPaths
-
-@[expose] public section
-
-namespace QBD.Ch03.VacuumTopology
-
-universe u
-
-variable {N : Nat} (G : VacuumTopology N)
-
-theorem no_self_loop (v : Fin N) : ¬ G.D v v := by
-  intro loop
-  exact G.no_directed_cycle v (.cons loop (.nil v)) (Nat.zero_lt_succ 0)
-
-theorem no_reciprocal (x y : Fin N) (forward : G.D x y) : ¬ G.D y x := by
-  intro backward
-  exact G.no_directed_cycle x (.cons forward (.cons backward (.nil x))) (Nat.zero_lt_succ 1)
-
-theorem vacuum_directed_causal_link : Ch02.DirectedCausalLink G.D :=
-  fun x y edge => ⟨fun equal => G.no_self_loop x (equal ▸ edge), G.no_reciprocal x y edge⟩
-
-end QBD.Ch03.VacuumTopology
-
-#print axioms QBD.Ch03.VacuumTopology.no_self_loop
-#print axioms QBD.Ch03.VacuumTopology.no_reciprocal
-#print axioms QBD.Ch03.VacuumTopology.vacuum_directed_causal_link
-```
-
-**Verification Summary:**
-
-The machine-checked proofs establish that the rooted non-reconvergent vacuum topology admits neither self-loops nor reciprocal directed pairs, thereby satisfying directed-link constraints automatically. Post-initial dynamical edits remain outside this static topology check. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the exclusion claims of **Exclusion of Reflexivity and Reciprocity** <Ref id="3.1.5" label="§3.1.5" />.
-
-**In Plain English:**  
-Section 3.1.5.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
-
----
-
-### 3.1.6 Lemma: Exclusion of Cyclic Paths {#3.1.6}
+### 3.1.5 Lemma: Exclusion of Cyclic Paths {#3.1.5}
 
 :::info[**Prohibition of Directed Cycles via Root Entry and the Indegree Bound**]
 :::
@@ -331,11 +220,11 @@ Section 3.1.5.2 formalizes the properties of the QBD type-theoretic regarding va
 Let every vertex be reachable from an indegree-zero root and let every non-root vertex have indegree at most one (**Vacuum Topology** <Ref id="3.1.2" label="§3.1.2" />). Then $G_0$ contains no directed cycle.
 
 **In Plain English:**  
-Section 3.1.6 formalizes the properties of the QBD lemma regarding exclusion of cyclic paths.
+Section 3.1.5 formalizes the properties of the QBD lemma regarding exclusion of cyclic paths.
 
 ---
 
-### 3.1.6.1 Proof: Exclusion of Cyclic Paths {#3.1.6.1}
+### 3.1.5.1 Proof: Exclusion of Cyclic Paths {#3.1.5.1}
 
 :::tip[**Cycle Exclusion via the First Entry of a Root Path**]
 :::
@@ -363,24 +252,24 @@ $$
 2\le d_{\mathrm{in}}(z)\le1,
 $$
 
-a contradiction. No directed cycle exists (**Exclusion of Cyclic Paths** <Ref id="3.1.6" label="§3.1.6" />).
+a contradiction. No directed cycle exists (**Exclusion of Cyclic Paths** <Ref id="3.1.5" label="§3.1.5" />).
 
 Q.E.D.
 
 **In Plain English:**  
-Section 3.1.6.1 formalizes the properties of the QBD proof regarding exclusion of cyclic paths.
+Section 3.1.5.1 formalizes the properties of the QBD proof regarding exclusion of cyclic paths.
 
 ---
 
-### 3.1.6.2 Type-Theoretic Validation via Lean 4 Core {#3.1.6.2}
+### 3.1.5.2 Type-Theoretic Validation via Lean 4 Core {#3.1.5.2}
 
 :::note[**Lean 4 Encoding of Exclusion of Cyclic Paths via Unique-Parent Descent**]
 :::
 
-Type-theoretic certification of the exclusion of directed cycles established in **Exclusion of Cyclic Paths** <Ref id="3.1.6" label="§3.1.6" /> proceeds via the following verification strategy:
+Type-theoretic certification of the exclusion of directed cycles established in **Exclusion of Cyclic Paths** <Ref id="3.1.5" label="§3.1.5" /> proceeds via the following verification strategy:
 
 1.  **Model:** Rooted vacuum topologies, directed walks, and closed positive-length directed cycles represent cyclic path exclusion.
-2.  **Certified Claims:** The module certifies that no positive-length directed cycle exists anywhere in the initial vacuum topology in **Exclusion of Cyclic Paths** <Ref id="3.1.6.1" label="§3.1.6.1" />.
+2.  **Certified Claims:** The module certifies that no positive-length directed cycle exists anywhere in the initial vacuum topology in **Exclusion of Cyclic Paths** <Ref id="3.1.5.1" label="§3.1.5.1" />.
 3.  **Scope Boundary:** Acyclicity applies to the initial rooted vacuum topology prior to geometric chord accretion. Spatial triangles formed during subsequent evolution are governed separately.
 
 ```lean
@@ -430,103 +319,88 @@ end QBD.Ch03.VacuumTopology
 
 **Verification Summary:**
 
-The machine-checked proof confirms that unique-parent non-reconvergence and root reachability rule out every positive-length directed cycle in the initial vacuum topology. Dynamical spatial cycles created after initialization remain outside this static check. The Lean 4 kernel accepts the closed proof term using only standard axioms, certifying the acyclicity claim of **Exclusion of Cyclic Paths** <Ref id="3.1.6" label="§3.1.6" />.
+The machine-checked proof confirms that unique-parent non-reconvergence and root reachability rule out every positive-length directed cycle in the initial vacuum topology. Dynamical spatial cycles created after initialization remain outside this static check. The Lean 4 kernel accepts the closed proof term using only standard axioms, certifying the acyclicity claim of **Exclusion of Cyclic Paths** <Ref id="3.1.5" label="§3.1.5" />.
 
 **In Plain English:**  
-Section 3.1.6.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
+Section 3.1.5.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
-### 3.1.7 Lemma: Global Acyclicity {#3.1.7}
+### 3.1.6 Lemma: Exclusion of Reflexivity and Reciprocity {#3.1.6}
 
-:::info[**Global Directed Acyclicity via Global Acyclicity**]
+:::info[**Exclusion of Self-Loops and Reciprocal Pairs from the Initial State**]
 :::
 
-Let $G_0$ denote the initial state. Then $G_0$ constitutes a **Directed Acyclic Graph (DAG)** <Ref id="1.2.1" label="§1.2.1" />, and the formation of any closed path is excluded as the strict monotonicity of the vertex depth function along all directed edges implies that the depth value strictly increases indefinitely within a finite set of integers.
+Let the initial state $G_0$ be established under temporal finitude, where the **Pathology of Self-Loops** <Ref id="2.2.2" label="§2.2.2" /> is topologically impossible. Furthermore, reciprocal edge pairs forming a 2-cycle are strictly excluded by the **Directed Causal Link** <Ref id="2.1.1" label="§2.1.1" />.
 
 **In Plain English:**  
-Section 3.1.7 formalizes the properties of the QBD lemma regarding global acyclicity.
+Section 3.1.6 formalizes the properties of the QBD lemma regarding exclusion of reflexivity and reciprocity.
 
 ---
 
-### 3.1.7.1 Proof: Global Acyclicity {#3.1.7.1}
+### 3.1.6.1 Proof: Exclusion of Reflexivity and Reciprocity {#3.1.6.1}
 
-:::tip[**Derivation of Acyclicity from Depth Monotonicity**]
+:::tip[**Topological Analysis of Irreflexivity via Asymmetry Constraints**]
 :::
 
-**I. Initial Acyclicity Inputs**
+**I. Link Conditions on the Initial Edge Set**
 
-The preceding short-cycle exclusion supplies no cycles of lengths one and two (**Exclusion of Reflexivity and Reciprocity** <Ref id="3.1.5" label="§3.1.5" />). The root-entry argument excludes directed cycles of lengths at least three (**Exclusion of Cyclic Paths** <Ref id="3.1.6" label="§3.1.6" />). Since every positive integer length lies in one of these classes,
-
-$$
-\operatorname{Cycles}(G_0)
-=\mathcal C_1(G_0)\cup\mathcal C_2(G_0)
- \cup\bigcup_{k\ge3}\mathcal C_k(G_0)=\varnothing.
-$$
-
-This establishes the DAG classification from those inputs; the depth function is constructed after this step.
-
-**II. Existence of a Finite Depth**
-
-Let $|V_0|=N<\infty$ be the stated finite initial graph (**Existence and Finiteness** <Ref id="3.1.4" label="§3.1.4" />). For a directed walk $(x_0,\ldots,x_m)$ with a repeated vertex, the finite set
-$J=\{(i,j):0\le i<j\le m,\ x_i=x_j\}$ is nonempty. A pair $(i,j)\in J$ of minimum $j-i$ gives a closed subwalk $(x_i,\ldots,x_j)$. If $x_r=x_s$ for $i\le r<s<j$, then $(r,s)\in J$ and $0<s-r<j-i$, contradicting minimality. Thus the subwalk has distinct vertices before the closing endpoint and is a directed cycle. Thus acyclicity implies that every directed walk is simple and has at most $N-1$ edges.
-
-For $v\in V_0$, the set of directed path lengths ending at $v$ is nonempty because it contains the trivial path, and it is a subset of $\{0,1,\ldots,N-1\}$. Define
+Let $E_0$ satisfy the causal primitive (**Directed Causal Link** <Ref id="2.1.1" label="§2.1.1" />). Its two relevant formulas are
 
 $$
-d(v)=\max\{\ell(p):p\text{ is a directed path ending at }v\}.
+\forall x\in V_0,\ (x,x)\notin E_0,\qquad
+\forall x,y\in V_0,\ (x,y)\in E_0\Rightarrow(y,x)\notin E_0.
 $$
 
-Then $0\le d(v)\le N-1$. A path attaining the maximum begins at a source: otherwise an incoming edge to its first vertex could extend it, without repetition by acyclicity, contradicting maximality.
+**II. Length-One Witness**
 
-**III. Depth Increment on an Edge**
-
-Let $(u,v)\in E_0$ and choose a maximal path $p$ ending at $u$. The vertex $v$ cannot already lie on $p$, because the subpath from $v$ to $u$ followed by $(u,v)$ would be a directed cycle. Hence adjoining $(u,v)$ gives a path ending at $v$ of length $d(u)+1$. Therefore
+Suppose a length-one cycle exists at $v$. Its sole edge is $(v,v)$ (**Pathology of Self-Loops** <Ref id="2.2.2" label="§2.2.2" />), so
 
 $$
-d(v)\ge d(u)+1>d(u).
+(v,v)\in E_0\quad\land\quad(v,v)\notin E_0.
 $$
 
-**IV. Quantified Cycle Contradiction**
+The contradiction excludes every self-loop, independently of any rule for paths of length two or more.
 
-A hypothetical directed cycle $v_0\to v_1\to\cdots\to v_{m-1}\to v_0$ would give, with indices modulo $m$,
+**III. Length-Two Witness**
 
-$$
-\sum_{j=0}^{m-1}d(v_{j+1})
-\ge\sum_{j=0}^{m-1}(d(v_j)+1)
-=\sum_{j=0}^{m-1}d(v_j)+m.
-$$
-
-The two sums of depth values on the left and right have the same terms. Subtraction gives $0\ge m$, contradicting $m\ge1$. Thus the finite depth provides the asserted certificate:
+Suppose a length-two cycle has distinct vertices $u,v$. Its two edges are
 
 $$
-\boxed{0\le d(v)\le N-1,\qquad
-(u,v)\in E_0\Rightarrow d(v)\ge d(u)+1,\qquad
-G_0\text{ is a DAG}.}
+e_1=(u,v)\in E_0,\qquad e_2=(v,u)\in E_0.
 $$
+
+Applying asymmetry to $e_1$ yields $(v,u)\notin E_0$, contradicting $e_2\in E_0$. Therefore
+
+$$
+\boxed{\{v:(v,v)\in E_0\}=\varnothing,\qquad
+\{(u,v):(u,v),(v,u)\in E_0\}=\varnothing.}
+$$
+
+This is exactly the stated exclusion of cycles of lengths one and two (**Exclusion of Reflexivity and Reciprocity** <Ref id="3.1.6" label="§3.1.6" />).
 
 Q.E.D.
 
 **In Plain English:**  
-Section 3.1.7.1 formalizes the properties of the QBD proof regarding global acyclicity.
+Section 3.1.6.1 formalizes the properties of the QBD proof regarding exclusion of reflexivity and reciprocity.
 
 ---
 
-### 3.1.7.2 Type-Theoretic Validation via Lean 4 Core {#3.1.7.2}
+### 3.1.6.2 Type-Theoretic Validation via Lean 4 Core {#3.1.6.2}
 
-:::note[**Lean 4 Encoding of Global Acyclicity via Root-Path Depth Increments**]
+:::note[**Lean 4 Encoding of Exclusion of Reflexivity and Reciprocity via Non-Reconvergence**]
 :::
 
-Type-theoretic certification of the depth grading and global acyclicity established in **Global Acyclicity** <Ref id="3.1.7" label="§3.1.7" /> proceeds via the following verification strategy:
+Type-theoretic certification of the self-loop and reciprocal-pair exclusions established in **Exclusion of Reflexivity and Reciprocity** <Ref id="3.1.6" label="§3.1.6" /> proceeds via the following verification strategy:
 
-1.  **Model:** Rooted vacuum topologies, shortest root-path depths, directed walk length increments, and directed acyclic graph predicates represent global acyclicity.
-2.  **Certified Claims:** The module certifies horizon depth bounds, zero root depth, exact unit depth increments across directed edges and walks, and the global directed-acyclic-graph property in **Global Acyclicity** <Ref id="3.1.7.1" label="§3.1.7.1" />.
-3.  **Scope Boundary:** The depth grading characterizes the initial rooted vacuum snapshot. Non-tree DAGs with multiple parents are excluded by the non-reconvergence premise.
+1.  **Model:** Rooted vacuum topologies with root zero-indegree, unique-parent non-reconvergence, and directed causal link predicates represent initial edge orientation.
+2.  **Certified Claims:** The module certifies exclusion of self-loops, exclusion of reciprocal edge pairs, and full satisfaction of directed-link constraints in **Exclusion of Reflexivity and Reciprocity** <Ref id="3.1.6.1" label="§3.1.6.1" />.
+3.  **Scope Boundary:** Exclusion follows directly from the rooted non-reconvergent initial topology. Subsequent dynamical chord insertions are governed separately by the transition axioms.
 
 ```lean
 module
 
-public import QBD.Ch03.L3_1_9_PathUniquenessAndSparsity
+public import QBD.Ch03.L3_1_5_ExclusionOfCyclicPaths
 
 @[expose] public section
 
@@ -536,60 +410,34 @@ universe u
 
 variable {N : Nat} (G : VacuumTopology N)
 
--- Finite bounds on logical depth.
-/-- Every vertex has a depth between zero and the maximum simple-path length. -/
-theorem depth_bounds (v : Fin N) : 0 ≤ G.depth v ∧ G.depth v ≤ N - 1 :=
-  ⟨Nat.zero_le _, (G.all_directed_walks_simple_and_bounded (G.rootPath v)).2⟩
+theorem no_self_loop (v : Fin N) : ¬ G.D v v := by
+  intro loop
+  exact G.no_directed_cycle v (.cons loop (.nil v)) (Nat.zero_lt_succ 0)
 
--- The root is at depth zero.
-/-- The trivial walk is the unique walk from the root to itself. -/
-theorem depth_root : G.depth G.r = 0 := by
-  exact (G.root_path_length_eq_depth (Walk.nil G.r)).symm
+theorem no_reciprocal (x y : Fin N) (forward : G.D x y) : ¬ G.D y x := by
+  intro backward
+  exact G.no_directed_cycle x (.cons forward (.cons backward (.nil x))) (Nat.zero_lt_succ 1)
 
--- A directed edge adds one to the depth.
-/-- Extending the root path to the parent gives the unique root path to the child. -/
-theorem depth_step {x y : Fin N} (h : G.D x y) : G.depth y = G.depth x + 1 := by
-  exact (G.root_path_length_eq_depth ((G.rootPath x).snoc h)).symm.trans
-    (Walk.length_snoc (G := G.directed) (G.rootPath x) h)
-
--- Strict edge monotonicity.
-/-- Along each directed edge the logical depth strictly increases. -/
-theorem depth_lt_of_edge {x y : Fin N} (h : G.D x y) : G.depth x < G.depth y := by
-  rw [G.depth_step h]
-  exact Nat.lt_succ_self _
-
--- Global depth certificate (§3.1.7).
-/-- A directed walk increases logical depth by exactly its edge count. -/
-theorem depth_along_walk {x y : Fin N} (p : Walk G.directed x y) :
-    G.depth y = G.depth x + p.length := by
-  induction p with
-  | nil => rfl
-  | cons step rest ih =>
-    rw [ih, G.depth_step step, Walk.length]
-    omega
-
-theorem vacuum_dag : G.directed.DAG :=
-  (show StrictCausalMonotonicity G.D G.depth from fun _ _ edge => G.depth_lt_of_edge edge).dag
+theorem vacuum_directed_causal_link : Ch02.DirectedCausalLink G.D :=
+  fun x y edge => ⟨fun equal => G.no_self_loop x (equal ▸ edge), G.no_reciprocal x y edge⟩
 
 end QBD.Ch03.VacuumTopology
 
-#print axioms QBD.Ch03.VacuumTopology.depth_bounds
-#print axioms QBD.Ch03.VacuumTopology.depth_root
-#print axioms QBD.Ch03.VacuumTopology.depth_step
-#print axioms QBD.Ch03.VacuumTopology.depth_along_walk
-#print axioms QBD.Ch03.VacuumTopology.vacuum_dag
+#print axioms QBD.Ch03.VacuumTopology.no_self_loop
+#print axioms QBD.Ch03.VacuumTopology.no_reciprocal
+#print axioms QBD.Ch03.VacuumTopology.vacuum_directed_causal_link
 ```
 
 **Verification Summary:**
 
-The machine-checked proofs confirm that root-path depth vanishes at the root, increases by exactly one across every directed edge, and renders the initial vacuum topology a globally acyclic directed graph. Subsequent dynamical updates remain outside this static topology certificate. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the global acyclicity claims of **Global Acyclicity** <Ref id="3.1.7" label="§3.1.7" />.
+The machine-checked proofs establish that the rooted non-reconvergent vacuum topology admits neither self-loops nor reciprocal directed pairs, thereby satisfying directed-link constraints automatically. Post-initial dynamical edits remain outside this static topology check. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the exclusion claims of **Exclusion of Reflexivity and Reciprocity** <Ref id="3.1.6" label="§3.1.6" />.
 
 **In Plain English:**  
-Section 3.1.7.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
+Section 3.1.6.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
-### 3.1.8 Lemma: Global Connectivity {#3.1.8}
+### 3.1.7 Lemma: Global Connectivity {#3.1.7}
 
 :::info[**Requirement of Weak Connectivity via the Vacuum Graph**]
 :::
@@ -597,11 +445,11 @@ Section 3.1.7.2 formalizes the properties of the QBD type-theoretic regarding va
 Let every vertex of $G_0$ be reachable from the designated root (**Vacuum Topology** <Ref id="3.1.2" label="§3.1.2" />). Then the underlying undirected graph is connected.
 
 **In Plain English:**  
-Section 3.1.8 formalizes the properties of the QBD lemma regarding global connectivity.
+Section 3.1.7 formalizes the properties of the QBD lemma regarding global connectivity.
 
 ---
 
-### 3.1.8.1 Proof: Global Connectivity {#3.1.8.1}
+### 3.1.7.1 Proof: Global Connectivity {#3.1.7.1}
 
 :::tip[**Derivation of Connectivity from Causal Unity and Symmetry Constraints**]
 :::
@@ -624,21 +472,21 @@ The joined walk has finite length $\ell(p)+\ell(q)$. If a vertex repeats, deleti
 
 **III. Connectivity**
 
-Every pair $u,v$ is joined by an undirected path. Thus $G_0$ is weakly connected (**Global Connectivity** <Ref id="3.1.8" label="§3.1.8" />).
+Every pair $u,v$ is joined by an undirected path. Thus $G_0$ is weakly connected (**Global Connectivity** <Ref id="3.1.7" label="§3.1.7" />).
 
 Q.E.D.
 
 **In Plain English:**  
-Section 3.1.8.1 formalizes the properties of the QBD proof regarding global connectivity.
+Section 3.1.7.1 formalizes the properties of the QBD proof regarding global connectivity.
 
 ---
 
-### 3.1.8.2 Calculation: Connectivity Counterexample {#3.1.8.2}
+### 3.1.7.2 Calculation: Connectivity Counterexample {#3.1.7.2}
 
 :::note[**Automorphism Order and Orbit Splitting via Bridge Coupling of Disjoint Stars**]
 :::
 
-Quantitative comparison of permutation symmetry before and after coupling disjoint components alongside **Global Connectivity** <Ref id="3.1.8.1" label="§3.1.8.1" /> is based on the following protocols:
+Quantitative comparison of permutation symmetry before and after coupling disjoint components alongside **Global Connectivity** <Ref id="3.1.7.1" label="§3.1.7.1" /> is based on the following protocols:
 
 1.  **Disconnected Topology:** The simulation instantiates a graph `G_disc` comprising two disjoint star subgraphs ($N=4$ each), with edges $0 \to \{1, 2, 3\}$ and $4 \to \{5, 6, 7\}$, representing two causally isolated components.
 2.  **Connected Topology:** A second graph `G_conn` is derived from `G_disc` by introducing a single bridge edge $(3, 4)$ connecting leaf $3$ of the first star to center $4$ of the second star, establishing a directed causal link between the two components.
@@ -687,22 +535,22 @@ Symmetry Reduction Factor: 6.0x
 ```
 
 **Conclusion:**
-The disconnected graph exhibits $3! \times 3! \times 2 = 72$ automorphisms, arising from permuting leaves within each star together with swapping the two isomorphic components. Introducing the asymmetric bridge $(3, 4)$ fixes leaf $3$, distinguishes centers $0$ and $4$ by their indegree and outdegree roles, and leaves only $2! \times 3! = 12$ automorphisms ($2!$ permutations on $\{1, 2\}$ and $3!$ on $\{5, 6, 7\}$), a $6.0\times$ reduction. Crucially, this coupling splits the vertex automorphism orbits from two orbits of sizes $[2, 6]$ (orbit-partition Shannon entropy $H_S \approx 0.8113$ bits) into five orbits of sizes $[1, 1, 1, 2, 3]$ ($H_S \approx 2.1556$ bits): coupling increases orbit-partition diversity while lowering $|\operatorname{Aut}(G)|$. Larger $|\operatorname{Aut}(G)|$ therefore cannot by itself enforce connectedness; connectivity in **Global Connectivity** <Ref id="3.1.8" label="§3.1.8" /> follows directly from the root-reachability premise of **Vacuum Topology** <Ref id="3.1.2" label="§3.1.2" />. By contrast, positive $\log_2|\operatorname{Aut}(G)|$ weighting in **Structural Optimality Metric** <Ref id="3.2.10" label="§3.2.10" /> evaluates candidates only after connectedness and coordination filters restrict the tree class. The numerical results validate the derivation in the Proof.
+The disconnected graph exhibits $3! \times 3! \times 2 = 72$ automorphisms, arising from permuting leaves within each star together with swapping the two isomorphic components. Introducing the asymmetric bridge $(3, 4)$ fixes leaf $3$, distinguishes centers $0$ and $4$ by their indegree and outdegree roles, and leaves only $2! \times 3! = 12$ automorphisms ($2!$ permutations on $\{1, 2\}$ and $3!$ on $\{5, 6, 7\}$), a $6.0\times$ reduction. Crucially, this coupling splits the vertex automorphism orbits from two orbits of sizes $[2, 6]$ (orbit-partition Shannon entropy $H_S \approx 0.8113$ bits) into five orbits of sizes $[1, 1, 1, 2, 3]$ ($H_S \approx 2.1556$ bits): coupling increases orbit-partition diversity while lowering $|\operatorname{Aut}(G)|$. Larger $|\operatorname{Aut}(G)|$ therefore cannot by itself enforce connectedness; connectivity in **Global Connectivity** <Ref id="3.1.7" label="§3.1.7" /> follows directly from the root-reachability premise of **Vacuum Topology** <Ref id="3.1.2" label="§3.1.2" />. By contrast, positive $\log_2|\operatorname{Aut}(G)|$ weighting in **Structural Optimality Metric** <Ref id="3.2.10" label="§3.2.10" /> evaluates candidates only after connectedness and coordination filters restrict the tree class. The numerical results validate the derivation in the Proof.
 
 **In Plain English:**  
-Section 3.1.8.2 formalizes the properties of the QBD calculation regarding connectivity counterexample.
+Section 3.1.7.2 formalizes the properties of the QBD calculation regarding connectivity counterexample.
 
 ---
 
-### 3.1.8.3 Type-Theoretic Validation via Lean 4 Core {#3.1.8.3}
+### 3.1.7.3 Type-Theoretic Validation via Lean 4 Core {#3.1.7.3}
 
 :::note[**Lean 4 Encoding of Global Connectivity via Rooted Undirected Walks**]
 :::
 
-Type-theoretic certification of the global weak connectivity established in **Global Connectivity** <Ref id="3.1.8" label="§3.1.8" /> proceeds via the following verification strategy:
+Type-theoretic certification of the global weak connectivity established in **Global Connectivity** <Ref id="3.1.7" label="§3.1.7" /> proceeds via the following verification strategy:
 
 1.  **Model:** Rooted vacuum topologies, symmetrized undirected adjacency relations, and concatenated undirected walks through the root represent global connectivity.
-2.  **Certified Claims:** The module certifies that every ordered pair of vertices in the vacuum topology is joined by an undirected walk through the root in **Global Connectivity** <Ref id="3.1.8.1" label="§3.1.8.1" />.
+2.  **Certified Claims:** The module certifies that every ordered pair of vertices in the vacuum topology is joined by an undirected walk through the root in **Global Connectivity** <Ref id="3.1.7.1" label="§3.1.7.1" />.
 3.  **Scope Boundary:** Weak connectivity follows from universal directed reachability from the root. Disconnected multi-component graphs lie outside the vacuum topology axioms.
 
 ```lean
@@ -718,7 +566,7 @@ universe u
 
 variable {N : Nat} (G : VacuumTopology N)
 
--- Weak connectivity (§3.1.8).
+-- Weak connectivity (§3.1.7).
 /-- Reverse the root path to the first vertex, append the root path to the
 second vertex, and erase loops to obtain a simple undirected path. -/
 theorem weakly_connected (x y : Fin N) : ∃ p : Walk G.undirected x y, p.vertices.Nodup := by
@@ -736,14 +584,14 @@ end QBD.Ch03.VacuumTopology
 
 **Verification Summary:**
 
-The machine-checked proof establishes that every pair of vertices in the initial vacuum topology is connected by an undirected walk passing through the root, certifying global weak connectivity. Multi-component initial states remain outside the vacuum topology assumptions. The Lean 4 kernel accepts the closed proof term using only standard axioms, certifying the connectivity claim of **Global Connectivity** <Ref id="3.1.8" label="§3.1.8" />.
+The machine-checked proof establishes that every pair of vertices in the initial vacuum topology is connected by an undirected walk passing through the root, certifying global weak connectivity. Multi-component initial states remain outside the vacuum topology assumptions. The Lean 4 kernel accepts the closed proof term using only standard axioms, certifying the connectivity claim of **Global Connectivity** <Ref id="3.1.7" label="§3.1.7" />.
 
 **In Plain English:**  
-Section 3.1.8.3 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
+Section 3.1.7.3 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
-### 3.1.9 Lemma: Path Uniqueness and Sparsity {#3.1.9}
+### 3.1.8 Lemma: Path Uniqueness and Sparsity {#3.1.8}
 
 :::info[**Exclusion of Redundant Causal Paths from Derivation of Exact Tree Sparsity**]
 :::
@@ -751,11 +599,11 @@ Section 3.1.8.3 formalizes the properties of the QBD type-theoretic regarding va
 Let $G_0$ be finite, root-reachable and non-reconvergent with indegree-zero root (**Vacuum Topology** <Ref id="3.1.2" label="§3.1.2" />). Then every non-root vertex has indegree one and $|E_0|=|V_0|-1$.
 
 **In Plain English:**  
-Section 3.1.9 formalizes the properties of the QBD lemma regarding path uniqueness and sparsity.
+Section 3.1.8 formalizes the properties of the QBD lemma regarding path uniqueness and sparsity.
 
 ---
 
-### 3.1.9.1 Proof: Path Uniqueness and Sparsity {#3.1.9.1}
+### 3.1.8.1 Proof: Path Uniqueness and Sparsity {#3.1.8.1}
 
 :::tip[**Derivation of the Exact Edge Count Constraint via Prohibition of Parallel Paths**]
 :::
@@ -782,30 +630,30 @@ Finiteness is available from the finite-level bound (**Existence and Finiteness*
 
 **III. Tree Characterization**
 
-The underlying graph is connected (**Global Connectivity** <Ref id="3.1.8" label="§3.1.8" />) and has $N-1$ edges on $N$ vertices. A connected graph has a spanning tree with $N-1$ edges. Its edge set is contained in the graph's edge set and has equal finite cardinality, so the two sets coincide. Thus the underlying graph is a tree, and root reachability fixes its outward orientation (**Path Uniqueness and Sparsity** <Ref id="3.1.9" label="§3.1.9" />).
+The underlying graph is connected (**Global Connectivity** <Ref id="3.1.7" label="§3.1.7" />) and has $N-1$ edges on $N$ vertices. A connected graph has a spanning tree with $N-1$ edges. Its edge set is contained in the graph's edge set and has equal finite cardinality, so the two sets coincide. Thus the underlying graph is a tree, and root reachability fixes its outward orientation (**Path Uniqueness and Sparsity** <Ref id="3.1.8" label="§3.1.8" />).
 
 Q.E.D.
 
 **In Plain English:**  
-Section 3.1.9.1 formalizes the properties of the QBD proof regarding path uniqueness and sparsity.
+Section 3.1.8.1 formalizes the properties of the QBD proof regarding path uniqueness and sparsity.
 
 ---
 
-### 3.1.9.2 Type-Theoretic Validation via Lean 4 Core {#3.1.9.2}
+### 3.1.8.2 Type-Theoretic Validation via Lean 4 Core {#3.1.8.2}
 
 :::note[**Lean 4 Encoding of Path Uniqueness and Sparsity via Unique Root Paths and Edge Counting**]
 :::
 
-Type-theoretic certification of the unique root paths and tree edge count established in **Path Uniqueness and Sparsity** <Ref id="3.1.9" label="§3.1.9" /> proceeds via the following verification strategy:
+Type-theoretic certification of the unique root paths and tree edge count established in **Path Uniqueness and Sparsity** <Ref id="3.1.8" label="§3.1.8" /> proceeds via the following verification strategy:
 
 1.  **Model:** Rooted vacuum topologies, simple bounded walks, vertex indegree sums, and total active edge counts represent tree uniqueness and sparsity.
-2.  **Certified Claims:** The module certifies simplicity of bounded walks, uniqueness of directed root paths, exact zero-or-one indegrees for root and non-root vertices, and the tree edge count $|E_0| = |V_0| - 1$ in **Path Uniqueness and Sparsity** <Ref id="3.1.9.1" label="§3.1.9.1" />.
+2.  **Certified Claims:** The module certifies simplicity of bounded walks, uniqueness of directed root paths, exact zero-or-one indegrees for root and non-root vertices, and the tree edge count $|E_0| = |V_0| - 1$ in **Path Uniqueness and Sparsity** <Ref id="3.1.8.1" label="§3.1.8.1" />.
 3.  **Scope Boundary:** Sparsity characterizes the initial rooted tree topology. Edge accretion during geometrogenesis increases the edge count above the tree baseline.
 
 ```lean
 module
 
-public import QBD.Ch03.L3_1_6_ExclusionOfCyclicPaths
+public import QBD.Ch03.L3_1_5_ExclusionOfCyclicPaths
 
 @[expose] public section
 
@@ -889,7 +737,7 @@ theorem edges_nodup : G.edges.Nodup := by
     obtain ⟨b, _, rfl⟩ := List.mem_map.mp hf
     exact h (congrArg Prod.snd eq)
 
--- Indegree classification (§3.1.9).
+-- Indegree classification (§3.1.8).
 /-- The root has no incoming edges. Each other vertex has exactly one, given
 by the last edge of its root path and the non-reconvergence premise. -/
 theorem nonroot_indegree_one :
@@ -919,7 +767,7 @@ theorem sum_indicator {V : Type u} (p : V → Bool) (xs : List V) :
     simp only [List.map_cons, List.sum_cons, ih, List.countP_cons]
     exact Nat.add_comm _ _
 
--- Exact tree sparsity (§3.1.9).
+-- Exact tree sparsity (§3.1.8).
 /-- Grouping edges by target counts each edge once. Every vertex contributes one
 incoming edge except the root, so the indegree sum is the vertex count minus one. -/
 theorem tree_edge_count :
@@ -953,7 +801,159 @@ end QBD.Ch03.VacuumTopology
 
 **Verification Summary:**
 
-The machine-checked proofs establish that every vertex admits a unique directed path from the root, that non-root indegrees equal one while root indegree is zero, and that total edge cardinality equals vertex count minus one. Dynamical edge accretion remains outside this initial-tree certificate. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the uniqueness and sparsity claims of **Path Uniqueness and Sparsity** <Ref id="3.1.9" label="§3.1.9" />.
+The machine-checked proofs establish that every vertex admits a unique directed path from the root, that non-root indegrees equal one while root indegree is zero, and that total edge cardinality equals vertex count minus one. Dynamical edge accretion remains outside this initial-tree certificate. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the uniqueness and sparsity claims of **Path Uniqueness and Sparsity** <Ref id="3.1.8" label="§3.1.8" />.
+
+**In Plain English:**  
+Section 3.1.8.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
+
+---
+
+### 3.1.9 Lemma: Global Acyclicity {#3.1.9}
+
+:::info[**Global Directed Acyclicity via Global Acyclicity**]
+:::
+
+Let $G_0$ denote the initial state. Then $G_0$ constitutes a **Directed Acyclic Graph (DAG)** <Ref id="1.2.1" label="§1.2.1" />, and the formation of any closed path is excluded as the strict monotonicity of the vertex depth function along all directed edges implies that the depth value strictly increases indefinitely within a finite set of integers.
+
+**In Plain English:**  
+Section 3.1.9 formalizes the properties of the QBD lemma regarding global acyclicity.
+
+---
+
+### 3.1.9.1 Proof: Global Acyclicity {#3.1.9.1}
+
+:::tip[**Derivation of Acyclicity from Depth Monotonicity**]
+:::
+
+**I. Initial Acyclicity Inputs**
+
+The preceding short-cycle exclusion supplies no cycles of lengths one and two (**Exclusion of Reflexivity and Reciprocity** <Ref id="3.1.6" label="§3.1.6" />). The root-entry argument excludes directed cycles of lengths at least three (**Exclusion of Cyclic Paths** <Ref id="3.1.5" label="§3.1.5" />). Since every positive integer length lies in one of these classes,
+
+$$
+\operatorname{Cycles}(G_0)
+=\mathcal C_1(G_0)\cup\mathcal C_2(G_0)
+ \cup\bigcup_{k\ge3}\mathcal C_k(G_0)=\varnothing.
+$$
+
+This establishes the DAG classification from those inputs; the depth function is constructed after this step.
+
+**II. Existence of a Finite Depth**
+
+Let $|V_0|=N<\infty$ be the stated finite initial graph (**Existence and Finiteness** <Ref id="3.1.4" label="§3.1.4" />). For a directed walk $(x_0,\ldots,x_m)$ with a repeated vertex, the finite set
+$J=\{(i,j):0\le i<j\le m,\ x_i=x_j\}$ is nonempty. A pair $(i,j)\in J$ of minimum $j-i$ gives a closed subwalk $(x_i,\ldots,x_j)$. If $x_r=x_s$ for $i\le r<s<j$, then $(r,s)\in J$ and $0<s-r<j-i$, contradicting minimality. Thus the subwalk has distinct vertices before the closing endpoint and is a directed cycle. Thus acyclicity implies that every directed walk is simple and has at most $N-1$ edges.
+
+For $v\in V_0$, the set of directed path lengths ending at $v$ is nonempty because it contains the trivial path, and it is a subset of $\{0,1,\ldots,N-1\}$. Define
+
+$$
+d(v)=\max\{\ell(p):p\text{ is a directed path ending at }v\}.
+$$
+
+Then $0\le d(v)\le N-1$. A path attaining the maximum begins at a source: otherwise an incoming edge to its first vertex could extend it, without repetition by acyclicity, contradicting maximality.
+
+**III. Depth Increment on an Edge**
+
+Let $(u,v)\in E_0$ and choose a maximal path $p$ ending at $u$. The vertex $v$ cannot already lie on $p$, because the subpath from $v$ to $u$ followed by $(u,v)$ would be a directed cycle. Hence adjoining $(u,v)$ gives a path ending at $v$ of length $d(u)+1$. Therefore
+
+$$
+d(v)\ge d(u)+1>d(u).
+$$
+
+**IV. Quantified Cycle Contradiction**
+
+A hypothetical directed cycle $v_0\to v_1\to\cdots\to v_{m-1}\to v_0$ would give, with indices modulo $m$,
+
+$$
+\sum_{j=0}^{m-1}d(v_{j+1})
+\ge\sum_{j=0}^{m-1}(d(v_j)+1)
+=\sum_{j=0}^{m-1}d(v_j)+m.
+$$
+
+The two sums of depth values on the left and right have the same terms. Subtraction gives $0\ge m$, contradicting $m\ge1$. Thus the finite depth provides the asserted certificate:
+
+$$
+\boxed{0\le d(v)\le N-1,\qquad
+(u,v)\in E_0\Rightarrow d(v)\ge d(u)+1,\qquad
+G_0\text{ is a DAG}.}
+$$
+
+Q.E.D.
+
+**In Plain English:**  
+Section 3.1.9.1 formalizes the properties of the QBD proof regarding global acyclicity.
+
+---
+
+### 3.1.9.2 Type-Theoretic Validation via Lean 4 Core {#3.1.9.2}
+
+:::note[**Lean 4 Encoding of Global Acyclicity via Root-Path Depth Increments**]
+:::
+
+Type-theoretic certification of the depth grading and global acyclicity established in **Global Acyclicity** <Ref id="3.1.9" label="§3.1.9" /> proceeds via the following verification strategy:
+
+1.  **Model:** Rooted vacuum topologies, shortest root-path depths, directed walk length increments, and directed acyclic graph predicates represent global acyclicity.
+2.  **Certified Claims:** The module certifies horizon depth bounds, zero root depth, exact unit depth increments across directed edges and walks, and the global directed-acyclic-graph property in **Global Acyclicity** <Ref id="3.1.9.1" label="§3.1.9.1" />.
+3.  **Scope Boundary:** The depth grading characterizes the initial rooted vacuum snapshot. Non-tree DAGs with multiple parents are excluded by the non-reconvergence premise.
+
+```lean
+module
+
+public import QBD.Ch03.L3_1_8_PathUniquenessAndSparsity
+
+@[expose] public section
+
+namespace QBD.Ch03.VacuumTopology
+
+universe u
+
+variable {N : Nat} (G : VacuumTopology N)
+
+-- Finite bounds on logical depth.
+/-- Every vertex has a depth between zero and the maximum simple-path length. -/
+theorem depth_bounds (v : Fin N) : 0 ≤ G.depth v ∧ G.depth v ≤ N - 1 :=
+  ⟨Nat.zero_le _, (G.all_directed_walks_simple_and_bounded (G.rootPath v)).2⟩
+
+-- The root is at depth zero.
+/-- The trivial walk is the unique walk from the root to itself. -/
+theorem depth_root : G.depth G.r = 0 := by
+  exact (G.root_path_length_eq_depth (Walk.nil G.r)).symm
+
+-- A directed edge adds one to the depth.
+/-- Extending the root path to the parent gives the unique root path to the child. -/
+theorem depth_step {x y : Fin N} (h : G.D x y) : G.depth y = G.depth x + 1 := by
+  exact (G.root_path_length_eq_depth ((G.rootPath x).snoc h)).symm.trans
+    (Walk.length_snoc (G := G.directed) (G.rootPath x) h)
+
+-- Strict edge monotonicity.
+/-- Along each directed edge the logical depth strictly increases. -/
+theorem depth_lt_of_edge {x y : Fin N} (h : G.D x y) : G.depth x < G.depth y := by
+  rw [G.depth_step h]
+  exact Nat.lt_succ_self _
+
+-- Global depth certificate (§3.1.9).
+/-- A directed walk increases logical depth by exactly its edge count. -/
+theorem depth_along_walk {x y : Fin N} (p : Walk G.directed x y) :
+    G.depth y = G.depth x + p.length := by
+  induction p with
+  | nil => rfl
+  | cons step rest ih =>
+    rw [ih, G.depth_step step, Walk.length]
+    omega
+
+theorem vacuum_dag : G.directed.DAG :=
+  (show StrictCausalMonotonicity G.D G.depth from fun _ _ edge => G.depth_lt_of_edge edge).dag
+
+end QBD.Ch03.VacuumTopology
+
+#print axioms QBD.Ch03.VacuumTopology.depth_bounds
+#print axioms QBD.Ch03.VacuumTopology.depth_root
+#print axioms QBD.Ch03.VacuumTopology.depth_step
+#print axioms QBD.Ch03.VacuumTopology.depth_along_walk
+#print axioms QBD.Ch03.VacuumTopology.vacuum_dag
+```
+
+**Verification Summary:**
+
+The machine-checked proofs confirm that root-path depth vanishes at the root, increases by exactly one across every directed edge, and renders the initial vacuum topology a globally acyclic directed graph. Subsequent dynamical updates remain outside this static topology certificate. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the global acyclicity claims of **Global Acyclicity** <Ref id="3.1.9" label="§3.1.9" />.
 
 **In Plain English:**  
 Section 3.1.9.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
@@ -1037,7 +1037,7 @@ Type-theoretic certification of the depth-parity bipartition established in **De
 ```lean
 module
 
-public import QBD.Ch03.L3_1_7_GlobalAcyclicity
+public import QBD.Ch03.L3_1_9_GlobalAcyclicity
 
 @[expose] public section
 
@@ -1263,13 +1263,13 @@ Section 3.1.11.2 formalizes the properties of the QBD type-theoretic regarding v
 
 **I. Finite Initial Domain**
 
-The initial-state premises give $|V_0|\le\sum_{j=0}^{D}B^j$ (**Existence and Finiteness** <Ref id="3.1.4" label="§3.1.4" />). The edge relation is irreflexive and asymmetric (**Exclusion of Reflexivity and Reciprocity** <Ref id="3.1.5" label="§3.1.5" />).
+The initial-state premises give $|V_0|\le\sum_{j=0}^{D}B^j$ (**Existence and Finiteness** <Ref id="3.1.4" label="§3.1.4" />). The edge relation is irreflexive and asymmetric (**Exclusion of Reflexivity and Reciprocity** <Ref id="3.1.6" label="§3.1.6" />).
 
-Root reachability and non-reconvergence exclude directed cycles (**Exclusion of Cyclic Paths** <Ref id="3.1.6" label="§3.1.6" />). The depth function supplies the global acyclicity certificate (**Global Acyclicity** <Ref id="3.1.7" label="§3.1.7" />).
+Root reachability and non-reconvergence exclude directed cycles (**Exclusion of Cyclic Paths** <Ref id="3.1.5" label="§3.1.5" />). The depth function supplies the global acyclicity certificate (**Global Acyclicity** <Ref id="3.1.9" label="§3.1.9" />).
 
 **II. Connected Sparse Orientation**
 
-Root reachability gives weak connectivity (**Global Connectivity** <Ref id="3.1.8" label="§3.1.8" />). The indegree sum gives $d_{\mathrm{in}}(r)=0$, $d_{\mathrm{in}}(v)=1$ for $v\ne r$, and $|E_0|=|V_0|-1$ (**Path Uniqueness and Sparsity** <Ref id="3.1.9" label="§3.1.9" />). A connected graph with this edge count is a tree, so its root-to-vertex paths are unique.
+Root reachability gives weak connectivity (**Global Connectivity** <Ref id="3.1.7" label="§3.1.7" />). The indegree sum gives $d_{\mathrm{in}}(r)=0$, $d_{\mathrm{in}}(v)=1$ for $v\ne r$, and $|E_0|=|V_0|-1$ (**Path Uniqueness and Sparsity** <Ref id="3.1.8" label="§3.1.8" />). A connected graph with this edge count is a tree, so its root-to-vertex paths are unique.
 
 **III. Parity and Conclusion**
 
@@ -1282,7 +1282,7 @@ Section 3.1.12 formalizes the properties of the QBD proof regarding vacuum struc
 
 ---
 
-### 3.1.12.1 Type-Theoretic Validation via Lean 4 Core {#3.1.12.1}
+### 3.1.12.2 Type-Theoretic Validation via Lean 4 Core {#3.1.12.2}
 
 :::note[**Lean 4 Encoding of Vacuum Structure via Modular Rooted-Tree Assembly**]
 :::
@@ -1297,11 +1297,11 @@ Type-theoretic certification of the full rooted-tree characterization establishe
 module
 
 public import QBD.Ch03.L3_1_4_ExistenceAndFiniteness
-public import QBD.Ch03.L3_1_5_ExclusionOfReflexivityAndReciprocity
-public import QBD.Ch03.L3_1_6_ExclusionOfCyclicPaths
-public import QBD.Ch03.L3_1_7_GlobalAcyclicity
-public import QBD.Ch03.L3_1_8_GlobalConnectivity
-public import QBD.Ch03.L3_1_9_PathUniquenessAndSparsity
+public import QBD.Ch03.L3_1_6_ExclusionOfReflexivityAndReciprocity
+public import QBD.Ch03.L3_1_5_ExclusionOfCyclicPaths
+public import QBD.Ch03.L3_1_9_GlobalAcyclicity
+public import QBD.Ch03.L3_1_7_GlobalConnectivity
+public import QBD.Ch03.L3_1_8_PathUniquenessAndSparsity
 public import QBD.Ch03.L3_1_10_DepthParityBipartition
 public import QBD.Ch03.L3_1_11_ExclusionOfOddCycles
 public import QBD.Ch03.L3_2_3_ExclusionOfCyclicTopologies
@@ -1368,7 +1368,7 @@ end QBD.Ch03.VacuumTopology
 The machine-checked proof unifies all eight per-lemma certificates into a single closed theorem confirming that every initial vacuum topology is a finite, acyclic, weakly connected, sparse, bipartite rooted tree free of odd cycles. Dynamical evolution from this vacuum remains outside this static assembly. The Lean 4 kernel accepts the closed proof term using only standard axioms, certifying the logical synthesis of **Vacuum Structure** <Ref id="3.1.12" label="§3.1.12" />.
 
 **In Plain English:**  
-Section 3.1.12.1 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
+Section 3.1.12.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -1432,7 +1432,7 @@ Section 3.2.3 formalizes the properties of the QBD lemma regarding exclusion of 
 
 **I. Counting the Initial Edges**
 
-Let $r$ be the designated root and $N=|V_0|$. The horizon gives finiteness and every vertex is reachable from $r$ (**Existence and Finiteness** <Ref id="3.1.4" label="§3.1.4" />) (**Global Connectivity** <Ref id="3.1.8" label="§3.1.8" />). The root has indegree zero and every other vertex has indegree one (**Path Uniqueness and Sparsity** <Ref id="3.1.9" label="§3.1.9" />). Counting each edge once at its head gives
+Let $r$ be the designated root and $N=|V_0|$. The horizon gives finiteness and every vertex is reachable from $r$ (**Existence and Finiteness** <Ref id="3.1.4" label="§3.1.4" />) (**Global Connectivity** <Ref id="3.1.7" label="§3.1.7" />). The root has indegree zero and every other vertex has indegree one (**Path Uniqueness and Sparsity** <Ref id="3.1.8" label="§3.1.8" />). Counting each edge once at its head gives
 
 $$
 |E_0|=\sum_{v\in V_0}\deg^-(v)
@@ -1475,8 +1475,8 @@ Type-theoretic certification of the undirected simple-cycle exclusion establishe
 ```lean
 module
 
-public import QBD.Ch03.L3_1_7_GlobalAcyclicity
-public import QBD.Ch03.L3_1_8_GlobalConnectivity
+public import QBD.Ch03.L3_1_9_GlobalAcyclicity
+public import QBD.Ch03.L3_1_7_GlobalConnectivity
 
 @[expose] public section
 
@@ -1683,7 +1683,7 @@ Suppose a vertex $v$ lies in a weak component not containing $r$. Then no undire
 
 **II. Root-Reachability Contradiction**
 
-The initial-state premise supplies a directed path $r\leadsto v$. Forgetting its orientation supplies an undirected path, contradicting the component assumption (**Global Connectivity** <Ref id="3.1.8" label="§3.1.8" />).
+The initial-state premise supplies a directed path $r\leadsto v$. Forgetting its orientation supplies an undirected path, contradicting the component assumption (**Global Connectivity** <Ref id="3.1.7" label="§3.1.7" />).
 
 **III. Conclusion**
 
@@ -1710,7 +1710,7 @@ Type-theoretic certification of the single-component connectivity established in
 ```lean
 module
 
-public import QBD.Ch03.L3_1_8_GlobalConnectivity
+public import QBD.Ch03.L3_1_7_GlobalConnectivity
 
 @[expose] public section
 
@@ -1796,7 +1796,7 @@ Type-theoretic certification of the exact tree edge count and excess-edge reconv
 ```lean
 module
 
-public import QBD.Ch03.L3_1_9_PathUniquenessAndSparsity
+public import QBD.Ch03.L3_1_8_PathUniquenessAndSparsity
 
 @[expose] public section
 
@@ -1917,7 +1917,7 @@ Type-theoretic certification of the site-maximality and two-path uniqueness clai
 module
 
 public import QBD.Ch03.L3_2_14_ExtensiveLeafBoundary
-public import QBD.Ch03.L3_1_5_ExclusionOfReflexivityAndReciprocity
+public import QBD.Ch03.L3_1_6_ExclusionOfReflexivityAndReciprocity
 
 @[expose] public section
 
@@ -2293,7 +2293,7 @@ Type-theoretic certification of the automorphism orbit transitivity established 
 ```lean
 module
 
-public import QBD.Ch03.L3_1_7_GlobalAcyclicity
+public import QBD.Ch03.L3_1_9_GlobalAcyclicity
 
 @[expose] public section
 
@@ -2743,7 +2743,7 @@ Section 3.2.9.2 formalizes the properties of the QBD type-theoretic regarding va
 :::info[**Definition of the Weighted Optimality Score Balancing Symmetry and Homogeneity via Structural Optimality Metric**]
 :::
 
-Let $\mathcal{O}(G; \lambda)$ denote the **Structural Optimality Score**, defined as $\lambda \log_2 |\text{Aut}(G)| + (1 - \lambda) H_S(G)$, where $|\text{Aut}(G)|$ is the cardinality of the automorphism group and $H_S(G)$ is the Shannon entropy of the orbit size distribution. Then the parameter $\lambda \in [0,1]$ weights the balance between global symmetry and local homogeneity.
+Let $\mathcal{O}(G; \lambda)$ denote the **Structural Optimality Score**, defined as $\lambda \log_2 |\text{Aut}(G)| + (1 - \lambda) H_S(G)$, where $|\text{Aut}(G)|$ is the cardinality of the automorphism group and $H_S(G)$ is the Rashevsky-Mowshowitz Shannon entropy of the vertex orbit-size partition. Then the parameter $\lambda \in [0,1]$ weights the trade-off between global automorphism symmetry and orbit-partition diversity.
 
 **In Plain English:**  
 Section 3.2.10 formalizes the properties of the QBD lemma regarding structural optimality metric.
@@ -2752,7 +2752,7 @@ Section 3.2.10 formalizes the properties of the QBD lemma regarding structural o
 
 ### 3.2.10.1 Proof: Structural Optimality Metric {#3.2.10.1}
 
-:::tip[**Justification of Relational Uniformity via Extremal Case Analysis**]
+:::tip[**Characterization of the Structural Optimality Trade-Off via Convex Interpolation**]
 :::
 
 **I. The Two Real Score Components**
@@ -3423,7 +3423,7 @@ Type-theoretic certification of the exact finite leaf and internal counts establ
 ```lean
 module
 
-public import QBD.Ch03.L3_1_9_PathUniquenessAndSparsity
+public import QBD.Ch03.L3_1_8_PathUniquenessAndSparsity
 
 @[expose] public section
 
@@ -3871,7 +3871,7 @@ Section 3.2.16 formalizes the properties of the QBD proof regarding optimal vacu
 
 ---
 
-### 3.2.16.1 Type-Theoretic Validation via Lean 4 Core {#3.2.16.1}
+### 3.2.16.2 Type-Theoretic Validation via Lean 4 Core {#3.2.16.2}
 
 :::note[**Lean 4 Encoding of Optimal Vacuum via Modular Exclusion and Regular-Fragment Assembly**]
 :::
@@ -3896,7 +3896,7 @@ public import QBD.Ch03.L3_2_11_QuantitativeSupremacy
 public import QBD.Ch03.L3_2_13_SimplicialClosureConstraint
 public import QBD.Ch03.L3_2_14_ExtensiveLeafBoundary
 public import QBD.Ch03.L3_2_15_FullTriangleIncidenceCheck
-public import QBD.Ch03.L3_1_5_ExclusionOfReflexivityAndReciprocity
+public import QBD.Ch03.L3_1_6_ExclusionOfReflexivityAndReciprocity
 
 @[expose] public section
 
@@ -3957,11 +3957,11 @@ end QBD.Ch03
 The machine-checked proofs assemble all discrete exclusion filters, finite skeleton census bounds, and regular Bethe fragment certificates into a unified Core theorem. Real-valued logarithmic score gaps and asymptotic leaf-fraction limits are certified in the companion Mathlib validation. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the discrete assembly of **Optimal Vacuum** <Ref id="3.2.16" label="§3.2.16" />.
 
 **In Plain English:**  
-Section 3.2.16.1 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
+Section 3.2.16.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
-### 3.2.16.2 Type-Theoretic Validation via Lean 4 and Mathlib {#3.2.16.2}
+### 3.2.16.3 Type-Theoretic Validation via Lean 4 and Mathlib {#3.2.16.3}
 
 :::note[**Lean 4 Encoding of Real Score Gap Interval and Asymptotic Leaf Limit via Mathlib Real Analysis**]
 :::
@@ -3976,7 +3976,7 @@ Type-theoretic certification of the full-interval real logarithmic score gap and
 module
 
 public import QBDMathlib.Ch03.L3_2_10_StructuralOptimalityMetric
-public import QBD.Ch03.L3_1_7_GlobalAcyclicity
+public import QBD.Ch03.L3_1_9_GlobalAcyclicity
 public import QBD.Ch03.L3_2_11_QuantitativeSupremacy
 public import QBD.Ch03.L3_2_14_ExtensiveLeafBoundary
 public import Mathlib.Analysis.SpecificLimits.Basic
@@ -4021,16 +4021,6 @@ private theorem log2_fortyEight : Real.logb 2 48 = 4 + Real.logb 2 3 := by
 private theorem log2_over_ten {x : ℝ} (hx : x ≠ 0) :
     Real.logb 2 (x / 10) = Real.logb 2 x - Real.logb 2 10 :=
   Real.logb_div hx (by norm_num)
-
-/-- The gap at equal weights for the orbit lists specified in the task. -/
-theorem real_score_gap :
-    structuralOptimalityScore (1 / 2) (Real.logb 2 8) (orbitEntropy 10 ![1, 1, 2, 2, 2, 2]) <
-    structuralOptimalityScore (1 / 2) (Real.logb 2 48) (orbitEntropy 10 ![1, 3, 6]) := by
-  simp [structuralOptimalityScore, orbitEntropy, Fin.sum_univ_succ]
-  rw [log2_eight, log2_fortyEight]
-  simp [log2_over_ten, log2_six]
-  have nonneg : 0 ≤ Real.logb 2 3 := Real.logb_nonneg (by norm_num) (by norm_num)
-  linarith
 
 theorem logb_two_three_bounds : (1 : ℝ) < Real.logb 2 3 ∧ Real.logb 2 3 < 2 := by
   constructor
@@ -4139,7 +4129,7 @@ end QBDMathlib.Ch03
 The machine-checked proofs certify $1 < \log_2 3 < 2$, prove that the real $\log_2$ optimality score gap exceeds $3/5$ across the full interval $w \ge 2/5$ for the Core-verified ten-vertex skeletons, and establish convergence of regular Bethe and trivalent leaf fractions to $(b - 2)/(b - 1)$ and $1/2$. Finite skeleton enumeration is certified in the companion Core assembly. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying the analytic claims of **Optimal Vacuum** <Ref id="3.2.16" label="§3.2.16" />.
 
 **In Plain English:**  
-Section 3.2.16.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
+Section 3.2.16.3 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -4640,7 +4630,7 @@ $$
 n_{\mathrm{nonfull}}\le \sum_{t=0}^{T-1}(D_t-D_{t+1})=D_0-D_T=D .
 $$
 
-Consequently $T=n_{\mathrm{full}}+n_{\mathrm{nonfull}}\le\lfloor W/P\rfloor+D$ <Cite id="A.30" label="(Brent, 1974)" />.
+Consequently $T=n_{\mathrm{full}}+n_{\mathrm{nonfull}}\le\lfloor W/P\rfloor+D$ <Cite id="A.31" label="(Brent, 1974)" />.
 
 **III. Extension Probabilities and Prefix Counts**
 
@@ -4786,6 +4776,155 @@ theorem greedy_schedule_makespan_bound {P : Nat} (sched : GreedySchedule P) (pro
   rw [greedy_schedule_round_partition sched]
   exact greedy_unit_operation_bound processors (greedy_schedule_work_bound sched) (Nat.le_refl _)
 
+/-- A greedy schedule of `W` unit tasks on `P` processors respecting a dependency DAG
+of span `D` (every task has a DAG level strictly below `D`). -/
+structure GreedyDagSchedule (P W D : Nat) where
+  rounds : Nat
+  dep : Fin W → Fin W → Prop
+  level : Fin W → Nat
+  level_lt : ∀ v, level v < D
+  dep_level : ∀ u v, dep u v → level u + 1 ≤ level v
+  execRound : Fin W → Nat
+  exec_lt : ∀ v, execRound v < rounds
+  dep_order : ∀ u v, dep u v → execRound u < execRound v
+  round_nonempty : ∀ t, t < rounds → ∃ v, execRound v = t
+  round_cap : ∀ t, ((List.finRange W).filter (fun v => execRound v == t)).length ≤ P
+  greedy : ∀ t, t < rounds →
+    ((List.finRange W).filter (fun v => execRound v == t)).length < P →
+    ∀ v, t ≤ execRound v → (∀ u, dep u v → execRound u < t) → execRound v = t
+
+def GreedyDagSchedule.roundWork {P W D : Nat} (S : GreedyDagSchedule P W D) (t : Nat) : Nat :=
+  ((List.finRange W).filter (fun v => S.execRound v == t)).length
+
+def GreedyDagSchedule.toSchedule {P W D : Nat} (S : GreedyDagSchedule P W D) : GreedySchedule P where
+  rounds := (List.range S.rounds).map S.roundWork
+  bounded := by
+    intro r hr
+    rcases List.mem_map.mp hr with ⟨t, _, rfl⟩
+    exact S.round_cap t
+
+private theorem sum_filter_eq_length {α : Type} (xs : List α) (f : α → Nat) (R : Nat)
+    (hf : ∀ x ∈ xs, f x < R) :
+    ((List.range R).map (fun t => (xs.filter (fun x => f x == t)).length)).sum = xs.length := by
+  induction xs with
+  | nil =>
+    have zero_sum : ∀ k, ((List.range k).map (fun _ => (0 : Nat))).sum = 0 := by
+      intro k
+      induction k with
+      | zero => rfl
+      | succ k ihk => rw [List.range_succ, List.map_append, List.sum_append, ihk]; rfl
+    simpa only [List.filter_nil, List.length_nil] using zero_sum R
+  | cons x xs ih =>
+    have hxs := ih (fun y hy => hf y (List.mem_cons_of_mem _ hy))
+    have hx : f x < R := hf x (List.mem_cons_self ..)
+    have step : ∀ k, ((List.range k).map (fun t =>
+        ((x :: xs).filter (fun y => f y == t)).length)).sum =
+      ((List.range k).map (fun t => (xs.filter (fun y => f y == t)).length)).sum +
+        if f x < k then 1 else 0 := by
+      intro k
+      induction k with
+      | zero => simp
+      | succ k ihk =>
+        rw [List.range_succ, List.map_append, List.sum_append, List.map_append, List.sum_append, ihk]
+        simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, Nat.add_zero]
+        by_cases hfk : f x = k
+        · subst hfk
+          have hcons : ((x :: xs).filter (fun y => f y == f x)).length =
+              (xs.filter (fun y => f y == f x)).length + 1 := by
+            simp
+          rw [hcons]
+          have hlt : ¬ f x < f x := Nat.lt_irrefl _
+          have hlt' : f x < f x + 1 := Nat.lt_succ_self _
+          simp only [hlt, hlt', ite_true, ite_false]
+          omega
+        · have hcons : ((x :: xs).filter (fun y => f y == k)).length =
+              (xs.filter (fun y => f y == k)).length := by
+            simp [beq_false_of_ne hfk]
+          rw [hcons]
+          have hiff : (f x < k + 1) ↔ (f x < k) := by omega
+          simp only [hiff]
+          omega
+    simp [step R, hx, hxs]
+
+theorem GreedyDagSchedule.totalWork_eq {P W D : Nat} (S : GreedyDagSchedule P W D) :
+    S.toSchedule.totalWork = W := by
+  unfold GreedySchedule.totalWork GreedyDagSchedule.toSchedule GreedyDagSchedule.roundWork
+  rw [sum_filter_eq_length (List.finRange W) S.execRound S.rounds (fun v _ => S.exec_lt v),
+    List.length_finRange]
+
+/-- After `k` short rounds among `0, ..., t - 1`, every still-remaining task has DAG level
+at least `k`. -/
+private theorem remaining_level_ge_short_prefix {P W D : Nat} (S : GreedyDagSchedule P W D) :
+    ∀ t, t ≤ S.rounds →
+      ∀ v, t ≤ S.execRound v →
+        (((List.range t).map S.roundWork).filter (fun r => decide (r < P))).length ≤ S.level v := by
+  intro t ht
+  induction t with
+  | zero =>
+    intro v _
+    exact Nat.zero_le _
+  | succ t ih =>
+    have ht_lt : t < S.rounds := Nat.lt_of_succ_le ht
+    have ih' := ih (Nat.le_of_lt ht_lt)
+    rw [List.range_succ, List.map_append, List.filter_append, List.length_append]
+    simp only [List.map_cons, List.map_nil, List.filter_cons, List.filter_nil]
+    by_cases hshort : S.roundWork t < P
+    · simp only [decide_eq_true hshort, ite_true, List.length_cons, List.length_nil]
+      intro v hv
+      have hge := ih' v (Nat.le_of_lt hv)
+      rcases Nat.lt_or_eq_of_le hge with hlt | heq
+      · exact hlt
+      · exfalso
+        have hready : ∀ u, S.dep u v → S.execRound u < t := by
+          intro u huv
+          rcases Nat.lt_or_ge (S.execRound u) t with hlt_u | hrem
+          · exact hlt_u
+          · have hu := ih' u hrem
+            have hdep := S.dep_level u v huv
+            omega
+        have hexec := S.greedy t ht_lt hshort v (Nat.le_of_lt hv) hready
+        omega
+    · simp only [decide_eq_false hshort, Bool.false_eq_true, ite_false, List.length_nil,
+        Nat.add_zero]
+      intro v hv
+      exact ih' v (Nat.le_of_lt hv)
+
+/-- Every short round advances the minimum remaining DAG level, so at most `D` short rounds occur. -/
+theorem greedy_dag_shortRounds_le_span {P W D : Nat} (S : GreedyDagSchedule P W D) :
+    S.toSchedule.shortRounds ≤ D := by
+  unfold GreedySchedule.shortRounds GreedyDagSchedule.toSchedule
+  dsimp only
+  have aux : ∀ t, t ≤ S.rounds →
+      (((List.range t).map S.roundWork).filter (fun r => decide (r < P))).length ≤ D := by
+    intro t ht
+    induction t with
+    | zero => exact Nat.zero_le _
+    | succ t ih =>
+      have ht_lt : t < S.rounds := Nat.lt_of_succ_le ht
+      rw [List.range_succ, List.map_append, List.filter_append, List.length_append]
+      simp only [List.map_cons, List.map_nil, List.filter_cons, List.filter_nil]
+      by_cases hshort : S.roundWork t < P
+      · simp only [decide_eq_true hshort, ite_true, List.length_cons, List.length_nil]
+        obtain ⟨v, hv⟩ := S.round_nonempty t ht_lt
+        have hge := remaining_level_ge_short_prefix S t (Nat.le_of_lt ht_lt) v
+          (Nat.le_of_eq hv.symm)
+        have hlt := S.level_lt v
+        omega
+      · simp only [decide_eq_false hshort, Bool.false_eq_true, ite_false, List.length_nil,
+          Nat.add_zero]
+        exact ih (Nat.le_of_lt ht_lt)
+  exact aux S.rounds (Nat.le_refl _)
+
+/-- Brent's greedy makespan bound on a dependency DAG of work `W` and span `D`: `T ≤ W / P + D`. -/
+theorem greedy_dag_makespan_bound {P W D : Nat} (S : GreedyDagSchedule P W D)
+    (processors : 0 < P) :
+    S.rounds ≤ W / P + D := by
+  have hlen : S.toSchedule.rounds.length = S.rounds := by
+    simp [GreedyDagSchedule.toSchedule]
+  have h1 := greedy_schedule_makespan_bound S.toSchedule processors
+  rw [hlen, S.totalWork_eq] at h1
+  exact Nat.le_trans h1 (Nat.add_le_add_left (greedy_dag_shortRounds_le_span S) _)
+
 end QBD.Ch03
 
 #print axioms QBD.Ch03.greedy_unit_operation_bound
@@ -4793,6 +4932,8 @@ end QBD.Ch03
 #print axioms QBD.Ch03.greedy_schedule_work_bound
 #print axioms QBD.Ch03.greedy_schedule_round_partition
 #print axioms QBD.Ch03.greedy_schedule_makespan_bound
+#print axioms QBD.Ch03.greedy_dag_shortRounds_le_span
+#print axioms QBD.Ch03.greedy_dag_makespan_bound
 ```
 
 **Verification Summary:**
@@ -5107,7 +5248,7 @@ Section 3.3.9 formalizes the properties of the QBD proof regarding preservation 
 
 ---
 
-### 3.3.9.1 Type-Theoretic Validation via Lean 4 Core {#3.3.9.1}
+### 3.3.9.2 Type-Theoretic Validation via Lean 4 Core {#3.3.9.2}
 
 :::note[**Lean 4 Encoding of Preservation of Automorphisms via Site-Retention Equivariance and Kernel Covariance**]
 :::
@@ -5256,7 +5397,7 @@ end QBD.Ch03
 The machine-checked proofs assemble site equivariance, covariant conflict resolution, simultaneous preservation of eligible sites and retained updates under automorphisms, and finite kernel covariance while showing that split selections break orbit symmetry. Asynchronous scheduling outside the covariant framework remains outside this assembly. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the assembled claims of **Preservation of Automorphisms** <Ref id="3.3.9" label="§3.3.9" />.
 
 **In Plain English:**  
-Section 3.3.9.1 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
+Section 3.3.9.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -5370,7 +5511,7 @@ Type-theoretic certification of the parity-breaking tunneling characterization e
 ```lean
 module
 
-public import QBD.Ch03.L3_1_8_GlobalConnectivity
+public import QBD.Ch03.L3_1_7_GlobalConnectivity
 public import QBD.Ch03.L3_1_11_ExclusionOfOddCycles
 public import QBD.Ch03.L3_4_4_FirstGeometricQuantum
 
@@ -5689,8 +5830,8 @@ Type-theoretic certification of the seed-triangle creation and height assignment
 ```lean
 module
 
-public import QBD.Ch03.L3_1_7_GlobalAcyclicity
-public import QBD.Ch03.L3_1_5_ExclusionOfReflexivityAndReciprocity
+public import QBD.Ch03.L3_1_9_GlobalAcyclicity
+public import QBD.Ch03.L3_1_6_ExclusionOfReflexivityAndReciprocity
 
 @[expose] public section
 
@@ -6087,7 +6228,7 @@ Section 3.4.7 formalizes the properties of the QBD proof regarding seeded geomet
 
 ---
 
-### 3.4.7.1 Type-Theoretic Validation via Lean 4 Core {#3.4.7.1}
+### 3.4.7.2 Type-Theoretic Validation via Lean 4 Core {#3.4.7.2}
 
 :::note[**Lean 4 Encoding of Seeded Geometrogenesis via Tunneling and General Seed Triangle Survival**]
 :::
@@ -6183,7 +6324,7 @@ end QBD.Ch03
 The machine-checked proofs unify tunneling odd-cycle creation, cross-branch nucleation, first-triangle formation, strictly positive ignition mass, named-triangle survival, and general one-tick triangle survival on seeded graphs. Multi-tick macroscopic percolation remains outside this one-tick assembly. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the logical synthesis of **Seeded Geometrogenesis** <Ref id="3.4.7" label="§3.4.7" />.
 
 **In Plain English:**  
-Section 3.4.7.1 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
+Section 3.4.7.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -7090,15 +7231,15 @@ Section 3.5.7.1 formalizes the properties of the QBD proof regarding codespace n
 
 Type-theoretic certification of the codespace non-triviality established in **Codespace Non-Triviality** <Ref id="3.5.7" label="§3.5.7" /> proceeds via the following verification strategy:
 
-1.  **Model:** Valid off-diagonal configurations, an arbitrary locality-compliant `VacuumTopology N` witness, diagonal constraint projectors, and binary Pauli syndrome generators represent codespace existence.
-2.  **Certified Claims:** The module certifies that every valid basis state is fixed by all hard projectors, that any locality-compliant `G : VacuumTopology N` witnesses a nonempty valid codespace, and that generator states carry zero syndrome in **Codespace Non-Triviality** <Ref id="3.5.7.1" label="§3.5.7.1" />.
+1.  **Model:** Valid off-diagonal configurations, an arbitrary locality-compliant `VacuumTopology N` witness, and diagonal constraint projectors represent codespace existence.
+2.  **Certified Claims:** The module certifies that every valid basis state is fixed by all hard projectors and that any locality-compliant `G : VacuumTopology N` witnesses a nonempty valid codespace in **Codespace Non-Triviality** <Ref id="3.5.7.1" label="§3.5.7.1" />.
 3.  **Scope Boundary:** Non-triviality is witnessed combinatorially by any locality-compliant `VacuumTopology N`. Physical energy spectra and ground-state gaps remain outside this algebraic check.
 
 ```lean
 module
 
 public import QBD.Ch03.L3_5_6_StabilizerCommutativity
-public import QBD.Ch03.L3_1_5_ExclusionOfReflexivityAndReciprocity
+public import QBD.Ch03.L3_1_6_ExclusionOfReflexivityAndReciprocity
 
 @[expose] public section
 
@@ -7141,12 +7282,11 @@ end QBD.Ch03
 
 #print axioms QBD.Ch03.valid_basis_fixed
 #print axioms QBD.Ch03.codespace_nontriviality
-#print axioms QBD.Ch03.stabilizer_generator_zero_syndrome
 ```
 
 **Verification Summary:**
 
-The machine-checked proofs confirm that every valid occupancy basis state lies in the common fixed space, that any locality-compliant `VacuumTopology N` witnesses non-triviality of the codespace, and that stabilizer generators yield zero syndrome. Physical Hamiltonian spectra remain outside this algebraic module. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the non-triviality claims of **Codespace Non-Triviality** <Ref id="3.5.7" label="§3.5.7" />.
+The machine-checked proofs confirm that every valid occupancy basis state lies in the common fixed space and that any locality-compliant `VacuumTopology N` witnesses non-triviality of the codespace. Physical Hamiltonian spectra remain outside this algebraic module. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the non-triviality claims of **Codespace Non-Triviality** <Ref id="3.5.7" label="§3.5.7" />.
 
 **In Plain English:**  
 Section 3.5.7.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
@@ -7195,7 +7335,7 @@ Section 3.5.8 formalizes the properties of the QBD proof regarding stabilizer is
 
 ---
 
-### 3.5.8.1 Type-Theoretic Validation via Lean 4 Core {#3.5.8.1}
+### 3.5.8.2 Type-Theoretic Validation via Lean 4 Core {#3.5.8.2}
 
 :::note[**Lean 4 Encoding of Stabilizer Isomorphism via Modular Occupancy and Fixed-Space Assembly**]
 :::
@@ -7321,11 +7461,11 @@ end QBD.Ch03
 The machine-checked proofs assemble the occupancy basis bijection, hard-constraint annihilation, commutativity, and codespace non-triviality into a linear inner-product-preserving isomorphism onto the common fixed space over rational amplitudes. Complex Hilbert-space properties are certified in the companion Mathlib validation. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the discrete isomorphism of **Stabilizer Isomorphism** <Ref id="3.5.8" label="§3.5.8" />.
 
 **In Plain English:**  
-Section 3.5.8.1 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
+Section 3.5.8.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
-### 3.5.8.2 Type-Theoretic Validation via Lean 4 and Mathlib {#3.5.8.2}
+### 3.5.8.3 Type-Theoretic Validation via Lean 4 and Mathlib {#3.5.8.3}
 
 :::note[**Lean 4 Encoding of Complex Hilbert-Space Extension via Linear Isometry and Hermitian Projectors**]
 :::
@@ -7517,6 +7657,6 @@ end QBDMathlib.Ch03
 The machine-checked proofs extend the discrete stabilizer isomorphism to finite-dimensional complex Hilbert space, certifying the complex linear isometry, Hermitian idempotent commuting projector laws, and exact equality with the common $+1$ eigenspace over $\mathbb{C}$. Dynamical error-correction thresholds remain outside this kinematic codespace module. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying the complex Hilbert-space claims of **Stabilizer Isomorphism** <Ref id="3.5.8" label="§3.5.8" />.
 
 **In Plain English:**  
-Section 3.5.8.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
+Section 3.5.8.3 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---

@@ -650,7 +650,7 @@ Section 4.1.7 formalizes the properties of the QBD proof regarding orthogonality
 
 ---
 
-### 4.1.7.1 Type-Theoretic Validation via Lean 4 Core {#4.1.7.1}
+### 4.1.7.2 Type-Theoretic Validation via Lean 4 Core {#4.1.7.2}
 
 :::note[**Lean 4 Encoding of Orthogonality of State via Evolving Substrate Assembly**]
 :::
@@ -710,7 +710,7 @@ end QBD.Ch04
 The machine-checked proofs assemble trajectory monotonicity, domain decoupling, and direct state orthogonality on evolving causal-graph substrates. Continuous quantum inner-product representations remain outside this discrete Core assembly. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying **Orthogonality of Kinematic and Historical State** <Ref id="4.1.7" label="§4.1.7" />.
 
 **In Plain English:**  
-Section 4.1.7.1 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
+Section 4.1.7.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -1730,7 +1730,7 @@ Section 4.2.9.2 formalizes the properties of the QBD type-theoretic regarding va
 :::
 
 **I. The Structural Hypothesis**
-The collection of internal causal paths ($\mathbf{Caus}_t$) and global historical embeddings ($\mathbf{Hist}$) are asserted to satisfy the rigorous Eilenberg-Mac Lane axioms required to define a Category <Cite id="A.53" label="(Eilenberg & Mac Lane, 1945)" />.
+The collection of internal causal paths ($\mathbf{Caus}_t$) and global historical embeddings ($\mathbf{Hist}$) are asserted to satisfy the rigorous Eilenberg-Mac Lane axioms required to define a Category <Cite id="A.54" label="(Eilenberg & Mac Lane, 1945)" />.
 
 **II. The Verification Chain**
 1.  **Identity for $\mathbf{Caus}_t$** <Ref id="4.2.2" label="§4.2.2" /> and **Identity for $\mathbf{Hist}$** <Ref id="4.2.5" label="§4.2.5" />: Verification of the neutral elements establishes that the trivial path in $\mathbf{Caus}_t$ serves as the identity on nodes and the identity function in $\mathbf{Hist}$ serves as the identity on graphs.
@@ -1752,7 +1752,7 @@ Section 4.2.10 formalizes the properties of the QBD proof regarding categorical 
 
 ---
 
-### 4.2.10.1 Type-Theoretic Validation via Lean 4 Core {#4.2.10.1}
+### 4.2.10.2 Type-Theoretic Validation via Lean 4 Core {#4.2.10.2}
 
 :::note[**Lean 4 Encoding of Categorical Validity via Modular Internal and Historical Assembly**]
 :::
@@ -1812,7 +1812,7 @@ end QBD.Ch04
 The machine-checked proofs unify all eight per-lemma identity, associativity, monotonicity, injectivity, encoding, and partial-order certificates into closed validity theorems for both the internal causal category and the historical category. Stochastic ensemble dynamics remain outside this syntactic assembly. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the categorical validity of **Categorical Validity** <Ref id="4.2.10" label="§4.2.10" />.
 
 **In Plain English:**  
-Section 4.2.10.1 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
+Section 4.2.10.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -2713,7 +2713,7 @@ Section 4.3.11 formalizes the properties of the QBD proof regarding awareness co
 
 ---
 
-### 4.3.11.1 Type-Theoretic Validation via Lean 4 Core {#4.3.11.1}
+### 4.3.11.2 Type-Theoretic Validation via Lean 4 Core {#4.3.11.2}
 
 :::note[**Lean 4 Encoding of Awareness Comonad via End-to-End Field Rigidity Assembly**]
 :::
@@ -2786,7 +2786,7 @@ end QBD.Ch04
 The machine-checked proofs assemble the comonad axioms, unique equivariant Pauli-frame transport, local syndrome tracking, and end-to-end awareness comonad field rigidity. Continuum sheaf-theoretic extensions remain outside this discrete Core assembly. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying **Awareness Comonad** <Ref id="4.3.11" label="§4.3.11" />.
 
 **In Plain English:**  
-Section 4.3.11.1 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
+Section 4.3.11.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -3893,7 +3893,7 @@ Section 4.4.8 formalizes the properties of the QBD proof regarding information-t
 
 ---
 
-### 4.4.8.1 Type-Theoretic Validation via Lean 4 and Mathlib {#4.4.8.1}
+### 4.4.8.2 Type-Theoretic Validation via Lean 4 and Mathlib {#4.4.8.2}
 
 :::note[**Lean 4 Encoding of Information-Theoretic Foundations via Modular Real-Analysis Assembly**]
 :::
@@ -3946,7 +3946,7 @@ end QBDMathlib.Ch04
 The machine-checked proof unites maximum-entropy prior uniqueness, closure entropy, three-channel equipartition, six-port self-energy, catalysis uniqueness, and Gaussian lattice friction bounds into a single closed real-analysis theorem. Dimensional unit calibrations remain outside this dimensionless assembly. The Lean 4 and Mathlib kernel accepts the closed proof term using only standard axioms, certifying the logical synthesis of **Information-Theoretic Foundations** <Ref id="4.4.8" label="§4.4.8" />.
 
 **In Plain English:**  
-Section 4.4.8.1 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
+Section 4.4.8.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -4140,7 +4140,7 @@ Section 4.5.6 formalizes the properties of the QBD lemma regarding addition prob
 
 **I. Thermodynamic Factor and Barrierless Condition**
 
-Let $T>0$ and let the clipped exponential Metropolis-Hastings acceptance factor <Cite id="A.121" label="(Metropolis et al., 1953)" /> <Cite id="A.82" label="(Hastings, 1970)" /> be
+Let $T>0$ and let the clipped exponential Metropolis-Hastings acceptance factor <Cite id="A.126" label="(Metropolis et al., 1953)" /> <Cite id="A.83" label="(Hastings, 1970)" /> be
 
 $$
 P_{thermo}=\min\{1,e^{-\Delta F/T}\},\qquad
@@ -4604,7 +4604,7 @@ Section 4.5.8 formalizes the properties of the QBD proof regarding universal con
 
 ---
 
-### 4.5.8.1 Type-Theoretic Validation via Lean 4 and Mathlib {#4.5.8.1}
+### 4.5.8.2 Type-Theoretic Validation via Lean 4 and Mathlib {#4.5.8.2}
 
 :::note[**Lean 4 Encoding of Universal Constructor via Frozen-Tick Kernel Synthesis**]
 :::
@@ -4674,7 +4674,7 @@ end QBDMathlib.Ch04
 The machine-checked proofs wire the universal constructor synthesis directly to the normalized frozen-tick transition kernel, certifying positive frozen-site trial weights and kernel quiescence. Continuum partial-differential-equation limits remain outside this discrete-tick formal assembly. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying **Universal Constructor** <Ref id="4.5.8" label="§4.5.8" />.
 
 **In Plain English:**  
-Section 4.5.8.1 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
+Section 4.5.8.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -6475,7 +6475,7 @@ Section 4.6.9 formalizes the properties of the QBD proof regarding emergent dyna
 
 ---
 
-### 4.6.9.1 Type-Theoretic Validation via Lean 4 and Mathlib {#4.6.9.1}
+### 4.6.9.2 Type-Theoretic Validation via Lean 4 and Mathlib {#4.6.9.2}
 
 :::note[**Lean 4 Encoding of Emergent Dynamics via Frozen-Tick Kernel Synthesis**]
 :::
@@ -6484,7 +6484,7 @@ Type-theoretic certification of the emergent-dynamics synthesis wired directly t
 
 1.  **Model:** The assembly module imports the certified Chapter 4 frozen-tick kernel, conditional triangle drift, quiescence, and irreversibility modules into a unified discrete-tick dynamical certificate.
 2.  **Certified Claims:** The module certifies conditional triangle drift, unpumped quiescence, positive trial-weight support, and the complete emergent-dynamics synthesis wired directly to the frozen-tick transition kernel in **Emergent Dynamics** <Ref id="4.6.9" label="§4.6.9" />.
-3.  **Scope Boundary:** The synthesis certifies discrete-tick transition dynamics on the normalized frozen-tick kernel; permutation invariance of the discrete evolution operator is certified in **Type-Theoretic Validation via Lean 4 Core** <Ref id="4.6.9.2" label="§4.6.9.2" />.
+3.  **Scope Boundary:** The synthesis certifies discrete-tick transition dynamics on the normalized frozen-tick kernel; permutation invariance of the discrete evolution operator is certified in **Type-Theoretic Validation via Lean 4 Core** <Ref id="4.6.9.3" label="§4.6.9.3" />.
 
 ```lean
 module
@@ -6550,11 +6550,11 @@ end QBDMathlib.Ch04
 The machine-checked proofs wire the emergent-dynamics synthesis directly to the normalized frozen-tick transition kernel, combining conditional triangle drift, quiescence, and trial-weight positivity. Discrete scheduler permutation invariance is certified in the companion Core module. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying **Emergent Dynamics** <Ref id="4.6.9" label="§4.6.9" />.
 
 **In Plain English:**  
-Section 4.6.9.1 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
+Section 4.6.9.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
-### 4.6.9.2 Type-Theoretic Validation via Lean 4 Core {#4.6.9.2}
+### 4.6.9.3 Type-Theoretic Validation via Lean 4 Core {#4.6.9.3}
 
 :::note[**Lean 4 Encoding of Emergent Dynamics via Disjoint Scheduler Permutation Invariance**]
 :::
@@ -6654,7 +6654,7 @@ end QBD.Ch04
 The machine-checked proofs establish permutation invariance of the discrete evolution operator across arbitrary reorderings of mutually disjoint local updates. Overlapping conflict resolution is handled separately in Chapter 3. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the scheduler-confluence claims of **Emergent Dynamics** <Ref id="4.6.9" label="§4.6.9" />.
 
 **In Plain English:**  
-Section 4.6.9.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
+Section 4.6.9.3 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -7196,7 +7196,7 @@ Section 4.7.5 formalizes the properties of the QBD proof regarding finite-kernel
 
 ---
 
-### 4.7.5.1 Type-Theoretic Validation via Lean 4 and Mathlib {#4.7.5.1}
+### 4.7.5.2 Type-Theoretic Validation via Lean 4 and Mathlib {#4.7.5.2}
 
 :::note[**Lean 4 Encoding of Finite-Kernel Quasi-Stationarity via Irreducible Perron and Primitive Spectral Assembly**]
 :::
@@ -7392,6 +7392,6 @@ end QBDMathlib.Ch04
 The machine-checked proofs assemble Perron existence, exact geometric lifetimes, and primitive spectral-gap contraction into closed theorems certifying quasi-stationarity and exponential conditioned convergence for finite killed kernels. Infinite-state and time-inhomogeneous chains remain outside this finite-matrix assembly. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying the logical synthesis of **Finite-Kernel Quasi-Stationarity** <Ref id="4.7.5" label="§4.7.5" />.
 
 **In Plain English:**  
-Section 4.7.5.1 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
+Section 4.7.5.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---

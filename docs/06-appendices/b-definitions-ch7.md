@@ -632,7 +632,7 @@ Section 7.1.5 formalizes the properties of the QBD proof regarding topological s
 
 ---
 
-### 7.1.5.1 Type-Theoretic Validation via Lean 4 and Mathlib {#7.1.5.1}
+### 7.1.5.2 Type-Theoretic Validation via Lean 4 and Mathlib {#7.1.5.2}
 
 :::note[**Lean 4 Encoding of Topological Statistics via Unified Concrete Spinor Exchange Synthesis**]
 :::
@@ -710,7 +710,7 @@ end QBDMathlib.Ch07
 The machine-checked proofs establish fermionic exchange negation both under an abstract spinor-rotation bridge and in a unified concrete synthesis combining rung-parity reversal, unitary half-twist anticommutation, $2\pi$/$4\pi$ spinor periods, and explicit belt-exchange negation. Identifying the encoded operator with physical world-tube exchange remains outside this formal assembly. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying **Topological Statistics** <Ref id="7.1.5" label="§7.1.5" />.
 
 **In Plain English:**  
-Section 7.1.5.1 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
+Section 7.1.5.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -1122,7 +1122,7 @@ Section 7.2.4 formalizes the properties of the QBD proof regarding pauli exclusi
 
 ---
 
-### 7.2.4.1 Type-Theoretic Validation via Lean 4 and Mathlib {#7.2.4.1}
+### 7.2.4.2 Type-Theoretic Validation via Lean 4 and Mathlib {#7.2.4.2}
 
 :::note[**Lean 4 Encoding of Pauli Exclusion Principle via Two-Slot Capacity and Antisymmetry Synthesis**]
 :::
@@ -1165,7 +1165,7 @@ end QBDMathlib.Ch07
 The machine-checked proof synthesizes binary edge capacity, asymmetric reciprocal exclusion, hard-constraint projection, and zero identical-mode probability for antisymmetric states. General multi-fermion Fock-space representations remain outside this two-mode formal assembly. The Lean 4 and Mathlib kernel accepts the closed proof term using only standard axioms, certifying **Pauli Exclusion Principle** <Ref id="7.2.4" label="§7.2.4" />.
 
 **In Plain English:**  
-Section 7.2.4.1 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
+Section 7.2.4.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -2743,7 +2743,7 @@ Section 7.3.11 formalizes the properties of the QBD proof regarding emergence of
 
 ---
 
-### 7.3.11.1 Type-Theoretic Validation via Lean 4 and Mathlib {#7.3.11.1}
+### 7.3.11.2 Type-Theoretic Validation via Lean 4 and Mathlib {#7.3.11.2}
 
 :::note[**Lean 4 Encoding of Emergence of Electric Charge via Global Minima and Multiplet Synthesis**]
 :::
@@ -2862,7 +2862,7 @@ end QBDMathlib.Ch07
 The machine-checked proofs assemble gauge invariance, writhe conservation, unbounded global quark and lepton minima, exact orbit cardinalities, doublet and conjugation relations, and orbit-weighted generation neutrality. Physical electromagnetic coupling calibration remains outside this formal assembly. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying **Emergence of Electric Charge** <Ref id="7.3.11" label="§7.3.11" />.
 
 **In Plain English:**  
-Section 7.3.11.1 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
+Section 7.3.11.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -3425,7 +3425,7 @@ Section 7.4.6 formalizes the properties of the QBD proof regarding topological m
 
 ---
 
-### 7.4.6.1 Calculation: Generational Mass Hierarchy Verification {#7.4.6.1}
+### 7.4.6.2 Calculation: Generational Mass Hierarchy Verification {#7.4.6.2}
 
 :::note[**Mass comparison via assigned integer writhe labels**]
 :::
@@ -3443,7 +3443,7 @@ The example evaluates the quadratic cost ansatz on an assigned sequence of writh
 import pandas as pd
 
 def verify_full_mass_hierarchy():
-    print("--- §7.4.6.1 Generational Mass Hierarchy ---")
+    print("--- §7.4.6.2 Generational Mass Hierarchy ---")
     
     # 1. Constants
     # Mass Constant (kappa_m) anchored to Electron
@@ -3517,7 +3517,7 @@ if __name__ == "__main__":
 **Simulation Results:**
 
 ```text
---- §7.4.6.1 Generational Mass Hierarchy ---
+--- §7.4.6.2 Generational Mass Hierarchy ---
 Particle   Writhe Config  Net N3 Topo Mass (MeV) Observed (MeV) Δ (%)
 Electron    (-1, -1, -1)       3           0.511          0.511  0.00
     Down      (-1, 0, 0)       1           0.170          4.700 96.38
@@ -3534,11 +3534,11 @@ Electron    (-1, -1, -1)       3           0.511          0.511  0.00
 With the mass scale anchored to the electron ($\kappa_m \approx 0.170\,\mathrm{MeV}$ at $N_3 = 3$), the zero-baseline unit-writhe formulas yield $0.170\,\mathrm{MeV}$ for both $u$ and $d$ ($N_3 = 1$), deviating by $92.26\%$ and $96.38\%$ from the supplied $2\,\mathrm{GeV}$ reference values ($2.200\,\mathrm{MeV}$ and $4.700\,\mathrm{MeV}$). Across the assigned higher-generation benchmark integers $(14, 24, 62, 59, 157, 712)$, the resulting quadratic counts produce relative deviations from $0.11\%$ ($\tau$) to $5.21\%$ ($\mu$). These data validate the algebraic cost evaluation and zeroth-order light-quark degeneracy established in the derivation (**Topological Mass Functional** <Ref id="7.4.6" label="§7.4.6" />).
 
 **In Plain English:**  
-Section 7.4.6.1 formalizes the properties of the QBD calculation regarding generational mass hierarchy verification.
+Section 7.4.6.2 formalizes the properties of the QBD calculation regarding generational mass hierarchy verification.
 
 ---
 
-### 7.4.6.2 Type-Theoretic Validation via Lean 4 and Mathlib {#7.4.6.2}
+### 7.4.6.3 Type-Theoretic Validation via Lean 4 and Mathlib {#7.4.6.3}
 
 :::note[**Lean 4 Encoding of Topological Mass Functional via Registered Quantization and Ratio Invariance**]
 :::
@@ -3622,6 +3622,6 @@ end QBDMathlib.Ch07
 The machine-checked proofs establish linear base-mass scaling, the exact registered topological mass formula with shared-cycle savings, integer quantization in conversion units, and calibration independence of dimensionless mass ratios. Empirical mass calibration and radiative corrections remain outside this formal assembly. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying **Topological Mass Functional** <Ref id="7.4.6" label="§7.4.6" />.
 
 **In Plain English:**  
-Section 7.4.6.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
+Section 7.4.6.3 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---

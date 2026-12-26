@@ -5,11 +5,11 @@ public import QBD.Ch03.BinaryPauli
 public import QBD.Ch03.L3_1_10_DepthParityBipartition
 public import QBD.Ch03.L3_1_11_ExclusionOfOddCycles
 public import QBD.Ch03.L3_1_4_ExistenceAndFiniteness
-public import QBD.Ch03.L3_1_5_ExclusionOfReflexivityAndReciprocity
-public import QBD.Ch03.L3_1_6_ExclusionOfCyclicPaths
-public import QBD.Ch03.L3_1_7_GlobalAcyclicity
-public import QBD.Ch03.L3_1_8_GlobalConnectivity
-public import QBD.Ch03.L3_1_9_PathUniquenessAndSparsity
+public import QBD.Ch03.L3_1_5_ExclusionOfCyclicPaths
+public import QBD.Ch03.L3_1_6_ExclusionOfReflexivityAndReciprocity
+public import QBD.Ch03.L3_1_7_GlobalConnectivity
+public import QBD.Ch03.L3_1_8_PathUniquenessAndSparsity
+public import QBD.Ch03.L3_1_9_GlobalAcyclicity
 public import QBD.Ch03.L3_2_11_QuantitativeSupremacy
 public import QBD.Ch03.L3_2_13_SimplicialClosureConstraint
 public import QBD.Ch03.L3_2_14_ExtensiveLeafBoundary

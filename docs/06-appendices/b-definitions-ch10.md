@@ -1068,7 +1068,7 @@ Section 10.1.7 formalizes the properties of the QBD proof regarding qubit optima
 
 ---
 
-### 10.1.7.1 Type-Theoretic Validation via Lean 4 and Mathlib {#10.1.7.1}
+### 10.1.7.2 Type-Theoretic Validation via Lean 4 and Mathlib {#10.1.7.2}
 
 :::note[**Lean 4 Encoding of Qubit Optimality**]
 :::
@@ -1162,7 +1162,7 @@ end QBDMathlib.Ch10
 The Lean 4 kernel with Mathlib assembles the four preceding lemmas into a single machine-checked certificate for the topological qubit architecture. It additionally verifies ambient-isotopy separation and Hilbert-space orthogonality on square-summable configuration amplitudes supported on distinct permutation orbits. Every component depends strictly on standard Lean and Mathlib foundations. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Qubit Optimality** <Ref id="10.1.2" label="§10.1.2" />.
 
 **In Plain English:**  
-Section 10.1.7.1 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
+Section 10.1.7.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -2035,7 +2035,7 @@ Section 10.2.9 formalizes the properties of the QBD proof regarding braid code c
 
 ---
 
-### 10.2.9.1 Type-Theoretic Validation via Lean 4 Core {#10.2.9.1}
+### 10.2.9.2 Type-Theoretic Validation via Lean 4 Core {#10.2.9.2}
 
 :::note[**Lean 4 Encoding of Braid Code Consistency**]
 :::
@@ -2345,7 +2345,7 @@ end QBD.Ch10
 The Lean 4 Core kernel certifies the full group axioms for signed Pauli operators and proves that pairwise commuting generators produce a strictly abelian stabilizer group. Combining the six preceding lemmas, it establishes mutual commutation of all geometric, ribbon, and vertex checks alongside injective localization for single bit flips, rung frays, and phase errors. The entire formal assembly relies strictly on Lean Core. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Braid Code Consistency** <Ref id="10.2.2" label="§10.2.2" />.
 
 **In Plain English:**  
-Section 10.2.9.1 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
+Section 10.2.9.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -3158,7 +3158,7 @@ More generally, for a code with projector $P$, the criterion in **Minimum Weight
 
 **II. Explicit Distance-Three Benchmark**
 
-For a separate seven-edge CSS fixture based on the seven-qubit code <Cite id="A.164" label="(Steane, 1996)" />, choose $H_X=H_Z=M$ with columns $\boldsymbol e_1,\boldsymbol e_2,\boldsymbol e_1+\boldsymbol e_2,\boldsymbol e_3,\boldsymbol e_1+\boldsymbol e_3,\boldsymbol e_2+\boldsymbol e_3,\boldsymbol e_1+\boldsymbol e_2+\boldsymbol e_3$. Thus
+For a separate seven-edge CSS fixture based on the seven-qubit code <Cite id="A.172" label="(Steane, 1996)" />, choose $H_X=H_Z=M$ with columns $\boldsymbol e_1,\boldsymbol e_2,\boldsymbol e_1+\boldsymbol e_2,\boldsymbol e_3,\boldsymbol e_1+\boldsymbol e_3,\boldsymbol e_2+\boldsymbol e_3,\boldsymbol e_1+\boldsymbol e_2+\boldsymbol e_3$. Thus
 
 $$
 M=\begin{pmatrix}
@@ -3199,7 +3199,7 @@ Section 10.3.7 formalizes the properties of the QBD proof regarding topological 
 
 ---
 
-### 10.3.7.1 Type-Theoretic Validation via Lean 4 and Mathlib {#10.3.7.1}
+### 10.3.7.2 Type-Theoretic Validation via Lean 4 and Mathlib {#10.3.7.2}
 
 :::note[**Lean 4 Encoding of Topological Fault Tolerance**]
 :::
@@ -3312,7 +3312,7 @@ end QBDMathlib.Ch10
 The Lean 4 kernel with Mathlib unifies the syndrome-flipping, code-distance, thermodynamic-recovery, and Fock-space lemmas into a single fault-tolerance certificate. It bridges the binary braid checks directly to single-edge syndrome orthogonality and pairs that with exact recovery and quadratic error suppression. All dependencies remain strictly within standard Lean and Mathlib axioms. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Topological Fault Tolerance** <Ref id="10.3.2" label="§10.3.2" />.
 
 **In Plain English:**  
-Section 10.3.7.1 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
+Section 10.3.7.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -3706,7 +3706,7 @@ Section 10.4.5 formalizes the properties of the QBD proof regarding logical x ga
 
 ---
 
-### 10.4.5.1 Type-Theoretic Validation via Lean 4 and Mathlib {#10.4.5.1}
+### 10.4.5.2 Type-Theoretic Validation via Lean 4 and Mathlib {#10.4.5.2}
 
 :::note[**Lean 4 Encoding of Logical X Gate**]
 :::
@@ -3770,7 +3770,7 @@ end QBDMathlib.Ch10
 The Lean 4 kernel with Mathlib certifies the algebraic unitarity, involutivity, and basis-swapping action of the logical $X$ operator together with its subspace-preserving encoded lift. Combined with the Core writhe and charge conservation lemmas, it confirms that the logical bit flip leaves both total writhe and electric charge invariant. All identities are checked symbolically with zero placeholders. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Logical X Gate** <Ref id="10.4.2" label="§10.4.2" />.
 
 **In Plain English:**  
-Section 10.4.5.1 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
+Section 10.4.5.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -4136,7 +4136,7 @@ Section 10.5.4 formalizes the properties of the QBD proof regarding logical z ga
 
 ---
 
-### 10.5.4.1 Type-Theoretic Validation via Lean 4 and Mathlib {#10.5.4.1}
+### 10.5.4.2 Type-Theoretic Validation via Lean 4 and Mathlib {#10.5.4.2}
 
 :::note[**Lean 4 Encoding of Logical Z Gate**]
 :::
@@ -4178,7 +4178,7 @@ end QBDMathlib.Ch10
 The Lean 4 kernel with Mathlib combines singlet probe invariance and calibrated phase-gate identities into a single certificate for the logical $Z$ gate. Both the dynamical invariance of $|0_L\rangle$ and the exact sign flip on $|1_L\rangle$ are verified symbolically. All obligations discharge cleanly under standard axioms. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Logical Z Gate** <Ref id="10.5.1" label="§10.5.1" />.
 
 **In Plain English:**  
-Section 10.5.4.1 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
+Section 10.5.4.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -4531,7 +4531,7 @@ Section 10.6.4 formalizes the properties of the QBD proof regarding hadamard gat
 
 ---
 
-### 10.6.4.1 Calculation: Hadamard Quench Verification {#10.6.4.1}
+### 10.6.4.2 Calculation: Hadamard Quench Verification {#10.6.4.2}
 
 :::note[**Evaluation of Driven Populations and Coherence via a Two-Level Model**]
 :::
@@ -4585,11 +4585,11 @@ Verification: High Ω low Γ for ~0.5 coherence.
 The final populations are about $0.296$ and $0.704$. The real coherence is about $0.441$ and the imaginary coherence is zero. The nonzero coherence occurs in the model with an explicit drive. For this input the overlap with $|+\rangle$ is $\langle+|\rho|+\rangle=1/2+\operatorname{Re}\rho_{01}\simeq0.941$. The output evaluates one driven state trajectory. Certifying a Hadamard channel requires its action on the full operator space.
 
 **In Plain English:**  
-Section 10.6.4.1 formalizes the properties of the QBD calculation regarding hadamard quench verification.
+Section 10.6.4.2 formalizes the properties of the QBD calculation regarding hadamard quench verification.
 
 ---
 
-### 10.6.4.2 Type-Theoretic Validation via Lean 4 and Mathlib {#10.6.4.2}
+### 10.6.4.3 Type-Theoretic Validation via Lean 4 and Mathlib {#10.6.4.3}
 
 :::note[**Lean 4 Encoding of Hadamard Gate**]
 :::
@@ -4690,7 +4690,7 @@ end QBDMathlib.Ch10
 The Lean 4 kernel with Mathlib verifies every algebraic property of the Hadamard gate, including unitarity, Hermiticity, basis mapping, and exact $X \leftrightarrow Z$ conjugation, alongside the full thermal-control and degeneracy inequalities. The entire assembly discharges cleanly with zero unproven steps. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Hadamard Gate** <Ref id="10.6.1" label="§10.6.1" />.
 
 **In Plain English:**  
-Section 10.6.4.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
+Section 10.6.4.3 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -5105,7 +5105,7 @@ Section 10.7.4 formalizes the properties of the QBD proof regarding controlled-z
 
 ---
 
-### 10.7.4.1 Type-Theoretic Validation via Lean 4 and Mathlib {#10.7.4.1}
+### 10.7.4.2 Type-Theoretic Validation via Lean 4 and Mathlib {#10.7.4.2}
 
 :::note[**Lean 4 Encoding of Controlled-Z Gate**]
 :::
@@ -5207,7 +5207,7 @@ end QBDMathlib.Ch10
 The Lean 4 kernel with Mathlib verifies unitarity, Hermiticity, and exact basis action for the calibrated Controlled-$Z$ gate, and proves by direct contradiction that $CZ|++\rangle$ cannot factor as a tensor product of single-qubit states. Together with syndrome-pointer orthogonality, this certifies exact two-qubit entangling capability. All steps compile cleanly with zero placeholders. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Controlled-Z Gate** <Ref id="10.7.1" label="§10.7.1" />.
 
 **In Plain English:**  
-Section 10.7.4.1 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
+Section 10.7.4.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -7170,7 +7170,7 @@ Section 10.8.9 formalizes the properties of the QBD proof regarding t-gate.
 
 ---
 
-### 10.8.9.1 Type-Theoretic Validation via Lean 4 and Mathlib {#10.8.9.1}
+### 10.8.9.2 Type-Theoretic Validation via Lean 4 and Mathlib {#10.8.9.2}
 
 :::note[**Lean 4 Encoding of T-Gate**]
 :::
@@ -7229,7 +7229,7 @@ end QBDMathlib.Ch10
 The Lean 4 kernel with Mathlib joins the Core ribbon-category coherence laws with the Mathlib algebraic proof of $T$-gate unitarity, non-Clifford character, and infinite-order $HT$ rotation. This establishes that the topological twist gate supplies the non-Clifford resource required for quantum universality. All claims compile cleanly under standard axioms. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **T-Gate** <Ref id="10.8.2" label="§10.8.2" />.
 
 **In Plain English:**  
-Section 10.8.9.1 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
+Section 10.8.9.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -7677,7 +7677,7 @@ Section 10.9.3 formalizes the properties of the QBD lemma regarding solovay-kita
 
 **I. Dense Instruction Set and Refinement**
 
-Let the finite gate set be inverse closed and dense in the stated sense (**Solovay-Kitaev Density** <Ref id="10.9.3" label="§10.9.3" />). This is the instruction-set hypothesis for the approximation argument, separate from the construction of Clifford operations (**Clifford Generation** <Ref id="10.9.2" label="§10.9.2" />). Compactness and density give a finite net at a fixed base error $\epsilon_0$. The balanced-commutator refinement has the error and length bounds $\epsilon_{j+1}\le C\epsilon_j^{3/2}$ and $L_{j+1}\le5L_j$ for some fixed $C>0$. The factor five counts the previous approximation and the four factors of the correction commutator <Cite id="A.47" label="(Dawson & Nielsen, 2006)" />.
+Let the finite gate set be inverse closed and dense in the stated sense (**Solovay-Kitaev Density** <Ref id="10.9.3" label="§10.9.3" />). This is the instruction-set hypothesis for the approximation argument, separate from the construction of Clifford operations (**Clifford Generation** <Ref id="10.9.2" label="§10.9.2" />). Compactness and density give a finite net at a fixed base error $\epsilon_0$. The balanced-commutator refinement has the error and length bounds $\epsilon_{j+1}\le C\epsilon_j^{3/2}$ and $L_{j+1}\le5L_j$ for some fixed $C>0$. The factor five counts the previous approximation and the four factors of the correction commutator <Cite id="A.48" label="(Dawson & Nielsen, 2006)" />.
 
 **II. Solving the Error and Length Bounds**
 
@@ -7871,7 +7871,7 @@ T^2=\operatorname{diag}(1,i)=S,\qquad
 =P_0\otimes I+P_1\otimes X=\operatorname{CNOT},
 $$
 
-where $P_a=|a\rangle\langle a|$ on the control. Together with $H$ these generate the logical Clifford group modulo overall phase <Cite id="A.73" label="(Gottesman, 1997)" />.
+where $P_a=|a\rangle\langle a|$ on the control. Together with $H$ these generate the logical Clifford group modulo overall phase <Cite id="A.74" label="(Gottesman, 1997)" />.
 
 **II. Density of the Admitted Gate Set**
 
@@ -7897,7 +7897,7 @@ Use the local determinant-one representatives $\widehat H=iH$, $\widehat T=e^{-i
 
 **IV. Gate Length at Fixed Register Size**
 
-For this inverse-closed dense finite instruction set, **Solovay-Kitaev Density** <Ref id="10.9.3" label="§10.9.3" /> uses $\epsilon_{j+1}\le C\epsilon_j^{3/2}$ and $L_{j+1}\le5L_j$ <Cite id="A.47" label="(Dawson & Nielsen, 2006)" />. With $\delta_0=C^2\epsilon_0<1$,
+For this inverse-closed dense finite instruction set, **Solovay-Kitaev Density** <Ref id="10.9.3" label="§10.9.3" /> uses $\epsilon_{j+1}\le C\epsilon_j^{3/2}$ and $L_{j+1}\le5L_j$ <Cite id="A.48" label="(Dawson & Nielsen, 2006)" />. With $\delta_0=C^2\epsilon_0<1$,
 
 $$
 \epsilon_j\le C^{-2}\delta_0^{(3/2)^j},\qquad L_j\le5^jL_0 .
@@ -7922,7 +7922,7 @@ Section 10.9.4 formalizes the properties of the QBD proof regarding group closur
 
 ---
 
-### 10.9.4.1 Calculation: Solovay-Kitaev Verification {#10.9.4.1}
+### 10.9.4.2 Calculation: Solovay-Kitaev Verification {#10.9.4.2}
 
 :::note[**Computational Verification of Unitary Approximation via Gate Sequences**]
 :::
@@ -7934,7 +7934,7 @@ Verification of the universality principle established by **Clifford Generation*
 3.  **Multi-Qubit Compilation:** Compile Haar-random targets across $n = 1, 2, 3$ qubits ($SU(2)$, $SU(4)$, $SU(8)$) into primitive $\{\widehat{H}, \widehat{H}^\dagger, \widehat{T}, \widehat{T}^\dagger, CZ\}$ gate sequences via recursive Quantum Shannon Decomposition combined with depth-$4$ Solovay-Kitaev synthesis, evaluating the phase-aligned operator-norm distance $\lVert U - e^{-i\phi} U_{\mathrm{approx}} \rVert_{\mathrm{op}}$.
 
 ```python
-# §10.9.4.1 — Solovay-Kitaev SU(2) refinement and SU(2^n) QSD synthesis
+# §10.9.4.2 — Solovay-Kitaev SU(2) refinement and SU(2^n) QSD synthesis
 
 import numpy as np
 import qutip as qt
@@ -8204,11 +8204,11 @@ qubits | group  | CZ_gates | 1q_gates   | projective_error
 Using the $27{,}544$-word base net ($L_0 \le 18$) over $\{\widehat{H}, \widehat{H}^\dagger, \widehat{T}, \widehat{T}^\dagger\}$, recursive Dawson-Nielsen Solovay-Kitaev refinement reduces the operator-norm error on the seeded $SU(2)$ target from $2.883 \times 10^{-2}$ at depth $0$ to $2.944 \times 10^{-7}$ at depth $5$ (with exact gate-word agreement within $2.95 \times 10^{-13}$). Coupling the depth-$4$ single-qubit compiler with recursive Quantum Shannon Decomposition and $CZ$ entanglers compiles Haar-random targets across $n = 1, 2, 3$ qubits directly into primitive $\{\widehat{H}, \widehat{H}^\dagger, \widehat{T}, \widehat{T}^\dagger, CZ\}$ gate sequences, achieving phase-aligned operator-norm errors of $3.374 \times 10^{-5}$ for $SU(2)$, $2.497 \times 10^{-4}$ for $SU(4)$ ($6$ $CZ$ gates, $86{,}793$ single-qubit gates), and $5.907 \times 10^{-4}$ for $SU(8)$ ($36$ $CZ$ gates, $445{,}113$ single-qubit gates). These compiled sequences verify constructive Solovay-Kitaev universality for the admitted gate set modulo global phase.
 
 **In Plain English:**  
-Section 10.9.4.1 formalizes the properties of the QBD calculation regarding solovay-kitaev verification.
+Section 10.9.4.2 formalizes the properties of the QBD calculation regarding solovay-kitaev verification.
 
 ---
 
-### 10.9.4.2 Type-Theoretic Validation via Lean 4 and Mathlib {#10.9.4.2}
+### 10.9.4.3 Type-Theoretic Validation via Lean 4 and Mathlib {#10.9.4.3}
 
 :::note[**Lean 4 Encoding of Group Closure**]
 :::
@@ -8302,7 +8302,7 @@ end QBDMathlib.Ch10
 The Lean 4 kernel with Mathlib certifies the topological-group closure transfer showing that dense local generators lift through continuous addressed embeddings and entanglers to a dense subgroup of the full register. Combined with exact Clifford and $\mathrm{CNOT}$ generation, non-Clifford $T$-gate certificates, and the Solovay-Kitaev polylogarithmic bound ($3.96 < c < 3.98$), this completes the machine-checked universality proof for Chapter 10. All dependencies stay strictly within standard Lean and Mathlib axioms. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Group Closure** <Ref id="10.9.1" label="§10.9.1" />.
 
 **In Plain English:**  
-Section 10.9.4.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
+Section 10.9.4.3 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 

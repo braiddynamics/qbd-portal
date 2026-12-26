@@ -512,7 +512,7 @@ Section 14.1.5 formalizes the properties of the QBD proof regarding smoothness o
 
 ---
 
-### 14.1.5.1 Calculation: Global Monotonicity Check {#14.1.5.1}
+### 14.1.5.2 Calculation: Global Monotonicity Check {#14.1.5.2}
 
 :::note[**Verification of Global Monotonicity and Lapse Regularity via Causal Graph Sort**]
 :::
@@ -632,11 +632,11 @@ PASS: Smoothing reduces inverse-depth roughness.
 The longest-path labeling succeeds on the synthetic graph. The inverse-depth roughness decreases from $2.0153$ to $0.0023$ after smoothing, verifying the stated finite-array filtering test.
 
 **In Plain English:**  
-Section 14.1.5.1 formalizes the properties of the QBD calculation regarding global monotonicity check.
+Section 14.1.5.2 formalizes the properties of the QBD calculation regarding global monotonicity check.
 
 ---
 
-### 14.1.5.2 Type-Theoretic Validation via Lean 4 and Mathlib {#14.1.5.2}
+### 14.1.5.3 Type-Theoretic Validation via Lean 4 and Mathlib {#14.1.5.3}
 
 :::note[**Lean 4 Encoding of Smoothness of the Lapse via Complete-Space Convergence and Positivity Transfer**]
 :::
@@ -698,7 +698,7 @@ end QBDMathlib.Ch14
 The Lean 4 kernel with Mathlib combines local causal averaging bounds with complete-space Sobolev convergence to certify a unique, strictly positive, smooth continuum lapse function. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Smoothness of the Lapse** <Ref id="14.1.2" label="§14.1.2" />.
 
 **In Plain English:**  
-Section 14.1.5.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
+Section 14.1.5.3 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -2167,7 +2167,7 @@ Section 14.2.8 formalizes the properties of the QBD proof regarding emergent lor
 
 ---
 
-### 14.2.8.1 Calculation: Geodesic Emergence Verification {#14.2.8.1}
+### 14.2.8.2 Calculation: Geodesic Emergence Verification {#14.2.8.2}
 
 :::note[**Verification of Proper-Time Maximization via a Calibrated Rindler Comparison**]
 :::
@@ -2266,11 +2266,11 @@ PASS: The finite path durations approach the analytic benchmark.
 The duration error decreases from $0.00019183$ to $0.00001319$, and the finest sampled apex differs from $\cosh(1/2)-1$ by less than $0.00055$. The results verify the proper-time maximization on this prescribed metric.
 
 **In Plain English:**  
-Section 14.2.8.1 formalizes the properties of the QBD calculation regarding geodesic emergence verification.
+Section 14.2.8.2 formalizes the properties of the QBD calculation regarding geodesic emergence verification.
 
 ---
 
-### 14.2.8.2 Type-Theoretic Validation via Lean 4 and Mathlib {#14.2.8.2}
+### 14.2.8.3 Type-Theoretic Validation via Lean 4 and Mathlib {#14.2.8.3}
 
 :::note[**Lean 4 Encoding of Emergent Lorentzian Manifold via Unified Tetrad, Causal Order, Hyperbolicity, and Geodesic Assembly**]
 :::
@@ -2396,7 +2396,7 @@ end QBDMathlib.Ch14
 The Lean 4 kernel with Mathlib unifies ADM tetrad construction, causal order isomorphism, light-cone alignment, global hyperbolicity, and geodesic motion into a single machine-checked Lorentzian manifold certificate. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Emergent Lorentzian Manifold** <Ref id="14.2.2" label="§14.2.2" />.
 
 **In Plain English:**  
-Section 14.2.8.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
+Section 14.2.8.3 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -3337,7 +3337,7 @@ Section 14.3.6 formalizes the properties of the QBD lemma regarding microcausali
 
 **I. Local support in the representation**
 
-For smooth test functions $f,g$ with spacelike-separated supports in the continuum comparison, assume the represented discrete approximants have separated operator supports. This is a localization premise relating the graph to the spacetime separation of **Coincidence of Null Cones** <Ref id="14.2.5" label="§14.2.5" />. In the even tensor-product case assume the supports act on distinct factors of a common sector, in the setting of **Fault-Tolerance (QECC)** <Ref id="3.5" label="§3.5" />.
+For smooth test functions $f,g$ with spacelike-separated supports in the continuum comparison, assume the represented discrete approximants have separated operator supports. This is a localization premise relating the graph to the spacetime separation of **Coincidence of Null Cones** <Ref id="14.2.5" label="§14.2.5" />. In the even tensor-product case assume the supports act on distinct factors of a common sector, in the setting of **Diagonal Occupancy Embedding and Syndrome Readout** <Ref id="3.5" label="§3.5" />.
 
 **II. Exact local product**
 
@@ -3788,7 +3788,7 @@ Section 14.3.8 formalizes the properties of the QBD proof regarding wightman com
 
 ---
 
-### 14.3.8.1 Calculation: Cluster Decomposition Check [INTEGRATION TEST] {#14.3.8.1}
+### 14.3.8.2 Calculation: Cluster Decomposition Check [INTEGRATION TEST] {#14.3.8.2}
 
 :::note[**Verification of Spatial Correlation Decay via Discrete massive Laplacian Solvers**]
 :::
@@ -3879,11 +3879,11 @@ The simulation confirms the strict locality of the emergent field theory.
 The correlation drops from $\approx 0.97$ at the source to $\approx 0.007$ at a distance of 10 lattice sites. This rapid falloff fits the exponential profile required by the Cluster Decomposition principle. The measured correlation length $\xi \approx 2.017$ is consistent with the inverse mass $1/m = 2.0$, confirming that mass in this framework acts effectively as a screening length for information propagation. This result supports locality: the universe does not suffer from action at a distance. Physics is local; what happens in one galaxy does not instantaneously scramble the quantum state of another.
 
 **In Plain English:**  
-Section 14.3.8.1 formalizes the properties of the QBD calculation regarding cluster decomposition check [integration test].
+Section 14.3.8.2 formalizes the properties of the QBD calculation regarding cluster decomposition check [integration test].
 
 ---
 
-### 14.3.8.2 Type-Theoretic Validation via Lean 4 and Mathlib {#14.3.8.2}
+### 14.3.8.3 Type-Theoretic Validation via Lean 4 and Mathlib {#14.3.8.3}
 
 :::note[**Lean 4 Encoding of Wightman Compliance via Unified Covariance, Vacuum, Spectral, Microcausality, and Spin-Statistics Assembly**]
 :::
@@ -4027,7 +4027,7 @@ end QBDMathlib.Ch14
 The Lean 4 kernel with Mathlib assembles the covariance, vacuum, spectral-condition, microcausality, and spin-statistics modules into a single machine-checked Wightman compliance certificate. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Wightman Compliance** <Ref id="14.3.2" label="§14.3.2" />.
 
 **In Plain English:**  
-Section 14.3.8.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
+Section 14.3.8.3 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -4954,7 +4954,7 @@ Section 14.4.5 formalizes the properties of the QBD proof regarding einstein fie
 
 ---
 
-### 14.4.5.1 Calculation: Curvature-Entropy Coupling {#14.4.5.1}
+### 14.4.5.2 Calculation: Curvature-Entropy Coupling {#14.4.5.2}
 
 :::note[**Verification of Entanglement Equilibrium, Induced Elasticity, and Vacuum Stress-Energy via Modular Hamiltonian Flow**]
 :::
@@ -4967,7 +4967,7 @@ Verification of the curvature-entropy coupling and induced metric elasticity est
 
 ```python
 """
-Validation for Monograph Section 14.4.5.1: Entanglement Equilibrium & Metric Elasticity
+Validation for Monograph Section 14.4.5.2: Entanglement Equilibrium & Metric Elasticity
 Verifies:
 1. Raychaudhuri horizon focusing on local null congruences.
 2. Jacobson (2016) First Law of Entanglement Entropy (delta S_ent = delta <K>).
@@ -4995,7 +4995,7 @@ V_VAC = 2.0**(-6)
 
 def run_entanglement_gravity_validation():
     print("=" * 78)
-    print("Section 14.4.5.1 Entanglement Equilibrium & Induced Metric Elasticity Verification")
+    print("Section 14.4.5.2 Entanglement Equilibrium & Induced Metric Elasticity Verification")
     print("=" * 78)
     
     # --------------------------------------------------------------------------
@@ -5083,7 +5083,7 @@ if __name__ == "__main__":
 
 ```text
 ==============================================================================
-Section 14.4.5.1 Entanglement Equilibrium & Induced Metric Elasticity Verification
+Section 14.4.5.2 Entanglement Equilibrium & Induced Metric Elasticity Verification
 ==============================================================================
 Protocol 1: Sakharov (1967) Induced Metric Elasticity
   Microscopic Discreteness Area ell_0^2:  1.0000
@@ -5110,11 +5110,11 @@ Protocol 3: Kramers-Moyal Vacuum Stress-Energy Tensor
 The simulation confirms all three components of the emergent gravitational sector with machine precision. Protocol 1 validates Sakharov's induced metric elasticity: Newton's constant $G \approx 6.745636$ and Einstein coupling $\kappa \approx 169.536313$ are computed analytically from the fundamental vacuum 3-cycle density $\rho_3^* = 0.037061$. Protocol 2 confirms Jacobson's First Law of Entanglement Entropy: the linear regression of modular Hamiltonian variation $\delta \langle K \rangle$ against horizon curvature yields a slope of exactly $1.000000$, zero intercept ($-3.41 \times 10^{-15}$), and determination coefficient $R^2 = 1.00000000$. Protocol 3 reproduces $w = -1.000000$ and $\Pi_{\mu\nu} = 0$ for the supplied homogeneous vacuum ansatz. Its cosmological constant contribution follows from the stress decomposition in the proof.
 
 **In Plain English:**  
-Section 14.4.5.1 formalizes the properties of the QBD calculation regarding curvature-entropy coupling.
+Section 14.4.5.2 formalizes the properties of the QBD calculation regarding curvature-entropy coupling.
 
 ---
 
-### 14.4.5.2 Type-Theoretic Validation via Lean 4 and Mathlib {#14.4.5.2}
+### 14.4.5.3 Type-Theoretic Validation via Lean 4 and Mathlib {#14.4.5.3}
 
 :::note[**Lean 4 Encoding of Einstein Field Equations via Null-Cone Tensor Uniqueness, Covariant Closure, and Vacuum Equation of State**]
 :::
@@ -5409,7 +5409,7 @@ end QBDMathlib.Ch14
 The Lean 4 kernel with Mathlib certifies the complete Jacobson-Sakharov-Bianchi derivation of the continuum Einstein field equations with cosmological constant from shrinking null-pencil equilibrium, Lorentzian null-cone tensor uniqueness, and connected covariant closure, together with the exact $w = -1$ shear-free vacuum equation of state. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Einstein Field Equations** <Ref id="14.4.1" label="§14.4.1" />.
 
 **In Plain English:**  
-Section 14.4.5.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
+Section 14.4.5.3 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 

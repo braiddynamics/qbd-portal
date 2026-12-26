@@ -1,8 +1,8 @@
 import numpy as np
 
 def run_covariance_projection():
-    """§16.3.5.1: Check covariance projection for a prescribed compact kernel."""
-    print("Clipped-Support Covariance Projection (Section 16.3.5.1)")
+    """§16.3.5.2: Check covariance projection for a prescribed compact kernel."""
+    print("Clipped-Support Covariance Projection (Section 16.3.5.2)")
     print("=" * 80)
 
     N_boundary = 100

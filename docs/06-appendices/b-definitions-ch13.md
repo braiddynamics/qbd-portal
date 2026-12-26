@@ -600,7 +600,7 @@ Section 13.1.6 formalizes the properties of the QBD proof regarding conservation
 
 ---
 
-### 13.1.6.1 Calculation: Flux Conservation Verification {#13.1.6.1}
+### 13.1.6.2 Calculation: Flux Conservation Verification {#13.1.6.2}
 
 :::note[**Verification of Flux Divergence Conservation via Trivalent Graph Simulation**]
 :::
@@ -844,11 +844,11 @@ Equil: Total edges at end: 4
 The finite run gives maximum absolute outgoing and incoming sums of $0.005$ each, with $\left|\sum_b(T_{ab}+T_{ba})\right|\le0.01$ by the triangle inequality. The final edge count is four. The entries $T_{0,1}=-0.005$ and $T_{2,4}=0.005$ are signed proposal-count averages for this run. Exact vanishing in the ensemble identity uses invariance of the graph law (**Stationary Slot Flux** <Ref id="13.1.4" label="§13.1.4" />). The numerical results validate the derivation in the Proof.
 
 **In Plain English:**  
-Section 13.1.6.1 formalizes the properties of the QBD calculation regarding flux conservation verification.
+Section 13.1.6.2 formalizes the properties of the QBD calculation regarding flux conservation verification.
 
 ---
 
-### 13.1.6.2 Type-Theoretic Validation via Lean 4 and Mathlib {#13.1.6.2}
+### 13.1.6.3 Type-Theoretic Validation via Lean 4 and Mathlib {#13.1.6.3}
 
 :::note[**Lean 4 Encoding of Conservation of Complexity Flux via Unified Discrete and Weak-Limit Assembly**]
 :::
@@ -919,7 +919,7 @@ end QBDMathlib.Ch13
 The Lean 4 kernel with Mathlib assembles global stationarity, flux separation, and weak-limit localization into a single conservation certificate. Both the discrete slot-balance identities and pointwise vanishing of the stationary weak-limit stress field discharge cleanly. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Conservation of Complexity Flux** <Ref id="13.1.2" label="§13.1.2" />.
 
 **In Plain English:**  
-Section 13.1.6.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
+Section 13.1.6.3 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -1440,7 +1440,7 @@ Section 13.2.6 formalizes the properties of the QBD proof regarding emergent fie
 
 ---
 
-### 13.2.6.1 Calculation: Unified Field Equation Verification {#13.2.6.1}
+### 13.2.6.2 Calculation: Unified Field Equation Verification {#13.2.6.2}
 
 :::note[**Verification of the Discrete Field Equation via Exact Topological Response and Statistical Regression**]
 :::
@@ -1627,7 +1627,7 @@ def protocol_b_affine_regression(G_vac_theory):
 
 if __name__ == "__main__":
     print("=================================================================")
-    print("   §13.2.6.1 Discrete Field Equation")
+    print("   §13.2.6.2 Discrete Field Equation")
     print("=================================================================")
     
     # Run Protocol A
@@ -1646,7 +1646,7 @@ if __name__ == "__main__":
 
 ```text
 =================================================================
-   §13.2.6.1 Discrete Field Equation
+   §13.2.6.2 Discrete Field Equation
 =================================================================
 Protocol A: Exact Mechanism (3-Node Topology Change)
 -----------------------------------------------------------------
@@ -1672,11 +1672,11 @@ Protocol B: Thermodynamic Robustness (Affine Regression)
 The simulation confirms the validity of the discrete Einstein field equations across both deterministic and stochastic regimes. Protocol A establishes the exact quantization of the geometric response: the nucleation of a single 3-cycle generates a curvature increment $\Delta \mathcal{G} \approx 0.333333$ for a flux input $\Delta T = 1.0$, fixing the discrete gravitational coupling at $\kappa = 1/3$ with machine precision. Protocol B demonstrates the robustness of this law against vacuum fluctuations. The regression analysis yields a coefficient of determination $R^2 \approx 0.9979$, indicating that the linear signal dominates the thermodynamic noise. The extracted coupling $\kappa \approx 0.3348$ aligns with the theoretical target within $0.43\%$, and the vacuum intercept $\mathcal{G}_{\text{vac}} \approx 0.1655$ converges to the background curvature measured in Protocol A within $0.73\%$. This dual verification proves that the affine relation $\mathcal{G}_{ab} = \kappa T_{ab} + \Lambda$ constitutes a stable attractor of the graph dynamics.
 
 **In Plain English:**  
-Section 13.2.6.1 formalizes the properties of the QBD calculation regarding unified field equation verification.
+Section 13.2.6.2 formalizes the properties of the QBD calculation regarding unified field equation verification.
 
 ---
 
-### 13.2.6.2 Type-Theoretic Validation via Lean 4 Core {#13.2.6.2}
+### 13.2.6.3 Type-Theoretic Validation via Lean 4 Core {#13.2.6.3}
 
 :::note[**Lean 4 Encoding of Emergent Field Equations Core via Connected Kernel, Divergence-Free Circulation, and Orbit Telescoping**]
 :::
@@ -1791,11 +1791,11 @@ end QBD.Ch13
 The Lean 4 Core kernel verifies one-dimensionality of the conserved-observable kernel on weakly connected graphs, zero discrete divergence for both detailed-balance and cyclic-circulation fluxes, multi-tick stationarity invariance, and exact periodic-orbit action telescoping. All proofs compile constructively in Lean Core. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Emergent Field Equations** <Ref id="13.2.2" label="§13.2.2" />.
 
 **In Plain English:**  
-Section 13.2.6.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
+Section 13.2.6.3 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
-### 13.2.6.3 Type-Theoretic Validation via Lean 4 and Mathlib {#13.2.6.3}
+### 13.2.6.4 Type-Theoretic Validation via Lean 4 and Mathlib {#13.2.6.4}
 
 :::note[**Lean 4 Encoding of Emergent Field Equations via End-to-End Discrete Coupling and Continuum Weak-Limit Transfer**]
 :::
@@ -1861,7 +1861,7 @@ end QBDMathlib.Ch13
 The Lean 4 kernel with Mathlib unites slotwise curvature-flux localization, physical gravitational-scale conversion, and weak-limit tensor transfer into a single certificate for the emergent Einstein field equations. Every discrete-to-continuum step discharges cleanly under standard axioms. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Emergent Field Equations** <Ref id="13.2.2" label="§13.2.2" />.
 
 **In Plain English:**  
-Section 13.2.6.3 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
+Section 13.2.6.4 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -2946,7 +2946,7 @@ Section 13.3.6 formalizes the properties of the QBD proof regarding discrete div
 
 ---
 
-### 13.3.6.1 Type-Theoretic Validation via Lean 4 and Mathlib {#13.3.6.1}
+### 13.3.6.2 Type-Theoretic Validation via Lean 4 and Mathlib {#13.3.6.2}
 
 :::note[**Lean 4 Encoding of Discrete Divergence-Free Geometry via Unified Invariance, Scaling, and Continuum Divergence Vanishing**]
 :::
@@ -3081,6 +3081,6 @@ end QBDMathlib.Ch13
 The Lean 4 kernel with Mathlib synthesizes action invariance, metric-scale invariance, Bianchi error scaling, and weak-limit localization into a single certificate for discrete and continuum divergence-free geometry. All algebraic, analytic, and measure-theoretic obligations discharge cleanly. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Discrete Divergence-Free Geometry** <Ref id="13.3.2" label="§13.3.2" />.
 
 **In Plain English:**  
-Section 13.3.6.1 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
+Section 13.3.6.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---

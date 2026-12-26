@@ -10,7 +10,7 @@ universe u
 
 variable {N : Nat} (G : VacuumTopology N)
 
--- Weak connectivity (§3.1.8).
+-- Weak connectivity (§3.1.7).
 /-- Reverse the root path to the first vertex, append the root path to the
 second vertex, and erase loops to obtain a simple undirected path. -/
 theorem weakly_connected (x y : Fin N) : ∃ p : Walk G.undirected x y, p.vertices.Nodup := by

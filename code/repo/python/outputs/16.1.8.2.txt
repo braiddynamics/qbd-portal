@@ -1,4 +1,4 @@
-Discrete MERA Min-Cut & Bond Dimension Scaling (Section 16.1.8.1)
+Discrete MERA Min-Cut & Bond Dimension Scaling (Section 16.1.8.2)
 ===========================================================================
 Bond Dim (chi)  | Region (L)   | Min-Cut (|Cut|)  | Capacity C(L, chi) | Ratio S/ln(L)
 ---------------------------------------------------------------------------

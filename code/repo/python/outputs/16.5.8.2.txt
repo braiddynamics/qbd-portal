@@ -1,4 +1,4 @@
-Fefferman-Graham Metric ODE Integration & Holographic Stress Tensor (Section 16.5.8.1)
+Fefferman-Graham Metric ODE Integration & Holographic Stress Tensor (Section 16.5.8.2)
 ===========================================================================
 Radial Cutoff (z)    | g_(3)_00 Coefficient   | T_00^boundary      | g3 Extraction Error
 ---------------------------------------------------------------------------

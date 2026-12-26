@@ -1,6 +1,6 @@
 module
 
-public import QBD.Ch03.L3_1_9_PathUniquenessAndSparsity
+public import QBD.Ch03.L3_1_8_PathUniquenessAndSparsity
 
 @[expose] public section
 
@@ -32,7 +32,7 @@ theorem depth_lt_of_edge {x y : Fin N} (h : G.D x y) : G.depth x < G.depth y := 
   rw [G.depth_step h]
   exact Nat.lt_succ_self _
 
--- Global depth certificate (§3.1.7).
+-- Global depth certificate (§3.1.9).
 /-- A directed walk increases logical depth by exactly its edge count. -/
 theorem depth_along_walk {x y : Fin N} (p : Walk G.directed x y) :
     G.depth y = G.depth x + p.length := by

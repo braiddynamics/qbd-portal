@@ -1,6 +1,6 @@
 module
 
-public import QBD.Ch03.L3_1_9_PathUniquenessAndSparsity
+public import QBD.Ch03.L3_1_8_PathUniquenessAndSparsity
 
 @[expose] public section
 

@@ -1,4 +1,4 @@
-Clipped-Support Covariance Projection (Section 16.3.5.1)
+Clipped-Support Covariance Projection (Section 16.3.5.2)
 ================================================================================
 Bulk Depth (z) | Subregion A Frac   | Support Threshold | Support Included | Projected Weight Fraction | Status
 ------------------------------------------------------------------------------------------

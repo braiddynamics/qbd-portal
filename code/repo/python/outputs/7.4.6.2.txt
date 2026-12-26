@@ -1,4 +1,4 @@
---- §7.4.6.1 Generational Mass Hierarchy ---
+--- §7.4.6.2 Generational Mass Hierarchy ---
 Particle   Writhe Config  Net N3 Topo Mass (MeV) Observed (MeV) Δ (%)
 Electron    (-1, -1, -1)       3           0.511          0.511  0.00
     Down      (-1, 0, 0)       1           0.170          4.700 96.38

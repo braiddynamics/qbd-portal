@@ -1565,7 +1565,7 @@ Section 16.1.8 formalizes the properties of the QBD proof regarding ryu-takayana
 
 ---
 
-### 16.1.8.1 Calculation: Cut-Capacity Verification {#16.1.8.1}
+### 16.1.8.2 Calculation: Cut-Capacity Verification {#16.1.8.2}
 
 :::note[**Measurement of Dyadic Cut Capacity by Weighted Terminal Separation**]
 :::
@@ -1582,8 +1582,8 @@ import numpy as np
 from scipy.optimize import curve_fit
 
 def verify_ryu_takayanagi_scaling():
-    """§16.1.8.1: MERA-like graph cut capacity S vs boundary size L and bond dimension chi."""
-    print("Discrete MERA Min-Cut & Bond Dimension Scaling (Section 16.1.8.1)")
+    """§16.1.8.2: MERA-like graph cut capacity S vs boundary size L and bond dimension chi."""
+    print("Discrete MERA Min-Cut & Bond Dimension Scaling (Section 16.1.8.2)")
     print("=" * 75)
 
     # 1. Bulk Geometry Construction (MERA / AdS Discretization)
@@ -1678,7 +1678,7 @@ if __name__ == "__main__":
 **Simulation Results:**
 
 ```text
-Discrete MERA Min-Cut & Bond Dimension Scaling (Section 16.1.8.1)
+Discrete MERA Min-Cut & Bond Dimension Scaling (Section 16.1.8.2)
 ===========================================================================
 Bond Dim (chi)  | Region (L)   | Min-Cut (|Cut|)  | Capacity C(L, chi) | Ratio S/ln(L)
 ---------------------------------------------------------------------------
@@ -1726,11 +1726,11 @@ checks:
 The dyadic scale comparison in **AdS Geodesic & Dyadic MERA Scaling** <Ref id="16.1.6.1" label="§16.1.6.1" /> supplies the logarithmic reference. The integer minimum cut equals $\log_2 L+2$ for all listed sizes. At $\chi=8$ the fitted coefficient in the convention $S=(c_{\mathrm{eff}}/3)\ln L+k$ is 9.0000 and the offset is 4.1589. The cut counts and fitted coefficient confirm the proof's cut-weight normalization on the tested network.
 
 **In Plain English:**  
-Section 16.1.8.1 formalizes the properties of the QBD calculation regarding cut-capacity verification.
+Section 16.1.8.2 formalizes the properties of the QBD calculation regarding cut-capacity verification.
 
 ---
 
-### 16.1.8.2 Type-Theoretic Validation via Lean 4 and Mathlib {#16.1.8.2}
+### 16.1.8.3 Type-Theoretic Validation via Lean 4 and Mathlib {#16.1.8.3}
 
 :::note[**Lean 4 Encoding of Ryu-Takayanagi Correspondence via Factored Cut Entropy and Calibrated Continuum Limit**]
 :::
@@ -1822,7 +1822,7 @@ end QBDMathlib.Ch16
 The Lean 4 kernel with Mathlib unites isometric encoding, Schmidt capacity, code-model entropy, AdS geodesic scaling, and planar-dual cuts into a single machine-checked Ryu-Takayanagi certificate. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Ryu-Takayanagi Correspondence** <Ref id="16.1.2" label="§16.1.2" />.
 
 **In Plain English:**  
-Section 16.1.8.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
+Section 16.1.8.3 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -2687,7 +2687,7 @@ Section 16.2.8 formalizes the properties of the QBD proof regarding horizon entr
 
 ---
 
-### 16.2.8.1 Calculation: Exposed-Face Horizon Entropy Scaling {#16.2.8.1}
+### 16.2.8.2 Calculation: Exposed-Face Horizon Entropy Scaling {#16.2.8.2}
 
 :::note[**Comparison of Area and Volume Scaling from Face and Site Counts**]
 :::
@@ -2704,8 +2704,8 @@ import numpy as np
 from scipy.optimize import curve_fit
 
 def verify_bekenstein_scaling():
-    """§16.2.8.1: count exposed lattice horizon faces, verify d_ent ~ 2 vs d_vol ~ 3, and check S/A normalization."""
-    print("Trapped Horizon Stabilizer Plaquette Microstate Counting (Section 16.2.8.1)")
+    """§16.2.8.2: count exposed lattice horizon faces, verify d_ent ~ 2 vs d_vol ~ 3, and check S/A normalization."""
+    print("Trapped Horizon Stabilizer Plaquette Microstate Counting (Section 16.2.8.2)")
     print("=" * 85)
 
     radii = [2, 3, 4, 5, 6, 7, 8]
@@ -2815,7 +2815,7 @@ if __name__ == "__main__":
 **Simulation Results:**
 
 ```text
-Trapped Horizon Stabilizer Plaquette Microstate Counting (Section 16.2.8.1)
+Trapped Horizon Stabilizer Plaquette Microstate Counting (Section 16.2.8.2)
 =====================================================================================
 Radius (R) | Volume (Nodes) | Boundary Faces | Area A (ell_P^2)   | Entropy S_micro  | S / A Ratio
 --------------------------------------------------------------------------------------------
@@ -2844,11 +2844,11 @@ checks:
 Throughout the table $S/(k_BA)=0.2500$ at $\ell_P=1$ under the calibration in **Calibrated Horizon Plaquette Entropy** <Ref id="16.2.7.1" label="§16.2.7.1" />. The fitted exponents are about 2.95 for occupied-site volume and 1.95 for exposed-face entropy. These finite counts confirm the proof's area normalization and exhibit the separate volume scaling of the sampled lattice regions.
 
 **In Plain English:**  
-Section 16.2.8.1 formalizes the properties of the QBD calculation regarding exposed-face horizon entropy scaling.
+Section 16.2.8.2 formalizes the properties of the QBD calculation regarding exposed-face horizon entropy scaling.
 
 ---
 
-### 16.2.8.2 Type-Theoretic Validation via Lean 4 and Mathlib {#16.2.8.2}
+### 16.2.8.3 Type-Theoretic Validation via Lean 4 and Mathlib {#16.2.8.3}
 
 :::note[**Lean 4 Encoding of Horizon Entropy Bound via Binary Microstate Ceiling and Moving-Shell Flux Constraint**]
 :::
@@ -2928,7 +2928,7 @@ end QBDMathlib.Ch16
 The Lean 4 kernel with Mathlib combines binary plaquette capacity with moving-shell entropy balance to certify the exact $A / (4 \ell^2)$ horizon entropy ceiling and its integrated dynamical flux bound. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Horizon Entropy Bound** <Ref id="16.2.2" label="§16.2.2" />.
 
 **In Plain English:**  
-Section 16.2.8.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
+Section 16.2.8.3 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -3041,7 +3041,7 @@ As $r\to\infty$, $1/f=r^{-2}(1-r^{-2})^{-1}=r^{-2}(1+O(r^{-2}))$. For $F\sim r^{
 
 **III. Evaluation of the Retained Modes**
 
-For retained modes $f_j$ with coefficients $c_j$, the bulk value is $\sum_j c_j f_j(v)$ and $B_{ij}=\lim_{r\to\infty}r^{\Delta_\Phi} f_j(r,x_i)$ at boundary spacetime samples $x_i\in D[A]$. These define $u_j(v)=f_j(v)$ and $b=Bc$. Infinite-mode smearing requires a specified prescription and additional control <Cite id="A.79" label="(Hamilton et al., 2006)" />. Evanescent-mode limitations are analyzed separately <Cite id="A.145" label="(Rey & Rosenhaus, 2014)" />.
+For retained modes $f_j$ with coefficients $c_j$, the bulk value is $\sum_j c_j f_j(v)$ and $B_{ij}=\lim_{r\to\infty}r^{\Delta_\Phi} f_j(r,x_i)$ at boundary spacetime samples $x_i\in D[A]$. These define $u_j(v)=f_j(v)$ and $b=Bc$. Infinite-mode smearing requires a specified prescription and additional control <Cite id="A.80" label="(Hamilton et al., 2006)" />. Evanescent-mode limitations are analyzed separately <Cite id="A.152" label="(Rey & Rosenhaus, 2014)" />.
 
 **IV. Common Mode Coefficients**
 
@@ -3581,7 +3581,7 @@ Section 16.3.5 formalizes the properties of the QBD proof regarding causal-wedge
 
 ---
 
-### 16.3.5.1 Calculation: Covariance Regression of a Shadow Kernel {#16.3.5.1}
+### 16.3.5.2 Calculation: Covariance Regression of a Shadow Kernel {#16.3.5.2}
 
 :::note[**Recovery of a Prescribed Profile via Covariance Projection on a Clipped Arc**]
 :::
@@ -3596,8 +3596,8 @@ Verification of the finite covariance support projection in **Causal-Wedge Free-
 import numpy as np
 
 def run_covariance_projection():
-    """§16.3.5.1: Check covariance projection for a prescribed compact kernel."""
-    print("Clipped-Support Covariance Projection (Section 16.3.5.1)")
+    """§16.3.5.2: Check covariance projection for a prescribed compact kernel."""
+    print("Clipped-Support Covariance Projection (Section 16.3.5.2)")
     print("=" * 80)
 
     N_boundary = 100
@@ -3669,7 +3669,7 @@ if __name__ == "__main__":
 **Simulation Results:**
 
 ```text
-Clipped-Support Covariance Projection (Section 16.3.5.1)
+Clipped-Support Covariance Projection (Section 16.3.5.2)
 ================================================================================
 Bulk Depth (z) | Subregion A Frac   | Support Threshold | Support Included | Projected Weight Fraction | Status
 ------------------------------------------------------------------------------------------
@@ -3705,11 +3705,11 @@ checks:
 At depth 0.90, retaining 0.60 of the circle clips the prescribed support and retains 0.994373 of the squared covariance norm. Retaining 0.80 includes the support and gives 1.000000 to the printed precision. The two cases distinguish approximate from exact representation under the criterion in **Finite-Mode Inversion & Stability** <Ref id="16.3.4.1" label="§16.3.4.1" />. The computed weights confirm the proof's exact recovery criterion on the prescribed finite profile.
 
 **In Plain English:**  
-Section 16.3.5.1 formalizes the properties of the QBD calculation regarding covariance regression of a shadow kernel.
+Section 16.3.5.2 formalizes the properties of the QBD calculation regarding covariance regression of a shadow kernel.
 
 ---
 
-### 16.3.5.2 Type-Theoretic Validation via Lean 4 and Mathlib {#16.3.5.2}
+### 16.3.5.3 Type-Theoretic Validation via Lean 4 and Mathlib {#16.3.5.3}
 
 :::note[**Lean 4 Encoding of Causal-Wedge Free-Scalar Reconstruction via Asymptotic Boundary Limits and Perturbed Stability**]
 :::
@@ -3780,7 +3780,7 @@ end QBDMathlib.Ch16
 The Lean 4 kernel with Mathlib combines AdS-Rindler asymptotic mode limits with Moore-Penrose pseudoinverse stability to certify exact finite-mode causal-wedge reconstruction and explicit noise-amplification control. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Causal-Wedge Free-Scalar Reconstruction** <Ref id="16.3.2" label="§16.3.2" />.
 
 **In Plain English:**  
-Section 16.3.5.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
+Section 16.3.5.3 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -4403,7 +4403,7 @@ Section 16.4.5 formalizes the properties of the QBD proof regarding subregion-su
 
 ---
 
-### 16.4.5.1 Type-Theoretic Validation via Lean 4 and Mathlib {#16.4.5.1}
+### 16.4.5.2 Type-Theoretic Validation via Lean 4 and Mathlib {#16.4.5.2}
 
 :::note[**Lean 4 Encoding of Subregion-Subregion Duality via Reference-Entangled Erasure Recovery and Commutant Protection**]
 :::
@@ -4539,7 +4539,7 @@ end QBDMathlib.Ch16
 The Lean 4 kernel with Mathlib unifies complement decoupling, wedge operator pushing, and reference-entangled erasure recovery into a complete machine-checked certificate for subregion-subregion duality. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Subregion-Subregion Duality** <Ref id="16.4.2" label="§16.4.2" />.
 
 **In Plain English:**  
-Section 16.4.5.1 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
+Section 16.4.5.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -4731,7 +4731,7 @@ Its leading coefficient cancels the residual above. This calculation at weight t
 
 **III. General Divergent Weights and Finite Scheme Terms**
 
-The general Einstein subtraction theorem constructs the higher intrinsic local densities from the Fefferman-Graham recursion on an asymptotically locally AdS Einstein expansion <Cite id="A.48" label="(de Haro et al., 2001)" />. Its hypotheses here are the local Einstein asymptotics, the fixed boundary sources, and a fixed infrared cutoff. The origin of the divergent orders can be seen directly. A normalizable coefficient first enters $g(z)$ at order $z^d$. The terms containing a new coefficient $H$ at $z^n$ in the tangential radial evolution equation are the linear terms $zg''-(d-1)g'-\operatorname{tr}(g^{-1}g')g$. The two tangential derivatives in the term $2z\operatorname{Ric}[g]$ first act on $H$ at order $z^{n+1}$. The terms quadratic in $g'$ at order $z^{n-1}$ involve only earlier powers. For the new coefficient the three linear terms yield
+The general Einstein subtraction theorem constructs the higher intrinsic local densities from the Fefferman-Graham recursion on an asymptotically locally AdS Einstein expansion <Cite id="A.49" label="(de Haro et al., 2001)" />. Its hypotheses here are the local Einstein asymptotics, the fixed boundary sources, and a fixed infrared cutoff. The origin of the divergent orders can be seen directly. A normalizable coefficient first enters $g(z)$ at order $z^d$. The terms containing a new coefficient $H$ at $z^n$ in the tangential radial evolution equation are the linear terms $zg''-(d-1)g'-\operatorname{tr}(g^{-1}g')g$. The two tangential derivatives in the term $2z\operatorname{Ric}[g]$ first act on $H$ at order $z^{n+1}$. The terms quadratic in $g'$ at order $z^{n-1}$ involve only earlier powers. For the new coefficient the three linear terms yield
 
 $$
 \begin{aligned}
@@ -4947,7 +4947,7 @@ $$
 
 The assumed trace condition drops the second term. Linearized intrinsic-curvature terms at fixed flat source contain tangential derivatives of the normalizable perturbation and at least two additional powers of $z$ after this rescaling, so they vanish in the limit for the smooth asymptotic data.
 
-The trace and divergence conditions on $g_{(d)}$ are asymptotic data here. In the source and response convention of **Boundary Operator-Bulk Field Correspondence** <Ref id="16.5.1" label="§16.5.1" />, the varied coefficient is $g_{(d)}$ while the source is held fixed. Curved sources can contribute local stress terms, including scheme and anomaly terms <Cite id="A.48" label="(de Haro et al., 2001)" />.
+The trace and divergence conditions on $g_{(d)}$ are asymptotic data here. In the source and response convention of **Boundary Operator-Bulk Field Correspondence** <Ref id="16.5.1" label="§16.5.1" />, the varied coefficient is $g_{(d)}$ while the source is held fixed. Curved sources can contribute local stress terms, including scheme and anomaly terms <Cite id="A.49" label="(de Haro et al., 2001)" />.
 
 **IV. Normalizable Stress Coefficient**
 
@@ -5137,7 +5137,7 @@ $$
 \xi=\frac{\pi}{R_A}\bigl[(R_A^2-t^2-z^2-|x-x_0|^2)\partial_t-2t(z\partial_z+(x-x_0)^i\partial_i)\bigr].
 $$
 
-At $z=0,t=0$ only $\xi^t=\pi(R_A^2-|x-x_0|^2)/R_A$ remains. The fixed-source charge dictionary gives its variation as $\int_A\xi^t\,\delta T_{tt}\,\mathrm{d}^{d-1}x=\delta\langle H_A\rangle$ <Cite id="A.57" label="(Faulkner et al., 2014)" />.
+At $z=0,t=0$ only $\xi^t=\pi(R_A^2-|x-x_0|^2)/R_A$ remains. The fixed-source charge dictionary gives its variation as $\int_A\xi^t\,\delta T_{tt}\,\mathrm{d}^{d-1}x=\delta\langle H_A\rangle$ <Cite id="A.58" label="(Faulkner et al., 2014)" />.
 
 **III. Bifurcation Normalization and Stokes**
 
@@ -5342,7 +5342,7 @@ $$
 \int q^j\,\mathrm{d}\mu_x(q)=\int_0^\infty e^{-(j+1)z^2}f(x,z)\,\mathrm{d}z=0,\qquad j=0,1,\ldots .
 $$
 
-For each continuous $g$ on $[0,1]$ let $p_n$ be polynomials tending to $g$ uniformly. The moments give $\int p_n\,\mathrm{d}\mu_x=0$, and $|\int(g-p_n)\,\mathrm{d}\mu_x|\le\|g-p_n\|_\infty|\mu_x|([0,1])\to0$. Thus $\mu_x$ is the zero finite measure. The map $z\mapsto e^{-z^2}$ is one-to-one on $(0,\infty)$ with continuous inverse on $(0,1)$, so the original measure $e^{-z^2}f(x,z)\,\mathrm{d}z$ vanishes. Its prefactor is positive. Hence $f=0$ almost everywhere, and smoothness makes it zero at each bulk point. On the broader admitted class, the hemisphere and vertical hyperplane integrals collectively give the full totally geodesic hyperbolic transform of $\delta E_{tt}$. Its injectivity is used on that class under the stated falloff and continuity hypotheses <Cite id="A.57" label="(Faulkner et al., 2014)" />.
+For each continuous $g$ on $[0,1]$ let $p_n$ be polynomials tending to $g$ uniformly. The moments give $\int p_n\,\mathrm{d}\mu_x=0$, and $|\int(g-p_n)\,\mathrm{d}\mu_x|\le\|g-p_n\|_\infty|\mu_x|([0,1])\to0$. Thus $\mu_x$ is the zero finite measure. The map $z\mapsto e^{-z^2}$ is one-to-one on $(0,\infty)$ with continuous inverse on $(0,1)$, so the original measure $e^{-z^2}f(x,z)\,\mathrm{d}z$ vanishes. Its prefactor is positive. Hence $f=0$ almost everywhere, and smoothness makes it zero at each bulk point. On the broader admitted class, the hemisphere and vertical hyperplane integrals collectively give the full totally geodesic hyperbolic transform of $\delta E_{tt}$. Its injectivity is used on that class under the stated falloff and continuity hypotheses <Cite id="A.58" label="(Faulkner et al., 2014)" />.
 
 **IV. Tangential Tensor Polarization**
 
@@ -5779,7 +5779,7 @@ Section 16.5.8 formalizes the properties of the QBD proof regarding first law of
 
 ---
 
-### 16.5.8.1 Calculation: Fefferman-Graham Metric Asymptotics {#16.5.8.1}
+### 16.5.8.2 Calculation: Fefferman-Graham Metric Asymptotics {#16.5.8.2}
 
 :::note[**Extraction of a Normalizable Stress Coefficient via Radial Integration**]
 :::
@@ -5795,8 +5795,8 @@ import numpy as np
 from scipy.integrate import solve_ivp
 
 def run_fefferman_graham_asymptotics():
-    """§16.5.8.1: integrate Fefferman-Graham radial ODEs and extract holographic stress-tensor coefficient g_(3)."""
-    print("Fefferman-Graham Metric ODE Integration & Holographic Stress Tensor (Section 16.5.8.1)")
+    """§16.5.8.2: integrate Fefferman-Graham radial ODEs and extract holographic stress-tensor coefficient g_(3)."""
+    print("Fefferman-Graham Metric ODE Integration & Holographic Stress Tensor (Section 16.5.8.2)")
     print("=" * 75)
 
     d = 3  # Boundary spacetime dimension (AdS_4 / CFT_3)
@@ -5850,7 +5850,7 @@ if __name__ == "__main__":
 **Simulation Results:**
 
 ```text
-Fefferman-Graham Metric ODE Integration & Holographic Stress Tensor (Section 16.5.8.1)
+Fefferman-Graham Metric ODE Integration & Holographic Stress Tensor (Section 16.5.8.2)
 ===========================================================================
 Radial Cutoff (z)    | g_(3)_00 Coefficient   | T_00^boundary      | g3 Extraction Error
 ---------------------------------------------------------------------------
@@ -5870,11 +5870,11 @@ checks:
 With the normalization of **Holographic Stress Tensor** <Ref id="16.5.4.1" label="§16.5.4.1" />, the inferred coefficient rounds to 0.500000 and the stress component to 1.500000. The smallest cutoff has coefficient error $1.52\times10^{-7}$, and all five errors are below $10^{-6}$. These values confirm the proof's coefficient extraction and stress normalization on the prescribed radial profile.
 
 **In Plain English:**  
-Section 16.5.8.1 formalizes the properties of the QBD calculation regarding fefferman-graham metric asymptotics.
+Section 16.5.8.2 formalizes the properties of the QBD calculation regarding fefferman-graham metric asymptotics.
 
 ---
 
-### 16.5.8.2 Type-Theoretic Validation via Lean 4 and Mathlib {#16.5.8.2}
+### 16.5.8.3 Type-Theoretic Validation via Lean 4 and Mathlib {#16.5.8.3}
 
 :::note[**Lean 4 Encoding of First Law of Holographic Entanglement via Unified Wald-Stokes, Boost Polarization, and Radial Elimination**]
 :::
@@ -5990,7 +5990,7 @@ end QBDMathlib.Ch16
 The Lean 4 kernel with Mathlib unites holographic renormalization, stress-tensor extraction, Wald-Stokes equivalence, Radon-boost polarization, and radial constraint elimination into a single machine-checked certificate for the First Law of Holographic Entanglement. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **First Law of Holographic Entanglement** <Ref id="16.5.2" label="§16.5.2" />.
 
 **In Plain English:**  
-Section 16.5.8.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
+Section 16.5.8.3 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 

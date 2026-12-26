@@ -1,7 +1,7 @@
 module
 
 public import QBDMathlib.Ch03.L3_2_10_StructuralOptimalityMetric
-public import QBD.Ch03.L3_1_7_GlobalAcyclicity
+public import QBD.Ch03.L3_1_9_GlobalAcyclicity
 public import QBD.Ch03.L3_2_11_QuantitativeSupremacy
 public import QBD.Ch03.L3_2_14_ExtensiveLeafBoundary
 public import Mathlib.Analysis.SpecificLimits.Basic
@@ -46,16 +46,6 @@ private theorem log2_fortyEight : Real.logb 2 48 = 4 + Real.logb 2 3 := by
 private theorem log2_over_ten {x : ℝ} (hx : x ≠ 0) :
     Real.logb 2 (x / 10) = Real.logb 2 x - Real.logb 2 10 :=
   Real.logb_div hx (by norm_num)
-
-/-- The gap at equal weights for the orbit lists specified in the task. -/
-theorem real_score_gap :
-    structuralOptimalityScore (1 / 2) (Real.logb 2 8) (orbitEntropy 10 ![1, 1, 2, 2, 2, 2]) <
-    structuralOptimalityScore (1 / 2) (Real.logb 2 48) (orbitEntropy 10 ![1, 3, 6]) := by
-  simp [structuralOptimalityScore, orbitEntropy, Fin.sum_univ_succ]
-  rw [log2_eight, log2_fortyEight]
-  simp [log2_over_ten, log2_six]
-  have nonneg : 0 ≤ Real.logb 2 3 := Real.logb_nonneg (by norm_num) (by norm_num)
-  linarith
 
 theorem logb_two_three_bounds : (1 : ℝ) < Real.logb 2 3 ∧ Real.logb 2 3 < 2 := by
   constructor

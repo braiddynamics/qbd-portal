@@ -1,4 +1,4 @@
-Trapped Horizon Stabilizer Plaquette Microstate Counting (Section 16.2.8.1)
+Trapped Horizon Stabilizer Plaquette Microstate Counting (Section 16.2.8.2)
 =====================================================================================
 Radius (R) | Volume (Nodes) | Boundary Faces | Area A (ell_P^2)   | Entropy S_micro  | S / A Ratio
 --------------------------------------------------------------------------------------------

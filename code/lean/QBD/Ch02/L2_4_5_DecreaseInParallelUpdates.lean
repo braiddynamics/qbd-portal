@@ -1,7 +1,7 @@
 module
 
 public import QBD.Ch02.L2_4_4_ReductionViaDeletion
-public import QBD.Ch02.L2_4_3_ChordlessnessOfMaximalCycles
+public import QBD.Ch02.L2_4_3_ChordlessnessOfIsolatedCycles
 
 @[expose] public section
 

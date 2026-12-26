@@ -472,7 +472,7 @@ private theorem target_diag_final_acyclic : AcyclicEffectiveCausality targetDiag
     | tail _ edge ih => exact Nat.lt_trans (stepGt edge) ih
   exact fun x loop => Nat.lt_irrefl x.val (walkGt loop)
 
-/-- §2.7.13. The pre-deletion target-diagonal test is strictly stronger than final acyclicity:
+/-- §2.7.11. The pre-deletion target-diagonal test is strictly stronger than final acyclicity:
 in this 5-vertex batch, both targets carry diagonals in `targetDiagMerged`, yet deleting `(4, 3)`
 clears both diagonals and leaves `targetDiagFinal` acyclic. -/
 theorem target_diagonal_separation :

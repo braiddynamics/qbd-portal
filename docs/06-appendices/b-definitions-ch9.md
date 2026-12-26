@@ -757,7 +757,7 @@ Section 9.1.5 formalizes the properties of the QBD proof regarding minimal gut u
 
 ---
 
-### 9.1.5.1 Type-Theoretic Validation via Lean 4 and Mathlib {#9.1.5.1}
+### 9.1.5.2 Type-Theoretic Validation via Lean 4 and Mathlib {#9.1.5.2}
 
 :::note[**Lean 4 Encoding of Minimal GUT Uniqueness via Cartan Rank, Weyl Actions, and Cubic Traces**]
 :::
@@ -844,7 +844,7 @@ end QBDMathlib.Ch09
 Lean certifies the trace identity from the dual matrix and the exterior action expressed in its basis. See **Minimal GUT Uniqueness** <Ref id="9.1.5" label="§9.1.5" />.
 
 **In Plain English:**  
-Section 9.1.5.1 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
+Section 9.1.5.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -4727,7 +4727,7 @@ Section 9.2.14 formalizes the properties of the QBD proof regarding topological 
 
 ---
 
-### 9.2.14.1 Type-Theoretic Validation via Lean 4 and Mathlib {#9.2.14.1}
+### 9.2.14.2 Type-Theoretic Validation via Lean 4 and Mathlib {#9.2.14.2}
 
 :::note[**Lean 4 Encoding of Topological Unification via Penta-Ribbon su(5) Representation Assembly**]
 :::
@@ -4838,7 +4838,7 @@ end QBDMathlib.Ch09
 The machine-checked proofs assemble encoded Artin relations, exact $24$-dimensional $\mathfrak{su}(5)$ closure, and the $\overline{\mathbf{5}} \oplus \mathbf{10}$ multiplet decompositions into a unified topological unification certificate. Dynamical symmetry breaking and proton decay are verified in subsequent sections. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying **Topological Unification** <Ref id="9.2.14" label="§9.2.14" />.
 
 **In Plain English:**  
-Section 9.2.14.1 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
+Section 9.2.14.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -5610,7 +5610,7 @@ Section 9.3.5 formalizes the properties of the QBD proof regarding generational 
 
 ---
 
-### 9.3.5.1 Type-Theoretic Validation via Lean 4 and Mathlib {#9.3.5.1}
+### 9.3.5.2 Type-Theoretic Validation via Lean 4 and Mathlib {#9.3.5.2}
 
 :::note[**Lean 4 Encoding of Generational Metastability via Ordering, Protection, and Tunneling Assembly**]
 :::
@@ -5700,7 +5700,7 @@ end QBDMathlib.Ch09
 The machine-checked proofs assemble strict generational complexity ordering, minimal-crossing barrier protection, and exponential tunneling suppression into a unified metastability certificate. Empirical lifetime calibration remains outside this formal assembly. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying **Generational Metastability** <Ref id="9.3.5" label="§9.3.5" />.
 
 **In Plain English:**  
-Section 9.3.5.1 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
+Section 9.3.5.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -6177,7 +6177,7 @@ Section 9.4.5 formalizes the properties of the QBD proof regarding leptoquark ge
 
 ---
 
-### 9.4.5.1 Type-Theoretic Validation via Lean 4 and Mathlib {#9.4.5.1}
+### 9.4.5.2 Type-Theoretic Validation via Lean 4 and Mathlib {#9.4.5.2}
 
 :::note[**Lean 4 Encoding of Leptoquark Generators via 12+12 su(5) Decomposition and Quantum Numbers**]
 :::
@@ -6402,7 +6402,7 @@ end QBDMathlib.Ch09
 The commutator computation certifies the cross-block eigenvalues from the diagonal hypercharge matrix and accompanies the real direct-sum decomposition. See **Leptoquark Generators** <Ref id="9.4.5" label="§9.4.5" />.
 
 **In Plain English:**  
-Section 9.4.5.1 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
+Section 9.4.5.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -7093,7 +7093,7 @@ $$
 \end{aligned}
 $$
 
-For comparison use the $90\%$ confidence lower limit $L=2.4\times10^{34}\,\mathrm{yr}$ for this channel <Cite id="A.167" label="(Takenaka et al., 2020)" />.
+For comparison use the $90\%$ confidence lower limit $L=2.4\times10^{34}\,\mathrm{yr}$ for this channel <Cite id="A.175" label="(Takenaka et al., 2020)" />.
 
 **II. Modeled Action and Rate**
 
@@ -7150,7 +7150,7 @@ Section 9.5.5 formalizes the properties of the QBD proof regarding proton stabil
 
 ---
 
-### 9.5.5.1 Type-Theoretic Validation via Lean 4 and Mathlib {#9.5.5.1}
+### 9.5.5.2 Type-Theoretic Validation via Lean 4 and Mathlib {#9.5.5.2}
 
 :::note[**Lean 4 Encoding of Proton Stability via Threshold, Pathway, and Action-Scaling Assembly**]
 :::
@@ -7257,7 +7257,7 @@ end QBDMathlib.Ch09
 The fourth-power lifetime law certifies the unsuppressed threshold independently of the action bound. The machine-checked proof combines the certified logarithmic threshold enclosure, unique minimal-action positron-pion channel, and linear action-mass scaling to establish proton stability in the finite decay-channel model. Non-perturbative hadronic matrix elements remain outside this formal assembly. The Lean 4 and Mathlib kernel accepts the closed proof term using only standard axioms, certifying **Proton Stability** <Ref id="9.5.5" label="§9.5.5" />.
 
 **In Plain English:**  
-Section 9.5.5.1 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
+Section 9.5.5.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -8637,7 +8637,7 @@ $$
 
 **IV. Oscillation Comparison**
 
-The atmospheric benchmark is a difference of squared masses, $|\Delta m^2|\simeq2.4\times10^{-3}\,\mathrm{eV}^2$ <Cite id="A.177" label="(Wester et al., 2024)" />.
+The atmospheric benchmark is a difference of squared masses, $|\Delta m^2|\simeq2.4\times10^{-3}\,\mathrm{eV}^2$ <Cite id="A.185" label="(Wester et al., 2024)" />.
 
 Its square root is $\sqrt{2.4\times10^{-3}}\,\mathrm{eV}\simeq0.0490\,\mathrm{eV}$. If a modeled mass $m_i$ is assigned to the lighter member of that pair, the other member must satisfy
 
@@ -8655,7 +8655,7 @@ Section 9.6.9 formalizes the properties of the QBD proof regarding neutrino mass
 
 ---
 
-### 9.6.9.1 Type-Theoretic Validation via Lean 4 and Mathlib {#9.6.9.1}
+### 9.6.9.2 Type-Theoretic Validation via Lean 4 and Mathlib {#9.6.9.2}
 
 :::note[**Lean 4 Encoding of Neutrino Mass Mechanism via Seesaw and Benchmark Mass Enclosure Assembly**]
 :::
@@ -8868,6 +8868,6 @@ end QBDMathlib.Ch09
 The Casimir calculation certifies the gauge-singlet criterion independently of the benchmark masses. The machine-checked proofs assemble folded neutrality, exact seesaw suppression, the $6.35 < x_+ < 6.37$ critical root, the $1.22 \times 10^{16} < M_R < 1.24 \times 10^{16}\ \mathrm{GeV}$ Planck anchor, and benchmark light-neutrino mass enclosures near $0.6411\ \mathrm{meV}$ and $2.5642\ \mathrm{meV}$. Three-flavor oscillation spectra remain outside this formal assembly. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying **Neutrino Mass Mechanism** <Ref id="9.6.9" label="§9.6.9" />.
 
 **In Plain English:**  
-Section 9.6.9.1 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
+Section 9.6.9.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---

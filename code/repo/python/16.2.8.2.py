@@ -3,8 +3,8 @@ import numpy as np
 from scipy.optimize import curve_fit
 
 def verify_bekenstein_scaling():
-    """§16.2.8.1: count exposed lattice horizon faces, verify d_ent ~ 2 vs d_vol ~ 3, and check S/A normalization."""
-    print("Trapped Horizon Stabilizer Plaquette Microstate Counting (Section 16.2.8.1)")
+    """§16.2.8.2: count exposed lattice horizon faces, verify d_ent ~ 2 vs d_vol ~ 3, and check S/A normalization."""
+    print("Trapped Horizon Stabilizer Plaquette Microstate Counting (Section 16.2.8.2)")
     print("=" * 85)
 
     radii = [2, 3, 4, 5, 6, 7, 8]

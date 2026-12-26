@@ -494,7 +494,7 @@ Section 2.2.4 formalizes the properties of the QBD proof regarding insufficiency
 
 ---
 
-### 2.2.4.1 Type-Theoretic Validation via Lean 4 Core {#2.2.4.1}
+### 2.2.4.2 Type-Theoretic Validation via Lean 4 Core {#2.2.4.2}
 
 :::note[**Lean 4 Encoding of Insufficiency of Antisymmetry via Modular Counter-Model Assembly**]
 :::
@@ -555,7 +555,7 @@ end QBD.Ch02
 The machine-checked proofs assemble the self-loop pathology and path-count invariance modules to exhibit an antisymmetric reflexive relation that violates strict asymmetry, establishing that antisymmetry is strictly weaker than irreflexive asymmetry. Real-valued entropic interpretations remain outside this discrete assembly. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the assembled claims of **Insufficiency of Antisymmetry** <Ref id="2.2.4" label="§2.2.4" />.
 
 **In Plain English:**  
-Section 2.2.4.1 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
+Section 2.2.4.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -1405,7 +1405,7 @@ Section 2.3.7 formalizes the properties of the QBD proof regarding geometric con
 
 ---
 
-### 2.3.7.1 Type-Theoretic Validation via Lean 4 Core {#2.3.7.1}
+### 2.3.7.2 Type-Theoretic Validation via Lean 4 Core {#2.3.7.2}
 
 :::note[**Lean 4 Encoding of Geometric Constructibility via Cycle, Unique-Support, and Graph-Descent Assembly**]
 :::
@@ -1468,7 +1468,7 @@ end QBD.Ch02
 The machine-checked proofs combine minimal simple-cycle length, candidate-relative unique two-path support, unique triangle closure, lexicographic descent admissibility, and exclusion of infinite graph-potential descent. General multi-step cycle reduction is certified in the subsequent decomposition section. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the logical synthesis of **Geometric Constructibility** <Ref id="2.3.7" label="§2.3.7" />.
 
 **In Plain English:**  
-Section 2.3.7.1 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
+Section 2.3.7.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -1794,19 +1794,19 @@ Section 2.4.2.2 formalizes the properties of the QBD type-theoretic regarding va
 
 ---
 
-### 2.4.3 Lemma: Chordlessness of Maximal Cycles {#2.4.3}
+### 2.4.3 Lemma: Chordlessness of Isolated Cycles {#2.4.3}
 
-:::info[**Topological Chordlessness via Maximal Cycles**]
+:::info[**Perimeter Chordlessness and Unique Support via Isolated Cycles**]
 :::
 
-Let the input be exactly the isolated directed cycle $C_k$ with edges $i\to i+1\pmod k$, $k\ge4$. Then this initial maximal cycle is chordless and each of its $k$ perimeter two-paths passes candidate-relative PUC (**Principle of Unique Causality (PUC)** <Ref id="2.3.4" label="§2.3.4" />).
+Let the input be exactly the isolated directed cycle $C_k$ with edges $i\to i+1\pmod k$, $k\ge4$. Then this isolated initial cycle is chordless and each of its $k$ perimeter two-paths passes candidate-relative PUC (**Principle of Unique Causality (PUC)** <Ref id="2.3.4" label="§2.3.4" />).
 
 **In Plain English:**  
-Section 2.4.3 formalizes the properties of the QBD lemma regarding chordlessness of maximal cycles.
+Section 2.4.3 formalizes the properties of the QBD lemma regarding chordlessness of isolated cycles.
 
 ---
 
-### 2.4.3.1 Proof: Chordlessness of Maximal Cycles {#2.4.3.1}
+### 2.4.3.1 Proof: Chordlessness of Isolated Cycles {#2.4.3.1}
 
 :::tip[**Isolated Perimeter Chordlessness via Outgoing Adjacency**]
 :::
@@ -1839,24 +1839,24 @@ c_i=(i+2,i),\qquad
 c_i=c_j\Longrightarrow i=j
 $$
 
-by equality of target coordinates. Therefore the full frozen list contains exactly $|V|=k$ distinct candidate chords (**Chordlessness of Maximal Cycles** <Ref id="2.4.3" label="§2.4.3" />).
+by equality of target coordinates. Therefore the full frozen list contains exactly $|V|=k$ distinct candidate chords (**Chordlessness of Isolated Cycles** <Ref id="2.4.3" label="§2.4.3" />).
 
 Q.E.D.
 
 **In Plain English:**  
-Section 2.4.3.1 formalizes the properties of the QBD proof regarding chordlessness of maximal cycles.
+Section 2.4.3.1 formalizes the properties of the QBD proof regarding chordlessness of isolated cycles.
 
 ---
 
 ### 2.4.3.2 Type-Theoretic Validation via Lean 4 Core {#2.4.3.2}
 
-:::note[**Lean 4 Encoding of Chordlessness of Maximal Cycles via Chord Splitting and Shortest-Cycle Analysis**]
+:::note[**Lean 4 Encoding of Chordlessness of Isolated Cycles via Chord Splitting and Shortest-Cycle Analysis**]
 :::
 
-Type-theoretic certification of the chord splitting, shortest-cycle chordlessness, and perimeter constructibility established in **Chordlessness of Maximal Cycles** <Ref id="2.4.3" label="§2.4.3" /> proceeds via the following verification strategy:
+Type-theoretic certification of the chord splitting, shortest-cycle chordlessness, and perimeter constructibility established in **Chordlessness of Isolated Cycles** <Ref id="2.4.3" label="§2.4.3" /> proceeds via the following verification strategy:
 
 1.  **Model:** General simple directed cycles with internal chords, shortest-cycle minimality predicates, isolated directed cycles of length at least four, and reciprocal-chord thresholds represent chordless cycle decomposition.
-2.  **Certified Claims:** The module certifies that any chord across a simple cycle splits it into a strictly shorter simple cycle, proves that every shortest cycle in an arbitrary directed graph is chordless, and verifies perimeter unique support and reciprocal-chord exclusion for isolated cycles of length at least five in **Chordlessness of Maximal Cycles** <Ref id="2.4.3.1" label="§2.4.3.1" />.
+2.  **Certified Claims:** The module certifies that any chord across a simple cycle splits it into a strictly shorter simple cycle, proves that every shortest cycle in an arbitrary directed graph is chordless, and verifies perimeter unique support and reciprocal-chord exclusion for isolated cycles of length at least five in **Chordlessness of Isolated Cycles** <Ref id="2.4.3.1" label="§2.4.3.1" />.
 3.  **Scope Boundary:** Chord splitting and shortest-cycle chordlessness hold on arbitrary directed graphs, while perimeter unique-support and reciprocal-chord thresholds are analyzed on isolated cycles. Dynamical proposal probabilities remain outside this structural module.
 
 ```lean
@@ -2141,7 +2141,7 @@ end QBD.Ch02
 
 **Verification Summary:**
 
-The machine-checked proofs establish that any chord splits a simple cycle into a strictly shorter cycle, that every shortest cycle in a general graph is chordless, and that isolated cycles of length five or more yield asymmetric perimeter chords. Dynamical proposal weighting remains outside this combinatorial module. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the structural claims of **Chordlessness of Maximal Cycles** <Ref id="2.4.3" label="§2.4.3" />.
+The machine-checked proofs establish that any chord splits a simple cycle into a strictly shorter cycle, that every shortest cycle in a general graph is chordless, and that isolated cycles of length five or more yield asymmetric perimeter chords. Dynamical proposal weighting remains outside this combinatorial module. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the structural claims of **Chordlessness of Isolated Cycles** <Ref id="2.4.3" label="§2.4.3" />.
 
 **In Plain English:**  
 Section 2.4.3.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
@@ -2510,7 +2510,7 @@ Section 2.4.4.2 formalizes the properties of the QBD type-theoretic regarding va
 :::info[**Net Reduction of Topological Complexity via Parallel Rewriting**]
 :::
 
-Let the isolated-cycle benchmark perform its single chord-addition phase followed by deletion-only pruning of cycles longer than three. Then it uses at most $k$ additions and $2\cdot k$ deletions, and its final cycle potential is smaller than that of its initial $C_k$ (**Chordlessness of Maximal Cycles** <Ref id="2.4.3" label="§2.4.3" />).
+Let the isolated-cycle benchmark perform its single chord-addition phase followed by deletion-only pruning of cycles longer than three. Then it uses at most $k$ additions and $2\cdot k$ deletions, and its final cycle potential is smaller than that of its initial $C_k$ (**Chordlessness of Isolated Cycles** <Ref id="2.4.3" label="§2.4.3" />).
 
 **In Plain English:**  
 Section 2.4.5 formalizes the properties of the QBD lemma regarding decrease in parallel updates.
@@ -2572,7 +2572,7 @@ Type-theoretic certification of the parallel-update bounds and isolated-cycle te
 module
 
 public import QBD.Ch02.L2_4_4_ReductionViaDeletion
-public import QBD.Ch02.L2_4_3_ChordlessnessOfMaximalCycles
+public import QBD.Ch02.L2_4_3_ChordlessnessOfIsolatedCycles
 
 @[expose] public section
 
@@ -2977,7 +2977,7 @@ Section 2.4.6.2 formalizes the properties of the QBD type-theoretic regarding va
 
 **I. Initial Accessibility and Merge**
 
-The isolated input has the $k$ PUC-compliant perimeter paths (**Chordlessness of Maximal Cycles** <Ref id="2.4.3" label="§2.4.3" />). Its frozen proposal union has the stated accumulation-order property (**Confluence of the Constructor** <Ref id="2.4.2" label="§2.4.2" />).
+The isolated input has the $k$ PUC-compliant perimeter paths (**Chordlessness of Isolated Cycles** <Ref id="2.4.3" label="§2.4.3" />). Its frozen proposal union has the stated accumulation-order property (**Confluence of the Constructor** <Ref id="2.4.2" label="§2.4.2" />).
 
 **II. Pruning and Termination**
 
@@ -3000,7 +3000,7 @@ Section 2.4.7 formalizes the properties of the QBD proof regarding general cycle
 
 ---
 
-### 2.4.7.1 Type-Theoretic Validation via Lean 4 Core {#2.4.7.1}
+### 2.4.7.2 Type-Theoretic Validation via Lean 4 Core {#2.4.7.2}
 
 :::note[**Lean 4 Encoding of General Cycle Decomposition via Confluence and General-Graph Pruning Assembly**]
 :::
@@ -3015,7 +3015,7 @@ Type-theoretic certification of the cycle decomposition, confluence, and general
 module
 
 public import QBD.Ch02.L2_4_2_ConstructorConfluence
-public import QBD.Ch02.L2_4_3_ChordlessnessOfMaximalCycles
+public import QBD.Ch02.L2_4_3_ChordlessnessOfIsolatedCycles
 public import QBD.Ch02.L2_4_4_ReductionViaDeletion
 public import QBD.Ch02.L2_4_5_DecreaseInParallelUpdates
 public import QBD.Ch02.L2_4_6_SequentialConstructorDiamond
@@ -3119,7 +3119,7 @@ end QBD.Ch02
 The machine-checked proofs assemble frozen confluence, shortest-cycle chordlessness, strict deletion descent, general finite-graph cycle pruning preserving Axiom 1, parallel benchmark termination, sequential commutation, and unguarded four-cycle reciprocity. Unrestricted concurrent merges without reciprocal cancellation remain outside the guarded hypotheses. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the assembled claims of **General Cycle Decomposition** <Ref id="2.4.7" label="§2.4.7" />.
 
 **In Plain English:**  
-Section 2.4.7.1 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
+Section 2.4.7.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -3253,7 +3253,7 @@ def atomic_cycle_reduction_step(G):
         return 0, 0
     
     proposals_add = {(u, v) for v, w, u in paths}
-    # Symmetric Reciprocal Filter (Corollary 2.2): drop colliding pairs and self-loops
+    # Symmetric Reciprocal Filter (§2.4.2): drop colliding pairs and self-loops
     filtered_add = {
         (u, v) for (u, v) in proposals_add
         if (v, u) not in proposals_add and u != v
@@ -3287,6 +3287,9 @@ for k in range(4, 13):
 
 df = pd.DataFrame(results)
 print(df.to_markdown(index=False))
+
+# Verify the symmetric reciprocal filter blocks all 4 colliding chords on C_4
+assert atomic_cycle_reduction_step(create_directed_cycle(4)) == (0, 1)
 ```
 
 **Simulation Results:**
@@ -3836,7 +3839,7 @@ Section 2.5.5 formalizes the properties of the QBD proof regarding independence 
 
 ---
 
-### 2.5.5.1 Type-Theoretic Validation via Lean 4 Core {#2.5.5.1}
+### 2.5.5.2 Type-Theoretic Validation via Lean 4 Core {#2.5.5.2}
 
 :::note[**Lean 4 Encoding of Independence of Axioms 1 and 2 via Modular Model Assembly**]
 :::
@@ -3890,7 +3893,7 @@ end QBD.Ch02
 The machine-checked proofs assemble the finite Case A, Case B, consistent-tree, and raw-proposal witnesses into closed theorems certifying both graph-level and transition-level independence of the first two axioms. Dynamical transition frequencies remain outside this model-theoretic assembly. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the independence claims of **Independence of Axioms 1 and 2** <Ref id="2.5.5" label="§2.5.5" />.
 
 **In Plain English:**  
-Section 2.5.5.1 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
+Section 2.5.5.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -5690,7 +5693,7 @@ Section 2.6.9 formalizes the properties of the QBD proof regarding inadequacy of
 
 ---
 
-### 2.6.9.1 Corollary: Global Constraint {#2.6.9.1}
+### 2.6.9.2 Corollary: Global Constraint {#2.6.9.2}
 
 :::info[**Necessity of an Explicit Global Constraint via Causal Unidirectionality**]
 :::
@@ -5700,11 +5703,11 @@ A physical theory requires a well-defined causal ordering (a "direction of time"
 Q.E.D.
 
 **In Plain English:**  
-Section 2.6.9.1 formalizes the properties of the QBD corollary regarding global constraint.
+Section 2.6.9.2 formalizes the properties of the QBD corollary regarding global constraint.
 
 ---
 
-### 2.6.9.2 Type-Theoretic Validation via Lean 4 Core {#2.6.9.2}
+### 2.6.9.3 Type-Theoretic Validation via Lean 4 Core {#2.6.9.3}
 
 :::note[**Lean 4 Encoding of Inadequacy of Local Axioms via Modular Countermodel Assembly**]
 :::
@@ -5751,7 +5754,7 @@ end QBD.Ch02
 The machine-checked proof unifies all seven per-lemma certificates into a single closed theorem confirming that local directed-link and geometric-constructibility constraints cannot prevent mediated causal loops, with exact four-vertex constructive and five-vertex static minima. Global enforcement algorithms remain outside this inadequacy assembly. The Lean 4 kernel accepts the closed proof term using only standard axioms, certifying the logical synthesis of **Inadequacy of Local Axioms** <Ref id="2.6.9" label="§2.6.9" />.
 
 **In Plain English:**  
-Section 2.6.9.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
+Section 2.6.9.3 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
@@ -6634,7 +6637,7 @@ theorem reverse_witness_measure_bound_from_support {Ω : Type*} [MeasurableSpace
     let sites := QBD.Ch02.candidateSiteCatalog neighbors
     let depth := fun j : Fin terms => QBD.Ch02.reverseWitnessCutoff N + j.val
     let routes := fun (s : Fin N × Fin N × Fin N) j =>
-      QBD.Ch02.reverseRouteCatalog neighbors s.1 (depth j)
+      QBD.Ch02.reverseRouteCatalog neighbors s.1 (depth j + 1)
     ∀ (routeEvent : ∀ s ∈ sites, ∀ j, ∀ r ∈ routes s j, Set Ω)
       (chain : ∀ s ∈ sites, ∀ j, ∀ r ∈ routes s j, ℕ → Set Ω),
       (∀ s hs j r hr, routeEvent s hs j r hr = chain s hs j r hr (depth j)) →
@@ -6654,15 +6657,7 @@ theorem reverse_witness_measure_bound_from_support {Ω : Type*} [MeasurableSpace
     else ∅
   apply reverse_witness_measure_bound μ N sites.length terms p₀ p₁ paths count siteBound
   · intro s j
-    change (routes sites[s.val] j).length ≤ 3 * 2 ^ depth j
-    have positive : 0 < depth j := by
-      simp [depth, QBD.Ch02.reverseWitnessCutoff]
-    cases h : depth j with
-    | zero => omega
-    | succ k =>
-      rw [show routes sites[s.val] j =
-        QBD.Ch02.reverseRouteCatalog neighbors sites[s.val].1 (k + 1) by simp [routes, h]]
-      exact (routeBound _ k).trans (Nat.mul_le_mul_left 3 (Nat.pow_le_pow_right (by decide) (by omega)))
+    exact routeBound sites[s.val].1 (depth j)
   · intro s j i
     dsimp only [paths]
     split
@@ -7736,7 +7731,7 @@ private theorem target_diag_final_acyclic : AcyclicEffectiveCausality targetDiag
     | tail _ edge ih => exact Nat.lt_trans (stepGt edge) ih
   exact fun x loop => Nat.lt_irrefl x.val (walkGt loop)
 
-/-- §2.7.13. The pre-deletion target-diagonal test is strictly stronger than final acyclicity:
+/-- §2.7.11. The pre-deletion target-diagonal test is strictly stronger than final acyclicity:
 in this 5-vertex batch, both targets carry diagonals in `targetDiagMerged`, yet deleting `(4, 3)`
 clears both diagonals and leaves `targetDiagFinal` acyclic. -/
 theorem target_diagonal_separation :
@@ -8069,7 +8064,7 @@ Section 2.7.10 formalizes the properties of the QBD proof regarding causal admis
 
 ---
 
-### 2.7.10.1 Type-Theoretic Validation via Lean 4 Core {#2.7.10.1}
+### 2.7.10.2 Type-Theoretic Validation via Lean 4 Core {#2.7.10.2}
 
 :::note[**Lean 4 Encoding of Causal Admission of Chord Batches via Modular Enforcement Assembly**]
 :::
@@ -8149,6 +8144,6 @@ end QBD.Ch02
 The machine-checked proofs certify that acyclic effective causality yields a strict partial order and assemble all seven per-lemma enforcement, screening, invariance, and batch-admission certificates into a single closed theorem. Real-valued asymptotic limits and batches violating target-height dominance remain outside this discrete Core assembly. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the assembled claims of **Causal Admission of Chord Batches** <Ref id="2.7.10" label="§2.7.10" />.
 
 **In Plain English:**  
-Section 2.7.10.1 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
+Section 2.7.10.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---

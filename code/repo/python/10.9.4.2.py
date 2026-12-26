@@ -1,4 +1,4 @@
-# §10.9.4.1 — Solovay-Kitaev SU(2) refinement and SU(2^n) QSD synthesis
+# §10.9.4.2 — Solovay-Kitaev SU(2) refinement and SU(2^n) QSD synthesis
 
 import numpy as np
 import qutip as qt

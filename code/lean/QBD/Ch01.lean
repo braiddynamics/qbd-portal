@@ -14,3 +14,4 @@ public import QBD.Ch01.T1_4_5_HistoryMonotonicity
 public import QBD.Ch01.L1_5_5_RelationalVertexEmergence
 public import QBD.Ch01.L1_5_6_ReversibilityOfPrimitives
 public import QBD.Ch01.T1_5_4_VacuumRepertoire
+public import QBD.Ch01.C1_5_8_SubstrateTrajectory

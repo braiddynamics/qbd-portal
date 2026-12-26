@@ -1135,7 +1135,7 @@ Section 15.1.8 formalizes the properties of the QBD proof regarding distance gap
 
 ---
 
-### 15.1.8.1 Calculation: Bi-Metric Verification {#15.1.8.1}
+### 15.1.8.2 Calculation: Bi-Metric Verification {#15.1.8.2}
 
 :::note[**Verification of the Grid Distance Gap by Corner Paths and Effective Resistance**]
 :::
@@ -1151,8 +1151,8 @@ import networkx as nx
 import numpy as np
 
 def verify_distance_gap():
-    """§15.1.8.1: compare bulk hop distance d_bulk, topological d_topo, and weighted graph conductance G_eff."""
-    print("Grid Distance and Graph Conductance (Section 15.1.8.1)")
+    """§15.1.8.2: compare bulk hop distance d_bulk, topological d_topo, and weighted graph conductance G_eff."""
+    print("Grid Distance and Graph Conductance (Section 15.1.8.2)")
     print("=" * 80)
 
     grid_sizes = [4, 8, 12, 16, 20]
@@ -1209,7 +1209,7 @@ if __name__ == "__main__":
 **Simulation Results:**
 
 ```text
-Grid Distance and Graph Conductance (Section 15.1.8.1)
+Grid Distance and Graph Conductance (Section 15.1.8.2)
 ================================================================================
 Grid Size (L x L)  | Spatial d_bulk  | Topological d_topo   | Bridge Edges (k) | Eff Conductance G_eff
 ----------------------------------------------------------------------------------------
@@ -1230,11 +1230,11 @@ checks:
 In the unweighted graph metric of **Bi-Metric Structure** <Ref id="15.1.2" label="§15.1.2" />, the unbridged paths have lengths 6, 14, 22, 30, and 38, exactly $2(L-1)$. The added bridge gives one hop in every case, and the weighted conductance increases from 1.5385 to 5.2569 across the tested sizes and bridge weights. The measured hop counts confirm the finite grid distance comparison in the proof.
 
 **In Plain English:**  
-Section 15.1.8.1 formalizes the properties of the QBD calculation regarding bi-metric verification.
+Section 15.1.8.2 formalizes the properties of the QBD calculation regarding bi-metric verification.
 
 ---
 
-### 15.1.8.2 Type-Theoretic Validation via Lean 4 Core {#15.1.8.2}
+### 15.1.8.3 Type-Theoretic Validation via Lean 4 Core {#15.1.8.3}
 
 :::note[**Lean 4 Encoding of Grid Distance Gap Core via Exact Lattice Shortest-Path Ratio**]
 :::
@@ -1334,11 +1334,11 @@ end QBD.Ch15
 The Lean 4 Core kernel verifies exact shortest-path distances on the bridged $L \times L$ lattice, proving that the bulk-to-topological distance ratio grows linearly as $2(L - 1)$. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Distance Gap** <Ref id="15.1.3" label="§15.1.3" />.
 
 **In Plain English:**  
-Section 15.1.8.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
+Section 15.1.8.3 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
-### 15.1.8.3 Type-Theoretic Validation via Lean 4 and Mathlib {#15.1.8.3}
+### 15.1.8.4 Type-Theoretic Validation via Lean 4 and Mathlib {#15.1.8.4}
 
 :::note[**Lean 4 Encoding of Distance Gap via Screened Geodesic Divergence and Conserved Bell Bridge**]
 :::
@@ -1467,7 +1467,7 @@ end QBDMathlib.Ch15
 The Lean 4 kernel with Mathlib unites stabilizer conservation, Bell certification, directional-moment suppression, and geodesic screening into a single machine-checked Distance Gap certificate. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Distance Gap** <Ref id="15.1.3" label="§15.1.3" />.
 
 **In Plain English:**  
-Section 15.1.8.3 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
+Section 15.1.8.4 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -2508,7 +2508,7 @@ Section 15.2.6 formalizes the properties of the QBD proof regarding violation of
 
 ---
 
-### 15.2.6.1 Calculation: CHSH Score Verification {#15.2.6.1}
+### 15.2.6.2 Calculation: CHSH Score Verification {#15.2.6.2}
 
 :::note[**Evaluation of the CHSH Score through Optimization of Four Local Angles**]
 :::
@@ -2524,8 +2524,8 @@ import numpy as np
 from scipy.optimize import minimize
 
 def verify_chsh_violation():
-    """§15.2.6.1: optimize CHSH parameter S vs entanglement angle phi (classical bound 2 vs Tsirelson 2*sqrt(2))."""
-    print("§15.2.6.1 CHSH Score Verification")
+    """§15.2.6.2: optimize CHSH parameter S vs entanglement angle phi (classical bound 2 vs Tsirelson 2*sqrt(2))."""
+    print("§15.2.6.2 CHSH Score Verification")
     print("=" * 80)
 
     phi_angles = [0.0, np.pi/12, np.pi/8, np.pi/6, np.pi/4]
@@ -2593,7 +2593,7 @@ if __name__ == "__main__":
 **Simulation Results:**
 
 ```text
-§15.2.6.1 CHSH Score Verification
+§15.2.6.2 CHSH Score Verification
 ================================================================================
 Entanglement (phi)   | Entanglement S_vN    | Optimal CHSH Score (S_max)   | Status
 -------------------------------------------------------------------------------------
@@ -2614,11 +2614,11 @@ checks:
 The angular search starts at the Bell-attaining settings of **Tsirelson Upper Bound & Attainment** <Ref id="15.2.5.1" label="§15.2.5.1" />. The fitted score rises from 2.0000 at the product endpoint through 2.2361, 2.4495, and 2.6458 to 2.8284 at the Bell endpoint. Both endpoint scores meet the $10^{-4}$ tolerance, confirming the proof's endpoint comparison for the tested observables.
 
 **In Plain English:**  
-Section 15.2.6.1 formalizes the properties of the QBD calculation regarding chsh score verification.
+Section 15.2.6.2 formalizes the properties of the QBD calculation regarding chsh score verification.
 
 ---
 
-### 15.2.6.2 Type-Theoretic Validation via Lean 4 and Mathlib {#15.2.6.2}
+### 15.2.6.3 Type-Theoretic Validation via Lean 4 and Mathlib {#15.2.6.3}
 
 :::note[**Lean 4 Encoding of Violation of Metric Locality via Classical CHSH Ceiling and Tsirelson Exclusion**]
 :::
@@ -2767,7 +2767,7 @@ end QBDMathlib.Ch15
 The Lean 4 kernel with Mathlib certifies both the measure-theoretic classical CHSH bound $|S| \le 2$ and its strict violation by the exact quantum Bell score $2\sqrt{2}$, ruling out any setting-independent factorizable hidden-variable model. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Violation of Metric Locality (Bell's Theorem)** <Ref id="15.2.1" label="§15.2.1" />.
 
 **In Plain English:**  
-Section 15.2.6.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
+Section 15.2.6.3 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -3648,7 +3648,7 @@ Section 15.3.6 formalizes the properties of the QBD proof regarding transport co
 
 ---
 
-### 15.3.6.1 Type-Theoretic Validation via Lean 4 and Mathlib {#15.3.6.1}
+### 15.3.6.2 Type-Theoretic Validation via Lean 4 and Mathlib {#15.3.6.2}
 
 :::note[**Lean 4 Encoding of Transport Cost Reduction via Unified Min-Cut, Isoperimetric Deficit, Wasserstein Contraction, and Throat Entropy**]
 :::
@@ -3706,7 +3706,7 @@ end QBDMathlib.Ch15
 The Lean 4 kernel with Mathlib integrates min-cut optimality, isoperimetric deficit vanishing, strict Wasserstein-1 contraction, and Bell-pair throat entropy into a single machine-checked ER = EPR certificate. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Transport Cost Reduction (ER = EPR)** <Ref id="15.3.1" label="§15.3.1" />.
 
 **In Plain English:**  
-Section 15.3.6.1 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
+Section 15.3.6.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -4128,7 +4128,7 @@ $$
 \le K^2\sum_{n\ge0}(2n+1)(24/25)^{\lfloor n/2\rfloor}<\infty .
 $$
 
-Products are in word order. The return $a\to a$ contributes $M_a$ to the support with probability $1/5$. For $b$ with the other shear direction, $a\to b\to a$ contributes $M_bM_a$ with probability $1/25$. In the generated group $(M_bM_a)M_a^{-1}=M_b$. For $U^{\pm1}$ the affine coordinate $x/y$ on $y\ne0$ changes by $\pm 1$, and for $V^{\pm1}$ the coordinate $y/x$ on $x\ne0$ changes by $\mp1$. In particular, a nonempty finite invariant set would have to consist of points on both fixed lines, which are distinct. Also $\|U^n(0,1)^{\mathsf T}\|=\sqrt{1+n^2}$, so the generated group is noncompact. The logarithmic moment estimate above gives the integrability required by Furstenberg's determinant-one positivity criterion <Cite id="A.62" label="(Furstenberg, 1963)" />.
+Products are in word order. The return $a\to a$ contributes $M_a$ to the support with probability $1/5$. For $b$ with the other shear direction, $a\to b\to a$ contributes $M_bM_a$ with probability $1/25$. In the generated group $(M_bM_a)M_a^{-1}=M_b$. For $U^{\pm1}$ the affine coordinate $x/y$ on $y\ne0$ changes by $\pm 1$, and for $V^{\pm1}$ the coordinate $y/x$ on $x\ne0$ changes by $\mp1$. In particular, a nonempty finite invariant set would have to consist of points on both fixed lines, which are distinct. Also $\|U^n(0,1)^{\mathsf T}\|=\sqrt{1+n^2}$, so the generated group is noncompact. The logarithmic moment estimate above gives the integrability required by Furstenberg's determinant-one positivity criterion <Cite id="A.63" label="(Furstenberg, 1963)" />.
 
 Let $\Lambda$ denote the excursion norm exponent. The spectral-radius strong law applies to the i.i.d. invertible matrices with finite $\mathbb E(\log\max\{\|Y_1\|,\|Y_1^{-1}\|\})^2$ established above <Cite id="A.11" label="(Aoun & Sert, 2021)" />. In word order this is the right product. In the left-product formulation the transposed walk has product $Y_j^{\mathsf T}\cdots Y_1^{\mathsf T}=(Y_1\cdots Y_j)^{\mathsf T}$, which has the same spectral radius and Euclidean operator norm. Thus both $\log\rho(M_{\tau_j})/j$ and $\log\|M_{\tau_j}\|/j$ converge almost surely to $\Lambda$. The length law gives $\tau_j/j\to\mathbb E T_1\in[1,\infty)$, so dividing the former two limits by the length limit gives $\lambda_1=\Lambda/\mathbb E T_1>0$. For the norm between returns, multiplication by the unfinished block changes $\log\|M\|$ by at most $K T_{j+1}$, bounding both directions with the block and its inverse. The same tail bound at each return gives a geometrically summable series for each $\varepsilon>0$:
 
@@ -4213,7 +4213,7 @@ Section 15.4.4.1 formalizes the properties of the QBD proof regarding mean braid
 
 ---
 
-### 15.4.4.2 Type-Theoretic Validation via Lean 4 Core {#15.4.4.2}
+### 15.4.4.3 Type-Theoretic Validation via Lean 4 Core {#15.4.4.3}
 
 :::note[**Lean 4 Encoding of Braid Shear Representation Core via SL(2, Z) Artin Relations and Non-Backtracking Graph**]
 :::
@@ -4303,11 +4303,11 @@ end QBD.Ch15
 The Lean 4 Core kernel verifies exact determinant-one closure, Artin braid relations, 5-regular non-backtracking degree, and two-step irreducibility for the six-letter braid shear representation. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Mean Braid Word Translation Length** <Ref id="15.4.4" label="§15.4.4" />.
 
 **In Plain English:**  
-Section 15.4.4.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
+Section 15.4.4.3 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
-### 15.4.4.3 Type-Theoretic Validation via Lean 4 and Mathlib {#15.4.4.3}
+### 15.4.4.4 Type-Theoretic Validation via Lean 4 and Mathlib {#15.4.4.4}
 
 :::note[**Lean 4 Encoding of Mean Braid Word Translation Length via Hyperbolic Trace Formula and Peeling Convergence**]
 :::
@@ -4524,7 +4524,7 @@ end QBDMathlib.Ch15
 The Lean 4 kernel with Mathlib certifies the exact $\operatorname{arcosh}$ hyperbolic translation-length formula, summable excursion tails, and $L^1$ convergence of rescaled braid translation length to its positive asymptotic drift. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Mean Braid Word Translation Length** <Ref id="15.4.4" label="§15.4.4" />.
 
 **In Plain English:**  
-Section 15.4.4.3 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
+Section 15.4.4.4 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -4566,7 +4566,7 @@ Section 15.4.5 formalizes the properties of the QBD proof regarding teleportatio
 
 ---
 
-### 15.4.5.1 Calculation: Braid Word Translation Length {#15.4.5.1}
+### 15.4.5.2 Calculation: Braid Word Translation Length {#15.4.5.2}
 
 :::note[**Estimation of the Mean Translation Length via Sampling Integer Braid Products**]
 :::
@@ -4581,8 +4581,8 @@ Verification of the sampled matrix translation lengths in **Teleportation and Br
 import numpy as np
 
 def sample_braid_translation_lengths():
-    """§15.4.5.1: Measure translation lengths of sampled freely reduced braid words."""
-    print("Braid Word Translation Length (Section 15.4.5.1)")
+    """§15.4.5.2: Measure translation lengths of sampled freely reduced braid words."""
+    print("Braid Word Translation Length (Section 15.4.5.2)")
     print("=" * 80)
 
     # Use the two-shear representation B_4 -> B_3 -> SL(2, Z).
@@ -4653,7 +4653,7 @@ if __name__ == "__main__":
 **Simulation Results:**
 
 ```text
-Braid Word Translation Length (Section 15.4.5.1)
+Braid Word Translation Length (Section 15.4.5.2)
 ================================================================================
 Sampled Word Length (C) | Matrix Trace |Tr M|    | Mean Translation Length  | Mean Length / C
 ------------------------------------------------------------------------------------------
@@ -4675,11 +4675,11 @@ checks:
 The calculation uses the reduced-word law and trace-based length of **Mean Braid Word Translation Length** <Ref id="15.4.4.1" label="§15.4.4.1" />. The mean length increases over the tested sizes, reaching 13.8905 at word length 50 and 27.2973 at length 100. The corresponding per-letter means are 0.2778 and 0.2730. The observed growth corroborates the proof's positive mean slope on the sampled length range.
 
 **In Plain English:**  
-Section 15.4.5.1 formalizes the properties of the QBD calculation regarding braid word translation length.
+Section 15.4.5.2 formalizes the properties of the QBD calculation regarding braid word translation length.
 
 ---
 
-### 15.4.5.2 Type-Theoretic Validation via Lean 4 and Mathlib {#15.4.5.2}
+### 15.4.5.3 Type-Theoretic Validation via Lean 4 and Mathlib {#15.4.5.3}
 
 :::note[**Lean 4 Encoding of Teleportation and Braid Translation Length via Unified Channel and Drift Synthesis**]
 :::
@@ -4722,7 +4722,7 @@ end QBDMathlib.Ch15
 The Lean 4 kernel with Mathlib unifies exact quantum teleportation recovery, pre-communication no-signaling decoupling, and linear mean hyperbolic braid-length growth into a single machine-checked certificate. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Teleportation and Braid Translation Length** <Ref id="15.4.1" label="§15.4.1" />.
 
 **In Plain English:**  
-Section 15.4.5.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
+Section 15.4.5.3 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -5502,7 +5502,7 @@ Section 15.5.6 formalizes the properties of the QBD proof regarding conditional 
 
 ---
 
-### 15.5.6.1 Type-Theoretic Validation via Lean 4 and Mathlib {#15.5.6.1}
+### 15.5.6.2 Type-Theoretic Validation via Lean 4 and Mathlib {#15.5.6.2}
 
 :::note[**Lean 4 Encoding of Conditional State Preparation & No-Signaling via General Idler-Measurement Invariance**]
 :::
@@ -5574,6 +5574,6 @@ end QBDMathlib.Ch15
 The Lean 4 kernel with Mathlib proves exact invariance of the reduced signal state and all signal measurement probabilities under any complete projective idler measurement, unifying conditional quantum-eraser fringe sorting with strict no-signaling. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Conditional State Preparation & No-Signaling** <Ref id="15.5.2" label="§15.5.2" />.
 
 **In Plain English:**  
-Section 15.5.6.1 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
+Section 15.5.6.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---

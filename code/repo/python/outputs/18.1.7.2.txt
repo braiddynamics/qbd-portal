@@ -1,4 +1,4 @@
-Disordered-Lattice Weighted-Path Benchmark (Section 18.1.7.1)
+Disordered-Lattice Weighted-Path Benchmark (Section 18.1.7.2)
 ================================================================================
 Separation (L)     | Mean Path Cost       | Mean Cost / L        | Status
 -------------------------------------------------------------------------------------

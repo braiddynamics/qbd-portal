@@ -173,7 +173,7 @@ def protocol_b_affine_regression(G_vac_theory):
 
 if __name__ == "__main__":
     print("=================================================================")
-    print("   §13.2.6.1 Discrete Field Equation")
+    print("   §13.2.6.2 Discrete Field Equation")
     print("=================================================================")
     
     # Run Protocol A

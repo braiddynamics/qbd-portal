@@ -3,8 +3,8 @@ import numpy as np
 from scipy.optimize import curve_fit
 
 def fit_weighted_paths():
-    """§18.1.7.1: Fit mean weighted-path costs to sigma L + V0 - gamma/L."""
-    print("Disordered-Lattice Weighted-Path Benchmark (Section 18.1.7.1)")
+    """§18.1.7.2: Fit mean weighted-path costs to sigma L + V0 - gamma/L."""
+    print("Disordered-Lattice Weighted-Path Benchmark (Section 18.1.7.2)")
     print("=" * 80)
 
     separations = [2, 4, 6, 8, 10, 12, 16, 20, 24]

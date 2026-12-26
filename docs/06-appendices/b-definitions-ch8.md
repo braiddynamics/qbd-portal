@@ -840,7 +840,7 @@ Section 8.1.5 formalizes the properties of the QBD proof regarding lie algebra g
 
 ---
 
-### 8.1.5.1 Type-Theoretic Validation via Lean 4 Core {#8.1.5.1}
+### 8.1.5.2 Type-Theoretic Validation via Lean 4 Core {#8.1.5.2}
 
 :::note[**Lean 4 Encoding of Lie Algebra Generator via Represented Artin Relations**]
 :::
@@ -849,7 +849,7 @@ Type-theoretic certification of the discrete Artin relation assembly in **Lie Al
 
 1.  **Model:** The Core assembly imports the certified braid-isomorphism, distant-commutativity, and Yang-Baxter modules to package the complete set of represented Artin relations on any target monoid.
 2.  **Certified Claims:** The module certifies that every Artin assignment simultaneously satisfies distant commutativity and adjacent cubic Yang-Baxter relations on its represented generator images in **Lie Algebra Generator** <Ref id="8.1.5" label="§8.1.5" />.
-3.  **Scope Boundary:** This Core assembly certifies the discrete algebraic relations. Finite-dimensional unitary matrix exponential flows and skew-Hermitian generators are certified separately in **Type-Theoretic Validation via Lean 4 and Mathlib** <Ref id="8.1.5.2" label="§8.1.5.2" />.
+3.  **Scope Boundary:** This Core assembly certifies the discrete algebraic relations. Finite-dimensional unitary matrix exponential flows and skew-Hermitian generators are certified separately in **Type-Theoretic Validation via Lean 4 and Mathlib** <Ref id="8.1.5.3" label="§8.1.5.3" />.
 
 ```lean
 module
@@ -886,11 +886,11 @@ end QBD.Ch08
 The machine-checked proof assembles distant commutativity and cubic Yang-Baxter identities for arbitrary represented Artin generator assignments. Continuous matrix exponential flows and skew-Hermitian Lie generators are certified in the companion Mathlib assembly. The Lean 4 kernel accepts the closed proof term using only standard axioms, certifying the discrete algebraic relations of **Lie Algebra Generator** <Ref id="8.1.5" label="§8.1.5" />.
 
 **In Plain English:**  
-Section 8.1.5.1 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
+Section 8.1.5.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 core.
 
 ---
 
-### 8.1.5.2 Type-Theoretic Validation via Lean 4 and Mathlib {#8.1.5.2}
+### 8.1.5.3 Type-Theoretic Validation via Lean 4 and Mathlib {#8.1.5.3}
 
 :::note[**Lean 4 Encoding of Lie Algebra Generator via Finite-Dimensional Unitary Exponential Flows**]
 :::
@@ -1013,7 +1013,7 @@ end QBDMathlib.Ch08
 The machine-checked proofs establish unique Hermitian factorization of skew-Hermitian matrices, unitary matrix exponential flows, and the finite-dimensional Stone correspondence for differentiable one-parameter unitary matrix groups. Infinite-dimensional strongly continuous groups and discrete logarithm branch choices remain outside this formal assembly. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying **Lie Algebra Generator** <Ref id="8.1.5" label="§8.1.5" />.
 
 **In Plain English:**  
-Section 8.1.5.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
+Section 8.1.5.3 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -2666,7 +2666,7 @@ n &= 2,\quad 3,\quad 5,\\
 \end{aligned}
 $$
 
-as certified universally in **Type-Theoretic Validation via Lean 4 and Mathlib** <Ref id="8.2.9.1" label="§8.2.9.1" />.
+as certified universally in **Type-Theoretic Validation via Lean 4 and Mathlib** <Ref id="8.2.9.2" label="§8.2.9.2" />.
 
 $$
 \boxed{\operatorname{Lie}_{\mathbb R}\{A_k,C_k\}=\mathfrak{su}(n),\qquad
@@ -2680,7 +2680,7 @@ Section 8.2.9 formalizes the properties of the QBD proof regarding adjacent gene
 
 ---
 
-### 8.2.9.1 Type-Theoretic Validation via Lean 4 and Mathlib {#8.2.9.1}
+### 8.2.9.2 Type-Theoretic Validation via Lean 4 and Mathlib {#8.2.9.2}
 
 :::note[**Lean 4 Encoding of Adjacent Generator Closure via Full su(n) Basis and Dimension Assembly**]
 :::
@@ -2750,7 +2750,7 @@ end QBDMathlib.Ch08
 The machine-checked proofs assemble quadrature generation, off-diagonal propagation, explicit basis independence and completeness, bounded depth at most $n$, and exact dimensions $3$, $8$, and $24$ for $n = 2, 3, 5$. Mapping matrix generators to concrete graph rewrites remains outside this formal assembly. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying **Adjacent Generator Closure** <Ref id="8.2.9" label="§8.2.9" />.
 
 **In Plain English:**  
-Section 8.2.9.1 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
+Section 8.2.9.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -3473,7 +3473,7 @@ Section 8.3.7 formalizes the properties of the QBD proof regarding color symmetr
 
 ---
 
-### 8.3.7.1 Type-Theoretic Validation via Lean 4 and Mathlib {#8.3.7.1}
+### 8.3.7.2 Type-Theoretic Validation via Lean 4 and Mathlib {#8.3.7.2}
 
 :::note[**Lean 4 Encoding of Color Symmetry Emergence via su(3) Closure and Confinement Assembly**]
 :::
@@ -3522,7 +3522,7 @@ end QBDMathlib.Ch08
 The machine-checked proofs assemble Gell-Mann basis verification, eight-dimensional $\mathfrak{su}(3)$ closure, and geodesic linear flux-tube confinement into a unified color-symmetry certificate. Physical QCD color identification and non-perturbative hadron spectroscopy remain outside this formal assembly. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying **Color Symmetry Emergence** <Ref id="8.3.7" label="§8.3.7" />.
 
 **In Plain English:**  
-Section 8.3.7.1 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
+Section 8.3.7.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -4450,7 +4450,7 @@ Section 8.4.8 formalizes the properties of the QBD proof regarding chiral symmet
 
 ---
 
-### 8.4.8.1 Type-Theoretic Validation via Lean 4 and Mathlib {#8.4.8.1}
+### 8.4.8.2 Type-Theoretic Validation via Lean 4 and Mathlib {#8.4.8.2}
 
 :::note[**Lean 4 Encoding of Chiral Symmetry and Parity Violation via Weak-Chiral Synthesis**]
 :::
@@ -4505,7 +4505,7 @@ end QBDMathlib.Ch08
 The machine-checked proof synthesizes monotone chiral stability, three-dimensional $\mathfrak{su}(2)$ emergence, left-chiral projection and parity non-invariance, and fixed-background mirror PUC rejection. Weak-decay kinetics and electroweak mixing are treated in subsequent sections. The Lean 4 and Mathlib kernel accepts the closed proof term using only standard axioms, certifying **Chiral Symmetry and Parity Violation** <Ref id="8.4.8" label="§8.4.8" />.
 
 **In Plain English:**  
-Section 8.4.8.1 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
+Section 8.4.8.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -5011,7 +5011,7 @@ For the common unified coupling $g_U$, matching $g_1 T_Y=g'Y$ gives $g'=\sqrt{3/
 
 **IV. One-loop benchmark at fixed spectrum**
 
-As a separate comparison, take one-loop Standard Model coefficients $b_1=41/10$, $b_2=-19/6$ in unified hypercharge normalization and omit thresholds. Equation (4) of Schwichtenberg <Cite id="A.155" label="(Schwichtenberg, 2019)" /> gives $b_Y=41/6$ and $b_2=-19/6$, with $b_1=(3/5)b_Y$ in the unified normalization. Write $L=\ln(M_U/M_Z)$ and $\alpha_i=g_i^2/(4\pi)$. Integrating $\mathrm d(\alpha_i^{-1})/\mathrm d\ln\mu=-b_i/(2\pi)$ gives
+As a separate comparison, take one-loop Standard Model coefficients $b_1=41/10$, $b_2=-19/6$ in unified hypercharge normalization and omit thresholds. Equation (4) of Schwichtenberg <Cite id="A.163" label="(Schwichtenberg, 2019)" /> gives $b_Y=41/6$ and $b_2=-19/6$, with $b_1=(3/5)b_Y$ in the unified normalization. Write $L=\ln(M_U/M_Z)$ and $\alpha_i=g_i^2/(4\pi)$. Integrating $\mathrm d(\alpha_i^{-1})/\mathrm d\ln\mu=-b_i/(2\pi)$ gives
 
 $$
 \alpha_i^{-1}(M_Z)=\alpha_U^{-1}+\frac{b_iL}{2\pi},\qquad
@@ -5035,7 +5035,7 @@ Section 8.5.5 formalizes the properties of the QBD proof regarding topological w
 
 ---
 
-### 8.5.5.1 Type-Theoretic Validation via Lean 4 and Mathlib {#8.5.5.1}
+### 8.5.5.2 Type-Theoretic Validation via Lean 4 and Mathlib {#8.5.5.2}
 
 :::note[**Lean 4 Encoding of Topological Weinberg Angle via Sharp Mixing Bounds**]
 :::
@@ -5166,7 +5166,7 @@ end QBDMathlib.Ch08
 The machine-checked proofs establish the sharp electroweak mixing bound $\sin^2\theta_W \le 1/(1+k)$ with strict inequality precisely when $\mu \rho > 0$, alongside matched-channel amplitude cancellation and $\mathfrak{u}(2)$ direct-sum structure. Scale-dependent running of the Weinberg angle remains outside this formal assembly. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying **Topological Weinberg Angle** <Ref id="8.5.5" label="§8.5.5" />.
 
 **In Plain English:**  
-Section 8.5.5.1 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
+Section 8.5.5.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -5977,7 +5977,7 @@ Section 8.6.7 formalizes the properties of the QBD proof regarding emergent gaug
 
 ---
 
-### 8.6.7.1 Type-Theoretic Validation via Lean 4 and Mathlib {#8.6.7.1}
+### 8.6.7.2 Type-Theoretic Validation via Lean 4 and Mathlib {#8.6.7.2}
 
 :::note[**Lean 4 Encoding of Emergent Gauge Coupling via Certified Equilibrium Numerical Bracket**]
 :::
@@ -6117,7 +6117,7 @@ end QBDMathlib.Ch08
 The machine-checked proofs assemble the probabilistic coupling identity, canonical $\mathfrak{su}(2)$ trace normalization, $4\pi$ spherical factor, entropic weight, and seven-channel count to certify $0.7515 < g(\rho^*) < 0.7518$ across the continuum equilibrium bracket $0.03706 < \rho^* < 0.03707$. Renormalization-group running to experimental collider scales remains outside this formal assembly. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying **Emergent Gauge Coupling** <Ref id="8.6.7" label="§8.6.7" />.
 
 **In Plain English:**  
-Section 8.6.7.1 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
+Section 8.6.7.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -7017,7 +7017,7 @@ Section 8.7.7 formalizes the properties of the QBD proof regarding emergent mass
 
 ---
 
-### 8.7.7.1 Type-Theoretic Validation via Lean 4 and Mathlib {#8.7.7.1}
+### 8.7.7.2 Type-Theoretic Validation via Lean 4 and Mathlib {#8.7.7.2}
 
 :::note[**Lean 4 Encoding of Emergent Mass Generation via Electroweak Scale and Sensitivity Assembly**]
 :::
@@ -7112,6 +7112,6 @@ end QBDMathlib.Ch08
 The machine-checked proofs assemble tree-level electroweak boson mass eigenvalues with $M_W / M_Z = \cos\theta_W$, square-root VEV scaling, scale-invariant Yukawa ratios, and first-order neutral-mass response bounds. Empirical scale calibration and radiative loop corrections remain outside this formal assembly. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying **Emergent Mass Generation** <Ref id="8.7.7" label="§8.7.7" />.
 
 **In Plain English:**  
-Section 8.7.7.1 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
+Section 8.7.7.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---

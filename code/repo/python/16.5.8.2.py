@@ -2,8 +2,8 @@ import numpy as np
 from scipy.integrate import solve_ivp
 
 def run_fefferman_graham_asymptotics():
-    """§16.5.8.1: integrate Fefferman-Graham radial ODEs and extract holographic stress-tensor coefficient g_(3)."""
-    print("Fefferman-Graham Metric ODE Integration & Holographic Stress Tensor (Section 16.5.8.1)")
+    """§16.5.8.2: integrate Fefferman-Graham radial ODEs and extract holographic stress-tensor coefficient g_(3)."""
+    print("Fefferman-Graham Metric ODE Integration & Holographic Stress Tensor (Section 16.5.8.2)")
     print("=" * 75)
 
     d = 3  # Boundary spacetime dimension (AdS_4 / CFT_3)

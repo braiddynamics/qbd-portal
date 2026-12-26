@@ -3,8 +3,8 @@ import numpy as np
 from scipy.optimize import curve_fit
 
 def verify_ryu_takayanagi_scaling():
-    """§16.1.8.1: MERA-like graph cut capacity S vs boundary size L and bond dimension chi."""
-    print("Discrete MERA Min-Cut & Bond Dimension Scaling (Section 16.1.8.1)")
+    """§16.1.8.2: MERA-like graph cut capacity S vs boundary size L and bond dimension chi."""
+    print("Discrete MERA Min-Cut & Bond Dimension Scaling (Section 16.1.8.2)")
     print("=" * 75)
 
     # 1. Bulk Geometry Construction (MERA / AdS Discretization)

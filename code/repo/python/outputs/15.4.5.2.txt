@@ -1,4 +1,4 @@
-Braid Word Translation Length (Section 15.4.5.1)
+Braid Word Translation Length (Section 15.4.5.2)
 ================================================================================
 Sampled Word Length (C) | Matrix Trace |Tr M|    | Mean Translation Length  | Mean Length / C
 ------------------------------------------------------------------------------------------

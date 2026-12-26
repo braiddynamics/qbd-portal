@@ -1554,7 +1554,7 @@ The proof of Causal Geometry Construction synthesizes the properties of metrics 
 
 ---
 
-### 11.2.9.1 Type-Theoretic Validation via Lean 4 and Mathlib {#11.2.9.1}
+### 11.2.9.2 Type-Theoretic Validation via Lean 4 and Mathlib {#11.2.9.2}
 
 :::note[**Lean 4 Encoding of Causal Geometry Construction via Wasserstein Transport Bounds**]
 :::
@@ -1642,7 +1642,7 @@ end QBDMathlib.Ch11
 The Lean 4 kernel with Mathlib assembles the Core metric and measure properties with Kantorovich duality to certify that every directed edge has unit length, finite transport cost bounded between zero and three, and causal Ollivier-Ricci curvature bounded in $[-2, 1]$. All coupling and duality obligations discharge cleanly. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Causal Geometry Construction** <Ref id="11.2.3" label="§11.2.3" />.
 
 **In Plain English:**  
-Section 11.2.9.1 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
+Section 11.2.9.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -3072,7 +3072,7 @@ Section 11.3.7 formalizes the properties of the QBD proof regarding curvature mo
 
 ---
 
-### 11.3.7.1 Type-Theoretic Validation via Lean 4 and Mathlib {#11.3.7.1}
+### 11.3.7.2 Type-Theoretic Validation via Lean 4 and Mathlib {#11.3.7.2}
 
 :::note[**Lean 4 Encoding of Curvature Monotonicity via End-to-End Oriented Double-Star Nucleation**]
 :::
@@ -3293,6 +3293,6 @@ end QBDMathlib.Ch11
 The Lean 4 kernel with Mathlib discharges every distance, measure, coupling, and edge-summation obligation end-to-end for the concrete oriented double-star family across all $p, q \in \mathbb{N}$, including empty leaf sectors. Both strict central-edge curvature monotonicity and the strict $\Delta S > 2/3$ action increment are certified unconditionally. The Lean 4 kernel accepts all closed proof terms using only standard axioms, certifying the formal claims of **Curvature Monotonicity** <Ref id="11.3.2" label="§11.3.2" />.
 
 **In Plain English:**  
-Section 11.3.7.1 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
+Section 11.3.7.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---

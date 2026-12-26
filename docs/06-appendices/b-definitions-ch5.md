@@ -790,7 +790,7 @@ Section 5.1.5 formalizes the properties of the QBD proof regarding extensive ent
 
 ---
 
-### 5.1.5.1 Type-Theoretic Validation via Lean 4 and Mathlib {#5.1.5.1}
+### 5.1.5.2 Type-Theoretic Validation via Lean 4 and Mathlib {#5.1.5.2}
 
 :::note[**Lean 4 Encoding of Extensive Entropy via Sublinear KL Divergence Assembly**]
 :::
@@ -988,7 +988,7 @@ end QBDMathlib.Ch05
 The machine-checked proofs assemble spatial cluster decomposition, correlation decay, spectral Gaussian mutual information, and exact asymptotic extensivity of entropy directly from sublinear Kullback-Leibler divergence. Critical phase transitions with diverging correlation length remain outside this formal assembly. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying **Extensive Entropy** <Ref id="5.1.5" label="§5.1.5" />.
 
 **In Plain English:**  
-Section 5.1.5.1 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
+Section 5.1.5.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -2512,7 +2512,7 @@ Type-theoretic certification of the explicit chord bound on initial vacuum tree 
 ```lean
 module
 
-public import QBD.Ch03.L3_1_7_GlobalAcyclicity
+public import QBD.Ch03.L3_1_9_GlobalAcyclicity
 public import QBD.Ch05.Defs
 
 @[expose] public section
@@ -2580,7 +2580,7 @@ Section 5.2.9 formalizes the properties of the QBD proof regarding macroscopic e
 
 ---
 
-### 5.2.9.1 Calculation: Equation Verification {#5.2.9.1}
+### 5.2.9.2 Calculation: Equation Verification {#5.2.9.2}
 
 :::note[**Numerical Integration of the Master Equation through Fixed-Point Convergence**]
 :::
@@ -2640,7 +2640,7 @@ jacobian = d_creation - d_deletion
 
 # Formatted console output
 print("=============================")
-print("§5.2.9.1 Master Equation")
+print("§5.2.9.2 Master Equation")
 print("=============================")
 print(f"Constants:")
 print(f"  Λ (Vacuum Drive):    {LAMBDA_VAC:.6f}")
@@ -2663,7 +2663,7 @@ print(f"  Status:               {'Stable Attractor' if jacobian < 0 else 'Unstab
 
 ```text
 =============================
-§5.2.9.1 Master Equation
+§5.2.9.2 Master Equation
 =============================
 Constants:
   Λ (Vacuum Drive):    0.015625
@@ -2686,11 +2686,11 @@ Stability Analysis:
 The calculation demonstrates that the driven Master Equation possesses a unique stable fixed point at $\rho^* \approx 0.037061$ with strictly negative Jacobian $J = -0.332922$, confirming local stability for **Macroscopic Evolution** <Ref id="5.2.2" label="§5.2.2" />.
 
 **In Plain English:**  
-Section 5.2.9.1 formalizes the properties of the QBD calculation regarding equation verification.
+Section 5.2.9.2 formalizes the properties of the QBD calculation regarding equation verification.
 
 ---
 
-### 5.2.9.2 Type-Theoretic Validation via Lean 4 and Mathlib {#5.2.9.2}
+### 5.2.9.3 Type-Theoretic Validation via Lean 4 and Mathlib {#5.2.9.3}
 
 :::note[**Lean 4 Encoding of Macroscopic Evolution via Birth-Death Generator Convergence Assembly**]
 :::
@@ -2764,7 +2764,7 @@ end QBDMathlib.Ch05
 The machine-checked proofs assemble the microscopic flux terms and jump-generator expansion to certify direct convergence of the birth-death generator to the macroscopic net flux. Rare-event large deviations remain outside this mean-field formal assembly. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying **Macroscopic Evolution** <Ref id="5.2.9" label="§5.2.9" />.
 
 **In Plain English:**  
-Section 5.2.9.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
+Section 5.2.9.3 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -3156,7 +3156,7 @@ Regime check: scalar drive stable (J < 0); empirically clustered tree rate in we
 ```
 
 **Conclusion:**
-The numerical evaluation establishes the quantitative separation between the driven continuum attractor ($\rho^* = 0.037061$, $J = -0.332922$), the symmetric-damping nucleation barrier ($\rho_c = 0.130034$, splitting under $\Lambda_0 = 2^{-6}$ into conjugate fixed points $0.052225$ and $0.077809$), and the unpumped undamped mean-field extinction ($\Delta = -28.300553 < 0$). Relative to the two-threshold contact process on binary trees <Cite id="A.138" label="(Pemantle, 1992)" /> <Cite id="A.107" label="(Liggett, 1996)" />, the bare tree branching parameter $\hat{\lambda} = 0.286380$ lies below $\lambda_{c1} = 0.353553$ and enters the weak-survival interval $[\lambda_{c1}, \lambda_{c2}) = [0.353553, 0.750000)$ only when multiplied by the empirical clustering factor $1 + \kappa_{\mathrm{clust}} = 1.55$ ($\hat{\lambda}_{\mathrm{eff}} = 0.443889$), framing this placement as an empirical correspondence rather than a first-principles derivation.
+The numerical evaluation establishes the quantitative separation between the driven continuum attractor ($\rho^* = 0.037061$, $J = -0.332922$), the symmetric-damping nucleation barrier ($\rho_c = 0.130034$, splitting under $\Lambda_0 = 2^{-6}$ into conjugate fixed points $0.052225$ and $0.077809$), and the unpumped undamped mean-field extinction ($\Delta = -28.300553 < 0$). Relative to the two-threshold contact process on binary trees <Cite id="A.144" label="(Pemantle, 1992)" /> <Cite id="A.112" label="(Liggett, 1996)" />, the bare tree branching parameter $\hat{\lambda} = 0.286380$ lies below $\lambda_{c1} = 0.353553$ and enters the weak-survival interval $[\lambda_{c1}, \lambda_{c2}) = [0.353553, 0.750000)$ only when multiplied by the empirical clustering factor $1 + \kappa_{\mathrm{clust}} = 1.55$ ($\hat{\lambda}_{\mathrm{eff}} = 0.443889$), framing this placement as an empirical correspondence rather than a first-principles derivation.
 
 **In Plain English:**  
 Section 5.3.4.1 formalizes the properties of the QBD calculation regarding constitutive analytical priors verification.
@@ -3719,7 +3719,7 @@ Section 5.4.5 formalizes the properties of the QBD proof regarding vacuum stabil
 
 ---
 
-### 5.4.5.1 Type-Theoretic Validation via Lean 4 and Mathlib {#5.4.5.1}
+### 5.4.5.2 Type-Theoretic Validation via Lean 4 and Mathlib {#5.4.5.2}
 
 :::note[**Lean 4 Encoding of Vacuum Stability via Certified Equilibrium Bracket and Global Attraction**]
 :::
@@ -3854,7 +3854,7 @@ end QBDMathlib.Ch05
 The machine-checked proofs certify that the reference equilibrium lies strictly inside $0.03706 < \rho^* < 0.03707$, has negative Jacobian derivative, and globally attracts every nonnegative solution of the reference scalar equation. Finite-size stochastic fluctuations remain outside this deterministic ODE assembly. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying the stability synthesis of **Vacuum Stability** <Ref id="5.4.5" label="§5.4.5" />.
 
 **In Plain English:**  
-Section 5.4.5.1 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
+Section 5.4.5.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -6015,11 +6015,11 @@ $$
 \frac{M}{c(\epsilon/3)^d}.
 $$
 
-The finitely many earlier finite spaces have finite covering numbers. Together with the diameter bound this yields uniform metric total boundedness and Gromov precompactness <Cite id="A.75" label="(Gromov, 1981)" />.
+The finitely many earlier finite spaces have finite covering numbers. Together with the diameter bound this yields uniform metric total boundedness and Gromov precompactness <Cite id="A.76" label="(Gromov, 1981)" />.
 
 **II. Measured Subsequences**
 
-Along a Gromov-Hausdorff convergent subsequence, embed the spaces and their limit in a common compact metric space with Hausdorff convergence <Cite id="A.61" label="(Fukaya, 1987)" />. The uniform total mass bound gives a further weakly convergent measure subsequence. The limiting measure $\mu$ is supported on the metric limit $X$, since each closed subset a positive distance from $X$ has a neighborhood with zero mass for all sufficiently large indices.
+Along a Gromov-Hausdorff convergent subsequence, embed the spaces and their limit in a common compact metric space with Hausdorff convergence <Cite id="A.62" label="(Fukaya, 1987)" />. The uniform total mass bound gives a further weakly convergent measure subsequence. The limiting measure $\mu$ is supported on the metric limit $X$, since each closed subset a positive distance from $X$ has a neighborhood with zero mass for all sufficiently large indices.
 
 **III. Limit Ball Bounds**
 
@@ -6064,7 +6064,7 @@ Section 5.5.11 formalizes the properties of the QBD proof regarding geometric we
 
 ---
 
-### 5.5.11.1 Type-Theoretic Validation via Lean 4 and Mathlib {#5.5.11.1}
+### 5.5.11.2 Type-Theoretic Validation via Lean 4 and Mathlib {#5.5.11.2}
 
 :::note[**Lean 4 Encoding of Geometric Well-Posedness via Precompactness, Limit Support, and Hausdorff Dimension**]
 :::
@@ -6359,6 +6359,6 @@ end QBDMathlib.Ch05
 The machine-checked proofs establish uniform finite ball-cover bounds, measured geometric precompactness, and the end-to-end geometric well-posedness theorem producing a common compact realization and weakly convergent subsequence whose limit measure matches the Hausdorff limit support, preserves two-sided ball bounds, and has Hausdorff dimension $d$. Smooth Riemannian curvature convergence remains outside this metric-measure assembly. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying the geometric well-posedness claims of **Geometric Well-Posedness** <Ref id="5.5.11" label="§5.5.11" />.
 
 **In Plain English:**  
-Section 5.5.11.1 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
+Section 5.5.11.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---

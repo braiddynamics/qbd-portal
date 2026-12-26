@@ -39,13 +39,19 @@ This table defines the standard notation used throughout the Quantum Braid Dynam
 | $U_0$ | Specified initial state indexed by $t_L = 0$ on a trajectory | [§1.3.3](/monograph/rules/ontology/1.3/#1.3.3) |
 | $U_{t_L}$ | Global state of the universe at step $t_L$ | [§1.3.3](/monograph/rules/ontology/1.3/#1.3.3) |
 | $\mathcal{U}$ | Universal Evolution Operator | [§1.3.3](/monograph/rules/ontology/1.3/#1.3.3) |
+| $\Psi$ | Wavefunction in canonical quantum gravity heuristic analogies | [§1.3.3.1](/monograph/rules/ontology/1.3/#1.3.3.1) |
+| $\Lambda, \rho_\Lambda$ | Cosmological constant and vacuum energy density $\rho_\Lambda = c^4\Lambda/(8\pi G)$ | [§1.3.3.3](/monograph/rules/ontology/1.3/#1.3.3.3) |
+| $\mathcal{T}_{\mathrm{UMG}}$ | Accumulated four-volume unimodular time in Henneaux-Teitelboim gravity | [§1.3.3.3](/monograph/rules/ontology/1.3/#1.3.3.3) |
 | $M_{\mathrm{st}}$ | Number of available present states in the history encoding | [§1.3.4](/monograph/rules/ontology/1.3/#1.3.4) |
+| $K$ | Branch depth of comb or binary continuing-prefix history encodings | [§1.3.4](/monograph/rules/ontology/1.3/#1.3.4) |
 | $A_t$ | Number of binary addition trials at tick $t$ | [§1.3.5](/monograph/rules/ontology/1.3/#1.3.5) |
 | $C_t$ | Number of old triangles with deletion trials at tick $t$ | [§1.3.5](/monograph/rules/ontology/1.3/#1.3.5) |
 | $T$ | Discrete tick horizon in asymptotic entropy bounds | [§1.3.5](/monograph/rules/ontology/1.3/#1.3.5) |
 | $O(\cdot)$ | Big O notation (asymptotic growth) | [§1.3.5](/monograph/rules/ontology/1.3/#1.3.5) |
 | $\Xi_t$ | Realized list of local update choices at tick $t$ | [§1.3.5.1](/monograph/rules/ontology/1.3/#1.3.5.1) |
+| $S_g$ | Product outcome space of update trials in frozen snapshot $g$ | [§1.3.5.1](/monograph/rules/ontology/1.3/#1.3.5.1) |
 | $H_S$ | Shannon entropy in bits | [§1.3.5.1](/monograph/rules/ontology/1.3/#1.3.5.1) |
+| $d_{\mathrm{in}}(w), d_{\mathrm{out}}(w)$ | Incoming and outgoing vertex degrees at vertex $w$ | [§1.3.5.1](/monograph/rules/ontology/1.3/#1.3.5.1) |
 | $P_2(G_t)$ | Count of supporting directed 2-paths in snapshot $G_t$ | [§1.3.5.1](/monograph/rules/ontology/1.3/#1.3.5.1) |
 | $\Delta$ | Maximum vertex degree bound in snapshot entropy estimates | [§1.3.5.1](/monograph/rules/ontology/1.3/#1.3.5.1) |
 | $\mathcal E_t$ | Cumulative set of creation occurrences through tick $t$ | [§1.3.6](/monograph/rules/ontology/1.3/#1.3.6) |
@@ -112,7 +118,7 @@ This table defines the standard notation used throughout the Quantum Braid Dynam
 | $V_{even}, V_{odd}$ | Vertex partitions based on depth parity | [§3.1.2](/monograph/rules/architecture/3.1/#3.1.2) |
 | $G_0$ | The Initial State (Vacuum) at $t_L=0$ | [§3.1.3](/monograph/rules/architecture/3.1/#3.1.3) |
 | $V_0, E_0$ | Vertex and Edge sets of the Initial State | [§3.1.3](/monograph/rules/architecture/3.1/#3.1.3) |
-| $\operatorname{Aut}(G)$ | Automorphism group of graph $G$ | [§3.1.8.2](/monograph/rules/architecture/3.1/#3.1.8.2) |
+| $\operatorname{Aut}(G)$ | Automorphism group of graph $G$ | [§3.1.7.2](/monograph/rules/architecture/3.1/#3.1.7.2) |
 | $k_{\mathrm{deg}}$ | Internal coordination number (Regular Bethe Fragment) | [§3.2.1](/monograph/rules/architecture/3.2/#3.2.1) |
 | $\mathcal{O}(G; \lambda)$ | Structural Optimality Score | [§3.2.10](/monograph/rules/architecture/3.2/#3.2.10) |
 | $\lambda$ | Weighting parameter for optimality score | [§3.2.10](/monograph/rules/architecture/3.2/#3.2.10) |

@@ -1,4 +1,4 @@
-Grid Distance and Graph Conductance (Section 15.1.8.1)
+Grid Distance and Graph Conductance (Section 15.1.8.2)
 ================================================================================
 Grid Size (L x L)  | Spatial d_bulk  | Topological d_topo   | Bridge Edges (k) | Eff Conductance G_eff
 ----------------------------------------------------------------------------------------

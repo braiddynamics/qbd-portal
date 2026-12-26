@@ -1,7 +1,7 @@
 import pandas as pd
 
 def verify_full_mass_hierarchy():
-    print("--- §7.4.6.1 Generational Mass Hierarchy ---")
+    print("--- §7.4.6.2 Generational Mass Hierarchy ---")
     
     # 1. Constants
     # Mass Constant (kappa_m) anchored to Electron

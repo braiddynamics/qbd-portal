@@ -988,7 +988,7 @@ Section 6.1.6 formalizes the properties of the QBD proof regarding particle nece
 
 ---
 
-### 6.1.6.1 Type-Theoretic Validation via Lean 4 and Mathlib {#6.1.6.1}
+### 6.1.6.2 Type-Theoretic Validation via Lean 4 and Mathlib {#6.1.6.2}
 
 :::note[**Lean 4 Encoding of Particle Necessity via Tripartite Local Irreducibility and Drift Synthesis**]
 :::
@@ -1096,7 +1096,7 @@ end QBDMathlib.Ch06
 The machine-checked proofs assemble trivial-sector reduction, super-equilibrium negative drift, tripartite invariant obstructions, and direct tripartite local irreducibility to certify that persistence against local reduction requires non-trivial topological invariants. Constructing the graph-to-embedding functor and identifying protected sectors with physical fermions remain outside this formal assembly. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying **Particle Necessity** <Ref id="6.1.6" label="§6.1.6" />.
 
 **In Plain English:**  
-Section 6.1.6.1 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
+Section 6.1.6.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -1912,7 +1912,7 @@ Section 6.2.7 formalizes the properties of the QBD proof regarding tripartite br
 
 ---
 
-### 6.2.7.1 Type-Theoretic Validation via Lean 4 and Mathlib {#6.2.7.1}
+### 6.2.7.2 Type-Theoretic Validation via Lean 4 and Mathlib {#6.2.7.2}
 
 :::note[**Lean 4 Encoding of Tripartite Braid Theorem via Non-Abelian Threshold and Weight Optimality**]
 :::
@@ -1991,7 +1991,7 @@ end QBDMathlib.Ch06
 The machine-checked proofs establish that three is the smallest non-abelian Artin strand count and the unique Boltzmann-weight maximizer among strand-connected configurations under equal multiplicity and positive crossing cost. Physical fermion identification and explicit gauge-codespace realizations remain outside this formal assembly. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying **Tripartite Braid Theorem** <Ref id="6.2.7" label="§6.2.7" />.
 
 **In Plain English:**  
-Section 6.2.7.1 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
+Section 6.2.7.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -2654,7 +2654,7 @@ Section 6.3.7 formalizes the properties of the QBD proof regarding topological m
 
 ---
 
-### 6.3.7.1 Type-Theoretic Validation via Lean 4 and Mathlib {#6.3.7.1}
+### 6.3.7.2 Type-Theoretic Validation via Lean 4 and Mathlib {#6.3.7.2}
 
 :::note[**Lean 4 Encoding of Topological Mass via Free-Energy Complexity Synthesis**]
 :::
@@ -2757,7 +2757,7 @@ end QBDMathlib.Ch06
 The machine-checked proofs derive the exact one-state topological mass decomposition into linear crossing and quadratic torsional terms, confirm binomial twist-pair identities, and certify asymptotic convergence of the relative free-energy ratio for positive braid words under polynomial multiplicity. Identifying the converted free-energy functional with physical inertial mass remains outside this formal assembly. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying **Topological Mass** <Ref id="6.3.7" label="§6.3.7" />.
 
 **In Plain English:**  
-Section 6.3.7.1 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
+Section 6.3.7.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---
 
@@ -3273,7 +3273,7 @@ Type-theoretic certification of the real traversal step bounds, exponential unwi
 
 1.  **Model:** Real-progress escape paths with bounded per-step advance, positive energy-increment lists, logarithmic horizon functions, and local edit-chain acceptance weights represent stochastic unwinding suppression.
 2.  **Certified Claims:** The module certifies the real step-count lower bound for bounded-advance traversals, exponential suppression of single-path escape weights in barrier length, domination of signed thermal peak gains by positive energy increments, strict asymptotic dominance of linear complexity over logarithmic horizons, and exponential decay in $|w|$ for local edit chains ending at zero writhe in **Global Unwinding Barrier** <Ref id="6.4.4.1" label="§6.4.4.1" />.
-3.  **Scope Boundary:** Path-level exponential bounds consume conditional step acceptance weights for each prescribed traversal. Summing over multiple escape channels and repeated attempts is assembled separately in **Type-Theoretic Validation via Lean 4 and Mathlib** <Ref id="6.4.5.1" label="§6.4.5.1" />.
+3.  **Scope Boundary:** Path-level exponential bounds consume conditional step acceptance weights for each prescribed traversal. Summing over multiple escape channels and repeated attempts is assembled separately in **Type-Theoretic Validation via Lean 4 and Mathlib** <Ref id="6.4.5.2" label="§6.4.5.2" />.
 
 ```lean
 module
@@ -3453,7 +3453,7 @@ Section 6.4.5 formalizes the properties of the QBD proof regarding architectural
 
 ---
 
-### 6.4.5.1 Type-Theoretic Validation via Lean 4 and Mathlib {#6.4.5.1}
+### 6.4.5.2 Type-Theoretic Validation via Lean 4 and Mathlib {#6.4.5.2}
 
 :::note[**Lean 4 Encoding of Architectural Stability via Escape-Channel Union Bounds and WKB Rates**]
 :::
@@ -3590,6 +3590,6 @@ end QBDMathlib.Ch06
 The machine-checked proofs assemble protected-word invariance, local horizon limits, multi-channel escape union bounds, summed WKB rate envelopes, repeated-attempt bounds, and the writhe-indexed escape bound $\min(1, K e^{-\varepsilon |w|})$. Continuum non-perturbative instanton dynamics remain outside this finite-covering assembly. The Lean 4 and Mathlib kernel accepts all closed proof terms using only standard axioms, certifying **Architectural Stability** <Ref id="6.4.5" label="§6.4.5" />.
 
 **In Plain English:**  
-Section 6.4.5.1 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
+Section 6.4.5.2 formalizes the properties of the QBD type-theoretic regarding validation via lean 4 and mathlib.
 
 ---

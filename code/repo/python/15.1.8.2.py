@@ -2,8 +2,8 @@ import networkx as nx
 import numpy as np
 
 def verify_distance_gap():
-    """§15.1.8.1: compare bulk hop distance d_bulk, topological d_topo, and weighted graph conductance G_eff."""
-    print("Grid Distance and Graph Conductance (Section 15.1.8.1)")
+    """§15.1.8.2: compare bulk hop distance d_bulk, topological d_topo, and weighted graph conductance G_eff."""
+    print("Grid Distance and Graph Conductance (Section 15.1.8.2)")
     print("=" * 80)
 
     grid_sizes = [4, 8, 12, 16, 20]

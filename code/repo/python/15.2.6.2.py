@@ -2,8 +2,8 @@ import numpy as np
 from scipy.optimize import minimize
 
 def verify_chsh_violation():
-    """§15.2.6.1: optimize CHSH parameter S vs entanglement angle phi (classical bound 2 vs Tsirelson 2*sqrt(2))."""
-    print("§15.2.6.1 CHSH Score Verification")
+    """§15.2.6.2: optimize CHSH parameter S vs entanglement angle phi (classical bound 2 vs Tsirelson 2*sqrt(2))."""
+    print("§15.2.6.2 CHSH Score Verification")
     print("=" * 80)
 
     phi_angles = [0.0, np.pi/12, np.pi/8, np.pi/6, np.pi/4]

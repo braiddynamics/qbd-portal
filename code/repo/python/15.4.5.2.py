@@ -1,8 +1,8 @@
 import numpy as np
 
 def sample_braid_translation_lengths():
-    """§15.4.5.1: Measure translation lengths of sampled freely reduced braid words."""
-    print("Braid Word Translation Length (Section 15.4.5.1)")
+    """§15.4.5.2: Measure translation lengths of sampled freely reduced braid words."""
+    print("Braid Word Translation Length (Section 15.4.5.2)")
     print("=" * 80)
 
     # Use the two-shear representation B_4 -> B_3 -> SL(2, Z).

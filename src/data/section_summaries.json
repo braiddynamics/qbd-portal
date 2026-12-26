@@ -101,7 +101,7 @@
   },
   "3.3": {
     "id": "3.3",
-    "title": "Only Maximal Parallelism Preserves Vacuum Symmetry",
+    "title": "Orbit-Invariant Parallelism Preserves Vacuum Symmetry",
     "summary": "Proves that only maximal parallel updates preserve the global automorphism symmetries of the pre-geometric tree."
   },
   "3.4": {
@@ -111,7 +111,7 @@
   },
   "3.5": {
     "id": "3.5",
-    "title": "Fault-Tolerance (QECC)",
+    "title": "Diagonal Occupancy Embedding and Syndrome Readout",
     "summary": "Establishes a rigorous isomorphism between the emergent graph and topological stabilizer codes to protect logical data."
   },
   "3.6": {

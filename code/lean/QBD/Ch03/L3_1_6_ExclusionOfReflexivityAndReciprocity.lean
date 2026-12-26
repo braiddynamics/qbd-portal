@@ -1,6 +1,6 @@
 module
 
-public import QBD.Ch03.L3_1_6_ExclusionOfCyclicPaths
+public import QBD.Ch03.L3_1_5_ExclusionOfCyclicPaths
 
 @[expose] public section
 
