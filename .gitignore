@@ -61,3 +61,5 @@ Thumbs.db
 
 # Untracked research workspace
 /research/
+# Local design previews
+/preview/
