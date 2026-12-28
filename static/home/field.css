@@ -7,8 +7,8 @@
 #site #paper :is(.stage .primary,.caption button,.switches button,#menu):hover{
   padding:0;border:0;background:none;border-radius:0;color:var(--ink)
 }
-#site #paper .switches :is(#light,#pause){padding:10px}
-#site #paper .switches :is(#light,#pause):hover{padding:10px;color:var(--accent);transform:scale(1.1)}
+#site #paper .switches #pause{padding:10px}
+#site #paper .switches #pause:hover{padding:10px;color:var(--accent);transform:scale(1.1)}
 #paper #menu{min-width:55px}
 #paper .stage .actions a,#paper #reshape,.emergence a{position:relative;text-decoration:none;min-height:42px;display:inline-flex;align-items:center;font-weight:500}
 #paper .stage .actions a{font-size:16px}

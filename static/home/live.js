@@ -135,7 +135,7 @@ window.connectAsk=({panel,turns,film})=>{
         'The answer didn’t finish. Please try again.';
       add(links,'button','Try again').onclick=()=>{if(!active)document.querySelector('#question').value=question;else return;document.querySelector('#askForm').requestSubmit()};
       add(links,'button','Watch the videos ↓').onclick=()=>film.go(0);
-      add(links,'a','Read the monograph ↗').href='/monograph/abstract';
+      add(links,'a','Read the monograph ↗').href='/monograph/';
       links.hidden=false;
     }finally{
       dots.remove();

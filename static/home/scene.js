@@ -727,13 +727,10 @@ function mountAsk(hero){
 
 const reduce = matchMedia('(prefers-reduced-motion: reduce)');
 let paused=reduce.matches;
-const themeKey='qbd-ask-night';
-let night=true;
-try{night=JSON.parse(localStorage.getItem(themeKey)??String(night))}catch{}
+const night=true;
 let dispose=()=>{}, paint=()=>{};
 function controls(){
   const paper=$('#paper');
-  paper.classList.toggle('night',night);
   paper.classList.toggle('still',paused);
   const icon=d=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="'+d+'"/></svg>';
   const control=(id,name,d)=>{
@@ -742,9 +739,6 @@ function controls(){
     el.setAttribute('aria-label',name);
     el.innerHTML=icon(d);
   };
-  control('#light',night?'Switch to Journal light':'Switch to Atlas dark',night?
-    'M17 12a5 5 0 1 1-10 0a5 5 0 1 1 10 0M12 1v2M12 21v2M1 12h2M21 12h2M4 4l1.5 1.5M18.5 18.5L20 20M4 20l1.5-1.5M18.5 5.5L20 4':
-    'M20 15A9 9 0 0 1 9 3a9.2 9.2 0 1 0 11 12Z');
   control('#pause',paused?'Resume motion':'Pause motion',paused?'M6 4L20 12L6 20Z':'M8 5v14M16 5v14');
 
   document.querySelectorAll('main svg').forEach(s=>paused?s.pauseAnimations():s.unpauseAnimations());
@@ -975,7 +969,6 @@ function knot(canvas,mini){
 }
 
 
-$('#light').onclick=()=>{night=!night;try{localStorage.setItem(themeKey,JSON.stringify(night))}catch{}controls()};
 $('#pause').onclick=()=>{paused=!paused;controls()};
 controls();
 knot($('.stage canvas'),false);

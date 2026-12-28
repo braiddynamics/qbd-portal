@@ -172,6 +172,7 @@ const config: Config = {
 
   themeConfig: {
     image: 'img/qbd-social-card.png',
+    colorMode: {defaultMode: 'light', respectPrefersColorScheme: false},
 
     navbar: {
       hideOnScroll: true,
@@ -180,8 +181,7 @@ const config: Config = {
       logo: { alt: 'QBD Logo', src: 'img/logo.png' },
       items: [
         {
-          type: 'docSidebar',
-          sidebarId: 'tutorialSidebar',
+          to: '/monograph/',
           position: 'left',
           label: 'Table of Contents',
         },
