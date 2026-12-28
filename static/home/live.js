@@ -6,7 +6,7 @@ function recordingOff(){
 window.showAskPolicy=async()=>{
   let sections;
   try {
-    sections=await (await fetch('/home/policy.json')).json();
+    sections=await (await fetch(new URL('./policy.json',import.meta.url))).json();
   } catch { window.top.location.href='/data-policy'; return; }
   const dialog=add(document.querySelector('#paper'),'dialog','');
   dialog.id='askPolicy';

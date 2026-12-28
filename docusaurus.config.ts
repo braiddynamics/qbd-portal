@@ -1,4 +1,5 @@
-import {copyFile} from 'node:fs/promises';
+import {createHash} from 'node:crypto';
+import {mkdir, readFile, readdir, writeFile} from 'node:fs/promises';
 import {join} from 'node:path';
 import type { Config } from '@docusaurus/types';
 import type * as Preset from '@docusaurus/preset-classic';
@@ -143,8 +144,26 @@ const config: Config = {
   plugins: [
     () => ({
       name: 'qbd-home',
-      async postBuild({outDir}: {outDir: string}) {
-        await copyFile(join(outDir, 'home', 'index.html'), join(outDir, 'index.html'));
+      async postBuild({outDir, siteDir}: {outDir: string; siteDir: string}) {
+        // Keep the HTML and all relative module imports on the same release,
+        // even when a browser still has the previous scripts cached.
+        const source = join(siteDir, 'static', 'home');
+        const files = (await readdir(source)).sort();
+        const hash = createHash('sha256');
+        const assets = new Map<string, Buffer>();
+        for (const name of files) {
+          const data = await readFile(join(source, name));
+          hash.update(name).update(data);
+          if (name !== 'index.html') assets.set(name, data);
+        }
+        const version = hash.digest('hex').slice(0, 16);
+        const dir = join(outDir, 'home', version);
+        await mkdir(dir, {recursive: true});
+        for (const [name, data] of assets) await writeFile(join(dir, name), data);
+        const template = await readFile(join(source, 'index.html'), 'utf8');
+        const html = template.replaceAll('="/home/', `="/home/${version}/`);
+        await writeFile(join(outDir, 'home', 'index.html'), html);
+        await writeFile(join(outDir, 'index.html'), html);
       },
     }),
     papersAssetsPlugin,
