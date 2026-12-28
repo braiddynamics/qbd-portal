@@ -25,7 +25,7 @@
   },
   {
     "title": "Storage and retention",
-    "body": "Our local research database can include timestamps, sources, model details, response times and feedback. The default retention period is 365 days per exchange. We do not collect IP addresses for this database. During private testing, temporary diagnostic files may also contain questions, retrieved material and answers. Cloudflare can process network information for delivery and rate limiting. Discord and Cloudflare have their own data practices."
+    "body": "Our local research database can include timestamps, sources, model details, response times and feedback. The default retention period is 365 days per exchange. We do not collect IP addresses for this database. While we tune Ask QBD, separate diagnostic logs on our computer can store complete model prompts and responses, including your question, conversation context, retrieved passages and the answer. These files rotate by size, with up to three files of about 8 MiB per log. Turning off website recording also excludes your future message content from these logs. Cloudflare can process network information for delivery and rate limiting. Discord and Cloudflare have their own data practices."
   },
   {
     "title": "Your choices",
