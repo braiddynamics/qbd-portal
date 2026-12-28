@@ -8,7 +8,8 @@ import {range} from './range';
 const label = text => `<div class="label">${text}</div>`;
 export function createSpectrum(main){
   const $ = selector => main.querySelector(selector);
-  let paused=false,night=false;
+  let paused=false;
+  const night=true;
   const families=['Up-type quarks','Down-type quarks','Charged leptons','Neutrinos'];
   const names=['Up','Charm','Top','Gluon','Pentaribbon','Down','Strange','Bottom','Photon','Tripartite','Electron','Muon','Tau','Z boson','Higgs','Electron ν','Muon ν','Tau ν','W boson','Vacuum'];
   const slug=p=>p.name.toLowerCase().replaceAll(' ','-');
@@ -104,8 +105,6 @@ export function createSpectrum(main){
     let selected=fromHash();
     const preference=window.matchMedia('(prefers-reduced-motion: reduce)');
     paused=preference.matches;
-    const root=document.documentElement;
-    night=root.dataset.theme==='dark';
     if(selected<0)selected=10;
     let current=-1,hoverTimer;
     const art=sculpture($('.orbit'),()=>selected,syncMotion);
@@ -175,8 +174,6 @@ export function createSpectrum(main){
     }
     $('#spectrumMotion').onclick=()=>{paused=!paused;syncMotion()};
     const motionChanged=()=>{paused=preference.matches;syncMotion()};
-    const theme=new MutationObserver(()=>{night=root.dataset.theme==='dark';art.wake()});
-    theme.observe(root,{attributes:true,attributeFilter:['data-theme']});
     const hashChanged=()=>{const i=fromHash();select(i<0?10:i,false)};
     window.addEventListener('hashchange',hashChanged);
     preference.addEventListener('change',motionChanged);
@@ -211,7 +208,6 @@ export function createSpectrum(main){
       clearTimeout(hoverTimer);
       window.removeEventListener('hashchange',hashChanged);
       preference.removeEventListener('change',motionChanged);
-      theme.disconnect();
       art.stop();
     };
   }

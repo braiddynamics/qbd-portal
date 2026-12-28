@@ -197,10 +197,12 @@ const config: Config = {
       hideOnScroll: true,
       style: 'dark',
       title: 'QBD',
-      logo: { alt: 'QBD Logo', src: 'img/logo.png' },
+      logo: { alt: '', src: 'img/qbd-braid.svg' },
       items: [
+        { to: '/', label: 'Overview', position: 'left', activeBaseRegex: '^/$' },
         {
           to: '/monograph/',
+          activeBaseRegex: '^/monograph(?:/(?!download(?:/|$))|$)',
           position: 'left',
           label: 'Table of Contents',
         },

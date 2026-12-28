@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="24 0 152 220" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <style>
+    .signal {stroke-dasharray:11 89; animation:travel 3.8s linear infinite}
+    @keyframes travel {to {stroke-dashoffset:-100}}
+    @media (prefers-reduced-motion:reduce) {.signal {animation:none}}
+  </style>
+  <path d="M100 200V160C100 140 150 140 150 120V20" stroke="#44d5c5" stroke-width="9"/>
+  <path d="M100 200V160C100 140 150 140 150 120V20" stroke="#ffb151" stroke-width="9" class="signal" pathLength="100" style="animation-delay:-0.0s"/>
+  <path d="M50 200V100C50 80 100 80 100 60V20" stroke="#ffb151" stroke-width="9"/>
+  <path d="M50 200V100C50 80 100 80 100 60V20" stroke="#ab9eff" stroke-width="9" class="signal" pathLength="100" style="animation-delay:-0.76s"/>
+  <path d="M150 200V160C150 140 100 140 100 120V100C100 80 50 80 50 60V20" stroke="#050d1b" stroke-width="24"/>
+  <path d="M150 200V160C150 140 100 140 100 120V100C100 80 50 80 50 60V20" stroke="#ab9eff" stroke-width="9"/>
+  <path d="M150 200V160C150 140 100 140 100 120V100C100 80 50 80 50 60V20" stroke="#44d5c5" stroke-width="9" class="signal" pathLength="100" style="animation-delay:-1.52s"/>
+  <circle cx="50" cy="20" r="7" fill="#050d1b" stroke="#44d5c5" stroke-width="6"/>
+  <circle cx="100" cy="20" r="7" fill="#050d1b" stroke="#ffb151" stroke-width="6"/>
+  <circle cx="150" cy="20" r="7" fill="#050d1b" stroke="#ab9eff" stroke-width="6"/>
+  <circle cx="50" cy="200" r="7" fill="#050d1b" stroke="#44d5c5" stroke-width="6"/>
+  <circle cx="100" cy="200" r="7" fill="#050d1b" stroke="#ffb151" stroke-width="6"/>
+  <circle cx="150" cy="200" r="7" fill="#050d1b" stroke="#ab9eff" stroke-width="6"/>
+</svg>

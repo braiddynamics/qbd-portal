@@ -43,12 +43,12 @@ main{flex:1}
 @keyframes extend{from{background-size:0 6px}}
 @keyframes arrive{from{opacity:0;transform:translateY(9px)}}
 #paper.still *{transition:none!important}
-@container site (max-width:1090px){
+@container site (max-width:996px){
  #menu{display:block;margin-left:auto;order:2}
  #paper .switches{order:1;margin-left:auto}
  #paper #menu{margin-left:0}
  nav{display:none;order:3;width:100%}
- nav.open{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+ nav.open{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
 }
 @container site (max-width:740px){
  #paper .stage{flex-direction:column;align-items:stretch;padding-inline:6%;min-height:0}

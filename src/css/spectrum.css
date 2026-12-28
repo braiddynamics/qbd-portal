@@ -1,12 +1,9 @@
-/* Keep the two spectrum palettes and the explorer's typography local to this route. */
+/* The instrument keeps its own palette without changing the reading theme. */
 #qbd-spectrum {
   container: site / inline-size;
-  --bg:#fcfaf5; --field:#edf4ef; --accent:#006e65; --ink:#102927; --muted:#435654;
-  --line:#c8cdc4; --r1:#d45522;
+  color-scheme:dark;
   background:var(--bg); color:var(--ink); font:16px/1.6 "Segoe UI",Arial,sans-serif;
   overflow-wrap:anywhere;
-}
-[data-theme="dark"] #qbd-spectrum {
   --bg:#050d1b; --field:#0b1c2c; --line:#253649; --ink:#f1f6ff;
   --accent:#80e5df; --muted:#b2c4e2; --r1:#ffb151;
 }
@@ -29,16 +26,11 @@
 #qbd-spectrum #spectrumMotion:hover{color:var(--accent);text-decoration:underline}
 #qbd-spectrum dt{font-weight:400}
 #qbd-spectrum dd{padding:0}
-#qbd-spectrum .spectra [data-tone="1"]{--tone:#1d65ad}
-#qbd-spectrum .spectra [data-tone="2"]{--tone:#037663}
-#qbd-spectrum .spectra [data-tone="3"]{--tone:#7751aa}
-#qbd-spectrum .spectra [data-tone="4"]{--tone:#b7304d}
-#qbd-spectrum .spectra [data-tone="5"]{--tone:#a3530a}
-[data-theme="dark"] #qbd-spectrum .spectra [data-tone="1"]{--tone:#79b8ff}
-[data-theme="dark"] #qbd-spectrum .spectra [data-tone="2"]{--tone:#59e6bf}
-[data-theme="dark"] #qbd-spectrum .spectra [data-tone="3"]{--tone:#c2a4ff}
-[data-theme="dark"] #qbd-spectrum .spectra [data-tone="4"]{--tone:#ff818d}
-[data-theme="dark"] #qbd-spectrum .spectra [data-tone="5"]{--tone:#ffc169}
+#qbd-spectrum .spectra [data-tone="1"]{--tone:#79b8ff}
+#qbd-spectrum .spectra [data-tone="2"]{--tone:#59e6bf}
+#qbd-spectrum .spectra [data-tone="3"]{--tone:#c2a4ff}
+#qbd-spectrum .spectra [data-tone="4"]{--tone:#ff818d}
+#qbd-spectrum .spectra [data-tone="5"]{--tone:#ffc169}
 #qbd-spectrum .specStage{display:grid;grid-template-columns:45% 55%;grid-template-rows:auto auto;align-content:center;padding:34px 0 42px;min-height:min(820px,88svh);position:relative}
 #qbd-spectrum .specTitle{align-self:end;z-index:1;pointer-events:none}
 #qbd-spectrum .specTitle h1{font-size:clamp(58px,6.1cqw,86px);line-height:.94;margin:18px 0 30px}
