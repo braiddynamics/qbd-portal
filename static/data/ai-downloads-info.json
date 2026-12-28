@@ -10758,1391 +10758,1370 @@
     ],
     "model": [
       {
+        "folder": "model",
+        "name": "__init__.py",
+        "url": "/downloads/code/model/__init__.py",
+        "estimated_tokens": 321,
+        "description": "Initializes the shared QBD simulation library.",
+        "type": "code",
+        "file_size_bytes": 869,
+        "output_url": null
+      },
+      {
+        "folder": "model",
         "name": "braids.py",
         "url": "/downloads/code/model/braids.py",
-        "file_size_bytes": 6487,
-        "estimated_tokens": 2398,
+        "estimated_tokens": 2396,
+        "description": "Represents topological braids and fermion states in the shared model.",
         "type": "code",
-        "description": "Source code for braids.py."
+        "file_size_bytes": 6487,
+        "output_url": null
       },
       {
+        "folder": "model",
         "name": "config.py",
         "url": "/downloads/code/model/config.py",
-        "file_size_bytes": 3420,
         "estimated_tokens": 1230,
+        "description": "Physical constants, energy scales and default parameters for graph evolution.",
         "type": "code",
-        "description": "System configs, boundary conditions, and global physics constants."
+        "file_size_bytes": 3420,
+        "output_url": null
       },
       {
+        "folder": "model",
         "name": "dynamics.py",
         "url": "/downloads/code/model/dynamics.py",
-        "file_size_bytes": 13431,
-        "estimated_tokens": 4841,
+        "estimated_tokens": 4837,
+        "description": "Computes edge proposal rates and evolves graphs toward equilibrium.",
         "type": "code",
-        "description": "Core simulation of quantum braiding dynamics, vertex updates, and transition models."
+        "file_size_bytes": 13431,
+        "output_url": null
       },
       {
+        "folder": "model",
         "name": "geometry.py",
         "url": "/downloads/code/model/geometry.py",
-        "file_size_bytes": 6446,
-        "estimated_tokens": 2386,
+        "estimated_tokens": 2384,
+        "description": "Causal measures, Wasserstein distance and the discrete Einstein tensor.",
         "type": "code",
-        "description": "Source code for geometry.py."
+        "file_size_bytes": 6446,
+        "output_url": null
       },
       {
+        "folder": "model",
         "name": "graph_setup.py",
         "url": "/downloads/code/model/graph_setup.py",
-        "file_size_bytes": 3102,
         "estimated_tokens": 1114,
+        "description": "Constructs the initial vacuum graph and injects an energetic event.",
         "type": "code",
-        "description": "Initialization of the lattice graph, causal set creation, and adjacency lists."
+        "file_size_bytes": 3102,
+        "output_url": null
       },
       {
+        "folder": "model",
         "name": "observables.py",
         "url": "/downloads/code/model/observables.py",
-        "file_size_bytes": 2738,
-        "estimated_tokens": 980,
+        "estimated_tokens": 979,
+        "description": "Counts directed triangles and measures graph density and compliant sites.",
         "type": "code",
-        "description": "Calculating network observables, entanglement entropy, and graph-theoretical energy."
+        "file_size_bytes": 2738,
+        "output_url": null
       },
       {
+        "folder": "model",
         "name": "qecc.py",
         "url": "/downloads/code/model/qecc.py",
-        "file_size_bytes": 2377,
         "estimated_tokens": 855,
+        "description": "Measures local geometric stress on a selected set of graph nodes.",
         "type": "code",
-        "description": "Topological Quantum Error Correcting Code (QECC) calculations and estimators."
+        "file_size_bytes": 2377,
+        "output_url": null
       },
       {
+        "folder": "model",
         "name": "stabilizers.py",
         "url": "/downloads/code/model/stabilizers.py",
-        "file_size_bytes": 7258,
-        "estimated_tokens": 2681,
+        "estimated_tokens": 2678,
+        "description": "Computes classical stabilizers and their syndromes.",
         "type": "code",
-        "description": "Source code for stabilizers.py."
+        "file_size_bytes": 7258,
+        "output_url": null
       },
       {
+        "folder": "model",
         "name": "stress_energy.py",
         "url": "/downloads/code/model/stress_energy.py",
-        "file_size_bytes": 2664,
         "estimated_tokens": 986,
+        "description": "Computes the discrete stress-energy tensor from proposal rates.",
         "type": "code",
-        "description": "Source code for stress_energy.py."
+        "file_size_bytes": 2664,
+        "output_url": null
       },
       {
+        "folder": "model",
         "name": "utils.py",
         "url": "/downloads/code/model/utils.py",
-        "file_size_bytes": 3137,
-        "estimated_tokens": 1126,
+        "estimated_tokens": 1125,
+        "description": "Finds three-cycles and checks whether proposed graph changes are permissible.",
         "type": "code",
-        "description": "Helper methods for graph parsing, visualization export, and data conversion."
+        "file_size_bytes": 3137,
+        "output_url": null
       },
       {
+        "folder": "model",
         "name": "worldsheets.py",
         "url": "/downloads/code/model/worldsheets.py",
-        "file_size_bytes": 4292,
-        "estimated_tokens": 1584,
+        "estimated_tokens": 1583,
+        "description": "Tools for studying the string and worldsheet limit.",
         "type": "code",
-        "description": "Source code for worldsheets.py."
+        "file_size_bytes": 4292,
+        "output_url": null
       }
     ],
     "simulations": [
       {
+        "folder": "simulations",
         "name": "_runner_common.py",
         "url": "/downloads/code/simulations/_runner_common.py",
-        "file_size_bytes": 1359,
         "estimated_tokens": 503,
+        "description": "Shared helpers for library test runners.",
         "type": "code",
-        "description": "Source code for _runner_common.py."
+        "file_size_bytes": 1359,
+        "output_url": null
       },
       {
+        "folder": "simulations",
         "name": "find_vacuum.py",
         "url": "/downloads/code/simulations/find_vacuum.py",
-        "file_size_bytes": 10207,
-        "estimated_tokens": 3681,
+        "estimated_tokens": 3678,
+        "description": "Searches the model parameters for a physically viable vacuum.",
         "type": "code",
-        "description": "Simulated annealing and global path searches for stable vacuum structures."
+        "file_size_bytes": 10207,
+        "output_url": null
       },
       {
+        "folder": "simulations",
         "name": "run_braid_survival.py",
         "url": "/downloads/code/simulations/run_braid_survival.py",
-        "file_size_bytes": 7929,
-        "estimated_tokens": 2861,
+        "estimated_tokens": 2859,
+        "description": "Graph-level trivial cluster vs injected tripartite cycle survival.",
         "type": "code",
-        "description": "Source code for run_braid_survival.py."
+        "file_size_bytes": 7929,
+        "output_url": null
       },
       {
+        "folder": "simulations",
         "name": "run_confinement_on_vacuum.py",
         "url": "/downloads/code/simulations/run_confinement_on_vacuum.py",
-        "file_size_bytes": 5370,
-        "estimated_tokens": 1987,
+        "estimated_tokens": 1986,
+        "description": "Confinement-style path-cost scaling on an evolved vacuum graph.",
         "type": "code",
-        "description": "Source code for run_confinement_on_vacuum.py."
+        "file_size_bytes": 5370,
+        "output_url": null
       },
       {
+        "folder": "simulations",
         "name": "run_ensemble.py",
         "url": "/downloads/code/simulations/run_ensemble.py",
-        "file_size_bytes": 7609,
-        "estimated_tokens": 2750,
+        "estimated_tokens": 2747,
+        "description": "Runs an ensemble of simulations for statistical analysis.",
         "type": "code",
-        "description": "Parallelized execution coordinator for ensemble statistical network convergence."
+        "file_size_bytes": 7609,
+        "output_url": null
       },
       {
+        "folder": "simulations",
         "name": "run_flux_balance.py",
         "url": "/downloads/code/simulations/run_flux_balance.py",
-        "file_size_bytes": 5436,
-        "estimated_tokens": 1955,
+        "estimated_tokens": 1954,
+        "description": "Stress-energy flux time series on the shared library engine.",
         "type": "code",
-        "description": "Source code for run_flux_balance.py."
+        "file_size_bytes": 5436,
+        "output_url": null
       },
       {
+        "folder": "simulations",
         "name": "run_invariant_audit.py",
         "url": "/downloads/code/simulations/run_invariant_audit.py",
-        "file_size_bytes": 5491,
-        "estimated_tokens": 2032,
+        "estimated_tokens": 2031,
+        "description": "Invariant audit during library evolution.",
         "type": "code",
-        "description": "Source code for run_invariant_audit.py."
+        "file_size_bytes": 5491,
+        "output_url": null
       },
       {
+        "folder": "simulations",
         "name": "run_local_einstein_map.py",
         "url": "/downloads/code/simulations/run_local_einstein_map.py",
-        "file_size_bytes": 4879,
-        "estimated_tokens": 1807,
+        "estimated_tokens": 1805,
+        "description": "Local Einstein / stress correlation on equilibrated model graphs.",
         "type": "code",
-        "description": "Source code for run_local_einstein_map.py."
+        "file_size_bytes": 4879,
+        "output_url": null
       },
       {
+        "folder": "simulations",
         "name": "run_protocol_a_live.py",
         "url": "/downloads/code/simulations/run_protocol_a_live.py",
-        "file_size_bytes": 4268,
-        "estimated_tokens": 1580,
+        "estimated_tokens": 1578,
+        "description": "Protocol A via model.geometry + optional library-graph smoke.",
         "type": "code",
-        "description": "Source code for run_protocol_a_live.py."
+        "file_size_bytes": 4268,
+        "output_url": null
       },
       {
+        "folder": "simulations",
         "name": "run_vacuum_regression.py",
         "url": "/downloads/code/simulations/run_vacuum_regression.py",
-        "file_size_bytes": 4302,
-        "estimated_tokens": 1593,
+        "estimated_tokens": 1592,
+        "description": "Library regression lock for vacuum product.",
         "type": "code",
-        "description": "Source code for run_vacuum_regression.py."
+        "file_size_bytes": 4302,
+        "output_url": null
       },
       {
+        "folder": "simulations",
         "name": "run_validation_suite.py",
         "url": "/downloads/code/simulations/run_validation_suite.py",
-        "file_size_bytes": 2925,
         "estimated_tokens": 1082,
+        "description": "Orchestrate library validation runners.",
         "type": "code",
-        "description": "Source code for run_validation_suite.py."
+        "file_size_bytes": 2925,
+        "output_url": null
+      },
+      {
+        "folder": "simulations",
+        "name": "test.py",
+        "url": "/downloads/code/simulations/test.py",
+        "estimated_tokens": 1584,
+        "description": "Explores simulation constants and astronomical data in a plotting script.",
+        "type": "code",
+        "file_size_bytes": 4378,
+        "output_url": null
       }
     ],
     "repo": [
       {
-        "name": "10.2.9.1.py",
-        "url": "/downloads/code/repo/python/10.2.9.1.py",
-        "file_size_bytes": 1821,
-        "estimated_tokens": 657,
-        "type": "code",
-        "description": "Numerical simulation and algorithmic derivation verifying monograph section/equation 10.2.9.1."
-      },
-      {
-        "name": "10.3.5.2.py",
-        "url": "/downloads/code/repo/python/10.3.5.2.py",
-        "file_size_bytes": 610,
-        "estimated_tokens": 218,
-        "type": "code",
-        "description": "Numerical simulation and algorithmic derivation verifying monograph section/equation 10.3.5.2."
-      },
-      {
-        "name": "10.6.4.1.py",
-        "url": "/downloads/code/repo/python/10.6.4.1.py",
-        "file_size_bytes": 727,
+        "folder": "repo/python",
+        "name": "10.6.4.2.py",
+        "url": "/downloads/code/repo/python/10.6.4.2.py",
         "estimated_tokens": 255,
+        "title": "Hadamard Quench Verification",
+        "description": "Hadamard Quench Verification",
         "type": "code",
-        "description": "Numerical simulation and algorithmic derivation verifying monograph section/equation 10.6.4.1."
+        "file_size_bytes": 727,
+        "output_url": "/downloads/code/repo/python/outputs/10.6.4.2.txt"
       },
       {
-        "name": "10.8.9.1.py",
-        "url": "/downloads/code/repo/python/10.8.9.1.py",
-        "file_size_bytes": 939,
-        "estimated_tokens": 334,
+        "folder": "repo/python",
+        "name": "10.9.4.2.py",
+        "url": "/downloads/code/repo/python/10.9.4.2.py",
+        "estimated_tokens": 3228,
+        "title": "Solovay-Kitaev Verification",
+        "description": "Solovay-Kitaev Verification",
         "type": "code",
-        "description": "Numerical simulation and algorithmic derivation verifying monograph section/equation 10.8.9.1."
-      },
-      {
-        "name": "10.9.4.1.py",
-        "url": "/downloads/code/repo/python/10.9.4.1.py",
         "file_size_bytes": 8728,
-        "estimated_tokens": 3231,
-        "type": "code",
-        "description": "Numerical simulation and algorithmic derivation verifying monograph section/equation 10.9.4.1."
+        "output_url": "/downloads/code/repo/python/outputs/10.9.4.2.txt"
       },
       {
+        "folder": "repo/python",
         "name": "10.9.5.1.py",
         "url": "/downloads/code/repo/python/10.9.5.1.py",
+        "estimated_tokens": 4487,
+        "title": "Shor's Algorithm",
+        "description": "Shor's Algorithm",
+        "type": "code",
         "file_size_bytes": 12131,
-        "estimated_tokens": 4491,
-        "type": "code",
-        "description": "Numerical simulation and algorithmic derivation verifying monograph section/equation 10.9.5.1."
+        "output_url": "/downloads/code/repo/python/outputs/10.9.5.1.txt"
       },
       {
-        "name": "11.2.4.2.py",
-        "url": "/downloads/code/repo/python/11.2.4.2.py",
-        "file_size_bytes": 1862,
-        "estimated_tokens": 664,
-        "type": "code",
-        "description": "Numerical simulation and algorithmic derivation verifying monograph section/equation 11.2.4.2."
-      },
-      {
-        "name": "11.2.5.2.py",
-        "url": "/downloads/code/repo/python/11.2.5.2.py",
-        "file_size_bytes": 2635,
-        "estimated_tokens": 945,
-        "type": "code",
-        "description": "Numerical simulation and algorithmic derivation verifying monograph section/equation 11.2.5.2."
-      },
-      {
-        "name": "11.2.6.2.py",
-        "url": "/downloads/code/repo/python/11.2.6.2.py",
-        "file_size_bytes": 3057,
-        "estimated_tokens": 1096,
-        "type": "code",
-        "description": "Numerical simulation and algorithmic derivation verifying monograph section/equation 11.2.6.2."
-      },
-      {
-        "name": "11.2.7.2.py",
-        "url": "/downloads/code/repo/python/11.2.7.2.py",
-        "file_size_bytes": 2762,
-        "estimated_tokens": 984,
-        "type": "code",
-        "description": "Numerical simulation and algorithmic derivation verifying monograph section/equation 11.2.7.2."
-      },
-      {
-        "name": "11.3.6.2.py",
-        "url": "/downloads/code/repo/python/11.3.6.2.py",
-        "file_size_bytes": 4183,
-        "estimated_tokens": 1492,
-        "type": "code",
-        "description": "Numerical simulation and algorithmic derivation verifying monograph section/equation 11.3.6.2."
-      },
-      {
+        "folder": "repo/python",
         "name": "12.1.3.2.py",
         "url": "/downloads/code/repo/python/12.1.3.2.py",
-        "file_size_bytes": 2398,
         "estimated_tokens": 861,
+        "title": "Spectral Convergence Verification",
+        "description": "Spectral Convergence Verification",
         "type": "code",
-        "description": "Numerical simulation and algorithmic derivation verifying monograph section/equation 12.1.3.2."
+        "file_size_bytes": 2398,
+        "output_url": "/downloads/code/repo/python/outputs/12.1.3.2.txt"
       },
       {
+        "folder": "repo/python",
         "name": "12.1.4.2.py",
         "url": "/downloads/code/repo/python/12.1.4.2.py",
-        "file_size_bytes": 2273,
         "estimated_tokens": 815,
+        "title": "Heat Kernel Asymptotics Verification",
+        "description": "Heat Kernel Asymptotics Verification",
         "type": "code",
-        "description": "Numerical simulation and algorithmic derivation verifying monograph section/equation 12.1.4.2."
+        "file_size_bytes": 2273,
+        "output_url": "/downloads/code/repo/python/outputs/12.1.4.2.txt"
       },
       {
+        "folder": "repo/python",
         "name": "12.2.3.2.py",
         "url": "/downloads/code/repo/python/12.2.3.2.py",
-        "file_size_bytes": 941,
         "estimated_tokens": 337,
+        "title": "Directional Measures Verification",
+        "description": "Directional Measures Verification",
         "type": "code",
-        "description": "Numerical simulation and algorithmic derivation verifying monograph section/equation 12.2.3.2."
+        "file_size_bytes": 941,
+        "output_url": "/downloads/code/repo/python/outputs/12.2.3.2.txt"
       },
       {
+        "folder": "repo/python",
         "name": "12.2.4.2.py",
         "url": "/downloads/code/repo/python/12.2.4.2.py",
-        "file_size_bytes": 1242,
         "estimated_tokens": 444,
+        "title": "Riemann Sum Approximation Verification",
+        "description": "Riemann Sum Approximation Verification",
         "type": "code",
-        "description": "Numerical simulation and algorithmic derivation verifying monograph section/equation 12.2.4.2."
+        "file_size_bytes": 1242,
+        "output_url": "/downloads/code/repo/python/outputs/12.2.4.2.txt"
       },
       {
-        "name": "12.3.5.1.py",
-        "url": "/downloads/code/repo/python/12.3.5.1.py",
-        "file_size_bytes": 2139,
-        "estimated_tokens": 771,
+        "folder": "repo/python",
+        "name": "12.3.5.2.py",
+        "url": "/downloads/code/repo/python/12.3.5.2.py",
+        "estimated_tokens": 751,
+        "title": "Signature Verification",
+        "description": "Signature Verification",
         "type": "code",
-        "description": "Numerical simulation and algorithmic derivation verifying monograph section/equation 12.3.5.1."
+        "file_size_bytes": 2085,
+        "output_url": "/downloads/code/repo/python/outputs/12.3.5.2.txt"
       },
       {
-        "name": "13.1.6.1.py",
-        "url": "/downloads/code/repo/python/13.1.6.1.py",
+        "folder": "repo/python",
+        "name": "13.1.6.2.py",
+        "url": "/downloads/code/repo/python/13.1.6.2.py",
+        "estimated_tokens": 2937,
+        "title": "Flux Conservation Verification",
+        "description": "Flux Conservation Verification",
+        "type": "code",
         "file_size_bytes": 8146,
-        "estimated_tokens": 2940,
-        "type": "code",
-        "description": "Numerical simulation and algorithmic derivation verifying monograph section/equation 13.1.6.1."
+        "output_url": "/downloads/code/repo/python/outputs/13.1.6.2.txt"
       },
       {
-        "name": "13.2.6.1.py",
-        "url": "/downloads/code/repo/python/13.2.6.1.py",
+        "folder": "repo/python",
+        "name": "13.2.6.2.py",
+        "url": "/downloads/code/repo/python/13.2.6.2.py",
+        "estimated_tokens": 2502,
+        "title": "Unified Field Equation Verification",
+        "description": "Unified Field Equation Verification",
+        "type": "code",
         "file_size_bytes": 6969,
-        "estimated_tokens": 2504,
-        "type": "code",
-        "description": "Numerical simulation and algorithmic derivation verifying monograph section/equation 13.2.6.1."
+        "output_url": "/downloads/code/repo/python/outputs/13.2.6.2.txt"
       },
       {
+        "folder": "repo/python",
         "name": "13.2.7.1.py",
         "url": "/downloads/code/repo/python/13.2.7.1.py",
+        "estimated_tokens": 1606,
+        "title": "Quantum Coherence & Conservative Mechanics",
+        "description": "Quantum Coherence & Conservative Mechanics",
+        "type": "code",
         "file_size_bytes": 4341,
-        "estimated_tokens": 1607,
-        "type": "code",
-        "description": "Numerical simulation and algorithmic derivation verifying monograph section/equation 13.2.7.1."
+        "output_url": "/downloads/code/repo/python/outputs/13.2.7.1.txt"
       },
       {
-        "name": "13.3.6.1.py",
-        "url": "/downloads/code/repo/python/13.3.6.1.py",
-        "file_size_bytes": 2467,
-        "estimated_tokens": 888,
-        "type": "code",
-        "description": "Numerical simulation and algorithmic derivation verifying monograph section/equation 13.3.6.1."
-      },
-      {
+        "folder": "repo/python",
         "name": "14.1.3.2.py",
         "url": "/downloads/code/repo/python/14.1.3.2.py",
-        "file_size_bytes": 2528,
         "estimated_tokens": 913,
+        "title": "Lapse Function Smoothness",
+        "description": "Lapse Function Smoothness",
         "type": "code",
-        "description": "Numerical simulation and algorithmic derivation verifying monograph section/equation 14.1.3.2."
+        "file_size_bytes": 2528,
+        "output_url": "/downloads/code/repo/python/outputs/14.1.3.2.txt"
       },
       {
-        "name": "14.1.5.1.py",
-        "url": "/downloads/code/repo/python/14.1.5.1.py",
+        "folder": "repo/python",
+        "name": "14.1.5.2.py",
+        "url": "/downloads/code/repo/python/14.1.5.2.py",
+        "estimated_tokens": 1081,
+        "title": "Global Monotonicity Check",
+        "description": "Global Monotonicity Check",
+        "type": "code",
         "file_size_bytes": 3013,
-        "estimated_tokens": 1082,
-        "type": "code",
-        "description": "Numerical simulation and algorithmic derivation verifying monograph section/equation 14.1.5.1."
+        "output_url": "/downloads/code/repo/python/outputs/14.1.5.2.txt"
       },
       {
-        "name": "14.2.8.1.py",
-        "url": "/downloads/code/repo/python/14.2.8.1.py",
+        "folder": "repo/python",
+        "name": "14.2.8.2.py",
+        "url": "/downloads/code/repo/python/14.2.8.2.py",
+        "estimated_tokens": 842,
+        "title": "Geodesic Emergence Verification",
+        "description": "Geodesic Emergence Verification",
+        "type": "code",
         "file_size_bytes": 2335,
-        "estimated_tokens": 843,
-        "type": "code",
-        "description": "Numerical simulation and algorithmic derivation verifying monograph section/equation 14.2.8.1."
+        "output_url": "/downloads/code/repo/python/outputs/14.2.8.2.txt"
       },
       {
-        "name": "14.3.6.2.py",
-        "url": "/downloads/code/repo/python/14.3.6.2.py",
-        "file_size_bytes": 2325,
-        "estimated_tokens": 833,
-        "type": "code",
-        "description": "Numerical simulation and algorithmic derivation verifying monograph section/equation 14.3.6.2."
-      },
-      {
-        "name": "14.3.8.1.py",
-        "url": "/downloads/code/repo/python/14.3.8.1.py",
-        "file_size_bytes": 2210,
+        "folder": "repo/python",
+        "name": "14.3.8.2.py",
+        "url": "/downloads/code/repo/python/14.3.8.2.py",
         "estimated_tokens": 796,
+        "title": "Cluster Decomposition Check [INTEGRATION TEST]",
+        "description": "Cluster Decomposition Check [INTEGRATION TEST]",
         "type": "code",
-        "description": "Numerical simulation and algorithmic derivation verifying monograph section/equation 14.3.8.1."
+        "file_size_bytes": 2210,
+        "output_url": "/downloads/code/repo/python/outputs/14.3.8.2.txt"
       },
       {
-        "name": "14.4.5.1.py",
-        "url": "/downloads/code/repo/python/14.4.5.1.py",
+        "folder": "repo/python",
+        "name": "14.4.5.2.py",
+        "url": "/downloads/code/repo/python/14.4.5.2.py",
+        "estimated_tokens": 1861,
+        "title": "Curvature-Entropy Coupling",
+        "description": "Curvature-Entropy Coupling",
+        "type": "code",
         "file_size_bytes": 5029,
-        "estimated_tokens": 1862,
-        "type": "code",
-        "description": "Numerical simulation and algorithmic derivation verifying monograph section/equation 14.4.5.1."
+        "output_url": "/downloads/code/repo/python/outputs/14.4.5.2.txt"
       },
       {
-        "name": "15.1.8.1.py",
-        "url": "/downloads/code/repo/python/15.1.8.1.py",
-        "file_size_bytes": 2266,
+        "folder": "repo/python",
+        "name": "15.1.8.2.py",
+        "url": "/downloads/code/repo/python/15.1.8.2.py",
         "estimated_tokens": 838,
+        "title": "Bi-Metric Verification",
+        "description": "Bi-Metric Verification",
         "type": "code",
-        "description": "Numerical simulation and algorithmic derivation verifying monograph section/equation 15.1.8.1."
+        "file_size_bytes": 2266,
+        "output_url": "/downloads/code/repo/python/outputs/15.1.8.2.txt"
       },
       {
-        "name": "15.2.6.1.py",
-        "url": "/downloads/code/repo/python/15.2.6.1.py",
-        "file_size_bytes": 2623,
+        "folder": "repo/python",
+        "name": "15.2.6.2.py",
+        "url": "/downloads/code/repo/python/15.2.6.2.py",
         "estimated_tokens": 970,
+        "title": "CHSH Score Verification",
+        "description": "CHSH Score Verification",
         "type": "code",
-        "description": "Numerical simulation and algorithmic derivation verifying monograph section/equation 15.2.6.1."
+        "file_size_bytes": 2623,
+        "output_url": "/downloads/code/repo/python/outputs/15.2.6.2.txt"
       },
       {
-        "name": "15.4.5.1.py",
-        "url": "/downloads/code/repo/python/15.4.5.1.py",
-        "file_size_bytes": 3014,
+        "folder": "repo/python",
+        "name": "15.4.5.2.py",
+        "url": "/downloads/code/repo/python/15.4.5.2.py",
         "estimated_tokens": 1115,
+        "title": "Braid Word Translation Length",
+        "description": "Braid Word Translation Length",
         "type": "code",
-        "description": "Numerical simulation and algorithmic derivation verifying monograph section/equation 15.4.5.1."
+        "file_size_bytes": 3014,
+        "output_url": "/downloads/code/repo/python/outputs/15.4.5.2.txt"
       },
       {
-        "name": "15.5.5.2.py",
-        "url": "/downloads/code/repo/python/15.5.5.2.py",
-        "file_size_bytes": 4965,
-        "estimated_tokens": 1837,
+        "folder": "repo/python",
+        "name": "16.1.8.2.py",
+        "url": "/downloads/code/repo/python/16.1.8.2.py",
+        "estimated_tokens": 1271,
+        "title": "Cut-Capacity Verification",
+        "description": "Cut-Capacity Verification",
         "type": "code",
-        "description": "Numerical simulation and algorithmic derivation verifying monograph section/equation 15.5.5.2."
-      },
-      {
-        "name": "16.1.8.1.py",
-        "url": "/downloads/code/repo/python/16.1.8.1.py",
         "file_size_bytes": 3437,
-        "estimated_tokens": 1272,
-        "type": "code",
-        "description": "Numerical simulation and algorithmic derivation verifying monograph section/equation 16.1.8.1."
+        "output_url": "/downloads/code/repo/python/outputs/16.1.8.2.txt"
       },
       {
-        "name": "16.2.8.1.py",
-        "url": "/downloads/code/repo/python/16.2.8.1.py",
+        "folder": "repo/python",
+        "name": "16.2.8.2.py",
+        "url": "/downloads/code/repo/python/16.2.8.2.py",
+        "estimated_tokens": 1488,
+        "title": "Exposed-Face Horizon Entropy Scaling",
+        "description": "Exposed-Face Horizon Entropy Scaling",
+        "type": "code",
         "file_size_bytes": 4023,
-        "estimated_tokens": 1489,
-        "type": "code",
-        "description": "Numerical simulation and algorithmic derivation verifying monograph section/equation 16.2.8.1."
+        "output_url": "/downloads/code/repo/python/outputs/16.2.8.2.txt"
       },
       {
-        "name": "16.3.5.1.py",
-        "url": "/downloads/code/repo/python/16.3.5.1.py",
+        "folder": "repo/python",
+        "name": "16.3.5.2.py",
+        "url": "/downloads/code/repo/python/16.3.5.2.py",
+        "estimated_tokens": 1195,
+        "title": "Covariance Regression of a Shadow Kernel",
+        "description": "Covariance Regression of a Shadow Kernel",
+        "type": "code",
         "file_size_bytes": 3232,
-        "estimated_tokens": 1196,
-        "type": "code",
-        "description": "Numerical simulation and algorithmic derivation verifying monograph section/equation 16.3.5.1."
+        "output_url": "/downloads/code/repo/python/outputs/16.3.5.2.txt"
       },
       {
-        "name": "16.5.8.1.py",
-        "url": "/downloads/code/repo/python/16.5.8.1.py",
-        "file_size_bytes": 2260,
+        "folder": "repo/python",
+        "name": "16.5.8.2.py",
+        "url": "/downloads/code/repo/python/16.5.8.2.py",
         "estimated_tokens": 836,
+        "title": "Fefferman-Graham Metric Asymptotics",
+        "description": "Fefferman-Graham Metric Asymptotics",
         "type": "code",
-        "description": "Numerical simulation and algorithmic derivation verifying monograph section/equation 16.5.8.1."
+        "file_size_bytes": 2260,
+        "output_url": "/downloads/code/repo/python/outputs/16.5.8.2.txt"
       },
       {
-        "name": "18.1.7.1.py",
-        "url": "/downloads/code/repo/python/18.1.7.1.py",
-        "file_size_bytes": 2516,
+        "folder": "repo/python",
+        "name": "18.1.7.2.py",
+        "url": "/downloads/code/repo/python/18.1.7.2.py",
         "estimated_tokens": 905,
+        "title": "Disordered-Lattice Flux-Tube Benchmark",
+        "description": "Disordered-Lattice Flux-Tube Benchmark",
         "type": "code",
-        "description": "Numerical simulation and algorithmic derivation verifying monograph section/equation 18.1.7.1."
+        "file_size_bytes": 2516,
+        "output_url": "/downloads/code/repo/python/outputs/18.1.7.2.txt"
       },
       {
-        "name": "18.2.6.1.py",
-        "url": "/downloads/code/repo/python/18.2.6.1.py",
-        "file_size_bytes": 1890,
-        "estimated_tokens": 680,
-        "type": "code",
-        "description": "Numerical simulation and algorithmic derivation verifying monograph section/equation 18.2.6.1."
-      },
-      {
-        "name": "18.3.9.1.py",
-        "url": "/downloads/code/repo/python/18.3.9.1.py",
-        "file_size_bytes": 1131,
-        "estimated_tokens": 407,
-        "type": "code",
-        "description": "Numerical simulation and algorithmic derivation verifying monograph section/equation 18.3.9.1."
-      },
-      {
-        "name": "18.4.8.1.py",
-        "url": "/downloads/code/repo/python/18.4.8.1.py",
-        "file_size_bytes": 2061,
-        "estimated_tokens": 744,
-        "type": "code",
-        "description": "Numerical simulation and algorithmic derivation verifying monograph section/equation 18.4.8.1."
-      },
-      {
+        "folder": "repo/python",
         "name": "18.5.3.2.py",
         "url": "/downloads/code/repo/python/18.5.3.2.py",
-        "file_size_bytes": 3341,
         "estimated_tokens": 1207,
+        "title": "E8 Root Brackets & Jacobi Check",
+        "description": "E8 Root Brackets & Jacobi Check",
         "type": "code",
-        "description": "Numerical simulation and algorithmic derivation verifying monograph section/equation 18.5.3.2."
+        "file_size_bytes": 3341,
+        "output_url": "/downloads/code/repo/python/outputs/18.5.3.2.txt"
       },
       {
+        "folder": "repo/python",
         "name": "19.1.7.py",
         "url": "/downloads/code/repo/python/19.1.7.py",
-        "file_size_bytes": 6258,
-        "estimated_tokens": 2250,
+        "estimated_tokens": 2248,
+        "title": "Loop Nucleation Current",
+        "description": "Loop Nucleation Current",
         "type": "code",
-        "description": "Numerical simulation and algorithmic derivation verifying monograph section/equation 19.1.7."
+        "file_size_bytes": 6258,
+        "output_url": "/downloads/code/repo/python/outputs/19.1.7.txt"
       },
       {
+        "folder": "repo/python",
         "name": "19.1.9.py",
         "url": "/downloads/code/repo/python/19.1.9.py",
-        "file_size_bytes": 5557,
-        "estimated_tokens": 2001,
+        "estimated_tokens": 1999,
+        "title": "Bipartite Parity Phase Transition",
+        "description": "Bipartite Parity Phase Transition",
         "type": "code",
-        "description": "Numerical simulation and algorithmic derivation verifying monograph section/equation 19.1.9."
+        "file_size_bytes": 5557,
+        "output_url": "/downloads/code/repo/python/outputs/19.1.9.txt"
       },
       {
+        "folder": "repo/python",
         "name": "19.2.6.py",
         "url": "/downloads/code/repo/python/19.2.6.py",
-        "file_size_bytes": 4144,
-        "estimated_tokens": 1491,
+        "estimated_tokens": 1490,
+        "title": "Scale Factor Expansion",
+        "description": "Scale Factor Expansion",
         "type": "code",
-        "description": "Numerical simulation and algorithmic derivation verifying monograph section/equation 19.2.6."
+        "file_size_bytes": 4144,
+        "output_url": "/downloads/code/repo/python/outputs/19.2.6.txt"
       },
       {
+        "folder": "repo/python",
         "name": "19.3.10.py",
         "url": "/downloads/code/repo/python/19.3.10.py",
-        "file_size_bytes": 2603,
         "estimated_tokens": 934,
+        "title": "de Sitter Scale Factor Growth",
+        "description": "de Sitter Scale Factor Growth",
         "type": "code",
-        "description": "Numerical simulation and algorithmic derivation verifying monograph section/equation 19.3.10."
+        "file_size_bytes": 2603,
+        "output_url": "/downloads/code/repo/python/outputs/19.3.10.txt"
       },
       {
+        "folder": "repo/python",
         "name": "19.3.12.py",
         "url": "/downloads/code/repo/python/19.3.12.py",
-        "file_size_bytes": 3042,
         "estimated_tokens": 1093,
+        "title": "Hausdorff Dimension Flow",
+        "description": "Hausdorff Dimension Flow",
         "type": "code",
-        "description": "Numerical simulation and algorithmic derivation verifying monograph section/equation 19.3.12."
+        "file_size_bytes": 3042,
+        "output_url": "/downloads/code/repo/python/outputs/19.3.12.txt"
       },
       {
+        "folder": "repo/python",
         "name": "19.3.14.py",
         "url": "/downloads/code/repo/python/19.3.14.py",
-        "file_size_bytes": 3582,
-        "estimated_tokens": 1287,
+        "estimated_tokens": 1286,
+        "title": "Heat Kernel Spectral Walks",
+        "description": "Heat Kernel Spectral Walks",
         "type": "code",
-        "description": "Numerical simulation and algorithmic derivation verifying monograph section/equation 19.3.14."
+        "file_size_bytes": 3582,
+        "output_url": "/downloads/code/repo/python/outputs/19.3.14.txt"
       },
       {
+        "folder": "repo/python",
         "name": "19.3.8.2.py",
         "url": "/downloads/code/repo/python/19.3.8.2.py",
-        "file_size_bytes": 3174,
-        "estimated_tokens": 1145,
+        "estimated_tokens": 1144,
+        "title": "Relativistic Degrees of Freedom Counting",
+        "description": "Relativistic Degrees of Freedom Counting",
         "type": "code",
-        "description": "Numerical simulation and algorithmic derivation verifying monograph section/equation 19.3.8.2."
+        "file_size_bytes": 3174,
+        "output_url": "/downloads/code/repo/python/outputs/19.3.8.2.txt"
       },
       {
+        "folder": "repo/python",
         "name": "19.4.6.py",
         "url": "/downloads/code/repo/python/19.4.6.py",
-        "file_size_bytes": 3486,
-        "estimated_tokens": 1255,
+        "estimated_tokens": 1254,
+        "title": "Power Spectrum Numerical Integration",
+        "description": "Power Spectrum Numerical Integration",
         "type": "code",
-        "description": "Numerical simulation and algorithmic derivation verifying monograph section/equation 19.4.6."
+        "file_size_bytes": 3486,
+        "output_url": "/downloads/code/repo/python/outputs/19.4.6.txt"
       },
       {
+        "folder": "repo/python",
         "name": "19.4.8.py",
         "url": "/downloads/code/repo/python/19.4.8.py",
-        "file_size_bytes": 3509,
-        "estimated_tokens": 1259,
+        "estimated_tokens": 1258,
+        "title": "Langevin Slow-Roll Parameter Audit",
+        "description": "Langevin Slow-Roll Parameter Audit",
         "type": "code",
-        "description": "Numerical simulation and algorithmic derivation verifying monograph section/equation 19.4.8."
+        "file_size_bytes": 3509,
+        "output_url": "/downloads/code/repo/python/outputs/19.4.8.txt"
       },
       {
+        "folder": "repo/python",
         "name": "19.5.10.py",
         "url": "/downloads/code/repo/python/19.5.10.py",
-        "file_size_bytes": 4359,
-        "estimated_tokens": 1569,
+        "estimated_tokens": 1568,
+        "title": "Propagator Covariance Decay",
+        "description": "Propagator Covariance Decay",
         "type": "code",
-        "description": "Numerical simulation and algorithmic derivation verifying monograph section/equation 19.5.10."
+        "file_size_bytes": 4359,
+        "output_url": "/downloads/code/repo/python/outputs/19.5.10.txt"
       },
       {
+        "folder": "repo/python",
         "name": "19.5.8.py",
         "url": "/downloads/code/repo/python/19.5.8.py",
-        "file_size_bytes": 2426,
         "estimated_tokens": 871,
+        "title": "Jacobian Eigenvalue Verification",
+        "description": "Jacobian Eigenvalue Verification",
         "type": "code",
-        "description": "Numerical simulation and algorithmic derivation verifying monograph section/equation 19.5.8."
+        "file_size_bytes": 2426,
+        "output_url": "/downloads/code/repo/python/outputs/19.5.8.txt"
       },
       {
+        "folder": "repo/python",
         "name": "2.3.4.4.py",
         "url": "/downloads/code/repo/python/2.3.4.4.py",
-        "file_size_bytes": 693,
         "estimated_tokens": 256,
+        "title": "Commentary: Operational Implementation and No-Cloning",
+        "description": "Commentary: Operational Implementation and No-Cloning",
         "type": "code",
-        "description": "Numerical simulation and algorithmic derivation verifying monograph section/equation 2.3.4.4."
+        "file_size_bytes": 693,
+        "output_url": null
       },
       {
+        "folder": "repo/python",
         "name": "2.4.11.py",
         "url": "/downloads/code/repo/python/2.4.11.py",
-        "file_size_bytes": 4728,
-        "estimated_tokens": 1693,
+        "estimated_tokens": 1745,
+        "title": "Simulation Verification",
+        "description": "Simulation Verification",
         "type": "code",
-        "description": "Numerical simulation and algorithmic derivation verifying monograph section/equation 2.4.11."
+        "file_size_bytes": 4875,
+        "output_url": "/downloads/code/repo/python/outputs/2.4.11.txt"
       },
       {
-        "name": "2.5.4.2.py",
-        "url": "/downloads/code/repo/python/2.5.4.2.py",
-        "file_size_bytes": 1879,
-        "estimated_tokens": 695,
-        "type": "code",
-        "description": "Numerical simulation and algorithmic derivation verifying monograph section/equation 2.5.4.2."
-      },
-      {
-        "name": "2.7.13.py",
-        "url": "/downloads/code/repo/python/2.7.13.py",
-        "file_size_bytes": 848,
-        "estimated_tokens": 314,
-        "type": "code",
-        "description": "Numerical simulation and algorithmic derivation verifying monograph section/equation 2.7.13."
-      },
-      {
-        "name": "2.7.14.py",
-        "url": "/downloads/code/repo/python/2.7.14.py",
-        "file_size_bytes": 1544,
-        "estimated_tokens": 571,
-        "type": "code",
-        "description": "Numerical simulation and algorithmic derivation verifying monograph section/equation 2.7.14."
-      },
-      {
-        "name": "2.7.15.py",
-        "url": "/downloads/code/repo/python/2.7.15.py",
-        "file_size_bytes": 1734,
-        "estimated_tokens": 642,
-        "type": "code",
-        "description": "Numerical simulation and algorithmic derivation verifying monograph section/equation 2.7.15."
-      },
-      {
+        "folder": "repo/python",
         "name": "20.1.2.2.py",
         "url": "/downloads/code/repo/python/20.1.2.2.py",
-        "file_size_bytes": 2742,
-        "estimated_tokens": 987,
+        "estimated_tokens": 986,
+        "title": "Steric Density Relaxation Kinetics",
+        "description": "Steric Density Relaxation Kinetics",
         "type": "code",
-        "description": "Numerical simulation and algorithmic derivation verifying monograph section/equation 20.1.2.2."
+        "file_size_bytes": 2742,
+        "output_url": "/downloads/code/repo/python/outputs/20.1.2.2.txt"
       },
       {
+        "folder": "repo/python",
         "name": "20.1.3.2.py",
         "url": "/downloads/code/repo/python/20.1.3.2.py",
-        "file_size_bytes": 2909,
-        "estimated_tokens": 1047,
+        "estimated_tokens": 1046,
+        "title": "Topological Defect Nucleation Rate",
+        "description": "Topological Defect Nucleation Rate",
         "type": "code",
-        "description": "Numerical simulation and algorithmic derivation verifying monograph section/equation 20.1.3.2."
+        "file_size_bytes": 2909,
+        "output_url": "/downloads/code/repo/python/outputs/20.1.3.2.txt"
       },
       {
+        "folder": "repo/python",
         "name": "20.2.2.2.py",
         "url": "/downloads/code/repo/python/20.2.2.2.py",
-        "file_size_bytes": 2617,
-        "estimated_tokens": 943,
+        "estimated_tokens": 942,
+        "title": "Topological CP Phase Integration",
+        "description": "Topological CP Phase Integration",
         "type": "code",
-        "description": "Numerical simulation and algorithmic derivation verifying monograph section/equation 20.2.2.2."
+        "file_size_bytes": 2617,
+        "output_url": "/downloads/code/repo/python/outputs/20.2.2.2.txt"
       },
       {
+        "folder": "repo/python",
         "name": "20.2.4.2.py",
         "url": "/downloads/code/repo/python/20.2.4.2.py",
-        "file_size_bytes": 2727,
         "estimated_tokens": 981,
+        "title": "Electroweak Sphaleron Chemical Equilibrium",
+        "description": "Electroweak Sphaleron Chemical Equilibrium",
         "type": "code",
-        "description": "Numerical simulation and algorithmic derivation verifying monograph section/equation 20.2.4.2."
+        "file_size_bytes": 2727,
+        "output_url": "/downloads/code/repo/python/outputs/20.2.4.2.txt"
       },
       {
+        "folder": "repo/python",
         "name": "20.3.5.1.py",
         "url": "/downloads/code/repo/python/20.3.5.1.py",
-        "file_size_bytes": 3413,
-        "estimated_tokens": 1231,
+        "estimated_tokens": 1230,
+        "title": "Hadron Mass Splitting Kinetics",
+        "description": "Hadron Mass Splitting Kinetics",
         "type": "code",
-        "description": "Numerical simulation and algorithmic derivation verifying monograph section/equation 20.3.5.1."
+        "file_size_bytes": 3413,
+        "output_url": "/downloads/code/repo/python/outputs/20.3.5.1.txt"
       },
       {
+        "folder": "repo/python",
         "name": "20.4.2.2.py",
         "url": "/downloads/code/repo/python/20.4.2.2.py",
-        "file_size_bytes": 3012,
-        "estimated_tokens": 1085,
+        "estimated_tokens": 1084,
+        "title": "Weak Interaction Decoupling Scale",
+        "description": "Weak Interaction Decoupling Scale",
         "type": "code",
-        "description": "Numerical simulation and algorithmic derivation verifying monograph section/equation 20.4.2.2."
+        "file_size_bytes": 3012,
+        "output_url": "/downloads/code/repo/python/outputs/20.4.2.2.txt"
       },
       {
+        "folder": "repo/python",
         "name": "20.4.3.2.py",
         "url": "/downloads/code/repo/python/20.4.3.2.py",
-        "file_size_bytes": 2047,
         "estimated_tokens": 737,
+        "title": "Freeze-Out Abundance Ratio",
+        "description": "Freeze-Out Abundance Ratio",
         "type": "code",
-        "description": "Numerical simulation and algorithmic derivation verifying monograph section/equation 20.4.3.2."
+        "file_size_bytes": 2047,
+        "output_url": "/downloads/code/repo/python/outputs/20.4.3.2.txt"
       },
       {
+        "folder": "repo/python",
         "name": "20.4.4.2.py",
         "url": "/downloads/code/repo/python/20.4.4.2.py",
-        "file_size_bytes": 2438,
-        "estimated_tokens": 878,
+        "estimated_tokens": 877,
+        "title": "Deuterium Bottleneck Thermodynamics",
+        "description": "Deuterium Bottleneck Thermodynamics",
         "type": "code",
-        "description": "Numerical simulation and algorithmic derivation verifying monograph section/equation 20.4.4.2."
+        "file_size_bytes": 2438,
+        "output_url": "/downloads/code/repo/python/outputs/20.4.4.2.txt"
       },
       {
+        "folder": "repo/python",
         "name": "20.4.5.2.py",
         "url": "/downloads/code/repo/python/20.4.5.2.py",
-        "file_size_bytes": 2415,
         "estimated_tokens": 870,
+        "title": "Free Neutron Survival Fraction",
+        "description": "Free Neutron Survival Fraction",
         "type": "code",
-        "description": "Numerical simulation and algorithmic derivation verifying monograph section/equation 20.4.5.2."
+        "file_size_bytes": 2415,
+        "output_url": "/downloads/code/repo/python/outputs/20.4.5.2.txt"
       },
       {
+        "folder": "repo/python",
         "name": "20.4.6.2.py",
         "url": "/downloads/code/repo/python/20.4.6.2.py",
-        "file_size_bytes": 2608,
-        "estimated_tokens": 940,
+        "estimated_tokens": 939,
+        "title": "Weak Rate Normalization Operator",
+        "description": "Weak Rate Normalization Operator",
         "type": "code",
-        "description": "Numerical simulation and algorithmic derivation verifying monograph section/equation 20.4.6.2."
+        "file_size_bytes": 2608,
+        "output_url": "/downloads/code/repo/python/outputs/20.4.6.2.txt"
       },
       {
+        "folder": "repo/python",
         "name": "20.4.7.1.py",
         "url": "/downloads/code/repo/python/20.4.7.1.py",
-        "file_size_bytes": 3139,
         "estimated_tokens": 1128,
+        "title": "Helium Abundance Prediction",
+        "description": "Helium Abundance Prediction",
         "type": "code",
-        "description": "Numerical simulation and algorithmic derivation verifying monograph section/equation 20.4.7.1."
+        "file_size_bytes": 3139,
+        "output_url": "/downloads/code/repo/python/outputs/20.4.7.1.txt"
       },
       {
+        "folder": "repo/python",
         "name": "21.1.3.2.py",
         "url": "/downloads/code/repo/python/21.1.3.2.py",
-        "file_size_bytes": 7225,
-        "estimated_tokens": 2607,
+        "estimated_tokens": 2605,
+        "title": "Ionization Fraction Evolution",
+        "description": "Ionization Fraction Evolution",
         "type": "code",
-        "description": "Numerical simulation and algorithmic derivation verifying monograph section/equation 21.1.3.2."
+        "file_size_bytes": 7225,
+        "output_url": "/downloads/code/repo/python/outputs/21.1.3.2.txt"
       },
       {
+        "folder": "repo/python",
         "name": "21.1.5.2.py",
         "url": "/downloads/code/repo/python/21.1.5.2.py",
-        "file_size_bytes": 6822,
-        "estimated_tokens": 2460,
+        "estimated_tokens": 2458,
+        "title": "Visibility Function Profile",
+        "description": "Visibility Function Profile",
         "type": "code",
-        "description": "Numerical simulation and algorithmic derivation verifying monograph section/equation 21.1.5.2."
+        "file_size_bytes": 6822,
+        "output_url": "/downloads/code/repo/python/outputs/21.1.5.2.txt"
       },
       {
+        "folder": "repo/python",
         "name": "21.2.3.2.py",
         "url": "/downloads/code/repo/python/21.2.3.2.py",
-        "file_size_bytes": 5725,
-        "estimated_tokens": 2066,
+        "estimated_tokens": 2065,
+        "title": "Sound Horizon Scale Integration",
+        "description": "Sound Horizon Scale Integration",
         "type": "code",
-        "description": "Numerical simulation and algorithmic derivation verifying monograph section/equation 21.2.3.2."
+        "file_size_bytes": 5725,
+        "output_url": "/downloads/code/repo/python/outputs/21.2.3.2.txt"
       },
       {
+        "folder": "repo/python",
         "name": "21.2.6.2.py",
         "url": "/downloads/code/repo/python/21.2.6.2.py",
-        "file_size_bytes": 4454,
-        "estimated_tokens": 1606,
+        "estimated_tokens": 1605,
+        "title": "Acoustic Peak Harmonic Extraction",
+        "description": "Acoustic Peak Harmonic Extraction",
         "type": "code",
-        "description": "Numerical simulation and algorithmic derivation verifying monograph section/equation 21.2.6.2."
+        "file_size_bytes": 4454,
+        "output_url": "/downloads/code/repo/python/outputs/21.2.6.2.txt"
       },
       {
+        "folder": "repo/python",
         "name": "21.3.3.2.py",
         "url": "/downloads/code/repo/python/21.3.3.2.py",
-        "file_size_bytes": 5211,
-        "estimated_tokens": 1881,
+        "estimated_tokens": 1880,
+        "title": "Mészáros Growth ODE Integration",
+        "description": "Mészáros Growth ODE Integration",
         "type": "code",
-        "description": "Numerical simulation and algorithmic derivation verifying monograph section/equation 21.3.3.2."
+        "file_size_bytes": 5211,
+        "output_url": "/downloads/code/repo/python/outputs/21.3.3.2.txt"
       },
       {
+        "folder": "repo/python",
         "name": "21.3.5.2.py",
         "url": "/downloads/code/repo/python/21.3.5.2.py",
-        "file_size_bytes": 4654,
-        "estimated_tokens": 1674,
+        "estimated_tokens": 1672,
+        "title": "Two-Fluid Baryon Infall ODE",
+        "description": "Two-Fluid Baryon Infall ODE",
         "type": "code",
-        "description": "Numerical simulation and algorithmic derivation verifying monograph section/equation 21.3.5.2."
+        "file_size_bytes": 4654,
+        "output_url": "/downloads/code/repo/python/outputs/21.3.5.2.txt"
       },
       {
+        "folder": "repo/python",
         "name": "21.4.3.2.py",
         "url": "/downloads/code/repo/python/21.4.3.2.py",
-        "file_size_bytes": 6350,
-        "estimated_tokens": 2302,
+        "estimated_tokens": 2301,
+        "title": "Doroshkevich Eigenvalue Monte Carlo",
+        "description": "Doroshkevich Eigenvalue Monte Carlo",
         "type": "code",
-        "description": "Numerical simulation and algorithmic derivation verifying monograph section/equation 21.4.3.2."
+        "file_size_bytes": 6350,
+        "output_url": "/downloads/code/repo/python/outputs/21.4.3.2.txt"
       },
       {
+        "folder": "repo/python",
         "name": "21.5.3.2.py",
         "url": "/downloads/code/repo/python/21.5.3.2.py",
-        "file_size_bytes": 4982,
-        "estimated_tokens": 1800,
+        "estimated_tokens": 1799,
+        "title": "Void Attractor Relaxation and Backreaction",
+        "description": "Void Attractor Relaxation and Backreaction",
         "type": "code",
-        "description": "Numerical simulation and algorithmic derivation verifying monograph section/equation 21.5.3.2."
+        "file_size_bytes": 4982,
+        "output_url": "/downloads/code/repo/python/outputs/21.5.3.2.txt"
       },
       {
+        "folder": "repo/python",
         "name": "21.5.5.2.py",
         "url": "/downloads/code/repo/python/21.5.5.2.py",
-        "file_size_bytes": 4825,
-        "estimated_tokens": 1741,
+        "estimated_tokens": 1740,
+        "title": "Spherical Cosmic Void Evacuation",
+        "description": "Spherical Cosmic Void Evacuation",
         "type": "code",
-        "description": "Numerical simulation and algorithmic derivation verifying monograph section/equation 21.5.5.2."
+        "file_size_bytes": 4825,
+        "output_url": "/downloads/code/repo/python/outputs/21.5.5.2.txt"
       },
       {
+        "folder": "repo/python",
         "name": "21.6.3.2.py",
         "url": "/downloads/code/repo/python/21.6.3.2.py",
-        "file_size_bytes": 7949,
-        "estimated_tokens": 2872,
+        "estimated_tokens": 2869,
+        "title": "Matter Power Spectrum and BAO",
+        "description": "Matter Power Spectrum and BAO",
         "type": "code",
-        "description": "Numerical simulation and algorithmic derivation verifying monograph section/equation 21.6.3.2."
+        "file_size_bytes": 7949,
+        "output_url": "/downloads/code/repo/python/outputs/21.6.3.2.txt"
       },
       {
+        "folder": "repo/python",
         "name": "22.1.6.2.py",
         "url": "/downloads/code/repo/python/22.1.6.2.py",
-        "file_size_bytes": 3858,
         "estimated_tokens": 1385,
+        "title": "Relic Abundance Scaling",
+        "description": "Relic Abundance Scaling",
         "type": "code",
-        "description": "Numerical simulation and algorithmic derivation verifying monograph section/equation 22.1.6.2."
+        "file_size_bytes": 3858,
+        "output_url": "/downloads/code/repo/python/outputs/22.1.6.2.txt"
       },
       {
+        "folder": "repo/python",
         "name": "22.2.5.2.py",
         "url": "/downloads/code/repo/python/22.2.5.2.py",
-        "file_size_bytes": 3915,
-        "estimated_tokens": 1411,
+        "estimated_tokens": 1410,
+        "title": "Vacuum Creation Pressure",
+        "description": "Vacuum Creation Pressure",
         "type": "code",
-        "description": "Numerical simulation and algorithmic derivation verifying monograph section/equation 22.2.5.2."
+        "file_size_bytes": 3915,
+        "output_url": "/downloads/code/repo/python/outputs/22.2.5.2.txt"
       },
       {
+        "folder": "repo/python",
         "name": "22.3.5.2.py",
         "url": "/downloads/code/repo/python/22.3.5.2.py",
-        "file_size_bytes": 3812,
-        "estimated_tokens": 1370,
+        "estimated_tokens": 1369,
+        "title": "Super-GZK Relic Propagation Profile",
+        "description": "Super-GZK Relic Propagation Profile",
         "type": "code",
-        "description": "Numerical simulation and algorithmic derivation verifying monograph section/equation 22.3.5.2."
+        "file_size_bytes": 3812,
+        "output_url": "/downloads/code/repo/python/outputs/22.3.5.2.txt"
       },
       {
+        "folder": "repo/python",
         "name": "22.4.4.2.py",
         "url": "/downloads/code/repo/python/22.4.4.2.py",
-        "file_size_bytes": 3988,
-        "estimated_tokens": 1435,
+        "estimated_tokens": 1434,
+        "title": "Coincidence Phase Portrait Integration",
+        "description": "Coincidence Phase Portrait Integration",
         "type": "code",
-        "description": "Numerical simulation and algorithmic derivation verifying monograph section/equation 22.4.4.2."
+        "file_size_bytes": 3988,
+        "output_url": "/downloads/code/repo/python/outputs/22.4.4.2.txt"
       },
       {
+        "folder": "repo/python",
         "name": "23.1.9.1.py",
         "url": "/downloads/code/repo/python/23.1.9.1.py",
-        "file_size_bytes": 4683,
-        "estimated_tokens": 1687,
+        "estimated_tokens": 1685,
+        "title": "Collapse Trajectory and Core Saturation Dynamics",
+        "description": "Collapse Trajectory and Core Saturation Dynamics",
         "type": "code",
-        "description": "Numerical simulation and algorithmic derivation verifying monograph section/equation 23.1.9.1."
+        "file_size_bytes": 4683,
+        "output_url": "/downloads/code/repo/python/outputs/23.1.9.1.txt"
       },
       {
+        "folder": "repo/python",
         "name": "23.2.7.1.py",
         "url": "/downloads/code/repo/python/23.2.7.1.py",
-        "file_size_bytes": 3412,
-        "estimated_tokens": 1224,
+        "estimated_tokens": 1223,
+        "title": "Horizon Syndrome Latency Dynamics",
+        "description": "Horizon Syndrome Latency Dynamics",
         "type": "code",
-        "description": "Numerical simulation and algorithmic derivation verifying monograph section/equation 23.2.7.1."
+        "file_size_bytes": 3412,
+        "output_url": "/downloads/code/repo/python/outputs/23.2.7.1.txt"
       },
       {
+        "folder": "repo/python",
         "name": "23.3.7.1.py",
         "url": "/downloads/code/repo/python/23.3.7.1.py",
-        "file_size_bytes": 3216,
-        "estimated_tokens": 1159,
+        "estimated_tokens": 1158,
+        "title": "Page Curve Integration Dynamics",
+        "description": "Page Curve Integration Dynamics",
         "type": "code",
-        "description": "Numerical simulation and algorithmic derivation verifying monograph section/equation 23.3.7.1."
+        "file_size_bytes": 3216,
+        "output_url": "/downloads/code/repo/python/outputs/23.3.7.1.txt"
       },
       {
+        "folder": "repo/python",
         "name": "23.4.7.1.py",
         "url": "/downloads/code/repo/python/23.4.7.1.py",
-        "file_size_bytes": 4765,
-        "estimated_tokens": 1715,
+        "estimated_tokens": 1714,
+        "title": "Discrete TOV Integration Dynamics",
+        "description": "Discrete TOV Integration Dynamics",
         "type": "code",
-        "description": "Numerical simulation and algorithmic derivation verifying monograph section/equation 23.4.7.1."
+        "file_size_bytes": 4765,
+        "output_url": "/downloads/code/repo/python/outputs/23.4.7.1.txt"
       },
       {
+        "folder": "repo/python",
         "name": "23.5.8.1.py",
         "url": "/downloads/code/repo/python/23.5.8.1.py",
-        "file_size_bytes": 4833,
-        "estimated_tokens": 1744,
+        "estimated_tokens": 1743,
+        "title": "Stabilizer Error Suppression Dynamics",
+        "description": "Stabilizer Error Suppression Dynamics",
         "type": "code",
-        "description": "Numerical simulation and algorithmic derivation verifying monograph section/equation 23.5.8.1."
+        "file_size_bytes": 4833,
+        "output_url": "/downloads/code/repo/python/outputs/23.5.8.1.txt"
       },
       {
+        "folder": "repo/python",
         "name": "23.6.6.1.py",
         "url": "/downloads/code/repo/python/23.6.6.1.py",
-        "file_size_bytes": 4120,
-        "estimated_tokens": 1482,
+        "estimated_tokens": 1481,
+        "title": "London Penetration Depth Dynamics",
+        "description": "London Penetration Depth Dynamics",
         "type": "code",
-        "description": "Numerical simulation and algorithmic derivation verifying monograph section/equation 23.6.6.1."
+        "file_size_bytes": 4120,
+        "output_url": "/downloads/code/repo/python/outputs/23.6.6.1.txt"
       },
       {
+        "folder": "repo/python",
         "name": "24.1.7.1.py",
         "url": "/downloads/code/repo/python/24.1.7.1.py",
-        "file_size_bytes": 3255,
-        "estimated_tokens": 1174,
+        "estimated_tokens": 1173,
+        "title": "Rydberg Vacuum Emulation Simulation",
+        "description": "Rydberg Vacuum Emulation Simulation",
         "type": "code",
-        "description": "Numerical simulation and algorithmic derivation verifying monograph section/equation 24.1.7.1."
+        "file_size_bytes": 3255,
+        "output_url": "/downloads/code/repo/python/outputs/24.1.7.1.txt"
       },
       {
+        "folder": "repo/python",
         "name": "24.2.7.1.py",
         "url": "/downloads/code/repo/python/24.2.7.1.py",
-        "file_size_bytes": 3383,
-        "estimated_tokens": 1217,
+        "estimated_tokens": 1216,
+        "title": "Trivalent Stabilizer MWPM Threshold Simulation",
+        "description": "Trivalent Stabilizer MWPM Threshold Simulation",
         "type": "code",
-        "description": "Numerical simulation and algorithmic derivation verifying monograph section/equation 24.2.7.1."
+        "file_size_bytes": 3383,
+        "output_url": "/downloads/code/repo/python/outputs/24.2.7.1.txt"
       },
       {
+        "folder": "repo/python",
         "name": "24.3.7.1.py",
         "url": "/downloads/code/repo/python/24.3.7.1.py",
-        "file_size_bytes": 3190,
-        "estimated_tokens": 1149,
+        "estimated_tokens": 1148,
+        "title": "Interferometric Phase Jitter Spectral Density",
+        "description": "Interferometric Phase Jitter Spectral Density",
         "type": "code",
-        "description": "Numerical simulation and algorithmic derivation verifying monograph section/equation 24.3.7.1."
+        "file_size_bytes": 3190,
+        "output_url": "/downloads/code/repo/python/outputs/24.3.7.1.txt"
       },
       {
+        "folder": "repo/python",
         "name": "24.4.7.1.py",
         "url": "/downloads/code/repo/python/24.4.7.1.py",
-        "file_size_bytes": 4134,
-        "estimated_tokens": 1493,
+        "estimated_tokens": 1492,
+        "title": "Gravitational Desynchronization Decoherence Rate",
+        "description": "Gravitational Desynchronization Decoherence Rate",
         "type": "code",
-        "description": "Numerical simulation and algorithmic derivation verifying monograph section/equation 24.4.7.1."
+        "file_size_bytes": 4134,
+        "output_url": "/downloads/code/repo/python/outputs/24.4.7.1.txt"
       },
       {
+        "folder": "repo/python",
         "name": "25.2.6.1.py",
         "url": "/downloads/code/repo/python/25.2.6.1.py",
-        "file_size_bytes": 2535,
         "estimated_tokens": 910,
+        "title": "Transfer Matrix Gap and Trefoil Minimality",
+        "description": "Transfer Matrix Gap and Trefoil Minimality",
         "type": "code",
-        "description": "Numerical simulation and algorithmic derivation verifying monograph section/equation 25.2.6.1."
+        "file_size_bytes": 2535,
+        "output_url": "/downloads/code/repo/python/outputs/25.2.6.1.txt"
       },
       {
+        "folder": "repo/python",
         "name": "25.3.5.1.py",
         "url": "/downloads/code/repo/python/25.3.5.1.py",
-        "file_size_bytes": 2403,
         "estimated_tokens": 865,
+        "title": "Poset Decimation Flow and Scale Transmutation",
+        "description": "Poset Decimation Flow and Scale Transmutation",
         "type": "code",
-        "description": "Numerical simulation and algorithmic derivation verifying monograph section/equation 25.3.5.1."
+        "file_size_bytes": 2403,
+        "output_url": "/downloads/code/repo/python/outputs/25.3.5.1.txt"
       },
       {
+        "folder": "repo/python",
         "name": "25.4.7.1.py",
         "url": "/downloads/code/repo/python/25.4.7.1.py",
-        "file_size_bytes": 3005,
         "estimated_tokens": 1080,
+        "title": "Wilson Loop Area Law and String Breaking",
+        "description": "Wilson Loop Area Law and String Breaking",
         "type": "code",
-        "description": "Numerical simulation and algorithmic derivation verifying monograph section/equation 25.4.7.1."
+        "file_size_bytes": 3005,
+        "output_url": "/downloads/code/repo/python/outputs/25.4.7.1.txt"
       },
       {
+        "folder": "repo/python",
         "name": "3.1.7.2.py",
         "url": "/downloads/code/repo/python/3.1.7.2.py",
-        "file_size_bytes": 1386,
-        "estimated_tokens": 497,
-        "type": "code",
-        "description": "Numerical simulation and algorithmic derivation verifying monograph section/equation 3.1.7.2."
-      },
-      {
-        "name": "3.1.8.2.py",
-        "url": "/downloads/code/repo/python/3.1.8.2.py",
-        "file_size_bytes": 973,
         "estimated_tokens": 349,
+        "title": "Connectivity Counterexample",
+        "description": "Connectivity Counterexample",
         "type": "code",
-        "description": "Numerical simulation and algorithmic derivation verifying monograph section/equation 3.1.8.2."
+        "file_size_bytes": 973,
+        "output_url": "/downloads/code/repo/python/outputs/3.1.7.2.txt"
       },
       {
-        "name": "3.2.11.2.py",
-        "url": "/downloads/code/repo/python/3.2.11.2.py",
-        "file_size_bytes": 5037,
-        "estimated_tokens": 1811,
-        "type": "code",
-        "description": "Numerical simulation and algorithmic derivation verifying monograph section/equation 3.2.11.2."
-      },
-      {
-        "name": "3.2.11.3.py",
-        "url": "/downloads/code/repo/python/3.2.11.3.py",
-        "file_size_bytes": 1724,
-        "estimated_tokens": 615,
-        "type": "code",
-        "description": "Numerical simulation and algorithmic derivation verifying monograph section/equation 3.2.11.3."
-      },
-      {
-        "name": "3.2.15.2.py",
-        "url": "/downloads/code/repo/python/3.2.15.2.py",
-        "file_size_bytes": 921,
-        "estimated_tokens": 341,
-        "type": "code",
-        "description": "Numerical simulation and algorithmic derivation verifying monograph section/equation 3.2.15.2."
-      },
-      {
-        "name": "3.2.8.2.py",
-        "url": "/downloads/code/repo/python/3.2.8.2.py",
-        "file_size_bytes": 1629,
-        "estimated_tokens": 584,
-        "type": "code",
-        "description": "Numerical simulation and algorithmic derivation verifying monograph section/equation 3.2.8.2."
-      },
-      {
-        "name": "3.3.5.3.py",
-        "url": "/downloads/code/repo/python/3.3.5.3.py",
-        "file_size_bytes": 950,
-        "estimated_tokens": 342,
-        "type": "code",
-        "description": "Numerical simulation and algorithmic derivation verifying monograph section/equation 3.3.5.3."
-      },
-      {
-        "name": "3.4.6.2.py",
-        "url": "/downloads/code/repo/python/3.4.6.2.py",
-        "file_size_bytes": 982,
-        "estimated_tokens": 363,
-        "type": "code",
-        "description": "Numerical simulation and algorithmic derivation verifying monograph section/equation 3.4.6.2."
-      },
-      {
-        "name": "3.4.7.1.py",
-        "url": "/downloads/code/repo/python/3.4.7.1.py",
-        "file_size_bytes": 1061,
-        "estimated_tokens": 392,
-        "type": "code",
-        "description": "Numerical simulation and algorithmic derivation verifying monograph section/equation 3.4.7.1."
-      },
-      {
-        "name": "3.5.4.2.py",
-        "url": "/downloads/code/repo/python/3.5.4.2.py",
-        "file_size_bytes": 931,
-        "estimated_tokens": 326,
-        "type": "code",
-        "description": "Numerical simulation and algorithmic derivation verifying monograph section/equation 3.5.4.2."
-      },
-      {
-        "name": "3.5.5.2.py",
-        "url": "/downloads/code/repo/python/3.5.5.2.py",
-        "file_size_bytes": 1703,
-        "estimated_tokens": 630,
-        "type": "code",
-        "description": "Numerical simulation and algorithmic derivation verifying monograph section/equation 3.5.5.2."
-      },
-      {
-        "name": "3.5.5.3.py",
-        "url": "/downloads/code/repo/python/3.5.5.3.py",
-        "file_size_bytes": 1334,
-        "estimated_tokens": 494,
-        "type": "code",
-        "description": "Numerical simulation and algorithmic derivation verifying monograph section/equation 3.5.5.3."
-      },
-      {
-        "name": "3.5.8.1.py",
-        "url": "/downloads/code/repo/python/3.5.8.1.py",
-        "file_size_bytes": 2053,
-        "estimated_tokens": 731,
-        "type": "code",
-        "description": "Numerical simulation and algorithmic derivation verifying monograph section/equation 3.5.8.1."
-      },
-      {
-        "name": "4.2.11.py",
-        "url": "/downloads/code/repo/python/4.2.11.py",
-        "file_size_bytes": 4090,
-        "estimated_tokens": 1514,
-        "type": "code",
-        "description": "Numerical simulation and algorithmic derivation verifying monograph section/equation 4.2.11."
-      },
-      {
-        "name": "4.3.11.1.py",
-        "url": "/downloads/code/repo/python/4.3.11.1.py",
-        "file_size_bytes": 1246,
-        "estimated_tokens": 461,
-        "type": "code",
-        "description": "Numerical simulation and algorithmic derivation verifying monograph section/equation 4.3.11.1."
-      },
-      {
-        "name": "4.4.3.2.py",
-        "url": "/downloads/code/repo/python/4.4.3.2.py",
-        "file_size_bytes": 4405,
-        "estimated_tokens": 1631,
-        "type": "code",
-        "description": "Numerical simulation and algorithmic derivation verifying monograph section/equation 4.4.3.2."
-      },
-      {
-        "name": "4.4.7.2.py",
-        "url": "/downloads/code/repo/python/4.4.7.2.py",
-        "file_size_bytes": 827,
-        "estimated_tokens": 306,
-        "type": "code",
-        "description": "Numerical simulation and algorithmic derivation verifying monograph section/equation 4.4.7.2."
-      },
-      {
+        "folder": "repo/python",
         "name": "4.5.1.py",
         "url": "/downloads/code/repo/python/4.5.1.py",
+        "estimated_tokens": 933,
+        "title": "Definition: Universal Constructor",
+        "description": "Definition: Universal Constructor",
+        "type": "code",
         "file_size_bytes": 2584,
-        "estimated_tokens": 934,
-        "type": "code",
-        "description": "Numerical simulation and algorithmic derivation verifying monograph section/equation 4.5.1."
+        "output_url": null
       },
       {
-        "name": "4.6.3.2.py",
-        "url": "/downloads/code/repo/python/4.6.3.2.py",
-        "file_size_bytes": 1931,
-        "estimated_tokens": 715,
-        "type": "code",
-        "description": "Numerical simulation and algorithmic derivation verifying monograph section/equation 4.6.3.2."
-      },
-      {
-        "name": "4.6.4.2.py",
-        "url": "/downloads/code/repo/python/4.6.4.2.py",
-        "file_size_bytes": 872,
-        "estimated_tokens": 322,
-        "type": "code",
-        "description": "Numerical simulation and algorithmic derivation verifying monograph section/equation 4.6.4.2."
-      },
-      {
-        "name": "4.6.5.2.py",
-        "url": "/downloads/code/repo/python/4.6.5.2.py",
-        "file_size_bytes": 866,
-        "estimated_tokens": 320,
-        "type": "code",
-        "description": "Numerical simulation and algorithmic derivation verifying monograph section/equation 4.6.5.2."
-      },
-      {
-        "name": "4.6.6.2.py",
-        "url": "/downloads/code/repo/python/4.6.6.2.py",
-        "file_size_bytes": 1889,
-        "estimated_tokens": 699,
-        "type": "code",
-        "description": "Numerical simulation and algorithmic derivation verifying monograph section/equation 4.6.6.2."
-      },
-      {
-        "name": "5.1.5.1.py",
-        "url": "/downloads/code/repo/python/5.1.5.1.py",
-        "file_size_bytes": 558,
-        "estimated_tokens": 201,
-        "type": "code",
-        "description": "Numerical simulation and algorithmic derivation verifying monograph section/equation 5.1.5.1."
-      },
-      {
+        "folder": "repo/python",
         "name": "5.2.4.2.py",
         "url": "/downloads/code/repo/python/5.2.4.2.py",
-        "file_size_bytes": 3237,
-        "estimated_tokens": 1197,
+        "estimated_tokens": 1196,
+        "title": "Precursor Scaling Verification",
+        "description": "Precursor Scaling Verification",
         "type": "code",
-        "description": "Numerical simulation and algorithmic derivation verifying monograph section/equation 5.2.4.2."
+        "file_size_bytes": 3237,
+        "output_url": "/downloads/code/repo/python/outputs/5.2.4.2.txt"
       },
       {
+        "folder": "repo/python",
         "name": "5.2.5.2.py",
         "url": "/downloads/code/repo/python/5.2.5.2.py",
+        "estimated_tokens": 2194,
+        "title": "Friction Verification",
+        "description": "Friction Verification",
+        "type": "code",
         "file_size_bytes": 5929,
-        "estimated_tokens": 2195,
-        "type": "code",
-        "description": "Numerical simulation and algorithmic derivation verifying monograph section/equation 5.2.5.2."
+        "output_url": "/downloads/code/repo/python/outputs/5.2.5.2.txt"
       },
       {
-        "name": "5.2.6.2.py",
-        "url": "/downloads/code/repo/python/5.2.6.2.py",
-        "file_size_bytes": 531,
-        "estimated_tokens": 196,
-        "type": "code",
-        "description": "Numerical simulation and algorithmic derivation verifying monograph section/equation 5.2.6.2."
-      },
-      {
+        "folder": "repo/python",
         "name": "5.2.7.2.py",
         "url": "/downloads/code/repo/python/5.2.7.2.py",
-        "file_size_bytes": 7932,
-        "estimated_tokens": 2936,
+        "estimated_tokens": 2933,
+        "title": "Jump Moment Scaling Verification",
+        "description": "Jump Moment Scaling Verification",
         "type": "code",
-        "description": "Numerical simulation and algorithmic derivation verifying monograph section/equation 5.2.7.2."
+        "file_size_bytes": 7932,
+        "output_url": "/downloads/code/repo/python/outputs/5.2.7.2.txt"
       },
       {
+        "folder": "repo/python",
         "name": "5.2.8.2.py",
         "url": "/downloads/code/repo/python/5.2.8.2.py",
+        "estimated_tokens": 2328,
+        "title": "Finite Seeded Depth Profile",
+        "description": "Finite Seeded Depth Profile",
+        "type": "code",
         "file_size_bytes": 6292,
-        "estimated_tokens": 2330,
-        "type": "code",
-        "description": "Numerical simulation and algorithmic derivation verifying monograph section/equation 5.2.8.2."
+        "output_url": "/downloads/code/repo/python/outputs/5.2.8.2.txt"
       },
       {
-        "name": "5.2.9.1.py",
-        "url": "/downloads/code/repo/python/5.2.9.1.py",
-        "file_size_bytes": 2315,
+        "folder": "repo/python",
+        "name": "5.2.9.2.py",
+        "url": "/downloads/code/repo/python/5.2.9.2.py",
         "estimated_tokens": 823,
+        "title": "Equation Verification",
+        "description": "Equation Verification",
         "type": "code",
-        "description": "Numerical simulation and algorithmic derivation verifying monograph section/equation 5.2.9.1."
+        "file_size_bytes": 2315,
+        "output_url": "/downloads/code/repo/python/outputs/5.2.9.2.txt"
       },
       {
+        "folder": "repo/python",
         "name": "5.3.3.py",
         "url": "/downloads/code/repo/python/5.3.3.py",
-        "file_size_bytes": 6094,
-        "estimated_tokens": 2257,
+        "estimated_tokens": 2255,
+        "title": "Phase Space Sweep",
+        "description": "Phase Space Sweep",
         "type": "code",
-        "description": "Numerical simulation and algorithmic derivation verifying monograph section/equation 5.3.3."
+        "file_size_bytes": 6094,
+        "output_url": "/downloads/code/repo/python/outputs/5.3.3.txt"
       },
       {
+        "folder": "repo/python",
         "name": "5.3.4.1.py",
         "url": "/downloads/code/repo/python/5.3.4.1.py",
+        "estimated_tokens": 1619,
+        "title": "Constitutive Analytical Priors Verification",
+        "description": "Constitutive Analytical Priors Verification",
+        "type": "code",
         "file_size_bytes": 4375,
-        "estimated_tokens": 1620,
-        "type": "code",
-        "description": "Numerical simulation and algorithmic derivation verifying monograph section/equation 5.3.4.1."
+        "output_url": "/downloads/code/repo/python/outputs/5.3.4.1.txt"
       },
       {
-        "name": "5.4.4.2.py",
-        "url": "/downloads/code/repo/python/5.4.4.2.py",
-        "file_size_bytes": 397,
-        "estimated_tokens": 147,
-        "type": "code",
-        "description": "Numerical simulation and algorithmic derivation verifying monograph section/equation 5.4.4.2."
-      },
-      {
+        "folder": "repo/python",
         "name": "5.5.10.2.py",
         "url": "/downloads/code/repo/python/5.5.10.2.py",
-        "file_size_bytes": 732,
         "estimated_tokens": 271,
+        "title": "Myrheim-Meyer Dimension Estimator",
+        "description": "Myrheim-Meyer Dimension Estimator",
         "type": "code",
-        "description": "Numerical simulation and algorithmic derivation verifying monograph section/equation 5.5.10.2."
+        "file_size_bytes": 732,
+        "output_url": "/downloads/code/repo/python/outputs/5.5.10.2.txt"
       },
       {
-        "name": "5.5.2.2.py",
-        "url": "/downloads/code/repo/python/5.5.2.2.py",
-        "file_size_bytes": 1569,
-        "estimated_tokens": 581,
-        "type": "code",
-        "description": "Numerical simulation and algorithmic derivation verifying monograph section/equation 5.5.2.2."
-      },
-      {
-        "name": "5.5.3.2.py",
-        "url": "/downloads/code/repo/python/5.5.3.2.py",
-        "file_size_bytes": 1018,
-        "estimated_tokens": 377,
-        "type": "code",
-        "description": "Numerical simulation and algorithmic derivation verifying monograph section/equation 5.5.3.2."
-      },
-      {
-        "name": "5.5.4.2.py",
-        "url": "/downloads/code/repo/python/5.5.4.2.py",
-        "file_size_bytes": 902,
-        "estimated_tokens": 334,
-        "type": "code",
-        "description": "Numerical simulation and algorithmic derivation verifying monograph section/equation 5.5.4.2."
-      },
-      {
-        "name": "6.1.3.2.py",
-        "url": "/downloads/code/repo/python/6.1.3.2.py",
-        "file_size_bytes": 7713,
-        "estimated_tokens": 2848,
-        "type": "code",
-        "description": "Numerical simulation and algorithmic derivation verifying monograph section/equation 6.1.3.2."
-      },
-      {
+        "folder": "repo/python",
         "name": "6.1.4.2.py",
         "url": "/downloads/code/repo/python/6.1.4.2.py",
+        "estimated_tokens": 1697,
+        "title": "Cluster Decay Simulation",
+        "description": "Cluster Decay Simulation",
+        "type": "code",
         "file_size_bytes": 5148,
-        "estimated_tokens": 1698,
-        "type": "code",
-        "description": "Numerical simulation and algorithmic derivation verifying monograph section/equation 6.1.4.2."
+        "output_url": "/downloads/code/repo/python/outputs/6.1.4.2.txt"
       },
       {
-        "name": "6.2.6.2.py",
-        "url": "/downloads/code/repo/python/6.2.6.2.py",
-        "file_size_bytes": 1290,
-        "estimated_tokens": 464,
-        "type": "code",
-        "description": "Numerical simulation and algorithmic derivation verifying monograph section/equation 6.2.6.2."
-      },
-      {
-        "name": "6.3.5.2.py",
-        "url": "/downloads/code/repo/python/6.3.5.2.py",
-        "file_size_bytes": 1664,
-        "estimated_tokens": 613,
-        "type": "code",
-        "description": "Numerical simulation and algorithmic derivation verifying monograph section/equation 6.3.5.2."
-      },
-      {
+        "folder": "repo/python",
         "name": "6.4.3.2.py",
         "url": "/downloads/code/repo/python/6.4.3.2.py",
+        "estimated_tokens": 1000,
+        "title": "Horizon Simulation",
+        "description": "Horizon Simulation",
+        "type": "code",
         "file_size_bytes": 2789,
-        "estimated_tokens": 1001,
-        "type": "code",
-        "description": "Numerical simulation and algorithmic derivation verifying monograph section/equation 6.4.3.2."
+        "output_url": "/downloads/code/repo/python/outputs/6.4.3.2.txt"
       },
       {
-        "name": "7.4.6.1.py",
-        "url": "/downloads/code/repo/python/7.4.6.1.py",
-        "file_size_bytes": 2718,
+        "folder": "repo/python",
+        "name": "7.4.6.2.py",
+        "url": "/downloads/code/repo/python/7.4.6.2.py",
         "estimated_tokens": 1005,
+        "title": "Generational Mass Hierarchy Verification",
+        "description": "Generational Mass Hierarchy Verification",
         "type": "code",
-        "description": "Numerical simulation and algorithmic derivation verifying monograph section/equation 7.4.6.1."
+        "file_size_bytes": 2718,
+        "output_url": "/downloads/code/repo/python/outputs/7.4.6.2.txt"
       },
       {
-        "name": "8.2.8.2.py",
-        "url": "/downloads/code/repo/python/8.2.8.2.py",
-        "file_size_bytes": 1376,
-        "estimated_tokens": 507,
-        "type": "code",
-        "description": "Numerical simulation and algorithmic derivation verifying monograph section/equation 8.2.8.2."
-      },
-      {
-        "name": "8.2.9.1.py",
-        "url": "/downloads/code/repo/python/8.2.9.1.py",
-        "file_size_bytes": 1523,
-        "estimated_tokens": 562,
-        "type": "code",
-        "description": "Numerical simulation and algorithmic derivation verifying monograph section/equation 8.2.9.1."
-      },
-      {
-        "name": "8.3.5.2.py",
-        "url": "/downloads/code/repo/python/8.3.5.2.py",
-        "file_size_bytes": 1508,
-        "estimated_tokens": 557,
-        "type": "code",
-        "description": "Numerical simulation and algorithmic derivation verifying monograph section/equation 8.3.5.2."
-      },
-      {
-        "name": "8.3.6.2.py",
-        "url": "/downloads/code/repo/python/8.3.6.2.py",
-        "file_size_bytes": 1243,
-        "estimated_tokens": 445,
-        "type": "code",
-        "description": "Numerical simulation and algorithmic derivation verifying monograph section/equation 8.3.6.2."
-      },
-      {
-        "name": "8.6.6.2.py",
-        "url": "/downloads/code/repo/python/8.6.6.2.py",
-        "file_size_bytes": 2448,
-        "estimated_tokens": 880,
-        "type": "code",
-        "description": "Numerical simulation and algorithmic derivation verifying monograph section/equation 8.6.6.2."
-      },
-      {
-        "name": "8.6.7.1.py",
-        "url": "/downloads/code/repo/python/8.6.7.1.py",
-        "file_size_bytes": 3261,
-        "estimated_tokens": 1177,
-        "type": "code",
-        "description": "Numerical simulation and algorithmic derivation verifying monograph section/equation 8.6.7.1."
-      },
-      {
-        "name": "8.7.5.2.py",
-        "url": "/downloads/code/repo/python/8.7.5.2.py",
-        "file_size_bytes": 1575,
-        "estimated_tokens": 581,
-        "type": "code",
-        "description": "Numerical simulation and algorithmic derivation verifying monograph section/equation 8.7.5.2."
-      },
-      {
-        "name": "9.1.5.1.py",
-        "url": "/downloads/code/repo/python/9.1.5.1.py",
-        "file_size_bytes": 1342,
-        "estimated_tokens": 478,
-        "type": "code",
-        "description": "Numerical simulation and algorithmic derivation verifying monograph section/equation 9.1.5.1."
-      },
-      {
-        "name": "9.2.11.2.py",
-        "url": "/downloads/code/repo/python/9.2.11.2.py",
-        "file_size_bytes": 2805,
-        "estimated_tokens": 1037,
-        "type": "code",
-        "description": "Numerical simulation and algorithmic derivation verifying monograph section/equation 9.2.11.2."
-      },
-      {
-        "name": "9.2.7.2.py",
-        "url": "/downloads/code/repo/python/9.2.7.2.py",
-        "file_size_bytes": 4079,
-        "estimated_tokens": 1509,
-        "type": "code",
-        "description": "Numerical simulation and algorithmic derivation verifying monograph section/equation 9.2.7.2."
-      },
-      {
-        "name": "9.2.8.2.py",
-        "url": "/downloads/code/repo/python/9.2.8.2.py",
-        "file_size_bytes": 2176,
-        "estimated_tokens": 804,
-        "type": "code",
-        "description": "Numerical simulation and algorithmic derivation verifying monograph section/equation 9.2.8.2."
-      },
-      {
-        "name": "9.2.9.2.py",
-        "url": "/downloads/code/repo/python/9.2.9.2.py",
-        "file_size_bytes": 1011,
-        "estimated_tokens": 373,
-        "type": "code",
-        "description": "Numerical simulation and algorithmic derivation verifying monograph section/equation 9.2.9.2."
-      },
-      {
+        "folder": "repo/python",
         "name": "9.5.2.2.py",
         "url": "/downloads/code/repo/python/9.5.2.2.py",
-        "file_size_bytes": 3937,
         "estimated_tokens": 1405,
+        "title": "EFT Rate Calculation",
+        "description": "EFT Rate Calculation",
         "type": "code",
-        "description": "Numerical simulation and algorithmic derivation verifying monograph section/equation 9.5.2.2."
-      },
-      {
-        "name": "9.6.9.1.py",
-        "url": "/downloads/code/repo/python/9.6.9.1.py",
-        "file_size_bytes": 1700,
-        "estimated_tokens": 614,
-        "type": "code",
-        "description": "Numerical simulation and algorithmic derivation verifying monograph section/equation 9.6.9.1."
+        "file_size_bytes": 3937,
+        "output_url": "/downloads/code/repo/python/outputs/9.5.2.2.txt"
       }
     ],
     "repo_zip": {
-      "name": "qbd_simulations_repo.zip",
-      "url": "/downloads/code/qbd_simulations_repo.zip",
-      "file_size_bytes": 272670,
-      "description": "Download the complete simulations repository bundle containing all 150 numerical derivation scripts in a single ZIP archive."
+      "filename": "qbd-python-sections.zip",
+      "url": "/downloads/code/qbd-python-sections.zip",
+      "file_size_bytes": 144659,
+      "name": "qbd-python-sections.zip",
+      "description": "All 90 Python section scripts."
+    },
+    "tests": [
+      {
+        "folder": "tests",
+        "name": "test_braids.py",
+        "url": "/downloads/code/tests/test_braids.py",
+        "estimated_tokens": 794,
+        "description": "Regression checks for model/braids.py.",
+        "type": "code",
+        "file_size_bytes": 2145,
+        "output_url": null
+      },
+      {
+        "folder": "tests",
+        "name": "test_dynamics.py",
+        "url": "/downloads/code/tests/test_dynamics.py",
+        "estimated_tokens": 5348,
+        "description": "Regression checks for model/dynamics.py.",
+        "type": "code",
+        "file_size_bytes": 14861,
+        "output_url": null
+      },
+      {
+        "folder": "tests",
+        "name": "test_geometry.py",
+        "url": "/downloads/code/tests/test_geometry.py",
+        "estimated_tokens": 731,
+        "description": "Regression checks for model/geometry.py.",
+        "type": "code",
+        "file_size_bytes": 1987,
+        "output_url": null
+      },
+      {
+        "folder": "tests",
+        "name": "test_graph_setup.py",
+        "url": "/downloads/code/tests/test_graph_setup.py",
+        "estimated_tokens": 1056,
+        "description": "Regression checks for model/graph_setup.py.",
+        "type": "code",
+        "file_size_bytes": 2928,
+        "output_url": null
+      },
+      {
+        "folder": "tests",
+        "name": "test_observables.py",
+        "url": "/downloads/code/tests/test_observables.py",
+        "estimated_tokens": 403,
+        "description": "Regression checks for model/observables.py.",
+        "type": "code",
+        "file_size_bytes": 1114,
+        "output_url": null
+      },
+      {
+        "folder": "tests",
+        "name": "test_qecc.py",
+        "url": "/downloads/code/tests/test_qecc.py",
+        "estimated_tokens": 570,
+        "description": "Regression checks for model/qecc.py.",
+        "type": "code",
+        "file_size_bytes": 1592,
+        "output_url": null
+      },
+      {
+        "folder": "tests",
+        "name": "test_stabilizers.py",
+        "url": "/downloads/code/tests/test_stabilizers.py",
+        "estimated_tokens": 885,
+        "description": "Regression checks for model/stabilizers.py.",
+        "type": "code",
+        "file_size_bytes": 2395,
+        "output_url": null
+      },
+      {
+        "folder": "tests",
+        "name": "test_stress_energy.py",
+        "url": "/downloads/code/tests/test_stress_energy.py",
+        "estimated_tokens": 907,
+        "description": "Regression checks for model/stress_energy.py.",
+        "type": "code",
+        "file_size_bytes": 2454,
+        "output_url": null
+      },
+      {
+        "folder": "tests",
+        "name": "test_utils.py",
+        "url": "/downloads/code/tests/test_utils.py",
+        "estimated_tokens": 2294,
+        "description": "Regression checks for model/utils.py.",
+        "type": "code",
+        "file_size_bytes": 6364,
+        "output_url": null
+      },
+      {
+        "folder": "tests",
+        "name": "test_worldsheets.py",
+        "url": "/downloads/code/tests/test_worldsheets.py",
+        "estimated_tokens": 582,
+        "description": "Regression checks for model/worldsheets.py.",
+        "type": "code",
+        "file_size_bytes": 1573,
+        "output_url": null
+      }
+    ],
+    "bundles": {
+      "lean": {
+        "filename": "QBD.zip",
+        "url": "/downloads/code/QBD.zip",
+        "file_size_bytes": 1217413
+      },
+      "python": {
+        "filename": "qbd-python.zip",
+        "url": "/downloads/code/qbd-python.zip",
+        "file_size_bytes": 205923
+      },
+      "engine": {
+        "filename": "qbd-python-engine.zip",
+        "url": "/downloads/code/qbd-python-engine.zip",
+        "file_size_bytes": 61286
+      },
+      "sections": {
+        "filename": "qbd-python-sections.zip",
+        "url": "/downloads/code/qbd-python-sections.zip",
+        "file_size_bytes": 144659
+      }
     }
   },
   "papers": [
@@ -12204,5 +12183,16 @@
       "file_size_pdf_bytes": 50390,
       "file_size_markdown_bytes": 9309
     }
-  ]
+  ],
+  "base_url": "https://braiddynamics.com/",
+  "indexes": {
+    "definitions": {
+      "url": "/data/definitions.json",
+      "count": 2275
+    },
+    "references": {
+      "url": "/data/references.json",
+      "count": 197
+    }
+  }
 }

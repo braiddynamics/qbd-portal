@@ -1,0 +1,79 @@
+/* The reference stays readable without styling or scripts. */
+#qbd-ai {
+  --ink:#142e39; --quiet:#495f6b; --rule:#cad6d7; --link:#005e87; --key:#006858;
+  --soft:#304953; --panel:#ecf4f7; --head:#e4eef0; --underline:#8db3c6;
+  --note:#fff5de; --stripe:#b97211; --warning:#854700; --note-text:#49351c;
+  --mono:Consolas,"SFMono-Regular","Liberation Mono",monospace;
+  color:var(--ink);background:#fcfaf5;font:15px/1.55 "Segoe UI",Arial,sans-serif;
+  overflow-wrap:anywhere;
+}
+[data-theme=dark] #qbd-ai {
+  --ink:#edf2f9; --quiet:#a3b6ca; --rule:#233448; --link:#86d2fa; --key:#82e4d7;
+  --soft:#c6d3df; --panel:#0c1c2d; --head:#122337; --underline:#41617d;
+  --note:#201e1a; --stripe:#f2bd6b; --warning:#ffcb81; --note-text:#eee6d8;
+  background:#08121f;
+}
+#qbd-ai{width:100%;padding-inline:max(5%,(100% - 1100px)/2);padding-block:32px 45px}
+#qbd-ai h1,#qbd-ai h2,#qbd-ai h3{font-weight:700;color:var(--ink);line-height:1.3}
+#qbd-ai code{padding:0;border:0;background:none}
+#qbd-ai pre{border-radius:0}
+#qbd-ai tr,#qbd-ai tr:nth-child(2n){background:transparent;border:0}
+#qbd-ai th,#qbd-ai td{color:inherit}
+#qbd-ai a{text-decoration:underline}
+#qbd-ai h1,#qbd-ai h2,#qbd-ai h3,#qbd-ai code,#qbd-ai pre,#qbd-ai .meta,#qbd-ai th,#qbd-ai td a,#qbd-ai aside strong{font-family:var(--mono)}
+#qbd-ai h1{font-size:clamp(21px,2vw,28px);letter-spacing:-.04em;line-height:1.25;margin:0 0 9px;color:var(--ink)}
+#qbd-ai .meta{font-size:13px;color:var(--quiet);margin:0}
+#qbd-ai .meta span{color:var(--quiet);padding:0 4px}
+#qbd-ai h2{font-size:16px;line-height:1.4;letter-spacing:.05em;color:var(--key);margin:30px 0 12px;border-top:1px solid var(--rule);padding-top:18px;text-transform:uppercase}
+#qbd-ai h3{font-size:15px;line-height:1.45;margin:22px 0 8px;color:var(--ink)}
+#qbd-ai p{margin:9px 0 12px}
+#qbd-ai a{color:var(--link);text-decoration-color:var(--underline);text-underline-offset:3px}
+#qbd-ai a:hover,#qbd-ai a:focus-visible{color:var(--ink);text-decoration-color:currentColor}
+#qbd-ai ol{margin:5px 0 12px;padding-left:24px}
+#qbd-ai li{margin:4px 0}
+#qbd-ai li::marker,#qbd-ai code,#qbd-ai pre b{color:var(--key)}
+#qbd-ai code,#qbd-ai pre{font-size:14px}
+#qbd-ai aside,#qbd-ai pre{margin:12px 0 18px;padding:15px 20px;background:var(--panel);border-left:3px solid #3f7aa8}
+#qbd-ai aside{background:var(--note);border-color:var(--stripe);color:var(--note-text)}
+#qbd-ai aside strong,#qbd-ai aside li::marker{color:var(--warning)}
+#qbd-ai aside strong{font-size:14px}
+#qbd-ai aside p{margin:6px 0 9px}
+#qbd-ai aside ol{margin-bottom:0}
+#qbd-ai pre{white-space:pre-wrap;overflow-wrap:anywhere;color:var(--soft)}
+#qbd-ai .recordTable{margin:12px 0 20px}
+#qbd-ai table{display:table;margin:0;width:100%;border-collapse:collapse;font-size:14px;line-height:1.5}
+#qbd-ai th,#qbd-ai td{border:0;text-align:left;vertical-align:top;padding:9px 13px;border-bottom:1px solid var(--rule)}
+#qbd-ai th{color:var(--soft);background:var(--head);font-size:13px}
+#qbd-ai td{color:var(--soft)}
+#qbd-ai td:first-child,#qbd-ai td strong{color:var(--ink)}
+#qbd-ai td a{font-size:13px}
+#qbd-ai td:first-child{width:22%}
+#qbd-ai table[aria-label^="MONOGRAPH STRUCTURE"] td:first-child{width:6%}
+#qbd-ai table[aria-label^="MONOGRAPH STRUCTURE"] td:nth-last-child(2){white-space:nowrap;font-family:var(--mono);font-size:13px}
+#qbd-ai table[aria-label^="MONOGRAPH STRUCTURE"] td:last-child{width:14%}
+#qbd-ai table[aria-label*="PARTS"] td:last-child{width:27%}
+#qbd-ai table[aria-label*="PARTS"] td:nth-child(3){white-space:nowrap}
+#qbd-ai table[aria-label*="QUICK START"] td:nth-child(2){width:40%;font:13px/1.55 var(--mono)}
+#qbd-ai table[aria-label*="GLOSSARY"] td:first-child{width:15%;color:var(--key)}
+#qbd-ai table[aria-label*="GLOSSARY"] td:nth-child(2){width:22%;color:var(--ink)}
+#qbd-ai hr{border:0;border-top:1px solid var(--rule);margin-top:26px}
+#qbd-ai hr+p{font-size:14px;color:var(--quiet)}
+@media(max-width:840px){
+ #qbd-ai{padding-top:23px}
+ #qbd-ai .recordTable{overflow:auto;scrollbar-color:#4b6b84 #0d1a29}
+ #qbd-ai table{font-size:13px}
+ #qbd-ai td,#qbd-ai th{padding:8px}
+}
+@media(max-width:660px){
+ #qbd-ai{font-size:14px}
+ #qbd-ai h2{font-size:15px;margin-top:22px;padding-top:14px}
+ #qbd-ai aside,#qbd-ai pre{padding:12px}
+ #qbd-ai pre,#qbd-ai code,#qbd-ai .meta{font-size:12px}
+ #qbd-ai .meta span{display:block;height:2px;visibility:hidden}
+ #qbd-ai .recordTable table,#qbd-ai .recordTable tbody,#qbd-ai .recordTable tr,#qbd-ai .recordTable td{display:block;width:100%!important}
+ #qbd-ai .recordTable thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ #qbd-ai .recordTable tr{padding:10px 0;border-top:1px solid var(--rule)}
+ #qbd-ai .recordTable td{border:0;padding:2px 0;white-space:normal!important}
+ #qbd-ai .recordTable td:first-child{font-weight:600}
+ #qbd-ai .recordTable td[data-field]::before{content:attr(data-field) "  ";font:12px/1.5 var(--mono);color:var(--quiet);padding-right:7px}
+}

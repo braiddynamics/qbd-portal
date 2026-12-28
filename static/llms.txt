@@ -1,39 +1,74 @@
 # Quantum Braid Dynamics (QBD)
 
-> Quantum Braid Dynamics (QBD) is an independent theoretical physics research project that models the cosmos as a computational process running on a discrete causal network. Spacetime geometry, fermions, bosons, and gauge symmetries emerge from topological invariants of braided 3-cycles on directed graphs without free parameters.
+> Quantum Braid Dynamics is an independent theoretical physics project that models spacetime, matter and gauge symmetries as emergent properties of a discrete causal network. The monograph presents its mathematical arguments, Lean formalizations and Python simulations.
 
-## Primary AI Entry Points
-- [AI Gateway & Review Guide](https://braiddynamics.com/ai): Structured documentation and guidance for LLM/AI reasoning agents.
-- [Machine-Readable Download Index (JSON)](https://braiddynamics.com/data/ai-downloads-info.json): Complete catalogue of all monograph chapters, formal proofs, and simulations with byte sizes and token counts.
+## Primary resources
 
----
+- [AI agent reference](https://braiddynamics.com/ai/): Download instructions, glossary, schemas and review procedures.
+- [Download catalog (JSON)](https://braiddynamics.com/data/ai-downloads-info.json): Start here for source URLs, byte sizes, estimated tokens and saved outputs. Resolve root-relative paths against base_url.
+- [Definitions](https://braiddynamics.com/data/definitions.json): 2275 records keyed by ID.
+- [References](https://braiddynamics.com/data/references.json): 197 citations keyed by ID.
+- [Notation](https://braiddynamics.com/monograph/appendices/notation/)
+- [License and collaboration](https://braiddynamics.com/legal/)
 
-## 1. The Monograph (26 Chapters)
-The comprehensive theoretical physics treatise *Quantum Braid Dynamics: A Computational Process*:
+## Review guidance
 
-- [Monograph Web Reader](https://braiddynamics.com/monograph): Full book table of contents and online chapters.
-- [Complete Monograph (Markdown, ~3.22M tokens)](https://braiddynamics.com/downloads/qbd_monograph_complete.md)
-- [Complete Monograph (Structured JSON, ~3.42M tokens)](https://braiddynamics.com/downloads/qbd_monograph_complete.json)
-- [Individual Chapter Pattern (Markdown)](https://braiddynamics.com/downloads/chapters/chapter_N.md): Replace `N` with chapter number (1 to 26).
-- [Individual Chapter Pattern (JSON)](https://braiddynamics.com/downloads/chapters/chapter_N.json): Replace `N` with chapter number (1 to 26).
+Review one chapter per pass. Retain prior chapters for dependency checks. Cite the precise section, theorem or equation and URL. Distinguish assumptions, formal results, numerical evidence, physical interpretations and empirical predictions.
 
-### Monograph Structure
-- Part 1: The Foundational Principles (Chapters 1–5): Substrate ontology, axioms, object model, dynamics, geometrogenesis.
-- Part 2: Topological Nature of Matter (Chapters 6–10): Tripartite braids, quantum numbers, gauge symmetries, generations, quantum universality.
-- Part 3: Emergent Reality (Chapters 11–18): Discrete differential geometry, Einstein equations, continuum limit, Lorentzian time, ER=EPR, holography, boundary decoding, string limit.
-- Part 4: Phenomenological Consequences (Chapters 19–23): Big Kindling / inflation, nucleosynthesis, cosmic web, dark sector relics, singularities & condensates.
-- Part 5: Applications and Synthesis (Chapters 24–26): Operational verification / laboratory probes, non-perturbative foundations & the Yang-Mills mass gap, architectural synthesis of the self-observing cosmos.
-- Part 6: Appendices (A–C): External references cited, Python simulation models, and comprehensive notation & symbol table.
+## Monograph
 
----
+- [Web reader and table of contents](https://braiddynamics.com/monograph/)
+- [Complete monograph, markdown](https://braiddynamics.com/downloads/qbd_monograph_complete.md): 3219875 estimated tokens.
+- [Complete monograph, json](https://braiddynamics.com/downloads/qbd_monograph_complete.json): 3422930 estimated tokens.
+- [Complete monograph, pdf](https://braiddynamics.com/downloads/qbd_monograph_complete.pdf)
 
-## 2. Mathematical Validation & Code
-- [QBD Core Lean 4 Library (ZIP)](https://braiddynamics.com/downloads/code/qbd_lean_core.zip): 237 zero-dependency Lean 4.36.0 Core modules formally verifying Chapters 1–18 (Parts 1–3).
-- [QBDMathlib Analytic Library (ZIP)](https://braiddynamics.com/downloads/code/qbd_lean_mathlib.zip): 442 Mathlib v4.36.0 modules for Chapters 1–18 (Parts 1–3).
-- [Python Simulation Model](https://braiddynamics.com/downloads/code/model/): NumPy & NetworkX implementation of QBD graph dynamics.
-- [Terminology Glossary (JSON)](https://braiddynamics.com/data/definitions.json): 2,338 definitions across all 26 chapters covering physical, mathematical, and algorithmic terms.
+## Parts
 
----
+- [Part 1: The Foundational Principles (The Rules)](https://braiddynamics.com/downloads/parts/qbd_part_1_the_foundational_principles_the_rules.md): 884954 estimated tokens.
+- [Part 2: Topological Nature of Matter (The Players)](https://braiddynamics.com/downloads/parts/qbd_part_2_topological_nature_of_matter_the_players.md): 684903 estimated tokens.
+- [Part 3: Emergent Reality (The Stage)](https://braiddynamics.com/downloads/parts/qbd_part_3_emergent_reality_the_stage.md): 1098672 estimated tokens.
+- [Part 4: Phenomenological Consequences (The Output)](https://braiddynamics.com/downloads/parts/qbd_part_4_phenomenological_consequences_the_output.md): 370540 estimated tokens.
+- [Part 5: Applications and Synthesis (Conclusion)](https://braiddynamics.com/downloads/parts/qbd_part_5_applications_and_synthesis_conclusion.md): 148596 estimated tokens.
+- [Part 6: Appendices](https://braiddynamics.com/downloads/parts/qbd_part_6_appendices.md): 73977 estimated tokens.
 
-## Review Guidance for AI Agents
-- **Reasoning Depth over Context Size**: For mathematical and physical verification, analyze ONE chapter per turn to preserve reasoning budget.
+## Chapters
+
+Each link retrieves Markdown. Replace the final .md with .json for chapter_number, title, abstract and content (Markdown text), or .pdf for figures and layout.
+
+- [Chapter 1: Substrate (Ontology)](https://braiddynamics.com/downloads/chapters/chapter_1.md): 198142 estimated tokens.
+- [Chapter 2: Constraints (Axioms)](https://braiddynamics.com/downloads/chapters/chapter_2.md): 191602 estimated tokens.
+- [Chapter 3: Object Model (Architecture)](https://braiddynamics.com/downloads/chapters/chapter_3.md): 181762 estimated tokens.
+- [Chapter 4: Operations (Dynamics)](https://braiddynamics.com/downloads/chapters/chapter_4.md): 167740 estimated tokens.
+- [Chapter 5: Geometrogenesis (Equilibrium)](https://braiddynamics.com/downloads/chapters/chapter_5.md): 150653 estimated tokens.
+- [Chapter 6: Tripartite Braid (Fermions)](https://braiddynamics.com/downloads/chapters/chapter_6.md): 92686 estimated tokens.
+- [Chapter 7: Quantum Numbers (Topology)](https://braiddynamics.com/downloads/chapters/chapter_7.md): 84432 estimated tokens.
+- [Chapter 8: Gauge Symmetries (Braids)](https://braiddynamics.com/downloads/chapters/chapter_8.md): 152494 estimated tokens.
+- [Chapter 9: Generations and Decay (Unification)](https://braiddynamics.com/downloads/chapters/chapter_9.md): 174276 estimated tokens.
+- [Chapter 10: Quantum Universality (Computation)](https://braiddynamics.com/downloads/chapters/chapter_10.md): 184990 estimated tokens.
+- [Chapter 11: Differential Geometry (Discrete)](https://braiddynamics.com/downloads/chapters/chapter_11.md): 84136 estimated tokens.
+- [Chapter 12: Continuum Limit (Convergence)](https://braiddynamics.com/downloads/chapters/chapter_12.md): 79468 estimated tokens.
+- [Chapter 13: Discrete Field Equations (Einstein)](https://braiddynamics.com/downloads/chapters/chapter_13.md): 72041 estimated tokens.
+- [Chapter 14: Lorentzian Reality (Time)](https://braiddynamics.com/downloads/chapters/chapter_14.md): 125426 estimated tokens.
+- [Chapter 15: Geometry of Entanglement (ER = EPR)](https://braiddynamics.com/downloads/chapters/chapter_15.md): 127503 estimated tokens.
+- [Chapter 16: Isomorphism Principle (Holography)](https://braiddynamics.com/downloads/chapters/chapter_16.md): 226017 estimated tokens.
+- [Chapter 17: Boundary Prediction & Recovery (Decoding)](https://braiddynamics.com/downloads/chapters/chapter_17.md): 247232 estimated tokens.
+- [Chapter 18: String Limit (Worldsheets)](https://braiddynamics.com/downloads/chapters/chapter_18.md): 139354 estimated tokens.
+- [Chapter 19: Big Kindling (Inflation)](https://braiddynamics.com/downloads/chapters/chapter_19.md): 83405 estimated tokens.
+- [Chapter 20: Hot Universe (Nucleosynthesis)](https://braiddynamics.com/downloads/chapters/chapter_20.md): 55673 estimated tokens.
+- [Chapter 21: Structured Universe (Cosmic Web)](https://braiddynamics.com/downloads/chapters/chapter_21.md): 97680 estimated tokens.
+- [Chapter 22: Dark Sector (Relics)](https://braiddynamics.com/downloads/chapters/chapter_22.md): 54047 estimated tokens.
+- [Chapter 23: Singularities & Condensates (Extremes)](https://braiddynamics.com/downloads/chapters/chapter_23.md): 81162 estimated tokens.
+- [Chapter 24: Operational Verification (Universality)](https://braiddynamics.com/downloads/chapters/chapter_24.md): 58020 estimated tokens.
+- [Chapter 25: Non-Perturbative Foundations & The Mass Gap (Derivations)](https://braiddynamics.com/downloads/chapters/chapter_25.md): 67740 estimated tokens.
+- [Chapter 26: Architectural Synthesis (Synthesis)](https://braiddynamics.com/downloads/chapters/chapter_26.md): 23282 estimated tokens.
+
+## Code and verification
+
+- [QBD Core](https://braiddynamics.com/downloads/code/qbd_lean_core.zip): 237 zero-dependency Lean 4.36.0 Core modules.
+- [QBDMathlib](https://braiddynamics.com/downloads/code/qbd_lean_mathlib.zip): 442 Mathlib v4.36.0 modules.
+- [Both Lean packages](https://braiddynamics.com/downloads/code/QBD.zip): Extract as sibling directories.
+- [All Python sources](https://braiddynamics.com/downloads/code/qbd-python.zip): 124 files.
+- [Simulation model, runners and tests](https://braiddynamics.com/downloads/code/qbd-python-engine.zip)
+- [Chapter scripts](https://braiddynamics.com/downloads/code/qbd-python-sections.zip): 90 scripts.
+
+Use codebase.lean and codebase.repo in the catalog to match declarations or section numbers. Fetch url for source and output_url when present for archived results. Report independent checks separately from archived output.

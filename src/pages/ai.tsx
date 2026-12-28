@@ -2,172 +2,75 @@ import React from 'react';
 import Head from '@docusaurus/Head';
 import Layout from '@theme/Layout';
 
-// ─────────────────────────────────────────────────────────────────────────────
-// Static data — keep in sync with /src/data/ai-downloads-info.json
-// ─────────────────────────────────────────────────────────────────────────────
+import catalog from '../data/ai-downloads-info.json';
+import '../css/ai-reference.css';
 
-const SITE_INFO = {
-  name: 'Quantum Braid Dynamics (QBD)',
-  tagline: 'A background-independent, discrete topological formulation of quantum gravity',
-  url: 'https://braiddynamics.com',
-  github: 'https://github.com/braiddynamics/qbd-portal',
-  contact: 'https://x.com/BraidDynamics',
-  license: 'https://braiddynamics.com/legal',
-  lastUpdated: '2026-12-16',
-};
+const base = catalog.base_url;
+const code = catalog.codebase;
+const engine = code.model.length + code.simulations.length + code.tests.length;
+const markdown = catalog.full_book.find(b=>b.type==='markdown')!;
+const json = catalog.full_book.find(b=>b.type==='json')!;
+const sorted = [...catalog.chapters].sort((a,b)=>a.estimated_tokens-b.estimated_tokens);
+const leanExample = code.lean.find(m=>m.output_url)!;
+const pythonExample = code.repo.find(m=>m.output_url)!;
+const mid = Math.floor(sorted.length/2);
+const median = Math.round((sorted[mid].estimated_tokens+sorted[Math.floor((sorted.length-1)/2)].estimated_tokens)/2);
+const number = (n:number)=>n.toLocaleString('en-US');
+const chapterSize = (c:typeof sorted[number])=>number(c.estimated_tokens)+' tokens (Ch. '+c.chapter_number+')';
 
-const DESCRIPTION = `Quantum Braid Dynamics (QBD) is an independent theoretical physics research project
-that models the cosmos as a computational process running on a discrete causal network.
-The universe is represented as a dynamically evolving graph of braid-topological events,
-from which spacetime geometry, matter (fermions and bosons), and gauge symmetries emerge
-without free parameters. QBD unifies General Relativity and the Standard Model of particle
-physics through topological invariants of braided 3-cycles, connects to the Wolfram Physics
-Project, Causal Set Theory, and Causal Dynamical Triangulations, and validates its claims
-with formal Lean 4 proofs and Python simulations embedded directly in the monograph text.`;
-
-const QUICK_START = [
-  {
-    label: 'Downloads index (JSON) - START HERE',
-    url: 'https://braiddynamics.com/data/ai-downloads-info.json',
-    note: 'Machine-readable catalogue of every available download with byte sizes and token counts.',
-  },
-  {
-    label: 'LLM Context Index (llms.txt)',
-    url: 'https://braiddynamics.com/llms.txt',
-    note: 'Standardized LLM context file summarizing the theoretical architecture, download links, and evaluation guidelines.',
-  },
-  {
-    label: 'Individual chapter - Markdown pattern',
-    url: 'https://braiddynamics.com/downloads/chapters/chapter_N.md',
-    note: 'Replace N with chapter number (1-26). This is the recommended unit of analysis for the monograph. See chapter index below.',
-  },
-  {
-    label: 'Individual chapter - JSON pattern',
-    url: 'https://braiddynamics.com/downloads/chapters/chapter_N.json',
-    note: 'Structured JSON version of monograph chapters. Better for section-level lookups or equation ID queries.',
-  },
-  {
-    label: 'Monograph download portal (browser / visual agents only)',
-    url: 'https://braiddynamics.com/monograph/download',
-    note: 'Human-facing interactive page for the monograph. Download links are rendered inside buttons - use the JSON catalogue above instead for automated parsing.',
-  },
-];
-
-interface Part {
-  number: number;
-  title: string;
-  chapters: string;
-  tokens: string;
-  md: string;
-  summary: string;
-  draft?: boolean;
+function Resource({path,label}:{path:string;label?:string}) {
+  const href = new URL(path,base).href;
+  return <a href={href}>{label ?? href}</a>;
 }
 
-const PARTS: Part[] = [
-  {
-    number: 1,
-    title: 'The Foundational Principles (The Rules)',
-    chapters: '1-5',
-    tokens: '~885K',
-    md: 'https://braiddynamics.com/downloads/parts/qbd_part_1_the_foundational_principles_the_rules.md',
-    summary: 'Substrate ontology, axioms, object model (causal network architecture), dynamics (update rules), and geometrogenesis (equilibrium spacetime emergence).',
-  },
-  {
-    number: 2,
-    title: 'Topological Nature of Matter (The Players)',
-    chapters: '6-10',
-    tokens: '~685K',
-    md: 'https://braiddynamics.com/downloads/parts/qbd_part_2_topological_nature_of_matter_the_players.md',
-    summary: 'Tripartite braid fermions, quantum numbers from topology, gauge symmetries as braid automorphisms, particle generations and decay, quantum universality as computation.',
-  },
-  {
-    number: 3,
-    title: 'Emergent Reality (The Stage)',
-    chapters: '11-18',
-    tokens: '~1099K',
-    md: 'https://braiddynamics.com/downloads/parts/qbd_part_3_emergent_reality_the_stage.md',
-    summary: 'Discrete differential geometry, discrete Einstein field equations, continuum limit convergence, Lorentzian time, geometry of entanglement (ER=EPR), isomorphism/holography principle, boundary prediction & decoding, string limit.',
-  },
-  {
-    number: 4,
-    title: 'Phenomenological Consequences (The Output)',
-    chapters: '19-23',
-    tokens: '~371K',
-    md: 'https://braiddynamics.com/downloads/parts/qbd_part_4_phenomenological_consequences_the_output.md',
-    summary: 'Big Kindling / inflation, nucleosynthesis, cosmic web, dark sector relics, singularities & saturated core condensates.',
-  },
-  {
-    number: 5,
-    title: 'Applications and Synthesis (Conclusion)',
-    chapters: '24-26',
-    tokens: '~149K',
-    md: 'https://braiddynamics.com/downloads/parts/qbd_part_5_applications_and_synthesis_conclusion.md',
-    summary: 'Operational verification protocols, non-perturbative foundations and the Yang-Mills mass gap, and architectural synthesis of the self-observing causal cosmos.',
-  },
-  {
-    number: 6,
-    title: 'Appendices',
-    chapters: 'A-C',
-    tokens: '~74K',
-    md: 'https://braiddynamics.com/downloads/parts/qbd_part_6_appendices.md',
-    summary: 'External references cited, Python simulation models, and comprehensive notation & symbol table.',
-  },
-];
+function archive(key:keyof typeof code.bundles) {
+  const bundle=code.bundles[key];
+  return <Resource path={bundle.url} label={bundle.filename} />;
+}
 
-const CHAPTERS = [
-  { n: 1,  title: 'Substrate (Ontology)',                                        tokens: '~198K', md: '/downloads/chapters/chapter_1.md' },
-  { n: 2,  title: 'Constraints (Axioms)',                                        tokens: '~192K',  md: '/downloads/chapters/chapter_2.md' },
-  { n: 3,  title: 'Object Model (Architecture)',                                 tokens: '~182K', md: '/downloads/chapters/chapter_3.md' },
-  { n: 4,  title: 'Operations (Dynamics)',                                       tokens: '~168K', md: '/downloads/chapters/chapter_4.md' },
-  { n: 5,  title: 'Geometrogenesis (Equilibrium)',                               tokens: '~151K',  md: '/downloads/chapters/chapter_5.md' },
-  { n: 6,  title: 'Tripartite Braid (Fermions)',                                 tokens: '~93K',  md: '/downloads/chapters/chapter_6.md' },
-  { n: 7,  title: 'Quantum Numbers (Topology)',                                  tokens: '~84K',  md: '/downloads/chapters/chapter_7.md' },
-  { n: 8,  title: 'Gauge Symmetries (Braids)',                                   tokens: '~152K',  md: '/downloads/chapters/chapter_8.md' },
-  { n: 9,  title: 'Generations and Decay (Unification)',                         tokens: '~174K',  md: '/downloads/chapters/chapter_9.md' },
-  { n: 10, title: 'Quantum Universality (Computation)',                          tokens: '~185K',  md: '/downloads/chapters/chapter_10.md' },
-  { n: 11, title: 'Differential Geometry (Discrete)',                            tokens: '~84K',  md: '/downloads/chapters/chapter_11.md' },
-  { n: 12, title: 'Continuum Limit (Convergence)',                               tokens: '~79K',  md: '/downloads/chapters/chapter_12.md' },
-  { n: 13, title: 'Discrete Field Equations (Einstein)',                         tokens: '~72K',  md: '/downloads/chapters/chapter_13.md' },
-  { n: 14, title: 'Lorentzian Reality (Time)',                                   tokens: '~125K',  md: '/downloads/chapters/chapter_14.md' },
-  { n: 15, title: 'Geometry of Entanglement (ER = EPR)',                         tokens: '~128K',  md: '/downloads/chapters/chapter_15.md' },
-  { n: 16, title: 'Isomorphism Principle (Holography)',                          tokens: '~226K',  md: '/downloads/chapters/chapter_16.md' },
-  { n: 17, title: 'Boundary Prediction & Recovery (Decoding)',                   tokens: '~247K',    md: '/downloads/chapters/chapter_17.md' },
-  { n: 18, title: 'String Limit (Worldsheets)',                                  tokens: '~139K',  md: '/downloads/chapters/chapter_18.md' },
-  { n: 19, title: 'Big Kindling (Inflation)',                                    tokens: '~83K',   md: '/downloads/chapters/chapter_19.md' },
-  { n: 20, title: 'Hot Universe (Nucleosynthesis)',                              tokens: '~56K',   md: '/downloads/chapters/chapter_20.md' },
-  { n: 21, title: 'Structured Universe (Cosmic Web)',                            tokens: '~98K',   md: '/downloads/chapters/chapter_21.md' },
-  { n: 22, title: 'Dark Sector (Relics)',                                        tokens: '~54K',   md: '/downloads/chapters/chapter_22.md' },
-  { n: 23, title: 'Singularities & Condensates (Extremes)',                      tokens: '~81K',   md: '/downloads/chapters/chapter_23.md' },
-  { n: 24, title: 'Operational Verification (Universality)',                     tokens: '~58K',   md: '/downloads/chapters/chapter_24.md' },
-  { n: 25, title: 'Non-Perturbative Foundations & The Mass Gap (Derivations)',   tokens: '~68K',   md: '/downloads/chapters/chapter_25.md' },
-  { n: 26, title: 'Architectural Synthesis (Synthesis)',                         tokens: '~23K',   md: '/downloads/chapters/chapter_26.md' },
-];
+type TableProps = {label:string; fields:string[]; rows:React.ReactNode[][]};
+function ReferenceTable({label,fields,rows}:TableProps) {
+  return (
+    <div className="recordTable">
+      <table aria-label={label}>
+        <thead><tr>{fields.map(f=><th scope="col" key={f}>{f}</th>)}</tr></thead>
+        <tbody>{rows.map((row,i)=>(
+          <tr key={i}>{row.map((value,j)=>(
+            <td key={fields[j]} data-field={/^(Ch\.|Est\. Tokens|Tokens|Bytes|Part|Files|App\.)$/.test(fields[j]) ? fields[j] : undefined}>
+              {value}
+            </td>
+          ))}</tr>
+        ))}</tbody>
+      </table>
+    </div>
+  );
+}
 
-const APPENDICES = [
-  { id: 'A', title: 'Appendix A: External References Cited', tokens: '~49K', url: '/monograph/appendices/a-references', desc: 'Comprehensive bibliography of peer-reviewed literature, historical foundations, and foundational mathematical citations.' },
-  { id: 'B', title: 'Appendix B: Python Simulation Models',  tokens: '~1K', url: '/monograph/appendices/b-sim-models', desc: 'Numerical simulation scripts, Monte Carlo algorithms, and empirical verification packages validating QBD theorems.' },
-  { id: 'C', title: 'Appendix C: Notation & Symbol Table',   tokens: '~27K', url: '/monograph/appendices/notation', desc: 'Global mathematical notation ledger, operators, topological invariants, and physical units across all chapters.' },
-];
-
-const LEAN_BUNDLES = [
-  { name: 'qbd_lean_core.zip',       url: '/downloads/code/qbd_lean_core.zip',       desc: 'Complete QBD Core Lake project (Lean 4.36.0 Core, zero external dependencies): shared graph/walk/timestamp primitives plus modular definitions, per-lemma proofs, and theorem assemblies for Chapters 1–18 (Parts 1–3).' },
-  { name: 'qbd_lean_mathlib.zip',    url: '/downloads/code/qbd_lean_mathlib.zip',    desc: 'Complete QBDMathlib Lake project (Lean 4.36.0 + Mathlib v4.36.0): measure-theoretic probability, Shannon & multivariate Gaussian entropy, complex Hilbert-space stabilizers, Perron-Frobenius QSDs, transcendental stability, and measured Gromov–Hausdorff convergence for Chapters 1–18 (Parts 1–3).' },
-];
-
-const LEAN_PROOFS: { name: string; url: string; desc: string }[] = [];
-
-const MODEL_CODE = [
-  { name: 'braids.py',      url: '/downloads/code/model/braids.py',      desc: 'Topological braids and fermions layer, writhe configurations, and mass hierarchy formulas.' },
-  { name: 'config.py',      url: '/downloads/code/model/config.py',      desc: 'System configs, boundary conditions, and global physics constants.' },
-  { name: 'dynamics.py',    url: '/downloads/code/model/dynamics.py',    desc: 'Core simulation of quantum braiding dynamics, vertex updates, and transition models.' },
-  { name: 'geometry.py',    url: '/downloads/code/model/geometry.py',    desc: 'Discrete differential geometry, Wasserstein-1 metrics, lazy causal measures, and Einstein tensors.' },
-  { name: 'graph_setup.py', url: '/downloads/code/model/graph_setup.py', desc: 'Initialization of the lattice graph, causal set creation, and adjacency lists.' },
-  { name: 'observables.py', url: '/downloads/code/model/observables.py', desc: 'Calculating network observables, entanglement entropy, and graph-theoretical energy.' },
-  { name: 'qecc.py',        url: '/downloads/code/model/qecc.py',        desc: 'Topological Quantum Error Correcting Code (QECC) calculations and estimators.' },
-  { name: 'stabilizers.py', url: '/downloads/code/model/stabilizers.py', desc: 'Classical stabilizer/syndrome evaluation, parity check matrices, and comonadic error-correcting codes.' },
-  { name: 'stress_energy.py', url: '/downloads/code/model/stress_energy.py', desc: 'Discrete stress-energy tensor Tab calculations and local conservation/flux audits.' },
-  { name: 'utils.py',       url: '/downloads/code/model/utils.py',       desc: 'Helper methods for graph parsing, visualization export, and data conversion.' },
-  { name: 'worldsheets.py', url: '/downloads/code/model/worldsheets.py', desc: 'String and worldsheet limit helpers, Nambu-Goto area proxies, and critical-dimension counting.' },
+const partNotes = [
+  {
+    "scope": "1-5",
+    "summary": "Substrate ontology, axioms, object model (causal network architecture), dynamics (update rules), and geometrogenesis (equilibrium spacetime emergence)."
+  },
+  {
+    "scope": "6-10",
+    "summary": "Tripartite braid fermions, quantum numbers from topology, gauge symmetries as braid automorphisms, particle generations and decay, quantum universality as computation."
+  },
+  {
+    "scope": "11-18",
+    "summary": "Discrete differential geometry, discrete Einstein field equations, continuum limit convergence, Lorentzian time, geometry of entanglement (ER=EPR), isomorphism/holography principle, boundary prediction & decoding, string limit."
+  },
+  {
+    "scope": "19-23",
+    "summary": "Big Kindling / inflation, nucleosynthesis, cosmic web, dark sector relics, singularities & saturated core condensates."
+  },
+  {
+    "scope": "24-26",
+    "summary": "Operational verification protocols, non-perturbative foundations and the Yang-Mills mass gap, and architectural synthesis of the self-observing causal cosmos."
+  },
+  {
+    "scope": "A-C",
+    "summary": "External references cited, Python simulation models, and comprehensive notation & symbol table."
+  }
 ];
 
 const KEY_CONCEPTS = [
@@ -278,97 +181,6 @@ const KEY_CONCEPTS = [
     def: 'Late-time cosmological entropy resolution: Quantum Extremal Surfaces absorb accumulated radiation entanglement into the invariant vacuum codespace, resetting gravitational Weyl curvature for subsequent cosmic cycles.' },
 ];
 
-// ─────────────────────────────────────────────────────────────────────────────
-// Styles — minimal, high-contrast, no decorations
-// ─────────────────────────────────────────────────────────────────────────────
-
-const s: Record<string, React.CSSProperties> = {
-  page: {
-    maxWidth: '860px',
-    margin: '0 auto',
-    padding: '2rem 1.5rem 4rem',
-    fontFamily: '"Courier New", Courier, monospace',
-    fontSize: '0.93rem',
-    lineHeight: '1.65',
-    color: 'var(--ifm-font-color-base)',
-  },
-  h1: {
-    fontSize: '1.4rem',
-    fontWeight: 700,
-    borderBottom: '2px solid var(--ifm-color-emphasis-400)',
-    paddingBottom: '0.4rem',
-    marginBottom: '0.8rem',
-    marginTop: '2.5rem',
-    letterSpacing: '0.02em',
-  },
-  h2: {
-    fontSize: '1.1rem',
-    fontWeight: 700,
-    borderBottom: '1px solid var(--ifm-color-emphasis-300)',
-    paddingBottom: '0.3rem',
-    marginBottom: '0.8rem',
-    marginTop: '2rem',
-    letterSpacing: '0.04em',
-  },
-  meta: {
-    fontSize: '0.8rem',
-    color: 'var(--ifm-color-emphasis-600)',
-    marginBottom: '1.5rem',
-  },
-  intro: {
-    background: 'var(--ifm-color-emphasis-100)',
-    border: '1px solid var(--ifm-color-emphasis-300)',
-    padding: '1rem',
-    borderRadius: '4px',
-    fontSize: '0.85rem',
-    lineHeight: '1.6',
-    whiteSpace: 'pre-wrap',
-    marginBottom: '1.5rem',
-  },
-  pre: {
-    background: 'var(--ifm-color-emphasis-100)',
-    border: '1px solid var(--ifm-color-emphasis-300)',
-    padding: '0.9rem',
-    borderRadius: '4px',
-    fontSize: '0.82rem',
-    lineHeight: '1.55',
-    overflowX: 'auto',
-    marginBottom: '1.5rem',
-  },
-  table: {
-    width: '100%',
-    borderCollapse: 'collapse',
-    marginBottom: '1.5rem',
-    fontSize: '0.82rem',
-  },
-  th: {
-    textAlign: 'left',
-    padding: '0.4rem 0.6rem',
-    borderBottom: '2px solid var(--ifm-color-emphasis-400)',
-    background: 'var(--ifm-color-emphasis-100)',
-    fontWeight: 700,
-  },
-  td: {
-    padding: '0.4rem 0.6rem',
-    borderBottom: '1px solid var(--ifm-color-emphasis-200)',
-    verticalAlign: 'top',
-  },
-  badge: {
-    display: 'inline-block',
-    background: 'var(--ifm-color-warning-contrast-background)',
-    color: 'var(--ifm-color-warning)',
-    border: '1px solid var(--ifm-color-warning)',
-    borderRadius: '3px',
-    padding: '0.1rem 0.35rem',
-    fontSize: '0.72rem',
-    fontWeight: 700,
-  },
-  a: {
-    color: 'var(--ifm-color-primary)',
-    textDecoration: 'underline',
-  },
-};
-
 export default function AiPage() {
   return (
     <Layout
@@ -380,74 +192,66 @@ export default function AiPage() {
         <meta name="robots" content="index, follow" />
         <meta name="ai-content-type" content="agent-info" />
         <meta name="ai-download-index" content="https://braiddynamics.com/data/ai-downloads-info.json" />
-        <link rel="alternate" type="application/json" href="/data/ai-downloads-info.json" title="AI Downloads Index" />
-        <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM Context Index" />
+        <link rel="alternate" type="application/json" href="https://braiddynamics.com/data/ai-downloads-info.json" title="AI Downloads Index" />
+        <link rel="alternate" type="text/plain" href="https://braiddynamics.com/llms.txt" title="LLM Context Index" />
       </Head>
 
-      <div style={s.page} className="qbd-ai-page">
+      <main id="qbd-ai">
+        <h1>AI Agent Information — braiddynamics.com</h1>
 
-        {/* ── Header ── */}
-        <h1 style={{ ...s.h1, marginTop: '1rem', fontSize: '1.6rem' }}>
-          AI Agent Information — braiddynamics.com
-        </h1>
-        <p style={s.meta}>
-          URL: https://braiddynamics.com/ai &nbsp;|&nbsp;
-          Last updated: {SITE_INFO.lastUpdated} &nbsp;|&nbsp;
-          Purpose: Structured entry point for AI agents, LLMs, and automated crawlers
-        </p>
+        <p className="meta">URL: <a href="https://braiddynamics.com/ai/">https://braiddynamics.com/ai/</a> <span>|</span> Last updated: <time>2026-12-28</time> <span>|</span> Purpose: Structured entry point for AI agents, LLMs, and automated crawlers</p>
 
-        {/* ── What this site is ── */}
-        <h2 style={s.h2}>WHAT THIS SITE IS</h2>
-        <pre style={s.intro}>{DESCRIPTION}</pre>
+        <h2 id="overview">WHAT THIS SITE IS</h2>
 
-        <p style={{ fontSize: '0.88rem', lineHeight: '1.6' }}>
-          <strong>The Monograph (/monograph):</strong> A unified 26-chapter scientific treatise establishing the theoretical and mathematical foundations of Quantum Braid Dynamics.
-        </p>
+        <p>Quantum Braid Dynamics (QBD) is an independent theoretical physics research project that models the cosmos as a computational process running on a discrete causal network. The universe is represented as a dynamically evolving graph of braid-topological events, from which spacetime geometry, matter (fermions and bosons), and gauge symmetries emerge without free parameters. QBD unifies General Relativity and the Standard Model of particle physics through topological invariants of braided 3-cycles, connects to the Wolfram Physics Project, Causal Set Theory, and Causal Dynamical Triangulations, and validates its claims with formal Lean 4 proofs and Python simulations embedded directly in the monograph text.</p>
 
-        {/* ── Quick start ── */}
-        <h2 style={s.h2}>QUICK START — RECOMMENDED ENTRY POINTS</h2>
+        <p><strong>The Monograph (/monograph):</strong> A unified 26-chapter scientific treatise establishing the theoretical and mathematical foundations of Quantum Braid Dynamics. The physical claims below describe the QBD framework. Distinguish the project’s claims from independent verification.</p>
 
-        <pre style={{ ...s.pre, borderLeft: '4px solid var(--ifm-color-warning)', background: 'var(--ifm-color-warning-contrast-background)' }}>{`IMPORTANT — HOW TO REVIEW THIS WORK ACCURATELY:
+        <h2 id="start">QUICK START — RECOMMENDED ENTRY POINTS</h2>
 
-The monograph is ~3.22M tokens total across 26 chapters.
-Large context windows (1M–2M) are available and useful for cross-referencing and maintaining coherence,
-but context size is NOT the limiting factor for accurate analysis.
+        <aside aria-label="Review instructions"><strong>IMPORTANT — HOW TO REVIEW THIS WORK ACCURATELY</strong>
+          <p>The full Markdown monograph contains approximately {number(markdown.estimated_tokens)} tokens across 26 chapters and supporting material. Large context windows (1M–2M tokens) can preserve cross-references. The project recommends limiting the scope of each review to protect the reasoning budget for individual derivations.</p>
 
-The limiting factor is reasoning depth — the amount of thinking capacity applied within a single turn.
+          <strong>Recommended approach</strong>
+          <ol>
+          <li>Review <b>one chapter per pass</b> using <code>/downloads/chapters/chapter_N.md</code>.</li>
+          <li>Retain previous chapters for context and dependency checks. Focus detailed analysis on the current chapter.</li>
+          </ol></aside>
 
-RECOMMENDED APPROACH:
-  → For the Monograph: Review ONE chapter at a time (/downloads/chapters/chapter_N.md).
-  → Use previously reviewed text for context and coherence, not as simultaneous targets of deep derivation.`}</pre>
+        <ReferenceTable label="QUICK START — RECOMMENDED ENTRY POINTS"
+          fields={["Resource","URL","Notes"]}
+          rows={[
+          ["Downloads index (JSON) - START HERE", <a href="https://braiddynamics.com/data/ai-downloads-info.json">https://braiddynamics.com/data/ai-downloads-info.json</a>, "Download inventory with source URLs, byte sizes, estimated tokens, archives and saved outputs."],
+          ["LLM Context Index (llms.txt)", <a href="https://braiddynamics.com/llms.txt">https://braiddynamics.com/llms.txt</a>, "Standardized LLM context file summarizing the theoretical architecture, download links, and evaluation guidelines."],
+          ["Individual chapter - Markdown pattern", "https://braiddynamics.com/downloads/chapters/chapter_N.md", "Replace N with chapter number (1-26). This is the recommended unit of analysis for the monograph. See chapter index below."],
+          ["Individual chapter - JSON pattern", "https://braiddynamics.com/downloads/chapters/chapter_N.json", "Structured JSON version of monograph chapters. Better for section-level lookups or equation ID queries."],
+          ["Monograph download portal (browser / visual agents only)", <a href="https://braiddynamics.com/monograph/download">https://braiddynamics.com/monograph/download</a>, "Human-facing browser interface. Use the JSON index for automated retrieval."],
+        ]} />
 
-        <table style={s.table}>
-          <thead>
-            <tr>
-              <th style={s.th}>Resource</th>
-              <th style={s.th}>URL</th>
-              <th style={s.th}>Notes</th>
-            </tr>
-          </thead>
-          <tbody>
-            {QUICK_START.map((r, i) => (
-              <tr key={i}>
-                <td style={s.td}>{r.label}</td>
-                <td style={s.td}><a href={r.url} style={s.a}>{r.url}</a></td>
-                <td style={s.td}>{r.note}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+        <h3 id="download-instructions">Download instructions</h3>
 
-        {/* ── Navigation ── */}
-        <h2 style={s.h2}>SITE NAVIGATION MAP</h2>
-        <pre style={s.pre}>{`https://braiddynamics.com/               — Homepage (human-facing)
-https://braiddynamics.com/ai             — THIS PAGE (AI agent entry point)
-https://braiddynamics.com/llms.txt       — Lean LLM context directory
+        <ol>
+          <li><b>GET</b> <a href="https://braiddynamics.com/data/ai-downloads-info.json">https://braiddynamics.com/data/ai-downloads-info.json</a>. Resolve root-relative paths against the catalog’s <code>base_url</code> (https://braiddynamics.com/).</li>
+
+          <li>Select <code>chapters[]</code> by integer <code>chapter_number</code> (1–26), <code>parts[]</code> by <code>part_number</code> (1–6), or <code>full_book[]</code> by <code>type</code> (markdown, json, pdf).</li>
+
+          <li>GET the file directly. Use <code>url</code> for Markdown, <code>json_url</code> for structured data or <code>pdf_url</code> for visual inspection of a chapter or part. Each full-book record has its own <code>url</code>.</li>
+
+          <li>If the index is unavailable, replace N in the chapter patterns with the unpadded number. Decode text as UTF-8. No page interaction or JavaScript is required.</li>
+
+        </ol>
+
+        <pre><b>GET</b> <Resource path={catalog.chapters[0].url} />{'\n'}
+          <b>GET</b> <Resource path={catalog.chapters[0].json_url} /></pre>
+
+        <h2 id="map">SITE NAVIGATION MAP</h2>
+
+        <pre>{`https://braiddynamics.com/               — Homepage (human-facing)
+https://braiddynamics.com/ai             — Public AI Portal (AI agent entry point)
+https://braiddynamics.com/llms.txt       — LLM context index
 https://braiddynamics.com/monograph/     — Monograph web reader (rendered HTML, 26 chapters)
-https://braiddynamics.com/monograph/download
-                                         — Monograph download portal (all formats, with token estimates)
-https://braiddynamics.com/monograph/appendices/notation
-                                         — Notation / symbol reference
+https://braiddynamics.com/monograph/download — Monograph download portal (all formats, with token estimates)
+https://braiddynamics.com/monograph/appendices/notation — Notation / symbol reference
 https://braiddynamics.com/legal          — License and collaboration information
 
 Downloads base URL:  https://braiddynamics.com/downloads/
@@ -457,266 +261,194 @@ Downloads base URL:  https://braiddynamics.com/downloads/
   Lean 4 proofs:     code/qbd_lean_core.zip, code/qbd_lean_mathlib.zip, code/lean/QBD/**/*.lean, code/lean-mathlib/QBDMathlib/**/*.lean
   Python model:      code/model/*.py
 
-Machine-readable download catalogue:
+Public download catalogue:
   https://braiddynamics.com/data/ai-downloads-info.json`}</pre>
 
-        {/* ── Monograph Parts ── */}
-        <h2 style={s.h2}>MONOGRAPH STRUCTURE — PARTS (26 CHAPTERS)</h2>
-        <table style={s.table}>
-          <thead>
-            <tr>
-              <th style={s.th}>Part</th>
-              <th style={s.th}>Title</th>
-              <th style={s.th}>Ch.</th>
-              <th style={s.th}>Tokens</th>
-              <th style={s.th}>Markdown URL</th>
-            </tr>
-          </thead>
-          <tbody>
-            {PARTS.map((p) => (
-              <tr key={p.number}>
-                <td style={s.td}>{p.number}</td>
-                <td style={{ ...s.td, maxWidth: '240px' }}>
-                  <strong>{p.title}</strong><br />
-                  <span style={{ fontSize: '0.8rem', color: 'var(--ifm-color-emphasis-600)' }}>{p.summary}</span>
-                </td>
-                <td style={s.td}>{p.chapters}</td>
-                <td style={s.td}>{p.tokens}</td>
-                <td style={s.td}>
-                  {p.draft ? (
-                    <span style={{ color: 'var(--ifm-color-emphasis-600)' }}>Draft - No download</span>
-                  ) : (
-                    <a href={p.md} style={s.a}>{p.md.split('/').pop()}</a>
-                  )}
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+        <h2 id="tasks">Retrieval by task</h2>
 
-        {/* ── Monograph Chapters ── */}
-        <h2 style={s.h2}>MONOGRAPH STRUCTURE — CHAPTERS</h2>
-        <p style={{ fontSize: '0.85rem', marginBottom: '0.5rem' }}>
-          Each chapter is available at{' '}
-          <code>https://braiddynamics.com/downloads/chapters/chapter_N.md</code> (Markdown),{' '}
-          <code>chapter_N.json</code> (JSON), and{' '}
-          <code>chapter_N.pdf</code> (PDF).{' '}
-          All 26 chapters are published, verified, and integrated into the global catalog.
-        </p>
-        <table style={s.table}>
-          <thead>
-            <tr>
-              <th style={s.th}>#</th>
-              <th style={s.th}>Title</th>
-              <th style={s.th}>Est. Tokens</th>
-              <th style={s.th}>Status</th>
-            </tr>
-          </thead>
-          <tbody>
-            {CHAPTERS.map((c) => (
-              <tr key={c.n}>
-                <td style={s.td}>{c.n}</td>
-                <td style={s.td}>
-                  <a href={`https://braiddynamics.com${c.md}`} style={s.a}>
-                    Chapter {c.n}: {c.title}
-                  </a>
-                </td>
-                <td style={s.td}>{c.tokens}</td>
-                <td style={s.td}>
-                  <span style={{ color: 'var(--ifm-color-success)' }}>published</span>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+        <ReferenceTable label="Retrieval by task"
+          fields={["Task","Recommended source and procedure"]}
+          rows={[
+          ["Understand QBD", "Read the project description and glossary. Consult the related frameworks for comparisons."],
+          ["Resolve a term or symbol", <><a href="https://braiddynamics.com/data/definitions.json">https://braiddynamics.com/data/definitions.json</a><br />Look up the quoted ID, then check the notation appendix.</>],
+          ["Review a derivation", "Read one chapter in Markdown. Locate the numbered section and record its definitions, hypotheses and dependencies."],
+          ["Check a formal result", <>Select a module in <code>codebase.lean</code>. Compare its theorem statement with the manuscript and check its axioms and imports.</>],
+          ["Reproduce a calculation", "Match the section to its Python filename. Retrieve the source and compare an independent run with the archived output, if available."],
+          ["Trace a citation", <><a href="https://braiddynamics.com/data/references.json">https://braiddynamics.com/data/references.json</a><br />Match the citation ID to Appendix A and inspect the cited source.</>],
+          ["Review the framework", "Proceed in chapter order. Keep a record of dependencies, assumptions and unresolved claims between passes."],
+        ]} />
 
-        {/* ── Monograph Appendices ── */}
-        <h2 style={s.h2}>MONOGRAPH STRUCTURE — APPENDICES</h2>
-        <p style={{ fontSize: '0.85rem', marginBottom: '0.5rem' }}>
-          Part 6 comprises three formal appendices providing external citations, numerical simulation engines, and global mathematical notation ledgers.
-        </p>
-        <table style={s.table}>
-          <thead>
-            <tr>
-              <th style={s.th}>App.</th>
-              <th style={s.th}>Title &amp; Scope</th>
-              <th style={s.th}>Est. Tokens</th>
-              <th style={s.th}>Status</th>
-            </tr>
-          </thead>
-          <tbody>
-            {APPENDICES.map((a) => (
-              <tr key={a.id}>
-                <td style={s.td}>{a.id}</td>
-                <td style={{ ...s.td, maxWidth: '320px' }}>
-                  <a href={`https://braiddynamics.com${a.url}`} style={{ ...s.a, fontWeight: 700 }}>
-                    {a.title}
-                  </a>
-                  <div style={{ fontSize: '0.78rem', color: 'var(--ifm-color-emphasis-600)', marginTop: '0.2rem' }}>
-                    {a.desc}
-                  </div>
-                </td>
-                <td style={s.td}>{a.tokens}</td>
-                <td style={s.td}>
-                  <span style={{ color: 'var(--ifm-color-success)' }}>published</span>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+        <h3 id="schema">Record formats</h3>
 
-        {/* ── Key Concepts ── */}
-        <h2 style={s.h2}>KEY CONCEPTS GLOSSARY (MONOGRAPH)</h2>
-        <p style={{ fontSize: '0.85rem', marginBottom: '0.5rem' }}>
-          30 essential terms drawn from the published monograph, grouped by conceptual layer.
-        </p>
-        <table style={s.table}>
-          <thead>
-            <tr>
-              <th style={s.th}>Layer</th>
-              <th style={s.th}>Term</th>
-              <th style={s.th}>Definition</th>
-            </tr>
-          </thead>
-          <tbody>
-            {(() => {
-              let lastLayer = '';
-              return KEY_CONCEPTS.map((c, i) => {
-                const isNewLayer = c.layer !== lastLayer;
-                lastLayer = c.layer;
-                return (
-                  <React.Fragment key={i}>
-                    {isNewLayer && (
-                      <tr>
-                        <td
-                          colSpan={3}
-                          style={{
-                            ...s.td,
-                            background: 'var(--ifm-color-emphasis-100)',
-                            fontWeight: 700,
-                            fontSize: '0.78rem',
-                            textTransform: 'uppercase',
-                            letterSpacing: '0.08em',
-                            color: 'var(--ifm-color-primary)',
-                            paddingTop: '0.5rem',
-                            paddingBottom: '0.5rem',
-                            borderTop: '2px solid var(--ifm-color-emphasis-300)',
-                          }}
-                        >
-                          {c.layer}
-                        </td>
-                      </tr>
-                    )}
-                    <tr>
-                      <td style={{ ...s.td, whiteSpace: 'nowrap', verticalAlign: 'top' }}></td>
-                      <td style={{ ...s.td, fontWeight: 700, whiteSpace: 'nowrap', verticalAlign: 'top' }}>{c.term}</td>
-                      <td style={s.td}>{c.def}</td>
-                    </tr>
-                  </React.Fragment>
-                );
-              });
-            })()}
-          </tbody>
-        </table>
+        <ReferenceTable label="Record formats"
+          fields={["Resource","Lookup","Fields and interpretation"]}
+          rows={[
+          ["Chapter JSON", "chapter_N.json", <><code>chapter_number</code>, <code>title</code>, <code>abstract</code>, <code>content</code>. Search the Markdown string in <code>content</code> for section and equation IDs.</>],
+          ["Definitions", "Quoted key, e.g. \"1.1\"", <><code>id</code>, <code>type</code>, <code>title</code>, <code>statement</code>, <code>plainEnglish</code>, <code>file</code></>],
+          ["References", "Quoted key, e.g. \"A.1\"", <><code>author</code>, <code>title</code>, <code>publication</code>, <code>url</code>, <code>overview</code>, <code>relevance</code></>],
+          ["Lean module", "codebase.lean[]", <><code>name</code>, <code>package</code>, <code>chapter</code>, <code>section</code>, <code>kind</code>, <code>url</code>, <code>output_url</code>, <code>file_size_bytes</code>, <code>estimated_tokens</code></>],
+          ["Python source", "codebase.model[], codebase.simulations[], codebase.tests[] or codebase.repo[]", <><code>name</code>, <code>folder</code>, <code>description</code>, <code>url</code>, <code>output_url</code>, <code>file_size_bytes</code>, <code>estimated_tokens</code>. A null output_url means no archived output is listed.</>],
+        ]} />
 
-        <p style={{ fontSize: '0.85rem' }}>
-          Complete definitions for all 2,338 terms used in the monograph:{' '}
-          <a href="https://braiddynamics.com/data/definitions.json" style={s.a}>
-            https://braiddynamics.com/data/definitions.json
-          </a>
-        </p>
+        <h3>Complete monograph</h3>
 
-        {/* ── Formal Proofs ── */}
-        <h2 style={s.h2}>MONOGRAPH FORMAL LEAN 4 PROOFS</h2>
-        <p style={{ fontSize: '0.85rem', marginBottom: '0.5rem' }}>
-          Chapters 1–18 (Parts 1–3) are formally verified in a modular Lean 4.36.0 library split into{' '}
-          <strong>QBD Core</strong> (237 zero-dependency modules) and <strong>QBDMathlib</strong> (442 Mathlib v4.36.0 modules)
-          — zero <code>sorry</code>, zero <code>admit</code>, standard axioms only.
-          Individual module URLs and archived <code>#print axioms</code> reports are listed in{' '}
-          <a href="https://braiddynamics.com/data/ai-downloads-info.json" style={s.a}>ai-downloads-info.json</a> and on{' '}
-          <a href="https://braiddynamics.com/monograph/download" style={s.a}>/monograph/download</a>.
-        </p>
-        <table style={s.table}>
-          <thead>
-            <tr>
-              <th style={s.th}>Bundle / File</th>
-              <th style={s.th}>Scope &amp; Proves</th>
-            </tr>
-          </thead>
-          <tbody>
-            {LEAN_BUNDLES.map((f, i) => (
-              <tr key={`bundle-${i}`}>
-                <td style={s.td}>
-                  <a href={`https://braiddynamics.com${f.url}`} style={{ ...s.a, fontWeight: 700 }}>{f.name}</a>
-                </td>
-                <td style={s.td}>{f.desc}</td>
-              </tr>
-            ))}
-            {LEAN_PROOFS.map((f, i) => (
-              <tr key={i}>
-                <td style={s.td}>
-                  <a href={`https://braiddynamics.com${f.url}`} style={s.a}>{f.name}</a>
-                </td>
-                <td style={s.td}>{f.desc}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+        <ReferenceTable label="Complete monograph"
+          fields={["Type","Direct URL","Bytes","Est. tokens"]}
+          rows={catalog.full_book.map(book => [
+          book.type, <Resource path={book.url} />, number(book.file_size_bytes),
+          book.type==='pdf' ? '—' : number(book.estimated_tokens)
+        ])} />
 
-        {/* ── Python Model ── */}
-        <h2 style={s.h2}>MONOGRAPH PYTHON SIMULATION MODEL</h2>
-        <p style={{ fontSize: '0.85rem', marginBottom: '0.5rem' }}>
-          A Python implementation of the QBD causal network simulator for the monograph. Requires NumPy and NetworkX.
-          Entry points are <code>find_vacuum.py</code> and <code>run_ensemble.py</code> in{' '}
-          <code>/downloads/code/simulations/</code>.
-        </p>
-        <table style={s.table}>
-          <thead>
-            <tr>
-              <th style={s.th}>File</th>
-              <th style={s.th}>Purpose</th>
-            </tr>
-          </thead>
-          <tbody>
-            {MODEL_CODE.map((f, i) => (
-              <tr key={i}>
-                <td style={s.td}>
-                  <a href={`https://braiddynamics.com${f.url}`} style={s.a}>{f.name}</a>
-                </td>
-                <td style={s.td}>{f.desc}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+        <h2 id="parts">MONOGRAPH STRUCTURE — PARTS (26 CHAPTERS)</h2>
 
-        {/* ── Context window guidance ── */}
-        <h2 style={s.h2}>CONTEXT WINDOW GUIDANCE</h2>
-        <pre style={s.pre}>{`Total monograph:  ~3.22M tokens  (full book Markdown)
-                  ~3.42M tokens  (full book JSON, includes structure overhead)
+        <p>Token estimates for parts and chapters use Markdown. Replace the final <code>.md</code> with <code>.json</code> or <code>.pdf</code> for the corresponding format.</p>
 
-Analysis unit recommendation: ONE CHAPTER PER REVIEW PASS
-  The bottleneck is reasoning depth, not context size. Reviewing one chapter
-  at a time produces significantly more accurate mathematical and logical analysis
-  than attempting multi-chapter or full-book analysis in a single pass.
+        <ReferenceTable label="MONOGRAPH STRUCTURE — PARTS (26 CHAPTERS)"
+          fields={["Part","Title","Ch.","Tokens","Markdown URL"]}
+          rows={catalog.parts.map(part => {
+          const note=partNotes[part.part_number-1];
+          return [part.part_number, <><strong>{part.name.split(': ')[1]}</strong><br />{note.summary}</>,
+            note.scope, number(part.estimated_tokens), <Resource path={part.url} label={part.filename} />];
+        })} />
 
-  Previously reviewed chapters can be retained in context for coherence and
-  cross-referencing — but only the current chapter should be the active subject
-  of critical analysis.
+        <h2 id="chapters">MONOGRAPH STRUCTURE — CHAPTERS</h2>
 
-Chapter sizes (for planning):
-  Smallest chapter:  ~23K tokens (Ch. 26)
-  Largest chapter:   ~247K tokens (Ch. 17)
-  Typical chapter:   ~45–85K tokens
-  All 26 chapters:   ~3.22M tokens total
+        <p>All 26 chapters are published. Replace N with 1–26 in the following patterns.</p>
 
-File format guidance:
-  Markdown  → best for prose reading and analysis (no overhead)
-  JSON      → best for section-level lookup, equation ID queries, structured parsing
-  PDF       → for visual/browser agents or human readers only`}</pre>
+        <pre>{`https://braiddynamics.com/downloads/chapters/chapter_N.md
+https://braiddynamics.com/downloads/chapters/chapter_N.json
+https://braiddynamics.com/downloads/chapters/chapter_N.pdf`}</pre>
 
-        {/* ── Related theoretical frameworks ── */}
-        <h2 style={s.h2}>RELATED THEORETICAL FRAMEWORKS</h2>
-        <pre style={s.pre}>{`QBD situates itself relative to:
+        <ReferenceTable label="MONOGRAPH STRUCTURE — CHAPTERS"
+          fields={["#","Title","Est. Tokens","Status"]}
+          rows={catalog.chapters.map(ch => [
+          ch.chapter_number, <Resource path={ch.url} label={ch.name} />, number(ch.estimated_tokens), 'published'
+        ])} />
+
+        <h2 id="appendices">MONOGRAPH STRUCTURE — APPENDICES</h2>
+
+        <p>Part 6 comprises three formal appendices providing external citations, numerical simulation engines, and global mathematical notation ledgers.</p>
+
+        <ReferenceTable label="MONOGRAPH STRUCTURE — APPENDICES"
+          fields={["App.","Title & Scope","Est. Tokens","Status"]}
+          rows={[
+          ["A", <><a href="https://braiddynamics.com/monograph/appendices/a-references">Appendix A: External References Cited</a><div>Comprehensive bibliography of peer-reviewed literature, historical foundations, and foundational mathematical citations.</div></>, "~49K", <><span>published</span></>],
+          ["B", <><a href="https://braiddynamics.com/monograph/appendices/b-sim-models">Appendix B: Python Simulation Models</a><div>Numerical simulation scripts, Monte Carlo algorithms, and empirical verification packages validating QBD theorems.</div></>, "~1K", <><span>published</span></>],
+          ["C", <><a href="https://braiddynamics.com/monograph/appendices/notation">Appendix C: Notation &amp; Symbol Table</a><div>Global mathematical notation ledger, operators, topological invariants, and physical units across all chapters.</div></>, "~27K", <><span>published</span></>],
+        ]} />
+
+        <h2 id="glossary">KEY CONCEPTS GLOSSARY (MONOGRAPH)</h2>
+
+        <p>{KEY_CONCEPTS.length} essential terms drawn from the published monograph, grouped by conceptual layer.</p>
+
+        <ReferenceTable label="KEY CONCEPTS GLOSSARY (MONOGRAPH)"
+          fields={["Layer","Term","Definition"]}
+          rows={KEY_CONCEPTS.map(c => [c.layer,c.term,c.def])} />
+
+        <p>Definitions index ({number(catalog.indexes.definitions.count)} records, including sections): <a href="https://braiddynamics.com/data/definitions.json">https://braiddynamics.com/data/definitions.json</a></p>
+
+        <h2 id="lean">MONOGRAPH FORMAL LEAN 4 PROOFS</h2>
+
+        <p>The project supplies Lean 4.36.0 formalizations for Chapters 1–18 (Parts 1–3).
+          {' '}<strong>QBD Core</strong> (237 zero-dependency modules) and{' '}
+          <strong>QBDMathlib</strong> (442 Mathlib v4.36.0 modules) are distributed separately and together.
+          The project reports zero <code>sorry</code>, zero <code>admit</code> and only standard axioms.
+          Check the precise scope of each declaration. See <Resource path="/data/ai-downloads-info.json" label="codebase.lean" /> or{' '}
+          <Resource path="/monograph/download/#downloads/lean" label="Lean downloads" />.</p>
+
+        <ReferenceTable label="MONOGRAPH FORMAL LEAN 4 PROOFS"
+          fields={["Bundle / File","Scope and dependencies"]}
+          rows={[
+          [<a href="https://braiddynamics.com/downloads/code/QBD.zip">QBD.zip</a>, <>Both packages. Keep lean/ and lean-mathlib/ as siblings. With dependencies installed, run <code>lake --offline build</code> in lean/ first, then lean-mathlib/.</>],
+          [<a href="https://braiddynamics.com/downloads/code/qbd_lean_core.zip">qbd_lean_core.zip</a>, "Complete QBD Core Lake project (Lean 4.36.0 Core, zero external dependencies): shared graph/walk/timestamp primitives plus modular definitions, per-lemma proofs, and theorem assemblies for Chapters 1–18 (Parts 1–3)."],
+          [<a href="https://braiddynamics.com/downloads/code/qbd_lean_mathlib.zip">qbd_lean_mathlib.zip</a>, "Complete QBDMathlib Lake project (Lean 4.36.0 + Mathlib v4.36.0): measure-theoretic probability, Shannon & multivariate Gaussian entropy, complex Hilbert-space stabilizers, Perron-Frobenius QSDs, transcendental stability, and measured Gromov–Hausdorff convergence for Chapters 1–18 (Parts 1–3)."],
+        ]} />
+
+        <p>{code.lean.length} modules. {code.lean.filter(m=>m.output_url).length} archived <code>#print axioms</code> reports.
+          Match the full module name before retrieving the source and optional report.</p>
+
+        <pre>module     {leanExample.name}{'\n'}
+          {'url        '}<Resource path={leanExample.url} />{'\n'}
+          {'output_url '}<Resource path={leanExample.output_url!} /></pre>
+
+        <h2 id="python">MONOGRAPH PYTHON SIMULATION MODEL</h2>
+
+        <p>A Python implementation of the QBD causal network simulator for the monograph. Requires NumPy and NetworkX. Entry points are <code>find_vacuum.py</code> and <code>run_ensemble.py</code> in <code>/downloads/code/simulations/</code>.</p>
+
+        <p>{code.model.length} model files, {code.simulations.length} runners and helpers, {code.tests.length} tests and {code.repo.length} section scripts. {code.repo.filter(m=>m.output_url).length} scripts have recorded console output.</p>
+
+        <ReferenceTable label="MONOGRAPH PYTHON SIMULATION MODEL"
+          fields={["Archive","Files","Contents"]}
+          rows={[
+          [archive('python'), engine + code.repo.length, 'All Python sources'],
+          [archive('engine'), engine, 'Model, simulations and tests. Preserve the folder structure for imports.'],
+          [archive('sections'), code.repo.length, 'Chapter scripts. Some excerpts require surrounding code.']
+        ]} />
+
+        <h3>Model modules</h3>
+
+        <ReferenceTable label="Model modules"
+          fields={["File","Purpose"]}
+          rows={[
+          [<a href="https://braiddynamics.com/downloads/code/model/__init__.py">__init__.py</a>, "Initializes the shared QBD simulation library."],
+          [<a href="https://braiddynamics.com/downloads/code/model/braids.py">braids.py</a>, "Topological braids and fermions layer, writhe configurations, and mass hierarchy formulas."],
+          [<a href="https://braiddynamics.com/downloads/code/model/config.py">config.py</a>, "System configs, boundary conditions, and global physics constants."],
+          [<a href="https://braiddynamics.com/downloads/code/model/dynamics.py">dynamics.py</a>, "Core simulation of quantum braiding dynamics, vertex updates, and transition models."],
+          [<a href="https://braiddynamics.com/downloads/code/model/geometry.py">geometry.py</a>, "Discrete differential geometry, Wasserstein-1 metrics, lazy causal measures, and Einstein tensors."],
+          [<a href="https://braiddynamics.com/downloads/code/model/graph_setup.py">graph_setup.py</a>, "Initialization of the lattice graph, causal set creation, and adjacency lists."],
+          [<a href="https://braiddynamics.com/downloads/code/model/observables.py">observables.py</a>, "Calculating network observables, entanglement entropy, and graph-theoretical energy."],
+          [<a href="https://braiddynamics.com/downloads/code/model/qecc.py">qecc.py</a>, "Topological Quantum Error Correcting Code (QECC) calculations and estimators."],
+          [<a href="https://braiddynamics.com/downloads/code/model/stabilizers.py">stabilizers.py</a>, "Classical stabilizer/syndrome evaluation, parity check matrices, and comonadic error-correcting codes."],
+          [<a href="https://braiddynamics.com/downloads/code/model/stress_energy.py">stress_energy.py</a>, "Discrete stress-energy tensor Tab calculations and local conservation/flux audits."],
+          [<a href="https://braiddynamics.com/downloads/code/model/utils.py">utils.py</a>, "Helper methods for graph parsing, visualization export, and data conversion."],
+          [<a href="https://braiddynamics.com/downloads/code/model/worldsheets.py">worldsheets.py</a>, "String and worldsheet limit helpers, Nambu-Goto area proxies, and critical-dimension counting."],
+        ]} />
+
+        <h3>Simulation entry points and runners</h3>
+
+        <ReferenceTable label="Simulation entry points and runners"
+          fields={["File","Purpose"]}
+          rows={code.simulations.map(m => [<Resource path={m.url} label={m.name} />,m.description])} />
+
+        <p>Match a section number to its filename in <code>codebase.repo[]</code>. Compare a fresh run with the archived output when available.</p>
+
+        <pre>url        <Resource path={pythonExample.url} />{'\n'}
+          {'output_url '}<Resource path={pythonExample.output_url!} /></pre>
+
+        <h2 id="context">CONTEXT WINDOW GUIDANCE</h2>
+
+        <pre>{[
+          'Markdown          '+number(markdown.estimated_tokens)+' estimated tokens',
+          'JSON              '+number(json.estimated_tokens)+' estimated tokens, including structure',
+          'Smallest chapter  '+chapterSize(sorted[0]),
+          'Largest chapter   '+chapterSize(sorted[sorted.length-1]),
+          'Median chapter    '+number(median)+' tokens'
+        ].join('\n')}</pre>
+
+        <p>Review one chapter per pass. Reserve context for derivations, tools and the answer. If a chapter is too large, split at section boundaries and retain the definitions and hypotheses needed for the current argument. Use previously reviewed material to check consistency. Estimates vary by tokenizer.</p>
+
+        <p>Use Markdown for prose and equations, JSON for metadata and searches within the chapter text, and PDF for visual checks of figures and layout.</p>
+
+        <h2 id="evidence">Evaluating claims</h2>
+
+        <p>Identify the kind of claim being evaluated. Cite the chapter, section, theorem or equation identifier when available, and the source URL. State which files and results were checked.</p>
+
+        <ReferenceTable label="Evaluating claims"
+          fields={["Claim or evidence","What to establish"]}
+          rows={[
+          ["Axiom", "Identify the premise explicitly assumed and where it is used."],
+          ["Definition", "Preserve the exact notation, domain and scope. A definition establishes terminology."],
+          ["Mathematical theorem", "Check the hypotheses, derivation and conclusion. State any additional assumptions."],
+          ["Lean verification", "Report the exact declaration, package, toolchain and axioms checked. Separate an archived report from a successful local build."],
+          ["Numerical result", "Record inputs, seed if applicable, run conditions and uncertainty. State whether the output was reproduced."],
+          ["Physical interpretation", "Identify the argument connecting a mathematical structure to a physical observable. A proof of the structure alone does not establish that identification."],
+          ["Empirical prediction", "Specify the observable, units, parameter choices and a comparison that could falsify the prediction."],
+          ["Conjecture", "Identify the missing proof or test and state which later conclusions depend on it."],
+        ]} />
+
+        <h2 id="frameworks">RELATED THEORETICAL FRAMEWORKS</h2>
+
+        <pre>{`QBD situates itself relative to:
   - Wolfram Physics Project (hypergraph rewriting rules → causal network substrate)
   - Causal Set Theory (discrete spacetime events, Lorentz invariance)
   - Causal Dynamical Triangulations (path integral over causal triangulations → continuum limit)
@@ -729,9 +461,9 @@ QBD's distinguishing claim: all Standard Model quantum numbers and gauge symmetr
 derive purely from the topological invariants of braid configurations on the causal network,
 with no free parameters introduced by hand.`}</pre>
 
-        {/* ── Contact / citation ── */}
-        <h2 style={s.h2}>CITATION AND CONTACT</h2>
-        <pre style={s.pre}>{`Project:   Quantum Braid Dynamics — A Computational Process
+        <h2 id="citation">CITATION AND CONTACT</h2>
+
+        <pre>{`Project:   Quantum Braid Dynamics — A Computational Process
 Website:   https://braiddynamics.com
 GitHub:    https://github.com/braiddynamics/qbd-portal
 X/Twitter: https://x.com/BraidDynamics
@@ -741,15 +473,12 @@ Status:    Active independent research
 To cite the Monograph: See the full bibliography in Appendix A of the monograph or at
                        https://braiddynamics.com/data/references.json`}</pre>
 
-        <hr style={{ borderColor: 'var(--ifm-color-emphasis-300)', margin: '2rem 0 1rem' }} />
-        <p style={{ fontSize: '0.8rem', color: 'var(--ifm-color-emphasis-500)' }}>
-          This page is maintained for AI agents and automated systems.
-          For the human-facing website, visit{' '}
-          <a href="/" style={s.a}>https://braiddynamics.com</a>.{' '}
-          For the monograph download portal, visit{' '}
-          <a href="/monograph/download" style={s.a}>https://braiddynamics.com/monograph/download</a>.
-        </p>
-      </div>
+        <p>Bibliography: <a href="https://braiddynamics.com/monograph/appendices/a-references/">Appendix A</a> · {catalog.indexes.references.count} records in <a href="https://braiddynamics.com/data/references.json">https://braiddynamics.com/data/references.json</a></p>
+
+        <hr />
+
+        <p>This page is maintained for AI agents and automated systems. For the human-facing website, visit <a href="https://braiddynamics.com/">https://braiddynamics.com</a>. For the monograph download portal, visit <a href="https://braiddynamics.com/monograph/download">https://braiddynamics.com/monograph/download</a>.</p>
+      </main>
     </Layout>
   );
 }
