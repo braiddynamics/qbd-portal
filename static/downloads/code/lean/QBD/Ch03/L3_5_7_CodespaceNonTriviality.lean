@@ -1,7 +1,7 @@
 module
 
 public import QBD.Ch03.L3_5_6_StabilizerCommutativity
-public import QBD.Ch03.L3_1_5_ExclusionOfReflexivityAndReciprocity
+public import QBD.Ch03.L3_1_6_ExclusionOfReflexivityAndReciprocity
 
 @[expose] public section
 
@@ -44,4 +44,3 @@ end QBD.Ch03
 
 #print axioms QBD.Ch03.valid_basis_fixed
 #print axioms QBD.Ch03.codespace_nontriviality
-#print axioms QBD.Ch03.stabilizer_generator_zero_syndrome

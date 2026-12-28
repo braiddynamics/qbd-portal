@@ -9,7 +9,7 @@ public import QBD.Ch02.L2_3_4_PrincipleOfUniqueCausality
 public import QBD.Ch02.L2_3_5_LexicographicPotential
 public import QBD.Ch02.L2_3_6_WellFoundedness
 public import QBD.Ch02.L2_4_2_ConstructorConfluence
-public import QBD.Ch02.L2_4_3_ChordlessnessOfMaximalCycles
+public import QBD.Ch02.L2_4_3_ChordlessnessOfIsolatedCycles
 public import QBD.Ch02.L2_4_4_ReductionViaDeletion
 public import QBD.Ch02.L2_4_5_DecreaseInParallelUpdates
 public import QBD.Ch02.L2_4_6_SequentialConstructorDiamond

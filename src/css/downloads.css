@@ -1,0 +1,219 @@
+#qbd-downloads {
+  container: site / inline-size;
+  --bg:#fcfaf5;--field:#edf4ef;--ink:#102927;--muted:#435654;--accent:#006e65;--line:#c8cdc4;
+  background:var(--bg);color:var(--ink);font:16px/1.6 "Segoe UI",Arial,sans-serif;
+  overflow-wrap:anywhere;
+}
+[data-theme=dark] #qbd-downloads {
+  --bg:#050d1b;--field:#0b1c2c;--ink:#f1f6ff;--accent:#80e5df;--muted:#b2c4e2;--line:#253649;
+  color-scheme:dark;
+}
+#qbd-downloads .downloadContent{width:min(90%,1210px);margin:auto}
+#qbd-downloads :is(h1,h2,h3){font:400 1em/1.1 Georgia,serif;letter-spacing:-.033em;color:var(--ink);margin:0;text-wrap:balance}
+#qbd-downloads h1{line-height:1.02;letter-spacing:-.055em}
+#qbd-downloads h3{font-size:clamp(23px,2.2cqw,33px);line-height:1.19;letter-spacing:-.028em}
+#qbd-downloads p{color:var(--muted);line-height:1.62}
+#qbd-downloads small{display:block;font:15px/1.55 "Segoe UI",sans-serif;color:var(--muted);margin-top:6px}
+#qbd-downloads .label{font:600 12px/1.5 Consolas,monospace;text-transform:uppercase;letter-spacing:.09em;color:var(--accent)}
+#qbd-downloads :is(a,em){color:var(--accent)}
+#qbd-downloads :is(input,select,button){background:transparent;color:var(--ink);font:inherit}
+#qbd-downloads button{cursor:pointer;min-height:40px}
+#qbd-downloads option{background:var(--bg)}
+#qbd-downloads code{padding:0;background:none;border:0}
+#qbd-downloads :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+#qbd-downloads .edition{padding-bottom:64px}
+#qbd-downloads .collections,#qbd-downloads .collections nav,#qbd-downloads .take,#qbd-downloads .lookup,#qbd-downloads .searchline{display:flex;align-items:center}
+#qbd-downloads .collections{gap:5%;border-bottom:1px solid var(--line)}
+#qbd-downloads .collections nav{width:auto;gap:clamp(16px,3cqw,48px);flex-wrap:nowrap}
+#qbd-downloads .collections a,#qbd-downloads .take a{position:relative;text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+#qbd-downloads .collections a{padding:19px 0;color:var(--muted);font-weight:500}
+#qbd-downloads .collections a[aria-current],#qbd-downloads .collections a:hover{color:var(--accent)}
+#qbd-downloads .collections a:after,#qbd-downloads .take a:after{content:"";position:absolute;bottom:-1px;height:2px;inset-inline:0;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+#qbd-downloads .collections a:is(:hover,:focus-visible,[aria-current]):after,#qbd-downloads .take a:is(:hover,:focus-visible):after{transform:none}
+#qbd-downloads .volume{display:grid;grid-template-columns:49% 51%;align-items:center;min-height:clamp(330px,31cqw,450px);border-bottom:1px solid var(--ink)}
+#qbd-downloads .volume>div:first-child{padding:40px 0;z-index:1}
+#qbd-downloads .volume h1{margin:0;font-size:clamp(46px,5.7cqw,80px)}
+#qbd-downloads .volume p{font-size:clamp(16px,1.35cqw,19px);margin:20px 0 16px}
+#qbd-downloads #weave{height:100%;margin:0 calc((100% - 100cqw)/4) 0 -15%;margin-right:calc((min(90cqw,1210px) - 100cqw)/2);mask-image:linear-gradient(90deg,transparent,#000 23%);background:radial-gradient(ellipse,#17b89b12,transparent 68%)}
+#qbd-downloads #weave canvas{display:block;width:100%;height:100%;touch-action:pan-y}
+#qbd-downloads .take{gap:clamp(14px,2cqw,32px);flex-wrap:wrap;font-size:15px;font-weight:600}
+#qbd-downloads .take span{font:12px Consolas,monospace;color:var(--muted);margin-left:7px}
+#qbd-downloads .take i{margin-left:6px;font:18px Georgia;transition:transform .24s}
+#qbd-downloads .take a:hover i{transform:translateY(4px)}
+#qbd-downloads .take a:after{bottom:4px;height:1px}
+#qbd-downloads .volume .take a:after{transform:scaleX(1);opacity:.38}
+#qbd-downloads .volume .take a:hover:after{opacity:1}
+#qbd-downloads .lookup{justify-content:space-between;gap:12px;flex-wrap:wrap;padding:32px 0 20px}
+#qbd-downloads .catalog h2{margin:32px 0 20px;font-size:clamp(30px,3cqw,41px)}
+#qbd-downloads .lookup h2{margin:0}
+#qbd-downloads .searchline{gap:14px;max-width:100%;flex-wrap:wrap}
+#qbd-downloads .searchline :is(input,select){margin:0;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:10px 0;font-weight:400}
+#qbd-downloads .searchline input{width:clamp(240px,26cqw,370px);padding-left:26px;background:radial-gradient(circle at 8px 20px,transparent 5px,var(--accent) 5.5px 6.5px,transparent 7px),linear-gradient(45deg,transparent 39%,var(--accent) 42% 57%,transparent 60%) 13px 25px/6px 6px no-repeat}
+#qbd-downloads .searchline :is(input,select):focus{border-color:var(--accent)}
+#qbd-downloads #hits:not(:empty){color:var(--muted);font-size:14px;margin:0 0 16px}
+#qbd-downloads .source{display:grid;grid-template-columns:6.5em minmax(0,1fr) auto;align-items:center;gap:16px;border-top:1px solid var(--line);padding:13px 0;transition:background .25s}
+#qbd-downloads .source b{font:13px Consolas,monospace;color:var(--accent)}
+#qbd-downloads .source:hover,#qbd-downloads .source:focus-within{background:var(--field)}
+#qbd-downloads .source small{font-size:13px;margin:3px 0 0;display:flex;flex-wrap:wrap;gap:2px 18px}
+#qbd-downloads .source small:empty{display:none}
+#qbd-downloads .source small a{color:var(--muted)}
+#qbd-downloads .source small a:hover{color:var(--accent)}
+@container site (max-width:960px){
+ #qbd-downloads .searchline{width:100%}
+ #qbd-downloads .searchline input{flex:auto}
+ #qbd-downloads .source{grid-template-columns:4em minmax(0,1fr) auto}
+}
+@container site (max-width:760px){
+ #qbd-downloads .collections{flex-wrap:wrap;padding-top:14px}
+ #qbd-downloads .collections nav{width:100%;justify-content:space-between;gap:4px;font-size:clamp(12px,3.45cqw,15px)}
+ #qbd-downloads .collections a{padding:12px 0}
+ #qbd-downloads .volume{grid-template-columns:100%}
+ #qbd-downloads .volume>div:first-child{padding:28px 0 0}
+ #qbd-downloads .volume h1{font-size:clamp(42px,11.5cqw,60px)}
+ #qbd-downloads .volume p{margin:12px 0 6px}
+ #qbd-downloads #weave{height:clamp(136px,40cqw,225px);margin:0 calc((100% - 100cqw)/2);mask-image:none}
+ #qbd-downloads .volume .take{gap:0 18px}
+ #qbd-downloads .take span{margin:0;font-size:11px}
+ #qbd-downloads .volume .take a{flex-wrap:wrap;gap:0 6px}
+ #qbd-downloads .volume .take a:has(~a),#qbd-downloads .volume .take a+a{display:grid!important;grid-template-columns:auto auto;justify-content:start;padding:8px 0 12px}
+ #qbd-downloads .volume .take a+a span,#qbd-downloads .volume .take a:has(~a) span{grid-area:2/1/3/3}
+ #qbd-downloads .take i{margin-left:3px}
+ #qbd-downloads .lookup{padding:22px 0 16px}
+ #qbd-downloads .source{grid-template-columns:1fr;gap:0;padding:14px 0 4px}
+ #qbd-downloads .source b{margin-bottom:5px}
+ #qbd-downloads .source small a{padding:6px 0}
+ #qbd-downloads .searchline{gap:6px 12px}
+ #qbd-downloads .searchline select{flex:1;min-width:0;font-size:13px}
+ #qbd-downloads .searchline input{width:100%}
+}
+/* Give the collection switcher its own line below the cover. */
+#qbd-downloads .edition .volume{border-bottom:1px solid var(--line)}
+#qbd-downloads .edition .collections{border-color:var(--line);gap:5%}
+#qbd-downloads .edition .collections nav{display:flex;margin:0;flex:1}
+#qbd-downloads .edition .collections a{font-size:15px;letter-spacing:0;padding:17px 0}
+#qbd-downloads .setHeading,#qbd-downloads .filterbar,#qbd-downloads .resultBar,#qbd-downloads .scopeLinks{display:flex;align-items:center;justify-content:space-between;gap:10px 24px;flex-wrap:wrap}
+#qbd-downloads .edition .source{grid-template-columns:6.5rem minmax(0,1fr) auto;padding:16px 0}
+#qbd-downloads .edition .source b{font:13px/1.5 Consolas,monospace;overflow-wrap:anywhere;color:var(--accent)}
+#qbd-downloads .edition .fileName{font-size:17px;line-height:1.4;font-weight:500;overflow-wrap:anywhere}
+#qbd-downloads .edition .catalog .take{gap:0 22px;align-items:center}
+#qbd-downloads .edition .catalog .take a{font:600 14px/1.4 "Segoe UI",sans-serif}
+#qbd-downloads .edition .catalog .take span{font:12px/1.4 Consolas,monospace;letter-spacing:-.02em}
+#qbd-downloads .edition .catalog .take a:not(:only-child):has(span){display:grid!important;grid-template-columns:auto auto;justify-content:start;align-content:center;row-gap:1px;min-height:52px}
+#qbd-downloads .edition .catalog .take a:not(:only-child) span{grid-area:2/1/3/3;margin:0}
+#qbd-downloads .edition .catalog .take a:not(:only-child):has(span):after{bottom:0}
+#qbd-downloads .edition .related,#qbd-downloads .edition .metrics{display:flex;align-items:baseline;gap:3px 15px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-top:5px;font-variant-numeric:tabular-nums}
+#qbd-downloads .edition .metrics span+span:before{content:'·';margin-right:12px;color:var(--muted)}
+#qbd-downloads .edition .related a{color:var(--accent)}
+#qbd-downloads .edition .setHeading :is(h2,h3){margin:0}
+#qbd-downloads .edition .setHeading{gap:6px 12px}
+#qbd-downloads .edition .packagePair{display:grid;grid-template-columns:1fr 1fr;gap:5%}
+#qbd-downloads .edition .packagePair article{padding:14px 0 24px;display:block;border-top:1px solid var(--line)}
+#qbd-downloads .edition .packagePair h3,#qbd-downloads .edition .buildLocal h3{font-size:clamp(24px,2.2cqw,30px)}
+#qbd-downloads .edition .packagePair .metrics{color:var(--accent);margin-top:2px}
+#qbd-downloads .edition .setNote,#qbd-downloads .edition .buildLocal p,#qbd-downloads .edition .empty{margin:12px 0 0;max-width:78ch;font-size:15px;line-height:1.55;color:var(--muted)}
+#qbd-downloads .edition .buildLocal{display:grid;grid-template-columns:20% 1fr auto;align-items:start;gap:24px;padding:22px 0;border-block:1px solid var(--line)}
+#qbd-downloads .edition .buildLocal p{margin:0;color:var(--ink)}
+#qbd-downloads .edition .buildLocal small{font-size:14px;line-height:1.5}
+#qbd-downloads .edition .buildLocal code{font:14px/1.55 Consolas,monospace;color:var(--accent)}
+#qbd-downloads .edition .buildLocal pre{margin:0;padding:12px 24px;border-left:2px solid var(--accent);background:var(--field);overflow:auto}
+#qbd-downloads .edition .fileExplorer{padding-top:36px;scroll-margin-top:calc(var(--ifm-navbar-height) + 16px)}
+#qbd-downloads .edition .fileExplorer+.fileExplorer{margin-top:24px}
+#qbd-downloads .edition .filterbar{margin-top:18px;gap:12px 20px}
+#qbd-downloads .edition .scopeLinks{justify-content:flex-start;gap:18px}
+#qbd-downloads .edition .scopeLinks button,#qbd-downloads .edition .resultBar button{display:inline-flex;align-items:center;gap:6px;background:transparent;color:var(--muted);padding:0;border:none;border-radius:0;font:600 14px/1.4 "Segoe UI",sans-serif}
+#qbd-downloads .edition .scopeLinks button{border-bottom:2px solid transparent}
+#qbd-downloads .edition .scopeLinks button:is([aria-pressed=true],:hover,:focus-visible){color:var(--accent);border-color:currentColor}
+#qbd-downloads .edition .scopeLinks span{font:12px Consolas,monospace}
+#qbd-downloads .edition .searchline input{min-width:0}
+#qbd-downloads .edition .fileExplorer .searchline input{width:clamp(250px,22cqw,308px);font-size:14px}
+#qbd-downloads .edition .fileExplorer select{font-size:14px}
+#qbd-downloads .edition .resultBar{min-height:42px}
+#qbd-downloads .edition .resultBar small{margin:0;font:13px Consolas,monospace}
+#qbd-downloads .edition .resultBar button{min-height:36px;color:var(--accent);font-weight:400}
+#qbd-downloads .edition .resultBar button[hidden]{display:none}
+#qbd-downloads .edition .scrollFiles{height:clamp(340px,58svh,650px);overflow-y:scroll;scrollbar-gutter:stable;scrollbar-color:var(--accent) var(--field);border-block:1px solid var(--line);padding-right:14px}
+#qbd-downloads .edition .scrollFiles .source{grid-template-columns:6.5rem minmax(0,1fr) auto;content-visibility:auto;contain-intrinsic-size:auto 102px}
+#qbd-downloads .edition .scrollFiles .source:first-child{border:0}
+#qbd-downloads .edition .scrollFiles .fileName{font:600 15px/1.5 Consolas,monospace}
+#qbd-downloads .edition .scrollFiles .desc{font-size:15px;line-height:1.45;margin-top:3px;max-width:80ch;color:var(--muted)}
+#qbd-downloads .edition .scrollFiles .take{min-width:122px;flex-direction:column;align-items:start}
+#qbd-downloads .edition .scrollFiles .take a{min-height:34px}
+@container site (max-width:1100px){
+ #qbd-downloads .edition .fileExplorer .searchline{width:100%}
+ #qbd-downloads .edition .fileExplorer .searchline input{flex:auto}
+ #qbd-downloads .edition .buildLocal{grid-template-columns:1fr auto;gap:12px 24px}
+ #qbd-downloads .edition .buildLocal h3{grid-column:1/-1}
+}
+@container site (max-width:850px){
+ #qbd-downloads .edition .source{grid-template-columns:4rem minmax(0,1fr) auto;gap:12px}
+ #qbd-downloads .edition .catalog .take{gap:0 16px}
+ #qbd-downloads .edition .packagePair{grid-template-columns:1fr;gap:0}
+}
+@container site (max-width:760px){
+ #qbd-downloads .edition .collections{padding:0}
+ #qbd-downloads .edition .collections a{padding:10px 0;font-size:clamp(12px,3.45cqw,15px);white-space:nowrap}
+ #qbd-downloads .edition .source,#qbd-downloads .edition .scrollFiles .source{grid-template-columns:minmax(0,1fr);gap:0;padding:15px 0 8px}
+ #qbd-downloads .edition .source b{margin-bottom:4px}
+ #qbd-downloads .edition .scrollFiles .source{contain-intrinsic-size:auto 192px}
+ #qbd-downloads .edition .scrollFiles .take{flex-direction:row;gap:2px 16px;margin-top:4px}
+ #qbd-downloads .edition .scrollFiles .take a{min-height:44px;font-size:13px}
+ #qbd-downloads .edition .scrollFiles{padding-right:8px;max-height:65svh}
+ #qbd-downloads .edition .fileExplorer{padding-top:24px}
+ #qbd-downloads .edition .filterbar{margin-top:10px}
+ #qbd-downloads .edition .scopeLinks{width:100%;gap:0 8px;justify-content:space-between}
+ #qbd-downloads .edition .scopeLinks button{font-size:13px;gap:4px}
+ #qbd-downloads .edition .scopeLinks span{font-size:11px}
+ #qbd-downloads .edition .buildLocal{display:block}
+ #qbd-downloads .edition .buildLocal h3{margin-bottom:10px}
+ #qbd-downloads .edition .buildLocal pre{margin-top:14px}
+ #qbd-downloads .edition .metrics{gap:2px 8px}
+ #qbd-downloads .edition .metrics span+span:before{margin-right:6px}
+ #qbd-downloads .edition .fileExplorer .searchline input{width:100%;flex-basis:100%}
+ #qbd-downloads .edition .fileExplorer select{font-size:13px;flex:1 1 108px}
+ #qbd-downloads .edition .fileExplorer+.fileExplorer{margin-top:10px}
+}
+@container site (max-width:410px){
+ #qbd-downloads #engine .fileName{font-size:14px}
+ #qbd-downloads .edition .scopeLinks:has(button:nth-child(4)) span{display:none}
+}
+
+#qbd-downloads .edition .catalog .take a:only-child span{margin-left:7px}
+#qbd-downloads .edition .searchline input::placeholder{color:var(--muted);opacity:1}
+#qbd-downloads .edition .jumpSets{display:flex;gap:24px;align-items:center;flex-wrap:wrap;padding-top:16px}
+#qbd-downloads .edition .jumpSets button{font-weight:500;padding:0;border:none;background:none;color:var(--accent)}
+#qbd-downloads .edition .jumpSets button:hover{text-decoration:underline;text-underline-offset:5px}
+#qbd-downloads .edition .jumpSets span{font:12px Consolas,monospace;color:var(--muted);margin:0 3px}
+#qbd-downloads .edition .jumpSets+.fileExplorer{padding-top:14px}
+@container site (max-width:450px){
+ #qbd-downloads .edition .jumpSets{gap:0 12px;justify-content:space-between}
+ #qbd-downloads .edition .jumpSets button{font-size:13px}
+ #qbd-downloads .edition .jumpSets span{display:none}
+ #qbd-downloads .edition .fileExplorer .searchline select:last-child:nth-child(4){flex-basis:100%}
+}
+#qbd-downloads .edition[data-part=book]{padding-bottom:14px}
+/* The masthead and cover share the night palette in both reading modes. */
+#qbd-downloads :is(.volume,.collections){
+ --bg:#050d1b;--ink:#f1f6ff;--accent:#80e5df;--muted:#b2c4e2;--field:#0b1c2c;--line:#253649;
+ --r0:#44d5c5;--r1:#ffb151;--r2:#ab9eff;color-scheme:dark;color:var(--ink);
+ position:relative;isolation:isolate;background:var(--bg)
+}
+#qbd-downloads :is(.volume,.collections)::before{
+ content:"";position:absolute;inset:0 calc((100% - 100cqw)/2) -1px;
+ background:var(--bg);z-index:-1;pointer-events:none
+}
+#qbd-downloads .edition .source.partHeading{padding:24px 0;background:linear-gradient(90deg,transparent,var(--field) 24%,var(--field) 75%,transparent)}
+#qbd-downloads .edition .partHeading h3{margin:0;text-wrap:pretty}
+#qbd-downloads .edition .partSummary{margin-top:6px;max-width:72ch;font:15px/1.5 "Segoe UI",sans-serif;color:var(--muted)}
+#qbd-downloads .edition .bookPart .take{flex-wrap:nowrap}
+@container site (min-width:761px){
+ #qbd-downloads .edition .bookPart .take a{min-width:58px}
+}
+#qbd-downloads .edition .bookPart .take>.tokenCount{margin:0;text-align:right;font-variant-numeric:tabular-nums}
+#qbd-downloads .edition .tokenNote{margin:24px 0 0;text-align:right;color:var(--muted);font-size:13px}
+@container site (max-width:760px){
+ #qbd-downloads .edition .source.partHeading{gap:6px;padding:20px 0 10px}
+ #qbd-downloads .edition .partSummary{font-size:14px}
+ #qbd-downloads .edition .bookPart .take{justify-content:space-between;gap:6px}
+ #qbd-downloads .edition .bookPart .take>.tokenCount{text-align:left;max-width:8ch}
+ #qbd-downloads .edition .tokenNote{font-size:12px}
+}

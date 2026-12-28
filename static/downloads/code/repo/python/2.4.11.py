@@ -113,7 +113,7 @@ def atomic_cycle_reduction_step(G):
         return 0, 0
     
     proposals_add = {(u, v) for v, w, u in paths}
-    # Symmetric Reciprocal Filter (Corollary 2.2): drop colliding pairs and self-loops
+    # Symmetric Reciprocal Filter (§2.4.2): drop colliding pairs and self-loops
     filtered_add = {
         (u, v) for (u, v) in proposals_add
         if (v, u) not in proposals_add and u != v
@@ -147,3 +147,6 @@ for k in range(4, 13):
 
 df = pd.DataFrame(results)
 print(df.to_markdown(index=False))
+
+# Verify the symmetric reciprocal filter blocks all 4 colliding chords on C_4
+assert atomic_cycle_reduction_step(create_directed_cycle(4)) == (0, 1)

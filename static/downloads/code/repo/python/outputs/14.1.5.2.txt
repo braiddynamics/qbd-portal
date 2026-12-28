@@ -1,0 +1,5 @@
+--- Layered DAG ordering and inverse-depth smoothing ---
+PASS: Longest-path depth orders the synthetic DAG.
+Roughness (Raw):      2.0153
+Roughness (Smoothed): 0.0023
+PASS: Smoothing reduces inverse-depth roughness.

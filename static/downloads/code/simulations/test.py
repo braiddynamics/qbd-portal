@@ -1,183 +1,99 @@
-#!/usr/bin/env python
-# -----------------------------------------------------------------------------
-# Title:     QBD Spontaneous Ignition and Symmetry-Breaking Audit
-# Subject:   Audits spontaneous loop nucleation and symmetry-breaking tunneling
-#            claims in Chapter 18.1.6 (Standalone Version).
-# Version:   1.1
-# -----------------------------------------------------------------------------
-
-import random
+import sys
 import numpy as np
-import pandas as pd
-import networkx as nx
+import matplotlib.pyplot as plt
 
-# --- Standalone Graph Setup & Invariant Generators ---
+print("[1/5] Initializing simulation constants...", flush=True)
 
-def build_directed_bethe_fragment(depth, k=3):
-    """
-    Constructs a directed regular Bethe lattice fragment.
-    Edges point from root (layer 0) to leaves (future).
-    Enforces a strict bipartite partitioning based on layer parity.
-    """
-    G = nx.DiGraph()
-    root = 0
-    G.add_node(root, layer=0, partition="A")
-   
-    current_layer = [root]
-    next_node_id = 1
-   
-    for d in range(depth):
-        next_layer = []
-        partition_name = "B" if (d + 1) % 2 == 1 else "A"
-        
-        for parent in current_layer:
-            # Root splits into k, others split into k-1 (one parent, k-1 children)
-            num_children = k if parent == root else k - 1
-           
-            for _ in range(num_children):
-                child = next_node_id
-                G.add_node(child, layer=d+1, partition=partition_name)
-                G.add_edge(parent, child)
-               
-                next_layer.append(child)
-                next_node_id += 1
-        current_layer = next_layer
-        
-    return G
+# ==========================================
+# 1. Physical Constants & Astronomical Data
+# ==========================================
+G = 6.67430e-11          # m^3 kg^-1 s^-2
+c = 2.99792458e8         # m/s
+M_sun = 1.98847e30       # kg
+day_in_sec = 86400.0
 
-def find_all_2_paths(G):
-    """Finds all unique directed 2-paths u -> v -> w in the DiGraph."""
-    paths = []
-    for u in G.nodes():
-        for v in list(G.successors(u)):
-            for w in list(G.successors(v)):
-                if w != u:  # Avoid trivial 2-cycles
-                    paths.append((u, v, w))
-    return paths
+# Double Pulsar (PSR J0737-3039A/B) Parameters
+m1 = 1.3381 * M_sun      # Mass Pulsar A
+m2 = 1.2489 * M_sun      # Mass Pulsar B
+M_tot = m1 + m2
+mu = (m1 * m2) / M_tot   # Reduced mass
+P_b = 0.1022515624 * day_in_sec  # Orbital period (2.4 hours in seconds)
+e = 0.087777             # Eccentricity
 
-def greedy_edge_disjoint_paths(paths):
-    """Finds a maximal set of edge-disjoint 2-paths to audit packing constraints."""
-    independent_set = []
-    used_edges = set()
-    for u, v, w in paths:
-        e1 = (u, v)
-        e2 = (v, w)
-        if e1 not in used_edges and e2 not in used_edges:
-            independent_set.append((u, v, w))
-            used_edges.add(e1)
-            used_edges.add(e2)
-    return independent_set
+# Semi-major axis and orbital frequency
+a = (G * M_tot * (P_b / (2 * np.pi))**2)**(1/3)
+Omega = 2 * np.pi / P_b
 
-def count_directed_3_cycles_fast(G):
-    """Optimized O(N) directed 3-cycle counter for low out-degree graphs."""
-    count = 0
-    for u in G.nodes():
-        for v in G.successors(u):
-            if v == u: continue
-            for w in G.successors(v):
-                if w == v or w == u: continue
-                if G.has_edge(w, u):
-                    count += 1
-    return count // 3
+# GR Quadrupole Radiation (Peters & Mathews)
+f_e_quad = (1 + (73/24)*e**2 + (37/96)*e**4) / (1 - e**2)**(3.5)
+P_dot_GR = - (192 * np.pi / 5) * (G * M_tot * Omega / c**3)**(5/3) * (mu / M_tot) * f_e_quad
 
-# --- Stochastic Alignment Simulations ---
+def P_dot_scalar_dipole(delta_alpha, P_b, m1, m2, a, e):
+    """Calculates orbital decay rate due to scalar dipole radiation."""
+    g_e_dip = (1 + 0.5*e**2) / (1 - e**2)**2.5
+    E_dot_dipole = (G / (3 * c**3)) * (mu**2) * (Omega**4) * (a**2) * (delta_alpha**2) * g_e_dip
+    E_orbit = G * m1 * m2 / (2 * a)
+    return - (3 / 2) * P_b * (E_dot_dipole / E_orbit)
 
-def simulate_bipartite_stasis(G, trials=3000):
-    """
-    Model 1: Bipartite Stasis.
-    Out-degree slots are re-assigned strictly within opposite-partition neighbors.
-    Enforces horizon leaf damping to preserve bipartite metrics.
-    """
-    nodes = list(G.nodes())
-    undirected_G = G.to_undirected()
-    
-    cycles_closed = []
-    for _ in range(trials):
-        G_trial = nx.DiGraph()
-        G_trial.add_nodes_from(nodes)
-        for u in nodes:
-            candidates = list(undirected_G.neighbors(u))
-            if len(candidates) >= 2:
-                targets = random.sample(candidates, 2)
-            else:
-                # Horizon Leaf Damping: boundary nodes do not introduce non-local edges
-                targets = candidates
-            for v in targets:
-                G_trial.add_edge(u, v)
-        cycles_closed.append(count_directed_3_cycles_fast(G_trial))
-    return np.mean(cycles_closed), np.std(cycles_closed)
+print("[2/5] Scanning parameter space across 500 evaluation points...", flush=True)
+delta_alpha_range = np.logspace(-6, -2, 500)
 
-def simulate_symmetry_breaking(G, trials=3000):
-    """
-    Model 2: Symmetry-Breaking Tunneling.
-    Out-degree slots can align to same-partition neighbors at distance 2,
-    explicitly breaking bipartite symmetry.
-    """
-    nodes = list(G.nodes())
-    undirected_G = G.to_undirected()
-    
-    cycles_closed = []
-    for _ in range(trials):
-        G_trial = nx.DiGraph()
-        G_trial.add_nodes_from(nodes)
-        for u in nodes:
-            neighbors = list(undirected_G.neighbors(u))
-            candidates = set()
-            for n in neighbors:
-                for nn in undirected_G.neighbors(n):
-                    if nn != u:
-                        candidates.add(nn)
-            candidates = list(candidates)
-            if len(candidates) >= 2:
-                targets = random.sample(candidates, 2)
-            else:
-                # Horizon Leaf Damping
-                targets = candidates
-            for v in targets:
-                G_trial.add_edge(u, v)
-        cycles_closed.append(count_directed_3_cycles_fast(G_trial))
-    return np.mean(cycles_closed), np.std(cycles_closed)
+P_dot_total = []
+gamma_PPN_vals = []
 
-def run_ignition_audit():
-    # Sweep depths 2 to 9 to verify scaling parameters
-    depths = [2, 3, 4, 5, 6, 7, 8, 9]
-    
-    print("="*80)
-    print("Spontaneous Loop Nucleation Audit (Theorem 18.1.2 Verification)")
-    print("Pre-Geometric Bipartite Stasis vs. Symmetry-Breaking Tunneling")
-    print("="*80)
-    
-    results = []
-    for d in depths:
-        # Generate self-contained directed Bethe lattice fragment
-        G_vacuum = build_directed_bethe_fragment(depth=d, k=3)
-        N = G_vacuum.number_of_nodes()
-        
-        # Verify 3-cycles is exactly 0 in the pre-ignition vacuum
-        initial_cycles = count_directed_3_cycles_fast(G_vacuum)
-        assert initial_cycles == 0, f"Error: ZPI vacuum contains {initial_cycles} initial cycles!"
-        
-        paths = find_all_2_paths(G_vacuum)
-        edge_disj = greedy_edge_disjoint_paths(paths)
-        
-        m1_mean, m1_std = simulate_bipartite_stasis(G_vacuum, trials=3000)
-        m2_mean, m2_std = simulate_symmetry_breaking(G_vacuum, trials=3000)
-        
-        theoretical_current = N / 32.0
-        
-        results.append({
-            "Depth": d,
-            "N": N,
-            "Total 2-Paths": len(paths),
-            "Max Precursors": len(edge_disj),
-            "Model 1 (Stasis)": f"{m1_mean:.4f} ± {m1_std:.3f}",
-            "Model 2 (Tunnel)": f"{m2_mean:.4f} ± {m2_std:.3f}",
-            "Theoretical (N/32)": f"{theoretical_current:.4f}"
-        })
-        
-    df = pd.DataFrame(results)
-    print(df.to_markdown(index=False, tablefmt="github"))
-    print("="*80)
+for da in delta_alpha_range:
+    p_dip = P_dot_scalar_dipole(da, P_b, m1, m2, a, e)
+    p_tot = P_dot_GR + p_dip
+    P_dot_total.append(p_tot)
+    gamma_PPN_vals.append(1 - 2 * (da**2))
 
-if __name__ == "__main__":
-    run_ignition_audit()
+P_dot_total = np.array(P_dot_total)
+gamma_PPN_vals = np.array(gamma_PPN_vals)
+decay_ratio = P_dot_total / P_dot_GR
+
+print("[3/5] Calculating critical breakdown thresholds...", flush=True)
+kill_idx_pulsar = np.where(decay_ratio > 1.0001)[0][0]
+kill_alpha_pulsar = delta_alpha_range[kill_idx_pulsar]
+
+kill_idx_cassini = np.where(gamma_PPN_vals < (1.0 - 2.3e-5))[0][0]
+kill_alpha_cassini = delta_alpha_range[kill_idx_cassini]
+
+print("\n==================================================", flush=True)
+print("=== BSU MODEL BREAKDOWN THRESHOLDS ===", flush=True)
+print("==================================================", flush=True)
+print(fr"1. Binary Pulsar Kill Limit : \Delta\alpha_C > {kill_alpha_pulsar:.3e}", flush=True)
+print("   (Beyond this, scalar dipole radiation causes PSR J0737-3039 to decay faster than observed).", flush=True)
+print(fr"2. Cassini Solar System Limit: \Delta\alpha_C > {kill_alpha_cassini:.3e}", flush=True)
+print("   (Beyond this, gamma_PPN slip violates light deflection and radar time-delay data).", flush=True)
+print("==================================================\n", flush=True)
+
+print("[4/5] Rendering plot...", flush=True)
+fig, ax1 = plt.subplots(figsize=(9, 6))
+
+color = 'tab:red'
+ax1.set_xlabel(r'Surviving Scalar Charge Difference $\Delta\alpha_C = |\alpha_1 - \alpha_2|$', fontsize=12)
+ax1.set_ylabel(r'Orbital Decay Ratio ($\dot{P}_{\mathrm{BSU}} / \dot{P}_{\mathrm{GR}}$)', color=color, fontsize=12)
+ax1.semilogx(delta_alpha_range, decay_ratio, color=color, linewidth=2.5, label='BSU Period Decay Ratio')
+ax1.tick_params(axis='y', labelcolor=color)
+ax1.grid(True, which="both", ls="--", alpha=0.5)
+
+ax1.axhline(1.0001, color='black', linestyle=':', label='PSR J0737-3039 Observational Ceiling (+0.01%)')
+ax1.axhline(1.0, color='gray', linestyle='-')
+
+ax2 = ax1.twinx()  
+color = 'tab:blue'
+ax2.set_ylabel(r'Post-Newtonian Parameter $\gamma_{\mathrm{PPN}}$', color=color, fontsize=12)
+ax2.semilogx(delta_alpha_range, gamma_PPN_vals, color=color, linewidth=2, linestyle='--', label=r'$\gamma_{\mathrm{PPN}}$ Slip')
+ax2.tick_params(axis='y', labelcolor=color)
+
+ax2.axhline(1.0 - 2.3e-5, color='purple', linestyle='-.', label='Cassini Solar System Limit')
+
+plt.title(r'Breakdown of BSU Model via Surviving Memory Scalar $C$', fontsize=13, pad=15)
+fig.tight_layout()
+
+# Save plot to file so it exists immediately
+plt.savefig('bsu_breakdown.png', dpi=300)
+print("[5/5] Plot saved to 'bsu_breakdown.png'. Opening window (close window to exit script)...", flush=True)
+
+plt.show()
+print("Execution complete.", flush=True)

@@ -1,6 +1,6 @@
 module
 
-public import QBD.Ch03.L3_1_7_GlobalAcyclicity
+public import QBD.Ch03.L3_1_9_GlobalAcyclicity
 public import QBD.Ch05.Defs
 
 @[expose] public section

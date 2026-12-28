@@ -1,0 +1,16 @@
+Braid Word Translation Length (Section 15.4.5.2)
+================================================================================
+Sampled Word Length (C) | Matrix Trace |Tr M|    | Mean Translation Length  | Mean Length / C
+------------------------------------------------------------------------------------------
+0                      | 2.0000                 | 0.0000                   | 0.0000
+5                      | 2.6080                 | 1.0582                   | 0.2116
+10                     | 7.7000                 | 2.7406                   | 0.2741
+20                     | 61.1180                | 5.5421                   | 0.2771
+50                     | 37236.6480             | 13.8905                  | 0.2778
+100                    | 376102044.1400         | 27.2973                  | 0.2730
+------------------------------------------------------------------------------------------
+checks:
+1. Braid Group Artin Representation    : pass (determinant and Artin relations checked)
+2. Translation Length                : computed with clipped trace formula
+3. Sampled Mean Lengths               : pass (increasing on listed lengths)
+================================================================================

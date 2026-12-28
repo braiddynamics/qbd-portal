@@ -1,7 +1,7 @@
 module
 
 public import QBD.Ch03.L3_2_14_ExtensiveLeafBoundary
-public import QBD.Ch03.L3_1_5_ExclusionOfReflexivityAndReciprocity
+public import QBD.Ch03.L3_1_6_ExclusionOfReflexivityAndReciprocity
 
 @[expose] public section
 

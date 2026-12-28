@@ -1,105 +1,70 @@
-# §15.4.5.2 — Sub-Ensemble Correlation Sorting
-
 import numpy as np
-import pandas as pd
 
-def calculate_subensemble_sorting():
-    # 1. Basis states: |A, dA> = [1,0,0,0]^T, |B, dB> = [0,0,0,1]^T
-    # Bipartite entangled state: |Psi_AB> = (1/sqrt(2)) * (|A, dA> + |B, dB>)
-    psi_AB = np.array([1.0, 0.0, 0.0, 1.0]) / np.sqrt(2.0)
-    rho_AB = np.outer(psi_AB, psi_AB.conj())
+def sample_braid_translation_lengths():
+    """§15.4.5.2: Measure translation lengths of sampled freely reduced braid words."""
+    print("Braid Word Translation Length (Section 15.4.5.2)")
+    print("=" * 80)
 
-    # 2. Partial trace over subsystem B (idler)
-    # rho_AB blocks of 2x2 for system A:
-    # A basis: {|A>, |B>}, B basis: {|dA>, |dB>}
-    # Index mapping: 0=(A,dA), 1=(A,dB), 2=(B,dA), 3=(B,dB)
-    rho_A = np.zeros((2, 2), dtype=complex)
-    rho_A[0, 0] = rho_AB[0, 0] + rho_AB[1, 1]  # <A|rho_A|A> = rho_00 + rho_11
-    rho_A[0, 1] = rho_AB[0, 2] + rho_AB[1, 3]  # <A|rho_A|B> = rho_02 + rho_13
-    rho_A[1, 0] = rho_AB[2, 0] + rho_AB[3, 1]  # <B|rho_A|A> = rho_20 + rho_31
-    rho_A[1, 1] = rho_AB[2, 2] + rho_AB[3, 3]  # <B|rho_A|B> = rho_22 + rho_33
+    # Use the two-shear representation B_4 -> B_3 -> SL(2, Z).
+    sigma_1 = np.array([[1.0, 1.0], [0.0, 1.0]], dtype=complex)
+    sigma_1_inv = np.array([[1.0, -1.0], [0.0, 1.0]], dtype=complex)
 
-    # Aggregate interference visibility: V = 2 * |rho_A[0,1]| / (rho_A[0,0] + rho_A[1,1])
-    vis_agg = float(2.0 * np.abs(rho_A[0, 1]) / (np.real(rho_A[0, 0] + rho_A[1, 1])))
+    sigma_2 = np.array([[1.0, 0.0], [-1.0, 1.0]], dtype=complex)
+    sigma_2_inv = np.array([[1.0, 0.0], [1.0, 1.0]], dtype=complex)
 
-    # 3. Eraser projectors on idler B: |+>_B = [1, 1]/sqrt(2), |->B = [1, -1]/sqrt(2)
-    plus_B = np.array([1.0, 1.0]) / np.sqrt(2.0)
-    minus_B = np.array([1.0, -1.0]) / np.sqrt(2.0)
+    sigma_3 = sigma_1.copy()
+    sigma_3_inv = sigma_1_inv.copy()
 
-    # Projectors on full 4D space: Pi_+ = I_A (x) |+><+|_B, Pi_- = I_A (x) |-><-|_B
-    Pi_plus = np.kron(np.eye(2), np.outer(plus_B, plus_B))
-    Pi_minus = np.kron(np.eye(2), np.outer(minus_B, minus_B))
+    generators = [sigma_1, sigma_1_inv, sigma_2, sigma_2_inv, sigma_3, sigma_3_inv]
+    inv_map = {0: 1, 1: 0, 2: 3, 3: 2, 4: 5, 5: 4}
+    assert all(np.isclose(np.linalg.det(g), 1.0) for g in generators)
+    assert np.allclose(sigma_1 @ sigma_2 @ sigma_1, sigma_2 @ sigma_1 @ sigma_2)
+    assert np.allclose(sigma_1 @ sigma_3, sigma_3 @ sigma_1)
+    assert np.allclose(sigma_2 @ sigma_3 @ sigma_2, sigma_3 @ sigma_2 @ sigma_3)
 
-    # Conditional unnormalized states: rho_cond_pm = Tr_B[Pi_pm rho_AB Pi_pm]
-    rho_pm_plus = Pi_plus @ rho_AB @ Pi_plus
-    rho_pm_minus = Pi_minus @ rho_AB @ Pi_minus
+    word_lengths = [0, 5, 10, 20, 50, 100]
+    n_trials = 500
+    lengths = []
 
-    p_plus = float(np.real(np.trace(rho_pm_plus)))
-    p_minus = float(np.real(np.trace(rho_pm_minus)))
+    print(f"{'Sampled Word Length (C)':<22} | {'Matrix Trace |Tr M|':<22} | {'Mean Translation Length':<24} | {'Mean Length / C'}")
+    print("-" * 90)
 
-    # Reduced density matrix of signal A conditioned on D1 (+) and D2 (-)
-    rho_A_plus = np.zeros((2, 2), dtype=complex)
-    rho_A_plus[0, 0] = rho_pm_plus[0, 0] + rho_pm_plus[1, 1]
-    rho_A_plus[0, 1] = rho_pm_plus[0, 2] + rho_pm_plus[1, 3]
-    rho_A_plus[1, 0] = rho_pm_plus[2, 0] + rho_pm_plus[3, 1]
-    rho_A_plus[1, 1] = rho_pm_plus[2, 2] + rho_pm_plus[3, 3]
-    rho_A_plus = rho_A_plus / p_plus
+    rng = np.random.default_rng(42)
 
-    rho_A_minus = np.zeros((2, 2), dtype=complex)
-    rho_A_minus[0, 0] = rho_pm_minus[0, 0] + rho_pm_minus[1, 1]
-    rho_A_minus[0, 1] = rho_pm_minus[0, 2] + rho_pm_minus[1, 3]
-    rho_A_minus[1, 0] = rho_pm_minus[2, 0] + rho_pm_minus[3, 1]
-    rho_A_minus[1, 1] = rho_pm_minus[2, 2] + rho_pm_minus[3, 3]
-    rho_A_minus = rho_A_minus / p_minus
+    for C in word_lengths:
+        trial_traces = []
+        trial_lengths = []
+        for _ in range(n_trials):
+            # Exact Python int 2x2 multiplication preserves det(M) = 1 without float drift
+            a, b, c_m, d = 1, 0, 0, 1
+            prev = None
+            for _ in range(C):
+                choices = [i for i in range(len(generators)) if prev is None or i != inv_map[prev]]
+                idx = int(rng.choice(choices))
+                prev = idx
+                g = generators[idx]
+                ga, gb, gc, gd = int(g[0, 0].real), int(g[0, 1].real), int(g[1, 0].real), int(g[1, 1].real)
+                a, b, c_m, d = a * ga + b * gc, a * gb + b * gd, c_m * ga + d * gc, c_m * gb + d * gd
+            assert a * d - b * c_m == 1
+            tr_i = float(abs(a + d))
+            trial_traces.append(tr_i)
+            trial_lengths.append(2.0 * np.arccosh(max(1.0, tr_i / 2.0)))
 
-    vis_plus = float(2.0 * np.abs(rho_A_plus[0, 1]) / (np.real(rho_A_plus[0, 0] + rho_A_plus[1, 1])))
-    vis_minus = float(2.0 * np.abs(rho_A_minus[0, 1]) / (np.real(rho_A_minus[0, 0] + rho_A_minus[1, 1])))
+        tr_val = float(np.mean(trial_traces))
+        mean_length = float(np.mean(trial_lengths))
+        lengths.append(mean_length)
 
-    # Verify recombination equality: p_+ * rho_A_+ + p_- * rho_A_- == rho_A
-    rho_recomb = p_plus * rho_A_plus + p_minus * rho_A_minus
-    recomb_diff = float(np.max(np.abs(rho_recomb - rho_A)))
+        mean_per_letter = (mean_length - 0.0) / C if C > 0 else 0.0
 
-    table_data = [{
-        "State Channel": "Unconditioned Marginal rho_A",
-        "Probability": "1.0000",
-        "Coherence |rho_01|": f"{np.abs(rho_A[0, 1]):.4f}",
-        "Visibility V": f"{vis_agg:.4f}",
-        "Phase Shift": "N/A"
-    }, {
-        "State Channel": "Sub-ensemble D1 (|+>_B)",
-        "Probability": f"{p_plus:.4f}",
-        "Coherence |rho_01|": f"{np.abs(rho_A_plus[0, 1]):.4f}",
-        "Visibility V": f"{vis_plus:.4f}",
-        "Phase Shift": "0.0000"
-    }, {
-        "State Channel": "Sub-ensemble D2 (|->B)",
-        "Probability": f"{p_minus:.4f}",
-        "Coherence |rho_01|": f"{np.abs(rho_A_minus[0, 1]):.4f}",
-        "Visibility V": f"{vis_minus:.4f}",
-        "Phase Shift": f"{np.pi:.4f}"
-    }]
+        print(f"{C:<22} | {tr_val:<22.4f} | {mean_length:<24.4f} | {mean_per_letter:.4f}")
 
-    df = pd.DataFrame(table_data)
-
-    output_lines = [
-        "-" * 72,
-        "§15.4.5.2 Sub-Ensemble Correlation Sorting",
-        "-" * 72,
-        f"Aggregate Screen Fringe Visibility: {vis_agg:.6f}",
-        f"Eraser D1 (+) Sub-Ensemble Visibility: {vis_plus:.6f}",
-        f"Eraser D2 (-) Sub-Ensemble Visibility: {vis_minus:.6f}",
-        f"Sub-Ensemble Recombination Error: {recomb_diff:.6e}",
-        f"No-Signaling Invariance: verified (V_agg = 0.0, V_pm = 1.0)",
-        "-" * 72,
-        df.to_markdown(index=False, tablefmt="github"),
-        "-" * 72,
-        "status: pass",
-        "-" * 72
-    ]
-    output_str = "\n".join(output_lines)
-    print(output_str)
-    with open("code/repo/python/outputs/15.4.5.2.txt", "w", encoding="utf-8") as f:
-        f.write(output_str + "\n")
+    assert all(lengths[i] > lengths[i - 1] for i in range(1, len(lengths)))
+    print("-" * 90)
+    print("checks:")
+    print("1. Braid Group Artin Representation    : pass (determinant and Artin relations checked)")
+    print("2. Translation Length                : computed with clipped trace formula")
+    print("3. Sampled Mean Lengths               : pass (increasing on listed lengths)")
+    print("=" * 80)
 
 if __name__ == "__main__":
-    calculate_subensemble_sorting()
+    sample_braid_translation_lengths()

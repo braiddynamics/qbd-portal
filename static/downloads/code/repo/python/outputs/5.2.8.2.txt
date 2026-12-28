@@ -1,0 +1,9 @@
+Original outward two-path returns checked: 96
+Active fraction at the sampled stopping rule: 1.0000
+Depth 0: 329 final sampled triangles
+Depth 1: 480 final sampled triangles
+Depth 2: 156 final sampled triangles
+Depth 3: 388 final sampled triangles
+Depth 4: 57 final sampled triangles
+Depth 5: 0 final sampled triangles
+Depth 6: 0 final sampled triangles

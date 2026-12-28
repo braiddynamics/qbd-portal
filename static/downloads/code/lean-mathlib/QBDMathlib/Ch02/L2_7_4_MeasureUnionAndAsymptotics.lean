@@ -123,7 +123,7 @@ theorem reverse_witness_measure_bound_from_support {Ω : Type*} [MeasurableSpace
     let sites := QBD.Ch02.candidateSiteCatalog neighbors
     let depth := fun j : Fin terms => QBD.Ch02.reverseWitnessCutoff N + j.val
     let routes := fun (s : Fin N × Fin N × Fin N) j =>
-      QBD.Ch02.reverseRouteCatalog neighbors s.1 (depth j)
+      QBD.Ch02.reverseRouteCatalog neighbors s.1 (depth j + 1)
     ∀ (routeEvent : ∀ s ∈ sites, ∀ j, ∀ r ∈ routes s j, Set Ω)
       (chain : ∀ s ∈ sites, ∀ j, ∀ r ∈ routes s j, ℕ → Set Ω),
       (∀ s hs j r hr, routeEvent s hs j r hr = chain s hs j r hr (depth j)) →
@@ -143,15 +143,7 @@ theorem reverse_witness_measure_bound_from_support {Ω : Type*} [MeasurableSpace
     else ∅
   apply reverse_witness_measure_bound μ N sites.length terms p₀ p₁ paths count siteBound
   · intro s j
-    change (routes sites[s.val] j).length ≤ 3 * 2 ^ depth j
-    have positive : 0 < depth j := by
-      simp [depth, QBD.Ch02.reverseWitnessCutoff]
-    cases h : depth j with
-    | zero => omega
-    | succ k =>
-      rw [show routes sites[s.val] j =
-        QBD.Ch02.reverseRouteCatalog neighbors sites[s.val].1 (k + 1) by simp [routes, h]]
-      exact (routeBound _ k).trans (Nat.mul_le_mul_left 3 (Nat.pow_le_pow_right (by decide) (by omega)))
+    exact routeBound sites[s.val].1 (depth j)
   · intro s j i
     dsimp only [paths]
     split

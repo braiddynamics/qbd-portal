@@ -11,7 +11,7 @@ public import QBD.Ch03.L3_2_11_QuantitativeSupremacy
 public import QBD.Ch03.L3_2_13_SimplicialClosureConstraint
 public import QBD.Ch03.L3_2_14_ExtensiveLeafBoundary
 public import QBD.Ch03.L3_2_15_FullTriangleIncidenceCheck
-public import QBD.Ch03.L3_1_5_ExclusionOfReflexivityAndReciprocity
+public import QBD.Ch03.L3_1_6_ExclusionOfReflexivityAndReciprocity
 
 @[expose] public section
 
