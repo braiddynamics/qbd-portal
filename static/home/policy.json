@@ -5,7 +5,7 @@
   },
   {
     "title": "How your answer is generated",
-    "body": "Cloudflare uses your approximate country to select a model route. In regions outside our Gemini coverage or when the country is unknown, we use local processing. When Gemini is enabled for your region, our server sends Google your question or a rephrased version, relevant context from a previous question, selected monograph passages and instructions for answering. We do not include your visitor cookie, IP address or Discord account details in the model request. Anything you type can be included. We try Gemini 3.5 Flash-Lite first and may send the same material to Gemini 3.1 Flash-Lite. If neither is available, we can use Qwen on our own computer. Local fallback does not undo an earlier request to Google."
+    "body": "Ask QBD uses the same model selection process for website visitors regardless of location. To generate an answer, our server may send Google your question or a rephrased version, relevant context from a previous question, selected monograph passages and instructions for answering. We do not include your visitor cookie, IP address or Discord account details in the model request. Anything you type can be included. We try Gemini 3.5 Flash-Lite first and may send the same material to Gemini 3.1 Flash-Lite. If neither is available, we can use Qwen on our own computer. Local fallback does not undo an earlier request to Google."
   },
   {
     "title": "Google’s use of data",

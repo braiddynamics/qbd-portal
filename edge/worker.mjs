@@ -1,7 +1,4 @@
 import {askIdentity} from './ask-identity.mjs';
-// Conservative subset of AI Studio available regions. Unpaid service excludes EEA, UK and Switzerland.
-// https://ai.google.dev/gemini-api/terms
-const regions = new Set(('AL DZ AS AD AO AI AQ AG AR AM AW AU AZ BS BH BD BB BZ BJ BM BT BO BA BW BR IO VG BN BF BI CV KH CM CA BQ KY CF TD CL CX CC CO KM CK CR CI CW CD DJ DM DO EC EG SV GQ ER SZ ET FK FO FJ GA GM GE GH GI GL GD GU GT GG GN GW GY HT HM HN IN ID IQ IM IL JM JP JE JO KZ KE KI XK KW KG LA LB LS LR LY MG MW MY MV ML MH MR MU MX FM MD MC MN ME MS MA MZ NA NR NP NC NZ NI NE NG NU NF MK MP OM PK PW PS PA PG PY PE PH PN PR QA CG RW SH KN LC PM VC WS SM ST SA SN RS SC SL SG SB SO ZA GS KR SS LK SD SR SY TW TJ TZ TH TL TG TK TO TT TN TM TC TV TR UG AE US UM UY VI UZ VU VA VE VN WF EH YE ZM ZW').split(' '));
 const routes = new Map([['/api/v1/health','GET'],['/api/v1/search','POST'],['/api/v1/ask','POST']]);
 const safe = {'Cache-Control':'no-store, no-transform','X-Content-Type-Options':'nosniff','X-Robots-Tag':'noindex'};
 export default {
@@ -44,7 +41,7 @@ export default {
     try {
       const identity=url.pathname==='/api/v1/ask'?askIdentity(request.headers):null;
       if(identity)for(const [name,value] of Object.entries(identity.headers))headers.set(name,value);
-      if (regions.has(request.cf?.country)) headers.set('X-QBD-Gemini','1');
+      headers.set('X-QBD-Gemini','1');
       headers.set('X-QBD-Origin-Auth',env.QBD_ORIGIN_AUTH_TOKEN);
       const controller = new AbortController();
       const stop = () => controller.abort();
