@@ -1,3 +1,5 @@
+import {copyFile} from 'node:fs/promises';
+import {join} from 'node:path';
 import type { Config } from '@docusaurus/types';
 import type * as Preset from '@docusaurus/preset-classic';
 import { themes as prismThemes } from 'prism-react-renderer';
@@ -139,6 +141,12 @@ const config: Config = {
   ],
 
   plugins: [
+    () => ({
+      name: 'qbd-home',
+      async postBuild({outDir}: {outDir: string}) {
+        await copyFile(join(outDir, 'home', 'index.html'), join(outDir, 'index.html'));
+      },
+    }),
     papersAssetsPlugin,
     [
       '@docusaurus/plugin-content-docs',
@@ -190,7 +198,7 @@ const config: Config = {
     footer: {
       style: 'dark',
       links: [],
-      copyright: `Copyright © ${new Date().getFullYear()} Braid Dynamics. <a href="/legal" style="color: inherit; text-decoration: underline; margin-left: 10px;">Legal &amp; License</a>`,
+      copyright: `Copyright © ${new Date().getFullYear()} Braid Dynamics. <a href="/legal" style="color: inherit; text-decoration: underline; margin-left: 10px;">Legal &amp; License</a> <a href="/data-policy" style="color: inherit; text-decoration: underline; margin-left: 10px;">Data Policy</a>`,
     },
     prism: {
       theme: prismThemes.github,

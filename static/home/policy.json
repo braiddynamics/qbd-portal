@@ -1,0 +1,34 @@
+[
+  {
+    "title": "Questions and answers",
+    "body": "Ask QBD is for researchers and other adults aged 18 and over. Ask QBD searches the monograph on a computer operated by Braid Dynamics. When recording is enabled, we save questions and answers to check answer quality, understand what returning visitors ask and choose topics for articles, talks and videos. Please do not submit personal, sensitive or confidential information."
+  },
+  {
+    "title": "How your answer is generated",
+    "body": "Cloudflare uses your approximate country to select a model route. In regions outside our Gemini coverage or when the country is unknown, we use local processing. When Gemini is enabled for your region, our server sends Google your question or a rephrased version, relevant context from a previous question, selected monograph passages and instructions for answering. We do not include your visitor cookie, IP address or Discord account details in the model request. Anything you type can be included. We try Gemini 3.5 Flash-Lite first and may send the same material to Gemini 3.1 Flash-Lite. If neither is available, we can use Qwen on our own computer. Local fallback does not undo an earlier request to Google."
+  },
+  {
+    "title": "Google’s use of data",
+    "body": "Under Google’s unpaid Gemini API terms, Google may use prompts and responses to improve its products, and human reviewers may read them. Different terms can apply depending on the service and region. Our recording settings, retention period and deletion process apply to Braid Dynamics records only."
+  },
+  {
+    "title": "On this website",
+    "body": "Ask QBD uses a first-party cookie called qbd_visitor to recognize a returning browser. It contains a random identifier and expires after 365 days without a successful question. Reading the site alone does not create this cookie. A shared browser can represent several people, and one person can use several browsers."
+  },
+  {
+    "title": "Conversation history",
+    "body": "The website sends up to three previous exchanges for follow-up questions. New question or a page reload starts a separate conversation. This does not erase earlier records or change your browser identifier. Stored analytics are separate from the context used to answer you."
+  },
+  {
+    "title": "On Discord",
+    "body": "When recording is enabled, using /ask links questions and answers to your Discord user ID, username, display name, server and channel. Even a reply visible only to you can be recorded. The website cookie does not link your browser to Discord."
+  },
+  {
+    "title": "Storage and retention",
+    "body": "Our local research database can include timestamps, sources, model details, response times and feedback. The default retention period is 365 days per exchange. We do not collect IP addresses for this database. During private testing, temporary diagnostic files may also contain questions, retrieved material and answers. Cloudflare can process network information for delivery and rate limiting. Discord and Cloudflare have their own data practices."
+  },
+  {
+    "title": "Your choices",
+    "body": "Turning off website recording stops Braid Dynamics from recording future questions from this browser. It does not disable Gemini or prevent Google from processing requests. We store your preference locally and clear the visitor cookie on your next question. Clearing site data removes the cookie and preference without deleting previous exchanges. For questions or deletion requests, contact Braid Dynamics."
+  }
+]

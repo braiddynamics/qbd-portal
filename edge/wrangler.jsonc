@@ -1,0 +1,35 @@
+{
+  "name": "qbd-ask",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-09-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "observability": {
+    "enabled": false
+  },
+  "vars": {
+    "ENABLED": "true"
+  },
+  "ratelimits": [
+    {
+      "name": "QBD_LIMIT",
+      "namespace_id": "418501",
+      "simple": {
+        "limit": 12,
+        "period": 60
+      }
+    }
+  ],
+  "routes": [
+    {
+      "pattern": "braiddynamics.com/api/v1/*",
+      "zone_name": "braiddynamics.com"
+    }
+  ],
+  "vpc_services": [
+    {
+      "binding": "QBD_API",
+      "service_id": "01a2bae4-1c49-7600-97ab-9e1cdd0d9685"
+    }
+  ]
+}

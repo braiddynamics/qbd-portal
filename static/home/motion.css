@@ -1,0 +1,73 @@
+#site #paper{--bg:#fcfaf5;--field:#f1f3ef;--accent:#006e65;--ink:#102927;--muted:#435654;--r1:#d45522;--title:Georgia,serif;--weight:400;min-height:calc(100svh - 42px);display:flex;flex-direction:column}
+#site #paper.night{--bg:#060e20;--ink:#f1f6ff;--accent:#80e5df;--muted:#b2c4e2;--field:#101e38;--line:#304059;--r0:#44d5c5;--r1:#ffb151;--r2:#ab9eff;color-scheme:dark}
+header{gap:14px;position:relative;z-index:2;border-bottom-color:var(--line);padding:12px 0}
+header nav{margin-left:auto}
+#paper .switches{display:flex;gap:5px;margin-left:6px;align-items:center}
+#paper .switches button{border:0;border-radius:50%;background:var(--field);width:40px;min-height:40px;padding:10px;color:var(--ink)}
+#paper .switches button:hover{color:var(--bg);background:var(--ink)}
+#paper .switches svg{color:inherit}
+#paper a:active,#paper button:active{transform:scale(.97)}
+main{flex:1}
+#paper .stage{margin-inline:calc((100% - 100cqw)/2);padding:0 max(5%,(100cqw - 1210px)/2);position:relative;isolation:isolate;min-height:clamp(455px,76svh,820px);display:flex;align-items:center;overflow:hidden}
+.stage canvas{display:block;position:absolute;inset:0;width:100%;height:100%;z-index:-1;touch-action:pan-y;cursor:grab}
+.stage canvas:active{cursor:grabbing}
+.stage .intro{width:48%;padding:54px 0;pointer-events:none}
+.stage .intro a{pointer-events:auto}
+.stage h1{font-size:min(6.2cqw,82px);line-height:.99;margin:26px 0}
+.stage .intro p{font-size:clamp(17px,1.48cqw,22px);max-width:37ch;color:var(--ink);text-wrap:pretty}
+.stage .actions{margin-top:32px}
+#paper .primary{border-radius:28px;padding-inline:22px}
+#paper.night .stage h1{font-family:"Segoe UI",sans-serif;font-weight:350;font-size:min(6.25cqw,84px)}
+.night em{font-family:Georgia,serif}
+#paper .caption{position:absolute;bottom:14px;right:5%;display:flex;gap:12px;align-items:center;color:var(--muted);font:13px "Segoe UI",sans-serif}
+#paper .caption button{border-radius:24px;min-height:38px;background:var(--bg);color:var(--ink);padding:8px 16px}
+#paper .caption button:hover{background:var(--ink);color:var(--bg)}
+#paper .directory{border-color:var(--line)}
+.directory a{position:relative}
+.directory a:after{content:"";position:absolute;bottom:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent),var(--r1));transform:scaleX(0);transform-origin:left;transition:transform .45s}
+.directory a:is(:hover,:focus-visible):after{transform:scaleX(1)}
+#paper .directory a:hover{background:none}
+#paper .directory h3{transition:transform .4s}
+#paper .directory a:hover h3{transform:translateX(6px)}
+#paper .heading{position:relative;isolation:isolate}
+.heading canvas{position:absolute;inset:0 0 0 auto;width:37%;height:100%;z-index:-1;mask-image:linear-gradient(90deg,transparent,#000 60%);opacity:.74}
+.heading h1{max-width:75%}
+.heading p{max-width:min(64ch,71%)}
+#diagram svg{overflow:visible}
+#circuit .phase{max-width:260px;margin:0 auto 20px}
+#circuit .phase text{fill:var(--ink);font-size:14px}
+#circuit .phase .needle{transform-origin:130px 105px}
+#paper:not(.still) .needle{transition:transform .65s cubic-bezier(.18,.82,.24,1.12)}
+#paper:not(.still) :is(#family,.intro,#collection>h2,details[open]>.row,#lesson>div>h2,article,.heading h1){animation:arrive .55s ease-out both}
+#paper:not(.still) .vector span{animation:extend .8s both}
+@keyframes extend{from{background-size:0 6px}}
+@keyframes arrive{from{opacity:0;transform:translateY(9px)}}
+#paper.still *{transition:none!important}
+@container site (max-width:1090px){
+ #menu{display:block;margin-left:auto;order:2}
+ #paper .switches{order:1;margin-left:auto}
+ #paper #menu{margin-left:0}
+ nav{display:none;order:3;width:100%}
+ nav.open{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+}
+@container site (max-width:740px){
+ #paper .stage{flex-direction:column;align-items:stretch;padding-inline:6%;min-height:0}
+ .stage .intro{width:100%;padding:30px 0 0}
+ .stage canvas{position:relative;inset:auto;width:100cqw;margin-inline:-6cqw;height:clamp(290px,82cqw,415px);z-index:0}
+ #paper .stage h1,#paper.night .stage h1{font-size:clamp(42px,11.5cqw,70px);margin:15px 0}
+ .stage .intro p{font-size:16px;margin:10px 0}
+ .stage .actions{margin:18px 0 0;gap:14px}
+ .stage .actions a{font-size:13px}
+ #paper .stage .primary{padding-inline:14px}
+ #paper .caption{position:relative;right:auto;bottom:auto;justify-content:space-between;order:1;margin:0 0 10px;font-size:12px}
+ #paper .stage .intro{order:2;padding:16px 0 32px}
+ .stage canvas{mask-image:linear-gradient(transparent,#000 10% 91%,transparent)}
+ .heading h1,.heading p{max-width:100%}
+ .heading canvas{opacity:.18;width:65%}
+ nav.open{grid-template-columns:1fr 1fr}
+ #paper header{gap:6px}
+ #paper #menu{padding-inline:9px}
+ #paper .brand{font-size:22px;gap:4px}
+ .brand svg{width:32px}
+ #paper .switches button{width:36px;min-height:36px;padding:9px}
+}

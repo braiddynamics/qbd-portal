@@ -1,0 +1,78 @@
+#site #paper{--field:#edf4ef}
+#site #paper.night{--bg:#050d1b;--field:#0b1c2c;--line:#253649}
+#paper .stage .intro{width:48%;padding:60px 0}
+.stage .intro p{font-size:clamp(17px,1.45cqw,21px);max-width:38ch}
+#paper .stage .actions{gap:28px}
+#site #paper :is(.stage .primary,.caption button,.switches button,#menu),
+#site #paper :is(.stage .primary,.caption button,.switches button,#menu):hover{
+  padding:0;border:0;background:none;border-radius:0;color:var(--ink)
+}
+#site #paper .switches :is(#light,#pause){padding:10px}
+#site #paper .switches :is(#light,#pause):hover{padding:10px;color:var(--accent);transform:scale(1.1)}
+#paper #menu{min-width:55px}
+#paper .stage .actions a,#paper #reshape,.emergence a{position:relative;text-decoration:none;min-height:42px;display:inline-flex;align-items:center;font-weight:500}
+#paper .stage .actions a{font-size:16px}
+#paper .stage .actions a:after,#reshape:after,.emergence a:after{
+ content:"";position:absolute;inset:auto 0 4px;height:1px;background:currentColor;transform:scaleX(.2);transition:transform .42s cubic-bezier(.15,.6,.3,1);transform-origin:left
+}
+#paper .stage .actions a:is(:hover,:focus-visible):after,#reshape:is(:hover,:focus-visible):after,.emergence a:is(:hover,:focus-visible):after{transform:scaleX(1)}
+#paper .caption{gap:26px;bottom:10px;color:var(--ink)}
+#paper .caption button{font-size:13px}
+.studies{display:grid;grid-template-columns:repeat(3,1fr);border-block:1px solid var(--line)}
+.studies a{display:flex;align-items:center;gap:6%;color:var(--ink);padding:36px 18px 36px 0}
+.studies a+a{border-left:1px solid var(--line);padding-left:18px}
+.studies svg{width:25%;flex-shrink:0;transition:transform .28s ease-out}
+.studies h3{margin:8px 0 5px;font-size:clamp(20px,1.85cqw,28px)}
+.studies small{font-size:14px;max-width:26ch;line-height:1.45}
+.studies span,.library span{font:16px "Segoe UI",sans-serif;display:inline-block;color:var(--accent);transition:transform .35s}
+.studies span{font-size:14px}
+#paper :is(.studies,.library) a:hover{text-decoration:none;color:var(--accent)}
+:is(.studies,.library) a:is(:hover,:focus-visible) span{transform:translate(4px,-4px)}
+.tracer{stroke-dasharray:11 89;animation:travel 3.8s linear infinite}
+.still .tracer,.studies a:is(:hover,:focus-visible) .tracer{animation-play-state:paused}
+@keyframes travel{to{stroke-dashoffset:-100}}
+.emergence{padding:24px 0}
+#mesh{width:100cqw;display:block;margin-inline:calc((100% - 100cqw)/2);height:clamp(300px,32cqw,540px);touch-action:pan-y;background:radial-gradient(ellipse at 55% 55%,#009c8a15,transparent 70%);mask-image:linear-gradient(transparent,#000 14% 86%,transparent)}
+.library{border-top:1px solid var(--line);padding:44px 0 12px}
+.library .label{margin-bottom:20px}
+.shelf{border-bottom:1px solid var(--line)}
+.shelf-head{display:grid;grid-template-columns:1fr 46px;align-items:center}
+#paper .shelf-head button,#paper .shelf-head button:hover{
+ display:grid;width:100%;grid-template-columns:1fr 30% 32px;align-items:center;text-align:left;
+ font:inherit;letter-spacing:inherit;border:none;padding:20px 0;background:none;color:var(--ink)
+}
+#paper .expanded .shelf-head button,#paper .shelf-head button:hover{color:var(--accent)}
+.shelf-head>a{display:grid;place-items:center;width:46px;height:46px;color:var(--ink);font-size:20px}
+.shelf-head span{font:24px/1 "Segoe UI",sans-serif;justify-self:center}
+.expanded .shelf-head span{transform:rotate(45deg)}
+.library small{margin:0;letter-spacing:normal}
+.reveal{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .3s ease,opacity .2s}
+.reveal>div{overflow:hidden}
+.expanded .reveal{grid-template-rows:1fr;opacity:1}
+.entries{display:grid;grid-template-columns:minmax(0,1fr);padding:0 0 22px}
+.entries a{display:flex;gap:14px;align-items:center;min-height:46px;padding:9px 4px;color:var(--ink);font-size:15px;border-top:1px solid var(--line)}
+.entries a:hover{background:var(--field)}
+.entries b{min-width:22px;font:13px Consolas,monospace;color:var(--accent)}
+.entries small{margin-left:auto;white-space:nowrap;font-size:13px}
+@container site (max-width:960px){
+ .studies a,.studies a+a{flex-direction:column;align-items:start;padding:18px;gap:10px}
+ .studies svg{width:64px}
+ #paper .stage .actions{gap:14px}
+ #paper .stage .actions a{font-size:14px}
+}
+@container site (max-width:740px){
+ .studies{display:block}
+ .studies a,.studies a+a{border:0;flex-direction:row;align-items:center;gap:24px;padding:22px 0}
+ .studies a+a{border-top:1px solid var(--line)}
+ .studies h3{font-size:24px}
+ .studies small{max-width:none}
+ #paper .stage .intro{width:100%;padding:20px 0 30px}
+ #paper .stage .actions{gap:10px 22px}
+ #paper .caption{gap:6px;bottom:auto}
+ .caption span{font-size:0}
+ .caption span:after{font-size:12px;content:"Drag to rotate"}
+ #paper .shelf-head button,#paper .shelf-head button:hover{grid-template-columns:1fr 28px;gap:4px}
+ .shelf-head small{grid-row:2}
+ .shelf-head span{grid-row:1/3;grid-column:2}
+ .entries a{gap:8px}
+}
